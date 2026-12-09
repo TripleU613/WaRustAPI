@@ -2400,3 +2400,32 @@ or network operation occurs.
 This is operation consistency, not proof that arbitrary historical data was
 originally authenticated or that all capture producers are immutable. It does
 not repair capture rows, assign old account provenance or authorize replay.
+
+## One-system Android APK rule and parked companion pairing (2026-12-09)
+
+**Rule (owner-directed):** WaRustAPI is a single-system implementation of the
+official WhatsApp Android APK, targeting the primary Android client surface only
+(`g.whatsapp.net`, Android `UserAgent`, APK-derived stanzas/protobufs/token
+dictionary). Chrome, Linux, Desktop, and WhatsApp Web (`web.whatsapp.com`,
+`Platform::Web`, `DeviceProps.PlatformType::Chrome`, `WEB_MD_V3_JSON`)
+identities are removed and must not be added.
+
+**Confirmed static evidence (APK 2.26.43.72, SHA-256 `887a6f94…0c2e`):**
+- `classes.dex` `LX/0Xl;->A07(VLZ)` (`"companion/registration/companion-hello/start"`,
+  `"companion/registration/send-link-code-companion-reg-companion-hello/start"`)
+  runs companion `link_code_companion_reg` over the Android mobile transport
+  (`LX/0Sf` / `g.whatsapp.net`), not `web.whatsapp.com`.
+- `classes8.dex` `LX/ECZ.<clinit>` (`DeviceProps.PlatformType`) assigns distinct
+  values for `CHROME = 1`, `ANDROID_TABLET = 9`, and `ANDROID_PHONE = 16`
+  (`0x10`).
+- `classes8.dex` `LX/E89.<clinit>` (`companion_platform_id`) assigns `"1"` =
+  `CHROME`, `"d"` = `ANDROID_TABLET`, `"e"` = `ANDROID_PHONE` (note: in `2.26.43.72`
+  those string constants live in `LX/E89.<clinit>` and `LX/ECZ.<clinit>`, whereas
+  `"1"` vs `"e"` / `0x10` separates Chrome Web MD from Android mobile companion).
+- `classes.dex` `LX/EoU;->A00(L)` / `A01(L)` selects the Android companion
+  platform type from `Build.MANUFACTURER` / `Build.MODEL` (never `CHROME`).
+
+Accordingly, the temporary Chrome/Web MD companion experiment has been removed,
+and own-device companion pairing remains **parked** unless explicitly unparked
+under the official Android APK protocol (`ANDROID_PHONE` / `ANDROID_TABLET` over
+`g.whatsapp.net`).

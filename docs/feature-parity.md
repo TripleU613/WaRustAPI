@@ -115,7 +115,7 @@ store inspections ([HTTP API parity](#http-api-parity)). Every other operation i
 | Feature | State | CLI | Evidence | Blockers / next |
 |---|---|---|---|---|
 | Peer device lists and companion admission | device-list query live (2026-09-19, primary-only reply); companion admission offline | `devices`, `device-query` | [companion-directory-addition](protocol/companion-directory-addition.md), [messaging-transport](protocol/messaging-transport.md#contact-device-list-synchronization-comparison-2263771) | First-seen companions, raw-ID changes |
-| Own companion pairing (QR) | parked | — | [cross-device-sync](protocol/cross-device-sync.md#primary-pairing-completion-and-identity-provenance) (static research only) | Owner deferred; `lab-pair` is a two-profile text check, not pairing |
+| Own companion pairing (QR) | parked | — | [cross-device-sync](protocol/cross-device-sync.md#one-system-android-apk-rule-and-parked-companion-pairing-2026-12-09) | Owner rule: one system (Android APK primary client only); Chrome/Web companion identity is removed and forbidden. Official APK 2.26.43.72 contains native Android companion registration (`LX/0Xl`, `ANDROID_PHONE`/`ANDROID_TABLET` over `g.whatsapp.net`), which remains untraced and parked; `lab-pair` is a two-profile text check, not pairing |
 | Own-device message sync (held sessions) | partial offline | `listen` | [own-device-text](protocol/own-device-text.md), [cross-device-sync](protocol/cross-device-sync.md) | Own-account device sync, history transfer |
 | History sync / message history notices | partial: notice inspection and control event | `lab-inbox --inspect` | [cross-device-sync](protocol/cross-device-sync.md), [history-mode](protocol/history-mode.md) | History is not applied |
 

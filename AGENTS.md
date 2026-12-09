@@ -26,6 +26,24 @@
 - Prioritize observable results: a correct request, a useful server response,
   SMS dispatch, completed verification and messaging.
 
+## One system: Android APK only
+
+- **One client system:** WaRustAPI implements the **official Android APK** in
+  Android APK language and identity (`g.whatsapp.net` / mobile Noise socket,
+  Android `UserAgent`, APK-derived stanzas, protobufs, and binary token
+  dictionary).
+- **Primary Android client surface only:** Target only the official Android
+  APK client surface.
+- **No Chrome or WhatsApp Web identities:** Never add or ship Chrome, Linux,
+  Desktop, or WhatsApp Web identity surfaces (`web.whatsapp.com`, `Platform::Web`,
+  `DeviceProps.PlatformType::Chrome`, `"Chrome (Linux)"`, or `WEB_MD_V3_JSON`
+  companion flows).
+- **Companion pairing stays parked:** Own-device companion pairing remains
+  **parked** unless the owner explicitly unparks it, and any future companion
+  work must follow the official Android APK companion protocol
+  (`ANDROID_PHONE` / `ANDROID_TABLET` over `g.whatsapp.net`, e.g., APK
+  2.26.43.72 `LX/0Xl`), never Chrome/Web.
+
 ## Number changes are data changes
 
 A new number uses a private JSON profile and the working request recipe.
