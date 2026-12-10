@@ -1,3 +1,5 @@
+**Registration block diagnostics (2026-12-10).** The official Pixel displayed the registration block screen for the same number whose Rust SMS request returned HTTP 200 and `blocked`. The CLI and saved-attempt JSON expose the recognized refusal and any recorded wait. [APK trace and comparison](protocol/registration-block-screen.md).
+
 **Stalled socket writes (offline).** Activation, keepalives and comparison requests now expire on their original response deadlines even when the encrypted writer stalls. A partially written request retains its uncertain outcome. [Encrypted-peer tests and APK evidence](protocol/messaging-transport.md#activation-and-keepalive-during-a-stalled-write).
 
 **Server-ended sessions (offline).** The encrypted reader now stops reconnects when it receives a decoded server end while the listener is busy writing. Both terminal roots survived restart as a single observation in the local peer tests. [Race reproduction and APK anchors](protocol/terminal-errors.md#server-end-received-during-a-competing-write).

@@ -1,3 +1,5 @@
+**Registration block diagnostics (2026-12-10).** The official Pixel displayed the registration block screen for the same number whose Rust SMS request returned HTTP 200 and `blocked`. The CLI and saved-attempt JSON expose the recognized refusal and any recorded wait. [APK trace and comparison](docs/protocol/registration-block-screen.md).
+
 **Empty-record cancellation (offline, 2026-11-22).** Cancelling a stanza read during the yield after an authenticated empty record now closes the channel, matching cancellation during the next socket read. [Source and regression](docs/protocol/frame-admission.md#authenticated-empty-records-are-skipped-2026-11-06).
 
 **Default CLI build (2026-11-22).** The dispatch arms for `account-privacy-set` and `account-privacy-inspect` now compile with the same `experimental-transport` feature as their commands. The default build previously failed on references to the disabled variants.

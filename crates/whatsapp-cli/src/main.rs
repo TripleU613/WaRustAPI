@@ -1867,10 +1867,17 @@ fn print_step(step: &RegistrationStep, json: bool) {
         }
         _ => None,
     };
+    let block = match step {
+        RegistrationStep::Blocked(reason) => attempt_json::registration_block(reason),
+        _ => None,
+    };
     if json {
         let mut summary = serde_json::json!({ "step": format!("{step:?}") });
         if let Some(until) = pin_deadline {
             summary["answer_not_before_unix_ms"] = serde_json::json!(until.as_millis());
+        }
+        if let Some(block) = block {
+            summary["registration_block"] = serde_json::json!(block);
         }
         println!("{summary}");
         return;
@@ -1910,6 +1917,17 @@ fn print_step(step: &RegistrationStep, json: bool) {
                 "registration: cooling down until unix {}",
                 until.as_unix_seconds()
             )
+        }
+        RegistrationStep::Blocked(_) if block.is_some() => {
+            println!("registration: WhatsApp blocked the registration request");
+            if let Some(status) = block.as_ref().and_then(|value| value.http_status) {
+                println!("registration: HTTP {status}, reason blocked");
+            }
+            if let Some(until) = block.as_ref().and_then(|value| value.not_before_unix_ms) {
+                println!("registration: earliest saved retry time {until} (Unix milliseconds)");
+            } else {
+                println!("registration: no retry time recorded");
+            }
         }
         RegistrationStep::Blocked(reason) => println!("registration: BLOCKED — {reason:?}"),
         RegistrationStep::OutcomeUnknown => {

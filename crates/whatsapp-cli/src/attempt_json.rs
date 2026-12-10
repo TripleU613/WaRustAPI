@@ -3,7 +3,36 @@
 //! `GET /v1/signup/status` store route.
 
 use whatsapp_api::Error;
-use whatsapp_api::registration::RegistrationAttempt;
+use whatsapp_api::registration::{
+    BlockedReason, RegistrationAttempt, RegistrationState, wire::RegistrationResponseReason,
+};
+
+/// Surface the saved server disposition without inferring why it was selected.
+/// APK 2.26.43.72 VerifyPhoneNumber.A5n labels the corresponding UI branch
+/// server-send-blocked. The title and body are presentation, not a retry timer.
+#[derive(serde::Serialize)]
+pub(crate) struct RegistrationBlock {
+    reason: &'static str,
+    pub(crate) http_status: Option<u16>,
+    pub(crate) not_before_unix_ms: Option<i64>,
+}
+
+pub(crate) fn registration_block(reason: &BlockedReason) -> Option<RegistrationBlock> {
+    let BlockedReason::ServerRefused {
+        http_status,
+        reason: Some(RegistrationResponseReason::Blocked),
+        not_before,
+        ..
+    } = reason
+    else {
+        return None;
+    };
+    Some(RegistrationBlock {
+        reason: "blocked",
+        http_status: *http_status,
+        not_before_unix_ms: not_before.map(|timestamp| timestamp.as_millis()),
+    })
+}
 
 /// Fields of a saved attempt that must never be printed: the phone number, and
 /// the consent context's intermediate login, opaque pending selector and parent
@@ -41,6 +70,11 @@ pub(crate) fn redact_attempt(value: &mut serde_json::Value) {
 pub(crate) fn redacted(attempt: &RegistrationAttempt) -> Result<serde_json::Value, Error> {
     let mut value = serde_json::to_value(attempt)
         .map_err(|e| Error::invalid("registration_attempt", format!("not serialisable: {e}")))?;
+    if let RegistrationState::Blocked { reason } = &attempt.state
+        && let Some(block) = registration_block(reason)
+    {
+        value["registration_block"] = serde_json::json!(block);
+    }
     redact_attempt(&mut value);
     Ok(value)
 }
@@ -48,6 +82,40 @@ pub(crate) fn redacted(attempt: &RegistrationAttempt) -> Result<serde_json::Valu
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn registration_block_reports_only_the_recognized_refusal_and_saved_wait() {
+        use whatsapp_api::model::time::Timestamp;
+
+        for (http_status, not_before) in [
+            (Some(200), None),
+            (Some(429), Some(Timestamp(1234))),
+            (None, None),
+        ] {
+            let reason = BlockedReason::ServerRefused {
+                code: None,
+                http_status,
+                reason: Some(RegistrationResponseReason::Blocked),
+                not_before,
+            };
+            let block = serde_json::json!(registration_block(&reason).unwrap());
+            assert_eq!(block["reason"], "blocked");
+            assert_eq!(block["http_status"], serde_json::json!(http_status));
+            assert_eq!(
+                block["not_before_unix_ms"],
+                serde_json::json!(not_before.map(|t| t.as_millis()))
+            );
+        }
+        assert!(
+            registration_block(&BlockedReason::ServerRefused {
+                code: Some(403),
+                http_status: Some(403),
+                reason: None,
+                not_before: None,
+            })
+            .is_none()
+        );
+    }
 
     /// A saved attempt's JSON keeps its state and history but never the
     /// phone number; available without experimental features.

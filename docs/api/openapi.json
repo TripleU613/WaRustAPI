@@ -2704,12 +2704,25 @@
         "x-transport": ["cli", "http"],
         "x-live": false
       },
+      "RegistrationBlockDiagnostic": {
+        "type": "object",
+        "required": ["reason", "http_status", "not_before_unix_ms"],
+        "properties": {
+          "reason": {"type": "string", "enum": ["blocked"]},
+          "http_status": {"type": ["integer", "null"]},
+          "not_before_unix_ms": {"type": ["integer", "null"]}
+        },
+        "description": "Present for an explicitly recognized server reason blocked. Null values mean the HTTP status or retry time is absent in the saved result. The server's underlying decision is unknown."
+      },
       "RegistrationStep": {
         "type": "object",
         "required": [
           "state"
         ],
         "properties": {
+          "registration_block": {
+            "$ref": "#/components/schemas/RegistrationBlockDiagnostic"
+          },
           "state": {
             "type": "string",
             "enum": [
@@ -2769,6 +2782,9 @@
           "history_len"
         ],
         "properties": {
+          "registration_block": {
+            "$ref": "#/components/schemas/RegistrationBlockDiagnostic"
+          },
           "id": {
             "type": "string",
             "description": "Unique attempt identifier"
@@ -12429,6 +12445,7 @@
         "summary": "Request a code or resume an existing attempt; no automatic retries",
         "description": "Initiates or resumes a registration attempt. Requests a verification code via the specified method (sms or voice). Contacts WhatsApp servers. Waits (2026-10-13): on sent, the handle keeps the longer of the method's wait (sms_wait or voice_wait) and retry_after; a refusal that sets a cooldown keeps the longest SMS, voice or (since 2026-10-13) email wait it carries. Not-sent requests (2026-10-13, offline): a request that could not be built (for example a config edited since the attempt froze it) or whose connection failed before any byte was written returns error RequestNotSent and restores the attempt's state before the reservation (a fresh begin returns to unregistered, which the next begin resumes with the same attempt and keys; a resend keeps its pending challenge and method; a submission returns to its challenge; a consent reservation is released; the code-request one-shots, meaning the diagnostics, corrections and resume-preflight, put back the saved request material their reservation replaced, such as a corrected token, and release their latch in the same transaction) instead of recording an unknown outcome. Any other failure may have reached the server and still records outcome_unknown. Review corrections (2026-10-13, offline): once a /v2/exist preflight has been sent in the same step, a later failure records outcome_unknown, never RequestNotSent; the lab transport's own field-patch or encryption failures count as not sent. Evidence docs/protocol/registration-safety-audit.md. Store creation (2026-10-13): begin no longer creates a missing store unless --create-store is given; the refusal names --profile and --create-store. Evidence docs/protocol/registration-safety-audit.md. Store ownership (2026-10-13, review correction): a store records the number it was created for (accounts new and begin --create-store write it). begin on a store that holds no attempt requires that record to name the config's number: an unclaimed store, such as an empty one another command created, needs --create-store, which claims it; another number's store is refused. A store with an attempt is left to the library, which refuses another number's or profile's attempt. Exact restore (2026-10-13, second review): the attempt written back is the exact copy from before the reservation, history included, so a request that never left adds no history and is not counted as a preparation (code_preparation_count, the preflight's client_metrics.attempts). Resume method (2026-10-13): resuming an elapsed cooldown or a first attempt that never left with a method other than the attempt's is refused, naming the saved method; it used to send with the saved method silently. Configured fields.code_bytes.client_metrics for ordinary SMS/voice code requests must be a JSON object; attempts is refreshed from complete saved preparation history (not delivery count), preserving other properties. Malformed metrics or incomplete history refuse before I/O. No metrics field is injected when absent; email_otp and explicit diagnostic overrides keep their existing behavior. Offline verified; delivery improvement is unverified.",
         "operationId": "labSignupBegin",
+        "x-registration-block": "JSON output includes registration_block for an explicit blocked refusal. The result schema retains the server HTTP status and any recorded retry time. See docs/protocol/registration-block-screen.md.",
         "x-cli": "whatsapp-cli lab-signup begin",
         "x-transport": [
           "cli"
@@ -13602,6 +13619,7 @@
         "summary": "Local status only: sends no request",
         "description": "Shows the current registration attempt status from local state. Offline operation; does not contact WhatsApp. JSON output redaction (2026-10-13): besides the phone number, the consent context's registration_login, pending selector and parent_consent_url are replaced with <redacted> at any depth (null stays null); they were printed before. Evidence docs/protocol/registration-safety-audit.md. Served (2026-10-13) as an opt-in store route: serve --store-routes answers GET /v1/signup/status, under the store bearer token, with the same redacted JSON as lab-signup status --json (phone, consent registration_login, pending selector and parent_consent_url replaced by <redacted> at any depth), or JSON null when the store holds no attempt. It shows the saved attempt whichever profile created it and needs no request config.",
         "operationId": "labSignupStatus",
+        "x-registration-block": "JSON output includes registration_block for an explicit blocked refusal. The result schema retains the server HTTP status and any recorded retry time. See docs/protocol/registration-block-screen.md.",
         "x-cli": "whatsapp-cli lab-signup status",
         "x-transport": [
           "cli",

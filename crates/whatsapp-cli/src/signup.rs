@@ -441,11 +441,7 @@ pub(super) async fn run(
         Action::Status => {
             match service.current().await? {
                 Some(attempt) if cli.json => {
-                    // Full record including the transition history, redacted.
-                    let mut value = serde_json::to_value(&attempt).map_err(|e| {
-                        Error::invalid("lab_signup", format!("attempt is not serialisable: {e}"))
-                    })?;
-                    crate::attempt_json::redact_attempt(&mut value);
+                    let value = crate::attempt_json::redacted(&attempt)?;
                     println!(
                         "{}",
                         serde_json::to_string_pretty(&value)
