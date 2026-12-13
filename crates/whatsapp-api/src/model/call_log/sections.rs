@@ -13,6 +13,19 @@ pub enum CallDay {
     Date(i64),
 }
 
+impl CallDay {
+    // Fil.emit 0774..07cc and DlC.A0O 0392..03fa use a fixed day and Java long overflow.
+    pub(super) fn resolve(t: i64, mut is_today: impl FnMut(i64) -> bool) -> Self {
+        if is_today(t) {
+            Self::Today
+        } else if is_today(t.wrapping_add(86_400_000)) {
+            Self::Yesterday
+        } else {
+            Self::Date(t)
+        }
+    }
+}
+
 /// A rendered heading or a zero-based position in the original snapshot.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum CallListItem {
@@ -57,14 +70,7 @@ impl CallListSnapshot<&CallHistoryRow> {
                 continue;
             }
             let t = row.timestamp_ms?;
-            // Fil.emit 0774..07cc adds a fixed day with Java long overflow.
-            let day = if is_today(t) {
-                CallDay::Today
-            } else if is_today(t.wrapping_add(86_400_000)) {
-                CallDay::Yesterday
-            } else {
-                CallDay::Date(t)
-            };
+            let day = CallDay::resolve(t, &mut is_today);
             let key = label(day);
             let pos = *positions.entry(key.clone()).or_insert_with(|| {
                 groups.push((key, Vec::new()));

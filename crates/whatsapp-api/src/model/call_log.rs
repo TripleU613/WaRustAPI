@@ -1,4 +1,6 @@
 //! Private Android call log metadata, separate from local calling state.
+mod binding;
+pub use binding::{CallRowBackground, CallRowBinding, CallRowStyle, DurationPosition};
 mod items;
 pub use items::CallLogItem;
 mod sources;

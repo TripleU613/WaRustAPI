@@ -1,0 +1,24 @@
+# APK-derived structural disassembly: LX/DlC;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A01(ZLZ) flags=0x19 registers=3
+  # full signature: LX/DlC;->A01(LX/DlC;Z)Z
+  0000..0004 op=54 iget-object v1, v1, LX/DlC;->A09:LX/00p;
+  0004..000a op=71 invoke-static {v1}, LX/2L6;->A14(LX/00p;)LX/15i;
+  000a..000c op=0c move-result-object v0
+  000c..0012 op=6e invoke-virtual {v0}, LX/15i;->A0D()Z
+  0012..0014 op=0a move-result v0
+  0014..0018 op=39 if-nez v0, +0x4
+  0018..001c op=38 if-eqz v2, +0xd
+  001c..0022 op=71 invoke-static {v1}, LX/2L9;->A08(LX/00p;)Landroid/view/View;
+  0022..0024 op=0c move-result-object v0
+  0024..0028 op=1f check-cast v0, Lcom/whatsapp/ui/coreui/components/SelectionCheckView;
+  0028..002c op=55 iget-boolean v1, v0, Lcom/whatsapp/ui/coreui/components/SelectionCheckView;->A0D:Z
+  002c..002e op=12 const/4 v0, #0x1
+  002e..0032 op=33 if-ne v1, v2, +0x3
+  0032..0034 op=12 const/4 v0, #0x0
+  0034..0036 op=0f return v0
+  # exception table: 0 try range(s)
+.end method

@@ -1,3 +1,5 @@
+**Call row binding (2026-12-13, offline).** [Saved call details](docs/protocol/call-log.md#binding-call-details-to-a-row) now expose time and caller composition, duration placement, background, clickability and recycled check state. Device-local formatting remains caller-supplied.
+
 **Call log items (2026-12-13, offline).** [English detail rows](docs/protocol/call-log.md#assembling-call-log-items) combine the label, icon, time, duration, usage, caller and notice. Selection refresh changes only membership and clickability. Handset rendering remains unverified.
 
 **Stored call details (2026-12-13, offline).** [CallDetailRows](docs/protocol/call-log.md#reading-the-call-detail-list-from-local-storage) connects the same-account read transaction to call-list filtering and date sections. Chat mapping and message joins are supplied by the caller.

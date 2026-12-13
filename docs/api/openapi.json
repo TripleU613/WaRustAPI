@@ -2581,6 +2581,20 @@
       "description": "Report the saved call clock path without exposing the timestamp."
     },
     {
+      "symbol": "whatsapp_api::model::call_log::CallLogItem::bind",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Use CallRowStyle font_scale, wds_list_item and optional check to return duration (Hidden, Inline or Alternate), show_data, show_notice, clickable, long_clickable, optional update_check and background (Clear, Selectable, Selected or Platform)."
+    },
+    {
+      "symbol": "whatsapp_api::model::call_log::CallLogItem::secondary_line",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Compose private time, caller or link day text from language, property_40cd, time formatter, is_today predicate, label formatter and directional wrap callback. Missing time returns no line."
+    },
+    {
       "symbol": "whatsapp_api::model::call_log::CallListSnapshot::items_en",
       "x-cli": null,
       "x-transport": ["library"],

@@ -1070,3 +1070,43 @@ Existing text allocations survive selection changes.
 
 **Unknown.** The final theme colors, localized resources beyond the
 available English labels, and click handling on a handset remain unverified.
+
+### Binding call details to a row
+
+**Confirmed, Android 2.26.43.72.** [DlC.A0O](apk/2.26.43.72-call-row-binding/bind.txt)
+021e–027c formats FCa.A02 with DateUtils.formatDateTime flag 1. With a
+nonempty caller, the time precedes the caller. Otherwise 0372–040e checks
+for a link and property 0x40cd. When both hold, a day label precedes the
+time. The label uses DxN.A01 and the same fixed-day addition as the
+[date sections](#call-detail-date-sections). Other rows show only the time.
+This matters around midnight because a non-link row can have an adjusted
+FCa.A02 even though its section uses the original timestamp.
+
+[CGY.A01](apk/2.26.43.72-call-row-binding/join.txt) calls
+[CGY.A00](apk/2.26.43.72-call-row-binding/separator.txt) with a spaced
+bullet. The language strings ar, fa and ur substitute a spaced em dash.
+[0Fc.A0P](apk/2.26.43.72-call-row-binding/wrap.txt) runs on each component
+before joining. It delegates to [0PY.A04](apk/2.26.43.72-call-row-style/bidi.txt)
+and [A03](apk/2.26.43.72-call-row-style/direction.txt).
+
+At 010c–020a a duration moves from A04 to A06 only for outgoing calls
+with a duration, result other than 5 and fontScale strictly greater than
+1.0. [3q3.A07](apk/2.26.43.72-call-row-binding/visibility.txt) maps a
+missing value to GONE (8). At 027c–0372 the notice views update together.
+A0C controls the short click listener. Both paths install the long-click
+listener. [DlC.A01](apk/2.26.43.72-call-row-binding/check.txt) skips a
+deselected [uninflated view](apk/2.26.43.72-call-row-style/is_inflated.txt)
+and updates an existing check only when its value differs.
+[DlC.A00](apk/2.26.43.72-call-row-style/background.txt) clears an
+unselected nonclickable background first, then checks platform styling,
+selection color and the [theme default](apk/2.26.43.72-call-row-style/default.txt).
+The normal bind passes false for animation.
+
+**Inferred Rust integration.** CallLogItem::bind returns decisions for an
+ordinary bind. CallLogItem::secondary_line accepts the device time formatter,
+calendar predicate, date labels and direction wrapper as inputs. A missing
+clock leaves the line unresolved. The composed text can contain private
+names and is never added to the redacted Debug output.
+
+**Unknown.** Device-local time text, directional wrapping, theme resolution,
+animation timing and actual click actions remain unverified.
