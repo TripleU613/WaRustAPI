@@ -2276,6 +2276,33 @@
       "description": "Treat view-once or expired parents as unavailable. Timed parents need a positive server timestamp at or before the local clock. Supported journal edits preserve surviving choice IDs and exclude removed selections. Read a retained plain or extended direct or incoming group poll and personal quiz feedback together. Returns ordered rows with id, votes, progress, optional checked (personal selection) and optional feedback. A resolved withdrawal leaves every row unchecked. Unknown personal membership leaves checked absent on regular polls without suppressing observed counts. Before any resolved ballot, visible options show local zero counts and zero progress. PollResults::read still requires a recorded tally. Unsupported parents, stale creations, ambiguous labels or unresolved quiz feedback return None."
     },
     {
+      "symbol": "whatsapp_api::store::poll::QuizChoice::from_membership",
+      "x-cli": "poll-display",
+      "x-transport": [
+        "library",
+        "cli"
+      ],
+      "x-live": false,
+      "description": "Map an optional personal membership bit and answer flag to the five Android quiz feedback states. No selection hides correctness."
+    },
+    {
+      "symbol": "whatsapp_api::store::poll::QuizChoice::newsletter_drawable",
+      "x-cli": "poll-display",
+      "x-transport": [
+        "library",
+        "cli"
+      ],
+      "x-live": false,
+      "description": "Return the Android 2.26.43.72 checkbox drawable ID for the newsletter quiz branch with EEC present and 7KM.A0t false. No image lookup or tinting."
+    },
+    {
+      "symbol": "whatsapp_api::store::poll::PollDisplayRow::checkbox_enabled",
+      "x-cli": "poll-display",
+      "x-transport": ["library", "cli"],
+      "x-live": false,
+      "description": "Use 18c.A00 and the binding viewer. Regular rows require state zero. Quizzes additionally require a newsletter viewer without active manager status. This describes the checkbox widget only."
+    },
+    {
       "symbol": "whatsapp_api::store::poll::PollDisplayRow::bind",
       "x-cli": null,
       "x-transport": ["library"],
@@ -23236,6 +23263,198 @@
           "whatsapp_api::transport::messaging::key_request_many_with_identity_changes",
           "whatsapp_api::transport::messaging::key_request_many_with_pq_upgrade"
         ]
+      }
+    },
+    "/v1/diagnostics/poll-display": {
+      "post": {
+        "tags": [
+          "Messages"
+        ],
+        "summary": "Preview poll option displays offline",
+        "description": "CLI only. Positions start at one. Regular rows have null checked. Unanswered quizzes hide feedback and leave rows unchecked. Supply --quiz, --selected and --correct together for one synthetic answer. Both positions must be within the provided counts. Hidden counts yield null votes and zero progress. Enabled describes the checkbox only. No account store or network access.",
+        "operationId": "pollDisplay",
+        "x-library": [
+          "whatsapp_cli::poll_display::Preview::run",
+          "whatsapp_api::store::poll::display::PollDisplayRow::bind",
+          "whatsapp_api::store::poll::display::PollDisplayRow::checkbox_enabled",
+          "whatsapp_api::store::poll::ballots::quiz::QuizChoice::from_membership",
+          "whatsapp_api::store::poll::ballots::quiz::QuizChoice::newsletter_drawable"
+        ],
+        "x-cli": "whatsapp-cli poll-display",
+        "x-transport": [
+          "cli"
+        ],
+        "x-live": false,
+        "parameters": [
+          {
+            "name": "counts",
+            "in": "query",
+            "description": "Comma-separated signed vote counts in option order.",
+            "required": true,
+            "schema": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "integer",
+                "format": "int32"
+              }
+            },
+            "explode": false
+          },
+          {
+            "name": "state",
+            "in": "query",
+            "description": "Android 18c.A00 state.",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 0
+            }
+          },
+          {
+            "name": "quiz",
+            "in": "query",
+            "description": "Preview an unanswered quiz.",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false
+            }
+          },
+          {
+            "name": "newsletter",
+            "in": "query",
+            "description": "Viewer role. Omit for ordinary chats.",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "guest",
+                "subscribed",
+                "admin",
+                "owner"
+              ]
+            }
+          },
+          {
+            "name": "deleted",
+            "in": "query",
+            "description": "Deleted local record. Requires newsletter.",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false
+            }
+          },
+          {
+            "name": "selected",
+            "in": "query",
+            "description": "One-based selected position in counts. Requires quiz and the other answer position.",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          {
+            "name": "correct",
+            "in": "query",
+            "description": "One-based correct position in counts. Requires quiz and the other answer position.",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          {
+            "name": "checked",
+            "in": "query",
+            "description": "One-based positions in regular polls, within counts. Comma-separated. Conflicts with quiz and withdrawn.",
+            "required": false,
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "minItems": 1,
+              "items": {
+                "type": "integer",
+                "minimum": 1
+              }
+            }
+          },
+          {
+            "name": "withdrawn",
+            "in": "query",
+            "description": "Known empty personal ballot. Conflicts with quiz and checked.",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Ordered rows with --json",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "position": {
+                        "type": "integer"
+                      },
+                      "votes": {
+                        "type": [
+                          "integer",
+                          "null"
+                        ]
+                      },
+                      "progress": {
+                        "type": "integer"
+                      },
+                      "checked": {
+                        "type": [
+                          "boolean",
+                          "null"
+                        ]
+                      },
+                      "enabled": {
+                        "type": "boolean"
+                      },
+                      "feedback": {
+                        "type": "string",
+                        "description": "Present only on quiz rows.",
+                        "enum": [
+                          "hidden",
+                          "selected_correct",
+                          "selected_incorrect",
+                          "unselected_correct",
+                          "unselected_incorrect"
+                        ]
+                      },
+                      "newsletter_drawable": {
+                        "type": "string",
+                        "pattern": "^0x[0-9a-f]{8}$",
+                        "description": "Android 2.26.43.72 resource reference for newsletter quizzes when the viewer is not an active manager. Assumes EEC present. No bitmap data."
+                      }
+                    },
+                    "required": [
+                      "position",
+                      "votes",
+                      "progress",
+                      "checked",
+                      "enabled"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
       }
     },
     "/v1/diagnostics/fingerprint-display": {

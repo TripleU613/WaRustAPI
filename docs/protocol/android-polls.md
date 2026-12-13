@@ -424,3 +424,77 @@ identity loss, restored quiz feedback after reopening and withdrawal.
 An accepted replacement option follows the reconciled personal selection.
 **Unknown.** Handset rendering and the freshness of remote ballots remain
 unverified.
+
+## Poll checkbox state
+
+**Confirmed static, Android 2.26.43.72.** [Dpl.A0H](apk/2.26.43.72-poll-progress/maximum.txt)
+at 024e..025a passes 18c.A00 through [2LD.A1I](apk/2.26.43.72-poll-displaced/same-row.txt).
+That helper returns true only for zero. Argument v27 of the range at
+027e maps to v35 in [DpU.A09](apk/2.26.43.72-poll-progress/progress.txt).
+At 002c and 01b4..01c2 it supplies the first CheckBox.setEnabled call.
+Only a quiz reaches the second call at 01c6..01d8. It combines isEnabled
+with v16, the resolved newsletter whose 7KM.A0t is false. Selection
+independently reaches setChecked at 0322..032c.
+
+**Inferred Rust mapping, offline.** PollDisplayRow::checkbox_enabled
+takes the same viewer used for binding and the integer poll state.
+At zero an ordinary poll enables the checkbox. A quiz enables it for
+guest and subscribed newsletter viewers and for deleted newsletter
+records, including a deleted manager. An ordinary chat or an active
+manager gets a disabled quiz checkbox. Nonzero state disables both.
+These are widget properties. Tap callbacks have their own guards.
+
+Run `whatsapp-cli --json poll-display --counts 2,3 --quiz --newsletter guest`
+to inspect an unanswered quiz. Omit `--newsletter guest` for a regular
+chat. Options are numbered from one in input order. Supplied counts
+represent synthetic rows. Neither preview opens an account store.
+
+**Unknown.** The actual state of a live poll, handset interaction and
+newsletter ingestion remain unverified.
+
+## Answered quiz rows
+
+**Confirmed static, Android 2.26.43.72.** The [quiz feedback](apk/2.26.43.72-quiz-feedback/bind.txt)
+states feed [DpU.A09](apk/2.26.43.72-poll-progress/progress.txt).
+At 01d8..01e4 the newsletter branch requires 7KM.A0t false and a non-null
+EEC argument. DpZ picks its drawable immediately at 01e8. The other
+states branch to 05d0..0610 and return to the B25.A00 lookup at 01ee.
+
+| Feedback | Condition | Drawable ID |
+|---|---|---|
+| DpZ | No active selection | `0x7f080778` |
+| DpY | Selected incorrect | `0x7f080545` |
+| DpX | Unselected incorrect | `0x7f080776` |
+| DpW | Selected correct | `0x7f080570` |
+| DpV | Unselected correct, remaining case | `0x7f080775` |
+
+**Inferred Rust mapping.** QuizChoice::from_membership distinguishes
+a missing ballot from an unselected row on an active ballot. Both the
+journal reader and the preview use this mapping. In the preview, positions
+are one-based and refer to supplied option order. With no selection the
+answer remains hidden. With an answer the newsletter counts are visible.
+The JSON resource reference assumes EEC is present for this preview.
+It is scoped to this APK build.
+
+```sh
+whatsapp-cli --json poll-display --counts 3,2,1 --quiz --selected 1 --correct 2 --newsletter guest
+```
+
+**Unknown.** The preview does not establish whether EEC exists on a
+particular handset or how the theme renders the final tinted drawable.
+
+## Regular poll preview
+
+**Confirmed static, Android 2.26.43.72.** [Dpl.A0H](apk/2.26.43.72-quiz-feedback/bind.txt)
+at 01e6..020a checks each option ID against the personal ballot.
+[DpU.A09](apk/2.26.43.72-poll-progress/progress.txt) at 0322..032c
+binds the resulting boolean independently of the option count.
+
+**Inferred Rust mapping, offline.** The preview uses one-based positions
+for the supplied rows. `poll-display --counts 2,3,1 --checked 3,1`
+checks the first and last rows without changing their order or counts.
+Omit both ballot flags for unknown membership, or use `--withdrawn`
+to model a known empty ballot. Duplicate and out-of-range positions are
+CLI errors. For synthetic negative counts, `--counts -2,3` and
+`--counts=-2,3` both show a zero label on the first option.
+No ballot is written. Remote vote state remains unknown.

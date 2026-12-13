@@ -1,3 +1,9 @@
+**Personal poll previews (2026-12-13, offline).** [Regular polls](docs/protocol/android-polls.md#regular-poll-preview) accept multiple checked positions or a known empty ballot. A signed first count works with either CLI spelling.
+
+**Answered quizzes (2026-12-13, offline).** [Quiz feedback](docs/protocol/android-polls.md#answered-quiz-rows) shares one membership rule across the journal and `poll-display`. The preview accepts one-based `--selected` and `--correct` positions with `--quiz`.
+
+**Poll checkbox binding (2026-12-13, offline).** [Poll display](docs/protocol/android-polls.md#poll-checkbox-state) now distinguishes enabled and checked states. `poll-display` previews counts, progress and checkbox state using supplied values.
+
 **Poll visibility (2026-12-13, offline).** [Journal poll views](docs/protocol/poll-results.md#journal-poll-lifetime) withhold view-once and expired parents. Existing local child acknowledgements retain their independent settlement checks.
 
 **Call display deadlines (2026-12-13, offline).** [Timed reports and quotes](docs/protocol/call-log.md#timed-call-reports-and-quotes) disappear from call views at the host deadline. Independent local call history remains available. Native call-specific behavior remains unverified.

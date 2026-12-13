@@ -14,6 +14,26 @@ Generated from the command definitions by the `cli_reference_is_current` test; r
 | --json | JSON | no |  |  | `true`, `false` | Machine-readable JSON output where available |
 
 
+## whatsapp-cli poll-display
+
+Preview ordinary poll or quiz rows offline from supplied counts
+
+```
+Usage: whatsapp-cli poll-display [OPTIONS]...
+```
+
+| Flag | Value | Required | Default | Env | Values | Help |
+|------|-------|----------|---------|-----|--------|------|
+| --counts | COUNTS | yes |  |  |  | Signed counts in option order, separated by commas |
+| --state | STATE | no | `0` |  |  | Android 18c.A00 poll state. Zero enables the base checkbox |
+| --quiz | QUIZ | no |  |  | `true`, `false` | Preview quiz rows. With no selection the answer stays hidden |
+| --selected | SELECTED | no |  |  |  | One-based selected quiz option. Supply with --correct and --quiz |
+| --correct | CORRECT | no |  |  |  | One-based correct quiz option. Supply with --selected and --quiz |
+| --checked | CHECKED | no |  |  |  | One-based checked positions for a regular poll, separated by commas |
+| --withdrawn | WITHDRAWN | no |  |  | `true`, `false` | Preview a regular poll with a known empty personal ballot |
+| --newsletter | NEWSLETTER | no |  |  | `guest`, `subscribed`, `admin`, `owner` | Newsletter role. Omit for an ordinary chat |
+| --deleted | DELETED | no |  |  | `true`, `false` | Treat the newsletter record as deleted |
+
 ## whatsapp-cli fingerprint-display
 
 Compute native fingerprint displays from explicit private inputs (offline; no verification)

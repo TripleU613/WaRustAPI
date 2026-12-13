@@ -29,6 +29,14 @@ impl std::fmt::Debug for PollDisplayRow {
 }
 
 impl PollDisplayRow {
+    /// Android checkbox enabled state. Use the same viewer as for binding.
+    /// This is independent of actual tap handling or ballot eligibility.
+    pub fn checkbox_enabled(&self, state: i32, viewer: Option<NewsletterViewer>) -> bool {
+        // Android 2.26.43.72 Dpl.A0H 024e..025a passes 2LD.A1I(18c.A00)
+        // as v35. DpU.A09 01b4..01d8 applies the extra quiz-only AND.
+        state == 0 && (self.feedback.is_none() || viewer.is_some_and(|v| !v.is_active_manager()))
+    }
+
     /// Bind ordered (option ID, F1C.A00) rows. Supply feedback for quizzes
     /// in the same order and a viewer only for a resolved NewsletterInfo.
     pub fn bind(
@@ -193,4 +201,35 @@ fn newsletter_quiz_count_visibility() {
     assert_eq!(rows[0].checked, None);
     assert_eq!(rows[0].votes, Some(0));
     assert_eq!(rows[0].progress, 0);
+}
+
+#[test]
+fn checkbox_binding_is_independent_of_count_visibility() {
+    use super::NewsletterRole::*;
+    for role in [
+        None,
+        Some(Guest),
+        Some(Subscribed),
+        Some(Admin),
+        Some(Owner),
+    ] {
+        for deleted in [false, true] {
+            let viewer = role.map(|role| NewsletterViewer { role, a0q: deleted });
+            for choice in [
+                None,
+                Some(QuizChoice::Hidden),
+                Some(QuizChoice::SelectedCorrect),
+            ] {
+                let quiz = choice.map(|c| QuizFeedback { choices: vec![c] });
+                let rows = PollDisplayRow::bind(&[(1, 9)], quiz.as_ref(), viewer).unwrap();
+                let enabled = choice.is_none()
+                    || matches!(role, Some(Guest | Subscribed))
+                    || (role.is_some() && deleted);
+                assert_eq!(rows[0].checkbox_enabled(0, viewer), enabled);
+                for state in [-1, 1, i32::MAX] {
+                    assert!(!rows[0].checkbox_enabled(state, viewer));
+                }
+            }
+        }
+    }
 }

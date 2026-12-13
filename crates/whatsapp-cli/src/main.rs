@@ -37,6 +37,7 @@ mod media;
 mod outbox_send;
 #[cfg(feature = "experimental-transport")]
 mod peer_verification;
+mod poll_display;
 mod profiles;
 #[cfg(feature = "experimental-signup")]
 mod signup;
@@ -163,6 +164,8 @@ impl Cli {
 
 #[derive(Subcommand)]
 enum Cmd {
+    /// Preview ordinary poll or quiz rows offline from supplied counts.
+    PollDisplay(poll_display::Preview),
     /// Compute native fingerprint displays from explicit private inputs (offline; no verification).
     FingerprintDisplay {
         /// Private JSON with normalized display identifiers and raw public key inventories.
@@ -2019,6 +2022,7 @@ fn print_step(step: &RegistrationStep, json: bool) {
 
 async fn run(cli: Cli) -> Result<(), Error> {
     match &cli.cmd {
+        Cmd::PollDisplay(preview) => preview.run(cli.json),
         Cmd::FingerprintDisplay {
             config,
             qr_version,

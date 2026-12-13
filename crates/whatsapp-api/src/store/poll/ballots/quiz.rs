@@ -30,6 +30,34 @@ pub enum QuizChoice {
     /// DpX.
     UnselectedIncorrect,
 }
+impl QuizChoice {
+    /// Bind one row from a resolved personal ballot. None means there is
+    /// no active selection on any row. Some(false) means another row was chosen.
+    pub fn from_membership(selected: Option<bool>, correct: bool) -> Self {
+        // Android 2.26.43.72 Dpl.A0H 01e6..023c and 028c..02b2.
+        match (selected, correct) {
+            (None, _) => Self::Hidden,
+            (Some(true), true) => Self::SelectedCorrect,
+            (Some(true), false) => Self::SelectedIncorrect,
+            (Some(false), true) => Self::UnselectedCorrect,
+            (Some(false), false) => Self::UnselectedIncorrect,
+        }
+    }
+
+    /// Android 2.26.43.72 drawable ID only for the newsletter quiz branch
+    /// where 7KM.A0t is false and the EEC argument is present.
+    pub fn newsletter_drawable(self) -> u32 {
+        // DpU.A09 01d8..01f4 and 05d0..0610, before applying any tint.
+        match self {
+            Self::Hidden => 0x7f08_0778,
+            Self::SelectedIncorrect => 0x7f08_0545,
+            Self::UnselectedIncorrect => 0x7f08_0776,
+            Self::SelectedCorrect => 0x7f08_0570,
+            Self::UnselectedCorrect => 0x7f08_0775,
+        }
+    }
+}
+
 impl std::fmt::Debug for QuizChoice {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         f.write_str("QuizChoice([redacted])")
@@ -155,29 +183,20 @@ pub(in crate::store::poll) fn feedback(
     poll: &AndroidPoll,
     selected: &std::collections::BTreeSet<String>,
 ) -> Option<QuizFeedback> {
-    use QuizChoice::*;
     // F1C.A01 is a row ID. Exact labels can stand in only when unique.
     let names: std::collections::BTreeSet<_> = poll.options.iter().map(|o| &o.name).collect();
     if names.len() != poll.options.len() || poll.options.iter().filter(|o| o.correct).count() != 1 {
         return None;
     }
-    if selected.is_empty() {
-        return Some(QuizFeedback {
-            choices: vec![Hidden; poll.options.len()],
-        });
-    };
     if selected.iter().any(|label| !names.contains(label)) {
         return None;
     }
-    // Dpl.A0H 01e6..023c and 028c..02b2.
     let choices = poll
         .options
         .iter()
-        .map(|o| match (selected.contains(&o.name), o.correct) {
-            (true, true) => SelectedCorrect,
-            (true, false) => SelectedIncorrect,
-            (false, true) => UnselectedCorrect,
-            (false, false) => UnselectedIncorrect,
+        .map(|o| {
+            let membership = (!selected.is_empty()).then(|| selected.contains(&o.name));
+            QuizChoice::from_membership(membership, o.correct)
         })
         .collect();
     Some(QuizFeedback { choices })
