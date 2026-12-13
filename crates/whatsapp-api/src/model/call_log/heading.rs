@@ -84,6 +84,42 @@ impl CallHistoryRow {
     }
 }
 
+/// A05 01d4..01fc and 0242..0298, a separate explanation below the heading.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, serde::Serialize)]
+pub struct CallNotice {
+    /// Default resource text.
+    pub text: &'static str,
+    /// Drawable resource ID in Android 2.26.43.72.
+    pub icon: &'static str,
+    /// True when this explanation requires property 0x18a3.
+    pub requires_18a3: bool,
+}
+
+impl CallHistoryRow {
+    /// Return a candidate explanation. Missing mode is distinguishable via notification_checks.
+    pub fn notice(&self) -> Option<CallNotice> {
+        let checks = self.notification_checks();
+        // A05 01e6 is also the target of the backward jumps at 0264 and 0292.
+        let common = "0x7f080df7";
+        let (text, icon, requires_18a3) = if checks.missed_privacy {
+            ("Unknown caller", common, false) // 0x7f120c5d
+        } else if checks.missed_app_or_calls_disabled? {
+            ("Notifications off", common, true) // 0x7f120c59
+        } else if checks.missed_dnd? {
+            (r#"While in "Do Not Disturb""#, "0x7f080d86", false) // 0x7f120c5b
+        } else if checks.missed_group_disabled? {
+            ("Muted by group setting", common, false) // 0x7f120bdc
+        } else {
+            return None;
+        };
+        Some(CallNotice {
+            text,
+            icon,
+            requires_18a3,
+        })
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::super::{
@@ -170,5 +206,50 @@ mod tests {
             r.result = result;
             assert_eq!(r.heading().unwrap().compact, "Missed");
         }
+    }
+    #[test]
+    fn notice_is_independent_of_link_heading_and_tracks_property() {
+        let mut r = row();
+        r.result = 2;
+        assert!(r.notice().is_none());
+        r.local.as_mut().unwrap().call_link = Some(LocalCallLink {
+            row_id: 1,
+            creator: None,
+        });
+        r.group = Some("group".into());
+        for (mode, text, icon, requires_18a3) in [
+            (
+                Mode::DisabledGroup,
+                "Muted by group setting",
+                "0x7f080df7",
+                false,
+            ),
+            (Mode::DisabledCalls, "Notifications off", "0x7f080df7", true),
+            (Mode::DisabledApp, "Notifications off", "0x7f080df7", true),
+            (
+                Mode::DoNotDisturb,
+                r#"While in "Do Not Disturb""#,
+                "0x7f080d86",
+                false,
+            ),
+        ] {
+            r.local.as_mut().unwrap().notification_mode = Some(mode);
+            r.offer_silence_reason = 0;
+            assert_eq!(
+                r.notice(),
+                Some(CallNotice {
+                    text,
+                    icon,
+                    requires_18a3
+                })
+            );
+            r.offer_silence_reason = 2;
+            assert_eq!(r.notice().unwrap().text, "Unknown caller");
+        }
+        r.key.from_me = true;
+        assert_eq!(r.notice(), None);
+        r.key.from_me = false;
+        r.result = 5;
+        assert_eq!(r.notice(), None);
     }
 }

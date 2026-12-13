@@ -2462,6 +2462,13 @@
       "description": "Evaluate incoming result, missed call and notification mode checks independently without modifying saved rows."
     },
     {
+      "symbol": "whatsapp_api::model::call_log::CallHistoryRow::notice",
+      "x-cli": "events --matched-calls --json",
+      "x-transport": ["library", "cli"],
+      "x-live": false,
+      "description": "Report the candidate notification explanation and icon independently of the call heading. Disabled app and call notifications require property 0x18a3."
+    },
+    {
       "symbol": "whatsapp_api::model::call_log::CallHistoryRow::heading",
       "x-cli": "events --matched-calls --json",
       "x-transport": ["library", "cli"],
@@ -16354,6 +16361,7 @@
               "display_duration",
               "outcome_4515_off",
               "outcome_4515_on",
+              "notice",
               "heading",
               "connected_participants",
               "participants_result_5_or_100",
@@ -16390,6 +16398,17 @@
                 "type": "integer"
               },
               "outcome_4515_off": {"enum": [null, "not_answered", "unavailable", "declined", "failed", "canceled"], "description": "Outgoing detail with property 0x4515 disabled."},
+              "notice": {
+                "type": ["object", "null"],
+                "description": "Candidate explanation. Null means no established notice. See notification_checks for unknown modes.",
+                "additionalProperties": false,
+                "required": ["text", "icon", "requires_18a3"],
+                "properties": {
+                  "text": {"type": "string"},
+                  "icon": {"enum": ["0x7f080df7", "0x7f080d86"]},
+                  "requires_18a3": {"type": "boolean", "description": "Only display when property 0x18a3 is enabled if true."}
+                }
+              },
               "heading": {
                 "type": ["object", "null"],
                 "description": "Default Android strings. A null property means fixed text. Null heading means insufficient local evidence.",

@@ -1,6 +1,6 @@
 //! Private Android call log metadata, separate from local calling state.
 mod heading;
-pub use heading::CallHeading;
+pub use heading::{CallHeading, CallNotice};
 mod participants;
 pub mod ranking;
 pub use participants::CallGroupChecks;

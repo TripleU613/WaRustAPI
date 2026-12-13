@@ -152,6 +152,8 @@ pub struct MatchedCallSummary {
     pub outcome_4515_on: Option<crate::model::call_log::CallOutcomeLabel>,
     /// Default call heading alternatives for the saved row.
     pub heading: Option<crate::model::call_log::CallHeading>,
+    /// Optional notification explanation with the Android property requirement.
+    pub notice: Option<crate::model::call_log::CallNotice>,
     /// Distinct participants with final result 5.
     pub connected_participants: usize,
     /// Distinct participants with final result 5 or 100.
@@ -208,6 +210,7 @@ impl MatchedCallSummary {
                     outcome_4515_off: row.outcome_label(false),
                     outcome_4515_on: row.outcome_label(true),
                     heading: row.heading_with_groups(group_checks),
+                    notice: row.notice(),
                     connected_participants,
                     participants_result_5_or_100,
                     group_checks,

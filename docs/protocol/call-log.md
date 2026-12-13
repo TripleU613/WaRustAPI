@@ -648,3 +648,23 @@ property selects expanded text unless the earlier disabled-notification rule win
 rendering have not been observed. The matched call JSON reports the alternatives.
 Rust returns null for a missed call without a mode when neither a link nor privacy
 has settled the heading. This preserves uncertainty about which label applies.
+
+## Missed call explanations
+
+**Confirmed, Android 2.26.43.72.** [CallLogActivityViewModel.A05](apk/2.26.43.72-call-duration/duration.txt)
+writes a separate pair into v32 at 01fa. The heading is already in v25.
+At 0232 both reach the FCa constructor. The branch at 01d4 checks A0X even
+for a link heading. Default strings were checked with aapt2 dump resources.
+
+| Predicate in order | Text | String | Drawable |
+|---|---|---|---|
+| A0X | Unknown caller | 0x7f120c5d | 0x7f080df7 |
+| A0a and property 0x18a3 | Notifications off | 0x7f120c59 | 0x7f080df7 |
+| A0Y | While in "Do Not Disturb" | 0x7f120c5b | 0x7f080d86 |
+| A0Z | Muted by group setting | 0x7f120bdc | 0x7f080df7 |
+
+The backward jumps at 0264 and 0292 share the icon load at 01e6.
+At 0294 the fallback clears the pair. **Unknown on device.** The active
+property and icon rendering remain unverified. A conditional candidate
+has `requires_18a3` set. A null candidate with missing mode leaves the
+explanation unresolved unless the earlier privacy predicate settled it.
