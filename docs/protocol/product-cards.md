@@ -66,4 +66,23 @@ positions. Keep titles and inline thumbnails. Remove BOZ.13 signedUrl
 locally and withhold the card on duplicate or concealed image bodies.
 Tests cover both positions together and inside a prior reply.
 **Unknown** whether Android strips the signed URL or displays the same
-snapshot. Interactive headers use a different outer path and remain unverified.
+snapshot. Interactive headers follow the separate path below.
+
+## Interactive reply snapshots
+
+**Confirmed static in Android 2.26.43.72.** [F3d.A0B](apk/2.26.43.72-quote-preview-cleanup/clean.txt)
+at 0d64..0d7c routes DiW.45 through [F3d.A03](apk/2.26.43.72-quote-interactive/clean.txt).
+It visits header media via [document](apk/2.26.43.72-quote-interactive/document.txt),
+[image](apk/2.26.43.72-quote-product/image.txt),
+[video](apk/2.26.43.72-quote-interactive/video.txt) and
+[product](apk/2.26.43.72-quote-product/clean.txt) branches at 0076, 01e6,
+0226 and 0258. Footer case 2 uses [audio](apk/2.26.43.72-quote-interactive/audio.txt)
+at 0100. The loop at 015a..01a2 rebuilds the list by applying A03 to each
+card. At 02ec it calls DWL.A00 on the interactive context.
+
+**Inferred local policy.** Saved replies retain card order and use the
+same media display projection as direct quotes. A card consumes one
+level of the shared depth limit. Conflicting header media or message
+variants withhold the snapshot. Other fields pass through unchanged.
+**Unknown** whether Android uses the same limits or renders the result
+identically. Offline tests exercise four ordered cards and a nested carousel.

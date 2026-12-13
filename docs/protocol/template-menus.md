@@ -48,3 +48,18 @@ delivery. Other fixtures check alternative bodies, group quotes, absent
 versus empty footers, label truncation, skipped indices, mixed roots
 and legacy button menus. Full media retrieval, other template formats,
 native masking behavior and handset display remain **unknown**.
+
+## Saved template replies
+
+**Confirmed in Android 2.26.43.72.** [F3d.A0B](apk/2.26.43.72-quote-preview-cleanup/clean.txt)
+at 0d94..0fdc visits DiS.1, .2 and .5 as alternate formats. It separately
+visits hydrated field 4 and context 3. [F3d.A05](apk/2.26.43.72-quote-template/clean.txt)
+calls the document, image and video cleaners at 002a, 0066 and 0092.
+For [Dfi](apk/2.26.43.72-quote-template/title.txt) the media cases are
+also 1, 3 and 4, as resolved by the [names helper](apk/2.26.43.72-quote-template/names.txt).
+Format 5 delegates to the interactive cleaner at 0ece.
+
+**Inferred local policy.** Clean both template bodies even when the
+reader would prefer one. Reject conflicting formats or title cases.
+Tests cover all three media slots with every alternate format and the
+independent hydrated body. **Unknown** whether Android renders each combination.

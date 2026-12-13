@@ -1,3 +1,5 @@
+**Interactive quotes (2026-12-13, offline).** [Carousel snapshots](docs/protocol/product-cards.md#interactive-reply-snapshots) clean supported header and footer media in card order. [Template snapshots](docs/protocol/template-menus.md#saved-template-replies) clean both hydrated slots. Live rendering remains unverified.
+
 **Product quotes (2026-12-13, offline).** [Saved product cards](docs/protocol/product-cards.md#saved-product-replies) clean both product and catalog images. Interactive headers remain unverified.
 
 **Saved reply context (2026-12-13, offline).** [Private fields](docs/protocol/messaging-transport.md#private-fields-in-saved-reply-context) are removed from supported snapshots. Expiring and spoiler-marked bodies are withheld. Native behavior remains unverified.

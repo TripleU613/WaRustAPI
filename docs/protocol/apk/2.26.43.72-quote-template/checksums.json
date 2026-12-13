@@ -1,0 +1,30 @@
+{
+  "clean.txt": {
+    "bytes": 3188,
+    "sha256": "e6e6e562a60036b9f843350575c71d93a78b2bf768d125ad2e9a6babc67c5a18"
+  },
+  "inventory.json": {
+    "bytes": 2741,
+    "sha256": "362fcbfe5a062331bf8c4ee4c0eb6b616ee57b7a34d020c1a8b631aa9740a13a"
+  },
+  "manifest.json": {
+    "bytes": 1000,
+    "sha256": "af9eafff8b7060c2d4513d4adb98ec0d35c98c8b86dcf2b4ab47a31ae8fd25ef"
+  },
+  "names.txt": {
+    "bytes": 688,
+    "sha256": "a435f76f40094b93ee0b85c6882821b9acdf65dcd90fc61ac41bf57c4e6db316"
+  },
+  "targets.json": {
+    "bytes": 922,
+    "sha256": "f354fed170476681a2e251a95467b48d5229a91bbd984e64ae5550eb5c42f819"
+  },
+  "title.txt": {
+    "bytes": 4652,
+    "sha256": "b58791115e3ada3cdbf10b37eb1513eeb875dcc46e259ce39a01b47e1fe8255c"
+  },
+  "tokens.json": {
+    "bytes": 23020,
+    "sha256": "eb23b56ce46354e68e6c09f38d69e568e8c3a7c012bc02450e15454531cb002a"
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "audio": {
+    "class": "LX/F3d;",
+    "file": "audio.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A06",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/quotes.rs"
+    ]
+  },
+  "clean": {
+    "class": "LX/F3d;",
+    "file": "clean.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A03",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/quotes.rs"
+    ]
+  },
+  "document": {
+    "class": "LX/F3d;",
+    "file": "document.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A07",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/quotes.rs"
+    ]
+  },
+  "video": {
+    "class": "LX/F3d;",
+    "file": "video.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A09",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/quotes.rs"
+    ]
+  }
+}

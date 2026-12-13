@@ -433,7 +433,7 @@ pub(super) fn saved_quote(payload: &[u8]) -> Vec<u8> {
         return conversation("");
     };
     if !tags.iter().any(|tag| {
-        matches!(tag, 3 | 6 | 7 | 8 | 9 | 26 | 30 | 66 | 86 | 129) || quote_wrapper(*tag)
+        matches!(tag, 3 | 6 | 7 | 8 | 9 | 25 | 26 | 30 | 45 | 66 | 86 | 129) || quote_wrapper(*tag)
     }) {
         return strip_message_context(payload);
     }
@@ -559,7 +559,7 @@ fn snapshot(payload: &[u8], kind: u32, depth: usize) -> Option<Vec<u8>> {
             Some(result)
         }
         3 | 7 | 8 | 9 | 66 => media_snapshot(payload, kind, depth),
-        26 | 30 | 86 | 129 => attachment_snapshot(payload, kind, depth),
+        25 | 26 | 30 | 45 | 86 | 129 => attachment_snapshot(payload, kind, depth),
         _ if quote_wrapper(kind) => wrapped_snapshot(payload, kind, depth),
         _ => None,
     }
@@ -638,8 +638,88 @@ fn product_part(raw: &[u8], product: bool, depth: usize) -> Option<Vec<u8>> {
 // Copy repeated manifest entries in order and clean each context at
 // its own field number. The same tag can hold unrelated data elsewhere.
 fn attachment_snapshot(payload: &[u8], kind: u32, depth: usize) -> Option<Vec<u8>> {
+    let kept = attachment_body(field(payload, kind)?, kind, depth)?;
+    let mut result = Vec::new();
+    prost::encoding::bytes::encode(kind, &kept, &mut result);
+    Some(result)
+}
+
+#[derive(Clone, Copy)]
+enum CardPart {
+    Message,
+    Header,
+    Footer,
+    Carousel,
+    Template,
+    Title,
+}
+
+// Android 2.26.43.72 F3d.A03. BOE.1 repeats BOb messages,
+// DiR.9 is BOW (not DiW), and De0.2 is a bare Dhn audio body.
+fn card_body(mut raw: &[u8], part: CardPart, depth: usize) -> Option<Vec<u8>> {
+    use CardPart::*;
     use prost::encoding::{DecodeContext, bytes::encode, decode_key, skip_field};
-    let mut body = field(payload, kind)?;
+    if depth > 8 {
+        return None;
+    }
+    let mut kept = Vec::new();
+    let mut seen = 0u32;
+    while !raw.is_empty() {
+        let start = raw;
+        let (n, w) = decode_key(&mut raw).ok()?;
+        skip_field(w, n, &mut raw, DecodeContext::default()).ok()?;
+        let item = &start[..start.len() - raw.len()];
+        // Treat conflicting oneof cases as ambiguous. Only BOE cards
+        // repeat. Unrelated metadata passes through in its original order.
+        let bit = match (part, n) {
+            (Template, 1 | 2 | 5) | (Title, 1..=5) => 1,
+            (Template, 3 | 4) => 1 << n,
+            (Message, 1 | 3 | 15) => 1 << n,
+            (Message, 4..=7) | (Header, 3 | 4 | 6..=9) | (Footer, 2) => 1,
+            _ => 0,
+        };
+        if seen & bit != 0 {
+            return None;
+        }
+        seen |= bit;
+        let child = || field(item, n);
+        let clean = match (part, n) {
+            // DiS.format and DiS.hydratedTemplate may coexist.
+            // F3d.A05 and A0B use the same media cases for DgY and Dfi.
+            (Template, 1 | 2 | 4) => card_body(child()?, Title, depth)?,
+            (Template, 3) => clean_context(child()?, depth)?,
+            (Template, 5) => card_body(child()?, Message, depth)?,
+            (Title, 1) => media_body(child()?, 7, depth)?,
+            (Title, 3) => media_body(child()?, 3, depth)?,
+            (Title, 4) => media_body(child()?, 9, depth)?,
+            (Message, 1) => card_body(child()?, Header, depth)?,
+            (Message, 3) => card_body(child()?, Footer, depth)?,
+            (Message, 7) => card_body(child()?, Carousel, depth)?,
+            (Message, 15) => clean_context(child()?, depth)?,
+            (Carousel, 1) => card_body(child()?, Message, depth + 1)?,
+            (Header, 3) => media_body(child()?, 7, depth)?,
+            (Header, 4) => media_body(child()?, 3, depth)?,
+            (Header, 7) => media_body(child()?, 9, depth)?,
+            (Header, 9) => attachment_body(child()?, 30, depth)?,
+            (Footer, 2) => media_body(child()?, 8, depth)?,
+            _ => {
+                kept.extend_from_slice(item);
+                continue;
+            }
+        };
+        encode(n, &clean, &mut kept);
+    }
+    Some(kept)
+}
+
+fn attachment_body(mut body: &[u8], kind: u32, depth: usize) -> Option<Vec<u8>> {
+    use prost::encoding::{DecodeContext, bytes::encode, decode_key, skip_field};
+    if kind == 25 {
+        return card_body(body, CardPart::Template, depth);
+    }
+    if kind == 45 {
+        return card_body(body, CardPart::Message, depth);
+    }
     let mut kept = Vec::new();
     while !body.is_empty() {
         let start = body;
@@ -663,9 +743,7 @@ fn attachment_snapshot(payload: &[u8], kind: u32, depth: usize) -> Option<Vec<u8
         };
         encode(n, &child, &mut kept);
     }
-    let mut result = Vec::new();
-    encode(kind, &kept, &mut result);
-    Some(result)
+    Some(kept)
 }
 
 fn media_snapshot(payload: &[u8], kind: u32, depth: usize) -> Option<Vec<u8>> {
@@ -866,6 +944,85 @@ mod tests {
             assert_eq!(strip_message_context(&bad), conversation(""));
             assert_eq!(saved_quote(&bad), conversation(""));
         }
+    }
+
+    #[test]
+    fn carousel_snapshot_cleans_media_recursively_without_reordering_cards() {
+        fn pack(n: u32, b: &[u8]) -> Vec<u8> {
+            let mut out = Vec::new();
+            prost::encoding::bytes::encode(n, &b.to_vec(), &mut out);
+            out
+        }
+        let make = |secret: bool| {
+            let mut carousel = Vec::new();
+            for n in [3, 4, 7, 9] {
+                let mut media = pack(2, b"mime");
+                if secret {
+                    media.extend(pack(1, b"SECRET"));
+                }
+                let body = if n == 9 {
+                    pack(1, &pack(1, &media))
+                } else {
+                    media.clone()
+                };
+                let header = [pack(1, &[n as u8]), pack(n, &body)].concat();
+                let footer = [pack(1, b"footer"), pack(2, &media)].concat();
+                let ctx = if secret {
+                    pack(74, b"SECRET")
+                } else {
+                    Vec::new()
+                };
+                let card = [pack(1, &header), pack(3, &footer), pack(15, &ctx)].concat();
+                carousel.extend(pack(1, &card));
+            }
+            pack(45, &pack(7, &carousel))
+        };
+        assert_eq!(saved_quote(&make(true)), make(false));
+        assert_eq!(saved_quote(&make(false)), make(false));
+        let mixed = [pack(4, b""), pack(9, b"")].concat();
+        assert_eq!(saved_quote(&pack(45, &pack(1, &mixed))), conversation(""));
+        let mut deep = pack(2, b"");
+        for _ in 0..8 {
+            deep = pack(7, &pack(1, &deep));
+        }
+        assert_eq!(saved_quote(&pack(45, &deep)), pack(45, &deep));
+        assert_eq!(
+            saved_quote(&pack(45, &pack(7, &pack(1, &deep)))),
+            conversation("")
+        );
+    }
+
+    #[test]
+    fn template_snapshot_cleans_both_hydrated_slots_and_alternate_formats() {
+        fn pack(n: u32, b: &[u8]) -> Vec<u8> {
+            let mut out = Vec::new();
+            prost::encoding::bytes::encode(n, &b.to_vec(), &mut out);
+            out
+        }
+        let display = pack(2, b"mime");
+        let raw = [display.clone(), pack(1, b"SECRET")].concat();
+        for n in [1, 3, 4] {
+            for format in [1, 2, 5] {
+                let make = |body: &[u8]| {
+                    let title = [pack(n, body), pack(6, b"body")].concat();
+                    let first = if format == 5 {
+                        pack(1, &pack(4, body))
+                    } else {
+                        title.clone()
+                    };
+                    pack(25, &[pack(format, &first), pack(4, &title)].concat())
+                };
+                assert_eq!(saved_quote(&make(&raw)), make(&display));
+            }
+        }
+        assert_eq!(
+            saved_quote(&pack(25, &[pack(1, b""), pack(2, b"")].concat())),
+            conversation("")
+        );
+        assert_eq!(
+            saved_quote(&pack(25, &pack(3, &pack(74, b"SECRET")))),
+            pack(25, &pack(3, b""))
+        );
     }
 
     #[test]
