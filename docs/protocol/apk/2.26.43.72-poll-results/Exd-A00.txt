@@ -1,0 +1,12 @@
+# class: LX/Exd;
+# extends: Ljava/lang/Object;
+
+.method public A00(LLL)  # .registers 4
+    # full signature: LX/Exd;->A00(LX/08Y;LX/DiW;)LX/DiW;
+    0000..0004  const/16  v1, #0xa
+    0004..0008  new-instance  v0, LX/Ffu;
+    0008..000e  invoke-direct  {v0, v1}, LX/Ffu;-><init>(I)V
+    000e..0014  invoke-static  {v2, v3, v0}, LX/Exd;->A02(LX/08Y;LX/DiW;Lkotlin/jvm/functions/Function0;)LX/DiW;
+    0014..0016  move-result-object  v0
+    0016..0018  return-object  v0
+.end method

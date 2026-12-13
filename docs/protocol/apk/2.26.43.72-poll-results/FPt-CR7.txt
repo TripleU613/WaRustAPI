@@ -1,0 +1,51 @@
+# class: LX/FPt;
+# extends: Ljava/lang/Object;
+
+.method public CR7(LL)  # .registers 7
+    # full signature: LX/FPt;->CR7(LX/F2D;)LX/18U;
+    0000..0002  const/4  v4, #0x0
+    0002..0008  invoke-static  {v6, v4}, LX/00l;->A09(Ljava/lang/Object;I)V
+    0008..000c  iget-object  v3, v6, LX/F2D;->A0G:LX/DiW;
+    000c..0010  iget  v1, v3, LX/DiW;->bitField2_:I
+    0010..0014  const/high16  v0, #0x10000000
+    0014..0016  and-int/2addr  v0, v1
+    0016..001a  if-eqz  v0, +0x35
+    001a..001e  iget-object  v0, v3, LX/DiW;->pollResultSnapshotMessageV3_:LX/DeZ;
+    001e..0022  if-nez  v0, +0x4
+    0022..0026  sget-object  v0, LX/DeZ;->DEFAULT_INSTANCE:LX/DeZ;
+    0026..002c  invoke-static  {v0}, LX/00l;->A05(Ljava/lang/Object;)V
+    002c..0032  invoke-direct  {v5, v6, v0}, LX/FPt;->A00(LX/F2D;LX/DeZ;)LX/DwQ;
+    0032..0034  move-result-object  v2
+    0034..0038  iget-object  v0, v3, LX/DiW;->pollResultSnapshotMessageV3_:LX/DeZ;
+    0038..003c  if-nez  v0, +0x4
+    003c..0040  sget-object  v0, LX/DeZ;->DEFAULT_INSTANCE:LX/DeZ;
+    0040..0044  iget  v0, v0, LX/DeZ;->pollType_:I
+    0044..004a  invoke-static  {v0}, LX/E9n;->forNumber(I)LX/E9n;
+    004a..004c  move-result-object  v0
+    004c..0050  if-nez  v0, +0x4
+    0050..0054  sget-object  v0, LX/E9n;->A01:LX/E9n;
+    0054..005a  invoke-virtual  {v0}, Ljava/lang/Enum;->ordinal()I
+    005a..005c  move-result  v1
+    005c..005e  const/4  v0, #0x1
+    005e..0062  if-eq  v1, v0, +0x9
+    0062..0066  if-ne  v1, v4, +0xa
+    0066..006a  sget-object  v0, LX/E5l;->A02:LX/E5l;
+    006a..006e  iput-object  v0, v2, LX/DwQ;->A00:LX/E5l;
+    006e..0070  return-object  v2
+    0070..0074  sget-object  v0, LX/E5l;->A03:LX/E5l;
+    0074..0076  goto  -0x5
+    0076..007c  invoke-static  {}, LX/2L6;->A1N()LX/2K2;
+    007c..007e  move-result-object  v0
+    007e..0080  throw  v0
+    0080..0084  and-int/lit8  v0, v1, #0x40
+    0084..0088  if-eqz  v0, +0x10
+    0088..008c  iget-object  v0, v3, LX/DiW;->pollResultSnapshotMessage_:LX/DeZ;
+    008c..0090  if-nez  v0, +0x4
+    0090..0094  sget-object  v0, LX/DeZ;->DEFAULT_INSTANCE:LX/DeZ;
+    0094..009a  invoke-static  {v0}, LX/00l;->A05(Ljava/lang/Object;)V
+    009a..00a0  invoke-direct  {v5, v6, v0}, LX/FPt;->A00(LX/F2D;LX/DeZ;)LX/DwQ;
+    00a0..00a2  move-result-object  v2
+    00a2..00a4  return-object  v2
+    00a4..00a6  const/4  v2, #0x0
+    00a6..00a8  return-object  v2
+.end method

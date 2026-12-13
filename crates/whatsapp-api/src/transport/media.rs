@@ -593,16 +593,26 @@ fn cover_image(payload: &[u8]) -> Option<&[u8]> {
     wrapped_body(payload, 85, 3)
 }
 
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub(super) enum AttachmentRole {
+    Ordinary,
+    EventCover,
+    PollOption,
+}
+
 /// Normalize exactly one Android wrapper for journal and cache lookup alike.
-/// The boolean distinguishes calendar cover images from ordinary attachments.
-pub(super) fn ordinary_body(payload: &[u8]) -> Result<Option<(&[u8], bool)>> {
+pub(super) fn ordinary_body(payload: &[u8]) -> Result<Option<(&[u8], AttachmentRole)>> {
     let fields = crate::signal::direct::payload_fields(payload)?;
+    // Android 2.26.43.72 FOs.CR7 0064..0090 -> DXv.message -> DiW.imageMessage.
+    if fields.contains(&90) {
+        return Ok(wrapped_body(payload, 90, 3).map(|inner| (inner, AttachmentRole::PollOption)));
+    }
     if fields.contains(&85) {
-        return Ok(cover_image(payload).map(|inner| (inner, true)));
+        return Ok(cover_image(payload).map(|inner| (inner, AttachmentRole::EventCover)));
     }
     // 2.26.43.72 FOt.CR7 007e..009a, FPx.CR7 003a..0084.
     if fields.contains(&53) {
-        return Ok(wrapped_body(payload, 53, 7).map(|inner| (inner, false)));
+        return Ok(wrapped_body(payload, 53, 7).map(|inner| (inner, AttachmentRole::Ordinary)));
     }
     if fields.contains(&74) {
         let Some(inner) = wrapped_body(payload, 74, 26) else {
@@ -627,9 +637,9 @@ pub(super) fn ordinary_body(payload: &[u8]) -> Result<Option<(&[u8], bool)>> {
         {
             return Ok(None);
         }
-        return Ok(Some((inner, false)));
+        return Ok(Some((inner, AttachmentRole::Ordinary)));
     }
-    Ok(Some((payload, false)))
+    Ok(Some((payload, AttachmentRole::Ordinary)))
 }
 
 fn candidate_descriptor(tx: &ReadTx<'_>, key: &[u8], bytes: &[u8]) -> Result<Option<Descriptor>> {
@@ -1342,7 +1352,7 @@ mod tests {
         let wrapped = nested(53, &body);
         assert_eq!(
             ordinary_body(&wrapped).unwrap(),
-            Some((doc.as_slice(), false))
+            Some((doc.as_slice(), AttachmentRole::Ordinary))
         );
         for bad in [
             nested(74, &body),
@@ -1383,6 +1393,13 @@ mod tests {
 
     #[tokio::test]
     async fn event_cover_reference_survives_restart_and_rechecks_source() {
+        check_wrapped_image(85).await;
+    }
+    #[tokio::test]
+    async fn poll_option_reference_survives_restart_and_rechecks_source() {
+        check_wrapped_image(90).await;
+    }
+    async fn check_wrapped_image(tag: u32) {
         use super::*;
         use crate::{
             binary::Node,
@@ -1428,7 +1445,12 @@ mod tests {
             .attr("from", "15555550100@s.whatsapp.net")
             .attr("id", "COVER")
             .attr("t", "123");
-        let cover = |suffix: &[u8]| wrap_cover(&nested(3, &[image.as_slice(), suffix].concat()));
+        let cover = |suffix: &[u8]| {
+            nested(
+                tag,
+                &nested(1, &nested(3, &[image.as_slice(), suffix].concat())),
+            )
+        };
         let raw = cover(b"\x1a\x01C");
         store
             .write(|tx| {
@@ -1468,12 +1490,19 @@ mod tests {
         let SyncEvent::NewMessage(m) = &batch.events[0].event else {
             panic!()
         };
-        let MessageContent::EventCover { cover: c, .. } = &m.content else {
-            panic!()
+        let (reference, caption) = match (&m.content, tag) {
+            (MessageContent::EventCover { cover: c, .. }, 85) => {
+                assert_eq!(format!("{c:?}"), "EventCover([redacted])");
+                (&c.reference, &c.caption)
+            }
+            (MessageContent::PollOptionImage { image: c, .. }, 90) => {
+                assert_eq!(format!("{c:?}"), "PollOptionImage([redacted])");
+                (&c.reference, &c.caption)
+            }
+            _ => panic!(),
         };
-        assert_eq!(format!("{c:?}"), "EventCover([redacted])");
-        assert_eq!(c.caption.as_deref(), Some("C"));
-        assert_eq!(reference_selector(&store, &c.reference).unwrap(), id);
+        assert_eq!(caption.as_deref(), Some("C"));
+        assert_eq!(reference_selector(&store, reference).unwrap(), id);
         let (kind, body) = open(&store, &config, &id).await.unwrap();
         assert_eq!(kind, MediaKind::Image);
         assert_eq!(&*body, plain);
@@ -1493,7 +1522,7 @@ mod tests {
                 })
                 .unwrap();
             assert!(list(&store).unwrap().is_empty());
-            assert!(reference_selector(&store, &c.reference).is_err());
+            assert!(reference_selector(&store, reference).is_err());
             assert!(open(&store, &config, &id).await.is_err());
         }
     }

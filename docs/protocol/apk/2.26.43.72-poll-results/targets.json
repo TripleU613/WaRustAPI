@@ -1,0 +1,142 @@
+{
+  "poll-results-dbb-dynamicmethod": {
+    "class": "LX/DbB;",
+    "file": "DbB-dynamicMethod.txt",
+    "method_filter": "dynamicMethod",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/poll_results.rs",
+      "crates/whatsapp-api/src/model/poll_results.rs"
+    ]
+  },
+  "poll-results-dbg-a1k": {
+    "class": "LX/DBg;",
+    "file": "DBg-A1K.txt",
+    "method_filter": "A1K",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/poll_results.rs",
+      "crates/whatsapp-api/src/model/poll_results.rs"
+    ]
+  },
+  "poll-results-dez-dynamicmethod": {
+    "class": "LX/DeZ;",
+    "file": "DeZ-dynamicMethod.txt",
+    "method_filter": "dynamicMethod",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/poll_results.rs",
+      "crates/whatsapp-api/src/model/poll_results.rs"
+    ]
+  },
+  "poll-results-dwq-init": {
+    "class": "LX/DwQ;",
+    "file": "DwQ-init.txt",
+    "method_filter": "<init>",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/poll_results.rs",
+      "crates/whatsapp-api/src/model/poll_results.rs"
+    ]
+  },
+  "poll-results-e5l-values": {
+    "class": "LX/E5l;",
+    "file": "E5l-values.txt",
+    "method_filter": "<clinit>",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/poll_results.rs",
+      "crates/whatsapp-api/src/model/poll_results.rs"
+    ]
+  },
+  "poll-results-e9n-fornumber": {
+    "class": "LX/E9n;",
+    "file": "E9n-forNumber.txt",
+    "method_filter": "forNumber",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/poll_results.rs",
+      "crates/whatsapp-api/src/model/poll_results.rs"
+    ]
+  },
+  "poll-results-e9n-values": {
+    "class": "LX/E9n;",
+    "file": "E9n-values.txt",
+    "method_filter": "<clinit>",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/poll_results.rs",
+      "crates/whatsapp-api/src/model/poll_results.rs"
+    ]
+  },
+  "poll-results-eie-init": {
+    "class": "LX/Eie;",
+    "file": "Eie-init.txt",
+    "method_filter": "<init>",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/poll_results.rs",
+      "crates/whatsapp-api/src/model/poll_results.rs"
+    ]
+  },
+  "poll-results-exd-a00": {
+    "class": "LX/Exd;",
+    "file": "Exd-A00.txt",
+    "method_filter": "A00",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/media.rs",
+      "crates/whatsapp-api/src/transport/inbox_events.rs"
+    ]
+  },
+  "poll-results-exd-a02": {
+    "class": "LX/Exd;",
+    "file": "Exd-A02.txt",
+    "method_filter": "A02",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/media.rs",
+      "crates/whatsapp-api/src/transport/inbox_events.rs"
+    ]
+  },
+  "poll-results-fos-a00": {
+    "class": "LX/FOs;",
+    "file": "FOs-A00.txt",
+    "method_filter": "A00",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/media.rs",
+      "crates/whatsapp-api/src/transport/inbox_events.rs"
+    ]
+  },
+  "poll-results-fos-cr7": {
+    "class": "LX/FOs;",
+    "file": "FOs-CR7.txt",
+    "method_filter": "CR7",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/media.rs",
+      "crates/whatsapp-api/src/transport/inbox_events.rs"
+    ]
+  },
+  "poll-results-fpt-a00": {
+    "class": "LX/FPt;",
+    "file": "FPt-A00.txt",
+    "method_filter": "A00",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/poll_results.rs",
+      "crates/whatsapp-api/src/model/poll_results.rs"
+    ]
+  },
+  "poll-results-fpt-cr7": {
+    "class": "LX/FPt;",
+    "file": "FPt-CR7.txt",
+    "method_filter": "CR7",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/poll_results.rs",
+      "crates/whatsapp-api/src/model/poll_results.rs"
+    ]
+  }
+}

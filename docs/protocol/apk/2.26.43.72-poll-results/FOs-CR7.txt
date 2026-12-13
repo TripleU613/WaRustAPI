@@ -1,0 +1,80 @@
+# class: LX/FOs;
+# extends: Ljava/lang/Object;
+
+.method public CR7(LL)  # .registers 10
+    # full signature: LX/FOs;->CR7(LX/F2D;)LX/18U;
+    0000..0006  invoke-static  {v9}, LX/F2D;->A02(LX/F2D;)LX/DiW;
+    0006..0008  move-result-object  v3
+    0008..000c  iget  v0, v3, LX/DiW;->bitField0_:I
+    000c..0010  and-int/lit8  v0, v0, #0x4
+    0010..0016  invoke-static  {v0}, LX/2L9;->A1M(I)Z
+    0016..0018  move-result  v0
+    0018..001c  if-nez  v0, +0x8
+    001c..0020  iget  v0, v3, LX/DiW;->bitField2_:I
+    0020..0024  and-int/lit8  v0, v0, #0x8
+    0024..0028  if-eqz  v0, +0x14
+    0028..002c  iget-object  v2, v3, LX/DiW;->imageMessage_:LX/DiL;
+    002c..002e  move-object  v4, v2
+    002e..0032  if-nez  v2, +0x4
+    0032..0036  sget-object  v2, LX/DiL;->DEFAULT_INSTANCE:LX/DiL;
+    0036..003a  iget  v1, v2, LX/DiL;->bitField0_:I
+    003a..003e  const/high16  v0, #0x80000
+    003e..0040  and-int/2addr  v1, v0
+    0040..0044  if-eqz  v1, +0x41
+    0044..0048  iget-boolean  v0, v2, LX/DiL;->viewOnce_:Z
+    0048..004c  if-eqz  v0, +0x3d
+    004c..0050  iget  v0, v3, LX/DiW;->bitField2_:I
+    0050..0054  and-int/lit16  v0, v0, #0x80
+    0054..0058  if-eqz  v0, +0x35
+    0058..005c  iget-object  v0, v8, LX/FOs;->A01:LX/08Y;
+    005c..0062  invoke-static  {v0, v3}, LX/Exd;->A00(LX/08Y;LX/DiW;)LX/DiW;
+    0062..0064  move-result-object  v0
+    0064..0068  iget-object  v0, v0, LX/DiW;->pollCreationOptionImageMessage_:LX/DXv;
+    0068..006c  if-nez  v0, +0x4
+    006c..0070  sget-object  v0, LX/DXv;->DEFAULT_INSTANCE:LX/DXv;
+    0070..0076  invoke-static  {v0}, LX/DBc;->A0x(LX/DXv;)LX/DiW;
+    0076..0078  move-result-object  v0
+    0078..007c  iget-object  v0, v0, LX/DiW;->imageMessage_:LX/DiL;
+    007c..0080  if-nez  v0, +0x4
+    0080..0084  sget-object  v0, LX/DiL;->DEFAULT_INSTANCE:LX/DiL;
+    0084..008a  invoke-static  {v0}, LX/00l;->A08(Ljava/lang/Object;)V
+    008a..0090  invoke-virtual  {v8, v9, v0}, LX/FOs;->A00(LX/F2D;LX/DiL;)LX/1g4;
+    0090..0092  move-result-object  v3
+    0092..0096  iget-object  v0, v8, LX/FOs;->A04:Ljava/util/Set;
+    0096..009c  invoke-interface  {v0}, Ljava/util/Set;->iterator()Ljava/util/Iterator;
+    009c..009e  move-result-object  v1
+    009e..00a4  invoke-interface  {v1}, Ljava/util/Iterator;->hasNext()Z
+    00a4..00a6  move-result  v0
+    00a6..00aa  if-eqz  v0, +0x3e
+    00aa..00b0  invoke-interface  {v1}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+    00b0..00b4  const-string  v0, "onMessageReceived"
+    00b4..00ba  invoke-static  {v0}, LX/2L6;->A18(Ljava/lang/String;)Ljava/lang/NullPointerException;
+    00ba..00bc  move-result-object  v0
+    00bc..00be  throw  v0
+    00be..00c0  const/4  v0, #0x0
+    00c0..00c2  return-object  v0
+    00c2..00c6  if-nez  v4, +0x4
+    00c6..00ca  sget-object  v4, LX/DiL;->DEFAULT_INSTANCE:LX/DiL;
+    00ca..00ce  iget-object  v2, v9, LX/F2D;->A0A:LX/1dW;
+    00ce..00d2  iget-wide  v0, v9, LX/F2D;->A05:J
+    00d2..00d6  new-instance  v3, LX/1g4;
+    00d6..00dc  invoke-direct  {v3, v2, v0, v1}, LX/1g4;-><init>(LX/1dW;J)V
+    00dc..00e0  iget-object  v2, v8, LX/FOs;->A02:LX/EwA;
+    00e0..00e6  invoke-virtual  {v9}, LX/F2D;->A06()Z
+    00e6..00e8  move-result  v6
+    00e8..00ec  iget-boolean  v7, v9, LX/F2D;->A0X:Z
+    00ec..00f0  iget  v5, v9, LX/F2D;->A00:I
+    00f0..00f6  invoke-virtual/range  {v2..v7}, LX/EwA;->A03(LX/1g2;LX/DiL;IZZ)V
+    00f6..00fa  iget-object  v0, v8, LX/FOs;->A04:Ljava/util/Set;
+    00fa..0100  invoke-interface  {v0}, Ljava/util/Set;->iterator()Ljava/util/Iterator;
+    0100..0102  move-result-object  v1
+    0102..0108  invoke-interface  {v1}, Ljava/util/Iterator;->hasNext()Z
+    0108..010a  move-result  v0
+    010a..010e  if-eqz  v0, +0xc
+    010e..0114  invoke-interface  {v1}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+    0114..0118  const-string  v0, "onMessageReceived"
+    0118..011e  invoke-static  {v0}, LX/2L6;->A18(Ljava/lang/String;)Ljava/lang/NullPointerException;
+    011e..0120  move-result-object  v0
+    0120..0122  throw  v0
+    0122..0124  return-object  v3
+.end method

@@ -157,6 +157,20 @@ pub enum MessageContent {
         /// The revoked message.
         target: MessageRef,
     },
+    /// Totals reported by a sender, independent of local ballots.
+    PollSnapshot {
+        /// Ordered snapshot.
+        snapshot: Box<super::poll_results::PollSnapshot>,
+        /// Optional reply reference.
+        quoted: Option<MessageRef>,
+    },
+    /// A wrapped option image. The wrapper alone identifies no poll.
+    PollOptionImage {
+        /// Account-bound image and caption.
+        image: Box<super::poll_results::PollOptionImage>,
+        /// Optional reply reference.
+        quoted: Option<MessageRef>,
+    },
     /// Authenticated calendar response.
     EventResponse(Box<super::calendar::EventResponse>),
     /// Received Android event cover. The wrapper alone identifies no event.

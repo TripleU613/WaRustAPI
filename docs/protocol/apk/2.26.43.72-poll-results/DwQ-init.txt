@@ -1,0 +1,17 @@
+# class: LX/DwQ;
+# extends: LX/18U;
+
+.method public <init>(VLJ)  # .registers 5
+    # full signature: LX/DwQ;-><init>(LX/1dW;J)V
+    0000..0002  const/4  v0, #0x0
+    0002..0008  invoke-static  {v2, v0}, LX/00l;->A09(Ljava/lang/Object;I)V
+    0008..000c  const/16  v0, #0x6a
+    000c..0012  invoke-direct  {v1, v2, v0, v3, v4}, LX/18U;-><init>(LX/1dW;IJ)V
+    0012..0016  const-string  v0, ""
+    0016..001a  iput-object  v0, v1, LX/DwQ;->A01:Ljava/lang/String;
+    001a..001e  sget-object  v0, LX/01k;->A00:LX/01k;
+    001e..0022  iput-object  v0, v1, LX/DwQ;->A02:Ljava/util/List;
+    0022..0026  sget-object  v0, LX/E5l;->A02:LX/E5l;
+    0026..002a  iput-object  v0, v1, LX/DwQ;->A00:LX/E5l;
+    002a..002c  return-void
+.end method

@@ -1,0 +1,112 @@
+# class: LX/FPt;
+# extends: Ljava/lang/Object;
+
+.method private A00(LLL)  # .registers 15
+    # full signature: LX/FPt;->A00(LX/F2D;LX/DeZ;)LX/DwQ;
+    0000..0004  iget-object  v2, v13, LX/F2D;->A0A:LX/1dW;
+    0004..0008  iget-wide  v0, v13, LX/F2D;->A05:J
+    0008..000c  new-instance  v6, LX/DwQ;
+    000c..0012  invoke-direct  {v6, v2, v0, v1}, LX/DwQ;-><init>(LX/1dW;J)V
+    0012..0016  iget  v0, v14, LX/DeZ;->bitField0_:I
+    0016..001c  invoke-static  {v0}, LX/DBg;->A1K(I)Z
+    001c..001e  move-result  v0
+    001e..0022  const/16  v1, #0xb
+    0022..0026  if-eqz  v0, +0xb4
+    0026..002a  iget-boolean  v0, v13, LX/F2D;->A0X:Z
+    002a..002e  iget-object  v3, v14, LX/DeZ;->name_:Ljava/lang/String;
+    002e..0032  if-nez  v0, +0xa7
+    0032..0036  const/16  v2, #0x1388
+    0036..003a  if-eqz  v3, +0x9c
+    003a..0040  invoke-virtual  {v3}, Ljava/lang/String;->length()I
+    0040..0042  move-result  v0
+    0042..0046  if-eqz  v0, +0x96
+    0046..004a  if-gt  v0, v2, +0x94
+    004a..004e  iput-object  v3, v6, LX/DwQ;->A01:Ljava/lang/String;
+    004e..0052  iget-object  v0, v14, LX/DeZ;->pollVotes_:Lcom/google/protobuf/Internal$ProtobufList;
+    0052..0058  invoke-interface  {v0}, Ljava/util/List;->size()I
+    0058..005a  move-result  v0
+    005a..005e  if-lez  v0, +0x83
+    005e..0062  iget-object  v3, v14, LX/DeZ;->pollVotes_:Lcom/google/protobuf/Internal$ProtobufList;
+    0062..0066  iget-object  v2, v12, LX/FPt;->A00:LX/08Y;
+    0066..0068  const/4  v0, #0x0
+    0068..006e  invoke-static  {v2, v0}, LX/00l;->A09(Ljava/lang/Object;I)V
+    006e..0072  const/16  v0, #0x580
+    0072..0078  invoke-virtual  {v2, v0}, LX/00E;->A0a(I)I
+    0078..007a  move-result  v8
+    007a..007e  const/16  v0, #0xc
+    007e..0082  if-le  v8, v0, +0x4
+    0082..0086  const/16  v8, #0xc
+    0086..008a  const-string  v7, "poll_result_snapshot_invalid_options_count"
+    008a..008e  const/16  v5, #0xb
+    008e..0092  if-eqz  v3, +0x64
+    0092..0098  invoke-interface  {v3}, Ljava/util/List;->isEmpty()Z
+    0098..009a  move-result  v0
+    009a..009e  if-nez  v0, +0x5e
+    009e..00a4  invoke-interface  {v3}, Ljava/util/List;->size()I
+    00a4..00a6  move-result  v0
+    00a6..00a8  const/4  v9, #0x2
+    00a8..00ac  if-lt  v0, v9, +0x57
+    00ac..00b2  invoke-static  {}, LX/1Xl;->A18()Ljava/util/ArrayList;
+    00b2..00b4  move-result-object  v4
+    00b4..00ba  invoke-interface  {v3}, Ljava/util/List;->iterator()Ljava/util/Iterator;
+    00ba..00bc  move-result-object  v11
+    00bc..00c2  invoke-interface  {v11}, Ljava/util/Iterator;->hasNext()Z
+    00c2..00c4  move-result  v0
+    00c4..00c8  if-eqz  v0, +0x35
+    00c8..00ce  invoke-interface  {v11}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+    00ce..00d0  move-result-object  v10
+    00d0..00d4  check-cast  v10, LX/DbB;
+    00d4..00d8  const/16  v2, #0x9c4
+    00d8..00dc  iget  v1, v10, LX/DbB;->bitField0_:I
+    00dc..00e0  and-int/lit8  v0, v1, #0x1
+    00e0..00e4  if-eqz  v0, +0x20
+    00e4..00e8  iget-object  v3, v10, LX/DbB;->optionName_:Ljava/lang/String;
+    00e8..00ec  if-eqz  v3, +0x1c
+    00ec..00f2  invoke-virtual  {v3}, Ljava/lang/String;->length()I
+    00f2..00f4  move-result  v0
+    00f4..00f8  if-eqz  v0, +0x16
+    00f8..00fc  if-gt  v0, v2, +0x14
+    00fc..0100  and-int/lit8  v0, v1, #0x2
+    0100..0104  if-eqz  v0, +0xd
+    0104..0108  iget-wide  v1, v10, LX/DbB;->optionVoteCount_:J
+    0108..010c  new-instance  v0, LX/Eie;
+    010c..0112  invoke-direct  {v0, v3, v1, v2}, LX/Eie;-><init>(Ljava/lang/String;J)V
+    0112..0118  invoke-virtual  {v4, v0}, Ljava/util/AbstractCollection;->add(Ljava/lang/Object;)Z
+    0118..011a  goto  -0x2e
+    011a..011e  const-wide/16  v1, #0x0
+    011e..0120  goto  -0xb
+    0120..0124  const-string  v0, "poll_result_snapshot_invalid_option"
+    0124..012a  invoke-static  {v0, v5}, LX/Dxp;->A06(Ljava/lang/String;I)LX/Dxp;
+    012a..012c  move-result-object  v0
+    012c..012e  throw  v0
+    012e..0134  invoke-virtual  {v4}, Ljava/util/AbstractCollection;->size()I
+    0134..0136  move-result  v0
+    0136..013a  if-lt  v0, v9, +0xb
+    013a..0140  invoke-virtual  {v4}, Ljava/util/AbstractCollection;->size()I
+    0140..0142  move-result  v0
+    0142..0146  if-gt  v0, v8, +0x5
+    0146..014a  iput-object  v4, v6, LX/DwQ;->A02:Ljava/util/List;
+    014a..014c  return-object  v6
+    014c..0152  invoke-static  {v7, v5}, LX/Dxp;->A06(Ljava/lang/String;I)LX/Dxp;
+    0152..0154  move-result-object  v0
+    0154..0156  throw  v0
+    0156..015c  invoke-static  {v7, v1}, LX/Dxp;->A06(Ljava/lang/String;I)LX/Dxp;
+    015c..015e  move-result-object  v0
+    015e..0160  throw  v0
+    0160..0164  const-string  v0, "poll_creation_missing_options"
+    0164..016a  invoke-static  {v0, v1}, LX/Dxp;->A06(Ljava/lang/String;I)LX/Dxp;
+    016a..016c  move-result-object  v0
+    016c..016e  throw  v0
+    016e..0172  const-string  v0, "poll_result_snapshot_invalid_name"
+    0172..0178  invoke-static  {v0, v1}, LX/Dxp;->A06(Ljava/lang/String;I)LX/Dxp;
+    0178..017a  move-result-object  v0
+    017a..017c  throw  v0
+    017c..0180  if-nez  v3, +0x4
+    0180..0184  const-string  v3, ""
+    0184..0188  iput-object  v3, v6, LX/DwQ;->A01:Ljava/lang/String;
+    0188..018a  return-object  v6
+    018a..018e  const-string  v0, "poll_result_snapshot_missing_name"
+    018e..0194  invoke-static  {v0, v1}, LX/Dxp;->A06(Ljava/lang/String;I)LX/Dxp;
+    0194..0196  move-result-object  v0
+    0196..0198  throw  v0
+.end method

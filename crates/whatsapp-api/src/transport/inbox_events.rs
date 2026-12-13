@@ -27,6 +27,7 @@ mod location_request;
 mod menu;
 mod order;
 mod parent;
+mod poll_results;
 mod rsvp;
 mod selection;
 mod sticker_pack;
@@ -356,7 +357,7 @@ fn quoted_media_content(
     payload: &[u8],
     own: &[crate::model::jid::Jid],
 ) -> Result<Option<(MessageContent, Option<u32>)>> {
-    let Some((payload, is_cover)) = super::media::ordinary_body(payload)? else {
+    let Some((payload, role)) = super::media::ordinary_body(payload)? else {
         return Ok(None);
     };
     let Some((mut content, expiration)) = super::media::event_content(tx, seal_key, payload, true)?
@@ -372,7 +373,8 @@ fn quoted_media_content(
             *quoted = Some(reference);
         }
     }
-    if is_cover {
+    use super::media::AttachmentRole;
+    if role != AttachmentRole::Ordinary {
         let MessageContent::Media {
             reference,
             caption,
@@ -382,9 +384,16 @@ fn quoted_media_content(
         else {
             return Ok(None);
         };
-        content = MessageContent::EventCover {
-            cover: Box::new(crate::model::calendar::EventCover { reference, caption }),
-            quoted,
+        content = if role == AttachmentRole::PollOption {
+            MessageContent::PollOptionImage {
+                image: Box::new(crate::model::poll_results::PollOptionImage { reference, caption }),
+                quoted,
+            }
+        } else {
+            MessageContent::EventCover {
+                cover: Box::new(crate::model::calendar::EventCover { reference, caption }),
+                quoted,
+            }
         };
     }
     Ok(Some((content, expiration)))
@@ -666,6 +675,12 @@ fn project(
         let Ok(fields) = crate::signal::direct::payload_fields(payload) else {
             return unsupported();
         };
+        if fields.contains(&88) || fields.contains(&115) {
+            let Some(content) = poll_results::decode(key, node, payload, &fields, own) else {
+                return unsupported();
+            };
+            return event_with_content(key, node, payload, Some(content), own);
+        }
         if fields.contains(&86) {
             let Some(content) = sticker_pack::decode(key, node, payload, &fields, own) else {
                 return unsupported();

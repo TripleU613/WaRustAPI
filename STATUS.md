@@ -1,3 +1,5 @@
+**Poll and quiz results (2026-12-12, offline).** Incoming messages retain reported totals and distinguish option images from ordinary images. [Evidence and limits](docs/protocol/poll-results.md).
+
 **Sticker pack manifests (2026-12-12, offline).** Private events retain sender metadata, ordered sticker entries and emoji labels. [Evidence and limits](docs/protocol/sticker-packs.md).
 
 **Captioned documents and Lottie stickers (2026-12-12, offline).** Wrapped attachments use the original inbox selector and support authenticated private export. [Evidence and limits](docs/protocol/wrapped-media.md).

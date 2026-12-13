@@ -210,6 +210,12 @@ fn validate(req: &SendRequest, limits: &Limits) -> Result<()> {
         MessageContent::GroupInvitation { .. } | MessageContent::Album { .. } => Err(
             Error::invalid("content", "group invitations and albums are receive-only"),
         ),
+        MessageContent::PollSnapshot { .. } | MessageContent::PollOptionImage { .. } => {
+            Err(Error::invalid(
+                "content",
+                "poll snapshots and option images are receive-only",
+            ))
+        }
         MessageContent::EventResponse(_) => Err(Error::invalid(
             "content",
             "event responses are receive-only",

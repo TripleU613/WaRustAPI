@@ -1,0 +1,20 @@
+# class: LX/FOs;
+# extends: Ljava/lang/Object;
+
+.method public A00(LLL)  # .registers 11
+    # full signature: LX/FOs;->A00(LX/F2D;LX/DiL;)LX/1g4;
+    0000..0002  const/4  v0, #0x1
+    0002..0004  move-object  v4, v10
+    0004..000a  invoke-static  {v10, v0}, LX/00l;->A09(Ljava/lang/Object;I)V
+    000a..000e  iget-object  v2, v9, LX/F2D;->A0A:LX/1dW;
+    000e..0012  iget-wide  v0, v9, LX/F2D;->A05:J
+    0012..0016  new-instance  v3, LX/1g4;
+    0016..001c  invoke-direct  {v3, v2, v0, v1}, LX/1g4;-><init>(LX/1dW;J)V
+    001c..0020  iget-object  v2, v8, LX/FOs;->A02:LX/EwA;
+    0020..0026  invoke-virtual  {v9}, LX/F2D;->A06()Z
+    0026..0028  move-result  v6
+    0028..002c  iget-boolean  v7, v9, LX/F2D;->A0X:Z
+    002c..0030  iget  v5, v9, LX/F2D;->A00:I
+    0030..0036  invoke-virtual/range  {v2..v7}, LX/EwA;->A03(LX/1g2;LX/DiL;IZZ)V
+    0036..0038  return-object  v3
+.end method

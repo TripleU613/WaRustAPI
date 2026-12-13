@@ -1,0 +1,70 @@
+{
+  "DBg-A1K.txt": {
+    "bytes": 309,
+    "sha256": "69d526a552410c222d9a7db691828538f798cef1e1cd4c925539e4004968aaa8"
+  },
+  "DbB-dynamicMethod.txt": {
+    "bytes": 3048,
+    "sha256": "182dc8cacb678614726e2b2005bd155c666d579abd9f5a5c8e24a18d85f92e15"
+  },
+  "DeZ-dynamicMethod.txt": {
+    "bytes": 3538,
+    "sha256": "3c7df6ab0f98e8f9bee90fff03d0a3a65daa267eb1735398c0d2a0386a784903"
+  },
+  "DwQ-init.txt": {
+    "bytes": 735,
+    "sha256": "81f4f9afbeb6878d85b56c526f544c903940f0f7e44dde76075bdec8407a0056"
+  },
+  "E5l-values.txt": {
+    "bytes": 1098,
+    "sha256": "f0bc7d33bbb026a2c0765b4945d14d3a366fee7b34f913e6111d78ba640cae0a"
+  },
+  "E9n-forNumber.txt": {
+    "bytes": 501,
+    "sha256": "4bfd82bfab825937531c6944a92e5d02dc4e55f981c65f2cbddcd7faf9e88fb1"
+  },
+  "E9n-values.txt": {
+    "bytes": 939,
+    "sha256": "072b3508b3b3cbb967e8304c0fd0b46a8a4f2ee3f25bcd5f211329dd508170e9"
+  },
+  "Eie-init.txt": {
+    "bytes": 487,
+    "sha256": "e7ebaeda1d2203f31cb04458061f62a01de50889a711c02133eb79e0f9fefa63"
+  },
+  "Exd-A00.txt": {
+    "bytes": 482,
+    "sha256": "6322ec3b8a8bb6fa000480be472f08dcb7d62acb2166907dfaf3ab3c8fc18c3a"
+  },
+  "Exd-A02.txt": {
+    "bytes": 4035,
+    "sha256": "1847da7f35edbcd0a6af539d7d04da39e8579589278c5e3a1501a4f019379937"
+  },
+  "FOs-A00.txt": {
+    "bytes": 890,
+    "sha256": "78da3d031a28e16456c63a4b624be529374fff36f31fb5e02e33f53a3c85c980"
+  },
+  "FOs-CR7.txt": {
+    "bytes": 4049,
+    "sha256": "d6af3bb6efc6ce550ad830d92284d39a26395edd8b242a71a3d3a4f2570276d6"
+  },
+  "FPt-A00.txt": {
+    "bytes": 5446,
+    "sha256": "f970580b76d3cf9ac26a54cecd2dd11cc350c44c90e9c168c1887ca8ae43a56b"
+  },
+  "FPt-CR7.txt": {
+    "bytes": 2394,
+    "sha256": "acbdf972bdfee9f2a39d60318245fefd33f065e3f6136fe9586fc91d02debc9a"
+  },
+  "README.md": {
+    "bytes": 288,
+    "sha256": "e8df1527cd45e939aefae998d407bb21c46eaf08d3b04751393ec85760dfe80e"
+  },
+  "manifest.json": {
+    "bytes": 1000,
+    "sha256": "af9eafff8b7060c2d4513d4adb98ec0d35c98c8b86dcf2b4ab47a31ae8fd25ef"
+  },
+  "targets.json": {
+    "bytes": 3997,
+    "sha256": "5fe2ef9d0e607a0ac61edddc28cbd85539aeb7a683303ecb49bf57213bf94938"
+  }
+}

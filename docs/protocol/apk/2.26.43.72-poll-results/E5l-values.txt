@@ -1,0 +1,24 @@
+# class: LX/E5l;
+# extends: Ljava/lang/Enum;
+
+.method public <clinit>(V)  # .registers 4
+    # full signature: LX/E5l;-><clinit>()V
+    0000..0004  const-string  v1, "POLL"
+    0004..0006  const/4  v0, #0x0
+    0006..000a  new-instance  v3, LX/E5l;
+    000a..0010  invoke-direct  {v3, v1, v0}, LX/E5l;-><init>(Ljava/lang/String;I)V
+    0010..0014  sput-object  v3, LX/E5l;->A02:LX/E5l;
+    0014..0018  const-string  v2, "QUIZ"
+    0018..001a  const/4  v0, #0x1
+    001a..001e  new-instance  v1, LX/E5l;
+    001e..0024  invoke-direct  {v1, v2, v0}, LX/E5l;-><init>(Ljava/lang/String;I)V
+    0024..0028  sput-object  v1, LX/E5l;->A03:LX/E5l;
+    0028..002a  const/4  v0, #0x2
+    002a..002e  new-array  v0, v0, [LX/E5l;
+    002e..0034  invoke-static  {v3, v1, v0}, LX/2L7;->A1V(Ljava/lang/Object;Ljava/lang/Object;[Ljava/lang/Object;)V
+    0034..0038  sput-object  v0, LX/E5l;->A01:[LX/E5l;
+    0038..003e  invoke-static  {v0}, LX/068;->A00([Ljava/lang/Enum;)LX/06C;
+    003e..0040  move-result-object  v0
+    0040..0044  sput-object  v0, LX/E5l;->A00:LX/06B;
+    0044..0046  return-void
+.end method

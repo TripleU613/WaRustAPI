@@ -1,0 +1,89 @@
+# class: LX/Exd;
+# extends: Ljava/lang/Object;
+
+.method public A02(LLLL)  # .registers 6
+    # full signature: LX/Exd;->A02(LX/08Y;LX/DiW;Lkotlin/jvm/functions/Function0;)LX/DiW;
+    0000..0002  const/4  v0, #0x0
+    0002..0008  invoke-static  {v3, v0}, LX/00l;->A09(Ljava/lang/Object;I)V
+    0008..000a  const/4  v2, #0x0
+    000a..000e  iget  v0, v4, LX/DiW;->bitField2_:I
+    000e..0012  and-int/lit16  v0, v0, #0x100
+    0012..0018  invoke-static  {v0}, LX/2L9;->A1M(I)Z
+    0018..001a  move-result  v0
+    001a..001e  if-eqz  v0, +0x18
+    001e..0022  iget-object  v0, v4, LX/DiW;->associatedChildMessage_:LX/DXv;
+    0022..0026  if-nez  v0, +0x4
+    0026..002a  sget-object  v0, LX/DXv;->DEFAULT_INSTANCE:LX/DXv;
+    002a..002e  iget-object  v0, v0, LX/DXv;->message_:LX/DiW;
+    002e..0032  if-nez  v0, +0x7
+    0032..0036  sget-object  v0, LX/DiW;->DEFAULT_INSTANCE:LX/DiW;
+    0036..003a  if-nez  v0, +0x3
+    003a..003c  return-object  v4
+    003c..0040  add-int/lit8  v2, v2, #0x1
+    0040..0042  move-object  v4, v0
+    0042..0044  const/4  v0, #0x3
+    0044..0048  if-ge  v2, v0, -0x5
+    0048..004a  goto  -0x1f
+    004a..004e  const/16  v0, #0xd06
+    004e..0054  invoke-virtual  {v3, v0}, LX/00E;->A14(I)Z
+    0054..0056  move-result  v0
+    0056..005a  if-eqz  v0, +0xb
+    005a..0060  invoke-virtual  {v4}, LX/DiW;->A08()Z
+    0060..0062  move-result  v0
+    0062..0066  if-eqz  v0, +0x5
+    0066..006a  iget-object  v0, v4, LX/DiW;->groupMentionedMessage_:LX/DXv;
+    006a..006c  goto  -0x24
+    006c..0070  iget  v1, v4, LX/DiW;->bitField0_:I
+    0070..0074  const/high16  v0, #0x80000000
+    0074..007a  invoke-static  {v1, v0}, LX/DBg;->A1L(II)Z
+    007a..007c  move-result  v0
+    007c..0080  if-eqz  v0, +0x5
+    0080..0084  iget-object  v0, v4, LX/DiW;->ephemeralMessage_:LX/DXv;
+    0084..0086  goto  -0x31
+    0086..008a  iget  v1, v4, LX/DiW;->bitField1_:I
+    008a..008e  const/high16  v0, #0x40000000
+    008e..0094  invoke-static  {v1, v0}, LX/DBg;->A1L(II)Z
+    0094..0096  move-result  v0
+    0096..009a  if-eqz  v0, +0xb
+    009a..009e  iget-object  v0, v4, LX/DiW;->commentMessage_:LX/Db1;
+    009e..00a2  if-nez  v0, +0x4
+    00a2..00a6  sget-object  v0, LX/Db1;->DEFAULT_INSTANCE:LX/Db1;
+    00a6..00aa  iget-object  v0, v0, LX/Db1;->message_:LX/DiW;
+    00aa..00ac  goto  -0x3e
+    00ac..00b0  iget  v0, v4, LX/DiW;->bitField2_:I
+    00b0..00b4  and-int/lit16  v0, v0, #0x400
+    00b4..00ba  invoke-static  {v0}, LX/2L9;->A1M(I)Z
+    00ba..00bc  move-result  v0
+    00bc..00c0  if-eqz  v0, +0x5
+    00c0..00c4  iget-object  v0, v4, LX/DiW;->pollCreationMessageV4_:LX/DXv;
+    00c4..00c6  goto  -0x51
+    00c6..00cc  invoke-virtual  {v4}, LX/DiW;->A0C()Z
+    00cc..00ce  move-result  v0
+    00ce..00d2  if-eqz  v0, +0x5
+    00d2..00d6  iget-object  v0, v4, LX/DiW;->newsletterAdminProfileMessage_:LX/DXv;
+    00d6..00d8  goto  -0x5a
+    00d8..00dc  iget  v1, v4, LX/DiW;->bitField2_:I
+    00dc..00e0  const/high16  v0, #0x10000
+    00e0..00e6  invoke-static  {v1, v0}, LX/DBg;->A1L(II)Z
+    00e6..00e8  move-result  v0
+    00e8..00ec  if-eqz  v0, +0x5
+    00ec..00f0  iget-object  v0, v4, LX/DiW;->questionMessage_:LX/DXv;
+    00f0..00f2  goto  -0x67
+    00f2..00f6  iget  v1, v4, LX/DiW;->bitField2_:I
+    00f6..00fa  const/high16  v0, #0x200000
+    00fa..0100  invoke-static  {v1, v0}, LX/DBg;->A1L(II)Z
+    0100..0102  move-result  v0
+    0102..0106  if-eqz  v0, +0x5
+    0106..010a  iget-object  v0, v4, LX/DiW;->questionReplyMessage_:LX/DXv;
+    010a..010c  goto  -0x74
+    010c..0110  iget  v0, v4, LX/DiW;->bitField3_:I
+    0110..0114  and-int/lit16  v0, v0, #0x1000
+    0114..011a  invoke-static  {v0}, LX/2L9;->A1M(I)Z
+    011a..011c  move-result  v0
+    011c..0120  if-eqz  v0, +0x6
+    0120..0124  iget-object  v0, v4, LX/DiW;->newsletterScheduledMessage_:LX/DXv;
+    0124..0128  goto/16  -0x81
+    0128..012e  invoke-static  {v3, v4, v5}, LX/Exd;->A01(LX/08Y;LX/DiW;Lkotlin/jvm/functions/Function0;)LX/DiW;
+    012e..0130  move-result-object  v0
+    0130..0132  goto  -0x7d
+.end method
