@@ -1579,10 +1579,38 @@ position in `status-cache-read`, including duplicates. For example,
 `[{"jid_type":0,"secondary":4},{"jid_type":0,"secondary":4}]` gives
 `presentation_position` values 2 and 1 without a model. Output rows
 stay in input order. The library returns zero-based indices in display
-order. It accepts mixed scored and unscored rows. The CLI uses a forest
-for all rows when supplied and otherwise treats every score as absent.
+order. It accepts mixed scored and unscored rows. The CLI can combine [saved predictions](#status-prediction-reuse) with new scores.
 
 **Unknown.** ICA returns positive for either argument order when both
 rows have the same special type. Rust treats these as tied to keep a
 consistent comparator. Whether those duplicates occur on a handset,
-how scores persist between refreshes and device parity remain open.
+when a live device forces a refresh and device parity remain open.
+
+## Status prediction reuse
+
+**Confirmed, Android 2.26.43.72.** [I4h.CV0](apk/2.26.43.72-status-boost/apply.txt)
+001c–0038 starts with a [copy of A07](apk/2.26.43.72-status-score-cache/copy.txt)
+when the boolean is false and an empty map when true. It collects
+positions whose HeD.A0C keys are absent before scoring starts. At
+00b4 it skips calculation entirely for an empty miss list. A missing
+Hex feature record at 01aa skips that position. Successful results
+replace the value at the corresponding key at 07b4, so the final
+successful write wins for repeated misses. The method [publishes a
+snapshot](apk/2.26.43.72-status-score-cache/publish.txt) at 07ce–07da.
+[I4h.AZn](apk/2.26.43.72-status-score-cache/read.txt) reads the combined
+score or returns null. [I4h.CV1](apk/2.26.43.72-status-score-cache/reuse.txt)
+sorts against A07 directly, with no model evaluation.
+
+**Local.** The optional JSON input `score_cache` contains `entries`,
+a list of local user key and prediction pairs. A prediction uses the same
+`outputs` and `score` fields as the reader returns. Last entry wins.
+Use `force_refresh: true` to ignore those entries. In ordinary reads a saved
+prediction bypasses the supplied forest and any adjustments. The CLI still
+projects requested feature maps for inspection. Each row reports
+`score_source` as `cached`, `computed` or `missing`. With no forest, missing
+predictions remain absent. This snapshot is independent of daily engagement
+cache hits. The library can retain the updated map across refreshes.
+The CLI uses one in-memory snapshot per invocation.
+
+**Unknown.** Device refresh triggers, cache lifetime beyond this ranker
+instance and production feature availability have not been verified.

@@ -2297,6 +2297,20 @@
       "description": "Rank resolved frequent group rows by summed type counts and effective chat time."
     },
     {
+      "symbol": "whatsapp_api::model::status_ranking::score_cache::ScoreCache::get",
+      "description": "Look up one saved status prediction using a resolved local user key.",
+      "x-cli": "status-cache-read",
+      "x-transport": ["library", "cli"],
+      "x-live": false
+    },
+    {
+      "symbol": "whatsapp_api::model::status_ranking::score_cache::ScoreCache::refresh",
+      "description": "Fill status score misses or rebuild from an empty snapshot on forced refresh.",
+      "x-cli": "status-cache-read",
+      "x-transport": ["library", "cli"],
+      "x-live": false
+    },
+    {
       "symbol": "whatsapp_api::model::status_ranking::order::presentation_order",
       "description": "Return zero-based original indices in Android status presentation order for resolved keys and optional scores.",
       "x-cli": "status-cache-read",
@@ -23970,6 +23984,8 @@
         "operationId": "statusCacheRead",
         "x-library": [
           "whatsapp_cli::status_engagement::cache_read",
+          "whatsapp_api::model::status_ranking::score_cache::ScoreCache::get",
+          "whatsapp_api::model::status_ranking::score_cache::ScoreCache::refresh",
           "whatsapp_api::model::status_ranking::order::presentation_order",
           "whatsapp_api::model::status_ranking::forest::Forest::predict",
           "whatsapp_api::model::status_ranking::features::Viewer::categories",
@@ -24222,9 +24238,30 @@
                     },
                     "description": "Resolved local membership sets and supplied wall clock. Chat elapsed time also requires chat_context."
                   },
+                  "score_cache": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": ["entries"],
+                    "description": "Optional local status predictions for JSON output. Last entry per local user key wins. With a forest, compute only missing scores.",
+                    "properties": {
+                      "entries": {
+                        "type": "array",
+                        "items": {
+                          "type":"array",
+                          "minItems":2,
+                          "maxItems":2,
+                          "prefixItems":[
+                            {"type":"integer","format":"int64"},
+                            {"$ref":"#/paths/~1v1~1diagnostics~1status-cache-read/post/responses/200/content/application~1json/schema/items/properties/prediction"}
+                          ]
+                        }
+                      },
+                      "force_refresh": {"type":"boolean","default":false,"description":"Ignore all prior scores before evaluating the supplied model."}
+                    }
+                  },
                   "order_keys": {
                     "type": "array",
-                    "description": "JSON output only. Supply one resolved HeD key per source.input.users position, including repeats. Without a forest all scores are absent.",
+                    "description": "JSON output only. Supply one resolved HeD key per source.input.users position, including repeats. Without a forest only supplied saved scores are available.",
                     "items": {
                       "type": "object",
                       "additionalProperties": false,
@@ -24731,6 +24768,11 @@
                           }
                         ]
                       },
+                      "score_source": {
+                        "type":"string",
+                        "enum":["cached","computed","missing"],
+                        "description":"Present with score_cache. Independent of the engagement window lookup."
+                      },
                       "presentation_position": {
                         "type": "integer",
                         "minimum": 1,
@@ -24767,7 +24809,7 @@
                             "format": "double"
                           }
                         },
-                        "description": "Present with forest. Named predictions in model order and combined score after any eligible boost_config adjustments."
+                        "description": "Present for saved or computed scores. Named predictions in model order and combined score after any eligible boost_config adjustments."
                       },
                       "categorical_features": {
                         "type": "object",

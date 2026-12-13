@@ -84,6 +84,7 @@ pub fn cache_read(json: bool) -> Result<(), Error> {
         features::{Activity, FeatureSelection, Viewer},
         forest::{Forest, Prediction},
         order::{OrderKey, presentation_order},
+        score_cache::ScoreCache,
     };
     #[derive(serde::Deserialize)]
     #[serde(deny_unknown_fields)]
@@ -110,6 +111,7 @@ pub fn cache_read(json: bool) -> Result<(), Error> {
         viewer: Option<Viewer>,
         forest: Option<Forest>,
         order_keys: Option<Vec<OrderKey>>,
+        score_cache: Option<ScoreCache>,
     }
     let Request {
         source,
@@ -123,6 +125,7 @@ pub fn cache_read(json: bool) -> Result<(), Error> {
         viewer,
         forest,
         order_keys,
+        mut score_cache,
     } = read()?;
     let bytes = blobs
         .into_iter()
@@ -173,7 +176,13 @@ pub fn cache_read(json: bool) -> Result<(), Error> {
         }
         (None, _) => None,
     };
-    let activity = activity.map(|snapshot| (snapshot, source.input.users.clone()));
+    let users = source.input.users.clone();
+    if score_cache.is_some() && !json {
+        return Err(Error::invalid(
+            "status_cache_read",
+            "score_cache requires JSON output",
+        ));
+    }
     let mut results = match chat_context {
         Some(context) => source.read_with_context(bytes, stored_participants, context)?,
         None => source.read_with_participants(bytes, stored_participants)?,
@@ -190,6 +199,8 @@ pub fn cache_read(json: bool) -> Result<(), Error> {
             #[serde(skip_serializing_if = "Option::is_none")]
             prediction: Option<Prediction>,
             #[serde(skip_serializing_if = "Option::is_none")]
+            score_source: Option<&'static str>,
+            #[serde(skip_serializing_if = "Option::is_none")]
             presentation_position: Option<usize>,
             #[serde(skip_serializing_if = "Option::is_none")]
             rates: Option<std::collections::BTreeMap<String, f64>>,
@@ -198,27 +209,57 @@ pub fn cache_read(json: bool) -> Result<(), Error> {
             #[serde(skip_serializing_if = "Option::is_none")]
             numeric_features: Option<std::collections::BTreeMap<String, serde_json::Number>>,
         }
-        let preview = |(index, input)| {
+        let project = |index: usize| {
+            let input = &results[index];
             let categorical_features = categories.as_ref().map(|categories| {
-                let story = activity.as_ref().and_then(|(snapshot, users)| {
-                    snapshot.stories.as_ref()?.rows.get(&users[index])
-                });
+                let story = activity
+                    .as_ref()
+                    .and_then(|snapshot| snapshot.stories.as_ref()?.rows.get(&users[index]));
                 categories.for_row(story, input)
             });
             let numeric_features = feature_selection.as_ref().map(|selection| match &activity {
-                Some((snapshot, users)) => snapshot.numeric_for(selection, users[index], input),
+                Some(snapshot) => snapshot.numeric_for(selection, users[index], input),
                 None => selection.numeric(input),
             });
-            let prediction = forest
-                .as_ref()
-                .zip(numeric_features.as_ref())
-                .zip(categorical_features.as_ref())
-                .map(|((model, numeric), strings)| model.predict(numeric, strings));
+            (numeric_features, categorical_features)
+        };
+        let hits = score_cache.as_ref().map(|cache| {
+            users
+                .iter()
+                .map(|user| cache.get(*user).is_some())
+                .collect::<Vec<_>>()
+        });
+        if let (Some(cache), Some(model)) = (&mut score_cache, &forest) {
+            cache.refresh(&users, |i| {
+                let (numeric, strings) = project(i);
+                Some(model.predict(&numeric?, &strings?))
+            });
+        }
+        let preview = |(index, input)| {
+            let (numeric_features, categorical_features) = project(index);
+            let prediction = match &score_cache {
+                Some(cache) => cache.get(users[index]).cloned(),
+                None => forest
+                    .as_ref()
+                    .zip(numeric_features.as_ref())
+                    .zip(categorical_features.as_ref())
+                    .map(|((model, numeric), strings)| model.predict(numeric, strings)),
+            };
+            let score_source = hits.as_ref().map(|found| {
+                if found[index] {
+                    "cached"
+                } else if prediction.is_some() {
+                    "computed"
+                } else {
+                    "missing"
+                }
+            });
             Preview {
                 input,
                 categorical_features,
                 numeric_features,
                 prediction,
+                score_source,
                 presentation_position: None,
                 rates: include_rates.then(|| input.windows.ranking_rates(posts)),
             }
@@ -228,10 +269,17 @@ pub fn cache_read(json: bool) -> Result<(), Error> {
         if let Some(keys) = order_keys {
             // Retain only sort keys during the first pass. Numeric and category
             // maps can be large and are needed for only one row at a time.
-            let rows: Vec<_> = keys
-                .into_iter()
-                .zip(previews.clone().map(|row| row.prediction.map(|p| p.score)))
-                .collect();
+            let rows: Vec<_> = if let Some(cache) = &score_cache {
+                keys.into_iter()
+                    .zip(users.iter().map(|id| cache.get(*id).map(|p| p.score)))
+                    .collect()
+            } else if forest.is_none() {
+                keys.into_iter().map(|k| (k, None)).collect()
+            } else {
+                keys.into_iter()
+                    .zip(previews.clone().map(|row| row.prediction.map(|p| p.score)))
+                    .collect()
+            };
             let mut positions = vec![0; rows.len()];
             for (rank, index) in presentation_order(&rows).into_iter().enumerate() {
                 positions[index] = rank + 1;

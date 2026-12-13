@@ -1,0 +1,20 @@
+# APK-derived structural disassembly: LX/I4h;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method AZn(LL) flags=0x1 registers=4
+  # full signature: LX/I4h;->AZn(LX/0DY;)Ljava/lang/Double;
+  0000..0004 op=54 iget-object v0, v2, LX/I4h;->A07:Ljava/util/Map;
+  0004..000a op=72 invoke-interface {v0, v3}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
+  000a..000c op=0c move-result-object v0
+  000c..0010 op=1f check-cast v0, LX/I9M;
+  0010..0014 op=38 if-eqz v0, +0x9
+  0014..0018 op=53 iget-wide v0, v0, LX/I9M;->A00:D
+  0018..001e op=71 invoke-static {v0, v1}, Ljava/lang/Double;->valueOf(D)Ljava/lang/Double;
+  001e..0020 op=0c move-result-object v0
+  0020..0022 op=11 return-object v0
+  0022..0024 op=12 const/4 v0, #0x0
+  0024..0026 op=11 return-object v0
+  # exception table: 0 try range(s)
+.end method

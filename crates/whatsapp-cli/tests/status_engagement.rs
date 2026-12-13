@@ -1241,3 +1241,42 @@ fn status_order_preserves_positions_and_reverses_tied_scores() {
     data["order_keys"].as_array_mut().unwrap().pop();
     assert!(!run(&data.to_string(), "status-cache-read").status.success());
 }
+
+#[test]
+fn cached_status_scores_can_order_without_a_model_or_fill_only_misses() {
+    let mut data = serde_json::json!({
+        "source":{"input":{"today":100,"day":90,"week":30,"thirty_days":1,"users":[1,2,1],"signals":[],"rows":[]}},
+        "blobs":[],
+        "score_cache":{"entries":[[1,{"score":4.0,"outputs":[["x",4.0]]}],[1,{"score":-1.0,"outputs":[["x",0.5]]}]]},
+        "order_keys":[{"jid_type":0,"secondary":3},{"jid_type":0,"secondary":9},{"jid_type":0,"secondary":1}]
+    });
+    let read = |request: &serde_json::Value| {
+        let out = run(&request.to_string(), "status-cache-read");
+        assert!(
+            out.status.success(),
+            "{}",
+            String::from_utf8_lossy(&out.stderr)
+        );
+        serde_json::from_slice::<Vec<serde_json::Value>>(&out.stdout).unwrap()
+    };
+    let saved = read(&data);
+    assert_eq!(saved[0]["prediction"]["score"], -1.0);
+    assert_eq!(saved[2]["prediction"]["outputs"][0][1], 0.5);
+    assert_eq!(saved[0]["score_source"], "cached");
+    assert_eq!(saved[1]["score_source"], "missing");
+    assert!(saved[1].get("prediction").is_none());
+    assert_eq!(saved[1]["presentation_position"], 3);
+    data["feature_selection"] =
+        serde_json::json!({"omit_personalised":false,"enabled_properties":[]});
+    data["viewer"] = serde_json::json!({"language_tag":"en"});
+    data["forest"] = serde_json::json!({"features":["platform"],"feature_is_categorical":[false],"objective":1,"outputs":["score"],"base_scores":[1.0],"trees":[{"values":[0.5,1,3],"features":[0],"left":[1],"right":[2],"default_left":[true]}]});
+    let mixed = read(&data);
+    assert_eq!(mixed[1]["score_source"], "computed");
+    assert_eq!(mixed[1]["presentation_position"], 1);
+    assert_eq!(mixed[2]["prediction"], saved[0]["prediction"]);
+    data["score_cache"]["force_refresh"] = true.into();
+    let fresh = read(&data);
+    assert!(fresh.iter().all(|v| v["score_source"] == "computed"));
+    assert_ne!(fresh[0]["prediction"], saved[0]["prediction"]);
+    assert_eq!(fresh[0]["prediction"], fresh[2]["prediction"]);
+}

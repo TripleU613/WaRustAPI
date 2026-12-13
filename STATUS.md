@@ -1,3 +1,5 @@
+**Status prediction reuse (2026-12-13, offline).** [Supplied scores](docs/protocol/status.md#status-prediction-reuse) can order a list without a model. A forest fills misses. A forced refresh ignores all supplied scores. The reader never writes back to a device or store.
+
 **Status presentation order (2026-12-13, offline).** [Resolved row keys](docs/protocol/status.md#status-presentation-order) and optional model scores now produce one-based display positions. Device ordering and score reuse across refreshes remain unverified.
 
 **Status score adjustments (2026-12-13, offline).** [Android expression rules](docs/protocol/status.md#status-score-adjustments) now adjust the combined score for eligible rows when supplied in forest.boost_config. Production rules and final ordering remain unknown.

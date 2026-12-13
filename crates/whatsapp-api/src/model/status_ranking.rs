@@ -8,6 +8,7 @@ pub mod lists;
 pub mod membership;
 pub mod order;
 pub mod recent;
+pub mod score_cache;
 use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
 

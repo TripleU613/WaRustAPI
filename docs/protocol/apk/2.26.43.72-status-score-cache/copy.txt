@@ -1,0 +1,14 @@
+# APK-derived structural disassembly: LX/05p;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A07(LL) flags=0x19 registers=2
+  # full signature: LX/05p;->A07(Ljava/util/Map;)Ljava/util/LinkedHashMap;
+  0000..0002 op=12 const/4 v0, #0x0
+  0002..0008 op=71 invoke-static {v1, v0}, LX/00l;->A09(Ljava/lang/Object;I)V
+  0008..000c op=22 new-instance v0, Ljava/util/LinkedHashMap;
+  000c..0012 op=70 invoke-direct {v0, v1}, Ljava/util/LinkedHashMap;-><init>(Ljava/util/Map;)V
+  0012..0014 op=11 return-object v0
+  # exception table: 0 try range(s)
+.end method

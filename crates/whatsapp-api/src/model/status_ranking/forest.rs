@@ -54,7 +54,8 @@ impl std::fmt::Debug for Forest {
 }
 
 /// I4j.AI0 named predictions and their combined value.
-#[derive(Debug, Serialize)]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
 pub struct Prediction {
     /// Per-output transformed scores in model order.
     pub outputs: Vec<(String, f64)>,

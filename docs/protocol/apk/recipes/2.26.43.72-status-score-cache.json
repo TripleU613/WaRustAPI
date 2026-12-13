@@ -1,0 +1,53 @@
+{
+  "apk_sha256": "887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e",
+  "include_exception_tables": true,
+  "include_register_flow": true,
+  "include_method_signatures": true,
+  "targets": {
+    "initial": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/status_ranking/score_cache.rs"
+      ],
+      "anchors": [],
+      "method": "<init>",
+      "class": "LX/I4h;",
+      "method_shorty": "V"
+    },
+    "read": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/status_ranking/score_cache.rs"
+      ],
+      "anchors": [],
+      "method": "AZn",
+      "class": "LX/I4h;",
+      "method_shorty": "LL"
+    },
+    "reuse": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/status_ranking/score_cache.rs"
+      ],
+      "anchors": [],
+      "method": "CV1",
+      "class": "LX/I4h;",
+      "method_shorty": "LL"
+    },
+    "copy": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/status_ranking/score_cache.rs"
+      ],
+      "anchors": [],
+      "method": "A07",
+      "class": "LX/05p;",
+      "method_shorty": "LL"
+    },
+    "publish": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/status_ranking/score_cache.rs"
+      ],
+      "anchors": [],
+      "method": "A0F",
+      "class": "LX/05p;",
+      "method_shorty": "LL"
+    }
+  }
+}
