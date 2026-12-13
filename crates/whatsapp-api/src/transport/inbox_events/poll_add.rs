@@ -45,6 +45,11 @@ fn parse(payload: &[u8]) -> Option<(Target, Choice)> {
     MessageId::new(t.id.clone()).ok()?;
     Some((t, c))
 }
+pub(super) struct ProposalParent {
+    pub poll: Box<AndroidPoll>,
+    pub removed: std::collections::BTreeSet<String>,
+}
+
 pub(super) fn resolve(
     tx: &WriteTx<'_>,
     node: &Node,
@@ -52,17 +57,33 @@ pub(super) fn resolve(
     actor: &Jid,
     payload: &[u8],
     own: &[Jid],
-) -> Result<Option<(MessageContent, Box<AndroidPoll>)>> {
+) -> Result<Option<(MessageContent, ProposalParent)>> {
     let Some((target, c)) = parse(payload) else {
         return Ok(None);
     };
     let Some((creator, ours)) = parent::creator(&target, chat, actor, own) else {
         return Ok(None);
     };
-    let Some(raw) = parent::load(tx, chat, &creator, &target.id, ours)? else {
+    let Some(record) = parent::load_record(tx, chat, &creator, &target.id, ours)? else {
         return Ok(None);
     };
-    Ok(project(&raw, &creator, target.id, c, node))
+    let Some((content, poll)) = project(&record.raw, &creator, target.id, c, node) else {
+        return Ok(None);
+    };
+    // 16C.A00 0ba4..0c16 filters originals before Etx.A03 capacity.
+    // Keep the creation intact for row identity and duplicate checks.
+    let retained = poll_creation::retained_indices(&record.saved, poll.options.len())?;
+    if retained.len() >= 12 {
+        return Ok(None);
+    }
+    let removed = poll
+        .options
+        .iter()
+        .enumerate()
+        .filter(|(i, _)| !retained.contains(i))
+        .map(|(_, o)| o.name.clone())
+        .collect();
+    Ok(Some((content, ProposalParent { poll, removed })))
 }
 fn project(
     raw: &[u8],
@@ -85,7 +106,6 @@ fn project(
         || poll.quiz
         || poll.images
         || !super::within_poll_deadline(proposal, poll.end_time_ms)
-        || poll.options.len() >= 12
         || poll
             .options
             .iter()
@@ -1349,6 +1369,124 @@ mod tests {
             [(0, 0), (0, 0), (2, 100)]
         );
         assert_eq!(changed.counts["C"], 2);
+    }
+
+    #[test]
+    fn poll_add_after_edit_uses_last_slot_in_direct_and_group_chats() {
+        use crate::store::poll::PollCheckpoint;
+        for group in [false, true] {
+            let dir = tempfile::tempdir().unwrap();
+            let db = store(&dir);
+            let (n, raw, key, creator) = if group {
+                (
+                    group_node(),
+                    response(false, Some(OTHER)),
+                    group_inbox::key(
+                        &Jid::parse("120363000000000001@g.us").unwrap(),
+                        &Jid::parse(OTHER).unwrap(),
+                        "EVENT",
+                    )
+                    .unwrap(),
+                    OTHER,
+                )
+            } else {
+                (
+                    node(),
+                    response(true, None),
+                    format!("received:{PEER}:EVENT"),
+                    PEER,
+                )
+            };
+            let mut original = n.clone().attr("id", "EVENT");
+            if group {
+                original = original.attr("participant", OTHER);
+            }
+            let route = Encoder::new(TokenDictionary::comparison_2_26_37_71())
+                .encode(&original)
+                .unwrap();
+            let mut fields = vec![0x58, 1];
+            for name in b"DEFGHIJKLM" {
+                fields.extend([0x1a, 3, 0x0a, 1, *name]);
+            }
+            let creation = poll(&fields);
+            let retained: Vec<_> = (0..12).filter(|&i| i != 1).collect();
+            db.write(|tx| {
+                let mut row =
+                    serde_json::json!({"status":"decrypted","route":route,"protobuf":creation});
+                tx.put_json(Table::Checkpoints, key.as_bytes(), 1, &row)?;
+                let chat = if group {
+                    Jid::parse("120363000000000001@g.us")?
+                } else {
+                    Jid::parse(PEER)?
+                };
+                let actor = Jid::parse(PEER)?;
+                assert!(resolve(tx, &n, &chat, &actor, &raw, &[])?.is_none());
+                row["poll_edit"] = serde_json::json!({"id":"R","retained":retained});
+                tx.put_json(Table::Checkpoints, key.as_bytes(), 1, &row)?;
+                let mut removed = Envelope::decode(raw.as_slice()).unwrap();
+                removed
+                    .addition
+                    .as_mut()
+                    .unwrap()
+                    .choice
+                    .as_mut()
+                    .unwrap()
+                    .name = " B ".into();
+                assert!(resolve(tx, &n, &chat, &actor, &removed.encode_to_vec(), &[])?.is_none());
+                assert!(publish(tx, b"first", &n, &raw)?);
+                Ok(())
+            })
+            .unwrap();
+            drop(db);
+            let db = store(&dir);
+            let event = db
+                .read_events(
+                    &ConsumerId::new("edited-proposal").unwrap(),
+                    EventCursor::START,
+                    1,
+                )
+                .unwrap()
+                .events
+                .pop()
+                .unwrap();
+            let SyncEvent::NewMessage(m) = event.event else {
+                panic!()
+            };
+            let MessageContent::PollOptionAdded(p) = m.content else {
+                panic!()
+            };
+            let read = || {
+                db.read(|tx| PollCheckpoint::read_inbox(tx, &m.key.chat, creator, &p.poll_id))
+                    .unwrap()
+                    .unwrap()
+            };
+            let first = read();
+            let rows = first.snapshot();
+            assert_eq!(rows.rows.len(), 13);
+            assert_eq!(rows.rows[1].option.name, Some("B"));
+            assert_eq!(rows.rows[12].option.name, Some(" C "));
+            assert_eq!(rows.rows[12].id, 13);
+            let early = n.clone().attr("id", "earlier").attr("t", "100");
+            let mut other = Envelope::decode(raw.as_slice()).unwrap();
+            other
+                .addition
+                .as_mut()
+                .unwrap()
+                .choice
+                .as_mut()
+                .unwrap()
+                .name = "N".into();
+            assert!(
+                db.write(|tx| publish(tx, b"earlier", &early, &other.encode_to_vec()))
+                    .unwrap()
+            );
+            let after = read();
+            let rows = after.snapshot();
+            assert_eq!(rows.rows.len(), 13);
+            assert_eq!(rows.rows[1].option.name, Some("B"));
+            assert_eq!(rows.rows[12].option.name, Some("N"));
+            assert_eq!(rows.rows[12].id, 14);
+        }
     }
 
     #[test]

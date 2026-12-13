@@ -2335,7 +2335,12 @@ pub(super) fn publish(
         )?;
     }
     if let Some(parent) = proposal_parent.flatten() {
-        crate::store::poll::PollCheckpoint::accept_inbox(tx, &envelope, &parent)?;
+        crate::store::poll::PollCheckpoint::accept_inbox(
+            tx,
+            &envelope,
+            &parent.poll,
+            &parent.removed,
+        )?;
     }
     let mut marker = serde_json::json!({"event_id":envelope.event_id,"kind":envelope.event.kind()});
     if revoked_before_arrival {
@@ -2512,10 +2517,7 @@ impl BackfillProjection<'_> {
     }
 }
 
-type LinkedContent = (
-    MessageContent,
-    Option<Box<crate::model::poll_results::AndroidPoll>>,
-);
+type LinkedContent = (MessageContent, Option<poll_add::ProposalParent>);
 
 fn linked_content(
     tx: &WriteTx<'_>,

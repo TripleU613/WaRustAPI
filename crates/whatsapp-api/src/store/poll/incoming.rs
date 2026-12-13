@@ -81,7 +81,7 @@ impl IncomingPollOption<'_> {
         if &m.key != expected {
             return Err(invalid());
         }
-        self.apply_message(tx, Some(chat), &m, load)
+        self.apply_message(tx, Some(chat), &m, &Default::default(), load)
     }
 
     pub(super) fn apply_message(
@@ -89,6 +89,7 @@ impl IncomingPollOption<'_> {
         tx: &mut WriteTx<'_>,
         chat: Option<PreviewKey>,
         m: &crate::model::message::Message,
+        removed: &std::collections::BTreeSet<String>,
         load: impl FnMut(i64) -> Option<(i64, Option<i32>)>,
     ) -> Result<Option<(PollOptionDecision, PollChildVisibility)>> {
         use PollOptionDecision::*;
@@ -126,13 +127,32 @@ impl IncomingPollOption<'_> {
             return Err(invalid());
         }
         let state = poll.snapshot();
-        let rows: Vec<_> = state.rows.iter().map(|r| r.option).collect();
+        // 16C.A00 0ba4..0c16. Resolve against active options, then
+        // translate the winning position back to the stored checkpoint.
+        let (positions, rows): (Vec<_>, Vec<_>) = state
+            .rows
+            .iter()
+            .enumerate()
+            .filter(|(_, r)| {
+                r.option.source != PollOptionSource::Original
+                    || !r.option.name.is_some_and(|n| removed.contains(n))
+            })
+            .map(|(i, r)| (i, r.option))
+            .unzip();
+        if state.rows.len() - rows.len() != removed.len() {
+            return Err(invalid());
+        }
         let decision = p.resolve_option(
             &rows,
             PollAddition::option_limit(self.limit_property),
             Some(time),
             Some(expected.id.as_str()),
         );
+        let decision = match decision {
+            ReplaceDuplicate(i) => ReplaceDuplicate(positions[i]),
+            Displace(i) => Displace(positions[i]),
+            other => other,
+        };
         let before = self
             .prior
             .map_or([None; 2], |c| [Some(c.display.id), Some(c.last.id)]);

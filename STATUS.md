@@ -1,4 +1,6 @@
-**Pending poll choices after edits (2026-12-13, offline).** [Local proposals and acknowledgements](docs/protocol/poll-add.md#pending-choices-after-edits) use surviving option counts and preserve original row IDs. Incoming peer additions still use the full original count.
+**Incoming choices after edits (2026-12-13, offline).** [Direct and group proposals](docs/protocol/poll-add.md#incoming-proposals-after-edits) use freed slots without renumbering stored originals.
+
+**Pending poll choices after edits (2026-12-13, offline).** [Local proposals and acknowledgements](docs/protocol/poll-add.md#pending-choices-after-edits) use surviving option counts and preserve original row IDs.
 
 **Poll editor after revisions (2026-12-13, offline).** [Removal controls and creator checks](docs/protocol/poll-add.md#controls-after-edits) now use surviving choices and preserve existing addition IDs.
 

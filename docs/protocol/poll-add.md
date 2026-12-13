@@ -776,5 +776,26 @@ slot at limit three after restart. An earlier second acknowledgement
 displaces the first addition at stored index 3. Reopening and replaying
 leaves visible IDs 1, 3 and 16. Deletion then prevents replay.
 
-**Unknown** live ordering and native reuse of removed labels. The separate
-incoming peer proposal path still uses the full original count.
+**Unknown** live ordering and native reuse of removed labels. See [incoming proposals after edits](#incoming-proposals-after-edits).
+
+### Incoming proposals after edits
+
+**Confirmed, Android 2.26.43.72.** [16C.A00](apk/2.26.43.72-poll-edit-time/poll-edit-manager.txt)
+0ba4..0c16 preserves additions and filters original rows. Etx.A03 limits
+the option count to 12. [FZp.CwC](apk/2.26.43.72-poll-conflicts/insert-option.txt)
+0212..0258 compares duplicate timestamps and 0338/0454 handles displacement.
+
+**Inferred Rust mapping.** The receiver reads the retained original positions
+and creation from the same authenticated parent. Both the initial 12-choice
+test and the configured limit use surviving originals. The automatic inbox
+checks the complete creation against the saved row names and hashes. It
+maps replacement and displacement positions back to checkpoint indices.
+Removed original labels remain reserved and cannot resolve waiting votes
+when an addition arrives. The caller-supplied snapshot and proposal history
+APIs continue to operate on their supplied rows.
+
+**Verified offline.** In direct and group fixtures a full creation refuses a
+proposal until one original is removed. The new choice occupies ID 13.
+After reopening, an earlier proposal displaces it with ID 14. The removed
+original stays in storage for identity checks. **Unknown** live ordering
+and native reuse of removed labels.

@@ -164,6 +164,7 @@ impl PollCheckpoint {
         tx: &mut crate::store::WriteTx<'_>,
         entry: &crate::sync::EventEnvelope,
         parent: &crate::model::poll_results::AndroidPoll,
+        removed: &std::collections::BTreeSet<String>,
     ) -> Result<()> {
         use super::IncomingPollOption;
         use crate::{
@@ -200,8 +201,10 @@ impl PollCheckpoint {
             &p.creator,
             &p.poll_id,
         )?;
-        if tx.get(Table::Checkpoints, &key, 1)?.is_none() {
-            tx.put_json(Table::Checkpoints, &key, 1, &Self::originals(parent))?;
+        match tx.get_json::<Self>(Table::Checkpoints, &key, 1)? {
+            Some(saved) if !saved.matches_originals(parent) => return Ok(()),
+            Some(_) => {}
+            None => tx.put_json(Table::Checkpoints, &key, 1, &Self::originals(parent))?,
         }
         let identity = to_json(&("poll-contributor-v1", tx.generation(), &sender.contact))?;
         let contributor = match tx.get_json::<i64>(Table::Inbox, &identity, 1)? {
@@ -231,9 +234,9 @@ impl PollCheckpoint {
         };
         use crate::model::poll_results::PollOptionDecision::{Displace, Insert, ReplaceDuplicate};
         if let Some((Insert | ReplaceDuplicate(_) | Displace(_), _)) =
-            input.apply_message(tx, None, m, |_| None)?
+            input.apply_message(tx, None, m, removed, |_| None)?
         {
-            super::ballots::reconcile(tx, &m.key.chat, p, parent, &Default::default())?;
+            super::ballots::reconcile(tx, &m.key.chat, p, parent, removed)?;
         }
         Ok(())
     }

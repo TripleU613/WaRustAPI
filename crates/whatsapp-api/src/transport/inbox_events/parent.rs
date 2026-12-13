@@ -83,6 +83,21 @@ pub(super) fn load(
     id: &str,
     own_parent: bool,
 ) -> Result<Option<Zeroizing<Vec<u8>>>> {
+    Ok(load_record(tx, chat, creator, id, own_parent)?.map(|r| r.raw))
+}
+
+pub(super) struct Loaded {
+    pub raw: Zeroizing<Vec<u8>>,
+    pub saved: serde_json::Value,
+}
+
+pub(super) fn load_record(
+    tx: &WriteTx<'_>,
+    chat: &Jid,
+    creator: &Jid,
+    id: &str,
+    own_parent: bool,
+) -> Result<Option<Loaded>> {
     let saved = if own_parent {
         tx.get_json(
             Table::Checkpoints,
@@ -118,5 +133,5 @@ pub(super) fn load(
     } else {
         raw
     };
-    Ok(Some(raw))
+    Ok(Some(Loaded { raw, saved: row }))
 }
