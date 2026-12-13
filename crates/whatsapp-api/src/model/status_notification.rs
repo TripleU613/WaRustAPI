@@ -183,6 +183,9 @@ pub struct StatusAudience {
 /// Sender-supplied status metadata, independent of link presentation.
 #[derive(Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct StatusContext {
+    /// Declared origin and ordered status credits.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub attribution: Option<Box<StatusAttribution>>,
     /// Ranking version as read by Android.
     pub ranking_version: Option<i32>,
     /// Poster status identifier, never used as a lookup key.
@@ -198,5 +201,127 @@ impl std::fmt::Debug for StatusContext {
 impl std::fmt::Debug for StatusAudience {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         f.write_str("StatusAudience([redacted])")
+    }
+}
+
+/// Android status context category.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+pub enum StatusSource {
+    /// Android Image category.
+    Image,
+    /// Android Video category.
+    Video,
+    /// Android Gif category.
+    Gif,
+    /// Android Audio category.
+    Audio,
+    /// Android Text category.
+    Text,
+    /// Android StandaloneMusic category.
+    StandaloneMusic,
+}
+
+/// Android status context category.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+pub enum StatusOrigin {
+    /// Android None category.
+    None,
+    /// Android ResharedFromMention category.
+    ResharedFromMention,
+    /// Android ResharedFromPost category.
+    ResharedFromPost,
+    /// Android ResharedManyTimes category.
+    ResharedManyTimes,
+    /// Android ForwardedFromStatus category.
+    ForwardedFromStatus,
+}
+
+/// Private status provenance. No author, membership or URL is verified.
+#[derive(Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct StatusAttribution {
+    /// Android EBc reshare category.
+    pub origin: Option<StatusOrigin>,
+    /// Android EBn source medium.
+    pub source: Option<StatusSource>,
+    /// Declared group status bit, including explicit false.
+    pub group: Option<bool>,
+    /// Display credits in sender order.
+    pub credits: Vec<StatusCredit>,
+}
+/// Sender-declared display credit. Source codes are specific to each variant.
+/// URLs remain inert and identifiers never control routing.
+#[derive(Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub enum StatusCredit {
+    /// Android Reshare attribution.
+    Reshare {
+        /// Declared source.
+        source: i32,
+        /// Declared duration.
+        duration: i32,
+        /// Declared channel jid.
+        channel_jid: String,
+        /// Declared channel message id.
+        channel_message_id: i32,
+        /// Declared multiple.
+        multiple: bool,
+    },
+    /// Android ExternalShare attribution.
+    ExternalShare {
+        /// Declared action url.
+        action_url: String,
+        /// Declared source.
+        source: i32,
+        /// Declared duration.
+        duration: i32,
+        /// Declared fallback url.
+        fallback_url: String,
+    },
+    /// Android Music attribution.
+    Music {
+        /// Declared author name.
+        author_name: String,
+        /// Declared song id.
+        song_id: String,
+        /// Declared title.
+        title: String,
+        /// Declared author.
+        author: String,
+        /// Declared artist attribution.
+        artist_attribution: String,
+        /// Declared explicit.
+        explicit: bool,
+    },
+    /// Android GroupStatus attribution.
+    GroupStatus {
+        /// Declared author jid.
+        author_jid: String,
+    },
+    /// Android Rl attribution.
+    Rl {
+        /// Declared source.
+        source: i32,
+    },
+    /// Android AiCreated attribution.
+    AiCreated {
+        /// Declared source.
+        source: i32,
+    },
+    /// Android Layouts attribution.
+    Layouts,
+    /// Android NewsletterStatus attribution.
+    NewsletterStatus,
+    /// Android CloseSharing attribution.
+    CloseSharing,
+    /// Android UsernameStatus attribution.
+    UsernameStatus,
+}
+impl std::fmt::Debug for StatusCredit {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str("StatusCredit([redacted])")
+    }
+}
+impl std::fmt::Debug for StatusAttribution {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str("StatusAttribution([redacted])")
     }
 }

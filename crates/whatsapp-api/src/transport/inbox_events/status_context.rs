@@ -41,10 +41,16 @@ pub(super) fn decode(raw: &[u8]) -> Option<Box<StatusContext>> {
             list_emoji: v.emoji,
             org_id: v.org,
         });
-    if ranking_version.is_none() && poster_status_id.is_none() && audience.is_none() {
+    let attribution = super::status_attribution::decode(raw);
+    if attribution.is_none()
+        && ranking_version.is_none()
+        && poster_status_id.is_none()
+        && audience.is_none()
+    {
         return None;
     }
     Some(Box::new(StatusContext {
+        attribution,
         ranking_version,
         poster_status_id,
         audience,

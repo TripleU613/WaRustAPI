@@ -1,0 +1,230 @@
+{
+  "status-attribution-ebc-fornumber": {
+    "class": "LX/EBc;",
+    "file": "status-attribution-ebc-fornumber.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "forNumber",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/status_attribution.rs",
+      "crates/whatsapp-api/src/model/status_notification.rs"
+    ]
+  },
+  "status-attribution-ebc-init": {
+    "class": "LX/EBc;",
+    "file": "status-attribution-ebc-init.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "<clinit>",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/status_attribution.rs",
+      "crates/whatsapp-api/src/model/status_notification.rs"
+    ]
+  },
+  "status-attribution-ebn-fornumber": {
+    "class": "LX/EBn;",
+    "file": "status-attribution-ebn-fornumber.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "forNumber",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/status_attribution.rs",
+      "crates/whatsapp-api/src/model/status_notification.rs"
+    ]
+  },
+  "status-attribution-ebn-init": {
+    "class": "LX/EBn;",
+    "file": "status-attribution-ebn-init.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "<clinit>",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/status_attribution.rs",
+      "crates/whatsapp-api/src/model/status_notification.rs"
+    ]
+  },
+  "status-attribution-ldf-dynamicmethod": {
+    "class": "LX/LDf;",
+    "file": "status-attribution-ldf-dynamicmethod.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "dynamicMethod",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/status_attribution.rs",
+      "crates/whatsapp-api/src/model/status_notification.rs"
+    ]
+  },
+  "status-attribution-ldh-dynamicmethod": {
+    "class": "LX/LDH;",
+    "file": "status-attribution-ldh-dynamicmethod.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "dynamicMethod",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/status_attribution.rs",
+      "crates/whatsapp-api/src/model/status_notification.rs"
+    ]
+  },
+  "status-attribution-ldi-dynamicmethod": {
+    "class": "LX/LDI;",
+    "file": "status-attribution-ldi-dynamicmethod.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "dynamicMethod",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/status_attribution.rs",
+      "crates/whatsapp-api/src/model/status_notification.rs"
+    ]
+  },
+  "status-attribution-ldj-dynamicmethod": {
+    "class": "LX/LDJ;",
+    "file": "status-attribution-ldj-dynamicmethod.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "dynamicMethod",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/status_attribution.rs",
+      "crates/whatsapp-api/src/model/status_notification.rs"
+    ]
+  },
+  "status-attribution-ldn-dynamicmethod": {
+    "class": "LX/LDN;",
+    "file": "status-attribution-ldn-dynamicmethod.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "dynamicMethod",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/status_attribution.rs",
+      "crates/whatsapp-api/src/model/status_notification.rs"
+    ]
+  },
+  "status-attribution-ldw-dynamicmethod": {
+    "class": "LX/LDW;",
+    "file": "status-attribution-ldw-dynamicmethod.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "dynamicMethod",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/status_attribution.rs",
+      "crates/whatsapp-api/src/model/status_notification.rs"
+    ]
+  },
+  "status-attribution-ldx-dynamicmethod": {
+    "class": "LX/LDX;",
+    "file": "status-attribution-ldx-dynamicmethod.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "dynamicMethod",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/status_attribution.rs",
+      "crates/whatsapp-api/src/model/status_notification.rs"
+    ]
+  },
+  "status-attribution-lfl-a00": {
+    "class": "LX/LfL;",
+    "file": "status-attribution-lfl-a00.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A00",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/status_attribution.rs",
+      "crates/whatsapp-api/src/model/status_notification.rs"
+    ]
+  },
+  "status-attribution-lfm-a00": {
+    "class": "LX/LfM;",
+    "file": "status-attribution-lfm-a00.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A00",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/status_attribution.rs",
+      "crates/whatsapp-api/src/model/status_notification.rs"
+    ]
+  },
+  "status-attribution-lfn-a00": {
+    "class": "LX/LfN;",
+    "file": "status-attribution-lfn-a00.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A00",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/status_attribution.rs",
+      "crates/whatsapp-api/src/model/status_notification.rs"
+    ]
+  },
+  "status-attribution-lfo-a00": {
+    "class": "LX/LfO;",
+    "file": "status-attribution-lfo-a00.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A00",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/status_attribution.rs",
+      "crates/whatsapp-api/src/model/status_notification.rs"
+    ]
+  },
+  "status-attribution-lu6-fornumber": {
+    "class": "LX/LU6;",
+    "file": "status-attribution-lu6-fornumber.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "forNumber",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/status_attribution.rs",
+      "crates/whatsapp-api/src/model/status_notification.rs"
+    ]
+  },
+  "status-attribution-lu6-init": {
+    "class": "LX/LU6;",
+    "file": "status-attribution-lu6-init.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "<clinit>",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/status_attribution.rs",
+      "crates/whatsapp-api/src/model/status_notification.rs"
+    ]
+  },
+  "status-attribution-m1u-a00": {
+    "class": "LX/M1U;",
+    "file": "status-attribution-m1u-a00.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A00",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/status_attribution.rs",
+      "crates/whatsapp-api/src/model/status_notification.rs"
+    ]
+  },
+  "status-attribution-source-map": {
+    "class": "LX/DBi;",
+    "file": "source-map.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0C",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/status_attribution.rs",
+      "crates/whatsapp-api/src/model/status_notification.rs"
+    ]
+  }
+}

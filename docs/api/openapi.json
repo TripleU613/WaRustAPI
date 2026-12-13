@@ -7640,6 +7640,242 @@
               "audience"
             ],
             "properties": {
+              "attribution": {
+                "type": "object",
+                "required": [
+                  "origin",
+                  "source",
+                  "group",
+                  "credits"
+                ],
+                "properties": {
+                  "origin": {
+                    "enum": [
+                      null,
+                      "None",
+                      "ResharedFromMention",
+                      "ResharedFromPost",
+                      "ResharedManyTimes",
+                      "ForwardedFromStatus"
+                    ]
+                  },
+                  "source": {
+                    "enum": [
+                      null,
+                      "Image",
+                      "Video",
+                      "Gif",
+                      "Audio",
+                      "Text",
+                      "StandaloneMusic"
+                    ]
+                  },
+                  "group": {
+                    "type": [
+                      "boolean",
+                      "null"
+                    ]
+                  },
+                  "credits": {
+                    "type": "array",
+                    "maxItems": 16,
+                    "items": {
+                      "oneOf": [
+                        {
+                          "enum": [
+                            "Layouts",
+                            "NewsletterStatus",
+                            "CloseSharing",
+                            "UsernameStatus"
+                          ]
+                        },
+                        {
+                          "type": "object",
+                          "required": [
+                            "Reshare"
+                          ],
+                          "properties": {
+                            "Reshare": {
+                              "type": "object",
+                              "required": [
+                                "source",
+                                "duration",
+                                "channel_jid",
+                                "channel_message_id",
+                                "multiple"
+                              ],
+                              "properties": {
+                                "source": {
+                                  "type": "integer",
+                                  "format": "int32"
+                                },
+                                "duration": {
+                                  "type": "integer",
+                                  "format": "int32"
+                                },
+                                "channel_jid": {
+                                  "type": "string"
+                                },
+                                "channel_message_id": {
+                                  "type": "integer",
+                                  "format": "int32"
+                                },
+                                "multiple": {
+                                  "type": "boolean"
+                                }
+                              },
+                              "additionalProperties": false
+                            }
+                          },
+                          "additionalProperties": false
+                        },
+                        {
+                          "type": "object",
+                          "required": [
+                            "ExternalShare"
+                          ],
+                          "properties": {
+                            "ExternalShare": {
+                              "type": "object",
+                              "required": [
+                                "action_url",
+                                "source",
+                                "duration",
+                                "fallback_url"
+                              ],
+                              "properties": {
+                                "action_url": {
+                                  "type": "string"
+                                },
+                                "source": {
+                                  "type": "integer",
+                                  "format": "int32"
+                                },
+                                "duration": {
+                                  "type": "integer",
+                                  "format": "int32"
+                                },
+                                "fallback_url": {
+                                  "type": "string"
+                                }
+                              },
+                              "additionalProperties": false
+                            }
+                          },
+                          "additionalProperties": false
+                        },
+                        {
+                          "type": "object",
+                          "required": [
+                            "Music"
+                          ],
+                          "properties": {
+                            "Music": {
+                              "type": "object",
+                              "required": [
+                                "author_name",
+                                "song_id",
+                                "title",
+                                "author",
+                                "artist_attribution",
+                                "explicit"
+                              ],
+                              "properties": {
+                                "author_name": {
+                                  "type": "string"
+                                },
+                                "song_id": {
+                                  "type": "string"
+                                },
+                                "title": {
+                                  "type": "string"
+                                },
+                                "author": {
+                                  "type": "string"
+                                },
+                                "artist_attribution": {
+                                  "type": "string"
+                                },
+                                "explicit": {
+                                  "type": "boolean"
+                                }
+                              },
+                              "additionalProperties": false
+                            }
+                          },
+                          "additionalProperties": false
+                        },
+                        {
+                          "type": "object",
+                          "required": [
+                            "GroupStatus"
+                          ],
+                          "properties": {
+                            "GroupStatus": {
+                              "type": "object",
+                              "required": [
+                                "author_jid"
+                              ],
+                              "properties": {
+                                "author_jid": {
+                                  "type": "string"
+                                }
+                              },
+                              "additionalProperties": false
+                            }
+                          },
+                          "additionalProperties": false
+                        },
+                        {
+                          "type": "object",
+                          "required": [
+                            "Rl"
+                          ],
+                          "properties": {
+                            "Rl": {
+                              "type": "object",
+                              "required": [
+                                "source"
+                              ],
+                              "properties": {
+                                "source": {
+                                  "type": "integer",
+                                  "format": "int32"
+                                }
+                              },
+                              "additionalProperties": false
+                            }
+                          },
+                          "additionalProperties": false
+                        },
+                        {
+                          "type": "object",
+                          "required": [
+                            "AiCreated"
+                          ],
+                          "properties": {
+                            "AiCreated": {
+                              "type": "object",
+                              "required": [
+                                "source"
+                              ],
+                              "properties": {
+                                "source": {
+                                  "type": "integer",
+                                  "format": "int32"
+                                }
+                              },
+                              "additionalProperties": false
+                            }
+                          },
+                          "additionalProperties": false
+                        }
+                      ]
+                    }
+                  }
+                },
+                "additionalProperties": false
+              },
               "ranking_version": {
                 "type": [
                   "integer",

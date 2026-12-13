@@ -1,0 +1,56 @@
+# APK-derived structural disassembly: LX/LfM;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A00(LL) flags=0x19 registers=6
+  # full signature: LX/LfM;->A00(LX/LDW;)Lcom/whatsapp/infra/stores/status/attribution/ExternalShareAttribution;
+  0000..0004 op=52 iget v0, v5, LX/LDW;->source_:I
+  0004..000a op=71 invoke-static {v0}, LX/LU7;->forNumber(I)LX/LU7;
+  000a..000c op=0c move-result-object v0
+  000c..0010 op=39 if-nez v0, +0x4
+  0010..0014 op=62 sget-object v0, LX/LU7;->A0D:LX/LU7;
+  0014..001a op=6e invoke-virtual {v0}, Ljava/lang/Enum;->ordinal()I
+  001a..001c op=0a move-result v0
+  001c..0022 op=2b packed-switch v0, payload@0xa4, cases=[0:@0x7a, 1:@0x2c, 2:@0x32, 3:@0x38, 4:@0x3e, 5:@0x44, 6:@0x4a, 7:@0x50, 8:@0x56, 9:@0x5c, 10:@0x62, 11:@0x68, 12:@0x6e, 13:@0x74], default@0x22
+  0022..0028 op=71 invoke-static {}, LX/2L6;->A1N()LX/2K2;
+  0028..002a op=0c move-result-object v0
+  002a..002c op=27 throw v0
+  002c..0030 op=62 sget-object v4, LX/02X;->A01:Ljava/lang/Integer;
+  0030..0032 op=28 goto +0x27
+  0032..0036 op=62 sget-object v4, LX/02X;->A0C:Ljava/lang/Integer;
+  0036..0038 op=28 goto +0x24
+  0038..003c op=62 sget-object v4, LX/02X;->A0N:Ljava/lang/Integer;
+  003c..003e op=28 goto +0x21
+  003e..0042 op=62 sget-object v4, LX/02X;->A0Y:Ljava/lang/Integer;
+  0042..0044 op=28 goto +0x1e
+  0044..0048 op=62 sget-object v4, LX/02X;->A0j:Ljava/lang/Integer;
+  0048..004a op=28 goto +0x1b
+  004a..004e op=62 sget-object v4, LX/02X;->A0u:Ljava/lang/Integer;
+  004e..0050 op=28 goto +0x18
+  0050..0054 op=62 sget-object v4, LX/02X;->A15:Ljava/lang/Integer;
+  0054..0056 op=28 goto +0x15
+  0056..005a op=62 sget-object v4, LX/02X;->A1G:Ljava/lang/Integer;
+  005a..005c op=28 goto +0x12
+  005c..0060 op=62 sget-object v4, LX/02X;->A1R:Ljava/lang/Integer;
+  0060..0062 op=28 goto +0xf
+  0062..0066 op=62 sget-object v4, LX/02X;->A02:Ljava/lang/Integer;
+  0066..0068 op=28 goto +0xc
+  0068..006c op=62 sget-object v4, LX/02X;->A03:Ljava/lang/Integer;
+  006c..006e op=28 goto +0x9
+  006e..0072 op=62 sget-object v4, LX/02X;->A04:Ljava/lang/Integer;
+  0072..0074 op=28 goto +0x6
+  0074..0078 op=62 sget-object v4, LX/02X;->A05:Ljava/lang/Integer;
+  0078..007a op=28 goto +0x3
+  007a..007e op=62 sget-object v4, LX/02X;->A00:Ljava/lang/Integer;
+  007e..0082 op=54 iget-object v3, v5, LX/LDW;->actionUrl_:Ljava/lang/String;
+  0082..0088 op=71 invoke-static {v3}, LX/00l;->A05(Ljava/lang/Object;)V
+  0088..008c op=52 iget v0, v5, LX/LDW;->duration_:I
+  008c..0092 op=71 invoke-static {v0}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+  0092..0094 op=0c move-result-object v2
+  0094..0098 op=54 iget-object v1, v5, LX/LDW;->actionFallbackUrl_:Ljava/lang/String;
+  0098..009c op=22 new-instance v0, Lcom/whatsapp/infra/stores/status/attribution/ExternalShareAttribution;
+  009c..00a2 op=70 invoke-direct {v0, v4, v2, v3, v1}, Lcom/whatsapp/infra/stores/status/attribution/ExternalShareAttribution;-><init>(Ljava/lang/Integer;Ljava/lang/Integer;Ljava/lang/String;Ljava/lang/String;)V
+  00a2..00a4 op=11 return-object v0
+  00a4..00e4 op=00 packed-switch-payload size=14
+.end method

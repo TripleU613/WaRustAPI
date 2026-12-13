@@ -1,0 +1,36 @@
+# APK-derived structural disassembly: LX/LfN;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A00(LL) flags=0x19 registers=2
+  # full signature: LX/LfN;->A00(LX/LDJ;)Lcom/whatsapp/infra/stores/status/attribution/RLAttribution;
+  0000..0004 op=52 iget v0, v1, LX/LDJ;->source_:I
+  0004..000a op=71 invoke-static {v0}, LX/LU2;->forNumber(I)LX/LU2;
+  000a..000c op=0c move-result-object v0
+  000c..0010 op=39 if-nez v0, +0x4
+  0010..0014 op=62 sget-object v0, LX/LU2;->A04:LX/LU2;
+  0014..001a op=6e invoke-virtual {v0}, Ljava/lang/Enum;->ordinal()I
+  001a..001c op=0a move-result v1
+  001c..001e op=12 const/4 v0, #0x1
+  001e..0022 op=32 if-eq v1, v0, +0x19
+  0022..0024 op=12 const/4 v0, #0x2
+  0024..0028 op=32 if-eq v1, v0, +0x13
+  0028..002a op=12 const/4 v0, #0x3
+  002a..002e op=32 if-eq v1, v0, +0xd
+  002e..0030 op=12 const/4 v0, #0x0
+  0030..0034 op=33 if-ne v1, v0, +0x13
+  0034..0038 op=62 sget-object v1, LX/LQe;->A05:LX/LQe;
+  0038..003c op=22 new-instance v0, Lcom/whatsapp/infra/stores/status/attribution/RLAttribution;
+  003c..0042 op=70 invoke-direct {v0, v1}, Lcom/whatsapp/infra/stores/status/attribution/RLAttribution;-><init>(LX/LQe;)V
+  0042..0044 op=11 return-object v0
+  0044..0048 op=62 sget-object v1, LX/LQe;->A02:LX/LQe;
+  0048..004a op=28 goto -0x8
+  004a..004e op=62 sget-object v1, LX/LQe;->A03:LX/LQe;
+  004e..0050 op=28 goto -0xb
+  0050..0054 op=62 sget-object v1, LX/LQe;->A04:LX/LQe;
+  0054..0056 op=28 goto -0xe
+  0056..005c op=71 invoke-static {}, LX/2L6;->A1N()LX/2K2;
+  005c..005e op=0c move-result-object v0
+  005e..0060 op=27 throw v0
+.end method

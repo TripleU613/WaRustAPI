@@ -68,6 +68,14 @@ const DOCS_INPUTS: &[(&str, &str)] = &[
     ("docs/protocol/mex-long-parser-catch-fixture.json", "xtask"),
     ("docs/protocol/receipt-status-order-evidence.txt", "xtask"),
     (
+        "docs/protocol/apk/2.26.43.72-oneof/oneof-status.txt",
+        "xtask",
+    ),
+    (
+        "docs/protocol/apk/2.26.43.72-oneof/oneof-helper.txt",
+        "xtask",
+    ),
+    (
         "docs/protocol/apk/2.26.37.71-adv-details-serialization/descriptor-bit-field.txt",
         "xtask",
     ),

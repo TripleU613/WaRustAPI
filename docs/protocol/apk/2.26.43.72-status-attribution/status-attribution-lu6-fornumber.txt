@@ -1,0 +1,37 @@
+# APK-derived structural disassembly: LX/LU6;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method forNumber(LI) flags=0x9 registers=1
+  # full signature: LX/LU6;->forNumber(I)LX/LU6;
+  0000..0006 op=2b packed-switch v0, payload@0x54, cases=[0:@0x4c, 1:@0x46, 2:@0x40, 3:@0x3a, 4:@0x34, 5:@0x2e, 6:@0x28, 7:@0x22, 8:@0x1c, 9:@0x16, 10:@0x10, 11:@0x6, 12:@0xa], default@0x6
+  0006..0008 op=12 const/4 v0, #0x0
+  0008..000a op=11 return-object v0
+  000a..000e op=62 sget-object v0, LX/LU6;->A0C:LX/LU6;
+  000e..0010 op=11 return-object v0
+  0010..0014 op=62 sget-object v0, LX/LU6;->A09:LX/LU6;
+  0014..0016 op=11 return-object v0
+  0016..001a op=62 sget-object v0, LX/LU6;->A06:LX/LU6;
+  001a..001c op=11 return-object v0
+  001c..0020 op=62 sget-object v0, LX/LU6;->A04:LX/LU6;
+  0020..0022 op=11 return-object v0
+  0022..0026 op=62 sget-object v0, LX/LU6;->A01:LX/LU6;
+  0026..0028 op=11 return-object v0
+  0028..002c op=62 sget-object v0, LX/LU6;->A08:LX/LU6;
+  002c..002e op=11 return-object v0
+  002e..0032 op=62 sget-object v0, LX/LU6;->A03:LX/LU6;
+  0032..0034 op=11 return-object v0
+  0034..0038 op=62 sget-object v0, LX/LU6;->A0A:LX/LU6;
+  0038..003a op=11 return-object v0
+  003a..003e op=62 sget-object v0, LX/LU6;->A05:LX/LU6;
+  003e..0040 op=11 return-object v0
+  0040..0044 op=62 sget-object v0, LX/LU6;->A02:LX/LU6;
+  0044..0046 op=11 return-object v0
+  0046..004a op=62 sget-object v0, LX/LU6;->A07:LX/LU6;
+  004a..004c op=11 return-object v0
+  004c..0050 op=62 sget-object v0, LX/LU6;->A0B:LX/LU6;
+  0050..0052 op=11 return-object v0
+  0052..0054 op=00 nop
+  0054..0090 op=00 packed-switch-payload size=13
+.end method

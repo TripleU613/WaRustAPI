@@ -1,0 +1,98 @@
+{
+  "inventory.json": {
+    "bytes": 2741,
+    "sha256": "362fcbfe5a062331bf8c4ee4c0eb6b616ee57b7a34d020c1a8b631aa9740a13a"
+  },
+  "manifest.json": {
+    "bytes": 1000,
+    "sha256": "af9eafff8b7060c2d4513d4adb98ec0d35c98c8b86dcf2b4ab47a31ae8fd25ef"
+  },
+  "reader.txt": {
+    "bytes": 4107,
+    "sha256": "aae539a1537290248b620ffc9fd21e9a9a0010f321296777a757233858f1d6e2"
+  },
+  "source-map.txt": {
+    "bytes": 1127,
+    "sha256": "69ba070f2d2e42c578c4f3098f48d6f4a6b81567b82dac641b64c62ab3aa72ed"
+  },
+  "status-attribution-ebc-fornumber.txt": {
+    "bytes": 1263,
+    "sha256": "37d759c4bdb782f50242611e9bc65db0adaa58a1c970fdf8585622be349d9b95"
+  },
+  "status-attribution-ebc-init.txt": {
+    "bytes": 2183,
+    "sha256": "f6acd19e0f93f68346b92b7afc200c144ecc0cc2f4646cba7dbec0c8e2109c68"
+  },
+  "status-attribution-ebn-fornumber.txt": {
+    "bytes": 536,
+    "sha256": "900ba788707e62359af45caf68447fef131c1998d9c1733512774b88154d7e53"
+  },
+  "status-attribution-ebn-init.txt": {
+    "bytes": 2469,
+    "sha256": "612212166ff69a84f30223d699577e6372f291d0334f672ea301b79b38cf2b08"
+  },
+  "status-attribution-ldf-dynamicmethod.txt": {
+    "bytes": 3978,
+    "sha256": "666fd5ca5b3666328716cd4072417a7c75cd5bd1a32ffea00a46c0f6a1cb1f76"
+  },
+  "status-attribution-ldh-dynamicmethod.txt": {
+    "bytes": 3488,
+    "sha256": "7faa088d8524c5bd159ab44c34bc77279c36697a63db3a7b23162e3b49bdc7cd"
+  },
+  "status-attribution-ldi-dynamicmethod.txt": {
+    "bytes": 3297,
+    "sha256": "f07e771ad46cfa65611691224f6111ec32c7d0fe59bc428bea55f8498febdf35"
+  },
+  "status-attribution-ldj-dynamicmethod.txt": {
+    "bytes": 3488,
+    "sha256": "adc02f91f172509e76d6fbb16c302503c93ef2c7ec1130ca89e42746cdccc9f6"
+  },
+  "status-attribution-ldn-dynamicmethod.txt": {
+    "bytes": 3549,
+    "sha256": "98831cde2c9ac7ccca89645600ba9a9cb8db9d401442e16165d7b9c441a7c8d2"
+  },
+  "status-attribution-ldw-dynamicmethod.txt": {
+    "bytes": 3839,
+    "sha256": "d0a8cb244b7f2182a18ba7098a91547985bba9e01948560ca6a77a91c0573369"
+  },
+  "status-attribution-ldx-dynamicmethod.txt": {
+    "bytes": 3715,
+    "sha256": "9d7e1bd47a8c1c2baa0ff632f9837793ebac41d5b79afe0dd26b1916a2e8d921"
+  },
+  "status-attribution-lfl-a00.txt": {
+    "bytes": 1528,
+    "sha256": "b3057000aa4abb1313e80593df9a1d1076d9a9c669e15e8f026b81e0561eabb1"
+  },
+  "status-attribution-lfm-a00.txt": {
+    "bytes": 3303,
+    "sha256": "7957ba3540b626179e348a0cfc46626f465a5b5d3251078dab499506aa6afa1a"
+  },
+  "status-attribution-lfn-a00.txt": {
+    "bytes": 1792,
+    "sha256": "d08125345017fe43b8d1649b1d1c6366f6837ec78da92ea3e98af298850fc651"
+  },
+  "status-attribution-lfo-a00.txt": {
+    "bytes": 3004,
+    "sha256": "bf4101e9403aec7c4e4d233f1ab27a77278affbac8ec7f734671b573badbe220"
+  },
+  "status-attribution-lu6-fornumber.txt": {
+    "bytes": 1834,
+    "sha256": "0bc4a3f696d3b43f926c66ce6bc6fc08b7c669bdc2bae614a61ba03eb527fc8b"
+  },
+  "status-attribution-lu6-init.txt": {
+    "bytes": 4415,
+    "sha256": "17b0ec334f34d4750b002131b26a523b9184bfdb7aa79db0c15722e61d6d64ce"
+  },
+  "status-attribution-m1u-a00.txt": {
+    "bytes": 8756,
+    "sha256": "edc4dce16d97ecb9a539f1afc0ae53de507c5a118a40832b0c5274da6dd39b78"
+  },
+  "targets.json": {
+    "bytes": 7761,
+    "sha256": "200d6343536b3888d428562b1e2631db353bc068d8a02288b2a2098728345c9d"
+  },
+  "tokens.json": {
+    "bytes": 23020,
+    "sha256": "eb23b56ce46354e68e6c09f38d69e568e8c3a7c012bc02450e15454531cb002a"
+  }
+}

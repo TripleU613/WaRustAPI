@@ -1,0 +1,82 @@
+# class: LX/F2g;
+# extends: Ljava/lang/Object;
+.method public A05(VLLLL)  # .registers 52
+    282e..2832  iget  v3, v2, LX/DiB;->statusAttributionType_:I
+    2832..2838  invoke-static  {v3}, LX/EBc;->forNumber(I)LX/EBc;
+    2838..283a  move-result-object  v5
+    283a..283e  if-nez  v5, +0x4
+    283e..2842  sget-object  v5, LX/EBc;->A02:LX/EBc;
+    2842..2846  sget-object  v3, LX/EBc;->A03:LX/EBc;
+    2846..284a  if-ne  v5, v3, +0xb
+    284a..2850  invoke-static  {v0}, LX/8vT;->A01(LX/18U;)LX/AQc;
+    2850..2852  move-result-object  v5
+    2852..2856  sget-object  v3, LX/9aB;->A05:LX/9aB;
+    2856..285c  invoke-virtual  {v5, v3}, LX/AQc;->A08(LX/9aB;)V
+    285c..2860  iget  v3, v2, LX/DiB;->statusAttributionType_:I
+    2860..2866  invoke-static  {v3}, LX/EBc;->forNumber(I)LX/EBc;
+    2866..2868  move-result-object  v5
+    2868..286c  if-nez  v5, +0x4
+    286c..2870  sget-object  v5, LX/EBc;->A02:LX/EBc;
+    2870..2874  sget-object  v3, LX/EBc;->A04:LX/EBc;
+    2874..2878  if-ne  v5, v3, +0xb
+    2878..287e  invoke-static  {v0}, LX/8vT;->A01(LX/18U;)LX/AQc;
+    287e..2880  move-result-object  v5
+    2880..2884  sget-object  v3, LX/9aB;->A04:LX/9aB;
+    2884..288a  invoke-virtual  {v5, v3}, LX/AQc;->A08(LX/9aB;)V
+    288a..288e  iget  v3, v2, LX/DiB;->statusAttributionType_:I
+    288e..2894  invoke-static  {v3}, LX/EBc;->forNumber(I)LX/EBc;
+    2894..2896  move-result-object  v5
+    2896..289a  if-nez  v5, +0x4
+    289a..289e  sget-object  v5, LX/EBc;->A02:LX/EBc;
+    289e..28a2  sget-object  v3, LX/EBc;->A01:LX/EBc;
+    28a2..28a6  if-ne  v5, v3, +0xb
+    28a6..28ac  invoke-static  {v0}, LX/8vT;->A01(LX/18U;)LX/AQc;
+    28ac..28ae  move-result-object  v5
+    28ae..28b2  sget-object  v3, LX/9aB;->A02:LX/9aB;
+    28b2..28b8  invoke-virtual  {v5, v3}, LX/AQc;->A08(LX/9aB;)V
+    28b8..28bc  iget-object  v5, v2, LX/DiB;->statusAttributions_:Lcom/google/protobuf/Internal$ProtobufList;
+    28bc..28c2  invoke-interface  {v5}, Ljava/util/List;->isEmpty()Z
+    28c2..28c4  move-result  v3
+    28c4..28c8  if-nez  v3, +0x1b
+    28c8..28cc  iget-object  v3, v1, LX/F2g;->A0G:LX/00x;
+    28cc..28d2  invoke-interface  {v3}, LX/00x;->get()Ljava/lang/Object;
+    28d2..28d4  move-result-object  v3
+    28d4..28d8  check-cast  v3, LX/M1U;
+    28d8..28de  invoke-virtual  {v3, v5, v7}, LX/M1U;->A00(Ljava/util/List;Z)Ljava/util/ArrayList;
+    28de..28e0  move-result-object  v5
+    28e0..28e6  invoke-virtual  {v5}, Ljava/util/AbstractCollection;->isEmpty()Z
+    28e6..28e8  move-result  v3
+    28e8..28ec  if-nez  v3, +0x9
+    28ec..28f2  invoke-static  {v0}, LX/8vT;->A01(LX/18U;)LX/AQc;
+    28f2..28f4  move-result-object  v3
+    28f4..28fa  invoke-virtual  {v3, v5}, LX/AQc;->A0B(Ljava/util/List;)V
+    2954..2958  and-int/lit16  v3, v8, #0x400
+    2958..295c  if-eqz  v3, +0x1b
+    295c..2962  invoke-static  {v0}, LX/8vT;->A01(LX/18U;)LX/AQc;
+    2962..2964  move-result-object  v5
+    2964..2968  iget  v3, v2, LX/DiB;->statusSourceType_:I
+    2968..296e  invoke-static  {v3}, LX/EBn;->forNumber(I)LX/EBn;
+    296e..2970  move-result-object  v3
+    2970..2974  if-nez  v3, +0x4
+    2974..2978  sget-object  v3, LX/EBn;->A03:LX/EBn;
+    2978..297e  invoke-virtual  {v3}, Ljava/lang/Enum;->ordinal()I
+    297e..2980  move-result  v3
+    2980..2986  packed-switch  v3, payload@0x2d08, cases=[0:@0x2aae, 1:@0x2aaa, 2:@0x2aa6, 3:@0x2aa2, 4:@0x2a9e, 5:@0x2a9a], default@0x2986
+    2986..2988  const/4  v3, #0x0
+    2988..298e  invoke-virtual  {v5, v3}, LX/AQc;->A0A(Ljava/lang/Integer;)V
+    298e..2992  iget-boolean  v3, v2, LX/DiB;->isGroupStatus_:Z
+    2992..2996  if-ne  v3, v7, +0x9
+    2996..299c  invoke-static  {v0}, LX/8vT;->A01(LX/18U;)LX/AQc;
+    299c..299e  move-result-object  v3
+    299e..29a4  invoke-virtual  {v3, v7}, LX/AQc;->A0E(Z)V
+    2a9a..2a9c  const/4  v3, #0x5
+    2a9c..2a9e  goto  +0xa
+    2a9e..2aa0  const/4  v3, #0x4
+    2aa0..2aa2  goto  +0x8
+    2aa2..2aa4  const/4  v3, #0x3
+    2aa4..2aa6  goto  +0x6
+    2aa6..2aa8  const/4  v3, #0x2
+    2aa8..2aaa  goto  +0x4
+    2aaa..2aac  const/4  v3, #0x1
+    2aac..2aae  goto  +0x2
+    2aae..2ab0  const/4  v3, #0x0

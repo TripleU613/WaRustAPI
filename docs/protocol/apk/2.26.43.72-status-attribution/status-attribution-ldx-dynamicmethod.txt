@@ -1,0 +1,65 @@
+# APK-derived structural disassembly: LX/LDX;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method dynamicMethod(LLLL) flags=0x11 registers=7
+  # full signature: LX/LDX;->dynamicMethod(Lcom/google/protobuf/GeneratedMessageLite$MethodToInvoke;Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+  0000..0006 op=6e invoke-virtual {v4}, Ljava/lang/Enum;->ordinal()I
+  0006..0008 op=0a move-result v2
+  0008..000a op=12 const/4 v1, #0x1
+  000a..000c op=12 const/4 v0, #0x0
+  000c..0012 op=2b packed-switch v2, payload@0xc0, cases=[0:@0x1c, 1:@0x26, 2:@0x2e, 3:@0xb2, 4:@0x72, 5:@0x28, 6:@0x7e], default@0x12
+  0012..0018 op=71 invoke-static {}, LX/8t1;->A1K()Ljava/lang/UnsupportedOperationException;
+  0018..001a op=0c move-result-object v0
+  001a..001c op=27 throw v0
+  001c..0022 op=71 invoke-static {v1}, Ljava/lang/Byte;->valueOf(B)Ljava/lang/Byte;
+  0022..0024 op=0c move-result-object v0
+  0024..0026 op=11 return-object v0
+  0026..0028 op=11 return-object v0
+  0028..002c op=62 sget-object v0, LX/LDX;->DEFAULT_INSTANCE:LX/LDX;
+  002c..002e op=11 return-object v0
+  002e..0030 op=12 const/4 v0, #0x5
+  0030..0034 op=23 new-array v2, v0, [Ljava/lang/Object;
+  0034..003a op=71 invoke-static {v2}, LX/8t2;->A1Y([Ljava/lang/Object;)V
+  003a..003e op=1a const-string v0, "duration_"
+  003e..0042 op=4d aput-object v0, v2, v1
+  0042..0046 op=1a const-string v1, "channelJid_"
+  0046..0048 op=12 const/4 v0, #0x2
+  0048..004c op=4d aput-object v1, v2, v0
+  004c..0050 op=1a const-string v1, "channelMessageId_"
+  0050..0052 op=12 const/4 v0, #0x3
+  0052..0056 op=4d aput-object v1, v2, v0
+  0056..005a op=1a const-string v1, "hasMultipleReshares_"
+  005a..005c op=12 const/4 v0, #0x4
+  005c..0060 op=4d aput-object v1, v2, v0
+  0060..0064 op=1a const-string v1, "\u{1}\u{4}\0\u{1}\u{1}\u{4}\u{4}\0\0\0\u{1}င\0\u{2}ဈ\u{1}\u{3}င\u{2}\u{4}ဇ\u{3}"
+  0064..0068 op=62 sget-object v0, LX/LDX;->DEFAULT_INSTANCE:LX/LDX;
+  0068..006e op=71 invoke-static {v0, v1, v2}, Lcom/google/protobuf/GeneratedMessageLite;->newMessageInfo(Lcom/google/protobuf/MessageLite;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/Object;
+  006e..0070 op=0c move-result-object v0
+  0070..0072 op=11 return-object v0
+  0072..0076 op=22 new-instance v0, LX/LD5;
+  0076..007c op=70 invoke-direct {v0}, LX/LD5;-><init>()V
+  007c..007e op=11 return-object v0
+  007e..0082 op=62 sget-object v0, LX/LDX;->PARSER:Lcom/google/protobuf/Parser;
+  0082..0086 op=39 if-nez v0, +0x1d
+  0086..008a op=1c const-class v1, LX/LDX;
+  008a..008c op=1d monitor-enter
+  008c..0090 op=62 sget-object v0, LX/LDX;->PARSER:Lcom/google/protobuf/Parser;
+  0090..0094 op=39 if-nez v0, +0xc
+  0094..0098 op=62 sget-object v0, Lcom/google/protobuf/AbstractParser;->EMPTY_REGISTRY:Lcom/google/protobuf/ExtensionRegistryLite;
+  0098..009c op=62 sget-object v0, LX/LDX;->DEFAULT_INSTANCE:LX/LDX;
+  009c..00a2 op=71 invoke-static {v0}, LX/8t1;->A0Y(Lcom/google/protobuf/GeneratedMessageLite;)Lcom/google/protobuf/GeneratedMessageLite$DefaultInstanceBasedParser;
+  00a2..00a4 op=0c move-result-object v0
+  00a4..00a8 op=69 sput-object v0, LX/LDX;->PARSER:Lcom/google/protobuf/Parser;
+  00a8..00aa op=1e monitor-exit
+  00aa..00ac op=11 return-object v0
+  00ac..00ae op=0d move-exception v0
+  00ae..00b0 op=1e monitor-exit
+  00b0..00b2 op=27 throw v0
+  00b2..00b6 op=22 new-instance v0, LX/LDX;
+  00b6..00bc op=70 invoke-direct {v0}, LX/LDX;-><init>()V
+  00bc..00be op=11 return-object v0
+  00be..00c0 op=00 nop
+  00c0..00e4 op=00 packed-switch-payload size=7
+.end method

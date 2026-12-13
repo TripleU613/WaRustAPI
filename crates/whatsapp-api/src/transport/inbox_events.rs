@@ -38,6 +38,7 @@ mod question;
 mod rsvp;
 mod selection;
 mod spoiler;
+mod status_attribution;
 mod status_context;
 mod status_notification;
 mod status_preview;
