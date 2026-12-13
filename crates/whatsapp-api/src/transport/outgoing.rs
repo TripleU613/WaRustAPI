@@ -758,6 +758,13 @@ fn vote_payload_for(
     if selectable != 0 && selected.len() > selectable as usize {
         return Err(Error::invalid("poll", "too many options selected"));
     }
+    let hashes: Vec<_> = selected
+        .iter()
+        .map(|s| super::polls::option_hash(s))
+        .collect();
+    if !super::polls::valid_selection(&hashes, selectable) {
+        return Err(Error::invalid("poll", "invalid poll selection"));
+    }
     let voter = own_lid
         .or(own_pn)
         .ok_or_else(|| Error::invalid("poll", "own identity unknown"))?;
@@ -5390,6 +5397,16 @@ mod poll_scope_tests {
                     vec![super::super::polls::option_hash(selected).to_vec()]
                 );
                 assert!(vote.poll_from_sender);
+                assert!(
+                    vote_payload_for(
+                        &store,
+                        &account,
+                        &peer,
+                        &target,
+                        &[selected.into(), selected.into()]
+                    )
+                    .is_err()
+                );
                 if case != "local_first" {
                     assert!(
                         vote_payload_for(

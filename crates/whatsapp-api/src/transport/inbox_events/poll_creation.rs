@@ -138,6 +138,7 @@ pub(super) struct VoteParent {
     pub secret: [u8; 32],
     pub options: Vec<String>,
     pub end: Option<i64>,
+    pub selectable_count: u32,
     pub addable: bool,
 }
 
@@ -179,6 +180,7 @@ pub(super) fn extended_vote_parent(payload: &[u8]) -> Option<VoteParent> {
     Some(VoteParent {
         secret,
         options: poll.options.into_iter().map(|o| o.name).collect(),
+        selectable_count: poll.selectable_count,
         end: poll.end_time_ms,
         addable,
     })

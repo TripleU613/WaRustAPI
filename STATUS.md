@@ -1,3 +1,5 @@
+**Poll selection checks (2026-12-13, offline).** Invalid ballots preserve the previous tally. Direct projection and outgoing preparation check duplicate hashes, the 12-choice ceiling and the saved parent limit. [Evidence](docs/protocol/poll-votes.md#selection-validation)
+
 **Added poll choices (2026-12-13, offline).** Direct votes on received text polls now resolve against accepted additions saved before the vote. [Evidence](docs/protocol/poll-votes.md#added-choices)
 
 **Direct poll totals (2026-12-13, offline).** Locally observed peer and own-device ballots now retain the latest complete selections and support withdrawals. [Evidence](docs/protocol/poll-votes.md#direct-ballot-totals)

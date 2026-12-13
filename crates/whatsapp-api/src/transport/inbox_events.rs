@@ -88,6 +88,7 @@ fn poll_content(poll: super::polls::Poll) -> Option<MessageContent> {
 #[derive(Clone, Debug)]
 pub(super) struct PollContext {
     pub(super) poll_id: String,
+    selectable_count: u32,
     end_time_ms: Option<i64>,
     /// Original saved poll chat, including a retained legacy PN selector.
     pub(super) target_chat: Option<crate::model::jid::Jid>,
@@ -133,25 +134,31 @@ fn poll_context_for(
         let Ok(plain) = serde_json::from_value::<Vec<u8>>(saved["protobuf"].clone()) else {
             return Ok(None);
         };
-        let (secret, options, end_time_ms) = if let Some(poll) = super::polls::decode_poll(&plain) {
-            let Some(secret) = poll.secret else {
+        let (secret, options, end_time_ms, selectable_count) =
+            if let Some(poll) = super::polls::decode_poll(&plain) {
+                let Some(secret) = poll.secret else {
+                    return Ok(None);
+                };
+                (secret, poll.options, None, poll.selectable_count)
+            } else if let Some(mut parent) = poll_creation::extended_vote_parent(&plain) {
+                if parent.addable {
+                    crate::store::poll::PollCheckpoint::extend_vote_options(
+                        tx,
+                        &ChatId::from_jid(&sender)?,
+                        &sender.to_non_ad().to_string(),
+                        &vote.poll_id,
+                        &mut parent.options,
+                    )?;
+                }
+                (
+                    parent.secret,
+                    parent.options,
+                    parent.end,
+                    parent.selectable_count,
+                )
+            } else {
                 return Ok(None);
             };
-            (secret, poll.options, None)
-        } else if let Some(mut parent) = poll_creation::extended_vote_parent(&plain) {
-            if parent.addable {
-                crate::store::poll::PollCheckpoint::extend_vote_options(
-                    tx,
-                    &ChatId::from_jid(&sender)?,
-                    &sender.to_non_ad().to_string(),
-                    &vote.poll_id,
-                    &mut parent.options,
-                )?;
-            }
-            (parent.secret, parent.options, parent.end)
-        } else {
-            return Ok(None);
-        };
         let mut creators = vec![sender.to_non_ad()];
         if let Some(lid) = super::receipts::jid(node, "from")
             .filter(|j| j.server == crate::model::jid::Server::Lid)
@@ -168,6 +175,7 @@ fn poll_context_for(
             target_chat: Some(sender),
             secret,
             options,
+            selectable_count,
             end_time_ms,
             creators,
         }));
@@ -206,6 +214,13 @@ fn poll_context_for(
     Ok(Some(PollContext {
         poll_id,
         target_chat: Some(original),
+        selectable_count: match own.get("selectable_count") {
+            None => 0, // Older reservations lacked a per-poll limit.
+            Some(value) => match value.as_u64().and_then(|n| u32::try_from(n).ok()) {
+                Some(count) => count,
+                None => return Ok(None),
+            },
+        },
         end_time_ms: None,
         secret,
         options,
@@ -263,6 +278,9 @@ fn poll_vote_event(
                 .ok()
         })
     })?;
+    if !super::polls::valid_selection(&hashes, context.selectable_count) {
+        return None;
+    }
     let (selected, unresolved) = super::polls::resolve_options(&hashes, &context.options);
     let server_timestamp = stanza_timestamp(node);
     let (direction, target_sender) = if vote.poll_from_sender {
@@ -1884,6 +1902,9 @@ fn own_device_vote(
         return Ok(None);
     };
     let target_chat = context.target_chat.as_ref().unwrap_or(chat);
+    if !super::polls::valid_selection(&hashes, context.selectable_count) {
+        return Ok(None);
+    }
     let (selected, unresolved) = super::polls::resolve_options(&hashes, &context.options);
     Ok(Some(SyncEvent::MessageUpdated(
         crate::model::message::MessageUpdate {
@@ -4887,6 +4908,15 @@ mod tests {
                     1,
                     &serde_json::json!({"status":"decrypted","protobuf":timed}),
                 )?;
+                let over_limit =
+                    polls::encrypt_vote(&[5; 32], "TIMED", &peer, &peer, &options, [7; 12])?;
+                let body = polls::vote_payload(&peer, &target, over_limit, 1);
+                let n = Node::new("message")
+                    .attr("from", peer.clone())
+                    .attr("id", "MULTI")
+                    .attr("t", "1");
+                let ctx = poll_context(tx, &n, &body)?.unwrap();
+                assert!(poll_vote_event(key.as_bytes(), &n, &body, &ctx).is_none());
                 for (time, embedded, accepted) in [
                     (Some("1"), 9000, true),
                     (Some("2"), 9000, true),
@@ -5101,6 +5131,8 @@ mod tests {
         store
             .write(|tx| cast(tx, 6, 8, &["No".into(), "No".into()]))
             .unwrap();
+        assert_eq!(tally(&store).counts["Yes"], 1);
+        store.write(|tx| cast(tx, 9, 8, &["No".into()])).unwrap();
         assert_eq!(tally(&store).counts["No"], 1);
         assert!(
             store

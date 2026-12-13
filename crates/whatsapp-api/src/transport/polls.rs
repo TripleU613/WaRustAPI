@@ -453,6 +453,31 @@ pub fn encrypt_vote(
         enc_iv: Some(iv.to_vec()),
     })
 }
+// Android 2.26.43.72 Exp.A02 0004..00a6 checks the list before lookup.
+// Rust already has the decoded SHA-256 bytes. Empty lists withdraw a ballot.
+pub(super) fn valid_selection<T: AsRef<[u8]>>(hashes: &[T], limit: u32) -> bool {
+    hashes.len() <= 12
+        && (limit == 0 || hashes.len() <= limit as usize)
+        && hashes.iter().enumerate().all(|(i, h)| {
+            h.as_ref().len() == 32 && !hashes[..i].iter().any(|prev| prev.as_ref() == h.as_ref())
+        })
+}
+
+#[cfg(test)]
+#[test]
+fn poll_selection_checks_raw_hashes_before_resolution() {
+    let hashes: Vec<_> = (0u8..13).map(|n| [n; 32]).collect();
+    assert!(valid_selection(&hashes[..0], 1));
+    assert!(valid_selection(&hashes[..1], 1));
+    assert!(!valid_selection(&hashes[..2], 1));
+    assert!(valid_selection(&hashes[..12], 0));
+    assert!(!valid_selection(&hashes, 0));
+    assert!(!valid_selection(&hashes, 13));
+    assert!(!valid_selection(&[hashes[0], hashes[1], hashes[0]], 0));
+    assert!(!valid_selection(&[[0; 31]], 0));
+    assert!(!valid_selection(&[[0; 33]], 0));
+}
+
 /// Decrypt a vote; returns the selected option hashes.
 pub fn decrypt_vote(
     secret: &[u8; 32],

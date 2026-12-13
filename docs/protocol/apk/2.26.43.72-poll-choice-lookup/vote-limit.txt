@@ -1,0 +1,53 @@
+# APK-derived structural disassembly: LX/Exp;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A02(ZLI) flags=0x9 registers=9
+  # full signature: LX/Exp;->A02(Ljava/util/List;I)Z
+  0000..0004 op=1a const-string v6, "MessageAddOnPollVoteUtils/validatePollVoteSelection poll_vote_invalid_option_hashes"
+  0004..000a op=72 invoke-interface {v7}, Ljava/util/List;->size()I
+  000a..000c op=0a move-result v1
+  000c..0010 op=13 const/16 v0, #0xc
+  0010..0012 op=12 const/4 v5, #0x0
+  0012..0016 op=36 if-gt v1, v0, +0xa
+  0016..001a op=3d if-lez v8, +0x18
+  001a..0020 op=72 invoke-interface {v7}, Ljava/util/List;->size()I
+  0020..0022 op=0a move-result v0
+  0022..0026 op=37 if-le v0, v8, +0x12
+  0026..002a op=1a const-string v0, "MessageAddOnPollVoteUtils/validatePollVoteSelection poll_vote_invalid_options_count selectedOptionsSize="
+  002a..0030 op=71 invoke-static {v0, v7}, LX/DBg;->A0i(Ljava/lang/String;Ljava/util/List;)Ljava/lang/StringBuilder;
+  0030..0032 op=0c move-result-object v1
+  0032..0036 op=1a const-string v0, " selectableOptionCount="
+  0036..003c op=71 invoke-static {v0, v1, v8}, LX/1Xl;->A11(Ljava/lang/String;Ljava/lang/StringBuilder;I)Ljava/lang/String;
+  003c..003e op=0c move-result-object v0
+  003e..0044 op=71 invoke-static {v0}, Lcom/whatsapp/infra/logging/Log;->e(Ljava/lang/String;)V
+  0044..0046 op=0f return v5
+  0046..004c op=71 invoke-static {}, LX/2L6;->A1F()Ljava/util/HashSet;
+  004c..004e op=0c move-result-object v4
+  004e..0054 op=72 invoke-interface {v7}, Ljava/util/List;->iterator()Ljava/util/Iterator;
+  0054..0056 op=0c move-result-object v3
+  0056..005c op=72 invoke-interface {v3}, Ljava/util/Iterator;->hasNext()Z
+  005c..005e op=0a move-result v0
+  005e..0062 op=38 if-eqz v0, +0x22
+  0062..0068 op=71 invoke-static {v3}, LX/2LB;->A1A(Ljava/util/Iterator;)Ljava/lang/String;
+  0068..006a op=0c move-result-object v2
+  006a..006c op=12 const/4 v0, #0x2
+  006c..0072 op=71 invoke-static {v2, v0}, Landroid/util/Base64;->decode(Ljava/lang/String;I)[B
+  0072..0074 op=0c move-result-object v0
+  0074..0076 op=21 array-length v1, v0
+  0076..007a op=13 const/16 v0, #0x20
+  007a..007e op=32 if-eq v1, v0, +0x6
+  007e..0084 op=71 invoke-static {v6}, Lcom/whatsapp/infra/logging/Log;->e(Ljava/lang/String;)V
+  0084..0086 op=28 goto +0xa
+  0086..008c op=6e invoke-virtual {v4, v2}, Ljava/util/AbstractCollection;->add(Ljava/lang/Object;)Z
+  008c..008e op=0a move-result v0
+  008e..0092 op=39 if-nez v0, -0x1c
+  0092..0096 op=1a const-string v0, "MessageAddOnPollVoteUtils/validatePollVoteSelection poll_vote_duplicate_option_hashes"
+  0096..0098 op=28 goto -0x2c
+  0098..009a op=0f return v5
+  009a..00a0 op=71 invoke-static {v6}, Lcom/whatsapp/infra/logging/Log;->e(Ljava/lang/String;)V
+  00a0..00a2 op=0f return v5
+  00a2..00a4 op=12 const/4 v0, #0x1
+  00a4..00a6 op=0f return v0
+.end method

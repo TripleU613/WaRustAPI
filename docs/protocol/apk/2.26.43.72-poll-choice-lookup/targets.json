@@ -1,4 +1,15 @@
 {
+  "vote-limit": {
+    "class": "LX/Exp;",
+    "file": "vote-limit.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A02",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events.rs"
+    ]
+  },
   "vote-resolve": {
     "class": "LX/Exp;",
     "file": "vote-resolve.txt",

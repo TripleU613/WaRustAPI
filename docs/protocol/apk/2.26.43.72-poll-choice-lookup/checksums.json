@@ -8,12 +8,16 @@
     "sha256": "af9eafff8b7060c2d4513d4adb98ec0d35c98c8b86dcf2b4ab47a31ae8fd25ef"
   },
   "targets.json": {
-    "bytes": 355,
-    "sha256": "5c4b2407fa7945d2ff3fd4627bdaf261381522060abf3c0db718c6bc103f8709"
+    "bytes": 636,
+    "sha256": "9eca8c7075793620a92f326538346adf7f03205fcd37b925bf7a507ac9616047"
   },
   "tokens.json": {
     "bytes": 23020,
     "sha256": "eb23b56ce46354e68e6c09f38d69e568e8c3a7c012bc02450e15454531cb002a"
+  },
+  "vote-limit.txt": {
+    "bytes": 3040,
+    "sha256": "f957752bf132a5b494a42d07156b8a6c7f1ef54aad2d38befea0322ed1fc2c5c"
   },
   "vote-resolve.txt": {
     "bytes": 5904,

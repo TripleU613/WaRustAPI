@@ -278,3 +278,19 @@ The checkpoint key binds account generation, chat, creator and poll ID.
 label with surrounding spaces. Its trimmed spelling and opaque hash stay
 unresolved. **Unknown** live behavior, late reconciliation of votes received
 before the proposal and correction of existing totals after eviction.
+
+## Selection validation
+
+**Confirmed** Android 2.26.43.72 [Exp.A00](apk/2.26.43.72-poll-choice-lookup/vote-resolve.txt)
+0000..000e calls [Exp.A02](apk/2.26.43.72-poll-choice-lookup/vote-limit.txt)
+before membership lookup. At 0004..0046 the list must fit both 12 and any
+positive parent limit. At 0046..00a6 every Base64 string must decode to 32
+bytes and enter the set once. An empty list passes.
+
+**Offline tested** Rust compares decoded bytes directly. Direct peer and
+synchronized vote projection check the authenticated list before resolving
+labels. A repeated hash leaves the prior tally intact, an otherwise valid
+same-time replacement still counts, and an empty selection withdraws it.
+Legacy saved parents without a limit retain the global ceiling.
+**Inferred** outgoing preparation applies the same constraints to the hashes
+of selected labels. **Unknown** live handling of invalid ballots.
