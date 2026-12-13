@@ -1,0 +1,86 @@
+{
+  "common": {
+    "class": "LX/F3d;",
+    "file": "common.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0A",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/quotes.rs"
+    ]
+  },
+  "more": {
+    "class": "LX/DBg;",
+    "file": "more.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A1J",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/quotes.rs"
+    ]
+  },
+  "music": {
+    "class": "LX/Dg1;",
+    "file": "music.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "dynamicMethod",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/quotes.rs"
+    ]
+  },
+  "names": {
+    "class": "LX/DBe;",
+    "file": "names.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A1T",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/quotes.rs"
+    ]
+  },
+  "song": {
+    "class": "LX/DBg;",
+    "file": "song.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A1a",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/quotes.rs"
+    ]
+  },
+  "sticker": {
+    "class": "LX/Di4;",
+    "file": "sticker.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "dynamicMethod",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/quotes.rs"
+    ]
+  },
+  "tail": {
+    "class": "LX/DBg;",
+    "file": "tail.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A1H",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/quotes.rs"
+    ]
+  }
+}

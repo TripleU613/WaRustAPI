@@ -1,3 +1,5 @@
+**Sticker and music quotes (2026-12-13, offline).** [Saved sticker, pack and music snapshots](docs/protocol/messaging-transport.md#sticker-and-music-quotes) preserve ordered pack entries and remove nested download credentials. Live rendering remains unknown.
+
 **Wrapped media replies (2026-12-13, offline).** [Video notes and wrapped quotes](docs/protocol/messaging-transport.md#wrapped-media-quotes) retain supported display content after recursive cleanup. Concealed and unsupported wrapped bodies are withheld. Live rendering remains unknown.
 
 **Quoted preview cleanup (2026-12-13, offline).** [Saved link previews](docs/protocol/messaging-transport.md#quoted-link-previews) keep display metadata while removing remote thumbnail, icon and music artwork credentials. Live rendering remains unknown.

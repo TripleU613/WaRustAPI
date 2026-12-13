@@ -782,10 +782,29 @@ child and share the eight-level limit with nested quotes. Video notes
 use a display allowlist that also drops external metadata URLs and
 unrecognized extensions. Marked view-once, ephemeral and spoiler
 wrappers are withheld entirely. Unsupported descendants, including
-wrapped stickers and polls, fall back to empty content. Tests check
+wrapped polls, fall back to empty content. Tests check
 captioned documents, cover images, poll option images, question and
 reply media, child messages and explicit video-note hash retention.
 Runtime branch selection and handset rendering remain unknown.
+
+### Sticker and music quotes
+
+**Confirmed, Android 2.26.43.72.** [F3d.A0A](apk/2.26.43.72-quote-sticker-music/common.txt)
+0140..01e2 clears the URL, direct path, media key, timestamp and encrypted
+hash of a [Di4 sticker](apk/2.26.43.72-quote-sticker-music/sticker.txt).
+[F3d.A0B](apk/2.26.43.72-quote-preview-cleanup/clean.txt) 0322..0408
+clears archive and thumbnail transport fields 7, 8, 9, 13, 15 and 17
+from [Di2](apk/2.26.43.72-sticker-packs/Di2-dynamicMethod.txt). At
+044e..04dc it cleans [Dg1](apk/2.26.43.72-quote-sticker-music/music.txt)
+embedded artwork through [F3d.A00](apk/2.26.43.72-quote-preview-cleanup/artwork.txt).
+These branches clean context at Di4.17, Di2.11 and Dg1.5 respectively.
+
+**Local policy, offline.** Reuse the nested context checks in direct
+saved replies. Preserve repeated pack entries in order. Reduce Di4.26
+audio through the ordinary Dhn display projection, including inside
+Lottie and audio sticker wrappers. Duplicate or view-once audio falls
+back to empty content. The Android sticker branch above does not establish
+how the embedded sound is handled at runtime. Live rendering is unknown.
 
 ### Contact device-list synchronization (comparison 2.26.37.71)
 

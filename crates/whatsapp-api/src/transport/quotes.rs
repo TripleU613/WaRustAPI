@@ -434,7 +434,7 @@ pub(super) fn saved_quote(payload: &[u8]) -> Vec<u8> {
     };
     if !tags
         .iter()
-        .any(|tag| matches!(tag, 3 | 6 | 7 | 8 | 9 | 66) || quote_wrapper(*tag))
+        .any(|tag| matches!(tag, 3 | 6 | 7 | 8 | 9 | 26 | 66 | 86 | 129) || quote_wrapper(*tag))
     {
         return strip_message_context(payload);
     }
@@ -560,6 +560,7 @@ fn snapshot(payload: &[u8], kind: u32, depth: usize) -> Option<Vec<u8>> {
             Some(result)
         }
         3 | 7 | 8 | 9 | 66 => media_snapshot(payload, kind, depth),
+        26 | 86 | 129 => attachment_snapshot(payload, kind, depth),
         _ if quote_wrapper(kind) => wrapped_snapshot(payload, kind, depth),
         _ => None,
     }
@@ -586,9 +587,50 @@ fn clean_context(ctx: &[u8], depth: usize) -> Option<Vec<u8>> {
     Some(kept)
 }
 
-fn media_snapshot(payload: &[u8], kind: u32, depth: usize) -> Option<Vec<u8>> {
-    use prost::encoding::{DecodeContext, WireType, bytes::encode, decode_key, skip_field};
+// Android 2.26.43.72 F3d.A0A (Di4), F3d.A0B (Di2, Dg1).
+// Copy repeated manifest entries in order and clean each context at
+// its own field number. The same tag can hold unrelated data elsewhere.
+fn attachment_snapshot(payload: &[u8], kind: u32, depth: usize) -> Option<Vec<u8>> {
+    use prost::encoding::{DecodeContext, bytes::encode, decode_key, skip_field};
     let mut body = field(payload, kind)?;
+    let mut kept = Vec::new();
+    while !body.is_empty() {
+        let start = body;
+        let (n, w) = decode_key(&mut body).ok()?;
+        skip_field(w, n, &mut body, DecodeContext::default()).ok()?;
+        let child = match (kind, n) {
+            // Sticker and archive transport fields. Drop every occurrence.
+            (26, 1 | 3 | 4 | 8 | 10) | (86, 7 | 8 | 9 | 13 | 15 | 17) => continue,
+            (26, 17) | (86, 11) | (129, 5) => clean_context(field(start, n)?, depth)?,
+            // Di4.audio is Dhn itself. Locally apply the same limits
+            // and display projection as an ordinary audio quote.
+            (26, 26) => media_body(field(start, n)?, 8, depth)?,
+            // Dg1.embeddedMusic -> 9AJ. F3d.A00 clears artwork secrets.
+            (129, 1) => clean_preview(field(start, n)?, PreviewPart::Music)?,
+            _ => {
+                kept.extend_from_slice(&start[..start.len() - body.len()]);
+                continue;
+            }
+        };
+        encode(n, &child, &mut kept);
+    }
+    let mut result = Vec::new();
+    encode(kind, &kept, &mut result);
+    Some(result)
+}
+
+fn media_snapshot(payload: &[u8], kind: u32, depth: usize) -> Option<Vec<u8>> {
+    let mut result = Vec::new();
+    prost::encoding::bytes::encode(
+        kind,
+        &media_body(field(payload, kind)?, kind, depth)?,
+        &mut result,
+    );
+    Some(result)
+}
+
+fn media_body(mut body: &[u8], kind: u32, depth: usize) -> Option<Vec<u8>> {
+    use prost::encoding::{DecodeContext, WireType, bytes::encode, decode_key, skip_field};
     let mut kept = Vec::new();
     let mut seen = [false; 33];
     while !body.is_empty() {
@@ -635,9 +677,7 @@ fn media_snapshot(payload: &[u8], kind: u32, depth: usize) -> Option<Vec<u8>> {
             kept.extend_from_slice(&start[..start.len() - body.len()]);
         }
     }
-    let mut result = Vec::new();
-    encode(kind, &kept, &mut result);
-    Some(result)
+    Some(kept)
 }
 
 #[cfg(test)]
@@ -777,6 +817,71 @@ mod tests {
             assert_eq!(strip_message_context(&bad), conversation(""));
             assert_eq!(saved_quote(&bad), conversation(""));
         }
+    }
+
+    #[test]
+    fn sticker_and_music_snapshots_keep_their_own_fields() {
+        use prost::encoding::bytes::encode;
+        fn pack(tag: u32, bytes: &[u8]) -> Vec<u8> {
+            let mut out = Vec::new();
+            encode(tag, &bytes.to_vec(), &mut out);
+            out
+        }
+        let mut context = b"\x0a\x01X".to_vec();
+        context.extend(pack(74, b"SECRET"));
+        for (kind, tag, display, hidden) in [
+            (
+                26,
+                17,
+                &b"\x2a\x04webp\x68\x01"[..],
+                &[1, 3, 4, 8, 10, 4][..],
+            ),
+            (
+                86,
+                11,
+                b"\x12\x01P\x22\x03\x0a\x01a\x22\x03\x0a\x01b",
+                &[7, 8, 9, 13, 15, 17, 8],
+            ),
+            (129, 5, b"\x12\x01U", &[]),
+        ] {
+            let mut body = display.to_vec();
+            for &n in hidden {
+                body.extend(pack(n, b"SECRET"));
+            }
+            body.extend(pack(tag, &context));
+            let mut expected = display.to_vec();
+            expected.extend(pack(tag, b"\x0a\x01X"));
+            if kind != 86 {
+                let (n, mut child, private) = if kind == 26 {
+                    (26, b"\x30\x01".to_vec(), &[1, 7, 8, 9][..])
+                } else {
+                    (1, b"\x22\x01T".to_vec(), &[5, 7, 11][..])
+                };
+                expected.extend(pack(n, &child));
+                for &tag in private {
+                    child.extend(pack(tag, b"SECRET"));
+                }
+                body.extend(pack(n, &child));
+            }
+            let msg = pack(kind, &body);
+            let projected = pack(kind, &expected);
+            assert_eq!(saved_quote(&msg), projected);
+            assert_eq!(saved_quote(&projected), projected);
+            if kind == 26 {
+                for wrapper in [74, 134] {
+                    assert_eq!(
+                        saved_quote(&pack(wrapper, &pack(1, &msg))),
+                        pack(wrapper, &pack(1, &projected))
+                    );
+                }
+            }
+        }
+        let duplicate = [pack(26, b""), pack(26, b"")].concat();
+        assert_eq!(saved_quote(&pack(26, &duplicate)), conversation(""));
+        assert_eq!(
+            saved_quote(&pack(26, &pack(26, b"\xa8\x01\x01"))),
+            conversation("")
+        );
     }
 
     #[test]
