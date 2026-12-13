@@ -318,3 +318,34 @@ fn reader_rebuilds_only_misses_and_adds_last_today_row_once() {
     assert!(!invalid.status.success());
     assert!(!String::from_utf8_lossy(&invalid.stderr).contains("bad-input-private"));
 }
+
+#[test]
+fn stored_participants_fill_only_absent_group_records() {
+    let data = serde_json::json!({
+        "source":{"input":{"today":100,"day":90,"week":30,"thirty_days":1,
+            "users":[1,2,3,4,1],"rows":[],"signals":[[1,{"cached_engagement_timestamp":100}]]},
+            "groups":[[2,{"total_common_groups":9}]]},
+        "blobs":[[1,""]],
+        "stored_participants":{"frequent":[[],[1,1,2],[1]],"recent":[[1,3],[3]]}
+    });
+    let output = run(&data.to_string(), "status-cache-read");
+    assert!(
+        output.status.success(),
+        "{}",
+        String::from_utf8_lossy(&output.stderr)
+    );
+    let rows: Vec<serde_json::Value> = serde_json::from_slice(&output.stdout).unwrap();
+    assert_eq!(rows[0], rows[4]);
+    assert_eq!(rows[0]["lookup"], "hit");
+    let g = &rows[0]["groups"];
+    assert_eq!(g["common_frequent_groups_number"], 2);
+    assert_eq!(g["frequents_most_common_group_position"], 1);
+    assert_eq!(g["recents_most_common_group_position"], 0);
+    assert_eq!(g["total_common_groups"], 3);
+    assert_eq!(rows[1]["groups"]["total_common_groups"], 9);
+    assert!(rows[1]["groups"]["common_frequent_groups_number"].is_null());
+    assert_eq!(rows[2]["groups"]["common_recent_groups_number"], 2);
+    assert!(rows[2]["groups"]["frequents_most_common_group_position"].is_null());
+    assert_eq!(rows[3]["groups"]["total_common_groups"], 0);
+    assert!(rows[3]["groups"]["common_recent_groups_number"].is_null());
+}

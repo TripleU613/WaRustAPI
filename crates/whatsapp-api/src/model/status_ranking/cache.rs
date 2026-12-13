@@ -169,6 +169,44 @@ fn matches(
     (first.map(|_| count), first)
 }
 
+type GroupMatch = (Option<i32>, Option<i32>);
+
+fn group_features((f, fp): GroupMatch, (r, rp): GroupMatch) -> GroupFeatures {
+    // HeT.A06 and Hfj.A0A both count overlaps in each list.
+    GroupFeatures {
+        common_frequent_groups_number: f,
+        common_recent_groups_number: r,
+        frequents_most_common_group_position: fp,
+        recents_most_common_group_position: rp,
+        total_common_groups: Some(f.unwrap_or_default().wrapping_add(r.unwrap_or_default())),
+    }
+}
+
+/// Resolved HeT.A02 preference lists in stored order, one set per group.
+#[derive(Debug, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct StoredParticipants {
+    /// Frequent groups, with resolved numeric user keys.
+    pub frequent: Vec<std::collections::HashSet<i64>>,
+    /// Recent groups, with resolved numeric user keys.
+    pub recent: Vec<std::collections::HashSet<i64>>,
+}
+
+// Hfj.A0E tests set membership per position. Invert the lists once so
+// repeated requested users do not rescan all stored groups.
+fn participant_index(groups: Vec<std::collections::HashSet<i64>>) -> HashMap<i64, GroupMatch> {
+    let mut index = HashMap::new();
+    for (position, group) in groups.into_iter().enumerate() {
+        for user in group {
+            let (count, _) = index
+                .entry(user)
+                .or_insert((None::<i32>, Some(position as i32)));
+            *count = Some(count.unwrap_or_default().wrapping_add(1));
+        }
+    }
+    index
+}
+
 impl CommonGroups {
     pub(super) fn project(self) -> HashMap<i64, GroupFeatures> {
         let frequent = positions(self.frequent);
@@ -180,18 +218,7 @@ impl CommonGroups {
                 let (f, fp) = matches(&frequent, &members);
                 let (r, rp) = matches(&recent, &members);
                 // HeT.A06 0486–04be adds both counts, even for overlapping lists.
-                (
-                    user,
-                    GroupFeatures {
-                        common_frequent_groups_number: f,
-                        common_recent_groups_number: r,
-                        frequents_most_common_group_position: fp,
-                        recents_most_common_group_position: rp,
-                        total_common_groups: Some(
-                            f.unwrap_or_default().wrapping_add(r.unwrap_or_default()),
-                        ),
-                    },
-                )
+                (user, group_features((f, fp), (r, rp)))
             })
             .collect()
     }
@@ -375,6 +402,19 @@ impl CacheInput {
     /// Read supplied binary GCi values. A miss uses the same historical
     /// sources as the writer. Today is merged after historical selection.
     pub fn read(self, blobs: HashMap<i64, Vec<u8>>) -> Result<Vec<RankingInputs>, crate::Error> {
+        self.read_with_participants(blobs, None)
+    }
+
+    /// Hfj.A0A 0418–061a fills absent group records after cache selection.
+    /// Omit the lists to leave unavailable group inputs unknown.
+    pub fn read_with_participants(
+        self,
+        blobs: HashMap<i64, Vec<u8>>,
+        participants: Option<StoredParticipants>,
+    ) -> Result<Vec<RankingInputs>, crate::Error> {
+        let indexes = std::cell::LazyCell::new(move || {
+            participants.map(|p| (participant_index(p.frequent), participant_index(p.recent)))
+        });
         let midnight = self.input.today;
         let users = self.input.users.clone();
         let timestamps: HashMap<_, _> = self
@@ -427,6 +467,14 @@ impl CacheInput {
                     result.windows.day.add(counts);
                     result.windows.week.add(counts);
                     result.windows.thirty_days.add(counts);
+                }
+                if result.groups.is_none()
+                    && let Some((frequent, recent)) = &*indexes
+                {
+                    result.groups = Some(group_features(
+                        frequent.get(&id).copied().unwrap_or_default(),
+                        recent.get(&id).copied().unwrap_or_default(),
+                    ));
                 }
                 result
             })

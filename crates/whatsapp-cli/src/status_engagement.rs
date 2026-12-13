@@ -79,20 +79,25 @@ pub fn cache(json: bool) -> Result<(), Error> {
 }
 
 pub fn cache_read(json: bool) -> Result<(), Error> {
-    use whatsapp_api::model::status_ranking::cache::{CacheInput, Lookup};
+    use whatsapp_api::model::status_ranking::cache::{CacheInput, Lookup, StoredParticipants};
     #[derive(serde::Deserialize)]
     #[serde(deny_unknown_fields)]
     struct Request {
         source: CacheInput,
         blobs: Vec<(i64, String)>,
+        stored_participants: Option<StoredParticipants>,
     }
-    let Request { source, blobs } = read()?;
+    let Request {
+        source,
+        blobs,
+        stored_participants,
+    } = read()?;
     let bytes = blobs
         .into_iter()
         .map(|(id, value)| hex::decode(value).map(|v| (id, v)))
         .collect::<Result<_, _>>()
         .map_err(|_| Error::invalid("status_cache_read", "expected hexadecimal cache values"))?;
-    let results = source.read(bytes)?;
+    let results = source.read_with_participants(bytes, stored_participants)?;
     if json {
         serde_json::to_writer(std::io::stdout().lock(), &results).map_err(std::io::Error::other)?;
         println!();

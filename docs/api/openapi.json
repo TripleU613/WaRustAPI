@@ -2297,6 +2297,13 @@
       "description": "Rank resolved frequent group rows by summed type counts and effective chat time."
     },
     {
+      "symbol": "whatsapp_api::model::status_ranking::cache::CacheInput::read_with_participants",
+      "x-cli": "status-cache-read",
+      "x-transport": ["library", "cli"],
+      "x-live": false,
+      "description": "Fill absent group records from ordered frequent and recent participant sets after cache selection."
+    },
+    {
       "symbol": "whatsapp_api::model::status_ranking::cache::CacheInput::read",
       "x-cli": "status-cache-read",
       "x-transport": ["library", "cli"],
@@ -23871,11 +23878,12 @@
           "Messages"
         ],
         "summary": "Read cached status ranking inputs offline",
-        "description": "JSON stdin up to 8 MiB. Supply status-window-cache sources plus local key and protobuf hex pairs. Last pair wins. Invalid hex is an input error. Fresh parseable values supply historical data. Other records use the supplied sources. The last daily row at exactly today is added to each window. Output preserves positions without identifiers or raw bytes. Calls are historical. No store changes.",
+        "description": "JSON stdin up to 8 MiB. Supply status-window-cache sources plus local key and protobuf hex pairs. Last pair wins. Invalid hex is an input error. Fresh parseable values supply historical data. Other records use the supplied sources. The last daily row at exactly today is added to each window. Output preserves positions without identifiers or raw bytes. Optional stored_participants fills only absent group records. Empty lists yield a zero total and null counts and positions. Calls are historical. No store changes.",
         "operationId": "statusCacheRead",
         "x-library": [
           "whatsapp_cli::status_engagement::cache_read",
-          "whatsapp_api::model::status_ranking::cache::CacheInput::read"
+          "whatsapp_api::model::status_ranking::cache::CacheInput::read",
+          "whatsapp_api::model::status_ranking::cache::CacheInput::read_with_participants"
         ],
         "x-cli": "whatsapp-cli status-cache-read",
         "x-live": false,
@@ -23892,6 +23900,37 @@
                 "properties": {
                   "source": {
                     "$ref": "#/paths/~1v1~1diagnostics~1status-window-cache/post/requestBody/content/application~1json/schema"
+                  },
+                  "stored_participants": {
+                    "type": "object",
+                    "description": "Ordered sets of resolved numeric users. Duplicate users in a set count once. List positions start at zero.",
+                    "additionalProperties": false,
+                    "required": [
+                      "frequent",
+                      "recent"
+                    ],
+                    "properties": {
+                      "frequent": {
+                        "type": "array",
+                        "items": {
+                          "type": "array",
+                          "items": {
+                            "type": "integer",
+                            "format": "int64"
+                          }
+                        }
+                      },
+                      "recent": {
+                        "type": "array",
+                        "items": {
+                          "type": "array",
+                          "items": {
+                            "type": "integer",
+                            "format": "int64"
+                          }
+                        }
+                      }
+                    }
                   },
                   "blobs": {
                     "type": "array",

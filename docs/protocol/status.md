@@ -1013,3 +1013,28 @@ echo '{"source":{"input":{"today":100,"day":90,"week":30,"thirty_days":1,"users"
 the same supplied midnight across both clock reads. Empty bytes parse as
 an all-default protobuf. **Unknown.** Device parser behavior for unusual
 wire encodings, midnight rollover during a read and final ranking scores.
+
+## Stored group participants
+
+**Confirmed, Android 2.26.43.72.** [Hfj.A0A](apk/2.26.43.72-status-cache-read/read.txt)
+0418–04d6 collects keys without a group object after historical selection.
+A present HX0 supplies all five boxed fields, even when individual values
+are null. If any keys remain, 04f2–0552 loads frequent and recent group
+participants through [HeT.A02](apk/2.26.43.72-status-inputs/participants.txt).
+Its output is an ordered list of sets after [resolution](apk/2.26.43.72-status-inputs/resolve.txt).
+
+For user keys at 058a–060e, [Hfj.A0E](apk/2.26.43.72-status-inputs/match.txt)
+counts sets containing the user and keeps the first zero-based position.
+No match leaves both values null. Hfj.A0A 05c0–05e8 adds the two counts
+with null contributing zero. A group in both lists contributes twice.
+
+**Local implementation.** Supply optional `stored_participants` alongside
+`source` and `blobs` to `status-cache-read`. The two arrays contain resolved
+numeric user keys grouped in preference order. For example,
+`{"frequent":[[],[1,1],[1]],"recent":[[1]]}` gives user 1 two frequent
+matches starting at position 1 and one recent match at position 0.
+Supplying two empty arrays produces a zero total. Omitting the object
+preserves unknown group data. This preview accepts only resolved users.
+
+**Unknown.** Device preference decoding and final ranking equivalence
+have not been checked against a running Android client.
