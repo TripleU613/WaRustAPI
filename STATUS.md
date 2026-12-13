@@ -1,3 +1,5 @@
+**Community suggestion management (2026-12-13, offline).** `group suggestions <PARENT> --management` shows role-filtered section counts. JSON includes private rows. Inspection preserves view time. [Evidence](docs/protocol/groups.md#suggestion-management-sections)
+
 **Community suggestion view time (2026-12-13, offline).** `group suggestions <PARENT> --mark-viewed` persists the local management view. `--counts` reads it unless overridden. [Clock fallback and evidence](docs/protocol/groups.md#suggestion-view-time)
 
 **Suggested group reload and counters (2026-12-13, offline).** `group suggestions <PARENT> --reloaded` projects Android database replacement. `--counts` counts distinct groups and newer rows with an optional `--view-time-seconds` cutoff. [Evidence](docs/protocol/groups.md#suggestion-reload-and-counters)

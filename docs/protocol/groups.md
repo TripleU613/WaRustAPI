@@ -4317,3 +4317,37 @@ unchanged banner and incompatible CLI modes.
 baseline. Rust uses the available [fallback](token-clock-producers.md) with a
 confirmed elapsed baseline or wall time adjusted by the saved offset. Native
 UI activation and downstream observer dispatch remain unported.
+
+## Suggestion management sections
+
+**Confirmed in Android 2.26.43.72.** [Management activity onCreate](apk/2.26.43.72-suggestion-management/activity.txt)
+01ca–01d4 passes 21 to [3jj.A02](apk/2.26.43.72-suggestion-management/factory.txt).
+[3jj.invokeSuspend](apk/2.26.43.72-suggestion-view/view.txt) case 21 at
+104c–1088 chooses [ADMIN or MEMBER](apk/2.26.43.72-suggestion-management/role.txt).
+[0i9.A0m](apk/2.26.43.72-suggestion-management/admin.txt) checks
+[stored rank](apk/2.26.43.72-suggestion-management/rank.txt) when available
+and otherwise consults the [local roster](apk/2.26.43.72-suggestion-management/roster.txt).
+The coroutine invokes the management model at 10d0 before updating view time.
+
+[MemberSuggestedGroupsManagementViewModel.A02](apk/2.26.43.72-suggestion-management/model.txt)
+iterates the sorted cache. At 0054–007c MEMBER skips any creator failing
+[09O.BVC](apk/2.26.43.72-suggestion-management/own.txt), which compares both
+phone and LID. At 007e–00da it branches on [3G4.A07](apk/2.26.43.72-suggestion-management/record.txt).
+Existing groups use a map keyed by group JID. Only the first visible
+suggestion adds a [row](apk/2.26.43.72-suggestion-management/row.txt).
+The other branch adds each proposal. At 00dc–017a the model emits nonempty
+sections in existing then proposed order. The total excludes headers.
+
+**Inferred Rust mapping.** `group suggestions <PARENT> --management` reads
+the saved role, own identifiers and suggestions in one transaction. Missing
+or deactivated parent snapshots use member visibility. Missing own identifiers
+cannot match a creator. JSON returns null without a saved response, otherwise
+`admin`, `existing` and `proposed`. Empty arrays represent omitted headers.
+Inspection leaves the raw rows, counts and view time intact. Use
+`--mark-viewed` separately for the local view-time write.
+
+**Offline tested.** Unknown identity, own LID, earlier foreign creator for
+the same group, repeated proposals, roster fallback, explicit rank changes,
+preserved response and counters, and mutually exclusive CLI modes.
+
+**Unknown.** Live refresh, contact presentation and UI callbacks remain open.

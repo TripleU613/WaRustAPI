@@ -1076,6 +1076,9 @@ enum GroupCmd {
         /// Count distinct groups and new suggestions after database replacement.
         #[arg(long, conflicts_with_all=["cache","reloaded"])]
         counts: bool,
+        /// Inspect role-filtered existing and proposed groups without marking viewed.
+        #[arg(long, conflicts_with_all=["counts","cache","reloaded","mark_viewed"])]
+        management: bool,
         /// Record a local management view without sending a receipt.
         #[arg(long, conflicts_with_all=["counts","cache","reloaded"])]
         mark_viewed: bool,
@@ -3948,6 +3951,8 @@ mod identity_change_preview_cli_tests {
         };
         assert!(parse(&["--counts", "--view-time-seconds", "-1"]).is_ok());
         assert!(parse(&["--reloaded"]).is_ok());
+        assert!(parse(&["--management"]).is_ok());
+        assert!(parse(&["--management", "--mark-viewed"]).is_err());
         assert!(parse(&["--mark-viewed"]).is_ok());
         for mode in ["--counts", "--cache", "--reloaded"] {
             assert!(parse(&["--mark-viewed", mode]).is_err());

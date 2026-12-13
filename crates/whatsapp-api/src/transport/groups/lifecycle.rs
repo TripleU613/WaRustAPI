@@ -226,9 +226,21 @@ pub(super) fn affects_self(tx: &WriteTx<'_>, users: &[Jid]) -> Result<bool> {
     Ok(users.iter().any(|jid| own.0.contains(jid)))
 }
 
-struct OwnIds(Vec<Jid>);
+pub(super) struct OwnIds(Vec<Jid>);
 
 impl OwnIds {
+    pub(super) fn read(tx: &crate::store::ReadTx<'_>) -> Result<Self> {
+        let phone = crate::session::AccountRecord::load(tx)?
+            .and_then(|a| a.own_jid)
+            .map(|j| j.to_non_ad());
+        let lid = super::super::group_send::own_lid_read(tx)?;
+        Ok(Self([phone, lid].into_iter().flatten().collect()))
+    }
+
+    pub(super) fn owns(&self, jid: &str) -> bool {
+        self.0.iter().any(|own| own.to_string() == jid)
+    }
+
     fn load(tx: &WriteTx<'_>, needs_lid: bool) -> Result<Self> {
         let phone = crate::session::AccountRecord::load_in_write(tx)?
             .and_then(|a| a.own_jid)
@@ -242,14 +254,12 @@ impl OwnIds {
     }
 
     fn matches(&self, row: &GroupSnapshot) -> bool {
-        row.members
-            .iter()
-            .any(|m| self.0.iter().any(|own| own.to_string() == m.jid))
+        row.members.iter().any(|m| self.owns(&m.jid))
     }
 
     // 0iB.A05 scans for self, then A03 maps ranks 0, 1, 2.
     // Without a local identity for each namespace, absence is ambiguous.
-    fn rank(&self, row: &GroupSnapshot) -> Participation {
+    pub(super) fn rank(&self, row: &GroupSnapshot) -> Participation {
         let mut known = !row.members.is_empty();
         for member in &row.members {
             let Ok(jid) = Jid::parse(&member.jid) else {

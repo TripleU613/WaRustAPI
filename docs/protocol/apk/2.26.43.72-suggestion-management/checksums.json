@@ -1,0 +1,58 @@
+{
+  "activity.txt": {
+    "bytes": 8290,
+    "sha256": "147f50b89fa806411f3e1351747500b1f6f018c46757143172061e7c57a8d738"
+  },
+  "admin.txt": {
+    "bytes": 1197,
+    "sha256": "d3590883ca4f2530e9c72949c9c9964b1dbf23376a5cc63bda8b68fd9feb8ad0"
+  },
+  "factory.txt": {
+    "bytes": 624,
+    "sha256": "1b0012dec4f49fd2e8ddcd7eb23f6d7e747e674f2f186df43a149660eab545a1"
+  },
+  "inventory.json": {
+    "bytes": 2741,
+    "sha256": "362fcbfe5a062331bf8c4ee4c0eb6b616ee57b7a34d020c1a8b631aa9740a13a"
+  },
+  "manifest.json": {
+    "bytes": 1000,
+    "sha256": "af9eafff8b7060c2d4513d4adb98ec0d35c98c8b86dcf2b4ab47a31ae8fd25ef"
+  },
+  "model.txt": {
+    "bytes": 7207,
+    "sha256": "13c90c4aed08ccabbcb07225407365f755bad272380976b5cae80d04fc260b80"
+  },
+  "own.txt": {
+    "bytes": 1150,
+    "sha256": "6f90c2cf11dca4a34bd144a0800a9e574e5efe1979d9ef0d88eb58f677183915"
+  },
+  "rank.txt": {
+    "bytes": 914,
+    "sha256": "33ff0588cdb9b13347aabed39c2f2d64fc777941e81f0e1a2bd5ae6deff20a60"
+  },
+  "record.txt": {
+    "bytes": 1401,
+    "sha256": "e7e4785b5ecd2a842384ff8e32245ad8dedf84440024b99a52473726340634e0"
+  },
+  "role.txt": {
+    "bytes": 1421,
+    "sha256": "e188c520fe9e7847868f5b3c54bdaebec7cec7510a611f2f29c9a0f15a5aa142"
+  },
+  "roster.txt": {
+    "bytes": 1217,
+    "sha256": "852f018a688d6e32742b72363eab1c9d4832cfccc074358b0541c07661ce2bcd"
+  },
+  "row.txt": {
+    "bytes": 2505,
+    "sha256": "3b4cb0cce514fb4ccb8292f340b2fd0f401bcc8f59556bd85dc890fef773580b"
+  },
+  "targets.json": {
+    "bytes": 3431,
+    "sha256": "91554c0e8bd24acf8217dc01c50ff92622abd760474ace0247671529ed534ac4"
+  },
+  "tokens.json": {
+    "bytes": 23020,
+    "sha256": "eb23b56ce46354e68e6c09f38d69e568e8c3a7c012bc02450e15454531cb002a"
+  }
+}

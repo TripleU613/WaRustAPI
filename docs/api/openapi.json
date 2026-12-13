@@ -15074,9 +15074,10 @@
           "whatsapp_api::transport::groups::saved_suggested_groups",
           "whatsapp_api::transport::groups::suggested_group_cache",
           "whatsapp_api::transport::groups::reloaded_suggested_groups",
-          "whatsapp_api::transport::groups::suggested_group_counts"
+          "whatsapp_api::transport::groups::suggested_group_counts",
+          "whatsapp_api::transport::groups::suggestion_management"
         ],
-        "description": "CLI only. Default output counts suggestions or reports no saved result. JSON exposes private metadata. Null means no accepted result for this account. An empty array is a saved result. Suggestions do not establish membership. With --cache, JSON returns null or an object with ordered rows, changed (last set comparison) and banner_acknowledged (reset to false on change). Unknown flags are null. Choose at most one of --cache, --reloaded and --counts. Reload projects the array after database replacement and sorting. Counts return distinct group IDs as a total and the number of surviving suggestions strictly newer than --view-time-seconds. Inspection does not advance the view time. Without an explicit override, --counts uses the saved view time for this account and community, or zero if absent.",
+        "description": "CLI only. Default output counts suggestions or reports no saved result. JSON exposes private metadata. Null means no accepted result for this account. An empty array is a saved result. Suggestions do not establish membership. With --cache, JSON returns null or an object with ordered rows, changed (last set comparison) and banner_acknowledged (reset to false on change). Unknown flags are null. Choose at most one of --cache, --reloaded, --management and --counts. Reload projects the array after database replacement and sorting. Counts return distinct group IDs as a total and the number of surviving suggestions strictly newer than --view-time-seconds. Inspection does not advance the view time. Without an explicit override, --counts uses the saved view time for this account and community, or zero if absent. Management returns existing groups followed by proposed groups, filtered by the saved parent role and creator identity. It does not mark the suggestions viewed.",
         "parameters": [
           {
             "$ref": "#/components/parameters/Profile"
@@ -15141,6 +15142,16 @@
             },
             "description": "--view-time-seconds overrides the saved cutoff for this --counts read only. Signed seconds since epoch.",
             "in": "query"
+          },
+          {
+            "in": "query",
+            "name": "management",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false
+            },
+            "description": "--management counts visible sections. JSON includes private suggestion rows."
           }
         ],
         "responses": {
@@ -15201,6 +15212,31 @@
                         "new_suggestions": {
                           "type": "integer",
                           "minimum": 0
+                        }
+                      }
+                    },
+                    {
+                      "type": "object",
+                      "required": [
+                        "admin",
+                        "existing",
+                        "proposed"
+                      ],
+                      "properties": {
+                        "admin": {
+                          "type": "boolean"
+                        },
+                        "existing": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/SuggestedGroup"
+                          }
+                        },
+                        "proposed": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/SuggestedGroup"
+                          }
                         }
                       }
                     }

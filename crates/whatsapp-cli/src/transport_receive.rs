@@ -2698,8 +2698,31 @@ pub(super) fn group(cli: &super::Cli, cmd: &super::GroupCmd) -> Result<(), Error
             counts,
             view_time_seconds,
             mark_viewed,
+            management,
         } => {
             let parent = Jid::parse(parent)?;
+            if *management {
+                let view = groups::suggestion_management(&store, &parent)?;
+                if cli.json {
+                    println!(
+                        "{}",
+                        serde_json::to_string_pretty(&view).map_err(|_| Error::invalid(
+                            "group",
+                            "cannot encode suggestion sections"
+                        ))?
+                    );
+                } else if let Some(v) = view {
+                    println!(
+                        "{} existing, {} proposed, {} visible",
+                        v.existing.len(),
+                        v.proposed.len(),
+                        v.existing.len() + v.proposed.len()
+                    );
+                } else {
+                    println!("No saved suggestion result");
+                }
+                return Ok(());
+            }
             if *mark_viewed {
                 let seconds = groups::mark_suggestions_viewed(&store, &parent)?;
                 if cli.json {

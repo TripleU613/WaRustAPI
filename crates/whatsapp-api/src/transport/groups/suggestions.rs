@@ -262,6 +262,69 @@ pub fn reloaded_suggested_groups(
     Ok(read_saved(store, parent)?.map(Saved::reloaded))
 }
 
+/// Visible sections in Android management order. Empty sections have no header.
+#[derive(Debug, Serialize)]
+pub struct SuggestionManagement {
+    /// True for a saved administrator or super administrator.
+    pub admin: bool,
+    /// First visible suggestion per existing group.
+    pub existing: Vec<SuggestedGroup>,
+    /// All visible proposals in cache order.
+    pub proposed: Vec<SuggestedGroup>,
+}
+
+impl SuggestionManagement {
+    fn project(saved: Saved, admin: bool, owns: impl Fn(&str) -> bool) -> Self {
+        let mut existing = Vec::new();
+        let mut proposed = Vec::new();
+        let mut seen = std::collections::HashSet::new();
+        // MemberSuggestedGroupsManagementViewModel.A02 0054..00da:
+        // 09O.BVC filters member rows before the existing-group map lookup.
+        for row in saved.cache().rows {
+            if !admin && !owns(&row.creator) {
+                continue;
+            }
+            if !row.is_existing_group {
+                proposed.push(row);
+            } else if seen.insert(row.jid.clone()) {
+                existing.push(row);
+            }
+        }
+        Self {
+            admin,
+            existing,
+            proposed,
+        }
+    }
+}
+
+/// Read the role-filtered management sections without advancing view time.
+pub fn suggestion_management(
+    store: &ProtocolStore,
+    parent: &Jid,
+) -> Result<Option<SuggestionManagement>> {
+    use super::{Participation, lifecycle::OwnIds};
+    parent.require_group_id()?;
+    store.read(|tx| {
+        let Some(result) = saved_in(tx, parent)? else {
+            return Ok(None);
+        };
+        let own = OwnIds::read(tx)?;
+        // 3jj case 21 calls 0i9.A0m. Only an unset rank consults the roster.
+        let admin = super::get_in(tx, parent)?.is_some_and(|row| {
+            let rank = match row.participation {
+                Participation::Unset => own.rank(&row),
+                role => role,
+            };
+            row.deactivation.is_none()
+                && matches!(rank, Participation::Admin | Participation::SuperAdmin)
+        });
+        Ok(Some(SuggestionManagement::project(result, admin, |jid| {
+            own.owns(jid)
+        })))
+    })
+}
+
 #[derive(Serialize, Deserialize)]
 struct LastView {
     authority: [u8; 32],
@@ -508,6 +571,90 @@ mod tests {
         let empty = Saved::replace(Some(old), [1; 32], Vec::new());
         assert_eq!(empty.changed, Some(false));
         assert_eq!(empty.banner_acknowledged, None);
+    }
+
+    #[test]
+    fn suggested_groups_management_filters_before_collapsing_and_uses_saved_role() {
+        let dir = tempfile::tempdir().unwrap();
+        let s = open(&dir.path().join("rows.redb"));
+        let parent = Jid::parse("901@g.us").unwrap();
+        let own = Jid::parse("100@lid").unwrap();
+        let read = || suggestion_management(&s, &parent).unwrap();
+        assert!(read().is_none());
+        let mut mine = mex::parse_json_response(&result("id", json!([edge()])))
+            .unwrap()
+            .suggested_groups(&parent)
+            .unwrap()
+            .remove(0);
+        mine.creation_time = 10;
+        let mut earlier = mine.clone();
+        earlier.creator = "101@lid".into();
+        earlier.creation_time = 9;
+        let mut proposed = mine.clone();
+        proposed.is_existing_group = false;
+        proposed.creation_time = 8;
+        let mut another = proposed.clone();
+        another.creation_time = 7;
+        let mut group =
+            super::super::parse_group(&Node::new("group").attr("id", "901").children(
+                vec![Node::new("participant").attr("jid",own.clone()).attr("type","admin")],
+            ))
+            .unwrap();
+        s.write(|tx| {
+            let authority = account_authority::fingerprint(tx.generation(), None)?;
+            let item = Saved::replace(
+                None,
+                authority,
+                vec![
+                    mine.clone(),
+                    proposed.clone(),
+                    earlier.clone(),
+                    another.clone(),
+                ],
+            );
+            tx.put_json(Table::Checkpoints, saved(&parent).as_bytes(), 1, &item)
+        })
+        .unwrap();
+        let unknown = read().unwrap();
+        assert!(!unknown.admin && unknown.existing.is_empty() && unknown.proposed.is_empty());
+        s.write(|tx| super::super::super::group_send::record_own_lid(tx, &own))
+            .unwrap();
+        let member = read().unwrap();
+        assert_eq!(member.existing, vec![mine.clone()]);
+        assert_eq!(member.proposed, vec![another, proposed]);
+        assert!(!format!("{member:?}").contains("private title"));
+        for (role, admin) in [
+            (super::super::Participation::Unset, true),
+            (super::super::Participation::Participant, false),
+            (super::super::Participation::SuperAdmin, true),
+            (super::super::Participation::NotParticipant, false),
+        ] {
+            group.participation = role;
+            s.write(|tx| {
+                tx.put_json(
+                    Table::Checkpoints,
+                    key(&parent.to_string()).as_bytes(),
+                    1,
+                    &group,
+                )
+            })
+            .unwrap();
+            let view = read().unwrap();
+            assert_eq!(view.admin, admin);
+            assert_eq!(&view.existing[0], if admin { &earlier } else { &mine });
+            assert_eq!(view.existing.len(), 1);
+        }
+        assert_eq!(
+            saved_suggested_groups(&s, &parent).unwrap().unwrap().len(),
+            4
+        );
+        assert_eq!(
+            suggested_group_counts(&s, &parent, None)
+                .unwrap()
+                .unwrap()
+                .new_suggestions,
+            2
+        );
     }
 
     #[test]
