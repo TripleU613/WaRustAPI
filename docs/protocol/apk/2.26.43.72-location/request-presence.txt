@@ -1,0 +1,36 @@
+# class: LX/FPJ;
+# extends: Ljava/lang/Object;
+
+.method public AET(VLL)  # .registers 6
+    # full signature: LX/FPJ;->AET(LX/18U;LX/F1S;)V
+    0000..0006  invoke-static  {v4, v5}, LX/00l;->A0A(Ljava/lang/Object;Ljava/lang/Object;)V
+    0006..000a  instance-of  v0, v4, LX/J9s;
+    000a..000e  if-eqz  v0, +0x27
+    000e..0012  iget-object  v1, v5, LX/F1S;->A01:LX/DWP;
+    0012..0016  iget-object  v0, v1, Lcom/google/protobuf/GeneratedMessageLite$Builder;->instance:Lcom/google/protobuf/GeneratedMessageLite;
+    0016..001a  check-cast  v0, LX/DiW;
+    001a..001e  iget-object  v0, v0, LX/DiW;->requestLocationMessage_:LX/DY7;
+    001e..0022  if-nez  v0, +0x4
+    0022..0026  sget-object  v0, LX/DY7;->DEFAULT_INSTANCE:LX/DY7;
+    0026..002c  invoke-virtual  {v0}, Lcom/google/protobuf/GeneratedMessageLite;->toBuilder()Lcom/google/protobuf/GeneratedMessageLite$Builder;
+    002c..002e  move-result-object  v0
+    002e..0034  invoke-virtual  {v0}, Lcom/google/protobuf/GeneratedMessageLite$Builder;->build()Lcom/google/protobuf/GeneratedMessageLite;
+    0034..0036  move-result-object  v0
+    0036..003a  check-cast  v0, LX/DY7;
+    003a..0040  invoke-static  {v1, v0}, LX/DBf;->A0a(Lcom/google/protobuf/GeneratedMessageLite$Builder;Ljava/lang/Object;)LX/DiW;
+    0040..0042  move-result-object  v2
+    0042..0046  iput-object  v0, v2, LX/DiW;->requestLocationMessage_:LX/DY7;
+    0046..004a  iget  v1, v2, LX/DiW;->bitField3_:I
+    004a..0050  const  v0, #0x8000
+    0050..0052  or-int/2addr  v1, v0
+    0052..0056  iput  v1, v2, LX/DiW;->bitField3_:I
+    0056..0058  return-void
+    0058..005e  invoke-virtual  {v4}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+    005e..0060  move-result-object  v1
+    0060..0064  const-string  v0, "Unexpected message type "
+    0064..006a  invoke-static  {v0, v1}, LX/1Xl;->A0w(Ljava/lang/String;Ljava/lang/Object;)Ljava/lang/String;
+    006a..006c  move-result-object  v0
+    006c..0072  invoke-static  {v0}, LX/1Xl;->A0g(Ljava/lang/String;)Ljava/lang/IllegalStateException;
+    0072..0074  move-result-object  v0
+    0074..0076  throw  v0
+.end method

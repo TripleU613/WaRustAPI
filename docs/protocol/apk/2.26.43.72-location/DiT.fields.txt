@@ -1,0 +1,6 @@
+# LX/DiT;  (4 fields)
+#   followed helper LX/DBg;->A1Z
+   1  remoteJid
+   2  fromMe
+   3  id
+   4  participant

@@ -1,0 +1,181 @@
+//! APK 2.26.43.72 FPJ.CR7 and FPZ.CR7. A request never grants location access.
+use super::{MessageContent, MessageId, Node, SharedContext, chat_and_sender};
+use crate::model::{jid::Jid, message::LocationCancellation};
+use prost::Message;
+
+// DiW.dynamicMethod, DY7.dynamicMethod 003e, DdO.dynamicMethod 0046.
+#[derive(Message)]
+struct Envelope {
+    #[prost(message, optional, tag = "136")]
+    request: Option<Request>,
+    #[prost(message, optional, tag = "138")]
+    update: Option<Update>,
+}
+#[derive(Message)]
+struct Request {
+    #[prost(message, optional, tag = "1")]
+    context: Option<SharedContext>,
+}
+#[derive(Message)]
+struct Update {
+    #[prost(message, optional, tag = "1")]
+    key: Option<Target>,
+    #[prost(int32, tag = "2")]
+    kind: i32,
+    #[prost(int64, optional, tag = "3")]
+    timestamp: Option<i64>,
+}
+
+// DiT.dynamicMethod 005c. These are sender claims, never a local row selector.
+#[derive(Message)]
+struct Target {
+    #[prost(string, optional, tag = "1")]
+    remote: Option<String>,
+    #[prost(bool, optional, tag = "2")]
+    from_me: Option<bool>,
+    #[prost(string, optional, tag = "3")]
+    id: Option<String>,
+    #[prost(string, optional, tag = "4")]
+    participant: Option<String>,
+}
+
+pub(super) fn decode(
+    key: &[u8],
+    node: &Node,
+    payload: &[u8],
+    fields: &[u32],
+    own: &[Jid],
+) -> Option<(MessageContent, Option<u32>)> {
+    let mut roots = fields.iter().copied().filter(|n| *n != 35);
+    if !matches!(roots.next(), Some(136 | 138)) || roots.next().is_some() {
+        return None;
+    }
+    let envelope = Envelope::decode(payload).ok()?;
+    if let Some(request) = envelope.request {
+        let (quoted, expiration) = request
+            .context
+            .unwrap_or_default()
+            .resolve(key, node, own)?;
+        return Some((MessageContent::LocationRequest { quoted }, expiration));
+    }
+    let update = envelope.update?;
+    // FPZ.CR7 0032..0096, E9o.forNumber(1) = A01 (CANCEL).
+    if update.kind != 1 || !chat_and_sender(key, node)?.0.jid().is_user_like() {
+        return None;
+    }
+    let target = update.key?;
+    let cancellation = LocationCancellation {
+        id: MessageId::new(target.id?).ok()?,
+        from_me: target.from_me,
+        remote_jid: target.remote,
+        participant: target.participant,
+        sender_timestamp_ms: update.timestamp?,
+    };
+    Some((MessageContent::LocationRequestCancelled(cancellation), None))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::super::{
+        SyncEvent, event,
+        tests::{group_node, node},
+    };
+    use super::*;
+
+    #[test]
+    fn location_request_presence_quote_expiry_and_mixed_roots() {
+        for n in [node(), group_node()] {
+            let SyncEvent::NewMessage(m) = event(b"fixture", &n, b"\xc2\x08\x00") else {
+                panic!()
+            };
+            assert!(matches!(
+                m.content,
+                MessageContent::LocationRequest { quoted: None }
+            ));
+        }
+        let SyncEvent::NewMessage(m) = event(b"fixture", &node(), b"\xc2\x08\x05\x0a\x03\x0a\x01Q")
+        else {
+            panic!()
+        };
+        assert!(
+            matches!(m.content,MessageContent::LocationRequest{quoted:Some(q)} if q.key.id.as_str()=="Q")
+        );
+        for raw in [
+            &b"\xc2\x08\x05\x0a\x03\xc8\x01\x01"[..],
+            b"\xc2\x08\x00\xc2\x08\x00",
+            b"\xc2\x08\x00\xd2\x08\x00",
+            b"\xc2\x08\x00\x0a\x01x",
+            b"\xc2\x08\x02\x0a\x01",
+        ] {
+            assert!(matches!(
+                event(b"fixture", &node(), raw),
+                SyncEvent::UnsupportedMessage(_)
+            ));
+        }
+    }
+
+    #[test]
+    fn location_request_cancel_requires_direct_key_timestamp_and_cancel_enum() {
+        let literal = b"\xd2\x08\x09\x0a\x03\x1a\x01Q\x10\x01\x18\x00";
+        let SyncEvent::NewMessage(m) = event(b"fixture", &node(), literal) else {
+            panic!()
+        };
+        let MessageContent::LocationRequestCancelled(c) = m.content else {
+            panic!()
+        };
+        assert_eq!(c.id.as_str(), "Q");
+        assert_eq!(c.sender_timestamp_ms, 0);
+        assert_eq!(c.from_me, None);
+        assert!(matches!(
+            event(b"fixture", &group_node(), literal),
+            SyncEvent::UnsupportedMessage(_)
+        ));
+        for raw in [
+            &b"\xd2\x08\x07\x0a\x03\x1a\x01Q\x10\x01"[..],
+            b"\xd2\x08\x04\x10\x01\x18\x00",
+            b"\xd2\x08\x08\x0a\x02\x1a\x00\x10\x01\x18\x00",
+            b"\xd2\x08\x09\x0a\x03\x1a\x01Q\x10\x02\x18\x00",
+            b"\xd2\x08\x07\x0a\x03\x1a\x01Q\x18\x00",
+        ] {
+            assert!(matches!(
+                event(b"fixture", &node(), raw),
+                SyncEvent::UnsupportedMessage(_)
+            ));
+        }
+    }
+
+    #[test]
+    fn location_request_cancel_keeps_private_claims_separate_from_chat() {
+        let payload = Envelope {
+            request: None,
+            update: Some(Update {
+                key: Some(Target {
+                    remote: Some("other@lid".into()),
+                    participant: Some("author".into()),
+                    id: Some("parent".into()),
+                    from_me: Some(false),
+                }),
+                kind: 1,
+                timestamp: Some(-1),
+            }),
+        }
+        .encode_to_vec();
+        let SyncEvent::NewMessage(m) = event(b"fixture", &node(), &payload) else {
+            panic!()
+        };
+        assert_eq!(m.key.chat.jid().to_string(), "15555550100@s.whatsapp.net");
+        let json = serde_json::to_vec(&m.content).unwrap();
+        assert_eq!(
+            serde_json::from_slice::<MessageContent>(&json).unwrap(),
+            m.content
+        );
+        let MessageContent::LocationRequestCancelled(c) = m.content else {
+            panic!()
+        };
+        assert_eq!(c.sender_timestamp_ms, -1);
+        assert_eq!(c.from_me, Some(false));
+        assert_eq!(c.remote_jid.as_deref(), Some("other@lid"));
+        assert_eq!(c.participant.as_deref(), Some("author"));
+        assert_eq!(format!("{c:?}"), "LocationCancellation([redacted])");
+    }
+}

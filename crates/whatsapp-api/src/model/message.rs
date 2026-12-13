@@ -152,6 +152,13 @@ pub enum MessageContent {
     },
     /// Content the library cannot interpret for this profile.
     Unsupported(UnsupportedMessage),
+    /// A request for a location. No coordinates are shared automatically.
+    LocationRequest {
+        /// Optional quoted message.
+        quoted: Option<MessageRef>,
+    },
+    /// A reported cancellation of a request, with no sharing-state mutation.
+    LocationRequestCancelled(LocationCancellation),
     /// One received live-location message, with no freshness guarantee.
     LiveLocation {
         /// The point recorded in this message.
@@ -238,6 +245,27 @@ impl TryFrom<Bytes> for LocationThumbnail {
         } else {
             Err("unsupported location thumbnail")
         }
+    }
+}
+
+/// Sender-supplied cancellation metadata. The target is unverified.
+#[derive(Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct LocationCancellation {
+    /// Request ID asserted by the sender.
+    pub id: MessageId,
+    /// Sender's perspective on authorship.
+    pub from_me: Option<bool>,
+    /// Raw remote identity claim.
+    pub remote_jid: Option<String>,
+    /// Raw participant claim.
+    pub participant: Option<String>,
+    /// Signed wire milliseconds, distinct from the envelope timestamp.
+    pub sender_timestamp_ms: i64,
+}
+
+impl std::fmt::Debug for LocationCancellation {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str("LocationCancellation([redacted])")
     }
 }
 

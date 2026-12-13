@@ -35,7 +35,7 @@ include private coordinates. Debug and event summaries omit the pin data.
 Outbox validation refuses this received-only form.
 
 **Local limits and unknowns.** The active property value is unknown.
-Rust leaves isLive=true in field 5, requests and mixed envelopes opaque.
+Rust leaves isLive=true in field 5 and mixed envelopes opaque.
 Thumbnail rendering, accuracy, speed, bearing, comment handling, location
 sending and live handset behavior remain unverified or unimplemented.
 The encrypted fixture exercises ordinary own-device projection, while
@@ -92,5 +92,43 @@ outgoing attribution and duplicate suppression. Its media label is
 fixture input and has no live confirmation.
 
 **Unknown.** Sharing duration, stop signals, ordering across updates,
-request roots 136 and 138, and live handset behavior remain unresolved.
+and live handset behavior remain unresolved.
 A stored event establishes neither freshness nor ongoing sharing.
+
+## Requests and cancellations
+
+**Confirmed static, Android 2.26.43.72.** The [DiW field list](apk/2.26.43.72-contact-cards/fields.txt)
+separates request 136 from update 138. [FPJ.AET](apk/2.26.43.72-location/request-presence.txt)
+writes DY7 and sets bitField3 mask 0x8000 at 0042..0056.
+[FPJ.CR7](apk/2.26.43.72-location/request-receive.txt) tests that bit
+and constructs type 0x96 without reading coordinates or checking the chat
+type here. [DY7](apk/2.26.43.72-location/DY7.fields.txt) carries only
+contextInfo at 1. An empty submessage therefore has meaning.
+
+[FPZ.CR7](apk/2.26.43.72-location/request-cancel.txt) reads
+[DdO](apk/2.26.43.72-location/DdO.fields.txt) under mask 0x20000.
+At 0032..007a it requires a [one-to-one JID](apk/2.26.43.72-location/request-jid.txt),
+a key with nonempty ID and presence of senderTimestampMs. It tests the
+presence bit without comparing the value. At 007a..0096 only
+[E9o.forNumber(1)](apk/2.26.43.72-location/request-enum.txt) maps to
+[A01 CANCEL](apk/2.26.43.72-location/request-values.txt). Unknown values
+fall back to UNKNOWN and fail. At 0096..00e8 type 0x99 uses the envelope
+time and passes the [DiT key](apk/2.26.43.72-location/DiT.fields.txt)
+to DxC.A00. A cancellation refers to a request, with no evidence here
+that it ends an active share.
+
+**Implemented offline.** Full events preserve optional request quotes,
+and expose cancellations with the signed sender timestamp separately from
+envelope time. The key fields remain private sender claims. Rust uses its
+existing user-like chat check and bounded MessageId validation. It leaves
+invalid updates, mixed roots and expired requests opaque. A request causes
+no automatic reply. The outbox rejects both forms. Literal fixtures cover
+empty requests, group and direct routing, missing fields, wrong enum,
+mixed roots and expiration. A synthetic conflicting remote identity does
+not change the authenticated chat. Encrypted own-copy tests exercise both
+forms and duplicate suppression.
+
+**Inferred and unknown.** Shared quote and expiry handling and Exh.A01
+own-copy unwrapping follow the common projection paths. Fixture media
+labels are synthetic. Native JID subtype equivalence, DxC.A00 target
+resolution, request lifecycle and live handset behavior remain unverified.

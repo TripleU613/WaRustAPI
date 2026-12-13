@@ -6688,6 +6688,12 @@ mod tests {
                 b"\x92\x01\x07\x32\x03Map\x38\x09",
                 Some("live_location"),
             ),
+            ("ASK-MAP", b"\xc2\x08\x00", Some("request")),
+            (
+                "CANCEL-MAP",
+                b"\xd2\x08\x0f\x0a\x09\x1a\x07ASK-MAP\x10\x01\x18\x00",
+                Some("cancel"),
+            ),
             ("ONE-CARD", b"\x22\x06\x82\x01\x03abc", Some("vcard")),
             (
                 "MANY-CARDS",
@@ -6755,6 +6761,11 @@ mod tests {
             assert!(card.key.sender.is_none());
             assert_eq!(card.key.chat.jid().to_string(), "67890@lid");
             match &card.content {
+                MessageContent::LocationRequest { quoted: None } => assert_eq!(kind, "request"),
+                MessageContent::LocationRequestCancelled(c) => {
+                    assert_eq!(kind, "cancel");
+                    assert_eq!(c.id.as_str(), "ASK-MAP");
+                }
                 MessageContent::LiveLocation { snapshot, .. } => {
                     assert_eq!(kind, "live_location");
                     assert_eq!(snapshot.caption.as_deref(), Some("Map"));

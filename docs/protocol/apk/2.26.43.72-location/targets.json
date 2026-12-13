@@ -39,6 +39,96 @@
       "crates/whatsapp-api/src/model/message.rs"
     ]
   },
+  "location-request-cancel": {
+    "class": "LX/FPZ;",
+    "file": "request-cancel.txt",
+    "method_filter": "CR7",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/location_request.rs",
+      "crates/whatsapp-api/src/model/message.rs"
+    ]
+  },
+  "location-request-enum": {
+    "class": "LX/E9o;",
+    "file": "request-enum.txt",
+    "method_filter": "forNumber",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/location_request.rs",
+      "crates/whatsapp-api/src/model/message.rs"
+    ]
+  },
+  "location-request-jid": {
+    "class": "LX/0Dn;",
+    "file": "request-jid.txt",
+    "method_filter": "A0k",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/location_request.rs",
+      "crates/whatsapp-api/src/model/message.rs"
+    ]
+  },
+  "location-request-key": {
+    "class": "LX/DiT;",
+    "file": "request-key.txt",
+    "method_filter": "dynamicMethod",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/location_request.rs",
+      "crates/whatsapp-api/src/model/message.rs"
+    ]
+  },
+  "location-request-presence": {
+    "class": "LX/FPJ;",
+    "file": "request-presence.txt",
+    "method_filter": "AET",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/location_request.rs",
+      "crates/whatsapp-api/src/model/message.rs"
+    ]
+  },
+  "location-request-receive": {
+    "class": "LX/FPJ;",
+    "file": "request-receive.txt",
+    "method_filter": "CR7",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/location_request.rs",
+      "crates/whatsapp-api/src/model/message.rs"
+    ]
+  },
+  "location-request-schema": {
+    "class": "LX/DY7;",
+    "file": "request-schema.txt",
+    "method_filter": "dynamicMethod",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/location_request.rs",
+      "crates/whatsapp-api/src/model/message.rs"
+    ]
+  },
+  "location-request-update": {
+    "class": "LX/DdO;",
+    "file": "request-update.txt",
+    "method_filter": "dynamicMethod",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/location_request.rs",
+      "crates/whatsapp-api/src/model/message.rs"
+    ]
+  },
+  "location-request-values": {
+    "class": "LX/E9o;",
+    "file": "request-values.txt",
+    "method_filter": "<clinit>",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/location_request.rs",
+      "crates/whatsapp-api/src/model/message.rs"
+    ]
+  },
   "location-schema": {
     "class": "LX/DhQ;",
     "file": "DhQ.txt",

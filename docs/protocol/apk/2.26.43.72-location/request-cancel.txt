@@ -1,0 +1,87 @@
+# class: LX/FPZ;
+# extends: Ljava/lang/Object;
+
+.method public CR7(LL)  # .registers 13
+    # full signature: LX/FPZ;->CR7(LX/F2D;)LX/18U;
+    0000..0002  const/4  v9, #0x0
+    0002..0008  invoke-static  {v12, v9}, LX/00l;->A09(Ljava/lang/Object;I)V
+    0008..000c  iget-object  v2, v12, LX/F2D;->A0G:LX/DiW;
+    000c..0010  iget  v1, v2, LX/DiW;->bitField3_:I
+    0010..0014  const/high16  v0, #0x20000
+    0014..0016  and-int/2addr  v1, v0
+    0016..001c  invoke-static  {v1}, LX/2L9;->A1M(I)Z
+    001c..001e  move-result  v0
+    001e..0020  const/4  v5, #0x0
+    0020..0024  if-nez  v0, +0x3
+    0024..0026  return-object  v5
+    0026..002a  iget-object  v4, v2, LX/DiW;->requestLocationUpdateMessage_:LX/DdO;
+    002a..002e  if-nez  v4, +0x4
+    002e..0032  sget-object  v4, LX/DdO;->DEFAULT_INSTANCE:LX/DdO;
+    0032..0036  iget-object  v7, v12, LX/F2D;->A0A:LX/1dW;
+    0036..003a  iget-object  v0, v7, LX/1dW;->A00:LX/0DY;
+    003a..0040  invoke-static  {v0}, LX/0Dn;->A0k(Lcom/whatsapp/infra/core/jid/Jid;)Z
+    0040..0042  move-result  v0
+    0042..0046  if-eqz  v0, +0x6a
+    0046..004a  iget  v1, v4, LX/DdO;->bitField0_:I
+    004a..004e  and-int/lit8  v0, v1, #0x1
+    004e..0052  if-eqz  v0, +0x61
+    0052..0056  iget-object  v0, v4, LX/DdO;->key_:LX/DiT;
+    0056..005a  if-nez  v0, +0x4
+    005a..005e  sget-object  v0, LX/DiT;->DEFAULT_INSTANCE:LX/DiT;
+    005e..0062  iget-object  v0, v0, LX/DiT;->id_:Ljava/lang/String;
+    0062..0066  if-eqz  v0, +0x57
+    0066..006c  invoke-virtual  {v0}, Ljava/lang/String;->length()I
+    006c..006e  move-result  v0
+    006e..0072  if-eqz  v0, +0x51
+    0072..0076  and-int/lit8  v0, v1, #0x4
+    0076..007a  if-eqz  v0, +0x53
+    007a..007e  iget  v0, v4, LX/DdO;->updateType_:I
+    007e..0084  invoke-static  {v0}, LX/E9o;->forNumber(I)LX/E9o;
+    0084..0086  move-result-object  v1
+    0086..008a  if-nez  v1, +0x4
+    008a..008e  sget-object  v1, LX/E9o;->A02:LX/E9o;
+    008e..0092  sget-object  v0, LX/E9o;->A01:LX/E9o;
+    0092..0096  if-ne  v1, v0, +0x2b
+    0096..009a  iget-wide  v0, v12, LX/F2D;->A05:J
+    009a..009e  const/16  v3, #0x99
+    009e..00a2  new-instance  v2, LX/Dwa;
+    00a2..00a8  invoke-direct  {v2, v7, v3, v0, v1}, LX/1eq;-><init>(LX/1dW;IJ)V
+    00a8..00ae  invoke-virtual  {v2, v0, v1}, LX/1eq;->A10(J)V
+    00ae..00b2  iget-object  v0, v11, LX/FPZ;->A01:LX/05a;
+    00b2..00b8  invoke-static  {v0}, LX/2L9;->A0b(LX/05a;)LX/09F;
+    00b8..00ba  move-result-object  v6
+    00ba..00be  iget-boolean  v0, v7, LX/1dW;->A02:Z
+    00be..00c2  if-nez  v0, +0x4
+    00c2..00c6  iget-object  v5, v12, LX/F2D;->A06:LX/0DY;
+    00c6..00ca  iget-object  v8, v4, LX/DdO;->key_:LX/DiT;
+    00ca..00ce  if-nez  v8, +0x4
+    00ce..00d2  sget-object  v8, LX/DiT;->DEFAULT_INSTANCE:LX/DiT;
+    00d2..00d8  invoke-static  {v8}, LX/00l;->A05(Ljava/lang/Object;)V
+    00d8..00da  move  v10, v9
+    00da..00e0  invoke-static/range  {v5..v10}, LX/DxC;->A00(LX/0DY;LX/09F;LX/1dW;LX/DiT;ZZ)LX/F1A;
+    00e0..00e2  move-result-object  v0
+    00e2..00e6  iput-object  v0, v2, LX/1eq;->A05:LX/F1A;
+    00e6..00e8  return-object  v2
+    00e8..00ee  const-string/jumbo  v0, "unsupported update "
+    00ee..00f4  invoke-static  {v0, v1}, LX/1Xl;->A0w(Ljava/lang/String;Ljava/lang/Object;)Ljava/lang/String;
+    00f4..00f6  move-result-object  v1
+    00f6..00fa  const-string  v0, "Request location update: "
+    00fa..0100  invoke-static  {v0, v1}, LX/000;->A04(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    0100..0102  move-result-object  v1
+    0102..0106  const/16  v0, #0xb
+    0106..010c  invoke-static  {v1, v0}, LX/Dxp;->A06(Ljava/lang/String;I)LX/Dxp;
+    010c..010e  move-result-object  v0
+    010e..0110  throw  v0
+    0110..0114  const-string  v1, "missing request key"
+    0114..0116  goto  +0x6
+    0116..011a  const-string  v1, "not a 1:1 chat"
+    011a..011c  goto  +0x3
+    011c..0120  const-string  v1, "missing sender timestamp"
+    0120..0124  const-string  v0, "Request location update: "
+    0124..012a  invoke-static  {v0, v1}, LX/000;->A04(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    012a..012c  move-result-object  v1
+    012c..0130  const/16  v0, #0xb
+    0130..0136  invoke-static  {v1, v0}, LX/Dxp;->A06(Ljava/lang/String;I)LX/Dxp;
+    0136..0138  move-result-object  v0
+    0138..013a  throw  v0
+.end method

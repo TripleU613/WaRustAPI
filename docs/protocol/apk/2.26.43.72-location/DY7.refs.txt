@@ -1,0 +1,12 @@
+classes8.dex  LX/F2g;->A01(LLL)
+  read opcode 0x54, dex byte offset: 0x681472
+classes8.dex  LX/F2g;->A04(VLL)
+  read opcode 0x54, dex byte offset: 0x681ff0
+classes8.dex  LX/F2g;->A04(VLL)
+  write opcode 0x5b, dex byte offset: 0x68203a
+classes8.dex  LX/F44;->A0U(LLLL)
+  read opcode 0x54, dex byte offset: 0x6da5ec
+classes8.dex  LX/FPJ;->AET(VLL)
+  read opcode 0x54, dex byte offset: 0x7817ae
+classes8.dex  LX/FPJ;->AET(VLL)
+  write opcode 0x5b, dex byte offset: 0x7817d6

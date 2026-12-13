@@ -1,3 +1,5 @@
+**Location requests (2026-12-12, offline).** Private events distinguish requests from direct cancellations and preserve the claimed target and signed sender timestamp. No automatic reply or sharing change. [Trace](docs/protocol/location.md#requests-and-cancellations).
+
 **Live-location snapshots (2026-12-12, offline).** Direct, group and held own-device messages expose one private point, caption, sequence and optional preview. No freshness or sharing state is inferred. [APK trace](docs/protocol/location.md#live-location-snapshots).
 
 **Static locations (2026-12-12, offline).** Direct, group and synchronized pins use checked coordinates and Unicode label limits. Full events include private coordinates and optional signature-checked JPEG or PNG preview bytes. Native classification remains unverified. [Trace and tests](docs/protocol/location.md).
