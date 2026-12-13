@@ -19,7 +19,7 @@
     ],
     "ownership_source": "explicit ownership.json sidecars only; prose, directory names and classes do not imply Rust ownership",
     "records": 968,
-    "records_with_explicit_ownership": 72,
+    "records_with_explicit_ownership": 78,
     "releases": [
       {
         "apk_sha256": "1755111afa2a1f24020411c1fd72ac13db1489b623a9ff7a30be3d98b7bc7d5c",
@@ -34,7 +34,11 @@
           "trace_android_references": 2
         },
         "records": 356,
-        "rust_files": {},
+        "rust_files": {
+          "crates/whatsapp-api/src/store/revision.rs": 1,
+          "crates/whatsapp-api/src/transport/chat_settings.rs": 4,
+          "crates/whatsapp-api/src/transport/inbox_events.rs": 3
+        },
         "version": "2.26.37.71"
       },
       {

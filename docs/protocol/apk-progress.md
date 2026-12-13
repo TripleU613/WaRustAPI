@@ -6,7 +6,7 @@ This measures traceability. A link alone cannot establish implementation, test c
 
 | Directory | Linked | Files linked | Bundle | REA | Unlinked |
 |---|---|---:|---:|---:|---:|
-| **All** | `██████····` 67% | 185/273 | 178 | 14 | 88 |
+| **All** | `██████····` 68% | 186/273 | 178 | 17 | 87 |
 | binary | `████████··` 80% | 4/5 | 4 | 0 | 1 |
 | fingerprint | `··········` 0% | 0/1 | 0 | 0 | 1 |
 | fingerprint/qr | `··········` 0% | 0/2 | 0 | 0 | 2 |
@@ -24,11 +24,11 @@ This measures traceability. A link alone cannot establish implementation, test c
 | signal/app_state_collection/storage/actions | `··········` 0% | 0/1 | 0 | 0 | 1 |
 | signal/direct | `██████████` 100% | 1/1 | 1 | 0 | 0 |
 | signal/hybrid | `█████·····` 50% | 1/2 | 1 | 0 | 1 |
-| store | `██········` 25% | 2/8 | 2 | 0 | 6 |
+| store | `███·······` 37% | 3/8 | 2 | 1 | 5 |
 | store/poll | `███████···` 76% | 10/13 | 10 | 0 | 3 |
 | store/poll/ballots | `████████··` 80% | 4/5 | 4 | 0 | 1 |
 | store/poll/proposals | `█████·····` 50% | 1/2 | 1 | 0 | 1 |
-| transport | `██████····` 67% | 53/79 | 50 | 8 | 26 |
+| transport | `██████····` 67% | 53/79 | 50 | 10 | 26 |
 | transport/app_state_sync | `██········` 20% | 1/5 | 0 | 1 | 4 |
 | transport/clock | `██████████` 100% | 3/3 | 3 | 0 | 0 |
 | transport/group_send | `██████████` 100% | 1/1 | 1 | 0 | 0 |
@@ -142,7 +142,6 @@ Check each file for existing evidence before scheduling research. Infrastructure
 - [`keys.rs`](../../crates/whatsapp-api/src/store/keys.rs)
 - [`mod.rs`](../../crates/whatsapp-api/src/store/mod.rs)
 - [`poll.rs`](../../crates/whatsapp-api/src/store/poll.rs)
-- [`revision.rs`](../../crates/whatsapp-api/src/store/revision.rs)
 - [`status_index.rs`](../../crates/whatsapp-api/src/store/status_index.rs)
 
 ### store/poll

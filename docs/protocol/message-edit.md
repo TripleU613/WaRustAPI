@@ -266,3 +266,27 @@ Deleted, revoked, duplicate, wrong-generation, view-once, disappearing,
 spoiler, broadcast and unsupported parents are withheld. Only ordinary text
 and image, video or document captions are supported. The result cannot
 establish current handset state or remote availability.
+
+## Retained method ownership
+
+**Confirmed static, Android 2.26.37.71.** The [six ownership entries](rea/2.26.37.71-message-edit/ownership.json)
+link the [exported methods](#native-evidence) to these Rust consumers.
+
+| Android method | Rust use |
+|---|---|
+| D9B.CF4 | `chat_settings::decode_edit` checks the edit type, merges replacement bytes and inherits outer context. |
+| BZb.dynamicMethod | `chat_settings` reads replacement field 14 and signed timestamp field 15. |
+| D5e constructor | `decode_edit` keeps sender time separate and defaults it to zero. |
+| Ayo.A0S | `decode_edit` takes only the embedded ID. `inbox_events` resolves the original key. `store::revision` uses that committed namespace. |
+| 152.A03 | `inbox_events::own_device_edit` compares the incoming sender time against prior committed edits. |
+| C1he constructor | `inbox_events` distinguishes ordinary text from media when checking a parent. |
+
+**Inferred.** Ownership records describe where each observation informs
+Rust behavior. They do not imply full execution coverage. The separate
+152.A00 manager is retained in the APK bundle and has no corresponding
+REA envelope in this directory.
+
+**Verified offline.** The [CLI regression](../../crates/whatsapp-cli/tests/message_revision.rs)
+opens an encrypted fixture across separate processes, checks the exact
+redacted JSON for an edit, deletes the parent and checks for a null result.
+It also verifies the journal head and consumer position.

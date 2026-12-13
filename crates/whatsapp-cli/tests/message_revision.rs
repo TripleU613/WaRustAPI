@@ -1,0 +1,117 @@
+use whatsapp_api::{
+    model::{
+        Timestamp,
+        ids::{AccountId, ChatId, MessageId},
+        jid::Jid,
+        message::{Direction, Message, MessageChange, MessageContent, MessageKey, MessageUpdate},
+    },
+    store::{ConsumerId, MasterKey, OpenOptions, ProtocolStore, StaticKeySource},
+    sync::SyncEvent,
+};
+fn text(value: &str) -> MessageContent {
+    MessageContent::Text {
+        body: value.into(),
+        quoted: None,
+        style: Default::default(),
+    }
+}
+
+fn parent() -> Message {
+    Message {
+        key: MessageKey {
+            chat: ChatId::from_jid(&Jid::parse("15550000000@s.whatsapp.net").unwrap()).unwrap(),
+            sender: None,
+            direction: Direction::Incoming,
+            id: MessageId::new("TEST").unwrap(),
+        },
+        content: text("original"),
+        observed_at: Timestamp(101),
+        server_timestamp: Some(Timestamp(100)),
+        pending_album: None,
+        media_display: None,
+        sticker_display: None,
+        status_context: None,
+        status_preview: None,
+        selected_text: None,
+        feature_eligibilities: None,
+        forwarding: None,
+        quoted_question: None,
+        quoted_call: None,
+        quoted_status: None,
+        ephemerality: Default::default(),
+    }
+}
+
+fn edit(key: &MessageKey, content: MessageContent, time: i64) -> SyncEvent {
+    SyncEvent::MessageUpdated(MessageUpdate {
+        key: key.clone(),
+        server_timestamp: Some(Timestamp(time)),
+        change: MessageChange::Edited(Box::new(content)),
+    })
+}
+
+#[test]
+fn revision_cli_redacts_content_and_never_acknowledges_or_restores_a_deletion() {
+    let dir = tempfile::tempdir().unwrap();
+    let path = dir.path().join("revision.redb");
+    let open = |create| {
+        ProtocolStore::open(OpenOptions {
+            path: path.clone(),
+            create,
+            account_id: AccountId::new("fixture").unwrap(),
+            key_source: std::sync::Arc::new(StaticKeySource::new(MasterKey::from_bytes([23; 32]))),
+        })
+        .unwrap()
+    };
+    let s = open(true);
+    let m = parent();
+    let key = m.key.clone();
+    let start = s.append_event(SyncEvent::NewMessage(m)).unwrap().cursor;
+    let latest = s
+        .append_event(edit(&key, text("fixture-private-text"), 222))
+        .unwrap()
+        .cursor;
+    drop(s);
+    let inspect = || {
+        let out = std::process::Command::new(env!("CARGO_BIN_EXE_whatsapp-cli"))
+            .env_remove("WHATSAPP_API_PROFILE")
+            .args([
+                "--store",
+                path.to_str().unwrap(),
+                "--account",
+                "fixture",
+                "--key-env",
+                "WA_REVISION_TEST",
+                "events",
+                "--revision-at",
+                &start.0.to_string(),
+                "--json",
+            ])
+            .env("WA_REVISION_TEST", hex::encode([23; 32]))
+            .output()
+            .unwrap();
+        assert!(out.status.success());
+        let stderr = String::from_utf8_lossy(&out.stderr);
+        for private in ["fixture-private-text", "original", "15550000000"] {
+            assert!(!stderr.contains(private));
+        }
+        serde_json::from_slice::<serde_json::Value>(&out.stdout).unwrap()
+    };
+    assert_eq!(
+        inspect(),
+        serde_json::json!({"kind":"text","edits":1,"revision_cursor":latest.0})
+    );
+    let deleted = open(false)
+        .append_event(SyncEvent::MessageDeleted(key))
+        .unwrap()
+        .cursor;
+    assert_eq!(inspect(), serde_json::Value::Null);
+    let s = open(false);
+    assert_eq!(
+        s.consumer_cursor(&ConsumerId::new("cli").unwrap())
+            .unwrap()
+            .0,
+        0
+    );
+    assert_eq!(s.journal_head().unwrap(), deleted);
+}

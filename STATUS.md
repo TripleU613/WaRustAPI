@@ -1,3 +1,5 @@
+**Message edit evidence (2026-12-13).** [Six retained Android 2.26.37.71 methods](docs/protocol/message-edit.md#retained-method-ownership) now have explicit Rust ownership. [Coverage](docs/protocol/apk-coverage.md) tracks 78 mapped records out of 968. Runtime parity remains unverified.
+
 **Retained message revisions (2026-12-13, offline).** [Local text and caption display](docs/protocol/message-edit.md#retained-message-revisions) resolves accepted edits through the journal head. `events --revision-at` reports only revision metadata. No change to saved quotes or outgoing messages.
 
 **List replies (2026-12-13, offline).** [Saved menus](docs/protocol/list-menus.md#saved-list-previews) preserve section headings and visible rows without row IDs or catalog references. Handset rendering is unknown.

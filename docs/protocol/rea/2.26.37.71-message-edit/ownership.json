@@ -1,0 +1,42 @@
+{
+  "evidence": {
+    "ev_2458ca8bed1714ce7156d58b3da5fc773f01768db9f124f04e7298a873fa6490": {
+      "apk_sha256": "1755111afa2a1f24020411c1fd72ac13db1489b623a9ff7a30be3d98b7bc7d5c",
+      "rust_files": [
+        "crates/whatsapp-api/src/transport/chat_settings.rs",
+        "crates/whatsapp-api/src/transport/inbox_events.rs",
+        "crates/whatsapp-api/src/store/revision.rs"
+      ]
+    },
+    "ev_652e303789d8ecda9c3a2a0226bfc2ec32c43efe30aaf8de9099577dfffe78c0": {
+      "apk_sha256": "1755111afa2a1f24020411c1fd72ac13db1489b623a9ff7a30be3d98b7bc7d5c",
+      "rust_files": [
+        "crates/whatsapp-api/src/transport/chat_settings.rs"
+      ]
+    },
+    "ev_99bca3f03a8c84fad02eec09f8758c2125b97d0de74ceb0d40c5bb7ade55df23": {
+      "apk_sha256": "1755111afa2a1f24020411c1fd72ac13db1489b623a9ff7a30be3d98b7bc7d5c",
+      "rust_files": [
+        "crates/whatsapp-api/src/transport/chat_settings.rs"
+      ]
+    },
+    "ev_b32ccdd8df8cd21531ee05037160c5f8b1e7463e1306ee16a2d1880099423570": {
+      "apk_sha256": "1755111afa2a1f24020411c1fd72ac13db1489b623a9ff7a30be3d98b7bc7d5c",
+      "rust_files": [
+        "crates/whatsapp-api/src/transport/chat_settings.rs"
+      ]
+    },
+    "ev_d9f5663ff5ed74ff6de27c803f7c159c60fda57bef38572f1ce9d672664b0b78": {
+      "apk_sha256": "1755111afa2a1f24020411c1fd72ac13db1489b623a9ff7a30be3d98b7bc7d5c",
+      "rust_files": [
+        "crates/whatsapp-api/src/transport/inbox_events.rs"
+      ]
+    },
+    "ev_ffd2fed197847afdf83a2c0b3d44a01c65cfbbb17aa563a932cdd58cfdf05d9b": {
+      "apk_sha256": "1755111afa2a1f24020411c1fd72ac13db1489b623a9ff7a30be3d98b7bc7d5c",
+      "rust_files": [
+        "crates/whatsapp-api/src/transport/inbox_events.rs"
+      ]
+    }
+  }
+}
