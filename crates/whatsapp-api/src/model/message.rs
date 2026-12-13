@@ -220,6 +220,8 @@ pub enum MessageContent {
     MediaQuestion(Box<QuestionMedia>),
     /// Android question reply with a media attachment.
     MediaQuestionReply(Box<QuestionMedia>),
+    /// Interaction with a sticker on a status.
+    StatusStickerInteraction(Box<super::status_notification::StatusStickerInteraction>),
     /// Sender-reported relationship between two statuses.
     StatusNotification(Box<super::status_notification::StatusNotification>),
     /// Plain text (may quote another message).

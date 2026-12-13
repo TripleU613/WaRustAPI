@@ -118,6 +118,8 @@ pub(super) fn payload(payload: &[u8], chat: &Jid) -> Option<Zeroizing<Vec<u8>>> 
         question_response: Option<Vec<u8>>,
         #[prost(bytes = "vec", optional, tag = "118")]
         spoiler: Option<Vec<u8>>,
+        #[prost(bytes = "vec", optional, tag = "110")]
+        sticker_interaction: Option<Vec<u8>>,
         #[prost(bytes = "vec", optional, tag = "98")]
         status_notification: Option<Vec<u8>>,
         #[prost(bytes = "vec", optional, tag = "101")]
@@ -303,6 +305,7 @@ pub(super) fn payload(payload: &[u8], chat: &Jid) -> Option<Zeroizing<Vec<u8>>> 
                 | 88
                 | 90
                 | 93
+                | 110
                 | 98
                 | 101
                 | 105
@@ -378,6 +381,7 @@ pub(super) fn payload(payload: &[u8], chat: &Jid) -> Option<Zeroizing<Vec<u8>>> 
         || text.question_reply.is_some()
         || text.question_response.is_some()
         || text.spoiler.is_some()
+        || text.sticker_interaction.is_some()
         || text.status_notification.is_some()
         || text.question.is_some()
         || text.channel_admin.is_some()

@@ -1,0 +1,52 @@
+{
+  "status-sticker-dds-dynamicmethod": {
+    "class": "LX/DdS;",
+    "file": "DdS-dynamicMethod.txt",
+    "method_filter": "dynamicMethod",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/question.rs",
+      "crates/whatsapp-api/src/model/status_notification.rs"
+    ]
+  },
+  "status-sticker-e9r-fornumber": {
+    "class": "LX/E9r;",
+    "file": "E9r-forNumber.txt",
+    "method_filter": "forNumber",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/question.rs",
+      "crates/whatsapp-api/src/model/status_notification.rs"
+    ]
+  },
+  "status-sticker-e9r-values": {
+    "class": "LX/E9r;",
+    "file": "E9r-values.txt",
+    "method_filter": "<clinit>",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/question.rs",
+      "crates/whatsapp-api/src/model/status_notification.rs"
+    ]
+  },
+  "status-sticker-ei1-a00-status": {
+    "class": "LX/EI1;",
+    "file": "EI1-A00-status.txt",
+    "method_filter": "A00",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/question.rs",
+      "crates/whatsapp-api/src/model/status_notification.rs"
+    ]
+  },
+  "status-sticker-ejm-a00-status": {
+    "class": "LX/EJm;",
+    "file": "EJm-A00-status.txt",
+    "method_filter": "A00",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/question.rs",
+      "crates/whatsapp-api/src/model/status_notification.rs"
+    ]
+  }
+}

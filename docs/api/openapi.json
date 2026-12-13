@@ -7176,6 +7176,77 @@
         "x-live": false,
         "description": "Private status-feed references, independent of the delivery chat. These claims do not prove local availability, viewing or delivery."
       },
+      "StatusInteractionContent": {
+        "type": "object",
+        "required": [
+          "StatusStickerInteraction"
+        ],
+        "properties": {
+          "StatusStickerInteraction": {
+            "type": "object",
+            "required": [
+              "target",
+              "participant",
+              "sticker_key",
+              "kind"
+            ],
+            "properties": {
+              "target": {
+                "type": "object",
+                "required": [
+                  "chat",
+                  "sender",
+                  "direction",
+                  "id"
+                ],
+                "properties": {
+                  "chat": {
+                    "type": "object"
+                  },
+                  "sender": {
+                    "type": "null"
+                  },
+                  "direction": {
+                    "type": "string",
+                    "enum": [
+                      "Incoming",
+                      "Outgoing"
+                    ]
+                  },
+                  "id": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "additionalProperties": false
+              },
+              "participant": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "sticker_key": {
+                "type": "string",
+                "minLength": 1
+              },
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "Unknown",
+                  "Reaction"
+                ]
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "additionalProperties": false,
+        "x-cli": "events",
+        "x-transport": "Android incoming sticker interaction",
+        "x-live": false,
+        "description": "Private event. The participant is a claim. No reaction is applied to a local status."
+      },
       "LocationRequestContent": {
         "oneOf": [
           {
@@ -12444,6 +12515,9 @@
         },
         "x-status-notification-content": {
           "$ref": "#/components/schemas/StatusNotificationContent"
+        },
+        "x-status-interaction-content": {
+          "$ref": "#/components/schemas/StatusInteractionContent"
         },
         "x-location-request-content": {
           "$ref": "#/components/schemas/LocationRequestContent"

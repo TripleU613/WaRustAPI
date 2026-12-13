@@ -48,3 +48,30 @@ impl std::fmt::Debug for StatusNotification {
         f.write_str("StatusNotification([redacted])")
     }
 }
+
+/// Android E9r interaction category.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub enum StickerInteractionKind {
+    /// Unspecified or unrecognized category.
+    Unknown,
+    /// Reaction to the referenced sticker.
+    Reaction,
+}
+
+/// Private sticker interaction without any implied change to the target.
+#[derive(Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct StatusStickerInteraction {
+    /// Referenced message, scoped to the delivery chat or status feed.
+    pub target: super::message::MessageKey,
+    /// Claimed author of the referenced message.
+    pub participant: Option<String>,
+    /// Opaque Android sticker identifier.
+    pub sticker_key: String,
+    /// Reported interaction category.
+    pub kind: StickerInteractionKind,
+}
+impl std::fmt::Debug for StatusStickerInteraction {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str("StatusStickerInteraction([redacted])")
+    }
+}

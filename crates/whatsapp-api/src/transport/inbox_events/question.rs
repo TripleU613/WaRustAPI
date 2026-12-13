@@ -18,10 +18,22 @@ struct Envelope {
     // DiW.106 FQG.C9d, 105 and 107 FP0.A01.
     #[prost(bytes = "vec", optional, tag = "106")]
     reply: Option<Vec<u8>>,
+    // DiW.110 -> DdS.dynamicMethod, FP0.A01
+    #[prost(message, optional, tag = "110")]
+    sticker: Option<Sticker>,
     #[prost(message, optional, tag = "105")]
     status: Option<Answer>,
     #[prost(message, optional, tag = "107")]
     response: Option<Answer>,
+}
+#[derive(Message)]
+struct Sticker {
+    #[prost(message, optional, tag = "1")]
+    key: Option<Target>,
+    #[prost(string, tag = "2")]
+    sticker_key: String,
+    #[prost(int32, tag = "3")]
+    kind: i32,
 }
 // DbH and DbD.dynamicMethod 003c use DBg.A1F for the key/text field names.
 #[derive(Message)]
@@ -42,7 +54,20 @@ fn answer(a: Answer, chat: ChatId, actor: Direction, own: &[Jid]) -> Option<Box<
     if a.text.is_empty() {
         return None;
     }
-    let t = a.key?;
+    let (target, participant) = scoped_target(a.key?, chat, actor, own)?;
+    Some(Box::new(QuestionAnswer {
+        body: a.text,
+        target,
+        participant,
+    }))
+}
+
+fn scoped_target(
+    t: Target,
+    chat: ChatId,
+    actor: Direction,
+    own: &[Jid],
+) -> Option<(MessageKey, Option<String>)> {
     // EG0.A00 requires a nonempty ID and parseable nonempty remote.
     let remote = Jid::parse(t.remote.as_deref()?).ok()?;
     if remote.is_ad() || remote.user.is_empty() {
@@ -73,9 +98,8 @@ fn answer(a: Answer, chat: ChatId, actor: Direction, own: &[Jid]) -> Option<Box<
         Direction::Outgoing => t.from_me,
         Direction::Incoming => !t.from_me && !other_member,
     };
-    Some(Box::new(QuestionAnswer {
-        body: a.text,
-        target: MessageKey {
+    Some((
+        MessageKey {
             chat,
             id,
             direction: if outgoing {
@@ -85,8 +109,8 @@ fn answer(a: Answer, chat: ChatId, actor: Direction, own: &[Jid]) -> Option<Box<
             },
             sender: None,
         },
-        participant: participant.map(|p| p.to_string()),
-    }))
+        participant.map(|p| p.to_string()),
+    ))
 }
 
 pub(super) fn decode(
@@ -103,6 +127,31 @@ pub(super) fn decode(
         _ => return None,
     };
     let env = Envelope::decode(payload).ok()?;
+    if root == 110 {
+        use crate::model::status_notification::{StatusStickerInteraction, StickerInteractionKind};
+        let s = env.sticker?;
+        // EJm.A00 checks String.length, including whitespace.
+        if s.sticker_key.is_empty() {
+            return None;
+        }
+        let (chat, _) = chat_and_sender(key, node)?;
+        let (target, participant) = scoped_target(s.key?, chat, actor, own)?;
+        // E9r.forNumber and FP0.A01 009a fall back to UNKNOWN.
+        let kind = if s.kind == 1 {
+            StickerInteractionKind::Reaction
+        } else {
+            StickerInteractionKind::Unknown
+        };
+        return Some((
+            MessageContent::StatusStickerInteraction(Box::new(StatusStickerInteraction {
+                target,
+                participant,
+                sticker_key: s.sticker_key,
+                kind,
+            })),
+            None,
+        ));
+    }
     if matches!(root, 105 | 107) {
         let (chat, _) = chat_and_sender(key, node)?;
         let content = if root == 105 {
@@ -164,6 +213,36 @@ mod tests {
             ..Default::default()
         }
         .encode_to_vec()
+    }
+    #[test]
+    fn status_interaction_scoped_and_redacted() {
+        use crate::model::status_notification::StickerInteractionKind::*;
+        let raw = b"\xf2\x06\x11\x0a\x0a\x0a\x051@lid\x1a\x01Q\x12\x01S\x18\x01";
+        for (n, code, kind) in [(node(), 1, Reaction), (group_node(), 99, Unknown)] {
+            let mut bytes = raw.to_vec();
+            *bytes.last_mut().unwrap() = code;
+            let SyncEvent::NewMessage(m) = event(b"fixture", &n, &bytes) else {
+                panic!()
+            };
+            let MessageContent::StatusStickerInteraction(s) = m.content else {
+                panic!()
+            };
+            assert_eq!(s.kind, kind);
+            assert_eq!(s.target.chat, m.key.chat);
+            assert_eq!(s.target.direction, Direction::Outgoing);
+            assert_eq!(s.sticker_key, "S");
+            assert_eq!(format!("{s:?}"), "StatusStickerInteraction([redacted])");
+        }
+        for bytes in [
+            b"\xf2\x06\x0c\x0a\x0a\x0a\x051@lid\x1a\x01Q".to_vec(),
+            b"\xf2\x06\x03\x12\x01S".to_vec(),
+            raw.repeat(2),
+        ] {
+            assert!(matches!(
+                event(b"fixture", &node(), &bytes),
+                SyncEvent::UnsupportedMessage(_)
+            ));
+        }
     }
     #[test]
     fn question_reply_and_answers_keep_distinct_kinds() {

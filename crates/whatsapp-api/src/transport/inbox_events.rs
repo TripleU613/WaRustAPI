@@ -737,7 +737,7 @@ fn project(
             };
             return event_with_content(key, node, payload, Some(content), own);
         }
-        if fields.iter().any(|n| matches!(n, 101 | 105..=107)) {
+        if fields.iter().any(|n| matches!(n, 101 | 105..=107 | 110)) {
             let Some(content) =
                 question::decode(key, node, payload, &fields, own, Direction::Incoming)
             else {
@@ -1849,7 +1849,7 @@ pub(super) fn own_device_message(
             return Ok(None);
         };
         Some((notice, None))
-    } else if fields.contains(&105) || fields.contains(&107) {
+    } else if fields.contains(&105) || fields.contains(&107) || fields.contains(&110) {
         let Some(answer) = question::decode(
             projection_key.as_bytes(),
             &projection,

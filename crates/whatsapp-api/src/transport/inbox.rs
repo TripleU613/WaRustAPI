@@ -6729,6 +6729,11 @@ mod tests {
                 b"\x92\x06\x0e\x0a\x05\x10\x01\x1a\x01R\x12\x03\x1a\x01O\x18\x02",
                 Some("status_notice"),
             ),
+            (
+                "STICKER-ACTION",
+                b"\xf2\x06\x11\x0a\x0a\x0a\x051@lid\x1a\x01Q\x12\x01S\x18\x01",
+                Some("sticker_action"),
+            ),
             ("ASK-PHONE", b"\xb2\x03\x00", Some("phone_request")),
             ("ASK-MAP", b"\xc2\x08\x00", Some("request")),
             (
@@ -6998,6 +7003,10 @@ mod tests {
                     assert_eq!(n.response.from_account, Some(true));
                     assert_eq!(n.response.id.as_str(), "R");
                     assert_eq!(n.original.id.as_str(), "O");
+                }
+                MessageContent::StatusStickerInteraction(s) => {
+                    assert_eq!(kind, "sticker_action");
+                    assert_eq!(s.target.direction, Direction::Incoming);
                 }
                 MessageContent::PhoneNumberRequest { quoted: None } => {
                     assert_eq!(kind, "phone_request")

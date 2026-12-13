@@ -1,0 +1,34 @@
+{
+  "DdS-dynamicMethod.txt": {
+    "bytes": 3308,
+    "sha256": "7becdca0be6933d564be1a955e4456af7a61deafc75f81cb60aefb4d8068a45b"
+  },
+  "E9r-forNumber.txt": {
+    "bytes": 501,
+    "sha256": "75dbe20586fc8c0be0d53b47fc61869626f86ab17c28582edf9c1ae991aa6b38"
+  },
+  "E9r-values.txt": {
+    "bytes": 946,
+    "sha256": "b76113c6416e19e839ec8ad0d0e7e49f1157aacaff6f8fdb3a30127fa18b700c"
+  },
+  "EI1-A00-status.txt": {
+    "bytes": 1006,
+    "sha256": "a59035cee70a64598ed70f5ea262bff22ddcb296a16efb5503ce540f7f3ce2a1"
+  },
+  "EJm-A00-status.txt": {
+    "bytes": 1120,
+    "sha256": "9f81e29a0b22f4a7cd90c9c4e910d4f9838f252de1c727a89ef6eaaa1c19190a"
+  },
+  "README.md": {
+    "bytes": 183,
+    "sha256": "3a34bf1b1f5be640606c211ed5b9ebf517efe176e2c368a9296c497c38f406ec"
+  },
+  "manifest.json": {
+    "bytes": 1000,
+    "sha256": "af9eafff8b7060c2d4513d4adb98ec0d35c98c8b86dcf2b4ab47a31ae8fd25ef"
+  },
+  "targets.json": {
+    "bytes": 1525,
+    "sha256": "9bd3787b4f6bec5f441df8ea3bc36f1124265da5d1b5f1b505efcad03f0c77e0"
+  }
+}

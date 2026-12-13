@@ -1,0 +1,27 @@
+# class: LX/EJm;
+# extends: Ljava/lang/Object;
+
+.method public A00(ZL)  # .registers 4
+    # full signature: LX/EJm;->A00(LX/DiW;)Z
+    0000..0002  const/4  v2, #0x0
+    0002..0006  iget  v1, v3, LX/DiW;->bitField2_:I
+    0006..000a  const/high16  v0, #0x2000000
+    000a..000c  and-int/2addr  v1, v0
+    000c..0010  if-eqz  v1, +0x1e
+    0010..0014  iget-object  v1, v3, LX/DiW;->statusStickerInteractionMessage_:LX/DdS;
+    0014..0018  if-nez  v1, +0x4
+    0018..001c  sget-object  v1, LX/DdS;->DEFAULT_INSTANCE:LX/DdS;
+    001c..0020  iget-object  v0, v1, LX/DdS;->stickerKey_:Ljava/lang/String;
+    0020..0026  invoke-static  {v0}, LX/B1x;->A00(Ljava/lang/String;)I
+    0026..0028  move-result  v0
+    0028..002c  if-lez  v0, +0x10
+    002c..0030  iget-object  v0, v1, LX/DdS;->key_:LX/DiT;
+    0030..0034  if-nez  v0, +0x4
+    0034..0038  sget-object  v0, LX/DiT;->DEFAULT_INSTANCE:LX/DiT;
+    0038..003e  invoke-static  {v0}, LX/EG0;->A00(LX/DiT;)Z
+    003e..0040  move-result  v0
+    0040..0044  if-eqz  v0, +0x4
+    0044..0046  const/4  v0, #0x1
+    0046..0048  return  v0
+    0048..004a  return  v2
+.end method
