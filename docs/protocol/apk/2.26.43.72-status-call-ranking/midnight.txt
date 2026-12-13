@@ -1,0 +1,19 @@
+# APK-derived structural disassembly: LX/B22;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A1P(VL) flags=0x9 registers=3
+  # full signature: LX/B22;->A1P(Ljava/util/Calendar;)V
+  0000..0004 op=13 const/16 v0, #0xb
+  0004..0006 op=12 const/4 v1, #0x0
+  0006..000c op=6e invoke-virtual {v2, v0, v1}, Ljava/util/Calendar;->set(II)V
+  000c..0010 op=13 const/16 v0, #0xc
+  0010..0016 op=6e invoke-virtual {v2, v0, v1}, Ljava/util/Calendar;->set(II)V
+  0016..001a op=13 const/16 v0, #0xd
+  001a..0020 op=6e invoke-virtual {v2, v0, v1}, Ljava/util/Calendar;->set(II)V
+  0020..0024 op=13 const/16 v0, #0xe
+  0024..002a op=6e invoke-virtual {v2, v0, v1}, Ljava/util/Calendar;->set(II)V
+  002a..002c op=0e return-void
+  # exception table: 0 try range(s)
+.end method

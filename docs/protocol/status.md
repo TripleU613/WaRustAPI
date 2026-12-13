@@ -632,3 +632,44 @@ upload refuses rather than guessing one. Transmitted and acknowledged
 **Not implemented:** sending a like (the target a reaction is addressed to for a
 status — the poster directly, or `status@broadcast` — was not established), the
 HD dual upload, and audio.
+
+## Call counts for status ranking
+
+**Confirmed, Android 2.26.43.72.** [0kd.A02](apk/2.26.43.72-status-call-ranking/users.txt)
+and [0kd.A04](apk/2.26.43.72-status-call-ranking/totals.txt) filter call_log
+on positive duration, group_jid_row_id and call_link_row_id both equal to
+zero, and timestamp at or beyond the start. An end other than Long.MAX_VALUE
+adds a strict upper bound. Each row contributes one audio call for video_call
+0 or one video call for 1. Other values can create a zero pair in GROUP BY.
+A02 resolves requested JIDs to row IDs and batches those IDs. A04 counts
+the whole account. Neither query filters by direction or outcome.
+[0kd.A05](apk/2.26.43.72-status-call-ranking/counts.txt) uses no upper
+bound and skips both queries for an empty request.
+
+[Hfj.A01](apk/2.26.43.72-status-call-ranking/cache.txt) uses a
+[30-calendar-day start](apk/2.26.43.72-status-call-ranking/start.txt)
+from [GPR.A0Q](apk/2.26.43.72-status-call-ranking/calendar.txt), which
+[zeros the local clock fields](apk/2.26.43.72-status-call-ranking/midnight.txt).
+Without cached call data it uses that entire window. Otherwise it adds
+today's counts to [cached pairs](apk/2.26.43.72-status-call-ranking/fields.txt),
+fetches the full window for missing users and keeps pairs with at least one
+positive count. At 017e..0184 and 0264..0286 it adds just one cached account
+total to today's [totals](apk/2.26.43.72-status-call-ranking/result.txt).
+The cached entries use a [HashMap](apk/2.26.43.72-status-call-ranking/map.txt).
+
+**Offline Rust mapping.** Supply resolved numeric row IDs and Android calendar
+boundaries in milliseconds. Use local midnight 30 calendar days ago for
+start and today's local midnight for today. No fixed day length is assumed.
+A cache entry is a two-element array containing a requested ID and an object
+with counts and total audio/video pairs. Supply entries in observed iteration
+order if cached totals disagree. Missing raw call columns are null.
+The command reads at most 8 MiB of JSON from stdin.
+
+```sh
+printf '%s\n' '{"start":0,"today":100,"users":[7,8],"calls":[{"user":7,"timestamp":10,"group":0,"link":0,"duration":1,"video":1}]}' | whatsapp-cli --json status-call-counts
+```
+
+The result contains account totals and one pair or null per requested position.
+Identifiers stay out of the output. No store is opened. Saved call projections
+lose raw flag and nullable join values, so they cannot reconstruct these inputs.
+**Unknown** are live cache contents, alias resolution and final feed ordering.

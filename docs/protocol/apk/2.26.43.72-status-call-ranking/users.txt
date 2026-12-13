@@ -1,0 +1,172 @@
+# APK-derived structural disassembly: LX/0kd;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A02(LLLJJ) flags=0x19 registers=21
+  # full signature: LX/0kd;->A02(LX/0kd;Ljava/util/List;JJ)Ljava/util/HashMap;
+  0000..0004 op=54 iget-object v0, v15, LX/0kd;->A03:LX/05a;
+  0004..0008 op=54 iget-object v0, v0, LX/05a;->A00:LX/00x;
+  0008..000e op=72 invoke-interface {v0}, LX/00x;->get()Ljava/lang/Object;
+  000e..0010 op=0c move-result-object v3
+  0010..0014 op=1f check-cast v3, LX/35I;
+  0014..0016 op=12 const/4 v4, #0x0
+  0016..0020 op=18 const-wide v1, #0x7fffffffffffffff (9223372036854775807)
+  0020..0024 op=31 cmp-long v0, v19, v1
+  0024..0026 op=12 const/4 v15, #0x0
+  0026..002a op=38 if-eqz v0, +0x3
+  002a..002c op=12 const/4 v15, #0x1
+  002c..0030 op=22 new-instance v11, Ljava/util/HashMap;
+  0030..0036 op=70 invoke-direct {v11}, Ljava/util/HashMap;-><init>()V
+  0036..003c op=78 invoke-interface/range {v16..v16}, Ljava/util/List;->iterator()Ljava/util/Iterator;
+  003c..003e op=0c move-result-object v5
+  003e..0044 op=72 invoke-interface {v5}, Ljava/util/Iterator;->hasNext()Z
+  0044..0046 op=0a move-result v0
+  0046..004a op=38 if-eqz v0, +0x1e
+  004a..0050 op=72 invoke-interface {v5}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+  0050..0052 op=0c move-result-object v2
+  0052..0056 op=1f check-cast v2, Lcom/whatsapp/infra/core/jid/Jid;
+  0056..005a op=54 iget-object v0, v3, LX/35I;->A00:LX/05a;
+  005a..005e op=54 iget-object v0, v0, LX/05a;->A00:LX/00x;
+  005e..0064 op=72 invoke-interface {v0}, LX/00x;->get()Ljava/lang/Object;
+  0064..0066 op=0c move-result-object v0
+  0066..006a op=1f check-cast v0, LX/0Wv;
+  006a..0070 op=6e invoke-virtual {v0, v2}, LX/0Wv;->A07(Lcom/whatsapp/infra/core/jid/Jid;)J
+  0070..0072 op=0b move-result-wide v0
+  0072..0078 op=71 invoke-static {v0, v1}, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
+  0078..007a op=0c move-result-object v0
+  007a..0080 op=6e invoke-virtual {v11, v0, v2}, Ljava/util/AbstractMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+  0080..0082 op=28 goto -0x21
+  0082..0086 op=22 new-instance v10, Ljava/util/HashMap;
+  0086..008c op=70 invoke-direct {v10}, Ljava/util/HashMap;-><init>()V
+  008c..008e op=12 const/4 v9, #0x1
+  008e..0092 op=38 if-eqz v15, +0x3
+  0092..0094 op=12 const/4 v9, #0x2
+  0094..0098 op=d1 rsub-int v2, v9, #0x3cf
+  0098..009e op=6e invoke-virtual {v11}, Ljava/util/AbstractMap;->keySet()Ljava/util/Set;
+  009e..00a0 op=0c move-result-object v1
+  00a0..00a6 op=71 invoke-static {v1}, LX/00l;->A05(Ljava/lang/Object;)V
+  00a6..00aa op=23 new-array v0, v4, [Ljava/lang/Long;
+  00aa..00b0 op=72 invoke-interface {v1, v0}, Ljava/util/Set;->toArray([Ljava/lang/Object;)[Ljava/lang/Object;
+  00b0..00b2 op=0c move-result-object v1
+  00b2..00b6 op=54 iget-object v0, v3, LX/35I;->A01:LX/05a;
+  00b6..00ba op=54 iget-object v0, v0, LX/05a;->A00:LX/00x;
+  00ba..00c0 op=72 invoke-interface {v0}, LX/00x;->get()Ljava/lang/Object;
+  00c0..00c2 op=0c move-result-object v0
+  00c2..00c6 op=1f check-cast v0, LX/0Gs;
+  00c6..00cc op=6e invoke-virtual {v0}, LX/0Gs;->A07()LX/0aq;
+  00cc..00ce op=0c move-result-object v7
+  00ce..00d2 op=22 new-instance v0, LX/0so;
+  00d2..00d8 op=70 invoke-direct {v0, v1, v2}, LX/0so;-><init>([Ljava/lang/Object;I)V
+  00d8..00de op=6e invoke-virtual {v0}, LX/0so;->iterator()Ljava/util/Iterator;
+  00de..00e0 op=0c move-result-object v14
+  00e0..00e6 op=72 invoke-interface {v14}, Ljava/util/Iterator;->hasNext()Z
+  00e6..00e8 op=0a move-result v0
+  00e8..00ec op=38 if-eqz v0, +0xb8
+  00ec..00f2 op=72 invoke-interface {v14}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+  00f2..00f4 op=0c move-result-object v4
+  00f4..00f8 op=1f check-cast v4, [Ljava/lang/Long;
+  00f8..00fe op=71 invoke-static {v4}, LX/00l;->A08(Ljava/lang/Object;)V
+  00fe..0100 op=21 array-length v6, v4
+  0100..0104 op=90 add-int v2, v6, v9
+  0104..0108 op=23 new-array v5, v2, [Ljava/lang/String;
+  0108..010a op=12 const/4 v3, #0x0
+  010a..010c op=12 const/4 v1, #0x0
+  010c..0110 op=35 if-ge v1, v2, +0x9
+  0110..0114 op=1a const-string v0, ""
+  0114..0118 op=4d aput-object v0, v5, v1
+  0118..011c op=d8 add-int/lit8 v1, v1, #0x1
+  011c..011e op=28 goto -0x8
+  011e..0124 op=77 invoke-static/range {v17..v18}, Ljava/lang/String;->valueOf(J)Ljava/lang/String;
+  0124..0126 op=0c move-result-object v0
+  0126..012a op=4d aput-object v0, v5, v3
+  012a..012e op=38 if-eqz v15, +0x9
+  012e..0134 op=77 invoke-static/range {v19..v20}, Ljava/lang/String;->valueOf(J)Ljava/lang/String;
+  0134..0136 op=0c move-result-object v1
+  0136..0138 op=12 const/4 v0, #0x1
+  0138..013c op=4d aput-object v1, v5, v0
+  013c..0140 op=35 if-ge v3, v6, +0x13
+  0140..0144 op=90 add-int v2, v3, v9
+  0144..0148 op=46 aget-object v0, v4, v3
+  0148..014e op=6e invoke-virtual {v0}, Ljava/lang/Number;->longValue()J
+  014e..0150 op=0b move-result-wide v0
+  0150..0156 op=71 invoke-static {v0, v1}, Ljava/lang/String;->valueOf(J)Ljava/lang/String;
+  0156..0158 op=0c move-result-object v0
+  0158..015c op=4d aput-object v0, v5, v2
+  015c..0160 op=d8 add-int/lit8 v3, v3, #0x1
+  0160..0162 op=28 goto -0x12
+  0162..0166 op=54 iget-object v4, v7, LX/0aq;->A02:LX/0KU;
+  0166..016a op=38 if-eqz v15, +0x2a
+  016a..016e op=1a const-string v3, "AND timestamp < ?"
+  016e..0174 op=71 invoke-static {v6}, LX/0gR;->A00(I)Ljava/lang/String;
+  0174..0176 op=0c move-result-object v2
+  0176..017a op=1a const-string v0, "\n        SELECT\n          jid_row_id,\n          SUM(CASE WHEN video_call = 0 THEN 1 ELSE 0 END) AS audio_call_count,\n          SUM(CASE WHEN video_call = 1 THEN 1 ELSE 0 END) AS video_call_count\n        FROM call_log\n        WHERE timestamp >= ?\n          "
+  017a..017e op=22 new-instance v1, Ljava/lang/StringBuilder;
+  017e..0184 op=70 invoke-direct {v1, v0}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+  0184..018a op=6e invoke-virtual {v1, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  018a..018e op=1a const-string v0, "\n          AND duration > 0\n          AND group_jid_row_id = 0\n          AND call_link_row_id = 0\n          AND jid_row_id IN "
+  018e..0194 op=6e invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  0194..019a op=6e invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  019a..019e op=1a const-string v0, "\n        GROUP BY jid_row_id\n      "
+  019e..01a4 op=6e invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  01a4..01aa op=6e invoke-virtual {v1}, Ljava/lang/Object;->toString()Ljava/lang/String;
+  01aa..01ac op=0c move-result-object v1
+  01ac..01b0 op=1a const-string v0, "GET_CALL_COUNTS_FOR_STATUS_RANKING_BY_JIDS"
+  01b0..01b6 op=6e invoke-virtual {v4, v1, v0, v5}, LX/0KU;->A0A(Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;)Landroid/database/Cursor;
+  01b6..01b8 op=0c move-result-object v8
+  01b8..01ba op=28 goto +0x4
+  01ba..01be op=1a const-string v3, ""
+  01be..01c0 op=28 goto -0x28
+  01c0..01c4 op=1a const-string v0, "jid_row_id"
+  01c4..01ca op=72 invoke-interface {v8, v0}, Landroid/database/Cursor;->getColumnIndexOrThrow(Ljava/lang/String;)I
+  01ca..01cc op=0a move-result v6
+  01cc..01d0 op=1a const-string v0, "audio_call_count"
+  01d0..01d6 op=72 invoke-interface {v8, v0}, Landroid/database/Cursor;->getColumnIndexOrThrow(Ljava/lang/String;)I
+  01d6..01d8 op=0a move-result v5
+  01d8..01de op=1b const-string/jumbo v0, "video_call_count"
+  01de..01e4 op=72 invoke-interface {v8, v0}, Landroid/database/Cursor;->getColumnIndexOrThrow(Ljava/lang/String;)I
+  01e4..01e6 op=0a move-result v4
+  01e6..01ec op=72 invoke-interface {v8}, Landroid/database/Cursor;->moveToNext()Z
+  01ec..01ee op=0a move-result v0
+  01ee..01f2 op=38 if-eqz v0, +0x29
+  01f2..01f8 op=72 invoke-interface {v8, v6}, Landroid/database/Cursor;->getLong(I)J
+  01f8..01fa op=0b move-result-wide v12
+  01fa..0200 op=72 invoke-interface {v8, v5}, Landroid/database/Cursor;->getInt(I)I
+  0200..0202 op=0a move-result v2
+  0202..0208 op=72 invoke-interface {v8, v4}, Landroid/database/Cursor;->getInt(I)I
+  0208..020a op=0a move-result v1
+  020a..0210 op=71 invoke-static {v12, v13}, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
+  0210..0212 op=0c move-result-object v0
+  0212..0218 op=6e invoke-virtual {v11, v0}, Ljava/util/AbstractMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
+  0218..021a op=0c move-result-object v3
+  021a..021e op=38 if-eqz v3, -0x1a
+  021e..0224 op=71 invoke-static {v2}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+  0224..0226 op=0c move-result-object v2
+  0226..022c op=71 invoke-static {v1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+  022c..022e op=0c move-result-object v1
+  022e..0232 op=22 new-instance v0, Landroid/util/Pair;
+  0232..0238 op=70 invoke-direct {v0, v2, v1}, Landroid/util/Pair;-><init>(Ljava/lang/Object;Ljava/lang/Object;)V
+  0238..023e op=6e invoke-virtual {v10, v3, v0}, Ljava/util/AbstractMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+  023e..0240 op=28 goto -0x2c
+  0240..0246 op=72 invoke-interface {v8}, Landroid/database/Cursor;->close()V
+  0246..024a op=29 goto/16 -0xb3
+  024a..024c op=0d move-exception v1
+  024c..024e op=27 throw v1
+  024e..0250 op=0d move-exception v0
+  0250..0256 op=71 invoke-static {v8, v1}, LX/08N;->A00(Ljava/io/Closeable;Ljava/lang/Throwable;)V
+  0256..0258 op=27 throw v0
+  0258..025e op=6e invoke-virtual {v7}, LX/0aq;->close()V
+  025e..0260 op=11 return-object v10
+  0260..0262 op=0d move-exception v1
+  0262..0264 op=27 throw v1
+  0264..0266 op=0d move-exception v0
+  0266..026c op=71 invoke-static {v7, v1}, LX/08N;->A00(Ljava/io/Closeable;Ljava/lang/Throwable;)V
+  026c..026e op=27 throw v0
+  # exception table: 6 try range(s)
+  # catch <all> code_units 0067..00e0 -> 0130
+  # catch <all> code_units 00e0..0120 -> 0125
+  # catch <all> code_units 0120..0125 -> 0130
+  # catch <all> code_units 0126..0127 -> 0127
+  # catch <all> code_units 0128..012c -> 0130
+  # catch <all> code_units 0131..0132 -> 0132
+.end method

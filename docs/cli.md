@@ -34,6 +34,14 @@ Usage: whatsapp-cli poll-display [OPTIONS]...
 | --newsletter | NEWSLETTER | no |  |  | `guest`, `subscribed`, `admin`, `owner` | Newsletter role. Omit for an ordinary chat |
 | --deleted | DELETED | no |  |  | `true`, `false` | Treat the newsletter record as deleted |
 
+## whatsapp-cli status-call-counts
+
+Preview status ranking call counts from numeric JSON on stdin. No store or network access
+
+```
+Usage: whatsapp-cli status-call-counts [OPTIONS]...
+```
+
 ## whatsapp-cli fingerprint-display
 
 Compute native fingerprint displays from explicit private inputs (offline; no verification)

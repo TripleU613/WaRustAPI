@@ -1,0 +1,88 @@
+{
+  "apk_sha256": "887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e",
+  "include_exception_tables": true,
+  "include_register_flow": true,
+  "include_method_signatures": true,
+  "targets": {
+    "users": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_log/ranking.rs"
+      ],
+      "anchors": [],
+      "method": "A02",
+      "class": "LX/0kd;"
+    },
+    "totals": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_log/ranking.rs"
+      ],
+      "anchors": [],
+      "method": "A04",
+      "class": "LX/0kd;"
+    },
+    "counts": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_log/ranking.rs"
+      ],
+      "anchors": [],
+      "method": "A05",
+      "class": "LX/0kd;"
+    },
+    "cache": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_log/ranking.rs"
+      ],
+      "anchors": [],
+      "method": "A01",
+      "class": "LX/Hfj;"
+    },
+    "start": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_log/ranking.rs"
+      ],
+      "anchors": [],
+      "method": "A0O",
+      "class": "LX/GPR;"
+    },
+    "calendar": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_log/ranking.rs"
+      ],
+      "anchors": [],
+      "method": "A0Q",
+      "class": "LX/GPR;"
+    },
+    "midnight": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_log/ranking.rs"
+      ],
+      "anchors": [],
+      "method": "A1P",
+      "class": "LX/B22;"
+    },
+    "fields": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_log/ranking.rs"
+      ],
+      "anchors": [],
+      "method": "toString",
+      "class": "LX/HWh;"
+    },
+    "result": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_log/ranking.rs"
+      ],
+      "anchors": [],
+      "method": "<init>",
+      "class": "LX/H1H;"
+    },
+    "map": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_log/ranking.rs"
+      ],
+      "anchors": [],
+      "method": "A1E",
+      "class": "LX/2L6;"
+    }
+  }
+}

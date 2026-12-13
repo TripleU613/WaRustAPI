@@ -41,6 +41,7 @@ mod poll_display;
 mod profiles;
 #[cfg(feature = "experimental-signup")]
 mod signup;
+mod status_call_counts;
 mod store_report;
 mod token;
 #[cfg(feature = "experimental-transport")]
@@ -166,6 +167,8 @@ impl Cli {
 enum Cmd {
     /// Preview ordinary poll or quiz rows offline from supplied counts.
     PollDisplay(poll_display::Preview),
+    /// Preview status ranking call counts from numeric JSON on stdin. No store or network access.
+    StatusCallCounts,
     /// Compute native fingerprint displays from explicit private inputs (offline; no verification).
     FingerprintDisplay {
         /// Private JSON with normalized display identifiers and raw public key inventories.
@@ -2029,6 +2032,7 @@ fn print_step(step: &RegistrationStep, json: bool) {
 async fn run(cli: Cli) -> Result<(), Error> {
     match &cli.cmd {
         Cmd::PollDisplay(preview) => preview.run(cli.json),
+        Cmd::StatusCallCounts => status_call_counts::run(cli.json),
         Cmd::FingerprintDisplay {
             config,
             qr_version,

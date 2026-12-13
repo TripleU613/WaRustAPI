@@ -2220,6 +2220,20 @@
       "description": "Return the last result for a normalized user or 2 if absent."
     },
     {
+      "symbol": "whatsapp_api::model::call_log::ranking::StatusCallCounts::ranked",
+      "x-cli": "status-call-counts",
+      "x-transport": ["library", "cli"],
+      "x-live": false,
+      "description": "Combine 30-day fallback and cached counts with current-day calls using supplied calendar boundaries."
+    },
+    {
+      "symbol": "whatsapp_api::model::call_log::ranking::StatusCallCounts::window",
+      "x-cli": "status-call-counts",
+      "x-transport": ["library", "cli"],
+      "x-live": false,
+      "description": "Compute raw status call counts by resolved row and across the account for a half-open time window. Maximum signed end omits the upper bound."
+    },
+    {
       "symbol": "whatsapp_api::model::call_log::CallHistoryRow::participant_summary",
       "x-cli": "events --matched-calls --json",
       "x-transport": ["library", "cli"],
@@ -23519,6 +23533,236 @@
           "whatsapp_api::transport::messaging::key_request_many_with_identity_changes",
           "whatsapp_api::transport::messaging::key_request_many_with_pq_upgrade"
         ]
+      }
+    },
+    "/v1/diagnostics/status-call-counts": {
+      "post": {
+        "tags": [
+          "Messages"
+        ],
+        "summary": "Preview Android status ranking call counts offline",
+        "description": "CLI only. Numeric JSON on stdin up to 8 MiB. Supply local midnight timestamps in milliseconds for start (30 calendar days ago) and today. Users are local row IDs. Cache pairs follow supplied iteration order. Missing call columns are null. JSON output preserves request positions and omits IDs.",
+        "operationId": "statusCallCounts",
+        "x-library": [
+          "whatsapp_cli::status_call_counts::run",
+          "whatsapp_api::model::call_log::ranking::StatusCallCounts::ranked",
+          "whatsapp_api::model::call_log::ranking::StatusCallCounts::window"
+        ],
+        "x-cli": "whatsapp-cli status-call-counts",
+        "x-live": false,
+        "x-transport": [
+          "cli"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "start": {
+                    "type": "integer",
+                    "format": "int64"
+                  },
+                  "today": {
+                    "type": "integer",
+                    "format": "int64"
+                  },
+                  "users": {
+                    "type": "array",
+                    "items": {
+                      "type": "integer",
+                      "format": "int64"
+                    }
+                  },
+                  "calls": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "user": {
+                          "type": [
+                            "integer",
+                            "null"
+                          ],
+                          "format": "int64"
+                        },
+                        "timestamp": {
+                          "type": [
+                            "integer",
+                            "null"
+                          ],
+                          "format": "int64"
+                        },
+                        "duration": {
+                          "type": [
+                            "integer",
+                            "null"
+                          ],
+                          "format": "int64"
+                        },
+                        "video": {
+                          "type": [
+                            "integer",
+                            "null"
+                          ],
+                          "format": "int64"
+                        },
+                        "group": {
+                          "type": [
+                            "integer",
+                            "null"
+                          ],
+                          "format": "int64"
+                        },
+                        "link": {
+                          "type": [
+                            "integer",
+                            "null"
+                          ],
+                          "format": "int64"
+                        }
+                      }
+                    }
+                  },
+                  "cache": {
+                    "type": "array",
+                    "items": {
+                      "type": "array",
+                      "minItems": 2,
+                      "maxItems": 2,
+                      "prefixItems": [
+                        {
+                          "type": "integer",
+                          "format": "int64"
+                        },
+                        {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "counts": {
+                              "type": "object",
+                              "additionalProperties": false,
+                              "properties": {
+                                "audio": {
+                                  "type": "integer",
+                                  "format": "int32"
+                                },
+                                "video": {
+                                  "type": "integer",
+                                  "format": "int32"
+                                }
+                              },
+                              "required": [
+                                "audio",
+                                "video"
+                              ]
+                            },
+                            "total": {
+                              "type": "object",
+                              "additionalProperties": false,
+                              "properties": {
+                                "audio": {
+                                  "type": "integer",
+                                  "format": "int32"
+                                },
+                                "video": {
+                                  "type": "integer",
+                                  "format": "int32"
+                                }
+                              },
+                              "required": [
+                                "audio",
+                                "video"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "counts",
+                            "total"
+                          ]
+                        }
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "start",
+                  "today",
+                  "users",
+                  "calls"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Call count pairs or null for absent requested users.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "total": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "audio": {
+                          "type": "integer",
+                          "format": "int32"
+                        },
+                        "video": {
+                          "type": "integer",
+                          "format": "int32"
+                        }
+                      },
+                      "required": [
+                        "audio",
+                        "video"
+                      ]
+                    },
+                    "users": {
+                      "type": "array",
+                      "items": {
+                        "oneOf": [
+                          {
+                            "type": "object",
+                            "additionalProperties": false,
+                            "properties": {
+                              "audio": {
+                                "type": "integer",
+                                "format": "int32"
+                              },
+                              "video": {
+                                "type": "integer",
+                                "format": "int32"
+                              }
+                            },
+                            "required": [
+                              "audio",
+                              "video"
+                            ]
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  "required": [
+                    "total",
+                    "users"
+                  ]
+                }
+              }
+            }
+          }
+        }
       }
     },
     "/v1/diagnostics/poll-display": {
