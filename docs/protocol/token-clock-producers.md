@@ -390,4 +390,4 @@ controls the dual one-day adoption rejection; neither effective value is known.
 [Source exports, field/caller census, search limits and port obligations](apk/2.26.43.72-contact-backoff-clock/README.md).
 No Rust clock/eligibility, NTP acquisition, retry/reset or live account changes.
 
-**2026-12-13 update.** [Status clock selection](status-context.md#status-clock-selection) implements the 2.26.43.72 NTP preference for supplied offsets. Network acquisition remains open.
+**2026-12-13 update.** [Status clock selection](status-context.md#status-clock-selection) implements the 2.26.43.72 NTP preference for supplied offsets. Explicit [UDP acquisition](status-context.md#ntp-acquisition) is loopback tested. Scheduling remains open.

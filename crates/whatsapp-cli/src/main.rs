@@ -338,6 +338,13 @@ enum Cmd {
     /// Inspect saved clock source and resolution (offline; no timestamps or replay).
     #[cfg(feature = "experimental-transport")]
     ClockInspect,
+    /// Query an NTP server over UDP and save the status clock offset.
+    #[cfg(feature = "experimental-transport")]
+    ClockSync {
+        /// NTP hostname or IP address on UDP port 123.
+        #[arg(long, default_value = "2.android.pool.ntp.org")]
+        server: String,
+    },
     /// Inspect or queue the native PQ prekey deletion (PQ disabled, rows kept).
     #[cfg(feature = "experimental-transport")]
     PqDelete {
@@ -2143,6 +2150,8 @@ async fn run(cli: Cli) -> Result<(), Error> {
         }
         #[cfg(feature = "experimental-transport")]
         Cmd::MediaRouteRecover => transport_receive::media_route_recover(&cli),
+        #[cfg(feature = "experimental-transport")]
+        Cmd::ClockSync { server } => transport_receive::clock_sync(&cli, server).await,
         #[cfg(feature = "experimental-transport")]
         Cmd::ClockInspect => transport_receive::clock_inspect(&cli),
         #[cfg(feature = "experimental-transport")]

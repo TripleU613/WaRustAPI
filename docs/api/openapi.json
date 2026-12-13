@@ -24495,6 +24495,25 @@
         ]
       }
     },
+    "/v1/diagnostics/clock/sync": {
+      "post": {
+        "tags": ["Session"],
+        "summary": "Synchronize the status clock over UDP",
+        "description": "Explicit network operation over UDP port 123 with DNS resolution. No WhatsApp contact or HTTP route. On Linux or Android, save a correlated NTP measurement in the encrypted store or skip after a successful sync within six hours in the same process. NTP replies are unauthenticated. Each address has a 20 second deadline. See docs/protocol/status-context.md#ntp-acquisition.",
+        "operationId": "clockSync",
+        "x-cli": "whatsapp-cli clock-sync",
+        "x-transport": ["cli"],
+        "x-live": false,
+        "x-long-running": true,
+        "x-library": ["whatsapp_api::transport::clock::sync_ntp"],
+        "parameters": [
+          {"name": "server", "in": "query", "description": "NTP hostname or IP address", "schema": {"type": "string", "default": "2.android.pool.ntp.org"}}
+        ],
+        "responses": {
+          "200": {"description": "Sync outcome", "content": {"application/json": {"schema": {"type": "string", "enum": ["updated", "recent"]}}}}
+        }
+      }
+    },
     "/v1/diagnostics/clock": {
       "x-ntp-offset": {
         "description": "Library only. Save a trusted fresh NTP minus local measurement for status age and pending revocation cleanup in the encrypted store. No network acquisition.",
@@ -24509,7 +24528,7 @@
           "Session"
         ],
         "summary": "Inspect saved clock provenance offline",
-        "description": "CLI-only clock-inspect over the existing encrypted store; no HTTP route. Returns confirmed_source login_success/server_ping/null, resolution elapsed_realtime/saved_offset/inferred_stanza/unavailable and inferred_sample_present. Omits timestamps, offsets, process nonce, raw captures and addresses. Does not adopt historical captures, queue work, contact servers or reset saved clocks. APK 37.71 08B.A04/A07, 0iS.A12/A0y and 1Qt.A02 ground confirmed login and get urn:xmpp:ping inputs. Linux/Android use suspend-aware CLOCK_BOOTTIME with process-scoped elapsed baseline; restart/non-supported hosts use persisted client/server difference. Historical message/receipt sampling remains separate inferred fallback. status_ntp_active reports use of a trusted host-supplied NTP offset by the status clock. Network NTP acquisition remains unported. Evidence docs/protocol/token-clock-producers.md. Offline verification; no new live clock validation.",
+        "description": "CLI-only clock-inspect over the existing encrypted store; no HTTP route. Returns confirmed_source login_success/server_ping/null, resolution elapsed_realtime/saved_offset/inferred_stanza/unavailable and inferred_sample_present. Omits timestamps, offsets, process nonce, raw captures and addresses. Does not adopt historical captures, queue work, contact servers or reset saved clocks. APK 37.71 08B.A04/A07, 0iS.A12/A0y and 1Qt.A02 ground confirmed login and get urn:xmpp:ping inputs. Linux/Android use suspend-aware CLOCK_BOOTTIME with process-scoped elapsed baseline; restart/non-supported hosts use persisted client/server difference. Historical message/receipt sampling remains separate inferred fallback. status_ntp_active reports use of a saved NTP offset by the status clock. The separate clock-sync command can acquire an offset over UDP. Evidence docs/protocol/token-clock-producers.md. Offline verification; no new live clock validation.",
         "operationId": "clockInspect",
         "x-cli": "whatsapp-cli clock-inspect",
         "x-transport": [

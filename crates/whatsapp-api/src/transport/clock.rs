@@ -2,7 +2,7 @@
 //!
 //! APK 37.71 08B.A04/A07, 0iS.A12/A0y and 1Qt.A02 establish
 //! login/server-ping clock inputs, elapsed baseline and persisted wall offset.
-//! See docs/protocol/token-clock-producers.md. Network NTP acquisition and
+//! See docs/protocol/token-clock-producers.md. Scheduled NTP acquisition and
 //! token refresh remain unported. Historical message/receipt samples remain
 //! explicitly inferred fallback only; absent samples never invent an offset.
 use crate::{
@@ -104,6 +104,18 @@ struct ConfirmedClock {
     process_epoch: Option<[u8; 16]>,
 }
 
+#[cfg(all(
+    feature = "experimental-signal-crypto",
+    feature = "experimental-noise",
+    feature = "experimental-transport"
+))]
+mod acquire;
+#[cfg(all(
+    feature = "experimental-signal-crypto",
+    feature = "experimental-noise",
+    feature = "experimental-transport"
+))]
+pub use acquire::{SyncOutcome, sync_ntp};
 pub(super) mod ntp;
 pub use ntp::{record_ntp_offset, status_now};
 pub(crate) fn opening_sample() -> (i64, Option<i64>) {
@@ -220,7 +232,7 @@ fn resolve(
     all(feature = "experimental-noise", feature = "experimental-transport")
 ))]
 pub(super) fn receipt_now(tx: &ReadTx<'_>, local_ms: i64) -> Result<i64> {
-    // shortcut: native NTP preference is unavailable, upgrade when NTP acquisition is ported.
+    // Receipt time remains on the confirmed clock pending its own A00 trace.
     let value = tx.get_json::<ConfirmedClock>(Table::Checkpoints, CONFIRMED_KEY, 1)?;
     let (epoch, elapsed) = context();
     Ok(value.map_or(local_ms, |value| {

@@ -259,6 +259,18 @@ Inspect saved clock source and resolution (offline; no timestamps or replay)
 Usage: whatsapp-cli clock-inspect [OPTIONS]...
 ```
 
+## whatsapp-cli clock-sync
+
+Query an NTP server over UDP and save the status clock offset
+
+```
+Usage: whatsapp-cli clock-sync [OPTIONS]...
+```
+
+| Flag | Value | Required | Default | Env | Values | Help |
+|------|-------|----------|---------|-----|--------|------|
+| --server | SERVER | no | `2.android.pool.ntp.org` |  |  | NTP hostname or IP address on UDP port 123 |
+
 ## whatsapp-cli pq-delete
 
 Inspect or queue the native PQ prekey deletion (PQ disabled, rows kept)

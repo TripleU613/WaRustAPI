@@ -261,5 +261,36 @@ this clock. Historical stanza estimates do not set it. The separate
 server clock used for token scheduling is unchanged. `clock-inspect`
 reports `status_ntp_active` separately from server clock provenance.
 
-**Unknown.** Automatic network acquisition, live synchronization and
+**Unknown.** Automatic scheduling, live synchronization and
 Android process lifetime equivalence across multiple store opens.
+
+### NTP acquisition
+
+**Confirmed, Android 2.26.43.72.** The [retained trace](apk/2.26.43.72-ntp-client/)
+shows EYi.A00 0022..0064 checking six hours since a successful sync.
+0090..0132 selects the Android NTP resource or 2.android.pool.ntp.org,
+UDP port 123 and a 20 second timeout. Ezv allocates 48 bytes.
+EYi.A00 013a..0256 writes version 3 client mode and a transmit timestamp
+at byte 40, then checks the echo at byte 24. Fbo.A00 rounds the unsigned
+fraction and uses the high seconds bit to select the era. EYi.A00
+02e0..0408 uses receive and transmit times at bytes 32 and 40.
+The offset is half the sum of receive minus originate and transmit minus
+destination, truncated toward zero. A missing timestamp can leave just
+one difference. 8t2.A14 subtracts its second argument from its first.
+040c..0488 checks property 2225 when both server and device clocks differ
+from the estimate by more than one day.
+
+**Inferred Rust mapping, loopback tested.** Run `clock-sync` on an existing
+Linux or Android store. The optional `--server` replaces the pool hostname.
+This explicitly performs DNS and UDP outside WhatsApp. A successful sync
+saves the offset and process-scoped guard together. The CLI prints
+`"updated"` or `"recent"`. The guard is scoped to one store and process.
+Separate CLI processes can each make a request. The Rust client uses
+connected UDP, requires a complete server header with synchronized leap
+state and stratum 1 through 15, and applies the day bound by default
+when the property is unavailable. These are local choices. Correlation
+does not authenticate NTP. The loopback test rejects a mismatched echo,
+then accepts a correlated reply and checks the guard after reopening.
+
+**Unknown.** Android background scheduling, installed system configuration,
+live server compatibility and the effective property on a given device.

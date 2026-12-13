@@ -3188,6 +3188,22 @@ pub(super) async fn lab_pair(
     Ok(())
 }
 
+pub(super) async fn clock_sync(cli: &super::Cli, server: &str) -> Result<(), Error> {
+    let store = ProtocolStore::open(OpenOptions {
+        path: cli.store.clone(),
+        account_id: AccountId::new(cli.account.clone())?,
+        key_source: Arc::new(EnvKeySource::new(cli.key_env.clone())),
+        create: false,
+    })?;
+    let outcome = whatsapp_api::transport::clock::sync_ntp(&store, server).await?;
+    println!(
+        "{}",
+        serde_json::to_string(&outcome)
+            .map_err(|_| Error::invalid("clock", "cannot encode sync outcome"))?
+    );
+    Ok(())
+}
+
 pub(super) fn clock_inspect(cli: &super::Cli) -> Result<(), Error> {
     let store = ProtocolStore::open(OpenOptions {
         path: cli.store.clone(),

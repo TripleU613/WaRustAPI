@@ -1,0 +1,38 @@
+{
+  "ntp-client-packet": {
+    "class": "LX/Ezv;",
+    "file": "ntp-client-packet.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "<init>",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/clock/acquire.rs"
+    ]
+  },
+  "ntp-client-sync": {
+    "class": "LX/EYi;",
+    "file": "ntp-client-sync.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A00",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/clock/acquire.rs"
+    ]
+  },
+  "ntp-client-timestamp": {
+    "class": "LX/Fbo;",
+    "file": "ntp-client-timestamp.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A00",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/clock/acquire.rs"
+    ]
+  }
+}

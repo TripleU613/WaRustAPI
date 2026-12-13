@@ -50,16 +50,17 @@ impl Sample {
 /// Save a fresh trusted host NTP measurement in milliseconds (NTP minus local).
 /// This does not contact a server or change the confirmed messaging clock.
 pub fn record_ntp_offset(store: &ProtocolStore, offset_ms: i64) -> Result<()> {
-    store.write(|tx| {
-        let wall = Timestamp::now().0;
-        let (epoch, elapsed) = context();
-        tx.put_json(
-            Table::Checkpoints,
-            KEY,
-            1,
-            &Sample::new(wall, offset_ms, epoch, elapsed),
-        )
-    })
+    store.write(|tx| save(tx, offset_ms))
+}
+pub(super) fn save(tx: &mut crate::store::WriteTx<'_>, offset_ms: i64) -> Result<()> {
+    let wall = Timestamp::now().0;
+    let (epoch, elapsed) = context();
+    tx.put_json(
+        Table::Checkpoints,
+        KEY,
+        1,
+        &Sample::new(wall, offset_ms, epoch, elapsed),
+    )
 }
 
 pub(super) fn read(tx: &ReadTx<'_>) -> Result<Option<i64>> {
