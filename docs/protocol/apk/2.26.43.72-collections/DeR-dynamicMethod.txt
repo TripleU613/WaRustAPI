@@ -1,0 +1,62 @@
+# class: LX/DeR;
+# extends: Lcom/google/protobuf/GeneratedMessageLite;
+
+.method public dynamicMethod(LLLL)  # .registers 7
+    # full signature: LX/DeR;->dynamicMethod(Lcom/google/protobuf/GeneratedMessageLite$MethodToInvoke;Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    0000..0006  invoke-virtual  {v4}, Ljava/lang/Enum;->ordinal()I
+    0006..0008  move-result  v2
+    0008..000a  const/4  v1, #0x1
+    000a..000c  const/4  v0, #0x0
+    000c..0012  packed-switch  v2, payload@0xbc, cases=[0:@0x1c, 1:@0x26, 2:@0x2e, 3:@0xae, 4:@0x6e, 5:@0x28, 6:@0x7a], default@0x12
+    0012..0018  invoke-static  {}, LX/8t1;->A1K()Ljava/lang/UnsupportedOperationException;
+    0018..001a  move-result-object  v0
+    001a..001c  throw  v0
+    001c..0022  invoke-static  {v1}, Ljava/lang/Byte;->valueOf(B)Ljava/lang/Byte;
+    0022..0024  move-result-object  v0
+    0024..0026  return-object  v0
+    0026..0028  return-object  v0
+    0028..002c  sget-object  v0, LX/DeR;->DEFAULT_INSTANCE:LX/DeR;
+    002c..002e  return-object  v0
+    002e..0034  invoke-static  {}, LX/DBg;->A1Z()[Ljava/lang/Object;
+    0034..0036  move-result-object  v2
+    0036..003a  const-string  v0, "caption_"
+    003a..003e  aput-object  v0, v2, v1
+    003e..0042  const-string  v1, "expectedImageCount_"
+    0042..0044  const/4  v0, #0x2
+    0044..0048  aput-object  v1, v2, v0
+    0048..004c  const-string  v1, "expectedVideoCount_"
+    004c..004e  const/4  v0, #0x3
+    004e..0052  aput-object  v1, v2, v0
+    0052..0056  const-string  v1, "contextInfo_"
+    0056..0058  const/4  v0, #0x4
+    0058..005c  aput-object  v1, v2, v0
+    005c..0060  const-string  v1, "\u{1}\u{4}\0\u{1}\u{1}\u{11}\u{4}\0\0\0\u{1}ဈ\0\u{2}ဋ\u{1}\u{3}ဋ\u{2}\u{11}ဉ\u{3}"
+    0060..0064  sget-object  v0, LX/DeR;->DEFAULT_INSTANCE:LX/DeR;
+    0064..006a  invoke-static  {v0, v1, v2}, Lcom/google/protobuf/GeneratedMessageLite;->newMessageInfo(Lcom/google/protobuf/MessageLite;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/Object;
+    006a..006c  move-result-object  v0
+    006c..006e  return-object  v0
+    006e..0072  new-instance  v0, LX/DQ0;
+    0072..0078  invoke-direct  {v0}, LX/DQ0;-><init>()V
+    0078..007a  return-object  v0
+    007a..007e  sget-object  v0, LX/DeR;->PARSER:Lcom/google/protobuf/Parser;
+    007e..0082  if-nez  v0, +0x1d
+    0082..0086  const-class  v1, LX/DeR;
+    0086..0088  monitor-enter
+    0088..008c  sget-object  v0, LX/DeR;->PARSER:Lcom/google/protobuf/Parser;
+    008c..0090  if-nez  v0, +0xc
+    0090..0094  sget-object  v0, Lcom/google/protobuf/AbstractParser;->EMPTY_REGISTRY:Lcom/google/protobuf/ExtensionRegistryLite;
+    0094..0098  sget-object  v0, LX/DeR;->DEFAULT_INSTANCE:LX/DeR;
+    0098..009e  invoke-static  {v0}, LX/8t1;->A0Y(Lcom/google/protobuf/GeneratedMessageLite;)Lcom/google/protobuf/GeneratedMessageLite$DefaultInstanceBasedParser;
+    009e..00a0  move-result-object  v0
+    00a0..00a4  sput-object  v0, LX/DeR;->PARSER:Lcom/google/protobuf/Parser;
+    00a4..00a6  monitor-exit
+    00a6..00a8  return-object  v0
+    00a8..00aa  move-exception  v0
+    00aa..00ac  monitor-exit
+    00ac..00ae  throw  v0
+    00ae..00b2  new-instance  v0, LX/DeR;
+    00b2..00b8  invoke-direct  {v0}, LX/DeR;-><init>()V
+    00b8..00ba  return-object  v0
+    00ba..00bc  nop
+    00bc..00e0  packed-switch-payload  size=7
+.end method

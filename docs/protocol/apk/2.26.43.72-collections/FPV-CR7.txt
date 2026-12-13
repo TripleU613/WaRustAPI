@@ -1,0 +1,54 @@
+# class: LX/FPV;
+# extends: Ljava/lang/Object;
+
+.method public CR7(LL)  # .registers 8
+    # full signature: LX/FPV;->CR7(LX/F2D;)LX/18U;
+    0000..0006  invoke-static  {v7}, LX/F2D;->A02(LX/F2D;)LX/DiW;
+    0006..0008  move-result-object  v2
+    0008..000c  iget  v0, v2, LX/DiW;->bitField2_:I
+    000c..0010  and-int/lit8  v0, v0, #0x4
+    0010..0016  invoke-static  {v0}, LX/2L9;->A1M(I)Z
+    0016..0018  move-result  v0
+    0018..001a  const/4  v5, #0x0
+    001a..001e  if-nez  v0, +0x3
+    001e..0020  return-object  v5
+    0020..0024  iget-object  v0, v6, LX/FPV;->A00:LX/05a;
+    0024..002a  invoke-static  {v0}, LX/2LA;->A0N(LX/05a;)LX/00E;
+    002a..002c  move-result-object  v1
+    002c..0030  const/16  v0, #0x2150
+    0030..0036  invoke-virtual  {v1, v0}, LX/00E;->A14(I)Z
+    0036..0038  move-result  v0
+    0038..003c  if-nez  v0, +0x13
+    003c..0040  const/16  v0, #0x2151
+    0040..0046  invoke-virtual  {v1, v0}, LX/00E;->A14(I)Z
+    0046..0048  move-result  v0
+    0048..004c  if-nez  v0, +0xb
+    004c..0050  const/16  v1, #0x58
+    0050..0056  invoke-static  {v7}, LX/F2D;->A00(LX/F2D;)LX/1f2;
+    0056..0058  move-result-object  v0
+    0058..005c  iput  v1, v0, LX/1f2;->A00:I
+    005c..005e  return-object  v0
+    005e..0062  iget-object  v4, v2, LX/DiW;->albumMessage_:LX/DeR;
+    0062..0066  if-nez  v4, +0x4
+    0066..006a  sget-object  v4, LX/DeR;->DEFAULT_INSTANCE:LX/DeR;
+    006a..006e  iget-object  v3, v7, LX/F2D;->A0A:LX/1dW;
+    006e..0072  iget-wide  v0, v7, LX/F2D;->A05:J
+    0072..0076  new-instance  v2, LX/18i;
+    0076..007c  invoke-direct  {v2, v3, v0, v1}, LX/18i;-><init>(LX/1dW;J)V
+    007c..0080  iget  v1, v4, LX/DeR;->bitField0_:I
+    0080..0084  and-int/lit8  v0, v1, #0x2
+    0084..0088  if-eqz  v0, +0x17
+    0088..008c  iget  v0, v4, LX/DeR;->expectedImageCount_:I
+    008c..0092  invoke-static  {v0}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+    0092..0094  move-result-object  v0
+    0094..0098  iput-object  v0, v2, LX/18i;->A02:Ljava/lang/Integer;
+    0098..009c  and-int/lit8  v0, v1, #0x4
+    009c..00a0  if-eqz  v0, +0x8
+    00a0..00a4  iget  v0, v4, LX/DeR;->expectedVideoCount_:I
+    00a4..00aa  invoke-static  {v0}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+    00aa..00ac  move-result-object  v5
+    00ac..00b0  iput-object  v5, v2, LX/18i;->A03:Ljava/lang/Integer;
+    00b0..00b2  return-object  v2
+    00b2..00b4  move-object  v0, v5
+    00b4..00b6  goto  -0x10
+.end method

@@ -4182,6 +4182,143 @@
         },
         "additionalProperties": false
       },
+      "GroupInvitation": {
+        "type": "object",
+        "required": [
+          "group",
+          "code",
+          "expiration",
+          "name",
+          "caption",
+          "parent",
+          "thumbnail"
+        ],
+        "properties": {
+          "group": {
+            "type": "string"
+          },
+          "code": {
+            "type": "string"
+          },
+          "expiration": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "name": {
+            "type": "string",
+            "maxLength": 500
+          },
+          "caption": {
+            "type": "string"
+          },
+          "parent": {
+            "type": "boolean"
+          },
+          "thumbnail": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "minItems": 3,
+            "maxItems": 65536,
+            "items": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 255
+            }
+          }
+        },
+        "additionalProperties": false
+      },
+      "Album": {
+        "type": "object",
+        "required": [
+          "caption",
+          "expected_images",
+          "expected_videos"
+        ],
+        "properties": {
+          "caption": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "expected_images": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0,
+            "maximum": 4294967295
+          },
+          "expected_videos": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0,
+            "maximum": 4294967295
+          }
+        },
+        "additionalProperties": false
+      },
+      "GroupInvitationContent": {
+        "type": "object",
+        "required": [
+          "GroupInvitation"
+        ],
+        "properties": {
+          "GroupInvitation": {
+            "type": "object",
+            "required": [
+              "invite",
+              "quoted"
+            ],
+            "properties": {
+              "invite": {
+                "$ref": "#/components/schemas/GroupInvitation"
+              },
+              "quoted": {
+                "type": [
+                  "object",
+                  "null"
+                ]
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "additionalProperties": false
+      },
+      "AlbumContent": {
+        "type": "object",
+        "required": [
+          "Album"
+        ],
+        "properties": {
+          "Album": {
+            "type": "object",
+            "required": [
+              "album",
+              "quoted"
+            ],
+            "properties": {
+              "album": {
+                "$ref": "#/components/schemas/Album"
+              },
+              "quoted": {
+                "type": [
+                  "object",
+                  "null"
+                ]
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "additionalProperties": false
+      },
       "OrderContent": {
         "type": "object",
         "required": [
@@ -10800,6 +10937,12 @@
         },
         "x-event-cover-content": {
           "$ref": "#/components/schemas/EventCoverContent"
+        },
+        "x-group-invitation-content": {
+          "$ref": "#/components/schemas/GroupInvitationContent"
+        },
+        "x-album-content": {
+          "$ref": "#/components/schemas/AlbumContent"
         },
         "x-calendar-event-content": {
           "$ref": "#/components/schemas/CalendarEventContent"

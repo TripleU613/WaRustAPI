@@ -51,6 +51,7 @@ store inspections ([HTTP API parity](#http-api-parity)). Every other operation i
 |---|---|---|---|---|
 | Event responses | saved direct, group and held own-device fixtures offline | `events` | [responses](protocol/event-responses.md) | Live authentication, alias fallback, expiring parents, aggregation and sending |
 | Event covers | ordinary image receive and cached retrieval offline | `events`, `media-list` | [covers](protocol/event-covers.md) | Parent association, live download, sending and display |
+| Group invitations and album headers | receive offline | `events` | [readers](protocol/collections.md) | Joining, album assembly, sending and live validation |
 | Calendar events and invitations | direct, group and held own-device receive offline | `events` | [calendar](protocol/calendar.md) | Updates, reminder scheduling, sending and live validation |
 | Order messages | direct, group and held own-device receive offline | `events` | [orders](protocol/order-messages.md) | Sending, order actions and live validation |
 | Catalog snapshots | structural direct, group and held own-device receive offline | `events` | [catalogs](protocol/catalog-cards.md) | Media validation, display, fetching, sending and live validation |

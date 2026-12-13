@@ -135,6 +135,11 @@ pub(super) fn payload(payload: &[u8], chat: &Jid) -> Option<Zeroizing<Vec<u8>>> 
         // APK 2.26.43.72 DiW.buttonsMessage, Cf3.CR7.
         #[prost(bytes = "vec", optional, tag = "42")]
         buttons: Option<Vec<u8>>,
+        // APK 2.26.43.72 DiW, FPj.CR7 and FPV.CR7.
+        #[prost(bytes = "vec", optional, tag = "28")]
+        group_invite: Option<Vec<u8>>,
+        #[prost(bytes = "vec", optional, tag = "83")]
+        album: Option<Vec<u8>>,
         // APK 2.26.43.72 FP0.A01, DiW.encEventResponseMessage.
         #[prost(bytes = "vec", optional, tag = "76")]
         response: Option<Vec<u8>>,
@@ -219,6 +224,7 @@ pub(super) fn payload(payload: &[u8], chat: &Jid) -> Option<Zeroizing<Vec<u8>>> 
                 | 18
                 | 25
                 | 26
+                | 28
                 | 29
                 | 30
                 | 35
@@ -236,6 +242,7 @@ pub(super) fn payload(payload: &[u8], chat: &Jid) -> Option<Zeroizing<Vec<u8>>> 
                 | 66
                 | 75
                 | 76
+                | 83
                 | 85
                 | 122
                 | 136
@@ -281,6 +288,8 @@ pub(super) fn payload(payload: &[u8], chat: &Jid) -> Option<Zeroizing<Vec<u8>>> 
         || text.buttons.is_some()
         || text.response.is_some()
         || text.event_cover.is_some()
+        || text.group_invite.is_some()
+        || text.album.is_some()
         || text.calendar.is_some()
         || text.invitation.is_some()
         || text.order.is_some()
@@ -965,17 +974,25 @@ mod tests {
         };
         for root in [
             b"\x22\x08\x8a\x01\x05\x0a\x03ref".as_slice(),
+            b"\xe2\x01\x08\x0a\x061@g.us",
+            b"\x9a\x05\x02\x18\x02",
             b"\x6a\x06\x12\x04\x82\x01\x01a",
         ] {
             let mut inner = root.to_vec();
             inner.extend(b"\x9a\x02\x02\x08\x01");
-            let mut expected = root.to_vec();
-            expected.extend(b"\x9a\x02\x02\x08\x02");
+            // Prost orders field 35 before album (83), after the other roots.
+            let with_context = |context: &[u8]| {
+                if root.starts_with(b"\x9a\x05") {
+                    [context, root].concat()
+                } else {
+                    [root, context].concat()
+                }
+            };
+            let expected = with_context(b"\x9a\x02\x02\x08\x02");
             assert_eq!(payload(&wrap(&inner), &chat).unwrap().as_slice(), expected);
             let mut no_outer = wrap(&inner);
             no_outer.truncate(no_outer.len() - 5);
-            let mut defaulted = root.to_vec();
-            defaulted.extend(b"\x9a\x02\x00");
+            let defaulted = with_context(b"\x9a\x02\x00");
             assert_eq!(payload(&no_outer, &chat).unwrap().as_slice(), defaulted);
             assert!(payload(&wrap(&inner), &Jid::parse("67891@lid").unwrap()).is_none());
             for extra in [

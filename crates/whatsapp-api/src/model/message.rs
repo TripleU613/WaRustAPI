@@ -7,6 +7,46 @@ use serde::{Deserialize, Serialize};
 use super::ids::{ChatId, DeviceAddress, MessageId};
 use super::time::Timestamp;
 
+/// Sender expectations. Missing counts are distinct from zero.
+#[derive(Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct Album {
+    /// Wire caption.
+    pub caption: Option<String>,
+    /// Declared image count.
+    pub expected_images: Option<u32>,
+    /// Declared video count.
+    pub expected_videos: Option<u32>,
+}
+impl std::fmt::Debug for Album {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str("Album([redacted])")
+    }
+}
+
+/// Private Android group invitation.
+#[derive(Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct GroupInvitation {
+    /// Target group JID.
+    pub group: String,
+    /// Private invite code.
+    pub code: String,
+    /// Unconverted invite expiration, independent of message expiry.
+    pub expiration: i64,
+    /// Group name limited to 500 UTF-16 units.
+    pub name: String,
+    /// Sender caption.
+    pub caption: String,
+    /// Whether the target is a parent group.
+    pub parent: bool,
+    /// Optional signature-checked preview.
+    pub thumbnail: Option<LocationThumbnail>,
+}
+impl std::fmt::Debug for GroupInvitation {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str("GroupInvitation([redacted])")
+    }
+}
+
 /// Direction of a message relative to our account.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]
 pub enum Direction {
@@ -172,6 +212,20 @@ pub enum MessageContent {
     EventInvitation {
         /// Private sender data.
         event: Box<super::calendar::EventInvitation>,
+        /// Optional parent reference.
+        quoted: Option<MessageRef>,
+    },
+    /// Inert invitation. Receipt does not change membership.
+    GroupInvitation {
+        /// Private invite details.
+        invite: Box<GroupInvitation>,
+        /// Optional parent reference.
+        quoted: Option<MessageRef>,
+    },
+    /// Sender-declared album header.
+    Album {
+        /// Private metadata, independent of received media.
+        album: Box<Album>,
         /// Optional parent reference.
         quoted: Option<MessageRef>,
     },

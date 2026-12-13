@@ -1,0 +1,42 @@
+{
+  "1dx-A16.txt": {
+    "bytes": 1544,
+    "sha256": "ccc4e062e96960e2c57680008b5dcc11e253cebfd5e2ce52508d9f8af551724e"
+  },
+  "DeR-dynamicMethod.txt": {
+    "bytes": 3329,
+    "sha256": "8af7d0a0d3f95a36343ded40bfefbb23ddf9a89f1fae74557a8d7e590a328adc"
+  },
+  "Dgf-dynamicMethod.txt": {
+    "bytes": 4027,
+    "sha256": "62ebab1d234a460bf8ce1f1ae9e78a2251ea7e215aca40a2239b37d25aaa8ceb"
+  },
+  "E9j-forNumber.txt": {
+    "bytes": 501,
+    "sha256": "7163c2ad44df35b76ab40953e81a599d0c6aa3e17478b36d0d20e0fdc6363b1b"
+  },
+  "E9j-values.txt": {
+    "bytes": 944,
+    "sha256": "c9a8aba1f579107e65dd3636bf7ec09a87ec16bc2556eeeda1f0aa31fb58e366"
+  },
+  "FPV-CR7.txt": {
+    "bytes": 2458,
+    "sha256": "7b2936dee92227a62bd463b63c0273860f36df0114dd8b70a427040edc2a4f85"
+  },
+  "FPj-CR7.txt": {
+    "bytes": 4044,
+    "sha256": "4d9ae522851ea36b0c7cbd2ccda16e2603b3065df4775cf92019df1cddadf70e"
+  },
+  "README.md": {
+    "bytes": 227,
+    "sha256": "70b7f52d8c9c739f382e4f7e24dc1ca5de9a0d77dbbadab7fea369df0fe900ff"
+  },
+  "manifest.json": {
+    "bytes": 1000,
+    "sha256": "af9eafff8b7060c2d4513d4adb98ec0d35c98c8b86dcf2b4ab47a31ae8fd25ef"
+  },
+  "targets.json": {
+    "bytes": 2017,
+    "sha256": "8684b33052cc6224fe4330b6d1b5d9dc44b50ad45680e6bdffae1de0bd08a52c"
+  }
+}

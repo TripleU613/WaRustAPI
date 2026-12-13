@@ -1,3 +1,5 @@
+**Group invitations and album headers (2026-12-12, offline).** Private messages retain group details and declared media counts. [Evidence and limits](docs/protocol/collections.md).
+
 **Encrypted event responses (2026-12-12, offline).** Private events retain authenticated replies to saved events with creator, attendance, timestamp and extra guests. [Evidence and limits](docs/protocol/event-responses.md).
 
 **Event cover images (2026-12-12, offline).** Private events retain account-bound references to ordinary wrapped images. Cached decryption survives reopen and rechecks availability. [Evidence and limits](docs/protocol/event-covers.md).

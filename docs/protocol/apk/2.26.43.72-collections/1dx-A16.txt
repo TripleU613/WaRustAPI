@@ -1,0 +1,28 @@
+# class: LX/1dx;
+# extends: LX/1dw;
+
+.method public A16(LLI)  # .registers 4
+    # full signature: LX/1dx;->A16(Ljava/lang/String;I)Ljava/lang/String;
+    0000..0002  const/4  v1, #0x0
+    0002..0008  invoke-static  {v2, v1}, LX/00l;->A09(Ljava/lang/Object;I)V
+    0008..000c  if-ltz  v3, +0x11
+    000c..0012  invoke-virtual  {v2}, Ljava/lang/String;->length()I
+    0012..0014  move-result  v0
+    0014..0018  if-le  v3, v0, +0x3
+    0018..001a  move  v3, v0
+    001a..0020  invoke-virtual  {v2, v1, v3}, Ljava/lang/String;->substring(II)Ljava/lang/String;
+    0020..0022  move-result-object  v0
+    0022..0028  invoke-static  {v0}, LX/00l;->A05(Ljava/lang/Object;)V
+    0028..002a  return-object  v0
+    002a..002e  const-string  v0, "Requested character count "
+    002e..0032  new-instance  v1, Ljava/lang/StringBuilder;
+    0032..0038  invoke-direct  {v1, v0}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+    0038..003e  invoke-virtual  {v1, v3}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+    003e..0042  const-string  v0, " is less than zero."
+    0042..0048  invoke-virtual  {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    0048..004e  invoke-virtual  {v1}, Ljava/lang/Object;->toString()Ljava/lang/String;
+    004e..0050  move-result-object  v1
+    0050..0054  new-instance  v0, Ljava/lang/IllegalArgumentException;
+    0054..005a  invoke-direct  {v0, v1}, Ljava/lang/IllegalArgumentException;-><init>(Ljava/lang/String;)V
+    005a..005c  throw  v0
+.end method

@@ -1,0 +1,72 @@
+{
+  "collections-1dx-a16": {
+    "class": "LX/1dx;",
+    "file": "1dx-A16.txt",
+    "method_filter": "A16",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/collections.rs",
+      "crates/whatsapp-api/src/model/message.rs"
+    ]
+  },
+  "collections-der-dynamicmethod": {
+    "class": "LX/DeR;",
+    "file": "DeR-dynamicMethod.txt",
+    "method_filter": "dynamicMethod",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/collections.rs",
+      "crates/whatsapp-api/src/model/message.rs"
+    ]
+  },
+  "collections-dgf-dynamicmethod": {
+    "class": "LX/Dgf;",
+    "file": "Dgf-dynamicMethod.txt",
+    "method_filter": "dynamicMethod",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/collections.rs",
+      "crates/whatsapp-api/src/model/message.rs"
+    ]
+  },
+  "collections-e9j-fornumber": {
+    "class": "LX/E9j;",
+    "file": "E9j-forNumber.txt",
+    "method_filter": "forNumber",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/collections.rs",
+      "crates/whatsapp-api/src/model/message.rs"
+    ]
+  },
+  "collections-e9j-values": {
+    "class": "LX/E9j;",
+    "file": "E9j-values.txt",
+    "method_filter": "<clinit>",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/collections.rs",
+      "crates/whatsapp-api/src/model/message.rs"
+    ]
+  },
+  "collections-fpj-cr7": {
+    "class": "LX/FPj;",
+    "file": "FPj-CR7.txt",
+    "method_filter": "CR7",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/collections.rs",
+      "crates/whatsapp-api/src/model/message.rs"
+    ]
+  },
+  "collections-fpv-cr7": {
+    "class": "LX/FPV;",
+    "file": "FPV-CR7.txt",
+    "method_filter": "CR7",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/collections.rs",
+      "crates/whatsapp-api/src/model/message.rs"
+    ]
+  }
+}
