@@ -1,0 +1,53 @@
+{
+  "apk_sha256": "887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e",
+  "include_exception_tables": true,
+  "include_register_flow": true,
+  "include_method_signatures": true,
+  "targets": {
+    "handler": {
+      "rust_files": [
+        "crates/whatsapp-api/src/store/call_history/reminder.rs"
+      ],
+      "anchors": [],
+      "method": "invokeSuspend",
+      "class": "Lcom/whatsapp/reminders/ReminderNotificationHandler$handleNotification$1;",
+      "method_shorty": "LL"
+    },
+    "repository": {
+      "rust_files": [
+        "crates/whatsapp-api/src/store/call_history/reminder.rs"
+      ],
+      "anchors": [],
+      "method": "invokeSuspend",
+      "class": "LX/6SI;",
+      "method_shorty": "LL"
+    },
+    "update": {
+      "rust_files": [
+        "crates/whatsapp-api/src/store/call_history/reminder.rs"
+      ],
+      "anchors": [],
+      "method": "invokeSuspend",
+      "class": "LX/8iA;",
+      "method_shorty": "LL"
+    },
+    "boolean": {
+      "rust_files": [
+        "crates/whatsapp-api/src/store/call_history/reminder.rs"
+      ],
+      "anchors": [],
+      "method": "A1I",
+      "class": "LX/6og;",
+      "method_shorty": "VLLZ"
+    },
+    "set_bit": {
+      "rust_files": [
+        "crates/whatsapp-api/src/store/call_history/reminder.rs"
+      ],
+      "anchors": [],
+      "method": "A0K",
+      "class": "LX/18U;",
+      "method_shorty": "VJ"
+    }
+  }
+}

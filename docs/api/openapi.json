@@ -2581,6 +2581,20 @@
       "description": "Report the saved call clock path without exposing the timestamp."
     },
     {
+      "symbol": "whatsapp_api::model::call_log::CallHistoryRow::mark_reminder_notified",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Apply an explicit dispatch event by reminder ID in a write transaction. Returns true only when the matching current reminder changes to notified."
+    },
+    {
+      "symbol": "whatsapp_api::model::call_log::CallReminder::update_message_flags",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Update the pending bit in supplied call message flags in memory. Returns the Android update reason and refresh count."
+    },
+    {
       "symbol": "whatsapp_api::model::call_log::CallReminderRequest::message_row",
       "x-cli": null,
       "x-transport": ["library"],

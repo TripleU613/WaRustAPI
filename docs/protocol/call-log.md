@@ -1355,3 +1355,28 @@ result, absent row, unchanged record or failed operation returns false. This
 comparison protects newer local edits. Cancellation clears the joined reminder
 after reported success. Cross-device effects, message flag synchronization,
 alarm delivery and native transaction ordering remain **unknown**.
+
+### Reminder notification state
+
+**Confirmed in Android 2.26.43.72.** [ReminderNotificationHandler$handleNotification$1.invokeSuspend](apk/2.26.43.72-call-reminder-notified/handler.txt)
+0192–01d8 calls Bhc before launching the reminderNotified operation. Missing
+messages at 0278 and the revoked path at 0302 return through 0282 without
+this update. [6SI.invokeSuspend](apk/2.26.43.72-call-reminder-notified/repository.txt)
+0b6a–0bbe stops for a missing reminder. [8iA.invokeSuspend](apk/2.26.43.72-call-reminder-notified/update.txt)
+0f10–0f48 writes notified=true through [6og.A1I](apk/2.26.43.72-call-reminder-notified/boolean.txt)
+with a reminder_id equality predicate. For a call row, 6SI at 0bd6–0bfe
+then calls [ReminderRepository.A03](apk/2.26.43.72-call-reminder-clear/clear.txt).
+
+The latter clears bit 25 of each associated message through
+[18U.A0M](apk/2.26.43.72-call-reminder-clear/remove.txt), reversing the
+[18U.A0K](apk/2.26.43.72-call-reminder-notified/set_bit.txt) operation at
+[creation](apk/2.26.43.72-call-reminder-store/save.txt) 04ce–0500.
+Both loops pass reason 0x36 to 0wZ.A0W even when the bit already matches.
+
+**Inferred local projection.** The Rust store takes an explicit post-dispatch
+event, retains the reminder and marks only the matching current snapshot.
+False means no local change, including repeated events. The caller supplies
+the associated message flags separately for in-memory updates. The ordinary
+history projection does not contain these flag words. No timer advances
+notification state. Native scheduling, handset display and user observation
+remain **unknown**.

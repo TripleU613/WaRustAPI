@@ -58,6 +58,26 @@ impl CallHistoryRow {
         self.update_reminder(tx, local.row_id, None)
     }
 
+    /// Apply an explicit notification event for the given reminder ID.
+    /// A missing, already notified or superseded snapshot is a no-op.
+    /// This records dispatch, without asserting that a person saw it.
+    pub fn mark_reminder_notified(&self, tx: &mut WriteTx<'_>, reminder_id: &str) -> Result<bool> {
+        // Android 2.26.43.72 6SI.invokeSuspend 0b6a..0bbe checks for
+        // the record. 8iA.invokeSuspend 0f10..0f40 sets notified by ID.
+        let Some(local) = &self.local else {
+            return Ok(false);
+        };
+        let Some(record) = &local.reminder else {
+            return Ok(false);
+        };
+        if record.notified || record.id != reminder_id {
+            return Ok(false);
+        }
+        let mut updated = record.clone();
+        updated.notified = true;
+        self.update_reminder(tx, local.row_id, Some(updated))
+    }
+
     fn update_reminder(
         &self,
         tx: &mut WriteTx<'_>,
@@ -86,6 +106,26 @@ impl CallHistoryRow {
         local.reminder = next;
         row.save_local(tx)?;
         Ok(true)
+    }
+}
+
+impl CallReminder {
+    /// Apply the pending reminder bit to each supplied call message flag word.
+    /// Use true after creation and false after cancellation or notification.
+    /// Return the Android update reason and number of rows to refresh, even
+    /// for rows whose bit was already correct. No database writes occur here.
+    pub fn update_message_flags(flags: &mut [i64], pending: bool) -> (i32, usize) {
+        // setReminderInternal$1 04ce..0500 and ReminderRepository.A03
+        // 006e..00a0 both call 0wZ.A0W with reason 0x36 after the bit test.
+        const PENDING: i64 = 0x0200_0000;
+        for word in flags.iter_mut() {
+            if pending {
+                *word |= PENDING;
+            } else {
+                *word &= !PENDING;
+            }
+        }
+        (0x36, flags.len())
     }
 }
 
@@ -210,5 +250,76 @@ mod tests {
         });
         assert!(result.is_err());
         assert_eq!(db.read(|tx| row.key.read_local(tx)).unwrap(), Some(row));
+    }
+
+    #[test]
+    fn notification_event_retains_record_and_ignores_late_ids() {
+        use crate::model::call_log::CallReminderButton;
+        let (_dir, db) = temp_store(MasterKey::from_bytes([85; 32]));
+        let row = call(17);
+        let read = || db.read(|tx| row.key.read_local(tx)).unwrap().unwrap();
+        db.write(|tx| {
+            row.save_local(tx)?;
+            assert!(!row.mark_reminder_notified(tx, "old")?);
+            assert!(request().save_result(tx, &row, &[4], None, Some("old"), 100)?);
+            Ok(())
+        })
+        .unwrap();
+        let old = read();
+        db.write(|tx| {
+            assert!(!old.mark_reminder_notified(tx, "wrong")?);
+            assert!(request().save_result(tx, &old, &[7], None, Some("new"), 200)?);
+            assert!(!old.mark_reminder_notified(tx, "old")?);
+            Ok(())
+        })
+        .unwrap();
+        let pending = read();
+        let button = |r: &CallHistoryRow| {
+            CallReminderButton::for_one_to_one(Some(17), 36, |_| {
+                r.local.as_ref()?.reminder.as_ref()
+            })
+        };
+        assert_eq!(button(&pending), Some(CallReminderButton::Cancel));
+        db.write(|tx| {
+            assert!(!pending.mark_reminder_notified(tx, "old")?);
+            assert!(pending.mark_reminder_notified(tx, "new")?);
+            assert!(!pending.mark_reminder_notified(tx, "new")?);
+            assert!(!pending.cancel_reminder_result(tx, true)?);
+            Ok(())
+        })
+        .unwrap();
+        let after = read();
+        assert_eq!(button(&after), Some(CallReminderButton::RemindLater));
+        let mut expected = pending;
+        expected
+            .local
+            .as_mut()
+            .unwrap()
+            .reminder
+            .as_mut()
+            .unwrap()
+            .notified = true;
+        assert_eq!(after, expected);
+        assert!(
+            !db.write(|tx| after.mark_reminder_notified(tx, "new"))
+                .unwrap()
+        );
+    }
+
+    #[test]
+    fn notification_flag_updates_preserve_unrelated_bits() {
+        let mut words = [0, 1, i64::MIN, i64::MAX, -1];
+        let original = words;
+        for pending in [true, true, false, false] {
+            assert_eq!(
+                CallReminder::update_message_flags(&mut words, pending),
+                (54, 5)
+            );
+            for (old, new) in original.into_iter().zip(words) {
+                assert_eq!(new & !(1 << 25), old & !(1 << 25));
+                assert_eq!(new & (1 << 25) != 0, pending);
+            }
+        }
+        assert_eq!(CallReminder::update_message_flags(&mut [], false), (54, 0));
     }
 }
