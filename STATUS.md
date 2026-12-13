@@ -1,3 +1,5 @@
+**Audio display (2026-12-12, offline).** Private audio events retain waveform byte count and background color independently. Raw samples stay in the separate reader. [Evidence](docs/protocol/media-display.md#audio-waveform-length-and-background).
+
 **Progressive image and video metadata (2026-12-12, offline).** Private events validate scan lengths and sidecars, retain optional medium-quality digests, and distinguish video duration from motion-photo timing. [Evidence](docs/protocol/media-display.md#progressive-images-and-video-timing).
 
 **Interactive media annotations (2026-12-12, offline).** Image and video events can preserve private polygons and inert location, channel, reference, music and link data. [Evidence](docs/protocol/media-annotations.md).

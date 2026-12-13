@@ -1114,6 +1114,12 @@ pub struct MediaDisplay {
     pub seconds: Option<u32>,
     /// Video playback as an animation.
     pub gif_playback: Option<bool>,
+    /// Count of waveform bytes accepted by the Android audio reader.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub waveform_bytes: Option<u8>,
+    /// Nonzero Android audio background color, including alpha.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub audio_background_argb: Option<u32>,
     /// Audio push-to-talk flag.
     pub voice_note: Option<bool>,
     /// Document title, independent of the filename.

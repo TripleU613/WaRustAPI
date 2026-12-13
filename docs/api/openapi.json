@@ -8049,6 +8049,18 @@
               "thumbnail"
             ],
             "properties": {
+              "waveform_bytes": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 192,
+                "description": "Length of a unique valid audio waveform in bytes. Samples stay outside the event."
+              },
+              "audio_background_argb": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 4294967295,
+                "description": "Unsigned Android audio background color including alpha."
+              },
               "progressive": {
                 "type": "object",
                 "required": [

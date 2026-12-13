@@ -41,6 +41,9 @@ struct Audio {
     seconds: Option<u32>,
     #[prost(bool, optional, tag = "6")]
     ptt: Option<bool>,
+    // Dhn.dynamicMethod, bit 13.
+    #[prost(fixed32, optional, tag = "20")]
+    background_argb: Option<u32>,
     #[prost(bool, tag = "21")]
     once: bool,
 }
@@ -108,6 +111,12 @@ pub(super) fn decode(payload: &[u8], content: &MessageContent) -> Option<Box<Med
                 return None;
             }
             result.seconds = a.seconds;
+            // Etl.A00 0022..0090 and 019a..01a6. Borrow the waveform
+            // to count bytes without copying samples into the journal.
+            result.waveform_bytes = field(raw, 19)
+                .filter(|bytes| (1..=192).contains(&bytes.len()))
+                .and_then(|bytes| u8::try_from(bytes.len()).ok());
+            result.audio_background_argb = a.background_argb.filter(|v| *v != 0);
             result.voice_note = a.ptt;
             22
         }
@@ -160,6 +169,38 @@ mod tests {
             file_name: None,
             quoted: None,
         }
+    }
+    #[test]
+    fn audio_display_preserves_color_independently_of_waveform() {
+        let m = media(MediaKind::Audio);
+        for (len, expected) in [
+            (0, None),
+            (1, Some(1)),
+            (192, Some(192)),
+            (193, None),
+            (257, None),
+        ] {
+            let mut raw = nested(19, &vec![42; len]);
+            raw.extend_from_slice(b"\xa5\x01\x03\x02\x01\xff");
+            let d = decode(&nested(8, &raw), &m).unwrap();
+            assert_eq!(d.waveform_bytes, expected);
+            assert_eq!(d.audio_background_argb, Some(0xff010203));
+            assert_eq!(d.voice_note, None);
+            let json = serde_json::to_value(&d).unwrap();
+            assert!(!json.to_string().contains("42,42"));
+            assert_eq!(serde_json::from_value::<MediaDisplay>(json).unwrap(), *d);
+            raw.extend_from_slice(b"\xa8\x01\x01");
+            assert!(decode(&nested(8, &raw), &m).is_none());
+        }
+        let zero = b"\xa5\x01\x00\x00\x00\x00";
+        assert!(decode(&nested(8, zero), &m).is_none());
+        let mut raw = nested(19, &[9]);
+        raw.extend_from_slice(b"\x30\x01");
+        let d = decode(&nested(8, &raw), &m).unwrap();
+        assert_eq!(d.waveform_bytes, Some(1));
+        assert_eq!(d.voice_note, Some(true));
+        raw.extend_from_slice(&nested(19, &[8]));
+        assert_eq!(decode(&nested(8, &raw), &m).unwrap().waveform_bytes, None);
     }
     #[test]
     fn media_display_timing_is_independent_of_clip_length() {

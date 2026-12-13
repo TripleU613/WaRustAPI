@@ -70,3 +70,20 @@ old records with no new fields, video notes, explicit zero, offsets above
 **Unknown.** Native provider behavior, actual progressive decoding, partial
 downloads and live timing are unverified. The metadata grants no download
 authority and does not change the existing whole-file verification path.
+
+## Audio waveform length and background
+
+**Confirmed, Android 2.26.43.72.** [Dhn.dynamicMethod](apk/2.26.43.72-media-audio-ingress/audio-descriptor.txt)
+assigns waveform bytes to field 19 and fixed32 background ARGB to field 20.
+[Etl.A00](apk/2.26.43.72-media-audio-ingress/audio-projector.txt)
+checks presence bit 12, positive size and a maximum of 0xc0 before copying
+the waveform (0022..005e). The missing or rejected branch rejoins the
+color check at 005e via 019a..01a6. Bit 13 controls color presence and
+zero alone contributes no display data. This allows a color without samples.
+
+**Implemented offline.** Ordinary audio and voice note events expose the
+accepted byte count and nonzero color independently. The journal borrows the
+field for counting and stores no samples. Duplicate waveform fields suppress
+the count under the local unique-field rule. Android handling of duplicates
+is unknown. The existing local audio reader provides samples separately.
+View-once audio and spoiler references remain excluded from display projection.
