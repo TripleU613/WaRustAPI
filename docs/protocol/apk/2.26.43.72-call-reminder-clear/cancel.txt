@@ -1,0 +1,27 @@
+# APK-derived structural disassembly: Lcom/whatsapp/reminders/repository/ReminderRepository;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A01(LLLL) flags=0x19 registers=9
+  # full signature: Lcom/whatsapp/reminders/repository/ReminderRepository;->A01(Lcom/whatsapp/reminders/repository/ReminderRepository;LX/5UX;LX/0cf;)Ljava/lang/Object;
+  0000..0004 op=1a const-string v0, "ReminderRepository/cancelReminder"
+  0004..000a op=71 invoke-static {v0}, Lcom/whatsapp/infra/logging/Log;->i(Ljava/lang/String;)V
+  000a..000e op=54 iget-object v1, v6, Lcom/whatsapp/reminders/repository/ReminderRepository;->A0A:LX/0TR;
+  000e..0010 op=12 const/4 v5, #0x0
+  0010..0014 op=13 const/16 v0, #0x30
+  0014..001a op=71 invoke-static {v7, v6, v1, v0}, LX/6SG;->A01(Ljava/lang/Object;Ljava/lang/Object;LX/0TR;I)V
+  001a..0020 op=71 invoke-static {v6}, Lcom/whatsapp/reminders/repository/ReminderRepository;->A00(Lcom/whatsapp/reminders/repository/ReminderRepository;)LX/8UA;
+  0020..0022 op=0c move-result-object v4
+  0022..0026 op=54 iget-object v3, v7, LX/5UX;->A04:Ljava/lang/String;
+  0026..002a op=54 iget-object v0, v4, LX/8UA;->A00:LX/05a;
+  002a..0030 op=71 invoke-static {v0}, LX/2L8;->A1Q(LX/05a;)LX/021;
+  0030..0032 op=0c move-result-object v2
+  0032..0036 op=13 const/16 v1, #0x1b
+  0036..003a op=22 new-instance v0, LX/8iA;
+  003a..0040 op=70 invoke-direct {v0, v4, v3, v5, v1}, LX/8iA;-><init>(Ljava/lang/Object;Ljava/lang/String;LX/0cf;I)V
+  0040..0046 op=71 invoke-static {v8, v2, v0}, LX/0cl;->A00(LX/0cf;LX/01z;LX/0AW;)Ljava/lang/Object;
+  0046..0048 op=0c move-result-object v0
+  0048..004a op=11 return-object v0
+  # exception table: 0 try range(s)
+.end method

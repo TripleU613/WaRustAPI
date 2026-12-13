@@ -1326,3 +1326,32 @@ minute. The library accepts a date already resolved by a local calendar,
 a local today predicate and a wall-time resolver for the selected day.
 **Unknown** on a device are the exact choices at ambiguous or skipped local
 times. A returned request does not establish persistence or alarm delivery.
+
+### Stored call reminder results
+
+**Confirmed in Android 2.26.43.72.** [ReminderRepository$setReminderForCall$1.invokeSuspend](apk/2.26.43.72-call-reminder-store/select.txt)
+0024–0096 returns early for an empty call message list. It compares each
+18U.A0k with the optional messageRowId and takes the first match. On a miss
+[07Z.A0u](apk/2.26.43.72-call-reminder-store/fallback.txt) reads index zero.
+Supply the original query order. Sorting by row ID would change the fallback.
+
+[ReminderRepository$setReminderInternal$1.invokeSuspend](apk/2.26.43.72-call-reminder-store/save.txt)
+0352–037e computes two timestamps. The one in v14 comes from
+[2LC.A09](apk/2.26.43.72-call-reminder-store/localclock.txt), which calls
+System.currentTimeMillis, plus the relative delay. At 03da–0454 a null result
+string stops the save. A non-null ID, selected message row, call row, surface,
+v14 and notified=false form the [5UX record](apk/2.26.43.72-call-confirmation-record/fields.txt).
+The Rust projection retains the joined call columns, without a separate surface field.
+
+[ReminderRepository.A02](apk/2.26.43.72-call-reminder-time/delete.txt)
+00c4–0118 checks for a record before [A01](apk/2.26.43.72-call-reminder-clear/cancel.txt)
+uses its ID. Only a true Boolean reaches [A03](apk/2.26.43.72-call-reminder-clear/clear.txt),
+which clears message flag 0x02000000 on matching rows.
+
+**Inferred local projection.** The Rust write transaction accepts a completed
+result, rechecks the current account's exact call key, row ID and prior reminder,
+then changes only the reminder in the current encrypted history row. A stale
+result, absent row, unchanged record or failed operation returns false. This
+comparison protects newer local edits. Cancellation clears the joined reminder
+after reported success. Cross-device effects, message flag synchronization,
+alarm delivery and native transaction ordering remain **unknown**.

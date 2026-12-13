@@ -2,6 +2,7 @@
 mod detail;
 pub use detail::CallDetailRows;
 mod info;
+mod reminder;
 use super::{ConsumerId, ReadTx, Table, WriteTx, to_json};
 use crate::{
     Error, Result,

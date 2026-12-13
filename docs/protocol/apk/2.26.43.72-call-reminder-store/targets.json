@@ -1,0 +1,54 @@
+{
+  "fallback": {
+    "class": "LX/07Z;",
+    "file": "fallback.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0u",
+    "method_shorty": "LL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/store/call_history/reminder.rs"
+    ]
+  },
+  "localclock": {
+    "class": "LX/2LC;",
+    "file": "localclock.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A09",
+    "method_shorty": "JL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/store/call_history/reminder.rs"
+    ]
+  },
+  "save": {
+    "class": "Lcom/whatsapp/reminders/repository/ReminderRepository$setReminderInternal$1;",
+    "file": "save.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "invokeSuspend",
+    "method_shorty": "LL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/store/call_history/reminder.rs"
+    ]
+  },
+  "select": {
+    "class": "Lcom/whatsapp/reminders/repository/ReminderRepository$setReminderForCall$1;",
+    "file": "select.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "invokeSuspend",
+    "method_shorty": "LL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/store/call_history/reminder.rs"
+    ]
+  }
+}

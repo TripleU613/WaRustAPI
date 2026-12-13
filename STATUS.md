@@ -1,3 +1,5 @@
+**Stored reminder results (2026-12-13, offline).** [Call reminder persistence](docs/protocol/call-log.md#stored-call-reminder-results) applies supplied creation and cancellation results to encrypted local call history. Remote operations and device alarms remain unverified.
+
 **Custom reminder times (2026-12-13, offline).** [Picker and validation](docs/protocol/call-log.md#custom-reminder-time) model the date range, local suggestions and signed delays for custom and preset requests. Device alarms remain unverified.
 
 **Call reminder clicks (2026-12-13, offline).** [Duration picker](docs/protocol/call-log.md#reminder-clicks-and-duration) resolves call row actions and fixed target times. No device alarms or cancellations are executed.

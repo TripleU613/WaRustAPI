@@ -1,0 +1,67 @@
+{
+  "cancel": {
+    "class": "Lcom/whatsapp/reminders/repository/ReminderRepository;",
+    "file": "cancel.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A01",
+    "method_shorty": "LLLL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/store/call_history/reminder.rs"
+    ]
+  },
+  "clear": {
+    "class": "Lcom/whatsapp/reminders/repository/ReminderRepository;",
+    "file": "clear.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A03",
+    "method_shorty": "LLLJ",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/store/call_history/reminder.rs"
+    ]
+  },
+  "remove": {
+    "class": "LX/18U;",
+    "file": "remove.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0M",
+    "method_shorty": "VJ",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/store/call_history/reminder.rs"
+    ]
+  },
+  "success": {
+    "class": "LX/2L6;",
+    "file": "success.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A1b",
+    "method_shorty": "ZL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/store/call_history/reminder.rs"
+    ]
+  },
+  "test": {
+    "class": "LX/18U;",
+    "file": "test.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0g",
+    "method_shorty": "ZJ",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/store/call_history/reminder.rs"
+    ]
+  }
+}

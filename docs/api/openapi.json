@@ -2581,6 +2581,27 @@
       "description": "Report the saved call clock path without exposing the timestamp."
     },
     {
+      "symbol": "whatsapp_api::model::call_log::CallReminderRequest::message_row",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Select the preferred message row when present or the first ordered call message. An empty list returns None."
+    },
+    {
+      "symbol": "whatsapp_api::model::call_log::CallReminderRequest::save_result",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Within a write transaction apply a supplied reminder ID, ordered call messages, preferred row and repository clock to a call snapshot. Returns true only for a changed local record."
+    },
+    {
+      "symbol": "whatsapp_api::model::call_log::CallHistoryRow::cancel_reminder_result",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Clear a matching stored reminder within a write transaction after a supplied successful cancellation. Returns false for stale, missing or unconfirmed results."
+    },
+    {
       "symbol": "whatsapp_api::model::call_log::CallReminderAction::custom_picker",
       "x-cli": null,
       "x-transport": ["library"],
