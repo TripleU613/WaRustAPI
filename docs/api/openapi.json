@@ -9547,6 +9547,11 @@
                   "sender_timestamp_ms"
                 ],
                 "properties": {
+                  "request_event_id": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{32}$",
+                    "description": "Journal event ID of a saved direct location request with matching chat, direction and ID. Omitted when unresolved."
+                  },
                   "target": {
                     "type": "object",
                     "required": [

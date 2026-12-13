@@ -2064,6 +2064,7 @@ pub(super) fn own_device_message(
     status_context::apply_audience(tx, message.status_context.as_deref_mut())?;
     if let MessageContent::LocationRequestCancelled(c) = &mut message.content {
         location_request::resolve(c, &message.key.chat, message.key.direction);
+        location_request::link(tx, &mut message)?;
     }
     Ok(Some(SyncEvent::NewMessage(message)))
 }
@@ -2235,6 +2236,7 @@ pub(super) fn publish(
         projected
     };
     if let SyncEvent::NewMessage(message) = &mut projected {
+        location_request::link(tx, message)?;
         status_quote::apply_policy(tx, message, payload, &own)?;
         status_notification::enrich(tx, &mut message.content)?;
         status_context::apply_audience(tx, message.status_context.as_deref_mut())?;

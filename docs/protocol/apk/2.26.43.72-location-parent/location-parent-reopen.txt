@@ -1,0 +1,90 @@
+# APK-derived structural disassembly: LX/0dH;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A07(VLL) flags=0x9 registers=10
+  # full signature: LX/0dH;->A07(LX/0dH;LX/1eq;)V
+  0000..0004 op=54 iget-object v2, v9, LX/18U;->A0j:LX/1dW;
+  0004..0006 op=12 const/4 v0, #0x0
+  0006..000c op=71 invoke-static {v8, v2, v0}, LX/0dH;->A03(LX/0dH;LX/1dW;Z)LX/1eq;
+  000c..000e op=0c move-result-object v7
+  000e..0012 op=39 if-nez v7, +0x14
+  0012..0016 op=1a const-string v1, "MessageAddOnManager/reopenRequestLocation/no stored cancel "
+  0016..001a op=22 new-instance v0, Ljava/lang/StringBuilder;
+  001a..0020 op=70 invoke-direct {v0, v1}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+  0020..0026 op=6e invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+  0026..002c op=6e invoke-virtual {v0}, Ljava/lang/Object;->toString()Ljava/lang/String;
+  002c..002e op=0c move-result-object v0
+  002e..0034 op=71 invoke-static {v0}, Lcom/whatsapp/infra/logging/Log;->w(Ljava/lang/String;)V
+  0034..0036 op=0e return-void
+  0036..003a op=54 iget-object v0, v8, LX/0dH;->A01:LX/00x;
+  003a..0040 op=72 invoke-interface {v0}, LX/00x;->get()Ljava/lang/Object;
+  0040..0042 op=0c move-result-object v0
+  0042..0046 op=1f check-cast v0, LX/0a2;
+  0046..004c op=71 invoke-static {v9, v0}, LX/1tf;->A00(LX/1eq;LX/0a2;)LX/18U;
+  004c..004e op=0c move-result-object v5
+  004e..0052 op=39 if-nez v5, +0x5
+  0052..0056 op=1a const-string v1, "MessageAddOnManager/reopenRequestLocation/no request for "
+  0056..0058 op=28 goto -0x20
+  0058..005c op=54 iget-object v0, v8, LX/0dH;->A0M:LX/00x;
+  005c..0062 op=72 invoke-interface {v0}, LX/00x;->get()Ljava/lang/Object;
+  0062..0064 op=0c move-result-object v6
+  0064..0068 op=1f check-cast v6, LX/36D;
+  0068..006e op=6e invoke-virtual {v7}, LX/18U;->B96()I
+  006e..0070 op=0a move-result v1
+  0070..0072 op=12 const/4 v0, #0x4
+  0072..0078 op=71 invoke-static {v1, v0}, LX/1e4;->A04(II)Z
+  0078..007a op=0a move-result v0
+  007a..007e op=39 if-nez v0, -0x23
+  007e..0082 op=54 iget-object v0, v6, LX/36D;->A02:LX/05a;
+  0082..0086 op=54 iget-object v0, v0, LX/05a;->A00:LX/00x;
+  0086..008c op=72 invoke-interface {v0}, LX/00x;->get()Ljava/lang/Object;
+  008c..008e op=0c move-result-object v0
+  008e..0092 op=1f check-cast v0, LX/0Gs;
+  0092..0098 op=6e invoke-virtual {v0}, LX/0Gs;->A08()LX/0aq;
+  0098..009a op=0c move-result-object v3
+  009a..00a0 op=6e invoke-virtual {v3}, LX/0aq;->A00()LX/1hk;
+  00a0..00a2 op=0c move-result-object v4
+  00a2..00a6 op=54 iget-object v0, v6, LX/36D;->A01:LX/05a;
+  00a6..00aa op=54 iget-object v0, v0, LX/05a;->A00:LX/00x;
+  00aa..00b0 op=72 invoke-interface {v0}, LX/00x;->get()Ljava/lang/Object;
+  00b0..00b2 op=0c move-result-object v2
+  00b2..00b6 op=1f check-cast v2, LX/0fR;
+  00b6..00ba op=53 iget-wide v0, v7, LX/18U;->A0k:J
+  00ba..00c0 op=6e invoke-virtual {v2, v0, v1}, LX/0fR;->A09(J)V
+  00c0..00c4 op=13 const/16 v0, #0x400
+  00c4..00ca op=6e invoke-virtual {v5, v0}, LX/18U;->A0H(I)V
+  00ca..00ce op=54 iget-object v0, v6, LX/36D;->A00:LX/05a;
+  00ce..00d2 op=54 iget-object v1, v0, LX/05a;->A00:LX/00x;
+  00d2..00d8 op=72 invoke-interface {v1}, LX/00x;->get()Ljava/lang/Object;
+  00d8..00da op=0c move-result-object v0
+  00da..00de op=1f check-cast v0, LX/0wZ;
+  00de..00e4 op=6e invoke-virtual {v0, v5}, LX/0wZ;->A0Q(LX/18U;)V
+  00e4..00ea op=72 invoke-interface {v1}, LX/00x;->get()Ljava/lang/Object;
+  00ea..00ec op=0c move-result-object v0
+  00ec..00f0 op=1f check-cast v0, LX/0wZ;
+  00f0..00f6 op=6e invoke-virtual {v0, v5}, LX/0wZ;->A0S(LX/18U;)V
+  00f6..00fc op=6e invoke-virtual {v4}, LX/1hk;->A00()V
+  00fc..0102 op=6e invoke-virtual {v4}, LX/1hk;->close()V
+  0102..0108 op=6e invoke-virtual {v3}, LX/0aq;->close()V
+  0108..010e op=70 invoke-direct {v8, v5, v9}, LX/0dH;->A08(LX/18U;LX/1eq;)V
+  010e..0110 op=0e return-void
+  0110..0112 op=0d move-exception v1
+  0112..0114 op=27 throw v1
+  0114..0116 op=0d move-exception v0
+  0116..011c op=71 invoke-static {v4, v1}, LX/08N;->A00(Ljava/io/Closeable;Ljava/lang/Throwable;)V
+  011c..011e op=27 throw v0
+  011e..0120 op=0d move-exception v1
+  0120..0122 op=27 throw v1
+  0122..0124 op=0d move-exception v0
+  0124..012a op=71 invoke-static {v3, v1}, LX/08N;->A00(Ljava/io/Closeable;Ljava/lang/Throwable;)V
+  012a..012c op=27 throw v0
+  # exception table: 6 try range(s)
+  # catch <all> code_units 004d..0051 -> 008f
+  # catch <all> code_units 0051..007e -> 0088
+  # catch <all> code_units 007e..0081 -> 008f
+  # catch <all> code_units 0089..008a -> 008a
+  # catch <all> code_units 008b..008f -> 008f
+  # catch <all> code_units 0090..0091 -> 0091
+.end method

@@ -168,3 +168,28 @@ and loading older records without synthesizing a target.
 **Unknown.** No local parent existence, alias match, participant identity
 or authorization follows from the derived key. The projection neither
 changes a stored request nor ends sharing. Live behavior is unverified.
+
+## Saved cancellation parents
+
+**Confirmed, Android 2.26.43.72.** In the [retained trace](apk/2.26.43.72-location-parent/),
+J4M.A02 0048..0088 attaches the original request key to the cancellation.
+0dH.A07 0046..0056 checks for a request on reopen. 1tf.A00 0010..0026
+looks up the parent by key when available. DjZ.C9N 001c..005e retains
+the history attachment only on a type 0x96 request whose authorship bit
+equals the update's. Otherwise the history reader removes the attachment.
+
+**Inferred Rust mapping, offline.** During journal projection,
+`LocationRequestCancelled.request_event_id` links a direct cancellation
+to the prior request. Require a different message ID from the cancellation,
+the same authenticated chat and direction, a new-message marker and
+a decrypted request rooted at DiW field 136. Own copies use their separate
+destination-checked wrapper. No peer-supplied participant selects the
+lookup. A missing, cleared, unrelated or wrong-direction parent leaves
+the event unlinked. Old events deserialize without a link. Tests cover
+reopening, duplicate delivery, mismatches, a phone request and a held
+encrypted own-device exchange. This records a reference only. It does
+not share coordinates or stop an active location session.
+
+**Unknown.** Alias resolution, out-of-order updates, native request
+reopening, expiry at cancellation time and live delivery. A saved event
+identifier does not guarantee that the journal still retains the body.

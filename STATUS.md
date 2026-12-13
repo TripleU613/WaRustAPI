@@ -1,3 +1,5 @@
+**Location cancellation links (2026-12-13, offline).** Direct and synchronized own-copy cancellations can identify the matching saved request event. [Evidence and lookup limits](docs/protocol/location.md#saved-cancellation-parents).
+
 **NTP schedule recovery (2026-12-13, offline).** Opted-in listeners resume saved deadlines across restarts. `clock-inspect` reports the saved schedule state. [Period calculation and limits](docs/protocol/status-context.md#restart-and-missed-periods).
 
 **Periodic status clock (2026-12-13, offline).** `listen --ntp-server HOST` enables listener-scoped NTP scheduling. [Android alarm and work branches](docs/protocol/status-context.md#periodic-ntp-scheduling).

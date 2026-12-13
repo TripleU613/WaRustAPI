@@ -1,0 +1,50 @@
+{
+  "location-parent-create": {
+    "class": "LX/J4M;",
+    "file": "location-parent-create.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A02",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/location_request.rs"
+    ]
+  },
+  "location-parent-history": {
+    "class": "LX/DjZ;",
+    "file": "location-parent-history.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "C9N",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/location_request.rs"
+    ]
+  },
+  "location-parent-lookup": {
+    "class": "LX/1tf;",
+    "file": "location-parent-lookup.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A00",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/location_request.rs"
+    ]
+  },
+  "location-parent-reopen": {
+    "class": "LX/0dH;",
+    "file": "location-parent-reopen.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A07",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/location_request.rs"
+    ]
+  }
+}

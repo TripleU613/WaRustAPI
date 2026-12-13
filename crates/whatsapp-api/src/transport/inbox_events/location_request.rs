@@ -70,6 +70,46 @@ pub(super) fn resolve(c: &mut LocationCancellation, chat: &ChatId, actor: Direct
     }));
 }
 
+// Android 2.26.43.72 1tf.A00 looks up the parent key. DjZ.C9N
+// 0020..0040 requires type 0x96 and matching fromMe on the two rows.
+pub(super) fn link(tx: &super::WriteTx<'_>, message: &mut super::Message) -> crate::Result<()> {
+    let MessageContent::LocationRequestCancelled(c) = &mut message.content else {
+        return Ok(());
+    };
+    let Some(target) = c.target.as_deref() else {
+        return Ok(());
+    };
+    if !matches!(target.chat, ChatId::Direct(_))
+        || target.chat != message.key.chat
+        || target.direction != message.key.direction
+        || target.id == message.key.id
+    {
+        return Ok(());
+    }
+    let chat = target.chat.jid();
+    let outgoing = target.direction == Direction::Outgoing;
+    let prefix = if outgoing { "received-own" } else { "received" };
+    let id = target.id.as_str();
+    let key = format!("{prefix}:{chat}:{id}");
+    let Some(marker) = tx.get_json::<serde_json::Value>(super::Table::Inbox, key.as_bytes(), 1)?
+    else {
+        return Ok(());
+    };
+    if marker["kind"] != "new_message" {
+        return Ok(());
+    }
+    let Some(raw) = super::parent::load(tx, chat, chat, id, outgoing)? else {
+        return Ok(());
+    };
+    // DiW field 136 is the request, distinct from phone requests and pins.
+    if super::context::root(&raw) == Some(136)
+        && Envelope::decode(raw.as_slice()).is_ok_and(|e| e.request.is_some())
+    {
+        c.request_event_id = serde_json::from_value(marker["event_id"].clone()).ok();
+    }
+    Ok(())
+}
+
 pub(super) fn decode(
     key: &[u8],
     node: &Node,
@@ -103,6 +143,7 @@ pub(super) fn decode(
     }
     let target = update.key?;
     let mut cancellation = LocationCancellation {
+        request_event_id: None,
         target: None,
         id: MessageId::new(target.id?).ok()?,
         from_me: target.from_me,
@@ -121,6 +162,96 @@ mod tests {
         tests::{group_node, node},
     };
     use super::*;
+
+    #[test]
+    fn location_request_link_requires_saved_request_and_matching_direction() {
+        use crate::{
+            binary::{Encoder, TokenDictionary},
+            model::ids::{AccountId, EventCursor},
+            store::{ConsumerId, MasterKey, OpenOptions, ProtocolStore, StaticKeySource, Table},
+            transport::inbox_events::publish,
+        };
+        let dir = tempfile::tempdir().unwrap();
+        let open = |create| {
+            ProtocolStore::open(OpenOptions {
+                path: dir.path().join("location.redb"),
+                account_id: AccountId::new("test").unwrap(),
+                key_source: std::sync::Arc::new(StaticKeySource::new(MasterKey::from_bytes(
+                    [4; 32],
+                ))),
+                create,
+            })
+            .unwrap()
+        };
+        let store = open(true);
+        let cancel = b"\xd2\x08\x0b\x0a\x05\x10\x01\x1a\x01Q\x10\x01\x18\x00";
+        let request = node().attr("id", "Q");
+        let parent = b"received:15555550100@s.whatsapp.net:Q";
+        let route = Encoder::new(TokenDictionary::comparison_2_26_37_71())
+            .encode(&request)
+            .unwrap();
+        store
+            .write(|tx| {
+                let send = |tx: &mut super::super::WriteTx<'_>, id: &str, n: Node, raw: &[u8]| {
+                    publish(tx, id.as_bytes(), &n.attr("id", id), raw)
+                };
+                assert!(send(tx, "missing", node(), cancel)?);
+                let set = |tx: &mut super::super::WriteTx<'_>, status: &str, raw: &[u8]| {
+                    tx.put_json(
+                        Table::Checkpoints,
+                        parent,
+                        1,
+                        &serde_json::json!({"status":status,"route":route,"protobuf":raw}),
+                    )
+                };
+                set(tx, "decrypted", b"\xc2\x08\x00")?;
+                assert!(publish(tx, parent, &request, b"\xc2\x08\x00")?);
+                assert!(send(tx, "match", node(), cancel)?);
+                assert!(!send(tx, "match", node(), cancel)?);
+                assert!(send(tx, "different", node().attr("from", "2@lid"), cancel)?);
+                assert!(send(
+                    tx,
+                    "opposite",
+                    node(),
+                    b"\xd2\x08\x09\x0a\x03\x1a\x01Q\x10\x01\x18\x00"
+                )?);
+                set(tx, "decrypted", b"\xb2\x03\x00")?;
+                assert!(send(tx, "phone", node(), cancel)?);
+                set(tx, "cleared", &[])?;
+                assert!(send(tx, "cleared", node(), cancel)?);
+                Ok(())
+            })
+            .unwrap();
+        drop(store);
+        let store = open(false);
+        let batch = store
+            .read_events(&ConsumerId::new("test").unwrap(), EventCursor::START, 10)
+            .unwrap();
+        assert_eq!(batch.events.len(), 7);
+        for (i, e) in batch.events.iter().enumerate() {
+            let SyncEvent::NewMessage(m) = &e.event else {
+                panic!()
+            };
+            if i == 1 {
+                assert!(matches!(m.content, MessageContent::LocationRequest { .. }));
+                continue;
+            }
+            let MessageContent::LocationRequestCancelled(c) = &m.content else {
+                panic!()
+            };
+            assert_eq!(
+                c.request_event_id,
+                (i == 2).then_some(batch.events[1].event_id)
+            );
+            assert_eq!(
+                serde_json::to_value(c)
+                    .unwrap()
+                    .get("request_event_id")
+                    .is_some(),
+                i == 2
+            );
+        }
+    }
 
     #[test]
     fn phone_request_presence_context_and_invalid_roots() {

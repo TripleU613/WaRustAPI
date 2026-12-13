@@ -636,9 +636,12 @@ impl std::fmt::Debug for SelectionReply {
     }
 }
 
-/// Sender-supplied cancellation metadata. The target is unverified.
+/// Sender claims with an optional local link to the saved request.
 #[derive(Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct LocationCancellation {
+    /// Matching saved direct request at projection time. No sharing action is implied.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub request_event_id: Option<super::ids::EventId>,
     /// APK-derived request key. This does not prove a matching message exists.
     /// Older journal entries predate this field.
     #[serde(default, skip_serializing_if = "Option::is_none")]

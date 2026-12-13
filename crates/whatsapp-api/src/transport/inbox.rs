@@ -6676,6 +6676,7 @@ mod tests {
         // Exercise a map pin and both Android contact forms through the held encrypted
         // session. A malformed bundle must leave the receive transaction idle.
         let mut card_session = after_revoke_session;
+        let mut location_request_event = None;
         for (id, body, expected) in [
             ("BAD-CARDS", b"\x6a\x02\x12\x00".as_slice(), None),
             (
@@ -7016,10 +7017,15 @@ mod tests {
                 MessageContent::PhoneNumberRequest { quoted: None } => {
                     assert_eq!(kind, "phone_request")
                 }
-                MessageContent::LocationRequest { quoted: None } => assert_eq!(kind, "request"),
+                MessageContent::LocationRequest { quoted: None } => {
+                    assert_eq!(kind, "request");
+                    location_request_event = Some(batch.events[0].event_id);
+                }
                 MessageContent::LocationRequestCancelled(c) => {
                     assert_eq!(kind, "cancel");
                     assert_eq!(c.id.as_str(), "ASK-MAP");
+                    assert!(location_request_event.is_some());
+                    assert_eq!(c.request_event_id, location_request_event);
                     let target = c.target.as_deref().unwrap();
                     assert_eq!(target.chat, card.key.chat);
                     assert_eq!(target.direction, Direction::Outgoing);
