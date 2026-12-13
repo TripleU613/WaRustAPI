@@ -9,6 +9,7 @@ mod creator_edit;
 pub use creator_edit::PollEditError;
 mod emoji;
 mod images;
+pub use images::{PollImageCallback, PollImageEffects, PollImageState};
 mod local_add;
 use super::message::MediaReference;
 pub use conflicts::{PollOptionDecision, PollOptionRow, PollOptionSource};

@@ -35,7 +35,7 @@ Disappearing parents and nonzero end times remain unlinked. Missing or
 mismatched parents leave the image independently accessible.
 
 **Unknown.** Current feature settings,
-late parents, completion counters, reduced-content polls and live behavior.
+late parents, live association counts, reduced-content polls and live behavior.
 Sending remains unimplemented. See [text ballot support](#text-ballot-parents-across-versions) for incoming votes.
 
 ## Text ballot parents across versions
@@ -552,3 +552,31 @@ and removals separately.
 
 **Unknown.** Equal sort IDs have no SQL tie breaker. Rust preserves input
 order for ties. Actual live database rows and callback timing remain unverified.
+
+## Image cache refresh
+
+**Confirmed, Android 2.26.43.72.** [FZn.A00](apk/2.26.43.72-poll-image-state/count.txt)
+checks for a 1g4 child and skips a parent whose 18U.A0M is already zero.
+Null passes. The signed cursor count defaults to zero if there is no first
+row. It counts message_association rows by parent and association type.
+A count at least as large as the option list triggers [DBc.A1J](apk/2.26.43.72-poll-image-state/reset.txt)
+with zero. The query never checks which labels matched.
+
+[FZn.CwC](apk/2.26.43.72-poll-image-state/commit.txt) runs the parent
+update on this transition or a forced notification. [FZn.CwD](apk/2.26.43.72-poll-image-state/refresh.txt)
+runs it on transition alone. Both call 0a2.A09(-1), 0UG.A0P(45) and, for
+a present chat, A0L. CwD then independently checks loaded winners via
+[2LE.A1J](apk/2.26.43.72-poll-image-state/key.txt). A missing child key
+[clears the loaded flag and data](apk/2.26.43.72-poll-image-state/clear.txt)
+and triggers a second possible notification, A0P(-1).
+
+The [0y7 removal path](apk/2.26.43.72-poll-removal/change.txt) loads the
+associated row at 0090..00a0 and passes it to [Cw7](apk/2.26.43.72-poll-image-state/remove.txt)
+at 00d2. [B20.A1A](apk/2.26.43.72-poll-image-state/status.txt) sets status
+100 on that row. Cw7 returns true without clearing winners.
+
+**Offline Rust.** PollImageState::apply models these effects on supplied
+parent state. Use full child keys with Android-equivalent equality. An empty
+loaded cache differs from an unloaded cache. **Unknown** are the live callback
+sequence and actual database counts. Journal image summaries cannot supply
+those counts, so this helper leaves the journal unchanged.

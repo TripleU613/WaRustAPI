@@ -1,0 +1,77 @@
+# APK-derived structural disassembly: LX/FZn;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A00(ZLL) flags=0x12 registers=11
+  # full signature: LX/FZn;->A00(LX/18U;LX/18f;)Z
+  0000..0004 op=20 instance-of v0, v9, LX/1g4;
+  0004..0006 op=12 const/4 v6, #0x0
+  0006..000a op=38 if-eqz v0, +0xc
+  000a..000e op=54 iget-object v0, v10, LX/18U;->A0M:Ljava/lang/Integer;
+  000e..0012 op=38 if-eqz v0, +0x9
+  0012..0018 op=6e invoke-virtual {v0}, Ljava/lang/Number;->intValue()I
+  0018..001a op=0a move-result v0
+  001a..001e op=39 if-nez v0, +0x3
+  001e..0020 op=0f return v6
+  0020..0024 op=54 iget-object v0, v8, LX/FZn;->A00:LX/05a;
+  0024..002a op=71 invoke-static {v0}, LX/05a;->A03(LX/05a;)Ljava/lang/Object;
+  002a..002c op=0c move-result-object v0
+  002c..0030 op=1f check-cast v0, LX/0y6;
+  0030..0034 op=53 iget-wide v3, v10, LX/18U;->A0k:J
+  0034..0038 op=62 sget-object v5, LX/1wm;->A0A:LX/1wm;
+  0038..003c op=1f check-cast v0, LX/0y7;
+  003c..003e op=12 const/4 v7, #0x1
+  003e..0042 op=54 iget-object v0, v0, LX/0y7;->A07:LX/05a;
+  0042..0048 op=71 invoke-static {v0}, LX/05a;->A03(LX/05a;)Ljava/lang/Object;
+  0048..004a op=0c move-result-object v2
+  004a..004e op=1f check-cast v2, LX/FXf;
+  004e..0054 op=71 invoke-static {v3, v4}, Ljava/lang/String;->valueOf(J)Ljava/lang/String;
+  0054..0056 op=0c move-result-object v1
+  0056..005a op=52 iget v0, v5, LX/1wm;->value:I
+  005a..0060 op=71 invoke-static {v0}, Ljava/lang/String;->valueOf(I)Ljava/lang/String;
+  0060..0062 op=0c move-result-object v0
+  0062..0068 op=71 invoke-static {}, LX/2LA;->A1b()[Ljava/lang/String;
+  0068..006a op=0c move-result-object v5
+  006a..006c op=12 const/4 v4, #0x0
+  006c..0070 op=4d aput-object v1, v5, v6
+  0070..0074 op=4d aput-object v0, v5, v7
+  0074..0078 op=54 iget-object v0, v2, LX/FXf;->A00:LX/0Gs;
+  0078..007e op=6e invoke-virtual {v0}, LX/0Gs;->A07()LX/0aq;
+  007e..0080 op=0c move-result-object v3
+  0080..0084 op=54 iget-object v2, v3, LX/0aq;->A02:LX/0KU;
+  0084..0088 op=1a const-string v1, "\n      SELECT\n          COUNT(*)\n      FROM \n        message_association\n      WHERE\n          parent_message_row_id = ?\n          AND\n          association_type = ?\n    "
+  0088..008c op=1a const-string v0, "COUNT_MESSAGE_ASSOCIATIONS_FOR_PARENT_MESSAGE_ROW_ID_AND_ASSOCIATION_TYPE_QUERY_ID"
+  008c..0092 op=6e invoke-virtual {v2, v1, v0, v5}, LX/0KU;->A0A(Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;)Landroid/database/Cursor;
+  0092..0094 op=0c move-result-object v2
+  0094..009a op=72 invoke-interface {v2}, Landroid/database/Cursor;->moveToFirst()Z
+  009a..009c op=0a move-result v0
+  009c..00a0 op=38 if-eqz v0, +0x6
+  00a0..00a6 op=72 invoke-interface {v2, v6}, Landroid/database/Cursor;->getInt(I)I
+  00a6..00a8 op=0a move-result v4
+  00a8..00ae op=72 invoke-interface {v2}, Landroid/database/Cursor;->close()V
+  00ae..00b4 op=6e invoke-virtual {v3}, LX/0aq;->close()V
+  00b4..00b8 op=54 iget-object v0, v10, LX/18c;->A0A:Lcom/google/common/collect/ImmutableList;
+  00b8..00be op=72 invoke-interface {v0}, Ljava/util/List;->size()I
+  00be..00c0 op=0a move-result v0
+  00c0..00c4 op=34 if-lt v4, v0, -0x51
+  00c4..00ca op=71 invoke-static {v10, v6}, LX/DBc;->A1J(LX/18U;I)V
+  00ca..00cc op=0f return v7
+  00cc..00ce op=0d move-exception v1
+  00ce..00d0 op=27 throw v1
+  00d0..00d2 op=0d move-exception v0
+  00d2..00d8 op=71 invoke-static {v2, v1}, LX/08N;->A00(Ljava/io/Closeable;Ljava/lang/Throwable;)V
+  00d8..00da op=27 throw v0
+  00da..00dc op=0d move-exception v1
+  00dc..00de op=27 throw v1
+  00de..00e0 op=0d move-exception v0
+  00e0..00e6 op=71 invoke-static {v3, v1}, LX/08N;->A00(Ljava/io/Closeable;Ljava/lang/Throwable;)V
+  00e6..00e8 op=27 throw v0
+  # exception table: 6 try range(s)
+  # catch <all> code_units 0040..004a -> 006d
+  # catch <all> code_units 004a..0054 -> 0066
+  # catch <all> code_units 0054..0057 -> 006d
+  # catch <all> code_units 0067..0068 -> 0068
+  # catch <all> code_units 0069..006d -> 006d
+  # catch <all> code_units 006e..006f -> 006f
+.end method

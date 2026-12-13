@@ -1,0 +1,72 @@
+{
+  "apk_sha256": "887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e",
+  "include_exception_tables": true,
+  "include_register_flow": true,
+  "include_method_signatures": true,
+  "targets": {
+    "count": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/poll_results/images.rs"
+      ],
+      "anchors": [],
+      "method": "A00",
+      "class": "LX/FZn;"
+    },
+    "commit": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/poll_results/images.rs"
+      ],
+      "anchors": [],
+      "method": "CwC",
+      "class": "LX/FZn;"
+    },
+    "refresh": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/poll_results/images.rs"
+      ],
+      "anchors": [],
+      "method": "CwD",
+      "class": "LX/FZn;"
+    },
+    "remove": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/poll_results/images.rs"
+      ],
+      "anchors": [],
+      "method": "Cw7",
+      "class": "LX/FZn;"
+    },
+    "clear": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/poll_results/images.rs"
+      ],
+      "anchors": [],
+      "method": "A01",
+      "class": "LX/1eM;"
+    },
+    "key": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/poll_results/images.rs"
+      ],
+      "anchors": [],
+      "method": "A1J",
+      "class": "LX/2LE;"
+    },
+    "reset": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/poll_results/images.rs"
+      ],
+      "anchors": [],
+      "method": "A1J",
+      "class": "LX/DBc;"
+    },
+    "status": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/poll_results/images.rs"
+      ],
+      "anchors": [],
+      "method": "A1A",
+      "class": "LX/B20;"
+    }
+  }
+}

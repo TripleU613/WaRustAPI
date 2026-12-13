@@ -2478,6 +2478,13 @@
       "description": "Apply one eligible Android album insertion with supplied first-list feature value and local row and sort IDs."
     },
     {
+      "symbol": "whatsapp_api::model::poll_results::PollImageState::apply",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Apply a removal, commit or refresh to a caller-owned Android poll cache. Supply full winner keys, child type and signed association count. Reports parent updates and cache invalidation independently. No journal or database writes."
+    },
+    {
       "symbol": "whatsapp_api::model::poll_results::AndroidPoll::images_from_android_rows",
       "x-cli": null,
       "x-transport": ["library"],

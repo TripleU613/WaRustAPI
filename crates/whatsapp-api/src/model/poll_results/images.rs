@@ -192,3 +192,144 @@ impl AndroidPoll {
 fn persistent(m: &Message) -> bool {
     !m.ephemerality.view_once && m.ephemerality.expiration_seconds.is_none()
 }
+
+/// Offline state for one Android 18f parent. Use complete message keys
+/// for K. The outer None means unloaded, inner None means unmatched.
+pub struct PollImageState<K> {
+    /// Raw nullable 18U.A0M.
+    pub status: Option<i32>,
+    /// Current winners in label order, as returned by images_from_android_rows.
+    pub winners: Option<Vec<Option<K>>>,
+}
+
+/// Android 2.26.43.72 MediaPollAssociationProvider callbacks for one parent.
+pub enum PollImageCallback<'a, K> {
+    /// FZn.Cw7 on the associated parent.
+    Remove,
+    /// FZn.CwC, with the caller's notification override.
+    Commit {
+        /// Request the parent update even without a status change.
+        force: bool,
+    },
+    /// FZn.CwD checks the supplied child's full key against current winners.
+    Refresh(&'a K),
+}
+
+/// Ordered local effects. No persistence or observer is invoked here.
+#[derive(Debug, Default, PartialEq, Eq)]
+pub struct PollImageEffects {
+    /// 0a2.A09(-1), then 0UG.A0P(45) and A0L when a chat is available.
+    pub update_parent: bool,
+    /// A later 0UG.A0P(-1) after clearing loaded data.
+    pub invalidated: bool,
+}
+
+impl<K> std::fmt::Debug for PollImageState<K> {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str("PollImageState([redacted])")
+    }
+}
+
+impl<K> std::fmt::Debug for PollImageCallback<'_, K> {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str("PollImageCallback([redacted])")
+    }
+}
+
+impl<K: PartialEq> PollImageState<K> {
+    /// Apply a callback to an Android poll. Supply the raw signed association
+    /// count (None for an empty cursor), never a count of matched labels.
+    /// Set image_child for a 1g4 child. Remove ignores both inputs.
+    pub fn apply(
+        &mut self,
+        poll: &AndroidPoll,
+        callback: PollImageCallback<'_, K>,
+        image_child: bool,
+        associations: Option<i32>,
+    ) -> PollImageEffects {
+        if matches!(callback, PollImageCallback::Remove) {
+            // FZn.Cw7 -> B20.A1A writes 100, leaving the cache alone.
+            self.status = Some(100);
+            return PollImageEffects::default();
+        }
+        // FZn.A00 only skips an explicit zero. DBc.A1J writes zero.
+        let completed = image_child
+            && self.status != Some(0)
+            && usize::try_from(associations.unwrap_or_default())
+                .is_ok_and(|n| n >= poll.options.len());
+        if completed {
+            self.status = Some(0);
+        }
+        let update_parent =
+            completed || matches!(callback, PollImageCallback::Commit { force: true });
+        // FZn.CwD runs this independently, even after A00 returned false.
+        let invalidated = matches!(callback, PollImageCallback::Refresh(key) if self.winners.as_ref().is_some_and(|slots| !slots.iter().flatten().any(|k| k==key)));
+        if invalidated {
+            self.winners = None;
+        }
+        PollImageEffects {
+            update_parent,
+            invalidated,
+        }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use PollImageCallback::{Commit, Refresh, Remove};
+
+    #[test]
+    fn association_counts_and_loaded_winners_are_independent() {
+        let poll = AndroidPoll {
+            version: 1,
+            name: "?".into(),
+            options: ["a", "b"]
+                .map(|name| AndroidPollOption {
+                    name: name.into(),
+                    hash: None,
+                    correct: false,
+                })
+                .to_vec(),
+            selectable_count: 1,
+            images: true,
+            quiz: false,
+            end_time_ms: None,
+            hide_participant_name: None,
+            allow_add_option: None,
+        };
+        let mut state = PollImageState {
+            status: None,
+            winners: Some(vec![Some(1), None]),
+        };
+        let quiet = PollImageEffects::default();
+        for count in [None, Some(-1), Some(1)] {
+            assert_eq!(state.apply(&poll, Refresh(&1), true, count), quiet);
+        }
+        assert_eq!(state.apply(&poll, Refresh(&1), false, Some(2)), quiet);
+        assert_eq!(state.status, None);
+        let both = state.apply(&poll, Refresh(&2), true, Some(2));
+        assert!(both.update_parent && both.invalidated);
+        assert_eq!(state.status, Some(0));
+        assert!(state.winners.is_none());
+        assert_eq!(state.apply(&poll, Refresh(&2), true, Some(3)), quiet);
+        state.winners = Some(vec![]);
+        let missing = state.apply(&poll, Refresh(&2), false, None);
+        assert!(!missing.update_parent && missing.invalidated);
+        assert!(
+            state
+                .apply(&poll, Commit { force: true }, false, None)
+                .update_parent
+        );
+        state.winners = Some(vec![Some(1), Some(1)]);
+        assert_eq!(state.apply(&poll, Remove, true, Some(3)), quiet);
+        assert_eq!(state.status, Some(100));
+        assert!(
+            state
+                .apply(&poll, Commit { force: false }, true, Some(3))
+                .update_parent
+        );
+        assert_eq!(state.status, Some(0));
+        assert_eq!(state.winners, Some(vec![Some(1), Some(1)]));
+    }
+}
