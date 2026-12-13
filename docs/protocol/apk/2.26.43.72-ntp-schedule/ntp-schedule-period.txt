@@ -1,0 +1,46 @@
+# APK-derived structural disassembly: LX/Km7;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A01(VJJ) flags=0x11 registers=14
+  # full signature: LX/Km7;->A01(JJ)V
+  0000..0006 op=17 const-wide/32 v2, #0xdbba0
+  0006..000a op=31 cmp-long v0, v10, v2
+  000a..000e op=3b if-gez v0, +0xd
+  000e..0014 op=71 invoke-static {}, LX/Km9;->A00()LX/Km9;
+  0014..0016 op=0c move-result-object v4
+  0016..001a op=62 sget-object v1, LX/Km7;->A0P:Ljava/lang/String;
+  001a..001e op=1a const-string v0, "Interval duration lesser than minimum allowed value; Changed to 900000"
+  001e..0024 op=6e invoke-virtual {v4, v1, v0}, LX/Km9;->A05(Ljava/lang/String;Ljava/lang/String;)V
+  0024..0028 op=31 cmp-long v0, v10, v2
+  0028..002c op=3a if-ltz v0, +0x3
+  002c..002e op=04 move-wide v2, v10
+  002e..0032 op=5a iput-wide v2, v9, LX/Km7;->A06:J
+  0032..0038 op=17 const-wide/32 v1, #0x493e0
+  0038..003a op=04 move-wide v3, v12
+  003a..003e op=31 cmp-long v0, v12, v1
+  003e..0042 op=3b if-gez v0, +0xd
+  0042..0048 op=71 invoke-static {}, LX/Km9;->A00()LX/Km9;
+  0048..004a op=0c move-result-object v2
+  004a..004e op=62 sget-object v1, LX/Km7;->A0P:Ljava/lang/String;
+  004e..0052 op=1a const-string v0, "Flex duration lesser than minimum allowed value; Changed to 300000"
+  0052..0058 op=6e invoke-virtual {v2, v1, v0}, LX/Km9;->A05(Ljava/lang/String;Ljava/lang/String;)V
+  0058..005c op=53 iget-wide v1, v9, LX/Km7;->A06:J
+  005c..0060 op=31 cmp-long v0, v12, v1
+  0060..0064 op=3d if-lez v0, +0x11
+  0064..006a op=71 invoke-static {}, LX/Km9;->A00()LX/Km9;
+  006a..006c op=0c move-result-object v2
+  006c..0070 op=62 sget-object v1, LX/Km7;->A0P:Ljava/lang/String;
+  0070..0074 op=1a const-string v0, "Flex duration greater than interval duration; Changed to "
+  0074..007a op=71 invoke-static {v10, v11, v0}, LX/2LA;->A0o(JLjava/lang/String;)Ljava/lang/String;
+  007a..007c op=0c move-result-object v0
+  007c..0082 op=6e invoke-virtual {v2, v1, v0}, LX/Km9;->A05(Ljava/lang/String;Ljava/lang/String;)V
+  0082..0088 op=17 const-wide/32 v5, #0x493e0
+  0088..008c op=53 iget-wide v7, v9, LX/Km7;->A06:J
+  008c..0092 op=77 invoke-static/range {v3..v8}, LX/0HS;->A05(JJJ)J
+  0092..0094 op=0b move-result-wide v0
+  0094..0098 op=5a iput-wide v0, v9, LX/Km7;->A04:J
+  0098..009a op=0e return-void
+  # exception table: 0 try range(s)
+.end method

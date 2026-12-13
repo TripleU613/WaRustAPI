@@ -19808,6 +19808,14 @@
                     "default": 0,
                     "description": "Stop after this many seconds; zero waits for Ctrl-C"
                   },
+                  "ntp_server": {
+                    "type": "string",
+                    "description": "Optional NTP hostname or IP. Enables UDP port 123 only for this listener. Uses a 12-hour repeat and property 170 to select initial sync and flex timing.",
+                    "x-cli": "listen --ntp-server HOST",
+                    "x-transport": ["cli"],
+                    "x-live": false,
+                    "x-library": ["whatsapp_api::transport::clock::run_ntp_schedule"]
+                  },
                   "send_outbox": {
                     "type": "boolean",
                     "description": "Also transmit every eligible queued outbox intent, from any namespace, during this session. Inspect `outbox-pending` first."

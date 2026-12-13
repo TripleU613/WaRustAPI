@@ -246,6 +246,9 @@ enum Cmd {
         /// namespace, during this session. Inspect `outbox-pending` first.
         #[arg(long)]
         send_outbox: bool,
+        /// Enable periodic UDP status clock synchronization with this NTP hostname or IP.
+        #[arg(long)]
+        ntp_server: Option<String>,
     },
     /// List queued outbox intents that `listen --send-outbox` would transmit (offline).
     #[cfg(feature = "experimental-transport")]
@@ -2052,10 +2055,18 @@ async fn run(cli: Cli) -> Result<(), Error> {
             allow_live_request,
             seconds,
             send_outbox,
+            ntp_server,
         } => {
             let config = cli.config_path(config.as_ref(), None)?;
-            transport_receive::listen(&cli, &config, *allow_live_request, *seconds, *send_outbox)
-                .await
+            transport_receive::listen(
+                &cli,
+                &config,
+                *allow_live_request,
+                *seconds,
+                *send_outbox,
+                ntp_server.as_deref(),
+            )
+            .await
         }
         #[cfg(feature = "experimental-transport")]
         Cmd::OutboxPending => transport_receive::outbox_pending(&cli),

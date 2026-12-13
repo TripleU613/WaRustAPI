@@ -261,7 +261,7 @@ this clock. Historical stanza estimates do not set it. The separate
 server clock used for token scheduling is unchanged. `clock-inspect`
 reports `status_ntp_active` separately from server clock provenance.
 
-**Unknown.** Automatic scheduling, live synchronization and
+**Unknown.** Live synchronization and
 Android process lifetime equivalence across multiple store opens.
 
 ### NTP acquisition
@@ -292,5 +292,33 @@ when the property is unavailable. These are local choices. Correlation
 does not authenticate NTP. The loopback test rejects a mismatched echo,
 then accepts a correlated reply and checks the guard after reopening.
 
-**Unknown.** Android background scheduling, installed system configuration,
+**Unknown.** Installed system configuration,
 live server compatibility and the effective property on a given device.
+
+### Periodic NTP scheduling
+
+**Confirmed, Android 2.26.43.72.** The [scheduler trace](apk/2.26.43.72-ntp-schedule/)
+shows Eoc.A05 003a..004e testing property 170. When enabled it cancels
+the alarm, schedules named work with 43,200,000 and 21,600,000 ms
+(0098..0104), then calls Djl.A00 (0274..0286). Km7.A01 0000..0098
+distinguishes period and flex. When disabled, Eoc.A05 01ce..020a cancels
+the named work. At 0258..0270 the alarm starts at elapsed time plus
+12 hours and repeats inexactly at 12 hours. Eoc.A08 002c..0040 dispatches
+the alarm to Djl.A00. Both Djl.A00 0060..006a and NtpSyncWorker.A0D
+0018..001e call EYi.A00. Its six-hour guard applies to both routes.
+
+**Inferred Rust mapping, offline and loopback.** `listen --ntp-server HOST`
+opts in to UDP port 123 while the listener runs. Without the flag the
+listener makes no NTP request. The library future is `clock::run_ntp_schedule`.
+An absent property selects the alarm path. The worker path starts immediately
+and chooses the beginning of each flex window, at hours 6, 18, 30 and so on.
+The alarm path starts at hour 12. Missed intervals coalesce. The listener
+drops the timer and any outstanding exchange on exit. Sync failures leave
+the listener running. Account ownership is checked before acquisition and
+again before committing the offset and guard. A loopback test replaces the
+account while the response is outstanding and checks that neither record
+is written. Paused-time tests exercise both schedules and cancellation.
+
+**Unknown.** Android's exact launch time within the window, OS wakeups,
+scheduler persistence and live property values. Rust starts a fresh
+schedule per listener and does not install an operating-system service.

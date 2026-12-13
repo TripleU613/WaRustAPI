@@ -109,6 +109,7 @@ Usage: whatsapp-cli listen [OPTIONS]...
 | --allow-live-request | ALLOW_LIVE_REQUEST | no |  |  | `true`, `false` |  |
 | --seconds | SECONDS | no | `0` |  |  | Stop after this many seconds; zero waits for Ctrl-C |
 | --send-outbox | SEND_OUTBOX | no |  |  | `true`, `false` | Also transmit every eligible queued outbox intent, from any namespace, during this session. Inspect `outbox-pending` first |
+| --ntp-server | NTP_SERVER | no |  |  |  | Enable periodic UDP status clock synchronization with this NTP hostname or IP |
 
 ## whatsapp-cli outbox-pending
 

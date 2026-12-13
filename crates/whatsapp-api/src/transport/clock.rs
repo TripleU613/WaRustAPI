@@ -2,8 +2,8 @@
 //!
 //! APK 37.71 08B.A04/A07, 0iS.A12/A0y and 1Qt.A02 establish
 //! login/server-ping clock inputs, elapsed baseline and persisted wall offset.
-//! See docs/protocol/token-clock-producers.md. Scheduled NTP acquisition and
-//! token refresh remain unported. Historical message/receipt samples remain
+//! See docs/protocol/token-clock-producers.md. Listener NTP scheduling is opt-in.
+//! Token refresh remains separate. Historical message/receipt samples remain
 //! explicitly inferred fallback only; absent samples never invent an offset.
 use crate::{
     Result,
@@ -115,7 +115,19 @@ mod acquire;
     feature = "experimental-noise",
     feature = "experimental-transport"
 ))]
+mod schedule;
+#[cfg(all(
+    feature = "experimental-signal-crypto",
+    feature = "experimental-noise",
+    feature = "experimental-transport"
+))]
 pub use acquire::{SyncOutcome, sync_ntp};
+#[cfg(all(
+    feature = "experimental-signal-crypto",
+    feature = "experimental-noise",
+    feature = "experimental-transport"
+))]
+pub use schedule::run_ntp_schedule;
 pub(super) mod ntp;
 pub use ntp::{record_ntp_offset, status_now};
 pub(crate) fn opening_sample() -> (i64, Option<i64>) {

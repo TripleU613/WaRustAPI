@@ -103,7 +103,30 @@ pub async fn sync_ntp(store: &ProtocolStore, host: &str) -> Result<SyncOutcome> 
 }
 
 async fn sync(store: &ProtocolStore, host: &str, port: u16) -> Result<SyncOutcome> {
-    let generation = store.generation();
+    sync_for(store, host, port, owner(store)?).await
+}
+
+pub(super) fn owner(store: &ProtocolStore) -> Result<[u8; 32]> {
+    store.read(|tx| {
+        crate::transport::account_authority::fingerprint(
+            tx.generation(),
+            crate::session::AccountRecord::load(tx)?.as_ref(),
+        )
+    })
+}
+
+pub(super) async fn sync_for(
+    store: &ProtocolStore,
+    host: &str,
+    port: u16,
+    expected: [u8; 32],
+) -> Result<SyncOutcome> {
+    if owner(store)? != expected {
+        return Err(Error::invalid(
+            "clock",
+            "account changed before synchronization",
+        ));
+    }
     if store.read(|tx| Ok(recent(tx.get_json(Table::Checkpoints, LAST, 1)?, sample()?)))? {
         return Ok(SyncOutcome::Recent);
     }
@@ -117,7 +140,11 @@ async fn sync(store: &ProtocolStore, host: &str, port: u16) -> Result<SyncOutcom
             continue;
         };
         return store.write(|tx| {
-            if tx.generation() != generation {
+            if crate::transport::account_authority::fingerprint(
+                tx.generation(),
+                crate::session::AccountRecord::load_in_write(tx)?.as_ref(),
+            )? != expected
+            {
                 return Err(Error::invalid(
                     "clock",
                     "account changed during synchronization",
@@ -217,6 +244,46 @@ mod tests {
         assert_eq!(
             sync(&store, "127.0.0.1", port).await.unwrap(),
             SyncOutcome::Recent
+        );
+    }
+    #[cfg(any(target_os = "linux", target_os = "android"))]
+    #[tokio::test]
+    async fn ntp_replacement_while_waiting_does_not_adopt_reply() {
+        let dir = tempfile::tempdir().unwrap();
+        let store = super::super::tests::open(&dir);
+        let socket = UdpSocket::bind("127.0.0.1:0").await.unwrap();
+        let port = socket.local_addr().unwrap().port();
+        let previous = owner(&store).unwrap();
+        let serve = async {
+            let mut request = [0; 48];
+            let (_, peer) = timeout(Duration::from_secs(5), socket.recv_from(&mut request))
+                .await
+                .unwrap()
+                .unwrap();
+            store
+                .write(|tx| crate::session::AccountRecord::default().save(tx))
+                .unwrap();
+            let mut reply = [0; 48];
+            reply[0] = 0x1c;
+            reply[1] = 2;
+            for stamp in reply[24..].as_chunks_mut::<8>().0 {
+                stamp.copy_from_slice(&request[40..]);
+            }
+            socket.send_to(&reply, peer).await.unwrap();
+        };
+        let (result, ()) = tokio::join!(sync_for(&store, "127.0.0.1", port, previous), serve);
+        assert!(
+            result
+                .unwrap_err()
+                .to_string()
+                .contains("account changed during synchronization")
+        );
+        assert!(!super::super::inspect(&store).unwrap().status_ntp_active);
+        assert!(
+            store
+                .read(|tx| tx.get(Table::Checkpoints, LAST, 1))
+                .unwrap()
+                .is_none()
         );
     }
 }

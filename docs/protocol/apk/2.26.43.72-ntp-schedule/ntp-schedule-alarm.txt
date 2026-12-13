@@ -1,0 +1,93 @@
+# APK-derived structural disassembly: LX/Eoc;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A08(VL) flags=0x1 registers=8
+  # full signature: LX/Eoc;->A08(Landroid/content/Intent;)V
+  0000..0004 op=20 instance-of v0, v6, LX/Djn;
+  0004..0008 op=38 if-eqz v0, +0x9
+  0008..000a op=07 move-object v0, v6
+  000a..000e op=1f check-cast v0, LX/Djn;
+  000e..0014 op=71 invoke-static {v7, v0}, LX/Djn;->A00(Landroid/content/Intent;LX/Djn;)V
+  0014..0016 op=0e return-void
+  0016..001a op=20 instance-of v0, v6, LX/Djo;
+  001a..001e op=38 if-eqz v0, +0x9
+  001e..0020 op=07 move-object v0, v6
+  0020..0024 op=1f check-cast v0, LX/Djo;
+  0024..002a op=71 invoke-static {v7, v0}, LX/Djo;->A00(Landroid/content/Intent;LX/Djo;)V
+  002a..002c op=0e return-void
+  002c..0030 op=20 instance-of v0, v6, LX/Djl;
+  0030..0034 op=38 if-eqz v0, +0x9
+  0034..0036 op=07 move-object v0, v6
+  0036..003a op=1f check-cast v0, LX/Djl;
+  003a..0040 op=71 invoke-static {v7, v0}, LX/Djl;->A00(Landroid/content/Intent;LX/Djl;)V
+  0040..0042 op=0e return-void
+  0042..0046 op=20 instance-of v0, v6, LX/Djk;
+  0046..004a op=38 if-eqz v0, +0x63
+  004a..004c op=07 move-object v5, v6
+  004c..0050 op=1f check-cast v5, LX/Djk;
+  0050..0056 op=71 invoke-static {}, Landroid/os/SystemClock;->elapsedRealtime()J
+  0056..0058 op=0b move-result-wide v3
+  0058..005c op=61 sget-wide v0, LX/Djk;->A03:J
+  005c..005e op=bc sub-long/2addr v3, v0
+  005e..0064 op=17 const-wide/32 v1, #0x1b7740
+  0064..0068 op=31 cmp-long v0, v3, v1
+  0068..006c op=3b if-gez v0, +0x8
+  006c..0070 op=1a const-string v0, "HourlyCronAction; too soon, skipping..."
+  0070..0076 op=71 invoke-static {v0}, Lcom/whatsapp/infra/logging/Log;->i(Ljava/lang/String;)V
+  0076..0078 op=0e return-void
+  0078..007c op=1a const-string v0, "HourlyCronAction; executing hourly cron"
+  007c..0082 op=71 invoke-static {v0}, Lcom/whatsapp/infra/logging/Log;->i(Ljava/lang/String;)V
+  0082..0086 op=54 iget-object v0, v5, LX/Djk;->A00:LX/00x;
+  0086..008c op=72 invoke-interface {v0}, LX/00x;->get()Ljava/lang/Object;
+  008c..008e op=0c move-result-object v4
+  008e..0092 op=1f check-cast v4, LX/ERX;
+  0092..0096 op=54 iget-object v0, v4, LX/ERX;->A01:Ljava/util/Set;
+  0096..009c op=72 invoke-interface {v0}, Ljava/util/Set;->iterator()Ljava/util/Iterator;
+  009c..009e op=0c move-result-object v2
+  009e..00a4 op=72 invoke-interface {v2}, Ljava/util/Iterator;->hasNext()Z
+  00a4..00a6 op=0a move-result v0
+  00a6..00aa op=38 if-eqz v0, +0x2c
+  00aa..00b0 op=72 invoke-interface {v2}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+  00b0..00b2 op=0c move-result-object v3
+  00b2..00b6 op=1f check-cast v3, LX/0Nc;
+  00b6..00bc op=72 invoke-interface {v3}, LX/0Nc;->Bzo()V
+  00bc..00c0 op=54 iget-object v0, v4, LX/ERX;->A00:LX/05a;
+  00c0..00c6 op=71 invoke-static {v0}, LX/05a;->A03(LX/05a;)Ljava/lang/Object;
+  00c6..00c8 op=0c move-result-object v1
+  00c8..00cc op=1f check-cast v1, LX/EfO;
+  00cc..00d2 op=72 invoke-interface {v3}, LX/0Nc;->getTag()Ljava/lang/String;
+  00d2..00d4 op=0c move-result-object v0
+  00d4..00da op=6e invoke-virtual {v1, v0}, LX/EfO;->A00(Ljava/lang/String;)V
+  00da..00dc op=28 goto -0x1e
+  00dc..00de op=0d move-exception v2
+  00de..00e2 op=54 iget-object v0, v4, LX/ERX;->A00:LX/05a;
+  00e2..00e8 op=71 invoke-static {v0}, LX/05a;->A03(LX/05a;)Ljava/lang/Object;
+  00e8..00ea op=0c move-result-object v1
+  00ea..00ee op=1f check-cast v1, LX/EfO;
+  00ee..00f4 op=72 invoke-interface {v3}, LX/0Nc;->getTag()Ljava/lang/String;
+  00f4..00f6 op=0c move-result-object v0
+  00f6..00fc op=6e invoke-virtual {v1, v0, v2}, LX/EfO;->A01(Ljava/lang/String;Ljava/lang/Exception;)V
+  00fc..00fe op=27 throw v2
+  00fe..0104 op=71 invoke-static {}, Landroid/os/SystemClock;->elapsedRealtime()J
+  0104..0106 op=0b move-result-wide v0
+  0106..010a op=68 sput-wide v0, LX/Djk;->A03:J
+  010a..010c op=0e return-void
+  010c..0110 op=20 instance-of v0, v6, LX/Djm;
+  0110..0114 op=38 if-eqz v0, +0x9
+  0114..0116 op=07 move-object v0, v6
+  0116..011a op=1f check-cast v0, LX/Djm;
+  011a..0120 op=71 invoke-static {v7, v0}, LX/Djm;->A00(Landroid/content/Intent;LX/Djm;)V
+  0120..0122 op=0e return-void
+  0122..0124 op=07 move-object v0, v6
+  0124..0128 op=1f check-cast v0, LX/Djj;
+  0128..012c op=54 iget-object v0, v0, LX/Djj;->A00:Lcom/google/common/base/Optional;
+  012c..0132 op=6e invoke-virtual {v0}, Lcom/google/common/base/Optional;->get()Ljava/lang/Object;
+  0132..0136 op=1a const-string v0, "clearAwayMessagesTable"
+  0136..013c op=71 invoke-static {v0}, LX/2L6;->A18(Ljava/lang/String;)Ljava/lang/NullPointerException;
+  013c..013e op=0c move-result-object v0
+  013e..0140 op=27 throw v0
+  # exception table: 1 try range(s)
+  # catch Ljava/lang/Exception; code_units 005b..006e -> 006e
+.end method

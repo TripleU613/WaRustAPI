@@ -282,6 +282,7 @@ pub(super) async fn listen(
     allow_live: bool,
     seconds: u64,
     send_outbox: bool,
+    ntp_server: Option<&str>,
 ) -> Result<(), Error> {
     if !allow_live {
         return Err(Error::invalid("listen", "requires --allow-live-request"));
@@ -329,6 +330,14 @@ pub(super) async fn listen(
         );
     }
     let ended = tokio::select! {
+        _ = async {
+            if let Some(host) = ntp_server
+                && whatsapp_api::transport::clock::run_ntp_schedule(client.store(), host).await.is_err()
+            {
+                eprintln!("listen: status clock schedule stopped");
+            }
+            std::future::pending::<()>().await;
+        } => unreachable!(),
         _ = async {
             loop {
                 // Connecting/Backoff are transient reconnect states; only a
@@ -3126,8 +3135,8 @@ pub(super) async fn lab_pair(
         ticket.local_id
     );
     let (ra, rb) = tokio::join!(
-        listen(&a, &cfg_a, true, seconds, true),
-        listen(&b, &cfg_b, true, seconds, false)
+        listen(&a, &cfg_a, true, seconds, true, None),
+        listen(&b, &cfg_b, true, seconds, false, None)
     );
     if let Err(e) = &ra {
         println!("lab-pair: sender session ended with error: {e}");

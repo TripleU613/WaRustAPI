@@ -1,0 +1,38 @@
+{
+  "inventory.json": {
+    "bytes": 2741,
+    "sha256": "362fcbfe5a062331bf8c4ee4c0eb6b616ee57b7a34d020c1a8b631aa9740a13a"
+  },
+  "manifest.json": {
+    "bytes": 1000,
+    "sha256": "af9eafff8b7060c2d4513d4adb98ec0d35c98c8b86dcf2b4ab47a31ae8fd25ef"
+  },
+  "ntp-schedule-action.txt": {
+    "bytes": 3447,
+    "sha256": "b867c6a129aaccf65a343979edf6e5f675f192e703177a37020b8062b63b48d0"
+  },
+  "ntp-schedule-alarm.txt": {
+    "bytes": 4954,
+    "sha256": "e7b9a5cc9c80e6eb288197de38115521cf79cedcc099f0a92deab09fd5dff293"
+  },
+  "ntp-schedule-period.txt": {
+    "bytes": 2531,
+    "sha256": "130f65af17d7426e32a4081a80e596043f38a3c787b4929ea5762862c16c410e"
+  },
+  "ntp-schedule-setup.txt": {
+    "bytes": 10044,
+    "sha256": "c622217fb71c76871b81b7cb0aa8cc9e674735ba207d98fd57b5919cf12ff8ea"
+  },
+  "ntp-schedule-worker.txt": {
+    "bytes": 1307,
+    "sha256": "270021c064fc1c31b121d03f965a31a8c2c8b7a1c55b74ba7f709facdfefc13f"
+  },
+  "targets.json": {
+    "bytes": 1733,
+    "sha256": "02b833545baad980ef12343095659b18673f3973c1805350372ffa27165c4688"
+  },
+  "tokens.json": {
+    "bytes": 23020,
+    "sha256": "eb23b56ce46354e68e6c09f38d69e568e8c3a7c012bc02450e15454531cb002a"
+  }
+}

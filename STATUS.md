@@ -1,3 +1,5 @@
+**Periodic status clock (2026-12-13, offline).** `listen --ntp-server HOST` enables listener-scoped NTP scheduling. [Android alarm and work branches](docs/protocol/status-context.md#periodic-ntp-scheduling).
+
 **NTP acquisition (2026-12-13, loopback).** Explicit `clock-sync` acquires a status clock offset over UDP. [APK trace, guard and limits](docs/protocol/status-context.md#ntp-acquisition).
 
 **Status clock (2026-12-13, offline).** The recent view and revocation cleanup prefer a host-supplied NTP baseline. `clock-inspect` reports whether it is active. [Cache admission and limits](docs/protocol/status-context.md#status-clock-selection).

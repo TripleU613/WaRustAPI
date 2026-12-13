@@ -1,0 +1,62 @@
+{
+  "ntp-schedule-action": {
+    "class": "LX/Djl;",
+    "file": "ntp-schedule-action.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A00",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/clock/schedule.rs"
+    ]
+  },
+  "ntp-schedule-alarm": {
+    "class": "LX/Eoc;",
+    "file": "ntp-schedule-alarm.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A08",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/clock/schedule.rs"
+    ]
+  },
+  "ntp-schedule-period": {
+    "class": "LX/Km7;",
+    "file": "ntp-schedule-period.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A01",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/clock/schedule.rs"
+    ]
+  },
+  "ntp-schedule-setup": {
+    "class": "LX/Eoc;",
+    "file": "ntp-schedule-setup.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A05",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/clock/schedule.rs"
+    ]
+  },
+  "ntp-schedule-worker": {
+    "class": "Lcom/whatsapp/infra/ntp/workers/NtpSyncWorker;",
+    "file": "ntp-schedule-worker.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0D",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/clock/schedule.rs"
+    ]
+  }
+}
