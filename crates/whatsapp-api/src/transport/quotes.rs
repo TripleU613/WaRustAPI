@@ -460,11 +460,8 @@ mod saved {
         let Ok(tags) = crate::signal::payload_fields(payload) else {
             return conversation("");
         };
-        if !tags.iter().any(|tag| {
-            matches!(
-                tag,
-                3 | 6 | 7 | 8 | 9 | 25 | 26 | 30 | 42 | 45 | 66 | 77 | 86 | 129
-            ) || quote_wrapper(*tag)
+        if !tags.iter().any(|&tag| {
+            matches!(tag, 3 | 6 | 7 | 8 | 9 | 18 | 66) || attachment(tag) || quote_wrapper(tag)
         }) {
             return strip_message_context(payload);
         }
@@ -513,6 +510,33 @@ mod saved {
         Some(out)
     }
 
+    // DiW.dynamicMethod (2.26.43.72), including DhK versions
+    // 1, 2, 3, 5 and 6. Version 4 uses the wrapper path below.
+    fn attachment(tag: u32) -> bool {
+        matches!(
+            tag,
+            4 | 5
+                | 13
+                | 25
+                | 26
+                | 30
+                | 36
+                | 38
+                | 42
+                | 45
+                | 49
+                | 60
+                | 64
+                | 75
+                | 77
+                | 86
+                | 111
+                | 119
+                | 122
+                | 129
+        )
+    }
+
     // Android 2.26.43.72 F3d.A0B 0526..09ee. Each DXv contains a
     // DiW in field 1. Do not pass an unsupported child through as raw bytes.
     fn quote_wrapper(tag: u32) -> bool {
@@ -553,6 +577,8 @@ mod saved {
         let inner = unwrap(payload)?;
         let tag = root(inner)?;
         match kind {
+            // FOy.CR7 reads the V4 poll through DXv.message -> DiW.49.
+            93 if tag != 49 => return None,
             53 if tag != 7 => return None,
             85 | 90 if tag != 3 => return None,
             101 | 106 if !matches!(tag, 1 | 3 | 6 | 8 | 9 | 66) => return None,
@@ -590,7 +616,7 @@ mod saved {
                 Some(result)
             }
             3 | 7 | 8 | 9 | 66 => media_snapshot(payload, kind, depth),
-            25 | 26 | 30 | 42 | 45 | 77 | 86 | 129 => attachment_snapshot(payload, kind, depth),
+            _ if attachment(kind) => attachment_snapshot(payload, kind, depth),
             _ if quote_wrapper(kind) => wrapped_snapshot(payload, kind, depth),
             _ => None,
         }
@@ -737,6 +763,7 @@ mod saved {
                 (Header, 3) => media_body(child()?, 7, depth)?,
                 (Header, 4) => media_body(child()?, 3, depth)?,
                 (Header, 7) => media_body(child()?, 9, depth)?,
+                (Header, 8) | (Title | Buttons, 5) => attachment_body(child()?, 5, depth)?,
                 (Header, 9) => attachment_body(child()?, 30, depth)?,
                 (Footer, 2) => media_body(child()?, 8, depth)?,
                 _ => {
@@ -778,6 +805,34 @@ mod saved {
             let (n, w) = decode_key(&mut body).ok()?;
             skip_field(w, n, &mut body, DecodeContext::default()).ok()?;
             let child = match (kind, n) {
+                // DhQ.6 isLive. Reject a true marker even if later overwritten.
+                (5, 6) => {
+                    let mut value = start;
+                    decode_key(&mut value).ok()?;
+                    if w != prost::encoding::WireType::Varint
+                        || prost::encoding::decode_varint(&mut value).ok()? != 0
+                    {
+                        return None;
+                    }
+                    kept.extend_from_slice(&start[..start.len() - body.len()]);
+                    continue;
+                }
+                // DhK.dynamicMethod (2.26.43.72) encKey and correctAnswer.
+                // Never propagate either into a saved poll preview.
+                (49 | 60 | 64 | 111 | 119, 1 | 8) => continue,
+                (49 | 60 | 64 | 111 | 119, 5) => clean_context(field(start, n)?, depth)?,
+                // Dd9.2 repeats DeT. Process just this occurrence.
+                (13, 2) => {
+                    attachment_body(field(&start[..start.len() - body.len()], n)?, 4, depth)?
+                }
+                // Dhg.token, DhP.joinLink and DhX call link/cover handle.
+                (38, 9) | (75, 6) | (122, 9 | 10) => continue,
+                // FOx.CR7 01a8 reads a nested DhQ, including its own context.
+                (75, 5) => attachment_body(field(start, n)?, 5, depth)?,
+                // DeT, DhQ, Dd9, Dhg, BOY, DhP and DhX descriptors (2.26.43.72).
+                (4 | 5 | 13 | 38, 17) | (36, 8) | (75 | 122, 1) => {
+                    clean_context(field(start, n)?, depth)?
+                }
                 // Sticker and archive transport fields. Drop every occurrence.
                 (26, 1 | 3 | 4 | 8 | 10) | (86, 7 | 8 | 9 | 13 | 15 | 17) => continue,
                 // BOW.product, catalog and context (F3d.A04).
@@ -999,6 +1054,120 @@ mod tests {
             assert_eq!(strip_message_context(&bad), conversation(""));
             assert_eq!(saved_quote(&bad), conversation(""));
         }
+    }
+
+    #[test]
+    fn order_and_calendar_snapshots_preserve_display_fields_by_descriptor() {
+        fn pack(tag: u32, b: &[u8]) -> Vec<u8> {
+            let mut out = Vec::new();
+            prost::encoding::bytes::encode(tag, &b.to_vec(), &mut out);
+            out
+        }
+        for (tag, context, title, hidden) in [
+            (36, 8, 1, &[][..]),
+            (38, 17, 7, &[9]),
+            (75, 1, 3, &[6]),
+            (122, 1, 3, &[9, 10]),
+        ] {
+            let label = pack(title, b"label");
+            let mut raw = label.clone();
+            for &n in hidden {
+                raw.extend(pack(n, b"SECRET"));
+            }
+            raw.extend(pack(context, &pack(74, b"SECRET")));
+            let expected = pack(tag, &[label, pack(context, b"")].concat());
+            assert_eq!(saved_quote(&pack(tag, &raw)), expected);
+            assert_eq!(saved_quote(&expected), expected);
+        }
+        let event = |ctx: &[u8]| pack(75, &pack(5, &pack(17, ctx)));
+        assert_eq!(saved_quote(&event(&pack(27, b"SECRET"))), event(b""));
+        assert_eq!(
+            saved_quote(&pack(75, &pack(5, b"\x30\x01"))),
+            conversation("")
+        );
+    }
+
+    #[test]
+    fn contact_and_location_quotes_preserve_order_and_drop_unsafe_contexts() {
+        fn pack(tag: u32, b: &[u8]) -> Vec<u8> {
+            let mut out = Vec::new();
+            prost::encoding::bytes::encode(tag, &b.to_vec(), &mut out);
+            out
+        }
+        let card = |name: &[u8], secret: bool| {
+            let ctx = if secret {
+                pack(27, b"SECRET")
+            } else {
+                Vec::new()
+            };
+            [pack(16, name), pack(17, &ctx)].concat()
+        };
+        let bundle = |secret: bool| {
+            pack(
+                13,
+                &[pack(2, &card(b"A", secret)), pack(2, &card(b"B", secret))].concat(),
+            )
+        };
+        assert_eq!(saved_quote(&bundle(true)), bundle(false));
+        assert_eq!(
+            saved_quote(&pack(4, &card(b"A", true))),
+            pack(4, &card(b"A", false))
+        );
+        let point = |ctx: &[u8]| pack(5, &[pack(3, b"place"), pack(17, ctx)].concat());
+        assert_eq!(saved_quote(&point(&pack(74, b"SECRET"))), point(b""));
+        let live = b"\x30\x01\x30\x00";
+        for msg in [
+            pack(5, live),
+            pack(18, b"live"),
+            pack(42, &pack(5, live)),
+            pack(45, &pack(1, &pack(8, live))),
+            pack(25, &pack(4, &pack(5, live))),
+        ] {
+            assert_eq!(saved_quote(&msg), conversation(""));
+        }
+    }
+
+    #[test]
+    fn poll_snapshots_remove_both_secret_locations_and_quiz_answers() {
+        fn pack(tag: u32, b: &[u8]) -> Vec<u8> {
+            let mut out = Vec::new();
+            prost::encoding::bytes::encode(tag, &b.to_vec(), &mut out);
+            out
+        }
+        let title = pack(2, b"vote");
+        let option = pack(3, &pack(1, b"choice"));
+        let key = pack(1, b"SECRET");
+        let raw = [
+            key.clone(),
+            title.clone(),
+            option.clone(),
+            key,
+            pack(5, &pack(27, b"SECRET")),
+            pack(8, &pack(1, b"choice")),
+        ]
+        .concat();
+        let display = [title, option, pack(5, b"")].concat();
+        for version in [49, 60, 64, 93, 111, 119] {
+            let envelope = |body: &[u8]| {
+                if version == 93 {
+                    pack(93, &pack(1, &pack(49, body)))
+                } else {
+                    pack(version, body)
+                }
+            };
+            let msg = [envelope(&raw), pack(35, &pack(3, b"SECRET"))].concat();
+            assert_eq!(saved_quote(&msg), envelope(&display));
+            let reply = reply_payload("ok", "ID", "1@lid", msg);
+            assert_eq!(
+                decode(&saved_quote(&reply)).unwrap().quoted,
+                Some(envelope(&display))
+            );
+        }
+        assert_eq!(
+            saved_quote(&pack(93, &pack(1, &conversation("wrong")))),
+            conversation("")
+        );
+        assert_eq!(saved_quote(&pack(49, b"\x0a\x06x")), conversation(""));
     }
 
     #[test]

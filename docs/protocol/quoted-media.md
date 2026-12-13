@@ -159,6 +159,8 @@ rules applied when building that snapshot.
 | Ordinary media | [Audio](messaging-transport.md#saved-audio-quote-snapshots), [images, videos and documents](messaging-transport.md#saved-image-video-and-document-quotes), [video notes and wrappers](messaging-transport.md#wrapped-media-quotes) |
 | Stickers and music | [Sticker packs, audio and artwork](messaging-transport.md#sticker-and-music-quotes) |
 | Question pairs | [Both nested messages](questions.md#saved-question-pair-cleanup) |
+| Polls, contacts and locations | [Poll keys, individual cards and live location flags](#saved-polls-contact-cards-and-locations) |
+| Orders, lists and events | [Tokens, join links and nested event locations](#orders-lists-and-calendar-replies) |
 | Product and interactive cards | [Product and catalog images](product-cards.md#saved-product-replies), [headers, footers and carousels](product-cards.md#interactive-reply-snapshots) |
 | Templates, buttons and comments | [Alternate formats](template-menus.md#saved-template-replies), [menu headers and comment bodies](button-menus.md#saved-button-menus-and-comments) |
 
@@ -178,3 +180,44 @@ expiration attached to the original. An unsafe parent keeps the reference
 and participant with an empty preview. Tests exercise mixed roots, explicit
 zero, nonzero expiry and conflicting duplicate flags. **Unknown** whether
 Android displays the same fallback.
+
+## Saved polls, contact cards and locations
+
+**Confirmed static, Android 2.26.43.72.** [DhK.dynamicMethod](apk/2.26.43.72-android-polls/DhK-dynamicMethod.txt)
+at 0032 and 00ba places encKey at 1, contextInfo at 5 and correctAnswer
+at 8. The [creation reader](android-polls.md) uses this descriptor for
+all six versions. V4 wraps a V1 message at DiW.93 → DXv.1 → DiW.49.
+Removing only the outer DiW.35 context cannot remove the inner key.
+
+[Contact cards](contact-cards.md) use DeT.17 and Dd9.17 for context.
+Dd9.2 repeats DeT, so each card has an independent context.
+[Location](location.md) uses DhQ.17 and distinguishes isLive at 6 from
+the separate DiW.18 live location root. The same DhQ appears in
+[button](button-menus.md), [template](template-menus.md) and
+[interactive](interactive-menus.md) headers.
+
+**Observed offline.** Before cleanup a synthetic V1 quote retained
+two key occurrences, a nested shared secret and the quiz answer.
+
+**Inferred Rust policy.** Omit every poll key and answer while retaining
+title and option order. Clean each supported context recursively.
+Withhold live locations and malformed V4 wrappers. A later explicit
+false cannot override a true live marker. Static locations and contact
+details remain visible in the quote. **Unknown** whether Android applies
+the same exclusions or how the resulting preview displays on a handset.
+
+## Orders, lists and calendar replies
+
+**Confirmed static in Android 2.26.43.72.** The [order descriptor](order-messages.md)
+places the order token at 9 and context at 17. The [list descriptor](apk/2.26.43.72-menus/BOY.fields.txt)
+uses 8 for context. [Calendar events and invitations](calendar.md)
+both use 1 for context. DhP.6 contains the join link, while DhX.6 is
+a caption. DhX.9 and .10 contain the call link and cover handle.
+[FOx.CR7](apk/2.26.43.72-calendar/event.txt) at 01a8 reads DhP.5
+as a location message with its own context.
+
+**Inferred local policy.** For saved replies omit the order token,
+join links and invitation cover handle, retaining display fields. Apply
+ordinary location checks to the nested event location. Tests check field
+selection, repeated cleanup and live location suppression. **Unknown**
+whether Android applies equivalent exclusions to these replies.
