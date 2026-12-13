@@ -575,6 +575,24 @@ impl CallHistoryRow {
         Some(candidate)
     }
 
+    /// Secondary call detail in Android 2.26.43.72 CallLogActivityViewModel.A05.
+    /// The caller supplies property 0x4515 because saved rows omit it.
+    pub fn outcome_label(&self, property_4515: bool) -> Option<CallOutcomeLabel> {
+        use CallOutcomeLabel::*;
+        // A05 00fc..014c takes the duration branch even if details are missing.
+        if !self.key.from_me || matches!(self.result, 5 | 8 | 100) {
+            return None;
+        }
+        Some(match self.result {
+            2 => NotAnswered,                  // 02e0, 0x7f125333
+            3 => Unavailable,                  // 02c0, 0x7f125358
+            4 if property_4515 => NotAnswered, // 02ca..02e0
+            4 => Declined,                     // 02d6, 0x7f1252b4
+            7 => Failed,                       // 0136, 0x7f120bb6
+            _ => Canceled,                     // 0140, 0x7f120b47
+        })
+    }
+
     /// Numeric parts used by Android 2.26.43.72 CallLogActivityViewModel.A05.
     /// Missing details, negative durations and other result branches return None.
     pub fn display_duration(&self) -> Option<CallDuration> {
@@ -1019,6 +1037,58 @@ fn joined_call_lookup_selects_before_decoding_and_preserves_column_widths() {
             |_| panic!()
         )
         .is_err()
+    );
+}
+
+/// Semantic labels for the outgoing call detail line.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize)]
+#[serde(rename_all = "snake_case")]
+pub enum CallOutcomeLabel {
+    /// Result 2 or result 4 with property 0x4515 enabled.
+    NotAnswered,
+    /// Result 3.
+    Unavailable,
+    /// Result 4 with property 0x4515 disabled.
+    Declined,
+    /// Result 7.
+    Failed,
+    /// Fallback for other outgoing results without duration.
+    Canceled,
+}
+
+#[test]
+fn call_outcome_respects_direction_duration_and_decline_property() {
+    use CallOutcomeLabel::*;
+    let key = CallHistoryKey {
+        call_id: "fixture".into(),
+        user: "12345@lid".into(),
+        from_me: false,
+        transaction_id: 0,
+    };
+    let mut row = CallHistoryColumns::default().project(key, None, &[], |_| None);
+    row.local = None;
+    for (result, off, on) in [
+        (i32::MIN, Some(Canceled), Some(Canceled)),
+        (2, Some(NotAnswered), Some(NotAnswered)),
+        (3, Some(Unavailable), Some(Unavailable)),
+        (4, Some(Declined), Some(NotAnswered)),
+        (5, None, None),
+        (7, Some(Failed), Some(Failed)),
+        (8, None, None),
+        (100, None, None),
+        (i32::MAX, Some(Canceled), Some(Canceled)),
+    ] {
+        row.result = result;
+        for (enabled, expected) in [(false, off), (true, on)] {
+            row.key.from_me = false;
+            assert_eq!(row.outcome_label(enabled), None);
+            row.key.from_me = true;
+            assert_eq!(row.outcome_label(enabled), expected);
+        }
+    }
+    assert_eq!(
+        serde_json::to_string(&NotAnswered).unwrap(),
+        r#""not_answered""#
     );
 }
 

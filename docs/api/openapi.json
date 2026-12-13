@@ -2462,6 +2462,13 @@
       "description": "Evaluate incoming result, missed call and notification mode checks independently without modifying saved rows."
     },
     {
+      "symbol": "whatsapp_api::model::call_log::CallHistoryRow::outcome_label",
+      "x-cli": "events --matched-calls --json",
+      "x-transport": ["library", "cli"],
+      "x-live": false,
+      "description": "Select the outgoing detail label for a supplied property 0x4515. The CLI shows both possibilities. Incoming and duration rows return null."
+    },
+    {
       "symbol": "whatsapp_api::model::call_log::CallHistoryRow::display_duration",
       "x-cli": "events --matched-calls --json",
       "x-transport": ["library", "cli"],
@@ -16331,6 +16338,8 @@
               "display_call_type",
               "participant_sheet_code",
               "display_duration",
+              "outcome_4515_off",
+              "outcome_4515_on",
               "connected_participants",
               "participants_result_5_or_100",
               "group_checks",
@@ -16365,6 +16374,8 @@
               "result": {
                 "type": "integer"
               },
+              "outcome_4515_off": {"enum": [null, "not_answered", "unavailable", "declined", "failed", "canceled"], "description": "Outgoing detail with property 0x4515 disabled."},
+              "outcome_4515_on": {"enum": [null, "not_answered", "unavailable", "declined", "failed", "canceled"], "description": "Outgoing detail with property 0x4515 enabled."},
               "display_duration": {
                 "type": ["object", "null"],
                 "description": "Saved call duration parts. Absent higher units are null. Minutes and seconds retain zero after a higher unit.",

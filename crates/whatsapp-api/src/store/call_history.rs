@@ -146,6 +146,10 @@ pub struct MatchedCallSummary {
     pub participant_sheet_code: i32,
     /// Display parts from saved local seconds when applicable.
     pub display_duration: Option<crate::model::call_log::CallDuration>,
+    /// Outgoing detail with Android property 0x4515 disabled.
+    pub outcome_4515_off: Option<crate::model::call_log::CallOutcomeLabel>,
+    /// Outgoing detail with Android property 0x4515 enabled.
+    pub outcome_4515_on: Option<crate::model::call_log::CallOutcomeLabel>,
     /// Distinct participants with final result 5.
     pub connected_participants: usize,
     /// Distinct participants with final result 5 or 100.
@@ -199,6 +203,8 @@ impl MatchedCallSummary {
                     display_call_type: row.display_call_type(),
                     participant_sheet_code: row.participant_sheet_code(),
                     display_duration: row.display_duration(),
+                    outcome_4515_off: row.outcome_label(false),
+                    outcome_4515_on: row.outcome_label(true),
                     connected_participants,
                     participants_result_5_or_100,
                     group_checks,

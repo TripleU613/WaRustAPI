@@ -1,3 +1,5 @@
+**Outgoing call details (2026-12-13, offline).** [Matched calls](docs/protocol/call-log.md#outgoing-call-details) show both possible settings for the decline label. The active setting remains unknown.
+
 **Saved call duration (2026-12-13, offline).** [Local duration units](docs/protocol/call-log.md#saved-call-duration) are available in matched call summaries for Android results 5, 8 and 100. Localized wording remains unverified.
 
 **Call participant sheet (2026-12-13, offline).** [Saved call classification](docs/protocol/call-log.md#participant-sheet-classification) exposes the Android view model code in matched history summaries. Handset presentation remains unverified.

@@ -590,3 +590,25 @@ or when a negative duration fails the check. Rust leaves those rows readable.
 The diagnostic uses the local duration only and never substitutes a sender's
 reported duration. **Unknown on device.** Localized unit wording and whether
 the device rejects a corrupt negative row remain unverified.
+
+## Outgoing call details
+
+**Confirmed, Android 2.26.43.72.** In [CallLogActivityViewModel.A05](apk/2.26.43.72-call-duration/duration.txt)
+00fc–014c, results 5, 8 and 100 jump to duration before the direction check.
+For other results an incoming row jumps to null at 02ea. The outgoing branch
+selects the following default strings, checked with Android aapt2 dump resources.
+
+| Result | Resource | Text |
+|---|---|---|
+| 2 | 0x7f125333 | Not answered |
+| 3 | 0x7f125358 | Unavailable |
+| 4, property 0x4515 off | 0x7f1252b4 | Call declined |
+| 4, property 0x4515 on | 0x7f125333 | Not answered |
+| 7 | 0x7f120bb6 | Call failed |
+| Other outgoing without duration | 0x7f120b47 | Canceled |
+
+At 02ca–02e6 the property controls whether result 4 keeps the decline
+resource or falls through to the same resource as result 2.
+**Unknown.** The saved row does not establish the current property or visible
+handset text. The matched call JSON exposes both alternatives in
+`outcome_4515_off` and `outcome_4515_on`. Null applies only to this detail line.
