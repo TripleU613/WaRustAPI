@@ -307,3 +307,44 @@ fn start_notification_accepts_both_exact_boundaries_and_java_min_value() {
         );
     }
 }
+
+#[test]
+fn notification_channel_and_fresh_attendance_apply_to_both_alarms() {
+    for mut input in [
+        json!({"kind":"start_fire","start_ms":10000,"now_ms":9000,"canceled":false,"muted":false,"archived":false}),
+        json!({"kind":"reminder_fire","event":candidate()["event"],"now_ms":9000,"start_check_ms":9000,"canceled":false,"muted":false,"archived":false}),
+    ] {
+        for (sdk, capable, present, channel) in [
+            (25, true, true, "empty"),
+            (26, false, true, "empty"),
+            (26, true, false, "other"),
+            (26, true, true, "chat"),
+        ] {
+            input["display"] =
+                json!({"sdk_int":sdk,"channel_capable":capable,"channel_present":present});
+            let direct = preview(input.clone());
+            assert_eq!(
+                direct["display"],
+                json!({"channel":channel,"invoke_display":true})
+            );
+            for (response, include, expected) in [
+                ("NotGoing", true, false),
+                ("Maybe", false, true),
+                ("Unknown", true, true),
+                ("Unknown", false, false),
+            ] {
+                input["display"]["incoming"] =
+                    json!({"attendance":response,"include_unknown":include});
+                let out = preview(input.clone());
+                assert_eq!(
+                    out["display"],
+                    json!({"channel":channel,"invoke_display":expected})
+                );
+            }
+        }
+        input["muted"] = json!(true);
+        let muted = preview(input);
+        assert_eq!(muted["decision"], "muted");
+        assert!(muted.get("display").is_none());
+    }
+}

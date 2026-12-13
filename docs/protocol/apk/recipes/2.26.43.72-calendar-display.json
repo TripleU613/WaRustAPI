@@ -1,0 +1,35 @@
+{
+  "apk_sha256": "887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e",
+  "include_exception_tables": true,
+  "include_register_flow": true,
+  "include_method_signatures": true,
+  "targets": {
+    "sdk": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/calendar/reminder.rs"
+      ],
+      "anchors": [],
+      "method": "A02",
+      "class": "LX/00c;",
+      "method_shorty": "Z"
+    },
+    "callback": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/calendar/reminder.rs"
+      ],
+      "anchors": [],
+      "method": "invoke",
+      "class": "LX/8dM;",
+      "method_shorty": "LL"
+    },
+    "reminder_display": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/calendar/reminder.rs"
+      ],
+      "anchors": [],
+      "method": "A00",
+      "class": "LX/8bm;",
+      "method_shorty": "VLLLLL"
+    }
+  }
+}

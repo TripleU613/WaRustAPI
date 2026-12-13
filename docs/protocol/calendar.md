@@ -255,3 +255,40 @@ Example stdin for `whatsapp-cli --json calendar-preview` follows.
 This returns `continue`. One millisecond earlier returns `outside_window`.
 **Unknown on device.** Further [display processing](apk/2.26.43.72-calendar-notifications/display.txt)
 and actual notification delivery remain unverified.
+
+### Notification channel and current attendance
+
+**Confirmed in Android 2.26.43.72.** [LX/8bn.run](apk/2.26.43.72-calendar-notifications/fire.txt)
+at 00ce and [LX/8bm.run](apk/2.26.43.72-calendar-reminders/fire.txt) at 0106
+check [LX/00c.A02](apk/2.26.43.72-calendar-display/sdk.txt), which compares
+SDK_INT against 26. Earlier releases and settings outside LX/1dS supply an
+empty string. Otherwise a null A0F result selects `other_notifications@1`.
+A non-null value passes through, even if empty. The diagnostic reports the
+source only. It never requires a channel identifier.
+
+For locally authored messages the runnable calls its display helper directly.
+Incoming messages use [LX/87y.A01](apk/2.26.43.72-calendar-attendance/lookup.txt)
+again. [LX/8dM.invoke](apk/2.26.43.72-calendar-display/callback.txt) tests the
+result at 0038 for starts and 0118 for reminders before calling
+[LX/8bn.A00](apk/2.26.43.72-calendar-notifications/display.txt) or
+[LX/8bm.A00](apk/2.26.43.72-calendar-display/reminder_display.txt).
+Use the RSVP at alarm time, which may differ from the scheduling snapshot.
+
+Supply optional `display` to either fire preview. This example for
+`whatsapp-cli --json calendar-preview` selects the fallback channel and skips
+the display call because the current response is NotGoing.
+
+```json
+{
+  "kind": "start_fire", "start_ms": 10000, "now_ms": 9000,
+  "canceled": false, "muted": false, "archived": false,
+  "display": {
+    "sdk_int": 26, "channel_capable": true, "channel_present": false,
+    "incoming": {"attendance": "NotGoing", "include_unknown": true}
+  }
+}
+```
+
+The output includes `display` only after `continue` with settings supplied.
+**Unknown on device.** Whether Android shows a notification after the helper
+is invoked remains unverified.

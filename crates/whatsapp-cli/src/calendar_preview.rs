@@ -27,7 +27,15 @@ pub fn run(json: bool) -> Result<(), Error> {
         println!();
     } else {
         match result {
-            CalendarResult::StartFire { decision } => {
+            CalendarResult::StartFire {
+                display: Some(display),
+                ..
+            }
+            | CalendarResult::Reminder {
+                display: Some(display),
+                ..
+            } => println!("Calendar notification {display:?}"),
+            CalendarResult::StartFire { decision, .. } => {
                 println!("Calendar start notification {decision:?}")
             }
             CalendarResult::StartChange {
@@ -38,7 +46,7 @@ pub fn run(json: bool) -> Result<(), Error> {
                 cancel_previous,
                 decision,
             } => println!("Cancel previous {cancel_previous}, next {decision:?}"),
-            CalendarResult::Reminder { decision } => println!("Calendar reminder {decision:?}"),
+            CalendarResult::Reminder { decision, .. } => println!("Calendar reminder {decision:?}"),
             CalendarResult::EventText {
                 failed_check: Some(code),
             } => println!("Calendar text check {code} failed"),

@@ -277,3 +277,53 @@ impl Change {
         }
     }
 }
+
+/// Settings resolved at notification time, independent of alarm creation.
+#[derive(Debug, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct DisplayContext {
+    sdk_int: i32,
+    channel_capable: bool,
+    channel_present: bool,
+    incoming: Option<Response>,
+}
+
+/// Source of the channel argument passed to the notification helper.
+#[derive(Debug, Serialize)]
+#[serde(rename_all = "snake_case")]
+pub enum Channel {
+    /// Empty argument on older Android releases or unsupported settings.
+    Empty,
+    /// Existing chat channel, including a non-null empty ID.
+    Chat,
+    /// Android's other_notifications@1 fallback.
+    Other,
+}
+
+/// Result of channel selection and the last attendance check.
+#[derive(Debug, Serialize)]
+pub struct Display {
+    channel: Channel,
+    invoke_display: bool,
+}
+
+pub(super) fn display(decision: &Decision, context: Option<&DisplayContext>) -> Option<Display> {
+    if !matches!(decision, Decision::Continue) {
+        return None;
+    }
+    let ctx = context?;
+    // LX/8bn.run 00ce and LX/8bm.run 0106 call LX/00c.A02 (SDK >= 26).
+    // LX/1dS.A0F falls back only on null, not an empty channel string.
+    let channel = if ctx.sdk_int < 26 || !ctx.channel_capable {
+        Channel::Empty
+    } else if ctx.channel_present {
+        Channel::Chat
+    } else {
+        Channel::Other
+    };
+    // LX/8dM.invoke 0038 and 0118 gate A00 on a fresh LX/87y.A01 response.
+    Some(Display {
+        channel,
+        invoke_display: ctx.incoming.as_ref().is_none_or(Response::allowed),
+    })
+}

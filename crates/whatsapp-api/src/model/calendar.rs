@@ -1,7 +1,9 @@
 //! Private Android event snapshots and invitations.
 mod reminder;
 use super::message::{Degrees, LocationThumbnail};
-pub use reminder::{Change as ReminderChange, Decision as ReminderDecision, Reminder};
+pub use reminder::{
+    Change as ReminderChange, Decision as ReminderDecision, Display, DisplayContext, Reminder,
+};
 use serde::{Deserialize, Serialize};
 /// Android EC5 status before local membership overrides.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
@@ -189,6 +191,8 @@ pub enum CalendarPreview {
         muted: bool,
         /// Chat archive flag.
         archived: bool,
+        /// Optional settings and fresh RSVP after initial checks.
+        display: Option<DisplayContext>,
     },
     /// Event start alarm, independent of advance reminders.
     StartChange {
@@ -227,6 +231,8 @@ pub enum CalendarPreview {
         muted: bool,
         /// Current chat state.
         archived: bool,
+        /// Optional settings and fresh RSVP after initial checks.
+        display: Option<DisplayContext>,
     },
     /// FOx.CR7 text checks only. The preview never returns the supplied text.
     EventText {
@@ -270,6 +276,9 @@ pub enum CalendarResult {
     StartFire {
         /// First outcome before display processing.
         decision: ReminderDecision,
+        /// Present when display settings were provided and initial checks passed.
+        #[serde(skip_serializing_if = "Option::is_none")]
+        display: Option<Display>,
     },
     /// Event start alarm requests only.
     StartChange {
@@ -289,6 +298,9 @@ pub enum CalendarResult {
     Reminder {
         /// First matching outcome.
         decision: ReminderDecision,
+        /// Present when display settings were provided and initial checks passed.
+        #[serde(skip_serializing_if = "Option::is_none")]
+        display: Option<Display>,
     },
     /// First failed text check in Android order.
     EventText {
@@ -314,9 +326,15 @@ impl CalendarPreview {
                 canceled,
                 muted,
                 archived,
-            } => CalendarResult::StartFire {
-                decision: reminder::start_fire(*start_ms, *now_ms, *canceled, *muted, *archived),
-            },
+                display,
+            } => {
+                let decision =
+                    reminder::start_fire(*start_ms, *now_ms, *canceled, *muted, *archived);
+                CalendarResult::StartFire {
+                    display: reminder::display(&decision, display.as_ref()),
+                    decision,
+                }
+            }
             Self::StartChange { now_ms, change } => change.start(*now_ms),
             Self::ReminderChange { enabled, change } => change.evaluate(*enabled),
             Self::ReminderSchedule {
@@ -325,6 +343,7 @@ impl CalendarPreview {
                 now_ms,
             } => CalendarResult::Reminder {
                 decision: event.schedule(*enabled, *now_ms),
+                display: None,
             },
             Self::ReminderFire {
                 event,
@@ -333,9 +352,14 @@ impl CalendarPreview {
                 start_check_ms,
                 muted,
                 archived,
-            } => CalendarResult::Reminder {
-                decision: event.fire(*canceled, *now_ms, *start_check_ms, *muted, *archived),
-            },
+                display,
+            } => {
+                let decision = event.fire(*canceled, *now_ms, *start_check_ms, *muted, *archived);
+                CalendarResult::Reminder {
+                    display: reminder::display(&decision, display.as_ref()),
+                    decision,
+                }
+            }
             Self::Invitation {
                 feature_level,
                 status_code,

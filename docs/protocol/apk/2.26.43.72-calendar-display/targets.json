@@ -1,0 +1,41 @@
+{
+  "callback": {
+    "class": "LX/8dM;",
+    "file": "callback.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "invoke",
+    "method_shorty": "LL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/calendar/reminder.rs"
+    ]
+  },
+  "reminder_display": {
+    "class": "LX/8bm;",
+    "file": "reminder_display.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A00",
+    "method_shorty": "VLLLLL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/calendar/reminder.rs"
+    ]
+  },
+  "sdk": {
+    "class": "LX/00c;",
+    "file": "sdk.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A02",
+    "method_shorty": "Z",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/calendar/reminder.rs"
+    ]
+  }
+}

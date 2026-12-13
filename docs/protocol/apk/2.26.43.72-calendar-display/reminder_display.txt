@@ -1,0 +1,104 @@
+# APK-derived structural disassembly: LX/8bm;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A00(VLLLLL) flags=0x19 registers=25
+  # full signature: LX/8bm;->A00(Landroid/content/Context;LX/7M3;LX/8bm;LX/0DY;Ljava/lang/String;)V
+  0000..0004 op=08 move-object/from16 v6, v22
+  0004..0008 op=54 iget-object v0, v6, LX/8bm;->A00:LX/05a;
+  0008..000c op=08 move-object/from16 v2, v23
+  000c..0012 op=71 invoke-static {v0, v2}, LX/2LE;->A0F(LX/05a;LX/0DY;)LX/0wj;
+  0012..0014 op=0c move-result-object v7
+  0014..0018 op=38 if-eqz v7, +0xb2
+  0018..001e op=71 invoke-static {v7}, LX/2L8;->A1L(LX/0wj;)Ljava/lang/String;
+  001e..0020 op=0c move-result-object v8
+  0020..0024 op=38 if-eqz v8, +0xac
+  0024..0028 op=54 iget-object v0, v6, LX/8bm;->A0B:LX/2Q3;
+  0028..002c op=08 move-object/from16 v10, v21
+  002c..0030 op=54 iget-object v5, v10, LX/18U;->A0j:LX/1dW;
+  0030..0036 op=71 invoke-static {v5}, LX/00l;->A04(Ljava/lang/Object;)V
+  0036..0038 op=12 const/4 v3, #0x0
+  0038..003c op=08 move-object/from16 v9, v20
+  003c..0042 op=6e invoke-virtual {v0, v9, v2, v3}, LX/2Q3;->A0D(Landroid/content/Context;LX/0DY;I)Landroid/content/Intent;
+  0042..0044 op=0c move-result-object v4
+  0044..004a op=71 invoke-static {}, LX/2L6;->A01()Landroid/os/Bundle;
+  004a..004c op=0c move-result-object v1
+  004c..0052 op=71 invoke-static {v1, v5}, LX/1Ez;->A0M(Landroid/os/Bundle;LX/1dW;)V
+  0052..0056 op=1a const-string v0, "show_event_message_on_create_bundle"
+  0056..005c op=6e invoke-virtual {v4, v0, v1}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Landroid/os/Bundle;)Landroid/content/Intent;
+  005c..0060 op=15 const/high16 v0, #0x4000000
+  0060..0066 op=71 invoke-static {v9, v3, v4, v0}, LX/Exo;->A00(Landroid/content/Context;ILandroid/content/Intent;I)Landroid/app/PendingIntent;
+  0066..0068 op=0c move-result-object v4
+  0068..006c op=54 iget-object v0, v6, LX/8bm;->A05:LX/1ac;
+  006c..0070 op=62 sget-object v16, LX/02X;->A1R:Ljava/lang/Integer;
+  0070..0074 op=62 sget-object v17, LX/02X;->A00:Ljava/lang/Integer;
+  0074..0076 op=12 const/4 v11, #0x0
+  0076..007a op=08 move-object/from16 v18, v11
+  007a..007c op=07 move-object v12, v0
+  007c..007e op=07 move-object v13, v11
+  007e..0080 op=07 move-object v14, v10
+  0080..0082 op=07 move-object v15, v2
+  0082..0088 op=74 invoke-virtual/range {v12..v18}, LX/1ac;->A00(Landroid/widget/TextView;LX/7M3;LX/0DY;Ljava/lang/Integer;Ljava/lang/Integer;Ljava/lang/Integer;)Landroid/text/SpannableStringBuilder;
+  0088..008a op=0c move-result-object v2
+  008a..0090 op=71 invoke-static {v9}, LX/1xT;->A01(Landroid/content/Context;)LX/F3q;
+  0090..0092 op=0c move-result-object v1
+  0092..0098 op=6e invoke-virtual {v1, v8}, LX/F3q;->A0P(Ljava/lang/CharSequence;)V
+  0098..009c op=1a const-string v0, "reminder"
+  009c..00a0 op=5b iput-object v0, v1, LX/F3q;->A0L:Ljava/lang/String;
+  00a0..00a2 op=12 const/4 v0, #0x1
+  00a2..00a8 op=6e invoke-virtual {v1, v0}, LX/F3q;->A0R(Z)V
+  00a8..00ac op=08 move-object/from16 v0, v24
+  00ac..00b0 op=5b iput-object v0, v1, LX/F3q;->A0M:Ljava/lang/String;
+  00b0..00b4 op=5b iput-object v4, v1, LX/F3q;->A0A:Landroid/app/PendingIntent;
+  00b4..00ba op=6e invoke-virtual {v1, v2}, LX/F3q;->A0O(Ljava/lang/CharSequence;)V
+  00ba..00c0 op=14 const v0, #0x7f08031c
+  00c0..00c6 op=71 invoke-static {v1, v0}, LX/DDf;->A01(LX/F3q;I)V
+  00c6..00ca op=54 iget-object v0, v6, LX/8bm;->A04:LX/1xU;
+  00ca..00d0 op=6e invoke-virtual {v0, v7, v11}, LX/1xU;->A0H(LX/0wj;LX/0DY;)Landroid/graphics/Bitmap;
+  00d0..00d2 op=0c move-result-object v0
+  00d2..00d8 op=6e invoke-virtual {v1, v0}, LX/F3q;->A0J(Landroid/graphics/Bitmap;)V
+  00d8..00de op=71 invoke-static {v1}, LX/6og;->A06(LX/F3q;)Landroid/app/Notification;
+  00de..00e0 op=0c move-result-object v4
+  00e0..00e4 op=1a const-string v0, "EventReminderNotificationRunnable showing event reminder notification"
+  00e4..00ea op=71 invoke-static {v0}, Lcom/whatsapp/infra/logging/Log;->i(Ljava/lang/String;)V
+  00ea..00ee op=54 iget-object v2, v6, LX/8bm;->A06:LX/12Q;
+  00ee..00f2 op=54 iget-object v5, v5, LX/1dW;->A01:Ljava/lang/String;
+  00f2..00f6 op=1a const-string v0, "SHA-256"
+  00f6..00fc op=71 invoke-static {v0}, Ljava/security/MessageDigest;->getInstance(Ljava/lang/String;)Ljava/security/MessageDigest;
+  00fc..00fe op=0c move-result-object v1
+  00fe..0104 op=71 invoke-static {v1}, LX/00l;->A08(Ljava/lang/Object;)V
+  0104..0106 op=28 goto +0x9
+  0106..010a op=1a const-string v0, "EventReminderNotificationRunnable SHA-256 not supported"
+  010a..0110 op=71 invoke-static {v0}, Lcom/whatsapp/infra/logging/Log;->e(Ljava/lang/String;)V
+  0110..0114 op=1a const-string v1, ""
+  0114..0116 op=28 goto +0x13
+  0116..011c op=71 invoke-static {v5}, LX/2LD;->A1X(Ljava/lang/String;)[B
+  011c..011e op=0c move-result-object v0
+  011e..0124 op=6e invoke-virtual {v1, v0}, Ljava/security/MessageDigest;->digest([B)[B
+  0124..0126 op=0c move-result-object v0
+  0126..012c op=71 invoke-static {v0, v3}, Landroid/util/Base64;->encodeToString([BI)Ljava/lang/String;
+  012c..012e op=0c move-result-object v1
+  012e..0132 op=1a const-string v0, "reminder_"
+  0132..0138 op=71 invoke-static {v0, v1}, LX/000;->A04(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+  0138..013a op=0c move-result-object v1
+  013a..0140 op=71 invoke-static {}, LX/2LA;->A0n()Ljava/lang/String;
+  0140..0142 op=0c move-result-object v16
+  0142..0146 op=13 const/16 v22, #0x1
+  0146..014a op=13 const/16 v21, #0x2
+  014a..014e op=13 const/16 v20, #0x2f
+  014e..0152 op=22 new-instance v10, LX/F0h;
+  0152..0154 op=07 move-object v14, v11
+  0154..0156 op=07 move-object v15, v11
+  0156..015a op=08 move-object/from16 v17, v11
+  015a..015e op=08 move-object/from16 v19, v11
+  015e..0160 op=07 move-object v12, v11
+  0160..0164 op=02 move/from16 v23, v22
+  0164..0168 op=02 move/from16 v24, v3
+  0168..016e op=76 invoke-direct/range {v10..v24}, LX/F0h;-><init>(LX/0DY;Ljava/lang/Integer;Ljava/lang/Integer;Ljava/lang/Long;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;IIZZZ)V
+  016e..0172 op=13 const/16 v0, #0x87
+  0172..0178 op=72 invoke-interface {v2, v4, v10, v1, v0}, LX/12Q;->Bhc(Landroid/app/Notification;LX/F0h;Ljava/lang/String;I)V
+  0178..017a op=0e return-void
+  # exception table: 1 try range(s)
+  # catch Ljava/security/NoSuchAlgorithmException; code_units 0079..0083 -> 0083
+.end method

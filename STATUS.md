@@ -1,3 +1,5 @@
+**Calendar notification channels (2026-12-13, offline).** [Display decisions](docs/protocol/calendar.md#notification-channel-and-current-attendance) use the supplied SDK, chat settings and current RSVP for both alarms. OS delivery remains unverified.
+
 **Start notifications (2026-12-13, offline).** [Event start checks](docs/protocol/calendar.md#event-start-notifications) apply the symmetric eleven-minute window before chat settings. Device display remains unverified.
 
 **Event start alarms (2026-12-13, offline).** [Start decisions](docs/protocol/calendar.md#event-start-alarms) use the event end when available and handle edits, removal and attendance updates independently of advance reminders. Actual scheduling remains unverified.
