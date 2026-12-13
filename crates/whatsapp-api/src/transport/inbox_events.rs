@@ -163,7 +163,7 @@ fn poll_context_for(
         else {
             return Ok(None);
         };
-        if !reference.matches_name(Some(&name)) {
+        if !reference.matches_saved(&saved, &name)? {
             return Ok(None);
         }
         let mut creators = vec![sender.to_non_ad()];
@@ -2238,6 +2238,7 @@ pub(super) fn publish(
     };
     if let SyncEvent::NewMessage(message) = &mut projected {
         location_request::link(tx, message)?;
+        vote_target::remember_original(tx, key, message, payload)?;
         status_quote::apply_policy(tx, message, payload, &own)?;
         status_notification::enrich(tx, &mut message.content)?;
         status_context::apply_audience(tx, message.status_context.as_deref_mut())?;

@@ -1,0 +1,46 @@
+# APK-derived structural disassembly: LX/Eec;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A00(VLLL) flags=0x11 registers=10
+  # full signature: LX/Eec;->A00(LX/18c;LX/18c;Ljava/lang/String;)V
+  0000..0006 op=71 invoke-static {v7, v8, v9}, LX/2LF;->A0s(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)V
+  0006..000a op=53 iget-wide v1, v7, LX/18U;->A0k:J
+  000a..000e op=16 const-wide/16 v3, #0xffff (-1)
+  000e..0012 op=31 cmp-long v0, v1, v3
+  0012..0016 op=38 if-eqz v0, +0x1d
+  0016..001a op=54 iget-object v0, v6, LX/Eec;->A01:LX/05a;
+  001a..001e op=54 iget-object v3, v0, LX/05a;->A00:LX/00x;
+  001e..0024 op=72 invoke-interface {v3}, LX/00x;->get()Ljava/lang/Object;
+  0024..0026 op=0c move-result-object v0
+  0026..002a op=1f check-cast v0, LX/Eg4;
+  002a..0030 op=6e invoke-virtual {v0, v1, v2}, LX/Eg4;->A01(J)Z
+  0030..0032 op=0a move-result v0
+  0032..0036 op=38 if-eqz v0, +0xd
+  0036..003c op=6e invoke-virtual {v9}, Ljava/lang/String;->length()I
+  003c..003e op=0a move-result v0
+  003e..0042 op=39 if-nez v0, +0x8
+  0042..0046 op=1a const-string v0, "PollNameHashHistory/maybeAppendForPollEdit/empty edit stanza id"
+  0046..004c op=71 invoke-static {v0}, Lcom/whatsapp/infra/logging/Log;->e(Ljava/lang/String;)V
+  004c..004e op=0e return-void
+  004e..0052 op=54 iget-object v5, v8, LX/18c;->A06:Ljava/lang/String;
+  0052..0058 op=6e invoke-virtual {v5}, Ljava/lang/String;->length()I
+  0058..005a op=0a move-result v0
+  005a..005e op=39 if-nez v0, +0x5
+  005e..0062 op=1a const-string v0, "PollNameHashHistory/maybeAppendForPollEdit/empty poll name on edit"
+  0062..0064 op=28 goto -0xe
+  0064..006a op=72 invoke-interface {v3}, LX/00x;->get()Ljava/lang/Object;
+  006a..006c op=0c move-result-object v4
+  006c..0070 op=1f check-cast v4, LX/Eg4;
+  0070..0076 op=71 invoke-static {}, LX/DBb;->A0x()Ljava/security/MessageDigest;
+  0076..0078 op=0c move-result-object v3
+  0078..007e op=71 invoke-static {v5}, LX/2LD;->A1X(Ljava/lang/String;)[B
+  007e..0080 op=0c move-result-object v0
+  0080..0086 op=6e invoke-virtual {v3, v0}, Ljava/security/MessageDigest;->digest([B)[B
+  0086..0088 op=0c move-result-object v0
+  0088..008e op=71 invoke-static {v0}, LX/00l;->A05(Ljava/lang/Object;)V
+  008e..0094 op=6e invoke-virtual {v4, v0, v9, v1, v2}, LX/Eg4;->A00([BLjava/lang/String;J)V
+  0094..0096 op=0e return-void
+  # exception table: 0 try range(s)
+.end method

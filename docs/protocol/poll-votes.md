@@ -582,3 +582,29 @@ legacy reservations. The vote still decrypts to the selected options.
 
 **Unknown.** Live property rollout, metadata supplied by earlier Android
 builders, edited parent history and server handling of stamped ballots.
+
+### Original revision storage
+
+**Confirmed, Android 2.26.43.72.** [FXt.C0O](apk/2.26.43.72-poll-history/poll-history-initial.txt)
+0028..00b8 checks property 0x7b68 (31592), poll type, chat exclusion,
+stored row and positive question length. [08Y.A0J](apk/2.26.43.72-vote-stamp/vote-stamp-default.txt)
+415e..4170 registers false using the same boxed value as 31593.
+The two settings are independent. The [history methods](apk/2.26.43.72-poll-history/)
+show 3q1.A0A returning string length. FXt hashes the UTF-8 question
+under the empty revision ID. Eg4.A00 0000..0024 checks the existing
+row and retains the first digest even on conflict. Eec.A00 002a..0094
+requires existing history, a nonempty edit ID and a nonempty new question
+before appending a later revision.
+
+**Inferred mapping.** Rust uses a decrypted direct or group checkpoint
+with matching creation bytes as the saved parent. On publication with
+settled value 1 it writes the original digest in that encrypted row
+alongside the journal transaction. A stamped vote must agree with both
+the saved original digest and the decoded question. Older rows without
+history keep the existing comparison. Clearing the chat deletes history
+with the creation bytes. No digest is exposed through events.
+
+**Offline tests.** Pending property, transaction rollback, duplicate
+publication, reopen, conflicting digest and clearing one of two chats
+with identical poll IDs. **Unknown.** Live rollout, synchronized imports,
+edit admission and subsequent revision handling.

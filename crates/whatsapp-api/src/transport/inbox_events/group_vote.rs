@@ -55,7 +55,7 @@ pub(super) fn project(
     else {
         return Ok(None);
     };
-    if !reference.revision.matches_name(Some(&parent.name))
+    if !reference.revision.matches_saved(&saved, &parent.name)?
         || !within_poll_deadline(node, parent.end)
     {
         return Ok(None);

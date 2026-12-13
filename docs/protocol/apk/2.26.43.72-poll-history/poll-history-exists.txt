@@ -1,0 +1,40 @@
+# APK-derived structural disassembly: LX/Eg4;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A01(ZJ) flags=0x11 registers=8
+  # full signature: LX/Eg4;->A01(J)Z
+  0000..0004 op=54 iget-object v0, v5, LX/Eg4;->A00:LX/05a;
+  0004..000a op=71 invoke-static {v0}, LX/1Xl;->A0Z(LX/05a;)LX/0aq;
+  000a..000c op=0c move-result-object v4
+  000c..0010 op=54 iget-object v3, v4, LX/0aq;->A02:LX/0KU;
+  0010..0014 op=1a const-string v2, "\n          SELECT 1\n          FROM poll_name_hash_history\n          WHERE poll_message_row_id = ?\n          LIMIT 1\n        "
+  0014..001a op=71 invoke-static {v6, v7}, LX/2LE;->A1b(J)[Ljava/lang/String;
+  001a..001c op=0c move-result-object v1
+  001c..0020 op=1a const-string v0, "PollNameHashHistoryStore/hasAnyHistory"
+  0020..0026 op=6e invoke-virtual {v3, v2, v0, v1}, LX/0KU;->A0A(Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;)Landroid/database/Cursor;
+  0026..0028 op=0c move-result-object v2
+  0028..002e op=72 invoke-interface {v2}, Landroid/database/Cursor;->moveToNext()Z
+  002e..0030 op=0a move-result v0
+  0030..0036 op=72 invoke-interface {v2}, Landroid/database/Cursor;->close()V
+  0036..003c op=6e invoke-virtual {v4}, LX/0aq;->close()V
+  003c..003e op=0f return v0
+  003e..0040 op=0d move-exception v1
+  0040..0042 op=27 throw v1
+  0042..0044 op=0d move-exception v0
+  0044..004a op=71 invoke-static {v2, v1}, LX/08N;->A00(Ljava/io/Closeable;Ljava/lang/Throwable;)V
+  004a..004c op=27 throw v0
+  004c..004e op=0d move-exception v1
+  004e..0050 op=27 throw v1
+  0050..0052 op=0d move-exception v0
+  0052..0058 op=71 invoke-static {v4, v1}, LX/08N;->A00(Ljava/io/Closeable;Ljava/lang/Throwable;)V
+  0058..005a op=27 throw v0
+  # exception table: 6 try range(s)
+  # catch <all> code_units 0006..0014 -> 0026
+  # catch <all> code_units 0014..0018 -> 001f
+  # catch <all> code_units 0018..001b -> 0026
+  # catch <all> code_units 0020..0021 -> 0021
+  # catch <all> code_units 0022..0026 -> 0026
+  # catch <all> code_units 0027..0028 -> 0028
+.end method

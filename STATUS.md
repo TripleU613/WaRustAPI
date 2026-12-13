@@ -1,3 +1,5 @@
+**Poll question history (2026-12-13, offline).** Received direct and group polls retain the [original revision](docs/protocol/poll-votes.md#original-revision-storage) under property 31592. Chat clearing removes its digest.
+
 **Direct vote metadata (2026-12-13, offline).** Outbox preparation follows [property 31593](docs/protocol/poll-votes.md#outgoing-original-question-hash) for saved original question hashes.
 
 **Direct vote revisions (2026-12-13, offline).** Peer and synchronized ballots now share [original question checks](docs/protocol/own-device-vote.md#original-question-verification) with group ballots.

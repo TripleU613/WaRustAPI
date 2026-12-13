@@ -1,0 +1,38 @@
+{
+  "inventory.json": {
+    "bytes": 2741,
+    "sha256": "362fcbfe5a062331bf8c4ee4c0eb6b616ee57b7a34d020c1a8b631aa9740a13a"
+  },
+  "manifest.json": {
+    "bytes": 1000,
+    "sha256": "af9eafff8b7060c2d4513d4adb98ec0d35c98c8b86dcf2b4ab47a31ae8fd25ef"
+  },
+  "poll-history-append.txt": {
+    "bytes": 2572,
+    "sha256": "bf179d2e5a354b6e314707075f7fc0b1738ccfd7a4f4762012f7557b926ab165"
+  },
+  "poll-history-edit.txt": {
+    "bytes": 2589,
+    "sha256": "04bfa3490934f17c0613f2aecbe884d7ca97f628661d72da3fbc30370cdcd922"
+  },
+  "poll-history-exists.txt": {
+    "bytes": 2213,
+    "sha256": "81c2df7d6527fefad93c02c6e8a0744fa74a516fcaf79358e0c0d64d326f3fdc"
+  },
+  "poll-history-initial.txt": {
+    "bytes": 2838,
+    "sha256": "9f87027fc057b7d4db23ba540ae3627f1cadb03c0c0dd10be50c87a3860a7c32"
+  },
+  "poll-history-length.txt": {
+    "bytes": 638,
+    "sha256": "86c04de31d68a3f9d73872e077cb7f270e3c77cd941822e3ae5951e0c60c78fd"
+  },
+  "targets.json": {
+    "bytes": 2041,
+    "sha256": "e6f9e5b624f2ec0182969df1567a145ab7899d761f523b476d037ca2cee2bc4f"
+  },
+  "tokens.json": {
+    "bytes": 23020,
+    "sha256": "eb23b56ce46354e68e6c09f38d69e568e8c3a7c012bc02450e15454531cb002a"
+  }
+}
