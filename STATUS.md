@@ -1,3 +1,5 @@
+**Status categories (2026-12-13, offline).** The [viewer preview](docs/protocol/status.md#categorical-status-inputs) resolves country and language inputs and projects platform, story type and music bucket strings. Final order and device behavior remain unverified.
+
 **Status story summaries (2026-12-13, offline).** [Story features](docs/protocol/status.md#story-summary-inputs) now use the supplied summary, signal history and Android clock inputs. The preview includes one of ten music buckets. Model scoring remains open.
 
 **Status activity (2026-12-13, offline).** [Resolved favorites, subscriptions and chat age](docs/protocol/status.md#status-activity-inputs) feed the selected numeric map. The caller supplies the wall clock and mode. Final ranking remains open.

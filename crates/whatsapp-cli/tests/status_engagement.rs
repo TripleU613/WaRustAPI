@@ -723,3 +723,90 @@ fn music_buckets_advance_at_every_android_float_threshold() {
         assert_eq!(features[&format!("music_presence_bucket_{bucket}")], 1);
     }
 }
+
+#[test]
+fn viewer_categories_follow_aliases_property_and_missing_inputs() {
+    let mut data = serde_json::json!({
+        "source":{"input":{"today":100,"day":90,"week":30,"thirty_days":1,"users":[1],"signals":[],"rows":[]}},
+        "blobs":[], "feature_selection":{"omit_personalised":true,"enabled_properties":[39845]},
+        "viewer":{"country_code":"gB"}
+    });
+    let preview = |request: &serde_json::Value| {
+        let out = run(&request.to_string(), "status-cache-read");
+        assert!(
+            out.status.success(),
+            "{}",
+            String::from_utf8_lossy(&out.stderr)
+        );
+        serde_json::from_slice::<Vec<serde_json::Value>>(&out.stdout)
+            .unwrap()
+            .remove(0)
+    };
+    for (tag, expected) in [
+        ("IW-il", "he"),
+        ("in", "id"),
+        ("Ji-US", "yi"),
+        ("tl-PH", "fil"),
+        ("NO", "nb"),
+        ("ENG", "eng"),
+        ("zh-Hant-TW", "zh"),
+    ] {
+        data["viewer"]["language_tag"] = tag.into();
+        assert_eq!(
+            preview(&data)["categorical_features"],
+            serde_json::json!({"platform_v2":"2","locale":expected,"country_code_v2":"GB"})
+        );
+    }
+    for invalid in ["und-US", "EN_us", "a", "abcd", "ab1", "-US", "éx"] {
+        data["viewer"]["language_tag"] = invalid.into();
+        assert!(
+            preview(&data)["categorical_features"]
+                .get("locale")
+                .is_none()
+        );
+    }
+    data["viewer"] = serde_json::json!({"language_tag":"en","country_code":"xyz"});
+    data["feature_selection"]["enabled_properties"] = serde_json::json!([]);
+    assert_eq!(
+        preview(&data)["categorical_features"],
+        serde_json::json!({"platform_v2":"2"})
+    );
+    let viewer = data.as_object_mut().unwrap().remove("viewer").unwrap();
+    assert!(preview(&data).get("categorical_features").is_none());
+    data["viewer"] = viewer;
+    data.as_object_mut().unwrap().remove("feature_selection");
+    assert!(!run(&data.to_string(), "status-cache-read").status.success());
+}
+
+#[test]
+fn story_categories_match_numeric_thresholds_and_duplicate_positions() {
+    let data = serde_json::json!({
+        "source":{"input":{"today":100,"day":90,"week":30,"thirty_days":1,"users":[1,2,1],
+          "signals":[[1,{"has_music_count":1}]],"rows":[]}},
+        "blobs":[],"viewer":{},
+        "feature_selection":{"omit_personalised":false,"enabled_properties":[31125,35348]},
+        "activity":{"now_ms":5000,"clamp_elapsed":true,"favorites_ready":false,"favorites":[],
+            "stories":{"elapsed_realtime_ms":6000,"primary_offset_ms":0,"secondary_offset_ms":10,"wall_offset_ms":1,
+                "rows":[[1,{"latest_ms":3000,"posts_no":1,"total_stories":2,"is_group":false,"status_type":8}]]}}
+    });
+    let out = run(&data.to_string(), "status-cache-read");
+    assert!(
+        out.status.success(),
+        "{}",
+        String::from_utf8_lossy(&out.stderr)
+    );
+    let rows: Vec<serde_json::Value> = serde_json::from_slice(&out.stdout).unwrap();
+    assert_eq!(
+        rows[0]["categorical_features"],
+        serde_json::json!({"platform_v2":"2","status_type_v2":"3","music_presence_bucket":"8"})
+    );
+    assert_eq!(rows[0]["numeric_features"]["music_presence_bucket_8"], 1);
+    assert_eq!(
+        rows[1]["categorical_features"],
+        serde_json::json!({"platform_v2":"2"})
+    );
+    assert_eq!(
+        rows[2]["categorical_features"],
+        rows[0]["categorical_features"]
+    );
+}

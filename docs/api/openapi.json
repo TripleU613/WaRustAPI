@@ -2297,6 +2297,26 @@
       "description": "Rank resolved frequent group rows by summed type counts and effective chat time."
     },
     {
+      "symbol": "whatsapp_api::model::status_ranking::features::Viewer::categories",
+      "description": "Resolve the supplied country and language once per status snapshot.",
+      "x-cli": "status-cache-read",
+      "x-transport": [
+        "library",
+        "cli"
+      ],
+      "x-live": false
+    },
+    {
+      "symbol": "whatsapp_api::model::status_ranking::features::Categories::for_row",
+      "description": "Project Android categorical status inputs for one result position.",
+      "x-cli": "status-cache-read",
+      "x-transport": [
+        "library",
+        "cli"
+      ],
+      "x-live": false
+    },
+    {
       "symbol": "whatsapp_api::model::status_ranking::features::Activity::numeric_for",
       "x-cli": "status-cache-read",
       "x-transport": [
@@ -23929,10 +23949,12 @@
           "Messages"
         ],
         "summary": "Read cached status ranking inputs offline",
-        "description": "JSON stdin up to 8 MiB. Supply status-window-cache sources plus local key and protobuf hex pairs. Last pair wins. Invalid hex is an input error. Fresh parseable values supply historical data. Other records use the supplied sources. The last daily row at exactly today is added to each window. Output preserves positions without identifiers or raw bytes. Optional stored_participants fills only absent group records. Empty lists yield a zero total and null counts and positions. Calls are historical. With source.call_log, ranked_calls also includes current calls. The first selected historical pair supplies the shared total when cached totals differ. No store changes.",
+        "description": "JSON stdin up to 8 MiB. Supply status-window-cache sources plus local key and protobuf hex pairs. Last pair wins. Invalid hex is an input error. Fresh parseable values supply historical data. Other records use the supplied sources. The last daily row at exactly today is added to each window. Output preserves positions without identifiers or raw bytes. Optional stored_participants fills only absent group records. Empty lists yield a zero total and null counts and positions. Calls are historical. With source.call_log, ranked_calls also includes current calls. The first selected historical pair supplies the shared total when cached totals differ. Supply viewer and feature_selection to include categorical_features. No store changes.",
         "operationId": "statusCacheRead",
         "x-library": [
           "whatsapp_cli::status_engagement::cache_read",
+          "whatsapp_api::model::status_ranking::features::Viewer::categories",
+          "whatsapp_api::model::status_ranking::features::Categories::for_row",
           "whatsapp_api::model::status_ranking::features::Activity::numeric_for",
           "whatsapp_api::model::status_ranking::features::FeatureSelection::numeric",
           "whatsapp_api::model::status_ranking::features::FeatureSelection::allows",
@@ -23954,7 +23976,7 @@
               "schema": {
                 "type": "object",
                 "additionalProperties": false,
-                "dependentRequired": {"activity": ["feature_selection"]},
+                "dependentRequired": {"activity": ["feature_selection"], "viewer": ["feature_selection"]},
                 "properties": {
                   "source": {
                     "$ref": "#/paths/~1v1~1diagnostics~1status-window-cache/post/requestBody/content/application~1json/schema"
@@ -24075,6 +24097,15 @@
                     },
                     "description": "Resolved local membership sets and supplied wall clock. Chat elapsed time also requires chat_context."
                   },
+                  "viewer": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "description": "Opt in to resolved viewer categories. An empty object still requests the platform and any available story categories.",
+                    "properties": {
+                      "country_code": {"type":"string","description":"Only two ASCII letters are projected, in uppercase."},
+                      "language_tag": {"type":"string","description":"Take the prefix before the first hyphen, lowercase and resolve aliases. Property 39845 controls locale."}
+                    }
+                  },
                   "feature_selection": {
                     "type": "object",
                     "additionalProperties": false,
@@ -24094,7 +24125,7 @@
                       "omit_personalised",
                       "enabled_properties"
                     ],
-                    "description": "Apply only to numeric_features. The raw preview and optional rates remain unfiltered."
+                    "description": "Apply to numeric_features and categorical_features. The raw preview and optional rates remain unfiltered."
                   },
                   "include_rates": {
                     "type": "boolean",
@@ -24390,6 +24421,19 @@
                             "type": "null"
                           }
                         ]
+                      },
+                      "categorical_features": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "description": "Present when viewer is supplied. Story type and bucket require a matching summary. Missing or disabled values are omitted.",
+                        "required": ["platform_v2"],
+                        "properties": {
+                          "platform_v2": {"type":"string","const":"2"},
+                          "status_type_v2": {"type":"string","pattern":"^[0-3]$"},
+                          "music_presence_bucket": {"type":"string","pattern":"^[0-9]$"},
+                          "country_code_v2": {"type":"string","pattern":"^[A-Z]{2}$"},
+                          "locale": {"type":"string","pattern":"^[a-z]{2,3}$","not":{"const":"und"}}
+                        }
                       },
                       "numeric_features": {
                         "type": "object",

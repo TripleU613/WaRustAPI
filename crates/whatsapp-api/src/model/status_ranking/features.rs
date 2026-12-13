@@ -1,4 +1,4 @@
-//! Offline numeric status inputs, Android 2.26.43.72 Hdu.A05.
+//! Offline numeric and categorical status inputs, Android 2.26.43.72 Hdu.A05.
 //! See docs/protocol/status.md for the Ggz constructor mapping.
 use super::{cache::RankingInputs, rate};
 use serde::Deserialize;
@@ -442,6 +442,93 @@ impl Story {
                 1.into(),
             );
         }
+    }
+}
+
+/// Resolved viewer inputs for Hfj.A09. Neither value is read from the host.
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Viewer {
+    /// Country returned by the Android provider, when known.
+    pub country_code: Option<String>,
+    /// Language tag returned by 0Fc.A0G.
+    pub language_tag: Option<String>,
+}
+
+impl std::fmt::Debug for Viewer {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.debug_struct("Viewer").finish_non_exhaustive()
+    }
+}
+
+/// Viewer categories bound to the selection used to resolve them.
+pub struct Categories<'a> {
+    selection: &'a FeatureSelection,
+    values: BTreeMap<String, String>,
+}
+
+impl std::fmt::Debug for Categories<'_> {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.debug_struct("Categories").finish_non_exhaustive()
+    }
+}
+
+impl Viewer {
+    /// Resolve the viewer once per snapshot, before iterating over contacts.
+    pub fn categories<'a>(&self, selection: &'a FeatureSelection) -> Categories<'a> {
+        // Hdu.A05 0020 and 0a24 stringify the Android platform constant.
+        let mut values: BTreeMap<String, String> =
+            BTreeMap::from([("platform_v2".into(), "2".into())]);
+        // IDJ.invoke 05e0 uses ROOT uppercase. Limit local previews to country codes.
+        if let Some(code) = &self.country_code
+            && code.len() == 2
+            && code.bytes().all(|b| b.is_ascii_alphabetic())
+        {
+            values.insert("country_code_v2".into(), code.to_ascii_uppercase());
+        }
+        if let Some(tag) = &self.language_tag {
+            // IDJ.invoke 0568 and Hfj.<clinit>, including aliases before the regex.
+            let prefix = tag
+                .split_once('-')
+                .map_or(tag.as_str(), |(first, _)| first)
+                .to_lowercase();
+            let language = match prefix.as_str() {
+                "iw" => "he",
+                "in" => "id",
+                "ji" => "yi",
+                "tl" => "fil",
+                "no" => "nb",
+                other => other,
+            };
+            if language != "und"
+                && (2..=3).contains(&language.len())
+                && language.bytes().all(|b| b.is_ascii_lowercase())
+            {
+                values.insert("locale".into(), language.into());
+            }
+        }
+        values.retain(|key, _| selection.allows(key));
+        Categories { selection, values }
+    }
+}
+
+impl Categories<'_> {
+    /// Add the two Hdu.A05 story categories to the viewer's resolved values.
+    pub fn for_row(&self, story: Option<&Story>, row: &RankingInputs) -> BTreeMap<String, String> {
+        let mut values = self.values.clone();
+        // Hfj.A09 013e passes true for Hdu.A0Q. Only project supplied summaries.
+        if let Some(story) = story {
+            if self.selection.allows("status_type_v2") {
+                values.insert("status_type_v2".into(), story.kind().to_string());
+            }
+            if self.selection.allows("music_presence_bucket") {
+                values.insert(
+                    "music_presence_bucket".into(),
+                    story.bucket(row).to_string(),
+                );
+            }
+        }
+        values
     }
 }
 

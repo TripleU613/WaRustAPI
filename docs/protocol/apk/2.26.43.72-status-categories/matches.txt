@@ -1,0 +1,17 @@
+# APK-derived structural disassembly: LX/06K;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A07(ZL) flags=0x11 registers=3
+  # full signature: LX/06K;->A07(Ljava/lang/CharSequence;)Z
+  0000..0002 op=12 const/4 v0, #0x0
+  0002..0008 op=71 invoke-static {v2, v0}, LX/00l;->A09(Ljava/lang/Object;I)V
+  0008..000c op=54 iget-object v0, v1, LX/06K;->nativePattern:Ljava/util/regex/Pattern;
+  000c..0012 op=6e invoke-virtual {v0, v2}, Ljava/util/regex/Pattern;->matcher(Ljava/lang/CharSequence;)Ljava/util/regex/Matcher;
+  0012..0014 op=0c move-result-object v0
+  0014..001a op=6e invoke-virtual {v0}, Ljava/util/regex/Matcher;->matches()Z
+  001a..001c op=0a move-result v0
+  001c..001e op=0f return v0
+  # exception table: 0 try range(s)
+.end method

@@ -1185,12 +1185,12 @@ branches from 08f8 or 0942 to 0b4c or 0b40 and omits the rate.
 **Local implementation.** Add `"feature_selection":{"omit_personalised":false,"enabled_properties":[28045]}`
 to a status-cache-read request for the supported `numeric_features`.
 Property 28045 enables the three dwell averages when personalization
-is allowed. The selection applies only to that map. Diagnostic inputs and
-the separately requested rates remain unfiltered. Omit the selection to
-skip the map. The library also checks individual names with `allows`.
+is allowed. The selection also applies to the optional [categorical
+features](#categorical-status-inputs). Diagnostic inputs and the separately
+requested rates remain unfiltered. Omit the selection to skip both maps. The library also checks individual names with `allows`.
 
-**Unknown.** The caller supplies the device settings. The preview has
-no categorical vector, full per-story inputs or model evaluation.
+**Unknown.** The caller supplies the device settings. Full per-story inputs and
+model evaluation remain open.
 
 ## Status activity inputs
 
@@ -1260,3 +1260,35 @@ replace earlier ones. A matching summary adds eligible numeric inputs and
 one `music_presence_bucket_0` through `music_presence_bucket_9` key.
 The raw group decision and HWg type are supplied. **Unknown.** No device
 comparison or final ordering has been established.
+
+## Categorical status inputs
+
+**Confirmed in Android 2.26.43.72.** [Hfj.A09](apk/2.26.43.72-status-stories/join.txt)
+passes true at 013e for the flag stored in Hdu.A0Q. [Hdu.A05](apk/2.26.43.72-status-rates/assemble.txt)
+0020 and 0a1c–0aa2 build a second map for Hex. Android stringifies
+platform 2, the [integer status type](apk/2.26.43.72-status-categories/number.txt)
+and the index from the same music thresholds as the numeric indicators.
+[Hdu.A01](apk/2.26.43.72-status-features/string.txt) drops null and disabled
+values and checks personalization. The [Ggz entries](apk/2.26.43.72-status-rates/keys.txt)
+at 0b7e–0c20 are all nonpersonalized. Only locale requires property 39845.
+
+[IDr.invoke](apk/2.26.43.72-status-activity/bind.txt) 032e–034e binds Hfj.A0V
+and A0W to Hdu.A0O and A0P. [Hfj construction](apk/2.26.43.72-status-categories/viewer.txt)
+selects [IDJ.invoke](apk/2.26.43.72-status-categories/resolve.txt) cases 18
+and 19. The first uppercases a non-null country using the root locale.
+The second takes the [prefix before a hyphen](apk/2.26.43.72-status-categories/prefix.txt),
+lowercases it and applies [Hfj's aliases](apk/2.26.43.72-status-categories/aliases.txt).
+These map iw to he, in to id, ji to yi, tl to fil and no to nb. The result
+must [fully match](apk/2.26.43.72-status-categories/matches.txt) two or
+three lowercase ASCII letters. The value und is discarded.
+
+**Local implementation.** Add `"viewer":{"country_code":"ca","language_tag":"JI-CA"}`
+alongside `feature_selection` in a `status-cache-read` request. With 39845
+enabled the viewer contributes `"country_code_v2":"CA"` and `"locale":"yi"`
+to each position's `categorical_features`. An empty viewer requests platform
+and available story categories. The CLI limits countries to two ASCII letters
+and omits both story keys when a summary is unavailable. These are local
+input boundaries. Omitting viewer preserves the previous response.
+
+**Unknown.** The preview does not obtain account settings or evaluate the
+ranking model. Device results for incomplete summaries remain unverified.
