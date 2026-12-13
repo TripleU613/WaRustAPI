@@ -666,6 +666,52 @@ mod tests {
                 assert_eq!(tally.unwrap().counts[" C "], 1);
             }
         }
+        let own = Jid::parse(OTHER).unwrap();
+        let mut received = target.clone();
+        received.key.direction = Direction::Incoming;
+        received.key.sender = Some(crate::model::ids::DeviceAddress::from_jid(&peer).unwrap());
+        let encrypted =
+            polls::encrypt_vote(&[5; 32], "EVENT", &peer, &own, &[" C ".into()], [12; 12]).unwrap();
+        let payload = polls::vote_payload(&peer, &received, encrypted, 8);
+        let stanza = Node::new("message")
+            .attr("from", own.with_device(4))
+            .attr("recipient", PEER)
+            .attr("id", "OWN")
+            .attr("type", "poll")
+            .attr("t", "123");
+        db.write(|tx| {
+            crate::session::AccountRecord {
+                own_jid: Some(own.clone()),
+                registration: crate::session::RegistrationStatus::Registered,
+                ..Default::default()
+            }
+            .save(tx)?;
+            let event = own_device_message(
+                tx,
+                b"received-own:fixture:OWN",
+                &peer,
+                &stanza,
+                &payload,
+                &[],
+            )?
+            .unwrap();
+            DirectPollTally::record(tx, &event, &payload, true)
+        })
+        .unwrap();
+        drop(db);
+        let db = store(&dir);
+        let tally = db
+            .read(|tx| {
+                DirectPollTally::read(
+                    tx,
+                    &received.key.chat,
+                    Direction::Incoming,
+                    &received.key.id,
+                )
+            })
+            .unwrap()
+            .unwrap();
+        assert_eq!(tally.counts[" C "], 2);
     }
 
     #[test]

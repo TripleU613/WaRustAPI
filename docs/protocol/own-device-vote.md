@@ -1,4 +1,4 @@
-# Own-device ordinary poll votes
+# Own-device poll votes
 
 2026-10-11. **Implemented/offline**, APK **2.26.37.71**, SHA-256
 `1755111afa2a1f24020411c1fd72ac13db1489b623a9ff7a30be3d98b7bc7d5c`.
@@ -57,9 +57,8 @@ are retained unchanged.
 
 An own parent uses the existing local reservation or authenticated synchronized
 parent fallback. A peer parent uses its saved authenticated receive record and
-concrete original chat. Incoming parents must remain decrypted and have an
-ordinary field-64 body; the shared supported-field check excludes quiz/timed/
-anonymous/add-option fields 6..11. Local normal reservations keep their existing
+concrete original chat. Incoming parents must remain decrypted. Ordinary field 64 and the
+[timed and addable text subset](#timed-and-addable-text-parents) qualify. Local normal reservations keep their existing
 priority and binding checks. Missing, cleared, ambiguous or unsupported parents
 do not authorize a vote. Full expiry, edit, extended context and native parent
 hydration policy remain unfinished.
@@ -96,7 +95,7 @@ mutation or delivery confirmation; the next valid vote still decrypts.
 An encrypted-store matrix covers PN/LID chats, own/peer parents, vote withdrawal,
 ordinary embedded-remote fallback, missing parent, foreign voter/creator,
 nonempty metadata, participant, group/status keys, mixed content, registration
-and special incoming parent refusal. Projection leaves all saved tables and
+and unsupported incoming parent refusal. Projection leaves all saved tables and
 journal unchanged until the normal receiver commits it. Existing ordinary
 peer-vote behavior and owned parent-secret precedence remain shared.
 
@@ -110,3 +109,23 @@ warnings-denied Rustdoc passed. The real Signal regression also passed with
 only TCP/Noise/Signal enabled. All 26 default CLI tests, experimental CLI build
 and API-symbol check passed. The 12-topic pinned bundle reproduced all 17 files
 / 95,539 bytes. Formatting and repository link/evidence hygiene passed.
+
+## Timed and addable text parents
+
+**Confirmed** Android 2.26.37.71 Clc.A02 and BoQ.A00 preserve ownership
+for the direct own envelope as described above. Separately, Android 2.26.43.72
+[Dji.A01](apk/2.26.43.72-poll-deadline/vote-deadline.txt) 019c..01bc
+allows equality at the deadline. [0ft.A04](apk/2.26.43.72-poll-ballots/vote-order.txt)
+0100..011a passes the poll option list to Exp.A00 for validation.
+
+**Inferred** use those checks for a synchronized vote on a received text
+parent. Rust checks the decrypted status on the selected parent record
+before decoding. It uses the synchronized stanza time, since the synthetic
+parent selector has no clock. Previously accepted additions are loaded by
+the same [option lookup](poll-votes.md#added-choices) as direct peer votes.
+
+**Offline tested** phone and LID fixtures before, at and after expiry,
+missing clock, unverified parent and unsupported quiz fields. After reopen,
+a peer and a synchronized voter selecting the same added label count twice.
+**Unknown** live synchronization and native handling of absent timestamps.
+This does not extend locally created poll forms or group votes.

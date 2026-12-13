@@ -1,3 +1,5 @@
+**Synchronized text poll votes (2026-12-13, offline).** Held own-device sessions can project votes on received timed and addable text polls. Tests cover exact deadlines, missed deadlines and separate voters after reopen. [Evidence](docs/protocol/own-device-vote.md#timed-and-addable-text-parents)
+
 **Poll selection checks (2026-12-13, offline).** Invalid ballots preserve the previous tally. Direct projection and outgoing preparation check duplicate hashes, the 12-choice ceiling and the saved parent limit. [Evidence](docs/protocol/poll-votes.md#selection-validation)
 
 **Added poll choices (2026-12-13, offline).** Direct votes on received text polls now resolve against accepted additions saved before the vote. [Evidence](docs/protocol/poll-votes.md#added-choices)

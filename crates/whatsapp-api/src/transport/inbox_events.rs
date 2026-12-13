@@ -107,13 +107,14 @@ pub(super) fn poll_context(
     let Some(vote) = super::polls::decode_vote(payload) else {
         return Ok(None);
     };
-    poll_context_for(tx, node, &vote)
+    poll_context_for(tx, node, &vote, false)
 }
 
 fn poll_context_for(
     tx: &WriteTx<'_>,
     node: &Node,
     vote: &super::polls::EncryptedVote,
+    synchronized: bool,
 ) -> Result<Option<PollContext>> {
     if super::inbox::session_sender(node).is_none() {
         return Ok(None);
@@ -130,8 +131,13 @@ fn poll_context_for(
         let Some(saved) = record.saved else {
             return Ok(None);
         };
+        if synchronized && saved["status"] != "decrypted" {
+            return Ok(None);
+        }
         let sender = record.chat;
-        let Ok(plain) = serde_json::from_value::<Vec<u8>>(saved["protobuf"].clone()) else {
+        let Ok(plain) = serde_json::from_value::<Vec<u8>>(saved["protobuf"].clone())
+            .map(zeroize::Zeroizing::new)
+        else {
             return Ok(None);
         };
         let (secret, options, end_time_ms, selectable_count) =
@@ -1855,27 +1861,12 @@ fn own_device_vote(
     let parent = Node::new("message")
         .attr("from", chat.clone())
         .attr("id", vote.poll_id.as_str());
-    let Some(context) = poll_context_for(tx, &parent, &vote)? else {
+    let Some(context) = poll_context_for(tx, &parent, &vote, true)? else {
         return Ok(None);
     };
-    if !owns_parent {
-        let original = context.target_chat.as_ref().unwrap_or(chat);
-        let saved = tx.get_json::<serde_json::Value>(
-            Table::Checkpoints,
-            format!("received:{original}:{}", vote.poll_id.as_str()).as_bytes(),
-            1,
-        )?;
-        let Some(saved) = saved.filter(|s| s["status"] == "decrypted") else {
-            return Ok(None);
-        };
-        let Ok(plain) = serde_json::from_value::<Vec<u8>>(saved["protobuf"].clone())
-            .map(zeroize::Zeroizing::new)
-        else {
-            return Ok(None);
-        };
-        if !super::polls::ordinary_creation_fields(&plain) {
-            return Ok(None);
-        }
+    // Use the actual synchronized stanza clock, never the synthetic parent node.
+    if !within_poll_deadline(node, context.end_time_ms) {
+        return Ok(None);
     }
     let Some(account) =
         crate::session::AccountRecord::load_in_write(tx)?.filter(|a| a.is_registered())
@@ -3603,9 +3594,24 @@ mod tests {
                     "group",
                     "mixed",
                     "unregistered",
-                    "special_parent",
+                    "late",
+                    "deadline",
+                    "early",
+                    "no_clock",
+                    "unverified",
+                    "quiz_parent",
                 ] {
-                    if owns_parent && case == "special_parent" {
+                    if owns_parent
+                        && matches!(
+                            case,
+                            "late"
+                                | "deadline"
+                                | "early"
+                                | "no_clock"
+                                | "unverified"
+                                | "quiz_parent"
+                        )
+                    {
                         continue;
                     }
                     let dir = tempfile::tempdir().unwrap();
@@ -3632,13 +3638,24 @@ mod tests {
                     let options = vec!["a".to_owned(), "b".to_owned()];
                     let mut plain =
                         super::super::polls::creation_payload("Q", &options, 1, [7; 32]).unwrap();
-                    if case == "special_parent" {
+                    if matches!(
+                        case,
+                        "late" | "deadline" | "early" | "no_clock" | "unverified" | "quiz_parent"
+                    ) {
                         let parent = <super::super::polls::Envelope as prost::Message>::decode(
                             plain.as_slice(),
                         )
                         .unwrap();
                         let mut body = prost::Message::encode_to_vec(&parent.creation_v3.unwrap());
-                        prost::encoding::uint32::encode(9, &1, &mut body);
+                        let end = match case {
+                            "late" => 122999,
+                            "early" => 123001,
+                            _ => 123000,
+                        };
+                        prost::encoding::int64::encode(9, &end, &mut body);
+                        if case == "quiz_parent" {
+                            prost::encoding::uint32::encode(7, &1, &mut body);
+                        }
                         plain.clear();
                         prost::encoding::bytes::encode(64, &body, &mut plain);
                         prost::encoding::bytes::encode(
@@ -3651,7 +3668,7 @@ mod tests {
                         account.save(tx)?;
                         if case!="missing_parent" {
                             if owns_parent {tx.put_json(Table::Checkpoints,b"poll-secret:POLL",1,&serde_json::json!({"chat":peer,"secret":vec![7;32],"options":options,"creator_pn":own.to_string()}))?;}
-                            else {tx.put_json(Table::Checkpoints,format!("received:{chat}:POLL").as_bytes(),1,&serde_json::json!({"status":"decrypted","protobuf":plain}))?;}
+                            else {tx.put_json(Table::Checkpoints,format!("received:{chat}:POLL").as_bytes(),1,&serde_json::json!({"status":if case=="unverified"{"pending"}else{"decrypted"},"protobuf":plain}))?;}
                         }
                         Ok(())
                     }).unwrap();
@@ -3722,8 +3739,12 @@ mod tests {
                         .attr("from", own.with_device(4))
                         .attr("recipient", peer)
                         .attr("id", "UPDATE")
-                        .attr("type", "poll")
-                        .attr("t", "123");
+                        .attr("type", "poll");
+                    let node = if case == "no_clock" {
+                        node
+                    } else {
+                        node.attr("t", "123")
+                    };
                     let snapshot = || {
                         store
                             .read(|tx| {
@@ -3749,7 +3770,10 @@ mod tests {
                         })
                         .unwrap();
                     let own_vote = event.clone();
-                    if matches!(case, "good" | "empty" | "remote_other") {
+                    if matches!(
+                        case,
+                        "good" | "empty" | "remote_other" | "early" | "deadline"
+                    ) {
                         let Some(SyncEvent::MessageUpdated(update)) = event else {
                             panic!("{peer}/{owns_parent}/{case}: update missing")
                         };

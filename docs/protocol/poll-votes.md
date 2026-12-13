@@ -224,8 +224,7 @@ The late branch records poll_update_past_end_time at 031e.
 Require a nonnegative time with checked conversion for a timed parent. Only saved direct
 text parents with a single context secret, simple choices and no other
 extensions qualify. This reuses existing authenticated vote processing.
-Late or undated votes follow unsupported projection. Outbound voting,
-own-device copies, option additions and image associations are unchanged.
+Late or undated votes follow unsupported projection. See [synchronized votes](own-device-vote.md#timed-and-addable-text-parents) for the own-device extension. Outbound voting and image associations are unchanged.
 **Unknown.** Native missing-time fallback, feature rollout and live results.
 
 ## Direct ballot totals
