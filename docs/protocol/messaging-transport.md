@@ -721,6 +721,27 @@ quoting empty content. The encrypted-store test builds replies from four
 saved media types, checks exact nested bytes and verifies each unchanged
 source record. Wrapped media and handset rendering remain unverified.
 
+### Nested quote cleanup
+
+**Confirmed, Android 2.26.43.72.** [F3w.A0A](apk/2.26.43.72-nested-quote-cleanup/recursive.txt)
+0088..00dc checks the [media domain](apk/2.26.43.72-nested-quote-cleanup/domain.txt)
+and 0118..017c recursively processes a quoted message, replacing a
+changed child with DWL.A09. [F3w.A03](apk/2.26.43.72-nested-quote-cleanup/prepare.txt)
+004c..0068 clears the embedded media key. If a child cannot be retained,
+[F3w.A08](apk/2.26.43.72-nested-quote-cleanup/clear.txt) 0094..00de
+has a flag-controlled branch clearing quotedMessage and stanzaId along
+with [participant](apk/2.26.43.72-nested-quote-cleanup/author.txt)
+and [remoteJid](apk/2.26.43.72-nested-quote-cleanup/chat.txt).
+
+**Local policy, offline.** Saved extended text and ordinary media quotes
+apply the display-only snapshot rules recursively to supported children.
+Rust removes the entire media domain and clears the four target fields
+on malformed, unsupported or concealed children. A local limit of eight
+nested levels bounds recursion. Tests check preserved parent content,
+cleaned inner images, stable repeated projection and deep-chain truncation.
+The Android runtime flags, native depth limits and live presentation remain
+unknown.
+
 ### Contact device-list synchronization (comparison 2.26.37.71)
 
 Same build and hash as the prekey section. The cross-device class names

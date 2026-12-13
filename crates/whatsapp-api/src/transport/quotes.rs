@@ -432,15 +432,61 @@ pub(super) fn saved_quote(payload: &[u8]) -> Vec<u8> {
     let Ok(tags) = crate::signal::payload_fields(payload) else {
         return conversation("");
     };
-    if !tags.iter().any(|tag| matches!(tag, 3 | 7 | 8 | 9)) {
+    if !tags.iter().any(|tag| matches!(tag, 3 | 6 | 7 | 8 | 9)) {
         return strip_message_context(payload);
     }
     root(payload)
-        .and_then(|kind| media_snapshot(payload, kind))
+        .and_then(|kind| snapshot(payload, kind, 0))
         .unwrap_or_else(|| conversation(""))
 }
 
-fn media_snapshot(payload: &[u8], kind: u32) -> Option<Vec<u8>> {
+// F3w.A0A 0118..017c follows nested quotedMessage values. Limit
+// untrusted history to eight nested levels locally.
+fn snapshot(payload: &[u8], kind: u32, depth: usize) -> Option<Vec<u8>> {
+    use prost::encoding::bytes::encode;
+    if depth > 8 {
+        return None;
+    }
+    match kind {
+        1 => Some(conversation(std::str::from_utf8(field(payload, 1)?).ok()?)),
+        6 => {
+            let body = field(payload, 6)?;
+            let mut text = without_field(body, 17)?;
+            if has_field(body, 17)? {
+                let ctx = clean_context(field(body, 17)?, depth)?;
+                encode(17, &ctx, &mut text);
+            }
+            let mut result = Vec::new();
+            encode(6, &text, &mut result);
+            Some(result)
+        }
+        3 | 7 | 8 | 9 => media_snapshot(payload, kind, depth),
+        _ => None,
+    }
+}
+
+fn clean_context(ctx: &[u8], depth: usize) -> Option<Vec<u8>> {
+    // DWL.A00 -> A01 removes mediaDomainInfo (74). F3w.A03
+    // independently clears the embedded e2EeMediaKey.
+    let cleaned = without_field(ctx, 74)?;
+    if !has_field(&cleaned, 3)? {
+        return Some(cleaned);
+    }
+    let nested = field(&cleaned, 3).and_then(|msg| snapshot(msg, root(msg)?, depth + 1));
+    let mut kept = without_field(&cleaned, 3)?;
+    if let Some(nested) = nested {
+        prost::encoding::bytes::encode(3, &nested, &mut kept);
+    } else {
+        // F3w.A08 0094..00de, DWL.A02 and A03. Never orphan an
+        // older author or stanza ID when dropping an unsafe quote.
+        for n in [1, 2, 4] {
+            kept = without_field(&kept, n)?;
+        }
+    }
+    Some(kept)
+}
+
+fn media_snapshot(payload: &[u8], kind: u32, depth: usize) -> Option<Vec<u8>> {
     use prost::encoding::{DecodeContext, WireType, bytes::encode, decode_key, skip_field};
     let mut body = field(payload, kind)?;
     let mut kept = Vec::new();
@@ -471,7 +517,7 @@ fn media_snapshot(payload: &[u8], kind: u32) -> Option<Vec<u8>> {
         if n == 17 {
             // DWL.A00 -> A01 clears DiB.mediaDomainInfo (74).
             let ctx = field(start, 17)?;
-            encode(17, &without_field(ctx, 74)?, &mut kept);
+            encode(17, &clean_context(ctx, depth)?, &mut kept);
         } else if (kind, n) == (9, 19) {
             // FQr.C9P 02ea..0304: EBG.forNumber falls back to A03 (NONE).
             let mut value = start;
@@ -627,6 +673,53 @@ mod tests {
             let bad = [&secret[..], tail].concat();
             assert_eq!(strip_message_context(&bad), conversation(""));
             assert_eq!(saved_quote(&bad), conversation(""));
+        }
+    }
+
+    #[test]
+    fn saved_quotes_clean_media_through_text_and_media_parents() {
+        use prost::encoding::bytes::encode;
+        let mut inner = b"\x1a\x03pic".to_vec();
+        encode(8, &b"SECRET".to_vec(), &mut inner);
+        let mut raw = Vec::new();
+        encode(3, &inner, &mut raw);
+        let reply = reply_payload("body", "OLDER", "1@lid", raw);
+        let mut context = b"\x0a\x01X".to_vec();
+        encode(3, &reply, &mut context);
+        encode(74, &b"SECRET".to_vec(), &mut context);
+        let mut media = vec![0x30, 1];
+        encode(17, &context, &mut media);
+        let mut msg = Vec::new();
+        encode(8, &media, &mut msg);
+        let safe = saved_quote(&msg);
+        assert_eq!(saved_quote(&safe), safe);
+        assert!(!safe.windows(6).any(|w| w == b"SECRET"));
+        let context = field(field(&safe, 8).unwrap(), 17).unwrap();
+        assert_eq!(field(context, 1).unwrap(), b"X");
+        let previous = decode(field(context, 3).unwrap()).unwrap();
+        assert_eq!(previous.stanza_id.as_deref(), Some("OLDER"));
+        assert_eq!(previous.quoted.unwrap(), b"\x1a\x05\x1a\x03pic");
+    }
+
+    #[test]
+    fn saved_quotes_bound_depth_and_clear_unusable_targets() {
+        let mut msg = conversation("SECRET");
+        for _ in 0..10 {
+            msg = reply_payload("body", "OLD", "2@lid", msg);
+        }
+        let safe = saved_quote(&msg);
+        assert!(!safe.windows(6).any(|w| w == b"SECRET"));
+        let mut node = decode(&safe).unwrap();
+        for _ in 0..8 {
+            node = decode(&node.quoted.unwrap()).unwrap();
+        }
+        assert_eq!(node.text, "body");
+        assert!(!node.is_reply());
+        for inner in [&b"\x42\x03\xa8\x01\x01"[..], b"\x80", b"\x42\x00\x42\x00"] {
+            let outer = reply_payload("ok", "STALE", "3@lid", inner.to_vec());
+            let clean = decode(&saved_quote(&outer)).unwrap();
+            assert_eq!(clean.text, "ok");
+            assert!(!clean.is_reply());
         }
     }
 

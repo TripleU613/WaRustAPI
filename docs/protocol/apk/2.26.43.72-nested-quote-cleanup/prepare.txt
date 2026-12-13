@@ -1,0 +1,49 @@
+# APK-derived structural disassembly: LX/F3w;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A03(LL) flags=0x19 registers=6
+  # full signature: LX/F3w;->A03(LX/DiB;)LX/DiB;
+  0000..0004 op=52 iget v0, v5, LX/DiB;->bitField1_:I
+  0004..0008 op=15 const/high16 v4, #0x80000
+  0008..000e op=71 invoke-static {v0, v4}, LX/DBg;->A1L(II)Z
+  000e..0010 op=0a move-result v0
+  0010..0014 op=38 if-eqz v0, +0x46
+  0014..0018 op=54 iget-object v0, v5, LX/DiB;->mediaDomainInfo_:LX/Dav;
+  0018..001c op=39 if-nez v0, +0x4
+  001c..0020 op=62 sget-object v0, LX/Dav;->DEFAULT_INSTANCE:LX/Dav;
+  0020..0024 op=52 iget v0, v0, LX/Dav;->bitField0_:I
+  0024..0028 op=dd and-int/lit8 v0, v0, #0x2
+  0028..002c op=38 if-eqz v0, +0x3a
+  002c..0032 op=6e invoke-virtual {v5}, Lcom/google/protobuf/GeneratedMessageLite;->toBuilder()Lcom/google/protobuf/GeneratedMessageLite$Builder;
+  0032..0034 op=0c move-result-object v3
+  0034..0038 op=54 iget-object v0, v5, LX/DiB;->mediaDomainInfo_:LX/Dav;
+  0038..003c op=39 if-nez v0, +0x4
+  003c..0040 op=62 sget-object v0, LX/Dav;->DEFAULT_INSTANCE:LX/Dav;
+  0040..0046 op=71 invoke-static {v0}, LX/DBd;->A0Q(Lcom/google/protobuf/GeneratedMessageLite;)Lcom/google/protobuf/GeneratedMessageLite$Builder;
+  0046..0048 op=0c move-result-object v2
+  0048..004c op=54 iget-object v1, v2, Lcom/google/protobuf/GeneratedMessageLite$Builder;->instance:Lcom/google/protobuf/GeneratedMessageLite;
+  004c..0050 op=1f check-cast v1, LX/Dav;
+  0050..0054 op=52 iget v0, v1, LX/Dav;->bitField0_:I
+  0054..0058 op=dd and-int/lit8 v0, v0, #0xfd (-3)
+  0058..005c op=59 iput v0, v1, LX/Dav;->bitField0_:I
+  005c..0060 op=62 sget-object v0, LX/Dav;->DEFAULT_INSTANCE:LX/Dav;
+  0060..0064 op=54 iget-object v0, v0, LX/Dav;->e2EeMediaKey_:Lcom/google/protobuf/ByteString;
+  0064..0068 op=5b iput-object v0, v1, LX/Dav;->e2EeMediaKey_:Lcom/google/protobuf/ByteString;
+  0068..006e op=71 invoke-static {v3}, LX/DBc;->A0s(Lcom/google/protobuf/GeneratedMessageLite$Builder;)LX/DiB;
+  006e..0070 op=0c move-result-object v1
+  0070..0076 op=6e invoke-virtual {v2}, Lcom/google/protobuf/GeneratedMessageLite$Builder;->build()Lcom/google/protobuf/GeneratedMessageLite;
+  0076..0078 op=0c move-result-object v0
+  0078..007c op=1f check-cast v0, LX/Dav;
+  007c..0082 op=6e invoke-virtual {v0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+  0082..0086 op=5b iput-object v0, v1, LX/DiB;->mediaDomainInfo_:LX/Dav;
+  0086..008a op=52 iget v0, v1, LX/DiB;->bitField1_:I
+  008a..008c op=b6 or-int/2addr v0, v4
+  008c..0090 op=59 iput v0, v1, LX/DiB;->bitField1_:I
+  0090..0096 op=6e invoke-virtual {v3}, Lcom/google/protobuf/GeneratedMessageLite$Builder;->build()Lcom/google/protobuf/GeneratedMessageLite;
+  0096..0098 op=0c move-result-object v5
+  0098..009c op=1f check-cast v5, LX/DiB;
+  009c..009e op=11 return-object v5
+  # exception table: 0 try range(s)
+.end method
