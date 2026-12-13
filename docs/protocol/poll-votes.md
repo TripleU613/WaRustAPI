@@ -422,5 +422,27 @@ The explicit library method bypasses scheduling and retains its enable gate.
 **Offline tests** cover day and elapsed boundaries, disabled configuration,
 wrong account, a stored future alarm, rollback and restart. **Unknown**
 Android catch-up timing, device-specific clock behavior and live results.
-No background alarm runs while the listener is stopped. Nonexistent local
+A disconnected comparison actor can also run [catch-up](#disconnected-cleanup). Nonexistent local
 midnight skips that date and an ambiguous midnight uses the earlier instant.
+
+## Disconnected cleanup
+
+**Confirmed** Android 2.26.43.72 [Djp.A00](apk/2.26.43.72-poll-schedule/catchup.txt)
+0042..0060 cancels a catch-up alarm when A02 suppresses the daily run.
+At 0060..00ae it keeps an existing alarm only when its saved wall time
+is strictly ahead and less than 900,000 ms away. Otherwise 00ae..00dc
+schedules 15 minutes ahead and writes next_daily_cron_catchup.
+
+**Inferred Rust mapping** the comparison actor owns this timer while it
+has no connection worker. A future stored deadline represents an existing
+alarm. The actor checks registration and the saved feature flag before
+arming, then rechecks account identity, daily timing and retention policy
+at dispatch. The active worker takes over when connected. Successful cleanup
+clears the stored catch-up time in the same transaction. An idle actor
+rechecks eligibility every 15 minutes. No task outlives actor shutdown.
+
+**Offline tests** use a paused runtime clock and a saved configuration
+reply. At 899 seconds no run has completed. At 900 seconds the completion
+marker appears without a worker launch. Deadline tests cover stale,
+near-future and distant saved times. **Unknown** alarm delivery by the
+Android OS while the application process is absent and live behavior.

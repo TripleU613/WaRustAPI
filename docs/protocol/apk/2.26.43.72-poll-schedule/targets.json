@@ -10,6 +10,18 @@
       "crates/whatsapp-api/src/transport/poll_cleanup.rs"
     ]
   },
+  "catchup": {
+    "class": "LX/Djp;",
+    "file": "catchup.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A00",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/poll_cleanup.rs",
+      "crates/whatsapp-api/src/runtime/comparison.rs"
+    ]
+  },
   "delay": {
     "class": "LX/2L8;",
     "file": "delay.txt",

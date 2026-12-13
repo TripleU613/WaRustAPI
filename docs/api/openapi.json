@@ -1761,7 +1761,7 @@
       "x-cli": null,
       "x-transport": ["library"],
       "x-live": false,
-      "description": "Local write transaction maintenance for pending direct and group ballots. Returns the number of expired ballots removed. Disabled unless saved property 0x7d26 is enabled. Property 0x582 defaults to 31 days. Only ballots parked strictly before the cutoff are removed. Missing creation times and completed tallies are preserved. Explicit calls run immediately when enabled. The activated listener checks automatic cleanup on startup and during maintenance. Local midnight, the six-hour guard, saved last run and optional randomized delay from property 0x1599 govern automatic calls."
+      "description": "Local write transaction maintenance for pending direct and group ballots. Returns the number of expired ballots removed. Disabled unless saved property 0x7d26 is enabled. Property 0x582 defaults to 31 days. Only ballots parked strictly before the cutoff are removed. Missing creation times and completed tallies are preserved. Explicit calls run immediately when enabled. The activated listener checks automatic cleanup on startup and during maintenance. While disconnected, a running comparison actor can schedule a local 15-minute catch-up without connecting. Actor shutdown stops the timer. Local midnight, the six-hour guard, saved last run and optional randomized delay from property 0x1599 govern automatic calls."
     },
     {
       "symbol": "whatsapp_api::store::poll::GroupPollTally::read",

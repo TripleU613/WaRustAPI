@@ -1,4 +1,4 @@
-//! Daily local pending-poll maintenance for an activated account.
+//! Daily local pending-poll maintenance for active and disconnected accounts.
 use super::{abprops, account_authority};
 use crate::{
     Result,
@@ -37,6 +37,8 @@ impl Schedule {
 #[derive(Default, Serialize, Deserialize)]
 struct State {
     last: Option<i64>,
+    #[serde(default)]
+    catchup: Option<i64>,
     alarm: Option<(i64, i64)>,
 }
 
@@ -119,9 +121,111 @@ fn dispatch(
     // Djp.A08 032e..0348 records wall time after dispatch, independently
     // of the corrected clock used by CeD to compute retention.
     state.last = Some(current);
+    state.catchup = None;
     state.alarm = None;
     tx.put_json(Table::Checkpoints, KEY, 1, &state)?;
     Ok(true)
+}
+
+#[cfg(feature = "comparison-client")]
+pub(crate) mod offline {
+    use super::*;
+    use tokio::time::{Duration, Instant};
+
+    // Djp.A00 0088..00dc keeps a positive remaining delay below 900000 ms.
+    const WINDOW: i64 = 900_000;
+    fn delay(saved: Option<i64>, current: i64) -> i64 {
+        saved
+            .and_then(|t| t.checked_sub(current))
+            .filter(|d| (1..WINDOW).contains(d))
+            .unwrap_or(WINDOW)
+    }
+
+    pub(crate) struct Catchup {
+        pub(crate) due: Instant,
+        owner: Option<[u8; 32]>,
+    }
+    impl Catchup {
+        pub(crate) fn arm(store: &ProtocolStore) -> Self {
+            let (owner, ms) = match prepare(store) {
+                Ok(Some((owner, ms))) => (Some(owner), ms),
+                Ok(None) => (None, WINDOW),
+                Err(_) => {
+                    tracing::warn!("pending poll alarm deferred");
+                    (None, WINDOW)
+                }
+            };
+            Self {
+                due: Instant::now() + Duration::from_millis(ms as u64),
+                owner,
+            }
+        }
+        pub(crate) fn fire(self, store: &ProtocolStore) {
+            if let Some(expected) = self.owner {
+                Schedule::default().tick(store, &expected);
+            }
+        }
+    }
+
+    fn prepare(store: &ProtocolStore) -> Result<Option<([u8; 32], i64)>> {
+        let now = Local::now();
+        let Some(start) = Local
+            .from_local_datetime(&now.date_naive().and_hms_opt(0, 0, 0).expect("midnight"))
+            .earliest()
+        else {
+            return Ok(None);
+        };
+        let (midnight, current) = (start.timestamp_millis(), now.timestamp_millis());
+        let enabled = store.read(|tx| {
+            Ok(abprops::property_value_in(tx, 0x7d26)?.unwrap_or(0) != 0
+                && !skip(
+                    tx.get_json::<State>(Table::Checkpoints, KEY, 1)?
+                        .and_then(|s| s.last),
+                    midnight,
+                    current,
+                ))
+        })?;
+        if !enabled {
+            return Ok(None);
+        }
+        store.write(|tx| {
+            let Some(account) =
+                AccountRecord::load_in_write(tx)?.filter(AccountRecord::is_registered)
+            else {
+                return Ok(None);
+            };
+            let owner = account_authority::fingerprint(tx.generation(), Some(&account))?;
+            let mut state = tx
+                .get_json::<State>(Table::Checkpoints, KEY, 1)?
+                .unwrap_or_default();
+            if skip(state.last, midnight, current)
+                || abprops::property_value_in_write(tx, 0x7d26)?.unwrap_or(0) == 0
+            {
+                return Ok(None);
+            }
+            let ms = delay(state.catchup, current);
+            if ms == WINDOW {
+                state.catchup = Some(current.saturating_add(ms));
+                tx.put_json(Table::Checkpoints, KEY, 1, &state)?;
+            }
+            Ok(Some((owner, ms)))
+        })
+    }
+
+    #[test]
+    fn catchup_reuses_only_a_near_future_alarm() {
+        for (saved, expected) in [
+            (None, WINDOW),
+            (Some(9), WINDOW),
+            (Some(10), WINDOW),
+            (Some(11), 1),
+            (Some(WINDOW + 9), WINDOW - 1),
+            (Some(WINDOW + 10), WINDOW),
+            (Some(i64::MAX), WINDOW),
+        ] {
+            assert_eq!(delay(saved, 10), expected);
+        }
+    }
 }
 
 #[cfg(test)]
@@ -180,6 +284,7 @@ mod tests {
                     1,
                     &State {
                         last: None,
+                        catchup: None,
                         alarm: Some((DAY, DAY + 1000)),
                     },
                 )

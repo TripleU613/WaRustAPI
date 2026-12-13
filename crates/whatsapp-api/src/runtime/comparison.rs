@@ -185,8 +185,18 @@ async fn actor(
     let mut running: Option<Running> = None;
     let mut backoff: Option<Backoff> = None;
     let mut attempts: u32 = 0;
+    use crate::transport::poll_cleanup::offline::Catchup;
+    let mut catchup = None;
     let mut shutdown_ack = None;
     loop {
+        // Local maintenance is owned by this actor. Never launch a connection
+        // for a missed daily alarm. The live worker owns its own tick.
+        if running.is_some() {
+            catchup = None;
+        } else if catchup.is_none() {
+            catchup = Some(Catchup::arm(&launcher.store));
+        }
+        let catchup_at = catchup.as_ref().map(|c| c.due);
         let retry_at = backoff.as_ref().map(|b| b.retry_at);
         tokio::select! {
             biased;
@@ -226,6 +236,9 @@ async fn actor(
             _ = tokio::time::sleep_until(retry_at.unwrap_or_else(tokio::time::Instant::now)), if retry_at.is_some() => {
                 let waiters=backoff.take().map(|b|b.waiters).unwrap_or_default();
                 running=Some(launcher.launch(&mut start,&mut epoch,&status,waiters,ConnectReason::Unknown));
+            }
+            _=tokio::time::sleep_until(catchup_at.unwrap_or_else(tokio::time::Instant::now)), if catchup_at.is_some()=>{
+                if let Some(alarm)=catchup.take(){alarm.fire(&launcher.store);}
             }
             event=worker_event(&mut running)=> { match event {
             WorkerEvent::Finished(result)=> {
@@ -586,6 +599,64 @@ mod tests {
             actor,
             launches,
         }
+    }
+    #[tokio::test(start_paused = true)]
+    async fn disconnected_poll_cleanup_never_launches_a_worker() {
+        use crate::{
+            binary::Node,
+            store::{MasterKey, OpenOptions, StaticKeySource, Table},
+            transport::{abprops, actions},
+        };
+        let dir = tempfile::tempdir().unwrap();
+        let store = Arc::new(
+            ProtocolStore::open(OpenOptions {
+                path: dir.path().join("catchup.redb"),
+                account_id: crate::model::ids::AccountId::new("timer").unwrap(),
+                key_source: Arc::new(StaticKeySource::new(MasterKey::from_bytes([12; 32]))),
+                create: true,
+            })
+            .unwrap(),
+        );
+        let account = AccountRecord {
+            registration: crate::session::RegistrationStatus::Registered,
+            ..Default::default()
+        };
+        store.write(|tx| account.save(tx)).unwrap();
+        let id = abprops::queue(&store).unwrap();
+        actions::reserve_pending(&store).unwrap();
+        let reply = Node::new("iq")
+            .attr("id", id)
+            .attr("type", "result")
+            .children(vec![Node::new("props").attr("hash", "h").children(
+                vec![Node::new("prop").attr("config_code","32038").attr("config_value","1")],
+            )]);
+        assert!(actions::record_reply(&store, &reply).unwrap());
+        let state = || {
+            store
+                .read(|tx| {
+                    tx.get_json::<serde_json::Value>(
+                        Table::Checkpoints,
+                        b"poll-cleanup-schedule-v1",
+                        1,
+                    )
+                })
+                .unwrap()
+                .unwrap()
+        };
+        let mut h = harness(store.clone(), fixture_config(Default::default()), None);
+        tokio::task::yield_now().await;
+        assert!(state()["catchup"].is_number());
+        tokio::time::advance(Duration::from_secs(899)).await;
+        tokio::task::yield_now().await;
+        assert!(state()["last"].is_null());
+        tokio::time::advance(Duration::from_secs(1)).await;
+        tokio::task::yield_now().await;
+        assert!(state()["last"].is_number());
+        assert!(state()["catchup"].is_null());
+        assert!(h.launches.try_recv().is_err());
+        h.runtime.shutdown().await;
+        h.actor.await.unwrap();
+        assert_eq!(Arc::strong_count(&store), 1);
     }
     async fn next_launch(h: &mut Harness) -> Launch {
         tokio::time::timeout(Duration::from_secs(5), h.launches.recv())

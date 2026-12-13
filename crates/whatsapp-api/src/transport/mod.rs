@@ -157,7 +157,7 @@ pub mod peer_verification;
     feature = "experimental-noise",
     feature = "experimental-transport"
 ))]
-mod poll_cleanup;
+pub(crate) mod poll_cleanup;
 #[cfg(all(
     feature = "experimental-signal-crypto",
     feature = "experimental-noise",

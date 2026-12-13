@@ -3,6 +3,10 @@
     "bytes": 3474,
     "sha256": "2f003ab8c26c0661035273d672b401a0b6346f110064419da159f010a37a1e2e"
   },
+  "catchup.txt": {
+    "bytes": 4127,
+    "sha256": "0f202fe17ef9f6897c79d98ab7ba88511153c22ac4c93202c2b2905822ad9a9a"
+  },
   "delay.txt": {
     "bytes": 536,
     "sha256": "ac74a20233eca658717951692a195c0cb6b932037c5a446f05f2dc6e70b29905"
@@ -24,8 +28,8 @@
     "sha256": "28215666c32c96dc595ad8879caa11c981275f553671fefd7c61b318c358e78d"
   },
   "targets.json": {
-    "bytes": 1083,
-    "sha256": "c087da4a91229dfc9bc9f21c8caa2f34ae0a08631abed5aacb3ee7c945ca39aa"
+    "bytes": 1413,
+    "sha256": "745e791fd5a9c3cc55722c3b77b5d559d3ce435840b867fc05e8a4adaa13d5df"
   },
   "tokens.json": {
     "bytes": 23020,

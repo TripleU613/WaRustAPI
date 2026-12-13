@@ -1,0 +1,71 @@
+# APK-derived structural disassembly: LX/Djp;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A00(VL) flags=0x9 registers=16
+  # full signature: LX/Djp;->A00(LX/Djp;)V
+  0000..0004 op=54 iget-object v0, v15, LX/Djp;->A03:LX/0B8;
+  0004..000a op=6e invoke-virtual {v0}, LX/0B8;->A04()Landroid/app/AlarmManager;
+  000a..000c op=0c move-result-object v2
+  000c..0010 op=39 if-nez v2, +0x8
+  0010..0014 op=1a const-string v0, "DailyCronAction/dailyCatchupCron; AlarmManager is null"
+  0014..001a op=71 invoke-static {v0}, Lcom/whatsapp/infra/logging/Log;->w(Ljava/lang/String;)V
+  001a..001c op=0e return-void
+  001c..0020 op=62 sget-object v10, LX/Djp;->A08:Ljava/lang/String;
+  0020..0022 op=12 const/4 v1, #0x0
+  0022..0024 op=12 const/4 v0, #0x3
+  0024..002a op=24 filled-new-array {v1, v0}, [I
+  002a..002c op=0c move-result-object v0
+  002c..0032 op=6e invoke-virtual {v15, v10, v0}, LX/Eoc;->A04(Ljava/lang/String;[I)V
+  0032..0036 op=15 const/high16 v0, #0x20000000
+  0036..003a op=13 const/16 v9, #0xb
+  003a..0040 op=6e invoke-virtual {v15, v10, v9, v0}, LX/Eoc;->A03(Ljava/lang/String;II)Landroid/app/PendingIntent;
+  0040..0042 op=0c move-result-object v0
+  0042..0048 op=70 invoke-direct {v15}, LX/Djp;->A02()Z
+  0048..004a op=0a move-result v1
+  004a..004e op=38 if-eqz v1, +0xb
+  004e..0052 op=38 if-eqz v0, -0x1a
+  0052..0058 op=6e invoke-virtual {v2, v0}, Landroid/app/AlarmManager;->cancel(Landroid/app/PendingIntent;)V
+  0058..005e op=6e invoke-virtual {v0}, Landroid/app/PendingIntent;->cancel()V
+  005e..0060 op=0e return-void
+  0060..0066 op=71 invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
+  0066..0068 op=0b move-result-wide v13
+  0068..006c op=54 iget-object v1, v15, LX/Djp;->A02:LX/09S;
+  006c..0070 op=54 iget-object v4, v1, LX/09S;->A0M:LX/00x;
+  0070..0076 op=71 invoke-static {v4}, LX/2L9;->A06(LX/00x;)Landroid/content/SharedPreferences;
+  0076..0078 op=0c move-result-object v5
+  0078..007c op=1a const-string v3, "next_daily_cron_catchup"
+  007c..0080 op=16 const-wide/16 v1, #0x0
+  0080..0086 op=72 invoke-interface {v5, v3, v1, v2}, Landroid/content/SharedPreferences;->getLong(Ljava/lang/String;J)J
+  0086..0088 op=0b move-result-wide v11
+  0088..008c op=9c sub-long v7, v11, v13
+  008c..0092 op=17 const-wide/32 v5, #0xdbba0
+  0092..0096 op=38 if-eqz v0, +0xe
+  0096..009a op=31 cmp-long v0, v7, v1
+  009a..009e op=3d if-lez v0, +0xa
+  009e..00a2 op=31 cmp-long v0, v7, v5
+  00a2..00a6 op=3b if-gez v0, +0x6
+  00a6..00ac op=71 invoke-static {v11, v12}, LX/G0f;->A03(J)Ljava/lang/String;
+  00ac..00ae op=0e return-void
+  00ae..00b0 op=bb add-long/2addr v13, v5
+  00b0..00b4 op=15 const/high16 v0, #0x8000000
+  00b4..00ba op=6e invoke-virtual {v15, v10, v9, v0}, LX/Eoc;->A03(Ljava/lang/String;II)Landroid/app/PendingIntent;
+  00ba..00bc op=0c move-result-object v11
+  00bc..00c0 op=54 iget-object v0, v15, LX/Djp;->A07:LX/0W4;
+  00c0..00c2 op=12 const/4 v12, #0x1
+  00c2..00c4 op=12 const/4 v15, #0x0
+  00c4..00c8 op=54 iget-object v10, v0, LX/0W4;->A00:LX/0W8;
+  00c8..00ce op=74 invoke-virtual/range {v10..v15}, LX/0W8;->A02(Landroid/app/PendingIntent;IJZ)Z
+  00ce..00d4 op=71 invoke-static {v4}, LX/2L9;->A05(LX/00x;)Landroid/content/SharedPreferences$Editor;
+  00d4..00d6 op=0c move-result-object v0
+  00d6..00dc op=71 invoke-static {v0, v3, v13, v14}, LX/2LB;->A1K(Landroid/content/SharedPreferences$Editor;Ljava/lang/String;J)V
+  00dc..00e2 op=71 invoke-static {v13, v14}, LX/G0f;->A03(J)Ljava/lang/String;
+  00e2..00e8 op=71 invoke-static {v4}, LX/2L9;->A06(LX/00x;)Landroid/content/SharedPreferences;
+  00e8..00ea op=0c move-result-object v1
+  00ea..00ee op=1a const-string v0, "last_daily_cron"
+  00ee..00f4 op=71 invoke-static {v1, v0}, LX/1Xl;->A0D(Landroid/content/SharedPreferences;Ljava/lang/String;)J
+  00f4..00f6 op=0b move-result-wide v0
+  00f6..00fc op=71 invoke-static {v0, v1}, LX/G0f;->A03(J)Ljava/lang/String;
+  00fc..00fe op=0e return-void
+.end method
