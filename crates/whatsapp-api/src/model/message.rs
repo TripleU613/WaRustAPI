@@ -1142,6 +1142,9 @@ pub struct MediaDisplay {
     /// Sender-declared gif attribution.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub gif_attribution: Option<GifAttribution>,
+    /// Private video candidates. Display requires runtime context.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub video_links: Option<Box<super::video::VideoLinks>>,
     /// Display metadata for sender-declared processed videos.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub processed_videos: Vec<super::video::VideoVariant>,

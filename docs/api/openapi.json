@@ -8077,6 +8077,23 @@
                 ],
                 "description": "Sender-declared gif attribution. Omitted for absent or unknown values."
               },
+              "video_links": {
+                "type": "object",
+                "description": "Private inert candidates before runtime feature selection. At least one accepted URI, each at most 4096 UTF-8 bytes.",
+                "required": ["metadata", "dash"],
+                "properties": {
+                  "metadata": { "type": ["string", "null"], "maxLength": 4096 },
+                  "dash": { "type": ["string", "null"], "maxLength": 4096 }
+                },
+                "anyOf": [
+                  { "properties": { "metadata": { "type": "string" } } },
+                  { "properties": { "dash": { "type": "string" } } }
+                ],
+                "x-library": [
+                  "whatsapp_api::model::video::VideoLinks::metadata",
+                  "whatsapp_api::model::video::VideoLinks::dash_manifest"
+                ]
+              },
               "processed_videos": {
                 "type": "array",
                 "maxItems": 16,

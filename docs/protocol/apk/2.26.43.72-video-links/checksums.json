@@ -1,0 +1,50 @@
+{
+  "feature.txt": {
+    "bytes": 901,
+    "sha256": "0f7327f8ebc883605b38f5db35bcf93399beb0dd28aebd72902ac5cfb920106a"
+  },
+  "host.txt": {
+    "bytes": 1072,
+    "sha256": "c3ee25049b25ebb67136c222fcce8cce60e105169c9d621e4b9c4006d04e8af9"
+  },
+  "inventory.json": {
+    "bytes": 2741,
+    "sha256": "362fcbfe5a062331bf8c4ee4c0eb6b616ee57b7a34d020c1a8b631aa9740a13a"
+  },
+  "length.txt": {
+    "bytes": 602,
+    "sha256": "361d139c3ef2acb3b758d6558ab8fc6c1572c6db643e08bb02610ac9df67873d"
+  },
+  "lower.txt": {
+    "bytes": 756,
+    "sha256": "b15c284ef8081754ce013e7b9920812c41349516b45e6f63c43da649c7469d5e"
+  },
+  "manifest.json": {
+    "bytes": 1000,
+    "sha256": "af9eafff8b7060c2d4513d4adb98ec0d35c98c8b86dcf2b4ab47a31ae8fd25ef"
+  },
+  "match.txt": {
+    "bytes": 917,
+    "sha256": "0d79b3357ed3f0d6149e7c9408b9244365f650c08dfa85d24c106c9f4f1a0a81"
+  },
+  "message.txt": {
+    "bytes": 648,
+    "sha256": "8c866146e0689779c596e782a56511488e64c51d991e584ddb4e900f68d04a76"
+  },
+  "pattern.txt": {
+    "bytes": 2548,
+    "sha256": "0570835a4cd13c966b61b849b7ea9577d2b93a4fa37ab8eda9cfca8cab82f02b"
+  },
+  "targets.json": {
+    "bytes": 2687,
+    "sha256": "ff696471b0db0802c277b3495f7ca163f845e380a19293a5171ccc464be5b301"
+  },
+  "tokens.json": {
+    "bytes": 23020,
+    "sha256": "eb23b56ce46354e68e6c09f38d69e568e8c3a7c012bc02450e15454531cb002a"
+  },
+  "type.txt": {
+    "bytes": 743,
+    "sha256": "46f68744923d1d5e96b568010acc7986a648e2659103d645528e6147f6ca0e44"
+  }
+}

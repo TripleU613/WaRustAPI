@@ -115,6 +115,12 @@ pub(super) fn decode(payload: &[u8], content: &MessageContent) -> Option<Box<Med
             }
             result.video_source = v.video_source.and_then(|n| n.try_into().ok());
             result.gif_attribution = v.gif_attribution.and_then(|n| n.try_into().ok());
+            // DiM.dynamicMethod and F1B.A05 03a8..0460.
+            result.video_links = crate::model::video::VideoLinks::from_fields(
+                field(raw, 30).and_then(|b| std::str::from_utf8(b).ok()),
+                field(raw, 33).and_then(|b| std::str::from_utf8(b).ok()),
+            )
+            .map(Box::new);
             result.processed_videos = variants::decode(raw);
             result.smart_thumbnail_ts = v.smart_thumbnail_ts;
             result.width = v.width;
@@ -256,6 +262,30 @@ mod tests {
             assert_eq!(d.accessibility_label.as_deref(), Some("label"));
             assert!(d.image_qr.is_none());
         }
+    }
+    #[test]
+    fn video_link_candidates_are_independent_and_exclude_view_once() {
+        let m = media(MediaKind::Video);
+        let url = "https://video.whatsapp.net/fixture";
+        let mut raw = nested(30, b"bad");
+        raw.extend(nested(33, url.as_bytes()));
+        for tag in [9, 66] {
+            let d = decode(&nested(tag, &raw), &m).unwrap();
+            let links = d.video_links.unwrap();
+            assert_eq!(links.metadata(|_| Some(true)), None);
+            assert_eq!(links.dash_manifest(21, |_| Some(true)), Some(url));
+            assert!(
+                decode(
+                    &nested(tag, &[raw.as_slice(), b"\xa0\x01\x01"].concat()),
+                    &m
+                )
+                .is_none()
+            );
+        }
+        raw.extend(nested(33, url.as_bytes()));
+        assert!(decode(&nested(9, &raw), &m).is_none());
+        let d = decode(&nested(9, &nested(30, url.as_bytes())), &m).unwrap();
+        assert_eq!(d.video_links.unwrap().metadata(|_| Some(true)), Some(url));
     }
     #[test]
     fn audio_display_preserves_color_independently_of_waveform() {

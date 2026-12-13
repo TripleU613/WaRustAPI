@@ -1,0 +1,98 @@
+{
+  "feature": {
+    "class": "LX/ELy;",
+    "file": "feature.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "<clinit>",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/video.rs",
+      "crates/whatsapp-api/src/transport/inbox_events/media_display.rs"
+    ]
+  },
+  "host": {
+    "class": "LX/5km;",
+    "file": "host.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A01",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/video.rs",
+      "crates/whatsapp-api/src/transport/inbox_events/media_display.rs"
+    ]
+  },
+  "length": {
+    "class": "LX/3q1;",
+    "file": "length.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0A",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/video.rs",
+      "crates/whatsapp-api/src/transport/inbox_events/media_display.rs"
+    ]
+  },
+  "lower": {
+    "class": "LX/2LC;",
+    "file": "lower.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A11",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/video.rs",
+      "crates/whatsapp-api/src/transport/inbox_events/media_display.rs"
+    ]
+  },
+  "match": {
+    "class": "LX/06K;",
+    "file": "match.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A07",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/video.rs",
+      "crates/whatsapp-api/src/transport/inbox_events/media_display.rs"
+    ]
+  },
+  "message": {
+    "class": "LX/18U;",
+    "file": "message.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0a",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/video.rs",
+      "crates/whatsapp-api/src/transport/inbox_events/media_display.rs"
+    ]
+  },
+  "pattern": {
+    "class": "LX/5km;",
+    "file": "pattern.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "<clinit>",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/video.rs",
+      "crates/whatsapp-api/src/transport/inbox_events/media_display.rs"
+    ]
+  },
+  "type": {
+    "class": "LX/0Dn;",
+    "file": "type.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0a",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/video.rs",
+      "crates/whatsapp-api/src/transport/inbox_events/media_display.rs"
+    ]
+  }
+}

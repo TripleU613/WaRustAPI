@@ -147,3 +147,25 @@ launch, network access or payment validation. Debug output hides the text.
 The local ceiling is 4096 UTF-8 bytes, also enforced on replay. Invalid or
 duplicate fields leave unrelated display data intact. Existing spoiler and
 view-once exclusions apply. **Unknown.** Runtime flag values and native UI.
+
+## Video link selection
+
+**Confirmed, Android 2.26.43.72.** [F1B.A05](apk/2.26.43.72-media-image-ingress/video-projector.txt)
+03a8..03f2 checks DiM.30 presence, feature 0x4483, positive string length
+and host. A failed host rejoins at 03f2 via 0480. DiM.33 uses a separate
+decision at 03f2..0460. 18U.A0a delegates to [0Dn.A0a](apk/2.26.43.72-video-links/type.txt)
+for chat JID type 21. The [ELy initializer](apk/2.26.43.72-video-links/feature.txt)
+assigns 0x96ce to A00. This DASH branch also requires the exact scheme https.
+
+[5km.A01](apk/2.26.43.72-video-links/host.txt) uses 2LC.A11 for root-locale
+lowercasing and 06K.A07 for a full match against
+[5km.A00](apk/2.26.43.72-video-links/pattern.txt). Both branches require
+one or more ASCII subdomain labels of 1 through 63 alphanumeric or hyphen
+characters without edge hyphens under whatsapp.net, whatsapp.com or fbcdn.net.
+
+**Implemented offline.** The private event stores host-checked candidates
+before runtime selection. The two accessors hide unknown flags. No link is
+fetched or used as a download route. Debug output is redacted. Replay checks
+the same bounds. Local parsing limits input to 4096 UTF-8 bytes and excludes
+credentials, encoded hosts, controls and backslashes. **Unknown.** Runtime
+flag values and parity for unusual Android URI forms.
