@@ -1,0 +1,21 @@
+# APK-derived structural disassembly: LX/T7k;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method equals(ZL) flags=0x1 registers=6
+  # full signature: LX/T7k;->equals(Ljava/lang/Object;)Z
+  0000..0002 op=12 const/4 v3, #0x1
+  0002..0006 op=32 if-eq v4, v5, +0x14
+  0006..000a op=20 instance-of v0, v5, LX/T7k;
+  000a..000c op=12 const/4 v2, #0x0
+  000c..0010 op=38 if-eqz v0, +0xe
+  0010..0014 op=1f check-cast v5, LX/T7k;
+  0014..0018 op=54 iget-object v1, v4, LX/T7k;->A00:Ljava/lang/String;
+  0018..001c op=54 iget-object v0, v5, LX/T7k;->A00:Ljava/lang/String;
+  001c..0022 op=71 invoke-static {v1, v0}, LX/00l;->areEqual(Ljava/lang/Object;Ljava/lang/Object;)Z
+  0022..0024 op=0a move-result v0
+  0024..0028 op=39 if-nez v0, +0x3
+  0028..002a op=0f return v2
+  002a..002c op=0f return v3
+.end method

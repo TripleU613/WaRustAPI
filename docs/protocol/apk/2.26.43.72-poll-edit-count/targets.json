@@ -1,0 +1,35 @@
+{
+  "add": {
+    "class": "LX/EdN;",
+    "file": "add.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A00",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/poll_results/creator_edit.rs"
+    ]
+  },
+  "count": {
+    "class": "LX/Erj;",
+    "file": "count.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A00",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/poll_results/creator_edit.rs"
+    ]
+  },
+  "submit": {
+    "class": "LX/FmU;",
+    "file": "submit.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "invokeSuspend",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/poll_results/creator_edit.rs"
+    ]
+  }
+}

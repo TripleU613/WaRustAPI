@@ -48,13 +48,13 @@ pub enum PollOptionDecision {
 }
 
 #[derive(PartialEq, Eq)]
-enum Key<'a> {
+pub(super) enum Key<'a> {
     Name(&'a str),
     Hash(&'a str),
 }
 
 // Shm.A00 uses separate key classes. 2LC.A0z delegates to Kotlin 0Cf.A0R.
-fn key<'a>(name: Option<&'a str>, hash: Option<&'a str>) -> Option<Key<'a>> {
+pub(super) fn key<'a>(name: Option<&'a str>, hash: Option<&'a str>) -> Option<Key<'a>> {
     let label = name.unwrap_or_default().trim_matches(|c: char| {
         (c.is_whitespace() && c != '\u{85}') || ('\u{1c}'..='\u{1f}').contains(&c)
     });

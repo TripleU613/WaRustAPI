@@ -403,3 +403,36 @@ the read-only resolver and confirms that a missing clock defers mutation.
 with newly published events and empty vote references. Historical index
 backfill does not reconstruct this checkpoint. Own copies, chat preview
 mapping, ballot totals and synchronization across contact aliases remain open.
+
+## Creator option edits
+
+**Confirmed in Android 2.26.43.72.** [EYm.A00](apk/2.26.43.72-poll-creator-edit/rules.txt)
+0004..001a rejects a non-creator. [F1C.A01](apk/2.26.43.72-poll-creator-edit/originals.txt)
+filters the current sequence by [F1C.A02](apk/2.26.43.72-poll-conflicts/original-option.txt).
+Only rows with both addition markers absent are originals. The first correct
+original's [Shm.A00 key](apk/2.26.43.72-poll-conflicts/option-key.txt), if present,
+must survive at 0074..00da. [T7k](apk/2.26.43.72-poll-creator-edit/name-equality.txt)
+and [T7j](apk/2.26.43.72-poll-creator-edit/hash-equality.txt) compare their own
+types, so identical text in a label and a fallback hash remains distinct.
+At 00de and 018c..0202 each retained key consumes the same original iterator.
+Skipping a row is allowed. Returning to a skipped row fails.
+
+[3q4.A1U](apk/2.26.43.72-poll-creator-edit/shorter.txt) tests strict less-than.
+Only a shorter retained list activates the minimum of two at 0132..014c.
+The sum includes retained originals, every non-original and a caller count.
+[9Ws.A02](apk/2.26.43.72-poll-creator-edit/sender.txt) 021e..0236 passes zero.
+[FmU.invokeSuspend](apk/2.26.43.72-poll-edit-count/submit.txt) case 15,
+1646..16a2, passes zero or the [Erj.A00](apk/2.26.43.72-poll-edit-count/count.txt)
+count of non-null [EdN.A00](apk/2.26.43.72-poll-edit-count/add.txt) results.
+That count measures local additions, independent of server acceptance.
+
+**Inferred Rust mapping.** PollOptionSnapshot::check_creator_edit takes
+the creator flag, current correct original ID for quizzes, retained choices
+and successful additions outside this snapshot. The caller supplies the
+answer ID because the option checkpoint lacks the Android correctness flag.
+An absent or unkeyed supplied row returns UnknownAnswer. This is stricter
+than Android skipping the answer check when no key exists.
+
+**Offline tests** cover order, multiplicity, trimmed labels, hash fallback,
+answer preservation, pending and timestamped additions and unchanged ballot
+references. **Unknown** live edit acceptance and application to stored votes.

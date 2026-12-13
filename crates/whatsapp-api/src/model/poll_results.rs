@@ -5,6 +5,8 @@ pub use ack::{
     PollStoredOption,
 };
 mod conflicts;
+mod creator_edit;
+pub use creator_edit::PollEditError;
 mod images;
 use super::message::MediaReference;
 pub use conflicts::{PollOptionDecision, PollOptionRow, PollOptionSource};

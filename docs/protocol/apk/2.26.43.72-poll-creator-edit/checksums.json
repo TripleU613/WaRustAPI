@@ -1,0 +1,42 @@
+{
+  "hash-equality.txt": {
+    "bytes": 1006,
+    "sha256": "69a2523add3016e119eba7cfec0124aa0233071b934c95a2f1dfe084e96bfdff"
+  },
+  "inventory.json": {
+    "bytes": 2741,
+    "sha256": "362fcbfe5a062331bf8c4ee4c0eb6b616ee57b7a34d020c1a8b631aa9740a13a"
+  },
+  "manifest.json": {
+    "bytes": 1000,
+    "sha256": "af9eafff8b7060c2d4513d4adb98ec0d35c98c8b86dcf2b4ab47a31ae8fd25ef"
+  },
+  "name-equality.txt": {
+    "bytes": 1006,
+    "sha256": "b62291ca7d3132fe4ba52528ea6ce84486ff68f37776410b401af3744780d110"
+  },
+  "originals.txt": {
+    "bytes": 896,
+    "sha256": "bcea3ec0a25888d1dfc199ec70232f29bca8f33b83495973ce5929598e2c8770"
+  },
+  "rules.txt": {
+    "bytes": 8017,
+    "sha256": "ead97adb4c1ccb02f40adf2efa06e26b040df6f871c0b0c3e13f488f59dc30f1"
+  },
+  "sender.txt": {
+    "bytes": 58146,
+    "sha256": "db1fd099fcf07a8fb3dc4cefdd0621240bfcd1d52fb71cf865940da4a05a75d9"
+  },
+  "shorter.txt": {
+    "bytes": 520,
+    "sha256": "42c39526dc448dd4ea01d495ecf48b594eca7d77bb22102a61cf7f4d60dfb24f"
+  },
+  "targets.json": {
+    "bytes": 1735,
+    "sha256": "bccbb95a06f01918e3ae351745c186e3fd7de56988393f1dfbe5517ce713cc63"
+  },
+  "tokens.json": {
+    "bytes": 23020,
+    "sha256": "eb23b56ce46354e68e6c09f38d69e568e8c3a7c012bc02450e15454531cb002a"
+  }
+}
