@@ -19,6 +19,8 @@ pub struct AlbumState {
     pub videos: i64,
     /// Parent 18U.A0o bits. Only the media membership bit is changed.
     pub flags: i64,
+    /// J3t.getRevokedAlbumMessages, in callback order.
+    pub revoked: Vec<AlbumRow>,
     /// Loaded children in ascending sort order, or None when not loaded.
     pub loaded: Option<Vec<AlbumRow>>,
 }
@@ -34,6 +36,13 @@ impl AlbumState {
             3 | 28 | 43 => Some(&mut self.videos),
             _ => None,
         }
+    }
+
+    /// Append one native 1f0 callback. FZm.Cw8 012c..0158 copies the
+    /// second list without sorting, deduplicating or touching counters.
+    pub fn append_revoked(&mut self, row: AlbumRow) {
+        self.loaded.get_or_insert_with(Vec::new);
+        self.revoked.push(row);
     }
 
     /// Apply an eligible media insertion. The flag argument supplies Android
@@ -138,6 +147,7 @@ mod tests {
         let mut s = AlbumState {
             images: i64::MAX,
             videos: -1,
+            revoked: vec![row(3, 1)],
             flags: 15,
             loaded: Some(vec![row(2, 4)]),
         };
@@ -164,6 +174,21 @@ mod tests {
     fn row(row_id: i64, sort_id: i64) -> AlbumRow {
         AlbumRow { row_id, sort_id }
     }
+    #[test]
+    fn revoked_callbacks_preserve_order_and_survive_removal() {
+        let mut state = AlbumState::default();
+        for r in [row(2, 9), row(1, 3), row(2, 9)] {
+            state.append_revoked(r);
+        }
+        assert_eq!(state.loaded, Some(vec![]));
+        assert_eq!((state.images, state.videos, state.flags), (0, 0, 0));
+        assert!(state.insert(row(4, 1), 1, true));
+        state.append_revoked(row(4, 1));
+        assert_eq!(state.loaded, Some(vec![row(4, 1)]));
+        assert!(state.remove(4, Some(1)));
+        assert_eq!(state.revoked, [row(2, 9), row(1, 3), row(2, 9), row(4, 1)]);
+    }
+
     #[test]
     fn loaded_order_and_removal_use_different_keys() {
         let mut s = AlbumState {

@@ -1,0 +1,19 @@
+# APK-derived structural disassembly: LX/18i;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A0v(L) flags=0x11 registers=2
+  # full signature: LX/18i;->A0v()Ljava/util/ArrayList;
+  0000..0004 op=54 iget-object v0, v1, LX/18i;->A04:LX/1eN;
+  0004..0008 op=54 iget-object v0, v0, LX/1eM;->A02:LX/1eI;
+  0008..000c op=1f check-cast v0, LX/FMj;
+  000c..0010 op=38 if-eqz v0, +0xa
+  0010..0014 op=54 iget-object v0, v0, LX/FMj;->A00:LX/08T;
+  0014..0018 op=54 iget-object v0, v0, LX/08T;->first:Ljava/lang/Object;
+  0018..001c op=1f check-cast v0, Ljava/util/ArrayList;
+  001c..0020 op=39 if-nez v0, +0x7
+  0020..0024 op=22 new-instance v0, Ljava/util/ArrayList;
+  0024..002a op=70 invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
+  002a..002c op=11 return-object v0
+.end method

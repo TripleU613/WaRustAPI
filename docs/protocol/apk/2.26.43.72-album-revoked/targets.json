@@ -1,0 +1,38 @@
+{
+  "first": {
+    "class": "LX/18i;",
+    "file": "first.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0v",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/album/state.rs",
+      "crates/whatsapp-api/src/model/album.rs"
+    ]
+  },
+  "revoked": {
+    "class": "LX/J3t;",
+    "file": "revoked.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "getRevokedAlbumMessages",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/album/state.rs",
+      "crates/whatsapp-api/src/model/album.rs"
+    ]
+  },
+  "second": {
+    "class": "LX/18i;",
+    "file": "second.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0w",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/album/state.rs",
+      "crates/whatsapp-api/src/model/album.rs"
+    ]
+  }
+}

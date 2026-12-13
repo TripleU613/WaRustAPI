@@ -136,3 +136,21 @@ getInt, preserving explicit zero. No caption, flags or list are assigned.
 The Rust header keeps unsigned wire words, so Java signed words round-trip
 bit for bit. **Unknown.** Whether live albums ever contain high-bit counts.
 Database execution and failure handling remain outside these conversions.
+
+## Revoked album members
+
+**Confirmed, Android 2.26.43.72.** [J3t.getRevokedAlbumMessages](apk/2.26.43.72-album-revoked/revoked.txt)
+returns [18i.A0w](apk/2.26.43.72-album-revoked/second.txt), the second list
+of the pair. [18i.A0v](apk/2.26.43.72-album-revoked/first.txt) reads the
+first. Both default to empty lists. [FZm.Cw8](apk/2.26.43.72-album-assembly/insert.txt)
+012c..0158 copies the second list for a 1f0 child, appends it without a
+sort or lookup, and stores the pair with the first list unchanged or empty.
+This branch skips media counters. [FZm.Cw7](apk/2.26.43.72-album-counts/remove.txt)
+0028..0066 removes from the first list and carries the second forward.
+
+**Offline implementation.** AlbumState.append_revoked preserves callback
+multiplicity. AlbumView.from_journal projects only keys of eligible members
+in the same account generation and author scope. The first active revocation
+cursor orders each distinct key. A local deletion suppresses the key.
+These are local replay choices. **Unknown.** Native callback ordering across
+restarts and whether Android retains revoked rows after a later local delete.

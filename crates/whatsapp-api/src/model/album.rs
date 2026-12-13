@@ -59,6 +59,9 @@ pub struct AlbumView<'a> {
     pub header: &'a Album,
     /// Verified members in stable ascending local order.
     pub members: Vec<&'a Message>,
+    /// Distinct verified revoked member keys in first revocation order.
+    /// No media references or message bodies are exposed here.
+    pub revoked: Vec<&'a MessageKey>,
     /// Distinct image members.
     pub images: usize,
     /// Distinct video members.
@@ -110,6 +113,7 @@ impl<'a> AlbumView<'a> {
         }
         let mut cleared = None;
         let mut removed = Vec::new();
+        let mut revoked = Vec::new();
         let mut members = Vec::new();
         for row in events {
             if row.account_id != header.account_id
@@ -124,12 +128,14 @@ impl<'a> AlbumView<'a> {
                     }
                     cleared = Some(row.cursor.max(cleared.unwrap_or_default()));
                 }
-                SyncEvent::MessageDeleted(key)
-                | SyncEvent::MessageUpdated(MessageUpdate {
+                SyncEvent::MessageDeleted(key) if same_author(&root.key, key) => {
+                    removed.push((row.cursor, &key.id))
+                }
+                SyncEvent::MessageUpdated(MessageUpdate {
                     key,
                     change: MessageChange::Revoked { .. },
                     ..
-                }) if same_author(&root.key, key) => removed.push((row.cursor, &key.id)),
+                }) if same_author(&root.key, key) => revoked.push((row.cursor, key)),
                 SyncEvent::NewMessage(m)
                     if same_author(&root.key, &m.key)
                         && belongs(root, m, row.cursor < header.cursor) =>
@@ -144,17 +150,43 @@ impl<'a> AlbumView<'a> {
             .into_iter()
             .filter_map(|(cursor, id)| active(cursor).then_some(id))
             .collect();
-        if tombstones.contains(&root.key.id) {
+        revoked.retain(|(cursor, _)| active(*cursor));
+        if tombstones.contains(&root.key.id) || revoked.iter().any(|(_, key)| key.id == root.key.id)
+        {
             return None;
         }
         // Preserve the full unsigned cursor range. Sort before deduplication.
         members.sort_by_key(|&(cursor, _)| cursor);
-        Self::collect_members(
+        let mut view = Self::collect_members(
             root,
             members.into_iter().filter_map(|(cursor, m)| {
                 (active(cursor) && !tombstones.contains(&m.key.id)).then_some((m, -1))
             }),
-        )
+        )?;
+        // J3t.getRevokedAlbumMessages returns the second list. Only retain
+        // keys whose original passed the same checks as an ordinary member.
+        if !revoked.is_empty() {
+            revoked.sort_by_key(|(cursor, _)| *cursor);
+            let mut known: HashSet<_> = view.members.iter().map(|m| &m.key.id).collect();
+            view.revoked = revoked
+                .into_iter()
+                .filter_map(|(_, key)| known.remove(&key.id).then_some(key))
+                .collect();
+            view.members.retain(|m| {
+                if known.contains(&m.key.id) {
+                    return true;
+                }
+                if let MessageContent::Media { reference, .. } = &m.content {
+                    match reference.kind {
+                        MediaKind::Image => view.images -= 1,
+                        MediaKind::Video => view.videos -= 1,
+                        _ => {}
+                    }
+                }
+                false
+            });
+        }
+        Some(view)
     }
 
     /// Assemble committed events from one account. Supply Android 18U.A0l
@@ -207,6 +239,7 @@ impl<'a> AlbumView<'a> {
         // signed long. A stable sort gives identical ties for a loaded batch.
         accepted.sort_by_key(|&(_, order)| order);
         Some(Self {
+            revoked: Vec::new(),
             header: album,
             members: accepted.into_iter().map(|(m, _)| m).collect(),
             images,

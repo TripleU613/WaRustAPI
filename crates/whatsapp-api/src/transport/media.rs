@@ -4609,6 +4609,22 @@ mod tests {
             assert_eq!(view.members.len(), 1);
             assert_eq!(view.members[0].key.id.as_str(), "second");
         }
+        let view = AlbumView::from_journal(&root, [&revoke, &first, &revoke, &second]).unwrap();
+        assert_eq!(view.revoked, [&child.key]);
+        assert_eq!(view.images + view.videos, 1);
+        for events in [
+            vec![&revoke],
+            vec![&first, &deletion, &revoke],
+            vec![&first, &deletion],
+        ] {
+            let view = AlbumView::from_journal(&root, events).unwrap();
+            assert!(view.revoked.is_empty() && view.members.is_empty());
+        }
+        let mut foreign = revoke.clone();
+        foreign.account_generation.0 += 1;
+        let view = AlbumView::from_journal(&root, [&first, &foreign]).unwrap();
+        assert!(view.revoked.is_empty());
+        assert_eq!(view.members.len(), 1);
         deletion.account_generation.0 += 1;
         assert_eq!(
             AlbumView::from_journal(&root, [&first, &deletion, &clear(1)])

@@ -1778,6 +1778,13 @@
       "description": "Project Android message_album columns from the parent row ID, observed counts and nullable expectations."
     },
     {
+      "symbol": "whatsapp_api::model::album::AlbumState::append_revoked",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Append one Android revoked row to AlbumState.revoked in callback order, retaining duplicates and preserving media counters."
+    },
+    {
       "symbol": "whatsapp_api::model::album::AlbumState::remove",
       "x-cli": null,
       "x-transport": ["library"],
@@ -1796,7 +1803,7 @@
       "x-cli": null,
       "x-transport": ["library"],
       "x-live": false,
-      "description": "Build an account-generation scoped album from supplied events in unsigned cursor order. Apply chat clears, deletions and revocations. Resolve scoped pending_album declarations only against later non-expiring headers. Requires complete history for complete removals."
+      "description": "Build an account-generation scoped album from supplied events in unsigned cursor order. Expose distinct verified revoked member keys in first revocation order. Local deletion and chat clear suppress these keys. Resolve scoped pending_album declarations only against later non-expiring headers. Requires complete history for complete removals."
     },
     {
       "symbol": "whatsapp_api::model::album::android_sort_id",
