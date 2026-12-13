@@ -1,0 +1,35 @@
+{
+  "enabled": {
+    "class": "LX/FZp;",
+    "file": "enabled.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "BLp",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/store/poll/local_ack.rs"
+    ]
+  },
+  "received": {
+    "class": "LX/Fcy;",
+    "file": "received.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "run",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/store/poll/local_ack.rs"
+    ]
+  },
+  "status": {
+    "class": "LX/18U;",
+    "file": "status.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0J",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/store/poll/local_ack.rs"
+    ]
+  }
+}

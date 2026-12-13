@@ -1350,7 +1350,7 @@ mod tests {
         let db = store(&dir);
         let original = node().attr("id", "EVENT");
         db.write(|tx| {
-            assert!(publish(tx, b"original", &original, &parent())?);
+            assert!(publish(tx, b"original", &original, &timed(123000))?);
             Ok(())
         })
         .unwrap();
@@ -1451,7 +1451,101 @@ mod tests {
         })
         .unwrap();
         assert_eq!(names, ["A", "B"]);
-        assert_eq!(db.write(|tx| tx.trim_events(at)).unwrap(), 2);
+        use crate::model::poll_results::{
+            PollAckResult as Ack, PollChildVisibility as Visibility, PollOptionDecision,
+        };
+        use crate::store::poll::LocalPollAck;
+        let ack = LocalPollAck {
+            parent_state: 0,
+            status: 4,
+            time_ms: 123000,
+            limit_property: None,
+            displacement_property: 0,
+        };
+        let id = MessageId::new("LOCAL").unwrap();
+        for invalid in [
+            LocalPollAck { time_ms: 0, ..ack },
+            LocalPollAck { status: 7, ..ack },
+            LocalPollAck {
+                parent_state: 1,
+                ..ack
+            },
+        ] {
+            assert_eq!(
+                invalid.apply(&db, &header, &id).unwrap(),
+                (Ack::Ignored, Visibility::Unchanged)
+            );
+        }
+        let mut forged = header.clone();
+        forged.account_generation.0 += 1;
+        assert_eq!(ack.apply(&db, &forged, &id).unwrap().0, Ack::Unresolved);
+        assert_eq!(
+            ack.apply(&db, &header, &MessageId::new("UNKNOWN").unwrap())
+                .unwrap()
+                .0,
+            Ack::Unresolved
+        );
+        assert_eq!(
+            ack.apply(&db, &header, &id).unwrap(),
+            (
+                Ack::Accepted(PollOptionDecision::Insert),
+                Visibility::Unchanged
+            )
+        );
+        drop(db);
+        let db = store(&dir);
+        assert_eq!(
+            ack.apply(&db, &header, &id).unwrap().0,
+            Ack::AlreadyResolved
+        );
+        db.write(|tx| {
+            PollCheckpoint::extend_vote_options(tx, &m.key.chat, PEER, &m.key.id, &mut names)
+        })
+        .unwrap();
+        assert_eq!(names, ["A", "B", "C"]);
+        assert_eq!(save(&db, "REJECT", "D"), Saved(EventCursor(3)));
+        let reject = MessageId::new("REJECT").unwrap();
+        let full = LocalPollAck {
+            limit_property: Some(2),
+            ..ack
+        };
+        assert_eq!(
+            full.apply(&db, &header, &reject).unwrap(),
+            (
+                Ack::Capacity,
+                Visibility::Hidden {
+                    refresh_preview: false
+                }
+            )
+        );
+        assert_eq!(ack.apply(&db, &header, &reject).unwrap().0, Ack::Unresolved);
+        let updated = db
+            .read(|tx| PollCheckpoint::read_inbox(tx, &m.key.chat, PEER, &m.key.id))
+            .unwrap()
+            .unwrap();
+        assert_eq!(updated.modes.get(&4), Some(&Some(100)));
+        assert_eq!(updated.snapshot().rows.len(), 3);
+        let late = LocalPollAck {
+            time_ms: 123001,
+            ..ack
+        };
+        assert_eq!(
+            late.apply(&db, &header, &id).unwrap().0,
+            Ack::AlreadyResolved
+        );
+        assert_eq!(save(&db, "LATE", "D"), Saved(EventCursor(4)));
+        let late_id = MessageId::new("LATE").unwrap();
+        assert_eq!(
+            late.apply(&db, &header, &late_id).unwrap().0,
+            Ack::PastDeadline
+        );
+        drop(db);
+        let db = store(&dir);
+        assert_eq!(
+            ack.apply(&db, &header, &late_id).unwrap().0,
+            Ack::PastDeadline
+        );
+        assert_eq!(db.write(|tx| tx.trim_events(EventCursor(4))).unwrap(), 4);
         assert_eq!(save(&db, "LOCAL", "C"), IdInUse(at));
         db.write(|tx| tx.bump_generation()).unwrap();
         assert_eq!(save(&db, "LOCAL", "C"), Refused(JournalPollOption::Stale));

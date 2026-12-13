@@ -1904,6 +1904,13 @@
       "description": "Reconcile an own acknowledgement including rejected pending rows and supplied PollMessageViews. Returns PollAckResult and Unchanged, Missing, LegacyDisplacement or Hidden with refresh_preview. LegacyDisplacement removes the supplied old row and cache entry and invalidates matching preview slots. Uses the supplied displacement property. No notification is sent."
     },
     {
+      "symbol": "whatsapp_api::store::poll::LocalPollAck::apply",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Offline mutation for a saved pending child using the retained creation and child MessageId. Supply parent_state, status, time_ms, limit_property and displacement_property. Returns PollAckResult and PollChildVisibility. PastDeadline records status 21 for the reserved child. Stale or inconsistent links return Unresolved. Trimmed cursors propagate store errors. Does not authenticate a server response or transmit."
+    },
+    {
       "symbol": "whatsapp_api::store::poll::PollCheckpoint::save_local_option",
       "x-cli": null,
       "x-transport": ["library"],

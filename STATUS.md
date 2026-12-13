@@ -1,3 +1,5 @@
+**Saved poll acknowledgements (2026-12-13, offline).** LocalPollAck::apply reconciles supplied acknowledgement inputs against a reserved journal child and its creation. [Deadline, replay and cleanup](docs/protocol/poll-add.md#resolving-a-saved-local-child)
+
 **Pending poll children (2026-12-13, offline).** Local proposals can be saved with their parent index, pending row and replay reservation in one encrypted transaction. [Storage and limits](docs/protocol/poll-add.md#saving-a-pending-local-child)
 
 **Journal-bound poll additions (2026-12-13, offline).** PollCheckpoint::prepare_journal_option derives ownership and checks the saved creation against automatic option rows. [Scope and remaining work](docs/protocol/poll-add.md#journal-bound-local-poll-options)

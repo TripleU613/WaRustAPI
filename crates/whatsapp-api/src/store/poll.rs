@@ -2,6 +2,7 @@
 mod ballots;
 mod edit;
 mod local;
+mod local_ack;
 #[cfg(all(
     feature = "experimental-signal-crypto",
     feature = "experimental-noise",
@@ -11,6 +12,7 @@ pub(crate) use ballots::record as record_ballot;
 pub use ballots::{DirectPollTally, GroupPollTally};
 pub use edit::{JournalPollOption, PollEditCheck};
 pub use local::LocalPollSave;
+pub use local_ack::LocalPollAck;
 mod inbox;
 mod incoming;
 pub use incoming::IncomingPollOption;

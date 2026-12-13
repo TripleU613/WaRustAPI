@@ -64,6 +64,8 @@ impl std::fmt::Debug for PollOptionAck {
 pub enum PollAckResult {
     /// Ineligible message state, timestamp or child.
     Ignored,
+    /// Saved local child marked status 21 by the late acknowledgement branch.
+    PastDeadline,
     /// An accepted option already carries this child.
     AlreadyResolved,
     /// No single consistent pending candidate.

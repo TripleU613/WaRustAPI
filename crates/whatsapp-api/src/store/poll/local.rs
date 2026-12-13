@@ -6,7 +6,7 @@ use super::{
 use crate::{
     Error, Result,
     model::{
-        ids::{ContactId, EventCursor, MessageId},
+        ids::{AccountGeneration, ChatId, ContactId, EventCursor, MessageId},
         jid::{Jid, Server},
         message::{Direction, Message, MessageContent, MessageKey},
         poll_results::{LocalPollRules, PollAddition, PollOptionSource},
@@ -54,7 +54,7 @@ impl PollCheckpoint {
                 return Ok(Refused(JournalPollOption::NotPoll));
             };
             let chat = &parent.key.chat;
-            let reservation = to_json(&("local-poll-child-v1", tx.generation(), chat, child_id))?;
+            let reservation = reservation_key(tx.generation(), chat, child_id)?;
             if let Some(cursor) = tx.get_json(Table::Inbox, &reservation, 1)? {
                 return Ok(IdInUse(cursor));
             }
@@ -155,4 +155,12 @@ impl PollCheckpoint {
             Ok(Saved(entry.cursor))
         })
     }
+}
+
+pub(super) fn reservation_key(
+    generation: AccountGeneration,
+    chat: &ChatId,
+    child_id: &MessageId,
+) -> Result<Vec<u8>> {
+    to_json(&("local-poll-child-v1", generation, chat, child_id))
 }

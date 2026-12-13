@@ -590,3 +590,40 @@ fresh IDs across message kinds. Reuse the same ID after an uncertain commit.
 **Unknown** exact native transaction boundaries and downstream scheduling.
 The Rust store does not enqueue a transmission, set transport flags or
 promote the pending row on its own.
+
+### Resolving a saved local child
+
+**Confirmed in Android 2.26.43.72.** [FZp.CxR](apk/2.26.43.72-poll-add-deadline/proposal-ack.txt)
+001a..002e calls [F3D.A05](apk/2.26.43.72-poll-add-deadline/past-end.txt)
+for a timed parent. The acknowledgement may equal the deadline. Local
+creation uses the stricter F3D.A04 check. [FZp.Cw9](apk/2.26.43.72-poll-option-ack/poll-option-ack.txt)
+checks status and child identity before [reconciling rows](#option-acknowledgement).
+
+**Inferred Rust mapping, offline.** LocalPollAck::apply takes supplied
+status, time, parent state and effective limit and displacement settings.
+The caller supplies the retained creation and child message ID. The store
+derives the child cursor from the local reservation and checks the journal,
+creator, original rows and option linkage under the writer lock. It records status 21 for
+late times and ignores invalid statuses. A successful decision updates the encrypted
+checkpoint without rewriting the journal. Replaying an accepted child
+returns AlreadyResolved while its row remains. A capacity or duplicate
+loss removes the pending row and updates visibility. A later replay without
+the row returns Unresolved. Trimmed history may produce a cursor error.
+
+With the experimental transport, noise and signal features enabled, an
+accepted option on an incoming creation also triggers waiting ballot
+reconciliation in the same transaction. The journal has no Android chat
+preview IDs. **Unknown** live acknowledgement routing and how Android
+cleans up the late-time branch. Rust leaves that pending row unchanged.
+This local operation cannot establish transmission or server acceptance.
+
+**Confirmed in Android 2.26.43.72.** [FZp.BLp](apk/2.26.43.72-poll-late-ack/enabled.txt)
+returns true. With a loaded parent, [Fcy.run](apk/2.26.43.72-poll-late-ack/received.txt)
+016e..01ce invokes FvX.CxR. The FZp late result 02X.A01 selects
+[18U.A0J](apk/2.26.43.72-poll-late-ack/status.txt) with 21, writing A08
+even if it logs a downgrade. Fcy then calls 0a2.A09 with reason 23.
+[1dX.A0J](apk/2.26.43.72-poll-option-guards/excluded.txt) excludes status
+21 from promotion. **Inferred local replay policy.** Rust persists the late
+status by generation and journal cursor. PastDeadline repeats after reopen
+even if a different earlier time is supplied. A previously accepted child
+keeps its original timestamp on conflicting replays.

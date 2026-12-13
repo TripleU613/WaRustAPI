@@ -75,7 +75,7 @@ impl PollCheckpoint {
     }
 }
 
-fn retained(tx: &ReadTx<'_>, expected: &EventEnvelope) -> Result<Option<EventEnvelope>> {
+pub(super) fn retained(tx: &ReadTx<'_>, expected: &EventEnvelope) -> Result<Option<EventEnvelope>> {
     if expected.account_generation != tx.generation()
         || expected.account_id != *tx.store.account_id()
         || expected.cursor == EventCursor::START
@@ -163,7 +163,7 @@ pub(super) fn creator_rows(tx: &ReadTx<'_>, key: &MessageKey) -> Result<Creator>
     })
 }
 
-fn superseded(
+pub(super) fn superseded(
     tx: &ReadTx<'_>,
     consumer: &ConsumerId,
     saved: &EventEnvelope,
@@ -245,17 +245,7 @@ impl PollCheckpoint {
             return Ok(UnresolvedCreator);
         };
         let checkpoint = current.unwrap_or_else(|| Self::originals(poll));
-        // A reused parent ID must not silently attach another poll's rows.
-        let originals = checkpoint
-            .rows
-            .iter()
-            .filter(|r| r.source == PollOptionSource::Original)
-            .map(|r| (r.name.as_deref(), r.hash.as_deref()));
-        if !originals.eq(poll
-            .options
-            .iter()
-            .map(|o| (Some(o.name.as_str()), o.hash.as_deref())))
-        {
+        if !checkpoint.matches_originals(poll) {
             return Ok(SnapshotMismatch);
         }
         rules.from_me = m.key.direction == Direction::Outgoing;
@@ -265,5 +255,17 @@ impl PollCheckpoint {
                 Err(e) => Refused(e),
             },
         )
+    }
+    pub(super) fn matches_originals(&self, poll: &crate::model::poll_results::AndroidPoll) -> bool {
+        // A reused parent ID must not silently attach another poll's rows.
+        let originals = self
+            .rows
+            .iter()
+            .filter(|r| r.source == PollOptionSource::Original)
+            .map(|r| (r.name.as_deref(), r.hash.as_deref()));
+        originals.eq(poll
+            .options
+            .iter()
+            .map(|o| (Some(o.name.as_str()), o.hash.as_deref())))
     }
 }
