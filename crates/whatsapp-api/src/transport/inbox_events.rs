@@ -2053,6 +2053,7 @@ pub(super) fn own_device_message(
     message.key.direction = Direction::Outgoing;
     message.key.sender = None;
     status_quote::apply_policy(tx, &mut message, payload, own)?;
+    status_notification::enrich(tx, &mut message.content)?;
     if let MessageContent::LocationRequestCancelled(c) = &mut message.content {
         location_request::resolve(c, &message.key.chat, message.key.direction);
     }
@@ -2207,6 +2208,7 @@ pub(super) fn publish(
     let mut projected = projected;
     if let SyncEvent::NewMessage(message) = &mut projected {
         status_quote::apply_policy(tx, message, payload, &own)?;
+        status_notification::enrich(tx, &mut message.content)?;
     }
     crate::store::poll::record_ballot(tx, &projected, payload, false)?;
     let envelope = tx.append_event(projected)?;

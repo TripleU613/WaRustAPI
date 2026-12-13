@@ -1,3 +1,5 @@
+**Status notification links (2026-12-13, offline).** Notifications can reference a saved incoming original by journal event ID. Android stores a local row ID here. [Evidence](docs/protocol/status-notifications.md#original-status-row).
+
 **Status sender aliases (2026-12-13, offline).** Saved status links recognize an authenticated phone and LID pair in either direction. [APK trace and limits](docs/protocol/status-interactions.md#status-sender-aliases).
 
 **Saved status matches (2026-12-13, offline).** Quoted answers can link to an incoming status already in the journal. The lookup checks the original sender and preserves the complete multipart ID. [Evidence and limits](docs/protocol/status-interactions.md#saved-status-lookup).

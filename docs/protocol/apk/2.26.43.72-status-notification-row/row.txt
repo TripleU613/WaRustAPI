@@ -1,0 +1,35 @@
+# APK-derived structural disassembly: LX/AQ5;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method toString(L) flags=0x1 registers=8
+  # full signature: LX/AQ5;->toString()Ljava/lang/String;
+  0000..0006 op=71 invoke-static {v7}, LX/1Xl;->A0t(Ljava/lang/Object;)Ljava/lang/String;
+  0006..0008 op=0c move-result-object v0
+  0008..000e op=6e invoke-virtual {v7}, LX/AQ5;->A0G()LX/Dwc;
+  000e..0010 op=0c move-result-object v6
+  0010..0014 op=54 iget-object v5, v7, LX/AQ5;->A0T:LX/8vF;
+  0014..0018 op=54 iget-object v4, v7, LX/AQ5;->A0I:Ljava/lang/Long;
+  0018..001c op=54 iget-object v3, v7, LX/AQ5;->A0J:Ljava/lang/Long;
+  001c..0020 op=54 iget-object v2, v7, LX/AQ5;->A0W:LX/1uI;
+  0020..0026 op=71 invoke-static {v0}, LX/1Xl;->A16(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  0026..0028 op=0c move-result-object v1
+  0028..002c op=1a const-string v0, " key="
+  002c..0032 op=6e invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  0032..0038 op=6e invoke-virtual {v1, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+  0038..003c op=1a const-string v0, ", contentType="
+  003c..0042 op=6e invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  0042..0048 op=6e invoke-virtual {v1, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+  0048..004c op=1a const-string v0, ".value, rowId="
+  004c..0052 op=6e invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  0052..0058 op=6e invoke-virtual {v1, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+  0058..005c op=1a const-string v0, ", sortId="
+  005c..0062 op=6e invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  0062..0068 op=6e invoke-virtual {v1, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+  0068..006c op=1a const-string v0, ", state="
+  006c..0072 op=71 invoke-static {v2, v0, v1}, LX/1Xl;->A0v(Ljava/lang/Object;Ljava/lang/String;Ljava/lang/StringBuilder;)Ljava/lang/String;
+  0072..0074 op=0c move-result-object v0
+  0074..0076 op=11 return-object v0
+  # exception table: 0 try range(s)
+.end method

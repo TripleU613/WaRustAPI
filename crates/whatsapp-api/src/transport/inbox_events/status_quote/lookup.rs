@@ -35,7 +35,7 @@ fn same_author(tx: &WriteTx<'_>, saved: &Jid, quoted: &Jid) -> Result<bool> {
     Ok(tx.get_json::<Jid>(Table::Checkpoints, key.as_bytes(), 1)? == Some(phone))
 }
 
-pub(super) fn original_event(
+pub(in crate::transport::inbox_events) fn original_event(
     tx: &WriteTx<'_>,
     original: &StatusReference,
 ) -> Result<Option<EventId>> {

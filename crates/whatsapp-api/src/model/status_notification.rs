@@ -36,6 +36,9 @@ impl std::fmt::Debug for StatusReference {
 /// Two status references. Neither requires locally available content.
 #[derive(Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct StatusNotification {
+    /// Local journal counterpart of Android 1fD.A03 when the original is available.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub original_event_id: Option<super::ids::EventId>,
     /// Relationship reported in this notification.
     pub kind: StatusNotificationKind,
     /// Earlier status.

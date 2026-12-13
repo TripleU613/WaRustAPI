@@ -1,0 +1,26 @@
+{
+  "lookup": {
+    "class": "LX/8t5;",
+    "file": "lookup.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0f",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/status_notification.rs"
+    ]
+  },
+  "row": {
+    "class": "LX/AQ5;",
+    "file": "row.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "toString",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/status_notification.rs"
+    ]
+  }
+}

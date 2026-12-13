@@ -74,11 +74,24 @@ pub(super) fn decode(
     };
     Some(MessageContent::StatusNotification(Box::new(
         StatusNotification {
+            original_event_id: None,
             kind,
             original: reference(n.original?, actor, own)?,
             response: reference(n.response?, actor, own)?,
         },
     )))
+}
+
+// FOp.CR7 00d4..0152 stores AQ5.A0I (rowId) for the original only.
+pub(super) fn enrich(
+    tx: &crate::store::WriteTx<'_>,
+    content: &mut MessageContent,
+) -> crate::Result<()> {
+    if let MessageContent::StatusNotification(notice) = content {
+        notice.original_event_id =
+            super::status_quote::lookup::original_event(tx, &notice.original)?;
+    }
+    Ok(())
 }
 
 #[cfg(test)]
@@ -88,6 +101,88 @@ mod tests {
         tests::{group_node, node},
     };
     use super::*;
+
+    #[test]
+    fn status_notification_links_only_the_original_saved_status() {
+        use crate::{
+            binary::{Encoder, TokenDictionary},
+            model::ids::{AccountId, EventCursor},
+            store::{ConsumerId, MasterKey, OpenOptions, ProtocolStore, StaticKeySource, Table},
+            transport::inbox_events::publish,
+        };
+        let dir = tempfile::tempdir().unwrap();
+        let store = ProtocolStore::open(OpenOptions {
+            path: dir.path().join("notice.redb"),
+            account_id: AccountId::new("test").unwrap(),
+            key_source: std::sync::Arc::new(StaticKeySource::new(MasterKey::from_bytes([3; 32]))),
+            create: true,
+        })
+        .unwrap();
+        let status = group_node().attr("from", "status@broadcast");
+        let key = b"received:status@broadcast:fixture";
+        let route = Encoder::new(TokenDictionary::comparison_2_26_37_71())
+            .encode(&status)
+            .unwrap();
+        let target = |id: &str, author: &str| {
+            Some(Target {
+                from_me: true,
+                id: id.into(),
+                participant: Some(author.into()),
+                remote: None,
+            })
+        };
+        let peer = "15555550100@s.whatsapp.net";
+        store
+            .write(|tx| {
+                tx.put_json(
+                    Table::Checkpoints,
+                    key,
+                    1,
+                    &serde_json::json!({"status":"decrypted","route":route}),
+                )?;
+                publish(tx, key, &status, b"\x0a\x04test")?;
+                for (id, original, author) in [
+                    ("hit", "fixture__part__3", peer),
+                    ("response-only", "unknown", peer),
+                    ("wrong", "fixture", "4@lid"),
+                ] {
+                    let payload = Envelope {
+                        notice: Some(Notice {
+                            response: target("fixture", peer),
+                            original: target(original, author),
+                            kind: Some(2),
+                        }),
+                    }
+                    .encode_to_vec();
+                    publish(tx, id.as_bytes(), &node().attr("id", id), &payload)?;
+                }
+                Ok(())
+            })
+            .unwrap();
+        let batch = store
+            .read_events(&ConsumerId::new("test").unwrap(), EventCursor::START, 10)
+            .unwrap();
+        assert_eq!(batch.events.len(), 4);
+        for (i, e) in batch.events.iter().enumerate().skip(1) {
+            let SyncEvent::NewMessage(m) = &e.event else {
+                panic!()
+            };
+            let MessageContent::StatusNotification(n) = &m.content else {
+                panic!()
+            };
+            assert_eq!(
+                n.original_event_id,
+                (i == 1).then_some(batch.events[0].event_id)
+            );
+            assert_eq!(
+                serde_json::to_value(n)
+                    .unwrap()
+                    .get("original_event_id")
+                    .is_some(),
+                i == 1
+            );
+        }
+    }
 
     #[test]
     fn status_notification_distinguishes_keys_and_unknown_types() {

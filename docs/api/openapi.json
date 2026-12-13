@@ -7943,6 +7943,11 @@
               "response"
             ],
             "properties": {
+              "original_event_id": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{32}$",
+                "description": "Local journal event for the original incoming status matched by sender and base ID at projection time. Omitted on a miss."
+              },
               "kind": {
                 "type": "string",
                 "enum": [

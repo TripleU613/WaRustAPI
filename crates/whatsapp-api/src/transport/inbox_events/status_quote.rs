@@ -66,7 +66,7 @@ pub(super) fn apply_policy(
     Ok(())
 }
 
-mod lookup;
+pub(super) mod lookup;
 
 fn resolve_ownership(
     tx: &crate::store::WriteTx<'_>,
