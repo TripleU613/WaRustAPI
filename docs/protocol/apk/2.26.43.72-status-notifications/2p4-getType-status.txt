@@ -1,0 +1,8 @@
+# class: LX/2p4;
+# extends: LX/2p5;
+
+.method public getType(I)  # .registers 2
+    # full signature: LX/2p4;->getType()I
+    0000..0002  const/4  v0, #0x5
+    0002..0004  return  v0
+.end method

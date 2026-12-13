@@ -15,6 +15,7 @@ pub mod phone;
 pub mod poll_results;
 pub mod receipt;
 pub mod send;
+pub mod status_notification;
 pub mod sticker_pack;
 pub mod time;
 

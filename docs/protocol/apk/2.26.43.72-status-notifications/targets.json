@@ -1,0 +1,82 @@
+{
+  "status-notice-2p4-gettype-status": {
+    "class": "LX/2p4;",
+    "file": "2p4-getType-status.txt",
+    "method_filter": "getType",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/status_notification.rs",
+      "crates/whatsapp-api/src/model/status_notification.rs"
+    ]
+  },
+  "status-notice-dbb-a0g-status": {
+    "class": "LX/DBb;",
+    "file": "DBb-A0g-status.txt",
+    "method_filter": "A0g",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/status_notification.rs",
+      "crates/whatsapp-api/src/model/status_notification.rs"
+    ]
+  },
+  "status-notice-die-a00": {
+    "class": "LX/DiE;",
+    "file": "DiE-A00.txt",
+    "method_filter": "A00",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/status_notification.rs",
+      "crates/whatsapp-api/src/model/status_notification.rs"
+    ]
+  },
+  "status-notice-die-dynamicmethod": {
+    "class": "LX/DiE;",
+    "file": "DiE-dynamicMethod.txt",
+    "method_filter": "dynamicMethod",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/status_notification.rs",
+      "crates/whatsapp-api/src/model/status_notification.rs"
+    ]
+  },
+  "status-notice-ebf-fornumber": {
+    "class": "LX/EBf;",
+    "file": "EBf-forNumber.txt",
+    "method_filter": "forNumber",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/status_notification.rs",
+      "crates/whatsapp-api/src/model/status_notification.rs"
+    ]
+  },
+  "status-notice-ebf-values": {
+    "class": "LX/EBf;",
+    "file": "EBf-values.txt",
+    "method_filter": "<clinit>",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/status_notification.rs",
+      "crates/whatsapp-api/src/model/status_notification.rs"
+    ]
+  },
+  "status-notice-fop-aet-status": {
+    "class": "LX/FOp;",
+    "file": "FOp-AET-status.txt",
+    "method_filter": "AET",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/status_notification.rs",
+      "crates/whatsapp-api/src/model/status_notification.rs"
+    ]
+  },
+  "status-notice-fop-cr7": {
+    "class": "LX/FOp;",
+    "file": "FOp-CR7.txt",
+    "method_filter": "CR7",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/status_notification.rs",
+      "crates/whatsapp-api/src/model/status_notification.rs"
+    ]
+  }
+}

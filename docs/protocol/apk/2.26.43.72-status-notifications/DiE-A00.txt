@@ -1,0 +1,12 @@
+# class: LX/DiE;
+# extends: Lcom/google/protobuf/GeneratedMessageLite;
+
+.method public A00(L)  # .registers 2
+    # full signature: LX/DiE;->A00()LX/EBf;
+    0000..0004  iget  v0, v1, LX/DiE;->type_:I
+    0004..000a  invoke-static  {v0}, LX/EBf;->forNumber(I)LX/EBf;
+    000a..000c  move-result-object  v0
+    000c..0010  if-nez  v0, +0x4
+    0010..0014  sget-object  v0, LX/EBf;->A05:LX/EBf;
+    0014..0016  return-object  v0
+.end method

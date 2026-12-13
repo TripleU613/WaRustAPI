@@ -1,0 +1,50 @@
+//! Private Android status notification events.
+use super::ids::MessageId;
+use serde::{Deserialize, Serialize};
+
+/// Android EBf notification category.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub enum StatusNotificationKind {
+    /// Present but unspecified or unrecognized category.
+    Unknown,
+    /// A response to an Add Yours prompt.
+    AddYours,
+    /// Status reshare.
+    Reshare,
+    /// Reshared answer to a question.
+    QuestionAnswerReshare,
+    /// Reply to a group status.
+    GroupStatusReply,
+}
+
+/// A claimed reference in the status feed, independent of the delivery chat.
+#[derive(Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct StatusReference {
+    /// Status message identifier.
+    pub id: MessageId,
+    /// Authorship relative to the current account, when attributable.
+    pub from_account: Option<bool>,
+    /// User-level participant claim, when supplied and parseable.
+    pub participant: Option<String>,
+}
+impl std::fmt::Debug for StatusReference {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str("StatusReference([redacted])")
+    }
+}
+
+/// Two status references. Neither requires locally available content.
+#[derive(Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct StatusNotification {
+    /// Relationship reported in this notification.
+    pub kind: StatusNotificationKind,
+    /// Earlier status.
+    pub original: StatusReference,
+    /// Responding status.
+    pub response: StatusReference,
+}
+impl std::fmt::Debug for StatusNotification {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str("StatusNotification([redacted])")
+    }
+}

@@ -1,0 +1,102 @@
+# class: LX/FOp;
+# extends: Ljava/lang/Object;
+
+.method public CR7(LL)  # .registers 16
+    # full signature: LX/FOp;->CR7(LX/F2D;)LX/18U;
+    0000..0002  const/4  v12, #0x0
+    0002..0008  invoke-static  {v15, v12}, LX/00l;->A09(Ljava/lang/Object;I)V
+    0008..000c  iget-object  v1, v15, LX/F2D;->A0G:LX/DiW;
+    000c..0010  iget  v0, v1, LX/DiW;->bitField2_:I
+    0010..0014  and-int/lit16  v0, v0, #0x2000
+    0014..0018  if-eqz  v0, +0xaa
+    0018..001c  iget-object  v1, v1, LX/DiW;->statusNotificationMessage_:LX/DiE;
+    001c..0020  if-nez  v1, +0x4
+    0020..0024  sget-object  v1, LX/DiE;->DEFAULT_INSTANCE:LX/DiE;
+    0024..0028  iget  v2, v1, LX/DiE;->bitField0_:I
+    0028..002c  and-int/lit8  v0, v2, #0x2
+    002c..0030  if-eqz  v0, +0x99
+    0030..0034  and-int/lit8  v0, v2, #0x1
+    0034..0038  if-eqz  v0, +0x95
+    0038..003c  and-int/lit8  v0, v2, #0x4
+    003c..0040  if-eqz  v0, +0x91
+    0040..0044  iget-object  v6, v15, LX/F2D;->A0A:LX/1dW;
+    0044..0048  iget-object  v8, v6, LX/1dW;->A00:LX/0DY;
+    0048..004c  iget-boolean  v3, v6, LX/1dW;->A02:Z
+    004c..004e  const/4  v5, #0x0
+    004e..0052  if-nez  v3, +0x85
+    0052..0056  if-eqz  v8, +0x83
+    0056..005a  sget-object  v2, LX/2p4;->A00:LX/2p4;
+    005a..005e  iget-object  v0, v6, LX/1dW;->A01:Ljava/lang/String;
+    005e..0064  invoke-static  {v2, v0, v3}, LX/DBb;->A0g(LX/0DY;Ljava/lang/String;Z)LX/1dW;
+    0064..0066  move-result-object  v10
+    0066..006a  iget-object  v9, v14, LX/FOp;->A03:LX/09F;
+    006a..006e  iget-object  v11, v1, LX/DiE;->originalMessageKey_:LX/DiT;
+    006e..0072  if-nez  v11, +0x4
+    0072..0076  sget-object  v11, LX/DiT;->DEFAULT_INSTANCE:LX/DiT;
+    0076..007c  invoke-static  {v11}, LX/00l;->A05(Ljava/lang/Object;)V
+    007c..007e  const/4  v4, #0x0
+    007e..0080  move  v13, v12
+    0080..0086  invoke-static/range  {v8..v13}, LX/DxC;->A00(LX/0DY;LX/09F;LX/1dW;LX/DiT;ZZ)LX/F1A;
+    0086..0088  move-result-object  v7
+    0088..008e  invoke-static  {v2, v0, v3}, LX/DBb;->A0g(LX/0DY;Ljava/lang/String;Z)LX/1dW;
+    008e..0090  move-result-object  v10
+    0090..0094  iget-object  v11, v1, LX/DiE;->responseMessageKey_:LX/DiT;
+    0094..0098  if-nez  v11, +0x4
+    0098..009c  sget-object  v11, LX/DiT;->DEFAULT_INSTANCE:LX/DiT;
+    009c..00a2  invoke-static  {v11}, LX/00l;->A05(Ljava/lang/Object;)V
+    00a2..00a8  invoke-static/range  {v8..v13}, LX/DxC;->A00(LX/0DY;LX/09F;LX/1dW;LX/DiT;ZZ)LX/F1A;
+    00a8..00aa  move-result-object  v9
+    00aa..00b0  invoke-virtual  {v1}, LX/DiE;->A00()LX/EBf;
+    00b0..00b2  move-result-object  v0
+    00b2..00b8  invoke-virtual  {v0}, Ljava/lang/Enum;->ordinal()I
+    00b8..00ba  move-result  v0
+    00ba..00bc  const/4  v8, #0x1
+    00bc..00c0  if-eq  v0, v8, +0xc
+    00c0..00c2  const/4  v8, #0x2
+    00c2..00c6  if-eq  v0, v8, +0x9
+    00c6..00c8  const/4  v8, #0x3
+    00c8..00cc  if-eq  v0, v8, +0x6
+    00cc..00ce  const/4  v8, #0x4
+    00ce..00d2  if-eq  v0, v8, +0x3
+    00d2..00d4  const/4  v8, #0x0
+    00d4..00d8  iget-object  v3, v7, LX/F1A;->A01:LX/1dW;
+    00d8..00dc  iget-boolean  v0, v3, LX/1dW;->A02:Z
+    00dc..00e0  if-eqz  v0, +0x3b
+    00e0..00e4  sget-object  v2, LX/0EG;->A00:LX/0EG;
+    00e4..00e8  iget-object  v0, v14, LX/FOp;->A02:LX/05a;
+    00e8..00ee  invoke-static  {v0}, LX/8t3;->A0a(LX/05a;)LX/A8u;
+    00ee..00f0  move-result-object  v1
+    00f0..00f6  invoke-static  {v2, v3}, LX/F1A;->A00(LX/0DY;LX/1dW;)LX/F1A;
+    00f6..00f8  move-result-object  v0
+    00f8..00fe  invoke-virtual  {v1, v0}, LX/A8u;->A06(LX/F1A;)LX/Dwc;
+    00fe..0100  move-result-object  v1
+    0100..0104  if-eqz  v1, +0x10
+    0104..0108  iget-object  v0, v14, LX/FOp;->A01:LX/05a;
+    0108..010c  iget-object  v0, v0, LX/05a;->A00:LX/00x;
+    010c..0112  invoke-static  {v0, v1}, LX/8t5;->A0f(LX/00x;LX/Dwc;)LX/AQ5;
+    0112..0114  move-result-object  v0
+    0114..0118  if-eqz  v0, +0x6
+    0118..011c  iget-object  v5, v0, LX/AQ5;->A0I:Ljava/lang/Long;
+    011c..0120  if-nez  v5, +0x7
+    0120..0124  const-string  v0, "FMessageStatusNotificationProtobuf/parseProtobufMessage/originalStatus is null"
+    0124..012a  invoke-static  {v0}, Lcom/whatsapp/infra/logging/Log;->e(Ljava/lang/String;)V
+    012a..012e  iget-wide  v2, v15, LX/F2D;->A05:J
+    012e..0132  const/16  v1, #0x71
+    0132..0136  new-instance  v0, LX/1fD;
+    0136..013c  invoke-direct  {v0, v6, v1, v2, v3}, LX/18U;-><init>(LX/1dW;IJ)V
+    013c..0140  iput-object  v9, v0, LX/1fD;->A02:LX/F1A;
+    0140..0144  iput-object  v4, v0, LX/1fD;->A04:Ljava/lang/Long;
+    0144..0148  iput-object  v7, v0, LX/1fD;->A01:LX/F1A;
+    0148..014c  iput-object  v5, v0, LX/1fD;->A03:Ljava/lang/Long;
+    014c..0150  iput  v8, v0, LX/1fD;->A00:I
+    0150..0152  return-object  v0
+    0152..0156  iget-object  v2, v7, LX/F1A;->A00:LX/0DY;
+    0156..0158  goto  -0x39
+    0158..015a  move-object  v8, v5
+    015a..015e  goto/16  -0x82
+    015e..0164  invoke-static  {v12}, LX/Dxp;->A04(I)LX/Dxp;
+    0164..0166  move-result-object  v0
+    0166..0168  throw  v0
+    0168..016a  const/4  v0, #0x0
+    016a..016c  return-object  v0
+.end method

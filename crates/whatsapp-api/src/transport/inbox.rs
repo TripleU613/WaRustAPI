@@ -6724,6 +6724,11 @@ mod tests {
                 Some("answer_status"),
             ),
             ("SPOILER", b"\xb2\x07\x05\x0a\x03\x0a\x01S", Some("spoiler")),
+            (
+                "STATUS-NOTICE",
+                b"\x92\x06\x0e\x0a\x05\x10\x01\x1a\x01R\x12\x03\x1a\x01O\x18\x02",
+                Some("status_notice"),
+            ),
             ("ASK-PHONE", b"\xb2\x03\x00", Some("phone_request")),
             ("ASK-MAP", b"\xc2\x08\x00", Some("request")),
             (
@@ -6986,6 +6991,13 @@ mod tests {
                     assert!(
                         matches!(s.as_ref(),crate::model::message::Spoiler::Text{body,..} if body=="S")
                     );
+                }
+                MessageContent::StatusNotification(n) => {
+                    assert_eq!(kind, "status_notice");
+                    assert_eq!(n.original.from_account, Some(false));
+                    assert_eq!(n.response.from_account, Some(true));
+                    assert_eq!(n.response.id.as_str(), "R");
+                    assert_eq!(n.original.id.as_str(), "O");
                 }
                 MessageContent::PhoneNumberRequest { quoted: None } => {
                     assert_eq!(kind, "phone_request")

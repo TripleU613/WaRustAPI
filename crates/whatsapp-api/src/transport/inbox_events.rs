@@ -36,6 +36,7 @@ mod question;
 mod rsvp;
 mod selection;
 mod spoiler;
+mod status_notification;
 mod sticker_pack;
 mod template;
 
@@ -722,6 +723,14 @@ fn project(
         let Ok(fields) = crate::signal::direct::payload_fields(payload) else {
             return unsupported();
         };
+        if fields.contains(&98) {
+            let Some(content) =
+                status_notification::decode(payload, &fields, Direction::Incoming, own)
+            else {
+                return unsupported();
+            };
+            return event_with_content(key, node, payload, Some((content, None)), own);
+        }
         if fields.contains(&118) {
             let Some(content) = spoiler::text(key, node, payload, &fields, own) else {
                 return unsupported();
@@ -1834,7 +1843,13 @@ pub(super) fn own_device_message(
     }
     let projection_key = format!("received:{chat}:{id}");
     // Cf2.CR7 checks the authenticated envelope's direction for legacy flow versions.
-    let content = if fields.contains(&105) || fields.contains(&107) {
+    let content = if fields.contains(&98) {
+        let Some(notice) = status_notification::decode(payload, &fields, Direction::Outgoing, own)
+        else {
+            return Ok(None);
+        };
+        Some((notice, None))
+    } else if fields.contains(&105) || fields.contains(&107) {
         let Some(answer) = question::decode(
             projection_key.as_bytes(),
             &projection,

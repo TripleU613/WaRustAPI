@@ -7086,6 +7086,96 @@
         "x-live": false,
         "description": "Private caption, quote and sealed attachment reference for image, audio, video or video note. The media list preserves voice note and video note subtypes."
       },
+      "StatusNotificationContent": {
+        "type": "object",
+        "required": [
+          "StatusNotification"
+        ],
+        "properties": {
+          "StatusNotification": {
+            "type": "object",
+            "required": [
+              "kind",
+              "original",
+              "response"
+            ],
+            "properties": {
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "Unknown",
+                  "AddYours",
+                  "Reshare",
+                  "QuestionAnswerReshare",
+                  "GroupStatusReply"
+                ]
+              },
+              "original": {
+                "type": "object",
+                "required": [
+                  "id",
+                  "from_account",
+                  "participant"
+                ],
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "from_account": {
+                    "type": [
+                      "boolean",
+                      "null"
+                    ],
+                    "description": "Null when authorship is unresolved."
+                  },
+                  "participant": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                },
+                "additionalProperties": false
+              },
+              "response": {
+                "type": "object",
+                "required": [
+                  "id",
+                  "from_account",
+                  "participant"
+                ],
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "from_account": {
+                    "type": [
+                      "boolean",
+                      "null"
+                    ],
+                    "description": "Null when authorship is unresolved."
+                  },
+                  "participant": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                },
+                "additionalProperties": false
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "additionalProperties": false,
+        "x-cli": "events",
+        "x-transport": "Android incoming status notification",
+        "x-live": false,
+        "description": "Private status-feed references, independent of the delivery chat. These claims do not prove local availability, viewing or delivery."
+      },
       "LocationRequestContent": {
         "oneOf": [
           {
@@ -12351,6 +12441,9 @@
         },
         "x-question-media-content": {
           "$ref": "#/components/schemas/QuestionMediaContent"
+        },
+        "x-status-notification-content": {
+          "$ref": "#/components/schemas/StatusNotificationContent"
         },
         "x-location-request-content": {
           "$ref": "#/components/schemas/LocationRequestContent"

@@ -1,0 +1,27 @@
+# class: LX/EBf;
+# extends: Ljava/lang/Enum;
+
+.method public forNumber(LI)  # .registers 2
+    # full signature: LX/EBf;->forNumber(I)LX/EBf;
+    0000..0004  if-eqz  v1, +0x1c
+    0004..0006  const/4  v0, #0x1
+    0006..000a  if-eq  v1, v0, +0x16
+    000a..000c  const/4  v0, #0x2
+    000c..0010  if-eq  v1, v0, +0x10
+    0010..0012  const/4  v0, #0x3
+    0012..0016  if-eq  v1, v0, +0xa
+    0016..0018  const/4  v0, #0x4
+    0018..001c  if-eq  v1, v0, +0x4
+    001c..001e  const/4  v0, #0x0
+    001e..0020  return-object  v0
+    0020..0024  sget-object  v0, LX/EBf;->A02:LX/EBf;
+    0024..0026  return-object  v0
+    0026..002a  sget-object  v0, LX/EBf;->A03:LX/EBf;
+    002a..002c  return-object  v0
+    002c..0030  sget-object  v0, LX/EBf;->A04:LX/EBf;
+    0030..0032  return-object  v0
+    0032..0036  sget-object  v0, LX/EBf;->A01:LX/EBf;
+    0036..0038  return-object  v0
+    0038..003c  sget-object  v0, LX/EBf;->A05:LX/EBf;
+    003c..003e  return-object  v0
+.end method

@@ -216,6 +216,10 @@ fn validate(req: &SendRequest, limits: &Limits) -> Result<()> {
             Err(Error::invalid("content", "questions are receive-only"))
         }
         MessageContent::Spoiler(_) => Err(Error::invalid("content", "spoilers are receive-only")),
+        MessageContent::StatusNotification(_) => Err(Error::invalid(
+            "content",
+            "status notifications are receive-only",
+        )),
         MessageContent::ChannelInvitation { .. } => Err(Error::invalid(
             "content",
             "channel invitations are receive-only",
