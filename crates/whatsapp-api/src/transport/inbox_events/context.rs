@@ -2,6 +2,26 @@ use super::MessageContent;
 use crate::model::message::SelectedText;
 use prost::encoding::{DecodeContext, WireType, decode_key, decode_varint, skip_field};
 
+// Borrow at most limit length-delimited fields without copying their bodies.
+pub(super) fn repeated(mut raw: &[u8], tag: u32, limit: usize) -> Option<Vec<&[u8]>> {
+    let mut values = Vec::new();
+    while !raw.is_empty() && values.len() < limit {
+        let (n, w) = decode_key(&mut raw).ok()?;
+        if n != tag {
+            skip_field(w, n, &mut raw, DecodeContext::default()).ok()?;
+            continue;
+        }
+        if w != WireType::LengthDelimited {
+            return None;
+        }
+        let len = usize::try_from(decode_varint(&mut raw).ok()?).ok()?;
+        let (item, rest) = raw.split_at_checked(len)?;
+        values.push(item);
+        raw = rest;
+    }
+    Some(values)
+}
+
 // Borrow only the requested submessage. Reject duplicate values rather
 // than combining unrelated snapshots or copying embedded attachment keys.
 pub(super) fn field(mut bytes: &[u8], wanted: u32) -> Option<&[u8]> {

@@ -8077,6 +8077,82 @@
                 ],
                 "description": "Sender-declared gif attribution. Omitted for absent or unknown values."
               },
+              "processed_videos": {
+                "type": "array",
+                "maxItems": 16,
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "height",
+                    "width",
+                    "file_length",
+                    "bitrate",
+                    "quality",
+                    "capabilities"
+                  ],
+                  "properties": {
+                    "height": {
+                      "type": [
+                        "integer",
+                        "null"
+                      ],
+                      "minimum": 0,
+                      "maximum": 4294967295
+                    },
+                    "width": {
+                      "type": [
+                        "integer",
+                        "null"
+                      ],
+                      "minimum": 0,
+                      "maximum": 4294967295
+                    },
+                    "file_length": {
+                      "type": [
+                        "integer",
+                        "null"
+                      ],
+                      "minimum": 0,
+                      "maximum": 18446744073709551615
+                    },
+                    "bitrate": {
+                      "type": [
+                        "integer",
+                        "null"
+                      ],
+                      "minimum": 0,
+                      "maximum": 4294967295
+                    },
+                    "quality": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "enum": [
+                        "undefined",
+                        "low",
+                        "mid",
+                        "high",
+                        null
+                      ]
+                    },
+                    "capabilities": {
+                      "type": "array",
+                      "maxItems": 16,
+                      "items": {
+                        "type": "string",
+                        "maxLength": 128,
+                        "description": "At most 128 UTF-8 bytes."
+                      }
+                    }
+                  }
+                }
+              },
+              "smart_thumbnail_ts": {
+                "type": "integer",
+                "format": "int64",
+                "description": "Raw signed Android timestamp. Units unknown."
+              },
               "waveform_bytes": {
                 "type": "integer",
                 "minimum": 1,

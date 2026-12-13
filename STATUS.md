@@ -1,3 +1,5 @@
+**Processed video metadata (2026-12-12, offline).** Video events retain bounded variant lists and signed thumbnail timestamps. [Evidence](docs/protocol/media-display.md#processed-video-variants).
+
 **Media sources (2026-12-12, offline).** Image, video and video note events keep recognized source and GIF provider declarations, including explicit zero values. [Evidence](docs/protocol/media-display.md#image-and-video-source-declarations).
 
 **Audio display (2026-12-12, offline).** Private audio events retain waveform byte count and background color independently. Raw samples stay in the separate reader. [Evidence](docs/protocol/media-display.md#audio-waveform-length-and-background).

@@ -1142,6 +1142,12 @@ pub struct MediaDisplay {
     /// Sender-declared gif attribution.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub gif_attribution: Option<GifAttribution>,
+    /// Display metadata for sender-declared processed videos.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub processed_videos: Vec<super::video::VideoVariant>,
+    /// DiM.34 raw smart thumbnail timestamp, units unknown.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub smart_thumbnail_ts: Option<i64>,
     /// Validated progressive image declarations.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub progressive: Option<Box<super::progressive::ProgressiveImage>>,

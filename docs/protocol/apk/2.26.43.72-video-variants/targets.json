@@ -1,0 +1,50 @@
+{
+  "names": {
+    "class": "LX/EBH;",
+    "file": "names.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "<clinit>",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/media_display/variants.rs",
+      "crates/whatsapp-api/src/model/message.rs"
+    ]
+  },
+  "quality": {
+    "class": "LX/EBH;",
+    "file": "quality.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "forNumber",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/media_display/variants.rs",
+      "crates/whatsapp-api/src/model/message.rs"
+    ]
+  },
+  "variant": {
+    "class": "LX/Dgi;",
+    "file": "variant.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "dynamicMethod",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/media_display/variants.rs",
+      "crates/whatsapp-api/src/model/message.rs"
+    ]
+  },
+  "verify": {
+    "class": "LX/F9K;",
+    "file": "verify.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "isInRange",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/media_display/variants.rs",
+      "crates/whatsapp-api/src/model/message.rs"
+    ]
+  }
+}

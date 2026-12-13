@@ -4,6 +4,7 @@ use crate::model::message::{MediaDisplay, MediaKind, MessageContent};
 use prost::Message;
 
 mod scans;
+mod variants;
 
 // DiL.dynamicMethod. Optional scalars preserve zero and explicit false.
 #[derive(Message)]
@@ -21,6 +22,9 @@ struct Image {
 // DiM.dynamicMethod, shared by regular video and video notes.
 #[derive(Message)]
 struct Video {
+    // DiM.dynamicMethod 0198..01a8, type 0x1002.
+    #[prost(int64, optional, tag = "34")]
+    smart_thumbnail_ts: Option<i64>,
     // Android EBG.forNumber, verified by the descriptor above.
     #[prost(int32, optional, tag = "19")]
     gif_attribution: Option<i32>,
@@ -109,6 +113,8 @@ pub(super) fn decode(payload: &[u8], content: &MessageContent) -> Option<Box<Med
             }
             result.video_source = v.video_source.and_then(|n| n.try_into().ok());
             result.gif_attribution = v.gif_attribution.and_then(|n| n.try_into().ok());
+            result.processed_videos = variants::decode(raw);
+            result.smart_thumbnail_ts = v.smart_thumbnail_ts;
             result.width = v.width;
             result.height = v.height;
             result.seconds = v.seconds;
@@ -167,7 +173,7 @@ mod tests {
         prost::encoding::bytes::encode(tag, &b.to_vec(), &mut out);
         out
     }
-    fn media(kind: MediaKind) -> MessageContent {
+    pub(super) fn media(kind: MediaKind) -> MessageContent {
         MessageContent::Media {
             reference: crate::model::message::MediaReference {
                 spoiler: false,

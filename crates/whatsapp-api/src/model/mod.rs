@@ -20,6 +20,7 @@ pub mod send;
 pub mod status_notification;
 pub mod sticker_pack;
 pub mod time;
+pub mod video;
 
 pub use ids::{
     AccountGeneration, AccountId, ChatId, ClientRequestId, ContactId, DeviceAddress, DeviceIndex,

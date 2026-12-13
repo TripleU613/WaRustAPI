@@ -107,3 +107,24 @@ mapping. The fallback returns null in all three methods.
 of playback flags, including explicit NONE. Unknown values are omitted.
 These labels describe sender claims. They do not verify how content was made.
 **Unknown.** Android rendering, duplicate field resolution and live delivery.
+
+## Processed video variants
+
+**Confirmed, Android 2.26.43.72.** [DiM.dynamicMethod](apk/2.26.43.72-media-video-ingress/video-descriptor.txt)
+013a..0152 places Dgi after processedVideos. The descriptor at 01a4
+assigns field 27 repeated message type 0x1b and field 34 smartThumbnailTs
+signed int64 type 0x1002. [Dgi.dynamicMethod](apk/2.26.43.72-video-variants/variant.txt)
+002e..0084 assigns 1 path, 2 digest, 3 height, 4 width, 5 length, 6 bitrate,
+7 quality and 8 repeated capability strings. F9K.isInRange delegates to
+[EBH.forNumber](apk/2.26.43.72-video-variants/quality.txt). Matching its static
+fields to the [initializer](apk/2.26.43.72-video-variants/names.txt) yields
+0 UNDEFINED, 1 LOW, 2 MID and 3 HIGH. Other numbers return null.
+
+**Implemented offline.** Private events preserve ordered display declarations
+and the raw signed timestamp. Paths and digests stay outside this projection.
+Local allocation limits take the first 16 variants and first 16 capability
+entries per variant before filtering. Invalid UTF-8 and strings over 128 bytes
+are dropped. Malformed or display-empty variants are skipped. Unknown quality
+leaves other metadata intact.
+
+**Unknown.** Timestamp units, native limits, rendition selection and playback.

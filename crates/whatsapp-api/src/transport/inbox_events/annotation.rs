@@ -1,31 +1,11 @@
 //! Android 2.26.43.72 A9C.A02/A00. See docs/protocol/media-annotations.md.
+use super::context::repeated;
 use crate::model::annotation::{Action, Annotation, LinkStyle, Point};
-use prost::{
-    Message,
-    encoding::{DecodeContext, WireType, decode_key, decode_varint, skip_field},
-};
+use prost::Message;
 
 // A9C.A02 takes 64 before filtering. A9C.A00 rejects the entire polygon
 // when the 65th point exists. Borrow only the bounded prefix.
 const LIMIT: usize = 64;
-fn repeated(mut raw: &[u8], tag: u32, limit: usize) -> Option<Vec<&[u8]>> {
-    let mut values = Vec::new();
-    while !raw.is_empty() && values.len() < limit {
-        let (n, w) = decode_key(&mut raw).ok()?;
-        if n != tag {
-            skip_field(w, n, &mut raw, DecodeContext::default()).ok()?;
-            continue;
-        }
-        if w != WireType::LengthDelimited {
-            return None;
-        }
-        let len = usize::try_from(decode_varint(&mut raw).ok()?).ok()?;
-        let (item, rest) = raw.split_at_checked(len)?;
-        values.push(item);
-        raw = rest;
-    }
-    Some(values)
-}
 pub(super) fn decode(raw: &[u8], tag: u32) -> Vec<Annotation> {
     repeated(raw, tag, LIMIT)
         .unwrap_or_default()
