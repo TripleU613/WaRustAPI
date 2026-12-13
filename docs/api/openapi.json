@@ -2434,6 +2434,13 @@
       "description": "Project status cache writes for stale positions with any source data."
     },
     {
+      "symbol": "whatsapp_api::model::calendar::CalendarPreview::evaluate",
+      "x-cli": "calendar-preview",
+      "x-transport": ["library", "cli"],
+      "x-live": false,
+      "description": "Evaluate supplied Android calendar text limits or invitation status context without printing event text."
+    },
+    {
       "symbol": "whatsapp_api::model::status_ranking::engagement",
       "x-cli": "status-engagement",
       "x-transport": ["library", "cli"],
@@ -26499,6 +26506,199 @@
                       "windows"
                     ]
                   }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/diagnostics/calendar-preview": {
+      "post": {
+        "tags": [
+          "Messages"
+        ],
+        "summary": "Preview Android calendar text checks or invitation display status offline",
+        "description": "CLI only. JSON stdin up to 8 MiB. Supply signed UTF-16 limits for name and details, or feature level and parser context. Text checks return the first failure number or null. A disabled invitation feature returns null for displayed. No links are opened or messages sent.",
+        "operationId": "calendarPreview",
+        "x-library": [
+          "whatsapp_cli::calendar_preview::run",
+          "whatsapp_api::model::calendar::CalendarPreview::evaluate"
+        ],
+        "x-cli": "whatsapp-cli calendar-preview",
+        "x-live": false,
+        "x-transport": [
+          "cli"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "kind",
+                      "name_limit",
+                      "detail_limit"
+                    ],
+                    "properties": {
+                      "kind": {
+                        "type": "string",
+                        "const": "event_text"
+                      },
+                      "name": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "description": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "location_name": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "address": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "name_limit": {
+                        "type": "integer",
+                        "format": "int32"
+                      },
+                      "detail_limit": {
+                        "type": "integer",
+                        "format": "int32"
+                      }
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "kind",
+                      "feature_level",
+                      "history_sync",
+                      "bundle_sender_context"
+                    ],
+                    "properties": {
+                      "kind": {
+                        "type": "string",
+                        "const": "invitation"
+                      },
+                      "feature_level": {
+                        "type": "integer",
+                        "format": "int32"
+                      },
+                      "history_sync": {
+                        "type": "boolean"
+                      },
+                      "bundle_sender_context": {
+                        "type": "boolean"
+                      },
+                      "status_code": {
+                        "type": [
+                          "integer",
+                          "null"
+                        ],
+                        "format": "int32"
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Redacted calendar checks.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "kind",
+                        "failed_check"
+                      ],
+                      "properties": {
+                        "kind": {
+                          "type": "string",
+                          "const": "event_text"
+                        },
+                        "failed_check": {
+                          "type": [
+                            "integer",
+                            "null"
+                          ],
+                          "enum": [
+                            28,
+                            22,
+                            23,
+                            24,
+                            null
+                          ]
+                        }
+                      }
+                    },
+                    {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "kind",
+                        "original",
+                        "displayed"
+                      ],
+                      "properties": {
+                        "kind": {
+                          "type": "string",
+                          "const": "invitation"
+                        },
+                        "original": {
+                          "type": "string",
+                          "enum": [
+                            "Unknown",
+                            "Active",
+                            "Canceled",
+                            "Suspended",
+                            "Deleted",
+                            "LeftEvent",
+                            "RemovedFromInviteList"
+                          ]
+                        },
+                        "displayed": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "enum": [
+                            "Unknown",
+                            "Active",
+                            "Canceled",
+                            "Suspended",
+                            "Deleted",
+                            "LeftEvent",
+                            "RemovedFromInviteList",
+                            null
+                          ]
+                        }
+                      }
+                    }
+                  ]
                 }
               }
             }

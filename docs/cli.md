@@ -34,6 +34,14 @@ Usage: whatsapp-cli poll-display [OPTIONS]...
 | --newsletter | NEWSLETTER | no |  |  | `guest`, `subscribed`, `admin`, `owner` | Newsletter role. Omit for an ordinary chat |
 | --deleted | DELETED | no |  |  | `true`, `false` | Treat the newsletter record as deleted |
 
+## whatsapp-cli calendar-preview
+
+Check calendar text limits or invitation display status from JSON on stdin, offline
+
+```
+Usage: whatsapp-cli calendar-preview [OPTIONS]...
+```
+
 ## whatsapp-cli status-engagement
 
 Aggregate status engagement from daily numeric rows on stdin, offline

@@ -1,3 +1,5 @@
+**Calendar preview (2026-12-13, offline).** [Event text checks and invitation display status](docs/protocol/calendar.md#calendar-preview) use supplied Android limits and history context. Stored invitation status is preserved. Device settings and display remain unverified.
+
 **Contact signal refresh (2026-12-13, offline).** The [daily contact refresh](docs/protocol/status.md#daily-contact-refresh) accepts supplied batches, selects up to 50 contacts and merges their ranks into an in-memory snapshot. Live scheduling remains unverified.
 
 **Contact rank cache (2026-12-13, offline).** [Timestamped local signals](docs/protocol/status.md#contact-rank-cache) feed the existing rank features with one-hop chat mappings and day-based expiry. Device data and refresh scheduling remain unverified.

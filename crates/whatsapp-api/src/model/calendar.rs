@@ -148,3 +148,140 @@ impl std::fmt::Debug for EventResponse {
         f.write_str("EventResponse([redacted])")
     }
 }
+
+pub(crate) fn trim_label(s: &str) -> &str {
+    // Android 2.26.43.72 0Cf.A0R and 0Fv.A01 use Java space or whitespace.
+    s.trim_matches(|c: char| {
+        (c.is_whitespace() && c != '\u{85}') || ('\u{1c}'..='\u{1f}').contains(&c)
+    })
+}
+
+impl InvitationStatus {
+    pub(crate) fn from_code(code: Option<i32>) -> Self {
+        // EC5.forNumber and FPi.CR7 0080–00d4. Field 7 is independent.
+        match code {
+            Some(1) => Self::Active,
+            Some(2) => Self::Canceled,
+            Some(3) => Self::Suspended,
+            Some(4) => Self::Deleted,
+            Some(5) => Self::LeftEvent,
+            Some(6) => Self::RemovedFromInviteList,
+            _ => Self::Unknown,
+        }
+    }
+}
+
+/// Resolved inputs for Android's event text checks or invitation status.
+#[derive(Deserialize)]
+#[serde(tag = "kind", rename_all = "snake_case", deny_unknown_fields)]
+pub enum CalendarPreview {
+    /// FOx.CR7 text checks only. The preview never returns the supplied text.
+    EventText {
+        /// Optional event name to validate.
+        name: Option<String>,
+        /// Description if present.
+        description: Option<String>,
+        /// Location name if present.
+        location_name: Option<String>,
+        /// Location address if present.
+        address: Option<String>,
+        /// Resolved property 0x183f.
+        name_limit: i32,
+        /// Resolved property 0x1840.
+        detail_limit: i32,
+    },
+    /// FPi.CR7 status after resolving parser context.
+    Invitation {
+        /// Resolved property 0x67fa.
+        feature_level: i32,
+        /// Original EC5 value.
+        status_code: Option<i32>,
+        /// F2D.A0W.
+        history_sync: bool,
+        /// Whether F2D.A0C is non-null.
+        bundle_sender_context: bool,
+    },
+}
+
+impl std::fmt::Debug for CalendarPreview {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str("CalendarPreview([redacted])")
+    }
+}
+
+/// Redacted results of the selected checks.
+#[derive(Debug, Serialize)]
+#[serde(tag = "kind", rename_all = "snake_case")]
+pub enum CalendarResult {
+    /// First failed text check in Android order.
+    EventText {
+        /// EpW check number or null if all text checks pass.
+        failed_check: Option<u8>,
+    },
+    /// Original status and context-dependent display value.
+    Invitation {
+        /// Status before context overrides.
+        original: InvitationStatus,
+        /// None if the invitation feature is disabled.
+        displayed: Option<InvitationStatus>,
+    },
+}
+
+impl CalendarPreview {
+    /// Apply the resolved Android 2.26.43.72 checks offline.
+    pub fn evaluate(&self) -> CalendarResult {
+        match self {
+            Self::Invitation {
+                feature_level,
+                status_code,
+                history_sync,
+                bundle_sender_context,
+            } => {
+                let original = InvitationStatus::from_code(*status_code);
+                // FPi.CR7 0150–0170 calls 7gG.A00 for bundled history sync.
+                let hidden = *history_sync
+                    && *bundle_sender_context
+                    && matches!(
+                        original,
+                        InvitationStatus::Deleted
+                            | InvitationStatus::LeftEvent
+                            | InvitationStatus::RemovedFromInviteList
+                    );
+                CalendarResult::Invitation {
+                    original,
+                    displayed: (*feature_level >= 2).then_some(if hidden {
+                        InvitationStatus::Unknown
+                    } else {
+                        original
+                    }),
+                }
+            }
+            Self::EventText {
+                name,
+                description,
+                location_name,
+                address,
+                name_limit,
+                detail_limit,
+            } => {
+                // FOx.CR7 0054–008c, 0134–017a and 02ce–0378 compare
+                // trimmed String.length() in UTF-16 code units.
+                let over =
+                    |s: &str, limit: i32| limit < 0 || s.encode_utf16().count() > limit as usize;
+                let name = name.as_deref().map(trim_label).unwrap_or_default();
+                let failed_check = if name.is_empty() || over(name, *name_limit) {
+                    Some(28)
+                } else {
+                    [(description, 22), (location_name, 23), (address, 24)]
+                        .into_iter()
+                        .find_map(|(text, code)| {
+                            text.as_deref()
+                                .is_some_and(|v| over(trim_label(v), *detail_limit))
+                                .then_some(code)
+                        })
+                };
+                CalendarResult::EventText { failed_check }
+            }
+        }
+    }
+}

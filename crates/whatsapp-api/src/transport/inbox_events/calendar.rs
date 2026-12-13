@@ -87,11 +87,7 @@ struct Place {
 }
 
 pub(super) fn trimmed(s: String) -> String {
-    // 2LC.A0z and 3q5.A0l delegate to Kotlin 0Cf.A0R.
-    s.trim_matches(|c: char| {
-        (c.is_whitespace() && c != '\u{85}') || ('\u{1c}'..='\u{1f}').contains(&c)
-    })
-    .to_owned()
+    crate::model::calendar::trim_label(&s).to_owned()
 }
 fn nonempty(s: Option<String>) -> Option<String> {
     s.filter(|v| !v.is_empty())
@@ -165,15 +161,7 @@ pub(super) fn decode(
     let i = envelope.invite?;
     let (quoted, expiry) = i.context.unwrap_or_default().resolve(key, node, own)?;
     // EC5.forNumber and FPi.CR7 0080..00d4. Field 7 is a separate legacy claim.
-    let status = match i.status_code {
-        Some(1) => InvitationStatus::Active,
-        Some(2) => InvitationStatus::Canceled,
-        Some(3) => InvitationStatus::Suspended,
-        Some(4) => InvitationStatus::Deleted,
-        Some(5) => InvitationStatus::LeftEvent,
-        Some(6) => InvitationStatus::RemovedFromInviteList,
-        _ => InvitationStatus::Unknown,
-    };
+    let status = InvitationStatus::from_code(i.status_code);
     let event = Box::new(EventInvitation {
         id: nonempty(i.id)?,
         title: nonempty(i.title)?,

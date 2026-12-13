@@ -60,3 +60,40 @@ locations. No timers, calls or responses are dispatched.
 **Unknown** are effective feature and length settings, full URI routing,
 invitation time units beyond the observed reader, membership overrides
 for a live account, handset display and synchronization of later edits.
+
+## Calendar preview
+
+**Confirmed, Android 2.26.43.72.** [F2D.toString](apk/2.26.43.72-calendar-projection/context.txt)
+moves A0W into v28 at 0044 and labels it isHistorySyncMessage at 0170.
+It loads A0C into v7 at 00cc and labels it bundleSenderContext at 02f4.
+[FPi.CR7](apk/2.26.43.72-calendar-projection/invite.txt) 0150–0170 requires
+both the history flag and a non-null bundle sender context before testing
+[7gG.A00](apk/2.26.43.72-calendar-projection/override.txt). Only ordinals
+4 through 6 pass. [7gG initialization](apk/2.26.43.72-calendar-projection/status.txt)
+identifies those as deleted, left and removed from the invite list. The
+replacement A08 is unknown. This condition concerns parser context.
+It does not itself query membership.
+
+**Confirmed.** [FOx.CR7](apk/2.26.43.72-calendar-projection/event.txt)
+0054–008c, 0134–017a and 02ce–0378 compare trimmed Java String.length
+against properties 0x183f for name and 0x1840 for the other labels.
+The checks use UTF-16 units and accept equality. A missing or empty
+name fails check 28. Description, location name and address use checks
+22, 23 and 24 respectively when present.
+
+**Local.** Run `whatsapp-cli --json calendar-preview` with one input on
+stdin. The text branch returns the first failure among those four checks
+or null. Other event requirements are outside this preview. The invitation
+branch reports original and displayed status. Below feature level 2,
+displayed is null. Stored events are unchanged.
+
+```json
+{"kind":"event_text","name":"Picnic","name_limit":6,"detail_limit":40}
+```
+
+```json
+{"kind":"invitation","status_code":5,"feature_level":2,"history_sync":true,"bundle_sender_context":true}
+```
+
+**Unknown.** Effective property values, which history messages carry the
+bundle context and device rendering remain unverified.

@@ -1,0 +1,53 @@
+{
+  "apk_sha256": "887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e",
+  "include_exception_tables": true,
+  "include_register_flow": true,
+  "include_method_signatures": true,
+  "targets": {
+    "context": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/calendar.rs"
+      ],
+      "anchors": [],
+      "method": "toString",
+      "class": "LX/F2D;",
+      "method_shorty": "L"
+    },
+    "status": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/calendar.rs"
+      ],
+      "anchors": [],
+      "method": "<clinit>",
+      "class": "LX/7gG;",
+      "method_shorty": "V"
+    },
+    "override": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/calendar.rs"
+      ],
+      "anchors": [],
+      "method": "A00",
+      "class": "LX/7gG;",
+      "method_shorty": "Z"
+    },
+    "invite": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/calendar.rs"
+      ],
+      "anchors": [],
+      "method": "CR7",
+      "class": "LX/FPi;",
+      "method_shorty": "LL"
+    },
+    "event": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/calendar.rs"
+      ],
+      "anchors": [],
+      "method": "CR7",
+      "class": "LX/FOx;",
+      "method_shorty": "LL"
+    }
+  }
+}

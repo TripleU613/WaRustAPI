@@ -1,0 +1,183 @@
+# APK-derived structural disassembly: LX/F2D;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method toString(L) flags=0x1 registers=37
+  # full signature: LX/F2D;->toString()Ljava/lang/String;
+  0000..0004 op=08 move-object/from16 v2, v36
+  0004..0008 op=54 iget-object v1, v2, LX/F2D;->A0G:LX/DiW;
+  0008..000c op=54 iget-object v0, v2, LX/F2D;->A0H:LX/DiW;
+  000c..0010 op=08 move-object/from16 v35, v0
+  0010..0014 op=54 iget-object v0, v2, LX/F2D;->A0F:LX/DiB;
+  0014..0018 op=08 move-object/from16 v34, v0
+  0018..001c op=54 iget-object v0, v2, LX/F2D;->A0E:LX/Cgo;
+  001c..0020 op=08 move-object/from16 v33, v0
+  0020..0024 op=54 iget-object v0, v2, LX/F2D;->A0B:LX/1dW;
+  0024..0028 op=08 move-object/from16 v32, v0
+  0028..002c op=54 iget-object v0, v2, LX/F2D;->A0A:LX/1dW;
+  002c..0030 op=08 move-object/from16 v31, v0
+  0030..0034 op=54 iget-object v0, v2, LX/F2D;->A06:LX/0DY;
+  0034..0038 op=08 move-object/from16 v30, v0
+  0038..003c op=53 iget-wide v5, v2, LX/F2D;->A05:J
+  003c..0040 op=55 iget-boolean v0, v2, LX/F2D;->A0U:Z
+  0040..0044 op=02 move/from16 v29, v0
+  0044..0048 op=55 iget-boolean v0, v2, LX/F2D;->A0W:Z
+  0048..004c op=02 move/from16 v28, v0
+  004c..0050 op=55 iget-boolean v0, v2, LX/F2D;->A0T:Z
+  0050..0054 op=02 move/from16 v27, v0
+  0054..0058 op=55 iget-boolean v0, v2, LX/F2D;->A0X:Z
+  0058..005c op=02 move/from16 v26, v0
+  005c..0060 op=52 iget v0, v2, LX/F2D;->A00:I
+  0060..0064 op=02 move/from16 v25, v0
+  0064..0068 op=54 iget-object v0, v2, LX/F2D;->A0P:Ljava/lang/String;
+  0068..006c op=08 move-object/from16 v24, v0
+  006c..0070 op=54 iget-object v0, v2, LX/F2D;->A0L:Ljava/lang/String;
+  0070..0074 op=08 move-object/from16 v23, v0
+  0074..0078 op=54 iget-object v0, v2, LX/F2D;->A0R:Ljava/lang/String;
+  0078..007c op=08 move-object/from16 v22, v0
+  007c..0080 op=54 iget-object v0, v2, LX/F2D;->A0M:Ljava/lang/String;
+  0080..0084 op=08 move-object/from16 v21, v0
+  0084..0088 op=54 iget-object v0, v2, LX/F2D;->A0J:Ljava/lang/String;
+  0088..008c op=08 move-object/from16 v20, v0
+  008c..0090 op=54 iget-object v0, v2, LX/F2D;->A08:Lcom/whatsapp/infra/core/jid/UserJid;
+  0090..0094 op=08 move-object/from16 v19, v0
+  0094..0098 op=55 iget-boolean v0, v2, LX/F2D;->A02:Z
+  0098..009c op=02 move/from16 v18, v0
+  009c..00a0 op=55 iget-boolean v0, v2, LX/F2D;->A01:Z
+  00a0..00a4 op=02 move/from16 v17, v0
+  00a4..00a8 op=52 iget v0, v2, LX/F2D;->A04:I
+  00a8..00ac op=02 move/from16 v16, v0
+  00ac..00b0 op=54 iget-object v15, v2, LX/F2D;->A07:Lcom/whatsapp/infra/core/jid/Jid;
+  00b0..00b4 op=54 iget-object v14, v2, LX/F2D;->A0I:Ljava/lang/Integer;
+  00b4..00b8 op=54 iget-object v13, v2, LX/F2D;->A0S:Ljava/lang/String;
+  00b8..00bc op=54 iget-object v12, v2, LX/F2D;->A0O:Ljava/lang/String;
+  00bc..00c0 op=54 iget-object v11, v2, LX/F2D;->A0Q:Ljava/lang/String;
+  00c0..00c4 op=55 iget-boolean v10, v2, LX/F2D;->A0V:Z
+  00c4..00c8 op=54 iget-object v9, v2, LX/F2D;->A0K:Ljava/lang/String;
+  00c8..00cc op=54 iget-object v8, v2, LX/F2D;->A0N:Ljava/lang/String;
+  00cc..00d0 op=54 iget-object v7, v2, LX/F2D;->A0C:LX/F1A;
+  00d0..00d4 op=54 iget-object v4, v2, LX/F2D;->A09:Lcom/whatsapp/infra/core/jid/UserJid;
+  00d4..00d8 op=54 iget-object v3, v2, LX/F2D;->A0D:LX/F1A;
+  00d8..00dc op=52 iget v2, v2, LX/F2D;->A03:I
+  00dc..00e0 op=1a const-string v0, "ParseE2EMessageParams(e2eMessage="
+  00e0..00e6 op=71 invoke-static {v1, v0}, LX/1Xl;->A15(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/StringBuilder;
+  00e6..00e8 op=0c move-result-object v1
+  00e8..00ec op=1a const-string v0, ", originalE2eMessage="
+  00ec..00f2 op=6e invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  00f2..00f6 op=08 move-object/from16 v0, v35
+  00f6..00fc op=6e invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+  00fc..0100 op=1a const-string v0, ", contextInfo="
+  0100..0106 op=6e invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  0106..010a op=08 move-object/from16 v0, v34
+  010a..0110 op=6e invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+  0110..0114 op=1a const-string v0, ", paymentTransactionInfo="
+  0114..011a op=6e invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  011a..011e op=08 move-object/from16 v0, v33
+  011e..0124 op=6e invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+  0124..0128 op=1a const-string v0, ", originalMessageKey="
+  0128..012e op=6e invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  012e..0132 op=08 move-object/from16 v0, v32
+  0132..0138 op=6e invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+  0138..013c op=1a const-string v0, ", messageKey="
+  013c..0142 op=6e invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  0142..0146 op=08 move-object/from16 v0, v31
+  0146..014c op=6e invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+  014c..0150 op=08 move-object/from16 v0, v30
+  0150..0156 op=71 invoke-static {v0, v1}, LX/DBe;->A1H(Ljava/lang/Object;Ljava/lang/StringBuilder;)V
+  0156..015c op=71 invoke-static {v1, v5, v6}, LX/DBe;->A1L(Ljava/lang/StringBuilder;J)V
+  015c..0160 op=1a const-string v0, ", includeQuotedMessage="
+  0160..0166 op=6e invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  0166..016a op=02 move/from16 v0, v29
+  016a..0170 op=6e invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
+  0170..0174 op=1a const-string v0, ", isHistorySyncMessage="
+  0174..017a op=6e invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  017a..017e op=02 move/from16 v0, v28
+  017e..0184 op=6e invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
+  0184..0188 op=1a const-string v0, ", includePrivateDataForHistorySync="
+  0188..018e op=6e invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  018e..0192 op=02 move/from16 v0, v27
+  0192..0198 op=6e invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
+  0198..019c op=1a const-string v0, ", isQuotedMessage="
+  019c..01a2 op=6e invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  01a2..01a6 op=02 move/from16 v0, v26
+  01a6..01ac op=6e invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
+  01ac..01b0 op=1a const-string v0, ", editedVersion="
+  01b0..01b6 op=6e invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  01b6..01ba op=02 move/from16 v0, v25
+  01ba..01c0 op=6e invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+  01c0..01c4 op=1a const-string v0, ", messageTypeAttribute="
+  01c4..01ca op=6e invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  01ca..01ce op=08 move-object/from16 v0, v24
+  01ce..01d4 op=6e invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  01d4..01d8 op=1a const-string v0, ", hsmCategory="
+  01d8..01de op=6e invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  01de..01e2 op=08 move-object/from16 v0, v23
+  01e2..01e8 op=6e invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  01e8..01ec op=1a const-string v0, ", nativeFlowName="
+  01ec..01f2 op=6e invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  01f2..01f6 op=08 move-object/from16 v0, v22
+  01f6..01fc op=6e invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  01fc..0200 op=1a const-string v0, ", hsmTag="
+  0200..0206 op=6e invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  0206..020a op=08 move-object/from16 v0, v21
+  020a..0210 op=6e invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  0210..0214 op=1a const-string v0, ", commentThreadMsgId="
+  0214..021a op=6e invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  021a..021e op=08 move-object/from16 v0, v20
+  021e..0224 op=6e invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  0224..0228 op=1a const-string v0, ", commentMsgSenderJid="
+  0228..022e op=6e invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  022e..0232 op=08 move-object/from16 v0, v19
+  0232..0238 op=6e invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+  0238..023c op=1a const-string v0, ", skipCommentFlagProcessing="
+  023c..0242 op=6e invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  0242..0246 op=02 move/from16 v0, v18
+  0246..024c op=6e invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
+  024c..0250 op=1a const-string v0, ", isPremiumMessage="
+  0250..0256 op=6e invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  0256..025a op=02 move/from16 v0, v17
+  025a..0260 op=6e invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
+  0260..0264 op=1a const-string v0, ", incomingMessageRetryCount="
+  0264..026a op=6e invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  026a..026e op=02 move/from16 v0, v16
+  026e..0274 op=6e invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+  0274..0278 op=1a const-string v0, ", incomingMessageSenderJid="
+  0278..027e op=6e invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  027e..0284 op=6e invoke-virtual {v1, v15}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+  0284..0288 op=1a const-string v0, ", incomingMessageOffline="
+  0288..028e op=6e invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  028e..0294 op=6e invoke-virtual {v1, v14}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+  0294..0298 op=1a const-string v0, ", pollType="
+  0298..029e op=6e invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  029e..02a4 op=6e invoke-virtual {v1, v13}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  02a4..02a8 op=1a const-string v0, ", messageAssociationType="
+  02a8..02ae op=6e invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  02ae..02b4 op=6e invoke-virtual {v1, v12}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  02b4..02b8 op=1a const-string v0, ", metaAppData="
+  02b8..02be op=6e invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  02be..02c4 op=6e invoke-virtual {v1, v11}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  02c4..02c8 op=1a const-string v0, ", isCrossPlatformMigration="
+  02c8..02ce op=6e invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  02ce..02d4 op=6e invoke-virtual {v1, v10}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
+  02d4..02d8 op=1a const-string v0, ", encMediaType="
+  02d8..02de op=6e invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  02de..02e4 op=6e invoke-virtual {v1, v9}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  02e4..02e8 op=1a const-string v0, ", memberTagReason="
+  02e8..02ee op=6e invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  02ee..02f4 op=6e invoke-virtual {v1, v8}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  02f4..02f8 op=1a const-string v0, ", bundleSenderContext="
+  02f8..02fe op=6e invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  02fe..0304 op=6e invoke-virtual {v1, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+  0304..0308 op=1a const-string v0, ", historySyncParticipant="
+  0308..030e op=6e invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  030e..0314 op=6e invoke-virtual {v1, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+  0314..0318 op=1a const-string v0, ", quotingMessageKey="
+  0318..031e op=6e invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  031e..0324 op=6e invoke-virtual {v1, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+  0324..0328 op=1a const-string v0, ", embeddedContentDepth="
+  0328..032e op=71 invoke-static {v0, v1, v2}, LX/1Xl;->A10(Ljava/lang/String;Ljava/lang/StringBuilder;I)Ljava/lang/String;
+  032e..0330 op=0c move-result-object v0
+  0330..0332 op=11 return-object v0
+  # exception table: 0 try range(s)
+.end method

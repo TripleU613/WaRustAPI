@@ -1,0 +1,67 @@
+{
+  "context": {
+    "class": "LX/F2D;",
+    "file": "context.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "toString",
+    "method_shorty": "L",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/calendar.rs"
+    ]
+  },
+  "event": {
+    "class": "LX/FOx;",
+    "file": "event.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "CR7",
+    "method_shorty": "LL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/calendar.rs"
+    ]
+  },
+  "invite": {
+    "class": "LX/FPi;",
+    "file": "invite.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "CR7",
+    "method_shorty": "LL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/calendar.rs"
+    ]
+  },
+  "override": {
+    "class": "LX/7gG;",
+    "file": "override.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A00",
+    "method_shorty": "Z",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/calendar.rs"
+    ]
+  },
+  "status": {
+    "class": "LX/7gG;",
+    "file": "status.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "<clinit>",
+    "method_shorty": "V",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/calendar.rs"
+    ]
+  }
+}

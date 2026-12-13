@@ -28,6 +28,7 @@ use zeroize::Zeroizing;
 use std::os::unix::fs::PermissionsExt;
 
 mod attempt_json;
+mod calendar_preview;
 mod cli_reference;
 mod fingerprint;
 mod http;
@@ -168,6 +169,8 @@ impl Cli {
 enum Cmd {
     /// Preview ordinary poll or quiz rows offline from supplied counts.
     PollDisplay(poll_display::Preview),
+    /// Check calendar text limits or invitation display status from JSON on stdin, offline.
+    CalendarPreview,
     /// Aggregate status engagement from daily numeric rows on stdin, offline.
     StatusEngagement,
     /// Preview status signal refresh decisions and stale engagement windows from offline JSON.
@@ -2045,6 +2048,7 @@ fn print_step(step: &RegistrationStep, json: bool) {
 async fn run(cli: Cli) -> Result<(), Error> {
     match &cli.cmd {
         Cmd::PollDisplay(preview) => preview.run(cli.json),
+        Cmd::CalendarPreview => calendar_preview::run(cli.json),
         Cmd::StatusEngagement => status_engagement::run(cli.json),
         Cmd::StatusRefresh => status_engagement::refresh(cli.json),
         Cmd::StatusWindowCache => status_engagement::cache(cli.json),
