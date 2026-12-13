@@ -1,0 +1,122 @@
+{
+  "selection-bnw-schema": {
+    "class": "LX/BNw;",
+    "file": "BNw-schema.txt",
+    "method_filter": "dynamicMethod",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/selection.rs",
+      "crates/whatsapp-api/src/model/message.rs"
+    ]
+  },
+  "selection-bou-schema": {
+    "class": "LX/BOU;",
+    "file": "BOU-schema.txt",
+    "method_filter": "dynamicMethod",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/selection.rs",
+      "crates/whatsapp-api/src/model/message.rs"
+    ]
+  },
+  "selection-bov-schema": {
+    "class": "LX/BOV;",
+    "file": "BOV-schema.txt",
+    "method_filter": "dynamicMethod",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/selection.rs",
+      "crates/whatsapp-api/src/model/message.rs"
+    ]
+  },
+  "selection-btk-enum": {
+    "class": "LX/BtK;",
+    "file": "BtK-enum.txt",
+    "method_filter": "forNumber",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/selection.rs",
+      "crates/whatsapp-api/src/model/message.rs"
+    ]
+  },
+  "selection-btk-values": {
+    "class": "LX/BtK;",
+    "file": "BtK-values.txt",
+    "method_filter": "<clinit>",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/selection.rs",
+      "crates/whatsapp-api/src/model/message.rs"
+    ]
+  },
+  "selection-button": {
+    "class": "LX/FPS;",
+    "file": "button.txt",
+    "method_filter": "CR7",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/selection.rs",
+      "crates/whatsapp-api/src/model/message.rs"
+    ]
+  },
+  "selection-carousel": {
+    "class": "LX/3Gm;",
+    "file": "carousel.txt",
+    "method_filter": "A01",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/selection.rs",
+      "crates/whatsapp-api/src/model/message.rs"
+    ]
+  },
+  "selection-df1-schema": {
+    "class": "LX/Df1;",
+    "file": "Df1-schema.txt",
+    "method_filter": "dynamicMethod",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/selection.rs",
+      "crates/whatsapp-api/src/model/message.rs"
+    ]
+  },
+  "selection-e9h-enum": {
+    "class": "LX/E9h;",
+    "file": "E9h-enum.txt",
+    "method_filter": "forNumber",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/selection.rs",
+      "crates/whatsapp-api/src/model/message.rs"
+    ]
+  },
+  "selection-e9h-values": {
+    "class": "LX/E9h;",
+    "file": "E9h-values.txt",
+    "method_filter": "<clinit>",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/selection.rs",
+      "crates/whatsapp-api/src/model/message.rs"
+    ]
+  },
+  "selection-list": {
+    "class": "LX/Cf2;",
+    "file": "list.txt",
+    "method_filter": "CR7",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/selection.rs",
+      "crates/whatsapp-api/src/model/message.rs"
+    ]
+  },
+  "selection-template": {
+    "class": "LX/Cey;",
+    "file": "template.txt",
+    "method_filter": "CR7",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/selection.rs",
+      "crates/whatsapp-api/src/model/message.rs"
+    ]
+  }
+}

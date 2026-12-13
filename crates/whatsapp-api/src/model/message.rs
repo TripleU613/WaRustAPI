@@ -152,6 +152,13 @@ pub enum MessageContent {
     },
     /// Content the library cannot interpret for this profile.
     Unsupported(UnsupportedMessage),
+    /// Received template, list or button selection.
+    Selection {
+        /// Sender-supplied selection data.
+        reply: SelectionReply,
+        /// Optional parent reference.
+        quoted: Option<MessageRef>,
+    },
     /// A request for a location. No coordinates are shared automatically.
     LocationRequest {
         /// Optional quoted message.
@@ -245,6 +252,45 @@ impl TryFrom<Bytes> for LocationThumbnail {
         } else {
             Err("unsupported location thumbnail")
         }
+    }
+}
+
+/// Android selection replies, without executing any associated action.
+#[derive(Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub enum SelectionReply {
+    /// Template button selection.
+    Template {
+        /// Selected identifier.
+        id: String,
+        /// Display label.
+        text: String,
+        /// Wire index.
+        index: u32,
+        /// Optional carousel card index.
+        carousel: Option<u32>,
+    },
+    /// List selection.
+    List {
+        /// Display title.
+        title: String,
+        /// Display description.
+        description: String,
+        /// Selected row identifier.
+        row_id: String,
+        /// True for Android SINGLE_SELECT, false for UNKNOWN.
+        single_select: bool,
+    },
+    /// Display-text button.
+    Button {
+        /// Selected identifier.
+        id: String,
+        /// Display label.
+        text: String,
+    },
+}
+impl std::fmt::Debug for SelectionReply {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str("SelectionReply([redacted])")
     }
 }
 

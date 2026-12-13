@@ -1,0 +1,86 @@
+{
+  "BNw-schema.txt": {
+    "bytes": 2891,
+    "sha256": "e3d0745ab37027cd48ec6623eaaf4f635c4c87cf69ef860e273c5c52aac8b13e"
+  },
+  "BNw.fields.txt": {
+    "bytes": 75,
+    "sha256": "54d497eed50de7f7d2234adf71f474f3f071a93be2ffa783c9963a7736429017"
+  },
+  "BOU-schema.txt": {
+    "bytes": 3620,
+    "sha256": "9dabbe705f0c4673da622365f11550c2298243faf4f317515e829485d594a01b"
+  },
+  "BOU.fields.txt": {
+    "bytes": 175,
+    "sha256": "441314ab6d822429dd58e5ff375255d109af0168591055e42e7d820cae84c65c"
+  },
+  "BOU.refs.txt": {
+    "bytes": 548,
+    "sha256": "5fc78b2deac9f4dbe2d5bc66f590d7ccfc3205fc690100baec17f0dc75ea415e"
+  },
+  "BOV-schema.txt": {
+    "bytes": 3509,
+    "sha256": "ffc281e699acb4e302d13cec03c8616570134d41d9f2d9b15d992ae50386b731"
+  },
+  "BOV.fields.txt": {
+    "bytes": 168,
+    "sha256": "2a9d12bae50de7fea1ffa7dc92d17546816d6a9cac0006d065a4fb7ae378a158"
+  },
+  "BOV.refs.txt": {
+    "bytes": 548,
+    "sha256": "6a2236d4552aecef86dfb7a5aa274ad124aa8134bfa23fed4ec002fab57c17e8"
+  },
+  "BtK-enum.txt": {
+    "bytes": 501,
+    "sha256": "367bd9d9f76f3d45d7aeadbdd4f1e34a7a9ee1f64886c08c8908c0754f3b6740"
+  },
+  "BtK-values.txt": {
+    "bytes": 951,
+    "sha256": "e86254ea1c5de0a6809408d23e6f35449513b813067dff5dfae91e2f19f2bf21"
+  },
+  "Df1-schema.txt": {
+    "bytes": 3612,
+    "sha256": "2c8f476d246135f29b6fead6e48dea9ef60b8ee6ac4ac86e7effa0324e2e44b3"
+  },
+  "Df1.refs.txt": {
+    "bytes": 548,
+    "sha256": "b6df057099707d72a7b80c9aca48626a67c99ca79faa879b8e2d5d84c96ebd56"
+  },
+  "E9h-enum.txt": {
+    "bytes": 501,
+    "sha256": "e72f17afa33022543c70cb27faca61b7f54931c23e7e04bbbca61f74c8ad9301"
+  },
+  "E9h-values.txt": {
+    "bytes": 950,
+    "sha256": "e54a529b4881b00c0bc2a402a6804cf7622a69d09ddbf22bdbbd169c5be2915a"
+  },
+  "README.md": {
+    "bytes": 438,
+    "sha256": "294b5610ab402b815046ea95ac1b7bba61533cb59908032c6218e3735933f785"
+  },
+  "button.txt": {
+    "bytes": 2432,
+    "sha256": "7e2741fb4a2a3bd1d7b8b062f9d255fae486cd598173fcbbb715ec74fa494a5d"
+  },
+  "carousel.txt": {
+    "bytes": 1011,
+    "sha256": "c2e92a071e00bebf93727debb811511848451b0ec855eb571d99bca62dd304b3"
+  },
+  "list.txt": {
+    "bytes": 13371,
+    "sha256": "f3205f74b9248eaa5e25f42a68f039ff8efee1da2693d332c19cd8dcce222793"
+  },
+  "manifest.json": {
+    "bytes": 1000,
+    "sha256": "af9eafff8b7060c2d4513d4adb98ec0d35c98c8b86dcf2b4ab47a31ae8fd25ef"
+  },
+  "targets.json": {
+    "bytes": 3353,
+    "sha256": "88614d977d6ea159b7adc099b4aad538ca077387b5936b64b3deb007148931e0"
+  },
+  "template.txt": {
+    "bytes": 2030,
+    "sha256": "dee67ac4139fcf9b5dab9212034b561772ff86bc0824345559b398e1eb195fdd"
+  }
+}

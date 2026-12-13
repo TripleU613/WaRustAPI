@@ -124,6 +124,13 @@ pub(super) fn payload(payload: &[u8], chat: &Jid) -> Option<Zeroizing<Vec<u8>>> 
         video: Option<Vec<u8>>,
         #[prost(bytes = "vec", optional, tag = "26")]
         sticker: Option<Vec<u8>>,
+        // APK 2.26.43.72 DiW reply roots read by Cey, Cf2 and FPS.
+        #[prost(bytes = "vec", optional, tag = "29")]
+        template_reply: Option<Vec<u8>>,
+        #[prost(bytes = "vec", optional, tag = "39")]
+        list_reply: Option<Vec<u8>>,
+        #[prost(bytes = "vec", optional, tag = "43")]
+        button_reply: Option<Vec<u8>>,
         #[prost(bytes = "vec", optional, tag = "66")]
         ptv: Option<Vec<u8>>,
         #[prost(bytes = "vec", optional, tag = "12")]
@@ -179,7 +186,10 @@ pub(super) fn payload(payload: &[u8], chat: &Jid) -> Option<Zeroizing<Vec<u8>>> 
                 | 13
                 | 18
                 | 26
+                | 29
                 | 35
+                | 39
+                | 43
                 | 46
                 | 50
                 | 51
@@ -213,7 +223,7 @@ pub(super) fn payload(payload: &[u8], chat: &Jid) -> Option<Zeroizing<Vec<u8>>> 
         crate::signal::direct::payload_fields(context).ok()?;
     }
     // 2.26.43.72 Exh.A01 calls DBd.A12 (absent -> default DiV)
-    // then DWP.A0s. Scope the new default to contact and location paths;
+    // then DWP.A0s. Include contact, location and selection paths;
     // legacy poll fixtures preserve their inner secret without outer context.
     if outer.context.is_some()
         || text.contact.is_some()
@@ -222,6 +232,9 @@ pub(super) fn payload(payload: &[u8], chat: &Jid) -> Option<Zeroizing<Vec<u8>>> 
         || text.live_location.is_some()
         || text.location_request.is_some()
         || text.location_update.is_some()
+        || text.template_reply.is_some()
+        || text.list_reply.is_some()
+        || text.button_reply.is_some()
     {
         text.context = Some(outer.context.unwrap_or_default());
         Some(Zeroizing::new(text.encode_to_vec()))

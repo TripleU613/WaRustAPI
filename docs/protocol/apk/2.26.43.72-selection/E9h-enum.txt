@@ -1,0 +1,15 @@
+# class: LX/E9h;
+# extends: Ljava/lang/Enum;
+
+.method public forNumber(LI)  # .registers 2
+    # full signature: LX/E9h;->forNumber(I)LX/E9h;
+    0000..0004  if-eqz  v1, +0xa
+    0004..0006  const/4  v0, #0x1
+    0006..000a  if-eq  v1, v0, +0x4
+    000a..000c  const/4  v0, #0x0
+    000c..000e  return-object  v0
+    000e..0012  sget-object  v0, LX/E9h;->A01:LX/E9h;
+    0012..0014  return-object  v0
+    0014..0018  sget-object  v0, LX/E9h;->A02:LX/E9h;
+    0018..001a  return-object  v0
+.end method

@@ -1,0 +1,8 @@
+# LX/BOU;  (5 fields)
+#   followed helper LX/8t2;->A1Y
+#   followed helper LX/2L7;->A1U
+   1  title
+   2  listType
+   3  singleSelectReply
+   4  contextInfo
+   5  description

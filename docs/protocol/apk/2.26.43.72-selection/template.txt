@@ -1,0 +1,40 @@
+# class: LX/Cey;
+# extends: Ljava/lang/Object;
+
+.method public CR7(LL)  # .registers 8
+    # full signature: LX/Cey;->CR7(LX/F2D;)LX/18U;
+    0000..0002  const/4  v0, #0x0
+    0002..0008  invoke-static  {v7, v0}, LX/00l;->A09(Ljava/lang/Object;I)V
+    0008..000c  iget-object  v2, v7, LX/F2D;->A0G:LX/DiW;
+    000c..0010  iget  v1, v2, LX/DiW;->bitField0_:I
+    0010..0014  const/high16  v0, #0x800000
+    0014..0016  and-int/2addr  v1, v0
+    0016..001a  if-eqz  v1, +0x37
+    001a..001e  iget-object  v5, v2, LX/DiW;->templateButtonReplyMessage_:LX/BOV;
+    001e..0022  if-nez  v5, +0x4
+    0022..0026  sget-object  v5, LX/BOV;->DEFAULT_INSTANCE:LX/BOV;
+    0026..002c  invoke-static  {v5}, LX/00L;->A05(Ljava/lang/Object;)V
+    002c..0030  iget-object  v4, v7, LX/F2D;->A0A:LX/1dW;
+    0030..0034  iget-wide  v2, v7, LX/F2D;->A05:J
+    0034..0038  const/16  v0, #0x20
+    0038..003c  new-instance  v1, LX/BUf;
+    003c..0042  invoke-direct  {v1, v4, v0, v2, v3}, LX/1e2;-><init>(LX/1dW;IJ)V
+    0042..0046  const-string  v0, ""
+    0046..004a  iput-object  v0, v1, LX/BUf;->A01:Ljava/lang/String;
+    004a..004e  iget-object  v0, v5, LX/BOV;->selectedDisplayText_:Ljava/lang/String;
+    004e..0054  invoke-virtual  {v1, v0}, LX/18U;->A0p(Ljava/lang/String;)V
+    0054..0058  iget-object  v0, v5, LX/BOV;->selectedId_:Ljava/lang/String;
+    0058..005c  iput-object  v0, v1, LX/BUf;->A01:Ljava/lang/String;
+    005c..0060  iget  v0, v5, LX/BOV;->selectedIndex_:I
+    0060..0064  iput  v0, v1, LX/BUf;->A00:I
+    0064..0068  iget  v0, v5, LX/BOV;->bitField0_:I
+    0068..006c  and-int/lit8  v0, v0, #0x10
+    006c..0070  if-eqz  v0, +0xb
+    0070..0074  iget  v0, v5, LX/BOV;->selectedCarouselCardIndex_:I
+    0074..007a  invoke-static  {v0}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+    007a..007c  move-result-object  v0
+    007c..0082  invoke-static  {v1, v0}, LX/3Gm;->A01(LX/1e2;Ljava/lang/Integer;)V
+    0082..0084  return-object  v1
+    0084..0086  const/4  v1, #0x0
+    0086..0088  return-object  v1
+.end method

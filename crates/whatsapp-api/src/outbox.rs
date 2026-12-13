@@ -207,6 +207,10 @@ fn validate(req: &SendRequest, limits: &Limits) -> Result<()> {
         MessageContent::KeepInChat { target, .. } => {
             crate::transport::chat_settings::validate_keep(req.chat.jid(), target)
         }
+        MessageContent::Selection { .. } => Err(Error::invalid(
+            "content",
+            "selection replies are receive-only",
+        )),
         MessageContent::LocationRequest { .. } | MessageContent::LocationRequestCancelled(_) => {
             Err(Error::invalid(
                 "content",

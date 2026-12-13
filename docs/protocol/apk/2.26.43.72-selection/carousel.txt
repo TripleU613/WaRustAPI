@@ -1,0 +1,22 @@
+# class: LX/3Gm;
+# extends: Ljava/lang/Object;
+
+.method public A01(VLL)  # .registers 5
+    # full signature: LX/3Gm;->A01(LX/1e2;Ljava/lang/Integer;)V
+    0000..0002  const/4  v0, #0x0
+    0002..0008  invoke-static  {v3, v0}, LX/00l;->A09(Ljava/lang/Object;I)V
+    0008..000c  const-class  v2, LX/3YB;
+    000c..0012  invoke-static  {v3, v2}, LX/2L6;->A0u(LX/18U;Ljava/lang/Class;)LX/1eI;
+    0012..0014  move-result-object  v1
+    0014..0018  check-cast  v1, LX/3YB;
+    0018..001c  if-nez  v1, +0x11
+    001c..001e  const/4  v0, #0x0
+    001e..0022  new-instance  v1, LX/3YB;
+    0022..0028  invoke-direct  {v1}, Ljava/lang/Object;-><init>()V
+    0028..002c  iput-object  v0, v1, LX/3YB;->A00:Ljava/lang/Integer;
+    002c..0032  invoke-virtual  {v3, v2}, LX/18U;->A0B(Ljava/lang/Class;)LX/1eN;
+    0032..0034  move-result-object  v0
+    0034..003a  invoke-virtual  {v0, v1}, LX/1eM;->A03(LX/1eI;)V
+    003a..003e  iput-object  v4, v1, LX/3YB;->A00:Ljava/lang/Integer;
+    003e..0040  return-void
+.end method

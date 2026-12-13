@@ -1,3 +1,5 @@
+**Selection replies (2026-12-12, offline).** Direct, group and held own-device events preserve template selections, list replies and display-text button replies. [APK trace and limits](docs/protocol/selection-replies.md).
+
 **Location cancellation targets (2026-12-12, offline).** New private events derive the parent key from the authenticated chat, the cancellation direction and sender claims, including the status exception. Older events remain unchanged. [APK trace](docs/protocol/location.md#cancellation-target-keys).
 
 **Location requests (2026-12-12, offline).** Private events distinguish requests from direct cancellations and preserve the claimed target and signed sender timestamp. No automatic reply or sharing change. [Trace](docs/protocol/location.md#requests-and-cancellations).

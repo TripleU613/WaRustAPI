@@ -6694,6 +6694,21 @@ mod tests {
                 b"\xd2\x08\x11\x0a\x0b\x10\x01\x1a\x07ASK-MAP\x10\x01\x18\x00",
                 Some("cancel"),
             ),
+            (
+                "TEMPLATE-REPLY",
+                b"\xea\x01\x07\x0a\x01T\x20\x03\x28\x01",
+                Some("template"),
+            ),
+            (
+                "LIST-REPLY",
+                b"\xba\x02\x07\x10\x01\x1a\x03\x0a\x01L",
+                Some("list"),
+            ),
+            (
+                "BUTTON-REPLY",
+                b"\xda\x02\x05\x0a\x01B\x20\x01",
+                Some("button"),
+            ),
             ("ONE-CARD", b"\x22\x06\x82\x01\x03abc", Some("vcard")),
             (
                 "MANY-CARDS",
@@ -6761,6 +6776,29 @@ mod tests {
             assert!(card.key.sender.is_none());
             assert_eq!(card.key.chat.jid().to_string(), "67890@lid");
             match &card.content {
+                MessageContent::Selection {
+                    reply,
+                    quoted: None,
+                } => {
+                    use crate::model::message::SelectionReply;
+                    match reply {
+                        SelectionReply::Template {
+                            id,
+                            index: 3,
+                            carousel: Some(1),
+                            ..
+                        } if id == "T" => assert_eq!(kind, "template"),
+                        SelectionReply::List {
+                            row_id,
+                            single_select: true,
+                            ..
+                        } if row_id == "L" => assert_eq!(kind, "list"),
+                        SelectionReply::Button { id, .. } if id == "B" => {
+                            assert_eq!(kind, "button")
+                        }
+                        _ => panic!(),
+                    }
+                }
                 MessageContent::LocationRequest { quoted: None } => assert_eq!(kind, "request"),
                 MessageContent::LocationRequestCancelled(c) => {
                     assert_eq!(kind, "cancel");
