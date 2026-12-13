@@ -105,6 +105,57 @@ mod tests {
     use super::*;
 
     #[test]
+    fn status_notification_writer_separates_both_keys_and_rejects_unknown() {
+        use crate::{
+            model::{ids::ChatId, message::MessageKey},
+            transport::reactions::status_notification_payload,
+        };
+        let key = |id, direction| MessageKey {
+            chat: ChatId::from_jid(&Jid::parse("status@broadcast").unwrap()).unwrap(),
+            direction,
+            sender: None,
+            id: MessageId::new(id).unwrap(),
+        };
+        let response = key("RESPONSE", Direction::Outgoing);
+        let original = key("ORIGINAL", Direction::Incoming);
+        let responder = Jid::parse("8@lid").unwrap();
+        let author = Jid::parse("9@lid").unwrap();
+        let encode = |kind| {
+            status_notification_payload(&response, Some(&responder), &original, Some(&author), kind)
+        };
+        for (kind, value) in [
+            (Kind::AddYours, 1),
+            (Kind::Reshare, 2),
+            (Kind::QuestionAnswerReshare, 3),
+            (Kind::GroupStatusReply, 4),
+        ] {
+            let payload = encode(kind).unwrap();
+            assert_eq!(&payload[..2], &[0x92, 0x06]);
+            let wire = Envelope::decode(payload.as_slice())
+                .unwrap()
+                .notice
+                .unwrap();
+            assert_eq!(wire.kind, Some(value));
+            let MessageContent::StatusNotification(notice) =
+                decode(&payload, &[98], Direction::Outgoing, &[]).unwrap()
+            else {
+                panic!()
+            };
+            assert_eq!(notice.kind, kind);
+            assert_eq!(notice.response.id.as_str(), "RESPONSE");
+            assert_eq!(notice.response.from_account, Some(true));
+            assert_eq!(notice.response.participant.as_deref(), Some("8@lid"));
+            assert_eq!(notice.original.id.as_str(), "ORIGINAL");
+            assert_eq!(notice.original.from_account, Some(false));
+            assert_eq!(notice.original.participant.as_deref(), Some("9@lid"));
+        }
+        assert!(encode(Kind::Unknown).is_err());
+        let mut wrong = key("DIRECT", Direction::Outgoing);
+        wrong.chat = ChatId::from_jid(&responder).unwrap();
+        assert!(status_notification_payload(&wrong, None, &original, None, Kind::Reshare).is_err());
+        assert!(status_notification_payload(&response, None, &wrong, None, Kind::Reshare).is_err());
+    }
+    #[test]
     fn status_notification_links_only_the_original_saved_status() {
         use crate::{
             binary::{Encoder, TokenDictionary},

@@ -26,7 +26,30 @@ receipt or membership change is triggered.
 **Unknown.** Live delivery routes, unknown enum handling before the getter,
 identity fallback and status storage on other devices. The offline tests
 cover both keys, all enum values, incomplete messages, mixed roots and
-synchronized copies. Sending remains unimplemented.
+synchronized copies. Transmission remains unimplemented.
+
+## Notification writer
+
+**Confirmed in Android 2.26.43.72.** [FOp.AET](apk/2.26.43.72-status-notifications/FOp-AET-status.txt)
+001a..002a requires both keys. It writes the response from 1fD.A02 first
+and the original from A01 second. Unlike FPo.AET for quoted answers, both
+calls to [EfE.A01](apk/2.26.43.72-status-quote-writer/key.txt) supply
+F1A.A00 separately from F1A.A01. Each can carry a different participant.
+[1Xl.A1Y](apk/2.26.43.72-status-privacy-fetch-callback/argument-flags.txt)
+returns one. The comparisons at 0120..0136 and constants at 018a..019a
+select [EBf](apk/2.26.43.72-status-notifications/EBf-values.txt)
+A01, A04, A03 or A02 for input values 1 through 4. Unsupported values
+throw at 019c. The receiver's zero fallback has no corresponding writer case.
+
+**Inferred, offline.** `reactions::status_notification_payload` takes
+two resolved status keys with independent optional participants. Rust
+restricts both destinations to status using the receiver's interpretation
+and limits the encoded envelope to 64 KiB. Round trips check all four
+categories with opposite directions and distinct authors and IDs.
+The writer rejects Unknown and non-status targets in either slot.
+
+**Unknown.** How callers resolve each participant at runtime, reuse of
+previous notification builders, delivery routes and live acceptance.
 
 ## Original status row
 

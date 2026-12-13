@@ -131,6 +131,60 @@ struct StatusQuoteEnvelope {
     #[prost(message, optional, tag = "109")]
     quote: Option<StatusQuote>,
 }
+/// Encode a fresh Android status notification. Both keys are resolved
+/// independently by the caller. This does not select a delivery chat.
+pub fn status_notification_payload(
+    response: &crate::model::message::MessageKey,
+    response_participant: Option<&Jid>,
+    original: &crate::model::message::MessageKey,
+    original_participant: Option<&Jid>,
+    kind: crate::model::status_notification::StatusNotificationKind,
+) -> Result<Vec<u8>> {
+    use crate::model::{ids::ChatId, status_notification::StatusNotificationKind as Kind};
+    // FOp.CR7 resolves both keys relative to the status singleton.
+    for target in [response, original] {
+        if !matches!(&target.chat,ChatId::Broadcast(b) if b.is_status()) {
+            return Err(invalid("status notification requires status keys"));
+        }
+    }
+    // APK 2.26.43.72 FOp.AET 011c..019c and EBf.<clinit>.
+    // UNKNOWN is a getter fallback. No writer branch emits it.
+    let kind = match kind {
+        Kind::AddYours => 1,
+        Kind::Reshare => 2,
+        Kind::QuestionAnswerReshare => 3,
+        Kind::GroupStatusReply => 4,
+        Kind::Unknown => return Err(invalid("unsupported status notification type")),
+    };
+    // DiW.98 -> DiE.dynamicMethod. FOp.AET calls EfE.A01 with
+    // F1A.A00 for each participant and F1A.A01 for each key.
+    #[derive(prost::Message)]
+    struct Notice {
+        #[prost(message, optional, tag = "1")]
+        response: Option<Key>,
+        #[prost(message, optional, tag = "2")]
+        original: Option<Key>,
+        #[prost(int32, tag = "3")]
+        kind: i32,
+    }
+    #[derive(prost::Message)]
+    struct Envelope {
+        #[prost(message, optional, tag = "98")]
+        notice: Option<Notice>,
+    }
+    let envelope = Envelope {
+        notice: Some(Notice {
+            response: Some(resolved_key(response, response_participant)?),
+            original: Some(resolved_key(original, original_participant)?),
+            kind,
+        }),
+    };
+    if envelope.encoded_len() > 65536 {
+        return Err(invalid("status notification exceeds local payload limit"));
+    }
+    Ok(envelope.encode_to_vec())
+}
+
 /// Encode the quoted message nested inside a reply to a status answer.
 /// A fresh status key omits the participant. Set `explicit_type` for
 /// QUESTION_ANSWER, or clear it when the source carries no recognized type.
