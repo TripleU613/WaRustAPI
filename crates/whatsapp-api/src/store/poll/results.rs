@@ -116,12 +116,10 @@ impl PollResults {
             return None;
         }
         for row in &mut rows {
-            // DpU.A09 026c..0296 and 0552..055a, signed Dalvik mul-int.
-            let scaled = i32::try_from(row.votes).ok()?.wrapping_mul(100);
-            row.progress = scaled
-                .checked_div(i32::try_from(maximum).ok()?)
-                .unwrap_or_default()
-                .clamp(0, 100) as u8;
+            row.progress = super::display::progress(
+                i32::try_from(row.votes).ok()?,
+                i32::try_from(maximum).ok()?,
+            );
         }
         Some(Self { voters, rows })
     }

@@ -290,10 +290,20 @@ mod tests {
             vote(&db, false, 99, Some("B"));
             vote(&db, true, 0, Some("B"));
             assert_eq!(read(&db).unwrap().choices, [Hidden; 3]);
+            let display = |db: &ProtocolStore| {
+                db.read(|tx| crate::store::poll::PollDisplayRow::read(tx, &saved))
+                    .unwrap()
+                    .unwrap()
+            };
+            assert_eq!(display(&db)[1].votes, Some(2));
+            assert_eq!(display(&db)[1].feedback, Some(Hidden));
             vote(&db, true, 2, Some("A"));
             vote(&db, true, 1, Some("B"));
             drop(db);
             let db = open();
+            let shown = display(&db);
+            assert_eq!(shown[0].feedback, Some(SelectedIncorrect));
+            assert_eq!(shown[1].progress, 100);
             let answer = read(&db).unwrap();
             assert_eq!(
                 answer.choices,

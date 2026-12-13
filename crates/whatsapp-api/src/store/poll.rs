@@ -2,6 +2,8 @@
 mod ballots;
 mod controls;
 pub use controls::{PollControlRules, PollControls};
+mod display;
+pub use display::{NewsletterRole, NewsletterViewer, PollDisplayRow};
 mod edit;
 mod local;
 mod local_ack;

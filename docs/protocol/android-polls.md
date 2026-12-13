@@ -226,6 +226,31 @@ proposals and returns local option IDs. Missing ballots, ambiguous labels,
 unknown selections, stale creations and hidden-participant polls yield None.
 A recorded withdrawal can yield a complete set of zero bars.
 
-**Unknown.** Local votes may be incomplete. This calculation does not
-decide when Android reveals or suppresses the bars. Live display comparison,
+**Unknown.** Local votes may be incomplete. The separate [display projection](#quiz-count-visibility) applies the row visibility rules. Live display comparison,
 anonymous tallies and outgoing group ballots remain unverified.
+
+## Quiz count visibility
+
+**Confirmed, Android 2.26.43.72.** [Dpl.A0H](apk/2.26.43.72-poll-progress/maximum.txt)
+at 020a..0240 supplies DpZ for a quiz without a personal selection.
+[DpU.A09](apk/2.26.43.72-poll-progress/progress.txt) checks E5l.A03
+(QUIZ), resolves the message chat via 6oh.A0V and checks whether the result
+is 7KM with A0t false. The [role and lookup methods](apk/2.26.43.72-poll-display/targets.json)
+identify 7KM as NewsletterInfo. A0t returns true for A0Q or either of
+7g4.A02 (ADMIN) and A04 (OWNER).
+
+When all three conditions hold (quiz, newsletter with A0t false, DpZ),
+DpU.A09 at 0192..01b4 sets count visibility to 8. At 0268 and 055a..0566
+it resets progress to zero. Otherwise 072a..073e shows a nonnegative count.
+Unanswered quizzes in ordinary chats still show counts.
+
+**Inferred Rust mapping.** PollDisplayRow::read joins retained results
+and personal feedback within one direct or incoming group snapshot.
+PollDisplayRow::bind takes ordered counts, optional quiz feedback and
+optional newsletter metadata. It represents a hidden label as absent
+votes, distinct from a visible zero. Feedback must follow the same
+option order. Supplying no feedback represents a regular poll.
+
+**Unknown.** The producer of 7KM.A0Q, live newsletter ingestion and
+localized text formatting remain unverified. The caller supplies the
+newsletter fields for the offline projection.

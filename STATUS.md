@@ -1,3 +1,5 @@
+**Quiz count visibility (2026-12-13, offline).** PollDisplayRow joins retained quiz feedback and vote counts. Supplied newsletter rows follow Android role and visibility rules. [Evidence and limits](docs/protocol/android-polls.md#quiz-count-visibility)
+
 **Poll result bars (2026-12-13, offline).** PollResults::read returns observed counts and relative bar lengths in Android option order. [Calculation and limits](docs/protocol/android-polls.md#relative-vote-bars)
 
 **Poll loader (2026-12-13, offline).** Pending additions no longer enable removal. PollControls separates local proposals and sorts resolved options by time and encoded digest. [Evidence](docs/protocol/poll-add.md#poll-loader-order)

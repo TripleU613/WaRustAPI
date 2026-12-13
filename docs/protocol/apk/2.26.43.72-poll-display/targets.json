@@ -1,0 +1,57 @@
+{
+  "chat": {
+    "class": "LX/6oh;",
+    "file": "chat.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0V",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/store/poll/display.rs"
+    ]
+  },
+  "identity": {
+    "class": "LX/7KM;",
+    "file": "identity.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "toString",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/store/poll/display.rs"
+    ]
+  },
+  "kind": {
+    "class": "LX/E5l;",
+    "file": "kind.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "<clinit>",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/store/poll/display.rs"
+    ]
+  },
+  "privileged": {
+    "class": "LX/7KM;",
+    "file": "privileged.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0t",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/store/poll/display.rs"
+    ]
+  },
+  "roles": {
+    "class": "LX/7g4;",
+    "file": "roles.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "<clinit>",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/store/poll/display.rs"
+    ]
+  }
+}

@@ -1911,6 +1911,20 @@
       "description": "Reconcile an own acknowledgement including rejected pending rows and supplied PollMessageViews. Returns PollAckResult and Unchanged, Missing, LegacyDisplacement or Hidden with refresh_preview. LegacyDisplacement removes the supplied old row and cache entry and invalidates matching preview slots. Uses the supplied displacement property. No notification is sent."
     },
     {
+      "symbol": "whatsapp_api::store::poll::PollDisplayRow::read",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Read a retained direct or incoming group poll and personal quiz feedback together. Returns ordered rows with id, votes, progress and optional feedback. Missing results or ambiguous quiz feedback returns None."
+    },
+    {
+      "symbol": "whatsapp_api::store::poll::PollDisplayRow::bind",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Bind supplied ordered option IDs and signed counts with optional QuizFeedback and NewsletterViewer (role and a0q). Hidden newsletter quiz counts return absent votes and zero progress. Empty rows, duplicate IDs or inconsistent feedback return None. No network or storage access."
+    },
+    {
       "symbol": "whatsapp_api::store::poll::PollResults::read",
       "x-cli": null,
       "x-transport": ["library"],
