@@ -59,6 +59,76 @@ mod tests {
     };
     use super::*;
     #[test]
+    fn status_spoiler_context_conceals_body_style_and_preview() {
+        use crate::transport::quotes::{self, StatusFont};
+        let status = group_node().attr("from", "status@broadcast");
+        // DiW.6: body, fixed32 text/background colours, font, quote ID
+        // and DiB.73=true. DiW.130 carries a separate immersive layout.
+        let raw=b"\x32\x1d\x0a\x06secret\x3d\x11\x22\x33\x44\x45\x55\x66\x77\x88\x48\x08\x8a\x01\x06\x0a\x01Q\xc8\x04\x01\x92\x08\x02\x08\x03";
+        let SyncEvent::NewMessage(m) = event(b"fixture", &status, raw) else {
+            panic!()
+        };
+        assert!(m.status_preview.is_none() && m.quoted_status.is_none());
+        assert!(!format!("{m:?}").contains("secret"));
+        assert_eq!(
+            serde_json::from_slice::<crate::model::message::Message>(
+                &serde_json::to_vec(&m).unwrap()
+            )
+            .unwrap(),
+            m
+        );
+        let MessageContent::Spoiler(s) = m.content else {
+            panic!()
+        };
+        let Spoiler::Text {
+            body,
+            style,
+            quoted: Some(q),
+        } = *s
+        else {
+            panic!()
+        };
+        assert_eq!(body, "secret");
+        assert_eq!(q.key.id.as_str(), "Q");
+        assert_eq!(style.font, Some(StatusFont::CourierPrimeBold));
+        assert_eq!(style.text_argb, Some(0x44332211));
+        assert_eq!(style.background_argb, Some(0x88776655));
+        assert!(quotes::decode(raw).is_none());
+        let mut plain = raw.to_vec();
+        plain[30] = 0;
+        let SyncEvent::NewMessage(m) = event(b"fixture", &status, &plain) else {
+            panic!()
+        };
+        assert!(matches!(m.content, MessageContent::Text { .. }));
+        assert!(m.status_preview.is_some());
+    }
+
+    #[test]
+    fn status_spoiler_context_respects_expiration_and_route() {
+        let status = group_node().attr("from", "status@broadcast");
+        let raw = b"\x32\x09\x0a\x01S\x8a\x01\x03\xc8\x04\x01";
+        for n in [
+            node(),
+            group_node(),
+            group_node().attr("from", "123@broadcast"),
+        ] {
+            assert!(matches!(
+                event(b"fixture", &n, raw),
+                SyncEvent::UnsupportedMessage(_)
+            ));
+        }
+        assert!(matches!(
+            event(b"fixture", &status, raw),
+            SyncEvent::NewMessage(_)
+        ));
+        let expired = b"\x32\x0c\x0a\x01S\x8a\x01\x06\xc8\x04\x01\xc8\x01\x01";
+        assert!(matches!(
+            event(b"fixture", &status, expired),
+            SyncEvent::UnsupportedMessage(_)
+        ));
+    }
+
+    #[test]
     fn spoiler_preserves_concealment_quotes_and_expiry() {
         for n in [node(), group_node()] {
             let SyncEvent::NewMessage(m) =

@@ -45,6 +45,9 @@ struct Context {
     participant: Option<String>,
     #[prost(bytes = "vec", optional, tag = "3")]
     quoted: Option<Vec<u8>>,
+    // Android 2.26.43.72 DiB.dynamicMethod field 73, presence bit 50.
+    #[prost(bool, tag = "73")]
+    is_spoiler: bool,
     #[prost(uint32, optional, tag = "25")]
     expiration: Option<u32>,
 }
@@ -136,10 +139,25 @@ impl QuotedText {
 }
 
 /// Decode a `conversation` or `extendedTextMessage` payload. Other fields are
-/// ignored; callers gate on the top-level field set first.
+/// ignored. Callers gate on the top-level field set first. Returns None for
+/// context-marked spoilers to avoid presenting concealed text as ordinary text.
 pub fn decode(payload: &[u8]) -> Option<QuotedText> {
+    let (text, concealed) = decode_with_concealment(payload)?;
+    // Callers that can only represent ordinary text (including quote
+    // builders) must not silently discard the status spoiler marker.
+    (!concealed).then_some(text)
+}
+
+/// FWj.CR9 0050..00b2 reads Di6.contextInfo.isSpoiler for text statuses.
+/// Only the status projection can consume this marker without losing it.
+pub(super) fn decode_with_concealment(payload: &[u8]) -> Option<(QuotedText, bool)> {
     let envelope = Envelope::decode(payload).ok()?;
-    match (envelope.conversation, envelope.extended) {
+    let concealed = envelope
+        .extended
+        .as_ref()
+        .and_then(|e| e.context.as_ref())
+        .is_some_and(|c| c.is_spoiler);
+    let decoded = match (envelope.conversation, envelope.extended) {
         // A bare `conversation` carries no styling; only extendedTextMessage does.
         (Some(text), None) => Some(QuotedText {
             text,
@@ -176,7 +194,8 @@ pub fn decode(payload: &[u8]) -> Option<QuotedText> {
             })
         }
         _ => None,
-    }
+    }?;
+    Some((decoded, concealed))
 }
 
 /// Encode a quoted reply: `extendedTextMessage{text, contextInfo{stanzaId,
@@ -192,6 +211,7 @@ pub fn reply_payload(text: &str, stanza_id: &str, participant: &str, quoted: Vec
             background_argb: None,
             font: None,
             context: Some(Context {
+                is_spoiler: false,
                 stanza_id: Some(stanza_id.to_owned()),
                 participant: Some(participant.to_owned()),
                 quoted: Some(quoted),
@@ -218,6 +238,7 @@ pub fn media_reply_payload(
     use prost::encoding::{WireType, decode_varint, encode_key, encode_varint};
     let invalid = |reason| crate::Error::invalid("reply", reason);
     let context = Context {
+        is_spoiler: false,
         stanza_id: Some(stanza_id.to_owned()),
         participant: Some(participant.to_owned()),
         quoted: Some(quoted),

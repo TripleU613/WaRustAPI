@@ -21,6 +21,28 @@
       "crates/whatsapp-api/src/transport/media.rs"
     ]
   },
+  "spoiler-ecj-fornumber": {
+    "class": "LX/ECJ;",
+    "file": "ECJ-forNumber.txt",
+    "method_filter": "forNumber",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/quotes.rs",
+      "crates/whatsapp-api/src/transport/inbox_events.rs",
+      "crates/whatsapp-api/src/transport/inbox_events/spoiler.rs"
+    ]
+  },
+  "spoiler-ecj-values": {
+    "class": "LX/ECJ;",
+    "file": "ECJ-values.txt",
+    "method_filter": "<clinit>",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/quotes.rs",
+      "crates/whatsapp-api/src/transport/inbox_events.rs",
+      "crates/whatsapp-api/src/transport/inbox_events/spoiler.rs"
+    ]
+  },
   "spoiler-exd-a01-spoiler": {
     "class": "LX/Exd;",
     "file": "Exd-A01-spoiler.txt",
@@ -52,6 +74,28 @@
       "crates/whatsapp-api/src/transport/inbox_events/spoiler.rs",
       "crates/whatsapp-api/src/model/message.rs",
       "crates/whatsapp-api/src/transport/media.rs"
+    ]
+  },
+  "spoiler-status-context": {
+    "class": "LX/DiB;",
+    "file": "status-context.txt",
+    "method_filter": "dynamicMethod",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/quotes.rs",
+      "crates/whatsapp-api/src/transport/inbox_events.rs",
+      "crates/whatsapp-api/src/transport/inbox_events/spoiler.rs"
+    ]
+  },
+  "spoiler-status-limit": {
+    "class": "Lcom/whatsapp/infra/core/util/string/StringUtils;",
+    "file": "status-limit.txt",
+    "method_filter": "A0F",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/quotes.rs",
+      "crates/whatsapp-api/src/transport/inbox_events.rs",
+      "crates/whatsapp-api/src/transport/inbox_events/spoiler.rs"
     ]
   }
 }

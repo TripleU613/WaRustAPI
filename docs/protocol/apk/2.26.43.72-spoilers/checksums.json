@@ -7,6 +7,14 @@
     "bytes": 6825,
     "sha256": "76d958dd7b86fdd78b1bb1c2ef7a5550105f54b53a5836c9a4dcae9143672bfd"
   },
+  "ECJ-forNumber.txt": {
+    "bytes": 1209,
+    "sha256": "2c61b8759cd93119ce5cd146ea5769bcd9b63e2c89c766fdeaf4c2c6b95db6e6"
+  },
+  "ECJ-values.txt": {
+    "bytes": 3104,
+    "sha256": "813600260af18a8f722a229250afb3f9c24461acd22fb1c7fb40c238d76f84fb"
+  },
   "Exd-A01-spoiler.txt": {
     "bytes": 9737,
     "sha256": "dccb6b9228dca523d18ab5109d4f1a5237ee85b7ca2186173adf324464d07abb"
@@ -27,8 +35,16 @@
     "bytes": 1000,
     "sha256": "af9eafff8b7060c2d4513d4adb98ec0d35c98c8b86dcf2b4ab47a31ae8fd25ef"
   },
+  "status-context.txt": {
+    "bytes": 13386,
+    "sha256": "95e7605829b007c0230245962f8ced7690b9801fd3551e71daa25ac813dfc2ce"
+  },
+  "status-limit.txt": {
+    "bytes": 873,
+    "sha256": "f3adfcf0b392bb216e2327da9e520cb31d0fa3b4e3e2dcda984738b365dbecda"
+  },
   "targets.json": {
-    "bytes": 1662,
-    "sha256": "894ecad41046218718cb5167016cfdfcbc5f86652017d77c1e123c985c0c392c"
+    "bytes": 3083,
+    "sha256": "f25118682d5a8346b99a98cd7e9099c2b52225b7b3b7a1a66258fb9ff30222bb"
   }
 }

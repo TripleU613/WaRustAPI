@@ -1,3 +1,5 @@
+**Concealed status text (2026-12-12, offline).** New inbox projections preserve the status spoiler marker, styling and reply reference while omitting separate previews. Previously committed events are unchanged. [Evidence](docs/protocol/spoilers.md#status-text).
+
 **Status link matching (2026-12-12, offline).** The preview reader now requires an explicit HTTP or HTTPS scheme and checks Android host, escape and punctuation rules against 53 Java pattern fixtures. [Evidence](docs/protocol/status-previews.md#candidate-matching).
 
 **Status link previews (2026-12-12, offline).** Incoming extended text statuses support layout metadata and inert link previews with bounded inline images. [Evidence](docs/protocol/status-previews.md).

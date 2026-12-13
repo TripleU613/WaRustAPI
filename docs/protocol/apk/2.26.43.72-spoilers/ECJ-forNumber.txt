@@ -1,0 +1,28 @@
+# class: LX/ECJ;
+# extends: Ljava/lang/Enum;
+
+.method public forNumber(LI)  # .registers 1
+    # full signature: LX/ECJ;->forNumber(I)LX/ECJ;
+    0000..0006  packed-switch  v0, payload@0x40, cases=[0:@0xa, 1:@0x10, 2:@0x16, 3:@0x1c, 4:@0x22, 5:@0x28, 6:@0x2e, 7:@0x34, 8:@0x3a], default@0x6
+    0006..0008  const/4  v0, #0x0
+    0008..000a  return-object  v0
+    000a..000e  sget-object  v0, LX/ECJ;->A07:LX/ECJ;
+    000e..0010  return-object  v0
+    0010..0014  sget-object  v0, LX/ECJ;->A08:LX/ECJ;
+    0014..0016  return-object  v0
+    0016..001a  sget-object  v0, LX/ECJ;->A05:LX/ECJ;
+    001a..001c  return-object  v0
+    001c..0020  sget-object  v0, LX/ECJ;->A01:LX/ECJ;
+    0020..0022  return-object  v0
+    0022..0026  sget-object  v0, LX/ECJ;->A09:LX/ECJ;
+    0026..0028  return-object  v0
+    0028..002c  sget-object  v0, LX/ECJ;->A06:LX/ECJ;
+    002c..002e  return-object  v0
+    002e..0032  sget-object  v0, LX/ECJ;->A02:LX/ECJ;
+    0032..0034  return-object  v0
+    0034..0038  sget-object  v0, LX/ECJ;->A04:LX/ECJ;
+    0038..003a  return-object  v0
+    003a..003e  sget-object  v0, LX/ECJ;->A03:LX/ECJ;
+    003e..0040  return-object  v0
+    0040..006c  packed-switch-payload  size=9
+.end method

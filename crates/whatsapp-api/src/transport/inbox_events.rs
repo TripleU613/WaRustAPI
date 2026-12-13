@@ -1072,12 +1072,25 @@ fn project(
         {
             return unsupported();
         }
-        let Some(text) = super::quotes::decode(payload) else {
+        let Some((text, concealed)) = super::quotes::decode_with_concealment(payload) else {
             return unsupported();
         };
         let Some(quoted) = text_quote(key, node, &text, own) else {
             return unsupported();
         };
+        // FWj.CR9 0050..00b2: the status marker is independent of the
+        // DiW.118 wrapper. Keep derived previews out of ordinary metadata.
+        if concealed {
+            if !status_text {
+                return unsupported();
+            }
+            let content = MessageContent::Spoiler(Box::new(crate::model::message::Spoiler::Text {
+                body: text.text,
+                quoted,
+                style: text.style,
+            }));
+            return event_with_content(key, node, payload, Some((content, text.expiration)), own);
+        }
         if status_text {
             status_preview = status_preview::decode(payload, &text.text);
         }
