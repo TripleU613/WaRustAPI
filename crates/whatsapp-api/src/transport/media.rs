@@ -1451,7 +1451,29 @@ mod tests {
                 &nested(1, &nested(3, &[image.as_slice(), suffix].concat())),
             )
         };
-        let raw = cover(b"\x1a\x01C");
+        let mut raw = cover(b"\x1a\x01C");
+        if tag == 90 {
+            // DiV.10 -> DiF MEDIA_POLL, DiT.fromMe and parent id P.
+            raw.extend(nested(
+                35,
+                &nested(10, b"\x08\x07\x12\x05\x10\x01\x1a\x01P"),
+            ));
+            let parent = nested(
+                111,
+                b"\x12\x01Q\x1a\x03\x0a\x01A\x1a\x03\x0a\x01B\x20\x01\x30\x02",
+            );
+            store
+                .write(|tx| {
+                    tx.put_json(
+                        Table::Checkpoints,
+                        b"received:15555550100@s.whatsapp.net:P",
+                        1,
+                        &serde_json::json!({"status":"decrypted","protobuf":parent}),
+                    )
+                })
+                .unwrap();
+        }
+
         store
             .write(|tx| {
                 AccountRecord {
@@ -1496,6 +1518,7 @@ mod tests {
                 (&c.reference, &c.caption)
             }
             (MessageContent::PollOptionImage { image: c, .. }, 90) => {
+                assert_eq!(c.parent_id.as_ref().unwrap().as_str(), "P");
                 assert_eq!(format!("{c:?}"), "PollOptionImage([redacted])");
                 (&c.reference, &c.caption)
             }

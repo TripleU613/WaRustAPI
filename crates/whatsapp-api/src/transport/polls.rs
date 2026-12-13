@@ -167,6 +167,10 @@ pub fn validate_poll(name: &str, options: &[String], selectable_count: u32) -> R
 
 /// Decode a poll creation payload (fields 64 and optionally 35).
 pub fn decode_poll(payload: &[u8]) -> Option<Poll> {
+    // Extended forms have distinct privacy, answer and voting semantics.
+    if !ordinary_creation_fields(payload) {
+        return None;
+    }
     let envelope = Envelope::decode(payload).ok()?;
     let creation = envelope.creation_v3?;
     let name = creation.name.unwrap_or_default();
@@ -189,18 +193,13 @@ pub fn decode_poll(payload: &[u8]) -> Option<Poll> {
         secret,
     })
 }
-#[cfg(all(
-    feature = "experimental-signal-crypto",
-    feature = "experimental-noise",
-    feature = "experimental-transport"
-))]
 pub(super) fn ordinary_creation_fields(payload: &[u8]) -> bool {
     #[derive(prost::Message)]
     struct Raw {
         #[prost(bytes = "vec", optional, tag = "64")]
         poll: Option<Vec<u8>>,
     }
-    let Ok(fields) = crate::signal::direct::payload_fields(payload) else {
+    let Ok(fields) = crate::signal::payload_fields(payload) else {
         return false;
     };
     if fields.iter().any(|f| !matches!(f, 64 | 35))
@@ -211,8 +210,8 @@ pub(super) fn ordinary_creation_fields(payload: &[u8]) -> bool {
     let Some(poll) = Raw::decode(payload).ok().and_then(|r| r.poll) else {
         return false;
     };
-    // shortcut: quiz, timed, anonymous and add-option polls need their separate native lifecycle.
-    crate::signal::direct::payload_fields(&poll)
+    // Quiz, timed, anonymous and add-option polls use a separate receive model.
+    crate::signal::payload_fields(&poll)
         .is_ok_and(|fields| fields.iter().all(|f| matches!(f, 1..=5)))
 }
 

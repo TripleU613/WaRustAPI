@@ -1,5 +1,5 @@
-//! Android 2.26.43.72 media albums. See docs/protocol/album-links.md.
-use super::{MessageContent, Node, WriteTx, collections, parent};
+//! Android 2.26.43.72 media albums and image polls. See docs/protocol/album-links.md and docs/protocol/android-polls.md.
+use super::{MessageContent, Node, WriteTx, collections, parent, poll_creation};
 use crate::{
     Result,
     model::{
@@ -33,12 +33,13 @@ struct Association {
 
 fn association(payload: &[u8]) -> Option<Association> {
     let fields = crate::signal::direct::payload_fields(payload).ok()?;
-    if !matches!(fields.as_slice(), [3 | 9, 35] | [35, 3 | 9]) {
+    if !matches!(fields.as_slice(), [3 | 9 | 90, 35] | [35, 3 | 9 | 90]) {
         return None;
     }
     let a = Envelope::decode(payload).ok()?.context?.association?;
     // 18l.<clinit> 0018 and Ey1.<clinit> 0024 map MEDIA_ALBUM to 1wm.A09.
-    (a.kind == 1).then_some(a)
+    // 18l 0092 and Ey1 0078 map MEDIA_POLL (7) to 1wm.A0A.
+    (a.kind == if fields.contains(&90) { 7 } else { 1 }).then_some(a)
 }
 
 pub(super) fn attach(
@@ -50,11 +51,11 @@ pub(super) fn attach(
     own: &[Jid],
     ours: bool,
 ) -> Result<()> {
-    let MessageContent::Media { reference, .. } = &mut message.content else {
-        return Ok(());
-    };
-    if !matches!(reference.kind, MediaKind::Image | MediaKind::Video) {
-        return Ok(());
+    match &message.content {
+        MessageContent::Media { reference, .. }
+            if matches!(reference.kind, MediaKind::Image | MediaKind::Video) => {}
+        MessageContent::PollOptionImage { .. } => {}
+        _ => return Ok(()),
     }
     let Some(a) = association(payload) else {
         return Ok(());
@@ -89,25 +90,39 @@ pub(super) fn attach(
     let Ok(fields) = crate::signal::direct::payload_fields(&raw) else {
         return Ok(());
     };
-    if !matches!(fields.as_slice(), [83] | [83, 35] | [35, 83]) {
-        return Ok(());
-    }
     let mut n = Node::new("message")
         .attr("from", chat.clone())
         .attr("id", parent_id.as_str());
     if chat.is_group() {
         n = n.attr("participant", actor.clone())
     }
-    // FZm.ACi requires a saved parent. Without its original deadline, never
-    // project a disappearing parent. FZm.Bfn's index is not a child count.
-    if matches!(
-        collections::decode(b"album", &n, &raw, &fields, own),
-        Some((MessageContent::Album { .. }, None))
-    ) {
-        reference.album = Some(Box::new(AlbumLink {
-            parent_id,
-            message_index: a.index,
-        }));
+    match &mut message.content {
+        // FZn.ACi requires a saved parent. Do not guess the option from
+        // messageIndex, or expose expired or timed parents without a deadline.
+        MessageContent::PollOptionImage { image, .. } if a.kind == 7 => {
+            if let Some((MessageContent::AndroidPoll { poll, .. }, None)) =
+                poll_creation::decode(b"poll", &n, &raw, own)
+                && poll.images
+                && poll.end_time_ms.is_none_or(|time| time == 0)
+            {
+                image.parent_id = Some(parent_id);
+            }
+        }
+        // FZm.ACi requires a saved header. FZm.Bfn's index is not a child count.
+        MessageContent::Media { reference, .. }
+            if a.kind == 1 && matches!(fields.as_slice(), [83] | [83, 35] | [35, 83]) =>
+        {
+            if matches!(
+                collections::decode(b"album", &n, &raw, &fields, own),
+                Some((MessageContent::Album { .. }, None))
+            ) {
+                reference.album = Some(Box::new(AlbumLink {
+                    parent_id,
+                    message_index: a.index,
+                }));
+            }
+        }
+        _ => {}
     }
     Ok(())
 }

@@ -17,6 +17,26 @@ use crate::error::{Error, Result};
 use crate::model::ids::{DeviceAddress, GroupId};
 use crate::store::{Table, WriteTx};
 
+// Shared with the offline poll decoder in builds without Signal crypto.
+pub(crate) fn payload_fields(mut bytes: &[u8]) -> Result<Vec<u32>> {
+    use prost::encoding::{DecodeContext, decode_key, skip_field};
+    if bytes.len() > 65536 {
+        return Err(Error::invalid(
+            "direct_message",
+            "payload exceeds inspection limit",
+        ));
+    }
+    let mut fields = Vec::new();
+    while !bytes.is_empty() {
+        let (tag, wire) = decode_key(&mut bytes)
+            .map_err(|_| Error::invalid("direct_message", "invalid message protobuf"))?;
+        skip_field(wire, tag, &mut bytes, DecodeContext::default())
+            .map_err(|_| Error::invalid("direct_message", "invalid message protobuf"))?;
+        fields.push(tag);
+    }
+    Ok(fields)
+}
+
 #[cfg(feature = "experimental-signal-crypto")]
 pub mod adv;
 #[cfg(feature = "experimental-signal-crypto")]

@@ -31,20 +31,8 @@ fn task_rng() -> rand::rngs::StdRng {
 }
 
 /// Read protobuf field numbers without exposing any message values.
-pub fn payload_fields(mut bytes: &[u8]) -> Result<Vec<u32>> {
-    use prost::encoding::{DecodeContext, decode_key, skip_field};
-    if bytes.len() > 65536 {
-        return Err(invalid("payload exceeds inspection limit"));
-    }
-    let mut fields = Vec::new();
-    while !bytes.is_empty() {
-        let (tag, wire) =
-            decode_key(&mut bytes).map_err(|_| invalid("invalid message protobuf"))?;
-        skip_field(wire, tag, &mut bytes, DecodeContext::default())
-            .map_err(|_| invalid("invalid message protobuf"))?;
-        fields.push(tag);
-    }
-    Ok(fields)
+pub fn payload_fields(bytes: &[u8]) -> Result<Vec<u32>> {
+    super::payload_fields(bytes)
 }
 
 /// Redacted inspection of the comparison Message envelope. Unknown fields stay

@@ -157,6 +157,13 @@ pub enum MessageContent {
         /// The revoked message.
         target: MessageRef,
     },
+    /// Received poll creation with Android-specific options or version.
+    AndroidPoll {
+        /// Private creation metadata.
+        poll: Box<super::poll_results::AndroidPoll>,
+        /// Optional quoted parent.
+        quoted: Option<MessageRef>,
+    },
     /// Totals reported by a sender, independent of local ballots.
     PollSnapshot {
         /// Ordered snapshot.

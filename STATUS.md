@@ -1,3 +1,5 @@
+**Android poll creation (2026-12-12, offline).** Private events support creation envelopes 1–6, quiz answers, image-poll parent links and sender-declared settings. [Evidence and limits](docs/protocol/android-polls.md).
+
 **Poll and quiz results (2026-12-12, offline).** Incoming messages retain reported totals and distinguish option images from ordinary images. [Evidence and limits](docs/protocol/poll-results.md).
 
 **Sticker pack manifests (2026-12-12, offline).** Private events retain sender metadata, ordered sticker entries and emoji labels. [Evidence and limits](docs/protocol/sticker-packs.md).

@@ -193,6 +193,17 @@ pub(super) fn payload(payload: &[u8], chat: &Jid) -> Option<Zeroizing<Vec<u8>>> 
         vote: Option<Vec<u8>>,
         #[prost(bytes = "vec", optional, tag = "51")]
         keep: Option<Vec<u8>>,
+        // Android 2.26.43.72 FOy.CR7. V4 contains DXv and an inner DiW.
+        #[prost(bytes = "vec", optional, tag = "49")]
+        poll_v1: Option<Vec<u8>>,
+        #[prost(bytes = "vec", optional, tag = "60")]
+        poll_v2: Option<Vec<u8>>,
+        #[prost(bytes = "vec", optional, tag = "93")]
+        poll_v4: Option<Vec<u8>>,
+        #[prost(bytes = "vec", optional, tag = "111")]
+        poll_v5: Option<Vec<u8>>,
+        #[prost(bytes = "vec", optional, tag = "119")]
+        poll_v6: Option<Vec<u8>>,
         #[prost(bytes = "vec", optional, tag = "64")]
         poll: Option<Vec<u8>>,
         #[prost(bytes = "vec", optional, tag = "35")]
@@ -251,9 +262,11 @@ pub(super) fn payload(payload: &[u8], chat: &Jid) -> Option<Zeroizing<Vec<u8>>> 
                 | 45
                 | 46
                 | 48
+                | 49
                 | 50
                 | 51
                 | 53
+                | 60
                 | 64
                 | 66
                 | 74
@@ -264,7 +277,10 @@ pub(super) fn payload(payload: &[u8], chat: &Jid) -> Option<Zeroizing<Vec<u8>>> 
                 | 86
                 | 88
                 | 90
+                | 93
+                | 111
                 | 115
+                | 119
                 | 122
                 | 136
                 | 138
@@ -274,7 +290,13 @@ pub(super) fn payload(payload: &[u8], chat: &Jid) -> Option<Zeroizing<Vec<u8>>> 
         return None;
     }
     let mut text = Content::decode(inner.as_slice()).ok()?;
-    if text.poll.is_some() && !super::polls::ordinary_creation_fields(&inner) {
+    let extended_poll = text.poll_v1.is_some()
+        || text.poll_v2.is_some()
+        || text.poll_v4.is_some()
+        || text.poll_v5.is_some()
+        || text.poll_v6.is_some()
+        || (text.poll.is_some() && !super::polls::ordinary_creation_fields(&inner));
+    if extended_poll && !super::inbox_events::poll_creation::valid(&inner) {
         return None;
     }
     if text.protocol.is_some()
@@ -313,6 +335,7 @@ pub(super) fn payload(payload: &[u8], chat: &Jid) -> Option<Zeroizing<Vec<u8>>> 
         || text.sticker_pack.is_some()
         || text.snapshot.is_some()
         || text.snapshot_v3.is_some()
+        || extended_poll
         || text.poll_image.is_some()
         || text.event_cover.is_some()
         || text.group_invite.is_some()

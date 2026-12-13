@@ -27,6 +27,7 @@ mod location_request;
 mod menu;
 mod order;
 mod parent;
+pub(super) mod poll_creation;
 mod poll_results;
 mod rsvp;
 mod selection;
@@ -386,7 +387,11 @@ fn quoted_media_content(
         };
         content = if role == AttachmentRole::PollOption {
             MessageContent::PollOptionImage {
-                image: Box::new(crate::model::poll_results::PollOptionImage { reference, caption }),
+                image: Box::new(crate::model::poll_results::PollOptionImage {
+                    reference,
+                    caption,
+                    parent_id: None,
+                }),
                 quoted,
             }
         } else {
@@ -675,6 +680,14 @@ fn project(
         let Ok(fields) = crate::signal::direct::payload_fields(payload) else {
             return unsupported();
         };
+        if fields.iter().any(|f| matches!(f, 49 | 60 | 93 | 111 | 119))
+            || (fields.contains(&64) && !super::polls::ordinary_creation_fields(payload))
+        {
+            let Some(content) = poll_creation::decode(key, node, payload, own) else {
+                return unsupported();
+            };
+            return event_with_content(key, node, payload, Some(content), own);
+        }
         if fields.contains(&88) || fields.contains(&115) {
             let Some(content) = poll_results::decode(key, node, payload, &fields, own) else {
                 return unsupported();

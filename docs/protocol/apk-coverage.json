@@ -88,8 +88,8 @@
     },
     {
       "apk_sha256": "887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e",
-      "bundles": 17,
-      "topics": 219,
+      "bundles": 18,
+      "topics": 228,
       "version": "2.26.43.72"
     }
   ],
@@ -103,7 +103,7 @@
       "crates/whatsapp-api/src/model/calendar.rs": 38,
       "crates/whatsapp-api/src/model/menu.rs": 71,
       "crates/whatsapp-api/src/model/message.rs": 78,
-      "crates/whatsapp-api/src/model/poll_results.rs": 10,
+      "crates/whatsapp-api/src/model/poll_results.rs": 17,
       "crates/whatsapp-api/src/model/sticker_pack.rs": 9,
       "crates/whatsapp-api/src/outbox.rs": 25,
       "crates/whatsapp-api/src/registration/envelope.rs": 2,
@@ -150,7 +150,7 @@
       "crates/whatsapp-api/src/transport/identity_query.rs": 47,
       "crates/whatsapp-api/src/transport/inbox.rs": 269,
       "crates/whatsapp-api/src/transport/inbox_events.rs": 271,
-      "crates/whatsapp-api/src/transport/inbox_events/album.rs": 8,
+      "crates/whatsapp-api/src/transport/inbox_events/album.rs": 10,
       "crates/whatsapp-api/src/transport/inbox_events/buttons.rs": 9,
       "crates/whatsapp-api/src/transport/inbox_events/calendar.rs": 16,
       "crates/whatsapp-api/src/transport/inbox_events/collections.rs": 7,
@@ -161,6 +161,7 @@
       "crates/whatsapp-api/src/transport/inbox_events/menu.rs": 17,
       "crates/whatsapp-api/src/transport/inbox_events/order.rs": 11,
       "crates/whatsapp-api/src/transport/inbox_events/parent.rs": 1,
+      "crates/whatsapp-api/src/transport/inbox_events/poll_creation.rs": 7,
       "crates/whatsapp-api/src/transport/inbox_events/poll_results.rs": 10,
       "crates/whatsapp-api/src/transport/inbox_events/rsvp.rs": 17,
       "crates/whatsapp-api/src/transport/inbox_events/selection.rs": 25,
@@ -202,7 +203,7 @@
     },
     "missing": [],
     "scope": "crates/whatsapp-api/src/**/*.rs excluding generated proto code",
-    "total": 181,
+    "total": 182,
     "uncited": [
       "crates/whatsapp-api/src/binary/mod.rs",
       "crates/whatsapp-api/src/capabilities.rs",
@@ -441,6 +442,6 @@
         "topic": "socket-sequence"
       }
     ],
-    "total": 2181
+    "total": 2190
   }
 }

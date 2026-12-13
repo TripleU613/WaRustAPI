@@ -210,6 +210,9 @@ fn validate(req: &SendRequest, limits: &Limits) -> Result<()> {
         MessageContent::GroupInvitation { .. } | MessageContent::Album { .. } => Err(
             Error::invalid("content", "group invitations and albums are receive-only"),
         ),
+        MessageContent::AndroidPoll { .. } => {
+            Err(Error::invalid("content", "extended polls are receive-only"))
+        }
         MessageContent::PollSnapshot { .. } | MessageContent::PollOptionImage { .. } => {
             Err(Error::invalid(
                 "content",

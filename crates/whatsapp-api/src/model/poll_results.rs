@@ -37,6 +37,9 @@ impl std::fmt::Debug for PollSnapshot {
 /// Ordinary image received in an Android poll option wrapper.
 #[derive(Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct PollOptionImage {
+    /// Saved image poll from this sender, when confirmed in this chat.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub parent_id: Option<super::ids::MessageId>,
     /// Sealed reference to the original message.
     pub reference: MediaReference,
     /// Optional sender caption.
@@ -45,5 +48,49 @@ pub struct PollOptionImage {
 impl std::fmt::Debug for PollOptionImage {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         f.write_str("PollOptionImage([redacted])")
+    }
+}
+
+/// A private option with the sender's optional opaque hash.
+#[derive(Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct AndroidPollOption {
+    /// Original option label.
+    pub name: String,
+    /// Supplied hash, never used to authenticate a vote.
+    pub hash: Option<String>,
+    /// Matching answer in a quiz.
+    pub correct: bool,
+}
+impl std::fmt::Debug for AndroidPollOption {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str("AndroidPollOption([redacted])")
+    }
+}
+
+/// Receive-only Android poll metadata.
+#[derive(Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct AndroidPoll {
+    /// Creation envelope version.
+    pub version: u8,
+    /// Sender's question.
+    pub name: String,
+    /// Options in original wire order.
+    pub options: Vec<AndroidPollOption>,
+    /// Maximum selection count on the wire.
+    pub selectable_count: u32,
+    /// True for image polls.
+    pub images: bool,
+    /// True when a verified matching answer is present for a quiz.
+    pub quiz: bool,
+    /// Sender end time in milliseconds, without scheduling a timer.
+    pub end_time_ms: Option<i64>,
+    /// Sender's participant visibility declaration.
+    pub hide_participant_name: Option<bool>,
+    /// Sender's option addition declaration.
+    pub allow_add_option: Option<bool>,
+}
+impl std::fmt::Debug for AndroidPoll {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str("AndroidPoll([redacted])")
     }
 }

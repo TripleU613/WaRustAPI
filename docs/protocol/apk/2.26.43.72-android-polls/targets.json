@@ -1,0 +1,90 @@
+{
+  "android-poll-7el-values": {
+    "class": "LX/7el;",
+    "file": "7el-values.txt",
+    "method_filter": "<clinit>",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/poll_creation.rs",
+      "crates/whatsapp-api/src/model/poll_results.rs"
+    ]
+  },
+  "android-poll-db9-dynamicmethod": {
+    "class": "LX/Db9;",
+    "file": "Db9-dynamicMethod.txt",
+    "method_filter": "dynamicMethod",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/poll_creation.rs",
+      "crates/whatsapp-api/src/model/poll_results.rs"
+    ]
+  },
+  "android-poll-dhk-dynamicmethod": {
+    "class": "LX/DhK;",
+    "file": "DhK-dynamicMethod.txt",
+    "method_filter": "dynamicMethod",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/poll_creation.rs",
+      "crates/whatsapp-api/src/model/poll_results.rs"
+    ]
+  },
+  "android-poll-eao-fornumber": {
+    "class": "LX/EAO;",
+    "file": "EAO-forNumber.txt",
+    "method_filter": "forNumber",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/poll_creation.rs",
+      "crates/whatsapp-api/src/model/poll_results.rs"
+    ]
+  },
+  "android-poll-eao-values": {
+    "class": "LX/EAO;",
+    "file": "EAO-values.txt",
+    "method_filter": "<clinit>",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/poll_creation.rs",
+      "crates/whatsapp-api/src/model/poll_results.rs"
+    ]
+  },
+  "android-poll-foy-a01": {
+    "class": "LX/FOy;",
+    "file": "FOy-A01.txt",
+    "method_filter": "A01",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/poll_creation.rs",
+      "crates/whatsapp-api/src/model/poll_results.rs"
+    ]
+  },
+  "android-poll-foy-cr7": {
+    "class": "LX/FOy;",
+    "file": "FOy-CR7.txt",
+    "method_filter": "CR7",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/poll_creation.rs",
+      "crates/whatsapp-api/src/model/poll_results.rs"
+    ]
+  },
+  "android-poll-fzn-a00": {
+    "class": "LX/FZn;",
+    "file": "FZn-A00.txt",
+    "method_filter": "A00",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/album.rs"
+    ]
+  },
+  "android-poll-fzn-aci": {
+    "class": "LX/FZn;",
+    "file": "FZn-ACi.txt",
+    "method_filter": "ACi",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/album.rs"
+    ]
+  }
+}

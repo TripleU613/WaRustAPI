@@ -1,0 +1,251 @@
+//! Android 2.26.43.72 FOy.CR7 and FOy.A01, ordinary full-content branch.
+use super::{MessageContent, Node, SharedContext, buttons, calendar};
+use crate::model::{
+    jid::Jid,
+    poll_results::{AndroidPoll, AndroidPollOption},
+};
+use prost::Message;
+use std::collections::HashSet;
+
+// DiW fields from FOy.CR7. V4 wraps DXv.message -> DiW.pollCreationMessage.
+#[derive(Message)]
+struct Envelope {
+    #[prost(message, optional, tag = "49")]
+    v1: Option<Creation>,
+    #[prost(message, optional, tag = "60")]
+    v2: Option<Creation>,
+    #[prost(message, optional, tag = "64")]
+    v3: Option<Creation>,
+    #[prost(message, optional, tag = "93")]
+    v4: Option<Wrapper>,
+    #[prost(message, optional, tag = "111")]
+    v5: Option<Creation>,
+    #[prost(message, optional, tag = "119")]
+    v6: Option<Creation>,
+}
+#[derive(Message)]
+struct Wrapper {
+    #[prost(bytes, optional, tag = "1")]
+    message: Option<Vec<u8>>,
+}
+// DhK.dynamicMethod 00ba. Never copy encKey into event metadata.
+#[derive(Message)]
+struct Creation {
+    #[prost(string, tag = "2")]
+    name: String,
+    #[prost(message, repeated, tag = "3")]
+    options: Vec<Choice>,
+    #[prost(uint32, optional, tag = "4")]
+    count: Option<u32>,
+    #[prost(message, optional, tag = "5")]
+    context: Option<SharedContext>,
+    #[prost(int32, optional, tag = "6")]
+    content: Option<i32>,
+    #[prost(int32, optional, tag = "7")]
+    kind: Option<i32>,
+    #[prost(message, optional, tag = "8")]
+    answer: Option<Choice>,
+    #[prost(int64, optional, tag = "9")]
+    end: Option<i64>,
+    #[prost(bool, optional, tag = "10")]
+    hidden: Option<bool>,
+    #[prost(bool, optional, tag = "11")]
+    add: Option<bool>,
+}
+// Db9.dynamicMethod 0048.
+#[derive(Message)]
+struct Choice {
+    #[prost(string, tag = "1")]
+    name: String,
+    #[prost(string, optional, tag = "2")]
+    hash: Option<String>,
+}
+
+fn parse(payload: &[u8]) -> Option<(AndroidPoll, Option<SharedContext>)> {
+    let fields = crate::signal::direct::payload_fields(payload).ok()?;
+    let tag = match fields.as_slice() {
+        [t] | [35, t] | [t, 35] => *t,
+        _ => return None,
+    };
+    let e = Envelope::decode(payload).ok()?;
+    let (version, p) = match tag {
+        49 => (1, e.v1?),
+        60 => (2, e.v2?),
+        64 => (3, e.v3?),
+        93 => {
+            let raw = e.v4?.message?;
+            let inner = crate::signal::direct::payload_fields(&raw).ok()?;
+            if !matches!(inner.as_slice(), [49] | [35, 49] | [49, 35]) {
+                return None;
+            }
+            (4, Envelope::decode(raw.as_slice()).ok()?.v1?)
+        }
+        111 => (5, e.v5?),
+        119 => (6, e.v6?),
+        _ => return None,
+    };
+    let count = p.count?;
+    // FOy.A01 0058, 012e..014a and 0338..0370. Java UTF-16 length and
+    // the upper bound for setting 0x580, outside the special 0x9415 branch.
+    if !(1..=5000).contains(&p.name.encode_utf16().count())
+        || !(2..=12).contains(&p.options.len())
+        || count as usize > p.options.len()
+    {
+        return None;
+    }
+    let quiz = p.kind == Some(1);
+    let answer = if quiz {
+        Some(p.answer.as_ref()?.name.as_str())
+    } else {
+        None
+    };
+    let mut seen = HashSet::new();
+    let mut options = Vec::with_capacity(p.options.len());
+    for choice in p.options {
+        // FOy.A01 0264..0296. Use the stricter trimmed duplicate check (0x649e).
+        if !(1..=2500).contains(&choice.name.encode_utf16().count())
+            || !seen.insert(calendar::trimmed(choice.name.clone()))
+        {
+            return None;
+        }
+        let correct = answer == Some(choice.name.as_str());
+        options.push(AndroidPollOption {
+            name: choice.name,
+            hash: choice.hash.filter(|s| !s.is_empty()),
+            correct,
+        });
+    }
+    if quiz && !options.iter().any(|o| o.correct) {
+        return None;
+    }
+    Some((
+        AndroidPoll {
+            version,
+            name: p.name,
+            options,
+            selectable_count: count,
+            images: p.content == Some(2),
+            quiz,
+            end_time_ms: p.end,
+            hide_participant_name: p.hidden,
+            allow_add_option: p.add,
+        },
+        p.context,
+    ))
+}
+
+pub(in crate::transport) fn valid(payload: &[u8]) -> bool {
+    parse(payload).is_some()
+}
+
+pub(super) fn decode(
+    key: &[u8],
+    node: &Node,
+    payload: &[u8],
+    own: &[Jid],
+) -> Option<(MessageContent, Option<u32>)> {
+    let (poll, context) = parse(payload)?;
+    let (quoted, expiry) = buttons::contexts(key, node, own, context, None)?;
+    Some((
+        MessageContent::AndroidPoll {
+            poll: Box::new(poll),
+            quoted,
+        },
+        expiry,
+    ))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::super::{
+        SyncEvent, event,
+        tests::{group_node, node},
+    };
+    use super::*;
+    fn nested(tag: u32, body: &[u8]) -> Vec<u8> {
+        let mut out = Vec::new();
+        prost::encoding::bytes::encode(tag, &body.to_vec(), &mut out);
+        out
+    }
+    fn quiz() -> Vec<u8> {
+        b"\x12\x01Q\x1a\x06\x0a\x01A\x12\x01H\x1a\x03\x0a\x01B\x20\x01\x30\x02\x38\x01\x42\x03\x0a\x01B\x48\x7b\x50\x01\x58\x00".to_vec()
+    }
+    #[test]
+    fn android_polls_versions_quiz_and_private_metadata() {
+        for (i, tag) in [49, 60, 64, 93, 111, 119].into_iter().enumerate() {
+            let bytes = if tag == 93 {
+                nested(93, &nested(1, &nested(49, &quiz())))
+            } else {
+                nested(tag, &quiz())
+            };
+            for n in [node(), group_node()] {
+                let SyncEvent::NewMessage(m) = event(b"fixture", &n, &bytes) else {
+                    panic!("tag {tag}")
+                };
+                let MessageContent::AndroidPoll { poll, .. } = m.content else {
+                    panic!()
+                };
+                assert_eq!(poll.version as usize, i + 1);
+                assert!(poll.images && poll.quiz);
+                assert_eq!(poll.options[0].hash.as_deref(), Some("H"));
+                assert!(!poll.options[0].correct && poll.options[1].correct);
+                assert_eq!(
+                    (
+                        poll.end_time_ms,
+                        poll.hide_participant_name,
+                        poll.allow_add_option
+                    ),
+                    (Some(123), Some(true), Some(false))
+                );
+                assert_eq!(format!("{poll:?}"), "AndroidPoll([redacted])");
+                assert_eq!(
+                    serde_json::from_slice::<AndroidPoll>(&serde_json::to_vec(&poll).unwrap())
+                        .unwrap(),
+                    *poll
+                );
+            }
+            assert!(super::super::super::polls::decode_poll(&bytes).is_none());
+            let chat = Jid::parse("67890@lid").unwrap();
+            let sent = [nested(1, b"67890@lid"), nested(2, &bytes)].concat();
+            let inner =
+                super::super::super::own_device::payload(&nested(31, &sent), &chat).unwrap();
+            assert!(valid(&inner));
+        }
+    }
+    #[test]
+    fn android_polls_reject_invalid_choice_answer_and_wrapper() {
+        for case in 0..10 {
+            let mut p = Creation::decode(quiz().as_slice()).unwrap();
+            match case {
+                0 => p.name.clear(),
+                1 => {
+                    p.options.pop();
+                }
+                2 => p.options[0].name = "B".into(),
+                3 => p.options[0].name = " B ".into(),
+                4 => p.answer = None,
+                5 => p.answer.as_mut().unwrap().name = "b".into(),
+                6 => p.count = None,
+                7 => p.count = Some(3),
+                8 => p.options[0].name = "😀".repeat(1251),
+                _ => {
+                    p.context = Some(SharedContext {
+                        expiration: Some(1),
+                        ..Default::default()
+                    })
+                }
+            }
+            assert!(
+                !matches!(
+                    event(b"fixture", &node(), &nested(119, &p.encode_to_vec())),
+                    SyncEvent::NewMessage(_)
+                ),
+                "case {case}"
+            );
+        }
+        assert!(!valid(&nested(93, &nested(1, &nested(64, &quiz())))));
+        assert!(!valid(
+            &[nested(111, &quiz()), nested(119, &quiz())].concat()
+        ));
+    }
+}

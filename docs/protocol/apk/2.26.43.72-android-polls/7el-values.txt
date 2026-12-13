@@ -1,0 +1,24 @@
+# class: LX/7el;
+# extends: Ljava/lang/Enum;
+
+.method public <clinit>(V)  # .registers 5
+    # full signature: LX/7el;-><clinit>()V
+    0000..0004  const-string  v1, "TEXT"
+    0004..0006  const/4  v0, #0x0
+    0006..0008  const/4  v4, #0x1
+    0008..000c  new-instance  v3, LX/7el;
+    000c..0012  invoke-direct  {v3, v1, v0, v4}, LX/7el;-><init>(Ljava/lang/String;II)V
+    0012..0016  sput-object  v3, LX/7el;->A03:LX/7el;
+    0016..001a  const-string  v2, "IMAGE"
+    001a..001c  const/4  v0, #0x2
+    001c..0020  new-instance  v1, LX/7el;
+    0020..0026  invoke-direct  {v1, v2, v4, v0}, LX/7el;-><init>(Ljava/lang/String;II)V
+    0026..002a  sput-object  v1, LX/7el;->A02:LX/7el;
+    002a..002e  new-array  v0, v0, [LX/7el;
+    002e..0034  invoke-static  {v3, v1, v0}, LX/2L7;->A1V(Ljava/lang/Object;Ljava/lang/Object;[Ljava/lang/Object;)V
+    0034..0038  sput-object  v0, LX/7el;->A01:[LX/7el;
+    0038..003e  invoke-static  {v0}, LX/068;->A00([Ljava/lang/Enum;)LX/06C;
+    003e..0040  move-result-object  v0
+    0040..0044  sput-object  v0, LX/7el;->A00:LX/06B;
+    0044..0046  return-void
+.end method

@@ -86,7 +86,7 @@ struct Place {
     context: Option<SharedContext>,
 }
 
-fn trimmed(s: String) -> String {
+pub(super) fn trimmed(s: String) -> String {
     // 2LC.A0z and 3q5.A0l delegate to Kotlin 0Cf.A0R.
     s.trim_matches(|c: char| {
         (c.is_whitespace() && c != '\u{85}') || ('\u{1c}'..='\u{1f}').contains(&c)

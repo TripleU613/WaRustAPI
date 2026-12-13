@@ -1,0 +1,50 @@
+{
+  "7el-values.txt": {
+    "bytes": 1109,
+    "sha256": "332f750d6c52aec7188307cd36180b373d0e4b3eb5476c99bc5625b3863417e4"
+  },
+  "Db9-dynamicMethod.txt": {
+    "bytes": 3043,
+    "sha256": "408c84ef731420449ce1ca1295751a60052dc1b4eb7c21cfdd04c2e837619e93"
+  },
+  "DhK-dynamicMethod.txt": {
+    "bytes": 4749,
+    "sha256": "c404f07923a219ba173e4acbb4cb3eb4b959ae592bd7450546e60ca3873708a4"
+  },
+  "EAO-forNumber.txt": {
+    "bytes": 660,
+    "sha256": "4481cf5fac53265cbaa204b48df1837ff2a81714285e018d2abec594483e2d00"
+  },
+  "EAO-values.txt": {
+    "bytes": 1224,
+    "sha256": "296143046191ca58129402474ebafed653519a276f303ce03fd69382c8f328e9"
+  },
+  "FOy-A01.txt": {
+    "bytes": 15884,
+    "sha256": "fa92870a153a4c25dd6deff74c4c278bbbe447d9a4f8eeee293be0ed7adac1fb"
+  },
+  "FOy-CR7.txt": {
+    "bytes": 9391,
+    "sha256": "d786d94b47d9e3659ab1d2f8b04a65e3e22ae4afdc6733a6beb181a25d1ec633"
+  },
+  "FZn-A00.txt": {
+    "bytes": 3548,
+    "sha256": "c454766d9aa911f717a162c857cf9690daf06300073a1ae1b724c44fefe6738b"
+  },
+  "FZn-ACi.txt": {
+    "bytes": 1374,
+    "sha256": "2a6cd81a4970cd13891b3db6652bdd01c591f3fe44dd7d1092ce962fedd304e5"
+  },
+  "README.md": {
+    "bytes": 327,
+    "sha256": "d6d3219671286aa762344fb35f6c9d8b79c3a34445b81fcca3b11434229b31cd"
+  },
+  "manifest.json": {
+    "bytes": 1000,
+    "sha256": "af9eafff8b7060c2d4513d4adb98ec0d35c98c8b86dcf2b4ab47a31ae8fd25ef"
+  },
+  "targets.json": {
+    "bytes": 2524,
+    "sha256": "2d405edcfecb1fb030ce296baff4799e01dc93119a3b868feea0fbbd7a4aad9d"
+  }
+}

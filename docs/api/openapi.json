@@ -3917,6 +3917,130 @@
         "additionalProperties": false,
         "description": "Private authenticated response against a saved calendar event in this chat. Each reply is a separate observation. No attendance aggregation."
       },
+      "AndroidPollOption": {
+        "type": "object",
+        "required": [
+          "name",
+          "hash",
+          "correct"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2500,
+            "description": "At most 2500 UTF-16 units."
+          },
+          "hash": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "correct": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
+      "AndroidPoll": {
+        "type": "object",
+        "required": [
+          "version",
+          "name",
+          "options",
+          "selectable_count",
+          "images",
+          "quiz",
+          "end_time_ms",
+          "hide_participant_name",
+          "allow_add_option"
+        ],
+        "properties": {
+          "version": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 6
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 5000,
+            "description": "At most 5000 UTF-16 units."
+          },
+          "options": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 12,
+            "items": {
+              "$ref": "#/components/schemas/AndroidPollOption"
+            }
+          },
+          "selectable_count": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 12
+          },
+          "images": {
+            "type": "boolean"
+          },
+          "quiz": {
+            "type": "boolean"
+          },
+          "end_time_ms": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int64"
+          },
+          "hide_participant_name": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "allow_add_option": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          }
+        },
+        "additionalProperties": false
+      },
+      "AndroidPollContent": {
+        "type": "object",
+        "required": [
+          "AndroidPoll"
+        ],
+        "properties": {
+          "AndroidPoll": {
+            "type": "object",
+            "required": [
+              "poll",
+              "quoted"
+            ],
+            "properties": {
+              "poll": {
+                "$ref": "#/components/schemas/AndroidPoll"
+              },
+              "quoted": {
+                "type": [
+                  "object",
+                  "null"
+                ]
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "additionalProperties": false,
+        "x-cli": "events",
+        "x-transport": "Android incoming poll creation",
+        "x-live": false,
+        "description": "Private receive-only metadata. Extended V3 payloads are excluded from ordinary poll voting."
+      },
       "PollResult": {
         "type": "object",
         "required": [
@@ -4030,6 +4154,10 @@
                   "caption"
                 ],
                 "properties": {
+                  "parent_id": {
+                    "type": "string",
+                    "description": "Previously stored same-author image poll in this chat. Absent when unresolved."
+                  },
                   "reference": {
                     "type": "object",
                     "required": [
@@ -11317,6 +11445,9 @@
         "operationId": "getEvents",
         "x-event-response-content": {
           "$ref": "#/components/schemas/EventResponseContent"
+        },
+        "x-android-poll-content": {
+          "$ref": "#/components/schemas/AndroidPollContent"
         },
         "x-poll-snapshot-content": {
           "$ref": "#/components/schemas/PollSnapshotContent"
