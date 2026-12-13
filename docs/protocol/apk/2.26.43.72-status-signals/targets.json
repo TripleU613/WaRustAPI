@@ -1,0 +1,26 @@
+{
+  "read": {
+    "class": "LX/HeT;",
+    "file": "read.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A05",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/status_ranking.rs"
+    ]
+  },
+  "record": {
+    "class": "LX/H6W;",
+    "file": "record.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "<init>",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/status_ranking.rs"
+    ]
+  }
+}

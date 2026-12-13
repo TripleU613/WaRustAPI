@@ -731,3 +731,33 @@ cursor integer. Overflow on a handset remains unverified.
 
 **Unknown.** Final ranking weights and live refresh timing remain open.
 The preview performs no database import or identity resolution.
+
+## Status signal refresh
+
+**Confirmed, Android 2.26.43.72.** [HeT.A05](apk/2.26.43.72-status-signals/read.txt)
+reads first and last expired timestamps, user and group mentions, music,
+resharing, close sharing and Facebook and Instagram counts at 0142–01ae.
+A positive expiry survives unchanged. Otherwise 01b2–0252 reuses Hzj.A00 or
+queries the minimum positive expiry across the entire table. The second
+query has no chat filter. The method memoizes its result, including zero.
+The cursor loop inserts by resolved chat key at 0290–029a.
+
+The nullable engagement blob and its timestamp are read independently at
+0252–0286. [H6W](apk/2.26.43.72-status-signals/record.txt) assigns the
+last long argument to A07. [IBw.run](apk/2.26.43.72-status-call-cache/caller.txt)
+at 06e8–076a selects missing records and records whose A07 precedes local
+midnight. Equal or later timestamps skip recomputation even without a blob.
+
+**Local implementation.** Supply a complete signal table as numeric key
+and record pairs, or pass the saved cached_minimum. Zero is a valid cached
+value. Times are milliseconds. The preview preserves requested positions.
+A null windows value with refresh true means no matching daily group.
+With refresh false it means the daily query was skipped for that key.
+
+```sh
+echo '{"today":2678400000,"day":2592000000,"week":2073600000,"thirty_days":86400000,"users":[1,2],"signals":[[1,{"cached_engagement_timestamp":2678400000}],[3,{"last_expired_status_timestamp":1000}]],"rows":[]}' | whatsapp-cli --json status-refresh
+```
+
+**Inferred.** Missing numeric fields and an empty minimum use zero in
+the preview. **Unknown.** Memo lifetime across database changes and
+final scoring remain open. This command neither reads nor writes blobs.

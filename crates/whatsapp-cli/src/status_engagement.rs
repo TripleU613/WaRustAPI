@@ -2,7 +2,7 @@
 use std::io::Read;
 use whatsapp_api::{
     Error,
-    model::status_ranking::{DailyRow, engagement},
+    model::status_ranking::{DailyRow, RefreshInput, engagement},
 };
 
 #[derive(serde::Deserialize)]
@@ -15,7 +15,7 @@ struct Input {
     rows: Vec<DailyRow>,
 }
 
-pub fn run(json: bool) -> Result<(), Error> {
+fn read<T: serde::de::DeserializeOwned>() -> Result<T, Error> {
     const MAX: u64 = 8 * 1024 * 1024;
     let mut bytes = Vec::new();
     std::io::stdin()
@@ -25,13 +25,31 @@ pub fn run(json: bool) -> Result<(), Error> {
     if bytes.len() as u64 > MAX {
         return Err(Error::invalid("status_engagement", "input exceeds 8 MiB"));
     }
-    let input: Input = serde_json::from_slice(&bytes).map_err(|_| {
+    serde_json::from_slice(&bytes).map_err(|_| {
         Error::invalid(
             "status_engagement",
             "expected numeric status engagement input on stdin",
         )
-    })?;
+    })
+}
 
+pub fn refresh(json: bool) -> Result<(), Error> {
+    let results = read::<RefreshInput>()?.preview()?;
+    if json {
+        serde_json::to_writer(std::io::stdout().lock(), &results).map_err(std::io::Error::other)?;
+        println!();
+    } else {
+        println!(
+            "{} of {} requested positions need refresh",
+            results.iter().filter(|r| r.refresh).count(),
+            results.len()
+        );
+    }
+    Ok(())
+}
+
+pub fn run(json: bool) -> Result<(), Error> {
+    let input: Input = read()?;
     let groups = engagement(&input.rows, input.day, input.week, input.thirty_days)?;
     let users: Vec<_> = input.users.iter().map(|id| groups.get(id)).collect();
     if json {

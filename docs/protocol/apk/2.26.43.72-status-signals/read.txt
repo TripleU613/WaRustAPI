@@ -1,0 +1,230 @@
+# APK-derived structural disassembly: LX/HeT;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A05(LL) flags=0x11 registers=33
+  # full signature: LX/HeT;->A05(Ljava/util/Collection;)Ljava/util/LinkedHashMap;
+  0000..0002 op=12 const/4 v1, #0x0
+  0002..0006 op=08 move-object/from16 v0, v31
+  0006..000a op=54 iget-object v0, v0, LX/HeT;->A0A:LX/05a;
+  000a..0010 op=71 invoke-static {v0}, LX/05a;->A03(LX/05a;)Ljava/lang/Object;
+  0010..0012 op=0c move-result-object v2
+  0012..0016 op=1f check-cast v2, LX/Hzj;
+  0016..001c op=71 invoke-static {}, LX/1Xl;->A1D()Ljava/util/LinkedHashMap;
+  001c..001e op=0c move-result-object v12
+  001e..0024 op=77 invoke-static/range {v32..v32}, LX/1Xl;->A19(Ljava/lang/Iterable;)Ljava/util/ArrayList;
+  0024..0026 op=0c move-result-object v4
+  0026..002c op=78 invoke-interface/range {v32..v32}, Ljava/util/Collection;->iterator()Ljava/util/Iterator;
+  002c..002e op=0c move-result-object v3
+  002e..0034 op=72 invoke-interface {v3}, Ljava/util/Iterator;->hasNext()Z
+  0034..0036 op=0a move-result v0
+  0036..003a op=38 if-eqz v0, +0x6
+  003a..0040 op=71 invoke-static {v4, v3}, LX/2LE;->A1H(Ljava/util/AbstractCollection;Ljava/util/Iterator;)V
+  0040..0042 op=28 goto -0x9
+  0042..0046 op=23 new-array v0, v1, [Ljava/lang/String;
+  0046..004c op=6e invoke-virtual {v4, v0}, Ljava/util/AbstractCollection;->toArray([Ljava/lang/Object;)[Ljava/lang/Object;
+  004c..004e op=0c move-result-object v4
+  004e..0052 op=13 const/16 v0, #0x3cd
+  0052..0056 op=22 new-instance v3, LX/0so;
+  0056..005c op=70 invoke-direct {v3, v4, v0}, LX/0so;-><init>([Ljava/lang/Object;I)V
+  005c..0060 op=54 iget-object v0, v2, LX/Hzj;->A01:LX/05a;
+  0060..0064 op=54 iget-object v13, v0, LX/05a;->A00:LX/00x;
+  0064..006a op=72 invoke-interface {v13}, LX/00x;->get()Ljava/lang/Object;
+  006a..006c op=0c move-result-object v0
+  006c..0070 op=1f check-cast v0, LX/0Xp;
+  0070..0076 op=6e invoke-virtual {v0}, LX/0Xp;->A06()LX/0aq;
+  0076..0078 op=0c move-result-object v11
+  0078..007e op=6e invoke-virtual {v3}, LX/0so;->iterator()Ljava/util/Iterator;
+  007e..0080 op=0c move-result-object v14
+  0080..0086 op=72 invoke-interface {v14}, Ljava/util/Iterator;->hasNext()Z
+  0086..0088 op=0a move-result v0
+  0088..008c op=38 if-eqz v0, +0x134
+  008c..0092 op=72 invoke-interface {v14}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+  0092..0094 op=0c move-result-object v5
+  0094..0098 op=1f check-cast v5, [Ljava/lang/String;
+  0098..009c op=54 iget-object v4, v11, LX/0aq;->A02:LX/0KU;
+  009c..00a2 op=71 invoke-static {v5}, LX/00l;->A08(Ljava/lang/Object;)V
+  00a2..00a4 op=21 array-length v0, v5
+  00a4..00aa op=71 invoke-static {v0}, LX/0gR;->A00(I)Ljava/lang/String;
+  00aa..00ac op=0c move-result-object v3
+  00ac..00b0 op=1a const-string v0, "\n            SELECT chat_jid, first_status_timestamp, last_expired_status_timestamp, user_mentioned_count, group_mentioned_count, has_music_count, resharable_status_count, close_sharing_status_count, cached_engagement_data, cached_engagement_timestamp, cross_app_from_fb_count, cross_app_from_ig_count\n            FROM status_info_ranking_signals\n            WHERE chat_jid IN "
+  00b0..00b6 op=71 invoke-static {v0, v3}, LX/000;->A05(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/StringBuilder;
+  00b6..00b8 op=0c move-result-object v3
+  00b8..00bc op=1a const-string v0, "\n        "
+  00bc..00c2 op=71 invoke-static {v0, v3}, LX/DBg;->A0e(Ljava/lang/String;Ljava/lang/StringBuilder;)Ljava/lang/String;
+  00c2..00c4 op=0c move-result-object v3
+  00c4..00c8 op=1a const-string v0, "GET_STATUS_INFO_RANKING_SIGNALS_FOR_JIDS"
+  00c8..00ce op=6e invoke-virtual {v4, v3, v0, v5}, LX/0KU;->A0A(Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;)Landroid/database/Cursor;
+  00ce..00d0 op=0c move-result-object v0
+  00d0..00d4 op=38 if-eqz v0, -0x28
+  00d4..00da op=72 invoke-interface {v0}, Landroid/database/Cursor;->getPosition()I
+  00da..00dc op=0a move-result v3
+  00dc..00de op=81 int-to-long v3, v3
+  00de..00e2 op=16 const-wide/16 v5, #0x0
+  00e2..00e6 op=31 cmp-long v7, v3, v5
+  00e6..00ec op=71 invoke-static {v7}, LX/8t4;->A1W(I)Z
+  00ec..00ee op=0a move-result v4
+  00ee..00f2 op=1a const-string v3, "Cursor must be positioned before first record."
+  00f2..00f8 op=71 invoke-static {v4, v3}, LX/00L;->A0C(ZLjava/lang/String;)V
+  00f8..00fe op=72 invoke-interface {v0}, Landroid/database/Cursor;->isBeforeFirst()Z
+  00fe..0100 op=0a move-result v3
+  0100..0104 op=38 if-eqz v3, +0xa
+  0104..010a op=72 invoke-interface {v0}, Landroid/database/Cursor;->moveToFirst()Z
+  010a..010c op=0a move-result v3
+  010c..0110 op=39 if-nez v3, +0x4
+  0110..0114 op=29 goto/16 +0xe4
+  0114..011a op=72 invoke-interface {v0}, Landroid/database/Cursor;->isAfterLast()Z
+  011a..011c op=0a move-result v3
+  011c..0120 op=38 if-eqz v3, +0x4
+  0120..0124 op=29 goto/16 +0xdc
+  0124..0128 op=1a const-string v3, "chat_jid"
+  0128..012e op=71 invoke-static {v0, v3}, LX/2LB;->A13(Landroid/database/Cursor;Ljava/lang/String;)Ljava/lang/String;
+  012e..0130 op=0c move-result-object v3
+  0130..0136 op=71 invoke-static {v3}, LX/00l;->A05(Ljava/lang/Object;)V
+  0136..013c op=71 invoke-static {v3}, LX/2L6;->A0j(Ljava/lang/String;)LX/0DY;
+  013c..013e op=0c move-result-object v16
+  013e..0142 op=38 if-eqz v16, +0xae
+  0142..0146 op=1a const-string v3, "first_status_timestamp"
+  0146..014c op=71 invoke-static {v0, v3}, LX/1Xl;->A0F(Landroid/database/Cursor;Ljava/lang/String;)J
+  014c..014e op=0b move-result-wide v25
+  014e..0152 op=1a const-string v7, "last_expired_status_timestamp"
+  0152..0158 op=71 invoke-static {v0, v7}, LX/1Xl;->A0F(Landroid/database/Cursor;Ljava/lang/String;)J
+  0158..015a op=0b move-result-wide v27
+  015a..015e op=1a const-string v3, "user_mentioned_count"
+  015e..0164 op=71 invoke-static {v0, v3, v1}, LX/1Xl;->A03(Landroid/database/Cursor;Ljava/lang/String;I)I
+  0164..0166 op=0a move-result v18
+  0166..016a op=1a const-string v3, "group_mentioned_count"
+  016a..0170 op=71 invoke-static {v0, v3, v1}, LX/1Xl;->A03(Landroid/database/Cursor;Ljava/lang/String;I)I
+  0170..0172 op=0a move-result v19
+  0172..0176 op=1a const-string v3, "has_music_count"
+  0176..017c op=71 invoke-static {v0, v3, v1}, LX/1Xl;->A03(Landroid/database/Cursor;Ljava/lang/String;I)I
+  017c..017e op=0a move-result v20
+  017e..0182 op=1a const-string v3, "resharable_status_count"
+  0182..0188 op=71 invoke-static {v0, v3, v1}, LX/1Xl;->A03(Landroid/database/Cursor;Ljava/lang/String;I)I
+  0188..018a op=0a move-result v21
+  018a..018e op=1a const-string v3, "close_sharing_status_count"
+  018e..0194 op=71 invoke-static {v0, v3, v1}, LX/1Xl;->A03(Landroid/database/Cursor;Ljava/lang/String;I)I
+  0194..0196 op=0a move-result v22
+  0196..019a op=1a const-string v3, "cross_app_from_fb_count"
+  019a..01a0 op=71 invoke-static {v0, v3, v1}, LX/1Xl;->A03(Landroid/database/Cursor;Ljava/lang/String;I)I
+  01a0..01a2 op=0a move-result v23
+  01a2..01a6 op=1a const-string v3, "cross_app_from_ig_count"
+  01a6..01ac op=71 invoke-static {v0, v3, v1}, LX/1Xl;->A03(Landroid/database/Cursor;Ljava/lang/String;I)I
+  01ac..01ae op=0a move-result v24
+  01ae..01b2 op=31 cmp-long v3, v27, v5
+  01b2..01b6 op=3c if-gtz v3, +0x50
+  01b6..01ba op=54 iget-object v4, v2, LX/Hzj;->A02:Ljava/lang/Object;
+  01ba..01bc op=1d monitor-enter
+  01bc..01c0 op=54 iget-object v3, v2, LX/Hzj;->A00:Ljava/lang/Long;
+  01c0..01c4 op=38 if-eqz v3, +0x7
+  01c4..01ca op=6e invoke-virtual {v3}, Ljava/lang/Number;->longValue()J
+  01ca..01cc op=0b move-result-wide v27
+  01cc..01ce op=28 goto +0x42
+  01ce..01d4 op=72 invoke-interface {v13}, LX/00x;->get()Ljava/lang/Object;
+  01d4..01d6 op=0c move-result-object v3
+  01d6..01da op=1f check-cast v3, LX/1tk;
+  01da..01e0 op=6e invoke-virtual {v3}, LX/0Xp;->A06()LX/0aq;
+  01e0..01e2 op=0c move-result-object v8
+  01e2..01e6 op=54 iget-object v10, v8, LX/0aq;->A02:LX/0KU;
+  01e6..01ea op=1a const-string v9, "\n          SELECT MIN(last_expired_status_timestamp) AS last_expired_status_timestamp\n          FROM status_info_ranking_signals\n          WHERE last_expired_status_timestamp > 0\n        "
+  01ea..01ee op=1a const-string v3, "GET_MIN_LAST_EXPIRED_STATUS_TIMESTAMP"
+  01ee..01f4 op=71 invoke-static {v10, v9, v3}, LX/DBb;->A06(LX/0KU;Ljava/lang/String;Ljava/lang/String;)Landroid/database/Cursor;
+  01f4..01f6 op=0c move-result-object v3
+  01f6..01fa op=16 const-wide/16 v27, #0x0
+  01fa..0200 op=72 invoke-interface {v3}, Landroid/database/Cursor;->moveToNext()Z
+  0200..0202 op=0a move-result v9
+  0202..0206 op=38 if-eqz v9, +0x1b
+  0206..020c op=72 invoke-interface {v3, v7}, Landroid/database/Cursor;->getColumnIndexOrThrow(Ljava/lang/String;)I
+  020c..020e op=0a move-result v7
+  020e..0214 op=72 invoke-interface {v3, v7}, Landroid/database/Cursor;->getLong(I)J
+  0214..0216 op=0b move-result-wide v27
+  0216..0218 op=28 goto +0x11
+  0218..021a op=0d move-exception v7
+  021a..0220 op=71 invoke-static {v7}, LX/6oe;->A1D(Ljava/lang/Throwable;)LX/0Dt;
+  0220..0222 op=0c move-result-object v7
+  0222..0226 op=54 iget-object v7, v7, LX/0Dt;->exception:Ljava/lang/Throwable;
+  0226..022a op=38 if-eqz v7, +0x7
+  022a..022e op=1a const-string v9, "Error reading min last expired status timestamp"
+  022e..0234 op=71 invoke-static {v9, v7}, Lcom/whatsapp/infra/logging/Log;->e(Ljava/lang/String;Ljava/lang/Throwable;)V
+  0234..0238 op=38 if-eqz v3, +0x5
+  0238..023e op=72 invoke-interface {v3}, Landroid/database/Cursor;->close()V
+  023e..0244 op=6e invoke-virtual {v8}, LX/0aq;->close()V
+  0244..024a op=77 invoke-static/range {v27..v28}, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
+  024a..024c op=0c move-result-object v3
+  024c..0250 op=5b iput-object v3, v2, LX/Hzj;->A00:Ljava/lang/Long;
+  0250..0252 op=1e monitor-exit
+  0252..0256 op=1a const-string v3, "cached_engagement_data"
+  0256..025c op=72 invoke-interface {v0, v3}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
+  025c..025e op=0a move-result v3
+  025e..0264 op=72 invoke-interface {v0, v3}, Landroid/database/Cursor;->isNull(I)Z
+  0264..0266 op=0a move-result v4
+  0266..026a op=39 if-nez v4, +0x21
+  026a..0270 op=72 invoke-interface {v0, v3}, Landroid/database/Cursor;->getBlob(I)[B
+  0270..0272 op=0c move-result-object v17
+  0272..0276 op=1a const-string v3, "cached_engagement_timestamp"
+  0276..027c op=72 invoke-interface {v0, v3}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
+  027c..027e op=0a move-result v3
+  027e..0284 op=71 invoke-static {v0, v3, v5, v6}, LX/0MQ;->A01(Landroid/database/Cursor;IJ)J
+  0284..0286 op=0b move-result-wide v29
+  0286..028a op=22 new-instance v15, LX/H6W;
+  028a..0290 op=76 invoke-direct/range {v15..v30}, LX/H6W;-><init>(LX/0DY;[BIIIIIIIJJJ)V
+  0290..0294 op=54 iget-object v3, v15, LX/H6W;->A0A:LX/0DY;
+  0294..029a op=72 invoke-interface {v12, v3, v15}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+  029a..02a0 op=72 invoke-interface {v0}, Landroid/database/Cursor;->moveToNext()Z
+  02a0..02a2 op=0a move-result v3
+  02a2..02a6 op=39 if-nez v3, -0xbf
+  02a6..02a8 op=28 goto +0x19
+  02a8..02ac op=13 const/16 v17, #0x0
+  02ac..02ae op=28 goto -0x1d
+  02ae..02b0 op=0d move-exception v6
+  02b0..02b2 op=27 throw v6
+  02b2..02b4 op=0d move-exception v5
+  02b4..02ba op=71 invoke-static {v3, v6}, LX/08N;->A00(Ljava/io/Closeable;Ljava/lang/Throwable;)V
+  02ba..02bc op=27 throw v5
+  02bc..02be op=0d move-exception v5
+  02be..02c0 op=27 throw v5
+  02c0..02c2 op=0d move-exception v3
+  02c2..02c8 op=71 invoke-static {v8, v5}, LX/08N;->A00(Ljava/io/Closeable;Ljava/lang/Throwable;)V
+  02c8..02ca op=27 throw v3
+  02ca..02cc op=0d move-exception v3
+  02cc..02ce op=1e monitor-exit
+  02ce..02d0 op=27 throw v3
+  02d0..02d2 op=0d move-exception v3
+  02d2..02d8 op=71 invoke-static {v3}, LX/0dg;->A00(Ljava/lang/Throwable;)LX/0Dt;
+  02d8..02de op=72 invoke-interface {v0}, Landroid/database/Cursor;->close()V
+  02de..02e2 op=29 goto/16 -0x12f
+  02e2..02e4 op=0d move-exception v2
+  02e4..02e6 op=27 throw v2
+  02e6..02e8 op=0d move-exception v1
+  02e8..02ee op=71 invoke-static {v0, v2}, LX/08N;->A00(Ljava/io/Closeable;Ljava/lang/Throwable;)V
+  02ee..02f0 op=27 throw v1
+  02f0..02f6 op=6e invoke-virtual {v11}, LX/0aq;->close()V
+  02f6..02f8 op=11 return-object v12
+  02f8..02fa op=0d move-exception v1
+  02fa..02fc op=27 throw v1
+  02fc..02fe op=0d move-exception v0
+  02fe..0304 op=71 invoke-static {v11, v1}, LX/08N;->A00(Ljava/io/Closeable;Ljava/lang/Throwable;)V
+  0304..0306 op=27 throw v0
+  # exception table: 20 try range(s)
+  # catch <all> code_units 003c..006a -> 017c
+  # catch <all> code_units 006a..006d -> 0168
+  # catch <all> code_units 0077..00de -> 0168
+  # catch <all> code_units 00de..00f1 -> 0165
+  # catch <all> code_units 00f1..00fd -> 015e
+  # catch <all> code_units 00fd..010c -> 010c
+  # catch <all> code_units 010d..011c -> 0157
+  # catch <all> code_units 011c..011f -> 015e
+  # catch <all> code_units 011f..0128 -> 0165
+  # catch <all> code_units 0128..0157 -> 0168
+  # catch <all> code_units 0158..0159 -> 0159
+  # catch <all> code_units 015a..015e -> 015e
+  # catch <all> code_units 015f..0160 -> 0160
+  # catch <all> code_units 0160..0165 -> 0165
+  # catch <all> code_units 0165..0168 -> 0168
+  # catch <all> code_units 0169..016c -> 0171
+  # catch <all> code_units 016c..0171 -> 017c
+  # catch <all> code_units 0172..0173 -> 0173
+  # catch <all> code_units 0173..0178 -> 017c
+  # catch <all> code_units 017d..017e -> 017e
+.end method

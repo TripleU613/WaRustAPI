@@ -2248,6 +2248,13 @@
       "description": "Compute raw status call counts by resolved row and across the account for a half-open time window. Maximum signed end omits the upper bound."
     },
     {
+      "symbol": "whatsapp_api::model::status_ranking::RefreshInput::preview",
+      "x-cli": "status-refresh",
+      "x-transport": ["library", "cli"],
+      "x-live": false,
+      "description": "Resolve missing status expiry and refresh engagement for stale or absent signal rows."
+    },
+    {
       "symbol": "whatsapp_api::model::status_ranking::engagement",
       "x-cli": "status-engagement",
       "x-transport": ["library", "cli"],
@@ -23788,6 +23795,466 @@
                     "total",
                     "users"
                   ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/diagnostics/status-refresh": {
+      "post": {
+        "tags": [
+          "Messages"
+        ],
+        "summary": "Preview Android status signal refresh decisions offline",
+        "description": "Numeric stdin up to 8 MiB. Supply local midnights in milliseconds, resolved user keys, daily rows and account signal pairs. Missing numeric signal fields become zero. A supplied cached_minimum replaces the account-wide positive expiry minimum. Existing records dated today or later skip recalculation. Output preserves requested positions and omits IDs.",
+        "operationId": "statusRefresh",
+        "x-library": [
+          "whatsapp_cli::status_engagement::refresh",
+          "whatsapp_api::model::status_ranking::RefreshInput::preview"
+        ],
+        "x-cli": "whatsapp-cli status-refresh",
+        "x-live": false,
+        "x-transport": [
+          "cli"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "day": {
+                    "type": "integer",
+                    "format": "int64"
+                  },
+                  "week": {
+                    "type": "integer",
+                    "format": "int64"
+                  },
+                  "thirty_days": {
+                    "type": "integer",
+                    "format": "int64"
+                  },
+                  "users": {
+                    "type": "array",
+                    "items": {
+                      "type": "integer",
+                      "format": "int64"
+                    }
+                  },
+                  "rows": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "user": {
+                          "type": "integer",
+                          "format": "int64"
+                        },
+                        "date_time": {
+                          "type": "integer",
+                          "format": "int64"
+                        },
+                        "counts": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "impressions": {
+                              "type": "integer",
+                              "format": "int32"
+                            },
+                            "clicks": {
+                              "type": "integer",
+                              "format": "int32"
+                            },
+                            "views": {
+                              "type": "integer",
+                              "format": "int32"
+                            },
+                            "likes": {
+                              "type": "integer",
+                              "format": "int32"
+                            },
+                            "reshares": {
+                              "type": "integer",
+                              "format": "int32"
+                            },
+                            "text_replies": {
+                              "type": "integer",
+                              "format": "int32"
+                            },
+                            "quick_replies": {
+                              "type": "integer",
+                              "format": "int32"
+                            },
+                            "dwell_time_ms": {
+                              "type": "integer",
+                              "format": "int32"
+                            },
+                            "incoming_views": {
+                              "type": "integer",
+                              "format": "int32"
+                            }
+                          }
+                        }
+                      },
+                      "required": [
+                        "user",
+                        "date_time",
+                        "counts"
+                      ]
+                    }
+                  },
+                  "today": {
+                    "type": "integer",
+                    "format": "int64"
+                  },
+                  "signals": {
+                    "type": "array",
+                    "items": {
+                      "type": "array",
+                      "minItems": 2,
+                      "maxItems": 2,
+                      "prefixItems": [
+                        {
+                          "type": "integer",
+                          "format": "int64"
+                        },
+                        {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "first_status_timestamp": {
+                              "type": "integer",
+                              "format": "int64"
+                            },
+                            "last_expired_status_timestamp": {
+                              "type": "integer",
+                              "format": "int64"
+                            },
+                            "user_mentioned_count": {
+                              "type": "integer",
+                              "format": "int32"
+                            },
+                            "group_mentioned_count": {
+                              "type": "integer",
+                              "format": "int32"
+                            },
+                            "has_music_count": {
+                              "type": "integer",
+                              "format": "int32"
+                            },
+                            "resharable_status_count": {
+                              "type": "integer",
+                              "format": "int32"
+                            },
+                            "close_sharing_status_count": {
+                              "type": "integer",
+                              "format": "int32"
+                            },
+                            "cross_app_from_fb_count": {
+                              "type": "integer",
+                              "format": "int32"
+                            },
+                            "cross_app_from_ig_count": {
+                              "type": "integer",
+                              "format": "int32"
+                            },
+                            "cached_engagement_timestamp": {
+                              "type": "integer",
+                              "format": "int64"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  "cached_minimum": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ],
+                    "format": "int64",
+                    "minimum": 0
+                  }
+                },
+                "required": [
+                  "day",
+                  "week",
+                  "thirty_days",
+                  "users",
+                  "rows",
+                  "today",
+                  "signals"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Signal record or null, refresh decision and optional recalculated windows for each position.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "signals": {
+                        "type": [
+                          "object",
+                          "null"
+                        ],
+                        "additionalProperties": false,
+                        "properties": {
+                          "first_status_timestamp": {
+                            "type": "integer",
+                            "format": "int64"
+                          },
+                          "last_expired_status_timestamp": {
+                            "type": "integer",
+                            "format": "int64"
+                          },
+                          "user_mentioned_count": {
+                            "type": "integer",
+                            "format": "int32"
+                          },
+                          "group_mentioned_count": {
+                            "type": "integer",
+                            "format": "int32"
+                          },
+                          "has_music_count": {
+                            "type": "integer",
+                            "format": "int32"
+                          },
+                          "resharable_status_count": {
+                            "type": "integer",
+                            "format": "int32"
+                          },
+                          "close_sharing_status_count": {
+                            "type": "integer",
+                            "format": "int32"
+                          },
+                          "cross_app_from_fb_count": {
+                            "type": "integer",
+                            "format": "int32"
+                          },
+                          "cross_app_from_ig_count": {
+                            "type": "integer",
+                            "format": "int32"
+                          },
+                          "cached_engagement_timestamp": {
+                            "type": "integer",
+                            "format": "int64"
+                          }
+                        },
+                        "required": [
+                          "first_status_timestamp",
+                          "last_expired_status_timestamp",
+                          "user_mentioned_count",
+                          "group_mentioned_count",
+                          "has_music_count",
+                          "resharable_status_count",
+                          "close_sharing_status_count",
+                          "cross_app_from_fb_count",
+                          "cross_app_from_ig_count",
+                          "cached_engagement_timestamp"
+                        ]
+                      },
+                      "refresh": {
+                        "type": "boolean"
+                      },
+                      "windows": {
+                        "oneOf": [
+                          {
+                            "type": "object",
+                            "additionalProperties": false,
+                            "properties": {
+                              "day": {
+                                "type": "object",
+                                "additionalProperties": false,
+                                "properties": {
+                                  "impressions": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "clicks": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "views": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "likes": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "reshares": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "text_replies": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "quick_replies": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "dwell_time_ms": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "incoming_views": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  }
+                                },
+                                "required": [
+                                  "impressions",
+                                  "clicks",
+                                  "views",
+                                  "likes",
+                                  "reshares",
+                                  "text_replies",
+                                  "quick_replies",
+                                  "dwell_time_ms",
+                                  "incoming_views"
+                                ]
+                              },
+                              "week": {
+                                "type": "object",
+                                "additionalProperties": false,
+                                "properties": {
+                                  "impressions": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "clicks": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "views": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "likes": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "reshares": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "text_replies": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "quick_replies": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "dwell_time_ms": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "incoming_views": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  }
+                                },
+                                "required": [
+                                  "impressions",
+                                  "clicks",
+                                  "views",
+                                  "likes",
+                                  "reshares",
+                                  "text_replies",
+                                  "quick_replies",
+                                  "dwell_time_ms",
+                                  "incoming_views"
+                                ]
+                              },
+                              "thirty_days": {
+                                "type": "object",
+                                "additionalProperties": false,
+                                "properties": {
+                                  "impressions": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "clicks": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "views": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "likes": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "reshares": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "text_replies": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "quick_replies": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "dwell_time_ms": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  },
+                                  "incoming_views": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  }
+                                },
+                                "required": [
+                                  "impressions",
+                                  "clicks",
+                                  "views",
+                                  "likes",
+                                  "reshares",
+                                  "text_replies",
+                                  "quick_replies",
+                                  "dwell_time_ms",
+                                  "incoming_views"
+                                ]
+                              }
+                            },
+                            "required": [
+                              "day",
+                              "week",
+                              "thirty_days"
+                            ]
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      }
+                    },
+                    "required": [
+                      "signals",
+                      "refresh",
+                      "windows"
+                    ]
+                  }
                 }
               }
             }

@@ -170,6 +170,8 @@ enum Cmd {
     PollDisplay(poll_display::Preview),
     /// Aggregate status engagement from daily numeric rows on stdin, offline.
     StatusEngagement,
+    /// Preview status signal refresh decisions and stale engagement windows from offline JSON.
+    StatusRefresh,
     /// Preview status ranking call counts from numeric JSON on stdin. No store or network access.
     StatusCallCounts {
         /// Build the pre-midnight cache from raw calls. Omit supplied cache entries.
@@ -2040,6 +2042,7 @@ async fn run(cli: Cli) -> Result<(), Error> {
     match &cli.cmd {
         Cmd::PollDisplay(preview) => preview.run(cli.json),
         Cmd::StatusEngagement => status_engagement::run(cli.json),
+        Cmd::StatusRefresh => status_engagement::refresh(cli.json),
         Cmd::StatusCallCounts { build_cache } => status_call_counts::run(cli.json, *build_cache),
         Cmd::FingerprintDisplay {
             config,

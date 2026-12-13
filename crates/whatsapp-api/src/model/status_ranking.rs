@@ -55,7 +55,7 @@ pub struct DailyRow {
 }
 
 /// Three nested windows ending yesterday.
-#[derive(Debug, Default, Serialize)]
+#[derive(Debug, Clone, Copy, Default, Serialize)]
 pub struct Windows {
     /// Yesterday.
     pub day: Engagement,
@@ -95,4 +95,114 @@ pub fn engagement(
         }
     }
     Ok(groups)
+}
+
+/// Numeric status_info_ranking_signals columns from HeT.A05 (2.26.43.72).
+/// Missing projected numbers default to zero. No cached blob is required.
+#[derive(Debug, Clone, Copy, Default, Serialize, Deserialize)]
+#[serde(default, deny_unknown_fields)]
+pub struct Signals {
+    /// Earliest status timestamp.
+    pub first_status_timestamp: i64,
+    /// Last expiry, resolved against the account minimum during refresh.
+    pub last_expired_status_timestamp: i64,
+    /// User mentions.
+    pub user_mentioned_count: i32,
+    /// Group mentions.
+    pub group_mentioned_count: i32,
+    /// Statuses with music.
+    pub has_music_count: i32,
+    /// Resharable statuses.
+    pub resharable_status_count: i32,
+    /// Close sharing statuses.
+    pub close_sharing_status_count: i32,
+    /// Facebook imports.
+    pub cross_app_from_fb_count: i32,
+    /// Instagram imports.
+    pub cross_app_from_ig_count: i32,
+    /// Local engagement cache timestamp.
+    pub cached_engagement_timestamp: i64,
+}
+
+/// Recalculation decision at one requested position.
+#[derive(Debug, Serialize)]
+pub struct Refresh {
+    /// Existing signal row after expiry fallback.
+    pub signals: Option<Signals>,
+    /// True when IBw.run includes this key in the refresh list.
+    pub refresh: bool,
+    /// Recomputed daily counters for stale groups with matching rows.
+    pub windows: Option<Windows>,
+}
+
+/// Project the requested rows in order. Supply the full account signal table
+/// for a cold minimum lookup, or the prior Hzj.A00 value (including zero).
+#[derive(Debug, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct RefreshInput {
+    /// Current local midnight in milliseconds.
+    pub today: i64,
+    /// Yesterday's local midnight.
+    pub day: i64,
+    /// Local midnight seven days ago.
+    pub week: i64,
+    /// Local midnight thirty days ago.
+    pub thirty_days: i64,
+    /// Resolved local keys to inspect.
+    pub users: Vec<i64>,
+    /// Signal records in cursor order, keyed by resolved local ID.
+    pub signals: Vec<(i64, Signals)>,
+    /// Previously memoized minimum expiry if present.
+    pub cached_minimum: Option<i64>,
+    /// Daily engagement rows.
+    pub rows: Vec<DailyRow>,
+}
+
+impl RefreshInput {
+    /// Apply HeT.A05 and IBw.run without loading or rewriting private blobs.
+    pub fn preview(self) -> Result<Vec<Refresh>, crate::Error> {
+        if self.today <= self.day || self.cached_minimum.is_some_and(|n| n < 0) {
+            return Err(crate::Error::invalid(
+                "status_refresh",
+                "expected today after yesterday and a nonnegative cached minimum",
+            ));
+        }
+        // HeT.A05 01b6–0250 queries the whole table independently of the requested keys.
+        let minimum = self.cached_minimum.unwrap_or_else(|| {
+            self.signals
+                .iter()
+                .map(|(_, s)| s.last_expired_status_timestamp)
+                .filter(|n| *n > 0)
+                .min()
+                .unwrap_or_default()
+        });
+        let by_user: HashMap<_, _> = self.signals.into_iter().collect();
+        let mut plan = HashMap::new();
+        for &id in &self.users {
+            let signals = by_user.get(&id).copied().map(|mut s| {
+                if s.last_expired_status_timestamp <= 0 {
+                    s.last_expired_status_timestamp = minimum;
+                }
+                s
+            });
+            // H6W.A07 and IBw.run 071c–0736 test only the timestamp.
+            let refresh = signals.is_none_or(|s| s.cached_engagement_timestamp < self.today);
+            plan.insert(id, (signals, refresh));
+        }
+        let mut rows = self.rows;
+        rows.retain(|r| plan.get(&r.user).is_some_and(|(_, refresh)| *refresh));
+        let windows = engagement(&rows, self.day, self.week, self.thirty_days)?;
+        Ok(self
+            .users
+            .into_iter()
+            .map(|id| {
+                let (signals, refresh) = plan[&id];
+                Refresh {
+                    signals,
+                    refresh,
+                    windows: windows.get(&id).copied(),
+                }
+            })
+            .collect())
+    }
 }

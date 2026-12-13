@@ -42,6 +42,14 @@ Aggregate status engagement from daily numeric rows on stdin, offline
 Usage: whatsapp-cli status-engagement [OPTIONS]...
 ```
 
+## whatsapp-cli status-refresh
+
+Preview status signal refresh decisions and stale engagement windows from offline JSON
+
+```
+Usage: whatsapp-cli status-refresh [OPTIONS]...
+```
+
 ## whatsapp-cli status-call-counts
 
 Preview status ranking call counts from numeric JSON on stdin. No store or network access
