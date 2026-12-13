@@ -1,3 +1,5 @@
+**Status revocations (2026-12-13, offline).** Matched poster revocations hide saved incoming posts from the recent view across journal pages while retaining the original event. [Evidence and limits](docs/protocol/status-context.md#poster-revocations).
+
 **Status broadcast age (2026-12-13, offline).** `events --recent-statuses` filters the next journal batch by server timestamp without acknowledging it. [Android cutoff and limits](docs/protocol/status-context.md#broadcast-age-window).
 
 **Group status context (2026-12-13, offline).** Group events with an outer status marker retain the group route and can carry status layout, ranking, poster ID and audience metadata. [Evidence and limits](docs/protocol/status-context.md#group-status-context).

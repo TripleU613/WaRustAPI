@@ -50,6 +50,14 @@ pub(in crate::transport::inbox_events) fn original_event(
         return Ok(None);
     };
     let id = base_id(original.id.as_str());
+    Ok(saved_status(tx, id, &expected)?.map(|(event, _)| event))
+}
+
+pub(in crate::transport::inbox_events) fn saved_status(
+    tx: &WriteTx<'_>,
+    id: &str,
+    expected: &Jid,
+) -> Result<Option<(EventId, Jid)>> {
     // The local inbox key alone does not authenticate the status author.
     let key = format!("received:status@broadcast:{id}");
     let Some(marker) = tx.get_json::<Value>(Table::Inbox, key.as_bytes(), 1)? else {
@@ -71,11 +79,24 @@ pub(in crate::transport::inbox_events) fn original_event(
     if node.description != "message"
         || node.get_attr("id").and_then(|v| v.as_text()) != Some(id)
         || chat.to_string() != "status@broadcast"
-        || !same_author(tx, &sender, &expected)?
+        || !same_author(tx, &sender, expected)?
     {
         return Ok(None);
     }
-    Ok(serde_json::from_value(marker["event_id"].clone()).ok())
+    let Ok(event) = serde_json::from_value(marker["event_id"].clone()) else {
+        return Ok(None);
+    };
+    if tx
+        .get_json::<bool>(
+            Table::Checkpoints,
+            &crate::transport::status_receipts::revoked_key(event),
+            1,
+        )?
+        .unwrap_or(false)
+    {
+        return Ok(None);
+    }
+    Ok(Some((event, sender)))
 }
 
 // Android 2.26.43.72 FOp.CR7 00dc..00f8 uses the self sender for

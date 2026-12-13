@@ -20,6 +20,28 @@ use crate::{
 };
 use serde::{Deserialize, Serialize};
 
+pub(super) fn revoked_key(event: crate::model::ids::EventId) -> Vec<u8> {
+    format!("status-revoked:{}", hex::encode(event.0)).into_bytes()
+}
+
+/// Select a recent incoming post unless a committed poster revocation exists,
+/// including updates outside the caller's journal page.
+pub fn recent_status<'a>(
+    tx: &crate::store::ReadTx<'_>,
+    event: &'a crate::sync::EventEnvelope,
+    now: Timestamp,
+) -> Result<Option<&'a crate::model::message::Message>> {
+    if let crate::sync::SyncEvent::NewMessage(message) = &event.event
+        && message.is_recent_status(now)
+        && !tx
+            .get_json::<bool>(Table::Checkpoints, &revoked_key(event.event_id), 1)?
+            .unwrap_or(false)
+    {
+        return Ok(Some(message));
+    }
+    Ok(None)
+}
+
 const PREFIX: &str = "status-receipt:";
 
 /// What a viewer's device reported about one of our statuses.

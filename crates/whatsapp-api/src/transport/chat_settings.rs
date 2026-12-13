@@ -176,7 +176,7 @@ pub fn validate_timer(seconds: u32) -> Result<()> {
 fn protocol_type(value: u32) -> bool {
     value <= 41 && !matches!(value, 1 | 2 | 12 | 13 | 15 | 23 | 33)
 }
-fn decode_envelope(payload: &[u8]) -> Option<Envelope> {
+pub(super) fn decode_envelope(payload: &[u8]) -> Option<Envelope> {
     let protocol =
         super::protobuf_enum::decode_nested::<ProtocolMessage>(payload, 12, 2, protocol_type)
             .ok()?

@@ -1,0 +1,62 @@
+{
+  "status-revoke-owner": {
+    "class": "LX/Ev6;",
+    "file": "status-revoke-owner.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A01",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/status_revoke.rs"
+    ]
+  },
+  "status-revoke-reader": {
+    "class": "LX/FWh;",
+    "file": "status-revoke-reader.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "CR9",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/status_revoke.rs"
+    ]
+  },
+  "status-revoke-reply": {
+    "class": "LX/ATx;",
+    "file": "status-revoke-reply.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "BeG",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/status_revoke.rs"
+    ]
+  },
+  "status-revoke-store": {
+    "class": "LX/F17;",
+    "file": "status-revoke-store.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A03",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/status_revoke.rs"
+    ]
+  },
+  "status-revoke-type": {
+    "class": "LX/ECd;",
+    "file": "status-revoke-type.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "<clinit>",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/status_revoke.rs"
+    ]
+  }
+}

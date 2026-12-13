@@ -154,5 +154,29 @@ messages and shorter disappearing timers at or beyond their deadline.
 The local observation time cannot make an old post fresh.
 
 **Unknown.** Campaign eligibility, native clock precedence and group
-status expiry. This historical age filter does not reconcile subsequent
-revocations, delete records or establish present visibility.
+status expiry. The age check alone cannot establish present visibility.
+
+## Poster revocations
+
+**Confirmed, Android 2.26.43.72.** In the [retained trace](apk/2.26.43.72-status-revoke/),
+FWh.CR9 (001a..0062) requires a present type matching ECd.A0T
+(REVOKE, zero in ECd.<clinit> 0000..0014). It reads the key and poster
+at 0092..010c. Ev6.A01 (0434..04b8) compares the sender with the
+original poster, including identity mapping through A8u.A01. The mismatch
+branch explicitly rejects a different poster. F17.A03 (0108..0164,
+028a..02c0) looks up stored posts including parts. ATx.BeG checks
+revocation before allowing a reply.
+
+**Inferred Rust mapping, tested offline.** Accept a single incoming
+status@broadcast post with an exact saved ID, explicit sender-owned key,
+broadcast remote and empty or absent embedded participant. Compare the
+authenticated sender against the decrypted original route using bare
+identity or a stored authenticated phone/LID pair. An ID alone is insufficient.
+The update and a checkpoint keyed by the original event ID commit together.
+The recent view consults that checkpoint across journal pages. New quote
+lookups skip revoked originals. Existing events and their links remain
+historical. The regression test covers rollback, reopen, duplicate delivery,
+wrong poster and route, missing type and an unowned key.
+
+**Unknown.** Live key variants, multipart handling, revocation before the
+original arrives and native retention. No live status was sent or revoked.

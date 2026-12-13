@@ -1,0 +1,38 @@
+{
+  "inventory.json": {
+    "bytes": 2741,
+    "sha256": "362fcbfe5a062331bf8c4ee4c0eb6b616ee57b7a34d020c1a8b631aa9740a13a"
+  },
+  "manifest.json": {
+    "bytes": 1000,
+    "sha256": "af9eafff8b7060c2d4513d4adb98ec0d35c98c8b86dcf2b4ab47a31ae8fd25ef"
+  },
+  "status-revoke-owner.txt": {
+    "bytes": 23394,
+    "sha256": "17cf1c068707578fd127e709ba5c59cf2da3db85f3a73171180a51d3f417de9d"
+  },
+  "status-revoke-reader.txt": {
+    "bytes": 4057,
+    "sha256": "340dd9fcb375651bd2488c02c4e007b7d0de30de29687a4e3518173ea05f65cc"
+  },
+  "status-revoke-reply.txt": {
+    "bytes": 723,
+    "sha256": "f1c1b0eafc1673cd33c022fb8983dac6ff60072f3a23bf96677f31b71eacb5b7"
+  },
+  "status-revoke-store.txt": {
+    "bytes": 24131,
+    "sha256": "bb79612bae07262c5973c6a1681164823d23c6565f47dbe7a8ae6ab867b01b8d"
+  },
+  "status-revoke-type.txt": {
+    "bytes": 13640,
+    "sha256": "47a558239c57136d40a3848a9a42ce2a2cd9ad8158283b172186a3dcf34228de"
+  },
+  "targets.json": {
+    "bytes": 1763,
+    "sha256": "47756bffa51cb1c358e5c5c4b5ff47fcc79442baa300e6ee504822639b180f6c"
+  },
+  "tokens.json": {
+    "bytes": 23020,
+    "sha256": "eb23b56ce46354e68e6c09f38d69e568e8c3a7c012bc02450e15454531cb002a"
+  }
+}

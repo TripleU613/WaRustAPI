@@ -48,6 +48,7 @@ mod status_context;
 mod status_notification;
 mod status_preview;
 mod status_quote;
+mod status_revoke;
 mod sticker_display;
 mod sticker_pack;
 mod template;
@@ -2141,7 +2142,8 @@ pub(super) fn publish(
         None
     };
     let (response, proposal_parent) = response.unzip();
-    let projected = if let Some(event) = peer_edit {
+    let (revocation, revoked_id) = status_revoke::project(tx, node, payload)?.unzip();
+    let projected = if let Some(event) = revocation.or(peer_edit) {
         event
     } else if revoke_too_old {
         unsupported_event(key)
@@ -2220,6 +2222,14 @@ pub(super) fn publish(
     }
     crate::store::poll::record_ballot(tx, &projected, payload, false)?;
     let envelope = tx.append_event(projected)?;
+    if let Some(id) = revoked_id {
+        tx.put_json(
+            Table::Checkpoints,
+            &super::status_receipts::revoked_key(id),
+            1,
+            &true,
+        )?;
+    }
     if let Some(parent) = proposal_parent.flatten() {
         crate::store::poll::PollCheckpoint::accept_inbox(tx, &envelope, &parent)?;
     }

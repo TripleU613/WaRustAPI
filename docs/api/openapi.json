@@ -14915,7 +14915,7 @@
             "name": "recent-statuses",
             "in": "query",
             "schema": {"type": "boolean"},
-            "description": "CLI only. Count incoming status broadcasts in the next batch aged 0 through 24 hours inclusive. Excludes unknown timestamps, view-once and expired disappearing messages. Cannot combine with --ack, --summary, --call-history or --quoted-calls."
+            "description": "CLI only. Count incoming status broadcasts in the next batch aged 0 through 24 hours inclusive. Excludes unknown timestamps, view-once messages, expired disappearing messages and posts with a matched poster revocation. Cannot combine with --ack, --summary, --call-history or --quoted-calls."
           },
           {
             "name": "quoted-calls",
@@ -15055,7 +15055,7 @@
         "x-recent-statuses": {
           "type": "array",
           "items": {"type": "object", "required": ["key", "content", "server_timestamp"]},
-          "description": "Private Message records from the selected journal batch in journal order. No cursor advance. This age filter does not resolve subsequent revocations or guarantee current availability.",
+          "description": "Private Message records from the selected journal batch in journal order. No cursor advance. Excludes stored poster revocations even outside this batch. Historical events remain available. Current availability is not guaranteed.",
           "x-cli": "events --recent-statuses --json",
           "x-transport": ["cli"],
           "x-live": false,

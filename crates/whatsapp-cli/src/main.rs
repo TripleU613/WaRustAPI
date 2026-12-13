@@ -3220,21 +3220,18 @@ async fn run(cli: Cli) -> Result<(), Error> {
             if *recent_statuses {
                 use whatsapp_api::model::time::Timestamp;
                 let local = Timestamp::now();
+                let tx = c.store().read_snapshot()?;
                 let now = Timestamp(
-                    c.store()
-                        .read(|tx| whatsapp_api::transport::clock::server_now(tx, local.0))?
-                        .unwrap_or(local.0),
+                    whatsapp_api::transport::clock::server_now(&tx, local.0)?.unwrap_or(local.0),
                 );
-                let rows: Vec<_> = batch
-                    .events
-                    .iter()
-                    .filter_map(|e| match &e.event {
-                        whatsapp_api::sync::SyncEvent::NewMessage(m) if m.is_recent_status(now) => {
-                            Some(m)
-                        }
-                        _ => None,
-                    })
-                    .collect();
+                let mut rows = Vec::new();
+                for event in &batch.events {
+                    if let Some(message) =
+                        whatsapp_api::transport::status_receipts::recent_status(&tx, event, now)?
+                    {
+                        rows.push(message);
+                    }
+                }
                 if cli.json {
                     println!(
                         "{}",

@@ -1,0 +1,78 @@
+# APK-derived structural disassembly: LX/FWh;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method CR9(LL) flags=0x1 registers=17
+  # full signature: LX/FWh;->CR9(LX/ElJ;)LX/AQ5;
+  0000..0002 op=12 const/4 v7, #0x0
+  0002..0006 op=08 move-object/from16 v4, v16
+  0006..000c op=71 invoke-static {v4, v7}, LX/00l;->A09(Ljava/lang/Object;I)V
+  000c..0010 op=54 iget-object v0, v15, LX/FWh;->A03:LX/05a;
+  0010..0016 op=71 invoke-static {v0}, LX/2L6;->A1X(LX/05a;)V
+  0016..001a op=54 iget-object v3, v4, LX/ElJ;->A01:LX/DiW;
+  001a..0020 op=6e invoke-virtual {v3}, LX/DiW;->A0E()Z
+  0020..0022 op=0a move-result v0
+  0022..0024 op=12 const/4 v2, #0x0
+  0024..0028 op=38 if-eqz v0, +0x20
+  0028..002c op=54 iget-object v0, v3, LX/DiW;->protocolMessage_:LX/DiN;
+  002c..002e op=07 move-object v1, v0
+  002e..0032 op=39 if-nez v0, +0x6
+  0032..0036 op=62 sget-object v0, LX/DiN;->DEFAULT_INSTANCE:LX/DiN;
+  0036..003a op=38 if-eqz v0, +0x17
+  003a..003e op=52 iget v0, v0, LX/DiN;->bitField0_:I
+  003e..0042 op=dd and-int/lit8 v0, v0, #0x2
+  0042..0046 op=38 if-eqz v0, +0x11
+  0046..004a op=39 if-nez v1, +0x6
+  004a..004e op=62 sget-object v1, LX/DiN;->DEFAULT_INSTANCE:LX/DiN;
+  004e..0052 op=38 if-eqz v1, +0xb
+  0052..0058 op=6e invoke-virtual {v1}, LX/DiN;->A00()LX/ECd;
+  0058..005a op=0c move-result-object v1
+  005a..005e op=62 sget-object v0, LX/ECd;->A0T:LX/ECd;
+  005e..0062 op=32 if-eq v1, v0, +0x5
+  0062..0064 op=11 return-object v2
+  0064..0066 op=07 move-object v1, v2
+  0066..0068 op=28 goto -0x6
+  0068..006c op=54 iget-object v2, v3, LX/DiW;->protocolMessage_:LX/DiN;
+  006c..0070 op=39 if-nez v2, +0xb
+  0070..0074 op=62 sget-object v2, LX/DiN;->DEFAULT_INSTANCE:LX/DiN;
+  0074..0078 op=39 if-nez v2, +0x7
+  0078..007e op=71 invoke-static {}, LX/2L8;->A1C()Ljava/lang/IllegalStateException;
+  007e..0080 op=0c move-result-object v0
+  0080..0082 op=27 throw v0
+  0082..0086 op=54 iget-object v0, v15, LX/FWh;->A02:LX/05a;
+  0086..008c op=71 invoke-static {v0}, LX/05a;->A03(LX/05a;)Ljava/lang/Object;
+  008c..008e op=0c move-result-object v1
+  008e..0092 op=1f check-cast v1, LX/Ele;
+  0092..0096 op=54 iget-object v0, v4, LX/ElJ;->A00:LX/Dxr;
+  0096..009c op=6e invoke-virtual {v1, v0}, LX/Ele;->A01(LX/Dxr;)LX/Dwc;
+  009c..009e op=0c move-result-object v10
+  009e..00a2 op=53 iget-wide v13, v0, LX/F1Z;->A05:J
+  00a2..00a6 op=16 const-wide/16 v11, #0xffff (-1)
+  00a6..00aa op=22 new-instance v9, LX/9Ka;
+  00aa..00b0 op=76 invoke-direct/range {v9..v14}, LX/9Ka;-><init>(LX/Dwc;JJ)V
+  00b0..00b4 op=54 iget-object v0, v15, LX/FWh;->A04:LX/05a;
+  00b4..00ba op=71 invoke-static {v0}, LX/2L9;->A0b(LX/05a;)LX/09F;
+  00ba..00bc op=0c move-result-object v4
+  00bc..00c0 op=54 iget-object v5, v10, LX/F1A;->A01:LX/1dW;
+  00c0..00c4 op=54 iget-object v3, v10, LX/Dwc;->A01:LX/0DY;
+  00c4..00c8 op=54 iget-object v6, v2, LX/DiN;->key_:LX/DiT;
+  00c8..00cc op=39 if-nez v6, +0x4
+  00cc..00d0 op=62 sget-object v6, LX/DiT;->DEFAULT_INSTANCE:LX/DiT;
+  00d0..00d6 op=71 invoke-static {v6}, LX/00l;->A05(Ljava/lang/Object;)V
+  00d6..00dc op=6e invoke-virtual {v9}, LX/AQ5;->A0U()Z
+  00dc..00de op=0a move-result v8
+  00de..00e4 op=77 invoke-static/range {v3..v8}, LX/DxC;->A00(LX/0DY;LX/09F;LX/1dW;LX/DiT;ZZ)LX/F1A;
+  00e4..00e6 op=0c move-result-object v2
+  00e6..00ea op=54 iget-object v1, v2, LX/F1A;->A01:LX/1dW;
+  00ea..00ee op=54 iget-object v0, v1, LX/1dW;->A01:Ljava/lang/String;
+  00ee..00f4 op=6e invoke-virtual {v9, v0}, LX/9Ka;->A0d(Ljava/lang/String;)V
+  00f4..00f8 op=55 iget-boolean v0, v1, LX/1dW;->A02:Z
+  00f8..00fc op=38 if-eqz v0, +0x8
+  00fc..0100 op=62 sget-object v0, LX/0EG;->A00:LX/0EG;
+  0100..0106 op=6e invoke-virtual {v9, v0}, LX/9Ka;->A0b(LX/0DY;)V
+  0106..0108 op=11 return-object v9
+  0108..010c op=54 iget-object v0, v2, LX/F1A;->A00:LX/0DY;
+  010c..010e op=28 goto -0x6
+  # exception table: 0 try range(s)
+.end method
