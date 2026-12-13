@@ -1532,7 +1532,7 @@ relaxation or account operation was added.
 ## Pinned sticker ingress and whole MIME preflight (2026-11-06)
 
 **Confirmed selected static / fixed offline:** Di4's core normal fields agree
-with Rust. The general schema decoder refuses its new audio oneof, so exact
+with Rust. The original decoder refused its audio oneof. The [updated decoder](apk-analysis.md#oneof-cases) confirms case 26 on 2.26.43.72. Earlier exact
 array/helper writes and a bounded normal-prefix descriptor check establish only
 the selected tags without literal-order guessing. Full embedded audio/Lottie/
 wrapper behavior remains outside this confirmation.

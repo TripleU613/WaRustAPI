@@ -19,8 +19,8 @@ use std::collections::BTreeMap;
 use std::path::Path;
 
 use crate::xref::{
-    MethodDump, decode_proto_field_numbers, decode_proto_presence_words, is_presence_bookkeeping,
-    pair_proto_fields, quoted_literal, unescape,
+    MethodDump, ProtoLayout, decode_proto_layout, is_presence_bookkeeping, pair_proto_fields,
+    quoted_literal, unescape,
 };
 
 /// Helper-call nesting followed before refusing.
@@ -222,7 +222,8 @@ enum Val {
     Int(i64),
     Str(String),
     Arr(usize),
-    /// A known non-string object: a class literal or a static non-String field.
+    Class(String),
+    /// A static non-String field.
     Object,
     /// The result of a call that was not followed: `"{call}, {why}"`.
     Opaque(String),
@@ -231,6 +232,7 @@ enum Val {
 
 #[derive(Clone, Debug, PartialEq)]
 enum Slot {
+    Class(String),
     Name(String),
     Object,
 }
@@ -305,6 +307,7 @@ pub(crate) fn descriptor_fields(
     for (index, value) in arrays.slots[id].iter().enumerate() {
         slots.push(match value {
             Some(Val::Str(s)) => Slot::Name(s.clone()),
+            Some(Val::Class(c)) => Slot::Class(c.clone()),
             Some(Val::Object) => Slot::Object,
             Some(Val::Opaque(call)) => {
                 return Err(format!("objects[{index}] comes from {call}"));
@@ -314,11 +317,12 @@ pub(crate) fn descriptor_fields(
         });
     }
     let info = unescape(&info);
-    let numbers = decode_proto_field_numbers(&info).map_err(str::to_owned)?;
-    // MessageSchema reads one `bitFieldN_` per presence word first (no oneofs
-    // are accepted), then the fields' objects; a hasbit name anywhere else, or
-    // a missing one, means the array is not what the descriptor describes.
-    let words = decode_proto_presence_words(&info).map_err(str::to_owned)? as usize;
+    let layout = decode_proto_layout(&info).map_err(str::to_owned)?;
+    if layout.groups != 0 {
+        return Ok((oneof_fields(&layout, &slots)?, ctx.used));
+    }
+    let numbers: Vec<_> = layout.fields.iter().map(|f| f.number).collect();
+    let words = layout.words;
     let leading = slots
         .iter()
         .take(words)
@@ -353,6 +357,77 @@ pub(crate) fn descriptor_fields(
         ));
     }
     Ok((numbers.into_iter().zip(names).collect(), ctx.used))
+}
+
+// Android 2.26.43.72 MessageSchema.newSchemaForRawMessageInfo
+// 037e..0400. A case has no individual string in the objects array.
+// Emit a structural label instead of guessing the original source name.
+fn oneof_fields(layout: &ProtoLayout, slots: &[Slot]) -> Result<Vec<(u32, String)>, String> {
+    let mut cursor = slots.iter();
+    let name = |slot: Option<&Slot>| -> Result<String, String> {
+        let Some(Slot::Name(raw)) = slot else {
+            return Err("expected field name".into());
+        };
+        raw.strip_suffix('_')
+            .filter(|s| {
+                !s.is_empty()
+                    && !is_presence_bookkeeping(raw)
+                    && s.bytes().all(|b| b.is_ascii_alphanumeric() || b == b'_')
+            })
+            .map(str::to_owned)
+            .ok_or_else(|| "invalid field name".into())
+    };
+    let mut groups = Vec::new();
+    for _ in 0..layout.groups {
+        let value = name(cursor.next())?;
+        let case = name(cursor.next())?;
+        if case != format!("{value}Case") || groups.contains(&value) {
+            return Err("inconsistent oneof storage pair".into());
+        }
+        groups.push(value);
+    }
+    for i in 0..layout.words {
+        if !matches!(cursor.next(),Some(Slot::Name(n)) if *n==format!("bitField{i}_")) {
+            return Err("missing oneof presence word".into());
+        }
+    }
+    let mut pairs = Vec::new();
+    for field in &layout.fields {
+        let base = field.kind & 0xff;
+        let mut label = match field.group {
+            Some(index) => format!("{}[{}]", groups[index], field.number),
+            None => name(cursor.next())?,
+        };
+        if matches!(base, 27 | 49 | 60 | 68) {
+            let Some(Slot::Class(class)) = cursor.next() else {
+                return Err("missing message class".into());
+            };
+            if !class.starts_with('L')
+                || !class.ends_with(';')
+                || class.len() < 3
+                || class.chars().any(char::is_whitespace)
+            {
+                return Err("invalid message class".into());
+            }
+            if field.group.is_some() {
+                label.push_str(&format!(" {class}"))
+            }
+        }
+        // Enum verifiers and map defaults each occupy a non-name slot.
+        let verifier = matches!(base, 12 | 30 | 44 | 63)
+            && (layout.proto2 || field.kind & 0x800 != 0)
+            || base == 50 && field.kind & 0x800 != 0;
+        for _ in 0..usize::from(base == 50) + usize::from(verifier) {
+            if !matches!(cursor.next(), Some(Slot::Object)) {
+                return Err("missing verifier or map default".into());
+            }
+        }
+        pairs.push((field.number, label));
+    }
+    if cursor.next().is_some() {
+        return Err("unused oneof object slots".into());
+    }
+    Ok(pairs)
 }
 
 /// Follow the entry method. A leading `packed-switch` on the
@@ -476,7 +551,12 @@ fn follow(
                 let dst = reg(0)?;
                 regs[dst] = quoted_literal(ops).map_or(Val::Unknown, Val::Str);
             }
-            "const-class" => regs[reg(0)?] = Val::Object,
+            "const-class" => {
+                regs[reg(0)?] = match ops.split_once(',') {
+                    Some((_, c)) => Val::Class(c.trim().to_owned()),
+                    None => Val::Unknown,
+                }
+            }
             "sget-object" => {
                 let dst = reg(0)?;
                 regs[dst] = if ops.ends_with(":Ljava/lang/String;") {
@@ -972,6 +1052,58 @@ mod tests {
             .find(|(_, n)| n == name)
             .map(|(n, _)| *n)
             .unwrap()
+    }
+
+    #[test]
+    fn oneof_status_classes_and_exact_slots() {
+        const STATUS: &str =
+            include_str!("../../docs/protocol/apk/2.26.43.72-oneof/oneof-status.txt");
+        const HELPER: &str =
+            include_str!("../../docs/protocol/apk/2.26.43.72-oneof/oneof-helper.txt");
+        let read = |text: &str| descriptor_fields(&entry(text), &mut helpers(&[HELPER]));
+        let (pairs, used) = read(STATUS).unwrap();
+        assert_eq!(used, ["LX/DBb;->A1A"]);
+        assert_eq!(pairs.len(), 8);
+        assert_eq!(number(&pairs, "type"), 1);
+        assert_eq!(number(&pairs, "actionUrl"), 2);
+        for (i, class) in ["LDN", "LDW", "LDf", "LDI", "LDJ", "LDH"]
+            .iter()
+            .enumerate()
+        {
+            let n = i as u32 + 3;
+            assert_eq!(
+                number(&pairs, &format!("attributionData[{n}] LX/{class};")),
+                n
+            );
+        }
+        for broken in [
+            STATUS.replace("attributionDataCase_", "otherCase_"),
+            STATUS.replace("const-class v1, LX/LDN;", "const-string v1, \"fake_\""),
+            STATUS.replace(r"\u{8}<\0", r"\u{8}<\u{1}"),
+        ] {
+            assert_ne!(broken, STATUS);
+            assert!(read(&broken).is_err());
+        }
+        assert!(descriptor_fields(&entry(STATUS), &mut helpers(&[])).is_err());
+    }
+
+    #[test]
+    fn oneof_scalar_groups_are_indexed_and_bounded() {
+        let info = "\0\u{2}\u{2}\0\u{1}\u{2}\u{2}\0\0\0\u{1}\u{3b}\u{1}\u{2}\u{3a}\0";
+        let layout = decode_proto_layout(info).unwrap();
+        let mut slots = ["a_", "aCase_", "b_", "bCase_"]
+            .map(|s| Slot::Name(s.to_owned()))
+            .to_vec();
+        assert_eq!(
+            oneof_fields(&layout, &slots).unwrap(),
+            [(1, "b[1]".into()), (2, "a[2]".into())]
+        );
+        slots.push(Slot::Object);
+        assert!(oneof_fields(&layout, &slots).is_err());
+        for end in 0..info.len() {
+            assert!(decode_proto_layout(&info[..end]).is_err())
+        }
+        assert!(crate::xref::decode_proto_field_numbers(info).is_err());
     }
 
     #[test]

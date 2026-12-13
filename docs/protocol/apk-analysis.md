@@ -182,7 +182,7 @@ with trailing names. The reader now validates the full declared field count,
 header bounds/list/map/initialization counts, ascending wire numbers, presence
 bounds and exact field-name count before printing any pairing. UTF-16 integer
 continuations are decoded with overflow checks. `bitFieldN_` bookkeeping names
-are excluded explicitly; oneof name mapping is refused rather than guessed.
+are excluded explicitly. See [oneof cases](#oneof-cases) for shared storage.
 
 **Confirmed, APK 2.26.37.71**: `com/google/protobuf/MessageSchema`'s
 `newSchemaForRawMessageInfo` tests `0x1000` at `0262..026a`, limits presence
@@ -196,7 +196,7 @@ the [official protobuf Java reader](https://github.com/protocolbuffers/protobuf/
 (accessed 2026-10-07); the APK offsets are the evidence for this build.
 Literal APK fixtures test mixed entry widths and every truncated prefix;
 additional fixtures test header corruption, presence bounds, integer overflow
-and unsupported oneofs. No partial field pairing is printed.
+and invalid oneof indices. No partial field pairing is printed.
 
 **One trap worth naming.** The literal must be extracted honouring `\"`: the
 encoding uses the raw character for field 34, which is `"`, so splitting the
@@ -410,3 +410,40 @@ cache references and the optional cache-initializer follow-through](apk/2.26.43.
 show selected get/fill paths, not proof of a cache reset or account switch.
 Static decompilation does not establish runtime behavior, complete ownership,
 APK signature validity or clock/lifecycle parity.
+
+## Oneof cases
+
+**Confirmed, Android 2.26.43.72.** In [MessageSchema.newSchemaForRawMessageInfo](apk/2.26.43.72-oneof/oneof-runtime.txt)
+the branch at 0176 reads an extra group index for kinds starting at 51.
+At 037e the runtime subtracts 51, consumes class objects for message and
+group cases and verifier objects for closed enums, then indexes paired
+storage and case fields at twice the group index. The descriptor carries
+no separate source name for each case. The exact reader prints the group
+name with the wire number in brackets and the DEX class when available.
+Literal-order fallback remains disabled for these descriptors.
+
+[LDY.dynamicMethod](apk/2.26.43.72-oneof/oneof-status.txt) declares one
+group, attributionData, and one presence word. [DBb.A1A](apk/2.26.43.72-oneof/oneof-helper.txt)
+writes the type name and verifier into slots 3 and 4. Slots 6 through 11
+contain classes for the six alternatives after type (1) and actionUrl (2).
+
+| Wire number | Case class |
+|---|---|
+| 3 | LX/LDN; |
+| 4 | LX/LDW; |
+| 5 | LX/LDf; |
+| 6 | LX/LDI; |
+| 7 | LX/LDJ; |
+| 8 | LX/LDH; |
+
+**Verified offline.** The following commands gave byte-identical output
+including the helper identity. The APK command also resolved Di4 sticker
+audio as case 26 with class LX/Dhn;.
+
+    cargo run --locked -p xtask -- retained-proto-fields docs/protocol/apk/2.26.43.72-oneof/oneof-status.txt
+    cargo run --locked -p xtask -- apk-proto-fields "$APK" --class 'LX/LDY;'
+
+**Unknown.** Class identity alone does not establish UI behavior, which
+case a sender will choose or whether a recipient will render it. The
+reader rejects unmatched storage names, absent class slots, invalid
+indices and trailing objects. Tests also cover multiple scalar groups.

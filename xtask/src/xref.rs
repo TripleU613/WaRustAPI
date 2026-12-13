@@ -2425,29 +2425,33 @@ pub(crate) fn is_presence_bookkeeping(name: &str) -> bool {
         .is_some_and(|s| !s.is_empty() && s.bytes().all(|b| b.is_ascii_digit()))
 }
 
-/// Field-entry layout follows protobuf MessageSchema.newSchemaForRawMessageInfo
-/// (official Java runtime): low byte is type, HAS_HAS_BIT=0x1000 adds a presence
-/// index only for scalar types <=17. The former fixed triples silently stopped
-/// at repeated fields such as APK 2.26.37.71 BX5.dynamicMethod's type 26.
-/// The descriptor's presence-word count: how many `bitFieldN_` names lead the
-/// objects array (after oneof pairs, which are refused). Validates the whole
-/// descriptor first.
-pub(crate) fn decode_proto_presence_words(info: &str) -> Result<u32, &'static str> {
-    if decode_proto_field_numbers(info)?.is_empty() {
-        return Ok(0);
-    }
-    // Header: flags, field count, oneofs, presence words (validated above).
-    let mut header = info.chars().map(u32::from);
-    if header.by_ref().take(3).any(|c| c >= 0xd800) {
-        return Err("presence-word header uses continuations");
-    }
-    match header.next() {
-        Some(words) if words < 0xd800 => Ok(words),
-        _ => Err("presence-word header uses continuations"),
-    }
+pub(crate) struct ProtoField {
+    pub number: u32,
+    pub kind: u32,
+    pub group: Option<usize>,
 }
 
+#[derive(Default)]
+pub(crate) struct ProtoLayout {
+    pub fields: Vec<ProtoField>,
+    pub groups: usize,
+    pub words: usize,
+    pub proto2: bool,
+}
+
+// Literal order cannot identify shared storage or class slots.
 pub(crate) fn decode_proto_field_numbers(info: &str) -> Result<Vec<u32>, &'static str> {
+    let layout = decode_proto_layout(info)?;
+    if layout.groups != 0 {
+        return Err("oneof requires exact object-array tracing");
+    }
+    Ok(layout.fields.into_iter().map(|f| f.number).collect())
+}
+
+/// Android 2.26.43.72 MessageSchema.newSchemaForRawMessageInfo at
+/// 0176 branches on type >= 51 and reads an additional group index.
+/// Ordinary scalar presence fields instead carry a bit index.
+pub(crate) fn decode_proto_layout(info: &str) -> Result<ProtoLayout, &'static str> {
     fn integer(input: &mut std::str::Chars<'_>) -> Result<u32, &'static str> {
         let mut value = 0u32;
         let mut shift = 0;
@@ -2475,7 +2479,7 @@ pub(crate) fn decode_proto_field_numbers(info: &str) -> Result<Vec<u32>, &'stati
     let count = integer(&mut input)?;
     if count == 0 {
         return if input.next().is_none() {
-            Ok(Vec::new())
+            Ok(ProtoLayout::default())
         } else {
             Err("trailing empty descriptor data")
         };
@@ -2491,13 +2495,14 @@ pub(crate) fn decode_proto_field_numbers(info: &str) -> Result<Vec<u32>, &'stati
     let maps = integer(&mut input)?;
     let lists = integer(&mut input)?;
     let initialized = integer(&mut input)?;
-    if oneofs != 0 {
-        return Err("oneof field-name pairing is unsupported");
+    if oneofs > count {
+        return Err("too many oneof groups");
     }
     if entries != count || presence_words > count || min == 0 || max > 0x1fff_ffff {
         return Err("invalid descriptor header");
     }
-    let mut numbers = Vec::with_capacity(count as usize);
+    let mut fields: Vec<ProtoField> = Vec::with_capacity(count as usize);
+    let mut used = vec![false; oneofs as usize];
     let mut seen_maps = 0;
     let mut seen_lists = 0;
     let mut seen_initialized = 0;
@@ -2507,8 +2512,10 @@ pub(crate) fn decode_proto_field_numbers(info: &str) -> Result<Vec<u32>, &'stati
         let base = kind & 0xff;
         if number == 0
             || number > 0x1fff_ffff
-            || numbers.last().is_some_and(|previous| number <= *previous)
-            || base > 50
+            || fields
+                .last()
+                .is_some_and(|previous| number <= previous.number)
+            || base > 68
             || kind & !0x1fff != 0
         {
             return Err("invalid descriptor field entry");
@@ -2522,21 +2529,38 @@ pub(crate) fn decode_proto_field_numbers(info: &str) -> Result<Vec<u32>, &'stati
                 return Err("presence index outside descriptor header");
             }
         }
+        let group = if base >= 51 {
+            let index = integer(&mut input)? as usize;
+            *used.get_mut(index).ok_or("invalid oneof group index")? = true;
+            Some(index)
+        } else {
+            None
+        };
         seen_maps += u32::from(base == 50);
         seen_lists += u32::from((18..=49).contains(&base));
         seen_initialized += u32::from(kind & 0x400 != 0);
-        numbers.push(number);
+        fields.push(ProtoField {
+            number,
+            kind,
+            group,
+        });
     }
     if input.next().is_some()
-        || numbers.first() != Some(&min)
-        || numbers.last() != Some(&max)
+        || fields.first().map(|f| f.number) != Some(min)
+        || used.contains(&false)
+        || fields.last().map(|f| f.number) != Some(max)
         || maps != seen_maps
         || lists != seen_lists
         || initialized != seen_initialized
     {
         return Err("descriptor header or length mismatch");
     }
-    Ok(numbers)
+    Ok(ProtoLayout {
+        fields,
+        groups: oneofs as usize,
+        words: presence_words as usize,
+        proto2: flags == 1,
+    })
 }
 
 /// The quoted literal inside an instruction annotation, honouring `\"`.

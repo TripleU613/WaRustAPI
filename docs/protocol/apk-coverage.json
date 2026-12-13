@@ -88,8 +88,8 @@
     },
     {
       "apk_sha256": "887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e",
-      "bundles": 33,
-      "topics": 355,
+      "bundles": 34,
+      "topics": 358,
       "version": "2.26.43.72"
     }
   ],
@@ -215,7 +215,8 @@
       "crates/whatsapp-cli/src/transport_receive.rs": 85,
       "xtask/src/bundle.rs": 20,
       "xtask/src/mex.rs": 18,
-      "xtask/src/xref.rs": 136
+      "xtask/src/retained_descriptor.rs": 2,
+      "xtask/src/xref.rs": 137
     },
     "missing": [],
     "scope": "crates/whatsapp-api/src/**/*.rs excluding generated proto code",
@@ -457,6 +458,6 @@
         "topic": "socket-sequence"
       }
     ],
-    "total": 2317
+    "total": 2320
   }
 }

@@ -1,0 +1,35 @@
+{
+  "oneof-helper": {
+    "class": "LX/DBb;",
+    "file": "oneof-helper.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A1A",
+    "methods": 1,
+    "rust_files": [
+      "xtask/src/retained_descriptor.rs"
+    ]
+  },
+  "oneof-runtime": {
+    "class": "Lcom/google/protobuf/MessageSchema;",
+    "file": "oneof-runtime.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "newSchemaForRawMessageInfo",
+    "methods": 1,
+    "rust_files": [
+      "xtask/src/xref.rs"
+    ]
+  },
+  "oneof-status": {
+    "class": "LX/LDY;",
+    "file": "oneof-status.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "dynamicMethod",
+    "methods": 1,
+    "rust_files": [
+      "xtask/src/retained_descriptor.rs"
+    ]
+  }
+}
