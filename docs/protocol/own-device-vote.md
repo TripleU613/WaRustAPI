@@ -94,7 +94,7 @@ mutation or delivery confirmation; the next valid vote still decrypts.
 
 An encrypted-store matrix covers PN/LID chats, own/peer parents, vote withdrawal,
 ordinary embedded-remote fallback, missing parent, foreign voter/creator,
-nonempty metadata, participant, group/status keys, mixed content, registration
+malformed metadata, participant, group/status keys, mixed content, registration
 and unsupported incoming parent refusal. Projection leaves all saved tables and
 journal unchanged until the normal receiver commits it. Existing ordinary
 peer-vote behavior and owned parent-secret precedence remain shared.
@@ -129,3 +129,27 @@ missing clock, unverified parent and a [valid text quiz](android-polls.md#text-q
 a peer and a synchronized voter selecting the same added label count twice.
 **Unknown** live synchronization and native handling of absent timestamps.
 This does not extend locally created poll forms or group votes.
+
+### Original question verification
+
+**Confirmed, Android 2.26.43.72.** [Dji.AET and Dji.A01](poll-votes.md#original-question-hash)
+write and read the question digest on Dea field 3. DbC.dynamicMethod
+0048 identifies the hash and revision ID. Etc.A01 uses the parent row
+and revision for comparison.
+
+**Inferred Rust behavior.** Direct peer votes and synchronized votes
+share the group update parser. The original question comes from a
+decrypted peer poll, a local poll reservation or a synchronized parent.
+The saved chat and creator still select the parent. A hash must match
+the exact nonempty UTF-8 question. A missing question on an older
+reservation remains usable with absent or empty metadata. Conflicting
+keys, repeated fields, malformed hashes and unverified edits do not
+produce a ballot. Verification never changes the stored question.
+
+**Offline tests.** The encrypted store matrix exercises both author
+directions on phone and LID chats, matching and mismatching hashes,
+missing legacy names and nonempty edit IDs. Peer projection checks
+a one-character difference and publishes the matching vote. Existing
+voter authentication and deadline checks still apply.
+
+**Unknown.** Live synchronized metadata and edited question history.

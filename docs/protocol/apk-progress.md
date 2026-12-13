@@ -6,7 +6,7 @@ This measures traceability. A link alone cannot establish implementation, test c
 
 | Directory | Linked | Files linked | Bundle | REA | Unlinked |
 |---|---|---:|---:|---:|---:|
-| **All** | `██████····` 67% | 180/267 | 173 | 14 | 87 |
+| **All** | `██████····` 67% | 181/268 | 174 | 14 | 87 |
 | binary | `████████··` 80% | 4/5 | 4 | 0 | 1 |
 | fingerprint | `··········` 0% | 0/1 | 0 | 0 | 1 |
 | fingerprint/qr | `··········` 0% | 0/2 | 0 | 0 | 2 |
@@ -35,7 +35,7 @@ This measures traceability. A link alone cannot establish implementation, test c
 | transport/groups/suggestions | `██████████` 100% | 1/1 | 1 | 0 | 0 |
 | transport/groups/suggestions/bulk | `██████████` 100% | 2/2 | 2 | 0 | 0 |
 | transport/identity_notifications | `███████···` 75% | 3/4 | 3 | 0 | 1 |
-| transport/inbox_events | `██████████` 100% | 34/34 | 34 | 0 | 0 |
+| transport/inbox_events | `██████████` 100% | 35/35 | 35 | 0 | 0 |
 | transport/inbox_events/media_display | `███·······` 33% | 1/3 | 1 | 0 | 2 |
 | transport/inbox_events/question | `██████████` 100% | 1/1 | 1 | 0 | 0 |
 | transport/inbox_events/status_preview | `██████████` 100% | 1/1 | 1 | 0 | 0 |

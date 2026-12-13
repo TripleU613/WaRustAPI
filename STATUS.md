@@ -1,3 +1,5 @@
+**Direct vote revisions (2026-12-13, offline).** Peer and synchronized ballots now share [original question checks](docs/protocol/own-device-vote.md#original-question-verification) with group ballots.
+
 **Group vote metadata (2026-12-13, offline).** Incoming group ballots can reference the [original poll name hash](docs/protocol/poll-votes.md#original-question-hash). Edited revisions still need verified history.
 
 **Sticker display (2026-12-13, offline).** Private events preserve [Android display flags and key time](docs/protocol/stickers.md#display-flags-and-key-time), including explicit false and zero.

@@ -52,6 +52,7 @@ mod status_revoke;
 mod sticker_display;
 mod sticker_pack;
 mod template;
+mod vote_target;
 
 // APK 37.71 CnN.A02 root t -> CaF.A09 -> CgC.A01 00c2..00e0,
 // 01c4..01d0 -> Cih.A0J: Java signed decimal and DEX wrapping ms.
@@ -109,14 +110,17 @@ pub(super) fn poll_context(
     let Some(vote) = super::polls::decode_vote(payload) else {
         return Ok(None);
     };
-    poll_context_for(tx, node, &vote, false)
+    let Some(reference) = vote_target::parse(payload) else {
+        return Ok(None);
+    };
+    poll_context_for(tx, node, &vote, &reference.revision)
 }
 
 fn poll_context_for(
     tx: &WriteTx<'_>,
     node: &Node,
     vote: &super::polls::EncryptedVote,
-    synchronized: bool,
+    reference: &vote_target::Revision,
 ) -> Result<Option<PollContext>> {
     if super::inbox::session_sender(node).is_none() {
         return Ok(None);
@@ -133,7 +137,7 @@ fn poll_context_for(
         let Some(saved) = record.saved else {
             return Ok(None);
         };
-        if synchronized && saved["status"] != "decrypted" {
+        if saved["status"] != "decrypted" {
             return Ok(None);
         }
         let sender = record.chat;
@@ -143,6 +147,7 @@ fn poll_context_for(
             return Ok(None);
         };
         let Some(poll_creation::VoteParent {
+            name,
             secret,
             options,
             end: end_time_ms,
@@ -158,6 +163,9 @@ fn poll_context_for(
         else {
             return Ok(None);
         };
+        if !reference.matches_name(Some(&name)) {
+            return Ok(None);
+        }
         let mut creators = vec![sender.to_non_ad()];
         if let Some(lid) = super::receipts::jid(node, "from")
             .filter(|j| j.server == crate::model::jid::Server::Lid)
@@ -192,7 +200,9 @@ fn poll_context_for(
     let Some(original) = super::polls::saved_chat(&own)? else {
         return Ok(None); // Legacy missing binding is unknown, not invented.
     };
-    if !authenticated_direct_chat(tx, &from, &original)? {
+    if !authenticated_direct_chat(tx, &from, &original)?
+        || !reference.matches_name(own["name"].as_str())
+    {
         return Ok(None);
     }
     let Ok(secret) = serde_json::from_value::<Vec<u8>>(own["secret"].clone()) else {
@@ -1819,7 +1829,6 @@ fn own_device_vote(
     node: &Node,
     payload: &[u8],
 ) -> Result<Option<SyncEvent>> {
-    use prost::Message as _;
     let Ok(fields) = crate::signal::direct::payload_fields(payload) else {
         return Ok(None);
     };
@@ -1831,18 +1840,10 @@ fn own_device_vote(
     let Some(mut vote) = super::polls::decode_vote(payload) else {
         return Ok(None);
     };
-    let Ok(envelope) = super::polls::Envelope::decode(payload) else {
+    let Some(reference) = vote_target::parse(payload) else {
         return Ok(None);
     };
-    let Some(update) = envelope.update else {
-        return Ok(None);
-    };
-    if update.metadata.as_ref().is_some_and(|m| !m.is_empty()) {
-        return Ok(None);
-    }
-    let Some(key) = update.poll_creation_message_key else {
-        return Ok(None);
-    };
+    let key = &reference.key;
     if key.participant.as_ref().is_some_and(|p| !p.is_empty()) {
         return Ok(None);
     }
@@ -1869,7 +1870,7 @@ fn own_device_vote(
     let parent = Node::new("message")
         .attr("from", chat.clone())
         .attr("id", vote.poll_id.as_str());
-    let Some(context) = poll_context_for(tx, &parent, &vote, true)? else {
+    let Some(context) = poll_context_for(tx, &parent, &vote, &reference.revision)? else {
         return Ok(None);
     };
     // Use the actual synchronized stanza clock, never the synthetic parent node.
@@ -3638,6 +3639,10 @@ mod tests {
                     "wrong_voter",
                     "wrong_creator",
                     "metadata",
+                    "original_hash",
+                    "wrong_hash",
+                    "unknown_edit",
+                    "legacy_hash",
                     "participant",
                     "status",
                     "group",
@@ -3651,6 +3656,9 @@ mod tests {
                     "quiz_parent",
                     "valid_quiz",
                 ] {
+                    if !owns_parent && case == "legacy_hash" {
+                        continue;
+                    }
                     if owns_parent
                         && matches!(
                             case,
@@ -3727,7 +3735,13 @@ mod tests {
                     store.write(|tx|{
                         account.save(tx)?;
                         if case!="missing_parent" {
-                            if owns_parent {tx.put_json(Table::Checkpoints,b"poll-secret:POLL",1,&serde_json::json!({"chat":peer,"secret":vec![7;32],"options":options,"creator_pn":own.to_string()}))?;}
+                            if owns_parent {
+                                let mut row = serde_json::json!({"chat":peer,"secret":vec![7;32],"options":options,"creator_pn":own.to_string()});
+                                if matches!(case,"original_hash"|"wrong_hash"|"unknown_edit") {
+                                    row["name"] = serde_json::json!("Q");
+                                }
+                                tx.put_json(Table::Checkpoints,b"poll-secret:POLL",1,&row)?;
+                            }
                             else {tx.put_json(Table::Checkpoints,format!("received:{chat}:POLL").as_bytes(),1,&serde_json::json!({"status":if case=="unverified"{"pending"}else{"decrypted"},"protobuf":plain}))?;}
                         }
                         Ok(())
@@ -3774,6 +3788,21 @@ mod tests {
                     )
                     .unwrap();
                     let update = envelope.update.as_mut().unwrap();
+                    if matches!(
+                        case,
+                        "original_hash" | "wrong_hash" | "unknown_edit" | "legacy_hash"
+                    ) {
+                        let mut bytes = vec![10, 32];
+                        bytes.extend(super::super::polls::option_hash(if case == "wrong_hash" {
+                            "q"
+                        } else {
+                            "Q"
+                        }));
+                        if case == "unknown_edit" {
+                            bytes.extend([18, 1, b'E']);
+                        }
+                        update.metadata = Some(bytes);
+                    }
                     if case == "metadata" {
                         update.metadata = Some(vec![8, 1]);
                     }
@@ -3832,7 +3861,13 @@ mod tests {
                     let own_vote = event.clone();
                     if matches!(
                         case,
-                        "good" | "empty" | "remote_other" | "early" | "deadline" | "valid_quiz"
+                        "good"
+                            | "original_hash"
+                            | "empty"
+                            | "remote_other"
+                            | "early"
+                            | "deadline"
+                            | "valid_quiz"
                     ) {
                         let Some(SyncEvent::MessageUpdated(update)) = event else {
                             panic!("{peer}/{owns_parent}/{case}: update missing")
@@ -5188,6 +5223,21 @@ mod tests {
             .attr("from", voter.clone())
             .attr("id", "VOTE1")
             .attr("t", "123");
+        let mut update =
+            <super::super::polls::Envelope as prost::Message>::decode(payload.as_slice()).unwrap();
+        for (name, accepted) in [("Lunch", false), ("Lunch?", true)] {
+            let mut bytes = vec![10, 32];
+            bytes.extend(super::super::polls::option_hash(name));
+            update.update.as_mut().unwrap().metadata = Some(bytes);
+            let wire = prost::Message::encode_to_vec(&update);
+            assert_eq!(
+                store
+                    .write(|tx| Ok(poll_context(tx, &vote_node, &wire)?.is_some()))
+                    .unwrap(),
+                accepted
+            );
+        }
+        let payload = prost::Message::encode_to_vec(&update);
         assert!(
             store
                 .write(|tx| publish(
