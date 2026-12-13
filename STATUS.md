@@ -1,3 +1,5 @@
+**Question answers (2026-12-12, offline).** Private events distinguish wrapped replies, keyed responses and status answers. [Evidence and limits](docs/protocol/questions.md#replies-and-answers).
+
 **Text questions (2026-12-12, offline).** Private events preserve question identity, inner text styling and quotes. Expired messages stay opaque. [Evidence](docs/protocol/questions.md).
 
 **Channel invitations (2026-12-12, offline).** Private events decode admin and V2 follower invitations, including quotes, bounded previews and admin expiration. [Evidence](docs/protocol/channel-invitations.md).

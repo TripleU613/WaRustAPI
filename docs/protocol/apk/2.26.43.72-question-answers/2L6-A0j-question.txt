@@ -1,0 +1,10 @@
+# class: LX/2L6;
+# extends: Ljava/lang/Object;
+
+.method public A0j(LL)  # .registers 2
+    # full signature: LX/2L6;->A0j(Ljava/lang/String;)LX/0DY;
+    0000..0004  sget-object  v0, LX/0DY;->A00:LX/0Di;
+    0004..000a  invoke-virtual  {v0, v1}, LX/0Di;->A02(Ljava/lang/String;)LX/0DY;
+    000a..000c  move-result-object  v0
+    000c..000e  return-object  v0
+.end method

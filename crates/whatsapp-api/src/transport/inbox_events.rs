@@ -699,8 +699,10 @@ fn project(
         let Ok(fields) = crate::signal::direct::payload_fields(payload) else {
             return unsupported();
         };
-        if fields.contains(&101) {
-            let Some(content) = question::decode(key, node, payload, &fields, own) else {
+        if fields.iter().any(|n| matches!(n, 101 | 105..=107)) {
+            let Some(content) =
+                question::decode(key, node, payload, &fields, own, Direction::Incoming)
+            else {
                 return unsupported();
             };
             return event_with_content(key, node, payload, Some(content), own);
@@ -1803,7 +1805,19 @@ pub(super) fn own_device_message(
     }
     let projection_key = format!("received:{chat}:{id}");
     // Cf2.CR7 checks the authenticated envelope's direction for legacy flow versions.
-    let content = if fields.contains(&76) || fields.contains(&121) {
+    let content = if fields.contains(&105) || fields.contains(&107) {
+        let Some(answer) = question::decode(
+            projection_key.as_bytes(),
+            &projection,
+            payload,
+            &fields,
+            own,
+            Direction::Outgoing,
+        ) else {
+            return Ok(None);
+        };
+        Some(answer)
+    } else if fields.contains(&76) || fields.contains(&121) {
         let Some(actor) = super::receipts::jid(node, "from").map(|j| j.to_non_ad()) else {
             return Ok(None);
         };

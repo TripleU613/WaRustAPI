@@ -1,0 +1,32 @@
+# class: LX/FQq;
+# extends: Ljava/lang/Object;
+
+.method public C9P(VLL)  # .registers 6
+    # full signature: LX/FQq;->C9P(LX/18U;LX/F1S;)V
+    0000..0006  invoke-static  {v4, v5}, LX/00l;->A0A(Ljava/lang/Object;Ljava/lang/Object;)V
+    0006..000c  invoke-static  {v4}, LX/DDw;->A00(LX/18U;)LX/FMz;
+    000c..000e  move-result-object  v0
+    000e..0012  if-eqz  v0, +0x2d
+    0012..0016  iget-object  v2, v5, LX/F1S;->A01:LX/DWP;
+    0016..001c  invoke-static  {v2}, LX/DBc;->A0w(Lcom/google/protobuf/GeneratedMessageLite$Builder;)LX/DiW;
+    001c..001e  move-result-object  v1
+    001e..0024  invoke-virtual  {v2}, Lcom/google/protobuf/GeneratedMessageLite$Builder;->clear()Lcom/google/protobuf/GeneratedMessageLite$Builder;
+    0024..0028  iget-object  v0, v2, Lcom/google/protobuf/GeneratedMessageLite$Builder;->instance:Lcom/google/protobuf/GeneratedMessageLite;
+    0028..002c  check-cast  v0, LX/DiW;
+    002c..0030  iget-object  v0, v0, LX/DiW;->questionReplyMessage_:LX/DXv;
+    0030..0034  if-nez  v0, +0x4
+    0034..0038  sget-object  v0, LX/DXv;->DEFAULT_INSTANCE:LX/DXv;
+    0038..003e  invoke-static  {v0}, LX/DBc;->A0u(Lcom/google/protobuf/GeneratedMessageLite;)LX/DWM;
+    003e..0040  move-result-object  v0
+    0040..0046  invoke-virtual  {v0, v1}, LX/DWM;->A03(LX/DiW;)V
+    0046..004c  invoke-static  {v2}, LX/DBd;->A10(Lcom/google/protobuf/GeneratedMessageLite$Builder;)LX/DiW;
+    004c..004e  move-result-object  v2
+    004e..0054  invoke-static  {v0}, LX/DBe;->A0r(Lcom/google/protobuf/GeneratedMessageLite$Builder;)LX/DXv;
+    0054..0056  move-result-object  v0
+    0056..005a  iput-object  v0, v2, LX/DiW;->questionReplyMessage_:LX/DXv;
+    005a..005e  iget  v1, v2, LX/DiW;->bitField2_:I
+    005e..0062  const/high16  v0, #0x200000
+    0062..0064  or-int/2addr  v1, v0
+    0064..0068  iput  v1, v2, LX/DiW;->bitField2_:I
+    0068..006a  return-void
+.end method

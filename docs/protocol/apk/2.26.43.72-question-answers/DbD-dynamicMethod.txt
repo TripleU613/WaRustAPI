@@ -1,0 +1,52 @@
+# class: LX/DbD;
+# extends: Lcom/google/protobuf/GeneratedMessageLite;
+
+.method public dynamicMethod(LLLL)  # .registers 7
+    # full signature: LX/DbD;->dynamicMethod(Lcom/google/protobuf/GeneratedMessageLite$MethodToInvoke;Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    0000..0006  invoke-virtual  {v4}, Ljava/lang/Enum;->ordinal()I
+    0006..0008  move-result  v2
+    0008..000a  const/4  v1, #0x1
+    000a..000c  const/4  v0, #0x0
+    000c..0012  packed-switch  v2, payload@0x9c, cases=[0:@0x1c, 1:@0x26, 2:@0x2e, 3:@0x8e, 4:@0x4e, 5:@0x28, 6:@0x5a], default@0x12
+    0012..0018  invoke-static  {}, LX/8t1;->A1K()Ljava/lang/UnsupportedOperationException;
+    0018..001a  move-result-object  v0
+    001a..001c  throw  v0
+    001c..0022  invoke-static  {v1}, Ljava/lang/Byte;->valueOf(B)Ljava/lang/Byte;
+    0022..0024  move-result-object  v0
+    0024..0026  return-object  v0
+    0026..0028  return-object  v0
+    0028..002c  sget-object  v0, LX/DbD;->DEFAULT_INSTANCE:LX/DbD;
+    002c..002e  return-object  v0
+    002e..0034  invoke-static  {}, LX/8t6;->A1b()[Ljava/lang/Object;
+    0034..0036  move-result-object  v2
+    0036..003c  invoke-static  {v2}, LX/DBg;->A1F([Ljava/lang/Object;)V
+    003c..0040  const-string  v1, "\u{1}\u{2}\0\u{1}\u{1}\u{2}\u{2}\0\0\0\u{1}ဉ\0\u{2}ဈ\u{1}"
+    0040..0044  sget-object  v0, LX/DbD;->DEFAULT_INSTANCE:LX/DbD;
+    0044..004a  invoke-static  {v0, v1, v2}, Lcom/google/protobuf/GeneratedMessageLite;->newMessageInfo(Lcom/google/protobuf/MessageLite;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/Object;
+    004a..004c  move-result-object  v0
+    004c..004e  return-object  v0
+    004e..0052  new-instance  v0, LX/DRH;
+    0052..0058  invoke-direct  {v0}, LX/DRH;-><init>()V
+    0058..005a  return-object  v0
+    005a..005e  sget-object  v0, LX/DbD;->PARSER:Lcom/google/protobuf/Parser;
+    005e..0062  if-nez  v0, +0x1d
+    0062..0066  const-class  v1, LX/DbD;
+    0066..0068  monitor-enter
+    0068..006c  sget-object  v0, LX/DbD;->PARSER:Lcom/google/protobuf/Parser;
+    006c..0070  if-nez  v0, +0xc
+    0070..0074  sget-object  v0, Lcom/google/protobuf/AbstractParser;->EMPTY_REGISTRY:Lcom/google/protobuf/ExtensionRegistryLite;
+    0074..0078  sget-object  v0, LX/DbD;->DEFAULT_INSTANCE:LX/DbD;
+    0078..007e  invoke-static  {v0}, LX/8t1;->A0Y(Lcom/google/protobuf/GeneratedMessageLite;)Lcom/google/protobuf/GeneratedMessageLite$DefaultInstanceBasedParser;
+    007e..0080  move-result-object  v0
+    0080..0084  sput-object  v0, LX/DbD;->PARSER:Lcom/google/protobuf/Parser;
+    0084..0086  monitor-exit
+    0086..0088  return-object  v0
+    0088..008a  move-exception  v0
+    008a..008c  monitor-exit
+    008c..008e  throw  v0
+    008e..0092  new-instance  v0, LX/DbD;
+    0092..0098  invoke-direct  {v0}, LX/DbD;-><init>()V
+    0098..009a  return-object  v0
+    009a..009c  nop
+    009c..00c0  packed-switch-payload  size=7
+.end method

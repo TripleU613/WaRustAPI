@@ -6586,6 +6586,206 @@
         "x-live": false,
         "description": "Private received text question, including the original text presentation and optional quoted reference. No reply is sent."
       },
+      "QuestionAnswerContent": {
+        "oneOf": [
+          {
+            "type": "object",
+            "required": [
+              "QuestionReply"
+            ],
+            "properties": {
+              "QuestionReply": {
+                "type": "object",
+                "required": [
+                  "body",
+                  "quoted",
+                  "style"
+                ],
+                "properties": {
+                  "body": {
+                    "type": "string"
+                  },
+                  "quoted": {
+                    "type": [
+                      "object",
+                      "null"
+                    ]
+                  },
+                  "style": {
+                    "type": "object",
+                    "required": [
+                      "text_argb",
+                      "background_argb",
+                      "font"
+                    ],
+                    "properties": {
+                      "text_argb": {
+                        "type": [
+                          "integer",
+                          "null"
+                        ],
+                        "minimum": 0,
+                        "maximum": 4294967295
+                      },
+                      "background_argb": {
+                        "type": [
+                          "integer",
+                          "null"
+                        ],
+                        "minimum": 0,
+                        "maximum": 4294967295
+                      },
+                      "font": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "enum": [
+                          "SansSerif",
+                          "Serif",
+                          "FacebookScriptRegular",
+                          "BebasNeueRegular",
+                          "SystemBold",
+                          "MorningBreezeRegular",
+                          "CalistogaRegular",
+                          "Exo2ExtraBold",
+                          "CourierPrimeBold",
+                          null
+                        ]
+                      }
+                    },
+                    "additionalProperties": false
+                  }
+                },
+                "additionalProperties": false
+              }
+            },
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "required": [
+              "QuestionResponse"
+            ],
+            "properties": {
+              "QuestionResponse": {
+                "type": "object",
+                "required": [
+                  "body",
+                  "target",
+                  "participant"
+                ],
+                "properties": {
+                  "body": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "target": {
+                    "type": "object",
+                    "required": [
+                      "chat",
+                      "sender",
+                      "direction",
+                      "id"
+                    ],
+                    "properties": {
+                      "chat": {
+                        "type": "object"
+                      },
+                      "sender": {
+                        "type": "null"
+                      },
+                      "direction": {
+                        "type": "string",
+                        "enum": [
+                          "Incoming",
+                          "Outgoing"
+                        ]
+                      },
+                      "id": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "participant": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                },
+                "additionalProperties": false
+              }
+            },
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "required": [
+              "StatusQuestionAnswer"
+            ],
+            "properties": {
+              "StatusQuestionAnswer": {
+                "type": "object",
+                "required": [
+                  "body",
+                  "target",
+                  "participant"
+                ],
+                "properties": {
+                  "body": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "target": {
+                    "type": "object",
+                    "required": [
+                      "chat",
+                      "sender",
+                      "direction",
+                      "id"
+                    ],
+                    "properties": {
+                      "chat": {
+                        "type": "object"
+                      },
+                      "sender": {
+                        "type": "null"
+                      },
+                      "direction": {
+                        "type": "string",
+                        "enum": [
+                          "Incoming",
+                          "Outgoing"
+                        ]
+                      },
+                      "id": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "participant": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                },
+                "additionalProperties": false
+              }
+            },
+            "additionalProperties": false
+          }
+        ],
+        "x-cli": "events",
+        "x-transport": "Android incoming question replies and answers",
+        "x-live": false,
+        "description": "Private wrapped text reply or keyed answer. A scoped parent reference does not verify the original question. Participant is a sender claim."
+      },
       "LocationRequestContent": {
         "oneOf": [
           {
@@ -11838,6 +12038,9 @@
         },
         "x-question-content": {
           "$ref": "#/components/schemas/QuestionContent"
+        },
+        "x-question-answer-content": {
+          "$ref": "#/components/schemas/QuestionAnswerContent"
         },
         "x-location-request-content": {
           "$ref": "#/components/schemas/LocationRequestContent"

@@ -6708,6 +6708,21 @@ mod tests {
                 b"\xaa\x06\x05\x0a\x03\x0a\x01?",
                 Some("question"),
             ),
+            (
+                "Q-REPLY",
+                b"\xd2\x06\x05\x0a\x03\x0a\x01!",
+                Some("reply_question"),
+            ),
+            (
+                "Q-RESPONSE",
+                b"\xda\x06\x0f\x0a\x0a\x0a\x051@lid\x1a\x01Q\x12\x01A",
+                Some("answer_question"),
+            ),
+            (
+                "Q-STATUS",
+                b"\xca\x06\x0f\x0a\x0a\x0a\x051@lid\x1a\x01Q\x12\x01S",
+                Some("answer_status"),
+            ),
             ("ASK-PHONE", b"\xb2\x03\x00", Some("phone_request")),
             ("ASK-MAP", b"\xc2\x08\x00", Some("request")),
             (
@@ -6940,6 +6955,23 @@ mod tests {
                         match kind {
                             "admin" => Some(9000),
                             "follower" => None,
+                            _ => panic!(),
+                        }
+                    );
+                }
+                MessageContent::QuestionReply(q) => {
+                    assert_eq!(kind, "reply_question");
+                    assert_eq!(q.body, "!");
+                }
+                MessageContent::QuestionResponse(a) | MessageContent::StatusQuestionAnswer(a) => {
+                    assert_eq!(a.target.direction, Direction::Incoming);
+                    assert_eq!(a.target.chat, card.key.chat);
+                    assert_eq!(a.target.id.as_str(), "Q");
+                    assert_eq!(
+                        a.body,
+                        match kind {
+                            "answer_question" => "A",
+                            "answer_status" => "S",
                             _ => panic!(),
                         }
                     );

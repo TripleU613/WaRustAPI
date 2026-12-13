@@ -1,6 +1,12 @@
 //! Android 2.26.43.72 FQH.C9d. See docs/protocol/questions.md.
-use super::{MessageContent, Node, text_quote};
-use crate::model::{jid::Jid, message::TextQuestion};
+use super::{
+    ChatId, Direction, MessageContent, MessageId, MessageKey, Node, chat_and_sender,
+    parent::Target, text_quote,
+};
+use crate::model::{
+    jid::Jid,
+    message::{QuestionAnswer, TextQuestion},
+};
 use prost::Message;
 
 // DiW.101 -> DXv.message (field 1). Keep opaque bytes until the root
@@ -9,11 +15,78 @@ use prost::Message;
 struct Envelope {
     #[prost(bytes = "vec", optional, tag = "101")]
     wrapper: Option<Vec<u8>>,
+    // DiW.106 FQG.C9d, 105 and 107 FP0.A01.
+    #[prost(bytes = "vec", optional, tag = "106")]
+    reply: Option<Vec<u8>>,
+    #[prost(message, optional, tag = "105")]
+    status: Option<Answer>,
+    #[prost(message, optional, tag = "107")]
+    response: Option<Answer>,
+}
+// DbH and DbD.dynamicMethod 003c use DBg.A1F for the key/text field names.
+#[derive(Message)]
+struct Answer {
+    #[prost(message, optional, tag = "1")]
+    key: Option<Target>,
+    #[prost(string, tag = "2")]
+    text: String,
 }
 #[derive(Message)]
 struct Wrapper {
     #[prost(bytes = "vec", optional, tag = "1")]
     message: Option<Vec<u8>>,
+}
+
+fn answer(a: Answer, chat: ChatId, actor: Direction, own: &[Jid]) -> Option<Box<QuestionAnswer>> {
+    // EJl.A00 and FP0.A01 017a..01ae use Java length, not a trim.
+    if a.text.is_empty() {
+        return None;
+    }
+    let t = a.key?;
+    // EG0.A00 requires a nonempty ID and parseable nonempty remote.
+    let remote = Jid::parse(t.remote.as_deref()?).ok()?;
+    if remote.is_ad() || remote.user.is_empty() {
+        return None;
+    }
+    let remote_chat = ChatId::from_jid(&remote).ok()?;
+    let id = MessageId::new(t.id).ok()?;
+    // DxC.A00 uses the actual chat unless the embedded remote denotes status.
+    let multi_party = matches!(chat, ChatId::Group(_) | ChatId::Broadcast(_));
+    let chat = if t.remote.as_deref() == Some("status@broadcast") {
+        remote_chat
+    } else {
+        chat
+    };
+    let participant = t
+        .participant
+        .as_deref()
+        .and_then(|p| Jid::parse(p).ok())
+        .filter(Jid::is_user_like)
+        .map(|j| j.to_non_ad());
+    // DxC.A00 005a..00b4: own copies keep fromMe. Incoming group
+    // references may name a third member instead of this account.
+    let other_member = multi_party
+        && participant
+            .as_ref()
+            .is_some_and(|p| !own.iter().any(|o| o.to_non_ad() == *p));
+    let outgoing = match actor {
+        Direction::Outgoing => t.from_me,
+        Direction::Incoming => !t.from_me && !other_member,
+    };
+    Some(Box::new(QuestionAnswer {
+        body: a.text,
+        target: MessageKey {
+            chat,
+            id,
+            direction: if outgoing {
+                Direction::Outgoing
+            } else {
+                Direction::Incoming
+            },
+            sender: None,
+        },
+        participant: participant.map(|p| p.to_string()),
+    }))
 }
 
 pub(super) fn decode(
@@ -22,12 +95,29 @@ pub(super) fn decode(
     payload: &[u8],
     fields: &[u32],
     own: &[Jid],
+    actor: Direction,
 ) -> Option<(MessageContent, Option<u32>)> {
     use crate::signal::direct::payload_fields;
-    if !matches!(fields, [101] | [35, 101] | [101, 35]) {
-        return None;
+    let root = match fields {
+        [n] | [35, n] | [n, 35] => *n,
+        _ => return None,
+    };
+    let env = Envelope::decode(payload).ok()?;
+    if matches!(root, 105 | 107) {
+        let (chat, _) = chat_and_sender(key, node)?;
+        let content = if root == 105 {
+            MessageContent::StatusQuestionAnswer(answer(env.status?, chat, actor, own)?)
+        } else {
+            MessageContent::QuestionResponse(answer(env.response?, chat, actor, own)?)
+        };
+        return Some((content, None));
     }
-    let wrapper = Envelope::decode(payload).ok()?.wrapper?;
+    // FQG.C9d checks the same text bits as FQH with a different selector.
+    let wrapper = match root {
+        101 => env.wrapper?,
+        106 => env.reply?,
+        _ => return None,
+    };
     if payload_fields(&wrapper).ok()?.as_slice() != [1] {
         return None;
     }
@@ -41,12 +131,17 @@ pub(super) fn decode(
     }
     let text = super::super::quotes::decode(&inner)?;
     let quoted = text_quote(key, node, &text, own)?;
+    let q = Box::new(TextQuestion {
+        body: text.text,
+        quoted,
+        style: text.style,
+    });
     Some((
-        MessageContent::Question(Box::new(TextQuestion {
-            body: text.text,
-            quoted,
-            style: text.style,
-        })),
+        if root == 106 {
+            MessageContent::QuestionReply(q)
+        } else {
+            MessageContent::Question(q)
+        },
         text.expiration,
     ))
 }
@@ -66,9 +161,117 @@ mod tests {
                 }
                 .encode_to_vec(),
             ),
+            ..Default::default()
         }
         .encode_to_vec()
     }
+    #[test]
+    fn question_reply_and_answers_keep_distinct_kinds() {
+        let raw = b"\xd2\x06\x0d\x0a\x0b\x32\x09\x0a\x01A\x8a\x01\x03\x0a\x01Q";
+        let SyncEvent::NewMessage(m) = event(b"fixture", &node(), raw) else {
+            panic!()
+        };
+        assert!(
+            matches!(m.content,MessageContent::QuestionReply(q) if q.quoted.as_ref().unwrap().key.id.as_str()=="Q"&&q.body=="A")
+        );
+        for (status, remote) in [(false, "1@lid"), (true, "status@broadcast")] {
+            let a = Answer {
+                key: Some(Target {
+                    remote: Some(remote.into()),
+                    id: "Q".into(),
+                    ..Default::default()
+                }),
+                text: " ".into(),
+            };
+            let mut e = Envelope::default();
+            if status {
+                e.status = Some(a)
+            } else {
+                e.response = Some(a)
+            }
+            let SyncEvent::NewMessage(m) = event(b"fixture", &node(), &e.encode_to_vec()) else {
+                panic!()
+            };
+            let a = match m.content {
+                MessageContent::QuestionResponse(a) if !status => a,
+                MessageContent::StatusQuestionAnswer(a) if status => a,
+                _ => panic!(),
+            };
+            assert_eq!(a.target.direction, Direction::Outgoing);
+            if status {
+                assert_eq!(a.target.chat.jid().to_string(), remote)
+            } else {
+                assert_eq!(a.target.chat, m.key.chat)
+            }
+            assert_eq!(a.body, " ");
+            assert_eq!(format!("{a:?}"), "QuestionAnswer([redacted])");
+            assert_eq!(
+                *a,
+                serde_json::from_slice::<QuestionAnswer>(&serde_json::to_vec(&a).unwrap()).unwrap()
+            );
+        }
+    }
+    #[test]
+    fn question_group_answer_participant_and_invalid_keys() {
+        for (remote, id, text, ok) in [
+            ("1@lid", "Q", "A", true),
+            ("", "Q", "A", false),
+            ("bad", "Q", "A", false),
+            ("1@lid", "", "A", false),
+            ("1@lid", "Q", "", false),
+        ] {
+            let raw = Envelope {
+                response: Some(Answer {
+                    key: Some(Target {
+                        remote: Some(remote.into()),
+                        id: id.into(),
+                        participant: Some("2@lid".into()),
+                        ..Default::default()
+                    }),
+                    text: text.into(),
+                }),
+                ..Default::default()
+            }
+            .encode_to_vec();
+            let e = event(b"fixture", &group_node(), &raw);
+            if ok {
+                let SyncEvent::NewMessage(m) = e else {
+                    panic!()
+                };
+                let MessageContent::QuestionResponse(a) = m.content else {
+                    panic!()
+                };
+                assert_eq!(a.target.chat, m.key.chat);
+                assert_eq!(a.participant.as_deref(), Some("2@lid"));
+                assert_eq!(a.target.direction, Direction::Incoming);
+                let own = [Jid::parse("2@lid").unwrap()];
+                let Some((MessageContent::QuestionResponse(a), _)) = decode(
+                    b"fixture",
+                    &group_node(),
+                    &raw,
+                    &[107],
+                    &own,
+                    Direction::Incoming,
+                ) else {
+                    panic!()
+                };
+                assert_eq!(a.target.direction, Direction::Outgoing);
+            } else {
+                assert!(matches!(e, SyncEvent::UnsupportedMessage(_)))
+            }
+        }
+        for raw in [
+            &b"\xda\x06\x03\x12\x01A"[..],
+            b"\xca\x06\x00",
+            b"\xd2\x06\x05\x0a\x03\x0a\x01!\xaa\x06\x00",
+        ] {
+            assert!(matches!(
+                event(b"fixture", &node(), raw),
+                SyncEvent::UnsupportedMessage(_)
+            ));
+        }
+    }
+
     #[test]
     fn question_text_and_extended_quote() {
         for n in [node(), group_node()] {

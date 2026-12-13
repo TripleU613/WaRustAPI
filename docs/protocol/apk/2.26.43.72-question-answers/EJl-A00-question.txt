@@ -1,0 +1,26 @@
+# class: LX/EJl;
+# extends: Ljava/lang/Object;
+
+.method public A00(ZL)  # .registers 4
+    # full signature: LX/EJl;->A00(LX/DiW;)Z
+    0000..0002  const/4  v2, #0x0
+    0002..0008  invoke-virtual  {v3}, LX/DiW;->A0F()Z
+    0008..000a  move-result  v0
+    000a..000e  if-eqz  v0, +0x1e
+    000e..0012  iget-object  v1, v3, LX/DiW;->statusQuestionAnswerMessage_:LX/DbH;
+    0012..0016  if-nez  v1, +0x4
+    0016..001a  sget-object  v1, LX/DbH;->DEFAULT_INSTANCE:LX/DbH;
+    001a..001e  iget-object  v0, v1, LX/DbH;->text_:Ljava/lang/String;
+    001e..0024  invoke-static  {v0}, LX/B1x;->A00(Ljava/lang/String;)I
+    0024..0026  move-result  v0
+    0026..002a  if-lez  v0, +0x10
+    002a..002e  iget-object  v0, v1, LX/DbH;->key_:LX/DiT;
+    002e..0032  if-nez  v0, +0x4
+    0032..0036  sget-object  v0, LX/DiT;->DEFAULT_INSTANCE:LX/DiT;
+    0036..003c  invoke-static  {v0}, LX/EG0;->A00(LX/DiT;)Z
+    003c..003e  move-result  v0
+    003e..0042  if-eqz  v0, +0x4
+    0042..0044  const/4  v0, #0x1
+    0044..0046  return  v0
+    0046..0048  return  v2
+.end method

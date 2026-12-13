@@ -21,4 +21,30 @@ The literal aa 06 05 0a 03 0a 01 3f represents a one-character question.
 
 **Unknown.** Live rollout, effective selector list and native UI behavior.
 Tests use offline direct, group and encrypted own-device fixtures. Other
-inner types, question replies, responses and transmission are outstanding.
+inner types and transmission are outstanding.
+
+## Replies and answers
+
+**Confirmed in Android 2.26.43.72.** [Retained methods](apk/2.26.43.72-question-answers/targets.json).
+FQG.C9d 0038..00b6 reads field 106 through DXv, checks extended text or
+conversation, and delegates to the ordinary reader under selector 0 of
+setting 0x47d9 and gate 0x4411. FQq.C9P writes this wrapper.
+
+[FP0.A01](apk/2.26.43.72-rsvp/reader.txt) handles two separate messages.
+At 00bc..0148 the status answer (105, DbH) uses EJl.A00. At 014e..021c
+the question response (107, DbD) checks the text and key directly.
+Both dynamicMethod descriptors use DBg.A1F for key (1) and text (2).
+B1x.A00 checks Java string length so whitespace counts. EG0.A00 requires
+nonempty ID and remote fields and a remote accepted by 2L6.A0j.
+
+**Inferred projection.** Following DxC.A00 in the location bundle, use
+the authenticated envelope chat except for the status singleton. Own copies
+keep the key's fromMe value. Incoming answers interpret it from the author's
+perspective and account for a named third member in a group. Rust accepts
+bare chat addresses supported by ChatId. A participant is a separate
+unverified claim. The reference never selects a device or changes a stored
+parent. Wrapped replies use the existing text quote and expiry checks.
+
+**Unknown.** Runtime selectors, unusual broadcast and alias attribution,
+parent existence and live delivery. Offline tests cover malformed keys,
+group attribution, status references, quote handling and encrypted copies.

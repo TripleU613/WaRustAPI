@@ -110,6 +110,12 @@ pub(super) fn payload(payload: &[u8], chat: &Jid) -> Option<Zeroizing<Vec<u8>>> 
         #[prost(bytes = "vec", optional, tag = "18")]
         live_location: Option<Vec<u8>>,
         // APK 2.26.43.72 DiW requestLocationMessage and requestLocationUpdateMessage.
+        #[prost(bytes = "vec", optional, tag = "105")]
+        status_answer: Option<Vec<u8>>,
+        #[prost(bytes = "vec", optional, tag = "106")]
+        question_reply: Option<Vec<u8>>,
+        #[prost(bytes = "vec", optional, tag = "107")]
+        question_response: Option<Vec<u8>>,
         #[prost(bytes = "vec", optional, tag = "101")]
         question: Option<Vec<u8>>,
         #[prost(bytes = "vec", optional, tag = "78")]
@@ -294,6 +300,9 @@ pub(super) fn payload(payload: &[u8], chat: &Jid) -> Option<Zeroizing<Vec<u8>>> 
                 | 90
                 | 93
                 | 101
+                | 105
+                | 106
+                | 107
                 | 111
                 | 113
                 | 115
@@ -359,6 +368,9 @@ pub(super) fn payload(payload: &[u8], chat: &Jid) -> Option<Zeroizing<Vec<u8>>> 
         || extended_poll
         || text.poll_image.is_some()
         || text.event_cover.is_some()
+        || text.status_answer.is_some()
+        || text.question_reply.is_some()
+        || text.question_response.is_some()
         || text.question.is_some()
         || text.channel_admin.is_some()
         || text.channel_follower.is_some()

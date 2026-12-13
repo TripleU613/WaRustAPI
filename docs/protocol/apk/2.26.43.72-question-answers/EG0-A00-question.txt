@@ -1,0 +1,28 @@
+# class: LX/EG0;
+# extends: Ljava/lang/Object;
+
+.method public A00(ZL)  # .registers 3
+    # full signature: LX/EG0;->A00(LX/DiT;)Z
+    0000..0004  if-eqz  v2, +0x27
+    0004..0008  iget  v1, v2, LX/DiT;->bitField0_:I
+    0008..000c  and-int/lit8  v0, v1, #0x4
+    000c..0010  if-eqz  v0, +0x21
+    0010..0014  iget-object  v0, v2, LX/DiT;->id_:Ljava/lang/String;
+    0014..0018  if-eqz  v0, +0x1d
+    0018..001e  invoke-virtual  {v0}, Ljava/lang/String;->length()I
+    001e..0020  move-result  v0
+    0020..0024  if-eqz  v0, +0x17
+    0024..0028  and-int/lit8  v0, v1, #0x1
+    0028..002c  if-eqz  v0, +0x13
+    002c..0030  iget-object  v1, v2, LX/DiT;->remoteJid_:Ljava/lang/String;
+    0030..0034  if-eqz  v1, +0xf
+    0034..003a  invoke-virtual  {v1}, Ljava/lang/String;->length()I
+    003a..003c  move-result  v0
+    003c..0040  if-eqz  v0, +0x9
+    0040..0046  invoke-static  {v1}, LX/2L6;->A0j(Ljava/lang/String;)LX/0DY;
+    0046..0048  move-result-object  v0
+    0048..004a  const/4  v1, #0x1
+    004a..004e  if-nez  v0, +0x3
+    004e..0050  const/4  v1, #0x0
+    0050..0052  return  v1
+.end method

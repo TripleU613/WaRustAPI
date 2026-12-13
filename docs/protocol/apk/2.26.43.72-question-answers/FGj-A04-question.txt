@@ -1,0 +1,47 @@
+# class: LX/FGj;
+# extends: Ljava/lang/Object;
+
+.method public A04(LLI)  # .registers 4
+    # full signature: LX/FGj;->A04(LX/FGj;I)Ljava/util/Set;
+    0000..0004  iget-object  v0, v2, LX/FGj;->A01:LX/08Y;
+    0004..000a  invoke-virtual  {v0, v3}, LX/00E;->A0i(I)Ljava/lang/String;
+    000a..000c  move-result-object  v1
+    000c..0010  if-eqz  v1, +0x47
+    0010..0016  invoke-virtual  {v1}, Ljava/lang/String;->length()I
+    0016..0018  move-result  v0
+    0018..001c  if-eqz  v0, +0x41
+    001c..0022  invoke-static  {v1}, LX/2LF;->A0T(Ljava/lang/CharSequence;)Ljava/util/List;
+    0022..0024  move-result-object  v0
+    0024..002a  invoke-static  {}, LX/1Xl;->A18()Ljava/util/ArrayList;
+    002a..002c  move-result-object  v3
+    002c..0032  invoke-interface  {v0}, Ljava/util/List;->iterator()Ljava/util/Iterator;
+    0032..0034  move-result-object  v1
+    0034..003a  invoke-interface  {v1}, Ljava/util/Iterator;->hasNext()Z
+    003a..003c  move-result  v0
+    003c..0040  if-eqz  v0, +0x6
+    0040..0046  invoke-static  {v3, v1}, LX/DBi;->A0q(Ljava/util/AbstractCollection;Ljava/util/Iterator;)V
+    0046..0048  goto  -0x9
+    0048..004e  invoke-static  {}, LX/1Xl;->A18()Ljava/util/ArrayList;
+    004e..0050  move-result-object  v2
+    0050..0056  invoke-interface  {v3}, Ljava/util/List;->iterator()Ljava/util/Iterator;
+    0056..0058  move-result-object  v1
+    0058..005e  invoke-interface  {v1}, Ljava/util/Iterator;->hasNext()Z
+    005e..0060  move-result  v0
+    0060..0064  if-eqz  v0, +0x18
+    0064..006a  invoke-static  {v1}, LX/2LD;->A08(Ljava/util/Iterator;)I
+    006a..006c  move-result  v0
+    006c..0072  invoke-static  {v0}, LX/FGj;->A00(I)LX/E8H;
+    0072..0074  move-result-object  v0
+    0074..0078  if-eqz  v0, -0xe
+    0078..007c  iget  v0, v0, LX/E8H;->androidWaType:I
+    007c..0082  invoke-static  {v0}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+    0082..0084  move-result-object  v0
+    0084..0088  if-eqz  v0, -0x16
+    0088..008e  invoke-virtual  {v2, v0}, Ljava/util/AbstractCollection;->add(Ljava/lang/Object;)Z
+    008e..0090  goto  -0x1b
+    0090..0096  invoke-static  {v2}, LX/07Z;->A1S(Ljava/lang/Iterable;)Ljava/util/Set;
+    0096..0098  move-result-object  v0
+    0098..009a  return-object  v0
+    009a..009e  sget-object  v0, LX/06e;->A00:LX/06e;
+    009e..00a0  return-object  v0
+.end method

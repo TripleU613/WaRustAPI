@@ -1,0 +1,13 @@
+# class: LX/DBg;
+# extends: Ljava/lang/Object;
+
+.method public A1F(VL)  # .registers 3
+    # full signature: LX/DBg;->A1F([Ljava/lang/Object;)V
+    0000..0002  const/4  v1, #0x1
+    0002..0006  const-string  v0, "key_"
+    0006..000a  aput-object  v0, v2, v1
+    000a..000e  const-string  v1, "text_"
+    000e..0010  const/4  v0, #0x2
+    0010..0014  aput-object  v1, v2, v0
+    0014..0016  return-void
+.end method

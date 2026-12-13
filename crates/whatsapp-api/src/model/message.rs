@@ -139,12 +139,34 @@ impl std::fmt::Debug for TextQuestion {
     }
 }
 
+/// Private reply to a question or status, as reported by its sender.
+#[derive(Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct QuestionAnswer {
+    /// Original answer, without whitespace normalization.
+    pub body: String,
+    /// Scoped reference. Receipt does not prove the parent exists.
+    pub target: MessageKey,
+    /// Optional participant claim, separate from the authenticated sender.
+    pub participant: Option<String>,
+}
+impl std::fmt::Debug for QuestionAnswer {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str("QuestionAnswer([redacted])")
+    }
+}
+
 /// Domain message content.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[non_exhaustive]
 pub enum MessageContent {
     /// Received Android text question. No reply is generated.
     Question(Box<TextQuestion>),
+    /// Wrapped text reply to a question.
+    QuestionReply(Box<TextQuestion>),
+    /// A keyed question response.
+    QuestionResponse(Box<QuestionAnswer>),
+    /// A keyed answer to a status question.
+    StatusQuestionAnswer(Box<QuestionAnswer>),
     /// Plain text (may quote another message).
     Text {
         /// Body text.

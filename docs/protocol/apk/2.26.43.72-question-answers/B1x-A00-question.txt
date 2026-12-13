@@ -1,0 +1,10 @@
+# class: LX/B1x;
+# extends: Ljava/lang/Object;
+
+.method public A00(IL)  # .registers 1
+    # full signature: LX/B1x;->A00(Ljava/lang/String;)I
+    0000..0006  invoke-static  {v0}, LX/00l;->A05(Ljava/lang/Object;)V
+    0006..000c  invoke-virtual  {v0}, Ljava/lang/String;->length()I
+    000c..000e  move-result  v0
+    000e..0010  return  v0
+.end method

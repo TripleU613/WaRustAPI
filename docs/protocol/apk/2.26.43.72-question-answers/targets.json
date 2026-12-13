@@ -1,0 +1,152 @@
+{
+  "answer-0di-a02-question": {
+    "class": "LX/0Di;",
+    "file": "0Di-A02-question.txt",
+    "method_filter": "A02",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/question.rs",
+      "crates/whatsapp-api/src/model/message.rs"
+    ]
+  },
+  "answer-0dn-a0h-question": {
+    "class": "LX/0Dn;",
+    "file": "0Dn-A0h-question.txt",
+    "method_filter": "A0h",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/question.rs",
+      "crates/whatsapp-api/src/model/message.rs"
+    ]
+  },
+  "answer-0dn-a0l-question": {
+    "class": "LX/0Dn;",
+    "file": "0Dn-A0l-question.txt",
+    "method_filter": "A0l",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/question.rs",
+      "crates/whatsapp-api/src/model/message.rs"
+    ]
+  },
+  "answer-2l6-a0j-question": {
+    "class": "LX/2L6;",
+    "file": "2L6-A0j-question.txt",
+    "method_filter": "A0j",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/question.rs",
+      "crates/whatsapp-api/src/model/message.rs"
+    ]
+  },
+  "answer-b1x-a00-question": {
+    "class": "LX/B1x;",
+    "file": "B1x-A00-question.txt",
+    "method_filter": "A00",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/question.rs",
+      "crates/whatsapp-api/src/model/message.rs"
+    ]
+  },
+  "answer-dbd-dynamicmethod": {
+    "class": "LX/DbD;",
+    "file": "DbD-dynamicMethod.txt",
+    "method_filter": "dynamicMethod",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/question.rs",
+      "crates/whatsapp-api/src/model/message.rs"
+    ]
+  },
+  "answer-dbg-a1f-question": {
+    "class": "LX/DBg;",
+    "file": "DBg-A1F-question.txt",
+    "method_filter": "A1F",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/question.rs",
+      "crates/whatsapp-api/src/model/message.rs"
+    ]
+  },
+  "answer-dbh-dynamicmethod": {
+    "class": "LX/DbH;",
+    "file": "DbH-dynamicMethod.txt",
+    "method_filter": "dynamicMethod",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/question.rs",
+      "crates/whatsapp-api/src/model/message.rs"
+    ]
+  },
+  "answer-diw-a0f-question": {
+    "class": "LX/DiW;",
+    "file": "DiW-A0F-question.txt",
+    "method_filter": "A0F",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/question.rs",
+      "crates/whatsapp-api/src/model/message.rs"
+    ]
+  },
+  "answer-dww-a14-question": {
+    "class": "LX/DwW;",
+    "file": "DwW-A14-question.txt",
+    "method_filter": "A14",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/question.rs",
+      "crates/whatsapp-api/src/model/message.rs"
+    ]
+  },
+  "answer-eg0-a00-question": {
+    "class": "LX/EG0;",
+    "file": "EG0-A00-question.txt",
+    "method_filter": "A00",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/question.rs",
+      "crates/whatsapp-api/src/model/message.rs"
+    ]
+  },
+  "answer-ejl-a00-question": {
+    "class": "LX/EJl;",
+    "file": "EJl-A00-question.txt",
+    "method_filter": "A00",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/question.rs",
+      "crates/whatsapp-api/src/model/message.rs"
+    ]
+  },
+  "answer-fgj-a04-question": {
+    "class": "LX/FGj;",
+    "file": "FGj-A04-question.txt",
+    "method_filter": "A04",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/question.rs",
+      "crates/whatsapp-api/src/model/message.rs"
+    ]
+  },
+  "answer-fqg-c9d": {
+    "class": "LX/FQG;",
+    "file": "FQG-C9d.txt",
+    "method_filter": "C9d",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/question.rs",
+      "crates/whatsapp-api/src/model/message.rs"
+    ]
+  },
+  "answer-fqq-c9p": {
+    "class": "LX/FQq;",
+    "file": "FQq-C9P.txt",
+    "method_filter": "C9P",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/question.rs",
+      "crates/whatsapp-api/src/model/message.rs"
+    ]
+  }
+}
