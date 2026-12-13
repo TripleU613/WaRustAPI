@@ -733,7 +733,7 @@ pub(super) fn prepare_vote(
     let (own_pn, own_lid) = store.write(|tx| login_identity(tx, account))?;
     let peer_lid = super::inbox::lid_for(store, peer)?;
     let mut binding = None;
-    let (secret, options, selectable, creator, deadline) =
+    let (secret, options, selectable, creator, deadline, question) =
         if target.key.direction == Direction::Incoming {
             if !matches!(target.key.chat, crate::model::ids::ChatId::Direct(_))
                 || target
@@ -755,6 +755,7 @@ pub(super) fn prepare_vote(
                 poll.selectable_count,
                 peer_lid.clone().unwrap_or_else(|| peer.to_non_ad()),
                 poll.end,
+                Some(poll.name),
             )
         } else {
             let own = own_record.ok_or_else(|| Error::invalid("poll", "unknown own poll"))?;
@@ -775,11 +776,27 @@ pub(super) fn prepare_vote(
                     .and_then(|n| u32::try_from(n).ok())
                     .ok_or_else(|| Error::invalid("poll", "invalid saved selectable count"))?,
             };
-            (secret, options, selectable, creator, None)
+            (
+                secret,
+                options,
+                selectable,
+                creator,
+                None,
+                own["name"].as_str().map(str::to_owned),
+            )
         };
     // F1F.A05 -> DwT.A00 -> Dji.AET 0034..0058. Use one confirmed
     // clock sample for the local deadline and the serialized sender time.
-    let now = store.read(|tx| super::clock::receipt_now(tx, Timestamp::now().as_millis()))?;
+    let (now, stamp) = store.read(|tx| {
+        // Android 2.26.43.72 Dji.AET 0068..0078, 08Y.A0J 4170..4182.
+        // Only original direct PN/LID polls have a supported revision here.
+        let stamp = matches!(peer.server, Server::User | Server::Lid)
+            && super::abprops::property_value_in(tx, 0x7b69)? == Some(1);
+        Ok((
+            super::clock::receipt_now(tx, Timestamp::now().as_millis())?,
+            stamp,
+        ))
+    })?;
     // F3D.A04 disallows a new local vote at equality, unlike a received ballot.
     if deadline.is_some_and(|end| end <= now) {
         return Err(Error::invalid("poll", "poll deadline reached"));
@@ -810,7 +827,13 @@ pub(super) fn prepare_vote(
     let enc = super::polls::encrypt_vote(&secret, &poll_id, &creator, &voter, selected, iv)?;
     let remote = peer_lid.unwrap_or_else(|| peer.to_non_ad());
     Ok((
-        super::polls::vote_payload(&remote, target, enc, now),
+        super::polls::vote_payload_with_question(
+            &remote,
+            target,
+            enc,
+            now,
+            question.as_deref().filter(|_| stamp),
+        ),
         binding,
     ))
 }
@@ -5317,6 +5340,34 @@ mod poll_scope_tests {
         },
         store::{MasterKey, OpenOptions, StaticKeySource},
     };
+    fn settle_stamp(store: &ProtocolStore, id: String, value: &str) {
+        use crate::transport::actions;
+        actions::reserve_pending(store).unwrap();
+        let prop = Node::new("prop")
+            .attr("config_code", "31593")
+            .attr("config_value", value.to_owned());
+        let props = Node::new("props").attr("hash", "h").children(vec![prop]);
+        assert!(
+            actions::record_reply(
+                store,
+                &Node::new("iq")
+                    .attr("type", "result")
+                    .attr("id", id)
+                    .children(vec![props])
+            )
+            .unwrap()
+        );
+    }
+
+    fn stamp_bytes(payload: &[u8]) -> Vec<u8> {
+        <super::super::polls::Envelope as prost::Message>::decode(payload)
+            .unwrap()
+            .update
+            .unwrap()
+            .metadata
+            .unwrap()
+    }
+
     #[test]
     fn direct_vote_uses_confirmed_time_and_rejects_closed_or_untrusted_parents() {
         let dir = tempfile::tempdir().unwrap();
@@ -5379,10 +5430,20 @@ mod poll_scope_tests {
         let vote = |target: &MessageRef, selected: &[String]| {
             vote_payload_for(&store, &account, &peer, target, selected)
         };
+        use crate::transport::abprops;
+        save(119, 1700000060000, "decrypted", &[]);
+        assert!(stamp_bytes(&vote(&target, &[]).unwrap()).is_empty());
+        let id = abprops::queue(&store).unwrap();
+        assert!(stamp_bytes(&vote(&target, &[]).unwrap()).is_empty());
+        settle_stamp(&store, id, "1");
+        let expected =
+            hex::decode("0a204ae81572f06e1b88fd5ced7a1a000945432e83e1551e6f721ee9c00b8cc33260")
+                .unwrap();
         for tag in [49, 60, 64, 93, 111, 119] {
             save(tag, 1700000060000, "decrypted", &[]);
             for labels in [vec![], vec!["B".to_string()]] {
                 let payload = vote(&target, &labels).unwrap();
+                assert_eq!(stamp_bytes(&payload), expected);
                 let sent = super::super::polls::vote_key_fields(&payload)
                     .unwrap()
                     .sender_timestamp_ms
@@ -5409,6 +5470,9 @@ mod poll_scope_tests {
                     .contains("deadline")
             );
         }
+        settle_stamp(&store, abprops::queue_forced(&store).unwrap().unwrap(), "0");
+        save(119, 1700000060000, "decrypted", &[]);
+        assert!(stamp_bytes(&vote(&target, &[]).unwrap()).is_empty());
         for extra in [&[0x50, 1][..], &[0x30, 2], &[0x38, 1, 0x42, 3, 10, 1, 65]] {
             save(119, i64::MAX, "decrypted", extra);
             assert!(vote(&target, &[]).is_err());
@@ -5667,6 +5731,10 @@ mod poll_scope_tests {
                 ..Default::default()
             };
             let mut record = serde_json::json!({"chat":original.to_string(),"secret":vec![9u8;32],"options":["private option"]});
+            if case == "same" {
+                record["name"] = serde_json::json!(" Café? ");
+            }
+            settle_stamp(&store, super::super::abprops::queue(&store).unwrap(), "1");
             if case == "missing" {
                 record.as_object_mut().unwrap().remove("chat");
             }
@@ -5734,6 +5802,19 @@ mod poll_scope_tests {
             let result =
                 vote_payload_for(&store, &account, &peer, &target, &["private option".into()]);
             if matches!(case, "same" | "mapped" | "reverse") {
+                let meta = stamp_bytes(result.as_ref().unwrap());
+                if case == "same" {
+                    assert_eq!(
+                        meta,
+                        [
+                            vec![10, 32],
+                            super::super::polls::option_hash(" Café? ").to_vec()
+                        ]
+                        .concat()
+                    );
+                } else {
+                    assert!(meta.is_empty());
+                }
                 let vote = super::super::polls::decode_vote(&result.unwrap()).unwrap();
                 assert!(vote.poll_from_sender);
                 let hashes = super::super::polls::decrypt_vote(

@@ -1,3 +1,5 @@
+**Direct vote metadata (2026-12-13, offline).** Outbox preparation follows [property 31593](docs/protocol/poll-votes.md#outgoing-original-question-hash) for saved original question hashes.
+
 **Direct vote revisions (2026-12-13, offline).** Peer and synchronized ballots now share [original question checks](docs/protocol/own-device-vote.md#original-question-verification) with group ballots.
 
 **Group vote metadata (2026-12-13, offline).** Incoming group ballots can reference the [original poll name hash](docs/protocol/poll-votes.md#original-question-hash). Edited revisions still need verified history.

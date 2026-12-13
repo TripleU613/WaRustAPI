@@ -577,6 +577,24 @@ pub fn vote_payload(
     vote: EncValue,
     sender_timestamp_ms: i64,
 ) -> Vec<u8> {
+    vote_payload_with_question(remote, target, vote, sender_timestamp_ms, None)
+}
+
+/// Dji.AET 01d6..0268 stamps the original question without an edit ID.
+/// Callers supply the saved question only after checking property 31593.
+pub(super) fn vote_payload_with_question(
+    remote: &Jid,
+    target: &MessageRef,
+    vote: EncValue,
+    sender_timestamp_ms: i64,
+    question: Option<&str>,
+) -> Vec<u8> {
+    let mut metadata = Vec::new();
+    if let Some(name) = question.filter(|s| !s.is_empty()) {
+        // DbC.dynamicMethod 0048 field 1. DBb.A0x and 2LD.A1X use
+        // the same SHA-256 over UTF-8 as the option name digest.
+        prost::encoding::bytes::encode(1, &option_hash(name).to_vec(), &mut metadata);
+    }
     Envelope {
         context: None,
         update: Some(PollUpdate {
@@ -587,8 +605,8 @@ pub fn vote_payload(
                 participant: None,
             }),
             vote: Some(vote),
-            // The official client sends an empty PollUpdateMessageMetadata (observed live).
-            metadata: Some(Vec::new()),
+            // Preserve the observed empty envelope when unstamped.
+            metadata: Some(metadata),
             sender_timestamp_ms: Some(sender_timestamp_ms),
         }),
         creation_v3: None,

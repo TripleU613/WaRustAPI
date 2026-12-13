@@ -1,0 +1,34 @@
+{
+  "inventory.json": {
+    "bytes": 2741,
+    "sha256": "362fcbfe5a062331bf8c4ee4c0eb6b616ee57b7a34d020c1a8b631aa9740a13a"
+  },
+  "manifest.json": {
+    "bytes": 1000,
+    "sha256": "af9eafff8b7060c2d4513d4adb98ec0d35c98c8b86dcf2b4ab47a31ae8fd25ef"
+  },
+  "targets.json": {
+    "bytes": 1517,
+    "sha256": "7ef562e8b63744687378142ba1707448de0b87a4a8b6a37ec8f9107e4a095f6e"
+  },
+  "tokens.json": {
+    "bytes": 23020,
+    "sha256": "eb23b56ce46354e68e6c09f38d69e568e8c3a7c012bc02450e15454531cb002a"
+  },
+  "vote-stamp-chat.txt": {
+    "bytes": 684,
+    "sha256": "4fc591794ce5a13ba9a7078a79c930bcf52b6b3a6f182969ac244973e6218ca0"
+  },
+  "vote-stamp-default.txt": {
+    "bytes": 358889,
+    "sha256": "1afc3c12910530274db047abefbcc98af5df57f184f345b1f1f39d2009a6706d"
+  },
+  "vote-stamp-edit.txt": {
+    "bytes": 1093,
+    "sha256": "8e7e85bf234c9650e1ba60d38255c366fd9dcc812cca665cb3f55fdd1e8a7020"
+  },
+  "vote-stamp-type.txt": {
+    "bytes": 779,
+    "sha256": "8d8e4306f543f6cd93f8b5bba31dce51520ddb9b9c8527a4e168302edf74f5e5"
+  }
+}

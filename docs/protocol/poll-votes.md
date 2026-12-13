@@ -553,3 +553,32 @@ uses a fixed SHA-256 digest for Q, an added option, same-ID polls from
 different creators and a reopened encrypted journal.
 
 **Unknown.** Live group behavior and revision history after edits.
+
+### Outgoing original question hash
+
+**Confirmed, Android 2.26.43.72.** [Dji.AET](apk/2.26.43.72-vote-clock/writer.txt)
+0068..0078 tests property 0x7b69 (31593). The disabled jump lands at
+014e, after the metadata decision. [08Y.A0J](apk/2.26.43.72-vote-stamp/vote-stamp-default.txt)
+0000..0016 boxes false in v1, which remains unchanged through the
+4170..4182 entry for this property. At 009c..00ec the writer looks up
+a poll parent and skips a missing or wrong-type parent, an excluded chat,
+row ID -1 or an empty question. [18U.A0a and 0Dn.A0a](apk/2.26.43.72-vote-stamp/)
+test JID type 21. EpU.A00 looks up the FM4 extension. Without it the
+00f4 branch goes to 01d4, clearing the edit ID before the
+[question digest](#original-question-hash). A separate own-edit branch
+can log vote_unstamped_unconfirmed_edit and skip stamping.
+
+**Inferred mapping, tested offline.** Rust uses a settled property value
+of 1 and a stored original direct phone or LID poll as the qualifying
+case. It hashes the saved question exactly, including whitespace, and
+encodes only DbC field 1 inside Dea field 3. No property query is queued
+during preparation. An absent decision, pending initial reply, disabled
+property or missing legacy question retains the observed empty metadata.
+The standalone encoder without store context keeps that behavior.
+
+Tests cover withdrawals and selections on six received parent formats,
+a fixed Q digest, a forced property update, an own Unicode question and
+legacy reservations. The vote still decrypts to the selected options.
+
+**Unknown.** Live property rollout, metadata supplied by earlier Android
+builders, edited parent history and server handling of stamped ballots.
