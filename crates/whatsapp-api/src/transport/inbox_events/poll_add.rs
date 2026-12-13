@@ -1131,6 +1131,40 @@ mod tests {
         .unwrap();
         drop(db);
         let db = store(&dir);
+        let voter = Jid::parse(OTHER).unwrap();
+        let account = crate::session::AccountRecord {
+            own_jid: Some(voter.clone()),
+            registration: crate::session::RegistrationStatus::Registered,
+            ..Default::default()
+        };
+        let head = db.journal_head().unwrap();
+        let saved = db
+            .read_events(&ConsumerId::new("draft").unwrap(), EventCursor::START, 1)
+            .unwrap()
+            .events
+            .pop()
+            .unwrap();
+        let Some(MessageContent::PollVote {
+            target: parent_ref,
+            selected: draft,
+        }) = db
+            .read(|tx| {
+                let choices = PollSelection::read(tx, &saved)?.unwrap();
+                PollSelection::draft(tx, &saved, choices.visible()[2], 0, None)
+            })
+            .unwrap()
+        else {
+            panic!()
+        };
+        let encoded =
+            crate::transport::outgoing::vote_payload_for(&db, &account, &peer, &parent_ref, &draft)
+                .unwrap();
+        let ballot = polls::decode_vote(&encoded).unwrap();
+        assert_eq!(
+            polls::decrypt_vote(&[5; 32], "EVENT", &peer, &voter, &ballot).unwrap(),
+            [polls::option_hash(" C ").to_vec()]
+        );
+        assert_eq!(db.journal_head().unwrap(), head);
         for (i, label) in ["opaque", "C", " C "].into_iter().enumerate() {
             let encrypted = polls::encrypt_vote(
                 &[5; 32],
@@ -1221,6 +1255,11 @@ mod tests {
         let n = node().attr("id", "EARLY").attr("t", "122");
         db.write(|tx| publish(tx, b"early", &n, &earlier.encode_to_vec()))
             .unwrap();
+        // The original selected label was displaced before preparation.
+        assert!(
+            crate::transport::outgoing::vote_payload_for(&db, &account, &peer, &parent_ref, &draft)
+                .is_err()
+        );
         let changed = db
             .read(|tx| {
                 DirectPollTally::read(

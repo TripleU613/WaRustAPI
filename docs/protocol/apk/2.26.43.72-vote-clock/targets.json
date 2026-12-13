@@ -1,0 +1,35 @@
+{
+  "fallback": {
+    "class": "LX/08q;",
+    "file": "fallback.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A04",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/outgoing.rs"
+    ]
+  },
+  "now": {
+    "class": "LX/08q;",
+    "file": "now.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A00",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/outgoing.rs"
+    ]
+  },
+  "writer": {
+    "class": "LX/Dji;",
+    "file": "writer.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "AET",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/outgoing.rs"
+    ]
+  }
+}

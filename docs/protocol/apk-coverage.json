@@ -88,8 +88,8 @@
     },
     {
       "apk_sha256": "887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e",
-      "bundles": 91,
-      "topics": 667,
+      "bundles": 92,
+      "topics": 670,
       "version": "2.26.43.72"
     }
   ],
@@ -228,7 +228,7 @@
       "crates/whatsapp-api/src/transport/mex/participants.rs": 43,
       "crates/whatsapp-api/src/transport/noise.rs": 2,
       "crates/whatsapp-api/src/transport/notifications.rs": 104,
-      "crates/whatsapp-api/src/transport/outgoing.rs": 135,
+      "crates/whatsapp-api/src/transport/outgoing.rs": 138,
       "crates/whatsapp-api/src/transport/outgoing_group.rs": 93,
       "crates/whatsapp-api/src/transport/own_device.rs": 142,
       "crates/whatsapp-api/src/transport/participant_hash.rs": 5,
@@ -356,7 +356,7 @@
   },
   "source": "docs/protocol/apk/*/{manifest,targets}.json only; REA records are accounted separately in rea; unexported APK code is outside this report",
   "topics": {
-    "multi_release": 24,
+    "multi_release": 25,
     "multi_release_topics": [
       {
         "releases": [
@@ -525,8 +525,15 @@
           "2.26.43.72"
         ],
         "topic": "status-order"
+      },
+      {
+        "releases": [
+          "2.26.37.71",
+          "2.26.43.72"
+        ],
+        "topic": "writer"
       }
     ],
-    "total": 2592
+    "total": 2594
   }
 }

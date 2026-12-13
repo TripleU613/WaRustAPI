@@ -473,3 +473,34 @@ Their prior aggregate contributions can remain stale after a change.
 same-ID parent isolation, rollback, reopening, loss of the final choice,
 stale vote suppression and recovery of a multi-choice legacy ballot.
 Live client behavior remains unverified.
+
+## Outgoing direct text votes
+
+**Confirmed, Android 2.26.43.72.** [F1F.A05](apk/2.26.43.72-poll-selection/apply.txt)
+takes two samples via [F1F.A00](apk/2.26.43.72-poll-draft/clock.txt).
+[DwT](apk/2.26.43.72-poll-draft/vote.txt) stores the last long in A00.
+[Dji.AET](apk/2.26.43.72-vote-clock/writer.txt) at 0034..0058 reads that
+field and writes Dea.senderTimestampMs. [08q.A00](apk/2.26.43.72-vote-clock/now.txt)
+uses elapsed time with a preferred baseline, then a secondary baseline,
+then wall time minus a stored offset. [F3D.A04](apk/2.26.43.72-poll-local-add/deadline.txt)
+closes local voting when the end time equals the current time.
+
+**Inferred Rust mapping.** The existing direct vote encoder samples the
+confirmed clock after loading the parent. It uses elapsed time or a saved
+offset when available and otherwise local wall time. Inferred stanza time
+does not override the clock. The same sample checks a received deadline
+and supplies the sender timestamp. A saved received parent must be decrypted
+and belong to the direct peer. The encoder shares the incoming V1–V6 text
+reader and includes current accepted additions. Removed or pending labels
+cannot qualify through the addition list. Hidden voters, quizzes and images
+are excluded from this outgoing path.
+
+**Offline tested.** Synthetic encrypted votes and withdrawals round-trip
+for all six versions, including V4 with an outer secret. Tests cover clock
+adjustment, expiry, selection limits, cleared parents, sender mismatch,
+and a draft for an added label whose exact whitespace matters. The same
+draft fails after that label is displaced.
+
+**Unknown.** The preferred Android NTP baseline is unavailable here.
+Preparation does not establish notice completion, server acceptance or
+handset delivery. A later deadline crossing after preparation is untested.

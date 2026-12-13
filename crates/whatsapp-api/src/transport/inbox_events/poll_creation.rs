@@ -143,15 +143,16 @@ fn project(version: u8, p: Creation) -> Option<(AndroidPoll, Option<SharedContex
     ))
 }
 
-pub(super) struct VoteParent {
+pub(in crate::transport) struct VoteParent {
     pub secret: [u8; 32],
     pub options: Vec<String>,
     pub end: Option<i64>,
     pub selectable_count: u32,
     pub addable: bool,
+    pub quiz_or_image: bool,
 }
 
-pub(super) fn vote_parent(
+pub(in crate::transport) fn vote_parent(
     tx: &super::WriteTx<'_>,
     plain: &[u8],
     chat: &super::ChatId,
@@ -165,6 +166,7 @@ pub(super) fn vote_parent(
             end: None,
             selectable_count: poll.selectable_count,
             addable: false,
+            quiz_or_image: false,
         }));
     }
     let Some(mut parent) = extended_vote_parent(plain) else {
@@ -250,6 +252,7 @@ pub(super) fn extended_vote_parent(payload: &[u8]) -> Option<VoteParent> {
         selectable_count: poll.selectable_count,
         end: poll.end_time_ms,
         addable,
+        quiz_or_image: poll.quiz || poll.images,
     })
 }
 

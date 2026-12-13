@@ -1,3 +1,5 @@
+**Direct text vote payloads (2026-12-13, offline).** The encoder resolves received V1–V6 polls and accepted additions. It checks deadlines against the adjusted sender timestamp. [Tests and limits](docs/protocol/poll-votes.md#outgoing-direct-text-votes)
+
 **Unsent vote drafts (2026-12-13, offline).** PollSelection::draft builds PollVote content from saved rows. Plain text polls now share selection, totals and display with extended polls. [Evidence and limits](docs/protocol/android-polls.md#unsent-vote-drafts)
 
 **Group notices before voting (2026-12-13, offline).** PollTap::notice distinguishes direct callbacks, group terms and the non-initiator introduction. [Android branches and runtime inputs](docs/protocol/android-polls.md#group-notices-before-voting)

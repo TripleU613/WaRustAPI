@@ -678,7 +678,7 @@ fn login_identity(
 /// received poll's plaintext (their poll) or from `poll-secret:<id>` (ours).
 /// Identities follow the chat's addressing: the contact's LID when known,
 /// our LID from the login reply when known, else phone-number JIDs.
-fn vote_payload_for(
+pub(super) fn vote_payload_for(
     store: &ProtocolStore,
     account: &AccountRecord,
     peer: &crate::model::jid::Jid,
@@ -708,45 +708,76 @@ fn vote_payload_for(
     };
     let (own_pn, own_lid) = store.write(|tx| login_identity(tx, account))?;
     let peer_lid = super::inbox::lid_for(store, peer)?;
-    let (secret, options, selectable, creator) = if target.key.direction == Direction::Incoming {
-        let key = format!("received:{}:{poll_id}", peer.to_non_ad());
-        let saved: serde_json::Value = store
-            .read(|tx| tx.get_json(Table::Checkpoints, key.as_bytes(), 1))?
-            .ok_or_else(|| Error::invalid("poll", "unknown incoming poll for this chat"))?;
-        let plain: Vec<u8> = serde_json::from_value(saved["protobuf"].clone())
-            .map_err(|_| Error::invalid("poll", "poll record has no authenticated payload"))?;
-        let poll = super::polls::decode_poll(&plain)
-            .ok_or_else(|| Error::invalid("poll", "target message is not a poll"))?;
-        let secret = poll
-            .secret
-            .ok_or_else(|| Error::invalid("poll", "poll carries no message secret"))?;
-        (
-            secret,
-            poll.options,
-            poll.selectable_count,
-            peer_lid.clone().unwrap_or_else(|| peer.to_non_ad()),
-        )
-    } else {
-        let own = own_record.ok_or_else(|| Error::invalid("poll", "unknown own poll"))?;
-        let secret: Vec<u8> = serde_json::from_value(own["secret"].clone())
-            .map_err(|_| Error::invalid("poll", "invalid saved poll secret"))?;
-        let secret = <[u8; 32]>::try_from(secret)
-            .map_err(|_| Error::invalid("poll", "invalid saved poll secret"))?;
-        let options: Vec<String> =
-            serde_json::from_value(own["options"].clone()).unwrap_or_default();
-        let creator = own_lid
-            .clone()
-            .or_else(|| own_pn.clone())
-            .ok_or_else(|| Error::invalid("poll", "own identity unknown"))?;
-        let selectable = match own.get("selectable_count") {
-            None => 0, // Legacy reservations did not retain this bound.
-            Some(value) => value
-                .as_u64()
-                .and_then(|n| u32::try_from(n).ok())
-                .ok_or_else(|| Error::invalid("poll", "invalid saved selectable count"))?,
+    let (secret, options, selectable, creator, deadline) =
+        if target.key.direction == Direction::Incoming {
+            if !matches!(target.key.chat, crate::model::ids::ChatId::Direct(_))
+                || target
+                    .key
+                    .sender
+                    .as_ref()
+                    .is_some_and(|s| s.contact.jid() != &peer.to_non_ad())
+            {
+                return Err(Error::invalid(
+                    "poll",
+                    "incoming poll sender does not match chat",
+                ));
+            }
+            let key = format!("received:{}:{poll_id}", peer.to_non_ad());
+            let poll = store.write(|tx| {
+                let saved: serde_json::Value = tx
+                    .get_json(Table::Checkpoints, key.as_bytes(), 1)?
+                    .filter(|s: &serde_json::Value| s["status"] == "decrypted")
+                    .ok_or_else(|| Error::invalid("poll", "unknown incoming poll for this chat"))?;
+                let plain = Zeroizing::new(
+                    serde_json::from_value::<Vec<u8>>(saved["protobuf"].clone()).map_err(|_| {
+                        Error::invalid("poll", "poll record has no authenticated payload")
+                    })?,
+                );
+                super::inbox_events::poll_creation::vote_parent(
+                    tx,
+                    &plain,
+                    &target.key.chat,
+                    peer,
+                    &target.key.id,
+                )?
+                .filter(|p| !p.quiz_or_image)
+                .ok_or_else(|| Error::invalid("poll", "unsupported incoming poll"))
+            })?;
+            (
+                poll.secret,
+                poll.options,
+                poll.selectable_count,
+                peer_lid.clone().unwrap_or_else(|| peer.to_non_ad()),
+                poll.end,
+            )
+        } else {
+            let own = own_record.ok_or_else(|| Error::invalid("poll", "unknown own poll"))?;
+            let secret: Vec<u8> = serde_json::from_value(own["secret"].clone())
+                .map_err(|_| Error::invalid("poll", "invalid saved poll secret"))?;
+            let secret = <[u8; 32]>::try_from(secret)
+                .map_err(|_| Error::invalid("poll", "invalid saved poll secret"))?;
+            let options: Vec<String> =
+                serde_json::from_value(own["options"].clone()).unwrap_or_default();
+            let creator = own_lid
+                .clone()
+                .or_else(|| own_pn.clone())
+                .ok_or_else(|| Error::invalid("poll", "own identity unknown"))?;
+            let selectable = match own.get("selectable_count") {
+                None => 0, // Legacy reservations did not retain this bound.
+                Some(value) => value
+                    .as_u64()
+                    .and_then(|n| u32::try_from(n).ok())
+                    .ok_or_else(|| Error::invalid("poll", "invalid saved selectable count"))?,
+            };
+            (secret, options, selectable, creator, None)
         };
-        (secret, options, selectable, creator)
-    };
+    // F1F.A05 -> DwT.A00 -> Dji.AET 0034..0058. Use one confirmed
+    // clock sample for the local deadline and the serialized sender time.
+    let now = store.read(|tx| super::clock::receipt_now(tx, Timestamp::now().as_millis()))?;
+    // F3D.A04 disallows a new local vote at equality, unlike a received ballot.
+    if deadline.is_some_and(|end| end <= now) {
+        return Err(Error::invalid("poll", "poll deadline reached"));
+    }
     for name in selected {
         if !options.contains(name) {
             return Err(Error::invalid(
@@ -772,12 +803,7 @@ fn vote_payload_for(
     getrandom::fill(&mut iv).map_err(|_| Error::invalid("poll", "vote entropy unavailable"))?;
     let enc = super::polls::encrypt_vote(&secret, &poll_id, &creator, &voter, selected, iv)?;
     let remote = peer_lid.unwrap_or_else(|| peer.to_non_ad());
-    Ok(super::polls::vote_payload(
-        &remote,
-        target,
-        enc,
-        Timestamp::now().as_millis(),
-    ))
+    Ok(super::polls::vote_payload(&remote, target, enc, now))
 }
 
 /// Encode a quoted reply to `target` in the chat with `peer`. `participant` is
@@ -5273,6 +5299,109 @@ mod poll_scope_tests {
         },
         store::{MasterKey, OpenOptions, StaticKeySource},
     };
+    #[test]
+    fn direct_vote_uses_confirmed_time_and_rejects_closed_or_untrusted_parents() {
+        let dir = tempfile::tempdir().unwrap();
+        let store = ProtocolStore::open(OpenOptions {
+            path: dir.path().join("timed.redb"),
+            account_id: AccountId::new("fixture").unwrap(),
+            key_source: std::sync::Arc::new(StaticKeySource::new(MasterKey::from_bytes([2; 32]))),
+            create: true,
+        })
+        .unwrap();
+        let peer = Jid::parse("15555550101@s.whatsapp.net").unwrap();
+        let own = Jid::parse("15555550102@s.whatsapp.net").unwrap();
+        let account = AccountRecord {
+            own_jid: Some(own.clone()),
+            registration: crate::session::RegistrationStatus::Registered,
+            ..Default::default()
+        };
+        let mut target = MessageRef {
+            key: MessageKey {
+                chat: ChatId::from_jid(&peer).unwrap(),
+                sender: None,
+                direction: Direction::Incoming,
+                id: MessageId::new("TIMED").unwrap(),
+            },
+        };
+        let nested = |tag, raw: Vec<u8>| {
+            let mut out = Vec::new();
+            prost::encoding::bytes::encode(tag, &raw, &mut out);
+            out
+        };
+        let save = |tag, end, status: &str, extra: &[u8]| {
+            let mut body = b"\x12\x01Q\x1a\x03\x0a\x01A\x1a\x03\x0a\x01B\x20\x01".to_vec();
+            prost::encoding::int64::encode(9, &end, &mut body);
+            body.extend(extra);
+            let mut raw = if tag == 93 {
+                nested(93, nested(1, nested(49, body)))
+            } else {
+                nested(tag, body)
+            };
+            raw.extend(nested(35, nested(3, vec![7; 32])));
+            store
+                .write(|tx| {
+                    tx.put_json(
+                        Table::Checkpoints,
+                        format!("received:{peer}:TIMED").as_bytes(),
+                        1,
+                        &serde_json::json!({"status":status,"protobuf":raw}),
+                    )
+                })
+                .unwrap();
+        };
+        store
+            .write(|tx| {
+                super::super::clock::observe_login(
+                    tx,
+                    &Node::new("success").attr("t", "1700000000"),
+                )
+            })
+            .unwrap();
+        let vote = |target: &MessageRef, selected: &[String]| {
+            vote_payload_for(&store, &account, &peer, target, selected)
+        };
+        for tag in [49, 60, 64, 93, 111, 119] {
+            save(tag, 1700000060000, "decrypted", &[]);
+            for labels in [vec![], vec!["B".to_string()]] {
+                let payload = vote(&target, &labels).unwrap();
+                let sent = super::super::polls::vote_key_fields(&payload)
+                    .unwrap()
+                    .sender_timestamp_ms
+                    .unwrap();
+                assert!((1700000000000..1700000060000).contains(&sent));
+                let decoded = super::super::polls::decode_vote(&payload).unwrap();
+                let hashes =
+                    super::super::polls::decrypt_vote(&[7; 32], "TIMED", &peer, &own, &decoded)
+                        .unwrap();
+                assert_eq!(
+                    hashes,
+                    labels
+                        .iter()
+                        .map(|s| super::super::polls::option_hash(s).to_vec())
+                        .collect::<Vec<_>>()
+                );
+            }
+            assert!(vote(&target, &["A".into(), "B".into()]).is_err());
+            save(tag, 1700000000000, "decrypted", &[]);
+            assert!(
+                vote(&target, &[])
+                    .unwrap_err()
+                    .to_string()
+                    .contains("deadline")
+            );
+        }
+        for extra in [&[0x50, 1][..], &[0x30, 2], &[0x38, 1, 0x42, 3, 10, 1, 65]] {
+            save(119, i64::MAX, "decrypted", extra);
+            assert!(vote(&target, &[]).is_err());
+        }
+        save(119, i64::MAX, "cleared", &[]);
+        assert!(vote(&target, &[]).is_err());
+        save(119, i64::MAX, "decrypted", &[]);
+        target.key.sender = Some(crate::model::ids::DeviceAddress::from_jid(&own).unwrap());
+        assert!(vote(&target, &[]).is_err());
+    }
+
     #[test]
     fn synchronized_own_vote_uses_authenticated_parent_without_cache_import_or_reservation_overwrite()
      {
