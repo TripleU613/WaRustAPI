@@ -114,6 +114,10 @@ pub struct SendStatusUpdate {
 /// Domain events (docs/design/README.md section 14).
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[non_exhaustive]
+#[allow(
+    clippy::large_enum_variant,
+    reason = "Keep the public NewMessage(Message) constructor and patterns stable. Only the optional status quote adds a pointer, with its contents already boxed."
+)]
 pub enum SyncEvent {
     /// A new message was committed.
     NewMessage(Message),

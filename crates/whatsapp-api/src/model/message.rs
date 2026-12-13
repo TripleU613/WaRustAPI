@@ -748,6 +748,9 @@ pub struct Message {
     pub observed_at: Timestamp,
     /// Content.
     pub content: MessageContent,
+    /// A status answer carried by the quote inside a text reply.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub quoted_status: Option<Box<super::status_notification::QuotedStatusAnswer>>,
     /// Ephemerality indicators.
     pub ephemerality: Ephemerality,
 }

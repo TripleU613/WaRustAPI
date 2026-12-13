@@ -1,0 +1,102 @@
+{
+  "quoted-status-2p4-a00-status": {
+    "class": "LX/2p4;",
+    "file": "2p4-A00-status.txt",
+    "method_filter": "A00",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/status_quote.rs",
+      "crates/whatsapp-api/src/model/status_notification.rs"
+    ]
+  },
+  "quoted-status-context": {
+    "class": "LX/F2D;",
+    "file": "context.txt",
+    "method_filter": "<init>",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/status_quote.rs",
+      "crates/whatsapp-api/src/model/status_notification.rs"
+    ]
+  },
+  "quoted-status-dbg-a1t-sq": {
+    "class": "LX/DBg;",
+    "file": "DBg-A1T-sq.txt",
+    "method_filter": "A1T",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/status_quote.rs",
+      "crates/whatsapp-api/src/model/status_notification.rs"
+    ]
+  },
+  "quoted-status-dee-dynamicmethod": {
+    "class": "LX/Dee;",
+    "file": "Dee-dynamicMethod.txt",
+    "method_filter": "dynamicMethod",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/status_quote.rs",
+      "crates/whatsapp-api/src/model/status_notification.rs"
+    ]
+  },
+  "quoted-status-diw-dynamicmethod-sq": {
+    "class": "LX/DiW;",
+    "file": "DiW-dynamicMethod-sq.txt",
+    "method_filter": "dynamicMethod",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/status_quote.rs",
+      "crates/whatsapp-api/src/model/status_notification.rs"
+    ]
+  },
+  "quoted-status-e9n-fornumber": {
+    "class": "LX/E9N;",
+    "file": "E9N-forNumber.txt",
+    "method_filter": "forNumber",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/status_quote.rs",
+      "crates/whatsapp-api/src/model/status_notification.rs"
+    ]
+  },
+  "quoted-status-e9n-values": {
+    "class": "LX/E9N;",
+    "file": "E9N-values.txt",
+    "method_filter": "<init>",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/status_quote.rs",
+      "crates/whatsapp-api/src/model/status_notification.rs"
+    ]
+  },
+  "quoted-status-edb-a00-sq": {
+    "class": "LX/Edb;",
+    "file": "Edb-A00-sq.txt",
+    "method_filter": "A00",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/status_quote.rs",
+      "crates/whatsapp-api/src/model/status_notification.rs"
+    ]
+  },
+  "quoted-status-ezp-a02": {
+    "class": "LX/Ezp;",
+    "file": "Ezp-A02.txt",
+    "method_filter": "A02",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/status_quote.rs",
+      "crates/whatsapp-api/src/model/status_notification.rs"
+    ]
+  },
+  "quoted-status-fpo-cr7-status": {
+    "class": "LX/FPo;",
+    "file": "FPo-CR7-status.txt",
+    "method_filter": "CR7",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/status_quote.rs",
+      "crates/whatsapp-api/src/model/status_notification.rs"
+    ]
+  }
+}

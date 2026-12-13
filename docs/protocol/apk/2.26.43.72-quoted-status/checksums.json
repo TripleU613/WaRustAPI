@@ -1,0 +1,58 @@
+{
+  "2p4-A00-status.txt": {
+    "bytes": 1164,
+    "sha256": "2921090c25e48e6429298fef5ab72f9b7511e3d2b5bbcb4f99a5a1c6378be086"
+  },
+  "DBg-A1T-sq.txt": {
+    "bytes": 581,
+    "sha256": "99f2a80690340bcd0282f6a8fc42df1ff7c78d936d3a391e4d02f56b1112bdf8"
+  },
+  "Dee-dynamicMethod.txt": {
+    "bytes": 3474,
+    "sha256": "9ee7556b54bef44b9e514e35d5d094bc794b5a797993c4cc64826517491f7c09"
+  },
+  "DiW-dynamicMethod-sq.txt": {
+    "bytes": 19340,
+    "sha256": "b974fac82a204b994cf5663f6e8a2b260afdc50390d86cb967005d3c0cfc769c"
+  },
+  "E9N-forNumber.txt": {
+    "bytes": 380,
+    "sha256": "83b2b95ee57bdffb6aa92554e2a5aa7a427ba01b07fd45743b50fe480282149d"
+  },
+  "E9N-values.txt": {
+    "bytes": 427,
+    "sha256": "bc044f365e17cd8da5b8ccfeb2d2e19dd8800dc9ed366e5d5307145a94b2ca8e"
+  },
+  "Edb-A00-sq.txt": {
+    "bytes": 4634,
+    "sha256": "115189c2d57e8a8da230972ba727b37fb9d9bc8bedbec48f23c62a56abcf8a40"
+  },
+  "Ezp-A02.txt": {
+    "bytes": 909,
+    "sha256": "05a64088b9b24035b8f2383728d9b5b6e309efedcdaedaacbe27832237e08038"
+  },
+  "FPo-CR7-status.txt": {
+    "bytes": 8427,
+    "sha256": "fcbdba0467f614b32f11b450ae0c3dc42b796720063a62706f1194a8316b185e"
+  },
+  "README.md": {
+    "bytes": 272,
+    "sha256": "cf351203741ce0d95dff0a19be7620a644f19820d5ff85db3133ecbd6d595093"
+  },
+  "context.txt": {
+    "bytes": 3608,
+    "sha256": "218e3d7d054177f40f1b434e9e509e8abfce3d4c469a16ea78b1aed7c85300d0"
+  },
+  "dispatch.txt": {
+    "bytes": 4311,
+    "sha256": "3c441ac140cf5f51ea39c9466a138647be1245927201186725d421e857f2e4aa"
+  },
+  "manifest.json": {
+    "bytes": 1000,
+    "sha256": "af9eafff8b7060c2d4513d4adb98ec0d35c98c8b86dcf2b4ab47a31ae8fd25ef"
+  },
+  "targets.json": {
+    "bytes": 3039,
+    "sha256": "dc541a76f1709c4d4951ebfe46192c81030ba2dd150b91c44c7623d4d4765b99"
+  }
+}

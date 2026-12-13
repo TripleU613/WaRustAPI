@@ -7247,6 +7247,69 @@
         "x-live": false,
         "description": "Private event. The participant is a claim. No reaction is applied to a local status."
       },
+      "QuotedStatusMetadata": {
+        "type": "object",
+        "required": [
+          "quoted_status"
+        ],
+        "properties": {
+          "quoted_status": {
+            "type": "object",
+            "required": [
+              "original",
+              "text",
+              "thumbnail"
+            ],
+            "properties": {
+              "original": {
+                "type": "object",
+                "required": [
+                  "id",
+                  "from_account",
+                  "participant"
+                ],
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "from_account": {
+                    "type": "boolean"
+                  },
+                  "participant": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                },
+                "additionalProperties": false
+              },
+              "text": {
+                "type": "string"
+              },
+              "thumbnail": {
+                "type": [
+                  "array",
+                  "null"
+                ],
+                "items": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 255
+                },
+                "maxItems": 65536
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "additionalProperties": false,
+        "x-cli": "events",
+        "x-transport": "Android quoted status in private text events",
+        "x-live": false,
+        "description": "Optional message metadata fragment for a quoted question answer. Original status ownership follows the replying sender. The ordinary quote still names the target of the reply."
+      },
       "LocationRequestContent": {
         "oneOf": [
           {
@@ -12518,6 +12581,9 @@
         },
         "x-status-interaction-content": {
           "$ref": "#/components/schemas/StatusInteractionContent"
+        },
+        "x-quoted-status-metadata": {
+          "$ref": "#/components/schemas/QuotedStatusMetadata"
         },
         "x-location-request-content": {
           "$ref": "#/components/schemas/LocationRequestContent"

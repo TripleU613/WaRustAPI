@@ -1,3 +1,5 @@
+**Quoted status answers (2026-12-12, offline).** Text replies preserve the status answer, original status ID and bounded preview separately from the regular quote. [Evidence](docs/protocol/status-interactions.md#quoted-status-answers).
+
 **Status sticker interactions (2026-12-12, offline).** Private events preserve sticker identifiers, scoped references and the Android reaction category. [Evidence](docs/protocol/status-interactions.md).
 
 **Status notifications (2026-12-12, offline).** Private events preserve both status keys and distinguish Add Yours, reshares, reshared answers and group status replies. [Evidence](docs/protocol/status-notifications.md).

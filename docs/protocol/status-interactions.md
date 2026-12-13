@@ -18,8 +18,33 @@ primary_lid_prekey_without_alias fixture checks the opposite perspective
 on a synchronized copy.
 
 **Unknown.** Live delivery and application of sticker interactions remain
-unverified. Quoted status field 109 stays unsupported. In this build,
-FPo.CR7 at 0030..0044 requires original ID and text presence. At 0078..00dc
-one feature branch checks envelope state and ownership while the alternate
-path at 0234 invokes Ezp.A02. A payload alone cannot establish which branch
-applies. Thumbnail presence at 00f0 and the later DBg.A1T check are distinct.
+unverified.
+
+## Quoted status answers
+
+**Confirmed, Android 2.26.43.72.** In the [dispatch excerpt](apk/2.26.43.72-quoted-status/dispatch.txt),
+F2g.A05 reads DiB.quotedMessage and builds a key from its stanza ID. It
+separately builds an F1A from the enclosing message key and sender. Edb.A00
+moves the quote flag A0P to v48 and this F1A (A08) to v24. The F2D
+constructor receives them at v34 and v10, storing A0X and A0D.
+See the [retained methods](apk/2.26.43.72-quoted-status/).
+
+DiW.109 contains Dee fields 1 type, 2 text, 3 thumbnail and 4 original
+status key. FPo.CR7 at 0030..0044 checks presence of text and original,
+allowing present empty text. E9N.forNumber recognizes 1 QUESTION_ANSWER,
+also the reader fallback. The ELa-enabled path requires quote context,
+a status remote and nonempty original ID. For an enclosing outgoing message
+the original must have fromMe set. For incoming messages 0214..022e
+uses the enclosing sender rather than the embedded participant. DBg.A1T
+delegates nonempty preview validation to E2EThumbnailValidator.
+
+**Inferred, offline.** Rust applies that ownership rule to nested text
+quotes. The existing reply target stays intact. An invalid preview drops
+only the image. An invalid nested reference drops the optional metadata.
+The original ID remains a claim. No local status is opened or modified.
+The status_quote tests cover distinct participants, branch checks, legacy
+records, redaction and thumbnail handling.
+
+**Unknown.** Effective ELa selection and live behavior. The alternate
+0234 path uses Ezp.A02 and DxC.A00. That branch, local status enrichment
+via 0kh.A08, other quote carriers and sending remain unimplemented.

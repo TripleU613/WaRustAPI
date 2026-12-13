@@ -1,0 +1,83 @@
+# class: LX/F2g;
+# extends: Ljava/lang/Object;
+.method public A05(VLLLL)  # .registers 52
+    0eb4..0eb8  iget-object  v9, v0, LX/18U;->A0j:LX/1dW;
+    0eb8..0ebc  iget-object  v4, v9, LX/1dW;->A00:LX/0DY;
+    22c8..22cc  iget-object  v5, v2, LX/DiB;->participant_:Ljava/lang/String;
+    22cc..22d2  invoke-static  {v5}, LX/DBc;->A0a(Ljava/lang/String;)Lcom/whatsapp/infra/core/jid/DeviceJid;
+    22d2..22d4  move-result-object  v5
+    22d4..22d8  if-nez  v5, +0xe
+    22d8..22dc  move-object/from16  v7, v16
+    22dc..22e0  iget  v6, v2, LX/DiB;->bitField0_:I
+    22e0..22e4  and-int/lit8  v5, v6, #0x4
+    22e4..22e8  if-eqz  v5, +0x118
+    22e8..22ec  if-nez  v17, +0x1e
+    22ec..22ee  move-object  v11, v7
+    22ee..22f0  goto  +0x1b
+    22f0..22f4  iget-object  v7, v5, Lcom/whatsapp/infra/core/jid/DeviceJid;->userJid:Lcom/whatsapp/infra/core/jid/UserJid;
+    22f4..22f6  goto  -0xc
+    22f6..22fc  invoke-virtual  {v0}, LX/18U;->B6q()LX/0DY;
+    22fc..22fe  move-result-object  v6
+    22fe..2302  sget-object  v5, Lcom/whatsapp/infra/core/jid/UserJid;->Companion:LX/0Dj;
+    2302..2306  if-nez  v6, +0x7
+    2306..230c  invoke-static  {v4}, LX/0Dj;->A00(Lcom/whatsapp/infra/core/jid/Jid;)Lcom/whatsapp/infra/core/jid/UserJid;
+    230c..230e  move-result-object  v7
+    230e..2310  goto  -0x19
+    2310..2316  invoke-static  {v6}, LX/0Dj;->A00(Lcom/whatsapp/infra/core/jid/Jid;)Lcom/whatsapp/infra/core/jid/UserJid;
+    2316..2318  move-result-object  v7
+    2318..231a  goto  -0x1e
+    231a..231e  move-object/from16  v11, v16
+    231e..2320  goto  -0x31
+    2320..2322  move-object  v8, v4
+    2322..2324  goto  -0x41
+    2324..2328  iget-object  v5, v1, LX/F2g;->A0B:LX/00x;
+    2328..232e  invoke-static  {v5, v11}, LX/6oj;->A1W(LX/00x;LX/0DY;)Z
+    232e..2330  move-result  v10
+    2330..2334  iget-object  v13, v2, LX/DiB;->quotedMessage_:LX/DiW;
+    2334..2338  if-nez  v13, +0x4
+    2338..233c  sget-object  v13, LX/DiW;->DEFAULT_INSTANCE:LX/DiW;
+    233c..2340  iget-object  v5, v2, LX/DiB;->stanzaId_:Ljava/lang/String;
+    2340..2346  invoke-static  {v8, v5, v10}, LX/DBb;->A0g(LX/0DY;Ljava/lang/String;Z)LX/1dW;
+    2346..2348  move-result-object  v12
+    2348..234c  iget-boolean  v5, v9, LX/1dW;->A02:Z
+    234c..234e  const/4  v7, #0x0
+    234e..2352  if-nez  v5, +0x12
+    2352..2358  invoke-virtual  {v0}, LX/18U;->B6q()LX/0DY;
+    2358..235a  move-result-object  v6
+    235a..235e  if-nez  v6, +0xb
+    235e..2360  move-object  v6, v4
+    2360..2364  if-eqz  v4, +0x9
+    2364..236a  invoke-static  {v4}, LX/0Dn;->A0k(Lcom/whatsapp/infra/core/jid/Jid;)Z
+    236a..236c  move-result  v5
+    236c..2370  if-eqz  v5, +0x3
+    2370..2372  move-object  v7, v6
+    2372..2378  invoke-static  {v7, v9}, LX/F1A;->A00(LX/0DY;LX/1dW;)LX/F1A;
+    2378..237a  move-result-object  v7
+    237a..2380  invoke-static/range  {v18..v18}, LX/2L6;->A0c(LX/00x;)LX/08Y;
+    2380..2382  move-result-object  v15
+    2382..2386  iget-object  v5, v1, LX/F2g;->A0F:LX/00x;
+    2386..238c  invoke-interface  {v5}, LX/00x;->get()Ljava/lang/Object;
+    238c..238e  move-result-object  v14
+    238e..2392  check-cast  v14, LX/COP;
+    2392..2396  iget-object  v5, v1, LX/F2g;->A04:LX/00x;
+    2396..239c  invoke-static  {v5}, LX/2L6;->A0g(LX/00x;)LX/0Fy;
+    239c..239e  move-result-object  v6
+    239e..23a2  iget-object  v5, v12, LX/1dW;->A00:LX/0DY;
+    23a2..23a8  invoke-static  {v15, v6, v5, v14, v13}, LX/F0S;->A02(LX/08Y;LX/0Fy;LX/0DY;LX/COP;LX/DiW;)Z
+    23a8..23aa  move-result  v5
+    23aa..23ae  if-nez  v5, +0xae
+    23ae..23b2  const-wide/16  v5, #0x0
+    23b2..23b8  invoke-static  {v12, v13, v5, v6}, LX/EI8;->A00(LX/1dW;LX/DiW;J)LX/Edb;
+    23b8..23ba  move-result-object  v6
+    23ba..23be  iput-object  v11, v6, LX/Edb;->A02:LX/0DY;
+    23be..23c0  const/4  v5, #0x1
+    23c0..23c4  iput-boolean  v5, v6, LX/Edb;->A0P:Z
+    23c4..23c8  iput-object  v7, v6, LX/Edb;->A08:LX/F1A;
+    23c8..23ce  invoke-virtual  {v6}, LX/Edb;->A00()LX/F2D;
+    23ce..23d0  move-result-object  v6
+    23d0..23d4  iget-object  v5, v1, LX/F2g;->A08:LX/00x;
+    23d4..23da  invoke-interface  {v5}, LX/00x;->get()Ljava/lang/Object;
+    23da..23dc  move-result-object  v5
+    23dc..23e0  check-cast  v5, LX/1x6;
+    23e0..23e6  invoke-virtual  {v5, v6}, LX/1x6;->A00(LX/F2D;)LX/18U;
+    23e6..23e8  move-result-object  v7

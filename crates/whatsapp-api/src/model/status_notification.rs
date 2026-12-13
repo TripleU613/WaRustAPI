@@ -75,3 +75,19 @@ impl std::fmt::Debug for StatusStickerInteraction {
         f.write_str("StatusStickerInteraction([redacted])")
     }
 }
+
+/// Private Android question answer carried by a quoted status.
+#[derive(Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct QuotedStatusAnswer {
+    /// Original status under the quoting sender, distinct from the reply target.
+    pub original: StatusReference,
+    /// Sender-provided answer, possibly empty.
+    pub text: String,
+    /// Bounded JPEG or PNG preview when recognized.
+    pub thumbnail: Option<super::message::LocationThumbnail>,
+}
+impl std::fmt::Debug for QuotedStatusAnswer {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str("QuotedStatusAnswer([redacted])")
+    }
+}

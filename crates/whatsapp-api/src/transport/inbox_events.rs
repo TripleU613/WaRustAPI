@@ -37,6 +37,7 @@ mod rsvp;
 mod selection;
 mod spoiler;
 mod status_notification;
+mod status_quote;
 mod sticker_pack;
 mod template;
 
@@ -717,6 +718,7 @@ fn project(
     own: &[crate::model::jid::Jid],
 ) -> SyncEvent {
     let unsupported = || unsupported_event(key);
+    let mut nested_quote = None;
     let (content, expiration_seconds) = if let Some(content) = content {
         content
     } else {
@@ -1069,6 +1071,7 @@ fn project(
         let Some(quoted) = text_quote(key, node, &text, own) else {
             return unsupported();
         };
+        nested_quote = text.quoted;
         (
             MessageContent::Text {
                 body: text.text,
@@ -1099,6 +1102,9 @@ fn project(
             return unsupported();
         }
     }
+    let quoted_status = nested_quote
+        .as_deref()
+        .and_then(|q| status_quote::decode(q, Some(sender.contact.jid())));
     SyncEvent::NewMessage(Message {
         key: MessageKey {
             chat,
@@ -1109,6 +1115,7 @@ fn project(
         server_timestamp,
         observed_at: Timestamp::now(),
         content,
+        quoted_status,
         ephemerality: Ephemerality {
             expiration_seconds,
             view_once: false,
@@ -1928,6 +1935,12 @@ pub(super) fn own_device_message(
         && own.iter().any(|j| j.to_non_ad() == actor)
     {
         album::attach(tx, chat, &actor, &mut message, payload, own, true)?;
+    }
+    // Re-evaluate ownership for synchronized replies. The temporary
+    // projection sender is the destination, never the status author.
+    if message.quoted_status.is_some() {
+        message.quoted_status = super::quotes::decode(payload)
+            .and_then(|t| status_quote::decode(t.quoted.as_deref()?, None));
     }
     message.key.direction = Direction::Outgoing;
     message.key.sender = None;
