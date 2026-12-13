@@ -236,12 +236,12 @@ pub(super) fn personalised(key: &str) -> bool {
 
 /// Pre-indexed rank records from the HMo.A0A snapshot used by IDr.invoke.
 #[derive(Default, Deserialize)]
-#[serde(try_from = "Vec<(i64,Vec<(RankKind,f32)>)>")]
-pub struct ContactRanks(std::collections::HashMap<i64, [Option<f32>; 2]>);
+#[serde(try_from = "super::contact_cache::Source")]
+pub struct ContactRanks(pub(super) std::collections::HashMap<i64, [Option<f32>; 2]>);
 
 #[derive(Deserialize)]
 #[serde(rename_all = "snake_case")]
-enum RankKind {
+pub(super) enum RankKind {
     MutualContact,
     ProfilePicture,
 }

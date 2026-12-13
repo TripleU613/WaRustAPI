@@ -1684,3 +1684,38 @@ It accepts numeric strings in the setting and rejects infinite weights.
 
 **Unknown.** Device model names, versions, settings and nonfinite server
 configurations have not been verified.
+
+## Contact rank cache
+
+**Confirmed, Android 2.26.43.72.** [Hfj.A0D](apk/2.26.43.72-status-contact-cache/read.txt)
+0010–0030 reads enable flag 27337. Property 27340 at 004a supplies
+retention in days. [2L8.A03](apk/2.26.43.72-status-contact-cache/days.txt)
+widens the signed day count before multiplying by 86,400,000. Hfj.A0D
+011a–0124 subtracts that duration from the adjusted clock. The query at
+019a–01aa includes records updated exactly at the cutoff.
+[HwZ.onDailyCron](apk/2.26.43.72-status-contact-cache/refresh.txt)
+03c8–0418 uses the complementary strict less-than deletion condition.
+
+Hfj.A0D 00d0–00f6 uses the resolved mapping once and falls back to the
+original key if it has no mapping. At 020a–0258 it reads the stored float,
+skips unresolvable chat keys and looks up each numeric signal code through
+[Gfk](apk/2.26.43.72-status-contact-ranks/kind.txt). The stored codes
+are 0 for mutual contact and 1 for profile picture. At 0284–02c8 it
+projects the resulting lists back onto the original keys. The existing
+[contact rank projection](#contact-rank-inputs) keeps the last value of
+each kind in cursor order.
+
+**Local.** The reader accepts either resolved lists or a snapshot under
+`activity.contact_ranks`. The adjusted clock in the snapshot is independent
+of the activity wall clock. Aliases use local integer keys, last pair wins.
+For this example user 1 sees a mutual contact rank of 1.5 when the feature
+is enabled. The record lies exactly on the inclusive boundary.
+
+```json
+{"enabled":true,"now_ms":86400100,"retention_days":1,"aliases":[[1,2]],
+ "rows":[{"chat":2,"signal_type":0,"value":1.5,"update_ts":100}]}
+```
+
+**Unknown.** Live mappings, property values, refresh timing and device
+database order remain unverified. The preview takes supplied data and
+performs no database writes.

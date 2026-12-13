@@ -1,3 +1,5 @@
+**Contact rank cache (2026-12-13, offline).** [Timestamped local signals](docs/protocol/status.md#contact-rank-cache) feed the existing rank features with one-hop chat mappings and day-based expiry. Device data and refresh scheduling remain unverified.
+
 **Model output weights (2026-12-13, offline).** [Versioned Android weights](docs/protocol/status.md#model-output-weights) are available for resolved and serialized status models. Weighting now retains double precision. Runtime settings remain unknown.
 
 **Fallback status scores (2026-12-13, offline).** The [Android logistic fallback](docs/protocol/status.md#fallback-status-scores) uses supplied coefficients and merged thirty-day counters. The caller selects the model. Live settings remain unknown.

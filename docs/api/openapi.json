@@ -24059,18 +24059,43 @@
                         "format": "int64"
                       },
                       "contact_ranks": {
-                        "type": "array",
-                        "description": "Numeric user keys paired with ordered rank lists. Last list per user and last float per kind win.",
-                        "items": {
-                          "type":"array","minItems":2,"maxItems":2,
-                          "prefixItems":[
-                            {"type":"integer","format":"int64"},
-                            {"type":"array","items":{
+                        "oneOf": [
+                          {
+                            "type": "array",
+                            "description": "Numeric user keys paired with ordered rank lists. Last list per user and last float per kind win.",
+                            "items": {
                               "type":"array","minItems":2,"maxItems":2,
-                              "prefixItems":[{"type":"string","enum":["mutual_contact","profile_picture"]},{"type":"number","format":"float"}]
-                            }}
-                          ]
-                        }
+                              "prefixItems":[
+                                {"type":"integer","format":"int64"},
+                                {"type":"array","items":{
+                                  "type":"array","minItems":2,"maxItems":2,
+                                  "prefixItems":[{"type":"string","enum":["mutual_contact","profile_picture"]},{"type":"number","format":"float"}]
+                                }}
+                              ]
+                            }
+                          },
+                          {
+                            "type":"object",
+                            "additionalProperties":false,
+                            "required":["enabled","now_ms","retention_days","rows"],
+                            "description":"Local contact signal snapshot. Rows are read in cursor order with an inclusive age cutoff. Keys are local integers.",
+                            "properties":{
+                              "enabled":{"type":"boolean","description":"Resolved property 27337."},
+                              "now_ms":{"type":"integer","format":"int64","description":"Adjusted time used for this cache query."},
+                              "retention_days":{"type":"integer","format":"int32","description":"Resolved property 27340, in days."},
+                              "aliases":{"type":"array","description":"Optional one-hop pairs of user key and resolved chat key. Last pair wins.","items":{"type":"array","minItems":2,"maxItems":2,"items":{"type":"integer","format":"int64"}}},
+                              "rows":{"type":"array","items":{
+                                "type":"object","additionalProperties":false,"required":["signal_type","value","update_ts"],
+                                "properties":{
+                                  "chat":{"type":["integer","null"],"format":"int64","description":"Missing or null means unresolved."},
+                                  "signal_type":{"type":"integer","format":"int32","description":"0 mutual contact, 1 profile picture. Other codes are skipped."},
+                                  "value":{"type":"number","format":"float"},
+                                  "update_ts":{"type":"integer","format":"int64","description":"Update timestamp in milliseconds."}
+                                }
+                              }}
+                            }
+                          }
+                        ]
                       },
                       "stories": {
                         "type": "object",
