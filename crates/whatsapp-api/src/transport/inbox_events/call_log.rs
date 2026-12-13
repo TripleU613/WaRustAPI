@@ -243,6 +243,44 @@ mod tests {
         );
         assert_eq!(prior.call_type, 0);
         let details = prior.local.as_mut().unwrap();
+        use crate::model::{call_log::CallCreator, ids::DeviceAddress};
+        details
+            .apply_identifier_columns(
+                1_i64 << 36,
+                Some("private-random"),
+                Some("private-telecom"),
+                |row| {
+                    assert_eq!(row, 1_i64 << 36);
+                    Ok(Some(CallCreator::Device(DeviceAddress::from_jid(
+                        &Jid::parse("12345:7@lid")?,
+                    )?)))
+                },
+            )
+            .unwrap();
+        assert_eq!(
+            format!("{:?}", details.identifiers.as_ref().unwrap()),
+            "LocalCallIdentifiers([redacted])"
+        );
+        use crate::model::call_log::CallExtraColumns;
+        details
+            .apply_extra_columns(
+                CallExtraColumns {
+                    call_log_row_id: Some(42),
+                    call_id: Some("joined"),
+                    group_jid_row_id: 1_i64 << 40,
+                    phash_identifier: Some("private-hash"),
+                    joinable_video_call: 2,
+                    self_other_device_connected: -1,
+                    is_lgc_add: 1,
+                },
+                |id| {
+                    assert_eq!(id, 1_i64 << 40);
+                    Ok(Some(crate::model::ids::GroupId::from_jid(&Jid::parse(
+                        "12345@g.us",
+                    )?)?))
+                },
+            )
+            .unwrap();
         details.apply_link_columns(Some(17), true, 9, |id| {
             assert_eq!(id, 9);
             ContactId::from_jid(&Jid::parse("12341@lid").unwrap()).ok()
@@ -299,6 +337,49 @@ mod tests {
                 .is_err()
         );
         let mut diagnostic = read(&db, Matched).remove(0);
+        let ids = diagnostic
+            .local
+            .as_ref()
+            .unwrap()
+            .identifiers
+            .as_ref()
+            .unwrap();
+        assert_eq!(ids.creator_device.as_ref().unwrap().device.0, 7);
+        assert_eq!(ids.call_random_id.as_deref(), Some("private-random"));
+        assert_eq!(ids.telecom_uuid.as_deref(), Some("private-telecom"));
+        let local = diagnostic.local.as_mut().unwrap();
+        let extra = local.extra.as_ref().unwrap();
+        assert!(extra.group.is_some() && extra.joinable_video_call && extra.is_lgc_add);
+        assert!(!extra.self_other_device_connected);
+        assert_eq!(extra.phash_identifier.as_deref(), Some("private-hash"));
+        assert!(!format!("{extra:?}").contains("private-hash"));
+        assert!(
+            local
+                .apply_extra_columns(
+                    CallExtraColumns {
+                        call_log_row_id: Some(0),
+                        ..Default::default()
+                    },
+                    |_| panic!()
+                )
+                .is_err()
+        );
+        assert_eq!(local.extra.as_ref().unwrap().call_id, "joined");
+        local
+            .apply_extra_columns(
+                CallExtraColumns {
+                    call_log_row_id: Some(0),
+                    call_id: Some(""),
+                    ..Default::default()
+                },
+                |_| Ok(None),
+            )
+            .unwrap();
+        assert_eq!(local.extra.as_ref().unwrap().row_id, 0);
+        local
+            .apply_extra_columns(Default::default(), |_| panic!())
+            .unwrap();
+        assert!(local.extra.is_none());
         diagnostic.result = 1;
         diagnostic.group = None;
         diagnostic.key.from_me = false;

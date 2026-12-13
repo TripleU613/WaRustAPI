@@ -191,6 +191,64 @@ impl std::fmt::Debug for LocalCallLink {
     }
 }
 
+/// Result of the account's JID lookup before Android device conversion.
+pub enum CallCreator {
+    /// Already a DeviceJid, including an explicit primary device.
+    Device(super::ids::DeviceAddress),
+    /// Ordinary user with its Android JID type.
+    User(super::ids::ContactId, i32),
+    /// Bare status_me or lid_me, which cannot supply a primary device.
+    SelfUser,
+}
+
+impl std::fmt::Debug for CallCreator {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str("CallCreator([redacted])")
+    }
+}
+
+/// Joined local call data from Android 2.26.43.72 0kf.A01.
+#[derive(Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct LocalCallExtra {
+    /// Signed call_log_row_id.
+    pub row_id: i64,
+    /// Joined call_id, independent of the lookup key.
+    pub call_id: String,
+    /// Group resolved for this joined row.
+    pub group: Option<super::ids::GroupId>,
+    /// Nullable phash_identifier.
+    pub phash_identifier: Option<String>,
+    /// Positive joinable_video_call.
+    pub joinable_video_call: bool,
+    /// Positive self_other_device_connected.
+    pub self_other_device_connected: bool,
+    /// Positive is_lgc_add.
+    pub is_lgc_add: bool,
+}
+
+impl std::fmt::Debug for LocalCallExtra {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str("LocalCallExtra([redacted])")
+    }
+}
+
+/// Private identifiers from the local call cursor, separate from the history key.
+#[derive(Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct LocalCallIdentifiers {
+    /// Creator resolved within this account.
+    pub creator_device: Option<super::ids::DeviceAddress>,
+    /// Opaque nullable call_random_id.
+    pub call_random_id: Option<String>,
+    /// Opaque nullable telecom_uuid.
+    pub telecom_uuid: Option<String>,
+}
+
+impl std::fmt::Debug for LocalCallIdentifiers {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str("LocalCallIdentifiers([redacted])")
+    }
+}
+
 /// Local-only Android history fields. Never derived from a sender report.
 #[derive(Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct LocalCallDetails {
@@ -213,9 +271,103 @@ pub struct LocalCallDetails {
     /// Joined link metadata, absent on older records.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub call_link: Option<LocalCallLink>,
+    /// Absent until the identifier columns have been read.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub identifiers: Option<LocalCallIdentifiers>,
+    /// Optional joined DxL row.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub extra: Option<LocalCallExtra>,
+}
+
+/// Raw 0kf.A01 cursor columns. A missing or null call_log_row_id skips the join.
+#[derive(Default)]
+pub struct CallExtraColumns<'a> {
+    /// Nullable joined row ID.
+    pub call_log_row_id: Option<i64>,
+    /// Required when a joined row exists.
+    pub call_id: Option<&'a str>,
+    /// Group lookup key in the same account.
+    pub group_jid_row_id: i64,
+    /// Optional participant hash identifier.
+    pub phash_identifier: Option<&'a str>,
+    /// Raw joinable video flag.
+    pub joinable_video_call: i32,
+    /// Raw other device flag.
+    pub self_other_device_connected: i32,
+    /// Raw LGC flag.
+    pub is_lgc_add: i32,
+}
+
+impl std::fmt::Debug for CallExtraColumns<'_> {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str("CallExtraColumns([redacted])")
+    }
 }
 
 impl LocalCallDetails {
+    /// Apply the optional joined record, preserving prior values on errors.
+    pub fn apply_extra_columns(
+        &mut self,
+        columns: CallExtraColumns<'_>,
+        resolve: impl FnOnce(i64) -> crate::Result<Option<super::ids::GroupId>>,
+    ) -> crate::Result<()> {
+        // 0kf.A01 0000..0040 checks nullness, not positivity, for the row ID.
+        let Some(row_id) = columns.call_log_row_id else {
+            self.extra = None;
+            return Ok(());
+        };
+        let call_id = columns
+            .call_id
+            .ok_or_else(|| crate::Error::invalid("call_id", "missing joined call ID"))?;
+        // 0kf.A01 0040..00de, DxL.<init> 0006..0022.
+        self.extra = Some(LocalCallExtra {
+            row_id,
+            call_id: call_id.to_owned(),
+            group: resolve(columns.group_jid_row_id)?,
+            phash_identifier: columns.phash_identifier.map(str::to_owned),
+            joinable_video_call: columns.joinable_video_call > 0,
+            self_other_device_connected: columns.self_other_device_connected > 0,
+            is_lgc_add: columns.is_lgc_add > 0,
+        });
+        Ok(())
+    }
+
+    /// Apply all three identifiers together. A failed lookup leaves prior data intact.
+    /// Return Ok(None) from the resolver for missing or unrelated JIDs.
+    pub fn apply_identifier_columns(
+        &mut self,
+        call_creator_device_jid_row_id: i64,
+        call_random_id: Option<&str>,
+        telecom_uuid: Option<&str>,
+        resolve: impl FnOnce(i64) -> crate::Result<Option<CallCreator>>,
+    ) -> crate::Result<()> {
+        // Android 2.26.43.72 F1o.A00 0094..00e8, 014c..0168, 027c.
+        // 0EB.A00 preserves devices and asks 0Dn.A0k users for their primary.
+        let creator_device = match resolve(call_creator_device_jid_row_id)? {
+            Some(CallCreator::Device(device)) => Some(device),
+            Some(CallCreator::User(contact, 0 | 7 | 11 | 18 | 22 | 26)) => {
+                Some(super::ids::DeviceAddress {
+                    contact,
+                    device: super::ids::DeviceIndex(0),
+                })
+            }
+            // 0EG and 2LK override getPrimaryDevice and throw.
+            Some(CallCreator::SelfUser) => {
+                return Err(crate::Error::invalid(
+                    "call_creator_device_jid_row_id",
+                    "self user has no primary device",
+                ));
+            }
+            _ => None,
+        };
+        self.identifiers = Some(LocalCallIdentifiers {
+            creator_device,
+            call_random_id: call_random_id.map(str::to_owned),
+            telecom_uuid: telecom_uuid.map(str::to_owned),
+        });
+        Ok(())
+    }
+
     /// Apply a cursor join. token_present means non-null, including empty.
     /// Resolve the creator only when Android would build the link.
     pub fn apply_link_columns(
@@ -357,6 +509,8 @@ impl CallHistoryColumns {
                 notification_mode: None,
                 reminder: None,
                 call_link: None,
+                identifiers: None,
+                extra: None,
             }),
         }
     }
@@ -540,4 +694,48 @@ fn android_call_notification_columns_keep_absence_and_unknown_distinct() {
         assert_eq!(local.notification_mode, Some(Mode::None));
         assert!(local.reminder.is_none());
     }
+}
+
+#[test]
+fn local_call_identifiers_preserve_nulls_and_failed_resolution() {
+    use super::ids::{ContactId, DeviceIndex};
+    use super::jid::Jid;
+    let mut local: LocalCallDetails = serde_json::from_value(serde_json::json!({
+        "row_id":7,"duration":0,"bytes_transferred":0,"joinable":false,"terminated_by_device_switch":false
+    })).unwrap();
+    let contact = ContactId::from_jid(&Jid::parse("12345@lid").unwrap()).unwrap();
+    for kind in [0, 7, 11, 18, 22, 26, 99] {
+        local
+            .apply_identifier_columns(-1, Some(""), None, |row| {
+                assert_eq!(row, -1);
+                Ok(Some(CallCreator::User(contact.clone(), kind)))
+            })
+            .unwrap();
+        let ids = local.identifiers.as_ref().unwrap();
+        assert_eq!(
+            ids.creator_device.as_ref().map(|d| d.device),
+            (kind != 99).then_some(DeviceIndex(0))
+        );
+        assert_eq!(ids.call_random_id.as_deref(), Some(""));
+        assert_eq!(ids.telecom_uuid, None);
+    }
+    let saved = local.clone();
+    for result in [
+        Ok(Some(CallCreator::SelfUser)),
+        Err(crate::Error::Cancelled),
+    ] {
+        assert!(
+            local
+                .apply_identifier_columns(1, None, Some("other"), |_| result)
+                .is_err()
+        );
+        assert_eq!(local, saved);
+    }
+    local
+        .apply_identifier_columns(0, None, None, |_| Ok(None))
+        .unwrap();
+    let ids = local.identifiers.unwrap();
+    assert!(
+        ids.creator_device.is_none() && ids.call_random_id.is_none() && ids.telecom_uuid.is_none()
+    );
 }

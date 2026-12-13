@@ -1,0 +1,26 @@
+{
+  "extra": {
+    "class": "LX/DxL;",
+    "file": "extra.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "<init>",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log.rs"
+    ]
+  },
+  "reader": {
+    "class": "LX/0kf;",
+    "file": "reader.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A01",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log.rs"
+    ]
+  }
+}

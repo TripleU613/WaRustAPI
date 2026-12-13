@@ -1,3 +1,5 @@
+**Local call identifiers (2026-12-13, offline).** [Creator devices and nullable identifiers](docs/protocol/call-log.md#creator-device-and-identifiers) and [joined call flags](docs/protocol/call-log.md#joined-call-flags) survive encrypted storage. Failed lookups preserve the previous values.
+
 **Local call links (2026-12-13, offline).** [Joined link metadata](docs/protocol/call-log.md#joined-link-metadata) survives restart and informs the privacy silence check. Invitation values stay outside the model.
 
 **Call notification history (2026-12-13, offline).** [Eight modes and optional reminder metadata](docs/protocol/call-log.md#notification-columns) survive encrypted local storage. No notifications are scheduled.

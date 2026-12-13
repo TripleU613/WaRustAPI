@@ -268,3 +268,57 @@ in silence_invariant_holds. The incoming direction check still applies.
 redaction, skipped lookups, signed IDs and privacy checks in both directions.
 **Unknown** which unresolved rows reach Ejw through 2L6.A0n. Rust
 retains link presence in that case. This projection cannot join a call.
+
+## Creator device and identifiers
+
+**Confirmed, Android 2.26.43.72.** [F1o.A00](apk/2.26.43.72-call-columns/read-call.txt)
+0094..00a0 reads call_creator_device_jid_row_id as a long. At 014c..0168
+the resolved JID passes through [0EB.A00](apk/2.26.43.72-receipt-null-fact-actor/device-converter.txt).
+Existing devices pass through. [0Dn.A0k](apk/2.26.43.72-call-columns/user-types.txt)
+admits types 0, 7, 11, 18, 22 and 26 for user conversion.
+[UserJid.getPrimaryDevice](apk/2.26.43.72-presence-targets/user-primary.txt)
+passes index zero. The [self-user overrides](apk/2.26.43.72-self-user-ack-conversion/README.md)
+throw for bare status_me and lid_me.
+
+F1o.A00 00bc..00c8 reads telecom_uuid into v17 and 00dc..00e8 reads
+call_random_id into v16. Despite the read order, the range invocation
+at 027c passes v16 first. In the 30-register [DxN constructor](apk/2.26.43.72-call-columns/constructor.txt)
+the receiver is v4. Offsets 00a0..00a8 and 00d0..00d4 store the device
+(v5) in A02, random ID (v13) in A0G and telecom UUID (v14) in A0I.
+
+**Inferred Rust mapping.** LocalCallDetails::apply_identifier_columns
+accepts the account's resolver and two opaque strings. Missing and unrelated
+rows have no creator device. Resolver errors and unsupported self users
+leave all three values untouched. The resolver distinguishes bare self
+users from ordinary type 11 contacts. Older records omit identifiers.
+Rust struct literals need identifiers set to None until projected.
+
+**Verified offline.** Fixtures exercise all six user types, a rejected
+type, self-user errors, missing rows, empty strings and nulls. A row ID
+above 32 bits resolves to device seven. The encrypted restart test checks
+both strings independently and keeps local details out of quotes and
+candidates. **Unknown** which exceptional user subclasses occur in phone
+call history. The resolver remains caller supplied.
+
+## Joined call flags
+
+**Confirmed, Android 2.26.43.72.** [F1o.A00](apk/2.26.43.72-call-columns/read-call.txt)
+0168..0180 obtains DxL from [0kf.A01](apk/2.26.43.72-call-extra/reader.txt).
+At 0000..0040 a missing or null call_log_row_id skips the join. Zero
+continues. The reader passes call_id to 00L.A05. At 0040..00de it
+resolves the long group_jid_row_id, reads nullable phash_identifier and
+tests each of joinable_video_call, self_other_device_connected and
+is_lgc_add for positivity. [DxL](apk/2.26.43.72-call-extra/extra.txt)
+0006..0022 stores these flags in A05, A04 and A03 respectively.
+[DxN](apk/2.26.43.72-call-columns/constructor.txt) 00b0..00c0 keeps
+the full object and copies its A02 identifier into A0H.
+
+**Inferred Rust mapping.** LocalCallDetails::apply_extra_columns projects
+a supplied join into extra. It treats a null call_id as invalid and
+keeps one copy of phash_identifier. The joined group and video flag
+remain separate from the parent group and joinable flag. Direct struct
+literals need extra set to None for an absent join.
+
+**Verified offline.** The encrypted restart fixture covers 64-bit group
+lookup, mixed flags, redaction, null and zero row IDs, missing and empty
+call IDs and clearing a prior join. **Unknown** runtime use of is_lgc_add.

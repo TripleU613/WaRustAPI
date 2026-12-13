@@ -1,0 +1,18 @@
+# APK-derived structural disassembly: LX/DxL;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method <init>(VLLLJZZZ) flags=0x10001 registers=9
+  # full signature: LX/DxL;-><init>(Lcom/whatsapp/infra/core/jid/GroupJid;Ljava/lang/String;Ljava/lang/String;JZZZ)V
+  0000..0006 op=70 invoke-direct {v0}, Ljava/lang/Object;-><init>()V
+  0006..000a op=5a iput-wide v4, v0, LX/Fbk;->A00:J
+  000a..000e op=5b iput-object v2, v0, LX/DxL;->A00:Ljava/lang/String;
+  000e..0012 op=5c iput-boolean v6, v0, LX/DxL;->A05:Z
+  0012..0016 op=5b iput-object v1, v0, LX/DxL;->A01:Lcom/whatsapp/infra/core/jid/GroupJid;
+  0016..001a op=5b iput-object v3, v0, LX/DxL;->A02:Ljava/lang/String;
+  001a..001e op=5c iput-boolean v7, v0, LX/DxL;->A04:Z
+  001e..0022 op=5c iput-boolean v8, v0, LX/DxL;->A03:Z
+  0022..0024 op=0e return-void
+  # exception table: 0 try range(s)
+.end method

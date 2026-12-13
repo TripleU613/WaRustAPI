@@ -1925,6 +1925,20 @@
       "description": "Project the GroupTerms continuation using the captured recheck flag and current PollNoticeContext. Returns Introduction or Callback, or None for other steps. Does not mutate notice state or submit a vote."
     },
     {
+      "symbol": "whatsapp_api::model::call_log::LocalCallDetails::apply_extra_columns",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Apply CallExtraColumns. Missing or null call_log_row_id clears LocalCallDetails.extra. Otherwise LocalCallExtra stores row_id, required call_id, optional group resolved from group_jid_row_id, nullable phash_identifier and positive-only flags joinable_video_call, self_other_device_connected and is_lgc_add. Missing call_id or resolver errors preserve previous fields. Older records omit extra. No automatic save."
+    },
+    {
+      "symbol": "whatsapp_api::model::call_log::LocalCallDetails::apply_identifier_columns",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Resolve signed 64-bit call_creator_device_jid_row_id and replace LocalCallDetails.identifiers with LocalCallIdentifiers containing creator_device, call_random_id and telecom_uuid. CallCreator.Device preserves the address. CallCreator.User with Android type 0, 7, 11, 18, 22 or 26 selects primary device zero. Missing and ineligible rows yield no device. CallCreator.SelfUser and lookup errors leave prior fields intact. Both strings are nullable and opaque. Older records omit identifiers. No automatic save."
+    },
+    {
       "symbol": "whatsapp_api::model::call_log::LocalCallDetails::apply_link_columns",
       "x-cli": null,
       "x-transport": ["library"],
