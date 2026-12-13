@@ -1,3 +1,5 @@
+**Saved selection previews (2026-12-13, offline).** [Display-only responses](docs/protocol/selection-replies.md#saved-selection-previews) omit action data. Unknown or mixed roots no longer pass through saved reply reconstruction. Call previews omit participant identities. Native display remains unverified.
+
 **Saved polls and cards (2026-12-13, offline).** [Reply cleanup](docs/protocol/quoted-media.md#saved-polls-contact-cards-and-locations) strips poll keys and quiz answers, processes each contact separately and withholds live locations. Order tokens, calendar join links and invitation cover handles are also omitted. Handset behavior remains unknown.
 
 **Saved menus and comments (2026-12-13, offline).** [Button headers and comment bodies](docs/protocol/button-menus.md#saved-button-menus-and-comments) use the same privacy checks as ordinary saved media. Group text previews now withhold mixed and expiring bodies. Live rendering remains unverified.

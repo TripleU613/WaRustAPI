@@ -105,3 +105,22 @@ reader applies. Recording the result does not grant call permission.
 
 **Unknown.** Runtime dispatch, property overrides, handset behavior and
 parent validation remain unverified.
+
+## Saved selection previews
+
+**Confirmed static, Android 2.26.43.72.** The descriptors above identify
+the visible fields separately from the action. BOV and Df1 place text
+at 2 and context at 3. BOU carries title 1, description 5 and context 4.
+BOa uses BO6.1 inside body 1 for display text and 15 for context. Its
+native flow payload is a separate child at 2.
+
+**Observed offline.** A synthetic unknown message root containing an
+opaque marker survived the former outer-context-only fallback intact.
+
+**Inferred local policy.** Direct saved reply previews retain only those
+display strings and the cleaned context. They omit action parameters,
+IDs and indices. A missing label, malformed text or ambiguous body
+produces an empty top-level preview. Nested unusable quotes lose the
+associated reference. Unknown and mixed roots follow the same rules.
+The original stored message stays unchanged. **Unknown** whether Android
+renders these reduced previews. This change does not send selections.

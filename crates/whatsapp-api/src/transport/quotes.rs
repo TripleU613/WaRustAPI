@@ -451,20 +451,12 @@ pub(super) use saved::saved_quote;
     )
 ))]
 mod saved {
-    use super::{
-        conversation, field, has_field, root, strip_message_context, unwrap, without_field,
-    };
+    use super::{conversation, field, has_field, root, unwrap, without_field};
     // FQr.C9P (Android 2.26.43.72) builds fresh submessages for four
     // ordinary media roots. Apply locally regardless of the 0x63e4 rollout.
     pub(in crate::transport) fn saved_quote(payload: &[u8]) -> Vec<u8> {
-        let Ok(tags) = crate::signal::payload_fields(payload) else {
-            return conversation("");
-        };
-        if !tags.iter().any(|&tag| {
-            matches!(tag, 3 | 6 | 7 | 8 | 9 | 18 | 66) || attachment(tag) || quote_wrapper(tag)
-        }) {
-            return strip_message_context(payload);
-        }
+        // Apply the same root checks at every level. An unknown DiW
+        // may contain private fields even after stripping outer context 35.
         root(payload)
             .and_then(|kind| snapshot(payload, kind, 0))
             .unwrap_or_else(|| conversation(""))
@@ -616,10 +608,85 @@ mod saved {
                 Some(result)
             }
             3 | 7 | 8 | 9 | 66 => media_snapshot(payload, kind, depth),
+            69 => call_snapshot(field(payload, 69)?),
+            29 | 39 | 43 | 48 => selection_snapshot(payload, kind, depth),
             _ if attachment(kind) => attachment_snapshot(payload, kind, depth),
             _ if quote_wrapper(kind) => wrapped_snapshot(payload, kind, depth),
             _ => None,
         }
+    }
+
+    // DfP.dynamicMethod 006e, FPs.CR7 0030..0064 (2.26.43.72).
+    // Keep scalar presence, without redistributing DiX participant claims.
+    fn call_snapshot(mut raw: &[u8]) -> Option<Vec<u8>> {
+        use prost::encoding::{DecodeContext, WireType, decode_key, decode_varint, skip_field};
+        let mut seen = 0u8;
+        let mut kept = Vec::new();
+        while !raw.is_empty() {
+            let start = raw;
+            let (tag, wire) = decode_key(&mut raw).ok()?;
+            if !(1..=4).contains(&tag) {
+                skip_field(wire, tag, &mut raw, DecodeContext::default()).ok()?;
+                continue;
+            }
+            let bit = 1 << (tag - 1);
+            if wire != WireType::Varint || seen & bit != 0 {
+                return None;
+            }
+            let value = decode_varint(&mut raw).ok()?;
+            // Do not turn an unknown outcome into a connected call.
+            if tag == 1 && value > 1 || tag == 2 && value > 7 || tag == 4 && value > 2 {
+                return None;
+            }
+            seen |= bit;
+            kept.extend_from_slice(&start[..start.len() - raw.len()]);
+        }
+        // Explicit false and zero are meaningful for video, outcome and type.
+        if seen & 0b1011 != 0b1011 {
+            return None;
+        }
+        let mut result = Vec::new();
+        prost::encoding::bytes::encode(69, &kept, &mut result);
+        Some(result)
+    }
+
+    // Android 2.26.43.72 BOV, BOU, Df1 and BOa. A saved preview
+    // retains display text and cleaned context, never the action or IDs.
+    fn selection_snapshot(payload: &[u8], kind: u32, depth: usize) -> Option<Vec<u8>> {
+        use prost::encoding::bytes::encode;
+        let raw = field(payload, kind)?;
+        let (labels, ctx): (&[u32], u32) = match kind {
+            29 | 43 => (&[2], 3),
+            39 => (&[1, 5], 4),
+            48 => (&[1], 15),
+            _ => return None,
+        };
+        let mut kept = Vec::new();
+        for &n in labels {
+            if !has_field(raw, n)? {
+                continue;
+            }
+            let value = field(raw, n)?;
+            let text = if kind == 48 { field(value, 1)? } else { value };
+            std::str::from_utf8(text).ok()?;
+            if kind == 48 {
+                // BOa.body is a BO6 with text at 1.
+                let mut body = Vec::new();
+                encode(1, &text.to_vec(), &mut body);
+                encode(n, &body, &mut kept);
+            } else {
+                encode(n, &text.to_vec(), &mut kept);
+            }
+        }
+        if kept.is_empty() {
+            return None;
+        }
+        if has_field(raw, ctx)? {
+            encode(ctx, &clean_context(field(raw, ctx)?, depth)?, &mut kept);
+        }
+        let mut out = Vec::new();
+        encode(kind, &kept, &mut out);
+        Some(out)
     }
 
     // Android 2.26.43.72 DiB.dynamicMethod. DWL.A01 clears 74.
@@ -1054,6 +1121,99 @@ mod tests {
             assert_eq!(strip_message_context(&bad), conversation(""));
             assert_eq!(saved_quote(&bad), conversation(""));
         }
+    }
+
+    #[test]
+    fn call_preview_keeps_explicit_defaults_but_not_participant_claims() {
+        fn call(body: &[u8]) -> Vec<u8> {
+            let mut out = Vec::new();
+            prost::encoding::bytes::encode(69, &body.to_vec(), &mut out);
+            out
+        }
+        let display = b"\x08\x00\x10\x00\x18\x07\x20\x00";
+        let mut raw = display.to_vec();
+        raw.extend_from_slice(b"\x2a\x08\x0a\x06SECRET\x32\x03NEW");
+        assert_eq!(saved_quote(&call(&raw)), call(display));
+        let reply = reply_payload("ok", "ID", "1@lid", call(&raw));
+        assert_eq!(
+            decode(&saved_quote(&reply)).unwrap().quoted,
+            Some(call(display))
+        );
+        for bad in [
+            &display[2..],
+            b"\x08\x00\x10\x08\x20\x00",
+            b"\x08\x00\x10\x01\x20\x03",
+            b"\x08\x00\x10\x01\x20\x00\x20\x01",
+        ] {
+            assert_eq!(saved_quote(&call(bad)), conversation(""));
+        }
+    }
+
+    #[test]
+    fn selection_snapshots_keep_labels_without_actions_or_context_secrets() {
+        fn pack(tag: u32, b: &[u8]) -> Vec<u8> {
+            let mut out = Vec::new();
+            prost::encoding::bytes::encode(tag, &b.to_vec(), &mut out);
+            out
+        }
+        for (kind, label, context, action) in
+            [(29, 2, 3, 1), (39, 1, 4, 3), (43, 2, 3, 1), (48, 1, 15, 2)]
+        {
+            let value = if kind == 48 {
+                pack(1, b"label")
+            } else {
+                b"label".to_vec()
+            };
+            let visible = pack(label, &value);
+            let secret = pack(action, b"SECRET");
+            let raw = pack(
+                kind,
+                &[
+                    secret.clone(),
+                    visible.clone(),
+                    pack(context, &pack(74, b"SECRET")),
+                ]
+                .concat(),
+            );
+            let expected = pack(kind, &[visible.clone(), pack(context, b"")].concat());
+            assert_eq!(saved_quote(&raw), expected);
+            assert_eq!(saved_quote(&expected), expected);
+            assert_eq!(saved_quote(&pack(kind, &secret)), conversation(""));
+            assert_eq!(
+                saved_quote(&pack(kind, &[visible.clone(), visible].concat())),
+                conversation("")
+            );
+        }
+        assert_eq!(
+            saved_quote(&pack(39, &pack(5, b"desc"))),
+            pack(39, &pack(5, b"desc"))
+        );
+    }
+
+    #[test]
+    fn unknown_saved_roots_never_reembed_opaque_fields() {
+        let mut opaque = Vec::new();
+        prost::encoding::bytes::encode(5000, &b"SECRET".to_vec(), &mut opaque);
+        let text = conversation("visible");
+        let context = b"\x9a\x02\x02\x1a\x00".to_vec();
+        for msg in [
+            opaque.clone(),
+            [opaque.clone(), text.clone()].concat(),
+            [text.clone(), opaque].concat(),
+            [text.clone(), text.clone()].concat(),
+            [text.clone(), context.clone(), context.clone()].concat(),
+            vec![0x0a, 1, 0xff],
+            vec![0x08, 1],
+            context.clone(),
+        ] {
+            assert_eq!(saved_quote(&msg), conversation(""));
+            let reply = reply_payload("ok", "OLD", "1@lid", msg);
+            let projected = decode(&saved_quote(&reply)).unwrap();
+            assert_eq!(projected.text, "ok");
+            assert!(!projected.is_reply());
+        }
+        assert_eq!(saved_quote(&[context.clone(), text.clone()].concat()), text);
+        assert_eq!(saved_quote(&[text.clone(), context].concat()), text);
     }
 
     #[test]

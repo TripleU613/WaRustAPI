@@ -380,3 +380,18 @@ zero parent ID, signed narrowing, lazy lookup on misses and device
 resolution failure are covered by the joined cursor fixture.
 **Unknown** actual phone cursor order across duplicate keys and whether
 group row IDs outside signed 32-bit range occur in practice.
+
+## Saved call previews
+
+**Confirmed static in Android 2.26.43.72.** DfP.dynamicMethod at 006e and
+[FPs.CR7](apk/2.26.43.72-call-log/FPs-CR7.txt) at 0030..0064 distinguish
+absent video, outcome and type from zero-valued fields. The participant
+list is independent at field 5.
+
+**Inferred local policy.** When replying to a saved incoming call log,
+keep the reported video flag, outcome, optional duration and call type.
+Discard participant identities and unknown extensions. Reject duplicate
+scalars and unknown outcomes or types to avoid asserting a different call
+result. Tests cover direct previews and prior replies with explicit zeros.
+**Unknown** whether Android retains the same subset. This does not place
+a call or change local history.

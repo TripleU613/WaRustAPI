@@ -158,6 +158,8 @@ rules applied when building that snapshot.
 | Extended text | [Preview cleanup](messaging-transport.md#quoted-link-previews) and [earlier replies](messaging-transport.md#nested-quote-cleanup) |
 | Ordinary media | [Audio](messaging-transport.md#saved-audio-quote-snapshots), [images, videos and documents](messaging-transport.md#saved-image-video-and-document-quotes), [video notes and wrappers](messaging-transport.md#wrapped-media-quotes) |
 | Stickers and music | [Sticker packs, audio and artwork](messaging-transport.md#sticker-and-music-quotes) |
+| Selection responses | [Display labels and context](selection-replies.md#saved-selection-previews) |
+| Call logs | [Scalar preview without participant identities](call-log.md#saved-call-previews) |
 | Question pairs | [Both nested messages](questions.md#saved-question-pair-cleanup) |
 | Polls, contacts and locations | [Poll keys, individual cards and live location flags](#saved-polls-contact-cards-and-locations) |
 | Orders, lists and events | [Tokens, join links and nested event locations](#orders-lists-and-calendar-replies) |
@@ -165,8 +167,9 @@ rules applied when building that snapshot.
 | Templates, buttons and comments | [Alternate formats](template-menus.md#saved-template-replies), [menu headers and comment bodies](button-menus.md#saved-button-menus-and-comments) |
 
 **Limits.** [Private context cleanup](messaging-transport.md#private-fields-in-saved-reply-context)
-covers supported paths. Unrecognized top-level types can still pass through
-with only their outer message context removed. The direct outgoing-history
+covers supported paths. Unknown or mixed message roots yield an empty
+preview. The standalone strip_message_context helper only strips field 35
+and does not establish that a saved message is safe to quote. The direct outgoing-history
 branch reconstructs text and otherwise returns an empty conversation.
 These tests do not establish live handset display or group behavior.
 
