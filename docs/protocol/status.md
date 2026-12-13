@@ -702,3 +702,32 @@ zeroes for missing users. No IDs or cache files are written.
 
 **Unknown.** Other invalidation paths, live refresh timing and final feed
 ordering. The caller supplies calendar boundaries and raw local columns.
+
+## Daily engagement windows
+
+**Confirmed, Android 2.26.43.72.** [HeT.A06](apk/2.26.43.72-status-call-cache/build.txt)
+sets the day offset to one at 009c and passes the resulting local day start
+at 011a–0164. [GPR.A06](apk/2.26.43.72-status-engagement/query.txt)
+computes the three local midnights at 0000–003c. Its final arguments
+at 0314–031e use [8t4.A1b](apk/2.26.43.72-status-engagement/bounds.txt)
+in order, thirty days ago through yesterday. SQL BETWEEN includes both.
+[GPR.A08](apk/2.26.43.72-status-engagement/sum.txt) independently includes
+each window's lower bound. Grouping uses the selected jid or lid_jid.
+HeT reads the nine named integer aliases per window at 0198–0304.
+Dwell time uses milliseconds.
+
+**Local implementation.** Supply resolved numeric keys, local calendar
+midnights in milliseconds and daily rows. This avoids assuming that every
+local day lasts 24 hours. Omitted counters become zero. The CLI preserves
+requested positions, including duplicates. A missing group yields null.
+An older matching row can give a real group with zero recent activity.
+
+```sh
+echo '{"day":2592000000,"week":2073600000,"thirty_days":86400000,"users":[1,2],"rows":[{"user":1,"date_time":2592000000,"counts":{"views":3}}]}' | whatsapp-cli --json status-engagement
+```
+
+**Inferred.** Wrapping signed addition models narrowing a sum to the
+cursor integer. Overflow on a handset remains unverified.
+
+**Unknown.** Final ranking weights and live refresh timing remain open.
+The preview performs no database import or identity resolution.

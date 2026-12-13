@@ -42,6 +42,7 @@ mod profiles;
 #[cfg(feature = "experimental-signup")]
 mod signup;
 mod status_call_counts;
+mod status_engagement;
 mod store_report;
 mod token;
 #[cfg(feature = "experimental-transport")]
@@ -167,6 +168,8 @@ impl Cli {
 enum Cmd {
     /// Preview ordinary poll or quiz rows offline from supplied counts.
     PollDisplay(poll_display::Preview),
+    /// Aggregate status engagement from daily numeric rows on stdin, offline.
+    StatusEngagement,
     /// Preview status ranking call counts from numeric JSON on stdin. No store or network access.
     StatusCallCounts {
         /// Build the pre-midnight cache from raw calls. Omit supplied cache entries.
@@ -2036,6 +2039,7 @@ fn print_step(step: &RegistrationStep, json: bool) {
 async fn run(cli: Cli) -> Result<(), Error> {
     match &cli.cmd {
         Cmd::PollDisplay(preview) => preview.run(cli.json),
+        Cmd::StatusEngagement => status_engagement::run(cli.json),
         Cmd::StatusCallCounts { build_cache } => status_call_counts::run(cli.json, *build_cache),
         Cmd::FingerprintDisplay {
             config,

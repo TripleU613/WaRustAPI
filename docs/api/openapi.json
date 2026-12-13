@@ -2248,6 +2248,13 @@
       "description": "Compute raw status call counts by resolved row and across the account for a half-open time window. Maximum signed end omits the upper bound."
     },
     {
+      "symbol": "whatsapp_api::model::status_ranking::engagement",
+      "x-cli": "status-engagement",
+      "x-transport": ["library", "cli"],
+      "x-live": false,
+      "description": "Aggregate daily engagement rows into three nested windows ending yesterday."
+    },
+    {
       "symbol": "whatsapp_api::model::call_log::CallHistoryRow::participant_summary",
       "x-cli": "events --matched-calls --json",
       "x-transport": ["library", "cli"],
@@ -23781,6 +23788,317 @@
                     "total",
                     "users"
                   ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/diagnostics/status-engagement": {
+      "post": {
+        "tags": [
+          "Messages"
+        ],
+        "summary": "Preview Android status ranking engagement offline",
+        "description": "CLI only. Numeric stdin up to 8 MiB. Supply day, week and thirty_days as midnight timestamps in milliseconds one, seven and thirty calendar days ago. Use resolved numeric user keys and daily rows. Omitted counters default to zero.",
+        "operationId": "statusEngagement",
+        "x-library": [
+          "whatsapp_cli::status_engagement::run",
+          "whatsapp_api::model::status_ranking::engagement"
+        ],
+        "x-cli": "whatsapp-cli status-engagement",
+        "x-live": false,
+        "x-transport": [
+          "cli"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "day": {
+                    "type": "integer",
+                    "format": "int64"
+                  },
+                  "week": {
+                    "type": "integer",
+                    "format": "int64"
+                  },
+                  "thirty_days": {
+                    "type": "integer",
+                    "format": "int64"
+                  },
+                  "users": {
+                    "type": "array",
+                    "items": {
+                      "type": "integer",
+                      "format": "int64"
+                    }
+                  },
+                  "rows": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "user": {
+                          "type": "integer",
+                          "format": "int64"
+                        },
+                        "date_time": {
+                          "type": "integer",
+                          "format": "int64"
+                        },
+                        "counts": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "impressions": {
+                              "type": "integer",
+                              "format": "int32"
+                            },
+                            "clicks": {
+                              "type": "integer",
+                              "format": "int32"
+                            },
+                            "views": {
+                              "type": "integer",
+                              "format": "int32"
+                            },
+                            "likes": {
+                              "type": "integer",
+                              "format": "int32"
+                            },
+                            "reshares": {
+                              "type": "integer",
+                              "format": "int32"
+                            },
+                            "text_replies": {
+                              "type": "integer",
+                              "format": "int32"
+                            },
+                            "quick_replies": {
+                              "type": "integer",
+                              "format": "int32"
+                            },
+                            "dwell_time_ms": {
+                              "type": "integer",
+                              "format": "int32"
+                            },
+                            "incoming_views": {
+                              "type": "integer",
+                              "format": "int32"
+                            }
+                          }
+                        }
+                      },
+                      "required": [
+                        "user",
+                        "date_time",
+                        "counts"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "day",
+                  "week",
+                  "thirty_days",
+                  "users",
+                  "rows"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Windows in requested order or null for absent requested users.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "oneOf": [
+                      {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "properties": {
+                          "day": {
+                            "type": "object",
+                            "additionalProperties": false,
+                            "properties": {
+                              "impressions": {
+                                "type": "integer",
+                                "format": "int32"
+                              },
+                              "clicks": {
+                                "type": "integer",
+                                "format": "int32"
+                              },
+                              "views": {
+                                "type": "integer",
+                                "format": "int32"
+                              },
+                              "likes": {
+                                "type": "integer",
+                                "format": "int32"
+                              },
+                              "reshares": {
+                                "type": "integer",
+                                "format": "int32"
+                              },
+                              "text_replies": {
+                                "type": "integer",
+                                "format": "int32"
+                              },
+                              "quick_replies": {
+                                "type": "integer",
+                                "format": "int32"
+                              },
+                              "dwell_time_ms": {
+                                "type": "integer",
+                                "format": "int32"
+                              },
+                              "incoming_views": {
+                                "type": "integer",
+                                "format": "int32"
+                              }
+                            },
+                            "required": [
+                              "impressions",
+                              "clicks",
+                              "views",
+                              "likes",
+                              "reshares",
+                              "text_replies",
+                              "quick_replies",
+                              "dwell_time_ms",
+                              "incoming_views"
+                            ]
+                          },
+                          "week": {
+                            "type": "object",
+                            "additionalProperties": false,
+                            "properties": {
+                              "impressions": {
+                                "type": "integer",
+                                "format": "int32"
+                              },
+                              "clicks": {
+                                "type": "integer",
+                                "format": "int32"
+                              },
+                              "views": {
+                                "type": "integer",
+                                "format": "int32"
+                              },
+                              "likes": {
+                                "type": "integer",
+                                "format": "int32"
+                              },
+                              "reshares": {
+                                "type": "integer",
+                                "format": "int32"
+                              },
+                              "text_replies": {
+                                "type": "integer",
+                                "format": "int32"
+                              },
+                              "quick_replies": {
+                                "type": "integer",
+                                "format": "int32"
+                              },
+                              "dwell_time_ms": {
+                                "type": "integer",
+                                "format": "int32"
+                              },
+                              "incoming_views": {
+                                "type": "integer",
+                                "format": "int32"
+                              }
+                            },
+                            "required": [
+                              "impressions",
+                              "clicks",
+                              "views",
+                              "likes",
+                              "reshares",
+                              "text_replies",
+                              "quick_replies",
+                              "dwell_time_ms",
+                              "incoming_views"
+                            ]
+                          },
+                          "thirty_days": {
+                            "type": "object",
+                            "additionalProperties": false,
+                            "properties": {
+                              "impressions": {
+                                "type": "integer",
+                                "format": "int32"
+                              },
+                              "clicks": {
+                                "type": "integer",
+                                "format": "int32"
+                              },
+                              "views": {
+                                "type": "integer",
+                                "format": "int32"
+                              },
+                              "likes": {
+                                "type": "integer",
+                                "format": "int32"
+                              },
+                              "reshares": {
+                                "type": "integer",
+                                "format": "int32"
+                              },
+                              "text_replies": {
+                                "type": "integer",
+                                "format": "int32"
+                              },
+                              "quick_replies": {
+                                "type": "integer",
+                                "format": "int32"
+                              },
+                              "dwell_time_ms": {
+                                "type": "integer",
+                                "format": "int32"
+                              },
+                              "incoming_views": {
+                                "type": "integer",
+                                "format": "int32"
+                              }
+                            },
+                            "required": [
+                              "impressions",
+                              "clicks",
+                              "views",
+                              "likes",
+                              "reshares",
+                              "text_replies",
+                              "quick_replies",
+                              "dwell_time_ms",
+                              "incoming_views"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "day",
+                          "week",
+                          "thirty_days"
+                        ]
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
                 }
               }
             }

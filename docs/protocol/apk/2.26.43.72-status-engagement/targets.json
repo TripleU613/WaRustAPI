@@ -1,0 +1,38 @@
+{
+  "bounds": {
+    "class": "LX/8t4;",
+    "file": "bounds.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A1b",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/status_ranking.rs"
+    ]
+  },
+  "query": {
+    "class": "LX/GPR;",
+    "file": "query.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A06",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/status_ranking.rs"
+    ]
+  },
+  "sum": {
+    "class": "LX/GPR;",
+    "file": "sum.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A08",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/status_ranking.rs"
+    ]
+  }
+}
