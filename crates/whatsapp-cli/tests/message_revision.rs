@@ -72,7 +72,7 @@ fn revision_cli_redacts_content_and_never_acknowledges_or_restores_a_deletion() 
         .unwrap()
         .cursor;
     drop(s);
-    let inspect = || {
+    let inspect = |cursor: u64| {
         let out = std::process::Command::new(env!("CARGO_BIN_EXE_whatsapp-cli"))
             .env_remove("WHATSAPP_API_PROFILE")
             .args([
@@ -84,7 +84,7 @@ fn revision_cli_redacts_content_and_never_acknowledges_or_restores_a_deletion() 
                 "WA_REVISION_TEST",
                 "events",
                 "--revision-at",
-                &start.0.to_string(),
+                &cursor.to_string(),
                 "--json",
             ])
             .env("WA_REVISION_TEST", hex::encode([23; 32]))
@@ -92,20 +92,26 @@ fn revision_cli_redacts_content_and_never_acknowledges_or_restores_a_deletion() 
             .unwrap();
         assert!(out.status.success());
         let stderr = String::from_utf8_lossy(&out.stderr);
-        for private in ["fixture-private-text", "original", "15550000000"] {
+        for private in [
+            "fixture-private-text",
+            "original",
+            "15550000000",
+            "private-question",
+            "private-choice",
+        ] {
             assert!(!stderr.contains(private));
         }
         serde_json::from_slice::<serde_json::Value>(&out.stdout).unwrap()
     };
     assert_eq!(
-        inspect(),
+        inspect(start.0),
         serde_json::json!({"kind":"text","edits":1,"revision_cursor":latest.0})
     );
     let deleted = open(false)
         .append_event(SyncEvent::MessageDeleted(key))
         .unwrap()
         .cursor;
-    assert_eq!(inspect(), serde_json::Value::Null);
+    assert_eq!(inspect(start.0), serde_json::Value::Null);
     let s = open(false);
     assert_eq!(
         s.consumer_cursor(&ConsumerId::new("cli").unwrap())
@@ -114,4 +120,34 @@ fn revision_cli_redacts_content_and_never_acknowledges_or_restores_a_deletion() 
         0
     );
     assert_eq!(s.journal_head().unwrap(), deleted);
+
+    let mut poll = parent();
+    poll.key.id = MessageId::new("QUESTION").unwrap();
+    let question = |name: &str| MessageContent::Poll {
+        name: name.into(),
+        options: vec!["private-choice".into(), "B".into()],
+        selectable_count: 1,
+    };
+    poll.content = question("before");
+    let poll_key = poll.key.clone();
+    let at = s.append_event(SyncEvent::NewMessage(poll)).unwrap().cursor;
+    let updated = s
+        .append_event(edit(&poll_key, question("private-question"), 300))
+        .unwrap()
+        .cursor;
+    drop(s);
+    assert_eq!(
+        inspect(at.0),
+        serde_json::json!({"kind":"poll_question","edits":1,"revision_cursor":updated.0})
+    );
+    let s = open(false);
+    s.append_event(SyncEvent::ChatCleared {
+        chat: poll_key.chat.clone(),
+        cleared_at: Timestamp(310),
+    })
+    .unwrap();
+    s.append_event(edit(&poll_key, question("later"), 320))
+        .unwrap();
+    drop(s);
+    assert_eq!(inspect(at.0), serde_json::Value::Null);
 }

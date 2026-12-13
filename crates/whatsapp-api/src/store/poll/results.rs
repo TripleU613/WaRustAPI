@@ -42,12 +42,35 @@ impl std::fmt::Debug for PollResults {
     }
 }
 
-pub(in crate::store::poll) struct VisibleBallot {
+pub(in crate::store) struct VisibleBallot {
     pub rows: PollCheckpoint,
     pub removed: BTreeSet<String>,
 }
 
 impl VisibleBallot {
+    // Begin at the original rows. The caller supplies each retained edit
+    // once, in journal order, while tracking the question's revision cursor.
+    pub(in crate::store) fn for_question(
+        tx: &ReadTx<'_>,
+        parent: &crate::model::message::Message,
+    ) -> Result<Option<Self>> {
+        use crate::model::message::MessageContent;
+        match &parent.content {
+            MessageContent::Poll { options, .. } if options.len() >= 2 => {}
+            MessageContent::AndroidPoll { poll, quoted: None }
+                if !poll.quiz && !poll.images && poll.options.len() >= 2 => {}
+            _ => return Ok(None),
+        }
+        Ok(PollCheckpoint::ballot_rows(tx, parent)?.map(Self::from_rows))
+    }
+
+    fn from_rows(rows: PollCheckpoint) -> Self {
+        Self {
+            rows,
+            removed: BTreeSet::new(),
+        }
+    }
+
     pub(in crate::store::poll) fn load(
         tx: &ReadTx<'_>,
         saved: &EventEnvelope,
@@ -71,10 +94,7 @@ impl VisibleBallot {
         let SyncEvent::NewMessage(m) = &saved.event else {
             return Ok(None);
         };
-        let mut current = Self {
-            rows,
-            removed: BTreeSet::new(),
-        };
+        let mut current = Self::from_rows(rows);
         if invalidated(tx, consumer, saved, &m.key, |next| {
             current.apply(&m.content, next)
         })? {
@@ -83,7 +103,7 @@ impl VisibleBallot {
         Ok(Some(current))
     }
 
-    fn apply(
+    pub(in crate::store) fn apply(
         &mut self,
         original: &crate::model::message::MessageContent,
         next: &crate::model::message::MessageContent,

@@ -970,7 +970,7 @@ enum Cmd {
     },
     /// Read durable events for a consumer.
     Events {
-        /// Inspect accepted text or caption edits from a retained NewMessage cursor through the journal head. No message content or acknowledgement.
+        /// Inspect accepted text, caption or poll question edits from a retained NewMessage cursor through the journal head. No message content or acknowledgement.
         #[arg(long, value_parser = clap::value_parser!(u64).range(1..), conflicts_with_all = ["summary","ack","consumer","limit","call_history","matched_calls","quoted_calls","recent_statuses"])]
         revision_at: Option<u64>,
         /// Inspect private Android call history candidates in the next batch without acknowledging it.
@@ -3250,7 +3250,7 @@ async fn run(cli: Cli) -> Result<(), Error> {
                         s.read(|tx| {
                             Ok(MessageRevision::read(tx, EventCursor(cursor))?.map(|row| {
                                 serde_json::json!({
-                                    "kind": if row.media.is_some() { "caption" } else { "text" },
+                                    "kind": if row.poll_question { "poll_question" } else if row.media.is_some() { "caption" } else { "text" },
                                     "edits": row.edits,
                                     "revision_cursor": row.cursor.0
                                 })

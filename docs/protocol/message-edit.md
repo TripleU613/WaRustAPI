@@ -263,9 +263,34 @@ previews unchanged. It scans the retained suffix once per lookup.
 **Limits.** This is a local view of committed events. It does not reapply
 server admission policy, resolve address aliases or fetch missing parents.
 Deleted, revoked, duplicate, wrong-generation, view-once, disappearing,
-spoiler, broadcast and unsupported parents are withheld. Only ordinary text
-and image, video or document captions are supported. The result cannot
+spoiler, broadcast and unsupported parents are withheld. Supported parents include ordinary text, image, video and document
+captions and eligible text polls. The result cannot
 establish current handset state or remote availability.
+
+### Clears and poll question display
+
+**Confirmed static, Android 2.26.43.72.** [16C.A00](#peer-poll-questions)
+copies the replacement question at 0b12..0b1c and retains surviving
+original options in order at 0ba4..0c16. The journal already records
+accepted changes. The reader applies them without recalculating the
+edit window.
+
+**Local policy, offline.** A matching [local chat clear](chat-actions.md#6-clear-chat-and-app-state-sync)
+after the selected message ends its display lifetime, even when a later
+edit survives. Journal position determines the boundary. Clearing another
+chat leaves the result unchanged, and subsequent messages start fresh.
+
+The reader uses the poll tally's option checks for both ordinary and
+Android text polls. It requires an exact poll key, at least two remaining
+original choices in order and unchanged poll settings. Reintroducing
+a removed option invalidates the result. Image, quiz, quoted and
+participant-hidden Android polls are excluded. A missing required
+creator lookup also withholds the question. The library returns the
+current question and sets `poll_question`. The CLI reports
+`kind=poll_question`, edit count and revision cursor only.
+
+**Unknown.** This local view makes no claim about synchronized clears,
+handset display or edits outside retained journal history.
 
 ## Retained method ownership
 

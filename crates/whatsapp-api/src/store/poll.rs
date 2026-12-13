@@ -25,6 +25,7 @@ pub use edit::{JournalPollOption, PollEditCheck};
 pub use local::LocalPollSave;
 pub use local_ack::LocalPollAck;
 pub use removal::PollChildRemoval;
+pub(super) use results::VisibleBallot;
 pub use results::{PollResultRow, PollResults};
 mod inbox;
 mod incoming;

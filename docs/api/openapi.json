@@ -1761,7 +1761,7 @@
       "x-cli": null,
       "x-transport": ["library"],
       "x-live": false,
-      "description": "Read one retained NewMessage cursor in a store read transaction. Optional private result contains original sent_at, latest revision cursor, accepted edit count (edits), media kind or None for text, and display text or optional caption. No media access or serialization. Trimmed history reports CursorExpired."
+      "description": "Read one retained NewMessage cursor in a store read transaction. Optional private result contains original sent_at, latest revision cursor, accepted edit count (edits), media kind or None, a poll_question boolean, and display text, poll question or optional caption. Matching chat clears suppress older revisions. No media access or serialization. Trimmed history reports CursorExpired."
     },
     {
       "symbol": "whatsapp_api::store::poll::PollCheckpoint::cleanup_pending_votes",
@@ -15209,7 +15209,7 @@
             "name": "revision-at",
             "in": "query",
             "schema": {"type": "integer", "minimum": 1},
-            "description": "CLI only. Supply a retained NewMessage cursor to inspect accepted edits through the snapshot head. Incompatible with consumer, limit, ack and other event views. Never acknowledges events."
+            "description": "CLI only. Supply a retained NewMessage cursor to inspect accepted text, caption or poll question edits through the snapshot head. Incompatible with consumer, limit, ack and other event views. Never acknowledges events."
           },
           {
             "name": "matched-calls",
@@ -15372,7 +15372,7 @@
           "x-transport": ["cli"],
           "x-live": false,
           "x-library": ["whatsapp_api::store::revision::MessageRevision::read"],
-          "description": "Redacted inspection of a text or media caption. Null for unavailable, unsupported, protected, ambiguous or removed parents. A trimmed cursor is an error.",
+          "description": "Redacted inspection of text, media captions and ordinary text poll questions. No labels, questions, choices or votes. Null for cleared, unavailable, unsupported, protected, ambiguous or removed parents. A trimmed cursor is an error.",
           "oneOf": [
             {"type": "null"},
             {
@@ -15380,7 +15380,7 @@
               "additionalProperties": false,
               "required": ["kind", "edits", "revision_cursor"],
               "properties": {
-                "kind": {"type": "string", "enum": ["text", "caption"]},
+                "kind": {"type": "string", "enum": ["text", "caption", "poll_question"]},
                 "edits": {"type": "integer", "minimum": 0},
                 "revision_cursor": {"type": "integer", "minimum": 1, "description": "Last accepted edit or the original cursor when unchanged."}
               }

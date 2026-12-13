@@ -1,4 +1,4 @@
-//! Local display of accepted text and caption revisions in one journal snapshot.
+//! Local display of accepted text, caption and poll question revisions in one journal snapshot.
 use super::{ConsumerId, EventCursor, ReadTx, SyncEvent};
 use crate::{
     Error, Result,
@@ -18,9 +18,11 @@ pub struct MessageRevision {
     pub cursor: EventCursor,
     /// Number of matching committed edit events after the original.
     pub edits: u64,
-    /// None for ordinary text.
+    /// True only for an ordinary text poll question. No options or votes are returned.
+    pub poll_question: bool,
+    /// None for ordinary text and poll questions.
     pub media: Option<MediaKind>,
-    /// Text or optional caption. This does not grant access to the underlying media.
+    /// Text, poll question or optional caption. This does not grant access to the underlying media.
     pub display: Option<String>,
 }
 
@@ -30,9 +32,9 @@ impl std::fmt::Debug for MessageRevision {
     }
 }
 
-fn display(content: MessageContent) -> Option<(Option<MediaKind>, Option<String>)> {
+fn display(content: &MessageContent) -> Option<(Option<MediaKind>, Option<String>)> {
     match content {
-        MessageContent::Text { body, .. } => Some((None, Some(body))),
+        MessageContent::Text { body, .. } => Some((None, Some(body.clone()))),
         MessageContent::Media {
             reference, caption, ..
         } if !reference.spoiler
@@ -41,8 +43,16 @@ fn display(content: MessageContent) -> Option<(Option<MediaKind>, Option<String>
                 MediaKind::Image | MediaKind::Video | MediaKind::Document
             ) =>
         {
-            Some((Some(reference.kind), caption))
+            Some((Some(reference.kind), caption.clone()))
         }
+        _ => None,
+    }
+}
+
+fn question(content: &MessageContent) -> Option<String> {
+    match content {
+        MessageContent::Poll { name, .. } => Some(name.clone()),
+        MessageContent::AndroidPoll { poll, .. } => Some(poll.name.clone()),
         _ => None,
     }
 }
@@ -86,24 +96,37 @@ impl MessageRevision {
         let SyncEvent::NewMessage(parent) = first.event else {
             return Ok(None);
         };
-        let key = parent.key;
+        let key = &parent.key;
         if matches!(key.chat, ChatId::Broadcast(_))
             || parent.ephemerality.view_once
             || parent
                 .ephemerality
                 .expiration_seconds
                 .is_some_and(|ttl| ttl > 0)
-            || same_parent(&key, &key).is_none()
+            || same_parent(key, key).is_none()
         {
             return Ok(None);
         }
-        let Some((media, text)) = display(parent.content) else {
-            return Ok(None);
+        let mut ballot = super::poll::VisibleBallot::for_question(tx, &parent)?;
+        let (media, text) = match &parent.content {
+            MessageContent::Poll { .. } | MessageContent::AndroidPoll { .. } => {
+                if ballot.is_none() {
+                    return Ok(None);
+                }
+                (None, question(&parent.content))
+            }
+            other => {
+                let Some(value) = display(other) else {
+                    return Ok(None);
+                };
+                value
+            }
         };
         let mut result = Self {
             sent_at: parent.server_timestamp,
             cursor: original,
             edits: 0,
+            poll_question: ballot.is_some(),
             media,
             display: text,
         };
@@ -120,13 +143,16 @@ impl MessageRevision {
                 }
                 after = event.cursor;
                 let target = match &event.event {
+                    // Clear is terminal for this parent even if later edits
+                    // survive in the append-only journal.
+                    SyncEvent::ChatCleared { chat, .. } if chat == &key.chat => return Ok(None),
                     SyncEvent::NewMessage(message) => &message.key,
                     other => match super::invalidated_parent(other) {
                         Some(key) => key,
                         None => continue,
                     },
                 };
-                match same_parent(&key, target) {
+                match same_parent(key, target) {
                     Some(false) => continue,
                     None => return Ok(None),
                     Some(true) => {}
@@ -139,13 +165,22 @@ impl MessageRevision {
                 let MessageChange::Edited(replacement) = update.change else {
                     return Ok(None);
                 };
-                let Some((kind, text)) = display(*replacement) else {
-                    return Ok(None);
+                result.display = if let Some(ballot) = &mut ballot {
+                    // Use the same exact author and ordered subsequence checks
+                    // as the tally. Android 2.26.43.72 16C.A00 0ba4..0c16.
+                    if &update.key != key || !ballot.apply(&parent.content, &replacement) {
+                        return Ok(None);
+                    }
+                    question(&replacement)
+                } else {
+                    let Some((kind, text)) = display(&replacement) else {
+                        return Ok(None);
+                    };
+                    if kind != media {
+                        return Ok(None);
+                    }
+                    text
                 };
-                if kind != media {
-                    return Ok(None);
-                }
-                result.display = text;
                 result.edits += 1;
                 result.cursor = after;
             }
@@ -204,6 +239,120 @@ mod tests {
             server_timestamp: Some(Timestamp(time)),
             change: MessageChange::Edited(Box::new(content)),
         })
+    }
+
+    #[test]
+    fn chat_clear_invalidates_older_revisions_in_that_chat_only() {
+        let (_dir, s) = temp_store(MasterKey::from_bytes([37; 32]));
+        let first = parent();
+        let key = first.key.clone();
+        let start = s.append_event(SyncEvent::NewMessage(first)).unwrap().cursor;
+        let inspect = |cursor| s.read(|tx| MessageRevision::read(tx, cursor)).unwrap();
+        let clear = |chat| SyncEvent::ChatCleared {
+            chat,
+            cleared_at: Timestamp(50),
+        };
+        let other = ChatId::from_jid(&Jid::parse("222222222222222@lid").unwrap()).unwrap();
+        s.append_event(clear(other)).unwrap();
+        assert_eq!(inspect(start).unwrap().display.as_deref(), Some("original"));
+        s.append_event(clear(key.chat.clone())).unwrap();
+        s.append_event(edit(&key, text("late"), 500)).unwrap();
+        assert!(inspect(start).is_none());
+        let mut next = parent();
+        next.key.id = MessageId::new("AFTER").unwrap();
+        let cursor = s.append_event(SyncEvent::NewMessage(next)).unwrap().cursor;
+        assert_eq!(
+            inspect(cursor).unwrap().display.as_deref(),
+            Some("original")
+        );
+    }
+
+    fn poll(name: &str, labels: &[&str], android: bool) -> MessageContent {
+        use crate::model::poll_results::{AndroidPoll, AndroidPollOption};
+        if android {
+            MessageContent::AndroidPoll {
+                poll: Box::new(AndroidPoll {
+                    version: 6,
+                    name: name.into(),
+                    options: labels
+                        .iter()
+                        .map(|s| AndroidPollOption {
+                            name: (*s).into(),
+                            hash: None,
+                            correct: false,
+                        })
+                        .collect(),
+                    selectable_count: 1,
+                    images: false,
+                    quiz: false,
+                    end_time_ms: None,
+                    hide_participant_name: None,
+                    allow_add_option: None,
+                }),
+                quoted: None,
+            }
+        } else {
+            MessageContent::Poll {
+                name: name.into(),
+                options: labels.iter().map(|s| (*s).into()).collect(),
+                selectable_count: 1,
+            }
+        }
+    }
+
+    #[test]
+    fn question_replay_preserves_order_and_rejects_restored_options() {
+        for android in [false, true] {
+            let (_dir, s) = temp_store(MasterKey::from_bytes([38; 32]));
+            let mut m = parent();
+            m.content = poll("before", &["A", "B", "C"], android);
+            let key = m.key.clone();
+            let start = s.append_event(SyncEvent::NewMessage(m)).unwrap().cursor;
+            let inspect = || s.read(|tx| MessageRevision::read(tx, start)).unwrap();
+            assert_eq!(inspect().unwrap().display.as_deref(), Some("before"));
+            let changed = poll("after", &["A", "C"], android);
+            let last = s.append_event(edit(&key, changed, 101)).unwrap().cursor;
+            let result = inspect().unwrap();
+            assert!(result.poll_question);
+            assert_eq!(result.display.as_deref(), Some("after"));
+            assert_eq!((result.cursor, result.edits), (last, 1));
+            s.append_event(edit(&key, poll("restore", &["A", "B", "C"], android), 102))
+                .unwrap();
+            assert!(inspect().is_none());
+        }
+    }
+
+    #[test]
+    fn question_replay_excludes_hidden_quiz_image_and_invalid_edits() {
+        for mode in 0..7 {
+            let (_dir, s) = temp_store(MasterKey::from_bytes([39; 32]));
+            let mut m = parent();
+            m.content = poll("before", &["A", "B", "C"], true);
+            let MessageContent::AndroidPoll { poll: original, .. } = &mut m.content else {
+                unreachable!()
+            };
+            original.quiz = mode == 0;
+            original.images = mode == 1;
+            original.hide_participant_name = (mode == 2).then_some(true);
+            let key = m.key.clone();
+            let start = s.append_event(SyncEvent::NewMessage(m)).unwrap().cursor;
+            let change = match mode {
+                3 => Some(poll("reordered", &["B", "A"], true)),
+                4 => Some(poll("short", &["A"], true)),
+                5 => Some(poll("different", &["A", "B"], false)),
+                6 => Some(text("text")),
+                _ => None,
+            };
+            if let Some(replacement) = change {
+                s.append_event(edit(&key, replacement, 500)).unwrap();
+            }
+            assert!(
+                s.read(|tx| MessageRevision::read(tx, start))
+                    .unwrap()
+                    .is_none(),
+                "mode {mode}"
+            );
+        }
     }
 
     #[test]

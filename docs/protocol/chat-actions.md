@@ -588,7 +588,8 @@ checkpoint rows (`transport/inbox.rs`), strips the authenticated `protobuf`
 plaintext and marks each row `status: "cleared"` (kept, not deleted, so
 redeliveries and receipt correlation still dedupe by id), deletes any
 `poll-secret:<id>` rows whose recorded `chat` field (`transport/outgoing.rs`)
-matches, and appends `sync::SyncEvent::ChatCleared`. Writing the
+matches, and appends `sync::SyncEvent::ChatCleared`. The [revision reader](message-edit.md#clears-and-poll-question-display)
+withholds older messages from that chat after the clear. Writing the
 `clearChatAction` app-state patch so companion devices see the clear is
 **deferred and not implemented**; nothing here has been live-verified against
 a WhatsApp server.

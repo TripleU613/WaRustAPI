@@ -1697,7 +1697,7 @@ Usage: whatsapp-cli events [OPTIONS]...
 
 | Flag | Value | Required | Default | Env | Values | Help |
 |------|-------|----------|---------|-----|--------|------|
-| --revision-at | REVISION_AT | no |  |  |  | Inspect accepted text or caption edits from a retained NewMessage cursor through the journal head. No message content or acknowledgement |
+| --revision-at | REVISION_AT | no |  |  |  | Inspect accepted text, caption or poll question edits from a retained NewMessage cursor through the journal head. No message content or acknowledgement |
 | --call-history | CALL_HISTORY | no |  |  | `true`, `false` | Inspect private Android call history candidates in the next batch without acknowledging it |
 | --matched-calls | MATCHED_CALLS | no |  |  | `true`, `false` | Count reports matching saved local calls. --json shows identifier-free diagnostics without acknowledging events |
 | --quoted-calls | QUOTED_CALLS | no |  |  | `true`, `false` | Inspect private call snapshots embedded in text or media replies without acknowledging events |
