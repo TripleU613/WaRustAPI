@@ -1041,6 +1041,29 @@ impl MessageContent {
 }
 
 impl Message {
+    /// Incoming status broadcast in the ordinary Android 24-hour window.
+    /// This is a journal age filter. It cannot establish continued availability.
+    pub fn is_recent_status(&self, now: Timestamp) -> bool {
+        let Some(sent) = self.server_timestamp else {
+            return false;
+        };
+        // Android 2.26.43.72 0wZ.A0I gates 0bd.A0R on the status broadcast.
+        // 0096..00bc rejects timestamps strictly before the cutoff.
+        if !matches!(&self.key.chat,ChatId::Broadcast(b) if b.is_status())
+            || self.key.direction != Direction::Incoming
+            || self.key.sender.is_none()
+            || self.ephemerality.view_once
+            || sent.0 <= 0
+            || sent.0 > now.0
+            || sent.0 < now.0.saturating_sub(86_400_000)
+        {
+            return false;
+        }
+        self.ephemerality
+            .expiration_seconds
+            .is_none_or(|ttl| sent.0.saturating_add(i64::from(ttl) * 1000) > now.0)
+    }
+
     /// Score after Android's reshare override. Check forwarding separately for attribution.
     pub fn effective_forwarding_score(&self) -> Option<i32> {
         self.feature_eligibilities

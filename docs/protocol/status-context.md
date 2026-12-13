@@ -131,3 +131,28 @@ poster IDs and has no equivalent producer.
 
 **Unknown.** Group status sending, specialized chat types, live delivery,
 and Android presentation of a group layout.
+
+## Broadcast age window
+
+**Confirmed, Android 2.26.43.72.** [0wZ.A0I](apk/2.26.43.72-status-age/status-age-insert.txt)
+0028..0074 enters the status expiry check for [chat type 5](apk/2.26.43.72-status-age/status-age-chat.txt),
+the [status broadcast](apk/2.26.43.72-status-notifications/2p4-getType-status.txt).
+[0bd.A0R](apk/2.26.43.72-status-age/status-age-check.txt) 0096..00bc
+compares [9Lr.BCW](apk/2.26.43.72-status-age/status-age-time.txt), the
+message timestamp, with [08q.A00](apk/2.26.43.72-status-age/status-age-clock.txt)
+minus 86,400,000 ms. Equality survives the comparison. Earlier code has
+a separate [type 7](apk/2.26.43.72-status-age/status-age-special.txt)
+campaign branch. This check alone establishes no group status lifetime.
+
+**Inferred Rust mapping, offline.** `events --recent-statuses` counts
+incoming status broadcasts in the consumer's next batch. Add `--json`
+for private message records. The limit applies before filtering. The
+command leaves the cursor unchanged and sends no receipts. It uses one
+stored server clock estimate per batch, falling back to local time.
+It excludes missing, nonpositive and future timestamps, view-once
+messages and shorter disappearing timers at or beyond their deadline.
+The local observation time cannot make an old post fresh.
+
+**Unknown.** Campaign eligibility, native clock precedence and group
+status expiry. This historical age filter does not reconcile subsequent
+revocations, delete records or establish present visibility.

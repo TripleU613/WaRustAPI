@@ -1686,6 +1686,7 @@ Usage: whatsapp-cli events [OPTIONS]...
 |------|-------|----------|---------|-----|--------|------|
 | --call-history | CALL_HISTORY | no |  |  | `true`, `false` | Inspect private Android call history candidates in the next batch without acknowledging it |
 | --quoted-calls | QUOTED_CALLS | no |  |  | `true`, `false` | Inspect private call snapshots embedded in text or media replies without acknowledging events |
+| --recent-statuses | RECENT_STATUSES | no |  |  | `true`, `false` | Count incoming status broadcasts in the next batch within 24 hours. --json emits private messages. Does not acknowledge events |
 | --summary | SUMMARY | no |  |  | `true`, `false` | Print event kinds only, without message content or identifiers. With `--json`, one object with the cursors and the kinds |
 | --consumer | CONSUMER | no | `cli` |  |  | Consumer name |
 | --limit | LIMIT | no | `50` |  |  | Maximum events |

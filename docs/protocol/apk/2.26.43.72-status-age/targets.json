@@ -1,0 +1,74 @@
+{
+  "status-age-chat": {
+    "class": "LX/0Dn;",
+    "file": "status-age-chat.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0h",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/message.rs"
+    ]
+  },
+  "status-age-check": {
+    "class": "LX/0bd;",
+    "file": "status-age-check.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0R",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/message.rs"
+    ]
+  },
+  "status-age-clock": {
+    "class": "LX/08q;",
+    "file": "status-age-clock.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A00",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/message.rs"
+    ]
+  },
+  "status-age-insert": {
+    "class": "LX/0wZ;",
+    "file": "status-age-insert.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0I",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/message.rs"
+    ]
+  },
+  "status-age-special": {
+    "class": "LX/0Dn;",
+    "file": "status-age-special.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0g",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/message.rs"
+    ]
+  },
+  "status-age-time": {
+    "class": "LX/9Lr;",
+    "file": "status-age-time.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "BCW",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/message.rs"
+    ]
+  }
+}

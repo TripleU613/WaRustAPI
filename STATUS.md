@@ -1,3 +1,5 @@
+**Status broadcast age (2026-12-13, offline).** `events --recent-statuses` filters the next journal batch by server timestamp without acknowledging it. [Android cutoff and limits](docs/protocol/status-context.md#broadcast-age-window).
+
 **Group status context (2026-12-13, offline).** Group events with an outer status marker retain the group route and can carry status layout, ranking, poster ID and audience metadata. [Evidence and limits](docs/protocol/status-context.md#group-status-context).
 
 **Image status context (2026-12-13, offline).** Ranking and list labels now apply to image status messages. Upload records remain unchanged. [Evidence and cache tests](docs/protocol/status-context.md#image-status-writer).

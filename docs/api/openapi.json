@@ -14912,6 +14912,12 @@
             "description": "CLI --call-history only. Inspect candidates from the next batch, without --ack or --summary. Count by default. --json emits a private array without prior history."
           },
           {
+            "name": "recent-statuses",
+            "in": "query",
+            "schema": {"type": "boolean"},
+            "description": "CLI only. Count incoming status broadcasts in the next batch aged 0 through 24 hours inclusive. Excludes unknown timestamps, view-once and expired disappearing messages. Cannot combine with --ack, --summary, --call-history or --quoted-calls."
+          },
+          {
             "name": "quoted-calls",
             "in": "query",
             "schema": {
@@ -15045,6 +15051,15 @@
             }
           },
           "description": "CLI events --call-history --json. Candidates before native return policy, in journal order. No account history write."
+        },
+        "x-recent-statuses": {
+          "type": "array",
+          "items": {"type": "object", "required": ["key", "content", "server_timestamp"]},
+          "description": "Private Message records from the selected journal batch in journal order. No cursor advance. This age filter does not resolve subsequent revocations or guarantee current availability.",
+          "x-cli": "events --recent-statuses --json",
+          "x-transport": ["cli"],
+          "x-live": false,
+          "x-library": ["whatsapp_api::model::message::Message::is_recent_status"]
         },
         "x-quoted-calls": {
           "type": "array",

@@ -966,6 +966,10 @@ enum Cmd {
         /// Inspect private call snapshots embedded in text or media replies without acknowledging events.
         #[arg(long, conflicts_with_all = ["summary", "ack", "call_history"])]
         quoted_calls: bool,
+        /// Count incoming status broadcasts in the next batch within 24 hours.
+        /// --json emits private messages. Does not acknowledge events.
+        #[arg(long, conflicts_with_all = ["summary","ack","call_history","quoted_calls"])]
+        recent_statuses: bool,
         /// Print event kinds only, without message content or identifiers.
         /// With `--json`, one object with the cursors and the kinds.
         #[arg(long)]
@@ -3202,6 +3206,7 @@ async fn run(cli: Cli) -> Result<(), Error> {
         Cmd::Events {
             call_history,
             quoted_calls,
+            recent_statuses,
             summary,
             consumer,
             limit,
@@ -3212,7 +3217,36 @@ async fn run(cli: Cli) -> Result<(), Error> {
             let engine = c.events(consumer.clone());
             let after: EventCursor = engine.acknowledged_cursor().await?;
             let batch = engine.next_batch(after, *limit).await?;
-            if *call_history || *quoted_calls {
+            if *recent_statuses {
+                use whatsapp_api::model::time::Timestamp;
+                let local = Timestamp::now();
+                let now = Timestamp(
+                    c.store()
+                        .read(|tx| whatsapp_api::transport::clock::server_now(tx, local.0))?
+                        .unwrap_or(local.0),
+                );
+                let rows: Vec<_> = batch
+                    .events
+                    .iter()
+                    .filter_map(|e| match &e.event {
+                        whatsapp_api::sync::SyncEvent::NewMessage(m) if m.is_recent_status(now) => {
+                            Some(m)
+                        }
+                        _ => None,
+                    })
+                    .collect();
+                if cli.json {
+                    println!(
+                        "{}",
+                        serde_json::to_string_pretty(&rows).map_err(|_| Error::invalid(
+                            "event",
+                            "cannot encode status messages"
+                        ))?
+                    );
+                } else {
+                    println!("Recent status broadcasts: {}", rows.len());
+                }
+            } else if *call_history || *quoted_calls {
                 let rows: Vec<_> = batch
                     .events
                     .iter()
@@ -3742,6 +3776,17 @@ mod openapi_coverage {
 #[cfg(test)]
 mod group_reference_cli_tests {
     use super::*;
+    #[test]
+    fn recent_statuses_is_a_read_only_batch_filter() {
+        assert!(
+            Cli::try_parse_from(["whatsapp-cli", "events", "--recent-statuses", "--json"]).is_ok()
+        );
+        for flag in ["--ack", "--summary", "--call-history", "--quoted-calls"] {
+            assert!(
+                Cli::try_parse_from(["whatsapp-cli", "events", "--recent-statuses", flag]).is_err()
+            );
+        }
+    }
     #[test]
     fn call_history_inspection_never_acknowledges_or_overrides_summary() {
         assert!(

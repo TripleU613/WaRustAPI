@@ -1,0 +1,55 @@
+# APK-derived structural disassembly: LX/0bd;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A0R(ZL) flags=0x11 registers=12
+  # full signature: LX/0bd;->A0R(LX/IWI;)Z
+  0000..0002 op=12 const/4 v6, #0x0
+  0002..0008 op=71 invoke-static {v11, v6}, LX/00l;->A09(Ljava/lang/Object;I)V
+  0008..000e op=72 invoke-interface {v11}, LX/IWI;->B6q()LX/0DY;
+  000e..0010 op=0c move-result-object v0
+  0010..0016 op=71 invoke-static {v0}, LX/0Dn;->A0g(Lcom/whatsapp/infra/core/jid/Jid;)Z
+  0016..0018 op=0a move-result v0
+  0018..001a op=12 const/4 v9, #0x1
+  001a..001e op=38 if-eqz v0, +0x3e
+  001e..0022 op=54 iget-object v0, v10, LX/0bd;->A0G:LX/0c8;
+  0022..0028 op=6e invoke-virtual {v0, v11}, LX/0c8;->A01(LX/IWI;)LX/A2Q;
+  0028..002a op=0c move-result-object v8
+  002a..002e op=54 iget-object v7, v8, LX/A2Q;->A04:Ljava/lang/String;
+  002e..0032 op=53 iget-wide v3, v8, LX/A2Q;->A01:J
+  0032..0036 op=53 iget-wide v1, v8, LX/A2Q;->A00:J
+  0036..003a op=1a const-string v0, "StatusInfoStore/isStatusExpired/is new status psa/campaign id: "
+  003a..003e op=22 new-instance v5, Ljava/lang/StringBuilder;
+  003e..0044 op=70 invoke-direct {v5, v0}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+  0044..004a op=6e invoke-virtual {v5, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  004a..004e op=1a const-string v0, ", campaign first seen time: "
+  004e..0054 op=6e invoke-virtual {v5, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  0054..005a op=6e invoke-virtual {v5, v3, v4}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
+  005a..005e op=1a const-string v0, ", campaign expiration time:"
+  005e..0064 op=6e invoke-virtual {v5, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  0064..006a op=6e invoke-virtual {v5, v1, v2}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
+  006a..0070 op=6e invoke-virtual {v5}, Ljava/lang/Object;->toString()Ljava/lang/String;
+  0070..0072 op=0c move-result-object v0
+  0072..0078 op=71 invoke-static {v0}, Lcom/whatsapp/infra/logging/Log;->i(Ljava/lang/String;)V
+  0078..007c op=54 iget-object v0, v10, LX/0bd;->A0E:LX/08q;
+  007c..0082 op=71 invoke-static {v0}, LX/08q;->A00(LX/08q;)J
+  0082..0084 op=0b move-result-wide v0
+  0084..008a op=6e invoke-virtual {v8, v0, v1}, LX/A2Q;->A00(J)Z
+  008a..008c op=0a move-result v0
+  008c..0090 op=38 if-eqz v0, +0x18
+  0090..0094 op=38 if-eqz v7, +0x16
+  0094..0096 op=0f return v9
+  0096..009c op=72 invoke-interface {v11}, LX/IWI;->BCW()J
+  009c..009e op=0b move-result-wide v4
+  009e..00a2 op=54 iget-object v0, v10, LX/0bd;->A0E:LX/08q;
+  00a2..00a8 op=71 invoke-static {v0}, LX/08q;->A00(LX/08q;)J
+  00a8..00aa op=0b move-result-wide v2
+  00aa..00b0 op=17 const-wide/32 v0, #0x5265c00
+  00b0..00b2 op=bc sub-long/2addr v2, v0
+  00b2..00b6 op=31 cmp-long v0, v4, v2
+  00b6..00ba op=3b if-gez v0, +0x3
+  00ba..00bc op=0f return v9
+  00bc..00be op=0f return v6
+  # exception table: 0 try range(s)
+.end method

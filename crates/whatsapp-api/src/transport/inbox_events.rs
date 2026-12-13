@@ -4529,6 +4529,36 @@ mod tests {
         );
     }
     #[test]
+    fn recent_status_window_uses_server_time_and_excludes_group_statuses() {
+        let now = Timestamp(86_523_000);
+        let status = group_node().attr("from", "status@broadcast");
+        let SyncEvent::NewMessage(mut message) = event(b"fixture", &status, b"\x0a\x04test") else {
+            panic!()
+        };
+        assert!(message.is_recent_status(now));
+        assert!(!message.is_recent_status(Timestamp(now.0 + 1)));
+        assert!(!message.is_recent_status(Timestamp(122_999)));
+        message.ephemerality.expiration_seconds = Some(1);
+        assert!(message.is_recent_status(Timestamp(123_999)));
+        assert!(!message.is_recent_status(Timestamp(124_000)));
+        message.ephemerality.expiration_seconds = None;
+        message.ephemerality.view_once = true;
+        assert!(!message.is_recent_status(now));
+        message.ephemerality.view_once = false;
+        message.server_timestamp = None;
+        message.observed_at = now;
+        assert!(!message.is_recent_status(now));
+        let SyncEvent::NewMessage(group) = event(
+            b"fixture",
+            &group_node(),
+            b"\x32\x09\x0a\x01X\x8a\x01\x03\x90\x04\x01",
+        ) else {
+            panic!()
+        };
+        assert!(group.status_context.as_ref().unwrap().is_group_status);
+        assert!(!group.is_recent_status(now));
+    }
+    #[test]
     fn status_update_projects_into_the_broadcast_chat_with_the_poster_as_sender() {
         use crate::model::{ids::ChatId, jid::Jid};
         let status = Node::new("message")

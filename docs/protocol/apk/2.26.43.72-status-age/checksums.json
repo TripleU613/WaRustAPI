@@ -1,0 +1,42 @@
+{
+  "inventory.json": {
+    "bytes": 2741,
+    "sha256": "362fcbfe5a062331bf8c4ee4c0eb6b616ee57b7a34d020c1a8b631aa9740a13a"
+  },
+  "manifest.json": {
+    "bytes": 1000,
+    "sha256": "af9eafff8b7060c2d4513d4adb98ec0d35c98c8b86dcf2b4ab47a31ae8fd25ef"
+  },
+  "status-age-chat.txt": {
+    "bytes": 777,
+    "sha256": "36acc0e69c6662b667ac24f13104f00e20abc0c880e0ba7b5cd76ef239434c73"
+  },
+  "status-age-check.txt": {
+    "bytes": 3242,
+    "sha256": "002fbc79fbb50b9b69f45c46acfa60e5abb6fd46e3f01885ff7df94867d3bce5"
+  },
+  "status-age-clock.txt": {
+    "bytes": 1288,
+    "sha256": "0f9c8c14e3fac57dbdcdfea8962ba6a7f4246a1743a062f123b36e264a15c976"
+  },
+  "status-age-insert.txt": {
+    "bytes": 81523,
+    "sha256": "4b03a2541e7139f29972b19e9d45462ff3092599dc932bac6db22815734050c8"
+  },
+  "status-age-special.txt": {
+    "bytes": 777,
+    "sha256": "308fb4fb45b0ef74cfad71fb233cf46ae366303d2cbae41313015f2a55337ab2"
+  },
+  "status-age-time.txt": {
+    "bytes": 602,
+    "sha256": "744674b0cabb58c4e81dca805f2a72fa12e24a9f956ce6368331c917a2706049"
+  },
+  "targets.json": {
+    "bytes": 1937,
+    "sha256": "3649f3d44faa8ee83848956391b3b6efe0e90068d7b580221b58bd6c62a2b998"
+  },
+  "tokens.json": {
+    "bytes": 23020,
+    "sha256": "eb23b56ce46354e68e6c09f38d69e568e8c3a7c012bc02450e15454531cb002a"
+  }
+}
