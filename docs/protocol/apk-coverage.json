@@ -88,8 +88,8 @@
     },
     {
       "apk_sha256": "887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e",
-      "bundles": 145,
-      "topics": 1047,
+      "bundles": 146,
+      "topics": 1054,
       "version": "2.26.43.72"
     }
   ],
@@ -209,6 +209,7 @@
       "crates/whatsapp-api/src/transport/inbox_events/contact_cards.rs": 6,
       "crates/whatsapp-api/src/transport/inbox_events/context.rs": 1,
       "crates/whatsapp-api/src/transport/inbox_events/forwarding.rs": 9,
+      "crates/whatsapp-api/src/transport/inbox_events/group_vote.rs": 7,
       "crates/whatsapp-api/src/transport/inbox_events/interactive.rs": 20,
       "crates/whatsapp-api/src/transport/inbox_events/location.rs": 9,
       "crates/whatsapp-api/src/transport/inbox_events/location_request.rs": 32,
@@ -218,7 +219,7 @@
       "crates/whatsapp-api/src/transport/inbox_events/order.rs": 11,
       "crates/whatsapp-api/src/transport/inbox_events/parent.rs": 1,
       "crates/whatsapp-api/src/transport/inbox_events/poll_add.rs": 9,
-      "crates/whatsapp-api/src/transport/inbox_events/poll_creation.rs": 12,
+      "crates/whatsapp-api/src/transport/inbox_events/poll_creation.rs": 19,
       "crates/whatsapp-api/src/transport/inbox_events/poll_results.rs": 10,
       "crates/whatsapp-api/src/transport/inbox_events/question.rs": 29,
       "crates/whatsapp-api/src/transport/inbox_events/question/quote.rs": 3,
@@ -349,7 +350,6 @@
       "crates/whatsapp-api/src/transport/identity_notifications/guard.rs",
       "crates/whatsapp-api/src/transport/image_download.rs",
       "crates/whatsapp-api/src/transport/image_upload.rs",
-      "crates/whatsapp-api/src/transport/inbox_events/group_vote.rs",
       "crates/whatsapp-api/src/transport/inbox_events/media_display/previews.rs",
       "crates/whatsapp-api/src/transport/inbox_events/media_display/scans.rs",
       "crates/whatsapp-api/src/transport/kem_prekeys.rs",
@@ -570,6 +570,6 @@
         "topic": "writer"
       }
     ],
-    "total": 2871
+    "total": 2878
   }
 }

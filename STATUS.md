@@ -1,3 +1,5 @@
+**Group vote metadata (2026-12-13, offline).** Incoming group ballots can reference the [original poll name hash](docs/protocol/poll-votes.md#original-question-hash). Edited revisions still need verified history.
+
 **Sticker display (2026-12-13, offline).** Private events preserve [Android display flags and key time](docs/protocol/stickers.md#display-flags-and-key-time), including explicit false and zero.
 
 **Evidence chart (2026-12-13).** [Rust directory coverage](docs/protocol/apk-progress.md) combines APK bundle citations and REA ownership, counting each library file once.

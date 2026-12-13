@@ -662,6 +662,14 @@ mod tests {
             "mixed",
             "over_limit",
             "self",
+            "original_hash",
+            "empty_edit",
+            "wrong_hash",
+            "edited",
+            "duplicate_hash",
+            "short_hash",
+            "no_hash",
+            "unknown_field",
         ]
         .into_iter()
         .enumerate()
@@ -688,6 +696,23 @@ mod tests {
                 [i as u8; 12],
             )
             .unwrap();
+            // Independent SHA-256 fixture for the literal question "Q".
+            let mut metadata = vec![10, 32];
+            metadata.extend(
+                hex::decode("4ae81572f06e1b88fd5ced7a1a000945432e83e1551e6f721ee9c00b8cc33260")
+                    .unwrap(),
+            );
+            match case {
+                "original_hash" => {}
+                "empty_edit" => metadata.extend([18, 0]),
+                "wrong_hash" => metadata[2] ^= 1,
+                "edited" => metadata.extend([18, 1, b'E']),
+                "duplicate_hash" => metadata.extend_from_within(..),
+                "short_hash" => metadata = vec![10, 1, 1],
+                "no_hash" => metadata = vec![18, 0],
+                "unknown_field" => metadata.extend([24, 1]),
+                _ => metadata.clear(),
+            }
             let mut body = polls::Envelope {
                 context: None,
                 creation_v3: None,
@@ -703,7 +728,7 @@ mod tests {
                         },
                     }),
                     vote: Some(encrypted),
-                    metadata: Some(vec![]),
+                    metadata: Some(metadata),
                     sender_timestamp_ms: Some(7),
                 }),
             }
@@ -732,7 +757,7 @@ mod tests {
                 .events;
             assert_eq!(events.len(), i + 2);
             let event = &events.last().unwrap().event;
-            if !matches!(case, "valid" | "self") {
+            if !matches!(case, "valid" | "self" | "original_hash" | "empty_edit") {
                 assert!(matches!(event, SyncEvent::UnsupportedMessage(_)), "{case}");
                 continue;
             }

@@ -526,3 +526,30 @@ The selection survives unrelated ballots and reopening the store.
 
 **Unknown.** Native recheck timing, changes after the last read and live
 delivery remain unverified. This check excludes own and group polls.
+
+### Original question hash
+
+**Confirmed, Android 2.26.43.72.** [FOy.A01](apk/2.26.43.72-poll-deadline/poll-deadline.txt)
+0050..0074 assigns the question to 18c.A06. [Dji.AET](apk/2.26.43.72-vote-clock/writer.txt)
+00dc and 01d6..0246 digest that string into DbC.pollNameHash and
+conditionally attach a nonempty edit stanza ID. The [retained methods](apk/2.26.43.72-group-vote-name/)
+show DBb.A0x selecting SHA-256 and 2LD.A1X using the UTF-8 charset
+from 08Q.A05. Dea.dynamicMethod field 3 carries DbC, whose descriptor
+at 0048 assigns bytes to field 1 and the edit ID string to field 2.
+
+[Dji.A01](apk/2.26.43.72-poll-deadline/vote-deadline.txt) 033e..0394
+and 0418 use an empty ID for an absent revision when the hash is present.
+Etc.A01 0028..010a distinguishes missing history from invalid length and
+a mismatching hash. Eg4.A02 queries by poll row and revision ID.
+
+**Inferred Rust policy, verified offline.** For an incoming group vote,
+use the saved authenticated original question for the empty revision.
+Missing or empty metadata keeps the existing path. Otherwise require a
+single matching 32-byte hash. Edited, duplicate, incomplete and unknown
+metadata stay unsupported. Android can skip comparison without history.
+Rust requires the saved question for this branch. Author, voter, vote
+authentication, deadline and selection checks still apply. The regression
+uses a fixed SHA-256 digest for Q, an added option, same-ID polls from
+different creators and a reopened encrypted journal.
+
+**Unknown.** Live group behavior and revision history after edits.

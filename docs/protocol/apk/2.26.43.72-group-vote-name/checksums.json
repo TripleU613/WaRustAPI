@@ -1,0 +1,46 @@
+{
+  "group-vote-bytes.txt": {
+    "bytes": 761,
+    "sha256": "6aab9c9cb0c327b6dd23283ddd050b1b950d8d560e1e4365d6c9f11c9f4f0636"
+  },
+  "group-vote-charset.txt": {
+    "bytes": 2597,
+    "sha256": "05f8d97d10f2590646cd148b817a170b66a5eb56c0f7978f435363770a14cb60"
+  },
+  "group-vote-compare.txt": {
+    "bytes": 4123,
+    "sha256": "d5691a331ade55a970148f13e562cc434a76822058cc4f8cdbc27e82f0e1bccb"
+  },
+  "group-vote-hash.txt": {
+    "bytes": 695,
+    "sha256": "1fe14be43981734606d37d0ac5946b9039738aa80495405a53d8a22b6efbf5e7"
+  },
+  "group-vote-metadata.txt": {
+    "bytes": 3455,
+    "sha256": "18069f2894d89a0551ebd534f441558c72c821c83547c773e26c4a5c218ea78c"
+  },
+  "group-vote-read.txt": {
+    "bytes": 2784,
+    "sha256": "de0ebf8a2c27845e51768f292b1681b4bde8b7f9d5fc28572a90abf18ce6a808"
+  },
+  "group-vote-update.txt": {
+    "bytes": 3664,
+    "sha256": "283c0b7575d47afc4d34a7f3f34f39510c2986a9dea3df2c4cae6e8851442da2"
+  },
+  "inventory.json": {
+    "bytes": 2741,
+    "sha256": "362fcbfe5a062331bf8c4ee4c0eb6b616ee57b7a34d020c1a8b631aa9740a13a"
+  },
+  "manifest.json": {
+    "bytes": 1000,
+    "sha256": "af9eafff8b7060c2d4513d4adb98ec0d35c98c8b86dcf2b4ab47a31ae8fd25ef"
+  },
+  "targets.json": {
+    "bytes": 2945,
+    "sha256": "1978b2a5ad6412a747ce722d8ca5e12a48d54f8211725bf903cddfa1d7bc1c76"
+  },
+  "tokens.json": {
+    "bytes": 23020,
+    "sha256": "eb23b56ce46354e68e6c09f38d69e568e8c3a7c012bc02450e15454531cb002a"
+  }
+}

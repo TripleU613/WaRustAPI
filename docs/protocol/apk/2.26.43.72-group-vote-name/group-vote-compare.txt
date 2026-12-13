@@ -1,0 +1,81 @@
+# APK-derived structural disassembly: LX/Etc;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A01(LLLL) flags=0x11 registers=11
+  # full signature: LX/Etc;->A01(LX/18c;Ljava/lang/String;[B)LX/FsO;
+  0000..0002 op=12 const/4 v0, #0x2
+  0002..0008 op=71 invoke-static {v9, v0}, LX/00l;->A09(Ljava/lang/Object;I)V
+  0008..000c op=53 iget-wide v1, v8, LX/18U;->A0k:J
+  000c..0010 op=16 const-wide/16 v3, #0xffff (-1)
+  0010..0014 op=31 cmp-long v0, v1, v3
+  0014..0018 op=39 if-nez v0, +0xa
+  0018..001c op=62 sget-object v3, LX/FZz;->A00:LX/FZz;
+  001c..0020 op=1a const-string v0, "no_row_id"
+  0020..0026 op=71 invoke-static {v3, v0, v1, v2}, LX/Etc;->A00(LX/FsO;Ljava/lang/String;J)V
+  0026..0028 op=11 return-object v3
+  0028..002c op=54 iget-object v0, v7, LX/Etc;->A00:LX/05a;
+  002c..0030 op=54 iget-object v4, v0, LX/05a;->A00:LX/00x;
+  0030..0036 op=72 invoke-interface {v4}, LX/00x;->get()Ljava/lang/Object;
+  0036..0038 op=0c move-result-object v0
+  0038..003c op=1f check-cast v0, LX/Eg4;
+  003c..0042 op=6e invoke-virtual {v0, v1, v2}, LX/Eg4;->A01(J)Z
+  0042..0044 op=0a move-result v0
+  0044..0048 op=39 if-nez v0, +0x7
+  0048..004c op=62 sget-object v3, LX/FZz;->A00:LX/FZz;
+  004c..0050 op=1a const-string v0, "no_lineage"
+  0050..0052 op=28 goto -0x18
+  0052..0054 op=21 array-length v3, v10
+  0054..0058 op=13 const/16 v0, #0x20
+  0058..005c op=32 if-eq v3, v0, +0x7
+  005c..0060 op=62 sget-object v3, LX/FZx;->A00:LX/FZx;
+  0060..0064 op=1a const-string v0, "invalid_hash_length"
+  0064..0066 op=28 goto -0x22
+  0066..006c op=72 invoke-interface {v4}, LX/00x;->get()Ljava/lang/Object;
+  006c..006e op=0c move-result-object v0
+  006e..0072 op=1f check-cast v0, LX/Eg4;
+  0072..0078 op=6e invoke-virtual {v0, v9, v1, v2}, LX/Eg4;->A02(Ljava/lang/String;J)[B
+  0078..007a op=0c move-result-object v0
+  007a..007e op=39 if-nez v0, +0x26
+  007e..0082 op=1a const-string v0, ""
+  0082..0088 op=6e invoke-virtual {v9, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+  0088..008a op=0a move-result v0
+  008a..008e op=38 if-eqz v0, +0x19
+  008e..0092 op=1a const-string v6, "polls/tc/original_lineage_missing"
+  0092..0096 op=13 const/16 v3, #0x4e3
+  0096..009a op=54 iget-object v0, v7, LX/Etc;->A01:LX/05a;
+  009a..00a0 op=71 invoke-static {v0, v3}, LX/2LA;->A0l(LX/05a;I)Ljava/lang/Object;
+  00a0..00a2 op=0c move-result-object v5
+  00a2..00a6 op=1f check-cast v5, LX/0B0;
+  00a6..00a8 op=12 const/4 v4, #0x0
+  00a8..00aa op=12 const/4 v3, #0x1
+  00aa..00ac op=12 const/4 v0, #0x0
+  00ac..00b2 op=6e invoke-virtual {v5, v6, v0, v4, v3}, LX/0B0;->A0h(Ljava/lang/String;Ljava/lang/String;ZI)V
+  00b2..00b6 op=62 sget-object v3, LX/FZx;->A00:LX/FZx;
+  00b6..00ba op=1a const-string v0, "original_lineage_missing"
+  00ba..00bc op=28 goto -0x4d
+  00bc..00c0 op=62 sget-object v3, LX/FZy;->A00:LX/FZy;
+  00c0..00c4 op=1a const-string v0, "edit_pending"
+  00c4..00c6 op=28 goto -0x52
+  00c6..00cc op=71 invoke-static {v0, v10}, Ljava/util/Arrays;->equals([B[B)Z
+  00cc..00ce op=0a move-result v0
+  00ce..00d2 op=39 if-nez v0, +0x19
+  00d2..00d6 op=1a const-string v6, "PollNameHashMismatch"
+  00d6..00da op=13 const/16 v3, #0x4e3
+  00da..00de op=54 iget-object v0, v7, LX/Etc;->A01:LX/05a;
+  00de..00e4 op=71 invoke-static {v0, v3}, LX/2LA;->A0l(LX/05a;I)Ljava/lang/Object;
+  00e4..00e6 op=0c move-result-object v5
+  00e6..00ea op=1f check-cast v5, LX/0B0;
+  00ea..00ec op=12 const/4 v4, #0x0
+  00ec..00ee op=12 const/4 v3, #0x1
+  00ee..00f0 op=12 const/4 v0, #0x0
+  00f0..00f6 op=6e invoke-virtual {v5, v6, v0, v4, v3}, LX/0B0;->A0h(Ljava/lang/String;Ljava/lang/String;ZI)V
+  00f6..00fa op=62 sget-object v3, LX/FZx;->A00:LX/FZx;
+  00fa..00fe op=1a const-string v0, "poll_update_poll_name_mismatch"
+  00fe..0100 op=28 goto -0x6f
+  0100..0104 op=62 sget-object v3, LX/FZz;->A00:LX/FZz;
+  0104..0108 op=1a const-string v0, "match"
+  0108..010a op=28 goto -0x74
+  # exception table: 0 try range(s)
+.end method

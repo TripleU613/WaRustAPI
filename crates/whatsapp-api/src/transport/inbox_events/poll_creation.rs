@@ -144,6 +144,7 @@ fn project(version: u8, p: Creation) -> Option<(AndroidPoll, Option<SharedContex
 }
 
 pub(in crate::transport) struct VoteParent {
+    pub name: String,
     pub secret: [u8; 32],
     pub options: Vec<String>,
     pub end: Option<i64>,
@@ -177,6 +178,7 @@ pub(in crate::transport) fn vote_parent(
 pub(in crate::transport) fn decoded_parent(plain: &[u8]) -> Option<VoteParent> {
     if let Some(poll) = super::super::polls::decode_poll(plain) {
         return Some(VoteParent {
+            name: poll.name,
             secret: poll.secret?,
             options: poll.options,
             end: None,
@@ -251,6 +253,7 @@ pub(super) fn extended_vote_parent(payload: &[u8]) -> Option<VoteParent> {
     let secret = field(field(payload, 35)?, 3)?.try_into().ok()?;
     let addable = poll.allow_add_option == Some(true);
     Some(VoteParent {
+        name: poll.name,
         secret,
         options: poll.options.into_iter().map(|o| o.name).collect(),
         selectable_count: poll.selectable_count,

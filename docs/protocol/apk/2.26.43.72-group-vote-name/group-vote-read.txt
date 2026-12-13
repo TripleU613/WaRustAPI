@@ -1,0 +1,48 @@
+# APK-derived structural disassembly: LX/Eg4;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A02(LLJ) flags=0x11 registers=9
+  # full signature: LX/Eg4;->A02(Ljava/lang/String;J)[B
+  0000..0004 op=54 iget-object v0, v5, LX/Eg4;->A00:LX/05a;
+  0004..000a op=71 invoke-static {v0}, LX/1Xl;->A0Z(LX/05a;)LX/0aq;
+  000a..000c op=0c move-result-object v4
+  000c..0010 op=54 iget-object v3, v4, LX/0aq;->A02:LX/0KU;
+  0010..0014 op=1a const-string v2, "\n          SELECT poll_name_hash\n          FROM poll_name_hash_history\n          WHERE poll_message_row_id = ?\n            AND edit_stanza_id = ?\n        "
+  0014..001a op=71 invoke-static {v7, v8}, Ljava/lang/String;->valueOf(J)Ljava/lang/String;
+  001a..001c op=0c move-result-object v0
+  001c..0022 op=71 invoke-static {}, LX/2LA;->A1b()[Ljava/lang/String;
+  0022..0024 op=0c move-result-object v1
+  0024..002a op=71 invoke-static {v0, v6, v1}, LX/2L7;->A1V(Ljava/lang/Object;Ljava/lang/Object;[Ljava/lang/Object;)V
+  002a..002e op=1a const-string v0, "PollNameHashHistoryStore/getPollNameHash"
+  002e..0034 op=6e invoke-virtual {v3, v2, v0, v1}, LX/0KU;->A0A(Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;)Landroid/database/Cursor;
+  0034..0036 op=0c move-result-object v2
+  0036..003c op=72 invoke-interface {v2}, Landroid/database/Cursor;->moveToNext()Z
+  003c..003e op=0a move-result v1
+  003e..0040 op=12 const/4 v0, #0x0
+  0040..0044 op=38 if-eqz v1, +0x8
+  0044..0048 op=1a const-string v0, "poll_name_hash"
+  0048..004e op=71 invoke-static {v2, v0}, LX/1Xl;->A1Z(Landroid/database/Cursor;Ljava/lang/String;)[B
+  004e..0050 op=0c move-result-object v0
+  0050..0056 op=72 invoke-interface {v2}, Landroid/database/Cursor;->close()V
+  0056..005c op=6e invoke-virtual {v4}, LX/0aq;->close()V
+  005c..005e op=11 return-object v0
+  005e..0060 op=0d move-exception v1
+  0060..0062 op=27 throw v1
+  0062..0064 op=0d move-exception v0
+  0064..006a op=71 invoke-static {v2, v1}, LX/08N;->A00(Ljava/io/Closeable;Ljava/lang/Throwable;)V
+  006a..006c op=27 throw v0
+  006c..006e op=0d move-exception v1
+  006e..0070 op=27 throw v1
+  0070..0072 op=0d move-exception v0
+  0072..0078 op=71 invoke-static {v4, v1}, LX/08N;->A00(Ljava/io/Closeable;Ljava/lang/Throwable;)V
+  0078..007a op=27 throw v0
+  # exception table: 6 try range(s)
+  # catch <all> code_units 0006..001b -> 0036
+  # catch <all> code_units 001b..0028 -> 002f
+  # catch <all> code_units 0028..002b -> 0036
+  # catch <all> code_units 0030..0031 -> 0031
+  # catch <all> code_units 0032..0036 -> 0036
+  # catch <all> code_units 0037..0038 -> 0038
+.end method

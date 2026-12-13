@@ -22,8 +22,22 @@ fn unique(raw: &[u8], allowed: &[u32]) -> bool {
     })
 }
 
+// Android 2.26.43.72 Dea.3 -> DbC.dynamicMethod 0048.
+#[derive(Message)]
+struct Metadata {
+    #[prost(bytes = "vec", optional, tag = "1")]
+    name_hash: Option<Vec<u8>>,
+    #[prost(string, optional, tag = "2")]
+    edit_id: Option<String>,
+}
+
+struct VoteTarget {
+    key: reactions::Key,
+    original_hash: Option<[u8; 32]>,
+}
+
 // 2.26.37.71 BWH, BZa and BSp.dynamicMethod. Reject merged keys and edits.
-fn key(payload: &[u8]) -> Option<reactions::Key> {
+fn key(payload: &[u8]) -> Option<VoteTarget> {
     let raw = context::field(payload, 50)?;
     if !unique(raw, &[1, 2, 3, 4])
         || !unique(context::field(raw, 1)?, &[1, 2, 3, 4])
@@ -32,10 +46,25 @@ fn key(payload: &[u8]) -> Option<reactions::Key> {
         return None;
     }
     let update = polls::Envelope::decode(payload).ok()?.update?;
-    if update.metadata.is_some_and(|m| !m.is_empty()) {
-        return None;
-    }
-    update.poll_creation_message_key
+    // Dji.A01 033e..038a defaults the edit ID to "" for the original.
+    // An edited revision needs its own saved name history (Etc.A01).
+    let original_hash = match update.metadata.as_deref() {
+        None | Some([]) => None,
+        Some(bytes) => {
+            if !unique(bytes, &[1, 2]) {
+                return None;
+            }
+            let metadata = Metadata::decode(bytes).ok()?;
+            if metadata.edit_id.is_some_and(|id| !id.is_empty()) {
+                return None;
+            }
+            Some(metadata.name_hash?.try_into().ok()?)
+        }
+    };
+    Some(VoteTarget {
+        key: update.poll_creation_message_key?,
+        original_hash,
+    })
 }
 
 pub(super) fn project(
@@ -49,7 +78,7 @@ pub(super) fn project(
     if actor.agent != 0 || node.get_attr("edit").is_some() {
         return Ok(None);
     }
-    let Some(key) = key(payload) else {
+    let Some(VoteTarget { key, original_hash }) = key(payload) else {
         return Ok(None);
     };
     let Some(vote) = polls::decode_vote(payload) else {
@@ -82,7 +111,12 @@ pub(super) fn project(
     else {
         return Ok(None);
     };
-    if !within_poll_deadline(node, parent.end) {
+    // Dji.AET 01d6..021a hashes UTF-8 question bytes, the same SHA-256
+    // primitive as option_hash. A name match never replaces vote authentication.
+    if original_hash
+        .is_some_and(|hash| parent.name.is_empty() || hash != polls::option_hash(&parent.name))
+        || !within_poll_deadline(node, parent.end)
+    {
         return Ok(None);
     }
     let Ok(hashes) = polls::decrypt_vote(
