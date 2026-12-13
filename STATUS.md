@@ -1,3 +1,5 @@
+**Poll result bars (2026-12-13, offline).** PollResults::read returns observed counts and relative bar lengths in Android option order. [Calculation and limits](docs/protocol/android-polls.md#relative-vote-bars)
+
 **Poll loader (2026-12-13, offline).** Pending additions no longer enable removal. PollControls separates local proposals and sorts resolved options by time and encoded digest. [Evidence](docs/protocol/poll-add.md#poll-loader-order)
 
 **Poll editing controls (2026-12-13, offline).** PollControls::read reports removable rows. New local additions require the account LID. [Android rules and legacy rows](docs/protocol/poll-add.md#poll-option-controls)

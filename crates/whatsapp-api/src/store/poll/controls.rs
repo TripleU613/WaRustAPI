@@ -73,6 +73,37 @@ pub(super) fn own_lid(tx: &ReadTx<'_>) -> Result<Option<ContactId>> {
     Ok(Some(ContactId::from_jid(&jid)?))
 }
 
+impl PollCheckpoint {
+    pub(super) fn loaded_rows(&self, contributor: Option<i64>) -> (Vec<&super::Row>, Vec<i64>) {
+        // 16P.A0F 00d4..0148 partitions before computing ownership or counts.
+        let mut rows = Vec::new();
+        let mut additions = Vec::new();
+        let mut pending = Vec::new();
+        for row in &self.rows {
+            match row.source {
+                PollOptionSource::Original => rows.push(row),
+                PollOptionSource::Pending => {
+                    if contributor.is_some() && row.contributor == contributor {
+                        pending.push(row.id);
+                    }
+                }
+                PollOptionSource::Added(time) => {
+                    // Eyh.<clinit>, FgZ.invoke 44/45: F1C.A06 then A02.
+                    // 18c.A00 stores the computed label digest as NO_WRAP Base64.
+                    let hash = row
+                        .digest
+                        .as_ref()
+                        .map(|bytes| crate::registration::token::standard_base64_padded(bytes));
+                    additions.push((time, hash, row));
+                }
+            }
+        }
+        additions.sort_by(|a, b| a.0.cmp(&b.0).then_with(|| a.1.cmp(&b.1)));
+        rows.extend(additions.into_iter().map(|(_, _, row)| row));
+        (rows, pending)
+    }
+}
+
 impl PollControls {
     /// Use one retained creation and the automatic checkpoint. Supply the union
     /// of EWt.A03 and F5D.A03 as excluded row IDs. None means unavailable.
@@ -126,31 +157,7 @@ impl PollControls {
         rules: PollControlRules,
         excluded: &[i64],
     ) -> Self {
-        // 16P.A0F 00d4..0148 partitions before computing ownership or counts.
-        let mut rows = Vec::new();
-        let mut additions = Vec::new();
-        let mut pending = Vec::new();
-        for row in &checkpoint.rows {
-            match row.source {
-                PollOptionSource::Original => rows.push(row),
-                PollOptionSource::Pending => {
-                    if contributor.is_some() && row.contributor == contributor {
-                        pending.push(row.id);
-                    }
-                }
-                PollOptionSource::Added(time) => {
-                    // Eyh.<clinit>, FgZ.invoke 44/45: F1C.A06 then A02.
-                    // 18c.A00 stores the computed label digest as NO_WRAP Base64.
-                    let hash = row
-                        .digest
-                        .as_ref()
-                        .map(|bytes| crate::registration::token::standard_base64_padded(bytes));
-                    additions.push((time, hash, row));
-                }
-            }
-        }
-        additions.sort_by(|a, b| a.0.cmp(&b.0).then_with(|| a.1.cmp(&b.1)));
-        rows.extend(additions.into_iter().map(|(_, _, row)| row));
+        let (rows, pending) = checkpoint.loaded_rows(contributor);
         let mut result = Self {
             visible: rows.iter().map(|r| r.id).collect(),
             pending,

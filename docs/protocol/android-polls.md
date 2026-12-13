@@ -207,3 +207,25 @@ Anonymous and addable quizzes and outgoing group parents are unsupported.
 **Offline tests** cover text and image quiz metadata, another user's vote,
 nonpositive times, stale updates, reopening, withdrawal and parent deletion.
 **Unknown** live rendering, numeric scoring and group identity tie order.
+
+## Relative vote bars
+
+**Confirmed, Android 2.26.43.72.** [Dpl.A0H](apk/2.26.43.72-poll-progress/maximum.txt)
+at 009e..00d2 walks 18c.A0A and takes the largest F1C.A00 count.
+At 025e..0284 it passes that maximum as the second integer to
+[DpU.A09](apk/2.26.43.72-poll-progress/progress.txt). In the count display
+branch at 026c..0296 and 0552..055a, zero maximum gives zero progress.
+Otherwise the signed integer calculation multiplies the row count by 100,
+divides by the maximum and clamps to 0 through 100. Counts of 3, 2 and 1
+therefore render as 100, 66 and 33.
+
+**Inferred Rust mapping.** PollResults::read joins observed direct or
+received group tallies by exact label to the [loaded rows](poll-add.md#poll-loader-order)
+of a retained Android poll. It keeps zero-count choices, omits pending
+proposals and returns local option IDs. Missing ballots, ambiguous labels,
+unknown selections, stale creations and hidden-participant polls yield None.
+A recorded withdrawal can yield a complete set of zero bars.
+
+**Unknown.** Local votes may be incomplete. This calculation does not
+decide when Android reveals or suppresses the bars. Live display comparison,
+anonymous tallies and outgoing group ballots remain unverified.

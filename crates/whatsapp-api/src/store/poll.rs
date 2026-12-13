@@ -6,6 +6,7 @@ mod edit;
 mod local;
 mod local_ack;
 mod removal;
+mod results;
 #[cfg(all(
     feature = "experimental-signal-crypto",
     feature = "experimental-noise",
@@ -17,6 +18,7 @@ pub use edit::{JournalPollOption, PollEditCheck};
 pub use local::LocalPollSave;
 pub use local_ack::LocalPollAck;
 pub use removal::PollChildRemoval;
+pub use results::{PollResultRow, PollResults};
 mod inbox;
 mod incoming;
 pub use incoming::IncomingPollOption;

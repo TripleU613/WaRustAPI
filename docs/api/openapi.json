@@ -1911,6 +1911,13 @@
       "description": "Reconcile an own acknowledgement including rejected pending rows and supplied PollMessageViews. Returns PollAckResult and Unchanged, Missing, LegacyDisplacement or Hidden with refresh_preview. LegacyDisplacement removes the supplied old row and cache entry and invalidates matching preview slots. Uses the supplied displacement property. No notification is sent."
     },
     {
+      "symbol": "whatsapp_api::store::poll::PollResults::read",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Read a retained Android poll and its observed direct or incoming group ballots in one transaction. Returns voters and ordered rows with local id, votes and progress relative to the largest count. None for unavailable, stale, ambiguous or unsupported data."
+    },
+    {
       "symbol": "whatsapp_api::store::poll::PollControls::read",
       "x-cli": null,
       "x-transport": ["library"],

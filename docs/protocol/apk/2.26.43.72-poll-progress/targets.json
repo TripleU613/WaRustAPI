@@ -1,0 +1,24 @@
+{
+  "maximum": {
+    "class": "LX/Dpl;",
+    "file": "maximum.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0H",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/store/poll/results.rs"
+    ]
+  },
+  "progress": {
+    "class": "LX/DpU;",
+    "file": "progress.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A09",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/store/poll/results.rs"
+    ]
+  }
+}

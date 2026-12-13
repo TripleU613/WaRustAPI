@@ -930,6 +930,31 @@ mod tests {
         assert_eq!(tally(&db, 0).voters, 0);
         db.write(|tx| cast(tx, 24, &voter, 17, Some("B"))).unwrap();
         assert_eq!(tally(&db, 0).counts["B"], 1);
+
+        // Same group and stanza ID, different authors. Only the original
+        // author's tally should contribute to this retained creation.
+        let at = db.journal_head().unwrap();
+        let creation = group_node()
+            .attr("participant", original.clone())
+            .attr("id", "EVENT");
+        assert!(
+            db.write(|tx| publish(tx, b"group-result-parent", &creation, &timed(123000)))
+                .unwrap()
+        );
+        let header = db
+            .read_events(&ConsumerId::new("group-results").unwrap(), at, 1)
+            .unwrap()
+            .events
+            .pop()
+            .unwrap();
+        let results = db
+            .read(|tx| crate::store::poll::PollResults::read(tx, &header))
+            .unwrap()
+            .unwrap();
+        assert_eq!(results.voters, 1);
+        assert_eq!(results.rows[0].votes, 0);
+        assert_eq!(results.rows[1].progress, 100);
+        assert!(results.rows[2..].iter().all(|r| r.votes == 0));
     }
 
     #[test]
@@ -1094,6 +1119,12 @@ mod tests {
                 1,
                 &serde_json::json!({"status":"decrypted","route":route,"protobuf":creation}),
             )?;
+            assert!(publish(
+                tx,
+                b"creation",
+                &node().attr("id", "EVENT"),
+                &parent()
+            )?);
             assert!(publish(tx, b"fixture", &node(), &response(true, None))?);
             Ok(())
         })
@@ -1202,6 +1233,29 @@ mod tests {
             .unwrap()
             .unwrap();
         assert_eq!(changed.counts.len(), 1);
+        let header = db
+            .read_events(
+                &ConsumerId::new("ordered-results").unwrap(),
+                EventCursor::START,
+                1,
+            )
+            .unwrap()
+            .events
+            .pop()
+            .unwrap();
+        let results = db
+            .read(|tx| crate::store::poll::PollResults::read(tx, &header))
+            .unwrap()
+            .unwrap();
+        assert_eq!(results.voters, 2);
+        assert_eq!(
+            results
+                .rows
+                .iter()
+                .map(|r| (r.votes, r.progress))
+                .collect::<Vec<_>>(),
+            [(0, 0), (0, 0), (2, 100)]
+        );
         assert_eq!(changed.counts["C"], 2);
     }
 
