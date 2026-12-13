@@ -432,10 +432,9 @@ pub(super) fn saved_quote(payload: &[u8]) -> Vec<u8> {
     let Ok(tags) = crate::signal::payload_fields(payload) else {
         return conversation("");
     };
-    if !tags
-        .iter()
-        .any(|tag| matches!(tag, 3 | 6 | 7 | 8 | 9 | 26 | 66 | 86 | 129) || quote_wrapper(*tag))
-    {
+    if !tags.iter().any(|tag| {
+        matches!(tag, 3 | 6 | 7 | 8 | 9 | 26 | 30 | 66 | 86 | 129) || quote_wrapper(*tag)
+    }) {
         return strip_message_context(payload);
     }
     root(payload)
@@ -560,7 +559,7 @@ fn snapshot(payload: &[u8], kind: u32, depth: usize) -> Option<Vec<u8>> {
             Some(result)
         }
         3 | 7 | 8 | 9 | 66 => media_snapshot(payload, kind, depth),
-        26 | 86 | 129 => attachment_snapshot(payload, kind, depth),
+        26 | 30 | 86 | 129 => attachment_snapshot(payload, kind, depth),
         _ if quote_wrapper(kind) => wrapped_snapshot(payload, kind, depth),
         _ => None,
     }
@@ -621,6 +620,20 @@ fn clean_context(ctx: &[u8], depth: usize) -> Option<Vec<u8>> {
     Some(kept)
 }
 
+// F3d.A04 (Android 2.26.43.72): BOZ.1 and BOL.1 both hold
+// a DiL. Locally omit the signed URL (BOZ.13) from saved replies.
+fn product_part(raw: &[u8], product: bool, depth: usize) -> Option<Vec<u8>> {
+    let mut kept = without_field(raw, 1)?;
+    if product {
+        kept = without_field(&kept, 13)?;
+    }
+    if has_field(raw, 1)? {
+        let image = media_body(field(raw, 1)?, 3, depth)?;
+        prost::encoding::bytes::encode(1, &image, &mut kept);
+    }
+    Some(kept)
+}
+
 // Android 2.26.43.72 F3d.A0A (Di4), F3d.A0B (Di2, Dg1).
 // Copy repeated manifest entries in order and clean each context at
 // its own field number. The same tag can hold unrelated data elsewhere.
@@ -635,7 +648,9 @@ fn attachment_snapshot(payload: &[u8], kind: u32, depth: usize) -> Option<Vec<u8
         let child = match (kind, n) {
             // Sticker and archive transport fields. Drop every occurrence.
             (26, 1 | 3 | 4 | 8 | 10) | (86, 7 | 8 | 9 | 13 | 15 | 17) => continue,
-            (26, 17) | (86, 11) | (129, 5) => clean_context(field(start, n)?, depth)?,
+            // BOW.product, catalog and context (F3d.A04).
+            (30, 1 | 4) => product_part(field(start, n)?, n == 1, depth)?,
+            (26, 17) | (30, 17) | (86, 11) | (129, 5) => clean_context(field(start, n)?, depth)?,
             // Di4.audio is Dhn itself. Locally apply the same limits
             // and display projection as an ordinary audio quote.
             (26, 26) => media_body(field(start, n)?, 8, depth)?,
@@ -850,6 +865,47 @@ mod tests {
             let bad = [&secret[..], tail].concat();
             assert_eq!(strip_message_context(&bad), conversation(""));
             assert_eq!(saved_quote(&bad), conversation(""));
+        }
+    }
+
+    #[test]
+    fn product_quote_cleans_both_image_slots_and_the_outer_context() {
+        fn pack(tag: u32, bytes: &[u8]) -> Vec<u8> {
+            let mut out = Vec::new();
+            prost::encoding::bytes::encode(tag, &bytes.to_vec(), &mut out);
+            out
+        }
+        let title = pack(2, b"title");
+        let thumb = pack(16, b"thumb");
+        let image = pack(
+            1,
+            &[pack(1, b"SECRET"), pack(8, b"SECRET"), thumb.clone()].concat(),
+        );
+        let product = [image.clone(), title.clone(), pack(13, b"SECRET")].concat();
+        let catalog = [title.clone(), image.clone()].concat();
+        let card = pack(
+            30,
+            &[
+                pack(1, &product),
+                pack(4, &catalog),
+                pack(17, &pack(74, b"SECRET")),
+            ]
+            .concat(),
+        );
+        let part = [title, pack(1, &thumb)].concat();
+        let clean = pack(
+            30,
+            &[pack(1, &part), pack(4, &part), pack(17, b"")].concat(),
+        );
+        assert_eq!(saved_quote(&card), clean);
+        assert_eq!(saved_quote(&clean), clean);
+        let reply = reply_payload("ok", "ID", "1@lid", card);
+        assert_eq!(decode(&saved_quote(&reply)).unwrap().quoted, Some(clean));
+        for slot in [1, 4] {
+            let dup = pack(slot, &[image.clone(), image.clone()].concat());
+            assert_eq!(saved_quote(&pack(30, &dup)), conversation(""));
+            let concealed = pack(slot, &pack(1, b"\xc8\x01\x01"));
+            assert_eq!(saved_quote(&pack(30, &concealed)), conversation(""));
         }
     }
 

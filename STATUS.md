@@ -1,3 +1,5 @@
+**Product quotes (2026-12-13, offline).** [Saved product cards](docs/protocol/product-cards.md#saved-product-replies) clean both product and catalog images. Interactive headers remain unverified.
+
 **Saved reply context (2026-12-13, offline).** [Private fields](docs/protocol/messaging-transport.md#private-fields-in-saved-reply-context) are removed from supported snapshots. Expiring and spoiler-marked bodies are withheld. Native behavior remains unverified.
 
 **Saved reply safety (2026-12-13, offline).** [Question pairs](docs/protocol/questions.md#saved-question-pair-cleanup) now clean both children. Video note field 34 no longer exceeds the duplicate tracker. Native rendering remains unverified.

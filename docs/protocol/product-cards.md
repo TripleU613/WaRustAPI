@@ -48,3 +48,22 @@ button lists retain the [existing policy](interactive-menus.md).
 
 **Unknown** are live acceptance, Android feature gate values, album display,
 currency formatting and image retrieval. Sending is unsupported.
+
+## Saved product replies
+
+**Confirmed static in Android 2.26.43.72.** [F3d.A0B](apk/2.26.43.72-quote-preview-cleanup/clean.txt)
+at 0fee..1014 delegates DiW.30 to [F3d.A04](apk/2.26.43.72-quote-product/clean.txt).
+The two branches at 0018..00bc and 00d4..0178 apply the same
+[DiL cleanup](apk/2.26.43.72-quote-product/image.txt) to BOZ.1 and
+[BOL.1](apk/2.26.43.72-quote-product/catalog.txt), respectively.
+The [name helper](apk/2.26.43.72-audio-quote-context/names.txt)
+resolves the catalog image, title and description. The image cleaner
+resets URL, direct path, media key, encrypted file hash, thumbnail path
+and encrypted thumbnail hash. A04 also calls DWL.A00 on the outer context.
+
+**Inferred Rust policy.** Reuse the display-only image projection for both
+positions. Keep titles and inline thumbnails. Remove BOZ.13 signedUrl
+locally and withhold the card on duplicate or concealed image bodies.
+Tests cover both positions together and inside a prior reply.
+**Unknown** whether Android strips the signed URL or displays the same
+snapshot. Interactive headers use a different outer path and remain unverified.
