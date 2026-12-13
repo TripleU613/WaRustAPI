@@ -1,3 +1,5 @@
+**Joined call cursor (2026-12-13, offline).** [CallHistoryKey::project_lookup](docs/protocol/call-log.md#joined-lookup) selects the final matching row before resolving participants and joined data. It returns a local row for explicit storage.
+
 **Matched call inspection (2026-12-13, offline).** [`events --matched-calls`](docs/protocol/call-log.md#matched-call-inspection) counts local matches. JSON reports identifier-free diagnostics without acknowledging the journal.
 
 **Local call identifiers (2026-12-13, offline).** [Creator devices and nullable identifiers](docs/protocol/call-log.md#creator-device-and-identifiers) and [joined call flags](docs/protocol/call-log.md#joined-call-flags) survive encrypted storage. Failed lookups preserve the previous values.

@@ -349,3 +349,34 @@ describe call activity.
 **Verified offline.** The encrypted restart fixture compares the entire
 JSON shape, checks repeated reads, excludes quotes and tests cursor and
 limit handling. The CLI parser checks incompatible flags.
+
+## Joined lookup
+
+**Confirmed, Android 2.26.43.72.** [0kd.A07](apk/2.26.43.72-call-history/lookup.txt)
+001a..0088 filters by call ID, user row, direction and transaction, then
+moves to the last cursor row. There is no timestamp ordering. The query
+selects call_log.call_id and call_log.group_jid_row_id once. The left
+join requires joinable_call_log.call_log_row_id to equal call_log._id.
+A second left join supplies link data. At 0090..00f2 the selected parent
+ID scopes the participant query before F1o.A03 and F1o.A00 run.
+
+[F1o.A00](apk/2.26.43.72-call-columns/read-call.txt) 0058..0064 and
+013a..014c reads the group column as an int and widens it for resolution.
+[0kf.A01](apk/2.26.43.72-call-extra/reader.txt) 001e..0088 reads the
+same column as a long when the joined row is present. The two lookups
+can therefore receive different numeric values. The query omits reminder_id.
+
+**Inferred Rust mapping.** CallHistoryKey::project_lookup takes supplied
+CallLookupRow values in cursor order and uses the account's resolved key
+for equality. A joined child inherits its parent's row ID and call ID.
+The parent group lookup uses the low signed 32 bits and the child uses
+the full signed 64 bits. A resolver error returns no partial row.
+The caller can use save_local on success. This method performs no I/O
+of its own.
+
+**Verified offline.** Duplicate matches with decreasing timestamps,
+a trailing different transaction, participant scoping, absent joins,
+zero parent ID, signed narrowing, lazy lookup on misses and device
+resolution failure are covered by the joined cursor fixture.
+**Unknown** actual phone cursor order across duplicate keys and whether
+group row IDs outside signed 32-bit range occur in practice.

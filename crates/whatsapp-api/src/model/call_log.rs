@@ -739,3 +739,239 @@ fn local_call_identifiers_preserve_nulls_and_failed_resolution() {
         ids.creator_device.is_none() && ids.call_random_id.is_none() && ids.telecom_uuid.is_none()
     );
 }
+
+/// One supplied result of Android 2.26.43.72 0kd.A07's two left joins.
+/// The key is resolved within the same account as the participant rows.
+pub struct CallLookupRow<'a> {
+    /// Four-column identity of this result.
+    pub key: &'a CallHistoryKey,
+    /// Parent call_log fields.
+    pub call: CallHistoryColumns,
+    /// The sole group_jid_row_id selected by 0kd.A07.
+    pub group_jid_row_id: i64,
+    /// Local creator lookup, independent of a link creator.
+    pub call_creator_device_jid_row_id: i64,
+    /// Nullable call_random_id.
+    pub call_random_id: Option<&'a str>,
+    /// Nullable telecom_uuid.
+    pub telecom_uuid: Option<&'a str>,
+    /// Raw notification mode.
+    pub is_dnd_mode_on: i32,
+    /// True for a non-null joined call_log_row_id, including zero.
+    pub has_joinable_row: bool,
+    /// Raw joined video flag.
+    pub joinable_video_call: i32,
+    /// Nullable joined identifier.
+    pub phash_identifier: Option<&'a str>,
+    /// Raw other-device flag.
+    pub self_other_device_connected: i32,
+    /// Raw LGC flag.
+    pub is_lgc_add: i32,
+    /// Joined link ID after Android getInt.
+    pub call_link_id: Option<i32>,
+    /// Whether the link token column is non-null.
+    pub token_present: bool,
+    /// Signed link creator row after Android getInt.
+    pub creator_jid_row_id: i32,
+}
+
+impl std::fmt::Debug for CallLookupRow<'_> {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str("CallLookupRow([redacted])")
+    }
+}
+
+impl CallHistoryKey {
+    /// Project the final matching joined cursor row before any persistence.
+    /// Supply account-local resolvers. A missing key performs no lookups.
+    pub fn project_lookup(
+        &self,
+        cursor: &[CallLookupRow<'_>],
+        participants: &[CallParticipantColumns],
+        user: impl FnMut(i32) -> Option<(super::ids::ContactId, i32)>,
+        mut group: impl FnMut(i64) -> crate::Result<Option<super::ids::GroupId>>,
+        device: impl FnOnce(i64) -> crate::Result<Option<CallCreator>>,
+        link_creator: impl FnOnce(i64) -> Option<super::ids::ContactId>,
+    ) -> crate::Result<Option<CallHistoryRow>> {
+        // 0kd.A07 001a..0088 binds four columns then calls moveToLast.
+        let Some(selected) = cursor.iter().rfind(|r| r.key == self) else {
+            return Ok(None);
+        };
+        // 0kd.A07 0090..00f2 reads this parent's participants first.
+        let mut row = selected
+            .call
+            .project(self.clone(), None, participants, user);
+        // F1o.A00 0058..0064, 013a..014c reads a signed int, then widens.
+        row.group =
+            group(i64::from(selected.group_jid_row_id as i32))?.map(|g| g.jid().to_string());
+        let details = row
+            .local
+            .as_mut()
+            .ok_or_else(|| crate::Error::invalid("call_history", "missing projected details"))?;
+        details.apply_identifier_columns(
+            selected.call_creator_device_jid_row_id,
+            selected.call_random_id,
+            selected.telecom_uuid,
+            device,
+        )?;
+        // 0kf.A01 001e..0088 uses the same group column as a long.
+        // The LEFT JOIN equality fixes the child row ID to the parent ID.
+        details.apply_extra_columns(
+            CallExtraColumns {
+                call_log_row_id: selected.has_joinable_row.then_some(selected.call.row_id),
+                call_id: Some(&selected.key.call_id),
+                group_jid_row_id: selected.group_jid_row_id,
+                phash_identifier: selected.phash_identifier,
+                joinable_video_call: selected.joinable_video_call,
+                self_other_device_connected: selected.self_other_device_connected,
+                is_lgc_add: selected.is_lgc_add,
+            },
+            group,
+        )?;
+        details.apply_link_columns(
+            selected.call_link_id,
+            selected.token_present,
+            selected.creator_jid_row_id,
+            link_creator,
+        );
+        // 0kd.A07 does not select reminder_id.
+        details.apply_notification_columns(selected.is_dnd_mode_on, None, 0, 0, 0);
+        Ok(Some(row))
+    }
+}
+
+#[test]
+fn joined_call_lookup_selects_before_decoding_and_preserves_column_widths() {
+    use super::ids::{ContactId, GroupId};
+    use super::jid::Jid;
+    let key = CallHistoryKey {
+        call_id: "chosen".into(),
+        user: "12345@lid".into(),
+        from_me: false,
+        transaction_id: -1,
+    };
+    let mut other = key.clone();
+    other.transaction_id = 1;
+    let wide = (1_i64 << 33) - 1;
+    let entry = |row_id| CallLookupRow {
+        key: &key,
+        call: CallHistoryColumns {
+            row_id,
+            timestamp: row_id,
+            ..Default::default()
+        },
+        group_jid_row_id: wide,
+        call_creator_device_jid_row_id: row_id,
+        call_random_id: Some("private"),
+        telecom_uuid: None,
+        is_dnd_mode_on: 5,
+        has_joinable_row: true,
+        joinable_video_call: 1,
+        phash_identifier: None,
+        self_other_device_connected: 0,
+        is_lgc_add: 0,
+        call_link_id: Some(8),
+        token_present: true,
+        creator_jid_row_id: -3,
+    };
+    let cursor = [
+        entry(90),
+        entry(0),
+        CallLookupRow {
+            key: &other,
+            ..entry(99)
+        },
+    ];
+    let part = |id| CallParticipantColumns {
+        row_id: 1,
+        call_log_row_id: id,
+        jid_row_id: id as i32,
+        call_result: 2,
+    };
+    let mut lookups = Vec::new();
+    let row = key
+        .project_lookup(
+            &cursor,
+            &[part(90), part(0)],
+            |id| {
+                assert_eq!(id, 0);
+                Some((
+                    ContactId::from_jid(&Jid::parse("12345@lid").unwrap()).unwrap(),
+                    11,
+                ))
+            },
+            |id| {
+                lookups.push(id);
+                Ok((id == wide)
+                    .then(|| GroupId::from_jid(&Jid::parse("12345@g.us").unwrap()).unwrap()))
+            },
+            |id| {
+                assert_eq!(id, 0);
+                Ok(None)
+            },
+            |id| {
+                assert_eq!(id, -3);
+                None
+            },
+        )
+        .unwrap()
+        .unwrap();
+    assert_eq!(lookups, [-1, wide]);
+    assert_eq!(row.timestamp_ms, Some(0));
+    assert!(row.group.is_none());
+    assert_eq!(row.participants.len(), 1);
+    let d = row.local.unwrap();
+    assert_eq!(d.notification_mode, Some(CallNotificationMode::Vibrate));
+    assert!(d.reminder.is_none() && d.call_link.is_some());
+    let plain = CallLookupRow {
+        has_joinable_row: false,
+        token_present: false,
+        ..entry(5)
+    };
+    let mut groups = Vec::new();
+    let plain = key
+        .project_lookup(
+            &[plain],
+            &[],
+            |_| panic!(),
+            |id| {
+                groups.push(id);
+                Ok(None)
+            },
+            |_| Ok(None),
+            |_| panic!(),
+        )
+        .unwrap()
+        .unwrap()
+        .local
+        .unwrap();
+    assert_eq!(groups, [-1]);
+    assert!(plain.extra.is_none() && plain.call_link.is_none());
+    let extra = d.extra.unwrap();
+    assert!(extra.group.is_some() && extra.joinable_video_call);
+    assert_eq!((extra.row_id, extra.call_id.as_str()), (0, "chosen"));
+    assert!(
+        other
+            .project_lookup(
+                &cursor[..2],
+                &[],
+                |_| panic!(),
+                |_| panic!(),
+                |_| panic!(),
+                |_| panic!()
+            )
+            .unwrap()
+            .is_none()
+    );
+    assert!(
+        key.project_lookup(
+            &cursor,
+            &[],
+            |_| panic!(),
+            |_| Ok(None),
+            |_| Err(crate::Error::Cancelled),
+            |_| panic!()
+        )
+        .is_err()
+    );
+}

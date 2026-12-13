@@ -1953,6 +1953,13 @@
       "description": "Set local notification_mode from is_dnd_mode_on values 0 through 7 (None, DoNotDisturb, DisabledCalls, DisabledApp, DisabledGroup, Vibrate, Silent, GroupChatAdd). Unknown values map to None. Older records omit the field. A present reminder_id sets reminder with id, message_row_id, timestamp from reminder_timestamp and notified for positive integers. A missing ID clears reminder. No automatic save or scheduling."
     },
     {
+      "symbol": "whatsapp_api::model::call_log::CallHistoryKey::project_lookup",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Select the last exact key in supplied account cursor order before resolving participants, group, device and link creator. CallLookupRow carries key, call (CallHistoryColumns), group_jid_row_id, call_creator_device_jid_row_id, call_random_id, telecom_uuid, is_dnd_mode_on, has_joinable_row, joinable_video_call, phash_identifier, self_other_device_connected, is_lgc_add, call_link_id, token_present and creator_jid_row_id. The parent reads the group ID as signed int and the optional joined row as long. Returns an unsaved CallHistoryRow without a reminder, None on miss or a resolver error."
+    },
+    {
       "symbol": "whatsapp_api::model::call_log::CallHistoryColumns::project",
       "x-cli": null,
       "x-transport": ["library"],
