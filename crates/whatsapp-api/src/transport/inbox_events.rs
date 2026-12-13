@@ -1124,7 +1124,13 @@ fn project(
         // Only known top-level text and metadata fields. Wrappers, protocol messages
         // and mixed media must never become an ordinary text event accidentally.
         let status_text = fields.contains(&6)
-            && matches!(chat_and_sender(key,node),Some((ChatId::Broadcast(b),_)) if b.is_status());
+            && match chat_and_sender(key, node) {
+                Some((ChatId::Broadcast(b), _)) => b.is_status(),
+                Some((ChatId::Group(_), _)) => context::field(payload, 6)
+                    .and_then(|text| context::field(text, 17))
+                    .is_some_and(status_context::group_marker),
+                _ => false,
+            };
         if fields
             .iter()
             .any(|v| !(matches!(v, 1 | 6 | 35) || (status_text && *v == 130)))
@@ -1207,10 +1213,10 @@ fn project(
             _ => None,
         }
     });
-    let status_context = if matches!(&chat,ChatId::Broadcast(b) if b.is_status()) {
-        outer.and_then(status_context::decode)
-    } else {
-        None
+    let status_context = match &chat {
+        ChatId::Broadcast(b) if b.is_status() => outer.and_then(status_context::decode),
+        ChatId::Group(_) => outer.and_then(status_context::decode_group),
+        _ => None,
     };
     let media_display = media_display::decode(payload, &content);
     let sticker_display = sticker_display::decode(payload, &content);

@@ -1,3 +1,5 @@
+**Group status context (2026-12-13, offline).** Group events with an outer status marker retain the group route and can carry status layout, ranking, poster ID and audience metadata. [Evidence and limits](docs/protocol/status-context.md#group-status-context).
+
 **Image status context (2026-12-13, offline).** Ranking and list labels now apply to image status messages. Upload records remain unchanged. [Evidence and cache tests](docs/protocol/status-context.md#image-status-writer).
 
 **Text status context (2026-12-13, offline).** Private status JSON accepts ranking_version and gated list_metadata. The audience remains explicit. [Writer and limits](docs/protocol/status-context.md#text-status-writer).

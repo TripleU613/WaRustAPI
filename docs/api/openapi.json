@@ -8502,6 +8502,14 @@
               "audience"
             ],
             "properties": {
+              "is_group_status": {
+                "type": "boolean",
+                "const": true,
+                "description": "Present for an outer group status declaration on a group chat. The authenticated delivery route is unchanged.",
+                "x-cli": "events --json",
+                "x-transport": ["cli"],
+                "x-live": false
+              },
               "attribution": {
                 "type": "object",
                 "required": [

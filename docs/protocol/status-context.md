@@ -104,3 +104,30 @@ The cached-upload fixture checks repeated preparation, exact zero-version
 bytes, preservation of unrelated fields, disabled and enabled lists, unchanged storage
 and rejection of ambiguous or truncated payloads. **Unknown.** Live
 acceptance and recipient rendering of these metadata fields on image posts.
+
+## Group status context
+
+**Confirmed, Android 2.26.43.72.** The [DiB descriptor](apk/2.26.43.72-spoilers/status-context.txt)
+names isGroupStatus at 029c. Running `xtask apk-proto-fields` with
+`--class 'LX/DiB;'` resolves field 66. [F2g.A05](apk/2.26.43.72-call-context/parse.txt)
+298e..29a4 passes a true declaration to [AQc.A0E](apk/2.26.43.72-group-status-context/group-status-marker.txt),
+which writes A0N. [ABc.A02](apk/2.26.43.72-group-status-context/group-status-chat.txt)
+requires that bit and a [chat type check](apk/2.26.43.72-group-status-context/group-status-jid.txt).
+[ABc.A03](apk/2.26.43.72-group-status-context/group-status-category.txt)
+also accepts the separate [broadcast path](apk/2.26.43.72-group-status-context/group-status-broadcast.txt).
+
+**Inferred Rust mapping, offline.** A group chat with one outer DiB.66
+equal to one exposes `status_context.is_group_status` in `events --json`.
+The chat and participant remain those of the group delivery. A marked
+extended text can also carry a unique DiW.130 layout in either order.
+False, malformed, duplicate and nested markers cannot enable the layout.
+Spoilers suppress the projection. Older events omit the marker.
+
+**Confirmed, same build.** [F2d.A05](apk/2.26.43.72-status-list-writer/status-list-writer.txt)
+07de..0886 also checks ABc.A03, own authorship and property 0x732b
+before calling 0kk.A06 for posterStatusId. Static inspection of 0kk.A06
+and A0C shows a locally persisted secret input. Rust preserves received
+poster IDs and has no equivalent producer.
+
+**Unknown.** Group status sending, specialized chat types, live delivery,
+and Android presentation of a group layout.

@@ -22,7 +22,40 @@ struct Audience {
     #[prost(string, optional, tag = "4")]
     org: Option<String>,
 }
+// Android 2.26.43.72 DiB.dynamicMethod field 66, F2g.A05 298e..29a4.
+// A local declaration cannot change routing. Require a single true marker
+// before treating a group text with an extra layout as a status.
+pub(super) fn group_marker(mut raw: &[u8]) -> bool {
+    use prost::encoding::{DecodeContext, WireType, decode_key, decode_varint, skip_field};
+    let mut marked = false;
+    while !raw.is_empty() {
+        let Ok((tag, wire)) = decode_key(&mut raw) else {
+            return false;
+        };
+        if tag == 66 {
+            if marked || wire != WireType::Varint || decode_varint(&mut raw).ok() != Some(1) {
+                return false;
+            }
+            marked = true;
+        } else if skip_field(wire, tag, &mut raw, DecodeContext::default()).is_err() {
+            return false;
+        }
+    }
+    marked
+}
+
+pub(super) fn decode_group(raw: &[u8]) -> Option<Box<StatusContext>> {
+    if !group_marker(raw) {
+        return None;
+    }
+    decode_inner(raw, true)
+}
+
 pub(super) fn decode(raw: &[u8]) -> Option<Box<StatusContext>> {
+    decode_inner(raw, false)
+}
+
+fn decode_inner(raw: &[u8], is_group_status: bool) -> Option<Box<StatusContext>> {
     let ranking_version = Ranking::decode(raw).ok().and_then(|r| r.version);
     let poster_status_id = field(raw, 79)
         .and_then(|s| std::str::from_utf8(s).ok())
@@ -43,7 +76,8 @@ pub(super) fn decode(raw: &[u8]) -> Option<Box<StatusContext>> {
             org_id: v.org,
         });
     let attribution = super::status_attribution::decode(raw);
-    if attribution.is_none()
+    if !is_group_status
+        && attribution.is_none()
         && ranking_version.is_none()
         && poster_status_id.is_none()
         && audience.is_none()
@@ -51,6 +85,7 @@ pub(super) fn decode(raw: &[u8]) -> Option<Box<StatusContext>> {
         return None;
     }
     Some(Box::new(StatusContext {
+        is_group_status,
         attribution,
         ranking_version,
         poster_status_id,
@@ -93,6 +128,70 @@ mod tests {
     fn body(ctx: &[u8]) -> Vec<u8> {
         nested(6, &[b"\x0a\x01X".as_slice(), &nested(17, ctx)].concat())
     }
+    #[test]
+    fn group_status_context_requires_outer_group_marker_and_preserves_route() {
+        use crate::model::ids::ChatId;
+        const MARK: &[u8] = b"\x90\x04\x01";
+        let marked = body(&[CONTEXT, MARK].concat());
+        for payload in [
+            body(MARK),
+            marked.clone(),
+            [LAYOUT, &marked].concat(),
+            [&marked[..], LAYOUT].concat(),
+        ] {
+            let SyncEvent::NewMessage(m) = event(b"fixture", &group_node(), &payload) else {
+                panic!()
+            };
+            assert!(matches!(m.key.chat, ChatId::Group(_)));
+            let c = m.status_context.as_ref().unwrap();
+            assert!(c.is_group_status);
+            assert_eq!(
+                c.poster_status_id.as_deref(),
+                (payload != body(MARK)).then_some("P")
+            );
+            assert_eq!(m.status_preview.is_some(), payload.len() > marked.len());
+            let json = serde_json::to_vec(&m).unwrap();
+            assert_eq!(
+                serde_json::from_slice::<crate::model::message::Message>(&json).unwrap(),
+                m
+            );
+        }
+        for marker in [
+            b"\x90\x04\x00".as_slice(),
+            b"\x90\x04\x02",
+            b"\x92\x04\x01X",
+            &MARK.repeat(2),
+            &nested(100, MARK),
+            &[
+                nested(1, b"target"),
+                nested(2, b"3@lid"),
+                nested(3, &body(MARK)),
+            ]
+            .concat(),
+        ] {
+            let payload = body(&[CONTEXT, marker].concat());
+            let SyncEvent::NewMessage(m) = event(b"fixture", &group_node(), &payload) else {
+                panic!("unexpected rejection for {marker:?}")
+            };
+            assert!(m.status_context.is_none());
+            assert!(matches!(
+                event(b"fixture", &group_node(), &[LAYOUT, &payload].concat()),
+                SyncEvent::UnsupportedMessage(_)
+            ));
+        }
+        assert!(matches!(
+            event(b"fixture", &group_node(), &body(&nested(3, MARK))),
+            SyncEvent::UnsupportedMessage(_)
+        ));
+        let hidden = body(&[MARK, b"\xc8\x04\x01"].concat());
+        for (n, payload) in [(node(), marked), (group_node(), [LAYOUT, &hidden].concat())] {
+            let SyncEvent::NewMessage(m) = event(b"fixture", &n, &payload) else {
+                panic!()
+            };
+            assert!(m.status_context.is_none() && m.status_preview.is_none());
+        }
+    }
+
     #[test]
     fn status_audience_writer_round_trips_independent_settings() {
         use crate::{

@@ -1,0 +1,74 @@
+{
+  "group-status-broadcast": {
+    "class": "LX/8t3;",
+    "file": "group-status-broadcast.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A1Z",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/status_context.rs"
+    ]
+  },
+  "group-status-category": {
+    "class": "LX/ABc;",
+    "file": "group-status-category.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A03",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/status_context.rs"
+    ]
+  },
+  "group-status-chat": {
+    "class": "LX/ABc;",
+    "file": "group-status-chat.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A02",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/status_context.rs"
+    ]
+  },
+  "group-status-exclusion": {
+    "class": "LX/0Dn;",
+    "file": "group-status-exclusion.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0V",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/status_context.rs"
+    ]
+  },
+  "group-status-jid": {
+    "class": "LX/0Dn;",
+    "file": "group-status-jid.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0l",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/status_context.rs"
+    ]
+  },
+  "group-status-marker": {
+    "class": "LX/AQc;",
+    "file": "group-status-marker.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0E",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/status_context.rs"
+    ]
+  }
+}

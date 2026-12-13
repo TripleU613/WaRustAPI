@@ -199,6 +199,9 @@ pub struct StatusAudience {
 /// Sender-supplied status metadata, independent of link presentation.
 #[derive(Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct StatusContext {
+    /// Android DiB.66 on a group route. Absent for status broadcasts and older records.
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub is_group_status: bool,
     /// Declared origin and ordered status credits.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub attribution: Option<Box<StatusAttribution>>,

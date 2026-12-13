@@ -18,7 +18,7 @@ limits both display strings to 65536 code points. EBp.forNumber recognizes
 inverse map. DBg.A1T checks inline bytes. [Methods and enums](apk/2.26.43.72-status-previews/).
 
 **Inferred and tested offline.** Accept a single field 130 only alongside
-extended text in the status broadcast. A missing or rejected link leaves
+extended text in the status broadcast or a [marked group status](status-context.md#group-status-context). A missing or rejected link leaves
 the body and any layout intact. Rust uses the candidate rules below. No URL is fetched or vouched for. Inline images
 use the existing bounded signature filter. The status_preview tests cover
 literal wire tags, layout presence and fallback, invalid routes and mixed

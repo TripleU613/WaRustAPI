@@ -1,0 +1,42 @@
+{
+  "group-status-broadcast.txt": {
+    "bytes": 692,
+    "sha256": "06b40ce1501a02795e981e78a4b0399521f81cdbee5f90008be028820255c5e5"
+  },
+  "group-status-category.txt": {
+    "bytes": 892,
+    "sha256": "5ecd10c6091e7cde2666f2a4114c5447b70f4673d3798f413ea64a31c77e171c"
+  },
+  "group-status-chat.txt": {
+    "bytes": 1142,
+    "sha256": "0a87e3d039526bc00c5e38563ed45c8b67e14ec9b51d3480c29ecf6b73e40800"
+  },
+  "group-status-exclusion.txt": {
+    "bytes": 779,
+    "sha256": "95da64643723de63858b4d97e47a7ce63bd4b72ff5ef344c1eb9b8567ef63647"
+  },
+  "group-status-jid.txt": {
+    "bytes": 1001,
+    "sha256": "b1c8ae54707c10e130c37daaa5d61053926d323c080eb2a19b4d4b23c246e90f"
+  },
+  "group-status-marker.txt": {
+    "bytes": 564,
+    "sha256": "87ce890e07137d80355f5b3add02d51510c6537c72b012d46aebc5daffd87c3e"
+  },
+  "inventory.json": {
+    "bytes": 2741,
+    "sha256": "362fcbfe5a062331bf8c4ee4c0eb6b616ee57b7a34d020c1a8b631aa9740a13a"
+  },
+  "manifest.json": {
+    "bytes": 1000,
+    "sha256": "af9eafff8b7060c2d4513d4adb98ec0d35c98c8b86dcf2b4ab47a31ae8fd25ef"
+  },
+  "targets.json": {
+    "bytes": 2121,
+    "sha256": "03b8e04b4eb2426cf79f74b85dd8ac274a077c6f074b37305c06009e5282cf9e"
+  },
+  "tokens.json": {
+    "bytes": 23020,
+    "sha256": "eb23b56ce46354e68e6c09f38d69e568e8c3a7c012bc02450e15454531cb002a"
+  }
+}

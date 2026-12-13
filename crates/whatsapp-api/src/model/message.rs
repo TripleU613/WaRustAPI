@@ -776,7 +776,7 @@ pub struct Message {
     /// Private presentation fields for an admitted sticker.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub sticker_display: Option<Box<StickerDisplay>>,
-    /// Sender-declared metadata on a status broadcast.
+    /// Sender-declared metadata on a status broadcast or group status.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub status_context: Option<Box<super::status_notification::StatusContext>>,
     /// Link presentation attached to a text status, without fetching the link.
