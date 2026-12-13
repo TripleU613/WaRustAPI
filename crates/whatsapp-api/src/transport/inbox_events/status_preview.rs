@@ -342,6 +342,109 @@ mod tests {
     }
 
     #[test]
+    fn status_preview_uploads_round_trip_without_secrets() {
+        use super::super::context::field;
+        use crate::transport::{
+            group_send::{
+                StatusPreviewUpload, status_preview_payload, status_preview_with_uploads,
+            },
+            quotes::{StatusFont, TextStyle},
+        };
+        let style = TextStyle {
+            text_argb: Some(0),
+            background_argb: Some(1),
+            font: Some(StatusFont::SansSerif),
+        };
+        let p = StatusPreview {
+            layout: Some(PreviewLayout::Compact),
+            link: None,
+            remote_thumbnail: None,
+            favicon: None,
+        };
+        let large = StatusPreviewUpload {
+            direct_path: "/private-thumb",
+            sha256: &[65; 32],
+            encrypted_sha256: Some(&[66; 32]),
+            media_key: Some(&[67; 32]),
+            key_timestamp_ms: 1999,
+            height: 200,
+            width: 301,
+        };
+        let small = StatusPreviewUpload {
+            direct_path: "/private-icon",
+            sha256: &[68; 32],
+            encrypted_sha256: None,
+            media_key: None,
+            key_timestamp_ms: 999,
+            height: 0,
+            width: -1,
+        };
+        let encode = |a, b| status_preview_with_uploads("X", &style, &p, a, b);
+        assert_eq!(
+            encode(None, None).unwrap().as_bytes(),
+            status_preview_payload("X", &style, &p).unwrap()
+        );
+        for (a, b) in [
+            (Some(&large), None),
+            (None, Some(&small)),
+            (Some(&large), Some(&small)),
+        ] {
+            let payload = encode(a, b).unwrap();
+            let raw = field(payload.as_bytes(), 6).unwrap();
+            assert_eq!(field(raw, 19), a.map(|v| v.direct_path.as_bytes()));
+            assert_eq!(field(raw, 20), a.map(|v| v.sha256.as_slice()));
+            assert_eq!(field(raw, 21), a.map(|_| [66; 32].as_slice()));
+            assert_eq!(field(raw, 22), a.map(|_| [67; 32].as_slice()));
+            let icon = field(raw, 33);
+            assert_eq!(icon.is_some(), b.is_some());
+            if let Some(bytes) = icon {
+                assert_eq!(field(bytes, 1), Some(small.direct_path.as_bytes()));
+                assert_eq!(field(bytes, 2), Some(small.sha256.as_slice()));
+                assert!(bytes.ends_with(&[0x28, 0]));
+            }
+            let event = decode(payload.as_bytes(), "X").unwrap();
+            assert_eq!(event.layout, p.layout);
+            assert!(event.link.is_none());
+            assert_eq!(
+                event.remote_thumbnail,
+                a.map(|_| StatusPreviewImage {
+                    height: Some(200),
+                    width: Some(301),
+                    key_timestamp_ms: Some(1000),
+                    has_encrypted_hash: true,
+                    has_media_key: true
+                })
+            );
+            assert_eq!(
+                event.favicon,
+                b.map(|_| StatusPreviewImage {
+                    height: None,
+                    width: None,
+                    key_timestamp_ms: Some(0),
+                    has_encrypted_hash: false,
+                    has_media_key: false
+                })
+            );
+            let visible = format!(
+                "{large:?} {payload:?} {}",
+                serde_json::to_string(&event).unwrap()
+            );
+            for marker in ["private-", "AAAA", "BBBB", "CCCC", "DDDD", "67, 67"] {
+                assert!(!visible.contains(marker));
+            }
+            assert!(status_preview_with_uploads("X", &style, &event, a, b).is_err());
+        }
+        let path = "x".repeat(65536);
+        for direct_path in ["", path.as_str()] {
+            let bad = StatusPreviewUpload {
+                direct_path,
+                ..small
+            };
+            assert!(status_preview_with_uploads("X", &style, &p, None, Some(&bad)).is_err());
+        }
+    }
+
+    #[test]
     fn status_preview_writer_round_trips_and_omits_auto() {
         use crate::transport::{
             group_send::status_preview_payload,

@@ -1,3 +1,5 @@
+**Status preview upload fields (2026-12-13, offline).** The [private image encoder](docs/protocol/status-previews.md#private-image-encoding) accepts existing thumbnail and favicon upload data independently. It does not perform uploads or post statuses.
+
 **Status link boundaries (2026-12-13, offline).** The shared [reader and writer matcher](docs/protocol/status-previews.md#unicode-word-boundaries) handles combining marks and format controls. Raw offsets agreed with ICU4C in 20,540 generated cases.
 
 **Text status preview encoding (2026-12-13, offline).** The [library encoder](docs/protocol/status-previews.md#offline-preview-writer) derives the first link, writes explicit categories and omits automatic layout. Live posting remains unverified.

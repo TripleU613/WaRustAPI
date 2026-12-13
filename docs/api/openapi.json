@@ -1988,6 +1988,42 @@
       "description": "Delete the exact local row and return whether it existed. Journal events are independent."
     },
     {
+      "symbol": "whatsapp_api::transport::group_send::status_preview_with_uploads",
+      "x-cli": null,
+      "x-transport": [
+        "library"
+      ],
+      "x-live": false,
+      "description": "Encode an offline status with optional independent StatusPreviewUpload inputs for thumbnail and favicon. Requires the same text, style and preview as status_preview_payload. Returns StatusPreviewPayload, limited to 65536 bytes including both images. No upload, fetch or send."
+    },
+    {
+      "symbol": "whatsapp_api::transport::group_send::StatusPreviewUpload",
+      "x-cli": null,
+      "x-transport": [
+        "library"
+      ],
+      "x-live": false,
+      "description": "Private borrowed direct_path, sha256, optional encrypted_sha256 and media_key (32 bytes each), key_timestamp_ms, height and width. The path must be nonempty. Positive times truncate to seconds. Omit nonpositive times and dimensions."
+    },
+    {
+      "symbol": "whatsapp_api::transport::group_send::StatusPreviewPayload",
+      "x-cli": null,
+      "x-transport": [
+        "library"
+      ],
+      "x-live": false,
+      "description": "Private encoded protobuf buffer with redacted Debug and zeroization on drop."
+    },
+    {
+      "symbol": "whatsapp_api::transport::group_send::StatusPreviewPayload::as_bytes",
+      "x-cli": null,
+      "x-transport": [
+        "library"
+      ],
+      "x-live": false,
+      "description": "Borrow the encoded bytes including private media data. No persistence or event projection."
+    },
+    {
       "symbol": "whatsapp_api::transport::group_send::status_preview_payload",
       "x-cli": null,
       "x-transport": ["library"],

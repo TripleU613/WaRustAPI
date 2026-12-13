@@ -249,3 +249,36 @@ generated authority and path cases. All agreed. The retained
 of a subsequent link, nested parentheses and repeated malformed schemes.
 **Unknown.** The comparison does not establish device ICU version parity
 or cover the subsequent Android punctuation adjustment.
+
+## Private image encoding
+
+**Confirmed, Android 2.26.43.72 static.** [FWj.AEV](apk/2.26.43.72-status-preview-writer/writer.txt)
+0128–0162 and 037e–03a4 check for a nonempty 2Go.A06 path and nonnull
+2Go.A0A hash. The thumbnail branch writes Di6 fields 19–25 directly.
+The favicon branch writes DgQ fields 1–7 and attaches it to Di6.33
+at 04a6–04d2. Missing inputs skip that image. See the
+[reader field evidence](#remote-image-metadata) for the tag order.
+
+At 0182, 01d2, 03c4 and 0414 the hash helper
+[DBg.A08](apk/2.26.43.72-status-preview-bytes/hash.txt) decodes Base64
+before copying bytes. At 01aa and 03ec the key helper
+[DBe.A0B](apk/2.26.43.72-status-preview-bytes/key.txt) copies the raw
+array. Both use zero from [1Xl.A1X](apk/2.26.43.72-suggestion-cache/false-value.txt)
+via FWj.AEV 0008. Encrypted hash and key have independent null checks.
+0142 sets the divisor to 1000. At 01f2–0260 and 0434–04a6 positive
+timestamps are divided before assignment, so 999 ms writes an explicit
+zero. Heights and widths are independently written only when positive.
+
+**Inferred Rust mapping.** The library function
+`status_preview_with_uploads` takes decoded, borrowed 32-byte values.
+That width and the 65536-byte envelope limit are local constraints.
+The caller supplies original upload inputs separately from a preview
+without journal image projections. Encoding writes directly into a sized
+buffer. Debug hides the inputs and output. Dropping the returned wrapper
+wipes its buffer. Callers retain responsibility for their own copies.
+
+**Verified offline.** The upload round-trip regression checks the literal
+path, hash and key fields, independent image presence, timestamp truncation,
+layout survival, projection redaction and rejection of oversized output.
+**Unknown.** Upload selection, service acceptance and handset rendering
+remain unverified. This function performs no network operation.

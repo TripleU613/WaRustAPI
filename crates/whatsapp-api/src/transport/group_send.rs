@@ -64,7 +64,9 @@ use crate::{
 pub const OWN_LID_KEY: &[u8] = b"own-lid";
 
 mod status_preview;
-pub use status_preview::status_preview_payload;
+pub use status_preview::{
+    StatusPreviewPayload, StatusPreviewUpload, status_preview_payload, status_preview_with_uploads,
+};
 
 fn invalid(reason: impl Into<String>) -> Error {
     Error::invalid("group_send", reason)

@@ -1,0 +1,26 @@
+{
+  "hash": {
+    "class": "LX/DBg;",
+    "file": "hash.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A08",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/group_send/status_preview.rs"
+    ]
+  },
+  "key": {
+    "class": "LX/DBe;",
+    "file": "key.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0B",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/group_send/status_preview.rs"
+    ]
+  }
+}
