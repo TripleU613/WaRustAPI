@@ -2735,6 +2735,9 @@ pub(super) fn group(cli: &super::Cli, cmd: &super::GroupCmd) -> Result<(), Error
                         v.eligible,
                         v.targets.len()
                     );
+                    if let (Some([used, limit]), Some(source)) = (v.capacity, v.capacity_source) {
+                        println!("Capacity: {used}/{limit} ({source:?})");
+                    }
                     if let Some(n) = v.remaining {
                         println!("Remaining capacity: {n}");
                     }

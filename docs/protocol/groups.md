@@ -4389,3 +4389,36 @@ IDs, member restriction, unavailable predicate, exact fit, partial capacity,
 confirmation, full capacity and invalid capacity.
 
 **Unknown.** Live capacity inputs, action transport and server results.
+
+## Saved suggestion capacity
+
+**Confirmed in Android 2.26.43.72.** The [management constructor](apk/2.26.43.72-suggestion-capacity/initial.txt)
+sets the first count to zero. [A05](apk/2.26.43.72-suggestion-capacity/refresh.txt)
+at 0014–0046 replaces the [pair](apk/2.26.43.72-suggestion-capacity/pair.txt).
+[0jY.A02](apk/2.26.43.72-suggestion-capacity/count.txt) takes the size of
+[0ja.A04](apk/2.26.43.72-suggestion-capacity/links.txt), a copy of the
+parent's subgroup set. [0ja.A05](apk/2.26.43.72-suggestion-capacity/populate.txt)
+joins subgroup information to relationships, groups by parent and adds
+[decoded records](apk/2.26.43.72-suggestion-capacity/decode.txt) to sets.
+The second count is integer property 0x4d6 (1238) plus one.
+The [08Y constructor](apk/2.26.43.72-count-hold-config/default-map-constructor-excerpts.txt)
+calls A0Q at 43be. [A0Q](suggestion-capacity-default.txt) boxes 100 into v3
+at 0876–0882 and passes that unchanged register to the map for 0x4d6 at
+09b8–09ca. The bundled limit is therefore 101.
+
+**Inferred Rust mapping.** Omit `capacity` from the bulk preview JSON to
+resolve management visibility, subgroup links and the last settled property
+in a single read transaction. For example, use
+`{"action":"approve","available":true}`. The response includes
+`capacity` as [used, limit] and `capacity_source` as `saved_property`,
+`apk_default` or `override`. Both are null when the check is skipped.
+Explicit pairs affect only that preview. Negative and overflowing saved
+limits are rejected. The community index counts a snapshot and an association
+for the same child once. A missing classified parent cannot supply capacity.
+
+**Offline tested.** Zero links, duplicate and unrelated associations, an
+unanswered property request, a settled override across restart, the partial
+capacity prompt and a temporary manual override.
+
+**Unknown.** Local links can be incomplete. A settled property lookup does
+not reproduce every MobileConfig source. Live server capacity remains unknown.

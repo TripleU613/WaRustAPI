@@ -304,26 +304,29 @@ pub fn suggestion_management(
     store: &ProtocolStore,
     parent: &Jid,
 ) -> Result<Option<SuggestionManagement>> {
-    use super::{Participation, lifecycle::OwnIds};
     parent.require_group_id()?;
-    store.read(|tx| {
-        let Some(result) = saved_in(tx, parent)? else {
-            return Ok(None);
+    store.read(|tx| management_in(tx, parent))
+}
+
+fn management_in(tx: &ReadTx<'_>, parent: &Jid) -> Result<Option<SuggestionManagement>> {
+    use super::{Participation, lifecycle::OwnIds};
+
+    let Some(result) = saved_in(tx, parent)? else {
+        return Ok(None);
+    };
+    let own = OwnIds::read(tx)?;
+    // 3jj case 21 calls 0i9.A0m. Only an unset rank consults the roster.
+    let admin = super::get_in(tx, parent)?.is_some_and(|row| {
+        let rank = match row.participation {
+            Participation::Unset => own.rank(&row),
+            role => role,
         };
-        let own = OwnIds::read(tx)?;
-        // 3jj case 21 calls 0i9.A0m. Only an unset rank consults the roster.
-        let admin = super::get_in(tx, parent)?.is_some_and(|row| {
-            let rank = match row.participation {
-                Participation::Unset => own.rank(&row),
-                role => role,
-            };
-            row.deactivation.is_none()
-                && matches!(rank, Participation::Admin | Participation::SuperAdmin)
-        });
-        Ok(Some(SuggestionManagement::project(result, admin, |jid| {
-            own.owns(jid)
-        })))
-    })
+        row.deactivation.is_none()
+            && matches!(rank, Participation::Admin | Participation::SuperAdmin)
+    });
+    Ok(Some(SuggestionManagement::project(result, admin, |jid| {
+        own.owns(jid)
+    })))
 }
 
 #[derive(Serialize, Deserialize)]
@@ -572,6 +575,99 @@ mod tests {
         let empty = Saved::replace(Some(old), [1; 32], Vec::new());
         assert_eq!(empty.changed, Some(false));
         assert_eq!(empty.banner_acknowledged, None);
+    }
+
+    #[test]
+    fn suggested_groups_capacity_resolves_links_and_settled_limits_in_one_snapshot() {
+        use crate::transport::{
+            abprops, actions,
+            groups::{self, Participation, SuggestionCapacitySource as Source, SuggestionDecision},
+        };
+        let dir = tempfile::tempdir().unwrap();
+        let path = dir.path().join("capacity.redb");
+        let store = open(&path);
+        let parent = Jid::parse("901@g.us").unwrap();
+        let mut group = groups::parse_group(
+            &Node::new("group")
+                .attr("id", "901")
+                .children(vec![Node::new("parent")]),
+        )
+        .unwrap();
+        group.participation = Participation::Admin;
+        let mut second = edge();
+        second["node"]["id"] = json!("904@g.us");
+        let rows = mex::parse_json_response(&result("id", json!([edge(), second])))
+            .unwrap()
+            .suggested_groups(&parent)
+            .unwrap();
+        store
+            .write(|tx| {
+                let authority = account_authority::fingerprint(tx.generation(), None)?;
+                tx.put_json(
+                    Table::Checkpoints,
+                    saved(&parent).as_bytes(),
+                    1,
+                    &Saved::replace(None, authority, rows),
+                )?;
+                tx.put_json(Table::Checkpoints, key("901@g.us").as_bytes(), 1, &group)
+            })
+            .unwrap();
+        let mut input: groups::SuggestionBulkInput =
+            serde_json::from_value(json!({"action":"approve","available":true})).unwrap();
+        let preview = |s: &ProtocolStore, i: &groups::SuggestionBulkInput| {
+            groups::preview_suggestion_bulk(s, &parent, i)
+                .unwrap()
+                .unwrap()
+        };
+        let initial = preview(&store, &input);
+        assert_eq!(initial.capacity, Some([0, 101]));
+        assert_eq!(initial.capacity_source, Some(Source::ApkDefault));
+        let child = groups::parse_group(&Node::new("group").attr("id", "902").children(vec![
+            Node::new("linked_parent").attr("jid", parent.clone()),
+            Node::new("default_sub_group"),
+        ]))
+        .unwrap();
+        groups::save_snapshot(&store, child).unwrap();
+        store
+            .write(|tx| {
+                for (child, parent) in [
+                    ("902@g.us", "901@g.us"),
+                    ("905@g.us", "901@g.us"),
+                    ("907@g.us", "906@g.us"),
+                ] {
+                    tx.put_json(
+                        Table::Checkpoints,
+                        links::sibling_key(child).as_bytes(),
+                        1,
+                        &parent,
+                    )?;
+                }
+                Ok(())
+            })
+            .unwrap();
+        let id = abprops::queue(&store).unwrap();
+        actions::reserve_pending(&store).unwrap();
+        assert_eq!(preview(&store, &input).capacity, Some([2, 101]));
+        let reply = Node::new("iq")
+            .attr("id", id)
+            .attr("type", "result")
+            .children(vec![Node::new("props").attr("hash", "h").children(
+                vec![Node::new("prop").attr("config_code","1238").attr("config_value","2")],
+            )]);
+        assert!(actions::record_reply(&store, &reply).unwrap());
+        drop(store);
+        let store = open(&path);
+        let current = preview(&store, &input);
+        assert_eq!(current.capacity_source, Some(Source::SavedProperty));
+        assert_eq!(current.capacity, Some([2, 3]));
+        assert_eq!(current.decision, SuggestionDecision::Confirm);
+        assert_eq!(current.remaining, Some(1));
+        input.capacity = Some([1, 7]);
+        let manual = preview(&store, &input);
+        assert_eq!(manual.capacity_source, Some(Source::Override));
+        assert_eq!(manual.decision, SuggestionDecision::Selected);
+        input.capacity = None;
+        assert_eq!(preview(&store, &input).capacity, Some([2, 3]));
     }
 
     #[test]

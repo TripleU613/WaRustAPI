@@ -15333,7 +15333,7 @@
         "x-live": false,
         "summary": "Preview bulk suggestion selection offline",
         "operationId": "previewSuggestionBulk",
-        "description": "CLI only. Pipe up to 64 KiB of JSON to --bulk-preview. Exclusive with other modes. No queue, view time change or network operation. JSON output includes private targets.",
+        "description": "CLI only. Pipe up to 64 KiB of JSON to --bulk-preview. Exclusive with other modes. No queue, view time change or network operation. JSON output includes private targets. Approval uses local subgroup links and settled property 1238 plus one, defaulting to 101. Local links may be incomplete. Providing capacity overrides both inputs for this preview.",
         "parameters": [
           {
             "$ref": "#/components/parameters/Profile"
@@ -15409,7 +15409,7 @@
                     },
                     "minItems": 2,
                     "maxItems": 2,
-                    "description": "Current count and limit for approval."
+                    "description": "Optional override pair [current, maximum]. Null or omitted uses saved state."
                   },
                   "confirmed": {
                     "type": "boolean",
@@ -15445,7 +15445,9 @@
                         "decision",
                         "eligible",
                         "remaining",
-                        "targets"
+                        "targets",
+                        "capacity",
+                        "capacity_source"
                       ],
                       "properties": {
                         "action": {
@@ -15494,6 +15496,33 @@
                               }
                             }
                           }
+                        },
+                        "capacity": {
+                          "type": [
+                            "array",
+                            "null"
+                          ],
+                          "items": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 2147483647
+                          },
+                          "minItems": 2,
+                          "maxItems": 2,
+                          "description": "Evaluated [current, maximum], null if the capacity check was skipped."
+                        },
+                        "capacity_source": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "enum": [
+                            "override",
+                            "saved_property",
+                            "apk_default",
+                            null
+                          ],
+                          "description": "Limit source or null if the capacity check was skipped."
                         }
                       }
                     }

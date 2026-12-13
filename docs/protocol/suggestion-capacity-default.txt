@@ -1,0 +1,78 @@
+# Android 2.26.43.72 LX/08Y;->A0Q, APK SHA-256 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Contiguous bytecode excerpt from xtask apk-smali --class LX/08Y; --method A0Q --signatures
+    0876..087a  const/16  v1, #0x64
+    087a..0880  invoke-static  {v1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+    0880..0882  move-result-object  v3
+    0882..0888  invoke-virtual  {v13, v0, v3}, Lcom/google/common/collect/ImmutableMap$Builder;->put(Ljava/lang/Object;Ljava/lang/Object;)Lcom/google/common/collect/ImmutableMap$Builder;
+    0888..088e  const  v0, #0x98a3
+    088e..0894  invoke-static  {v0}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+    0894..0896  move-result-object  v0
+    0896..089c  invoke-virtual  {v13, v0, v12}, Lcom/google/common/collect/ImmutableMap$Builder;->put(Ljava/lang/Object;Ljava/lang/Object;)Lcom/google/common/collect/ImmutableMap$Builder;
+    089c..08a0  const/16  v0, #0x78df
+    08a0..08a6  invoke-static  {v0}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+    08a6..08a8  move-result-object  v0
+    08a8..08ae  invoke-virtual  {v13, v0, v14}, Lcom/google/common/collect/ImmutableMap$Builder;->put(Ljava/lang/Object;Ljava/lang/Object;)Lcom/google/common/collect/ImmutableMap$Builder;
+    08ae..08b2  const/16  v0, #0x450c
+    08b2..08b8  invoke-static  {v0}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+    08b8..08ba  move-result-object  v1
+    08ba..08be  const/16  v0, #0x18
+    08be..08c4  invoke-static  {v0}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+    08c4..08c6  move-result-object  v45
+    08c6..08ca  move-object/from16  v0, v45
+    08ca..08d0  invoke-virtual  {v13, v1, v0}, Lcom/google/common/collect/ImmutableMap$Builder;->put(Ljava/lang/Object;Ljava/lang/Object;)Lcom/google/common/collect/ImmutableMap$Builder;
+    08d0..08d6  const  v0, #0x848b
+    08d6..08dc  invoke-static  {v0}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+    08dc..08de  move-result-object  v1
+    08de..08e2  const/16  v0, #0xc8
+    08e2..08e8  invoke-static  {v0}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+    08e8..08ea  move-result-object  v18
+    08ea..08ee  move-object/from16  v0, v18
+    08ee..08f4  invoke-virtual  {v13, v1, v0}, Lcom/google/common/collect/ImmutableMap$Builder;->put(Ljava/lang/Object;Ljava/lang/Object;)Lcom/google/common/collect/ImmutableMap$Builder;
+    08f4..08fa  const  v0, #0x9db1
+    08fa..0900  invoke-static  {v0}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+    0900..0902  move-result-object  v1
+    0902..0906  const/16  v0, #0x9
+    0906..090c  invoke-static  {v0}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+    090c..090e  move-result-object  v0
+    090e..0914  invoke-virtual  {v13, v1, v0}, Lcom/google/common/collect/ImmutableMap$Builder;->put(Ljava/lang/Object;Ljava/lang/Object;)Lcom/google/common/collect/ImmutableMap$Builder;
+    0914..0918  const/16  v0, #0x4fd4
+    0918..091e  invoke-static  {v0}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+    091e..0920  move-result-object  v1
+    0920..0924  move-object/from16  v0, v27
+    0924..092a  invoke-virtual  {v13, v1, v0}, Lcom/google/common/collect/ImmutableMap$Builder;->put(Ljava/lang/Object;Ljava/lang/Object;)Lcom/google/common/collect/ImmutableMap$Builder;
+    092a..092e  const/16  v0, #0xbc9
+    092e..0934  invoke-static  {v0}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+    0934..0936  move-result-object  v0
+    0936..093c  invoke-virtual  {v13, v0, v7}, Lcom/google/common/collect/ImmutableMap$Builder;->put(Ljava/lang/Object;Ljava/lang/Object;)Lcom/google/common/collect/ImmutableMap$Builder;
+    093c..0940  const/16  v0, #0x677
+    0940..0946  invoke-static  {v0}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+    0946..0948  move-result-object  v0
+    0948..094e  invoke-virtual  {v13, v0, v4}, Lcom/google/common/collect/ImmutableMap$Builder;->put(Ljava/lang/Object;Ljava/lang/Object;)Lcom/google/common/collect/ImmutableMap$Builder;
+    094e..0952  const/16  v0, #0x17a1
+    0952..0958  invoke-static  {v0}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+    0958..095a  move-result-object  v0
+    095a..0960  invoke-virtual  {v13, v0, v14}, Lcom/google/common/collect/ImmutableMap$Builder;->put(Ljava/lang/Object;Ljava/lang/Object;)Lcom/google/common/collect/ImmutableMap$Builder;
+    0960..0964  const/16  v0, #0x17a2
+    0964..096a  invoke-static  {v0}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+    096a..096c  move-result-object  v0
+    096c..0972  invoke-virtual  {v13, v0, v4}, Lcom/google/common/collect/ImmutableMap$Builder;->put(Ljava/lang/Object;Ljava/lang/Object;)Lcom/google/common/collect/ImmutableMap$Builder;
+    0972..0976  const/16  v0, #0x1278
+    0976..097c  invoke-static  {v0}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+    097c..097e  move-result-object  v1
+    097e..0982  const/16  v0, #0x400
+    0982..0988  invoke-static  {v0}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+    0988..098a  move-result-object  v53
+    098a..098e  move-object/from16  v0, v53
+    098e..0994  invoke-virtual  {v13, v1, v0}, Lcom/google/common/collect/ImmutableMap$Builder;->put(Ljava/lang/Object;Ljava/lang/Object;)Lcom/google/common/collect/ImmutableMap$Builder;
+    0994..0998  const/16  v0, #0xcbb
+    0998..099e  invoke-static  {v0}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+    099e..09a0  move-result-object  v0
+    09a0..09a6  invoke-virtual  {v13, v0, v14}, Lcom/google/common/collect/ImmutableMap$Builder;->put(Ljava/lang/Object;Ljava/lang/Object;)Lcom/google/common/collect/ImmutableMap$Builder;
+    09a6..09aa  const/16  v0, #0x1f7e
+    09aa..09b0  invoke-static  {v0}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+    09b0..09b2  move-result-object  v0
+    09b2..09b8  invoke-virtual  {v13, v0, v12}, Lcom/google/common/collect/ImmutableMap$Builder;->put(Ljava/lang/Object;Ljava/lang/Object;)Lcom/google/common/collect/ImmutableMap$Builder;
+    09b8..09bc  const/16  v0, #0x4d6
+    09bc..09c2  invoke-static  {v0}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+    09c2..09c4  move-result-object  v0
+    09c4..09ca  invoke-virtual  {v13, v0, v3}, Lcom/google/common/collect/ImmutableMap$Builder;->put(Ljava/lang/Object;Ljava/lang/Object;)Lcom/google/common/collect/ImmutableMap$Builder;

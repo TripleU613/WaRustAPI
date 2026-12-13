@@ -78,118 +78,118 @@ pub(super) fn valid(value: &str) -> bool {
 
 /// Read saved groups and association-only sibling records. Does not ingest pending actions.
 pub fn communities(store: &ProtocolStore) -> Result<CommunityIndex> {
-    store.read(|tx| {
-        let rows = tx.fold_checkpoints(b"group:", BTreeMap::new(), |mut rows, k, bytes| {
-            let row: Row = serde_json::from_slice(bytes)
-                .map_err(|_| invalid("invalid saved community row"))?;
-            if k != key(&row.jid).as_bytes() || !valid(&row.jid) {
-                return Err(invalid("invalid saved community identity"));
+    store.read(communities_in)
+}
+
+pub(super) fn communities_in(tx: &crate::store::ReadTx<'_>) -> Result<CommunityIndex> {
+    let rows = tx.fold_checkpoints(b"group:", BTreeMap::new(), |mut rows, k, bytes| {
+        let row: Row =
+            serde_json::from_slice(bytes).map_err(|_| invalid("invalid saved community row"))?;
+        if k != key(&row.jid).as_bytes() || !valid(&row.jid) {
+            return Err(invalid("invalid saved community identity"));
+        }
+        if row.deactivation != Some(super::GroupDeactivation::ParentDeleted) {
+            rows.insert(row.jid.clone(), row);
+        }
+        Ok(rows)
+    })?;
+    // A sibling notification can precede a full snapshot. Project only
+    // the type-2 association here, never a routing or membership record.
+    let rows = tx.fold_checkpoints(
+        super::links::PREFIX.as_bytes(),
+        rows,
+        |mut rows, k, bytes| {
+            let jid = std::str::from_utf8(k)
+                .ok()
+                .and_then(|k| k.strip_prefix(super::links::PREFIX))
+                .filter(|id| valid(id))
+                .ok_or_else(|| invalid("invalid saved sibling key"))?;
+            let parent: String = serde_json::from_slice(bytes)
+                .map_err(|_| invalid("invalid saved sibling parent"))?;
+            if !valid(&parent) || jid == parent {
+                return Err(invalid("invalid saved sibling link"));
             }
-            if row.deactivation != Some(super::GroupDeactivation::ParentDeleted) {
-                rows.insert(row.jid.clone(), row);
+            if rows.get(jid).is_none_or(|r| r.group_type.is_none()) {
+                rows.insert(
+                    jid.to_owned(),
+                    Row {
+                        jid: jid.to_owned(),
+                        deactivation: None,
+                        group_type: Some(GroupType::LinkedSubgroup),
+                        settings: None,
+                        linked_parent: Some(parent),
+                    },
+                );
             }
             Ok(rows)
-        })?;
-        // A sibling notification can precede a full snapshot. Project only
-        // the type-2 association here, never a routing or membership record.
-        let rows = tx.fold_checkpoints(
-            super::links::PREFIX.as_bytes(),
-            rows,
-            |mut rows, k, bytes| {
-                let jid = std::str::from_utf8(k)
-                    .ok()
-                    .and_then(|k| k.strip_prefix(super::links::PREFIX))
-                    .filter(|id| valid(id))
-                    .ok_or_else(|| invalid("invalid saved sibling key"))?;
-                let parent: String = serde_json::from_slice(bytes)
-                    .map_err(|_| invalid("invalid saved sibling parent"))?;
-                if !valid(&parent) || jid == parent {
-                    return Err(invalid("invalid saved sibling link"));
-                }
-                if rows.get(jid).is_none_or(|r| r.group_type.is_none()) {
-                    rows.insert(
-                        jid.to_owned(),
-                        Row {
-                            jid: jid.to_owned(),
-                            deactivation: None,
-                            group_type: Some(GroupType::LinkedSubgroup),
-                            settings: None,
-                            linked_parent: Some(parent),
-                        },
-                    );
-                }
-                Ok(rows)
-            },
-        )?;
-        let mut parents = BTreeMap::new();
-        let mut unresolved = Vec::new();
-        let mut unclassified = 0;
-        // APK 2.26.37.71 ADs.A01 classifies first. A03 extracts the link
-        // independently. A parent with a stray linked_parent remains a root.
-        for (jid, row) in &rows {
-            match row.group_type {
-                Some(GroupType::Parent) => {
-                    parents.insert(
-                        jid.clone(),
-                        Community {
-                            jid: jid.clone(),
-                            settings: row.settings,
-                            children: Vec::new(),
-                        },
-                    );
-                }
-                None => unclassified += 1,
-                _ => {}
+        },
+    )?;
+    let mut parents = BTreeMap::new();
+    let mut unresolved = Vec::new();
+    let mut unclassified = 0;
+    // APK 2.26.37.71 ADs.A01 classifies first. A03 extracts the link
+    // independently. A parent with a stray linked_parent remains a root.
+    for (jid, row) in &rows {
+        match row.group_type {
+            Some(GroupType::Parent) => {
+                parents.insert(
+                    jid.clone(),
+                    Community {
+                        jid: jid.clone(),
+                        settings: row.settings,
+                        children: Vec::new(),
+                    },
+                );
             }
+            None => unclassified += 1,
+            _ => {}
         }
-        for (jid, row) in &rows {
-            let Some(
-                group_type @ (GroupType::LinkedSubgroup
-                | GroupType::DefaultSubgroup
-                | GroupType::GeneralChat),
-            ) = (match row.group_type {
-                Some(GroupType::Ordinary) if row.linked_parent.is_some() => {
-                    Some(GroupType::LinkedSubgroup)
-                }
-                other => other,
-            })
-            else {
-                continue;
-            };
-            let child = CommunityChild {
-                jid: jid.clone(),
-                settings: row.settings,
-                group_type,
-            };
-            let linked_parent = row.linked_parent.as_ref().filter(|s| valid(s));
-            let reason = match linked_parent {
-                None => LinkIssue::MissingAddress,
-                Some(id) if id == jid => LinkIssue::SelfLink,
-                Some(id) => {
-                    if let Some(parent) = parents.get_mut(id) {
-                        parent.children.push(child);
-                        continue;
-                    }
-                    match rows.get(id) {
-                        None => LinkIssue::MissingSnapshot,
-                        Some(parent) if parent.group_type.is_none() => {
-                            LinkIssue::UnclassifiedParent
-                        }
-                        Some(_) => LinkIssue::NotParent,
-                    }
-                }
-            };
-            unresolved.push(UnresolvedLink {
-                child,
-                linked_parent: linked_parent.cloned(),
-                reason,
-            });
-        }
-        Ok(CommunityIndex {
-            parents: parents.into_values().collect(),
-            unresolved,
-            unclassified,
+    }
+    for (jid, row) in &rows {
+        let Some(
+            group_type @ (GroupType::LinkedSubgroup
+            | GroupType::DefaultSubgroup
+            | GroupType::GeneralChat),
+        ) = (match row.group_type {
+            Some(GroupType::Ordinary) if row.linked_parent.is_some() => {
+                Some(GroupType::LinkedSubgroup)
+            }
+            other => other,
         })
+        else {
+            continue;
+        };
+        let child = CommunityChild {
+            jid: jid.clone(),
+            settings: row.settings,
+            group_type,
+        };
+        let linked_parent = row.linked_parent.as_ref().filter(|s| valid(s));
+        let reason = match linked_parent {
+            None => LinkIssue::MissingAddress,
+            Some(id) if id == jid => LinkIssue::SelfLink,
+            Some(id) => {
+                if let Some(parent) = parents.get_mut(id) {
+                    parent.children.push(child);
+                    continue;
+                }
+                match rows.get(id) {
+                    None => LinkIssue::MissingSnapshot,
+                    Some(parent) if parent.group_type.is_none() => LinkIssue::UnclassifiedParent,
+                    Some(_) => LinkIssue::NotParent,
+                }
+            }
+        };
+        unresolved.push(UnresolvedLink {
+            child,
+            linked_parent: linked_parent.cloned(),
+            reason,
+        });
+    }
+    Ok(CommunityIndex {
+        parents: parents.into_values().collect(),
+        unresolved,
+        unclassified,
     })
 }
 

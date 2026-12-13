@@ -1,0 +1,29 @@
+# APK-derived structural disassembly: Lcom/whatsapp/community/product/membersuggestedgroups/MemberSuggestedGroupsManagementViewModel;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A05(VL) flags=0x19 registers=6
+  # full signature: Lcom/whatsapp/community/product/membersuggestedgroups/MemberSuggestedGroupsManagementViewModel;->A05(Lcom/whatsapp/community/product/membersuggestedgroups/MemberSuggestedGroupsManagementViewModel;)V
+  0000..0004 op=54 iget-object v4, v5, Lcom/whatsapp/community/product/membersuggestedgroups/MemberSuggestedGroupsManagementViewModel;->A0M:LX/0J8;
+  0004..000a op=72 invoke-interface {v4}, LX/0J8;->getValue()Ljava/lang/Object;
+  000a..000c op=0c move-result-object v3
+  000c..0010 op=54 iget-object v1, v5, Lcom/whatsapp/community/product/membersuggestedgroups/MemberSuggestedGroupsManagementViewModel;->A04:LX/0jY;
+  0010..0014 op=54 iget-object v0, v5, Lcom/whatsapp/community/product/membersuggestedgroups/MemberSuggestedGroupsManagementViewModel;->A06:LX/1bc;
+  0014..001a op=6e invoke-virtual {v1, v0}, LX/0jY;->A02(LX/1bc;)I
+  001a..001c op=0a move-result v0
+  001c..0022 op=71 invoke-static {v0}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+  0022..0024 op=0c move-result-object v2
+  0024..0028 op=54 iget-object v1, v1, LX/0jY;->A0A:LX/08Y;
+  0028..002c op=13 const/16 v0, #0x4d6
+  002c..0032 op=6e invoke-virtual {v1, v0}, LX/00E;->A0a(I)I
+  0032..0034 op=0a move-result v0
+  0034..0038 op=d8 add-int/lit8 v0, v0, #0x1
+  0038..003e op=71 invoke-static {v2, v0}, LX/2L9;->A12(Ljava/lang/Object;I)LX/08T;
+  003e..0040 op=0c move-result-object v0
+  0040..0046 op=72 invoke-interface {v4, v3, v0}, LX/0J8;->AHp(Ljava/lang/Object;Ljava/lang/Object;)Z
+  0046..0048 op=0a move-result v0
+  0048..004c op=38 if-eqz v0, -0x22
+  004c..004e op=0e return-void
+  # exception table: 0 try range(s)
+.end method

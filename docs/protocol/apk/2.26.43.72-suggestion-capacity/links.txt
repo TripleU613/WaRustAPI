@@ -1,0 +1,20 @@
+# APK-derived structural disassembly: LX/0ja;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A04(LL) flags=0x11 registers=4
+  # full signature: LX/0ja;->A04(LX/1bc;)Ljava/util/HashSet;
+  0000..0006 op=6e invoke-virtual {v2}, LX/0ja;->A05()V
+  0006..000a op=22 new-instance v1, Ljava/util/HashSet;
+  000a..0010 op=70 invoke-direct {v1}, Ljava/util/HashSet;-><init>()V
+  0010..0014 op=54 iget-object v0, v2, LX/0ja;->A01:Ljava/util/concurrent/ConcurrentHashMap;
+  0014..001a op=6e invoke-virtual {v0, v3}, Ljava/util/AbstractMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
+  001a..001c op=0c move-result-object v0
+  001c..0020 op=1f check-cast v0, LX/84B;
+  0020..0024 op=38 if-eqz v0, +0x7
+  0024..0028 op=54 iget-object v0, v0, LX/84B;->A02:Ljava/util/Set;
+  0028..002e op=6e invoke-virtual {v1, v0}, Ljava/util/AbstractCollection;->addAll(Ljava/util/Collection;)Z
+  002e..0030 op=11 return-object v1
+  # exception table: 0 try range(s)
+.end method

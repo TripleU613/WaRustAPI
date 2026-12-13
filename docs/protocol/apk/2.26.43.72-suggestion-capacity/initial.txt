@@ -1,0 +1,99 @@
+# APK-derived structural disassembly: Lcom/whatsapp/community/product/membersuggestedgroups/MemberSuggestedGroupsManagementViewModel;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method <init>(VL) flags=0x10001 registers=8
+  # full signature: Lcom/whatsapp/community/product/membersuggestedgroups/MemberSuggestedGroupsManagementViewModel;-><init>(LX/1bc;)V
+  0000..0002 op=12 const/4 v3, #0x0
+  0002..0008 op=71 invoke-static {v7, v3}, LX/00l;->A09(Ljava/lang/Object;I)V
+  0008..000e op=70 invoke-direct {v6}, LX/0LW;-><init>()V
+  000e..0012 op=5b iput-object v7, v6, Lcom/whatsapp/community/product/membersuggestedgroups/MemberSuggestedGroupsManagementViewModel;->A06:LX/1bc;
+  0012..0018 op=71 invoke-static {}, LX/2LC;->A1F()LX/023;
+  0018..001a op=0c move-result-object v0
+  001a..001e op=5b iput-object v0, v6, Lcom/whatsapp/community/product/membersuggestedgroups/MemberSuggestedGroupsManagementViewModel;->A08:LX/023;
+  001e..0022 op=13 const/16 v0, #0x933
+  0022..0028 op=71 invoke-static {v0}, LX/00D;->A02(I)Ljava/lang/Object;
+  0028..002a op=0c move-result-object v4
+  002a..002e op=1f check-cast v4, LX/1TM;
+  002e..0032 op=5b iput-object v4, v6, Lcom/whatsapp/community/product/membersuggestedgroups/MemberSuggestedGroupsManagementViewModel;->A0J:LX/1TM;
+  0032..0036 op=13 const/16 v0, #0x93c
+  0036..003c op=71 invoke-static {v0}, LX/05d;->A00(I)LX/05a;
+  003c..003e op=0c move-result-object v0
+  003e..0042 op=5b iput-object v0, v6, Lcom/whatsapp/community/product/membersuggestedgroups/MemberSuggestedGroupsManagementViewModel;->A03:LX/05a;
+  0042..0046 op=13 const/16 v0, #0x10fb
+  0046..004c op=71 invoke-static {v0}, LX/00D;->A02(I)Ljava/lang/Object;
+  004c..004e op=0c move-result-object v0
+  004e..0052 op=1f check-cast v0, LX/0hb;
+  0052..0056 op=5b iput-object v0, v6, Lcom/whatsapp/community/product/membersuggestedgroups/MemberSuggestedGroupsManagementViewModel;->A07:LX/0hb;
+  0056..005c op=71 invoke-static {}, LX/2L9;->A0a()LX/09F;
+  005c..005e op=0c move-result-object v0
+  005e..0062 op=5b iput-object v0, v6, Lcom/whatsapp/community/product/membersuggestedgroups/MemberSuggestedGroupsManagementViewModel;->A0L:LX/09F;
+  0062..0068 op=71 invoke-static {}, LX/2L9;->A0U()LX/0Fy;
+  0068..006a op=0c move-result-object v0
+  006a..006e op=5b iput-object v0, v6, Lcom/whatsapp/community/product/membersuggestedgroups/MemberSuggestedGroupsManagementViewModel;->A05:LX/0Fy;
+  006e..0074 op=71 invoke-static {}, LX/2L7;->A07()LX/05a;
+  0074..0076 op=0c move-result-object v0
+  0076..007a op=5b iput-object v0, v6, Lcom/whatsapp/community/product/membersuggestedgroups/MemberSuggestedGroupsManagementViewModel;->A01:LX/05a;
+  007a..007e op=13 const/16 v0, #0xf7e
+  007e..0084 op=71 invoke-static {v0}, LX/00D;->A02(I)Ljava/lang/Object;
+  0084..0086 op=0c move-result-object v2
+  0086..008a op=1f check-cast v2, LX/1TP;
+  008a..008e op=5b iput-object v2, v6, Lcom/whatsapp/community/product/membersuggestedgroups/MemberSuggestedGroupsManagementViewModel;->A0K:LX/1TP;
+  008e..0094 op=71 invoke-static {}, LX/2L7;->A0V()LX/05a;
+  0094..0096 op=0c move-result-object v0
+  0096..009a op=5b iput-object v0, v6, Lcom/whatsapp/community/product/membersuggestedgroups/MemberSuggestedGroupsManagementViewModel;->A02:LX/05a;
+  009a..009e op=13 const/16 v0, #0x932
+  009e..00a4 op=71 invoke-static {v0}, LX/00D;->A02(I)Ljava/lang/Object;
+  00a4..00a6 op=0c move-result-object v1
+  00a6..00aa op=1f check-cast v1, LX/0jY;
+  00aa..00ae op=5b iput-object v1, v6, Lcom/whatsapp/community/product/membersuggestedgroups/MemberSuggestedGroupsManagementViewModel;->A04:LX/0jY;
+  00ae..00b2 op=62 sget-object v0, LX/01k;->A00:LX/01k;
+  00b2..00b8 op=71 invoke-static {v0}, LX/0J0;->A00(Ljava/lang/Object;)LX/0JA;
+  00b8..00ba op=0c move-result-object v0
+  00ba..00be op=5b iput-object v0, v6, Lcom/whatsapp/community/product/membersuggestedgroups/MemberSuggestedGroupsManagementViewModel;->A0N:LX/0J8;
+  00be..00c2 op=5b iput-object v0, v6, Lcom/whatsapp/community/product/membersuggestedgroups/MemberSuggestedGroupsManagementViewModel;->A0F:LX/0J5;
+  00c2..00c4 op=12 const/4 v0, #0xff (-1)
+  00c4..00c8 op=59 iput v0, v6, Lcom/whatsapp/community/product/membersuggestedgroups/MemberSuggestedGroupsManagementViewModel;->A00:I
+  00c8..00ce op=71 invoke-static {v3}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+  00ce..00d0 op=0c move-result-object v5
+  00d0..00d4 op=54 iget-object v1, v1, LX/0jY;->A0A:LX/08Y;
+  00d4..00d8 op=13 const/16 v0, #0x4d6
+  00d8..00de op=6e invoke-virtual {v1, v0}, LX/00E;->A0a(I)I
+  00de..00e0 op=0a move-result v0
+  00e0..00e4 op=d8 add-int/lit8 v0, v0, #0x1
+  00e4..00ea op=71 invoke-static {v5, v0}, LX/2L9;->A12(Ljava/lang/Object;I)LX/08T;
+  00ea..00ec op=0c move-result-object v0
+  00ec..00f2 op=71 invoke-static {v0}, LX/2L6;->A1U(Ljava/lang/Object;)LX/0JA;
+  00f2..00f4 op=0c move-result-object v0
+  00f4..00f8 op=5b iput-object v0, v6, Lcom/whatsapp/community/product/membersuggestedgroups/MemberSuggestedGroupsManagementViewModel;->A0M:LX/0J8;
+  00f8..00fc op=5b iput-object v0, v6, Lcom/whatsapp/community/product/membersuggestedgroups/MemberSuggestedGroupsManagementViewModel;->A0E:LX/0J5;
+  00fc..00fe op=12 const/4 v1, #0x0
+  00fe..0102 op=22 new-instance v0, LX/17D;
+  0102..0108 op=70 invoke-direct {v0, v1, v3}, LX/17D;-><init>(Lkotlin/jvm/functions/Function1;I)V
+  0108..010c op=5b iput-object v0, v6, Lcom/whatsapp/community/product/membersuggestedgroups/MemberSuggestedGroupsManagementViewModel;->A09:LX/17B;
+  010c..0112 op=71 invoke-static {v0}, LX/18M;->A01(LX/17A;)LX/DEo;
+  0112..0114 op=0c move-result-object v0
+  0114..0118 op=5b iput-object v0, v6, Lcom/whatsapp/community/product/membersuggestedgroups/MemberSuggestedGroupsManagementViewModel;->A0A:LX/0J3;
+  0118..011c op=62 sget-object v0, LX/7dT;->A03:LX/7dT;
+  011c..0122 op=71 invoke-static {v0}, LX/2L6;->A1U(Ljava/lang/Object;)LX/0JA;
+  0122..0124 op=0c move-result-object v0
+  0124..0128 op=5b iput-object v0, v6, Lcom/whatsapp/community/product/membersuggestedgroups/MemberSuggestedGroupsManagementViewModel;->A0C:LX/0J8;
+  0128..012c op=5b iput-object v0, v6, Lcom/whatsapp/community/product/membersuggestedgroups/MemberSuggestedGroupsManagementViewModel;->A0G:LX/0J5;
+  012c..0130 op=62 sget-object v0, LX/2wH;->A02:LX/2wH;
+  0130..0136 op=71 invoke-static {v0}, LX/2L6;->A1U(Ljava/lang/Object;)LX/0JA;
+  0136..0138 op=0c move-result-object v0
+  0138..013c op=5b iput-object v0, v6, Lcom/whatsapp/community/product/membersuggestedgroups/MemberSuggestedGroupsManagementViewModel;->A0B:LX/0J8;
+  013c..0140 op=5b iput-object v0, v6, Lcom/whatsapp/community/product/membersuggestedgroups/MemberSuggestedGroupsManagementViewModel;->A0D:LX/0J5;
+  0140..0142 op=12 const/4 v0, #0x7
+  0142..0146 op=22 new-instance v1, LX/8HV;
+  0146..014c op=70 invoke-direct {v1, v6, v0}, LX/8HV;-><init>(Ljava/lang/Object;I)V
+  014c..0150 op=5b iput-object v1, v6, Lcom/whatsapp/community/product/membersuggestedgroups/MemberSuggestedGroupsManagementViewModel;->A0I:LX/8HV;
+  0150..0154 op=22 new-instance v0, LX/3WF;
+  0154..015a op=70 invoke-direct {v0, v6, v3}, LX/3WF;-><init>(Ljava/lang/Object;I)V
+  015a..015e op=5b iput-object v0, v6, Lcom/whatsapp/community/product/membersuggestedgroups/MemberSuggestedGroupsManagementViewModel;->A0H:LX/3WF;
+  015e..0164 op=6e invoke-virtual {v4, v6, v1}, LX/07o;->A0G(LX/0LW;Ljava/lang/Object;)V
+  0164..016a op=6e invoke-virtual {v2, v6, v0}, LX/07o;->A0G(LX/0LW;Ljava/lang/Object;)V
+  016a..016c op=0e return-void
+  # exception table: 0 try range(s)
+.end method

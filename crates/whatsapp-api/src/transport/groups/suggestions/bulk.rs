@@ -1,5 +1,5 @@
 //! Android 2.26.43.72 management bulk selection and local dispatch decisions.
-use super::{Jid, ProtocolStore, Result, SuggestionManagement, invalid, suggestion_management};
+use super::{Jid, ProtocolStore, Result, SuggestionManagement, invalid, management_in};
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeMap;
 
@@ -23,7 +23,7 @@ pub struct SuggestionBulkInput {
     pub action: SuggestionAction,
     /// Simulated result of 07p.A0T. No connectivity check is performed.
     pub available: bool,
-    /// Current and maximum counts from the A0E pair, required for approval.
+    /// Optional current and maximum counts overriding saved links and configuration.
     pub capacity: Option<[i32; 2]>,
     /// Whether the partial-capacity prompt has been accepted.
     #[serde(default)]
@@ -78,6 +78,49 @@ impl std::fmt::Debug for SuggestionTarget {
     }
 }
 
+/// Origin of the limit used for the local approval decision.
+#[derive(Debug, Copy, Clone, PartialEq, Eq, Serialize)]
+#[serde(rename_all = "snake_case")]
+pub enum SuggestionCapacitySource {
+    /// Explicit current and maximum pair.
+    Override,
+    /// Saved group links and settled configuration property 1238.
+    SavedProperty,
+    /// Saved group links and the bundled Android default.
+    ApkDefault,
+}
+
+fn saved_capacity(
+    tx: &crate::store::ReadTx<'_>,
+    parent: &Jid,
+) -> Result<([i32; 2], SuggestionCapacitySource)> {
+    // 0jY.A02 takes the size of 0ja.A04's parent-scoped set. Our local
+    // projection may lack links that have not arrived on this client.
+    let index = super::super::community::communities_in(tx)?;
+    let id = parent.to_string();
+    let used = index
+        .parents
+        .iter()
+        .find(|p| p.jid == id)
+        .ok_or_else(|| invalid("missing community snapshot for suggestion capacity"))?
+        .children
+        .len();
+    let used = i32::try_from(used).map_err(|_| invalid("too many saved subgroups"))?;
+    // ManagementViewModel.A05 0028..0038 adds one to 0x4d6.
+    // 08Y.A0Q boxes 100 in v3 at 0876..0882 and stores it at 09c4.
+    let (base, source) = match crate::transport::abprops::property_value_in(tx, 0x4d6)? {
+        Some(v) => (v, SuggestionCapacitySource::SavedProperty),
+        None => (100, SuggestionCapacitySource::ApkDefault),
+    };
+    if base < 0 {
+        return Err(invalid("negative suggestion group limit"));
+    }
+    let limit = base
+        .checked_add(1)
+        .ok_or_else(|| invalid("suggestion group limit overflow"))?;
+    Ok(([used, limit], source))
+}
+
 /// A local decision. JSON targets include private JIDs.
 #[derive(Debug, Serialize)]
 pub struct SuggestionBulkPreview {
@@ -87,6 +130,10 @@ pub struct SuggestionBulkPreview {
     pub decision: SuggestionDecision,
     /// Number of eligible rows before availability and role checks.
     pub eligible: usize,
+    /// Current and maximum group counts when approval reached the capacity check.
+    pub capacity: Option<[i32; 2]>,
+    /// How the capacity was obtained.
+    pub capacity_source: Option<SuggestionCapacitySource>,
     /// Available places in the 2hO confirmation prompt.
     pub remaining: Option<i32>,
     /// Ordered selection, empty unless selected.
@@ -99,15 +146,19 @@ pub fn preview_suggestion_bulk(
     parent: &Jid,
     input: &SuggestionBulkInput,
 ) -> Result<Option<SuggestionBulkPreview>> {
-    let Some(view) = suggestion_management(store, parent)? else {
-        return Ok(None);
-    };
-    evaluate(view, input).map(Some)
+    parent.require_group_id()?;
+    store.read(|tx| {
+        let Some(view) = management_in(tx, parent)? else {
+            return Ok(None);
+        };
+        evaluate_with(view, input, || saved_capacity(tx, parent)).map(Some)
+    })
 }
 
-fn evaluate(
+fn evaluate_with(
     view: SuggestionManagement,
     input: &SuggestionBulkInput,
+    resolve: impl FnOnce() -> Result<([i32; 2], SuggestionCapacitySource)>,
 ) -> Result<SuggestionBulkPreview> {
     use SuggestionDecision::*;
     let action = input.action;
@@ -123,6 +174,8 @@ fn evaluate(
         action,
         decision: Empty,
         eligible: rows.len(),
+        capacity: None,
+        capacity_source: None,
         remaining: None,
         targets: Vec::new(),
     };
@@ -139,9 +192,12 @@ fn evaluate(
         return Ok(result);
     }
     if action == SuggestionAction::Approve {
-        let [used, limit] = input
-            .capacity
-            .ok_or_else(|| invalid("approval preview needs capacity"))?;
+        let ([used, limit], source) = match input.capacity {
+            Some(pair) => (pair, SuggestionCapacitySource::Override),
+            None => resolve()?,
+        };
+        result.capacity = Some([used, limit]);
+        result.capacity_source = Some(source);
         if used < 0 || limit < 0 {
             return Err(invalid("invalid suggestion capacity"));
         }
@@ -179,6 +235,12 @@ mod tests {
     use super::*;
     use SuggestionAction::*;
     use SuggestionDecision::*;
+    fn evaluate(
+        view: SuggestionManagement,
+        input: &SuggestionBulkInput,
+    ) -> Result<SuggestionBulkPreview> {
+        evaluate_with(view, input, || Err(invalid("no saved test capacity")))
+    }
     fn view(admin: bool) -> SuggestionManagement {
         let row = |id: &str, creator: &str, existing| SuggestedGroup {
             parent: "901@g.us".into(),
