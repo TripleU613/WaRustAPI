@@ -31,7 +31,7 @@ control media access. Rust struct literals for MediaReference now require
 the album field. Set it to None for outgoing references.
 
 **Unknown.** Live Android behavior for late parents, alias changes, item
-order outside the loaded list and deleted children. No retroactive grouping or album sending.
+order outside the loaded list and deleted children. No mutation of prior events or album sending.
 Tests use independently encoded association fields, reopen the store,
 replay each child and check access through its original media selector.
 
@@ -75,7 +75,25 @@ AlbumView.from_journal orders supplied linked events by the full unsigned
 cursor, scopes by header account and generation, and reconciles matching
 deletions, revocations and chat clears. A removed header yields no view.
 The caller must supply complete history, including removals. This read-only
-local policy does not rewrite stored events or recover unlinked children.
+local policy does not rewrite stored events or infer missing declarations.
 
 **Unknown.** Exact Android deletion timing, alternative insertion paths,
 late header reconciliation and alias changes.
+
+## Late headers in a local journal
+
+**Confirmed, Android 2.26.43.72.** [FZm.ACi](apk/2.26.43.72-album-links/FZm-ACi.txt)
+skips the relationship when the parent lacks a saved row. [FZm.CxS](apk/2.26.43.72-album-assembly/scope.txt)
+checks the chat and author. **Unknown.** Whether Android revisits a child
+after a later header commit.
+
+**Local policy, tested offline.** When no decrypted parent is available,
+an otherwise eligible non-expiring image or video can retain a pending
+parent ID and index after the same association and address checks.
+MediaReference.album remains absent. AlbumView.from_journal requires a
+later non-expiring album header from the same account, generation, chat,
+direction and sender contact. Clears, deletions and revocations still apply.
+The unscoped assemble helper ignores pending declarations. Existing events
+without that field stay standalone. Neither the sealed selector nor the
+original event changes. Tests reopen direct and group stores before and
+after header arrival and compare the original event.

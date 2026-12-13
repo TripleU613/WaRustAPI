@@ -4280,7 +4280,7 @@ mod tests {
         };
         let peer = Jid::parse("15555550100@s.whatsapp.net").unwrap();
         let group = Jid::parse("120363000000000001@g.us").unwrap();
-        for case in 0..13 {
+        for case in 0..14 {
             let dir = tempfile::tempdir().unwrap();
             let open = || {
                 ProtocolStore::open(OpenOptions {
@@ -4294,7 +4294,7 @@ mod tests {
                 .unwrap()
             };
             let db = open();
-            let group_chat = matches!(case, 1 | 2);
+            let group_chat = matches!(case, 1 | 2 | 13);
             let author = if case == 2 {
                 Jid::parse("15555550101@s.whatsapp.net").unwrap()
             } else {
@@ -4374,7 +4374,7 @@ mod tests {
             payload.extend(nested(35, &context));
             let child = b"received:album-child";
             db.write(|tx| {
-                if case != 9 {
+                if !matches!(case, 9 | 13) {
                     tx.put_json(
                         Table::Checkpoints,
                         key.as_bytes(),
@@ -4412,6 +4412,52 @@ mod tests {
             };
             assert!(reference_selector(&db, reference).is_ok());
             assert_eq!(reference.album.is_some(), case < 2, "case {case}");
+            assert_eq!(
+                m.pending_album.is_some(),
+                // Case 2 has a saved header under a different participant.
+                // No parent has been seen in this child's author scope.
+                matches!(case, 2 | 9 | 13),
+                "case {case}"
+            );
+            if let Some(pending) = &m.pending_album {
+                assert_eq!(pending.parent_id.as_str(), "A");
+                assert_eq!(pending.message_index, Some(0));
+                assert_eq!(format!("{pending:?}"), "PendingAlbum([redacted])");
+                db.write(|tx| {
+                    tx.put_json(
+                        Table::Checkpoints,
+                        key.as_bytes(),
+                        1,
+                        &serde_json::json!({"status":"decrypted","protobuf":header,"route":route}),
+                    )?;
+                    assert!(super::super::inbox_events::publish(
+                        tx,
+                        key.as_bytes(),
+                        &original,
+                        &header
+                    )?);
+                    Ok(())
+                })
+                .unwrap();
+                drop(db);
+                let db = open();
+                let history = db
+                    .read_events(&ConsumerId::new("album").unwrap(), EventCursor::START, 10)
+                    .unwrap();
+                assert_eq!(history.events.len(), 2);
+                assert_eq!(history.events[0], batch.events[0]);
+                assert!(reference_selector(&db, reference).is_ok());
+                if case == 2 {
+                    let view = crate::model::album::AlbumView::from_journal(
+                        &history.events[1],
+                        &history.events,
+                    )
+                    .unwrap();
+                    assert!(view.members.is_empty());
+                } else {
+                    check_late_header(&history.events[0], &history.events[1]);
+                }
+            }
             if let Some(a) = &reference.album {
                 assert_eq!(a.parent_id.as_str(), "A");
                 assert_eq!(a.message_index, (case == 0).then_some(0));
@@ -4428,6 +4474,76 @@ mod tests {
             }
         }
     }
+    fn check_late_header(child: &crate::sync::EventEnvelope, header: &crate::sync::EventEnvelope) {
+        use crate::{
+            model::{
+                album::AlbumView,
+                ids::{AccountId, EventCursor},
+                message::Direction,
+            },
+            sync::SyncEvent,
+        };
+        let SyncEvent::NewMessage(m) = &child.event else {
+            panic!()
+        };
+        let SyncEvent::NewMessage(h) = &header.event else {
+            panic!()
+        };
+        assert!(AlbumView::assemble(h, [(m, 0)]).unwrap().members.is_empty());
+        let view = AlbumView::from_journal(header, [header, child, child]).unwrap();
+        assert_eq!(view.members, vec![m]);
+        let empty = |row: &crate::sync::EventEnvelope| {
+            assert!(
+                AlbumView::from_journal(header, [row])
+                    .unwrap()
+                    .members
+                    .is_empty()
+            )
+        };
+        let mut other = child.clone();
+        other.account_id = AccountId::new("other").unwrap();
+        empty(&other);
+        other = child.clone();
+        other.account_generation.0 += 1;
+        empty(&other);
+        other = child.clone();
+        other.cursor = header.cursor.next();
+        empty(&other);
+        other = child.clone();
+        let SyncEvent::NewMessage(x) = &mut other.event else {
+            panic!()
+        };
+        x.key.direction = Direction::Outgoing;
+        empty(&other);
+        let mut expired = header.clone();
+        let SyncEvent::NewMessage(x) = &mut expired.event else {
+            panic!()
+        };
+        x.ephemerality.expiration_seconds = Some(60);
+        assert!(AlbumView::from_journal(&expired, [child]).is_none());
+        let mut cleared = child.clone();
+        cleared.event = SyncEvent::ChatCleared {
+            chat: m.key.chat.clone(),
+            cleared_at: child.committed_at,
+        };
+        let mut later = header.clone();
+        later.cursor = EventCursor(10);
+        cleared.cursor = EventCursor(9);
+        assert!(
+            AlbumView::from_journal(&later, [child, &cleared])
+                .unwrap()
+                .members
+                .is_empty()
+        );
+        cleared.event = SyncEvent::MessageDeleted(m.key.clone());
+        assert!(
+            AlbumView::from_journal(header, [child, &cleared])
+                .unwrap()
+                .members
+                .is_empty()
+        );
+    }
+
     fn check_album_history(
         row: &crate::sync::EventEnvelope,
         child: &crate::model::message::Message,

@@ -766,6 +766,10 @@ pub struct Message {
     pub observed_at: Timestamp,
     /// Content.
     pub content: MessageContent,
+    /// Unresolved sender declaration. Only a later journal header can
+    /// establish membership. This never grants access to the parent.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub pending_album: Option<Box<super::album::PendingAlbum>>,
     /// Private sender declarations for an admitted non-sticker attachment.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub media_display: Option<Box<MediaDisplay>>,

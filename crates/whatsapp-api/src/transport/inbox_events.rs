@@ -1177,6 +1177,7 @@ fn project(
         status_context,
         status_preview,
         media_display,
+        pending_album: None,
         sticker_display,
         selected_text,
         feature_eligibilities,

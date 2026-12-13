@@ -94,6 +94,18 @@ pub(super) fn attach(
         }
     }
     let Some(raw) = parent::load(tx, chat, actor, parent_id.as_str(), ours)? else {
+        // FZm.ACi requires a saved parent. Keep only the scoped DiF claim
+        // for a possible later journal match, never a verified reference.
+        if a.kind == 1
+            && matches!(message.content, MessageContent::Media { .. })
+            && !message.ephemerality.view_once
+            && message.ephemerality.expiration_seconds.is_none()
+        {
+            message.pending_album = Some(Box::new(crate::model::album::PendingAlbum {
+                parent_id,
+                message_index: a.index,
+            }));
+        }
         return Ok(());
     };
     let Ok(fields) = crate::signal::direct::payload_fields(&raw) else {

@@ -1761,7 +1761,7 @@
       "x-cli": null,
       "x-transport": ["library"],
       "x-live": false,
-      "description": "Build an account-generation scoped album from supplied events in unsigned cursor order. Apply chat clears, deletions and revocations. Requires complete history for complete removals."
+      "description": "Build an account-generation scoped album from supplied events in unsigned cursor order. Apply chat clears, deletions and revocations. Resolve scoped pending_album declarations only against later non-expiring headers. Requires complete history for complete removals."
     },
     {
       "symbol": "whatsapp_api::model::album::android_sort_id",
@@ -4674,6 +4674,16 @@
           }
         },
         "additionalProperties": false
+      },
+      "PendingAlbum": {
+        "type": "object",
+        "required": ["parent_id", "message_index"],
+        "properties": {
+          "parent_id": { "type": "string", "minLength": 1, "maxLength": 128 },
+          "message_index": { "type": ["integer", "null"], "format": "int32" }
+        },
+        "additionalProperties": false,
+        "description": "Optional private Message.pending_album declaration for media lacking a saved parent. No verified album link or download permission. Only AlbumView.from_journal resolves a later matching header."
       },
       "AlbumLink": {
         "type": "object",
@@ -13861,6 +13871,9 @@
         },
         "x-group-invitation-content": {
           "$ref": "#/components/schemas/GroupInvitationContent"
+        },
+        "x-pending-album": {
+          "$ref": "#/components/schemas/PendingAlbum"
         },
         "x-media-reference-album": {
           "$ref": "#/components/schemas/AlbumLink"

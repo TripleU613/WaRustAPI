@@ -2,6 +2,21 @@
 use super::message::{Album, MediaKind, Message, MessageContent, MessageKey};
 use std::collections::HashSet;
 
+/// Sender declaration for media observed before its album header.
+/// This is distinct from an established MediaReference.album relationship.
+#[derive(Clone, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
+pub struct PendingAlbum {
+    /// DiF parent identifier scoped to the enclosing chat and author.
+    pub parent_id: super::ids::MessageId,
+    /// Raw optional DiF index, independent of journal order.
+    pub message_index: Option<i32>,
+}
+impl std::fmt::Debug for PendingAlbum {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str("PendingAlbum([redacted])")
+    }
+}
+
 /// Android 2.26.43.72 MainMessageStore sort ID after successful insertion.
 /// Supply the actual inserted row, the optional requested row, 18U.A0l,
 /// 18U.A0A flags and the chat JID type. A conflicting row is an error
@@ -61,7 +76,10 @@ impl<'a> AlbumView<'a> {
         let SyncEvent::NewMessage(root) = &header.event else {
             return None;
         };
-        if !matches!(root.content, MessageContent::Album { .. }) {
+        if !matches!(root.content, MessageContent::Album { .. })
+            || root.ephemerality.view_once
+            || root.ephemerality.expiration_seconds.is_some()
+        {
             return None;
         }
         let mut cleared = None;
@@ -88,7 +106,7 @@ impl<'a> AlbumView<'a> {
                 }) if same_author(&root.key, key) => removed.push((row.cursor, &key.id)),
                 SyncEvent::NewMessage(m)
                     if same_author(&root.key, &m.key)
-                        && matches!(&m.content,MessageContent::Media{reference,..} if reference.album.as_ref().is_some_and(|a|a.parent_id==root.key.id)) =>
+                        && belongs(root, m, row.cursor < header.cursor) =>
                 {
                     members.push((row.cursor, m))
                 }
@@ -105,7 +123,7 @@ impl<'a> AlbumView<'a> {
         }
         // Preserve the full unsigned cursor range. Sort before deduplication.
         members.sort_by_key(|&(cursor, _)| cursor);
-        Self::assemble(
+        Self::collect_members(
             root,
             members.into_iter().filter_map(|(cursor, m)| {
                 (active(cursor) && !tombstones.contains(&m.key.id)).then_some((m, -1))
@@ -120,6 +138,18 @@ impl<'a> AlbumView<'a> {
         header: &'a Message,
         candidates: impl IntoIterator<Item = (&'a Message, i64)>,
     ) -> Option<Self> {
+        Self::collect_members(
+            header,
+            candidates
+                .into_iter()
+                .filter(|(m, _)| same_author(&header.key, &m.key) && belongs(header, m, false)),
+        )
+    }
+
+    fn collect_members(
+        header: &'a Message,
+        candidates: impl IntoIterator<Item = (&'a Message, i64)>,
+    ) -> Option<Self> {
         let MessageContent::Album { album, .. } = &header.content else {
             return None;
         };
@@ -128,21 +158,9 @@ impl<'a> AlbumView<'a> {
         let mut images = 0;
         let mut videos = 0;
         for (m, order) in candidates {
-            // FZm.CxS and 7vc.A00/A01 check chat and author. Compare
-            // user identities across devices without inferring aliases.
-            if !same_author(&header.key, &m.key) || m.key.id == header.key.id {
-                continue;
-            }
             let MessageContent::Media { reference, .. } = &m.content else {
                 continue;
             };
-            if !reference
-                .album
-                .as_ref()
-                .is_some_and(|link| link.parent_id == header.key.id)
-            {
-                continue;
-            }
             // FZm.CxT, F3O.A02/A04. GIF playback is type 13.
             match reference.kind {
                 MediaKind::Image if seen.insert(&m.key.id) => images += 1,
@@ -180,6 +198,27 @@ impl std::fmt::Debug for AlbumView<'_> {
     }
 }
 
+// Only from_journal can establish account, generation and relative cursor order.
+fn belongs(header: &Message, child: &Message, earlier: bool) -> bool {
+    let MessageContent::Media { reference, .. } = &child.content else {
+        return false;
+    };
+    if header.key.id == child.key.id {
+        return false;
+    }
+    if let Some(link) = &reference.album {
+        return link.parent_id == header.key.id;
+    }
+    earlier
+        && !child.ephemerality.view_once
+        && child.ephemerality.expiration_seconds.is_none()
+        && child
+            .pending_album
+            .as_ref()
+            .is_some_and(|pending| pending.parent_id == header.key.id)
+}
+
+// FZm.CxS and 7vc.A00/A01 check chat and author across devices.
 fn same_author(a: &MessageKey, b: &MessageKey) -> bool {
     a.chat == b.chat
         && a.direction == b.direction
