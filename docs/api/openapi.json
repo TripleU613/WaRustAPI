@@ -2560,6 +2560,55 @@
       "description": "Report the saved call clock path without exposing the timestamp."
     },
     {
+      "symbol": "whatsapp_api::model::call_log::CallHistoryDisplay::apply_removals",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Apply an in-memory display removal by four-part call key. Preserve remaining order and update current_key, a12, a13 and selection. Return removed_rows, refresh_selection, notify_empty and refresh_details. No stored history is deleted."
+    },
+    {
+      "symbol": "whatsapp_api::model::call_log::CallSelection::set_selected",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Include or exclude a borrowed local call snapshot from one account. Unknown equality or a nonlocal candidate returns null without mutation. Otherwise return whether the selection changed."
+    },
+    {
+      "symbol": "whatsapp_api::model::call_log::CallSelection::count",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Return the number of distinct selected local snapshots."
+    },
+    {
+      "symbol": "whatsapp_api::model::call_log::CallSelection::active",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Return whether at least one call is selected."
+    },
+    {
+      "symbol": "whatsapp_api::model::call_log::CallSelection::flags",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Compute selected and display_flag for a local call and the supplied EN5.A06 setting. Unknown membership returns null."
+    },
+    {
+      "symbol": "whatsapp_api::model::call_log::CallSelection::refresh",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Update the two display flags only when they change. Unknown membership preserves the prior flags and returns null."
+    },
+    {
+      "symbol": "whatsapp_api::model::call_log::CallHistoryRow::same_android_row",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Compare independent local cursor projections within one account. Missing inputs, invalid notification or silence prerequisites and matching links with omitted invitation data can leave equality unresolved. No database writes."
+    },
+    {
       "symbol": "whatsapp_api::model::call_log::CallHistoryRow::same_participant_map",
       "x-cli": null,
       "x-transport": ["library"],

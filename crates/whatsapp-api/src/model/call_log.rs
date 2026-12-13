@@ -1,5 +1,8 @@
 //! Private Android call log metadata, separate from local calling state.
+mod selection;
+pub use selection::{CallHistoryDisplay, CallRemovalEffects, CallSelection, CallSelectionFlags};
 mod clock;
+mod equality;
 pub use clock::{CallClock, CallTimeSource};
 mod duration;
 pub use duration::CallDurationLabels;
@@ -81,7 +84,7 @@ use super::{
 };
 
 /// Account-local lookup columns from Android 2.26.43.72 F5A and 0kd.A07.
-#[derive(Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Clone, PartialEq, Eq, Hash, Serialize, Deserialize)]
 pub struct CallHistoryKey {
     /// 0Nv.A0B prefixes the message ID.
     pub call_id: String,

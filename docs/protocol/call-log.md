@@ -832,3 +832,93 @@ local maps match. Wire candidates do not establish a local comparison.
 
 **Unknown.** This covers only the map component. Android also checks
 other row fields and includes link metadata that the local projection omits.
+
+## Local call row comparison
+
+**Confirmed in Android 2.26.43.72.** [DxN.equals](apk/2.26.43.72-call-participant-equality/row.txt)
+0024–0094 compares the local row ID, [four-part key](apk/2.26.43.72-call-row-equality/key.txt),
+timestamp, video flag, duration, transfer count and result. At 0094–0100
+it checks A0F notification mode, A06, group, A0L, offer silence reason and
+the participant map. [F1o.A00](apk/2.26.43.72-call-columns/read-call.txt)
+passes the final booleans as v29 through v32. The
+[DxN constructor](apk/2.26.43.72-call-columns/constructor.txt) receives
+those in v26 through v29. They represent video, constant false in A06,
+joinable and terminated by device switch.
+
+At 0100–0184 the comparison uses creator device, random ID,
+[link](apk/2.26.43.72-call-row-equality/link.txt), A09 display type,
+[reminder](apk/2.26.43.72-call-row-equality/reminder.txt), telecom UUID and
+the device-switch flag. The extra DxL join does not appear. Raw types 2
+and 3 can compare equal to 0 for video rows. The invitation string checked
+by Ejw.equals is absent from saved link metadata.
+
+**Inferred boundary.** The library compares independent snapshots from the
+same account. Rust structural equality and the database key keep their
+existing meanings. A known field mismatch can settle inequality even when
+some columns are missing. With no known difference, absent clock values,
+notification modes, identifier columns or required participant IDs leave
+the result unknown. Two links with matching retained fields also remain
+unresolved. Rust returns no verdict for wire candidates and stops at an
+invalid Android notification or silence assertion prerequisite.
+**Unknown.** Handset selection and refresh behavior have not been observed.
+
+## Local selection refresh
+
+**Confirmed, Android 2.26.43.72.** [CallLogActivityViewModel.A0B](apk/2.26.43.72-call-selection/publish.txt)
+reads the A0g set. [B1x.A1b](apk/2.26.43.72-call-selection/active.txt)
+negates isEmpty, [2LB.A1a](apk/2.26.43.72-call-selection/write.txt) stores
+that boolean in A0n and [DBe.A0x](apk/2.26.43.72-call-selection/count.txt)
+supplies its size to A0p. [A0z](apk/2.26.43.72-call-selection/flag.txt)
+[reads A0n](apk/2.26.43.72-call-selection/read.txt) and returns true for a
+nonempty set. With no selection it negates the
+[EN5.A06 property](apk/2.26.43.72-call-selection/setting.txt).
+
+[A05](apk/2.26.43.72-call-duration/duration.txt) supplies set membership in
+v38 and the A0z result in v39 to [FCa](apk/2.26.43.72-call-selection/display.txt),
+which stores them in A0D and A0C. A0B selects case zero of
+[FgL.invoke](apk/2.26.43.72-call-selection/refresh.txt). At 00be–00e6
+it reuses a displayed row only when both flags agree. Otherwise it copies
+the row with the new flags. Selecting the first row can therefore change
+other rows even when their membership stays false.
+
+**Inferred implementation boundary.** CallSelection borrows snapshots from
+one account. It indexes by local row ID and checks identity before comparing
+other snapshots with same_android_row. This follows the identity and ID
+checks at the start of [DxN.equals](apk/2.26.43.72-call-participant-equality/row.txt).
+Unknown comparisons leave selection and prior flags untouched. No database
+changes are made. **Unknown.** The visual effect of A0C and current property
+value have not been checked on a handset.
+
+## Removing calls from the displayed list
+
+**Confirmed, Android 2.26.43.72.** [CallLogActivityViewModel.A0G](apk/2.26.43.72-call-removals/remove.txt)
+0000–0094 gathers DxN.A04 into a set. This is the four-part
+[F5A key](apk/2.26.43.72-call-row-equality/key.txt). [6oj.A1O](apk/2.26.43.72-call-removals/keep.txt)
+appends only rows whose keys are absent. [Fgi.invoke](apk/2.26.43.72-call-removals/match_key.txt)
+case 28 returns this ordered list. Case 29 tests the selected row’s key
+at 093c–0966. [07W.A0Q](apk/2.26.43.72-call-removals/filter.txt) passes true
+to [A0R](apk/2.26.43.72-call-removals/iterate.txt), which removes every
+matching selection and reports whether anything changed. A0B runs only
+when the selected set shrinks. Separate revisions with the same key
+therefore leave the display together.
+
+A0G 0094–0120 obtains the [first remaining row](apk/2.26.43.72-call-removals/first.txt)
+or null. The current key A00 changes to that row’s key if the previous key
+was removed. A matching A13 clears. A matching A12 takes the first survivor
+only when that row passes DxN.A0U or has a link. It never scans later rows.
+
+| Transition | Requested effect |
+|---|---|
+| Last visible row removed | Post A0X only if the supplied boolean is true, then return |
+| Other visible count change or matching A12 or A13 | Update A0k and invoke A0A |
+| Only selected rows outside the list removed | Republish selection without refreshing details |
+
+**Inferred.** The library models these effects as flags and keeps the
+borrowed list separate from persistent history. **Unknown.** The meaning
+of A12 and A13 in the handset UI and the rendering of A0X remain unverified.
+
+**Observed offline.** A separate bit-mask check used four distinct local rows,
+two per key. All 2,048 combinations of visible rows (16), selected rows (16),
+key sets (4) and notification choices (2) matched expected survivor order,
+selection count and the four removal effects with empty reference slots.
+The focused tests also cover A00, A12 and A13 replacement.

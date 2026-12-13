@@ -1,3 +1,9 @@
+**Call list refresh (2026-12-13, offline).** [Display removals](docs/protocol/call-log.md#removing-calls-from-the-displayed-list) update visible rows, selection and retained references by key. The empty-list event is conditional. Stored history stays intact. Handset effects remain unverified.
+
+**Call selection refresh (2026-12-13, offline).** [Selection changes](docs/protocol/call-log.md#local-selection-refresh) update membership and the shared display flag. Unknown equality leaves prior state intact. The handset meaning of the shared flag remains unverified.
+
+**Local call row comparison (2026-12-13, offline).** [Cursor projections](docs/protocol/call-log.md#local-call-row-comparison) can be compared using Android field choices. Matching link metadata alone leaves equality unresolved because the private invitation value is omitted.
+
 **Participant map comparison (2026-12-13, offline).** [Local projections](docs/protocol/call-log.md#participant-map-comparison) retain the last participant row ID per normalized user. Older rows may leave equality unresolved. Full Android call row equality remains open.
 
 **Saved call clock (2026-12-13, offline).** [Call display timestamps](docs/protocol/call-log.md#saved-call-clock) use supplied clock samples for ordinary rows and the saved time for links. The CLI reports the clock path alone. Live clock samples remain unknown.

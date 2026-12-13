@@ -1,0 +1,89 @@
+{
+  "apk_sha256": "887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e",
+  "include_exception_tables": true,
+  "include_register_flow": true,
+  "include_method_signatures": true,
+  "targets": {
+    "publish": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_log/selection.rs"
+      ],
+      "anchors": [],
+      "method": "A0B",
+      "class": "Lcom/whatsapp/calling/ui/callhistory/calllog/CallLogActivityViewModel;",
+      "method_shorty": "VL"
+    },
+    "flag": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_log/selection.rs"
+      ],
+      "anchors": [],
+      "method": "A0z",
+      "class": "Lcom/whatsapp/calling/ui/callhistory/calllog/CallLogActivityViewModel;",
+      "method_shorty": "Z"
+    },
+    "active": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_log/selection.rs"
+      ],
+      "anchors": [],
+      "method": "A1b",
+      "class": "LX/B1x;",
+      "method_shorty": "ZL"
+    },
+    "count": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_log/selection.rs"
+      ],
+      "anchors": [],
+      "method": "A0x",
+      "class": "LX/DBe;",
+      "method_shorty": "LL"
+    },
+    "write": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_log/selection.rs"
+      ],
+      "anchors": [],
+      "method": "A1a",
+      "class": "LX/2LB;",
+      "method_shorty": "VLZ"
+    },
+    "read": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_log/selection.rs"
+      ],
+      "anchors": [],
+      "method": "A1W",
+      "class": "LX/2LD;",
+      "method_shorty": "ZL"
+    },
+    "setting": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_log/selection.rs"
+      ],
+      "anchors": [],
+      "method": "A1b",
+      "class": "LX/2L7;",
+      "method_shorty": "ZLL"
+    },
+    "refresh": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_log/selection.rs"
+      ],
+      "anchors": [],
+      "method": "invoke",
+      "class": "LX/FgL;",
+      "method_shorty": "LL"
+    },
+    "display": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_log/selection.rs"
+      ],
+      "anchors": [],
+      "method": "<init>",
+      "class": "LX/FCa;",
+      "method_shorty": "VLLLLLLLLIIJZZZ"
+    }
+  }
+}

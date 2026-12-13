@@ -1,0 +1,42 @@
+{
+  "filter.txt": {
+    "bytes": 797,
+    "sha256": "85695fea63dd1a1355becd63c5afaaefb7a93e8136c61596ffbfe0c83aa08314"
+  },
+  "first.txt": {
+    "bytes": 940,
+    "sha256": "dc1a68c80e5ac2921acf67a0ff705a4adbb1ab8ebbd26784beca39262dee5cca"
+  },
+  "inventory.json": {
+    "bytes": 2741,
+    "sha256": "362fcbfe5a062331bf8c4ee4c0eb6b616ee57b7a34d020c1a8b631aa9740a13a"
+  },
+  "iterate.txt": {
+    "bytes": 1456,
+    "sha256": "cb0c7550d862837b9a58ca820eead84bc5c94ff880ef50cec0b9c607ba9d7d75"
+  },
+  "keep.txt": {
+    "bytes": 792,
+    "sha256": "c28029d42a992aacc355839c8bfb65360165fe9956bb4d9b53a9482f62cc882c"
+  },
+  "manifest.json": {
+    "bytes": 1000,
+    "sha256": "af9eafff8b7060c2d4513d4adb98ec0d35c98c8b86dcf2b4ab47a31ae8fd25ef"
+  },
+  "match_key.txt": {
+    "bytes": 42675,
+    "sha256": "391387e44f05c0f217425645bee44f72eda746c783aed23e04d0f6315f6147ef"
+  },
+  "remove.txt": {
+    "bytes": 7593,
+    "sha256": "216a52fd26db0d293ea480236cdc76b1c465477900634a4777f49836cb5292e6"
+  },
+  "targets.json": {
+    "bytes": 2119,
+    "sha256": "606f54476843797a22401bb486c2e7550e27876bf0ee19d6f68265580eed94a4"
+  },
+  "tokens.json": {
+    "bytes": 23020,
+    "sha256": "eb23b56ce46354e68e6c09f38d69e568e8c3a7c012bc02450e15454531cb002a"
+  }
+}
