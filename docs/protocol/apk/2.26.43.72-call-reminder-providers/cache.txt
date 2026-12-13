@@ -1,0 +1,38 @@
+# APK-derived structural disassembly: LX/1dc;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A00(LLL) flags=0x19 registers=5
+  # full signature: LX/1dc;->A00(LX/1dc;Ljava/lang/Class;)[LX/00v;
+  0000..0006 op=71 invoke-static {}, LX/00c;->A00()Z
+  0006..0008 op=0a move-result v0
+  0008..000c op=54 iget-object v2, v3, LX/1dc;->A01:Ljava/util/concurrent/ConcurrentHashMap;
+  000c..0010 op=38 if-eqz v0, +0x17
+  0010..0012 op=12 const/4 v0, #0x4
+  0012..0016 op=22 new-instance v1, LX/2Jl;
+  0016..001c op=70 invoke-direct {v1, v3, v0}, LX/2Jl;-><init>(Ljava/lang/Object;I)V
+  001c..0020 op=22 new-instance v0, LX/1de;
+  0020..0026 op=70 invoke-direct {v0, v1}, LX/1de;-><init>(Lkotlin/jvm/functions/Function1;)V
+  0026..002c op=6e invoke-virtual {v2, v4, v0}, Ljava/util/concurrent/ConcurrentHashMap;->computeIfAbsent(Ljava/lang/Object;Ljava/util/function/Function;)Ljava/lang/Object;
+  002c..002e op=0c move-result-object v0
+  002e..0034 op=71 invoke-static {v0}, LX/00l;->A08(Ljava/lang/Object;)V
+  0034..0038 op=1f check-cast v0, [LX/00v;
+  0038..003a op=11 return-object v0
+  003a..0040 op=6e invoke-virtual {v2, v4}, Ljava/util/AbstractMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
+  0040..0042 op=0c move-result-object v1
+  0042..0046 op=39 if-nez v1, +0x18
+  0046..004a op=1a const-string v0, "null cannot be cast to non-null type java.lang.Class<com.whatsapp.infra.fmessage.platform.interfaces.FMessageIntegrationPoint>"
+  004a..0050 op=71 invoke-static {v4, v0}, LX/00l;->A0C(Ljava/lang/Object;Ljava/lang/String;)V
+  0050..0054 op=13 const/16 v0, #0x9a
+  0054..0058 op=23 new-array v1, v0, [LX/00v;
+  0058..005e op=71 invoke-static {v4, v1}, LX/272;->A0l(Ljava/lang/Class;[LX/00v;)V
+  005e..0064 op=71 invoke-static {v4, v1}, LX/Kly;->A0J(Ljava/lang/Class;[LX/00v;)V
+  0064..006a op=6e invoke-virtual {v2, v4, v1}, Ljava/util/concurrent/ConcurrentHashMap;->putIfAbsent(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+  006a..006c op=0c move-result-object v0
+  006c..0070 op=38 if-eqz v0, +0x3
+  0070..0072 op=07 move-object v1, v0
+  0072..0076 op=1f check-cast v1, [LX/00v;
+  0076..0078 op=11 return-object v1
+  # exception table: 0 try range(s)
+.end method

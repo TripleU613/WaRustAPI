@@ -1,0 +1,37 @@
+# APK-derived structural disassembly: LX/1dd;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method <init>(VLL) flags=0x10001 registers=6
+  # full signature: LX/1dd;-><init>(LX/1dc;LX/0Ac;)V
+  0000..0002 op=12 const/4 v2, #0x0
+  0002..0004 op=12 const/4 v0, #0x1
+  0004..000a op=71 invoke-static {v4, v0}, LX/00l;->A09(Ljava/lang/Object;I)V
+  000a..0010 op=70 invoke-direct {v3}, Ljava/lang/Object;-><init>()V
+  0010..0014 op=5b iput-object v5, v3, LX/1dd;->A04:LX/0Ac;
+  0014..0018 op=5b iput-object v4, v3, LX/1dd;->A00:LX/1dc;
+  0018..001c op=13 const/16 v0, #0x9a
+  001c..0022 op=71 invoke-static {v2, v0}, LX/0HS;->A09(II)LX/0Si;
+  0022..0024 op=0c move-result-object v0
+  0024..0028 op=5b iput-object v0, v3, LX/1dd;->A05:LX/0Si;
+  0028..002c op=13 const/16 v1, #0x30
+  002c..0030 op=22 new-instance v0, LX/2Jd;
+  0030..0036 op=70 invoke-direct {v0, v3, v1}, LX/2Jd;-><init>(Ljava/lang/Object;I)V
+  0036..003c op=71 invoke-static {v0}, LX/00o;->A01(Lkotlin/jvm/functions/Function0;)LX/00q;
+  003c..003e op=0c move-result-object v0
+  003e..0042 op=5b iput-object v0, v3, LX/1dd;->A01:LX/00p;
+  0042..0046 op=13 const/16 v1, #0x31
+  0046..004a op=22 new-instance v0, LX/2Jd;
+  004a..0050 op=70 invoke-direct {v0, v3, v1}, LX/2Jd;-><init>(Ljava/lang/Object;I)V
+  0050..0056 op=71 invoke-static {v0}, LX/00o;->A01(Lkotlin/jvm/functions/Function0;)LX/00q;
+  0056..0058 op=0c move-result-object v0
+  0058..005c op=5b iput-object v0, v3, LX/1dd;->A03:LX/00p;
+  005c..0060 op=22 new-instance v0, LX/2Je;
+  0060..0066 op=70 invoke-direct {v0, v3, v2}, LX/2Je;-><init>(Ljava/lang/Object;I)V
+  0066..006c op=71 invoke-static {v0}, LX/00o;->A01(Lkotlin/jvm/functions/Function0;)LX/00q;
+  006c..006e op=0c move-result-object v0
+  006e..0072 op=5b iput-object v0, v3, LX/1dd;->A02:LX/00p;
+  0072..0074 op=0e return-void
+  # exception table: 0 try range(s)
+.end method

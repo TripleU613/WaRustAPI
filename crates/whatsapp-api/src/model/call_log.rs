@@ -10,6 +10,8 @@ mod message_context;
 mod message_headings;
 mod message_mask;
 pub use message_context::{ReminderContext, ReminderLink};
+mod message_providers;
+pub use message_providers::ReminderFormatter;
 mod message_preview;
 pub use message_preview::{ReminderCandidate, ReminderTextSettings, ReminderTextStep};
 mod notification;

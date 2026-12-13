@@ -1667,3 +1667,51 @@ supply character categories in default builds as well as transport builds.
 The [dependency report](dependency-report.md) records this change.
 **Unknown.** Installed Unicode data versions, live flag values, earlier rich
 text transformations and handset rendering remain unverified.
+
+### Reminder formatter selection
+
+**Confirmed in Android 2.26.43.72.** [C9s construction](apk/2.26.43.72-call-reminder-registry/source.txt)
+004a–005a sets the A06 lazy provider to [CwN.invoke](apk/2.26.43.72-call-reminder-registry/lazy.txt)
+case 43. At 0154–0180 it requests the 1dp integration point from
+[1dZ.A00](apk/2.26.43.72-call-reminder-registry/registry.txt), which creates
+a 1dd registry for that class. [C9s.A00](apk/2.26.43.72-call-reminder-message/content.txt)
+00ac–00dc resolves the message type. It uses B0g at 019c only when no
+earlier DBZ candidate was selected and the formatting flag is false, as
+it is for reminders.
+
+[1dd construction](apk/2.26.43.72-call-reminder-providers/bounds.txt)
+0018–005c and [0HS.A09](apk/2.26.43.72-call-reminder-providers/range.txt)
+give indices 0 through 153. [2Jd.invoke](apk/2.26.43.72-call-reminder-providers/default.txt)
+case 48 resolves 1dp to 0x183de at 0122–0132. Case 49 loads the array.
+[1dd.A00](apk/2.26.43.72-call-reminder-providers/lookup.txt) 0044–0064
+uses the default when a slot is empty or the provider returns null.
+Out-of-range types use the same default at 009c.
+
+[1dc.A00](apk/2.26.43.72-call-reminder-providers/cache.txt) 0050–0064
+and [2Jl.invoke](apk/2.26.43.72-call-reminder-registry/slots.txt) 0470–0484
+both populate the array in this order.
+
+1. [272.A0l](apk/2.26.43.72-call-reminder-providers/primary.txt) 1c44–1f56
+   assigns 67 slots using direct stores and [index helpers](apk/2.26.43.72-call-reminder-slots/targets.json).
+   A0k fills 25–30. [A0m](apk/2.26.43.72-call-reminder-slots/A0m.txt)
+   also sets 52, 54 and 55. The jump at 1f52 reaches 0a4a, then 0514
+   stores slot 150. [05Z](apk/2.26.43.72-call-reminder-registry/constructor.txt)
+   retains the ID in A03 for [get](apk/2.26.43.72-call-reminder-registry/instance.txt).
+2. [Kly.A0J](apk/2.26.43.72-call-reminder-providers/extra.txt) 31b0–3602
+   assigns another 60, with the last store at 0a72. Resolve constructor
+   arguments through [N4a](apk/2.26.43.72-call-reminder-providers/N4a.txt),
+   [N4W](apk/2.26.43.72-call-reminder-providers/N4W.txt) and
+   [N4X](apk/2.26.43.72-call-reminder-providers/N4X.txt) switch cases.
+   [Kly.A09](apk/2.26.43.72-call-reminder-providers/wstore.txt) stores the
+   previous provider before creating the next one.
+
+Of 154 slots, 27 are empty and 55 explicitly select the default. The 127
+assignments reference 56 distinct IDs including the default. These IDs are
+build-specific. They do not count verified message renderers.
+
+**Inferred.** Supply context.message_fallback(render) to message_body_en.
+Rust defers the static lookup until needed and shares no live Java objects.
+A missing provider tries the default once. A missing default becomes Other
+and keeps the outer name fallback. An empty text result is final.
+**Unknown.** Individual B0g implementations, runtime provider availability
+and device output are unverified. The caller still supplies rendering by ID.

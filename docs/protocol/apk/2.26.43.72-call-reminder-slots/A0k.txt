@@ -1,0 +1,34 @@
+# APK-derived structural disassembly: LX/272;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A0k(VIL) flags=0x9 registers=4
+  # full signature: LX/272;->A0k(I[Ljava/lang/Object;)V
+  0000..0004 op=22 new-instance v1, LX/05Z;
+  0004..000a op=70 invoke-direct {v1, v2}, LX/05Z;-><init>(I)V
+  000a..000e op=13 const/16 v0, #0x19
+  000e..0012 op=4d aput-object v1, v3, v0
+  0012..0016 op=22 new-instance v1, LX/05Z;
+  0016..001c op=70 invoke-direct {v1, v2}, LX/05Z;-><init>(I)V
+  001c..0020 op=13 const/16 v0, #0x1a
+  0020..0024 op=4d aput-object v1, v3, v0
+  0024..0028 op=22 new-instance v1, LX/05Z;
+  0028..002e op=70 invoke-direct {v1, v2}, LX/05Z;-><init>(I)V
+  002e..0032 op=13 const/16 v0, #0x1b
+  0032..0036 op=4d aput-object v1, v3, v0
+  0036..003a op=22 new-instance v1, LX/05Z;
+  003a..0040 op=70 invoke-direct {v1, v2}, LX/05Z;-><init>(I)V
+  0040..0044 op=13 const/16 v0, #0x1c
+  0044..0048 op=4d aput-object v1, v3, v0
+  0048..004c op=22 new-instance v1, LX/05Z;
+  004c..0052 op=70 invoke-direct {v1, v2}, LX/05Z;-><init>(I)V
+  0052..0056 op=13 const/16 v0, #0x1d
+  0056..005a op=4d aput-object v1, v3, v0
+  005a..005e op=22 new-instance v1, LX/05Z;
+  005e..0064 op=70 invoke-direct {v1, v2}, LX/05Z;-><init>(I)V
+  0064..0068 op=13 const/16 v0, #0x1e
+  0068..006c op=4d aput-object v1, v3, v0
+  006c..006e op=0e return-void
+  # exception table: 0 try range(s)
+.end method

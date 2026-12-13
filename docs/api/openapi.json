@@ -2581,6 +2581,27 @@
       "description": "Report the saved call clock path without exposing the timestamp."
     },
     {
+      "symbol": "whatsapp_api::model::call_log::ReminderFormatter::for_kind",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Resolve signed kind to a ReminderFormatter with optional slot (0 through 153) and assigned provider ID. Empty and out-of-range slots have no assignment. An explicit default remains assigned."
+    },
+    {
+      "symbol": "whatsapp_api::model::call_log::ReminderFormatter::DEFAULT_PROVIDER",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Android 2.26.43.72 default 1dp provider ID 0x183de."
+    },
+    {
+      "symbol": "whatsapp_api::model::call_log::ReminderContext::message_fallback",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Build a lazy fallback for ReminderNotice::message_body_en from kind and a render callback by provider ID. None selects the default once. A missing default yields Other. Empty text is final."
+    },
+    {
       "symbol": "whatsapp_api::model::call_log::ReminderPreview::android_formatter",
       "x-cli": null,
       "x-transport": ["library"],

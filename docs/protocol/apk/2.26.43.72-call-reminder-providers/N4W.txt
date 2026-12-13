@@ -1,0 +1,29 @@
+# APK-derived structural disassembly: LX/N4W;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method get(L) flags=0x1041 registers=2
+  # full signature: LX/N4W;->get()Ljava/lang/Object;
+  0000..0004 op=52 iget v0, v1, LX/N4W;->$t:I
+  0004..000a op=2c sparse-switch v0, payload@0x48, cases=[0:@0x3e, 1:@0x3e, 2:@0x36, 3:@0x3e, 4:@0x3e, 5:@0x2e, 6:@0x3e, 7:@0x3e, 8:@0x3e, 9:@0x3e, 10:@0x3e, 16:@0x2e, 27:@0x28, 38:@0x20, 49:@0x1a], default@0xa
+  000a..0010 op=14 const v0, #0xc1f1
+  0010..0016 op=71 invoke-static {v0}, LX/00T;->A03(I)Ljava/lang/Object;
+  0016..0018 op=0c move-result-object v0
+  0018..001a op=11 return-object v0
+  001a..001e op=13 const/16 v0, #0x4111
+  001e..0020 op=28 goto -0x7
+  0020..0026 op=14 const v0, #0x1c1a5
+  0026..0028 op=28 goto -0xb
+  0028..002c op=13 const/16 v0, #0x1aa7
+  002c..002e op=28 goto -0xe
+  002e..0034 op=14 const v0, #0x1c1a4
+  0034..0036 op=28 goto -0x12
+  0036..003c op=14 const v0, #0x1c29f
+  003c..003e op=28 goto -0x16
+  003e..0044 op=14 const v0, #0x183de
+  0044..0046 op=28 goto -0x1a
+  0046..0048 op=00 nop
+  0048..00c4 op=00 sparse-switch-payload size=15
+  # exception table: 0 try range(s)
+.end method
