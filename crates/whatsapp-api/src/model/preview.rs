@@ -35,7 +35,7 @@ pub struct PreviewQuery<'a> {
 }
 
 /// Android row and sort pointer. Empty queries return 1 and Long.MIN_VALUE respectively.
-#[derive(Clone, Copy, PartialEq, Eq)]
+#[derive(Clone, Copy, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
 pub struct PreviewPointer {
     /// Last visible message row ID.
     pub id: i64,
@@ -44,7 +44,7 @@ pub struct PreviewPointer {
 }
 
 /// Six chat columns written together by Android 2.26.43.72 0at.A0b.
-#[derive(Clone, Copy, PartialEq, Eq)]
+#[derive(Clone, Copy, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
 pub struct ChatPreview {
     /// display_message_row_id and display_message_sort_id.
     pub display: PreviewPointer,

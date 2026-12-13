@@ -191,3 +191,36 @@ the timestamp and still allow the clamp.
 the prior ChatPreview to hidden_write. No match yields no write.
 **Unknown** observer delivery and live persistence. This function prepares
 the values in memory and does not commit the chat or poll.
+
+## Encrypted preview checkpoints
+
+**Confirmed** on Android 2.26.43.72. [0at.A0a](apk/2.26.43.72-chat-store/chat-save.txt)
+0000..0054 first calls [A08](apk/2.26.43.72-chat-store/chat-update.txt).
+A08 009c..0134 looks up the JID row and uses account_jid_row_id when
+0gO.A03 is true, otherwise jid_row_id. Zero updated rows trigger an insert.
+A0a treats insert result -1 as failure.
+
+[A0B](apk/2.26.43.72-chat-store/chat-insert.txt) has four refusal branches
+before insertion. The library accepts resolved inputs for each branch.
+
+| Offsets | Refusal condition |
+| --- | --- |
+| 000c..0074 | 0Dn.A0Y true, origin differs from 0iC.A04 and account mode off |
+| 0074..00c6 | Account mode on, 0Dn.A0c true and 0x9.A03 false |
+| 00d6..0166 | 0x9.A05 true and 1aa.A02 false |
+| 018e..01e6 | Missing account column and 0gO.A04 fails to fill it |
+
+**Offline** PreviewKey stores only the six preview fields in encrypted,
+blinded Checkpoints records. The two ID namespaces are independent.
+Read a prior snapshot, compute hidden_write, then pass the result and
+expected stored snapshot to save inside ProtocolStore::write. For first
+creation supply None as the expected stored value and explicit ChatInsert
+facts. If creation facts are missing, save refuses insertion. An existing
+row skips creation checks. A snapshot mismatch returns Stale. This local
+comparison protects concurrent writers. Return an error from the transaction
+on Stale or Refused if other changes must roll back with the preview.
+Tests exercise rollback, reopening, cross-key isolation and plaintext markers.
+
+**Unknown** live observer ordering and runtime predicate values. Full chat
+creation, hidden-column changes, row-ID migration and automatic poll
+reconciliation remain outside this checkpoint operation.

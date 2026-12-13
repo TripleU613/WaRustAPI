@@ -1,0 +1,35 @@
+{
+  "chat-insert": {
+    "class": "LX/0at;",
+    "file": "chat-insert.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0B",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/store/preview.rs"
+    ]
+  },
+  "chat-save": {
+    "class": "LX/0at;",
+    "file": "chat-save.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0a",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/store/preview.rs"
+    ]
+  },
+  "chat-update": {
+    "class": "LX/0at;",
+    "file": "chat-update.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A08",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/store/preview.rs"
+    ]
+  }
+}

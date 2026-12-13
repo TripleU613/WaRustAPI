@@ -1757,6 +1757,20 @@
   },
   "x-library-capabilities": [
     {
+      "symbol": "whatsapp_api::store::preview::PreviewKey::read",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Read an optional encrypted ChatPreview for a positive Jid or AccountJid row ID in the supplied snapshot."
+    },
+    {
+      "symbol": "whatsapp_api::store::preview::PreviewKey::save",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Compare expected ChatPreview with the transaction and save the six next columns. ChatInsert supplies restricted, exempt_origin, phone, phone_exception, orphaned_bot and columns_ready. Returns Updated, Inserted, Refused or Stale. The caller owns commit and rollback."
+    },
+    {
       "symbol": "whatsapp_api::model::preview::ChatPreview::hidden_write",
       "x-cli": null,
       "x-transport": ["library"],

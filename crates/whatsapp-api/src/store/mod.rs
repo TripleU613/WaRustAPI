@@ -11,6 +11,7 @@
 
 pub mod envelope;
 pub mod keys;
+pub mod preview;
 
 use std::fmt;
 use std::fs::{File, OpenOptions as FsOpenOptions, TryLockError};
@@ -645,6 +646,10 @@ impl ProtocolStore {
         if !table.blinded_keys() {
             return key.to_vec();
         }
+        self.blinded_index(table, key)
+    }
+
+    fn blinded_index(&self, table: Table, key: &[u8]) -> Vec<u8> {
         let mut h = Sha256::new();
         h.update(b"whatsapp-api/index/v1");
         h.update(self.index_key);

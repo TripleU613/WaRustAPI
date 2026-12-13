@@ -1,0 +1,30 @@
+{
+  "chat-insert.txt": {
+    "bytes": 10340,
+    "sha256": "b3fd3eb9b5e5613f8cd399aba124e86bcecd5a46ec82f0cb7adcc38038dde76e"
+  },
+  "chat-save.txt": {
+    "bytes": 1672,
+    "sha256": "83c9be0fb5333807d8016916500269c66a41d1a43a3abf3552a91d415358a08a"
+  },
+  "chat-update.txt": {
+    "bytes": 5315,
+    "sha256": "fa6d7c3ba960505cd4145533c1d89000dba03d88e4c8fbd157ed46427d12c71d"
+  },
+  "inventory.json": {
+    "bytes": 2741,
+    "sha256": "362fcbfe5a062331bf8c4ee4c0eb6b616ee57b7a34d020c1a8b631aa9740a13a"
+  },
+  "manifest.json": {
+    "bytes": 1000,
+    "sha256": "af9eafff8b7060c2d4513d4adb98ec0d35c98c8b86dcf2b4ab47a31ae8fd25ef"
+  },
+  "targets.json": {
+    "bytes": 821,
+    "sha256": "08b1c48a5e6989c853490d7b50aa4a155c41975697be83f376c52e7903f597f6"
+  },
+  "tokens.json": {
+    "bytes": 23020,
+    "sha256": "eb23b56ce46354e68e6c09f38d69e568e8c3a7c012bc02450e15454531cb002a"
+  }
+}
