@@ -566,10 +566,33 @@ fn snapshot(payload: &[u8], kind: u32, depth: usize) -> Option<Vec<u8>> {
     }
 }
 
+// Android 2.26.43.72 DiB.dynamicMethod. DWL.A01 clears 74.
+// Locally omit ephemeralSharedSecret (27) and partnerDeepLinkToken (83).
+// Inspect every expiration (25) and spoiler (73), including duplicates.
+fn context_snapshot(mut buf: &[u8]) -> Option<Vec<u8>> {
+    use prost::encoding::{DecodeContext, WireType, decode_key, decode_varint, skip_field};
+    let mut kept = Vec::new();
+    while !buf.is_empty() {
+        let start = buf;
+        let (tag, wire) = decode_key(&mut buf).ok()?;
+        if matches!(tag, 25 | 73) {
+            if wire != WireType::Varint || decode_varint(&mut buf).ok()? != 0 {
+                return None;
+            }
+        } else {
+            skip_field(wire, tag, &mut buf, DecodeContext::default()).ok()?;
+        }
+        if !matches!(tag, 27 | 74 | 83) {
+            kept.extend_from_slice(&start[..start.len() - buf.len()]);
+        }
+    }
+    Some(kept)
+}
+
 fn clean_context(ctx: &[u8], depth: usize) -> Option<Vec<u8>> {
     // DWL.A00 -> A01 removes mediaDomainInfo (74). F3w.A03
     // independently clears the embedded e2EeMediaKey.
-    let mut cleaned = without_field(ctx, 74)?;
+    let mut cleaned = context_snapshot(ctx)?;
     // F2d.A05 11c2..125e (2.26.43.72): DiB.68 carries two
     // independent DiW children, even without an ordinary quote.
     if has_field(&cleaned, 68)? {
@@ -827,6 +850,61 @@ mod tests {
             let bad = [&secret[..], tail].concat();
             assert_eq!(strip_message_context(&bad), conversation(""));
             assert_eq!(saved_quote(&bad), conversation(""));
+        }
+    }
+
+    #[test]
+    fn saved_context_drops_ephemeral_secrets_and_partner_tokens_at_every_depth() {
+        fn pack(tag: u32, bytes: &[u8]) -> Vec<u8> {
+            let mut out = Vec::new();
+            prost::encoding::bytes::encode(tag, &bytes.to_vec(), &mut out);
+            out
+        }
+        let carrier = |ctx: &[u8]| pack(6, &pack(17, ctx));
+        let kept = pack(1, b"ID");
+        let raw = [
+            pack(27, b"SECRET"),
+            kept.clone(),
+            pack(83, b"TOKEN"),
+            pack(27, b"SECOND"),
+        ]
+        .concat();
+        let clean = carrier(&kept);
+        assert_eq!(saved_quote(&carrier(&raw)), clean);
+        let nested = [raw.clone(), pack(3, &carrier(&raw))].concat();
+        assert_eq!(
+            saved_quote(&carrier(&nested)),
+            carrier(&[kept, pack(3, &clean)].concat())
+        );
+    }
+
+    #[test]
+    fn saved_context_rejects_concealed_content_even_before_an_explicit_zero() {
+        use prost::encoding::{bytes::encode, uint32};
+        for tag in [25, 73] {
+            for kind in [3, 6, 7, 8, 9, 26, 66] {
+                let carrier = |ctx: Vec<u8>| {
+                    let mut body = Vec::new();
+                    encode(17, &ctx, &mut body);
+                    let mut msg = Vec::new();
+                    encode(kind, &body, &mut msg);
+                    msg
+                };
+                let mut off = Vec::new();
+                uint32::encode(tag, &0, &mut off);
+                let visible = carrier(off.clone());
+                assert_eq!(saved_quote(&visible), visible);
+                let mut on = Vec::new();
+                uint32::encode(tag, &1, &mut on);
+                on.extend(off);
+                let concealed = carrier(on);
+                assert_eq!(saved_quote(&concealed), conversation(""));
+                let outer = reply_payload("ok", "ID", "1@lid", concealed);
+                assert!(!decode(&saved_quote(&outer)).unwrap().is_reply());
+                let mut bad = Vec::new();
+                encode(tag, &vec![1u8], &mut bad);
+                assert_eq!(saved_quote(&carrier(bad)), conversation(""));
+            }
         }
     }
 

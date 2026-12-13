@@ -787,6 +787,23 @@ captioned documents, cover images, poll option images, question and
 reply media, child messages and explicit video-note hash retention.
 Runtime branch selection and handset rendering remain unknown.
 
+### Private fields in saved reply context
+
+**Confirmed in Android 2.26.43.72.** The [DiB descriptor](apk/2.26.43.72-audio-quote-context/fields.txt)
+identifies expiration (25), ephemeralSharedSecret (27), isSpoiler (73) and
+partnerDeepLinkToken (83). [DWL.A01](apk/2.26.43.72-audio-quote-context/clear.txt)
+clears mediaDomainInfo (74). That operation alone leaves the other fields intact.
+
+**Inferred Rust policy.** Saved text and supported media snapshots remove
+all occurrences of 27 and 83 alongside 74. A context carrying a nonzero
+expiration or spoiler flag cannot safely be flattened into a durable quote.
+Withhold the affected message even if a later occurrence is zero. Preserve
+explicit zeros and reject the wrong wire type. This also applies recursively
+to earlier replies and both sides of a quoted question pair.
+
+**Unknown.** Whether Android applies identical exclusions before transmission.
+Regression tests use synthetic context values and no live messages.
+
 ### Sticker and music quotes
 
 **Confirmed, Android 2.26.43.72.** [F3d.A0A](apk/2.26.43.72-quote-sticker-music/common.txt)
