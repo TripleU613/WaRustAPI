@@ -258,6 +258,7 @@ pub mod media_routing;
 ))]
 pub mod messaging;
 pub mod mex;
+pub mod newsletter_answers;
 #[cfg(feature = "experimental-noise")]
 pub mod noise;
 #[cfg(all(

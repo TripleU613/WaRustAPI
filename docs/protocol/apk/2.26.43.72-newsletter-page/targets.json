@@ -1,0 +1,158 @@
+{
+  "attribute": {
+    "class": "LX/6of;",
+    "file": "attribute.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A1Y",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/newsletter_answers.rs"
+    ]
+  },
+  "body": {
+    "class": "LX/8B9;",
+    "file": "body.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A02",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/newsletter_answers.rs"
+    ]
+  },
+  "flags": {
+    "class": "LX/8B9;",
+    "file": "flags.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0C",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/newsletter_answers.rs"
+    ]
+  },
+  "from": {
+    "class": "LX/6of;",
+    "file": "from.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A1W",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/newsletter_answers.rs"
+    ]
+  },
+  "list": {
+    "class": "LX/8B6;",
+    "file": "list.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0M",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/newsletter_answers.rs"
+    ]
+  },
+  "minimum": {
+    "class": "LX/6oj;",
+    "file": "minimum.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0p",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/newsletter_answers.rs"
+    ]
+  },
+  "page": {
+    "class": "LX/7On;",
+    "file": "page.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "<init>",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/newsletter_answers.rs"
+    ]
+  },
+  "row": {
+    "class": "LX/8TV;",
+    "file": "row.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "ABJ",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/newsletter_answers.rs"
+    ]
+  },
+  "sender": {
+    "class": "LX/8B9;",
+    "file": "sender.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0Q",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/newsletter_answers.rs"
+    ]
+  },
+  "single": {
+    "class": "LX/8B6;",
+    "file": "single.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0O",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/newsletter_answers.rs"
+    ]
+  },
+  "time_max": {
+    "class": "LX/6oj;",
+    "file": "time_max.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0u",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/newsletter_answers.rs"
+    ]
+  },
+  "time_min": {
+    "class": "LX/6oj;",
+    "file": "time_min.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0t",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/newsletter_answers.rs"
+    ]
+  },
+  "type": {
+    "class": "LX/8B9;",
+    "file": "type.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0L",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/newsletter_answers.rs"
+    ]
+  }
+}

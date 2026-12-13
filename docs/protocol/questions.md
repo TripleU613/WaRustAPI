@@ -173,3 +173,58 @@ and oversized input, and rejection of keyless answers in direct and group
 inboxes. **Unknown.** Runtime writer selection, the optional outer context
 branch at FWq.AEW 00aa–00cc, live delivery and newsletter job integration
 remain outside the tested content path.
+
+## Newsletter response pages
+
+**Confirmed, Android 2.26.43.72 static.** [7On constructor](apk/2.26.43.72-newsletter-page/page.txt)
+0032–0132 reads the result ID, newsletter from address and question_responses
+server_id and status type. At 0132–0174 the parser selects 8TV case 42
+for question_response children, passing zero and 300 to
+[8B6.A0M](apk/2.26.43.72-newsletter-page/list.txt). That method adds only
+nonnull parses before comparing the count against the bounds.
+
+[8TV.ABJ](apk/2.26.43.72-newsletter-page/row.txt) 01fa–056e reads
+status.id, t, is_sender and server_id, then plaintext, type and meta.
+At 0326–0356 the status server ID uses the same 99 through 0x7fffe4a7
+bounds as [8B6.A06](apk/2.26.43.72-newsletter-validation/server.txt).
+The [minimum](apk/2.26.43.72-newsletter-page/time_min.txt) and
+[maximum](apk/2.26.43.72-newsletter-page/time_max.txt) for seconds are
+0x5e0c5180 and 0xf486c780. [8B9.A0L](apk/2.26.43.72-newsletter-page/type.txt)
+requires text. [8B9.A02](apk/2.26.43.72-newsletter-page/body.txt) passes
+a 1 MiB ceiling for plaintext. At 03ac–0424 the meta interaction type
+is question_response and response_server_id has a 1–128 string length
+bound. [8B6.A0J](apk/2.26.43.72-newsletter-validation/validate.txt)
+0124–0184 counts Java UTF-16 units.
+
+[8B9.A0Q](apk/2.26.43.72-newsletter-page/sender.txt) reads sender.lid,
+notify_name and picture.direct_path with 1024 and 4096 upper bounds
+for the two strings. [7Nf](apk/2.26.43.72-newsletter-validation/sender.txt)
+stores those strings in A03 and A04. [8B9.A0C](apk/2.26.43.72-newsletter-page/flags.txt)
+and the [7Nj constructor](apk/2.26.43.72-newsletter-validation/flags.txt)
+map replied and starred children to A01 and A02. The
+[single-child check](apk/2.26.43.72-newsletter-page/single.txt) uses one
+as both minimum and maximum.
+
+[7Og.A00](apk/2.26.43.72-answer-writers/newsletter.txt) 0060–00e6
+requires the response server ID and nonempty field 105 text, compares
+is_sender with literal true and converts seconds to milliseconds.
+It stores the job's questionStatusServerId separately at 0152–015a.
+At 0182–01c6 only [REPLIED](apk/2.26.43.72-newsletter-answers/filters.txt)
+forces a true flag. [81P](apk/2.26.43.72-newsletter-answers/data.txt)
+names the two flags and response server ID. The callback at 0208–0216
+gets the valid rows in order and the job's isNextPage value.
+
+**Inferred Rust mapping.** The caller supplies the expected job context
+and an already decoded IQ. Rust also checks the expected newsletter and
+parent, bounds raw response children before decoding, and uses the local
+65536-byte text envelope limit. Invalid rows increment skipped. The
+projection retains the sender hint and name without contact resolution.
+A nonempty picture path becomes a boolean. No picture path is retained.
+The next-page flag identifies this request and says nothing about the
+availability of a following page.
+
+**Verified offline.** Synthetic binary codec round trips, malformed
+sibling recovery, anonymous sender, marker and filter combinations,
+UTF-16 boundaries, ambiguous status children, mismatched job context,
+300/301 rows and debug redaction. **Unknown.** Live fetch and display,
+contact matching and device behavior on malformed optional attributes.

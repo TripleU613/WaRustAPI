@@ -1,0 +1,98 @@
+{
+  "data": {
+    "class": "LX/81P;",
+    "file": "data.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "toString",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/newsletter_answers.rs"
+    ]
+  },
+  "filters": {
+    "class": "LX/7e1;",
+    "file": "filters.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "<clinit>",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/newsletter_answers.rs"
+    ]
+  },
+  "init": {
+    "class": "LX/81P;",
+    "file": "init.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "<init>",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/newsletter_answers.rs"
+    ]
+  },
+  "presence": {
+    "class": "LX/DiW;",
+    "file": "presence.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0F",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/newsletter_answers.rs"
+    ]
+  },
+  "sender": {
+    "class": "LX/87C;",
+    "file": "sender.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "toString",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/newsletter_answers.rs"
+    ]
+  },
+  "sender_init": {
+    "class": "LX/87C;",
+    "file": "sender_init.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "<init>",
+    "methods": 2,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/newsletter_answers.rs"
+    ]
+  },
+  "server": {
+    "class": "LX/8Q8;",
+    "file": "server.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "toString",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/newsletter_answers.rs"
+    ]
+  },
+  "server_init": {
+    "class": "LX/8Q8;",
+    "file": "server_init.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "<init>",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/newsletter_answers.rs"
+    ]
+  }
+}

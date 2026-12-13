@@ -1,3 +1,5 @@
+**Newsletter question responses (2026-12-13, offline).** The [page decoder](docs/protocol/questions.md#newsletter-response-pages) checks job context, separates response and status IDs, and projects sender hints, flags and private text in order. No fetch or contact lookup.
+
 **Question answer formats (2026-12-13, offline).** [Answer writers](docs/protocol/questions.md#answer-writers-and-newsletter-responses) distinguish keyed status answers, regular responses and newsletter answers with an external parent. The newsletter reader is separate from the inbox.
 
 **Status sticker interaction writer (2026-12-13, offline).** The [library encoder](docs/protocol/status-interactions.md#sticker-interaction-writer) writes explicit direction and type, including false and unknown. Address selection and live delivery remain open.

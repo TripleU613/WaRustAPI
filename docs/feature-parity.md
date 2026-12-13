@@ -143,6 +143,7 @@ store inspections ([HTTP API parity](#http-api-parity)). Every other operation i
 | Selected text | offline receive and replay | events | [Partial selections](protocol/selected-text.md) | Sending, native display and live validation |
 | Forwarding labels | offline receive with feature declarations and reshare score | events | [Attribution](protocol/forwarding.md) | UI policy, sending and live validation |
 | Quoted question pairs | offline text and media replies | events | [Snapshots](protocol/questions.md#quoted-question-pairs) | Sending, native display and live validation |
+| Newsletter question response pages | offline result IQ decoding with job context and per-row flags | library | [Response pages](protocol/questions.md#newsletter-response-pages) | Fetch, contact resolution and live validation |
 | Question replies and status answers | offline text, scoped parent references and [answer writers and newsletter text](protocol/questions.md#answer-writers-and-newsletter-responses) | events (receive), library | [Answers](protocol/questions.md#replies-and-answers) | Live validation, parent verification and sending |
 | Spoiler messages | offline wrapped text, image and video plus context-marked text, image, audio and video | events, media-list | [Spoilers](protocol/spoilers.md) | Live eligibility, UI reveal behavior and sending |
 | Question and reply media | offline wrapped attachments and context-marked questions | events, media-list | [Media](protocol/questions.md#media-attachments) | Live rollout and sending |

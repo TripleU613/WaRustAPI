@@ -1,0 +1,86 @@
+{
+  "flags": {
+    "class": "LX/7Nj;",
+    "file": "flags.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "<init>",
+    "methods": 11,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/newsletter_answers.rs"
+    ]
+  },
+  "meta": {
+    "class": "LX/BVX;",
+    "file": "meta.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "<init>",
+    "methods": 4,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/newsletter_answers.rs"
+    ]
+  },
+  "path_min": {
+    "class": "LX/3q4;",
+    "file": "path_min.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0d",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/newsletter_answers.rs"
+    ]
+  },
+  "sender": {
+    "class": "LX/7Nf;",
+    "file": "sender.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "<init>",
+    "methods": 5,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/newsletter_answers.rs"
+    ]
+  },
+  "server": {
+    "class": "LX/8B6;",
+    "file": "server.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A06",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/newsletter_answers.rs"
+    ]
+  },
+  "status": {
+    "class": "LX/7Nc;",
+    "file": "status.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "<init>",
+    "methods": 3,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/newsletter_answers.rs"
+    ]
+  },
+  "validate": {
+    "class": "LX/8B6;",
+    "file": "validate.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0J",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/newsletter_answers.rs"
+    ]
+  }
+}

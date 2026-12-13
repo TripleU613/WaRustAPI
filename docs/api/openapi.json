@@ -1988,6 +1988,34 @@
       "description": "Delete the exact local row and return whether it existed. Journal events are independent."
     },
     {
+      "symbol": "whatsapp_api::transport::newsletter_answers::decode_page",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Decode an existing newsletter status answer result IQ offline. Match request_id, newsletter and parent_server_id. Apply the job filter and is_next_page. Reject invalid pages or over 300 response nodes. Skip malformed answers without fetching contacts or pictures."
+    },
+    {
+      "symbol": "whatsapp_api::transport::newsletter_answers::Filter",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Optional job filter Contacts, Replied or Starred. Replied forces replied true. Starred still reads the row marker."
+    },
+    {
+      "symbol": "whatsapp_api::transport::newsletter_answers::Page",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Private newsletter, parent_server_id, is_next_page, answers in source order and skipped row count. is_next_page reports the supplied job context."
+    },
+    {
+      "symbol": "whatsapp_api::transport::newsletter_answers::Answer",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Private message_id, status_server_id, response_server_id, timestamp_ms, from_me, optional sender JID and notify_name, has_picture, text, replied and starred. No direct path retained."
+    },
+    {
       "symbol": "whatsapp_api::transport::reactions::AnswerTarget",
       "x-cli": null,
       "x-transport": ["library"],
