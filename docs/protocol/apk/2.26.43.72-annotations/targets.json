@@ -1,0 +1,158 @@
+{
+  "annotation-07z-a1l": {
+    "class": "LX/07Z;",
+    "file": "annotation-07z-a1l.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A1L",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/annotation.rs",
+      "crates/whatsapp-api/src/model/annotation.rs"
+    ]
+  },
+  "annotation-99g-dynamicmethod": {
+    "class": "LX/99g;",
+    "file": "annotation-99g-dynamicmethod.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "dynamicMethod",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/annotation.rs",
+      "crates/whatsapp-api/src/model/annotation.rs"
+    ]
+  },
+  "annotation-99j-dynamicmethod": {
+    "class": "LX/99J;",
+    "file": "annotation-99j-dynamicmethod.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "dynamicMethod",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/annotation.rs",
+      "crates/whatsapp-api/src/model/annotation.rs"
+    ]
+  },
+  "annotation-99v-dynamicmethod": {
+    "class": "LX/99v;",
+    "file": "annotation-99v-dynamicmethod.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "dynamicMethod",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/annotation.rs",
+      "crates/whatsapp-api/src/model/annotation.rs"
+    ]
+  },
+  "annotation-9aj-dynamicmethod": {
+    "class": "LX/9AJ;",
+    "file": "annotation-9aj-dynamicmethod.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "dynamicMethod",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/annotation.rs",
+      "crates/whatsapp-api/src/model/annotation.rs"
+    ]
+  },
+  "annotation-9ao-a00": {
+    "class": "LX/9AO;",
+    "file": "annotation-9ao-a00.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A00",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/annotation.rs",
+      "crates/whatsapp-api/src/model/annotation.rs"
+    ]
+  },
+  "annotation-9ao-dynamicmethod": {
+    "class": "LX/9AO;",
+    "file": "annotation-9ao-dynamicmethod.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "dynamicMethod",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/annotation.rs",
+      "crates/whatsapp-api/src/model/annotation.rs"
+    ]
+  },
+  "annotation-9b9-fornumber": {
+    "class": "LX/9b9;",
+    "file": "annotation-9b9-fornumber.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "forNumber",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/annotation.rs",
+      "crates/whatsapp-api/src/model/annotation.rs"
+    ]
+  },
+  "annotation-9b9-init": {
+    "class": "LX/9b9;",
+    "file": "annotation-9b9-init.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "<clinit>",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/annotation.rs",
+      "crates/whatsapp-api/src/model/annotation.rs"
+    ]
+  },
+  "annotation-a9c-a00": {
+    "class": "LX/A9C;",
+    "file": "annotation-a9c-a00.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A00",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/annotation.rs",
+      "crates/whatsapp-api/src/model/annotation.rs"
+    ]
+  },
+  "annotation-a9c-a02": {
+    "class": "LX/A9C;",
+    "file": "annotation-a9c-a02.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A02",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/annotation.rs",
+      "crates/whatsapp-api/src/model/annotation.rs"
+    ]
+  },
+  "annotation-dar-dynamicmethod": {
+    "class": "LX/Dar;",
+    "file": "annotation-dar-dynamicmethod.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "dynamicMethod",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/annotation.rs",
+      "crates/whatsapp-api/src/model/annotation.rs"
+    ]
+  },
+  "annotation-dic-dynamicmethod": {
+    "class": "LX/DiC;",
+    "file": "annotation-dic-dynamicmethod.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "dynamicMethod",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/annotation.rs",
+      "crates/whatsapp-api/src/model/annotation.rs"
+    ]
+  }
+}

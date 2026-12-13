@@ -1,0 +1,30 @@
+# APK-derived structural disassembly: LX/9AO;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A00(L) flags=0x1 registers=3
+  # full signature: LX/9AO;->A00()Ljava/lang/Integer;
+  0000..0004 op=52 iget v1, v2, LX/9AO;->actionCase_:I
+  0004..0008 op=38 if-eqz v1, +0x1c
+  0008..000a op=12 const/4 v0, #0x2
+  000a..000e op=32 if-eq v1, v0, +0x16
+  000e..0010 op=12 const/4 v0, #0x3
+  0010..0014 op=32 if-eq v1, v0, +0x10
+  0014..0016 op=12 const/4 v0, #0x6
+  0016..001a op=32 if-eq v1, v0, +0xa
+  001a..001c op=12 const/4 v0, #0x7
+  001c..0020 op=32 if-eq v1, v0, +0x4
+  0020..0022 op=12 const/4 v0, #0x0
+  0022..0024 op=11 return-object v0
+  0024..0028 op=62 sget-object v0, LX/02X;->A0N:Ljava/lang/Integer;
+  0028..002a op=11 return-object v0
+  002a..002e op=62 sget-object v0, LX/02X;->A0C:Ljava/lang/Integer;
+  002e..0030 op=11 return-object v0
+  0030..0034 op=62 sget-object v0, LX/02X;->A01:Ljava/lang/Integer;
+  0034..0036 op=11 return-object v0
+  0036..003a op=62 sget-object v0, LX/02X;->A00:Ljava/lang/Integer;
+  003a..003c op=11 return-object v0
+  003c..0040 op=62 sget-object v0, LX/02X;->A0Y:Ljava/lang/Integer;
+  0040..0042 op=11 return-object v0
+.end method

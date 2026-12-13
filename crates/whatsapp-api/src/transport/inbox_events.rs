@@ -17,6 +17,7 @@ use crate::{
 use sha2::{Digest, Sha256};
 #[cfg(feature = "experimental-registration-https")]
 mod album;
+mod annotation;
 mod buttons;
 mod calendar;
 mod call_log;

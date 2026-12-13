@@ -1558,6 +1558,7 @@ mod tests {
         .encode_to_vec();
         // DiL.32. Keep the private label distinct from the caption.
         image.extend(nested(32, b"garden"));
+        image.extend(nested(30, b"\x12\x03\x1a\x01X"));
         let key = b"received:15555550100@s.whatsapp.net:COVER";
         let id = hex::encode(Sha256::digest(key));
         let node = Node::new("message")
@@ -1672,6 +1673,7 @@ mod tests {
         } else {
             let d = m.media_display.as_ref().unwrap();
             assert_eq!(d.accessibility_label.as_deref(), Some("garden"));
+            assert_eq!(d.annotations.len(), 1);
             assert_eq!(format!("{d:?}"), "MediaDisplay([redacted])");
         }
         if tag == 106 {

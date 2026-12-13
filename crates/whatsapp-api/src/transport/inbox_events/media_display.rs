@@ -113,6 +113,12 @@ pub(super) fn decode(payload: &[u8], content: &MessageContent) -> Option<Box<Med
         _ => return None,
     };
     result.accessibility_label = text(label);
+    // DiL.30 and DiM.25 behind EwA.A03 and F1B.A05.
+    result.annotations = match tag {
+        3 => super::annotation::decode(raw, 30),
+        9 | 66 => super::annotation::decode(raw, 25),
+        _ => Vec::new(),
+    };
     // DiL, DiM and Di0 share field 16. No remote thumbnail paths or keys.
     if tag != 8 {
         result.thumbnail = field(raw, 16)

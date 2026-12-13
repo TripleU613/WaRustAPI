@@ -1,0 +1,46 @@
+{
+  "annotation-02x-init": {
+    "class": "LX/02X;",
+    "file": "annotation-02x-init.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "<clinit>",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/annotation.rs"
+    ]
+  },
+  "annotation-a5f-a01": {
+    "class": "LX/A5F;",
+    "file": "annotation-a5f-a01.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A01",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/annotation.rs"
+    ]
+  },
+  "annotation-ahe-a03": {
+    "class": "LX/AHE;",
+    "file": "annotation-ahe-a03.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A03",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/annotation.rs"
+    ]
+  },
+  "annotation-ahe-init": {
+    "class": "LX/AHE;",
+    "file": "annotation-ahe-init.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "<init>",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/annotation.rs"
+    ]
+  }
+}

@@ -1,0 +1,28 @@
+# APK-derived structural disassembly: LX/9b9;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method <clinit>(V) flags=0x10009 registers=6
+  # full signature: LX/9b9;-><clinit>()V
+  0000..0004 op=1a const-string v2, "RASTERIZED_LINK_PREVIEW"
+  0004..0006 op=12 const/4 v0, #0x0
+  0006..0008 op=12 const/4 v1, #0x1
+  0008..000c op=22 new-instance v5, LX/9b9;
+  000c..0012 op=70 invoke-direct {v5, v2, v0, v1}, LX/9b9;-><init>(Ljava/lang/String;II)V
+  0012..0016 op=69 sput-object v5, LX/9b9;->A02:LX/9b9;
+  0016..001a op=1a const-string v0, "RASTERIZED_LINK_TRUNCATED"
+  001a..001c op=12 const/4 v4, #0x2
+  001c..0020 op=22 new-instance v3, LX/9b9;
+  0020..0026 op=70 invoke-direct {v3, v0, v1, v4}, LX/9b9;-><init>(Ljava/lang/String;II)V
+  0026..002a op=69 sput-object v3, LX/9b9;->A03:LX/9b9;
+  002a..002e op=1a const-string v2, "RASTERIZED_LINK_FULL_URL"
+  002e..0030 op=12 const/4 v0, #0x3
+  0030..0034 op=22 new-instance v1, LX/9b9;
+  0034..003a op=70 invoke-direct {v1, v2, v4, v0}, LX/9b9;-><init>(Ljava/lang/String;II)V
+  003a..003e op=69 sput-object v1, LX/9b9;->A01:LX/9b9;
+  003e..0042 op=23 new-array v0, v0, [LX/9b9;
+  0042..0048 op=71 invoke-static {v5, v3, v1, v0}, LX/2LA;->A1G(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;[Ljava/lang/Object;)V
+  0048..004c op=69 sput-object v0, LX/9b9;->A00:[LX/9b9;
+  004c..004e op=0e return-void
+.end method

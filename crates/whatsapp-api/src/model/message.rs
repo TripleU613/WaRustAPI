@@ -1092,6 +1092,9 @@ impl std::fmt::Debug for StickerSidecar {
 /// Sender-provided display hints. Independent of the download selector and media verification.
 #[derive(Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
 pub struct MediaDisplay {
+    /// Ordered, inert Android annotations on this image or video.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub annotations: Vec<super::annotation::Annotation>,
     /// Untrusted accessibility description.
     pub accessibility_label: Option<String>,
     /// Image or video width in pixels.

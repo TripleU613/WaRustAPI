@@ -1,0 +1,50 @@
+# APK-derived structural disassembly: LX/A5F;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A01(LLLZ) flags=0x11 registers=25
+  # full signature: LX/A5F;->A01(LX/0DY;LX/9AJ;Z)LX/AHE;
+  0000..0002 op=12 const/4 v0, #0x0
+  0002..0006 op=08 move-object/from16 v2, v23
+  0006..000c op=71 invoke-static {v2, v0}, LX/00l;->A09(Ljava/lang/Object;I)V
+  000c..0010 op=54 iget-object v9, v2, LX/9AJ;->musicContentMediaId_:Ljava/lang/String;
+  0010..0014 op=54 iget-object v10, v2, LX/9AJ;->songId_:Ljava/lang/String;
+  0014..0018 op=54 iget-object v11, v2, LX/9AJ;->author_:Ljava/lang/String;
+  0018..001c op=54 iget-object v12, v2, LX/9AJ;->title_:Ljava/lang/String;
+  001c..0020 op=54 iget-object v13, v2, LX/9AJ;->artworkDirectPath_:Ljava/lang/String;
+  0020..0024 op=54 iget-object v0, v2, LX/9AJ;->artworkSha256_:Lcom/google/protobuf/ByteString;
+  0024..002a op=6e invoke-virtual {v0}, Lcom/google/protobuf/ByteString;->toByteArray()[B
+  002a..002c op=0c move-result-object v16
+  002c..0030 op=54 iget-object v0, v2, LX/9AJ;->artworkEncSha256_:Lcom/google/protobuf/ByteString;
+  0030..0036 op=6e invoke-virtual {v0}, Lcom/google/protobuf/ByteString;->toByteArray()[B
+  0036..0038 op=0c move-result-object v17
+  0038..003c op=54 iget-object v0, v2, LX/9AJ;->artworkMediaKey_:Lcom/google/protobuf/ByteString;
+  003c..0042 op=6e invoke-virtual {v0}, Lcom/google/protobuf/ByteString;->toByteArray()[B
+  0042..0044 op=0c move-result-object v18
+  0044..0048 op=54 iget-object v0, v2, LX/9AJ;->artistAttribution_:Ljava/lang/String;
+  0048..004e op=71 invoke-static {v0}, LX/A5F;->A00(Ljava/lang/String;)Ljava/net/URL;
+  004e..0050 op=0c move-result-object v15
+  0050..0054 op=54 iget-object v0, v2, LX/9AJ;->countryBlocklist_:Lcom/google/protobuf/ByteString;
+  0054..005a op=6e invoke-virtual {v0}, Lcom/google/protobuf/ByteString;->toByteArray()[B
+  005a..005c op=0c move-result-object v19
+  005c..0060 op=55 iget-boolean v3, v2, LX/9AJ;->isExplicit_:Z
+  0060..0064 op=53 iget-wide v0, v2, LX/9AJ;->musicSongStartTimeInMs_:J
+  0064..006a op=71 invoke-static {v0, v1}, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
+  006a..006c op=0c move-result-object v6
+  006c..0070 op=53 iget-wide v0, v2, LX/9AJ;->derivedContentStartTimeInMs_:J
+  0070..0076 op=71 invoke-static {v0, v1}, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
+  0076..0078 op=0c move-result-object v7
+  0078..007c op=53 iget-wide v0, v2, LX/9AJ;->overlapDurationInMs_:J
+  007c..0082 op=71 invoke-static {v0, v1}, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
+  0082..0084 op=0c move-result-object v8
+  0084..0088 op=08 move-object/from16 v1, v22
+  0088..008c op=02 move/from16 v0, v24
+  008c..0092 op=71 invoke-static {v1, v0}, LX/9f6;->A00(LX/0DY;Z)LX/9aT;
+  0092..0094 op=0c move-result-object v5
+  0094..0096 op=12 const/4 v14, #0x0
+  0096..009a op=22 new-instance v4, LX/AHE;
+  009a..009e op=02 move/from16 v20, v3
+  009e..00a4 op=76 invoke-direct/range {v4..v20}, LX/AHE;-><init>(LX/9aT;Ljava/lang/Long;Ljava/lang/Long;Ljava/lang/Long;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/net/URL;[B[B[B[BZ)V
+  00a4..00a6 op=11 return-object v4
+.end method

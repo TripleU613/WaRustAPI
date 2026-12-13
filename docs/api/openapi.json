@@ -8049,6 +8049,243 @@
               "thumbnail"
             ],
             "properties": {
+              "annotations": {
+                "type": "array",
+                "maxItems": 64,
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "points",
+                    "skip_confirmation",
+                    "action"
+                  ],
+                  "properties": {
+                    "points": {
+                      "type": "array",
+                      "maxItems": 64,
+                      "items": {
+                        "type": "array",
+                        "minItems": 2,
+                        "maxItems": 2,
+                        "items": {
+                          "type": "number"
+                        }
+                      }
+                    },
+                    "skip_confirmation": {
+                      "type": "boolean"
+                    },
+                    "action": {
+                      "oneOf": [
+                        {
+                          "type": "object",
+                          "required": [
+                            "Location"
+                          ],
+                          "properties": {
+                            "Location": {
+                              "type": "object",
+                              "required": [
+                                "latitude",
+                                "longitude",
+                                "name"
+                              ],
+                              "properties": {
+                                "latitude": {
+                                  "type": "number",
+                                  "minimum": -90,
+                                  "maximum": 90
+                                },
+                                "longitude": {
+                                  "type": "number",
+                                  "minimum": -180,
+                                  "maximum": 180
+                                },
+                                "name": {
+                                  "type": "string"
+                                }
+                              },
+                              "additionalProperties": false
+                            }
+                          },
+                          "additionalProperties": false
+                        },
+                        {
+                          "type": "object",
+                          "required": [
+                            "Channel"
+                          ],
+                          "properties": {
+                            "Channel": {
+                              "type": "object",
+                              "required": [
+                                "jid",
+                                "server_message_id",
+                                "name",
+                                "profile_name",
+                                "accessibility_text",
+                                "kind"
+                              ],
+                              "properties": {
+                                "jid": {
+                                  "type": "string"
+                                },
+                                "server_message_id": {
+                                  "type": "integer",
+                                  "format": "int32"
+                                },
+                                "name": {
+                                  "type": "string"
+                                },
+                                "profile_name": {
+                                  "type": [
+                                    "string",
+                                    "null"
+                                  ]
+                                },
+                                "accessibility_text": {
+                                  "type": [
+                                    "string",
+                                    "null"
+                                  ]
+                                },
+                                "kind": {
+                                  "enum": [
+                                    null,
+                                    "Update",
+                                    "UpdateCard",
+                                    "LinkCard"
+                                  ]
+                                }
+                              },
+                              "additionalProperties": false
+                            }
+                          },
+                          "additionalProperties": false
+                        },
+                        {
+                          "type": "object",
+                          "required": [
+                            "Reference"
+                          ],
+                          "properties": {
+                            "Reference": {
+                              "type": "object",
+                              "required": [
+                                "stanza_id",
+                                "style"
+                              ],
+                              "properties": {
+                                "stanza_id": {
+                                  "type": [
+                                    "string",
+                                    "null"
+                                  ]
+                                },
+                                "style": {
+                                  "enum": [
+                                    null,
+                                    "Preview",
+                                    "Truncated",
+                                    "FullUrl"
+                                  ]
+                                }
+                              },
+                              "additionalProperties": false
+                            }
+                          },
+                          "additionalProperties": false
+                        },
+                        {
+                          "type": "object",
+                          "required": [
+                            "Music"
+                          ],
+                          "properties": {
+                            "Music": {
+                              "type": "object",
+                              "required": [
+                                "media_id",
+                                "song_id",
+                                "author",
+                                "title",
+                                "artist",
+                                "explicit",
+                                "song_start_ms",
+                                "content_start_ms",
+                                "overlap_ms"
+                              ],
+                              "properties": {
+                                "media_id": {
+                                  "type": "string",
+                                  "minLength": 1
+                                },
+                                "song_id": {
+                                  "type": "string",
+                                  "minLength": 1
+                                },
+                                "author": {
+                                  "type": "string"
+                                },
+                                "title": {
+                                  "type": "string"
+                                },
+                                "artist": {
+                                  "type": "string"
+                                },
+                                "explicit": {
+                                  "type": "boolean"
+                                },
+                                "song_start_ms": {
+                                  "type": "integer",
+                                  "format": "int64"
+                                },
+                                "content_start_ms": {
+                                  "type": "integer",
+                                  "format": "int64"
+                                },
+                                "overlap_ms": {
+                                  "type": "integer",
+                                  "format": "int64"
+                                }
+                              },
+                              "additionalProperties": false
+                            }
+                          },
+                          "additionalProperties": false
+                        },
+                        {
+                          "type": "object",
+                          "required": [
+                            "Link"
+                          ],
+                          "properties": {
+                            "Link": {
+                              "type": "object",
+                              "required": [
+                                "title",
+                                "tap_url"
+                              ],
+                              "properties": {
+                                "title": {
+                                  "type": "string"
+                                },
+                                "tap_url": {
+                                  "type": "string"
+                                }
+                              },
+                              "additionalProperties": false
+                            }
+                          },
+                          "additionalProperties": false
+                        }
+                      ]
+                    }
+                  },
+                  "additionalProperties": false,
+                  "description": "Inert sender annotation. The confirmation hint grants no permission. No link is opened and no quoted message or artwork is retrieved."
+                }
+              },
               "accessibility_label": {
                 "type": [
                   "string",

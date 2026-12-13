@@ -1,0 +1,34 @@
+{
+  "annotation-02x-init.txt": {
+    "bytes": 27143,
+    "sha256": "08f59c4cfadd1b298999890cadf0265d1caa6137b7ff3d9d45f8f9e8aa8bbc02"
+  },
+  "annotation-a5f-a01.txt": {
+    "bytes": 3377,
+    "sha256": "85afe4eb3b777ba563d91b8ada4ec665fcf565e71a86bb30b07fbc252dae494e"
+  },
+  "annotation-ahe-a03.txt": {
+    "bytes": 970,
+    "sha256": "540f5fe61ede85c166763e2bdfce212ab39eacef0665168f3fead7633f97fdb9"
+  },
+  "annotation-ahe-init.txt": {
+    "bytes": 1816,
+    "sha256": "98b08fdc7b099e878d5b856a6412d98c7e7edceb3776e3b4556c095b54afd764"
+  },
+  "inventory.json": {
+    "bytes": 2741,
+    "sha256": "362fcbfe5a062331bf8c4ee4c0eb6b616ee57b7a34d020c1a8b631aa9740a13a"
+  },
+  "manifest.json": {
+    "bytes": 1000,
+    "sha256": "af9eafff8b7060c2d4513d4adb98ec0d35c98c8b86dcf2b4ab47a31ae8fd25ef"
+  },
+  "targets.json": {
+    "bytes": 1247,
+    "sha256": "4c274011002040f5f40213a3931f0a46db5d30848a52e5b76a70ffeabd6df410"
+  },
+  "tokens.json": {
+    "bytes": 23020,
+    "sha256": "eb23b56ce46354e68e6c09f38d69e568e8c3a7c012bc02450e15454531cb002a"
+  }
+}

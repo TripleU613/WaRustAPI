@@ -1,3 +1,5 @@
+**Interactive media annotations (2026-12-12, offline).** Image and video events can preserve private polygons and inert location, channel, reference, music and link data. [Evidence](docs/protocol/media-annotations.md).
+
 **Private media display (2026-12-12, offline).** Attachment events can retain accessibility labels, dimensions, playback flags, document details and bounded thumbnails. [Evidence](docs/protocol/media-display.md).
 
 **Private sticker display (2026-12-12, offline).** WebP and wrapped WAS sticker events can preserve labels, emoji, premium values, timestamps and bounded preview data. Redacted media listings stay unchanged. [Evidence](docs/protocol/stickers.md#private-sticker-display).

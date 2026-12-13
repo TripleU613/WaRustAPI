@@ -1,0 +1,70 @@
+{
+  "annotation-07z-a1l.txt": {
+    "bytes": 3448,
+    "sha256": "d2c9693328e048211a78335dd2d68cce4ce3976a39768787b0de2b77105970ab"
+  },
+  "annotation-99g-dynamicmethod.txt": {
+    "bytes": 3543,
+    "sha256": "0668b10ab642823c4298cb0fa86ef1de67397115b3e88a1ba776f145f549ca07"
+  },
+  "annotation-99j-dynamicmethod.txt": {
+    "bytes": 3356,
+    "sha256": "9dde774f977bf4e29104418a150918fe8b368c57e10ce1701cfd488ddc18920e"
+  },
+  "annotation-99v-dynamicmethod.txt": {
+    "bytes": 3721,
+    "sha256": "0fb5aa6070ed210dfd9d1130852953c7c856ca4050994112145c0d90b43ff89c"
+  },
+  "annotation-9aj-dynamicmethod.txt": {
+    "bytes": 5172,
+    "sha256": "a3a437a2d43c1746ebfa15fd518a6bbcc6d99a8aa445e6f7660ae648351310cc"
+  },
+  "annotation-9ao-a00.txt": {
+    "bytes": 1376,
+    "sha256": "265ce484024c39e7daa310f546bcf55688ac9c3bd38f32eec4955f7674199d2c"
+  },
+  "annotation-9ao-dynamicmethod.txt": {
+    "bytes": 4735,
+    "sha256": "402aad069b51323bb482ce78c6fcd93ef59afddd2b58fd1b892253ad95eb4311"
+  },
+  "annotation-9b9-fornumber.txt": {
+    "bytes": 968,
+    "sha256": "f8621255d187f3802a4830daadbe803f8544f542562811cb880cd1c86de2135c"
+  },
+  "annotation-9b9-init.txt": {
+    "bytes": 1568,
+    "sha256": "ab8d957c0214f17a0ce768eb266ceeace5201e895458e4cb53fd4d6625a82996"
+  },
+  "annotation-a9c-a00.txt": {
+    "bytes": 11603,
+    "sha256": "6dc609bc3c309aaf98ada1e4c231e2939b51941290158e9a8486a622b9ff6467"
+  },
+  "annotation-a9c-a02.txt": {
+    "bytes": 2168,
+    "sha256": "8ba8fee4bf015e9c18b414e139e90f7ad93663dc8183984976fef39f6ef7cb24"
+  },
+  "annotation-dar-dynamicmethod.txt": {
+    "bytes": 3360,
+    "sha256": "d6a5f1e14ab2c9ec3f491b33898648af7bd86055fc8d71f4a0a1acc18b5abd44"
+  },
+  "annotation-dic-dynamicmethod.txt": {
+    "bytes": 3556,
+    "sha256": "d7535c52d297d09faf2bd87c02540a97030c1a9c3e340d54244bd2507d8a67fe"
+  },
+  "inventory.json": {
+    "bytes": 2741,
+    "sha256": "362fcbfe5a062331bf8c4ee4c0eb6b616ee57b7a34d020c1a8b631aa9740a13a"
+  },
+  "manifest.json": {
+    "bytes": 1000,
+    "sha256": "af9eafff8b7060c2d4513d4adb98ec0d35c98c8b86dcf2b4ab47a31ae8fd25ef"
+  },
+  "targets.json": {
+    "bytes": 4931,
+    "sha256": "dcc6fb100a34d539807e61ec0cfe941c7b96b928e148b8b0cc98292223b870dc"
+  },
+  "tokens.json": {
+    "bytes": 23020,
+    "sha256": "eb23b56ce46354e68e6c09f38d69e568e8c3a7c012bc02450e15454531cb002a"
+  }
+}

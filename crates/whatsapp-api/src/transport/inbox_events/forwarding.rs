@@ -34,15 +34,32 @@ struct Channel {
 }
 fn channel(raw: &[u8]) -> Option<ForwardedChannel> {
     let c = Channel::decode(raw).ok()?;
+    if c.name.chars().count() > 100
+        || c.profile_name
+            .as_deref()
+            .is_some_and(|s| s.chars().count() > 100)
+    {
+        return None;
+    }
+    project_channel(c)
+}
+
+// A9C.A00 reads 9A7 fields directly, without F2g's presence checks.
+// 9A7.<init> sets type 1 and empty strings. The int field starts at zero.
+pub(super) fn annotation_channel(raw: &[u8]) -> Option<ForwardedChannel> {
+    let mut c = Channel::decode(raw).ok()?;
+    c.id.get_or_insert(0);
+    c.kind.get_or_insert(1);
+    c.profile_name.get_or_insert_default();
+    c.accessibility_text.get_or_insert_default();
+    project_channel(c)
+}
+fn project_channel(c: Channel) -> Option<ForwardedChannel> {
     let id = Jid::parse(&c.jid).ok()?;
     if id.server != Server::Newsletter
         || id.is_ad()
         || id.user.is_empty()
         || !id.user.bytes().all(|b| b.is_ascii_digit())
-        || c.name.chars().count() > 100
-        || c.profile_name
-            .as_deref()
-            .is_some_and(|s| s.chars().count() > 100)
     {
         return None;
     }
