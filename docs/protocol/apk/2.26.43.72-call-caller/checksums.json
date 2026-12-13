@@ -1,0 +1,30 @@
+{
+  "caller.txt": {
+    "bytes": 1323,
+    "sha256": "0dd809c00a9da0e0241de92c89108e879da0dae6d188a86a284559ea36255f65"
+  },
+  "inventory.json": {
+    "bytes": 2741,
+    "sha256": "362fcbfe5a062331bf8c4ee4c0eb6b616ee57b7a34d020c1a8b631aa9740a13a"
+  },
+  "manifest.json": {
+    "bytes": 1000,
+    "sha256": "af9eafff8b7060c2d4513d4adb98ec0d35c98c8b86dcf2b4ab47a31ae8fd25ef"
+  },
+  "mode.txt": {
+    "bytes": 850,
+    "sha256": "52ec1623824dfb1c279e2e937bbc384fa5eae8a812afee731e428b34ce9cd197"
+  },
+  "name.txt": {
+    "bytes": 666,
+    "sha256": "517484ad784486bba1f731bafa80f581f76a626492e3d788b1f7790d4f733a55"
+  },
+  "targets.json": {
+    "bytes": 1075,
+    "sha256": "e267779ccf4e2c4c89d0235eb47ee5463ea98afe20b7a4ee4c1ce85b40a6db3f"
+  },
+  "tokens.json": {
+    "bytes": 23020,
+    "sha256": "eb23b56ce46354e68e6c09f38d69e568e8c3a7c012bc02450e15454531cb002a"
+  }
+}

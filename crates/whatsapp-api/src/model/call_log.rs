@@ -3,7 +3,7 @@ mod appearance;
 mod volume;
 pub use appearance::{CallAppearance, CallAppearances};
 mod heading;
-pub use heading::{CallHeading, CallNotice};
+pub use heading::{CallHeading, CallNotice, CallerNameModes};
 mod participants;
 pub mod ranking;
 pub use participants::CallGroupChecks;

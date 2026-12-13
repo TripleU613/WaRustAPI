@@ -2476,6 +2476,20 @@
       "description": "Return all three saved call appearance branches. The CLI exposes these together."
     },
     {
+      "symbol": "whatsapp_api::model::call_log::CallHistoryRow::caller_name_modes",
+      "x-cli": "events --matched-calls --json",
+      "x-transport": ["library", "cli"],
+      "x-live": false,
+      "description": "Return the two name lookup modes for an incoming group call. Caller identities and names are excluded."
+    },
+    {
+      "symbol": "whatsapp_api::model::call_log::CallHistoryRow::caller_line_en",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Render the English caller line with a supplied account-local name resolver. No line is produced when the resolver returns no name."
+    },
+    {
       "symbol": "whatsapp_api::model::call_log::CallHistoryRow::notice",
       "x-cli": "events --matched-calls --json",
       "x-transport": ["library", "cli"],
@@ -16396,6 +16410,7 @@
               "outcome_4515_on",
               "appearances",
               "notice",
+              "caller_name_modes",
               "heading",
               "connected_participants",
               "participants_result_5_or_100",
@@ -16441,6 +16456,16 @@
                   "default_mode": {"$ref": "#/components/schemas/CallAppearance"},
                   "alternate_off": {"$ref": "#/components/schemas/CallAppearance"},
                   "alternate_on": {"$ref": "#/components/schemas/CallAppearance"}
+                }
+              },
+              "caller_name_modes": {
+                "type": ["object", "null"],
+                "description": "Android display name lookup modes for property 0x3d76. Null skips the caller lookup.",
+                "additionalProperties": false,
+                "required": ["property_off", "property_on"],
+                "properties": {
+                  "property_off": {"enum": [1, 7]},
+                  "property_on": {"enum": [1, -1]}
                 }
               },
               "notice": {

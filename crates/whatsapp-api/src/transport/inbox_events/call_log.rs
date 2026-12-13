@@ -349,6 +349,7 @@ mod tests {
                 "from_me":false,"video":false,"result":2,"participant_count":2,
                 "heading":{"compact":"Voice call link","expanded":"Voice call link","property":null,"compact_if_18a3":false},
                 "notice":{"text":"Unknown caller","icon":"0x7f080df7","requires_18a3":false},
+                "caller_name_modes":null,
                 "appearances":{
                   "default_mode":{"icon":"0x7f080f35","tint":"0x7f060215","detail_color":"0x7f060371"},
                   "alternate_off":{"icon":"0x7f080f35","tint":"0x7f0607c9","detail_color":"0x7f060371"},

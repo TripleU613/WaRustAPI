@@ -1,3 +1,5 @@
+**Incoming group caller line (2026-12-13, offline).** [Matched calls](docs/protocol/call-log.md#incoming-group-caller-line) report name lookup modes. English rendering uses a caller-supplied resolver. The CLI omits identities and resolved names.
+
 **Saved call data usage (2026-12-13, offline).** [Matched calls](docs/protocol/call-log.md#saved-call-data-usage) show default English transfer labels. The formatter matched 39,917 local Java examples. Device rendering remains unverified.
 
 **Saved call appearance (2026-12-13, offline).** [Matched call resources](docs/protocol/call-log.md#saved-call-appearance) cover icons, tints and detail colors across Android display modes. Active settings and theme rendering remain unverified.

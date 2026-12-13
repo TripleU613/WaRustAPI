@@ -1,0 +1,41 @@
+{
+  "caller": {
+    "class": "Lcom/whatsapp/calling/ui/callhistory/calllog/CallLogActivityViewModel;",
+    "file": "caller.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A00",
+    "method_shorty": "LLL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log/heading.rs"
+    ]
+  },
+  "mode": {
+    "class": "LX/F2L;",
+    "file": "mode.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A00",
+    "method_shorty": "ILZ",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log/heading.rs"
+    ]
+  },
+  "name": {
+    "class": "LX/0cL;",
+    "file": "name.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0Y",
+    "method_shorty": "LLI",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log/heading.rs"
+    ]
+  }
+}

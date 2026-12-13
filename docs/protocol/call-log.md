@@ -750,3 +750,20 @@ Cases included consecutive small values, decimal half steps and adjacent
 bytes, seeded samples through 10^18 and the signed 64-bit maximum.
 **Unknown.** This comparison does not establish handset rendering, every
 possible floating-point rounding case or non-English quantity labels.
+
+## Incoming group caller line
+
+**Confirmed, Android 2.26.43.72.** [CallLogActivityViewModel.A05](apk/2.26.43.72-call-duration/duration.txt)
+016c–01d4 skips the lookup for links, rows failing DxN.A0V and outgoing calls.
+For the remaining incoming calls [A00](apk/2.26.43.72-call-caller/caller.txt)
+uses the mapped F5A.A01 user when available and otherwise keeps the original.
+[F2L.A00](apk/2.26.43.72-call-caller/mode.txt) returns mode 1 when DxN.A0U
+is false. Otherwise it returns 7 with property 0x3d76 disabled and −1 with it
+enabled. [0cL.A0Y](apk/2.26.43.72-call-caller/name.txt) returns the name field.
+A null result jumps to 029a. A non-null result supplies the single argument
+to resource 0x7f1226d0, whose default text is `%s called` in aapt2 output.
+
+**Unknown.** The active property, exact contact resolution and final handset
+presentation remain unverified. The library delegates mapping and display-name
+lookup to the supplied resolver. The matched call JSON exposes only the two
+possible mode values. Null means the lookup is skipped.

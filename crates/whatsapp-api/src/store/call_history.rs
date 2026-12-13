@@ -156,6 +156,8 @@ pub struct MatchedCallSummary {
     pub heading: Option<crate::model::call_log::CallHeading>,
     /// Optional notification explanation with the Android property requirement.
     pub notice: Option<crate::model::call_log::CallNotice>,
+    /// Name display mode alternatives without the caller identity.
+    pub caller_name_modes: Option<crate::model::call_log::CallerNameModes>,
     /// Android icon and color resources under each property combination.
     pub appearances: crate::model::call_log::CallAppearances,
     /// Distinct participants with final result 5.
@@ -216,6 +218,7 @@ impl MatchedCallSummary {
                     outcome_4515_on: row.outcome_label(true),
                     heading: row.heading_with_groups(group_checks),
                     notice: row.notice(),
+                    caller_name_modes: row.caller_modes_with_groups(group_checks),
                     appearances: row.appearances(),
                     connected_participants,
                     participants_result_5_or_100,

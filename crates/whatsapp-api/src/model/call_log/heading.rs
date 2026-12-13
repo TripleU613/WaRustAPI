@@ -120,6 +120,66 @@ impl CallHistoryRow {
     }
 }
 
+/// Android name lookup arguments for the incoming group caller line.
+/// The contact and resolved name stay outside the matched call JSON.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, serde::Serialize)]
+pub struct CallerNameModes {
+    /// F2L.A00 argument with property 0x3d76 disabled.
+    pub property_off: i32,
+    /// F2L.A00 argument with property 0x3d76 enabled.
+    pub property_on: i32,
+}
+
+impl CallHistoryRow {
+    /// CallLogActivityViewModel.A05 016c..01ba. No lookup for links,
+    /// outgoing calls or a direct call with only one distinct participant.
+    pub fn caller_name_modes(&self) -> Option<CallerNameModes> {
+        self.caller_modes_with_groups(self.participant_summary().0)
+    }
+
+    pub(crate) fn caller_modes_with_groups(
+        &self,
+        groups: CallGroupChecks,
+    ) -> Option<CallerNameModes> {
+        if self.key.from_me
+            || !groups.group_call
+            || self.local.as_ref().is_some_and(|d| d.call_link.is_some())
+        {
+            return None;
+        }
+        // F2L.A00 0000..0020 returns 1 before reading the property when A0U is false.
+        Some(if groups.group_without_jid_except_types_2_3 {
+            CallerNameModes {
+                property_off: 7,
+                property_on: -1,
+            }
+        } else {
+            CallerNameModes {
+                property_off: 1,
+                property_on: 1,
+            }
+        })
+    }
+
+    /// Render the default English 0x7f1226d0 resource with an account-local
+    /// name resolver. A missing name omits the line. The resolver receives
+    /// the lookup user and the opaque Android name mode, in that order.
+    pub fn caller_line_en(
+        &self,
+        property_3d76: bool,
+        resolve: impl FnOnce(&str, i32) -> Option<String>,
+    ) -> Option<String> {
+        let modes = self.caller_name_modes()?;
+        let mode = if property_3d76 {
+            modes.property_on
+        } else {
+            modes.property_off
+        };
+        let name = resolve(&self.key.user, mode)?;
+        Some(format!("{name} called"))
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::super::{
@@ -251,5 +311,56 @@ mod tests {
         r.key.from_me = false;
         r.result = 5;
         assert_eq!(r.notice(), None);
+    }
+
+    #[test]
+    fn caller_line_skips_unneeded_lookups_and_preserves_nullable_names() {
+        let mut r = row();
+        r.participants = vec![("a".into(), 2), ("a".into(), 4)];
+        assert_eq!(
+            r.caller_line_en(false, |_, _| panic!("direct lookup")),
+            None
+        );
+        r.participants.push(("b".into(), 5));
+        for (enabled, mode) in [(false, 7), (true, -1)] {
+            let line = r.caller_line_en(enabled, |user, value| {
+                assert_eq!(user, r.key.user);
+                assert_eq!(value, mode);
+                Some("A% B".into())
+            });
+            assert_eq!(line.as_deref(), Some("A% B called"));
+        }
+        assert_eq!(r.caller_line_en(false, |_, _| None), None);
+        for raw in [2, 3] {
+            r.call_type = raw;
+            assert_eq!(
+                r.caller_name_modes(),
+                Some(CallerNameModes {
+                    property_off: 1,
+                    property_on: 1
+                })
+            );
+        }
+        r.call_type = 0;
+        r.participants.clear();
+        r.group = Some("group".into());
+        assert_eq!(
+            r.caller_name_modes(),
+            Some(CallerNameModes {
+                property_off: 1,
+                property_on: 1
+            })
+        );
+        r.key.from_me = true;
+        assert_eq!(
+            r.caller_line_en(true, |_, _| panic!("outgoing lookup")),
+            None
+        );
+        r.key.from_me = false;
+        r.local.as_mut().unwrap().call_link = Some(LocalCallLink {
+            row_id: 1,
+            creator: None,
+        });
+        assert_eq!(r.caller_line_en(true, |_, _| panic!("link lookup")), None);
     }
 }
