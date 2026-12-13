@@ -853,13 +853,25 @@ fn reply_payload_for(
     target: &crate::model::message::MessageRef,
     body: &str,
 ) -> Result<Vec<u8>> {
+    guarded_reply_payload_for(store, account, peer, target, body).map(|(payload, _)| payload)
+}
+
+fn guarded_reply_payload_for<'a>(
+    store: &ProtocolStore,
+    account: &AccountRecord,
+    peer: &crate::model::jid::Jid,
+    target: &'a crate::model::message::MessageRef,
+    body: &str,
+) -> Result<(Vec<u8>, DirectPreviewGuard<'a>)> {
     let (participant, quoted) = quote_for(store, account, peer, target)?;
-    Ok(super::quotes::reply_payload(
+    let guard = DirectPreviewGuard::new(target, &quoted);
+    let payload = super::quotes::reply_payload(
         body,
         target.key.id.as_str(),
         &participant.to_string(),
         quoted,
-    ))
+    );
+    Ok((payload, guard))
 }
 
 /// `direct::prepare_payload` and the hybrid encryptor refuse larger plaintexts.
@@ -947,14 +959,49 @@ fn quote_for(
     if target.key.chat.jid().to_non_ad() != peer.to_non_ad() {
         return Err(Error::invalid("reply", "quoted message is in another chat"));
     }
-    // The caller's key alone cannot attribute another saved entry's body.
-    // The immutable SendRequest.chat attributes its body locally. APK 37.71
-    // BoQ.A00 traces reaction keys, not native quoted-reply validation.
-    let own_entry = if target.key.direction == Direction::Outgoing {
-        let entry = store.read(|tx| outbox().by_wire_id(tx, &target.key.id))?;
+    let quoted = store.read(|tx| {
+        direct_preview(
+            target,
+            tx.generation(),
+            |key| tx.get_json(Table::Checkpoints, key, 1),
+            || outbox().by_wire_id(tx, &target.key.id),
+        )
+    })?;
+    let (own_pn, own_lid) = store.write(|tx| login_identity(tx, account))?;
+    let participant = if target.key.direction == Direction::Incoming {
+        super::inbox::lid_for(store, peer)?.unwrap_or_else(|| peer.to_non_ad())
+    } else {
+        own_lid
+            .or(own_pn)
+            .ok_or_else(|| Error::invalid("reply", "own identity unknown"))?
+    };
+    Ok((participant, quoted))
+}
+
+// Reuse one projection for both initial reads and the final write transaction.
+// FQr.C9P (2.26.43.72) describes the preview. The concurrency check is local.
+fn direct_preview(
+    target: &crate::model::message::MessageRef,
+    generation: crate::model::ids::AccountGeneration,
+    mut get: impl FnMut(&[u8]) -> Result<Option<serde_json::Value>>,
+    outgoing: impl FnOnce() -> Result<Option<OutboxEntry>>,
+) -> Result<Vec<u8>> {
+    let peer = target.key.chat.jid().to_non_ad();
+    let stale = get(crate::store::stale_quote_key(generation, &target.key)?.as_bytes())?.is_some();
+    let preview = if target.key.direction == crate::model::message::Direction::Incoming {
+        if stale {
+            return Ok(super::quotes::conversation(""));
+        }
+        let key = format!("received:{peer}:{}", target.key.id.as_str());
+        get(key.as_bytes())?
+            .filter(|s| s["status"] == "decrypted")
+            .and_then(|mut s| serde_json::from_value::<Vec<u8>>(s["protobuf"].take()).ok())
+            .map(|plain| super::quotes::saved_quote(&plain))
+    } else {
+        let entry = outgoing()?;
         if entry
             .as_ref()
-            .is_some_and(|entry| entry.intent.chat.jid().to_non_ad() != peer.to_non_ad())
+            .is_some_and(|entry| entry.intent.chat.jid().to_non_ad() != peer)
         {
             return Err(Error::invalid(
                 "reply",
@@ -962,58 +1009,43 @@ fn quote_for(
             ));
         }
         entry
-    } else {
-        None
-    };
-    let id = target.key.id.as_str();
-    let (own_pn, own_lid) = store.write(|tx| login_identity(tx, account))?;
-    let peer_lid = super::inbox::lid_for(store, peer)?;
-    let (participant, quoted) = if target.key.direction == Direction::Incoming {
-        let key = format!("received:{}:{id}", peer.to_non_ad());
-        let saved: Option<serde_json::Value> = store.read(|tx| {
-            if tx
-                .get(
-                    Table::Checkpoints,
-                    crate::store::stale_quote_key(tx.generation(), &target.key)?.as_bytes(),
-                    1,
-                )?
-                .is_some()
-            {
-                return Ok(None);
-            }
-            tx.get_json(Table::Checkpoints, key.as_bytes(), 1)
-        })?;
-        // Only inbox's decrypted checkpoint publishes a message body.
-        // A terminal marker takes precedence over any stale protobuf.
-        let quoted = saved
-            .filter(|s| s["status"] == "decrypted")
-            .and_then(|s| serde_json::from_value::<Vec<u8>>(s["protobuf"].clone()).ok())
-            .map(|plain| super::quotes::saved_quote(&plain))
-            .unwrap_or_else(|| super::quotes::conversation(""));
-        (peer_lid.unwrap_or_else(|| peer.to_non_ad()), quoted)
-    } else {
-        let stale = store
-            .read(|tx| {
-                tx.get(
-                    Table::Checkpoints,
-                    crate::store::stale_quote_key(tx.generation(), &target.key)?.as_bytes(),
-                    1,
-                )
-            })?
-            .is_some();
-        let quoted = own_entry
             .filter(|_| !stale)
             .and_then(|entry| match entry.intent.content {
                 MessageContent::Text { body, .. } => Some(super::quotes::conversation(&body)),
                 _ => None,
             })
-            .unwrap_or_else(|| super::quotes::conversation(""));
-        let own = own_lid
-            .or(own_pn)
-            .ok_or_else(|| Error::invalid("reply", "own identity unknown"))?;
-        (own, quoted)
     };
-    Ok((participant, quoted))
+    Ok(preview.unwrap_or_else(|| super::quotes::conversation("")))
+}
+
+struct DirectPreviewGuard<'a> {
+    target: &'a crate::model::message::MessageRef,
+    digest: [u8; 32],
+}
+
+impl<'a> DirectPreviewGuard<'a> {
+    fn new(target: &'a crate::model::message::MessageRef, preview: &[u8]) -> Self {
+        use sha2::{Digest, Sha256};
+        Self {
+            target,
+            digest: Sha256::digest(preview).into(),
+        }
+    }
+    fn validate_in(&self, tx: &crate::store::WriteTx<'_>) -> Result<()> {
+        let current = Zeroizing::new(direct_preview(
+            self.target,
+            tx.generation(),
+            |key| tx.get_json(Table::Checkpoints, key, 1),
+            || outbox().by_wire_id_in_write(tx, &self.target.key.id),
+        )?);
+        if Self::new(self.target, &current).digest != self.digest {
+            return Err(Error::invalid(
+                "reply",
+                "saved preview changed before reservation",
+            ));
+        }
+        Ok(())
+    }
 }
 
 /// Encode a disappearing-timer, advanced-chat-privacy or keep-in-chat E2E
@@ -1441,6 +1473,7 @@ impl Pending {
             identity.as_deref()
         };
 
+        let mut preview_guard = None;
         let media = match &entry.intent.content {
             MessageContent::Media {
                 reference,
@@ -1458,6 +1491,7 @@ impl Pending {
                     // Same attribution and quotedMessage rules as a text reply.
                     Some(target) => {
                         let (participant, quoted) = quote_for(store, account, peer, target)?;
+                        preview_guard = Some(DirectPreviewGuard::new(target, &quoted));
                         Zeroizing::new(super::quotes::media_reply_payload(
                             &payload,
                             target.key.id.as_str(),
@@ -1512,7 +1546,12 @@ impl Pending {
                 // Outgoing styling is only meaningful on a status post, which
                 // this path does not send.
                 style: _,
-            } => Some(reply_payload_for(store, account, peer, target, body)?),
+            } => {
+                let (payload, guard) =
+                    guarded_reply_payload_for(store, account, peer, target, body)?;
+                preview_guard = Some(guard);
+                Some(payload)
+            }
             _ => None,
         };
         let reaction = match &entry.intent.content {
@@ -1605,6 +1644,9 @@ impl Pending {
             Encoder::new(TokenDictionary::comparison_2_26_37_71()).encode(node)?;
         store.write(|tx| {
             self.check_account_in(tx)?;
+            if let Some(guard) = &preview_guard {
+                guard.validate_in(tx)?;
+            }
             if vote_binding.is_some(){
 let read=store.read_snapshot()?;
 if read.generation()!=tx.generation(){return Err(Error::invalid("poll","vote generation changed"));}
@@ -5307,6 +5349,8 @@ mod quote_scope_tests {
                 .quoted
                 .unwrap()
         };
+        let guard = DirectPreviewGuard::new(&target, &preview());
+        store.write(|tx| guard.validate_in(tx)).unwrap();
         let before = store.journal_head().unwrap();
         let aborted: Result<()> = store.write(|tx| {
             tx.append_event(crate::sync::SyncEvent::MessageDeleted(target.key.clone()))?;
@@ -5325,6 +5369,25 @@ mod quote_scope_tests {
             .append_event(crate::sync::SyncEvent::MessageDeleted(target.key.clone()))
             .unwrap();
         assert_eq!(preview(), super::super::quotes::conversation(""));
+        assert!(
+            store
+                .write(|tx| {
+                    tx.put(
+                        Table::Checkpoints,
+                        b"test-preview-reservation",
+                        1,
+                        b"reserved",
+                    )?;
+                    guard.validate_in(tx)
+                })
+                .is_err()
+        );
+        assert!(
+            store
+                .read(|tx| tx.get(Table::Checkpoints, b"test-preview-reservation", 1))
+                .unwrap()
+                .is_none()
+        );
         store.write(|tx| tx.trim_events(deletion.cursor)).unwrap();
         assert_eq!(preview(), super::super::quotes::conversation(""));
     }
@@ -5431,6 +5494,18 @@ mod quote_scope_tests {
             let saved: Option<serde_json::Value> = store
                 .read(|tx| tx.get_json(Table::Checkpoints, checkpoint.as_bytes(), 1))
                 .unwrap();
+            let preview = super::super::quotes::decode(&reply)
+                .unwrap()
+                .quoted
+                .unwrap();
+            let guard = DirectPreviewGuard::new(&target, &preview);
+            store.write(|tx| guard.validate_in(tx)).unwrap();
+            let mut consumed = row.clone();
+            consumed["status"] = "consumed".into();
+            store
+                .write(|tx| tx.put_json(Table::Checkpoints, checkpoint.as_bytes(), 1, &consumed))
+                .unwrap();
+            assert!(store.write(|tx| guard.validate_in(tx)).is_err());
             assert_eq!(saved, Some(row));
         }
     }
@@ -5496,19 +5571,26 @@ mod quote_scope_tests {
             store.read(|tx| tx.scan(Table::Checkpoints, 1, 20)).unwrap(),
             before
         );
-        let payload = reply_payload_for(
-            &store,
-            &account,
-            &original,
-            &target(&original, wire),
-            "reply",
-        )
-        .unwrap();
+        let original_target = target(&original, wire);
+        let payload =
+            reply_payload_for(&store, &account, &original, &original_target, "reply").unwrap();
         assert!(
             payload
                 .windows(b"private original body".len())
                 .any(|w| w == b"private original body")
         );
+        let preview = super::super::quotes::decode(&payload)
+            .unwrap()
+            .quoted
+            .unwrap();
+        let guard = DirectPreviewGuard::new(&original_target, &preview);
+        store.write(|tx| guard.validate_in(tx)).unwrap();
+        store
+            .append_event(crate::sync::SyncEvent::MessageDeleted(
+                original_target.key.clone(),
+            ))
+            .unwrap();
+        assert!(store.write(|tx| guard.validate_in(tx)).is_err());
         let unknown = reply_payload_for(
             &store,
             &account,

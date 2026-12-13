@@ -264,7 +264,7 @@ an edit from the original message.
 
 **Unknown and limits.** The [retained history pass](#retained-history-on-open) cannot recover trimmed events,
 erase original records or retract already prepared messages. Direct
-lookup checks eligibility when constructing the preview. Android rendering
+replies also [recheck before reservation](#direct-preview-reservation). Android rendering
 and live behavior remain unverified.
 
 ## Retained history on open
@@ -289,3 +289,18 @@ once the fixture is repaired.
 Later opens process events after the previous checkpoint. A read or write
 error propagates to the opener. Events trimmed before any invalidation
 was recorded cannot be reconstructed from the journal.
+
+## Direct preview reservation
+
+**Local policy, verified offline.** Android 2.26.43.72 `FQr.C9P` informs
+[snapshot construction](messaging-transport.md#saved-audio-quote-snapshots).
+The concurrency check is a Rust storage decision. Direct text and media
+replies keep an in-memory SHA-256 digest of the preview bytes. Inside the
+reservation transaction the client rebuilds the preview with the same
+chat, checkpoint eligibility and invalidation checks. A changed digest
+aborts the transaction before the send can be reserved.
+
+**Limits.** Fixtures cover a deleted outgoing parent and consumed incoming
+media between reads. Changes that leave the preview bytes identical pass.
+This check cannot detect a remote deletion before it reaches local storage
+or retract a reservation after commit. Live behavior remains unknown.
