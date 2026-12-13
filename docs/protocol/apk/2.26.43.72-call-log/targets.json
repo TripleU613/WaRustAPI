@@ -1,0 +1,152 @@
+{
+  "call-log-2l9-a1m": {
+    "class": "LX/2L9;",
+    "file": "2L9-A1M.txt",
+    "method_filter": "A1M",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/call_log.rs",
+      "crates/whatsapp-api/src/model/call_log.rs"
+    ]
+  },
+  "call-log-dbg-a1k": {
+    "class": "LX/DBg;",
+    "file": "DBg-A1K.txt",
+    "method_filter": "A1K",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/call_log.rs",
+      "crates/whatsapp-api/src/model/call_log.rs"
+    ]
+  },
+  "call-log-dfp-fields": {
+    "class": "LX/DfP;",
+    "file": "DfP-fields.txt",
+    "method_filter": "dynamicMethod",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/call_log.rs",
+      "crates/whatsapp-api/src/model/call_log.rs"
+    ]
+  },
+  "call-log-dix-apl": {
+    "class": "LX/DiX;",
+    "file": "DiX-Apl.txt",
+    "method_filter": "Apl",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/call_log.rs",
+      "crates/whatsapp-api/src/model/call_log.rs"
+    ]
+  },
+  "call-log-dix-azv": {
+    "class": "LX/DiX;",
+    "file": "DiX-AZv.txt",
+    "method_filter": "AZv",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/call_log.rs",
+      "crates/whatsapp-api/src/model/call_log.rs"
+    ]
+  },
+  "call-log-dix-blx": {
+    "class": "LX/DiX;",
+    "file": "DiX-BLx.txt",
+    "method_filter": "BLx",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/call_log.rs",
+      "crates/whatsapp-api/src/model/call_log.rs"
+    ]
+  },
+  "call-log-dix-bml": {
+    "class": "LX/DiX;",
+    "file": "DiX-BMl.txt",
+    "method_filter": "BMl",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/call_log.rs",
+      "crates/whatsapp-api/src/model/call_log.rs"
+    ]
+  },
+  "call-log-dix-dynamicmethod": {
+    "class": "LX/DiX;",
+    "file": "DiX-dynamicMethod.txt",
+    "method_filter": "dynamicMethod",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/call_log.rs",
+      "crates/whatsapp-api/src/model/call_log.rs"
+    ]
+  },
+  "call-log-eal-fornumber": {
+    "class": "LX/EAL;",
+    "file": "EAL-forNumber.txt",
+    "method_filter": "forNumber",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/call_log.rs",
+      "crates/whatsapp-api/src/model/call_log.rs"
+    ]
+  },
+  "call-log-eal-values": {
+    "class": "LX/EAL;",
+    "file": "EAL-values.txt",
+    "method_filter": "<clinit>",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/call_log.rs",
+      "crates/whatsapp-api/src/model/call_log.rs"
+    ]
+  },
+  "call-log-ecc-fornumber": {
+    "class": "LX/ECC;",
+    "file": "ECC-forNumber.txt",
+    "method_filter": "forNumber",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/call_log.rs",
+      "crates/whatsapp-api/src/model/call_log.rs"
+    ]
+  },
+  "call-log-ecc-values": {
+    "class": "LX/ECC;",
+    "file": "ECC-values.txt",
+    "method_filter": "<clinit>",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/call_log.rs",
+      "crates/whatsapp-api/src/model/call_log.rs"
+    ]
+  },
+  "call-log-egq-a00": {
+    "class": "LX/EGQ;",
+    "file": "EGQ-A00.txt",
+    "method_filter": "A00",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/call_log.rs",
+      "crates/whatsapp-api/src/model/call_log.rs"
+    ]
+  },
+  "call-log-fps-aet": {
+    "class": "LX/FPs;",
+    "file": "FPs-AET.txt",
+    "method_filter": "AET",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/call_log.rs",
+      "crates/whatsapp-api/src/model/call_log.rs"
+    ]
+  },
+  "call-log-fps-cr7": {
+    "class": "LX/FPs;",
+    "file": "FPs-CR7.txt",
+    "method_filter": "CR7",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/call_log.rs",
+      "crates/whatsapp-api/src/model/call_log.rs"
+    ]
+  }
+}

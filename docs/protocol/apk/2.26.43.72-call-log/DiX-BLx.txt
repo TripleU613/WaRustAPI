@@ -1,0 +1,11 @@
+# class: LX/DiX;
+# extends: Lcom/google/protobuf/GeneratedMessageLite;
+
+.method public BLx(Z)  # .registers 2
+    # full signature: LX/DiX;->BLx()Z
+    0000..0004  iget  v0, v1, LX/DiX;->bitField0_:I
+    0004..0008  and-int/lit8  v0, v0, #0x2
+    0008..000e  invoke-static  {v0}, LX/2L9;->A1M(I)Z
+    000e..0010  move-result  v0
+    0010..0012  return  v0
+.end method

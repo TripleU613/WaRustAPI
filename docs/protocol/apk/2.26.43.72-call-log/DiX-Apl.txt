@@ -1,0 +1,8 @@
+# class: LX/DiX;
+# extends: Lcom/google/protobuf/GeneratedMessageLite;
+
+.method public Apl(L)  # .registers 2
+    # full signature: LX/DiX;->Apl()Ljava/lang/String;
+    0000..0004  iget-object  v0, v1, LX/DiX;->jid_:Ljava/lang/String;
+    0004..0006  return-object  v0
+.end method

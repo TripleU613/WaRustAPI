@@ -1,0 +1,27 @@
+# class: LX/ECC;
+# extends: Ljava/lang/Enum;
+
+.method public forNumber(LI)  # .registers 1
+    # full signature: LX/ECC;->forNumber(I)LX/ECC;
+    0000..0006  packed-switch  v0, payload@0x3c, cases=[0:@0xa, 1:@0x10, 2:@0x16, 3:@0x1c, 4:@0x22, 5:@0x28, 6:@0x2e, 7:@0x34], default@0x6
+    0006..0008  const/4  v0, #0x0
+    0008..000a  return-object  v0
+    000a..000e  sget-object  v0, LX/ECC;->A02:LX/ECC;
+    000e..0010  return-object  v0
+    0010..0014  sget-object  v0, LX/ECC;->A04:LX/ECC;
+    0014..0016  return-object  v0
+    0016..001a  sget-object  v0, LX/ECC;->A03:LX/ECC;
+    001a..001c  return-object  v0
+    001c..0020  sget-object  v0, LX/ECC;->A06:LX/ECC;
+    0020..0022  return-object  v0
+    0022..0026  sget-object  v0, LX/ECC;->A01:LX/ECC;
+    0026..0028  return-object  v0
+    0028..002c  sget-object  v0, LX/ECC;->A05:LX/ECC;
+    002c..002e  return-object  v0
+    002e..0032  sget-object  v0, LX/ECC;->A07:LX/ECC;
+    0032..0034  return-object  v0
+    0034..0038  sget-object  v0, LX/ECC;->A08:LX/ECC;
+    0038..003a  return-object  v0
+    003a..003c  nop
+    003c..0064  packed-switch-payload  size=8
+.end method

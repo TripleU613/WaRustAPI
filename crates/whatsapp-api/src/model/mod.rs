@@ -5,6 +5,7 @@
 //! never to a human-readable contact.
 
 pub mod calendar;
+pub mod call_log;
 pub mod ids;
 pub mod jid;
 /// Received list menus and product groups.

@@ -6688,6 +6688,11 @@ mod tests {
                 b"\x92\x01\x07\x32\x03Map\x38\x09",
                 Some("live_location"),
             ),
+            (
+                "CALL-LOG",
+                b"\xaa\x04\x06\x08\x00\x10\x01\x20\x00",
+                Some("call_log"),
+            ),
             ("ASK-PHONE", b"\xb2\x03\x00", Some("phone_request")),
             ("ASK-MAP", b"\xc2\x08\x00", Some("request")),
             (
@@ -6905,6 +6910,10 @@ mod tests {
                 MessageContent::ListMenu { menu, .. } => {
                     assert_eq!(kind, "menu");
                     assert_eq!(menu.sections[0].rows[0].id, "L");
+                }
+                MessageContent::CallLog(log) => {
+                    assert_eq!(kind, "call_log");
+                    assert_eq!(log.outcome, crate::model::call_log::CallOutcome::Missed);
                 }
                 MessageContent::PhoneNumberRequest { quoted: None } => {
                     assert_eq!(kind, "phone_request")

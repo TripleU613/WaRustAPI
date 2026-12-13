@@ -1,0 +1,169 @@
+# class: LX/FPs;
+# extends: Ljava/lang/Object;
+
+.method public CR7(LL)  # .registers 23
+    # full signature: LX/FPs;->CR7(LX/F2D;)LX/18U;
+    0000..0004  move-object/from16  v6, v22
+    0004..000a  invoke-static  {v6}, LX/F2D;->A02(LX/F2D;)LX/DiW;
+    000a..000c  move-result-object  v2
+    000c..0010  iget  v1, v2, LX/DiW;->bitField1_:I
+    0010..0014  const/high16  v0, #0x800000
+    0014..0016  and-int/2addr  v1, v0
+    0016..001c  invoke-static  {v1}, LX/2L9;->A1M(I)Z
+    001c..001e  move-result  v0
+    001e..0020  const/4  v14, #0x0
+    0020..0024  if-eqz  v0, +0x12d
+    0024..0028  iget-object  v7, v2, LX/DiW;->callLogMesssage_:LX/DfP;
+    0028..002c  if-nez  v7, +0x4
+    002c..0030  sget-object  v7, LX/DfP;->DEFAULT_INSTANCE:LX/DfP;
+    0030..0034  iget  v1, v7, LX/DfP;->bitField0_:I
+    0034..003a  invoke-static  {v1}, LX/DBg;->A1K(I)Z
+    003a..003c  move-result  v0
+    003c..0040  const/16  v2, #0xb
+    0040..0044  if-eqz  v0, +0x116
+    0044..0048  and-int/lit8  v0, v1, #0x2
+    0048..004c  if-eqz  v0, +0x10b
+    004c..0050  and-int/lit8  v0, v1, #0x8
+    0050..0056  invoke-static  {v0}, LX/2L9;->A1M(I)Z
+    0056..0058  move-result  v0
+    0058..005c  const-string  v11, "call log message missing call_type"
+    005c..0060  if-eqz  v0, +0xfc
+    0060..0064  iget-object  v3, v6, LX/F2D;->A0A:LX/1dW;
+    0064..0068  iget-boolean  v8, v7, LX/DfP;->isVideo_:Z
+    0068..006c  iget  v0, v7, LX/DfP;->callOutcome_:I
+    006c..0072  invoke-static  {v0}, LX/ECC;->forNumber(I)LX/ECC;
+    0072..0074  move-result-object  v13
+    0074..0078  if-nez  v13, +0x4
+    0078..007c  sget-object  v13, LX/ECC;->A02:LX/ECC;
+    007c..0080  iget-object  v0, v7, LX/DfP;->participants_:Lcom/google/protobuf/Internal$ProtobufList;
+    0080..0086  invoke-static  {v0}, LX/2LC;->A14(Ljava/lang/Object;)Ljava/util/ArrayList;
+    0086..0088  move-result-object  v4
+    0088..008e  invoke-interface  {v0}, Ljava/util/List;->iterator()Ljava/util/Iterator;
+    008e..0090  move-result-object  v12
+    0090..0096  invoke-interface  {v12}, Ljava/util/Iterator;->hasNext()Z
+    0096..0098  move-result  v0
+    0098..009c  if-eqz  v0, +0x3f
+    009c..00a2  invoke-interface  {v12}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+    00a2..00a4  move-result-object  v1
+    00a4..00a8  check-cast  v1, LX/FwC;
+    00a8..00ae  invoke-interface  {v1}, LX/FwC;->BMl()Z
+    00ae..00b0  move-result  v0
+    00b0..00b4  if-eqz  v0, +0x2c
+    00b4..00ba  invoke-interface  {v1}, LX/FwC;->BLx()Z
+    00ba..00bc  move-result  v0
+    00bc..00c0  if-eqz  v0, +0x1f
+    00c0..00c4  sget-object  v0, Lcom/whatsapp/infra/core/jid/UserJid;->Companion:LX/0Dj;
+    00c4..00ca  invoke-interface  {v1}, LX/FwC;->Apl()Ljava/lang/String;
+    00ca..00cc  move-result-object  v0
+    00cc..00d2  invoke-static  {v0}, LX/0Dj;->A01(Ljava/lang/String;)Lcom/whatsapp/infra/core/jid/UserJid;
+    00d2..00d4  move-result-object  v10
+    00d4..00da  invoke-interface  {v1}, LX/FwC;->AZv()LX/ECC;
+    00da..00dc  move-result-object  v0
+    00dc..00e2  invoke-static  {v0}, LX/EGQ;->A00(LX/ECC;)I
+    00e2..00e4  move-result  v9
+    00e4..00e8  const-wide/16  v0, #0xffff (-1)
+    00e8..00ec  new-instance  v5, LX/DxM;
+    00ec..00f2  invoke-direct  {v5, v10, v9, v0, v1}, LX/DxM;-><init>(Lcom/whatsapp/infra/core/jid/UserJid;IJ)V
+    00f2..00f8  invoke-virtual  {v4, v5}, Ljava/util/AbstractCollection;->add(Ljava/lang/Object;)Z
+    00f8..00fa  goto  -0x34
+    00fa..00fe  const-string  v0, "call log message participant missing call_outcome"
+    00fe..0104  invoke-static  {v0, v2}, LX/Dxp;->A06(Ljava/lang/String;I)LX/Dxp;
+    0104..0106  move-result-object  v0
+    0106..0108  throw  v0
+    0108..010c  const-string  v0, "call log message participant missing jid"
+    010c..0112  invoke-static  {v0, v2}, LX/Dxp;->A06(Ljava/lang/String;I)LX/Dxp;
+    0112..0114  move-result-object  v0
+    0114..0116  throw  v0
+    0116..011a  iget-object  v5, v3, LX/1dW;->A00:LX/0DY;
+    011a..0120  invoke-static  {v5}, LX/0Dn;->A0k(Lcom/whatsapp/infra/core/jid/Jid;)Z
+    0120..0122  move-result  v0
+    0122..0126  if-eqz  v0, +0x55
+    0126..0128  move-object  v10, v5
+    0128..012c  if-eqz  v10, +0x91
+    012c..0130  iget-object  v0, v3, LX/1dW;->A01:Ljava/lang/String;
+    0130..0136  invoke-static  {v0}, LX/0Nv;->A0B(Ljava/lang/String;)Ljava/lang/String;
+    0136..0138  move-result-object  v9
+    0138..013e  invoke-static  {v9}, LX/00L;->A05(Ljava/lang/Object;)V
+    013e..0144  invoke-static  {v9}, LX/00l;->A05(Ljava/lang/Object;)V
+    0144..0148  check-cast  v10, Lcom/whatsapp/infra/core/jid/UserJid;
+    0148..014c  iget-boolean  v1, v3, LX/1dW;->A02:Z
+    014c..014e  const/4  v0, #0xff (-1)
+    014e..0152  new-instance  v2, LX/F5A;
+    0152..0158  invoke-direct  {v2, v10, v9, v0, v1}, LX/F5A;-><init>(Lcom/whatsapp/infra/core/jid/UserJid;Ljava/lang/String;IZ)V
+    0158..015c  iget-wide  v0, v6, LX/F2D;->A05:J
+    015c..0160  new-instance  v15, LX/DxN;
+    0160..0164  move/from16  v20, v8
+    0164..0168  move-object/from16  v17, v4
+    0168..016c  move-wide/from16  v18, v0
+    016c..0170  move-object/from16  v16, v2
+    0170..0176  invoke-direct/range  {v15..v20}, LX/DxN;-><init>(LX/F5A;Ljava/util/List;JZ)V
+    0176..017a  move-object/from16  v0, v21
+    017a..017e  iget-object  v0, v0, LX/FPs;->A00:LX/0kd;
+    017e..0184  invoke-virtual  {v0, v2}, LX/0kd;->A07(LX/F5A;)LX/DxN;
+    0184..0186  move-result-object  v4
+    0186..018c  invoke-static  {v13}, LX/EGQ;->A00(LX/ECC;)I
+    018c..018e  move-result  v0
+    018e..0194  invoke-virtual  {v15, v0}, LX/DxN;->A0J(I)V
+    0194..0198  iget  v0, v7, LX/DfP;->callType_:I
+    0198..019e  invoke-static  {v0}, LX/EAL;->forNumber(I)LX/EAL;
+    019e..01a0  move-result-object  v0
+    01a0..01a4  if-nez  v0, +0x4
+    01a4..01a8  sget-object  v0, LX/EAL;->A01:LX/EAL;
+    01a8..01ae  invoke-virtual  {v0}, Ljava/lang/Enum;->ordinal()I
+    01ae..01b0  move-result  v2
+    01b0..01b2  const/4  v1, #0x1
+    01b2..01b4  const/4  v0, #0x0
+    01b4..01b8  if-eq  v2, v0, +0x1a
+    01b8..01ba  const/4  v0, #0x2
+    01ba..01be  if-eq  v2, v1, +0x16
+    01be..01c2  if-eq  v2, v0, +0x15
+    01c2..01c8  invoke-static  {}, LX/2L6;->A1N()LX/2K2;
+    01c8..01ca  move-result-object  v0
+    01ca..01cc  throw  v0
+    01cc..01d0  iget-object  v1, v6, LX/F2D;->A06:LX/0DY;
+    01d0..01d6  invoke-static  {v1}, LX/0Dn;->A0k(Lcom/whatsapp/infra/core/jid/Jid;)Z
+    01d6..01d8  move-result  v0
+    01d8..01dc  if-eqz  v0, +0x39
+    01dc..01e2  invoke-static  {v1}, LX/2L7;->A11(Ljava/lang/Object;)Lcom/whatsapp/infra/core/jid/UserJid;
+    01e2..01e4  move-result-object  v10
+    01e4..01e6  goto  -0x5e
+    01e6..01e8  const/4  v0, #0x1
+    01e8..01ee  invoke-virtual  {v15, v0}, LX/DxN;->A0K(I)V
+    01ee..01f2  if-eqz  v4, +0x24
+    01f2..01f8  invoke-static  {v4}, LX/DxN;->A02(LX/DxN;)V
+    01f8..01fc  iget  v0, v4, LX/DxN;->A0A:I
+    01fc..0202  invoke-virtual  {v15, v0}, LX/DxN;->A0M(I)V
+    0202..0208  invoke-static  {v5}, LX/0Dn;->A0l(Lcom/whatsapp/infra/core/jid/Jid;)Z
+    0208..020a  move-result  v0
+    020a..020e  if-eqz  v0, +0xc
+    020e..0212  const-string  v0, "null cannot be cast to non-null type com.whatsapp.infra.core.jid.GroupJid"
+    0212..0218  invoke-static  {v5, v0}, LX/00l;->A0C(Ljava/lang/Object;Ljava/lang/String;)V
+    0218..021c  check-cast  v5, Lcom/whatsapp/infra/core/jid/GroupJid;
+    021c..0222  invoke-virtual  {v15, v5}, LX/DxN;->A0N(Lcom/whatsapp/infra/core/jid/GroupJid;)V
+    0222..0226  iget-boolean  v0, v6, LX/F2D;->A0X:Z
+    0226..022a  if-eqz  v0, +0xa
+    022a..022e  new-instance  v0, LX/1gH;
+    022e..0234  invoke-direct  {v0, v3, v15}, LX/1gH;-><init>(LX/1dW;LX/DxN;)V
+    0234..0236  return-object  v0
+    0236..0238  const/4  v0, #0x0
+    0238..023a  goto  -0x1e
+    023a..023e  if-eqz  v4, +0x20
+    023e..0242  new-instance  v0, LX/1gH;
+    0242..0248  invoke-direct  {v0, v3, v4}, LX/1gH;-><init>(LX/1dW;LX/DxN;)V
+    0248..024a  return-object  v0
+    024a..0250  invoke-static  {v11, v2}, LX/Dxp;->A06(Ljava/lang/String;I)LX/Dxp;
+    0250..0252  move-result-object  v0
+    0252..0254  throw  v0
+    0254..025a  invoke-static  {v11, v2}, LX/Dxp;->A06(Ljava/lang/String;I)LX/Dxp;
+    025a..025c  move-result-object  v0
+    025c..025e  throw  v0
+    025e..0262  const-string  v0, "call log message missing call_outcome"
+    0262..0268  invoke-static  {v0, v2}, LX/Dxp;->A06(Ljava/lang/String;I)LX/Dxp;
+    0268..026a  move-result-object  v0
+    026a..026c  throw  v0
+    026c..0270  const-string  v0, "call log message missing is_video"
+    0270..0276  invoke-static  {v0, v2}, LX/Dxp;->A06(Ljava/lang/String;I)LX/Dxp;
+    0276..0278  move-result-object  v0
+    0278..027a  throw  v0
+    027a..027c  return-object  v14
+.end method

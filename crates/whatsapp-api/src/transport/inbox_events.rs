@@ -19,6 +19,7 @@ use sha2::{Digest, Sha256};
 mod album;
 mod buttons;
 mod calendar;
+mod call_log;
 mod collections;
 mod contact_cards;
 mod interactive;
@@ -750,6 +751,12 @@ fn project(
                 return unsupported();
             };
             return event_with_content(key, node, payload, Some(content), own);
+        }
+        if fields.contains(&69) {
+            let Some(log) = call_log::decode(payload, &fields) else {
+                return unsupported();
+            };
+            return event_with_content(key, node, payload, Some((log, None)), own);
         }
         if fields.iter().any(|f| matches!(f, 54 | 136 | 138)) {
             let Some(content) = location_request::decode(key, node, payload, &fields, own) else {

@@ -339,6 +339,8 @@ pub enum MessageContent {
         /// Optional parent reference.
         quoted: Option<MessageRef>,
     },
+    /// Private call history reported by the sender.
+    CallLog(Box<super::call_log::CallLog>),
     /// A request to share a phone number. No response is generated.
     PhoneNumberRequest {
         /// Optional quoted message.

@@ -1,0 +1,13 @@
+# class: LX/DiX;
+# extends: Lcom/google/protobuf/GeneratedMessageLite;
+
+.method public BMl(Z)  # .registers 3
+    # full signature: LX/DiX;->BMl()Z
+    0000..0004  iget  v0, v2, LX/DiX;->bitField0_:I
+    0004..0006  const/4  v1, #0x1
+    0006..000a  and-int/lit8  v0, v0, #0x1
+    000a..000e  if-eqz  v0, +0x3
+    000e..0010  return  v1
+    0010..0012  const/4  v0, #0x0
+    0012..0014  return  v0
+.end method

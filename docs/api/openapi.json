@@ -6346,6 +6346,92 @@
         "x-live": false,
         "description": "Receive-only request with an optional quoted message reference. It never shares a phone number."
       },
+      "CallLogContent": {
+        "type": "object",
+        "required": [
+          "CallLog"
+        ],
+        "properties": {
+          "CallLog": {
+            "type": "object",
+            "required": [
+              "video",
+              "outcome",
+              "call_type",
+              "duration_secs",
+              "participants"
+            ],
+            "properties": {
+              "video": {
+                "type": "boolean"
+              },
+              "outcome": {
+                "type": "string",
+                "enum": [
+                  "Connected",
+                  "Missed",
+                  "Failed",
+                  "Rejected",
+                  "AcceptedElsewhere",
+                  "Ongoing",
+                  "SilencedByDnd",
+                  "SilencedUnknownCaller"
+                ]
+              },
+              "call_type": {
+                "type": "string",
+                "enum": [
+                  "Regular",
+                  "ScheduledCall",
+                  "VoiceChat"
+                ]
+              },
+              "duration_secs": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "format": "int64"
+              },
+              "participants": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "jid",
+                    "outcome"
+                  ],
+                  "properties": {
+                    "jid": {
+                      "type": "string"
+                    },
+                    "outcome": {
+                      "type": "string",
+                      "enum": [
+                        "Connected",
+                        "Missed",
+                        "Failed",
+                        "Rejected",
+                        "AcceptedElsewhere",
+                        "Ongoing",
+                        "SilencedByDnd",
+                        "SilencedUnknownCaller"
+                      ]
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "additionalProperties": false,
+        "x-cli": "events",
+        "x-transport": "Android incoming call log",
+        "x-live": false,
+        "description": "Private sender claims, including optional wire duration. Explicit unknown outcome and type values fall back to Connected and Regular. No local call is initiated or verified."
+      },
       "LocationRequestContent": {
         "oneOf": [
           {
@@ -11589,6 +11675,9 @@
         },
         "x-phone-number-request-content": {
           "$ref": "#/components/schemas/PhoneNumberRequestContent"
+        },
+        "x-call-log-content": {
+          "$ref": "#/components/schemas/CallLogContent"
         },
         "x-location-request-content": {
           "$ref": "#/components/schemas/LocationRequestContent"

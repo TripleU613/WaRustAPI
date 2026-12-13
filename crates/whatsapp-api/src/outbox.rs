@@ -257,6 +257,7 @@ fn validate(req: &SendRequest, limits: &Limits) -> Result<()> {
             "content",
             "selection replies are receive-only",
         )),
+        MessageContent::CallLog(_) => Err(Error::invalid("content", "call logs are receive-only")),
         MessageContent::PhoneNumberRequest { .. } => Err(Error::invalid(
             "content",
             "phone number requests are receive-only",

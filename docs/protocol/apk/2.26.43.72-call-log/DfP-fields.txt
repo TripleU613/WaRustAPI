@@ -1,0 +1,69 @@
+# class: LX/DfP;
+# extends: Lcom/google/protobuf/GeneratedMessageLite;
+
+.method public dynamicMethod(LLLL)  # .registers 9
+    # full signature: LX/DfP;->dynamicMethod(Lcom/google/protobuf/GeneratedMessageLite$MethodToInvoke;Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    0000..0006  invoke-virtual  {v6}, Ljava/lang/Enum;->ordinal()I
+    0006..0008  move-result  v1
+    0008..000a  const/4  v4, #0x1
+    000a..000c  const/4  v0, #0x0
+    000c..0012  packed-switch  v1, payload@0xe0, cases=[0:@0x82, 1:@0x80, 2:@0x1c, 3:@0xd2, 4:@0x92, 5:@0x8c, 6:@0x9e], default@0x12
+    0012..0018  invoke-static  {}, LX/8t1;->A1K()Ljava/lang/UnsupportedOperationException;
+    0018..001a  move-result-object  v0
+    001a..001c  throw  v0
+    001c..0020  sget-object  v1, LX/F8f;->A00:Lcom/google/protobuf/Internal$EnumVerifier;
+    0020..0024  sget-object  v3, LX/F8g;->A00:Lcom/google/protobuf/Internal$EnumVerifier;
+    0024..0028  const/16  v0, #0x9
+    0028..002c  new-array  v2, v0, [Ljava/lang/Object;
+    002c..0032  invoke-static  {v2}, LX/8t2;->A1Y([Ljava/lang/Object;)V
+    0032..0036  const-string  v0, "isVideo_"
+    0036..003a  aput-object  v0, v2, v4
+    003a..003e  const-string  v0, "callOutcome_"
+    003e..0044  invoke-static  {v0, v1, v2}, LX/DBb;->A19(Ljava/lang/Object;Ljava/lang/Object;[Ljava/lang/Object;)V
+    0044..0048  const-string  v1, "durationSecs_"
+    0048..004a  const/4  v0, #0x4
+    004a..004e  aput-object  v1, v2, v0
+    004e..0052  const-string  v0, "callType_"
+    0052..0058  invoke-static  {v0, v3, v2}, LX/DBb;->A1B(Ljava/lang/Object;Ljava/lang/Object;[Ljava/lang/Object;)V
+    0058..005c  const-string  v1, "participants_"
+    005c..005e  const/4  v0, #0x7
+    005e..0062  aput-object  v1, v2, v0
+    0062..0066  const-class  v1, LX/DiX;
+    0066..006a  const/16  v0, #0x8
+    006a..006e  aput-object  v1, v2, v0
+    006e..0072  const-string  v1, "\u{1}\u{5}\0\u{1}\u{1}\u{5}\u{5}\0\u{1}\0\u{1}ဇ\0\u{2}\u{180c}\u{1}\u{3}ဂ\u{2}\u{4}\u{180c}\u{3}\u{5}\u{1b}"
+    0072..0076  sget-object  v0, LX/DfP;->DEFAULT_INSTANCE:LX/DfP;
+    0076..007c  invoke-static  {v0, v1, v2}, Lcom/google/protobuf/GeneratedMessageLite;->newMessageInfo(Lcom/google/protobuf/MessageLite;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/Object;
+    007c..007e  move-result-object  v0
+    007e..0080  return-object  v0
+    0080..0082  return-object  v0
+    0082..0088  invoke-static  {v4}, Ljava/lang/Byte;->valueOf(B)Ljava/lang/Byte;
+    0088..008a  move-result-object  v0
+    008a..008c  return-object  v0
+    008c..0090  sget-object  v0, LX/DfP;->DEFAULT_INSTANCE:LX/DfP;
+    0090..0092  return-object  v0
+    0092..0096  new-instance  v0, LX/DQA;
+    0096..009c  invoke-direct  {v0}, LX/DQA;-><init>()V
+    009c..009e  return-object  v0
+    009e..00a2  sget-object  v0, LX/DfP;->PARSER:Lcom/google/protobuf/Parser;
+    00a2..00a6  if-nez  v0, +0x1d
+    00a6..00aa  const-class  v1, LX/DfP;
+    00aa..00ac  monitor-enter
+    00ac..00b0  sget-object  v0, LX/DfP;->PARSER:Lcom/google/protobuf/Parser;
+    00b0..00b4  if-nez  v0, +0xc
+    00b4..00b8  sget-object  v0, Lcom/google/protobuf/AbstractParser;->EMPTY_REGISTRY:Lcom/google/protobuf/ExtensionRegistryLite;
+    00b8..00bc  sget-object  v0, LX/DfP;->DEFAULT_INSTANCE:LX/DfP;
+    00bc..00c2  invoke-static  {v0}, LX/8t1;->A0Y(Lcom/google/protobuf/GeneratedMessageLite;)Lcom/google/protobuf/GeneratedMessageLite$DefaultInstanceBasedParser;
+    00c2..00c4  move-result-object  v0
+    00c4..00c8  sput-object  v0, LX/DfP;->PARSER:Lcom/google/protobuf/Parser;
+    00c8..00ca  monitor-exit
+    00ca..00cc  return-object  v0
+    00cc..00ce  move-exception  v0
+    00ce..00d0  monitor-exit
+    00d0..00d2  throw  v0
+    00d2..00d6  new-instance  v0, LX/DfP;
+    00d6..00dc  invoke-direct  {v0}, LX/DfP;-><init>()V
+    00dc..00de  return-object  v0
+    00de..00e0  nop
+    00e0..0104  packed-switch-payload  size=7
+.end method

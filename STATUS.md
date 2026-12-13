@@ -1,3 +1,5 @@
+**Call logs (2026-12-12, offline).** Private events decode Android call type, video flag, reported outcome, participant claims and optional duration. [Evidence](docs/protocol/call-log.md).
+
 **Phone number requests (2026-12-12, offline).** Direct, group and authenticated own-device events distinguish requests from shared contacts. No reply is generated. [Evidence](docs/protocol/phone-request.md).
 
 **Poll option proposals (2026-12-12, offline).** Private events link added labels to eligible saved Android polls. Voting and option reconciliation remain open. [Evidence](docs/protocol/poll-add.md).

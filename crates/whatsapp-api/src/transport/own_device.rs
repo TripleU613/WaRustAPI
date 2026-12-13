@@ -110,6 +110,8 @@ pub(super) fn payload(payload: &[u8], chat: &Jid) -> Option<Zeroizing<Vec<u8>>> 
         #[prost(bytes = "vec", optional, tag = "18")]
         live_location: Option<Vec<u8>>,
         // APK 2.26.43.72 DiW requestLocationMessage and requestLocationUpdateMessage.
+        #[prost(bytes = "vec", optional, tag = "69")]
+        call_log: Option<Vec<u8>>,
         #[prost(bytes = "vec", optional, tag = "54")]
         phone_request: Option<Vec<u8>>,
         #[prost(bytes = "vec", optional, tag = "136")]
@@ -274,6 +276,7 @@ pub(super) fn payload(payload: &[u8], chat: &Jid) -> Option<Zeroizing<Vec<u8>>> 
                 | 60
                 | 64
                 | 66
+                | 69
                 | 74
                 | 75
                 | 76
@@ -329,6 +332,7 @@ pub(super) fn payload(payload: &[u8], chat: &Jid) -> Option<Zeroizing<Vec<u8>>> 
         || text.contacts.is_some()
         || text.location.is_some()
         || text.live_location.is_some()
+        || text.call_log.is_some()
         || text.phone_request.is_some()
         || text.location_request.is_some()
         || text.location_update.is_some()
