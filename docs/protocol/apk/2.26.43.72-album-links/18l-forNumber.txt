@@ -1,0 +1,52 @@
+# class: LX/18l;
+# extends: Ljava/lang/Enum;
+
+.method public forNumber(LI)  # .registers 1
+    # full signature: LX/18l;->forNumber(I)LX/18l;
+    0000..0006  packed-switch  v0, payload@0x88, cases=[0:@0x82, 1:@0x7c, 2:@0x76, 3:@0x70, 4:@0x6, 5:@0x6a, 6:@0x64, 7:@0x5e, 8:@0x58, 9:@0x52, 10:@0x4c, 11:@0x46, 12:@0x40, 13:@0x3a, 14:@0x6, 15:@0x34, 16:@0x2e, 17:@0x28, 18:@0x22, 19:@0x1c, 20:@0x16, 21:@0x10, 22:@0xa], default@0x6
+    0006..0008  const/4  v0, #0x0
+    0008..000a  return-object  v0
+    000a..000e  sget-object  v0, LX/18l;->A0L:LX/18l;
+    000e..0010  return-object  v0
+    0010..0014  sget-object  v0, LX/18l;->A01:LX/18l;
+    0014..0016  return-object  v0
+    0016..001a  sget-object  v0, LX/18l;->A0B:LX/18l;
+    001a..001c  return-object  v0
+    001c..0020  sget-object  v0, LX/18l;->A07:LX/18l;
+    0020..0022  return-object  v0
+    0022..0026  sget-object  v0, LX/18l;->A0J:LX/18l;
+    0026..0028  return-object  v0
+    0028..002c  sget-object  v0, LX/18l;->A0E:LX/18l;
+    002c..002e  return-object  v0
+    002e..0032  sget-object  v0, LX/18l;->A0I:LX/18l;
+    0032..0034  return-object  v0
+    0034..0038  sget-object  v0, LX/18l;->A0D:LX/18l;
+    0038..003a  return-object  v0
+    003a..003e  sget-object  v0, LX/18l;->A0G:LX/18l;
+    003e..0040  return-object  v0
+    0040..0044  sget-object  v0, LX/18l;->A0A:LX/18l;
+    0044..0046  return-object  v0
+    0046..004a  sget-object  v0, LX/18l;->A0K:LX/18l;
+    004a..004c  return-object  v0
+    004c..0050  sget-object  v0, LX/18l;->A05:LX/18l;
+    0050..0052  return-object  v0
+    0052..0056  sget-object  v0, LX/18l;->A0H:LX/18l;
+    0056..0058  return-object  v0
+    0058..005c  sget-object  v0, LX/18l;->A0C:LX/18l;
+    005c..005e  return-object  v0
+    005e..0062  sget-object  v0, LX/18l;->A09:LX/18l;
+    0062..0064  return-object  v0
+    0064..0068  sget-object  v0, LX/18l;->A0F:LX/18l;
+    0068..006a  return-object  v0
+    006a..006e  sget-object  v0, LX/18l;->A06:LX/18l;
+    006e..0070  return-object  v0
+    0070..0074  sget-object  v0, LX/18l;->A03:LX/18l;
+    0074..0076  return-object  v0
+    0076..007a  sget-object  v0, LX/18l;->A02:LX/18l;
+    007a..007c  return-object  v0
+    007c..0080  sget-object  v0, LX/18l;->A08:LX/18l;
+    0080..0082  return-object  v0
+    0082..0086  sget-object  v0, LX/18l;->A04:LX/18l;
+    0086..0088  return-object  v0
+    0088..00ec  packed-switch-payload  size=23
+.end method

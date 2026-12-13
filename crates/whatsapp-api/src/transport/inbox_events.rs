@@ -15,6 +15,8 @@ use crate::{
     sync::SyncEvent,
 };
 use sha2::{Digest, Sha256};
+#[cfg(feature = "experimental-registration-https")]
+mod album;
 mod buttons;
 mod calendar;
 mod collections;
@@ -24,6 +26,7 @@ mod location;
 mod location_request;
 mod menu;
 mod order;
+mod parent;
 mod rsvp;
 mod selection;
 mod template;
@@ -1805,6 +1808,12 @@ pub(super) fn own_device_message(
     let SyncEvent::NewMessage(mut message) = projected else {
         return Ok(None);
     };
+    #[cfg(feature = "experimental-registration-https")]
+    if let Some(actor) = super::receipts::jid(node, "from").map(|j| j.to_non_ad())
+        && own.iter().any(|j| j.to_non_ad() == actor)
+    {
+        album::attach(tx, chat, &actor, &mut message, payload, own, true)?;
+    }
     message.key.direction = Direction::Outgoing;
     message.key.sender = None;
     if let MessageContent::LocationRequestCancelled(c) = &mut message.content {
@@ -1911,6 +1920,17 @@ pub(super) fn publish(
         }
     } else {
         projected
+    };
+    #[cfg(feature = "experimental-registration-https")]
+    let projected = {
+        let mut event = projected;
+        if let SyncEvent::NewMessage(m) = &mut event
+            && let Some((chat, actor)) = super::inbox::group_sender(node)
+                .or_else(|| super::inbox::session_sender(node).map(|j| (j.clone(), j)))
+        {
+            album::attach(tx, &chat, &actor.to_non_ad(), m, payload, &own, false)?;
+        }
+        event
     };
     if let Some(marker) = tx.get_json::<serde_json::Value>(Table::Inbox, key, 1)? {
         if !matches!(

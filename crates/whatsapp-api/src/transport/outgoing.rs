@@ -1938,6 +1938,7 @@ mod tests {
         let id = ClientRequestId::new("preflight-corrupt").unwrap();
         let peer = Jid::parse("100@s.whatsapp.net").unwrap();
         let reference = MediaReference {
+            album: None,
             sealed: vec![1, 2, 3].into(),
             kind: MediaKind::Image,
             mime_type: "image/png".into(),

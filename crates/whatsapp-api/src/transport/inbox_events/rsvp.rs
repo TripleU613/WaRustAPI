@@ -1,6 +1,9 @@
 //! Android 2.26.43.72 FP0.A01 event response branch. See docs/protocol/event-responses.md.
-use super::super::{group_inbox, own_device, polls};
-use super::{MessageContent, MessageId, Node, Table, WriteTx};
+use super::super::polls;
+use super::parent::Target;
+#[cfg(test)]
+use super::{super::group_inbox, Table};
+use super::{MessageContent, MessageId, Node, WriteTx};
 use crate::{
     Result,
     model::{
@@ -29,17 +32,6 @@ struct Update {
     ciphertext: Vec<u8>,
     #[prost(bytes, tag = "3")]
     iv: Vec<u8>,
-}
-#[derive(Message)]
-struct Target {
-    #[prost(string, optional, tag = "1")]
-    remote: Option<String>,
-    #[prost(bool, tag = "2")]
-    from_me: bool,
-    #[prost(string, tag = "3")]
-    id: String,
-    #[prost(string, optional, tag = "4")]
-    participant: Option<String>,
 }
 // DdE.dynamicMethod 0048.
 #[derive(Message)]
@@ -160,40 +152,8 @@ pub(super) fn resolve(
         return Ok(None);
     }
     let own_parent = ours(&creator);
-    let saved = if own_parent {
-        tx.get_json(
-            Table::Checkpoints,
-            format!("received-own:{chat}:{}", target.id).as_bytes(),
-            1,
-        )?
-    } else if chat.is_group() {
-        let parent = Node::new("message")
-            .attr("from", chat.clone())
-            .attr("participant", creator.clone())
-            .attr("id", target.id.as_str());
-        group_inbox::select(&parent, |k| tx.get(Table::Checkpoints, k, 1))?.saved
-    } else {
-        if creator != *chat {
-            return Ok(None);
-        }
-        tx.get_json(
-            Table::Checkpoints,
-            format!("received:{chat}:{}", target.id).as_bytes(),
-            1,
-        )?
-    };
-    let Some(mut row) = saved.filter(|v| v["status"] == "decrypted") else {
+    let Some(raw) = super::parent::load(tx, chat, &creator, &target.id, own_parent)? else {
         return Ok(None);
-    };
-    let raw: Zeroizing<Vec<u8>> = serde_json::from_value(row["protobuf"].take())
-        .map_err(|_| crate::Error::invalid("event", "invalid stored parent"))?;
-    let raw = if own_parent {
-        let Some(inner) = own_device::payload(&raw, chat) else {
-            return Ok(None);
-        };
-        inner
-    } else {
-        raw
     };
     Ok(project(&raw, &target.id, &creator, actor, &update))
 }

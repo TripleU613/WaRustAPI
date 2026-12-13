@@ -1,0 +1,91 @@
+{
+  "album-link-18l-fornumber": {
+    "class": "LX/18l;",
+    "file": "18l-forNumber.txt",
+    "method_filter": "forNumber",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/album.rs",
+      "crates/whatsapp-api/src/model/message.rs"
+    ]
+  },
+  "album-link-18l-values": {
+    "class": "LX/18l;",
+    "file": "18l-values.txt",
+    "method_filter": "<clinit>",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/album.rs",
+      "crates/whatsapp-api/src/model/message.rs"
+    ]
+  },
+  "album-link-dif-dynamicmethod": {
+    "class": "LX/DiF;",
+    "file": "DiF-dynamicMethod.txt",
+    "method_filter": "dynamicMethod",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/album.rs",
+      "crates/whatsapp-api/src/model/message.rs"
+    ]
+  },
+  "album-link-dit-dynamicmethod": {
+    "class": "LX/DiT;",
+    "file": "DiT-dynamicMethod.txt",
+    "method_filter": "dynamicMethod",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/parent.rs"
+    ]
+  },
+  "album-link-ey1-values": {
+    "class": "LX/Ey1;",
+    "file": "Ey1-values.txt",
+    "method_filter": "<clinit>",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/album.rs",
+      "crates/whatsapp-api/src/model/message.rs"
+    ]
+  },
+  "album-link-f9h-isinrange": {
+    "class": "LX/F9H;",
+    "file": "F9H-isInRange.txt",
+    "method_filter": "isInRange",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/album.rs",
+      "crates/whatsapp-api/src/model/message.rs"
+    ]
+  },
+  "album-link-fqv-c9p": {
+    "class": "LX/FQv;",
+    "file": "FQv-C9P.txt",
+    "method_filter": "C9P",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/album.rs",
+      "crates/whatsapp-api/src/model/message.rs"
+    ]
+  },
+  "album-link-fzm-aci": {
+    "class": "LX/FZm;",
+    "file": "FZm-ACi.txt",
+    "method_filter": "ACi",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/album.rs",
+      "crates/whatsapp-api/src/model/message.rs"
+    ]
+  },
+  "album-link-fzm-bfn": {
+    "class": "LX/FZm;",
+    "file": "FZm-Bfn.txt",
+    "method_filter": "Bfn",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/album.rs",
+      "crates/whatsapp-api/src/model/message.rs"
+    ]
+  }
+}

@@ -4291,6 +4291,29 @@
         },
         "additionalProperties": false
       },
+      "AlbumLink": {
+        "type": "object",
+        "required": [
+          "parent_id",
+          "message_index"
+        ],
+        "properties": {
+          "parent_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "message_index": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int32"
+          }
+        },
+        "additionalProperties": false,
+        "description": "Optional receive-only Media.reference.album in private events. Parent ID belongs to the enclosing chat and author. The raw message index has no guaranteed ordering semantics."
+      },
       "AlbumContent": {
         "type": "object",
         "required": [
@@ -10940,6 +10963,9 @@
         },
         "x-group-invitation-content": {
           "$ref": "#/components/schemas/GroupInvitationContent"
+        },
+        "x-media-reference-album": {
+          "$ref": "#/components/schemas/AlbumLink"
         },
         "x-album-content": {
           "$ref": "#/components/schemas/AlbumContent"

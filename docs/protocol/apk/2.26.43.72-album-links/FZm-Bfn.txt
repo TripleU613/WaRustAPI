@@ -1,0 +1,27 @@
+# class: LX/FZm;
+# extends: Ljava/lang/Object;
+
+.method public Bfn(VLL)  # .registers 8
+    # full signature: LX/FZm;->Bfn(LX/18U;LX/DVt;)V
+    0000..0006  invoke-static  {v7, v6}, LX/00l;->A0A(Ljava/lang/Object;Ljava/lang/Object;)V
+    0006..000a  iget-object  v0, v6, LX/18U;->A0j:LX/1dW;
+    000a..000e  iget-object  v0, v0, LX/1dW;->A00:LX/0DY;
+    000e..0014  invoke-static  {v0}, LX/0x9;->A03(LX/0DY;)Z
+    0014..0016  move-result  v0
+    0016..001a  if-eqz  v0, +0x1c
+    001a..001e  iget-wide  v3, v6, LX/18U;->A0l:J
+    001e..0022  const-wide/16  v0, #0x1d
+    0022..0024  add-long/2addr  v3, v0
+    0024..002a  const-wide/32  v0, #0x7fffffff
+    002a..002c  rem-long/2addr  v3, v0
+    002c..002e  long-to-int  v2, v3
+    002e..0034  invoke-static  {v7}, LX/8t1;->A0Z(Lcom/google/protobuf/GeneratedMessageLite$Builder;)Lcom/google/protobuf/GeneratedMessageLite;
+    0034..0036  move-result-object  v1
+    0036..003a  check-cast  v1, LX/DiF;
+    003a..003e  sget  v0, LX/DiF;->ASSOCIATION_TYPE_FIELD_NUMBER:I
+    003e..0042  iget  v0, v1, LX/DiF;->bitField0_:I
+    0042..0046  or-int/lit8  v0, v0, #0x4
+    0046..004a  iput  v0, v1, LX/DiF;->bitField0_:I
+    004a..004e  iput  v2, v1, LX/DiF;->messageIndex_:I
+    004e..0050  return-void
+.end method

@@ -92,10 +92,27 @@ pub enum MediaKind {
     Sticker,
 }
 
+/// Verified same-chat, same-author album membership at projection time.
+#[derive(Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct AlbumLink {
+    /// ID of the saved album header in the enclosing message's chat.
+    pub parent_id: MessageId,
+    /// Raw Android association index, with no ordering guarantee.
+    pub message_index: Option<i32>,
+}
+impl std::fmt::Debug for AlbumLink {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str("AlbumLink([redacted])")
+    }
+}
+
 /// An opaque, encrypted-at-rest media reference. The plaintext structure is
 /// profile-specific and only materialized inside the media module.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct MediaReference {
+    /// Receive-only association. Absent in older records and outgoing references.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub album: Option<Box<AlbumLink>>,
     /// Encrypted reference envelope (see `store::envelope`).
     pub sealed: Bytes,
     /// Declared media kind.

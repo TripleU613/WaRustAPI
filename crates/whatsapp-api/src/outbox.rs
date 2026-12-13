@@ -264,6 +264,9 @@ fn validate(req: &SendRequest, limits: &Limits) -> Result<()> {
             "content",
             "cannot send an Unsupported message form",
         )),
+        MessageContent::Media { reference, .. } if reference.album.is_some() => {
+            Err(Error::invalid("content", "album links are receive-only"))
+        }
         MessageContent::Media {
             quoted: Some(quoted),
             ..

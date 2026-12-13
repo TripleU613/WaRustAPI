@@ -1,0 +1,11 @@
+# class: LX/F9H;
+# extends: Ljava/lang/Object;
+
+.method public isInRange(ZI)  # .registers 3
+    # full signature: LX/F9H;->isInRange(I)Z
+    0000..0006  invoke-static  {v2}, LX/18l;->forNumber(I)LX/18l;
+    0006..0008  move-result-object  v0
+    0008..000e  invoke-static  {v0}, LX/2L9;->A1W(Ljava/lang/Object;)Z
+    000e..0010  move-result  v0
+    0010..0012  return  v0
+.end method

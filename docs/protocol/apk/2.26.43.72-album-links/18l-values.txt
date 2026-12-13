@@ -1,0 +1,166 @@
+# class: LX/18l;
+# extends: Ljava/lang/Enum;
+
+.method public <clinit>(V)  # .registers 25
+    # full signature: LX/18l;-><clinit>()V
+    0000..0004  const-string  v2, "FUTURE"
+    0004..0006  const/4  v1, #0x0
+    0006..000a  new-instance  v24, LX/18l;
+    000a..000e  move-object/from16  v0, v24
+    000e..0014  invoke-direct  {v0, v2, v1, v1}, LX/18l;-><init>(Ljava/lang/String;II)V
+    0014..0018  sput-object  v24, LX/18l;->A04:LX/18l;
+    0018..001c  const-string  v2, "MEDIA_ALBUM"
+    001c..001e  const/4  v1, #0x1
+    001e..0022  new-instance  v23, LX/18l;
+    0022..0026  move-object/from16  v0, v23
+    0026..002c  invoke-direct  {v0, v2, v1, v1}, LX/18l;-><init>(Ljava/lang/String;II)V
+    002c..0030  sput-object  v23, LX/18l;->A08:LX/18l;
+    0030..0034  const-string  v2, "BOT_PLUGIN"
+    0034..0036  const/4  v1, #0x2
+    0036..003a  new-instance  v22, LX/18l;
+    003a..003e  move-object/from16  v0, v22
+    003e..0044  invoke-direct  {v0, v2, v1, v1}, LX/18l;-><init>(Ljava/lang/String;II)V
+    0044..0048  sput-object  v22, LX/18l;->A02:LX/18l;
+    0048..004c  const-string  v2, "EVENT_COVER_IMAGE"
+    004c..004e  const/4  v1, #0x3
+    004e..0052  new-instance  v21, LX/18l;
+    0052..0056  move-object/from16  v0, v21
+    0056..005c  invoke-direct  {v0, v2, v1, v1}, LX/18l;-><init>(Ljava/lang/String;II)V
+    005c..0060  sput-object  v21, LX/18l;->A03:LX/18l;
+    0060..0064  const-string  v3, "HD_VIDEO_DUAL_UPLOAD"
+    0064..0066  const/4  v1, #0x4
+    0066..0068  const/4  v2, #0x5
+    0068..006c  new-instance  v20, LX/18l;
+    006c..0070  move-object/from16  v0, v20
+    0070..0076  invoke-direct  {v0, v3, v1, v2}, LX/18l;-><init>(Ljava/lang/String;II)V
+    0076..007a  sput-object  v20, LX/18l;->A06:LX/18l;
+    007a..007e  const-string  v1, "STATUS_EXTERNAL_RESHARE"
+    007e..0080  const/4  v3, #0x6
+    0080..0084  new-instance  v19, LX/18l;
+    0084..0088  move-object/from16  v0, v19
+    0088..008e  invoke-direct  {v0, v1, v2, v3}, LX/18l;-><init>(Ljava/lang/String;II)V
+    008e..0092  sput-object  v19, LX/18l;->A0F:LX/18l;
+    0092..0096  const-string  v1, "MEDIA_POLL"
+    0096..0098  const/4  v2, #0x7
+    0098..009c  new-instance  v18, LX/18l;
+    009c..00a0  move-object/from16  v0, v18
+    00a0..00a6  invoke-direct  {v0, v1, v3, v2}, LX/18l;-><init>(Ljava/lang/String;II)V
+    00a6..00aa  sput-object  v18, LX/18l;->A09:LX/18l;
+    00aa..00ae  const-string  v1, "STATUS_ADD_YOURS"
+    00ae..00b2  const/16  v3, #0x8
+    00b2..00b6  new-instance  v17, LX/18l;
+    00b6..00ba  move-object/from16  v0, v17
+    00ba..00c0  invoke-direct  {v0, v1, v2, v3}, LX/18l;-><init>(Ljava/lang/String;II)V
+    00c0..00c4  sput-object  v17, LX/18l;->A0C:LX/18l;
+    00c4..00c8  const-string  v2, "STATUS_NOTIFICATION"
+    00c8..00cc  const/16  v1, #0x9
+    00cc..00d0  new-instance  v16, LX/18l;
+    00d0..00d4  move-object/from16  v0, v16
+    00d4..00da  invoke-direct  {v0, v2, v3, v1}, LX/18l;-><init>(Ljava/lang/String;II)V
+    00da..00de  sput-object  v16, LX/18l;->A0H:LX/18l;
+    00de..00e2  const-string  v0, "HD_IMAGE_DUAL_UPLOAD"
+    00e2..00e6  const/16  v2, #0xa
+    00e6..00ea  new-instance  v15, LX/18l;
+    00ea..00f0  invoke-direct  {v15, v0, v1, v2}, LX/18l;-><init>(Ljava/lang/String;II)V
+    00f0..00f4  sput-object  v15, LX/18l;->A05:LX/18l;
+    00f4..00f8  const-string  v0, "STICKER_ANNOTATION"
+    00f8..00fc  const/16  v1, #0xb
+    00fc..0100  new-instance  v14, LX/18l;
+    0100..0106  invoke-direct  {v14, v0, v2, v1}, LX/18l;-><init>(Ljava/lang/String;II)V
+    0106..010a  sput-object  v14, LX/18l;->A0K:LX/18l;
+    010a..010e  const-string  v0, "MOTION_PHOTO"
+    010e..0112  const/16  v2, #0xc
+    0112..0116  new-instance  v13, LX/18l;
+    0116..011c  invoke-direct  {v13, v0, v1, v2}, LX/18l;-><init>(Ljava/lang/String;II)V
+    011c..0120  sput-object  v13, LX/18l;->A0A:LX/18l;
+    0120..0124  const-string  v0, "STATUS_LINK_ACTION"
+    0124..0128  const/16  v1, #0xd
+    0128..012c  new-instance  v12, LX/18l;
+    012c..0132  invoke-direct  {v12, v0, v2, v1}, LX/18l;-><init>(Ljava/lang/String;II)V
+    0132..0136  sput-object  v12, LX/18l;->A0G:LX/18l;
+    0136..013a  const-string  v0, "STATUS_ADD_YOURS_AI_IMAGINE"
+    013a..013e  const/16  v4, #0xf
+    013e..0142  new-instance  v11, LX/18l;
+    0142..0148  invoke-direct  {v11, v0, v1, v4}, LX/18l;-><init>(Ljava/lang/String;II)V
+    0148..014c  sput-object  v11, LX/18l;->A0D:LX/18l;
+    014c..0150  const-string  v1, "STATUS_QUESTION"
+    0150..0154  const/16  v0, #0xe
+    0154..0158  const/16  v3, #0x10
+    0158..015c  new-instance  v10, LX/18l;
+    015c..0162  invoke-direct  {v10, v1, v0, v3}, LX/18l;-><init>(Ljava/lang/String;II)V
+    0162..0166  sput-object  v10, LX/18l;->A0I:LX/18l;
+    0166..016a  const-string  v0, "STATUS_ADD_YOURS_DIWALI"
+    016a..016e  const/16  v2, #0x11
+    016e..0172  new-instance  v9, LX/18l;
+    0172..0178  invoke-direct  {v9, v0, v4, v2}, LX/18l;-><init>(Ljava/lang/String;II)V
+    0178..017c  sput-object  v9, LX/18l;->A0E:LX/18l;
+    017c..0180  const-string  v0, "STATUS_REACTION"
+    0180..0184  const/16  v1, #0x12
+    0184..0188  new-instance  v8, LX/18l;
+    0188..018e  invoke-direct  {v8, v0, v3, v1}, LX/18l;-><init>(Ljava/lang/String;II)V
+    018e..0192  sput-object  v8, LX/18l;->A0J:LX/18l;
+    0192..0196  const-string  v0, "HEVC_VIDEO_DUAL_UPLOAD"
+    0196..019a  const/16  v7, #0x13
+    019a..019e  new-instance  v6, LX/18l;
+    019e..01a4  invoke-direct  {v6, v0, v2, v7}, LX/18l;-><init>(Ljava/lang/String;II)V
+    01a4..01a8  sput-object  v6, LX/18l;->A07:LX/18l;
+    01a8..01ac  const-string  v0, "POLL_ADD_OPTION"
+    01ac..01b0  const/16  v5, #0x14
+    01b0..01b4  new-instance  v4, LX/18l;
+    01b4..01ba  invoke-direct  {v4, v0, v1, v5}, LX/18l;-><init>(Ljava/lang/String;II)V
+    01ba..01be  sput-object  v4, LX/18l;->A0B:LX/18l;
+    01be..01c2  const-string  v1, "AV1_VIDEO_DUAL_UPLOAD"
+    01c2..01c6  const/16  v0, #0x15
+    01c6..01ca  new-instance  v3, LX/18l;
+    01ca..01d0  invoke-direct  {v3, v1, v7, v0}, LX/18l;-><init>(Ljava/lang/String;II)V
+    01d0..01d4  sput-object  v3, LX/18l;->A01:LX/18l;
+    01d4..01d8  const-string  v1, "STREAMED_HD_VIDEO_DUAL_UPLOAD"
+    01d8..01dc  const/16  v0, #0x16
+    01dc..01e0  new-instance  v2, LX/18l;
+    01e0..01e6  invoke-direct  {v2, v1, v5, v0}, LX/18l;-><init>(Ljava/lang/String;II)V
+    01e6..01ea  sput-object  v2, LX/18l;->A0L:LX/18l;
+    01ea..01ee  const/16  v0, #0x15
+    01ee..01f2  new-array  v1, v0, [LX/18l;
+    01f2..01f4  const/4  v0, #0x0
+    01f4..01f8  aput-object  v24, v1, v0
+    01f8..01fa  const/4  v0, #0x1
+    01fa..01fe  aput-object  v23, v1, v0
+    01fe..0200  const/4  v0, #0x2
+    0200..0204  aput-object  v22, v1, v0
+    0204..0206  const/4  v0, #0x3
+    0206..020a  aput-object  v21, v1, v0
+    020a..020c  const/4  v0, #0x4
+    020c..0210  aput-object  v20, v1, v0
+    0210..0212  const/4  v0, #0x5
+    0212..0216  aput-object  v19, v1, v0
+    0216..0218  const/4  v0, #0x6
+    0218..021c  aput-object  v18, v1, v0
+    021c..021e  const/4  v0, #0x7
+    021e..0222  aput-object  v17, v1, v0
+    0222..0226  const/16  v0, #0x8
+    0226..022a  aput-object  v16, v1, v0
+    022a..022e  const/16  v0, #0x9
+    022e..0232  aput-object  v15, v1, v0
+    0232..0236  const/16  v0, #0xa
+    0236..023a  aput-object  v14, v1, v0
+    023a..023e  const/16  v0, #0xb
+    023e..0242  aput-object  v13, v1, v0
+    0242..0246  const/16  v0, #0xc
+    0246..024a  aput-object  v12, v1, v0
+    024a..024e  const/16  v0, #0xd
+    024e..0252  aput-object  v11, v1, v0
+    0252..0256  const/16  v0, #0xe
+    0256..025a  aput-object  v10, v1, v0
+    025a..025e  const/16  v0, #0xf
+    025e..0262  aput-object  v9, v1, v0
+    0262..0266  const/16  v0, #0x10
+    0266..026a  aput-object  v8, v1, v0
+    026a..026e  const/16  v0, #0x11
+    026e..0272  aput-object  v6, v1, v0
+    0272..0276  const/16  v0, #0x12
+    0276..027a  aput-object  v4, v1, v0
+    027a..027e  aput-object  v3, v1, v7
+    027e..0282  aput-object  v2, v1, v5
+    0282..0286  sput-object  v1, LX/18l;->A00:[LX/18l;
+    0286..0288  return-void
+.end method

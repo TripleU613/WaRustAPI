@@ -1,0 +1,28 @@
+# class: LX/FZm;
+# extends: Ljava/lang/Object;
+
+.method public ACi(VLL)  # .registers 8
+    # full signature: LX/FZm;->ACi(LX/18U;LX/18U;)V
+    0000..0006  invoke-static  {v6, v7}, LX/00l;->A0A(Ljava/lang/Object;Ljava/lang/Object;)V
+    0006..000a  iget-wide  v3, v7, LX/18U;->A0k:J
+    000a..000e  const-wide/16  v1, #0xffff (-1)
+    000e..0012  cmp-long  v0, v3, v1
+    0012..0016  if-nez  v0, +0xe
+    0016..001a  const-string  v0, "AlbumMessageUtils/createAssociationToAlbumMessage failed to create association between "
+    001a..0020  invoke-static  {v7, v0}, LX/1Xl;->A15(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/StringBuilder;
+    0020..0022  move-result-object  v1
+    0022..0026  const-string  v0, " and "
+    0026..002c  invoke-static  {v6, v0, v1}, LX/6ok;->A16(Ljava/lang/Object;Ljava/lang/String;Ljava/lang/StringBuilder;)V
+    002c..002e  return-void
+    002e..0032  iget-wide  v2, v7, LX/18U;->A0k:J
+    0032..0036  sget-object  v1, LX/1wm;->A09:LX/1wm;
+    0036..003a  new-instance  v0, LX/FMx;
+    003a..0040  invoke-direct  {v0, v1, v2, v3}, LX/FMx;-><init>(LX/1wm;J)V
+    0040..0046  invoke-static  {v6, v0}, LX/ADE;->A04(LX/18U;LX/FMx;)V
+    0046..004c  const-wide/32  v0, #0x4000000
+    004c..0052  invoke-virtual  {v6, v0, v1}, LX/18U;->A0L(J)V
+    0052..0058  invoke-static  {}, LX/2L7;->A14()Ljava/lang/Integer;
+    0058..005a  move-result-object  v0
+    005a..005e  iput-object  v0, v6, LX/18U;->A0M:Ljava/lang/Integer;
+    005e..0060  return-void
+.end method

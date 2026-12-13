@@ -1,0 +1,50 @@
+{
+  "18l-forNumber.txt": {
+    "bytes": 2403,
+    "sha256": "b7f5e6ad22520fa945ccfe27c7cc400c49b815866cec0608bf70cad5607d62b9"
+  },
+  "18l-values.txt": {
+    "bytes": 8067,
+    "sha256": "267d8126db6a92e35f501d153b60c9945bc35b68297eef2dd87a26b7b62a0caa"
+  },
+  "DiF-dynamicMethod.txt": {
+    "bytes": 3402,
+    "sha256": "d954b1749ffbeded4439e1d6972c82c263bc9db98a5e26e8f6748a3850ffd7b5"
+  },
+  "DiT-dynamicMethod.txt": {
+    "bytes": 3301,
+    "sha256": "ea084f989a1bef29d56b74cb449cb260a11b49c84beda97645ba5e9ca56922b8"
+  },
+  "Ey1-values.txt": {
+    "bytes": 5985,
+    "sha256": "249589786ef008c1d0a648a85216c1a82acd8b4f0408cd5f6281110a1d8051ca"
+  },
+  "F9H-isInRange.txt": {
+    "bytes": 385,
+    "sha256": "43e1b9f823a7523051b26b1ee03a74b2894631e12efbbc33db26769fff17e7de"
+  },
+  "FQv-C9P.txt": {
+    "bytes": 7734,
+    "sha256": "f52a9147ae1472df5cbd1446db8eb07d53470c9406b3f2f91ba8497eab0cb5f4"
+  },
+  "FZm-ACi.txt": {
+    "bytes": 1493,
+    "sha256": "e5e7d02c2044296ef879562b7bd7fb30d18e4afe21e8975757a2759aac3e0bdf"
+  },
+  "FZm-Bfn.txt": {
+    "bytes": 1258,
+    "sha256": "af5a804df7b3f32b61ae0f85b6b35c29e5d7cdb29e8a558205f52fbd24aa847a"
+  },
+  "README.md": {
+    "bytes": 249,
+    "sha256": "4ae15f6e2b06d3045cb2e4267edd3a44eb82f643d7afe4291386dab2303a8d7b"
+  },
+  "manifest.json": {
+    "bytes": 1000,
+    "sha256": "af9eafff8b7060c2d4513d4adb98ec0d35c98c8b86dcf2b4ab47a31ae8fd25ef"
+  },
+  "targets.json": {
+    "bytes": 2484,
+    "sha256": "3b8e564d364721c97be6f5a6837a02747f106f11f55c5a1b8195c4d2640260dd"
+  }
+}

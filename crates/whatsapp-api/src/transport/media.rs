@@ -831,6 +831,7 @@ pub(super) fn event_content(
     Ok(Some((
         crate::model::message::MessageContent::Media {
             reference: crate::model::message::MediaReference {
+                album: None,
                 sealed: tx
                     .seal_media_reference(REFERENCE_BINDING, id.as_bytes())?
                     .into(),
@@ -863,6 +864,7 @@ pub fn references(store: &ProtocolStore) -> Result<Vec<crate::model::message::Me
         media_url(&d)?;
         let id = hex::encode(Sha256::digest(key));
         Ok(crate::model::message::MediaReference {
+            album: None,
             sealed: store
                 .seal_media_reference(REFERENCE_BINDING, id.as_bytes())?
                 .into(),
@@ -3737,6 +3739,200 @@ mod tests {
         assert_eq!(quote_context(&quoted).unwrap(), Some(("q".into(), None)));
     }
 
+    #[test]
+    fn album_link_requires_saved_same_sender_header_and_survives_reopen() {
+        use super::*;
+        use crate::{
+            binary::{Encoder, Node, TokenDictionary},
+            model::{
+                ids::{AccountId, EventCursor},
+                jid::Jid,
+                message::MessageContent,
+            },
+            store::{ConsumerId, MasterKey, OpenOptions, StaticKeySource},
+            sync::SyncEvent,
+        };
+        let peer = Jid::parse("15555550100@s.whatsapp.net").unwrap();
+        let group = Jid::parse("120363000000000001@g.us").unwrap();
+        for case in 0..10 {
+            let dir = tempfile::tempdir().unwrap();
+            let open = || {
+                ProtocolStore::open(OpenOptions {
+                    path: dir.path().join("album.redb"),
+                    account_id: AccountId::new("album").unwrap(),
+                    create: true,
+                    key_source: std::sync::Arc::new(StaticKeySource::new(MasterKey::from_bytes(
+                        [5; 32],
+                    ))),
+                })
+                .unwrap()
+            };
+            let db = open();
+            let group_chat = matches!(case, 1 | 2);
+            let author = if case == 2 {
+                Jid::parse("15555550101@s.whatsapp.net").unwrap()
+            } else {
+                peer.clone()
+            };
+            let mut node = Node::new("message")
+                .attr(
+                    "from",
+                    if group_chat {
+                        group.clone()
+                    } else {
+                        peer.clone()
+                    },
+                )
+                .attr("id", "child")
+                .attr("t", "123");
+            if group_chat {
+                node = node.attr("participant", peer.clone());
+            }
+            let mut original = node.clone().attr("id", "A");
+            if group_chat {
+                original = original.attr("participant", author.clone());
+            }
+            let key = if group_chat {
+                super::super::group_inbox::key(&group, &author, "A").unwrap()
+            } else {
+                format!("received:{peer}:A")
+            };
+            let route = Encoder::new(TokenDictionary::comparison_2_26_37_71())
+                .encode(&original)
+                .unwrap();
+            let mut header = b"\x9a\x05\x04\x10\x01\x18\x01".to_vec();
+            if case == 3 {
+                header = b"\x0a\x01x".to_vec();
+            }
+            if case == 4 {
+                header = nested(83, &nested(17, b"\xc8\x01\x01"));
+            }
+            let mut target = vec![16, u8::from(case != 5), 26, 1, b'A'];
+            if case == 6 {
+                target.extend(nested(1, b"123@g.us"));
+            }
+            if case == 7 {
+                target.extend(nested(4, b"15555550101@s.whatsapp.net"));
+            }
+            let mut assoc = vec![8, if case == 8 { 2 } else { 1 }];
+            assoc.extend(nested(2, &target));
+            if case != 1 {
+                assoc.extend([24, 0]);
+            }
+            let mut payload = if group_chat {
+                video_payload(&video_fixture(), false, b"")
+            } else {
+                nested(
+                    3,
+                    &Image {
+                        url: "https://mmg.whatsapp.net/fixture".into(),
+                        mime: "image/png".into(),
+                        hash: vec![1; 32],
+                        length: 42,
+                        key: vec![2; 32],
+                        enc_hash: vec![3; 32],
+                        once: false,
+                    }
+                    .encode_to_vec(),
+                )
+            };
+            payload.extend(nested(35, &nested(10, &assoc)));
+            let child = b"received:album-child";
+            db.write(|tx| {
+                if case != 9 {
+                    tx.put_json(
+                        Table::Checkpoints,
+                        key.as_bytes(),
+                        1,
+                        &serde_json::json!({"status":"decrypted","protobuf":header,"route":route}),
+                    )?;
+                }
+                tx.put_json(
+                    Table::Checkpoints,
+                    child,
+                    1,
+                    &serde_json::json!({"status":"decrypted","protobuf":payload}),
+                )?;
+                assert!(super::super::inbox_events::publish(
+                    tx, child, &node, &payload
+                )?);
+                Ok(())
+            })
+            .unwrap();
+            drop(db);
+            let db = open();
+            assert!(
+                !db.write(|tx| super::super::inbox_events::publish(tx, child, &node, &payload))
+                    .unwrap()
+            );
+            let batch = db
+                .read_events(&ConsumerId::new("album").unwrap(), EventCursor::START, 10)
+                .unwrap();
+            assert_eq!(batch.events.len(), 1);
+            let SyncEvent::NewMessage(m) = &batch.events[0].event else {
+                panic!("case {case}")
+            };
+            let MessageContent::Media { reference, .. } = &m.content else {
+                panic!("case {case}")
+            };
+            assert!(reference_selector(&db, reference).is_ok());
+            assert_eq!(reference.album.is_some(), case < 2, "case {case}");
+            if let Some(a) = &reference.album {
+                assert_eq!(a.parent_id.as_str(), "A");
+                assert_eq!(a.message_index, (case == 0).then_some(0));
+                assert_eq!(format!("{a:?}"), "AlbumLink([redacted])");
+            } else {
+                assert!(
+                    serde_json::to_value(reference)
+                        .unwrap()
+                        .get("album")
+                        .is_none()
+                );
+            }
+        }
+    }
+    #[test]
+    fn album_link_own_copy_requires_matching_wrapper_and_saved_account() {
+        use super::*;
+        use crate::{
+            binary::Node,
+            model::{ids::AccountId, jid::Jid, message::MessageContent},
+            store::{MasterKey, OpenOptions, StaticKeySource},
+            sync::SyncEvent,
+        };
+        let dir = tempfile::tempdir().unwrap();
+        let db = ProtocolStore::open(OpenOptions {
+            path: dir.path().join("album.redb"),
+            account_id: AccountId::new("album").unwrap(),
+            create: true,
+            key_source: std::sync::Arc::new(StaticKeySource::new(MasterKey::from_bytes([5; 32]))),
+        })
+        .unwrap();
+        let me = Jid::parse("15555550100@s.whatsapp.net").unwrap();
+        let peer = Jid::parse("15555550101@s.whatsapp.net").unwrap();
+        let node = Node::new("message")
+            .attr("from", me.with_device(2))
+            .attr("recipient", peer.clone())
+            .attr("id", "child");
+        let mut media = video_payload(&video_fixture(), false, b"");
+        media.extend(nested(
+            35,
+            &nested(10, b"\x08\x01\x12\x05\x10\x01\x1a\x01A"),
+        ));
+        db.write(|tx|{
+            for case in 0..4{
+                let dest=if case==1{&me}else{&peer};
+                let sent=[nested(1,dest.to_string().as_bytes()),nested(2,&nested(83,b"\x18\x01"))].concat();
+                let status=if case==2{"consumed"}else{"decrypted"};
+                tx.put_json(Table::Checkpoints,format!("received-own:{peer}:A").as_bytes(),1,&serde_json::json!({"status":status,"protobuf":nested(31,&sent),"source":me.with_device(2)}))?;
+                let own=if case==3{&[][..]}else{std::slice::from_ref(&me)};
+                let Some(SyncEvent::NewMessage(m))=super::super::inbox_events::own_device_message(tx,b"own",&peer,&node,&media,own)? else {panic!()};
+                let MessageContent::Media{reference,..}=m.content else {panic!()};
+                assert_eq!(reference.album.is_some(),case==0,"case {case}");
+            }
+            Ok(())
+        }).unwrap();
+    }
     fn video_fixture() -> crate::signal::image::EncryptedImage {
         let f: serde_json::Value =
             serde_json::from_str(include_str!("../../tests/fixtures/video-media.json")).unwrap();
