@@ -1,0 +1,53 @@
+{
+  "apk_sha256": "887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e",
+  "include_exception_tables": true,
+  "include_register_flow": true,
+  "include_method_signatures": true,
+  "targets": {
+    "active": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_log/preview.rs"
+      ],
+      "anchors": [],
+      "method": "A00",
+      "class": "LX/Edu;",
+      "method_shorty": "ZL"
+    },
+    "ringing": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_log/preview.rs"
+      ],
+      "anchors": [],
+      "method": "A01",
+      "class": "LX/Edu;",
+      "method_shorty": "ZL"
+    },
+    "states": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_log/preview.rs"
+      ],
+      "anchors": [],
+      "method": "<clinit>",
+      "class": "Lcom/whatsapp/calling/infra/voipcalling/CallState;",
+      "method_shorty": "V"
+    },
+    "key": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_log/preview.rs"
+      ],
+      "anchors": [],
+      "method": "A0A",
+      "class": "LX/0Nv;",
+      "method_shorty": "LL"
+    },
+    "equal": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_log/preview.rs"
+      ],
+      "anchors": [],
+      "method": "A1X",
+      "class": "LX/2LC;",
+      "method_shorty": "ZLZ"
+    }
+  }
+}

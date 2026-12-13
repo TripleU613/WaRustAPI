@@ -1496,3 +1496,27 @@ The inactive branch at 0614 checks eligibility before silence.
 predicate and live activity values. Default strings were checked with aapt2
 dump resources. The output is plain text for FmQ's string conversion.
 Live activity discovery, other locales and handset appearance remain **unknown**.
+
+### Call preview activity
+
+**Confirmed in Android 2.26.43.72.** [0Nv.A0A](apk/2.26.43.72-call-reminder-activity/key.txt)
+0000–001e strips one leading `call:` from the message key ID.
+[Edu.A01](apk/2.26.43.72-call-reminder-activity/ringing.txt) 0024–0046
+recognizes [CallState](apk/2.26.43.72-call-reminder-activity/states.txt)
+ordinals 1–3 (CALLING, PRE_ACCEPT_RECEIVED and RECEIVED_CALL).
+[Edu.A00](apk/2.26.43.72-call-reminder-activity/active.txt) 0002–003a
+rejects absent keys, absent values, NONE and LINK.
+[F2B.A06](apk/2.26.43.72-call-reminder-direct/check06.txt) 002c–006e uses
+[2LC.A1X](apk/2.26.43.72-call-reminder-activity/equal.txt) for Boolean equality.
+Group activity depends on the presence of DxN.A0F even with no map entry.
+Other rows require result zero and an active map entry.
+
+[1bD.A07](apk/2.26.43.72-call-reminder-body/call.txt) 03d0–03e8 tests
+F2B.A04 before A08. For CALLING, an incoming message jumps from 03e4
+to 0466 (resource 0x7f120bb3, “%1$s • Calling” in aapt2 default resources).
+Only outgoing messages consult the progress stage. A08 shares A04's
+exception for unsilenced voice chats with nonzero results.
+
+**Inferred.** Rust uses one consistent snapshot and treats ordinals outside
+this build as absent. **Unknown.** Live map updates, stage timing and device
+rendering remain unverified.

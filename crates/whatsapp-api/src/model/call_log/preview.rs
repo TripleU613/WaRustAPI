@@ -1,5 +1,77 @@
-//! Plain text from the direct branch of Android 2.26.43.72 1bD.A07.
+//! Plain text from Android 2.26.43.72 1bD.A07.
 use super::CallHistoryRow;
+
+/// Message and settings snapshot used by Android 2.26.43.72 1bD.A07.
+#[derive(Clone, Copy, Default)]
+pub struct CallPreviewInputs<'a> {
+    /// Message direction, independent of the history key.
+    pub message_from_me: bool,
+    /// Message key ID before 0Nv.A0A normalization.
+    pub message_key_id: Option<&'a str>,
+    /// Normalized peer for participant lookup.
+    pub peer: Option<&'a str>,
+    /// Whether disabled calls count as silenced.
+    pub disabled_as_silenced: bool,
+    /// Optional EGR.A00 progress stage.
+    pub outgoing_stage: Option<i32>,
+}
+
+impl std::fmt::Debug for CallPreviewInputs<'_> {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.debug_struct("CallPreviewInputs").finish_non_exhaustive()
+    }
+}
+
+impl CallHistoryRow {
+    /// Resolve a reminder against a local snapshot. The lookup returns a
+    /// 2.26.43.72 CallState ordinal for the normalized message ID, if present.
+    pub fn call_preview_en(
+        &self,
+        input: CallPreviewInputs<'_>,
+        lookup: impl FnOnce(&str) -> Option<u8>,
+        is_account: impl FnMut(&str) -> bool,
+    ) -> Option<String> {
+        let group = self.participant_summary().0;
+        let voice = !self.video && matches!(self.call_type, 2 | 3);
+        // F2B.A04/A08 share the A07 exception for unsilenced voice chats.
+        let eligible = self.result == 0 || (voice && self.offer_silence_reason == 0);
+        let state = input.message_key_id.filter(|_| eligible).and_then(|id| {
+            // 0Nv.A0A removes exactly one leading prefix.
+            lookup(id.strip_prefix("call:").unwrap_or(id))
+        });
+        // Edu.A01 and CallState.<clinit>: CALLING through RECEIVED_CALL.
+        let ringing = matches!(state, Some(1..=3));
+        // F2B.A06, Edu.A00: NONE (0) and LINK (9) are inactive.
+        let active = if group.group_call {
+            self.local
+                .as_ref()
+                .and_then(|local| local.extra.as_ref())
+                .is_some()
+        } else {
+            self.result == 0 && matches!(state, Some(1..=8 | 10..=14))
+        };
+        if self.group.is_some() || voice || group.group_without_jid_except_types_2_3 {
+            return self.group_preview_en(
+                input.message_from_me,
+                GroupCallActivity { active, ringing },
+                input.disabled_as_silenced,
+                input.peer,
+                is_account,
+            );
+        }
+        // 1bD.A07 03d0..0490 checks A04 before A08 and A06.
+        let activity = if state == Some(1) {
+            DirectCallActivity::Outgoing(input.outgoing_stage)
+        } else if ringing {
+            DirectCallActivity::Ringing
+        } else if active {
+            DirectCallActivity::InCall
+        } else {
+            DirectCallActivity::Idle
+        };
+        self.direct_preview_en(input.message_from_me, activity, input.disabled_as_silenced)
+    }
+}
 
 /// Resolved live state supplied by the caller, independent of saved history.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -49,16 +121,18 @@ impl CallHistoryRow {
         // 03c8..04ac: F2B.A07 cannot match outside the A03 route,
         // so A04 and A08 both require result zero here.
         let suffix = match activity {
-            DirectCallActivity::Outgoing(stage) if message_from_me && self.result == 0 => {
-                Some(match stage {
-                    None | Some(-1) => "Calling",
-                    Some(0) => "Requesting",
-                    Some(1) => "Reaching",
-                    Some(2) => "Connecting",
-                    Some(3) => "Dialing",
-                    Some(_) => return None,
-                })
+            // 03e4 branches directly to Calling (0466) on incoming messages.
+            DirectCallActivity::Outgoing(_) if !message_from_me && self.result == 0 => {
+                Some("Calling")
             }
+            DirectCallActivity::Outgoing(stage) if self.result == 0 => Some(match stage {
+                None | Some(-1) => "Calling",
+                Some(0) => "Requesting",
+                Some(1) => "Reaching",
+                Some(2) => "Connecting",
+                Some(3) => "Dialing",
+                Some(_) => return None,
+            }),
             DirectCallActivity::Ringing if self.result == 0 => Some("Ringing"),
             DirectCallActivity::InCall => Some("In call"),
             _ => None,
@@ -220,6 +294,119 @@ mod tests {
             |_| None,
         )
     }
+    #[test]
+    fn snapshot_resolves_direction_and_ordinals() {
+        let mut row = direct();
+        let input = super::CallPreviewInputs {
+            message_key_id: Some("call:call:fixture"),
+            message_from_me: true,
+            outgoing_stage: Some(2),
+            ..Default::default()
+        };
+        assert!(!format!("{input:?}").contains("fixture"));
+        for state in 0..=15 {
+            let expected = match state {
+                1 => "Voice call • Connecting",
+                2 | 3 => "Voice call • Ringing",
+                4..=8 | 10..=14 => "Voice call • In call",
+                _ => "Voice call",
+            };
+            assert_eq!(
+                row.call_preview_en(
+                    input,
+                    |id| {
+                        assert_eq!(id, "call:fixture");
+                        Some(state)
+                    },
+                    |_| false
+                )
+                .unwrap(),
+                expected
+            );
+        }
+        assert_eq!(
+            row.call_preview_en(
+                super::CallPreviewInputs {
+                    message_from_me: false,
+                    ..input
+                },
+                |_| Some(1),
+                |_| false
+            )
+            .unwrap(),
+            "Voice call • Calling"
+        );
+        assert_eq!(
+            row.call_preview_en(input, |_| None, |_| false).unwrap(),
+            "Voice call"
+        );
+        assert_eq!(
+            row.call_preview_en(
+                super::CallPreviewInputs {
+                    message_key_id: None,
+                    ..input
+                },
+                |_| panic!(),
+                |_| false
+            )
+            .unwrap(),
+            "Voice call"
+        );
+        row.result = 3;
+        assert_eq!(
+            row.call_preview_en(input, |_| panic!(), |_| false).unwrap(),
+            "Voice call"
+        );
+    }
+
+    #[test]
+    fn group_snapshot_uses_join_and_voice_exception() {
+        let mut row = direct();
+        row.group = Some("group".into());
+        let input = super::CallPreviewInputs {
+            message_key_id: Some("fixture"),
+            message_from_me: true,
+            ..Default::default()
+        };
+        assert_eq!(
+            row.call_preview_en(input, |_| Some(6), |_| false).unwrap(),
+            "Voice call"
+        );
+        row.local
+            .as_mut()
+            .unwrap()
+            .apply_extra_columns(
+                super::super::CallExtraColumns {
+                    call_log_row_id: Some(0),
+                    call_id: Some("fixture"),
+                    ..Default::default()
+                },
+                |_| Ok(None),
+            )
+            .unwrap();
+        assert_eq!(
+            row.call_preview_en(input, |_| None, |_| false).unwrap(),
+            "Voice call • 0 joined"
+        );
+        row.call_type = 2;
+        row.result = 3;
+        let incoming = super::CallPreviewInputs {
+            message_from_me: false,
+            ..input
+        };
+        assert_eq!(
+            row.call_preview_en(incoming, |_| Some(3), |_| false)
+                .unwrap(),
+            "Voice chat • Ringing"
+        );
+        row.offer_silence_reason = 1;
+        assert_eq!(
+            row.call_preview_en(incoming, |_| panic!(), |_| false)
+                .unwrap(),
+            "Voice chat • 0 joined"
+        );
+    }
+
     #[test]
     fn group_preview_distinguishes_peer_from_account() {
         let mut row = direct();

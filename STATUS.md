@@ -1,3 +1,5 @@
+**Call preview activity (2026-12-13, offline).** [State lookup](docs/protocol/call-log.md#call-preview-activity) connects supplied message state and local group records to English reminder labels. Live updates remain unverified.
+
 **Group call previews (2026-12-13, offline).** [Group and voice chat labels](docs/protocol/call-log.md#group-call-reminder-labels) use participant results and supplied activity. Live state and handset appearance remain unverified.
 
 **Direct call labels (2026-12-13, offline).** [Reminder formatter](docs/protocol/call-log.md#direct-call-reminder-labels) resolves English direct call status, missed and silenced labels from local history and supplied activity. Group labels remain separate.

@@ -1,0 +1,67 @@
+{
+  "active": {
+    "class": "LX/Edu;",
+    "file": "active.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A00",
+    "method_shorty": "ZL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log/preview.rs"
+    ]
+  },
+  "equal": {
+    "class": "LX/2LC;",
+    "file": "equal.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A1X",
+    "method_shorty": "ZLZ",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log/preview.rs"
+    ]
+  },
+  "key": {
+    "class": "LX/0Nv;",
+    "file": "key.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0A",
+    "method_shorty": "LL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log/preview.rs"
+    ]
+  },
+  "ringing": {
+    "class": "LX/Edu;",
+    "file": "ringing.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A01",
+    "method_shorty": "ZL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log/preview.rs"
+    ]
+  },
+  "states": {
+    "class": "Lcom/whatsapp/calling/infra/voipcalling/CallState;",
+    "file": "states.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "<clinit>",
+    "method_shorty": "V",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log/preview.rs"
+    ]
+  }
+}

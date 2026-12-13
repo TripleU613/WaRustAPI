@@ -5,7 +5,7 @@ pub use confirmation::{
     CallSheetLayout,
 };
 mod preview;
-pub use preview::{DirectCallActivity, GroupCallActivity};
+pub use preview::{CallPreviewInputs, DirectCallActivity, GroupCallActivity};
 mod notification;
 pub use notification::{
     ReminderContent, ReminderDispatch, ReminderMessage, ReminderNotice, ReminderPreview,

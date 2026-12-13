@@ -1,0 +1,17 @@
+# APK-derived structural disassembly: LX/0Nv;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A0A(LL) flags=0x9 registers=3
+  # full signature: LX/0Nv;->A0A(Ljava/lang/String;)Ljava/lang/String;
+  0000..0004 op=1a const-string v1, "call:"
+  0004..000a op=6e invoke-virtual {v2, v1}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
+  000a..000c op=0a move-result v0
+  000c..0010 op=38 if-eqz v0, +0x8
+  0010..0014 op=1a const-string v0, ""
+  0014..001a op=6e invoke-virtual {v2, v1, v0}, Ljava/lang/String;->replaceFirst(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+  001a..001c op=0c move-result-object v2
+  001c..001e op=11 return-object v2
+  # exception table: 0 try range(s)
+.end method

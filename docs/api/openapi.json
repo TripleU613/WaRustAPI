@@ -2581,6 +2581,20 @@
       "description": "Report the saved call clock path without exposing the timestamp."
     },
     {
+      "symbol": "whatsapp_api::model::call_log::CallHistoryRow::call_preview_en",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Resolve English call reminders from CallPreviewInputs, a normalized message ID lookup returning an optional Android 2.26.43.72 CallState ordinal and an account predicate. Unknown stages or modes may return None."
+    },
+    {
+      "symbol": "whatsapp_api::model::call_log::CallPreviewInputs",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Local message_from_me and disabled_as_silenced flags with optional message_key_id, normalized peer and outgoing_stage. Debug omits identifiers."
+    },
+    {
       "symbol": "whatsapp_api::model::call_log::CallHistoryRow::group_preview_en",
       "x-cli": null,
       "x-transport": ["library"],
