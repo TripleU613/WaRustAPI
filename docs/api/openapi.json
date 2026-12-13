@@ -7940,6 +7940,92 @@
         "x-live": false,
         "description": "Optional private status event fragment. Preserves wire declarations independently of layout. Audience fields do not establish membership or grant permissions."
       },
+      "StickerDisplayMetadata": {
+        "type": "object",
+        "required": [
+          "sticker_display"
+        ],
+        "properties": {
+          "sticker_display": {
+            "type": "object",
+            "required": [
+              "accessibility_label",
+              "emojis",
+              "premium",
+              "sent_timestamp",
+              "first_frame_length",
+              "first_frame_sidecar",
+              "thumbnail"
+            ],
+            "properties": {
+              "accessibility_label": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "emojis": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "premium": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "format": "int32"
+              },
+              "sent_timestamp": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "format": "int64"
+              },
+              "first_frame_length": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 1,
+                "maximum": 2147483647
+              },
+              "first_frame_sidecar": {
+                "type": [
+                  "array",
+                  "null"
+                ],
+                "items": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 255
+                },
+                "maxItems": 10240
+              },
+              "thumbnail": {
+                "type": [
+                  "array",
+                  "null"
+                ],
+                "items": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 255
+                },
+                "maxItems": 65536
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "additionalProperties": false,
+        "x-cli": "events",
+        "x-transport": "Android private sticker event",
+        "x-live": false,
+        "description": "Optional private sticker display fields, excluded from media-list. The timestamp has no inferred unit. Inline previews and sidecars are untrusted bytes. No display field selects a download or grants access."
+      },
       "LocationRequestContent": {
         "oneOf": [
           {
@@ -13232,6 +13318,9 @@
         },
         "x-status-context-metadata": {
           "$ref": "#/components/schemas/StatusContextMetadata"
+        },
+        "x-sticker-display-metadata": {
+          "$ref": "#/components/schemas/StickerDisplayMetadata"
         },
         "x-location-request-content": {
           "$ref": "#/components/schemas/LocationRequestContent"

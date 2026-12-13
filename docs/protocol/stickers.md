@@ -153,3 +153,36 @@ audio retrieval or synchronized playback. No live sound fixture is available.
 The literal Dhn regression covers nested selection, redaction, directPath,
 view-once exclusion and image-key separation. The boundary regression
 covers all five exact formats, signed length and optional hash handling.
+
+## Private sticker display
+
+**Confirmed, Android 2.26.43.72.** [Di4.dynamicMethod](apk/2.26.43.72-media-sticker-ingress/sticker-descriptor.txt)
+at 0144 and [FPx.A00](apk/2.26.43.72-media-sticker-ingress/sticker-projector.txt)
+establish the fields below. The [oneof-aware decoder](apk-analysis.md#oneof-cases)
+also reads this layout directly.
+
+| Di4 field | FPx.A00 offsets | Android handling |
+|---|---|---|
+| 11 firstFrameLength | 01f4..020c | Positive Java int only |
+| 12 firstFrameSidecar | 020c..023e and 0338..0348 | At most 10,240 bytes |
+| 16 pngThumbnail | 02ac..0304 | Gated, nonempty, at most 65,536 bytes, DBg.A1T check |
+| 18 stickerSentTs | 0282..029a and 0332 | Signed long, absent falls back to zero |
+| 22 accessibilityLabel | 023e..0246 | Copied into 8tC.A0R |
+| 24 premium | 0272..027a | Raw integer in 9JS.A00 |
+| 25 emojis | 029a..02ac | Present string copied to 9JS.A09 |
+
+**Offline implementation.** Only an admitted, unconcealed sticker event can
+carry sticker_display. The optional private record retains explicit zero and
+empty text separately from omitted fields. Duplicate or malformed strings
+are skipped independently. The reader checks byte limits before copying
+data. The thumbnail uses the same local PNG or JPEG signature check as
+status previews. The sidecar and thumbnail types recheck their limits when
+deserializing private events. Neither supplies a download location.
+Debug output hides the metadata. The redacted media-list response and
+sealed selectors stay unchanged.
+
+**Verified offline.** Tests exercise direct and wrapped roots, encrypted
+journal replay, a 64-bit timestamp, exact limits and overflows, and exclusion
+of ambiguous, concealed or view-once inputs. **Unknown.** Timestamp units,
+premium semantics, native preview feature availability, rendering and live
+receipt remain unverified.

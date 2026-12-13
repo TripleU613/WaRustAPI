@@ -766,6 +766,9 @@ pub struct Message {
     pub observed_at: Timestamp,
     /// Content.
     pub content: MessageContent,
+    /// Private presentation fields for an admitted sticker.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub sticker_display: Option<Box<StickerDisplay>>,
     /// Sender-declared metadata on a status broadcast.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub status_context: Option<Box<super::status_notification::StatusContext>>,
@@ -1029,5 +1032,56 @@ pub struct SelectedText(pub String);
 impl std::fmt::Debug for SelectedText {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         f.write_str("SelectedText([redacted])")
+    }
+}
+
+/// Untrusted Android sticker presentation. Never a download selector.
+#[derive(Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
+pub struct StickerDisplay {
+    /// Accessibility description supplied by the sender.
+    pub accessibility_label: Option<String>,
+    /// Uninterpreted emoji string, including multi-codepoint sequences.
+    pub emojis: Option<String>,
+    /// Raw premium value. This does not grant any entitlement.
+    pub premium: Option<i32>,
+    /// Raw sticker timestamp with no assumed unit.
+    pub sent_timestamp: Option<i64>,
+    /// Positive first-frame length declared by the sender.
+    pub first_frame_length: Option<u32>,
+    /// Bounded first-frame sidecar. No frame is decoded.
+    pub first_frame_sidecar: Option<StickerSidecar>,
+    /// Bounded inline preview with a recognized signature.
+    pub thumbnail: Option<LocationThumbnail>,
+}
+impl std::fmt::Debug for StickerDisplay {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str("StickerDisplay([redacted])")
+    }
+}
+
+/// Opaque first-frame data limited by Android FPx.A00.
+#[derive(Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(try_from = "Bytes")]
+pub struct StickerSidecar(Bytes);
+impl StickerSidecar {
+    /// Original bytes. The length check does not validate their contents.
+    pub fn as_bytes(&self) -> &[u8] {
+        &self.0
+    }
+}
+impl TryFrom<Bytes> for StickerSidecar {
+    type Error = &'static str;
+    fn try_from(bytes: Bytes) -> Result<Self, Self::Error> {
+        // Android 2.26.43.72 FPx.A00 0224..022c.
+        if bytes.len() <= 0x2800 {
+            Ok(Self(bytes))
+        } else {
+            Err("oversized sticker sidecar")
+        }
+    }
+}
+impl std::fmt::Debug for StickerSidecar {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str("StickerSidecar([redacted])")
     }
 }

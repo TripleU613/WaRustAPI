@@ -43,6 +43,7 @@ mod status_context;
 mod status_notification;
 mod status_preview;
 mod status_quote;
+mod sticker_display;
 mod sticker_pack;
 mod template;
 
@@ -1150,6 +1151,7 @@ fn project(
     } else {
         None
     };
+    let sticker_display = sticker_display::decode(payload, &content);
     let selected_text = outer.and_then(context::selection);
     let (forwarding, feature_eligibilities) = outer.map(forwarding::labels).unwrap_or_default();
     let quoted_question = if styled_status && matches!(content, MessageContent::Text { .. }) {
@@ -1169,6 +1171,7 @@ fn project(
         content,
         status_context,
         status_preview,
+        sticker_display,
         selected_text,
         feature_eligibilities,
         forwarding,

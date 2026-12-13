@@ -1,3 +1,5 @@
+**Private sticker display (2026-12-12, offline).** WebP and wrapped WAS sticker events can preserve labels, emoji, premium values, timestamps and bounded preview data. Redacted media listings stay unchanged. [Evidence](docs/protocol/stickers.md#private-sticker-display).
+
 **Status attribution (2026-12-12, offline).** Private status events preserve the source medium, reshare category, group flag and ordered credits. [Evidence](docs/protocol/status-attribution.md).
 
 **Protobuf oneof decoding (2026-12-12, offline).** Both field inspection commands recover Android status attribution cases with identical output. The APK reader also resolved sticker audio field 26. [Evidence](docs/protocol/apk-analysis.md#oneof-cases).

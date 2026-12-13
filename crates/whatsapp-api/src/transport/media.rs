@@ -3604,7 +3604,7 @@ mod tests {
         // and emoji are private, and explicit false differs from absence.
         let extra = [
             0x30, 0x80, 0x02, 0x38, 0x80, 0x04, 0x68, 1, 0x98, 1, 0, 0xa0, 1, 1, 0xb2, 1, 3, b'c',
-            b'a', b't', 0xca, 1, 1, b'x',
+            b'a', b't', 0xca, 1, 1, b'x', 0x90, 1, 0, 0xc0, 1, 2,
         ];
         let mut body = RawEnvelope::decode(payload.as_slice())
             .unwrap()
@@ -3665,11 +3665,16 @@ mod tests {
         let (kind, plain) = open(&store, &config, &id).await.unwrap();
         assert_eq!(kind, MediaKind::Sticker);
         assert_eq!(&*plain, b"sticker crypto fixture");
-        let mut was = Envelope::decode(payload.as_slice()).unwrap();
-        let sticker = was.sticker.as_mut().unwrap();
-        sticker.mime = "application/was".into();
-        sticker.lottie = true;
-        let wrapped = nested(74, &nested(1, &was.encode_to_vec()));
+        // Keep private fields outside the download descriptor's reduced schema.
+        let mut was = RawEnvelope::decode(payload.as_slice())
+            .unwrap()
+            .sticker
+            .unwrap();
+        let webp = nested(5, b"image/webp");
+        let pos = was.windows(webp.len()).position(|s| s == webp).unwrap();
+        was.splice(pos..pos + webp.len(), nested(5, b"application/was"));
+        was.extend_from_slice(b"\xa8\x01\x01");
+        let wrapped = nested(74, &nested(1, &nested(26, &was)));
         let node = crate::binary::Node::new("message")
             .attr("from", "15555550100@s.whatsapp.net")
             .attr("id", "wrapped");
@@ -3706,6 +3711,12 @@ mod tests {
         else {
             panic!()
         };
+        let display = m.sticker_display.as_ref().unwrap();
+        assert_eq!(display.accessibility_label.as_deref(), Some("cat"));
+        assert_eq!(display.emojis.as_deref(), Some("x"));
+        assert_eq!(display.premium, Some(2));
+        assert_eq!(display.sent_timestamp, Some(0));
+        assert_eq!(format!("{display:?}"), "StickerDisplay([redacted])");
         assert_eq!(was_ref.mime_type, "application/was");
         assert_eq!(reference_selector(&store, was_ref).unwrap(), id);
         assert!(reference_selector(&store, &reference).is_err());
