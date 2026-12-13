@@ -1,0 +1,99 @@
+# APK-derived structural disassembly: LX/DxN;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method <init>(VLLJZ) flags=0x10001 registers=32
+  # full signature: LX/DxN;-><init>(LX/F5A;Ljava/util/List;JZ)V
+  0000..0004 op=08 move-object/from16 v11, v28
+  0004..0006 op=12 const/4 v1, #0x0
+  0006..000a op=62 sget-object v7, LX/E8d;->A07:LX/E8d;
+  000a..000e op=39 if-nez v28, +0x4
+  000e..0012 op=62 sget-object v11, Ljava/util/Collections;->EMPTY_LIST:Ljava/util/List;
+  0012..0014 op=12 const/4 v12, #0x0
+  0014..0018 op=16 const-wide/16 v16, #0xffff (-1)
+  0018..001c op=16 const-wide/16 v20, #0x0
+  001c..0020 op=08 move-object/from16 v0, v26
+  0020..0024 op=08 move-object/from16 v5, v27
+  0024..0028 op=05 move-wide/from16 v18, v29
+  0028..002c op=02 move/from16 v22, v31
+  002c..002e op=07 move-object v2, v1
+  002e..0030 op=07 move-object v3, v1
+  0030..0032 op=07 move-object v4, v1
+  0032..0034 op=07 move-object v6, v1
+  0034..0036 op=07 move-object v8, v1
+  0036..0038 op=07 move-object v9, v1
+  0038..003a op=07 move-object v10, v1
+  003a..003c op=01 move v13, v12
+  003c..003e op=01 move v14, v12
+  003e..0040 op=01 move v15, v12
+  0040..0044 op=02 move/from16 v23, v12
+  0044..0048 op=02 move/from16 v24, v12
+  0048..004c op=02 move/from16 v25, v12
+  004c..0052 op=76 invoke-direct/range {v0..v25}, LX/DxN;-><init>(Lcom/whatsapp/infra/core/jid/DeviceJid;Lcom/whatsapp/infra/core/jid/GroupJid;LX/Ejw;LX/DwE;LX/F5A;LX/ElD;LX/E8d;LX/DxL;Ljava/lang/String;Ljava/lang/String;Ljava/util/Collection;IIIIJJJZZZZ)V
+  0052..0054 op=0e return-void
+  # exception table: 0 try range(s)
+.end method
+
+.method <init>(VLLLLLLLLLLLIIIIJJJZZZZ) flags=0x10001 registers=30
+  # full signature: LX/DxN;-><init>(Lcom/whatsapp/infra/core/jid/DeviceJid;Lcom/whatsapp/infra/core/jid/GroupJid;LX/Ejw;LX/DwE;LX/F5A;LX/ElD;LX/E8d;LX/DxL;Ljava/lang/String;Ljava/lang/String;Ljava/util/Collection;IIIIJJJZZZZ)V
+  0000..0006 op=70 invoke-direct {v4}, Ljava/lang/Object;-><init>()V
+  0006..000a op=05 move-wide/from16 v0, v20
+  000a..000e op=5a iput-wide v0, v4, LX/Fbk;->A00:J
+  000e..0014 op=71 invoke-static {}, LX/1Xl;->A1D()Ljava/util/LinkedHashMap;
+  0014..0016 op=0c move-result-object v0
+  0016..001a op=5b iput-object v0, v4, LX/DxN;->A00:Ljava/util/Map;
+  001a..0020 op=71 invoke-static {}, LX/1Xl;->A18()Ljava/util/ArrayList;
+  0020..0022 op=0c move-result-object v0
+  0022..0026 op=5b iput-object v0, v4, LX/DxN;->A0O:Ljava/util/List;
+  0026..002a op=5b iput-object v9, v4, LX/DxN;->A04:LX/F5A;
+  002a..002e op=5b iput-object v8, v4, LX/DxN;->A03:LX/DwE;
+  002e..0032 op=05 move-wide/from16 v0, v22
+  0032..0036 op=5a iput-wide v0, v4, LX/DxN;->A01:J
+  0036..003a op=02 move/from16 v0, v26
+  003a..003e op=5c iput-boolean v0, v4, LX/DxN;->A0N:Z
+  003e..0042 op=02 move/from16 v0, v16
+  0042..0046 op=59 iput v0, v4, LX/DxN;->A09:I
+  0046..004a op=02 move/from16 v0, v17
+  004a..004e op=59 iput v0, v4, LX/DxN;->A07:I
+  004e..0050 op=12 const/4 v0, #0x0
+  0050..0054 op=5c iput-boolean v0, v4, LX/DxN;->A0J:Z
+  0054..0058 op=5b iput-object v11, v4, LX/DxN;->A0E:LX/E8d;
+  0058..005c op=05 move-wide/from16 v0, v24
+  005c..0060 op=5a iput-wide v0, v4, LX/DxN;->A0B:J
+  0060..0064 op=02 move/from16 v0, v27
+  0064..0068 op=5c iput-boolean v0, v4, LX/DxN;->A06:Z
+  0068..006c op=5b iput-object v6, v4, LX/DxN;->A0C:Lcom/whatsapp/infra/core/jid/GroupJid;
+  006c..0072 op=72 invoke-interface {v15}, Ljava/util/Collection;->iterator()Ljava/util/Iterator;
+  0072..0074 op=0c move-result-object v3
+  0074..007a op=72 invoke-interface {v3}, Ljava/util/Iterator;->hasNext()Z
+  007a..007c op=0a move-result v0
+  007c..0080 op=38 if-eqz v0, +0xe
+  0080..0086 op=71 invoke-static {v3}, LX/DBc;->A0j(Ljava/util/Iterator;)LX/DxM;
+  0086..0088 op=0c move-result-object v2
+  0088..008c op=54 iget-object v1, v4, LX/DxN;->A00:Ljava/util/Map;
+  008c..0090 op=54 iget-object v0, v2, LX/DxM;->A00:Lcom/whatsapp/infra/core/jid/UserJid;
+  0090..0096 op=72 invoke-interface {v1, v0, v2}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+  0096..0098 op=28 goto -0x11
+  0098..009c op=02 move/from16 v0, v28
+  009c..00a0 op=5c iput-boolean v0, v4, LX/DxN;->A0L:Z
+  00a0..00a4 op=5b iput-object v5, v4, LX/DxN;->A02:Lcom/whatsapp/infra/core/jid/DeviceJid;
+  00a4..00a8 op=5b iput-object v13, v4, LX/DxN;->A0G:Ljava/lang/String;
+  00a8..00ac op=02 move/from16 v0, v18
+  00ac..00b0 op=59 iput v0, v4, LX/DxN;->A0A:I
+  00b0..00b4 op=5b iput-object v12, v4, LX/DxN;->A0F:LX/DxL;
+  00b4..00b8 op=38 if-eqz v12, +0x15
+  00b8..00bc op=54 iget-object v0, v12, LX/DxL;->A02:Ljava/lang/String;
+  00bc..00c0 op=5b iput-object v0, v4, LX/DxN;->A0H:Ljava/lang/String;
+  00c0..00c4 op=5b iput-object v7, v4, LX/DxN;->A0D:LX/Ejw;
+  00c4..00c8 op=02 move/from16 v0, v19
+  00c8..00cc op=59 iput v0, v4, LX/DxN;->A08:I
+  00cc..00d0 op=5b iput-object v10, v4, LX/DxN;->A05:LX/ElD;
+  00d0..00d4 op=5b iput-object v14, v4, LX/DxN;->A0I:Ljava/lang/String;
+  00d4..00d8 op=02 move/from16 v0, v29
+  00d8..00dc op=5c iput-boolean v0, v4, LX/DxN;->A0M:Z
+  00dc..00de op=0e return-void
+  00de..00e0 op=12 const/4 v0, #0x0
+  00e0..00e2 op=28 goto -0x12
+  # exception table: 0 try range(s)
+.end method

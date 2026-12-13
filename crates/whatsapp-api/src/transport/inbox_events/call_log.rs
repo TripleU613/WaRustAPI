@@ -190,10 +190,70 @@ mod tests {
         let SyncEvent::NewMessage(m) = &ordinary else {
             panic!()
         };
-        let mut prior = CallHistoryRow::from_message(m, None).unwrap();
-        prior.result = 2;
-        prior.video = false;
-        prior.offer_silence_reason = 2;
+        use crate::model::{
+            call_log::{CallHistoryColumns, CallParticipantColumns},
+            ids::ContactId,
+            jid::Jid,
+        };
+        let candidate = CallHistoryRow::from_message(m, None).unwrap();
+        let old = serde_json::to_value(&candidate).unwrap();
+        assert!(old.get("local").is_none());
+        assert_eq!(
+            serde_json::from_value::<CallHistoryRow>(old).unwrap(),
+            candidate
+        );
+        let columns = CallHistoryColumns {
+            row_id: 42,
+            timestamp: 123,
+            video_call: -1,
+            duration: 71,
+            call_result: 2,
+            bytes_transferred: 1_i64 << 36,
+            is_joinable_group_call: 2,
+            terminated_by_device_switch: -1,
+            offer_silence_reason: Some(2),
+            call_type: None,
+        };
+        let part = |row_id, call_log_row_id, jid_row_id, call_result| CallParticipantColumns {
+            row_id,
+            call_log_row_id,
+            jid_row_id,
+            call_result,
+        };
+        let rows = [
+            part(5, 42, 1, 4),
+            part(3, 42, 2, 5),
+            part(2, 42, 1, 3),
+            part(4, 42, 3, 1),
+            part(6, 43, 1, 6),
+            part(7, 42, 4, 0),
+        ];
+        let prior = columns.project(candidate.key.clone(), None, &rows, |id| {
+            if id == 3 {
+                return None;
+            }
+            Some((
+                ContactId::from_jid(&Jid::parse(&format!("1234{id}@lid")).unwrap()).unwrap(),
+                if id == 4 { 99 } else { 11 },
+            ))
+        });
+        assert_eq!(
+            prior.participants,
+            [("12341@lid".into(), 4), ("12342@lid".into(), 5)]
+        );
+        assert_eq!(prior.call_type, 0);
+        let details = prior.local.as_ref().unwrap();
+        assert_eq!(
+            (details.duration, details.bytes_transferred),
+            (71, 1_i64 << 36)
+        );
+        assert!(details.joinable && !details.terminated_by_device_switch && !prior.video);
+        assert_eq!(
+            CallHistoryColumns::default()
+                .project(candidate.key, None, &[], |_| None)
+                .offer_silence_reason,
+            0
+        );
         let cursor = db.append_event(ordinary).unwrap().cursor;
         let reply = crate::transport::quotes::reply_payload(
             "reply",
@@ -239,6 +299,7 @@ mod tests {
         );
         let quotes = read(&db, Quotes);
         assert_eq!(quotes.len(), 1);
+        assert!(quotes[0].local.is_none() && reports[0].local.is_none());
         assert_eq!(
             (quotes[0].timestamp_ms, quotes[0].offer_silence_reason),
             (Some(0), 2)

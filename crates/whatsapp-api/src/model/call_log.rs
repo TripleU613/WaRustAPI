@@ -81,7 +81,61 @@ pub struct CallHistoryKey {
     pub transaction_id: i32,
 }
 
-/// Private candidate for Android's received call history. No database write.
+/// Local Android call_log columns after SQLite integer conversion.
+/// Supply the already resolved key and optional group independently.
+#[derive(Clone, Copy, Default)]
+pub struct CallHistoryColumns {
+    /// call_log._id, used to scope participant rows.
+    pub row_id: i64,
+    /// Local timestamp in milliseconds.
+    pub timestamp: i64,
+    /// Raw video_call integer.
+    pub video_call: i32,
+    /// Local duration column, independent of a sender's durationSecs.
+    pub duration: i32,
+    /// Local call_result code.
+    pub call_result: i32,
+    /// Local bytes_transferred column.
+    pub bytes_transferred: i64,
+    /// Raw is_joinable_group_call integer.
+    pub is_joinable_group_call: i32,
+    /// Raw terminated_by_device_switch integer.
+    pub terminated_by_device_switch: i32,
+    /// Nullable Android offer_silence_reason.
+    pub offer_silence_reason: Option<i32>,
+    /// Nullable Android call_type.
+    pub call_type: Option<i32>,
+}
+
+/// One supplied call_log_participant_v2 row.
+#[derive(Clone, Copy)]
+pub struct CallParticipantColumns {
+    /// Participant _id, which orders the Android cursor.
+    pub row_id: i64,
+    /// Owning call_log._id.
+    pub call_log_row_id: i64,
+    /// User row passed to the account-local resolver.
+    pub jid_row_id: i32,
+    /// Local participant result.
+    pub call_result: i32,
+}
+
+/// Local-only Android history fields. Never derived from a sender report.
+#[derive(Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct LocalCallDetails {
+    /// Source call_log._id.
+    pub row_id: i64,
+    /// Raw local duration column.
+    pub duration: i32,
+    /// Signed transfer count.
+    pub bytes_transferred: i64,
+    /// Whether the group call was marked joinable.
+    pub joinable: bool,
+    /// Whether a device switch terminated the call.
+    pub terminated_by_device_switch: bool,
+}
+
+/// Private local row or candidate for Android's received call history.
 #[derive(Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct CallHistoryRow {
     /// Scoped to the current account.
@@ -96,7 +150,10 @@ pub struct CallHistoryRow {
     pub result: i32,
     /// Local call type from FPs.CR7 01ae..01e8.
     pub call_type: i32,
-    /// Android participant result codes in wire order, paired with their user.
+    /// Extra local columns, absent on candidates and older saved rows.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub local: Option<LocalCallDetails>,
+    /// Participant results in wire order for reports or map order for local rows.
     pub participants: Vec<(String, i32)>,
     /// Already normalized local silence reason. Never supplied by the sender.
     pub offer_silence_reason: i32,
@@ -123,6 +180,60 @@ impl CallOutcome {
             Self::Rejected => 4,
             Self::AcceptedElsewhere => 6,
             Self::Ongoing => 0,
+        }
+    }
+}
+
+impl CallHistoryColumns {
+    /// Project one trusted local call with supplied participant rows.
+    /// The resolver returns a normalized contact and Android JID type.
+    /// A missing or ineligible user skips only that participant.
+    pub fn project(
+        self,
+        key: CallHistoryKey,
+        group: Option<&super::ids::GroupId>,
+        rows: &[CallParticipantColumns],
+        mut resolve: impl FnMut(i32) -> Option<(super::ids::ContactId, i32)>,
+    ) -> CallHistoryRow {
+        // Android 2.26.43.72 0kd.A07 00a4..00c2 orders by _id.
+        let mut ordered: Vec<_> = rows
+            .iter()
+            .filter(|p| p.call_log_row_id == self.row_id)
+            .collect();
+        ordered.sort_by_key(|p| p.row_id);
+        let mut positions = std::collections::BTreeMap::new();
+        let mut participants = Vec::new();
+        for p in ordered {
+            // F1o.A02 003a..006e, 0Dn.A0k and F1o.A03 001a..002e.
+            let Some((user, 0 | 7 | 11 | 18 | 22 | 26)) = resolve(p.jid_row_id) else {
+                continue;
+            };
+            // DxN.<init> 006c..0098 puts by UserJid into a LinkedHashMap.
+            let next = participants.len();
+            let i = *positions.entry(user.clone()).or_insert(next);
+            if i == next {
+                participants.push((user.jid().to_string(), p.call_result));
+            } else {
+                participants[i].1 = p.call_result;
+            }
+        }
+        // F1o.A00 0000..011c. 2L9.A1N tests positive, not nonzero.
+        CallHistoryRow {
+            key,
+            group: group.map(|g| g.jid().to_string()),
+            timestamp_ms: Some(self.timestamp),
+            video: self.video_call > 0,
+            result: self.call_result,
+            call_type: self.call_type.unwrap_or_default(),
+            participants,
+            offer_silence_reason: self.offer_silence_reason.unwrap_or_default(),
+            local: Some(LocalCallDetails {
+                row_id: self.row_id,
+                duration: self.duration,
+                bytes_transferred: self.bytes_transferred,
+                joinable: self.is_joinable_group_call > 0,
+                terminated_by_device_switch: self.terminated_by_device_switch > 0,
+            }),
         }
     }
 }
@@ -232,6 +343,7 @@ impl CallHistoryRow {
             .filter(|p| p.key == key)
             .map_or(0, |p| p.offer_silence_reason);
         Some(CallHistoryRow {
+            local: None,
             key,
             group,
             offer_silence_reason,
@@ -249,5 +361,23 @@ impl CallHistoryRow {
                 .map(|p| (p.jid.clone(), p.outcome.history_result()))
                 .collect(),
         })
+    }
+}
+
+impl std::fmt::Debug for CallHistoryColumns {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str("CallHistoryColumns([redacted])")
+    }
+}
+
+impl std::fmt::Debug for CallParticipantColumns {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str("CallParticipantColumns([redacted])")
+    }
+}
+
+impl std::fmt::Debug for LocalCallDetails {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str("LocalCallDetails([redacted])")
     }
 }

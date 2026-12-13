@@ -178,3 +178,34 @@ Deleting a local row leaves the original journal event unchanged.
 quote separation, cursor bounds, rollback, deletion and generation change.
 **Unknown** live native writes and full database parity. Rust does not
 import the phone database or place calls.
+
+## Local call columns
+
+**Confirmed, Android 2.26.43.72.** [0kd.A07](apk/2.26.43.72-call-history/lookup.txt)
+0090..00f2 selects participants for one call_log._id in ascending participant
+_id order. [F1o.A02](apk/2.26.43.72-call-columns/read-participant.txt)
+0000..006e reads a signed integer jid_row_id and resolves the user.
+[0Dn.A0k](apk/2.26.43.72-call-columns/user-types.txt) accepts Android JID
+types 0, 7, 11, 18, 22 and 26. [F1o.A03](apk/2.26.43.72-call-columns/iterate-participants.txt)
+000e..002e skips null participants. [DxN constructor](apk/2.26.43.72-call-columns/constructor.txt)
+000e..001a and 006c..0098 stores participants in a LinkedHashMap keyed
+by user. A later value replaces the result without moving the key.
+
+[F1o.A00](apk/2.26.43.72-call-columns/read-call.txt) 0000..011c reads
+duration as an integer, timestamp and bytes_transferred as longs, and
+defaults null call_type and offer_silence_reason to zero. Video, joinable
+group call and device-switch termination use [2L9.A1N](apk/2.26.43.72-call-columns/positive.txt),
+which returns true only for positive values.
+
+**Inferred Rust mapping.** CallHistoryColumns::project accepts typed local
+columns and an account-specific user resolver. It returns a row for
+explicit save_local. Optional local details survive encrypted storage and
+Matched reads. Older records deserialize without them. Neither candidates
+nor quote snapshots copy these details. Received participant reports
+continue to preserve wire order. Direct Rust struct literals for
+CallHistoryRow now need a local field, normally None.
+
+**Verified offline.** The restart fixture supplies shuffled, duplicate,
+foreign and unresolved participants, a negative video flag and a transfer
+count above 32 bits. **Unknown** full phone database import, call links,
+DND mapping and reminder hydration.

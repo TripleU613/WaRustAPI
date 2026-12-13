@@ -6,7 +6,7 @@ This measures traceability. A link alone cannot establish implementation, test c
 
 | Directory | Linked | Files linked | Bundle | REA | Unlinked |
 |---|---|---:|---:|---:|---:|
-| **All** | `██████····` 67% | 181/269 | 174 | 14 | 88 |
+| **All** | `██████····` 67% | 182/269 | 175 | 14 | 87 |
 | binary | `████████··` 80% | 4/5 | 4 | 0 | 1 |
 | fingerprint | `··········` 0% | 0/1 | 0 | 0 | 1 |
 | fingerprint/qr | `··········` 0% | 0/2 | 0 | 0 | 2 |
@@ -24,7 +24,7 @@ This measures traceability. A link alone cannot establish implementation, test c
 | signal/app_state_collection/storage/actions | `··········` 0% | 0/1 | 0 | 0 | 1 |
 | signal/direct | `██████████` 100% | 1/1 | 1 | 0 | 0 |
 | signal/hybrid | `█████·····` 50% | 1/2 | 1 | 0 | 1 |
-| store | `█·········` 14% | 1/7 | 1 | 0 | 6 |
+| store | `██········` 28% | 2/7 | 2 | 0 | 5 |
 | store/poll | `███████···` 76% | 10/13 | 10 | 0 | 3 |
 | store/poll/ballots | `████████··` 80% | 4/5 | 4 | 0 | 1 |
 | store/poll/proposals | `█████·····` 50% | 1/2 | 1 | 0 | 1 |
@@ -137,7 +137,6 @@ Check each file for existing evidence before scheduling research. Infrastructure
 
 ### store
 
-- [`call_history.rs`](../../crates/whatsapp-api/src/store/call_history.rs)
 - [`envelope.rs`](../../crates/whatsapp-api/src/store/envelope.rs)
 - [`keys.rs`](../../crates/whatsapp-api/src/store/keys.rs)
 - [`mod.rs`](../../crates/whatsapp-api/src/store/mod.rs)

@@ -1,0 +1,80 @@
+{
+  "constructor": {
+    "class": "LX/DxN;",
+    "file": "constructor.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "<init>",
+    "methods": 2,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log.rs",
+      "crates/whatsapp-api/src/store/call_history.rs"
+    ]
+  },
+  "iterate-participants": {
+    "class": "LX/F1o;",
+    "file": "iterate-participants.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A03",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log.rs",
+      "crates/whatsapp-api/src/store/call_history.rs"
+    ]
+  },
+  "positive": {
+    "class": "LX/2L9;",
+    "file": "positive.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A1N",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log.rs",
+      "crates/whatsapp-api/src/store/call_history.rs"
+    ]
+  },
+  "read-call": {
+    "class": "LX/F1o;",
+    "file": "read-call.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A00",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log.rs",
+      "crates/whatsapp-api/src/store/call_history.rs"
+    ]
+  },
+  "read-participant": {
+    "class": "LX/F1o;",
+    "file": "read-participant.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A02",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log.rs",
+      "crates/whatsapp-api/src/store/call_history.rs"
+    ]
+  },
+  "user-types": {
+    "class": "LX/0Dn;",
+    "file": "user-types.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0k",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log.rs",
+      "crates/whatsapp-api/src/store/call_history.rs"
+    ]
+  }
+}

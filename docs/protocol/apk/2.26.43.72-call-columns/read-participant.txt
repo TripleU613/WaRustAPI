@@ -1,0 +1,38 @@
+# APK-derived structural disassembly: LX/F1o;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A02(LLL) flags=0x19 registers=8
+  # full signature: LX/F1o;->A02(Landroid/database/Cursor;LX/F1o;)LX/DxM;
+  0000..0004 op=1a const-string v0, "_id"
+  0004..000a op=71 invoke-static {v6, v0}, LX/1Xl;->A0F(Landroid/database/Cursor;Ljava/lang/String;)J
+  000a..000c op=0b move-result-wide v1
+  000c..0010 op=1a const-string v0, "jid_row_id"
+  0010..0016 op=71 invoke-static {v6, v0}, LX/1Xl;->A02(Landroid/database/Cursor;Ljava/lang/String;)I
+  0016..0018 op=0a move-result v5
+  0018..001c op=62 sget-object v0, Lcom/whatsapp/infra/core/jid/UserJid;->Companion:LX/0Dj;
+  001c..0020 op=54 iget-object v0, v7, LX/F1o;->A01:LX/05a;
+  0020..0026 op=71 invoke-static {v0}, LX/2L8;->A14(LX/05a;)LX/0Wv;
+  0026..0028 op=0c move-result-object v0
+  0028..002a op=81 int-to-long v3, v5
+  002a..0030 op=6e invoke-virtual {v0, v3, v4}, LX/0Wv;->A09(J)Lcom/whatsapp/infra/core/jid/Jid;
+  0030..0032 op=0c move-result-object v0
+  0032..0038 op=71 invoke-static {v0}, LX/0Dj;->A00(Lcom/whatsapp/infra/core/jid/Jid;)Lcom/whatsapp/infra/core/jid/UserJid;
+  0038..003a op=0c move-result-object v4
+  003a..003e op=38 if-eqz v4, +0x14
+  003e..0044 op=71 invoke-static {v4}, LX/0Dn;->A0k(Lcom/whatsapp/infra/core/jid/Jid;)Z
+  0044..0046 op=0a move-result v0
+  0046..004a op=38 if-eqz v0, +0xe
+  004a..004e op=1a const-string v0, "call_result"
+  004e..0054 op=71 invoke-static {v6, v0}, LX/1Xl;->A02(Landroid/database/Cursor;Ljava/lang/String;)I
+  0054..0056 op=0a move-result v0
+  0056..005a op=22 new-instance v3, LX/DxM;
+  005a..0060 op=70 invoke-direct {v3, v4, v0, v1, v2}, LX/DxM;-><init>(Lcom/whatsapp/infra/core/jid/UserJid;IJ)V
+  0060..0062 op=11 return-object v3
+  0062..0066 op=1a const-string v0, "CallLogCursorReader/readParticipant/error getting jid; participantJidRowId="
+  0066..006c op=71 invoke-static {v0, v5}, LX/6ol;->A1L(Ljava/lang/String;I)V
+  006c..006e op=12 const/4 v3, #0x0
+  006e..0070 op=11 return-object v3
+  # exception table: 0 try range(s)
+.end method

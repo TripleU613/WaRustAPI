@@ -1,3 +1,5 @@
+**Call history columns (2026-12-13, offline).** [Typed local call rows](docs/protocol/call-log.md#local-call-columns) preserve local duration and transfer counts and reconcile participants by user in database order.
+
 **Encrypted call history (2026-12-13, offline).** [Explicit local rows](docs/protocol/call-log.md#encrypted-history) survive restart and supply the silence reason to call and quote inspection. Received reports never populate local history.
 
 **Call history lookup (2026-12-13, offline).** [Last matching row and privacy silence](docs/protocol/call-log.md#history-lookup-and-privacy-silence) support supplied local rows. No history writes or call signaling.
