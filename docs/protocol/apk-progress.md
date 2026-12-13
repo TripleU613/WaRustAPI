@@ -6,7 +6,7 @@ This measures traceability. A link alone cannot establish implementation, test c
 
 | Directory | Linked | Files linked | Bundle | REA | Unlinked |
 |---|---|---:|---:|---:|---:|
-| **All** | `██████····` 66% | 178/267 | 171 | 14 | 89 |
+| **All** | `██████····` 67% | 179/267 | 172 | 14 | 88 |
 | binary | `████████··` 80% | 4/5 | 4 | 0 | 1 |
 | fingerprint | `··········` 0% | 0/1 | 0 | 0 | 1 |
 | fingerprint/qr | `··········` 0% | 0/2 | 0 | 0 | 2 |
@@ -35,7 +35,7 @@ This measures traceability. A link alone cannot establish implementation, test c
 | transport/groups/suggestions | `██████████` 100% | 1/1 | 1 | 0 | 0 |
 | transport/groups/suggestions/bulk | `██████████` 100% | 2/2 | 2 | 0 | 0 |
 | transport/identity_notifications | `███████···` 75% | 3/4 | 3 | 0 | 1 |
-| transport/inbox_events | `█████████·` 94% | 32/34 | 32 | 0 | 2 |
+| transport/inbox_events | `█████████·` 97% | 33/34 | 33 | 0 | 1 |
 | transport/inbox_events/media_display | `███·······` 33% | 1/3 | 1 | 0 | 2 |
 | transport/inbox_events/question | `██████████` 100% | 1/1 | 1 | 0 | 0 |
 | transport/inbox_events/status_preview | `██████████` 100% | 1/1 | 1 | 0 | 0 |
@@ -200,7 +200,6 @@ Check each file for existing evidence before scheduling research. Infrastructure
 ### transport/inbox_events
 
 - [`group_vote.rs`](../../crates/whatsapp-api/src/transport/inbox_events/group_vote.rs)
-- [`sticker_display.rs`](../../crates/whatsapp-api/src/transport/inbox_events/sticker_display.rs)
 
 ### transport/inbox_events/media_display
 

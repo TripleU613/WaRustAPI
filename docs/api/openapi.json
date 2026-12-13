@@ -8832,6 +8832,21 @@
               "thumbnail"
             ],
             "properties": {
+              "display_flags": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 7,
+                "description": "Android sticker flags. Lottie contributes 1, AI contributes 2 and avatar contributes 4. Omitted when all three declarations are absent."
+              },
+              "animated": {
+                "type": "boolean",
+                "description": "Optional sticker animation declaration, independent of the Lottie flag."
+              },
+              "media_key_timestamp_ms": {
+                "type": "integer",
+                "format": "int64",
+                "description": "Optional sticker key timestamp in milliseconds with signed Android long overflow. Separate from sent_timestamp."
+              },
               "accessibility_label": {
                 "type": [
                   "string",
@@ -8898,7 +8913,7 @@
         "x-cli": "events",
         "x-transport": "Android private sticker event",
         "x-live": false,
-        "description": "Optional private sticker display fields, excluded from media-list. The timestamp has no inferred unit. Inline previews and sidecars are untrusted bytes. No display field selects a download or grants access."
+        "description": "Optional private sticker display fields, excluded from media-list. The sent_timestamp has no inferred unit. The optional media_key_timestamp_ms is scaled separately. Inline previews and sidecars are untrusted bytes. No display field selects a download or grants access."
       },
       "MediaDisplayMetadata": {
         "type": "object",

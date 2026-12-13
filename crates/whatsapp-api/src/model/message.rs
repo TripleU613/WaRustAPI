@@ -1090,6 +1090,15 @@ impl std::fmt::Debug for SelectedText {
 /// Untrusted Android sticker presentation. Never a download selector.
 #[derive(Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
 pub struct StickerDisplay {
+    /// Android display flags. Bit 0 is Lottie, bit 1 AI and bit 2 avatar.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub display_flags: Option<u8>,
+    /// Sender-declared animation, independent of the Lottie bit.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub animated: Option<bool>,
+    /// Declared key time converted to milliseconds with Android long arithmetic.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub media_key_timestamp_ms: Option<i64>,
     /// Accessibility description supplied by the sender.
     pub accessibility_label: Option<String>,
     /// Uninterpreted emoji string, including multi-codepoint sequences.

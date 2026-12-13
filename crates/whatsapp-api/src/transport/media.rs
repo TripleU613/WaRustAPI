@@ -3747,7 +3747,7 @@ mod tests {
         let webp = nested(5, b"image/webp");
         let pos = was.windows(webp.len()).position(|s| s == webp).unwrap();
         was.splice(pos..pos + webp.len(), nested(5, b"application/was"));
-        was.extend_from_slice(b"\xa8\x01\x01");
+        was.extend_from_slice(b"\xa8\x01\x01\x50\x2a");
         let wrapped = nested(74, &nested(1, &nested(26, &was)));
         let node = crate::binary::Node::new("message")
             .attr("from", "15555550100@s.whatsapp.net")
@@ -3786,6 +3786,9 @@ mod tests {
             panic!()
         };
         let display = m.sticker_display.as_ref().unwrap();
+        assert_eq!(display.display_flags, Some(3));
+        assert_eq!(display.animated, Some(true));
+        assert_eq!(display.media_key_timestamp_ms, Some(42000));
         assert_eq!(display.accessibility_label.as_deref(), Some("cat"));
         assert_eq!(display.emojis.as_deref(), Some("x"));
         assert_eq!(display.premium, Some(2));

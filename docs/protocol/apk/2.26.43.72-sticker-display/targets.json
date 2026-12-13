@@ -1,0 +1,41 @@
+{
+  "sticker-display-descriptor": {
+    "class": "LX/Di4;",
+    "file": "sticker-display-descriptor.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "dynamicMethod",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/sticker_display.rs",
+      "crates/whatsapp-api/src/model/message.rs"
+    ]
+  },
+  "sticker-display-key-time": {
+    "class": "LX/DBe;",
+    "file": "sticker-display-key-time.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A1C",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/sticker_display.rs",
+      "crates/whatsapp-api/src/model/message.rs"
+    ]
+  },
+  "sticker-display-projection": {
+    "class": "LX/FPx;",
+    "file": "sticker-display-projection.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A00",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/sticker_display.rs",
+      "crates/whatsapp-api/src/model/message.rs"
+    ]
+  }
+}

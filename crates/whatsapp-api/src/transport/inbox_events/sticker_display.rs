@@ -7,6 +7,17 @@ use prost::Message;
 // previews and sidecars never need a second allocation.
 #[derive(Message)]
 struct Numbers {
+    // Di4.dynamicMethod 0144. FPx.A00 reads the key time separately from sent.
+    #[prost(int64, optional, tag = "10")]
+    key_time: Option<i64>,
+    #[prost(bool, optional, tag = "13")]
+    animated: Option<bool>,
+    #[prost(bool, optional, tag = "19")]
+    avatar: Option<bool>,
+    #[prost(bool, optional, tag = "20")]
+    ai: Option<bool>,
+    #[prost(bool, optional, tag = "21")]
+    lottie: Option<bool>,
     #[prost(uint32, optional, tag = "11")]
     length: Option<u32>,
     #[prost(int64, optional, tag = "18")]
@@ -43,6 +54,15 @@ fn display(raw: &[u8]) -> Option<Box<StickerDisplay>> {
             .map(str::to_owned)
     };
     let result = StickerDisplay {
+        // FPx.A00 0246..0282 writes 9JS.A02 separately from animated.
+        display_flags: n.lottie.or(n.ai).or(n.avatar).map(|_| {
+            u8::from(n.lottie.unwrap_or_default())
+                | (u8::from(n.ai.unwrap_or_default()) << 1)
+                | (u8::from(n.avatar.unwrap_or_default()) << 2)
+        }),
+        animated: n.animated,
+        // DBe.A1C 0000..000a uses Dalvik mul-long, including signed overflow.
+        media_key_timestamp_ms: n.key_time.map(|t| t.wrapping_mul(1000)),
         accessibility_label: text(22),
         emojis: text(25),
         premium: n.premium,
@@ -96,6 +116,41 @@ mod tests {
         assert!(decode(&raw, &media(MediaKind::Image, false)).is_none());
         assert!(decode(&raw.repeat(2), &visible).is_none());
         assert!(decode(&nested(37, &nested(1, &raw)), &visible).is_none());
+    }
+    #[test]
+    fn sticker_display_flags_and_key_time_follow_android() {
+        for flags in 0..8 {
+            let d = display(&[
+                0xa8,
+                1,
+                flags & 1,
+                0xa0,
+                1,
+                (flags >> 1) & 1,
+                0x98,
+                1,
+                flags >> 2,
+                0x68,
+                0,
+            ])
+            .unwrap();
+            assert_eq!(d.display_flags, Some(flags));
+            assert_eq!(d.animated, Some(false));
+            assert_eq!(d.media_key_timestamp_ms, None);
+        }
+        for (seconds, ms) in [(0, 0), (42, 42000), (-1, -1000), (i64::MAX, -1000)] {
+            let mut wire = vec![0x50];
+            prost::encoding::encode_varint(seconds as u64, &mut wire);
+            let d = display(&wire).unwrap();
+            assert_eq!(d.media_key_timestamp_ms, Some(ms));
+            assert_eq!(d.sent_timestamp, None);
+            assert_eq!(d.display_flags, None);
+        }
+        let old: StickerDisplay = serde_json::from_str(r#"{"premium":1}"#).unwrap();
+        let json = serde_json::to_value(old).unwrap();
+        for name in ["display_flags", "animated", "media_key_timestamp_ms"] {
+            assert!(json.get(name).is_none());
+        }
     }
     #[test]
     fn sticker_display_presence_and_frame_limits() {

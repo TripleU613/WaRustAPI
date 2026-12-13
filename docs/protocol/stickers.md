@@ -186,3 +186,25 @@ journal replay, a 64-bit timestamp, exact limits and overflows, and exclusion
 of ambiguous, concealed or view-once inputs. **Unknown.** Timestamp units,
 premium semantics, native preview feature availability, rendering and live
 receipt remain unverified.
+
+### Display flags and key time
+
+**Confirmed, Android 2.26.43.72.** The [retained methods](apk/2.26.43.72-sticker-display/)
+connect the Di4 descriptor at 0144 with FPx.A00. At 0246..0272 the
+projector starts with Lottie (field 21), adds bit 1 for AI (20) and bit
+2 for avatar (19), and stores the result in 9JS.A02. At 027a..0282
+animation (13) goes to 9JS.A04 independently. At 009a..00b0 a presence
+check on mask 0x200 gates field 10. DBe.A1C at 0000..000a multiplies
+the signed long by 1000 and writes 8tC.A0G. This conversion does not
+apply to field 18, the separate sticker send timestamp.
+
+**Inferred units and offline behavior.** Rust interprets the scaled key
+time as milliseconds and reproduces signed long overflow. Private events
+omit missing declarations, including the packed value when all three
+flags are absent. Older records remain readable. Tests exercise all
+eight flag combinations, explicit false, zero, negative and overflowing
+times, plus a wrapped sticker in the encrypted journal. The media list
+and download selector keep their existing representations.
+
+**Unknown.** Handset rendering and the use of this key time in live
+refresh decisions remain unverified.

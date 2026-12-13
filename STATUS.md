@@ -1,3 +1,5 @@
+**Sticker display (2026-12-13, offline).** Private events preserve [Android display flags and key time](docs/protocol/stickers.md#display-flags-and-key-time), including explicit false and zero.
+
 **Evidence chart (2026-12-13).** [Rust directory coverage](docs/protocol/apk-progress.md) combines APK bundle citations and REA ownership, counting each library file once.
 
 **Legacy location request links (2026-12-13, offline).** Incoming cancellations can recover a phone-keyed request with a matching authenticated LID route. Ambiguous rows stay unlinked. [Lookup evidence](docs/protocol/location.md#chat-row-selection).

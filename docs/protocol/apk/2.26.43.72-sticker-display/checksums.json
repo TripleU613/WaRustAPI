@@ -1,0 +1,30 @@
+{
+  "inventory.json": {
+    "bytes": 2741,
+    "sha256": "362fcbfe5a062331bf8c4ee4c0eb6b616ee57b7a34d020c1a8b631aa9740a13a"
+  },
+  "manifest.json": {
+    "bytes": 1000,
+    "sha256": "af9eafff8b7060c2d4513d4adb98ec0d35c98c8b86dcf2b4ab47a31ae8fd25ef"
+  },
+  "sticker-display-descriptor.txt": {
+    "bytes": 6520,
+    "sha256": "13dc4fbd35ec5a7fdbafc935bd57204b9de73cd38c5fbcee4709dc63a793995f"
+  },
+  "sticker-display-key-time.txt": {
+    "bytes": 591,
+    "sha256": "92842cc85a9d11f6093a516c05a1f9742389a7a373fd513d90969f61c9f830ac"
+  },
+  "sticker-display-projection.txt": {
+    "bytes": 27436,
+    "sha256": "f04220e1bff0d0cbd52c384e019eef46077843f55651be7e380b9eed8d517fa7"
+  },
+  "targets.json": {
+    "bytes": 1260,
+    "sha256": "be91f474b49e7d2788815c368218c5fbb79f7eca706d86ab6f604b799c3de2df"
+  },
+  "tokens.json": {
+    "bytes": 23020,
+    "sha256": "eb23b56ce46354e68e6c09f38d69e568e8c3a7c012bc02450e15454531cb002a"
+  }
+}
