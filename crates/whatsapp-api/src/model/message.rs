@@ -152,6 +152,40 @@ pub enum MessageContent {
     },
     /// Content the library cannot interpret for this profile.
     Unsupported(UnsupportedMessage),
+    /// Incoming contact sharing. No address book mutation is implied.
+    Contacts {
+        /// Sender-provided strings, unverified and never parsed as commands.
+        cards: SharedContacts,
+        /// Optional quoted message reference.
+        quoted: Option<MessageRef>,
+    },
+}
+
+/// Android single contact and contacts array have different projections.
+#[derive(Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub enum SharedContacts {
+    /// One contact with independently optional fields.
+    Single {
+        /// Display label.
+        display_name: Option<String>,
+        /// Original vCard text.
+        vcard: Option<String>,
+        /// Sender's self-contact declaration.
+        is_self_contact: Option<bool>,
+    },
+    /// Contact array in sender order.
+    Bundle {
+        /// Collection label.
+        display_name: Option<String>,
+        /// Up to 257 present vCards, including explicit empty strings.
+        vcards: Vec<String>,
+    },
+}
+
+impl std::fmt::Debug for SharedContacts {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str("SharedContacts([redacted])")
+    }
 }
 
 /// A message whose type or encoding is not understood.

@@ -49,6 +49,7 @@ store inspections ([HTTP API parity](#http-api-parity)). Every other operation i
 
 | Feature | State | CLI | Evidence | Blockers / next |
 |---|---|---|---|---|
+| Shared contact cards and bundles | receive offline | `events` | [contact cards](protocol/contact-cards.md) | Live receive, sending and own-device sync |
 | Direct text (PN or LID) | live, incl. normal outbox (`send` + `listen --send-outbox`: delivery and read receipts 2026-09-19) | `send`, `outbox-send` | [messaging-transport](protocol/messaging-transport.md), [messaging-completion](messaging-completion.md) | `outbox-send` test: read receipt and handset confirmation pending |
 | Replies / quotes | live (text); quoted media send and receive offline | `reply`, `outbox-send` (direct and group JSON replies with text, image or voice note) | [messaging-transport](protocol/messaging-transport.md#quoted-replies-comparison-2263771), [quoted-media](protocol/quoted-media.md) | Live quoted media; quotes of another chat (status replies) ignore `remoteJid` |
 | Reactions | direct live; group live via `lab-transport` (delivered and decrypted between own accounts 2026-11-01 once distributions go out of band); normal group outbox blocks group reactions | `react`, `lab-transport --message` (JSON `quote` + `emoji`) | [reactions](protocol/reactions.md), [groups](protocol/groups.md#root-cause-a-group-reaction-must-not-carry-distributions-2026-11-01) | Handset rendering of a fixed group reaction; out-of-band distribution in the normal group outbox |

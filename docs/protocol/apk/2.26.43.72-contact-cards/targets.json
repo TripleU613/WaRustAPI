@@ -1,0 +1,62 @@
+{
+  "contact-array-receive": {
+    "class": "LX/FPW;",
+    "file": "FPW.txt",
+    "method_filter": "CR7",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/contact_cards.rs",
+      "crates/whatsapp-api/src/model/message.rs"
+    ]
+  },
+  "contact-array-schema": {
+    "class": "LX/Dd9;",
+    "file": "Dd9.txt",
+    "method_filter": "dynamicMethod",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/contact_cards.rs",
+      "crates/whatsapp-api/src/model/message.rs"
+    ]
+  },
+  "contact-array-storage": {
+    "class": "LX/1gE;",
+    "file": "1gE.txt",
+    "method_filter": "A0w",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/contact_cards.rs",
+      "crates/whatsapp-api/src/model/message.rs"
+    ]
+  },
+  "single-contact-receive": {
+    "class": "LX/FPh;",
+    "file": "FPh.txt",
+    "method_filter": "CR7",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/contact_cards.rs",
+      "crates/whatsapp-api/src/model/message.rs"
+    ]
+  },
+  "single-contact-schema": {
+    "class": "LX/DeT;",
+    "file": "DeT.txt",
+    "method_filter": "dynamicMethod",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/contact_cards.rs",
+      "crates/whatsapp-api/src/model/message.rs"
+    ]
+  },
+  "single-contact-storage": {
+    "class": "LX/1gD;",
+    "file": "1gD.txt",
+    "method_filter": "A0w",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/contact_cards.rs",
+      "crates/whatsapp-api/src/model/message.rs"
+    ]
+  }
+}

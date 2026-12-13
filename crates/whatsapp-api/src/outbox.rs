@@ -207,6 +207,9 @@ fn validate(req: &SendRequest, limits: &Limits) -> Result<()> {
         MessageContent::KeepInChat { target, .. } => {
             crate::transport::chat_settings::validate_keep(req.chat.jid(), target)
         }
+        MessageContent::Contacts { .. } => {
+            Err(Error::invalid("content", "contact sharing is receive-only"))
+        }
         MessageContent::Unsupported(_) => Err(Error::invalid(
             "content",
             "cannot send an Unsupported message form",
@@ -574,6 +577,19 @@ mod tests {
                 style: Default::default(),
             },
         }
+    }
+
+    #[test]
+    fn contact_cards_cannot_be_queued_as_outgoing_intents() {
+        let mut request = req("contacts", "unused");
+        request.content = MessageContent::Contacts {
+            cards: crate::model::message::SharedContacts::Bundle {
+                display_name: None,
+                vcards: vec!["test".into()],
+            },
+            quoted: None,
+        };
+        assert!(validate(&request, &Limits::default()).is_err());
     }
 
     #[test]

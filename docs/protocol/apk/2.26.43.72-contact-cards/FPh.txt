@@ -1,0 +1,34 @@
+# class: LX/FPh;
+# extends: Ljava/lang/Object;
+.method public CR7(LL)  # .registers 7
+    # full signature: LX/FPh;->CR7(LX/F2D;)LX/18U;
+    0000..0004  iget-object  v2, v6, LX/F2D;->A0G:LX/DiW;
+    0004..0008  iget  v0, v2, LX/DiW;->bitField0_:I
+    0008..000c  and-int/lit8  v0, v0, #0x8
+    000c..0010  if-eqz  v0, +0x32
+    0010..0014  iget-object  v4, v6, LX/F2D;->A0A:LX/1dW;
+    0014..0018  iget-wide  v0, v6, LX/F2D;->A05:J
+    0018..001c  iget-object  v3, v2, LX/DiW;->contactMessage_:LX/DeT;
+    001c..0020  if-nez  v3, +0x4
+    0020..0024  sget-object  v3, LX/DeT;->DEFAULT_INSTANCE:LX/DeT;
+    0024..002a  invoke-static  {v3}, LX/00L;->A05(Ljava/lang/Object;)V
+    002a..002e  new-instance  v2, LX/1gD;
+    002e..0034  invoke-direct  {v2, v4, v0, v1}, LX/1gD;-><init>(LX/1dW;J)V
+    0034..0038  iget  v0, v3, LX/DeT;->bitField0_:I
+    0038..003c  and-int/lit8  v0, v0, #0x2
+    003c..0040  if-eqz  v0, +0x7
+    0040..0044  iget-object  v0, v3, LX/DeT;->vcard_:Ljava/lang/String;
+    0044..004a  invoke-virtual  {v2, v0}, LX/1gD;->A0w(Ljava/lang/String;)V
+    004a..004e  iget  v1, v3, LX/DeT;->bitField0_:I
+    004e..0052  and-int/lit8  v0, v1, #0x1
+    0052..0056  if-eqz  v0, +0x6
+    0056..005a  iget-object  v0, v3, LX/DeT;->displayName_:Ljava/lang/String;
+    005a..005e  iput-object  v0, v2, LX/1gD;->A00:Ljava/lang/String;
+    005e..0062  and-int/lit8  v0, v1, #0x8
+    0062..0066  if-eqz  v0, +0x6
+    0066..006a  iget-boolean  v0, v3, LX/DeT;->isSelfContact_:Z
+    006a..006e  iput-boolean  v0, v2, LX/1gD;->A03:Z
+    006e..0070  return-object  v2
+    0070..0072  const/4  v2, #0x0
+    0072..0074  return-object  v2
+.end method

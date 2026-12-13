@@ -1,0 +1,54 @@
+# class: LX/FPW;
+# extends: Ljava/lang/Object;
+.method public CR7(LL)  # .registers 8
+    # full signature: LX/FPW;->CR7(LX/F2D;)LX/18U;
+    0000..0004  iget-object  v1, v7, LX/F2D;->A0G:LX/DiW;
+    0004..0008  iget  v0, v1, LX/DiW;->bitField0_:I
+    0008..000c  and-int/lit16  v0, v0, #0x1000
+    000c..0010  if-eqz  v0, +0x58
+    0010..0014  iget-object  v3, v1, LX/DiW;->contactsArrayMessage_:LX/Dd9;
+    0014..0018  if-nez  v3, +0x4
+    0018..001c  sget-object  v3, LX/Dd9;->DEFAULT_INSTANCE:LX/Dd9;
+    001c..0020  iget-object  v2, v7, LX/F2D;->A0A:LX/1dW;
+    0020..0024  iget-wide  v0, v7, LX/F2D;->A05:J
+    0024..0028  new-instance  v5, LX/1gE;
+    0028..002e  invoke-direct  {v5, v2, v0, v1}, LX/1gE;-><init>(LX/1dW;J)V
+    002e..0032  iget  v0, v3, LX/Dd9;->bitField0_:I
+    0032..0036  and-int/lit8  v0, v0, #0x1
+    0036..003a  if-eqz  v0, +0x6
+    003a..003e  iget-object  v0, v3, LX/Dd9;->displayName_:Ljava/lang/String;
+    003e..0042  iput-object  v0, v5, LX/1gE;->A00:Ljava/lang/String;
+    0042..0048  invoke-static  {}, LX/1Xl;->A18()Ljava/util/ArrayList;
+    0048..004a  move-result-object  v4
+    004a..004e  iget-object  v0, v3, LX/Dd9;->contacts_:Lcom/google/protobuf/Internal$ProtobufList;
+    004e..0054  invoke-interface  {v0}, Ljava/util/List;->iterator()Ljava/util/Iterator;
+    0054..0056  move-result-object  v3
+    0056..005c  invoke-interface  {v3}, Ljava/util/Iterator;->hasNext()Z
+    005c..005e  move-result  v0
+    005e..0062  if-eqz  v0, +0x1c
+    0062..0068  invoke-interface  {v3}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+    0068..006a  move-result-object  v2
+    006a..006e  check-cast  v2, LX/DeT;
+    006e..0072  iget  v0, v2, LX/DeT;->bitField0_:I
+    0072..0076  and-int/lit8  v0, v0, #0x2
+    0076..007a  if-eqz  v0, -0x10
+    007a..0080  invoke-virtual  {v4}, Ljava/util/AbstractCollection;->size()I
+    0080..0082  move-result  v1
+    0082..0086  const/16  v0, #0x101
+    0086..008a  if-ge  v1, v0, +0x8
+    008a..008e  iget-object  v0, v2, LX/DeT;->vcard_:Ljava/lang/String;
+    008e..0094  invoke-virtual  {v4, v0}, Ljava/util/AbstractCollection;->add(Ljava/lang/Object;)Z
+    0094..0096  goto  -0x1f
+    0096..009c  invoke-virtual  {v4}, Ljava/util/AbstractCollection;->isEmpty()Z
+    009c..009e  move-result  v0
+    009e..00a2  if-nez  v0, +0x6
+    00a2..00a8  invoke-virtual  {v5, v4}, LX/1gE;->A0w(Ljava/util/List;)V
+    00a8..00aa  return-object  v5
+    00aa..00ae  const/16  v1, #0xb
+    00ae..00b2  const-string  v0, "Not valid contacts"
+    00b2..00b8  invoke-static  {v0, v1}, LX/Dxp;->A06(Ljava/lang/String;I)LX/Dxp;
+    00b8..00ba  move-result-object  v0
+    00ba..00bc  throw  v0
+    00bc..00be  const/4  v5, #0x0
+    00be..00c0  return-object  v5
+.end method

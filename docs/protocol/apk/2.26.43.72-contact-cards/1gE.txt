@@ -1,0 +1,31 @@
+# class: LX/1gE;
+# extends: LX/18U;
+.method public A0w(VL)  # .registers 6
+    # full signature: LX/1gE;->A0w(Ljava/util/List;)V
+    0000..0004  new-instance  v3, Ljava/util/ArrayList;
+    0004..000a  invoke-direct  {v3, v5}, Ljava/util/ArrayList;-><init>(Ljava/util/Collection;)V
+    000a..000e  new-instance  v2, Ljava/io/ByteArrayOutputStream;
+    000e..0014  invoke-direct  {v2}, Ljava/io/ByteArrayOutputStream;-><init>()V
+    0014..0018  new-instance  v0, Ljava/io/ObjectOutputStream;
+    0018..001e  invoke-direct  {v0, v2}, Ljava/io/ObjectOutputStream;-><init>(Ljava/io/OutputStream;)V
+    001e..0024  invoke-virtual  {v0, v3}, Ljava/io/ObjectOutputStream;->writeObject(Ljava/lang/Object;)V
+    0024..0028  iget-object  v1, v4, LX/18U;->A17:Ljava/lang/Object;
+    0028..002a  monitor-enter
+    002a..0030  invoke-static  {v3}, Ljava/util/Collections;->unmodifiableList(Ljava/util/List;)Ljava/util/List;
+    0030..0032  move-result-object  v0
+    0032..0036  iput-object  v0, v4, LX/1gE;->A01:Ljava/util/List;
+    0036..0038  const/4  v0, #0x0
+    0038..003c  iput-object  v0, v4, LX/1gE;->A02:LX/H4B;
+    003c..0042  invoke-virtual  {v2}, Ljava/io/ByteArrayOutputStream;->toByteArray()[B
+    0042..0044  move-result-object  v0
+    0044..004a  invoke-virtual  {v4, v0}, LX/18U;->A0T([B)V
+    004a..004c  monitor-exit
+    004c..004e  return-void
+    004e..0050  move-exception  v0
+    0050..0052  monitor-exit
+    0052..0054  throw  v0
+    0054..0058  const-string  v1, "ObjectOutputStream backed by ByteArrayOutputStream should not throw IOException"
+    0058..005c  new-instance  v0, Ljava/lang/AssertionError;
+    005c..0062  invoke-direct  {v0, v1}, Ljava/lang/AssertionError;-><init>(Ljava/lang/Object;)V
+    0062..0064  throw  v0
+.end method

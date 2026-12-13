@@ -15,6 +15,7 @@ use crate::{
     sync::SyncEvent,
 };
 use sha2::{Digest, Sha256};
+mod contact_cards;
 
 // APK 37.71 CnN.A02 root t -> CaF.A09 -> CgC.A01 00c2..00e0,
 // 01c4..01d0 -> Cih.A0J: Java signed decimal and DEX wrapping ms.
@@ -597,6 +598,12 @@ fn project(
         let Ok(fields) = crate::signal::direct::payload_fields(payload) else {
             return unsupported();
         };
+        if fields.contains(&4) || fields.contains(&13) {
+            let Some(content) = contact_cards::decode(key, node, payload, &fields, own) else {
+                return unsupported();
+            };
+            return event_with_content(key, node, payload, Some(content), own);
+        }
         if fields.contains(&102) {
             // APK 2.26.37.71 DA8.CF4: an ordinary group-history notice needs
             // group context and meta/appdata=group_history, plus valid BX5
@@ -2283,13 +2290,13 @@ mod tests {
             }
         }
     }
-    fn node() -> Node {
+    pub(super) fn node() -> Node {
         Node::new("message")
             .attr("from", "15555550100@s.whatsapp.net")
             .attr("id", "fixture")
             .attr("t", "123")
     }
-    fn group_node() -> Node {
+    pub(super) fn group_node() -> Node {
         Node::new("message")
             .attr("from", "120363000000000001@g.us")
             .attr("participant", "15555550100@s.whatsapp.net")
