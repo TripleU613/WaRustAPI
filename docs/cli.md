@@ -1721,7 +1721,7 @@ Usage: whatsapp-cli events [OPTIONS]...
 | --album-at | ALBUM_AT | no |  |  |  | Count visible images, videos, edited captions and revoked members at an album header cursor. Requires complete journal history. No content or acknowledgement |
 | --revision-at | REVISION_AT | no |  |  |  | Inspect accepted text, caption or poll question edits from a retained NewMessage cursor through the journal head. No message content or acknowledgement |
 | --call-history | CALL_HISTORY | no |  |  | `true`, `false` | Inspect private Android call history candidates in the next batch without acknowledging it |
-| --matched-calls | MATCHED_CALLS | no |  |  | `true`, `false` | Count reports matching saved local calls. --json includes display type and participant result counts without identifiers or acknowledgement |
+| --matched-calls | MATCHED_CALLS | no |  |  | `true`, `false` | Count reports matching saved local calls. --json includes display type, participant result counts and missed call checks without identifiers or acknowledgement |
 | --quoted-calls | QUOTED_CALLS | no |  |  | `true`, `false` | Inspect private call snapshots embedded in text or media replies without acknowledging events |
 | --recent-statuses | RECENT_STATUSES | no |  |  | `true`, `false` | Count incoming status broadcasts in the next batch within 24 hours. --json emits private messages. Does not acknowledge events |
 | --summary | SUMMARY | no |  |  | `true`, `false` | Print event kinds only, without message content or identifiers. With `--json`, one object with the cursors and the kinds |

@@ -459,3 +459,35 @@ to count stored entries. Reading preserves raw types and IDs in storage,
 and only aggregate numbers reach this output. The encrypted restart test
 checks the full JSON shape. **Unknown** are the meaning of result 100,
 cross-alias equality and which handset screens use these helpers.
+
+## Saved missed call checks
+
+**Confirmed, Android 2.26.43.72.** [DxN.A0W](apk/2.26.43.72-call-silence/A0W.txt)
+requires incoming result 2. [A0b](apk/2.26.43.72-call-missed/rejected.txt)
+checks incoming result 4. [A0c](apk/2.26.43.72-call-missed/results.txt)
+returns true for incoming results other than 5, 6 and 9. Its broader
+predicate includes result 0. [A0X](apk/2.26.43.72-call-missed/privacy.txt)
+calls the [offer invariant](#history-lookup-and-privacy-silence) then
+requires A0W and [equality](apk/2.26.43.72-call-missed/equal.txt) with
+offer reason 2.
+
+[A0Y](apk/2.26.43.72-call-missed/dnd.txt),
+[A0Z](apk/2.26.43.72-call-missed/group.txt) and
+[A0a](apk/2.26.43.72-call-missed/disabled.txt) first check A0W.
+For missed calls they compare the [mode](apk/2.26.43.72-call-notifications/modes.txt)
+with A05 (DND), A04 (group notifications disabled), or A03/A02 (call or
+app notifications disabled), respectively. See [notification columns](#notification-columns).
+[A0F](apk/2.26.43.72-call-missed/mode.txt) checks that DxI and DxG have
+an incoming key and group JID. Other non-default modes use
+[E8d.A00](apk/2.26.43.72-call-missed/incoming.txt) to require an incoming
+key. The base mode bypasses this check.
+
+**Offline Rust.** The notification_checks object in `events --matched-calls --json`
+reports these predicates independently. An older row missing the mode
+has a null mode invariant. Its three mode-dependent missed checks are
+null on a miss and false otherwise because the early return needs no mode.
+A supplied unrestricted mode passes the invariant. A failed diagnostic
+does not rewrite or suppress a saved row. The encrypted restart fixture
+checks that an incoming privacy miss with a silent ringer has false DND.
+**Unknown** are Android assertion handling, live notification delivery and
+the UI label for A0c.

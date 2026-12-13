@@ -349,6 +349,9 @@ mod tests {
                 "from_me":false,"video":false,"result":2,"participant_count":2,
                 "display_call_type":0,"connected_participants":1,"participants_result_5_or_100":1,
                 "offer_silence_reason":2,"silence_invariant_holds":true,
+                "notification_checks":{"missed":true,"rejected":false,"incoming_except_5_6_9":true,
+                    "missed_privacy":true,"missed_dnd":false,"missed_group_disabled":false,
+                    "missed_app_or_calls_disabled":false,"mode_invariant_holds":true},
                 "has_local_details":true,"notification_mode":"Silent","has_reminder":true,
                 "has_call_link":true,"has_creator_device":true,"joinable_video_call":true,
                 "self_other_device_connected":false

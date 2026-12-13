@@ -1044,3 +1044,122 @@ fn android_call_display_preserves_raw_types_and_counts_final_participant_results
     assert_eq!(row.participant_result_counts(), (2, 3));
     assert_eq!(row.participants.len(), 8);
 }
+
+/// Android 2.26.43.72 DxN predicates for a saved call. These describe
+/// local metadata, without asserting why a remote party did not answer.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
+pub struct CallNotificationChecks {
+    /// A0W, incoming local result 2.
+    pub missed: bool,
+    /// A0b, incoming local result 4.
+    pub rejected: bool,
+    /// A0c, incoming with result outside 5, 6 and 9.
+    pub incoming_except_5_6_9: bool,
+    /// A0X, missed with offer silence reason 2.
+    pub missed_privacy: bool,
+    /// A0Y, missed with DND. Unknown for missed calls missing the mode.
+    pub missed_dnd: Option<bool>,
+    /// A0Z, missed with group notifications disabled.
+    pub missed_group_disabled: Option<bool>,
+    /// A0a, missed with application or call notifications disabled.
+    pub missed_app_or_calls_disabled: Option<bool>,
+    /// A0F diagnostic. Absent if notification data was never supplied.
+    pub mode_invariant_holds: Option<bool>,
+}
+
+impl CallHistoryRow {
+    /// Evaluate notification predicates without invoking Android assertions.
+    /// The independent offer check remains available via silence_invariant_holds.
+    pub fn notification_checks(&self) -> CallNotificationChecks {
+        use CallNotificationMode as Mode;
+        let incoming = !self.key.from_me;
+        let missed = incoming && self.result == 2;
+        let mode = self.local.as_ref().and_then(|d| d.notification_mode);
+        // DxN.A0Y/A0Z/A0a return false before reading A0F on non-misses.
+        let check = |predicate: fn(Mode) -> bool| {
+            if missed {
+                mode.map(predicate)
+            } else {
+                Some(false)
+            }
+        };
+        CallNotificationChecks {
+            missed,
+            rejected: incoming && self.result == 4,
+            incoming_except_5_6_9: incoming && !matches!(self.result, 5 | 6 | 9),
+            missed_privacy: missed && self.offer_silence_reason == 2,
+            missed_dnd: check(|m| m == Mode::DoNotDisturb),
+            missed_group_disabled: check(|m| m == Mode::DisabledGroup),
+            missed_app_or_calls_disabled: check(|m| {
+                matches!(m, Mode::DisabledCalls | Mode::DisabledApp)
+            }),
+            // DxN.A0F 0090..00aa requires a group JID for DxG and DxI.
+            // The other restricted modes use E8d.A00 (incoming only).
+            mode_invariant_holds: mode.map(|m| match m {
+                Mode::None => true,
+                Mode::GroupChatAdd | Mode::DisabledGroup => incoming && self.group.is_some(),
+                _ => incoming,
+            }),
+        }
+    }
+}
+
+#[test]
+fn saved_call_notification_checks_keep_offer_and_mode_independent() {
+    let key = CallHistoryKey {
+        call_id: "fixture".into(),
+        user: "12345@lid".into(),
+        from_me: false,
+        transaction_id: 0,
+    };
+    let mut row = CallHistoryColumns::default().project(key, None, &[], |_| None);
+    row.result = 2;
+    row.offer_silence_reason = 2;
+    let missing = row.notification_checks();
+    assert!(missing.missed_privacy && missing.missed);
+    assert_eq!(missing.missed_dnd, None);
+    assert_eq!(missing.mode_invariant_holds, None);
+    for mode in 0..=7 {
+        row.local
+            .as_mut()
+            .unwrap()
+            .apply_notification_columns(mode, None, 0, 0, 0);
+        for outgoing in [false, true] {
+            row.key.from_me = outgoing;
+            for group in [false, true] {
+                row.group = group.then(|| "12345@g.us".into());
+                row.result = 2;
+                let checks = row.notification_checks();
+                assert_eq!(checks.missed_privacy, !outgoing);
+                assert_eq!(checks.missed_dnd, Some(!outgoing && mode == 1));
+                assert_eq!(
+                    checks.missed_app_or_calls_disabled,
+                    Some(!outgoing && matches!(mode, 2 | 3))
+                );
+                assert_eq!(checks.missed_group_disabled, Some(!outgoing && mode == 4));
+                assert_eq!(
+                    checks.mode_invariant_holds,
+                    Some(match mode {
+                        0 => true,
+                        4 | 7 => group && !outgoing,
+                        _ => !outgoing,
+                    })
+                );
+            }
+        }
+    }
+    row.local = None;
+    row.key.from_me = false;
+    row.offer_silence_reason = 0;
+    for result in [-1, 0, 2, 3, 4, 5, 6, 7, 8, 9, 10] {
+        row.result = result;
+        let checks = row.notification_checks();
+        assert_eq!(checks.rejected, result == 4);
+        assert_eq!(checks.incoming_except_5_6_9, ![5, 6, 9].contains(&result));
+        assert!(!checks.missed_privacy);
+        assert_eq!(
+            checks.missed_group_disabled,
+            if result == 2 { None } else { Some(false) }
+        );
+    }
+}

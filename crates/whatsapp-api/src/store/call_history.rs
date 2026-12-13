@@ -144,6 +144,8 @@ pub struct MatchedCallSummary {
     pub connected_participants: usize,
     /// Distinct participants with final result 5 or 100.
     pub participants_result_5_or_100: usize,
+    /// Saved call result and notification predicates.
+    pub notification_checks: crate::model::call_log::CallNotificationChecks,
     /// Local offer silence reason.
     pub offer_silence_reason: i32,
     /// Android DxN.A02 check using the stored call link.
@@ -189,6 +191,7 @@ impl MatchedCallSummary {
                     display_call_type: row.display_call_type(),
                     connected_participants,
                     participants_result_5_or_100,
+                    notification_checks: row.notification_checks(),
                     offer_silence_reason: row.offer_silence_reason,
                     silence_invariant_holds: row.silence_invariant_holds(false),
                     has_local_details: local.is_some(),

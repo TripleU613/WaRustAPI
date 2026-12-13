@@ -985,7 +985,7 @@ enum Cmd {
         /// Inspect private Android call history candidates in the next batch without acknowledging it.
         #[arg(long, conflicts_with_all = ["summary", "ack"])]
         call_history: bool,
-        /// Count reports matching saved local calls. --json includes display type and participant result counts without identifiers or acknowledgement.
+        /// Count reports matching saved local calls. --json includes display type, participant result counts and missed call checks without identifiers or acknowledgement.
         #[arg(long, conflicts_with_all = ["summary","ack","call_history","quoted_calls","recent_statuses"])]
         matched_calls: bool,
         /// Inspect private call snapshots embedded in text or media replies without acknowledging events.

@@ -1,3 +1,5 @@
+**Saved missed calls (2026-12-13, offline).** [Matched calls](docs/protocol/call-log.md#saved-missed-call-checks) distinguish offer silence, DND and disabled notification modes. Older rows preserve unknown modes. Live delivery remains unverified.
+
 **Saved call display (2026-12-13, offline).** [Matched calls](docs/protocol/call-log.md#saved-call-display-values) expose the Android display type and two participant result counts. The meaning of result 100 and live screen behavior remain unknown.
 
 **Revoked album counts (2026-12-13, offline).** [Album inspection](docs/protocol/album-links.md#local-album-inspection) now reports distinct revoked members with an eligible original. Local deletion suppresses the count. This is a retained journal view only.
