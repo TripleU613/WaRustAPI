@@ -668,3 +668,49 @@ At 0294 the fallback clears the pair. **Unknown on device.** The active
 property and icon rendering remain unverified. A conditional candidate
 has `requires_18a3` set. A null candidate with missing mode leaves the
 explanation unresolved unless the earlier privacy predicate settled it.
+
+## Saved call appearance
+
+**Confirmed in Android 2.26.43.72.** [CallLogActivityViewModel.A05](apk/2.26.43.72-call-duration/duration.txt)
+001e–003c and 052c–053c map EN5.A1A values 1 and 2 to the same visual branches.
+Every other value uses the default branch. Property 0x40cd goes into v15.
+The FCa constructor at 0232 takes the drawable and color from v33 and v34.
+The additional color in v22 is boxed into v29 at 01fc.
+
+A saved link wins at 0086. Otherwise 0490–052c tests
+[DxN.A0d](apk/2.26.43.72-call-appearance/special.txt) on raw call types 2 and 3
+before applying the alternate icon for incoming missed or rejected calls.
+The remaining icons depend on direction and video.
+
+| First matching row | Voice drawable | Video drawable |
+|---|---|---|
+| Link | 0x7f080f35 | 0x7f080f35 |
+| Type 2 or 3 | 0x7f0802b5 | 0x7f0802b5 |
+| Alternate incoming result 2 or 4 | 0x7f080b12 | 0x7f080a05 |
+| Outgoing | 0x7f0802b4 | 0x7f0802b1 |
+| Incoming | 0x7f0802b2 | 0x7f0802b0 |
+
+[EGl.A00](apk/2.26.43.72-call-appearance/highlight.txt) receives false in v4.
+[2L9.A1W](apk/2.26.43.72-call-appearance/present.txt) checks link presence.
+A link highlights except for result 5 and, with 0x40cd enabled, result 8.
+Without a link only incoming results outside 5, 6 and 9 highlight.
+A05 assigns default links 0x7f060215 and alternate unhighlighted rows
+0x7f0608bd. [F3U.A03](apk/2.26.43.72-call-appearance/tint.txt) supplies
+0x7f0607c9 for remaining highlights and 0x7f0607ca or 0x7f0607c7 for
+ordinary outgoing or incoming rows. A05 fixes link detail color to 0x7f060371.
+For other rows [F3U.A02](apk/2.26.43.72-call-appearance/detail.txt) receives
+false and switches to 0x7f0607c9 on highlights.
+
+**Inferred.** The tint and detail color names describe the FCa constructor
+slots. **Unknown.** The active settings and final themed rendering have
+not been checked on a handset. Matched call JSON reports all three branches.
+
+**Observed offline, 2026-12-13.** A separate comparison stepped the retained
+A05 display branches from 0072, skipping text construction, and the five
+helpers linked above. The harness supplied A0W and A0b from their incoming
+result checks and used the Rust appearance method with synthetic rows.
+All 3,840 drawable, tint and detail triples matched. The Cartesian inputs
+were both directions, link and video booleans, results −1, 0 through 9 and
+100, raw types 0, 2, 3 and 4, modes −1 through 3 and both 0x40cd values.
+This checks branch translation with those inputs. It does not exercise the
+Android runtime or the selection of live properties.

@@ -2462,6 +2462,20 @@
       "description": "Evaluate incoming result, missed call and notification mode checks independently without modifying saved rows."
     },
     {
+      "symbol": "whatsapp_api::model::call_log::CallHistoryRow::appearance",
+      "x-cli": "events --matched-calls --json",
+      "x-transport": ["library", "cli"],
+      "x-live": false,
+      "description": "Select FCa drawable and color resource IDs for supplied EN5.A1A and 0x40cd settings."
+    },
+    {
+      "symbol": "whatsapp_api::model::call_log::CallHistoryRow::appearances",
+      "x-cli": "events --matched-calls --json",
+      "x-transport": ["library", "cli"],
+      "x-live": false,
+      "description": "Return all three saved call appearance branches. The CLI exposes these together."
+    },
+    {
       "symbol": "whatsapp_api::model::call_log::CallHistoryRow::notice",
       "x-cli": "events --matched-calls --json",
       "x-transport": ["library", "cli"],
@@ -3191,6 +3205,17 @@
       }
     },
     "schemas": {
+      "CallAppearance": {
+        "type": "object",
+        "description": "Resource identifiers from Android 2.26.43.72 saved call history.",
+        "required": ["icon", "tint", "detail_color"],
+        "additionalProperties": false,
+        "properties": {
+          "icon": {"enum": ["0x7f080f35", "0x7f0802b5", "0x7f080a05", "0x7f080b12", "0x7f0802b1", "0x7f0802b4", "0x7f0802b0", "0x7f0802b2"]},
+          "tint": {"enum": ["0x7f060215", "0x7f0607c9", "0x7f0608bd", "0x7f0607ca", "0x7f0607c7"]},
+          "detail_color": {"enum": ["0x7f060371", "0x7f0607c9"]}
+        }
+      },
       "CalendarDisplayContent": {
         "type": "object",
         "additionalProperties": false,
@@ -16361,6 +16386,7 @@
               "display_duration",
               "outcome_4515_off",
               "outcome_4515_on",
+              "appearances",
               "notice",
               "heading",
               "connected_participants",
@@ -16398,6 +16424,17 @@
                 "type": "integer"
               },
               "outcome_4515_off": {"enum": [null, "not_answered", "unavailable", "declined", "failed", "canceled"], "description": "Outgoing detail with property 0x4515 disabled."},
+              "appearances": {
+                "type": "object",
+                "description": "Default mode and the alternate modes 1 or 2 with property 0x40cd off and on.",
+                "additionalProperties": false,
+                "required": ["default_mode", "alternate_off", "alternate_on"],
+                "properties": {
+                  "default_mode": {"$ref": "#/components/schemas/CallAppearance"},
+                  "alternate_off": {"$ref": "#/components/schemas/CallAppearance"},
+                  "alternate_on": {"$ref": "#/components/schemas/CallAppearance"}
+                }
+              },
               "notice": {
                 "type": ["object", "null"],
                 "description": "Candidate explanation. Null means no established notice. See notification_checks for unknown modes.",

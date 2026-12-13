@@ -1,3 +1,5 @@
+**Saved call appearance (2026-12-13, offline).** [Matched call resources](docs/protocol/call-log.md#saved-call-appearance) cover icons, tints and detail colors across Android display modes. Active settings and theme rendering remain unverified.
+
 **Missed call explanations (2026-12-13, offline).** [Call notices](docs/protocol/call-log.md#missed-call-explanations) expose the candidate explanation, icon resource and conditional visibility independently of link headings. Handset visibility remains unverified.
 
 **Call history headings (2026-12-13, offline).** [Matched rows](docs/protocol/call-log.md#saved-call-headings) expose compact and expanded Android headings with explicit property choices. Link and silence labels have priority. Device settings and rendering remain unverified.
