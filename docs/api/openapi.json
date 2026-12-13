@@ -4271,7 +4271,7 @@
           },
           "deactivation": {
             "type": ["string", "null"],
-            "enum": ["deactivated", "parent_deleted", null],
+            "enum": ["deactivated", "parent_deleted", "integrity", null],
             "description": "Local deletion evidence. Null when unknown."
           },
           "group_type": {
@@ -25625,7 +25625,7 @@
     "x-transport": true,
     "x-live": false,
     "x-library": ["whatsapp_api::transport::groups::apply_change_notification"],
-    "description": "Supported w:gp2 delete events deactivate classified groups before ACK. Parent deletion detaches matching community links. Integrity deletion remains unsupported. Inspect via group list --json.",
+    "description": "Supported w:gp2 delete events deactivate classified groups before ACK. Parent deletion detaches matching community links. Integrity deletion clears known self addresses and roles on the parent and participating default subgroup. Other known subgroups become ordinary. Unresolved default membership preserves the link. Inspect via group list --json.",
     "evidence": "docs/protocol/groups.md#group-deletion-notifications"
   },
   "x-group-create-event": {

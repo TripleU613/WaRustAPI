@@ -1,4 +1,4 @@
-//! Android 2.26.43.72 0w9.A09 group creation.
+//! Android 2.26.43.72 0w9.A09 group creation and deletion.
 use super::{
     GroupSnapshot, Jid, Node, Result, Table, changes::version, key, parse_group, save_snapshot_in,
 };
@@ -83,6 +83,8 @@ pub enum GroupDeactivation {
     Deactivated,
     /// Local tombstone for the parent removed by 0jY.A0Q.
     ParentDeleted,
+    /// Android 0w9.A09 2ddc and 2e08 write state 3.
+    Integrity,
 }
 
 pub(super) fn apply_delete(
@@ -101,8 +103,16 @@ pub(super) fn apply_delete(
     };
     // 0w9.A09 0520..0592 and 0650..074e. Integrity has its own
     // participant and relationship transitions, never the default branch.
-    let state = match event.get_attr("reason").map(|v| v.as_text()) {
-        Some(None | Some("integrity_delete_parent")) => return Ok(false),
+    let reason = event.get_attr("reason").map(|v| v.as_text());
+    let state = match reason {
+        Some(None) => return Ok(false),
+        Some(Some("integrity_delete_parent")) => match kind {
+            GroupType::Parent => GroupDeactivation::Integrity,
+            GroupType::DefaultSubgroup => return Ok(false),
+            // 066e..0686 resets the reason to zero before falling through
+            // to 0776..0784, which dispatches ordinary deactivation.
+            _ => GroupDeactivation::Deactivated,
+        },
         Some(Some("delete_parent")) => match kind {
             GroupType::Parent => GroupDeactivation::ParentDeleted,
             GroupType::DefaultSubgroup | GroupType::GeneralChat => GroupDeactivation::Deactivated,
@@ -119,8 +129,15 @@ pub(super) fn apply_delete(
     }
     let mut changed = false;
     if state == GroupDeactivation::ParentDeleted {
-        changed = detach_children(tx, &group.jid)?;
+        changed = detach_children(tx, &group.jid, None)?;
         group.members.clear();
+    }
+    if reason == Some(Some("integrity_delete_parent")) {
+        let own = OwnIds::load(tx)?;
+        if kind == GroupType::Parent {
+            changed = detach_children(tx, &group.jid, Some(&own))?;
+        }
+        own.leave(group);
     }
     if group.deactivation != Some(GroupDeactivation::ParentDeleted) {
         group.deactivation = Some(state);
@@ -129,9 +146,43 @@ pub(super) fn apply_delete(
     Ok(changed)
 }
 
+struct OwnIds(Vec<Jid>);
+
+impl OwnIds {
+    fn load(tx: &WriteTx<'_>) -> Result<Self> {
+        let phone = crate::session::AccountRecord::load_in_write(tx)?
+            .and_then(|a| a.own_jid)
+            .map(|jid| jid.to_non_ad());
+        let lid = super::super::group_send::own_lid_in(tx)?;
+        Ok(Self([phone, lid].into_iter().flatten().collect()))
+    }
+
+    // 0i9.A0l -> 1fm.A0c tests local participation. Missing authority
+    // for any represented namespace leaves a negative result unresolved.
+    fn participates(&self, row: &GroupSnapshot) -> Option<bool> {
+        let mut known = !row.members.is_empty();
+        for member in &row.members {
+            let jid = Jid::parse(&member.jid).ok()?;
+            if self.0.contains(&jid) {
+                return Some(true);
+            }
+            known &= self.0.iter().any(|own| own.server == jid.server);
+        }
+        known.then_some(false)
+    }
+
+    // 0wE.A0C 002a..00a0 removes both local addresses and zeros roles.
+    fn leave(&self, row: &mut GroupSnapshot) {
+        row.members.retain_mut(|member| {
+            member.role = None;
+            !self.0.iter().any(|own| own.to_string() == member.jid)
+        });
+    }
+}
+
 // 0jY.A0Q -> A0R -> 0jM.A04 clears parent associations. Keep the
 // child's own classification and history until a separate update arrives.
-fn detach_children(tx: &mut WriteTx<'_>, parent: &str) -> Result<bool> {
+fn detach_children(tx: &mut WriteTx<'_>, parent: &str, integrity: Option<&OwnIds>) -> Result<bool> {
     let children = tx.fold_checkpoints(b"group:", Vec::new(), |mut rows, k, bytes| {
         let row: GroupSnapshot =
             serde_json::from_slice(bytes).map_err(|_| super::invalid("invalid saved group"))?;
@@ -155,9 +206,29 @@ fn detach_children(tx: &mut WriteTx<'_>, parent: &str) -> Result<bool> {
             Ok(keys)
         },
     )?;
-    let changed = !children.is_empty() || !edges.is_empty();
+    let mut changed = !edges.is_empty();
     for mut row in children {
-        row.linked_parent = None;
+        if let Some(own) = integrity {
+            // 0w9.A09 2d8a..2e0e takes the participating default group
+            // out of the unlink set. 8bk.run 085a..0870 resets the rest.
+            match row.group_type {
+                Some(super::GroupType::DefaultSubgroup) => match own.participates(&row) {
+                    Some(true) => {
+                        own.leave(&mut row);
+                        row.deactivation = Some(GroupDeactivation::Integrity);
+                    }
+                    Some(false) => unlink(&mut row),
+                    None => continue,
+                },
+                Some(super::GroupType::LinkedSubgroup | super::GroupType::GeneralChat) => {
+                    unlink(&mut row)
+                }
+                _ => continue,
+            }
+        } else {
+            row.linked_parent = None;
+        }
+        changed = true;
         row.updated_at = super::Timestamp::now();
         tx.put_json(Table::Checkpoints, key(&row.jid).as_bytes(), 1, &row)?;
     }
@@ -165,4 +236,9 @@ fn detach_children(tx: &mut WriteTx<'_>, parent: &str) -> Result<bool> {
         tx.delete(Table::Checkpoints, &edge)?;
     }
     Ok(changed)
+}
+
+fn unlink(row: &mut GroupSnapshot) {
+    row.linked_parent = None;
+    row.group_type = Some(super::GroupType::Ordinary);
 }

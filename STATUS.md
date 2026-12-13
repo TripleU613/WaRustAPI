@@ -1,4 +1,4 @@
-**Group deletion (2026-12-13, offline).** Supported delete events block recipient planning. Parent deletion removes stored parent membership and matching community links while retaining history. Integrity deletion is pending. [Evidence](docs/protocol/groups.md#group-deletion-notifications)
+**Group deletion (2026-12-13, offline).** Supported delete events block recipient planning. Parent deletion removes stored parent membership and matching community links while retaining history. Integrity deletion now uses saved self-membership to classify default subgroups. Missing identity evidence can leave a link unresolved. [Evidence](docs/protocol/groups.md#group-deletion-notifications)
 
 **Incoming group creation (2026-12-13, offline).** A matching nested group can initialize a missing snapshot or fill an empty invite stub. The snapshot, journal and replay marker commit before ACK. Existing populated snapshots stay intact. [Evidence and limits](docs/protocol/groups.md#group-create-notifications)
 

@@ -1,0 +1,123 @@
+# APK-derived structural disassembly: LX/0i9;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A0V(VLL) flags=0x11 registers=20
+  # full signature: LX/0i9;->A0V(LX/0nT;Ljava/util/Collection;)V
+  0000..0002 op=12 const/4 v10, #0x0
+  0002..0006 op=08 move-object/from16 v7, v18
+  0006..000c op=71 invoke-static {v7, v10}, LX/00l;->A09(Ljava/lang/Object;I)V
+  000c..0010 op=08 move-object/from16 v6, v17
+  0010..0014 op=54 iget-object v0, v6, LX/0i9;->A0G:LX/0Gs;
+  0014..001a op=6e invoke-virtual {v0}, LX/0Gs;->A08()LX/0aq;
+  001a..001c op=0c move-result-object v2
+  001c..0022 op=6e invoke-virtual {v2}, LX/0aq;->A00()LX/1hk;
+  0022..0024 op=0c move-result-object v4
+  0024..002a op=78 invoke-interface/range {v19..v19}, Ljava/util/Collection;->iterator()Ljava/util/Iterator;
+  002a..002c op=0c move-result-object v3
+  002c..002e op=12 const/4 v5, #0x0
+  002e..0034 op=72 invoke-interface {v3}, Ljava/util/Iterator;->hasNext()Z
+  0034..0036 op=0a move-result v0
+  0036..003a op=38 if-eqz v0, +0x1a
+  003a..0040 op=72 invoke-interface {v3}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+  0040..0042 op=0c move-result-object v1
+  0042..0046 op=1f check-cast v1, Lcom/whatsapp/infra/core/jid/UserJid;
+  0046..004a op=39 if-nez v5, +0xb
+  004a..004e op=54 iget-object v0, v6, LX/0i9;->A0C:LX/09F;
+  004e..0054 op=72 invoke-interface {v0, v1}, LX/09F;->BVC(LX/0DY;)Z
+  0054..0056 op=0a move-result v0
+  0056..0058 op=12 const/4 v5, #0x0
+  0058..005c op=38 if-eqz v0, +0x3
+  005c..005e op=12 const/4 v5, #0x1
+  005e..0062 op=54 iget-object v0, v6, LX/0i9;->A0B:LX/0j7;
+  0062..0068 op=6e invoke-virtual {v0, v7, v1, v10}, LX/0j7;->A0U(LX/0nT;Lcom/whatsapp/infra/core/jid/UserJid;Z)Z
+  0068..006a op=28 goto -0x1d
+  006a..006e op=54 iget-object v3, v6, LX/0i9;->A0B:LX/0j7;
+  006e..0074 op=71 invoke-static {v3, v7}, LX/0j7;->A00(LX/0j7;LX/0nT;)I
+  0074..0078 op=38 if-eqz v5, +0x81
+  0078..007c op=54 iget-object v1, v6, LX/0i9;->A09:LX/08Y;
+  007c..0082 op=71 invoke-static {v1, v10}, LX/00l;->A09(Ljava/lang/Object;I)V
+  0082..0086 op=13 const/16 v0, #0x40a7
+  0086..008c op=6e invoke-virtual {v1, v0}, LX/00E;->A14(I)Z
+  008c..008e op=0a move-result v0
+  008e..0092 op=38 if-eqz v0, +0x74
+  0092..0096 op=54 iget-object v8, v3, LX/0j7;->A07:LX/0jE;
+  0096..009a op=54 iget-object v0, v8, LX/0jE;->A02:LX/0Wv;
+  009a..00a0 op=6e invoke-virtual {v0, v7}, LX/0Wv;->A07(Lcom/whatsapp/infra/core/jid/Jid;)J
+  00a0..00a2 op=0b move-result-wide v0
+  00a2..00a8 op=71 invoke-static {v0, v1}, Ljava/lang/String;->valueOf(J)Ljava/lang/String;
+  00a8..00aa op=0c move-result-object v9
+  00aa..00ac op=12 const/4 v6, #0x1
+  00ac..00b0 op=22 new-instance v12, Landroid/content/ContentValues;
+  00b0..00b6 op=70 invoke-direct {v12, v6}, Landroid/content/ContentValues;-><init>(I)V
+  00b6..00ba op=1a const-string v0, "label"
+  00ba..00c0 op=6e invoke-virtual {v12, v0}, Landroid/content/ContentValues;->putNull(Ljava/lang/String;)V
+  00c0..00c4 op=54 iget-object v11, v2, LX/0aq;->A02:LX/0KU;
+  00c4..00c8 op=23 new-array v5, v6, [Ljava/lang/String;
+  00c8..00cc op=4d aput-object v9, v5, v10
+  00cc..00d0 op=1a const-string v3, "DELETE_PARTICIPANT_LABEL_METADATA_FOR_GROUP_SQL"
+  00d0..00d4 op=1a const-string v1, "group_participant_label_metadata"
+  00d4..00d8 op=1a const-string v0, "group_participant_user_row_id IN (\n        SELECT\n                _id\n         FROM\n              group_participant_user\n         WHERE group_jid_row_id = ?\n    )"
+  00d8..00de op=6e invoke-virtual {v11, v1, v0, v3, v5}, LX/0KU;->A04(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;)I
+  00de..00e2 op=23 new-array v0, v6, [Ljava/lang/String;
+  00e2..00e6 op=4d aput-object v9, v0, v10
+  00e6..00ea op=1a const-string v15, "RESET_PARTICIPANT_LABEL_IN_GROUP_SQL"
+  00ea..00ee op=1a const-string v13, "group_participant_user"
+  00ee..00f2 op=1a const-string v14, "group_jid_row_id = ?"
+  00f2..00f6 op=08 move-object/from16 v16, v0
+  00f6..00fc op=74 invoke-virtual/range {v11..v16}, LX/0KU;->A02(Landroid/content/ContentValues;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;)I
+  00fc..0100 op=54 iget-object v0, v8, LX/0jE;->A01:LX/0iD;
+  0100..0106 op=6e invoke-virtual {v0, v7}, LX/0iD;->A0F(LX/0nT;)LX/1fm;
+  0106..0108 op=0c move-result-object v5
+  0108..010c op=38 if-eqz v5, +0x37
+  010c..0112 op=6e invoke-virtual {v5}, LX/1fm;->A0B()Lcom/google/common/collect/ImmutableSet;
+  0112..0114 op=0c move-result-object v0
+  0114..011a op=6e invoke-virtual {v0}, Lcom/google/common/collect/ImmutableCollection;->iterator()LX/0LD;
+  011a..011c op=0c move-result-object v1
+  011c..0122 op=72 invoke-interface {v1}, Ljava/util/Iterator;->hasNext()Z
+  0122..0124 op=0a move-result v0
+  0124..0126 op=12 const/4 v3, #0x0
+  0126..012a op=38 if-eqz v0, +0xb
+  012a..0130 op=72 invoke-interface {v1}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+  0130..0132 op=0c move-result-object v0
+  0132..0136 op=1f check-cast v0, LX/0j4;
+  0136..013a op=5b iput-object v3, v0, LX/0j4;->A04:Ljava/lang/String;
+  013a..013c op=28 goto -0xf
+  013c..0142 op=6e invoke-virtual {v5}, LX/1fm;->A0Y()Z
+  0142..0144 op=0a move-result v0
+  0144..0148 op=38 if-eqz v0, +0x19
+  0148..014e op=6e invoke-virtual {v5}, LX/1fm;->A0E()Lcom/google/common/collect/ImmutableSet;
+  014e..0150 op=0c move-result-object v0
+  0150..0156 op=6e invoke-virtual {v0}, Lcom/google/common/collect/ImmutableCollection;->iterator()LX/0LD;
+  0156..0158 op=0c move-result-object v1
+  0158..015e op=72 invoke-interface {v1}, Ljava/util/Iterator;->hasNext()Z
+  015e..0160 op=0a move-result v0
+  0160..0164 op=38 if-eqz v0, +0xb
+  0164..016a op=72 invoke-interface {v1}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+  016a..016c op=0c move-result-object v0
+  016c..0170 op=1f check-cast v0, LX/0j4;
+  0170..0174 op=5b iput-object v3, v0, LX/0j4;->A04:Ljava/lang/String;
+  0174..0176 op=28 goto -0xe
+  0176..017c op=6e invoke-virtual {v4}, LX/1hk;->A00()V
+  017c..0182 op=6e invoke-virtual {v4}, LX/1hk;->close()V
+  0182..0188 op=6e invoke-virtual {v2}, LX/0aq;->close()V
+  0188..018a op=0e return-void
+  018a..018c op=0d move-exception v1
+  018c..018e op=27 throw v1
+  018e..0190 op=0d move-exception v0
+  0190..0196 op=71 invoke-static {v4, v1}, LX/08N;->A00(Ljava/io/Closeable;Ljava/lang/Throwable;)V
+  0196..0198 op=27 throw v0
+  0198..019a op=0d move-exception v1
+  019a..019c op=27 throw v1
+  019c..019e op=0d move-exception v0
+  019e..01a4 op=71 invoke-static {v2, v1}, LX/08N;->A00(Ljava/io/Closeable;Ljava/lang/Throwable;)V
+  01a4..01a6 op=27 throw v0
+  # exception table: 6 try range(s)
+  # catch <all> code_units 000e..0012 -> 00cc
+  # catch <all> code_units 0012..00be -> 00c5
+  # catch <all> code_units 00be..00c1 -> 00cc
+  # catch <all> code_units 00c6..00c7 -> 00c7
+  # catch <all> code_units 00c8..00cc -> 00cc
+  # catch <all> code_units 00cd..00ce -> 00ce
+.end method

@@ -2424,6 +2424,75 @@ mod tests {
     }
 
     #[test]
+    fn group_delete_integrity_routes_by_membership_and_replays_once() {
+        let (_dir, s) = store();
+        let own = Jid::parse("100@lid").unwrap();
+        s.write(|tx| super::super::group_send::record_own_lid(tx, &own))
+            .unwrap();
+        let parent = Jid::parse("901@g.us").unwrap();
+        let save = |id: &str, kind: &str, member: &str| {
+            let mut children = vec![Node::new(kind)];
+            if kind != "parent" {
+                children.push(Node::new("linked_parent").attr("jid", parent.clone()));
+            }
+            for address in [member, "200@lid"] {
+                children.push(
+                    Node::new("participant")
+                        .attr("jid", Jid::parse(address).unwrap())
+                        .attr("type", "admin"),
+                );
+            }
+            let row = parse_group(&Node::new("group").attr("id", id).children(children)).unwrap();
+            save_snapshot(&s, row).unwrap();
+        };
+        save("901", "parent", "100@lid");
+        save("902", "default_sub_group", "100@lid");
+        save("903", "general_chat", "100@lid");
+        save("904", "default_sub_group", "300@lid");
+        save("905", "default_sub_group", "123456789@s.whatsapp.net");
+        let read = |id: &str| {
+            get(&s, &Jid::parse(&format!("{id}@g.us")).unwrap())
+                .unwrap()
+                .unwrap()
+        };
+        let note = |id: &str| {
+            Node::new("notification")
+                .attr("type", "w:gp2")
+                .attr("id", "INT")
+                .attr("from", Jid::parse(&format!("{id}@g.us")).unwrap())
+                .children(vec![
+                    Node::new("delete").attr("reason", "integrity_delete_parent"),
+                ])
+        };
+        let unknown = read("905");
+        assert!(apply_change_notification(&s, &note("901")).unwrap());
+        for id in ["901", "902"] {
+            let row = read(id);
+            assert_eq!(row.deactivation, Some(GroupDeactivation::Integrity));
+            assert_eq!(row.members.len(), 1);
+            assert_eq!(row.members[0].jid, "200@lid");
+            assert_eq!(row.members[0].role, None);
+        }
+        assert_eq!(read("902").linked_parent, Some(parent.to_string()));
+        for id in ["903", "904"] {
+            let row = read(id);
+            assert_eq!(row.group_type, Some(GroupType::Ordinary));
+            assert_eq!(row.linked_parent, None);
+            assert_eq!(row.deactivation, None);
+            assert_eq!(row.members.len(), 2);
+        }
+        assert_eq!(read("905"), unknown);
+        save("903", "general_chat", "100@lid");
+        assert!(!apply_change_notification(&s, &note("901")).unwrap());
+        assert_eq!(read("903").linked_parent, Some(parent.to_string()));
+        assert!(apply_change_notification(&s, &note("903")).unwrap());
+        let fallback = read("903");
+        assert_eq!(fallback.deactivation, Some(GroupDeactivation::Deactivated));
+        assert_eq!(fallback.members.len(), 1);
+        assert_eq!(fallback.members[0].role, None);
+    }
+
+    #[test]
     fn group_delete_reason_and_class_select_deactivation() {
         for (kind, reason, expected) in [
             ("default_sub_group", "delete_parent", true),
@@ -2491,7 +2560,6 @@ mod tests {
         let del = note(parent.clone(), "delete_parent");
         for n in [
             note(child.clone(), "delete_parent"),
-            note(parent.clone(), "integrity_delete_parent"),
             del.clone().attr("t", "bad"),
         ] {
             assert!(!apply_change_notification(&s, &n).unwrap());

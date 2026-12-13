@@ -1,0 +1,54 @@
+{
+  "default-cache.txt": {
+    "bytes": 974,
+    "sha256": "52d4102c074fd10cf83ecc0a12f83dd1ef5bcdde235c12084cceb865c68659eb"
+  },
+  "default.txt": {
+    "bytes": 752,
+    "sha256": "4d33e36d89dc0cabe4c3a6a480bf84c8145c6aa8f23caa4d3d8038d8c7dd6c1a"
+  },
+  "inventory.json": {
+    "bytes": 2741,
+    "sha256": "362fcbfe5a062331bf8c4ee4c0eb6b616ee57b7a34d020c1a8b631aa9740a13a"
+  },
+  "leave-location.txt": {
+    "bytes": 2881,
+    "sha256": "96c1ce6f8c1cec0af174d6524cb85e1045fc41b6f8892264bc42a8d4bf4f6b78"
+  },
+  "manifest.json": {
+    "bytes": 1000,
+    "sha256": "af9eafff8b7060c2d4513d4adb98ec0d35c98c8b86dcf2b4ab47a31ae8fd25ef"
+  },
+  "member-list.txt": {
+    "bytes": 5470,
+    "sha256": "05999ab3114b9b747db7f22d56fcacde972bcc3c502dc6fdb6c968ea3fd22cfe"
+  },
+  "member-state.txt": {
+    "bytes": 1008,
+    "sha256": "d7041a24a3e0d2af2758c08ea24b35356a40d29d089d954fbecd2846a25686d8"
+  },
+  "member.txt": {
+    "bytes": 1196,
+    "sha256": "a9c01d000ac8bac93dece44fdd2777da7ecad6dd969871b470e2d940f693a552"
+  },
+  "remove-roles.txt": {
+    "bytes": 983,
+    "sha256": "fef77173289c354e033eed2e994598e767dcabe6162b3d689b8958077ec70f8f"
+  },
+  "remove-self.txt": {
+    "bytes": 7066,
+    "sha256": "297d6189795cc7cb2a2779c03853d897a356cbe527b5f85b2fa423b6c0e9f7ea"
+  },
+  "targets.json": {
+    "bytes": 2914,
+    "sha256": "0172e805189892ea2e68088327fad459ed84f810fd7d54694363633c918dcd64"
+  },
+  "tokens.json": {
+    "bytes": 23020,
+    "sha256": "eb23b56ce46354e68e6c09f38d69e568e8c3a7c012bc02450e15454531cb002a"
+  },
+  "unlink.txt": {
+    "bytes": 1056,
+    "sha256": "db530263422d6f0ef3201767ae24e530015c6ce317f3164c26b9d32380e98d0c"
+  }
+}

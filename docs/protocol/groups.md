@@ -3210,7 +3210,7 @@ children read by `A5V.A01`; `subject` (`102c`) carries `subject`, `s_t`, `s_o`
 those five and [selected settings](#group-setting-notifications) to an existing `group:<jid>` snapshot: members added/removed,
 `promote` sets role `admin`, `demote` clears it, subject fields replaced. A
 [create notification](#group-create-notifications) may initialize a missing group. [Description and timer changes](#group-description-and-timer-notifications) require known fields. [Parent-side notices](#parent-side-community-notices) enter the journal. Remaining gaps include
-[integrity deletion](#group-deletion-notifications) and the APK's role names beyond `admin`.
+[unresolved default membership during integrity deletion](#group-deletion-notifications) and the APK's role names beyond `admin`.
 Offline-tested only; no live change notification has been applied yet.
 
 
@@ -4015,5 +4015,37 @@ group and notification ID marker commits with the changes.
 **Offline tested.** Actor ACK ordering, restart, recipient refusal,
 parent cleanup, unrelated sibling preservation and replay after relinking.
 
-**Unknown.** Live behavior, reactivation, system notices and integrity
-reconciliation remain open. Integrity deletion leaves local rows unchanged.
+### Integrity deletion
+
+**Confirmed in Android 2.26.43.72.** In the same handler, 0666..0686
+dispatches a parent to 2d66. A direct default subgroup event exits at
+4410. Other classes call A0C and then reach A0B because the reason was
+reset to zero before 0776. A0C collects the phone and LID, calls
+[0i9.A0V](apk/2.26.43.72-group-integrity/remove-self.txt) and, when the
+participant cache is available, clears roles at 009c. It also notifies
+[the location manager](apk/2.26.43.72-group-integrity/leave-location.txt).
+
+The parent branch reads [the default record](apk/2.26.43.72-group-integrity/default.txt).
+[2DA.A00](apk/2.26.43.72-group-delete-event/subgroup-set.txt) and
+[2DA.A01](apk/2.26.43.72-group-delete-event/other-set.txt) partition children
+by [0i9.A0l](apk/2.26.43.72-group-integrity/member.txt). The latter set
+inverts the predicate. At 2db6 the handler removes type 3 from the
+participating set. State 3 and A0C apply to the parent and, when resolved,
+that participating default group. Both remaining sets go through
+[0jY.A0T](apk/2.26.43.72-group-integrity/unlink.txt) and
+[8bk.run](apk/2.26.43.72-community-links/unlink-task.txt) 085a..0870,
+which clears links and writes group type zero.
+
+**Inferred Rust mapping, offline tested.** Use the saved account phone and
+own LID against participant rows, following the
+[1fm.A0c](apk/2.26.43.72-group-integrity/member-list.txt) path. A match
+preserves the default link and applies integrity state. A negative result
+requires a nonempty list and local identity for every represented namespace.
+Otherwise keep that row untouched. Remove matching sibling-only links and
+reset other classified subgroups to ordinary. Tests exercise the two
+membership outcomes, unresolved identity, fallback deactivation, role
+cleanup and duplicate delivery after relinking.
+
+**Unknown.** Native alternate membership state, multiple conflicting
+default records, live behavior, location-sharing cleanup, reactivation
+and system notices remain open.
