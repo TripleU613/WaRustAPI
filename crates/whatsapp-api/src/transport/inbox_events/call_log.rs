@@ -243,6 +243,13 @@ mod tests {
         );
         assert_eq!(prior.call_type, 0);
         let details = prior.local.as_mut().unwrap();
+        details.apply_link_columns(Some(17), true, 9, |id| {
+            assert_eq!(id, 9);
+            ContactId::from_jid(&Jid::parse("12341@lid").unwrap()).ok()
+        });
+        let link = details.call_link.as_ref().unwrap();
+        assert!(link.creator.is_some());
+        assert!(!format!("{link:?}").contains("12341"));
         details.apply_notification_columns(6, Some("private-id"), 19, 1_i64 << 36, 2);
         let reminder = details.reminder.as_ref().unwrap();
         assert!(reminder.notified);
@@ -291,6 +298,26 @@ mod tests {
             db.read(|tx| Quotes.read(tx, &consumer, EventCursor::START, 0))
                 .is_err()
         );
+        let mut diagnostic = read(&db, Matched).remove(0);
+        diagnostic.result = 1;
+        diagnostic.group = None;
+        diagnostic.key.from_me = false;
+        diagnostic.participants.clear();
+        assert!(diagnostic.silence_invariant_holds(false));
+        diagnostic.key.from_me = true;
+        assert!(!diagnostic.silence_invariant_holds(false));
+        diagnostic.key.from_me = false;
+        for (id, present) in [(None, true), (Some(0), true), (Some(4), false)] {
+            let details = diagnostic.local.as_mut().unwrap();
+            details.apply_link_columns(Some(-2), true, i32::MIN, |row| {
+                assert_eq!(row, i64::from(i32::MIN));
+                None
+            });
+            assert_eq!(details.call_link.as_ref().unwrap().row_id, -2);
+            details.apply_link_columns(id, present, 1, |_| panic!("unexpected lookup"));
+            assert!(!diagnostic.silence_invariant_holds(false));
+            assert!(diagnostic.silence_invariant_holds(true));
+        }
         let reports = read(&db, Candidates);
         assert_eq!(reports.len(), 1);
         assert_eq!(

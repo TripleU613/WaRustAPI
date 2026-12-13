@@ -176,6 +176,21 @@ impl std::fmt::Debug for CallReminder {
     }
 }
 
+/// Metadata for a joined call link. The invitation itself is never stored.
+#[derive(Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct LocalCallLink {
+    /// Signed Android cursor ID widened to long.
+    pub row_id: i64,
+    /// Resolved user, if available in this account.
+    pub creator: Option<super::ids::ContactId>,
+}
+
+impl std::fmt::Debug for LocalCallLink {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str("LocalCallLink([redacted])")
+    }
+}
+
 /// Local-only Android history fields. Never derived from a sender report.
 #[derive(Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct LocalCallDetails {
@@ -195,9 +210,30 @@ pub struct LocalCallDetails {
     /// Present only for a non-null joined reminder ID.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub reminder: Option<CallReminder>,
+    /// Joined link metadata, absent on older records.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub call_link: Option<LocalCallLink>,
 }
 
 impl LocalCallDetails {
+    /// Apply a cursor join. token_present means non-null, including empty.
+    /// Resolve the creator only when Android would build the link.
+    pub fn apply_link_columns(
+        &mut self,
+        call_link_id: Option<i32>,
+        token_present: bool,
+        creator_jid_row_id: i32,
+        resolve: impl FnOnce(i64) -> Option<super::ids::ContactId>,
+    ) {
+        // Android 2.26.43.72 F1o.A00 0192..01f2 widens both signed IDs.
+        self.call_link = call_link_id
+            .filter(|id| *id != 0 && token_present)
+            .map(|id| LocalCallLink {
+                row_id: i64::from(id),
+                creator: resolve(i64::from(creator_jid_row_id)),
+            });
+    }
+
     /// Replace the notification fields from the same local cursor row.
     /// Pass None for a missing or null reminder_id. Other reminder
     /// columns are ignored in that case. This schedules no notification.
@@ -320,6 +356,7 @@ impl CallHistoryColumns {
                 terminated_by_device_switch: self.terminated_by_device_switch > 0,
                 notification_mode: None,
                 reminder: None,
+                call_link: None,
             }),
         }
     }
@@ -382,7 +419,7 @@ impl CallHistoryRow {
     }
 
     /// Evaluate the privacy-silence diagnostic on an existing local row.
-    /// Supply call-link presence from the local history. Participant JIDs
+    /// The argument supplements any saved link. Participant JIDs
     /// must already be normalized. This neither rejects nor modifies a row.
     pub fn silence_invariant_holds(&self, has_call_link: bool) -> bool {
         // Android 2.26.43.72 DxN.A02 0000..0038 checks only reason 2.
@@ -397,6 +434,7 @@ impl CallHistoryRow {
         self.result == 2
             || self.group.is_some()
             || has_call_link
+            || self.local.as_ref().is_some_and(|l| l.call_link.is_some())
             || self
                 .participants
                 .first()

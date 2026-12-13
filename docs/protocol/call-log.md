@@ -144,7 +144,7 @@ account's rows in cursor order and selects the last exact key match.
 An ordinary report returns that row unchanged. A quote inherits only the
 silence reason and retains its own display metadata. The one-row API
 uses the same lookup. CallHistoryRow::silence_invariant_holds evaluates
-the diagnostic separately on local history with caller-supplied link
+the diagnostic separately on local history with saved or caller-supplied link
 presence and distinct normalized participant addresses. No check changes
 history or suppresses a quote.
 
@@ -207,7 +207,7 @@ CallHistoryRow now need a local field, normally None.
 
 **Verified offline.** The restart fixture supplies shuffled, duplicate,
 foreign and unresolved participants, a negative video flag and a transfer
-count above 32 bits. **Unknown** full phone database import and call links.
+count above 32 bits. **Unknown** full phone database import and joining calls.
 See [notification columns](#notification-columns) for DND and reminders.
 
 ## Notification columns
@@ -246,3 +246,25 @@ expose neither. This does not schedule notifications.
 **Verified offline.** Tests cover all modes, unknown values, legacy JSON,
 empty and absent IDs, signed extremes, debug redaction and encrypted reopen.
 **Unknown** live scheduling and phone database import.
+
+## Joined link metadata
+
+**Confirmed, Android 2.26.43.72.** [F1o.A00](apk/2.26.43.72-call-columns/read-call.txt)
+0192..01c4 skips an absent call_link_id column, a zero integer or a null
+token. The branch tests nullness without a length check. At 01c4..01f2
+it widens creator_jid_row_id from signed int to long for 0Wv.A09, passes
+the result through 2L6.A0n and constructs Ejw with the resulting user,
+token and widened link ID. [Ejw](apk/2.26.43.72-call-link/link.txt)
+0006..0012 stores the user without a null check. [A0V](apk/2.26.43.72-call-silence/A0V.txt)
+uses the presence of that object for the group-call diagnostic.
+
+**Inferred Rust mapping.** LocalCallDetails::apply_link_columns receives
+only token presence. It resolves the creator lazily and clears any prior
+link on a skipped join. The encrypted record keeps the ID and optional
+creator. A saved link satisfies the same branch as an explicit link hint
+in silence_invariant_holds. The incoming direction check still applies.
+
+**Verified offline.** The restart fixture checks creator persistence,
+redaction, skipped lookups, signed IDs and privacy checks in both directions.
+**Unknown** which unresolved rows reach Ejw through 2L6.A0n. Rust
+retains link presence in that case. This projection cannot join a call.

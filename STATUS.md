@@ -1,3 +1,5 @@
+**Local call links (2026-12-13, offline).** [Joined link metadata](docs/protocol/call-log.md#joined-link-metadata) survives restart and informs the privacy silence check. Invitation values stay outside the model.
+
 **Call notification history (2026-12-13, offline).** [Eight modes and optional reminder metadata](docs/protocol/call-log.md#notification-columns) survive encrypted local storage. No notifications are scheduled.
 
 **Call history columns (2026-12-13, offline).** [Typed local call rows](docs/protocol/call-log.md#local-call-columns) preserve local duration and transfer counts and reconcile participants by user in database order.

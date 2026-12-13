@@ -1925,6 +1925,13 @@
       "description": "Project the GroupTerms continuation using the captured recheck flag and current PollNoticeContext. Returns Introduction or Callback, or None for other steps. Does not mutate notice state or submit a vote."
     },
     {
+      "symbol": "whatsapp_api::model::call_log::LocalCallDetails::apply_link_columns",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Set LocalCallDetails.call_link to LocalCallLink with signed row_id and optional creator. A nonzero call_link_id and token_present (non-null, including empty) trigger one resolver lookup for creator_jid_row_id. Otherwise clear the link. Older records omit call_link. No invitation value is accepted or stored."
+    },
+    {
       "symbol": "whatsapp_api::model::call_log::LocalCallDetails::apply_notification_columns",
       "x-cli": null,
       "x-transport": ["library"],
@@ -1978,7 +1985,7 @@
       "x-cli": null,
       "x-transport": ["library"],
       "x-live": false,
-      "description": "Check the local privacy silence diagnostic with caller-supplied call-link presence and normalized participant addresses. No mutation or rejection."
+      "description": "Check the local privacy silence diagnostic with saved or caller-supplied call-link presence and normalized participant addresses. No mutation or rejection."
     },
     {
       "symbol": "whatsapp_api::store::poll::PollSelection::draft",
