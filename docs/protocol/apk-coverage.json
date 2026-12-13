@@ -88,8 +88,8 @@
     },
     {
       "apk_sha256": "887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e",
-      "bundles": 79,
-      "topics": 585,
+      "bundles": 80,
+      "topics": 595,
       "version": "2.26.43.72"
     }
   ],
@@ -143,6 +143,7 @@
       "crates/whatsapp-api/src/store/poll/ballots/pending.rs": 5,
       "crates/whatsapp-api/src/store/poll/inbox.rs": 1,
       "crates/whatsapp-api/src/store/poll/incoming.rs": 2,
+      "crates/whatsapp-api/src/store/poll/local.rs": 10,
       "crates/whatsapp-api/src/store/poll/proposals/resolve.rs": 2,
       "crates/whatsapp-api/src/store/preview.rs": 3,
       "crates/whatsapp-api/src/transport/abprops.rs": 145,
@@ -245,7 +246,7 @@
     },
     "missing": [],
     "scope": "crates/whatsapp-api/src/**/*.rs excluding generated proto code",
-    "total": 235,
+    "total": 236,
     "uncited": [
       "crates/whatsapp-api/src/binary/mod.rs",
       "crates/whatsapp-api/src/capabilities.rs",
@@ -346,7 +347,7 @@
   },
   "source": "docs/protocol/apk/*/{manifest,targets}.json only; REA records are accounted separately in rea; unexported APK code is outside this report",
   "topics": {
-    "multi_release": 23,
+    "multi_release": 24,
     "multi_release_topics": [
       {
         "releases": [
@@ -354,6 +355,13 @@
           "2.26.37.71"
         ],
         "topic": "certificate-root"
+      },
+      {
+        "releases": [
+          "2.26.37.71",
+          "2.26.43.72"
+        ],
+        "topic": "dispatch"
       },
       {
         "releases": [
@@ -510,6 +518,6 @@
         "topic": "status-order"
       }
     ],
-    "total": 2530
+    "total": 2537
   }
 }

@@ -1,3 +1,5 @@
+**Pending poll children (2026-12-13, offline).** Local proposals can be saved with their parent index, pending row and replay reservation in one encrypted transaction. [Storage and limits](docs/protocol/poll-add.md#saving-a-pending-local-child)
+
 **Journal-bound poll additions (2026-12-13, offline).** PollCheckpoint::prepare_journal_option derives ownership and checks the saved creation against automatic option rows. [Scope and remaining work](docs/protocol/poll-add.md#journal-bound-local-poll-options)
 
 **Poll label length (2026-12-13, offline).** Local option checks now use the Android sequence table when the caller supplies no count. [Extraction and limits](docs/protocol/poll-add.md#poll-label-sequence-length)

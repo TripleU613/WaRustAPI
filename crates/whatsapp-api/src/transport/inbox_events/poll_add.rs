@@ -1341,6 +1341,122 @@ mod tests {
         }
     }
     #[test]
+    fn local_poll_child_is_pending_once_across_reopen() {
+        use crate::model::poll_results::{LocalPollError, LocalPollRules};
+        use crate::store::poll::{
+            JournalPollOption, LocalPollSave::*, PollCheckpoint, PollProposals,
+        };
+        let dir = tempfile::tempdir().unwrap();
+        let db = store(&dir);
+        let original = node().attr("id", "EVENT");
+        db.write(|tx| {
+            assert!(publish(tx, b"original", &original, &parent())?);
+            Ok(())
+        })
+        .unwrap();
+        let header = db
+            .read_events(
+                &ConsumerId::new("poll-child").unwrap(),
+                EventCursor::START,
+                1,
+            )
+            .unwrap()
+            .events
+            .pop()
+            .unwrap();
+        let SyncEvent::NewMessage(m) = &header.event else {
+            panic!()
+        };
+        let save = |db: &ProtocolStore, id: &str, label: &str| {
+            PollCheckpoint::save_local_option(
+                db,
+                &header,
+                &MessageId::new(id).unwrap(),
+                label,
+                LocalPollRules {
+                    from_me: true,
+                    state: 0,
+                    excluded_chat: false,
+                    group_status: None,
+                    participant_enabled: true,
+                    creator_enabled: false,
+                    group_override: None,
+                    now_ms: 123,
+                    label_limit: 1,
+                    option_limit: None,
+                },
+            )
+            .unwrap()
+        };
+        assert_eq!(save(&db, "LOCAL", " C "), MissingContributor);
+        assert_eq!(db.journal_head().unwrap(), header.cursor);
+        db.write(|tx| {
+            tx.put_json(
+                Table::Checkpoints,
+                b"login-identity",
+                1,
+                &serde_json::json!({"pn":OTHER}),
+            )
+        })
+        .unwrap();
+        let outcomes = std::thread::scope(|scope| {
+            let a = scope.spawn(|| save(&db, "LOCAL", " C "));
+            let b = scope.spawn(|| save(&db, "LOCAL", " C "));
+            [a.join().unwrap(), b.join().unwrap()]
+        });
+        let at = EventCursor(2);
+        assert!(outcomes.contains(&Saved(at)));
+        assert!(outcomes.contains(&IdInUse(at)));
+        drop(db);
+        let db = store(&dir);
+        assert_eq!(save(&db, "LOCAL", "D"), IdInUse(at));
+        assert_eq!(
+            save(&db, "OTHER", "C"),
+            Refused(JournalPollOption::Refused(LocalPollError::Duplicate))
+        );
+        assert_eq!(db.journal_head().unwrap(), at);
+        let (checkpoint, page) = db
+            .read(|tx| {
+                Ok((
+                    PollCheckpoint::read_inbox(tx, &m.key.chat, PEER, &m.key.id)?.unwrap(),
+                    PollProposals::read(tx, &m.key.chat, PEER, &m.key.id, None, 10)?,
+                ))
+            })
+            .unwrap();
+        let state = checkpoint.snapshot();
+        assert_eq!(state.rows.len(), 3);
+        let row = &state.rows[2];
+        assert_eq!(
+            row.option.source,
+            crate::model::poll_results::PollOptionSource::Pending
+        );
+        assert_eq!(row.option.stanza_id, Some("LOCAL"));
+        assert_eq!(row.option.name, Some("C"));
+        assert_eq!(row.child, Some(3));
+        assert_eq!(page.events.len(), 1);
+        let SyncEvent::NewMessage(child) = &page.events[0].event else {
+            panic!()
+        };
+        assert_eq!(child.key.direction, Direction::Outgoing);
+        assert_eq!(child.observed_at.0, 123);
+        assert_eq!(child.server_timestamp, None);
+        let MessageContent::PollOptionAdded(p) = &child.content else {
+            panic!()
+        };
+        assert_eq!(p.name, "C");
+        assert_eq!(Some(p.digest), row.digest);
+        let mut names = vec!["A".to_owned(), "B".to_owned()];
+        db.write(|tx| {
+            PollCheckpoint::extend_vote_options(tx, &m.key.chat, PEER, &m.key.id, &mut names)
+        })
+        .unwrap();
+        assert_eq!(names, ["A", "B"]);
+        assert_eq!(db.write(|tx| tx.trim_events(at)).unwrap(), 2);
+        assert_eq!(save(&db, "LOCAL", "C"), IdInUse(at));
+        db.write(|tx| tx.bump_generation()).unwrap();
+        assert_eq!(save(&db, "LOCAL", "C"), Refused(JournalPollOption::Stale));
+    }
+    #[test]
     fn creator_edit_uses_retained_account_chat_and_poll_after_reopen() {
         use crate::model::poll_results::{AndroidPollOption, PollEditError};
         use crate::store::poll::{PollCheckpoint, PollEditCheck::*};

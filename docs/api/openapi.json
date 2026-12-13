@@ -1904,6 +1904,13 @@
       "description": "Reconcile an own acknowledgement including rejected pending rows and supplied PollMessageViews. Returns PollAckResult and Unchanged, Missing, LegacyDisplacement or Hidden with refresh_preview. LegacyDisplacement removes the supplied old row and cache entry and invalidates matching preview slots. Uses the supplied displacement property. No notification is sent."
     },
     {
+      "symbol": "whatsapp_api::store::poll::PollCheckpoint::save_local_option",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Save an unsent pending poll proposal with a retained creation, fresh child MessageId, label and LocalPollRules. LocalPollSave returns Saved(cursor), IdInUse(cursor), MissingContributor or Refused(JournalPollOption). An ID collision gives no assurance of equal content. Retry uncertain commits only with the same ID. No send, server timestamp or acceptance."
+    },
+    {
       "symbol": "whatsapp_api::store::poll::PollCheckpoint::prepare_journal_option",
       "x-cli": null,
       "x-transport": ["library"],

@@ -58,7 +58,7 @@ impl PollCheckpoint {
             return Ok(Stale);
         }
         let checkpoint = if addable {
-            let Creator::Known(rows) = creator_rows(tx, &m.key)? else {
+            let Creator::Known(_, rows) = creator_rows(tx, &m.key)? else {
                 return Ok(UnresolvedCreator);
             };
             rows
@@ -96,12 +96,12 @@ fn retained(tx: &ReadTx<'_>, expected: &EventEnvelope) -> Result<Option<EventEnv
     Ok(Some(saved))
 }
 
-enum Creator {
+pub(super) enum Creator {
     Unknown,
-    Known(Option<PollCheckpoint>),
+    Known(Jid, Option<PollCheckpoint>),
 }
 
-fn creator_rows(tx: &ReadTx<'_>, key: &MessageKey) -> Result<Creator> {
+pub(super) fn creator_rows(tx: &ReadTx<'_>, key: &MessageKey) -> Result<Creator> {
     if key.direction == Direction::Incoming {
         let sender = key.sender.as_ref().map(|s| s.contact.jid());
         let jid = match (&key.chat, sender) {
@@ -109,12 +109,10 @@ fn creator_rows(tx: &ReadTx<'_>, key: &MessageKey) -> Result<Creator> {
             (ChatId::Group(_), Some(j)) => j,
             _ => return Ok(Creator::Unknown),
         };
-        return Ok(Creator::Known(PollCheckpoint::read_inbox(
-            tx,
-            &key.chat,
-            &jid.to_string(),
-            &key.id,
-        )?));
+        return Ok(Creator::Known(
+            jid.clone(),
+            PollCheckpoint::read_inbox(tx, &key.chat, &jid.to_string(), &key.id)?,
+        ));
     }
     let mut checkpoint = None;
     // Synchronized outgoing events have no sender. Use the same local
@@ -124,7 +122,8 @@ fn creator_rows(tx: &ReadTx<'_>, key: &MessageKey) -> Result<Creator> {
     else {
         return Ok(Creator::Unknown);
     };
-    let mut found = false;
+    let mut owner = None;
+    let mut stored_owner = None;
     let mut sender_matches = key.sender.is_none();
     for (field, server) in [("pn", Server::User), ("lid", Server::Lid)] {
         if identity[field].is_null() {
@@ -143,19 +142,25 @@ fn creator_rows(tx: &ReadTx<'_>, key: &MessageKey) -> Result<Creator> {
         {
             return Ok(Creator::Unknown);
         }
-        found = true;
+        if owner.is_none() || key.sender.as_ref().is_some_and(|s| s.contact.jid() == &jid) {
+            owner = Some(jid.clone());
+        }
         sender_matches |= key.sender.as_ref().is_some_and(|s| s.contact.jid() == &jid);
-        if let Some(rows) = PollCheckpoint::read_inbox(tx, &key.chat, &jid.to_string(), &key.id)?
-            && checkpoint.replace(rows).is_some()
-        {
-            return Ok(Creator::Unknown);
+        if let Some(rows) = PollCheckpoint::read_inbox(tx, &key.chat, &jid.to_string(), &key.id)? {
+            if checkpoint.replace(rows).is_some() {
+                return Ok(Creator::Unknown);
+            }
+            stored_owner = Some(jid);
         }
     }
-    if !found || !sender_matches {
+    if !sender_matches {
         return Ok(Creator::Unknown);
     }
 
-    Ok(Creator::Known(checkpoint))
+    Ok(match stored_owner.or(owner) {
+        Some(jid) => Creator::Known(jid, checkpoint),
+        None => Creator::Unknown,
+    })
 }
 
 fn superseded(
@@ -236,7 +241,7 @@ impl PollCheckpoint {
         if superseded(tx, &ConsumerId::new("poll-edit-check")?, &saved, &m.key)? {
             return Ok(Stale);
         }
-        let Creator::Known(current) = creator_rows(tx, &m.key)? else {
+        let Creator::Known(_, current) = creator_rows(tx, &m.key)? else {
             return Ok(UnresolvedCreator);
         };
         let checkpoint = current.unwrap_or_else(|| Self::originals(poll));

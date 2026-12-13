@@ -557,3 +557,36 @@ A read cannot reserve a choice. Later changes require a fresh check.
 **Unknown** effects of the downstream Android calls on persistence and
 scheduling. This helper ends at label and digest preparation. Chat policy,
 effective properties, clock and poll state remain caller inputs.
+
+### Saving a pending local child
+
+**Confirmed in Android 2.26.43.72.** [EdN.A00](apk/2.26.43.72-poll-edit-count/add.txt)
+uses [2LE.A0K](apk/2.26.43.72-poll-child/key.txt) for the key and
+[2LE.A02](apk/2.26.43.72-poll-child/time.txt) for the 08q clock.
+[DwC.A0q](apk/2.26.43.72-poll-child/set-label.txt) pairs A01 with the
+18c.A00 digest in A02. [1wm.A0C](apk/2.26.43.72-poll-child/link.txt)
+is POLL_ADD_OPTION (18). [18U.A0L](apk/2.26.43.72-poll-child/flags.txt)
+ORs the supplied mask into A0A. After ExH.A06, EdN passes reason 58
+to [0wZ.A0U](apk/2.26.43.72-poll-child/dispatch.txt). Its delegate
+[0wZ.A05](apk/2.26.43.72-poll-child/commit.txt) calls
+[0wZ.A0C](apk/2.26.43.72-poll-child/write.txt) at 00b0. At 00e2 it
+checks EVA.A03 and logs isWrittenToDb=false on failure. Neither a log
+nor a successful database write establishes server acceptance.
+
+**Inferred Rust mapping.** PollCheckpoint::save_local_option takes a
+fresh child ID and obtains the writer before rechecking the creation and
+options. One encrypted transaction records the outgoing PollOptionAdded
+event, parent index, pending option with contributor and digest, child mode
+and a generation/chat/ID reservation. The proposal carries the parent ID
+and creator. It has no server timestamp. The local clock comes from the
+supplied rules. Incoming and local children share the journal numbering
+scheme. Only timestamped additions extend ballot choices.
+
+An existing reservation returns its original cursor regardless of the new
+label. It survives journal trimming and does not establish content equality.
+The reservation covers only local poll children, so callers must allocate
+fresh IDs across message kinds. Reuse the same ID after an uncertain commit.
+
+**Unknown** exact native transaction boundaries and downstream scheduling.
+The Rust store does not enqueue a transmission, set transport flags or
+promote the pending row on its own.
