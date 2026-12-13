@@ -1,0 +1,80 @@
+{
+  "daily": {
+    "class": "LX/Hfj;",
+    "file": "daily.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A05",
+    "method_shorty": "LL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/status_ranking/cache.rs"
+    ]
+  },
+  "hit": {
+    "class": "LX/2LC;",
+    "file": "hit.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A1S",
+    "method_shorty": "VLLL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/status_ranking/cache.rs"
+    ]
+  },
+  "merge": {
+    "class": "LX/Hfj;",
+    "file": "merge.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A06",
+    "method_shorty": "LLLL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/status_ranking/cache.rs"
+    ]
+  },
+  "read": {
+    "class": "LX/Hfj;",
+    "file": "read.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0A",
+    "method_shorty": "LLL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/status_ranking/cache.rs"
+    ]
+  },
+  "record": {
+    "class": "LX/HMX;",
+    "file": "record.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "<init>",
+    "method_shorty": "VLIIIIIIIII",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/status_ranking/cache.rs"
+    ]
+  },
+  "today": {
+    "class": "LX/GPR;",
+    "file": "today.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0P",
+    "method_shorty": "LLJ",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/status_ranking/cache.rs"
+    ]
+  }
+}

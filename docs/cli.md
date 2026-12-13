@@ -58,6 +58,14 @@ Encode pending status cache values from offline JSON without changing a store
 Usage: whatsapp-cli status-window-cache [OPTIONS]...
 ```
 
+## whatsapp-cli status-cache-read
+
+Read status cache blobs offline, rebuild misses and merge today’s activity
+
+```
+Usage: whatsapp-cli status-cache-read [OPTIONS]...
+```
+
 ## whatsapp-cli status-call-counts
 
 Preview status ranking call counts from numeric JSON on stdin. No store or network access

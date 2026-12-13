@@ -1,3 +1,5 @@
+**Status cache reader (2026-12-13, offline).** [Ranking inputs](docs/protocol/status.md#reading-cached-engagement) combine fresh cache hits or rebuilt history with today’s engagement. Stored call totals remain historical. Final scoring remains open.
+
 **Status participant lookup (2026-12-13, offline).** [Participant records](docs/protocol/status.md#participant-membership-lookup) can now supply group features directly. The preview still needs resolved local row mappings.
 
 **Recent group ordering (2026-12-13, offline).** [Snapshot projection](docs/protocol/status.md#recent-group-ordering) derives status cache positions from ordinary group records, inbox settings and comparison keys. Live snapshot timing remains open.

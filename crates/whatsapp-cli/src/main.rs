@@ -174,6 +174,8 @@ enum Cmd {
     StatusRefresh,
     /// Encode pending status cache values from offline JSON without changing a store.
     StatusWindowCache,
+    /// Read status cache blobs offline, rebuild misses and merge today’s activity.
+    StatusCacheRead,
     /// Preview status ranking call counts from numeric JSON on stdin. No store or network access.
     StatusCallCounts {
         /// Build the pre-midnight cache from raw calls. Omit supplied cache entries.
@@ -2046,6 +2048,7 @@ async fn run(cli: Cli) -> Result<(), Error> {
         Cmd::StatusEngagement => status_engagement::run(cli.json),
         Cmd::StatusRefresh => status_engagement::refresh(cli.json),
         Cmd::StatusWindowCache => status_engagement::cache(cli.json),
+        Cmd::StatusCacheRead => status_engagement::cache_read(cli.json),
         Cmd::StatusCallCounts { build_cache } => status_call_counts::run(cli.json, *build_cache),
         Cmd::FingerprintDisplay {
             config,

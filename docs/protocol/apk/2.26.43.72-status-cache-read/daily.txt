@@ -1,0 +1,21 @@
+# APK-derived structural disassembly: LX/Hfj;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A05(LL) flags=0x19 registers=10
+  # full signature: LX/Hfj;->A05(LX/GCk;)LX/HXZ;
+  0000..0004 op=52 iget v1, v9, LX/GCk;->impressions_:I
+  0004..0008 op=52 iget v2, v9, LX/GCk;->clicks_:I
+  0008..000c op=52 iget v3, v9, LX/GCk;->views_:I
+  000c..0010 op=52 iget v4, v9, LX/GCk;->likes_:I
+  0010..0014 op=52 iget v5, v9, LX/GCk;->textReplies_:I
+  0014..0018 op=52 iget v6, v9, LX/GCk;->quickReplies_:I
+  0018..001c op=52 iget v7, v9, LX/GCk;->reshares_:I
+  001c..0020 op=52 iget v8, v9, LX/GCk;->dwellTimeMs_:I
+  0020..0024 op=52 iget v9, v9, LX/GCk;->incomingViews_:I
+  0024..0028 op=22 new-instance v0, LX/HXZ;
+  0028..002e op=76 invoke-direct/range {v0..v9}, LX/HXZ;-><init>(IIIIIIIII)V
+  002e..0030 op=11 return-object v0
+  # exception table: 0 try range(s)
+.end method

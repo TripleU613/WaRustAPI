@@ -974,3 +974,42 @@ echo '{"input":{"today":100,"day":90,"week":30,"thirty_days":1,"users":[1,2,3],"
 
 **Unknown.** The caller supplies the account identity mapping and resolved
 JID rows. The preview does not allocate rows or inspect a handset database.
+
+## Reading cached engagement
+
+**Confirmed, Android 2.26.43.72.** [Hfj.A0A](apk/2.26.43.72-status-cache-read/read.txt)
+at 0094–00bc checks the signal, non-null blob and timestamp at or after
+local midnight. At 00bc–0210 absent daily messages use defaults.
+[Hfj.A05](apk/2.26.43.72-status-cache-read/daily.txt) copies nine counters
+per window. The group and call submessages are optional. Group counters
+retain their individual presence bits. Absent call scalars within a present
+call record become zero.
+
+A parse failure at 0216–022a leaves the key out of the hit map.
+At 0238–02f2 Android selects missing keys, calls HeT.A06 and combines
+the result with the hits. This differs from the timestamp-only
+[background refresh](#status-signal-refresh). The ranking reader can
+rebuild a current record whose blob is missing or malformed.
+
+[GPR.A0P](apk/2.26.43.72-status-cache-read/today.txt) selects only rows
+equal to today's local midnight. Hfj.A0A at 0334–0362 puts each
+[HMX](apk/2.26.43.72-status-cache-read/record.txt) into a map, so the
+last row wins for repeated keys. At 03b0–03f0
+[Hfj.A06](apk/2.26.43.72-status-cache-read/merge.txt) adds today's nine
+counters once to each historical window. Either input may be absent.
+Signed integer addition wraps.
+
+**Local implementation.** Pass the status-window-cache input as source
+and numeric key and protobuf hex pairs as blobs. Repeated blob keys use
+the last pair. Invalid hex fails input validation. Well-formed hex with
+undecodable bytes triggers a miss. Output follows requested positions
+and omits identifiers. Calls here are historical. No cache writes occur.
+
+```sh
+echo '{"source":{"input":{"today":100,"day":90,"week":30,"thirty_days":1,"users":[1],"signals":[[1,{"cached_engagement_timestamp":100}]],"rows":[{"user":1,"date_time":90,"counts":{"views":2}},{"user":1,"date_time":100,"counts":{"views":1}}]}},"blobs":[[1,"0a02ff"]]}' | whatsapp-cli --json status-cache-read
+```
+
+**Inferred.** Lookup labels describe local branches. The preview assumes
+the same supplied midnight across both clock reads. Empty bytes parse as
+an all-default protobuf. **Unknown.** Device parser behavior for unusual
+wire encodings, midnight rollover during a read and final ranking scores.

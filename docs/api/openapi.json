@@ -2297,6 +2297,13 @@
       "description": "Rank resolved frequent group rows by summed type counts and effective chat time."
     },
     {
+      "symbol": "whatsapp_api::model::status_ranking::cache::CacheInput::read",
+      "x-cli": "status-cache-read",
+      "x-transport": ["library", "cli"],
+      "x-live": false,
+      "description": "Read fresh GCi records, recompute misses and merge current-day engagement."
+    },
+    {
       "symbol": "whatsapp_api::model::status_ranking::cache::cache_bytes",
       "x-cli": "status-window-cache",
       "x-transport": ["library", "cli"],
@@ -23851,6 +23858,119 @@
                     "total",
                     "users"
                   ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/diagnostics/status-cache-read": {
+      "post": {
+        "tags": [
+          "Messages"
+        ],
+        "summary": "Read cached status ranking inputs offline",
+        "description": "JSON stdin up to 8 MiB. Supply status-window-cache sources plus local key and protobuf hex pairs. Last pair wins. Invalid hex is an input error. Fresh parseable values supply historical data. Other records use the supplied sources. The last daily row at exactly today is added to each window. Output preserves positions without identifiers or raw bytes. Calls are historical. No store changes.",
+        "operationId": "statusCacheRead",
+        "x-library": [
+          "whatsapp_cli::status_engagement::cache_read",
+          "whatsapp_api::model::status_ranking::cache::CacheInput::read"
+        ],
+        "x-cli": "whatsapp-cli status-cache-read",
+        "x-live": false,
+        "x-transport": [
+          "cli"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "source": {
+                    "$ref": "#/paths/~1v1~1diagnostics~1status-window-cache/post/requestBody/content/application~1json/schema"
+                  },
+                  "blobs": {
+                    "type": "array",
+                    "items": {
+                      "type": "array",
+                      "minItems": 2,
+                      "maxItems": 2,
+                      "prefixItems": [
+                        {
+                          "type": "integer",
+                          "format": "int64"
+                        },
+                        {
+                          "type": "string",
+                          "pattern": "^([0-9a-fA-F]{2})*$"
+                        }
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "source",
+                  "blobs"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Per-position lookup, merged counters, optional group features and historical call counts.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "lookup": {
+                        "type": "string",
+                        "enum": [
+                          "hit",
+                          "missing",
+                          "stale",
+                          "malformed"
+                        ]
+                      },
+                      "windows": {
+                        "$ref": "#/paths/~1v1~1diagnostics~1status-engagement/post/responses/200/content/application~1json/schema/items/oneOf/0"
+                      },
+                      "groups": {
+                        "oneOf": [
+                          {
+                            "$ref": "#/paths/~1v1~1diagnostics~1status-window-cache/post/requestBody/content/application~1json/schema/properties/groups/items/prefixItems/1"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "calls": {
+                        "oneOf": [
+                          {
+                            "$ref": "#/paths/~1v1~1diagnostics~1status-window-cache/post/requestBody/content/application~1json/schema/properties/calls/items/prefixItems/1"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      }
+                    },
+                    "required": [
+                      "lookup",
+                      "windows",
+                      "groups",
+                      "calls"
+                    ]
+                  }
                 }
               }
             }

@@ -1,0 +1,23 @@
+# APK-derived structural disassembly: LX/HMX;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method <init>(VLIIIIIIIII) flags=0x10001 registers=12
+  # full signature: LX/HMX;-><init>(LX/0DY;IIIIIIIII)V
+  0000..0002 op=12 const/4 v0, #0x0
+  0002..0008 op=71 invoke-static {v2, v0}, LX/00l;->A09(Ljava/lang/Object;I)V
+  0008..000e op=70 invoke-direct {v1}, Ljava/lang/Object;-><init>()V
+  000e..0012 op=5b iput-object v2, v1, LX/HMX;->A09:LX/0DY;
+  0012..0016 op=59 iput v3, v1, LX/HMX;->A00:I
+  0016..001a op=59 iput v4, v1, LX/HMX;->A02:I
+  001a..001e op=59 iput v5, v1, LX/HMX;->A08:I
+  001e..0022 op=59 iput v6, v1, LX/HMX;->A04:I
+  0022..0026 op=59 iput v7, v1, LX/HMX;->A07:I
+  0026..002a op=59 iput v8, v1, LX/HMX;->A05:I
+  002a..002e op=59 iput v9, v1, LX/HMX;->A06:I
+  002e..0032 op=59 iput v10, v1, LX/HMX;->A01:I
+  0032..0036 op=59 iput v11, v1, LX/HMX;->A03:I
+  0036..0038 op=0e return-void
+  # exception table: 0 try range(s)
+.end method

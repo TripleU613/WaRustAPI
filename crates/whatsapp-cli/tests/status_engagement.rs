@@ -257,3 +257,64 @@ fn participant_rows_use_own_aliases_and_preserve_known_empty_membership() {
     assert!(direct.status.success());
     assert_eq!(rows.stdout, direct.stdout);
 }
+
+#[test]
+fn reader_rebuilds_only_misses_and_adds_last_today_row_once() {
+    let mut source = serde_json::json!({"input":{"today":100,"day":90,"week":30,"thirty_days":1,"users":[1,2,3,4,5,6,1],"signals":[],"rows":[
+        {"user":1,"date_time":90,"counts":{"views":7,"likes":2147483647}},
+        {"user":1,"date_time":100,"counts":{"views":12}},
+        {"user":1,"date_time":100,"counts":{"views":3,"likes":1}},
+        {"user":1,"date_time":101,"counts":{"views":20}},
+        {"user":2,"date_time":30,"counts":{"views":4}},
+        {"user":3,"date_time":1,"counts":{"views":5}},
+        {"user":4,"date_time":90,"counts":{"views":6}},
+        {"user":5,"date_time":90,"counts":{"views":8}},
+        {"user":6,"date_time":100,"counts":{"views":9}}
+    ]},"groups":[[1,{"total_common_groups":0}]],"calls":[[1,{"counts":{"audio":0,"video":1},"total":{"audio":2,"video":3}}]]});
+    let writer = run(&source.to_string(), "status-window-cache");
+    assert!(writer.status.success());
+    let blobs: serde_json::Value = serde_json::from_slice(&writer.stdout).unwrap();
+    source["input"]["signals"] = serde_json::json!([[1,{"cached_engagement_timestamp":100}],[2,{"cached_engagement_timestamp":99}],[3,{"cached_engagement_timestamp":100}],[4,{"cached_engagement_timestamp":100}],[5,{"cached_engagement_timestamp":101}]]);
+    source["input"]["rows"][0]["counts"]["views"] = 100.into();
+    source["groups"] = serde_json::json!([]);
+    source["calls"] = serde_json::json!([]);
+    let mut data = serde_json::json!({"source":source,"blobs":[[1,"ff"],[1,blobs[0]],[2,blobs[0]],[3,"0a02ff"],[5,""],[6,blobs[0]]]});
+    let result = run(&data.to_string(), "status-cache-read");
+    assert!(
+        result.status.success(),
+        "{}",
+        String::from_utf8_lossy(&result.stderr)
+    );
+    let v: Vec<serde_json::Value> = serde_json::from_slice(&result.stdout).unwrap();
+    assert_eq!(
+        v.iter()
+            .map(|r| r["lookup"].as_str().unwrap())
+            .collect::<Vec<_>>(),
+        [
+            "hit",
+            "stale",
+            "malformed",
+            "missing",
+            "hit",
+            "missing",
+            "hit"
+        ]
+    );
+    assert_eq!(v[0], v[6]);
+    for key in ["day", "week", "thirty_days"] {
+        assert_eq!(v[0]["windows"][key]["views"], 10);
+        assert_eq!(v[0]["windows"][key]["likes"], i32::MIN);
+        assert_eq!(v[5]["windows"][key]["views"], 9);
+    }
+    assert_eq!(v[0]["groups"]["total_common_groups"], 0);
+    assert!(v[0]["groups"]["common_recent_groups_number"].is_null());
+    assert_eq!(v[0]["calls"]["total"]["video"], 3);
+    assert_eq!(v[1]["windows"]["week"]["views"], 4);
+    assert_eq!(v[2]["windows"]["thirty_days"]["views"], 5);
+    assert_eq!(v[3]["windows"]["day"]["views"], 6);
+    assert_eq!(v[4]["windows"]["day"]["views"], 0);
+    data["blobs"] = serde_json::json!([[1, "bad-input-private"]]);
+    let invalid = run(&data.to_string(), "status-cache-read");
+    assert!(!invalid.status.success());
+    assert!(!String::from_utf8_lossy(&invalid.stderr).contains("bad-input-private"));
+}

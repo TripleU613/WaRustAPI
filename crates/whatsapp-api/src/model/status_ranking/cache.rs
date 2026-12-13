@@ -4,11 +4,11 @@
 use super::{Engagement, RefreshInput, Windows};
 use crate::model::call_log::ranking::CachedCalls;
 use prost::Message;
-use serde::Deserialize;
+use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
 
 /// GCj group features. HeT.A08 only sets non-null boxed integers.
-#[derive(Clone, Copy, Message, Deserialize)]
+#[derive(Clone, Copy, Message, Deserialize, Serialize)]
 #[serde(deny_unknown_fields)]
 pub struct GroupFeatures {
     /// Common frequent groups.
@@ -53,6 +53,22 @@ struct Daily {
 }
 impl From<Engagement> for Daily {
     fn from(e: Engagement) -> Self {
+        Self {
+            impressions: e.impressions,
+            clicks: e.clicks,
+            views: e.views,
+            likes: e.likes,
+            text_replies: e.text_replies,
+            quick_replies: e.quick_replies,
+            reshares: e.reshares,
+            dwell_time_ms: e.dwell_time_ms,
+            incoming_views: e.incoming_views,
+        }
+    }
+}
+
+impl From<Daily> for Engagement {
+    fn from(e: Daily) -> Self {
         Self {
             impressions: e.impressions,
             clicks: e.clicks,
@@ -257,6 +273,20 @@ pub struct CacheInput {
 impl CacheInput {
     /// Project cache writes in request order. Current or unmatched keys yield None.
     pub fn writes(self) -> Result<Vec<Option<Vec<u8>>>, crate::Error> {
+        let today = self.input.today;
+        Ok(self
+            .project(|_, s| s.is_none_or(|s| s.cached_engagement_timestamp < today))?
+            .into_iter()
+            .map(|record| {
+                record.map(|(windows, groups, calls)| cache_bytes(windows, groups, calls))
+            })
+            .collect())
+    }
+
+    fn project(
+        self,
+        needs_refresh: impl Fn(i64, Option<&super::Signals>) -> bool,
+    ) -> Result<Vec<Option<Projection>>, crate::Error> {
         let groups = match self.common_groups {
             Some(raw) if self.groups.is_empty() => raw.project(),
             Some(_) => {
@@ -269,7 +299,7 @@ impl CacheInput {
         };
         let calls: HashMap<_, _> = self.calls.into_iter().collect();
         let users = self.input.users.clone();
-        let results = self.input.preview()?;
+        let results = self.input.preview_with(needs_refresh)?;
         Ok(users
             .into_iter()
             .zip(results)
@@ -281,7 +311,124 @@ impl CacheInput {
                 if !r.refresh || (r.windows.is_none() && group.is_none() && call.is_none()) {
                     return None;
                 }
-                Some(cache_bytes(r.windows.unwrap_or_default(), group, call))
+                Some((r.windows.unwrap_or_default(), group, call))
+            })
+            .collect())
+    }
+}
+
+type Projection = (Windows, Option<GroupFeatures>, Option<CachedCalls>);
+
+/// Local classification of the Hfj.A0A lookup.
+#[derive(Debug, Copy, Clone, Serialize, PartialEq, Eq)]
+#[serde(rename_all = "snake_case")]
+pub enum Lookup {
+    /// Fresh, decodable GCi.
+    Hit,
+    /// Signal or blob absent.
+    Missing,
+    /// Blob predates the local midnight.
+    Stale,
+    /// Fresh blob could not be decoded.
+    Malformed,
+}
+
+/// Per-position ranking inputs after merging today's counters.
+#[derive(Debug, Serialize)]
+pub struct RankingInputs {
+    /// Reason the reader used or rebuilt the historical record.
+    pub lookup: Lookup,
+    /// All three windows including today's activity.
+    pub windows: Windows,
+    /// Group field presence is preserved independently.
+    pub groups: Option<GroupFeatures>,
+    /// Historical per-user and account call counts.
+    pub calls: Option<CachedCalls>,
+}
+
+impl From<Blob> for RankingInputs {
+    fn from(blob: Blob) -> Self {
+        use crate::model::call_log::ranking::CallCounts;
+        Self {
+            lookup: Lookup::Hit,
+            windows: Windows {
+                day: blob.day.into(),
+                week: blob.week.into(),
+                thirty_days: blob.thirty_days.into(),
+            },
+            groups: blob.groups,
+            calls: blob.calls.map(|c| CachedCalls {
+                counts: CallCounts {
+                    audio: c.audio,
+                    video: c.video,
+                },
+                total: CallCounts {
+                    audio: c.total_audio,
+                    video: c.total_video,
+                },
+            }),
+        }
+    }
+}
+
+impl CacheInput {
+    /// Read supplied binary GCi values. A miss uses the same historical
+    /// sources as the writer. Today is merged after historical selection.
+    pub fn read(self, blobs: HashMap<i64, Vec<u8>>) -> Result<Vec<RankingInputs>, crate::Error> {
+        let midnight = self.input.today;
+        let users = self.input.users.clone();
+        let timestamps: HashMap<_, _> = self
+            .input
+            .signals
+            .iter()
+            .map(|(id, s)| (*id, s.cached_engagement_timestamp))
+            .collect();
+        // Hfj.A0A 0300–0362 indexes GPR.A0P's equality query in cursor order.
+        let today: HashMap<_, _> = self
+            .input
+            .rows
+            .iter()
+            .filter(|row| row.date_time == midnight)
+            .map(|row| (row.user, row.counts))
+            .collect();
+        // Hfj.A0A 0094–0238 parses only fresh records. Cache each outcome
+        // once even if the same requested key appears many times.
+        let mut selected = HashMap::new();
+        for &id in &users {
+            selected.entry(id).or_insert_with(|| {
+                let (Some(timestamp), Some(bytes)) = (timestamps.get(&id), blobs.get(&id)) else {
+                    return Err(Lookup::Missing);
+                };
+                if *timestamp < midnight {
+                    return Err(Lookup::Stale);
+                }
+                Blob::decode(bytes.as_slice()).map_err(|_| Lookup::Malformed)
+            });
+        }
+        let fallback = self.project(|id, _| selected[&id].is_err())?;
+        Ok(users
+            .into_iter()
+            .zip(fallback)
+            .map(|(id, rebuilt)| {
+                let mut result = match selected[&id] {
+                    Ok(blob) => RankingInputs::from(blob),
+                    Err(lookup) => {
+                        let (windows, groups, calls) = rebuilt.unwrap_or_default();
+                        RankingInputs {
+                            lookup,
+                            windows,
+                            groups,
+                            calls,
+                        }
+                    }
+                };
+                // Hfj.A06 adds the same HMX to each HXZ with signed int arithmetic.
+                if let Some(&counts) = today.get(&id) {
+                    result.windows.day.add(counts);
+                    result.windows.week.add(counts);
+                    result.windows.thirty_days.add(counts);
+                }
+                result
             })
             .collect())
     }

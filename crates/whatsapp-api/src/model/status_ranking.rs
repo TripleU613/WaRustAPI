@@ -165,6 +165,15 @@ pub struct RefreshInput {
 impl RefreshInput {
     /// Apply HeT.A05 and IBw.run without loading or rewriting private blobs.
     pub fn preview(self) -> Result<Vec<Refresh>, crate::Error> {
+        let today = self.today;
+        // IBw.run 071c–0736 checks the timestamp alone.
+        self.preview_with(|_, s| s.is_none_or(|s| s.cached_engagement_timestamp < today))
+    }
+
+    fn preview_with(
+        self,
+        needs_refresh: impl Fn(i64, Option<&Signals>) -> bool,
+    ) -> Result<Vec<Refresh>, crate::Error> {
         if self.today <= self.day || self.cached_minimum.is_some_and(|n| n < 0) {
             return Err(crate::Error::invalid(
                 "status_refresh",
@@ -189,8 +198,7 @@ impl RefreshInput {
                 }
                 s
             });
-            // H6W.A07 and IBw.run 071c–0736 test only the timestamp.
-            let refresh = signals.is_none_or(|s| s.cached_engagement_timestamp < self.today);
+            let refresh = needs_refresh(id, signals.as_ref());
             plan.insert(id, (signals, refresh));
         }
         let mut rows = self.rows;
