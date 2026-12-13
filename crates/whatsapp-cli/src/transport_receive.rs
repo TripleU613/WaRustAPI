@@ -2691,8 +2691,34 @@ pub(super) fn group(cli: &super::Cli, cmd: &super::GroupCmd) -> Result<(), Error
             );
             Ok(())
         }
-        super::GroupCmd::Suggestions { parent, cache } => {
+        super::GroupCmd::Suggestions {
+            parent,
+            cache,
+            reloaded,
+            counts,
+            view_time_seconds,
+        } => {
             let parent = Jid::parse(parent)?;
+            if *counts {
+                let saved = groups::suggested_group_counts(&store, &parent, *view_time_seconds)?;
+                if cli.json {
+                    println!(
+                        "{}",
+                        serde_json::to_string_pretty(&saved).map_err(|_| Error::invalid(
+                            "group",
+                            "cannot encode suggestion counts"
+                        ))?
+                    );
+                } else if let Some(v) = saved {
+                    println!(
+                        "{} distinct groups, {} new suggestions",
+                        v.distinct_groups, v.new_suggestions
+                    );
+                } else {
+                    println!("No saved suggestion result");
+                }
+                return Ok(());
+            }
             if *cache {
                 let saved = groups::suggested_group_cache(&store, &parent)?;
                 if cli.json {
@@ -2720,7 +2746,11 @@ pub(super) fn group(cli: &super::Cli, cmd: &super::GroupCmd) -> Result<(), Error
                 }
                 return Ok(());
             }
-            let rows = groups::saved_suggested_groups(&store, &parent)?;
+            let rows = if *reloaded {
+                groups::reloaded_suggested_groups(&store, &parent)?
+            } else {
+                groups::saved_suggested_groups(&store, &parent)?
+            };
             if cli.json {
                 println!(
                     "{}",

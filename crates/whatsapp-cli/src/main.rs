@@ -1070,6 +1070,15 @@ enum GroupCmd {
         /// Show Android cache order, change detection and banner state.
         #[arg(long)]
         cache: bool,
+        /// Project the cache after Android database reload.
+        #[arg(long, conflicts_with = "cache")]
+        reloaded: bool,
+        /// Count distinct groups and new suggestions after database replacement.
+        #[arg(long, conflicts_with_all=["cache","reloaded"])]
+        counts: bool,
+        /// Last view in seconds for --counts (defaults to zero).
+        #[arg(long, requires = "counts", allow_negative_numbers = true)]
+        view_time_seconds: Option<i64>,
         /// Parent community group JID.
         parent: String,
     },
@@ -3922,6 +3931,27 @@ mod identity_change_preview_cli_tests {
             let mut conflicting = args.to_vec();
             conflicting.push(conflict);
             assert!(Cli::try_parse_from(conflicting).is_err());
+        }
+    }
+
+    #[test]
+    fn suggestion_modes_are_exclusive_and_cutoff_requires_counts() {
+        let parse = |opts: &[&str]| {
+            Cli::try_parse_from(
+                ["whatsapp-cli", "group", "suggestions", "901@g.us"]
+                    .into_iter()
+                    .chain(opts.iter().copied()),
+            )
+        };
+        assert!(parse(&["--counts", "--view-time-seconds", "-1"]).is_ok());
+        assert!(parse(&["--reloaded"]).is_ok());
+        assert!(parse(&["--view-time-seconds", "0"]).is_err());
+        for pair in [
+            ["--counts", "--cache"],
+            ["--counts", "--reloaded"],
+            ["--cache", "--reloaded"],
+        ] {
+            assert!(parse(&pair).is_err());
         }
     }
 }

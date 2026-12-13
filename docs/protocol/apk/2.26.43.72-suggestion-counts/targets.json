@@ -1,0 +1,62 @@
+{
+  "counts": {
+    "class": "LX/8bX;",
+    "file": "counts.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "run",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/groups/suggestions.rs"
+    ]
+  },
+  "defaults": {
+    "class": "LX/6ok;",
+    "file": "defaults.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0R",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/groups/suggestions.rs"
+    ]
+  },
+  "insert": {
+    "class": "LX/0KU;",
+    "file": "insert.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A09",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/groups/suggestions.rs"
+    ]
+  },
+  "read": {
+    "class": "LX/3Zc;",
+    "file": "read.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A00",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/groups/suggestions.rs"
+    ]
+  },
+  "schema": {
+    "class": "LX/8Oz;",
+    "file": "schema.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "ATc",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/groups/suggestions.rs"
+    ]
+  }
+}

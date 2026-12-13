@@ -4257,6 +4257,36 @@ null flags until known. JSON exposes private rows.
 **Offline tested.** Signed time extremes, lexical ties, conflicting metadata,
 reordering, duplicate entries, reopening storage and malformed replies.
 
-**Unknown.** Live refresh, UI acknowledgement and Android database reload
-normalization remain open. [3Zc.A02](apk/2.26.43.72-suggestion-cache/write.txt)
-can omit nonpositive participant counts on write.
+**Unknown.** Live refresh and UI acknowledgement remain open.
+
+## Suggestion reload and counters
+
+**Confirmed in Android 2.26.43.72.** [8Oz.ATc](apk/2.26.43.72-suggestion-counts/schema.txt)
+00ce–00de keys rows by parent, group and creator. [3Zc.A02](apk/2.26.43.72-suggestion-cache/write.txt)
+0104–0114 passes conflict mode 5 (replace) through
+[0KU.A09](apk/2.26.43.72-suggestion-counts/insert.txt) to insertWithOnConflict.
+Creation time is outside the key, so the last insertion wins even if older.
+A02 omits nonpositive participant counts. ATc passes zero through
+[6ok.A0R](apk/2.26.43.72-suggestion-counts/defaults.txt) for that column.
+[3Zc.A00](apk/2.26.43.72-suggestion-counts/read.txt) reads times descending
+and participant counts as longs. [Manager A03](apk/2.26.43.72-suggestion-cache/cache.txt)
+then inserts the rows into the ascending TreeSet.
+
+[8bX.run](apk/2.26.43.72-suggestion-counts/counts.txt) at 039a counts distinct
+group JIDs for a parent. At 0402–044a it reads
+`suggested_groups_view_time_seconds`, using zero if missing or null. At
+0472–04d4 it counts all rows strictly newer than that time and passes the
+two integers to 86g. Two recent creators suggesting one group contribute
+one distinct group and two new suggestions.
+
+**Inferred Rust mapping.** Project the saved response as successful inserts
+into an empty parent table. `group suggestions <PARENT> --reloaded` returns
+the resulting cold cache. `--counts [--view-time-seconds N]` returns only
+`distinct_groups` and `new_suggestions`. Both preserve the original response,
+view time and banner state. No accepted response yields JSON null.
+
+**Offline tested.** Older replacement, duplicate rows, multiple creators,
+nonpositive count normalization, strict signed cutoffs, missing results and
+empty results after restart.
+
+**Unknown.** Native view-time updates, failed database writes and live refresh.

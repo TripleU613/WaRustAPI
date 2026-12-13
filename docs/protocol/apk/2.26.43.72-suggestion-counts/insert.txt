@@ -1,0 +1,30 @@
+# APK-derived structural disassembly: LX/0KU;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A09(JLLLI) flags=0x1 registers=10
+  # full signature: LX/0KU;->A09(Ljava/lang/String;Ljava/lang/String;Landroid/content/ContentValues;I)J
+  0000..0002 op=12 const/4 v1, #0x0
+  0002..0008 op=71 invoke-static {v5, v7, v1}, LX/0KU;->A01(LX/0KU;Ljava/lang/String;[Ljava/lang/Object;)V
+  0008..000e op=71 invoke-static {}, Landroid/os/SystemClock;->uptimeMillis()J
+  000e..0012 op=54 iget-object v0, v5, LX/0KU;->A02:Landroid/database/sqlite/SQLiteDatabase;
+  0012..0018 op=6e invoke-virtual {v0, v6, v1, v8, v9}, Landroid/database/sqlite/SQLiteDatabase;->insertWithOnConflict(Ljava/lang/String;Ljava/lang/String;Landroid/content/ContentValues;I)J
+  0018..001a op=0b move-result-wide v3
+  001a..001c op=28 goto +0xe
+  001c..001e op=0d move-exception v0
+  001e..0024 op=70 invoke-direct {v5, v0}, LX/0KU;->A00(Landroid/database/sqlite/SQLiteDatabaseCorruptException;)V
+  0024..0026 op=27 throw v0
+  0026..0028 op=0d move-exception v1
+  0028..002c op=1a const-string v0, "insertWithOnConflict/Record insertion raised an unexpected exception."
+  002c..0032 op=71 invoke-static {v0, v1}, Lcom/whatsapp/infra/logging/Log;->e(Ljava/lang/String;Ljava/lang/Throwable;)V
+  0032..0036 op=16 const-wide/16 v3, #0xffff (-1)
+  0036..003a op=54 iget-object v2, v5, LX/0KU;->A04:LX/0Du;
+  003a..003e op=54 iget-object v1, v5, LX/0KU;->A03:Ljava/lang/String;
+  003e..0040 op=12 const/4 v0, #0x2
+  0040..0046 op=6e invoke-virtual {v2, v1, v0, v7}, LX/0Du;->A03(Ljava/lang/String;ILjava/lang/String;)V
+  0046..0048 op=10 return-wide v3
+  # exception table: 1 try range(s)
+  # catch Landroid/database/sqlite/SQLiteConstraintException; code_units 0007..000e -> 0013
+  # catch Landroid/database/sqlite/SQLiteDatabaseCorruptException; code_units 0007..000e -> 000e
+.end method

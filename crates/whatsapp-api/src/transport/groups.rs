@@ -34,8 +34,9 @@ pub use community::{
 pub use description::GroupDescription;
 pub use settings::{GroupSettings, HistoryShareMode};
 pub use suggestions::{
-    SuggestionCache, apply_suggested_groups, prepare_suggested_groups, saved_suggested_groups,
-    suggested_group_cache,
+    SuggestionCache, SuggestionCounts, apply_suggested_groups, prepare_suggested_groups,
+    reloaded_suggested_groups, saved_suggested_groups, suggested_group_cache,
+    suggested_group_counts,
 };
 
 const XMLNS: &str = "w:g2";

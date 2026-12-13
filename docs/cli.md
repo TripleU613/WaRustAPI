@@ -373,6 +373,9 @@ Usage: whatsapp-cli group suggestions [OPTIONS]...
 | Flag | Value | Required | Default | Env | Values | Help |
 |------|-------|----------|---------|-----|--------|------|
 | --cache | CACHE | no |  |  | `true`, `false` | Show Android cache order, change detection and banner state |
+| --reloaded | RELOADED | no |  |  | `true`, `false` | Project the cache after Android database reload |
+| --counts | COUNTS | no |  |  | `true`, `false` | Count distinct groups and new suggestions after database replacement |
+| --view-time-seconds | VIEW_TIME_SECONDS | no |  |  |  | Last view in seconds for --counts (defaults to zero) |
 |  | PARENT | yes |  |  |  | Parent community group JID |
 
 ## whatsapp-cli group own-lid

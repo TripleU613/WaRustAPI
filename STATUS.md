@@ -1,3 +1,5 @@
+**Suggested group reload and counters (2026-12-13, offline).** `group suggestions <PARENT> --reloaded` projects Android database replacement. `--counts` counts distinct groups and newer rows with an optional `--view-time-seconds` cutoff. [Evidence](docs/protocol/groups.md#suggestion-reload-and-counters)
+
 **Suggested group cache (2026-12-13, offline).** `group suggestions <PARENT> --cache` reports ordered suggestion counts, the last set comparison and pending banner state. JSON includes private rows. [Evidence](docs/protocol/groups.md#suggestion-cache-order-and-change-detection)
 
 **Suggested group results (2026-12-13, offline).** Prepare and correlate JSON MEX suggestions against the saved account and both community snapshots. `group suggestions <PARENT>` counts the last accepted result. JSON includes private metadata. [Evidence and limits](docs/protocol/groups.md#suggested-group-results)

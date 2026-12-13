@@ -45,7 +45,53 @@ fn compare(a: &SuggestedGroup, b: &SuggestedGroup) -> std::cmp::Ordering {
         .then_with(|| a.creator.encode_utf16().cmp(b.creator.encode_utf16()))
 }
 
+/// Parent-level counters from Android 8bX.run, independent of banner state.
+#[derive(Debug, Clone, Copy, Serialize, PartialEq, Eq)]
+pub struct SuggestionCounts {
+    /// Groups across all creators and times.
+    pub distinct_groups: usize,
+    /// Database rows newer than the supplied view time, including repeat groups.
+    pub new_suggestions: usize,
+}
+
 impl Saved {
+    fn database_rows(self) -> Vec<SuggestedGroup> {
+        use std::collections::HashMap;
+        // 8Oz.ATc composite primary key. 3Zc.A02 passes conflict mode 5
+        // through 0KU.A09 to insertWithOnConflict, replacing the prior row.
+        let mut by_key = HashMap::new();
+        for mut row in self.rows {
+            // 3Zc.A02 omits nonpositive counts. 8Oz.ATc sets default 0.
+            row.total_participants_count = row.total_participants_count.max(0);
+            by_key.insert(
+                (row.parent.clone(), row.jid.clone(), row.creator.clone()),
+                row,
+            );
+        }
+        by_key.into_values().collect()
+    }
+
+    fn reloaded(self) -> Vec<SuggestedGroup> {
+        let mut rows = self.database_rows();
+        // 3Zc.A00 reads newest first, then manager A03 builds the TreeSet.
+        rows.sort_unstable_by(compare);
+        rows
+    }
+
+    fn counts(self, viewed: i64) -> SuggestionCounts {
+        use std::collections::HashSet;
+        let rows = self.database_rows();
+        // 8bX.run 039a and 0472. Only the first query uses DISTINCT.
+        SuggestionCounts {
+            distinct_groups: rows
+                .iter()
+                .map(|r| r.jid.as_str())
+                .collect::<HashSet<_>>()
+                .len(),
+            new_suggestions: rows.iter().filter(|r| r.creation_time > viewed).count(),
+        }
+    }
+
     fn cache(mut self) -> SuggestionCache {
         // Stable ordering retains the first value for equal TreeSet keys.
         self.rows.sort_by(compare);
@@ -205,6 +251,23 @@ pub fn suggested_group_cache(
     Ok(read_saved(store, parent)?.map(Saved::cache))
 }
 
+/// Project the Android cold cache without modifying the saved response.
+pub fn reloaded_suggested_groups(
+    store: &ProtocolStore,
+    parent: &Jid,
+) -> Result<Option<Vec<SuggestedGroup>>> {
+    Ok(read_saved(store, parent)?.map(Saved::reloaded))
+}
+
+/// Inspect Android suggestion counts. Missing community view time defaults to zero.
+pub fn suggested_group_counts(
+    store: &ProtocolStore,
+    parent: &Jid,
+    view_time_seconds: Option<i64>,
+) -> Result<Option<SuggestionCounts>> {
+    Ok(read_saved(store, parent)?.map(|s| s.counts(view_time_seconds.unwrap_or_default())))
+}
+
 fn read_saved(store: &ProtocolStore, parent: &Jid) -> Result<Option<Saved>> {
     parent.require_group_id()?;
     store.read(|tx| {
@@ -297,6 +360,44 @@ mod tests {
                     .is_err()
             );
         }
+    }
+
+    #[test]
+    fn suggested_groups_reload_replaces_by_creator_before_counting() {
+        let parent = Jid::parse("901@g.us").unwrap();
+        let mut base = mex::parse_json_response(&result("id", json!([edge()])))
+            .unwrap()
+            .suggested_groups(&parent)
+            .unwrap()
+            .remove(0);
+        let first = base.clone();
+        base.creation_time = 12;
+        base.total_participants_count = -1;
+        let mut other = base.clone();
+        other.creator = "101@lid".into();
+        other.total_participants_count = 7;
+        let mut older = other.clone();
+        older.jid = "905@g.us".into();
+        older.creation_time = 0;
+        let make = || {
+            Saved::replace(
+                None,
+                [1; 32],
+                vec![first.clone(), other.clone(), older.clone(), base.clone()],
+            )
+        };
+        assert_eq!(
+            make().counts(0),
+            SuggestionCounts {
+                distinct_groups: 2,
+                new_suggestions: 2
+            }
+        );
+        assert_eq!(make().counts(12).new_suggestions, 0);
+        assert_eq!(make().counts(-1).new_suggestions, 3);
+        let rows = make().reloaded();
+        base.total_participants_count = 0;
+        assert_eq!(rows, vec![older, base, other]);
     }
 
     #[test]
@@ -397,6 +498,7 @@ mod tests {
         let read = || saved_suggested_groups(&s, &parent).unwrap();
         assert!(!apply(&result(&old, json!([]))).unwrap());
         assert!(read().is_none());
+        assert_eq!(suggested_group_counts(&s, &parent, None).unwrap(), None);
         let good = result(&current, json!([edge()]));
         assert!(apply(&good).unwrap());
         assert!(!apply(&good).unwrap());
@@ -407,6 +509,24 @@ mod tests {
         assert!(apply(&result(&refresh, json!([edge(), edge()]))).unwrap());
         assert_eq!(read().unwrap().len(), 2);
         assert_eq!(cache().rows.len(), 1);
+        assert_eq!(
+            suggested_group_counts(&s, &parent, None)
+                .unwrap()
+                .unwrap()
+                .new_suggestions,
+            1
+        );
+        assert_eq!(
+            suggested_group_counts(&s, &parent, Some(i64::MAX))
+                .unwrap()
+                .unwrap()
+                .new_suggestions,
+            0
+        );
+        assert_eq!(
+            reloaded_suggested_groups(&s, &parent).unwrap().unwrap(),
+            cache().rows
+        );
         assert_eq!(cache().changed, Some(false));
         let id = prepare(&s);
         assert!(apply(&result(&id, json!([edge(), {}]))).is_err());
@@ -427,6 +547,13 @@ mod tests {
         let saved = suggested_group_cache(&reopened, &parent).unwrap().unwrap();
         assert_eq!(saved.banner_acknowledged, Some(false));
         assert!(saved.rows.is_empty());
+        assert_eq!(
+            suggested_group_counts(&reopened, &parent, None).unwrap(),
+            Some(SuggestionCounts {
+                distinct_groups: 0,
+                new_suggestions: 0
+            })
+        );
         assert!(
             super::super::get(&reopened, &Jid::parse("903@g.us").unwrap())
                 .unwrap()
