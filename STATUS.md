@@ -1,3 +1,5 @@
+**Incoming poll conflicts (2026-12-13, offline).** Indexed proposals resolve in arrival order using the Android option limit. The read-only result separates surviving additions, duplicate losses, capacity losses and deferred entries. [Evidence](docs/protocol/poll-add.md#incoming-option-resolution)
+
 **Historical poll proposals (2026-12-13, offline).** A resumable library operation now links retained proposals to their parents without re-emitting events. [Evidence](docs/protocol/poll-add.md#historical-proposal-backfill)
 
 **Poll proposal lookup (2026-12-13, offline).** New proposal events automatically acquire an encrypted parent index. Journal cursors now advance beyond a full trim. [Evidence](docs/protocol/poll-add.md#proposal-index)

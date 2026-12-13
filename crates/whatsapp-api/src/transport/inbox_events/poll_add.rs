@@ -180,6 +180,102 @@ mod tests {
         assert!(accept(&timed(123001), &node()));
     }
     #[test]
+    fn poll_resolution_replays_in_arrival_order_across_pages() {
+        use crate::store::poll::PollProposals;
+        let dir = tempfile::tempdir().unwrap();
+        let db = store(&dir);
+        let original = node().attr("id", "EVENT");
+        let route = Encoder::new(TokenDictionary::comparison_2_26_37_71())
+            .encode(&original)
+            .unwrap();
+        let creation = parent();
+        let (MessageContent::AndroidPoll { poll, .. }, None) =
+            poll_creation::decode(b"parent", &original, &creation, &[]).unwrap()
+        else {
+            panic!()
+        };
+        db.write(|tx| {
+            tx.put_json(
+                Table::Checkpoints,
+                format!("received:{PEER}:EVENT").as_bytes(),
+                1,
+                &serde_json::json!({"status":"decrypted","route":route,"protobuf":creation}),
+            )?;
+            let mut add = |id: &str, name: &str, time: Option<&str>| -> Result<()> {
+                let mut payload = Envelope::decode(response(true, None).as_slice()).unwrap();
+                payload
+                    .addition
+                    .as_mut()
+                    .unwrap()
+                    .choice
+                    .as_mut()
+                    .unwrap()
+                    .name = name.into();
+                let mut n = Node::new("message").attr("from", PEER).attr("id", id);
+                if let Some(t) = time {
+                    n = n.attr("t", t);
+                }
+                assert!(publish(tx, id.as_bytes(), &n, &payload.encode_to_vec())?);
+                Ok(())
+            };
+            add("first", " C ", Some("120"))?;
+            add("z", "D", Some("110"))?;
+            for i in 0..65 {
+                add(&format!("copy{i}"), "C", Some("120"))?;
+            }
+            add("early", "C", Some("100"))?;
+            add("a", "E", Some("110"))?;
+            add("unresolved", "F", None)?;
+            Ok(())
+        })
+        .unwrap();
+        drop(db);
+        let db = store(&dir);
+        let batch = db
+            .read_events(
+                &ConsumerId::new("projection").unwrap(),
+                EventCursor::START,
+                1,
+            )
+            .unwrap();
+        let SyncEvent::NewMessage(m) = &batch.events[0].event else {
+            panic!()
+        };
+        let parent = MessageId::new("EVENT").unwrap();
+        let tx = db.read_snapshot().unwrap();
+        let view = PollProposals::resolve(&tx, &m.key.chat, PEER, &parent, &poll).unwrap();
+        assert_eq!(
+            (view.limit, view.duplicates, view.capacity, view.deferred),
+            (12, 66, 0, 1)
+        );
+        let ids = |v: &crate::store::poll::ResolvedPoll| {
+            v.additions
+                .iter()
+                .map(|p| p.key.id.as_str().to_owned())
+                .collect::<Vec<_>>()
+        };
+        assert_eq!(ids(&view), ["early", "z", "a"]);
+        let resolve = |value| {
+            PollProposals::resolve_with_property(
+                &tx,
+                &m.key.chat,
+                PEER,
+                &parent,
+                &poll,
+                Some(value),
+            )
+            .unwrap()
+        };
+        let limited = resolve(4);
+        assert_eq!(ids(&limited), ["early", "a"]);
+        assert_eq!(limited.capacity, 1);
+        assert_eq!(limited.additions[0].time_ms, 100000);
+        assert_eq!(resolve(99).limit, 12);
+        assert!(resolve(-1).additions.is_empty());
+        assert!(!format!("{limited:?}").contains("early"));
+        assert_eq!(tx.journal_head().unwrap(), EventCursor(70));
+    }
+    #[test]
     fn poll_backfill_resumes_around_live_appends_and_trim() {
         use crate::store::poll::{PollProposals, ProposalBackfill};
         let dir = tempfile::tempdir().unwrap();
@@ -476,6 +572,24 @@ mod tests {
             })
             .unwrap();
         assert_eq!(page.events, vec![saved]);
+        let (MessageContent::AndroidPoll { poll, .. }, None) =
+            poll_creation::decode(b"parent", &node(), &parent(), &[]).unwrap()
+        else {
+            panic!()
+        };
+        let view = db
+            .read(|tx| {
+                crate::store::poll::PollProposals::resolve(
+                    tx,
+                    &m.key.chat,
+                    PEER,
+                    &MessageId::new("EVENT")?,
+                    &poll,
+                )
+            })
+            .unwrap();
+        assert_eq!(view.deferred, 1);
+        assert!(view.additions.is_empty());
         let MessageContent::PollOptionAdded(r) = m.content else {
             panic!()
         };

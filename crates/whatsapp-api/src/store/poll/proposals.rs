@@ -1,4 +1,6 @@
 //! Parent lookup for journaled DiW.121 proposals. No second copy of message content.
+mod resolve;
+pub use resolve::{ResolvedPoll, WinningProposal};
 mod backfill;
 use crate::{
     Error, Result,

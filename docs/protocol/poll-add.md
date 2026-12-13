@@ -298,3 +298,40 @@ events. It checks transaction cancellation, an already indexed entry,
 restart, arrival between batches, trimming during the scan, unchanged
 journal head and a final empty pass. Trimmed messages cannot be recovered
 by this operation. No votes or option acceptance flags are changed.
+
+## Incoming option resolution
+
+**Confirmed** on Android 2.26.43.72. [FZp.CwC](apk/2.26.43.72-poll-conflicts/insert-option.txt)
+00e6..00fe reads Etx.A03 before the capacity check. [Etx constructor](apk/2.26.43.72-poll-limit/poll-limit-owner.txt)
+002a..003a selects [Fg4.invoke](apk/2.26.43.72-poll-limit/poll-limit-value.txt)
+case 48. At 01c2..01f8 it reads 00E.A0a(0x580) and applies Math.min with
+12. The 08Y.A0Q default registry in the same APK contains this entry.
+
+```
+    12d2..12d6  const/16  v0, #0x580
+    12d6..12dc  invoke-static  {v0}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+    12dc..12de  move-result-object  v1
+    12de..12e2  const/16  v0, #0xc
+    12e2..12e8  invoke-static  {v0}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+    12e8..12ea  move-result-object  v0
+    12ea..12f0  invoke-virtual  {v13, v1, v0}, Lcom/google/common/collect/ImmutableMap$Builder;->put(Ljava/lang/Object;Ljava/lang/Object;)Lcom/google/common/collect/ImmutableMap$Builder;
+```
+
+CwC 006a..0082 uses 18U.A0F on received children. Own children branch to
+0410..043c. A winning duplicate updates the prior option via 16P.A0E
+at 03e4. A capacity winner inserts via 16P.A02 at 0338 before deleting
+the displaced option at 0454. See the [tie rules](#insertion-conflicts).
+
+**Offline** PollProposals::resolve reads the saved property when the transport
+features are enabled and defaults to 12 otherwise or when absent. Pass the
+original AndroidPoll and its chat, creator and message ID. The supplied
+property variant allows reproducible comparisons. Negative limits allow no
+new slots. The read snapshot replays retained indexed entries oldest first,
+keeping original options fixed and replacing duplicate winners in place.
+The 70-entry fixture crosses a page boundary and checks earlier duplicates,
+equal-time displacement, missing timestamps, and reduced and capped limits.
+
+**Inferred** journal order and incoming server timestamps stand in for native
+insertion order and 18U.A0F. Own copies remain deferred pending independent
+acknowledgement evidence. **Unknown** live property precedence and ballot
+updates. The result covers indexed history only and does not mutate ballots.

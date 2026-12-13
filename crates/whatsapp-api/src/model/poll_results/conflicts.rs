@@ -66,6 +66,13 @@ fn key<'a>(name: Option<&'a str>, hash: Option<&'a str>) -> Option<Key<'a>> {
 }
 
 impl PollAddition {
+    /// Effective count for Android property 0x580. Negative limits leave no slots.
+    pub fn option_limit(property: Option<i32>) -> usize {
+        // 2.26.43.72 08Y.A0Q 12d2..12f0 defaults to 12. Etx.A03 via
+        // Fg4.invoke case 48, 01d6..01ec caps the property at 12.
+        property.unwrap_or(12).clamp(0, 12) as usize
+    }
+
     /// Resolve a proposal against supplied rows in persisted order. Supply the
     /// actual option limit, resolved child time and original stanza ID.
     /// This decision alone does not mutate ballots or prove a write succeeded.
@@ -78,7 +85,7 @@ impl PollAddition {
     ) -> PollOptionDecision {
         decide(
             rows,
-            limit,
+            limit.min(12),
             key(Some(&self.name), self.hash.as_deref()),
             time_ms,
             stanza_id,

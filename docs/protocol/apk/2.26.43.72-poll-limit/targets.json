@@ -1,0 +1,26 @@
+{
+  "poll-limit-owner": {
+    "class": "LX/Etx;",
+    "file": "poll-limit-owner.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "<init>",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/poll_results/conflicts.rs",
+      "crates/whatsapp-api/src/store/poll/proposals/resolve.rs"
+    ]
+  },
+  "poll-limit-value": {
+    "class": "LX/Fg4;",
+    "file": "poll-limit-value.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "invoke",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/poll_results/conflicts.rs",
+      "crates/whatsapp-api/src/store/poll/proposals/resolve.rs"
+    ]
+  }
+}

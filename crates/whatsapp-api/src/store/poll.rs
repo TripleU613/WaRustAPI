@@ -15,7 +15,7 @@ use crate::{
     },
 };
 pub(super) use proposals::index_proposal;
-pub use proposals::{PollProposals, ProposalBackfill};
+pub use proposals::{PollProposals, ProposalBackfill, ResolvedPoll, WinningProposal};
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeMap;
 

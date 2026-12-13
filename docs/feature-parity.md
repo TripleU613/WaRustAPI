@@ -79,7 +79,7 @@ store inspections ([HTTP API parity](#http-api-parity)). Every other operation i
 | Chat preview after deletion | offline last visible row and sort lookup | library | [Preview](protocol/poll-add.md#legacy-message-removal-and-chat-preview) | Live observer effects unknown |
 | Poll option conflicts | offline transactional acknowledgement and rejection | library | [Reconciliation](protocol/poll-add.md#stored-poll-reconciliation) | Live ingestion and preview notifications |
 | Poll proposal lookup | offline, automatic for new events and resumable for retained history | library | [Parent index](protocol/poll-add.md#historical-proposal-backfill) | Live verification pending |
-| Poll option additions | offline receive, parent lookup and inclusive deadlines | events | [Proposals](protocol/poll-add.md) | Reconciliation, sending and live validation |
+| Poll option additions | offline receive, deadlines and indexed conflict resolution | events, library | [Proposals](protocol/poll-add.md#incoming-option-resolution) | Applying winners to ballots, sending and live validation |
 | Android poll creation and quizzes | offline metadata and parent links | `events` | [Android polls](protocol/android-polls.md) | Extended voting, timer enforcement, option mapping and live validation |
 | Poll snapshots and option images | offline receive, including V3 quiz results | `events`, `media-list` | [poll results](protocol/poll-results.md) | Live validation, option association and sending |
 | Timed text votes | offline direct receive with saved peer parent | events | [Deadline](protocol/poll-votes.md#incoming-timed-text-votes) | Live timestamp mapping unknown |

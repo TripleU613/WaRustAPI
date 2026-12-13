@@ -1,0 +1,26 @@
+{
+  "inventory.json": {
+    "bytes": 2741,
+    "sha256": "362fcbfe5a062331bf8c4ee4c0eb6b616ee57b7a34d020c1a8b631aa9740a13a"
+  },
+  "manifest.json": {
+    "bytes": 1000,
+    "sha256": "af9eafff8b7060c2d4513d4adb98ec0d35c98c8b86dcf2b4ab47a31ae8fd25ef"
+  },
+  "poll-limit-owner.txt": {
+    "bytes": 1190,
+    "sha256": "1c97b3fa6c6c383b6000c75343b8e88235bc130e4fa3dace84bbf6edf637fe21"
+  },
+  "poll-limit-value.txt": {
+    "bytes": 51585,
+    "sha256": "e62e9fbd7527d2ba2fe7cbbb9ee19dfeec35d46e902c7a22cedfaa8e540aafa2"
+  },
+  "targets.json": {
+    "bytes": 737,
+    "sha256": "66dadd9beacbc0391c99403be7c75f0bbccb24f292f956be33bb0faecac18134"
+  },
+  "tokens.json": {
+    "bytes": 23020,
+    "sha256": "eb23b56ce46354e68e6c09f38d69e568e8c3a7c012bc02450e15454531cb002a"
+  }
+}

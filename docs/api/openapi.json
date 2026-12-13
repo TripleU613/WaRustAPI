@@ -1757,6 +1757,27 @@
   },
   "x-library-capabilities": [
     {
+      "symbol": "whatsapp_api::model::poll_results::PollAddition::option_limit",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Convert optional Android property 0x580 to available option capacity. Defaults to 12 and caps at 12. Negative values leave no slots."
+    },
+    {
+      "symbol": "whatsapp_api::store::poll::PollProposals::resolve",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Resolve indexed incoming proposals in journal order for a supplied original Android poll, chat, creator and parent ID. Reads saved property 0x580 with transport enabled. Returns limit, additions, deferred, duplicates and capacity. Each winning addition includes cursor, key, time_ms and proposal."
+    },
+    {
+      "symbol": "whatsapp_api::store::poll::PollProposals::resolve_with_property",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Resolve the same read-only projection with an explicit optional 0x580 value. Own-device copies and unresolved timestamps remain deferred."
+    },
+    {
       "symbol": "whatsapp_api::store::poll::PollProposals::backfill",
       "x-cli": null,
       "x-transport": ["library"],
@@ -1859,7 +1880,7 @@
       "x-cli": null,
       "x-transport": ["library"],
       "x-live": false,
-      "description": "Resolve duplicate and capacity conflicts against supplied PollOptionRow values for one poll. Returns Deferred, Insert, Duplicate, ReplaceDuplicate(index), Capacity or Displace(index) without writing ballots."
+      "description": "Resolve duplicate and capacity conflicts against supplied PollOptionRow values for one poll with capacity capped at 12. Returns Deferred, Insert, Duplicate, ReplaceDuplicate(index), Capacity or Displace(index) without writing ballots."
     },
     {
       "symbol": "whatsapp_api::model::album::AlbumView::remove_member",
