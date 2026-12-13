@@ -8330,6 +8330,11 @@
                       "Profile"
                     ]
                   },
+                  "invite_group_type": {
+                    "type": "string",
+                    "enum": ["Default", "Parent", "Sub", "DefaultSub"],
+                    "description": "Optional V2 group invite category on accepted status links. Omitted for absent field 29 and older records. Explicit zero or an unrecognized integer maps to Default. Legacy field 26 is ignored. A sender claim only."
+                  },
                   "thumbnail": {
                     "type": [
                       "array",

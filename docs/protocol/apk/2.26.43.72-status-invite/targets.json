@@ -1,0 +1,41 @@
+{
+  "decode": {
+    "class": "LX/EBD;",
+    "file": "decode.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "forNumber",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/status_preview.rs",
+      "crates/whatsapp-api/src/model/status_notification.rs"
+    ]
+  },
+  "enum": {
+    "class": "LX/EBD;",
+    "file": "enum.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "<clinit>",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/status_preview.rs",
+      "crates/whatsapp-api/src/model/status_notification.rs"
+    ]
+  },
+  "inverse": {
+    "class": "LX/2LA;",
+    "file": "inverse.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A03",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/status_preview.rs",
+      "crates/whatsapp-api/src/model/status_notification.rs"
+    ]
+  }
+}

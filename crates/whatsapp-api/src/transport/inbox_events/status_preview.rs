@@ -1,5 +1,7 @@
 //! Android 2.26.43.72 FWj.CR9. See docs/protocol/status-previews.md.
-use crate::model::status_notification::{PreviewKind, PreviewLayout, StatusLink, StatusPreview};
+use crate::model::status_notification::{
+    PreviewKind, PreviewLayout, StatusInviteGroupType, StatusLink, StatusPreview,
+};
 use prost::Message;
 
 // DiW.dynamicMethod bit 106 is field 130. DYC.dynamicMethod style is 1.
@@ -28,6 +30,10 @@ struct Extended {
     kind: Option<i32>,
     #[prost(bytes = "bytes", tag = "16")]
     thumbnail: bytes::Bytes,
+    // Di6.dynamicMethod 013e and 01bc. FWj.CR9 0188 tests bit 21
+    // for inviteLinkGroupTypeV2, independently of the older field 26.
+    #[prost(int32, optional, tag = "29")]
+    invite_group_type_v2: Option<i32>,
 }
 
 mod matcher;
@@ -51,6 +57,13 @@ fn link(ext: Extended, body: &str) -> Option<StatusLink> {
             6 => PreviewKind::PaymentLinks,
             7 => PreviewKind::Profile,
             _ => PreviewKind::None,
+        }),
+        // EBD.forNumber, FWj.A06 inverse and 2LA.A03 map unknowns to zero.
+        invite_group_type: ext.invite_group_type_v2.map(|value| match value {
+            1 => StatusInviteGroupType::Parent,
+            2 => StatusInviteGroupType::Sub,
+            3 => StatusInviteGroupType::DefaultSub,
+            _ => StatusInviteGroupType::Default,
         }),
         thumbnail: ext.thumbnail.try_into().ok(),
     })
@@ -151,6 +164,48 @@ mod tests {
                 accepted.then_some(matched)
             );
             assert!(decode(&raw, "unrelated").unwrap().link.is_none());
+        }
+    }
+
+    #[test]
+    fn status_preview_invite_v2_requires_valid_link_and_preserves_presence() {
+        use StatusInviteGroupType as Group;
+        let status = group_node().attr("from", "status@broadcast");
+        // DiW.6 text, matchedText, legacy field 26=2, then optional field 29.
+        let base = b"\x0a\x0dhttps://x.com\x12\x0dhttps://x.com\xd0\x01\x02";
+        for (wire, expected) in [
+            (None, None),
+            (Some(0), Some(Group::Default)),
+            (Some(1), Some(Group::Parent)),
+            (Some(2), Some(Group::Sub)),
+            (Some(3), Some(Group::DefaultSub)),
+            (Some(99), Some(Group::Default)),
+        ] {
+            let mut extended = base.to_vec();
+            if let Some(value) = wire {
+                extended.extend_from_slice(&[0xe8, 0x01, value]);
+            }
+            let mut raw = vec![0x32, extended.len() as u8];
+            raw.extend(extended);
+            raw.extend_from_slice(b"\x92\x08\x02\x08\x01");
+            let SyncEvent::NewMessage(message) = event(b"fixture", &status, &raw) else {
+                panic!()
+            };
+            let preview = message.status_preview.unwrap();
+            let link = preview.link.unwrap();
+            assert_eq!(link.invite_group_type, expected);
+            assert_eq!(link.kind, None);
+            let json = serde_json::to_value(&link).unwrap();
+            assert_eq!(json.get("invite_group_type").is_some(), wire.is_some());
+            assert_eq!(serde_json::from_value::<StatusLink>(json).unwrap(), link);
+            assert_eq!(format!("{link:?}"), "StatusLink([redacted])");
+            raw[12] = b'y';
+            let SyncEvent::NewMessage(message) = event(b"fixture", &status, &raw) else {
+                panic!()
+            };
+            let preview = message.status_preview.unwrap();
+            assert!(preview.link.is_none());
+            assert_eq!(preview.layout, Some(PreviewLayout::Compact));
         }
     }
 

@@ -116,3 +116,40 @@ cases including ambiguous query prefixes and Unicode hosts, ports and
 tails. The ASCII slash-extension fixture reaches 4097 characters, so the
 OpenAPI upper bound also admits that length. **Unknown** ICU version and
 regex behavior on a particular Android installation.
+
+## Invite category
+
+**Confirmed, Android 2.26.43.72.** [Di6.dynamicMethod](apk/2.26.43.72-status-previews/extended.txt)
+0112, 013e and 01bc distinguish inviteLinkGroupType (26) from
+inviteLinkGroupTypeV2 (29, presence bit 21). [FWj.CR9](apk/2.26.43.72-status-previews/reader.txt)
+00b2..00ea checks the candidate and its containment in the body. Failure
+at 04cc..04d6 clears v11. On success 0188..01c6 tests mask 0x200000,
+decodes the V2 value and looks up the inverse of FWj.A06. An unset bit
+takes 04b4..04ba and leaves v11 null. At 0260..0270 only a non-null v11
+writes 9Kb.A00. The legacy field is never consulted in this branch.
+
+[EBD initialization](apk/2.26.43.72-status-invite/enum.txt),
+[forNumber](apk/2.26.43.72-status-invite/decode.txt) and
+[FWj initialization](apk/2.26.43.72-status-previews/type-map.txt)
+0016..005c give the mapping below. FWj.CR9 substitutes A01 for a null
+enum. [2LA.A03](apk/2.26.43.72-status-invite/inverse.txt) returns zero
+when the inverse map has no entry.
+
+| Wire integer | EBD | Local code | Rust JSON |
+|---|---|---|---|
+| 0 or unknown reaching the reader | A01 DEFAULT | 0 | Default |
+| 1 | A03 PARENT | 1 | Parent |
+| 2 | A04 SUB | 2 | Sub |
+| 3 | A02 DEFAULT_SUB | 3 | DefaultSub |
+
+**Inferred Rust mapping.** StatusLink.invite_group_type stores the
+sender's category independently of PreviewKind. Missing values stay
+absent in JSON, including older journal rows. Direct Rust literals
+need invite_group_type set to None when unavailable. The category
+does not trigger any lookup or membership action.
+
+**Verified offline.** Literal status broadcasts cover all four values,
+an unknown integer, conflicting legacy data, absence, serialization,
+debug redaction and a body mismatch retaining the compact layout.
+**Unknown** whether Android protobuf parsing preserves an unknown
+integer's presence bit before FWj.CR9, and live display behavior.

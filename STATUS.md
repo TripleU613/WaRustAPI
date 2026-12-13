@@ -1,3 +1,5 @@
+**Status invite previews (2026-12-13, offline).** [V2 invite categories](docs/protocol/status-previews.md#invite-category) survive accepted link decoding and JSON round trips. Missing categories remain absent.
+
 **Status preview Unicode (2026-12-13, offline).** [Unicode ports and suffixes](docs/protocol/status-previews.md#unicode-character-classes) follow the retained regex under ICU4C 78.3. Device behavior remains unverified.
 
 **Status link previews (2026-12-13, offline).** [First-match bounds](docs/protocol/status-previews.md#first-match-bounds) account for an immediately following slash and ambiguous user information in queries. Rejected links leave the layout intact.

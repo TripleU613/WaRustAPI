@@ -134,6 +134,20 @@ pub enum PreviewKind {
     Profile,
 }
 
+/// Inert invite category from Android 2.26.43.72 EBD and FWj.A06.
+/// This sender claim does not establish group membership or link validity.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub enum StatusInviteGroupType {
+    /// Explicit default or an unmapped value reaching the reader.
+    Default,
+    /// Parent group.
+    Parent,
+    /// Subgroup.
+    Sub,
+    /// Default subgroup.
+    DefaultSub,
+}
+
 /// Private presentation of a link in a text status.
 #[derive(Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct StatusPreview {
@@ -154,6 +168,9 @@ pub struct StatusLink {
     pub description: Option<String>,
     /// Preview type when present.
     pub kind: Option<PreviewKind>,
+    /// Optional V2 invite category. Absent in older journal entries.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub invite_group_type: Option<StatusInviteGroupType>,
     /// Bounded inline image.
     pub thumbnail: Option<super::message::LocationThumbnail>,
 }
