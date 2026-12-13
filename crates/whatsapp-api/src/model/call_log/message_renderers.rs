@@ -15,9 +15,10 @@ pub struct ReminderRenderer {
 /// Resolved local message fields and label settings. Text is private.
 #[derive(Clone, Copy, Default)]
 pub struct ReminderRenderInputs<'a> {
-    /// 18U.A0m text, or 1g1.Avu for those message types.
+    /// 18U.A0m or 1g1.Avu for text. For media, the source caption
+    /// (1eQ.Ase), contact name, location name or event title.
     pub text: Option<&'a str>,
-    /// Optional 18U.A0W override.
+    /// Optional 18U.A0W override. For kind 126, supply only for 7M1.
     pub alternate: Option<&'a str>,
     /// Present when COt.A04 matches. Use an empty string for null Cqz.Avq.
     pub extra: Option<&'a str>,
@@ -33,6 +34,18 @@ pub struct ReminderRenderInputs<'a> {
     pub expanded: bool,
     /// CAS.A00 result for photo and video wording.
     pub sent_media: bool,
+    /// Cr0.A01 or D6w.Avq. An empty result is distinct from null.
+    pub resolved: Option<&'a str>,
+    /// 6qC.A07 formatted duration for positive 1eQ.Asl, otherwise None.
+    pub duration: Option<&'a str>,
+    /// BUa with the order_status discriminator.
+    pub order_status: bool,
+    /// Location icon selection from feature 0x722a.
+    pub round_pin: bool,
+    /// ADc.A05 music support.
+    pub music_supported: Option<bool>,
+    /// Feature 0x67fa for event invitations.
+    pub event_level: Option<i32>,
     /// B3p.A00 returned a record.
     pub has_record: bool,
 }
@@ -234,23 +247,128 @@ impl ReminderRenderer {
             }
             "Cqi" if input.has_record => return Some(Skip),
             "Cqi" => "Waiting for this message. This may take a while.",
-            _ => return None,
+            "6Ep" if input.event_level? < 2 => return Some(Skip),
+            "6Ep" => return Some(Text(format!("🗓 invited you to an event: {}", input.text?))),
+            "Adj" => match (input.music_supported?, input.sent_media) {
+                (false, _) => "Unsupported message. Tap for more info.",
+                (true, true) => "🎵 Sent music",
+                (true, false) => "🎵 Music",
+            },
+            "Cqh" => input.resolved.unwrap_or_default(),
+            "Cqr" if input.order_status => input.resolved.unwrap_or_default(),
+            "Cqp" => return Some(Text(input.contact())),
+            _ => return input.media(self.owner).map(Text),
         };
         Some(Text(s.to_owned()))
     }
 }
 
+// 0Fv.A01 via 0Cf.A0R.
+fn android_space(c: char) -> bool {
+    matches!(c, '\u{a0}' | '\u{2007}' | '\u{202f}')
+        || u16::try_from(c).is_ok_and(super::message_mask::whitespace)
+}
+
 impl ReminderRenderInputs<'_> {
+    // Cqp.A00 uses StringUtils.A0F with 0x80 code points.
+    fn contact(self) -> String {
+        let name = self.text.map(|s| s.chars().take(128).collect::<String>());
+        match (self.expanded, name.as_deref()) {
+            (true, None | Some("")) => "👤 Sent a contact".into(),
+            (true, Some(s)) => format!("👤 Sent a contact: {s}"),
+            (false, s) => format!("👤 {}", s.unwrap_or("Contact")),
+        }
+    }
+
+    fn media(self, owner: &str) -> Option<String> {
+        let source = self.alternate.filter(|s| !s.is_empty()).or(self.text);
+        let sent = self.sent_media;
+        let pin = if self.round_pin { "📍" } else { "📌" };
+        let photo = if sent { "Sent a photo" } else { "Photo" };
+        let gif = if sent { "Sent a GIF" } else { "GIF" };
+        let (caption, icon, label, question) = match owner {
+            "Cql" => (self.resolved, "🛒", "Product", false),
+            // Only supply A0W for 7M1 in 2Il.B0g.
+            "2Il" => (
+                self.alternate,
+                "📄",
+                "Attachment blocked by Strict account settings",
+                false,
+            ),
+            "Cqr" => (self.resolved, "📷", photo, false),
+            "Cqq" => (self.extra.or(source), "📷", photo, self.question),
+            "Cqs" => (self.resolved.or(source), "👾", gif, self.question),
+            "Cqo" => (source, "👾", gif, self.question),
+            "Cqn" => (
+                self.resolved.or(self.text),
+                pin,
+                if sent { "Sent a location" } else { "Location" },
+                false,
+            ),
+            "Cqv" => (
+                self.text,
+                pin,
+                if sent {
+                    "Sharing live location"
+                } else {
+                    "Live location"
+                },
+                false,
+            ),
+            "Cqx" => (
+                None,
+                "🎥",
+                if self.expanded {
+                    "Sent a video note"
+                } else {
+                    "Video note"
+                },
+                false,
+            ),
+            "Cqt" | "Cqm" => {
+                let value = if owner == "Cqt" {
+                    self.extra.or(source)
+                } else {
+                    self.resolved
+                };
+                (
+                    value,
+                    "🎥",
+                    if sent { "Sent a video" } else { "Video" },
+                    self.question,
+                )
+            }
+            _ => return None,
+        };
+        // CMU.A02 calls A01 before adding either prefix. As at the public
+        // String boundary, a split surrogate becomes U+FFFD.
+        let mut value = format!("{}{icon} ", if question { "❓" } else { "" });
+        if let Some(caption) = caption.filter(|s| !s.is_empty()) {
+            let units = crate::model::notification_text::limit(caption.encode_utf16()).0;
+            value.push_str(&String::from_utf16_lossy(&units));
+        } else {
+            value.push_str(label);
+        }
+        let video = matches!(owner, "Cqt" | "Cqm");
+        if (video || owner == "Cqx")
+            && let Some(duration) = self.duration
+        {
+            value.push_str(&format!(" ({duration})"));
+        }
+        // C8j.A00 appends a separator even with no duration, then trims.
+        if video {
+            value.truncate(value.trim_end_matches(android_space).len());
+        }
+        Some(value)
+    }
+
     fn ordinary(self) -> String {
         // Cqk.B0g 0008..00c2. Only the COt.A04 branch trims.
         // 0Fv.A01 uses Java whitespace OR space characters.
         let text = self.text.unwrap_or_default();
         let value = if let Some(extra) = self.extra {
             format!("{text}\n{extra}")
-                .trim_matches(|c: char| {
-                    matches!(c, '\u{a0}' | '\u{2007}' | '\u{202f}')
-                        || u16::try_from(c).is_ok_and(super::message_mask::whitespace)
-                })
+                .trim_matches(android_space)
                 .to_owned()
         } else {
             self.alternate
@@ -287,6 +405,8 @@ mod tests {
         let input = ReminderRenderInputs {
             text: Some("example"),
             missed_kind: Some(0),
+            event_level: Some(2),
+            music_supported: Some(true),
             ..Default::default()
         };
         let mut counts = [0; 3];
@@ -302,7 +422,7 @@ mod tests {
             }] += 1;
         }
         assert_eq!(providers.len(), 56);
-        assert_eq!(counts, [34, 82, 38]);
+        assert_eq!(counts, [54, 82, 18]);
         assert!(render(10, false, Default::default()).is_none());
         assert!(render(25, false, Default::default()).is_none());
         assert!(matches!(

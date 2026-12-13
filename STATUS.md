@@ -1,3 +1,5 @@
+**Media reminder captions (2026-12-13, offline).** [Caption rules](docs/protocol/call-log.md#media-reminder-captions) cover 20 additional types. 54 slots can yield text, 82 default to skip and 18 still delegate. Local fields and duration strings are supplied. No handset comparison.
+
 **Reminder renderer bindings (2026-12-13, offline).** [Renderer lookup](docs/protocol/call-log.md#reminder-renderer-bindings) resolves 56 providers to 54 methods. Built-in English previews cover 34 text-capable slots and 82 default skips. The remaining 38 slots delegate. Live output is unverified.
 
 **Reminder provider lookup (2026-12-13, offline).** [Message-type selection](docs/protocol/call-log.md#reminder-formatter-selection) covers 154 Android slots including 27 empty entries. Rendering by provider ID remains supplied.

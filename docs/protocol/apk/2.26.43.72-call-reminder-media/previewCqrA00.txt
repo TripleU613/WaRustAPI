@@ -1,0 +1,44 @@
+# APK-derived structural disassembly: LX/Cqr;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A00(LLZ) flags=0x12 registers=8
+  # full signature: LX/Cqr;->A00(LX/18U;Z)LX/6Ej;
+  0000..0004 op=20 instance-of v0, v6, LX/BUa;
+  0004..0008 op=38 if-eqz v0, +0x21
+  0008..000a op=07 move-object v0, v6
+  000a..000e op=1f check-cast v0, LX/BUa;
+  000e..0012 op=54 iget-object v1, v0, LX/BUa;->A00:LX/CVV;
+  0012..0016 op=38 if-eqz v1, +0x1a
+  0016..001a op=1a const-string v0, "order_status"
+  001a..0020 op=71 invoke-static {v1, v0}, LX/B1y;->A1T(LX/CVV;Ljava/lang/String;)Z
+  0020..0022 op=0a move-result v1
+  0022..0024 op=12 const/4 v0, #0x1
+  0024..0028 op=33 if-ne v1, v0, +0x11
+  0028..002c op=54 iget-object v0, v5, LX/Cqr;->A00:LX/05a;
+  002c..0032 op=71 invoke-static {v0, v6}, LX/Cr0;->A01(LX/05a;LX/18U;)Ljava/lang/String;
+  0032..0034 op=0c move-result-object v0
+  0034..0038 op=39 if-nez v0, +0x4
+  0038..003c op=1a const-string v0, ""
+  003c..0042 op=71 invoke-static {v0}, LX/B1w;->A0y(Ljava/lang/CharSequence;)LX/6Ej;
+  0042..0044 op=0c move-result-object v0
+  0044..0046 op=11 return-object v0
+  0046..004c op=71 invoke-static {}, LX/00J;->A00()Landroid/app/Application;
+  004c..004e op=0c move-result-object v1
+  004e..0054 op=14 const v0, #0x7f12138e
+  0054..0058 op=38 if-eqz v7, +0x5
+  0058..005e op=14 const v0, #0x7f121399
+  005e..0064 op=71 invoke-static {v1, v0}, LX/6of;->A0x(Landroid/content/Context;I)Ljava/lang/String;
+  0064..0066 op=0c move-result-object v4
+  0066..006a op=54 iget-object v0, v5, LX/Cqr;->A00:LX/05a;
+  006a..0070 op=71 invoke-static {v0, v6}, LX/Cr0;->A01(LX/05a;LX/18U;)Ljava/lang/String;
+  0070..0072 op=0c move-result-object v3
+  0072..0076 op=62 sget-object v2, LX/CI7;->A01:LX/CMU;
+  0076..007a op=1a const-string v1, "📷"
+  007a..007c op=12 const/4 v0, #0x0
+  007c..0082 op=6e invoke-virtual {v2, v3, v1, v4, v0}, LX/CMU;->A02(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Z)Ljava/lang/String;
+  0082..0084 op=0c move-result-object v0
+  0084..0086 op=28 goto -0x24
+  # exception table: 0 try range(s)
+.end method

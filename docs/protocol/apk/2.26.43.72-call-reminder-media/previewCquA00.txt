@@ -1,0 +1,57 @@
+# APK-derived structural disassembly: LX/Cqu;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A00(LLZ) flags=0x12 registers=8
+  # full signature: LX/Cqu;->A00(LX/18U;Z)LX/6Ej;
+  0000..0004 op=1f check-cast v6, LX/1g5;
+  0004..0008 op=54 iget-object v0, v6, LX/1g5;->A02:Ljava/lang/String;
+  0008..000c op=1a const-string v3, ""
+  000c..0010 op=39 if-nez v0, +0x3
+  0010..0012 op=07 move-object v0, v3
+  0012..0016 op=54 iget-object v1, v6, LX/1g5;->A05:Ljava/lang/String;
+  0016..001a op=39 if-nez v1, +0x3
+  001a..001c op=07 move-object v1, v3
+  001c..0022 op=71 invoke-static {v0}, LX/1Xl;->A16(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  0022..0024 op=0c move-result-object v0
+  0024..0028 op=1a const-string v2, " "
+  0028..002e op=71 invoke-static {v2, v1, v0}, LX/1Xl;->A0x(Ljava/lang/String;Ljava/lang/String;Ljava/lang/StringBuilder;)Ljava/lang/String;
+  002e..0030 op=0c move-result-object v0
+  0030..0036 op=71 invoke-static {v0}, LX/2LC;->A0z(Ljava/lang/CharSequence;)Ljava/lang/String;
+  0036..0038 op=0c move-result-object v1
+  0038..003c op=54 iget-object v0, v6, LX/1g5;->A0A:Ljava/lang/String;
+  003c..0040 op=38 if-eqz v0, +0x3
+  0040..0042 op=07 move-object v3, v0
+  0042..0048 op=71 invoke-static {v3, v2, v1}, LX/3q7;->A0O(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+  0048..004a op=0c move-result-object v0
+  004a..0050 op=71 invoke-static {v0}, LX/2LC;->A0z(Ljava/lang/CharSequence;)Ljava/lang/String;
+  0050..0052 op=0c move-result-object v4
+  0052..0056 op=39 if-nez v7, +0x15
+  0056..005a op=54 iget-object v1, v5, LX/Cqu;->A02:Landroid/app/Application;
+  005a..005e op=62 sget-object v3, LX/CI7;->A01:LX/CMU;
+  005e..0064 op=14 const v0, #0x7f121396
+  0064..006a op=6e invoke-virtual {v1, v0}, Landroid/content/Context;->getString(I)Ljava/lang/String;
+  006a..006c op=0c move-result-object v2
+  006c..0070 op=1a const-string v1, "🛒"
+  0070..0072 op=12 const/4 v0, #0x0
+  0072..0078 op=71 invoke-static {v3, v4, v1, v2, v0}, LX/CMU;->A00(LX/CMU;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Z)LX/6Ej;
+  0078..007a op=0c move-result-object v0
+  007a..007c op=11 return-object v0
+  007c..0082 op=6e invoke-virtual {v4}, Ljava/lang/String;->length()I
+  0082..0084 op=0a move-result v0
+  0084..0088 op=54 iget-object v1, v5, LX/Cqu;->A02:Landroid/app/Application;
+  0088..008c op=39 if-nez v0, +0x10
+  008c..0092 op=14 const v0, #0x7f123026
+  0092..0098 op=6e invoke-virtual {v1, v0}, Landroid/content/Context;->getString(I)Ljava/lang/String;
+  0098..009a op=0c move-result-object v4
+  009a..00a0 op=71 invoke-static {v4}, LX/00l;->A08(Ljava/lang/Object;)V
+  00a0..00a4 op=62 sget-object v3, LX/CI7;->A01:LX/CMU;
+  00a4..00a6 op=12 const/4 v2, #0x0
+  00a6..00a8 op=28 goto -0x1d
+  00a8..00ae op=14 const v0, #0x7f123027
+  00ae..00b4 op=71 invoke-static {v1, v4, v0}, LX/2LE;->A0V(Landroid/content/Context;Ljava/lang/Object;I)Ljava/lang/String;
+  00b4..00b6 op=0c move-result-object v4
+  00b6..00b8 op=28 goto -0xe
+  # exception table: 0 try range(s)
+.end method

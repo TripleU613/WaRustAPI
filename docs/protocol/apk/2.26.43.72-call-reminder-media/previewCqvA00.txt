@@ -1,0 +1,32 @@
+# APK-derived structural disassembly: LX/Cqv;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A00(LLZ) flags=0x12 registers=8
+  # full signature: LX/Cqv;->A00(LX/18U;Z)LX/6Ej;
+  0000..0004 op=54 iget-object v1, v5, LX/Cqv;->A02:Landroid/app/Application;
+  0004..000a op=14 const v0, #0x7f121390
+  000a..000e op=38 if-eqz v7, +0x5
+  000e..0014 op=14 const v0, #0x7f12139e
+  0014..001a op=71 invoke-static {v1, v0}, LX/6of;->A0x(Landroid/content/Context;I)Ljava/lang/String;
+  001a..001c op=0c move-result-object v4
+  001c..0020 op=54 iget-object v0, v5, LX/Cqv;->A00:LX/05a;
+  0020..0026 op=71 invoke-static {v0}, LX/05a;->A00(LX/05a;)LX/00E;
+  0026..0028 op=0c move-result-object v1
+  0028..002c op=13 const/16 v0, #0x722a
+  002c..0032 op=6e invoke-virtual {v1, v0}, LX/00E;->A14(I)Z
+  0032..0034 op=0a move-result v0
+  0034..0038 op=38 if-eqz v0, +0x10
+  0038..003c op=1a const-string v3, "📍"
+  003c..0040 op=62 sget-object v2, LX/CI7;->A01:LX/CMU;
+  0040..0044 op=1f check-cast v6, LX/28v;
+  0044..0048 op=54 iget-object v1, v6, LX/28v;->A03:Ljava/lang/String;
+  0048..004a op=12 const/4 v0, #0x0
+  004a..0050 op=71 invoke-static {v2, v1, v3, v4, v0}, LX/CMU;->A00(LX/CMU;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Z)LX/6Ej;
+  0050..0052 op=0c move-result-object v0
+  0052..0054 op=11 return-object v0
+  0054..0058 op=1a const-string v3, "📌"
+  0058..005a op=28 goto -0xe
+  # exception table: 0 try range(s)
+.end method
