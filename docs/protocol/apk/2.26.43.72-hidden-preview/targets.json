@@ -1,0 +1,26 @@
+{
+  "hidden-preview-id": {
+    "class": "LX/0hW;",
+    "file": "hidden-preview-id.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A06",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/poll_results/ack.rs",
+      "crates/whatsapp-api/src/model/preview.rs"
+    ]
+  },
+  "hidden-preview-sort": {
+    "class": "LX/0hX;",
+    "file": "hidden-preview-sort.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A09",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/poll_results/ack.rs",
+      "crates/whatsapp-api/src/model/preview.rs"
+    ]
+  }
+}

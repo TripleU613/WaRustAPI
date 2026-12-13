@@ -1,3 +1,5 @@
+**Hidden poll options (2026-12-13, offline).** Rejected and displaced options now refresh matching preview slots in supplied snapshots. [Evidence](docs/protocol/poll-add.md#hidden-message-preview)
+
 **Legacy poll displacement (2026-12-13, offline).** Local snapshots remove displaced message rows and can rebuild affected chat previews. [Evidence](docs/protocol/poll-add.md#legacy-message-removal-and-chat-preview)
 
 **Poll rejection cleanup (2026-12-13, offline).** Supplied snapshots clear rejected pending options and update child visibility with chat preview checks. [Evidence](docs/protocol/poll-add.md#rejected-and-displaced-poll-options)

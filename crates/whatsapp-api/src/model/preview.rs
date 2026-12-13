@@ -1,4 +1,4 @@
-//! Android 2.26.43.72 last-visible queries after a main-store deletion.
+//! Android 2.26.43.72 last-visible queries after deletion or hiding.
 
 /// A row from this chat's available_message_view, in supplied cursor order.
 #[derive(Clone, Copy, Default)]
@@ -60,18 +60,52 @@ impl std::fmt::Debug for PreviewQuery<'_> {
 }
 
 impl PreviewQuery<'_> {
+    fn eligible(&self, r: &PreviewRow, removed: i64, extended: bool) -> bool {
+        r.id != removed
+            && r.kind != 128
+            && (r.kept || r.expiry.is_none_or(|t| t >= self.now))
+            && !(extended && matches!(r.kind, 87 | 88 | 100 | 102 | 138 | 142))
+    }
+
+    /// Both matching slots use this pair. Persisted modes override snapshot modes.
+    pub fn after_hide(
+        &self,
+        hidden: i64,
+        modes: &std::collections::BTreeMap<i64, Option<i32>>,
+    ) -> PreviewPointer {
+        // 0hW.A06 and 0hX.A09 exclude action 226 and view mode 100 in both variants.
+        self.rows
+            .iter()
+            .filter(|r| {
+                self.eligible(r, hidden, self.extended)
+                    && !r.system_226
+                    && modes.get(&r.id).copied().unwrap_or(r.mode) != Some(100)
+            })
+            .min_by_key(|r| std::cmp::Reverse(r.sort))
+            .map_or(
+                PreviewPointer {
+                    id: 1,
+                    sort: i64::MIN,
+                },
+                |r| PreviewPointer {
+                    id: r.id,
+                    sort: r.sort,
+                },
+            )
+    }
+
     /// Replacement pointers for 0i4.A0a and A0B(), respectively. Apply only
     /// to slots previously pointing at the deleted message.
     pub fn after_delete(&self, deleted: i64) -> [PreviewPointer; 2] {
         // 0hW.A07/A05, 0hX.A0A/A08 all sort descending and limit to one.
-        let visible = |r: &&PreviewRow| {
-            r.id != deleted && r.kind != 128 && (r.kept || r.expiry.is_none_or(|t| t >= self.now))
-        };
-        let excluded = |r: &PreviewRow| matches!(r.kind, 87 | 88 | 100 | 102 | 138 | 142);
         let mut latest = None::<&PreviewRow>;
         let mut sort = i64::MIN;
-        for row in self.rows.iter().filter(visible) {
-            if self.extended && (excluded(row) || row.system_226) {
+        for row in self
+            .rows
+            .iter()
+            .filter(|r| self.eligible(r, deleted, self.extended))
+        {
+            if self.extended && row.system_226 {
                 continue;
             }
             // Base 0hX.A08 omits the action predicate present in 0hW.A05.
@@ -91,8 +125,8 @@ impl PreviewQuery<'_> {
             let mut choices: Vec<_> = self
                 .rows
                 .iter()
-                .filter(visible)
-                .filter(|r| !excluded(r) && !r.system_226 && r.mode != Some(9))
+                .filter(|r| self.eligible(r, deleted, true))
+                .filter(|r| !r.system_226 && r.mode != Some(9))
                 .collect();
             choices.sort_by_key(|r| std::cmp::Reverse(r.sort));
             if let Some(row) = choices.into_iter().take(100).find(|r| r.fallback_eligible) {
@@ -186,4 +220,62 @@ mod tests {
             ]
         );
     }
+}
+
+#[test]
+fn hidden_preview_filters_both_queries() {
+    let row = |id| PreviewRow {
+        id,
+        sort: id,
+        ..Default::default()
+    };
+    let rows = [
+        row(12),
+        PreviewRow {
+            kind: 128,
+            ..row(11)
+        },
+        PreviewRow {
+            system_226: true,
+            ..row(10)
+        },
+        PreviewRow {
+            mode: Some(100),
+            ..row(9)
+        },
+        PreviewRow {
+            expiry: Some(4),
+            ..row(8)
+        },
+        PreviewRow {
+            kind: 87,
+            expiry: Some(5),
+            mode: Some(9),
+            ..row(7)
+        },
+        PreviewRow {
+            kept: true,
+            expiry: Some(1),
+            ..row(6)
+        },
+        PreviewRow { sort: 6, ..row(5) },
+    ];
+    let mut q = PreviewQuery {
+        rows: &rows,
+        now: 5,
+        extended: false,
+        mode_nine_fallback: true,
+    };
+    let modes = Default::default();
+    assert_eq!(q.after_hide(12, &modes), PreviewPointer { id: 7, sort: 7 });
+    q.extended = true;
+    assert_eq!(q.after_hide(12, &modes), PreviewPointer { id: 6, sort: 6 });
+    q.rows = &rows[..6];
+    assert_eq!(
+        q.after_hide(12, &modes),
+        PreviewPointer {
+            id: 1,
+            sort: i64::MIN
+        }
+    );
 }

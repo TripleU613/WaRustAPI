@@ -1757,11 +1757,18 @@
   },
   "x-library-capabilities": [
     {
+      "symbol": "whatsapp_api::model::preview::PreviewQuery::after_hide",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Compute the replacement chat preview from supplied rows and persisted view modes after hiding a message."
+    },
+    {
       "symbol": "whatsapp_api::model::poll_results::PollOptionSnapshot::acknowledge_with_preview",
       "x-cli": null,
       "x-transport": ["library"],
       "x-live": false,
-      "description": "Apply acknowledgement cleanup and recompute invalidated legacy preview slots. Return decision, visibility effect and changed row and sort pointers. Operates on supplied snapshots only."
+      "description": "Apply acknowledgement cleanup and recompute matching preview slots after deletion or hiding. Return decision, visibility effect and changed row and sort pointers. Operates on supplied snapshots only."
     },
     {
       "symbol": "whatsapp_api::model::preview::PreviewQuery::after_delete",

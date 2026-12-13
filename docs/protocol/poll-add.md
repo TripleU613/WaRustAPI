@@ -147,3 +147,23 @@ the preview variant refills only invalidated pointers. Callers supply the
 chat branch, clock, mode 9 setting and fallback eligibility. Equal sort IDs
 preserve input order. **Unknown.** Native tie order, live database outcomes,
 observer side effects and cache lifetime.
+
+## Hidden message preview
+
+**Confirmed** on Android 2.26.43.72. [Ecv.A00](apk/2.26.43.72-poll-rejection/chat-update.txt)
+0062..0116 compares both preview IDs with the hidden row. When either matches,
+it passes one replacement pair and separate match flags to
+[0at.A0Z](apk/2.26.43.72-message-preview/preview-assign.txt) 0032..0052.
+This path skips the mode-nine split used by deletion.
+
+[0hW.A06](apk/2.26.43.72-hidden-preview/hidden-preview-id.txt) and
+[0hX.A09](apk/2.26.43.72-hidden-preview/hidden-preview-sort.txt)
+004c..006e select SQL through 0x9.A03. Both queries order by descending sort ID
+and skip mode 100, type 128, system action 226 and expired unkept rows.
+Null modes and expiry equal to the clock qualify. The extended branch also
+skips types 87, 88, 100, 102, 138 and 142. Empty results yield ID 1 and
+minimum signed 64-bit sort (00a6 and 00a8).
+
+**Offline** acknowledgement snapshots overlay persisted modes on the supplied
+chat rows so an earlier hide stays effective. Equal sort keys retain input order.
+**Unknown** live observer timing and database tie ordering.

@@ -125,8 +125,8 @@ impl PollMessageViews {
 }
 
 impl PollOptionSnapshot<'_> {
-    /// As acknowledge_with_views, additionally refill any invalidated legacy
-    /// preview slots using this chat's pre-deletion available rows. The third
+    /// As acknowledge_with_views, additionally refill any affected
+    /// preview slots using this chat's pre-change available rows. The third
     /// result carries the newly applied row/sort pairs for changed slots only.
     pub fn acknowledge_with_preview(
         &mut self,
@@ -142,18 +142,22 @@ impl PollOptionSnapshot<'_> {
         [Option<crate::model::preview::PreviewPointer>; 2],
     ) {
         let before = views.preview;
-        let (result, effect) =
-            self.acknowledge_with_views(proposal, ack, limit, views, displacement_property);
+        let (result, effect, changed) =
+            self.apply_with_views(proposal, ack, limit, views, displacement_property);
         let mut updates = [None; 2];
-        if effect == PollChildVisibility::LegacyDisplacement
-            && let Some(deleted) = before
-                .iter()
-                .zip(views.preview)
-                .find_map(|(&old, new)| old.filter(|_| new.is_none()))
+        if let Some(id) = changed
+            && before.contains(&Some(id))
         {
-            let replacements = query.after_delete(deleted);
+            // Ecv.A00 supplies the same pair with independent slot match flags.
+            let replacements = match effect {
+                PollChildVisibility::LegacyDisplacement => query.after_delete(id),
+                PollChildVisibility::Hidden {
+                    refresh_preview: true,
+                } => [query.after_hide(id, &views.persisted); 2],
+                _ => return (result, effect, updates),
+            };
             for (i, old) in before.into_iter().enumerate() {
-                if old == Some(deleted) {
+                if old == Some(id) {
                     views.preview[i] = Some(replacements[i].id);
                     updates[i] = Some(replacements[i]);
                 }
@@ -173,12 +177,27 @@ impl PollOptionSnapshot<'_> {
         views: &mut PollMessageViews,
         displacement_property: i32,
     ) -> (PollAckResult, PollChildVisibility) {
+        let (result, effect, _) =
+            self.apply_with_views(proposal, ack, limit, views, displacement_property);
+        (result, effect)
+    }
+
+    fn apply_with_views(
+        &mut self,
+        proposal: &PollAddition,
+        ack: PollOptionAck,
+        limit: usize,
+        views: &mut PollMessageViews,
+        displacement_property: i32,
+    ) -> (PollAckResult, PollChildVisibility, Option<i64>) {
+        let mut changed = None;
         // The winning decision refers to positions before the replacement.
         let children: Vec<_> = self.rows.iter().map(|r| r.child).collect();
         let result = self.acknowledge(proposal, ack, limit);
         let effect = match result {
             PollAckResult::Duplicate | PollAckResult::Capacity => {
                 // FZp.A04 always invokes 16P.A04, even after a failed hide.
+                changed = Some(ack.child);
                 let effect = views.hide(ack.child);
                 self.rows.retain(|r| {
                     r.child != Some(ack.child) || r.option.source != PollOptionSource::Pending
@@ -191,6 +210,7 @@ impl PollOptionSnapshot<'_> {
                 // Cw9 0608..0614, 0660..066c calls A02 on a loaded old child.
                 match children[i] {
                     Some(id) if views.persisted.contains_key(&id) => {
+                        changed = Some(id);
                         if displacement_property >= 1 {
                             views.hide(id)
                         } else {
@@ -210,7 +230,7 @@ impl PollOptionSnapshot<'_> {
             }
             _ => PollChildVisibility::Unchanged,
         };
-        (result, effect)
+        (result, effect, changed)
     }
 
     /// Reconcile a validated own acknowledgement against this poll. Supply
@@ -550,5 +570,48 @@ mod tests {
         assert_eq!(s.rows[1].option.source, Pending);
         assert_eq!(s.selected, [1, 9, 1]);
         assert_eq!(s.delivered, [9, 1]);
+    }
+    #[test]
+    fn hidden_preview_only_updates_matching_slots() {
+        use crate::model::preview::{PreviewPointer, PreviewQuery, PreviewRow};
+        for (hidden, property) in [(41, 1), (42, 0)] {
+            let (p, mut a, mut s) = fixture();
+            if hidden == 42 {
+                a.time_ms = 201;
+            }
+            let mut views = PollMessageViews {
+                preview: [Some(hidden), Some(99)],
+                ..Default::default()
+            };
+            views
+                .persisted
+                .extend([(41, None), (42, None), (70, Some(100))]);
+            let rows = [hidden, 70, 99].map(|id| PreviewRow {
+                id,
+                sort: if id == 99 { 3 } else { id },
+                ..Default::default()
+            });
+            let q = PreviewQuery {
+                rows: &rows,
+                now: 0,
+                extended: false,
+                mode_nine_fallback: false,
+            };
+            let (_, effect, updates) =
+                s.acknowledge_with_preview(&p, a, 1, &mut views, property, q);
+            assert_eq!(
+                effect,
+                PollChildVisibility::Hidden {
+                    refresh_preview: true
+                }
+            );
+            assert_eq!(updates, [Some(PreviewPointer { id: 99, sort: 3 }), None]);
+            assert_eq!(views.preview, [Some(99); 2]);
+            assert_eq!(
+                s.acknowledge_with_preview(&p, a, 1, &mut views, property, q)
+                    .2,
+                [None; 2]
+            );
+        }
     }
 }
