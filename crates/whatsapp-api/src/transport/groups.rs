@@ -27,11 +27,13 @@ pub use details::GroupReplyDetails;
 pub use growth::GrowthLock;
 pub use links::suggested_groups_request;
 mod settings;
+mod suggestions;
 pub use community::{
     Community, CommunityChild, CommunityIndex, LinkIssue, UnresolvedLink, communities,
 };
 pub use description::GroupDescription;
 pub use settings::{GroupSettings, HistoryShareMode};
+pub use suggestions::{apply_suggested_groups, prepare_suggested_groups, saved_suggested_groups};
 
 const XMLNS: &str = "w:g2";
 const INGESTED_PREFIX: &str = "groups-ingested:";

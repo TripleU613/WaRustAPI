@@ -1,0 +1,52 @@
+# APK-derived structural disassembly: LX/0iM;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A09(LLL) flags=0x11 registers=12
+  # full signature: LX/0iM;->A09(Ljava/lang/String;Ljava/lang/Class;)Lcom/google/common/collect/ImmutableList;
+  0000..0002 op=12 const/4 v8, #0x0
+  0002..0004 op=12 const/4 v7, #0x1
+  0004..0008 op=54 iget-object v0, v9, LX/0iM;->A00:Lorg/json/JSONObject;
+  0008..000e op=6e invoke-virtual {v0, v10}, Lorg/json/JSONObject;->optJSONArray(Ljava/lang/String;)Lorg/json/JSONArray;
+  000e..0010 op=0c move-result-object v6
+  0010..0014 op=39 if-nez v6, +0x4
+  0014..0016 op=12 const/4 v0, #0x0
+  0016..0018 op=11 return-object v0
+  0018..001c op=23 new-array v1, v7, [Ljava/lang/Class;
+  001c..0020 op=1c const-class v0, Lorg/json/JSONObject;
+  0020..0024 op=4d aput-object v0, v1, v8
+  0024..002a op=6e invoke-virtual {v11, v1}, Ljava/lang/Class;->getConstructor([Ljava/lang/Class;)Ljava/lang/reflect/Constructor;
+  002a..002c op=0c move-result-object v5
+  002c..0030 op=22 new-instance v4, Lcom/google/common/collect/ImmutableList$Builder;
+  0030..0036 op=70 invoke-direct {v4}, Lcom/google/common/collect/ImmutableList$Builder;-><init>()V
+  0036..003c op=6e invoke-virtual {v6}, Lorg/json/JSONArray;->length()I
+  003c..003e op=0a move-result v3
+  003e..0040 op=12 const/4 v2, #0x0
+  0040..0044 op=35 if-ge v2, v3, +0x16
+  0044..004a op=6e invoke-virtual {v6, v2}, Lorg/json/JSONArray;->optJSONObject(I)Lorg/json/JSONObject;
+  004a..004c op=0c move-result-object v1
+  004c..0050 op=38 if-eqz v1, +0xd
+  0050..0054 op=23 new-array v0, v7, [Ljava/lang/Object;
+  0054..0058 op=4d aput-object v1, v0, v8
+  0058..005e op=6e invoke-virtual {v5, v0}, Ljava/lang/reflect/Constructor;->newInstance([Ljava/lang/Object;)Ljava/lang/Object;
+  005e..0060 op=0c move-result-object v0
+  0060..0066 op=6e invoke-virtual {v4, v0}, Lcom/google/common/collect/ImmutableList$Builder;->add(Ljava/lang/Object;)Lcom/google/common/collect/ImmutableList$Builder;
+  0066..006a op=d8 add-int/lit8 v2, v2, #0x1
+  006a..006c op=28 goto -0x15
+  006c..0072 op=6e invoke-virtual {v4}, Lcom/google/common/collect/ImmutableList$Builder;->build()Lcom/google/common/collect/ImmutableList;
+  0072..0074 op=0c move-result-object v0
+  0074..0076 op=11 return-object v0
+  0076..007c op=71 invoke-static {}, Lcom/google/common/collect/ImmutableList;->of()Lcom/google/common/collect/ImmutableList;
+  007c..007e op=0c move-result-object v0
+  007e..0080 op=11 return-object v0
+  # exception table: 3 try range(s)
+  # catch Ljava/lang/NoSuchMethodException; code_units 000c..0028 -> 003b
+  # catch Ljava/lang/IllegalAccessException; code_units 000c..0028 -> 003b
+  # catch Ljava/lang/InstantiationException; code_units 0028..0033 -> 0033
+  # catch Ljava/lang/reflect/InvocationTargetException; code_units 0028..0033 -> 0033
+  # catch Ljava/lang/NoSuchMethodException; code_units 0028..0033 -> 003b
+  # catch Ljava/lang/IllegalAccessException; code_units 0028..0033 -> 003b
+  # catch Ljava/lang/NoSuchMethodException; code_units 0036..003b -> 003b
+  # catch Ljava/lang/IllegalAccessException; code_units 0036..003b -> 003b
+.end method

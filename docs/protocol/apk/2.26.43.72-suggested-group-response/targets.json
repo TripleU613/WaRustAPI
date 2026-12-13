@@ -1,0 +1,158 @@
+{
+  "array": {
+    "class": "LX/0iM;",
+    "file": "array.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A09",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/mex/suggestions.rs"
+    ]
+  },
+  "boolean": {
+    "class": "LX/0iM;",
+    "file": "boolean.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0G",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/mex/suggestions.rs"
+    ]
+  },
+  "commit": {
+    "class": "LX/3Zc;",
+    "file": "commit.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A00",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/mex/suggestions.rs"
+    ]
+  },
+  "creator": {
+    "class": "LX/0Dj;",
+    "file": "creator.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A01",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/mex/suggestions.rs"
+    ]
+  },
+  "edges": {
+    "class": "LX/0iM;",
+    "file": "edges.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0A",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/mex/suggestions.rs"
+    ]
+  },
+  "equality": {
+    "class": "LX/3G4;",
+    "file": "equality.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "equals",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/mex/suggestions.rs"
+    ]
+  },
+  "group": {
+    "class": "LX/1bd;",
+    "file": "group.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A01",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/mex/suggestions.rs"
+    ]
+  },
+  "model": {
+    "class": "LX/3G4;",
+    "file": "model.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "<init>",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/mex/suggestions.rs"
+    ]
+  },
+  "nullable-string": {
+    "class": "LX/0iM;",
+    "file": "nullable-string.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0E",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/mex/suggestions.rs"
+    ]
+  },
+  "object": {
+    "class": "LX/0iM;",
+    "file": "object.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A04",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/mex/suggestions.rs"
+    ]
+  },
+  "required": {
+    "class": "LX/0iM;",
+    "file": "required.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A05",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/mex/suggestions.rs"
+    ]
+  },
+  "string": {
+    "class": "LX/0iM;",
+    "file": "string.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0F",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/mex/suggestions.rs"
+    ]
+  },
+  "time": {
+    "class": "LX/2LC;",
+    "file": "time.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A08",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/mex/suggestions.rs"
+    ]
+  }
+}

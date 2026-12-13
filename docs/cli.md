@@ -362,6 +362,18 @@ Inspect saved community links offline. JSON includes group JIDs
 Usage: whatsapp-cli group communities [OPTIONS]...
 ```
 
+## whatsapp-cli group suggestions
+
+Count saved group suggestions offline. JSON includes private metadata
+
+```
+Usage: whatsapp-cli group suggestions [OPTIONS]...
+```
+
+| Flag | Value | Required | Default | Env | Values | Help |
+|------|-------|----------|---------|-----|--------|------|
+|  | PARENT | yes |  |  |  | Parent community group JID |
+
 ## whatsapp-cli group own-lid
 
 Inspect whether our saved own LID is known (offline, redacted)

@@ -17,9 +17,11 @@ mod ordered_json;
 mod participant_address;
 mod participant_storage;
 mod participants;
+mod suggestions;
 pub use participant_address::{ParticipantAddress, ParticipantAddressKind};
 pub use participant_storage::{ParticipantStorageMetadata, participant_storage_metadata};
 pub use participants::{GroupParticipant, GroupParticipantMap};
+pub use suggestions::SuggestedGroup;
 
 /// APK participant-list scalar fields, before member/type/JID validation.
 /// Join values can disclose private timing, so Debug hides all values.

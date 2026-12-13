@@ -1,3 +1,5 @@
+**Suggested group results (2026-12-13, offline).** Prepare and correlate JSON MEX suggestions against the saved account and both community snapshots. `group suggestions <PARENT>` counts the last accepted result. JSON includes private metadata. [Evidence and limits](docs/protocol/groups.md#suggested-group-results)
+
 **Community admin parent state (2026-12-13, offline).** Self promotion resets the parent dialog flag. Eligible self demotion records a suggested-groups hint. The offline request builder checks current parent policy and the announcement link. [Evidence and limits](docs/protocol/groups.md#community-admin-parent-state)
 
 **Community admin notices (2026-12-13, offline).** `events --summary` reports `community_admin_notice` for announcement-group promotions and visible demotions. The journal preserves the original visibility decision on replay. [Evidence and limits](docs/protocol/groups.md#community-admin-notices)

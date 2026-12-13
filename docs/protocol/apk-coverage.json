@@ -88,8 +88,8 @@
     },
     {
       "apk_sha256": "887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e",
-      "bundles": 110,
-      "topics": 809,
+      "bundles": 111,
+      "topics": 822,
       "version": "2.26.43.72"
     }
   ],
@@ -236,6 +236,7 @@
       "crates/whatsapp-api/src/transport/mex/participant_address.rs": 16,
       "crates/whatsapp-api/src/transport/mex/participant_storage.rs": 7,
       "crates/whatsapp-api/src/transport/mex/participants.rs": 43,
+      "crates/whatsapp-api/src/transport/mex/suggestions.rs": 13,
       "crates/whatsapp-api/src/transport/noise.rs": 2,
       "crates/whatsapp-api/src/transport/notifications.rs": 104,
       "crates/whatsapp-api/src/transport/outgoing.rs": 138,
@@ -265,7 +266,7 @@
     },
     "missing": [],
     "scope": "crates/whatsapp-api/src/**/*.rs excluding generated proto code",
-    "total": 255,
+    "total": 257,
     "uncited": [
       "crates/whatsapp-api/src/binary/mod.rs",
       "crates/whatsapp-api/src/capabilities.rs",
@@ -332,6 +333,7 @@
       "crates/whatsapp-api/src/transport/ban_appeal.rs",
       "crates/whatsapp-api/src/transport/blocklist.rs",
       "crates/whatsapp-api/src/transport/chat_clear.rs",
+      "crates/whatsapp-api/src/transport/groups/suggestions.rs",
       "crates/whatsapp-api/src/transport/history_notice.rs",
       "crates/whatsapp-api/src/transport/identity_notifications/guard.rs",
       "crates/whatsapp-api/src/transport/image_download.rs",
@@ -366,7 +368,7 @@
   },
   "source": "docs/protocol/apk/*/{manifest,targets}.json only; REA records are accounted separately in rea; unexported APK code is outside this report",
   "topics": {
-    "multi_release": 26,
+    "multi_release": 27,
     "multi_release_topics": [
       {
         "releases": [
@@ -374,6 +376,13 @@
           "2.26.37.71"
         ],
         "topic": "certificate-root"
+      },
+      {
+        "releases": [
+          "2.26.37.71",
+          "2.26.43.72"
+        ],
+        "topic": "creator"
       },
       {
         "releases": [
@@ -551,6 +560,6 @@
         "topic": "writer"
       }
     ],
-    "total": 2709
+    "total": 2717
   }
 }

@@ -4188,6 +4188,43 @@ observation, never permission to transmit.
 demotion, snapshot refresh, unlinked hint refusal, exact query variables
 and an empty action queue.
 
-**Unknown.** Live transport selection, suggestion response application,
+**Unknown.** Live transport selection,
 dialog acknowledgement by the UI and policy-change system messages remain
 unverified.
+
+## Suggested group results
+
+**Confirmed in Android 2.26.43.72.** [GetSuggestedGroupsGraphQlHandler.A00](apk/2.26.43.72-community-admin-effects/suggestions.txt)
+0132..0164 checks the Java UTF-16 hash of the group type against
+`0xc3e26f86`. The spelling is unknown. The test uses a synthetic hash
+preimage. [0iM.A05](apk/2.26.43.72-suggested-group-response/required.txt)
+requires sub_group_suggestions and each node and creator object.
+[A0A](apk/2.26.43.72-suggested-group-response/edges.txt) and
+[A09](apk/2.26.43.72-suggested-group-response/array.txt) project missing
+arrays as empty and skip nonobject edges. The handler builds
+[3G4](apk/2.26.43.72-suggested-group-response/model.txt) rows in edge order,
+using [2LC.A08](apk/2.26.43.72-suggested-group-response/time.txt) for
+creation time and [0iM.A0G](apk/2.26.43.72-suggested-group-response/boolean.txt)
+for existing and hidden flags. [Manager.A06](apk/2.26.43.72-community-admin-effects/apply.txt)
+compares sets and updates parent-scoped storage.
+
+**Inferred Rust mapping.** `MexJsonResponse::suggested_groups` projects the
+ordered list. `groups::prepare_suggested_groups` creates a fresh offline IQ
+and replaces the pending ID for the parent. It sends nothing. Supply an
+authenticated result to `groups::apply_suggested_groups`. An unchanged
+account fingerprint, ID and both snapshots are required. The encrypted
+checkpoint preserves edge order and duplicates. Storage requires an
+explicit array with no discarded edges and no server errors. Saving and
+consuming the pending ID share one transaction.
+
+`group suggestions <PARENT>` prints a count. With `--json`, the historical
+result includes private addresses and labels. Null means no accepted result
+for this account. An empty array means an accepted empty list. Reading does
+not join groups, change the roster or dispatch any requests.
+
+**Offline tested.** Restart, stale and superseded queries, duplicate replies,
+invalid required fields, integer conversion, explicit empty replacement and
+preservation of a previous result after a malformed reply.
+
+**Unknown.** Live transport, Android set ordering and the native suggestion
+change indicator remain unverified.

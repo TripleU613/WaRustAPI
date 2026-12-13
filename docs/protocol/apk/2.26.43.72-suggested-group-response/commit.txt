@@ -1,0 +1,121 @@
+# APK-derived structural disassembly: LX/3Zc;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A00(LL) flags=0x11 registers=28
+  # full signature: LX/3Zc;->A00(LX/1bc;)Ljava/util/ArrayList;
+  0000..0002 op=12 const/4 v1, #0x0
+  0002..0006 op=08 move-object/from16 v0, v26
+  0006..000a op=54 iget-object v0, v0, LX/3Zc;->A00:LX/0an;
+  000a..0010 op=6e invoke-virtual {v0}, LX/0Xp;->A06()LX/0aq;
+  0010..0012 op=0c move-result-object v3
+  0012..0016 op=54 iget-object v4, v3, LX/0aq;->A02:LX/0KU;
+  0016..001a op=1a const-string v2, "SELECT group_jid, parent_group_jid, subject, description, creator_jid, request_creation_time, participant_count, is_existing_group, is_hidden_subgroup FROM member_suggested_groups_v2 WHERE parent_group_jid = ? ORDER BY request_creation_time DESC "
+  001a..001e op=08 move-object/from16 v0, v27
+  001e..0024 op=71 invoke-static {v0, v1}, LX/2LD;->A1b(Lcom/whatsapp/infra/core/jid/Jid;I)[Ljava/lang/String;
+  0024..0026 op=0c move-result-object v1
+  0026..002a op=1a const-string v0, "GET_GROUP_SUGGESTIONS_BY_PARENT_GROUP_JID"
+  002a..0030 op=6e invoke-virtual {v4, v2, v0, v1}, LX/0KU;->A0A(Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;)Landroid/database/Cursor;
+  0030..0032 op=0c move-result-object v2
+  0032..0036 op=1a const-string v0, "group_jid"
+  0036..003c op=72 invoke-interface {v2, v0}, Landroid/database/Cursor;->getColumnIndexOrThrow(Ljava/lang/String;)I
+  003c..003e op=0a move-result v13
+  003e..0042 op=1a const-string v0, "parent_group_jid"
+  0042..0048 op=72 invoke-interface {v2, v0}, Landroid/database/Cursor;->getColumnIndexOrThrow(Ljava/lang/String;)I
+  0048..004a op=0a move-result v12
+  004a..004e op=1a const-string v0, "subject"
+  004e..0054 op=72 invoke-interface {v2, v0}, Landroid/database/Cursor;->getColumnIndexOrThrow(Ljava/lang/String;)I
+  0054..0056 op=0a move-result v11
+  0056..005a op=1a const-string v0, "description"
+  005a..0060 op=72 invoke-interface {v2, v0}, Landroid/database/Cursor;->getColumnIndexOrThrow(Ljava/lang/String;)I
+  0060..0062 op=0a move-result v10
+  0062..0066 op=1a const-string v0, "creator_jid"
+  0066..006c op=72 invoke-interface {v2, v0}, Landroid/database/Cursor;->getColumnIndexOrThrow(Ljava/lang/String;)I
+  006c..006e op=0a move-result v9
+  006e..0072 op=1a const-string v0, "request_creation_time"
+  0072..0078 op=72 invoke-interface {v2, v0}, Landroid/database/Cursor;->getColumnIndexOrThrow(Ljava/lang/String;)I
+  0078..007a op=0a move-result v8
+  007a..007e op=1a const-string v0, "participant_count"
+  007e..0084 op=72 invoke-interface {v2, v0}, Landroid/database/Cursor;->getColumnIndexOrThrow(Ljava/lang/String;)I
+  0084..0086 op=0a move-result v7
+  0086..008a op=1a const-string v0, "is_existing_group"
+  008a..0090 op=72 invoke-interface {v2, v0}, Landroid/database/Cursor;->getColumnIndexOrThrow(Ljava/lang/String;)I
+  0090..0092 op=0a move-result v4
+  0092..0096 op=1a const-string v0, "is_hidden_subgroup"
+  0096..009c op=72 invoke-interface {v2, v0}, Landroid/database/Cursor;->getColumnIndexOrThrow(Ljava/lang/String;)I
+  009c..009e op=0a move-result v1
+  009e..00a4 op=72 invoke-interface {v2}, Landroid/database/Cursor;->getCount()I
+  00a4..00a6 op=0a move-result v5
+  00a6..00aa op=22 new-instance v0, Ljava/util/ArrayList;
+  00aa..00b0 op=70 invoke-direct {v0, v5}, Ljava/util/ArrayList;-><init>(I)V
+  00b0..00b2 op=12 const/4 v5, #0xff (-1)
+  00b2..00b8 op=72 invoke-interface {v2, v5}, Landroid/database/Cursor;->moveToPosition(I)Z
+  00b8..00be op=72 invoke-interface {v2}, Landroid/database/Cursor;->isBeforeFirst()Z
+  00be..00c0 op=0a move-result v5
+  00c0..00c4 op=38 if-eqz v5, +0x9
+  00c4..00ca op=72 invoke-interface {v2}, Landroid/database/Cursor;->moveToFirst()Z
+  00ca..00cc op=0a move-result v5
+  00cc..00d0 op=39 if-nez v5, +0x3
+  00d0..00d2 op=28 goto +0x4f
+  00d2..00d8 op=72 invoke-interface {v2}, Landroid/database/Cursor;->isAfterLast()Z
+  00d8..00da op=0a move-result v5
+  00da..00de op=38 if-eqz v5, +0x3
+  00de..00e0 op=28 goto +0x48
+  00e0..00e4 op=62 sget-object v5, LX/1bc;->A01:LX/1bd;
+  00e4..00ea op=72 invoke-interface {v2, v12}, Landroid/database/Cursor;->getString(I)Ljava/lang/String;
+  00ea..00ec op=0c move-result-object v5
+  00ec..00f2 op=71 invoke-static {v5}, LX/1bd;->A01(Ljava/lang/String;)LX/1bc;
+  00f2..00f4 op=0c move-result-object v15
+  00f4..00fa op=72 invoke-interface {v2, v13}, Landroid/database/Cursor;->getString(I)Ljava/lang/String;
+  00fa..00fc op=0c move-result-object v5
+  00fc..0102 op=71 invoke-static {v5}, LX/1bd;->A01(Ljava/lang/String;)LX/1bc;
+  0102..0104 op=0c move-result-object v16
+  0104..010a op=72 invoke-interface {v2, v11}, Landroid/database/Cursor;->getString(I)Ljava/lang/String;
+  010a..010c op=0c move-result-object v18
+  010c..0112 op=72 invoke-interface {v2, v10}, Landroid/database/Cursor;->getString(I)Ljava/lang/String;
+  0112..0114 op=0c move-result-object v19
+  0114..0118 op=62 sget-object v5, Lcom/whatsapp/infra/core/jid/UserJid;->Companion:LX/0Dj;
+  0118..011e op=72 invoke-interface {v2, v9}, Landroid/database/Cursor;->getString(I)Ljava/lang/String;
+  011e..0120 op=0c move-result-object v5
+  0120..0126 op=71 invoke-static {v5}, LX/0Dj;->A01(Ljava/lang/String;)Lcom/whatsapp/infra/core/jid/UserJid;
+  0126..0128 op=0c move-result-object v17
+  0128..012e op=72 invoke-interface {v2, v8}, Landroid/database/Cursor;->getLong(I)J
+  012e..0130 op=0b move-result-wide v20
+  0130..0136 op=72 invoke-interface {v2, v7}, Landroid/database/Cursor;->getLong(I)J
+  0136..0138 op=0b move-result-wide v22
+  0138..013e op=72 invoke-interface {v2, v4}, Landroid/database/Cursor;->getInt(I)I
+  013e..0140 op=0a move-result v6
+  0140..0142 op=12 const/4 v5, #0x1
+  0142..0148 op=71 invoke-static {v6, v5}, LX/2L9;->A1O(II)Z
+  0148..014a op=0a move-result v24
+  014a..0150 op=71 invoke-static {v2, v1}, LX/0MQ;->A06(Landroid/database/Cursor;I)Z
+  0150..0152 op=0a move-result v25
+  0152..0156 op=22 new-instance v14, LX/3G4;
+  0156..015c op=76 invoke-direct/range {v14..v25}, LX/3G4;-><init>(LX/1bc;LX/1bc;Lcom/whatsapp/infra/core/jid/UserJid;Ljava/lang/String;Ljava/lang/String;JJZZ)V
+  015c..0162 op=6e invoke-virtual {v0, v14}, Ljava/util/AbstractCollection;->add(Ljava/lang/Object;)Z
+  0162..0168 op=72 invoke-interface {v2}, Landroid/database/Cursor;->moveToNext()Z
+  0168..016a op=0a move-result v5
+  016a..016e op=39 if-nez v5, -0x45
+  016e..0174 op=72 invoke-interface {v2}, Landroid/database/Cursor;->close()V
+  0174..017a op=6e invoke-virtual {v3}, LX/0aq;->close()V
+  017a..017c op=11 return-object v0
+  017c..017e op=0d move-exception v1
+  017e..0180 op=27 throw v1
+  0180..0182 op=0d move-exception v0
+  0182..0188 op=71 invoke-static {v2, v1}, LX/08N;->A00(Ljava/io/Closeable;Ljava/lang/Throwable;)V
+  0188..018a op=27 throw v0
+  018a..018c op=0d move-exception v1
+  018c..018e op=27 throw v1
+  018e..0190 op=0d move-exception v0
+  0190..0196 op=71 invoke-static {v3, v1}, LX/08N;->A00(Ljava/io/Closeable;Ljava/lang/Throwable;)V
+  0196..0198 op=27 throw v0
+  # exception table: 7 try range(s)
+  # catch <all> code_units 0009..0019 -> 00c5
+  # catch <all> code_units 0019..009f -> 00be
+  # catch <all> code_units 00a5..00b7 -> 00be
+  # catch <all> code_units 00b7..00ba -> 00c5
+  # catch <all> code_units 00bf..00c0 -> 00c0
+  # catch <all> code_units 00c1..00c5 -> 00c5
+  # catch <all> code_units 00c6..00c7 -> 00c7
+.end method

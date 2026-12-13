@@ -1065,6 +1065,12 @@ enum GroupCmd {
     /// Inspect saved community links offline. JSON includes group JIDs.
     Communities,
 
+    /// Count saved group suggestions offline. JSON includes private metadata.
+    Suggestions {
+        /// Parent community group JID.
+        parent: String,
+    },
+
     /// Inspect whether our saved own LID is known (offline, redacted).
     OwnLid,
 

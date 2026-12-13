@@ -77,7 +77,7 @@ impl std::fmt::Debug for GroupParticipantMap {
 // with no String.equals guards. Actual server typename spellings are unknown.
 const BOT_MODEL_HASH: u32 = 0xc745_b457;
 const USER_MODEL_HASH: u32 = 0x2179_873b;
-fn java_hash(text: &str) -> u32 {
+pub(super) fn java_hash(text: &str) -> u32 {
     text.encode_utf16().fold(0u32, |v, unit| {
         v.wrapping_mul(31).wrapping_add(u32::from(unit))
     })

@@ -1,0 +1,56 @@
+# APK-derived structural disassembly: LX/3G4;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method equals(ZL) flags=0x1 registers=9
+  # full signature: LX/3G4;->equals(Ljava/lang/Object;)Z
+  0000..0002 op=12 const/4 v6, #0x1
+  0002..0006 op=32 if-eq v7, v8, +0x58
+  0006..000a op=20 instance-of v0, v8, LX/3G4;
+  000a..000c op=12 const/4 v5, #0x0
+  000c..0010 op=38 if-eqz v0, +0x52
+  0010..0014 op=1f check-cast v8, LX/3G4;
+  0014..0018 op=54 iget-object v1, v7, LX/3G4;->A03:LX/1bc;
+  0018..001c op=54 iget-object v0, v8, LX/3G4;->A03:LX/1bc;
+  001c..0022 op=71 invoke-static {v1, v0}, LX/00l;->areEqual(Ljava/lang/Object;Ljava/lang/Object;)Z
+  0022..0024 op=0a move-result v0
+  0024..0028 op=38 if-eqz v0, +0x46
+  0028..002c op=54 iget-object v1, v7, LX/3G4;->A02:LX/1bc;
+  002c..0030 op=54 iget-object v0, v8, LX/3G4;->A02:LX/1bc;
+  0030..0036 op=71 invoke-static {v1, v0}, LX/00l;->areEqual(Ljava/lang/Object;Ljava/lang/Object;)Z
+  0036..0038 op=0a move-result v0
+  0038..003c op=38 if-eqz v0, +0x3c
+  003c..0040 op=54 iget-object v1, v7, LX/3G4;->A06:Ljava/lang/String;
+  0040..0044 op=54 iget-object v0, v8, LX/3G4;->A06:Ljava/lang/String;
+  0044..004a op=71 invoke-static {v1, v0}, LX/00l;->areEqual(Ljava/lang/Object;Ljava/lang/Object;)Z
+  004a..004c op=0a move-result v0
+  004c..0050 op=38 if-eqz v0, +0x32
+  0050..0054 op=54 iget-object v1, v7, LX/3G4;->A05:Ljava/lang/String;
+  0054..0058 op=54 iget-object v0, v8, LX/3G4;->A05:Ljava/lang/String;
+  0058..005e op=71 invoke-static {v1, v0}, LX/00l;->areEqual(Ljava/lang/Object;Ljava/lang/Object;)Z
+  005e..0060 op=0a move-result v0
+  0060..0064 op=38 if-eqz v0, +0x28
+  0064..0068 op=54 iget-object v1, v7, LX/3G4;->A04:Lcom/whatsapp/infra/core/jid/UserJid;
+  0068..006c op=54 iget-object v0, v8, LX/3G4;->A04:Lcom/whatsapp/infra/core/jid/UserJid;
+  006c..0072 op=71 invoke-static {v1, v0}, LX/00l;->areEqual(Ljava/lang/Object;Ljava/lang/Object;)Z
+  0072..0074 op=0a move-result v0
+  0074..0078 op=38 if-eqz v0, +0x1e
+  0078..007c op=53 iget-wide v3, v7, LX/3G4;->A00:J
+  007c..0080 op=53 iget-wide v1, v8, LX/3G4;->A00:J
+  0080..0084 op=31 cmp-long v0, v3, v1
+  0084..0088 op=39 if-nez v0, +0x16
+  0088..008c op=53 iget-wide v3, v7, LX/3G4;->A01:J
+  008c..0090 op=53 iget-wide v1, v8, LX/3G4;->A01:J
+  0090..0094 op=31 cmp-long v0, v3, v1
+  0094..0098 op=39 if-nez v0, +0xe
+  0098..009c op=55 iget-boolean v1, v7, LX/3G4;->A07:Z
+  009c..00a0 op=55 iget-boolean v0, v8, LX/3G4;->A07:Z
+  00a0..00a4 op=33 if-ne v1, v0, +0x8
+  00a4..00a8 op=55 iget-boolean v1, v7, LX/3G4;->A08:Z
+  00a8..00ac op=55 iget-boolean v0, v8, LX/3G4;->A08:Z
+  00ac..00b0 op=32 if-eq v1, v0, +0x3
+  00b0..00b2 op=0f return v5
+  00b2..00b4 op=0f return v6
+  # exception table: 0 try range(s)
+.end method

@@ -1,0 +1,70 @@
+{
+  "array.txt": {
+    "bytes": 3319,
+    "sha256": "cb627cc4be7037ed1a031d235353930b81d31348d00136fa413e4cb3e54c524f"
+  },
+  "boolean.txt": {
+    "bytes": 913,
+    "sha256": "d037b0a00749c222d8424ebc647216113023602d80992cac187242c14b48bcdd"
+  },
+  "commit.txt": {
+    "bytes": 7541,
+    "sha256": "1afb5ee2fac051c56fffdd5ca25199cee6f48877f978fcad0fcf52dc1b8cd3a5"
+  },
+  "creator.txt": {
+    "bytes": 1110,
+    "sha256": "8586945407e4f8fe8609e42fc20752189659088ab28f5e27cc92dfcc22a9ad4c"
+  },
+  "edges.txt": {
+    "bytes": 982,
+    "sha256": "0ca2af1247bed8e62f511542e27480553edb84ab1accb0b4507a42f50272e33f"
+  },
+  "equality.txt": {
+    "bytes": 2939,
+    "sha256": "29013cb2191e9c4afc5cee2827685e59a205bb76d4ca11728fb9f274bccf31ce"
+  },
+  "group.txt": {
+    "bytes": 1020,
+    "sha256": "43f2e7c8ed88cb5b1ed216a3d4d59550f11da63fc5052d4d1fbeb1ac2a993c9e"
+  },
+  "inventory.json": {
+    "bytes": 2741,
+    "sha256": "362fcbfe5a062331bf8c4ee4c0eb6b616ee57b7a34d020c1a8b631aa9740a13a"
+  },
+  "manifest.json": {
+    "bytes": 1000,
+    "sha256": "af9eafff8b7060c2d4513d4adb98ec0d35c98c8b86dcf2b4ab47a31ae8fd25ef"
+  },
+  "model.txt": {
+    "bytes": 1401,
+    "sha256": "e7e4785b5ecd2a842384ff8e32245ad8dedf84440024b99a52473726340634e0"
+  },
+  "nullable-string.txt": {
+    "bytes": 952,
+    "sha256": "c30403998a8f195257096ec26bb03c9c38d1aa5a9dd98605e77dfa6f37078253"
+  },
+  "object.txt": {
+    "bytes": 1997,
+    "sha256": "d78b4087bc30c9a8cedbc1aba43c94964ba3a0bb69e2550d42cd6575a888dc59"
+  },
+  "required.txt": {
+    "bytes": 941,
+    "sha256": "6383c6a1739ff504d9d5f69657391c2487e9b592b8f87a5b7546d991cc695e5e"
+  },
+  "string.txt": {
+    "bytes": 789,
+    "sha256": "f0ff906c6d4d550009fa7f59dcb0659b1d0b2b85a3e169e54e5a3d54b72e8069"
+  },
+  "targets.json": {
+    "bytes": 4109,
+    "sha256": "eba52ed3499a3e7b45926efcd162b5bd5ab56c3460710d5f33b2bf63a20ad802"
+  },
+  "time.txt": {
+    "bytes": 737,
+    "sha256": "11ff809f3e7c8e0987a52a6e68ab5f0225cd17b4dbfd740a3445304e9c36784b"
+  },
+  "tokens.json": {
+    "bytes": 23020,
+    "sha256": "eb23b56ce46354e68e6c09f38d69e568e8c3a7c012bc02450e15454531cb002a"
+  }
+}

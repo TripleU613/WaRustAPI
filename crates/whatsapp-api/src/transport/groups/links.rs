@@ -348,37 +348,62 @@ pub fn suggested_groups_request(
 ) -> Result<Option<Node>> {
     parent.require_group_id()?;
     store.read(|tx| {
-        let Some(row) = super::get_in(tx, parent)? else {
+        let Some((row, child)) = suggestion_context(parent, |jid| {
+            tx.get_json(Table::Checkpoints, key(jid).as_bytes(), 1)
+        })?
+        else {
             return Ok(None);
         };
-        let Some(hint) = row.suggested_groups_hint.as_deref() else {
-            return Ok(None);
-        };
-        if row.jid != parent.to_string()
-            || row.group_type != Some(GroupType::Parent)
-            || row.deactivation.is_some()
-            || row
-                .settings
-                .is_none_or(|s| s.allow_non_admin_sub_group_creation)
-            || !super::community::valid(hint)
-            || hint == row.jid
-        {
-            return Ok(None);
-        }
-        let Some(child) = super::get_in(tx, &Jid::parse(hint)?)? else {
-            return Ok(None);
-        };
-        if child.jid != hint
-            || child.group_type != Some(GroupType::DefaultSubgroup)
-            || child.deactivation.is_some()
-            || child.linked_parent.as_deref() != Some(&row.jid)
-        {
-            return Ok(None);
-        }
-        // 2.26.43.72 GetSuggestedGroupsGraphQlHandler.A00 00a8..00f4
-        // and QuerySuggestedGroups.doc_id in persisted-ids.json.
-        super::super::mex::group_query(iq_id,"26012055225051917",serde_json::json!({
-            "group_input":{"group_id":row.jid,"sub_group_hint":hint,"query_context":"INTERACTIVE"}
-        })).map(Some)
+        suggestion_query(&row, &child, iq_id).map(Some)
     })
+}
+
+pub(super) fn suggestion_context(
+    parent: &Jid,
+    lookup: impl Fn(&str) -> Result<Option<GroupSnapshot>>,
+) -> Result<Option<(GroupSnapshot, GroupSnapshot)>> {
+    let Some(row) = lookup(&parent.to_string())? else {
+        return Ok(None);
+    };
+    let Some(hint) = row.suggested_groups_hint.as_deref() else {
+        return Ok(None);
+    };
+    if row.jid != parent.to_string()
+        || row.group_type != Some(GroupType::Parent)
+        || row.deactivation.is_some()
+        || row
+            .settings
+            .is_none_or(|s| s.allow_non_admin_sub_group_creation)
+        || !super::community::valid(hint)
+        || hint == row.jid
+    {
+        return Ok(None);
+    }
+    let Some(child) = lookup(hint)? else {
+        return Ok(None);
+    };
+    if child.jid != hint
+        || child.group_type != Some(GroupType::DefaultSubgroup)
+        || child.deactivation.is_some()
+        || child.linked_parent.as_deref() != Some(&row.jid)
+    {
+        return Ok(None);
+    }
+    Ok(Some((row, child)))
+}
+
+pub(super) fn suggestion_query(
+    row: &GroupSnapshot,
+    child: &GroupSnapshot,
+    iq_id: &str,
+) -> Result<Node> {
+    // 2.26.43.72 GetSuggestedGroupsGraphQlHandler.A00 00a8..00f4
+    // and QuerySuggestedGroups.doc_id in persisted-ids.json.
+    super::super::mex::group_query(
+        iq_id,
+        "26012055225051917",
+        serde_json::json!({
+            "group_input":{"group_id":row.jid,"sub_group_hint":child.jid,"query_context":"INTERACTIVE"}
+        }),
+    )
 }

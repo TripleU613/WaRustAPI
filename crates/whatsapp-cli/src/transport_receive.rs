@@ -2691,6 +2691,21 @@ pub(super) fn group(cli: &super::Cli, cmd: &super::GroupCmd) -> Result<(), Error
             );
             Ok(())
         }
+        super::GroupCmd::Suggestions { parent } => {
+            let rows = groups::saved_suggested_groups(&store, &Jid::parse(parent)?)?;
+            if cli.json {
+                println!(
+                    "{}",
+                    serde_json::to_string_pretty(&rows)
+                        .map_err(|_| Error::invalid("group", "cannot encode suggestions"))?
+                );
+            } else if let Some(rows) = rows {
+                println!("{} saved suggestions", rows.len());
+            } else {
+                println!("No saved suggestion result");
+            }
+            Ok(())
+        }
         super::GroupCmd::Communities => {
             let index = groups::communities(&store)?;
             if cli.json {
