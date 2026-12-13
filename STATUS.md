@@ -1,3 +1,5 @@
+**Status scoring (2026-12-13, offline).** [Resolved Android forests](docs/protocol/status.md#per-tree-status-scores) now consume numeric and categorical previews. Local tests use synthetic trees. Device weights, boosts and final status ordering remain open.
+
 **Status channel counters (2026-12-13, offline).** [Cached newsletter data](docs/protocol/status.md#channel-cache-inputs) now supplies five optional counters for channel stories. The supplied privacy setting and property 30057 can remove personalized keys. Live cache production and model scores remain open.
 
 **Status chat lists (2026-12-13, offline).** [Frequent and recent positions, pinned chats and allow-list membership](docs/protocol/status.md#chat-list-positions) now follow separate group and direct lists. Resolved local keys are required. Final scores remain open.

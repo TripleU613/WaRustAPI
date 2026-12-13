@@ -1189,8 +1189,8 @@ is allowed. The selection also applies to the optional [categorical
 features](#categorical-status-inputs). Diagnostic inputs and the separately
 requested rates remain unfiltered. Omit the selection to skip both maps. The library also checks individual names with `allows`.
 
-**Unknown.** The caller supplies the device settings. Full per-story inputs and
-model evaluation remain open.
+**Unknown.** The caller supplies the device settings. Full per-story inputs and device
+weights remain open. [Per-tree scoring](#per-tree-status-scores) accepts a supplied model.
 
 ## Status activity inputs
 
@@ -1290,8 +1290,8 @@ and available story categories. The CLI limits countries to two ASCII letters
 and omits both story keys when a summary is unavailable. These are local
 input boundaries. Omitting viewer preserves the previous response.
 
-**Unknown.** The preview does not obtain account settings or evaluate the
-ranking model. Device results for incomplete summaries remain unverified.
+**Unknown.** The preview does not obtain account settings or device
+model weights. Device results for incomplete summaries remain unverified.
 
 ## Contact rank inputs
 
@@ -1388,4 +1388,66 @@ for ordinary integer, floating-point and decimal-string inputs. A supplied
 global personalization exclusion remains effective for every row.
 **Unknown.** Android's permissive JSON syntax, unusual numeric literals and
 address normalization outside this subset have no equivalence test. No
-live channel fetch or model evaluation is performed.
+live channel fetch is performed. Scoring requires a supplied forest.
+
+## Per-tree status scores
+
+**Confirmed in Android 2.26.43.72.** [I4h.AI5](apk/2.26.43.72-status-forest/rank.txt)
+0068–007e calls [I4j.AI0](apk/2.26.43.72-status-forest/score.txt) with Hex
+and reads the combined double from [I9M](apk/2.26.43.72-status-forest/result.txt).
+[HeC.A0C](apk/2.26.43.72-status-forest/model.txt) reads feature names, category
+dictionaries and separate categorical flags at 0060–012e. The per-tree
+path builds [I0X](apk/2.26.43.72-status-forest/node.txt) records and I0V
+at 08cc–090c. [HaK.A01](apk/2.26.43.72-status-forest/inputs.txt) orders
+values by feature name. A configured dictionary takes the string value
+and looks up its code. An absent label or unknown code leaves that input
+missing. Without a dictionary it looks up the numeric value.
+
+[I0X.A00](apk/2.26.43.72-status-forest/walk.txt) starts at node zero.
+A negative left child or missing feature or left slot makes the current
+node terminal. An [out-of-range feature](apk/2.26.43.72-status-forest/safe_index.txt)
+takes the missing branch. Numeric values below the split go left, with
+equality going right. The categorical branch uses the split as an integer
+index into adjacent offsets. Category membership goes right at 00c2.
+A nonmember goes left at 00ba. Missing values go left only when the
+node's default flag is true.
+
+[I0V.AI3](apk/2.26.43.72-status-forest/forest.txt) adds single-precision
+leaves to double accumulators in tree order. Scalar leaves update output
+zero. Vector leaves index a flat float array and contribute zero outside
+its bounds. [HaK.A00](apk/2.26.43.72-status-forest/transform.txt)
+adds the base score for objective 1. Other objectives apply the sigmoid
+to the raw sum plus the log odds of the base, substituting 0.5 for bases
+outside the open interval (0,1). [HaK construction](apk/2.26.43.72-status-forest/schema.txt)
+allocates at least one output. I4j.AI0 uses the name `score` for an empty
+output list. Without weights it [sums](apk/2.26.43.72-status-forest/sum.txt)
+the outputs. With weights it uses zero for missing entries.
+
+**Local implementation.** Add the following fields to a `status-cache-read`
+request with a valid source and blobs. This synthetic model splits on
+Android platform 2. Equality selects the right leaf, giving 2 + 0.25.
+
+```json
+{
+  "feature_selection": {"omit_personalised": false, "enabled_properties": []},
+  "viewer": {},
+  "forest": {
+    "features": ["platform"],
+    "feature_is_categorical": [false],
+    "outputs": [],
+    "base_scores": [0.25],
+    "objective": 1,
+    "trees": [
+      {"values": [2, 1, 2], "features": [0], "left": [1], "right": [2], "default_left": [true]}
+    ]
+  }
+}
+```
+
+Each result includes `prediction.outputs` in model order and a combined
+`prediction.score`. Input validation rejects reachable cycles, duplicate
+output names and nonfinite model values. The local format accepts resolved
+arrays, signed short indexes, integer category codes and float weights.
+**Unknown.** The reader does not import model files, run the compact forest
+path, apply boosting rules or reproduce final device ordering. There is no
+claim that the example uses production weights.

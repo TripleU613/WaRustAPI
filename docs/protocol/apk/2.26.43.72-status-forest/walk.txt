@@ -1,0 +1,86 @@
+# APK-derived structural disassembly: LX/I0X;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A00(ILLI) flags=0x19 registers=10
+  # full signature: LX/I0X;->A00(LX/I0X;[Ljava/lang/Number;I)I
+  0000..0004 op=54 iget-object v4, v7, LX/I0X;->A02:[F
+  0004..0006 op=21 array-length v0, v4
+  0006..000a op=34 if-lt v9, v0, +0x4
+  000a..000c op=12 const/4 v9, #0xff (-1)
+  000c..000e op=0f return v9
+  000e..0012 op=54 iget-object v1, v7, LX/I0X;->A07:[S
+  0012..0014 op=21 array-length v0, v1
+  0014..0018 op=35 if-ge v9, v0, -0x4
+  0018..001c op=54 iget-object v6, v7, LX/I0X;->A05:[S
+  001c..001e op=21 array-length v0, v6
+  001e..0022 op=35 if-ge v9, v0, -0x9
+  0022..0026 op=4a aget-short v0, v6, v9
+  0026..002a op=3a if-ltz v0, -0xd
+  002a..002e op=4a aget-short v2, v1, v9
+  002e..0034 op=71 invoke-static {v8, v2}, LX/08w;->A0J([Ljava/lang/Object;I)Ljava/lang/Object;
+  0034..0036 op=0c move-result-object v0
+  0036..003a op=1f check-cast v0, Ljava/lang/Number;
+  003a..003e op=38 if-eqz v0, +0x50
+  003e..0044 op=6e invoke-virtual {v0}, Ljava/lang/Number;->floatValue()F
+  0044..0046 op=0a move-result v3
+  0046..004c op=71 invoke-static {v3}, Ljava/lang/Float;->isNaN(F)Z
+  004c..004e op=0a move-result v0
+  004e..0052 op=39 if-nez v0, +0x46
+  0052..0056 op=54 iget-object v1, v7, LX/I0X;->A09:[Z
+  0056..005a op=3a if-ltz v2, +0x3b
+  005a..005c op=21 array-length v0, v1
+  005c..0060 op=35 if-ge v2, v0, +0x38
+  0060..0064 op=47 aget-boolean v0, v1, v2
+  0064..0066 op=12 const/4 v2, #0x1
+  0066..006a op=38 if-eqz v0, +0x33
+  006a..006c op=12 const/4 v0, #0x0
+  006c..0070 op=2e cmpg-float v0, v3, v0
+  0070..0074 op=3a if-ltz v0, +0x3e
+  0074..0078 op=15 const/high16 v0, #0x4b800000
+  0078..007c op=2d cmpl-float v0, v3, v0
+  007c..0080 op=3b if-gez v0, +0x38
+  0080..0084 op=44 aget v1, v4, v9
+  0084..0086 op=87 float-to-int v5, v1
+  0086..0088 op=82 int-to-float v0, v5
+  0088..008c op=2e cmpg-float v0, v1, v0
+  008c..0090 op=39 if-nez v0, +0x30
+  0090..0092 op=87 float-to-int v4, v3
+  0092..0096 op=54 iget-object v3, v7, LX/I0X;->A03:[I
+  0096..009a op=38 if-eqz v3, +0x2b
+  009a..009e op=54 iget-object v1, v7, LX/I0X;->A04:[I
+  009e..00a2 op=38 if-eqz v1, +0x27
+  00a2..00a6 op=3a if-ltz v5, +0x25
+  00a6..00a8 op=21 array-length v0, v1
+  00a8..00aa op=b1 sub-int/2addr v0, v2
+  00aa..00ae op=35 if-ge v5, v0, +0x21
+  00ae..00b2 op=44 aget v2, v1, v5
+  00b2..00b6 op=d8 add-int/lit8 v0, v5, #0x1
+  00b6..00ba op=44 aget v1, v1, v0
+  00ba..00be op=35 if-ge v2, v1, +0x19
+  00be..00c2 op=44 aget v0, v3, v2
+  00c2..00c6 op=32 if-eq v0, v4, +0x1e
+  00c6..00ca op=d8 add-int/lit8 v2, v2, #0x1
+  00ca..00cc op=28 goto -0x8
+  00cc..00d0 op=44 aget v0, v4, v9
+  00d0..00d4 op=2e cmpg-float v0, v3, v0
+  00d4..00d8 op=3b if-gez v0, +0x15
+  00d8..00da op=28 goto +0xa
+  00da..00de op=54 iget-object v1, v7, LX/I0X;->A08:[Z
+  00de..00e0 op=21 array-length v0, v1
+  00e0..00e4 op=35 if-ge v9, v0, +0xf
+  00e4..00e8 op=47 aget-boolean v0, v1, v9
+  00e8..00ec op=38 if-eqz v0, +0xb
+  00ec..00f0 op=4a aget-short v0, v6, v9
+  00f0..00f4 op=3a if-ltz v0, -0x72
+  00f4..00fa op=71 invoke-static {v7, v8, v0}, LX/I0X;->A00(LX/I0X;[Ljava/lang/Number;I)I
+  00fa..00fc op=0a move-result v9
+  00fc..00fe op=0f return v9
+  00fe..0102 op=54 iget-object v1, v7, LX/I0X;->A06:[S
+  0102..0104 op=21 array-length v0, v1
+  0104..0108 op=35 if-ge v9, v0, -0x7c
+  0108..010c op=4a aget-short v0, v1, v9
+  010c..010e op=28 goto -0xe
+  # exception table: 0 try range(s)
+.end method

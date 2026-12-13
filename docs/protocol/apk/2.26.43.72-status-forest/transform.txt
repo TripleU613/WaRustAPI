@@ -1,0 +1,44 @@
+# APK-derived structural disassembly: LX/HaK;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A00(DLDI) flags=0x19 registers=12
+  # full signature: LX/HaK;->A00(LX/HaK;DI)D
+  0000..0004 op=54 iget-object v0, v8, LX/HaK;->A03:[F
+  0004..0008 op=44 aget v0, v0, v11
+  0008..000a op=89 float-to-double v5, v0
+  000a..000e op=54 iget-object v0, v8, LX/HaK;->A01:Ljava/lang/Integer;
+  000e..0014 op=6e invoke-virtual {v0}, Ljava/lang/Number;->intValue()I
+  0014..0016 op=0a move-result v1
+  0016..0018 op=12 const/4 v0, #0x1
+  0018..001c op=16 const-wide/16 v7, #0x0
+  001c..0020 op=32 if-eq v1, v0, +0x1f
+  0020..0024 op=19 const-wide/high16 v2, #0x3ff0000000000000
+  0024..0028 op=2f cmpl-double v0, v5, v7
+  0028..002c op=3d if-lez v0, +0x16
+  002c..0030 op=30 cmpg-double v0, v5, v2
+  0030..0034 op=3b if-gez v0, +0x12
+  0034..0038 op=ac sub-double v0, v2, v5
+  0038..003a op=ce div-double/2addr v5, v0
+  003a..0040 op=71 invoke-static {v5, v6}, Ljava/lang/Math;->log(D)D
+  0040..0042 op=0b move-result-wide v0
+  0042..0044 op=cb add-double/2addr v9, v0
+  0044..0046 op=80 neg-double v0, v9
+  0046..004c op=71 invoke-static {v0, v1}, Ljava/lang/Math;->exp(D)D
+  004c..004e op=0b move-result-wide v0
+  004e..0050 op=cb add-double/2addr v0, v2
+  0050..0052 op=ce div-double/2addr v2, v0
+  0052..0054 op=10 return-wide v2
+  0054..0058 op=19 const-wide/high16 v5, #0x3fe0000000000000
+  0058..005a op=28 goto -0x12
+  005a..0060 op=71 invoke-static {v5, v6}, Ljava/lang/Math;->abs(D)D
+  0060..0062 op=0b move-result-wide v3
+  0062..006c op=18 const-wide v1, #0x7fefffffffffffff (9218868437227405311)
+  006c..0070 op=30 cmpg-double v0, v3, v1
+  0070..0074 op=3d if-lez v0, +0x4
+  0074..0078 op=16 const-wide/16 v5, #0x0
+  0078..007a op=cb add-double/2addr v9, v5
+  007a..007c op=10 return-wide v9
+  # exception table: 0 try range(s)
+.end method

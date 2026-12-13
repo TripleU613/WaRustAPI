@@ -82,6 +82,7 @@ pub fn cache_read(json: bool) -> Result<(), Error> {
     use whatsapp_api::model::status_ranking::{
         PostCache, PostRow,
         features::{Activity, FeatureSelection, Viewer},
+        forest::{Forest, Prediction},
     };
     #[derive(serde::Deserialize)]
     #[serde(deny_unknown_fields)]
@@ -106,6 +107,7 @@ pub fn cache_read(json: bool) -> Result<(), Error> {
         feature_selection: Option<FeatureSelection>,
         activity: Option<Activity>,
         viewer: Option<Viewer>,
+        forest: Option<Forest>,
     }
     let Request {
         source,
@@ -117,6 +119,7 @@ pub fn cache_read(json: bool) -> Result<(), Error> {
         feature_selection,
         activity,
         viewer,
+        forest,
     } = read()?;
     let bytes = blobs
         .into_iter()
@@ -135,6 +138,12 @@ pub fn cache_read(json: bool) -> Result<(), Error> {
         return Err(Error::invalid(
             "status_cache_read",
             "activity requires feature_selection",
+        ));
+    }
+    if forest.is_some() && viewer.is_none() {
+        return Err(Error::invalid(
+            "status_cache_read",
+            "forest requires viewer and feature_selection",
         ));
     }
     let categories = match (viewer, feature_selection.as_ref()) {
@@ -162,6 +171,8 @@ pub fn cache_read(json: bool) -> Result<(), Error> {
             #[serde(flatten)]
             input: &'a whatsapp_api::model::status_ranking::cache::RankingInputs,
             #[serde(skip_serializing_if = "Option::is_none")]
+            prediction: Option<Prediction>,
+            #[serde(skip_serializing_if = "Option::is_none")]
             rates: Option<std::collections::BTreeMap<String, f64>>,
             #[serde(skip_serializing_if = "Option::is_none")]
             categorical_features: Option<std::collections::BTreeMap<String, String>>,
@@ -170,19 +181,32 @@ pub fn cache_read(json: bool) -> Result<(), Error> {
         }
         // Stream one position at a time, including for duplicate user keys.
         serde_json::Serializer::new(std::io::stdout().lock())
-            .collect_seq(results.iter().enumerate().map(|(index, input)| Preview {
-                input,
-                categorical_features: categories.as_ref().map(|categories| {
+            .collect_seq(results.iter().enumerate().map(|(index, input)| {
+                let categorical_features = categories.as_ref().map(|categories| {
                     let story = activity.as_ref().and_then(|(snapshot, users)| {
                         snapshot.stories.as_ref()?.rows.get(&users[index])
                     });
                     categories.for_row(story, input)
-                }),
-                numeric_features: feature_selection.as_ref().map(|selection| match &activity {
-                    Some((snapshot, users)) => snapshot.numeric_for(selection, users[index], input),
-                    None => selection.numeric(input),
-                }),
-                rates: include_rates.then(|| input.windows.ranking_rates(posts)),
+                });
+                let numeric_features =
+                    feature_selection.as_ref().map(|selection| match &activity {
+                        Some((snapshot, users)) => {
+                            snapshot.numeric_for(selection, users[index], input)
+                        }
+                        None => selection.numeric(input),
+                    });
+                let prediction = forest
+                    .as_ref()
+                    .zip(numeric_features.as_ref())
+                    .zip(categorical_features.as_ref())
+                    .map(|((model, numeric), strings)| model.predict(numeric, strings));
+                Preview {
+                    input,
+                    categorical_features,
+                    numeric_features,
+                    prediction,
+                    rates: include_rates.then(|| input.windows.ranking_rates(posts)),
+                }
             }))
             .map_err(std::io::Error::other)?;
         println!();

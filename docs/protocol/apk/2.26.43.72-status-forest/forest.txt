@@ -1,0 +1,51 @@
+# APK-derived structural disassembly: LX/I0V;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method AI3(VLL) flags=0x1 registers=14
+  # full signature: LX/I0V;->AI3([D[Ljava/lang/Number;)V
+  0000..0004 op=54 iget-object v7, v11, LX/I0V;->A00:[LX/IQW;
+  0004..0006 op=21 array-length v6, v7
+  0006..0008 op=12 const/4 v5, #0x0
+  0008..000c op=35 if-ge v5, v6, +0x3f
+  000c..0010 op=46 aget-object v9, v7, v5
+  0010..0014 op=1f check-cast v9, LX/I0X;
+  0014..0016 op=12 const/4 v4, #0x0
+  0016..0018 op=12 const/4 v8, #0x0
+  0018..001e op=71 invoke-static {v9, v13, v4}, LX/I0X;->A00(LX/I0X;[Ljava/lang/Number;I)I
+  001e..0020 op=0a move-result v1
+  0020..0024 op=3a if-ltz v1, +0x10
+  0024..0028 op=55 iget-boolean v0, v9, LX/I0X;->A00:Z
+  0028..002c op=39 if-nez v0, +0xf
+  002c..0030 op=45 aget-wide v2, v12, v4
+  0030..0034 op=54 iget-object v0, v9, LX/I0X;->A02:[F
+  0034..0038 op=44 aget v0, v0, v1
+  0038..003a op=89 float-to-double v0, v0
+  003a..003c op=cb add-double/2addr v2, v0
+  003c..0040 op=4c aput-wide v2, v12, v4
+  0040..0044 op=d8 add-int/lit8 v5, v5, #0x1
+  0044..0046 op=28 goto -0x1e
+  0046..004a op=54 iget-object v4, v9, LX/I0X;->A01:[F
+  004a..004e op=38 if-eqz v4, -0x5
+  004e..0052 op=54 iget-object v0, v9, LX/I0X;->A02:[F
+  0052..0056 op=44 aget v0, v0, v1
+  0056..0058 op=87 float-to-int v3, v0
+  0058..005a op=21 array-length v2, v12
+  005a..005e op=35 if-ge v8, v2, -0xd
+  005e..0062 op=45 aget-wide v9, v12, v8
+  0062..0066 op=90 add-int v1, v3, v8
+  0066..006a op=3a if-ltz v1, +0xe
+  006a..006c op=21 array-length v0, v4
+  006c..0070 op=35 if-ge v1, v0, +0xb
+  0070..0074 op=44 aget v0, v4, v1
+  0074..0076 op=89 float-to-double v0, v0
+  0076..0078 op=cb add-double/2addr v9, v0
+  0078..007c op=4c aput-wide v9, v12, v8
+  007c..0080 op=d8 add-int/lit8 v8, v8, #0x1
+  0080..0082 op=28 goto -0x13
+  0082..0084 op=12 const/4 v0, #0x0
+  0084..0086 op=28 goto -0x8
+  0086..0088 op=0e return-void
+  # exception table: 0 try range(s)
+.end method

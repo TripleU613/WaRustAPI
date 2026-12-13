@@ -2297,6 +2297,16 @@
       "description": "Rank resolved frequent group rows by summed type counts and effective chat time."
     },
     {
+      "symbol": "whatsapp_api::model::status_ranking::forest::Forest::predict",
+      "description": "Score the projected status maps with a supplied per-tree model and return named outputs and their weighted sum.",
+      "x-cli": "status-cache-read",
+      "x-transport": [
+        "library",
+        "cli"
+      ],
+      "x-live": false
+    },
+    {
       "symbol": "whatsapp_api::model::status_ranking::features::Viewer::categories",
       "description": "Resolve the supplied country and language once per status snapshot.",
       "x-cli": "status-cache-read",
@@ -23953,6 +23963,7 @@
         "operationId": "statusCacheRead",
         "x-library": [
           "whatsapp_cli::status_engagement::cache_read",
+          "whatsapp_api::model::status_ranking::forest::Forest::predict",
           "whatsapp_api::model::status_ranking::features::Viewer::categories",
           "whatsapp_api::model::status_ranking::features::Categories::for_row",
           "whatsapp_api::model::status_ranking::features::Activity::numeric_for",
@@ -23976,7 +23987,7 @@
               "schema": {
                 "type": "object",
                 "additionalProperties": false,
-                "dependentRequired": {"activity": ["feature_selection"], "viewer": ["feature_selection"]},
+                "dependentRequired": {"activity": ["feature_selection"], "viewer": ["feature_selection"], "forest": ["feature_selection","viewer"]},
                 "properties": {
                   "source": {
                     "$ref": "#/paths/~1v1~1diagnostics~1status-window-cache/post/requestBody/content/application~1json/schema"
@@ -24202,6 +24213,143 @@
                       }
                     },
                     "description": "Resolved local membership sets and supplied wall clock. Chat elapsed time also requires chat_context."
+                  },
+                  "forest": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "features",
+                      "feature_is_categorical",
+                      "outputs",
+                      "base_scores",
+                      "objective",
+                      "trees"
+                    ],
+                    "properties": {
+                      "features": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "feature_is_categorical": {
+                        "type": "array",
+                        "items": {
+                          "type": "boolean"
+                        }
+                      },
+                      "categories": {
+                        "type": "object",
+                        "additionalProperties": {
+                          "type": "object",
+                          "additionalProperties": {
+                            "type": "integer",
+                            "format": "int32"
+                          }
+                        }
+                      },
+                      "outputs": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        },
+                        "uniqueItems": true
+                      },
+                      "base_scores": {
+                        "type": "array",
+                        "items": {
+                          "type": "number",
+                          "format": "float"
+                        }
+                      },
+                      "objective": {
+                        "type": "integer",
+                        "format": "int32"
+                      },
+                      "weights": {
+                        "type": "object",
+                        "additionalProperties": {
+                          "type": "number",
+                          "format": "float"
+                        }
+                      },
+                      "trees": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": [
+                            "values",
+                            "features",
+                            "left",
+                            "right",
+                            "default_left"
+                          ],
+                          "properties": {
+                            "values": {
+                              "type": "array",
+                              "items": {
+                                "type": "number",
+                                "format": "float"
+                              }
+                            },
+                            "features": {
+                              "type": "array",
+                              "items": {
+                                "type": "integer",
+                                "minimum": -32768,
+                                "maximum": 32767
+                              }
+                            },
+                            "left": {
+                              "type": "array",
+                              "items": {
+                                "type": "integer",
+                                "minimum": -32768,
+                                "maximum": 32767
+                              }
+                            },
+                            "right": {
+                              "type": "array",
+                              "items": {
+                                "type": "integer",
+                                "minimum": -32768,
+                                "maximum": 32767
+                              }
+                            },
+                            "default_left": {
+                              "type": "array",
+                              "items": {
+                                "type": "boolean"
+                              }
+                            },
+                            "category_offsets": {
+                              "type": "array",
+                              "items": {
+                                "type": "integer",
+                                "minimum": 0
+                              }
+                            },
+                            "category_values": {
+                              "type": "array",
+                              "items": {
+                                "type": "integer",
+                                "format": "int32"
+                              }
+                            },
+                            "leaf_vectors": {
+                              "type": "array",
+                              "items": {
+                                "type": "number",
+                                "format": "float"
+                              }
+                            }
+                          },
+                          "description": "I0X arrays indexed from zero. A negative or absent left child marks a leaf. A vector leaf value points into leaf_vectors. Cycles are rejected."
+                        }
+                      }
+                    },
+                    "description": "Resolved Android per-tree status model. Supply one base score per output, or one for an empty output list. Objective 1 adds the base, others use a logistic transform. Omitted weights sum all outputs. Missing entries in supplied weights contribute zero."
                   },
                   "viewer": {
                     "type": "object",
@@ -24527,6 +24675,38 @@
                             "type": "null"
                           }
                         ]
+                      },
+                      "prediction": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": [
+                          "outputs",
+                          "score"
+                        ],
+                        "properties": {
+                          "outputs": {
+                            "type": "array",
+                            "items": {
+                              "type": "array",
+                              "minItems": 2,
+                              "maxItems": 2,
+                              "prefixItems": [
+                                {
+                                  "type": "string"
+                                },
+                                {
+                                  "type": "number",
+                                  "format": "double"
+                                }
+                              ]
+                            }
+                          },
+                          "score": {
+                            "type": "number",
+                            "format": "double"
+                          }
+                        },
+                        "description": "Present with forest. Named predictions in model order and combined score before boosts."
                       },
                       "categorical_features": {
                         "type": "object",

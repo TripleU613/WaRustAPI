@@ -1001,3 +1001,82 @@ fn channel_counts_follow_the_cached_android_object_and_opt_out() {
         assert!(read(&data)[0].get("wach_channel_num_follow_1d").is_none());
     }
 }
+
+#[test]
+fn status_forest_routes_numeric_missing_and_mapped_values() {
+    let mut data = serde_json::json!({
+        "source":{"input":{"today":100,"day":90,"week":30,"thirty_days":1,"users":[1,2,1],"signals":[],"rows":[]}},
+        "blobs":[],"feature_selection":{"omit_personalised":false,"enabled_properties":[39845]},
+        "activity":{"now_ms":0,"clamp_elapsed":false,"favorites_ready":true,"favorites":[1]},
+        "viewer":{"language_tag":"ji-US"},
+        "forest":{"features":["is_favorite","locale"],"feature_is_categorical":[false,true],
+            "categories":{"locale":{"yi":3,"fr":9}},"objective":1,"outputs":[],"base_scores":[0.25],
+            "trees":[
+                {"values":[1,10,20],"features":[0],"left":[1],"right":[2],"default_left":[false]},
+                {"values":[0,2,4],"features":[1],"left":[1],"right":[2],"default_left":[true],"category_offsets":[0,2],"category_values":[3,5]}
+            ]}
+    });
+    let read = |request: &serde_json::Value| {
+        let out = run(&request.to_string(), "status-cache-read");
+        assert!(
+            out.status.success(),
+            "{}",
+            String::from_utf8_lossy(&out.stderr)
+        );
+        serde_json::from_slice::<Vec<serde_json::Value>>(&out.stdout)
+            .unwrap()
+            .into_iter()
+            .map(|mut row| row["prediction"].take())
+            .collect::<Vec<_>>()
+    };
+    let predicted = read(&data);
+    assert_eq!(
+        predicted[0],
+        serde_json::json!({"outputs":[["score",24.25]],"score":24.25})
+    );
+    assert_eq!(predicted[1]["score"], 14.25);
+    assert_eq!(predicted[0], predicted[2]);
+    data["viewer"]["language_tag"] = "fr".into();
+    assert_eq!(read(&data)[0]["score"], 22.25);
+    data["viewer"]["language_tag"] = "de".into();
+    data["feature_selection"]["omit_personalised"] = true.into();
+    assert_eq!(read(&data)[1]["score"], 22.25);
+    data["forest"]["trees"][1]["default_left"][0] = false.into();
+    assert_eq!(read(&data)[1]["score"], 24.25);
+    data["forest"]["trees"][0]["left"][0] = 0.into();
+    assert!(!run(&data.to_string(), "status-cache-read").status.success());
+    data["forest"]["trees"] = serde_json::json!([]);
+    data.as_object_mut().unwrap().remove("viewer");
+    assert!(!run(&data.to_string(), "status-cache-read").status.success());
+}
+
+#[test]
+fn status_forest_transforms_vector_leaves_and_weights_in_output_order() {
+    let mut data = serde_json::json!({
+        "source":{"input":{"today":100,"day":90,"week":30,"thirty_days":1,"users":[1],"signals":[],"rows":[]}},
+        "blobs":[],"viewer":{},"feature_selection":{"omit_personalised":false,"enabled_properties":[]},
+        "forest":{"features":[],"feature_is_categorical":[],"objective":0,
+            "outputs":["view","skip","like"],"base_scores":[0.25,1,0.5],
+            "trees":[{"values":[1],"features":[],"left":[],"right":[],"default_left":[],"leaf_vectors":[8,0,1]}]}
+    });
+    let read = |request: &serde_json::Value| {
+        let out = run(&request.to_string(), "status-cache-read");
+        assert!(
+            out.status.success(),
+            "{}",
+            String::from_utf8_lossy(&out.stderr)
+        );
+        serde_json::from_slice::<Vec<serde_json::Value>>(&out.stdout).unwrap()[0]["prediction"]
+            .take()
+    };
+    let p = read(&data);
+    assert_eq!(p["outputs"][0][0], "view");
+    let sigmoid = 1.0 / (1.0 + (-1.0_f64).exp());
+    assert!((p["score"].as_f64().unwrap() - (0.25 + sigmoid + 0.5)).abs() < 1e-14);
+    data["forest"]["weights"] = serde_json::json!({"view":2.0,"like":-0.25});
+    assert!((read(&data)["score"].as_f64().unwrap() - 0.375).abs() < 1e-14);
+    data["forest"]["weights"] = serde_json::json!({});
+    assert_eq!(read(&data)["score"], 0.0);
+    data["forest"]["outputs"] = serde_json::json!(["x", "x", "z"]);
+    assert!(!run(&data.to_string(), "status-cache-read").status.success());
+}

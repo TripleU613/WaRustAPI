@@ -2,6 +2,7 @@
 pub mod cache;
 pub mod channels;
 pub mod features;
+pub mod forest;
 pub mod frequent;
 pub mod lists;
 pub mod membership;

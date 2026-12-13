@@ -1,0 +1,70 @@
+{
+  "forest.txt": {
+    "bytes": 2172,
+    "sha256": "0ca36bcfdd9cafd80bf1dc921b177d9916d59621746b3b9be492a41e69585863"
+  },
+  "inputs.txt": {
+    "bytes": 1995,
+    "sha256": "2fadbf66798bbc3de2d001e81e346748e852860f81d3ff85c2b179417261c455"
+  },
+  "inventory.json": {
+    "bytes": 2741,
+    "sha256": "362fcbfe5a062331bf8c4ee4c0eb6b616ee57b7a34d020c1a8b631aa9740a13a"
+  },
+  "manifest.json": {
+    "bytes": 1000,
+    "sha256": "af9eafff8b7060c2d4513d4adb98ec0d35c98c8b86dcf2b4ab47a31ae8fd25ef"
+  },
+  "model.txt": {
+    "bytes": 37707,
+    "sha256": "0931979e4f0a866957fcb5960c3f697b424b598e9f7ff4e37e7f0ef9cf288104"
+  },
+  "node.txt": {
+    "bytes": 1104,
+    "sha256": "d9410d87bb4028442378958c7e72a59a09e17c753338db189ba83609a5f84ede"
+  },
+  "rank.txt": {
+    "bytes": 2612,
+    "sha256": "2fd64cf39f762e3fea6d15e5cfee6db46cf7c8998e330da9a0a62bba4c91bd7c"
+  },
+  "result.txt": {
+    "bytes": 661,
+    "sha256": "cefc9dcac90d7aad4e3344957f69c1e7f10cf3fdf644363e1519760804424be2"
+  },
+  "safe_index.txt": {
+    "bytes": 829,
+    "sha256": "d9fd51b4d1c4f88135574863e866e045909da688c27a33ab8847a642bbfc5684"
+  },
+  "schema.txt": {
+    "bytes": 1294,
+    "sha256": "05c8c9d78445bde04777400f58e11fd989926bf75a8c2b623f07b5df0d6d7f79"
+  },
+  "score.txt": {
+    "bytes": 4426,
+    "sha256": "f188b705980745e95c6c67105c383e7e00951624d4e9051a3561dcc228e90c51"
+  },
+  "sum.txt": {
+    "bytes": 1275,
+    "sha256": "b4ce90bd6e0f5ef969ea61840ac809fcf52987f4f729d17d8e3d09717f053f7a"
+  },
+  "targets.json": {
+    "bytes": 4483,
+    "sha256": "2b8e96c9d6486338ee75a4a5b833d20f9014b4037036a0134225ae0c8e3be456"
+  },
+  "tokens.json": {
+    "bytes": 23020,
+    "sha256": "eb23b56ce46354e68e6c09f38d69e568e8c3a7c012bc02450e15454531cb002a"
+  },
+  "transform.txt": {
+    "bytes": 2043,
+    "sha256": "a0d4612ffd54fa33ba28c0c3e137b01a958542e44b80b3d9d676207575271091"
+  },
+  "walk.txt": {
+    "bytes": 3674,
+    "sha256": "3aae34132ce448efa04fb01d2142044a269c442312268fed08463a077a4ba984"
+  },
+  "zero.txt": {
+    "bytes": 611,
+    "sha256": "f1edfce042611f2eff9f9530e0582b154a1e8e990d631e7348c96900f10b23ab"
+  }
+}

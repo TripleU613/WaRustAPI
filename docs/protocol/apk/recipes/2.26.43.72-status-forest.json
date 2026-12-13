@@ -1,0 +1,125 @@
+{
+  "apk_sha256": "887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e",
+  "include_exception_tables": true,
+  "include_register_flow": true,
+  "include_method_signatures": true,
+  "targets": {
+    "rank": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/status_ranking/forest.rs"
+      ],
+      "anchors": [],
+      "method": "AI5",
+      "class": "LX/I4h;",
+      "method_shorty": "LL"
+    },
+    "score": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/status_ranking/forest.rs"
+      ],
+      "anchors": [],
+      "method": "AI0",
+      "class": "LX/I4j;",
+      "method_shorty": "LL"
+    },
+    "result": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/status_ranking/forest.rs"
+      ],
+      "anchors": [],
+      "method": "<init>",
+      "class": "LX/I9M;",
+      "method_shorty": "VLD"
+    },
+    "zero": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/status_ranking/forest.rs"
+      ],
+      "anchors": [],
+      "method": "A1S",
+      "class": "LX/3q3;",
+      "method_shorty": "ZL"
+    },
+    "sum": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/status_ranking/forest.rs"
+      ],
+      "anchors": [],
+      "method": "A0b",
+      "class": "LX/07Z;",
+      "method_shorty": "DL"
+    },
+    "schema": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/status_ranking/forest.rs"
+      ],
+      "anchors": [],
+      "method": "<init>",
+      "class": "LX/HaK;",
+      "method_shorty": "VLLLLLLL"
+    },
+    "inputs": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/status_ranking/forest.rs"
+      ],
+      "anchors": [],
+      "method": "A01",
+      "class": "LX/HaK;",
+      "method_shorty": "LLLL"
+    },
+    "transform": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/status_ranking/forest.rs"
+      ],
+      "anchors": [],
+      "method": "A00",
+      "class": "LX/HaK;",
+      "method_shorty": "DLDI"
+    },
+    "forest": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/status_ranking/forest.rs"
+      ],
+      "anchors": [],
+      "method": "AI3",
+      "class": "LX/I0V;",
+      "method_shorty": "VLL"
+    },
+    "node": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/status_ranking/forest.rs"
+      ],
+      "anchors": [],
+      "method": "<init>",
+      "class": "LX/I0X;",
+      "method_shorty": "VLLLLLLLLLZ"
+    },
+    "walk": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/status_ranking/forest.rs"
+      ],
+      "anchors": [],
+      "method": "A00",
+      "class": "LX/I0X;",
+      "method_shorty": "ILLI"
+    },
+    "safe_index": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/status_ranking/forest.rs"
+      ],
+      "anchors": [],
+      "method": "A0J",
+      "class": "LX/08w;",
+      "method_shorty": "LLI"
+    },
+    "model": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/status_ranking/forest.rs"
+      ],
+      "anchors": [],
+      "method": "A0C",
+      "class": "LX/HeC;",
+      "method_shorty": "LL"
+    }
+  }
+}
