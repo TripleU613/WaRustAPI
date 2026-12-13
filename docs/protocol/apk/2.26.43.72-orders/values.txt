@@ -1,0 +1,26 @@
+# class: LX/EAM;
+# extends: Ljava/lang/Enum;
+
+.method public <clinit>(V)  # .registers 6
+    # full signature: LX/EAM;-><clinit>()V
+    0000..0004  const-string  v2, "INQUIRY"
+    0004..0006  const/4  v0, #0x0
+    0006..0008  const/4  v1, #0x1
+    0008..000c  new-instance  v5, LX/EAM;
+    000c..0012  invoke-direct  {v5, v2, v0, v1}, LX/EAM;-><init>(Ljava/lang/String;II)V
+    0012..0016  sput-object  v5, LX/EAM;->A03:LX/EAM;
+    0016..001a  const-string  v0, "ACCEPTED"
+    001a..001c  const/4  v4, #0x2
+    001c..0020  new-instance  v3, LX/EAM;
+    0020..0026  invoke-direct  {v3, v0, v1, v4}, LX/EAM;-><init>(Ljava/lang/String;II)V
+    0026..002a  sput-object  v3, LX/EAM;->A01:LX/EAM;
+    002a..002e  const-string  v2, "DECLINED"
+    002e..0030  const/4  v0, #0x3
+    0030..0034  new-instance  v1, LX/EAM;
+    0034..003a  invoke-direct  {v1, v2, v4, v0}, LX/EAM;-><init>(Ljava/lang/String;II)V
+    003a..003e  sput-object  v1, LX/EAM;->A02:LX/EAM;
+    003e..0042  new-array  v0, v0, [LX/EAM;
+    0042..0048  invoke-static  {v5, v3, v1, v0}, LX/2LA;->A1G(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;[Ljava/lang/Object;)V
+    0048..004c  sput-object  v0, LX/EAM;->A00:[LX/EAM;
+    004c..004e  return-void
+.end method

@@ -1,0 +1,26 @@
+# class: LX/CHN;
+# extends: Ljava/lang/Object;
+
+.method public A00(LLJ)  # .registers 7
+    # full signature: LX/CHN;->A00(LX/14T;J)Ljava/math/BigDecimal;
+    0000..0004  iget-object  v4, v4, LX/14T;->A00:Ljava/lang/String;
+    0004..000a  invoke-static  {v4}, LX/14T;->A00(Ljava/lang/String;)I
+    000a..000c  move-result  v0
+    000c..0010  rsub-int/lit8  v3, v0, #0x3
+    0010..0012  const/4  v2, #0x0
+    0012..0016  if-ge  v2, v3, +0x8
+    0016..001a  const-wide/16  v0, #0xa
+    001a..001c  div-long/2addr  v5, v0
+    001c..0020  add-int/lit8  v2, v2, #0x1
+    0020..0022  goto  -0x7
+    0022..0028  invoke-static  {v5, v6}, Ljava/lang/String;->valueOf(J)Ljava/lang/String;
+    0028..002a  move-result-object  v0
+    002a..002e  new-instance  v2, Ljava/math/BigInteger;
+    002e..0034  invoke-direct  {v2, v0}, Ljava/math/BigInteger;-><init>(Ljava/lang/String;)V
+    0034..003a  invoke-static  {v4}, LX/14T;->A00(Ljava/lang/String;)I
+    003a..003c  move-result  v1
+    003c..0040  new-instance  v0, Ljava/math/BigDecimal;
+    0040..0046  invoke-direct  {v0, v2, v1}, Ljava/math/BigDecimal;-><init>(Ljava/math/BigInteger;I)V
+    0046..0048  return-object  v0
+    # exception table: 0 try range(s)
+.end method

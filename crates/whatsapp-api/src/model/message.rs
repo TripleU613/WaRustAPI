@@ -152,6 +152,13 @@ pub enum MessageContent {
     },
     /// Content the library cannot interpret for this profile.
     Unsupported(UnsupportedMessage),
+    /// Received order snapshot.
+    Order {
+        /// Private order metadata.
+        order: Box<super::menu::Order>,
+        /// Optional parent reference.
+        quoted: Option<MessageRef>,
+    },
     /// Received business catalog.
     Catalog {
         /// Private snapshot.

@@ -21,6 +21,7 @@ mod interactive;
 mod location;
 mod location_request;
 mod menu;
+mod order;
 mod selection;
 mod template;
 
@@ -640,6 +641,12 @@ fn project(
         let Ok(fields) = crate::signal::direct::payload_fields(payload) else {
             return unsupported();
         };
+        if fields.contains(&38) {
+            let Some(content) = order::decode(key, node, payload, &fields, own) else {
+                return unsupported();
+            };
+            return event_with_content(key, node, payload, Some(content), own);
+        }
         if fields.contains(&45) || fields.contains(&30) {
             let Some(content) = interactive::decode(key, node, payload, &fields, own) else {
                 return unsupported();

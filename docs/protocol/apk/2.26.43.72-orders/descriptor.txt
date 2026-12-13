@@ -1,0 +1,93 @@
+# class: LX/Dhg;
+# extends: Lcom/google/protobuf/GeneratedMessageLite;
+
+.method public dynamicMethod(LLLL)  # .registers 9
+    # full signature: LX/Dhg;->dynamicMethod(Lcom/google/protobuf/GeneratedMessageLite$MethodToInvoke;Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    0000..0006  invoke-virtual  {v6}, Ljava/lang/Enum;->ordinal()I
+    0006..0008  move-result  v2
+    0008..000a  const/4  v1, #0x1
+    000a..000c  const/4  v0, #0x0
+    000c..0012  packed-switch  v2, payload@0x148, cases=[0:@0xea, 1:@0xe8, 2:@0x1c, 3:@0x13a, 4:@0xfa, 5:@0xf4, 6:@0x106], default@0x12
+    0012..0018  invoke-static  {}, LX/8t1;->A1K()Ljava/lang/UnsupportedOperationException;
+    0018..001a  move-result-object  v0
+    001a..001c  throw  v0
+    001c..0020  sget-object  v4, LX/F8s;->A00:Lcom/google/protobuf/Internal$EnumVerifier;
+    0020..0024  sget-object  v3, LX/F8t;->A00:Lcom/google/protobuf/Internal$EnumVerifier;
+    0024..0028  const/16  v0, #0x11
+    0028..002c  new-array  v2, v0, [Ljava/lang/Object;
+    002c..0032  invoke-static  {v2}, LX/8t2;->A1Y([Ljava/lang/Object;)V
+    0032..0036  const-string  v0, "orderId_"
+    0036..003a  aput-object  v0, v2, v1
+    003a..0040  const-string/jumbo  v1, "thumbnail_"
+    0040..0042  const/4  v0, #0x2
+    0042..0046  aput-object  v1, v2, v0
+    0046..004a  const-string  v1, "itemCount_"
+    004a..004c  const/4  v0, #0x3
+    004c..0050  aput-object  v1, v2, v0
+    0050..0054  const-string  v0, "status_"
+    0054..005a  invoke-static  {v0, v4, v2}, LX/8t1;->A1X(Ljava/lang/Object;Ljava/lang/Object;[Ljava/lang/Object;)V
+    005a..005e  const-string  v0, "surface_"
+    005e..0064  invoke-static  {v0, v3, v2}, LX/DBb;->A1C(Ljava/lang/Object;Ljava/lang/Object;[Ljava/lang/Object;)V
+    0064..0068  const-string  v1, "message_"
+    0068..006c  const/16  v0, #0x8
+    006c..0070  aput-object  v1, v2, v0
+    0070..0074  const-string  v1, "orderTitle_"
+    0074..0078  const/16  v0, #0x9
+    0078..007c  aput-object  v1, v2, v0
+    007c..0080  const-string  v1, "sellerJid_"
+    0080..0084  const/16  v0, #0xa
+    0084..0088  aput-object  v1, v2, v0
+    0088..008e  const-string/jumbo  v1, "token_"
+    008e..0092  const/16  v0, #0xb
+    0092..0096  aput-object  v1, v2, v0
+    0096..009c  const-string/jumbo  v1, "totalAmount1000_"
+    009c..00a0  const/16  v0, #0xc
+    00a0..00a4  aput-object  v1, v2, v0
+    00a4..00aa  const-string/jumbo  v1, "totalCurrencyCode_"
+    00aa..00ae  const/16  v0, #0xd
+    00ae..00b2  aput-object  v1, v2, v0
+    00b2..00b6  const-string  v1, "messageVersion_"
+    00b6..00ba  const/16  v0, #0xe
+    00ba..00be  aput-object  v1, v2, v0
+    00be..00c2  const-string  v1, "catalogType_"
+    00c2..00c6  const/16  v0, #0xf
+    00c6..00ca  aput-object  v1, v2, v0
+    00ca..00ce  const-string  v1, "contextInfo_"
+    00ce..00d2  const/16  v0, #0x10
+    00d2..00d6  aput-object  v1, v2, v0
+    00d6..00da  const-string  v1, "\u{1}\u{e}\0\u{1}\u{1}\u{11}\u{e}\0\0\0\u{1}ဈ\0\u{2}ည\u{1}\u{3}င\u{2}\u{4}\u{180c}\u{3}\u{5}\u{180c}\u{4}\u{6}ဈ\u{5}\u{7}ဈ\u{6}\u{8}ဈ\u{7}\tဈ\u{8}\nဂ\t\u{b}ဈ\n\u{c}င\u{c}\u{f}ဈ\r\u{11}ဉ\u{b}"
+    00da..00de  sget-object  v0, LX/Dhg;->DEFAULT_INSTANCE:LX/Dhg;
+    00de..00e4  invoke-static  {v0, v1, v2}, Lcom/google/protobuf/GeneratedMessageLite;->newMessageInfo(Lcom/google/protobuf/MessageLite;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/Object;
+    00e4..00e6  move-result-object  v0
+    00e6..00e8  return-object  v0
+    00e8..00ea  return-object  v0
+    00ea..00f0  invoke-static  {v1}, Ljava/lang/Byte;->valueOf(B)Ljava/lang/Byte;
+    00f0..00f2  move-result-object  v0
+    00f2..00f4  return-object  v0
+    00f4..00f8  sget-object  v0, LX/Dhg;->DEFAULT_INSTANCE:LX/Dhg;
+    00f8..00fa  return-object  v0
+    00fa..00fe  new-instance  v0, LX/DQj;
+    00fe..0104  invoke-direct  {v0}, LX/DQj;-><init>()V
+    0104..0106  return-object  v0
+    0106..010a  sget-object  v0, LX/Dhg;->PARSER:Lcom/google/protobuf/Parser;
+    010a..010e  if-nez  v0, +0x1d
+    010e..0112  const-class  v1, LX/Dhg;
+    0112..0114  monitor-enter
+    0114..0118  sget-object  v0, LX/Dhg;->PARSER:Lcom/google/protobuf/Parser;
+    0118..011c  if-nez  v0, +0xc
+    011c..0120  sget-object  v0, Lcom/google/protobuf/AbstractParser;->EMPTY_REGISTRY:Lcom/google/protobuf/ExtensionRegistryLite;
+    0120..0124  sget-object  v0, LX/Dhg;->DEFAULT_INSTANCE:LX/Dhg;
+    0124..012a  invoke-static  {v0}, LX/8t1;->A0Y(Lcom/google/protobuf/GeneratedMessageLite;)Lcom/google/protobuf/GeneratedMessageLite$DefaultInstanceBasedParser;
+    012a..012c  move-result-object  v0
+    012c..0130  sput-object  v0, LX/Dhg;->PARSER:Lcom/google/protobuf/Parser;
+    0130..0132  monitor-exit
+    0132..0134  return-object  v0
+    0134..0136  move-exception  v0
+    0136..0138  monitor-exit
+    0138..013a  throw  v0
+    013a..013e  new-instance  v0, LX/Dhg;
+    013e..0144  invoke-direct  {v0}, LX/Dhg;-><init>()V
+    0144..0146  return-object  v0
+    0146..0148  nop
+    0148..016c  packed-switch-payload  size=7
+.end method

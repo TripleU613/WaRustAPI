@@ -1,0 +1,13 @@
+# class: LX/E9M;
+# extends: Ljava/lang/Enum;
+
+.method public <init>(V)  # .registers 4
+    # full signature: LX/E9M;-><init>()V
+    0000..0004  const-string  v2, "CATALOG"
+    0004..0006  const/4  v1, #0x0
+    0006..0008  const/4  v0, #0x1
+    0008..000e  invoke-direct  {v3, v2, v1}, Ljava/lang/Enum;-><init>(Ljava/lang/String;I)V
+    000e..0012  iput  v0, v3, LX/E9M;->value:I
+    0012..0014  return-void
+    # exception table: 0 try range(s)
+.end method

@@ -1,0 +1,112 @@
+{
+  "order-message-catalog": {
+    "class": "LX/E9M;",
+    "file": "catalog.txt",
+    "method_filter": "<init>",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/order.rs",
+      "crates/whatsapp-api/src/model/menu.rs"
+    ]
+  },
+  "order-message-code": {
+    "class": "LX/14T;",
+    "file": "code.txt",
+    "method_filter": "<init>",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/order.rs",
+      "crates/whatsapp-api/src/model/menu.rs"
+    ]
+  },
+  "order-message-currencies": {
+    "class": "LX/14U;",
+    "file": "currencies.txt",
+    "method_filter": "<clinit>",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/order.rs",
+      "crates/whatsapp-api/src/model/menu.rs"
+    ]
+  },
+  "order-message-decimal": {
+    "class": "LX/CHN;",
+    "file": "decimal.txt",
+    "method_filter": "A00",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/order.rs",
+      "crates/whatsapp-api/src/model/menu.rs"
+    ]
+  },
+  "order-message-descriptor": {
+    "class": "LX/Dhg;",
+    "file": "descriptor.txt",
+    "method_filter": "dynamicMethod",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/order.rs",
+      "crates/whatsapp-api/src/model/menu.rs"
+    ]
+  },
+  "order-message-preview": {
+    "class": "LX/DBg;",
+    "file": "preview.txt",
+    "method_filter": "A1T",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/order.rs",
+      "crates/whatsapp-api/src/model/menu.rs"
+    ]
+  },
+  "order-message-reader": {
+    "class": "LX/FPg;",
+    "file": "reader.txt",
+    "method_filter": "CR7",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/order.rs",
+      "crates/whatsapp-api/src/model/menu.rs"
+    ]
+  },
+  "order-message-scale": {
+    "class": "LX/14T;",
+    "file": "scale.txt",
+    "method_filter": "A00",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/order.rs",
+      "crates/whatsapp-api/src/model/menu.rs"
+    ]
+  },
+  "order-message-status": {
+    "class": "LX/EAM;",
+    "file": "status.txt",
+    "method_filter": "forNumber",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/order.rs",
+      "crates/whatsapp-api/src/model/menu.rs"
+    ]
+  },
+  "order-message-surface": {
+    "class": "LX/E9M;",
+    "file": "surface.txt",
+    "method_filter": "forNumber",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/order.rs",
+      "crates/whatsapp-api/src/model/menu.rs"
+    ]
+  },
+  "order-message-values": {
+    "class": "LX/EAM;",
+    "file": "values.txt",
+    "method_filter": "<clinit>",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/order.rs",
+      "crates/whatsapp-api/src/model/menu.rs"
+    ]
+  }
+}

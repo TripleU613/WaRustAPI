@@ -1,0 +1,101 @@
+# class: LX/FPg;
+# extends: Ljava/lang/Object;
+
+.method public CR7(LL)  # .registers 9
+    # full signature: LX/FPg;->CR7(LX/F2D;)LX/18U;
+    0000..0006  invoke-static  {v8}, LX/F2D;->A02(LX/F2D;)LX/DiW;
+    0006..0008  move-result-object  v2
+    0008..000c  iget  v1, v2, LX/DiW;->bitField0_:I
+    000c..0010  const/high16  v0, #0x20000000
+    0010..0012  and-int/2addr  v1, v0
+    0012..0016  if-eqz  v1, +0xa9
+    0016..001a  iget-object  v6, v2, LX/DiW;->orderMessage_:LX/Dhg;
+    001a..001e  if-nez  v6, +0x4
+    001e..0022  sget-object  v6, LX/Dhg;->DEFAULT_INSTANCE:LX/Dhg;
+    0022..0028  invoke-static  {v6}, LX/00L;->A05(Ljava/lang/Object;)V
+    0028..002c  iget-object  v3, v8, LX/F2D;->A0A:LX/1dW;
+    002c..0030  iget-wide  v0, v8, LX/F2D;->A05:J
+    0030..0034  const/16  v2, #0x2c
+    0034..0038  new-instance  v5, LX/1g8;
+    0038..003e  invoke-direct  {v5, v3, v2, v0, v1}, LX/1eQ;-><init>(LX/1dW;IJ)V
+    003e..0042  new-instance  v0, LX/8tC;
+    0042..0048  invoke-direct  {v0}, LX/8tC;-><init>()V
+    0048..004e  invoke-virtual  {v5, v0}, LX/1eQ;->Ch0(LX/8tC;)V
+    004e..0052  iget-object  v0, v6, LX/Dhg;->orderId_:Ljava/lang/String;
+    0052..0056  iput-object  v0, v5, LX/1g8;->A08:Ljava/lang/String;
+    0056..005a  iget-object  v0, v6, LX/Dhg;->orderTitle_:Ljava/lang/String;
+    005a..005e  iput-object  v0, v5, LX/1g8;->A09:Ljava/lang/String;
+    005e..0062  iget  v0, v6, LX/Dhg;->itemCount_:I
+    0062..0066  iput  v0, v5, LX/1g8;->A00:I
+    0066..006a  iget-object  v0, v6, LX/Dhg;->message_:Ljava/lang/String;
+    006a..006e  iput-object  v0, v5, LX/1g8;->A07:Ljava/lang/String;
+    006e..0072  iget  v0, v6, LX/Dhg;->status_:I
+    0072..0078  invoke-static  {v0}, LX/EAM;->forNumber(I)LX/EAM;
+    0078..007a  move-result-object  v0
+    007a..007e  if-nez  v0, +0x4
+    007e..0082  sget-object  v0, LX/EAM;->A03:LX/EAM;
+    0082..0088  invoke-virtual  {v0}, LX/EAM;->getNumber()I
+    0088..008a  move-result  v0
+    008a..008e  iput  v0, v5, LX/1g8;->A02:I
+    008e..0092  iget  v0, v6, LX/Dhg;->surface_:I
+    0092..0098  invoke-static  {v0}, LX/E9M;->forNumber(I)LX/E9M;
+    0098..009a  move-result-object  v0
+    009a..009e  if-nez  v0, +0x4
+    009e..00a2  sget-object  v0, LX/E9M;->A01:LX/E9M;
+    00a2..00a8  invoke-virtual  {v0}, LX/E9M;->getNumber()I
+    00a8..00aa  move-result  v0
+    00aa..00ae  iput  v0, v5, LX/1g8;->A03:I
+    00ae..00b2  iget  v0, v6, LX/Dhg;->messageVersion_:I
+    00b2..00b6  iput  v0, v5, LX/1g8;->A01:I
+    00b6..00ba  iget-object  v0, v6, LX/Dhg;->catalogType_:Ljava/lang/String;
+    00ba..00be  iput-object  v0, v5, LX/1g8;->A05:Ljava/lang/String;
+    00be..00c2  sget-object  v0, Lcom/whatsapp/infra/core/jid/UserJid;->Companion:LX/0Dj;
+    00c2..00c6  iget-object  v0, v6, LX/Dhg;->sellerJid_:Ljava/lang/String;
+    00c6..00cc  invoke-static  {v0}, LX/0Dj;->A01(Ljava/lang/String;)Lcom/whatsapp/infra/core/jid/UserJid;
+    00cc..00ce  move-result-object  v0
+    00ce..00d2  iput-object  v0, v5, LX/1g8;->A04:Lcom/whatsapp/infra/core/jid/UserJid;
+    00d2..00d4  goto  +0xf
+    00d4..00d6  move-exception  v2
+    00d6..00da  iget-object  v1, v6, LX/Dhg;->sellerJid_:Ljava/lang/String;
+    00da..00de  const-string  v0, "FMessageOrderProtobuf/parseFMessageOrder invalid seller jid <"
+    00de..00e4  invoke-static  {v0, v1}, LX/000;->A05(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/StringBuilder;
+    00e4..00e6  move-result-object  v1
+    00e6..00ea  const-string  v0, ">"
+    00ea..00f0  invoke-static  {v0, v1, v2}, LX/DBf;->A1O(Ljava/lang/String;Ljava/lang/StringBuilder;Ljava/lang/Throwable;)V
+    00f0..00f4  iget-object  v0, v6, LX/Dhg;->token_:Ljava/lang/String;
+    00f4..00f8  iput-object  v0, v5, LX/1g8;->A0A:Ljava/lang/String;
+    00f8..00fc  iget-object  v0, v6, LX/Dhg;->thumbnail_:Lcom/google/protobuf/ByteString;
+    00fc..0102  invoke-static  {v0}, LX/DBc;->A1Z(Lcom/google/protobuf/ByteString;)[B
+    0102..0104  move-result-object  v1
+    0104..0106  array-length  v0, v1
+    0106..010a  if-eqz  v0, +0xf
+    010a..010e  iget-object  v0, v7, LX/FPg;->A00:LX/05a;
+    010e..0114  invoke-static  {v0, v1}, LX/DBg;->A1T(LX/05a;[B)Z
+    0114..0116  move-result  v0
+    0116..011a  if-eqz  v0, +0x7
+    011a..011e  iget-boolean  v0, v8, LX/F2D;->A0X:Z
+    011e..0124  invoke-virtual  {v5, v1, v0}, LX/1g8;->A12([BZ)V
+    0124..0128  iget-object  v4, v6, LX/Dhg;->totalCurrencyCode_:Ljava/lang/String;
+    0128..012a  const/4  v3, #0x0
+    012a..012e  if-eqz  v4, +0x16
+    012e..0134  invoke-virtual  {v4}, Ljava/lang/String;->length()I
+    0134..0136  move-result  v0
+    0136..013a  if-lez  v0, +0x14
+    013a..013e  new-instance  v2, LX/14T;
+    013e..0144  invoke-direct  {v2, v4}, LX/14T;-><init>(Ljava/lang/String;)V
+    0144..0148  iget-wide  v0, v6, LX/Dhg;->totalAmount1000_:J
+    0148..014e  invoke-static  {v2, v0, v1}, LX/CHN;->A00(LX/14T;J)Ljava/math/BigDecimal;
+    014e..0150  move-result-object  v0
+    0150..0154  iput-object  v0, v5, LX/1g8;->A0B:Ljava/math/BigDecimal;
+    0154..0156  goto  +0x5
+    0156..0158  move-object  v4, v3
+    0158..015a  goto  +0x3
+    015a..015e  iput-object  v3, v5, LX/1g8;->A06:Ljava/lang/String;
+    015e..0162  iput-object  v4, v5, LX/1g8;->A06:Ljava/lang/String;
+    0162..0164  return-object  v5
+    0164..0166  const/4  v5, #0x0
+    0166..0168  return-object  v5
+    # exception table: 2 try range(s)
+    # catch LX/09P; code_units 005f..006a -> 006a
+    # catch Ljava/lang/IllegalArgumentException; code_units 009d..00ad -> 00ad
+.end method

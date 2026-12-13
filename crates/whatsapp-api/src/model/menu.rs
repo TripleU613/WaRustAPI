@@ -316,3 +316,56 @@ pub struct CatalogImage {
 }
 private_debug!(Catalog);
 private_debug!(CatalogImage);
+
+/// Android interpretation of the claimed order status.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+pub enum OrderStatus {
+    /// Default, including unrecognized codes.
+    Inquiry,
+    /// Sender reports acceptance.
+    Accepted,
+    /// Sender reports refusal.
+    Declined,
+}
+/// Exact representation of Android's decimal total.
+#[derive(Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct OrderTotal {
+    /// Currency as supplied.
+    pub currency: String,
+    /// Original signed wire amount.
+    pub amount_1000: i64,
+    /// Android decimal numerator.
+    pub unscaled: i64,
+    /// Number of decimal places.
+    pub scale: u8,
+}
+/// Received order metadata, never proof of a transaction.
+#[derive(Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct Order {
+    /// Order identifier.
+    pub id: String,
+    /// Declared item count.
+    pub item_count: i32,
+    /// Message text.
+    pub message: String,
+    /// Order title.
+    pub title: String,
+    /// Message version.
+    pub version: i32,
+    /// Catalog type.
+    pub catalog_type: String,
+    /// Effective Android status.
+    pub status: OrderStatus,
+    /// Original status number, if present.
+    pub status_code: Option<i32>,
+    /// Original surface number. Android resolves all values to catalog.
+    pub surface_code: Option<i32>,
+    /// Claimed user identity when parseable.
+    pub seller: Option<String>,
+    /// Optional currency-qualified amount.
+    pub total: Option<OrderTotal>,
+    /// Signature-checked preview.
+    pub thumbnail: Option<LocationThumbnail>,
+}
+private_debug!(Order);
+private_debug!(OrderTotal);

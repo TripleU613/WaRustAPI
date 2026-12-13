@@ -1,0 +1,19 @@
+# class: LX/14T;
+# extends: Ljava/lang/Object;
+
+.method public A00(IL)  # .registers 3
+    # full signature: LX/14T;->A00(Ljava/lang/String;)I
+    0000..0004  sget-object  v1, LX/14U;->A01:Ljava/util/HashMap;
+    0004..0008  sget-object  v0, Ljava/util/Locale;->US:Ljava/util/Locale;
+    0008..000e  invoke-virtual  {v2, v0}, Ljava/lang/String;->toUpperCase(Ljava/util/Locale;)Ljava/lang/String;
+    000e..0010  move-result-object  v0
+    0010..0016  invoke-virtual  {v1, v0}, Ljava/util/AbstractMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
+    0016..0018  move-result-object  v0
+    0018..001c  check-cast  v0, Ljava/lang/Number;
+    001c..0020  if-nez  v0, +0x4
+    0020..0022  const/4  v0, #0x2
+    0022..0024  return  v0
+    0024..002a  invoke-virtual  {v0}, Ljava/lang/Number;->intValue()I
+    002a..002c  move-result  v0
+    002c..002e  return  v0
+.end method

@@ -1,0 +1,14 @@
+# class: LX/DBg;
+# extends: Ljava/lang/Object;
+
+.method public A1T(ZLL)  # .registers 2
+    # full signature: LX/DBg;->A1T(LX/05a;[B)Z
+    0000..0004  iget-object  v0, v0, LX/05a;->A00:LX/00x;
+    0004..000a  invoke-interface  {v0}, LX/00x;->get()Ljava/lang/Object;
+    000a..000c  move-result-object  v0
+    000c..0010  check-cast  v0, Lcom/whatsapp/infra/attachment/E2EThumbnailValidator;
+    0010..0016  invoke-virtual  {v0, v1}, Lcom/whatsapp/infra/attachment/E2EThumbnailValidator;->isValidThumbnail([B)Z
+    0016..0018  move-result  v0
+    0018..001a  return  v0
+    # exception table: 0 try range(s)
+.end method

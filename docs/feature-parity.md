@@ -49,6 +49,7 @@ store inspections ([HTTP API parity](#http-api-parity)). Every other operation i
 
 | Feature | State | CLI | Evidence | Blockers / next |
 |---|---|---|---|---|
+| Order messages | direct, group and held own-device receive offline | `events` | [orders](protocol/order-messages.md) | Sending, order actions and live validation |
 | Catalog snapshots | structural direct, group and held own-device receive offline | `events` | [catalogs](protocol/catalog-cards.md) | Media validation, display, fetching, sending and live validation |
 | Product cards and carousels | structural direct, group and held own-device receive offline | `events` | [cards](protocol/product-cards.md) | Rendering, fetching, sending and live validation |
 | Native-flow menus | structural direct, group and held own-device receive offline | `events` | [interactive](protocol/interactive-menus.md) | Action handling, widget, sending and display |
