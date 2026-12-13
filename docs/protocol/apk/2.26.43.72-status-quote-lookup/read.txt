@@ -1,0 +1,75 @@
+# APK-derived structural disassembly: LX/1tj;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A0O(LL) flags=0x11 registers=10
+  # full signature: LX/1tj;->A0O(LX/Dwc;)LX/AQ5;
+  0000..0002 op=12 const/4 v0, #0x0
+  0002..0008 op=71 invoke-static {v9, v0}, LX/00l;->A09(Ljava/lang/Object;I)V
+  0008..000e op=71 invoke-static {v8}, LX/1tj;->A04(LX/1tj;)LX/A6r;
+  000e..0010 op=0c move-result-object v0
+  0010..0014 op=54 iget-object v0, v0, LX/A6r;->A00:LX/9Hf;
+  0014..001a op=6e invoke-virtual {v0, v9}, LX/0hf;->A0E(Ljava/lang/Object;)Ljava/lang/Object;
+  001a..001c op=0c move-result-object v1
+  001c..0020 op=1f check-cast v1, LX/AQ5;
+  0020..0024 op=39 if-nez v1, +0x5d
+  0024..002a op=71 invoke-static {v8}, LX/1tj;->A01(LX/1tj;)LX/1tk;
+  002a..002c op=0c move-result-object v0
+  002c..0032 op=6e invoke-virtual {v0}, LX/0Xp;->A06()LX/0aq;
+  0032..0034 op=0c move-result-object v3
+  0034..003a op=71 invoke-static {v8}, LX/1tj;->A02(LX/1tj;)LX/1uF;
+  003a..003c op=12 const/4 v7, #0x0
+  003c..003e op=12 const/4 v6, #0x1
+  003e..0042 op=54 iget-object v5, v3, LX/0aq;->A02:LX/0KU;
+  0042..0046 op=54 iget-object v4, v9, LX/Dwc;->A02:Ljava/lang/String;
+  0046..004a op=54 iget-object v0, v9, LX/Dwc;->A01:LX/0DY;
+  004a..0050 op=6e invoke-virtual {v0}, Lcom/whatsapp/infra/core/jid/Jid;->getRawString()Ljava/lang/String;
+  0050..0052 op=0c move-result-object v1
+  0052..0054 op=12 const/4 v0, #0x2
+  0054..0058 op=23 new-array v2, v0, [Ljava/lang/String;
+  0058..005c op=4d aput-object v4, v2, v7
+  005c..0060 op=4d aput-object v1, v2, v6
+  0060..0064 op=1a const-string v1, "StatusStore/GET_STATUS_BY_KEY"
+  0064..0068 op=1a const-string v0, "\n        SELECT\n          \n          row_id,\n          sort_id,\n          uuid,\n          sender_user_jid,\n          status_info_row_id,\n          type,\n          timestamp,\n          server_receipt_timestamp,\n          text_data,\n          state,\n          secret,\n          content_proto,\n          fp_proto,\n          origin,\n          flags,\n          audience_type,\n          is_archived,\n          received_timestamp,\n          batch_state\n      \n        FROM\n          status\n        WHERE\n          uuid = ? AND sender_user_jid = ?\n      "
+  0068..006e op=6e invoke-virtual {v5, v0, v1, v2}, LX/0KU;->A0A(Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;)Landroid/database/Cursor;
+  006e..0070 op=0c move-result-object v2
+  0070..0076 op=72 invoke-interface {v2}, Landroid/database/Cursor;->moveToNext()Z
+  0076..0078 op=0a move-result v0
+  0078..007a op=12 const/4 v1, #0x0
+  007a..007e op=39 if-nez v0, +0x9
+  007e..0084 op=72 invoke-interface {v2}, Landroid/database/Cursor;->close()V
+  0084..008a op=6e invoke-virtual {v3}, LX/0aq;->close()V
+  008a..008c op=11 return-object v1
+  008c..0090 op=22 new-instance v0, Ljava/util/HashMap;
+  0090..0096 op=70 invoke-direct {v0}, Ljava/util/HashMap;-><init>()V
+  0096..009c op=6e invoke-virtual {v8, v2, v3, v0}, LX/1tj;->A0N(Landroid/database/Cursor;LX/0aq;Ljava/util/HashMap;)LX/AQ5;
+  009c..009e op=0c move-result-object v1
+  009e..00a4 op=72 invoke-interface {v2}, Landroid/database/Cursor;->close()V
+  00a4..00aa op=6e invoke-virtual {v3}, LX/0aq;->close()V
+  00aa..00ae op=38 if-eqz v1, +0x18
+  00ae..00b4 op=71 invoke-static {v8}, LX/1tj;->A04(LX/1tj;)LX/A6r;
+  00b4..00b6 op=0c move-result-object v0
+  00b6..00bc op=6e invoke-virtual {v0, v1}, LX/A6r;->A01(LX/AQ5;)V
+  00bc..00be op=11 return-object v1
+  00be..00c0 op=0d move-exception v1
+  00c0..00c2 op=27 throw v1
+  00c2..00c4 op=0d move-exception v0
+  00c4..00ca op=71 invoke-static {v2, v1}, LX/08N;->A00(Ljava/io/Closeable;Ljava/lang/Throwable;)V
+  00ca..00cc op=27 throw v0
+  00cc..00ce op=0d move-exception v1
+  00ce..00d0 op=27 throw v1
+  00d0..00d2 op=0d move-exception v0
+  00d2..00d8 op=71 invoke-static {v3, v1}, LX/08N;->A00(Ljava/io/Closeable;Ljava/lang/Throwable;)V
+  00d8..00da op=27 throw v0
+  00da..00dc op=11 return-object v1
+  # exception table: 8 try range(s)
+  # catch <all> code_units 001a..0038 -> 0066
+  # catch <all> code_units 0038..003f -> 005f
+  # catch <all> code_units 003f..0042 -> 0066
+  # catch <all> code_units 0046..004f -> 005f
+  # catch <all> code_units 004f..0052 -> 0066
+  # catch <all> code_units 0060..0061 -> 0061
+  # catch <all> code_units 0062..0066 -> 0066
+  # catch <all> code_units 0067..0068 -> 0068
+.end method

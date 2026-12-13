@@ -45,7 +45,7 @@ The original ID remains a claim. No local status is opened or modified.
 The status_quote tests cover distinct participants, branch checks, legacy
 records, redaction and thumbnail handling.
 
-**Unknown.** Live selection and local enrichment via 0kh.A08. See the
+**Unknown.** Live selection. See the
 [alternate branch](#quoted-status-ownership-setting) for offline behavior.
 
 ## Media status quotes
@@ -69,8 +69,7 @@ The reply reference remains independent. Inspect private metadata with
 **Offline fixtures.** Group video replies with distinct target, embedded
 participant and sender, wrapped question replies, concealed video and
 own copies with both values of fromMe and duplicate bodies.
-**Unknown.** Live presentation, effective feature selection and enrichment
-from a saved status record.
+**Unknown.** Live presentation and effective feature selection. See [saved status lookup](#saved-status-lookup).
 
 ## Quoted status ownership setting
 
@@ -103,4 +102,28 @@ metadata grants no access and does not rewrite prior journal entries.
 **Offline tested.** Unsettled query, settled zero after reopening storage,
 both target directions with both original flags, incoming group projection,
 and a subsequent settled one. **Unknown** live value, complete preference
-precedence, special chat types and original status enrichment.
+precedence, special chat types and full status enrichment.
+
+## Saved status lookup
+
+**Confirmed, Android 2.26.43.72.** [FPo.CR7](apk/2.26.43.72-quoted-status/FPo-CR7-status.txt)
+at 0108..0142 asks [0kh.A08](apk/2.26.43.72-status-quote-lookup/resolve.txt)
+for local status data. It builds a key with
+[A8u.A06](apk/2.26.43.72-status-quote-lookup/key.txt) and queries
+[1tj.A0O](apk/2.26.43.72-status-quote-lookup/read.txt). The SQL at 0064
+checks both UUID and sender user JID. At 0078 the key builder calls
+[F2a.A01](apk/2.26.43.72-status-quote-lookup/id.txt), which takes the prefix
+before the first `__part__` only when its index is positive.
+
+**Inferred mapping, tested offline.** For incoming originals Rust checks the
+base ID against a saved new-message marker and a decrypted checkpoint.
+The inbox key lacks the author, so Rust also checks the original message
+route for the status chat, ID and same user after removing device IDs.
+`events --json` retains the full quoted ID and includes the local
+`quoted_status.original_event_id` only on a match at projection time.
+This link does not open the status or send receipts. It does not guarantee
+later availability. Existing events are unchanged.
+
+**Unknown.** Live behavior, full local presentation and the mapping of
+[A8u.A01](apk/2.26.43.72-status-quote-lookup/sender.txt) aliases to local
+accounts. Own statuses and cross-namespace matches remain unlinked.

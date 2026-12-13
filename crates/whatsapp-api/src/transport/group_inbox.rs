@@ -42,7 +42,10 @@ pub fn key(chat: &Jid, participant: &Jid, id: &str) -> Result<String> {
 fn parse(raw: &[u8]) -> Result<Value> {
     serde_json::from_slice(raw).map_err(|_| invalid("invalid saved group record"))
 }
-fn route(saved: &Value, get: &mut impl FnMut(&[u8]) -> Result<Option<Vec<u8>>>) -> Result<Node> {
+pub(super) fn route(
+    saved: &Value,
+    get: &mut impl FnMut(&[u8]) -> Result<Option<Vec<u8>>>,
+) -> Result<Node> {
     let wire: Option<Vec<u8>> = if !saved["route"].is_null() {
         serde_json::from_value(saved["route"].clone()).ok()
     } else if let Ok(capture) = serde_json::from_value::<Vec<u8>>(saved["capture"].clone()) {

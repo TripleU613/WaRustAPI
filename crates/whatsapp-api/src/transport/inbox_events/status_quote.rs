@@ -39,6 +39,7 @@ pub(super) fn decode(raw: &[u8], incoming: Option<&Jid>) -> Option<Box<QuotedSta
         return None;
     }
     Some(Box::new(QuotedStatusAnswer {
+        original_event_id: None,
         original: StatusReference {
             id: MessageId::new(key.id).ok()?,
             from_account: Some(incoming.is_none()),
@@ -53,6 +54,21 @@ pub(super) fn decode(raw: &[u8], incoming: Option<&Jid>) -> Option<Box<QuotedSta
 // Android 2.26.43.72 ELa class initializer: field 0x8d81, default true.
 // Resolve only for a decoded status quote and only in the publishing transaction.
 pub(super) fn apply_policy(
+    tx: &crate::store::WriteTx<'_>,
+    message: &mut crate::model::message::Message,
+    payload: &[u8],
+    own: &[Jid],
+) -> crate::Result<()> {
+    resolve_ownership(tx, message, payload, own)?;
+    if let Some(answer) = &mut message.quoted_status {
+        answer.original_event_id = lookup::original_event(tx, &answer.original)?;
+    }
+    Ok(())
+}
+
+mod lookup;
+
+fn resolve_ownership(
     tx: &crate::store::WriteTx<'_>,
     message: &mut crate::model::message::Message,
     payload: &[u8],
@@ -111,6 +127,7 @@ fn alternate(
                 .is_some_and(|id| own.iter().any(|me| me.to_non_ad() == id.to_non_ad()))
     };
     Some(Box::new(QuotedStatusAnswer {
+        original_event_id: None,
         original: StatusReference {
             id: MessageId::new(key.id).ok()?,
             from_account: Some(from_account),

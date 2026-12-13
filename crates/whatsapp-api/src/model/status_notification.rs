@@ -79,6 +79,9 @@ impl std::fmt::Debug for StatusStickerInteraction {
 /// Private Android question answer carried by a quoted status.
 #[derive(Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct QuotedStatusAnswer {
+    /// Matching incoming status journal event at projection time, when available.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub original_event_id: Option<super::ids::EventId>,
     /// Original status under the quoting sender, distinct from the reply target.
     pub original: StatusReference,
     /// Sender-provided answer, possibly empty.

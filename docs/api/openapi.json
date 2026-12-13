@@ -8104,6 +8104,11 @@
               "thumbnail"
             ],
             "properties": {
+              "original_event_id": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{32}$",
+                "description": "Local journal event for a saved incoming status matched by sender and base ID when the quote was projected. Availability can change later."
+              },
               "original": {
                 "type": "object",
                 "required": [
