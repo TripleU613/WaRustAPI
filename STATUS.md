@@ -1,3 +1,5 @@
+**Saved call display (2026-12-13, offline).** [Matched calls](docs/protocol/call-log.md#saved-call-display-values) expose the Android display type and two participant result counts. The meaning of result 100 and live screen behavior remain unknown.
+
 **Revoked album counts (2026-12-13, offline).** [Album inspection](docs/protocol/album-links.md#local-album-inspection) now reports distinct revoked members with an eligible original. Local deletion suppresses the count. This is a retained journal view only.
 
 **Album observer callbacks (2026-12-13, offline).** [Commit and refresh](docs/protocol/album-links.md#album-observer-callbacks) model two per-chat count lists and parent notification decisions. Live scheduling and observer execution remain unverified.

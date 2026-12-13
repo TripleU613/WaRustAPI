@@ -138,6 +138,12 @@ pub struct MatchedCallSummary {
     pub result: i32,
     /// Number of participant entries.
     pub participant_count: usize,
+    /// DxN.A09 call type after the video-specific mapping.
+    pub display_call_type: i32,
+    /// Distinct participants with final result 5.
+    pub connected_participants: usize,
+    /// Distinct participants with final result 5 or 100.
+    pub participants_result_5_or_100: usize,
     /// Local offer silence reason.
     pub offer_silence_reason: i32,
     /// Android DxN.A02 check using the stored call link.
@@ -171,6 +177,8 @@ impl MatchedCallSummary {
             .read(tx, consumer, after, limit)?
             .into_iter()
             .map(|row| {
+                let (connected_participants, participants_result_5_or_100) =
+                    row.participant_result_counts();
                 let local = row.local.as_ref();
                 let extra = local.and_then(|d| d.extra.as_ref());
                 Self {
@@ -178,6 +186,9 @@ impl MatchedCallSummary {
                     video: row.video,
                     result: row.result,
                     participant_count: row.participants.len(),
+                    display_call_type: row.display_call_type(),
+                    connected_participants,
+                    participants_result_5_or_100,
                     offer_silence_reason: row.offer_silence_reason,
                     silence_invariant_holds: row.silence_invariant_holds(false),
                     has_local_details: local.is_some(),

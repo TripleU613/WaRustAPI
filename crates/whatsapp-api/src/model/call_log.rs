@@ -572,6 +572,38 @@ impl CallHistoryRow {
         Some(candidate)
     }
 
+    /// Android 2.26.43.72 DxN.A09, used by DxN.toString for callType.
+    /// Keep the raw stored type available for other consumers.
+    pub fn display_call_type(&self) -> i32 {
+        if self.video && matches!(self.call_type, 2 | 3) {
+            0
+        } else {
+            self.call_type
+        }
+    }
+
+    /// Counts for Android DxN.A08 and A0A, respectively. Supply normalized
+    /// participant IDs. Later values replace earlier ones for the same ID.
+    pub fn participant_result_counts(&self) -> (usize, usize) {
+        // DxN.<init> 006c..0098 puts by UserJid. A01 traverses A0G's
+        // snapshot of map values. Rebuild that view for older saved rows.
+        let mut results = std::collections::HashMap::new();
+        for (id, result) in &self.participants {
+            results.insert(id, *result);
+        }
+        let mut connected = 0;
+        let mut extra = 0;
+        for result in results.into_values() {
+            // DxM.A01 is callResult. A08 accepts 5, A0A adds 0x64.
+            match result {
+                5 => connected += 1,
+                100 => extra += 1,
+                _ => {}
+            }
+        }
+        (connected, connected + extra)
+    }
+
     /// Evaluate the privacy-silence diagnostic on an existing local row.
     /// The argument supplements any saved link. Participant JIDs
     /// must already be normalized. This neither rejects nor modifies a row.
@@ -974,4 +1006,41 @@ fn joined_call_lookup_selects_before_decoding_and_preserves_column_widths() {
         )
         .is_err()
     );
+}
+
+#[test]
+fn android_call_display_preserves_raw_types_and_counts_final_participant_results() {
+    let key = CallHistoryKey {
+        call_id: "fixture".into(),
+        user: "12345@lid".into(),
+        from_me: false,
+        transaction_id: 0,
+    };
+    let mut row = CallHistoryColumns::default().project(key, None, &[], |_| None);
+    for raw in [i32::MIN, -1, 0, 1, 2, 3, 4, i32::MAX] {
+        row.call_type = raw;
+        row.video = false;
+        assert_eq!(row.display_call_type(), raw);
+        row.video = true;
+        assert_eq!(
+            row.display_call_type(),
+            if [2, 3].contains(&raw) { 0 } else { raw }
+        );
+        assert_eq!(row.call_type, raw);
+    }
+    assert_eq!(row.participant_result_counts(), (0, 0));
+    row.participants = [
+        ("a", 5),
+        ("b", 100),
+        ("c", 5),
+        ("a", 4),
+        ("b", 5),
+        ("d", 100),
+        ("e", -1),
+        ("f", 101),
+    ]
+    .map(|(id, result)| (id.into(), result))
+    .to_vec();
+    assert_eq!(row.participant_result_counts(), (2, 3));
+    assert_eq!(row.participants.len(), 8);
 }

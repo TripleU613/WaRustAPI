@@ -347,6 +347,7 @@ mod tests {
             serde_json::to_value(first).unwrap(),
             serde_json::json!([{
                 "from_me":false,"video":false,"result":2,"participant_count":2,
+                "display_call_type":0,"connected_participants":1,"participants_result_5_or_100":1,
                 "offer_silence_reason":2,"silence_invariant_holds":true,
                 "has_local_details":true,"notification_mode":"Silent","has_reminder":true,
                 "has_call_link":true,"has_creator_device":true,"joinable_video_call":true,

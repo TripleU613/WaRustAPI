@@ -431,3 +431,31 @@ nor the time the journal was read can restart the timer.
 checks different report and reply deadlines, missing and future timestamps,
 redacted matches, and survival of the local row. This filter does not
 erase stored events. Native call-specific expiry behavior remains unknown.
+
+## Saved call display values
+
+**Confirmed, Android 2.26.43.72.** [DxN.toString](apk/2.26.43.72-call-display/labels.txt)
+0042..0050 reads A0N for video and 016c..0184 invokes
+[DxN.A09](apk/2.26.43.72-call-display/display.txt) for callType.
+The [constructor](apk/2.26.43.72-call-columns/constructor.txt) stores
+the raw type in A08 at 00c8. A09 returns zero for video calls of type
+2 or 3. Audio calls and other values retain the raw type.
+
+[DxN.A01](apk/2.26.43.72-call-display/iterator.txt) iterates
+[A0G](apk/2.26.43.72-call-display/values.txt), which takes a synchronized
+[copy](apk/2.26.43.72-call-display/copy.txt) of the participant map values.
+Each [entry](apk/2.26.43.72-call-display/next.txt) exposes
+[DxM.A01](apk/2.26.43.72-call-display/participant.txt) as callResult.
+[DxN.A08](apk/2.26.43.72-call-display/connected.txt) counts result 5.
+[DxN.A0A](apk/2.26.43.72-call-display/inclusive.txt) counts 5 or 100.
+The constructor's map puts at 0088..0096 replace earlier values for the
+same user. [History mapping](#history-candidates) associates 5 with connected.
+
+**Offline Rust.** On each saved match, `events --matched-calls --json`
+includes `display_call_type`, `connected_participants` and
+`participants_result_5_or_100`. The two result counts use the last value
+per normalized participant ID. The existing `participant_count` continues
+to count stored entries. Reading preserves raw types and IDs in storage,
+and only aggregate numbers reach this output. The encrypted restart test
+checks the full JSON shape. **Unknown** are the meaning of result 100,
+cross-alias equality and which handset screens use these helpers.

@@ -1,0 +1,104 @@
+# APK-derived structural disassembly: LX/DxN;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method toString(L) flags=0x1 registers=5
+  # full signature: LX/DxN;->toString()Ljava/lang/String;
+  0000..0004 op=1a const-string v0, "CallLog[rowId="
+  0004..000a op=71 invoke-static {v0}, LX/2L6;->A1B(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  000a..000c op=0c move-result-object v1
+  000c..0012 op=6e invoke-virtual {v4}, LX/Fbk;->A05()J
+  0012..0014 op=0b move-result-wide v2
+  0014..001a op=6e invoke-virtual {v1, v2, v3}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
+  001a..001e op=1a const-string v0, ", key="
+  001e..0024 op=6e invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  0024..0028 op=54 iget-object v0, v4, LX/DxN;->A04:LX/F5A;
+  0028..002e op=6e invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+  002e..0032 op=1a const-string v0, ", timestamp="
+  0032..0038 op=6e invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  0038..003c op=53 iget-wide v2, v4, LX/DxN;->A01:J
+  003c..0042 op=6e invoke-virtual {v1, v2, v3}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
+  0042..0046 op=1a const-string v0, ", videoCall="
+  0046..004c op=6e invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  004c..0050 op=55 iget-boolean v0, v4, LX/DxN;->A0N:Z
+  0050..0056 op=6e invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
+  0056..005a op=1a const-string v0, ", duration="
+  005a..0060 op=6e invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  0060..0064 op=52 iget v0, v4, LX/DxN;->A09:I
+  0064..006a op=6e invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+  006a..006e op=1a const-string v0, ", bytesTransferred="
+  006e..0074 op=6e invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  0074..0078 op=53 iget-wide v2, v4, LX/DxN;->A0B:J
+  0078..007e op=6e invoke-virtual {v1, v2, v3}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
+  007e..0082 op=1a const-string v0, ", callResult="
+  0082..0088 op=6e invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  0088..008c op=52 iget v0, v4, LX/DxN;->A07:I
+  008c..0092 op=6e invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+  0092..0096 op=1a const-string v0, ", notificationSilenceReason="
+  0096..009c op=6e invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  009c..00a2 op=6e invoke-virtual {v4}, LX/DxN;->A0F()LX/E8d;
+  00a2..00a4 op=0c move-result-object v0
+  00a4..00aa op=6e invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+  00aa..00ae op=1a const-string v0, ", fromMissedCall="
+  00ae..00b4 op=6e invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  00b4..00b8 op=55 iget-boolean v0, v4, LX/DxN;->A06:Z
+  00b8..00be op=6e invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
+  00be..00c2 op=1a const-string v0, ", groupJid="
+  00c2..00c8 op=6e invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  00c8..00cc op=54 iget-object v0, v4, LX/DxN;->A0C:Lcom/whatsapp/infra/core/jid/GroupJid;
+  00cc..00d2 op=6e invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+  00d2..00d6 op=1a const-string v0, ", isJoinableGroupCall="
+  00d6..00dc op=6e invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  00dc..00e0 op=55 iget-boolean v0, v4, LX/DxN;->A0L:Z
+  00e0..00e6 op=6e invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
+  00e6..00ea op=1a const-string v0, ", participants.size="
+  00ea..00f0 op=6e invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  00f0..00f4 op=54 iget-object v0, v4, LX/DxN;->A00:Ljava/util/Map;
+  00f4..00fa op=72 invoke-interface {v0}, Ljava/util/Map;->size()I
+  00fa..00fc op=0a move-result v0
+  00fc..0102 op=6e invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+  0102..0106 op=1a const-string v0, ", callCreatorDeviceJid="
+  0106..010c op=6e invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  010c..0110 op=54 iget-object v0, v4, LX/DxN;->A02:Lcom/whatsapp/infra/core/jid/DeviceJid;
+  0110..0116 op=6e invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+  0116..011a op=1a const-string v0, ", callRandomId="
+  011a..0120 op=6e invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  0120..0124 op=54 iget-object v0, v4, LX/DxN;->A0G:Ljava/lang/String;
+  0124..012a op=6e invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  012a..012e op=1a const-string v0, ", offerSilenceReason="
+  012e..0134 op=6e invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  0134..013a op=71 invoke-static {v4}, LX/DxN;->A02(LX/DxN;)V
+  013a..013e op=52 iget v0, v4, LX/DxN;->A0A:I
+  013e..0144 op=6e invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+  0144..0148 op=1a const-string v0, ", joinableData="
+  0148..014e op=6e invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  014e..0152 op=54 iget-object v0, v4, LX/DxN;->A0F:LX/DxL;
+  0152..0158 op=6e invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+  0158..015c op=1a const-string v0, ", callLinkData="
+  015c..0162 op=6e invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  0162..0166 op=54 iget-object v0, v4, LX/DxN;->A0D:LX/Ejw;
+  0166..016c op=6e invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+  016c..0170 op=1a const-string v0, ", callType="
+  0170..0176 op=6e invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  0176..017c op=6e invoke-virtual {v4}, LX/DxN;->A09()I
+  017c..017e op=0a move-result v0
+  017e..0184 op=6e invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+  0184..0188 op=1a const-string v0, ", reminderData="
+  0188..018e op=6e invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  018e..0192 op=54 iget-object v0, v4, LX/DxN;->A05:LX/ElD;
+  0192..0198 op=6e invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+  0198..019c op=1a const-string v0, ", telecomUUID="
+  019c..01a2 op=6e invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  01a2..01a6 op=54 iget-object v0, v4, LX/DxN;->A0I:Ljava/lang/String;
+  01a6..01ac op=6e invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  01ac..01b0 op=1a const-string v0, ", terminatedByDeviceSwitch="
+  01b0..01b6 op=6e invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  01b6..01ba op=55 iget-boolean v0, v4, LX/DxN;->A0M:Z
+  01ba..01c0 op=6e invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
+  01c0..01c4 op=1a const-string v0, "]"
+  01c4..01ca op=71 invoke-static {v0, v1}, LX/1Xl;->A0z(Ljava/lang/String;Ljava/lang/StringBuilder;)Ljava/lang/String;
+  01ca..01cc op=0c move-result-object v0
+  01cc..01ce op=11 return-object v0
+  # exception table: 0 try range(s)
+.end method

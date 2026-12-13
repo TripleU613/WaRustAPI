@@ -2168,7 +2168,7 @@
       "x-cli": "events --matched-calls",
       "x-transport": ["library", "cli"],
       "x-live": false,
-      "description": "Skip view-once sources and messages later cleared, deleted, edited or revoked. Timed hosts require a positive server timestamp at or before the local clock and a deadline strictly after it. Project saved local matches for ordinary call reports in journal order without exposing keys, addresses, timestamps, participant identities or local IDs. No cursor advance."
+      "description": "Skip view-once sources and messages later cleared, deleted, edited or revoked. Timed hosts require a positive server timestamp at or before the local clock and a deadline strictly after it. Project display type and participant result counts from saved local matches for ordinary call reports in journal order without exposing keys, addresses, timestamps, participant identities or local IDs. No cursor advance."
     },
     {
       "symbol": "whatsapp_api::store::call_history::CallHistoryView::read",
@@ -2183,6 +2183,20 @@
       "x-transport": ["library"],
       "x-live": false,
       "description": "Use the last exact key match in one account's supplied cursor order. Ordinary reports return the prior row or None. Quotes inherit only its silence reason. Read-only."
+    },
+    {
+      "symbol": "whatsapp_api::model::call_log::CallHistoryRow::participant_result_counts",
+      "x-cli": "events --matched-calls --json",
+      "x-transport": ["library", "cli"],
+      "x-live": false,
+      "description": "Count final participant results equal to 5 and results equal to 5 or 100 by normalized identity."
+    },
+    {
+      "symbol": "whatsapp_api::model::call_log::CallHistoryRow::display_call_type",
+      "x-cli": "events --matched-calls --json",
+      "x-transport": ["library", "cli"],
+      "x-live": false,
+      "description": "Project Android DxN.A09 without changing the stored call type. Video types 2 and 3 display as 0."
     },
     {
       "symbol": "whatsapp_api::model::call_log::CallHistoryRow::silence_invariant_holds",
@@ -15386,7 +15400,7 @@
             "name": "matched-calls",
             "in": "query",
             "schema": {"type": "boolean"},
-            "description": "Skip view-once sources and messages later cleared, deleted, edited or revoked. Timed hosts require a positive server timestamp at or before the local clock and a deadline strictly after it. CLI only. Count matching ordinary call reports in the next journal page. --json emits identifier-free diagnostics. Limit applies before filtering. Incompatible with --ack, --summary, --call-history, --quoted-calls and --recent-statuses."
+            "description": "Skip view-once sources and messages later cleared, deleted, edited or revoked. Timed hosts require a positive server timestamp at or before the local clock and a deadline strictly after it. CLI only. Count matching ordinary call reports in the next journal page. --json emits identifier-free diagnostics including display type and participant result counts. Limit applies before filtering. Incompatible with --ack, --summary, --call-history, --quoted-calls and --recent-statuses."
           },
           {
             "name": "recent-statuses",
@@ -15609,7 +15623,7 @@
           "x-library": [
             "whatsapp_api::store::call_history::MatchedCallSummary::read"
           ],
-          "description": "One row per ordinary match. Local result and silence codes, participant count, saved metadata presence, and privacy diagnostic using the stored link. Missing notification data and absent joined flags are null. No HTTP exposure.",
+          "description": "One row per ordinary match. Local result and silence codes, display type, participant entry and result counts, saved metadata presence, and privacy diagnostic using the stored link. Missing notification data and absent joined flags are null. No HTTP exposure.",
           "items": {
             "type": "object",
             "additionalProperties": false,
@@ -15623,6 +15637,9 @@
               "has_creator_device",
               "result",
               "participant_count",
+              "display_call_type",
+              "connected_participants",
+              "participants_result_5_or_100",
               "offer_silence_reason",
               "joinable_video_call",
               "self_other_device_connected",
@@ -15653,6 +15670,9 @@
               "result": {
                 "type": "integer"
               },
+              "display_call_type": {"type": "integer", "description": "Video types 2 and 3 map to zero. Other types remain unchanged."},
+              "connected_participants": {"type": "integer", "minimum": 0, "description": "Distinct participants with final result 5."},
+              "participants_result_5_or_100": {"type": "integer", "minimum": 0, "description": "Distinct participants with final result 5 or 100."},
               "participant_count": {
                 "type": "integer"
               },

@@ -1,0 +1,27 @@
+# APK-derived structural disassembly: LX/DxM;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method toString(L) flags=0x1 registers=4
+  # full signature: LX/DxM;->toString()Ljava/lang/String;
+  0000..0004 op=1a const-string v0, "CallLogParticipant[rowId="
+  0004..000a op=71 invoke-static {v0}, LX/2L6;->A1B(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  000a..000c op=0c move-result-object v2
+  000c..0012 op=6e invoke-virtual {v3}, LX/Fbk;->A05()J
+  0012..0014 op=0b move-result-wide v0
+  0014..001a op=6e invoke-virtual {v2, v0, v1}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
+  001a..001e op=1a const-string v0, ", jid="
+  001e..0024 op=6e invoke-virtual {v2, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  0024..0028 op=54 iget-object v0, v3, LX/DxM;->A00:Lcom/whatsapp/infra/core/jid/UserJid;
+  0028..002e op=6e invoke-virtual {v2, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+  002e..0032 op=1a const-string v0, ", callResult="
+  0032..0038 op=6e invoke-virtual {v2, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  0038..003c op=52 iget v0, v3, LX/DxM;->A01:I
+  003c..0042 op=6e invoke-virtual {v2, v0}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+  0042..0046 op=1a const-string v0, "]"
+  0046..004c op=71 invoke-static {v0, v2}, LX/1Xl;->A0z(Ljava/lang/String;Ljava/lang/StringBuilder;)Ljava/lang/String;
+  004c..004e op=0c move-result-object v0
+  004e..0050 op=11 return-object v0
+  # exception table: 0 try range(s)
+.end method

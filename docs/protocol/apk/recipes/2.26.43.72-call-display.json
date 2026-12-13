@@ -1,0 +1,89 @@
+{
+  "apk_sha256": "887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e",
+  "include_exception_tables": true,
+  "include_register_flow": true,
+  "include_method_signatures": true,
+  "targets": {
+    "connected": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_log.rs",
+        "crates/whatsapp-api/src/store/call_history.rs"
+      ],
+      "anchors": [],
+      "method": "A08",
+      "class": "LX/DxN;"
+    },
+    "inclusive": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_log.rs",
+        "crates/whatsapp-api/src/store/call_history.rs"
+      ],
+      "anchors": [],
+      "method": "A0A",
+      "class": "LX/DxN;"
+    },
+    "display": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_log.rs",
+        "crates/whatsapp-api/src/store/call_history.rs"
+      ],
+      "anchors": [],
+      "method": "A09",
+      "class": "LX/DxN;"
+    },
+    "labels": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_log.rs",
+        "crates/whatsapp-api/src/store/call_history.rs"
+      ],
+      "anchors": [],
+      "method": "toString",
+      "class": "LX/DxN;"
+    },
+    "participant": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_log.rs",
+        "crates/whatsapp-api/src/store/call_history.rs"
+      ],
+      "anchors": [],
+      "method": "toString",
+      "class": "LX/DxM;"
+    },
+    "values": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_log.rs",
+        "crates/whatsapp-api/src/store/call_history.rs"
+      ],
+      "anchors": [],
+      "method": "A0G",
+      "class": "LX/DxN;"
+    },
+    "iterator": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_log.rs",
+        "crates/whatsapp-api/src/store/call_history.rs"
+      ],
+      "anchors": [],
+      "method": "A01",
+      "class": "LX/DxN;"
+    },
+    "copy": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_log.rs",
+        "crates/whatsapp-api/src/store/call_history.rs"
+      ],
+      "anchors": [],
+      "method": "A1D",
+      "class": "LX/2L6;"
+    },
+    "next": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_log.rs",
+        "crates/whatsapp-api/src/store/call_history.rs"
+      ],
+      "anchors": [],
+      "method": "A0j",
+      "class": "LX/DBc;"
+    }
+  }
+}
