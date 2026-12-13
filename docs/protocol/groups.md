@@ -4544,3 +4544,20 @@ The [Dyu list constructor](apk/2.26.43.72-suggestion-request/children.txt) passe
 **Inferred Rust mapping.** Supply a nonempty `request_id` in bulk preview input to encode a selected action. A simulated IQ must use the same expected ID. Without an ID or selection, `request` is null. Normal output reports size only. JSON includes private unencrypted `frame_hex` with the flags byte. Encoding reserves no ID, changes no saved state and queues or sends nothing.
 
 **Offline tested.** Round trips check address types, order and duplicates. Tests cover bounds, invalid shapes, blocked confirmation and deterministic repeats. **Unknown** native ID lifecycle, exact native byte equivalence and live acceptance.
+
+## Suggestion row transitions
+
+**Confirmed in Android 2.26.43.72.** [MemberSuggestedGroupsManagementViewModel.A06](apk/2.26.43.72-suggestion-bulk/state.txt)
+at 0018–009c iterates the current list and looks up each suggestion by group
+ID. A missing override takes the old 3Fq.A00 at 0098. Rebuilding each row
+in order preserves multiple creators for a group. The [collector](apk/2.26.43.72-suggestion-result/emit.txt)
+converts pending and result buckets to state overrides as described in
+[bulk results](#bulk-suggestion-results).
+
+**Inferred Rust mapping, offline tested.** With a selected simulated job,
+`--bulk-preview` JSON includes `rows` in management order, existing then
+proposed, omitting headers. Each entry shows `initial`, `pending` and
+`settled` state. A skipped row keeps its state across both updates. Duplicate
+group rows transition together. Unknown keys add no rows. Without a simulated
+job the array is empty. **Unknown** whether a subsequent native refresh
+changes the saved list. Preview does not modify storage.

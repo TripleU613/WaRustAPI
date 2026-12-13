@@ -247,6 +247,18 @@ fn saved_capacity(
     Ok(([used, limit], source))
 }
 
+/// Display order matches management.existing followed by management.proposed.
+/// Headers are omitted. Positions distinguish multiple creators of the same group.
+#[derive(Debug, Serialize, PartialEq, Eq)]
+pub struct SuggestionRowTransition {
+    /// State when the operator selected the action.
+    pub initial: i32,
+    /// State during the simulated job.
+    pub pending: i32,
+    /// State after completion.
+    pub settled: i32,
+}
+
 /// A local decision. JSON targets include private JIDs.
 #[derive(Debug, Serialize)]
 pub struct SuggestionBulkPreview {
@@ -266,6 +278,8 @@ pub struct SuggestionBulkPreview {
     pub targets: Vec<SuggestionTarget>,
     /// Private comparison payload if an ID was supplied and selection succeeded.
     pub request: Option<SuggestionRequest>,
+    /// A06 transitions for every visible suggestion, empty without a simulated job.
+    pub rows: Vec<SuggestionRowTransition>,
     /// Local UI projection when a simulated result accompanied a selection.
     pub updates: Option<SuggestionUpdates>,
 }
@@ -310,12 +324,9 @@ fn evaluate_with(
     let action = input.action;
     // A06 applies the state map by group JID. A0w ignores headers and
     // selects only 3Fq.A00 == 0, preserving section order and repetitions.
-    let rows: Vec<_> = view
-        .existing
-        .into_iter()
-        .chain(view.proposed)
-        .filter(|r| input.row_states.get(&r.jid).copied().unwrap_or(0) == 0)
-        .collect();
+    let display = || view.existing.iter().chain(&view.proposed);
+    let initial = |group: &str| input.row_states.get(group).copied().unwrap_or(0);
+    let rows: Vec<_> = display().filter(|r| initial(&r.jid) == 0).collect();
     let mut result = SuggestionBulkPreview {
         action,
         decision: Empty,
@@ -323,6 +334,7 @@ fn evaluate_with(
         capacity: None,
         capacity_source: None,
         remaining: None,
+        rows: Vec::new(),
         targets: Vec::new(),
         request: None,
         updates: None,
@@ -370,8 +382,8 @@ fn evaluate_with(
     result.targets = rows
         .into_iter()
         .map(|row| SuggestionTarget {
-            group: row.jid,
-            creator: (action != SuggestionAction::Cancel).then_some(row.creator),
+            group: row.jid.clone(),
+            creator: (action != SuggestionAction::Cancel).then(|| row.creator.clone()),
         })
         .collect();
     result.updates = input
@@ -379,6 +391,22 @@ fn evaluate_with(
         .as_ref()
         .map(|r| r.project(action, &result.targets))
         .transpose()?;
+    if let Some(updates) = &result.updates {
+        // Android 2.26.43.72 ManagementViewModel.A06 0048..009c:
+        // each emission replaces matching rows and carries forward every other state.
+        result.rows = display()
+            .map(|row| {
+                let initial = initial(&row.jid);
+                let pending = updates.pending.get(&row.jid).copied().unwrap_or(initial);
+                let settled = updates.settled.get(&row.jid).copied().unwrap_or(pending);
+                SuggestionRowTransition {
+                    initial,
+                    pending,
+                    settled,
+                }
+            })
+            .collect();
+    }
     Ok(result)
 }
 
@@ -463,6 +491,34 @@ mod tests {
         assert!(evaluate(view(true), &i).is_err());
     }
 
+    #[test]
+    fn suggested_groups_bulk_keeps_display_order_and_untouched_states() {
+        let mut i: SuggestionBulkInput = serde_json::from_str(
+            r#"{
+            "action":"reject","available":true,"row_states":{"903@g.us":4,"999@g.us":1},
+            "simulated_result":{"kind":"reply","failed_groups":["902@g.us"]}
+        }"#,
+        )
+        .unwrap();
+        let result = evaluate(view(true), &i).unwrap();
+        let states = |v: SuggestionBulkPreview| {
+            v.rows
+                .into_iter()
+                .map(|r| (r.initial, r.pending, r.settled))
+                .collect::<Vec<_>>()
+        };
+        assert_eq!(states(result), [(4, 4, 4), (0, 1, 5), (0, 1, 5)]);
+        i.row_states.clear();
+        assert_eq!(
+            states(evaluate(view(true), &i).unwrap()),
+            [(0, 1, 3), (0, 1, 5), (0, 1, 5)]
+        );
+        i.available = false;
+        assert!(evaluate(view(true), &i).unwrap().rows.is_empty());
+        i.available = true;
+        i.simulated_result = None;
+        assert!(evaluate(view(true), &i).unwrap().rows.is_empty());
+    }
     #[test]
     fn suggested_groups_bulk_maps_action_states_and_whole_job_failure() {
         let mut i: SuggestionBulkInput = serde_json::from_str(

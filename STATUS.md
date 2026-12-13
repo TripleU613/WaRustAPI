@@ -1,3 +1,5 @@
+**Suggestion row transitions (2026-12-13, offline).** Bulk preview JSON now shows initial, pending and settled states for every displayed suggestion during a simulated job. [APK evidence](docs/protocol/groups.md#suggestion-row-transitions).
+
 **Suggestion action request fixtures (2026-12-13, offline).** `group suggestions <PARENT> --bulk-preview` accepts an optional `request_id` to encode selected actions. JSON exposes private frame bytes. No dispatch. [Evidence](docs/protocol/groups.md#suggestion-action-request-fixtures).
 
 **Suggestion reply identity fields (2026-12-13, offline).** Bulk preview JSON exposes optional phone and username attributes by matched target index. Plain output and debug traces omit them. [Evidence](docs/protocol/groups.md#optional-suggestion-reply-identities)

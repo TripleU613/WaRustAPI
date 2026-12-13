@@ -15520,7 +15520,8 @@
                         "capacity",
                         "capacity_source",
                         "updates",
-                        "request"
+                        "request",
+                        "rows"
                       ],
                       "properties": {
                         "action": {
@@ -15708,6 +15709,32 @@
                               "type": "string",
                               "pattern": "^(?:[a-f0-9]{2})+$",
                               "description": "Private unencrypted comparison codec payload, flags byte included."
+                            }
+                          }
+                        },
+                        "rows": {
+                          "type": "array",
+                          "description": "All visible suggestion rows in management order, existing then proposed, including repeats. Empty without a selected simulated job.",
+                          "items": {
+                            "type": "object",
+                            "required": [
+                              "initial",
+                              "pending",
+                              "settled"
+                            ],
+                            "properties": {
+                              "initial": {
+                                "type": "integer",
+                                "format": "int32"
+                              },
+                              "pending": {
+                                "type": "integer",
+                                "format": "int32"
+                              },
+                              "settled": {
+                                "type": "integer",
+                                "format": "int32"
+                              }
                             }
                           }
                         }
