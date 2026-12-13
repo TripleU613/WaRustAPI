@@ -31,6 +31,95 @@ pub struct SuggestionBulkInput {
     /// A06 state overrides by group. Missing entries start at zero.
     #[serde(default)]
     pub row_states: BTreeMap<String, i32>,
+    /// Optional simulated job completion, applied only after selection.
+    pub simulated_result: Option<SuggestionResult>,
+}
+
+/// Typed offline equivalents of the two results consumed by 3jy case 18.
+#[derive(Deserialize)]
+#[serde(tag = "kind", rename_all = "snake_case", deny_unknown_fields)]
+pub enum SuggestionResult {
+    /// 2hK carries the group IDs associated with individual errors.
+    Reply {
+        /// Empty for an entirely successful selection.
+        failed_groups: Vec<String>,
+    },
+    /// 2hL marks the entire job unsuccessful.
+    Failure,
+}
+
+impl std::fmt::Debug for SuggestionResult {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        match self {
+            Self::Failure => f.write_str("Failure"),
+            Self::Reply { failed_groups } => f
+                .debug_struct("Reply")
+                .field("failure_count", &failed_groups.len())
+                .finish(),
+        }
+    }
+}
+
+/// Simulated group-level UI updates. Maps contain private addresses.
+#[derive(Serialize)]
+pub struct SuggestionUpdates {
+    /// Distinct groups entering row state 1.
+    pub pending: BTreeMap<String, i32>,
+    /// Group overrides for the following view. Unmentioned rows retain their state.
+    pub settled: BTreeMap<String, i32>,
+    /// Distinct successful groups in the action-specific notification.
+    pub completed: usize,
+    /// Distinct groups entering state 5.
+    pub failed: usize,
+}
+
+impl std::fmt::Debug for SuggestionUpdates {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.debug_struct("SuggestionUpdates")
+            .field("completed", &self.completed)
+            .field("failed", &self.failed)
+            .finish_non_exhaustive()
+    }
+}
+
+impl SuggestionResult {
+    fn project(
+        &self,
+        action: SuggestionAction,
+        targets: &[SuggestionTarget],
+    ) -> Result<SuggestionUpdates> {
+        // A03 emits bucket 0 first. subgroupAction$3.A00 converts it to state 1.
+        let pending: BTreeMap<_, _> = targets.iter().map(|t| (t.group.clone(), 1)).collect();
+        let mut settled = pending.clone();
+        // 3jP 0332..039e passes 2/3/4 as A03's final parameter. The collector
+        // maps bucket 2 to this action state, and bucket 1 to state 5.
+        let success = match action {
+            SuggestionAction::Approve => 2,
+            SuggestionAction::Reject => 3,
+            SuggestionAction::Cancel => 4,
+        };
+        match self {
+            Self::Failure => settled.values_mut().for_each(|v| *v = 5),
+            Self::Reply { failed_groups } => {
+                // 3jy.invokeSuspend 1b98..1bd6 subtracts the reported failures
+                // from the original groups. A06 updates every row by group key.
+                settled.values_mut().for_each(|v| *v = success);
+                for group in failed_groups {
+                    *settled
+                        .get_mut(group)
+                        .ok_or_else(|| invalid("unselected suggestion result group"))? = 5;
+                }
+            }
+        }
+        let failed = settled.values().filter(|v| **v == 5).count();
+        let completed = settled.len() - failed;
+        Ok(SuggestionUpdates {
+            pending,
+            settled,
+            completed,
+            failed,
+        })
+    }
 }
 
 /// Local outcome only. No variant establishes server acceptance.
@@ -138,6 +227,8 @@ pub struct SuggestionBulkPreview {
     pub remaining: Option<i32>,
     /// Ordered selection, empty unless selected.
     pub targets: Vec<SuggestionTarget>,
+    /// Local UI projection when a simulated result accompanied a selection.
+    pub updates: Option<SuggestionUpdates>,
 }
 
 /// Evaluate the current management view without changing it or sending anything.
@@ -178,6 +269,7 @@ fn evaluate_with(
         capacity_source: None,
         remaining: None,
         targets: Vec::new(),
+        updates: None,
     };
     if rows.is_empty() {
         return Ok(result);
@@ -226,6 +318,11 @@ fn evaluate_with(
             creator: (action != SuggestionAction::Cancel).then_some(row.creator),
         })
         .collect();
+    result.updates = input
+        .simulated_result
+        .as_ref()
+        .map(|r| r.project(action, &result.targets))
+        .transpose()?;
     Ok(result)
 }
 
@@ -290,6 +387,51 @@ mod tests {
         assert_eq!(evaluate(view(false), &i).unwrap().decision, Empty);
     }
     #[test]
+    fn suggested_groups_bulk_projects_partial_results_by_group_without_reselecting() {
+        let mut i:SuggestionBulkInput=serde_json::from_str(r#"{"action":"approve","available":true,"capacity":[0,3],"simulated_result":{"kind":"reply","failed_groups":["902@g.us","902@g.us"]}}"#).unwrap();
+        let preview = evaluate(view(true), &i).unwrap();
+        assert!(!format!("{preview:?}").contains("@"));
+        assert!(!format!("{:?}", i.simulated_result).contains("@"));
+        assert_eq!(preview.targets.len(), 3);
+        let u = preview.updates.unwrap();
+        assert_eq!((u.completed, u.failed), (1, 1));
+        assert_eq!(u.pending.len(), 2);
+        assert!(u.pending.values().all(|v| *v == 1));
+        assert_eq!(u.settled["903@g.us"], 2);
+        assert_eq!(u.settled["902@g.us"], 5);
+        i.row_states = u.settled;
+        let blocked = evaluate(view(true), &i).unwrap();
+        assert_eq!(blocked.decision, Empty);
+        assert!(blocked.updates.is_none());
+        i.row_states.remove("903@g.us");
+        assert!(evaluate(view(true), &i).is_err());
+    }
+
+    #[test]
+    fn suggested_groups_bulk_maps_action_states_and_whole_job_failure() {
+        let mut i: SuggestionBulkInput = serde_json::from_str(
+            r#"{"action":"reject","available":true,"simulated_result":{"kind":"failure"}}"#,
+        )
+        .unwrap();
+        let failure = evaluate(view(true), &i).unwrap().updates.unwrap();
+        assert_eq!((failure.completed, failure.failed), (0, 2));
+        assert!(failure.settled.values().all(|v| *v == 5));
+        i.simulated_result = Some(SuggestionResult::Reply {
+            failed_groups: vec![],
+        });
+        for (action, state) in [(Approve, 2), (Reject, 3), (Cancel, 4)] {
+            i.action = action;
+            i.capacity = Some([0, 3]);
+            let u = evaluate(view(true), &i).unwrap().updates.unwrap();
+            assert_eq!((u.completed, u.failed), (2, 0));
+            assert!(u.settled.values().all(|v| *v == state));
+        }
+        i.action = Approve;
+        i.capacity = Some([1, 3]);
+        assert!(evaluate(view(true), &i).unwrap().updates.is_none());
+    }
+
+    #[test]
     fn suggested_groups_bulk_confirmation_keeps_all_rows() {
         let mut i = SuggestionBulkInput {
             action: Approve,
@@ -297,6 +439,7 @@ mod tests {
             capacity: None,
             confirmed: false,
             row_states: BTreeMap::new(),
+            simulated_result: None,
         };
         assert!(evaluate(view(true), &i).is_err());
         i.capacity = Some([2, 5]);

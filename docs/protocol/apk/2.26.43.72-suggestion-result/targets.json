@@ -1,0 +1,146 @@
+{
+  "action": {
+    "class": "Lcom/whatsapp/community/iq/SubgroupSuggestionActionProtocolHelper;",
+    "file": "action.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A00",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/groups/suggestions/bulk.rs"
+    ]
+  },
+  "combine": {
+    "class": "LX/2LC;",
+    "file": "combine.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A12",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/groups/suggestions/bulk.rs"
+    ]
+  },
+  "difference": {
+    "class": "LX/2LC;",
+    "file": "difference.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A1A",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/groups/suggestions/bulk.rs"
+    ]
+  },
+  "emit": {
+    "class": "Lcom/whatsapp/community/product/membersuggestedgroups/MemberSuggestedGroupsManagementViewModel$subgroupAction$3;",
+    "file": "emit.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A00",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/groups/suggestions/bulk.rs"
+    ]
+  },
+  "first": {
+    "class": "LX/2L9;",
+    "file": "first.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A1G",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/groups/suggestions/bulk.rs"
+    ]
+  },
+  "invert": {
+    "class": "LX/DCt;",
+    "file": "invert.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A01",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/groups/suggestions/bulk.rs"
+    ]
+  },
+  "job": {
+    "class": "LX/3jy;",
+    "file": "job.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "invokeSuspend",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/groups/suggestions/bulk.rs"
+    ]
+  },
+  "map": {
+    "class": "LX/2LC;",
+    "file": "map.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A1C",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/groups/suggestions/bulk.rs"
+    ]
+  },
+  "notify": {
+    "class": "Lcom/whatsapp/community/product/membersuggestedgroups/MemberSuggestedGroupsManagementViewModel;",
+    "file": "notify.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A00",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/groups/suggestions/bulk.rs"
+    ]
+  },
+  "response": {
+    "class": "LX/2hK;",
+    "file": "response.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "<init>",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/groups/suggestions/bulk.rs"
+    ]
+  },
+  "second": {
+    "class": "LX/1Xl;",
+    "file": "second.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A1R",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/groups/suggestions/bulk.rs"
+    ]
+  },
+  "subtract": {
+    "class": "LX/07Z;",
+    "file": "subtract.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A1M",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/groups/suggestions/bulk.rs"
+    ]
+  }
+}

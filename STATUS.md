@@ -1,3 +1,5 @@
+**Suggestion action results (2026-12-13, offline).** Bulk previews accept a simulated whole-job failure or group-level errors. JSON reports pending and final row states by group. [Evidence and limits](docs/protocol/groups.md#bulk-suggestion-results)
+
 **Community approval capacity (2026-12-13, offline).** Bulk approval previews now derive counts from saved subgroup links and show the limit source. Missing links can undercount usage. [Evidence](docs/protocol/groups.md#saved-suggestion-capacity)
 
 **Bulk suggestion selection (2026-12-13, offline).** `group suggestions <PARENT> --bulk-preview` reads simulated view inputs from stdin and reports selection, role and capacity decisions. No dispatch. [Evidence](docs/protocol/groups.md#bulk-suggestion-selection)

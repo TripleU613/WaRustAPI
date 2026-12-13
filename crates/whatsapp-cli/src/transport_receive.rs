@@ -2738,6 +2738,12 @@ pub(super) fn group(cli: &super::Cli, cmd: &super::GroupCmd) -> Result<(), Error
                     if let (Some([used, limit]), Some(source)) = (v.capacity, v.capacity_source) {
                         println!("Capacity: {used}/{limit} ({source:?})");
                     }
+                    if let Some(u) = v.updates {
+                        println!(
+                            "Simulated groups: {} completed, {} failed",
+                            u.completed, u.failed
+                        );
+                    }
                     if let Some(n) = v.remaining {
                         println!("Remaining capacity: {n}");
                     }

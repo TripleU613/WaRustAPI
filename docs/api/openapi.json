@@ -15333,7 +15333,7 @@
         "x-live": false,
         "summary": "Preview bulk suggestion selection offline",
         "operationId": "previewSuggestionBulk",
-        "description": "CLI only. Pipe up to 64 KiB of JSON to --bulk-preview. Exclusive with other modes. No queue, view time change or network operation. JSON output includes private targets. Approval uses local subgroup links and settled property 1238 plus one, defaulting to 101. Local links may be incomplete. Providing capacity overrides both inputs for this preview.",
+        "description": "CLI only. Pipe up to 64 KiB of JSON to --bulk-preview. Exclusive with other modes. No queue, view time change or network operation. JSON output includes private targets. Approval uses local subgroup links and settled property 1238 plus one, defaulting to 101. Local links may be incomplete. Providing capacity overrides both inputs for this preview. Optional simulated_result models a reply or whole-job failure only after selection. Unselected group IDs in a selected reply are rejected. No updates are persisted.",
         "parameters": [
           {
             "$ref": "#/components/parameters/Profile"
@@ -15422,6 +15422,45 @@
                       "format": "int32"
                     },
                     "description": "Group JID to local row state. Only zero or absent rows are selectable."
+                  },
+                  "simulated_result": {
+                    "oneOf": [
+                      {
+                        "type": "null"
+                      },
+                      {
+                        "type": "object",
+                        "required": [
+                          "kind"
+                        ],
+                        "additionalProperties": false,
+                        "properties": {
+                          "kind": {
+                            "const": "failure"
+                          }
+                        }
+                      },
+                      {
+                        "type": "object",
+                        "required": [
+                          "kind",
+                          "failed_groups"
+                        ],
+                        "additionalProperties": false,
+                        "properties": {
+                          "kind": {
+                            "const": "reply"
+                          },
+                          "failed_groups": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            },
+                            "description": "Selected group JIDs with errors. Use [] for complete success."
+                          }
+                        }
+                      }
+                    ]
                   }
                 }
               }
@@ -15447,7 +15486,8 @@
                         "remaining",
                         "targets",
                         "capacity",
-                        "capacity_source"
+                        "capacity_source",
+                        "updates"
                       ],
                       "properties": {
                         "action": {
@@ -15523,6 +15563,49 @@
                             null
                           ],
                           "description": "Limit source or null if the capacity check was skipped."
+                        },
+                        "updates": {
+                          "type": [
+                            "object",
+                            "null"
+                          ],
+                          "description": "Simulated changes for distinct selected groups. Null without a selection or simulated result. Keys are private group JIDs.",
+                          "required": [
+                            "pending",
+                            "settled",
+                            "completed",
+                            "failed"
+                          ],
+                          "properties": {
+                            "pending": {
+                              "type": "object",
+                              "additionalProperties": {
+                                "type": "integer",
+                                "const": 1
+                              }
+                            },
+                            "settled": {
+                              "type": "object",
+                              "additionalProperties": {
+                                "type": "integer",
+                                "enum": [
+                                  2,
+                                  3,
+                                  4,
+                                  5
+                                ]
+                              },
+                              "description": "2 approved, 3 rejected, 4 cancelled, 5 failed."
+                            },
+                            "completed": {
+                              "type": "integer",
+                              "minimum": 0
+                            },
+                            "failed": {
+                              "type": "integer",
+                              "minimum": 0
+                            }
+                          }
                         }
                       }
                     }

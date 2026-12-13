@@ -4422,3 +4422,41 @@ capacity prompt and a temporary manual override.
 
 **Unknown.** Local links can be incomplete. A settled property lookup does
 not reproduce every MobileConfig source. Live server capacity remains unknown.
+
+## Bulk suggestion results
+
+**Confirmed in Android 2.26.43.72.** [Management A03](apk/2.26.43.72-suggestion-bulk/dispatch.txt)
+0090–00da creates an initial map from bucket 0 to the selected group IDs.
+[SubgroupSuggestionActionProtocolHelper.A00](apk/2.26.43.72-suggestion-result/action.txt)
+03b0–03c2 combines three filtered ID lists into [2hK](apk/2.26.43.72-suggestion-result/response.txt).
+BWK and BWM produce 2hL. [3jy.invokeSuspend](apk/2.26.43.72-suggestion-result/job.txt)
+case 18 at 1af2–1be8 assigns all selections to bucket 1 on 2hL, or to
+bucket 2 for an empty 2hK list. With a nonempty list it assigns those IDs to
+bucket 1 and the [remaining selections](apk/2.26.43.72-suggestion-result/difference.txt)
+to bucket 2. [07Z.A1M](apk/2.26.43.72-suggestion-result/subtract.txt) excludes
+every occurrence of a listed ID.
+
+The [collector](apk/2.26.43.72-suggestion-result/emit.txt) at 0068–018c
+[inverts the map](apk/2.26.43.72-suggestion-result/invert.txt) and maps buckets
+0, 1 and 2 to row states 1, 5 and the action argument, respectively.
+[3jP](apk/2.26.43.72-suggestion-bulk/job.txt) 0332–039e supplies 2 for approval,
+3 for rejection and 4 for cancellation. [A00](apk/2.26.43.72-suggestion-result/notify.txt)
+counts the action states and [A06](apk/2.26.43.72-suggestion-bulk/state.txt)
+applies changes by group, preserving rows without an update.
+
+**Inferred Rust mapping.** State 1 is pending and 5 is failure. In the
+`--bulk-preview` input, add `"simulated_result":{"kind":"failure"}` for a
+whole-job failure or `"simulated_result":{"kind":"reply","failed_groups":[]}`
+for success. List selected group IDs in `failed_groups` for partial failure.
+The optional simulation is local. Unknown IDs in a selected reply cause a
+redacted error. JSON `updates` contains `pending` and `settled` maps and
+distinct group counts `completed` and `failed`. Without a selection or
+simulation, `updates` is null. Merge settled entries into the next input's
+`row_states` to simulate the next view. No saved state changes.
+
+**Offline tested.** Mixed results, repeated group IDs, unrelated errors,
+whole-job failure, all three action states, confirmation without dispatch,
+subsequent selection and debug redaction.
+
+**Unknown.** Live responses, notification presentation and durable changes
+to the underlying community remain unverified.
