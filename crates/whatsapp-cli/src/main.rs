@@ -1062,6 +1062,9 @@ enum ProfilePictureCmd {
 #[derive(Subcommand)]
 #[cfg(feature = "experimental-transport")]
 enum GroupCmd {
+    /// Inspect saved community links offline. JSON includes group JIDs.
+    Communities,
+
     /// Inspect whether our saved own LID is known (offline, redacted).
     OwnLid,
 

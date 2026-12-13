@@ -14,6 +14,10 @@ use crate::{
     sync::{Group, GroupUpdate, SyncEvent},
 };
 use serde::{Deserialize, Serialize};
+mod community;
+pub use community::{
+    Community, CommunityChild, CommunityIndex, LinkIssue, UnresolvedLink, communities,
+};
 
 const XMLNS: &str = "w:g2";
 const INGESTED_PREFIX: &str = "groups-ingested:";
@@ -2429,6 +2433,116 @@ mod tests {
             assert_eq!(snapshot.linked_parent, None);
         }
         assert!(parse_group(&group.attr("truncated", "true")).is_none());
+    }
+
+    #[test]
+    fn community_index_joins_only_confirmed_parents_across_reopen() {
+        let (dir, s) = store();
+        let save = |s: &ProtocolStore, id: &str, kind: Option<&str>, parent: Option<&str>| {
+            let mut tags = Vec::new();
+            if let Some(link) = parent {
+                tags.push(Node::new("linked_parent").attr("jid", link));
+            }
+            if let Some(tag) = kind {
+                tags.push(Node::new(tag));
+            }
+            let group = Node::new("group")
+                .attr("id", id)
+                .attr("subject", "private subject")
+                .children(tags);
+            assert!(record_info_reply(s, &Node::new("iq").children(vec![group])).unwrap());
+        };
+        for (id, kind) in [
+            ("103", Some("general_chat")),
+            ("101", None),
+            ("102", Some("default_sub_group")),
+        ] {
+            save(&s, id, kind, Some("100@g.us"));
+        }
+        let early = communities(&s).unwrap();
+        assert!(early.parents.is_empty());
+        assert_eq!(early.unresolved.len(), 3);
+        assert!(
+            early
+                .unresolved
+                .iter()
+                .all(|r| r.reason == LinkIssue::MissingSnapshot)
+        );
+        save(&s, "100", Some("parent"), Some("101@g.us"));
+        save(&s, "200", Some("parent"), None);
+        save(&s, "301", Some("general_chat"), None);
+        save(&s, "302", None, Some("302@g.us"));
+        save(&s, "303", None, Some("101@g.us"));
+        save(&s, "304", None, Some("400@g.us"));
+        save(&s, "305", None, Some("123@s.whatsapp.net"));
+        save(&s, "306", None, None);
+        s.write(|tx| {
+            tx.put_json(
+                Table::Checkpoints,
+                b"group:400@g.us",
+                1,
+                &serde_json::json!({"jid":"400@g.us","invite_code":"private invite"}),
+            )
+        })
+        .unwrap();
+        let head = s.journal_head().unwrap();
+        drop(s);
+        let s = ProtocolStore::open(OpenOptions {
+            path: dir.path().join("p.redb"),
+            account_id: AccountId::new("a").unwrap(),
+            key_source: Arc::new(StaticKeySource::new(MasterKey::from_bytes([9u8; 32]))),
+            create: false,
+        })
+        .unwrap();
+        let index = communities(&s).unwrap();
+        assert_eq!(s.journal_head().unwrap(), head);
+        assert_eq!(index.parents.len(), 2);
+        assert_eq!(index.parents[0].jid, "100@g.us");
+        assert!(index.parents[1].children.is_empty());
+        assert_eq!(
+            index.parents[0]
+                .children
+                .iter()
+                .map(|c| c.group_type)
+                .collect::<Vec<_>>(),
+            [
+                GroupType::LinkedSubgroup,
+                GroupType::DefaultSubgroup,
+                GroupType::GeneralChat
+            ]
+        );
+        assert_eq!(index.unclassified, 1);
+        let json = serde_json::to_value(&index).unwrap();
+        assert!(!json.to_string().contains("private"));
+        assert_eq!(json["parents"][0]["children"][2]["jid"], "103@g.us");
+        assert_eq!(
+            index
+                .unresolved
+                .into_iter()
+                .map(|link| link.reason)
+                .collect::<Vec<_>>(),
+            [
+                LinkIssue::MissingAddress,
+                LinkIssue::SelfLink,
+                LinkIssue::NotParent,
+                LinkIssue::UnclassifiedParent,
+                LinkIssue::MissingAddress
+            ]
+        );
+        save(&s, "101", None, Some("200@g.us"));
+        let moved = communities(&s).unwrap();
+        assert_eq!(moved.parents[0].children.len(), 2);
+        assert_eq!(moved.parents[1].children[0].jid, "101@g.us");
+        s.write(|tx| {
+            tx.put_json(
+                Table::Checkpoints,
+                b"group:400@g.us",
+                1,
+                &serde_json::json!({"jid":"100@g.us"}),
+            )
+        })
+        .unwrap();
+        assert!(communities(&s).is_err());
     }
 
     #[test]

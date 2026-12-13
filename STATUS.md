@@ -1,3 +1,5 @@
+**Saved communities (2026-12-13, offline).** `group communities` lists counts of saved parents and subgroup links. Add `--json` for group IDs, subgroup types and unresolved reasons. [Evidence and limits](docs/protocol/groups.md#saved-community-links)
+
 **Personal poll checks (2026-12-13, offline).** PollDisplayRow now includes the current account’s selection alongside each option’s count and quiz feedback. [Identity handling and tests](docs/protocol/android-polls.md#personal-checks-on-display-rows)
 
 **Initial poll display (2026-12-13, offline).** Direct and incoming group polls show zero bars before the first resolved vote. Quiz feedback stays hidden. The tally API still distinguishes missing ballots from recorded withdrawals. [Evidence and tests](docs/protocol/android-polls.md#initial-poll-display)

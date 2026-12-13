@@ -354,6 +354,14 @@ Group management over the durable action queue (offline; a session transmits)
 Usage: whatsapp-cli group [OPTIONS]...
 ```
 
+## whatsapp-cli group communities
+
+Inspect saved community links offline. JSON includes group JIDs
+
+```
+Usage: whatsapp-cli group communities [OPTIONS]...
+```
+
 ## whatsapp-cli group own-lid
 
 Inspect whether our saved own LID is known (offline, redacted)

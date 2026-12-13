@@ -2691,6 +2691,26 @@ pub(super) fn group(cli: &super::Cli, cmd: &super::GroupCmd) -> Result<(), Error
             );
             Ok(())
         }
+        super::GroupCmd::Communities => {
+            let index = groups::communities(&store)?;
+            if cli.json {
+                println!(
+                    "{}",
+                    serde_json::to_string_pretty(&index)
+                        .map_err(|_| Error::invalid("group", "cannot encode community links"))?
+                );
+            } else {
+                let children: usize = index.parents.iter().map(|p| p.children.len()).sum();
+                println!(
+                    "{} parents, {} linked groups, {} unresolved links, {} unclassified groups",
+                    index.parents.len(),
+                    children,
+                    index.unresolved.len(),
+                    index.unclassified
+                );
+            }
+            Ok(())
+        }
         super::GroupCmd::OwnLid => {
             let known = whatsapp_api::transport::group_send::own_lid(&store)?.is_some();
             println!("{}", serde_json::json!({"lid_known": known}));

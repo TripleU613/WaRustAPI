@@ -3491,3 +3491,39 @@ reused; no fresh live account operation or server acceptance claim.
 Missing query/targets, non-group children and unconstructible group targets produce a redacted local error. A stored-input fault propagates and rolls back the reservation transaction, including earlier valid rows in the same batch. No payload rewrite, server-refusal classification, provenance backfill or uncertain-action reset occurs. Already-sent rows are skipped. The reopen regression first failed with an invalid legacy target being reserved; it now checks both entry points, exact checkpoint/journal preservation, and an uncertain-row control alongside a valid request reserved once.
 
 **Unknown:** this target check does not prove all arbitrary historical stanza fields, final frame identity, native wire ordering, or server acceptance. No live operation was performed.
+
+## Saved community links
+
+**Confirmed in Android 2.26.37.71.** [ADs.A01 and ADs.A03](group-type-alias-evidence.txt)
+classify a complete reply by child presence and extract the typed parent JID
+separately. A default subgroup or general chat may carry a parent address
+even though its classification takes precedence over linked_parent.
+The parent tag wins over all three. See the [complete reply trace](#complete-reply-group-classification-and-subject-alias-boundary-2026-10-07).
+
+**Inferred Rust projection.** Run `whatsapp-cli group communities` with the
+usual store options for counts. Add `--json` to include group JIDs. This reads
+the encrypted group namespace in one transaction and never ingests queued
+actions. It omits subjects, members and invite codes. The library entry point
+is `whatsapp_api::transport::groups::communities`.
+
+Only a saved parent can receive a child. Parents and children sort by JID.
+A parent with no known children stays visible. Ordinary groups are omitted.
+Historical rows and invite stubs without a classification count toward
+unclassified. A mismatch between the stored group JID and its key fails
+the read. Each unresolved subgroup gets one reason.
+
+| Reason | Local evidence |
+|---|---|
+| missing_address | No supported canonical parent group JID |
+| missing_snapshot | No saved record at that address |
+| unclassified_parent | Parent address resolves to an unclassified row |
+| not_parent | Address resolves to a different group type |
+| self_link | Subgroup points to itself |
+
+**Offline tested.** Fixtures cover children arriving first, all three
+subgroup kinds, an empty parent, conflicting tags, unsupported identities,
+reopening, moving a child and refusal of a mismatched key.
+
+**Unknown.** Local records can be incomplete or stale. This join does not
+establish current membership, announcement privileges or server ordering.
+Community creation and changes to group links remain unimplemented.
