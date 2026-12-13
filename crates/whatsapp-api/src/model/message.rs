@@ -152,6 +152,13 @@ pub enum MessageContent {
     },
     /// Content the library cannot interpret for this profile.
     Unsupported(UnsupportedMessage),
+    /// A received static map pin. The optional link is untrusted text.
+    Location {
+        /// Coordinates and sender-provided labels.
+        pin: LocationPin,
+        /// Optional quoted message.
+        quoted: Option<MessageRef>,
+    },
     /// Incoming contact sharing. No address book mutation is implied.
     Contacts {
         /// Sender-provided strings, unverified and never parsed as commands.
@@ -159,6 +166,59 @@ pub enum MessageContent {
         /// Optional quoted message reference.
         quoted: Option<MessageRef>,
     },
+}
+
+/// A finite geographic angle, bounded by the latitude or longitude limit.
+#[derive(Clone, Copy, PartialEq, Serialize, Deserialize)]
+#[serde(try_from = "f64")]
+pub struct Degrees<const LIMIT: u8>(f64);
+
+impl<const LIMIT: u8> std::fmt::Debug for Degrees<LIMIT> {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str("Degrees([redacted])")
+    }
+}
+
+// Construction and deserialization both exclude NaN, so equality is reflexive.
+impl<const LIMIT: u8> Eq for Degrees<LIMIT> {}
+
+impl<const LIMIT: u8> TryFrom<f64> for Degrees<LIMIT> {
+    type Error = &'static str;
+    fn try_from(value: f64) -> Result<Self, Self::Error> {
+        if value.abs() <= f64::from(LIMIT) {
+            Ok(Self(value))
+        } else {
+            Err("invalid geographic coordinate")
+        }
+    }
+}
+
+impl<const LIMIT: u8> Degrees<LIMIT> {
+    /// Numeric value in degrees.
+    pub fn value(self) -> f64 {
+        self.0
+    }
+}
+
+/// Static location from an Android message. No link is opened.
+#[derive(Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct LocationPin {
+    /// Latitude in degrees.
+    pub latitude: Degrees<90>,
+    /// Longitude in degrees.
+    pub longitude: Degrees<180>,
+    /// Optional place name.
+    pub name: Option<String>,
+    /// Optional address.
+    pub address: Option<String>,
+    /// Optional sender-supplied URL, retained as opaque text.
+    pub url: Option<String>,
+}
+
+impl std::fmt::Debug for LocationPin {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str("LocationPin([redacted])")
+    }
 }
 
 /// Android single contact and contacts array have different projections.

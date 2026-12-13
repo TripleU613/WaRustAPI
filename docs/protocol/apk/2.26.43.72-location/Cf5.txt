@@ -1,0 +1,24 @@
+# class: LX/Cf5;
+# extends: Ljava/lang/Object;
+
+.method public CR7(LL)  # .registers 7
+    # full signature: LX/Cf5;->CR7(LX/F2D;)LX/18U;
+    0000..0004  iget-object  v1, v6, LX/F2D;->A0G:LX/DiW;
+    0004..0008  iget  v0, v1, LX/DiW;->bitField0_:I
+    0008..000c  and-int/lit8  v0, v0, #0x10
+    000c..0010  if-eqz  v0, +0x1c
+    0010..0014  iget-object  v4, v1, LX/DiW;->locationMessage_:LX/DhQ;
+    0014..0018  if-nez  v4, +0x4
+    0018..001c  sget-object  v4, LX/DhQ;->DEFAULT_INSTANCE:LX/DhQ;
+    001c..0022  invoke-static  {v4}, LX/00L;->A05(Ljava/lang/Object;)V
+    0022..0026  iget-object  v3, v6, LX/F2D;->A0A:LX/1dW;
+    0026..002a  iget-wide  v0, v6, LX/F2D;->A05:J
+    002a..002e  new-instance  v2, LX/J9y;
+    002e..0034  invoke-direct  {v2, v3, v0, v1}, LX/J9y;-><init>(LX/1dW;J)V
+    0034..0038  iget-object  v1, v5, LX/Cf5;->A00:LX/Eem;
+    0038..003c  iget-boolean  v0, v6, LX/F2D;->A0X:Z
+    003c..0042  invoke-virtual  {v1, v2, v4, v0}, LX/Eem;->A01(LX/J9y;LX/DhQ;Z)V
+    0042..0044  return-object  v2
+    0044..0046  const/4  v2, #0x0
+    0046..0048  return-object  v2
+.end method

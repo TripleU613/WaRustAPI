@@ -6673,11 +6673,16 @@ mod tests {
             .unwrap(),
             "unknown_poll"
         );
-        // Exercise both Android contact forms through the held encrypted
+        // Exercise a map pin and both Android contact forms through the held encrypted
         // session. A malformed bundle must leave the receive transaction idle.
         let mut card_session = after_revoke_session;
         for (id, body, expected) in [
             ("BAD-CARDS", b"\x6a\x02\x12\x00".as_slice(), None),
+            (
+                "MAP-PIN",
+                b"\x2a\x0e\x09\x00\x00\x00\x00\x00\x00\xf0\x3f\x1a\x03Pin",
+                Some("location"),
+            ),
             ("ONE-CARD", b"\x22\x06\x82\x01\x03abc", Some("vcard")),
             (
                 "MANY-CARDS",
@@ -6744,18 +6749,27 @@ mod tests {
             assert_eq!(card.key.direction, Direction::Outgoing);
             assert!(card.key.sender.is_none());
             assert_eq!(card.key.chat.jid().to_string(), "67890@lid");
-            let MessageContent::Contacts { cards, .. } = &card.content else {
-                panic!()
-            };
-            match cards {
-                SharedContacts::Single { vcard, .. } => {
+            match &card.content {
+                MessageContent::Location { pin, .. } => {
+                    assert_eq!(kind, "location");
+                    assert_eq!(pin.latitude.value(), 1.);
+                    assert_eq!(pin.name.as_deref(), Some("Pin"));
+                }
+                MessageContent::Contacts {
+                    cards: SharedContacts::Single { vcard, .. },
+                    ..
+                } => {
                     assert_eq!(kind, "vcard");
                     assert_eq!(vcard.as_deref(), Some("abc"));
                 }
-                SharedContacts::Bundle { vcards, .. } => {
+                MessageContent::Contacts {
+                    cards: SharedContacts::Bundle { vcards, .. },
+                    ..
+                } => {
                     assert_eq!(kind, "contact_array");
                     assert_eq!(vcards, &["xyz"]);
                 }
+                _ => panic!("unexpected synchronized content"),
             }
             assert!(
                 super::super::own_device::confirmation(&store, &receiver, &message)

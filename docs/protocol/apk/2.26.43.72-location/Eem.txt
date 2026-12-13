@@ -1,0 +1,91 @@
+# class: LX/Eem;
+# extends: Ljava/lang/Object;
+
+.method public A01(VLLZ)  # .registers 10
+    # full signature: LX/Eem;->A01(LX/J9y;LX/DhQ;Z)V
+    0000..0004  iget-object  v1, v6, LX/Eem;->A00:LX/08Y;
+    0004..000a  const  v0, #0x96c5
+    000a..0010  invoke-virtual  {v1, v0}, LX/00E;->A14(I)Z
+    0010..0012  move-result  v5
+    0012..0016  if-eqz  v5, +0x42
+    0016..001a  iget-wide  v1, v8, LX/DhQ;->degreesLatitude_:D
+    001a..0020  invoke-static  {v1, v2}, Ljava/lang/Double;->isNaN(D)Z
+    0020..0022  move-result  v0
+    0022..0026  if-nez  v0, +0x99
+    0026..002c  invoke-static  {v1, v2}, Ljava/lang/Double;->isInfinite(D)Z
+    002c..002e  move-result  v0
+    002e..0032  if-nez  v0, +0x93
+    0032..003c  const-wide  v3, #0xc056800000000000 (-4587338432941916160)
+    003c..0040  cmpg-double  v0, v1, v3
+    0040..0044  if-ltz  v0, +0x8a
+    0044..004e  const-wide  v3, #0x4056800000000000 (4636033603912859648)
+    004e..0052  cmpl-double  v0, v1, v3
+    0052..0056  if-gtz  v0, +0x81
+    0056..005a  iget-wide  v1, v8, LX/DhQ;->degreesLongitude_:D
+    005a..0060  invoke-static  {v1, v2}, Ljava/lang/Double;->isNaN(D)Z
+    0060..0062  move-result  v0
+    0062..0066  if-nez  v0, +0x76
+    0066..006c  invoke-static  {v1, v2}, Ljava/lang/Double;->isInfinite(D)Z
+    006c..006e  move-result  v0
+    006e..0072  if-nez  v0, +0x70
+    0072..007c  const-wide  v3, #0xc066800000000000 (-4582834833314545664)
+    007c..0080  cmpg-double  v0, v1, v3
+    0080..0084  if-ltz  v0, +0x67
+    0084..008e  const-wide  v3, #0x4066800000000000 (4640537203540230144)
+    008e..0092  cmpl-double  v0, v1, v3
+    0092..0096  if-gtz  v0, +0x5e
+    0096..009a  iget-wide  v0, v8, LX/DhQ;->degreesLatitude_:D
+    009a..009e  iput-wide  v0, v7, LX/1gC;->A00:D
+    009e..00a2  iget-wide  v0, v8, LX/DhQ;->degreesLongitude_:D
+    00a2..00a6  iput-wide  v0, v7, LX/1gC;->A01:D
+    00a6..00aa  iget  v0, v8, LX/DhQ;->bitField0_:I
+    00aa..00ae  and-int/lit8  v0, v0, #0x10
+    00ae..00b2  if-eqz  v0, +0xe
+    00b2..00b6  iget-object  v1, v8, LX/DhQ;->url_:Ljava/lang/String;
+    00b6..00ba  const/16  v0, #0x2000
+    00ba..00be  if-eqz  v5, +0x6
+    00be..00c4  invoke-static  {v1, v0}, Lcom/whatsapp/infra/core/util/string/StringUtils;->A0F(Ljava/lang/String;I)Ljava/lang/String;
+    00c4..00c6  move-result-object  v1
+    00c6..00ca  iput-object  v1, v7, LX/J9y;->A02:Ljava/lang/String;
+    00ca..00ce  iget  v0, v8, LX/DhQ;->bitField0_:I
+    00ce..00d2  and-int/lit8  v0, v0, #0x4
+    00d2..00d6  if-eqz  v0, +0xe
+    00d6..00da  iget-object  v1, v8, LX/DhQ;->name_:Ljava/lang/String;
+    00da..00de  const/16  v0, #0x100
+    00de..00e2  if-eqz  v5, +0x6
+    00e2..00e8  invoke-static  {v1, v0}, Lcom/whatsapp/infra/core/util/string/StringUtils;->A0F(Ljava/lang/String;I)Ljava/lang/String;
+    00e8..00ea  move-result-object  v1
+    00ea..00ee  iput-object  v1, v7, LX/J9y;->A01:Ljava/lang/String;
+    00ee..00f2  iget  v0, v8, LX/DhQ;->bitField0_:I
+    00f2..00f6  and-int/lit8  v0, v0, #0x8
+    00f6..00fa  if-eqz  v0, +0xe
+    00fa..00fe  iget-object  v1, v8, LX/DhQ;->address_:Ljava/lang/String;
+    00fe..0102  const/16  v0, #0x400
+    0102..0106  if-eqz  v5, +0x6
+    0106..010c  invoke-static  {v1, v0}, Lcom/whatsapp/infra/core/util/string/StringUtils;->A0F(Ljava/lang/String;I)Ljava/lang/String;
+    010c..010e  move-result-object  v1
+    010e..0112  iput-object  v1, v7, LX/J9y;->A00:Ljava/lang/String;
+    0112..0116  iget  v0, v8, LX/DhQ;->bitField0_:I
+    0116..011a  and-int/lit16  v0, v0, #0x400
+    011a..011e  if-eqz  v0, +0x16
+    011e..0122  iget-object  v0, v8, LX/DhQ;->jpegThumbnail_:Lcom/google/protobuf/ByteString;
+    0122..0128  invoke-virtual  {v0}, Lcom/google/protobuf/ByteString;->toByteArray()[B
+    0128..012a  move-result-object  v1
+    012a..012c  array-length  v0, v1
+    012c..0130  if-lez  v0, +0xd
+    0130..0134  iget-object  v0, v6, LX/Eem;->A01:Lcom/whatsapp/infra/attachment/E2EThumbnailValidator;
+    0134..013a  invoke-virtual  {v0, v1}, Lcom/whatsapp/infra/attachment/E2EThumbnailValidator;->isValidThumbnail([B)Z
+    013a..013c  move-result  v0
+    013c..0140  if-eqz  v0, +0x5
+    0140..0146  invoke-virtual  {v7, v1, v9}, LX/18U;->A0U([BZ)V
+    0146..0148  const/4  v0, #0x2
+    0148..014c  iput  v0, v7, LX/1gC;->A02:I
+    014c..014e  return-void
+    014e..0152  const-string  v1, "location_message_invalid_longitude"
+    0152..0154  goto  +0x3
+    0154..0158  const-string  v1, "location_message_invalid_latitude"
+    0158..015a  const/4  v0, #0x0
+    015a..0160  invoke-static  {v1, v0}, LX/Dxp;->A06(Ljava/lang/String;I)LX/Dxp;
+    0160..0162  move-result-object  v0
+    0162..0164  throw  v0
+.end method

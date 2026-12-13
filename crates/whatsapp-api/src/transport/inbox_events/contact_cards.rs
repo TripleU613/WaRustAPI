@@ -1,5 +1,5 @@
 //! APK 2.26.43.72 DiW, DeT and Dd9. See docs/protocol/contact-cards.md.
-use super::{MessageContent, Node, quote_reference};
+use super::{MessageContent, Node, SharedContext};
 use crate::model::{jid::Jid, message::SharedContacts};
 use prost::Message;
 
@@ -20,7 +20,7 @@ struct Card {
     #[prost(string, optional, tag = "16")]
     vcard: Option<String>,
     #[prost(message, optional, tag = "17")]
-    context: Option<Context>,
+    context: Option<SharedContext>,
     #[prost(bool, optional, tag = "18")]
     is_self_contact: Option<bool>,
 }
@@ -33,20 +33,7 @@ struct Bundle {
     #[prost(message, repeated, tag = "2")]
     cards: Vec<Card>,
     #[prost(message, optional, tag = "17")]
-    context: Option<Context>,
-}
-
-// Same context subset as quotes::Context. Bodies are never projected.
-#[derive(Message)]
-struct Context {
-    #[prost(string, optional, tag = "1")]
-    stanza: Option<String>,
-    #[prost(string, optional, tag = "2")]
-    participant: Option<String>,
-    #[prost(bytes = "vec", optional, tag = "3")]
-    quoted: Option<Vec<u8>>,
-    #[prost(uint32, optional, tag = "25")]
-    expiration: Option<u32>,
+    context: Option<SharedContext>,
 }
 
 pub(super) fn decode(
@@ -93,22 +80,8 @@ pub(super) fn decode(
             b.context,
         )
     };
-    let context = context.unwrap_or_default();
-    let quoted = match context.stanza {
-        Some(id) => Some(quote_reference(
-            key,
-            node,
-            &id,
-            context.participant.as_deref(),
-            own,
-        )?),
-        None if context.quoted.is_some() => return None,
-        None => None,
-    };
-    Some((
-        MessageContent::Contacts { cards, quoted },
-        context.expiration.filter(|n| *n != 0),
-    ))
+    let (quoted, expiration) = context.unwrap_or_default().resolve(key, node, own)?;
+    Some((MessageContent::Contacts { cards, quoted }, expiration))
 }
 
 #[cfg(test)]

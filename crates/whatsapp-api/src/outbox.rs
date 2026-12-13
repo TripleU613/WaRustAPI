@@ -207,6 +207,9 @@ fn validate(req: &SendRequest, limits: &Limits) -> Result<()> {
         MessageContent::KeepInChat { target, .. } => {
             crate::transport::chat_settings::validate_keep(req.chat.jid(), target)
         }
+        MessageContent::Location { .. } => {
+            Err(Error::invalid("content", "static location is receive-only"))
+        }
         MessageContent::Contacts { .. } => {
             Err(Error::invalid("content", "contact sharing is receive-only"))
         }

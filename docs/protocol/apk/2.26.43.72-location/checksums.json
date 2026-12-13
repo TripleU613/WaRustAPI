@@ -1,0 +1,38 @@
+{
+  "Cf5.txt": {
+    "bytes": 1100,
+    "sha256": "20f425f9e13315f0df43d7d04056c767ab1d946733f81a3416d422a98e030353"
+  },
+  "DhQ.txt": {
+    "bytes": 4455,
+    "sha256": "b4d50895c240254eaf73d0eeeca50d986ca6a2e18c6e1e378efaa2a249320bf8"
+  },
+  "Eem.txt": {
+    "bytes": 4651,
+    "sha256": "1bd787baf39908b6e907e5150050b2c942142de53ae1847506151bf4702f00a9"
+  },
+  "README.md": {
+    "bytes": 330,
+    "sha256": "05fa92c26e60e8e02f5ce6628a83497d48a4bc69879bdfe4f45559f64300181d"
+  },
+  "locfields.txt": {
+    "bytes": 281,
+    "sha256": "2b99a38bf6f69dee5ba3ba7cacb5e98f7bd05daa92592a9bffe3821533402087"
+  },
+  "locrefs.txt": {
+    "bytes": 626,
+    "sha256": "9c689485899edc2c718b11b54b5983a61a8f6639383ae2bc0f8a0221ea076361"
+  },
+  "locstr.txt": {
+    "bytes": 873,
+    "sha256": "f3adfcf0b392bb216e2327da9e520cb31d0fa3b4e3e2dcda984738b365dbecda"
+  },
+  "manifest.json": {
+    "bytes": 1000,
+    "sha256": "af9eafff8b7060c2d4513d4adb98ec0d35c98c8b86dcf2b4ab47a31ae8fd25ef"
+  },
+  "targets.json": {
+    "bytes": 1124,
+    "sha256": "696d5829a9b072d0f44e3b3a6405c4380a3d57141cd73040b2884a8b9433cf78"
+  }
+}

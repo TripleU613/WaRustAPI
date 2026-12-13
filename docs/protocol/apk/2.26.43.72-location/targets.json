@@ -1,0 +1,42 @@
+{
+  "location-label-limit": {
+    "class": "Lcom/whatsapp/infra/core/util/string/StringUtils;",
+    "file": "locstr.txt",
+    "method_filter": "A0F",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/location.rs",
+      "crates/whatsapp-api/src/model/message.rs"
+    ]
+  },
+  "location-receive": {
+    "class": "LX/Cf5;",
+    "file": "Cf5.txt",
+    "method_filter": "CR7",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/location.rs",
+      "crates/whatsapp-api/src/model/message.rs"
+    ]
+  },
+  "location-schema": {
+    "class": "LX/DhQ;",
+    "file": "DhQ.txt",
+    "method_filter": "dynamicMethod",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/location.rs",
+      "crates/whatsapp-api/src/model/message.rs"
+    ]
+  },
+  "location-validation": {
+    "class": "LX/Eem;",
+    "file": "Eem.txt",
+    "method_filter": "A01",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/location.rs",
+      "crates/whatsapp-api/src/model/message.rs"
+    ]
+  }
+}

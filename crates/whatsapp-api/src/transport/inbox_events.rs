@@ -16,6 +16,7 @@ use crate::{
 };
 use sha2::{Digest, Sha256};
 mod contact_cards;
+mod location;
 
 // APK 37.71 CnN.A02 root t -> CaF.A09 -> CgC.A01 00c2..00e0,
 // 01c4..01d0 -> Cih.A0J: Java signed decimal and DEX wrapping ms.
@@ -232,6 +233,41 @@ fn event_with_content(
     own: &[crate::model::jid::Jid],
 ) -> SyncEvent {
     project(key, node, payload, content, None, None, own)
+}
+
+// Same context subset as quotes::Context. Bodies are never projected.
+#[derive(prost::Message)]
+struct SharedContext {
+    #[prost(string, optional, tag = "1")]
+    stanza: Option<String>,
+    #[prost(string, optional, tag = "2")]
+    participant: Option<String>,
+    #[prost(bytes = "vec", optional, tag = "3")]
+    quoted: Option<Vec<u8>>,
+    #[prost(uint32, optional, tag = "25")]
+    expiration: Option<u32>,
+}
+
+impl SharedContext {
+    fn resolve(
+        self,
+        key: &[u8],
+        node: &Node,
+        own: &[crate::model::jid::Jid],
+    ) -> Option<(Option<crate::model::message::MessageRef>, Option<u32>)> {
+        let quoted = match self.stanza {
+            Some(id) => Some(quote_reference(
+                key,
+                node,
+                &id,
+                self.participant.as_deref(),
+                own,
+            )?),
+            None if self.quoted.is_some() => return None,
+            None => None,
+        };
+        Some((quoted, self.expiration.filter(|n| *n != 0)))
+    }
 }
 
 /// Chat and authenticated sender for a projection. A direct message's `from` is
@@ -598,6 +634,12 @@ fn project(
         let Ok(fields) = crate::signal::direct::payload_fields(payload) else {
             return unsupported();
         };
+        if fields.contains(&5) {
+            let Some(content) = location::decode(key, node, payload, &fields, own) else {
+                return unsupported();
+            };
+            return event_with_content(key, node, payload, Some(content), own);
+        }
         if fields.contains(&4) || fields.contains(&13) {
             let Some(content) = contact_cards::decode(key, node, payload, &fields, own) else {
                 return unsupported();
