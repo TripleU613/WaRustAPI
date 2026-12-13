@@ -1,0 +1,322 @@
+# class: LX/FWj;
+# extends: Ljava/lang/Object;
+
+.method public CR9(LL)  # .registers 25
+    # full signature: LX/FWj;->CR9(LX/ElJ;)LX/AQ5;
+    0000..0002  const/4  v9, #0x0
+    0002..0006  move-object/from16  v2, v24
+    0006..000c  invoke-static  {v2, v9}, LX/00l;->A09(Ljava/lang/Object;I)V
+    000c..0010  iget-object  v10, v2, LX/ElJ;->A01:LX/DiW;
+    0010..0014  iget  v0, v10, LX/DiW;->bitField0_:I
+    0014..0018  and-int/lit8  v0, v0, #0x20
+    0018..001e  invoke-static  {v0}, LX/2L9;->A1M(I)Z
+    001e..0020  move-result  v0
+    0020..0022  const/4  v13, #0x0
+    0022..0026  if-eqz  v0, +0x263
+    0026..002a  iget-object  v8, v10, LX/DiW;->extendedTextMessage_:LX/Di6;
+    002a..002e  if-nez  v8, +0x4
+    002e..0032  sget-object  v8, LX/Di6;->DEFAULT_INSTANCE:LX/Di6;
+    0032..0036  new-instance  v14, LX/Aht;
+    0036..003c  invoke-direct  {v14}, Ljava/lang/Object;-><init>()V
+    003c..0040  iget-object  v3, v8, LX/Di6;->text_:Ljava/lang/String;
+    0040..0044  const/high16  v1, #0x10000
+    0044..004a  invoke-static  {v3, v1}, Lcom/whatsapp/infra/core/util/string/StringUtils;->A0F(Ljava/lang/String;I)Ljava/lang/String;
+    004a..004c  move-result-object  v16
+    004c..0050  if-eqz  v16, +0x247
+    0050..0054  iget-object  v0, v8, LX/Di6;->contextInfo_:LX/DiB;
+    0054..0056  move-object  v5, v0
+    0056..005a  if-nez  v0, +0x4
+    005a..005e  sget-object  v0, LX/DiB;->DEFAULT_INSTANCE:LX/DiB;
+    005e..0062  iget  v4, v0, LX/DiB;->bitField1_:I
+    0062..0066  const/high16  v0, #0x40000
+    0066..0068  and-int/2addr  v4, v0
+    0068..006c  move-object/from16  v7, v23
+    006c..0070  if-eqz  v4, +0x23
+    0070..0074  if-nez  v5, +0x4
+    0074..0078  sget-object  v5, LX/DiB;->DEFAULT_INSTANCE:LX/DiB;
+    0078..007c  iget-boolean  v0, v5, LX/DiB;->isSpoiler_:Z
+    007c..0080  if-eqz  v0, +0x1b
+    0080..0084  iget-object  v0, v7, LX/FWj;->A00:LX/05a;
+    0084..008a  invoke-static  {v0}, LX/05a;->A00(LX/05a;)LX/00E;
+    008a..008c  move-result-object  v4
+    008c..0090  const/16  v0, #0x56cd
+    0090..0096  invoke-virtual  {v4, v0}, LX/00E;->A14(I)Z
+    0096..0098  move-result  v0
+    0098..009c  if-nez  v0, +0xd
+    009c..00a0  const-string  v0, "FStatusTextProtobuf/parseStatus future proofing spoiler text status"
+    00a0..00a6  invoke-static  {v0}, Lcom/whatsapp/infra/logging/Log;->e(Ljava/lang/String;)V
+    00a6..00aa  new-instance  v0, LX/Dxl;
+    00aa..00b0  invoke-direct  {v0}, LX/Dxl;-><init>()V
+    00b0..00b2  throw  v0
+    00b2..00b6  iget-object  v6, v8, LX/Di6;->matchedText_:Ljava/lang/String;
+    00b6..00ba  iget-object  v0, v7, LX/FWj;->A04:LX/05a;
+    00ba..00c0  invoke-static  {v0}, LX/05a;->A03(LX/05a;)Ljava/lang/Object;
+    00c0..00c2  move-result-object  v0
+    00c2..00c6  check-cast  v0, LX/1ae;
+    00c6..00cc  invoke-virtual  {v0, v6}, LX/1ae;->A09(Ljava/lang/String;)Z
+    00cc..00ce  move-result  v0
+    00ce..00d2  if-eqz  v0, +0x1ff
+    00d2..00d8  invoke-static  {v3}, LX/00l;->A08(Ljava/lang/Object;)V
+    00d8..00de  invoke-static  {v6}, LX/00l;->A08(Ljava/lang/Object;)V
+    00de..00e4  invoke-static  {v3, v6, v9}, LX/0Cf;->A0z(Ljava/lang/CharSequence;Ljava/lang/CharSequence;Z)Z
+    00e4..00e6  move-result  v0
+    00e6..00ea  if-eqz  v0, +0x1f3
+    00ea..00ee  iget  v0, v8, LX/Di6;->bitField0_:I
+    00ee..00f2  and-int/lit8  v0, v0, #0x8
+    00f2..00f6  if-eqz  v0, +0x1ea
+    00f6..00fa  iget-object  v0, v8, LX/Di6;->title_:Ljava/lang/String;
+    00fa..0100  invoke-static  {v0, v1}, Lcom/whatsapp/infra/core/util/string/StringUtils;->A0F(Ljava/lang/String;I)Ljava/lang/String;
+    0100..0102  move-result-object  v5
+    0102..0106  iget  v0, v8, LX/Di6;->bitField0_:I
+    0106..010a  and-int/lit8  v0, v0, #0x4
+    010a..010e  if-eqz  v0, +0x1db
+    010e..0112  iget-object  v0, v8, LX/Di6;->description_:Ljava/lang/String;
+    0112..0118  invoke-static  {v0, v1}, Lcom/whatsapp/infra/core/util/string/StringUtils;->A0F(Ljava/lang/String;I)Ljava/lang/String;
+    0118..011a  move-result-object  v4
+    011a..011e  iget  v0, v8, LX/Di6;->bitField0_:I
+    011e..0122  and-int/lit16  v0, v0, #0x80
+    0122..0126  if-eqz  v0, +0x1cc
+    0126..012a  iget  v0, v8, LX/Di6;->previewType_:I
+    012a..0130  invoke-static  {v0}, LX/EBp;->forNumber(I)LX/EBp;
+    0130..0132  move-result-object  v1
+    0132..0136  if-nez  v1, +0x4
+    0136..013a  sget-object  v1, LX/EBp;->A02:LX/EBp;
+    013a..013e  sget-object  v0, LX/FWj;->A07:Lcom/google/common/collect/HashBiMap;
+    013e..0144  invoke-virtual  {v0}, Lcom/google/common/collect/HashBiMap;->inverse()LX/0au;
+    0144..0146  move-result-object  v0
+    0146..014c  invoke-static  {v1, v0}, LX/2LA;->A03(Ljava/lang/Object;Ljava/util/Map;)I
+    014c..014e  move-result  v0
+    014e..0154  invoke-static  {v0}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+    0154..0156  move-result-object  v12
+    0156..015a  iget  v0, v8, LX/Di6;->bitField0_:I
+    015a..015e  and-int/lit16  v0, v0, #0x100
+    015e..0162  if-eqz  v0, +0x15
+    0162..0166  iget-object  v0, v8, LX/Di6;->jpegThumbnail_:Lcom/google/protobuf/ByteString;
+    0166..016c  invoke-static  {v0}, LX/DBc;->A1Z(Lcom/google/protobuf/ByteString;)[B
+    016c..016e  move-result-object  v1
+    016e..0170  array-length  v0, v1
+    0170..0174  if-eqz  v0, +0xc
+    0174..0178  iget-object  v0, v7, LX/FWj;->A01:LX/05a;
+    0178..017e  invoke-static  {v0, v1}, LX/DBg;->A1T(LX/05a;[B)Z
+    017e..0180  move-result  v0
+    0180..0184  if-eqz  v0, +0x4
+    0184..0188  iput-object  v1, v14, LX/Aht;->thumbnail:[B
+    0188..018c  iget  v1, v8, LX/Di6;->bitField0_:I
+    018c..0190  const/high16  v0, #0x200000
+    0190..0192  and-int/2addr  v1, v0
+    0192..0196  if-eqz  v1, +0x191
+    0196..019a  iget  v0, v8, LX/Di6;->inviteLinkGroupTypeV2_:I
+    019a..01a0  invoke-static  {v0}, LX/EBD;->forNumber(I)LX/EBD;
+    01a0..01a2  move-result-object  v1
+    01a2..01a6  if-nez  v1, +0x4
+    01a6..01aa  sget-object  v1, LX/EBD;->A01:LX/EBD;
+    01aa..01ae  sget-object  v0, LX/FWj;->A06:Lcom/google/common/collect/HashBiMap;
+    01ae..01b4  invoke-virtual  {v0}, Lcom/google/common/collect/HashBiMap;->inverse()LX/0au;
+    01b4..01b6  move-result-object  v0
+    01b6..01bc  invoke-static  {v1, v0}, LX/2LA;->A03(Ljava/lang/Object;Ljava/util/Map;)I
+    01bc..01be  move-result  v0
+    01be..01c4  invoke-static  {v0}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+    01c4..01c6  move-result-object  v11
+    01c6..01ca  iget  v1, v8, LX/Di6;->bitField0_:I
+    01ca..01ce  and-int/lit8  v0, v1, #0x20
+    01ce..01d2  if-eqz  v0, +0x169
+    01d2..01d6  iget  v0, v8, LX/Di6;->backgroundArgb_:I
+    01d6..01da  iput  v0, v14, LX/Aht;->backgroundColor:I
+    01da..01de  and-int/lit8  v0, v1, #0x10
+    01de..01e2  if-eqz  v0, +0x6
+    01e2..01e6  iget  v0, v8, LX/Di6;->textArgb_:I
+    01e6..01ea  iput  v0, v14, LX/Aht;->textColor:I
+    01ea..01ee  and-int/lit8  v0, v1, #0x40
+    01ee..01f2  if-eqz  v0, +0x12
+    01f2..01f6  iget  v0, v8, LX/Di6;->font_:I
+    01f6..01fc  invoke-static  {v0}, LX/ECJ;->forNumber(I)LX/ECJ;
+    01fc..01fe  move-result-object  v0
+    01fe..0202  if-nez  v0, +0x4
+    0202..0206  sget-object  v0, LX/ECJ;->A07:LX/ECJ;
+    0206..020c  invoke-virtual  {v0}, LX/ECJ;->getNumber()I
+    020c..020e  move-result  v0
+    020e..0212  iput  v0, v14, LX/Aht;->fontStyle:I
+    0212..0216  iget-object  v0, v7, LX/FWj;->A03:LX/05a;
+    0216..021c  invoke-static  {v0}, LX/05a;->A03(LX/05a;)Ljava/lang/Object;
+    021c..021e  move-result-object  v1
+    021e..0222  check-cast  v1, LX/Ele;
+    0222..0226  iget-object  v0, v2, LX/ElJ;->A00:LX/Dxr;
+    0226..022c  invoke-virtual  {v1, v0}, LX/Ele;->A01(LX/Dxr;)LX/Dwc;
+    022c..022e  move-result-object  v15
+    022e..0232  iget-wide  v2, v0, LX/F1Z;->A05:J
+    0232..0236  const-wide/16  v0, #0xffff (-1)
+    0236..023a  new-instance  v13, LX/9Kb;
+    023a..023e  move/from16  v17, v9
+    023e..0242  move-wide/from16  v19, v0
+    0242..0246  move-wide/from16  v21, v2
+    0246..024a  move/from16  v18, v9
+    024a..0250  invoke-direct/range  {v13..v22}, LX/9Kb;-><init>(LX/Aht;LX/Dwc;Ljava/lang/String;IIJJ)V
+    0250..0254  if-eqz  v12, +0x8
+    0254..025a  invoke-virtual  {v12}, Ljava/lang/Number;->intValue()I
+    025a..025c  move-result  v2
+    025c..0260  iput  v2, v13, LX/9Kb;->A01:I
+    0260..0264  if-eqz  v11, +0x8
+    0264..026a  invoke-virtual  {v11}, Ljava/lang/Number;->intValue()I
+    026a..026c  move-result  v2
+    026c..0270  iput  v2, v13, LX/9Kb;->A00:I
+    0270..0274  iput-object  v6, v13, LX/9Kb;->A08:Ljava/lang/String;
+    0274..0278  iput-object  v5, v13, LX/9Kb;->A06:Ljava/lang/String;
+    0278..027c  iput-object  v4, v13, LX/9Kb;->A05:Ljava/lang/String;
+    027c..0280  iget  v2, v10, LX/DiW;->bitField3_:I
+    0280..0284  and-int/lit16  v2, v2, #0x400
+    0284..0288  if-eqz  v2, +0x24
+    0288..028c  iget-object  v2, v10, LX/DiW;->statusLinkPreviewMetadata_:LX/DYC;
+    028c..028e  move-object  v3, v2
+    028e..0292  if-nez  v2, +0x4
+    0292..0296  sget-object  v2, LX/DYC;->DEFAULT_INSTANCE:LX/DYC;
+    0296..029a  iget  v2, v2, LX/DYC;->bitField0_:I
+    029a..029e  and-int/lit8  v2, v2, #0x1
+    029e..02a2  if-eqz  v2, +0x17
+    02a2..02a6  if-nez  v3, +0x4
+    02a6..02aa  sget-object  v3, LX/DYC;->DEFAULT_INSTANCE:LX/DYC;
+    02aa..02ae  iget  v2, v3, LX/DYC;->style_:I
+    02ae..02b4  invoke-static  {v2}, LX/EBF;->forNumber(I)LX/EBF;
+    02b4..02b6  move-result-object  v2
+    02b6..02ba  if-nez  v2, +0x4
+    02ba..02be  sget-object  v2, LX/EBF;->A01:LX/EBF;
+    02be..02c4  invoke-virtual  {v2}, LX/EBF;->getNumber()I
+    02c4..02c6  move-result  v2
+    02c6..02cc  invoke-virtual  {v13, v2}, LX/9Kb;->A0a(I)V
+    02cc..02d0  iget  v3, v8, LX/Di6;->bitField0_:I
+    02d0..02d4  and-int/lit16  v2, v3, #0x800
+    02d4..02da  invoke-static  {v2}, LX/2L9;->A1M(I)Z
+    02da..02dc  move-result  v2
+    02dc..02e0  const-wide/16  v9, #0x3e8
+    02e0..02e4  if-eqz  v2, +0x58
+    02e4..02e8  iget-object  v2, v8, LX/Di6;->thumbnailDirectPath_:Ljava/lang/String;
+    02e8..02ec  if-eqz  v2, +0x54
+    02ec..02f2  invoke-virtual  {v2}, Ljava/lang/String;->length()I
+    02f2..02f4  move-result  v2
+    02f4..02f8  if-eqz  v2, +0x4e
+    02f8..02fc  and-int/lit16  v2, v3, #0x1000
+    02fc..0300  if-eqz  v2, +0x4a
+    0300..0304  sget-object  v2, LX/1vU;->A0B:LX/1vU;
+    0304..0308  new-instance  v5, LX/9Lq;
+    0308..030e  invoke-direct  {v5, v2, v0, v1}, LX/2Go;-><init>(LX/1vU;J)V
+    030e..0312  iget-object  v2, v8, LX/Di6;->thumbnailDirectPath_:Ljava/lang/String;
+    0312..0316  iput-object  v2, v5, LX/2Go;->A06:Ljava/lang/String;
+    0316..031a  iget-object  v2, v8, LX/Di6;->thumbnailSha256_:Lcom/google/protobuf/ByteString;
+    031a..0320  invoke-static  {v2, v5}, LX/DBf;->A13(Lcom/google/protobuf/ByteString;LX/2Go;)V
+    0320..0324  iget  v2, v8, LX/Di6;->bitField0_:I
+    0324..0328  and-int/lit16  v2, v2, #0x2000
+    0328..032c  if-eqz  v2, +0x7
+    032c..0330  iget-object  v2, v8, LX/Di6;->thumbnailEncSha256_:Lcom/google/protobuf/ByteString;
+    0330..0336  invoke-static  {v2, v5}, LX/DBf;->A12(Lcom/google/protobuf/ByteString;LX/2Go;)V
+    0336..033a  iget  v2, v8, LX/Di6;->bitField0_:I
+    033a..033e  and-int/lit16  v2, v2, #0x4000
+    033e..0342  if-eqz  v2, +0x7
+    0342..0346  iget-object  v2, v8, LX/Di6;->mediaKey_:Lcom/google/protobuf/ByteString;
+    0346..034c  invoke-static  {v2, v5}, LX/DBc;->A1G(Lcom/google/protobuf/ByteString;LX/2Go;)V
+    034c..0350  iget  v4, v8, LX/Di6;->bitField0_:I
+    0350..0356  const  v2, #0x8000
+    0356..0358  and-int/2addr  v2, v4
+    0358..035c  if-eqz  v2, +0x7
+    035c..0360  iget-wide  v2, v8, LX/Di6;->mediaKeyTimestamp_:J
+    0360..0362  mul-long/2addr  v2, v9
+    0362..0366  iput-wide  v2, v5, LX/2Go;->A02:J
+    0366..036a  const/high16  v2, #0x20000
+    036a..036c  and-int/2addr  v2, v4
+    036c..0370  if-eqz  v2, +0x6
+    0370..0374  iget  v2, v8, LX/Di6;->thumbnailWidth_:I
+    0374..0378  iput  v2, v5, LX/2Go;->A01:I
+    0378..037c  const/high16  v2, #0x10000
+    037c..037e  and-int/2addr  v4, v2
+    037e..0382  if-eqz  v4, +0x6
+    0382..0386  iget  v2, v8, LX/Di6;->thumbnailHeight_:I
+    0386..038a  iput  v2, v5, LX/2Go;->A00:I
+    038a..0390  invoke-static  {v13, v5}, LX/A30;->A01(LX/AQ5;LX/9Lq;)V
+    0390..0394  iget  v3, v8, LX/Di6;->bitField0_:I
+    0394..0398  const/high16  v2, #0x2000000
+    0398..039a  and-int/2addr  v3, v2
+    039a..039e  if-eqz  v3, +0x65
+    039e..03a2  iget-object  v4, v8, LX/Di6;->faviconMMSMetadata_:LX/DgQ;
+    03a2..03a6  if-nez  v4, +0x4
+    03a6..03aa  sget-object  v4, LX/DgQ;->DEFAULT_INSTANCE:LX/DgQ;
+    03aa..03ae  iget  v3, v4, LX/DgQ;->bitField0_:I
+    03ae..03b2  and-int/lit8  v2, v3, #0x1
+    03b2..03b6  if-eqz  v2, +0x59
+    03b6..03ba  iget-object  v2, v4, LX/DgQ;->thumbnailDirectPath_:Ljava/lang/String;
+    03ba..03be  if-eqz  v2, +0x55
+    03be..03c4  invoke-virtual  {v2}, Ljava/lang/String;->length()I
+    03c4..03c6  move-result  v2
+    03c6..03ca  if-eqz  v2, +0x4f
+    03ca..03ce  and-int/lit8  v2, v3, #0x2
+    03ce..03d2  if-eqz  v2, +0x4b
+    03d2..03d6  sget-object  v2, LX/1vU;->A04:LX/1vU;
+    03d6..03da  new-instance  v3, LX/9Lq;
+    03da..03e0  invoke-direct  {v3, v2, v0, v1}, LX/2Go;-><init>(LX/1vU;J)V
+    03e0..03e4  iget-object  v0, v4, LX/DgQ;->thumbnailDirectPath_:Ljava/lang/String;
+    03e4..03e8  iput-object  v0, v3, LX/2Go;->A06:Ljava/lang/String;
+    03e8..03ec  iget-object  v0, v4, LX/DgQ;->thumbnailSha256_:Lcom/google/protobuf/ByteString;
+    03ec..03f2  invoke-static  {v0, v3}, LX/DBf;->A13(Lcom/google/protobuf/ByteString;LX/2Go;)V
+    03f2..03f6  iget  v0, v4, LX/DgQ;->bitField0_:I
+    03f6..03fa  and-int/lit8  v0, v0, #0x4
+    03fa..03fe  if-eqz  v0, +0x7
+    03fe..0402  iget-object  v0, v4, LX/DgQ;->thumbnailEncSha256_:Lcom/google/protobuf/ByteString;
+    0402..0408  invoke-static  {v0, v3}, LX/DBf;->A12(Lcom/google/protobuf/ByteString;LX/2Go;)V
+    0408..040c  iget  v0, v4, LX/DgQ;->bitField0_:I
+    040c..0410  and-int/lit8  v0, v0, #0x8
+    0410..0414  if-eqz  v0, +0x7
+    0414..0418  iget-object  v0, v4, LX/DgQ;->mediaKey_:Lcom/google/protobuf/ByteString;
+    0418..041e  invoke-static  {v0, v3}, LX/DBc;->A1G(Lcom/google/protobuf/ByteString;LX/2Go;)V
+    041e..0422  iget  v2, v4, LX/DgQ;->bitField0_:I
+    0422..0426  and-int/lit8  v0, v2, #0x10
+    0426..042a  if-eqz  v0, +0x7
+    042a..042e  iget-wide  v0, v4, LX/DgQ;->mediaKeyTimestamp_:J
+    042e..0430  mul-long/2addr  v0, v9
+    0430..0434  iput-wide  v0, v3, LX/2Go;->A02:J
+    0434..0438  and-int/lit8  v0, v2, #0x40
+    0438..043c  if-eqz  v0, +0x6
+    043c..0440  iget  v0, v4, LX/DgQ;->thumbnailWidth_:I
+    0440..0444  iput  v0, v3, LX/2Go;->A01:I
+    0444..0448  and-int/lit8  v0, v2, #0x20
+    0448..044c  if-eqz  v0, +0x6
+    044c..0450  iget  v0, v4, LX/DgQ;->thumbnailHeight_:I
+    0450..0454  iput  v0, v3, LX/2Go;->A00:I
+    0454..0458  new-instance  v0, LX/9Lp;
+    0458..045e  invoke-direct  {v0, v3}, LX/9Lp;-><init>(LX/2Go;)V
+    045e..0464  invoke-static  {v13, v0}, LX/A31;->A01(LX/9Kb;LX/9Lp;)V
+    0464..0468  iget-object  v0, v7, LX/FWj;->A02:LX/05a;
+    0468..046e  invoke-static  {v0}, LX/05a;->A03(LX/05a;)Ljava/lang/Object;
+    046e..0470  move-result-object  v1
+    0470..0474  check-cast  v1, LX/EfR;
+    0474..0478  iget-object  v0, v8, LX/Di6;->contextInfo_:LX/DiB;
+    0478..047c  if-nez  v0, +0x4
+    047c..0480  sget-object  v0, LX/DiB;->DEFAULT_INSTANCE:LX/DiB;
+    0480..0486  invoke-static  {v0}, LX/00l;->A05(Ljava/lang/Object;)V
+    0486..048c  invoke-virtual  {v1, v13, v0}, LX/EfR;->A01(LX/AQ5;LX/DiB;)V
+    048c..0490  iget-object  v0, v7, LX/FWj;->A00:LX/05a;
+    0490..0496  invoke-static  {v0}, LX/2L8;->A0o(LX/05a;)LX/08Y;
+    0496..0498  move-result-object  v0
+    0498..049e  invoke-static  {v0, v13, v8}, LX/Epq;->A01(LX/08Y;LX/1e1;LX/Di6;)V
+    049e..04a0  return-object  v13
+    04a0..04a4  and-int/lit8  v0, v1, #0x10
+    04a4..04a8  if-nez  v0, -0x165
+    04a8..04ac  and-int/lit8  v0, v1, #0x40
+    04ac..04b0  if-eqz  v0, -0x14d
+    04b0..04b4  goto/16  -0x16b
+    04b4..04b6  move-object  v11, v13
+    04b6..04ba  goto/16  -0x178
+    04ba..04bc  move-object  v12, v13
+    04bc..04c0  goto/16  -0x1b3
+    04c0..04c2  move-object  v4, v13
+    04c2..04c6  goto/16  -0x1d4
+    04c6..04c8  move-object  v5, v13
+    04c8..04cc  goto/16  -0x1e3
+    04cc..04ce  move-object  v5, v13
+    04ce..04d0  move-object  v4, v13
+    04d0..04d2  move-object  v6, v13
+    04d2..04d4  move-object  v11, v13
+    04d4..04d6  move-object  v12, v13
+    04d6..04da  goto/16  -0x188
+    04da..04de  const-string  v0, "FStatusTextProtobuf/parseStatus status text cannot be null"
+    04de..04e4  invoke-static  {v0, v9}, LX/Dxp;->A05(Ljava/lang/String;I)LX/Dxp;
+    04e4..04e6  move-result-object  v0
+    04e6..04e8  throw  v0
+    04e8..04ea  return-object  v13
+.end method

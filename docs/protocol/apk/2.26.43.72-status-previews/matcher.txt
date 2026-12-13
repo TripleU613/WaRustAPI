@@ -1,0 +1,22 @@
+# class: LX/1ae;
+# extends: Ljava/lang/Object;
+
+.method public A09(ZL)  # .registers 6
+    # full signature: LX/1ae;->A09(Ljava/lang/String;)Z
+    0000..0002  const/4  v3, #0x0
+    0002..0004  const/4  v0, #0x1
+    0004..0006  const/4  v2, #0x1
+    0006..000c  invoke-static  {v5, v0, v0, v3, v3}, LX/1ae;->A03(Ljava/lang/String;ZZZZ)Ljava/util/ArrayList;
+    000c..000e  move-result-object  v1
+    000e..0012  if-eqz  v1, +0x13
+    0012..0018  invoke-virtual  {v1}, Ljava/util/AbstractCollection;->size()I
+    0018..001a  move-result  v0
+    001a..001e  if-ne  v0, v2, +0xd
+    001e..0024  invoke-virtual  {v1, v3}, Ljava/util/AbstractList;->get(I)Ljava/lang/Object;
+    0024..0026  move-result-object  v0
+    0026..002c  invoke-static  {v0, v5}, LX/00l;->areEqual(Ljava/lang/Object;Ljava/lang/Object;)Z
+    002c..002e  move-result  v0
+    002e..0032  if-eqz  v0, +0x3
+    0032..0034  return  v2
+    0034..0036  return  v3
+.end method

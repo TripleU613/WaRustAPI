@@ -1,0 +1,62 @@
+{
+  "EBF-forNumber.txt": {
+    "bytes": 819,
+    "sha256": "60f22b99cf945f25b01c01452daea4d47a9ce70b7a7d84c44a312db2b1fd2d41"
+  },
+  "EBF-values.txt": {
+    "bytes": 1527,
+    "sha256": "2d1f6b33daef0e2266320068c6c37e4412e20955fd392d6bd6aa1cfec73c5c7b"
+  },
+  "EBp-forNumber.txt": {
+    "bytes": 1137,
+    "sha256": "c39a51f3d628799821e39f40fe4ae63c59071739e47d93979125e542fb84f069"
+  },
+  "EBp-values.txt": {
+    "bytes": 2189,
+    "sha256": "0bda99d77d9ef7479fa600cc769f0428b64cffd61f417904bd8d557986a18d1e"
+  },
+  "README.md": {
+    "bytes": 225,
+    "sha256": "9920112e5119b6f62bc6b4705a61ddbe099dedc41fa62778e162fd1a691b6969"
+  },
+  "extended.txt": {
+    "bytes": 7754,
+    "sha256": "5fa1cd0839e50e194d5d029bc96a3fb3dda6baa9f420a04236f4067fcf3c2245"
+  },
+  "extract.txt": {
+    "bytes": 3660,
+    "sha256": "c03b4e09dd44dc7ca785c8d084698fb84341ca7704afab658323879e5f5d369c"
+  },
+  "layout.txt": {
+    "bytes": 3114,
+    "sha256": "e75c74643fc37dfc735adb7fd2a55c30d0b261d6fab4ecc586b8d3196cc3e4a1"
+  },
+  "manifest.json": {
+    "bytes": 1000,
+    "sha256": "af9eafff8b7060c2d4513d4adb98ec0d35c98c8b86dcf2b4ab47a31ae8fd25ef"
+  },
+  "matcher.txt": {
+    "bytes": 936,
+    "sha256": "0ffb9ec70843df6f931e7bd5cacc5956304240e1536592d3d45d4330cf76fd76"
+  },
+  "patterns.txt": {
+    "bytes": 19534,
+    "sha256": "9a9e5ebdefa68fcc8050f5d88135277a6a7803a851591c7c0ed84bade66ae5e5"
+  },
+  "reader.txt": {
+    "bytes": 16754,
+    "sha256": "90bb912d7e1ce6651b6e9cf65c0ca8c99183fa006c45e8b1f08daae8749e4bba"
+  },
+  "save-layout.txt": {
+    "bytes": 2910,
+    "sha256": "c834bb2a1cf9c98726a4df79e4270f058c1f901e216e23a3c0e09cc68144f91c"
+  },
+  "targets.json": {
+    "bytes": 3617,
+    "sha256": "f3498458aef21f1642c0e134bd464c94c73e0a6dcba83cae4f36c62e50ac725f"
+  },
+  "type-map.txt": {
+    "bytes": 3521,
+    "sha256": "be54f745930d40ef02583f2752679d0c323a8bdbf481c246d0251194db19909b"
+  }
+}

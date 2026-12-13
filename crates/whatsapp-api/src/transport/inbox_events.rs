@@ -37,6 +37,7 @@ mod rsvp;
 mod selection;
 mod spoiler;
 mod status_notification;
+mod status_preview;
 mod status_quote;
 mod sticker_pack;
 mod template;
@@ -718,6 +719,7 @@ fn project(
     own: &[crate::model::jid::Jid],
 ) -> SyncEvent {
     let unsupported = || unsupported_event(key);
+    let mut status_preview = None;
     let mut nested_quote = None;
     let (content, expiration_seconds) = if let Some(content) = content {
         content
@@ -1060,7 +1062,12 @@ fn project(
         }
         // Only known top-level text and metadata fields. Wrappers, protocol messages
         // and mixed media must never become an ordinary text event accidentally.
-        if fields.iter().any(|v| !matches!(v, 1 | 6 | 35))
+        let status_text = fields.contains(&6)
+            && matches!(chat_and_sender(key,node),Some((ChatId::Broadcast(b),_)) if b.is_status());
+        if fields
+            .iter()
+            .any(|v| !(matches!(v, 1 | 6 | 35) || (status_text && *v == 130)))
+            || fields.iter().filter(|v| **v == 130).count() > 1
             || fields.iter().filter(|v| matches!(v, 1 | 6)).count() != 1
         {
             return unsupported();
@@ -1071,6 +1078,9 @@ fn project(
         let Some(quoted) = text_quote(key, node, &text, own) else {
             return unsupported();
         };
+        if status_text {
+            status_preview = status_preview::decode(payload, &text.text);
+        }
         nested_quote = text.quoted;
         (
             MessageContent::Text {
@@ -1115,6 +1125,7 @@ fn project(
         server_timestamp,
         observed_at: Timestamp::now(),
         content,
+        status_preview,
         quoted_status,
         ephemerality: Ephemerality {
             expiration_seconds,

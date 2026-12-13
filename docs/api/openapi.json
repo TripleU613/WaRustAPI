@@ -7310,6 +7310,96 @@
         "x-live": false,
         "description": "Optional message metadata fragment for a quoted question answer. Original status ownership follows the replying sender. The ordinary quote still names the target of the reply."
       },
+      "StatusPreviewMetadata": {
+        "type": "object",
+        "required": [
+          "status_preview"
+        ],
+        "properties": {
+          "status_preview": {
+            "type": "object",
+            "required": [
+              "layout",
+              "link"
+            ],
+            "properties": {
+              "layout": {
+                "enum": [
+                  null,
+                  "Auto",
+                  "Compact",
+                  "Full",
+                  "Immersive"
+                ]
+              },
+              "link": {
+                "type": [
+                  "object",
+                  "null"
+                ],
+                "required": [
+                  "matched_text",
+                  "title",
+                  "description",
+                  "kind",
+                  "thumbnail"
+                ],
+                "properties": {
+                  "matched_text": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 4096
+                  },
+                  "title": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 65536
+                  },
+                  "description": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 65536
+                  },
+                  "kind": {
+                    "enum": [
+                      null,
+                      "None",
+                      "Video",
+                      "Placeholder",
+                      "Image",
+                      "PaymentLinks",
+                      "Profile"
+                    ]
+                  },
+                  "thumbnail": {
+                    "type": [
+                      "array",
+                      "null"
+                    ],
+                    "items": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 255
+                    },
+                    "maxItems": 65536
+                  }
+                },
+                "additionalProperties": false
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "additionalProperties": false,
+        "x-cli": "events",
+        "x-transport": "Android incoming private status events",
+        "x-live": false,
+        "description": "Optional message metadata fragment on an extended text status. Layout is independent of the matched link. Matched text is an inert sender claim limited to 4096 UTF-16 units."
+      },
       "LocationRequestContent": {
         "oneOf": [
           {
@@ -12584,6 +12674,9 @@
         },
         "x-quoted-status-metadata": {
           "$ref": "#/components/schemas/QuotedStatusMetadata"
+        },
+        "x-status-preview-metadata": {
+          "$ref": "#/components/schemas/StatusPreviewMetadata"
         },
         "x-location-request-content": {
           "$ref": "#/components/schemas/LocationRequestContent"

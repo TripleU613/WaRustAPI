@@ -1,0 +1,54 @@
+# class: LX/9Kb;
+# extends: LX/AQ5;
+
+.method public A0a(VI)  # .registers 7
+    # full signature: LX/9Kb;->A0a(I)V
+    0000..0006  invoke-direct  {v5}, LX/9Kb;->A00()LX/AQ7;
+    0006..0008  move-result-object  v0
+    0008..000c  iget-object  v4, v0, LX/AQ7;->A02:LX/989;
+    000c..000e  monitor-enter
+    000e..0012  if-nez  v6, +0xc
+    0012..0016  iget-object  v0, v4, Lcom/google/protobuf/GeneratedMessageLite$Builder;->instance:Lcom/google/protobuf/GeneratedMessageLite;
+    0016..001a  check-cast  v0, LX/99S;
+    001a..001e  iget  v0, v0, LX/99S;->bitField0_:I
+    001e..0022  and-int/lit8  v0, v0, #0x2
+    0022..0026  if-eqz  v0, +0x45
+    0026..002c  invoke-static  {v6}, LX/9bG;->forNumber(I)LX/9bG;
+    002c..002e  move-result-object  v3
+    002e..0032  if-nez  v3, +0x4
+    0032..0036  sget-object  v3, LX/9bG;->A01:LX/9bG;
+    0036..003a  iget-object  v0, v4, Lcom/google/protobuf/GeneratedMessageLite$Builder;->instance:Lcom/google/protobuf/GeneratedMessageLite;
+    003a..003e  check-cast  v0, LX/99S;
+    003e..0042  iget-object  v0, v0, LX/99S;->linkPreviewMetadata_:LX/99n;
+    0042..0046  if-nez  v0, +0x4
+    0046..004a  sget-object  v0, LX/99n;->DEFAULT_INSTANCE:LX/99n;
+    004a..0050  invoke-virtual  {v0}, Lcom/google/protobuf/GeneratedMessageLite;->toBuilder()Lcom/google/protobuf/GeneratedMessageLite$Builder;
+    0050..0052  move-result-object  v2
+    0052..0056  check-cast  v2, LX/987;
+    0056..005c  invoke-static  {v2}, LX/8t1;->A0Z(Lcom/google/protobuf/GeneratedMessageLite$Builder;)Lcom/google/protobuf/GeneratedMessageLite;
+    005c..005e  move-result-object  v1
+    005e..0062  check-cast  v1, LX/99n;
+    0062..0066  sget  v0, LX/99n;->FB_EXPERIMENT_ID_FIELD_NUMBER:I
+    0066..006c  invoke-virtual  {v3}, LX/9bG;->getNumber()I
+    006c..006e  move-result  v0
+    006e..0072  iput  v0, v1, LX/99n;->linkPreviewStyle_:I
+    0072..0076  iget  v0, v1, LX/99n;->bitField0_:I
+    0076..007a  or-int/lit8  v0, v0, #0x4
+    007a..007e  iput  v0, v1, LX/99n;->bitField0_:I
+    007e..0084  invoke-static  {v4}, LX/8t1;->A0Z(Lcom/google/protobuf/GeneratedMessageLite$Builder;)Lcom/google/protobuf/GeneratedMessageLite;
+    0084..0086  move-result-object  v1
+    0086..008a  check-cast  v1, LX/99S;
+    008a..0090  invoke-virtual  {v2}, Lcom/google/protobuf/GeneratedMessageLite$Builder;->build()Lcom/google/protobuf/GeneratedMessageLite;
+    0090..0092  move-result-object  v0
+    0092..0096  check-cast  v0, LX/99n;
+    0096..009c  invoke-virtual  {v0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+    009c..00a0  iput-object  v0, v1, LX/99S;->linkPreviewMetadata_:LX/99n;
+    00a0..00a4  iget  v0, v1, LX/99S;->bitField0_:I
+    00a4..00a8  or-int/lit8  v0, v0, #0x2
+    00a8..00ac  iput  v0, v1, LX/99S;->bitField0_:I
+    00ac..00ae  monitor-exit
+    00ae..00b0  return-void
+    00b0..00b2  move-exception  v0
+    00b2..00b4  monitor-exit
+    00b4..00b6  throw  v0
+.end method

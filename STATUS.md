@@ -1,3 +1,5 @@
+**Status link previews (2026-12-12, offline).** Incoming extended text statuses support layout metadata and inert link previews with bounded inline images. [Evidence](docs/protocol/status-previews.md).
+
 **Quoted status answers (2026-12-12, offline).** Text replies preserve the status answer, original status ID and bounded preview separately from the regular quote. [Evidence](docs/protocol/status-interactions.md#quoted-status-answers).
 
 **Status sticker interactions (2026-12-12, offline).** Private events preserve sticker identifiers, scoped references and the Android reaction category. [Evidence](docs/protocol/status-interactions.md).

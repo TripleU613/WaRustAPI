@@ -91,3 +91,67 @@ impl std::fmt::Debug for QuotedStatusAnswer {
         f.write_str("QuotedStatusAnswer([redacted])")
     }
 }
+
+/// Sender-selected Android status link layout (EBF).
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub enum PreviewLayout {
+    /// Select automatically.
+    Auto,
+    /// Compact layout.
+    Compact,
+    /// Full layout.
+    Full,
+    /// Immersive layout.
+    Immersive,
+}
+
+/// Android extended text preview type (EBp).
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub enum PreviewKind {
+    /// No specialized presentation.
+    None,
+    /// Video link.
+    Video,
+    /// Placeholder card.
+    Placeholder,
+    /// Image link.
+    Image,
+    /// Payment link.
+    PaymentLinks,
+    /// Profile link.
+    Profile,
+}
+
+/// Private presentation of a link in a text status.
+#[derive(Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct StatusPreview {
+    /// Explicit style, including a sender-selected automatic layout.
+    pub layout: Option<PreviewLayout>,
+    /// Present only when the matched text is recognized in the body.
+    pub link: Option<StatusLink>,
+}
+
+/// Inert sender claims. No remote resource is resolved.
+#[derive(Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct StatusLink {
+    /// Exact substring from the message.
+    pub matched_text: String,
+    /// Sender-provided card title.
+    pub title: Option<String>,
+    /// Sender-provided card description.
+    pub description: Option<String>,
+    /// Preview type when present.
+    pub kind: Option<PreviewKind>,
+    /// Bounded inline image.
+    pub thumbnail: Option<super::message::LocationThumbnail>,
+}
+impl std::fmt::Debug for StatusLink {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str("StatusLink([redacted])")
+    }
+}
+impl std::fmt::Debug for StatusPreview {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str("StatusPreview([redacted])")
+    }
+}

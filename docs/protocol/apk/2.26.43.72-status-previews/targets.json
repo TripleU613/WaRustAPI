@@ -1,0 +1,122 @@
+{
+  "status-preview-ebf-fornumber": {
+    "class": "LX/EBF;",
+    "file": "EBF-forNumber.txt",
+    "method_filter": "forNumber",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/status_preview.rs",
+      "crates/whatsapp-api/src/model/status_notification.rs"
+    ]
+  },
+  "status-preview-ebf-values": {
+    "class": "LX/EBF;",
+    "file": "EBF-values.txt",
+    "method_filter": "<clinit>",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/status_preview.rs",
+      "crates/whatsapp-api/src/model/status_notification.rs"
+    ]
+  },
+  "status-preview-ebp-fornumber": {
+    "class": "LX/EBp;",
+    "file": "EBp-forNumber.txt",
+    "method_filter": "forNumber",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/status_preview.rs",
+      "crates/whatsapp-api/src/model/status_notification.rs"
+    ]
+  },
+  "status-preview-ebp-values": {
+    "class": "LX/EBp;",
+    "file": "EBp-values.txt",
+    "method_filter": "<clinit>",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/status_preview.rs",
+      "crates/whatsapp-api/src/model/status_notification.rs"
+    ]
+  },
+  "status-preview-extended": {
+    "class": "LX/Di6;",
+    "file": "extended.txt",
+    "method_filter": "dynamicMethod",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/status_preview.rs",
+      "crates/whatsapp-api/src/model/status_notification.rs"
+    ]
+  },
+  "status-preview-extract": {
+    "class": "LX/1ae;",
+    "file": "extract.txt",
+    "method_filter": "A03",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/status_preview.rs",
+      "crates/whatsapp-api/src/model/status_notification.rs"
+    ]
+  },
+  "status-preview-layout": {
+    "class": "LX/DYC;",
+    "file": "layout.txt",
+    "method_filter": "dynamicMethod",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/status_preview.rs",
+      "crates/whatsapp-api/src/model/status_notification.rs"
+    ]
+  },
+  "status-preview-matcher": {
+    "class": "LX/1ae;",
+    "file": "matcher.txt",
+    "method_filter": "A09",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/status_preview.rs",
+      "crates/whatsapp-api/src/model/status_notification.rs"
+    ]
+  },
+  "status-preview-patterns": {
+    "class": "LX/27N;",
+    "file": "patterns.txt",
+    "method_filter": "<clinit>",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/status_preview.rs",
+      "crates/whatsapp-api/src/model/status_notification.rs"
+    ]
+  },
+  "status-preview-reader": {
+    "class": "LX/FWj;",
+    "file": "reader.txt",
+    "method_filter": "CR9",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/status_preview.rs",
+      "crates/whatsapp-api/src/model/status_notification.rs"
+    ]
+  },
+  "status-preview-save-layout": {
+    "class": "LX/9Kb;",
+    "file": "save-layout.txt",
+    "method_filter": "A0a",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/status_preview.rs",
+      "crates/whatsapp-api/src/model/status_notification.rs"
+    ]
+  },
+  "status-preview-type-map": {
+    "class": "LX/FWj;",
+    "file": "type-map.txt",
+    "method_filter": "<clinit>",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/status_preview.rs",
+      "crates/whatsapp-api/src/model/status_notification.rs"
+    ]
+  }
+}

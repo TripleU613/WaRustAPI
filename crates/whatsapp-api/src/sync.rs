@@ -116,7 +116,7 @@ pub struct SendStatusUpdate {
 #[non_exhaustive]
 #[allow(
     clippy::large_enum_variant,
-    reason = "Keep the public NewMessage(Message) constructor and patterns stable. Only the optional status quote adds a pointer, with its contents already boxed."
+    reason = "Keep the public NewMessage(Message) constructor and patterns stable. Optional status metadata is already boxed."
 )]
 pub enum SyncEvent {
     /// A new message was committed.
