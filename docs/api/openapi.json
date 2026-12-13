@@ -10786,7 +10786,7 @@
         "properties": {
           "text": {
             "type": "string",
-            "description": "Status text, 1..=4096 bytes"
+            "description": "Status text, 1..=4096 bytes for text posts or empty for image posts"
           },
           "audience": {
             "type": "array",
@@ -10798,16 +10798,16 @@
           "ranking_version": {
             "type": "integer",
             "format": "int32",
-            "description": "Optional text status ranking version. Explicit zero is encoded.",
+            "description": "Optional text or image status ranking version. Explicit zero is encoded.",
             "x-cli": "lab-transport --login --message <PRIVATE_JSON>",
             "x-transport": ["cli"],
-            "x-library": "whatsapp_api::transport::group_send::status_post_payload",
+            "x-library": ["whatsapp_api::transport::group_send::status_post_payload", "whatsapp_api::transport::image_upload::prepare"],
             "x-live": true
           },
           "list_metadata": {
             "type": "object",
             "additionalProperties": false,
-            "description": "Text status label requiring settled property 19074 equal to one. An empty object selects Close Friends. The audience array alone determines recipients.",
+            "description": "Text or image status label requiring settled property 19074 equal to one. An empty object selects Close Friends. The audience array alone determines recipients.",
             "properties": {
               "name": {
                 "type": ["string", "null"],
@@ -10820,7 +10820,7 @@
             },
             "x-cli": "lab-transport --login --message <PRIVATE_JSON>",
             "x-transport": ["cli"],
-            "x-library": "whatsapp_api::transport::group_send::status_post_payload",
+            "x-library": ["whatsapp_api::transport::group_send::status_post_payload", "whatsapp_api::transport::image_upload::prepare"],
             "x-live": true
           },
           "font": {

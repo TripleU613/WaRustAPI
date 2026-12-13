@@ -771,7 +771,7 @@ enum Cmd {
         recheck_refusal: bool,
         /// Private JSON: request_id plus exactly one target — `to` (direct),
         /// `group` (`…@g.us` sender-key fan-out) or `status` (a status post
-        /// with its own audience, font and colours). Text statuses also accept
+        /// with its own audience, font and colours). Text and image statuses accept
         /// ranking_version and list_metadata (name and emoji, property 19074).
         #[arg(long, requires = "login")]
         message: Option<PathBuf>,

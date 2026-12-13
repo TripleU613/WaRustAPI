@@ -777,7 +777,20 @@ pub async fn prepare(
     message: &MessageRequest,
     config: &LabRegistrationConfig,
 ) -> Result<Option<Zeroizing<Vec<u8>>>> {
-    prepare_bound(store, message, config, message.to.to_string()).await
+    // Check eligibility before upload. The stored upload stays reusable and
+    // context-free, including when prepare_bound returns a previous result.
+    let context = match (&message.status, &message.image) {
+        (Some(post), Some(_)) => super::group_send::status_post_context(store, post)?,
+        _ => None,
+    };
+    let payload = prepare_bound(store, message, config, message.to.to_string()).await?;
+    match (context, payload) {
+        (Some(context), Some(raw)) => Ok(Some(Zeroizing::new(
+            super::quotes::status_image_context(&raw, &context)?,
+        ))),
+        (Some(_), None) => Err(invalid("missing status image payload")),
+        (None, raw) => Ok(raw),
+    }
 }
 
 /// Normal-outbox upload with an explicit group-chat binding. This is private
@@ -1151,6 +1164,101 @@ async fn upload_prepared(
 
 #[cfg(test)]
 mod tests {
+    #[tokio::test]
+    async fn image_status_context_preserves_cached_upload_and_rejects_ambiguous_images() {
+        use super::*;
+        use crate::session::{AccountRecord, RegistrationStatus};
+        use crate::transport::quotes::status_image_context;
+        let dir = tempfile::tempdir().unwrap();
+        let store = super::super::group_fanout::tests::open(&dir.path().join("status.redb"));
+        let source = dir.path().join("fixture.png");
+        let mut png = b"\x89PNG\r\n\x1a\n\0\0\0\rIHDR".to_vec();
+        png.extend_from_slice(&1u32.to_be_bytes());
+        png.extend_from_slice(&1u32.to_be_bytes());
+        png.resize(33, 0);
+        std::fs::write(&source, &png).unwrap();
+        let mut json = tempfile::NamedTempFile::new_in(dir.path()).unwrap();
+        serde_json::to_writer(&mut json,&serde_json::json!({"request_id":"photo","image":source,"status":{"text":"","audience":["3@lid"],"ranking_version":0}})).unwrap();
+        let mut message = MessageRequest::read(json.path()).unwrap();
+        let mut config: LabRegistrationConfig =
+            serde_json::from_str(crate::registration::request::TEMPLATE_JSON).unwrap();
+        config.token = Zeroizing::new("offline-fixture".into());
+        let account = AccountRecord {
+            generation: store.generation(),
+            phone: Some(config.phone.clone()),
+            registration: RegistrationStatus::Registered,
+            ..Default::default()
+        };
+        let key = b"message:photo:upload";
+        let saved = serde_json::json!({"status":"uploaded","hash":input_hash(&message,&png),"to":"","protobuf":[26,3,248,1,1]});
+        store
+            .write(|tx| {
+                account.save(tx)?;
+                tx.put_json(Table::Checkpoints, key, 1, &saved)
+            })
+            .unwrap();
+        let expected = [26, 9, 248, 1, 1, 138, 1, 3, 224, 3, 0];
+        for _ in 0..2 {
+            assert_eq!(
+                &**prepare(&store, &message, &config).await.unwrap().unwrap(),
+                &expected
+            );
+        }
+        message.status.as_mut().unwrap().ranking_version = None;
+        assert_eq!(
+            &**prepare(&store, &message, &config).await.unwrap().unwrap(),
+            &[26, 3, 248, 1, 1]
+        );
+        message.status.as_mut().unwrap().list_metadata = Some(serde_json::from_str("{}").unwrap());
+        assert!(prepare(&store, &message, &config).await.is_err());
+        use crate::{
+            binary::Node,
+            transport::{abprops, actions},
+        };
+        let id = abprops::queue(&store).unwrap();
+        actions::reserve_pending(&store).unwrap();
+        let prop = Node::new("prop")
+            .attr("config_code", "19074")
+            .attr("config_value", "1");
+        let props = Node::new("props").attr("hash", "h").children(vec![prop]);
+        assert!(
+            actions::record_reply(
+                &store,
+                &Node::new("iq")
+                    .attr("type", "result")
+                    .attr("id", id)
+                    .children(vec![props])
+            )
+            .unwrap()
+        );
+        message.status.as_mut().unwrap().list_metadata =
+            Some(serde_json::from_value(serde_json::json!({"name":"N","emoji":"E"})).unwrap());
+        assert_eq!(
+            &**prepare(&store, &message, &config).await.unwrap().unwrap(),
+            &[
+                26, 17, 248, 1, 1, 138, 1, 11, 170, 4, 8, 8, 2, 18, 1, 78, 26, 1, 69
+            ]
+        );
+        assert_eq!(
+            store
+                .read(|tx| tx.get_json::<serde_json::Value>(Table::Checkpoints, key, 1))
+                .unwrap()
+                .unwrap(),
+            saved
+        );
+        for raw in [
+            &expected[..],
+            &[26, 0, 26, 0],
+            &[26, 0, 10, 0],
+            &[66, 0],
+            &[26, 3, 200, 1, 1],
+            &[26, 5],
+            &[186, 3, 0],
+        ] {
+            assert!(status_image_context(raw, &[224, 3, 0]).is_err());
+        }
+    }
+
     #[test]
     fn upload_owner_identity_proof_is_prospective_and_legacy_is_not_backfilled() {
         use super::*;

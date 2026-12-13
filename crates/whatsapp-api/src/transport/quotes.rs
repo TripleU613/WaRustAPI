@@ -245,8 +245,6 @@ pub fn media_reply_payload(
     participant: &str,
     quoted: Vec<u8>,
 ) -> crate::Result<Vec<u8>> {
-    use prost::encoding::{WireType, decode_varint, encode_key, encode_varint};
-    let invalid = |reason| crate::Error::invalid("reply", reason);
     let context = Context {
         is_question: false,
         is_spoiler: false,
@@ -256,12 +254,32 @@ pub fn media_reply_payload(
         expiration: None,
     }
     .encode_to_vec();
+    append_media_context(payload, &context, false)
+}
+
+/// Android 2.26.43.72 DiW.3 -> DiL.17. Accept only the plain image
+/// envelope produced by the upload path. Preserve unknown inner fields.
+pub(super) fn status_image_context(payload: &[u8], context: &[u8]) -> crate::Result<Vec<u8>> {
+    append_media_context(payload, context, true)
+}
+
+fn append_media_context(
+    payload: &[u8],
+    context: &[u8],
+    status_image: bool,
+) -> crate::Result<Vec<u8>> {
+    use prost::encoding::{WireType, decode_varint, encode_key, encode_varint};
+    let invalid =
+        |reason| crate::Error::invalid(if status_image { "status" } else { "reply" }, reason);
     let mut out = Vec::with_capacity(payload.len() + context.len() + 8);
     let mut media = 0;
     let mut buf = payload;
     while !buf.is_empty() {
         let start = buf;
         let (field, wire) = field_key(&mut buf).ok_or_else(|| invalid("invalid media payload"))?;
+        if status_image && (field != 3 || wire != WireType::LengthDelimited) {
+            return Err(invalid("status context requires a plain image"));
+        }
         if field == 55 {
             return Err(invalid("a view-once message cannot carry a quote here"));
         }
@@ -273,6 +291,10 @@ pub fn media_reply_payload(
                 .ok_or_else(|| invalid("invalid media payload"))?;
             let (inner, rest) = buf.split_at(length);
             buf = rest;
+            // DiL.25 is the view-once flag. The upload path omits false.
+            if status_image && has_field(inner, 25) != Some(false) {
+                return Err(invalid("invalid or view-once status image"));
+            }
             if has_field(inner, 17).ok_or_else(|| invalid("invalid media payload"))? {
                 return Err(invalid("media message already carries a context"));
             }
@@ -280,7 +302,7 @@ pub fn media_reply_payload(
             body.extend_from_slice(inner);
             encode_key(17, WireType::LengthDelimited, &mut body);
             encode_varint(context.len() as u64, &mut body);
-            body.extend_from_slice(&context);
+            body.extend_from_slice(context);
             encode_key(field, WireType::LengthDelimited, &mut out);
             encode_varint(body.len() as u64, &mut out);
             out.extend_from_slice(&body);

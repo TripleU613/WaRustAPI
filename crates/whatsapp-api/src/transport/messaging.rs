@@ -123,10 +123,10 @@ impl QuotedTarget {
 /// entitled to see something.
 #[derive(Clone, serde::Serialize, serde::Deserialize)]
 pub struct StatusPost {
-    /// Optional Android ranking version for a text status.
+    /// Optional Android ranking version for a text or image status.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ranking_version: Option<i32>,
-    /// Optional recipient-visible list label for text. Never selects recipients.
+    /// Optional recipient-visible list label for text or images. Never selects recipients.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub list_metadata: Option<StatusListMetadata>,
     /// Status text.
@@ -271,12 +271,6 @@ impl MessageRequest {
             // An image status replaces the text rather than captioning it;
             // carrying both would silently drop one of them.
             if value.image.is_some() {
-                if status.list_metadata.is_some() || status.ranking_version.is_some() {
-                    return Err(crate::Error::invalid(
-                        "status",
-                        "list metadata and ranking require a text status",
-                    ));
-                }
                 if !status.text.is_empty() {
                     return Err(crate::Error::invalid(
                         "message",

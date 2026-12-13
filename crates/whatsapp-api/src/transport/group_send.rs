@@ -170,7 +170,7 @@ fn decode_own_lid(legacy: Option<Vec<u8>>, login: Option<Vec<u8>>) -> Result<Opt
 /// With no styling this is still an `extendedTextMessage` rather than a bare
 /// `conversation`, which is what a status post is.
 pub fn status_text_payload(text: &str, style: &super::quotes::TextStyle) -> Result<Vec<u8>> {
-    encode_status(text, style, None, None)
+    encode_status(text, style, None)
 }
 
 /// Encode a private text status using settled Android list metadata settings.
@@ -179,30 +179,26 @@ pub fn status_post_payload(
     store: &ProtocolStore,
     post: &super::messaging::StatusPost,
 ) -> Result<Vec<u8>> {
+    encode_status(
+        &post.text,
+        &post.style()?,
+        status_post_context(store, post)?,
+    )
+}
+
+pub(super) fn status_post_context(
+    store: &ProtocolStore,
+    post: &super::messaging::StatusPost,
+) -> Result<Option<Vec<u8>>> {
+    use prost::Message as _;
     // Android 2.26.43.72 F2d.A05 06e6..06f6, packaged false in 08Y.A0M.
     if post.list_metadata.is_some() && super::abprops::property_value(store, 0x4a82)? != Some(1) {
         return Err(invalid(
             "status list metadata requires enabled property 19074",
         ));
     }
-    encode_status(
-        &post.text,
-        &post.style()?,
-        post.ranking_version,
-        post.list_metadata.as_ref(),
-    )
-}
-
-fn encode_status(
-    text: &str,
-    style: &super::quotes::TextStyle,
-    ranking_version: Option<i32>,
-    list: Option<&super::messaging::StatusListMetadata>,
-) -> Result<Vec<u8>> {
-    use prost::Message as _;
-    if text.is_empty() || text.len() > 4096 {
-        return Err(invalid("a status text is 1..=4096 bytes"));
-    }
+    let ranking_version = post.ranking_version;
+    let list = post.list_metadata.as_ref();
     // DiB and DeO.dynamicMethod, 2.26.43.72. F2d.A05 starts at
     // CLOSE_FRIENDS and changes to CUSTOM_LIST only on a nonempty name.
     #[derive(prost::Message)]
@@ -233,6 +229,18 @@ fn encode_status(
         ranking_version,
         audience,
     });
+    Ok(context.map(|c| c.encode_to_vec()))
+}
+
+fn encode_status(
+    text: &str,
+    style: &super::quotes::TextStyle,
+    context: Option<Vec<u8>>,
+) -> Result<Vec<u8>> {
+    use prost::Message as _;
+    if text.is_empty() || text.len() > 4096 {
+        return Err(invalid("a status text is 1..=4096 bytes"));
+    }
     #[derive(prost::Message)]
     struct Extended {
         #[prost(string, optional, tag = "1")]
@@ -244,8 +252,8 @@ fn encode_status(
         #[prost(int32, optional, tag = "9")]
         font: Option<i32>,
         // Extended text contextInfo (F2g.A05).
-        #[prost(message, optional, tag = "17")]
-        context: Option<Context>,
+        #[prost(bytes = "vec", optional, tag = "17")]
+        context: Option<Vec<u8>>,
     }
     #[derive(prost::Message)]
     struct WithExtended {

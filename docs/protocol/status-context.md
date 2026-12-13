@@ -83,3 +83,24 @@ decoding through the incoming status reader.
 
 **Unknown.** Native list selection, fallback string settings, poster ID
 generation and live acceptance. Rust does not infer a list from recipients.
+
+## Image status writer
+
+**Confirmed, Android 2.26.43.72.** The [DiL descriptor](apk/2.26.43.72-media-image-ingress/image-descriptor.txt)
+identifies contextInfo and viewOnce. Running `xtask apk-proto-fields` for
+`LX/DiL;` resolves them to 17 and 25. The [FWi.A00 status image reader](apk/2.26.43.72-spoilers/status-image.txt)
+reads DiL.contextInfo at 05ca as DiB, the same context type built by
+[F2d.A05](apk/2.26.43.72-status-list-writer/status-list-writer.txt).
+
+**Inferred Rust mapping, offline.** A private JSON image status keeps
+`status.text` empty and accepts the same `ranking_version` and
+`list_metadata` as a [text status](#text-status-writer). Rust checks the
+list setting before upload, then appends field 17 to the returned image
+message. The cached upload stays context-free. With no context requested
+the original bytes pass through unchanged. Only a single unwrapped image
+with no previous context or view-once field qualifies for insertion.
+
+The cached-upload fixture checks repeated preparation, exact zero-version
+bytes, preservation of unrelated fields, disabled and enabled lists, unchanged storage
+and rejection of ambiguous or truncated payloads. **Unknown.** Live
+acceptance and recipient rendering of these metadata fields on image posts.
