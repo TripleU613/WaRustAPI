@@ -4484,6 +4484,10 @@
                     "type": "string",
                     "description": "Previously stored same-author image poll in this chat. Absent when unresolved."
                   },
+                  "option_name": {
+                    "type": "string",
+                    "description": "Exact parent label when one option hash matches the declared plaintext image digest. Absent for unresolved or ambiguous bindings. Attachment bytes are verified separately."
+                  },
                   "reference": {
                     "type": "object",
                     "required": [

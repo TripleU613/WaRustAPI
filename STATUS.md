@@ -1,3 +1,5 @@
+**Poll attachment lookup (2026-12-13, offline).** Incoming option images expose option_name for unique digest matches on linked image polls. [Android evidence and limits](docs/protocol/android-polls.md#matching-attachments-to-options)
+
 **Image poll and quiz votes (2026-12-13, offline).** Fixed image choices resolve by exact name digest even when the supplied option hash disagrees. Media association remains separate. [APK traces and tests](docs/protocol/android-polls.md#image-ballot-lookup)
 
 **Incoming text quiz votes (2026-12-13, offline).** Direct, synchronized and group votes count any valid choice on fixed text quizzes with visible voters. [APK evidence and limits](docs/protocol/android-polls.md#text-quiz-ballots)

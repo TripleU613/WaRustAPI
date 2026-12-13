@@ -23,11 +23,11 @@ order and signed totals in the private journal. These are sender claims
 and never modify the ballot store. The decoder rejects mixed roots and
 uses the shared context rules for quotes and disappearing messages.
 
-The option image reader accepts one wrapper with an ordinary image.
+See [option attachment matching](android-polls.md#matching-attachments-to-options). The option image reader accepts one wrapper with an ordinary image.
 Its sealed selector uses the original saved message. The same shape and
 expiry checks run on later access. Tests reopen the store, replay the
 message, decrypt a cached fixture and then reject changed source rows
 containing expired, view-once or recursively wrapped content.
 
-**Unknown.** Live behavior, current option limit, option-to-poll association,
+**Unknown.** Live behavior, current option limit, late parent association,
 specialized wrapper combinations and outbound snapshot or image support.

@@ -47,6 +47,10 @@ pub struct PollOptionImage {
     /// Saved image poll from this sender, when confirmed in this chat.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub parent_id: Option<super::ids::MessageId>,
+    /// Unique label matching the parent and declared plaintext file digest.
+    /// This association alone does not verify downloaded bytes.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub option_name: Option<String>,
     /// Sealed reference to the original message.
     pub reference: MediaReference,
     /// Optional sender caption.

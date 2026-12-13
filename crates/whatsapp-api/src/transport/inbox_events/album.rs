@@ -126,6 +126,7 @@ pub(super) fn attach(
                 && poll.images
                 && poll.end_time_ms.is_none_or(|time| time == 0)
             {
+                image.option_name = option_name(payload, &poll.options);
                 image.parent_id = Some(parent_id);
             }
         }
@@ -146,4 +147,76 @@ pub(super) fn attach(
         _ => {}
     }
     Ok(())
+}
+
+// 2.26.43.72 18f.A14 compares 7sY.A00 with F1C.A08 for each label.
+// An attachment may match multiple labels. Do not invent a single winner.
+fn option_name(
+    payload: &[u8],
+    options: &[crate::model::poll_results::AndroidPollOption],
+) -> Option<String> {
+    use super::context::{field, unwrap};
+    use sha2::{Digest, Sha256};
+    // FOs.CR7: DXv.message -> DiW.imageMessage (3). EwA.A03 and DBc.A1K
+    // convert DiL.fileSha256 (4) into the padded Base64 used by 1eQ.Asq.
+    let image = field(unwrap(payload)?, 3)?;
+    let hash: &[u8; 32] = field(image, 4)?.try_into().ok()?;
+    let file = crate::registration::token::standard_base64_padded(hash);
+    let mut matches = options.iter().filter(|option| {
+        let Some(expected) = &option.hash else {
+            return false;
+        };
+        // HeE.A05 + StringUtils.A0I twice, 3q6.A0i joins without a separator.
+        let name = hex::encode(Sha256::digest(option.name.as_bytes()));
+        let binding = Sha256::new()
+            .chain_update(name)
+            .chain_update(&file)
+            .finalize();
+        hex::encode(binding) == *expected
+    });
+    let first = matches.next()?;
+    matches.next().is_none().then(|| first.name.clone())
+}
+
+#[cfg(test)]
+#[test]
+fn poll_image_binding_requires_one_exact_match_and_one_file_hash() {
+    use crate::model::poll_results::AndroidPollOption;
+    use sha2::{Digest, Sha256};
+    fn nested(tag: u32, body: &[u8]) -> Vec<u8> {
+        let mut out = Vec::new();
+        prost::encoding::bytes::encode(tag, &body.to_vec(), &mut out);
+        out
+    }
+    let wrapped = |fields: &[u8]| nested(90, &nested(1, &nested(3, fields)));
+    let digest = Sha256::digest(b"synthetic cover");
+    let field = nested(4, &digest);
+    let payload = wrapped(&field);
+    let choice = |name: &str, hash: &str| AndroidPollOption {
+        name: name.into(),
+        hash: Some(hash.into()),
+        correct: false,
+    };
+    // Independent Python hashlib and base64.b64encode vectors.
+    let bird = "d893c3f07aa2254ae3e1e8cc7febcc52875ccc5419e049734ce7f6e837e367c7";
+    let options = [choice(" 🐦 ", bird)];
+    assert_eq!(option_name(&payload, &options).as_deref(), Some(" 🐦 "));
+    assert_eq!(option_name(&payload, &[choice("🐦", bird)]), None);
+    assert_eq!(
+        option_name(&payload, &[choice(" 🐦 ", &bird.to_uppercase())]),
+        None
+    );
+    let a = choice(
+        "A",
+        "13b7fdf5c51d781b63d2ea9c0d4fb010067651cb6b0c48874b9cf89f81d1bef8",
+    );
+    assert_eq!(option_name(&payload, &[a, options[0].clone()]), None);
+    for bad in [
+        field.repeat(2),
+        nested(4, &digest[..31]),
+        nested(9, &digest),
+        nested(4, &[0; 32]),
+    ] {
+        assert_eq!(option_name(&wrapped(&bad), &options), None);
+    }
 }

@@ -1619,9 +1619,24 @@ mod tests {
                 35,
                 &nested(10, b"\x08\x07\x12\x05\x10\x01\x1a\x01P"),
             ));
+            // Independent SHA256(hex(SHA256("B")) + Base64(SHA256("synthetic cover"))).
+            let choice = [
+                nested(1, b"B"),
+                nested(
+                    2,
+                    b"39f2820e1439a670470c5ee066631c9912239b7f030ac4418c83a9829bafd4e9",
+                ),
+            ]
+            .concat();
             let parent = nested(
                 111,
-                b"\x12\x01Q\x1a\x03\x0a\x01A\x1a\x03\x0a\x01B\x20\x01\x30\x02",
+                &[
+                    nested(2, b"Q"),
+                    nested(3, &nested(1, b"A")),
+                    nested(3, &choice),
+                    vec![0x20, 1, 0x30, 2],
+                ]
+                .concat(),
             );
             store
                 .write(|tx| {
@@ -1733,6 +1748,12 @@ mod tests {
             }
             (MessageContent::PollOptionImage { image: c, .. }, 90) => {
                 assert_eq!(c.parent_id.as_ref().unwrap().as_str(), "P");
+                assert_eq!(c.option_name.as_deref(), Some("B"));
+                let mut old = serde_json::to_value(c).unwrap();
+                old.as_object_mut().unwrap().remove("option_name");
+                let legacy: crate::model::poll_results::PollOptionImage =
+                    serde_json::from_value(old).unwrap();
+                assert!(legacy.option_name.is_none());
                 assert_eq!(format!("{c:?}"), "PollOptionImage([redacted])");
                 (&c.reference, &c.caption)
             }

@@ -493,6 +493,7 @@ fn quoted_media_content(
                 image: Box::new(crate::model::poll_results::PollOptionImage {
                     reference,
                     caption,
+                    option_name: None,
                     parent_id: None,
                 }),
                 quoted,

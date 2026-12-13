@@ -34,7 +34,7 @@ and in the same chat, using the [album lookup rules](album-links.md).
 Disappearing parents and nonzero end times remain unlinked. Missing or
 mismatched parents leave the image independently accessible.
 
-**Unknown.** Current feature settings, exact option identifiers for images,
+**Unknown.** Current feature settings,
 late parents, completion counters, reduced-content polls and live behavior.
 Sending remains unimplemented. See [text ballot support](#text-ballot-parents-across-versions) for incoming votes.
 
@@ -115,5 +115,36 @@ the exact selected name on encrypted direct votes across six versions,
 including timed quizzes. Unicode, whitespace, missing metadata and
 conflicting fields have separate fixtures.
 
-**Unknown** live image voting, image-to-option binding, addable images and
+**Unknown** live image voting, addable images and
 anonymous vote handling.
+
+## Matching attachments to options
+
+**Confirmed in 2.26.43.72.** [18f.A14](apk/2.26.43.72-poll-image-map/map.txt)
+0054..009c iterates labels and takes the first image whose
+[7sY.A00](apk/2.26.43.72-poll-image-map/binding.txt) result equals F1C.A08.
+It maps the label to null on a miss. For an option name N and the image's
+declared plaintext file digest D, the comparison value is
+
+    lowerhex(SHA256(UTF8(lowerhex(SHA256(UTF8(N))) + Base64(D))))
+
+[HeE.A05](apk/2.26.43.72-poll-image-map/digest.txt) uses
+[DBb.A0x](apk/2.26.43.72-poll-image-map/algorithm.txt) and
+[2LD.A1X](apk/2.26.43.72-poll-image-map/bytes.txt) with
+[08Q.A05](apk/2.26.43.72-poll-image-map/charset.txt).
+[StringUtils.A0I](apk/2.26.43.72-poll-image-map/hex.txt) emits two lowercase
+hex digits per byte. [3q6.A0i](apk/2.26.43.72-poll-image-map/join.txt) appends
+without a separator. [1eQ.Asq](apk/2.26.43.72-poll-image-map/file-hash.txt)
+reads A07, set by [Ch4](apk/2.26.43.72-media-download-model/message-set-plaintext-hash.txt)
+from [DBc.A1K](apk/2.26.43.72-media-image-ingress/plaintext-byte-setter.txt)
+using standard padded Base64 without line breaks.
+
+**Inferred reverse lookup, offline.** A received image with a previously
+verified parent link gets option_name only for one matching label. Ambiguous
+matches, missing hashes or repeated file digests leave it absent. This uses
+the declared digest before download. Media verification still runs separately.
+Tests use independent Python vectors, surrounding whitespace and Unicode,
+a collision between two valid associations, and a stored image reopened
+and decrypted from cache. Older events deserialize without the field.
+
+**Unknown** live behavior, late parents and list ordering for duplicate images.
