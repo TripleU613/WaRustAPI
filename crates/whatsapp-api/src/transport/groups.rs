@@ -20,6 +20,7 @@ mod description;
 mod details;
 mod growth;
 mod lifecycle;
+pub use lifecycle::GroupDeactivation;
 mod links;
 pub use details::GroupReplyDetails;
 pub use growth::GrowthLock;
@@ -462,12 +463,20 @@ pub fn apply_change_notification(store: &ProtocolStore, node: &Node) -> Result<b
         else {
             return Ok(false);
         };
+        if snapshot.deactivation == Some(GroupDeactivation::ParentDeleted) {
+            return Ok(false);
+        }
         let before = snapshot.clone();
         let mut related_changed = false;
         // APK43.72 0w9.A09 selects0Tp.A0D (index0) as the event.
         // Additional siblings may carry metadata, not another routing change.
         for change in node.child_nodes().iter().take(1) {
             match change.description.as_str() {
+                "delete"
+                    if snapshot.jid == group.to_string() && group.require_group_id().is_ok() =>
+                {
+                    related_changed = lifecycle::apply_delete(tx, &mut snapshot, node, change)?;
+                }
                 "add" => {
                     for jid in jids(change) {
                         if !snapshot.members.iter().any(|m| m.jid == jid) {
@@ -844,6 +853,9 @@ pub struct GroupSnapshot {
     /// Saved classification after supported link changes. Unknown on historical rows and stubs.
     #[serde(default)]
     pub group_type: Option<GroupType>,
+    /// Local deletion state. Older snapshots contain no such evidence.
+    #[serde(default)]
+    pub deactivation: Option<GroupDeactivation>,
     /// Parent JID from a complete reply or a subsequent parent-group event.
     #[serde(default)]
     pub linked_parent: Option<String>,
@@ -893,6 +905,7 @@ fn invite_stub(group: &str, updated_at: Timestamp) -> GroupSnapshot {
     GroupSnapshot {
         jid: group.to_owned(),
         group_type: None,
+        deactivation: None,
         linked_parent: None,
         settings: None,
         description: None,
@@ -962,6 +975,7 @@ fn parse_complete(node: &Node) -> Result<Option<GroupSnapshot>> {
         size: details.size,
         ephemeral_expiration: Some(details.ephemeral_expiration),
         group_type: Some(group_type(node)),
+        deactivation: None,
         settings: Some(details.settings),
         // APK 37.71 ADs.A03 0000..002a reads linked_parent child and typed
         // group jid. An unsupported/missing identity stays absent; type is
@@ -1412,6 +1426,10 @@ fn save_snapshot_in(tx: &mut crate::store::WriteTx<'_>, mut group: GroupSnapshot
     let previous: Option<GroupSnapshot> =
         tx.get_json(Table::Checkpoints, key(&group.jid).as_bytes(), 1)?;
     if let Some(previous) = &previous {
+        group.deactivation = previous.deactivation;
+        if group.deactivation == Some(GroupDeactivation::ParentDeleted) {
+            group.members.clear();
+        }
         group.invite_code = previous.invite_code.clone();
         // 0w9.A09 stores notification ordering separately from group info.
         if let (Some(old), Some(new)) = (&previous.settings, &mut group.settings) {
@@ -1840,6 +1858,7 @@ mod tests {
         let snapshot = GroupSnapshot {
             jid: group.into(),
             group_type: None,
+            deactivation: None,
             linked_parent: None,
             settings: None,
             description: None,
@@ -2402,6 +2421,99 @@ mod tests {
         })
         .unwrap();
         (dir, s)
+    }
+
+    #[test]
+    fn group_delete_reason_and_class_select_deactivation() {
+        for (kind, reason, expected) in [
+            ("default_sub_group", "delete_parent", true),
+            ("general_chat", "delete_parent", true),
+            ("general_chat", "deactivate_general_chat", true),
+            ("locked", "delete_parent", false),
+            ("locked", "other", true),
+            ("default_sub_group", "integrity_delete_parent", false),
+        ] {
+            let (_dir, s) = store();
+            let jid = Jid::parse("901@g.us").unwrap();
+            let row = parse_group(
+                &Node::new("group")
+                    .attr("id", "901")
+                    .children(vec![Node::new(kind)]),
+            )
+            .unwrap();
+            save_snapshot(&s, row).unwrap();
+            let note = Node::new("notification")
+                .attr("type", "w:gp2")
+                .attr("id", "DEL")
+                .attr("from", jid.clone())
+                .children(vec![Node::new("delete").attr("reason", reason)]);
+            assert_eq!(apply_change_notification(&s, &note).unwrap(), expected);
+            assert_eq!(
+                get(&s, &jid).unwrap().unwrap().deactivation,
+                expected.then_some(GroupDeactivation::Deactivated)
+            );
+        }
+    }
+
+    #[test]
+    fn group_delete_detaches_only_matching_edges_and_replay_preserves_new_links() {
+        let (_dir, s) = store();
+        let parent = Jid::parse("901@g.us").unwrap();
+        let child = Jid::parse("902@g.us").unwrap();
+        let group = |id: &str, kind: Node| {
+            parse_group(&Node::new("group").attr("id", id).children(vec![
+                kind,
+                Node::new("participant").attr("jid", Jid::parse("100@lid").unwrap()),
+            ]))
+            .unwrap()
+        };
+        let p = group("901", Node::new("parent"));
+        let c = group(
+            "902",
+            Node::new("linked_parent").attr("jid", parent.clone()),
+        );
+        save_snapshot(&s, p.clone()).unwrap();
+        save_snapshot(&s, c.clone()).unwrap();
+        let edge = links::sibling_key("903@g.us");
+        let other = links::sibling_key("904@g.us");
+        s.write(|tx| {
+            tx.put_json(Table::Checkpoints, edge.as_bytes(), 1, &parent.to_string())?;
+            tx.put_json(Table::Checkpoints, other.as_bytes(), 1, &"905@g.us")
+        })
+        .unwrap();
+        let note = |jid: Jid, reason: &str| {
+            Node::new("notification")
+                .attr("type", "w:gp2")
+                .attr("id", "DEL")
+                .attr("from", jid)
+                .children(vec![Node::new("delete").attr("reason", reason)])
+        };
+        let del = note(parent.clone(), "delete_parent");
+        for n in [
+            note(child.clone(), "delete_parent"),
+            note(parent.clone(), "integrity_delete_parent"),
+            del.clone().attr("t", "bad"),
+        ] {
+            assert!(!apply_change_notification(&s, &n).unwrap());
+        }
+        assert_eq!(get(&s, &parent).unwrap(), Some(p.clone()));
+        assert!(apply_change_notification(&s, &del).unwrap());
+        let saved = get(&s, &parent).unwrap().unwrap();
+        assert_eq!(saved.deactivation, Some(GroupDeactivation::ParentDeleted));
+        assert!(saved.members.is_empty());
+        assert_eq!(get(&s, &child).unwrap().unwrap().linked_parent, None);
+        let index = communities(&s).unwrap();
+        assert!(index.parents.is_empty());
+        assert_eq!(index.unresolved.len(), 2);
+        assert!(index.unresolved.iter().any(|r| r.child.jid == "904@g.us"));
+        save_snapshot(&s, c.clone()).unwrap();
+        save_snapshot(&s, p).unwrap();
+        assert!(!apply_change_notification(&s, &del).unwrap());
+        assert_eq!(
+            get(&s, &child).unwrap().unwrap().linked_parent,
+            c.linked_parent
+        );
+        assert!(get(&s, &parent).unwrap().unwrap().members.is_empty());
     }
 
     #[test]

@@ -1,0 +1,33 @@
+# APK-derived structural disassembly: LX/2DA;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A00(LL) flags=0x11 registers=8
+  # full signature: LX/2DA;->A00(LX/1bc;)Ljava/util/Set;
+  0000..0004 op=54 iget-object v0, v6, LX/2DA;->A00:LX/0ja;
+  0004..000a op=6e invoke-virtual {v0, v7}, LX/0ja;->A04(LX/1bc;)Ljava/util/HashSet;
+  000a..000c op=0c move-result-object v0
+  000c..0010 op=22 new-instance v5, Ljava/util/HashSet;
+  0010..0016 op=70 invoke-direct {v5}, Ljava/util/HashSet;-><init>()V
+  0016..001c op=6e invoke-virtual {v0}, Ljava/util/AbstractCollection;->iterator()Ljava/util/Iterator;
+  001c..001e op=0c move-result-object v4
+  001e..0024 op=72 invoke-interface {v4}, Ljava/util/Iterator;->hasNext()Z
+  0024..0026 op=0a move-result v0
+  0026..002a op=38 if-eqz v0, +0x1b
+  002a..0030 op=72 invoke-interface {v4}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+  0030..0032 op=0c move-result-object v3
+  0032..0034 op=07 move-object v2, v3
+  0034..0038 op=1f check-cast v2, LX/89S;
+  0038..003a op=12 const/4 v0, #0x1
+  003a..0040 op=71 invoke-static {v2, v0}, LX/00l;->A09(Ljava/lang/Object;I)V
+  0040..0044 op=54 iget-object v1, v6, LX/2DA;->A01:LX/0i9;
+  0044..0048 op=54 iget-object v0, v2, LX/89S;->A02:Lcom/whatsapp/infra/core/jid/GroupJid;
+  0048..004e op=6e invoke-virtual {v1, v0}, LX/0i9;->A0l(Lcom/whatsapp/infra/core/jid/GroupJid;)Z
+  004e..0050 op=0a move-result v0
+  0050..0054 op=38 if-eqz v0, -0x19
+  0054..005a op=6e invoke-virtual {v5, v3}, Ljava/util/AbstractCollection;->add(Ljava/lang/Object;)Z
+  005a..005c op=28 goto -0x1e
+  005c..005e op=11 return-object v5
+  # exception table: 0 try range(s)
+.end method

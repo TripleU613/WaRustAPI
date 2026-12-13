@@ -74,3 +74,95 @@ pub(super) fn apply_create(
     tx.put_json(Table::Checkpoints, marker.as_bytes(), 1, &true)?;
     Ok(true)
 }
+
+/// Saved consequence of a supported Android group delete notification.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, serde::Deserialize, serde::Serialize)]
+#[serde(rename_all = "snake_case")]
+pub enum GroupDeactivation {
+    /// Android 0wE.A0B sets state 1.
+    Deactivated,
+    /// Local tombstone for the parent removed by 0jY.A0Q.
+    ParentDeleted,
+}
+
+pub(super) fn apply_delete(
+    tx: &mut WriteTx<'_>,
+    group: &mut GroupSnapshot,
+    note: &Node,
+    event: &Node,
+) -> Result<bool> {
+    use super::GroupType;
+    let (Some(kind), Some(id), Some(_)) = (
+        group.group_type,
+        note.get_attr("id").and_then(|v| v.as_text()),
+        version(note, "t"),
+    ) else {
+        return Ok(false);
+    };
+    // 0w9.A09 0520..0592 and 0650..074e. Integrity has its own
+    // participant and relationship transitions, never the default branch.
+    let state = match event.get_attr("reason").map(|v| v.as_text()) {
+        Some(None | Some("integrity_delete_parent")) => return Ok(false),
+        Some(Some("delete_parent")) => match kind {
+            GroupType::Parent => GroupDeactivation::ParentDeleted,
+            GroupType::DefaultSubgroup | GroupType::GeneralChat => GroupDeactivation::Deactivated,
+            _ => return Ok(false),
+        },
+        _ => GroupDeactivation::Deactivated,
+    };
+    let marker = format!("group-delete:{}:{}:{id}", tx.generation().0, group.jid);
+    if tx
+        .get_json::<bool>(Table::Checkpoints, marker.as_bytes(), 1)?
+        .is_some()
+    {
+        return Ok(false);
+    }
+    let mut changed = false;
+    if state == GroupDeactivation::ParentDeleted {
+        changed = detach_children(tx, &group.jid)?;
+        group.members.clear();
+    }
+    if group.deactivation != Some(GroupDeactivation::ParentDeleted) {
+        group.deactivation = Some(state);
+    }
+    tx.put_json(Table::Checkpoints, marker.as_bytes(), 1, &true)?;
+    Ok(changed)
+}
+
+// 0jY.A0Q -> A0R -> 0jM.A04 clears parent associations. Keep the
+// child's own classification and history until a separate update arrives.
+fn detach_children(tx: &mut WriteTx<'_>, parent: &str) -> Result<bool> {
+    let children = tx.fold_checkpoints(b"group:", Vec::new(), |mut rows, k, bytes| {
+        let row: GroupSnapshot =
+            serde_json::from_slice(bytes).map_err(|_| super::invalid("invalid saved group"))?;
+        if row.linked_parent.as_deref() == Some(parent) && row.jid != parent {
+            if k != key(&row.jid).as_bytes() || !super::community::valid(&row.jid) {
+                return Err(super::invalid("invalid subgroup identity"));
+            }
+            rows.push(row);
+        }
+        Ok(rows)
+    })?;
+    let edges = tx.fold_checkpoints(
+        super::links::PREFIX.as_bytes(),
+        Vec::new(),
+        |mut keys, k, bytes| {
+            let value: String = serde_json::from_slice(bytes)
+                .map_err(|_| super::invalid("invalid saved sibling parent"))?;
+            if value == parent {
+                keys.push(k.to_vec());
+            }
+            Ok(keys)
+        },
+    )?;
+    let changed = !children.is_empty() || !edges.is_empty();
+    for mut row in children {
+        row.linked_parent = None;
+        row.updated_at = super::Timestamp::now();
+        tx.put_json(Table::Checkpoints, key(&row.jid).as_bytes(), 1, &row)?;
+    }
+    for edge in edges {
+        tx.delete(Table::Checkpoints, &edge)?;
+    }
+    Ok(changed)
+}

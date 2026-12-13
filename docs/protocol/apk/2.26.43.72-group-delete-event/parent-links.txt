@@ -1,0 +1,60 @@
+# APK-derived structural disassembly: LX/0jM;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A04(LLL) flags=0x1 registers=7
+  # full signature: LX/0jM;->A04(LX/1bc;Ljava/util/Collection;)Ljava/util/ArrayList;
+  0000..0004 op=62 sget-object v0, LX/02X;->A0Y:Ljava/lang/Integer;
+  0004..000a op=6e invoke-virtual {v4, v5, v0, v6}, LX/0jM;->A02(Lcom/whatsapp/infra/core/jid/GroupJid;Ljava/lang/Integer;Ljava/util/Collection;)LX/E07;
+  000a..000e op=22 new-instance v3, Ljava/util/ArrayList;
+  000e..0014 op=70 invoke-direct {v3}, Ljava/util/ArrayList;-><init>()V
+  0014..001a op=72 invoke-interface {v6}, Ljava/util/Collection;->iterator()Ljava/util/Iterator;
+  001a..001c op=0c move-result-object v1
+  001c..0022 op=72 invoke-interface {v1}, Ljava/util/Iterator;->hasNext()Z
+  0022..0024 op=0a move-result v0
+  0024..0028 op=38 if-eqz v0, +0xe
+  0028..002e op=72 invoke-interface {v1}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+  002e..0030 op=0c move-result-object v0
+  0030..0034 op=1f check-cast v0, LX/89S;
+  0034..0038 op=54 iget-object v0, v0, LX/89S;->A02:Lcom/whatsapp/infra/core/jid/GroupJid;
+  0038..003e op=6e invoke-virtual {v3, v0}, Ljava/util/AbstractCollection;->add(Ljava/lang/Object;)Z
+  003e..0040 op=28 goto -0x11
+  0040..0044 op=62 sget-object v0, LX/1bc;->A01:LX/1bd;
+  0044..004a op=71 invoke-static {v5}, LX/1bd;->A00(Lcom/whatsapp/infra/core/jid/Jid;)LX/1bc;
+  004a..004c op=0c move-result-object v0
+  004c..0050 op=38 if-eqz v0, +0x21
+  0050..0056 op=6e invoke-virtual {v4, v0}, LX/0jM;->A03(LX/1bc;)Ljava/util/ArrayList;
+  0056..0058 op=0c move-result-object v0
+  0058..005c op=22 new-instance v2, Ljava/util/ArrayList;
+  005c..0062 op=70 invoke-direct {v2}, Ljava/util/ArrayList;-><init>()V
+  0062..0068 op=6e invoke-virtual {v0}, Ljava/util/AbstractCollection;->iterator()Ljava/util/Iterator;
+  0068..006a op=0c move-result-object v1
+  006a..0070 op=72 invoke-interface {v1}, Ljava/util/Iterator;->hasNext()Z
+  0070..0072 op=0a move-result v0
+  0072..0076 op=38 if-eqz v0, +0x10
+  0076..007c op=72 invoke-interface {v1}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+  007c..007e op=0c move-result-object v0
+  007e..0082 op=1f check-cast v0, LX/89S;
+  0082..0086 op=54 iget-object v0, v0, LX/89S;->A02:Lcom/whatsapp/infra/core/jid/GroupJid;
+  0086..008c op=6e invoke-virtual {v2, v0}, Ljava/util/AbstractCollection;->add(Ljava/lang/Object;)Z
+  008c..008e op=28 goto -0x11
+  008e..0092 op=62 sget-object v2, Ljava/util/Collections;->EMPTY_LIST:Ljava/util/List;
+  0092..0098 op=72 invoke-interface {v2}, Ljava/util/List;->iterator()Ljava/util/Iterator;
+  0098..009a op=0c move-result-object v2
+  009a..00a0 op=72 invoke-interface {v2}, Ljava/util/Iterator;->hasNext()Z
+  00a0..00a2 op=0a move-result v0
+  00a2..00a6 op=38 if-eqz v0, +0x12
+  00a6..00ac op=72 invoke-interface {v2}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+  00ac..00ae op=0c move-result-object v1
+  00ae..00b2 op=1f check-cast v1, Lcom/whatsapp/infra/core/jid/GroupJid;
+  00b2..00b8 op=6e invoke-virtual {v3, v1}, Ljava/util/AbstractCollection;->contains(Ljava/lang/Object;)Z
+  00b8..00ba op=0a move-result v0
+  00ba..00be op=39 if-nez v0, -0x10
+  00be..00c4 op=6e invoke-virtual {v4, v1}, LX/0jM;->A05(Lcom/whatsapp/infra/core/jid/GroupJid;)V
+  00c4..00c6 op=28 goto -0x15
+  00c6..00cc op=6e invoke-virtual {v4, v5}, LX/0jM;->A03(LX/1bc;)Ljava/util/ArrayList;
+  00cc..00ce op=0c move-result-object v0
+  00ce..00d0 op=11 return-object v0
+  # exception table: 0 try range(s)
+.end method

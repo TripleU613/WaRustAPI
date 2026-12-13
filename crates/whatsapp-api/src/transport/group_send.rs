@@ -273,6 +273,9 @@ fn group_members_in(tx: &ReadTx<'_>, chat: &Jid) -> Result<Vec<Jid>> {
     }
     let snapshot = super::groups::get_in(tx, chat)?
         .ok_or_else(|| invalid("no saved group snapshot; fetch group info first"))?;
+    if snapshot.deactivation.is_some() {
+        return Err(invalid("group is deactivated"));
+    }
     snapshot
         .members
         .iter()

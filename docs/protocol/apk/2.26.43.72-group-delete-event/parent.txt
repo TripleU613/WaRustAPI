@@ -1,0 +1,74 @@
+# APK-derived structural disassembly: LX/0jY;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A0Q(VL) flags=0x11 registers=10
+  # full signature: LX/0jY;->A0Q(LX/1bc;)V
+  0000..0002 op=12 const/4 v0, #0x0
+  0002..0008 op=71 invoke-static {v9, v0}, LX/00l;->A09(Ljava/lang/Object;I)V
+  0008..000c op=1a const-string v1, "CommunityChatManager/deleteParentGroup: "
+  000c..0010 op=22 new-instance v0, Ljava/lang/StringBuilder;
+  0010..0016 op=70 invoke-direct {v0, v1}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+  0016..001c op=6e invoke-virtual {v0, v9}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+  001c..0022 op=6e invoke-virtual {v0}, Ljava/lang/Object;->toString()Ljava/lang/String;
+  0022..0024 op=0c move-result-object v0
+  0024..002a op=71 invoke-static {v0}, Lcom/whatsapp/infra/logging/Log;->i(Ljava/lang/String;)V
+  002a..002e op=54 iget-object v0, v8, LX/0jY;->A00:LX/05a;
+  002e..0032 op=54 iget-object v0, v0, LX/05a;->A00:LX/00x;
+  0032..0038 op=72 invoke-interface {v0}, LX/00x;->get()Ljava/lang/Object;
+  0038..003a op=0c move-result-object v0
+  003a..003e op=1f check-cast v0, LX/0bD;
+  003e..0044 op=6e invoke-virtual {v0, v9}, LX/0bD;->A09(LX/0DY;)LX/0wj;
+  0044..0046 op=0c move-result-object v5
+  0046..004a op=54 iget-object v0, v8, LX/0jY;->A07:LX/05a;
+  004a..004e op=54 iget-object v6, v0, LX/05a;->A00:LX/00x;
+  004e..0054 op=72 invoke-interface {v6}, LX/00x;->get()Ljava/lang/Object;
+  0054..0056 op=0c move-result-object v1
+  0056..005a op=1f check-cast v1, LX/0zU;
+  005a..005c op=12 const/4 v0, #0x1
+  005c..0062 op=6e invoke-virtual {v1, v9, v0, v0}, LX/0zU;->A01(LX/0DY;ZZ)V
+  0062..0066 op=38 if-eqz v5, +0x4d
+  0066..006a op=54 iget-object v1, v8, LX/0jY;->A0O:LX/0j6;
+  006a..006e op=54 iget-object v0, v1, LX/0j6;->A01:LX/0Gs;
+  006e..0074 op=6e invoke-virtual {v0}, LX/0Gs;->A08()LX/0aq;
+  0074..0076 op=0c move-result-object v7
+  0076..007a op=54 iget-object v0, v1, LX/0j6;->A00:LX/0Wv;
+  007a..0080 op=6e invoke-virtual {v0, v9}, LX/0Wv;->A07(Lcom/whatsapp/infra/core/jid/Jid;)J
+  0080..0082 op=0b move-result-wide v0
+  0082..0088 op=71 invoke-static {v0, v1}, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
+  0088..008a op=0c move-result-object v0
+  008a..0090 op=71 invoke-static {v0}, Ljava/lang/String;->valueOf(Ljava/lang/Object;)Ljava/lang/String;
+  0090..0092 op=0c move-result-object v1
+  0092..0094 op=12 const/4 v0, #0x1
+  0094..0098 op=23 new-array v4, v0, [Ljava/lang/String;
+  0098..009a op=12 const/4 v0, #0x0
+  009a..009e op=4d aput-object v1, v4, v0
+  009e..00a2 op=54 iget-object v3, v7, LX/0aq;->A02:LX/0KU;
+  00a2..00a6 op=1a const-string v2, "parent_group_participants"
+  00a6..00aa op=1a const-string v1, "parent_group_jid_row_id = ?"
+  00aa..00ae op=1a const-string v0, "parent_group_participants_store/DELETE_ALL_PARTICIPANTS"
+  00ae..00b4 op=6e invoke-virtual {v3, v2, v1, v0, v4}, LX/0KU;->A04(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;)I
+  00b4..00b6 op=28 goto +0xb
+  00b6..00b8 op=0d move-exception v1
+  00b8..00be op=6e invoke-virtual {v7}, LX/0aq;->close()V
+  00be..00c0 op=27 throw v1
+  00c0..00c2 op=0d move-exception v0
+  00c2..00c8 op=71 invoke-static {v1, v0}, LX/Oy7;->A00(Ljava/lang/Throwable;Ljava/lang/Throwable;)V
+  00c8..00ca op=27 throw v1
+  00ca..00d0 op=6e invoke-virtual {v7}, LX/0aq;->close()V
+  00d0..00d4 op=54 iget-object v2, v8, LX/0jY;->A09:LX/0c2;
+  00d4..00da op=6e invoke-virtual {v5}, LX/0wj;->A0O()Z
+  00da..00dc op=0a move-result v1
+  00dc..00de op=12 const/4 v0, #0x0
+  00de..00e4 op=6e invoke-virtual {v2, v9, v1, v0}, LX/0c2;->A0t(LX/0DY;ZZ)V
+  00e4..00ea op=72 invoke-interface {v6}, LX/00x;->get()Ljava/lang/Object;
+  00ea..00ec op=0c move-result-object v0
+  00ec..00f0 op=1f check-cast v0, LX/0zU;
+  00f0..00f6 op=6e invoke-virtual {v0, v5}, LX/0zU;->A00(LX/0wj;)V
+  00f6..00fc op=6e invoke-virtual {v8, v9}, LX/0jY;->A0R(LX/1bc;)V
+  00fc..00fe op=0e return-void
+  # exception table: 2 try range(s)
+  # catch <all> code_units 003b..005b -> 005b
+  # catch <all> code_units 005c..005f -> 0060
+.end method

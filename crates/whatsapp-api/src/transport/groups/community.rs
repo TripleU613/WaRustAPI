@@ -65,6 +65,7 @@ pub enum LinkIssue {
 
 #[derive(Deserialize)]
 struct Row {
+    deactivation: Option<super::GroupDeactivation>,
     jid: String,
     group_type: Option<GroupType>,
     settings: Option<GroupSettings>,
@@ -84,7 +85,9 @@ pub fn communities(store: &ProtocolStore) -> Result<CommunityIndex> {
             if k != key(&row.jid).as_bytes() || !valid(&row.jid) {
                 return Err(invalid("invalid saved community identity"));
             }
-            rows.insert(row.jid.clone(), row);
+            if row.deactivation != Some(super::GroupDeactivation::ParentDeleted) {
+                rows.insert(row.jid.clone(), row);
+            }
             Ok(rows)
         })?;
         // A sibling notification can precede a full snapshot. Project only
@@ -108,6 +111,7 @@ pub fn communities(store: &ProtocolStore) -> Result<CommunityIndex> {
                         jid.to_owned(),
                         Row {
                             jid: jid.to_owned(),
+                            deactivation: None,
                             group_type: Some(GroupType::LinkedSubgroup),
                             settings: None,
                             linked_parent: Some(parent),

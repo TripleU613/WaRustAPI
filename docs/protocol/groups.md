@@ -3210,7 +3210,7 @@ children read by `A5V.A01`; `subject` (`102c`) carries `subject`, `s_t`, `s_o`
 those five and [selected settings](#group-setting-notifications) to an existing `group:<jid>` snapshot: members added/removed,
 `promote` sets role `admin`, `demote` clears it, subject fields replaced. A
 [create notification](#group-create-notifications) may initialize a missing group. [Description and timer changes](#group-description-and-timer-notifications) require known fields. [Parent-side notices](#parent-side-community-notices) enter the journal. Remaining gaps include
-`delete` and the APK's role names beyond `admin`.
+[integrity deletion](#group-deletion-notifications) and the APK's role names beyond `admin`.
 Offline-tested only; no live change notification has been applied yet.
 
 
@@ -3990,3 +3990,30 @@ replay after removal.
 **Unknown.** Live delivery, temporary group migration, existing-group
 reconciliation, alternate addressing modes, reason-specific system notices
 and native acknowledgement policy remain unverified.
+
+## Group deletion notifications
+
+**Confirmed in Android 2.26.43.72.** [0w9.A09](rea/2.26.43.72-notification-sync-obligations/handler-overrides.txt)
+selects the first event and decodes delete reasons at 0520..0592. At
+0686..0786 both the default case and `deactivate_general_chat` reach
+[0wE.A0B](apk/2.26.43.72-group-delete-event/deactivate.txt), which passes
+state 1 to [0bC.A0j](apk/2.26.43.72-group-delete-event/state.txt).
+For `delete_parent`, types 3 and 6 also reach A0B. A parent instead calls
+[0jY.A0Q](apk/2.26.43.72-group-delete-event/parent.txt), which removes
+parent participants and invokes [A0R](apk/2.26.43.72-group-delete-event/unlink.txt).
+The empty collection passed to [0jM.A04](apk/2.26.43.72-group-delete-event/parent-links.txt)
+clears the parent associations. The integrity branch at 0650 and 2d66
+has separate membership handling via [0wE.A0C](apk/2.26.43.72-group-delete-event/membership.txt).
+
+**Inferred Rust mapping.** Require a matching classified local group and a
+parseable timestamp when present. Keep a parent tombstone, exclude it from
+the community index, clear parent members and detach matching child and
+sibling links. Preserve child classification and message history. Deactivation
+survives snapshot refresh and prevents new recipient planning. A generation,
+group and notification ID marker commits with the changes.
+
+**Offline tested.** Actor ACK ordering, restart, recipient refusal,
+parent cleanup, unrelated sibling preservation and replay after relinking.
+
+**Unknown.** Live behavior, reactivation, system notices and integrity
+reconciliation remain open. Integrity deletion leaves local rows unchanged.

@@ -4269,6 +4269,11 @@
           "jid": {
             "$ref": "#/components/schemas/Jid"
           },
+          "deactivation": {
+            "type": ["string", "null"],
+            "enum": ["deactivated", "parent_deleted", null],
+            "description": "Local deletion evidence. Null when unknown."
+          },
           "group_type": {
             "type": [
               "string",
@@ -25614,6 +25619,14 @@
     "x-library": ["whatsapp_api::transport::groups::apply_change_notification", "whatsapp_api::transport::groups::communities"],
     "description": "First-event sibling_group link and unlink notifications on a default subgroup update sibling associations atomically before ACK. Links use the saved parent and apply hidden_group presence to existing settings. Unlink removes the association without resetting the stored type. group communities includes association-only children without creating group membership, with null settings until a full reply.",
     "evidence": "docs/protocol/groups.md#community-sibling-notifications"
+  },
+  "x-group-delete-event": {
+    "x-cli": false,
+    "x-transport": true,
+    "x-live": false,
+    "x-library": ["whatsapp_api::transport::groups::apply_change_notification"],
+    "description": "Supported w:gp2 delete events deactivate classified groups before ACK. Parent deletion detaches matching community links. Integrity deletion remains unsupported. Inspect via group list --json.",
+    "evidence": "docs/protocol/groups.md#group-deletion-notifications"
   },
   "x-group-create-event": {
     "x-cli": false,

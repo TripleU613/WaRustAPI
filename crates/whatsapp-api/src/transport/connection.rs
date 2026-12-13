@@ -5169,6 +5169,53 @@ pub(super) mod tests {
     }
 
     #[tokio::test]
+    async fn group_delete_blocks_routing_before_ack_and_after_restart() {
+        use super::super::{group_send, groups};
+        let dir = tempfile::tempdir().unwrap();
+        let path = dir.path().join("delete.redb");
+        let store = open(&path);
+        let route = Jid::parse("123-456@g.us").unwrap();
+        let note = |id: &str, event: Node| {
+            Node::new("notification")
+                .attr("type", "w:gp2")
+                .attr("id", id)
+                .attr("from", route.clone())
+                .children(vec![event])
+        };
+        let create = note(
+            "C",
+            Node::new("create").children(vec![Node::new("group").attr("id", "123-456")]),
+        );
+        assert!(groups::apply_change_notification(&store, &create).unwrap());
+        let del = note("D", Node::new("delete"));
+        let mut fake = start(&store, false, None);
+        fake.activate().await;
+        (&mut fake.ready).await.unwrap();
+        fake.deliver(del.clone()).await;
+        let (ack, written) = fake.written().await;
+        assert_eq!(ack.description, "ack");
+        let check = |s: &ProtocolStore| {
+            assert_eq!(
+                groups::get(s, &route).unwrap().unwrap().deactivation,
+                Some(groups::GroupDeactivation::Deactivated)
+            );
+            let err = s
+                .read(|tx| {
+                    group_send::recipients_for_group_in(tx, &route, &Jid::parse("100@lid").unwrap())
+                })
+                .unwrap_err();
+            assert!(err.to_string().contains("deactivated"));
+        };
+        check(&store);
+        written.send(Ok(())).unwrap();
+        fake.stop_cleanly().await;
+        drop(store);
+        let reopened = open(&path);
+        check(&reopened);
+        assert!(!groups::apply_change_notification(&reopened, &del).unwrap());
+    }
+
+    #[tokio::test]
     async fn group_create_commits_matching_snapshot_once_before_ack() {
         use super::super::groups;
         use crate::{model::ids::EventCursor, store::ConsumerId, sync::SyncEvent};

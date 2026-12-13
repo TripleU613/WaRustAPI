@@ -1,0 +1,29 @@
+# APK-derived structural disassembly: LX/0wE;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A0B(VLL) flags=0x9 registers=5
+  # full signature: LX/0wE;->A0B(LX/0wE;LX/1bc;)V
+  0000..0004 op=54 iget-object v1, v3, LX/0wE;->A0z:LX/0bC;
+  0004..0006 op=12 const/4 v0, #0x1
+  0006..000c op=6e invoke-virtual {v1, v4, v0}, LX/0bC;->A0j(Lcom/whatsapp/infra/core/jid/GroupJid;I)V
+  000c..0010 op=1a const-string v1, "groupmgr/onGroupDelete/updated group state to deactivated/jid = "
+  0010..0014 op=22 new-instance v0, Ljava/lang/StringBuilder;
+  0014..001a op=70 invoke-direct {v0, v1}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+  001a..0020 op=6e invoke-virtual {v0, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+  0020..0026 op=6e invoke-virtual {v0}, Ljava/lang/Object;->toString()Ljava/lang/String;
+  0026..0028 op=0c move-result-object v0
+  0028..002e op=71 invoke-static {v0}, Lcom/whatsapp/infra/logging/Log;->i(Ljava/lang/String;)V
+  002e..0032 op=54 iget-object v0, v3, LX/0wE;->A08:LX/00x;
+  0032..0038 op=72 invoke-interface {v0}, LX/00x;->get()Ljava/lang/Object;
+  0038..003a op=0c move-result-object v2
+  003a..003e op=1f check-cast v2, LX/1vV;
+  003e..0042 op=13 const/16 v0, #0x22
+  0042..0046 op=22 new-instance v1, LX/FeM;
+  0046..004c op=70 invoke-direct {v1, v4, v3, v0}, LX/FeM;-><init>(Ljava/lang/Object;Ljava/lang/Object;I)V
+  004c..0050 op=13 const/16 v0, #0x2f
+  0050..0056 op=6e invoke-virtual {v2, v1, v0}, LX/1vV;->A02(Ljava/lang/Runnable;I)Z
+  0056..0058 op=0e return-void
+  # exception table: 0 try range(s)
+.end method
