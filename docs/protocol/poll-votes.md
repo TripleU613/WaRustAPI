@@ -364,5 +364,36 @@ update the visible tally until a newer pending ballot resolves.
 
 **Offline tested** multiple dependencies, a stale pending vote, same-time
 withdrawal, group creator isolation, restart and atomic rollback.
-**Unknown** native wake-up scheduling, expiry, edit dependencies and live
+**Unknown** native wake-up scheduling, edit dependencies and live
 delivery ordering. No backfill of previously published votes is performed.
+
+## Pending vote cleanup
+
+**Confirmed** Android 2.26.43.72 [CeD.onDailyCron](apk/2.26.43.72-poll-expiry/cleanup.txt)
+0010..004a checks [C0g.A02](apk/2.26.43.72-poll-expiry/gate.txt)
+(property 0x7d26, false passed through 2L6.A0s to 00f), reads 0x582
+and subtracts [2L8.A03](apk/2.26.43.72-poll-expiry/days.txt) days from
+[2LE.A02](apk/2.26.43.72-poll-expiry/clock.txt), which calls 08q.A00.
+At 006a..0084 it deletes pending rows strictly older by creation time.
+08Y.A0Q 125c..127e supplies the default in its integer map.
+
+    125c..1260 const/16 v0, #0x582
+    1260..1268 Integer.valueOf(v0) -> v1
+    1268..126c const/16 v0, #0x1f
+    126c..1278 Integer.valueOf(v0) -> v46 -> v0
+    1278..127e ImmutableMap.Builder.put(v1, v0)
+
+[0ft.A00](apk/2.26.43.72-poll-pending/park.txt) 0116..011e loads
+08q.A00 into v40, the final long passed at 015a. [Enq](apk/2.26.43.72-poll-expiry/created.txt)
+0056..005e stores it in A01. [Eqw.A00](apk/2.26.43.72-poll-pending/row.txt)
+01b6..01cc writes that field as created_timestamp_ms independently of sender time.
+
+**Inferred local mapping** use the confirmed clock offset or wall time.
+PollCheckpoint::cleanup_pending_votes is caller scheduled. It visits encrypted
+checkpoint values in pages of 128 blinded parent keys in one transaction.
+Older Inbox rows still load by their exact key and migrate on mutation.
+Undated votes survive. Negative retention and cutoff overflow are rejected
+locally. No vote history or completed tally is deleted.
+
+**Offline tested** strict cutoff, disabled cleanup, paging, migration, rollback
+and reopen. **Unknown** live configuration, scheduling and preferred NTP time.

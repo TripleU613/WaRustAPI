@@ -1,3 +1,5 @@
+**Pending vote expiry (2026-12-13, offline).** A library maintenance call checks the Android enable flag and retention period, preserving undated legacy rows. Automatic scheduling remains open. [Evidence](docs/protocol/poll-votes.md#pending-vote-cleanup)
+
 **Late poll choices (2026-12-13, offline).** Accepted additions now resolve pending direct and group ballots once every selected hash matches. The original journal entries stay unchanged. [Evidence](docs/protocol/poll-votes.md#pending-ballots)
 
 **Group poll totals (2026-12-13, offline).** Received group polls now retain the latest complete ballot per voter across devices and restarts. Counts and journal events commit together. [Evidence](docs/protocol/poll-votes.md#group-ballot-totals)

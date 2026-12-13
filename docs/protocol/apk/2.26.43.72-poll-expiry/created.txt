@@ -1,0 +1,32 @@
+# APK-derived structural disassembly: LX/Enq;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method <init>(VLLLLLLJJJJJJJZZ) flags=0x10001 registers=25
+  # full signature: LX/Enq;-><init>(LX/E7P;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;[BJJJJJJJZZ)V
+  0000..0002 op=12 const/4 v0, #0x3
+  0002..0008 op=71 invoke-static {v4, v0, v5}, LX/3q3;->A1F(Ljava/lang/Object;ILjava/lang/Object;)V
+  0008..000e op=70 invoke-direct {v2}, Ljava/lang/Object;-><init>()V
+  000e..0012 op=5a iput-wide v9, v2, LX/Enq;->A03:J
+  0012..0016 op=5a iput-wide v11, v2, LX/Enq;->A00:J
+  0016..001a op=02 move/from16 v0, v23
+  001a..001e op=5c iput-boolean v0, v2, LX/Enq;->A0C:Z
+  001e..0022 op=5b iput-object v4, v2, LX/Enq;->A09:Ljava/lang/String;
+  0022..0026 op=5a iput-wide v13, v2, LX/Enq;->A05:J
+  0026..002a op=5a iput-wide v15, v2, LX/Enq;->A02:J
+  002a..002e op=05 move-wide/from16 v0, v17
+  002e..0032 op=5a iput-wide v0, v2, LX/Enq;->A04:J
+  0032..0036 op=5b iput-object v3, v2, LX/Enq;->A07:LX/E7P;
+  0036..003a op=5b iput-object v5, v2, LX/Enq;->A08:Ljava/lang/String;
+  003a..003e op=5b iput-object v6, v2, LX/Enq;->A0A:Ljava/lang/String;
+  003e..0042 op=5b iput-object v8, v2, LX/Enq;->A0E:[B
+  0042..0046 op=5b iput-object v7, v2, LX/Enq;->A0B:Ljava/util/List;
+  0046..004a op=05 move-wide/from16 v0, v19
+  004a..004e op=5a iput-wide v0, v2, LX/Enq;->A06:J
+  004e..0052 op=02 move/from16 v0, v24
+  0052..0056 op=5c iput-boolean v0, v2, LX/Enq;->A0D:Z
+  0056..005a op=05 move-wide/from16 v0, v21
+  005a..005e op=5a iput-wide v0, v2, LX/Enq;->A01:J
+  005e..0060 op=0e return-void
+.end method

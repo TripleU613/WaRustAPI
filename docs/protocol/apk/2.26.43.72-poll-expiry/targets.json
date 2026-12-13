@@ -1,0 +1,57 @@
+{
+  "cleanup": {
+    "class": "LX/CeD;",
+    "file": "cleanup.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "onDailyCron",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/store/poll/ballots/pending.rs"
+    ]
+  },
+  "clock": {
+    "class": "LX/2LE;",
+    "file": "clock.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A02",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/store/poll/ballots/pending.rs"
+    ]
+  },
+  "created": {
+    "class": "LX/Enq;",
+    "file": "created.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "<init>",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/store/poll/ballots/pending.rs"
+    ]
+  },
+  "days": {
+    "class": "LX/2L8;",
+    "file": "days.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A03",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/store/poll/ballots/pending.rs"
+    ]
+  },
+  "gate": {
+    "class": "LX/C0g;",
+    "file": "gate.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "<clinit>",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/store/poll/ballots/pending.rs"
+    ]
+  }
+}
