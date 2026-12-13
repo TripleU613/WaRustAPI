@@ -1,0 +1,20 @@
+# APK-derived structural disassembly: LX/Hdu;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A04(F) flags=0x11 registers=3
+  # full signature: LX/Hdu;->A04()F
+  0000..0004 op=54 iget-object v0, v2, LX/Hdu;->A01:LX/H5c;
+  0004..0008 op=38 if-eqz v0, +0xf
+  0008..000c op=52 iget v0, v0, LX/H5c;->A04:I
+  000c..0012 op=71 invoke-static {v0}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+  0012..0014 op=0c move-result-object v1
+  0014..0018 op=54 iget-object v0, v2, LX/Hdu;->A0H:Ljava/lang/Integer;
+  0018..001e op=71 invoke-static {v1, v0}, LX/GoI;->A00(Ljava/lang/Number;Ljava/lang/Number;)F
+  001e..0020 op=0a move-result v0
+  0020..0022 op=0f return v0
+  0022..0024 op=12 const/4 v1, #0x0
+  0024..0026 op=28 goto -0x8
+  # exception table: 0 try range(s)
+.end method

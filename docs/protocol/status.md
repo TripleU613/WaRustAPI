@@ -1219,3 +1219,44 @@ omits the notification flag. An empty one supplies zero. Chat age requires
 
 **Unknown.** The preview assumes a stable clock and supplied mode across
 all requested positions. Preference parsing and final ranking remain open.
+
+## Story summary inputs
+
+**Confirmed, Android 2.26.43.72.** [Hfj.A09](apk/2.26.43.72-status-stories/join.txt)
+00c8–00fc reads the [latest time](apk/2.26.43.72-status-stories/latest.txt),
+[post count](apk/2.26.43.72-status-stories/posts.txt) and
+[total](apk/2.26.43.72-status-stories/total.txt) into
+[HWg](apk/2.26.43.72-status-stories/summary.txt).
+[IDr.invoke](apk/2.26.43.72-status-activity/bind.txt) 017e–018a,
+0226–0252, 02a2–02de and 039e–03f6 bind the
+[group result](apk/2.26.43.72-status-stories/group.txt), first timestamp,
+expiry comparison and story fields. Type codes 0 through 2 survive and
+the default becomes 3. A positive resolved expiry enables a new-poster
+test. The signed first timestamp minus expiry must be
+[strictly greater](apk/2.26.43.72-status-stories/positive.txt) than
+2,592,000,000 milliseconds. Missing expiry uses the account minimum
+as in [signal refresh](#status-signal-refresh).
+
+[Hfj.A08](apk/2.26.43.72-status-activity/elapsed.txt) receives true for
+both story timestamps. In clamped mode [2LE.A02](apk/2.26.43.72-status-stories/clock.txt)
+uses [08q.A00](apk/2.26.43.72-status-stories/adjusted.txt), which adds
+the first nonzero offset (A03 then A04) to elapsed realtime, falling back
+to wall time minus A02. Unclamped mode uses wall time. Chat age uses wall
+time in both modes.
+
+[Hdu.A05](apk/2.26.43.72-status-rates/assemble.txt) 0054–00da computes
+the viewed fraction from total minus posts, divided by total. At
+01fa–0276 a [one](apk/2.26.43.72-status-stories/one.txt) is eligible
+for each cross-post source whose count equals the positive total.
+At 09c0–0a1c [music share](apk/2.26.43.72-status-stories/music.txt)
+selects the first [threshold](apk/2.26.43.72-status-stories/thresholds.txt)
+strictly above the share. [HYZ.A00](apk/2.26.43.72-status-stories/bucket.txt)
+uses the [index](apk/2.26.43.72-status-stories/index.txt) or 9 when none
+is greater.
+
+**Local implementation.** Supply optional `activity.stories` with the four
+clock values and `rows` of numeric user and summary pairs. Later pairs
+replace earlier ones. A matching summary adds eligible numeric inputs and
+one `music_presence_bucket_0` through `music_presence_bucket_9` key.
+The raw group decision and HWg type are supplied. **Unknown.** No device
+comparison or final ordering has been established.

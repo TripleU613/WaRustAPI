@@ -1,0 +1,115 @@
+# APK-derived structural disassembly: LX/Hfj;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A09(LLLL) flags=0x19 registers=22
+  # full signature: LX/Hfj;->A09(LX/Hfj;LX/HNa;Ljava/util/List;)Ljava/util/LinkedHashMap;
+  0000..0004 op=08 move-object/from16 v7, v19
+  0004..0008 op=54 iget-object v6, v7, LX/Hfj;->A0N:Ljava/lang/Object;
+  0008..000a op=1d monitor-enter
+  000a..0010 op=77 invoke-static/range {v21..v21}, LX/2L9;->A11(Ljava/lang/Iterable;)Ljava/util/ArrayList;
+  0010..0012 op=0c move-result-object v2
+  0012..0018 op=78 invoke-interface/range {v21..v21}, Ljava/util/List;->iterator()Ljava/util/Iterator;
+  0018..001a op=0c move-result-object v1
+  001a..0020 op=72 invoke-interface {v1}, Ljava/util/Iterator;->hasNext()Z
+  0020..0022 op=0a move-result v0
+  0022..0026 op=38 if-eqz v0, +0xc
+  0026..002c op=71 invoke-static {v1}, LX/Fws;->A0S(Ljava/util/Iterator;)LX/HeD;
+  002c..002e op=0c move-result-object v0
+  002e..0032 op=54 iget-object v0, v0, LX/HeD;->A0C:LX/0DY;
+  0032..0038 op=6e invoke-virtual {v2, v0}, Ljava/util/AbstractCollection;->add(Ljava/lang/Object;)Z
+  0038..003a op=28 goto -0xf
+  003a..003e op=08 move-object/from16 v0, v20
+  003e..0044 op=70 invoke-direct {v7, v0, v2}, LX/Hfj;->A0A(LX/HNa;Ljava/util/List;)Ljava/util/LinkedHashMap;
+  0044..0046 op=0c move-result-object v5
+  0046..004c op=70 invoke-direct {v7}, LX/Hfj;->A02()LX/Hdu;
+  004c..004e op=0c move-result-object v14
+  004e..0054 op=77 invoke-static/range {v21..v21}, LX/Fwu;->A02(Ljava/lang/Iterable;)I
+  0054..0056 op=0a move-result v0
+  0056..005c op=71 invoke-static {v0}, LX/DBf;->A01(I)I
+  005c..005e op=0a move-result v0
+  005e..0064 op=71 invoke-static {v0}, LX/2LA;->A0r(I)Ljava/util/LinkedHashMap;
+  0064..0066 op=0c move-result-object v4
+  0066..006c op=78 invoke-interface/range {v21..v21}, Ljava/util/List;->iterator()Ljava/util/Iterator;
+  006c..006e op=0c move-result-object v13
+  006e..0074 op=72 invoke-interface {v13}, Ljava/util/Iterator;->hasNext()Z
+  0074..0076 op=0a move-result v0
+  0076..007a op=38 if-eqz v0, +0x84
+  007a..0080 op=71 invoke-static {v13}, LX/Fws;->A0S(Ljava/util/Iterator;)LX/HeD;
+  0080..0082 op=0c move-result-object v2
+  0082..0086 op=54 iget-object v3, v2, LX/HeD;->A0C:LX/0DY;
+  0086..0088 op=12 const/4 v9, #0x0
+  0088..008e op=71 invoke-static {v5, v9}, LX/00l;->A09(Ljava/lang/Object;I)V
+  008e..0094 op=71 invoke-static {v5, v3}, LX/05n;->A00(Ljava/util/Map;Ljava/lang/Object;)Ljava/lang/Object;
+  0094..0096 op=0c move-result-object v10
+  0096..009a op=1f check-cast v10, LX/HMo;
+  009a..009c op=07 move-object v8, v14
+  009c..00a2 op=6e invoke-virtual {v2}, LX/HeD;->A0B()LX/IWI;
+  00a2..00a4 op=0c move-result-object v0
+  00a4..00a8 op=38 if-eqz v0, +0x6b
+  00a8..00ae op=72 invoke-interface {v0}, LX/IWI;->B9g()LX/AQc;
+  00ae..00b0 op=0c move-result-object v0
+  00b0..00b4 op=38 if-eqz v0, +0x65
+  00b4..00b8 op=54 iget-object v1, v0, LX/AQc;->A07:LX/9ao;
+  00b8..00be op=71 invoke-static {v3}, LX/0Dn;->A0a(Lcom/whatsapp/infra/core/jid/Jid;)Z
+  00be..00c0 op=0a move-result v0
+  00c0..00c4 op=38 if-eqz v0, +0x48
+  00c4..00c8 op=62 sget-object v12, LX/02X;->A0C:Ljava/lang/Integer;
+  00c8..00ce op=6e invoke-virtual {v2}, LX/HeD;->A08()J
+  00ce..00d0 op=0b move-result-wide v0
+  00d0..00d6 op=71 invoke-static {v0, v1}, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
+  00d6..00d8 op=0c move-result-object v1
+  00d8..00da op=12 const/4 v0, #0x1
+  00da..00e0 op=71 invoke-static {v7, v1, v0}, LX/Hfj;->A08(LX/Hfj;Ljava/lang/Long;Z)Ljava/lang/Long;
+  00e0..00e2 op=0c move-result-object v11
+  00e2..00e8 op=6e invoke-virtual {v2}, LX/HeD;->A03()I
+  00e8..00ea op=0a move-result v1
+  00ea..00f0 op=6e invoke-virtual {v2}, LX/HeD;->A02()I
+  00f0..00f2 op=0a move-result v0
+  00f2..00f6 op=22 new-instance v2, LX/HWg;
+  00f6..00fc op=70 invoke-direct {v2, v12, v11, v1, v0}, LX/HWg;-><init>(Ljava/lang/Integer;Ljava/lang/Long;II)V
+  00fc..0100 op=54 iget-object v0, v2, LX/HWg;->A02:Ljava/lang/Integer;
+  0100..0104 op=13 const/16 v21, #0x2
+  0104..0108 op=22 new-instance v1, LX/IDr;
+  0108..010c op=08 move-object/from16 v19, v0
+  010c..0110 op=08 move-object/from16 v20, v2
+  0110..0114 op=08 move-object/from16 v18, v3
+  0114..0118 op=08 move-object/from16 v17, v10
+  0118..011c op=08 move-object/from16 v16, v7
+  011c..011e op=07 move-object v15, v1
+  011e..0124 op=76 invoke-direct/range {v15..v21}, LX/IDr;-><init>(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;I)V
+  0124..0128 op=39 if-nez v14, +0xd
+  0128..012c op=54 iget-object v0, v7, LX/Hfj;->A01:LX/05a;
+  012c..0132 op=71 invoke-static {v0}, LX/2L8;->A0o(LX/05a;)LX/08Y;
+  0132..0134 op=0c move-result-object v0
+  0134..0138 op=22 new-instance v8, LX/Hdu;
+  0138..013e op=70 invoke-direct {v8, v0, v9}, LX/Hdu;-><init>(LX/08Y;Z)V
+  013e..0140 op=12 const/4 v0, #0x1
+  0140..0146 op=6e invoke-virtual {v8, v3, v1, v0}, LX/Hdu;->A05(LX/0DY;Lkotlin/jvm/functions/Function1;Z)LX/Hex;
+  0146..0148 op=0c move-result-object v0
+  0148..014e op=72 invoke-interface {v4, v3, v0}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+  014e..0150 op=28 goto -0x70
+  0150..0156 op=71 invoke-static {v3}, LX/0Dn;->A0l(Lcom/whatsapp/infra/core/jid/Jid;)Z
+  0156..0158 op=0a move-result v0
+  0158..015c op=38 if-eqz v0, +0x5
+  015c..0160 op=62 sget-object v12, LX/02X;->A01:Ljava/lang/Integer;
+  0160..0162 op=28 goto -0x4c
+  0162..0166 op=38 if-eqz v1, +0x9
+  0166..016a op=62 sget-object v0, LX/9ao;->A02:LX/9ao;
+  016a..016e op=32 if-eq v1, v0, +0x5
+  016e..0172 op=62 sget-object v12, LX/02X;->A0N:Ljava/lang/Integer;
+  0172..0174 op=28 goto -0x55
+  0174..0178 op=62 sget-object v12, LX/02X;->A00:Ljava/lang/Integer;
+  0178..017a op=28 goto -0x58
+  017a..017c op=12 const/4 v1, #0x0
+  017c..017e op=28 goto -0x62
+  017e..0180 op=1e monitor-exit
+  0180..0182 op=11 return-object v4
+  0182..0184 op=0d move-exception v0
+  0184..0186 op=1e monitor-exit
+  0186..0188 op=27 throw v0
+  # exception table: 2 try range(s)
+  # catch <all> code_units 0005..002b -> 00c1
+  # catch <all> code_units 002f..00bf -> 00c1
+.end method

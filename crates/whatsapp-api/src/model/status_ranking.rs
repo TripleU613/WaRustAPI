@@ -171,6 +171,29 @@ impl RefreshInput {
         self.preview_with(|_, s| s.is_none_or(|s| s.cached_engagement_timestamp < today))
     }
 
+    fn resolved_signals(&self) -> HashMap<i64, Signals> {
+        // HeT.A05 01b6–0250 queries the whole table independently of the requested keys.
+        let minimum = self.cached_minimum.unwrap_or_else(|| {
+            self.signals
+                .iter()
+                .map(|(_, s)| s.last_expired_status_timestamp)
+                .filter(|n| *n > 0)
+                .min()
+                .unwrap_or_default()
+        });
+
+        self.signals
+            .iter()
+            .copied()
+            .map(|(key, mut s)| {
+                if s.last_expired_status_timestamp <= 0 {
+                    s.last_expired_status_timestamp = minimum;
+                }
+                (key, s)
+            })
+            .collect()
+    }
+
     fn preview_with(
         self,
         needs_refresh: impl Fn(i64, Option<&Signals>) -> bool,
@@ -181,24 +204,10 @@ impl RefreshInput {
                 "expected today after yesterday and a nonnegative cached minimum",
             ));
         }
-        // HeT.A05 01b6–0250 queries the whole table independently of the requested keys.
-        let minimum = self.cached_minimum.unwrap_or_else(|| {
-            self.signals
-                .iter()
-                .map(|(_, s)| s.last_expired_status_timestamp)
-                .filter(|n| *n > 0)
-                .min()
-                .unwrap_or_default()
-        });
-        let by_user: HashMap<_, _> = self.signals.into_iter().collect();
+        let by_user = self.resolved_signals();
         let mut plan = HashMap::new();
         for &id in &self.users {
-            let signals = by_user.get(&id).copied().map(|mut s| {
-                if s.last_expired_status_timestamp <= 0 {
-                    s.last_expired_status_timestamp = minimum;
-                }
-                s
-            });
+            let signals = by_user.get(&id).copied();
             let refresh = needs_refresh(id, signals.as_ref());
             plan.insert(id, (signals, refresh));
         }

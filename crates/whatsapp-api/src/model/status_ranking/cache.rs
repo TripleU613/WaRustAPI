@@ -413,6 +413,9 @@ pub struct RankingInputs {
     /// Seven H5c counters when a signal row exists, independent of cache age.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub signal_counts: Option<super::SignalCounts>,
+    // IDr.invoke reads H6W.A08 and the account-resolved A09.
+    #[serde(skip)]
+    pub(super) story_times: Option<(i64, i64)>,
     /// Current call counts when a raw call log is supplied.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub ranked_calls: Option<CachedCalls>,
@@ -427,6 +430,7 @@ impl From<Blob> for RankingInputs {
             chat_timestamp: None,
             is_business: None,
             signal_counts: None,
+            story_times: None,
             ranked_calls: None,
             windows: Windows {
                 day: blob.day.into(),
@@ -469,7 +473,7 @@ impl CacheInput {
         });
         let midnight = self.input.today;
         let users = self.input.users.clone();
-        let signals: HashMap<_, _> = self.input.signals.iter().copied().collect();
+        let signals = self.input.resolved_signals();
         // Hfj.A0A 0300–0362 indexes GPR.A0P's equality query in cursor order.
         let today: HashMap<_, _> = self
             .input
@@ -508,6 +512,7 @@ impl CacheInput {
                             chat_timestamp: None,
                             is_business: None,
                             signal_counts: None,
+                            story_times: None,
                             ranked_calls: None,
                             windows,
                             groups,
@@ -529,6 +534,9 @@ impl CacheInput {
                         recent.get(&id).copied().unwrap_or_default(),
                     ));
                 }
+                result.story_times = signals
+                    .get(&id)
+                    .map(|s| (s.first_status_timestamp, s.last_expired_status_timestamp));
                 result.signal_counts = signals.get(&id).copied().map(Into::into);
                 result
             })

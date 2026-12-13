@@ -631,3 +631,95 @@ fn activity_selects_resolved_memberships_and_wall_clock_seconds() {
     data.as_object_mut().unwrap().remove("feature_selection");
     assert!(!run(&data.to_string(), "status-cache-read").status.success());
 }
+
+#[test]
+fn story_projection_separates_wall_time_and_adjusted_clock() {
+    let mut data = serde_json::json!({
+        "source":{"input":{"today":100,"day":90,"week":30,"thirty_days":1,"users":[1,2,1],
+          "signals":[[3,{"last_expired_status_timestamp":100}],[1,{"first_status_timestamp":2592000101_i64,
+          "has_music_count":1,"resharable_status_count":1,"cross_app_from_fb_count":2}]],"rows":[]}},
+        "blobs":[],
+        "chat_context":{"use_fallback":false,"contacts":[],"chats":[[1,{"primary":1000,"comparison":0}]]},
+        "feature_selection":{"omit_personalised":false,"enabled_properties":[31125,35348]},
+        "activity":{"now_ms":5000,"clamp_elapsed":true,"favorites_ready":false,"favorites":[],
+            "stories":{"elapsed_realtime_ms":6000,"primary_offset_ms":2592000000_i64,"secondary_offset_ms":10,"wall_offset_ms":1,
+                "rows":[[1,{"latest_ms":2592003000_i64,"posts_no":1,"total_stories":2,"is_group":false,"status_type":8}]]}}
+    });
+    let preview = |request: &serde_json::Value| {
+        let out = run(&request.to_string(), "status-cache-read");
+        assert!(
+            out.status.success(),
+            "{}",
+            String::from_utf8_lossy(&out.stderr)
+        );
+        serde_json::from_slice::<Vec<serde_json::Value>>(&out.stdout)
+            .unwrap()
+            .into_iter()
+            .map(|mut row| row["numeric_features"].take())
+            .collect::<Vec<_>>()
+    };
+    let rows = preview(&data);
+    assert_eq!(rows[0], rows[2]);
+    assert_eq!(rows[0]["last_activity_elapsed_time"], 4);
+    assert_eq!(rows[0]["latest_post_elapsed_time"], 3);
+    assert_eq!(rows[0]["oldest_post_elapsed_time"], 5);
+    assert_eq!(rows[0]["is_new_poster"], 1);
+    assert_eq!(rows[0]["music_presence_bucket_8"], 1);
+    assert_eq!(rows[0]["viewed_stories_rate"], 0.5);
+    assert_eq!(rows[0]["cross_post_source"], 1);
+    assert_eq!(rows[0]["is_reshareable"], 1);
+    assert_eq!(rows[0]["status_type"], 3);
+    assert!(rows[0].get("cross_post_source_ig").is_none());
+    assert!(rows[1].get("total_stories").is_none());
+    data["source"]["input"]["cached_minimum"] = 101.into();
+    data["feature_selection"]["omit_personalised"] = true.into();
+    let limited = preview(&data);
+    assert_eq!(limited[0]["is_new_poster"], 0);
+    assert_eq!(limited[0]["total_stories"], 2);
+    assert!(limited[0].get("viewed_stories_rate").is_none());
+    assert!(limited[0].get("posts_no").is_none());
+}
+
+#[test]
+fn music_buckets_advance_at_every_android_float_threshold() {
+    // Hex.A04 four-byte payload at 0014, read as exact f32 fractions.
+    let bits = [
+        0x3cb60ae9, 0x3dcccccd, 0x3de38e2a, 0x3e12491b, 0x3e2aaac1, 0x3e99999a, 0x3ecccccd,
+        0x3f000000, 0x3f19999a,
+    ];
+    let mut users = Vec::new();
+    let mut signals = Vec::new();
+    let mut summaries = Vec::new();
+    let mut expected = Vec::new();
+    for (index, boundary) in bits.into_iter().enumerate() {
+        for value in [boundary - 1, boundary, boundary + 1] {
+            // Exact binary denominator keeps the input representable.
+            let total = 1_i32 << 29;
+            let count = (f64::from(f32::from_bits(value)) * f64::from(total)) as i32;
+            let id = users.len() + 1;
+            users.push(id);
+            signals.push(serde_json::json!([id,{"has_music_count":count}]));
+            summaries.push(serde_json::json!([id,{"latest_ms":0,"posts_no":0,"total_stories":total,"is_group":false,"status_type":0}]));
+            expected.push(index + usize::from(value >= boundary));
+        }
+    }
+    let data = serde_json::json!({
+        "source":{"input":{"today":100,"day":90,"week":30,"thirty_days":1,"users":users,"signals":signals,"rows":[]}},
+        "blobs":[],"feature_selection":{"omit_personalised":true,"enabled_properties":[]},
+        "activity":{"now_ms":0,"clamp_elapsed":false,"favorites_ready":false,"favorites":[],
+        "stories":{"elapsed_realtime_ms":0,"primary_offset_ms":0,"secondary_offset_ms":0,"wall_offset_ms":0,"rows":summaries}}});
+    let out = run(&data.to_string(), "status-cache-read");
+    let values: Vec<serde_json::Value> = serde_json::from_slice(&out.stdout).unwrap();
+    assert_eq!(values.len(), expected.len());
+    for (row, bucket) in values.iter().zip(expected) {
+        let features = row["numeric_features"].as_object().unwrap();
+        assert_eq!(
+            features
+                .keys()
+                .filter(|k| k.starts_with("music_presence_bucket_"))
+                .count(),
+            1
+        );
+        assert_eq!(features[&format!("music_presence_bucket_{bucket}")], 1);
+    }
+}

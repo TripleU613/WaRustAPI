@@ -1,0 +1,22 @@
+# APK-derived structural disassembly: LX/HYZ;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A00(ILF) flags=0x19 registers=5
+  # full signature: LX/HYZ;->A00([FF)I
+  0000..0004 op=13 const/16 v2, #0x9
+  0004..0006 op=12 const/4 v1, #0x0
+  0006..000a op=44 aget v0, v3, v1
+  000a..000e op=2e cmpg-float v0, v4, v0
+  000e..0012 op=3a if-ltz v0, +0x7
+  0012..0016 op=d8 add-int/lit8 v1, v1, #0x1
+  0016..001a op=34 if-lt v1, v2, -0x8
+  001a..001c op=12 const/4 v1, #0xff (-1)
+  001c..0022 op=71 invoke-static {v1}, LX/8t3;->A00(I)I
+  0022..0024 op=0a move-result v0
+  0024..0028 op=3a if-ltz v0, +0x3
+  0028..002a op=0f return v0
+  002a..002c op=0f return v2
+  # exception table: 0 try range(s)
+.end method

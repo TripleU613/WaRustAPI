@@ -23993,6 +23993,82 @@
                         "type": "integer",
                         "format": "int64"
                       },
+                      "stories": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "properties": {
+                          "elapsed_realtime_ms": {
+                            "type": "integer",
+                            "format": "int64"
+                          },
+                          "primary_offset_ms": {
+                            "type": "integer",
+                            "format": "int64"
+                          },
+                          "secondary_offset_ms": {
+                            "type": "integer",
+                            "format": "int64"
+                          },
+                          "wall_offset_ms": {
+                            "type": "integer",
+                            "format": "int64"
+                          },
+                          "rows": {
+                            "type": "array",
+                            "items": {
+                              "type": "array",
+                              "minItems": 2,
+                              "maxItems": 2,
+                              "prefixItems": [
+                                {
+                                  "type": "integer",
+                                  "format": "int64"
+                                },
+                                {
+                                  "type": "object",
+                                  "additionalProperties": false,
+                                  "properties": {
+                                    "latest_ms": {
+                                      "type": "integer",
+                                      "format": "int64"
+                                    },
+                                    "posts_no": {
+                                      "type": "integer",
+                                      "format": "int32"
+                                    },
+                                    "total_stories": {
+                                      "type": "integer",
+                                      "format": "int32"
+                                    },
+                                    "is_group": {
+                                      "type": "boolean"
+                                    },
+                                    "status_type": {
+                                      "type": "integer",
+                                      "format": "int32"
+                                    }
+                                  },
+                                  "required": [
+                                    "latest_ms",
+                                    "posts_no",
+                                    "total_stories",
+                                    "is_group",
+                                    "status_type"
+                                  ]
+                                }
+                              ]
+                            }
+                          }
+                        },
+                        "required": [
+                          "elapsed_realtime_ms",
+                          "primary_offset_ms",
+                          "secondary_offset_ms",
+                          "wall_offset_ms",
+                          "rows"
+                        ],
+                        "description": "Resolved story summaries for the Hfj.A09 path and the 08q clock inputs. Last row per numeric key wins. Offsets correspond to A03, A04 and A02."
+                      },
                       "clamp_elapsed": {
                         "type": "boolean"
                       }
@@ -24319,6 +24395,27 @@
                         "type": "object",
                         "description": "Partial numeric projection when feature_selection is supplied. Unknown values and disabled keys are omitted.",
                         "properties": {
+                          "latest_post_elapsed_time": {"type": "integer"},
+                          "oldest_post_elapsed_time": {"type": "integer"},
+                          "posts_no": {"type": "integer"},
+                          "total_stories": {"type": "integer"},
+                          "is_new_poster": {"type": "integer"},
+                          "is_group": {"type": "integer"},
+                          "is_reshareable": {"type": "integer"},
+                          "cross_post_source": {"type": "integer"},
+                          "cross_post_source_ig": {"type": "integer"},
+                          "status_type": {"type": "integer"},
+                          "viewed_stories_rate": {"type": "number"},
+                          "music_presence_bucket_0": {"const": 1, "type": "integer"},
+                          "music_presence_bucket_1": {"const": 1, "type": "integer"},
+                          "music_presence_bucket_2": {"const": 1, "type": "integer"},
+                          "music_presence_bucket_3": {"const": 1, "type": "integer"},
+                          "music_presence_bucket_4": {"const": 1, "type": "integer"},
+                          "music_presence_bucket_5": {"const": 1, "type": "integer"},
+                          "music_presence_bucket_6": {"const": 1, "type": "integer"},
+                          "music_presence_bucket_7": {"const": 1, "type": "integer"},
+                          "music_presence_bucket_8": {"const": 1, "type": "integer"},
+                          "music_presence_bucket_9": {"const": 1, "type": "integer"},
                           "is_favorite": {"type":"integer","enum":[0,1]},
                           "is_status_notification_enabled": {"type":"integer","enum":[0,1]},
                           "last_activity_elapsed_time": {"type":"integer","format":"int64","description":"Seconds since the effective chat timestamp."},

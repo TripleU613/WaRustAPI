@@ -232,6 +232,8 @@ pub struct Activity {
     pub now_ms: i64,
     /// 16V.A01 selects zero for invalid times and clips negative elapsed time.
     pub clamp_elapsed: bool,
+    /// Optional resolved story summaries.
+    pub stories: Option<Stories>,
 }
 
 impl std::fmt::Debug for Activity {
@@ -290,7 +292,156 @@ impl Activity {
                 map.insert(key.to_owned(), n.into());
             }
         }
+        if let Some(stories) = &self.stories
+            && let Some(story) = stories.rows.get(&user)
+        {
+            story.insert(&mut map, selection, row, stories, self);
+        }
         map
+    }
+}
+
+/// One resolved HeD/HWg story summary from Hfj.A09.
+#[derive(Debug, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Story {
+    /// HeD.A08.
+    pub latest_ms: i64,
+    /// HeD.A03.
+    pub posts_no: i32,
+    /// HeD.A02.
+    pub total_stories: i32,
+    /// Resolved 0Dn.A0l decision.
+    pub is_group: bool,
+    /// HWg.A02 input to the IDr switch.
+    pub status_type: i32,
+}
+
+/// Story snapshots with the 08q clock inputs at the reading instant.
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Stories {
+    /// Android elapsedRealtime().
+    pub elapsed_realtime_ms: i64,
+    /// 08q.A03.
+    pub primary_offset_ms: i64,
+    /// 08q.A04.
+    pub secondary_offset_ms: i64,
+    /// 08q.A02.
+    pub wall_offset_ms: i64,
+    /// Resolved user and summary pairs, last pair wins.
+    #[serde(deserialize_with = "story_map")]
+    pub rows: std::collections::HashMap<i64, Story>,
+}
+
+fn story_map<'de, D: serde::Deserializer<'de>>(
+    d: D,
+) -> Result<std::collections::HashMap<i64, Story>, D::Error> {
+    Ok(Vec::<(i64, Story)>::deserialize(d)?.into_iter().collect())
+}
+
+impl std::fmt::Debug for Stories {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str("Stories([redacted])")
+    }
+}
+
+impl Stories {
+    fn age(&self, activity: &Activity, timestamp: i64) -> Option<i64> {
+        if !activity.clamp_elapsed {
+            return activity.elapsed(timestamp);
+        }
+        if timestamp <= 0 {
+            return Some(0);
+        }
+        // Hfj.A08 with a true third argument selects 2LE.A02 and 08q.A00.
+        let now = [self.primary_offset_ms, self.secondary_offset_ms]
+            .into_iter()
+            .find(|offset| *offset != 0)
+            .map_or_else(
+                || activity.now_ms.wrapping_sub(self.wall_offset_ms),
+                |offset| self.elapsed_realtime_ms.wrapping_add(offset),
+            );
+        Some(now.wrapping_sub(timestamp).max(0) / 1000)
+    }
+}
+
+impl Story {
+    fn kind(&self) -> i32 {
+        match self.status_type {
+            0..=2 => self.status_type,
+            _ => 3,
+        }
+    }
+
+    fn bucket(&self, row: &RankingInputs) -> usize {
+        // Hex.A04 payload 0014, exact float bits. HYZ.A00 advances on equality.
+        const THRESHOLDS: [u32; 9] = [
+            0x3cb60ae9, 0x3dcccccd, 0x3de38e2a, 0x3e12491b, 0x3e2aaac1, 0x3e99999a, 0x3ecccccd,
+            0x3f000000, 0x3f19999a,
+        ];
+        let music = row.signal_counts.map_or(0, |s| s.has_music_count);
+        let share = rate(music as f32, self.total_stories as f32);
+        THRESHOLDS.partition_point(|bits| f32::from_bits(*bits) <= share)
+    }
+
+    fn insert(
+        &self,
+        map: &mut BTreeMap<String, Number>,
+        selection: &FeatureSelection,
+        row: &RankingInputs,
+        stories: &Stories,
+        activity: &Activity,
+    ) {
+        // IDr.invoke 0226–0252 and 02a2–02de read H6W.A08 and A09.
+        let mut put = |name: &str, value: Number| {
+            if selection.allows(name) {
+                map.insert(name.into(), value);
+            }
+        };
+        if let Some((first, expired)) = row.story_times {
+            if let Some(age) = stories.age(activity, first) {
+                put("oldest_post_elapsed_time", age.into());
+            }
+            if expired > 0 {
+                put(
+                    "is_new_poster",
+                    i32::from(first.wrapping_sub(expired) > 2_592_000_000).into(),
+                );
+            }
+        } else if activity.clamp_elapsed {
+            put("oldest_post_elapsed_time", 0.into());
+        }
+        if let Some(age) = stories.age(activity, self.latest_ms) {
+            put("latest_post_elapsed_time", age.into());
+        }
+        // Hdu.A05 0054–00da uses signed Java subtraction before division.
+        put("posts_no", self.posts_no.into());
+        put("total_stories", self.total_stories.into());
+        put("status_type", self.kind().into());
+        put("is_group", i32::from(self.is_group).into());
+        let seen = self.total_stories.wrapping_sub(self.posts_no);
+        if let Some(n) = Number::from_f64(f64::from(rate(seen as f32, self.total_stories as f32))) {
+            put("viewed_stories_rate", n);
+        }
+        if let Some(s) = row.signal_counts {
+            put(
+                "is_reshareable",
+                i32::from(s.resharable_status_count > 0).into(),
+            );
+            if self.total_stories > 0 && s.cross_app_from_fb_count == self.total_stories {
+                put("cross_post_source", 1.into());
+            }
+            if self.total_stories > 0 && s.cross_app_from_ig_count == self.total_stories {
+                put("cross_post_source_ig", 1.into());
+            }
+        }
+        if selection.allows("music_presence_bucket_") {
+            map.insert(
+                format!("music_presence_bucket_{}", self.bucket(row)),
+                1.into(),
+            );
+        }
     }
 }
 

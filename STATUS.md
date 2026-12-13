@@ -1,3 +1,5 @@
+**Status story summaries (2026-12-13, offline).** [Story features](docs/protocol/status.md#story-summary-inputs) now use the supplied summary, signal history and Android clock inputs. The preview includes one of ten music buckets. Model scoring remains open.
+
 **Status activity (2026-12-13, offline).** [Resolved favorites, subscriptions and chat age](docs/protocol/status.md#status-activity-inputs) feed the selected numeric map. The caller supplies the wall clock and mode. Final ranking remains open.
 
 **Status feature selection (2026-12-13, offline).** [Numeric preview](docs/protocol/status.md#numeric-feature-selection) applies supplied property and personalization settings. The catalog covers 92 keys. Numeric projection covers a subset and model scoring remains open.
