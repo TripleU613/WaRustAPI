@@ -1405,3 +1405,32 @@ records before lookup, then lets the caller supply the message kind and BUW
 action names. A ready notice retains the original snapshot and full ID so a
 colliding request code cannot mark a replacement. Only an explicit dispatch
 completion changes the store. Platform presentation and delivery remain **unknown**.
+
+### Reminder preview text
+
+**Confirmed in Android 2.26.43.72.** The [notification handler](apk/2.26.43.72-call-reminder-notified/handler.txt)
+03a2–0428 supplies the result of [0Fy.A0b](apk/2.26.43.72-call-reminder-privacy/generic.txt)
+for the chat (0i4.A0v when present). [ReminderNotificationHandler.A00](apk/2.26.43.72-call-reminder-body/compose.txt)
+00a0–00be immediately returns 0x7f12280e (Message) when true. This branch
+does not resolve a name or format message content.
+
+Otherwise 00cc–0122 uses 0x7f12564b (You) for outgoing messages. Incoming
+messages prefer B6q and fall back to the chat only when that identifier is
+null. [FmT.invokeSuspend](apk/2.26.43.72-call-reminder-body/name.txt)
+2012–2070 resolves the contact and requests its chat-specific display name.
+A missing contact can yield null.
+
+At 014c–019c a call message without a local call log yields no content.
+[FmQ.invokeSuspend](apk/2.26.43.72-call-reminder-body/content.txt)
+1a94–1b24 selects [1bD.A07](apk/2.26.43.72-call-reminder-body/call.txt)
+for a call with a log and 1xU.A0N for ordinary messages. The resumed handler
+at 005c–0098 returns content alone for a missing or zero-length name, and
+name alone for missing or zero-length content. Otherwise [2L7.A1V](apk/2.26.43.72-call-reminder-body/args.txt)
+orders the arguments for 0x7f123de4 (%1$s: %2$s). Default strings were read
+with aapt2 dump resources. Spaces count toward length.
+
+**Inferred local integration.** The Rust notice takes the generic setting
+and lazy resolvers for contact and content. Its output precedes the
+[notification builder](apk/2.26.43.72-call-reminder-privacy/format.txt).
+Exact formatter output, localized resources and handset display remain
+**unknown** for a given stored message.

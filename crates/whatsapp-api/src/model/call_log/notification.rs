@@ -105,3 +105,171 @@ impl std::fmt::Debug for ReminderMessage<'_> {
         f.write_str("ReminderMessage([redacted])")
     }
 }
+
+/// Message formatter selected by ReminderNotificationHandler.A00.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum ReminderContent {
+    /// Ordinary message preview through 1xU.A0N.
+    Message,
+    /// Call preview through 1bD.A07 with an available call log.
+    Call,
+    /// Call message with no local log. The formatter is skipped.
+    MissingCall,
+}
+
+/// Inputs for rendering an eligible notification. Identifiers remain private.
+#[derive(Clone, Copy)]
+pub struct ReminderPreview<'a> {
+    /// Result of the chat-specific 0Fy.A0b check.
+    pub generic: bool,
+    /// Message key's outgoing flag.
+    pub from_me: bool,
+    /// Optional message sender from 18U.B6q.
+    pub sender: Option<&'a str>,
+    /// Chat identifier used only when the sender is absent.
+    pub chat: Option<&'a str>,
+    /// Which type of preview to resolve.
+    pub content: ReminderContent,
+}
+
+impl std::fmt::Debug for ReminderPreview<'_> {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str("ReminderPreview([redacted])")
+    }
+}
+
+impl ReminderNotice<'_> {
+    /// Compose the default English notification body lazily. The callbacks
+    /// provide the contact display name and the selected formatter's text.
+    /// The returned text may contain private content.
+    pub fn body_en(
+        &self,
+        preview: ReminderPreview<'_>,
+        resolve_name: impl FnOnce(&str) -> Option<String>,
+        render: impl FnOnce(ReminderContent) -> Option<String>,
+    ) -> Option<String> {
+        compose_body(preview, resolve_name, render)
+    }
+}
+
+fn compose_body(
+    preview: ReminderPreview<'_>,
+    resolve_name: impl FnOnce(&str) -> Option<String>,
+    render: impl FnOnce(ReminderContent) -> Option<String>,
+) -> Option<String> {
+    // Android 2.26.43.72 ReminderNotificationHandler.A00 00a0..00be
+    // returns resource 0x7f12280e before either private lookup.
+    if preview.generic {
+        return Some("Message".into());
+    }
+    // 00cc..0122 selects 0x7f12564b or falls back to the chat key.
+    let name = if preview.from_me {
+        Some("You".into())
+    } else {
+        preview.sender.or(preview.chat).and_then(resolve_name)
+    };
+    // 014c..019c skips FmQ for a missing 1eM.A02.
+    let body = match preview.content {
+        ReminderContent::MissingCall => None,
+        kind => render(kind),
+    };
+    // 005c..0098 tests length, not trimmed length. 2L7.A1V orders
+    // arguments for resource 0x7f123de4 as name followed by body.
+    match (name.filter(|n| !n.is_empty()), body) {
+        (None, body) => body,
+        (Some(name), Some(body)) if !body.is_empty() => Some(format!("{name}: {body}")),
+        (Some(name), _) => Some(name),
+    }
+}
+
+#[cfg(test)]
+mod preview_tests {
+    use super::*;
+    fn preview() -> ReminderPreview<'static> {
+        ReminderPreview {
+            generic: false,
+            from_me: false,
+            sender: Some("private-sender"),
+            chat: Some("private-chat"),
+            content: ReminderContent::Call,
+        }
+    }
+    #[test]
+    fn reminder_generic_never_resolves_private_fields() {
+        let p = ReminderPreview {
+            generic: true,
+            ..preview()
+        };
+        assert_eq!(
+            compose_body(p, |_| panic!(), |_| panic!()).as_deref(),
+            Some("Message")
+        );
+        assert!(!format!("{p:?}").contains("private"));
+    }
+    #[test]
+    fn reminder_missing_call_preserves_name_and_skips_formatter() {
+        let p = ReminderPreview {
+            content: ReminderContent::MissingCall,
+            ..preview()
+        };
+        assert_eq!(
+            compose_body(
+                p,
+                |s| {
+                    assert_eq!(s, "private-sender");
+                    Some("Ada".into())
+                },
+                |_| panic!()
+            )
+            .as_deref(),
+            Some("Ada")
+        );
+        assert_eq!(compose_body(p, |_| None, |_| panic!()), None);
+        assert_eq!(
+            compose_body(
+                ReminderPreview { from_me: true, ..p },
+                |_| panic!(),
+                |_| panic!()
+            )
+            .as_deref(),
+            Some("You")
+        );
+    }
+    #[test]
+    fn reminder_body_fallbacks_and_empty_values() {
+        let p = ReminderPreview {
+            sender: None,
+            content: ReminderContent::Message,
+            ..preview()
+        };
+        let result = compose_body(
+            p,
+            |s| {
+                assert_eq!(s, "private-chat");
+                Some("Team".into())
+            },
+            |kind| {
+                assert_eq!(kind, ReminderContent::Message);
+                Some("hello".into())
+            },
+        );
+        assert_eq!(result.as_deref(), Some("Team: hello"));
+        assert_eq!(
+            compose_body(preview(), |_| Some(" ".into()), |_| Some("call".into())).as_deref(),
+            Some(" : call")
+        );
+        assert_eq!(
+            compose_body(preview(), |_| Some("".into()), |_| Some("".into())).as_deref(),
+            Some("")
+        );
+        assert_eq!(
+            compose_body(
+                ReminderPreview { chat: None, ..p },
+                |_| panic!(),
+                |_| Some("text".into())
+            )
+            .as_deref(),
+            Some("text")
+        );
+    }
+}

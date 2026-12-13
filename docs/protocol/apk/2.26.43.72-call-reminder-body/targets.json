@@ -1,0 +1,67 @@
+{
+  "args": {
+    "class": "LX/2L7;",
+    "file": "args.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A1V",
+    "method_shorty": "VLLL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log/notification.rs"
+    ]
+  },
+  "call": {
+    "class": "LX/1bD;",
+    "file": "call.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A07",
+    "method_shorty": "LLL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log/notification.rs"
+    ]
+  },
+  "compose": {
+    "class": "Lcom/whatsapp/reminders/ReminderNotificationHandler;",
+    "file": "compose.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A00",
+    "method_shorty": "LLLLZ",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log/notification.rs"
+    ]
+  },
+  "content": {
+    "class": "LX/FmQ;",
+    "file": "content.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "invokeSuspend",
+    "method_shorty": "LL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log/notification.rs"
+    ]
+  },
+  "name": {
+    "class": "LX/FmT;",
+    "file": "name.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "invokeSuspend",
+    "method_shorty": "LL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log/notification.rs"
+    ]
+  }
+}

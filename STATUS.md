@@ -1,3 +1,5 @@
+**Reminder text (2026-12-13, offline).** [Body composition](docs/protocol/call-log.md#reminder-preview-text) skips private lookups for generic previews and handles missing call logs. Content formatting uses caller-provided resolvers.
+
 **Reminder dispatch (2026-12-13, offline).** [Message eligibility](docs/protocol/call-log.md#reminder-dispatch-decisions) checks settings, the payment exception and revoked types before exposing a notice. Explicit completion uses the original snapshot. No handset notification was sent.
 
 **Reminder notifications (2026-12-13, offline).** [Dispatch results](docs/protocol/call-log.md#reminder-notification-state) update the encrypted reminder and change the available button. Related message flags can be updated in memory. Device delivery remains unverified.

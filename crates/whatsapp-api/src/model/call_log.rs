@@ -5,7 +5,9 @@ pub use confirmation::{
     CallSheetLayout,
 };
 mod notification;
-pub use notification::{ReminderDispatch, ReminderMessage, ReminderNotice};
+pub use notification::{
+    ReminderContent, ReminderDispatch, ReminderMessage, ReminderNotice, ReminderPreview,
+};
 mod reminder;
 pub use reminder::{
     CallReminderAction, CallReminderPicker, CallReminderPreset, CallReminderRequest,

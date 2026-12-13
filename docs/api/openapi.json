@@ -2581,6 +2581,13 @@
       "description": "Report the saved call clock path without exposing the timestamp."
     },
     {
+      "symbol": "whatsapp_api::model::call_log::ReminderNotice::body_en",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Compose optional private text from ReminderPreview generic, from_me, sender, chat and content (Message, Call or MissingCall). Generic mode skips both name and content callbacks."
+    },
+    {
       "symbol": "whatsapp_api::model::call_log::CallHistoryRow::reminder_dispatch",
       "x-cli": null,
       "x-transport": ["library"],
