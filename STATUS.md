@@ -1,3 +1,5 @@
+**Sound stickers (2026-12-12, offline).** Ordinary WebP sticker listings now include supported embedded sound metadata. Audio playback remains unverified and unimplemented. [APK evidence](docs/protocol/stickers.md#embedded-sound-metadata-2026-12-12).
+
 **Sticker display attributes (2026-12-12, offline).** The redacted media list now preserves declared dimensions and animation, avatar and AI flags. Absent values remain absent. [APK evidence and tests](docs/protocol/stickers.md#declared-display-attributes-2026-12-12).
 
 **Registration block diagnostics (2026-12-10).** The official Pixel displayed the registration block screen for the same number whose Rust SMS request returned HTTP 200 and `blocked`. The CLI and saved-attempt JSON expose the recognized refusal and any recorded wait. [APK trace and comparison](docs/protocol/registration-block-screen.md).

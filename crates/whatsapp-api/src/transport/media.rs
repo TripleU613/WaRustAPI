@@ -61,6 +61,21 @@ pub struct StickerAttributes {
     /// AI sticker flag.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub ai: Option<bool>,
+    /// Embedded sound metadata only. Never a second download selector.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub audio: Option<StickerAudio>,
+}
+
+/// Declared sound properties on an ordinary sticker.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, serde::Serialize)]
+pub struct StickerAudio {
+    /// Declared file length.
+    pub bytes: u64,
+    /// Duration when present in the audio message.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub seconds: Option<u32>,
+    /// APK suffix selected by the exact MIME match.
+    pub format: &'static str,
 }
 // Pinned43.72 DiL.dynamicMethod and EwA.A03 confirm the core field mapping.
 // See docs/protocol/apk/2.26.43.72-media-image-ingress; full HTTP parity remains open.
@@ -91,6 +106,11 @@ struct Audio {
     hash: Vec<u8>,
     #[prost(uint64, tag = "4")]
     length: u64,
+    // 2.26.43.72 Dhn.dynamicMethod 00ba, also used in Di4.audio.
+    #[prost(uint32, optional, tag = "5")]
+    seconds: Option<u32>,
+    #[prost(string, tag = "9")]
+    direct_path: String,
     #[prost(bool, tag = "6")]
     ptt: bool,
     #[prost(bytes = "vec", tag = "7")]
@@ -130,6 +150,39 @@ struct Sticker {
     length: u64,
     #[prost(bool, tag = "21")]
     lottie: bool,
+    // Di4.dynamicMethod 0138..0148, FPx.A00 0348..0358. Only one
+    // member exists in this build's audio oneof.
+    #[prost(message, optional, tag = "26")]
+    audio: Option<Audio>,
+}
+
+// 2.26.43.72 FPx.A00 0450..04f2, fresh non-channel shape only.
+// This does not authorize retrieval, infer the feature gate or require PTT.
+fn sticker_audio(a: &Audio) -> Option<StickerAudio> {
+    if a.once
+        || a.key.len() != 32
+        || (a.url.is_empty() && a.direct_path.is_empty())
+        || !matches!(a.hash.len(), 0 | 32)
+        || !matches!(a.enc_hash.len(), 0 | 32)
+        || a.length == 0
+        || a.length > i64::MAX as u64
+    {
+        return None;
+    }
+    // 0jZ.A08 uses String.equals and returns these literal suffixes.
+    let format = match a.mime.as_str() {
+        "audio/aac" => "aac",
+        "audio/mp4" => "m4a",
+        "audio/amr" => "amr",
+        "audio/mpeg" => "mp3",
+        "audio/ogg; codecs=opus" => "opus",
+        _ => return None,
+    };
+    Some(StickerAudio {
+        bytes: a.length,
+        seconds: a.seconds,
+        format,
+    })
 }
 // APK 2.26.37.71 BZE.dynamicMethod 01a4..01b2 plus Ayq.A12:
 // videoMessage and ptvMessage share this schema; viewOnce is wire field 20.
@@ -397,6 +450,7 @@ fn descriptor(bytes: &[u8]) -> Result<Option<Descriptor>> {
             animated: s.animated,
             avatar: s.avatar,
             ai: s.ai,
+            audio: s.audio.as_ref().and_then(sticker_audio),
         };
         Descriptor {
             sticker: (attributes != StickerAttributes::default()).then_some(attributes),
@@ -1388,6 +1442,8 @@ mod tests {
             let cache_key = format!("media-download:{id}");
             let mut envelope = Envelope {
                 audio: Some(Audio {
+                    seconds: None,
+                    direct_path: String::new(),
                     url: "https://mmg.whatsapp.net/offline-fixture".into(),
                     mime: mime.into(),
                     hash: encrypted.plaintext_hash.to_vec(),
@@ -2200,6 +2256,8 @@ mod tests {
         .encode_to_vec();
         let audio_payload = Envelope {
             audio: Some(Audio {
+                seconds: None,
+                direct_path: String::new(),
                 url: "https://mmg.whatsapp.net/fixture".into(),
                 mime: "audio/ogg; codecs=opus".into(),
                 hash: vec![1; 32],
@@ -2532,6 +2590,99 @@ mod tests {
         prost::encoding::encode_varint(body.len() as u64, &mut payload);
         payload.extend(body);
         payload
+    }
+
+    #[test]
+    fn sticker_audio_literal_dhn_is_nested_and_redacted() {
+        // Literal Di4 field 26 containing Dhn, including directPath but no URL/PTT.
+        let mut audio = vec![0x12, 9];
+        audio.extend_from_slice(b"audio/mp4");
+        audio.extend([0x20, 42, 0x28, 3, 0x3a, 32]);
+        audio.extend([7; 32]);
+        audio.extend([0x4a, 7]);
+        audio.extend_from_slice(b"/secret");
+        let mut body = vec![0xd2, 1, audio.len() as u8];
+        body.extend(audio);
+        let sticker = Sticker::decode(body.as_slice()).unwrap();
+        let sound = sticker.audio.unwrap();
+        assert_eq!(
+            serde_json::to_value(sticker_audio(&sound)).unwrap(),
+            serde_json::json!({"bytes":42,"seconds":3,"format":"m4a"})
+        );
+        let enc = crate::signal::image::encrypt(b"fixture").unwrap();
+        let mut envelope = Envelope::decode(sticker_fixture(&enc).as_slice()).unwrap();
+        envelope.sticker.as_mut().unwrap().audio = Some(sound);
+        let d = descriptor(&envelope.encode_to_vec()).unwrap().unwrap();
+        assert_eq!(d.kind, MediaKind::Sticker);
+        assert_eq!(d.length, enc.plaintext_len);
+        assert_eq!(d.sticker.unwrap().audio.unwrap().bytes, 42);
+        assert_eq!(d.key, enc.media_key.as_slice());
+        envelope
+            .sticker
+            .as_mut()
+            .unwrap()
+            .audio
+            .as_mut()
+            .unwrap()
+            .once = true;
+        assert!(
+            descriptor(&envelope.encode_to_vec())
+                .unwrap()
+                .unwrap()
+                .sticker
+                .is_none()
+        );
+    }
+
+    #[test]
+    fn sticker_audio_fresh_metadata_boundaries() {
+        let mut a = Audio {
+            key: vec![1; 32],
+            url: "https://example.invalid".into(),
+            length: 1,
+            ..Default::default()
+        };
+        for (mime, format) in [
+            ("audio/mpeg", "mp3"),
+            ("audio/amr", "amr"),
+            ("audio/mp4", "m4a"),
+            ("audio/aac", "aac"),
+            ("audio/ogg; codecs=opus", "opus"),
+        ] {
+            a.mime = mime.into();
+            assert_eq!(
+                serde_json::to_value(sticker_audio(&a)).unwrap(),
+                serde_json::json!({"bytes":1,"format":format})
+            );
+        }
+        for mime in [
+            "audio/ogg",
+            "audio/ogg; codecs=OPUS",
+            " audio/mp4",
+            "audio/mpeg ",
+        ] {
+            a.mime = mime.into();
+            assert!(sticker_audio(&a).is_none());
+        }
+        a.mime = "audio/aac".into();
+        for length in [0, 1u64 << 63, u64::MAX] {
+            a.length = length;
+            assert!(sticker_audio(&a).is_none());
+        }
+        a.length = i64::MAX as u64;
+        for n in [0, 1, 31, 32, 33] {
+            a.key = vec![0; n];
+            assert_eq!(sticker_audio(&a).is_some(), n == 32);
+            a.key = vec![0; 32];
+            a.hash = vec![0; n];
+            assert_eq!(sticker_audio(&a).is_some(), n == 0 || n == 32);
+            a.hash.clear();
+            a.enc_hash = vec![0; n];
+            assert_eq!(sticker_audio(&a).is_some(), n == 0 || n == 32);
+            a.enc_hash.clear();
+        }
+        a.url.clear();
+        assert!(sticker_audio(&a).is_none());
     }
 
     #[test]

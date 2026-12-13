@@ -118,3 +118,39 @@ At 0246..026e it combines Lottie (bit 0), AI (bit 1) and avatar (bit 2)
 into 9JS.A02. AI and avatar can coexist. Rust exposes their independent
 wire values and preserves presence instead of copying the packed Java
 storage representation. The WebP receiver still excludes Lottie.
+
+## Embedded sound metadata (2026-12-12)
+
+**Confirmed static, APK 2.26.43.72.** [Di4.dynamicMethod](apk/2.26.43.72-media-sticker-ingress/sticker-descriptor.txt)
+puts Dhn at object slot 25 and terminates the descriptor with (26,60,0),
+a message in oneof zero. [FPx.A00](apk/2.26.43.72-media-sticker-ingress/sticker-projector.txt)
+checks audioCase 26 and casts the member to Dhn at 0348..0358. This is
+nested inside the sticker, distinct from outer Message field 26.
+[Dhn.dynamicMethod](apk/2.26.43.72-media-audio-ingress/audio-descriptor.txt)
+at 00ba and its [decoded names](apk/2.26.43.72-media-audio-ingress/audio-fields.txt)
+give the ordinary audio tags, including uint32 seconds at 5 and directPath at 9.
+
+FPx normalizes empty hashes to missing at 037a..03a6. In the non-channel
+branch at 0450..04ba it requires a key and location, checks the key length
+against 32 and checks each supplied hash independently. The fresh path
+compares fileLength as a signed long against zero at 04be..04ce. This
+excludes a uint64 with bit 63 set. At 04dc it invokes
+[0jZ.A08](apk/2.26.43.72-media-audio-ingress/audio-mime-selector.txt).
+Exact AAC, MP4, AMR, MPEG and Ogg Opus matches return aac, m4a, amr, mp3
+and opus respectively. FPx reads seconds at 05be. No PTT check occurs here.
+
+**Implemented offline.** Rust decodes the single known oneof member as an
+optional nested Audio. The media list projects declared bytes, format and
+optional seconds as sticker.audio for the fresh encrypted shape. A missing
+location, unsupported format, invalid length, wrong key/hash size or
+view-once flag omits the sound summary. A structurally malformed protobuf
+can still invalidate the envelope. The main selector, length, key and
+player remain those of the WebP. A nonempty location is a structural check
+only. No nested location, waveform, hash, key or label is returned.
+
+**Unknown live.** This projection does not reproduce the 0304..0330
+feature gate, URL policy, channel/update branches, stale-key reconciliation,
+audio retrieval or synchronized playback. No live sound fixture is available.
+The literal Dhn regression covers nested selection, redaction, directPath,
+view-once exclusion and image-key separation. The boundary regression
+covers all five exact formats, signed length and optional hash handling.
