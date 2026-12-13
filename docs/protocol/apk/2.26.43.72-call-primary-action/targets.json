@@ -1,0 +1,67 @@
+{
+  "decide": {
+    "class": "Lcom/whatsapp/calling/ui/callhistory/calllog/CallLogActivityViewModel$onCallClick$1;",
+    "file": "decide.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "invokeSuspend",
+    "method_shorty": "LL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log/primary.rs"
+    ]
+  },
+  "inputs": {
+    "class": "Lcom/whatsapp/calling/ui/callhistory/calllog/CallLogActivityViewModel$onCallClick$1;",
+    "file": "inputs.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "<init>",
+    "method_shorty": "VLLLLLLZZZ",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log/primary.rs"
+    ]
+  },
+  "origin": {
+    "class": "LX/1Xl;",
+    "file": "origin.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A1Y",
+    "method_shorty": "ZLLI",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log/primary.rs"
+    ]
+  },
+  "route": {
+    "class": "Lcom/whatsapp/calling/ui/callhistory/calllog/CallLogActivityViewModel;",
+    "file": "route.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0x",
+    "method_shorty": "VLLLZZZ",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log/primary.rs"
+    ]
+  },
+  "sheet": {
+    "class": "LX/EGW;",
+    "file": "sheet.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A00",
+    "method_shorty": "LLLLIZZ",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log/primary.rs"
+    ]
+  }
+}

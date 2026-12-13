@@ -2581,6 +2581,13 @@
       "description": "Report the saved call clock path without exposing the timestamp."
     },
     {
+      "symbol": "whatsapp_api::model::call_log::CallGestureEffect::primary_preview",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Preview a Primary tap from item, en5_a06, property_234a, contact (Missing, User, Group or Other), nullable call_size_type and latest same-key lookup. Returns Ignored, UnresolvedUser, Confirmation or AdHoc with is_video and call_from_ui, or Group with is_video and is_voice_chat. Other gestures and incomplete evidence return no result. No call is made."
+    },
+    {
       "symbol": "whatsapp_api::model::call_log::CallSelection::gesture",
       "x-cli": null,
       "x-transport": ["library"],

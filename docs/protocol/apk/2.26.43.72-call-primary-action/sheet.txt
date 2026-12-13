@@ -1,0 +1,34 @@
+# APK-derived structural disassembly: LX/EGW;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A00(LLLLIZZ) flags=0x19 registers=11
+  # full signature: LX/EGW;->A00(Lcom/whatsapp/infra/core/jid/UserJid;Ljava/lang/Long;Ljava/lang/Long;IZZ)Lcom/whatsapp/calling/ui/callconfirmationsheet/OneOnOneCallConfirmationSheet;
+  0000..0002 op=12 const/4 v4, #0x1
+  0002..0006 op=22 new-instance v3, Lcom/whatsapp/calling/ui/callconfirmationsheet/OneOnOneCallConfirmationSheet;
+  0006..000c op=70 invoke-direct {v3}, Lcom/whatsapp/calling/ui/callconfirmationsheet/OneOnOneCallConfirmationSheet;-><init>()V
+  000c..000e op=12 const/4 v0, #0x6
+  000e..0012 op=23 new-array v2, v0, [LX/08T;
+  0012..0016 op=1a const-string v1, "is_video"
+  0016..001c op=71 invoke-static {v9}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
+  001c..001e op=0c move-result-object v0
+  001e..0024 op=71 invoke-static {v1, v0, v2}, LX/2L9;->A1G(Ljava/lang/Object;Ljava/lang/Object;[Ljava/lang/Object;)V
+  0024..002a op=1b const-string/jumbo v0, "user_jid"
+  002a..0030 op=71 invoke-static {v0, v5, v2, v4}, LX/1Xl;->A1R(Ljava/lang/Object;Ljava/lang/Object;[Ljava/lang/Object;I)V
+  0030..0034 op=1a const-string v1, "call_from_ui"
+  0034..003a op=71 invoke-static {v8}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+  003a..003c op=0c move-result-object v0
+  003c..0042 op=71 invoke-static {v1, v0, v2}, LX/2L9;->A1I(Ljava/lang/Object;Ljava/lang/Object;[Ljava/lang/Object;)V
+  0042..0046 op=1a const-string v1, "is_cawc"
+  0046..004c op=71 invoke-static {v10}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
+  004c..004e op=0c move-result-object v0
+  004e..0054 op=71 invoke-static {v1, v0, v2}, LX/2LA;->A1I(Ljava/lang/Object;Ljava/lang/Object;[Ljava/lang/Object;)V
+  0054..0058 op=1a const-string v0, "call_log_row_id"
+  0058..005e op=71 invoke-static {v0, v6, v2}, LX/3q4;->A1E(Ljava/lang/Object;Ljava/lang/Object;[Ljava/lang/Object;)V
+  005e..0062 op=1a const-string v0, "foa_source_surface"
+  0062..0068 op=71 invoke-static {v0, v7, v2}, LX/3q4;->A1F(Ljava/lang/Object;Ljava/lang/Object;[Ljava/lang/Object;)V
+  0068..006e op=71 invoke-static {v3, v2}, LX/2LB;->A1S(Landroidx/fragment/app/Fragment;[LX/08T;)V
+  006e..0070 op=11 return-object v3
+  # exception table: 0 try range(s)
+.end method

@@ -1,4 +1,6 @@
 //! Private Android call log metadata, separate from local calling state.
+mod primary;
+pub use primary::{CallPrimaryPreview, CallTapContact};
 mod gestures;
 pub use gestures::{CallCheckTransition, CallGesture, CallGestureEffect};
 mod binding;

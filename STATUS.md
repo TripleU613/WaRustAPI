@@ -1,3 +1,5 @@
+**Primary tap preview (2026-12-13, offline).** [Call-row decisions](docs/protocol/call-log.md#primary-call-row-tap-preview) distinguish ignored actions, individual confirmation, unresolved users, group contacts and ad hoc keys. No call is placed.
+
 **Call selection gestures (2026-12-13, offline).** [Taps and long presses](docs/protocol/call-log.md#call-row-gestures) now update local selection and describe check animations and delayed background restoration. Ordinary primary actions remain undispatched.
 
 **Call row binding (2026-12-13, offline).** [Saved call details](docs/protocol/call-log.md#binding-call-details-to-a-row) now expose time and caller composition, duration placement, background, clickability and recycled check state. Device-local formatting remains caller-supplied.

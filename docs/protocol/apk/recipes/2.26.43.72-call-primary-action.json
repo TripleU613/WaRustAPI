@@ -1,0 +1,53 @@
+{
+  "apk_sha256": "887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e",
+  "include_exception_tables": true,
+  "include_register_flow": true,
+  "include_method_signatures": true,
+  "targets": {
+    "route": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_log/primary.rs"
+      ],
+      "anchors": [],
+      "method": "A0x",
+      "class": "Lcom/whatsapp/calling/ui/callhistory/calllog/CallLogActivityViewModel;",
+      "method_shorty": "VLLLZZZ"
+    },
+    "inputs": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_log/primary.rs"
+      ],
+      "anchors": [],
+      "method": "<init>",
+      "class": "Lcom/whatsapp/calling/ui/callhistory/calllog/CallLogActivityViewModel$onCallClick$1;",
+      "method_shorty": "VLLLLLLZZZ"
+    },
+    "decide": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_log/primary.rs"
+      ],
+      "anchors": [],
+      "method": "invokeSuspend",
+      "class": "Lcom/whatsapp/calling/ui/callhistory/calllog/CallLogActivityViewModel$onCallClick$1;",
+      "method_shorty": "LL"
+    },
+    "origin": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_log/primary.rs"
+      ],
+      "anchors": [],
+      "method": "A1Y",
+      "class": "LX/1Xl;",
+      "method_shorty": "ZLLI"
+    },
+    "sheet": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_log/primary.rs"
+      ],
+      "anchors": [],
+      "method": "A00",
+      "class": "LX/EGW;",
+      "method_shorty": "LLLLIZZ"
+    }
+  }
+}

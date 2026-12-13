@@ -1150,3 +1150,41 @@ returns a distinct outcome without invoking an action.
 
 **Unknown.** The final primary action, actual animation timing and physical
 device response remain unverified.
+
+### Primary call-row tap preview
+
+**Confirmed, Android 2.26.43.72.** Outside selection mode
+[FnB.invoke](apk/2.26.43.72-call-gesture-routing/tap.txt) 0e68–0ef8
+returns without an action when EN5.A06 is true or property 0x234a is false.
+With both checks passed, DxN.A0U and an absent call link select the ad hoc
+key with an empty contact list. Otherwise the handler wraps the current
+A0l contact in a singleton and returns early if it is missing.
+[1Xl.A1Y](apk/2.26.43.72-call-primary-action/origin.txt) sets v11 to true.
+[A0x](apk/2.26.43.72-call-primary-action/route.txt) and the
+[coroutine constructor](apk/2.26.43.72-call-primary-action/inputs.txt)
+identify that argument as fromCallLog. Video uses DxN.A0N. Voice chat uses
+DxN.A0d for the contact path and false for the ad hoc path.
+
+[onCallClick.invokeSuspend](apk/2.26.43.72-call-primary-action/decide.txt)
+003c–00b4 separates a singleton group from an individual and re-reads a
+supplied ad hoc key via 0kd.A07. The one-contact non-group path at
+0172–01d4 requires a UserJid to build the
+[one-to-one confirmation sheet](apk/2.26.43.72-call-primary-action/sheet.txt).
+The sheet receives the video flag and call_from_ui. The source depends on
+[call_size_type](apk/2.26.43.72-call-sources/initial.txt) at 02bc–02d0.
+Values 2 and 4 select 80 and 86 respectively. Other values select 78.
+
+The two branches at 01d8 and 01dc have different destinations. A missing
+key argument goes to 01f2 for the size-based source. A supplied key whose
+record has disappeared goes to 01ec, retaining 79 just like a non-link
+record. A newly linked record selects 85. The jump offsets are in 16-bit
+code units and the displayed addresses are bytes.
+
+**Inferred Rust integration.** CallGestureEffect::primary_preview reports
+the local UI decision only for a Primary result. It needs the contact
+classification and, for an ad hoc key, a current same-account lookup.
+A mismatched key or missing local projection leaves the result unresolved.
+The preview contains no contact ID. It does not execute a device action.
+
+**Unknown.** Device property values, subsequent group and ad hoc call flow,
+and handset confirmation are unverified.
