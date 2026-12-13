@@ -1,0 +1,39 @@
+# APK-derived structural disassembly: Lcom/whatsapp/community/product/membersuggestedgroups/MemberSuggestedGroupsManagementViewModel;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A04(VLL) flags=0x12 registers=12
+  # full signature: Lcom/whatsapp/community/product/membersuggestedgroups/MemberSuggestedGroupsManagementViewModel;->A04(LX/3G4;Ljava/util/List;)V
+  0000..0004 op=54 iget-object v0, v9, Lcom/whatsapp/community/product/membersuggestedgroups/MemberSuggestedGroupsManagementViewModel;->A02:LX/05a;
+  0004..0008 op=54 iget-object v2, v0, LX/05a;->A00:LX/00x;
+  0008..000e op=72 invoke-interface {v2}, LX/00x;->get()Ljava/lang/Object;
+  000e..0010 op=0c move-result-object v1
+  0010..0014 op=1f check-cast v1, LX/0bD;
+  0014..0016 op=07 move-object v3, v10
+  0016..001a op=54 iget-object v0, v10, LX/3G4;->A02:LX/1bc;
+  001a..0020 op=6e invoke-virtual {v1, v0}, LX/0bD;->A0C(LX/0DY;)LX/0wj;
+  0020..0022 op=0c move-result-object v5
+  0022..0028 op=72 invoke-interface {v2}, LX/00x;->get()Ljava/lang/Object;
+  0028..002a op=0c move-result-object v1
+  002a..002e op=1f check-cast v1, LX/0bD;
+  002e..0032 op=54 iget-object v0, v10, LX/3G4;->A04:Lcom/whatsapp/infra/core/jid/UserJid;
+  0032..0038 op=6e invoke-virtual {v1, v0}, LX/0bD;->A0C(LX/0DY;)LX/0wj;
+  0038..003a op=0c move-result-object v6
+  003a..003c op=12 const/4 v0, #0x2
+  003c..0040 op=22 new-instance v7, LX/3l5;
+  0040..0046 op=70 invoke-direct {v7, v9, v0}, LX/3l5;-><init>(Ljava/lang/Object;I)V
+  0046..004a op=54 iget-object v0, v9, Lcom/whatsapp/community/product/membersuggestedgroups/MemberSuggestedGroupsManagementViewModel;->A0G:LX/0J5;
+  004a..0050 op=72 invoke-interface {v0}, LX/0J5;->getValue()Ljava/lang/Object;
+  0050..0052 op=0c move-result-object v4
+  0052..0056 op=1f check-cast v4, LX/7dT;
+  0056..0058 op=12 const/4 v8, #0x0
+  0058..005c op=22 new-instance v2, LX/3Fq;
+  005c..0062 op=76 invoke-direct/range {v2..v8}, LX/3Fq;-><init>(LX/3G4;LX/7dT;LX/0wj;LX/0wj;LX/0AW;I)V
+  0062..0064 op=12 const/4 v1, #0x1
+  0064..0068 op=22 new-instance v0, LX/3Ci;
+  0068..006e op=70 invoke-direct {v0, v1, v2}, LX/3Ci;-><init>(ILjava/lang/Object;)V
+  006e..0074 op=72 invoke-interface {v11, v0}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+  0074..0076 op=0e return-void
+  # exception table: 0 try range(s)
+.end method

@@ -4561,3 +4561,28 @@ proposed, omitting headers. Each entry shows `initial`, `pending` and
 group rows transition together. Unknown keys add no rows. Without a simulated
 job the array is empty. **Unknown** whether a subsequent native refresh
 changes the saved list. Preview does not modify storage.
+
+## Individual suggestion actions
+
+**Confirmed in Android 2.26.43.72.** [ManagementViewModel.A04](apk/2.26.43.72-suggestion-single/row.txt)
+003a–0062 installs callback 3l5 case 2 on each 3Fq. [3l5.invoke](apk/2.26.43.72-suggestion-single/click.txt)
+030c–0348 passes the action and [a singleton list](apk/2.26.43.72-suggestion-single/selection.txt)
+to [3jP's management constructor](apk/2.26.43.72-suggestion-single/job.txt).
+[1Xl.A1Y](apk/2.26.43.72-suggestion-single/case.txt) returns 1 and v12 is zero,
+selecting [job case 1](apk/2.26.43.72-suggestion-bulk/job.txt) with A07 false.
+[2V4.A0c](apk/2.26.43.72-suggestion-single/A0c.txt) branches on 3Fq.A00
+at 002a. Only zero reaches [setupButtons](apk/2.26.43.72-suggestion-single/setupButtons.txt).
+States 1 and 5 hide both buttons. States 2–4 use
+[setCompletedUi](apk/2.26.43.72-suggestion-single/setCompletedUi.txt).
+
+**Inferred Rust mapping.** Supply e.g. `{"action":"reject","available":true,"row_index":2}`
+to `group suggestions <PARENT> --bulk-preview` on stdin. The third visible
+suggestion in the current management snapshot is the only target. Count
+existing rows first, then proposed rows, excluding headers. Positions can
+change on refresh. An invalid position fails. A nonzero state returns an empty selection without shifting to a different row. Omission or null retains bulk
+selection. The same job checks and group-keyed updates apply to both modes.
+
+**Offline tested.** A selected creator consumes one place. A simulated success
+updates both rows sharing its group while preserving unrelated states. Tests
+also cover role, availability, full capacity, cancellation and invalid position.
+All five nonzero states block selection. **Unknown** live outcomes and popup menu behavior. No saved data changes or network sends.

@@ -1,3 +1,5 @@
+**Individual suggestion actions (2026-12-13, offline).** Add `row_index` to bulk preview input to select one creator and project group-wide results. [Evidence](docs/protocol/groups.md#individual-suggestion-actions).
+
 **Suggestion row transitions (2026-12-13, offline).** Bulk preview JSON now shows initial, pending and settled states for every displayed suggestion during a simulated job. [APK evidence](docs/protocol/groups.md#suggestion-row-transitions).
 
 **Suggestion action request fixtures (2026-12-13, offline).** `group suggestions <PARENT> --bulk-preview` accepts an optional `request_id` to encode selected actions. JSON exposes private frame bytes. No dispatch. [Evidence](docs/protocol/groups.md#suggestion-action-request-fixtures).

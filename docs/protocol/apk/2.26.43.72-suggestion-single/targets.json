@@ -1,0 +1,98 @@
+{
+  "A0c": {
+    "class": "LX/2V4;",
+    "file": "A0c.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0c",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/groups/suggestions/bulk.rs"
+    ]
+  },
+  "case": {
+    "class": "LX/1Xl;",
+    "file": "case.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A1Y",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/groups/suggestions/bulk.rs"
+    ]
+  },
+  "click": {
+    "class": "LX/3l5;",
+    "file": "click.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "invoke",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/groups/suggestions/bulk.rs"
+    ]
+  },
+  "job": {
+    "class": "LX/3jP;",
+    "file": "job.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "<init>",
+    "methods": 3,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/groups/suggestions/bulk.rs"
+    ]
+  },
+  "row": {
+    "class": "Lcom/whatsapp/community/product/membersuggestedgroups/MemberSuggestedGroupsManagementViewModel;",
+    "file": "row.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A04",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/groups/suggestions/bulk.rs"
+    ]
+  },
+  "selection": {
+    "class": "LX/2L7;",
+    "file": "selection.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A1M",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/groups/suggestions/bulk.rs"
+    ]
+  },
+  "setCompletedUi": {
+    "class": "LX/2V4;",
+    "file": "setCompletedUi.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "setCompletedUi",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/groups/suggestions/bulk.rs"
+    ]
+  },
+  "setupButtons": {
+    "class": "LX/2V4;",
+    "file": "setupButtons.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "setupButtons",
+    "methods": 4,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/groups/suggestions/bulk.rs"
+    ]
+  }
+}

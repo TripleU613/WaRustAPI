@@ -35,6 +35,9 @@ pub struct SuggestionBulkInput {
     /// A06 state overrides by group. Missing entries start at zero.
     #[serde(default)]
     pub row_states: BTreeMap<String, i32>,
+    /// Simulate a row callback at this zero-based visible index, excluding headers.
+    /// None uses the bulk action and its idle-state filter.
+    pub row_index: Option<usize>,
     /// Optional offline request fixture ID. No ID is generated or reserved.
     pub request_id: Option<String>,
     /// Optional simulated job completion, applied only after selection.
@@ -326,7 +329,23 @@ fn evaluate_with(
     // selects only 3Fq.A00 == 0, preserving section order and repetitions.
     let display = || view.existing.iter().chain(&view.proposed);
     let initial = |group: &str| input.row_states.get(group).copied().unwrap_or(0);
-    let rows: Vec<_> = display().filter(|r| initial(&r.jid) == 0).collect();
+    // 2.26.43.72 A04 installs 3l5 case 2. Its invoke at 0322..0342
+    // passes a singleton to 3jP case 1 without traversing A0w.
+    let rows: Vec<_> = match input.row_index {
+        // 2V4.A0c binds setupButtons only in state 0. Resolve the
+        // position before checking state so the selection never shifts.
+        Some(index) => {
+            let row = display()
+                .nth(index)
+                .ok_or_else(|| invalid("suggestion row outside management view"))?;
+            if initial(&row.jid) == 0 {
+                vec![row]
+            } else {
+                Vec::new()
+            }
+        }
+        None => display().filter(|r| initial(&r.jid) == 0).collect(),
+    };
     let mut result = SuggestionBulkPreview {
         action,
         decision: Empty,
@@ -369,7 +388,7 @@ fn evaluate_with(
                 result.decision = Full;
                 return Ok(result);
             }
-            if !input.confirmed {
+            if input.row_index.is_some() || !input.confirmed {
                 result.decision = Confirm;
                 result.remaining = Some(count.wrapping_sub(excess));
                 return Ok(result);
@@ -544,6 +563,51 @@ mod tests {
     }
 
     #[test]
+    fn suggested_groups_single_callback_selects_one_creator_and_updates_both_rows() {
+        let mut i: SuggestionBulkInput = serde_json::from_str(
+            r#"{
+            "action":"approve","available":true,"row_index":2,"capacity":[2,3],
+            "row_states":{"903@g.us":4,"902@g.us":0},
+            "simulated_result":{"kind":"reply","failed_groups":[]}
+        }"#,
+        )
+        .unwrap();
+        let result = evaluate(view(true), &i).unwrap();
+        assert_eq!(result.decision, Selected);
+        assert_eq!((result.eligible, result.targets.len()), (1, 1));
+        assert_eq!(result.targets[0].creator.as_deref(), Some("102@lid"));
+        assert_eq!(
+            result
+                .rows
+                .iter()
+                .map(|r| (r.initial, r.pending, r.settled))
+                .collect::<Vec<_>>(),
+            [(4, 4, 4), (0, 1, 2), (0, 1, 2)]
+        );
+        assert_eq!(result.updates.unwrap().completed, 1);
+        i.capacity = Some([3, 3]);
+        assert_eq!(evaluate(view(true), &i).unwrap().decision, Full);
+        assert_eq!(
+            evaluate(view(false), &i).unwrap().decision,
+            MemberRestricted
+        );
+        i.action = Cancel;
+        i.row_index = Some(0);
+        for state in 1..=5 {
+            i.row_states.insert("903@g.us".into(), state);
+            assert_eq!(evaluate(view(false), &i).unwrap().decision, Empty);
+        }
+        i.row_states.clear();
+        let result = evaluate(view(false), &i).unwrap();
+        assert_eq!(result.targets[0].group, "903@g.us");
+        assert!(result.targets[0].creator.is_none());
+        i.available = false;
+        assert_eq!(evaluate(view(false), &i).unwrap().decision, Unavailable);
+        i.row_index = Some(3);
+        assert!(evaluate(view(true), &i).is_err());
+    }
+
+    #[test]
     fn suggested_groups_bulk_confirmation_keeps_all_rows() {
         let mut i = SuggestionBulkInput {
             action: Approve,
@@ -552,6 +616,7 @@ mod tests {
             confirmed: false,
             row_states: BTreeMap::new(),
             simulated_result: None,
+            row_index: None,
             request_id: None,
         };
         assert!(evaluate(view(true), &i).is_err());

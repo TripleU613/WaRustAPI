@@ -1,0 +1,103 @@
+# APK-derived structural disassembly: LX/2V4;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method setupButtons(VL) flags=0x12 registers=6
+  # full signature: LX/2V4;->setupButtons(LX/3Fq;)V
+  0000..0004 op=54 iget-object v0, v4, LX/2V4;->A02:LX/15i;
+  0004..0008 op=13 const/16 v3, #0x8
+  0008..000c op=38 if-eqz v0, +0x5
+  000c..0012 op=6e invoke-virtual {v0, v3}, LX/15i;->A06(I)V
+  0012..0016 op=54 iget-object v0, v4, LX/2V4;->A03:LX/15i;
+  0016..001a op=38 if-eqz v0, +0x5
+  001a..0020 op=6e invoke-virtual {v0, v3}, LX/15i;->A06(I)V
+  0020..0024 op=54 iget-object v0, v4, LX/2V4;->A01:LX/15i;
+  0024..0028 op=38 if-eqz v0, +0x5
+  0028..002e op=6e invoke-virtual {v0, v3}, LX/15i;->A06(I)V
+  002e..0032 op=54 iget-object v0, v5, LX/3Fq;->A02:LX/7dT;
+  0032..0038 op=6e invoke-virtual {v0}, Ljava/lang/Enum;->ordinal()I
+  0038..003a op=0a move-result v2
+  003a..003c op=12 const/4 v1, #0x0
+  003c..0040 op=32 if-eq v2, v1, +0x2a
+  0040..0042 op=12 const/4 v0, #0x1
+  0042..0046 op=33 if-ne v2, v0, +0x67
+  0046..004a op=54 iget-object v0, v4, LX/2V4;->A04:Lcom/whatsapp/ui/wds/components/button/WDSButton;
+  004a..004e op=38 if-eqz v0, +0x5
+  004e..0054 op=6e invoke-virtual {v0, v3}, Landroid/view/View;->setVisibility(I)V
+  0054..0058 op=54 iget-object v3, v4, LX/2V4;->A05:Lcom/whatsapp/ui/wds/components/button/WDSButton;
+  0058..005c op=38 if-eqz v3, +0x1b
+  005c..0062 op=6e invoke-virtual {v3, v1}, Landroid/view/View;->setVisibility(I)V
+  0062..0068 op=6e invoke-virtual {v4}, Landroid/view/View;->getContext()Landroid/content/Context;
+  0068..006a op=0c move-result-object v1
+  006a..0070 op=14 const v0, #0x7f125718
+  0070..0076 op=71 invoke-static {v1, v3, v0}, LX/2LB;->A1J(Landroid/content/Context;Landroid/view/View;I)V
+  0076..007a op=13 const/16 v0, #0x30
+  007a..0080 op=71 invoke-static {v5, v0}, LX/3Np;->A00(Ljava/lang/Object;I)LX/3Np;
+  0080..0082 op=0c move-result-object v1
+  0082..0088 op=14 const v0, #0xf08f62b
+  0088..008e op=71 invoke-static {v3, v1, v0}, Lcom/whatsapp/infra/logging/UXLog;->setOnClickListener(Ljava/lang/Object;Landroid/view/View$OnClickListener;I)V
+  008e..0090 op=0e return-void
+  0090..0094 op=54 iget-object v2, v4, LX/2V4;->A04:Lcom/whatsapp/ui/wds/components/button/WDSButton;
+  0094..0098 op=38 if-eqz v2, +0x5
+  0098..009e op=6e invoke-virtual {v2, v1}, Landroid/view/View;->setVisibility(I)V
+  009e..00a2 op=54 iget-object v3, v4, LX/2V4;->A05:Lcom/whatsapp/ui/wds/components/button/WDSButton;
+  00a2..00a6 op=38 if-eqz v3, +0x5
+  00a6..00ac op=6e invoke-virtual {v3, v1}, Landroid/view/View;->setVisibility(I)V
+  00ac..00b0 op=38 if-eqz v2, +0xc
+  00b0..00b6 op=6e invoke-virtual {v4}, Landroid/view/View;->getContext()Landroid/content/Context;
+  00b6..00b8 op=0c move-result-object v1
+  00b8..00be op=14 const v0, #0x7f122bca
+  00be..00c4 op=71 invoke-static {v1, v2, v0}, LX/2LB;->A1J(Landroid/content/Context;Landroid/view/View;I)V
+  00c4..00c8 op=38 if-eqz v3, +0xc
+  00c8..00ce op=6e invoke-virtual {v4}, Landroid/view/View;->getContext()Landroid/content/Context;
+  00ce..00d0 op=0c move-result-object v1
+  00d0..00d6 op=14 const v0, #0x7f122bcf
+  00d6..00dc op=71 invoke-static {v1, v3, v0}, LX/2LB;->A1J(Landroid/content/Context;Landroid/view/View;I)V
+  00dc..00e0 op=38 if-eqz v2, +0xe
+  00e0..00e4 op=13 const/16 v0, #0x2e
+  00e4..00ea op=71 invoke-static {v5, v0}, LX/3Np;->A00(Ljava/lang/Object;I)LX/3Np;
+  00ea..00ec op=0c move-result-object v1
+  00ec..00f2 op=14 const v0, #0x70f198bd
+  00f2..00f8 op=71 invoke-static {v2, v1, v0}, Lcom/whatsapp/infra/logging/UXLog;->setOnClickListener(Ljava/lang/Object;Landroid/view/View$OnClickListener;I)V
+  00f8..00fc op=38 if-eqz v3, -0x35
+  00fc..0100 op=13 const/16 v0, #0x2f
+  0100..0106 op=71 invoke-static {v5, v0}, LX/3Np;->A00(Ljava/lang/Object;I)LX/3Np;
+  0106..0108 op=0c move-result-object v1
+  0108..010e op=14 const v0, #0xe251c465
+  010e..0110 op=28 goto -0x43
+  0110..0116 op=71 invoke-static {}, LX/2L6;->A1N()LX/2K2;
+  0116..0118 op=0c move-result-object v0
+  0118..011a op=27 throw v0
+  # exception table: 0 try range(s)
+.end method
+
+.method setupButtons$lambda$0(VLL) flags=0x19 registers=3
+  # full signature: LX/2V4;->setupButtons$lambda$0(LX/3Fq;Landroid/view/View;)V
+  0000..0004 op=54 iget-object v2, v1, LX/3Fq;->A05:LX/0AW;
+  0004..0008 op=54 iget-object v1, v1, LX/3Fq;->A01:LX/3G4;
+  0008..000c op=62 sget-object v0, LX/2wQ;->A02:LX/2wQ;
+  000c..0012 op=72 invoke-interface {v2, v1, v0}, LX/0AW;->invoke(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+  0012..0014 op=0e return-void
+  # exception table: 0 try range(s)
+.end method
+
+.method setupButtons$lambda$1(VLL) flags=0x19 registers=3
+  # full signature: LX/2V4;->setupButtons$lambda$1(LX/3Fq;Landroid/view/View;)V
+  0000..0004 op=54 iget-object v2, v1, LX/3Fq;->A05:LX/0AW;
+  0004..0008 op=54 iget-object v1, v1, LX/3Fq;->A01:LX/3G4;
+  0008..000c op=62 sget-object v0, LX/2wQ;->A04:LX/2wQ;
+  000c..0012 op=72 invoke-interface {v2, v1, v0}, LX/0AW;->invoke(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+  0012..0014 op=0e return-void
+  # exception table: 0 try range(s)
+.end method
+
+.method setupButtons$lambda$2(VLL) flags=0x19 registers=3
+  # full signature: LX/2V4;->setupButtons$lambda$2(LX/3Fq;Landroid/view/View;)V
+  0000..0004 op=54 iget-object v2, v1, LX/3Fq;->A05:LX/0AW;
+  0004..0008 op=54 iget-object v1, v1, LX/3Fq;->A01:LX/3G4;
+  0008..000c op=62 sget-object v0, LX/2wQ;->A03:LX/2wQ;
+  000c..0012 op=72 invoke-interface {v2, v1, v0}, LX/0AW;->invoke(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+  0012..0014 op=0e return-void
+  # exception table: 0 try range(s)
+.end method

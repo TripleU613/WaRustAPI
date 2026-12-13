@@ -1,0 +1,50 @@
+{
+  "A0c.txt": {
+    "bytes": 3378,
+    "sha256": "94ce53c21ffa7f49e92e2da091ca750ed3fe88ce73e6f1007a12f7412a2743e6"
+  },
+  "case.txt": {
+    "bytes": 674,
+    "sha256": "a9ed63e6b48dc1bcbe6dc3afdc1bf8b0a62092e83c476da2b5922abdd0a50d8e"
+  },
+  "click.txt": {
+    "bytes": 17778,
+    "sha256": "60fe68578e2c1174d0e547874a1a2053098f597ad7f2c4311f596df7648e71c3"
+  },
+  "inventory.json": {
+    "bytes": 2741,
+    "sha256": "362fcbfe5a062331bf8c4ee4c0eb6b616ee57b7a34d020c1a8b631aa9740a13a"
+  },
+  "job.txt": {
+    "bytes": 2336,
+    "sha256": "799733f6ffb2b5d3e819adeac656a286d3bbc4f57e4af46429eab99b37b17d26"
+  },
+  "manifest.json": {
+    "bytes": 1000,
+    "sha256": "af9eafff8b7060c2d4513d4adb98ec0d35c98c8b86dcf2b4ab47a31ae8fd25ef"
+  },
+  "row.txt": {
+    "bytes": 2505,
+    "sha256": "3b4cb0cce514fb4ccb8292f340b2fd0f401bcc8f59556bd85dc890fef773580b"
+  },
+  "selection.txt": {
+    "bytes": 711,
+    "sha256": "60f09991b70377045e05a8adbb653f46a2a944f7afd948ac7dd5d5c14dece949"
+  },
+  "setCompletedUi.txt": {
+    "bytes": 3740,
+    "sha256": "5af369a5140d56fe2906400f55b877c127b29b69e4f62d54e1670b6eea4101d0"
+  },
+  "setupButtons.txt": {
+    "bytes": 5813,
+    "sha256": "44e6d4b1a78933807abdd42ea7e1fcb394ef8283d4eecefbf52ce5549df75ee2"
+  },
+  "targets.json": {
+    "bytes": 2703,
+    "sha256": "9e8047d899e82393e074d976efb55f1a82916f29166b41e04af1ad786ced8da8"
+  },
+  "tokens.json": {
+    "bytes": 23020,
+    "sha256": "eb23b56ce46354e68e6c09f38d69e568e8c3a7c012bc02450e15454531cb002a"
+  }
+}

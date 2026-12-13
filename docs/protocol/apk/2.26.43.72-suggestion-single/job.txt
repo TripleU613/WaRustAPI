@@ -1,0 +1,44 @@
+# APK-derived structural disassembly: LX/3jP;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method <init>(VLLLLLIZ) flags=0x10001 registers=9
+  # full signature: LX/3jP;-><init>(Landroid/view/ViewGroup;Landroid/view/ViewStub;LX/0IW;LX/1B2;LX/0cf;IZ)V
+  0000..0002 op=12 const/4 v0, #0x2
+  0002..0006 op=59 iput v0, v1, LX/3jP;->$t:I
+  0006..000a op=5c iput-boolean v8, v1, LX/3jP;->A07:Z
+  000a..000e op=5b iput-object v5, v1, LX/3jP;->A06:Ljava/lang/Object;
+  000e..0012 op=5b iput-object v3, v1, LX/3jP;->A04:Ljava/lang/Object;
+  0012..0016 op=5b iput-object v2, v1, LX/3jP;->A03:Ljava/lang/Object;
+  0016..001a op=5b iput-object v4, v1, LX/3jP;->A02:Ljava/lang/Object;
+  001a..001e op=59 iput v7, v1, LX/3jP;->A00:I
+  001e..0024 op=70 invoke-direct {v1, v0, v6}, LX/0cj;-><init>(ILX/0cf;)V
+  0024..0026 op=0e return-void
+  # exception table: 0 try range(s)
+.end method
+
+.method <init>(VLLZ) flags=0x10001 registers=5
+  # full signature: LX/3jP;-><init>(Lcom/whatsapp/bot/home/sync/HatchGroupAgentManager;LX/0cf;Z)V
+  0000..0002 op=12 const/4 v0, #0x0
+  0002..0006 op=59 iput v0, v1, LX/3jP;->$t:I
+  0006..000a op=5b iput-object v2, v1, LX/3jP;->A06:Ljava/lang/Object;
+  000a..000e op=5c iput-boolean v4, v1, LX/3jP;->A07:Z
+  000e..0010 op=12 const/4 v0, #0x2
+  0010..0016 op=70 invoke-direct {v1, v0, v3}, LX/0cj;-><init>(ILX/0cf;)V
+  0016..0018 op=0e return-void
+  # exception table: 0 try range(s)
+.end method
+
+.method <init>(VLLLLIZ) flags=0x10001 registers=8
+  # full signature: LX/3jP;-><init>(Lcom/whatsapp/community/product/membersuggestedgroups/MemberSuggestedGroupsManagementViewModel;LX/2wQ;Ljava/util/List;LX/0cf;IZ)V
+  0000..0004 op=59 iput v6, v1, LX/3jP;->$t:I
+  0004..0008 op=5b iput-object v2, v1, LX/3jP;->A06:Ljava/lang/Object;
+  0008..000c op=5b iput-object v3, v1, LX/3jP;->A02:Ljava/lang/Object;
+  000c..0010 op=5b iput-object v4, v1, LX/3jP;->A03:Ljava/lang/Object;
+  0010..0014 op=5c iput-boolean v7, v1, LX/3jP;->A07:Z
+  0014..0016 op=12 const/4 v0, #0x2
+  0016..001c op=70 invoke-direct {v1, v0, v5}, LX/0cj;-><init>(ILX/0cf;)V
+  001c..001e op=0e return-void
+  # exception table: 0 try range(s)
+.end method
