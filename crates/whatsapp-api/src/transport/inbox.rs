@@ -6723,6 +6723,7 @@ mod tests {
                 b"\xca\x06\x0f\x0a\x0a\x0a\x051@lid\x1a\x01Q\x12\x01S",
                 Some("answer_status"),
             ),
+            ("SPOILER", b"\xb2\x07\x05\x0a\x03\x0a\x01S", Some("spoiler")),
             ("ASK-PHONE", b"\xb2\x03\x00", Some("phone_request")),
             ("ASK-MAP", b"\xc2\x08\x00", Some("request")),
             (
@@ -6979,6 +6980,12 @@ mod tests {
                 MessageContent::Question(q) => {
                     assert_eq!(kind, "question");
                     assert_eq!(q.body, "?");
+                }
+                MessageContent::Spoiler(s) => {
+                    assert_eq!(kind, "spoiler");
+                    assert!(
+                        matches!(s.as_ref(),crate::model::message::Spoiler::Text{body,..} if body=="S")
+                    );
                 }
                 MessageContent::PhoneNumberRequest { quoted: None } => {
                     assert_eq!(kind, "phone_request")

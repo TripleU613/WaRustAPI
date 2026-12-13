@@ -110,6 +110,9 @@ impl std::fmt::Debug for AlbumLink {
 /// profile-specific and only materialized inside the media module.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct MediaReference {
+    /// The source requires spoiler presentation. Older ordinary records omit it.
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub spoiler: bool,
     /// Receive-only association. Absent in older records and outgoing references.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub album: Option<Box<AlbumLink>>,
@@ -155,6 +158,34 @@ impl std::fmt::Debug for QuestionAnswer {
     }
 }
 
+/// Private content under Android's spoiler wrapper. Conceal until revealed.
+#[derive(Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub enum Spoiler {
+    /// Text and optional quote.
+    Text {
+        /// Concealed body.
+        body: String,
+        /// Original presentation.
+        style: crate::transport::quotes::TextStyle,
+        /// Optional parent.
+        quoted: Option<MessageRef>,
+    },
+    /// Image or video. No thumbnail or media bytes in the journal.
+    Media {
+        /// Account-bound reference.
+        reference: MediaReference,
+        /// Concealed caption.
+        caption: Option<String>,
+        /// Optional parent.
+        quoted: Option<MessageRef>,
+    },
+}
+impl std::fmt::Debug for Spoiler {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str("Spoiler([redacted])")
+    }
+}
+
 /// Domain message content.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[non_exhaustive]
@@ -167,6 +198,8 @@ pub enum MessageContent {
     QuestionResponse(Box<QuestionAnswer>),
     /// A keyed answer to a status question.
     StatusQuestionAnswer(Box<QuestionAnswer>),
+    /// Concealed text or attachment.
+    Spoiler(Box<Spoiler>),
     /// Plain text (may quote another message).
     Text {
         /// Body text.

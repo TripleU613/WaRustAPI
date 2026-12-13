@@ -1,0 +1,57 @@
+{
+  "spoiler-27o-a00-spoiler": {
+    "class": "LX/27O;",
+    "file": "27O-A00-spoiler.txt",
+    "method_filter": "A00",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/spoiler.rs",
+      "crates/whatsapp-api/src/model/message.rs",
+      "crates/whatsapp-api/src/transport/media.rs"
+    ]
+  },
+  "spoiler-dxd-a01-spoiler": {
+    "class": "LX/DxD;",
+    "file": "DxD-A01-spoiler.txt",
+    "method_filter": "A01",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/spoiler.rs",
+      "crates/whatsapp-api/src/model/message.rs",
+      "crates/whatsapp-api/src/transport/media.rs"
+    ]
+  },
+  "spoiler-exd-a01-spoiler": {
+    "class": "LX/Exd;",
+    "file": "Exd-A01-spoiler.txt",
+    "method_filter": "A01",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/spoiler.rs",
+      "crates/whatsapp-api/src/model/message.rs",
+      "crates/whatsapp-api/src/transport/media.rs"
+    ]
+  },
+  "spoiler-f3w-a04-spoiler": {
+    "class": "LX/F3w;",
+    "file": "F3w-A04-spoiler.txt",
+    "method_filter": "A04",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/spoiler.rs",
+      "crates/whatsapp-api/src/model/message.rs",
+      "crates/whatsapp-api/src/transport/media.rs"
+    ]
+  },
+  "spoiler-fr3-c9h": {
+    "class": "LX/FR3;",
+    "file": "FR3-C9h.txt",
+    "method_filter": "C9h",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/spoiler.rs",
+      "crates/whatsapp-api/src/model/message.rs",
+      "crates/whatsapp-api/src/transport/media.rs"
+    ]
+  }
+}

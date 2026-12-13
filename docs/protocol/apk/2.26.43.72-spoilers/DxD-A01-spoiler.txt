@@ -1,0 +1,162 @@
+# class: LX/DxD;
+# extends: LX/Exf;
+
+.method public A01(LLLLIJ)  # .registers 19
+    # full signature: LX/DxD;->A01(LX/18U;LX/DiW;Ljava/lang/String;IJ)Ljava/lang/String;
+    0000..0002  const/4  v0, #0x0
+    0002..0008  invoke-static  {v14, v0}, LX/00l;->A09(Ljava/lang/Object;I)V
+    0008..000c  iget  v3, v14, LX/DiW;->bitField1_:I
+    000c..0010  and-int/lit8  v0, v3, #0x10
+    0010..0014  if-nez  v0, +0x7
+    0014..0018  and-int/lit16  v0, v3, #0x1000
+    0018..001a  const/4  v12, #0x0
+    001a..001e  if-eqz  v0, +0x3
+    001e..0020  const/4  v12, #0x1
+    0020..0024  iget  v1, v14, LX/DiW;->bitField0_:I
+    0024..002a  const  v0, #0x8000
+    002a..0030  invoke-static  {v1, v0}, LX/DBg;->A1L(II)Z
+    0030..0032  move-result  v0
+    0032..0034  const/4  v11, #0x0
+    0034..0036  const/4  v4, #0x1
+    0036..003a  if-nez  v0, +0xd
+    003a..003e  iget  v1, v14, LX/DiW;->bitField0_:I
+    003e..0042  const/high16  v0, #0x20000
+    0042..0048  invoke-static  {v1, v0}, LX/DBg;->A1L(II)Z
+    0048..004a  move-result  v0
+    004a..004c  const/4  v10, #0x0
+    004c..0050  if-eqz  v0, +0x3
+    0050..0052  const/4  v10, #0x1
+    0052..0058  invoke-static  {v14}, LX/DxD;->A03(LX/DiW;)Z
+    0058..005a  move-result  v0
+    005a..005e  const-wide/16  v8, #0x0
+    005e..0062  if-nez  v0, +0x15
+    0062..0066  and-int/lit16  v0, v3, #0x80
+    0066..006a  if-nez  v0, +0x11
+    006a..006e  iget  v0, v14, LX/DiW;->bitField3_:I
+    006e..0072  and-int/lit8  v0, v0, #0x2
+    0072..0076  if-nez  v0, +0xb
+    0076..007a  const-wide/high16  v1, #0x200000000000000
+    007a..007e  and-long  v1, v1, v17
+    007e..0082  cmp-long  v0, v1, v8
+    0082..0084  const/4  v7, #0x0
+    0084..0088  if-eqz  v0, +0x3
+    0088..008a  const/4  v7, #0x1
+    008a..0090  invoke-virtual  {v14}, LX/DiW;->A0E()Z
+    0090..0092  move-result  v0
+    0092..0096  if-eqz  v0, +0xb1
+    0096..009c  invoke-static  {v14}, LX/DBc;->A0v(LX/DiW;)LX/DiN;
+    009c..009e  move-result-object  v0
+    009e..00a2  iget  v1, v0, LX/DiN;->bitField0_:I
+    00a2..00a6  const/high16  v0, #0x20000
+    00a6..00a8  and-int/2addr  v1, v0
+    00a8..00ac  if-eqz  v1, +0xa6
+    00ac..00ae  const/4  v6, #0x1
+    00ae..00b2  const/high16  v0, #0x10000
+    00b2..00b4  and-int/2addr  v0, v3
+    00b4..00b8  if-nez  v0, +0x8
+    00b8..00bc  const/high16  v0, #0x100000
+    00bc..00be  and-int/2addr  v0, v3
+    00be..00c0  const/4  v5, #0x0
+    00c0..00c4  if-eqz  v0, +0x3
+    00c4..00c6  const/4  v5, #0x1
+    00c6..00ca  iget  v0, v14, LX/DiW;->bitField2_:I
+    00ca..00ce  and-int/lit8  v0, v0, #0x2
+    00ce..00d2  if-eqz  v0, +0x29
+    00d2..00d6  iget-object  v0, v14, LX/DiW;->secretEncryptedMessage_:LX/Dec;
+    00d6..00d8  move-object  v1, v0
+    00d8..00dc  if-nez  v0, +0x4
+    00dc..00e0  sget-object  v0, LX/Dec;->DEFAULT_INSTANCE:LX/Dec;
+    00e0..00e4  iget  v0, v0, LX/Dec;->bitField0_:I
+    00e4..00e8  and-int/lit8  v0, v0, #0x8
+    00e8..00ec  if-eqz  v0, +0x1c
+    00ec..00f0  if-nez  v1, +0x4
+    00f0..00f4  sget-object  v1, LX/Dec;->DEFAULT_INSTANCE:LX/Dec;
+    00f4..00f8  iget  v0, v1, LX/Dec;->secretEncType_:I
+    00f8..00fe  invoke-static  {v0}, LX/EBe;->forNumber(I)LX/EBe;
+    00fe..0100  move-result-object  v0
+    0100..0104  if-nez  v0, +0x4
+    0104..0108  sget-object  v0, LX/EBe;->A05:LX/EBe;
+    0108..010e  invoke-virtual  {v0}, Ljava/lang/Enum;->ordinal()I
+    010e..0110  move-result  v1
+    0110..0114  if-eq  v1, v4, +0x91
+    0114..0116  const/4  v0, #0x3
+    0116..011a  if-eq  v1, v0, +0x8b
+    011a..011c  const/4  v0, #0x4
+    011c..0120  if-eq  v1, v0, +0x88
+    0120..0124  iget  v1, v14, LX/DiW;->bitField2_:I
+    0124..0128  const/high16  v0, #0x40000000
+    0128..012e  invoke-static  {v1, v0}, LX/DBg;->A1L(II)Z
+    012e..0130  move-result  v0
+    0130..0134  if-eqz  v0, +0x14
+    0134..0138  iget-object  v0, v14, LX/DiW;->spoilerMessage_:LX/DXv;
+    0138..013c  if-nez  v0, +0x4
+    013c..0140  sget-object  v0, LX/DXv;->DEFAULT_INSTANCE:LX/DXv;
+    0140..0146  invoke-static  {v0}, LX/DBc;->A0x(LX/DXv;)LX/DiW;
+    0146..0148  move-result-object  v14
+    0148..014e  invoke-static  {v14}, LX/00l;->A08(Ljava/lang/Object;)V
+    014e..0154  invoke-static/range  {v13..v18}, LX/DxD;->A01(LX/18U;LX/DiW;Ljava/lang/String;IJ)Ljava/lang/String;
+    0154..0156  move-result-object  v2
+    0156..0158  return-object  v2
+    0158..015c  iget  v1, v14, LX/DiW;->bitField1_:I
+    015c..0160  const/high16  v0, #0x10000000
+    0160..0166  invoke-static  {v1, v0}, LX/DBg;->A1L(II)Z
+    0166..0168  move-result  v0
+    0168..016c  if-nez  v0, +0x20
+    016c..0170  const/high16  v0, #0x20000000
+    0170..0172  and-int/2addr  v3, v0
+    0172..0176  if-nez  v3, +0x1b
+    0176..017a  instance-of  v0, v13, LX/7M3;
+    017a..017e  if-nez  v0, +0x6
+    017e..0182  instance-of  v0, v13, LX/DwU;
+    0182..0186  if-eqz  v0, +0x14
+    0186..018a  if-eqz  v10, +0x4
+    018a..018e  if-gtz  v16, +0x4e
+    018e..0192  const-wide/16  v1, #0x2000
+    0192..0196  and-long  v1, v1, v17
+    0196..019a  cmp-long  v0, v1, v8
+    019a..019e  if-nez  v0, +0x46
+    019e..01a2  if-eqz  v12, +0x8
+    01a2..01a6  const-string  v2, "reaction"
+    01a6..01a8  return-object  v2
+    01a8..01aa  const/4  v11, #0x1
+    01aa..01ac  move  v4, v11
+    01ac..01ae  goto  -0x13
+    01ae..01b2  if-nez  v7, +0x3f
+    01b2..01b6  if-eqz  v6, +0x5
+    01b6..01ba  const-string  v2, "medianotify"
+    01ba..01bc  return-object  v2
+    01bc..01c0  if-eqz  v5, +0x5
+    01c0..01c4  const-string  v2, "scheduled-call"
+    01c4..01c6  return-object  v2
+    01c6..01ca  if-nez  v4, +0x36
+    01ca..01ce  instance-of  v0, v13, LX/Dw6;
+    01ce..01d2  const-string  v1, "media"
+    01d2..01d6  if-nez  v0, +0x10
+    01d6..01da  iget  v0, v14, LX/DiW;->bitField3_:I
+    01da..01de  and-int/lit8  v0, v0, #0x4
+    01de..01e4  invoke-static  {v0}, LX/2L9;->A1M(I)Z
+    01e4..01e6  move-result  v0
+    01e6..01ea  const-string  v2, "text"
+    01ea..01ee  if-nez  v0, -0x4a
+    01ee..01f2  if-eqz  v15, -0x4c
+    01f2..01f4  return-object  v1
+    01f4..01f8  iget  v0, v14, LX/DiW;->bitField0_:I
+    01f8..01fc  and-int/lit8  v0, v0, #0x40
+    01fc..0202  invoke-static  {v0}, LX/2L9;->A1M(I)Z
+    0202..0204  move-result  v0
+    0204..0208  if-eqz  v0, +0xe
+    0208..020c  iget-object  v0, v14, LX/DiW;->documentMessage_:LX/Di0;
+    020c..0210  if-nez  v0, +0x4
+    0210..0214  sget-object  v0, LX/Di0;->DEFAULT_INSTANCE:LX/Di0;
+    0214..0218  iget  v0, v0, LX/Di0;->bitField0_:I
+    0218..021c  and-int/lit8  v0, v0, #0x40
+    021c..0220  if-eqz  v0, -0xb8
+    0220..0222  const/4  v6, #0x0
+    0222..0226  goto/16  -0xba
+    0226..022a  const-string  v2, "pay"
+    022a..022c  return-object  v2
+    022c..0230  const-string  v2, "poll"
+    0230..0232  return-object  v2
+    0232..0236  const-string  v2, "event"
+    0236..0238  return-object  v2
+.end method

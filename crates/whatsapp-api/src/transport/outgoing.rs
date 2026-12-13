@@ -1939,6 +1939,7 @@ mod tests {
         let peer = Jid::parse("100@s.whatsapp.net").unwrap();
         let reference = MediaReference {
             album: None,
+            spoiler: false,
             sealed: vec![1, 2, 3].into(),
             kind: MediaKind::Image,
             mime_type: "image/png".into(),

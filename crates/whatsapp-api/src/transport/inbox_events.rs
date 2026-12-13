@@ -35,6 +35,7 @@ mod poll_results;
 mod question;
 mod rsvp;
 mod selection;
+mod spoiler;
 mod sticker_pack;
 mod template;
 
@@ -404,7 +405,15 @@ fn quoted_media_content(
         else {
             return Ok(None);
         };
-        content = if role == AttachmentRole::PollOption {
+        content = if role == AttachmentRole::Spoiler {
+            let mut reference = reference;
+            reference.spoiler = true;
+            MessageContent::Spoiler(Box::new(crate::model::message::Spoiler::Media {
+                reference,
+                caption,
+                quoted,
+            }))
+        } else if role == AttachmentRole::PollOption {
             MessageContent::PollOptionImage {
                 image: Box::new(crate::model::poll_results::PollOptionImage {
                     reference,
@@ -699,6 +708,12 @@ fn project(
         let Ok(fields) = crate::signal::direct::payload_fields(payload) else {
             return unsupported();
         };
+        if fields.contains(&118) {
+            let Some(content) = spoiler::text(key, node, payload, &fields, own) else {
+                return unsupported();
+            };
+            return event_with_content(key, node, payload, Some(content), own);
+        }
         if fields.iter().any(|n| matches!(n, 101 | 105..=107)) {
             let Some(content) =
                 question::decode(key, node, payload, &fields, own, Direction::Incoming)

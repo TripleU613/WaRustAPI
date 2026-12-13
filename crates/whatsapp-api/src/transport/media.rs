@@ -38,6 +38,9 @@ pub struct MediaEntry {
     /// its key `received:{chat}:{message id}` (or `received-own:…`), so it is
     /// not reversible to the chat without the message ID.
     pub id: String,
+    /// Conceal this attachment until an explicit reveal.
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub spoiler: bool,
     /// Attachment kind.
     pub kind: MediaKind,
     /// Advertised plaintext length.
@@ -310,6 +313,7 @@ struct Envelope {
     once_ext: Option<Vec<u8>>,
 }
 struct Descriptor {
+    spoiler: bool,
     audio: AudioDisplay,
     sticker: Option<StickerAttributes>,
     kind: MediaKind,
@@ -443,6 +447,7 @@ fn descriptor(bytes: &[u8]) -> Result<Option<Descriptor>> {
             return Ok(None);
         }
         Descriptor {
+            spoiler: false,
             audio: AudioDisplay::default(),
             sticker: None,
             kind: MediaKind::Image,
@@ -465,6 +470,7 @@ fn descriptor(bytes: &[u8]) -> Result<Option<Descriptor>> {
             return Ok(None);
         }
         Descriptor {
+            spoiler: false,
             audio: a.display(),
             sticker: None,
             kind,
@@ -480,6 +486,7 @@ fn descriptor(bytes: &[u8]) -> Result<Option<Descriptor>> {
             return Ok(None);
         }
         Descriptor {
+            spoiler: false,
             audio: AudioDisplay::default(),
             sticker: None,
             kind: video_kind,
@@ -492,6 +499,7 @@ fn descriptor(bytes: &[u8]) -> Result<Option<Descriptor>> {
         }
     } else if let Some(doc) = e.document {
         Descriptor {
+            spoiler: false,
             audio: AudioDisplay::default(),
             sticker: None,
             kind: MediaKind::Document,
@@ -526,6 +534,7 @@ fn descriptor(bytes: &[u8]) -> Result<Option<Descriptor>> {
             audio: s.audio.as_ref().and_then(sticker_audio),
         };
         Descriptor {
+            spoiler: false,
             audio: AudioDisplay::default(),
             sticker: (attributes != StickerAttributes::default()).then_some(attributes),
             kind,
@@ -598,11 +607,19 @@ pub(super) enum AttachmentRole {
     Ordinary,
     EventCover,
     PollOption,
+    Spoiler,
 }
 
 /// Normalize exactly one Android wrapper for journal and cache lookup alike.
 pub(super) fn ordinary_body(payload: &[u8]) -> Result<Option<(&[u8], AttachmentRole)>> {
     let fields = crate::signal::direct::payload_fields(payload)?;
+    // Android 2.26.43.72 Exd.A01 and FR3.C9h, DiW.118 -> DXv.message.
+    // A single image or video only. Descriptor checks still reject view-once flags.
+    if fields.contains(&118) {
+        return Ok(wrapped_body(payload, 118, 3)
+            .or_else(|| wrapped_body(payload, 118, 9))
+            .map(|inner| (inner, AttachmentRole::Spoiler)));
+    }
     // Android 2.26.43.72 FOs.CR7 0064..0090 -> DXv.message -> DiW.imageMessage.
     if fields.contains(&90) {
         return Ok(wrapped_body(payload, 90, 3).map(|inner| (inner, AttachmentRole::PollOption)));
@@ -661,10 +678,11 @@ fn candidate_descriptor(tx: &ReadTx<'_>, key: &[u8], bytes: &[u8]) -> Result<Opt
     } else {
         plain
     };
-    let Some((payload, _)) = ordinary_body(&plain)? else {
+    let Some((payload, role)) = ordinary_body(&plain)? else {
         return Ok(None);
     };
-    if let Some(d) = descriptor(payload)? {
+    if let Some(mut d) = descriptor(payload)? {
+        d.spoiler = role == AttachmentRole::Spoiler;
         if let Some(duration) = media_context(payload)?
             .and_then(|c| c.expiration)
             .filter(|v| *v != 0)
@@ -715,6 +733,7 @@ fn selected_candidate(store: &ProtocolStore, id: &str) -> Result<Option<Candidat
 pub fn list(store: &ProtocolStore) -> Result<Vec<MediaEntry>> {
     map_candidates(store, None, |key, d, _| {
         Ok(MediaEntry {
+            spoiler: d.spoiler,
             id: hex::encode(Sha256::digest(key)),
             kind: d.kind,
             bytes: d.length,
@@ -890,6 +909,7 @@ pub(super) fn event_content(
         crate::model::message::MessageContent::Media {
             reference: crate::model::message::MediaReference {
                 album: None,
+                spoiler: d.spoiler,
                 sealed: tx
                     .seal_media_reference(REFERENCE_BINDING, id.as_bytes())?
                     .into(),
@@ -925,6 +945,7 @@ pub fn references(store: &ProtocolStore) -> Result<Vec<crate::model::message::Me
         let id = hex::encode(Sha256::digest(key));
         Ok(crate::model::message::MediaReference {
             album: None,
+            spoiler: d.spoiler,
             sealed: store
                 .seal_media_reference(REFERENCE_BINDING, id.as_bytes())?
                 .into(),
@@ -983,7 +1004,10 @@ fn validated_reference(
         MediaKind::Document => crate::model::message::MediaKind::Document,
         MediaKind::Video | MediaKind::VideoNote => crate::model::message::MediaKind::Video,
     };
-    if reference.kind != kind || reference.mime_type != d.mime || reference.length != Some(d.length)
+    if reference.spoiler != d.spoiler
+        || reference.kind != kind
+        || reference.mime_type != d.mime
+        || reference.length != Some(d.length)
     {
         return Err(bad("reference metadata mismatch"));
     }
@@ -1399,6 +1423,10 @@ mod tests {
     async fn poll_option_reference_survives_restart_and_rechecks_source() {
         check_wrapped_image(90).await;
     }
+    #[tokio::test]
+    async fn spoiler_reference_survives_restart_and_rechecks_source() {
+        check_wrapped_image(118).await;
+    }
     async fn check_wrapped_image(tag: u32) {
         use super::*;
         use crate::{
@@ -1513,6 +1541,22 @@ mod tests {
             panic!()
         };
         let (reference, caption) = match (&m.content, tag) {
+            (MessageContent::Spoiler(s), 118) => {
+                let crate::model::message::Spoiler::Media {
+                    reference, caption, ..
+                } = s.as_ref()
+                else {
+                    panic!()
+                };
+                assert_eq!(format!("{s:?}"), "Spoiler([redacted])");
+                assert!(reference.spoiler);
+                assert!(list(&store).unwrap()[0].spoiler);
+                assert!(references(&store).unwrap()[0].spoiler);
+                let mut changed = reference.clone();
+                changed.spoiler = false;
+                assert!(reference_selector(&store, &changed).is_err());
+                (reference, caption)
+            }
             (MessageContent::EventCover { cover: c, .. }, 85) => {
                 assert_eq!(format!("{c:?}"), "EventCover([redacted])");
                 (&c.reference, &c.caption)
@@ -4224,6 +4268,32 @@ mod tests {
         mixed.extend(video_payload(&fixture, true, b""));
         assert!(descriptor(&mixed).is_err());
     }
+    #[test]
+    fn spoiler_video_requires_one_ordinary_video() {
+        let fixture = video_fixture();
+        let raw = video_payload(&fixture, false, b"");
+        let wrapped = nested(118, &nested(1, &raw));
+        let (inner, role) = ordinary_body(&wrapped).unwrap().unwrap();
+        assert_eq!(role, AttachmentRole::Spoiler);
+        assert_eq!(descriptor(inner).unwrap().unwrap().kind, MediaKind::Video);
+        let once = nested(
+            118,
+            &nested(1, &video_payload(&fixture, false, b"\xa0\x01\x01")),
+        );
+        assert!(
+            descriptor(ordinary_body(&once).unwrap().unwrap().0)
+                .unwrap()
+                .is_none()
+        );
+        for blocked in [
+            nested(118, &nested(1, &wrapped)),
+            nested(118, &nested(1, &[raw.clone(), raw].concat())),
+            nested(118, &nested(1, &nested(55, b""))),
+        ] {
+            assert!(ordinary_body(&blocked).unwrap().is_none());
+        }
+    }
+
     #[tokio::test]
     async fn video_events_commit_once_and_cached_retrieval_preserves_kind() {
         use crate::{

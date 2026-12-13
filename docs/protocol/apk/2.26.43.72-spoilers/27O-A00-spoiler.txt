@@ -1,0 +1,12 @@
+# class: LX/27O;
+# extends: Ljava/lang/Object;
+
+.method public A00(ZL)  # .registers 3
+    # full signature: LX/27O;->A00(LX/18U;)Z
+    0000..0002  const/4  v0, #0x0
+    0002..0008  invoke-static  {v2, v0}, LX/00l;->A09(Ljava/lang/Object;I)V
+    0008..0012  const-wide  v0, #0x800000000000 (140737488355328)
+    0012..0018  invoke-virtual  {v2, v0, v1}, LX/18U;->A0h(J)Z
+    0018..001a  move-result  v0
+    001a..001c  return  v0
+.end method

@@ -1,3 +1,5 @@
+**Spoiler messages (2026-12-12, offline).** Private events distinguish concealed text, images and videos. Attachment lists and references preserve the spoiler flag. [Evidence and display rules](docs/protocol/spoilers.md).
+
 **Question answers (2026-12-12, offline).** Private events distinguish wrapped replies, keyed responses and status answers. [Evidence and limits](docs/protocol/questions.md#replies-and-answers).
 
 **Text questions (2026-12-12, offline).** Private events preserve question identity, inner text styling and quotes. Expired messages stay opaque. [Evidence](docs/protocol/questions.md).

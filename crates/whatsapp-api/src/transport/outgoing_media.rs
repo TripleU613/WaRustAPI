@@ -150,6 +150,7 @@ pub(crate) fn upload_reference(store: &ProtocolStore, key: &str) -> Result<Media
         .map_err(|_| bad())?;
         let reference = MediaReference {
             album: None,
+            spoiler: false,
             sealed: store.seal_media_reference(UPLOAD_BINDING, &binding)?.into(),
             kind,
             mime_type: kind_mime(kind).into(),
@@ -268,6 +269,7 @@ pub fn reference(
     }
     let reference = MediaReference {
         album: None,
+        spoiler: false,
         sealed: store
             .seal_media_reference(&binding(id, peer), &payload)?
             .into(),

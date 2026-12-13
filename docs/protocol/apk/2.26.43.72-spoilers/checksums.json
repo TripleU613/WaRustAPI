@@ -1,0 +1,34 @@
+{
+  "27O-A00-spoiler.txt": {
+    "bytes": 442,
+    "sha256": "f498eb4b88db98157f86e9112ae1c7a87ee2ac8edeb219074bae4a61e5c3a091"
+  },
+  "DxD-A01-spoiler.txt": {
+    "bytes": 6825,
+    "sha256": "76d958dd7b86fdd78b1bb1c2ef7a5550105f54b53a5836c9a4dcae9143672bfd"
+  },
+  "Exd-A01-spoiler.txt": {
+    "bytes": 9737,
+    "sha256": "dccb6b9228dca523d18ab5109d4f1a5237ee85b7ca2186173adf324464d07abb"
+  },
+  "F3w-A04-spoiler.txt": {
+    "bytes": 16804,
+    "sha256": "9fbdec3495d3b914969e799d01fc9b5cbd30ec5c176ac68757512d7d9d80f02b"
+  },
+  "FR3-C9h.txt": {
+    "bytes": 2848,
+    "sha256": "1fdacacf5bec133b4ed572786bec8a3fe6a058f824b1dd4defdac4ecbfa01225"
+  },
+  "README.md": {
+    "bytes": 233,
+    "sha256": "01705cbf342220b30d5b13185bc69fc6253c918c729359ea1882e0c22a2a70c1"
+  },
+  "manifest.json": {
+    "bytes": 1000,
+    "sha256": "af9eafff8b7060c2d4513d4adb98ec0d35c98c8b86dcf2b4ab47a31ae8fd25ef"
+  },
+  "targets.json": {
+    "bytes": 1662,
+    "sha256": "894ecad41046218718cb5167016cfdfcbc5f86652017d77c1e123c985c0c392c"
+  }
+}

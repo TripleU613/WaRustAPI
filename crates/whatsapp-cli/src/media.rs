@@ -27,8 +27,11 @@ pub(super) fn list(cli: &super::Cli) -> Result<(), Error> {
     }
     for entry in entries {
         println!(
-            "media: id={}, kind={:?}, bytes={}",
-            entry.id, entry.kind, entry.bytes
+            "media: id={}, kind={:?}, bytes={}{}",
+            entry.id,
+            entry.kind,
+            entry.bytes,
+            if entry.spoiler { ", spoiler=true" } else { "" }
         );
     }
     Ok(())
