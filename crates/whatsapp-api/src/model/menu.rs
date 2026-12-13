@@ -199,3 +199,36 @@ pub enum WebviewPresentation {
 private_debug!(TemplateMenu);
 private_debug!(TemplateButton);
 private_debug!(TemplateAction);
+
+/// Structural Android native-flow message. No sender action is executed.
+#[derive(Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct InteractiveMenu {
+    /// Header title, independent of attachment.
+    pub title: Option<String>,
+    /// Header subtitle.
+    pub subtitle: Option<String>,
+    /// Sender-declared media bit.
+    pub has_media_attachment: Option<bool>,
+    /// Attachment kind or location.
+    pub header: ButtonHeader,
+    /// Body text.
+    pub text: Option<String>,
+    /// Footer text.
+    pub footer: Option<String>,
+    /// Unparsed flow parameters.
+    pub params_json: Option<String>,
+    /// Sender-declared version.
+    pub version: Option<i32>,
+    /// Original order, including repeated names.
+    pub buttons: Vec<FlowButton>,
+}
+/// Inert native-flow option.
+#[derive(Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct FlowButton {
+    /// Sender action name.
+    pub name: String,
+    /// Untrusted opaque parameters.
+    pub params_json: String,
+}
+private_debug!(InteractiveMenu);
+private_debug!(FlowButton);

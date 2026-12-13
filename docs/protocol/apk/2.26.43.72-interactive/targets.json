@@ -1,0 +1,82 @@
+{
+  "interactive-menu-bnu": {
+    "class": "LX/BNu;",
+    "file": "BNu.txt",
+    "method_filter": "dynamicMethod",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/interactive.rs",
+      "crates/whatsapp-api/src/model/menu.rs"
+    ]
+  },
+  "interactive-menu-bo5": {
+    "class": "LX/BO5;",
+    "file": "BO5.txt",
+    "method_filter": "dynamicMethod",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/interactive.rs",
+      "crates/whatsapp-api/src/model/menu.rs"
+    ]
+  },
+  "interactive-menu-bob": {
+    "class": "LX/BOb;",
+    "file": "BOb.txt",
+    "method_filter": "dynamicMethod",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/interactive.rs",
+      "crates/whatsapp-api/src/model/menu.rs"
+    ]
+  },
+  "interactive-menu-bog": {
+    "class": "LX/BOG;",
+    "file": "BOG.txt",
+    "method_filter": "dynamicMethod",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/interactive.rs",
+      "crates/whatsapp-api/src/model/menu.rs"
+    ]
+  },
+  "interactive-menu-de0": {
+    "class": "LX/De0;",
+    "file": "De0.txt",
+    "method_filter": "dynamicMethod",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/interactive.rs",
+      "crates/whatsapp-api/src/model/menu.rs"
+    ]
+  },
+  "interactive-menu-dir": {
+    "class": "LX/DiR;",
+    "file": "DiR.txt",
+    "method_filter": "dynamicMethod",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/interactive.rs",
+      "crates/whatsapp-api/src/model/menu.rs"
+    ]
+  },
+  "interactive-menu-links": {
+    "class": "LX/Cf3;",
+    "file": "links.txt",
+    "method_filter": "CR7",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/interactive.rs",
+      "crates/whatsapp-api/src/model/menu.rs"
+    ]
+  },
+  "interactive-menu-reader": {
+    "class": "LX/Cf4;",
+    "file": "reader.txt",
+    "method_filter": "CR7",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/interactive.rs",
+      "crates/whatsapp-api/src/model/menu.rs"
+    ]
+  }
+}

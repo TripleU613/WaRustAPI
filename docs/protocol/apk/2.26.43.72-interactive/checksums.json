@@ -1,0 +1,46 @@
+{
+  "BNu.txt": {
+    "bytes": 2882,
+    "sha256": "12e3cc9bf751decb1f33c0062b8d6d0b34c421e456b46a4c9e224c61a76b9c92"
+  },
+  "BO5.txt": {
+    "bytes": 3043,
+    "sha256": "eecb6fe42f3e481412d08b22b5452338497596df463212484944dcf5657fd2fa"
+  },
+  "BOG.txt": {
+    "bytes": 3355,
+    "sha256": "630cac9bc4157a72117b93efc09b8b8edc9b36b045be1a00067d62776d11d0a9"
+  },
+  "BOb.txt": {
+    "bytes": 4440,
+    "sha256": "e84bc7ae35358796fc2586aedfe24df386b91f9db43211f1221e77f6b650a753"
+  },
+  "De0.txt": {
+    "bytes": 3424,
+    "sha256": "4a3d75f7590ede95c0bdbb0247b137d7e1142b5a4898d6a949918b14ad291909"
+  },
+  "DiR.txt": {
+    "bytes": 4192,
+    "sha256": "81c3558026f791d9e8bf187f49858516fb5da7c333d51379db1446d294d65497"
+  },
+  "README.md": {
+    "bytes": 236,
+    "sha256": "0c8e994cf755d0db21cc3fbf69b430a2ce4d4723aab3b6d4b599ca9c57f45533"
+  },
+  "links.txt": {
+    "bytes": 43152,
+    "sha256": "ebd299860450f677507488b30dd9d4aa56440a404a8484773d5942646bb93b75"
+  },
+  "manifest.json": {
+    "bytes": 1000,
+    "sha256": "af9eafff8b7060c2d4513d4adb98ec0d35c98c8b86dcf2b4ab47a31ae8fd25ef"
+  },
+  "reader.txt": {
+    "bytes": 9101,
+    "sha256": "eebeb6469a894043a4ed32e3892d9aef1991b7265705cc514085ca65f20853b6"
+  },
+  "targets.json": {
+    "bytes": 2225,
+    "sha256": "30bdfe01b526755541d65553cfd7036c27c3983b7d75f2220a4c3f02b9e0f49a"
+  }
+}

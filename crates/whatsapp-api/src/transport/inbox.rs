@@ -6725,6 +6725,11 @@ mod tests {
                 Some("buttons"),
             ),
             (
+                "INTERACTIVE-MENU",
+                b"\xea\x02\x0f\x12\x03\x0a\x01Q\x32\x08\x0a\x06\x0a\x01Y\x12\x01A",
+                Some("interactive"),
+            ),
+            (
                 "HYDRATED-MENU",
                 b"\xca\x01\x0f\x22\x0d\x32\x01Q\x42\x08\x0a\x06\x0a\x01Y\x12\x01A",
                 Some("hydrated"),
@@ -6828,6 +6833,11 @@ mod tests {
                     assert!(
                         matches!(&menu.buttons[0],crate::model::menu::MenuButton::Response{id,text} if id=="A" && text=="Y")
                     );
+                }
+                MessageContent::InteractiveMenu { menu, .. } => {
+                    assert_eq!(kind, "interactive");
+                    assert_eq!(menu.text.as_deref(), Some("Q"));
+                    assert_eq!(menu.buttons[0].params_json, "A");
                 }
                 MessageContent::TemplateMenu { menu, .. } => {
                     assert_eq!(kind, "hydrated");

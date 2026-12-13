@@ -17,6 +17,7 @@ use crate::{
 use sha2::{Digest, Sha256};
 mod buttons;
 mod contact_cards;
+mod interactive;
 mod location;
 mod location_request;
 mod menu;
@@ -639,6 +640,12 @@ fn project(
         let Ok(fields) = crate::signal::direct::payload_fields(payload) else {
             return unsupported();
         };
+        if fields.contains(&45) {
+            let Some(content) = interactive::decode(key, node, payload, &fields, own) else {
+                return unsupported();
+            };
+            return event_with_content(key, node, payload, Some(content), own);
+        }
         if fields.contains(&25) {
             let Some(content) = template::decode(key, node, payload, &fields, own) else {
                 return unsupported();

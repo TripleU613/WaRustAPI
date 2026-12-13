@@ -152,6 +152,13 @@ pub enum MessageContent {
     },
     /// Content the library cannot interpret for this profile.
     Unsupported(UnsupportedMessage),
+    /// Incoming Android native-flow menu.
+    InteractiveMenu {
+        /// Private sender data.
+        menu: Box<super::menu::InteractiveMenu>,
+        /// Optional parent reference.
+        quoted: Option<MessageRef>,
+    },
     /// Received template display content.
     TemplateMenu {
         /// Private template data.
