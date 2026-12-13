@@ -1298,3 +1298,31 @@ sets the calendar from the clock and adds hours times 3,600,000 in field 14.
 across daylight-saving transitions. The library returns the action and preset
 target locally. Custom date selection, alarm scheduling, persistence and
 actual cancellation remain **unverified**.
+
+### Custom reminder time
+
+**Confirmed in Android 2.26.43.72.** [KWr.invoke](apk/2.26.43.72-call-reminder-time/apply.txt)
+017e–021c sets the clock, clears calendar fields 13 and 14 (seconds and
+milliseconds) and builds [KRl](apk/2.26.43.72-call-reminder-custom/bounds.txt)
+with that instant and another 2,419,200,000 ms later. The difference is
+28 elapsed days. [K4W.onDateSet](apk/2.26.43.72-call-reminder-custom/date.txt)
+sets the selected date while retaining the clock fields. It adds ten minutes
+only when DateUtils.isToday succeeds for both that instant and the instant
+600,000 ms later. Thus 23:49 suggests 23:59 on an ordinary day, while 23:50
+stays 23:50. Future dates retain their time.
+
+[K4Y.onTimeSet](apk/2.26.43.72-call-reminder-custom/time.txt) sets hour and
+minute before passing true to [JyE.A00](apk/2.26.43.72-call-reminder-custom/submit.txt).
+[Presets](apk/2.26.43.72-call-reminder-time/offset.txt) pass false.
+The signed difference between target and a fresh clock read must be zero
+or positive. A negative result triggers the custom time error (default
+0x7f124ae6 from aapt2 dump resources). The valid call path passes the call
+row ID, delay and custom flag into the asynchronous repository task.
+There is no second date limit check in this method.
+
+**Inferred** for modern time zones with whole-minute offsets, clearing
+seconds and milliseconds corresponds to flooring Unix milliseconds to a
+minute. The library accepts a date already resolved by a local calendar,
+a local today predicate and a wall-time resolver for the selected day.
+**Unknown** on a device are the exact choices at ambiguous or skipped local
+times. A returned request does not establish persistence or alarm delivery.

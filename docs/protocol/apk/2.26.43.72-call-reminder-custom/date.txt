@@ -1,0 +1,154 @@
+# APK-derived structural disassembly: LX/K4W;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method onDateSet(VLIII) flags=0x11 registers=13
+  # full signature: LX/K4W;->onDateSet(Landroid/widget/DatePicker;III)V
+  0000..0004 op=52 iget v0, v8, LX/K4W;->$t:I
+  0004..000a op=2b packed-switch v0, payload@0x258, cases=[0:@0x104, 1:@0x1ba], default@0xa
+  000a..000e op=54 iget-object v0, v8, LX/K4W;->A00:Ljava/lang/Object;
+  000e..0012 op=1f check-cast v0, Lcom/whatsapp/reminders/view/ReminderDurationBottomSheet;
+  0012..0016 op=54 iget-object v0, v0, Lcom/whatsapp/reminders/view/ReminderDurationBottomSheet;->A04:LX/05a;
+  0016..001c op=71 invoke-static {v0}, LX/05a;->A03(LX/05a;)Ljava/lang/Object;
+  001c..001e op=0c move-result-object v5
+  001e..0022 op=1f check-cast v5, LX/JyE;
+  0022..0026 op=1a const-string v0, "ReminderDurationSheetStateHolder/onDateSelected year: "
+  0026..002c op=71 invoke-static {v10, v0}, LX/1Xl;->A14(ILjava/lang/String;)Ljava/lang/StringBuilder;
+  002c..002e op=0c move-result-object v1
+  002e..0032 op=1a const-string v0, ", month: "
+  0032..0038 op=6e invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  0038..003e op=6e invoke-virtual {v1, v11}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+  003e..0042 op=1a const-string v0, ", day: "
+  0042..0048 op=71 invoke-static {v0, v1, v12}, LX/1Xl;->A1U(Ljava/lang/String;Ljava/lang/StringBuilder;I)V
+  0048..004c op=54 iget-object v1, v5, LX/JyE;->A07:LX/00p;
+  004c..0052 op=71 invoke-static {v1}, LX/IWS;->A1B(LX/00p;)Ljava/util/Calendar;
+  0052..0054 op=0c move-result-object v0
+  0054..005a op=6e invoke-virtual {v0, v10, v11, v12}, Ljava/util/Calendar;->set(III)V
+  005a..005e op=54 iget-object v0, v5, LX/JyE;->A06:LX/00p;
+  005e..0064 op=72 invoke-interface {v0}, LX/00p;->getValue()Ljava/lang/Object;
+  0064..0066 op=0c move-result-object v6
+  0066..006a op=1f check-cast v6, LX/0J8;
+  006a..0070 op=71 invoke-static {v1}, LX/IWS;->A1B(LX/00p;)Ljava/util/Calendar;
+  0070..0072 op=0c move-result-object v7
+  0072..0078 op=6e invoke-virtual {v7}, Ljava/util/Calendar;->getTimeInMillis()J
+  0078..007a op=0b move-result-wide v0
+  007a..0080 op=71 invoke-static {v0, v1}, Landroid/text/format/DateUtils;->isToday(J)Z
+  0080..0082 op=0a move-result v0
+  0082..0086 op=13 const/16 v4, #0xc
+  0086..008a op=38 if-eqz v0, +0x15
+  008a..0090 op=6e invoke-virtual {v7}, Ljava/util/Calendar;->getTimeInMillis()J
+  0090..0092 op=0b move-result-wide v2
+  0092..0098 op=17 const-wide/32 v0, #0x927c0
+  0098..009a op=bb add-long/2addr v2, v0
+  009a..00a0 op=71 invoke-static {v2, v3}, Landroid/text/format/DateUtils;->isToday(J)Z
+  00a0..00a2 op=0a move-result v0
+  00a2..00a6 op=38 if-eqz v0, +0x7
+  00a6..00aa op=13 const/16 v0, #0xa
+  00aa..00b0 op=6e invoke-virtual {v7, v4, v0}, Ljava/util/Calendar;->add(II)V
+  00b0..00b4 op=13 const/16 v0, #0xb
+  00b4..00ba op=6e invoke-virtual {v7, v0}, Ljava/util/Calendar;->get(I)I
+  00ba..00bc op=0a move-result v2
+  00bc..00c2 op=6e invoke-virtual {v7, v4}, Ljava/util/Calendar;->get(I)I
+  00c2..00c4 op=0a move-result v1
+  00c4..00c8 op=22 new-instance v0, LX/KRk;
+  00c8..00ce op=70 invoke-direct {v0, v2, v1}, LX/KRk;-><init>(II)V
+  00ce..00d4 op=72 invoke-interface {v6, v0}, LX/0J8;->CkV(Ljava/lang/Object;)V
+  00d4..00d8 op=54 iget-object v0, v5, LX/JyE;->A04:LX/05a;
+  00d8..00de op=71 invoke-static {v0}, LX/05a;->A03(LX/05a;)Ljava/lang/Object;
+  00de..00e0 op=0c move-result-object v3
+  00e0..00e4 op=1f check-cast v3, LX/3JJ;
+  00e4..00e8 op=54 iget-object v2, v3, LX/3JJ;->A00:Ljava/lang/String;
+  00e8..00ec op=38 if-eqz v2, +0x8
+  00ec..00ee op=12 const/4 v1, #0x0
+  00ee..00f0 op=12 const/4 v0, #0x6
+  00f0..00f6 op=71 invoke-static {v3, v1, v1, v2, v0}, LX/3JJ;->A00(LX/3JJ;Ljava/lang/Integer;Ljava/lang/Integer;Ljava/lang/String;I)V
+  00f6..00f8 op=0e return-void
+  00f8..00fc op=1a const-string v0, "ReminderUserJourneyEventLogger/logDateSelected invalid funnel"
+  00fc..0102 op=71 invoke-static {v0}, Lcom/whatsapp/infra/logging/Log;->e(Ljava/lang/String;)V
+  0102..0104 op=0e return-void
+  0104..0108 op=54 iget-object v0, v8, LX/K4W;->A00:Ljava/lang/Object;
+  0108..010c op=1f check-cast v0, Lcom/whatsapp/bookingconfirmation/view/BookingReminderBottomSheet;
+  010c..0110 op=54 iget-object v0, v0, Lcom/whatsapp/bookingconfirmation/view/BookingReminderBottomSheet;->A02:LX/05a;
+  0110..0116 op=71 invoke-static {v0}, LX/05a;->A03(LX/05a;)Ljava/lang/Object;
+  0116..0118 op=0c move-result-object v1
+  0118..011c op=1f check-cast v1, LX/JiW;
+  011c..0120 op=54 iget-object v2, v1, LX/JiW;->A05:LX/00p;
+  0120..0126 op=71 invoke-static {v2}, LX/IWS;->A1B(LX/00p;)Ljava/util/Calendar;
+  0126..0128 op=0c move-result-object v0
+  0128..012e op=6e invoke-virtual {v0, v10, v11, v12}, Ljava/util/Calendar;->set(III)V
+  012e..0132 op=54 iget-object v3, v1, LX/JiW;->A06:LX/0J8;
+  0132..0138 op=71 invoke-static {v2}, LX/IWS;->A1B(LX/00p;)Ljava/util/Calendar;
+  0138..013a op=0c move-result-object v4
+  013a..0140 op=71 invoke-static {}, Ljava/util/Calendar;->getInstance()Ljava/util/Calendar;
+  0140..0142 op=0c move-result-object v5
+  0142..0148 op=71 invoke-static {v2}, LX/IWS;->A1B(LX/00p;)Ljava/util/Calendar;
+  0148..014a op=0c move-result-object v1
+  014a..014c op=12 const/4 v0, #0x1
+  014c..0152 op=6e invoke-virtual {v1, v0}, Ljava/util/Calendar;->get(I)I
+  0152..0154 op=0a move-result v1
+  0154..015a op=6e invoke-virtual {v5, v0}, Ljava/util/Calendar;->get(I)I
+  015a..015c op=0a move-result v0
+  015c..0160 op=33 if-ne v1, v0, +0x12
+  0160..0166 op=71 invoke-static {v2}, LX/IWS;->A1B(LX/00p;)Ljava/util/Calendar;
+  0166..0168 op=0c move-result-object v1
+  0168..016a op=12 const/4 v0, #0x6
+  016a..0170 op=6e invoke-virtual {v1, v0}, Ljava/util/Calendar;->get(I)I
+  0170..0172 op=0a move-result v2
+  0172..0178 op=6e invoke-virtual {v5, v0}, Ljava/util/Calendar;->get(I)I
+  0178..017a op=0a move-result v1
+  017a..017c op=12 const/4 v0, #0x1
+  017c..0180 op=32 if-eq v2, v1, +0x3
+  0180..0182 op=12 const/4 v0, #0x0
+  0182..0186 op=13 const/16 v1, #0xc
+  0186..018a op=38 if-eqz v0, +0x7
+  018a..018e op=13 const/16 v0, #0xa
+  018e..0194 op=6e invoke-virtual {v4, v1, v0}, Ljava/util/Calendar;->add(II)V
+  0194..0198 op=13 const/16 v0, #0xb
+  0198..019e op=6e invoke-virtual {v4, v0}, Ljava/util/Calendar;->get(I)I
+  019e..01a0 op=0a move-result v2
+  01a0..01a6 op=6e invoke-virtual {v4, v1}, Ljava/util/Calendar;->get(I)I
+  01a6..01a8 op=0a move-result v1
+  01a8..01ac op=22 new-instance v0, LX/Izi;
+  01ac..01b2 op=70 invoke-direct {v0, v2, v1}, LX/Izi;-><init>(II)V
+  01b2..01b8 op=72 invoke-interface {v3, v0}, LX/0J8;->CkV(Ljava/lang/Object;)V
+  01b8..01ba op=0e return-void
+  01ba..01be op=54 iget-object v3, v8, LX/K4W;->A00:Ljava/lang/Object;
+  01be..01c2 op=1f check-cast v3, Lcom/whatsapp/polls/ui/creator/PollCreatorActivity;
+  01c2..01c6 op=62 sget-object v0, Lcom/whatsapp/polls/ui/creator/PollCreatorActivity;->A0Z:Ljava/util/List;
+  01c6..01cc op=71 invoke-static {v3}, LX/IWS;->A13(Lcom/whatsapp/polls/ui/creator/PollCreatorActivity;)Lcom/whatsapp/polls/ui/creator/viewmodel/PollCreatorViewModel;
+  01cc..01ce op=0c move-result-object v0
+  01ce..01d4 op=71 invoke-static {}, Ljava/util/Calendar;->getInstance()Ljava/util/Calendar;
+  01d4..01d6 op=0c move-result-object v4
+  01d6..01da op=54 iget-object v2, v0, Lcom/whatsapp/polls/ui/creator/viewmodel/PollCreatorViewModel;->A0D:LX/07f;
+  01da..01e0 op=71 invoke-static {v2}, LX/Fws;->A0v(LX/07e;)Ljava/lang/Number;
+  01e0..01e2 op=0c move-result-object v0
+  01e2..01e6 op=38 if-eqz v0, +0x9
+  01e6..01ec op=6e invoke-virtual {v0}, Ljava/lang/Number;->longValue()J
+  01ec..01ee op=0b move-result-wide v0
+  01ee..01f4 op=6e invoke-virtual {v4, v0, v1}, Ljava/util/Calendar;->setTimeInMillis(J)V
+  01f4..01fa op=6e invoke-virtual {v4, v10, v11, v12}, Ljava/util/Calendar;->set(III)V
+  01fa..0200 op=6e invoke-virtual {v4}, Ljava/util/Calendar;->getTimeInMillis()J
+  0200..0202 op=0b move-result-wide v0
+  0202..0208 op=71 invoke-static {v0, v1}, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
+  0208..020a op=0c move-result-object v0
+  020a..0210 op=6e invoke-virtual {v2, v0}, LX/07e;->A0D(Ljava/lang/Object;)V
+  0210..0216 op=6e invoke-virtual {v2}, LX/07e;->A04()Ljava/lang/Object;
+  0216..0218 op=0c move-result-object v2
+  0218..021c op=1a const-string v0, "PollCreatorViewModel/updateEndDate year="
+  021c..0222 op=71 invoke-static {v10, v0}, LX/1Xl;->A14(ILjava/lang/String;)Ljava/lang/StringBuilder;
+  0222..0224 op=0c move-result-object v1
+  0224..0228 op=1a const-string v0, " month="
+  0228..022e op=6e invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  022e..0234 op=6e invoke-virtual {v1, v11}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+  0234..0238 op=1a const-string v0, " day="
+  0238..023e op=6e invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  023e..0244 op=6e invoke-virtual {v1, v12}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+  0244..0248 op=1a const-string v0, " endTimeMs="
+  0248..024e op=71 invoke-static {v2, v0, v1}, LX/2LA;->A1J(Ljava/lang/Object;Ljava/lang/String;Ljava/lang/StringBuilder;)V
+  024e..0254 op=71 invoke-static {v3}, Lcom/whatsapp/polls/ui/creator/PollCreatorActivity;->A0Y(Lcom/whatsapp/polls/ui/creator/PollCreatorActivity;)V
+  0254..0256 op=0e return-void
+  0256..0258 op=00 nop
+  0258..0268 op=00 packed-switch-payload size=2
+  # exception table: 0 try range(s)
+.end method

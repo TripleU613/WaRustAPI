@@ -1,0 +1,62 @@
+{
+  "apk_sha256": "887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e",
+  "include_exception_tables": true,
+  "include_register_flow": true,
+  "include_method_signatures": true,
+  "targets": {
+    "date": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_log/reminder.rs"
+      ],
+      "anchors": [],
+      "method": "onDateSet",
+      "class": "LX/K4W;",
+      "method_shorty": "VLIII"
+    },
+    "time": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_log/reminder.rs"
+      ],
+      "anchors": [],
+      "method": "onTimeSet",
+      "class": "LX/K4Y;",
+      "method_shorty": "VLII"
+    },
+    "submit": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_log/reminder.rs"
+      ],
+      "anchors": [],
+      "method": "A00",
+      "class": "LX/JyE;",
+      "method_shorty": "ZLZ"
+    },
+    "calendar": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_log/reminder.rs"
+      ],
+      "anchors": [],
+      "method": "A1B",
+      "class": "LX/IWS;",
+      "method_shorty": "LL"
+    },
+    "bounds": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_log/reminder.rs"
+      ],
+      "anchors": [],
+      "method": "<init>",
+      "class": "LX/KRl;",
+      "method_shorty": "VJJIII"
+    },
+    "clock": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_log/reminder.rs"
+      ],
+      "anchors": [],
+      "method": "<init>",
+      "class": "LX/KRk;",
+      "method_shorty": "VII"
+    }
+  }
+}

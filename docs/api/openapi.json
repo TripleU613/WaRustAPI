@@ -2581,6 +2581,34 @@
       "description": "Report the saved call clock path without exposing the timestamp."
     },
     {
+      "symbol": "whatsapp_api::model::call_log::CallReminderAction::custom_picker",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Return the minute-aligned min_ms and 28-day max_ms for Choose or None for Cancel."
+    },
+    {
+      "symbol": "whatsapp_api::model::call_log::CallReminderAction::preset_request",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Calculate delay_ms from selection and validation clock readings for a preset. Returns None for Cancel or an error for negative delay."
+    },
+    {
+      "symbol": "whatsapp_api::model::call_log::CallReminderPicker::suggested_ms",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Suggest a time for the resolved local date with the supplied today predicate."
+    },
+    {
+      "symbol": "whatsapp_api::model::call_log::CallReminderPicker::submit",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Resolve the chosen hour and minute on the selected date. Return call_log_row_id, delay_ms and custom after validation without scheduling an alarm."
+    },
+    {
       "symbol": "whatsapp_api::model::call_log::CallReminderButton::click",
       "x-cli": null,
       "x-transport": ["library"],

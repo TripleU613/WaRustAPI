@@ -1,0 +1,80 @@
+{
+  "bounds": {
+    "class": "LX/KRl;",
+    "file": "bounds.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "<init>",
+    "method_shorty": "VJJIII",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log/reminder.rs"
+    ]
+  },
+  "calendar": {
+    "class": "LX/IWS;",
+    "file": "calendar.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A1B",
+    "method_shorty": "LL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log/reminder.rs"
+    ]
+  },
+  "clock": {
+    "class": "LX/KRk;",
+    "file": "clock.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "<init>",
+    "method_shorty": "VII",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log/reminder.rs"
+    ]
+  },
+  "date": {
+    "class": "LX/K4W;",
+    "file": "date.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "onDateSet",
+    "method_shorty": "VLIII",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log/reminder.rs"
+    ]
+  },
+  "submit": {
+    "class": "LX/JyE;",
+    "file": "submit.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A00",
+    "method_shorty": "ZLZ",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log/reminder.rs"
+    ]
+  },
+  "time": {
+    "class": "LX/K4Y;",
+    "file": "time.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "onTimeSet",
+    "method_shorty": "VLII",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log/reminder.rs"
+    ]
+  }
+}

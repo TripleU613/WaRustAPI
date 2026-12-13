@@ -1,0 +1,154 @@
+# APK-derived structural disassembly: LX/K4Y;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method onTimeSet(VLII) flags=0x11 registers=16
+  # full signature: LX/K4Y;->onTimeSet(Landroid/widget/TimePicker;II)V
+  0000..0004 op=52 iget v0, v12, LX/K4Y;->$t:I
+  0004..0008 op=54 iget-object v3, v12, LX/K4Y;->A00:Ljava/lang/Object;
+  0008..000e op=2b packed-switch v0, payload@0x254, cases=[0:@0xde, 1:@0x1bc], default@0xe
+  000e..0012 op=1f check-cast v3, Lcom/whatsapp/reminders/view/ReminderDurationBottomSheet;
+  0012..0016 op=54 iget-object v0, v3, Lcom/whatsapp/reminders/view/ReminderDurationBottomSheet;->A04:LX/05a;
+  0016..001c op=71 invoke-static {v0}, LX/05a;->A03(LX/05a;)Ljava/lang/Object;
+  001c..001e op=0c move-result-object v5
+  001e..0022 op=1f check-cast v5, LX/JyE;
+  0022..0026 op=1a const-string v0, "ReminderDurationSheetStateHolder/onTimeSelected hour: "
+  0026..002c op=71 invoke-static {v14, v0}, LX/1Xl;->A14(ILjava/lang/String;)Ljava/lang/StringBuilder;
+  002c..002e op=0c move-result-object v1
+  002e..0032 op=1a const-string v0, ", minute: "
+  0032..0038 op=71 invoke-static {v0, v1, v15}, LX/1Xl;->A1U(Ljava/lang/String;Ljava/lang/StringBuilder;I)V
+  0038..003c op=54 iget-object v0, v5, LX/JyE;->A07:LX/00p;
+  003c..0042 op=71 invoke-static {v0}, LX/IWS;->A1B(LX/00p;)Ljava/util/Calendar;
+  0042..0044 op=0c move-result-object v1
+  0044..0048 op=13 const/16 v0, #0xb
+  0048..004e op=6e invoke-virtual {v1, v0, v14}, Ljava/util/Calendar;->set(II)V
+  004e..0052 op=13 const/16 v0, #0xc
+  0052..0058 op=6e invoke-virtual {v1, v0, v15}, Ljava/util/Calendar;->set(II)V
+  0058..005c op=54 iget-object v0, v5, LX/JyE;->A04:LX/05a;
+  005c..0062 op=71 invoke-static {v0}, LX/05a;->A03(LX/05a;)Ljava/lang/Object;
+  0062..0064 op=0c move-result-object v4
+  0064..0068 op=1f check-cast v4, LX/3JJ;
+  0068..006c op=54 iget-object v2, v4, LX/3JJ;->A00:Ljava/lang/String;
+  006c..0070 op=38 if-eqz v2, +0x33
+  0070..0072 op=12 const/4 v1, #0x0
+  0072..0074 op=12 const/4 v0, #0x5
+  0074..007a op=71 invoke-static {v4, v1, v1, v2, v0}, LX/3JJ;->A00(LX/3JJ;Ljava/lang/Integer;Ljava/lang/Integer;Ljava/lang/String;I)V
+  007a..007c op=12 const/4 v0, #0x0
+  007c..0080 op=5b iput-object v0, v4, LX/3JJ;->A00:Ljava/lang/String;
+  0080..0082 op=12 const/4 v0, #0x1
+  0082..0088 op=71 invoke-static {v5, v0}, LX/JyE;->A00(LX/JyE;Z)Z
+  0088..008a op=0a move-result v0
+  008a..008e op=39 if-nez v0, +0x23
+  008e..0092 op=1a const-string v0, "ReminderDurationBottomSheet/showErrorDialog"
+  0092..0098 op=71 invoke-static {v0}, Lcom/whatsapp/infra/logging/Log;->i(Ljava/lang/String;)V
+  0098..009e op=71 invoke-static {v3}, LX/2LB;->A0r(Landroidx/fragment/app/Fragment;)LX/G36;
+  009e..00a0 op=0c move-result-object v2
+  00a0..00a6 op=6e invoke-virtual {v3}, Landroidx/fragment/app/Fragment;->A19()Landroid/content/Context;
+  00a6..00a8 op=0c move-result-object v1
+  00a8..00ae op=14 const v0, #0x7f124ae6
+  00ae..00b4 op=6e invoke-virtual {v1, v0}, Landroid/content/Context;->getString(I)Ljava/lang/String;
+  00b4..00b6 op=0c move-result-object v0
+  00b6..00bc op=6e invoke-virtual {v2, v0}, LX/G36;->A0h(Ljava/lang/CharSequence;)V
+  00bc..00c2 op=14 const v1, #0x7f125a48
+  00c2..00c4 op=12 const/4 v0, #0x0
+  00c4..00ca op=6e invoke-virtual {v2, v3, v0, v1}, LX/G36;->A0e(LX/0IH;LX/0Lc;I)V
+  00ca..00d0 op=6e invoke-virtual {v2}, Landroidx/appcompat/app/AlertDialog$Builder;->A05()LX/Ij0;
+  00d0..00d2 op=0e return-void
+  00d2..00d6 op=1a const-string v0, "ReminderUserJourneyEventLogger/logDateSelected invalid funnel"
+  00d6..00dc op=71 invoke-static {v0}, Lcom/whatsapp/infra/logging/Log;->e(Ljava/lang/String;)V
+  00dc..00de op=28 goto -0x31
+  00de..00e2 op=1f check-cast v3, Lcom/whatsapp/bookingconfirmation/view/BookingReminderBottomSheet;
+  00e2..00e6 op=54 iget-object v0, v3, Lcom/whatsapp/bookingconfirmation/view/BookingReminderBottomSheet;->A02:LX/05a;
+  00e6..00ec op=71 invoke-static {v0}, LX/05a;->A03(LX/05a;)Ljava/lang/Object;
+  00ec..00ee op=0c move-result-object v2
+  00ee..00f2 op=1f check-cast v2, LX/JiW;
+  00f2..00f6 op=54 iget-object v4, v2, LX/JiW;->A05:LX/00p;
+  00f6..00fc op=71 invoke-static {v4}, LX/IWS;->A1B(LX/00p;)Ljava/util/Calendar;
+  00fc..00fe op=0c move-result-object v1
+  00fe..0102 op=13 const/16 v0, #0xb
+  0102..0108 op=6e invoke-virtual {v1, v0, v14}, Ljava/util/Calendar;->set(II)V
+  0108..010c op=13 const/16 v0, #0xc
+  010c..0112 op=6e invoke-virtual {v1, v0, v15}, Ljava/util/Calendar;->set(II)V
+  0112..0116 op=54 iget-object v0, v2, LX/JiW;->A02:LX/05a;
+  0116..011c op=71 invoke-static {v0}, LX/05a;->A03(LX/05a;)Ljava/lang/Object;
+  011c..011e op=0c move-result-object v5
+  011e..0122 op=1f check-cast v5, LX/JvS;
+  0122..0126 op=53 iget-wide v7, v2, LX/JiW;->A01:J
+  0126..012c op=71 invoke-static {v4}, LX/IWS;->A1B(LX/00p;)Ljava/util/Calendar;
+  012c..012e op=0c move-result-object v0
+  012e..0134 op=6e invoke-virtual {v0}, Ljava/util/Calendar;->getTimeInMillis()J
+  0134..0136 op=0b move-result-wide v10
+  0136..013a op=53 iget-wide v0, v2, LX/JiW;->A00:J
+  013a..013e op=54 iget-object v4, v2, LX/JiW;->A03:LX/05a;
+  013e..0144 op=71 invoke-static {v4}, LX/05a;->A03(LX/05a;)Ljava/lang/Object;
+  0144..0146 op=0c move-result-object v6
+  0146..014a op=1f check-cast v6, Lcom/whatsapp/reminders/repository/ReminderRepository;
+  014a..014c op=12 const/4 v4, #0x3
+  014c..0152 op=71 invoke-static {v6, v4}, LX/00l;->A09(Ljava/lang/Object;I)V
+  0152..0158 op=71 invoke-static {v5, v10, v11, v0, v1}, LX/JvS;->A00(LX/JvS;JJ)LX/JS9;
+  0158..015a op=0c move-result-object v1
+  015a..015e op=20 instance-of v0, v1, LX/Izg;
+  015e..0162 op=38 if-eqz v0, +0x15
+  0162..0166 op=54 iget-object v0, v5, LX/JvS;->A00:LX/05a;
+  0166..016c op=71 invoke-static {v0}, LX/2LC;->A09(LX/05a;)J
+  016c..016e op=0b move-result-wide v0
+  016e..0170 op=bc sub-long/2addr v10, v0
+  0170..0172 op=12 const/4 v9, #0x1
+  0172..0178 op=74 invoke-virtual/range {v6..v11}, Lcom/whatsapp/reminders/repository/ReminderRepository;->A05(JZJ)V
+  0178..017c op=54 iget-object v1, v2, LX/JiW;->A06:LX/0J8;
+  017c..0180 op=62 sget-object v0, LX/Izk;->A00:LX/Izk;
+  0180..0186 op=72 invoke-interface {v1, v0}, LX/0J8;->CkV(Ljava/lang/Object;)V
+  0186..0188 op=0e return-void
+  0188..018c op=20 instance-of v0, v1, LX/Ize;
+  018c..0190 op=38 if-eqz v0, +0x8
+  0190..0194 op=62 sget-object v0, LX/02X;->A00:Ljava/lang/Integer;
+  0194..019a op=71 invoke-static {v3, v0}, Lcom/whatsapp/bookingconfirmation/view/BookingReminderBottomSheet;->A03(Lcom/whatsapp/bookingconfirmation/view/BookingReminderBottomSheet;Ljava/lang/Integer;)V
+  019a..019c op=0e return-void
+  019c..01a0 op=20 instance-of v0, v1, LX/Izc;
+  01a0..01a4 op=38 if-eqz v0, +0x5
+  01a4..01a8 op=62 sget-object v0, LX/02X;->A01:Ljava/lang/Integer;
+  01a8..01aa op=28 goto -0xa
+  01aa..01ae op=20 instance-of v0, v1, LX/Izd;
+  01ae..01b2 op=39 if-nez v0, -0x6f
+  01b2..01b8 op=71 invoke-static {}, LX/2L6;->A1N()LX/2K2;
+  01b8..01ba op=0c move-result-object v0
+  01ba..01bc op=27 throw v0
+  01bc..01c0 op=1f check-cast v3, Lcom/whatsapp/polls/ui/creator/PollCreatorActivity;
+  01c0..01c4 op=62 sget-object v0, Lcom/whatsapp/polls/ui/creator/PollCreatorActivity;->A0Z:Ljava/util/List;
+  01c4..01ca op=71 invoke-static {v3}, LX/IWS;->A13(Lcom/whatsapp/polls/ui/creator/PollCreatorActivity;)Lcom/whatsapp/polls/ui/creator/viewmodel/PollCreatorViewModel;
+  01ca..01cc op=0c move-result-object v0
+  01cc..01d2 op=71 invoke-static {}, Ljava/util/Calendar;->getInstance()Ljava/util/Calendar;
+  01d2..01d4 op=0c move-result-object v4
+  01d4..01d8 op=54 iget-object v2, v0, Lcom/whatsapp/polls/ui/creator/viewmodel/PollCreatorViewModel;->A0D:LX/07f;
+  01d8..01de op=71 invoke-static {v2}, LX/Fws;->A0v(LX/07e;)Ljava/lang/Number;
+  01de..01e0 op=0c move-result-object v0
+  01e0..01e4 op=38 if-eqz v0, +0x9
+  01e4..01ea op=6e invoke-virtual {v0}, Ljava/lang/Number;->longValue()J
+  01ea..01ec op=0b move-result-wide v0
+  01ec..01f2 op=6e invoke-virtual {v4, v0, v1}, Ljava/util/Calendar;->setTimeInMillis(J)V
+  01f2..01f6 op=13 const/16 v0, #0xb
+  01f6..01fc op=6e invoke-virtual {v4, v0, v14}, Ljava/util/Calendar;->set(II)V
+  01fc..0200 op=13 const/16 v0, #0xc
+  0200..0206 op=6e invoke-virtual {v4, v0, v15}, Ljava/util/Calendar;->set(II)V
+  0206..020c op=6e invoke-virtual {v4}, Ljava/util/Calendar;->getTimeInMillis()J
+  020c..020e op=0b move-result-wide v0
+  020e..0214 op=71 invoke-static {v0, v1}, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
+  0214..0216 op=0c move-result-object v0
+  0216..021c op=6e invoke-virtual {v2, v0}, LX/07e;->A0D(Ljava/lang/Object;)V
+  021c..0222 op=6e invoke-virtual {v2}, LX/07e;->A04()Ljava/lang/Object;
+  0222..0224 op=0c move-result-object v2
+  0224..0228 op=1a const-string v0, "PollCreatorViewModel/updateEndTime hour="
+  0228..022e op=71 invoke-static {v14, v0}, LX/1Xl;->A14(ILjava/lang/String;)Ljava/lang/StringBuilder;
+  022e..0230 op=0c move-result-object v1
+  0230..0234 op=1a const-string v0, " minute="
+  0234..023a op=6e invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  023a..0240 op=6e invoke-virtual {v1, v15}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+  0240..0244 op=1a const-string v0, " endTimeMs="
+  0244..024a op=71 invoke-static {v2, v0, v1}, LX/2LA;->A1J(Ljava/lang/Object;Ljava/lang/String;Ljava/lang/StringBuilder;)V
+  024a..0250 op=71 invoke-static {v3}, Lcom/whatsapp/polls/ui/creator/PollCreatorActivity;->A0Y(Lcom/whatsapp/polls/ui/creator/PollCreatorActivity;)V
+  0250..0252 op=0e return-void
+  0252..0254 op=00 nop
+  0254..0264 op=00 packed-switch-payload size=2
+  # exception table: 0 try range(s)
+.end method

@@ -1,0 +1,86 @@
+# APK-derived structural disassembly: LX/JyE;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A00(ZLZ) flags=0x19 registers=13
+  # full signature: LX/JyE;->A00(LX/JyE;Z)Z
+  0000..0004 op=54 iget-object v4, v11, LX/JyE;->A07:LX/00p;
+  0004..000a op=71 invoke-static {v4}, LX/IWS;->A1B(LX/00p;)Ljava/util/Calendar;
+  000a..000c op=0c move-result-object v0
+  000c..0012 op=6e invoke-virtual {v0}, Ljava/util/Calendar;->getTimeInMillis()J
+  0012..0014 op=0b move-result-wide v8
+  0014..0018 op=54 iget-object v0, v11, LX/JyE;->A05:LX/05a;
+  0018..001c op=54 iget-object v3, v0, LX/05a;->A00:LX/00x;
+  001c..0022 op=71 invoke-static {v3}, LX/2L7;->A01(LX/00x;)J
+  0022..0024 op=0b move-result-wide v0
+  0024..0026 op=bc sub-long/2addr v8, v0
+  0026..002a op=16 const-wide/16 v1, #0x0
+  002a..002e op=31 cmp-long v0, v8, v1
+  002e..0032 op=3b if-gez v0, +0x1b
+  0032..0038 op=71 invoke-static {v4}, LX/IWS;->A1B(LX/00p;)Ljava/util/Calendar;
+  0038..003a op=0c move-result-object v0
+  003a..0040 op=6e invoke-virtual {v0}, Ljava/util/Calendar;->getTimeInMillis()J
+  0040..0042 op=0b move-result-wide v4
+  0042..0048 op=71 invoke-static {v3}, LX/2L7;->A01(LX/00x;)J
+  0048..004a op=0b move-result-wide v2
+  004a..004e op=1a const-string v0, "ReminderDurationSheetStateHolder/setReminder invalid time reminderTime: "
+  004e..0054 op=71 invoke-static {v0, v4, v5}, LX/1Xl;->A17(Ljava/lang/String;J)Ljava/lang/StringBuilder;
+  0054..0056 op=0c move-result-object v1
+  0056..005a op=1a const-string v0, ", currentTime: "
+  005a..0060 op=71 invoke-static {v0, v1, v2, v3}, LX/DBh;->A1M(Ljava/lang/String;Ljava/lang/StringBuilder;J)V
+  0060..0062 op=12 const/4 v0, #0x0
+  0062..0064 op=0f return v0
+  0064..0068 op=54 iget-object v0, v11, LX/JyE;->A01:Ljava/lang/Long;
+  0068..006c op=1a const-string v1, "Required value was null."
+  006c..006e op=01 move v10, v12
+  006e..0072 op=38 if-eqz v0, +0x31
+  0072..0076 op=54 iget-object v0, v11, LX/JyE;->A03:LX/05a;
+  0076..007c op=71 invoke-static {v0}, LX/05a;->A03(LX/05a;)Ljava/lang/Object;
+  007c..007e op=0c move-result-object v3
+  007e..0082 op=1f check-cast v3, Lcom/whatsapp/reminders/repository/ReminderRepository;
+  0082..0086 op=54 iget-object v0, v11, LX/JyE;->A01:Ljava/lang/Long;
+  0086..008a op=38 if-eqz v0, +0x44
+  008a..0090 op=6e invoke-virtual {v0}, Ljava/lang/Number;->longValue()J
+  0090..0092 op=0b move-result-wide v6
+  0092..0096 op=54 iget-object v4, v11, LX/JyE;->A02:Ljava/lang/Long;
+  0096..009a op=54 iget-object v2, v11, LX/JyE;->A00:LX/7ex;
+  009a..009e op=38 if-eqz v2, +0x35
+  009e..00a2 op=54 iget-object v0, v3, Lcom/whatsapp/reminders/repository/ReminderRepository;->A0A:LX/0TR;
+  00a2..00a4 op=12 const/4 v5, #0x0
+  00a4..00a8 op=22 new-instance v1, Lcom/whatsapp/reminders/repository/ReminderRepository$setReminderForCall$1;
+  00a8..00ae op=76 invoke-direct/range {v1..v10}, Lcom/whatsapp/reminders/repository/ReminderRepository$setReminderForCall$1;-><init>(LX/7ex;Lcom/whatsapp/reminders/repository/ReminderRepository;Ljava/lang/Long;LX/0cf;JJZ)V
+  00ae..00b4 op=71 invoke-static {v1, v0}, LX/2L7;->A1W(LX/0AW;LX/0TR;)V
+  00b4..00b8 op=54 iget-object v0, v11, LX/JyE;->A06:LX/00p;
+  00b8..00be op=72 invoke-interface {v0}, LX/00p;->getValue()Ljava/lang/Object;
+  00be..00c0 op=0c move-result-object v1
+  00c0..00c4 op=1f check-cast v1, LX/0J8;
+  00c4..00c6 op=12 const/4 v0, #0x0
+  00c6..00cc op=72 invoke-interface {v1, v0}, LX/0J8;->CkV(Ljava/lang/Object;)V
+  00cc..00ce op=12 const/4 v0, #0x1
+  00ce..00d0 op=0f return v0
+  00d0..00d4 op=54 iget-object v0, v11, LX/JyE;->A02:Ljava/lang/Long;
+  00d4..00d8 op=38 if-eqz v0, -0x10
+  00d8..00dc op=54 iget-object v0, v11, LX/JyE;->A03:LX/05a;
+  00dc..00e2 op=71 invoke-static {v0}, LX/05a;->A03(LX/05a;)Ljava/lang/Object;
+  00e2..00e4 op=0c move-result-object v2
+  00e4..00e8 op=1f check-cast v2, Lcom/whatsapp/reminders/repository/ReminderRepository;
+  00e8..00ec op=54 iget-object v0, v11, LX/JyE;->A02:Ljava/lang/Long;
+  00ec..00f0 op=38 if-eqz v0, +0x16
+  00f0..00f6 op=6e invoke-virtual {v0}, Ljava/lang/Number;->longValue()J
+  00f6..00f8 op=0b move-result-wide v3
+  00f8..00fa op=01 move v5, v12
+  00fa..00fc op=04 move-wide v6, v8
+  00fc..0102 op=74 invoke-virtual/range {v2..v7}, Lcom/whatsapp/reminders/repository/ReminderRepository;->A05(JZJ)V
+  0102..0104 op=28 goto -0x27
+  0104..010a op=71 invoke-static {v1}, LX/1Xl;->A0g(Ljava/lang/String;)Ljava/lang/IllegalStateException;
+  010a..010c op=0c move-result-object v0
+  010c..010e op=27 throw v0
+  010e..0114 op=71 invoke-static {v1}, LX/1Xl;->A0g(Ljava/lang/String;)Ljava/lang/IllegalStateException;
+  0114..0116 op=0c move-result-object v0
+  0116..0118 op=27 throw v0
+  0118..011e op=71 invoke-static {v1}, LX/1Xl;->A0g(Ljava/lang/String;)Ljava/lang/IllegalStateException;
+  011e..0120 op=0c move-result-object v0
+  0120..0122 op=27 throw v0
+  # exception table: 0 try range(s)
+.end method
