@@ -1,0 +1,93 @@
+{
+  "entry": {
+    "class": "LX/00T;",
+    "file": "entry.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A03",
+    "method_shorty": "LI",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log/message_renderers.rs"
+    ]
+  },
+  "factory": {
+    "class": "LX/00T;",
+    "file": "factory.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A04",
+    "method_shorty": "LLLI",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log/message_renderers.rs"
+    ]
+  },
+  "factory270": {
+    "class": "LX/270;",
+    "file": "factory270.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A00",
+    "method_shorty": "LILL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log/message_renderers.rs"
+    ]
+  },
+  "factory3q9": {
+    "class": "LX/3q9;",
+    "file": "factory3q9.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A00",
+    "method_shorty": "LILL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log/message_renderers.rs"
+    ]
+  },
+  "factory6on": {
+    "class": "LX/6on;",
+    "file": "factory6on.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A00",
+    "method_shorty": "LILL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log/message_renderers.rs"
+    ]
+  },
+  "factory8t8": {
+    "class": "LX/8t8;",
+    "file": "factory8t8.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A00",
+    "method_shorty": "LILL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log/message_renderers.rs"
+    ]
+  },
+  "router": {
+    "class": "LX/1Uw;",
+    "file": "router.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A00",
+    "method_shorty": "LILL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log/message_renderers.rs"
+    ]
+  }
+}

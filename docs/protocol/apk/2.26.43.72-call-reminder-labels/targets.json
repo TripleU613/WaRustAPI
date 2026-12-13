@@ -1,0 +1,197 @@
+{
+  "append": {
+    "class": "LX/1Xl;",
+    "file": "append.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0x",
+    "method_shorty": "LLLL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log/message_renderers.rs"
+    ]
+  },
+  "channel": {
+    "class": "LX/0Dn;",
+    "file": "channel.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0a",
+    "method_shorty": "ZL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log/message_renderers.rs"
+    ]
+  },
+  "chat": {
+    "class": "LX/0Dn;",
+    "file": "chat.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0l",
+    "method_shorty": "ZL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log/message_renderers.rs"
+    ]
+  },
+  "edges": {
+    "class": "LX/0Cf;",
+    "file": "edges.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0R",
+    "method_shorty": "LL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log/message_renderers.rs"
+    ]
+  },
+  "extra": {
+    "class": "LX/COt;",
+    "file": "extra.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A04",
+    "method_shorty": "ZL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log/message_renderers.rs"
+    ]
+  },
+  "flags": {
+    "class": "LX/18U;",
+    "file": "flags.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0g",
+    "method_shorty": "ZJ",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log/message_renderers.rs"
+    ]
+  },
+  "group": {
+    "class": "LX/0Dn;",
+    "file": "group.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0V",
+    "method_shorty": "ZL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log/message_renderers.rs"
+    ]
+  },
+  "join": {
+    "class": "LX/000;",
+    "file": "join.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A04",
+    "method_shorty": "LLL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log/message_renderers.rs"
+    ]
+  },
+  "question": {
+    "class": "LX/6q6;",
+    "file": "question.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A02",
+    "method_shorty": "ZL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log/message_renderers.rs"
+    ]
+  },
+  "questionData": {
+    "class": "LX/6q6;",
+    "file": "questionData.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A00",
+    "method_shorty": "LL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log/message_renderers.rs"
+    ]
+  },
+  "resource": {
+    "class": "LX/1Xl;",
+    "file": "resource.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0c",
+    "method_shorty": "LLI",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log/message_renderers.rs"
+    ]
+  },
+  "space": {
+    "class": "LX/0Fv;",
+    "file": "space.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A01",
+    "method_shorty": "ZC",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log/message_renderers.rs"
+    ]
+  },
+  "string": {
+    "class": "LX/1Xl;",
+    "file": "string.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0r",
+    "method_shorty": "LLI",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log/message_renderers.rs"
+    ]
+  },
+  "trim": {
+    "class": "LX/2LC;",
+    "file": "trim.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0z",
+    "method_shorty": "LL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log/message_renderers.rs"
+    ]
+  },
+  "update": {
+    "class": "LX/18U;",
+    "file": "update.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0a",
+    "method_shorty": "Z",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log/message_renderers.rs"
+    ]
+  }
+}

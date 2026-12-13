@@ -1,0 +1,50 @@
+{
+  "factoryA01.txt": {
+    "bytes": 54101,
+    "sha256": "87f6518f69f6aca00c8e0e5084d02448559428e7c7e4b17a7e3152887f7f0cfe"
+  },
+  "factoryA07.txt": {
+    "bytes": 43810,
+    "sha256": "1c608632b07da80b5181ab177bbf4a9e4d852cef22e1bf1c008cac907141246c"
+  },
+  "factoryA0A.txt": {
+    "bytes": 44294,
+    "sha256": "010377032212498ece578f4986c80ea1c9d3a0ec87d4644fe90011004d3bc60f"
+  },
+  "factoryA0B.txt": {
+    "bytes": 44162,
+    "sha256": "a30a55de971a2f0fd7969669c4a14fb0e8209c85c5dad97ca616d7b4f88f94f8"
+  },
+  "factoryA0G.txt": {
+    "bytes": 48262,
+    "sha256": "3cfb17d0f4d61899f07cf78ab26b263682efa11bd1d8a586b218cf5284a4ee64"
+  },
+  "factoryA0H.txt": {
+    "bytes": 45918,
+    "sha256": "ff9fd91dafea629dde45f7c81395026a06885303711bef380d0e8e22a32d1cb8"
+  },
+  "factoryA0K.txt": {
+    "bytes": 35341,
+    "sha256": "4a499c936ae65113ec3c1f0620d572bdf1ca93eaf92db341ac6c8dc96a95459f"
+  },
+  "factoryA0O.txt": {
+    "bytes": 43629,
+    "sha256": "2ccf756d66b605a300401500f974d585d56a05eb7990af0ce59d8f314263e68c"
+  },
+  "inventory.json": {
+    "bytes": 2741,
+    "sha256": "362fcbfe5a062331bf8c4ee4c0eb6b616ee57b7a34d020c1a8b631aa9740a13a"
+  },
+  "manifest.json": {
+    "bytes": 1000,
+    "sha256": "af9eafff8b7060c2d4513d4adb98ec0d35c98c8b86dcf2b4ab47a31ae8fd25ef"
+  },
+  "targets.json": {
+    "bytes": 2867,
+    "sha256": "481c1ecc0f0dac062e22ac982730137771bb09ecb9aed10373bc4d263d05ba72"
+  },
+  "tokens.json": {
+    "bytes": 23020,
+    "sha256": "eb23b56ce46354e68e6c09f38d69e568e8c3a7c012bc02450e15454531cb002a"
+  }
+}

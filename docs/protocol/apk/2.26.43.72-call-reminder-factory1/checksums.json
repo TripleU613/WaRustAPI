@@ -1,0 +1,30 @@
+{
+  "factoryB24.txt": {
+    "bytes": 215615,
+    "sha256": "0838563a0c500a9fac858488dd1575f39a03613e6e317e33614af635137d5fbb"
+  },
+  "factoryDBj.txt": {
+    "bytes": 157878,
+    "sha256": "d1aa5f3b9878ae065d03bc3068268bab1c2adc0fb5552f66133de096b0652eb8"
+  },
+  "factoryIWW.txt": {
+    "bytes": 136361,
+    "sha256": "634456bbbff4df856f9fe96560f8d2f846acbd6cbc69364e134b14c4e842d41c"
+  },
+  "inventory.json": {
+    "bytes": 2741,
+    "sha256": "362fcbfe5a062331bf8c4ee4c0eb6b616ee57b7a34d020c1a8b631aa9740a13a"
+  },
+  "manifest.json": {
+    "bytes": 1000,
+    "sha256": "af9eafff8b7060c2d4513d4adb98ec0d35c98c8b86dcf2b4ab47a31ae8fd25ef"
+  },
+  "targets.json": {
+    "bytes": 1077,
+    "sha256": "60d1c1ec8bf038376002df5963165d6d460de854f51c1b38133dd1d8bdfc3d1c"
+  },
+  "tokens.json": {
+    "bytes": 23020,
+    "sha256": "eb23b56ce46354e68e6c09f38d69e568e8c3a7c012bc02450e15454531cb002a"
+  }
+}

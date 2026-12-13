@@ -1,0 +1,161 @@
+{
+  "apk_sha256": "887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e",
+  "include_exception_tables": true,
+  "include_register_flow": true,
+  "include_method_signatures": true,
+  "targets": {
+    "0HpA0x": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_log/message_renderers.rs"
+      ],
+      "anchors": [],
+      "method": "A0x",
+      "class": "LX/0Hp;",
+      "method_shorty": "L"
+    },
+    "0HpA0y": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_log/message_renderers.rs"
+      ],
+      "anchors": [],
+      "method": "A0y",
+      "class": "LX/0Hp;",
+      "method_shorty": "L"
+    },
+    "0HpA0z": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_log/message_renderers.rs"
+      ],
+      "anchors": [],
+      "method": "A0z",
+      "class": "LX/0Hp;",
+      "method_shorty": "L"
+    },
+    "0cnA0h": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_log/message_renderers.rs"
+      ],
+      "anchors": [],
+      "method": "A0h",
+      "class": "LX/0cn;",
+      "method_shorty": "L"
+    },
+    "0kZA09": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_log/message_renderers.rs"
+      ],
+      "anchors": [],
+      "method": "A09",
+      "class": "LX/0kZ;",
+      "method_shorty": "L"
+    },
+    "0nZA17": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_log/message_renderers.rs"
+      ],
+      "anchors": [],
+      "method": "A17",
+      "class": "LX/0nZ;",
+      "method_shorty": "L"
+    },
+    "0xtA0m": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_log/message_renderers.rs"
+      ],
+      "anchors": [],
+      "method": "A0m",
+      "class": "LX/0xt;",
+      "method_shorty": "L"
+    },
+    "0xtA0n": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_log/message_renderers.rs"
+      ],
+      "anchors": [],
+      "method": "A0n",
+      "class": "LX/0xt;",
+      "method_shorty": "L"
+    },
+    "0xtA0o": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_log/message_renderers.rs"
+      ],
+      "anchors": [],
+      "method": "A0o",
+      "class": "LX/0xt;",
+      "method_shorty": "L"
+    },
+    "BWu": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_log/message_renderers.rs"
+      ],
+      "anchors": [],
+      "method": "<init>",
+      "class": "LX/BWu;",
+      "method_shorty": "V"
+    },
+    "0xtA0p": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_log/message_renderers.rs"
+      ],
+      "anchors": [],
+      "method": "A0p",
+      "class": "LX/0xt;",
+      "method_shorty": "L"
+    },
+    "0z0A0O": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_log/message_renderers.rs"
+      ],
+      "anchors": [],
+      "method": "A0O",
+      "class": "LX/0z0;",
+      "method_shorty": "L"
+    },
+    "0z0A0P": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_log/message_renderers.rs"
+      ],
+      "anchors": [],
+      "method": "A0P",
+      "class": "LX/0z0;",
+      "method_shorty": "L"
+    },
+    "BWv": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_log/message_renderers.rs"
+      ],
+      "anchors": [],
+      "method": "<init>",
+      "class": "LX/BWv;",
+      "method_shorty": "V"
+    },
+    "1UkA0y": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_log/message_renderers.rs"
+      ],
+      "anchors": [],
+      "method": "A0y",
+      "class": "LX/1Uk;",
+      "method_shorty": "L"
+    },
+    "BWy": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_log/message_renderers.rs"
+      ],
+      "anchors": [],
+      "method": "<init>",
+      "class": "LX/BWy;",
+      "method_shorty": "V"
+    },
+    "BWz": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_log/message_renderers.rs"
+      ],
+      "anchors": [],
+      "method": "<init>",
+      "class": "LX/BWz;",
+      "method_shorty": "V"
+    }
+  }
+}

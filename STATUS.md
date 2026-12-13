@@ -1,3 +1,5 @@
+**Reminder renderer bindings (2026-12-13, offline).** [Renderer lookup](docs/protocol/call-log.md#reminder-renderer-bindings) resolves 56 providers to 54 methods. Built-in English previews cover 34 text-capable slots and 82 default skips. The remaining 38 slots delegate. Live output is unverified.
+
 **Reminder provider lookup (2026-12-13, offline).** [Message-type selection](docs/protocol/call-log.md#reminder-formatter-selection) covers 154 Android slots including 27 empty entries. Rendering by provider ID remains supplied.
 
 **Reminder headings and spoilers (2026-12-13, offline).** [Android formatter](docs/protocol/call-log.md#reminder-headings-and-spoiler-masking) applies gated heading removal and inline spoiler masking before the final text cut. Malformed and truncated ranges may remain visible. Handset display remains unverified.

@@ -1,0 +1,58 @@
+# APK-derived structural disassembly: LX/2Is;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method B0g(LL) flags=0x1 registers=10
+  # full signature: LX/2Is;->B0g(LX/18U;)LX/6hb;
+  0000..0002 op=12 const/4 v7, #0x0
+  0002..0008 op=71 invoke-static {v9, v7}, LX/00l;->A09(Ljava/lang/Object;I)V
+  0008..000c op=54 iget-object v0, v8, LX/2Is;->A00:LX/05a;
+  000c..0012 op=71 invoke-static {v0}, LX/05a;->A03(LX/05a;)Ljava/lang/Object;
+  0012..0014 op=0c move-result-object v6
+  0014..0018 op=1f check-cast v6, LX/F3J;
+  0018..001e op=71 invoke-static {}, LX/00J;->A00()Landroid/app/Application;
+  001e..0020 op=0c move-result-object v5
+  0020..0024 op=1f check-cast v9, LX/Dwe;
+  0024..0026 op=12 const/4 v4, #0x1
+  0026..0028 op=12 const/4 v2, #0x2
+  0028..002e op=71 invoke-static {v9, v4}, LX/00l;->A09(Ljava/lang/Object;I)V
+  002e..0032 op=54 iget-object v0, v9, LX/18U;->A0j:LX/1dW;
+  0032..0036 op=54 iget-object v1, v0, LX/1dW;->A00:LX/0DY;
+  0036..003a op=54 iget-object v0, v9, LX/Dwe;->A04:Ljava/lang/Long;
+  003a..0040 op=6e invoke-virtual {v6, v5, v0}, LX/F3J;->A09(Landroid/content/Context;Ljava/lang/Long;)Ljava/lang/String;
+  0040..0042 op=0c move-result-object v3
+  0042..0046 op=38 if-eqz v1, +0x37
+  0046..004a op=38 if-eqz v3, +0x35
+  004a..0050 op=71 invoke-static {v9, v6}, LX/F3J;->A01(LX/1fP;LX/F3J;)Ljava/lang/Integer;
+  0050..0052 op=0c move-result-object v0
+  0052..0058 op=6e invoke-virtual {v0}, Ljava/lang/Number;->intValue()I
+  0058..005a op=0a move-result v0
+  005a..005e op=32 if-eq v0, v2, +0x1f
+  005e..0064 op=6e invoke-virtual {v5}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
+  0064..0066 op=0c move-result-object v2
+  0066..006c op=14 const v1, #0x7f121f8e
+  006c..0070 op=32 if-eq v0, v4, +0x5
+  0070..0076 op=14 const v1, #0x7f121f7b
+  0076..007a op=23 new-array v0, v4, [Ljava/lang/Object;
+  007a..007e op=4d aput-object v3, v0, v7
+  007e..0084 op=6e invoke-virtual {v2, v1, v0}, Landroid/content/res/Resources;->getString(I[Ljava/lang/Object;)Ljava/lang/String;
+  0084..0086 op=0c move-result-object v1
+  0086..008c op=71 invoke-static {v1}, LX/00l;->A05(Ljava/lang/Object;)V
+  008c..0090 op=22 new-instance v0, LX/6Ej;
+  0090..0096 op=70 invoke-direct {v0, v1}, LX/6Ej;-><init>(Ljava/lang/CharSequence;)V
+  0096..0098 op=11 return-object v0
+  0098..009e op=6e invoke-virtual {v5}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
+  009e..00a0 op=0c move-result-object v1
+  00a0..00a6 op=14 const v0, #0x7f121fa5
+  00a6..00ac op=6e invoke-virtual {v1, v0}, Landroid/content/res/Resources;->getString(I)Ljava/lang/String;
+  00ac..00ae op=0c move-result-object v1
+  00ae..00b0 op=28 goto -0x14
+  00b0..00b4 op=1a const-string v0, "GroupHistoryMetadataTextUtils/getGroupHistoryBundleNotificationText chatJid or groupHistorySharedDate is null or not valid, groupHistorySharedDate="
+  00b4..00ba op=71 invoke-static {v0, v3}, LX/1Xl;->A0w(Ljava/lang/String;Ljava/lang/Object;)Ljava/lang/String;
+  00ba..00bc op=0c move-result-object v0
+  00bc..00c2 op=71 invoke-static {v0}, Lcom/whatsapp/infra/logging/Log;->e(Ljava/lang/String;)V
+  00c2..00c6 op=1a const-string v1, ""
+  00c6..00c8 op=28 goto -0x1d
+  # exception table: 0 try range(s)
+.end method

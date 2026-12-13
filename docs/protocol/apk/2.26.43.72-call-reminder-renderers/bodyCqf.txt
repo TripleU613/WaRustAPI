@@ -1,0 +1,11 @@
+# APK-derived structural disassembly: LX/Cqf;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method B0g(LL) flags=0x1 registers=3
+  # full signature: LX/Cqf;->B0g(LX/18U;)LX/6hb;
+  0000..0004 op=62 sget-object v0, LX/6Ek;->A00:LX/6Ek;
+  0004..0006 op=11 return-object v0
+  # exception table: 0 try range(s)
+.end method

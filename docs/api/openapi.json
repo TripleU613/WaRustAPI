@@ -2581,6 +2581,41 @@
       "description": "Report the saved call clock path without exposing the timestamp."
     },
     {
+      "symbol": "whatsapp_api::model::call_log::ReminderFormatter::renderer",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Resolve the assigned or default Android 2.26.43.72 provider."
+    },
+    {
+      "symbol": "whatsapp_api::model::call_log::ReminderRenderer",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Build-specific provider, concrete class and B0g owner."
+    },
+    {
+      "symbol": "whatsapp_api::model::call_log::ReminderRenderer::candidate_en",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Resolve an outgoing or incoming English candidate. Skip is explicit. None delegates unresolved cases."
+    },
+    {
+      "symbol": "whatsapp_api::model::call_log::ReminderRenderInputs",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Private text, alternate, extra, question, missed_kind, channel, group, expanded, sent_media and has_record inputs. Debug hides all values."
+    },
+    {
+      "symbol": "whatsapp_api::model::call_log::ReminderContext::builtin_fallback",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Lazy message fallback using preview direction, resolved inputs and a callback for unavailable results."
+    },
+    {
       "symbol": "whatsapp_api::model::call_log::ReminderFormatter::for_kind",
       "x-cli": null,
       "x-transport": ["library"],

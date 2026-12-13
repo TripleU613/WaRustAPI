@@ -1,0 +1,48 @@
+# APK-derived structural disassembly: LX/2Iy;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method B0g(LL) flags=0x1 registers=7
+  # full signature: LX/2Iy;->B0g(LX/18U;)LX/6hb;
+  0000..0002 op=12 const/4 v4, #0x0
+  0002..0008 op=71 invoke-static {v6, v4}, LX/00l;->A09(Ljava/lang/Object;I)V
+  0008..000c op=20 instance-of v0, v6, LX/Dw9;
+  000c..0010 op=38 if-eqz v0, +0x45
+  0010..0014 op=1f check-cast v6, LX/Dw9;
+  0014..0018 op=38 if-eqz v6, +0x41
+  0018..001c op=54 iget-object v1, v6, LX/Dw9;->A00:Lcom/whatsapp/infra/core/jid/UserJid;
+  001c..0020 op=38 if-eqz v1, +0x3d
+  0020..0024 op=54 iget-object v0, v5, LX/2Iy;->A00:LX/05a;
+  0024..002a op=71 invoke-static {v0}, LX/05a;->A03(LX/05a;)Ljava/lang/Object;
+  002a..002c op=0c move-result-object v0
+  002c..0030 op=1f check-cast v0, LX/0bD;
+  0030..0036 op=6e invoke-virtual {v0, v1}, LX/0bD;->A0C(LX/0DY;)LX/0wj;
+  0036..0038 op=0c move-result-object v1
+  0038..003c op=54 iget-object v0, v5, LX/2Iy;->A01:LX/05a;
+  003c..0042 op=71 invoke-static {v0}, LX/05a;->A03(LX/05a;)Ljava/lang/Object;
+  0042..0044 op=0c move-result-object v0
+  0044..0048 op=1f check-cast v0, LX/0cL;
+  0048..004e op=6e invoke-virtual {v0, v1}, LX/0cL;->A0R(LX/0wj;)Ljava/lang/String;
+  004e..0050 op=0c move-result-object v3
+  0050..0054 op=39 if-nez v3, +0x4
+  0054..0058 op=1a const-string v3, ""
+  0058..005e op=6e invoke-virtual {v3}, Ljava/lang/String;->length()I
+  005e..0060 op=0a move-result v0
+  0060..0064 op=38 if-eqz v0, +0x1b
+  0064..006a op=71 invoke-static {}, LX/00J;->A00()Landroid/app/Application;
+  006a..006c op=0c move-result-object v2
+  006c..0072 op=14 const v1, #0x7f12469e
+  0072..0074 op=12 const/4 v0, #0x1
+  0074..0078 op=23 new-array v0, v0, [Ljava/lang/Object;
+  0078..007c op=4d aput-object v3, v0, v4
+  007c..0082 op=6e invoke-virtual {v2, v1, v0}, Landroid/content/Context;->getString(I[Ljava/lang/Object;)Ljava/lang/String;
+  0082..0084 op=0c move-result-object v0
+  0084..008a op=71 invoke-static {v0}, LX/00l;->A05(Ljava/lang/Object;)V
+  008a..008e op=22 new-instance v1, LX/6Ej;
+  008e..0094 op=70 invoke-direct {v1, v0}, LX/6Ej;-><init>(Ljava/lang/CharSequence;)V
+  0094..0096 op=11 return-object v1
+  0096..009a op=62 sget-object v1, LX/6Ek;->A00:LX/6Ek;
+  009a..009c op=11 return-object v1
+  # exception table: 0 try range(s)
+.end method
