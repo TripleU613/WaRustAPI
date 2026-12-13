@@ -1,0 +1,67 @@
+{
+  "array": {
+    "class": "LX/3q0;",
+    "file": "array.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A1S",
+    "method_shorty": "VLLLL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log/confirmation.rs"
+    ]
+  },
+  "button": {
+    "class": "Lcom/whatsapp/calling/ui/callconfirmationsheet/PreCallSheet;",
+    "file": "button.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A2g",
+    "method_shorty": "VLI",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log/confirmation.rs"
+    ]
+  },
+  "contains": {
+    "class": "LX/2L8;",
+    "file": "contains.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A1b",
+    "method_shorty": "ZLI",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log/confirmation.rs"
+    ]
+  },
+  "enabled": {
+    "class": "LX/00E;",
+    "file": "enabled.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0F",
+    "method_shorty": "ZLL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log/confirmation.rs"
+    ]
+  },
+  "integer": {
+    "class": "LX/2L7;",
+    "file": "integer.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A00",
+    "method_shorty": "ILL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log/confirmation.rs"
+    ]
+  }
+}

@@ -1,0 +1,99 @@
+# APK-derived structural disassembly: Lcom/whatsapp/calling/ui/callconfirmationsheet/vm/usecase/CallConfirmationSheetReminderButtonUseCase;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A00(LLLL) flags=0x11 registers=13
+  # full signature: Lcom/whatsapp/calling/ui/callconfirmationsheet/vm/usecase/CallConfirmationSheetReminderButtonUseCase;->A00(Ljava/lang/Integer;Ljava/lang/Long;LX/0cf;)Ljava/lang/Object;
+  0000..0002 op=12 const/4 v4, #0x3
+  0002..0006 op=20 instance-of v0, v12, LX/CzL;
+  0006..000a op=38 if-eqz v0, +0x7c
+  000a..000c op=07 move-object v1, v12
+  000c..0010 op=1f check-cast v1, LX/CzL;
+  0010..0014 op=52 iget v0, v1, LX/CzL;->$t:I
+  0014..0018 op=33 if-ne v0, v4, +0x75
+  0018..001c op=52 iget v3, v1, LX/CzL;->A00:I
+  001c..0020 op=15 const/high16 v2, #0x80000000
+  0020..0024 op=95 and-int v0, v3, v2
+  0024..0028 op=38 if-eqz v0, +0x6d
+  0028..002a op=b1 sub-int/2addr v3, v2
+  002a..002e op=59 iput v3, v1, LX/CzL;->A00:I
+  002e..0032 op=54 iget-object v4, v1, LX/CzL;->A03:Ljava/lang/Object;
+  0032..0036 op=62 sget-object v2, LX/0dd;->A02:LX/0dd;
+  0036..003a op=52 iget v0, v1, LX/CzL;->A00:I
+  003a..003c op=12 const/4 v5, #0x0
+  003c..003e op=12 const/4 v3, #0x1
+  003e..0042 op=38 if-eqz v0, +0x2b
+  0042..0046 op=33 if-ne v0, v3, +0x89
+  0046..004c op=71 invoke-static {v4}, LX/0dg;->A01(Ljava/lang/Object;)V
+  004c..0050 op=1f check-cast v4, LX/5UX;
+  0050..0052 op=12 const/4 v2, #0x0
+  0052..0056 op=38 if-eqz v4, +0x5c
+  0056..005a op=55 iget-boolean v0, v4, LX/5UX;->A05:Z
+  005a..005e op=39 if-nez v0, +0x58
+  005e..0062 op=54 iget-object v0, v9, Lcom/whatsapp/calling/ui/callconfirmationsheet/vm/usecase/CallConfirmationSheetReminderButtonUseCase;->A00:LX/05a;
+  0062..0068 op=71 invoke-static {v0}, LX/05a;->A03(LX/05a;)Ljava/lang/Object;
+  0068..006a op=0c move-result-object v0
+  006a..006e op=1f check-cast v0, LX/3Bb;
+  006e..0074 op=6e invoke-virtual {v0}, LX/3Bb;->A00()Z
+  0074..0076 op=0a move-result v0
+  0076..007a op=38 if-eqz v0, +0x74
+  007a..0080 op=14 const v0, #0x7f120cc7
+  0080..0086 op=71 invoke-static {v2, v0}, LX/6of;->A0f(II)LX/DvO;
+  0086..0088 op=0c move-result-object v0
+  0088..008c op=22 new-instance v1, LX/CZs;
+  008c..0092 op=70 invoke-direct {v1, v0}, LX/CZs;-><init>(LX/Et5;)V
+  0092..0094 op=11 return-object v1
+  0094..009a op=71 invoke-static {v4}, LX/0dg;->A01(Ljava/lang/Object;)V
+  009a..009e op=38 if-eqz v11, +0x62
+  009e..00a4 op=71 invoke-static {}, LX/EGY;->A00()Ljava/util/Set;
+  00a4..00a6 op=0c move-result-object v0
+  00a6..00ac op=71 invoke-static {v0, v10}, LX/07Z;->A1W(Ljava/lang/Iterable;Ljava/lang/Object;)Z
+  00ac..00ae op=0a move-result v0
+  00ae..00b2 op=39 if-nez v0, +0x58
+  00b2..00b6 op=54 iget-object v0, v9, Lcom/whatsapp/calling/ui/callconfirmationsheet/vm/usecase/CallConfirmationSheetReminderButtonUseCase;->A01:LX/05a;
+  00b6..00bc op=71 invoke-static {v0}, LX/05a;->A03(LX/05a;)Ljava/lang/Object;
+  00bc..00be op=0c move-result-object v0
+  00be..00c2 op=1f check-cast v0, Lcom/whatsapp/reminders/repository/ReminderRepository;
+  00c2..00c8 op=6e invoke-virtual {v11}, Ljava/lang/Number;->longValue()J
+  00c8..00ca op=0b move-result-wide v7
+  00ca..00d0 op=71 invoke-static {v1, v3}, LX/CzL;->A02(LX/CzL;I)V
+  00d0..00d6 op=71 invoke-static {v0}, Lcom/whatsapp/reminders/repository/ReminderRepository;->A00(Lcom/whatsapp/reminders/repository/ReminderRepository;)LX/8UA;
+  00d6..00d8 op=0c move-result-object v4
+  00d8..00dc op=54 iget-object v0, v4, LX/8UA;->A00:LX/05a;
+  00dc..00e2 op=71 invoke-static {v0}, LX/2L8;->A1Q(LX/05a;)LX/021;
+  00e2..00e4 op=0c move-result-object v0
+  00e4..00e6 op=12 const/4 v6, #0x4
+  00e6..00ea op=22 new-instance v3, LX/8hd;
+  00ea..00f0 op=76 invoke-direct/range {v3..v8}, LX/8hd;-><init>(Ljava/lang/Object;LX/0cf;IJ)V
+  00f0..00f6 op=71 invoke-static {v1, v0, v3}, LX/0cl;->A00(LX/0cf;LX/01z;LX/0AW;)Ljava/lang/Object;
+  00f6..00f8 op=0c move-result-object v4
+  00f8..00fc op=33 if-ne v4, v2, -0x56
+  00fc..00fe op=11 return-object v2
+  00fe..0102 op=22 new-instance v1, LX/CzL;
+  0102..0108 op=70 invoke-direct {v1, v9, v12, v4}, LX/CzL;-><init>(Ljava/lang/Object;LX/0cf;I)V
+  0108..010a op=28 goto -0x6d
+  010a..010e op=54 iget-object v0, v9, Lcom/whatsapp/calling/ui/callconfirmationsheet/vm/usecase/CallConfirmationSheetReminderButtonUseCase;->A00:LX/05a;
+  010e..0114 op=71 invoke-static {v0}, LX/05a;->A03(LX/05a;)Ljava/lang/Object;
+  0114..0116 op=0c move-result-object v0
+  0116..011a op=1f check-cast v0, LX/3Bb;
+  011a..011e op=54 iget-object v0, v0, LX/3Bb;->A00:LX/05a;
+  011e..0124 op=71 invoke-static {v0}, LX/05a;->A00(LX/05a;)LX/00E;
+  0124..0126 op=0c move-result-object v1
+  0126..012a op=13 const/16 v0, #0x3da5
+  012a..0130 op=6e invoke-virtual {v1, v0}, LX/00E;->A0a(I)I
+  0130..0132 op=0a move-result v0
+  0132..0136 op=dd and-int/lit8 v0, v0, #0x4
+  0136..013a op=38 if-eqz v0, +0x14
+  013a..0140 op=14 const v0, #0x7f123dca
+  0140..0146 op=71 invoke-static {v2, v0}, LX/6of;->A0f(II)LX/DvO;
+  0146..0148 op=0c move-result-object v0
+  0148..014c op=22 new-instance v1, LX/CZt;
+  014c..0152 op=70 invoke-direct {v1, v0}, LX/CZt;-><init>(LX/Et5;)V
+  0152..0154 op=11 return-object v1
+  0154..015a op=71 invoke-static {}, LX/000;->A03()Ljava/lang/IllegalStateException;
+  015a..015c op=0c move-result-object v0
+  015c..015e op=27 throw v0
+  015e..0160 op=11 return-object v5
+  # exception table: 0 try range(s)
+.end method

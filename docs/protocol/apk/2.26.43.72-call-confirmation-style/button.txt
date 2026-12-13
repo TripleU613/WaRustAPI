@@ -1,0 +1,51 @@
+# APK-derived structural disassembly: Lcom/whatsapp/calling/ui/callconfirmationsheet/PreCallSheet;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A2g(VLI) flags=0x11 registers=7
+  # full signature: Lcom/whatsapp/calling/ui/callconfirmationsheet/PreCallSheet;->A2g(LX/D4f;I)V
+  0000..0004 op=39 if-nez v5, +0xc
+  0004..0008 op=54 iget-object v1, v4, Lcom/whatsapp/calling/ui/callconfirmationsheet/PreCallSheet;->A03:LX/15i;
+  0008..000c op=38 if-eqz v1, +0x7
+  000c..0010 op=13 const/16 v0, #0x8
+  0010..0016 op=6e invoke-virtual {v1, v0}, LX/15i;->A06(I)V
+  0016..0018 op=0e return-void
+  0018..001c op=54 iget-object v3, v4, Lcom/whatsapp/calling/ui/callconfirmationsheet/PreCallSheet;->A03:LX/15i;
+  001c..0020 op=38 if-eqz v3, +0x21
+  0020..0022 op=12 const/4 v0, #0x0
+  0022..0028 op=71 invoke-static {v3, v0}, LX/6of;->A08(LX/15i;I)Landroid/view/View;
+  0028..002a op=0c move-result-object v2
+  002a..002e op=1f check-cast v2, Landroid/widget/TextView;
+  002e..0034 op=72 invoke-interface {v5}, LX/D4f;->BBq()LX/Et5;
+  0034..0036 op=0c move-result-object v1
+  0036..003c op=6e invoke-virtual {v4}, Landroidx/fragment/app/Fragment;->A19()Landroid/content/Context;
+  003c..003e op=0c move-result-object v0
+  003e..0044 op=6e invoke-virtual {v1, v0}, LX/Et5;->A02(Landroid/content/Context;)Ljava/lang/CharSequence;
+  0044..0046 op=0c move-result-object v0
+  0046..004c op=6e invoke-virtual {v2, v0}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+  004c..004e op=12 const/4 v1, #0x1
+  004e..0052 op=22 new-instance v0, LX/CVv;
+  0052..0058 op=70 invoke-direct {v0, v5, v6, v1, v4}, LX/CVv;-><init>(Ljava/lang/Object;IILjava/lang/Object;)V
+  0058..005e op=6e invoke-virtual {v3, v0}, LX/15i;->A08(Landroid/view/View$OnClickListener;)V
+  005e..0062 op=54 iget-object v0, v4, Lcom/whatsapp/calling/ui/callconfirmationsheet/PreCallSheet;->A06:LX/00p;
+  0062..0068 op=71 invoke-static {v0}, LX/2L6;->A02(LX/00p;)Landroid/view/View;
+  0068..006a op=0c move-result-object v2
+  006a..0070 op=6e invoke-virtual {v2}, Landroid/view/View;->getVisibility()I
+  0070..0072 op=0a move-result v0
+  0072..0076 op=39 if-nez v0, -0x2e
+  0076..007c op=6e invoke-virtual {v2}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
+  007c..007e op=0c move-result-object v1
+  007e..0082 op=38 if-eqz v1, +0x10
+  0082..0086 op=1f check-cast v1, Landroid/view/ViewGroup$MarginLayoutParams;
+  0086..008a op=54 iget-object v0, v4, Lcom/whatsapp/calling/ui/callconfirmationsheet/PreCallSheet;->A07:LX/00p;
+  008a..0090 op=71 invoke-static {v0}, LX/000;->A01(LX/00p;)I
+  0090..0092 op=0a move-result v0
+  0092..0096 op=59 iput v0, v1, Landroid/view/ViewGroup$MarginLayoutParams;->bottomMargin:I
+  0096..009c op=6e invoke-virtual {v2, v1}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
+  009c..009e op=0e return-void
+  009e..00a4 op=71 invoke-static {}, LX/8t2;->A15()Ljava/lang/NullPointerException;
+  00a4..00a6 op=0c move-result-object v0
+  00a6..00a8 op=27 throw v0
+  # exception table: 0 try range(s)
+.end method

@@ -2581,6 +2581,34 @@
       "description": "Report the saved call clock path without exposing the timestamp."
     },
     {
+      "symbol": "whatsapp_api::model::call_log::CallPrimaryPreview::confirmation_en",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Preview an individual call confirmation from local disclosure inputs and a name resolver. Returns title, button, icon, disclosure, minimum height, title style, reminder mode and visibility. Other actions yield None."
+    },
+    {
+      "symbol": "whatsapp_api::model::call_log::CallDisclosureInputs::disclosure",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Select MetaAi, MetaService or no disclosure from optional contact and profile kinds, eligibility and display values and the service flag."
+    },
+    {
+      "symbol": "whatsapp_api::model::call_log::CallDisclosure::html_en",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Return the default English business disclosure HTML."
+    },
+    {
+      "symbol": "whatsapp_api::model::call_log::CallDisclosure::gravity",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Preserve horizontal gravity and center the disclosure vertically."
+    },
+    {
       "symbol": "whatsapp_api::model::call_log::CallGestureEffect::primary_preview",
       "x-cli": null,
       "x-transport": ["library"],

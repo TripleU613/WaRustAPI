@@ -1,0 +1,27 @@
+# APK-derived structural disassembly: LX/EgU;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A00(IL) flags=0x11 registers=6
+  # full signature: LX/EgU;->A00(LX/0wj;)I
+  0000..0002 op=12 const/4 v3, #0x0
+  0002..0008 op=71 invoke-static {v5, v3}, LX/00l;->A09(Ljava/lang/Object;I)V
+  0008..000c op=54 iget-object v0, v5, LX/0wj;->A0D:LX/11T;
+  000c..0010 op=54 iget-object v0, v0, LX/11T;->A0J:LX/11w;
+  0010..0014 op=38 if-eqz v0, +0x17
+  0014..0018 op=52 iget v1, v0, LX/11w;->A01:I
+  0018..001a op=12 const/4 v0, #0x2
+  001a..001e op=33 if-ne v1, v0, +0x12
+  001e..0020 op=12 const/4 v2, #0x1
+  0020..0024 op=54 iget-object v0, v4, LX/EgU;->A00:LX/05a;
+  0024..002a op=71 invoke-static {v0}, LX/05a;->A00(LX/05a;)LX/00E;
+  002a..002c op=0c move-result-object v1
+  002c..0030 op=62 sget-object v0, LX/0lm;->A0L:LX/00f;
+  0030..0036 op=71 invoke-static {v1, v0}, LX/00E;->A0F(LX/00E;LX/00f;)Z
+  0036..0038 op=0a move-result v0
+  0038..003c op=38 if-eqz v0, +0x3
+  003c..003e op=0f return v2
+  003e..0040 op=0f return v3
+  # exception table: 0 try range(s)
+.end method

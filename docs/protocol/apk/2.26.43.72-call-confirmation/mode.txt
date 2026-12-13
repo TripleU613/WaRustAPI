@@ -1,0 +1,28 @@
+# APK-derived structural disassembly: LX/EpF;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A00(II) flags=0x19 registers=5
+  # full signature: LX/EpF;->A00(I)I
+  0000..0004 op=13 const/16 v0, #0x2d
+  0004..000a op=71 invoke-static {v0}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+  000a..000c op=0c move-result-object v3
+  000c..0012 op=71 invoke-static {}, LX/B1w;->A14()Ljava/lang/Integer;
+  0012..0014 op=0c move-result-object v2
+  0014..0018 op=13 const/16 v0, #0x2e
+  0018..001e op=71 invoke-static {v0}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+  001e..0020 op=0c move-result-object v1
+  0020..0022 op=12 const/4 v0, #0x3
+  0022..0026 op=23 new-array v0, v0, [Ljava/lang/Integer;
+  0026..002c op=71 invoke-static {v3, v2, v1, v0}, LX/3q0;->A1S(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;[Ljava/lang/Object;)V
+  002c..0032 op=71 invoke-static {v0}, LX/08w;->A0h([Ljava/lang/Object;)Ljava/util/Set;
+  0032..0034 op=0c move-result-object v0
+  0034..003a op=71 invoke-static {v0, v4}, LX/2L8;->A1b(Ljava/util/Set;I)Z
+  003a..003c op=0a move-result v1
+  003c..0040 op=13 const/16 v0, #0xf
+  0040..0044 op=38 if-eqz v1, +0x3
+  0044..0046 op=12 const/4 v0, #0x4
+  0046..0048 op=0f return v0
+  # exception table: 0 try range(s)
+.end method

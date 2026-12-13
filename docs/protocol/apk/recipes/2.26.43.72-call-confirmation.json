@@ -1,0 +1,116 @@
+{
+  "apk_sha256": "887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e",
+  "include_exception_tables": true,
+  "include_register_flow": true,
+  "include_method_signatures": true,
+  "targets": {
+    "render": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_log/confirmation.rs"
+      ],
+      "anchors": [],
+      "method": "A2j",
+      "class": "Lcom/whatsapp/calling/ui/callconfirmationsheet/OneOnOneCallConfirmationSheet;",
+      "method_shorty": "VL"
+    },
+    "model": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_log/confirmation.rs"
+      ],
+      "anchors": [],
+      "method": "<init>",
+      "class": "LX/DGW;",
+      "method_shorty": "VL"
+    },
+    "produce": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_log/confirmation.rs"
+      ],
+      "anchors": [],
+      "method": "invokeSuspend",
+      "class": "LX/FmW;",
+      "method_shorty": "LL"
+    },
+    "name": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_log/confirmation.rs"
+      ],
+      "anchors": [],
+      "method": "A1H",
+      "class": "LX/DBd;",
+      "method_shorty": "LLL"
+    },
+    "state": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_log/confirmation.rs"
+      ],
+      "anchors": [],
+      "method": "<init>",
+      "class": "LX/Elm;",
+      "method_shorty": "VLLLLI"
+    },
+    "labels": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_log/confirmation.rs"
+      ],
+      "anchors": [],
+      "method": "toString",
+      "class": "LX/Elm;",
+      "method_shorty": "L"
+    },
+    "disclosure": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_log/confirmation.rs"
+      ],
+      "anchors": [],
+      "method": "A01",
+      "class": "LX/EgU;",
+      "method_shorty": "IL"
+    },
+    "eligible": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_log/confirmation.rs"
+      ],
+      "anchors": [],
+      "method": "A02",
+      "class": "LX/EgU;",
+      "method_shorty": "ZL"
+    },
+    "fallback": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_log/confirmation.rs"
+      ],
+      "anchors": [],
+      "method": "A00",
+      "class": "LX/EgU;",
+      "method_shorty": "IL"
+    },
+    "mode": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_log/confirmation.rs"
+      ],
+      "anchors": [],
+      "method": "A00",
+      "class": "LX/EpF;",
+      "method_shorty": "II"
+    },
+    "constant": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_log/confirmation.rs"
+      ],
+      "anchors": [],
+      "method": "A14",
+      "class": "LX/B1w;",
+      "method_shorty": "L"
+    },
+    "reminder": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_log/confirmation.rs"
+      ],
+      "anchors": [],
+      "method": "A00",
+      "class": "Lcom/whatsapp/calling/ui/callconfirmationsheet/vm/usecase/CallConfirmationSheetReminderButtonUseCase;",
+      "method_shorty": "LLLL"
+    }
+  }
+}

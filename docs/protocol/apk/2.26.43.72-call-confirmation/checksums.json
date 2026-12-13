@@ -1,0 +1,66 @@
+{
+  "constant.txt": {
+    "bytes": 636,
+    "sha256": "74193e5a157625a8b4f576af6f2e1326ddb2cc4f20c076243c39339548c58eeb"
+  },
+  "disclosure.txt": {
+    "bytes": 1998,
+    "sha256": "12bcf25a246b8ead2b33de29a8f9cac2f9cd01a9156a3c62d7a7c4884fd976d7"
+  },
+  "eligible.txt": {
+    "bytes": 1389,
+    "sha256": "71120b302402d6eae8c77cff5fc040b11e174b29c6ddd9555d35584046e38bb6"
+  },
+  "fallback.txt": {
+    "bytes": 1275,
+    "sha256": "d285bc1cc66a5890f08f1bb05dedc4b8cbd124617f0a2cfdb57ebd47551fe570"
+  },
+  "inventory.json": {
+    "bytes": 2741,
+    "sha256": "362fcbfe5a062331bf8c4ee4c0eb6b616ee57b7a34d020c1a8b631aa9740a13a"
+  },
+  "labels.txt": {
+    "bytes": 2167,
+    "sha256": "15273d2ef082296b6b46a06fca55c35e71deb080ba4cdc59900be14bf8c947c8"
+  },
+  "manifest.json": {
+    "bytes": 1000,
+    "sha256": "af9eafff8b7060c2d4513d4adb98ec0d35c98c8b86dcf2b4ab47a31ae8fd25ef"
+  },
+  "mode.txt": {
+    "bytes": 1475,
+    "sha256": "6dff60dcdc0521ae2cdd146479c6d078f71bbd75a4d057f6427b5d5efb0488d1"
+  },
+  "model.txt": {
+    "bytes": 6186,
+    "sha256": "2034c933fcc689e57d75a2ee9b992905951d509d5764d2f6886b46082176d9c7"
+  },
+  "name.txt": {
+    "bytes": 654,
+    "sha256": "3ccc47e2d246f5b978b250089d962ca20a273ddb041c622d221e8ee682652d7b"
+  },
+  "produce.txt": {
+    "bytes": 46415,
+    "sha256": "0d4167555e90bcaa5d13f10b59a8f81c965cf8dd533140198deaab4ac51e791e"
+  },
+  "reminder.txt": {
+    "bytes": 5599,
+    "sha256": "28fd8059630f29ca208d3e6d6420db3075bbd517affa753ef6cb3f83cd4799e6"
+  },
+  "render.txt": {
+    "bytes": 6691,
+    "sha256": "4bd3db5a938869f0fc7ee374a4564936768d671c1448df03754878ff00c26c94"
+  },
+  "state.txt": {
+    "bytes": 961,
+    "sha256": "da4b6938544604360af9ca5f89e54b55588fe2d0ade407db468570fd8a9d4f5a"
+  },
+  "targets.json": {
+    "bytes": 4323,
+    "sha256": "97ecf13823598dd446293f86e02fd7f8a00e2d379f7c426b074f8afea1765da7"
+  },
+  "tokens.json": {
+    "bytes": 23020,
+    "sha256": "eb23b56ce46354e68e6c09f38d69e568e8c3a7c012bc02450e15454531cb002a"
+  }
+}

@@ -1188,3 +1188,34 @@ The preview contains no contact ID. It does not execute a device action.
 
 **Unknown.** Device property values, subsequent group and ad hoc call flow,
 and handset confirmation are unverified.
+
+### One-to-one call confirmation
+
+**Confirmed in Android 2.26.43.72.** [EGW caller](apk/2.26.43.72-call-primary-action/decide.txt)
+at 01b8–01d4 passes no row ID. [DGW constructor](apk/2.26.43.72-call-confirmation/model.txt)
+reads the video flag, user, optional row and source. [FmW.invokeSuspend](apk/2.26.43.72-call-confirmation/produce.txt)
+at 0472–0578 resolves the current contact with DBd.A1H (name mode −1), using
+an empty title if unavailable. It builds Elm with button 0x7f120b3d (Call),
+video icon 0x7f0804be or voice icon 0x7f080f15.
+
+[EgU.A01](apk/2.26.43.72-call-confirmation/disclosure.txt) first checks
+[A02](apk/2.26.43.72-call-confirmation/eligible.txt). A positive first integer
+read and an existing contact record permit the profile check. Profile kind 1
+and a positive second read select AI disclosure 2. Otherwise [A00](apk/2.26.43.72-call-confirmation/fallback.txt)
+selects service disclosure 1 only for contact kind 2 with the service flag enabled.
+[OneOnOneCallConfirmationSheet.A2j](apk/2.26.43.72-call-confirmation/render.txt)
+shows 0x7f1228b9 for AI or 0x7f120ce5 for service as focusable HTML with
+gravity (prior & 7) | 16 and title style 0x7f15066e. Otherwise it hides the
+disclosure, clears focusability and the click listener and uses 0x7f15066c.
+The default strings and minimum height (0x7f0712af, 48dp) come from
+`aapt2 dump resources` on this build.
+
+[EpF.A00](apk/2.26.43.72-call-confirmation/mode.txt) chooses mode 4 for
+45, 47 and 46 (B1w.A14 returns 47), otherwise 15. The null row branches
+from 009a to 015e in [CallConfirmationSheetReminderButtonUseCase.A00](apk/2.26.43.72-call-confirmation/reminder.txt).
+[PreCallSheet](apk/2.26.43.72-call-confirmation-style/button.txt) hides the null button.
+
+**Inferred for primary taps.** Sources 78, 80 and 86 therefore use mode 15
+with no reminder. Rust previews English resources from supplied local values.
+**Unknown** on a handset are the current profile, feature values and resource
+overrides. This preview neither renders Android views nor starts calls.

@@ -1,3 +1,5 @@
+**Call confirmation (2026-12-13, offline).** [One-to-one sheet](docs/protocol/call-log.md#one-to-one-call-confirmation) previews the title, icon, business disclosure and hidden reminder for primary taps. Handset rendering remains unverified.
+
 **Primary tap preview (2026-12-13, offline).** [Call-row decisions](docs/protocol/call-log.md#primary-call-row-tap-preview) distinguish ignored actions, individual confirmation, unresolved users, group contacts and ad hoc keys. No call is placed.
 
 **Call selection gestures (2026-12-13, offline).** [Taps and long presses](docs/protocol/call-log.md#call-row-gestures) now update local selection and describe check animations and delayed background restoration. Ordinary primary actions remain undispatched.

@@ -1,0 +1,38 @@
+# APK-derived structural disassembly: LX/EgU;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A01(IL) flags=0x11 registers=4
+  # full signature: LX/EgU;->A01(LX/0wj;)I
+  0000..0002 op=12 const/4 v0, #0x0
+  0002..0008 op=71 invoke-static {v3, v0}, LX/00l;->A09(Ljava/lang/Object;I)V
+  0008..000e op=6e invoke-virtual {v2, v3}, LX/EgU;->A02(LX/0wj;)Z
+  000e..0010 op=0a move-result v0
+  0010..0014 op=38 if-eqz v0, +0x29
+  0014..0018 op=54 iget-object v0, v2, LX/EgU;->A01:LX/05a;
+  0018..001e op=71 invoke-static {v0}, LX/05a;->A03(LX/05a;)Ljava/lang/Object;
+  001e..0020 op=0c move-result-object v1
+  0020..0024 op=1f check-cast v1, Lcom/whatsapp/businessprofile/biz/BusinessProfileManager;
+  0024..002a op=71 invoke-static {v3}, LX/2L8;->A0w(LX/0wj;)Lcom/whatsapp/infra/core/jid/UserJid;
+  002a..002c op=0c move-result-object v0
+  002c..0032 op=6e invoke-virtual {v1, v0}, Lcom/whatsapp/businessprofile/biz/BusinessProfileManager;->A06(Lcom/whatsapp/infra/core/jid/UserJid;)LX/Hj8;
+  0032..0034 op=0c move-result-object v0
+  0034..0038 op=38 if-eqz v0, +0x17
+  0038..003c op=52 iget v1, v0, LX/Hj8;->A02:I
+  003c..003e op=12 const/4 v0, #0x1
+  003e..0042 op=33 if-ne v1, v0, +0x12
+  0042..0046 op=54 iget-object v0, v2, LX/EgU;->A00:LX/05a;
+  0046..004c op=71 invoke-static {v0}, LX/05a;->A00(LX/05a;)LX/00E;
+  004c..004e op=0c move-result-object v1
+  004e..0052 op=62 sget-object v0, LX/0lm;->A10:LX/0AB;
+  0052..0058 op=71 invoke-static {v1, v0}, LX/2L7;->A00(LX/00E;LX/0AB;)I
+  0058..005a op=0a move-result v0
+  005a..005e op=3d if-lez v0, +0x4
+  005e..0060 op=12 const/4 v0, #0x2
+  0060..0062 op=0f return v0
+  0062..0068 op=6e invoke-virtual {v2, v3}, LX/EgU;->A00(LX/0wj;)I
+  0068..006a op=0a move-result v0
+  006a..006c op=0f return v0
+  # exception table: 0 try range(s)
+.end method
