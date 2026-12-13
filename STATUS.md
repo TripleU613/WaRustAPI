@@ -1,3 +1,5 @@
+**Question and reply writers (2026-12-13, offline).** [Encoding and snapshot checks](docs/protocol/questions.md#question-and-reply-encoding) preserve the ordinary reply target separately from the prompt and answer. The shared reader rejects ambiguous concealment and expiry flags in a snapshot. No live send.
+
 **Newsletter question responses (2026-12-13, offline).** The [page decoder](docs/protocol/questions.md#newsletter-response-pages) checks job context, separates response and status IDs, and projects sender hints, flags and private text in order. No fetch or contact lookup.
 
 **Question answer formats (2026-12-13, offline).** [Answer writers](docs/protocol/questions.md#answer-writers-and-newsletter-responses) distinguish keyed status answers, regular responses and newsletter answers with an external parent. The newsletter reader is separate from the inbox.

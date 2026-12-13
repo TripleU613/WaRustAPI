@@ -2016,6 +2016,20 @@
       "description": "Private message_id, status_server_id, response_server_id, timestamp_ms, from_me, optional sender JID and notify_name, has_picture, text, replied and starred. No direct path retained."
     },
     {
+      "symbol": "whatsapp_api::transport::questions::question_payload",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Wrap a single encoded text, image, audio, video or video-note content message as an Android question (101). Reject mixed roots, nested question pairs, ambiguous flags, spoilers, expiry and view-once markers. Maximum 65536 bytes including wrapper. Offline only."
+    },
+    {
+      "symbol": "whatsapp_api::transport::questions::reply_payload",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Build a private question reply (106) from carrier bytes, an encoded question, resolved question target, optional participant, nonempty response text and optional signed server_id. Preserve existing ordinary quote and supplied media bytes. Write the low 32 bits of a present ID. Maximum 65536 encoded bytes. No upload, lookup or send."
+    },
+    {
       "symbol": "whatsapp_api::transport::reactions::AnswerTarget",
       "x-cli": null,
       "x-transport": ["library"],

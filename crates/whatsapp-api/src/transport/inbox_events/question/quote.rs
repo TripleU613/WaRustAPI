@@ -1,60 +1,16 @@
 //! Android 2.26.43.72 F2g.A05 2a40..2bda. See docs/protocol/questions.md.
 use super::super::context::{field, root, unwrap};
 use super::{ChatId, Envelope, Jid, MessageContent, MessageId};
-use crate::model::message::{MediaKind, QuotedQuestion};
+#[cfg(test)]
+use crate::model::message::MediaKind;
+use crate::model::message::QuotedQuestion;
+use crate::transport::questions::prompt;
 use prost::Message;
-// DiB.dynamicMethod: expiration, isQuestion, isSpoiler.
-#[derive(Message)]
-struct Flags {
-    #[prost(uint32, tag = "25")]
-    expiration: u32,
-    #[prost(bool, tag = "63")]
-    question: bool,
-    #[prost(bool, tag = "73")]
-    spoiler: bool,
-}
 #[derive(Message)]
 struct Id {
     #[prost(int32, optional, tag = "1")]
     value: Option<i32>,
 }
-fn prompt(raw: &[u8]) -> Option<(Option<String>, Option<MediaKind>)> {
-    let wrapped = root(raw)? == 101;
-    let raw = if wrapped { unwrap(raw)? } else { raw };
-    let kind = root(raw)?;
-    let body = field(raw, kind)?;
-    if kind == 1 && wrapped {
-        return Some((Some(std::str::from_utf8(body).ok()?.into()), None));
-    }
-    if !matches!(kind, 3 | 6 | 8 | 9 | 66) {
-        return None;
-    }
-    let tags = crate::signal::direct::payload_fields(body).ok()?;
-    let flags = if tags.contains(&17) {
-        Flags::decode(field(body, 17)?).ok()?
-    } else {
-        Flags::default()
-    };
-    if flags.spoiler || flags.expiration != 0 || !(wrapped || flags.question) {
-        return None;
-    }
-    // Same caption and view-once tags as transport/media.rs. Never
-    // follow a quoted media URL. Ignore even explicit view-once markers.
-    let (caption, media) = match kind {
-        6 if !tags.contains(&30) => (Some(1), None),
-        3 if !tags.contains(&25) => (Some(3), Some(MediaKind::Image)),
-        8 if !tags.contains(&21) => (None, Some(MediaKind::Audio)),
-        9 | 66 if !tags.contains(&20) => (Some(7), Some(MediaKind::Video)),
-        _ => return None,
-    };
-    let text = match caption {
-        Some(n) if tags.contains(&n) => Some(std::str::from_utf8(field(body, n)?).ok()?.into()),
-        _ if media.is_some() => None,
-        _ => return None,
-    };
-    Some((text, media))
-}
-
 pub(in crate::transport::inbox_events) fn decode(
     payload: &[u8],
     content: &MessageContent,
@@ -94,7 +50,7 @@ pub(in crate::transport::inbox_events) fn pair(context: &[u8]) -> Option<Box<Quo
     MessageId::new(key.id).ok()?;
     Some(Box::new(QuotedQuestion {
         server_id: Id::decode(pair).ok()?.value,
-        prompt,
+        prompt: prompt.map(str::to_owned),
         media,
         response: a.text,
     }))
@@ -121,6 +77,116 @@ mod tests {
             6,
             &[b"\x0a\x01!".as_slice(), &nested(17, &context)].concat(),
         )
+    }
+    fn question_key() -> crate::model::message::MessageKey {
+        crate::model::message::MessageKey {
+            chat: ChatId::from_jid(&Jid::parse("1@lid").unwrap()).unwrap(),
+            sender: None,
+            direction: crate::model::message::Direction::Incoming,
+            id: MessageId::new("Q").unwrap(),
+        }
+    }
+    #[test]
+    fn question_pair_writer_round_trip() {
+        use crate::transport::{questions, quotes};
+        let key = question_key();
+        let prompt = questions::question_payload(&quotes::conversation("?")).unwrap();
+        assert_eq!(prompt, QUESTION);
+        let original = quotes::reply_payload("!", "R", "1@lid", quotes::conversation("prior"));
+        for (id, want) in [
+            (None, None),
+            (Some(0), Some(0)),
+            (Some(0x1_8000_0000), Some(i32::MIN)),
+            (Some(-1), Some(-1)),
+        ] {
+            let out = questions::reply_payload(&original, &prompt, &key, None, "A", id).unwrap();
+            assert_eq!(root(&out), Some(106));
+            let inner = unwrap(&out).unwrap();
+            let ctx = field(field(inner, 6).unwrap(), 17).unwrap();
+            let pair = field(ctx, 68).unwrap();
+            assert_eq!(field(pair, 2), Some(QUESTION));
+            assert_eq!(
+                field(pair, 3),
+                Some(b"\xda\x06\x11\x0a\x0c\x0a\x051@lid\x10\x00\x1a\x01Q\x12\x01A".as_slice())
+            );
+            assert_eq!(field(ctx, 3).unwrap(), quotes::conversation("prior"));
+            for n in [node(), group_node()] {
+                let SyncEvent::NewMessage(m) = event(b"fixture", &n, &out) else {
+                    panic!()
+                };
+                let q = m.quoted_question.unwrap();
+                assert_eq!(q.server_id, want);
+                assert_eq!(q.response, "A");
+                assert_eq!(q.prompt.as_deref(), Some("?"));
+                let MessageContent::QuestionReply(r) = m.content else {
+                    panic!()
+                };
+                assert_eq!(r.body, "!");
+                assert_eq!(r.quoted.unwrap().key.id.as_str(), "R");
+            }
+        }
+    }
+    #[test]
+    fn question_pair_writer_carriers_and_rejections() {
+        use crate::transport::{
+            questions::{question_payload, reply_payload},
+            quotes,
+        };
+        let key = question_key();
+        let plain = quotes::conversation("reply");
+        let image = nested(3, &nested(3, b"caption"));
+        let q = question_payload(&image).unwrap();
+        let out = reply_payload(&plain, &q, &key, None, "answer", None).unwrap();
+        let SyncEvent::NewMessage(m) = event(b"fixture", &node(), &out) else {
+            panic!()
+        };
+        let quoted = m.quoted_question.unwrap();
+        assert_eq!(quoted.prompt.as_deref(), Some("caption"));
+        assert_eq!(quoted.media, Some(MediaKind::Image));
+        let concealed = nested(
+            6,
+            &[nested(1, b"hidden"), nested(17, &[0xc8, 4, 1, 0xc8, 4, 0])].concat(),
+        );
+        assert!(question_payload(&concealed).is_err());
+        let concealed_prompt = nested(101, &nested(1, &concealed));
+        assert!(prompt(&concealed_prompt).is_none());
+        assert!(reply_payload(&plain, &concealed_prompt, &key, None, "a", None).is_err());
+        let marked = b"\x1a\x09\x1a\x01C\x8a\x01\x03\xf8\x03\x01";
+        for tag in [3, 8, 9, 66] {
+            let carrier = nested(tag, &nested(1, b"fixture"));
+            let out = reply_payload(&carrier, marked, &key, None, "answer", Some(0)).unwrap();
+            let body = field(unwrap(&out).unwrap(), tag).unwrap();
+            assert_eq!(field(body, 1), Some(b"fixture".as_slice()));
+            assert_eq!(
+                pair(field(body, 17).unwrap()).unwrap().prompt.as_deref(),
+                Some("C")
+            );
+        }
+        for bad in [
+            QUESTION.to_vec(),
+            plain.repeat(2),
+            nested(55, &nested(1, &image)),
+            nested(3, b"\xc8\x01\x01"),
+            nested(6, b"\x0a\x01x\x8a\x01\x03\xc8\x04\x01"),
+            nested(6, b"\x0a\x01x\x8a\x01\x03\xc8\x01\x01"),
+        ] {
+            assert!(question_payload(&bad).is_err());
+            assert!(reply_payload(&bad, QUESTION, &key, None, "a", None).is_err());
+        }
+        assert!(reply_payload(&plain, &plain, &key, None, "a", None).is_err());
+        assert!(
+            reply_payload(
+                &reply(QUESTION, ANSWER, b""),
+                QUESTION,
+                &key,
+                None,
+                "a",
+                None
+            )
+            .is_err()
+        );
+        assert!(reply_payload(&plain, QUESTION, &key, None, "", None).is_err());
+        assert!(reply_payload(&plain, QUESTION, &key, None, &"a".repeat(65500), None).is_err());
     }
     #[test]
     fn styled_status_question_snapshot() {

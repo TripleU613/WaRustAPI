@@ -293,6 +293,7 @@ pub mod polls;
 ))]
 pub mod prekeys;
 pub(crate) mod protobuf_enum;
+pub mod questions;
 pub mod quotes;
 pub mod reactions;
 #[cfg(all(

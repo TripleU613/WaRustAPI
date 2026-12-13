@@ -20,8 +20,8 @@ at each message level. Malformed, mixed and nested wrappers stay opaque.
 The literal aa 06 05 0a 03 0a 01 3f represents a one-character question.
 
 **Unknown.** Live rollout, effective selector list and native UI behavior.
-Tests use offline direct, group and encrypted own-device fixtures. Other
-inner types and transmission are outstanding.
+Tests use offline direct, group and encrypted own-device fixtures. See [offline encoding](#question-and-reply-encoding) for supported
+inner types. Transmission is outstanding.
 
 ## Replies and answers
 
@@ -132,7 +132,7 @@ ordinary reply attribution, redaction, private serialization, cached image
 replies after reopening, nested wrappers, spoilers, expiry and view-once.
 
 **Unknown.** Live eligibility, exact native handling of malformed nested
-messages and display of media-only prompts. No outbound pair writer.
+messages and display of media-only prompts. See [offline encoding](#question-and-reply-encoding).
 
 ## Answer writers and newsletter responses
 
@@ -228,3 +228,42 @@ sibling recovery, anonymous sender, marker and filter combinations,
 UTF-16 boundaries, ambiguous status children, mismatched job context,
 300/301 rows and debug redaction. **Unknown.** Live fetch and display,
 contact matching and device behavior on malformed optional attributes.
+
+## Question and reply encoding
+
+**Confirmed, Android 2.26.43.72 static.** [FQp.C9P](apk/2.26.43.72-question-pair-writer/prompt.txt)
+and [FQq.C9P](apk/2.26.43.72-question-pair-writer/reply.txt) wrap the
+current message after saving it and clearing the builder. The latter checks
+[DDw.A00](apk/2.26.43.72-question-pair-writer/lookup.txt) for FMz before
+using DiW.106. Questions use DiW.101. Both use [DXv.1](apk/2.26.43.72-question-pair-writer/wrapper.txt).
+
+[FMz construction](apk/2.26.43.72-question-pair-writer/pair.txt) assigns
+the original to A00, nullable Long to A02 and response text to A04.
+[F2d.A05](apk/2.26.43.72-question-answers/pair-writer.txt) 11a2–11be
+takes the target key from the original and the response text from A04.
+Two separate calls at 11c2–11ce serialize these messages. The writer
+attaches them to [Dd6](apk/2.26.43.72-question-pair-writer/fields.txt)
+at 11e6 and 120e. At 121e–1244 a null ID clears bit zero and the value.
+For a present ID, 13ba–13de calls Number.intValue and sets bit zero.
+Thus a present zero differs from absence and a long narrows to signed
+32 bits. The pair occupies field 68 in the outer context.
+
+**Inferred Rust mapping.** The caller supplies encoded content and a
+resolved prompt key. The writer uses the [ordinary response](#answer-writers-and-newsletter-responses)
+for the nested answer. It promotes a plain text reply to extended text
+to provide a context slot. Existing ordinary reply fields survive the
+addition of the pair. Supplied question and carrier bytes may contain
+private media data. Neither function retrieves a parent or a file.
+The 65536-byte bound applies to the complete result. A mixed root,
+recursive pair, duplicate question, spoiler or expiry flag, nonzero expiry,
+spoiler or view-once marker fails local eligibility. The inbox uses the
+same prompt rules and drops an ineligible snapshot independently.
+
+**Verified offline.** The question pair tests compare literal wrapper and
+answer bytes, ordinary target preservation, direct and group projection,
+absent, zero, negative and overflowing IDs, image captions, context
+insertion on four media shapes and rejection of conflicting spoiler
+flags. Generated question and reply images also pass the encrypted
+store reopen and source checks, retaining caption, forwarding and selection.
+Synthetic fixtures do not verify file validity. **Unknown.** Runtime eligibility, address substitution, live
+transmission and presentation on a handset.

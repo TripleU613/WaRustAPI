@@ -1520,7 +1520,16 @@ mod tests {
     async fn check_wrapped_image(tag: u32) {
         wrapped_image_order(tag, false).await;
     }
+    #[tokio::test]
+    async fn question_writers_reopen_encrypted_images() {
+        for tag in [101, 106] {
+            wrapped_image_fixture(tag, false, true).await;
+        }
+    }
     async fn wrapped_image_order(tag: u32, late: bool) {
+        wrapped_image_fixture(tag, late, false).await;
+    }
+    async fn wrapped_image_fixture(tag: u32, late: bool, generated: bool) {
         use super::*;
         use crate::{
             binary::Node,
@@ -1592,7 +1601,36 @@ mod tests {
                 &nested(1, &nested(3, &[image.as_slice(), suffix].concat())),
             )
         };
-        let mut raw = if tag == 106 {
+        let mut raw = if generated {
+            use crate::model::{
+                ids::{ChatId, MessageId},
+                jid::Jid,
+                message::{Direction, MessageKey},
+            };
+            use crate::transport::{
+                questions::{question_payload, reply_payload},
+                quotes::conversation,
+            };
+            let mut inner = image.clone();
+            inner.extend(nested(3, b"C"));
+            if tag == 101 {
+                question_payload(&nested(3, &inner)).unwrap()
+            } else {
+                // Keep DiB.75 selection and DiB.22 forwarding while adding the pair.
+                inner.extend(nested(
+                    17,
+                    &[nested(75, &nested(1, b"fragment")), vec![0xb0, 1, 1]].concat(),
+                ));
+                let target = MessageKey {
+                    chat: ChatId::from_jid(&Jid::parse("1@lid").unwrap()).unwrap(),
+                    sender: None,
+                    direction: Direction::Incoming,
+                    id: MessageId::new("Q").unwrap(),
+                };
+                let prompt = question_payload(&conversation("?")).unwrap();
+                reply_payload(&nested(3, &inner), &prompt, &target, None, "A", Some(0)).unwrap()
+            }
+        } else if tag == 106 {
             // DiB.68 -> Dd6 question and DwZ response (F2g.A05 2a40).
             let pair = [
                 nested(2, b"\xaa\x06\x05\x0a\x03\x0a\x01?"),
@@ -1737,6 +1775,7 @@ mod tests {
             assert_eq!(m.selected_text.as_ref().unwrap().0, "fragment");
             assert_eq!(m.forwarding.as_ref().unwrap().score, 1);
             let pair = m.quoted_question.as_ref().unwrap();
+            assert_eq!(pair.server_id, generated.then_some(0));
             assert_eq!(pair.prompt.as_deref(), Some("?"));
             assert_eq!(pair.response, "A");
         }
