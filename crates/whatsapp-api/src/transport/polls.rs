@@ -296,11 +296,17 @@ pub(super) fn own_record_in(
         return Ok(None);
     };
     let own_lid = super::group_send::own_lid_in(tx)?;
-    Ok(Some(serde_json::json!({
+    let mut own = serde_json::json!({
         "chat":record.chat.to_string(),"secret":secret,"options":poll.options,"name":poll.name,
         "selectable_count":poll.selectable_count,"creator_pn":own_pn.to_non_ad().to_string(),
         "creator_lid":own_lid.as_ref().map(ToString::to_string),
-    })))
+    });
+    for field in ["poll_name_history", "poll_edit"] {
+        if let Some(value) = saved.get(field) {
+            own[field] = value.clone();
+        }
+    }
+    Ok(Some(own))
 }
 
 /// Read-only local binding diagnosis for a saved own poll and primary peer.

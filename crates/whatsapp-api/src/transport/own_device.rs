@@ -697,6 +697,7 @@ pub(super) async fn process(
             "status":"decrypted", "source":source, "protobuf":&*received.plaintext,
             "capture":capture, "route":route_bytes, "received_at":crate::model::time::Timestamp::now()
         }))?;
+        super::inbox_events::vote_target::record_own(tx,node,key.as_bytes(),&event)?;
         crate::store::poll::record_ballot(tx,&event,&payload,true)?;
         publish(tx, key.as_bytes(), event)?;
         Ok(IncomingResult::Decrypted)

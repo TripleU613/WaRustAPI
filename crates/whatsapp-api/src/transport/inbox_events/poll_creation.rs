@@ -266,37 +266,58 @@ pub(super) fn extended_vote_parent(payload: &[u8]) -> Option<VoteParent> {
     })
 }
 
-// Android 2.26.43.72 16C.A00 0b12..0b1c copies the edited name.
-// Compare all projected poll attributes before admitting a question-only edit.
-pub(super) fn question_edit(parent: &[u8], replacement: &[u8], time: i64) -> Option<String> {
-    let (mut original, context) = parse(parent)?;
-    let (edited, new_context) = parse(replacement)?;
-    if context.is_some()
-        || new_context.is_some()
-        || original.images
-        || original.quiz
-        || original.hide_participant_name == Some(true)
-        || original.end_time_ms.is_some_and(|end| time > end)
+/// A locally created text poll uses the ordinary V3 schema. No secret
+/// from an edit may replace the original outbox reservation.
+pub(super) fn local_question_edit(parent: &MessageContent, replacement: &[u8]) -> bool {
+    let MessageContent::Poll {
+        options,
+        selectable_count,
+        ..
+    } = parent
+    else {
+        return false;
+    };
+    editable_poll(replacement).is_some_and(|poll| {
+        poll.version == 3
+            && poll.selectable_count == *selectable_count
+            && poll.end_time_ms.is_none()
+            && poll.allow_add_option.is_none()
+            && poll.options.iter().all(|o| o.hash.is_none())
+            && poll.options.iter().map(|o| &o.name).eq(options)
+    })
+}
+
+fn editable_poll(payload: &[u8]) -> Option<AndroidPoll> {
+    let (poll, context) = parse(payload)?;
+    if context.is_some() || poll.images || poll.quiz || poll.hide_participant_name == Some(true) {
+        return None;
+    }
+    let tag = super::context::root(payload)?;
+    let mut body = super::context::field(payload, tag)?;
+    if tag == 93 {
+        body = super::context::field(super::context::field(body, 1)?, 49)?;
+    }
+    let fields = crate::signal::direct::payload_fields(body).ok()?;
+    if fields.iter().any(|f| !matches!(f,2..=4|6|7|9..=11))
+        || [2, 4, 6, 7, 9, 10, 11]
+            .iter()
+            .any(|n| fields.iter().filter(|f| *f == n).count() > 1)
+        || !super::context::repeated(body, 3, 13)?
+            .into_iter()
+            .all(named_choice)
     {
         return None;
     }
-    for payload in [parent, replacement] {
-        let tag = super::context::root(payload)?;
-        let mut body = super::context::field(payload, tag)?;
-        if tag == 93 {
-            body = super::context::field(super::context::field(body, 1)?, 49)?;
-        }
-        let fields = crate::signal::direct::payload_fields(body).ok()?;
-        if fields.iter().any(|f| !matches!(f,2..=4|6|7|9..=11))
-            || [2, 4, 6, 7, 9, 10, 11]
-                .iter()
-                .any(|n| fields.iter().filter(|f| *f == n).count() > 1)
-            || !super::context::repeated(body, 3, 13)?
-                .into_iter()
-                .all(named_choice)
-        {
-            return None;
-        }
+    Some(poll)
+}
+
+// Android 2.26.43.72 16C.A00 0b12..0b1c copies the edited name.
+// Compare all projected attributes before admitting a question-only edit.
+pub(super) fn question_edit(parent: &[u8], replacement: &[u8], time: i64) -> Option<String> {
+    let mut original = editable_poll(parent)?;
+    let edited = editable_poll(replacement)?;
+    if original.end_time_ms.is_some_and(|end| time > end) {
+        return None;
     }
     original.name.clone_from(&edited.name);
     (original == edited).then_some(edited.name)

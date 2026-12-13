@@ -5749,6 +5749,26 @@ mod tests {
             .is_some()
         );
         // Native Cla.A01 moves Message context outside the one-level wrapper.
+        let action = super::super::abprops::queue(&store).unwrap();
+        super::super::actions::reserve_pending(&store).unwrap();
+        let prop = |code: &str, value: &str| {
+            Node::new("prop")
+                .attr("config_code", code.to_owned())
+                .attr("config_value", value.to_owned())
+        };
+        let props = Node::new("props")
+            .attr("hash", "h")
+            .children(vec![prop("31592", "1"), prop("24886", "2")]);
+        assert!(
+            super::super::actions::record_reply(
+                &store,
+                &Node::new("iq")
+                    .attr("type", "result")
+                    .attr("id", action)
+                    .children(vec![props])
+            )
+            .unwrap()
+        );
         let options = vec!["a".to_owned(), "b".to_owned()];
         let creation = super::super::polls::Envelope {
             context: None,
@@ -6324,19 +6344,41 @@ mod tests {
             (3, 21, true),
             (4, 0, true),
             (5, 22, false),
+            (6, 30, true),
+            (7, 29, false),
+            (8, 31, false),
+            (9, 0, true),
+            (10, 32, false),
         ] {
             // Independent ProtocolMessage bytes: key=1, MESSAGE_EDIT=14, replacement=14, timestamp=15.
+            let parent_id = if index >= 6 {
+                "OWN-POLL"
+            } else {
+                "OWN-LID-SYNC"
+            };
             let mut target = Vec::new();
             prost::encoding::string::encode(1, &"status@broadcast".to_owned(), &mut target);
             prost::encoding::bool::encode(2, &false, &mut target);
-            prost::encoding::string::encode(3, &"OWN-LID-SYNC".to_owned(), &mut target);
+            prost::encoding::string::encode(3, &parent_id.to_owned(), &mut target);
             let mut protocol = Vec::new();
             prost::encoding::bytes::encode(1, &target, &mut protocol);
-            if index == 4 {
+            if matches!(index, 4 | 9) {
                 protocol.extend_from_slice(b"\x10\x00");
             } else {
                 protocol.extend_from_slice(b"\x10\x0e");
-                prost::encoding::bytes::encode(14, &b"\x0a\x06edited".to_vec(), &mut protocol);
+                let replacement = if index >= 6 {
+                    let first = if index == 8 { "changed" } else { "a" };
+                    super::super::polls::creation_payload(
+                        "New?",
+                        &[first.into(), "b".into()],
+                        1,
+                        [8; 32],
+                    )
+                    .unwrap()
+                } else {
+                    b"\x0a\x06edited".to_vec()
+                };
+                prost::encoding::bytes::encode(14, &replacement, &mut protocol);
                 prost::encoding::int64::encode(15, &timestamp, &mut protocol);
             }
             protocol.extend_from_slice(b"\x10\x63");
@@ -6386,18 +6428,23 @@ mod tests {
                 .unwrap();
             match &events.events.last().unwrap().event {
                 crate::sync::SyncEvent::MessageUpdated(update) if accepted => {
-                    assert_eq!(update.key.id.as_str(), "OWN-LID-SYNC");
+                    assert_eq!(update.key.id.as_str(), parent_id);
                     assert_eq!(
                         update.key.direction,
                         crate::model::message::Direction::Outgoing
                     );
                     assert!(update.key.sender.is_none());
                     assert_eq!(update.key.chat.jid(), &Jid::parse("67890@lid").unwrap());
-                    if index == 4 {
+                    if matches!(index, 4 | 9) {
                         assert!(matches!(
                             &update.change,
                             crate::model::message::MessageChange::Revoked { .. }
                         ));
+                    } else if index >= 6 {
+                        assert!(
+                            matches!(&update.change,crate::model::message::MessageChange::Edited(content)
+                            if matches!(content.as_ref(),crate::model::message::MessageContent::Poll{name,..} if name=="New?"))
+                        );
                     } else {
                         assert!(
                             matches!(&update.change, crate::model::message::MessageChange::Edited(content)
@@ -6422,6 +6469,19 @@ mod tests {
             after_keeps_session = synchronized.session;
             own_edits.push((node, capture));
         }
+        let saved = store
+            .write(|tx| {
+                super::super::polls::own_record_in(tx, "OWN-POLL", &Jid::parse("67890@lid")?)
+            })
+            .unwrap()
+            .unwrap();
+        assert_eq!(saved["poll_edit"]["id"], "OWN-EDIT-6");
+        assert_eq!(
+            saved["poll_name_history"]["OWN-EDIT-6"],
+            serde_json::json!(super::super::polls::option_hash("New?"))
+        );
+        assert_eq!(saved["poll_name_history"].as_object().unwrap().len(), 2);
+        assert_eq!(saved["secret"], serde_json::json!(vec![7; 32]));
         let mut edited_sent = Vec::new();
         prost::encoding::string::encode(1, &"67890@lid".to_owned(), &mut edited_sent);
         prost::encoding::bytes::encode(2, &b"\x0a\x05hello".to_vec(), &mut edited_sent);
@@ -6564,7 +6624,8 @@ mod tests {
         let after_poll_head = store.journal_head().unwrap();
         let event_count = batch.events.len()
             + 2 * usize::from(cfg!(feature = "experimental-registration-https"))
-            + 17;
+            + 11
+            + own_edits.len();
         drop(store);
         let store = open(false);
         assert_eq!(
@@ -6657,7 +6718,8 @@ mod tests {
             super::super::chat_clear::clear_chat(&store, &Jid::parse("67890@lid").unwrap())
                 .unwrap()
                 .cleared_messages,
-            18 + 2 * usize::from(cfg!(feature = "experimental-registration-https"))
+            12 + own_edits.len()
+                + 2 * usize::from(cfg!(feature = "experimental-registration-https"))
         );
         #[cfg(feature = "experimental-registration-https")]
         assert!(super::super::media::list(&store).unwrap().is_empty());

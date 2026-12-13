@@ -240,15 +240,6 @@ pub(super) struct IncomingEdit {
     feature = "experimental-transport"
 ))]
 pub(super) fn decode_edit(payload: &[u8]) -> Option<IncomingEdit> {
-    decode_peer_edit(payload, false)
-}
-
-#[cfg(all(
-    feature = "experimental-signal-crypto",
-    feature = "experimental-noise",
-    feature = "experimental-transport"
-))]
-pub(super) fn decode_peer_edit(payload: &[u8], allow_poll: bool) -> Option<IncomingEdit> {
     let fields = crate::signal::direct::payload_fields(payload).ok()?;
     if fields.iter().any(|f| !matches!(f, 12 | 35)) {
         return None;
@@ -262,7 +253,7 @@ pub(super) fn decode_peer_edit(payload: &[u8], allow_poll: bool) -> Option<Incom
         zeroize::Zeroizing::new(super::protobuf_enum::message_bytes(payload, 12).ok()??);
     let mut replacement =
         zeroize::Zeroizing::new(super::protobuf_enum::message_bytes(&raw_protocol, 14).ok()??);
-    // Only the peer projector checks poll parent, timing and unchanged options.
+    // Both projectors check poll parent, timing and unchanged options.
     let fields = crate::signal::direct::payload_fields(&replacement).ok()?;
     let supported = fields.iter().all(|f| matches!(f, 1 | 6 | 35))
         && fields.iter().any(|f| matches!(f, 1 | 6))
@@ -272,7 +263,7 @@ pub(super) fn decode_peer_edit(payload: &[u8], allow_poll: bool) -> Option<Incom
         || super::media::caption_fields(&replacement)
             .ok()?
             .is_some_and(|labels| labels.caption.is_some_and(|text| !text.is_empty()));
-    if !(supported || (allow_poll && super::inbox_events::poll_creation::valid(&replacement))) {
+    if !supported && !super::inbox_events::poll_creation::valid(&replacement) {
         return None;
     }
     if !fields.contains(&35)

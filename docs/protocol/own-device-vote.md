@@ -152,4 +152,4 @@ missing legacy names and nonempty edit IDs. Peer projection checks
 a one-character difference and publishes the matching vote. Existing
 voter authentication and deadline checks still apply.
 
-**Unknown.** Live synchronized metadata and own-created poll edits. See [received peer edits](message-edit.md#peer-poll-questions).
+**Unknown.** Live synchronized metadata. [Own question edits](message-edit.md#synchronized-poll-questions) are tested offline. See [received peer edits](message-edit.md#peer-poll-questions).

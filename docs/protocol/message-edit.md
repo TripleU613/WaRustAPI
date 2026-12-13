@@ -174,5 +174,37 @@ The original options and vote secret continue to determine the ballot.
 changed end time, stale and duplicate edits, changed choices, direct and
 group isolation, journal updates, reopen and stamped direct vote decryption.
 
-**Unknown.** Live delivery, own-device question edits, option mutations,
+**Unknown.** Live delivery, option mutations,
 revoked or orphaned edit reconciliation and historical edit imports.
+
+### Synchronized poll questions
+
+**Confirmed, Android 2.26.43.72.** The [poll edit manager](apk/2.26.43.72-poll-edit-time/poll-edit-manager.txt)
+at 0b12..0b1c copies the replacement question. The revision writer at
+0420 and 2206 calls [Eec.A00](apk/2.26.43.72-poll-history/poll-history-edit.txt).
+[Dji.AET](apk/2.26.43.72-vote-clock/writer.txt) 00f8..014e has a distinct
+unconfirmed own-edit path that skips the question stamp.
+
+**Inferred Rust mapping.** The held own-device receiver accepts a question
+replacement on a saved direct poll after source, recipient and parent
+checks. It requires edit 1, a distinct stanza ID, a stanza time and
+settled 24886 at least 2. The ordinary peer window does not apply.
+Saved synchronized parents use the same question-only and deadline
+checks as peer polls. Local reservations use the ordinary V3 choices and
+selection count. Existing own-control history rejects older sender times
+and edits after revocation. Unknown parents remain unsupported.
+
+The current edit digest and ID commit in the session transaction. Property
+31592 enables original history for new synchronized parents and local
+reservations. Existing history permits a matching named vote revision.
+The original creation and vote secret stay intact. A synchronized edit
+alone supplies no delivery proof, so outgoing votes omit the question
+stamp until own edit confirmation is understood.
+
+**Offline regression.** The encrypted LID chat fixture exercises a valid
+change, older sender time, changed options, revoke, post-revoke edit,
+confirmation and duplicate replay after restart. The outbox fixture
+separately checks projection without rewriting send state.
+
+**Unknown.** Live synchronization, native own edit confirmation, option
+changes, and own group edits.

@@ -52,7 +52,7 @@ mod status_revoke;
 mod sticker_display;
 mod sticker_pack;
 mod template;
-mod vote_target;
+pub(super) mod vote_target;
 
 // APK 37.71 CnN.A02 root t -> CaF.A09 -> CgC.A01 00c2..00e0,
 // 01c4..01d0 -> Cih.A0J: Java signed decimal and DEX wrapping ms.
@@ -201,7 +201,7 @@ fn poll_context_for(
         return Ok(None); // Legacy missing binding is unknown, not invented.
     };
     if !authenticated_direct_chat(tx, &from, &original)?
-        || !reference.matches_name(own["name"].as_str())
+        || !reference.matches_saved(&own, own["name"].as_str().unwrap_or_default())?
     {
         return Ok(None);
     }
@@ -649,7 +649,7 @@ fn peer_edit_event(
     own: &[crate::model::jid::Jid],
     revision: &mut Option<vote_target::PendingEdit>,
 ) -> Result<Option<SyncEvent>> {
-    let Some(edit) = super::chat_settings::decode_peer_edit(payload, true) else {
+    let Some(edit) = super::chat_settings::decode_edit(payload) else {
         return Ok(None);
     };
     // The sender marks an edit with edit="1"; revoke/other versions are
@@ -1628,6 +1628,18 @@ fn own_device_edit(
     let Some((target, _)) = own_direct_update_target(tx, chat, node, &key)? else {
         return Ok(None);
     };
+    let poll_edit = poll_creation::valid(&edit.replacement);
+    let mut checked_poll_parent = false;
+    if poll_edit
+        && (node.get_attr("edit").and_then(|v| v.as_text()) != Some("1")
+            || node
+                .get_attr("id")
+                .and_then(|v| v.as_text())
+                .is_none_or(|id| id == target.id.as_str() || MessageId::new(id).is_err())
+            || super::abprops::property_value_in_write(tx, 0x6136)?.unwrap_or_default() < 2)
+    {
+        return Ok(Some(unsupported_event(update_key)));
+    }
     let outbox = crate::outbox::Outbox::new("comparison-driver", crate::profile::Limits::default());
     let parent = if let Some(entry) = outbox.by_wire_id_in_write(tx, &target.id)? {
         if !authenticated_direct_chat(tx, chat, entry.intent.chat.jid())? {
@@ -1653,6 +1665,15 @@ fn own_device_edit(
             let Some(plain) = super::own_device::payload(&wrapped, &record.chat) else {
                 return Ok(None);
             };
+            if poll_edit {
+                let Some(time) = stanza_timestamp(node) else {
+                    return Ok(Some(unsupported_event(update_key)));
+                };
+                if poll_creation::question_edit(&plain, &edit.replacement, time.0).is_none() {
+                    return Ok(Some(unsupported_event(update_key)));
+                }
+                checked_poll_parent = true;
+            }
             let parent_node = Node::new("message")
                 .attr("from", record.chat.clone())
                 .attr("id", target.id.as_str());
@@ -1699,7 +1720,16 @@ fn own_device_edit(
         .map(|labels| (labels.kind, labels.caption));
     #[cfg(not(feature = "experimental-registration-https"))]
     let media_caption: Option<(i32, Option<String>)> = None;
-    let edited_media = if let Some((edit_kind, new_caption)) = media_caption {
+    let edited_media = if poll_edit {
+        // 16C.A00 0b12..0b1c. Own edits bypass the ordinary peer edit window.
+        if stanza_timestamp(node).is_none()
+            || (!checked_poll_parent
+                && !poll_creation::local_question_edit(&parent, &edit.replacement))
+        {
+            return Ok(Some(unsupported_event(update_key)));
+        }
+        None
+    } else if let Some((edit_kind, new_caption)) = media_caption {
         let Some(parent_kind) = parent_kind else {
             return Ok(None);
         };
@@ -3542,6 +3572,7 @@ mod tests {
             "alias_only",
             "foreign",
             "poll",
+            "poll_edit",
             "unloaded",
         ] {
             let dir = tempfile::tempdir().unwrap();
@@ -3593,7 +3624,7 @@ mod tests {
                             "fixture",
                             crate::profile::Limits::default(),
                         );
-                        let content = if case == "poll" {
+                        let content = if matches!(case, "poll" | "poll_edit") {
                             MessageContent::Poll {
                                 name: "poll".into(),
                                 options: vec!["a".into(), "b".into()],
@@ -3621,7 +3652,37 @@ mod tests {
                 .unwrap();
             // Protocol key P; its embedded fromMe=false cannot reclassify an own-device edit.
             let payload = b"\x62\x0e\x0a\x05\x10\x00\x1a\x01P\x10\x0e\x72\x03\x0a\x01x";
+            let mut poll_edit = Vec::new();
+            let payload: &[u8] = if case == "poll_edit" {
+                use crate::transport::{abprops, actions, polls};
+                let action = abprops::queue(&store).unwrap();
+                actions::reserve_pending(&store).unwrap();
+                let prop = Node::new("prop")
+                    .attr("config_code", "24886")
+                    .attr("config_value", "2");
+                let props = Node::new("props").attr("hash", "h").children(vec![prop]);
+                assert!(
+                    actions::record_reply(
+                        &store,
+                        &Node::new("iq")
+                            .attr("id", action)
+                            .attr("type", "result")
+                            .children(vec![props])
+                    )
+                    .unwrap()
+                );
+                let replacement =
+                    polls::creation_payload("Updated", &["a".into(), "b".into()], 1, [8; 32])
+                        .unwrap();
+                let mut protocol = payload[2..11].to_vec();
+                prost::encoding::bytes::encode(14, &replacement, &mut protocol);
+                prost::encoding::bytes::encode(12, &protocol, &mut poll_edit);
+                &poll_edit
+            } else {
+                payload
+            };
             let node = Node::new("message")
+                .attr("t", "123")
                 .attr("from", own.with_device(4))
                 .attr("recipient", chat.clone())
                 .attr("id", "EDIT")
@@ -3652,7 +3713,7 @@ mod tests {
                 })
                 .unwrap();
             match (case, event) {
-                ("same" | "mapped", Some(SyncEvent::MessageUpdated(update))) => {
+                ("same" | "mapped" | "poll_edit", Some(SyncEvent::MessageUpdated(update))) => {
                     assert_eq!(update.key.chat.jid(), &original);
                     assert_eq!(update.key.direction, Direction::Outgoing);
                     assert!(update.key.sender.is_none());

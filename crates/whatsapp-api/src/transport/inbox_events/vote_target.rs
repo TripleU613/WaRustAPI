@@ -174,6 +174,78 @@ impl PendingEdit {
     }
 }
 
+/// Own-device copies keep their sender timestamp ordering in own_device_edit.
+/// Only a committed event reaches this function, inside the session transaction.
+pub(in crate::transport) fn record_own(
+    tx: &mut super::WriteTx<'_>,
+    node: &super::Node,
+    key: &[u8],
+    event: &super::SyncEvent,
+) -> crate::Result<()> {
+    use super::{MessageContent, SyncEvent, Table};
+    use crate::model::message::MessageChange;
+    let (content, target) = match event {
+        SyncEvent::NewMessage(m) => (&m.content, None),
+        SyncEvent::MessageUpdated(u) => match &u.change {
+            MessageChange::Edited(c) => (c.as_ref(), Some(&u.key)),
+            _ => return Ok(()),
+        },
+        _ => return Ok(()),
+    };
+    let name = match content {
+        MessageContent::Poll { name, .. } => name,
+        MessageContent::AndroidPoll { poll, .. } => &poll.name,
+        _ => return Ok(()),
+    };
+    let Some(target) = target else {
+        if !name.is_empty()
+            && super::super::abprops::property_value_in_write(tx, 0x7b68)? == Some(1)
+            && let Some(mut row) = tx.get_json::<serde_json::Value>(Table::Checkpoints, key, 1)?
+        {
+            row["poll_name_history"] = serde_json::json!({"":polls::option_hash(name)});
+            tx.put_json(Table::Checkpoints, key, 1, &row)?;
+        }
+        return Ok(());
+    };
+    let id = node
+        .get_attr("id")
+        .and_then(|v| v.as_text())
+        .ok_or_else(|| crate::Error::invalid("poll", "missing own edit ID"))?;
+    let local = format!("poll-secret:{}", target.id.as_str());
+    let (parent, mut row) = if let Some(saved) =
+        tx.get_json::<serde_json::Value>(Table::Checkpoints, local.as_bytes(), 1)?
+    {
+        let Some(chat) = polls::saved_chat(&saved)? else {
+            return Ok(());
+        };
+        if !super::authenticated_direct_chat(tx, target.chat.jid(), &chat)? {
+            return Ok(());
+        }
+        (local, saved)
+    } else {
+        let Some(record) =
+            super::super::own_device::record_in(tx, target.chat.jid(), target.id.as_str())?
+        else {
+            return Ok(());
+        };
+        let Some(saved) = record.saved else {
+            return Ok(());
+        };
+        (record.key, saved)
+    };
+    let hash = polls::option_hash(name);
+    if let Some(history) = row.get_mut("poll_name_history") {
+        let entries = history
+            .as_object_mut()
+            .ok_or_else(|| crate::Error::invalid("poll", "invalid own question history"))?;
+        if entries.contains_key("") {
+            entries.entry(id).or_insert_with(|| serde_json::json!(hash));
+        }
+    }
+    row["poll_edit"] = serde_json::json!({"id":id,"hash":hash});
+    tx.put_json(Table::Checkpoints, parent.as_bytes(), 1, &row)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

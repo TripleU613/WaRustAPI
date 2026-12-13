@@ -784,7 +784,12 @@ pub(super) fn prepare_vote(
                 selectable,
                 creator,
                 None,
-                own["name"].as_str().map(str::to_owned),
+                // Dji.AET 0126..014e skips an unconfirmed own edit.
+                // A synchronized copy alone cannot prove edit acceptance.
+                own["name"]
+                    .as_str()
+                    .filter(|_| own.get("poll_edit").is_none())
+                    .map(str::to_owned),
             )
         };
     // F1F.A05 -> DwT.A00 -> Dji.AET 0034..0058. Use one confirmed
@@ -1628,19 +1633,18 @@ let mut current = outbox()
             super::send_versions::capture_in(tx, self.local_id, std::slice::from_ref(peer))?;
             if let Some((secret, options, name)) = &poll_secret {
                 let (own_pn, own_lid) = login_identity(tx, account)?;
-                tx.put_json(
-                    Table::Checkpoints,
-                    format!("poll-secret:{wire_id}").as_bytes(),
-                    1,
-                    &serde_json::json!({
-                        "secret": secret,
-                        "options": options,
-                        "name": name,
-                        "chat": peer.to_non_ad().to_string(),
-                        "creator_pn": own_pn.map(|j| j.to_string()),
-                        "creator_lid": own_lid.map(|j| j.to_string()),
-                    }),
-                )?;
+                let mut saved = serde_json::json!({
+                    "secret": secret,
+                    "options": options,
+                    "name": name,
+                    "chat": peer.to_non_ad().to_string(),
+                    "creator_pn": own_pn.map(|j| j.to_string()),
+                    "creator_lid": own_lid.map(|j| j.to_string()),
+                });
+                if !name.is_empty() && super::abprops::property_value_in_write(tx, 0x7b68)? == Some(1) {
+                    saved["poll_name_history"] = serde_json::json!({"":super::polls::option_hash(name)});
+                }
+                tx.put_json(Table::Checkpoints, format!("poll-secret:{wire_id}").as_bytes(), 1, &saved)?;
             }
             // A peer that cannot decrypt asks for this exact message again
             // (retry_answer); the stanza alone holds only old ciphertext.
