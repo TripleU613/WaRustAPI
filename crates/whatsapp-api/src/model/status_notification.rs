@@ -183,6 +183,10 @@ pub enum StatusAudienceKind {
 /// Private status audience description supplied by the sender.
 #[derive(Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct StatusAudience {
+    /// Whether the Android list metadata branch applies at projection time.
+    /// Absent for older journal entries. Never confers access.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub list_metadata_applied: Option<bool>,
     /// Audience category.
     pub kind: StatusAudienceKind,
     /// Optional list name.

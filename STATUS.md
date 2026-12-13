@@ -1,3 +1,5 @@
+**Status audience metadata (2026-12-13, offline).** Journal events record the local list metadata decision alongside the sender’s audience declaration. [APK evidence and limits](docs/protocol/status-context.md#list-metadata-setting).
+
 **Local status index (2026-12-13, offline).** Repeated own-status lookups reuse the open store’s index and recheck the selected post. [Measurement and invalidation](docs/protocol/status-notifications.md#own-status-index).
 
 **Own status references (2026-12-13, offline).** Notifications and quoted answers can link to a unique acknowledged local status post. [Lookup and limits](docs/protocol/status-notifications.md#own-status-lookup).

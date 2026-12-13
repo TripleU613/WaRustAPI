@@ -8763,6 +8763,10 @@
                   "org_id"
                 ],
                 "properties": {
+                  "list_metadata_applied": {
+                    "type": "boolean",
+                    "description": "Local projection of Android list metadata handling at publication. True only for Close Friends or Custom List with settled property 18020 equal to one. Older events may omit it. No membership or access is implied."
+                  },
                   "kind": {
                     "enum": [
                       "Unknown",

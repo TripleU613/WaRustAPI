@@ -30,6 +30,7 @@ pub(super) fn decode(raw: &[u8]) -> Option<Box<StatusContext>> {
     let audience = field(raw, 69)
         .and_then(|data| Audience::decode(data).ok())
         .map(|v| StatusAudience {
+            list_metadata_applied: None,
             // EB9.forNumber. Preserve wire declarations independently of UI gate 0x4664.
             kind: match v.kind {
                 1 => StatusAudienceKind::CloseFriends,
@@ -57,6 +58,24 @@ pub(super) fn decode(raw: &[u8]) -> Option<Box<StatusContext>> {
     }))
 }
 
+// Android 2.26.43.72 F2g.A05 27ac..282e and EfR.A01 054e..05ce.
+// 08Y.A0M 1282..1294 registers false for 0x4664.
+pub(super) fn apply_audience(
+    tx: &crate::store::WriteTx<'_>,
+    context: Option<&mut StatusContext>,
+) -> crate::Result<()> {
+    let Some(audience) = context.and_then(|c| c.audience.as_mut()) else {
+        return Ok(());
+    };
+    let list = matches!(
+        audience.kind,
+        StatusAudienceKind::CloseFriends | StatusAudienceKind::CustomList
+    );
+    audience.list_metadata_applied =
+        Some(list && crate::transport::abprops::property_value_in_write(tx, 0x4664)? == Some(1));
+    Ok(())
+}
+
 #[cfg(test)]
 mod tests {
     use super::super::{
@@ -74,6 +93,94 @@ mod tests {
     fn body(ctx: &[u8]) -> Vec<u8> {
         nested(6, &[b"\x0a\x01X".as_slice(), &nested(17, ctx)].concat())
     }
+    #[test]
+    fn status_audience_uses_settled_list_setting_at_publication() {
+        use crate::{
+            binary::Node,
+            model::ids::{AccountId, EventCursor},
+            store::{ConsumerId, MasterKey, OpenOptions, ProtocolStore, StaticKeySource},
+            transport::{abprops, actions},
+        };
+        let dir = tempfile::tempdir().unwrap();
+        let open = |create| {
+            ProtocolStore::open(OpenOptions {
+                path: dir.path().join("audience.redb"),
+                account_id: AccountId::new("test").unwrap(),
+                key_source: std::sync::Arc::new(StaticKeySource::new(MasterKey::from_bytes(
+                    [3; 32],
+                ))),
+                create,
+            })
+            .unwrap()
+        };
+        let store = open(true);
+        let publish = |id: &str, kind: u8| {
+            let status = group_node()
+                .attr("from", "status@broadcast")
+                .attr("id", id.to_owned());
+            let audience = Audience {
+                kind: i32::from(kind),
+                name: Some("list".into()),
+                emoji: Some("E".into()),
+                org: None,
+            };
+            let payload = body(&nested(69, &audience.encode_to_vec()));
+            store
+                .write(|tx| super::super::publish(tx, id.as_bytes(), &status, &payload))
+                .unwrap();
+        };
+        let settle = |id: String, value: &str| {
+            actions::reserve_pending(&store).unwrap();
+            let prop = Node::new("prop")
+                .attr("config_code", "18020")
+                .attr("config_value", value.to_owned());
+            let props = Node::new("props").attr("hash", "h").children(vec![prop]);
+            assert!(
+                actions::record_reply(
+                    &store,
+                    &Node::new("iq")
+                        .attr("type", "result")
+                        .attr("id", id)
+                        .children(vec![props])
+                )
+                .unwrap()
+            );
+        };
+        let id = abprops::queue(&store).unwrap();
+        publish("pending", 2);
+        settle(id, "1");
+        publish("custom", 2);
+        publish("close", 1);
+        publish("org", 3);
+        publish("unknown", 44);
+        settle(abprops::queue_forced(&store).unwrap().unwrap(), "0");
+        publish("disabled", 2);
+        drop(store);
+        let batch = open(false)
+            .read_events(&ConsumerId::new("test").unwrap(), EventCursor::START, 30)
+            .unwrap();
+        let decisions: Vec<_> = batch
+            .events
+            .iter()
+            .filter_map(|e| {
+                let SyncEvent::NewMessage(m) = &e.event else {
+                    return None;
+                };
+                let a = m
+                    .status_context
+                    .as_ref()
+                    .unwrap()
+                    .audience
+                    .as_ref()
+                    .unwrap();
+                assert_eq!(a.list_name.as_deref(), Some("list"));
+                assert_eq!(a.list_emoji.as_deref(), Some("E"));
+                Some(a.list_metadata_applied.unwrap())
+            })
+            .collect();
+        assert_eq!(decisions, [false, true, true, false, false, false]);
+    }
+
     #[test]
     fn styled_status_preserves_context_in_either_order() {
         let status = group_node().attr("from", "status@broadcast");

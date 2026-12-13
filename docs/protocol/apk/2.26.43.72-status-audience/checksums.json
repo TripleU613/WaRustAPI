@@ -1,0 +1,26 @@
+{
+  "audience-default.txt": {
+    "bytes": 359082,
+    "sha256": "a51951a72a9f1c6b3c56330bf76ccf059aeb5c7ff573415d1e5968f121eecf3b"
+  },
+  "audience-setting.txt": {
+    "bytes": 671,
+    "sha256": "fe8d6c7e74cdda875660f0931b7a2d02b16a682cc4c2cfde5445197787dfe85f"
+  },
+  "inventory.json": {
+    "bytes": 2741,
+    "sha256": "362fcbfe5a062331bf8c4ee4c0eb6b616ee57b7a34d020c1a8b631aa9740a13a"
+  },
+  "manifest.json": {
+    "bytes": 1000,
+    "sha256": "af9eafff8b7060c2d4513d4adb98ec0d35c98c8b86dcf2b4ab47a31ae8fd25ef"
+  },
+  "targets.json": {
+    "bytes": 695,
+    "sha256": "102e9957c6428eed71d6f8aefc57b6eaaaa261bf6adf733a7d69b09c859ebed4"
+  },
+  "tokens.json": {
+    "bytes": 23020,
+    "sha256": "eb23b56ce46354e68e6c09f38d69e568e8c3a7c012bc02450e15454531cb002a"
+  }
+}
