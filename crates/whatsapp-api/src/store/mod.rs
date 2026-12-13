@@ -11,6 +11,7 @@
 
 pub mod envelope;
 pub mod keys;
+pub mod poll;
 pub mod preview;
 
 use std::fmt;

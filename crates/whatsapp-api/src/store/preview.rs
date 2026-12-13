@@ -66,7 +66,7 @@ pub enum PreviewSave {
 }
 
 impl PreviewKey {
-    fn key(self, store: &super::ProtocolStore) -> Result<Vec<u8>> {
+    pub(super) fn key(self, store: &super::ProtocolStore) -> Result<Vec<u8>> {
         let (column, id) = match self {
             Self::Jid(id) => ("jid", id),
             Self::AccountJid(id) => ("account", id),

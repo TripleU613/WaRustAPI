@@ -2,7 +2,7 @@
 use super::PollAddition;
 
 /// Android F1C.A02 distinguishes originals from pending and timestamped additions.
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
 pub enum PollOptionSource {
     /// Both A07 and A06 absent.
     Original,

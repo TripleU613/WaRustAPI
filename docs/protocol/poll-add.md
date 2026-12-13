@@ -224,3 +224,30 @@ Tests exercise rollback, reopening, cross-key isolation and plaintext markers.
 **Unknown** live observer ordering and runtime predicate values. Full chat
 creation, hidden-column changes, row-ID migration and automatic poll
 reconciliation remain outside this checkpoint operation.
+
+## Stored poll reconciliation
+
+**Confirmed** on Android 2.26.43.72. The [FZp.Cw9 decision](#option-acknowledgement)
+and [FZp.A04 cleanup](#rejected-and-displaced-poll-options) determine which
+option, vote and child rows change. For legacy reason 16, [0wZ.A0Y](apk/2.26.43.72-message-preview/delete-main.txt)
+00fe..0110 leaves flag 4 clear. Its split branch at 0192..01c2 applies the
+last message before the alternate display message. Consequently the second
+timestamp wins when both loads succeed. Hiding uses the [single replacement](#hidden-message-preview).
+
+**Offline** PollCheckpoint::seed stores the complete supplied poll once.
+The key blinds the chat key and a serialized creator and parent ID pair.
+Order, duplicate vote references, pending children and nullable modes survive
+reopen. PollReconciliation::apply reads the current poll inside a write
+transaction. Pass validated proposal and acknowledgement data, current
+available rows excluding earlier deletions, the prior chat checkpoint and
+a local replacement lookup. Propagate errors from the write closure to abort.
+A changed preview rejects a fresh mutation. Already resolved and missing
+children return before any preview lookup or write. The encrypted checkpoint
+records child modes for this poll only. Read the committed preview separately.
+
+The restart test covers a winning displacement on each property branch and
+a capacity rejection. It forces rollback, checks replay and inspects raw
+database bytes for fixture labels and identifiers. Atomicity across the two
+checkpoints is a Rust guarantee. **Unknown** whether Android uses the same
+transaction boundary. The library still needs a caller to seed rows and
+deliver acknowledgements. Live observer delivery remains unverified.

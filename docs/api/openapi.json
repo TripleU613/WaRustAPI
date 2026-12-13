@@ -1757,6 +1757,34 @@
   },
   "x-library-capabilities": [
     {
+      "symbol": "whatsapp_api::store::poll::PollCheckpoint::seed",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Store a complete poll option snapshot, both vote reference lists and child modes once. Returns false for an existing chat, creator and parent ID."
+    },
+    {
+      "symbol": "whatsapp_api::store::poll::PollCheckpoint::read",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Read the optional encrypted checkpoint for the proposal parent, scoped to the chat and creator."
+    },
+    {
+      "symbol": "whatsapp_api::store::poll::PollCheckpoint::snapshot",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Reconstruct borrowed ordered option rows and both vote reference lists. The checkpoint exposes persisted child modes."
+    },
+    {
+      "symbol": "whatsapp_api::store::poll::PollReconciliation::apply",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Reconcile a validated acknowledgement against the stored poll, applying child cleanup and preview updates in the same write transaction. Inputs include ack, limit, displacement_property, prior preview, query and replacement lookup. Returns the decision and visibility effect. Propagate errors to abort."
+    },
+    {
       "symbol": "whatsapp_api::store::preview::PreviewKey::read",
       "x-cli": null,
       "x-transport": ["library"],

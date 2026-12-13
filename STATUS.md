@@ -1,4 +1,6 @@
-**Encrypted chat previews (2026-12-13, offline).** Library transactions can store and reopen the six preview columns. Missing rows require creation facts. Automatic inbox and poll writes remain pending. [Evidence](docs/protocol/poll-add.md#encrypted-preview-checkpoints)
+**Poll transactions (2026-12-13, offline).** The library reconciles stored option rows, vote references, child modes and matching chat previews in one encrypted transaction. Live ingestion and observers remain pending. [Evidence](docs/protocol/poll-add.md#stored-poll-reconciliation)
+
+**Encrypted chat previews (2026-12-13, offline).** Library transactions can store and reopen the six preview columns. Missing rows require creation facts. Automatic inbox writes remain pending. [Evidence](docs/protocol/poll-add.md#encrypted-preview-checkpoints)
 
 **Chat preview writes (2026-12-13, offline).** Hidden poll options now produce all six Android chat column values from a prior snapshot and a message lookup. [Evidence](docs/protocol/poll-add.md#chat-preview-write)
 

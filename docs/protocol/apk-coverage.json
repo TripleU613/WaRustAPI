@@ -235,7 +235,7 @@
     },
     "missing": [],
     "scope": "crates/whatsapp-api/src/**/*.rs excluding generated proto code",
-    "total": 217,
+    "total": 219,
     "uncited": [
       "crates/whatsapp-api/src/binary/mod.rs",
       "crates/whatsapp-api/src/capabilities.rs",
@@ -282,6 +282,8 @@
       "crates/whatsapp-api/src/store/envelope.rs",
       "crates/whatsapp-api/src/store/keys.rs",
       "crates/whatsapp-api/src/store/mod.rs",
+      "crates/whatsapp-api/src/store/poll.rs",
+      "crates/whatsapp-api/src/store/poll/tests.rs",
       "crates/whatsapp-api/src/sync.rs",
       "crates/whatsapp-api/src/transport/about.rs",
       "crates/whatsapp-api/src/transport/account_authority.rs",
