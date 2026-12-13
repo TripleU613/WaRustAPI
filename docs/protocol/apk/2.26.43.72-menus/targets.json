@@ -1,4 +1,94 @@
 {
+  "button-menu-bnt": {
+    "class": "LX/BNt;",
+    "file": "button-BNt.txt",
+    "method_filter": "dynamicMethod",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/buttons.rs",
+      "crates/whatsapp-api/src/model/menu.rs"
+    ]
+  },
+  "button-menu-bo4": {
+    "class": "LX/BO4;",
+    "file": "button-BO4.txt",
+    "method_filter": "dynamicMethod",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/buttons.rs",
+      "crates/whatsapp-api/src/model/menu.rs"
+    ]
+  },
+  "button-menu-boo": {
+    "class": "LX/BOO;",
+    "file": "button-BOO.txt",
+    "method_filter": "dynamicMethod",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/buttons.rs",
+      "crates/whatsapp-api/src/model/menu.rs"
+    ]
+  },
+  "button-menu-box": {
+    "class": "LX/BOX;",
+    "file": "button-BOX.txt",
+    "method_filter": "dynamicMethod",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/buttons.rs",
+      "crates/whatsapp-api/src/model/menu.rs"
+    ]
+  },
+  "button-menu-bto-enum": {
+    "class": "LX/BtO;",
+    "file": "button-BtO-enum.txt",
+    "method_filter": "forNumber",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/buttons.rs",
+      "crates/whatsapp-api/src/model/menu.rs"
+    ]
+  },
+  "button-menu-bto-values": {
+    "class": "LX/BtO;",
+    "file": "button-BtO-values.txt",
+    "method_filter": "<clinit>",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/buttons.rs",
+      "crates/whatsapp-api/src/model/menu.rs"
+    ]
+  },
+  "button-menu-ec4-enum": {
+    "class": "LX/EC4;",
+    "file": "button-EC4-enum.txt",
+    "method_filter": "forNumber",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/buttons.rs",
+      "crates/whatsapp-api/src/model/menu.rs"
+    ]
+  },
+  "button-menu-ec4-values": {
+    "class": "LX/EC4;",
+    "file": "button-EC4-values.txt",
+    "method_filter": "<clinit>",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/buttons.rs",
+      "crates/whatsapp-api/src/model/menu.rs"
+    ]
+  },
+  "button-menu-reader": {
+    "class": "LX/Cf3;",
+    "file": "button-reader.txt",
+    "method_filter": "CR7",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/buttons.rs",
+      "crates/whatsapp-api/src/model/menu.rs"
+    ]
+  },
   "list-menu-bnv": {
     "class": "LX/BNv;",
     "file": "BNv.txt",

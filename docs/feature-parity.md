@@ -49,6 +49,7 @@ store inspections ([HTTP API parity](#http-api-parity)). Every other operation i
 
 | Feature | State | CLI | Evidence | Blockers / next |
 |---|---|---|---|---|
+| Button menus | structural receive for direct, group and held own-device copies offline | `events` | [button menus](protocol/button-menus.md) | Flow-specific dispatch, media retrieval, forwarding exceptions, sending and handset behavior |
 | Single-select and product menus | direct, group and held own-device receive offline | `events` | [list menus](protocol/list-menus.md) | Runtime limits, reply matching, sending and handset behavior |
 | Template, list, button and native flow replies | direct, group and held own-device receive offline | `events` | [selection replies](protocol/selection-replies.md) | Runtime limits, parent validation, sending and handset behavior |
 | Location requests and cancellations | requests, direct cancellation keys and own copies offline | `events` | [location](protocol/location.md#requests-and-cancellations) | Stored parent matching, sending and handset behavior |

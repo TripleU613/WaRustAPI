@@ -1,0 +1,24 @@
+# class: LX/EC4;
+# extends: Ljava/lang/Enum;
+
+.method public forNumber(LI)  # .registers 1
+    # full signature: LX/EC4;->forNumber(I)LX/EC4;
+    0000..0006  packed-switch  v0, payload@0x34, cases=[0:@0xa, 1:@0x10, 2:@0x16, 3:@0x1c, 4:@0x22, 5:@0x28, 6:@0x2e], default@0x6
+    0006..0008  const/4  v0, #0x0
+    0008..000a  return-object  v0
+    000a..000e  sget-object  v0, LX/EC4;->A06:LX/EC4;
+    000e..0010  return-object  v0
+    0010..0014  sget-object  v0, LX/EC4;->A02:LX/EC4;
+    0014..0016  return-object  v0
+    0016..001a  sget-object  v0, LX/EC4;->A05:LX/EC4;
+    001a..001c  return-object  v0
+    001c..0020  sget-object  v0, LX/EC4;->A01:LX/EC4;
+    0020..0022  return-object  v0
+    0022..0026  sget-object  v0, LX/EC4;->A03:LX/EC4;
+    0026..0028  return-object  v0
+    0028..002c  sget-object  v0, LX/EC4;->A07:LX/EC4;
+    002c..002e  return-object  v0
+    002e..0032  sget-object  v0, LX/EC4;->A04:LX/EC4;
+    0032..0034  return-object  v0
+    0034..0058  packed-switch-payload  size=7
+.end method

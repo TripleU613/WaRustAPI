@@ -1,3 +1,5 @@
+**Button menus (2026-12-12, offline).** Private events retain ordered response and native flow options, text and pin headers, and ordinary attachment kinds. Flow actions never execute. [Limits and tests](docs/protocol/button-menus.md).
+
 **List menus (2026-12-12, offline).** Private events retain single-select rows and product lists in wire order across direct, group and held own-device messages. [Validation and limits](docs/protocol/list-menus.md).
 
 **Native flow responses (2026-12-12, offline).** Private selection events retain body, format, name, version and opaque parameter text. Incoming and synchronized versions follow separate rules. A call permission response is recorded without granting permission. [Trace](docs/protocol/selection-replies.md#native-flow-responses).

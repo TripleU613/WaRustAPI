@@ -86,3 +86,57 @@ pub struct ProductSection {
     /// Product IDs in wire order.
     pub ids: Vec<String>,
 }
+
+/// Interactive button menu. No selection or action is implied.
+#[derive(Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct ButtonMenu {
+    /// Header content or attachment kind.
+    pub header: ButtonHeader,
+    /// Main body.
+    pub text: String,
+    /// Footer, empty when absent.
+    pub footer: String,
+    /// Options in sender order.
+    pub buttons: Vec<MenuButton>,
+}
+/// Embedded media is identified only by kind.
+#[derive(Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub enum ButtonHeader {
+    /// No header.
+    Empty,
+    /// Plain header label.
+    Text(String),
+    /// Document attachment.
+    Document,
+    /// Ordinary image.
+    Image,
+    /// Ordinary video.
+    Video,
+    /// Static pin.
+    Location(Box<super::message::LocationPin>),
+}
+/// Untrusted option data, never executed.
+#[derive(Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub enum MenuButton {
+    /// Ordinary selection.
+    Response {
+        /// Option ID.
+        id: String,
+        /// Display label.
+        text: String,
+    },
+    /// Structural native-flow data. Runtime support is unknown.
+    NativeFlow {
+        /// Option ID, empty by default.
+        id: String,
+        /// Display label, empty by default.
+        text: String,
+        /// Claimed flow name.
+        name: String,
+        /// Unparsed sender data.
+        params_json: String,
+    },
+}
+private_debug!(ButtonMenu);
+private_debug!(ButtonHeader);
+private_debug!(MenuButton);

@@ -1,0 +1,60 @@
+# Android button menu receive
+
+**Confirmed static, APK 2.26.43.72** (264307238,
+[manifest](apk/2.26.43.72-menus/manifest.json)).
+[DiW root 42](apk/2.26.43.72-contact-cards/fields.txt) is the menu.
+The [button reply](selection-replies.md) uses a separate root.
+[Cf3.CR7](apk/2.26.43.72-menus/button-reader.txt) reads BOX at 0152.
+Its ordinary validation path starts at 0322.
+
+[BOX.dynamicMethod](apk/2.26.43.72-menus/button-BOX.txt) at 00ba
+declares a header oneof 1–5, content 6, footer 7, context 8, repeated
+buttons 9 and header type 10. The reader requires content and a nonempty
+button list at 0322..0352. [B1x.A00](apk/2.26.43.72-menus/length.txt)
+checks string length. Whitespace is preserved.
+
+## Options
+
+[BOO](apk/2.26.43.72-menus/BOO.fields.txt) has ID, label, type and
+native flow data. At 0372..0396 the reader checks a present ID against
+256 Java UTF-16 units. [BtO.forNumber](apk/2.26.43.72-menus/button-BtO-enum.txt)
+and [its constants](apk/2.26.43.72-menus/button-BtO-values.txt)
+identify response 1 and native flow 2. At 03f0..0426 a response requires
+nonempty [display text](apk/2.26.43.72-menus/BNt.fields.txt) and ID.
+At 03b2..03f0 a flow needs a nonempty
+[name](apk/2.26.43.72-menus/BO4.fields.txt).
+Unknown types reach the fallback at 01ce. At 01da the reader increments
+a counter for native flows only. More than two reaches fallback at 0428.
+At 01e2..031e Android additionally consults a runtime handler map, the
+header and handler-specific parameters. Passing structural checks alone
+does not establish native support.
+
+## Headers
+
+[EC4](apk/2.26.43.72-menus/button-EC4-enum.txt) and
+[its initializer](apk/2.26.43.72-menus/button-EC4-values.txt)
+distinguish empty 1 and text 2 from document 3, image 4, video 5 and
+location 6. Cf3 at 09c2..0b8c pairs each nonempty type with the
+corresponding header case. At 0b2e it calls the same Eem.A01 used for
+[static map pins](location.md). The [document](apk/2.26.43.72-menus/Di0.fields.txt),
+[image](apk/2.26.43.72-menus/DiL.fields.txt) and
+[video](apk/2.26.43.72-menus/DiM.fields.txt) descriptors put context at
+17, with image and video view-once flags at 25 and 20 respectively.
+
+**Implemented offline.** Full private events preserve ordered structural
+options and opaque parameter strings. Debug and summary output omit menu
+contents. Attachment headers report kind only. No media keys enter the
+menu event. Rust leaves view-once headers, inconsistent header cases,
+conflicting quotes, mixed roots and expired content opaque. Local policy
+uses the shorter of two supplied expiration durations. No option executes.
+Outbox submission refuses this receive-only form.
+
+**Inferred.** The [Exh.A01 wrapper](apk/2.26.43.72-contact-cards/Exh.txt)
+applies to held own-device copies. A synthetic encrypted literal tests
+the response ID, label, outgoing attribution and duplicate suppression.
+Other tests cover group quotes, header kinds, UTF-16 boundaries, malformed
+options and expiry. The fixture media label is synthetic.
+
+**Unknown.** Forwarded validation exceptions at 0162..017a, runtime
+native-flow support, specialized transformations, attachment retrieval,
+parent matching, sending and live handset behavior remain unverified.

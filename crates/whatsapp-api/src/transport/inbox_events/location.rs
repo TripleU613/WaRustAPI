@@ -32,7 +32,7 @@ struct Snapshot {
 
 // DhQ.dynamicMethod descriptor at 00be. Eem.A01 reads the double defaults.
 #[derive(Message)]
-struct Pin {
+pub(super) struct Pin {
     #[prost(double, tag = "1")]
     latitude: f64,
     #[prost(double, tag = "2")]
@@ -89,21 +89,28 @@ pub(super) fn decode(
         ));
     }
     let p = envelope.pin?;
-    if p.live {
-        return None;
-    }
-    // Always select the checked Eem.A01 branch (property 0x96c5).
-    let pin = LocationPin {
-        latitude: p.latitude.try_into().ok()?,
-        longitude: p.longitude.try_into().ok()?,
-        name: label(p.name, 256),
-        address: label(p.address, 1024),
-        url: label(p.url, 8192),
-        // Eem.A01 0112..0146 drops failed previews without losing the pin.
-        thumbnail: p.thumbnail.try_into().ok(),
-    };
-    let (quoted, expiration) = p.context.unwrap_or_default().resolve(key, node, own)?;
+    let (pin, context) = p.project()?;
+    let (quoted, expiration) = context.unwrap_or_default().resolve(key, node, own)?;
     Some((MessageContent::Location { pin, quoted }, expiration))
+}
+impl Pin {
+    pub(super) fn project(self) -> Option<(LocationPin, Option<SharedContext>)> {
+        let p = self;
+        if p.live {
+            return None;
+        }
+        // Always select the checked Eem.A01 branch (property 0x96c5).
+        let pin = LocationPin {
+            latitude: p.latitude.try_into().ok()?,
+            longitude: p.longitude.try_into().ok()?,
+            name: label(p.name, 256),
+            address: label(p.address, 1024),
+            url: label(p.url, 8192),
+            // Eem.A01 0112..0146 drops failed previews without losing the pin.
+            thumbnail: p.thumbnail.try_into().ok(),
+        };
+        Some((pin, p.context))
+    }
 }
 
 #[cfg(test)]

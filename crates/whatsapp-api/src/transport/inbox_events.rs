@@ -15,6 +15,7 @@ use crate::{
     sync::SyncEvent,
 };
 use sha2::{Digest, Sha256};
+mod buttons;
 mod contact_cards;
 mod location;
 mod location_request;
@@ -637,6 +638,12 @@ fn project(
         let Ok(fields) = crate::signal::direct::payload_fields(payload) else {
             return unsupported();
         };
+        if fields.contains(&42) {
+            let Some(content) = buttons::decode(key, node, payload, &fields, own) else {
+                return unsupported();
+            };
+            return event_with_content(key, node, payload, Some(content), own);
+        }
         if fields.contains(&36) {
             let Some(content) = menu::decode(key, node, payload, &fields, own) else {
                 return unsupported();
