@@ -1302,6 +1302,105 @@ mod tests {
         }
     }
     #[test]
+    fn creator_edit_uses_retained_account_chat_and_poll_after_reopen() {
+        use crate::model::poll_results::{AndroidPollOption, PollEditError};
+        use crate::store::poll::{PollCheckpoint, PollEditCheck::*};
+        let dir = tempfile::tempdir().unwrap();
+        let db = store(&dir);
+        let me = Jid::parse(OTHER).unwrap();
+        let peer = Jid::parse(PEER).unwrap();
+        let creation = parent();
+        let key = format!("received-own:{PEER}:EVENT");
+        let mut sent = Vec::new();
+        prost::encoding::string::encode(1, &PEER.to_owned(), &mut sent);
+        prost::encoding::bytes::encode(2, &creation, &mut sent);
+        let mut wrapped = Vec::new();
+        prost::encoding::bytes::encode(31, &sent, &mut wrapped);
+        let header = db
+            .write(|tx| {
+                let n = Node::new("message")
+                    .attr("from", me.with_device(2))
+                    .attr("recipient", peer.clone())
+                    .attr("id", "EVENT");
+                tx.put_json(
+                    Table::Checkpoints,
+                    key.as_bytes(),
+                    1,
+                    &serde_json::json!({"status":"decrypted","protobuf":wrapped}),
+                )?;
+                let event = own_device_message(
+                    tx,
+                    key.as_bytes(),
+                    &peer,
+                    &n,
+                    &creation,
+                    std::slice::from_ref(&me),
+                )?
+                .unwrap();
+                tx.append_event(event)
+            })
+            .unwrap();
+        let kept = [AndroidPollOption {
+            name: "B".into(),
+            hash: None,
+            correct: false,
+        }];
+        let check = |db: &ProtocolStore, row: &crate::sync::EventEnvelope| {
+            db.read(|tx| PollCheckpoint::check_journal_edit(tx, row, &kept, 0))
+                .unwrap()
+        };
+        assert_eq!(check(&db, &header), UnresolvedCreator);
+        db.write(|tx| {
+            tx.put_json(
+                Table::Checkpoints,
+                b"login-identity",
+                1,
+                &serde_json::json!({"pn":OTHER,"lid":"67890@lid"}),
+            )
+        })
+        .unwrap();
+        assert_eq!(check(&db, &header), Refused(PollEditError::TooFewOptions));
+        db.write(|tx| {
+            assert!(publish(tx, b"child", &node(), &response(false, None))?);
+            Ok(())
+        })
+        .unwrap();
+        drop(db);
+        let db = store(&dir);
+        assert_eq!(check(&db, &header), Allowed);
+        let mut forged = header.clone();
+        forged.account_generation.0 += 1;
+        assert_eq!(check(&db, &forged), Stale);
+        let mut forged = header.clone();
+        let SyncEvent::NewMessage(m) = &mut forged.event else {
+            panic!()
+        };
+        m.key.chat =
+            crate::model::ChatId::from_jid(&Jid::parse("15555550200@s.whatsapp.net").unwrap())
+                .unwrap();
+        assert_eq!(check(&db, &forged), Stale);
+        let other = db.append_event(forged.event).unwrap();
+        assert_eq!(check(&db, &other), Refused(PollEditError::TooFewOptions));
+        let SyncEvent::NewMessage(m) = &header.event else {
+            panic!()
+        };
+        let SyncEvent::NewMessage(other_m) = &other.event else {
+            panic!()
+        };
+        db.write(|tx| {
+            for _ in 0..130 {
+                tx.append_event(SyncEvent::MessageDeleted(other_m.key.clone()))?;
+            }
+            Ok(())
+        })
+        .unwrap();
+        assert_eq!(check(&db, &header), Allowed);
+        db.append_event(SyncEvent::MessageDeleted(m.key.clone()))
+            .unwrap();
+        assert_eq!(check(&db, &header), Stale);
+    }
+
+    #[test]
     fn poll_add_own_copy_uses_account_actor_and_received_parent() {
         let dir = tempfile::tempdir().unwrap();
         let db = store(&dir);

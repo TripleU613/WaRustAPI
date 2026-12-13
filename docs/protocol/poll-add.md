@@ -460,3 +460,29 @@ synthetic outgoing direction. They cover stale order, changed hashes, a
 reused answer ID, an interleaved addition, contradictory proposed flags,
 a missing answer and ordinary text choices. **Unknown** live editing,
 transport admission and application of accepted edits.
+
+## Journal-bound creator edit check
+
+**Confirmed, Android 2.26.43.72.** [EYm.A00](apk/2.26.43.72-poll-creator-edit/rules.txt)
+0004..001c reads both ownership and options from the same original poll.
+The [sender](apk/2.26.43.72-poll-creator-edit/sender.txt) 019e..01de filters
+that poll's originals before applying the retention rules.
+
+**Inferred local binding.** PollCheckpoint::check_journal_edit re-reads an
+expected event in a single read transaction and compares the entire envelope.
+It checks account, generation, direction, chat and message identity. It scans
+later rows in pages of 128 for a replacement creation, edit, deletion, revoke
+or chat clear. It rejects stale selections. A trimmed cursor propagates the
+store error. Vote updates do not supersede a creation.
+
+For addable polls the current login checkpoint supplies the account's phone
+and logical identities. The lookup uses each identity with the saved chat,
+poll ID and generation. A missing identity or two matching checkpoints
+returns UnresolvedCreator. With one checkpoint the validator compares the
+original options before counting additions. With none it uses the saved
+originals alone. Only automatically maintained incoming additions participate.
+The caller still supplies successful new additions outside that snapshot.
+No cursor acknowledgement, edit, reservation or vote mutation occurs.
+
+**Unknown** native alias merging and live edit acceptance. The journal check
+cannot reconstruct additions absent from the local checkpoint.

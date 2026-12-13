@@ -1904,6 +1904,13 @@
       "description": "Reconcile an own acknowledgement including rejected pending rows and supplied PollMessageViews. Returns PollAckResult and Unchanged, Missing, LegacyDisplacement or Hidden with refresh_preview. LegacyDisplacement removes the supplied old row and cache entry and invalidates matching preview slots. Uses the supplied displacement property. No notification is sent."
     },
     {
+      "symbol": "whatsapp_api::store::poll::PollCheckpoint::check_journal_edit",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Read the expected creation and current automatic additions in one transaction. Validate retained choices and the supplied count of successful additions outside the checkpoint. PollEditCheck returns Allowed, Stale, UnresolvedCreator or Refused with a PollEditError. Trimmed cursors propagate store errors. No transmission or mutation."
+    },
+    {
       "symbol": "whatsapp_api::model::message::Message::check_poll_edit",
       "x-cli": null,
       "x-transport": ["library"],
