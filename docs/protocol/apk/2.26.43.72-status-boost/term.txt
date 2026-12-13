@@ -1,0 +1,87 @@
+# APK-derived structural disassembly: LX/HcJ;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A00(L) flags=0x12 registers=6
+  # full signature: LX/HcJ;->A00()LX/Gks;
+  0000..0004 op=54 iget-object v4, v5, LX/HcJ;->A02:Ljava/util/List;
+  0004..0008 op=52 iget v0, v5, LX/HcJ;->A01:I
+  0008..000e op=71 invoke-static {v4, v0}, LX/07Z;->A10(Ljava/util/List;I)Ljava/lang/Object;
+  000e..0010 op=0c move-result-object v1
+  0010..0014 op=62 sget-object v0, LX/GUi;->A00:LX/GUi;
+  0014..0018 op=33 if-ne v1, v0, +0x32
+  0018..001c op=52 iget v0, v5, LX/HcJ;->A00:I
+  001c..0020 op=d8 add-int/lit8 v1, v0, #0x1
+  0020..0024 op=59 iput v1, v5, LX/HcJ;->A00:I
+  0024..0028 op=13 const/16 v0, #0x20
+  0028..002c op=36 if-gt v1, v0, +0x20
+  002c..0030 op=52 iget v0, v5, LX/HcJ;->A01:I
+  0030..0034 op=d8 add-int/lit8 v0, v0, #0x1
+  0034..0038 op=59 iput v0, v5, LX/HcJ;->A01:I
+  0038..003e op=70 invoke-direct {v5}, LX/HcJ;->A00()LX/Gks;
+  003e..0040 op=0c move-result-object v0
+  0040..0044 op=22 new-instance v3, LX/GUZ;
+  0044..004a op=70 invoke-direct {v3, v0}, LX/GUZ;-><init>(LX/Gks;)V
+  004a..004e op=52 iget v0, v5, LX/HcJ;->A00:I
+  004e..0052 op=d8 add-int/lit8 v0, v0, #0xff (-1)
+  0052..0056 op=59 iput v0, v5, LX/HcJ;->A00:I
+  0056..0058 op=11 return-object v3
+  0058..005a op=0d move-exception v1
+  005a..005e op=52 iget v0, v5, LX/HcJ;->A00:I
+  005e..0062 op=d8 add-int/lit8 v0, v0, #0xff (-1)
+  0062..0066 op=59 iput v0, v5, LX/HcJ;->A00:I
+  0066..0068 op=27 throw v1
+  0068..006c op=1a const-string v1, "max parse depth exceeded"
+  006c..0070 op=22 new-instance v0, LX/Gik;
+  0070..0076 op=70 invoke-direct {v0, v1}, LX/Gik;-><init>(Ljava/lang/String;)V
+  0076..0078 op=27 throw v0
+  0078..007c op=52 iget v0, v5, LX/HcJ;->A01:I
+  007c..0082 op=71 invoke-static {v4, v0}, LX/07Z;->A10(Ljava/util/List;I)Ljava/lang/Object;
+  0082..0084 op=0c move-result-object v1
+  0084..0088 op=62 sget-object v0, LX/GUh;->A00:LX/GUh;
+  0088..008c op=33 if-ne v1, v0, +0x25
+  008c..0090 op=52 iget v0, v5, LX/HcJ;->A01:I
+  0090..0094 op=d8 add-int/lit8 v0, v0, #0x1
+  0094..0098 op=59 iput v0, v5, LX/HcJ;->A01:I
+  0098..009e op=71 invoke-static {v5}, LX/HcJ;->A01(LX/HcJ;)LX/Gks;
+  009e..00a0 op=0c move-result-object v3
+  00a0..00a4 op=52 iget v0, v5, LX/HcJ;->A01:I
+  00a4..00aa op=71 invoke-static {v4, v0}, LX/07Z;->A10(Ljava/util/List;I)Ljava/lang/Object;
+  00aa..00ac op=0c move-result-object v1
+  00ac..00b0 op=62 sget-object v0, LX/GUk;->A00:LX/GUk;
+  00b0..00b4 op=33 if-ne v1, v0, +0x9
+  00b4..00b8 op=52 iget v0, v5, LX/HcJ;->A01:I
+  00b8..00bc op=d8 add-int/lit8 v0, v0, #0x1
+  00bc..00c0 op=59 iput v0, v5, LX/HcJ;->A01:I
+  00c0..00c2 op=11 return-object v3
+  00c2..00c6 op=1a const-string v1, "expected ')'"
+  00c6..00ca op=22 new-instance v0, LX/Gik;
+  00ca..00d0 op=70 invoke-direct {v0, v1}, LX/Gik;-><init>(Ljava/lang/String;)V
+  00d0..00d2 op=27 throw v0
+  00d2..00d8 op=70 invoke-direct {v5}, LX/HcJ;->A02()LX/GkG;
+  00d8..00da op=0c move-result-object v2
+  00da..00de op=52 iget v0, v5, LX/HcJ;->A01:I
+  00de..00e4 op=71 invoke-static {v4, v0}, LX/07Z;->A10(Ljava/util/List;I)Ljava/lang/Object;
+  00e4..00e6 op=0c move-result-object v1
+  00e6..00ea op=1f check-cast v1, LX/GkF;
+  00ea..00ee op=20 instance-of v0, v1, LX/GUf;
+  00ee..00f2 op=38 if-eqz v0, +0x18
+  00f2..00f6 op=1f check-cast v1, LX/GUf;
+  00f6..00fa op=38 if-eqz v1, +0x14
+  00fa..00fe op=54 iget-object v1, v1, LX/GUf;->A00:Ljava/lang/Integer;
+  00fe..0102 op=52 iget v0, v5, LX/HcJ;->A01:I
+  0102..0106 op=d8 add-int/lit8 v0, v0, #0x1
+  0106..010a op=59 iput v0, v5, LX/HcJ;->A01:I
+  010a..0110 op=70 invoke-direct {v5}, LX/HcJ;->A02()LX/GkG;
+  0110..0112 op=0c move-result-object v0
+  0112..0116 op=22 new-instance v3, LX/GUc;
+  0116..011c op=70 invoke-direct {v3, v2, v0, v1}, LX/GUc;-><init>(LX/GkG;LX/GkG;Ljava/lang/Integer;)V
+  011c..011e op=11 return-object v3
+  011e..0122 op=1a const-string v1, "expected comparison operator"
+  0122..0126 op=22 new-instance v0, LX/Gik;
+  0126..012c op=70 invoke-direct {v0, v1}, LX/Gik;-><init>(Ljava/lang/String;)V
+  012c..012e op=27 throw v0
+  # exception table: 1 try range(s)
+  # catch <all> code_units 0016..0025 -> 002c
+.end method

@@ -1516,3 +1516,42 @@ to request this representation. Only a compact request adds
 Tests cover defaults on either side of a 64-bit boundary and a late
 incompatible tree. **Unknown.** The caller supplies the property decision.
 No live device selection or performance comparison has been established.
+
+## Status score adjustments
+
+**Confirmed, Android 2.26.43.72.** [I4h.CV0](apk/2.26.43.72-status-boost/apply.txt)
+01ae–0258 reads the combined model score and the numeric feature map. It
+looks up the [GuL.A02 setting](apk/2.26.43.72-status-boost/setting.txt)
+(34014) if either cross_post_source or cross_post_source_ig converts to
+integer 1, or groups_frequent_pos_v2 is present. Zero is a valid position
+for this check. The key mapping follows Ggz static assignments 0b32,
+0b5e and 0544 respectively.
+
+**Confirmed.** CV0 02fa–076a iterates JSON keys, caps accepted rules at
+32, skips nonfinite boost_value entries and limits each expression to
+500 UTF-16 units. The exception handlers return to the next key for
+malformed entries. [HQC](apk/2.26.43.72-status-boost/keys.txt) filters
+Ggz names by the categorical flag. [HcJ.A01](apk/2.26.43.72-status-boost/parse.txt)
+and [A00](apk/2.26.43.72-status-boost/term.txt) limit nesting to 32
+including the root. Parentheses group comparisons. Lowercase `not` binds
+more tightly than `and`, which binds more tightly than `or`. Operands
+are numeric feature names or signed decimals. Comparisons support
+`==`, `!=`, `<`, `<=`, `>` and `>=`.
+[Gks.A00](apk/2.26.43.72-status-boost/condition.txt) returns false for
+a missing operand even with inequality. Negating that result succeeds.
+CV0 02a8–02d8 sums matching values in iteration order. At 0770–07b0 it
+uses the adjusted score only for a nonzero adjustment and a finite result,
+retaining the original named predictions.
+
+**Local.** Both forest formats accept an optional JSON string in
+`boost_config`. For example, add this field to the forest object.
+
+```json
+{"boost_config":"{\"cross_post_source == 1\":{\"boost_value\":0.25}}"}
+```
+
+Rust parses the supplied string once per forest, preserving object order.
+Invalid JSON produces no adjustments. The reader uses standard JSON and
+decimal values. Android-specific lenient JSON syntax is unverified.
+**Unknown.** The production configuration, handset comparisons and
+subsequent presentation order remain open.

@@ -1,0 +1,75 @@
+# APK-derived structural disassembly: LX/HcJ;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A01(LL) flags=0x19 registers=7
+  # full signature: LX/HcJ;->A01(LX/HcJ;)LX/Gks;
+  0000..0004 op=52 iget v0, v6, LX/HcJ;->A00:I
+  0004..0008 op=d8 add-int/lit8 v1, v0, #0x1
+  0008..000c op=59 iput v1, v6, LX/HcJ;->A00:I
+  000c..0010 op=13 const/16 v0, #0x20
+  0010..0014 op=36 if-gt v1, v0, +0x6c
+  0014..001a op=70 invoke-direct {v6}, LX/HcJ;->A00()LX/Gks;
+  001a..001c op=0c move-result-object v3
+  001c..0020 op=54 iget-object v5, v6, LX/HcJ;->A02:Ljava/util/List;
+  0020..0024 op=52 iget v0, v6, LX/HcJ;->A01:I
+  0024..002a op=71 invoke-static {v5, v0}, LX/07Z;->A10(Ljava/util/List;I)Ljava/lang/Object;
+  002a..002c op=0c move-result-object v0
+  002c..0030 op=1f check-cast v0, LX/GkF;
+  0030..0034 op=62 sget-object v4, LX/GUg;->A00:LX/GUg;
+  0034..0038 op=33 if-ne v0, v4, +0x13
+  0038..003c op=52 iget v0, v6, LX/HcJ;->A01:I
+  003c..0040 op=d8 add-int/lit8 v0, v0, #0x1
+  0040..0044 op=59 iput v0, v6, LX/HcJ;->A01:I
+  0044..004a op=70 invoke-direct {v6}, LX/HcJ;->A00()LX/Gks;
+  004a..004c op=0c move-result-object v1
+  004c..0050 op=22 new-instance v0, LX/GUa;
+  0050..0056 op=70 invoke-direct {v0, v3, v1}, LX/GUa;-><init>(LX/Gks;LX/Gks;)V
+  0056..0058 op=07 move-object v3, v0
+  0058..005a op=28 goto -0x1e
+  005a..005e op=52 iget v0, v6, LX/HcJ;->A01:I
+  005e..0064 op=71 invoke-static {v5, v0}, LX/07Z;->A10(Ljava/util/List;I)Ljava/lang/Object;
+  0064..0066 op=0c move-result-object v1
+  0066..006a op=1f check-cast v1, LX/GkF;
+  006a..006e op=62 sget-object v0, LX/GUj;->A00:LX/GUj;
+  006e..0072 op=33 if-ne v1, v0, +0x2e
+  0072..0076 op=52 iget v0, v6, LX/HcJ;->A01:I
+  0076..007a op=d8 add-int/lit8 v0, v0, #0x1
+  007a..007e op=59 iput v0, v6, LX/HcJ;->A01:I
+  007e..0084 op=70 invoke-direct {v6}, LX/HcJ;->A00()LX/Gks;
+  0084..0086 op=0c move-result-object v2
+  0086..008a op=52 iget v0, v6, LX/HcJ;->A01:I
+  008a..0090 op=71 invoke-static {v5, v0}, LX/07Z;->A10(Ljava/util/List;I)Ljava/lang/Object;
+  0090..0092 op=0c move-result-object v0
+  0092..0096 op=1f check-cast v0, LX/GkF;
+  0096..009a op=33 if-ne v0, v4, +0x13
+  009a..009e op=52 iget v0, v6, LX/HcJ;->A01:I
+  009e..00a2 op=d8 add-int/lit8 v0, v0, #0x1
+  00a2..00a6 op=59 iput v0, v6, LX/HcJ;->A01:I
+  00a6..00ac op=70 invoke-direct {v6}, LX/HcJ;->A00()LX/Gks;
+  00ac..00ae op=0c move-result-object v1
+  00ae..00b2 op=22 new-instance v0, LX/GUa;
+  00b2..00b8 op=70 invoke-direct {v0, v2, v1}, LX/GUa;-><init>(LX/Gks;LX/Gks;)V
+  00b8..00ba op=07 move-object v2, v0
+  00ba..00bc op=28 goto -0x1a
+  00bc..00c0 op=22 new-instance v0, LX/GUb;
+  00c0..00c6 op=70 invoke-direct {v0, v3, v2}, LX/GUb;-><init>(LX/Gks;LX/Gks;)V
+  00c6..00c8 op=07 move-object v3, v0
+  00c8..00ca op=28 goto -0x37
+  00ca..00ce op=52 iget v0, v6, LX/HcJ;->A00:I
+  00ce..00d2 op=d8 add-int/lit8 v0, v0, #0xff (-1)
+  00d2..00d6 op=59 iput v0, v6, LX/HcJ;->A00:I
+  00d6..00d8 op=11 return-object v3
+  00d8..00da op=0d move-exception v1
+  00da..00de op=52 iget v0, v6, LX/HcJ;->A00:I
+  00de..00e2 op=d8 add-int/lit8 v0, v0, #0xff (-1)
+  00e2..00e6 op=59 iput v0, v6, LX/HcJ;->A00:I
+  00e6..00e8 op=27 throw v1
+  00e8..00ec op=1a const-string v1, "max parse depth exceeded"
+  00ec..00f0 op=22 new-instance v0, LX/Gik;
+  00f0..00f6 op=70 invoke-direct {v0, v1}, LX/Gik;-><init>(Ljava/lang/String;)V
+  00f6..00f8 op=27 throw v0
+  # exception table: 1 try range(s)
+  # catch <all> code_units 000a..0065 -> 006c
+.end method

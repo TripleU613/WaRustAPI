@@ -24228,6 +24228,10 @@
                           "trees"
                         ],
                         "properties": {
+                          "boost_config": {
+                            "type": "string",
+                            "description": "Optional Android status adjustment JSON string. Each expression key maps to an object containing numeric boost_value. Applies at most 32 accepted rules in source order to eligible rows. Invalid expressions are skipped."
+                          },
                           "features": {
                             "type": "array",
                             "items": {
@@ -24362,6 +24366,10 @@
                         "description": "Android 2.26.43.72 GCl model bytes in hexadecimal. The reader uses per-tree storage unless compact storage is requested and all trees qualify.",
                         "properties": {
                           "compact": {"type":"boolean","default":false,"description":"Request the Android packed forest path. An incompatible tree selects per-tree storage for the entire model."},
+                          "boost_config": {
+                            "type": "string",
+                            "description": "Optional Android status adjustment JSON string. Each expression key maps to an object containing numeric boost_value. Applies at most 32 accepted rules in source order to eligible rows. Invalid expressions are skipped."
+                          },
                           "proto_hex": {
                             "type": "string",
                             "pattern": "^(?:[a-fA-F0-9]{2})*$"
@@ -24733,7 +24741,7 @@
                             "format": "double"
                           }
                         },
-                        "description": "Present with forest. Named predictions in model order and combined score before boosts."
+                        "description": "Present with forest. Named predictions in model order and combined score after any eligible boost_config adjustments."
                       },
                       "categorical_features": {
                         "type": "object",

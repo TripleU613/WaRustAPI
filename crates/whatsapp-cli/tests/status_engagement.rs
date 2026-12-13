@@ -1178,3 +1178,37 @@ fn packed_status_defaults_cross_word_boundaries_and_fall_back_together() {
     assert_eq!(p["compact_used"], false);
     assert_eq!(p["score"], 131.0);
 }
+
+#[test]
+fn status_boost_changes_only_eligible_combined_scores() {
+    let mut data = serde_json::json!({
+    "source":{"input":{"today":100,"day":90,"week":30,"thirty_days":1,"users":[1,2],
+    "signals":[[1,{"cross_app_from_fb_count":2}]],"rows":[]}},
+    "blobs":[],"viewer":{"language_tag":"en"},
+    "feature_selection":{"omit_personalised":false,"enabled_properties":[31125]},
+    "activity":{"now_ms":5000,"clamp_elapsed":true,"favorites_ready":false,"favorites":[],
+    "stories":{"elapsed_realtime_ms":6000,"primary_offset_ms":0,"secondary_offset_ms":10,"wall_offset_ms":1,
+    "rows":[[1,{"latest_ms":3000,"posts_no":1,"total_stories":2,"is_group":false,"status_type":8}]]}},
+    "forest":{"proto_hex":"0a08706c6174666f726d12260a010012180000000000000040000000000000f03f00000000000000401a01012201022a0101180121000000000000d03f","compact":true}
+    });
+    let read = |data: &serde_json::Value| {
+        let out = run(&data.to_string(), "status-cache-read");
+        assert!(
+            out.status.success(),
+            "{}",
+            String::from_utf8_lossy(&out.stderr)
+        );
+        serde_json::from_slice::<Vec<serde_json::Value>>(&out.stdout).unwrap()
+    };
+    for model in [
+        data["forest"].clone(),
+        serde_json::json!({"features":["platform"],"feature_is_categorical":[false],"outputs":["score"],"objective":1,"base_scores":[0.25],"trees":[{"values":[1,2,3],"features":[0],"left":[1],"right":[2],"default_left":[false]}]}),
+    ] {
+        data["forest"] = model;
+        let mut expected = read(&data);
+        let score = expected[0]["prediction"]["score"].as_f64().unwrap();
+        expected[0]["prediction"]["score"] = (score + 2.5).into();
+        data["forest"]["boost_config"]=r#"{"1 == 1":{"boost_value":1},"cross_post_source >= 1 or 0 > 1 and 0 < 1":{"boost_value":"2"},"not (cross_post_source_ig != 1)":{"boost_value":-0.5}}"#.into();
+        assert_eq!(read(&data), expected);
+    }
+}

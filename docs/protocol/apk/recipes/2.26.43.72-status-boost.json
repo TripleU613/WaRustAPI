@@ -1,0 +1,80 @@
+{
+  "apk_sha256": "887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e",
+  "include_exception_tables": true,
+  "include_register_flow": true,
+  "include_method_signatures": true,
+  "targets": {
+    "apply": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/status_ranking/forest/boost.rs"
+      ],
+      "anchors": [],
+      "method": "CV0",
+      "class": "LX/I4h;",
+      "method_shorty": "LLLZ"
+    },
+    "keys": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/status_ranking/forest/boost.rs"
+      ],
+      "anchors": [],
+      "method": "<clinit>",
+      "class": "LX/HQC;",
+      "method_shorty": "V"
+    },
+    "setting": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/status_ranking/forest/boost.rs"
+      ],
+      "anchors": [],
+      "method": "<clinit>",
+      "class": "LX/GuL;",
+      "method_shorty": "V"
+    },
+    "condition": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/status_ranking/forest/boost.rs"
+      ],
+      "anchors": [],
+      "method": "A00",
+      "class": "LX/Gks;",
+      "method_shorty": "ZL"
+    },
+    "term": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/status_ranking/forest/boost.rs"
+      ],
+      "anchors": [],
+      "method": "A00",
+      "class": "LX/HcJ;",
+      "method_shorty": "L"
+    },
+    "parse": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/status_ranking/forest/boost.rs"
+      ],
+      "anchors": [],
+      "method": "A01",
+      "class": "LX/HcJ;",
+      "method_shorty": "LL"
+    },
+    "operand": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/status_ranking/forest/boost.rs"
+      ],
+      "anchors": [],
+      "method": "A02",
+      "class": "LX/HcJ;",
+      "method_shorty": "L"
+    },
+    "rule": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/status_ranking/forest/boost.rs"
+      ],
+      "anchors": [],
+      "method": "<init>",
+      "class": "LX/H0I;",
+      "method_shorty": "VLD"
+    }
+  }
+}

@@ -116,6 +116,19 @@ impl FeatureSelection {
     }
 }
 
+// HQC.<clinit> keeps only noncategorical Ggz entries.
+pub(super) fn numeric_key(key: &str) -> bool {
+    definition(key).is_some()
+        && !matches!(
+            key,
+            "platform_v2"
+                | "locale"
+                | "country_code_v2"
+                | "status_type_v2"
+                | "music_presence_bucket"
+        )
+}
+
 // Android 2.26.43.72 Ggz.<clinit>, in ordinal order. Each constructor
 // receives the nullable property ID, enum name, key, ordinal, personalized
 // flag and categorical flag. The two gates below use arguments one and five.

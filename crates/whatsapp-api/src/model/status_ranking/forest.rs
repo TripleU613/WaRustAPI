@@ -1,4 +1,5 @@
 //! Android 2.26.43.72 status ranking, resolved trees and compact forests.
+mod boost;
 mod compact;
 mod proto;
 use serde::{Deserialize, Serialize};
@@ -18,6 +19,8 @@ struct Encoded {
     proto_hex: String,
     #[serde(default)]
     compact: bool,
+    #[serde(default)]
+    boost_config: boost::Rules,
     weights: Option<HashMap<String, f32>>,
 }
 
@@ -29,7 +32,7 @@ impl TryFrom<Source> for Forest {
             Source::Protobuf(input) => {
                 let bytes = hex::decode(input.proto_hex)
                     .map_err(|_| "expected hexadecimal status model")?;
-                proto::decode(&bytes, input.weights, input.compact)
+                proto::decode(&bytes, input.weights, input.compact, input.boost_config)
             }
         }
     }
@@ -55,7 +58,7 @@ impl std::fmt::Debug for Forest {
 pub struct Prediction {
     /// Per-output transformed scores in model order.
     pub outputs: Vec<(String, f64)>,
-    /// Sum or weighted sum, before boosting.
+    /// Combined score after any eligible rule adjustments.
     pub score: f64,
     /// Present when the caller requested compact storage. False means fallback.
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -72,6 +75,8 @@ struct Model {
     outputs: Vec<String>,
     base_scores: Vec<f32>,
     objective: i32,
+    #[serde(default)]
+    boost_config: boost::Rules,
     weights: Option<HashMap<String, f32>>,
     trees: Vec<Tree>,
 }
@@ -267,7 +272,7 @@ impl Forest {
         }
         Prediction {
             outputs,
-            score,
+            score: model.boost_config.apply(numeric, score),
             compact_used: self.requested_compact.then_some(self.packed.is_some()),
         }
     }

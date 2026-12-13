@@ -1,3 +1,5 @@
+**Status score adjustments (2026-12-13, offline).** [Android expression rules](docs/protocol/status.md#status-score-adjustments) now adjust the combined score for eligible rows when supplied in forest.boost_config. Production rules and final ordering remain unknown.
+
 **Android status model import (2026-12-13, offline).** [GCl model bytes](docs/protocol/status.md#android-status-model-protobuf) now feed per-tree and [compact scoring](docs/protocol/status.md#compact-status-forests). Fixtures use independently encoded synthetic models. Production weights and final handset order remain unverified.
 
 **Status scoring (2026-12-13, offline).** [Resolved Android forests](docs/protocol/status.md#per-tree-status-scores) now consume numeric and categorical previews. Local tests use synthetic trees. Device weights, boosts and final status ordering remain open.

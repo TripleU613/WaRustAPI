@@ -117,6 +117,7 @@ pub(super) fn decode(
     bytes: &[u8],
     weights: Option<HashMap<String, f32>>,
     compact: bool,
+    boost_config: super::boost::Rules,
 ) -> Result<super::Forest, &'static str> {
     let m = AndroidModel::decode(bytes).map_err(|_| "invalid Android status model protobuf")?;
     // HeC.A0C 0130–0222. GiZ ordinal zero is the classifier.
@@ -148,6 +149,7 @@ pub(super) fn decode(
         outputs: m.outputs,
         base_scores,
         objective,
+        boost_config,
         weights,
         trees: m
             .trees
