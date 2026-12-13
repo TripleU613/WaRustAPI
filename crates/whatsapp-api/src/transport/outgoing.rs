@@ -844,7 +844,7 @@ pub(super) fn prepare_vote(
 /// known, our LID from the login reply for our own messages), matching what the
 /// comparison handset sent when it quoted our message (participant = our LID).
 /// `quotedMessage` is the referenced message when this store still holds it
-/// (an authenticated incoming payload with `messageContextInfo` stripped, or
+/// (an incoming snapshot without message context or audio credentials, or
 /// our own text intent), else an empty `conversation`.
 fn reply_payload_for(
     store: &ProtocolStore,
@@ -974,7 +974,7 @@ fn quote_for(
             store.read(|tx| tx.get_json(Table::Checkpoints, key.as_bytes(), 1))?;
         let quoted = saved
             .and_then(|s| serde_json::from_value::<Vec<u8>>(s["protobuf"].clone()).ok())
-            .map(|plain| super::quotes::strip_message_context(&plain))
+            .map(|plain| super::quotes::saved_quote(&plain))
             .unwrap_or_else(|| super::quotes::conversation(""));
         (peer_lid.unwrap_or_else(|| peer.to_non_ad()), quoted)
     } else {

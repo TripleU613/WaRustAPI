@@ -1,0 +1,18 @@
+# APK-derived structural disassembly: LX/DWL;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A01(V) flags=0x1 registers=4
+  # full signature: LX/DWL;->A01()V
+  0000..0006 op=71 invoke-static {v3}, LX/DBd;->A0q(Lcom/google/protobuf/GeneratedMessageLite$Builder;)LX/DiB;
+  0006..0008 op=0c move-result-object v2
+  0008..000a op=12 const/4 v0, #0x0
+  000a..000e op=5b iput-object v0, v2, LX/DiB;->mediaDomainInfo_:LX/Dav;
+  000e..0012 op=52 iget v1, v2, LX/DiB;->bitField1_:I
+  0012..0018 op=14 const v0, #0xfff7ffff
+  0018..001a op=b5 and-int/2addr v1, v0
+  001a..001e op=59 iput v1, v2, LX/DiB;->bitField1_:I
+  001e..0020 op=0e return-void
+  # exception table: 0 try range(s)
+.end method

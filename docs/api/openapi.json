@@ -2030,6 +2030,13 @@
       "description": "Build a private question reply (106) from carrier bytes, an encoded question, resolved question target, optional participant, nonempty response text and optional signed server_id. Preserve existing ordinary quote and supplied media bytes. Write the low 32 bits of a present ID. Maximum 65536 encoded bytes. No upload, lookup or send."
     },
     {
+      "symbol": "whatsapp_api::transport::quotes::strip_message_context",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Remove top-level messageContextInfo (35) before quoting. Malformed outer framing yields an empty conversation. Direct saved audio replies additionally reduce the embedded audio to display fields and cleaned context."
+    },
+    {
       "symbol": "whatsapp_api::transport::media::audio_display_payload",
       "x-cli": null,
       "x-transport": ["library"],

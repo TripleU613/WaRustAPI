@@ -406,35 +406,74 @@ pub fn conversation(text: &str) -> Vec<u8> {
     .encode_to_vec()
 }
 
-/// Strip `messageContextInfo` (35) from a message before quoting it, so a
-/// quoted poll never re-sends its message secret.
+/// Remove top-level message context (35) before quoting. Malformed outer
+/// framing yields an empty conversation, never the original secret-bearing bytes.
 pub fn strip_message_context(payload: &[u8]) -> Vec<u8> {
-    let mut out = Vec::with_capacity(payload.len());
-    let mut buf = payload;
+    without_field(payload, 35).unwrap_or_else(|| conversation(""))
+}
+
+fn without_field(mut buf: &[u8], omit: u32) -> Option<Vec<u8>> {
+    use prost::encoding::{DecodeContext, decode_key, skip_field};
+    let mut out = Vec::new();
     while !buf.is_empty() {
         let start = buf;
-        let Ok(key) = prost::encoding::decode_varint(&mut buf) else {
-            return payload.to_vec();
-        };
-        let field = (key >> 3) as u32;
-        let Ok(wire_type) = prost::encoding::WireType::try_from(key & 7) else {
-            return payload.to_vec();
-        };
-        if prost::encoding::skip_field(
-            wire_type,
-            field,
-            &mut buf,
-            prost::encoding::DecodeContext::default(),
-        )
-        .is_err()
-        {
-            return payload.to_vec();
-        }
-        if field != 35 {
+        let (tag, wire) = decode_key(&mut buf).ok()?;
+        skip_field(wire, tag, &mut buf, DecodeContext::default()).ok()?;
+        if tag != omit {
             out.extend_from_slice(&start[..start.len() - buf.len()]);
         }
     }
-    out
+    Some(out)
+}
+
+// Android 2.26.43.72 FQr.C9P 0556..0692 creates a fresh Dhn for the
+// quote. Apply this locally regardless of the unknown 0x63e4 rollout.
+pub(super) fn saved_quote(payload: &[u8]) -> Vec<u8> {
+    let Some(tags) = crate::signal::payload_fields(payload).ok() else {
+        return conversation("");
+    };
+    if !tags.contains(&8) {
+        return strip_message_context(payload);
+    }
+    if root(payload) != Some(8) {
+        return conversation("");
+    }
+    audio_snapshot(payload).unwrap_or_else(|| conversation(""))
+}
+
+fn audio_snapshot(payload: &[u8]) -> Option<Vec<u8>> {
+    use prost::encoding::{DecodeContext, WireType, bytes::encode, decode_key, skip_field};
+    let mut audio = field(payload, 8)?;
+    let mut kept = Vec::new();
+    let mut seen = [false; 23];
+    while !audio.is_empty() {
+        let start = audio;
+        let (n, w) = decode_key(&mut audio).ok()?;
+        skip_field(w, n, &mut audio, DecodeContext::default()).ok()?;
+        // FQr.C9P copies present MIME, seconds, PTT, waveform, color,
+        // view-once, accessibility label and cleaned context. Locally
+        // withhold any marked view-once content, even explicit false.
+        let expected = match n {
+            2 | 17 | 19 | 22 => WireType::LengthDelimited,
+            5 | 6 => WireType::Varint,
+            20 => WireType::ThirtyTwoBit,
+            21 => return None,
+            _ => continue,
+        };
+        if w != expected || std::mem::replace(&mut seen[n as usize], true) {
+            return None;
+        }
+        if n == 17 {
+            // DWL.A00 -> A01 clears DiB.mediaDomainInfo (74).
+            let ctx = field(start, 17)?;
+            encode(17, &without_field(ctx, 74)?, &mut kept);
+        } else {
+            kept.extend_from_slice(&start[..start.len() - audio.len()]);
+        }
+    }
+    let mut result = Vec::new();
+    encode(8, &kept, &mut result);
+    Some(result)
 }
 
 #[cfg(test)]
@@ -564,6 +603,53 @@ mod tests {
         );
         assert!(decoded.is_reply());
         assert!(!decode(&conversation("plain")).unwrap().is_reply());
+    }
+
+    #[test]
+    fn malformed_quote_never_returns_context_secret() {
+        let secret = b"\x9a\x02\x08\x1a\x06SECRET";
+        for tail in [&b"\x80"[..], b"\x0a\x02x", b"\x00\x00", b"\x0f", b"\x0c"] {
+            let bad = [&secret[..], tail].concat();
+            assert_eq!(strip_message_context(&bad), conversation(""));
+            assert_eq!(saved_quote(&bad), conversation(""));
+        }
+    }
+
+    #[test]
+    fn audio_quote_keeps_present_defaults_without_media_credentials() {
+        use prost::encoding::bytes::encode;
+        let mut audio = Vec::new();
+        for tag in [1, 3, 7, 8, 9, 18, 45] {
+            encode(tag, &b"SECRET".to_vec(), &mut audio);
+        }
+        // Dhn: MIME, zero seconds, false PTT, empty waveform, zero ARGB, label.
+        let safe = b"\x12\x03ogg\x28\x00\x30\x00\x9a\x01\x00\xa5\x01\x00\x00\x00\x00\xb2\x01\x01x";
+        audio.extend(safe);
+        let mut ctx = b"\x0a\x01X".to_vec();
+        encode(74, &b"SECRET".to_vec(), &mut ctx);
+        encode(17, &ctx, &mut audio);
+        let mut raw = Vec::new();
+        encode(8, &audio, &mut raw);
+        encode(35, &b"SECRET".to_vec(), &mut raw);
+        let result = saved_quote(&raw);
+        let expected = [&safe[..], b"\x8a\x01\x03\x0a\x01X"].concat();
+        assert_eq!(field(&result, 8).unwrap(), expected);
+        assert_eq!(crate::signal::payload_fields(&result).unwrap(), [8]);
+        assert_eq!(saved_quote(&result), result);
+        assert!(
+            !reply_payload("body", "id", "1@lid", result)
+                .windows(6)
+                .any(|w| w == b"SECRET")
+        );
+        for bad in [
+            &b"\x42\x03\xa8\x01\x01"[..],
+            b"\x42\x00\x42\x00",
+            b"\x42\x04\x30\x01\x30\x00",
+            b"\x42\x04\x8a\x01\x01\x80",
+            b"\x42\x00\x0a\x00",
+        ] {
+            assert_eq!(saved_quote(bad), conversation(""));
+        }
     }
 
     #[test]

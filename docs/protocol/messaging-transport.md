@@ -675,6 +675,33 @@ the plain text envelope. `whatsapp-cli reply --chat --id --text [--ours]`
 enqueues one. Live on 2026-09-20: our quoted reply to the handset's reply was
 server-accepted, delivered and read.
 
+### Saved audio quote snapshots
+
+**Confirmed, Android 2.26.43.72.** [FQr.C9P](apk/2.26.43.72-audio-display-writer/copy.txt)
+0018..0058 checks setting 0x63e4 and quotedMessage presence. At 0556..0692
+the audio branch creates a fresh Dhn and copies present MIME, seconds,
+PTT, waveform, color, view-once, accessibility label and context. Keys,
+hashes, URLs and direct paths have no setter in this branch. Presence
+allows explicit defaults, unlike the [display setters](media-network-outcomes.md#audio-display-writer).
+[DWL.A00](apk/2.26.43.72-audio-quote-context/context.txt) copies the
+context and calls [A01](apk/2.26.43.72-audio-quote-context/clear.txt)
+to clear mediaDomainInfo. The [DiB descriptor](apk/2.26.43.72-audio-quote-context/fields.txt)
+and [names helper](apk/2.26.43.72-audio-quote-context/names.txt) resolve
+that field to 74. [DWL.A09](apk/2.26.43.72-audio-quote-context/attach.txt)
+sets the new quoted message at FQr.C9P 0206.
+
+**Local policy, offline.** Direct replies to saved incoming ordinary audio
+use this reduced snapshot regardless of rollout. Ambiguous audio roots,
+view-once markers and malformed outer framing fall back to an empty
+conversation. Outer context 35 is stripped across media types. Previously
+a malformed suffix could return the entire original buffer, including a
+poll secret. Tests put synthetic secret markers before malformed suffixes
+and in audio transport fields and verify they do not enter the reply.
+
+**Unknown.** Android rollout default, live rendering and acceptance. This
+change covers the saved audio branch only. Other media retain their prior
+snapshot policy.
+
 ### Contact device-list synchronization (comparison 2.26.37.71)
 
 Same build and hash as the prekey section. The cross-device class names
