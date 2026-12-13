@@ -19,18 +19,18 @@ pub struct CommunityIndex {
 pub struct Community {
     /// Parent group JID.
     pub jid: String,
-    /// Last complete reply settings when retained.
+    /// Saved settings when known.
     pub settings: Option<GroupSettings>,
     /// Subgroups in JID order, without member data or invite codes.
     pub children: Vec<CommunityChild>,
 }
 
-/// Subgroup identity and saved classification.
+/// Subgroup identity and association type.
 #[derive(Serialize)]
 pub struct CommunityChild {
     /// Subgroup JID.
     pub jid: String,
-    /// Last complete reply settings when retained.
+    /// Saved settings when known.
     pub settings: Option<GroupSettings>,
     /// Linked, default or general chat.
     pub group_type: GroupType,
@@ -71,11 +71,11 @@ struct Row {
     linked_parent: Option<String>,
 }
 
-fn valid(value: &str) -> bool {
+pub(super) fn valid(value: &str) -> bool {
     Jid::parse(value).is_ok_and(|jid| jid.require_group_id().is_ok() && jid.to_string() == value)
 }
 
-/// Read only the saved group namespace. Does not ingest pending actions.
+/// Read saved groups and association-only sibling records. Does not ingest pending actions.
 pub fn communities(store: &ProtocolStore) -> Result<CommunityIndex> {
     store.read(|tx| {
         let rows = tx.fold_checkpoints(b"group:", BTreeMap::new(), |mut rows, k, bytes| {
@@ -87,6 +87,36 @@ pub fn communities(store: &ProtocolStore) -> Result<CommunityIndex> {
             rows.insert(row.jid.clone(), row);
             Ok(rows)
         })?;
+        // A sibling notification can precede a full snapshot. Project only
+        // the type-2 association here, never a routing or membership record.
+        let rows = tx.fold_checkpoints(
+            super::links::PREFIX.as_bytes(),
+            rows,
+            |mut rows, k, bytes| {
+                let jid = std::str::from_utf8(k)
+                    .ok()
+                    .and_then(|k| k.strip_prefix(super::links::PREFIX))
+                    .filter(|id| valid(id))
+                    .ok_or_else(|| invalid("invalid saved sibling key"))?;
+                let parent: String = serde_json::from_slice(bytes)
+                    .map_err(|_| invalid("invalid saved sibling parent"))?;
+                if !valid(&parent) || jid == parent {
+                    return Err(invalid("invalid saved sibling link"));
+                }
+                if rows.get(jid).is_none_or(|r| r.group_type.is_none()) {
+                    rows.insert(
+                        jid.to_owned(),
+                        Row {
+                            jid: jid.to_owned(),
+                            group_type: Some(GroupType::LinkedSubgroup),
+                            settings: None,
+                            linked_parent: Some(parent),
+                        },
+                    );
+                }
+                Ok(rows)
+            },
+        )?;
         let mut parents = BTreeMap::new();
         let mut unresolved = Vec::new();
         let mut unclassified = 0;
@@ -113,7 +143,12 @@ pub fn communities(store: &ProtocolStore) -> Result<CommunityIndex> {
                 group_type @ (GroupType::LinkedSubgroup
                 | GroupType::DefaultSubgroup
                 | GroupType::GeneralChat),
-            ) = row.group_type
+            ) = (match row.group_type {
+                Some(GroupType::Ordinary) if row.linked_parent.is_some() => {
+                    Some(GroupType::LinkedSubgroup)
+                }
+                other => other,
+            })
             else {
                 continue;
             };

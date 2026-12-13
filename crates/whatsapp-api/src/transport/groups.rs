@@ -451,7 +451,7 @@ pub fn apply_change_notification(store: &ProtocolStore, node: &Node) -> Result<b
             return Ok(false);
         };
         let before = snapshot.clone();
-        let mut parent_changed = false;
+        let mut related_changed = false;
         // APK43.72 0w9.A09 selects0Tp.A0D (index0) as the event.
         // Additional siblings may carry metadata, not another routing change.
         for change in node.child_nodes().iter().take(1) {
@@ -482,6 +482,7 @@ pub fn apply_change_notification(store: &ProtocolStore, node: &Node) -> Result<b
                 }
                 "link" | "unlink" => {
                     if snapshot.jid == group.to_string() && group.require_group_id().is_ok() {
+                        related_changed = snapshot.apply_siblings(tx, node, change)?;
                         snapshot.apply_parent_event(node, change);
                     }
                 }
@@ -499,7 +500,7 @@ pub fn apply_change_notification(store: &ProtocolStore, node: &Node) -> Result<b
                         if snapshot.group_type == Some(GroupType::DefaultSubgroup)
                             && let Some(parent) = snapshot.linked_parent.as_deref()
                         {
-                            parent_changed =
+                            related_changed =
                                 changes::apply_parent_suspension(tx, parent, node, change)?;
                         }
                     }
@@ -507,7 +508,7 @@ pub fn apply_change_notification(store: &ProtocolStore, node: &Node) -> Result<b
             }
         }
         if snapshot == before {
-            return Ok(parent_changed);
+            return Ok(related_changed);
         }
         snapshot.updated_at = Timestamp::now();
         tx.put_json(Table::Checkpoints, key.as_bytes(), 1, &snapshot)?;
@@ -1441,6 +1442,11 @@ fn save_snapshot_in(tx: &mut crate::store::WriteTx<'_>, mut group: GroupSnapshot
             }
         }
     }
+    // The first complete snapshot supersedes any association-only observation.
+    tx.delete(
+        Table::Checkpoints,
+        links::sibling_key(&group.jid).as_bytes(),
+    )?;
     tx.put_json(Table::Checkpoints, key(&group.jid).as_bytes(), 1, &group)
 }
 

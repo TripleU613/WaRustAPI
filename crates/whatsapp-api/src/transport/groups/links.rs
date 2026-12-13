@@ -1,6 +1,9 @@
 //! Android 2.26.43.72 0w9.A09 subgroup-side community notifications.
 use super::super::receipts;
 use super::{GroupSnapshot, GroupType, Jid, Node, changes::version};
+use super::{Result, Timestamp, invalid, key};
+use crate::store::{Table, WriteTx};
+use std::collections::{BTreeMap, BTreeSet};
 
 fn text<'a>(node: &'a Node, name: &str) -> Option<&'a str> {
     node.get_attr(name)?.as_text()
@@ -10,21 +13,7 @@ fn text<'a>(node: &'a Node, name: &str) -> Option<&'a str> {
 // role, 89S.equals distinguishes JID, exact subject and subject timestamp.
 // Stop at the second distinct record because both handlers require size 1.
 fn single_parent(event: &Node) -> Option<Jid> {
-    let mut records = event
-        .child_nodes()
-        .iter()
-        .filter(|node| node.description == "group")
-        .filter_map(|node| {
-            let jid = receipts::jid(node, "jid")?;
-            jid.require_group_id().ok()?;
-            let subject = text(node, "subject").filter(|s| !s.is_empty())?;
-            // 0w9.A02 0028..0058 falls back to zero on malformed subject_ts.
-            // Comparing seconds is equivalent to multiplying i32 by 1000 in i64.
-            let seconds = text(node, "subject_ts")
-                .and_then(|s| s.parse::<i32>().ok())
-                .unwrap_or(0);
-            Some((jid, subject, seconds))
-        });
+    let mut records = entries(event).map(|(record, _)| record);
     let first = records.next()?;
     records.all(|r| r == first).then_some(first.0)
 }
@@ -62,5 +51,115 @@ impl GroupSnapshot {
             self.group_type = Some(GroupType::Ordinary);
             self.linked_parent = None;
         }
+    }
+}
+
+// 0w9.A02 and A03 supply the same descriptor for both link directions.
+fn entries(event: &Node) -> impl Iterator<Item = ((Jid, &str, i32), bool)> {
+    event
+        .child_nodes()
+        .iter()
+        .filter(|node| node.description == "group")
+        .filter_map(|node| {
+            let jid = receipts::jid(node, "jid")?;
+            jid.require_group_id().ok()?;
+            let subject = text(node, "subject").filter(|s| !s.is_empty())?;
+            // 0w9.A02 0028..0058. Equality is unchanged by converting i32 seconds to i64 milliseconds.
+            let seconds = text(node, "subject_ts")
+                .and_then(|s| s.parse::<i32>().ok())
+                .unwrap_or(0);
+            Some((
+                (jid, subject, seconds),
+                node.child("hidden_group").is_some(),
+            ))
+        })
+}
+
+// An association alone cannot establish membership or create a group snapshot.
+pub(super) const PREFIX: &str = "community-sibling:";
+pub(super) fn sibling_key(jid: &str) -> String {
+    format!("{PREFIX}{jid}")
+}
+
+impl GroupSnapshot {
+    pub(super) fn apply_siblings(
+        &self,
+        tx: &mut WriteTx<'_>,
+        notification: &Node,
+        event: &Node,
+    ) -> Result<bool> {
+        let linking = match event.description.as_str() {
+            "link" if text(event, "link_type") == Some("sibling_group") => true,
+            "unlink" if text(event, "unlink_type") == Some("sibling_group") => false,
+            _ => return Ok(false),
+        };
+        if self.group_type != Some(GroupType::DefaultSubgroup)
+            || version(notification, "t").is_none()
+        {
+            return Ok(false);
+        }
+        let parent = self
+            .linked_parent
+            .as_deref()
+            .filter(|p| *p != self.jid && super::community::valid(p));
+        // 0w9.A09 158a..15f2 inserts 7y3 into a LinkedHashSet.
+        // Retain the final distinct hidden flag per JID, in wire order.
+        let mut seen = BTreeSet::new();
+        let mut targets = BTreeMap::new();
+        for ((jid, subject, seconds), hidden) in entries(event) {
+            let id = jid.to_string();
+            if id != self.jid
+                && Some(id.as_str()) != parent
+                && seen.insert((id.clone(), subject, seconds, hidden))
+            {
+                targets.insert(id, hidden);
+            }
+        }
+        let mut changed = false;
+        for (id, hidden) in targets {
+            let row = key(&id);
+            let saved: Option<GroupSnapshot> =
+                tx.get_json(Table::Checkpoints, row.as_bytes(), 1)?;
+            if saved.as_ref().is_some_and(|s| s.jid != id) {
+                return Err(invalid("invalid saved sibling identity"));
+            }
+            let Some(mut sibling) = saved.filter(|s| s.group_type.is_some()) else {
+                let edge = sibling_key(&id);
+                if !linking {
+                    changed |= tx.delete(Table::Checkpoints, edge.as_bytes())?;
+                } else if let Some(parent) = parent {
+                    let old: Option<String> =
+                        tx.get_json(Table::Checkpoints, edge.as_bytes(), 1)?;
+                    if old.as_deref() != Some(parent) {
+                        tx.put_json(Table::Checkpoints, edge.as_bytes(), 1, &parent)?;
+                        changed = true;
+                    }
+                }
+                continue;
+            };
+            if sibling.group_type == Some(GroupType::Parent) {
+                continue;
+            }
+            let before = (sibling.linked_parent.clone(), sibling.settings);
+            if linking {
+                // 0jY.A0S writes edges only when the source parent resolves.
+                if let Some(parent) = parent {
+                    sibling.linked_parent = Some(parent.to_owned());
+                }
+                // 0bC.A0k applies hidden state independently of the edge.
+                if let Some(settings) = &mut sibling.settings {
+                    settings.hidden_group = hidden;
+                }
+            } else {
+                // 4522..456e removes the association without resetting group type.
+                sibling.linked_parent = None;
+            }
+            if before != (sibling.linked_parent.clone(), sibling.settings) {
+                sibling.updated_at = Timestamp::now();
+                tx.put_json(Table::Checkpoints, row.as_bytes(), 1, &sibling)?;
+                changed = true;
+            }
+        }
+        Ok(changed)
     }
 }

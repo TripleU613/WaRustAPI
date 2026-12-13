@@ -1,0 +1,41 @@
+{
+  "hidden-equality": {
+    "class": "LX/7y3;",
+    "file": "hidden-equality.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "equals",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/groups/links.rs",
+      "crates/whatsapp-api/src/transport/groups/community.rs"
+    ]
+  },
+  "hidden-update": {
+    "class": "LX/0bC;",
+    "file": "hidden-update.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0k",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/groups/links.rs",
+      "crates/whatsapp-api/src/transport/groups/community.rs"
+    ]
+  },
+  "link-set": {
+    "class": "LX/0jY;",
+    "file": "link-set.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0S",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/groups/links.rs",
+      "crates/whatsapp-api/src/transport/groups/community.rs"
+    ]
+  }
+}

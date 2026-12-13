@@ -5169,6 +5169,108 @@ pub(super) mod tests {
     }
 
     #[tokio::test]
+    async fn sibling_events_commit_before_ack_without_creating_group_membership() {
+        use super::super::groups::{self, GroupType};
+        let dir = tempfile::tempdir().unwrap();
+        let path = dir.path().join("siblings.redb");
+        let store = open(&path);
+        let jid = |id: &str| Jid::parse(&format!("{id}@g.us")).unwrap();
+        let save = |s: &ProtocolStore, id: &str, children| {
+            let group = Node::new("group").attr("id", jid(id)).children(children);
+            groups::record_info_reply(s, &Node::new("iq").children(vec![group])).unwrap();
+        };
+        save(&store, "100", vec![Node::new("parent")]);
+        save(
+            &store,
+            "101",
+            vec![
+                Node::new("default_sub_group"),
+                Node::new("linked_parent").attr("jid", jid("100")),
+            ],
+        );
+        save(&store, "102", vec![Node::new("locked")]);
+        let entry = |id: &str| {
+            Node::new("group")
+                .attr("jid", jid(id))
+                .attr("subject", "child")
+        };
+        let hidden = || entry("102").children(vec![Node::new("hidden_group").text("false")]);
+        let note = |id: &str, event: Node| {
+            Node::new("notification")
+                .attr("from", jid("101"))
+                .attr("id", id)
+                .attr("type", "w:gp2")
+                .children(vec![event])
+        };
+        let link = || Node::new("link").attr("link_type", "sibling_group");
+        let first = note(
+            "LINK",
+            link().children(vec![
+                entry("102"),
+                hidden(),
+                entry("102"),
+                entry("103"),
+                entry("104"),
+                entry("100"),
+                entry("101"),
+                Node::new("group").attr("jid", jid("105")),
+            ]),
+        );
+        let before = groups::get(&store, &jid("101")).unwrap();
+        let mut fake = start(&store, false, None);
+        fake.activate().await;
+        (&mut fake.ready).await.unwrap();
+        fake.deliver(first.clone()).await;
+        let (ack, written) = fake.written().await;
+        assert_eq!(ack.description, "ack");
+        let count = |s: &ProtocolStore| groups::communities(s).unwrap().parents[0].children.len();
+        assert_eq!(count(&store), 4);
+        assert_eq!(groups::get(&store, &jid("101")).unwrap(), before);
+        let saved = |s: &ProtocolStore| groups::get(s, &jid("102")).unwrap().unwrap();
+        let known = saved(&store);
+        assert_eq!(known.group_type, Some(GroupType::Ordinary));
+        assert_eq!(known.linked_parent.as_deref(), Some("100@g.us"));
+        assert!(known.settings.unwrap().hidden_group && known.settings.unwrap().locked);
+        assert!(groups::get(&store, &jid("103")).unwrap().is_none());
+        written.send(Ok(())).unwrap();
+        assert!(!groups::apply_change_notification(&store, &first).unwrap());
+        fake.stop_cleanly().await;
+        drop(store);
+        let reopened = open(&path);
+        assert_eq!(count(&reopened), 4);
+        save(&reopened, "104", vec![]);
+        assert_eq!(count(&reopened), 3);
+        let unlink = note(
+            "UNLINK",
+            Node::new("unlink")
+                .attr("unlink_type", "sibling_group")
+                .children(vec![entry("102"), entry("103")]),
+        );
+        assert!(groups::apply_change_notification(&reopened, &unlink).unwrap());
+        assert!(!groups::apply_change_notification(&reopened, &unlink).unwrap());
+        assert_eq!(count(&reopened), 1);
+        assert!(saved(&reopened).settings.unwrap().hidden_group);
+        assert!(saved(&reopened).linked_parent.is_none());
+        save(&reopened, "101", vec![Node::new("default_sub_group")]);
+        assert!(
+            groups::apply_change_notification(
+                &reopened,
+                &note("NO-PARENT", link().children(vec![entry("102")]))
+            )
+            .unwrap()
+        );
+        assert!(!saved(&reopened).settings.unwrap().hidden_group);
+        assert!(saved(&reopened).linked_parent.is_none());
+        let original = saved(&reopened);
+        reopened
+            .write(|tx| tx.put_json(Table::Checkpoints, b"group:109@g.us", 1, &"corrupt"))
+            .unwrap();
+        let bad = note("CORRUPT", link().children(vec![hidden(), entry("109")]));
+        assert!(groups::apply_change_notification(&reopened, &bad).is_err());
+        assert_eq!(saved(&reopened), original);
+    }
+
+    #[tokio::test]
     async fn group_parent_events_project_one_distinct_record_before_ack() {
         use super::super::groups::{self, GroupType};
         let dir = tempfile::tempdir().unwrap();

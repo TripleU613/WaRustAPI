@@ -4118,7 +4118,7 @@
           },
           "hidden_group": {
             "type": "boolean",
-            "description": "Presence of the hidden_group child."
+            "description": "Presence of hidden_group in the latest complete reply or sibling link."
           },
           "capi": {
             "type": "boolean",
@@ -14933,7 +14933,7 @@
         "x-library": [
           "whatsapp_api::transport::groups::communities"
         ],
-        "description": "Read saved snapshots without ingesting actions, querying groups or starting a session. Default output gives counts. --json includes group JIDs and saved settings including supported notification changes in lexical JID order and omits members, subjects and invites. Only explicitly classified parents receive children. Historical rows count as unclassified. Invalid stored group identities fail the read. No HTTP handler. See docs/protocol/groups.md#saved-community-links.",
+        "description": "Read saved snapshots without ingesting actions, querying groups or starting a session. Default output gives counts. --json includes group JIDs and saved settings including supported notification changes in lexical JID order and omits members, subjects and invites. Only explicitly classified parents receive children. A sibling association can appear as linked_subgroup without a group snapshot or known settings. Historical rows count as unclassified. Invalid stored group identities fail the read. No HTTP handler. See docs/protocol/groups.md#saved-community-links.",
         "parameters": [
           {
             "$ref": "#/components/parameters/Profile"
@@ -25567,6 +25567,14 @@
     "x-library": ["whatsapp_api::transport::groups::apply_change_notification"],
     "description": "Saved settings on an existing group accept locked, unlocked, announcement, not_announcement, growth_locked, growth_unlocked, membership_approval_mode, member_add_mode, member_link_mode, member_share_group_history_mode, no_frequently_forwarded, frequently_forwarded_ok, suspended, unsuspended, allow_admin_reports and not_allow_admin_reports as the first w:gp2 event. Suspension also updates the confirmed parent of a default subgroup in the same transaction. Admin report toggles require property 3695. The receive actor commits before ACK. Stale announcement versions, older join approval timestamps, missing settings and malformed numeric metadata leave settings unchanged. Unrecognized or absent member mode bodies clear the respective all-member flag or set history_share to unknown. Changes are visible in group list and group communities JSON. No new HTTP route.",
     "evidence": "docs/protocol/groups.md#group-setting-notifications"
+  },
+  "x-group-sibling-events": {
+    "x-cli": false,
+    "x-transport": true,
+    "x-live": false,
+    "x-library": ["whatsapp_api::transport::groups::apply_change_notification", "whatsapp_api::transport::groups::communities"],
+    "description": "First-event sibling_group link and unlink notifications on a default subgroup update sibling associations atomically before ACK. Links use the saved parent and apply hidden_group presence to existing settings. Unlink removes the association without resetting the stored type. group communities includes association-only children without creating group membership, with null settings until a full reply.",
+    "evidence": "docs/protocol/groups.md#community-sibling-notifications"
   },
   "x-group-parent-events": {
     "x-cli": false,

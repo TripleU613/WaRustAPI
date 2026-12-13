@@ -3210,7 +3210,7 @@ children read by `A5V.A01`; `subject` (`102c`) carries `subject`, `s_t`, `s_o`
 those five and [selected settings](#group-setting-notifications) to an existing `group:<jid>` snapshot: members added/removed,
 `promote` sets role `admin`, `demote` clears it, subject fields replaced. A
 group never fetched is not created from a notification. [Description and timer changes](#group-description-and-timer-notifications) require known fields. Remaining gaps include
-sibling and parent-side link events, `create`/`delete`, and the APK's role names beyond `admin`.
+parent-side link notices, `create`/`delete`, and the APK's role names beyond `admin`.
 Offline-tested only; no live change notification has been applied yet.
 
 
@@ -3506,7 +3506,7 @@ actions. It omits subjects, members and invite codes. The library entry point
 is `whatsapp_api::transport::groups::communities`.
 
 Only a saved parent can receive a child. Parents and children sort by JID.
-A parent with no known children stays visible. Ordinary groups are omitted.
+A parent with no known children stays visible. Ordinary groups without sibling associations are omitted.
 Historical rows and invite stubs without a classification count toward
 unclassified. A mismatch between the stored group JID and its key fails
 the read. Each unresolved subgroup gets one reason.
@@ -3885,5 +3885,39 @@ index before ACK completion, including missing subjects, self-links, duplicate
 and conflicting descriptors, ignored reasons, replay, relinking and restart.
 A general chat retains its parent on unlink.
 
-**Unknown.** Live delivery, Android system notices, sibling changes and
+**Unknown.** Live delivery, Android system notices and
 parent-side membership updates remain unverified.
+
+## Community sibling notifications
+
+**Confirmed in Android 2.26.43.72.** [0w9.A09](rea/2.26.43.72-notification-sync-obligations/handler-overrides.txt)
+at 1578..15f4 reads direct group descriptors with [A02](apk/2.26.43.72-community-links/group-entry.txt)
+and wraps them with the presence of `hidden_group`. The linked hash set uses
+[7y3.equals](apk/2.26.43.72-community-siblings/hidden-equality.txt), which compares
+both the descriptor and flag. At 1660..1756 a resolved parent leads to
+[0jY.A0S](apk/2.26.43.72-community-siblings/link-set.txt) and a separate
+[0bC.A0k](apk/2.26.43.72-community-siblings/hidden-update.txt) write to
+11T.A12 for each distinct wrapper. The hidden loop remains reachable when
+the parent lookup fails. Unlink at 1a10..1a48 and 4522..456e calls
+[0ja.A06](apk/2.26.43.72-community-links/unlink-save.txt) for each target
+without the group-type reset used by parent notifications.
+
+The parent-side `sub_group` branches at 12f4..137a and 180c..1898 build
+system notices 0x6e and 0x6f. No direct membership write was identified
+there. Downstream processing of those notices is unverified.
+
+**Inferred Rust mapping.** Accept first-event sibling changes from a saved
+default subgroup. Ignore self, parent and invalid descriptors. The final
+distinct wrapper determines a known group's hidden flag. Preserve the
+snapshot classification and apply all changes in one write transaction.
+The community index reports an ordinary group with a sibling association
+as a linked subgroup. Without a classified snapshot, retain just the
+encrypted association until unlink or a complete reply. Such entries
+have null settings and confer no sending authority. No parent address
+is inferred when absent. Unlinks use the subgroup key in arrival order.
+
+**Offline tested.** The actor test covers a mixed batch before ACK,
+repeated hidden flags, replay, reopening, full-reply replacement, missing
+parent, unlink and rollback on a corrupt later row.
+
+**Unknown.** Live ordering, notices and hidden status for unfetched groups.
