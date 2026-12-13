@@ -8554,6 +8554,8 @@
                 ]
               },
               "title": {
+                "description": "Document title. New ordinary events omit empty titles, captions and filenames and cap each at 65536 Unicode code points. The same caption rule applies to images and videos.",
+                "maxLength": 65536,
                 "type": [
                   "string",
                   "null"

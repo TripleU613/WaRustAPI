@@ -178,7 +178,9 @@ flag values and parity for unusual Android URI forms.
 (A0W or A0X). [EwA.A03](apk/2.26.43.72-media-image-ingress/image-projector.txt)
 0018..004a and [F1B.A05](apk/2.26.43.72-media-image-ingress/video-projector.txt)
 0022..0054 take the caption path before dimension handling when mode is
-1 and A06 is false. Empty captions on that path lead to an exception.
+1 and A06 is false. [FOt.CR7](apk/2.26.43.72-media-document-ingress/document-converter.txt)
+004e..0068 passes those same arguments to Eel.A01. Its 001a..003e
+caption path also exits before preview dimensions. Empty captions on that path lead to an exception.
 The dimension helper reports only whether each axis is written.
 
 | Condition after the caption path | Android assignment |
@@ -197,3 +199,21 @@ and video 0256..0274 also skip empty accessibility labels without trimming.
 and keeps declared field presence intact across replay. A missing axis in
 the result means no assignment. **Unknown.** Runtime context values for each
 message and final handset layout.
+
+## Media text limits
+
+**Confirmed, Android 2.26.43.72.** [Eel.A01](apk/2.26.43.72-media-document-ingress/document-projector.txt)
+018e..01f8 skips empty title, caption and filename independently. Title
+and filename pass through StringUtils.A0F with 0x10000 before separate
+1eQ.A0y and Ch6 writes. [9JR.A13](apk/2.26.43.72-media-labels/document.txt)
+applies the same cap to the caption. EwA.A03 0420..043a and F1B.A05
+023c..0256 send nonempty captions through [DBg.A11](apk/2.26.43.72-media-labels/caption.txt).
+[StringUtils.A0F](apk/2.26.43.72-media-labels/limit.txt) uses codePointCount
+and offsetByCodePoints before substring. Supplementary characters count
+once and combining marks count separately.
+
+**Implemented offline.** New ordinary inbox events apply this rule after
+existing envelope checks. A sender filename remains display text only.
+The code point limit is tested independently of the smaller byte limit
+on inspected messages. Stored events are unchanged. **Unknown.** Rendering
+of truncated text on a handset.

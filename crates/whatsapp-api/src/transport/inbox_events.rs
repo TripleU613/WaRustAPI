@@ -30,6 +30,8 @@ mod interactive;
 mod location;
 mod location_request;
 mod media_display;
+#[cfg(feature = "experimental-registration-https")]
+pub(super) use media_display::media_label;
 mod menu;
 mod order;
 mod parent;

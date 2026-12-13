@@ -1008,8 +1008,8 @@ pub(super) fn event_content(
                 mime_type: d.mime.clone(),
                 length: Some(d.length),
             },
-            caption,
-            file_name,
+            caption: caption.and_then(super::inbox_events::media_label),
+            file_name: file_name.and_then(super::inbox_events::media_label),
             quoted: None,
         },
         expiration,
@@ -4159,7 +4159,10 @@ mod tests {
             serde_json::from_str(crate::registration::request::TEMPLATE_JSON).unwrap();
         config.token = Zeroizing::new("offline-fixture".into());
         // Sender filename is metadata only, even if it looks like a relative path.
-        let payload = document_payload(&fixture, b"\x42\x0b../file.txt\xa2\x01\x07caption");
+        let payload = document_payload(
+            &fixture,
+            b"\x1a\x05title\x42\x0b../file.txt\xa2\x01\x07caption",
+        );
         let payload = if wrapped {
             nested(53, &nested(1, &payload))
         } else {
@@ -4220,6 +4223,10 @@ mod tests {
         assert_eq!(reference.length, Some(fixture.plaintext_len));
         assert_eq!(reference.kind, crate::model::message::MediaKind::Document);
         assert_eq!(caption.as_deref(), Some("caption"));
+        assert_eq!(
+            message.media_display.as_ref().unwrap().title.as_deref(),
+            Some("title")
+        );
         assert_eq!(file_name.as_deref(), Some("../file.txt"));
         assert_eq!(reference_selector(&store, reference).unwrap(), id);
         let output = dir.path().join("operator-choice.txt");

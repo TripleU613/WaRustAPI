@@ -1,0 +1,62 @@
+{
+  "caption": {
+    "class": "LX/DBg;",
+    "file": "caption.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A11",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/media_display.rs",
+      "crates/whatsapp-api/src/transport/media.rs"
+    ]
+  },
+  "document": {
+    "class": "LX/9JR;",
+    "file": "document.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A13",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/media_display.rs",
+      "crates/whatsapp-api/src/transport/media.rs"
+    ]
+  },
+  "filename": {
+    "class": "LX/1eQ;",
+    "file": "filename.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "Ch6",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/media_display.rs",
+      "crates/whatsapp-api/src/transport/media.rs"
+    ]
+  },
+  "limit": {
+    "class": "Lcom/whatsapp/infra/core/util/string/StringUtils;",
+    "file": "limit.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0F",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/media_display.rs",
+      "crates/whatsapp-api/src/transport/media.rs"
+    ]
+  },
+  "title": {
+    "class": "LX/1eQ;",
+    "file": "title.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0y",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/media_display.rs",
+      "crates/whatsapp-api/src/transport/media.rs"
+    ]
+  }
+}

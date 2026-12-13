@@ -1,3 +1,5 @@
+**Media labels (2026-12-12, offline).** New ordinary events skip empty captions, document titles and filenames and apply Android code point limits. Caption-only document handling skips thumbnail dimensions. [Evidence](docs/protocol/media-display.md#media-text-limits).
+
 **Media dimensions (2026-12-12, offline).** The library resolves paired and independent dimension assignments with supplied Android context. New image and video events omit empty accessibility labels. [Evidence](docs/protocol/media-display.md#dimension-assignment).
 
 **Video link selection (2026-12-12, offline).** Private video events validate metadata and DASH candidates independently. Library accessors apply supplied feature and chat context. [Evidence](docs/protocol/media-display.md#video-link-selection).

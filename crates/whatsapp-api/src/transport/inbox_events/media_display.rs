@@ -6,6 +6,18 @@ use prost::Message;
 mod scans;
 mod variants;
 
+// APK 2.26.43.72 Eel.A01, 9JR.A13 and DBg.A11 use StringUtils.A0F
+// with 0x10000 Unicode code points after skipping empty text.
+pub(in crate::transport) fn media_label(mut text: String) -> Option<String> {
+    const LIMIT: usize = 0x10000;
+    if text.len() > LIMIT
+        && let Some((end, _)) = text.char_indices().nth(LIMIT)
+    {
+        text.truncate(end);
+    }
+    (!text.is_empty()).then_some(text)
+}
+
 // DiL.dynamicMethod. Optional scalars preserve zero and explicit false.
 #[derive(Message)]
 struct Image {
@@ -148,7 +160,7 @@ pub(super) fn decode(payload: &[u8], content: &MessageContent) -> Option<Box<Med
         }
         (MediaKind::Document, 7) => {
             let d = Document::decode(raw).ok()?;
-            result.title = text(3);
+            result.title = text(3).and_then(media_label);
             result.page_count = d.pages;
             result.contact_vcard = d.vcard;
             result.thumbnail_width = d.width;
@@ -339,6 +351,27 @@ mod tests {
                 height: Some(5)
             }
         );
+    }
+    #[test]
+    fn document_title_counts_code_points_and_skips_empty_fields() {
+        let m = media(MediaKind::Document);
+        let title = "x".repeat(65535) + "😀";
+        for suffix in ["", "z", "😀"] {
+            assert_eq!(
+                media_label(format!("{title}{suffix}")).as_deref(),
+                Some(title.as_str())
+            );
+        }
+        // The 64 KiB envelope limit applies before string projection.
+        assert!(decode(&nested(7, &nested(3, title.as_bytes())), &m).is_none());
+        let small = "😀".repeat(1000);
+        let d = decode(&nested(7, &nested(3, small.as_bytes())), &m).unwrap();
+        assert_eq!(d.title.as_deref(), Some(small.as_str()));
+        assert!(decode(&nested(7, b"\x1a\x00"), &m).is_none());
+        let d = decode(&nested(7, b"\x1a\x01 "), &m).unwrap();
+        assert_eq!(d.title.as_deref(), Some(" "));
+        let combining = "x".repeat(65535) + "e\u{301}";
+        assert_eq!(media_label(combining).unwrap(), "x".repeat(65535) + "e");
     }
     #[test]
     fn audio_display_preserves_color_independently_of_waveform() {

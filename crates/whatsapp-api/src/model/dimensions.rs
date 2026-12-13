@@ -28,6 +28,11 @@ impl MediaDisplay {
     /// Documents return thumbnail assignments. Image and video fields
     /// retain their original wire presence on the event.
     pub fn dimension_writes(&self, kind: MediaKind, context: DimensionContext) -> DimensionWrites {
+        // EwA.A03 0018..004a, F1B.A05 0022..0054 and Eel.A01
+        // 001a..003e exit before any dimension assignment in caption mode.
+        if context.mode == 1 && !context.a06 {
+            return DimensionWrites::default();
+        }
         match kind {
             // Eel.A01 02ce..02f6 checks each preview dimension separately.
             MediaKind::Document => DimensionWrites {
@@ -35,11 +40,6 @@ impl MediaDisplay {
                 height: self.thumbnail_height,
             },
             MediaKind::Image | MediaKind::Video => {
-                // EwA.A03 0018..004a, F1B.A05 0022..0054. This early
-                // caption path precedes the chat type check.
-                if context.mode == 1 && !context.a06 {
-                    return DimensionWrites::default();
-                }
                 // EwA.A03 0072..008c,04e8..0510 and F1B.A05
                 // 0062..007a,0108..0130. 0Dn.A0a matches type 21.
                 if (context.a06 || context.chat_jid_type == 21)
@@ -89,6 +89,31 @@ mod tests {
             }
         }
     }
+    #[test]
+    fn document_caption_only_skips_even_present_thumbnail_dimensions() {
+        let m = MediaDisplay {
+            thumbnail_width: Some(11),
+            thumbnail_height: Some(12),
+            ..Default::default()
+        };
+        let ctx = DimensionContext {
+            mode: 1,
+            a06: false,
+            chat_jid_type: 21,
+        };
+        assert_eq!(
+            m.dimension_writes(MediaKind::Document, ctx),
+            DimensionWrites::default()
+        );
+        assert_eq!(
+            m.dimension_writes(MediaKind::Document, DimensionContext { a06: true, ..ctx }),
+            DimensionWrites {
+                width: Some(11),
+                height: Some(12)
+            }
+        );
+    }
+
     #[test]
     fn empty_dimensions_write_zero_only_on_the_unconditional_branch() {
         let ctx = DimensionContext {
