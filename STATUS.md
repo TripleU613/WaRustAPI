@@ -1,3 +1,5 @@
+**Call history lookup (2026-12-13, offline).** [Last matching row and privacy silence](docs/protocol/call-log.md#history-lookup-and-privacy-silence) support supplied local rows. No history writes or call signaling.
+
 **Incoming choices after edits (2026-12-13, offline).** [Direct and group proposals](docs/protocol/poll-add.md#incoming-proposals-after-edits) use freed slots without renumbering stored originals.
 
 **Pending poll choices after edits (2026-12-13, offline).** [Local proposals and acknowledgements](docs/protocol/poll-add.md#pending-choices-after-edits) use surviving option counts and preserve original row IDs.

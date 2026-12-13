@@ -164,6 +164,42 @@ mod tests {
     }
 
     #[test]
+    fn call_history_cursor_order_and_privacy_silence() {
+        let SyncEvent::NewMessage(m) =
+            event(b"fixture", &node(), b"\xaa\x04\x06\x08\x00\x10\x00\x20\x00")
+        else {
+            panic!()
+        };
+        let mut row = CallHistoryRow::from_message(&m, None).unwrap();
+        assert!(row.silence_invariant_holds(false));
+        let mut first = row.clone();
+        first.timestamp_ms = Some(999999);
+        row.offer_silence_reason = 2;
+        let mut unrelated = first.clone();
+        unrelated.key.transaction_id = 0;
+        assert_eq!(
+            CallHistoryRow::reconcile_history(&m, &[first, row.clone(), unrelated]),
+            Some(row.clone())
+        );
+        assert!(!row.silence_invariant_holds(false));
+        assert!(row.silence_invariant_holds(true));
+        row.participants = vec![("a".into(), 2), ("a".into(), 5)];
+        assert!(!row.silence_invariant_holds(false));
+        row.participants.push(("b".into(), 5));
+        assert!(row.silence_invariant_holds(false));
+        row.participants.clear();
+        row.group = Some("group".into());
+        assert!(row.silence_invariant_holds(false));
+        row.group = None;
+        row.result = 2;
+        assert!(row.silence_invariant_holds(false));
+        row.key.from_me = true;
+        assert!(!row.silence_invariant_holds(true));
+        row.result = 0;
+        assert!(row.silence_invariant_holds(false));
+    }
+
+    #[test]
     fn call_history_quote_and_ordinary_return_branches_are_separate() {
         let raw = b"\xaa\x04\x06\x08\x01\x10\x03\x20\x02";
         for n in [node(), group_node()] {
@@ -202,6 +238,14 @@ mod tests {
             prior.key.call_id = row.key.call_id.clone();
             assert!(CallHistoryRow::reconcile(&ordinary, Some(&prior)).is_none());
             let mut expected = row.clone();
+            let mut last = prior.clone();
+            last.offer_silence_reason = 2;
+            last.video = false;
+            expected.offer_silence_reason = 2;
+            assert_eq!(
+                CallHistoryRow::reconcile_history(&m, &[prior.clone(), last]),
+                Some(expected.clone())
+            );
             expected.offer_silence_reason = 1;
             assert_eq!(CallHistoryRow::reconcile(&m, Some(&prior)), Some(expected));
             assert_eq!(CallHistoryRow::reconcile(&m, None), Some(row));

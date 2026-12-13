@@ -1,0 +1,26 @@
+{
+  "A0V": {
+    "class": "LX/DxN;",
+    "file": "A0V.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0V",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log.rs"
+    ]
+  },
+  "A0W": {
+    "class": "LX/DxN;",
+    "file": "A0W.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0W",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log.rs"
+    ]
+  }
+}

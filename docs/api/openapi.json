@@ -1925,6 +1925,20 @@
       "description": "Project the GroupTerms continuation using the captured recheck flag and current PollNoticeContext. Returns Introduction or Callback, or None for other steps. Does not mutate notice state or submit a vote."
     },
     {
+      "symbol": "whatsapp_api::model::call_log::CallHistoryRow::reconcile_history",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Use the last exact key match in one account's supplied cursor order. Ordinary reports return the prior row or None. Quotes inherit only its silence reason. Read-only."
+    },
+    {
+      "symbol": "whatsapp_api::model::call_log::CallHistoryRow::silence_invariant_holds",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Check the local privacy silence diagnostic with caller-supplied call-link presence and normalized participant addresses. No mutation or rejection."
+    },
+    {
       "symbol": "whatsapp_api::store::poll::PollSelection::draft",
       "x-cli": null,
       "x-transport": ["library"],

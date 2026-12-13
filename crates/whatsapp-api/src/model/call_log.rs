@@ -150,22 +150,59 @@ impl CallHistoryRow {
     /// account-local history row. A quote is a private display snapshot.
     /// Ordinary received reports cannot manufacture local history.
     pub fn reconcile(message: &Message, prior: Option<&Self>) -> Option<Self> {
-        if matches!(&message.content, MessageContent::CallLog(_)) {
-            let prior = prior?;
-            let row = Self::from_message(message, Some(prior))?;
-            return (row.key == prior.key).then(|| prior.clone());
+        Self::reconcile_history(message, prior.map_or(&[], std::slice::from_ref))
+    }
+
+    /// Supply rows from one account in database cursor order. Android
+    /// 2.26.43.72 0kd.A07 0082..0088 moves to the last matching row.
+    /// No timestamp sort, alias lookup or history write is performed.
+    pub fn reconcile_history(message: &Message, history: &[Self]) -> Option<Self> {
+        let ordinary = matches!(&message.content, MessageContent::CallLog(_));
+        let mut candidate = if ordinary {
+            Self::from_message(message, None)?
+        } else {
+            let reference = message.content.snapshot_target()?;
+            if reference.key.chat != message.key.chat {
+                return None;
+            }
+            // F2g.A05 2330..2346 and 23ae..23c4 pass the quoted key and zero time.
+            Self::candidate(
+                &reference.key,
+                message.quoted_call.as_deref()?,
+                Some(0),
+                None,
+            )?
+        };
+        let prior = history.iter().rfind(|row| row.key == candidate.key);
+        if ordinary {
+            return prior.cloned();
         }
-        let reference = message.content.snapshot_target()?;
-        if reference.key.chat != message.key.chat {
-            return None;
+        if let Some(row) = prior {
+            candidate.offer_silence_reason = row.offer_silence_reason;
         }
-        // F2g.A05 2330..2346 and 23ae..23c4 pass the quoted key and zero time.
-        Self::candidate(
-            &reference.key,
-            message.quoted_call.as_deref()?,
-            Some(0),
-            prior,
-        )
+        Some(candidate)
+    }
+
+    /// Evaluate the privacy-silence diagnostic on an existing local row.
+    /// Supply call-link presence from the local history. Participant JIDs
+    /// must already be normalized. This neither rejects nor modifies a row.
+    pub fn silence_invariant_holds(&self, has_call_link: bool) -> bool {
+        // Android 2.26.43.72 DxN.A02 0000..0038 checks only reason 2.
+        if self.offer_silence_reason != 2 || self.result == 0 {
+            return true;
+        }
+        if self.key.from_me {
+            return false;
+        }
+        // A0W accepts incoming result 2. A0V tests the size of a map,
+        // so repeated reports for one participant only contribute once.
+        self.result == 2
+            || self.group.is_some()
+            || has_call_link
+            || self
+                .participants
+                .first()
+                .is_some_and(|(first, _)| self.participants.iter().any(|(jid, _)| jid != first))
     }
 
     fn candidate(

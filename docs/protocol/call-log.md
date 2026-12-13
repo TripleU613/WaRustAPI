@@ -125,3 +125,31 @@ Spoilers expose no separate call snapshot.
 group image replies, third-party attribution, own direction, wrapped
 questions and replies, concealed images, truncated calls and missing IDs.
 **Unknown.** Native rendering, live media traffic and complete wrapper parity.
+
+## History lookup and privacy silence
+
+**Confirmed, Android 2.26.43.72.** [0kd.A07](apk/2.26.43.72-call-history/lookup.txt)
+0082..0088 uses moveToLast after the four-column lookup.
+[DxN.A02](apk/2.26.43.72-call-history/A02.txt) 0000..0038 checks reason
+2. Result 0 passes. Otherwise the row must be incoming and either a
+group call or missed. [A0W](apk/2.26.43.72-call-silence/A0W.txt)
+0000..001c tests incoming result 2. [A0V](apk/2.26.43.72-call-silence/A0V.txt)
+0000..0028 checks for two or more participant map entries, call-link
+data or a group JID. [DxN labels](apk/2.26.43.72-call-history/labels.txt)
+00e6..00f4 and 0158..0166 identify the map and call-link fields.
+A02 passes its boolean to 00L.A0C at 0082.
+
+**Inferred Rust mapping.** CallHistoryRow::reconcile_history takes one
+account's rows in cursor order and selects the last exact key match.
+An ordinary report returns that row unchanged. A quote inherits only the
+silence reason and retains its own display metadata. The one-row API
+uses the same lookup. CallHistoryRow::silence_invariant_holds evaluates
+the diagnostic separately on local history with caller-supplied link
+presence and distinct normalized participant addresses. No check changes
+history or suppresses a quote.
+
+**Verified offline.** Fixtures cover a newer timestamp earlier in cursor
+order, unrelated transactions, duplicate participant addresses, link and
+group context, direction, missed and ongoing results, and quote metadata.
+**Unknown** native assertion handling, account alias resolution and live
+database ordering. The CLI still supplies no prior database rows.
