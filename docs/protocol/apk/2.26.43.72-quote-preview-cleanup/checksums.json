@@ -1,0 +1,42 @@
+{
+  "artwork.txt": {
+    "bytes": 2777,
+    "sha256": "9aa2b7072df81d67bd9a64fcd775e636a0dbbaa5ccb84210527fdc364f318072"
+  },
+  "clean.txt": {
+    "bytes": 63400,
+    "sha256": "a06eb5ab5fc9faddcede228ae134f70ec11a8c65cac416b1b707f967a93cd7b0"
+  },
+  "helper.txt": {
+    "bytes": 658,
+    "sha256": "4e6b9f06f3fde3665906e43579e5f3db3defdb9f816c77445c854a848153e888"
+  },
+  "inventory.json": {
+    "bytes": 2741,
+    "sha256": "362fcbfe5a062331bf8c4ee4c0eb6b616ee57b7a34d020c1a8b631aa9740a13a"
+  },
+  "manifest.json": {
+    "bytes": 1000,
+    "sha256": "af9eafff8b7060c2d4513d4adb98ec0d35c98c8b86dcf2b4ab47a31ae8fd25ef"
+  },
+  "metadata.txt": {
+    "bytes": 4694,
+    "sha256": "d0d2f475151635ade8f70a057218e45992d12babc930da46ae196e0e90dd3b21"
+  },
+  "music.txt": {
+    "bytes": 5254,
+    "sha256": "45930082aeca7c2d40068f27e348fa901b0caeba816357b75c81c294064b7073"
+  },
+  "names.txt": {
+    "bytes": 591,
+    "sha256": "3839c6d9b63160de9dd6169c5cc636274d84cd59f56c93154067f7d7b2f87d05"
+  },
+  "targets.json": {
+    "bytes": 1853,
+    "sha256": "712aa56f74819102feb5cec3dfe81db109a839ec01594dbb5d5dfa79151e1ad0"
+  },
+  "tokens.json": {
+    "bytes": 23020,
+    "sha256": "eb23b56ce46354e68e6c09f38d69e568e8c3a7c012bc02450e15454531cb002a"
+  }
+}

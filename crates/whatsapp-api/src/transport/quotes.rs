@@ -440,6 +440,46 @@ pub(super) fn saved_quote(payload: &[u8]) -> Vec<u8> {
         .unwrap_or_else(|| conversation(""))
 }
 
+// Android 2.26.43.72 F3d.A0B 0084..02d4 and F3d.A00.
+// Preserve plain hashes, dimensions, inline thumbnails and captions.
+// Follow only these fixed descriptor edges, never arbitrary field numbers.
+#[derive(Clone, Copy)]
+enum PreviewPart {
+    Text,
+    Icon,
+    Link,
+    Music,
+}
+
+fn clean_preview(mut raw: &[u8], part: PreviewPart) -> Option<Vec<u8>> {
+    use PreviewPart::*;
+    use prost::encoding::{DecodeContext, bytes::encode, decode_key, skip_field};
+    let mut out = Vec::new();
+    while !raw.is_empty() {
+        let start = raw;
+        let (n, w) = decode_key(&mut raw).ok()?;
+        skip_field(w, n, &mut raw, DecodeContext::default()).ok()?;
+        let child = match (part, n) {
+            // Di6.17 is rebuilt separately by snapshot.
+            (Text, 17 | 19 | 21..=23) | (Icon, 1 | 3..=5) | (Music, 5 | 7 | 11) => continue,
+            // Local policy for marked view-once text.
+            (Text, 30) => return None,
+            (Text, 33) => Icon,
+            (Text, 34) => Link,
+            // F3d.A00 processes Dgy.8. Apply the same rule to
+            // Di6.38 locally because it is also a 9AJ music record.
+            (Link, 8) | (Text, 38) => Music,
+            _ => {
+                out.extend_from_slice(&start[..start.len() - raw.len()]);
+                continue;
+            }
+        };
+        let cleaned = clean_preview(field(start, n)?, child)?;
+        encode(n, &cleaned, &mut out);
+    }
+    Some(out)
+}
+
 // F3w.A0A 0118..017c follows nested quotedMessage values. Limit
 // untrusted history to eight nested levels locally.
 fn snapshot(payload: &[u8], kind: u32, depth: usize) -> Option<Vec<u8>> {
@@ -451,7 +491,7 @@ fn snapshot(payload: &[u8], kind: u32, depth: usize) -> Option<Vec<u8>> {
         1 => Some(conversation(std::str::from_utf8(field(payload, 1)?).ok()?)),
         6 => {
             let body = field(payload, 6)?;
-            let mut text = without_field(body, 17)?;
+            let mut text = clean_preview(body, PreviewPart::Text)?;
             if has_field(body, 17)? {
                 let ctx = clean_context(field(body, 17)?, depth)?;
                 encode(17, &ctx, &mut text);
@@ -673,6 +713,53 @@ mod tests {
             let bad = [&secret[..], tail].concat();
             assert_eq!(strip_message_context(&bad), conversation(""));
             assert_eq!(saved_quote(&bad), conversation(""));
+        }
+    }
+
+    #[test]
+    fn quoted_previews_clear_remote_credentials_at_each_level() {
+        use prost::encoding::bytes::encode;
+        fn marked(keep: &[u8], remove: &[u32]) -> Vec<u8> {
+            let mut body = keep.to_vec();
+            for &n in remove {
+                encode(n, &b"SECRET".to_vec(), &mut body);
+            }
+            body
+        }
+        let mut music = marked(b"\x22\x04Song\x32\x01H", &[5, 7, 11]);
+        let mut link = Vec::new();
+        encode(8, &music, &mut link);
+        let mut text = marked(b"\x0a\x02Hi\xa2\x01\x01H", &[19, 21, 22, 22]);
+        prost::encoding::int64::encode(23, &77, &mut text);
+        let mut icon = marked(b"\x12\x01H\x30\x05", &[1, 3, 4]);
+        prost::encoding::int64::encode(5, &88, &mut icon);
+        encode(33, &icon, &mut text);
+        encode(34, &link, &mut text);
+        music.extend_from_slice(b"\x1a\x01A");
+        encode(38, &music, &mut text);
+        let mut msg = Vec::new();
+        encode(6, &text, &mut msg);
+        let reply = saved_quote(&reply_payload("reply", "OLD", "1@lid", msg));
+        assert!(!reply.windows(6).any(|w| w == b"SECRET"));
+        let quoted = decode(&reply).unwrap().quoted.unwrap();
+        let text = field(&quoted, 6).unwrap();
+        assert_eq!(
+            crate::signal::payload_fields(text).unwrap(),
+            [1, 20, 33, 34, 38]
+        );
+        assert_eq!(field(text, 33).unwrap(), b"\x12\x01H\x30\x05");
+        assert_eq!(
+            field(field(text, 34).unwrap(), 8).unwrap(),
+            b"\x22\x04Song\x32\x01H"
+        );
+        assert_eq!(field(text, 38).unwrap(), b"\x22\x04Song\x32\x01H\x1a\x01A");
+        assert_eq!(saved_quote(&quoted), quoted);
+        for bad in [
+            &b"\x32\x04\x8a\x02\x01\x80"[..],
+            b"\x32\x03\xf0\x01\x01",
+            b"\x32\x06\x8a\x02\x00\x8a\x02\x00",
+        ] {
+            assert_eq!(saved_quote(bad), conversation(""));
         }
     }
 

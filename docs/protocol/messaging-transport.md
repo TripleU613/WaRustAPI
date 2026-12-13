@@ -742,6 +742,26 @@ cleaned inner images, stable repeated projection and deep-chain truncation.
 The Android runtime flags, native depth limits and live presentation remain
 unknown.
 
+### Quoted link previews
+
+**Confirmed, APK 2.26.43.72.** [F3w.A0A](apk/2.26.43.72-nested-quote-cleanup/recursive.txt)
+00f8..0104 can delegate to [F3d.A0B](apk/2.26.43.72-quote-preview-cleanup/clean.txt).
+At 0084..01e0 the extended text branch clears the path, encrypted hash,
+key and timestamp for the thumbnail (Di6 fields 19, 21, 22, 23) and
+favicon (DgQ fields 1, 3, 4, 5). See [remote image descriptors](status-previews.md#remote-image-metadata).
+At 0204..029c Di6.34 contains [Dgy.8](apk/2.26.43.72-quote-preview-cleanup/metadata.txt).
+[F3d.A00](apk/2.26.43.72-quote-preview-cleanup/artwork.txt) clears
+[9AJ](apk/2.26.43.72-quote-preview-cleanup/music.txt) artwork path,
+encrypted hash and media key (5, 7, 11).
+
+**Local policy, offline.** Apply cleanup to saved extended text even
+when nested. Apply the artwork rule to Di6.38 as well. APK field
+references identify LX/F44.A0U reading Di6.musicMetadata_ as LX/9AJ
+at dex offset 0x6d873e. F3d.A0B itself only showed the nested Dgy
+path. Tests retain plaintext hashes, dimensions and titles and check
+that synthetic key markers are absent. Ambiguous nested metadata and
+view-once text fall back to empty content. Live rendering is unknown.
+
 ### Contact device-list synchronization (comparison 2.26.37.71)
 
 Same build and hash as the prekey section. The cross-device class names
