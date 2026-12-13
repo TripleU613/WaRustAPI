@@ -1,3 +1,5 @@
+**Own-device contact copies (2026-12-12, offline).** Authenticated single and bundled cards from an existing session now appear as outgoing events in the recipient chat. [Trace and encrypted regression](docs/protocol/contact-cards.md#own-device-copies).
+
 **Incoming contact cards (2026-12-12, offline).** Direct and group events now preserve single contacts and ordered vCard bundles. Full events contain private contact text. Summary output remains redacted. [APK trace and tests](docs/protocol/contact-cards.md).
 
 **Audio display metadata (2026-12-12, offline).** Ordinary audio and voice notes now preserve declared seconds, bounded waveform data and independent background color. Only the sealed-reference library lookup returns samples. [Android branch trace and tests](docs/protocol/media-network-outcomes.md#audio-display-metadata).

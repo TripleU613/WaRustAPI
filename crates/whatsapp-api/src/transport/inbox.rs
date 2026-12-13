@@ -6673,11 +6673,128 @@ mod tests {
             .unwrap(),
             "unknown_poll"
         );
+        // Exercise both Android contact forms through the held encrypted
+        // session. A malformed bundle must leave the receive transaction idle.
+        let mut card_session = after_revoke_session;
+        for (id, body, expected) in [
+            ("BAD-CARDS", b"\x6a\x02\x12\x00".as_slice(), None),
+            ("ONE-CARD", b"\x22\x06\x82\x01\x03abc", Some("vcard")),
+            (
+                "MANY-CARDS",
+                b"\x6a\x08\x12\x06\x82\x01\x03xyz",
+                Some("contact_array"),
+            ),
+        ] {
+            let mut sent_card = b"\x0a\x0967890@lid".to_vec();
+            prost::encoding::bytes::encode(2, &body.to_vec(), &mut sent_card);
+            let mut wrapped = Vec::new();
+            prost::encoding::bytes::encode(31, &sent_card, &mut wrapped);
+            wrapped.extend(b"\x9a\x02\x02\x08\x02");
+            let prepared = direct::prepare_payload(
+                &sender,
+                receiver.own_jid.as_ref().unwrap(),
+                None,
+                Some(&card_session),
+                Some(&sent.identity),
+                &wrapped,
+            )
+            .await
+            .unwrap();
+            card_session = prepared.session;
+            let message = Node::new("message")
+                .attr("from", peer_device.clone())
+                .attr("recipient", "67890@lid")
+                .attr("id", id)
+                .attr("type", "media")
+                .children(vec![
+                    Node::new("enc")
+                        .attr("type", prepared.kind)
+                        .attr("v", "2")
+                        .attr("mediatype", expected.unwrap_or("contact_array"))
+                        .bytes(prepared.ciphertext.to_vec()),
+                ]);
+            let capture = preserve(&store, &message).unwrap();
+            let head = store.journal_head().unwrap();
+            let result = process(&store, &receiver, &message, &capture)
+                .await
+                .unwrap();
+            let Some(kind) = expected else {
+                assert_eq!(result, IncomingResult::Unsupported);
+                assert_eq!(store.journal_head().unwrap(), head);
+                assert!(
+                    super::super::own_device::confirmation(&store, &receiver, &message)
+                        .unwrap()
+                        .is_none()
+                );
+                continue;
+            };
+            assert_eq!(result, IncomingResult::Decrypted);
+            let batch = store
+                .read_events(
+                    &crate::store::ConsumerId::new("own-cards").unwrap(),
+                    head,
+                    10,
+                )
+                .unwrap();
+            assert_eq!(batch.events.len(), 1);
+            let crate::sync::SyncEvent::NewMessage(card) = &batch.events[0].event else {
+                panic!()
+            };
+            use crate::model::message::{Direction, MessageContent, SharedContacts};
+            assert_eq!(card.key.direction, Direction::Outgoing);
+            assert!(card.key.sender.is_none());
+            assert_eq!(card.key.chat.jid().to_string(), "67890@lid");
+            let MessageContent::Contacts { cards, .. } = &card.content else {
+                panic!()
+            };
+            match cards {
+                SharedContacts::Single { vcard, .. } => {
+                    assert_eq!(kind, "vcard");
+                    assert_eq!(vcard.as_deref(), Some("abc"));
+                }
+                SharedContacts::Bundle { vcards, .. } => {
+                    assert_eq!(kind, "contact_array");
+                    assert_eq!(vcards, &["xyz"]);
+                }
+            }
+            assert!(
+                super::super::own_device::confirmation(&store, &receiver, &message)
+                    .unwrap()
+                    .is_some()
+            );
+            let committed = store.journal_head().unwrap();
+            assert_eq!(
+                process(&store, &receiver, &message, &capture)
+                    .await
+                    .unwrap(),
+                IncomingResult::Duplicate
+            );
+            assert_eq!(store.journal_head().unwrap(), committed);
+        }
+        drop(store);
+        let store = open(false);
+        assert!(matches!(
+            store
+                .read_events(
+                    &crate::store::ConsumerId::new("own-card-reopen").unwrap(),
+                    crate::model::ids::EventCursor::START,
+                    100
+                )
+                .unwrap()
+                .events
+                .last()
+                .unwrap()
+                .event,
+            crate::sync::SyncEvent::NewMessage(crate::model::message::Message {
+                content: crate::model::message::MessageContent::Contacts { .. },
+                ..
+            })
+        ));
         let next = direct::prepare_payload(
             &sender,
             receiver.own_jid.as_ref().unwrap(),
             None,
-            Some(&after_revoke_session),
+            Some(&card_session),
             Some(&sent.identity),
             b"\x0a\x05hello",
         )

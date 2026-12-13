@@ -1,0 +1,5 @@
+# LX/DdA;  (3 fields)
+#   followed helper LX/DBg;->A1Y
+   1  destinationJid
+   2  message
+   3  phash

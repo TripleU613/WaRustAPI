@@ -99,6 +99,12 @@ pub(super) fn payload(payload: &[u8], chat: &Jid) -> Option<Zeroizing<Vec<u8>>> 
         extended: Option<Vec<u8>>,
         #[prost(bytes = "vec", optional, tag = "3")]
         image: Option<Vec<u8>>,
+        // APK 2.26.43.72 DiW fields 4 and 13. Exh.A01 replaces field 35
+        // on the selected inner message; preserve both nested card bytes.
+        #[prost(bytes = "vec", optional, tag = "4")]
+        contact: Option<Vec<u8>>,
+        #[prost(bytes = "vec", optional, tag = "13")]
+        contacts: Option<Vec<u8>>,
         #[prost(bytes = "vec", optional, tag = "7")]
         document: Option<Vec<u8>>,
         #[prost(bytes = "vec", optional, tag = "8")]
@@ -151,7 +157,7 @@ pub(super) fn payload(payload: &[u8], chat: &Jid) -> Option<Zeroizing<Vec<u8>>> 
     if fields.iter().any(|f| {
         !matches!(
             f,
-            1 | 3 | 6 | 7 | 8 | 9 | 12 | 26 | 35 | 46 | 50 | 51 | 64 | 66
+            1 | 3 | 4 | 6 | 7 | 8 | 9 | 12 | 13 | 26 | 35 | 46 | 50 | 51 | 64 | 66
         )
     }) || fields.iter().filter(|&&f| f != 35).count() != 1
     {
@@ -177,9 +183,11 @@ pub(super) fn payload(payload: &[u8], chat: &Jid) -> Option<Zeroizing<Vec<u8>>> 
     if let Some(context) = &text.context {
         crate::signal::direct::payload_fields(context).ok()?;
     }
-    if let Some(context) = outer.context {
-        // CjY.A01 replaces inner Message context with outer context when present.
-        text.context = Some(context);
+    // 2.26.43.72 Exh.A01 calls DBd.A12 (absent -> default DiV)
+    // then DWP.A0s. Scope the new default to the traced contact paths;
+    // legacy poll fixtures preserve their inner secret without outer context.
+    if outer.context.is_some() || text.contact.is_some() || text.contacts.is_some() {
+        text.context = Some(outer.context.unwrap_or_default());
         Some(Zeroizing::new(text.encode_to_vec()))
     } else {
         Some(inner)
@@ -838,6 +846,43 @@ mod tests {
             super::super::chat_settings::limit_sharing_payload(true, 0),
         ] {
             assert!(payload(&wrap(&inner), &chat).is_none());
+        }
+    }
+
+    #[test]
+    fn synchronized_cards_keep_nested_context_and_reject_mixed_roots() {
+        let chat = Jid::parse("67890@lid").unwrap();
+        let wrap = |inner: &[u8]| {
+            let mut sent = b"\x0a\x0967890@lid".to_vec();
+            prost::encoding::bytes::encode(2, &inner.to_vec(), &mut sent);
+            let mut outer = Vec::new();
+            prost::encoding::bytes::encode(31, &sent, &mut outer);
+            outer.extend(b"\x9a\x02\x02\x08\x02");
+            outer
+        };
+        for root in [
+            b"\x22\x08\x8a\x01\x05\x0a\x03ref".as_slice(),
+            b"\x6a\x06\x12\x04\x82\x01\x01a",
+        ] {
+            let mut inner = root.to_vec();
+            inner.extend(b"\x9a\x02\x02\x08\x01");
+            let mut expected = root.to_vec();
+            expected.extend(b"\x9a\x02\x02\x08\x02");
+            assert_eq!(payload(&wrap(&inner), &chat).unwrap().as_slice(), expected);
+            let mut no_outer = wrap(&inner);
+            no_outer.truncate(no_outer.len() - 5);
+            let mut defaulted = root.to_vec();
+            defaulted.extend(b"\x9a\x02\x00");
+            assert_eq!(payload(&no_outer, &chat).unwrap().as_slice(), defaulted);
+            assert!(payload(&wrap(&inner), &Jid::parse("67891@lid").unwrap()).is_none());
+            for extra in [
+                b"\x22\x00".as_slice(),
+                b"\x6a\x00",
+                b"\x0a\x01x",
+                b"\xaa\x02\x00",
+            ] {
+                assert!(payload(&wrap(&[root, extra].concat()), &chat).is_none());
+            }
         }
     }
 

@@ -29,6 +29,51 @@
       "crates/whatsapp-api/src/model/message.rs"
     ]
   },
+  "own-contact-assign-context": {
+    "class": "LX/DWP;",
+    "file": "DWP.txt",
+    "method_filter": "A0s",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/own_device.rs"
+    ]
+  },
+  "own-contact-outer-context": {
+    "class": "LX/DBd;",
+    "file": "DBd.txt",
+    "method_filter": "A12",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/own_device.rs"
+    ]
+  },
+  "own-contact-sent-schema": {
+    "class": "LX/DdA;",
+    "file": "DdA.txt",
+    "method_filter": "dynamicMethod",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/own_device.rs"
+    ]
+  },
+  "own-contact-unwrap": {
+    "class": "LX/Exh;",
+    "file": "Exh.txt",
+    "method_filter": "A01",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/own_device.rs"
+    ]
+  },
+  "own-contact-wrapper-bit": {
+    "class": "LX/DBg;",
+    "file": "DBg.txt",
+    "method_filter": "A1L",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/own_device.rs"
+    ]
+  },
   "single-contact-receive": {
     "class": "LX/FPh;",
     "file": "FPh.txt",

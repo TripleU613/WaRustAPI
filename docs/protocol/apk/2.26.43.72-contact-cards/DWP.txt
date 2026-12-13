@@ -1,0 +1,14 @@
+# class: LX/DWP;
+# extends: Lcom/google/protobuf/GeneratedMessageLite$Builder;
+
+.method public A0s(VL)  # .registers 5
+    # full signature: LX/DWP;->A0s(LX/DiV;)V
+    0000..0006  invoke-static  {v3, v4}, LX/DBf;->A0Z(Lcom/google/protobuf/GeneratedMessageLite$Builder;Ljava/lang/Object;)LX/DiW;
+    0006..0008  move-result-object  v2
+    0008..000c  iput-object  v4, v2, LX/DiW;->messageContextInfo_:LX/DiV;
+    000c..0010  iget  v1, v2, LX/DiW;->bitField0_:I
+    0010..0014  const/high16  v0, #0x4000000
+    0014..0016  or-int/2addr  v1, v0
+    0016..001a  iput  v1, v2, LX/DiW;->bitField0_:I
+    001a..001c  return-void
+.end method

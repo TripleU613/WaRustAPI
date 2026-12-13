@@ -43,4 +43,34 @@ fields, presence, quote attribution, expiry, the array limit, malformed
 input, encrypted journal replay after reopen and outbox refusal.
 
 **Unknown live.** No incoming handset card, rendering or contact import
-was tested. Contact sending and own-device synchronization remain open.
+was tested. Contact sending and live synchronization remain open.
+
+## Own-device copies
+
+**Confirmed static, 2.26.43.72.** [DiW](apk/2.26.43.72-contact-cards/fields.txt)
+assigns deviceSentMessage 31 and messageContextInfo 35. The
+[DdA descriptor](apk/2.26.43.72-contact-cards/DdA.txt) at 0052 gives
+[destinationJid 1, message 2 and phash 3](apk/2.26.43.72-contact-cards/sent-fields.txt).
+[Exh.A01](apk/2.26.43.72-contact-cards/Exh.txt) reads outer context at
+000a, tests bit 0x02000000 through [DBg.A1L](apk/2.26.43.72-contact-cards/DBg.txt)
+and selects DdA.message at 0032. [DBd.A12](apk/2.26.43.72-contact-cards/DBd.txt)
+substitutes the default DiV for a missing outer context. Consequently the
+0044 null guard still permits [DWP.A0s](apk/2.26.43.72-contact-cards/DWP.txt)
+to replace the selected message context and set its presence bit.
+This does not replace DeT or Dd9 field 17. [DDS.A07](apk/2.26.43.72-media-audio-ingress/audio-classifier.txt)
+at 002c..004e returns vcard or contact_array for the two content bits.
+
+**Implemented offline.** The [held-session path](own-device-text.md)
+now admits one inner contact root. It preserves the nested bytes when
+replacing field 35 and applies the empty default for contact copies only.
+Other wrapper types retain previous behavior, including poll secret handling.
+The existing journal projector supplies recipient chat, outgoing direction
+and absent sender. Receiving a copy does not create an outbox intent.
+
+The encrypted primary-LID regression sends a malformed bundle, a single card
+and an array through the local peer fixture. It checks refusal without an
+event or confirmation, duplicate suppression, confirmation eligibility for
+committed records and journal recovery after reopen. A separate wrapper
+fixture checks exact destination, mixed roots, nested quote retention and
+outer replacement with present and absent context. **Inferred** integration
+of the wrapper with both contact converters. **Unknown live** across devices.

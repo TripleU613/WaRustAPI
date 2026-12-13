@@ -1,0 +1,11 @@
+# class: LX/DBg;
+# extends: Ljava/lang/Object;
+
+.method public A1L(ZII)  # .registers 3
+    # full signature: LX/DBg;->A1L(II)Z
+    0000..0002  and-int/2addr  v1, v2
+    0002..0004  const/4  v0, #0x0
+    0004..0008  if-eqz  v1, +0x3
+    0008..000a  const/4  v0, #0x1
+    000a..000c  return  v0
+.end method

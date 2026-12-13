@@ -1,0 +1,32 @@
+# class: LX/Exh;
+# extends: Ljava/lang/Object;
+
+.method public A01(LL)  # .registers 5
+    # full signature: LX/Exh;->A01([B)LX/08T;
+    0000..0006  invoke-static  {v4}, LX/DiW;->A01([B)LX/DiW;
+    0006..0008  move-result-object  v4
+    0008..000a  move-object  v3, v4
+    000a..0010  invoke-static  {v4}, LX/DBd;->A12(LX/DiW;)LX/DiV;
+    0010..0012  move-result-object  v2
+    0012..0016  iget  v1, v4, LX/DiW;->bitField0_:I
+    0016..001a  const/high16  v0, #0x2000000
+    001a..0020  invoke-static  {v1, v0}, LX/DBg;->A1L(II)Z
+    0020..0022  move-result  v0
+    0022..0026  if-eqz  v0, +0x11
+    0026..002a  iget-object  v0, v4, LX/DiW;->deviceSentMessage_:LX/DdA;
+    002a..002e  if-nez  v0, +0x4
+    002e..0032  sget-object  v0, LX/DdA;->DEFAULT_INSTANCE:LX/DdA;
+    0032..0036  iget-object  v3, v0, LX/DdA;->message_:LX/DiW;
+    0036..003a  if-nez  v3, +0x4
+    003a..003e  sget-object  v3, LX/DiW;->DEFAULT_INSTANCE:LX/DiW;
+    003e..0044  invoke-static  {v3}, LX/00l;->A08(Ljava/lang/Object;)V
+    0044..0048  if-eqz  v2, +0xd
+    0048..004e  invoke-static  {v3}, LX/DBc;->A0t(Lcom/google/protobuf/GeneratedMessageLite;)LX/DWP;
+    004e..0050  move-result-object  v0
+    0050..0056  invoke-virtual  {v0, v2}, LX/DWP;->A0s(LX/DiV;)V
+    0056..005c  invoke-virtual  {v0}, Lcom/google/protobuf/GeneratedMessageLite$Builder;->build()Lcom/google/protobuf/GeneratedMessageLite;
+    005c..005e  move-result-object  v3
+    005e..0064  invoke-static  {v4, v3}, LX/08T;->A00(Ljava/lang/Object;Ljava/lang/Object;)LX/08T;
+    0064..0066  move-result-object  v0
+    0066..0068  return-object  v0
+.end method
