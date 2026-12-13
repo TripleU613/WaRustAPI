@@ -1,3 +1,5 @@
+**Question media (2026-12-12, offline).** Image, audio, video and video-note questions and replies retain their role, private caption, quote and account-bound attachment reference. [Evidence](docs/protocol/questions.md#media-attachments).
+
 **Spoiler messages (2026-12-12, offline).** Private events distinguish concealed text, images and videos. Attachment lists and references preserve the spoiler flag. [Evidence and display rules](docs/protocol/spoilers.md).
 
 **Question answers (2026-12-12, offline).** Private events distinguish wrapped replies, keyed responses and status answers. [Evidence and limits](docs/protocol/questions.md#replies-and-answers).

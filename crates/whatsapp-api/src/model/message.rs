@@ -186,6 +186,22 @@ impl std::fmt::Debug for Spoiler {
     }
 }
 
+/// Media carried by a question or a wrapped reply.
+#[derive(Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct QuestionMedia {
+    /// Account-bound reference to the original wrapped message.
+    pub reference: MediaReference,
+    /// Optional image or video caption.
+    pub caption: Option<String>,
+    /// Optional parent message.
+    pub quoted: Option<MessageRef>,
+}
+impl std::fmt::Debug for QuestionMedia {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str("QuestionMedia([redacted])")
+    }
+}
+
 /// Domain message content.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[non_exhaustive]
@@ -200,6 +216,10 @@ pub enum MessageContent {
     StatusQuestionAnswer(Box<QuestionAnswer>),
     /// Concealed text or attachment.
     Spoiler(Box<Spoiler>),
+    /// Android question with a media attachment.
+    MediaQuestion(Box<QuestionMedia>),
+    /// Android question reply with a media attachment.
+    MediaQuestionReply(Box<QuestionMedia>),
     /// Plain text (may quote another message).
     Text {
         /// Body text.

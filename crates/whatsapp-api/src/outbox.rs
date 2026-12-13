@@ -207,7 +207,9 @@ fn validate(req: &SendRequest, limits: &Limits) -> Result<()> {
         MessageContent::KeepInChat { target, .. } => {
             crate::transport::chat_settings::validate_keep(req.chat.jid(), target)
         }
-        MessageContent::Question(_)
+        MessageContent::MediaQuestion(_)
+        | MessageContent::MediaQuestionReply(_)
+        | MessageContent::Question(_)
         | MessageContent::QuestionReply(_)
         | MessageContent::QuestionResponse(_)
         | MessageContent::StatusQuestionAnswer(_) => {

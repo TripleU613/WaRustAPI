@@ -1,0 +1,26 @@
+# class: LX/F44;
+# extends: Ljava/lang/Object;
+.method public A0U(LLLL)  # .registers 28
+    # full signature: LX/F44;->A0U(LX/Ek1;LX/DiW;LX/DgW;)LX/EnE;
+    05c0..05c4  iget  v4, v0, LX/DiW;->bitField0_:I
+    05c4..05c8  and-int/lit8  v4, v4, #0x4
+    05c8..05ce  invoke-static  {v4}, LX/2L9;->A1M(I)Z
+    05ce..05d0  move-result  v4
+    05d0..05d4  if-eqz  v4, +0xe
+    05d4..05d8  iget-object  v4, v0, LX/DiW;->imageMessage_:LX/DiL;
+    088a..088e  iget  v4, v0, LX/DiW;->bitField0_:I
+    088e..0892  and-int/lit16  v4, v4, #0x80
+    0892..0898  invoke-static  {v4}, LX/2L9;->A1M(I)Z
+    0898..089a  move-result  v4
+    089a..089e  if-eqz  v4, +0x17
+    089e..08a2  iget-object  v4, v0, LX/DiW;->audioMessage_:LX/Dhn;
+    08c8..08ce  invoke-virtual  {v0}, LX/DiW;->A0H()Z
+    08ce..08d0  move-result  v4
+    08d0..08d4  if-eqz  v4, +0xe
+    08d4..08d8  iget-object  v4, v0, LX/DiW;->videoMessage_:LX/DiM;
+    1a34..1a38  iget  v5, v0, LX/DiW;->bitField1_:I
+    1a38..1a3c  const/high16  v4, #0x200000
+    1a3c..1a42  invoke-static  {v5, v4}, LX/DBg;->A1L(II)Z
+    1a42..1a44  move-result  v4
+    1a44..1a48  if-eqz  v4, +0x17
+    1a48..1a4c  iget-object  v4, v0, LX/DiW;->ptvMessage_:LX/DiM;

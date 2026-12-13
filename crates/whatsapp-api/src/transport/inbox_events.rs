@@ -405,7 +405,21 @@ fn quoted_media_content(
         else {
             return Ok(None);
         };
-        content = if role == AttachmentRole::Spoiler {
+        content = if matches!(
+            role,
+            AttachmentRole::Question | AttachmentRole::QuestionReply
+        ) {
+            let media = Box::new(crate::model::message::QuestionMedia {
+                reference,
+                caption,
+                quoted,
+            });
+            if role == AttachmentRole::Question {
+                MessageContent::MediaQuestion(media)
+            } else {
+                MessageContent::MediaQuestionReply(media)
+            }
+        } else if role == AttachmentRole::Spoiler {
             let mut reference = reference;
             reference.spoiler = true;
             MessageContent::Spoiler(Box::new(crate::model::message::Spoiler::Media {

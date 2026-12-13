@@ -113,15 +113,15 @@ pub(super) fn decode(
         return Some((content, None));
     }
     // FQG.C9d checks the same text bits as FQH with a different selector.
-    let wrapper = match root {
+    let wrapper = zeroize::Zeroizing::new(match root {
         101 => env.wrapper?,
         106 => env.reply?,
         _ => return None,
-    };
+    });
     if payload_fields(&wrapper).ok()?.as_slice() != [1] {
         return None;
     }
-    let inner = Wrapper::decode(wrapper.as_slice()).ok()?.message?;
+    let inner = zeroize::Zeroizing::new(Wrapper::decode(wrapper.as_slice()).ok()?.message?);
     // FQH.C9d 004e..0094 checks extended text or conversation for selector 22.
     if !matches!(
         payload_fields(&inner).ok()?.as_slice(),

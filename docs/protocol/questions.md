@@ -48,3 +48,32 @@ parent. Wrapped replies use the existing text quote and expiry checks.
 **Unknown.** Runtime selectors, unusual broadcast and alias attribution,
 parent existence and live delivery. Offline tests cover malformed keys,
 group attribution, status references, quote handling and encrypted copies.
+
+## Media attachments
+
+**Confirmed in Android 2.26.43.72.** [F44.A0U presence checks](apk/2.26.43.72-question-media/presence.txt)
+associate the masks below with the [DiW fields](apk/2.26.43.72-contact-cards/fields.txt).
+[Question reader FQH.C9d](apk/2.26.43.72-questions/FQH-C9d.txt) and
+[reply reader FQG.C9d](apk/2.26.43.72-question-answers/FQG-C9d.txt) use
+the same masks before dispatching the nested message to the usual reader.
+DiW.A0H tests bitField0_ mask 0x100.
+
+| Inner type | Field | Presence word and mask | Question selector | Reply selector |
+|---|---:|---|---:|---:|
+| Image | 3 | 0 / 0x4 | 23 | 1 |
+| Video | 9 | 0 / 0x100 | 24 | 3 |
+| Audio | 8 | 0 / 0x80 | 2 | 2 |
+| Video note | 66 | 1 / 0x200000 | 81 | 81 |
+
+FQH.A00 reads 0x3b8e for image and video. FGj.A02 uses 0x6934 for
+audio and video notes. FQG uses 0x47d9 and 0x6935 respectively.
+
+**Inferred local policy.** Accept one supported attachment inside one
+DXv wrapper. Distinct private events preserve the outer role. Quotes,
+captions, voice-note and video-note distinctions, media authentication,
+expiry and view-once checks follow the existing inner readers. Resolve
+the sealed reference against the original checkpoint after reopening.
+A removed source, mixed roots or another wrapper cannot supply a file.
+
+**Unknown.** Effective selector lists, live availability by chat type
+and sending. The tests use local synthetic encrypted fixtures.

@@ -1,0 +1,14 @@
+{
+  "question-media-presence": {
+    "class": "LX/F44;",
+    "file": "presence.txt",
+    "method_filter": "A0U",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/message.rs",
+      "crates/whatsapp-api/src/transport/inbox_events.rs",
+      "crates/whatsapp-api/src/transport/media.rs",
+      "crates/whatsapp-api/src/transport/inbox_events/question.rs"
+    ]
+  }
+}

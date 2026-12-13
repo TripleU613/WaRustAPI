@@ -607,12 +607,27 @@ pub(super) enum AttachmentRole {
     Ordinary,
     EventCover,
     PollOption,
+    Question,
+    QuestionReply,
     Spoiler,
 }
 
 /// Normalize exactly one Android wrapper for journal and cache lookup alike.
 pub(super) fn ordinary_body(payload: &[u8]) -> Result<Option<(&[u8], AttachmentRole)>> {
     let fields = crate::signal::direct::payload_fields(payload)?;
+    // 2.26.43.72 FQH.C9d and FQG.C9d. F44.A0U ties their presence
+    // masks to image, audio, video and PTV. See docs/protocol/questions.md.
+    for (tag, role) in [
+        (101, AttachmentRole::Question),
+        (106, AttachmentRole::QuestionReply),
+    ] {
+        if fields.contains(&tag) {
+            return Ok([3, 8, 9, 66]
+                .into_iter()
+                .find_map(|body| wrapped_body(payload, tag, body))
+                .map(|inner| (inner, role)));
+        }
+    }
     // Android 2.26.43.72 Exd.A01 and FR3.C9h, DiW.118 -> DXv.message.
     // A single image or video only. Descriptor checks still reject view-once flags.
     if fields.contains(&118) {
@@ -1427,6 +1442,12 @@ mod tests {
     async fn spoiler_reference_survives_restart_and_rechecks_source() {
         check_wrapped_image(118).await;
     }
+    #[tokio::test]
+    async fn question_media_images_reopen_and_recheck_source() {
+        for tag in [101, 106] {
+            check_wrapped_image(tag).await;
+        }
+    }
     async fn check_wrapped_image(tag: u32) {
         use super::*;
         use crate::{
@@ -1556,6 +1577,19 @@ mod tests {
                 changed.spoiler = false;
                 assert!(reference_selector(&store, &changed).is_err());
                 (reference, caption)
+            }
+            (MessageContent::MediaQuestion(c), 101)
+            | (MessageContent::MediaQuestionReply(c), 106) => {
+                assert_eq!(format!("{c:?}"), "QuestionMedia([redacted])");
+                assert!(!c.reference.spoiler);
+                assert_eq!(
+                    *c,
+                    serde_json::from_slice::<Box<crate::model::message::QuestionMedia>>(
+                        &serde_json::to_vec(c).unwrap()
+                    )
+                    .unwrap()
+                );
+                (&c.reference, &c.caption)
             }
             (MessageContent::EventCover { cover: c, .. }, 85) => {
                 assert_eq!(format!("{c:?}"), "EventCover([redacted])");
@@ -1884,6 +1918,18 @@ mod tests {
         prost::encoding::encode_varint(body.len() as u64, &mut payload);
         payload.extend(body);
         let d = descriptor(&payload).unwrap().unwrap();
+        for (tag, role) in [
+            (101, AttachmentRole::Question),
+            (106, AttachmentRole::QuestionReply),
+        ] {
+            let wrapped = nested(tag, &nested(1, &payload));
+            let (inner, actual) = ordinary_body(&wrapped).unwrap().unwrap();
+            assert_eq!(actual, role);
+            assert_eq!(
+                &**decrypt(&descriptor(inner).unwrap().unwrap(), &enc.body).unwrap(),
+                plain
+            );
+        }
         assert_eq!(serde_json::to_value(d.kind).unwrap(), "audio");
         assert_eq!(&**decrypt(&d, &enc.body).unwrap(), plain);
         let mut damaged = enc.body.clone();
@@ -2376,6 +2422,76 @@ mod tests {
             }),
         }
         .encode_to_vec();
+        // Keep the seal on the synchronized checkpoint, including both
+        // envelopes. Quote attribution must still use the recipient chat.
+        for tag in [101, 106] {
+            let mut image = Envelope::decode(inner.as_slice())
+                .unwrap()
+                .image
+                .unwrap()
+                .encode_to_vec();
+            image.extend_from_slice(b"\x8a\x01\x03\x0a\x01Q");
+            let wrapped = Wrapper {
+                sent: Some(Sent {
+                    destination: chat.to_string(),
+                    message: nested(tag, &nested(1, &nested(3, &image))),
+                }),
+            }
+            .encode_to_vec();
+            let body = super::super::own_device::payload(&wrapped, &chat).unwrap();
+            let key = b"received-own:67890@lid:WRAPPED";
+            let node = Node::new("message")
+                .attr("from", source.clone())
+                .attr("recipient", chat.clone())
+                .attr("id", "WRAPPED")
+                .attr("type", "media");
+            let event = store
+                .write(|tx| {
+                    let event = super::super::inbox_events::own_device_message(
+                        tx,
+                        key,
+                        &chat,
+                        &node,
+                        &body,
+                        &[],
+                    )?
+                    .unwrap();
+                    tx.put_json(
+                        Table::Checkpoints,
+                        key,
+                        1,
+                        &serde_json::json!({"status":"decrypted","protobuf":wrapped}),
+                    )?;
+                    Ok(event)
+                })
+                .unwrap();
+            let SyncEvent::NewMessage(message) = event else {
+                panic!()
+            };
+            assert_eq!(
+                message.key.direction,
+                crate::model::message::Direction::Outgoing
+            );
+            let media = match (tag, message.content) {
+                (101, crate::model::message::MessageContent::MediaQuestion(m))
+                | (106, crate::model::message::MessageContent::MediaQuestionReply(m)) => m,
+                _ => panic!(),
+            };
+            let quote = media.quoted.unwrap();
+            assert_eq!(quote.key.chat.jid(), &chat);
+            assert_eq!(quote.key.id.as_str(), "Q");
+            assert_eq!(
+                reference_selector(&store, &media.reference).unwrap(),
+                hex::encode(Sha256::digest(key))
+            );
+            store
+                .write(|tx| {
+                    tx.delete(Table::Checkpoints, key)?;
+                    Ok(())
+                })
+                .unwrap();
+            assert!(reference_selector(&store, &media.reference).is_err());
+        }
         let key = b"received-own:67890@lid:MEDIA";
         let node = Node::new("message")
             .attr("from", "12345:2@lid")
@@ -4267,6 +4383,50 @@ mod tests {
         let mut mixed = video_payload(&fixture, false, b"");
         mixed.extend(video_payload(&fixture, true, b""));
         assert!(descriptor(&mixed).is_err());
+    }
+    #[test]
+    fn question_media_video_and_video_note_boundaries() {
+        let fixture = video_fixture();
+        for (tag, expected) in [
+            (101, AttachmentRole::Question),
+            (106, AttachmentRole::QuestionReply),
+        ] {
+            for ptv in [false, true] {
+                let video = video_payload(&fixture, ptv, b"");
+                let wrap = |inner: &[u8]| nested(tag, &nested(1, inner));
+                let wrapped = wrap(&video);
+                let (body, role) = ordinary_body(&wrapped).unwrap().unwrap();
+                assert_eq!(role, expected);
+                let d = descriptor(body).unwrap().unwrap();
+                assert_eq!(
+                    d.kind,
+                    if ptv {
+                        MediaKind::VideoNote
+                    } else {
+                        MediaKind::Video
+                    }
+                );
+                assert_eq!(
+                    &**decrypt(&d, &fixture.body).unwrap(),
+                    b"synthetic video domain fixture"
+                );
+                let once = wrap(&video_payload(&fixture, ptv, b"\xa0\x01\x01"));
+                assert!(
+                    descriptor(ordinary_body(&once).unwrap().unwrap().0)
+                        .unwrap()
+                        .is_none()
+                );
+                for bad in [
+                    wrap(&wrapped),
+                    wrap(&nested(55, &video)),
+                    wrap(&nested(7, b"")),
+                    wrap(&[video.clone(), video].concat()),
+                    [wrapped, nested(1, b"X")].concat(),
+                ] {
+                    assert!(ordinary_body(&bad).unwrap().is_none());
+                }
+            }
+        }
     }
     #[test]
     fn spoiler_video_requires_one_ordinary_video() {

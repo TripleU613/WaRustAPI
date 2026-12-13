@@ -1,0 +1,18 @@
+{
+  "README.md": {
+    "bytes": 311,
+    "sha256": "0dc77500a2af27a48d54b68754b8c1e912e1af366270f0264117708043d1b71d"
+  },
+  "manifest.json": {
+    "bytes": 1000,
+    "sha256": "af9eafff8b7060c2d4513d4adb98ec0d35c98c8b86dcf2b4ab47a31ae8fd25ef"
+  },
+  "presence.txt": {
+    "bytes": 1195,
+    "sha256": "34a9637e8250bd1ff0c75d0789074097688215228d945986312d95ce6a0503d6"
+  },
+  "targets.json": {
+    "bytes": 391,
+    "sha256": "47ce932e90f9db19058aa1f1f3b9bdd0b773010e232c95f8a7702e2a4600bb69"
+  }
+}
