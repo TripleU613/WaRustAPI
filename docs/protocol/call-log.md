@@ -1713,8 +1713,10 @@ build-specific. They do not count verified message renderers.
 Rust defers the static lookup until needed and shares no live Java objects.
 A missing provider tries the default once. A missing default becomes Other
 and keeps the outer name fallback. An empty text result is final.
-**Unknown.** Individual B0g implementations, runtime provider availability
-and device output are unverified. The caller still supplies rendering by ID.
+For local English formatting, use `context.builtin_fallback(preview, input, other)`
+with the same preview used by `message_body_en`. The callback handles
+unresolved inputs. See [renderer bindings](#reminder-renderer-bindings).
+**Unknown** runtime provider availability and device output.
 
 ### Reminder renderer bindings
 
@@ -1734,11 +1736,11 @@ prefer nonempty A0W over A0m. Apply the question prefix last. For 6Er and
 default resources for the IDs loaded by each linked B0g, extracted with
 `aapt2 dump resources`. Cqf returns a non-text result.
 
-**Inferred** offline integration. With resolved inputs, 48 bodies cover 147
-slots including 82 default skips. 65 slots can yield text. A missing required
-value or one of the remaining 7 slots delegates to the supplied callback.
-**Unknown** live field availability, localized output and the remaining 6
-method implementations in Rust. No handset comparison was performed.
+**Inferred** offline integration. The 54 bodies now have local formatting
+branches for all 154 slots. 72 can produce text, 82 default to skip.
+A missing required input still delegates. The table records dispatcher
+coverage with supplied inputs. **Unknown** live availability of inputs,
+localized output, platform-specific text boundaries and handset display.
 
 | Provider | Factory and offset | Class | B0g owner | Built in |
 |---|---|---|---|---|
@@ -1747,7 +1749,7 @@ method implementations in Rust. No handset comparison was performed.
 | 0x799 | [1Uw.A0O 08cc](apk/2.26.43.72-call-reminder-factory2/factoryA0O.txt) | 2Iv | [2Iv](apk/2.26.43.72-call-reminder-renderers/body2Iv.txt) | yes |
 | 0xfcc | [1Uw.A07 03ea](apk/2.26.43.72-call-reminder-factory2/factoryA07.txt) | 2Ir | [2Ir](apk/2.26.43.72-call-reminder-renderers/body2Ir.txt) | yes |
 | 0x12e4 | [1Uw.A0A 01ec](apk/2.26.43.72-call-reminder-factory2/factoryA0A.txt) | 2Im | [2Im](apk/2.26.43.72-call-reminder-renderers/body2Im.txt) | yes |
-| 0x13ed | [1Uw.A0B 01ec](apk/2.26.43.72-call-reminder-factory2/factoryA0B.txt) | 6Et | [6Et](apk/2.26.43.72-call-reminder-renderers/body6Et.txt) | no |
+| 0x13ed | [1Uw.A0B 01ec](apk/2.26.43.72-call-reminder-factory2/factoryA0B.txt) | 6Et | [6Et](apk/2.26.43.72-call-reminder-renderers/body6Et.txt) | yes |
 | 0x18f2 | [1Uw.A0G 06e0](apk/2.26.43.72-call-reminder-factory2/factoryA0G.txt) | Cqr | [Cqr](apk/2.26.43.72-call-reminder-renderers/bodyCqr.txt) | yes |
 | 0x18f3 | [1Uw.A0G 06ea](apk/2.26.43.72-call-reminder-factory2/factoryA0G.txt) | Cqh | [Cqh](apk/2.26.43.72-call-reminder-renderers/bodyCqh.txt) | yes |
 | 0x18f4 | [1Uw.A0G 06f4](apk/2.26.43.72-call-reminder-factory2/factoryA0G.txt) | BWu | [Cqn](apk/2.26.43.72-call-reminder-renderers/bodyCqn.txt) | yes |
@@ -1755,16 +1757,16 @@ method implementations in Rust. No handset comparison was performed.
 | 0x196e | [1Uw.A0H 01c4](apk/2.26.43.72-call-reminder-factory2/factoryA0H.txt) | Cqv | [Cqv](apk/2.26.43.72-call-reminder-renderers/bodyCqv.txt) | yes |
 | 0x196f | [1Uw.A0H 01ce](apk/2.26.43.72-call-reminder-factory2/factoryA0H.txt) | BWv | [Cqn](apk/2.26.43.72-call-reminder-renderers/bodyCqn.txt) | yes |
 | 0x1cc8 | [1Uw.A0K 02a0](apk/2.26.43.72-call-reminder-factory2/factoryA0K.txt) | 2Iz | [2Iz](apk/2.26.43.72-call-reminder-renderers/body2Iz.txt) | yes |
-| 0x404d | [270.A00 03d4](apk/2.26.43.72-call-reminder-factory0/factory270.txt) | 2In | [2In](apk/2.26.43.72-call-reminder-renderers/body2In.txt) | no |
+| 0x404d | [270.A00 03d4](apk/2.26.43.72-call-reminder-factory0/factory270.txt) | 2In | [2In](apk/2.26.43.72-call-reminder-renderers/body2In.txt) | yes |
 | 0x411e | [270.A00 0dba](apk/2.26.43.72-call-reminder-factory0/factory270.txt) | Cqx | [Cqx](apk/2.26.43.72-call-reminder-renderers/bodyCqx.txt) | yes |
 | 0x411f | [270.A00 0dc6](apk/2.26.43.72-call-reminder-factory0/factory270.txt) | 2Io | [2Io](apk/2.26.43.72-call-reminder-renderers/body2Io.txt) | yes |
 | 0x4120 | [270.A00 0dd2](apk/2.26.43.72-call-reminder-factory0/factory270.txt) | 2Ip | [2Ip](apk/2.26.43.72-call-reminder-renderers/body2Ip.txt) | yes |
 | 0x4121 | [270.A00 0dde](apk/2.26.43.72-call-reminder-factory0/factory270.txt) | 2Iq | [2Iq](apk/2.26.43.72-call-reminder-renderers/body2Iq.txt) | yes |
-| 0x419c | [270.A00 13a6](apk/2.26.43.72-call-reminder-factory0/factory270.txt) | 2J1 | [2J1](apk/2.26.43.72-call-reminder-renderers/body2J1.txt) | no |
+| 0x419c | [270.A00 13a6](apk/2.26.43.72-call-reminder-factory0/factory270.txt) | 2J1 | [2J1](apk/2.26.43.72-call-reminder-renderers/body2J1.txt) | yes |
 | 0x41a9 | [270.A00 1450](apk/2.26.43.72-call-reminder-factory0/factory270.txt) | Cqw | [Cqw](apk/2.26.43.72-call-reminder-renderers/bodyCqw.txt) | yes |
-| 0x43b9 | [270.A00 2d70](apk/2.26.43.72-call-reminder-factory0/factory270.txt) | 2J0 | [2J0](apk/2.26.43.72-call-reminder-renderers/body2J0.txt) | no |
+| 0x43b9 | [270.A00 2d70](apk/2.26.43.72-call-reminder-factory0/factory270.txt) | 2J0 | [2J0](apk/2.26.43.72-call-reminder-renderers/body2J0.txt) | yes |
 | 0xc212 | [3q9.A00 1bfa](apk/2.26.43.72-call-reminder-factory0/factory3q9.txt) | Cqq | [Cqq](apk/2.26.43.72-call-reminder-renderers/bodyCqq.txt) | yes |
-| 0xc213 | [3q9.A00 1c06](apk/2.26.43.72-call-reminder-factory0/factory3q9.txt) | Adl | [Adl](apk/2.26.43.72-call-reminder-renderers/bodyAdl.txt) | no |
+| 0xc213 | [3q9.A00 1c06](apk/2.26.43.72-call-reminder-factory0/factory3q9.txt) | Adl | [Adl](apk/2.26.43.72-call-reminder-renderers/bodyAdl.txt) | yes |
 | 0xc214 | [3q9.A00 1c12](apk/2.26.43.72-call-reminder-factory0/factory3q9.txt) | 4Or | [4Or](apk/2.26.43.72-call-reminder-renderers/body4Or.txt) | yes |
 | 0xc215 | [3q9.A00 0972](apk/2.26.43.72-call-reminder-factory0/factory3q9.txt) | 6El | [6El](apk/2.26.43.72-call-reminder-renderers/body6El.txt) | yes |
 | 0xc216 | [3q9.A00 1c1e](apk/2.26.43.72-call-reminder-factory0/factory3q9.txt) | Cqk | [Cqk](apk/2.26.43.72-call-reminder-renderers/bodyCqk.txt) | yes |
@@ -1779,8 +1781,8 @@ method implementations in Rust. No handset comparison was performed.
 | 0x141d0 | [8t8.A00 172e](apk/2.26.43.72-call-reminder-factory0/factory8t8.txt) | Adj | [Adj](apk/2.26.43.72-call-reminder-renderers/bodyAdj.txt) | yes |
 | 0x183c4 | [B24.A00 09c6](apk/2.26.43.72-call-reminder-factory1/factoryB24.txt) | Cqg | [Cqg](apk/2.26.43.72-call-reminder-renderers/bodyCqg.txt) | yes |
 | 0x183c5 | [B24.A00 347a](apk/2.26.43.72-call-reminder-factory1/factoryB24.txt) | 2Ix | [2Ix](apk/2.26.43.72-call-reminder-renderers/body2Ix.txt) | yes |
-| 0x183d1 | [B24.A00 34fe](apk/2.26.43.72-call-reminder-factory1/factoryB24.txt) | BWy | [Cqy](apk/2.26.43.72-call-reminder-renderers/bodyCqy.txt) | no |
-| 0x183d2 | [B24.A00 350a](apk/2.26.43.72-call-reminder-factory1/factoryB24.txt) | BWz | [Cqy](apk/2.26.43.72-call-reminder-renderers/bodyCqy.txt) | no |
+| 0x183d1 | [B24.A00 34fe](apk/2.26.43.72-call-reminder-factory1/factoryB24.txt) | BWy | [Cqy](apk/2.26.43.72-call-reminder-renderers/bodyCqy.txt) | yes |
+| 0x183d2 | [B24.A00 350a](apk/2.26.43.72-call-reminder-factory1/factoryB24.txt) | BWz | [Cqy](apk/2.26.43.72-call-reminder-renderers/bodyCqy.txt) | yes |
 | 0x183d3 | [B24.A00 3516](apk/2.26.43.72-call-reminder-factory1/factoryB24.txt) | Cqs | [Cqs](apk/2.26.43.72-call-reminder-renderers/bodyCqs.txt) | yes |
 | 0x183d4 | [B24.A00 3522](apk/2.26.43.72-call-reminder-factory1/factoryB24.txt) | Cqo | [Cqo](apk/2.26.43.72-call-reminder-renderers/bodyCqo.txt) | yes |
 | 0x183d5 | [B24.A00 352e](apk/2.26.43.72-call-reminder-factory1/factoryB24.txt) | Adh | [Adh](apk/2.26.43.72-call-reminder-renderers/bodyAdh.txt) | yes |
@@ -1850,3 +1852,57 @@ and plural forms in the same APK, extracted with `aapt2 dump resources`.
 absent field follows its Android branch. The input debug representation
 hides all values. **Unknown** live values and handset display. This layer
 does not parse contact cards, look up names or determine feature availability.
+
+### Attachment and event reminder branches
+
+**Confirmed** for Android 2.26.43.72. B0g links appear in the provider
+table. Default English resource strings and plurals were inspected using
+`aapt2 dump resources` on that build.
+
+- Kind 2 uses [Adl.A00](apk/2.26.43.72-call-reminder-media/previewAdlA00.txt).
+  Expanded wording checks Jzu.A02 and selects 3017 or 302e. Compact
+  wording uses 51b0 even with a music icon. A duration precedes any
+  eligible transcript. [StringUtils.A0H](apk/2.26.43.72-call-reminder-audio-documents/previewStringUtilsA0H.txt)
+  probes one character past the configured limit before adding an ellipsis.
+- Kind 7 uses 2J0.B0g. A legacy result ends formatting directly.
+  Flag 0x722a controls the pin icon on the detailed path. A missing,
+  hidden or expiring target uses 391a. [F3O.A06](apk/2.26.43.72-call-reminder-pin-labels/previewF3OA06.txt)
+  and [A05](apk/2.26.43.72-call-reminder-document-types/previewF3OA05.txt)
+  suppress view-once text. Polls and events select 391b and 3919.
+  Only nonblank 1e2 text reaches quoted resource 391c.
+- Kinds 9 and 63 inherit [Cqy.A01](apk/2.26.43.72-call-reminder-media/previewCqyA01.txt).
+  Exc.A02 selects contact wording only for subtype 7 with a positive count.
+  A0W overrides the caption. An explicit caption bypasses unit suffixes.
+  [Cqy.A00](apk/2.26.43.72-call-reminder-audio-documents/previewCqyA00.txt)
+  checks MIME and extension agreement. See the [MIME sets](apk/2.26.43.72-call-reminder-document-types/preview5iNclinit.txt),
+  [type selection](apk/2.26.43.72-call-reminder-file-labels/preview5iNA01.txt),
+  [APK extension map](apk/2.26.43.72-call-reminder-file-extensions/preview5mpclinit.txt)
+  and [category fallback](apk/2.26.43.72-call-reminder-file-mime/preview5aHA00.txt).
+  [Cqy.A02](apk/2.26.43.72-call-reminder-album-format/previewCqyA02.txt)
+  removes a final extension for a recognized type and reserves two UTF-16
+  units for FSI and PDI. The ellipsis consumes another unit on overflow.
+  9fn.A00 selects page, sheet, slide and row counts by original MIME.
+- Kind 92 passes [02X.A00](apk/2.26.43.72-call-reminder-file-labels/preview02Xclinit.txt)
+  twice to [1ac.A00](apk/2.26.43.72-call-reminder-more-labels/preview1acA00.txt).
+  Mode zero selects 19b7 or 19b8 at 0178, with local
+  [date](apk/2.26.43.72-call-reminder-event-date/preview0FeA04.txt) and h:mma
+  time. The second zero selects initial capitalization and calendar prefix.
+- Kind 99 uses 2J1.B0g to find a first nonblank caption only with CAS.A01.
+  CAS.A00 independently selects sent wording in
+  [2J1.A00](apk/2.26.43.72-call-reminder-audio-documents/preview2J1A00.txt).
+  [2AV.A00](apk/2.26.43.72-call-reminder-album-format/preview2AVA00.txt)
+  supplies the compact counts. The local API accepts resolved counts and
+  eligible captions after mention formatting and spoiler masking.
+- Kind 110 uses 6Et.B0g. The warning precedes line handling and typed media.
+  [5ZX.A00](apk/2.26.43.72-call-reminder-pin-labels/preview5ZXA00.txt)
+  drops blank outer lines. [4Yr](apk/2.26.43.72-call-reminder-pin-labels/preview4Yrclinit.txt)
+  assigns five media ordinals. A null caption uses 5mF.A00, while an empty
+  caption is explicit.
+
+**Inferred** Rust uses Unicode grapheme segmentation as an approximation
+of Android BreakIterator. UTF-16 cuts use replacement characters for lone
+surrogates. Local callers resolve message lookups, eligibility, feature
+values, calendar strings, system extension MIME and the 6Et source.
+**Unknown** exact platform and locale differences, availability of these
+values on live rows, and output on a handset. No contact, transcript or file
+content is needed in logs. Debug output for these inputs is redacted.

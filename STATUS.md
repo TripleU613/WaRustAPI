@@ -1,3 +1,5 @@
+**Reminder dispatch (2026-12-13, offline).** [Attachment and event branches](docs/protocol/call-log.md#attachment-and-event-reminder-branches) cover seven more slots. With local inputs 72 slots can yield text and 82 default to skip. All 154 have branches. Handset rendering and live data resolution remain unverified.
+
 **Type-specific reminders (2026-12-13, offline).** [Details](docs/protocol/call-log.md#type-specific-reminder-details) cover 11 more types including contacts, carts and polls. 65 slots can yield text, 82 default to skip and 7 still delegate. Local inputs are supplied. Handset display remains unverified.
 
 **Media reminder captions (2026-12-13, offline).** [Caption rules](docs/protocol/call-log.md#media-reminder-captions) cover 20 additional types. 54 slots can yield text, 82 default to skip and 18 still delegate. Local fields and duration strings are supplied. No handset comparison.

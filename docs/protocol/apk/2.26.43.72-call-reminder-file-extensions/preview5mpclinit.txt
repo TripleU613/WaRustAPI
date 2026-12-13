@@ -1,0 +1,113 @@
+# APK-derived structural disassembly: LX/5mp;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method <clinit>(V) flags=0x10009 registers=3
+  # full signature: LX/5mp;-><clinit>()V
+  0000..0004 op=13 const/16 v0, #0x15
+  0004..0008 op=23 new-array v2, v0, [LX/08T;
+  0008..000c op=1a const-string v0, "jpg"
+  000c..0010 op=1a const-string v1, "image/jpeg"
+  0010..0016 op=71 invoke-static {v0, v1, v2}, LX/2L9;->A1G(Ljava/lang/Object;Ljava/lang/Object;[Ljava/lang/Object;)V
+  0016..001a op=1a const-string v0, "jpeg"
+  001a..0020 op=71 invoke-static {v0, v1, v2}, LX/2L9;->A1H(Ljava/lang/Object;Ljava/lang/Object;[Ljava/lang/Object;)V
+  0020..0024 op=1a const-string v1, "png"
+  0024..0028 op=1a const-string v0, "image/png"
+  0028..002e op=71 invoke-static {v1, v0, v2}, LX/2L9;->A1I(Ljava/lang/Object;Ljava/lang/Object;[Ljava/lang/Object;)V
+  002e..0032 op=1a const-string v1, "pdf"
+  0032..0036 op=1a const-string v0, "application/pdf"
+  0036..003c op=71 invoke-static {v1, v0, v2}, LX/2LA;->A1I(Ljava/lang/Object;Ljava/lang/Object;[Ljava/lang/Object;)V
+  003c..0040 op=1a const-string v1, "doc"
+  0040..0044 op=1a const-string v0, "application/msword"
+  0044..004a op=71 invoke-static {v1, v0, v2}, LX/3q4;->A1E(Ljava/lang/Object;Ljava/lang/Object;[Ljava/lang/Object;)V
+  004a..004e op=1a const-string v1, "docx"
+  004e..0052 op=1a const-string v0, "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+  0052..0058 op=71 invoke-static {v1, v0, v2}, LX/3q4;->A1F(Ljava/lang/Object;Ljava/lang/Object;[Ljava/lang/Object;)V
+  0058..005c op=1a const-string v1, "ppt"
+  005c..0060 op=1a const-string v0, "application/vnd.ms-powerpoint"
+  0060..0066 op=71 invoke-static {v1, v0, v2}, LX/3q4;->A1G(Ljava/lang/Object;Ljava/lang/Object;[Ljava/lang/Object;)V
+  0066..006a op=1a const-string v1, "pptx"
+  006a..006e op=1a const-string v0, "application/vnd.openxmlformats-officedocument.presentationml.presentation"
+  006e..0074 op=71 invoke-static {v1, v0, v2}, LX/3q4;->A1H(Ljava/lang/Object;Ljava/lang/Object;[Ljava/lang/Object;)V
+  0074..0078 op=1a const-string v1, "xls"
+  0078..007c op=1a const-string v0, "application/vnd.ms-excel"
+  007c..0082 op=71 invoke-static {v1, v0, v2}, LX/3q4;->A1I(Ljava/lang/Object;Ljava/lang/Object;[Ljava/lang/Object;)V
+  0082..0086 op=1a const-string v1, "xlsx"
+  0086..008a op=1a const-string v0, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+  008a..0090 op=71 invoke-static {v1, v0}, LX/08T;->A00(Ljava/lang/Object;Ljava/lang/Object;)LX/08T;
+  0090..0092 op=0c move-result-object v1
+  0092..0096 op=13 const/16 v0, #0x9
+  0096..009a op=4d aput-object v1, v2, v0
+  009a..009e op=1a const-string v1, "txt"
+  009e..00a2 op=1a const-string v0, "text/plain"
+  00a2..00a8 op=71 invoke-static {v1, v0}, LX/08T;->A00(Ljava/lang/Object;Ljava/lang/Object;)LX/08T;
+  00a8..00aa op=0c move-result-object v1
+  00aa..00ae op=13 const/16 v0, #0xa
+  00ae..00b2 op=4d aput-object v1, v2, v0
+  00b2..00b6 op=1a const-string v1, "rtf"
+  00b6..00ba op=1a const-string v0, "application/rtf"
+  00ba..00c0 op=71 invoke-static {v1, v0}, LX/08T;->A00(Ljava/lang/Object;Ljava/lang/Object;)LX/08T;
+  00c0..00c2 op=0c move-result-object v1
+  00c2..00c6 op=13 const/16 v0, #0xb
+  00c6..00ca op=4d aput-object v1, v2, v0
+  00ca..00ce op=1a const-string v1, "csv"
+  00ce..00d2 op=1a const-string v0, "text/csv"
+  00d2..00d8 op=71 invoke-static {v1, v0}, LX/08T;->A00(Ljava/lang/Object;Ljava/lang/Object;)LX/08T;
+  00d8..00da op=0c move-result-object v1
+  00da..00de op=13 const/16 v0, #0xc
+  00de..00e2 op=4d aput-object v1, v2, v0
+  00e2..00e6 op=1a const-string v1, "opus"
+  00e6..00ea op=1a const-string v0, "audio/ogg; codecs=opus"
+  00ea..00f0 op=71 invoke-static {v1, v0}, LX/08T;->A00(Ljava/lang/Object;Ljava/lang/Object;)LX/08T;
+  00f0..00f2 op=0c move-result-object v1
+  00f2..00f6 op=13 const/16 v0, #0xd
+  00f6..00fa op=4d aput-object v1, v2, v0
+  00fa..00fe op=1a const-string v1, "amr"
+  00fe..0102 op=1a const-string v0, "audio/amr"
+  0102..0108 op=71 invoke-static {v1, v0}, LX/08T;->A00(Ljava/lang/Object;Ljava/lang/Object;)LX/08T;
+  0108..010a op=0c move-result-object v1
+  010a..010e op=13 const/16 v0, #0xe
+  010e..0112 op=4d aput-object v1, v2, v0
+  0112..0116 op=1a const-string v1, "mp3"
+  0116..011a op=1a const-string v0, "audio/mpeg"
+  011a..0120 op=71 invoke-static {v1, v0}, LX/08T;->A00(Ljava/lang/Object;Ljava/lang/Object;)LX/08T;
+  0120..0122 op=0c move-result-object v1
+  0122..0126 op=13 const/16 v0, #0xf
+  0126..012a op=4d aput-object v1, v2, v0
+  012a..012e op=1a const-string v1, "m4a"
+  012e..0132 op=1a const-string v0, "audio/mp4"
+  0132..0138 op=71 invoke-static {v1, v0}, LX/08T;->A00(Ljava/lang/Object;Ljava/lang/Object;)LX/08T;
+  0138..013a op=0c move-result-object v1
+  013a..013e op=13 const/16 v0, #0x10
+  013e..0142 op=4d aput-object v1, v2, v0
+  0142..0146 op=1a const-string v1, "aac"
+  0146..014a op=1a const-string v0, "audio/aac"
+  014a..0150 op=71 invoke-static {v1, v0}, LX/08T;->A00(Ljava/lang/Object;Ljava/lang/Object;)LX/08T;
+  0150..0152 op=0c move-result-object v1
+  0152..0156 op=13 const/16 v0, #0x11
+  0156..015a op=4d aput-object v1, v2, v0
+  015a..015e op=1a const-string v1, "wav"
+  015e..0162 op=1a const-string v0, "audio/x-wav"
+  0162..0168 op=71 invoke-static {v1, v0}, LX/08T;->A00(Ljava/lang/Object;Ljava/lang/Object;)LX/08T;
+  0168..016a op=0c move-result-object v1
+  016a..016e op=13 const/16 v0, #0x12
+  016e..0172 op=4d aput-object v1, v2, v0
+  0172..0176 op=1a const-string v1, "wma"
+  0176..017a op=1a const-string v0, "audio/x-ms-wma"
+  017a..0180 op=71 invoke-static {v1, v0}, LX/08T;->A00(Ljava/lang/Object;Ljava/lang/Object;)LX/08T;
+  0180..0182 op=0c move-result-object v1
+  0182..0186 op=13 const/16 v0, #0x13
+  0186..018a op=4d aput-object v1, v2, v0
+  018a..018e op=1a const-string v1, "mp4"
+  018e..0192 op=1a const-string v0, "video/mp4"
+  0192..0198 op=71 invoke-static {v1, v0}, LX/08T;->A00(Ljava/lang/Object;Ljava/lang/Object;)LX/08T;
+  0198..019a op=0c move-result-object v1
+  019a..019e op=13 const/16 v0, #0x14
+  019e..01a2 op=4d aput-object v1, v2, v0
+  01a2..01a8 op=71 invoke-static {v2}, LX/05p;->A0J([LX/08T;)Ljava/util/Map;
+  01a8..01aa op=0c move-result-object v0
+  01aa..01ae op=69 sput-object v0, LX/5mp;->A00:Ljava/util/Map;
+  01ae..01b0 op=0e return-void
+  # exception table: 0 try range(s)
+.end method

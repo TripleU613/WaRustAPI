@@ -1,0 +1,59 @@
+# APK-derived structural disassembly: LX/5iN;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method <clinit>(V) flags=0x10009 registers=9
+  # full signature: LX/5iN;-><clinit>()V
+  0000..0002 op=12 const/4 v0, #0x7
+  0002..0006 op=23 new-array v8, v0, [Ljava/lang/String;
+  0006..0008 op=12 const/4 v7, #0x0
+  0008..000c op=1a const-string v0, "application/msword"
+  000c..0010 op=4d aput-object v0, v8, v7
+  0010..0012 op=12 const/4 v6, #0x1
+  0012..0016 op=1a const-string v0, "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+  0016..001a op=4d aput-object v0, v8, v6
+  001a..001c op=12 const/4 v2, #0x2
+  001c..0020 op=1a const-string v0, "text/plain"
+  0020..0024 op=4d aput-object v0, v8, v2
+  0024..0026 op=12 const/4 v4, #0x3
+  0026..002a op=1a const-string v0, "application/rtf"
+  002a..002e op=4d aput-object v0, v8, v4
+  002e..0030 op=12 const/4 v5, #0x4
+  0030..0034 op=1a const-string v0, "text/rtf"
+  0034..0038 op=4d aput-object v0, v8, v5
+  0038..003a op=12 const/4 v3, #0x5
+  003a..003e op=1a const-string v0, "application/vnd.oasis.opendocument.text"
+  003e..0042 op=4d aput-object v0, v8, v3
+  0042..0044 op=12 const/4 v1, #0x6
+  0044..0048 op=1a const-string v0, "text/html"
+  0048..004e op=71 invoke-static {v0, v8, v1}, LX/3q4;->A0t(Ljava/lang/Object;[Ljava/lang/Object;I)Ljava/util/Set;
+  004e..0050 op=0c move-result-object v0
+  0050..0054 op=69 sput-object v0, LX/5iN;->A00:Ljava/util/Set;
+  0054..0058 op=23 new-array v1, v1, [Ljava/lang/String;
+  0058..005c op=1a const-string v0, "application/vnd.ms-excel"
+  005c..0060 op=4d aput-object v0, v1, v7
+  0060..0064 op=1a const-string v0, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+  0064..0068 op=4d aput-object v0, v1, v6
+  0068..006c op=1a const-string v0, "application/vnd.oasis.opendocument.spreadsheet"
+  006c..0070 op=4d aput-object v0, v1, v2
+  0070..0074 op=1a const-string v0, "text/csv"
+  0074..0078 op=4d aput-object v0, v1, v4
+  0078..007c op=1a const-string v0, "application/csv"
+  007c..0080 op=4d aput-object v0, v1, v5
+  0080..0084 op=1a const-string v0, "text/comma-separated-values"
+  0084..008a op=71 invoke-static {v0, v1, v3}, LX/3q4;->A0t(Ljava/lang/Object;[Ljava/lang/Object;I)Ljava/util/Set;
+  008a..008c op=0c move-result-object v0
+  008c..0090 op=69 sput-object v0, LX/5iN;->A02:Ljava/util/Set;
+  0090..0094 op=23 new-array v1, v4, [Ljava/lang/String;
+  0094..0098 op=1a const-string v0, "application/vnd.ms-powerpoint"
+  0098..009c op=4d aput-object v0, v1, v7
+  009c..00a0 op=1a const-string v0, "application/vnd.openxmlformats-officedocument.presentationml.presentation"
+  00a0..00a4 op=4d aput-object v0, v1, v6
+  00a4..00a8 op=1a const-string v0, "application/vnd.oasis.opendocument.presentation"
+  00a8..00ae op=71 invoke-static {v0, v1, v2}, LX/3q4;->A0t(Ljava/lang/Object;[Ljava/lang/Object;I)Ljava/util/Set;
+  00ae..00b0 op=0c move-result-object v0
+  00b0..00b4 op=69 sput-object v0, LX/5iN;->A01:Ljava/util/Set;
+  00b4..00b6 op=0e return-void
+  # exception table: 0 try range(s)
+.end method

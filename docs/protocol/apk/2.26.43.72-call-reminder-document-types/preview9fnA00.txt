@@ -1,0 +1,62 @@
+# APK-derived structural disassembly: LX/9fn;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A00(LLLI) flags=0x19 registers=7
+  # full signature: LX/9fn;->A00(LX/0Fc;Ljava/lang/String;I)Ljava/lang/String;
+  0000..0004 op=1a const-string v1, ""
+  0004..0008 op=38 if-eqz v5, +0xb
+  0008..000c op=38 if-eqz v6, +0x9
+  000c..0012 op=6e invoke-virtual {v5}, Ljava/lang/String;->hashCode()I
+  0012..0014 op=0a move-result v0
+  0014..001a op=2c sparse-switch v0, payload@0xc4, cases=[-2135895576:@0x94, -1248346937:@0x8e, -1248334925:@0x64, -1073633483:@0x4c, -1071817359:@0x46, -1050893613:@0x76, -1004747228:@0x40, -366307023:@0x28, 904647503:@0x22, 1993842850:@0x1c], default@0x1a
+  001a..001c op=11 return-object v1
+  001c..0020 op=1a const-string v0, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+  0020..0022 op=28 goto +0x6
+  0022..0026 op=1a const-string v0, "application/msword"
+  0026..0028 op=28 goto +0x21
+  0028..002c op=1a const-string v0, "application/vnd.ms-excel"
+  002c..0032 op=6e invoke-virtual {v5, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+  0032..0034 op=0a move-result v0
+  0034..0038 op=38 if-eqz v0, -0xd
+  0038..003e op=14 const v3, #0x7f10020c
+  003e..0040 op=28 goto +0x36
+  0040..0044 op=1a const-string v0, "text/csv"
+  0044..0046 op=28 goto +0x2a
+  0046..004a op=1a const-string v0, "application/vnd.ms-powerpoint"
+  004a..004c op=28 goto +0x3
+  004c..0050 op=1a const-string v0, "application/vnd.openxmlformats-officedocument.presentationml.presentation"
+  0050..0056 op=6e invoke-virtual {v5, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+  0056..0058 op=0a move-result v0
+  0058..005c op=38 if-eqz v0, -0x1f
+  005c..0062 op=14 const v3, #0x7f10020d
+  0062..0064 op=28 goto +0x24
+  0064..0068 op=1a const-string v0, "application/pdf"
+  0068..006e op=6e invoke-virtual {v5, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+  006e..0070 op=0a move-result v0
+  0070..0074 op=39 if-nez v0, +0xb
+  0074..0076 op=11 return-object v1
+  0076..007a op=1a const-string v0, "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+  007a..0080 op=6e invoke-virtual {v5, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+  0080..0082 op=0a move-result v0
+  0082..0086 op=38 if-eqz v0, -0x34
+  0086..008c op=14 const v3, #0x7f100205
+  008c..008e op=28 goto +0xf
+  008e..0092 op=1a const-string v0, "application/csv"
+  0092..0094 op=28 goto +0x3
+  0094..0098 op=1a const-string v0, "text/comma-separated-values"
+  0098..009e op=6e invoke-virtual {v5, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+  009e..00a0 op=0a move-result v0
+  00a0..00a4 op=38 if-eqz v0, -0x43
+  00a4..00aa op=14 const v3, #0x7f100209
+  00aa..00ac op=81 int-to-long v1, v6
+  00ac..00b2 op=71 invoke-static {v6}, LX/2LD;->A1Y(I)[Ljava/lang/Object;
+  00b2..00b4 op=0c move-result-object v0
+  00b4..00ba op=6e invoke-virtual {v4, v0, v3, v1, v2}, LX/0Fc;->A0U([Ljava/lang/Object;IJ)Ljava/lang/String;
+  00ba..00bc op=0c move-result-object v0
+  00bc..00c2 op=71 invoke-static {v0}, LX/00l;->A05(Ljava/lang/Object;)V
+  00c2..00c4 op=11 return-object v0
+  00c4..0118 op=00 sparse-switch-payload size=10
+  # exception table: 0 try range(s)
+.end method

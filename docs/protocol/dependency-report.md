@@ -6,7 +6,7 @@ Scope: normal dependency edges only (no dev/build dependencies), Linux x86_64 ap
 
 ## `whatsapp-cli +experimental-signup`
 
-Resolved normal-edge packages: 205
+Resolved normal-edge packages: 206
 
 | Crate | Version | Enabled features | Build script | `links` | Flags |
 |---|---|---|---|---|---|
@@ -188,6 +188,7 @@ Resolved normal-edge packages: 205
 | typed-path | 0.13.0 | - | no | - | - |
 | typenum | 1.20.1 | `const-generics` | no | - | - |
 | unicode-ident | 1.0.26 | - | no | - | - |
+| unicode-segmentation | 1.14.0 | - | no | - | - |
 | universal-hash | 0.5.1 | - | no | - | - |
 | universal-hash | 0.6.1 | - | no | - | - |
 | untrusted | 0.9.0 | - | no | - | - |
@@ -218,7 +219,7 @@ Resolved normal-edge packages: 205
 
 ## `whatsapp-api`
 
-Resolved normal-edge packages: 103
+Resolved normal-edge packages: 104
 
 | Crate | Version | Enabled features | Build script | `links` | Flags |
 |---|---|---|---|---|---|
@@ -308,6 +309,7 @@ Resolved normal-edge packages: 103
 | typed-path | 0.13.0 | - | no | - | - |
 | typenum | 1.20.1 | `const-generics` | no | - | - |
 | unicode-ident | 1.0.26 | - | no | - | - |
+| unicode-segmentation | 1.14.0 | - | no | - | - |
 | universal-hash | 0.5.1 | - | no | - | - |
 | universal-hash | 0.6.1 | - | no | - | - |
 | utf8_iter | 1.0.4 | - | no | - | - |
@@ -328,7 +330,7 @@ Resolved normal-edge packages: 103
 
 ## `whatsapp-api +experimental-noise`
 
-Resolved normal-edge packages: 114
+Resolved normal-edge packages: 115
 
 | Crate | Version | Enabled features | Build script | `links` | Flags |
 |---|---|---|---|---|---|
@@ -429,6 +431,7 @@ Resolved normal-edge packages: 114
 | typed-path | 0.13.0 | - | no | - | - |
 | typenum | 1.20.1 | `const-generics` | no | - | - |
 | unicode-ident | 1.0.26 | - | no | - | - |
+| unicode-segmentation | 1.14.0 | - | no | - | - |
 | universal-hash | 0.5.1 | - | no | - | - |
 | universal-hash | 0.6.1 | - | no | - | - |
 | utf8_iter | 1.0.4 | - | no | - | - |
@@ -449,7 +452,7 @@ Resolved normal-edge packages: 114
 
 ## `whatsapp-api +experimental-registration-https`
 
-Resolved normal-edge packages: 147
+Resolved normal-edge packages: 148
 
 | Crate | Version | Enabled features | Build script | `links` | Flags |
 |---|---|---|---|---|---|
@@ -579,6 +582,7 @@ Resolved normal-edge packages: 147
 | typed-path | 0.13.0 | - | no | - | - |
 | typenum | 1.20.1 | `const-generics` | no | - | - |
 | unicode-ident | 1.0.26 | - | no | - | - |
+| unicode-segmentation | 1.14.0 | - | no | - | - |
 | universal-hash | 0.5.1 | - | no | - | - |
 | universal-hash | 0.6.1 | - | no | - | - |
 | untrusted | 0.9.0 | - | no | - | - |
@@ -603,7 +607,7 @@ Resolved normal-edge packages: 147
 
 ## `whatsapp-api +experimental-signal-crypto`
 
-Resolved normal-edge packages: 140
+Resolved normal-edge packages: 141
 
 | Crate | Version | Enabled features | Build script | `links` | Flags |
 |---|---|---|---|---|---|
@@ -726,6 +730,7 @@ Resolved normal-edge packages: 140
 | typed-path | 0.13.0 | - | no | - | - |
 | typenum | 1.20.1 | `const-generics` | no | - | - |
 | unicode-ident | 1.0.26 | - | no | - | - |
+| unicode-segmentation | 1.14.0 | - | no | - | - |
 | universal-hash | 0.5.1 | - | no | - | - |
 | universal-hash | 0.6.1 | - | no | - | - |
 | utf8_iter | 1.0.4 | - | no | - | - |
@@ -750,7 +755,7 @@ Resolved normal-edge packages: 140
 
 ## `whatsapp-cli`
 
-Resolved normal-edge packages: 126
+Resolved normal-edge packages: 127
 
 | Crate | Version | Enabled features | Build script | `links` | Flags |
 |---|---|---|---|---|---|
@@ -861,6 +866,7 @@ Resolved normal-edge packages: 126
 | typed-path | 0.13.0 | - | no | - | - |
 | typenum | 1.20.1 | `const-generics` | no | - | - |
 | unicode-ident | 1.0.26 | - | no | - | - |
+| unicode-segmentation | 1.14.0 | - | no | - | - |
 | universal-hash | 0.5.1 | - | no | - | - |
 | universal-hash | 0.6.1 | - | no | - | - |
 | utf8_iter | 1.0.4 | - | no | - | - |

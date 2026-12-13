@@ -6,6 +6,41 @@ use super::{ReminderCandidate, ReminderRenderInputs};
 /// delegates. Null fields inside a supplied variant follow the Android branch.
 #[derive(Clone, Copy)]
 pub enum ReminderDetail<'a> {
+    /// Adl.A00. Use the resolved voice predicate and only eligible transcripts.
+    Audio {
+        /// Jzu.A02 in expanded mode, otherwise 18U.A05 == 1.
+        voice: bool,
+        /// 8tC.A0m after transcript eligibility checks.
+        transcript: Option<&'a str>,
+        /// Positive 0x8f58 limit, or zero to leave the transcript intact.
+        limit: usize,
+    },
+    /// Cqy.A01 for file or contact-card attachments.
+    File(super::ReminderFile<'a>),
+    /// 2J1.A00 counts and ordered captions after local mention and spoiler formatting.
+    Album {
+        /// Resolved photo count.
+        photos: u64,
+        /// Resolved video count.
+        videos: u64,
+        /// Null or blank entries are skipped.
+        captions: &'a [Option<&'a str>],
+    },
+    /// 2In calls 1ac.A00 with both modes set to zero.
+    Event {
+        /// 09F.BVC result.
+        created: bool,
+        /// Local 7M3.A07 title.
+        title: &'a str,
+        /// Local 0Fe.A04 date.
+        date: &'a str,
+        /// Local time formatted with h:mma.
+        time: &'a str,
+    },
+    /// 2J0.B0g pin target after local lookup.
+    Pin(super::ReminderPin<'a>),
+    /// 6Et.B0g media preview source.
+    Media(super::ReminderMedia<'a>),
     /// DwA.A03, absent for a non-DwA row.
     Expense(Option<&'a str>),
     /// 0cL.A0R display name, absent for missing Dw9.A00.
@@ -205,6 +240,25 @@ fn contacts(names: &[Option<&str>], expanded: bool) -> String {
 pub(super) fn sample(owner: &str) -> Option<ReminderDetail<'static>> {
     use ReminderDetail::*;
     Some(match owner {
+        "2In" => Event {
+            created: false,
+            title: "A",
+            date: "Mon",
+            time: "1:00PM",
+        },
+        "2J1" => Album {
+            photos: 1,
+            videos: 0,
+            captions: &[],
+        },
+        "2J0" => Pin(super::ReminderPin::Generic),
+        "6Et" => Media(super::ReminderMedia::Warning),
+        "Adl" => Audio {
+            voice: true,
+            transcript: None,
+            limit: 0,
+        },
+        "Cqy" => File(Default::default()),
         "2Ik" => Expense(None),
         "2Iy" => Paid(Some("A")),
         "2Is" => History {

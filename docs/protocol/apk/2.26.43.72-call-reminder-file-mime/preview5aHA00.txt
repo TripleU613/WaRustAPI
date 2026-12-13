@@ -1,0 +1,62 @@
+# APK-derived structural disassembly: LX/5aH;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A00(LL) flags=0x19 registers=2
+  # full signature: LX/5aH;->A00(Ljava/lang/String;)Ljava/lang/Integer;
+  0000..0004 op=38 if-eqz v1, +0x58
+  0004..000a op=6e invoke-virtual {v1}, Ljava/lang/String;->length()I
+  000a..000c op=0a move-result v0
+  000c..0010 op=38 if-eqz v0, +0x52
+  0010..0016 op=71 invoke-static {v1}, LX/2LC;->A11(Ljava/lang/String;)Ljava/lang/String;
+  0016..0018 op=0c move-result-object v1
+  0018..001c op=62 sget-object v0, LX/5aH;->A04:Ljava/util/Set;
+  001c..0022 op=72 invoke-interface {v0, v1}, Ljava/util/Set;->contains(Ljava/lang/Object;)Z
+  0022..0024 op=0a move-result v0
+  0024..0028 op=38 if-eqz v0, +0x8
+  0028..002a op=12 const/4 v1, #0x2
+  002a..0030 op=71 invoke-static {v1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+  0030..0032 op=0c move-result-object v0
+  0032..0034 op=11 return-object v0
+  0034..0038 op=62 sget-object v0, LX/5aH;->A06:Ljava/util/Set;
+  0038..003e op=72 invoke-interface {v0, v1}, Ljava/util/Set;->contains(Ljava/lang/Object;)Z
+  003e..0040 op=0a move-result v0
+  0040..0044 op=38 if-eqz v0, +0x4
+  0044..0046 op=12 const/4 v1, #0x3
+  0046..0048 op=28 goto -0xe
+  0048..004c op=62 sget-object v0, LX/5aH;->A00:Ljava/util/Set;
+  004c..0052 op=72 invoke-interface {v0, v1}, Ljava/util/Set;->contains(Ljava/lang/Object;)Z
+  0052..0054 op=0a move-result v0
+  0054..0058 op=38 if-eqz v0, +0x4
+  0058..005a op=12 const/4 v1, #0x4
+  005a..005c op=28 goto -0x18
+  005c..0060 op=62 sget-object v0, LX/5aH;->A02:Ljava/util/Set;
+  0060..0066 op=72 invoke-interface {v0, v1}, Ljava/util/Set;->contains(Ljava/lang/Object;)Z
+  0066..0068 op=0a move-result v0
+  0068..006c op=38 if-eqz v0, +0x4
+  006c..006e op=12 const/4 v1, #0x5
+  006e..0070 op=28 goto -0x22
+  0070..0074 op=62 sget-object v0, LX/5aH;->A01:Ljava/util/Set;
+  0074..007a op=72 invoke-interface {v0, v1}, Ljava/util/Set;->contains(Ljava/lang/Object;)Z
+  007a..007c op=0a move-result v0
+  007c..0080 op=38 if-eqz v0, +0x4
+  0080..0082 op=12 const/4 v1, #0x6
+  0082..0084 op=28 goto -0x2c
+  0084..0088 op=62 sget-object v0, LX/5aH;->A03:Ljava/util/Set;
+  0088..008e op=72 invoke-interface {v0, v1}, Ljava/util/Set;->contains(Ljava/lang/Object;)Z
+  008e..0090 op=0a move-result v0
+  0090..0094 op=38 if-eqz v0, +0x4
+  0094..0096 op=12 const/4 v1, #0x7
+  0096..0098 op=28 goto -0x36
+  0098..009c op=62 sget-object v0, LX/5aH;->A05:Ljava/util/Set;
+  009c..00a2 op=72 invoke-interface {v0, v1}, Ljava/util/Set;->contains(Ljava/lang/Object;)Z
+  00a2..00a4 op=0a move-result v0
+  00a4..00a6 op=12 const/4 v1, #0x1
+  00a6..00aa op=38 if-eqz v0, -0x3e
+  00aa..00ae op=13 const/16 v1, #0x8
+  00ae..00b0 op=28 goto -0x42
+  00b0..00b2 op=12 const/4 v0, #0x0
+  00b2..00b4 op=11 return-object v0
+  # exception table: 0 try range(s)
+.end method

@@ -15,6 +15,7 @@ tokio = { version = "1", default-features = false }
 bytes = { version = "1", default-features = false, features = ["std", "serde"] }
 thiserror = "2"
 tracing = { version = "0.1", default-features = false, features = ["std", "attributes"] }
+unicode-segmentation = "1.13.3"
 serde = { version = "1", default-features = false, features = ["std", "derive"] }
 serde_json = { version = "1.0.157", default-features = false, features = ["std"] }
 zeroize = { version = "1", default-features = false, features = ["alloc", "derive", "serde"] }

@@ -259,6 +259,9 @@ impl ReminderRenderer {
             "Cqh" => input.resolved.unwrap_or_default(),
             "Cqr" if input.order_status => input.resolved.unwrap_or_default(),
             "Cqp" => return Some(Text(input.contact())),
+            "6Et" | "2In" | "2J1" | "2J0" | "Adl" | "Cqy" => {
+                return input.detail?.attachment(self.owner, input).map(Text);
+            }
             "2Ik" | "2Iy" | "2Is" | "BTC" | "Cqw" | "Cqu" | "Cqj" | "Adi" | "Adk" => {
                 return input.detail?.candidate(self.owner, input);
             }
@@ -441,7 +444,7 @@ mod tests {
             }] += 1;
         }
         assert_eq!(providers.len(), 56);
-        assert_eq!(counts, [65, 82, 7]);
+        assert_eq!(counts, [72, 82, 0]);
         assert!(render(10, false, Default::default()).is_none());
         assert!(render(25, false, Default::default()).is_none());
         assert!(matches!(

@@ -2602,11 +2602,32 @@
       "description": "Resolve an outgoing or incoming English candidate. Skip is explicit. None delegates unresolved cases."
     },
     {
+      "symbol": "whatsapp_api::model::call_log::ReminderFile",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Private name, mime, extension_mime, subtype, contacts, units, caption and media_icons for document or contact attachments."
+    },
+    {
+      "symbol": "whatsapp_api::model::call_log::ReminderMedia",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Resolved Warning, Lines, Plain or Typed(ordinal,caption) source. Unknown ordinals delegate."
+    },
+    {
+      "symbol": "whatsapp_api::model::call_log::ReminderPin",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Legacy text, Generic or Target(kind,text,suppressed) after local lookup. Use round_pin for the detailed pin icon."
+    },
+    {
       "symbol": "whatsapp_api::model::call_log::ReminderDetail",
       "x-cli": null,
       "x-transport": ["library"],
       "x-live": false,
-      "description": "Private inputs for Expense(title), Paid(name), History(mode,date), Poll(title,quiz), Product(A0A,A02,A05), Cart(items,note,order_request), Contacts(ordered optional names), Sticker(metadata,single_emoji,enabled) or AlternateText(selected,value). A mismatched detail delegates. Debug is redacted."
+      "description": "Private inputs for Audio(voice,transcript,limit), File(ReminderFile), Event(created,title,date,time), Album(photos,videos,captions), Pin(ReminderPin), Media(ReminderMedia), Expense(title), Paid(name), History(mode,date), Poll(title,quiz), Product(A0A,A02,A05), Cart(items,note,order_request), Contacts(ordered optional names), Sticker(metadata,single_emoji,enabled) or AlternateText(selected,value). A mismatched detail delegates. Debug is redacted."
     },
     {
       "symbol": "whatsapp_api::model::call_log::ReminderRenderInputs",

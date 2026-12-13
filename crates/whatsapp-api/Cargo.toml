@@ -38,6 +38,7 @@ tokio = { workspace = true, features = ["rt", "sync", "time", "macros", "io-util
 bytes.workspace = true
 thiserror.workspace = true
 tracing.workspace = true
+unicode-segmentation.workspace = true
 serde.workspace = true
 # APK JSONObject numeric coercion can branch at integer boundaries. The default
 # fast parser rounded 0.99999999999999994 to 1; Java Double correctly stays below.

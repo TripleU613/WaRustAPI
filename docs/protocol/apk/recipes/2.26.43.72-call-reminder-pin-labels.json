@@ -1,0 +1,80 @@
+{
+  "apk_sha256": "887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e",
+  "include_exception_tables": true,
+  "include_register_flow": true,
+  "include_method_signatures": true,
+  "targets": {
+    "preview5mFA00": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_log/message_renderers.rs"
+      ],
+      "anchors": [],
+      "method": "A00",
+      "class": "LX/5mF;",
+      "method_shorty": "IL"
+    },
+    "preview5mFA01": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_log/message_renderers.rs"
+      ],
+      "anchors": [],
+      "method": "A01",
+      "class": "LX/5mF;",
+      "method_shorty": "LLZ"
+    },
+    "preview5ZXA00": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_log/message_renderers.rs"
+      ],
+      "anchors": [],
+      "method": "A00",
+      "class": "LX/5ZX;",
+      "method_shorty": "LL"
+    },
+    "preview4Yrclinit": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_log/message_renderers.rs"
+      ],
+      "anchors": [],
+      "method": "<clinit>",
+      "class": "LX/4Yr;",
+      "method_shorty": "V"
+    },
+    "previewF3OA06": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_log/message_renderers.rs"
+      ],
+      "anchors": [],
+      "method": "A06",
+      "class": "LX/F3O;",
+      "method_shorty": "ZI"
+    },
+    "previewDDxA0C": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_log/message_renderers.rs"
+      ],
+      "anchors": [],
+      "method": "A0C",
+      "class": "LX/DDx;",
+      "method_shorty": "ZL"
+    },
+    "previewDE0A02": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_log/message_renderers.rs"
+      ],
+      "anchors": [],
+      "method": "A02",
+      "class": "LX/DE0;",
+      "method_shorty": "LL"
+    },
+    "preview5iNA00": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_log/message_renderers.rs"
+      ],
+      "anchors": [],
+      "method": "A00",
+      "class": "LX/5iN;",
+      "method_shorty": "IL"
+    }
+  }
+}

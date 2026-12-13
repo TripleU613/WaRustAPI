@@ -1,0 +1,56 @@
+# APK-derived structural disassembly: LX/B3s;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A00(LLLIZ) flags=0x11 registers=7
+  # full signature: LX/B3s;->A00(Ljava/lang/String;Ljava/lang/String;IZ)Ljava/lang/String;
+  0000..0004 op=1a const-string v0, "es"
+  0004..000a op=6e invoke-virtual {v3, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+  000a..000c op=0a move-result v0
+  000c..0010 op=38 if-eqz v0, +0x24
+  0010..0012 op=12 const/4 v0, #0x1
+  0012..0016 op=32 if-eq v5, v0, +0x8
+  0016..001a op=13 const/16 v0, #0xd
+  001a..001e op=33 if-ne v5, v0, +0x14
+  001e..0022 op=39 if-nez v6, +0x12
+  0022..0026 op=62 sget-object v0, LX/B3s;->A02:Ljava/util/regex/Pattern;
+  0026..002c op=6e invoke-virtual {v0, v4}, Ljava/util/regex/Pattern;->matcher(Ljava/lang/CharSequence;)Ljava/util/regex/Matcher;
+  002c..002e op=0c move-result-object v1
+  002e..0032 op=1a const-string v0, "la"
+  0032..0038 op=6e invoke-virtual {v1, v0}, Ljava/util/regex/Matcher;->replaceAll(Ljava/lang/String;)Ljava/lang/String;
+  0038..003a op=0c move-result-object v0
+  003a..0040 op=71 invoke-static {v0}, LX/00l;->A08(Ljava/lang/Object;)V
+  0040..0042 op=11 return-object v0
+  0042..0046 op=62 sget-object v0, LX/B3s;->A02:Ljava/util/regex/Pattern;
+  0046..004c op=6e invoke-virtual {v0, v4}, Ljava/util/regex/Pattern;->matcher(Ljava/lang/CharSequence;)Ljava/util/regex/Matcher;
+  004c..004e op=0c move-result-object v1
+  004e..0052 op=1a const-string v0, "las"
+  0052..0054 op=28 goto -0x10
+  0054..0058 op=1a const-string v0, "pt"
+  0058..005e op=6e invoke-virtual {v3, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+  005e..0060 op=0a move-result v0
+  0060..0064 op=38 if-eqz v0, +0x25
+  0064..0068 op=38 if-eqz v5, +0xc
+  0068..006a op=12 const/4 v0, #0x1
+  006a..006e op=32 if-eq v5, v0, +0x8
+  006e..0072 op=13 const/16 v0, #0xd
+  0072..0076 op=33 if-ne v5, v0, +0x1a
+  0076..007a op=39 if-nez v6, +0x18
+  007a..007c op=12 const/4 v6, #0x1
+  007c..0080 op=62 sget-object v0, LX/B3s;->A01:Ljava/util/regex/Pattern;
+  0080..0086 op=6e invoke-virtual {v0, v4}, Ljava/util/regex/Pattern;->matcher(Ljava/lang/CharSequence;)Ljava/util/regex/Matcher;
+  0086..0088 op=0c move-result-object v1
+  0088..008c op=38 if-eqz v6, +0xc
+  008c..0090 op=1a const-string v0, "à"
+  0090..0096 op=6e invoke-virtual {v1, v0}, Ljava/util/regex/Matcher;->replaceAll(Ljava/lang/String;)Ljava/lang/String;
+  0096..0098 op=0c move-result-object v0
+  0098..009e op=71 invoke-static {v0}, LX/00l;->A05(Ljava/lang/Object;)V
+  009e..00a0 op=11 return-object v0
+  00a0..00a4 op=1a const-string v0, "às"
+  00a4..00a6 op=28 goto -0xa
+  00a6..00a8 op=12 const/4 v6, #0x0
+  00a8..00aa op=28 goto -0x16
+  00aa..00ac op=11 return-object v4
+  # exception table: 0 try range(s)
+.end method

@@ -10,7 +10,12 @@ mod message_context;
 mod message_headings;
 mod message_mask;
 pub use message_context::{ReminderContext, ReminderLink};
+mod message_attachments;
 mod message_details;
+mod message_files;
+pub use message_attachments::{ReminderFile, ReminderMedia, ReminderPin};
+#[cfg(test)]
+mod message_attachment_tests;
 #[cfg(test)]
 mod message_renderer_tests;
 mod message_renderers;
