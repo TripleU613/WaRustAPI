@@ -153,3 +153,25 @@ a one-character difference and publishes the matching vote. Existing
 voter authentication and deadline checks still apply.
 
 **Unknown.** Live synchronized metadata. [Own question edits](message-edit.md#synchronized-poll-questions) are tested offline. See [received peer edits](message-edit.md#peer-poll-questions).
+
+### Rechecking own ballots before writing
+
+**Confirmed, Android 2.26.43.72.** [16C.A00](apk/2.26.43.72-poll-edit-time/poll-edit-manager.txt)
+0b12..0c16 copies the edited question and filters original choices.
+An edit can therefore invalidate a selection after preparation.
+
+**Inferred local guard.** Rust hashes the logical target, selections and
+resolved own ballot into the answered query. The digest is local and is
+never placed in the vote. Before reservation and at socket handoff the
+reader repeats the same local-first lookup and authenticated chat check.
+A stale or missing digest stops the write, including for older prepared
+own votes without a digest. A frozen reservation stays intact. No vote is
+automatically rewritten. The check covers changes visible at the final
+snapshot. It cannot observe edits received after that snapshot.
+
+**Verified offline.** Reopened synchronized parents in the original chat
+and both authenticated PN/LID directions pass before an edit. A removed
+choice invalidates the old preparation. A surviving choice can be prepared
+again. Reassigning the mapping also invalidates the preparation. Local
+poll question changes invalidate the saved digest even with identical
+choices. **Unknown** live ordering and Android's own final-write check.

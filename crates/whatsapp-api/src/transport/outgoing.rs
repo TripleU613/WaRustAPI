@@ -716,23 +716,16 @@ pub(super) fn prepare_vote(
     let poll_id = target.key.id.as_str().to_owned();
     // Validate actual saved provenance before identity lookup or vote entropy.
     // Caller-provided target.chat alone cannot authorize another poll's secret.
+    let mut binding = None;
     let own_record = if target.key.direction == Direction::Outgoing {
-        Some(store.write(|tx| {
-            let own = super::polls::own_record_in(tx, &poll_id, peer)?
-                .ok_or_else(|| Error::invalid("poll", "unknown own poll"))?;
-            let chat = super::polls::saved_chat(&own)?
-                .ok_or_else(|| Error::invalid("poll", "saved poll has no chat binding"))?;
-            if !super::inbox_events::authenticated_direct_chat(tx, peer, &chat)? {
-                return Err(Error::invalid("poll", "saved poll belongs to another chat"));
-            }
-            Ok(own)
-        })?)
+        let (record, digest) = store.read(|tx| vote::own(tx, target, selected))?;
+        binding = Some(digest);
+        Some(record)
     } else {
         None
     };
     let (own_pn, own_lid) = store.write(|tx| login_identity(tx, account))?;
     let peer_lid = super::inbox::lid_for(store, peer)?;
-    let mut binding = None;
     let mut revision = None;
     let (secret, options, selectable, creator, deadline, question) =
         if target.key.direction == Direction::Incoming {
@@ -5574,7 +5567,7 @@ mod poll_scope_tests {
             let wrap = |chat: &Jid| {
                 let mut plain = super::super::polls::creation_payload(
                     "Q",
-                    &["a".into(), "b".into()],
+                    &["a".into(), "b".into(), "c".into()],
                     1,
                     [7; 32],
                 )
@@ -5694,6 +5687,51 @@ mod poll_scope_tests {
                 assert!(vote_payload_for(&store, &account, &peer, &target, &["a".into()]).is_ok());
             }
             assert_eq!(snapshot(&store), before);
+            if matches!(case, "same" | "mapped" | "reverse" | "local_first") {
+                let choices = vec![selected.to_owned()];
+                let (_, binding) =
+                    prepare_vote(&store, &account, &peer, &target, &choices).unwrap();
+                let intent = MessageContent::PollVote {
+                    target: target.clone(),
+                    selected: choices,
+                };
+                let verify = |b| store.read(|tx| vote::check(tx, &intent, b));
+                verify(binding).unwrap();
+                assert!(verify(None).is_err());
+                if matches!(case, "mapped" | "reverse") {
+                    let set_mapping = |jid: &Jid| {
+                        store.write(|tx| {
+                            tx.put_json(Table::Checkpoints, b"authenticated-lid:12345@lid", 1, jid)
+                        })
+                    };
+                    set_mapping(&own).unwrap();
+                    assert!(verify(binding).is_err());
+                    set_mapping(&pn).unwrap();
+                    verify(binding).unwrap();
+                }
+                store
+                    .write(|tx| {
+                        let key = if case == "local_first" {
+                            "poll-secret:SYNC".to_owned()
+                        } else {
+                            format!("received-own:{original}:SYNC")
+                        };
+                        let mut row: serde_json::Value =
+                            tx.get_json(Table::Checkpoints, key.as_bytes(), 1)?.unwrap();
+                        row["poll_edit"] = if case == "local_first" {
+                            serde_json::json!({"id":"R","hash":vec![7;32]})
+                        } else {
+                            serde_json::json!({"id":"R","retained":[1,2],"hash":vec![7;32]})
+                        };
+                        tx.put_json(Table::Checkpoints, key.as_bytes(), 1, &row)
+                    })
+                    .unwrap();
+                assert!(verify(binding).is_err());
+                if case != "local_first" {
+                    assert!(prepare_vote(&store, &account, &peer, &target, &["a".into()]).is_err());
+                    assert!(prepare_vote(&store, &account, &peer, &target, &["b".into()]).is_ok());
+                }
+            }
         }
     }
 

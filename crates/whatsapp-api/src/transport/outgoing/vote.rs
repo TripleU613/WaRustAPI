@@ -85,14 +85,43 @@ pub(super) fn load(
     Ok((poll, digest.finalize().into()))
 }
 
+// Local guard for 16C.A00 0b12..0c16. A synchronized edit can remove
+// a choice after encryption. Keep only the digest in the answered query.
+pub(super) fn own(
+    tx: &ReadTx<'_>,
+    target: &MessageRef,
+    selected: &[String],
+) -> Result<(serde_json::Value, [u8; 32])> {
+    use super::super::{own_device::ParentView, polls};
+    let view = ParentView::Read(tx);
+    let peer = target.key.chat.jid();
+    let record = polls::own_record(&view, target.key.id.as_str(), peer)?
+        .ok_or_else(|| Error::invalid("poll", "unknown own poll"))?;
+    let chat = polls::saved_chat(&record)?
+        .ok_or_else(|| Error::invalid("poll", "saved poll has no chat binding"))?;
+    if !view.matches(peer, &chat)? {
+        return Err(Error::invalid("poll", "saved poll belongs to another chat"));
+    }
+    let bytes = Zeroizing::new(
+        serde_json::to_vec(&("own-vote-v1", &target.key, selected, &record))
+            .map_err(|_| Error::invalid("poll", "invalid own vote state"))?,
+    );
+    Ok((record, Sha256::digest(&*bytes).into()))
+}
+
 pub(in crate::transport) fn check(
     tx: &ReadTx<'_>,
     content: &MessageContent,
     binding: Option<[u8; 32]>,
 ) -> Result<()> {
-    if let MessageContent::PollVote { target, selected } = content
-        && target.key.direction == Direction::Incoming
-    {
+    if let MessageContent::PollVote { target, selected } = content {
+        if target.key.direction == Direction::Outgoing {
+            let (_, current) = own(tx, target, selected)?;
+            if binding != Some(current) {
+                return Err(Error::invalid("poll", "own poll changed before write"));
+            }
+            return Ok(());
+        }
         let (poll, current) = load(tx, target, selected)?;
         if binding != Some(current) {
             return Err(Error::invalid("poll", "poll changed before write"));

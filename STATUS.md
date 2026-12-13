@@ -1,3 +1,5 @@
+**Own vote rechecks (2026-12-13, offline).** Direct votes on synchronized and locally created polls now [recheck the ballot and chat before writing](docs/protocol/own-device-vote.md#rechecking-own-ballots-before-writing). Older prepared own votes without a digest remain blocked.
+
 **Synchronized V3 removals (2026-12-13, offline).** [Direct own-device edits](docs/protocol/message-edit.md#synchronized-poll-questions) now preserve surviving choices across ballot reloads. Local outbox polls still require unchanged choices.
 
 **Peer poll removals (2026-12-13, offline).** Direct and group edits can remove original choices. Votes preserve surviving IDs and exclude removed choices. [Evidence and limits](docs/protocol/message-edit.md#retaining-original-choices).

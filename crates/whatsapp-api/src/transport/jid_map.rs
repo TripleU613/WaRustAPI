@@ -47,6 +47,17 @@ pub(super) fn authenticated_direct_chat(
     from: &crate::model::jid::Jid,
     original: &crate::model::jid::Jid,
 ) -> crate::Result<bool> {
+    chat_with_mapping(from, original, |key| {
+        tx.get_json(crate::store::Table::Checkpoints, key, 1)
+    })
+}
+
+#[cfg(all(feature = "experimental-noise", feature = "experimental-transport"))]
+pub(super) fn chat_with_mapping(
+    from: &crate::model::jid::Jid,
+    original: &crate::model::jid::Jid,
+    lookup: impl FnOnce(&[u8]) -> crate::Result<Option<serde_json::Value>>,
+) -> crate::Result<bool> {
     if from.user.is_empty()
         || original.user.is_empty()
         || !matches!(
@@ -91,11 +102,7 @@ pub(super) fn authenticated_direct_chat(
     };
     if !attributed
         && let Some((lid, expected_phone)) = alias_pair
-        && let Some(value) = tx.get_json::<serde_json::Value>(
-            crate::store::Table::Checkpoints,
-            format!("authenticated-lid:{}", lid.to_non_ad()).as_bytes(),
-            1,
-        )?
+        && let Some(value) = lookup(format!("authenticated-lid:{}", lid.to_non_ad()).as_bytes())?
     {
         let phone: crate::model::jid::Jid = serde_json::from_value(value)
             .map_err(|_| crate::Error::invalid("inbox", "invalid authenticated LID mapping"))?;

@@ -410,89 +410,130 @@ pub(super) fn record_in(
     peer: &Jid,
     message_id: &str,
 ) -> Result<Option<super::inbox::DirectRecord>> {
-    let Some(account) = AccountRecord::load_in_write(tx)?.filter(|a| a.is_registered()) else {
-        return Ok(None);
-    };
-    let Some(own_pn) = account
-        .own_jid
-        .filter(|j| j.server == Server::User && j.agent == 0 && j.device == 0)
-    else {
-        return Ok(None);
-    };
-    let own_lid = super::group_send::own_lid_in(tx)?;
-    let mut selected = None;
-    // shortcut: synchronized parents use a paged scan; index them when large histories need faster parent lookup.
-    let mut cursor = Some(b"received-own:".to_vec());
-    loop {
-        let rows = tx.scan_after(Table::Checkpoints, 1, cursor.as_deref(), 256)?;
-        let done = rows.len() < 256;
-        cursor = rows.last().map(|(key, _)| key.clone());
-        for (key, _) in rows {
-            if !key.starts_with(b"received-own:") {
-                return Ok(selected);
-            }
-            let Some((chat, id)) = std::str::from_utf8(&key)
-                .ok()
-                .and_then(|k| k.strip_prefix("received-own:"))
-                .and_then(|k| k.rsplit_once(':'))
-            else {
-                continue;
-            };
-            if id != message_id {
-                continue;
-            }
-            let Ok(chat) = Jid::parse(chat) else {
-                continue;
-            };
-            if !super::jid_map::authenticated_direct_chat(tx, peer, &chat)? {
-                continue;
-            }
-            let Some(saved) = tx.get_json::<serde_json::Value>(Table::Checkpoints, &key, 1)? else {
-                continue;
-            };
-            if saved["status"] != "decrypted" {
-                continue;
-            }
-            let Ok(source) = serde_json::from_value::<Jid>(saved["source"].clone()) else {
-                continue;
-            };
-            if source.agent != 0
-                || source.device == 0
-                || (source.to_non_ad() != own_pn.to_non_ad()
-                    && own_lid.as_ref() != Some(&source.to_non_ad()))
-            {
-                continue;
-            }
-            let Ok(wrapped) =
-                serde_json::from_value::<Vec<u8>>(saved["protobuf"].clone()).map(Zeroizing::new)
-            else {
-                continue;
-            };
-            let Some(plain) = payload(&wrapped, &chat) else {
-                continue;
-            };
-            if crate::signal::direct::payload_fields(&plain)
-                .is_ok_and(|fields| fields.iter().any(|f| matches!(f, 12 | 46 | 50 | 51)))
-            {
-                continue;
-            }
-            if selected.is_some() {
-                return Err(Error::invalid(
-                    "own_device",
-                    "ambiguous synchronized parent",
-                ));
-            }
-            selected = Some(super::inbox::DirectRecord {
-                chat: chat.clone(),
-                key: format!("received-own:{chat}:{id}"),
-                saved: Some(saved),
-            });
-        }
-        if done {
-            break;
+    ParentView::Write(tx).record(peer, message_id)
+}
+
+// The reservation and socket checks must resolve the same authenticated
+// parent as inbox projection, including ambiguity across PN/LID mappings.
+pub(super) enum ParentView<'a, 'b> {
+    Read(&'a crate::store::ReadTx<'b>),
+    Write(&'a crate::store::WriteTx<'b>),
+}
+
+impl ParentView<'_, '_> {
+    pub(super) fn account(&self) -> Result<Option<AccountRecord>> {
+        match self {
+            Self::Read(tx) => AccountRecord::load(tx),
+            Self::Write(tx) => AccountRecord::load_in_write(tx),
         }
     }
-    Ok(selected)
+    pub(super) fn lid(&self) -> Result<Option<Jid>> {
+        match self {
+            Self::Read(tx) => super::group_send::own_lid_read(tx),
+            Self::Write(tx) => super::group_send::own_lid_in(tx),
+        }
+    }
+    pub(super) fn checkpoint(&self, key: &[u8]) -> Result<Option<serde_json::Value>> {
+        match self {
+            Self::Read(tx) => tx.get_json(Table::Checkpoints, key, 1),
+            Self::Write(tx) => tx.get_json(Table::Checkpoints, key, 1),
+        }
+    }
+    pub(super) fn matches(&self, peer: &Jid, chat: &Jid) -> Result<bool> {
+        super::jid_map::chat_with_mapping(peer, chat, |key| self.checkpoint(key))
+    }
+    pub(super) fn record(
+        &self,
+        peer: &Jid,
+        message_id: &str,
+    ) -> Result<Option<super::inbox::DirectRecord>> {
+        let Some(account) = self.account()?.filter(|a| a.is_registered()) else {
+            return Ok(None);
+        };
+        let Some(own_pn) = account
+            .own_jid
+            .filter(|j| j.server == Server::User && j.agent == 0 && j.device == 0)
+        else {
+            return Ok(None);
+        };
+        let own_lid = self.lid()?;
+        let mut selected = None;
+        // shortcut: synchronized parents use a paged scan; index them when large histories need faster parent lookup.
+        let mut cursor = Some(b"received-own:".to_vec());
+        loop {
+            let rows = match self {
+                Self::Read(tx) => tx.scan_after(Table::Checkpoints, 1, cursor.as_deref(), 256)?,
+                Self::Write(tx) => tx.scan_after(Table::Checkpoints, 1, cursor.as_deref(), 256)?,
+            };
+            let done = rows.len() < 256;
+            cursor = rows.last().map(|(key, _)| key.clone());
+            for (key, _) in rows {
+                if !key.starts_with(b"received-own:") {
+                    return Ok(selected);
+                }
+                let Some((chat, id)) = std::str::from_utf8(&key)
+                    .ok()
+                    .and_then(|k| k.strip_prefix("received-own:"))
+                    .and_then(|k| k.rsplit_once(':'))
+                else {
+                    continue;
+                };
+                if id != message_id {
+                    continue;
+                }
+                let Ok(chat) = Jid::parse(chat) else {
+                    continue;
+                };
+                if !self.matches(peer, &chat)? {
+                    continue;
+                }
+                let Some(saved) = self.checkpoint(&key)? else {
+                    continue;
+                };
+                if saved["status"] != "decrypted" {
+                    continue;
+                }
+                let Ok(source) = serde_json::from_value::<Jid>(saved["source"].clone()) else {
+                    continue;
+                };
+                if source.agent != 0
+                    || source.device == 0
+                    || (source.to_non_ad() != own_pn.to_non_ad()
+                        && own_lid.as_ref() != Some(&source.to_non_ad()))
+                {
+                    continue;
+                }
+                let Ok(wrapped) = serde_json::from_value::<Vec<u8>>(saved["protobuf"].clone())
+                    .map(Zeroizing::new)
+                else {
+                    continue;
+                };
+                let Some(plain) = payload(&wrapped, &chat) else {
+                    continue;
+                };
+                if crate::signal::direct::payload_fields(&plain)
+                    .is_ok_and(|fields| fields.iter().any(|f| matches!(f, 12 | 46 | 50 | 51)))
+                {
+                    continue;
+                }
+                if selected.is_some() {
+                    return Err(Error::invalid(
+                        "own_device",
+                        "ambiguous synchronized parent",
+                    ));
+                }
+                selected = Some(super::inbox::DirectRecord {
+                    chat: chat.clone(),
+                    key: format!("received-own:{chat}:{id}"),
+                    saved: Some(saved),
+                });
+            }
+            if done {
+                break;
+            }
+        }
+        Ok(selected)
+    }
 }
 
 fn saved_edit_matches(node: &Node, chat: &Jid, saved: &serde_json::Value) -> bool {

@@ -251,24 +251,29 @@ pub(super) fn own_record_in(
     poll_id: &str,
     peer: &Jid,
 ) -> Result<Option<serde_json::Value>> {
-    use crate::store::Table;
-    if let Some(record) = tx.get_json(
-        Table::Checkpoints,
-        format!("poll-secret:{poll_id}").as_bytes(),
-        1,
-    )? {
+    own_record(&super::own_device::ParentView::Write(tx), poll_id, peer)
+}
+
+#[cfg(all(
+    feature = "experimental-signal-crypto",
+    feature = "experimental-noise",
+    feature = "experimental-transport"
+))]
+pub(super) fn own_record(
+    tx: &super::own_device::ParentView<'_, '_>,
+    poll_id: &str,
+    peer: &Jid,
+) -> Result<Option<serde_json::Value>> {
+    if let Some(record) = tx.checkpoint(format!("poll-secret:{poll_id}").as_bytes())? {
         return Ok(Some(record));
     }
-    let selected =
-        super::own_device::record_in(tx, peer, poll_id).map_err(|error| match error {
-            Error::InvalidInput {
-                field: "own_device",
-                ref reason,
-            } if reason == "ambiguous synchronized parent" => {
-                invalid("ambiguous synchronized poll")
-            }
-            other => other,
-        })?;
+    let selected = tx.record(peer, poll_id).map_err(|error| match error {
+        Error::InvalidInput {
+            field: "own_device",
+            ref reason,
+        } if reason == "ambiguous synchronized parent" => invalid("ambiguous synchronized poll"),
+        other => other,
+    })?;
     let Some(record) = selected else {
         return Ok(None);
     };
@@ -289,13 +294,13 @@ pub(super) fn own_record_in(
     let Some(secret) = poll.secret else {
         return Ok(None);
     };
-    let Some(account) = crate::session::AccountRecord::load_in_write(tx)? else {
+    let Some(account) = tx.account()? else {
         return Ok(None);
     };
     let Some(own_pn) = account.own_jid else {
         return Ok(None);
     };
-    let own_lid = super::group_send::own_lid_in(tx)?;
+    let own_lid = tx.lid()?;
     super::inbox_events::poll_creation::filter_originals(
         &saved,
         poll.options.len(),
