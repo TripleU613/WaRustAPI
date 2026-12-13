@@ -97,3 +97,27 @@ The unscoped assemble helper ignores pending declarations. Existing events
 without that field stay standalone. Neither the sealed selector nor the
 original event changes. Tests reopen direct and group stores before and
 after header arrival and compare the original event.
+
+## Album counter callbacks
+
+**Confirmed, Android 2.26.43.72.** [1fu.A01](apk/2.26.43.72-album-counts/load.txt)
+0046..00a6 loads image_count and video_count into 18i.A00 and A01.
+Expected counts use separate nullable fields A02 and A03.
+[FZm.Cw8](apk/2.26.43.72-album-assembly/insert.txt) 002a..0092 sets
+parent bit 0x800 on first insertion. Property 0x3a29 controls first-list
+initialization. Later additions insert in stable sort order if loaded.
+F3O.A02 recognizes image types 1, 25, 57 and 42. F3O.A04 compares
+[F3O.A00](apk/2.26.43.72-album-assembly/types.txt) with video, reached
+at 0122 by types 3, 28 and 43. GIF playback is excluded.
+
+[FZm.Cw7](apk/2.26.43.72-album-counts/remove.txt) 0020..0066 uses
+[FgF.invoke](apk/2.26.43.72-album-counts/match.txt) case zero to compare
+message row IDs. Even a missing child continues to 0066..00ba, where a
+known type decrements its signed counter with a zero floor. At 00bc..00e6
+two zero counts clear bit 0x800 and return true. Otherwise the result
+is whether a type was supplied. The return value cannot prove removal.
+
+**Implemented offline.** AlbumState models individual callbacks with supplied
+local rows and flags. AlbumView.remove_member instead handles scoped journal
+keys idempotently, changing only the borrowed view. Neither rewrites the
+sender declarations. **Unknown.** Live property values and callback timing.

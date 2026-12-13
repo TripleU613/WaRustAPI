@@ -1,4 +1,7 @@
 //! Android 2.26.43.72 loaded album assembly. See docs/protocol/album-links.md.
+mod state;
+pub use state::{AlbumRow, AlbumState};
+
 use super::message::{Album, MediaKind, Message, MessageContent, MessageKey};
 use std::collections::HashSet;
 
@@ -63,6 +66,29 @@ pub struct AlbumView<'a> {
 }
 
 impl<'a> AlbumView<'a> {
+    /// Apply a scoped deletion to this loaded view. Repeated removals
+    /// have no effect. Sender expectations and committed events are unchanged.
+    pub fn remove_member(&mut self, key: &MessageKey) -> bool {
+        let Some(at) = self
+            .members
+            .iter()
+            .position(|m| m.key.id == key.id && same_author(&m.key, key))
+        else {
+            return false;
+        };
+        let MessageContent::Media { reference, .. } = &self.members[at].content else {
+            return false;
+        };
+        let count = match reference.kind {
+            MediaKind::Image => &mut self.images,
+            MediaKind::Video => &mut self.videos,
+            _ => return false,
+        };
+        *count = count.saturating_sub(1);
+        self.members.remove(at);
+        true
+    }
+
     /// Assemble a complete local journal snapshot, including removal events.
     /// The supplied header determines account and generation. Events may
     /// arrive in any order. The local cursor orders members when Android

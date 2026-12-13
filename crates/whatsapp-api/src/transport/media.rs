@@ -4644,7 +4644,7 @@ mod tests {
         tied.key.id = MessageId::new("tied").unwrap();
         let mut wrong = child.clone();
         wrong.key.direction = Direction::Outgoing;
-        let view = AlbumView::assemble(
+        let mut view = AlbumView::assemble(
             &header,
             [
                 (&wrong, -99),
@@ -4665,6 +4665,15 @@ mod tests {
         assert_eq!(
             (view.images, view.videos),
             if video { (0, 3) } else { (3, 0) }
+        );
+        assert_eq!(view.header.expected_images, Some(1));
+        assert!(!view.remove_member(&wrong.key));
+        assert!(view.remove_member(&child.key));
+        assert!(!view.remove_member(&child.key));
+        assert_eq!(view.members.len(), 2);
+        assert_eq!(
+            (view.images, view.videos),
+            if video { (0, 2) } else { (2, 0) }
         );
         assert_eq!(view.header.expected_images, Some(1));
         header.key.id = MessageId::new("other").unwrap();

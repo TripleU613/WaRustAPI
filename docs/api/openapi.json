@@ -1757,6 +1757,27 @@
   },
   "x-library-capabilities": [
     {
+      "symbol": "whatsapp_api::model::album::AlbumView::remove_member",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Remove a matching loaded member once by scoped key. Preserve sender expectations and stored events."
+    },
+    {
+      "symbol": "whatsapp_api::model::album::AlbumState::remove",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Apply one native removal callback to loaded rows and counters. The result can be true without a row match. Do not replay duplicate callbacks."
+    },
+    {
+      "symbol": "whatsapp_api::model::album::AlbumState::insert",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Apply one eligible Android album insertion with supplied first-list feature value and local row and sort IDs."
+    },
+    {
       "symbol": "whatsapp_api::model::album::AlbumView::from_journal",
       "x-cli": null,
       "x-transport": ["library"],

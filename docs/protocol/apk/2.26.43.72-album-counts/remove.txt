@@ -1,0 +1,73 @@
+# APK-derived structural disassembly: LX/FZm;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method Cw7(ZLLJ) flags=0x1 registers=16
+  # full signature: LX/FZm;->Cw7(LX/18U;Ljava/lang/Integer;J)Z
+  0000..0002 op=12 const/4 v0, #0x2
+  0002..0008 op=71 invoke-static {v12, v0}, LX/00l;->A09(Ljava/lang/Object;I)V
+  0008..000c op=20 instance-of v0, v12, LX/18i;
+  000c..000e op=12 const/4 v7, #0x0
+  000e..0012 op=39 if-nez v0, +0x3
+  0012..0014 op=0f return v7
+  0014..0016 op=07 move-object v6, v12
+  0016..001a op=1f check-cast v6, LX/18i;
+  001a..001e op=54 iget-object v5, v6, LX/18i;->A04:LX/1eN;
+  001e..0020 op=1d monitor-enter
+  0020..0024 op=55 iget-boolean v0, v5, LX/1eM;->A03:Z
+  0024..0028 op=38 if-eqz v0, +0x21
+  0028..002e op=6e invoke-virtual {v6}, LX/18i;->A0v()Ljava/util/ArrayList;
+  002e..0030 op=0c move-result-object v0
+  0030..0036 op=71 invoke-static {v0}, LX/2L6;->A1D(Ljava/util/Collection;)Ljava/util/ArrayList;
+  0036..0038 op=0c move-result-object v1
+  0038..003c op=22 new-instance v0, LX/FgF;
+  003c..0042 op=70 invoke-direct {v0, v14, v15, v7}, LX/FgF;-><init>(JI)V
+  0042..0048 op=71 invoke-static {v1, v0}, LX/07W;->A0S(Ljava/util/List;Lkotlin/jvm/functions/Function1;)Z
+  0048..004a op=0a move-result v0
+  004a..004e op=39 if-nez v0, +0x7
+  004e..0052 op=1a const-string v0, "MediaAlbumAssociationType/parent message doesn't contain the child that is deleted"
+  0052..0058 op=71 invoke-static {v0}, Lcom/whatsapp/infra/logging/Log;->e(Ljava/lang/String;)V
+  0058..005e op=6e invoke-virtual {v6}, LX/18i;->A0w()Ljava/util/ArrayList;
+  005e..0060 op=0c move-result-object v0
+  0060..0066 op=6e invoke-virtual {v6, v1, v0}, LX/18i;->A0x(Ljava/util/ArrayList;Ljava/util/ArrayList;)V
+  0066..0068 op=12 const/4 v10, #0x1
+  0068..006c op=16 const-wide/16 v3, #0x0
+  006c..0070 op=38 if-eqz v13, +0x28
+  0070..0076 op=6e invoke-virtual {v13}, Ljava/lang/Number;->intValue()I
+  0076..0078 op=0a move-result v1
+  0078..007e op=71 invoke-static {v1}, LX/F3O;->A02(I)Z
+  007e..0080 op=0a move-result v0
+  0080..0084 op=16 const-wide/16 v8, #0x1
+  0084..0088 op=38 if-eqz v0, +0xc
+  0088..008c op=53 iget-wide v0, v6, LX/18i;->A00:J
+  008c..008e op=bc sub-long/2addr v0, v8
+  008e..0094 op=71 invoke-static {v0, v1, v3, v4}, Ljava/lang/Math;->max(JJ)J
+  0094..0096 op=0b move-result-wide v0
+  0096..009a op=5a iput-wide v0, v6, LX/18i;->A00:J
+  009a..009c op=28 goto +0x10
+  009c..00a2 op=71 invoke-static {v1}, LX/F3O;->A04(I)Z
+  00a2..00a4 op=0a move-result v0
+  00a4..00a8 op=38 if-eqz v0, +0xc
+  00a8..00ac op=53 iget-wide v0, v6, LX/18i;->A01:J
+  00ac..00ae op=bc sub-long/2addr v0, v8
+  00ae..00b4 op=71 invoke-static {v0, v1, v3, v4}, Ljava/lang/Math;->max(JJ)J
+  00b4..00b6 op=0b move-result-wide v0
+  00b6..00ba op=5a iput-wide v0, v6, LX/18i;->A01:J
+  00ba..00bc op=12 const/4 v7, #0x1
+  00bc..00c0 op=53 iget-wide v1, v6, LX/18i;->A00:J
+  00c0..00c4 op=31 cmp-long v0, v1, v3
+  00c4..00c8 op=39 if-nez v0, +0xe
+  00c8..00cc op=53 iget-wide v1, v6, LX/18i;->A01:J
+  00cc..00d0 op=31 cmp-long v0, v1, v3
+  00d0..00d4 op=39 if-nez v0, +0x8
+  00d4..00d8 op=16 const-wide/16 v0, #0x800
+  00d8..00de op=6e invoke-virtual {v12, v0, v1}, LX/18U;->A0M(J)V
+  00de..00e0 op=28 goto +0x2
+  00e0..00e2 op=01 move v10, v7
+  00e2..00e4 op=1e monitor-exit
+  00e4..00e6 op=0f return v10
+  00e6..00e8 op=0d move-exception v0
+  00e8..00ea op=1e monitor-exit
+  00ea..00ec op=27 throw v0
+.end method
