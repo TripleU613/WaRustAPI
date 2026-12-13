@@ -142,6 +142,37 @@ pub(super) struct VoteParent {
     pub addable: bool,
 }
 
+pub(super) fn vote_parent(
+    tx: &super::WriteTx<'_>,
+    plain: &[u8],
+    chat: &super::ChatId,
+    creator: &Jid,
+    id: &super::MessageId,
+) -> crate::Result<Option<VoteParent>> {
+    if let Some(poll) = super::super::polls::decode_poll(plain) {
+        return Ok(poll.secret.map(|secret| VoteParent {
+            secret,
+            options: poll.options,
+            end: None,
+            selectable_count: poll.selectable_count,
+            addable: false,
+        }));
+    }
+    let Some(mut parent) = extended_vote_parent(plain) else {
+        return Ok(None);
+    };
+    if parent.addable {
+        crate::store::poll::PollCheckpoint::extend_vote_options(
+            tx,
+            chat,
+            &creator.to_non_ad().to_string(),
+            id,
+            &mut parent.options,
+        )?;
+    }
+    Ok(Some(parent))
+}
+
 /// Accept timed or addable text parents with an unambiguous message secret.
 /// FOy.A01 0388..03de keeps explicit zero distinct from absent endTime.
 pub(super) fn extended_vote_parent(payload: &[u8]) -> Option<VoteParent> {

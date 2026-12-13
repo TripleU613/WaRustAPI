@@ -293,3 +293,30 @@ same-time replacement still counts, and an empty selection withdraws it.
 Legacy saved parents without a limit retain the global ceiling.
 **Inferred** outgoing preparation applies the same constraints to the hashes
 of selected labels. **Unknown** live handling of invalid ballots.
+
+## Incoming group votes
+
+**Confirmed** Android 2.26.37.71. The [receiver trace](#receiver-and-parent-key-trace-2026-10-09)
+places Ban.A01 00b8..00d0 on the Clc.A02 path to
+[BoQ.A00](apk/2.26.37.71-reaction-key/ordinary-target-mapper.txt).
+Its ordinary branch at 00fe..0106 retains the envelope chat. BZa.dynamicMethod
+field 4 identifies the participant. The vote decryption inputs in 0ZG.A01
+include the creator and voter separately. The group key mapper is shared
+with [reactions](reactions.md#incoming-group-original-author-2026-10-09).
+
+**Inferred** apply that mapper to a group vote using the authenticated
+participant as voter. Look up the parent by group, author and ID, check its
+original route and decrypted state, and retain its original device in the
+event key. The voting device remains in PollVote.by. Bare user addresses
+feed vote authentication. A different participant's same-ID poll cannot
+supply the secret. Rust applies the [selection checks](#selection-validation)
+and [deadline](#incoming-timed-text-votes) from Android 2.26.43.72.
+
+**Offline tested** two members with the same parent ID and separate secrets,
+a vote on the sender's own poll, another member's added choice after reopen,
+missing and conflicting authors, mismatched voter, excess choices, mixed
+payload, expiry and duplicate publication. These fixtures start at the
+authenticated journal boundary. They do not exercise live group transport.
+
+**Unknown** live address aliases and edited parent policy. Group sends,
+votes targeting our own group polls and aggregate group totals remain open.

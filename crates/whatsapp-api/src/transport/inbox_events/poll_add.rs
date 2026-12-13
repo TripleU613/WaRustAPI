@@ -594,6 +594,158 @@ mod tests {
         assert_eq!(db.journal_head().unwrap(), EventCursor(6));
     }
     #[test]
+    fn group_vote_keeps_original_author_and_voter_separate() {
+        use crate::{
+            model::{ids::DeviceAddress, message::MessageChange},
+            transport::{polls, reactions},
+        };
+        let dir = tempfile::tempdir().unwrap();
+        let db = store(&dir);
+        let chat = Jid::parse("120363000000000001@g.us").unwrap();
+        let author = Jid::parse(OTHER).unwrap();
+        let voter = Jid::parse(PEER).unwrap();
+        let original = author.with_device(2);
+        let actor = voter.with_device(3);
+        db.write(|tx| {
+            tx.put_json(
+                Table::Checkpoints,
+                b"login-identity",
+                1,
+                &serde_json::json!({"pn":"15555550199@s.whatsapp.net"}),
+            )?;
+            for (sender, secret) in [(&original, 5u8), (&actor, 6)] {
+                let mut creation = timed(123000);
+                let mut ctx = vec![];
+                prost::encoding::bytes::encode(3, &vec![secret; 32], &mut ctx);
+                prost::encoding::bytes::encode(35, &ctx, &mut creation);
+                let route = Encoder::new(TokenDictionary::comparison_2_26_37_71()).encode(
+                    &group_node()
+                        .attr("participant", sender.clone())
+                        .attr("id", "EVENT"),
+                )?;
+                let parent_key = group_inbox::key(&chat, sender, "EVENT")?;
+                tx.put_json(
+                    Table::Checkpoints,
+                    parent_key.as_bytes(),
+                    1,
+                    &serde_json::json!({"status":"decrypted","route":route,"protobuf":creation}),
+                )?;
+            }
+            assert!(publish(
+                tx,
+                b"fixture",
+                &group_node(),
+                &response(false, Some(OTHER))
+            )?);
+            Ok(())
+        })
+        .unwrap();
+        drop(db);
+        let db = store(&dir);
+        for (i, case) in [
+            "valid",
+            "missing",
+            "collision",
+            "wrong_voter",
+            "late",
+            "mixed",
+            "over_limit",
+            "self",
+        ]
+        .into_iter()
+        .enumerate()
+        {
+            let own = case == "self";
+            let creator = if own { &voter } else { &author };
+            let selected = if own {
+                vec!["A".to_owned()]
+            } else if case == "over_limit" {
+                vec!["A".into(), "B".into()]
+            } else {
+                vec![" C ".into()]
+            };
+            let encrypted = polls::encrypt_vote(
+                &[if own { 6 } else { 5 }; 32],
+                "EVENT",
+                creator,
+                if case == "wrong_voter" {
+                    &author
+                } else {
+                    &voter
+                },
+                &selected,
+                [i as u8; 12],
+            )
+            .unwrap();
+            let mut body = polls::Envelope {
+                context: None,
+                creation_v3: None,
+                update: Some(polls::PollUpdate {
+                    poll_creation_message_key: Some(reactions::Key {
+                        remote_jid: Some(chat.to_string()),
+                        from_me: Some(own),
+                        id: Some("EVENT".into()),
+                        participant: match case {
+                            "missing" | "self" => None,
+                            "collision" => Some(PEER.into()),
+                            _ => Some(OTHER.into()),
+                        },
+                    }),
+                    vote: Some(encrypted),
+                    metadata: Some(vec![]),
+                    sender_timestamp_ms: Some(7),
+                }),
+            }
+            .encode_to_vec();
+            if case == "mixed" {
+                body.extend([10, 1, 65]);
+            }
+            let n = group_node()
+                .attr("participant", actor.clone())
+                .attr("id", case)
+                .attr("t", if case == "late" { "124" } else { "123" });
+            let k = group_inbox::key(&chat, &actor, case).unwrap();
+            db.write(|tx| {
+                assert!(publish(tx, k.as_bytes(), &n, &body)?);
+                assert!(!publish(tx, k.as_bytes(), &n, &body)?);
+                Ok(())
+            })
+            .unwrap();
+            let events = db
+                .read_events(
+                    &ConsumerId::new("group-votes").unwrap(),
+                    EventCursor::START,
+                    20,
+                )
+                .unwrap()
+                .events;
+            assert_eq!(events.len(), i + 2);
+            let event = &events.last().unwrap().event;
+            if !matches!(case, "valid" | "self") {
+                assert!(matches!(event, SyncEvent::UnsupportedMessage(_)), "{case}");
+                continue;
+            }
+            let SyncEvent::MessageUpdated(update) = event else {
+                panic!("missing group vote {case}")
+            };
+            assert_eq!(
+                update.key.sender,
+                Some(DeviceAddress::from_jid(if own { &actor } else { &original }).unwrap())
+            );
+            assert_eq!(update.key.id.as_str(), "EVENT");
+            assert_eq!(update.key.chat.jid(), &chat);
+            assert_eq!(
+                update.change,
+                MessageChange::PollVote {
+                    by: DeviceAddress::from_jid(&actor).unwrap(),
+                    selected,
+                    unresolved: vec![]
+                }
+            );
+        }
+    }
+
+    #[test]
     fn addable_vote_uses_saved_exact_label_after_reopen() {
         use crate::{
             model::{

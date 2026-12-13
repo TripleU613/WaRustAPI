@@ -32,6 +32,7 @@ mod location_request;
 mod media_display;
 #[cfg(feature = "experimental-registration-https")]
 pub(super) use media_display::media_label;
+mod group_vote;
 mod menu;
 mod order;
 mod parent;
@@ -140,31 +141,22 @@ fn poll_context_for(
         else {
             return Ok(None);
         };
-        let (secret, options, end_time_ms, selectable_count) =
-            if let Some(poll) = super::polls::decode_poll(&plain) {
-                let Some(secret) = poll.secret else {
-                    return Ok(None);
-                };
-                (secret, poll.options, None, poll.selectable_count)
-            } else if let Some(mut parent) = poll_creation::extended_vote_parent(&plain) {
-                if parent.addable {
-                    crate::store::poll::PollCheckpoint::extend_vote_options(
-                        tx,
-                        &ChatId::from_jid(&sender)?,
-                        &sender.to_non_ad().to_string(),
-                        &vote.poll_id,
-                        &mut parent.options,
-                    )?;
-                }
-                (
-                    parent.secret,
-                    parent.options,
-                    parent.end,
-                    parent.selectable_count,
-                )
-            } else {
-                return Ok(None);
-            };
+        let Some(poll_creation::VoteParent {
+            secret,
+            options,
+            end: end_time_ms,
+            selectable_count,
+            ..
+        }) = poll_creation::vote_parent(
+            tx,
+            &plain,
+            &ChatId::from_jid(&sender)?,
+            &sender,
+            &vote.poll_id,
+        )?
+        else {
+            return Ok(None);
+        };
         let mut creators = vec![sender.to_non_ad()];
         if let Some(lid) = super::receipts::jid(node, "from")
             .filter(|j| j.server == crate::model::jid::Server::Lid)
@@ -2141,6 +2133,11 @@ pub(super) fn publish(
         event
     } else if revoke_too_old {
         unsupported_event(key)
+    } else if let Some((chat, actor)) = super::inbox::group_sender(node)
+        && context::root(payload) == Some(50)
+    {
+        group_vote::project(tx, node, payload, &chat, &actor, &own)?
+            .unwrap_or_else(|| unsupported_event(key))
     } else {
         project(
             key,

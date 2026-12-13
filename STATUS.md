@@ -1,3 +1,5 @@
+**Incoming group votes (2026-12-13, offline).** A received group text poll can now produce vote updates with the original author and voting device kept separate. [Evidence](docs/protocol/poll-votes.md#incoming-group-votes)
+
 **Synchronized text poll votes (2026-12-13, offline).** Held own-device sessions can project votes on received timed and addable text polls. Tests cover exact deadlines, missed deadlines and separate voters after reopen. [Evidence](docs/protocol/own-device-vote.md#timed-and-addable-text-parents)
 
 **Poll selection checks (2026-12-13, offline).** Invalid ballots preserve the previous tally. Direct projection and outgoing preparation check duplicate hashes, the 12-choice ceiling and the saved parent limit. [Evidence](docs/protocol/poll-votes.md#selection-validation)
