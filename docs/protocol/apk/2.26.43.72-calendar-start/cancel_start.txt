@@ -1,0 +1,33 @@
+# APK-derived structural disassembly: LX/8Tu;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A01(VLL) flags=0x19 registers=7
+  # full signature: LX/8Tu;->A01(LX/7M3;LX/8Tu;)V
+  0000..0004 op=1a const-string v0, "EventStartAlarmManager Cancelling scheduled alarm for event start notification alarm"
+  0004..000a op=71 invoke-static {v0}, Lcom/whatsapp/infra/logging/Log;->i(Ljava/lang/String;)V
+  000a..000e op=54 iget-object v4, v6, LX/8Tu;->A05:LX/0W4;
+  000e..0012 op=54 iget-object v3, v6, LX/8Tu;->A00:Landroid/app/Application;
+  0012..0016 op=1c const-class v0, Lcom/whatsapp/event/notification/events/EventStartAlarmReceiver;
+  0016..001a op=22 new-instance v2, Landroid/content/Intent;
+  001a..0020 op=70 invoke-direct {v2, v3, v0}, Landroid/content/Intent;-><init>(Landroid/content/Context;Ljava/lang/Class;)V
+  0020..0024 op=1a const-string v0, "com.whatsapp.alarm.EVENT_START_ACTION"
+  0024..002a op=6e invoke-virtual {v2, v0}, Landroid/content/Intent;->setAction(Ljava/lang/String;)Landroid/content/Intent;
+  002a..002e op=54 iget-object v0, v5, LX/18U;->A0j:LX/1dW;
+  002e..0034 op=71 invoke-static {v2, v0}, LX/1Ez;->A02(Landroid/content/Intent;LX/1dW;)Landroid/content/Intent;
+  0034..003a op=6e invoke-virtual {v0}, Ljava/lang/Object;->hashCode()I
+  003a..003c op=0a move-result v1
+  003c..0040 op=15 const/high16 v0, #0x40000000
+  0040..0046 op=71 invoke-static {v3, v1, v2, v0}, LX/1At;->A00(Landroid/content/Context;ILandroid/content/Intent;I)Landroid/app/PendingIntent;
+  0046..0048 op=0c move-result-object v1
+  0048..004e op=71 invoke-static {v1}, LX/00l;->A05(Ljava/lang/Object;)V
+  004e..0052 op=54 iget-object v0, v4, LX/0W4;->A00:LX/0W8;
+  0052..0056 op=54 iget-object v0, v0, LX/0W7;->A00:LX/0B8;
+  0056..005c op=6e invoke-virtual {v0}, LX/0B8;->A04()Landroid/app/AlarmManager;
+  005c..005e op=0c move-result-object v0
+  005e..0062 op=38 if-eqz v0, +0x5
+  0062..0068 op=6e invoke-virtual {v0, v1}, Landroid/app/AlarmManager;->cancel(Landroid/app/PendingIntent;)V
+  0068..006a op=0e return-void
+  # exception table: 0 try range(s)
+.end method

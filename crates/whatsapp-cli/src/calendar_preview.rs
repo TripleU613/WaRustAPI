@@ -27,6 +27,10 @@ pub fn run(json: bool) -> Result<(), Error> {
         println!();
     } else {
         match result {
+            CalendarResult::StartChange {
+                cancel_previous,
+                decision,
+            } => println!("Cancel previous start {cancel_previous}, next {decision:?}"),
             CalendarResult::ReminderChange {
                 cancel_previous,
                 decision,

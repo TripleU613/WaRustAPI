@@ -222,3 +222,67 @@ fn reminder_change_checks_old_and_new_events_separately() {
         Some("schedule"),
     );
 }
+
+fn start_change(now: i64, change: Value, cancel: bool, decision: Option<&str>) {
+    assert_eq!(
+        preview(json!({"kind":"start_change","now_ms":now,"change":change})),
+        json!({"kind":"start_change","cancel_previous":cancel,"decision":decision})
+    );
+}
+
+#[test]
+fn start_alarm_uses_end_time_without_advance_reminder_guards() {
+    let mut c = candidate();
+    c["event"]["has_reminder"] = json!(false);
+    c["event"]["offset_sec"] = json!(0);
+    c["canceled"] = json!(true);
+    c["eligible_state"] = json!(false);
+    let previous = &c["event"];
+    let edit = json!({"action":"edit","previous":previous,"current":c});
+    start_change(10000, edit.clone(), true, Some("schedule"));
+    start_change(10001, edit.clone(), true, Some("elapsed"));
+    change(false, edit, false, Some("disabled"));
+    start_change(
+        0,
+        json!({"action":"remove","previous":previous}),
+        true,
+        None,
+    );
+    c["end_ms"] = json!(12000);
+    start_change(
+        12000,
+        json!({"action":"add","current":c}),
+        false,
+        Some("schedule"),
+    );
+    start_change(
+        12001,
+        json!({"action":"add","current":c}),
+        false,
+        Some("elapsed"),
+    );
+}
+
+#[test]
+fn start_alarm_decline_only_cancels_current_on_attendance_update() {
+    let c = candidate();
+    let r = json!({"attendance":"NotGoing","include_unknown":true});
+    start_change(
+        0,
+        json!({"action":"edit","previous":c["event"],"current":c,"incoming":r}),
+        true,
+        Some("skip"),
+    );
+    start_change(
+        0,
+        json!({"action":"attendance_update","current":c,"response":r}),
+        false,
+        Some("cancel_current"),
+    );
+    start_change(
+        0,
+        json!({"action":"add","current":c,"incoming":{"attendance":"Maybe","include_unknown":false}}),
+        false,
+        Some("schedule"),
+    );
+}

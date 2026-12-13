@@ -177,6 +177,13 @@ impl InvitationStatus {
 #[derive(Deserialize)]
 #[serde(tag = "kind", rename_all = "snake_case", deny_unknown_fields)]
 pub enum CalendarPreview {
+    /// Event start alarm, independent of advance reminders.
+    StartChange {
+        /// Adjusted clock at the start alarm eligibility check.
+        now_ms: i64,
+        /// Event change with resolved attendance.
+        change: ReminderChange,
+    },
     /// Preview a reminder lifecycle callback.
     ReminderChange {
         /// Resolved property 0x559c.
@@ -246,6 +253,13 @@ impl std::fmt::Debug for CalendarPreview {
 #[derive(Debug, Serialize)]
 #[serde(tag = "kind", rename_all = "snake_case")]
 pub enum CalendarResult {
+    /// Event start alarm requests only.
+    StartChange {
+        /// Whether to cancel the original start alarm.
+        cancel_previous: bool,
+        /// Replacement action, absent on removal.
+        decision: Option<ReminderDecision>,
+    },
     /// Ordered reminder effects for one callback.
     ReminderChange {
         /// Whether to request cancellation of the original reminder first.
@@ -276,6 +290,7 @@ impl CalendarPreview {
     /// Apply the resolved Android 2.26.43.72 checks offline.
     pub fn evaluate(&self) -> CalendarResult {
         match self {
+            Self::StartChange { now_ms, change } => change.start(*now_ms),
             Self::ReminderChange { enabled, change } => change.evaluate(*enabled),
             Self::ReminderSchedule {
                 event,

@@ -152,27 +152,81 @@ pub enum Change {
     },
 }
 
-impl Change {
-    pub(super) fn evaluate(&self, enabled: bool) -> super::CalendarResult {
+impl Response {
+    fn allowed(&self) -> bool {
         use super::Attendance;
-        let (previous, next) = match self {
-            Self::Remove { previous } => (Some(previous), None),
+        match self.attendance {
+            Some(Attendance::Going | Attendance::Maybe) => true,
+            Some(Attendance::NotGoing) => false,
+            // LX/8dg.invoke 190a and 193a read property 0x520d.
+            Some(Attendance::Unknown) | None => self.include_unknown,
+        }
+    }
+}
+
+impl Candidate {
+    fn elapsed(&self, clock_ms: i64) -> bool {
+        // LX/89h.A0A uses end when present and permits equality.
+        self.end_ms.unwrap_or(self.event.start_ms) < clock_ms
+    }
+}
+
+impl Change {
+    fn previous(&self) -> Option<&Reminder> {
+        match self {
+            Self::Remove { previous } | Self::Edit { previous, .. } => Some(previous),
+            Self::Add { .. } | Self::AttendanceUpdate { .. } => None,
+        }
+    }
+
+    fn next(&self) -> Option<(&Candidate, Option<&Response>)> {
+        match self {
+            Self::Remove { .. } => None,
             Self::Edit {
-                previous,
-                current,
-                incoming,
-            } => (Some(previous), Some((current, incoming.as_ref()))),
-            Self::Add { current, incoming } => (None, Some((current, incoming.as_ref()))),
-            Self::AttendanceUpdate { current, response } => (None, Some((current, Some(response)))),
-        };
+                current, incoming, ..
+            }
+            | Self::Add { current, incoming } => Some((current, incoming.as_ref())),
+            Self::AttendanceUpdate { current, response } => Some((current, Some(response))),
+        }
+    }
+
+    // LX/8dD.invoke cases 5 and 6 cancel on a negative RSVP only for C4O.
+    fn declined(&self) -> Decision {
+        if matches!(self, Self::AttendanceUpdate { .. }) {
+            Decision::CancelCurrent
+        } else {
+            Decision::Skip
+        }
+    }
+
+    pub(super) fn start(&self, clock_ms: i64) -> super::CalendarResult {
+        // LX/8Tu.C4X and C4j call A01 for the original start regardless of A09.
+        let cancel_previous = self.previous().is_some();
+        let decision = self.next().map(|(c, r)| {
+            // LX/8Tu.A08 and A03 check elapsed time. A06 uses A01 directly
+            // without the reminder feature, cancellation or offset guards.
+            if c.elapsed(clock_ms) {
+                Decision::Elapsed
+            } else if r.is_none_or(Response::allowed) {
+                Decision::Schedule
+            } else {
+                self.declined()
+            }
+        });
+        super::CalendarResult::StartChange {
+            cancel_previous,
+            decision,
+        }
+    }
+
+    pub(super) fn evaluate(&self, enabled: bool) -> super::CalendarResult {
         // LX/8Tu.A02 checks the old flag and offset independently of the replacement.
-        let cancel_previous = enabled && previous.is_some_and(|e| e.trigger().is_some());
-        let decision = next.map(|(c, r)| {
+        let cancel_previous = enabled && self.previous().is_some_and(|e| e.trigger().is_some());
+        let decision = self.next().map(|(c, r)| {
             if !enabled {
                 return Decision::Disabled;
             }
-            // LX/89h.A0A uses end when present and permits equality.
-            if c.end_ms.unwrap_or(c.event.start_ms) < c.eligibility_ms {
+            if c.elapsed(c.eligibility_ms) {
                 return Decision::Elapsed;
             }
             if c.canceled {
@@ -185,23 +239,10 @@ impl Change {
             if c.event.trigger().is_none() {
                 return Decision::Inactive;
             }
-            let allowed = match r {
-                None => true,
-                Some(response) => match response.attendance {
-                    Some(Attendance::Going | Attendance::Maybe) => true,
-                    Some(Attendance::NotGoing) => false,
-                    // LX/8dg.invoke 190a and 193a read property 0x520d.
-                    Some(Attendance::Unknown) | None => response.include_unknown,
-                },
-            };
-            if allowed {
+            if r.is_none_or(Response::allowed) {
                 c.event.schedule(enabled, c.schedule_ms)
-            }
-            // LX/8dD.invoke case 5 only requests cancellation for C4O.
-            else if matches!(self, Self::AttendanceUpdate { .. }) {
-                Decision::CancelCurrent
             } else {
-                Decision::Skip
+                self.declined()
             }
         });
         super::CalendarResult::ReminderChange {

@@ -1,0 +1,54 @@
+{
+  "cancel_start": {
+    "class": "LX/8Tu;",
+    "file": "cancel_start.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A01",
+    "method_shorty": "VLL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/calendar/reminder.rs"
+    ]
+  },
+  "incoming_start": {
+    "class": "LX/8Tu;",
+    "file": "incoming_start.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A03",
+    "method_shorty": "VLZ",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/calendar/reminder.rs"
+    ]
+  },
+  "initial_start": {
+    "class": "LX/8Tu;",
+    "file": "initial_start.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A08",
+    "method_shorty": "VL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/calendar/reminder.rs"
+    ]
+  },
+  "schedule_start": {
+    "class": "LX/8Tu;",
+    "file": "schedule_start.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A06",
+    "method_shorty": "VL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/calendar/reminder.rs"
+    ]
+  }
+}

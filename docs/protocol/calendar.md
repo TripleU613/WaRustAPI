@@ -189,3 +189,48 @@ An edit also takes `previous` in the same shape as `event`. Removal takes only
 `action: remove` and `previous`. The output separates the old cancellation
 request from the replacement decision. **Unknown** whether the device has
 a matching alarm to cancel. Start alarms remain separate.
+
+### Event start alarms
+
+**Confirmed in Android 2.26.43.72.** [LX/8Tu.A08](apk/2.26.43.72-calendar-start/initial_start.txt)
+routes locally authored events to [A06](apk/2.26.43.72-calendar-start/schedule_start.txt)
+after [LX/89h.A0A](apk/2.26.43.72-calendar-reminders/elapsed.txt) checks elapsed
+time. A06 submits the start timestamp with `EVENT_START_ACTION`. When the end
+is present, elapsed time uses that end, so the start may already have passed.
+Neither A08 nor A06 checks the advance reminder flag, offset, feature setting,
+event cancellation or invitation state. An upstream filter could still suppress
+this call.
+
+[A03](apk/2.26.43.72-calendar-start/incoming_start.txt) checks elapsed time and
+uses the [same RSVP lookup](#reminder-changes-and-attendance) for incoming events.
+[LX/8dD.invoke case 6](apk/2.26.43.72-calendar-attendance/callback.txt) at 056a
+calls A06 for an accepted response. A negative response calls
+[A01](apk/2.26.43.72-calendar-start/cancel_start.txt) only when the captured
+flag is true. [C4O](apk/2.26.43.72-calendar-attendance/update.txt) sets it for
+code 41. [C4X](apk/2.26.43.72-calendar-reminders/edit.txt) takes false from
+LX/1Xl.A1X, which returns register v1 initialized to zero at 0000. Both C4X and
+[C4j](apk/2.26.43.72-calendar-reminders/remove.txt) request cancellation of the
+original event start before processing any replacement.
+
+Use `whatsapp-cli --json calendar-preview` with the same change snapshot as for
+reminders and a separate start alarm clock. For example, this event has no
+advance reminder and reaches the start scheduler exactly at the end boundary.
+
+```json
+{
+  "kind": "start_change",
+  "now_ms": 12000,
+  "change": {
+    "action": "add",
+    "current": {
+      "event": {"start_ms": 10000, "has_reminder": false, "offset_sec": 0},
+      "end_ms": 12000, "canceled": false, "eligible_state": true,
+      "eligibility_ms": 9000, "schedule_ms": 9000
+    }
+  }
+}
+```
+
+At 12001 the result changes from `schedule` to `elapsed`. **Unknown on device.**
+The preview models alarm requests only. OS acceptance, notification display and
+the outcome of submitting a past timestamp remain unverified.
