@@ -1985,7 +1985,7 @@
       "x-cli": null,
       "x-transport": ["library"],
       "x-live": false,
-      "description": "Project supplied Android call_log columns row_id, timestamp, video_call, duration, call_result, bytes_transferred, is_joinable_group_call, terminated_by_device_switch, offer_silence_reason and call_type with a resolved key and optional group. CallParticipantColumns carries row_id, call_log_row_id, jid_row_id and call_result. Resolve user and Android JID type per row. LocalCallDetails holds row_id, duration, bytes_transferred, joinable and terminated_by_device_switch. No automatic save."
+      "description": "Project supplied Android call_log columns row_id, timestamp, video_call, duration, call_result, bytes_transferred, is_joinable_group_call, terminated_by_device_switch, offer_silence_reason and call_type with a resolved key and optional group. CallParticipantColumns carries row_id, call_log_row_id, jid_row_id and call_result. Resolve user and Android JID type per row. LocalCallDetails holds row_id, optional participant_row_ids keyed by normalized user (last source row wins), duration, bytes_transferred, joinable and terminated_by_device_switch. No automatic save."
     },
     {
       "symbol": "whatsapp_api::store::call_history::CallInfoQuery::read",
@@ -2558,6 +2558,13 @@
       "x-transport": ["library", "cli"],
       "x-live": false,
       "description": "Report the saved call clock path without exposing the timestamp."
+    },
+    {
+      "symbol": "whatsapp_api::model::call_log::CallHistoryRow::same_participant_map",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Compare normalized users, participant row IDs and final results in two local rows for one account. Return null for wire candidates or unresolved equality on older records."
     },
     {
       "symbol": "whatsapp_api::model::call_log::CallHistoryRow::display_duration",
@@ -16432,6 +16439,7 @@
               "video",
               "silence_invariant_holds",
               "has_local_details",
+              "participant_ids_complete",
               "has_reminder",
               "has_call_link",
               "has_creator_device",
@@ -16467,6 +16475,10 @@
               },
               "silence_invariant_holds": {
                 "type": "boolean"
+              },
+              "participant_ids_complete": {
+                "type": "boolean",
+                "description": "Local details are present and all retained participants have source row IDs. The IDs stay private."
               },
               "has_local_details": {
                 "type": "boolean"

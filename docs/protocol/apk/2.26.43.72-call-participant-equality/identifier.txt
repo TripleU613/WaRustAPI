@@ -1,0 +1,18 @@
+# APK-derived structural disassembly: LX/Fbk;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A05(J) flags=0x20011 registers=3
+  # full signature: LX/Fbk;->A05()J
+  0000..0002 op=1d monitor-enter
+  0002..0006 op=53 iget-wide v0, v2, LX/Fbk;->A00:J
+  0006..0008 op=1e monitor-exit
+  0008..000a op=10 return-wide v0
+  000a..000c op=0d move-exception v0
+  000c..000e op=1e monitor-exit
+  000e..0010 op=27 throw v0
+  # exception table: 2 try range(s)
+  # catch <all> code_units 0001..0003 -> 0005
+  # catch <all> code_units 0006..0007 -> 0005
+.end method

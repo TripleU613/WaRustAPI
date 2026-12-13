@@ -242,6 +242,35 @@ mod tests {
             [("12341@lid".into(), 4), ("12342@lid".into(), 5)]
         );
         assert_eq!(prior.call_type, 0);
+        {
+            let ids = prior
+                .local
+                .as_ref()
+                .unwrap()
+                .participant_row_ids
+                .as_ref()
+                .unwrap();
+            assert_eq!(ids.len(), 2);
+            assert_eq!(ids["12341@lid"], 5);
+            assert_eq!(ids["12342@lid"], 3);
+            let mut reversed = prior.clone();
+            reversed.participants.reverse();
+            assert_eq!(prior.same_participant_map(&reversed), Some(true));
+            let local = reversed.local.as_mut().unwrap();
+            local
+                .participant_row_ids
+                .as_mut()
+                .unwrap()
+                .insert("12341@lid".into(), 1_i64 << 36);
+            assert_eq!(prior.same_participant_map(&reversed), Some(false));
+            reversed.local.as_mut().unwrap().participant_row_ids = None;
+            assert_eq!(prior.same_participant_map(&reversed), None);
+            reversed.participants[0].1 = 0;
+            assert_eq!(prior.same_participant_map(&reversed), Some(false));
+            reversed.participants.pop();
+            assert_eq!(prior.same_participant_map(&reversed), Some(false));
+            assert_eq!(prior.same_participant_map(&candidate), None);
+        }
         let details = prior.local.as_mut().unwrap();
         use crate::model::{call_log::CallCreator, ids::DeviceAddress};
         details
@@ -361,7 +390,7 @@ mod tests {
                 "notification_checks":{"missed":true,"rejected":false,"incoming_except_5_6_9":true,
                     "missed_privacy":true,"missed_dnd":false,"missed_group_disabled":false,
                     "missed_app_or_calls_disabled":false,"mode_invariant_holds":true},
-                "has_local_details":true,"notification_mode":"Silent","has_reminder":true,
+                "has_local_details":true,"participant_ids_complete":true,"notification_mode":"Silent","has_reminder":true,
                 "has_call_link":true,"has_creator_device":true,"joinable_video_call":true,
                 "self_other_device_connected":false
             }])

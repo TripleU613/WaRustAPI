@@ -26,6 +26,37 @@ impl CallHistoryRow {
         map
     }
 
+    /// Compare the participant map portion of Android 2.26.43.72 DxN.equals.
+    /// Caller supplies two local rows from one account. Missing source IDs
+    /// leave equality unknown unless another participant difference settles it.
+    pub fn same_participant_map(&self, other: &Self) -> Option<bool> {
+        // Wire candidates are not Android database snapshots.
+        let left_ids = self.local.as_ref()?.participant_row_ids.as_ref();
+        let right_ids = other.local.as_ref()?.participant_row_ids.as_ref();
+        let left = self.participant_map();
+        let right = other.participant_map();
+        // DxN.equals 00ec..00fa uses Map.equals, ignoring insertion order.
+        if left.len() != right.len() {
+            return Some(false);
+        }
+        let mut known = true;
+        for (user, (_, result)) in left {
+            // DxM.equals 0024..005c checks user, Fbk.A05 and local result.
+            if right.get(user).map(|v| v.1) != Some(result) {
+                return Some(false);
+            }
+            match (
+                left_ids.and_then(|ids| ids.get(user)),
+                right_ids.and_then(|ids| ids.get(user)),
+            ) {
+                (Some(a), Some(b)) if a != b => return Some(false),
+                (Some(_), Some(_)) => {}
+                _ => known = false,
+            }
+        }
+        known.then_some(true)
+    }
+
     // DxN.A0V. Existing callers can supply a separate link hint.
     pub(super) fn group_context(&self, multiple: bool) -> bool {
         multiple

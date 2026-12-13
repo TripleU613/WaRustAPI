@@ -266,6 +266,9 @@ impl std::fmt::Debug for LocalCallIdentifiers {
 pub struct LocalCallDetails {
     /// Source call_log._id.
     pub row_id: i64,
+    /// Private DxM row IDs by normalized user. Older records omitted these.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub participant_row_ids: Option<std::collections::BTreeMap<String, i64>>,
     /// Raw local duration column.
     pub duration: i32,
     /// Signed transfer count.
@@ -487,6 +490,7 @@ impl CallHistoryColumns {
             .collect();
         ordered.sort_by_key(|p| p.row_id);
         let mut positions = std::collections::BTreeMap::new();
+        let mut participant_row_ids = std::collections::BTreeMap::new();
         let mut participants = Vec::new();
         for p in ordered {
             // F1o.A02 003a..006e, 0Dn.A0k and F1o.A03 001a..002e.
@@ -494,6 +498,9 @@ impl CallHistoryColumns {
                 continue;
             };
             // DxN.<init> 006c..0098 puts by UserJid into a LinkedHashMap.
+            // F1o.A02 passes _id to DxM.<init>. A repeated map key
+            // replaces both the stored result and its source row ID.
+            participant_row_ids.insert(user.jid().to_string(), p.row_id);
             let next = participants.len();
             let i = *positions.entry(user.clone()).or_insert(next);
             if i == next {
@@ -513,6 +520,7 @@ impl CallHistoryColumns {
             participants,
             offer_silence_reason: self.offer_silence_reason.unwrap_or_default(),
             local: Some(LocalCallDetails {
+                participant_row_ids: Some(participant_row_ids),
                 row_id: self.row_id,
                 duration: self.duration,
                 bytes_transferred: self.bytes_transferred,

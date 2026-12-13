@@ -1,3 +1,5 @@
+**Participant map comparison (2026-12-13, offline).** [Local projections](docs/protocol/call-log.md#participant-map-comparison) retain the last participant row ID per normalized user. Older rows may leave equality unresolved. Full Android call row equality remains open.
+
 **Saved call clock (2026-12-13, offline).** [Call display timestamps](docs/protocol/call-log.md#saved-call-clock) use supplied clock samples for ordinary rows and the saved time for links. The CLI reports the clock path alone. Live clock samples remain unknown.
 
 **English call duration labels (2026-12-13, offline).** [Matched calls](docs/protocol/call-log.md#english-duration-labels) expose default, Australian and Canadian English text. All 910 sample labels matched the extracted pack templates. Handset rendering remains unverified.

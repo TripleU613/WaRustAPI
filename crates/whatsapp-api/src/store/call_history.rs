@@ -178,6 +178,8 @@ pub struct MatchedCallSummary {
     pub silence_invariant_holds: bool,
     /// Absent local projection versus present local details.
     pub has_local_details: bool,
+    /// Every retained participant has its local source ID. No IDs are printed.
+    pub participant_ids_complete: bool,
     /// Absent on older rows. An explicit None mode is serialized as a string.
     pub notification_mode: Option<crate::model::call_log::CallNotificationMode>,
     /// A joined reminder exists.
@@ -234,6 +236,13 @@ impl MatchedCallSummary {
                     offer_silence_reason: row.offer_silence_reason,
                     silence_invariant_holds: row.silence_invariant_holds(false),
                     has_local_details: local.is_some(),
+                    participant_ids_complete: local.is_some_and(|d| {
+                        row.participants.iter().all(|(user, _)| {
+                            d.participant_row_ids
+                                .as_ref()
+                                .is_some_and(|ids| ids.contains_key(user))
+                        })
+                    }),
                     notification_mode: local.and_then(|d| d.notification_mode),
                     has_reminder: local.is_some_and(|d| d.reminder.is_some()),
                     has_call_link: local.is_some_and(|d| d.call_link.is_some()),

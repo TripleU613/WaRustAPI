@@ -812,3 +812,23 @@ readings may differ. Negative bases qualify and signed long arithmetic wraps.
 unverified. Rust takes explicit samples to reproduce the computation. It
 leaves missing time or a required missing clock unresolved. Matched call JSON
 reports only the source choice and omits timestamps and samples.
+
+## Participant map comparison
+
+**Confirmed in Android 2.26.43.72.** [DxN.equals](apk/2.26.43.72-call-participant-equality/row.txt)
+00ec–00fa compares participant maps with Map.equals. Each
+[DxM.equals](apk/2.26.43.72-call-participant-equality/participant.txt) at
+0024–005c checks the user, [Fbk.A05](apk/2.26.43.72-call-participant-equality/identifier.txt)
+and result. [F1o.A02](apk/2.26.43.72-call-columns/read-participant.txt)
+reads _id into v1 and passes it to the [DxM constructor](apk/2.26.43.72-call-participant-equality/construct.txt),
+which saves the signed long in Fbk.A00. Repeated normalized users retain
+the final ID and result. Map equality ignores iteration order.
+
+The private projection records participant_row_ids. The matched summary
+reports only participant_ids_complete. For two local rows in the same
+account, differing users, known IDs or results settle inequality. Missing
+IDs on otherwise matching legacy rows leave comparison unresolved. Empty
+local maps match. Wire candidates do not establish a local comparison.
+
+**Unknown.** This covers only the map component. Android also checks
+other row fields and includes link metadata that the local projection omits.
