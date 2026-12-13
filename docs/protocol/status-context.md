@@ -168,7 +168,7 @@ branch explicitly rejects a different poster. F17.A03 (0108..0164,
 revocation before allowing a reply.
 
 **Inferred Rust mapping, tested offline.** Accept a single incoming
-status@broadcast post with an exact saved ID, explicit sender-owned key,
+status@broadcast post with a resolved saved ID, explicit sender-owned key,
 broadcast remote and empty or absent embedded participant. Compare the
 authenticated sender against the decrypted original route using bare
 identity or a stored authenticated phone/LID pair. An ID alone is insufficient.
@@ -178,5 +178,20 @@ lookups skip revoked originals. Existing events and their links remain
 historical. The regression test covers rollback, reopen, duplicate delivery,
 wrong poster and route, missing type and an unowned key.
 
-**Unknown.** Live key variants, multipart handling, revocation before the
+### Multipart revocation lookup
+
+**Confirmed, Android 2.26.43.72.** [F17.A03](apk/2.26.43.72-status-revoke/status-revoke-store.txt)
+at 0124..012c computes the base. The branch at 027a..02bc looks up
+that key first and retries with the original ID only after a miss and
+a positive part test. [F2a.A01 and A02](apk/2.26.43.72-status-ack-async-edit/wire-key.txt)
+both use the first `__part__` at an index greater than zero. Neither
+requires a numeric suffix.
+
+**Inferred Rust mapping, offline.** A saved inbox marker counts as a hit
+even if the post is already revoked or fails sender validation. This prevents
+a second delivery from revoking a different row. The update carries the
+resolved journal ID. The two-row regression uses repeated markers and
+checks the exact fallback, base precedence and replay after revocation.
+
+**Unknown.** Live key variants, part assembly, revocation before the
 original arrives and native retention. No live status was sent or revoked.

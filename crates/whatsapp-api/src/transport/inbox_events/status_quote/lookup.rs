@@ -9,7 +9,7 @@ use crate::{
 use serde_json::Value;
 
 // F2a.A01 strips only when the first marker starts after index zero.
-fn base_id(raw: &str) -> &str {
+pub(in crate::transport::inbox_events) fn base_id(raw: &str) -> &str {
     match raw.split_once("__part__") {
         Some((prefix, _)) if !prefix.is_empty() => prefix,
         _ => raw,

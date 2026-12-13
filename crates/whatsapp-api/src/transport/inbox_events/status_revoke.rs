@@ -1,4 +1,4 @@
-//! Incoming single-post subset of Android 2.26.43.72 FWh.CR9 and Ev6.A01.
+//! Incoming poster revocation subset of Android 2.26.43.72 FWh.CR9 and Ev6.A01.
 use super::{
     ChatId, DeviceAddress, Direction, MessageId, MessageKey, Node, Result, SyncEvent, WriteTx,
     context, stanza_timestamp, status_quote,
@@ -45,6 +45,25 @@ pub(super) fn project(
     let Some(id) = key.id.and_then(|v| MessageId::new(v).ok()) else {
         return Ok(None);
     };
+    // Android 2.26.43.72 F17.A03 0124, 027a..02bc checks the base
+    // before the exact part. A revoked or mismatched base is still present.
+    let base = status_quote::lookup::base_id(id.as_str());
+    let id = if base != id.as_str()
+        && tx
+            .get(
+                crate::store::Table::Inbox,
+                format!("received:status@broadcast:{base}").as_bytes(),
+                1,
+            )?
+            .is_some()
+    {
+        let Ok(base) = MessageId::new(base) else {
+            return Ok(None);
+        };
+        base
+    } else {
+        id
+    };
     // Ev6.A01 checks the original poster. Never take ownership from the wire key.
     let Some((event, sender)) = status_quote::lookup::saved_status(tx, id.as_str(), &actor)? else {
         return Ok(None);
@@ -88,20 +107,91 @@ mod tests {
         },
     };
     use prost::Message;
+    fn open_store(path: &std::path::Path, create: bool) -> ProtocolStore {
+        ProtocolStore::open(OpenOptions {
+            path: path.join("test.redb"),
+            account_id: AccountId::new("test").unwrap(),
+            key_source: std::sync::Arc::new(StaticKeySource::new(MasterKey::from_bytes([3; 32]))),
+            create,
+        })
+        .unwrap()
+    }
+
+    fn revoke_envelope(id: &str) -> chat_settings::Envelope {
+        chat_settings::Envelope {
+            protocol: Some(chat_settings::ProtocolMessage {
+                type_: Some(0),
+                key: Some(reactions::Key {
+                    remote_jid: Some("status@broadcast".into()),
+                    from_me: Some(true),
+                    id: Some(id.into()),
+                    participant: None,
+                }),
+                ..Default::default()
+            }),
+            ..Default::default()
+        }
+    }
+
+    #[test]
+    fn multipart_status_revoke_prefers_base_and_does_not_fall_through_on_replay() {
+        let dir = tempfile::tempdir().unwrap();
+        let open = |create| open_store(dir.path(), create);
+        let store = open(true);
+        let status = group_node().attr("from", "status@broadcast");
+
+        let revoke = status.clone().attr("id", "rev").attr("edit", "7");
+        let part = "fixture__part__2__part__3";
+        let payload = revoke_envelope(part).encode_to_vec();
+        store
+            .write(|tx| {
+                let save = |tx: &mut WriteTx<'_>, id: &str| -> Result<()> {
+                    let node = status.clone().attr("id", id);
+                    let route = Encoder::new(TokenDictionary::comparison_2_26_37_71())
+                        .encode(&node)
+                        .unwrap();
+                    let key = format!("received:status@broadcast:{id}");
+                    tx.put_json(
+                        Table::Checkpoints,
+                        key.as_bytes(),
+                        1,
+                        &serde_json::json!({"status":"decrypted","route":route}),
+                    )?;
+                    assert!(publish(tx, key.as_bytes(), &node, b"\x0a\x04test")?);
+                    Ok(())
+                };
+                save(tx, part)?;
+                let Some((SyncEvent::MessageUpdated(update), part_event)) =
+                    project(tx, &revoke, &payload)?
+                else {
+                    panic!()
+                };
+                assert_eq!(update.key.id.as_str(), part);
+                save(tx, "fixture")?;
+                let Some((SyncEvent::MessageUpdated(update), base_event)) =
+                    project(tx, &revoke, &payload)?
+                else {
+                    panic!()
+                };
+                assert_ne!(base_event, part_event);
+                assert_eq!(update.key.id.as_str(), "fixture");
+                assert!(publish(tx, b"rev", &revoke, &payload)?);
+                assert!(project(tx, &revoke, &payload)?.is_none());
+                let actor = crate::model::jid::Jid::parse("15555550100@s.whatsapp.net").unwrap();
+                assert_eq!(
+                    status_quote::lookup::saved_status(tx, part, &actor)?
+                        .unwrap()
+                        .0,
+                    part_event
+                );
+                Ok(())
+            })
+            .unwrap();
+    }
     #[test]
     fn status_revoke_is_atomic_poster_bound_and_cross_page() {
         let dir = tempfile::tempdir().unwrap();
-        let open = |create| {
-            ProtocolStore::open(OpenOptions {
-                path: dir.path().join("test.redb"),
-                account_id: AccountId::new("test").unwrap(),
-                key_source: std::sync::Arc::new(StaticKeySource::new(MasterKey::from_bytes(
-                    [3; 32],
-                ))),
-                create,
-            })
-            .unwrap()
-        };
+        let open = |create| open_store(dir.path(), create);
         let store = open(true);
         let status = group_node().attr("from", "status@broadcast");
         let key = b"received:status@broadcast:fixture";
@@ -109,19 +199,7 @@ mod tests {
             .encode(&status)
             .unwrap();
         let revoke = status.clone().attr("id", "rev").attr("edit", "7");
-        let mut env = chat_settings::Envelope {
-            protocol: Some(chat_settings::ProtocolMessage {
-                type_: Some(0),
-                key: Some(reactions::Key {
-                    remote_jid: Some("status@broadcast".into()),
-                    from_me: Some(true),
-                    id: Some("fixture".into()),
-                    participant: None,
-                }),
-                ..Default::default()
-            }),
-            ..Default::default()
-        };
+        let mut env = revoke_envelope("fixture");
         let bytes = env.encode_to_vec();
         store
             .write(|tx| {
