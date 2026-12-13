@@ -77,8 +77,8 @@ query such as `https://x.com?u@a.com,` first matches through the second
 host because the optional user information is greedy. The comma prevents
 exact equality. With `a.com1` instead, the digit prevents the suffix
 boundary and the query interpretation can consume the full string.
-The bounded prefix check only runs when valid user information containing
-a question mark precedes a failed full host match.
+The reader and writer share the [greedy prefix matcher](#unicode-word-boundaries).
+The reader requires exact equality after the window adjustment.
 
 **Verified offline.** OpenJDK 27 and Rust agreed on 6650 generated
 combinations of user information, host labels, suffixes and tails.
@@ -219,3 +219,33 @@ and link boundaries.
 **Unknown.** Full Android ICU equivalence, editor defaults, remote uploads
 and live acceptance remain open. The encoder does not select an audience,
 fetch links or change the posting path.
+
+## Unicode word boundaries
+
+**Confirmed, Android 2.26.43.72 static.** The [27N.A01 pattern](apk/2.26.43.72-status-previews/patterns.txt)
+begins with a word boundary, start of input or immediate underscore.
+Its end lookahead accepts a nonword character, end of input or underscore.
+[1ae.A03](apk/2.26.43.72-status-previews/extract.txt) uses a search,
+so a shorter eligible match can win even when a longer interpretation exists.
+
+**Observed offline, ICU4C 78.3.** With the retained expression compiled
+with flags zero, a combining acute after a space allowed the scheme to start.
+The same mark after a letter prevented a match. A zero-width space after
+a letter also prevented a match. A spacing vowel sign U+093E after a space
+prevented it. These cases distinguish the boundary check from a simple
+classification of the last character.
+
+**Inferred Rust mapping.** Skip Grapheme_Extend and Format while looking
+back for a word boundary. Check the underscore branch on the immediate
+character. The shared matcher consumes bounded user information first,
+keeps the latest eligible host suffix and then consumes port and path.
+This avoids retrying the whole URL at every punctuation mark.
+
+**Verified offline.** Compared first raw match start and end in UTF-16
+units, including missing matches, against ICU RegexMatcher.find on 540
+combinations of 15 prefixes, three scheme forms and 12 tails plus 20,000
+generated authority and path cases. All agreed. The retained
+`status_preview_first_match_icu_boundaries` test also exercises selection
+of a subsequent link, nested parentheses and repeated malformed schemes.
+**Unknown.** The comparison does not establish device ICU version parity
+or cover the subsequent Android punctuation adjustment.

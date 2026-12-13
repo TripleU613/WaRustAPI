@@ -3,7 +3,7 @@
 
 use icu_properties::{
     CodePointMapData, CodePointSetData,
-    props::{Alphabetic, GeneralCategory, GeneralCategoryGroup},
+    props::{Alphabetic, GeneralCategory, GeneralCategoryGroup, GraphemeExtend},
 };
 
 // 27N.A01 uses ICU \d for port digits and \w in the xn-- branch.
@@ -54,67 +54,120 @@ fn suffix(s: &str) -> bool {
             .all(|c| c.is_ascii_alphabetic() || international(c))
 }
 
-// Percent triplets count as one token in the user and password bounds.
-fn tokens(s: &str, limit: Option<usize>) -> bool {
-    let mut chars = s.chars();
-    let mut count = 0;
-    while let Some(c) = chars.next() {
-        count += 1;
-        if c == '%' {
-            if !(0..2).all(|_| chars.next().is_some_and(|d| d.is_ascii_hexdigit())) {
-                return false;
-            }
-        } else if !(c.is_ascii_alphanumeric()
-            || match limit {
-                Some(_) => "$-_.+!*'(),;?&=".contains(c),
-                None => international(c) || ";/?:@&=#~$|[]-.+!*'(),_".contains(c),
-            })
+// 27N.A01 counts a percent triplet as one token in user information
+// and accepts a malformed escape only as the end of a preceding match.
+fn token_end(s: &str, user: bool, max: usize) -> usize {
+    let mut end = 0;
+    for _ in 0..max {
+        let rest = &s[end..];
+        let Some(c) = rest.chars().next() else { break };
+        if c == '%'
+            && rest
+                .as_bytes()
+                .get(1..3)
+                .is_some_and(|b| b.iter().all(u8::is_ascii_hexdigit))
         {
-            return false;
+            end += 3;
+        } else if c.is_ascii_alphanumeric()
+            || if user {
+                "$-_.+!*'(),;?&=".contains(c)
+            } else {
+                international(c) || ";/?:@&=#~$|[]-.+!*'(),_".contains(c)
+            }
+        {
+            end += c.len_utf8();
+        } else {
+            break;
         }
     }
-    limit.is_none_or(|max| (1..=max).contains(&count))
+    end
 }
 
-fn host_and_tail(rest: &str) -> bool {
-    let split = rest.find(['/', '?', '#']).unwrap_or(rest.len());
-    let (authority, tail) = rest.split_at(split);
-    let host = match authority.split_once(':') {
-        // The pattern constrains width, not the socket port range.
-        Some((name, port))
-            if (1..=5).contains(&port.chars().count()) && port.chars().all(decimal) =>
-        {
-            name
+fn user_end(s: &str) -> Option<usize> {
+    let mut end = token_end(s, true, 64);
+    if end == 0 {
+        return None;
+    }
+    if let Some(password) = s[end..].strip_prefix(':') {
+        let len = token_end(password, true, 25);
+        if len == 0 {
+            return None;
         }
-        Some(_) => return false,
-        None => authority,
-    };
-    let Some((labels, tld)) = host.rsplit_once('.') else {
-        return false;
-    };
-    suffix(tld) && labels.split('.').all(label) && tokens(tail, None)
+        end += 1 + len;
+    }
+    s[end..].starts_with('@').then_some(end + 1)
 }
 
-// 27N.A01 ends the authority with a non-word, end or underscore lookahead.
-// When a greedy user-info branch succeeds on a shorter authority, Matcher.find
-// commits to it. A09 then rejects the shorter string instead of retrying it
-// as a longer query. Only inspect possible suffixes after valid labels.
-fn has_host_prefix(mut rest: &str) -> bool {
-    while let Some((name, next)) = rest.split_once('.') {
+fn boundary(s: &str) -> bool {
+    s.chars().next().is_none_or(|c| c == '_' || !word(c))
+}
+
+// 27N.A01 greedy host labels. Keep the latest eligible suffix so an
+// invalid final label can fall back to a previous dot boundary. Only
+// scan a path once, after choosing the host and optional decimal port.
+fn host_end(s: &str) -> Option<usize> {
+    let mut start = 0;
+    let mut best = None;
+    while let Some(dot) = s[start..]
+        .char_indices()
+        .take(64)
+        .find_map(|(i, c)| (c == '.').then_some(i))
+    {
+        let name = &s[start..start + dot];
+        let next = &s[start + dot + 1..];
         if !label(name) {
             break;
         }
-        for (end, c) in next.char_indices().take(64) {
-            if (c == '_' || !word(c)) && suffix(&next[..end]) {
-                return true;
-            }
+        start += name.len() + 1;
+        let mut len = 0;
+        for c in next.chars().take(63) {
             if c == '.' {
                 break;
             }
+            len += c.len_utf8();
+            if boundary(&next[len..]) && suffix(&next[..len]) {
+                best = Some(start + len);
+            }
         }
-        rest = next;
     }
-    false
+    let mut end = best?;
+    if let Some(port) = s[end..].strip_prefix(':') {
+        let digits: usize = port
+            .chars()
+            .take(5)
+            .take_while(|&c| decimal(c))
+            .map(char::len_utf8)
+            .sum();
+        if digits != 0 && boundary(&port[digits..]) {
+            end += digits + 1;
+        }
+    }
+    if s[end..].starts_with(['/', '?', '#']) {
+        let limit = end + token_end(&s[end..], false, usize::MAX);
+        if boundary(&s[limit..]) {
+            return Some(limit);
+        }
+        if let Some((i, _)) = s[end..limit]
+            .char_indices()
+            .rev()
+            .find(|&(_, c)| c == '_' || !word(c))
+        {
+            return Some(end + i);
+        }
+    }
+    Some(end)
+}
+
+// Prefer the first successful user-info interpretation, even if the
+// alternative query interpretation would consume more characters.
+fn match_end(s: &str, www: bool) -> Option<usize> {
+    if !www
+        && let Some(n) = user_end(s)
+        && let Some(len) = host_end(&s[n..])
+    {
+        return Some(n + len);
+    }
+    host_end(s)
 }
 
 pub(super) fn recognized(s: &str) -> bool {
@@ -138,22 +191,21 @@ pub(super) fn recognized(s: &str) -> bool {
     if !base.eq_ignore_ascii_case("http") {
         return false;
     }
-    // '?' may be either a query delimiter or part of the optional user info.
-    if let Some((info, host)) = rest.split_once('@') {
-        let valid = match info.split_once(':') {
-            Some((name, password)) => tokens(name, Some(64)) && tokens(password, Some(25)),
-            None => tokens(info, Some(64)),
-        };
-        if valid {
-            if host_and_tail(host) {
-                return true;
-            }
-            if info.contains('?') && has_host_prefix(host) {
-                return false;
-            }
-        }
-    }
-    host_and_tail(rest)
+    match_end(rest, false) == Some(rest.len())
+}
+
+// ICU word boundaries ignore grapheme extensions and format controls.
+// The explicit underscore lookbehind in 27N only checks the adjacent byte.
+fn scheme_boundary(prefix: &str) -> bool {
+    prefix.ends_with('_')
+        || prefix
+            .chars()
+            .rev()
+            .find(|&c| {
+                !CodePointSetData::new::<GraphemeExtend>().contains(c)
+                    && CodePointMapData::<GeneralCategory>::new().get(c) != GeneralCategory::Format
+            })
+            .is_none_or(|c| !word(c))
 }
 
 // Android 2.26.43.72 1ae.A05 uses the first accepted match with
@@ -162,10 +214,6 @@ pub(in crate::transport) fn first_for_status(body: &str) -> Option<&str> {
     let mut resume = 0;
     for (start, initial) in body.char_indices() {
         if start < resume || !matches!(initial, 'h' | 'H' | 'w' | 'W') {
-            continue;
-        }
-        let previous = body[..start].chars().next_back();
-        if previous.is_some_and(|c| c != '_' && word(c)) {
             continue;
         }
         let rest = &body[start..];
@@ -192,36 +240,14 @@ pub(in crate::transport) fn first_for_status(body: &str) -> Option<&str> {
         } else {
             continue;
         };
-        // Stop at a hard separator. Try the longest matching prefix whose
-        // following character satisfies 27N's nonword/end/underscore check.
-        let limit = rest
-            .find(|c: char| !(c.is_ascii_graphic() || international(c)))
-            .unwrap_or(rest.len());
-        // A dotted host is required. Avoid testing every suffix of
-        // repeated malformed scheme prefixes.
-        let authority = rest[offset..limit]
-            .split(['/', '#'])
-            .next()
-            .unwrap_or_default();
-        if !authority.contains('.') {
+        if !scheme_boundary(&body[..start]) {
             continue;
         }
-        let mut ends = std::iter::once(limit).chain(
-            rest[..limit]
-                .char_indices()
-                .rev()
-                .filter_map(|(i, c)| (c == '_' || !word(c)).then_some(i)),
-        );
-        let Some(end) = ends.find(|&end| {
-            end > offset
-                && if www {
-                    host_and_tail(&rest[offset..end])
-                } else {
-                    recognized(&rest[..end])
-                }
-        }) else {
+        let previous = body[..start].chars().next_back();
+        let Some(len) = match_end(&rest[offset..], www) else {
             continue;
         };
+        let end = offset + len;
         resume = start + end;
         // 1af.A00 rejects a preceding @. The scheme filter skips www.
         if www || previous == Some('@') {
@@ -262,6 +288,45 @@ pub(in crate::transport) fn first_for_status(body: &str) -> Option<&str> {
 #[cfg(test)]
 mod tests {
     use super::recognized;
+    #[test]
+    fn status_preview_first_match_icu_boundaries() {
+        use super::first_for_status;
+        let link = "https://x.com";
+        for prefix in [" \u{301}", " \u{20dd}", " \u{200d}", " \u{ad}", "x_", "x🏼"] {
+            assert_eq!(
+                first_for_status(&format!("{prefix}{link}")),
+                Some(link),
+                "{prefix:?}"
+            );
+        }
+        for prefix in [
+            "x\u{301}",
+            "x\u{200b}",
+            "x\u{200d}",
+            "x\u{fe0f}",
+            "_\u{301}",
+            " \u{93e}",
+        ] {
+            assert_eq!(
+                first_for_status(&format!("{prefix}{link} https://y.org")),
+                Some("https://y.org"),
+                "{prefix:?}"
+            );
+        }
+        for (input, want) in [
+            ("https://x.com:123456", "https://x.com"),
+            ("https://x.com:٤٢/x%aa%z", "https://x.com:٤٢/x%aa"),
+            ("https://x.com?u@a.org,yes", "https://x.com?u@a.org"),
+            ("https://x.com?u@a.org1,yes", "https://x.com?u@a.org1,yes"),
+            ("https://x.com/abc\u{e0100}", "https://x.com"),
+            ("https://x.com/a(b(c)))).!?", "https://x.com/a(b(c))"),
+        ] {
+            assert_eq!(first_for_status(input), Some(want), "{input:?}");
+        }
+        let long = format!("{} {link}", "https://".repeat(500));
+        assert_eq!(first_for_status(&long), Some(link));
+    }
+
     #[test]
     fn status_preview_matcher_icu_vectors() {
         for row in include_str!("../../../../fixtures/status-link-vectors.txt").lines() {

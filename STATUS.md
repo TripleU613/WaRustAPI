@@ -1,3 +1,5 @@
+**Status link boundaries (2026-12-13, offline).** The shared [reader and writer matcher](docs/protocol/status-previews.md#unicode-word-boundaries) handles combining marks and format controls. Raw offsets agreed with ICU4C in 20,540 generated cases.
+
 **Text status preview encoding (2026-12-13, offline).** The [library encoder](docs/protocol/status-previews.md#offline-preview-writer) derives the first link, writes explicit categories and omits automatic layout. Live posting remains unverified.
 
 **Status preview images (2026-12-13, offline).** [Thumbnail and favicon metadata](docs/protocol/status-previews.md#remote-image-metadata) are projected independently of the text link. No fetch or secret-bearing field is added to the event.
