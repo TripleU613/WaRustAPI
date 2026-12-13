@@ -1,0 +1,77 @@
+# class: LX/BOY;
+# extends: Lcom/google/protobuf/GeneratedMessageLite;
+
+.method public dynamicMethod(LLLL)  # .registers 8
+    # full signature: LX/BOY;->dynamicMethod(Lcom/google/protobuf/GeneratedMessageLite$MethodToInvoke;Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    0000..0006  invoke-virtual  {v5}, Ljava/lang/Enum;->ordinal()I
+    0006..0008  move-result  v2
+    0008..000a  const/4  v1, #0x1
+    000a..000c  const/4  v0, #0x0
+    000c..0012  packed-switch  v2, payload@0xfc, cases=[0:@0xa0, 1:@0x9e, 2:@0x1c, 3:@0xf0, 4:@0xb0, 5:@0xaa, 6:@0xbc], default@0x12
+    0012..0018  invoke-static  {}, LX/8t1;->A1K()Ljava/lang/UnsupportedOperationException;
+    0018..001a  move-result-object  v0
+    001a..001c  throw  v0
+    001c..0020  sget-object  v3, LX/CYh;->A00:Lcom/google/protobuf/Internal$EnumVerifier;
+    0020..0024  const/16  v0, #0xb
+    0024..0028  new-array  v2, v0, [Ljava/lang/Object;
+    0028..002e  invoke-static  {v2}, LX/8t2;->A1Y([Ljava/lang/Object;)V
+    002e..0032  const-string  v0, "title_"
+    0032..0036  aput-object  v0, v2, v1
+    0036..003a  const-string  v1, "description_"
+    003a..003c  const/4  v0, #0x2
+    003c..0040  aput-object  v1, v2, v0
+    0040..0044  const-string  v1, "buttonText_"
+    0044..0046  const/4  v0, #0x3
+    0046..004a  aput-object  v1, v2, v0
+    004a..004e  const-string  v0, "listType_"
+    004e..0054  invoke-static  {v0, v3, v2}, LX/8t1;->A1X(Ljava/lang/Object;Ljava/lang/Object;[Ljava/lang/Object;)V
+    0054..0058  const-string  v1, "sections_"
+    0058..005a  const/4  v0, #0x6
+    005a..005e  aput-object  v1, v2, v0
+    005e..0062  const-class  v1, LX/BO9;
+    0062..0064  const/4  v0, #0x7
+    0064..0068  aput-object  v1, v2, v0
+    0068..006c  const-string  v1, "productListInfo_"
+    006c..0070  const/16  v0, #0x8
+    0070..0074  aput-object  v1, v2, v0
+    0074..0078  const-string  v1, "footerText_"
+    0078..007c  const/16  v0, #0x9
+    007c..0080  aput-object  v1, v2, v0
+    0080..0084  const-string  v1, "contextInfo_"
+    0084..0088  const/16  v0, #0xa
+    0088..008c  aput-object  v1, v2, v0
+    008c..0090  const-string  v1, "\u{1}\u{8}\0\u{1}\u{1}\u{8}\u{8}\0\u{1}\0\u{1}ဈ\0\u{2}ဈ\u{1}\u{3}ဈ\u{2}\u{4}\u{180c}\u{3}\u{5}\u{1b}\u{6}ဉ\u{4}\u{7}ဈ\u{5}\u{8}ဉ\u{6}"
+    0090..0094  sget-object  v0, LX/BOY;->DEFAULT_INSTANCE:LX/BOY;
+    0094..009a  invoke-static  {v0, v1, v2}, Lcom/google/protobuf/GeneratedMessageLite;->newMessageInfo(Lcom/google/protobuf/MessageLite;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/Object;
+    009a..009c  move-result-object  v0
+    009c..009e  return-object  v0
+    009e..00a0  return-object  v0
+    00a0..00a6  invoke-static  {v1}, Ljava/lang/Byte;->valueOf(B)Ljava/lang/Byte;
+    00a6..00a8  move-result-object  v0
+    00a8..00aa  return-object  v0
+    00aa..00ae  sget-object  v0, LX/BOY;->DEFAULT_INSTANCE:LX/BOY;
+    00ae..00b0  return-object  v0
+    00b0..00b4  new-instance  v0, LX/BNP;
+    00b4..00ba  invoke-direct  {v0}, LX/BNP;-><init>()V
+    00ba..00bc  return-object  v0
+    00bc..00c0  sget-object  v0, LX/BOY;->PARSER:Lcom/google/protobuf/Parser;
+    00c0..00c4  if-nez  v0, +0x1d
+    00c4..00c8  const-class  v1, LX/BOY;
+    00c8..00ca  monitor-enter
+    00ca..00ce  sget-object  v0, LX/BOY;->PARSER:Lcom/google/protobuf/Parser;
+    00ce..00d2  if-nez  v0, +0xc
+    00d2..00d6  sget-object  v0, Lcom/google/protobuf/AbstractParser;->EMPTY_REGISTRY:Lcom/google/protobuf/ExtensionRegistryLite;
+    00d6..00da  sget-object  v0, LX/BOY;->DEFAULT_INSTANCE:LX/BOY;
+    00da..00e0  invoke-static  {v0}, LX/8t1;->A0Y(Lcom/google/protobuf/GeneratedMessageLite;)Lcom/google/protobuf/GeneratedMessageLite$DefaultInstanceBasedParser;
+    00e0..00e2  move-result-object  v0
+    00e2..00e6  sput-object  v0, LX/BOY;->PARSER:Lcom/google/protobuf/Parser;
+    00e6..00e8  monitor-exit
+    00e8..00ea  return-object  v0
+    00ea..00ec  move-exception  v0
+    00ec..00ee  monitor-exit
+    00ee..00f0  throw  v0
+    00f0..00f4  new-instance  v0, LX/BOY;
+    00f4..00fa  invoke-direct  {v0}, LX/BOY;-><init>()V
+    00fa..00fc  return-object  v0
+    00fc..0120  packed-switch-payload  size=7
+.end method

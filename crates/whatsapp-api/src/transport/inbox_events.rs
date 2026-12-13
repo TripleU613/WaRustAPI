@@ -18,6 +18,7 @@ use sha2::{Digest, Sha256};
 mod contact_cards;
 mod location;
 mod location_request;
+mod menu;
 mod selection;
 
 // APK 37.71 CnN.A02 root t -> CaF.A09 -> CgC.A01 00c2..00e0,
@@ -636,6 +637,12 @@ fn project(
         let Ok(fields) = crate::signal::direct::payload_fields(payload) else {
             return unsupported();
         };
+        if fields.contains(&36) {
+            let Some(content) = menu::decode(key, node, payload, &fields, own) else {
+                return unsupported();
+            };
+            return event_with_content(key, node, payload, Some(content), own);
+        }
         if fields.iter().any(|n| matches!(n, 29 | 39 | 43 | 48)) {
             let Some(content) =
                 selection::decode(key, node, payload, &fields, own, Direction::Incoming)

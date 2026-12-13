@@ -1,0 +1,26 @@
+# class: LX/BtQ;
+# extends: Ljava/lang/Enum;
+
+.method public <clinit>(V)  # .registers 5
+    # full signature: LX/BtQ;-><clinit>()V
+    0000..0004  const-string  v1, "UNKNOWN"
+    0004..0006  const/4  v0, #0x0
+    0006..000a  new-instance  v4, LX/BtQ;
+    000a..0010  invoke-direct  {v4, v1, v0, v0}, LX/BtQ;-><init>(Ljava/lang/String;II)V
+    0010..0014  sput-object  v4, LX/BtQ;->A03:LX/BtQ;
+    0014..0018  const-string  v1, "SINGLE_SELECT"
+    0018..001a  const/4  v0, #0x1
+    001a..001e  new-instance  v3, LX/BtQ;
+    001e..0024  invoke-direct  {v3, v1, v0, v0}, LX/BtQ;-><init>(Ljava/lang/String;II)V
+    0024..0028  sput-object  v3, LX/BtQ;->A02:LX/BtQ;
+    0028..002c  const-string  v2, "PRODUCT_LIST"
+    002c..002e  const/4  v0, #0x2
+    002e..0032  new-instance  v1, LX/BtQ;
+    0032..0038  invoke-direct  {v1, v2, v0, v0}, LX/BtQ;-><init>(Ljava/lang/String;II)V
+    0038..003c  sput-object  v1, LX/BtQ;->A01:LX/BtQ;
+    003c..003e  const/4  v0, #0x3
+    003e..0042  new-array  v0, v0, [LX/BtQ;
+    0042..0048  invoke-static  {v4, v3, v1, v0}, LX/2LA;->A1G(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;[Ljava/lang/Object;)V
+    0048..004c  sput-object  v0, LX/BtQ;->A00:[LX/BtQ;
+    004c..004e  return-void
+.end method

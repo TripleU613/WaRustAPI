@@ -1,0 +1,12 @@
+# class: LX/0HA;
+# extends: Ljava/lang/Object;
+
+.method public <clinit>(V)  # .registers 5
+    # full signature: LX/0HA;-><clinit>()V
+    # selected instructions
+    0134..013a  const  v4, #0x92b2
+    013a..013c  const/4  v1, #0xff (-1)
+    013c..0140  new-instance  v0, LX/0AB;
+    0140..0146  invoke-direct  {v0, v4, v1, v1}, LX/0AB;-><init>(III)V
+    0146..014a  sput-object  v0, LX/0HA;->A0M:LX/0AB;
+.end method

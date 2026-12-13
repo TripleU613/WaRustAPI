@@ -1,0 +1,172 @@
+{
+  "list-menu-bnv": {
+    "class": "LX/BNv;",
+    "file": "BNv.txt",
+    "method_filter": "dynamicMethod",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/menu.rs",
+      "crates/whatsapp-api/src/model/menu.rs"
+    ]
+  },
+  "list-menu-bo7": {
+    "class": "LX/BO7;",
+    "file": "BO7.txt",
+    "method_filter": "dynamicMethod",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/menu.rs",
+      "crates/whatsapp-api/src/model/menu.rs"
+    ]
+  },
+  "list-menu-bo8": {
+    "class": "LX/BO8;",
+    "file": "BO8.txt",
+    "method_filter": "dynamicMethod",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/menu.rs",
+      "crates/whatsapp-api/src/model/menu.rs"
+    ]
+  },
+  "list-menu-bo9": {
+    "class": "LX/BO9;",
+    "file": "BO9.txt",
+    "method_filter": "dynamicMethod",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/menu.rs",
+      "crates/whatsapp-api/src/model/menu.rs"
+    ]
+  },
+  "list-menu-boj": {
+    "class": "LX/BOJ;",
+    "file": "BOJ.txt",
+    "method_filter": "dynamicMethod",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/menu.rs",
+      "crates/whatsapp-api/src/model/menu.rs"
+    ]
+  },
+  "list-menu-bok": {
+    "class": "LX/BOK;",
+    "file": "BOK.txt",
+    "method_filter": "dynamicMethod",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/menu.rs",
+      "crates/whatsapp-api/src/model/menu.rs"
+    ]
+  },
+  "list-menu-boy": {
+    "class": "LX/BOY;",
+    "file": "BOY.txt",
+    "method_filter": "dynamicMethod",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/menu.rs",
+      "crates/whatsapp-api/src/model/menu.rs"
+    ]
+  },
+  "list-menu-cap": {
+    "class": "LX/EIi;",
+    "file": "cap.txt",
+    "method_filter": "A00",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/menu.rs",
+      "crates/whatsapp-api/src/model/menu.rs"
+    ]
+  },
+  "list-menu-length": {
+    "class": "LX/B1x;",
+    "file": "length.txt",
+    "method_filter": "A00",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/menu.rs",
+      "crates/whatsapp-api/src/model/menu.rs"
+    ]
+  },
+  "list-menu-presence": {
+    "class": "LX/DiW;",
+    "file": "presence.txt",
+    "method_filter": "A0A",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/menu.rs",
+      "crates/whatsapp-api/src/model/menu.rs"
+    ]
+  },
+  "list-menu-property": {
+    "class": "LX/0HA;",
+    "file": "property.txt",
+    "method_filter": "<clinit>",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/menu.rs",
+      "crates/whatsapp-api/src/model/menu.rs"
+    ]
+  },
+  "list-menu-reader": {
+    "class": "LX/Cf1;",
+    "file": "reader.txt",
+    "method_filter": "CR7",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/menu.rs",
+      "crates/whatsapp-api/src/model/menu.rs"
+    ]
+  },
+  "list-menu-rows": {
+    "class": "LX/Cx3;",
+    "file": "rows.txt",
+    "method_filter": "invoke",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/menu.rs",
+      "crates/whatsapp-api/src/model/menu.rs"
+    ]
+  },
+  "list-menu-sections": {
+    "class": "LX/Cx8;",
+    "file": "sections.txt",
+    "method_filter": "invoke",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/menu.rs",
+      "crates/whatsapp-api/src/model/menu.rs"
+    ]
+  },
+  "list-menu-take": {
+    "class": "LX/Ept;",
+    "file": "take.txt",
+    "method_filter": "A00",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/menu.rs",
+      "crates/whatsapp-api/src/model/menu.rs"
+    ]
+  },
+  "list-menu-type": {
+    "class": "LX/BtQ;",
+    "file": "type.txt",
+    "method_filter": "forNumber",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/menu.rs",
+      "crates/whatsapp-api/src/model/menu.rs"
+    ]
+  },
+  "list-menu-values": {
+    "class": "LX/BtQ;",
+    "file": "values.txt",
+    "method_filter": "<clinit>",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/menu.rs",
+      "crates/whatsapp-api/src/model/menu.rs"
+    ]
+  }
+}

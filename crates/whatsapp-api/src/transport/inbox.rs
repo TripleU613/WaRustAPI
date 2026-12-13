@@ -6714,6 +6714,11 @@ mod tests {
                 b"\x82\x03\x09\x0a\x03\x0a\x01X\x12\x02\x18\x02",
                 Some("flow"),
             ),
+            (
+                "LIST-MENU",
+                b"\xa2\x02\x12\x12\x01D\x1a\x01B\x20\x01\x2a\x08\x12\x06\x0a\x01R\x1a\x01L",
+                Some("menu"),
+            ),
             ("ONE-CARD", b"\x22\x06\x82\x01\x03abc", Some("vcard")),
             (
                 "MANY-CARDS",
@@ -6806,6 +6811,10 @@ mod tests {
                         }
                         _ => panic!(),
                     }
+                }
+                MessageContent::ListMenu { menu, .. } => {
+                    assert_eq!(kind, "menu");
+                    assert_eq!(menu.sections[0].rows[0].id, "L");
                 }
                 MessageContent::LocationRequest { quoted: None } => assert_eq!(kind, "request"),
                 MessageContent::LocationRequestCancelled(c) => {

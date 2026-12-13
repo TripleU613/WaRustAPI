@@ -1,0 +1,272 @@
+# class: LX/Cf1;
+# extends: Ljava/lang/Object;
+
+.method public CR7(LL)  # .registers 38
+    # full signature: LX/Cf1;->CR7(LX/F2D;)LX/18U;
+    0000..0002  const/4  v8, #0x0
+    0002..0006  move-object/from16  v7, v37
+    0006..000c  invoke-static  {v7, v8}, LX/00l;->A09(Ljava/lang/Object;I)V
+    000c..0010  iget-object  v6, v7, LX/F2D;->A0G:LX/DiW;
+    0010..0016  invoke-virtual  {v6}, LX/DiW;->A0A()Z
+    0016..0018  move-result  v0
+    0018..001c  if-eqz  v0, +0x1fc
+    001c..0020  iget-object  v3, v7, LX/F2D;->A0A:LX/1dW;
+    0020..0024  iget-wide  v1, v7, LX/F2D;->A05:J
+    0024..0028  iget-object  v9, v6, LX/DiW;->listMessage_:LX/BOY;
+    0028..002c  if-nez  v9, +0xb
+    002c..0030  sget-object  v9, LX/BOY;->DEFAULT_INSTANCE:LX/BOY;
+    0030..0034  if-nez  v9, +0x7
+    0034..003a  invoke-static  {}, LX/2L8;->A1C()Ljava/lang/IllegalStateException;
+    003a..003c  move-result-object  v0
+    003c..003e  throw  v0
+    003e..0042  iget  v0, v9, LX/BOY;->bitField0_:I
+    0042..0046  and-int/lit8  v0, v0, #0x8
+    0046..004a  if-eqz  v0, +0x1d4
+    004a..004e  iget  v0, v9, LX/BOY;->listType_:I
+    004e..0054  invoke-static  {v0}, LX/BtQ;->forNumber(I)LX/BtQ;
+    0054..0056  move-result-object  v4
+    0056..005a  if-nez  v4, +0x4
+    005a..005e  sget-object  v4, LX/BtQ;->A03:LX/BtQ;
+    005e..0062  sget-object  v5, LX/BtQ;->A02:LX/BtQ;
+    0062..0066  if-ne  v4, v5, +0x158
+    0066..006a  new-instance  v4, LX/BWf;
+    006a..0070  invoke-direct  {v4, v3, v1, v2}, LX/BWf;-><init>(LX/1dW;J)V
+    0070..0074  const/16  v35, #0x1
+    0074..0078  iget-object  v0, v9, LX/BOY;->description_:Ljava/lang/String;
+    0078..007e  invoke-static  {v0}, LX/B1x;->A00(Ljava/lang/String;)I
+    007e..0080  move-result  v0
+    0080..0084  if-eqz  v0, +0x116
+    0084..0088  iget  v0, v9, LX/BOY;->bitField0_:I
+    0088..008c  and-int/lit8  v0, v0, #0x8
+    008c..0090  if-eqz  v0, +0x110
+    0090..0094  iget-object  v0, v9, LX/BOY;->buttonText_:Ljava/lang/String;
+    0094..009a  invoke-static  {v0}, LX/B1x;->A00(Ljava/lang/String;)I
+    009a..009c  move-result  v0
+    009c..00a0  if-nez  v0, +0xc
+    00a0..00a4  iget  v0, v9, LX/BOY;->listType_:I
+    00a4..00aa  invoke-static  {v0}, LX/BtQ;->forNumber(I)LX/BtQ;
+    00aa..00ac  move-result-object  v0
+    00ac..00b0  if-eqz  v0, +0x4
+    00b0..00b4  if-eq  v0, v5, +0xfe
+    00b4..00b8  iget  v0, v9, LX/BOY;->listType_:I
+    00b8..00be  invoke-static  {v0}, LX/BtQ;->forNumber(I)LX/BtQ;
+    00be..00c0  move-result-object  v1
+    00c0..00c4  if-nez  v1, +0xd3
+    00c4..00c8  sget-object  v1, LX/BtQ;->A03:LX/BtQ;
+    00c8..00cc  sget-object  v0, LX/BtQ;->A01:LX/BtQ;
+    00cc..00d0  if-ne  v1, v0, +0xf0
+    00d0..00d4  iget-object  v1, v9, LX/BOY;->productListInfo_:LX/BOJ;
+    00d4..00d8  if-nez  v1, +0x6
+    00d8..00dc  sget-object  v1, LX/BOJ;->DEFAULT_INSTANCE:LX/BOJ;
+    00dc..00e0  if-eqz  v1, +0xe8
+    00e0..00e4  iget-object  v0, v1, LX/BOJ;->productSections_:Lcom/google/protobuf/Internal$ProtobufList;
+    00e4..00e8  if-eqz  v0, +0xe4
+    00e8..00ee  invoke-interface  {v0}, Ljava/util/List;->isEmpty()Z
+    00ee..00f0  move-result  v0
+    00f0..00f4  if-nez  v0, +0xde
+    00f4..00f8  iget-object  v1, v1, LX/BOJ;->productSections_:Lcom/google/protobuf/Internal$ProtobufList;
+    00f8..00fe  invoke-static  {v1}, LX/00l;->A05(Ljava/lang/Object;)V
+    00fe..0102  instance-of  v0, v1, Ljava/util/Collection;
+    0102..0106  if-eqz  v0, +0x6f
+    0106..010c  invoke-interface  {v1}, Ljava/util/Collection;->isEmpty()Z
+    010c..010e  move-result  v0
+    010e..0112  if-eqz  v0, +0x69
+    0112..0116  iget-object  v0, v9, LX/BOY;->title_:Ljava/lang/String;
+    0116..0118  const/4  v12, #0x0
+    0118..011c  new-instance  v7, LX/CUw;
+    011c..0122  invoke-direct  {v7, v12, v0, v12, v12}, LX/CUw;-><init>(LX/CVH;Ljava/lang/String;Ljava/lang/String;[B)V
+    0122..0126  iget-object  v6, v9, LX/BOY;->description_:Ljava/lang/String;
+    0126..012a  iget-object  v5, v9, LX/BOY;->footerText_:Ljava/lang/String;
+    012a..012e  iget-object  v3, v9, LX/BOY;->buttonText_:Ljava/lang/String;
+    012e..0132  iget-object  v10, v9, LX/BOY;->sections_:Lcom/google/protobuf/Internal$ProtobufList;
+    0132..0136  move-object/from16  v11, v36
+    0136..013a  if-nez  v10, +0x3d
+    013a..013e  sget-object  v33, LX/01k;->A00:LX/01k;
+    013e..0142  iget-object  v1, v9, LX/BOY;->productListInfo_:LX/BOJ;
+    0142..0146  if-nez  v1, +0x6
+    0146..014a  sget-object  v1, LX/BOJ;->DEFAULT_INSTANCE:LX/BOJ;
+    014a..014e  if-eqz  v1, +0x121
+    014e..0152  iget-object  v0, v1, LX/BOJ;->headerImage_:LX/BO7;
+    0152..0156  if-nez  v0, +0x4
+    0156..015a  sget-object  v0, LX/BO7;->DEFAULT_INSTANCE:LX/BO7;
+    015a..015e  iget-object  v0, v0, LX/BO7;->jpegThumbnail_:Lcom/google/protobuf/ByteString;
+    015e..0164  invoke-virtual  {v0}, Lcom/google/protobuf/ByteString;->toByteArray()[B
+    0164..0166  move-result-object  v2
+    0166..016c  invoke-static  {v2}, LX/00l;->A08(Ljava/lang/Object;)V
+    016c..016e  array-length  v0, v2
+    016e..0172  if-eqz  v0, +0x1e
+    0172..0176  iget-object  v0, v11, LX/Cf1;->A02:Lcom/whatsapp/infra/attachment/E2EThumbnailValidator;
+    0176..017c  invoke-virtual  {v0, v2}, Lcom/whatsapp/infra/attachment/E2EThumbnailValidator;->isValidThumbnail([B)Z
+    017c..017e  move-result  v0
+    017e..0182  if-eqz  v0, +0x16
+    0182..0186  iget-object  v0, v1, LX/BOJ;->headerImage_:LX/BO7;
+    0186..018a  if-nez  v0, +0x4
+    018a..018e  sget-object  v0, LX/BO7;->DEFAULT_INSTANCE:LX/BO7;
+    018e..0192  iget-object  v0, v0, LX/BO7;->productId_:Ljava/lang/String;
+    0192..0198  invoke-static  {v0}, LX/00l;->A05(Ljava/lang/Object;)V
+    0198..019c  new-instance  v9, LX/CUI;
+    019c..01a2  invoke-direct  {v9, v2, v0, v8}, LX/CUI;-><init>([BLjava/lang/String;Z)V
+    01a2..01a6  iget-object  v8, v1, LX/BOJ;->businessOwnerJid_:Ljava/lang/String;
+    01a6..01aa  goto/16  +0xc3
+    01aa..01ae  new-array  v2, v8, [B
+    01ae..01b0  goto  -0x16
+    01b0..01b4  iget-object  v0, v11, LX/Cf1;->A01:LX/05a;
+    01b4..01ba  invoke-static  {v0}, LX/2L8;->A0o(LX/05a;)LX/08Y;
+    01ba..01bc  move-result-object  v0
+    01bc..01c2  invoke-static  {v0}, LX/EIi;->A00(LX/08Y;)I
+    01c2..01c4  move-result  v2
+    01c4..01c8  const/16  v0, #0x12
+    01c8..01cc  new-instance  v1, LX/Cx8;
+    01cc..01d2  invoke-direct  {v1, v11, v0}, LX/Cx8;-><init>(Ljava/lang/Object;I)V
+    01d2..01d6  const-string  v0, "listMessage.sections"
+    01d6..01dc  invoke-static  {v0, v10, v1, v2}, LX/Ept;->A00(Ljava/lang/String;Ljava/util/List;Lkotlin/jvm/functions/Function1;I)Ljava/util/ArrayList;
+    01dc..01de  move-result-object  v33
+    01de..01e0  goto  -0x50
+    01e0..01e6  invoke-interface  {v1}, Ljava/util/List;->iterator()Ljava/util/Iterator;
+    01e6..01e8  move-result-object  v2
+    01e8..01ee  invoke-interface  {v2}, Ljava/util/Iterator;->hasNext()Z
+    01ee..01f0  move-result  v0
+    01f0..01f4  if-eqz  v0, -0x6f
+    01f4..01fa  invoke-interface  {v2}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+    01fa..01fc  move-result-object  v1
+    01fc..0200  check-cast  v1, LX/BO8;
+    0200..0204  iget-object  v0, v1, LX/BO8;->products_:Lcom/google/protobuf/Internal$ProtobufList;
+    0204..0208  if-eqz  v0, +0x54
+    0208..020e  invoke-interface  {v0}, Ljava/util/List;->isEmpty()Z
+    020e..0210  move-result  v0
+    0210..0214  if-nez  v0, +0x4e
+    0214..0218  iget-object  v1, v1, LX/BO8;->products_:Lcom/google/protobuf/Internal$ProtobufList;
+    0218..021e  invoke-static  {v1}, LX/00l;->A05(Ljava/lang/Object;)V
+    021e..0222  instance-of  v0, v1, Ljava/util/Collection;
+    0222..0226  if-eqz  v0, +0x9
+    0226..022c  invoke-interface  {v1}, Ljava/util/Collection;->isEmpty()Z
+    022c..022e  move-result  v0
+    022e..0232  if-eqz  v0, +0x3
+    0232..0234  goto  -0x25
+    0234..023a  invoke-interface  {v1}, Ljava/util/List;->iterator()Ljava/util/Iterator;
+    023a..023c  move-result-object  v1
+    023c..0242  invoke-interface  {v1}, Ljava/util/Iterator;->hasNext()Z
+    0242..0244  move-result  v0
+    0244..0248  if-eqz  v0, -0x2e
+    0248..024e  invoke-interface  {v1}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+    024e..0250  move-result-object  v0
+    0250..0254  check-cast  v0, LX/BNv;
+    0254..0258  iget-object  v0, v0, LX/BNv;->productId_:Ljava/lang/String;
+    0258..025e  invoke-static  {v0}, LX/B1x;->A00(Ljava/lang/String;)I
+    025e..0260  move-result  v0
+    0260..0264  if-nez  v0, -0x12
+    0264..0266  goto  +0x24
+    0266..026a  if-ne  v1, v5, -0xcf
+    026a..026e  iget-object  v6, v9, LX/BOY;->sections_:Lcom/google/protobuf/Internal$ProtobufList;
+    026e..0272  if-eqz  v6, +0x1f
+    0272..0278  invoke-interface  {v6}, Ljava/util/List;->isEmpty()Z
+    0278..027a  move-result  v0
+    027a..027e  if-nez  v0, +0x19
+    027e..0284  invoke-interface  {v6}, Ljava/util/List;->size()I
+    0284..0286  move-result  v5
+    0286..0288  const/4  v2, #0x0
+    0288..028c  if-ge  v2, v5, -0xbb
+    028c..0292  invoke-interface  {v6, v2}, Ljava/util/List;->get(I)Ljava/lang/Object;
+    0292..0294  move-result-object  v1
+    0294..0298  check-cast  v1, LX/BO9;
+    0298..029c  if-eqz  v2, +0x17
+    029c..02a0  iget-object  v0, v1, LX/BO9;->title_:Ljava/lang/String;
+    02a0..02a6  invoke-static  {v0}, LX/B1x;->A00(Ljava/lang/String;)I
+    02a6..02a8  move-result  v0
+    02a8..02ac  if-nez  v0, +0xf
+    02ac..02b0  const-string  v0, "FMessageListProtobuf/parseFMessageList/invalid message; message.key="
+    02b0..02b6  invoke-static  {v0, v3}, LX/3q7;->A1W(Ljava/lang/String;Ljava/lang/Object;)V
+    02b6..02ba  const/16  v1, #0x1a
+    02ba..02be  new-instance  v0, LX/Dxp;
+    02be..02c4  invoke-direct  {v0, v1}, LX/Dxp;-><init>(I)V
+    02c4..02c6  throw  v0
+    02c6..02ca  iget-object  v1, v1, LX/BO9;->rows_:Lcom/google/protobuf/Internal$ProtobufList;
+    02ca..02ce  if-eqz  v1, -0xf
+    02ce..02d4  invoke-interface  {v1}, Ljava/util/List;->size()I
+    02d4..02d6  move-result  v0
+    02d6..02da  if-eqz  v0, -0x15
+    02da..02e0  invoke-interface  {v1}, Ljava/util/List;->iterator()Ljava/util/Iterator;
+    02e0..02e2  move-result-object  v1
+    02e2..02e8  invoke-interface  {v1}, Ljava/util/Iterator;->hasNext()Z
+    02e8..02ea  move-result  v0
+    02ea..02ee  if-eqz  v0, +0x11
+    02ee..02f4  invoke-interface  {v1}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+    02f4..02f6  move-result-object  v0
+    02f6..02fa  check-cast  v0, LX/BOK;
+    02fa..02fe  iget-object  v0, v0, LX/BOK;->title_:Ljava/lang/String;
+    02fe..0304  invoke-static  {v0}, LX/B1x;->A00(Ljava/lang/String;)I
+    0304..0306  move-result  v0
+    0306..030a  if-nez  v0, -0x12
+    030a..030c  goto  -0x2f
+    030c..0310  add-int/lit8  v2, v2, #0x1
+    0310..0312  goto  -0x44
+    0312..0316  sget-object  v0, LX/BtQ;->A01:LX/BtQ;
+    0316..031a  if-ne  v4, v0, +0x6c
+    031a..031e  new-instance  v4, LX/BWg;
+    031e..0324  invoke-direct  {v4, v3, v1, v2}, LX/BWg;-><init>(LX/1dW;J)V
+    0324..0328  const/16  v35, #0x2
+    0328..032c  goto/16  -0x15a
+    032c..0330  iget-object  v10, v1, LX/BOJ;->productSections_:Lcom/google/protobuf/Internal$ProtobufList;
+    0330..0334  if-eqz  v10, +0x25
+    0334..0338  iget-object  v0, v11, LX/Cf1;->A01:LX/05a;
+    0338..033e  invoke-static  {v0}, LX/2L8;->A0o(LX/05a;)LX/08Y;
+    033e..0340  move-result-object  v0
+    0340..0346  invoke-static  {v0}, LX/EIi;->A00(LX/08Y;)I
+    0346..0348  move-result  v2
+    0348..034c  const/16  v0, #0x13
+    034c..0350  new-instance  v1, LX/Cx8;
+    0350..0356  invoke-direct  {v1, v11, v0}, LX/Cx8;-><init>(Ljava/lang/Object;I)V
+    0356..035a  const-string  v0, "listMessage.productSections"
+    035a..0360  invoke-static  {v0, v10, v1, v2}, LX/Ept;->A00(Ljava/lang/String;Ljava/util/List;Lkotlin/jvm/functions/Function1;I)Ljava/util/ArrayList;
+    0360..0362  move-result-object  v2
+    0362..0366  sget-object  v0, Lcom/whatsapp/infra/core/jid/UserJid;->Companion:LX/0Dj;
+    0366..036c  invoke-static  {v8}, LX/0Dj;->A01(Ljava/lang/String;)Lcom/whatsapp/infra/core/jid/UserJid;
+    036c..036e  move-result-object  v1
+    036e..0372  new-instance  v0, LX/CUv;
+    0372..0378  invoke-direct  {v0, v1, v9, v2}, LX/CUv;-><init>(Lcom/whatsapp/infra/core/jid/UserJid;LX/CUI;Ljava/util/List;)V
+    0378..037a  goto  +0xb
+    037a..037e  sget-object  v2, LX/01k;->A00:LX/01k;
+    037e..0380  goto  -0xe
+    0380..0382  move-exception  v1
+    0382..0386  const-string  v0, "FMessageListProtobuf/parseE2EProductListInfo/Invalid jid: "
+    0386..038c  invoke-static  {v0, v8, v1}, LX/6oe;->A1R(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)V
+    038c..038e  move-object  v0, v12
+    038e..0392  new-instance  v11, LX/CVV;
+    0392..0394  move-object  v14, v12
+    0394..0396  move-object  v15, v12
+    0396..039a  move-object/from16  v16, v12
+    039a..039e  move-object/from16  v17, v12
+    039e..03a2  move-object/from16  v18, v12
+    03a2..03a6  move-object/from16  v19, v12
+    03a6..03aa  move-object/from16  v21, v12
+    03aa..03ae  move-object/from16  v22, v12
+    03ae..03b2  move-object/from16  v24, v12
+    03b2..03b6  move-object/from16  v25, v12
+    03b6..03ba  move-object/from16  v26, v12
+    03ba..03be  move-object/from16  v30, v12
+    03be..03c2  move-object/from16  v31, v12
+    03c2..03c6  move-object/from16  v32, v12
+    03c6..03ca  move-object/from16  v34, v12
+    03ca..03cc  move-object  v13, v12
+    03cc..03d0  move-object/from16  v23, v0
+    03d0..03d4  move-object/from16  v27, v6
+    03d4..03d8  move-object/from16  v28, v5
+    03d8..03dc  move-object/from16  v29, v3
+    03dc..03e0  move-object/from16  v20, v7
+    03e0..03e6  invoke-direct/range  {v11..v35}, LX/CVV;-><init>(LX/1eN;LX/1eN;LX/CV4;LX/CVK;Lcom/whatsapp/infra/stores/protocol/content/AppointmentInfo;LX/CVN;Lcom/whatsapp/infra/stores/protocol/content/BookingConfirmationInfo;LX/CTz;LX/CUw;LX/CVU;Lcom/whatsapp/infra/stores/protocol/content/PaymentReminderInfo;LX/CUv;LX/CTU;Lcom/whatsapp/infra/stores/protocol/content/SignupConfirmationInfo;LX/CTV;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/List;I)V
+    03e6..03ec  invoke-virtual  {v4, v11}, LX/BUW;->Cev(LX/CVV;)V
+    03ec..03ee  return-object  v4
+    03ee..03f4  invoke-virtual  {v6}, Lcom/google/protobuf/AbstractMessageLite;->toByteArray()[B
+    03f4..03f6  move-result-object  v8
+    03f6..03f8  const/4  v9, #0x2
+    03f8..03fc  iget  v0, v7, LX/F2D;->A00:I
+    03fc..0400  new-instance  v4, LX/1f2;
+    0400..0402  move-object  v6, v4
+    0402..0404  move-object  v7, v3
+    0404..0406  move  v10, v0
+    0406..0408  move-wide  v11, v1
+    0408..040e  invoke-direct/range  {v6..v12}, LX/1f2;-><init>(LX/1dW;[BIIJ)V
+    040e..0410  return-object  v4
+    0410..0412  const/4  v4, #0x0
+    0412..0414  return-object  v4
+.end method

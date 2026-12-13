@@ -1,0 +1,54 @@
+# class: LX/Cx8;
+# extends: Ljava/lang/Object;
+
+.method public invoke(LL)  # .registers 16
+    # full signature: LX/Cx8;->invoke(Ljava/lang/Object;)Ljava/lang/Object;
+    # selected instructions
+    1392..1396  check-cast  v1, LX/Cf1;
+    1396..139a  check-cast  v15, LX/BO9;
+    139a..139c  const/4  v0, #0x1
+    139c..13a2  invoke-static  {v15, v0}, LX/00l;->A09(Ljava/lang/Object;I)V
+    13a2..13a6  iget-object  v4, v15, LX/BO9;->title_:Ljava/lang/String;
+    13a6..13ac  invoke-static  {v4}, LX/00l;->A05(Ljava/lang/Object;)V
+    13ac..13b0  iget-object  v3, v15, LX/BO9;->rows_:Lcom/google/protobuf/Internal$ProtobufList;
+    13b0..13b6  invoke-static  {v3}, LX/00l;->A05(Ljava/lang/Object;)V
+    13b6..13ba  iget-object  v0, v1, LX/Cf1;->A01:LX/05a;
+    13ba..13c0  invoke-static  {v0}, LX/2L8;->A0o(LX/05a;)LX/08Y;
+    13c0..13c2  move-result-object  v0
+    13c2..13c8  invoke-static  {v0}, LX/EIi;->A00(LX/08Y;)I
+    13c8..13ca  move-result  v2
+    13ca..13ce  const/16  v0, #0xc
+    13ce..13d4  invoke-static  {v0}, LX/Cx3;->A00(I)LX/Cx3;
+    13d4..13d6  move-result-object  v1
+    13d6..13da  const-string  v0, "section.rows"
+    13da..13e0  invoke-static  {v0, v3, v1, v2}, LX/Ept;->A00(Ljava/lang/String;Ljava/util/List;Lkotlin/jvm/functions/Function1;I)Ljava/util/ArrayList;
+    13e0..13e2  move-result-object  v1
+    13e2..13e4  const/4  v0, #0x0
+    13e4..13e8  new-instance  v2, LX/CUJ;
+    13e8..13ee  invoke-direct  {v2, v4, v0, v1}, LX/CUJ;-><init>(Ljava/lang/String;Ljava/lang/String;Ljava/util/List;)V
+    13ee..13f0  return-object  v2
+    13f0..13f4  iget-object  v1, v14, LX/Cx8;->A00:Ljava/lang/Object;
+    13f4..13f8  check-cast  v1, LX/Cf1;
+    13f8..13fc  check-cast  v15, LX/BO8;
+    13fc..13fe  const/4  v0, #0x1
+    13fe..1404  invoke-static  {v15, v0}, LX/00l;->A09(Ljava/lang/Object;I)V
+    1404..1408  iget-object  v4, v15, LX/BO8;->title_:Ljava/lang/String;
+    1408..140c  iget-object  v3, v15, LX/BO8;->products_:Lcom/google/protobuf/Internal$ProtobufList;
+    140c..1410  if-eqz  v3, +0x1e
+    1410..1414  iget-object  v0, v1, LX/Cf1;->A01:LX/05a;
+    1414..141a  invoke-static  {v0}, LX/2L8;->A0o(LX/05a;)LX/08Y;
+    141a..141c  move-result-object  v0
+    141c..1422  invoke-static  {v0}, LX/EIi;->A00(LX/08Y;)I
+    1422..1424  move-result  v2
+    1424..1428  const/16  v0, #0xb
+    1428..142e  invoke-static  {v0}, LX/Cx3;->A00(I)LX/Cx3;
+    142e..1430  move-result-object  v1
+    1430..1434  const-string  v0, "productSection.products"
+    1434..143a  invoke-static  {v0, v3, v1, v2}, LX/Ept;->A00(Ljava/lang/String;Ljava/util/List;Lkotlin/jvm/functions/Function1;I)Ljava/util/ArrayList;
+    143a..143c  move-result-object  v0
+    143c..1440  new-instance  v2, LX/CU2;
+    1440..1446  invoke-direct  {v2, v4, v0}, LX/CU2;-><init>(Ljava/lang/String;Ljava/util/List;)V
+    1446..1448  return-object  v2
+    1448..144c  sget-object  v0, LX/01k;->A00:LX/01k;
+    144c..144e  goto  -0x8
+.end method

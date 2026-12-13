@@ -152,6 +152,13 @@ pub enum MessageContent {
     },
     /// Content the library cannot interpret for this profile.
     Unsupported(UnsupportedMessage),
+    /// Received Android list menu.
+    ListMenu {
+        /// Ordered choices and optional product information.
+        menu: Box<super::menu::ListMenu>,
+        /// Optional parent reference.
+        quoted: Option<MessageRef>,
+    },
     /// Received template, list or button selection.
     Selection {
         /// Sender-supplied selection data.

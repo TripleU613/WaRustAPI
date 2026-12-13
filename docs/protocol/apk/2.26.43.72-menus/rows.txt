@@ -1,0 +1,27 @@
+# class: LX/Cx3;
+# extends: Ljava/lang/Object;
+
+.method public invoke(LL)  # .registers 15
+    # full signature: LX/Cx3;->invoke(Ljava/lang/Object;)Ljava/lang/Object;
+    # selected instructions
+    0472..0476  check-cast  v5, LX/BOK;
+    0476..0478  const/4  v0, #0x0
+    0478..047e  invoke-static  {v5, v0}, LX/00l;->A09(Ljava/lang/Object;I)V
+    047e..0482  iget-object  v3, v5, LX/BOK;->rowId_:Ljava/lang/String;
+    0482..0488  invoke-static  {v3}, LX/00l;->A05(Ljava/lang/Object;)V
+    0488..048c  iget-object  v2, v5, LX/BOK;->title_:Ljava/lang/String;
+    048c..0492  invoke-static  {v2}, LX/00l;->A05(Ljava/lang/Object;)V
+    0492..0496  iget-object  v1, v5, LX/BOK;->description_:Ljava/lang/String;
+    0496..0498  const/4  v0, #0x0
+    0498..049c  new-instance  v5, LX/CUX;
+    049c..04a2  invoke-direct  {v5, v3, v0, v2, v1}, LX/CUX;-><init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+    04a2..04a4  return-object  v5
+    04a4..04a8  check-cast  v5, LX/BNv;
+    04a8..04aa  const/4  v0, #0x0
+    04aa..04b0  invoke-static  {v5, v0}, LX/00l;->A09(Ljava/lang/Object;I)V
+    04b0..04b4  iget-object  v0, v5, LX/BNv;->productId_:Ljava/lang/String;
+    04b4..04ba  invoke-static  {v0}, LX/00l;->A05(Ljava/lang/Object;)V
+    04ba..04be  new-instance  v5, LX/CTn;
+    04be..04c4  invoke-direct  {v5, v0}, LX/CTn;-><init>(Ljava/lang/String;)V
+    04c4..04c6  return-object  v5
+.end method

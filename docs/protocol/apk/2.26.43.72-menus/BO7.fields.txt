@@ -1,0 +1,4 @@
+# LX/BO7;  (2 fields)
+#   followed helper LX/8t6;->A1b
+   1  productId
+   2  jpegThumbnail

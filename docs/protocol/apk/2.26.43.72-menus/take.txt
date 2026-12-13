@@ -1,0 +1,35 @@
+# class: LX/Ept;
+# extends: Ljava/lang/Object;
+
+.method public A00(LLLLI)  # .registers 7
+    # full signature: LX/Ept;->A00(Ljava/lang/String;Ljava/util/List;Lkotlin/jvm/functions/Function1;I)Ljava/util/ArrayList;
+    0000..0004  if-gtz  v6, +0x5
+    0004..000a  const  v6, #0x7fffffff
+    000a..0010  invoke-interface  {v4}, Ljava/util/List;->size()I
+    0010..0012  move-result  v2
+    0012..0016  if-le  v2, v6, +0x15
+    0016..001a  const-string  v0, "MessageContentLimits/truncating oversize "
+    001a..0020  invoke-static  {v0, v3}, LX/000;->A05(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/StringBuilder;
+    0020..0022  move-result-object  v1
+    0022..0026  const-string  v0, "="
+    0026..002c  invoke-virtual  {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    002c..0032  invoke-virtual  {v1, v2}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+    0032..0036  const-string  v0, " to "
+    0036..003c  invoke-static  {v0, v1, v6}, LX/DBh;->A1K(Ljava/lang/String;Ljava/lang/StringBuilder;I)V
+    003c..0042  invoke-interface  {v4}, Ljava/util/List;->size()I
+    0042..0044  move-result  v0
+    0044..004a  invoke-static  {v0, v6}, Ljava/lang/Math;->min(II)I
+    004a..004c  move-result  v3
+    004c..0052  invoke-static  {v3}, LX/3q0;->A10(I)Ljava/util/ArrayList;
+    0052..0054  move-result-object  v2
+    0054..0056  const/4  v1, #0x0
+    0056..005a  if-ge  v1, v3, +0x10
+    005a..0060  invoke-interface  {v4, v1}, Ljava/util/List;->get(I)Ljava/lang/Object;
+    0060..0062  move-result-object  v0
+    0062..0068  invoke-interface  {v5, v0}, Lkotlin/jvm/functions/Function1;->invoke(Ljava/lang/Object;)Ljava/lang/Object;
+    0068..006a  move-result-object  v0
+    006a..0070  invoke-virtual  {v2, v0}, Ljava/util/AbstractCollection;->add(Ljava/lang/Object;)Z
+    0070..0074  add-int/lit8  v1, v1, #0x1
+    0074..0076  goto  -0xf
+    0076..0078  return-object  v2
+.end method

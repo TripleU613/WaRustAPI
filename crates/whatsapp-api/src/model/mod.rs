@@ -6,6 +6,8 @@
 
 pub mod ids;
 pub mod jid;
+/// Received list menus and product groups.
+pub mod menu;
 pub mod message;
 pub mod phone;
 pub mod receipt;

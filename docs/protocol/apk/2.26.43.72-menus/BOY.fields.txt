@@ -1,0 +1,11 @@
+# LX/BOY;  (8 fields)
+#   followed helper LX/8t2;->A1Y
+#   followed helper LX/8t1;->A1X
+   1  title
+   2  description
+   3  buttonText
+   4  listType
+   5  sections
+   6  productListInfo
+   7  footerText
+   8  contextInfo
