@@ -8026,6 +8026,129 @@
         "x-live": false,
         "description": "Optional private sticker display fields, excluded from media-list. The timestamp has no inferred unit. Inline previews and sidecars are untrusted bytes. No display field selects a download or grants access."
       },
+      "MediaDisplayMetadata": {
+        "type": "object",
+        "required": [
+          "media_display"
+        ],
+        "properties": {
+          "media_display": {
+            "type": "object",
+            "required": [
+              "accessibility_label",
+              "width",
+              "height",
+              "seconds",
+              "gif_playback",
+              "voice_note",
+              "title",
+              "page_count",
+              "contact_vcard",
+              "thumbnail_width",
+              "thumbnail_height",
+              "thumbnail"
+            ],
+            "properties": {
+              "accessibility_label": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "width": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 0,
+                "maximum": 4294967295
+              },
+              "height": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 0,
+                "maximum": 4294967295
+              },
+              "seconds": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 0,
+                "maximum": 4294967295
+              },
+              "gif_playback": {
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              },
+              "voice_note": {
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              },
+              "title": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "page_count": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 0,
+                "maximum": 4294967295
+              },
+              "contact_vcard": {
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              },
+              "thumbnail_width": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 0,
+                "maximum": 4294967295
+              },
+              "thumbnail_height": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 0,
+                "maximum": 4294967295
+              },
+              "thumbnail": {
+                "type": [
+                  "array",
+                  "null"
+                ],
+                "items": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 255
+                },
+                "maxItems": 65536
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "additionalProperties": false,
+        "x-cli": "events",
+        "x-transport": "Android private attachment event",
+        "x-live": false,
+        "description": "Optional private display fields for admitted, unconcealed image, audio, video and document attachments. Sender declarations only. The title is independent of the filename. The inline preview has a checked signature and length."
+      },
       "LocationRequestContent": {
         "oneOf": [
           {
@@ -13321,6 +13444,9 @@
         },
         "x-sticker-display-metadata": {
           "$ref": "#/components/schemas/StickerDisplayMetadata"
+        },
+        "x-media-display-metadata": {
+          "$ref": "#/components/schemas/MediaDisplayMetadata"
         },
         "x-location-request-content": {
           "$ref": "#/components/schemas/LocationRequestContent"

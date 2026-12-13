@@ -1546,7 +1546,7 @@ mod tests {
         config.token = Zeroizing::new("offline-fixture".into());
         let plain = b"synthetic cover";
         let enc = crate::signal::image::encrypt(plain).unwrap();
-        let image = Image {
+        let mut image = Image {
             url: "https://mmg.whatsapp.net/fixture".into(),
             mime: "image/png".into(),
             hash: enc.plaintext_hash.to_vec(),
@@ -1556,6 +1556,8 @@ mod tests {
             once: false,
         }
         .encode_to_vec();
+        // DiL.32. Keep the private label distinct from the caption.
+        image.extend(nested(32, b"garden"));
         let key = b"received:15555550100@s.whatsapp.net:COVER";
         let id = hex::encode(Sha256::digest(key));
         let node = Node::new("message")
@@ -1665,6 +1667,13 @@ mod tests {
         let SyncEvent::NewMessage(m) = &batch.events[0].event else {
             panic!()
         };
+        if matches!(tag, 73 | 118) {
+            assert!(m.media_display.is_none());
+        } else {
+            let d = m.media_display.as_ref().unwrap();
+            assert_eq!(d.accessibility_label.as_deref(), Some("garden"));
+            assert_eq!(format!("{d:?}"), "MediaDisplay([redacted])");
+        }
         if tag == 106 {
             assert_eq!(m.selected_text.as_ref().unwrap().0, "fragment");
             assert_eq!(m.forwarding.as_ref().unwrap().score, 1);

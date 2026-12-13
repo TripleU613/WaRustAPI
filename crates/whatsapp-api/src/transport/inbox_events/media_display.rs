@@ -1,0 +1,211 @@
+//! Android 2.26.43.72 media descriptors. See docs/protocol/media-display.md.
+use super::context::{field, root, unwrap};
+use crate::model::message::{MediaDisplay, MediaKind, MessageContent};
+use prost::Message;
+
+// DiL.dynamicMethod. Optional scalars preserve zero and explicit false.
+#[derive(Message)]
+struct Image {
+    #[prost(uint32, optional, tag = "6")]
+    height: Option<u32>,
+    #[prost(uint32, optional, tag = "7")]
+    width: Option<u32>,
+    #[prost(bool, tag = "25")]
+    once: bool,
+}
+// DiM.dynamicMethod, shared by regular video and video notes.
+#[derive(Message)]
+struct Video {
+    #[prost(uint32, optional, tag = "5")]
+    seconds: Option<u32>,
+    #[prost(bool, optional, tag = "8")]
+    gif: Option<bool>,
+    #[prost(uint32, optional, tag = "9")]
+    height: Option<u32>,
+    #[prost(uint32, optional, tag = "10")]
+    width: Option<u32>,
+    #[prost(bool, tag = "20")]
+    once: bool,
+}
+// Dhn.dynamicMethod
+#[derive(Message)]
+struct Audio {
+    #[prost(uint32, optional, tag = "5")]
+    seconds: Option<u32>,
+    #[prost(bool, optional, tag = "6")]
+    ptt: Option<bool>,
+    #[prost(bool, tag = "21")]
+    once: bool,
+}
+// Di0.dynamicMethod
+#[derive(Message)]
+struct Document {
+    #[prost(uint32, optional, tag = "6")]
+    pages: Option<u32>,
+    #[prost(bool, optional, tag = "12")]
+    vcard: Option<bool>,
+    #[prost(uint32, optional, tag = "18")]
+    height: Option<u32>,
+    #[prost(uint32, optional, tag = "19")]
+    width: Option<u32>,
+}
+
+pub(super) fn decode(payload: &[u8], content: &MessageContent) -> Option<Box<MediaDisplay>> {
+    let reference = match content {
+        MessageContent::Media { reference, .. } => reference,
+        MessageContent::EventCover { cover, .. } => &cover.reference,
+        MessageContent::PollOptionImage { image, .. } => &image.reference,
+        MessageContent::MediaQuestion(q) | MessageContent::MediaQuestionReply(q) => &q.reference,
+        _ => return None,
+    };
+    if reference.spoiler || reference.kind == MediaKind::Sticker {
+        return None;
+    }
+    // DiW wrappers already admitted by media::unwrap_attachment. Never
+    // descend through a quote or a spoiler/view-once envelope.
+    let payload = match root(payload)? {
+        53 | 85 | 90 | 101 | 106 => unwrap(payload)?,
+        _ => payload,
+    };
+    let tag = root(payload)?;
+    let raw = field(payload, tag)?;
+    let mut result = MediaDisplay::default();
+    let text = |id| std::str::from_utf8(field(raw, id)?).ok().map(str::to_owned);
+    let label = match (reference.kind, tag) {
+        (MediaKind::Image, 3) => {
+            let i = Image::decode(raw).ok()?;
+            if i.once {
+                return None;
+            }
+            result.width = i.width;
+            result.height = i.height;
+            32
+        }
+        (MediaKind::Video, 9 | 66) => {
+            let v = Video::decode(raw).ok()?;
+            if v.once {
+                return None;
+            }
+            result.width = v.width;
+            result.height = v.height;
+            result.seconds = v.seconds;
+            result.gif_playback = v.gif;
+            26
+        }
+        (MediaKind::Audio, 8) => {
+            let a = Audio::decode(raw).ok()?;
+            if a.once {
+                return None;
+            }
+            result.seconds = a.seconds;
+            result.voice_note = a.ptt;
+            22
+        }
+        (MediaKind::Document, 7) => {
+            let d = Document::decode(raw).ok()?;
+            result.title = text(3);
+            result.page_count = d.pages;
+            result.contact_vcard = d.vcard;
+            result.thumbnail_width = d.width;
+            result.thumbnail_height = d.height;
+            21
+        }
+        _ => return None,
+    };
+    result.accessibility_label = text(label);
+    // DiL, DiM and Di0 share field 16. No remote thumbnail paths or keys.
+    if tag != 8 {
+        result.thumbnail = field(raw, 16)
+            .filter(|b| b.len() <= 65536)
+            .and_then(|b| bytes::Bytes::copy_from_slice(b).try_into().ok());
+    }
+    (result != MediaDisplay::default()).then(|| Box::new(result))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    fn nested(tag: u32, b: &[u8]) -> Vec<u8> {
+        let mut out = Vec::new();
+        prost::encoding::bytes::encode(tag, &b.to_vec(), &mut out);
+        out
+    }
+    fn media(kind: MediaKind) -> MessageContent {
+        MessageContent::Media {
+            reference: crate::model::message::MediaReference {
+                spoiler: false,
+                kind,
+                mime_type: String::new(),
+                sealed: Default::default(),
+                album: None,
+                length: None,
+            },
+            caption: None,
+            file_name: None,
+            quoted: None,
+        }
+    }
+    #[test]
+    fn media_display_literal_fields_and_view_once() {
+        for (tag, kind, raw, once) in [
+            (
+                3,
+                MediaKind::Image,
+                b"\x30\x07\x38\x08\x82\x02\x01A".as_slice(),
+                b"\xc8\x01\x01".as_slice(),
+            ),
+            (
+                8,
+                MediaKind::Audio,
+                b"\x28\x00\x30\x01\xb2\x01\x01A",
+                b"\xa8\x01\x01",
+            ),
+            (
+                9,
+                MediaKind::Video,
+                b"\x28\x06\x40\x00\x48\x07\x50\x08\xd2\x01\x01A",
+                b"\xa0\x01\x01",
+            ),
+            (
+                66,
+                MediaKind::Video,
+                b"\x28\x06\x40\x00\x48\x07\x50\x08\xd2\x01\x01A",
+                b"\xa0\x01\x01",
+            ),
+        ] {
+            let m = media(kind);
+            let payload = nested(tag, raw);
+            let d = decode(&payload, &m).unwrap();
+            assert_eq!(d.accessibility_label.as_deref(), Some("A"));
+            if tag == 8 {
+                assert_eq!((d.seconds, d.voice_note), (Some(0), Some(true)));
+            } else {
+                assert_eq!((d.width, d.height), (Some(8), Some(7)));
+                if tag != 3 {
+                    assert_eq!((d.seconds, d.gif_playback), (Some(6), Some(false)))
+                }
+            }
+            assert!(decode(&nested(tag, &[raw, once].concat()), &m).is_none());
+            assert!(decode(&nested(37, &nested(1, &payload)), &m).is_none());
+            assert!(decode(&payload.repeat(2), &m).is_none());
+        }
+    }
+    #[test]
+    fn media_display_document_wrapper_and_malformed_labels() {
+        let m = media(MediaKind::Document);
+        let raw=b"\x1a\x01T\x30\x03\x60\x00\x82\x01\x03\xff\xd8\xff\x90\x01\x05\x98\x01\x06\xaa\x01\x01A";
+        let payload = nested(7, raw);
+        let d = decode(&payload, &m).unwrap();
+        assert_eq!(d.title.as_deref(), Some("T"));
+        assert_eq!(d.accessibility_label.as_deref(), Some("A"));
+        assert_eq!((d.page_count, d.contact_vcard), (Some(3), Some(false)));
+        assert_eq!((d.thumbnail_height, d.thumbnail_width), (Some(5), Some(6)));
+        assert!(d.thumbnail.is_some());
+        assert_eq!(decode(&nested(53, &nested(1, &payload)), &m).unwrap(), d);
+        let bad = decode(&nested(7, &[raw.as_slice(), b"\xaa\x01\x01B"].concat()), &m).unwrap();
+        assert!(bad.accessibility_label.is_none());
+        assert_eq!(bad.title, d.title);
+        assert!(decode(&nested(7, b"\xaa\x01\x01\xff"), &m).is_none());
+        assert!(decode(&nested(7, &nested(16, &vec![0; 65537])), &m).is_none());
+    }
+}

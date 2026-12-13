@@ -28,6 +28,7 @@ mod forwarding;
 mod interactive;
 mod location;
 mod location_request;
+mod media_display;
 mod menu;
 mod order;
 mod parent;
@@ -1151,6 +1152,7 @@ fn project(
     } else {
         None
     };
+    let media_display = media_display::decode(payload, &content);
     let sticker_display = sticker_display::decode(payload, &content);
     let selected_text = outer.and_then(context::selection);
     let (forwarding, feature_eligibilities) = outer.map(forwarding::labels).unwrap_or_default();
@@ -1171,6 +1173,7 @@ fn project(
         content,
         status_context,
         status_preview,
+        media_display,
         sticker_display,
         selected_text,
         feature_eligibilities,

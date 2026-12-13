@@ -1,3 +1,5 @@
+**Private media display (2026-12-12, offline).** Attachment events can retain accessibility labels, dimensions, playback flags, document details and bounded thumbnails. [Evidence](docs/protocol/media-display.md).
+
 **Private sticker display (2026-12-12, offline).** WebP and wrapped WAS sticker events can preserve labels, emoji, premium values, timestamps and bounded preview data. Redacted media listings stay unchanged. [Evidence](docs/protocol/stickers.md#private-sticker-display).
 
 **Status attribution (2026-12-12, offline).** Private status events preserve the source medium, reshare category, group flag and ordered credits. [Evidence](docs/protocol/status-attribution.md).

@@ -766,6 +766,9 @@ pub struct Message {
     pub observed_at: Timestamp,
     /// Content.
     pub content: MessageContent,
+    /// Private sender declarations for an admitted non-sticker attachment.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub media_display: Option<Box<MediaDisplay>>,
     /// Private presentation fields for an admitted sticker.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub sticker_display: Option<Box<StickerDisplay>>,
@@ -1083,5 +1086,39 @@ impl TryFrom<Bytes> for StickerSidecar {
 impl std::fmt::Debug for StickerSidecar {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         f.write_str("StickerSidecar([redacted])")
+    }
+}
+
+/// Sender-provided display hints. Independent of the download selector and media verification.
+#[derive(Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
+pub struct MediaDisplay {
+    /// Untrusted accessibility description.
+    pub accessibility_label: Option<String>,
+    /// Image or video width in pixels.
+    pub width: Option<u32>,
+    /// Image or video height in pixels.
+    pub height: Option<u32>,
+    /// Audio or video duration in seconds.
+    pub seconds: Option<u32>,
+    /// Video playback as an animation.
+    pub gif_playback: Option<bool>,
+    /// Audio push-to-talk flag.
+    pub voice_note: Option<bool>,
+    /// Document title, independent of the filename.
+    pub title: Option<String>,
+    /// Document page count.
+    pub page_count: Option<u32>,
+    /// Document declares a contact card.
+    pub contact_vcard: Option<bool>,
+    /// Document thumbnail width.
+    pub thumbnail_width: Option<u32>,
+    /// Document thumbnail height.
+    pub thumbnail_height: Option<u32>,
+    /// Signature-checked inline preview. Image validity is unverified.
+    pub thumbnail: Option<LocationThumbnail>,
+}
+impl std::fmt::Debug for MediaDisplay {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str("MediaDisplay([redacted])")
     }
 }
