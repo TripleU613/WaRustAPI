@@ -111,7 +111,51 @@ pub enum PollChildVisibility {
 }
 
 impl PollMessageViews {
-    fn hide(&mut self, child: i64) -> PollChildVisibility {
+    pub(crate) fn displace(&mut self, id: i64, displacement_property: i32) -> PollChildVisibility {
+        if displacement_property >= 1 {
+            self.hide(id)
+        } else {
+            // FZp.A02 -> 0wZ.A0X reason 16 -> 3fo.invoke case 3.
+            self.persisted.remove(&id);
+            self.cached.remove(&id);
+            for slot in &mut self.preview {
+                if *slot == Some(id) {
+                    *slot = None;
+                }
+            }
+            PollChildVisibility::LegacyDisplacement
+        }
+    }
+    pub(crate) fn refresh(
+        &mut self,
+        before: [Option<i64>; 2],
+        changed: Option<i64>,
+        effect: PollChildVisibility,
+        query: crate::model::preview::PreviewQuery<'_>,
+    ) -> [Option<crate::model::preview::PreviewPointer>; 2] {
+        let mut updates = [None; 2];
+        if let Some(id) = changed
+            && before.contains(&Some(id))
+        {
+            // Ecv.A00 supplies the same pair with independent slot match flags.
+            let replacements = match effect {
+                PollChildVisibility::LegacyDisplacement => query.after_delete(id),
+                PollChildVisibility::Hidden {
+                    refresh_preview: true,
+                } => [query.after_hide(id, &self.persisted); 2],
+                _ => return updates,
+            };
+            for (i, old) in before.into_iter().enumerate() {
+                if old == Some(id) {
+                    self.preview[i] = Some(replacements[i].id);
+                    updates[i] = Some(replacements[i]);
+                }
+            }
+        }
+        updates
+    }
+
+    pub(crate) fn hide(&mut self, child: i64) -> PollChildVisibility {
         let Some(mode) = self.persisted.get_mut(&child) else {
             return PollChildVisibility::Missing;
         };
@@ -144,25 +188,7 @@ impl PollOptionSnapshot<'_> {
         let before = views.preview;
         let (result, effect, changed) =
             self.apply_with_views(proposal, ack, limit, views, displacement_property);
-        let mut updates = [None; 2];
-        if let Some(id) = changed
-            && before.contains(&Some(id))
-        {
-            // Ecv.A00 supplies the same pair with independent slot match flags.
-            let replacements = match effect {
-                PollChildVisibility::LegacyDisplacement => query.after_delete(id),
-                PollChildVisibility::Hidden {
-                    refresh_preview: true,
-                } => [query.after_hide(id, &views.persisted); 2],
-                _ => return (result, effect, updates),
-            };
-            for (i, old) in before.into_iter().enumerate() {
-                if old == Some(id) {
-                    views.preview[i] = Some(replacements[i].id);
-                    updates[i] = Some(replacements[i]);
-                }
-            }
-        }
+        let updates = views.refresh(before, changed, effect, query);
         (result, effect, updates)
     }
 
@@ -211,19 +237,7 @@ impl PollOptionSnapshot<'_> {
                 match children[i] {
                     Some(id) if views.persisted.contains_key(&id) => {
                         changed = Some(id);
-                        if displacement_property >= 1 {
-                            views.hide(id)
-                        } else {
-                            // FZp.A02 -> 0wZ.A0X reason 16 -> 3fo.invoke case 3.
-                            views.persisted.remove(&id);
-                            views.cached.remove(&id);
-                            for slot in &mut views.preview {
-                                if *slot == Some(id) {
-                                    *slot = None;
-                                }
-                            }
-                            PollChildVisibility::LegacyDisplacement
-                        }
+                        views.displace(id, displacement_property)
                     }
                     _ => PollChildVisibility::Missing,
                 }

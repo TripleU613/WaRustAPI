@@ -276,6 +276,189 @@ mod tests {
         assert_eq!(tx.journal_head().unwrap(), EventCursor(70));
     }
     #[test]
+    fn incoming_option_transaction_preserves_only_surviving_vote_references() {
+        use crate::model::{
+            poll_results::{
+                PollOptionDecision::*, PollOptionRow, PollOptionSnapshot, PollOptionSource::Added,
+                PollStoredOption,
+            },
+            preview::{ChatPreview, PreviewPointer, PreviewQuery, PreviewRow},
+        };
+        use crate::store::{
+            poll::{IncomingPollOption, PollCheckpoint},
+            preview::{ChatInsert, PreviewKey},
+        };
+        for (label, old_time, limit, decision) in [
+            ("C", 130000, 1, ReplaceDuplicate(0)),
+            ("D", 130000, 1, Displace(0)),
+            ("C", 100000, 1, Duplicate),
+            ("D", 100000, 1, Capacity),
+            ("D", 100000, 2, Insert),
+        ] {
+            let dir = tempfile::tempdir().unwrap();
+            let db = store(&dir);
+            let original = node().attr("id", "EVENT");
+            let route = Encoder::new(TokenDictionary::comparison_2_26_37_71())
+                .encode(&original)
+                .unwrap();
+            db.write(|tx| {
+                tx.put_json(
+                    Table::Checkpoints,
+                    format!("received:{PEER}:EVENT").as_bytes(),
+                    1,
+                    &serde_json::json!({"status":"decrypted","route":route,"protobuf":parent()}),
+                )?;
+                assert!(publish(tx, b"fixture", &node(), &response(true, None))?);
+                Ok(())
+            })
+            .unwrap();
+            let batch = db
+                .read_events(&ConsumerId::new("incoming").unwrap(), EventCursor::START, 1)
+                .unwrap();
+            let SyncEvent::NewMessage(m) = &batch.events[0].event else {
+                panic!()
+            };
+            let MessageContent::PollOptionAdded(p) = &m.content else {
+                panic!()
+            };
+            let chat = PreviewKey::Jid(44);
+            let old = PollStoredOption {
+                id: 7,
+                child: Some(41),
+                contributor: Some(2),
+                digest: Some([1; 32]),
+                option: PollOptionRow {
+                    name: Some(label),
+                    hash: None,
+                    source: Added(old_time),
+                    stanza_id: Some("old"),
+                },
+            };
+            let state = PollOptionSnapshot {
+                rows: vec![old],
+                selected: vec![7, 9, 7],
+                delivered: vec![9, 7],
+            };
+            let replace = matches!(decision, ReplaceDuplicate(_) | Displace(_));
+            let hidden = if replace { 41 } else { 42 };
+            let pointer = PreviewPointer {
+                id: hidden,
+                sort: 30,
+            };
+            let prior = ChatPreview {
+                display: pointer,
+                last: pointer,
+                last_sticker_annotation_sort_id: 30,
+                sort_timestamp: 300,
+            };
+            db.write(|tx| {
+                assert!(PollCheckpoint::seed(
+                    tx,
+                    chat,
+                    p,
+                    &state,
+                    [(41, None)].into()
+                )?);
+                chat.save(
+                    tx,
+                    None,
+                    prior,
+                    Some(ChatInsert {
+                        restricted: false,
+                        exempt_origin: false,
+                        phone: false,
+                        phone_exception: false,
+                        orphaned_bot: false,
+                        columns_ready: true,
+                    }),
+                )?;
+                Ok(())
+            })
+            .unwrap();
+            let rows = [PreviewRow {
+                id: 33,
+                sort: 20,
+                ..Default::default()
+            }];
+            let input = || IncomingPollOption {
+                cursor: batch.events[0].cursor,
+                child: 42,
+                contributor: 5,
+                option: 8,
+                mode: None,
+                limit_property: Some(limit),
+                displacement_property: 1,
+                prior: Some(prior),
+                query: PreviewQuery {
+                    rows: &rows,
+                    now: 0,
+                    extended: false,
+                    mode_nine_fallback: false,
+                },
+            };
+            let mut wrong = m.key.clone();
+            wrong.id = MessageId::new("other").unwrap();
+            assert!(
+                db.write(|tx| input().apply(tx, chat, &wrong, |_| None))
+                    .is_err()
+            );
+            let abort: Result<()> = db.write(|tx| {
+                assert_eq!(
+                    input().apply(tx, chat, &m.key, |_| None)?.unwrap().0,
+                    decision
+                );
+                Err(crate::Error::Cancelled)
+            });
+            assert!(abort.is_err());
+            assert_eq!(db.read(|tx| chat.read(tx)).unwrap(), Some(prior));
+            let result = db
+                .write(|tx| input().apply(tx, chat, &m.key, |_| Some((200, None))))
+                .unwrap()
+                .unwrap();
+            assert_eq!(result.0, decision);
+            drop(db);
+            let db = store(&dir);
+            assert!(
+                db.write(|tx| input().apply(tx, chat, &m.key, |_| panic!()))
+                    .unwrap()
+                    .is_none()
+            );
+            let saved = db
+                .read(|tx| PollCheckpoint::read(tx, chat, p))
+                .unwrap()
+                .unwrap();
+            let after = saved.snapshot();
+            if decision == Displace(0) {
+                assert_eq!(after.selected, [9]);
+                assert_eq!(after.delivered, [9]);
+                assert_eq!(after.rows[0].id, 8);
+            } else {
+                assert_eq!(after.selected, state.selected);
+                assert_eq!(after.delivered, state.delivered);
+                assert_eq!(after.rows[0].id, 7);
+            }
+            if replace || decision == Insert {
+                let added = after.rows.last().unwrap();
+                assert_eq!(added.child, Some(42));
+                assert_eq!(added.digest, Some(p.digest));
+                assert_eq!(added.option.name, Some(" C "));
+                assert_eq!(added.option.source, Added(123000));
+            } else {
+                assert_eq!(after.rows[0].child, Some(41));
+            }
+            let chat = db.read(|tx| chat.read(tx)).unwrap().unwrap();
+            if decision == Insert {
+                assert_eq!(chat, prior);
+                assert_eq!(after.rows.len(), 2);
+            } else {
+                assert_eq!(after.rows.len(), 1);
+                assert_eq!(saved.modes[&hidden], Some(100));
+                assert_eq!(chat.display.id, 33);
+                assert_eq!(chat.sort_timestamp, 200);
+            }
+        }
+    }
+    #[test]
     fn poll_backfill_resumes_around_live_appends_and_trim() {
         use crate::store::poll::{PollProposals, ProposalBackfill};
         let dir = tempfile::tempdir().unwrap();

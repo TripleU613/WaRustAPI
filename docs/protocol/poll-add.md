@@ -335,3 +335,32 @@ equal-time displacement, missing timestamps, and reduced and capped limits.
 insertion order and 18U.A0F. Own copies remain deferred pending independent
 acknowledgement evidence. **Unknown** live property precedence and ballot
 updates. The result covers indexed history only and does not mutate ballots.
+
+## Incoming option transaction
+
+**Confirmed** on Android 2.26.43.72. [FZp.CwC](apk/2.26.43.72-poll-conflicts/insert-option.txt)
+01e2 and 0338 insert a new option via [16P.A02](apk/2.26.43.72-poll-incoming/insert-option.txt).
+001a..00d8 writes the parent, digest, label, vote total, optional hash,
+contributor, addition time and child row. On capacity replacement CwC 0454
+calls [16P.A0D](apk/2.26.43.72-poll-incoming/remove-option.txt). At 0014
+it delegates to [16P.A01](apk/2.26.43.72-poll-option-writes/delete-option.txt),
+which removes the displaced row and its selected and delivered references.
+By contrast, CwC 03e4 invokes [16P.A0E](apk/2.26.43.72-poll-option-writes/replace-option.txt)
+with a predicate on the existing row ID. References to this ID survive.
+CwC 02ac..02d2 and 035e..038a load the old child before replacement.
+
+**Offline Rust implementation.** Apply retained proposals in journal order
+to a seeded PollCheckpoint. Supply a validated chat and contributor mapping,
+child and reserved option IDs, property inputs, current preview and query rows.
+IncomingPollOption::apply verifies the journal position, generation and full
+message key. Missing time defers. A fresh insertion needs an unused option ID.
+Replacement requires an unambiguous loaded old child. Rejected proposals
+hide the incoming child. The same preview rules as acknowledgement cleanup
+apply. Propagate errors from the transaction to abort. A blinded message-key
+marker prevents replay of completed decisions, including rejected proposals.
+The fixture exercises all five decisions, mismatched keys, forced rollback,
+restart, repeated references and replay.
+
+**Unknown** native transaction boundaries and live observer effects.
+This library call updates checkpoint references. It does not reconstruct
+vote totals, allocate Android row IDs or dispatch automatically from receive.

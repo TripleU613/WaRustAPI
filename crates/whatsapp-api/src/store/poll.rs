@@ -1,4 +1,6 @@
 //! Transactional poll option reconciliation on supplied Android message rows.
+mod incoming;
+pub use incoming::IncomingPollOption;
 mod proposals;
 use super::{
     ProtocolStore, ReadTx, Table, WriteTx,
@@ -153,7 +155,7 @@ impl PollReconciliation<'_> {
         tx: &mut WriteTx<'_>,
         chat: PreviewKey,
         proposal: &PollAddition,
-        mut load: impl FnMut(i64) -> Option<(i64, Option<i32>)>,
+        load: impl FnMut(i64) -> Option<(i64, Option<i32>)>,
     ) -> Result<(PollAckResult, PollChildVisibility)> {
         let key = PollCheckpoint::key(tx.store, chat, proposal)?;
         let Some(stored) = tx.get_json::<PollCheckpoint>(Table::Checkpoints, &key, 1)? else {
@@ -182,29 +184,39 @@ impl PollReconciliation<'_> {
         ) {
             return Ok((result, effect));
         }
-        if tx.get_json::<ChatPreview>(Table::Checkpoints, &chat.key(tx.store)?, 1)? != self.prior {
-            return Err(Error::invalid("poll", "stale chat preview"));
-        }
-        if let Some(prior) = self.prior {
-            let next = match updates {
-                // 0wZ.A0Y 0192..01c2 applies the mode-nine last pointer first,
-                // then the fallback display message. Reason 16 leaves bit 4 clear.
-                [Some(display), Some(last)] if display != last => prior
-                    .hidden_write([None, Some(last)], &mut load)
-                    .and_then(|c| c.hidden_write([Some(display), None], load)),
-                _ => prior.hidden_write(updates, load),
-            };
-            if let Some(next) = next
-                && chat.save(tx, self.prior, next, None)? != PreviewSave::Updated
-            {
-                return Err(Error::invalid("poll", "chat preview update failed"));
-            }
-        }
+        save_preview(tx, chat, self.prior, updates, load)?;
         let checkpoint = PollCheckpoint::capture(&state, views.persisted);
         tx.put_json(Table::Checkpoints, &key, 1, &checkpoint)?;
         Ok((result, effect))
     }
 }
 
+fn save_preview(
+    tx: &mut WriteTx<'_>,
+    chat: PreviewKey,
+    expected: Option<ChatPreview>,
+    updates: [Option<crate::model::preview::PreviewPointer>; 2],
+    mut load: impl FnMut(i64) -> Option<(i64, Option<i32>)>,
+) -> Result<()> {
+    if tx.get_json::<ChatPreview>(Table::Checkpoints, &chat.key(tx.store)?, 1)? != expected {
+        return Err(Error::invalid("poll", "stale chat preview"));
+    }
+    if let Some(prior) = expected {
+        let next = match updates {
+            // 0wZ.A0Y 0192..01c2 applies the mode-nine last pointer first,
+            // then the fallback display message. Reason 16 leaves bit 4 clear.
+            [Some(display), Some(last)] if display != last => prior
+                .hidden_write([None, Some(last)], &mut load)
+                .and_then(|c| c.hidden_write([Some(display), None], load)),
+            _ => prior.hidden_write(updates, load),
+        };
+        if let Some(next) = next
+            && chat.save(tx, expected, next, None)? != PreviewSave::Updated
+        {
+            return Err(Error::invalid("poll", "chat preview update failed"));
+        }
+    }
+    Ok(())
+}
 #[cfg(test)]
 mod tests;

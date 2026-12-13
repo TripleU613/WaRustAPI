@@ -1,0 +1,29 @@
+# APK-derived structural disassembly: LX/16P;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A0D(ZJJ) flags=0x11 registers=9
+  # full signature: LX/16P;->A0D(JJ)Z
+  0000..0004 op=54 iget-object v0, v4, LX/16P;->A05:LX/0Gs;
+  0004..000a op=6e invoke-virtual {v0}, LX/0Gs;->A08()LX/0aq;
+  000a..000c op=0c move-result-object v3
+  000c..0012 op=6e invoke-virtual {v3}, LX/0aq;->A00()LX/1hk;
+  0012..0014 op=0c move-result-object v2
+  0014..001a op=77 invoke-static/range {v3..v8}, LX/16P;->A01(LX/0aq;LX/16P;JJ)Z
+  001a..001c op=0a move-result v0
+  001c..0022 op=6e invoke-virtual {v2}, LX/1hk;->A00()V
+  0022..0028 op=6e invoke-virtual {v2}, LX/1hk;->close()V
+  0028..002e op=6e invoke-virtual {v3}, LX/0aq;->close()V
+  002e..0030 op=0f return v0
+  0030..0032 op=0d move-exception v1
+  0032..0034 op=27 throw v1
+  0034..0036 op=0d move-exception v0
+  0036..003c op=71 invoke-static {v2, v1}, LX/08N;->A00(Ljava/io/Closeable;Ljava/lang/Throwable;)V
+  003c..003e op=27 throw v0
+  003e..0040 op=0d move-exception v1
+  0040..0042 op=27 throw v1
+  0042..0044 op=0d move-exception v0
+  0044..004a op=71 invoke-static {v3, v1}, LX/08N;->A00(Ljava/io/Closeable;Ljava/lang/Throwable;)V
+  004a..004c op=27 throw v0
+.end method

@@ -1,0 +1,24 @@
+{
+  "insert-option": {
+    "class": "LX/16P;",
+    "file": "insert-option.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A02",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/store/poll/incoming.rs"
+    ]
+  },
+  "remove-option": {
+    "class": "LX/16P;",
+    "file": "remove-option.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0D",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/store/poll/incoming.rs"
+    ]
+  }
+}

@@ -1757,6 +1757,13 @@
   },
   "x-library-capabilities": [
     {
+      "symbol": "whatsapp_api::store::poll::IncomingPollOption::apply",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Apply a retained incoming proposal to one seeded poll in a write transaction. Supply cursor, expected MessageKey, chat mapping, child, contributor, option, mode, limit_property, displacement_property, prior preview, query and loaded-message lookup. Returns the option decision and visibility effect, or None on replay. Propagate errors to roll back."
+    },
+    {
       "symbol": "whatsapp_api::model::poll_results::PollAddition::option_limit",
       "x-cli": null,
       "x-transport": ["library"],
