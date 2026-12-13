@@ -1,3 +1,5 @@
+**Progressive image and video metadata (2026-12-12, offline).** Private events validate scan lengths and sidecars, retain optional medium-quality digests, and distinguish video duration from motion-photo timing. [Evidence](docs/protocol/media-display.md#progressive-images-and-video-timing).
+
 **Interactive media annotations (2026-12-12, offline).** Image and video events can preserve private polygons and inert location, channel, reference, music and link data. [Evidence](docs/protocol/media-annotations.md).
 
 **Private media display (2026-12-12, offline).** Attachment events can retain accessibility labels, dimensions, playback flags, document details and bounded thumbnails. [Evidence](docs/protocol/media-display.md).

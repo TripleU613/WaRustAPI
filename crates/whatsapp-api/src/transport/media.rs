@@ -1557,6 +1557,10 @@ mod tests {
         }
         .encode_to_vec();
         // DiL.32. Keep the private label distinct from the caption.
+        // DiL.21 and .22, mixed packed and unpacked lengths.
+        image.extend(nested(21, &[3; 29]));
+        image.extend(nested(22, &[4]));
+        image.extend_from_slice(b"\xb0\x01\x05");
         image.extend(nested(32, b"garden"));
         image.extend(nested(30, b"\x12\x03\x1a\x01X"));
         let key = b"received:15555550100@s.whatsapp.net:COVER";
@@ -1672,6 +1676,9 @@ mod tests {
             assert!(m.media_display.is_none());
         } else {
             let d = m.media_display.as_ref().unwrap();
+            let scans = d.progressive.as_ref().unwrap();
+            assert_eq!(scans.lengths(), &[4, 5]);
+            assert_eq!(scans.first_scan(), (4, &[3; 10]));
             assert_eq!(d.accessibility_label.as_deref(), Some("garden"));
             assert_eq!(d.annotations.len(), 1);
             assert_eq!(format!("{d:?}"), "MediaDisplay([redacted])");

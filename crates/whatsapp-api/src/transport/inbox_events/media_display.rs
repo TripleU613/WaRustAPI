@@ -3,6 +3,8 @@ use super::context::{field, root, unwrap};
 use crate::model::message::{MediaDisplay, MediaKind, MessageContent};
 use prost::Message;
 
+mod scans;
+
 // DiL.dynamicMethod. Optional scalars preserve zero and explicit false.
 #[derive(Message)]
 struct Image {
@@ -16,6 +18,11 @@ struct Image {
 // DiM.dynamicMethod, shared by regular video and video notes.
 #[derive(Message)]
 struct Video {
+    // DiM.dynamicMethod 01a4 and F1B.A05 0368..0398.
+    #[prost(uint32, optional, tag = "28")]
+    external_seconds: Option<u32>,
+    #[prost(uint64, optional, tag = "29")]
+    motion_offset: Option<u64>,
     #[prost(uint32, optional, tag = "5")]
     seconds: Option<u32>,
     #[prost(bool, optional, tag = "8")]
@@ -77,6 +84,7 @@ pub(super) fn decode(payload: &[u8], content: &MessageContent) -> Option<Box<Med
             if i.once {
                 return None;
             }
+            result.progressive = scans::decode(raw).map(Box::new);
             result.width = i.width;
             result.height = i.height;
             32
@@ -89,6 +97,8 @@ pub(super) fn decode(payload: &[u8], content: &MessageContent) -> Option<Box<Med
             result.width = v.width;
             result.height = v.height;
             result.seconds = v.seconds;
+            result.external_video_seconds = v.external_seconds;
+            result.motion_photo_offset_ms = v.motion_offset;
             result.gif_playback = v.gif;
             26
         }
@@ -131,7 +141,7 @@ pub(super) fn decode(payload: &[u8], content: &MessageContent) -> Option<Box<Med
 #[cfg(test)]
 mod tests {
     use super::*;
-    fn nested(tag: u32, b: &[u8]) -> Vec<u8> {
+    pub(super) fn nested(tag: u32, b: &[u8]) -> Vec<u8> {
         let mut out = Vec::new();
         prost::encoding::bytes::encode(tag, &b.to_vec(), &mut out);
         out
@@ -150,6 +160,36 @@ mod tests {
             file_name: None,
             quoted: None,
         }
+    }
+    #[test]
+    fn media_display_timing_is_independent_of_clip_length() {
+        // DiM.28 = explicit zero, .29 = 2^32 milliseconds.
+        let timing = b"\xe0\x01\x00\xe8\x01\x80\x80\x80\x80\x10";
+        for tag in [9, 66] {
+            let d = decode(&nested(tag, timing), &media(MediaKind::Video)).unwrap();
+            assert_eq!(d.seconds, None);
+            assert_eq!(d.external_video_seconds, Some(0));
+            assert_eq!(d.motion_photo_offset_ms, Some(1 << 32));
+            let json = serde_json::to_value(&d).unwrap();
+            assert_eq!(serde_json::from_value::<MediaDisplay>(json).unwrap(), *d);
+            assert!(
+                decode(
+                    &nested(tag, &[timing.as_slice(), b"\xa0\x01\x01"].concat()),
+                    &media(MediaKind::Video)
+                )
+                .is_none()
+            );
+        }
+        assert!(decode(&nested(3, timing), &media(MediaKind::Image)).is_none());
+    }
+    #[test]
+    fn media_display_refuses_only_invalid_scans() {
+        let mut body = nested(32, b"label");
+        body.extend(nested(21, &[1; 20]));
+        body.extend(nested(22, &[1, 0]));
+        let d = decode(&nested(3, &body), &media(MediaKind::Image)).unwrap();
+        assert!(d.progressive.is_none());
+        assert_eq!(d.accessibility_label.as_deref(), Some("label"));
     }
     #[test]
     fn media_display_literal_fields_and_view_once() {

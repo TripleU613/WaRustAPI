@@ -34,3 +34,39 @@ path. Download references and redacted media listings are unchanged.
 Tests use literal wire tags, including explicit zero and false, and reopen
 the encrypted event journal for questions, covers, poll options and both
 spoiler forms. Native rendering and live reception remain unverified.
+
+## Progressive images and video timing
+
+**Confirmed, Android 2.26.43.72.** [DiL.dynamicMethod](apk/2.26.43.72-media-image-ingress/image-descriptor.txt)
+at 0190 and [the field report](apk/2.26.43.72-media-image-ingress/image-fields.txt)
+identify scansSidecar 21, repeated scanLengths 22 and the two medium-quality
+digests 23 and 24. [EwA.A03](apk/2.26.43.72-media-image-ingress/image-projector.txt)
+sets v12 to 2 at 00ee. The branch at 0160..01f8 requires a sidecar and
+2 through 20 positive signed lengths. It divides sidecar size by ten with
+integer division and compares the result to the count. Thus two scans
+accept 20 through 29 bytes. The sum accumulates in a long and must stay
+at or below 2,147,483,647. Failures jump to 0282 and leave the image intact.
+
+EwA calls Cdn at 0206. It independently accepts 32-byte plaintext and
+ciphertext hashes at 020c..0264 and copies the first ten sidecar bytes
+and first length at 0264..0282. Rust retains the raw digests in private
+events and derives the prefix from the validated list. This path uses
+fields 21 and 22 even though separate first-scan fields 18 and 19 exist.
+
+**Confirmed, same build.** [DiM.dynamicMethod](apk/2.26.43.72-media-video-ingress/video-descriptor.txt)
+at 01a4 declares 28 as uint32 and 29 as uint64.
+[F1B.A05](apk/2.26.43.72-media-image-ingress/video-projector.txt)
+uses independent presence bits at 0368..0398 for full external duration
+in seconds and motion-photo presentation offset in milliseconds.
+If clip seconds are absent, 0482..0488 rejoins the timing branch.
+
+**Verified offline.** The scanner accepts packed and unpacked lengths
+in wire order. It stops at the 21st length and checks sidecar size before
+copying. Deserialization rechecks count, sum and sidecar consistency.
+Tests cover signed overflow, malformed packed data, digest lengths,
+old records with no new fields, video notes, explicit zero, offsets above
+32 bits, concealed media and encrypted journal replay.
+
+**Unknown.** Native provider behavior, actual progressive decoding, partial
+downloads and live timing are unverified. The metadata grants no download
+authority and does not change the existing whole-file verification path.

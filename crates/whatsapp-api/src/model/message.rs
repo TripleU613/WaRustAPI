@@ -1092,6 +1092,15 @@ impl std::fmt::Debug for StickerSidecar {
 /// Sender-provided display hints. Independent of the download selector and media verification.
 #[derive(Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
 pub struct MediaDisplay {
+    /// Validated progressive image declarations.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub progressive: Option<Box<super::progressive::ProgressiveImage>>,
+    /// Duration of the complete externally shared video in seconds.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub external_video_seconds: Option<u32>,
+    /// Presentation offset in milliseconds for a motion photo.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub motion_photo_offset_ms: Option<u64>,
     /// Ordered, inert Android annotations on this image or video.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub annotations: Vec<super::annotation::Annotation>,

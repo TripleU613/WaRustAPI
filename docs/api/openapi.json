@@ -8049,6 +8049,77 @@
               "thumbnail"
             ],
             "properties": {
+              "progressive": {
+                "type": "object",
+                "required": [
+                  "lengths",
+                  "sidecar",
+                  "mid_quality_sha256",
+                  "mid_quality_encrypted_sha256"
+                ],
+                "properties": {
+                  "lengths": {
+                    "type": "array",
+                    "minItems": 2,
+                    "maxItems": 20,
+                    "items": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 2147483647
+                    }
+                  },
+                  "sidecar": {
+                    "type": "array",
+                    "minItems": 20,
+                    "maxItems": 209,
+                    "items": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 255
+                    }
+                  },
+                  "mid_quality_sha256": {
+                    "type": [
+                      "array",
+                      "null"
+                    ],
+                    "minItems": 32,
+                    "maxItems": 32,
+                    "items": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 255
+                    }
+                  },
+                  "mid_quality_encrypted_sha256": {
+                    "type": [
+                      "array",
+                      "null"
+                    ],
+                    "minItems": 32,
+                    "maxItems": 32,
+                    "items": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 255
+                    }
+                  }
+                },
+                "additionalProperties": false,
+                "description": "Private image declarations only. Sum of lengths must fit signed int32. The integer quotient of sidecar length divided by ten equals the scan count. Digests are sender claims."
+              },
+              "external_video_seconds": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 4294967295,
+                "description": "Full externally shared video duration in seconds."
+              },
+              "motion_photo_offset_ms": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 18446744073709551615,
+                "description": "Motion photo presentation offset in milliseconds."
+              },
               "annotations": {
                 "type": "array",
                 "maxItems": 64,
