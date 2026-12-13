@@ -7943,6 +7943,11 @@
               "response"
             ],
             "properties": {
+              "original_post_id": {
+                "type": "string",
+                "pattern": "^[0-9A-F]{32}$",
+                "description": "Base wire ID of a unique locally saved, server-acknowledged status posted by this account. Mutually exclusive with original_event_id."
+              },
               "original_event_id": {
                 "type": "string",
                 "pattern": "^[0-9a-f]{32}$",
@@ -8109,6 +8114,11 @@
               "thumbnail"
             ],
             "properties": {
+              "original_post_id": {
+                "type": "string",
+                "pattern": "^[0-9A-F]{32}$",
+                "description": "Base wire ID of a unique locally saved, server-acknowledged status posted by this account. Mutually exclusive with original_event_id."
+              },
               "original_event_id": {
                 "type": "string",
                 "pattern": "^[0-9a-f]{32}$",

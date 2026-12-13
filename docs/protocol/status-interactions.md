@@ -144,4 +144,4 @@ alias and reopening the journal.
 
 **Unknown.** Live behavior, native cache invalidation after number changes,
 fallback settings and full local presentation. The saved association is
-historical evidence. Own statuses remain unlinked.
+historical evidence. See [own status lookup](status-notifications.md#own-status-lookup) for posts from this account.

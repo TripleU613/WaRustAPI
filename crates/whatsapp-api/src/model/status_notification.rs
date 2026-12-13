@@ -39,6 +39,9 @@ pub struct StatusNotification {
     /// Local journal counterpart of Android 1fD.A03 when the original is available.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub original_event_id: Option<super::ids::EventId>,
+    /// Base wire ID of a matching acknowledged status posted by this account.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub original_post_id: Option<MessageId>,
     /// Relationship reported in this notification.
     pub kind: StatusNotificationKind,
     /// Earlier status.
@@ -85,6 +88,9 @@ pub struct QuotedStatusAnswer {
     /// Matching incoming status journal event at projection time, when available.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub original_event_id: Option<super::ids::EventId>,
+    /// Base wire ID of a matching acknowledged status posted by this account.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub original_post_id: Option<MessageId>,
     /// Original status under the quoting sender, distinct from the reply target.
     pub original: StatusReference,
     /// Sender-provided answer, possibly empty.

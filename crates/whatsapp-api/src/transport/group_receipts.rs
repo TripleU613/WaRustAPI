@@ -37,7 +37,7 @@ fn actor(jid: &Jid) -> bool {
         && jid.agent == 0
         && matches!(jid.kind, JidKind::Plain | JidKind::AgentDevice)
 }
-fn decode_wire(bytes: &[u8]) -> Result<Node> {
+pub(super) fn decode_wire(bytes: &[u8]) -> Result<Node> {
     let limits = Limits::default();
     let raw = crate::binary::unpack_frame_payload(bytes, &limits)
         .map_err(|_| invalid("invalid saved group receipt wire"))?;

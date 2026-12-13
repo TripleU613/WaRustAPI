@@ -40,6 +40,7 @@ pub(super) fn decode(raw: &[u8], incoming: Option<&Jid>) -> Option<Box<QuotedSta
     }
     Some(Box::new(QuotedStatusAnswer {
         original_event_id: None,
+        original_post_id: None,
         original: StatusReference {
             id: MessageId::new(key.id).ok()?,
             from_account: Some(incoming.is_none()),
@@ -62,6 +63,7 @@ pub(super) fn apply_policy(
     resolve_ownership(tx, message, payload, own)?;
     if let Some(answer) = &mut message.quoted_status {
         answer.original_event_id = lookup::original_event(tx, &answer.original)?;
+        answer.original_post_id = lookup::own_post(tx, &answer.original)?;
     }
     Ok(())
 }
@@ -128,6 +130,7 @@ fn alternate(
     };
     Some(Box::new(QuotedStatusAnswer {
         original_event_id: None,
+        original_post_id: None,
         original: StatusReference {
             id: MessageId::new(key.id).ok()?,
             from_account: Some(from_account),

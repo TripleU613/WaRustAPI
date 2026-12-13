@@ -78,6 +78,86 @@ pub(in crate::transport::inbox_events) fn original_event(
     Ok(serde_json::from_value(marker["event_id"].clone()).ok())
 }
 
+// Android 2.26.43.72 FOp.CR7 00dc..00f8 uses the self sender for
+// account-owned keys. The comparison CLI stores these posts under a private
+// request key, with no incoming journal row. Never return that private key.
+pub(in crate::transport::inbox_events) fn own_post(
+    tx: &WriteTx<'_>,
+    original: &StatusReference,
+) -> Result<Option<crate::model::ids::MessageId>> {
+    use crate::transport::{group_receipts, receipts};
+    if original.from_account != Some(true) {
+        return Ok(None);
+    }
+    let id = base_id(original.id.as_str());
+    // messaging::new_message_id emits exactly 16 bytes in uppercase hex.
+    if id.len() != 32
+        || !id
+            .bytes()
+            .all(|b| b.is_ascii_hexdigit() && !b.is_ascii_lowercase())
+    {
+        return Ok(None);
+    }
+    // Ignore large wire and device arrays on unrelated sends.
+    #[derive(serde::Deserialize)]
+    struct Header {
+        wire_id: Option<String>,
+        chat: Option<String>,
+        status: Option<String>,
+    }
+    #[derive(serde::Deserialize)]
+    struct Frame {
+        wire: Option<Vec<u8>>,
+    }
+    let mut cursor = None;
+    let mut found = false;
+    loop {
+        let page = tx.checkpoint_keys_after(b"message:", cursor.as_deref(), 256)?;
+        if page.is_empty() {
+            break;
+        }
+        cursor = page.last().cloned();
+        for key in page {
+            if !key.ends_with(b":send") {
+                continue;
+            }
+            let Some(bytes) = tx.get(Table::Checkpoints, &key, 1)? else {
+                continue;
+            };
+            let Ok(header) = serde_json::from_slice::<Header>(&bytes) else {
+                continue;
+            };
+            if header.wire_id.as_deref() != Some(id)
+                || header.chat.as_deref() != Some("status@broadcast")
+            {
+                continue;
+            }
+            if found || header.status.as_deref() != Some("server_acknowledged") {
+                return Ok(None);
+            }
+            let Some(node) = serde_json::from_slice::<Frame>(&bytes)
+                .ok()
+                .and_then(|frame| frame.wire)
+                .and_then(|wire| group_receipts::decode_wire(&wire).ok())
+            else {
+                return Ok(None);
+            };
+            if node.description != "message"
+                || node.get_attr("id").and_then(|v| v.as_text()) != Some(id)
+                || receipts::jid(&node, "to").is_none_or(|j| j.to_string() != "status@broadcast")
+            {
+                return Ok(None);
+            }
+            found = true;
+        }
+    }
+    if found {
+        Ok(Some(crate::model::ids::MessageId::new(id)?))
+    } else {
+        Ok(None)
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -95,6 +175,87 @@ mod tests {
         },
     };
     use prost::Message;
+    #[test]
+    fn status_quote_own_post_requires_unique_acknowledged_status_route() {
+        use crate::{binary::Node, model::ids::MessageId};
+        let dir = tempfile::tempdir().unwrap();
+        let store = ProtocolStore::open(OpenOptions {
+            path: dir.path().join("sent.redb"),
+            account_id: AccountId::new("test").unwrap(),
+            key_source: std::sync::Arc::new(StaticKeySource::new(MasterKey::from_bytes([3; 32]))),
+            create: true,
+        })
+        .unwrap();
+        let id = "0123456789ABCDEF0123456789ABCDEF";
+        let mut original = StatusReference {
+            id: MessageId::new(format!("{id}__part__2")).unwrap(),
+            from_account: Some(true),
+            participant: None,
+        };
+        let chat = "status@broadcast";
+        let ack = "server_acknowledged";
+        let row = |status: &str, to: &str, wire_id: &str| {
+            let node = Node::new("message")
+                .attr("to", to.to_owned())
+                .attr("id", wire_id.to_owned());
+            let wire = Encoder::new(TokenDictionary::comparison_2_26_37_71())
+                .encode(&node)
+                .unwrap();
+            serde_json::json!({"wire_id":id,"chat":chat,"status":status,"wire":wire})
+        };
+        store
+            .write(|tx| {
+                for i in 0..260 {
+                    tx.put_json(
+                        Table::Checkpoints,
+                        format!("message:{i}:send").as_bytes(),
+                        1,
+                        &serde_json::json!({"wire_id":"other"}),
+                    )?;
+                }
+                let key = b"message:private:send";
+                for saved in [
+                    row("outcome_unknown", chat, id),
+                    row("server_refused", chat, id),
+                    row(ack, "123@g.us", id),
+                    row(ack, chat, "other"),
+                ] {
+                    tx.put_json(Table::Checkpoints, key, 1, &saved)?;
+                    assert!(own_post(tx, &original)?.is_none());
+                }
+                let saved = row(ack, chat, id);
+                tx.put_json(Table::Checkpoints, key, 1, &saved)?;
+                assert_eq!(own_post(tx, &original)?.unwrap().as_str(), id);
+                use crate::model::{
+                    message::MessageContent,
+                    status_notification::{StatusNotification, StatusNotificationKind},
+                };
+                let mut content =
+                    MessageContent::StatusNotification(Box::new(StatusNotification {
+                        original_event_id: None,
+                        original_post_id: None,
+                        kind: StatusNotificationKind::Reshare,
+                        original: original.clone(),
+                        response: original.clone(),
+                    }));
+                crate::transport::inbox_events::status_notification::enrich(tx, &mut content)?;
+                let json = serde_json::to_value(content).unwrap();
+                let notice = &json["StatusNotification"];
+                assert_eq!(notice["original_post_id"], id);
+                assert!(notice.get("original_event_id").is_none());
+                assert!(!json.to_string().contains("private"));
+                for owner in [Some(false), None] {
+                    original.from_account = owner;
+                    assert!(own_post(tx, &original)?.is_none());
+                }
+                original.from_account = Some(true);
+                tx.put_json(Table::Checkpoints, b"message:second:send", 1, &saved)?;
+                assert!(own_post(tx, &original)?.is_none());
+                Ok(())
+            })
+            .unwrap();
+    }
+
     #[test]
     fn status_quote_part_key() {
         assert_eq!(base_id("id__part__2__part__3"), "id");

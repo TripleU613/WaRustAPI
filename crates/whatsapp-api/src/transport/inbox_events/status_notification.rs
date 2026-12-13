@@ -75,6 +75,7 @@ pub(super) fn decode(
     Some(MessageContent::StatusNotification(Box::new(
         StatusNotification {
             original_event_id: None,
+            original_post_id: None,
             kind,
             original: reference(n.original?, actor, own)?,
             response: reference(n.response?, actor, own)?,
@@ -90,6 +91,7 @@ pub(super) fn enrich(
     if let MessageContent::StatusNotification(notice) = content {
         notice.original_event_id =
             super::status_quote::lookup::original_event(tx, &notice.original)?;
+        notice.original_post_id = super::status_quote::lookup::own_post(tx, &notice.original)?;
     }
     Ok(())
 }
