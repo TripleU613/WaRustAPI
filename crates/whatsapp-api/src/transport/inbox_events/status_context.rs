@@ -94,6 +94,95 @@ mod tests {
         nested(6, &[b"\x0a\x01X".as_slice(), &nested(17, ctx)].concat())
     }
     #[test]
+    fn status_audience_writer_round_trips_independent_settings() {
+        use crate::{
+            binary::Node,
+            model::ids::AccountId,
+            store::{MasterKey, OpenOptions, ProtocolStore, StaticKeySource},
+            transport::{
+                abprops, actions,
+                group_send::{status_post_payload, status_text_payload},
+                messaging::StatusPost,
+            },
+        };
+        let dir = tempfile::tempdir().unwrap();
+        let store = ProtocolStore::open(OpenOptions {
+            path: dir.path().join("writer.redb"),
+            account_id: AccountId::new("test").unwrap(),
+            key_source: std::sync::Arc::new(StaticKeySource::new(MasterKey::from_bytes([3; 32]))),
+            create: true,
+        })
+        .unwrap();
+        let mut post: StatusPost =
+            serde_json::from_value(serde_json::json!({"text":"X","audience":["3@lid"]})).unwrap();
+        let recipients = post.recipients().unwrap();
+        assert_eq!(
+            status_post_payload(&store, &post).unwrap(),
+            status_text_payload("X", &post.style().unwrap()).unwrap()
+        );
+        post.ranking_version = Some(0);
+        assert_eq!(
+            status_post_payload(&store, &post).unwrap(),
+            body(b"\xe0\x03\x00")
+        );
+        post.list_metadata = Some(serde_json::from_str("{}").unwrap());
+        assert!(status_post_payload(&store, &post).is_err());
+        let id = abprops::queue(&store).unwrap();
+        actions::reserve_pending(&store).unwrap();
+        let prop = Node::new("prop")
+            .attr("config_code", "19074")
+            .attr("config_value", "1");
+        let props = Node::new("props").attr("hash", "h").children(vec![prop]);
+        assert!(
+            actions::record_reply(
+                &store,
+                &Node::new("iq")
+                    .attr("type", "result")
+                    .attr("id", id)
+                    .children(vec![props])
+            )
+            .unwrap()
+        );
+        for (name, emoji, kind) in [
+            ("", "", StatusAudienceKind::CloseFriends),
+            ("", "E", StatusAudienceKind::CloseFriends),
+            ("N", "E", StatusAudienceKind::CustomList),
+            (" ", "", StatusAudienceKind::CustomList),
+        ] {
+            post.list_metadata = Some(
+                serde_json::from_value(serde_json::json!({"name":name,"emoji":emoji})).unwrap(),
+            );
+            let raw = status_post_payload(&store, &post).unwrap();
+            if name == "N" {
+                assert_eq!(
+                    raw,
+                    body(b"\xe0\x03\x00\xaa\x04\x08\x08\x02\x12\x01N\x1a\x01E")
+                );
+            }
+            let SyncEvent::NewMessage(m) = event(
+                b"fixture",
+                &group_node().attr("from", "status@broadcast"),
+                &raw,
+            ) else {
+                panic!()
+            };
+            let context = m.status_context.unwrap();
+            assert_eq!(context.ranking_version, Some(0));
+            let audience = context.audience.unwrap();
+            assert_eq!(audience.kind, kind);
+            assert_eq!(
+                audience.list_name.as_deref(),
+                (!name.is_empty()).then_some(name)
+            );
+            assert_eq!(
+                audience.list_emoji.as_deref(),
+                (!emoji.is_empty()).then_some(emoji)
+            );
+            assert_eq!(post.recipients().unwrap(), recipients);
+        }
+    }
+
+    #[test]
     fn status_audience_uses_settled_list_setting_at_publication() {
         use crate::{
             binary::Node,

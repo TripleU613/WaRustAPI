@@ -30,7 +30,7 @@ context directly. Ordinary chats still reject the extra layout. Tests
 cover field order, selection, forwarding, reshare overrides, quoted
 questions, private JSON replay and suppression on spoilers.
 
-**Unknown.** Organization-specific display, runtime gate values, outbound
+**Unknown.** Organization-specific display, runtime gate values, other outbound
 status construction and live behavior remain unverified.
 
 ## List metadata setting
@@ -55,3 +55,31 @@ decision follows from it.
 
 **Unknown.** Live property precedence, organization-specific handling and
 the final Android display.
+
+## Text status writer
+
+**Confirmed, Android 2.26.43.72.** [F2d.A05](apk/2.26.43.72-status-list-writer/status-list-writer.txt)
+06a4..06cc writes a present ranking version independently. At 06cc..06f6
+type 4 or [AQc.A0H](apk/2.26.43.72-status-list-writer/status-list-eligible.txt)
+leads to property 0x4a82 (19074). The [08Y.A0M map](apk/2.26.43.72-status-audience/audience-default.txt)
+sets it to false at 1214..1226. With the setting enabled, 0716..0796
+initializes [the category](apk/2.26.43.72-status-list-writer/status-list-kind.txt)
+to Close Friends. For an [available record](apk/2.26.43.72-status-list-writer/status-list-local.txt),
+[9zJ](apk/2.26.43.72-status-list-writer/status-list-fields.txt) stores
+name in A02 and emoji in A00. Only a nonempty [name](apk/2.26.43.72-status-list-writer/status-list-name.txt)
+switches to Custom List. Emoji is independent. With no local record,
+0cca..0d12 checks 0x469d before consulting string settings 0x5f83 and 0x5f84.
+
+**Inferred mapping, offline.** The private JSON status object for
+`lab-transport --message` accepts optional `ranking_version` and
+`list_metadata` on text posts. For example, `"list_metadata":{"name":"Team","emoji":"🏃"}`
+requests a Custom List label. An empty object requests Close Friends.
+An explicit object represents an eligible local record. The encoder refuses
+the label unless settled property 19074 equals one. Only the existing
+`audience` selects recipients. These fields are visible to recipients.
+The regression checks unchanged plain bytes, explicit zero, disabled
+settings, emoji-only and whitespace names, exact encoded fields and
+decoding through the incoming status reader.
+
+**Unknown.** Native list selection, fallback string settings, poster ID
+generation and live acceptance. Rust does not infer a list from recipients.

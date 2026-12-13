@@ -1,0 +1,80 @@
+{
+  "status-list-eligible": {
+    "class": "LX/AQc;",
+    "file": "status-list-eligible.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0H",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/group_send.rs",
+      "crates/whatsapp-api/src/transport/messaging.rs"
+    ]
+  },
+  "status-list-fields": {
+    "class": "LX/9zJ;",
+    "file": "status-list-fields.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "<init>",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/group_send.rs",
+      "crates/whatsapp-api/src/transport/messaging.rs"
+    ]
+  },
+  "status-list-kind": {
+    "class": "LX/DVn;",
+    "file": "status-list-kind.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A00",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/group_send.rs",
+      "crates/whatsapp-api/src/transport/messaging.rs"
+    ]
+  },
+  "status-list-local": {
+    "class": "LX/AQc;",
+    "file": "status-list-local.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A04",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/group_send.rs",
+      "crates/whatsapp-api/src/transport/messaging.rs"
+    ]
+  },
+  "status-list-name": {
+    "class": "LX/DVn;",
+    "file": "status-list-name.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A01",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/group_send.rs",
+      "crates/whatsapp-api/src/transport/messaging.rs"
+    ]
+  },
+  "status-list-writer": {
+    "class": "LX/F2d;",
+    "file": "status-list-writer.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A05",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/group_send.rs",
+      "crates/whatsapp-api/src/transport/messaging.rs"
+    ]
+  }
+}

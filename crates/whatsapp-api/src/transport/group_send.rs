@@ -170,10 +170,69 @@ fn decode_own_lid(legacy: Option<Vec<u8>>, login: Option<Vec<u8>>) -> Result<Opt
 /// With no styling this is still an `extendedTextMessage` rather than a bare
 /// `conversation`, which is what a status post is.
 pub fn status_text_payload(text: &str, style: &super::quotes::TextStyle) -> Result<Vec<u8>> {
+    encode_status(text, style, None, None)
+}
+
+/// Encode a private text status using settled Android list metadata settings.
+/// The audience is selected separately by the caller.
+pub fn status_post_payload(
+    store: &ProtocolStore,
+    post: &super::messaging::StatusPost,
+) -> Result<Vec<u8>> {
+    // Android 2.26.43.72 F2d.A05 06e6..06f6, packaged false in 08Y.A0M.
+    if post.list_metadata.is_some() && super::abprops::property_value(store, 0x4a82)? != Some(1) {
+        return Err(invalid(
+            "status list metadata requires enabled property 19074",
+        ));
+    }
+    encode_status(
+        &post.text,
+        &post.style()?,
+        post.ranking_version,
+        post.list_metadata.as_ref(),
+    )
+}
+
+fn encode_status(
+    text: &str,
+    style: &super::quotes::TextStyle,
+    ranking_version: Option<i32>,
+    list: Option<&super::messaging::StatusListMetadata>,
+) -> Result<Vec<u8>> {
     use prost::Message as _;
     if text.is_empty() || text.len() > 4096 {
         return Err(invalid("a status text is 1..=4096 bytes"));
     }
+    // DiB and DeO.dynamicMethod, 2.26.43.72. F2d.A05 starts at
+    // CLOSE_FRIENDS and changes to CUSTOM_LIST only on a nonempty name.
+    #[derive(prost::Message)]
+    struct Audience {
+        #[prost(int32, tag = "1")]
+        kind: i32,
+        #[prost(string, optional, tag = "2")]
+        name: Option<String>,
+        #[prost(string, optional, tag = "3")]
+        emoji: Option<String>,
+    }
+    #[derive(prost::Message)]
+    struct Context {
+        #[prost(int32, optional, tag = "60")]
+        ranking_version: Option<i32>,
+        #[prost(message, optional, tag = "69")]
+        audience: Option<Audience>,
+    }
+    let audience = list.map(|label| {
+        let name = label.name.clone().filter(|s| !s.is_empty());
+        Audience {
+            kind: if name.is_some() { 2 } else { 1 },
+            name,
+            emoji: label.emoji.clone().filter(|s| !s.is_empty()),
+        }
+    });
+    let context = (ranking_version.is_some() || audience.is_some()).then_some(Context {
+        ranking_version,
+        audience,
+    });
     #[derive(prost::Message)]
     struct Extended {
         #[prost(string, optional, tag = "1")]
@@ -184,6 +243,9 @@ pub fn status_text_payload(text: &str, style: &super::quotes::TextStyle) -> Resu
         background_argb: Option<u32>,
         #[prost(int32, optional, tag = "9")]
         font: Option<i32>,
+        // Extended text contextInfo (F2g.A05).
+        #[prost(message, optional, tag = "17")]
+        context: Option<Context>,
     }
     #[derive(prost::Message)]
     struct WithExtended {
@@ -199,6 +261,7 @@ pub fn status_text_payload(text: &str, style: &super::quotes::TextStyle) -> Resu
             text_argb: style.text_argb,
             background_argb: style.background_argb,
             font: style.font.map(|f| f as i32),
+            context,
         }),
     }
     .encode_to_vec())

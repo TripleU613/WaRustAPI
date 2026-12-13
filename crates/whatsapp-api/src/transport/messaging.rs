@@ -123,6 +123,12 @@ impl QuotedTarget {
 /// entitled to see something.
 #[derive(Clone, serde::Serialize, serde::Deserialize)]
 pub struct StatusPost {
+    /// Optional Android ranking version for a text status.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub ranking_version: Option<i32>,
+    /// Optional recipient-visible list label for text. Never selects recipients.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub list_metadata: Option<StatusListMetadata>,
     /// Status text.
     pub text: zeroize::Zeroizing<String>,
     /// Identities allowed to see it (phone-number or LID form).
@@ -136,6 +142,21 @@ pub struct StatusPost {
     /// Text colour as ARGB hex, with or without a leading `#`.
     #[serde(default)]
     pub text_color: Option<String>,
+}
+
+/// Android 2.26.43.72 9zJ name and emoji for an explicitly selected list.
+#[derive(Clone, serde::Serialize, serde::Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct StatusListMetadata {
+    /// Nonempty selects Custom List. Otherwise Close Friends.
+    pub name: Option<String>,
+    /// Optional emoji independent of the name.
+    pub emoji: Option<String>,
+}
+impl std::fmt::Debug for StatusListMetadata {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str("StatusListMetadata(<redacted>)")
+    }
 }
 
 impl std::fmt::Debug for StatusPost {
@@ -250,6 +271,12 @@ impl MessageRequest {
             // An image status replaces the text rather than captioning it;
             // carrying both would silently drop one of them.
             if value.image.is_some() {
+                if status.list_metadata.is_some() || status.ranking_version.is_some() {
+                    return Err(crate::Error::invalid(
+                        "status",
+                        "list metadata and ranking require a text status",
+                    ));
+                }
                 if !status.text.is_empty() {
                     return Err(crate::Error::invalid(
                         "message",

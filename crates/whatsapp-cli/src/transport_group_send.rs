@@ -198,6 +198,15 @@ pub(super) async fn send(
     let status = message.status.clone();
     if let Some(status) = &status {
         let audience = status.recipients()?;
+        // An uploaded image is already a complete `Message.imageMessage`, so a
+        // picture status is the text payload swapped for that one.
+        let (payload, content) = match media_payload {
+            Some(bytes) => (bytes.to_vec(), StanzaContent::Media("image")),
+            None => (
+                group_send::status_post_payload(store, status)?,
+                StanzaContent::Text,
+            ),
+        };
         fetch_devices(store, channel, &own, &audience).await?;
         let plan = group_send::plan_status(store, &own, &audience)?;
         println!(
@@ -211,15 +220,6 @@ pub(super) async fn send(
                 "some of the audience have no device list; they would silently not see this status",
             ));
         }
-        // An uploaded image is already a complete `Message.imageMessage`, so a
-        // picture status is the text payload swapped for that one.
-        let (payload, content) = match media_payload {
-            Some(bytes) => (bytes.to_vec(), StanzaContent::Media("image")),
-            None => (
-                group_send::status_text_payload(&status.text, &status.style()?)?,
-                StanzaContent::Text,
-            ),
-        };
         return transmit(
             store,
             account,

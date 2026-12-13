@@ -10795,6 +10795,34 @@
             },
             "description": "Identities allowed to see it (phone-number or LID form). Explicit because a status has no membership list and this client does not sync the account's status privacy list — this is WhatsApp's \"share with only…\"."
           },
+          "ranking_version": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Optional text status ranking version. Explicit zero is encoded.",
+            "x-cli": "lab-transport --login --message <PRIVATE_JSON>",
+            "x-transport": ["cli"],
+            "x-library": "whatsapp_api::transport::group_send::status_post_payload",
+            "x-live": true
+          },
+          "list_metadata": {
+            "type": "object",
+            "additionalProperties": false,
+            "description": "Text status label requiring settled property 19074 equal to one. An empty object selects Close Friends. The audience array alone determines recipients.",
+            "properties": {
+              "name": {
+                "type": ["string", "null"],
+                "description": "A nonempty name selects Custom List."
+              },
+              "emoji": {
+                "type": ["string", "null"],
+                "description": "Optional nonempty emoji independent of the list name."
+              }
+            },
+            "x-cli": "lab-transport --login --message <PRIVATE_JSON>",
+            "x-transport": ["cli"],
+            "x-library": "whatsapp_api::transport::group_send::status_post_payload",
+            "x-live": true
+          },
           "font": {
             "type": "integer",
             "minimum": 0,
