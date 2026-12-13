@@ -49,7 +49,7 @@ store inspections ([HTTP API parity](#http-api-parity)). Every other operation i
 
 | Feature | State | CLI | Evidence | Blockers / next |
 |---|---|---|---|---|
-| Location requests and cancellations | requests, direct cancellation claims and own copies offline | `events` | [location](protocol/location.md#requests-and-cancellations) | Parent resolution, sending and handset behavior |
+| Location requests and cancellations | requests, direct cancellation keys and own copies offline | `events` | [location](protocol/location.md#requests-and-cancellations) | Stored parent matching, sending and handset behavior |
 | Live-location snapshots | direct, group and held own-device receive offline | `events` | [location](protocol/location.md#live-location-snapshots) | Session expiry, update ordering, sending and handset behavior |
 | Static map pins with signature-checked previews | direct, group and held own-device receive offline | `events` | [location](protocol/location.md) | Live receive, native preview classifier, sending and live updates |
 | Shared contact cards and bundles | direct, group and held own-device receive offline | `events` | [contact cards](protocol/contact-cards.md) | Live receive and sync, sending |

@@ -1694,6 +1694,9 @@ pub(super) fn own_device_message(
     };
     message.key.direction = Direction::Outgoing;
     message.key.sender = None;
+    if let MessageContent::LocationRequestCancelled(c) = &mut message.content {
+        location_request::resolve(c, &message.key.chat, message.key.direction);
+    }
     Ok(Some(SyncEvent::NewMessage(message)))
 }
 

@@ -139,6 +139,106 @@
       "crates/whatsapp-api/src/model/message.rs"
     ]
   },
+  "location-target-construct": {
+    "class": "LX/DBf;",
+    "file": "target-construct.txt",
+    "method_filter": "A0P",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/location_request.rs",
+      "crates/whatsapp-api/src/model/message.rs"
+    ]
+  },
+  "location-target-group": {
+    "class": "LX/0Dn;",
+    "file": "target-group.txt",
+    "method_filter": "A0l",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/location_request.rs",
+      "crates/whatsapp-api/src/model/message.rs"
+    ]
+  },
+  "location-target-key": {
+    "class": "LX/1dW;",
+    "file": "target-key.txt",
+    "method_filter": "<init>",
+    "methods": 2,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/location_request.rs",
+      "crates/whatsapp-api/src/model/message.rs"
+    ]
+  },
+  "location-target-name": {
+    "class": "LX/2p4;",
+    "file": "target-name.txt",
+    "method_filter": "<init>",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/location_request.rs",
+      "crates/whatsapp-api/src/model/message.rs"
+    ]
+  },
+  "location-target-predicate": {
+    "class": "LX/0Dn;",
+    "file": "target-predicate.txt",
+    "method_filter": "A0V",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/location_request.rs",
+      "crates/whatsapp-api/src/model/message.rs"
+    ]
+  },
+  "location-target-resolve": {
+    "class": "LX/DxC;",
+    "file": "target-resolve.txt",
+    "method_filter": "A00",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/location_request.rs",
+      "crates/whatsapp-api/src/model/message.rs"
+    ]
+  },
+  "location-target-server": {
+    "class": "LX/2p4;",
+    "file": "target-server.txt",
+    "method_filter": "getServer",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/location_request.rs",
+      "crates/whatsapp-api/src/model/message.rs"
+    ]
+  },
+  "location-target-singleton": {
+    "class": "LX/2p4;",
+    "file": "target-singleton.txt",
+    "method_filter": "<clinit>",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/location_request.rs",
+      "crates/whatsapp-api/src/model/message.rs"
+    ]
+  },
+  "location-target-status": {
+    "class": "LX/2p4;",
+    "file": "target-status.txt",
+    "method_filter": "A00",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/location_request.rs",
+      "crates/whatsapp-api/src/model/message.rs"
+    ]
+  },
+  "location-target-type": {
+    "class": "LX/0Dn;",
+    "file": "target-type.txt",
+    "method_filter": "A0h",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/location_request.rs",
+      "crates/whatsapp-api/src/model/message.rs"
+    ]
+  },
   "location-thumbnail-prefix": {
     "class": "Lcom/whatsapp/infra/attachment/E2EThumbnailValidator;",
     "file": "prefix.txt",

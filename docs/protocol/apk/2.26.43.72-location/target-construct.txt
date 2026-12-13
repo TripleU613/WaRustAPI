@@ -1,0 +1,11 @@
+# class: LX/DBf;
+# extends: Ljava/lang/Object;
+
+.method public A0P(LLLZ)  # .registers 5
+    # full signature: LX/DBf;->A0P(LX/0DY;LX/DiT;Z)LX/1dW;
+    0000..0004  iget-object  v1, v3, LX/DiT;->id_:Ljava/lang/String;
+    0004..000a  invoke-static  {v1}, LX/00l;->A05(Ljava/lang/Object;)V
+    000a..000e  new-instance  v0, LX/1dW;
+    000e..0014  invoke-direct  {v0, v2, v1, v4}, LX/1dW;-><init>(LX/0DY;Ljava/lang/String;Z)V
+    0014..0016  return-object  v0
+.end method

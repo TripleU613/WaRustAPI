@@ -6691,7 +6691,7 @@ mod tests {
             ("ASK-MAP", b"\xc2\x08\x00", Some("request")),
             (
                 "CANCEL-MAP",
-                b"\xd2\x08\x0f\x0a\x09\x1a\x07ASK-MAP\x10\x01\x18\x00",
+                b"\xd2\x08\x11\x0a\x0b\x10\x01\x1a\x07ASK-MAP\x10\x01\x18\x00",
                 Some("cancel"),
             ),
             ("ONE-CARD", b"\x22\x06\x82\x01\x03abc", Some("vcard")),
@@ -6765,6 +6765,11 @@ mod tests {
                 MessageContent::LocationRequestCancelled(c) => {
                     assert_eq!(kind, "cancel");
                     assert_eq!(c.id.as_str(), "ASK-MAP");
+                    let target = c.target.as_deref().unwrap();
+                    assert_eq!(target.chat, card.key.chat);
+                    assert_eq!(target.direction, Direction::Outgoing);
+                    assert_eq!(target.id, c.id);
+                    assert!(target.sender.is_none());
                 }
                 MessageContent::LiveLocation { snapshot, .. } => {
                     assert_eq!(kind, "live_location");

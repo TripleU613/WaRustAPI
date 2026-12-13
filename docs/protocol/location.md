@@ -130,5 +130,41 @@ forms and duplicate suppression.
 
 **Inferred and unknown.** Shared quote and expiry handling and Exh.A01
 own-copy unwrapping follow the common projection paths. Fixture media
-labels are synthetic. Native JID subtype equivalence, DxC.A00 target
-resolution, request lifecycle and live handset behavior remain unverified.
+labels are synthetic. Native JID subtype equivalence, participant
+attribution, request lifecycle and live handset behavior remain unverified.
+
+## Cancellation target keys
+
+**Confirmed static, APK 2.26.43.72.** [FPZ.CR7](apk/2.26.43.72-location/request-cancel.txt)
+passes the envelope key, the supplied DiT key and two false flags to
+[DxC.A00](apk/2.26.43.72-location/target-resolve.txt) at 00da.
+DxC at 0016..002e and 00b4..00bc selects the envelope chat unless
+[2p4.A00](apk/2.26.43.72-location/target-status.txt) recognizes the
+[status singleton](apk/2.26.43.72-location/target-singleton.txt).
+Its [user](apk/2.26.43.72-location/target-name.txt) and
+[server](apk/2.26.43.72-location/target-server.txt) give status@broadcast.
+
+For a synchronized sender's own envelope, the branch at 0032 reaches
+00ac and copies DiT.fromMe unchanged. On incoming direct envelopes,
+the [admitted types](apk/2.26.43.72-location/request-jid.txt) exclude
+the [group predicate](apk/2.26.43.72-location/target-group.txt),
+[its helper](apk/2.26.43.72-location/target-predicate.txt) and
+[type 5](apk/2.26.43.72-location/target-type.txt). Both extra flags
+are false. At 005a..00aa a true fromMe reaches 0070 and clears v4.
+False reaches 0092 and retains the initial true v4 on either outcome
+of the participant check. [DBf.A0P](apk/2.26.43.72-location/target-construct.txt)
+passes this boolean, the chosen chat and DiT.id to the
+[key constructor](apk/2.26.43.72-location/target-key.txt).
+
+**Implemented offline.** New private cancellation events expose target
+with account-relative direction. Absent fromMe defaults to false for
+this calculation and remains absent in the original claim. Only the
+literal canonical status address switches chats. Device attribution
+remains empty. The encrypted own-copy fixture references the preceding
+outgoing request. Matrix tests cover both perspectives, absent and
+explicit booleans, conflicting addresses, ordinary broadcasts, status,
+and loading older records without synthesizing a target.
+
+**Unknown.** No local parent existence, alias match, participant identity
+or authorization follows from the derived key. The projection neither
+changes a stored request nor ends sharing. Live behavior is unverified.

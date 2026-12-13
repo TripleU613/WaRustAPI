@@ -1,3 +1,5 @@
+**Location cancellation targets (2026-12-12, offline).** New private events derive the parent key from the authenticated chat, the cancellation direction and sender claims, including the status exception. Older events remain unchanged. [APK trace](docs/protocol/location.md#cancellation-target-keys).
+
 **Location requests (2026-12-12, offline).** Private events distinguish requests from direct cancellations and preserve the claimed target and signed sender timestamp. No automatic reply or sharing change. [Trace](docs/protocol/location.md#requests-and-cancellations).
 
 **Live-location snapshots (2026-12-12, offline).** Direct, group and held own-device messages expose one private point, caption, sequence and optional preview. No freshness or sharing state is inferred. [APK trace](docs/protocol/location.md#live-location-snapshots).

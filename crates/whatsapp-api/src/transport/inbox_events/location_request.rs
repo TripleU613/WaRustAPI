@@ -1,5 +1,7 @@
 //! APK 2.26.43.72 FPJ.CR7 and FPZ.CR7. A request never grants location access.
-use super::{MessageContent, MessageId, Node, SharedContext, chat_and_sender};
+use super::{
+    ChatId, Direction, MessageContent, MessageId, MessageKey, Node, SharedContext, chat_and_sender,
+};
 use crate::model::{jid::Jid, message::LocationCancellation};
 use prost::Message;
 
@@ -39,6 +41,31 @@ struct Target {
     participant: Option<String>,
 }
 
+// 2.26.43.72 FPZ.CR7 passes false for both flags. DxC.A00 0016..0036,
+// 00b4..00bc keeps the envelope chat except for the status singleton.
+// DBf.A0P builds the key from chat, ID and authorship, without a device.
+pub(super) fn resolve(c: &mut LocationCancellation, chat: &ChatId, actor: Direction) {
+    let chat = c
+        .remote_jid
+        .as_deref()
+        .filter(|remote| *remote == "status@broadcast")
+        .and_then(|remote| Jid::parse(remote).ok())
+        .and_then(|jid| ChatId::from_jid(&jid).ok())
+        .unwrap_or_else(|| chat.clone());
+    // DxC.A00 005a..00b4. DiT.fromMe defaults to false on the wire.
+    let direction = if c.from_me.unwrap_or(false) == (actor == Direction::Outgoing) {
+        Direction::Outgoing
+    } else {
+        Direction::Incoming
+    };
+    c.target = Some(Box::new(MessageKey {
+        chat,
+        direction,
+        id: c.id.clone(),
+        sender: None,
+    }));
+}
+
 pub(super) fn decode(
     key: &[u8],
     node: &Node,
@@ -60,17 +87,20 @@ pub(super) fn decode(
     }
     let update = envelope.update?;
     // FPZ.CR7 0032..0096, E9o.forNumber(1) = A01 (CANCEL).
-    if update.kind != 1 || !chat_and_sender(key, node)?.0.jid().is_user_like() {
+    let (chat, _) = chat_and_sender(key, node)?;
+    if update.kind != 1 || !chat.jid().is_user_like() {
         return None;
     }
     let target = update.key?;
-    let cancellation = LocationCancellation {
+    let mut cancellation = LocationCancellation {
+        target: None,
         id: MessageId::new(target.id?).ok()?,
         from_me: target.from_me,
         remote_jid: target.remote,
         participant: target.participant,
         sender_timestamp_ms: update.timestamp?,
     };
+    resolve(&mut cancellation, &chat, Direction::Incoming);
     Some((MessageContent::LocationRequestCancelled(cancellation), None))
 }
 
@@ -141,6 +171,66 @@ mod tests {
                 event(b"fixture", &node(), raw),
                 SyncEvent::UnsupportedMessage(_)
             ));
+        }
+    }
+
+    #[test]
+    fn location_request_target_uses_sender_perspective_and_status_exception() {
+        for (from_me, incoming, synced) in [
+            (None, Direction::Outgoing, Direction::Incoming),
+            (Some(false), Direction::Outgoing, Direction::Incoming),
+            (Some(true), Direction::Incoming, Direction::Outgoing),
+        ] {
+            for remote in [
+                None,
+                Some("other@lid"),
+                Some("1@broadcast"),
+                Some("status@broadcast"),
+            ] {
+                let payload = Envelope {
+                    request: None,
+                    update: Some(Update {
+                        key: Some(Target {
+                            remote: remote.map(str::to_owned),
+                            from_me,
+                            id: Some("Q".into()),
+                            participant: None,
+                        }),
+                        kind: 1,
+                        timestamp: Some(0),
+                    }),
+                }
+                .encode_to_vec();
+                let SyncEvent::NewMessage(m) = event(b"fixture", &node(), &payload) else {
+                    panic!()
+                };
+                let MessageContent::LocationRequestCancelled(mut c) = m.content else {
+                    panic!()
+                };
+                let expected = if remote == Some("status@broadcast") {
+                    "status@broadcast"
+                } else {
+                    "15555550100@s.whatsapp.net"
+                };
+                for (actor, wanted) in [
+                    (Direction::Incoming, incoming),
+                    (Direction::Outgoing, synced),
+                ] {
+                    if actor == Direction::Outgoing {
+                        resolve(&mut c, &m.key.chat, actor);
+                    }
+                    let target = c.target.as_deref().unwrap();
+                    assert_eq!(target.direction, wanted);
+                    assert_eq!(target.id.as_str(), "Q");
+                    assert_eq!(target.chat.jid().to_string(), expected);
+                    assert!(target.sender.is_none());
+                }
+                let mut legacy = serde_json::to_value(&c).unwrap();
+                legacy.as_object_mut().unwrap().remove("target");
+                let old: LocationCancellation = serde_json::from_value(legacy.clone()).unwrap();
+                assert!(old.target.is_none());
+                assert_eq!(serde_json::to_value(old).unwrap(), legacy);
+            }
         }
     }
 

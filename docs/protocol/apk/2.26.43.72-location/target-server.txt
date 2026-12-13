@@ -1,0 +1,8 @@
+# class: LX/2p4;
+# extends: LX/2p5;
+
+.method public getServer(L)  # .registers 2
+    # full signature: LX/2p4;->getServer()Ljava/lang/String;
+    0000..0004  const-string  v0, "broadcast"
+    0004..0006  return-object  v0
+.end method

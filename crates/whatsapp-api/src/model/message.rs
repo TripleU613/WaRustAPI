@@ -251,6 +251,10 @@ impl TryFrom<Bytes> for LocationThumbnail {
 /// Sender-supplied cancellation metadata. The target is unverified.
 #[derive(Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct LocationCancellation {
+    /// APK-derived request key. This does not prove a matching message exists.
+    /// Older journal entries predate this field.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub target: Option<Box<MessageKey>>,
     /// Request ID asserted by the sender.
     pub id: MessageId,
     /// Sender's perspective on authorship.

@@ -3822,6 +3822,109 @@
                   "sender_timestamp_ms"
                 ],
                 "properties": {
+                  "target": {
+                    "type": "object",
+                    "required": [
+                      "chat",
+                      "direction",
+                      "id",
+                      "sender"
+                    ],
+                    "properties": {
+                      "chat": {
+                        "oneOf": [
+                          {
+                            "type": "object",
+                            "required": [
+                              "Direct"
+                            ],
+                            "properties": {
+                              "Direct": {
+                                "type": "object",
+                                "required": [
+                                  "user",
+                                  "agent",
+                                  "device",
+                                  "server",
+                                  "kind"
+                                ],
+                                "properties": {
+                                  "user": {
+                                    "type": "string"
+                                  },
+                                  "agent": {
+                                    "type": "integer"
+                                  },
+                                  "device": {
+                                    "type": "integer"
+                                  },
+                                  "server": {
+                                    "type": "string"
+                                  },
+                                  "kind": {
+                                    "type": "string"
+                                  }
+                                },
+                                "additionalProperties": false
+                              }
+                            },
+                            "additionalProperties": false
+                          },
+                          {
+                            "type": "object",
+                            "required": [
+                              "Broadcast"
+                            ],
+                            "properties": {
+                              "Broadcast": {
+                                "type": "object",
+                                "required": [
+                                  "user",
+                                  "agent",
+                                  "device",
+                                  "server",
+                                  "kind"
+                                ],
+                                "properties": {
+                                  "user": {
+                                    "type": "string"
+                                  },
+                                  "agent": {
+                                    "type": "integer"
+                                  },
+                                  "device": {
+                                    "type": "integer"
+                                  },
+                                  "server": {
+                                    "type": "string"
+                                  },
+                                  "kind": {
+                                    "type": "string"
+                                  }
+                                },
+                                "additionalProperties": false
+                              }
+                            },
+                            "additionalProperties": false
+                          }
+                        ]
+                      },
+                      "direction": {
+                        "enum": [
+                          "Incoming",
+                          "Outgoing"
+                        ]
+                      },
+                      "id": {
+                        "type": "string"
+                      },
+                      "sender": {
+                        "type": "null"
+                      }
+                    },
+                    "additionalProperties": false,
+                    "description": "Derived parent key with no device attribution. Older records omit it. No matching stored message is implied."
+                  },
                   "id": {
                     "type": "string",
                     "pattern": "^[A-Za-z0-9_.:-]{1,128}$"
@@ -3855,7 +3958,7 @@
             "additionalProperties": false
           }
         ],
-        "description": "Private received location request or cancellation. Target fields are sender claims. No position is sent and no sharing state changes."
+        "description": "Private received location request or cancellation. The embedded fields are sender claims. The derived target uses account-relative direction and the envelope chat except for status@broadcast. No position is sent and no sharing state changes."
       },
       "LiveLocationContent": {
         "type": "object",
