@@ -336,6 +336,23 @@ mod tests {
             db.read(|tx| Quotes.read(tx, &consumer, EventCursor::START, 0))
                 .is_err()
         );
+        use crate::store::call_history::MatchedCallSummary;
+        let summaries =
+            |after, limit| db.read(|tx| MatchedCallSummary::read(tx, &consumer, after, limit));
+        let first = summaries(EventCursor::START, 2).unwrap();
+        assert_eq!(first, summaries(EventCursor::START, 1).unwrap());
+        assert!(summaries(cursor, 1).unwrap().is_empty());
+        assert!(summaries(EventCursor::START, 0).is_err());
+        assert_eq!(
+            serde_json::to_value(first).unwrap(),
+            serde_json::json!([{
+                "from_me":false,"video":false,"result":2,"participant_count":2,
+                "offer_silence_reason":2,"silence_invariant_holds":true,
+                "has_local_details":true,"notification_mode":"Silent","has_reminder":true,
+                "has_call_link":true,"has_creator_device":true,"joinable_video_call":true,
+                "self_other_device_connected":false
+            }])
+        );
         let mut diagnostic = read(&db, Matched).remove(0);
         let ids = diagnostic
             .local

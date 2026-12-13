@@ -1981,11 +1981,18 @@
       "description": "Delete the exact local row and return whether it existed. Journal events are independent."
     },
     {
+      "symbol": "whatsapp_api::store::call_history::MatchedCallSummary::read",
+      "x-cli": "events --matched-calls",
+      "x-transport": ["library", "cli"],
+      "x-live": false,
+      "description": "Project saved local matches for ordinary call reports in journal order without exposing keys, addresses, timestamps, participant identities or local IDs. No cursor advance."
+    },
+    {
       "symbol": "whatsapp_api::store::call_history::CallHistoryView::read",
       "x-cli": "events --call-history or --quoted-calls",
       "x-transport": ["library", "cli"],
       "x-live": false,
-      "description": "Join a bounded page after a consumer cursor with encrypted local rows in one snapshot. Candidates and Quotes inherit only the matching silence reason. Matched is library-only and returns prior local rows for ordinary reports. Limit counts events before filtering and must be positive. No cursor advance or history writes."
+      "description": "Join a bounded page after a consumer cursor with encrypted local rows in one snapshot. Candidates and Quotes inherit only the matching silence reason. Matched returns prior local rows for ordinary reports. Only the library exposes the full saved rows. Limit counts events before filtering and must be positive. No cursor advance or history writes."
     },
     {
       "symbol": "whatsapp_api::model::call_log::CallHistoryRow::reconcile_history",
@@ -15009,6 +15016,12 @@
             "description": "CLI --call-history only. Inspect candidates from the next batch, without --ack or --summary. Count by default. --json emits a private array with the matching local silence reason or zero."
           },
           {
+            "name": "matched-calls",
+            "in": "query",
+            "schema": {"type": "boolean"},
+            "description": "CLI only. Count matching ordinary call reports in the next journal page. --json emits identifier-free diagnostics. Limit applies before filtering. Incompatible with --ack, --summary, --call-history, --quoted-calls and --recent-statuses."
+          },
+          {
             "name": "recent-statuses",
             "in": "query",
             "schema": {"type": "boolean"},
@@ -15157,6 +15170,94 @@
           "x-transport": ["cli"],
           "x-live": false,
           "x-library": ["whatsapp_api::model::message::Message::is_recent_status"]
+        },
+        "x-matched-calls": {
+          "type": "array",
+          "x-cli": "events --matched-calls --json",
+          "x-live": false,
+          "x-transport": [
+            "cli"
+          ],
+          "x-library": [
+            "whatsapp_api::store::call_history::MatchedCallSummary::read"
+          ],
+          "description": "One row per ordinary match. Local result and silence codes, participant count, saved metadata presence, and privacy diagnostic using the stored link. Missing notification data and absent joined flags are null. No HTTP exposure.",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "from_me",
+              "video",
+              "silence_invariant_holds",
+              "has_local_details",
+              "has_reminder",
+              "has_call_link",
+              "has_creator_device",
+              "result",
+              "participant_count",
+              "offer_silence_reason",
+              "joinable_video_call",
+              "self_other_device_connected",
+              "notification_mode"
+            ],
+            "properties": {
+              "from_me": {
+                "type": "boolean"
+              },
+              "video": {
+                "type": "boolean"
+              },
+              "silence_invariant_holds": {
+                "type": "boolean"
+              },
+              "has_local_details": {
+                "type": "boolean"
+              },
+              "has_reminder": {
+                "type": "boolean"
+              },
+              "has_call_link": {
+                "type": "boolean"
+              },
+              "has_creator_device": {
+                "type": "boolean"
+              },
+              "result": {
+                "type": "integer"
+              },
+              "participant_count": {
+                "type": "integer"
+              },
+              "offer_silence_reason": {
+                "type": "integer"
+              },
+              "joinable_video_call": {
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              },
+              "self_other_device_connected": {
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              },
+              "notification_mode": {
+                "enum": [
+                  null,
+                  "None",
+                  "DoNotDisturb",
+                  "DisabledCalls",
+                  "DisabledApp",
+                  "DisabledGroup",
+                  "Vibrate",
+                  "Silent",
+                  "GroupChatAdd"
+                ]
+              }
+            }
+          }
         },
         "x-quoted-calls": {
           "type": "array",

@@ -170,7 +170,7 @@ the local data source. Receiving or inspecting a report never saves it.
 CallHistoryView::read joins one bounded journal page and local rows in
 one snapshot. Candidates (events --call-history) and Quotes (events
 --quoted-calls) inherit only the matching silence reason. Matched returns
-the local row for ordinary hits and omits misses. It is library-only.
+the local row for ordinary hits and omits misses. Only the library exposes the full row.
 The limit counts events before filtering. No view advances a cursor.
 Deleting a local row leaves the original journal event unchanged.
 
@@ -322,3 +322,30 @@ literals need extra set to None for an absent join.
 **Verified offline.** The encrypted restart fixture covers 64-bit group
 lookup, mixed flags, redaction, null and zero row IDs, missing and empty
 call IDs and clearing a prior join. **Unknown** runtime use of is_lgc_add.
+
+## Matched call inspection
+
+**Confirmed, Android 2.26.43.72.** The [history lookup](#history-lookup-and-privacy-silence)
+and [encrypted history](#encrypted-history) traces cover 0kd.A07,
+FPs.CR7 and the separate DxN.A02 diagnostic.
+
+**Rust inspection interface.** `events --matched-calls` counts ordinary
+call reports with a saved match in the next journal page. The limit
+counts all events before filtering. Repeated reports can match the same
+row. Zero matches says nothing about other pages or unreferenced history.
+The command never acknowledges events. It rejects other event views and
+`--ack`.
+
+With `--json`, MatchedCallSummary::read returns one diagnostic per match
+in journal order. Direction, video, result, participant count, silence
+reason and the privacy check come from the saved row. The check uses
+the saved link without an external hint. Presence flags identify local
+details, reminders, links and resolved creator devices. Missing joined
+video and device flags are null. Missing notification data is null while
+an explicit unrestricted mode is the string `None`. No IDs, addresses,
+timestamps or private strings are copied. These diagnostics still
+describe call activity.
+
+**Verified offline.** The encrypted restart fixture compares the entire
+JSON shape, checks repeated reads, excludes quotes and tests cursor and
+limit handling. The CLI parser checks incompatible flags.

@@ -973,6 +973,9 @@ enum Cmd {
         /// Inspect private Android call history candidates in the next batch without acknowledging it.
         #[arg(long, conflicts_with_all = ["summary", "ack"])]
         call_history: bool,
+        /// Count reports matching saved local calls. --json shows identifier-free diagnostics without acknowledging events.
+        #[arg(long, conflicts_with_all = ["summary","ack","call_history","quoted_calls","recent_statuses"])]
+        matched_calls: bool,
         /// Inspect private call snapshots embedded in text or media replies without acknowledging events.
         #[arg(long, conflicts_with_all = ["summary", "ack", "call_history"])]
         quoted_calls: bool,
@@ -3225,6 +3228,7 @@ async fn run(cli: Cli) -> Result<(), Error> {
         }
         Cmd::Events {
             call_history,
+            matched_calls,
             quoted_calls,
             recent_statuses,
             summary,
@@ -3236,6 +3240,26 @@ async fn run(cli: Cli) -> Result<(), Error> {
             let c = open_client(&cli, false).await?;
             let engine = c.events(consumer.clone());
             let after: EventCursor = engine.acknowledged_cursor().await?;
+            if *matched_calls {
+                use whatsapp_api::store::call_history::MatchedCallSummary;
+                let limit = *limit;
+                let rows = c
+                    .store()
+                    .run_blocking(move |s| {
+                        s.read(|tx| MatchedCallSummary::read(tx, &consumer, after, limit))
+                    })
+                    .await?;
+                if cli.json {
+                    println!(
+                        "{}",
+                        serde_json::to_string_pretty(&rows)
+                            .map_err(|_| Error::invalid("event", "cannot encode matched calls"))?
+                    );
+                } else {
+                    println!("Matched local calls: {}", rows.len());
+                }
+                return Ok(());
+            }
             if *call_history || *quoted_calls {
                 use whatsapp_api::store::call_history::CallHistoryView;
                 let view = if *quoted_calls {
@@ -3802,6 +3826,24 @@ mod group_reference_cli_tests {
             );
         }
     }
+    #[test]
+    fn matched_call_inspection_is_exclusive_and_read_only() {
+        assert!(
+            Cli::try_parse_from(["whatsapp-cli", "events", "--matched-calls", "--json"]).is_ok()
+        );
+        for flag in [
+            "--ack",
+            "--summary",
+            "--call-history",
+            "--quoted-calls",
+            "--recent-statuses",
+        ] {
+            assert!(
+                Cli::try_parse_from(["whatsapp-cli", "events", "--matched-calls", flag]).is_err()
+            );
+        }
+    }
+
     #[test]
     fn call_history_inspection_never_acknowledges_or_overrides_summary() {
         assert!(

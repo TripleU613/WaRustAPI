@@ -110,3 +110,72 @@ impl CallHistoryView {
         Ok(rows)
     }
 }
+
+/// Identifier-free diagnostic for an ordinary call report with a saved local row.
+/// Keep an explicit allowlist here so new private fields never enter CLI output.
+#[derive(Debug, Clone, PartialEq, Eq, serde::Serialize)]
+pub struct MatchedCallSummary {
+    /// Local direction.
+    pub from_me: bool,
+    /// Local video flag.
+    pub video: bool,
+    /// Local Android result, not the wire value.
+    pub result: i32,
+    /// Number of participant entries.
+    pub participant_count: usize,
+    /// Local offer silence reason.
+    pub offer_silence_reason: i32,
+    /// Android DxN.A02 check using the stored call link.
+    pub silence_invariant_holds: bool,
+    /// Absent local projection versus present local details.
+    pub has_local_details: bool,
+    /// Absent on older rows. An explicit None mode is serialized as a string.
+    pub notification_mode: Option<crate::model::call_log::CallNotificationMode>,
+    /// A joined reminder exists.
+    pub has_reminder: bool,
+    /// A joined call link exists.
+    pub has_call_link: bool,
+    /// A creator device was resolved.
+    pub has_creator_device: bool,
+    /// Joined video flag, absent without a joined DxL row.
+    pub joinable_video_call: Option<bool>,
+    /// Joined device flag, absent without a joined DxL row.
+    pub self_other_device_connected: Option<bool>,
+}
+
+impl MatchedCallSummary {
+    /// Return only redacted matches, in event order, without acknowledging the page.
+    pub fn read(
+        tx: &ReadTx<'_>,
+        consumer: &ConsumerId,
+        after: EventCursor,
+        limit: u32,
+    ) -> Result<Vec<Self>> {
+        // FPs.CR7 01ee..0248 returns the existing row for an ordinary hit.
+        Ok(CallHistoryView::Matched
+            .read(tx, consumer, after, limit)?
+            .into_iter()
+            .map(|row| {
+                let local = row.local.as_ref();
+                let extra = local.and_then(|d| d.extra.as_ref());
+                Self {
+                    from_me: row.key.from_me,
+                    video: row.video,
+                    result: row.result,
+                    participant_count: row.participants.len(),
+                    offer_silence_reason: row.offer_silence_reason,
+                    silence_invariant_holds: row.silence_invariant_holds(false),
+                    has_local_details: local.is_some(),
+                    notification_mode: local.and_then(|d| d.notification_mode),
+                    has_reminder: local.is_some_and(|d| d.reminder.is_some()),
+                    has_call_link: local.is_some_and(|d| d.call_link.is_some()),
+                    has_creator_device: local
+                        .and_then(|d| d.identifiers.as_ref())
+                        .is_some_and(|i| i.creator_device.is_some()),
+                    joinable_video_call: extra.map(|e| e.joinable_video_call),
+                    self_other_device_connected: extra.map(|e| e.self_other_device_connected),
+                }
+            })
+            .collect())
+    }
+}
