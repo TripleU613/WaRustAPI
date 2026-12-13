@@ -52,7 +52,7 @@ Resolved normal-edge packages: 205
 | ctr | 0.9.2 | - | no | - | - |
 | ctr | 0.10.1 | - | no | - | - |
 | ctutils | 0.4.7 | - | no | - | - |
-| curve25519-dalek | 5.0.0 | `alloc, default, precomputed-tables, zeroize` | yes | - | - |
+| curve25519-dalek | 5.1.0 | `alloc, default, precomputed-tables, zeroize` | yes | - | - |
 | curve25519-dalek-derive | 0.1.1 | - | no | - | - |
 | digest | 0.11.3 | `block-api, default, mac` | no | - | - |
 | displaydoc | 0.2.7 | - | no | - | - |
@@ -64,7 +64,7 @@ Resolved normal-edge packages: 205
 | fiat-crypto | 0.3.0 | - | no | - | - |
 | flate2 | 1.1.10 | `any_impl, any_zlib, zlib-rs` | no | - | - |
 | foldhash | 0.1.5 | `std` | no | - | - |
-| form_urlencoded | 1.2.2 | `alloc, default, std` | no | - | - |
+| form_urlencoded | 1.2.3 | `alloc, default, std` | no | - | - |
 | futures-channel | 0.3.34 | `alloc, default, std` | no | - | - |
 | futures-core | 0.3.34 | `alloc, default, std` | no | - | - |
 | futures-task | 0.3.34 | `alloc, std` | no | - | - |
@@ -122,7 +122,7 @@ Resolved normal-edge packages: 205
 | opaque-debug | 0.3.1 | - | no | - | - |
 | pbkdf2 | 0.13.0 | `hmac` | no | - | - |
 | percent-encoding | 2.3.2 | `alloc, default, std` | no | - | - |
-| pin-project-lite | 0.2.17 | - | no | - | - |
+| pin-project-lite | 0.2.19 | - | no | - | - |
 | poly1305 | 0.9.1 | - | no | - | - |
 | polyval | 0.6.2 | - | no | - | - |
 | polyval | 0.7.3 | `hazmat` | no | - | - |
@@ -145,10 +145,10 @@ Resolved normal-edge packages: 205
 | rustls-webpki | 0.103.16 | `alloc, ring, std` | no | - | - |
 | rustversion | 1.0.23 | - | yes | - | - |
 | ryu | 1.0.23 | - | no | - | - |
-| serde | 1.0.229 | `alloc, default, derive, rc, serde_derive, std` | yes | - | - |
-| serde_core | 1.0.229 | `alloc, default, rc, result, std` | yes | - | - |
-| serde_derive | 1.0.229 | `default` | no | - | - |
-| serde_json | 1.0.154 | `alloc, default, float_roundtrip, std, unbounded_depth` | yes | - | - |
+| serde | 1.0.230 | `alloc, default, derive, rc, serde_derive, std` | yes | - | - |
+| serde_core | 1.0.230 | `alloc, default, rc, result, std` | yes | - | - |
+| serde_derive | 1.0.230 | `default` | no | - | - |
+| serde_json | 1.0.157 | `alloc, default, float_roundtrip, std, unbounded_depth` | yes | - | - |
 | serde_urlencoded | 0.7.1 | - | no | - | - |
 | sha1 | 0.11.0 | - | no | - | - |
 | sha2 | 0.11.1 | - | no | - | - |
@@ -191,7 +191,7 @@ Resolved normal-edge packages: 205
 | universal-hash | 0.5.1 | - | no | - | - |
 | universal-hash | 0.6.1 | - | no | - | - |
 | untrusted | 0.9.0 | - | no | - | - |
-| url | 2.5.8 | `default, std` | no | - | - |
+| url | 2.5.9 | `default, std` | no | - | - |
 | utf8_iter | 1.0.4 | - | no | - | - |
 | utf8parse | 0.2.2 | `default` | no | - | - |
 | wacore-derive | 0.7.0 | - | no | - | - |
@@ -267,7 +267,7 @@ Resolved normal-edge packages: 83
 | once_cell | 1.21.4 | `alloc, default, race, std` | no | - | - |
 | opaque-debug | 0.3.1 | - | no | - | - |
 | pbkdf2 | 0.13.0 | `hmac` | no | - | - |
-| pin-project-lite | 0.2.17 | - | no | - | - |
+| pin-project-lite | 0.2.19 | - | no | - | - |
 | poly1305 | 0.9.1 | - | no | - | - |
 | polyval | 0.6.2 | - | no | - | - |
 | proc-macro2 | 1.0.107 | `default, proc-macro` | yes | - | - |
@@ -277,10 +277,10 @@ Resolved normal-edge packages: 83
 | r-efi | 6.0.0 | - | no | - | - |
 | rand_core | 0.10.1 | - | no | - | - |
 | redb | 4.4.0 | `default, std` | yes | - | - |
-| serde | 1.0.229 | `alloc, default, derive, serde_derive, std` | yes | - | - |
-| serde_core | 1.0.229 | `alloc, default, result, std` | yes | - | - |
-| serde_derive | 1.0.229 | `default` | no | - | - |
-| serde_json | 1.0.154 | `default, float_roundtrip, std, unbounded_depth` | yes | - | - |
+| serde | 1.0.230 | `alloc, default, derive, serde_derive, std` | yes | - | - |
+| serde_core | 1.0.230 | `alloc, default, result, std` | yes | - | - |
+| serde_derive | 1.0.230 | `default` | no | - | - |
+| serde_json | 1.0.157 | `default, float_roundtrip, std, unbounded_depth` | yes | - | - |
 | sha1 | 0.11.0 | - | no | - | - |
 | sha2 | 0.11.1 | - | no | - | - |
 | signal-hook-registry | 1.4.8 | - | no | - | - |
@@ -308,7 +308,7 @@ Resolved normal-edge packages: 83
 
 ## `whatsapp-api +experimental-noise`
 
-Resolved normal-edge packages: 97
+Resolved normal-edge packages: 94
 
 | Crate | Version | Enabled features | Build script | `links` | Flags |
 |---|---|---|---|---|---|
@@ -316,40 +316,39 @@ Resolved normal-edge packages: 97
 | aead | 0.5.2 | `alloc` | no | - | - |
 | aead | 0.6.1 | `alloc` | no | - | - |
 | aes | 0.8.4 | - | no | - | - |
+| aes | 0.9.3 | - | no | - | - |
 | aes-gcm | 0.10.3 | `aes, alloc` | no | - | - |
+| aes-gcm | 0.11.1 | `aes` | no | - | - |
 | anyhow | 1.0.104 | `default, std` | yes | - | - |
-| blake2 | 0.10.6 | - | no | - | - |
-| block-buffer | 0.10.4 | - | no | - | - |
+| blake2 | 0.11.0 | - | no | - | - |
 | block-buffer | 0.12.1 | - | no | - | - |
 | bytes | 1.12.1 | `default, serde, std` | no | - | - |
 | cfg-if | 1.0.5 | - | no | - | - |
-| chacha20 | 0.9.1 | `zeroize` | no | - | - |
 | chacha20 | 0.10.2 | `cipher, rng, xchacha` | no | - | - |
-| chacha20poly1305 | 0.10.1 | - | no | - | - |
 | chacha20poly1305 | 0.11.0 | `alloc` | no | - | - |
-| cipher | 0.4.4 | `zeroize` | no | - | - |
+| cipher | 0.4.4 | - | no | - | - |
 | cipher | 0.5.2 | `block-buffer, stream-wrapper` | no | - | - |
 | cmov | 0.5.4 | - | no | - | - |
-| cpufeatures | 0.2.17 | - | no | - | - |
+| cpubits | 0.1.1 | - | no | - | - |
 | cpufeatures | 0.3.1 | - | no | - | - |
 | crc32fast | 1.5.2 | `default, std` | yes | - | build script needs review |
 | crypto-common | 0.1.7 | - | no | - | - |
 | crypto-common | 0.2.2 | - | no | - | - |
 | ctr | 0.9.2 | - | no | - | - |
+| ctr | 0.10.1 | - | no | - | - |
 | ctutils | 0.4.7 | - | no | - | - |
-| curve25519-dalek | 4.1.3 | - | yes | - | - |
+| curve25519-dalek | 5.1.0 | - | yes | - | - |
 | curve25519-dalek-derive | 0.1.1 | - | no | - | - |
-| digest | 0.10.7 | `block-buffer, core-api, default, mac, subtle` | no | - | - |
 | digest | 0.11.3 | `block-api, default, mac` | no | - | - |
 | either | 1.18.0 | `std, use_std` | no | - | - |
 | equivalent | 1.0.2 | - | no | - | - |
 | errno | 0.3.14 | `default, std` | no | - | - |
-| fiat-crypto | 0.2.9 | - | no | - | - |
+| fiat-crypto | 0.3.0 | - | no | - | - |
 | flate2 | 1.1.10 | `any_impl, any_zlib, zlib-rs` | no | - | - |
 | generic-array | 0.14.7 | `more_lengths` | yes | - | - |
-| getrandom | 0.3.4 | - | yes | - | - |
 | getrandom | 0.4.3 | `std, sys_rng, wasm_js` | yes | - | - |
 | ghash | 0.5.1 | - | no | - | - |
+| ghash | 0.6.0 | - | no | - | - |
 | hashbrown | 0.17.1 | - | no | - | - |
 | hex | 0.4.3 | `alloc, std` | no | - | - |
 | hkdf | 0.13.0 | - | no | - | - |
@@ -367,28 +366,26 @@ Resolved normal-edge packages: 97
 | once_cell | 1.21.4 | `alloc, default, race, std` | no | - | - |
 | opaque-debug | 0.3.1 | - | no | - | - |
 | pbkdf2 | 0.13.0 | `hmac` | no | - | - |
-| pin-project-lite | 0.2.17 | - | no | - | - |
-| poly1305 | 0.8.0 | - | no | - | - |
+| pin-project-lite | 0.2.19 | - | no | - | - |
 | poly1305 | 0.9.1 | - | no | - | - |
 | polyval | 0.6.2 | - | no | - | - |
+| polyval | 0.7.3 | `hazmat` | no | - | - |
 | proc-macro2 | 1.0.107 | `default, proc-macro` | yes | - | - |
 | prost | 0.14.4 | `default, derive, std` | no | - | - |
 | prost-derive | 0.14.4 | - | no | - | - |
 | quote | 1.0.47 | `default, proc-macro` | yes | - | - |
-| r-efi | 5.3.0 | - | no | - | - |
 | r-efi | 6.0.0 | - | no | - | - |
 | rand_core | 0.10.1 | - | no | - | - |
 | redb | 4.4.0 | `default, std` | yes | - | - |
-| serde | 1.0.229 | `alloc, default, derive, serde_derive, std` | yes | - | - |
-| serde_core | 1.0.229 | `alloc, default, result, std` | yes | - | - |
-| serde_derive | 1.0.229 | `default` | no | - | - |
-| serde_json | 1.0.154 | `default, float_roundtrip, std, unbounded_depth` | yes | - | - |
+| serde | 1.0.230 | `alloc, default, derive, serde_derive, std` | yes | - | - |
+| serde_core | 1.0.230 | `alloc, default, result, std` | yes | - | - |
+| serde_derive | 1.0.230 | `default` | no | - | - |
+| serde_json | 1.0.157 | `default, float_roundtrip, std, unbounded_depth` | yes | - | - |
 | sha1 | 0.11.0 | - | no | - | - |
-| sha2 | 0.10.9 | - | no | - | - |
 | sha2 | 0.11.1 | - | no | - | - |
 | signal-hook-registry | 1.4.8 | - | no | - | - |
-| snow | 0.10.0 | `aes-gcm, blake2, chacha20poly1305, curve25519-dalek, default-resolver, default-resolver-crypto, getrandom, sha2, use-aes-gcm, use-blake2, use-chacha20poly1305, use-curve25519, use-getrandom, use-sha2` | yes | - | - |
-| subtle | 2.6.1 | - | no | - | - |
+| snow | 0.10.3 | `aes-gcm, blake2, chacha20poly1305, curve25519-dalek, default-resolver, default-resolver-crypto, getrandom, sha2, use-aes-gcm, use-blake2, use-chacha20poly1305, use-curve25519, use-getrandom, use-sha2` | yes | - | - |
+| subtle | 2.6.1 | `const-generics` | no | - | - |
 | syn | 2.0.119 | `clone-impls, default, derive, extra-traits, full, parsing, printing, proc-macro, visit, visit-mut` | no | - | - |
 | syn | 3.0.6 | `clone-impls, default, derive, extra-traits, full, parsing, printing, proc-macro, visit, visit-mut` | no | - | - |
 | thiserror | 2.0.21 | `default, std` | yes | - | - |
@@ -445,7 +442,7 @@ Resolved normal-edge packages: 147
 | equivalent | 1.0.2 | - | no | - | - |
 | errno | 0.3.14 | `default, std` | no | - | - |
 | flate2 | 1.1.10 | `any_impl, any_zlib, zlib-rs` | no | - | - |
-| form_urlencoded | 1.2.2 | `alloc, default, std` | no | - | - |
+| form_urlencoded | 1.2.3 | `alloc, default, std` | no | - | - |
 | futures-channel | 0.3.34 | `alloc, default, std` | no | - | - |
 | futures-core | 0.3.34 | `alloc, default, std` | no | - | - |
 | futures-task | 0.3.34 | `alloc, std` | no | - | - |
@@ -491,7 +488,7 @@ Resolved normal-edge packages: 147
 | opaque-debug | 0.3.1 | - | no | - | - |
 | pbkdf2 | 0.13.0 | `hmac` | no | - | - |
 | percent-encoding | 2.3.2 | `alloc, default, std` | no | - | - |
-| pin-project-lite | 0.2.17 | - | no | - | - |
+| pin-project-lite | 0.2.19 | - | no | - | - |
 | poly1305 | 0.9.1 | - | no | - | - |
 | polyval | 0.6.2 | - | no | - | - |
 | potential_utf | 0.1.6 | `zerovec` | no | - | - |
@@ -508,10 +505,10 @@ Resolved normal-edge packages: 147
 | rustls-pki-types | 1.15.1 | `alloc, default, std` | no | - | - |
 | rustls-webpki | 0.103.16 | `alloc, ring, std` | no | - | - |
 | ryu | 1.0.23 | - | no | - | - |
-| serde | 1.0.229 | `alloc, default, derive, serde_derive, std` | yes | - | - |
-| serde_core | 1.0.229 | `alloc, default, result, std` | yes | - | - |
-| serde_derive | 1.0.229 | `default` | no | - | - |
-| serde_json | 1.0.154 | `default, float_roundtrip, std, unbounded_depth` | yes | - | - |
+| serde | 1.0.230 | `alloc, default, derive, serde_derive, std` | yes | - | - |
+| serde_core | 1.0.230 | `alloc, default, result, std` | yes | - | - |
+| serde_derive | 1.0.230 | `default` | no | - | - |
+| serde_json | 1.0.157 | `default, float_roundtrip, std, unbounded_depth` | yes | - | - |
 | serde_urlencoded | 0.7.1 | - | no | - | - |
 | sha1 | 0.11.0 | - | no | - | - |
 | sha2 | 0.11.1 | - | no | - | - |
@@ -545,7 +542,7 @@ Resolved normal-edge packages: 147
 | universal-hash | 0.5.1 | - | no | - | - |
 | universal-hash | 0.6.1 | - | no | - | - |
 | untrusted | 0.9.0 | - | no | - | - |
-| url | 2.5.8 | `default, std` | no | - | - |
+| url | 2.5.9 | `default, std` | no | - | - |
 | utf8_iter | 1.0.4 | - | no | - | - |
 | want | 0.3.1 | - | no | - | - |
 | webpki-roots | 1.0.11 | - | no | - | - |
@@ -600,7 +597,7 @@ Resolved normal-edge packages: 120
 | ctr | 0.9.2 | - | no | - | - |
 | ctr | 0.10.1 | - | no | - | - |
 | ctutils | 0.4.7 | - | no | - | - |
-| curve25519-dalek | 5.0.0 | `alloc, default, precomputed-tables, zeroize` | yes | - | - |
+| curve25519-dalek | 5.1.0 | `alloc, default, precomputed-tables, zeroize` | yes | - | - |
 | curve25519-dalek-derive | 0.1.1 | - | no | - | - |
 | digest | 0.11.3 | `block-api, default, mac` | no | - | - |
 | either | 1.18.0 | `std, use_std` | no | - | - |
@@ -639,7 +636,7 @@ Resolved normal-edge packages: 120
 | once_cell | 1.21.4 | `alloc, default, race, std` | no | - | - |
 | opaque-debug | 0.3.1 | - | no | - | - |
 | pbkdf2 | 0.13.0 | `hmac` | no | - | - |
-| pin-project-lite | 0.2.17 | - | no | - | - |
+| pin-project-lite | 0.2.19 | - | no | - | - |
 | poly1305 | 0.9.1 | - | no | - | - |
 | polyval | 0.6.2 | - | no | - | - |
 | polyval | 0.7.3 | `hazmat` | no | - | - |
@@ -653,10 +650,10 @@ Resolved normal-edge packages: 120
 | rand_core | 0.10.1 | - | no | - | - |
 | redb | 4.4.0 | `default, std` | yes | - | - |
 | rustversion | 1.0.23 | - | yes | - | - |
-| serde | 1.0.229 | `alloc, default, derive, rc, serde_derive, std` | yes | - | - |
-| serde_core | 1.0.229 | `alloc, default, rc, result, std` | yes | - | - |
-| serde_derive | 1.0.229 | `default` | no | - | - |
-| serde_json | 1.0.154 | `alloc, default, float_roundtrip, std, unbounded_depth` | yes | - | - |
+| serde | 1.0.230 | `alloc, default, derive, rc, serde_derive, std` | yes | - | - |
+| serde_core | 1.0.230 | `alloc, default, rc, result, std` | yes | - | - |
+| serde_derive | 1.0.230 | `default` | no | - | - |
+| serde_json | 1.0.157 | `alloc, default, float_roundtrip, std, unbounded_depth` | yes | - | - |
 | sha1 | 0.11.0 | - | no | - | - |
 | sha2 | 0.11.1 | - | no | - | - |
 | sha3 | 0.12.0 | - | no | - | - |
@@ -757,7 +754,7 @@ Resolved normal-edge packages: 106
 | once_cell | 1.21.4 | `alloc, default, race, std` | no | - | - |
 | opaque-debug | 0.3.1 | - | no | - | - |
 | pbkdf2 | 0.13.0 | `hmac` | no | - | - |
-| pin-project-lite | 0.2.17 | - | no | - | - |
+| pin-project-lite | 0.2.19 | - | no | - | - |
 | poly1305 | 0.9.1 | - | no | - | - |
 | polyval | 0.6.2 | - | no | - | - |
 | proc-macro2 | 1.0.107 | `default, proc-macro` | yes | - | - |
@@ -769,10 +766,10 @@ Resolved normal-edge packages: 106
 | redb | 4.4.0 | `default, std` | yes | - | - |
 | regex-automata | 0.4.18 | `alloc, default, dfa, dfa-build, dfa-onepass, dfa-search, hybrid, meta, nfa, nfa-backtrack, nfa-pikevm, nfa-thompson, perf, perf-inline, perf-literal, perf-literal-multisubstring, perf-literal-substring, std, syntax, unicode, unicode-age, unicode-bool, unicode-case, unicode-gencat, unicode-perl, unicode-script, unicode-segment, unicode-word-boundary` | no | - | - |
 | regex-syntax | 0.8.11 | `default, std, unicode, unicode-age, unicode-bool, unicode-case, unicode-gencat, unicode-perl, unicode-script, unicode-segment` | no | - | - |
-| serde | 1.0.229 | `alloc, default, derive, serde_derive, std` | yes | - | - |
-| serde_core | 1.0.229 | `alloc, default, result, std` | yes | - | - |
-| serde_derive | 1.0.229 | `default` | no | - | - |
-| serde_json | 1.0.154 | `default, float_roundtrip, std, unbounded_depth` | yes | - | - |
+| serde | 1.0.230 | `alloc, default, derive, serde_derive, std` | yes | - | - |
+| serde_core | 1.0.230 | `alloc, default, result, std` | yes | - | - |
+| serde_derive | 1.0.230 | `default` | no | - | - |
+| serde_json | 1.0.157 | `default, float_roundtrip, std, unbounded_depth` | yes | - | - |
 | sha1 | 0.11.0 | - | no | - | - |
 | sha2 | 0.11.1 | - | no | - | - |
 | sharded-slab | 0.1.7 | - | no | - | - |

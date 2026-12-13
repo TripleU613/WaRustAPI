@@ -60,3 +60,17 @@ Live certificate verification, primary login and a message acknowledgement then
 succeeded. The generic snow adapter remains separately tested; hybrid selection,
 IK resume and larger record interoperability remain unresolved. See
 [messaging transport](../protocol/messaging-transport.md).
+
+## Dependency refresh 2026-12-13
+
+The workspace now requires snow 0.10.3 or a compatible patch.
+Its std feature uses `ring?/std`, so the 0.10.0 activation observation
+above is historical. Keep the existing default-resolver-crypto selection.
+The [dependency report](../protocol/dependency-report.md) records the
+selected features. The isolated experimental-noise graph and the Signal
+graph now resolve curve25519-dalek 5.1.0. The workspace lockfile removed
+both 4.1.3 and 5.0.0.
+
+Recheck with `cargo tree --locked -p whatsapp-api --no-default-features --features experimental-noise`
+and `cargo audit --file Cargo.lock`. The audit covers the workspace
+lockfile. Downstream library consumers resolve their own transitive versions.
