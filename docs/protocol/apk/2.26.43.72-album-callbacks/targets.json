@@ -1,0 +1,74 @@
+{
+  "chat": {
+    "class": "LX/0fy;",
+    "file": "chat.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A01",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/album/callbacks.rs"
+    ]
+  },
+  "commit": {
+    "class": "LX/FZm;",
+    "file": "commit.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "CwC",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/album/callbacks.rs"
+    ]
+  },
+  "equals": {
+    "class": "LX/09W;",
+    "file": "equals.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A00",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/album/callbacks.rs"
+    ]
+  },
+  "first": {
+    "class": "LX/Ej6;",
+    "file": "first.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "<init>",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/album/callbacks.rs"
+    ]
+  },
+  "refresh": {
+    "class": "LX/FZm;",
+    "file": "refresh.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "CwD",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/album/callbacks.rs"
+    ]
+  },
+  "second": {
+    "class": "LX/Ej7;",
+    "file": "second.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "<init>",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/album/callbacks.rs"
+    ]
+  }
+}

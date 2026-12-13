@@ -1,0 +1,35 @@
+# APK-derived structural disassembly: LX/FZm;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method CwD(VLL) flags=0x1 registers=5
+  # full signature: LX/FZm;->CwD(LX/18U;LX/18U;)V
+  0000..0006 op=71 invoke-static {v3, v4}, LX/00l;->A0A(Ljava/lang/Object;Ljava/lang/Object;)V
+  0006..000c op=17 const-wide/32 v0, #0x80000
+  000c..0012 op=6e invoke-virtual {v3, v0, v1}, LX/18U;->A0g(J)Z
+  0012..0014 op=0a move-result v0
+  0014..0018 op=39 if-nez v0, +0x1f
+  0018..001e op=17 const-wide/32 v0, #0x20000000
+  001e..0024 op=6e invoke-virtual {v3, v0, v1}, LX/18U;->A0g(J)Z
+  0024..0026 op=0a move-result v0
+  0026..002a op=39 if-nez v0, +0x16
+  002a..0034 op=18 const-wide v0, #0x10000000000 (1099511627776)
+  0034..003a op=6e invoke-virtual {v3, v0, v1}, LX/18U;->A0g(J)Z
+  003a..003c op=0a move-result v0
+  003c..0040 op=39 if-nez v0, +0xb
+  0040..0046 op=17 const-wide/32 v0, #0x800000
+  0046..004c op=6e invoke-virtual {v3, v0, v1}, LX/18U;->A0g(J)Z
+  004c..004e op=0a move-result v0
+  004e..0052 op=38 if-eqz v0, +0x12
+  0052..0056 op=54 iget-object v1, v2, LX/FZm;->A06:LX/08Y;
+  0056..005a op=13 const/16 v0, #0x3c7f
+  005a..0060 op=6e invoke-virtual {v1, v0}, LX/00E;->A14(I)Z
+  0060..0062 op=0a move-result v0
+  0062..0066 op=39 if-nez v0, +0x8
+  0066..006a op=54 iget-object v1, v2, LX/FZm;->A08:LX/0UG;
+  006a..006c op=12 const/4 v0, #0xff (-1)
+  006c..0072 op=6e invoke-virtual {v1, v4, v0}, LX/0UG;->A0P(LX/18U;I)V
+  0072..0074 op=0e return-void
+  # exception table: 0 try range(s)
+.end method

@@ -5,6 +5,8 @@ pub use extra::{
 };
 mod composition;
 pub use composition::{TeeAlbumComposition, tee_member_ready};
+mod callbacks;
+pub use callbacks::{AlbumCallbackCount, AlbumCallbacks, AlbumChatState, AlbumCommit};
 mod state;
 pub use state::{AlbumMember, AlbumRow, AlbumState, StoredAlbum};
 

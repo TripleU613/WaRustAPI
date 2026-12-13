@@ -1,0 +1,42 @@
+{
+  "chat.txt": {
+    "bytes": 1329,
+    "sha256": "8c0cddb7d7ad0391acf1e9ce439421cabce3239ecb23426dfdb3b4d85230c713"
+  },
+  "commit.txt": {
+    "bytes": 7923,
+    "sha256": "706acd2810351ff0692987d5cd1c42c9d2ef65c42803ffa8bf4aba26746cc666"
+  },
+  "equals.txt": {
+    "bytes": 777,
+    "sha256": "2607a314e6a36e1f13278f7c5a07aaa35a33a6689bef363712e2e506023acc56"
+  },
+  "first.txt": {
+    "bytes": 737,
+    "sha256": "effa8c056ede534123b2bef5fa89924001db7f82cdf6b0e49e615164f7c8afe9"
+  },
+  "inventory.json": {
+    "bytes": 2741,
+    "sha256": "362fcbfe5a062331bf8c4ee4c0eb6b616ee57b7a34d020c1a8b631aa9740a13a"
+  },
+  "manifest.json": {
+    "bytes": 1000,
+    "sha256": "af9eafff8b7060c2d4513d4adb98ec0d35c98c8b86dcf2b4ab47a31ae8fd25ef"
+  },
+  "refresh.txt": {
+    "bytes": 1705,
+    "sha256": "0020ab2e1e99e069800ddb23b16c1fb6f29968b6579bc80f0619bde2266766e5"
+  },
+  "second.txt": {
+    "bytes": 737,
+    "sha256": "d37c156a13489e855a550c9551b9c3812bc6c956fdff62dc873f9123186de962"
+  },
+  "targets.json": {
+    "bytes": 1865,
+    "sha256": "898e02620b9c130e706b0b56e90664849a5ddb66e45979c408ff68a7d2449669"
+  },
+  "tokens.json": {
+    "bytes": 23020,
+    "sha256": "eb23b56ce46354e68e6c09f38d69e568e8c3a7c012bc02450e15454531cb002a"
+  }
+}

@@ -2415,6 +2415,27 @@
       "description": "Project Android message_album columns from the parent row ID, observed counts and nullable expectations."
     },
     {
+      "symbol": "whatsapp_api::model::album::AlbumState::refresh_notification",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Return the optional parent notification code for child flags and Android property 0x3c7f without changing album membership."
+    },
+    {
+      "symbol": "whatsapp_api::model::album::AlbumChatState::from_provider",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Evaluate nullable parent chat equality separately from provider presence using supplied Android state."
+    },
+    {
+      "symbol": "whatsapp_api::model::album::AlbumCallbacks::commit",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Replay an album commit using supplied child chat, key bit, media type and parent chat state. Update both observer lists independently and return requested parent effects."
+    },
+    {
       "symbol": "whatsapp_api::model::album::AlbumState::reload_members",
       "x-cli": null,
       "x-transport": ["library"],

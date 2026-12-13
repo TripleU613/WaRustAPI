@@ -315,3 +315,35 @@ sort IDs, so journal inspection continues to use local history.
 
 **Unknown.** SQL tie order, live feature settings and scheduling across
 concurrent callbacks. Equal sort IDs retain caller order in Rust.
+
+## Album observer callbacks
+
+**Confirmed, Android 2.26.43.72.** For an 18i parent and 1eQ child,
+[FZm.CwC](apk/2.26.43.72-album-callbacks/commit.txt) updates DDv.A00
+and IaT.A01 independently when child 1dW.A02 is false and A00 is present.
+Each map uses the child chat and searches its list for the first matching
+parent 18U.A0k. New [Ej6](apk/2.26.43.72-album-callbacks/first.txt) and
+[Ej7](apk/2.26.43.72-album-callbacks/second.txt) entries start at zero.
+Type 1 increments A00 and type 3 increments A01. Other media types can
+create an entry without incrementing either count. The broader F3O classes
+used by [stored counters](#album-counter-callbacks) do not apply here.
+
+At 01c6..01fc, a media child triggers 0G2.A0E unless
+[0fy.A01](apk/2.26.43.72-album-callbacks/chat.txt) returns true. That requires
+A03, a present A01 provider, [nullable equality](apk/2.26.43.72-album-callbacks/equals.txt)
+between its chat and the parent chat, and false from 0KC.A0M.
+Even a non-media child reaches 01fc. The final boolean requests
+0a2.A09(-1), then every album parent gets 0UG.A0P(45).
+
+[FZm.CwD](apk/2.26.43.72-album-callbacks/refresh.txt) instead tests child
+[18U.A0o](apk/2.26.43.72-album-reload/flag.txt) bits 19, 29, 40 and 23.
+Any one triggers 0UG.A0P(-1) when property 0x3c7f is false. It performs
+no membership lookup or cache reset.
+
+**Offline mapping.** AlbumCallbacks::commit accepts caller-supplied chat
+identities and raw child metadata. The two maps belong to one account.
+AlbumChatState::from_provider distinguishes a missing provider from a
+provider returning null. AlbumState::refresh_notification computes the
+optional second callback code. These methods describe effects without
+invoking observers. **Unknown** are live property values, scheduling,
+the meaning of 0KC.A0M and when other components drain each map.
