@@ -1449,7 +1449,7 @@ Each result includes `prediction.outputs` in model order and a combined
 output names and nonfinite model values. The local format accepts resolved
 arrays, signed short indexes, integer category codes and float weights.
 **Unknown.** The reader supports [model protobuf input](#android-status-model-protobuf).
-Boosting and final device ordering remain open. There is no
+[Score adjustments](#status-score-adjustments) and [order](#status-presentation-order) use supplied inputs. There is no
 claim that the example uses production weights.
 
 ## Android status model protobuf
@@ -1554,4 +1554,35 @@ Rust parses the supplied string once per forest, preserving object order.
 Invalid JSON produces no adjustments. The reader uses standard JSON and
 decimal values. Android-specific lenient JSON syntax is unverified.
 **Unknown.** The production configuration, handset comparisons and
-subsequent presentation order remain open.
+device comparison remain open. See [presentation order](#status-presentation-order).
+
+## Status presentation order
+
+**Confirmed, Android 2.26.43.72.** [I4h.CV0](apk/2.26.43.72-status-boost/apply.txt)
+07ce–0844 passes the score map to [ICA.compare](apk/2.26.43.72-status-order/compare.txt).
+It checks [type 11](apk/2.26.43.72-status-order/special11.txt) before
+[type 7](apk/2.26.43.72-status-order/special7.txt). An ordinary row
+with a score compares above one without. [I9M.compareTo](apk/2.26.43.72-status-order/score.txt)
+uses Java Double.compare on the adjusted combined value. Equal or absent
+scores fall back to the signed [HeD.A08 value](apk/2.26.43.72-status-order/secondary.txt).
+
+[07Z.A1O](apk/2.26.43.72-status-order/sorted.txt) performs a stable
+[object array sort](apk/2.26.43.72-status-order/array.txt). The
+[returned view](apk/2.26.43.72-status-order/view.txt) reads through
+[NBe.get](apk/2.26.43.72-status-order/read.txt), which maps position
+i to [size minus one minus i](apk/2.26.43.72-status-order/index.txt).
+Consequently type 11 appears first, then 7, then ordinary rows by descending
+score and descending secondary value. Exact ties reverse input order.
+
+**Local.** With JSON output, pass one `order_keys` entry per requested
+position in `status-cache-read`, including duplicates. For example,
+`[{"jid_type":0,"secondary":4},{"jid_type":0,"secondary":4}]` gives
+`presentation_position` values 2 and 1 without a model. Output rows
+stay in input order. The library returns zero-based indices in display
+order. It accepts mixed scored and unscored rows. The CLI uses a forest
+for all rows when supplied and otherwise treats every score as absent.
+
+**Unknown.** ICA returns positive for either argument order when both
+rows have the same special type. Rust treats these as tied to keep a
+consistent comparator. Whether those duplicates occur on a handset,
+how scores persist between refreshes and device parity remain open.

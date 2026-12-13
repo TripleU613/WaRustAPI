@@ -83,6 +83,7 @@ pub fn cache_read(json: bool) -> Result<(), Error> {
         PostCache, PostRow,
         features::{Activity, FeatureSelection, Viewer},
         forest::{Forest, Prediction},
+        order::{OrderKey, presentation_order},
     };
     #[derive(serde::Deserialize)]
     #[serde(deny_unknown_fields)]
@@ -108,6 +109,7 @@ pub fn cache_read(json: bool) -> Result<(), Error> {
         activity: Option<Activity>,
         viewer: Option<Viewer>,
         forest: Option<Forest>,
+        order_keys: Option<Vec<OrderKey>>,
     }
     let Request {
         source,
@@ -120,6 +122,7 @@ pub fn cache_read(json: bool) -> Result<(), Error> {
         activity,
         viewer,
         forest,
+        order_keys,
     } = read()?;
     let bytes = blobs
         .into_iter()
@@ -139,6 +142,20 @@ pub fn cache_read(json: bool) -> Result<(), Error> {
             "status_cache_read",
             "activity requires feature_selection",
         ));
+    }
+    if let Some(keys) = &order_keys {
+        if keys.len() != source.input.users.len() {
+            return Err(Error::invalid(
+                "status_cache_read",
+                "order_keys requires one entry per input position",
+            ));
+        }
+        if !json {
+            return Err(Error::invalid(
+                "status_cache_read",
+                "order_keys requires JSON output",
+            ));
+        }
     }
     if forest.is_some() && viewer.is_none() {
         return Err(Error::invalid(
@@ -173,42 +190,60 @@ pub fn cache_read(json: bool) -> Result<(), Error> {
             #[serde(skip_serializing_if = "Option::is_none")]
             prediction: Option<Prediction>,
             #[serde(skip_serializing_if = "Option::is_none")]
+            presentation_position: Option<usize>,
+            #[serde(skip_serializing_if = "Option::is_none")]
             rates: Option<std::collections::BTreeMap<String, f64>>,
             #[serde(skip_serializing_if = "Option::is_none")]
             categorical_features: Option<std::collections::BTreeMap<String, String>>,
             #[serde(skip_serializing_if = "Option::is_none")]
             numeric_features: Option<std::collections::BTreeMap<String, serde_json::Number>>,
         }
-        // Stream one position at a time, including for duplicate user keys.
-        serde_json::Serializer::new(std::io::stdout().lock())
-            .collect_seq(results.iter().enumerate().map(|(index, input)| {
-                let categorical_features = categories.as_ref().map(|categories| {
-                    let story = activity.as_ref().and_then(|(snapshot, users)| {
-                        snapshot.stories.as_ref()?.rows.get(&users[index])
-                    });
-                    categories.for_row(story, input)
+        let preview = |(index, input)| {
+            let categorical_features = categories.as_ref().map(|categories| {
+                let story = activity.as_ref().and_then(|(snapshot, users)| {
+                    snapshot.stories.as_ref()?.rows.get(&users[index])
                 });
-                let numeric_features =
-                    feature_selection.as_ref().map(|selection| match &activity {
-                        Some((snapshot, users)) => {
-                            snapshot.numeric_for(selection, users[index], input)
-                        }
-                        None => selection.numeric(input),
-                    });
-                let prediction = forest
-                    .as_ref()
-                    .zip(numeric_features.as_ref())
-                    .zip(categorical_features.as_ref())
-                    .map(|((model, numeric), strings)| model.predict(numeric, strings));
-                Preview {
-                    input,
-                    categorical_features,
-                    numeric_features,
-                    prediction,
-                    rates: include_rates.then(|| input.windows.ranking_rates(posts)),
-                }
+                categories.for_row(story, input)
+            });
+            let numeric_features = feature_selection.as_ref().map(|selection| match &activity {
+                Some((snapshot, users)) => snapshot.numeric_for(selection, users[index], input),
+                None => selection.numeric(input),
+            });
+            let prediction = forest
+                .as_ref()
+                .zip(numeric_features.as_ref())
+                .zip(categorical_features.as_ref())
+                .map(|((model, numeric), strings)| model.predict(numeric, strings));
+            Preview {
+                input,
+                categorical_features,
+                numeric_features,
+                prediction,
+                presentation_position: None,
+                rates: include_rates.then(|| input.windows.ranking_rates(posts)),
+            }
+        };
+        let mut serializer = serde_json::Serializer::new(std::io::stdout().lock());
+        let previews = results.iter().enumerate().map(preview);
+        if let Some(keys) = order_keys {
+            // Retain only sort keys during the first pass. Numeric and category
+            // maps can be large and are needed for only one row at a time.
+            let rows: Vec<_> = keys
+                .into_iter()
+                .zip(previews.clone().map(|row| row.prediction.map(|p| p.score)))
+                .collect();
+            let mut positions = vec![0; rows.len()];
+            for (rank, index) in presentation_order(&rows).into_iter().enumerate() {
+                positions[index] = rank + 1;
+            }
+            serializer.collect_seq(previews.zip(positions).map(|(mut row, pos)| {
+                row.presentation_position = Some(pos);
+                row
             }))
-            .map_err(std::io::Error::other)?;
+        } else {
+            serializer.collect_seq(previews)
+        }
+        .map_err(std::io::Error::other)?;
         println!();
     } else {
         println!(

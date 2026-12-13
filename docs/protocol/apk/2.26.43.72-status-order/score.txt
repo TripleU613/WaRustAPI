@@ -1,0 +1,17 @@
+# APK-derived structural disassembly: LX/I9M;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method compareTo(IL) flags=0x1041 registers=6
+  # full signature: LX/I9M;->compareTo(Ljava/lang/Object;)I
+  0000..0004 op=1f check-cast v5, LX/I9M;
+  0004..0006 op=12 const/4 v0, #0x0
+  0006..000c op=71 invoke-static {v5, v0}, LX/00l;->A09(Ljava/lang/Object;I)V
+  000c..0010 op=53 iget-wide v2, v4, LX/I9M;->A00:D
+  0010..0014 op=53 iget-wide v0, v5, LX/I9M;->A00:D
+  0014..001a op=71 invoke-static {v2, v3, v0, v1}, Ljava/lang/Double;->compare(DD)I
+  001a..001c op=0a move-result v0
+  001c..001e op=0f return v0
+  # exception table: 0 try range(s)
+.end method

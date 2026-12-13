@@ -2297,6 +2297,13 @@
       "description": "Rank resolved frequent group rows by summed type counts and effective chat time."
     },
     {
+      "symbol": "whatsapp_api::model::status_ranking::order::presentation_order",
+      "description": "Return zero-based original indices in Android status presentation order for resolved keys and optional scores.",
+      "x-cli": "status-cache-read",
+      "x-transport": ["library", "cli"],
+      "x-live": false
+    },
+    {
       "symbol": "whatsapp_api::model::status_ranking::forest::Forest::predict",
       "description": "Score the projected status maps with a supplied per-tree model and return named outputs and their weighted sum.",
       "x-cli": "status-cache-read",
@@ -23963,6 +23970,7 @@
         "operationId": "statusCacheRead",
         "x-library": [
           "whatsapp_cli::status_engagement::cache_read",
+          "whatsapp_api::model::status_ranking::order::presentation_order",
           "whatsapp_api::model::status_ranking::forest::Forest::predict",
           "whatsapp_api::model::status_ranking::features::Viewer::categories",
           "whatsapp_api::model::status_ranking::features::Categories::for_row",
@@ -24213,6 +24221,19 @@
                       }
                     },
                     "description": "Resolved local membership sets and supplied wall clock. Chat elapsed time also requires chat_context."
+                  },
+                  "order_keys": {
+                    "type": "array",
+                    "description": "JSON output only. Supply one resolved HeD key per source.input.users position, including repeats. Without a forest all scores are absent.",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": ["jid_type", "secondary"],
+                      "properties": {
+                        "jid_type": {"type":"integer","format":"int32","description":"Resolved JID type. Types 11 and 7 precede ordinary rows."},
+                        "secondary": {"type":"integer","format":"int64","description":"Signed HeD.A08 value used for equal or absent scores."}
+                      }
+                    }
                   },
                   "forest": {
                     "oneOf": [
@@ -24709,6 +24730,11 @@
                             "type": "null"
                           }
                         ]
+                      },
+                      "presentation_position": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "description": "One-based display position when order_keys is present. Output stays in input order."
                       },
                       "prediction": {
                         "type": "object",

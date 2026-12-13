@@ -6,6 +6,7 @@ pub mod forest;
 pub mod frequent;
 pub mod lists;
 pub mod membership;
+pub mod order;
 pub mod recent;
 use serde::{Deserialize, Serialize};
 use std::collections::HashMap;

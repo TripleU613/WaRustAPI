@@ -60,7 +60,7 @@ Usage: whatsapp-cli status-window-cache [OPTIONS]...
 
 ## whatsapp-cli status-cache-read
 
-Read status cache blobs offline, rebuild misses, merge today’s activity and optionally use stored_participants, source.call_log, chat_context, post_history, include_rates, feature_selection, activity with optional stories, chat_lists, channels and contact_ranks, viewer for categorical features and forest for offline scores from arrays or proto_hex with optional compact storage and boost_config rules
+Read status cache blobs offline, rebuild misses, merge today’s activity and optionally use stored_participants, source.call_log, chat_context, post_history, include_rates, feature_selection, activity with optional stories, chat_lists, channels and contact_ranks, viewer for categorical features and forest for offline scores from arrays or proto_hex with optional compact storage and boost_config rules. Supply order_keys for presentation positions
 
 ```
 Usage: whatsapp-cli status-cache-read [OPTIONS]...

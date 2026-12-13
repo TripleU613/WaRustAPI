@@ -1212,3 +1212,32 @@ fn status_boost_changes_only_eligible_combined_scores() {
         assert_eq!(read(&data), expected);
     }
 }
+
+#[test]
+fn status_order_preserves_positions_and_reverses_tied_scores() {
+    let mut data = serde_json::json!({
+    "source":{"input":{"today":100,"day":90,"week":30,"thirty_days":1,"users":[1,2,3,4,1,5],"signals":[],"rows":[]}},
+    "blobs":[],"feature_selection":{"omit_personalised":false,"enabled_properties":[]},
+    "activity":{"now_ms":0,"clamp_elapsed":false,"favorites_ready":true,"favorites":[1]},
+    "viewer":{"language_tag":"en"},
+    "order_keys":[{"jid_type":0,"secondary":1},{"jid_type":0,"secondary":6},{"jid_type":7,"secondary":0},{"jid_type":11,"secondary":0},{"jid_type":0,"secondary":1},{"jid_type":0,"secondary":2}]
+    });
+    let read = |data: &serde_json::Value| {
+        let out = run(&data.to_string(), "status-cache-read");
+        assert!(
+            out.status.success(),
+            "{}",
+            String::from_utf8_lossy(&out.stderr)
+        );
+        serde_json::from_slice::<Vec<serde_json::Value>>(&out.stdout)
+            .unwrap()
+            .into_iter()
+            .map(|row| row["presentation_position"].as_u64().unwrap())
+            .collect::<Vec<_>>()
+    };
+    assert_eq!(read(&data), [6, 3, 2, 1, 5, 4]);
+    data["forest"] = serde_json::json!({"features":["is_favorite"],"feature_is_categorical":[false],"objective":1,"outputs":["score"],"base_scores":[0.0],"trees":[{"values":[0.5,1,3],"features":[0],"left":[1],"right":[2],"default_left":[true]}]});
+    assert_eq!(read(&data), [4, 5, 2, 1, 3, 6]);
+    data["order_keys"].as_array_mut().unwrap().pop();
+    assert!(!run(&data.to_string(), "status-cache-read").status.success());
+}
