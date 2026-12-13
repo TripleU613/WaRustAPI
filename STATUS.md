@@ -1,3 +1,5 @@
+**Group notices before voting (2026-12-13, offline).** PollTap::notice distinguishes direct callbacks, group terms and the non-initiator introduction. [Android branches and runtime inputs](docs/protocol/android-polls.md#group-notices-before-voting)
+
 **Personal poll selection (2026-12-13, offline).** PollSelection previews a tap from the retained personal ballot, including withdrawal, replacement and answered quizzes. [Callback trace](docs/protocol/android-polls.md#personal-vote-selection)
 
 **Quiz visibility correction (2026-12-13, offline).** The newsletter deleted flag disables the manager exception. Supplied membership rows now support Android deletion and refresh transitions. [Branch evidence](docs/protocol/android-polls.md#newsletter-membership-and-deletion)

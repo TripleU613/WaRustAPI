@@ -1911,6 +1911,20 @@
       "description": "Reconcile an own acknowledgement including rejected pending rows and supplied PollMessageViews. Returns PollAckResult and Unchanged, Missing, LegacyDisplacement or Hidden with refresh_preview. LegacyDisplacement removes the supplied old row and cache entry and invalidates matching preview slots. Uses the supplied displacement property. No notification is sent."
     },
     {
+      "symbol": "whatsapp_api::store::poll::PollTap::notice",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Project NoAction, Callback, GroupTerms with recheck_intro, or Introduction for an offline poll tap. PollNoticeContext supplies activity, bots (user, is_agent, introductory_state), cached, agents_enabled, terms_id_present, terms_seen, intro_enabled, intro_seen, intro_id_present, bubble, entry_point and activity_excluded. No acceptance or dispatch."
+    },
+    {
+      "symbol": "whatsapp_api::store::poll::PollNotice::after_terms_callback",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Project the GroupTerms continuation using the captured recheck flag and current PollNoticeContext. Returns Introduction or Callback, or None for other steps. Does not mutate notice state or submit a vote."
+    },
+    {
       "symbol": "whatsapp_api::store::poll::PollSelection::read",
       "x-cli": null,
       "x-transport": ["library"],

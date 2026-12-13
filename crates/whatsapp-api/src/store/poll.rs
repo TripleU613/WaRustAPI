@@ -18,7 +18,8 @@ mod results;
 ))]
 pub(crate) use ballots::record as record_ballot;
 pub use ballots::{
-    DirectPollTally, GroupPollTally, PollSelection, PollTap, QuizChoice, QuizFeedback,
+    DirectPollTally, GroupPollTally, PollAgent, PollNotice, PollNoticeContext, PollSelection,
+    PollTap, QuizChoice, QuizFeedback,
 };
 pub use edit::{JournalPollOption, PollEditCheck};
 pub use local::LocalPollSave;

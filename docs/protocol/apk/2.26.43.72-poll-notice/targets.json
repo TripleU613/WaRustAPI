@@ -1,0 +1,156 @@
+{
+  "action": {
+    "class": "LX/2xR;",
+    "file": "action.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "<clinit>",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/store/poll/ballots/notice.rs"
+    ]
+  },
+  "agent": {
+    "class": "LX/1bn;",
+    "file": "agent.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A00",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/store/poll/ballots/notice.rs"
+    ]
+  },
+  "equals": {
+    "class": "LX/2LC;",
+    "file": "equals.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A1X",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/store/poll/ballots/notice.rs"
+    ]
+  },
+  "exclude": {
+    "class": "LX/6of;",
+    "file": "exclude.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A1Q",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/store/poll/ballots/notice.rs"
+    ]
+  },
+  "flags": {
+    "class": "LX/2xR;",
+    "file": "flags.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "<init>",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/store/poll/ballots/notice.rs"
+    ]
+  },
+  "gate": {
+    "class": "LX/6pv;",
+    "file": "gate.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A02",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/store/poll/ballots/notice.rs"
+    ]
+  },
+  "interaction": {
+    "class": "LX/DDJ;",
+    "file": "interaction.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "<init>",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/store/poll/ballots/notice.rs"
+    ]
+  },
+  "intro": {
+    "class": "LX/6pv;",
+    "file": "intro.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A01",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/store/poll/ballots/notice.rs"
+    ]
+  },
+  "next": {
+    "class": "LX/8Gh;",
+    "file": "next.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "C6R",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/store/poll/ballots/notice.rs"
+    ]
+  },
+  "open": {
+    "class": "LX/DD7;",
+    "file": "open.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0F",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/store/poll/ballots/notice.rs"
+    ]
+  },
+  "resume": {
+    "class": "LX/Ffr;",
+    "file": "resume.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "invoke",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/store/poll/ballots/notice.rs"
+    ]
+  },
+  "special": {
+    "class": "LX/DC1;",
+    "file": "special.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "<clinit>",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/store/poll/ballots/notice.rs"
+    ]
+  },
+  "state": {
+    "class": "LX/2Sq;",
+    "file": "state.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A00",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/store/poll/ballots/notice.rs"
+    ]
+  },
+  "types": {
+    "class": "Lcom/whatsapp/bot/infra/core/tos/BotInteractionType;",
+    "file": "types.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "<clinit>",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/store/poll/ballots/notice.rs"
+    ]
+  }
+}

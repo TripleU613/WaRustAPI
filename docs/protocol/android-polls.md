@@ -320,3 +320,38 @@ IDs before any downstream validation.
 **Unknown.** Other interaction gates and live acceptance are unverified.
 The caller supplies time and 18U.A0M. The preview does not persist a vote,
 advance a cursor or send a message.
+
+## Group notices before voting
+
+**Confirmed, Android 2.26.43.72.** [FGJ.C6b](apk/2.26.43.72-poll-selection/tap.txt)
+invokes the withdrawal callback directly and sends a nonempty choice list
+through 6pv.A02 with 2xR.A0K. The [action and constructor](apk/2.26.43.72-poll-notice/targets.json)
+identify POLL_VOTE and enable both notice checks without consuming the gesture.
+
+[6pv.A02](apk/2.26.43.72-poll-notice/gate.txt) at 001e..00ce invokes the
+callback for a non-group, missing activity, missing or empty cached bot
+set, or true A0E. During asynchronous lookup the null branch at 02c0..02ee
+can still reach group terms. Only an explicit false enables the introduction.
+At 0128..019a the Meta AI member and DD7.A0F control AI_OPEN_GROUP_TOS.
+The loop at 0232..0294 excludes that member and DC1.A00. If another
+1bn.A00 agent is present, group terms also require 2TW.A06.
+[DD7.A0F](apk/2.26.43.72-poll-notice/open.txt) requires a notice ID
+and false A09. POLL_VOTE skips the separate A0B interaction.
+
+[6pv.A01](apk/2.26.43.72-poll-notice/intro.txt) excludes bubble launches,
+mat_entry_point 51 and 8ox.BVx. It checks 0jC.A01, 2TW.A06, DD7.A0H,
+an agent whose 2Sq.A00 yields 02X.A00 and a non-null notice ID before
+requesting AI_GROUP_AGENT_NON_INITIATOR_NUX. [8Gh.C6R](apk/2.26.43.72-poll-notice/next.txt)
+schedules the [Ffr continuation](apk/2.26.43.72-poll-notice/resume.txt)
+which can check A01 again before invoking the action.
+
+**Inferred Rust mapping.** PollTap::notice projects the next UI step.
+PollNotice::after_terms_callback applies only to a group terms continuation.
+Use the original group membership snapshot and current notice predicates.
+The model receives Android classifications and predicate results from the
+caller. Callback means the action would be invoked, with no claim about
+the resulting vote.
+
+**Unknown.** Live cache contents, feature settings, notice availability,
+dialog completion and server acceptance remain unverified. These functions
+do not display dialogs, persist consent or transmit anything.
