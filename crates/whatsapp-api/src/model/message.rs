@@ -339,6 +339,11 @@ pub enum MessageContent {
         /// Optional parent reference.
         quoted: Option<MessageRef>,
     },
+    /// A request to share a phone number. No response is generated.
+    PhoneNumberRequest {
+        /// Optional quoted message.
+        quoted: Option<MessageRef>,
+    },
     /// A request for a location. No coordinates are shared automatically.
     LocationRequest {
         /// Optional quoted message.

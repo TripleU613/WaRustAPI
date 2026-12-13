@@ -1,0 +1,32 @@
+{
+  "phone-request-dy8-fields": {
+    "class": "LX/DY8;",
+    "file": "DY8-fields.txt",
+    "method_filter": "dynamicMethod",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/location_request.rs",
+      "crates/whatsapp-api/src/model/message.rs"
+    ]
+  },
+  "phone-request-fph-aet": {
+    "class": "LX/FPH;",
+    "file": "FPH-AET.txt",
+    "method_filter": "AET",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/location_request.rs",
+      "crates/whatsapp-api/src/model/message.rs"
+    ]
+  },
+  "phone-request-fph-cr7": {
+    "class": "LX/FPH;",
+    "file": "FPH-CR7.txt",
+    "method_filter": "CR7",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/location_request.rs",
+      "crates/whatsapp-api/src/model/message.rs"
+    ]
+  }
+}

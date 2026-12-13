@@ -257,6 +257,10 @@ fn validate(req: &SendRequest, limits: &Limits) -> Result<()> {
             "content",
             "selection replies are receive-only",
         )),
+        MessageContent::PhoneNumberRequest { .. } => Err(Error::invalid(
+            "content",
+            "phone number requests are receive-only",
+        )),
         MessageContent::LocationRequest { .. } | MessageContent::LocationRequestCancelled(_) => {
             Err(Error::invalid(
                 "content",

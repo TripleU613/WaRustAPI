@@ -1,4 +1,5 @@
 //! APK 2.26.43.72 FPJ.CR7 and FPZ.CR7. A request never grants location access.
+//! FPH.CR7 uses the same context-only shape for a phone number request.
 use super::{
     ChatId, Direction, MessageContent, MessageId, MessageKey, Node, SharedContext, chat_and_sender,
 };
@@ -8,6 +9,9 @@ use prost::Message;
 // DiW.dynamicMethod, DY7.dynamicMethod 003e, DdO.dynamicMethod 0046.
 #[derive(Message)]
 struct Envelope {
+    // DiW.54 -> DY8.dynamicMethod 003e. FPH.CR7 checks presence only.
+    #[prost(message, optional, tag = "54")]
+    phone: Option<Request>,
     #[prost(message, optional, tag = "136")]
     request: Option<Request>,
     #[prost(message, optional, tag = "138")]
@@ -74,16 +78,22 @@ pub(super) fn decode(
     own: &[Jid],
 ) -> Option<(MessageContent, Option<u32>)> {
     let mut roots = fields.iter().copied().filter(|n| *n != 35);
-    if !matches!(roots.next(), Some(136 | 138)) || roots.next().is_some() {
+    if !matches!(roots.next(), Some(54 | 136 | 138)) || roots.next().is_some() {
         return None;
     }
     let envelope = Envelope::decode(payload).ok()?;
-    if let Some(request) = envelope.request {
+    let phone = envelope.phone.is_some();
+    if let Some(request) = envelope.phone.or(envelope.request) {
         let (quoted, expiration) = request
             .context
             .unwrap_or_default()
             .resolve(key, node, own)?;
-        return Some((MessageContent::LocationRequest { quoted }, expiration));
+        let content = if phone {
+            MessageContent::PhoneNumberRequest { quoted }
+        } else {
+            MessageContent::LocationRequest { quoted }
+        };
+        return Some((content, expiration));
     }
     let update = envelope.update?;
     // FPZ.CR7 0032..0096, E9o.forNumber(1) = A01 (CANCEL).
@@ -111,6 +121,46 @@ mod tests {
         tests::{group_node, node},
     };
     use super::*;
+
+    #[test]
+    fn phone_request_presence_context_and_invalid_roots() {
+        // field 54, wire type 2. Empty DY8 still sets DiW.bitField1_ 0x400.
+        for n in [node(), group_node()] {
+            for raw in [&b"\xb2\x03\x00"[..], b"\x9a\x02\x00\xb2\x03\x00"] {
+                let SyncEvent::NewMessage(m) = event(b"fixture", &n, raw) else {
+                    panic!()
+                };
+                assert!(matches!(
+                    m.content,
+                    MessageContent::PhoneNumberRequest { quoted: None }
+                ));
+                assert_eq!(
+                    serde_json::to_value(&m.content).unwrap(),
+                    serde_json::json!({"PhoneNumberRequest":{"quoted":null}})
+                );
+            }
+        }
+        let SyncEvent::NewMessage(m) = event(b"fixture", &node(), b"\xb2\x03\x05\x0a\x03\x0a\x01Q")
+        else {
+            panic!()
+        };
+        assert!(
+            matches!(m.content,MessageContent::PhoneNumberRequest{quoted:Some(q)} if q.key.id.as_str()=="Q")
+        );
+        for raw in [
+            &b"\xb2\x03\x05\x0a\x03\xc8\x01\x01"[..],
+            b"\xb2\x03\x00\xb2\x03\x00",
+            b"\xb2\x03\x00\xc2\x08\x00",
+            b"\xb2\x03\x00\x0a\x01x",
+            b"\xb2\x03\x02\x0a\x01",
+            b"\xb0\x03\x01",
+        ] {
+            assert!(matches!(
+                event(b"fixture", &node(), raw),
+                SyncEvent::UnsupportedMessage(_)
+            ));
+        }
+    }
 
     #[test]
     fn location_request_presence_quote_expiry_and_mixed_roots() {
@@ -188,6 +238,7 @@ mod tests {
                 Some("status@broadcast"),
             ] {
                 let payload = Envelope {
+                    phone: None,
                     request: None,
                     update: Some(Update {
                         key: Some(Target {
@@ -237,6 +288,7 @@ mod tests {
     #[test]
     fn location_request_cancel_keeps_private_claims_separate_from_chat() {
         let payload = Envelope {
+            phone: None,
             request: None,
             update: Some(Update {
                 key: Some(Target {

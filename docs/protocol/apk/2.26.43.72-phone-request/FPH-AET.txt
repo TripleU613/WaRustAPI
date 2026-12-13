@@ -1,0 +1,35 @@
+# class: LX/FPH;
+# extends: Ljava/lang/Object;
+
+.method public AET(VLL)  # .registers 5
+    # full signature: LX/FPH;->AET(LX/18U;LX/F1S;)V
+    0000..0006  invoke-static  {v3, v4}, LX/00l;->A0A(Ljava/lang/Object;Ljava/lang/Object;)V
+    0006..000a  instance-of  v0, v3, LX/28q;
+    000a..000e  if-eqz  v0, +0x25
+    000e..0012  iget-object  v1, v4, LX/F1S;->A01:LX/DWP;
+    0012..0016  iget-object  v0, v1, Lcom/google/protobuf/GeneratedMessageLite$Builder;->instance:Lcom/google/protobuf/GeneratedMessageLite;
+    0016..001a  check-cast  v0, LX/DiW;
+    001a..001e  iget-object  v0, v0, LX/DiW;->requestPhoneNumberMessage_:LX/DY8;
+    001e..0022  if-nez  v0, +0x4
+    0022..0026  sget-object  v0, LX/DY8;->DEFAULT_INSTANCE:LX/DY8;
+    0026..002c  invoke-virtual  {v0}, Lcom/google/protobuf/GeneratedMessageLite;->toBuilder()Lcom/google/protobuf/GeneratedMessageLite$Builder;
+    002c..002e  move-result-object  v0
+    002e..0034  invoke-virtual  {v0}, Lcom/google/protobuf/GeneratedMessageLite$Builder;->build()Lcom/google/protobuf/GeneratedMessageLite;
+    0034..0036  move-result-object  v0
+    0036..003a  check-cast  v0, LX/DY8;
+    003a..0040  invoke-static  {v1, v0}, LX/DBf;->A0a(Lcom/google/protobuf/GeneratedMessageLite$Builder;Ljava/lang/Object;)LX/DiW;
+    0040..0042  move-result-object  v1
+    0042..0046  iput-object  v0, v1, LX/DiW;->requestPhoneNumberMessage_:LX/DY8;
+    0046..004a  iget  v0, v1, LX/DiW;->bitField1_:I
+    004a..004e  or-int/lit16  v0, v0, #0x400
+    004e..0052  iput  v0, v1, LX/DiW;->bitField1_:I
+    0052..0054  return-void
+    0054..005a  invoke-virtual  {v3}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+    005a..005c  move-result-object  v1
+    005c..0060  const-string  v0, "Unexpected message type "
+    0060..0066  invoke-static  {v0, v1}, LX/1Xl;->A0w(Ljava/lang/String;Ljava/lang/Object;)Ljava/lang/String;
+    0066..0068  move-result-object  v0
+    0068..006e  invoke-static  {v0}, LX/1Xl;->A0g(Ljava/lang/String;)Ljava/lang/IllegalStateException;
+    006e..0070  move-result-object  v0
+    0070..0072  throw  v0
+.end method

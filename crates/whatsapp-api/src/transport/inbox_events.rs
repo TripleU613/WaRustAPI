@@ -751,7 +751,7 @@ fn project(
             };
             return event_with_content(key, node, payload, Some(content), own);
         }
-        if fields.contains(&136) || fields.contains(&138) {
+        if fields.iter().any(|f| matches!(f, 54 | 136 | 138)) {
             let Some(content) = location_request::decode(key, node, payload, &fields, own) else {
                 return unsupported();
             };

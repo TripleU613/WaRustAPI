@@ -1,0 +1,19 @@
+# class: LX/FPH;
+# extends: Ljava/lang/Object;
+
+.method public CR7(LL)  # .registers 7
+    # full signature: LX/FPH;->CR7(LX/F2D;)LX/18U;
+    0000..0006  invoke-static  {v6}, LX/F2D;->A02(LX/F2D;)LX/DiW;
+    0006..0008  move-result-object  v0
+    0008..000c  iget  v0, v0, LX/DiW;->bitField1_:I
+    000c..0010  and-int/lit16  v0, v0, #0x400
+    0010..0014  if-eqz  v0, +0xe
+    0014..0018  iget-object  v4, v6, LX/F2D;->A0A:LX/1dW;
+    0018..001c  iget-wide  v2, v6, LX/F2D;->A05:J
+    001c..0020  const/16  v1, #0x48
+    0020..0024  new-instance  v0, LX/28q;
+    0024..002a  invoke-direct  {v0, v4, v1, v2, v3}, LX/18U;-><init>(LX/1dW;IJ)V
+    002a..002c  return-object  v0
+    002c..002e  const/4  v0, #0x0
+    002e..0030  return-object  v0
+.end method

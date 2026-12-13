@@ -1,0 +1,26 @@
+{
+  "DY8-fields.txt": {
+    "bytes": 2924,
+    "sha256": "f265a98efdee4631052723f9ddf25c00c83f6e2d83e3ea6603bd7a8dd96cd3dc"
+  },
+  "FPH-AET.txt": {
+    "bytes": 2077,
+    "sha256": "3a79c5a57eafbff085a6df13877a2a066092b6df2ef24a5538fd31b0130383d5"
+  },
+  "FPH-CR7.txt": {
+    "bytes": 755,
+    "sha256": "c1170c075b13ffeb8d311b3e9d2a98e7f2d665cd87f687d8322ca402769891cf"
+  },
+  "README.md": {
+    "bytes": 214,
+    "sha256": "4c44647dcdc95d86bb1895a5868571fdee21f73e1c2a2b745aabd2f4e79bde56"
+  },
+  "manifest.json": {
+    "bytes": 1000,
+    "sha256": "af9eafff8b7060c2d4513d4adb98ec0d35c98c8b86dcf2b4ab47a31ae8fd25ef"
+  },
+  "targets.json": {
+    "bytes": 865,
+    "sha256": "bcf6501561907894b068664b0b0366dd0d7a804485b140a29ec71bd1bd897f5e"
+  }
+}

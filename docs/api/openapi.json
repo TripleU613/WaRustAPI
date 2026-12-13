@@ -6318,6 +6318,34 @@
         "additionalProperties": false,
         "description": "Private received selection. No action is executed. The quoted parent and selected option are unverified."
       },
+      "PhoneNumberRequestContent": {
+        "type": "object",
+        "required": [
+          "PhoneNumberRequest"
+        ],
+        "properties": {
+          "PhoneNumberRequest": {
+            "type": "object",
+            "required": [
+              "quoted"
+            ],
+            "properties": {
+              "quoted": {
+                "type": [
+                  "object",
+                  "null"
+                ]
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "additionalProperties": false,
+        "x-cli": "events",
+        "x-transport": "Android incoming phone number request",
+        "x-live": false,
+        "description": "Receive-only request with an optional quoted message reference. It never shares a phone number."
+      },
       "LocationRequestContent": {
         "oneOf": [
           {
@@ -11558,6 +11586,9 @@
         },
         "x-selection-content": {
           "$ref": "#/components/schemas/SelectionContent"
+        },
+        "x-phone-number-request-content": {
+          "$ref": "#/components/schemas/PhoneNumberRequestContent"
         },
         "x-location-request-content": {
           "$ref": "#/components/schemas/LocationRequestContent"

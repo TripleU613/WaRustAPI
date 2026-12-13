@@ -88,8 +88,8 @@
     },
     {
       "apk_sha256": "887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e",
-      "bundles": 19,
-      "topics": 234,
+      "bundles": 20,
+      "topics": 237,
       "version": "2.26.43.72"
     }
   ],
@@ -102,7 +102,7 @@
       "crates/whatsapp-api/src/client.rs": 9,
       "crates/whatsapp-api/src/model/calendar.rs": 38,
       "crates/whatsapp-api/src/model/menu.rs": 71,
-      "crates/whatsapp-api/src/model/message.rs": 78,
+      "crates/whatsapp-api/src/model/message.rs": 81,
       "crates/whatsapp-api/src/model/poll_results.rs": 23,
       "crates/whatsapp-api/src/model/sticker_pack.rs": 9,
       "crates/whatsapp-api/src/outbox.rs": 25,
@@ -157,7 +157,7 @@
       "crates/whatsapp-api/src/transport/inbox_events/contact_cards.rs": 6,
       "crates/whatsapp-api/src/transport/inbox_events/interactive.rs": 20,
       "crates/whatsapp-api/src/transport/inbox_events/location.rs": 9,
-      "crates/whatsapp-api/src/transport/inbox_events/location_request.rs": 19,
+      "crates/whatsapp-api/src/transport/inbox_events/location_request.rs": 22,
       "crates/whatsapp-api/src/transport/inbox_events/menu.rs": 17,
       "crates/whatsapp-api/src/transport/inbox_events/order.rs": 11,
       "crates/whatsapp-api/src/transport/inbox_events/parent.rs": 1,
@@ -443,6 +443,6 @@
         "topic": "socket-sequence"
       }
     ],
-    "total": 2196
+    "total": 2199
   }
 }

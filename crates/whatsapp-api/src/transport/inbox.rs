@@ -6688,6 +6688,7 @@ mod tests {
                 b"\x92\x01\x07\x32\x03Map\x38\x09",
                 Some("live_location"),
             ),
+            ("ASK-PHONE", b"\xb2\x03\x00", Some("phone_request")),
             ("ASK-MAP", b"\xc2\x08\x00", Some("request")),
             (
                 "CANCEL-MAP",
@@ -6904,6 +6905,9 @@ mod tests {
                 MessageContent::ListMenu { menu, .. } => {
                     assert_eq!(kind, "menu");
                     assert_eq!(menu.sections[0].rows[0].id, "L");
+                }
+                MessageContent::PhoneNumberRequest { quoted: None } => {
+                    assert_eq!(kind, "phone_request")
                 }
                 MessageContent::LocationRequest { quoted: None } => assert_eq!(kind, "request"),
                 MessageContent::LocationRequestCancelled(c) => {
