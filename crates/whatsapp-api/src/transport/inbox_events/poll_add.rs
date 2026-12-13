@@ -1468,6 +1468,19 @@ mod tests {
             )
         })
         .unwrap();
+        assert_eq!(save(&db, "LOCAL", " C "), MissingContributor);
+        let identity = |db: &ProtocolStore, lid: &str| {
+            db.write(|tx| {
+                tx.put_json(
+                    Table::Checkpoints,
+                    b"login-identity",
+                    1,
+                    &serde_json::json!({"pn":OTHER,"lid":lid}),
+                )
+            })
+            .unwrap();
+        };
+        identity(&db, "67890@lid");
         let outcomes = std::thread::scope(|scope| {
             let a = scope.spawn(|| save(&db, "LOCAL", " C "));
             let b = scope.spawn(|| save(&db, "LOCAL", " C "));
@@ -1572,6 +1585,32 @@ mod tests {
         })
         .unwrap();
         assert_eq!(names, ["A", "B", "C"]);
+        use crate::store::poll::{PollControlRules, PollControls};
+        let controls = |excluded: &[i64]| {
+            db.read(|tx| {
+                PollControls::read(
+                    tx,
+                    &header,
+                    PollControlRules {
+                        participant_addition: true,
+                        now_ms: 123,
+                        ..Default::default()
+                    },
+                    excluded,
+                )
+            })
+            .unwrap()
+            .unwrap()
+        };
+        assert!(controls(&[]).any_addition);
+        assert_eq!(controls(&[]).removable, [14]);
+        assert!(controls(&[14]).any_addition);
+        assert!(controls(&[14]).removable.is_empty());
+        identity(&db, "67891@lid");
+        assert!(!controls(&[]).any_addition);
+        assert!(controls(&[]).removable.is_empty());
+        identity(&db, "67890@lid");
+
         assert_eq!(save(&db, "REJECT", "D"), Saved(EventCursor(3)));
         let reject = MessageId::new("REJECT").unwrap();
         let full = LocalPollAck {

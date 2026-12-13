@@ -683,3 +683,32 @@ the peer. Group tallies use the incoming creator contact. Group index
 recovery can identify older voters only from retained events. Counts for
 unrecoverable legacy voters remain untouched. This change applies on future
 mutations and does not reconstruct previously deleted option rows.
+
+## Poll option controls
+
+**Confirmed for Android 2.26.43.72.** The [retained methods](apk/2.26.43.72-poll-controls/)
+show two separate decisions. Eeb.A00 rejects chat type 21. For creators
+it protects the correct answer and selects property 0x9363 for originals
+or 0x9364 for additions with a child. Participants need property 0x9366,
+a child and membership in the account's option set. Eeb.A01 checks for
+any eligible addition on an active, unexpired parent with over two options.
+
+DGm.A03 at 00b2..011e filters the editor's two exclusion sets before
+counting. EWt.A04 can relax the minimum. At 0190..01d8 the row also
+needs a nonblank label, an open deadline and Eeb.A00 eligibility.
+Originals require the EWt.A05 and DE7.A0B edit conditions.
+
+FZp.CwC at 0184..01aa in [the insert path](apk/2.26.43.72-poll-conflicts/insert-option.txt)
+uses FZp.A00. Both this helper and Eyh.A00 use 2LE.A0H to get the
+account LID. In 16P.A0F at 00d4..0178 the loader uses contributor
+matches to build the set of owned option IDs.
+
+**Inferred Rust mapping.** PollControls::read projects a retained creation
+and matching checkpoint in stored order. The caller supplies runtime
+flags, state, clock and excluded IDs. New local proposals require the
+account LID. A phone number alone returns MissingContributor. Existing
+rows are unchanged, so older phone-keyed additions may lack an ownership
+match. This read does not remove rows or send anything.
+
+**Unknown.** Live property values, exact rendering order and handling
+of unresolved foreign candidates outside the stored snapshot remain unverified.

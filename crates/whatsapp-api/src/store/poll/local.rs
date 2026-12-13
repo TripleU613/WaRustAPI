@@ -6,8 +6,7 @@ use super::{
 use crate::{
     Error, Result,
     model::{
-        ids::{AccountGeneration, ChatId, ContactId, EventCursor, MessageId},
-        jid::{Jid, Server},
+        ids::{AccountGeneration, ChatId, EventCursor, MessageId},
         message::{Direction, Message, MessageContent, MessageKey},
         poll_results::{LocalPollRules, PollAddition, PollOptionSource},
         time::Timestamp,
@@ -71,24 +70,9 @@ impl PollCheckpoint {
             let Creator::Known(owner, current) = creator_rows(&read, &parent.key)? else {
                 return Ok(Refused(JournalPollOption::UnresolvedCreator));
             };
-            let Some(identity) =
-                read.get_json::<serde_json::Value>(Table::Checkpoints, b"login-identity", 1)?
-            else {
+            let Some(contact) = super::controls::own_lid(&read)? else {
                 return Ok(MissingContributor);
             };
-            let Some(actor) = [("pn", Server::User), ("lid", Server::Lid)]
-                .into_iter()
-                .find_map(|(field, server)| {
-                    let jid = Jid::parse(identity[field].as_str()?).ok()?;
-                    (jid.server == server
-                        && !jid.user.is_empty()
-                        && jid.user.bytes().all(|b| b.is_ascii_digit()))
-                    .then_some(jid)
-                })
-            else {
-                return Ok(MissingContributor);
-            };
-            let contact = ContactId::from_jid(&actor)?;
             let mut checkpoint = current.unwrap_or_else(|| Self::originals(poll));
             let creator = owner.to_string();
             let scope = Self::inbox_key(store, tx.generation(), chat, &creator, &parent.key.id)?;

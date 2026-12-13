@@ -1,0 +1,123 @@
+{
+  "actor": {
+    "class": "LX/FZp;",
+    "file": "actor.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A00",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/store/poll/controls.rs"
+    ]
+  },
+  "any": {
+    "class": "LX/Eeb;",
+    "file": "any.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A01",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/store/poll/controls.rs"
+    ]
+  },
+  "chat": {
+    "class": "LX/18U;",
+    "file": "chat.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0a",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/store/poll/controls.rs"
+    ]
+  },
+  "contains": {
+    "class": "LX/DBe;",
+    "file": "contains.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A1Z",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/store/poll/controls.rs"
+    ]
+  },
+  "filter": {
+    "class": "LX/6oj;",
+    "file": "filter.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A1O",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/store/poll/controls.rs"
+    ]
+  },
+  "lid": {
+    "class": "LX/2LE;",
+    "file": "lid.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0H",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/store/poll/controls.rs"
+    ]
+  },
+  "load": {
+    "class": "LX/16P;",
+    "file": "load.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0F",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/store/poll/controls.rs"
+    ]
+  },
+  "own": {
+    "class": "LX/Eyh;",
+    "file": "own.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A00",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/store/poll/controls.rs"
+    ]
+  },
+  "render": {
+    "class": "LX/DGm;",
+    "file": "render.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A03",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/store/poll/controls.rs"
+    ]
+  },
+  "row": {
+    "class": "LX/Eeb;",
+    "file": "row.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A00",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/store/poll/controls.rs"
+    ]
+  },
+  "type": {
+    "class": "LX/0Dn;",
+    "file": "type.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0a",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/store/poll/controls.rs"
+    ]
+  }
+}

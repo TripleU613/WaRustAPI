@@ -1,0 +1,45 @@
+# APK-derived structural disassembly: LX/Eeb;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A01(ZL) flags=0x11 registers=6
+  # full signature: LX/Eeb;->A01(LX/18c;)Z
+  0000..0002 op=12 const/4 v3, #0x0
+  0002..0006 op=52 iget v0, v5, LX/18c;->A00:I
+  0006..000a op=39 if-nez v0, +0x26
+  000a..000e op=54 iget-object v0, v4, LX/Eeb;->A01:LX/05a;
+  000e..0014 op=71 invoke-static {v0}, LX/8t4;->A0U(LX/05a;)LX/08q;
+  0014..0016 op=0c move-result-object v0
+  0016..001c op=71 invoke-static {v0, v5}, LX/F3D;->A04(LX/08q;LX/18c;)Z
+  001c..001e op=0a move-result v0
+  001e..0022 op=39 if-nez v0, +0x1a
+  0022..0026 op=54 iget-object v0, v5, LX/18c;->A0A:Lcom/google/common/collect/ImmutableList;
+  0026..002c op=72 invoke-interface {v0}, Ljava/util/List;->size()I
+  002c..002e op=0a move-result v1
+  002e..0030 op=12 const/4 v0, #0x2
+  0030..0034 op=37 if-le v1, v0, +0x11
+  0034..0038 op=54 iget-object v1, v5, LX/18c;->A0A:Lcom/google/common/collect/ImmutableList;
+  0038..003e op=71 invoke-static {v1}, LX/00l;->A05(Ljava/lang/Object;)V
+  003e..0042 op=20 instance-of v0, v1, Ljava/util/Collection;
+  0042..0046 op=38 if-eqz v0, +0x9
+  0046..004c op=72 invoke-interface {v1}, Ljava/util/Collection;->isEmpty()Z
+  004c..004e op=0a move-result v0
+  004e..0052 op=38 if-eqz v0, +0x3
+  0052..0054 op=0f return v3
+  0054..005a op=6e invoke-virtual {v1}, Ljava/util/AbstractCollection;->iterator()Ljava/util/Iterator;
+  005a..005c op=0c move-result-object v2
+  005c..0062 op=72 invoke-interface {v2}, Ljava/util/Iterator;->hasNext()Z
+  0062..0064 op=0a move-result v0
+  0064..0068 op=38 if-eqz v0, -0x9
+  0068..006e op=71 invoke-static {v2}, LX/DBc;->A0p(Ljava/util/Iterator;)LX/F1C;
+  006e..0070 op=0c move-result-object v1
+  0070..0076 op=6e invoke-virtual {v1}, LX/F1C;->A02()Z
+  0076..0078 op=0a move-result v0
+  0078..007c op=39 if-nez v0, -0xe
+  007c..0082 op=6e invoke-virtual {v4, v1, v5}, LX/Eeb;->A00(LX/F1C;LX/18c;)Z
+  0082..0084 op=0a move-result v0
+  0084..0088 op=38 if-eqz v0, -0x14
+  0088..008a op=12 const/4 v0, #0x1
+  008a..008c op=0f return v0
+.end method

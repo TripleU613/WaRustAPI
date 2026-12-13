@@ -1,5 +1,7 @@
 //! Transactional poll option reconciliation on supplied Android message rows.
 mod ballots;
+mod controls;
+pub use controls::{PollControlRules, PollControls};
 mod edit;
 mod local;
 mod local_ack;

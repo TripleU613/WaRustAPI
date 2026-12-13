@@ -1,0 +1,13 @@
+# APK-derived structural disassembly: LX/18U;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A0a(Z) flags=0x1 registers=2
+  # full signature: LX/18U;->A0a()Z
+  0000..0004 op=54 iget-object v0, v1, LX/18U;->A0j:LX/1dW;
+  0004..0008 op=54 iget-object v0, v0, LX/1dW;->A00:LX/0DY;
+  0008..000e op=71 invoke-static {v0}, LX/0Dn;->A0a(Lcom/whatsapp/infra/core/jid/Jid;)Z
+  000e..0010 op=0a move-result v0
+  0010..0012 op=0f return v0
+.end method
