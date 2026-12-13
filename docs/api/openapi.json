@@ -2581,6 +2581,13 @@
       "description": "Report the saved call clock path without exposing the timestamp."
     },
     {
+      "symbol": "whatsapp_api::model::call_log::CallHistoryRow::group_preview_en",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Resolve English group, voice chat and multi-person reminder text from message_from_me, GroupCallActivity active and ringing, disabled_as_silenced, normalized peer and is_account. Direct calls and unresolved required modes return None."
+    },
+    {
       "symbol": "whatsapp_api::model::call_log::CallHistoryRow::direct_preview_en",
       "x-cli": null,
       "x-transport": ["library"],

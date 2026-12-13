@@ -71,15 +71,135 @@ impl CallHistoryRow {
         if message_from_me || !(0..=4).contains(&self.result) {
             return Some(base.into());
         }
-        let checks = self.notification_checks();
-        // 1bD.A01 tests DND or privacy first, then setting 0x18a3
-        // for notification modes DisabledApp and DisabledCalls.
-        let silenced = checks.missed_privacy
-            || checks.missed_dnd?
-            || (disabled_as_silenced && checks.missed_app_or_calls_disabled?);
+        let silenced = self.preview_silenced(disabled_as_silenced)?;
         let prefix = if silenced { "Silenced" } else { "Missed" };
         let kind = if self.video { "video" } else { "voice" };
         Some(format!("{prefix} {kind} call"))
+    }
+}
+
+/// Resolved F2B.A06 and A08 checks. Android tests them independently.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub struct GroupCallActivity {
+    /// A06 returned true for this call.
+    pub active: bool,
+    /// A08 returned true for this message.
+    pub ringing: bool,
+}
+
+impl CallHistoryRow {
+    /// Plain English reminder label for a group, voice chat or multi-person
+    /// call. Supply the normalized message peer and account identity check.
+    /// None delegates direct calls or unresolved notification modes.
+    pub fn group_preview_en(
+        &self,
+        message_from_me: bool,
+        activity: GroupCallActivity,
+        disabled_as_silenced: bool,
+        peer: Option<&str>,
+        is_account: impl FnMut(&str) -> bool,
+    ) -> Option<String> {
+        // 2.26.43.72 1bD.A07 000e..003a gives F2B.A02/A03 priority
+        // over A00. A03 is a non-video call of raw type 2 or 3.
+        let voice_chat = !self.video && matches!(self.call_type, 2 | 3);
+        let (group, joined, _) = self.participant_summary();
+        let adhoc = group.group_without_jid_except_types_2_3;
+        if !adhoc && self.group.is_none() && !voice_chat {
+            return None;
+        }
+        if self.key.from_me && self.result == 7 {
+            return Some("Call failed".into());
+        }
+        let ringing = activity.ringing
+            && (self.result == 0 || (voice_chat && self.offer_silence_reason == 0));
+        let missed = !message_from_me && !voice_chat && (0..=4).contains(&self.result);
+        if adhoc {
+            // 00c4..0116 and 01de..0262. A04 resolves the message
+            // peer separately from the account participant chosen by A0C.
+            if activity.active {
+                if !message_from_me && ringing {
+                    return Some("Group call • Ringing".into());
+                }
+                match peer.map(|p| self.participant_result(p)) {
+                    Some(2) => return Some("Didn't join yet".into()),
+                    Some(100) => return Some("Left group call".into()),
+                    _ => {}
+                }
+                let (own, _) = self.selected_participant_result(is_account);
+                return Some(
+                    match own {
+                        100 => "Group call • You left",
+                        5 => "Group call • In call",
+                        _ if !message_from_me => "Group call • You're invited",
+                        _ => "Group call",
+                    }
+                    .into(),
+                );
+            }
+            // 0614..0658 gates silence on the missed branch.
+            if !missed {
+                return Some("Group call".into());
+            }
+            return Some(
+                if self.preview_silenced(disabled_as_silenced)? {
+                    "Silenced group call"
+                } else {
+                    "Missed group call"
+                }
+                .into(),
+            );
+        }
+        let base = if voice_chat {
+            "Voice chat"
+        } else if self.video {
+            "Video call"
+        } else {
+            "Voice call"
+        };
+        // 0300..0346 skips ringing for an outgoing voice chat.
+        if ringing && !(voice_chat && message_from_me) {
+            return Some(format!("{base} • Ringing"));
+        }
+        if activity.active {
+            // 0368..039e and 04ae..04c6. Plural 0x7f10004d uses
+            // DxN.A08, which excludes result 100 even when A0h accepts it.
+            let own = self.selected_participant_result(is_account).0;
+            return Some(if own == 5 {
+                let status = if voice_chat {
+                    "In voice chat"
+                } else {
+                    "In call"
+                };
+                format!("{base} • {status}")
+            } else {
+                format!("{base} • {joined} joined")
+            });
+        }
+        // 0544..060a checks silence before A05 for named groups.
+        let kind = if voice_chat {
+            "voice chat"
+        } else if self.video {
+            "video call"
+        } else {
+            "voice call"
+        };
+        if !message_from_me && self.preview_silenced(disabled_as_silenced)? {
+            return Some(format!("Silenced {kind}"));
+        }
+        if missed {
+            return Some(format!("Missed {kind}"));
+        }
+        Some(base.into())
+    }
+
+    // 1bD.A01, including setting 0x18a3 for app and call restrictions.
+    fn preview_silenced(&self, disabled: bool) -> Option<bool> {
+        let checks = self.notification_checks();
+        Some(
+            checks.missed_privacy
+                || checks.missed_dnd?
+                || (disabled && checks.missed_app_or_calls_disabled?),
+        )
     }
 }
 
@@ -100,6 +220,72 @@ mod tests {
             |_| None,
         )
     }
+    #[test]
+    fn group_preview_distinguishes_peer_from_account() {
+        let mut row = direct();
+        row.participants = vec![("peer".into(), 5), ("me".into(), 100), ("peer".into(), 2)];
+        row.local
+            .as_mut()
+            .unwrap()
+            .apply_extra_columns(
+                super::super::CallExtraColumns {
+                    call_log_row_id: Some(0),
+                    call_id: Some("fixture"),
+                    ..Default::default()
+                },
+                |_| Ok(None),
+            )
+            .unwrap();
+        let active = super::GroupCallActivity {
+            active: true,
+            ringing: false,
+        };
+        let label = |r: &CallHistoryRow, peer| {
+            r.group_preview_en(false, active, false, peer, |id| id == "me")
+                .unwrap()
+        };
+        assert_eq!(label(&row, Some("peer")), "Didn't join yet");
+        assert_eq!(label(&row, Some("me")), "Left group call");
+        assert_eq!(label(&row, None), "Group call • You left");
+        row.group = Some("group".into());
+        assert_eq!(label(&row, None), "Voice call • 0 joined");
+        row.participants.push(("peer".into(), 5));
+        assert_eq!(label(&row, None), "Voice call • 1 joined");
+        row.participants.push(("me".into(), 5));
+        assert_eq!(label(&row, None), "Voice call • In call");
+        row.call_type = 2;
+        assert_eq!(label(&row, None), "Voice chat • In voice chat");
+    }
+
+    #[test]
+    fn group_preview_ringing_and_silence_priority() {
+        let mut row = direct();
+        let activity = super::GroupCallActivity {
+            active: true,
+            ringing: true,
+        };
+        let label =
+            |r: &CallHistoryRow, out| r.group_preview_en(out, activity, false, None, |_| false);
+        assert_eq!(label(&row, false), None);
+        row.call_type = 3;
+        assert_eq!(label(&row, false).as_deref(), Some("Voice chat • Ringing"));
+        assert_eq!(label(&row, true).as_deref(), Some("Voice chat • 0 joined"));
+        row.result = 2;
+        row.local.as_mut().unwrap().notification_mode = Some(CallNotificationMode::DoNotDisturb);
+        assert_eq!(
+            row.group_preview_en(false, Default::default(), false, None, |_| false)
+                .as_deref(),
+            Some("Silenced voice chat")
+        );
+        row.call_type = 0;
+        row.participants = vec![("a".into(), 5), ("b".into(), 100)];
+        assert_eq!(
+            row.group_preview_en(false, Default::default(), false, None, |_| false)
+                .as_deref(),
+            Some("Silenced group call")
+        );
+    }
+
     #[test]
     fn direct_preview_stages_and_special_result_priority() {
         let mut row = direct();

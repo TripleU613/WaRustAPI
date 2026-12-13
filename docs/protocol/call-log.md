@@ -1466,3 +1466,33 @@ The Rust result is plain English, as FmQ converts the formatted span to text.
 **Unknown** live activity and localized resources require external inputs.
 Other call surfaces, unsupported outgoing stages and unresolved required
 notification modes return None.
+
+### Group call reminder labels
+
+**Confirmed in Android 2.26.43.72.** [1bD.A07](apk/2.26.43.72-call-reminder-body/call.txt)
+000e–003a routes group JIDs and non-video types 2 and 3 before testing
+DxN.A0U for other multi-person calls. Both branches check F2B.A01
+(outgoing call key and result 7) before choosing a live status.
+
+For a group JID or voice chat, 0300–039e checks ringing before active state,
+except for an outgoing voice chat. [DxN.A0C](apk/2.26.43.72-call-reminder-groups/selected.txt)
+selects the first account match in joined data. Result 5 gives In call
+or In voice chat. Otherwise 04ae–04c6 formats plural 0x7f10004d with
+[DxN.A08](apk/2.26.43.72-call-reminder-groups/joined.txt), counting only
+result 5 after collapsing duplicate participant keys. Both English plural
+forms use %1$s • %2$d joined. Inactive rows check silence before F2B.A05.
+
+For the multi-person branch without a group JID, 00c4–0116 and 01de–0262
+check active state before ringing. [1bD.A04](apk/2.26.43.72-call-reminder-groups/peer.txt)
+uses a normalized message peer. A missing identifier yields −1 and a missing
+participant yields 2. Peer results 2 and 100 take priority over the account
+participant's result. Otherwise account results 100 and 5 give You left
+and In call. Incoming calls with neither result show You're invited because
+[DxN.A0h](apk/2.26.43.72-call-reminder-groups/included.txt) checks
+[exactly those two values](apk/2.26.43.72-call-reminder-groups/result.txt).
+The inactive branch at 0614 checks eligibility before silence.
+
+**Inferred local integration.** Rust accepts the normalized peer, account
+predicate and live activity values. Default strings were checked with aapt2
+dump resources. The output is plain text for FmQ's string conversion.
+Live activity discovery, other locales and handset appearance remain **unknown**.
