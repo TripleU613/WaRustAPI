@@ -1,0 +1,35 @@
+{
+  "context": {
+    "class": "LX/F2D;",
+    "file": "context.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A06",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/dimensions.rs"
+    ]
+  },
+  "image": {
+    "class": "LX/FOs;",
+    "file": "image.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "CR7",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/dimensions.rs"
+    ]
+  },
+  "video": {
+    "class": "LX/FOu;",
+    "file": "video.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "CR7",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/dimensions.rs"
+    ]
+  }
+}

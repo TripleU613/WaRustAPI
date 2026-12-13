@@ -1,3 +1,5 @@
+**Media dimensions (2026-12-12, offline).** The library resolves paired and independent dimension assignments with supplied Android context. New image and video events omit empty accessibility labels. [Evidence](docs/protocol/media-display.md#dimension-assignment).
+
 **Video link selection (2026-12-12, offline).** Private video events validate metadata and DASH candidates independently. Library accessors apply supplied feature and chat context. [Evidence](docs/protocol/media-display.md#video-link-selection).
 
 **Image QR selection (2026-12-12, offline).** Private image events preserve bounded QR candidates. The library applies Android prefix and feature rules with caller-supplied values. [Evidence](docs/protocol/media-display.md#image-qr-selection).

@@ -169,3 +169,31 @@ fetched or used as a download route. Debug output is redacted. Replay checks
 the same bounds. Local parsing limits input to 4096 UTF-8 bytes and excludes
 credentials, encoded hosts, controls and backslashes. **Unknown.** Runtime
 flag values and parity for unusual Android URI forms.
+
+## Dimension assignment
+
+**Confirmed, Android 2.26.43.72.** [FOs.CR7](apk/2.26.43.72-media-dimensions/image.txt)
+00dc..00f6 and [FOu.CR7](apk/2.26.43.72-media-dimensions/video.txt)
+004c..0066 pass F2D.A00 and [F2D.A06](apk/2.26.43.72-media-dimensions/context.txt)
+(A0W or A0X). [EwA.A03](apk/2.26.43.72-media-image-ingress/image-projector.txt)
+0018..004a and [F1B.A05](apk/2.26.43.72-media-image-ingress/video-projector.txt)
+0022..0054 take the caption path before dimension handling when mode is
+1 and A06 is false. Empty captions on that path lead to an exception.
+The dimension helper reports only whether each axis is written.
+
+| Condition after the caption path | Android assignment |
+|---|---|
+| A06 or [chat JID type 21](apk/2.26.43.72-video-links/type.txt) | Both presence bits required, otherwise neither axis is written |
+| Other image or video context | Both fields read directly, missing scalars default to zero |
+| Document preview | Each present axis written independently |
+
+Image offsets 0072..008c and 04e8..0510 use masks 0x40 and 0x20.
+Video offsets 0062..007a and 0108..0130 use 0x200 and 0x100.
+[Eel.A01](apk/2.26.43.72-media-document-ingress/document-projector.txt)
+02ce..02f6 checks 0x40000 and 0x20000 independently. Image 0054..006a
+and video 0256..0274 also skip empty accessibility labels without trimming.
+
+**Implemented offline.** MediaDisplay.dimension_writes uses supplied context
+and keeps declared field presence intact across replay. A missing axis in
+the result means no assignment. **Unknown.** Runtime context values for each
+message and final handset layout.

@@ -157,7 +157,9 @@ pub(super) fn decode(payload: &[u8], content: &MessageContent) -> Option<Box<Med
         }
         _ => return None,
     };
-    result.accessibility_label = text(label);
+    // EwA.A03 0054..006a and F1B.A05 0256..0274 skip empty labels.
+    result.accessibility_label =
+        text(label).filter(|s| !matches!(tag, 3 | 9 | 66) || !s.is_empty());
     // DiL.30 and DiM.25 behind EwA.A03 and F1B.A05.
     result.annotations = match tag {
         3 => super::annotation::decode(raw, 30),
@@ -286,6 +288,57 @@ mod tests {
         assert!(decode(&nested(9, &raw), &m).is_none());
         let d = decode(&nested(9, &nested(30, url.as_bytes())), &m).unwrap();
         assert_eq!(d.video_links.unwrap().metadata(|_| Some(true)), Some(url));
+    }
+    #[test]
+    fn partial_dimension_writes_after_event_replay() {
+        use crate::model::dimensions::{DimensionContext, DimensionWrites};
+        let ctx = DimensionContext {
+            mode: 0,
+            a06: false,
+            chat_jid_type: 0,
+        };
+        for (tag, kind, key, label) in [
+            (3, MediaKind::Image, 7, 32),
+            (9, MediaKind::Video, 10, 26),
+            (66, MediaKind::Video, 10, 26),
+        ] {
+            let m = media(kind);
+            let mut body = nested(label, b"");
+            assert!(decode(&nested(tag, &body), &m).is_none());
+            body.extend_from_slice(&[key << 3, 9]);
+            let d = decode(&nested(tag, &body), &m).unwrap();
+            let d: MediaDisplay = serde_json::from_value(serde_json::to_value(d).unwrap()).unwrap();
+            assert_eq!(
+                (d.width, d.height, d.accessibility_label.as_deref()),
+                (Some(9), None, None)
+            );
+            assert_eq!(
+                d.dimension_writes(kind, ctx),
+                DimensionWrites {
+                    width: Some(9),
+                    height: Some(0)
+                }
+            );
+            for paired in [
+                DimensionContext { a06: true, ..ctx },
+                DimensionContext {
+                    chat_jid_type: 21,
+                    ..ctx
+                },
+            ] {
+                assert_eq!(d.dimension_writes(kind, paired), DimensionWrites::default());
+            }
+            let d = decode(&nested(tag, &nested(label, b" ")), &m).unwrap();
+            assert_eq!(d.accessibility_label.as_deref(), Some(" "));
+        }
+        let d = decode(&nested(7, b"\x90\x01\x05"), &media(MediaKind::Document)).unwrap();
+        assert_eq!(
+            d.dimension_writes(MediaKind::Document, ctx),
+            DimensionWrites {
+                width: None,
+                height: Some(5)
+            }
+        );
     }
     #[test]
     fn audio_display_preserves_color_independently_of_waveform() {

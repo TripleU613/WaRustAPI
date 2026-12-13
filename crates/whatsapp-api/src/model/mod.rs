@@ -7,6 +7,7 @@
 pub mod annotation;
 pub mod calendar;
 pub mod call_log;
+pub mod dimensions;
 pub mod ids;
 pub mod image_qr;
 pub mod jid;

@@ -1757,6 +1757,13 @@
   },
   "x-library-capabilities": [
     {
+      "symbol": "whatsapp_api::model::message::MediaDisplay::dimension_writes",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Resolve image, video and document thumbnail dimension writes for supplied Android context. Null means no assignment. Explicit zero is preserved."
+    },
+    {
       "symbol": "whatsapp_api::transport::app_state_sync::binding::bind_inline_fetch_plan",
       "x-cli": null,
       "x-transport": ["library"],
@@ -8507,6 +8514,8 @@
                 ]
               },
               "width": {
+                "description": "Raw declared width. Android assignment depends on projector mode, F2D.A06 and chat JID type.",
+                "x-library": ["whatsapp_api::model::message::MediaDisplay::dimension_writes"],
                 "type": [
                   "integer",
                   "null"
@@ -8515,6 +8524,8 @@
                 "maximum": 4294967295
               },
               "height": {
+                "description": "Raw declared height. Android assignment depends on projector mode, F2D.A06 and chat JID type.",
+                "x-library": ["whatsapp_api::model::message::MediaDisplay::dimension_writes"],
                 "type": [
                   "integer",
                   "null"
