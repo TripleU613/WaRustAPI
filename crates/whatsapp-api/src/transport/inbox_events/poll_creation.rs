@@ -61,7 +61,7 @@ pub(super) struct Choice {
     pub(super) hash: Option<String>,
 }
 
-fn parse(payload: &[u8]) -> Option<(AndroidPoll, Option<SharedContext>)> {
+fn creation(payload: &[u8]) -> Option<(u8, Creation)> {
     let fields = crate::signal::direct::payload_fields(payload).ok()?;
     let tag = match fields.as_slice() {
         [t] | [35, t] | [t, 35] => *t,
@@ -84,6 +84,15 @@ fn parse(payload: &[u8]) -> Option<(AndroidPoll, Option<SharedContext>)> {
         119 => (6, e.v6?),
         _ => return None,
     };
+    Some((version, p))
+}
+
+fn parse(payload: &[u8]) -> Option<(AndroidPoll, Option<SharedContext>)> {
+    let (version, p) = creation(payload)?;
+    project(version, p)
+}
+
+fn project(version: u8, p: Creation) -> Option<(AndroidPoll, Option<SharedContext>)> {
     let count = p.count?;
     // FOy.A01 0058, 012e..014a and 0338..0370. Java UTF-16 length and
     // the upper bound for setting 0x580, outside the special 0x9415 branch.
@@ -196,8 +205,8 @@ pub(super) fn extended_vote_parent(payload: &[u8]) -> Option<VoteParent> {
         _ => return None,
     };
     let fields = crate::signal::direct::payload_fields(raw).ok()?;
-    if fields.iter().any(|n| !matches!(n, 2..=4 | 9 | 11))
-        || [9, 11]
+    if fields.iter().any(|n| !matches!(n, 2..=4 | 6..=11))
+        || [6, 7, 8, 9, 10, 11]
             .iter()
             .any(|n| fields.iter().filter(|f| *f == n).count() > 1)
         || [2, 4]
@@ -215,7 +224,25 @@ pub(super) fn extended_vote_parent(payload: &[u8]) -> Option<VoteParent> {
             return None;
         }
     }
-    let (poll, _) = parse(payload)?;
+    // EAO.TEXT = 1, E9n.POLL = 0, E9n.QUIZ = 1 (2.26.43.72).
+    // FOy.A01 checks the declared answer. Dji.A01 and 0ft.A04 use
+    // the option list and selection limit for the actual vote.
+    let (version, p) = creation(payload)?;
+    let quiz = p.kind == Some(1);
+    if !matches!(p.content, None | Some(1))
+        || !matches!(p.kind, None | Some(0 | 1))
+        || p.hidden == Some(true)
+        || p.answer.is_some() != quiz
+        || (quiz
+            && (p.add == Some(true)
+                || crate::signal::direct::payload_fields(field(raw, 8)?)
+                    .ok()?
+                    .as_slice()
+                    != [1]))
+    {
+        return None;
+    }
+    let (poll, _) = project(version, p)?;
     let secret = field(field(payload, 35)?, 3)?.try_into().ok()?;
     let addable = poll.allow_add_option == Some(true);
     Some(VoteParent {
@@ -290,6 +317,35 @@ mod tests {
             assert!(extended_vote_parent(&build(93, &bad)).is_none());
         }
         assert!(extended_vote_parent(&nested(93, &wrapper)).is_none());
+    }
+
+    #[test]
+    fn text_quiz_requires_one_exact_plain_answer_and_visible_voters() {
+        let base = b"\x12\x01Q\x1a\x03\x0a\x01A\x1a\x03\x0a\x01B\x20\x01";
+        let read = |extra: &[u8]| {
+            let body = [base.as_slice(), extra].concat();
+            extended_vote_parent(&[nested(119, &body), nested(35, &nested(3, &[7; 32]))].concat())
+        };
+        let valid = b"\x30\x01\x38\x01\x42\x03\x0a\x01B\x50\x00";
+        assert_eq!(read(valid).unwrap().options, ["A", "B"]);
+        assert!(read(b"\x30\x01\x38\x00").is_some());
+        for bad in [
+            b"\x38\x01".as_slice(),
+            b"\x42\x03\x0a\x01A",
+            b"\x38\x01\x42\x03\x0a\x01b",
+            b"\x38\x01\x42\x06\x0a\x01B\x0a\x01A",
+            b"\x38\x01\x42\x06\x0a\x01B\x12\x01H",
+            b"\x38\x01\x42\x03\x0a\x01B\x50\x01",
+            b"\x38\x01\x42\x03\x0a\x01B\x30\x02",
+            b"\x38\x01\x42\x03\x0a\x01B\x58\x01",
+            b"\x38\x02",
+            b"\x30\x00",
+        ] {
+            assert!(read(bad).is_none());
+        }
+        for suffix in [b"\x38\x01".as_slice(), b"\x42\x03\x0a\x01B", b"\x50\x00"] {
+            assert!(read(&[valid.as_slice(), suffix].concat()).is_none());
+        }
     }
 
     #[test]

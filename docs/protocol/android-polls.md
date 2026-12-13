@@ -53,9 +53,38 @@ even without a deadline or an add-option flag. The extended reader requires
 one outer message secret of 32 bytes. V4 requires a single wrapper message
 and a single inner V1 creation. An inner context could introduce a second
 secret source, so it remains unsupported. Ordinary V3 retains its existing
-decoder. Quiz, image and anonymous ballot semantics remain outside this change.
+decoder. For quizzes see [text quiz ballots](#text-quiz-ballots). Image and anonymous ballots remain unsupported.
 
 **Offline tested** with six plain fixtures and encrypted direct votes for
 each version, including over-selection, missing time and deadline equality.
 Malformed wrappers, nested contexts and wrapped quizzes fail the new reader.
 **Unknown** live V4 secret placement and version-specific runtime gates.
+
+## Text quiz ballots
+
+**Confirmed in Android 2.26.43.72.** [FOy.A01](apk/2.26.43.72-poll-deadline/poll-deadline.txt)
+reads the declared answer at 0172, matches the label exactly at 02a0..02c2
+and rejects an unmatched answer at 031e. It writes the option list and
+selection count to 18c.A0A and A01 at 0334 and 0370.
+[EAO](apk/2.26.43.72-android-polls/EAO-values.txt) assigns TEXT 1.
+[E9n](apk/2.26.43.72-poll-results/E9n-values.txt) assigns QUIZ 1.
+[Dji.A01](apk/2.26.43.72-poll-deadline/vote-deadline.txt) checks the
+decrypted selection against A01 at 0454..045e.
+[0ft.A04](apk/2.26.43.72-poll-ballots/vote-order.txt) supplies A0A and
+A01 to Exp.A00 at 010c..011a. Neither call takes the correct answer.
+
+**Inferred and implemented offline.** For a received text quiz with visible
+voters and fixed options, resolve votes against every label. Both correct
+and incorrect selections count. A quiz needs one answer with a single name
+matching a choice. The reader refuses conflicting type fields, anonymous
+voters, image content, answer hashes and addable quizzes. Absent content
+type is treated as text for simple labels. A vote event carries the selected
+labels without copying the answer key or calculating a score.
+
+**Offline tested.** Encrypted direct votes with matching and nonmatching
+answers across six versions retain deadline and selection-limit checks.
+Synchronized votes on received quizzes retain the original voter. A group
+voter selecting A on their own quiz declaring B contributes one vote for A
+after reopening storage.
+
+**Unknown.** Live version gates, scoring, anonymous ballots and image answers.

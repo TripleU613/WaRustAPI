@@ -1,3 +1,5 @@
+**Incoming text quiz votes (2026-12-13, offline).** Direct, synchronized and group votes count any valid choice on fixed text quizzes with visible voters. [APK evidence and limits](docs/protocol/android-polls.md#text-quiz-ballots)
+
 **Android poll versions (2026-12-13, offline).** Received plain and timed text ballot parents now cover V1–V6. V4 requires one V1 creation inside the wrapper and an outer secret. [Tests and limits](docs/protocol/android-polls.md#text-ballot-parents-across-versions)
 
 **Poll option changes (2026-12-13, offline).** Direct and group ballots now follow a winning duplicate label and lose selections on displaced choices. Older unindexed group votes require retained voter evidence. [Evidence](docs/protocol/poll-votes.md#option-replacement-and-displacement)

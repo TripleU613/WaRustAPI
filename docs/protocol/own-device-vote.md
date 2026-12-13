@@ -125,7 +125,7 @@ parent selector has no clock. Previously accepted additions are loaded by
 the same [option lookup](poll-votes.md#added-choices) as direct peer votes.
 
 **Offline tested** phone and LID fixtures before, at and after expiry,
-missing clock, unverified parent and unsupported quiz fields. After reopen,
+missing clock, unverified parent and a [valid text quiz](android-polls.md#text-quiz-ballots) and a missing quiz answer. After reopen,
 a peer and a synchronized voter selecting the same added label count twice.
 **Unknown** live synchronization and native handling of absent timestamps.
 This does not extend locally created poll forms or group votes.

@@ -3597,6 +3597,7 @@ mod tests {
                     "no_clock",
                     "unverified",
                     "quiz_parent",
+                    "valid_quiz",
                 ] {
                     if owns_parent
                         && matches!(
@@ -3607,6 +3608,7 @@ mod tests {
                                 | "no_clock"
                                 | "unverified"
                                 | "quiz_parent"
+                                | "valid_quiz"
                         )
                     {
                         continue;
@@ -3637,7 +3639,13 @@ mod tests {
                         super::super::polls::creation_payload("Q", &options, 1, [7; 32]).unwrap();
                     if matches!(
                         case,
-                        "late" | "deadline" | "early" | "no_clock" | "unverified" | "quiz_parent"
+                        "late"
+                            | "deadline"
+                            | "early"
+                            | "no_clock"
+                            | "unverified"
+                            | "quiz_parent"
+                            | "valid_quiz"
                     ) {
                         let parent = <super::super::polls::Envelope as prost::Message>::decode(
                             plain.as_slice(),
@@ -3650,8 +3658,11 @@ mod tests {
                             _ => 123000,
                         };
                         prost::encoding::int64::encode(9, &end, &mut body);
-                        if case == "quiz_parent" {
+                        if matches!(case, "quiz_parent" | "valid_quiz") {
                             prost::encoding::uint32::encode(7, &1, &mut body);
+                        }
+                        if case == "valid_quiz" {
+                            body.extend_from_slice(b"\x42\x03\x0a\x01b");
                         }
                         plain.clear();
                         prost::encoding::bytes::encode(64, &body, &mut plain);
@@ -3769,7 +3780,7 @@ mod tests {
                     let own_vote = event.clone();
                     if matches!(
                         case,
-                        "good" | "empty" | "remote_other" | "early" | "deadline"
+                        "good" | "empty" | "remote_other" | "early" | "deadline" | "valid_quiz"
                     ) {
                         let Some(SyncEvent::MessageUpdated(update)) = event else {
                             panic!("{peer}/{owns_parent}/{case}: update missing")
@@ -4892,11 +4903,13 @@ mod tests {
     #[test]
     fn timed_direct_vote_checks_stanza_time_before_projecting() {
         for tag in [49, 60, 64, 93, 111, 119] {
-            check_timed_direct_vote(tag);
+            for answer in [None, Some("Yes"), Some("No")] {
+                check_timed_direct_vote(tag, answer);
+            }
         }
     }
 
-    fn check_timed_direct_vote(tag: u32) {
+    fn check_timed_direct_vote(tag: u32, answer: Option<&str>) {
         use super::super::polls;
         use crate::model::{jid::Jid, message::MessageRef};
         let dir = tempfile::tempdir().unwrap();
@@ -4912,6 +4925,13 @@ mod tests {
         let ordinary = polls::creation_payload("Lunch?", &options, 1, [5; 32]).unwrap();
         let mut body = context::field(&ordinary, 64).unwrap().to_vec();
         prost::encoding::int64::encode(9, &2000, &mut body);
+        if let Some(answer) = answer {
+            let mut choice = Vec::new();
+            prost::encoding::string::encode(1, &answer.to_owned(), &mut choice);
+            prost::encoding::int32::encode(6, &1, &mut body);
+            prost::encoding::int32::encode(7, &1, &mut body);
+            prost::encoding::bytes::encode(8, &choice, &mut body);
+        }
         let mut timed = Vec::new();
         prost::encoding::bytes::encode(
             35,

@@ -595,6 +595,11 @@ mod tests {
     }
     #[test]
     fn group_vote_keeps_original_author_and_voter_separate() {
+        for quiz in [false, true] {
+            check_group_vote(quiz);
+        }
+    }
+    fn check_group_vote(quiz: bool) {
         use crate::{
             model::{ids::DeviceAddress, message::MessageChange},
             transport::{polls, reactions},
@@ -614,7 +619,12 @@ mod tests {
                 &serde_json::json!({"pn":"15555550199@s.whatsapp.net"}),
             )?;
             for (sender, secret) in [(&original, 5u8), (&actor, 6)] {
-                let mut creation = timed(123000);
+                let mut creation = if quiz && sender == &actor {
+                    // The self-voter selects A while the quiz declares B correct.
+                    poll(b"\x38\x01\x42\x03\x0a\x01B")
+                } else {
+                    timed(123000)
+                };
                 let mut ctx = vec![];
                 prost::encoding::bytes::encode(3, &vec![secret; 32], &mut ctx);
                 prost::encoding::bytes::encode(35, &ctx, &mut creation);
