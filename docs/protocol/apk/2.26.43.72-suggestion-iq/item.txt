@@ -1,0 +1,163 @@
+# APK-derived structural disassembly: LX/7Nj;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method <init>(VLLLL) flags=0x10001 registers=6
+  # full signature: LX/7Nj;-><init>(LX/0Tp;LX/0Tp;LX/7N4;LX/7N4;)V
+  0000..0004 op=13 const/16 v0, #0x8
+  0004..0008 op=59 iput v0, v1, LX/7Nj;->$t:I
+  0008..000e op=70 invoke-direct {v1}, Ljava/lang/Object;-><init>()V
+  000e..0012 op=5b iput-object v4, v1, LX/7Nj;->A01:Ljava/lang/Object;
+  0012..0016 op=5b iput-object v5, v1, LX/7Nj;->A02:Ljava/lang/Object;
+  0016..001a op=5b iput-object v2, v1, LX/7Nj;->A00:Ljava/lang/Object;
+  001a..001e op=5b iput-object v3, v1, LX/7Nj;->A03:Ljava/lang/Object;
+  001e..0022 op=5b iput-object v3, v1, LX/EEy;->A00:LX/0Tp;
+  0022..0024 op=0e return-void
+  # exception table: 0 try range(s)
+.end method
+
+.method <init>(VLLLL) flags=0x10001 registers=6
+  # full signature: LX/7Nj;-><init>(LX/0Tp;LX/0Tp;LX/BVZ;LX/BVN;)V
+  0000..0004 op=13 const/16 v0, #0xb
+  0004..0008 op=59 iput v0, v1, LX/7Nj;->$t:I
+  0008..000e op=70 invoke-direct {v1}, Ljava/lang/Object;-><init>()V
+  000e..0012 op=5b iput-object v5, v1, LX/7Nj;->A01:Ljava/lang/Object;
+  0012..0016 op=5b iput-object v4, v1, LX/7Nj;->A02:Ljava/lang/Object;
+  0016..001a op=5b iput-object v2, v1, LX/7Nj;->A00:Ljava/lang/Object;
+  001a..001e op=5b iput-object v3, v1, LX/7Nj;->A03:Ljava/lang/Object;
+  001e..0022 op=5b iput-object v3, v1, LX/EEy;->A00:LX/0Tp;
+  0022..0024 op=0e return-void
+  # exception table: 0 try range(s)
+.end method
+
+.method <init>(VLLLL) flags=0x10001 registers=6
+  # full signature: LX/7Nj;-><init>(LX/0Tp;LX/0Tp;Ljava/lang/Long;[B)V
+  0000..0004 op=13 const/16 v0, #0x9
+  0004..0008 op=59 iput v0, v1, LX/7Nj;->$t:I
+  0008..000e op=70 invoke-direct {v1}, Ljava/lang/Object;-><init>()V
+  000e..0012 op=5b iput-object v4, v1, LX/7Nj;->A03:Ljava/lang/Object;
+  0012..0016 op=5b iput-object v5, v1, LX/7Nj;->A01:Ljava/lang/Object;
+  0016..001a op=5b iput-object v2, v1, LX/7Nj;->A02:Ljava/lang/Object;
+  001a..001e op=5b iput-object v3, v1, LX/7Nj;->A00:Ljava/lang/Object;
+  001e..0022 op=5b iput-object v3, v1, LX/EEy;->A00:LX/0Tp;
+  0022..0024 op=0e return-void
+  # exception table: 0 try range(s)
+.end method
+
+.method <init>(VLLLL) flags=0x10001 registers=6
+  # full signature: LX/7Nj;-><init>(LX/0Tp;LX/7Nj;LX/7N6;LX/7NH;)V
+  0000..0002 op=12 const/4 v0, #0x3
+  0002..0006 op=59 iput v0, v1, LX/7Nj;->$t:I
+  0006..000c op=70 invoke-direct {v1}, Ljava/lang/Object;-><init>()V
+  000c..0010 op=5b iput-object v3, v1, LX/7Nj;->A03:Ljava/lang/Object;
+  0010..0014 op=5b iput-object v5, v1, LX/7Nj;->A00:Ljava/lang/Object;
+  0014..0018 op=5b iput-object v4, v1, LX/7Nj;->A01:Ljava/lang/Object;
+  0018..001c op=5b iput-object v2, v1, LX/7Nj;->A02:Ljava/lang/Object;
+  001c..0020 op=5b iput-object v2, v1, LX/EEy;->A00:LX/0Tp;
+  0020..0022 op=0e return-void
+  # exception table: 0 try range(s)
+.end method
+
+.method <init>(VLLLL) flags=0x10001 registers=6
+  # full signature: LX/7Nj;-><init>(LX/0Tp;LX/7Nj;LX/7Nf;LX/7Nc;)V
+  0000..0002 op=12 const/4 v0, #0x5
+  0002..0006 op=59 iput v0, v1, LX/7Nj;->$t:I
+  0006..000c op=70 invoke-direct {v1}, Ljava/lang/Object;-><init>()V
+  000c..0010 op=5b iput-object v5, v1, LX/7Nj;->A03:Ljava/lang/Object;
+  0010..0014 op=5b iput-object v4, v1, LX/7Nj;->A02:Ljava/lang/Object;
+  0014..0018 op=5b iput-object v3, v1, LX/7Nj;->A01:Ljava/lang/Object;
+  0018..001c op=5b iput-object v2, v1, LX/7Nj;->A00:Ljava/lang/Object;
+  001c..0020 op=5b iput-object v2, v1, LX/EEy;->A00:LX/0Tp;
+  0020..0022 op=0e return-void
+  # exception table: 0 try range(s)
+.end method
+
+.method <init>(VLLLL) flags=0x10001 registers=6
+  # full signature: LX/7Nj;-><init>(LX/0Tp;LX/7Nl;LX/7NH;LX/7NH;)V
+  0000..0002 op=12 const/4 v0, #0x1
+  0002..0006 op=59 iput v0, v1, LX/7Nj;->$t:I
+  0006..000c op=70 invoke-direct {v1}, Ljava/lang/Object;-><init>()V
+  000c..0010 op=5b iput-object v3, v1, LX/7Nj;->A01:Ljava/lang/Object;
+  0010..0014 op=5b iput-object v4, v1, LX/7Nj;->A02:Ljava/lang/Object;
+  0014..0018 op=5b iput-object v5, v1, LX/7Nj;->A00:Ljava/lang/Object;
+  0018..001c op=5b iput-object v2, v1, LX/7Nj;->A03:Ljava/lang/Object;
+  001c..0020 op=5b iput-object v2, v1, LX/EEy;->A00:LX/0Tp;
+  0020..0022 op=0e return-void
+  # exception table: 0 try range(s)
+.end method
+
+.method <init>(VLLLL) flags=0x10001 registers=6
+  # full signature: LX/7Nj;-><init>(LX/0Tp;LX/7Nl;LX/7Nl;LX/7N6;)V
+  0000..0002 op=12 const/4 v0, #0x4
+  0002..0006 op=59 iput v0, v1, LX/7Nj;->$t:I
+  0006..000c op=70 invoke-direct {v1}, Ljava/lang/Object;-><init>()V
+  000c..0010 op=5b iput-object v3, v1, LX/7Nj;->A03:Ljava/lang/Object;
+  0010..0014 op=5b iput-object v5, v1, LX/7Nj;->A02:Ljava/lang/Object;
+  0014..0018 op=5b iput-object v4, v1, LX/7Nj;->A00:Ljava/lang/Object;
+  0018..001c op=5b iput-object v2, v1, LX/7Nj;->A01:Ljava/lang/Object;
+  001c..0020 op=5b iput-object v2, v1, LX/EEy;->A00:LX/0Tp;
+  0020..0022 op=0e return-void
+  # exception table: 0 try range(s)
+.end method
+
+.method <init>(VLLLL) flags=0x10001 registers=6
+  # full signature: LX/7Nj;-><init>(LX/0Tp;LX/7O3;LX/7O1;LX/7O0;)V
+  0000..0002 op=12 const/4 v0, #0x0
+  0002..0006 op=59 iput v0, v1, LX/7Nj;->$t:I
+  0006..000c op=70 invoke-direct {v1}, Ljava/lang/Object;-><init>()V
+  000c..0010 op=5b iput-object v3, v1, LX/7Nj;->A01:Ljava/lang/Object;
+  0010..0014 op=5b iput-object v4, v1, LX/7Nj;->A02:Ljava/lang/Object;
+  0014..0018 op=5b iput-object v5, v1, LX/7Nj;->A03:Ljava/lang/Object;
+  0018..001c op=5b iput-object v2, v1, LX/7Nj;->A00:Ljava/lang/Object;
+  001c..0020 op=5b iput-object v2, v1, LX/EEy;->A00:LX/0Tp;
+  0020..0022 op=0e return-void
+  # exception table: 0 try range(s)
+.end method
+
+.method <init>(VLLLL) flags=0x10001 registers=6
+  # full signature: LX/7Nj;-><init>(LX/0Tp;LX/Dya;LX/Fru;LX/Frv;)V
+  0000..0004 op=13 const/16 v0, #0xa
+  0004..0008 op=59 iput v0, v1, LX/7Nj;->$t:I
+  0008..000e op=71 invoke-static {v5, v4}, LX/2LA;->A17(Ljava/lang/Object;Ljava/lang/Object;)V
+  000e..0014 op=70 invoke-direct {v1}, Ljava/lang/Object;-><init>()V
+  0014..0018 op=5b iput-object v3, v1, LX/7Nj;->A00:Ljava/lang/Object;
+  0018..001c op=5b iput-object v5, v1, LX/7Nj;->A03:Ljava/lang/Object;
+  001c..0020 op=5b iput-object v4, v1, LX/7Nj;->A02:Ljava/lang/Object;
+  0020..0024 op=5b iput-object v2, v1, LX/7Nj;->A01:Ljava/lang/Object;
+  0024..0028 op=5b iput-object v2, v1, LX/EEy;->A00:LX/0Tp;
+  0028..002a op=0e return-void
+  # exception table: 0 try range(s)
+.end method
+
+.method <init>(VLLLLI) flags=0x10001 registers=6
+  # full signature: LX/7Nj;-><init>(LX/1cO;LX/0Tp;Ljava/lang/Long;Ljava/util/List;I)V
+  0000..0004 op=59 iput v5, v0, LX/7Nj;->$t:I
+  0004..000a op=70 invoke-direct {v0}, Ljava/lang/Object;-><init>()V
+  000a..000e op=5b iput-object v1, v0, LX/7Nj;->A00:Ljava/lang/Object;
+  000e..0012 op=5b iput-object v3, v0, LX/7Nj;->A03:Ljava/lang/Object;
+  0012..0016 op=d9 rsub-int/lit8 v5, v5, #0x6
+  0016..001a op=38 if-eqz v5, +0x9
+  001a..001e op=5b iput-object v4, v0, LX/7Nj;->A02:Ljava/lang/Object;
+  001e..0022 op=5b iput-object v2, v0, LX/7Nj;->A01:Ljava/lang/Object;
+  0022..0026 op=5b iput-object v2, v0, LX/EEy;->A00:LX/0Tp;
+  0026..0028 op=0e return-void
+  0028..002c op=5b iput-object v4, v0, LX/7Nj;->A01:Ljava/lang/Object;
+  002c..0030 op=5b iput-object v2, v0, LX/7Nj;->A02:Ljava/lang/Object;
+  0030..0032 op=28 goto -0x7
+  # exception table: 0 try range(s)
+.end method
+
+.method <init>(VLLLL) flags=0x10001 registers=6
+  # full signature: LX/7Nj;-><init>(Lcom/whatsapp/infra/core/jid/UserJid;LX/0Tp;LX/7Nl;LX/7Nl;)V
+  0000..0002 op=12 const/4 v0, #0x2
+  0002..0006 op=59 iput v0, v1, LX/7Nj;->$t:I
+  0006..000c op=70 invoke-direct {v1}, Ljava/lang/Object;-><init>()V
+  000c..0010 op=5b iput-object v2, v1, LX/7Nj;->A00:Ljava/lang/Object;
+  0010..0014 op=5b iput-object v4, v1, LX/7Nj;->A03:Ljava/lang/Object;
+  0014..0018 op=5b iput-object v5, v1, LX/7Nj;->A01:Ljava/lang/Object;
+  0018..001c op=5b iput-object v3, v1, LX/7Nj;->A02:Ljava/lang/Object;
+  001c..0020 op=5b iput-object v3, v1, LX/EEy;->A00:LX/0Tp;
+  0020..0022 op=0e return-void
+  # exception table: 0 try range(s)
+.end method

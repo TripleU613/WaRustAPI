@@ -1,0 +1,32 @@
+# APK-derived structural disassembly: LX/8B8;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A01(LLL) flags=0x19 registers=6
+  # full signature: LX/8B8;->A01(LX/0Tp;LX/8B6;)LX/7Nl;
+  0000..0002 op=12 const/4 v3, #0x0
+  0002..0004 op=12 const/4 v1, #0x1
+  0004..0006 op=12 const/4 v0, #0x3
+  0006..000a op=23 new-array v2, v0, [LX/8oe;
+  000a..000e op=62 sget-object v0, LX/8SB;->A00:LX/8SB;
+  000e..0012 op=4d aput-object v0, v2, v3
+  0012..0016 op=62 sget-object v0, LX/8SC;->A00:LX/8SC;
+  0016..001a op=4d aput-object v0, v2, v1
+  001a..001c op=12 const/4 v1, #0x2
+  001c..0020 op=62 sget-object v0, LX/8SD;->A00:LX/8SD;
+  0020..0026 op=71 invoke-static {v0, v2, v1}, LX/2L6;->A1H(Ljava/lang/Object;[Ljava/lang/Object;I)Ljava/util/List;
+  0026..0028 op=0c move-result-object v2
+  0028..002c op=23 new-array v1, v3, [Ljava/lang/String;
+  002c..0030 op=1a const-string v0, "PhoneNumberAndUsernameAtt|PhoneNumber|UsernameAtt"
+  0030..0036 op=6e invoke-virtual {v5, v4, v0, v2, v1}, LX/8B6;->A0K(LX/0Tp;Ljava/lang/String;Ljava/util/List;[Ljava/lang/String;)Ljava/lang/Object;
+  0036..0038 op=0c move-result-object v1
+  0038..003c op=39 if-nez v1, +0x4
+  003c..003e op=12 const/4 v0, #0x0
+  003e..0040 op=11 return-object v0
+  0040..0044 op=1f check-cast v1, LX/8ms;
+  0044..0048 op=22 new-instance v0, LX/7Nl;
+  0048..004e op=70 invoke-direct {v0, v4, v1}, LX/7Nl;-><init>(LX/0Tp;LX/8ms;)V
+  004e..0050 op=11 return-object v0
+  # exception table: 0 try range(s)
+.end method

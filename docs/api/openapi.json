@@ -15333,7 +15333,7 @@
         "x-live": false,
         "summary": "Preview bulk suggestion selection offline",
         "operationId": "previewSuggestionBulk",
-        "description": "CLI only. Pipe up to 64 KiB of JSON to --bulk-preview. Exclusive with other modes. No queue, view time change or network operation. JSON output includes private targets. Approval uses local subgroup links and settled property 1238 plus one, defaulting to 101. Local links may be incomplete. Providing capacity overrides both inputs for this preview. Optional simulated_result models a reply or whole-job failure only after selection. Unselected group IDs in a selected reply are rejected. No updates are persisted.",
+        "description": "CLI only. Pipe up to 64 KiB of JSON to --bulk-preview. Exclusive with other modes. No queue, view time change or network operation. JSON output includes private targets. Approval uses local subgroup links and settled property 1238 plus one, defaulting to 101. Local links may be incomplete. Providing capacity overrides both inputs for this preview. Optional simulated_result models a reply or whole-job failure only after selection. Unselected group IDs in a selected reply are rejected. No updates are persisted. The iq variant decodes a local binary result for the expected ID and exact selected action and target multiset. Unknown errors or mismatched rows fail inspection.",
         "parameters": [
           {
             "$ref": "#/components/parameters/Profile"
@@ -15459,6 +15459,30 @@
                             "description": "Selected group JIDs with errors. Use [] for complete success."
                           }
                         }
+                      },
+                      {
+                        "type": "object",
+                        "required": [
+                          "kind",
+                          "expected_id",
+                          "frame_hex"
+                        ],
+                        "additionalProperties": false,
+                        "properties": {
+                          "kind": {
+                            "const": "iq"
+                          },
+                          "expected_id": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "frame_hex": {
+                            "type": "string",
+                            "maxLength": 65536,
+                            "pattern": "^(?:[A-Fa-f0-9]{2})+$",
+                            "description": "Private binary node payload, flags byte included. Overall stdin bound still applies."
+                          }
+                        }
                       }
                     ]
                   }
@@ -15574,7 +15598,8 @@
                             "pending",
                             "settled",
                             "completed",
-                            "failed"
+                            "failed",
+                            "errors"
                           ],
                           "properties": {
                             "pending": {
@@ -15604,6 +15629,23 @@
                             "failed": {
                               "type": "integer",
                               "minimum": 0
+                            },
+                            "errors": {
+                              "type": "object",
+                              "description": "Recognized item error attributes by group JID. All actions support 404. Approval also supports 409, 419, 433 and 500. Empty for synthetic results.",
+                              "additionalProperties": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string",
+                                  "enum": [
+                                    "404",
+                                    "409",
+                                    "419",
+                                    "433",
+                                    "500"
+                                  ]
+                                }
+                              }
                             }
                           }
                         }

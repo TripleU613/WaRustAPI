@@ -4460,3 +4460,44 @@ subsequent selection and debug redaction.
 
 **Unknown.** Live responses, notification presentation and durable changes
 to the underlying community remain unverified.
+
+## Binary suggestion action results
+
+**Confirmed in Android 2.26.43.72.** [7Oq constructor](apk/2.26.43.72-suggestion-iq/root.txt)
+0050–010e walks `sub_group_suggestions_action` and the approve, reject and
+cancel branches. At 018e–03ca the parser supplies bounds 1 and 1000 and
+[8RN.ABJ](apk/2.26.43.72-suggestion-iq/parse.txt) cases 27 (cancel),
+28 (reject) and 30 (approve) for `sub_group_suggestion` items.
+[8B8.A02](apk/2.26.43.72-suggestion-iq/field-A02.txt) reads group `jid`.
+[A07](apk/2.26.43.72-suggestion-iq/field-A07.txt) requires user `creator`
+and that group for approve and reject.
+
+[6of.A1Z](apk/2.26.43.72-suggestion-iq/name.txt) names the `error` attribute.
+[A08](apk/2.26.43.72-suggestion-iq/field-A08.txt) recognizes 404.
+Approval additionally checks [409](apk/2.26.43.72-suggestion-iq/error-U.txt),
+[419](apk/2.26.43.72-suggestion-iq/error-V.txt),
+[433](apk/2.26.43.72-suggestion-iq/error-W.txt) and
+[8SX](apk/2.26.43.72-suggestion-iq/error-X.txt) via
+[8B6.A03](apk/2.26.43.72-suggestion-iq/internal.txt) for 500.
+[The action helper](apk/2.26.43.72-suggestion-result/action.txt) extracts
+the affected group IDs before the management view updates.
+
+**Inferred Rust mapping.** In private `--bulk-preview` stdin JSON, set
+`simulated_result.kind` to `iq`, `expected_id` to the original IQ ID and
+`frame_hex` to the local hexadecimal binary-node payload including its
+flags byte. The 64 KiB stdin limit includes the entire document.
+The comparison dictionary decodes a single result. When selected, the
+preview requires exactly one matching branch, leaf rows, matching creators
+where applicable, and one result for every selected target including repeats.
+These are local correlation checks. Row order can differ. Unknown errors
+abort inspection. JSON `updates.errors` contains the recognized strings
+by group, preserving repeated errors. Any error marks that group failed.
+Synthetic inputs leave the error map empty.
+
+**Offline tested.** Encoded fixtures cover all five approval errors, reordered
+results, typed and text JIDs, cancellation multiplicity, wrong creator, ID,
+action, unknown error, missing rows, malformed and trailing data.
+
+**Unknown.** Native tolerance for partial or mixed branches, optional creator
+metadata, live response shapes and sender authentication. This inspector
+does not authenticate the input or write server outcomes.

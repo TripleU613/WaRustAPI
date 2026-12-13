@@ -1,0 +1,36 @@
+# APK-derived structural disassembly: LX/8B8;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A02(LLL) flags=0x19 registers=12
+  # full signature: LX/8B8;->A02(LX/0Tp;LX/8B6;)LX/7Nl;
+  0000..0002 op=12 const/4 v9, #0x0
+  0002..0004 op=12 const/4 v1, #0x1
+  0004..0008 op=1a const-string v0, "sub_group_suggestion"
+  0008..000a op=07 move-object v3, v10
+  000a..000c op=07 move-object v2, v11
+  000c..0012 op=6e invoke-virtual {v11, v10, v0}, LX/8B6;->A0N(LX/0Tp;Ljava/lang/String;)Z
+  0012..0014 op=0a move-result v0
+  0014..0016 op=12 const/4 v7, #0x0
+  0016..001a op=39 if-nez v0, +0x3
+  001a..001c op=11 return-object v7
+  001c..0020 op=23 new-array v8, v1, [Ljava/lang/String;
+  0020..0024 op=1a const-string v0, "jid"
+  0024..0028 op=4d aput-object v0, v8, v9
+  0028..002c op=1c const-class v4, LX/1bc;
+  002c..0032 op=71 invoke-static {}, LX/6oi;->A0r()Ljava/lang/Long;
+  0032..0034 op=0c move-result-object v5
+  0034..003a op=71 invoke-static {}, LX/6oi;->A0s()Ljava/lang/Long;
+  003a..003c op=0c move-result-object v6
+  003c..0042 op=74 invoke-virtual/range {v2..v9}, LX/8B6;->A0J(LX/0Tp;Ljava/lang/Class;Ljava/lang/Long;Ljava/lang/Long;Ljava/lang/Object;[Ljava/lang/String;Z)Ljava/lang/Object;
+  0042..0044 op=0c move-result-object v2
+  0044..0048 op=1f check-cast v2, LX/1bc;
+  0048..004c op=39 if-nez v2, +0x3
+  004c..004e op=11 return-object v7
+  004e..0052 op=13 const/16 v1, #0xf
+  0052..0056 op=22 new-instance v0, LX/7Nl;
+  0056..005c op=70 invoke-direct {v0, v2, v10, v1}, LX/7Nl;-><init>(LX/1bc;LX/0Tp;I)V
+  005c..005e op=11 return-object v0
+  # exception table: 0 try range(s)
+.end method

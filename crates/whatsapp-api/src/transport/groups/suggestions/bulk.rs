@@ -1,4 +1,5 @@
 //! Android 2.26.43.72 management bulk selection and local dispatch decisions.
+mod reply;
 use super::{Jid, ProtocolStore, Result, SuggestionManagement, invalid, management_in};
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeMap;
@@ -39,6 +40,13 @@ pub struct SuggestionBulkInput {
 #[derive(Deserialize)]
 #[serde(tag = "kind", rename_all = "snake_case", deny_unknown_fields)]
 pub enum SuggestionResult {
+    /// Offline binary IQ payload, including the leading flags byte.
+    Iq {
+        /// Expected correlation ID.
+        expected_id: String,
+        /// Private hexadecimal frame payload.
+        frame_hex: String,
+    },
     /// 2hK carries the group IDs associated with individual errors.
     Reply {
         /// Empty for an entirely successful selection.
@@ -51,6 +59,7 @@ pub enum SuggestionResult {
 impl std::fmt::Debug for SuggestionResult {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         match self {
+            Self::Iq { .. } => f.write_str("Iq([redacted])"),
             Self::Failure => f.write_str("Failure"),
             Self::Reply { failed_groups } => f
                 .debug_struct("Reply")
@@ -71,6 +80,8 @@ pub struct SuggestionUpdates {
     pub completed: usize,
     /// Distinct groups entering state 5.
     pub failed: usize,
+    /// Recognized error values by group, populated only by an IQ payload.
+    pub errors: BTreeMap<String, Vec<String>>,
 }
 
 impl std::fmt::Debug for SuggestionUpdates {
@@ -98,7 +109,21 @@ impl SuggestionResult {
             SuggestionAction::Reject => 3,
             SuggestionAction::Cancel => 4,
         };
+        let mut errors = BTreeMap::new();
         match self {
+            Self::Iq {
+                expected_id,
+                frame_hex,
+            } => {
+                errors = reply::decode(expected_id, frame_hex, action, targets)?;
+                for (group, state) in &mut settled {
+                    *state = if errors.contains_key(group) {
+                        5
+                    } else {
+                        success
+                    };
+                }
+            }
             Self::Failure => settled.values_mut().for_each(|v| *v = 5),
             Self::Reply { failed_groups } => {
                 // 3jy.invokeSuspend 1b98..1bd6 subtracts the reported failures
@@ -118,6 +143,7 @@ impl SuggestionResult {
             settled,
             completed,
             failed,
+            errors,
         })
     }
 }
