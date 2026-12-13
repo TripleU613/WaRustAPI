@@ -1,0 +1,16 @@
+# class: LX/F44;
+# extends: Ljava/lang/Object;
+.method public A0U(LLLL)  # .registers 28
+    # full signature: LX/F44;->A0U(LX/Ek1;LX/DiW;LX/DgW;)LX/EnE;
+    1d2c..1d30  iget  v4, v0, LX/DiW;->bitField2_:I
+    1d30..1d34  and-int/lit8  v4, v4, #0x8
+    1d34..1d38  if-eqz  v4, +0x14
+    1d38..1d3c  iget-object  v4, v0, LX/DiW;->eventCoverImage_:LX/DXv;
+    1d3c..1d40  if-nez  v4, +0x4
+    1d40..1d44  sget-object  v4, LX/DXv;->DEFAULT_INSTANCE:LX/DXv;
+    1d44..1d4a  invoke-static  {v1, v4, v2}, LX/F44;->A0D(LX/Ek1;LX/DXv;LX/DgW;)LX/EnE;
+    1d4a..1d4c  move-result-object  v5
+    1d4c..1d50  const-string  v4, "event_cover_image"
+    1d50..1d56  invoke-static  {v5, v4}, LX/F44;->A04(LX/EnE;Ljava/lang/String;)LX/EnE;
+    1d56..1d58  move-result-object  v9
+    1d58..1d5c  if-nez  v9, -0xe64

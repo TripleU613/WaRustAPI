@@ -1,0 +1,57 @@
+{
+  "event-cover-dbc-a0x": {
+    "class": "LX/DBc;",
+    "file": "DBc-A0x.txt",
+    "method_filter": "A0x",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/media.rs",
+      "crates/whatsapp-api/src/transport/inbox_events.rs",
+      "crates/whatsapp-api/src/model/calendar.rs"
+    ]
+  },
+  "event-cover-f3w-a04": {
+    "class": "LX/F3w;",
+    "file": "F3w-A04.txt",
+    "method_filter": "A04",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/media.rs",
+      "crates/whatsapp-api/src/transport/inbox_events.rs",
+      "crates/whatsapp-api/src/model/calendar.rs"
+    ]
+  },
+  "event-cover-f44-a0d": {
+    "class": "LX/F44;",
+    "file": "F44-A0D.txt",
+    "method_filter": "A0D",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/media.rs",
+      "crates/whatsapp-api/src/transport/inbox_events.rs",
+      "crates/whatsapp-api/src/model/calendar.rs"
+    ]
+  },
+  "event-cover-f44-a0e": {
+    "class": "LX/F44;",
+    "file": "F44-A0E.txt",
+    "method_filter": "A0E",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/media.rs",
+      "crates/whatsapp-api/src/transport/inbox_events.rs",
+      "crates/whatsapp-api/src/model/calendar.rs"
+    ]
+  },
+  "event-cover-wrapper": {
+    "class": "LX/DXv;",
+    "file": "wrapper.txt",
+    "method_filter": "dynamicMethod",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/media.rs",
+      "crates/whatsapp-api/src/transport/inbox_events.rs",
+      "crates/whatsapp-api/src/model/calendar.rs"
+    ]
+  }
+}

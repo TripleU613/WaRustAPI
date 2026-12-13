@@ -100,6 +100,13 @@ pub enum MessageContent {
         /// The revoked message.
         target: MessageRef,
     },
+    /// Received Android event cover. The wrapper alone identifies no event.
+    EventCover {
+        /// Account-bound image and caption.
+        cover: Box<super::calendar::EventCover>,
+        /// Optional reply reference.
+        quoted: Option<MessageRef>,
+    },
     /// Media with an already-encoded payload.
     Media {
         /// Media reference (encrypted at rest).

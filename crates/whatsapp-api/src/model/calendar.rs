@@ -102,3 +102,17 @@ impl std::fmt::Debug for EventInvitation {
         f.write_str("EventInvitation([redacted])")
     }
 }
+
+/// Private event cover metadata.
+#[derive(Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct EventCover {
+    /// Sealed reference bound to the original inbox record.
+    pub reference: super::message::MediaReference,
+    /// Display caption.
+    pub caption: Option<String>,
+}
+impl std::fmt::Debug for EventCover {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str("EventCover([redacted])")
+    }
+}

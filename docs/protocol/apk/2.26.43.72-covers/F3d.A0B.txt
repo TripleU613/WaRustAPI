@@ -1,0 +1,19 @@
+# class: LX/F3d;
+# extends: Ljava/lang/Object;
+.method public A0B(LL)  # .registers 9
+    # full signature: LX/F3d;->A0B(LX/DiW;)LX/DiW;
+    0616..061a  goto/16  -0x2d8
+    061a..061e  and-int/lit8  v0, v4, #0x8
+    061e..0622  if-eqz  v0, +0x18
+    0622..0626  iget-object  v0, v8, LX/DiW;->eventCoverImage_:LX/DXv;
+    0626..062a  if-nez  v0, +0x4
+    062a..062e  sget-object  v0, LX/DXv;->DEFAULT_INSTANCE:LX/DXv;
+    062e..0634  invoke-static  {v7, v0}, LX/F3d;->A01(LX/F3d;LX/DXv;)LX/DXv;
+    0634..0636  move-result-object  v0
+    0636..063c  invoke-static  {v1, v0}, LX/DBf;->A0a(Lcom/google/protobuf/GeneratedMessageLite$Builder;Ljava/lang/Object;)LX/DiW;
+    063c..063e  move-result-object  v2
+    063e..0642  iput-object  v0, v2, LX/DiW;->eventCoverImage_:LX/DXv;
+    0642..0646  iget  v0, v2, LX/DiW;->bitField2_:I
+    0646..064a  or-int/lit8  v0, v0, #0x8
+    064a..064e  goto/16  -0x108
+    064e..0652  and-int/lit16  v0, v4, #0x80

@@ -1,0 +1,42 @@
+{
+  "DBc-A0x.txt": {
+    "bytes": 347,
+    "sha256": "b361b933ab2574529d8d7d6d20dd010f62721432fe227a4dcb7d4e14f33ee1d9"
+  },
+  "F3d.A0B.txt": {
+    "bytes": 945,
+    "sha256": "3fe6ad517a837e139d0c607073e3ca0414cc7731b07bb5a9d9d14a5ec6a4932d"
+  },
+  "F3w-A04.txt": {
+    "bytes": 16804,
+    "sha256": "9fbdec3495d3b914969e799d01fc9b5cbd30ec5c176ac68757512d7d9d80f02b"
+  },
+  "F44-A0D.txt": {
+    "bytes": 398,
+    "sha256": "7426206390c1d836c9d83d5eaa0da72f90864a947bc48243f0fd6a15a4fb6470"
+  },
+  "F44-A0E.txt": {
+    "bytes": 1049,
+    "sha256": "788ebf8bea2ba40b1b9ded6fc511e26a9185f7bd6f11ea8aad4945b8b00a186b"
+  },
+  "F44.A0U.txt": {
+    "bytes": 797,
+    "sha256": "5568e1c1529dd2020add8ecdc80e1e5dc0497a843a7e390e6a5c50a52d6089dc"
+  },
+  "README.md": {
+    "bytes": 220,
+    "sha256": "ab7d81ffc3b63c279264b96afcf78fa54825a698aeb0ebe5007ca1f3218c6951"
+  },
+  "manifest.json": {
+    "bytes": 1000,
+    "sha256": "af9eafff8b7060c2d4513d4adb98ec0d35c98c8b86dcf2b4ab47a31ae8fd25ef"
+  },
+  "targets.json": {
+    "bytes": 1593,
+    "sha256": "f4f89c224792102622ea2069631f8ee733338f59d5ef051d36772db3d0ba7f68"
+  },
+  "wrapper.txt": {
+    "bytes": 2920,
+    "sha256": "f11152465482b3ff6bfd35bda439ea7e1bb265862ef1bae1e3c4883a14b58c7d"
+  }
+}

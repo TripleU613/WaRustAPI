@@ -350,6 +350,15 @@ fn quoted_media_content(
     payload: &[u8],
     own: &[crate::model::jid::Jid],
 ) -> Result<Option<(MessageContent, Option<u32>)>> {
+    let is_cover = crate::signal::direct::payload_fields(payload)?.contains(&85);
+    let payload = if is_cover {
+        let Some(inner) = super::media::cover_image(payload) else {
+            return Ok(None);
+        };
+        inner
+    } else {
+        payload
+    };
     let Some((mut content, expiration)) = super::media::event_content(tx, seal_key, payload, true)?
     else {
         return Ok(None);
@@ -362,6 +371,21 @@ fn quoted_media_content(
         if let MessageContent::Media { quoted, .. } = &mut content {
             *quoted = Some(reference);
         }
+    }
+    if is_cover {
+        let MessageContent::Media {
+            reference,
+            caption,
+            quoted,
+            ..
+        } = content
+        else {
+            return Ok(None);
+        };
+        content = MessageContent::EventCover {
+            cover: Box::new(crate::model::calendar::EventCover { reference, caption }),
+            quoted,
+        };
     }
     Ok(Some((content, expiration)))
 }

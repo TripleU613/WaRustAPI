@@ -1,0 +1,23 @@
+# class: LX/F44;
+# extends: Ljava/lang/Object;
+
+.method public A0E(LLLL)  # .registers 5
+    # full signature: LX/F44;->A0E(LX/Ek1;LX/DXv;LX/DgW;)LX/EnE;
+    0000..0004  const-string  v1, "message"
+    0004..0008  const-string  v0, "FutureProofMessage"
+    0008..000e  invoke-virtual  {v2, v0}, LX/Ek1;->A01(Ljava/lang/String;)V
+    000e..0012  iget  v0, v3, LX/DXv;->bitField0_:I
+    0012..0016  and-int/lit8  v0, v0, #0x1
+    0016..001a  if-eqz  v0, +0x15
+    001a..0020  invoke-static  {v3}, LX/DBc;->A0x(LX/DXv;)LX/DiW;
+    0020..0022  move-result-object  v0
+    0022..0028  invoke-static  {v0}, LX/00l;->A05(Ljava/lang/Object;)V
+    0028..002e  invoke-static  {v2, v0, v4}, LX/F44;->A0U(LX/Ek1;LX/DiW;LX/DgW;)LX/EnE;
+    002e..0030  move-result-object  v0
+    0030..0036  invoke-static  {v0, v1}, LX/F44;->A04(LX/EnE;Ljava/lang/String;)LX/EnE;
+    0036..0038  move-result-object  v0
+    0038..003e  invoke-virtual  {v2}, LX/Ek1;->A00()V
+    003e..0040  return-object  v0
+    0040..0042  const/4  v0, #0x0
+    0042..0044  goto  -0x5
+.end method

@@ -545,6 +545,40 @@ fn descriptor(bytes: &[u8]) -> Result<Option<Descriptor>> {
 }
 type Candidate = (Vec<u8>, Descriptor, Zeroizing<Vec<u8>>);
 
+// APK 2.26.43.72 F44.A0U 1d38 -> A0D -> A0E -> DBc.A0x.
+// Borrow the inner DiW without copying its keys. The original inbox row
+// remains the sole selector and expiry authority. Never recurse into wrappers.
+pub(super) fn cover_image(payload: &[u8]) -> Option<&[u8]> {
+    use prost::encoding::{DecodeContext, WireType, decode_key, decode_varint, skip_field};
+    fn single(mut bytes: &[u8], expected: u32, allow_context: bool) -> Option<&[u8]> {
+        let mut result = None;
+        let mut context_seen = false;
+        while !bytes.is_empty() {
+            let (tag, wire) = decode_key(&mut bytes).ok()?;
+            if wire != WireType::LengthDelimited {
+                return None;
+            }
+            if allow_context && tag == 35 && !context_seen {
+                context_seen = true;
+                skip_field(wire, tag, &mut bytes, DecodeContext::default()).ok()?;
+                continue;
+            }
+            if tag != expected || result.is_some() {
+                return None;
+            }
+            let n = usize::try_from(decode_varint(&mut bytes).ok()?).ok()?;
+            let (value, rest) = bytes.split_at_checked(n)?;
+            result = Some(value);
+            bytes = rest;
+        }
+        result
+    }
+    // DiW.85 -> DXv.message 1 -> DiW.imageMessage 3.
+    let inner = single(single(payload, 85, true)?, 1, false)?;
+    single(inner, 3, true)?;
+    Some(inner)
+}
+
 fn candidate_descriptor(tx: &ReadTx<'_>, key: &[u8], bytes: &[u8]) -> Result<Option<Descriptor>> {
     let mut record: serde_json::Value =
         serde_json::from_slice(bytes).map_err(|_| bad("invalid inbox record"))?;
@@ -564,8 +598,16 @@ fn candidate_descriptor(tx: &ReadTx<'_>, key: &[u8], bytes: &[u8]) -> Result<Opt
     } else {
         plain
     };
-    if let Some(d) = descriptor(&plain)? {
-        if let Some(duration) = media_context(&plain)?
+    let payload = if crate::signal::direct::payload_fields(&plain)?.contains(&85) {
+        let Some(inner) = cover_image(&plain) else {
+            return Ok(None);
+        };
+        inner
+    } else {
+        plain.as_slice()
+    };
+    if let Some(d) = descriptor(payload)? {
+        if let Some(duration) = media_context(payload)?
             .and_then(|c| c.expiration)
             .filter(|v| *v != 0)
             && !unexpired(tx, &record, duration)?
@@ -1229,6 +1271,150 @@ pub(crate) fn ensure_available(store: &ProtocolStore, id: &str) -> Result<()> {
 
 #[cfg(test)]
 mod tests {
+    fn nested(tag: u32, body: &[u8]) -> Vec<u8> {
+        let mut buf = Vec::new();
+        prost::encoding::bytes::encode(tag, &body.to_vec(), &mut buf);
+        buf
+    }
+    fn wrap_cover(image: &[u8]) -> Vec<u8> {
+        nested(85, &nested(1, image))
+    }
+    #[test]
+    fn event_cover_rejects_mixed_nested_duplicate_and_malformed_roots() {
+        use super::cover_image;
+        let image = b"\x1a\x00";
+        let raw = b"\xaa\x05\x04\x0a\x02\x1a\x00";
+        assert_eq!(cover_image(raw), Some(image.as_slice()));
+        for bad in [
+            wrap_cover(raw),
+            wrap_cover(b"\x42\x00"),
+            wrap_cover(b"\x1a\x00\x1a\x00"),
+            wrap_cover(b"\x1a\x00\xaa\x03\x00"),
+            [raw.as_slice(), image].concat(),
+            [raw.as_slice(), raw].concat(),
+            nested(85, b"\x0a\x02\x1a\x00\x0a\x00"),
+            raw[..6].to_vec(),
+        ] {
+            assert!(cover_image(&bad).is_none());
+        }
+    }
+
+    #[tokio::test]
+    async fn event_cover_reference_survives_restart_and_rechecks_source() {
+        use super::*;
+        use crate::{
+            binary::Node,
+            model::{
+                ids::{AccountId, EventCursor},
+                message::MessageContent,
+            },
+            session::{AccountRecord, RegistrationStatus},
+            store::{ConsumerId, MasterKey, OpenOptions, StaticKeySource},
+            sync::SyncEvent,
+        };
+        let dir = tempfile::tempdir().unwrap();
+        let reopen = |create| {
+            ProtocolStore::open(OpenOptions {
+                path: dir.path().join("cover.redb"),
+                account_id: AccountId::new("fixture").unwrap(),
+                create,
+                key_source: std::sync::Arc::new(StaticKeySource::new(MasterKey::from_bytes(
+                    [7; 32],
+                ))),
+            })
+            .unwrap()
+        };
+        let store = reopen(true);
+        let mut config: LabRegistrationConfig =
+            serde_json::from_str(crate::registration::request::TEMPLATE_JSON).unwrap();
+        config.token = Zeroizing::new("offline-fixture".into());
+        let plain = b"synthetic cover";
+        let enc = crate::signal::image::encrypt(plain).unwrap();
+        let image = Image {
+            url: "https://mmg.whatsapp.net/fixture".into(),
+            mime: "image/png".into(),
+            hash: enc.plaintext_hash.to_vec(),
+            length: enc.plaintext_len,
+            key: enc.media_key.to_vec(),
+            enc_hash: enc.encrypted_hash.to_vec(),
+            once: false,
+        }
+        .encode_to_vec();
+        let key = b"received:15555550100@s.whatsapp.net:COVER";
+        let id = hex::encode(Sha256::digest(key));
+        let node = Node::new("message")
+            .attr("from", "15555550100@s.whatsapp.net")
+            .attr("id", "COVER")
+            .attr("t", "123");
+        let cover = |suffix: &[u8]| wrap_cover(&nested(3, &[image.as_slice(), suffix].concat()));
+        let raw = cover(b"\x1a\x01C");
+        store
+            .write(|tx| {
+                AccountRecord {
+                    phone: Some(config.phone.clone()),
+                    registration: RegistrationStatus::Registered,
+                    ..Default::default()
+                }
+                .save(tx)?;
+                tx.put_json(
+                    Table::Checkpoints,
+                    key,
+                    1,
+                    &serde_json::json!({"status":"decrypted","protobuf":raw}),
+                )?;
+                tx.put_json(
+                    Table::Checkpoints,
+                    format!("media-download:{id}").as_bytes(),
+                    1,
+                    &serde_json::json!({"status":"downloaded","body":enc.body}),
+                )?;
+                assert!(super::super::inbox_events::publish(tx, key, &node, &raw)?);
+                Ok(())
+            })
+            .unwrap();
+        drop(store);
+        let store = reopen(false);
+        assert!(
+            !store
+                .write(|tx| super::super::inbox_events::publish(tx, key, &node, &raw))
+                .unwrap()
+        );
+        let batch = store
+            .read_events(&ConsumerId::new("test").unwrap(), EventCursor::START, 10)
+            .unwrap();
+        assert_eq!(batch.events.len(), 1);
+        let SyncEvent::NewMessage(m) = &batch.events[0].event else {
+            panic!()
+        };
+        let MessageContent::EventCover { cover: c, .. } = &m.content else {
+            panic!()
+        };
+        assert_eq!(format!("{c:?}"), "EventCover([redacted])");
+        assert_eq!(c.caption.as_deref(), Some("C"));
+        assert_eq!(reference_selector(&store, &c.reference).unwrap(), id);
+        let (kind, body) = open(&store, &config, &id).await.unwrap();
+        assert_eq!(kind, MediaKind::Image);
+        assert_eq!(&*body, plain);
+        for blocked in [
+            cover(b"\xc8\x01\x01"),
+            cover(b"\x8a\x01\x03\xc8\x01\x01"),
+            wrap_cover(&raw),
+        ] {
+            store
+                .write(|tx| {
+                    tx.put_json(
+                        Table::Checkpoints,
+                        key,
+                        1,
+                        &serde_json::json!({"status":"decrypted","protobuf":blocked}),
+                    )
+                })
+                .unwrap();
+            assert!(list(&store).unwrap().is_empty());
+            assert!(reference_selector(&store, &c.reference).is_err());
+            assert!(open(&store, &config, &id).await.is_err());
+        }
+    }
     #[test]
     fn account_change_fences_download_settlement_and_handoff_after_reopen() {
         use super::*;
@@ -2151,6 +2337,26 @@ mod tests {
             );
             assert_eq!(list(&store).unwrap().len(), 1);
         }
+        let cover = wrap_cover(&inner);
+        let original = Wrapper {
+            sent: Some(Sent {
+                destination: chat.to_string(),
+                message: cover,
+            }),
+        }
+        .encode_to_vec();
+        let body = super::super::own_device::payload(&original, &chat).unwrap();
+        let event=store.write(|tx|{
+            tx.put_json(Table::Checkpoints,key,1,&serde_json::json!({"status":"decrypted","source":source,"protobuf":original,"route":route}))?;
+            super::super::inbox_events::own_device_message(tx,key,&chat,&node,&body,&[])
+        }).unwrap().unwrap();
+        let SyncEvent::NewMessage(m) = event else {
+            panic!()
+        };
+        let crate::model::message::MessageContent::EventCover { cover, .. } = m.content else {
+            panic!()
+        };
+        assert_eq!(reference_selector(&store, &cover.reference).unwrap(), id);
         super::super::chat_clear::clear_chat(&store, &chat).unwrap();
         assert!(list(&store).unwrap().is_empty());
         assert!(reference_selector(&store, &reference).is_err());

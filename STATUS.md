@@ -1,3 +1,5 @@
+**Event cover images (2026-12-12, offline).** Private events retain account-bound references to ordinary wrapped images. Cached decryption survives reopen and rechecks availability. [Evidence and limits](docs/protocol/event-covers.md).
+
 **Calendar events and invitations (2026-12-12, offline).** Private events retain event times, locations, reminder fields, invitation status and optional previews. [Evidence and limits](docs/protocol/calendar.md).
 
 **Order messages (2026-12-12, offline).** Private events retain order details, status, seller, optional thumbnail and currency-scaled totals. [Evidence and limits](docs/protocol/order-messages.md).
