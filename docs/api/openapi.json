@@ -1904,6 +1904,13 @@
       "description": "Reconcile an own acknowledgement including rejected pending rows and supplied PollMessageViews. Returns PollAckResult and Unchanged, Missing, LegacyDisplacement or Hidden with refresh_preview. LegacyDisplacement removes the supplied old row and cache entry and invalidates matching preview slots. Uses the supplied displacement property. No notification is sent."
     },
     {
+      "symbol": "whatsapp_api::model::message::Message::check_poll_edit",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Validate retained poll choices using the saved outgoing creation and its quiz answer. Supply a same-poll snapshot for existing additions and count only new successful additions separately. Returns NotPoll or SnapshotMismatch for unsupported content or incompatible rows, plus the creator edit errors. Does not transmit or mutate anything."
+    },
+    {
       "symbol": "whatsapp_api::model::poll_results::PollOptionSnapshot::check_creator_edit",
       "x-cli": null,
       "x-transport": ["library"],

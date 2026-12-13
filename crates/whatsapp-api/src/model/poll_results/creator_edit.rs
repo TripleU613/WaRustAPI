@@ -8,6 +8,10 @@ use super::{
 pub enum PollEditError {
     /// The original message belongs to another account.
     NotCreator,
+    /// The saved message is not a poll creation.
+    NotPoll,
+    /// The supplied snapshot cannot be matched to the original options.
+    SnapshotMismatch,
     /// A supplied correct row is absent, not original or has no identity.
     UnknownAnswer,
     /// The edit would remove the correct original option.
@@ -16,6 +20,87 @@ pub enum PollEditError {
     InvalidOrder,
     /// Removing original options would leave fewer than two choices.
     TooFewOptions,
+}
+
+impl crate::model::message::Message {
+    /// Check an edit using this account's saved creation and optional current
+    /// rows for the same poll. Supply the snapshot when additions are present.
+    /// No message, ballot or stored row is changed.
+    pub fn check_poll_edit(
+        &self,
+        current: Option<&PollOptionSnapshot<'_>>,
+        kept: &[AndroidPollOption],
+        new_additions: usize,
+    ) -> Result<(), PollEditError> {
+        use super::PollOptionRow;
+        use crate::model::message::{Direction, MessageContent};
+        use PollEditError::*;
+        // EYm.A00 0004..000c reads 1dW.A02 from the original message key.
+        if self.key.direction != Direction::Outgoing {
+            return Err(NotCreator);
+        }
+        let (count, quiz) = match &self.content {
+            MessageContent::AndroidPoll { poll, .. } => (poll.options.len(), poll.quiz),
+            MessageContent::Poll { options, .. } => (options.len(), false),
+            _ => return Err(NotPoll),
+        };
+        let mut original_rows = current
+            .into_iter()
+            .flat_map(|snapshot| snapshot.rows.iter())
+            .filter(|row| row.option.source == PollOptionSource::Original);
+        let mut answer = None;
+        let mut fallback = PollOptionSnapshot::default();
+        for i in 0..count {
+            // FOy.A01 02a8..02be stores correctness on the matching original.
+            let (name, hash, correct) = match &self.content {
+                MessageContent::AndroidPoll { poll, .. } => {
+                    let option = &poll.options[i];
+                    (option.name.as_str(), option.hash.as_deref(), option.correct)
+                }
+                MessageContent::Poll { options, .. } => (options[i].as_str(), None, false),
+                _ => return Err(NotPoll),
+            };
+            let id = if current.is_some() {
+                let row = original_rows.next().ok_or(SnapshotMismatch)?;
+                if row.option.name != Some(name) || row.option.hash != hash {
+                    return Err(SnapshotMismatch);
+                }
+                row.id
+            } else {
+                // Same one-based original numbering as the local inbox checkpoint.
+                let id = i as i64 + 1;
+                fallback.rows.push(PollStoredOption {
+                    id,
+                    child: None,
+                    contributor: None,
+                    digest: None,
+                    option: PollOptionRow {
+                        name: Some(name),
+                        hash,
+                        source: PollOptionSource::Original,
+                        stanza_id: None,
+                    },
+                });
+                id
+            };
+            if correct && answer.replace(id).is_some() {
+                return Err(UnknownAnswer);
+            }
+        }
+        if original_rows.next().is_some() {
+            return Err(SnapshotMismatch);
+        }
+        if quiz != answer.is_some() {
+            return Err(UnknownAnswer);
+        }
+        let snapshot = current.unwrap_or(&fallback);
+        if let Some(id) = answer
+            && snapshot.rows.iter().filter(|row| row.id == id).count() != 1
+        {
+            return Err(SnapshotMismatch);
+        }
+        snapshot.check_creator_edit(true, answer, kept, new_additions)
+    }
 }
 
 impl PollOptionSnapshot<'_> {

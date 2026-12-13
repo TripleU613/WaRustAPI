@@ -436,3 +436,27 @@ than Android skipping the answer check when no key exists.
 **Offline tests** cover order, multiplicity, trimmed labels, hash fallback,
 answer preservation, pending and timestamped additions and unchanged ballot
 references. **Unknown** live edit acceptance and application to stored votes.
+
+## Checking edits from a saved message
+
+**Confirmed, Android 2.26.43.72.** [EYm.A00](apk/2.26.43.72-poll-creator-edit/rules.txt)
+0004..000c uses the creation key's direction. At 0044..0086 it finds the
+original option marked correct. [FOy.A01](apk/2.26.43.72-poll-deadline/poll-deadline.txt)
+02a8..02be sets F1C.A03 after exact answer-name equality.
+
+**Inferred Rust mapping.** Message::check_poll_edit uses the stored outgoing
+direction and creation answer flags. The optional snapshot must come from
+this poll. The helper matches original labels and optional hashes in order,
+skipping additions, then resolves the current answer row ID. Without a
+snapshot it numbers the original rows locally and assumes no saved additions.
+Pass the number of new successful additions outside the snapshot separately.
+Only the original flags determine answer preservation. A missing or multiple
+quiz answer, an answer on an ordinary poll, or an ambiguous answer row ID
+fails validation. A snapshot has no chat or poll ID of its own, so identical
+originals from two different polls cannot be distinguished by this check.
+
+**Offline tests** use a decoded V6 quiz round-tripped through JSON with a
+synthetic outgoing direction. They cover stale order, changed hashes, a
+reused answer ID, an interleaved addition, contradictory proposed flags,
+a missing answer and ordinary text choices. **Unknown** live editing,
+transport admission and application of accepted edits.

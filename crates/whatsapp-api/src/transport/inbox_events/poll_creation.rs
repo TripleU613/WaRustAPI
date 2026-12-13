@@ -408,6 +408,96 @@ mod tests {
         }
     }
     #[test]
+    fn saved_poll_edit_uses_creation_answer_and_scoped_original_rows() {
+        use crate::model::{
+            message::Direction,
+            poll_results::{
+                PollEditError::*, PollOptionRow, PollOptionSnapshot, PollOptionSource::*,
+                PollStoredOption,
+            },
+        };
+        let SyncEvent::NewMessage(mut m) = event(b"fixture", &node(), &nested(119, &quiz())) else {
+            panic!()
+        };
+        assert_eq!(m.check_poll_edit(None, &[], 0), Err(NotCreator));
+        m.key.direction = Direction::Outgoing;
+        let mut saved: crate::model::message::Message =
+            serde_json::from_slice(&serde_json::to_vec(&m).unwrap()).unwrap();
+        let MessageContent::AndroidPoll { poll, .. } = &saved.content else {
+            panic!()
+        };
+        let mut kept = poll.options.clone();
+        kept[0].correct = true;
+        kept[1].correct = false;
+        assert_eq!(saved.check_poll_edit(None, &kept, 0), Ok(()));
+        assert_eq!(
+            saved.check_poll_edit(None, &kept[..1], 1),
+            Err(RemovesAnswer)
+        );
+        assert_eq!(
+            saved.check_poll_edit(None, &kept[1..], 0),
+            Err(TooFewOptions)
+        );
+        let row = |id, name, hash, source| PollStoredOption {
+            id,
+            child: None,
+            contributor: None,
+            digest: None,
+            option: PollOptionRow {
+                name: Some(name),
+                hash,
+                source,
+                stanza_id: None,
+            },
+        };
+        let mut state = PollOptionSnapshot {
+            rows: vec![
+                row(55, "A", Some("H"), Original),
+                row(3, "C", None, Added(42)),
+                row(42, "B", None, Original),
+            ],
+            ..Default::default()
+        };
+        assert_eq!(saved.check_poll_edit(Some(&state), &kept[1..], 0), Ok(()));
+        assert_eq!(
+            saved.check_poll_edit(Some(&state), &kept[..1], 0),
+            Err(RemovesAnswer)
+        );
+        state.rows.swap(0, 2);
+        assert_eq!(
+            saved.check_poll_edit(Some(&state), &kept, 0),
+            Err(SnapshotMismatch)
+        );
+        state.rows.swap(0, 2);
+        state.rows[0].option.hash = None;
+        assert_eq!(
+            saved.check_poll_edit(Some(&state), &kept, 0),
+            Err(SnapshotMismatch)
+        );
+        state.rows[0].option.hash = Some("H");
+        state.rows[0].id = 42;
+        assert_eq!(
+            saved.check_poll_edit(Some(&state), &kept, 0),
+            Err(SnapshotMismatch)
+        );
+        let MessageContent::AndroidPoll { poll, .. } = &mut saved.content else {
+            panic!()
+        };
+        poll.options[1].correct = false;
+        assert_eq!(saved.check_poll_edit(None, &kept, 0), Err(UnknownAnswer));
+        saved.content = MessageContent::Poll {
+            name: "Q".into(),
+            options: vec!["A".into(), "B".into()],
+            selectable_count: 1,
+        };
+        assert_eq!(saved.check_poll_edit(None, &kept, 0), Ok(()));
+        assert_eq!(
+            saved.check_poll_edit(None, &kept[..1], 0),
+            Err(TooFewOptions)
+        );
+    }
+
+    #[test]
     fn android_polls_versions_quiz_and_private_metadata() {
         for (i, tag) in [49, 60, 64, 93, 111, 119].into_iter().enumerate() {
             let bytes = if tag == 93 {
