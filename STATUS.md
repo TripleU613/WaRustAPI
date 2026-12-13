@@ -1,3 +1,5 @@
+**Local status index (2026-12-13, offline).** Repeated own-status lookups reuse the open store’s index and recheck the selected post. [Measurement and invalidation](docs/protocol/status-notifications.md#own-status-index).
+
 **Own status references (2026-12-13, offline).** Notifications and quoted answers can link to a unique acknowledged local status post. [Lookup and limits](docs/protocol/status-notifications.md#own-status-lookup).
 
 **Status notification links (2026-12-13, offline).** Notifications can reference a saved incoming original by journal event ID. Android stores a local row ID here. [Evidence](docs/protocol/status-notifications.md#original-status-row).

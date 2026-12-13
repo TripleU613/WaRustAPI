@@ -98,64 +98,36 @@ pub(in crate::transport::inbox_events) fn own_post(
     {
         return Ok(None);
     }
-    // Ignore large wire and device arrays on unrelated sends.
+    let Some(key) = tx.own_status_key(id)? else {
+        return Ok(None);
+    };
+    let Some(bytes) = tx.get(Table::Checkpoints, &key, 1)? else {
+        return Ok(None);
+    };
     #[derive(serde::Deserialize)]
-    struct Header {
-        wire_id: Option<String>,
-        chat: Option<String>,
-        status: Option<String>,
+    struct Post {
+        wire_id: String,
+        chat: String,
+        status: String,
+        wire: Vec<u8>,
     }
-    #[derive(serde::Deserialize)]
-    struct Frame {
-        wire: Option<Vec<u8>>,
+    let Ok(post) = serde_json::from_slice::<Post>(&bytes) else {
+        return Ok(None);
+    };
+    if post.wire_id != id || post.chat != "status@broadcast" || post.status != "server_acknowledged"
+    {
+        return Ok(None);
     }
-    let mut cursor = None;
-    let mut found = false;
-    loop {
-        let page = tx.checkpoint_keys_after(b"message:", cursor.as_deref(), 256)?;
-        if page.is_empty() {
-            break;
-        }
-        cursor = page.last().cloned();
-        for key in page {
-            if !key.ends_with(b":send") {
-                continue;
-            }
-            let Some(bytes) = tx.get(Table::Checkpoints, &key, 1)? else {
-                continue;
-            };
-            let Ok(header) = serde_json::from_slice::<Header>(&bytes) else {
-                continue;
-            };
-            if header.wire_id.as_deref() != Some(id)
-                || header.chat.as_deref() != Some("status@broadcast")
-            {
-                continue;
-            }
-            if found || header.status.as_deref() != Some("server_acknowledged") {
-                return Ok(None);
-            }
-            let Some(node) = serde_json::from_slice::<Frame>(&bytes)
-                .ok()
-                .and_then(|frame| frame.wire)
-                .and_then(|wire| group_receipts::decode_wire(&wire).ok())
-            else {
-                return Ok(None);
-            };
-            if node.description != "message"
-                || node.get_attr("id").and_then(|v| v.as_text()) != Some(id)
-                || receipts::jid(&node, "to").is_none_or(|j| j.to_string() != "status@broadcast")
-            {
-                return Ok(None);
-            }
-            found = true;
-        }
+    let Ok(node) = group_receipts::decode_wire(&post.wire) else {
+        return Ok(None);
+    };
+    if node.description != "message"
+        || node.get_attr("id").and_then(|v| v.as_text()) != Some(id)
+        || receipts::jid(&node, "to").is_none_or(|j| j.to_string() != "status@broadcast")
+    {
+        return Ok(None);
     }
-    if found {
-        Ok(Some(crate::model::ids::MessageId::new(id)?))
-    } else {
-        Ok(None)
-    }
+    Ok(Some(crate::model::ids::MessageId::new(id)?))
 }
 
 #[cfg(test)]

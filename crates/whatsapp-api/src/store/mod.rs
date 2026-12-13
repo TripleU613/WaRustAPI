@@ -13,6 +13,12 @@ pub mod envelope;
 pub mod keys;
 pub mod poll;
 pub mod preview;
+#[cfg(all(
+    feature = "experimental-signal-crypto",
+    feature = "experimental-noise",
+    feature = "experimental-transport"
+))]
+mod status_index;
 
 use std::fmt;
 use std::fs::{File, OpenOptions as FsOpenOptions, TryLockError};
@@ -328,6 +334,12 @@ pub struct ProtocolStore {
     sealer: Sealer,
     index_key: [u8; 32],
     generation: RwLock<AccountGeneration>,
+    #[cfg(all(
+        feature = "experimental-signal-crypto",
+        feature = "experimental-noise",
+        feature = "experimental-transport"
+    ))]
+    status_index: status_index::Index,
 }
 
 impl fmt::Debug for ProtocolStore {
@@ -500,6 +512,12 @@ impl ProtocolStore {
             sealer,
             index_key,
             generation: RwLock::new(generation),
+            #[cfg(all(
+                feature = "experimental-signal-crypto",
+                feature = "experimental-noise",
+                feature = "experimental-transport"
+            ))]
+            status_index: Default::default(),
         })
     }
 
@@ -633,6 +651,12 @@ impl ProtocolStore {
             tx: &tx,
             generation,
             new_generation: None,
+            #[cfg(all(
+                feature = "experimental-signal-crypto",
+                feature = "experimental-noise",
+                feature = "experimental-transport"
+            ))]
+            send_dirty: false,
         };
         let out = f(&mut wtx)?;
         let new_generation = wtx.new_generation;
@@ -822,6 +846,12 @@ pub struct WriteTx<'a> {
     tx: &'a redb::WriteTransaction,
     generation: AccountGeneration,
     new_generation: Option<AccountGeneration>,
+    #[cfg(all(
+        feature = "experimental-signal-crypto",
+        feature = "experimental-noise",
+        feature = "experimental-transport"
+    ))]
+    send_dirty: bool,
 }
 
 impl fmt::Debug for WriteTx<'_> {
@@ -1290,6 +1320,14 @@ impl WriteTx<'_> {
         if key.len() > 4096 {
             return Err(StoreError::RecordTooLarge.into());
         }
+        #[cfg(all(
+            feature = "experimental-signal-crypto",
+            feature = "experimental-noise",
+            feature = "experimental-transport"
+        ))]
+        if table == Table::Checkpoints && status_index::is_send(key) {
+            self.invalidate_status_index();
+        }
         let blinded = self.store.blind(table, key);
         let aad = RecordAad {
             generation: self.generation.0,
@@ -1318,6 +1356,14 @@ impl WriteTx<'_> {
 
     /// Delete a record. Returns whether it existed.
     pub fn delete(&mut self, table: Table, key: &[u8]) -> Result<bool> {
+        #[cfg(all(
+            feature = "experimental-signal-crypto",
+            feature = "experimental-noise",
+            feature = "experimental-transport"
+        ))]
+        if table == Table::Checkpoints && status_index::is_send(key) {
+            self.invalidate_status_index();
+        }
         let blinded = self.store.blind(table, key);
         let mut t = self.tx.open_table(table.def()).map_err(StoreError::from)?;
         Ok(t.remove(blinded.as_slice())
@@ -1483,6 +1529,12 @@ impl WriteTx<'_> {
         let mut meta = self.tx.open_table(META).map_err(StoreError::from)?;
         meta.insert(META_GENERATION, next.0.to_be_bytes().as_slice())
             .map_err(StoreError::from)?;
+        #[cfg(all(
+            feature = "experimental-signal-crypto",
+            feature = "experimental-noise",
+            feature = "experimental-transport"
+        ))]
+        self.invalidate_status_index();
         self.new_generation = Some(next);
         Ok(next)
     }
