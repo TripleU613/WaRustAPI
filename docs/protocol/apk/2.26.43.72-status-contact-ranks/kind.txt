@@ -1,0 +1,45 @@
+# APK-derived structural disassembly: LX/Gfk;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method <clinit>(V) flags=0x10009 registers=5
+  # full signature: LX/Gfk;-><clinit>()V
+  0000..0004 op=1a const-string v0, "MUTUAL_CONTACT"
+  0004..0006 op=12 const/4 v4, #0x0
+  0006..000a op=22 new-instance v3, LX/Gfk;
+  000a..0010 op=70 invoke-direct {v3, v0, v4, v4}, LX/Gfk;-><init>(Ljava/lang/String;II)V
+  0010..0014 op=69 sput-object v3, LX/Gfk;->A03:LX/Gfk;
+  0014..0018 op=1a const-string v0, "PROFILE_PICTURE"
+  0018..001a op=12 const/4 v2, #0x1
+  001a..001e op=22 new-instance v1, LX/Gfk;
+  001e..0024 op=70 invoke-direct {v1, v0, v2, v2}, LX/Gfk;-><init>(Ljava/lang/String;II)V
+  0024..0028 op=69 sput-object v1, LX/Gfk;->A04:LX/Gfk;
+  0028..002a op=12 const/4 v0, #0x2
+  002a..002e op=23 new-array v0, v0, [LX/Gfk;
+  002e..0032 op=4d aput-object v3, v0, v4
+  0032..0036 op=4d aput-object v1, v0, v2
+  0036..003a op=69 sput-object v0, LX/Gfk;->A02:[LX/Gfk;
+  003a..0040 op=71 invoke-static {v0}, LX/068;->A00([Ljava/lang/Enum;)LX/06C;
+  0040..0042 op=0c move-result-object v1
+  0042..0046 op=69 sput-object v1, LX/Gfk;->A01:LX/06B;
+  0046..004c op=71 invoke-static {v1}, LX/01h;->A00(Ljava/lang/Iterable;)I
+  004c..004e op=0a move-result v0
+  004e..0054 op=71 invoke-static {v0}, LX/2LA;->A0r(I)Ljava/util/LinkedHashMap;
+  0054..0056 op=0c move-result-object v3
+  0056..005c op=72 invoke-interface {v1}, Ljava/util/List;->iterator()Ljava/util/Iterator;
+  005c..005e op=0c move-result-object v2
+  005e..0064 op=72 invoke-interface {v2}, Ljava/util/Iterator;->hasNext()Z
+  0064..0066 op=0a move-result v0
+  0066..006a op=38 if-eqz v0, +0xf
+  006a..0070 op=72 invoke-interface {v2}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+  0070..0072 op=0c move-result-object v1
+  0072..0074 op=07 move-object v0, v1
+  0074..0078 op=1f check-cast v0, LX/Gfk;
+  0078..007c op=52 iget v0, v0, LX/Gfk;->code:I
+  007c..0082 op=71 invoke-static {v1, v3, v0}, LX/1Xl;->A1S(Ljava/lang/Object;Ljava/util/Map;I)V
+  0082..0084 op=28 goto -0x12
+  0084..0088 op=69 sput-object v3, LX/Gfk;->A00:Ljava/util/Map;
+  0088..008a op=0e return-void
+  # exception table: 0 try range(s)
+.end method

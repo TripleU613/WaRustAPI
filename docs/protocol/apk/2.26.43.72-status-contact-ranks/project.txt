@@ -1,0 +1,43 @@
+# APK-derived structural disassembly: LX/Hfj;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A0F(VLLL) flags=0x19 registers=6
+  # full signature: LX/Hfj;->A0F(LX/0DY;LX/Hdu;Ljava/util/Map;)V
+  0000..0004 op=38 if-eqz v5, +0x3d
+  0004..000a op=71 invoke-static {v3, v5}, LX/3q1;->A1B(Ljava/lang/Object;Ljava/util/Map;)Ljava/util/List;
+  000a..000c op=0c move-result-object v0
+  000c..0010 op=38 if-eqz v0, +0x37
+  0010..0016 op=72 invoke-interface {v0}, Ljava/util/List;->iterator()Ljava/util/Iterator;
+  0016..0018 op=0c move-result-object v3
+  0018..001e op=72 invoke-interface {v3}, Ljava/util/Iterator;->hasNext()Z
+  001e..0020 op=0a move-result v0
+  0020..0024 op=38 if-eqz v0, +0x2d
+  0024..002a op=72 invoke-interface {v3}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+  002a..002c op=0c move-result-object v2
+  002c..0030 op=1f check-cast v2, LX/HGY;
+  0030..0034 op=54 iget-object v1, v2, LX/HGY;->A01:LX/Gfk;
+  0034..0038 op=62 sget-object v0, LX/Gq4;->$redex_init_class:LX/Gq4;
+  0038..003e op=6e invoke-virtual {v1}, Ljava/lang/Enum;->ordinal()I
+  003e..0040 op=0a move-result v1
+  0040..0042 op=12 const/4 v0, #0x0
+  0042..0046 op=32 if-eq v1, v0, +0xe
+  0046..0048 op=12 const/4 v0, #0x1
+  0048..004c op=33 if-ne v1, v0, +0x14
+  004c..0050 op=52 iget v0, v2, LX/HGY;->A00:F
+  0050..0056 op=71 invoke-static {v0}, Ljava/lang/Float;->valueOf(F)Ljava/lang/Float;
+  0056..0058 op=0c move-result-object v0
+  0058..005c op=5b iput-object v0, v4, LX/Hdu;->A0E:Ljava/lang/Float;
+  005c..005e op=28 goto -0x22
+  005e..0062 op=52 iget v0, v2, LX/HGY;->A00:F
+  0062..0068 op=71 invoke-static {v0}, Ljava/lang/Float;->valueOf(F)Ljava/lang/Float;
+  0068..006a op=0c move-result-object v0
+  006a..006e op=5b iput-object v0, v4, LX/Hdu;->A0D:Ljava/lang/Float;
+  006e..0070 op=28 goto -0x2b
+  0070..0076 op=71 invoke-static {}, LX/2L6;->A1N()LX/2K2;
+  0076..0078 op=0c move-result-object v0
+  0078..007a op=27 throw v0
+  007a..007c op=0e return-void
+  # exception table: 0 try range(s)
+.end method

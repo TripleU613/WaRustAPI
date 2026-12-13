@@ -1,3 +1,7 @@
+**Status chat lists (2026-12-13, offline).** [Frequent and recent positions, pinned chats and allow-list membership](docs/protocol/status.md#chat-list-positions) now follow separate group and direct lists. Resolved local keys are required. Final scores remain open.
+
+**Contact ranks (2026-12-13, offline).** The status reader [projects supplied contact ranks](docs/protocol/status.md#contact-rank-inputs) with independent feature settings. Rank generation and device ordering remain unverified.
+
 **Status categories (2026-12-13, offline).** The [viewer preview](docs/protocol/status.md#categorical-status-inputs) resolves country and language inputs and projects platform, story type and music bucket strings. Final order and device behavior remain unverified.
 
 **Status story summaries (2026-12-13, offline).** [Story features](docs/protocol/status.md#story-summary-inputs) now use the supplied summary, signal history and Android clock inputs. The preview includes one of ten music buckets. Model scoring remains open.

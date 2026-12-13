@@ -810,3 +810,130 @@ fn story_categories_match_numeric_thresholds_and_duplicate_positions() {
         rows[0]["categorical_features"]
     );
 }
+
+#[test]
+fn contact_rank_lists_preserve_precision_order_and_independent_gates() {
+    let mut data = serde_json::json!({
+        "source":{"input":{"today":100,"day":90,"week":30,"thirty_days":1,"users":[1,2,1,3],"signals":[],"rows":[]}},
+        "blobs":[],"feature_selection":{"omit_personalised":false,"enabled_properties":[27345,27346]},
+        "activity":{"now_ms":5000,"clamp_elapsed":true,"favorites_ready":false,"favorites":[],
+            "contact_ranks":[[1,[["mutual_contact",1],["profile_picture",-0.75],["mutual_contact",0.1]]],
+                [2,[["profile_picture",2]]],[2,[["mutual_contact",0]]]]}
+    });
+    let read = |request: &serde_json::Value| {
+        let out = run(&request.to_string(), "status-cache-read");
+        assert!(
+            out.status.success(),
+            "{}",
+            String::from_utf8_lossy(&out.stderr)
+        );
+        serde_json::from_slice::<Vec<serde_json::Value>>(&out.stdout)
+            .unwrap()
+            .into_iter()
+            .map(|mut row| row["numeric_features"].take())
+            .collect::<Vec<_>>()
+    };
+    let rows = read(&data);
+    assert_eq!(rows[0], rows[2]);
+    assert_eq!(rows[0]["mutual_contact_rank"], f64::from(0.1_f32));
+    assert_eq!(rows[0]["profile_pic_rank"], -0.75);
+    assert_eq!(rows[1]["mutual_contact_rank"], 0.0);
+    assert!(rows[1].get("profile_pic_rank").is_none());
+    assert!(rows[3].get("mutual_contact_rank").is_none());
+    data["feature_selection"]["omit_personalised"] = true.into();
+    let rows = read(&data);
+    assert!(rows[0].get("mutual_contact_rank").is_none());
+    assert_eq!(rows[0]["profile_pic_rank"], -0.75);
+    data["feature_selection"] =
+        serde_json::json!({"omit_personalised":false,"enabled_properties":[27345]});
+    let rows = read(&data);
+    assert!(rows[0].get("profile_pic_rank").is_none());
+    assert_eq!(rows[0]["mutual_contact_rank"], f64::from(0.1_f32));
+    for bad in [
+        serde_json::json!(["unknown", 1]),
+        serde_json::json!(["mutual_contact", 1e99]),
+    ] {
+        data["activity"]["contact_ranks"][0][1][0] = bad;
+        assert!(!run(&data.to_string(), "status-cache-read").status.success());
+    }
+}
+
+#[test]
+fn chat_list_positions_use_filtered_order_and_type_specific_totals() {
+    let mut data = serde_json::json!({
+        "source":{"input":{"today":100,"day":90,"week":30,"thirty_days":1,"users":[1,2,3,4,1],"signals":[],"rows":[]}},
+        "blobs":[],"feature_selection":{"omit_personalised":false,"enabled_properties":[]},
+        "activity":{"now_ms":0,"clamp_elapsed":false,"favorites_ready":false,"favorites":[],
+        "stories":{"elapsed_realtime_ms":0,"primary_offset_ms":0,"secondary_offset_ms":0,"wall_offset_ms":0,
+        "chat_lists":{"identities":[[1,0,false],[2,1,false],[4,18,false],[5,7,false],[6,2,false],[7,0,true],[8,11,false],[9,28,false]],
+          "frequent":[5,1,2,4,7,1,8,9,6],"frequent_v2":[2,1,6,2],"recent":[4,2,1],
+          "pinned":[1,1,2,5,7],"allow_list":[2,1,4,7]},
+        "rows":[[1,{"latest_ms":1,"posts_no":1,"total_stories":2,"is_group":false,"status_type":0}],
+        [2,{"latest_ms":1,"posts_no":1,"total_stories":2,"is_group":true,"status_type":1}],
+        [3,{"latest_ms":1,"posts_no":1,"total_stories":2,"is_group":false,"status_type":2}],
+        [4,{"latest_ms":1,"posts_no":1,"total_stories":2,"is_group":false,"status_type":3}]]}}
+    });
+    let read = |request: &serde_json::Value| {
+        let out = run(&request.to_string(), "status-cache-read");
+        assert!(
+            out.status.success(),
+            "{}",
+            String::from_utf8_lossy(&out.stderr)
+        );
+        serde_json::from_slice::<Vec<serde_json::Value>>(&out.stdout)
+            .unwrap()
+            .into_iter()
+            .map(|mut row| row["numeric_features"].take())
+            .collect::<Vec<_>>()
+    };
+    let rows = read(&data);
+    assert_eq!(rows[0], rows[4]);
+    for (key, n) in [
+        ("frequent_pos", 2),
+        ("frequents_no", 3),
+        ("frequent_pos_v2", 0),
+        ("frequents_no_v2", 1),
+        ("recents_pos", 1),
+        ("recents_no", 2),
+        ("is_pinned", 1),
+        ("pinned_no", 1),
+        ("is_in_allow_list", 1),
+        ("status_allow_list_size", 2),
+        ("groups_is_pinned", 0),
+    ] {
+        assert_eq!(rows[0][key], n, "{key}");
+    }
+    for (key, n) in [
+        ("groups_frequents_pos", 0),
+        ("groups_frequents_number", 2),
+        ("groups_frequent_pos_v2", 2),
+        ("groups_frequents_no_v2", 3),
+        ("groups_recents_position", 0),
+        ("groups_recents_number", 1),
+        ("groups_is_pinned", 1),
+        ("groups_pinned_number", 1),
+        ("is_in_allow_list", 0),
+        ("is_pinned", 0),
+    ] {
+        assert_eq!(rows[1][key], n, "{key}");
+    }
+    assert!(rows[1].get("frequents_no").is_none());
+    assert!(rows[2].get("frequents_no").is_none());
+    assert!(rows[2].get("groups_frequents_number").is_none());
+    assert_eq!(rows[2]["groups_is_pinned"], 0);
+    assert_eq!(rows[3]["recents_pos"], 0);
+    assert!(rows[3].get("frequent_pos_v2").is_none());
+    data["activity"]["stories"]["chat_lists"]["recent"] = serde_json::json!([]);
+    assert!(read(&data)[0].get("recents_no").is_none());
+    data["feature_selection"]["omit_personalised"] = true.into();
+    let hidden = read(&data);
+    assert!(hidden[0].get("is_pinned").is_none());
+    assert!(hidden[1].get("groups_frequents_pos").is_none());
+    for bad in [
+        serde_json::json!([]),
+        serde_json::json!([[1, 0, false], [1, 1, false]]),
+    ] {
+        data["activity"]["stories"]["chat_lists"]["identities"] = bad;
+        assert!(!run(&data.to_string(), "status-cache-read").status.success());
+    }
+}

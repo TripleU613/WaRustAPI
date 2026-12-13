@@ -217,6 +217,49 @@ fn definition(key: &str) -> Option<(Option<i32>, bool)> {
     }
 }
 
+/// Pre-indexed rank records from the HMo.A0A snapshot used by IDr.invoke.
+#[derive(Default, Deserialize)]
+#[serde(try_from = "Vec<(i64,Vec<(RankKind,f32)>)>")]
+pub struct ContactRanks(std::collections::HashMap<i64, [Option<f32>; 2]>);
+
+#[derive(Deserialize)]
+#[serde(rename_all = "snake_case")]
+enum RankKind {
+    MutualContact,
+    ProfilePicture,
+}
+
+impl std::fmt::Debug for ContactRanks {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str("ContactRanks([redacted])")
+    }
+}
+
+impl TryFrom<Vec<(i64, Vec<(RankKind, f32)>)>> for ContactRanks {
+    type Error = &'static str;
+
+    fn try_from(rows: Vec<(i64, Vec<(RankKind, f32)>)>) -> Result<Self, Self::Error> {
+        let mut snapshot = Self::default();
+        for (user, entries) in rows {
+            let mut values = [None; 2];
+            for (kind, value) in entries {
+                if !value.is_finite() {
+                    return Err("status ranks must be finite");
+                }
+                // Gfk.<clinit> ordinals. Hfj.A0F overwrites the matching
+                // boxed float for every entry, so the last of each kind wins.
+                let index = match kind {
+                    RankKind::MutualContact => 0,
+                    RankKind::ProfilePicture => 1,
+                };
+                values[index] = Some(value);
+            }
+            snapshot.0.insert(user, values);
+        }
+        Ok(snapshot)
+    }
+}
+
 /// Resolved snapshots for IDr.invoke's per-user status inputs. Membership
 /// is checked with the supplied local numeric keys.
 #[derive(Deserialize)]
@@ -232,6 +275,9 @@ pub struct Activity {
     pub now_ms: i64,
     /// 16V.A01 selects zero for invalid times and clips negative elapsed time.
     pub clamp_elapsed: bool,
+    /// Optional per-user HGY entries supplied by the caller.
+    #[serde(default)]
+    pub contact_ranks: ContactRanks,
     /// Optional resolved story summaries.
     pub stories: Option<Stories>,
 }
@@ -292,10 +338,26 @@ impl Activity {
                 map.insert(key.to_owned(), n.into());
             }
         }
+        // Hdu.A05 019c–01b8 passes A0D and A0E through the ordinary gates.
+        if let Some(ranks) = self.contact_ranks.0.get(&user) {
+            for (key, value) in ["mutual_contact_rank", "profile_pic_rank"]
+                .into_iter()
+                .zip(*ranks)
+            {
+                if selection.allows(key)
+                    && let Some(number) = value.and_then(|n| Number::from_f64(f64::from(n)))
+                {
+                    map.insert(key.to_owned(), number);
+                }
+            }
+        }
         if let Some(stories) = &self.stories
             && let Some(story) = stories.rows.get(&user)
         {
             story.insert(&mut map, selection, row, stories, self);
+            if let Some(lists) = &stories.chat_lists {
+                lists.insert(&mut map, selection, user, story.status_type);
+            }
         }
         map
     }
@@ -321,6 +383,8 @@ pub struct Story {
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct Stories {
+    /// Optional resolved chat list inputs, indexed once per snapshot.
+    pub chat_lists: Option<super::lists::ChatLists>,
     /// Android elapsedRealtime().
     pub elapsed_realtime_ms: i64,
     /// 08q.A03.

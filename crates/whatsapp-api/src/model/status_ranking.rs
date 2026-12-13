@@ -2,6 +2,7 @@
 pub mod cache;
 pub mod features;
 pub mod frequent;
+pub mod lists;
 pub mod membership;
 pub mod recent;
 use serde::{Deserialize, Serialize};

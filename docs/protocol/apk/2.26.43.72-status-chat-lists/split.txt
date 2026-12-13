@@ -1,0 +1,82 @@
+# APK-derived structural disassembly: LX/Hfj;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A03(LLLLLLL) flags=0x19 registers=13
+  # full signature: LX/Hfj;->A03(Ljava/util/Collection;Ljava/util/Collection;Ljava/util/Collection;Ljava/util/Collection;Ljava/util/Set;Lkotlin/jvm/functions/Function1;)LX/HRs;
+  0000..0006 op=71 invoke-static {}, LX/1Xl;->A18()Ljava/util/ArrayList;
+  0006..0008 op=0c move-result-object v3
+  0008..000e op=72 invoke-interface {v8}, Ljava/util/Collection;->iterator()Ljava/util/Iterator;
+  000e..0010 op=0c move-result-object v2
+  0010..0016 op=72 invoke-interface {v2}, Ljava/util/Iterator;->hasNext()Z
+  0016..0018 op=0a move-result v0
+  0018..001c op=38 if-eqz v0, +0x10
+  001c..0022 op=72 invoke-interface {v2}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+  0022..0024 op=0c move-result-object v1
+  0024..002a op=71 invoke-static {v1, v12}, LX/2LD;->A1T(Ljava/lang/Object;Lkotlin/jvm/functions/Function1;)Z
+  002a..002c op=0a move-result v0
+  002c..0030 op=38 if-eqz v0, -0xe
+  0030..0036 op=6e invoke-virtual {v3, v1}, Ljava/util/AbstractCollection;->add(Ljava/lang/Object;)Z
+  0036..0038 op=28 goto -0x13
+  0038..003e op=71 invoke-static {}, LX/1Xl;->A18()Ljava/util/ArrayList;
+  003e..0040 op=0c move-result-object v4
+  0040..0046 op=72 invoke-interface {v11}, Ljava/util/Set;->iterator()Ljava/util/Iterator;
+  0046..0048 op=0c move-result-object v2
+  0048..004e op=72 invoke-interface {v2}, Ljava/util/Iterator;->hasNext()Z
+  004e..0050 op=0a move-result v0
+  0050..0054 op=38 if-eqz v0, +0x10
+  0054..005a op=72 invoke-interface {v2}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+  005a..005c op=0c move-result-object v1
+  005c..0062 op=71 invoke-static {v1, v12}, LX/2LD;->A1T(Ljava/lang/Object;Lkotlin/jvm/functions/Function1;)Z
+  0062..0064 op=0a move-result v0
+  0064..0068 op=38 if-eqz v0, -0xe
+  0068..006e op=6e invoke-virtual {v4, v1}, Ljava/util/AbstractCollection;->add(Ljava/lang/Object;)Z
+  006e..0070 op=28 goto -0x13
+  0070..0076 op=71 invoke-static {}, LX/1Xl;->A18()Ljava/util/ArrayList;
+  0076..0078 op=0c move-result-object v5
+  0078..007e op=72 invoke-interface {v9}, Ljava/util/Collection;->iterator()Ljava/util/Iterator;
+  007e..0080 op=0c move-result-object v2
+  0080..0086 op=72 invoke-interface {v2}, Ljava/util/Iterator;->hasNext()Z
+  0086..0088 op=0a move-result v0
+  0088..008c op=38 if-eqz v0, +0x10
+  008c..0092 op=72 invoke-interface {v2}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+  0092..0094 op=0c move-result-object v1
+  0094..009a op=71 invoke-static {v1, v12}, LX/2LD;->A1T(Ljava/lang/Object;Lkotlin/jvm/functions/Function1;)Z
+  009a..009c op=0a move-result v0
+  009c..00a0 op=38 if-eqz v0, -0xe
+  00a0..00a6 op=6e invoke-virtual {v5, v1}, Ljava/util/AbstractCollection;->add(Ljava/lang/Object;)Z
+  00a6..00a8 op=28 goto -0x13
+  00a8..00ae op=71 invoke-static {}, LX/1Xl;->A18()Ljava/util/ArrayList;
+  00ae..00b0 op=0c move-result-object v6
+  00b0..00b6 op=72 invoke-interface {v7}, Ljava/util/Collection;->iterator()Ljava/util/Iterator;
+  00b6..00b8 op=0c move-result-object v2
+  00b8..00be op=72 invoke-interface {v2}, Ljava/util/Iterator;->hasNext()Z
+  00be..00c0 op=0a move-result v0
+  00c0..00c4 op=38 if-eqz v0, +0x10
+  00c4..00ca op=72 invoke-interface {v2}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+  00ca..00cc op=0c move-result-object v1
+  00cc..00d2 op=71 invoke-static {v1, v12}, LX/2LD;->A1T(Ljava/lang/Object;Lkotlin/jvm/functions/Function1;)Z
+  00d2..00d4 op=0a move-result v0
+  00d4..00d8 op=38 if-eqz v0, -0xe
+  00d8..00de op=6e invoke-virtual {v6, v1}, Ljava/util/AbstractCollection;->add(Ljava/lang/Object;)Z
+  00de..00e0 op=28 goto -0x13
+  00e0..00e6 op=71 invoke-static {}, LX/1Xl;->A18()Ljava/util/ArrayList;
+  00e6..00e8 op=0c move-result-object v7
+  00e8..00ee op=72 invoke-interface {v10}, Ljava/util/Collection;->iterator()Ljava/util/Iterator;
+  00ee..00f0 op=0c move-result-object v2
+  00f0..00f6 op=72 invoke-interface {v2}, Ljava/util/Iterator;->hasNext()Z
+  00f6..00f8 op=0a move-result v0
+  00f8..00fc op=38 if-eqz v0, +0x10
+  00fc..0102 op=72 invoke-interface {v2}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+  0102..0104 op=0c move-result-object v1
+  0104..010a op=71 invoke-static {v1, v12}, LX/2LD;->A1T(Ljava/lang/Object;Lkotlin/jvm/functions/Function1;)Z
+  010a..010c op=0a move-result v0
+  010c..0110 op=38 if-eqz v0, -0xe
+  0110..0116 op=6e invoke-virtual {v7, v1}, Ljava/util/AbstractCollection;->add(Ljava/lang/Object;)Z
+  0116..0118 op=28 goto -0x13
+  0118..011c op=22 new-instance v2, LX/HRs;
+  011c..0122 op=76 invoke-direct/range {v2..v7}, LX/HRs;-><init>(Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;)V
+  0122..0124 op=11 return-object v2
+  # exception table: 0 try range(s)
+.end method

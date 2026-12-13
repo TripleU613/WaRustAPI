@@ -24015,10 +24015,96 @@
                         "type": "integer",
                         "format": "int64"
                       },
+                      "contact_ranks": {
+                        "type": "array",
+                        "description": "Numeric user keys paired with ordered rank lists. Last list per user and last float per kind win.",
+                        "items": {
+                          "type":"array","minItems":2,"maxItems":2,
+                          "prefixItems":[
+                            {"type":"integer","format":"int64"},
+                            {"type":"array","items":{
+                              "type":"array","minItems":2,"maxItems":2,
+                              "prefixItems":[{"type":"string","enum":["mutual_contact","profile_picture"]},{"type":"number","format":"float"}]
+                            }}
+                          ]
+                        }
+                      },
                       "stories": {
                         "type": "object",
                         "additionalProperties": false,
                         "properties": {
+                          "chat_lists": {
+                            "type": "object",
+                            "additionalProperties": false,
+                            "description": "Hfj.A0G resolved collections before splitting. Numeric keys must each resolve to one identity. Repeated pins count once.",
+                            "required": [
+                              "identities",
+                              "frequent",
+                              "frequent_v2",
+                              "recent",
+                              "pinned",
+                              "allow_list"
+                            ],
+                            "properties": {
+                              "identities": {
+                                "type": "array",
+                                "description": "Each tuple holds a local key, Jid.getType() and the resolved 0x9.A03 exclusion.",
+                                "items": {
+                                  "type": "array",
+                                  "minItems": 3,
+                                  "maxItems": 3,
+                                  "prefixItems": [
+                                    {
+                                      "type": "integer",
+                                      "format": "int64"
+                                    },
+                                    {
+                                      "type": "integer",
+                                      "format": "int32"
+                                    },
+                                    {
+                                      "type": "boolean"
+                                    }
+                                  ]
+                                }
+                              },
+                              "frequent": {
+                                "type": "array",
+                                "items": {
+                                  "type": "integer",
+                                  "format": "int64"
+                                }
+                              },
+                              "frequent_v2": {
+                                "type": "array",
+                                "items": {
+                                  "type": "integer",
+                                  "format": "int64"
+                                }
+                              },
+                              "recent": {
+                                "type": "array",
+                                "items": {
+                                  "type": "integer",
+                                  "format": "int64"
+                                }
+                              },
+                              "pinned": {
+                                "type": "array",
+                                "items": {
+                                  "type": "integer",
+                                  "format": "int64"
+                                }
+                              },
+                              "allow_list": {
+                                "type": "array",
+                                "items": {
+                                  "type": "integer",
+                                  "format": "int64"
+                                }
+                              }
+                            }
+                          },
                           "elapsed_realtime_ms": {
                             "type": "integer",
                             "format": "int64"
@@ -24460,6 +24546,26 @@
                           "music_presence_bucket_7": {"const": 1, "type": "integer"},
                           "music_presence_bucket_8": {"const": 1, "type": "integer"},
                           "music_presence_bucket_9": {"const": 1, "type": "integer"},
+                          "frequent_pos": {"type":"integer","minimum":0},
+                          "frequents_no": {"type":"integer","minimum":1},
+                          "recents_pos": {"type":"integer","minimum":0},
+                          "recents_no": {"type":"integer","minimum":1},
+                          "is_pinned": {"type":"integer","enum":[0,1]},
+                          "pinned_no": {"type":"integer","minimum":1},
+                          "is_in_allow_list": {"type":"integer","enum":[0,1]},
+                          "status_allow_list_size": {"type":"integer","minimum":1},
+                          "frequent_pos_v2": {"type":"integer","minimum":0},
+                          "frequents_no_v2": {"type":"integer","minimum":1},
+                          "groups_frequents_pos": {"type":"integer","minimum":0},
+                          "groups_frequents_number": {"type":"integer","minimum":1},
+                          "groups_frequent_pos_v2": {"type":"integer","minimum":0},
+                          "groups_frequents_no_v2": {"type":"integer","minimum":1},
+                          "groups_recents_position": {"type":"integer","minimum":0},
+                          "groups_recents_number": {"type":"integer","minimum":1},
+                          "groups_is_pinned": {"type":"integer","enum":[0,1]},
+                          "groups_pinned_number": {"type":"integer","minimum":1},
+                          "mutual_contact_rank": {"type":"number","format":"float","description":"Property 27345 and personalization required."},
+                          "profile_pic_rank": {"type":"number","format":"float","description":"Property 27346 required."},
                           "is_favorite": {"type":"integer","enum":[0,1]},
                           "is_status_notification_enabled": {"type":"integer","enum":[0,1]},
                           "last_activity_elapsed_time": {"type":"integer","format":"int64","description":"Seconds since the effective chat timestamp."},

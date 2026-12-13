@@ -1292,3 +1292,63 @@ input boundaries. Omitting viewer preserves the previous response.
 
 **Unknown.** The preview does not obtain account settings or evaluate the
 ranking model. Device results for incomplete summaries remain unverified.
+
+## Contact rank inputs
+
+**Confirmed in Android 2.26.43.72.** [IDr.invoke](apk/2.26.43.72-status-activity/bind.txt)
+0390–039a hands HMo.A0A to [Hfj.A0F](apk/2.26.43.72-status-contact-ranks/project.txt).
+It [looks up the current contact](apk/2.26.43.72-status-contact-ranks/lookup.txt)
+and iterates the ordered list. Each [HGY record](apk/2.26.43.72-status-contact-ranks/entry.txt)
+holds a [Gfk enum](apk/2.26.43.72-status-contact-ranks/kind.txt) and a float.
+Ordinal zero writes mutual contact rank to Hdu.A0D. Ordinal one writes
+profile picture rank to A0E. Later entries replace earlier values of the
+same kind. [Hdu.A05](apk/2.26.43.72-status-rates/assemble.txt) 019c–01b8
+passes those slots to A00 separately. The [Ggz constructor arguments](apk/2.26.43.72-status-rates/keys.txt)
+at 086c and 089a select properties 27345 and 27346 respectively. Only
+the mutual contact value carries the personalized flag.
+
+**Local implementation.** In `activity`, supply
+`"contact_ranks":[[1,[["mutual_contact",0.25],["profile_picture",0.5]]]]`.
+Each user key selects its last list. Values must fit a finite single-precision
+float. A missing value contributes no key, while zero is retained.
+
+**Unknown.** Rank production, the device's enabled properties and the effect
+on final ordering have not been verified.
+
+## Chat list positions
+
+**Confirmed in Android 2.26.43.72.** [Hfj.A0G](apk/2.26.43.72-status-chat-lists/collect.txt)
+01b2–0222 calls [Hfj.A03](apk/2.26.43.72-status-chat-lists/split.txt)
+with the allow list, frequent chats, recent chats, second frequent list and
+pinned set. The second call replaces the allow list with an empty collection.
+[IDW.invoke](apk/2.26.43.72-status-chat-lists/filter.txt) cases 29 and 28
+select direct and group entries. [Gq3.A00](apk/2.26.43.72-status-chat-lists/direct.txt)
+starts with [0Dn.A0k](apk/2.26.43.72-status-chat-lists/eligible.txt),
+excludes types 7 and 11 and applies [0x9.A03](apk/2.26.43.72-status-chat-lists/special.txt).
+The remaining direct types are 0, 18, 22 and 26.
+[0Dn.A0l](apk/2.26.43.72-status-chat-lists/ordinary.txt) selects types 1 and 2.
+
+[HRs](apk/2.26.43.72-status-chat-lists/lists.txt) and
+[IDJ.invoke](apk/2.26.43.72-status-categories/resolve.txt) cases 21–25
+build indexes and membership sets. [Gq5.A00](apk/2.26.43.72-status-chat-lists/index.txt)
+stores the zero-based index before advancing the counter. A repeated key
+gets the last position. [HYZ.A02](apk/2.26.43.72-status-chat-lists/size.txt)
+keeps a positive list size including repeated entries. Pin input is already a set.
+
+[H0H](apk/2.26.43.72-status-chat-lists/pair.txt) stores the direct result in
+A01 and group result in A00. [IDr.invoke](apk/2.26.43.72-status-activity/bind.txt)
+019c–0226 binds direct lists for HWg types 0 and 3, group lists for type 1
+and neither for type 2. [Hdu.A05](apk/2.26.43.72-status-rates/assemble.txt)
+0276–04fe skips null positions and totals. The branches at 0ba0, 0bdc and
+0be8 supply false for unbound membership tests. All 18 keys are personalized.
+
+**Local implementation.** Supply `activity.stories.chat_lists` with
+`identities` tuples of numeric key, Android type and resolved 0x9.A03 boolean.
+Supply `frequent`, `frequent_v2`, `recent`, `pinned` and `allow_list` as
+arrays of those keys. Duplicate identity declarations and unresolved list
+keys are input errors. The projection uses each matching story's raw type.
+Omitting the snapshot or the matching story leaves these features absent.
+
+**Unknown.** The reader takes already resolved local collections. It does
+not load device contacts or infer identity mappings. The on-device ranking
+of a given snapshot remains unverified.
