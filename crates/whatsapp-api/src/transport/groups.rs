@@ -19,6 +19,7 @@ mod community;
 mod description;
 mod details;
 mod growth;
+mod lifecycle;
 mod links;
 pub use details::GroupReplyDetails;
 pub use growth::GrowthLock;
@@ -411,8 +412,8 @@ pub fn notification_ack(node: &Node) -> Result<Option<Node>> {
 /// read their `<participant jid=…>` children through `A5V.A01`, `promote`
 /// (`0ac4`) and `demote` (`0730`) likewise, and `subject` (`102c`) reads
 /// `subject`, `s_t` and `s_o`. The APK then updates its group store (`0yw`).
-/// Here only an existing `group:<jid>` snapshot is updated; a group never
-/// fetched stays absent (group sends fetch membership fresh either way).
+/// Only create can initialize a group from the nested group record.
+/// Other membership changes require an existing snapshot.
 /// Parent-side notices can enter the journal even without a group snapshot.
 /// Malformed participants are skipped. False means nothing was changed.
 /// APK 43.72 0w9.A09 supplies setting and moderation changes for known
@@ -446,6 +447,11 @@ pub fn apply_change_notification(store: &ProtocolStore, node: &Node) -> Result<b
     };
     let key = key(&group.to_string());
     store.write(|tx| {
+        if let Some(event) = node.child_nodes().first()
+            && event.description == "create"
+        {
+            return lifecycle::apply_create(tx, &group, node, event);
+        }
         if let Some(event) = node.child_nodes().first()
             && let Some(changed) = links::record_notice(tx, &group, node, event)?
         {
@@ -830,7 +836,7 @@ fn group_type(node: &Node) -> GroupType {
     }
 }
 
-/// Stored snapshot of a group (`group:<jid>`), built from `group` replies.
+/// Stored snapshot of a group (`group:<jid>`), built from full replies or create notifications.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct GroupSnapshot {
     /// Group JID.
@@ -847,7 +853,7 @@ pub struct GroupSnapshot {
     /// Complete description record. Unknown on historical rows and invite stubs.
     #[serde(default)]
     pub description: Option<GroupDescription>,
-    /// Size in the last complete reply. May differ from current local members.
+    /// Size from a complete reply or create event. May differ from current local members.
     #[serde(default)]
     pub size: Option<i32>,
     /// Latest observed ephemeral expiration, unknown for old rows and local stubs.
@@ -881,6 +887,26 @@ fn attr_string(node: &Node, name: &str) -> Option<String> {
 
 fn attr_u64(node: &Node, name: &str) -> Option<u64> {
     node.get_attr(name)?.as_text()?.parse().ok()
+}
+
+fn invite_stub(group: &str, updated_at: Timestamp) -> GroupSnapshot {
+    GroupSnapshot {
+        jid: group.to_owned(),
+        group_type: None,
+        linked_parent: None,
+        settings: None,
+        description: None,
+        size: None,
+        ephemeral_expiration: None,
+        subject: None,
+        subject_time: None,
+        subject_owner: None,
+        creator: None,
+        creation: None,
+        members: Vec::new(),
+        invite_code: None,
+        updated_at,
+    }
 }
 
 pub(crate) fn key(jid: &str) -> String {
@@ -1168,23 +1194,7 @@ fn apply_reply_in(
         };
         let mut snapshot: GroupSnapshot = tx
             .get_json(Table::Checkpoints, key(&group).as_bytes(), 1)?
-            .unwrap_or(GroupSnapshot {
-                jid: group.clone(),
-                group_type: None,
-                linked_parent: None,
-                settings: None,
-                description: None,
-                size: None,
-                ephemeral_expiration: None,
-                subject: None,
-                subject_time: None,
-                subject_owner: None,
-                creator: None,
-                creation: None,
-                members: Vec::new(),
-                invite_code: None,
-                updated_at: Timestamp::now(),
-            });
+            .unwrap_or_else(|| invite_stub(&group, Timestamp::now()));
         snapshot.invite_code = Some(code);
         snapshot.updated_at = Timestamp::now();
         return tx.put_json(Table::Checkpoints, key(&group).as_bytes(), 1, &snapshot);
@@ -2392,6 +2402,43 @@ mod tests {
         })
         .unwrap();
         (dir, s)
+    }
+
+    #[test]
+    fn group_create_fills_only_empty_invite_stubs_and_replay_cannot_restore_a_removed_row() {
+        let (_dir, s) = store();
+        let jid = Jid::parse("901@g.us").unwrap();
+        let row = key(&jid.to_string());
+        let mut stub = invite_stub(&jid.to_string(), Timestamp::now());
+        stub.invite_code = Some("private".to_owned());
+        let save = |snapshot: &GroupSnapshot| {
+            s.write(|tx| tx.put_json(Table::Checkpoints, row.as_bytes(), 1, snapshot))
+                .unwrap()
+        };
+        let note = Node::new("notification")
+            .attr("type", "w:gp2")
+            .attr("from", jid.clone())
+            .attr("id", "NEW")
+            .children(vec![Node::new("create").children(
+                vec![Node::new("group").attr("id","901").attr("size","12").attr("subject","title")],
+            )]);
+        let mut historical = stub.clone();
+        historical.creator = Some("111@lid".into());
+        save(&historical);
+        assert!(!apply_change_notification(&s, &note).unwrap());
+        assert_eq!(get(&s, &jid).unwrap(), Some(historical));
+        save(&stub);
+        assert!(apply_change_notification(&s, &note).unwrap());
+        let snapshot = get(&s, &jid).unwrap().unwrap();
+        assert_eq!(snapshot.invite_code, stub.invite_code);
+        assert_eq!(snapshot.size, Some(12));
+        assert_eq!(snapshot.subject.as_deref(), Some("title"));
+        assert!(
+            s.write(|tx| tx.delete(Table::Checkpoints, row.as_bytes()))
+                .unwrap()
+        );
+        assert!(!apply_change_notification(&s, &note).unwrap());
+        assert!(get(&s, &jid).unwrap().is_none());
     }
 
     #[test]

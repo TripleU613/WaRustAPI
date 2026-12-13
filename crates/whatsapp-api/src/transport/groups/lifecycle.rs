@@ -1,0 +1,76 @@
+//! Android 2.26.43.72 0w9.A09 group creation.
+use super::{
+    GroupSnapshot, Jid, Node, Result, Table, changes::version, key, parse_group, save_snapshot_in,
+};
+use crate::store::WriteTx;
+
+fn creation(group: &Jid, notification: &Node, event: &Node) -> Option<GroupSnapshot> {
+    group.require_group_id().ok()?;
+    version(notification, "t")?;
+    // 04f2..051c selects only child zero. 2966..298a and 0Dn.A05
+    // construct a group JID from a bare id on the ordinary group path.
+    let child = event.child_nodes().first()?;
+    if child.description != "group" || child.get_attr("id")?.as_text()? != group.user {
+        return None;
+    }
+    // 2aba..2ad8 is parseInt with an absent default of zero. In contrast,
+    // 8B4.A0C on complete replies tolerates malformed size.
+    let reported = match child.get_attr("size") {
+        Some(value) => value.as_text()?.parse::<i32>().ok()?,
+        None => 0,
+    };
+    let mut snapshot = parse_group(child)?;
+    // 2b72..2b82 takes max(size, participant map size).
+    snapshot.size = Some(reported.max(i32::try_from(snapshot.members.len()).ok()?));
+    let settings = snapshot.settings.as_mut()?;
+    // 2cd4..2cec tests presence, unlike the complete reply text check.
+    settings.limit_companion_sharing_enabled =
+        child.child("limit_companion_sharing_enabled").is_some();
+    // The create constructor at 2d0a does not read auto_add_disabled.
+    settings.auto_add_disabled = false;
+    // 2990..29a0 casts creator to UserJid. The create path does not read
+    // s_o as a subject owner (00c8 is a separate username lookup).
+    snapshot.creator = super::super::receipts::jid(child, "creator")
+        .filter(|jid| jid.is_user_like() && !jid.is_ad())
+        .map(|jid| jid.to_string());
+    snapshot.subject_owner = None;
+    Some(snapshot)
+}
+
+pub(super) fn apply_create(
+    tx: &mut WriteTx<'_>,
+    group: &Jid,
+    notification: &Node,
+    event: &Node,
+) -> Result<bool> {
+    let Some(snapshot) = creation(group, notification, event) else {
+        return Ok(false);
+    };
+    let Some(id) = notification.get_attr("id").and_then(|v| v.as_text()) else {
+        return Ok(false);
+    };
+    let marker = format!("group-create:{}:{group}:{id}", tx.generation().0);
+    if tx
+        .get_json::<bool>(Table::Checkpoints, marker.as_bytes(), 1)?
+        .is_some()
+    {
+        return Ok(false);
+    }
+    // Local admission: avoid rolling back later settings, joins or removals.
+    // Only an empty invite stub can be filled in place.
+    if let Some(old) =
+        tx.get_json::<GroupSnapshot>(Table::Checkpoints, key(&snapshot.jid).as_bytes(), 1)?
+    {
+        if old.jid != snapshot.jid {
+            return Err(super::invalid("invalid saved group identity"));
+        }
+        let mut stub = super::invite_stub(&old.jid, old.updated_at);
+        stub.invite_code.clone_from(&old.invite_code);
+        if old.invite_code.is_none() || old != stub {
+            return Ok(false);
+        }
+    }
+    save_snapshot_in(tx, snapshot)?;
+    tx.put_json(Table::Checkpoints, marker.as_bytes(), 1, &true)?;
+    Ok(true)
+}

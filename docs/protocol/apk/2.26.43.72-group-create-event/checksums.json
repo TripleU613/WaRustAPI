@@ -1,0 +1,46 @@
+{
+  "create-group-jid.txt": {
+    "bytes": 1622,
+    "sha256": "99669472f941cfdcd71162685b0e7f57dc553eeb9165e724324984cdeab55d88"
+  },
+  "create-id.txt": {
+    "bytes": 1833,
+    "sha256": "87435f55d3cd0667332123704d1099d46be7f75b527a57e873de5314ae55f182"
+  },
+  "create-long.txt": {
+    "bytes": 906,
+    "sha256": "3145ec29e1d8b452d7cfea1b10d0bf6d20fb8b7462d5f386598a006aadb9a1b4"
+  },
+  "create-map.txt": {
+    "bytes": 6898,
+    "sha256": "647786c88d599b883003dae36b94879bf7886251dd92b49704bf0190dec05852"
+  },
+  "create-members.txt": {
+    "bytes": 911,
+    "sha256": "0530a6b972705e79f0c9d12a9d42404a5f144ac74cad9b91559e7fd2d23b543f"
+  },
+  "create-record.txt": {
+    "bytes": 3945,
+    "sha256": "f32b1f4773b5503887cf129eecc0b711a9d4cd2dcdc90293aea7c80650bea49a"
+  },
+  "create-store.txt": {
+    "bytes": 106009,
+    "sha256": "702e23cbe2864b3767e68d9ad650ac2541701f66d1f19e83d726df5714080106"
+  },
+  "inventory.json": {
+    "bytes": 2741,
+    "sha256": "362fcbfe5a062331bf8c4ee4c0eb6b616ee57b7a34d020c1a8b631aa9740a13a"
+  },
+  "manifest.json": {
+    "bytes": 1000,
+    "sha256": "af9eafff8b7060c2d4513d4adb98ec0d35c98c8b86dcf2b4ab47a31ae8fd25ef"
+  },
+  "targets.json": {
+    "bytes": 2668,
+    "sha256": "7d5908840fe2b13aa874a8ab13d3a63b4613226842fd87dd69f58363f79af689"
+  },
+  "tokens.json": {
+    "bytes": 23020,
+    "sha256": "eb23b56ce46354e68e6c09f38d69e568e8c3a7c012bc02450e15454531cb002a"
+  }
+}

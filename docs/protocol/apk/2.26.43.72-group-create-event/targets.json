@@ -1,0 +1,93 @@
+{
+  "create-group-jid": {
+    "class": "LX/0Dn;",
+    "file": "create-group-jid.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A05",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/groups/lifecycle.rs",
+      "crates/whatsapp-api/src/transport/groups.rs"
+    ]
+  },
+  "create-id": {
+    "class": "LX/0Dn;",
+    "file": "create-id.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A06",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/groups/lifecycle.rs",
+      "crates/whatsapp-api/src/transport/groups.rs"
+    ]
+  },
+  "create-long": {
+    "class": "LX/0HF;",
+    "file": "create-long.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A01",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/groups/lifecycle.rs",
+      "crates/whatsapp-api/src/transport/groups.rs"
+    ]
+  },
+  "create-map": {
+    "class": "LX/8B4;",
+    "file": "create-map.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A05",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/groups/lifecycle.rs",
+      "crates/whatsapp-api/src/transport/groups.rs"
+    ]
+  },
+  "create-members": {
+    "class": "LX/838;",
+    "file": "create-members.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A01",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/groups/lifecycle.rs",
+      "crates/whatsapp-api/src/transport/groups.rs"
+    ]
+  },
+  "create-record": {
+    "class": "LX/82T;",
+    "file": "create-record.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "<init>",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/groups/lifecycle.rs",
+      "crates/whatsapp-api/src/transport/groups.rs"
+    ]
+  },
+  "create-store": {
+    "class": "LX/0wE;",
+    "file": "create-store.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0f",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/groups/lifecycle.rs",
+      "crates/whatsapp-api/src/transport/groups.rs"
+    ]
+  }
+}

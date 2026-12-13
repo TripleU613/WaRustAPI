@@ -1101,7 +1101,7 @@ found the real handler, refuting any inference of absence from the first search.
 0yv has no A00 override in the scoped method lookup; inherited ACK construction
 must still be traced before implementing notification acknowledgements.
 
-**Current client boundary:** groups::ingest consumes settled group action
+**Historical client boundary (2026-10-07):** groups::ingest consumes settled group action
 replies; connection dispatch does not apply w:gp2 notifications. The original
 notifications remain encrypted captures. Generic incoming outcome=Unsupported
 does not prove every side handler is absent (encrypt/devices have separate
@@ -3209,8 +3209,8 @@ children read by `A5V.A01`; `subject` (`102c`) carries `subject`, `s_t`, `s_o`
 `groups::apply_change_notification` (called by `listen` before the ACK) applies
 those five and [selected settings](#group-setting-notifications) to an existing `group:<jid>` snapshot: members added/removed,
 `promote` sets role `admin`, `demote` clears it, subject fields replaced. A
-group never fetched is not created from a notification. [Description and timer changes](#group-description-and-timer-notifications) require known fields. [Parent-side notices](#parent-side-community-notices) enter the journal. Remaining gaps include
- `create`/`delete`, and the APK's role names beyond `admin`.
+[create notification](#group-create-notifications) may initialize a missing group. [Description and timer changes](#group-description-and-timer-notifications) require known fields. [Parent-side notices](#parent-side-community-notices) enter the journal. Remaining gaps include
+`delete` and the APK's role names beyond `admin`.
 Offline-tested only; no live change notification has been applied yet.
 
 
@@ -3951,3 +3951,42 @@ reuse of the same notification ID on a different route.
 
 **Unknown.** Live delivery, native deduplication and UI behavior remain
 unverified. The journal marker is a local persistence choice.
+
+## Group create notifications
+
+**Confirmed in Android 2.26.43.72.** [0w9.A09](rea/2.26.43.72-notification-sync-obligations/handler-overrides.txt)
+at 04c2..051c requires the first child of create to be group.
+At 2966..298a [0Dn.A06](apk/2.26.43.72-group-create-event/create-id.txt)
+selects [A05](apk/2.26.43.72-group-create-event/create-group-jid.txt)
+for ordinary group IDs and appends the group domain. At 2990..2a26 the
+handler reads creator, creation, subject, subject time and announcement
+version. [838.A01](apk/2.26.43.72-group-create-event/create-members.txt)
+calls [8B4.A05](apk/2.26.43.72-group-create-event/create-map.txt)
+to build an ordered participant map. At 2aba..2ad8 size defaults to
+the string zero and uses Integer.parseInt. At 2b72..2b82 the larger of
+size and map count wins. At 2cd4..2cec the companion sharing flag tests
+child presence. The [82T record](apk/2.26.43.72-group-create-event/create-record.txt)
+goes to [0wE.A0f](apk/2.26.43.72-group-create-event/create-store.txt)
+at 2d14. Its new-chat writes include 0c24..0c68. The handler also saves
+subject and announcement versions at 2d1a..2d36.
+
+**Inferred Rust mapping.** Require the bare ID to match a concrete group
+route. Reuse the full snapshot parser, including truncation rejection,
+description validation and exclusion of refused participants. Retain
+supported times in seconds. Leave subject owner absent and auto-add disabled
+flag false because the selected constructor does not read them. Only a
+missing row or exact empty invite stub qualifies. Keep the saved invite code.
+The existing snapshot writer emits GroupCreated for a missing row or
+normal deltas when completing a stub. Store a generation, group and
+notification ID marker in the same transaction so replay cannot restore
+a removed row. Malformed content leaves a valid envelope eligible for ACK.
+
+**Offline tested.** Actor fixtures cover first-child selection, route mismatch,
+invalid size and announcement version, conflicting data, refused and duplicate
+participants, journal visibility before ACK, reopening and late creation.
+Store fixtures exercise invite preservation, legacy row protection and
+replay after removal.
+
+**Unknown.** Live delivery, temporary group migration, existing-group
+reconciliation, alternate addressing modes, reason-specific system notices
+and native acknowledgement policy remain unverified.

@@ -1,3 +1,5 @@
+**Incoming group creation (2026-12-13, offline).** A matching nested group can initialize a missing snapshot or fill an empty invite stub. The snapshot, journal and replay marker commit before ACK. Existing populated snapshots stay intact. [Evidence and limits](docs/protocol/groups.md#group-create-notifications)
+
 **Parent-side community notices (2026-12-13, offline).** The journal records received subgroup link and unlink notices once per account generation, group and notification ID. `events --summary` reports `community_notice`. [Evidence and scope](docs/protocol/groups.md#parent-side-community-notices)
 
 **Community siblings (2026-12-13, offline).** Default subgroup notifications update sibling links and known hidden flags. Community inspection includes associations without a membership snapshot. [Evidence and limits](docs/protocol/groups.md#community-sibling-notifications)

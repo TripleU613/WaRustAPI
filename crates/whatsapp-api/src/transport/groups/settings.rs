@@ -54,7 +54,7 @@ pub struct GroupSettings {
     pub capi: bool,
     /// Presence of the limit_sharing_enabled child.
     pub limit_sharing_enabled: bool,
-    /// Exact true text in limit_companion_sharing_enabled.
+    /// Exact true text on replies, child presence on create notifications.
     pub limit_companion_sharing_enabled: bool,
     /// Exact all_member_add in member_add_mode.
     pub all_member_add: bool,

@@ -5169,6 +5169,110 @@ pub(super) mod tests {
     }
 
     #[tokio::test]
+    async fn group_create_commits_matching_snapshot_once_before_ack() {
+        use super::super::groups;
+        use crate::{model::ids::EventCursor, store::ConsumerId, sync::SyncEvent};
+        let dir = tempfile::tempdir().unwrap();
+        let path = dir.path().join("create.redb");
+        let store = open(&path);
+        let route = Jid::parse("123-456@g.us").unwrap();
+        let note = |id: &str, children| {
+            Node::new("notification")
+                .attr("type", "w:gp2")
+                .attr("id", id)
+                .attr("from", route.clone())
+                .children(vec![Node::new("create").children(children)])
+        };
+        let group = || Node::new("group").attr("id", "123-456");
+        let read = |s: &ProtocolStore| groups::get(s, &route).unwrap();
+        let journal = |s: &ProtocolStore| {
+            s.read_events(
+                &ConsumerId::new("creation").unwrap(),
+                EventCursor::START,
+                10,
+            )
+            .unwrap()
+            .events
+        };
+        let mut fake = start(&store, false, None);
+        fake.activate().await;
+        (&mut fake.ready).await.unwrap();
+        for n in [
+            note("OTHER", vec![Node::new("group").attr("id", "987")]),
+            note("SECOND", vec![Node::new("meta"), group()]),
+            note("SHORT", vec![group().attr("truncated", "true")]),
+            note("BAD", vec![group().attr("size", "2147483648")]),
+            note("VERSION", vec![group().attr("a_v_id", "bad")]),
+            note(
+                "DESC",
+                vec![group().children(vec![
+                    Node::new("description").children(vec![Node::new("body")]),
+                ])],
+            ),
+        ] {
+            fake.deliver(n).await;
+            let (ack, written) = fake.written().await;
+            assert_eq!(ack.description, "ack");
+            assert!(groups::list(&store).unwrap().is_empty());
+            assert!(journal(&store).is_empty());
+            written.send(Ok(())).unwrap();
+        }
+        let participant = |id: &str| Node::new("participant").attr("jid", Jid::parse(id).unwrap());
+        let n = note(
+            "CREATE",
+            vec![
+                group()
+                    .attr("size", "1")
+                    .attr("subject", "group")
+                    .attr("a_v_id", "7")
+                    .children(vec![
+                        participant("100@lid"),
+                        participant("200@lid"),
+                        participant("100@lid").attr("type", "admin"),
+                        participant("300@lid").attr("error", "403"),
+                        Node::new("locked"),
+                        Node::new("limit_companion_sharing_enabled").text("false"),
+                        Node::new("ephemeral").attr("expiration", "60"),
+                        Node::new("description")
+                            .attr("id", "d")
+                            .children(vec![Node::new("body").text("intro")]),
+                    ]),
+            ],
+        );
+        fake.deliver(n.clone()).await;
+        let (ack, written) = fake.written().await;
+        assert_eq!(ack.description, "ack");
+        let saved = read(&store).unwrap();
+        assert_eq!(saved.size, Some(2));
+        assert_eq!(saved.members.len(), 2);
+        assert_eq!(saved.members[0].role.as_deref(), Some("admin"));
+        assert_eq!(saved.ephemeral_expiration, Some(60));
+        assert_eq!(
+            saved.description.as_ref().unwrap().body.as_deref(),
+            Some("intro")
+        );
+        let settings = saved.settings.unwrap();
+        assert!(settings.locked && settings.limit_companion_sharing_enabled);
+        assert_eq!(settings.announcement_version, 7);
+        let events = journal(&store);
+        assert_eq!(events.len(), 1);
+        let SyncEvent::GroupCreated(created) = &events[0].event else {
+            panic!("missing creation")
+        };
+        assert_eq!(created.participants.len(), 2);
+        written.send(Ok(())).unwrap();
+        fake.stop_cleanly().await;
+        drop(store);
+        let reopened = open(&path);
+        assert!(!groups::apply_change_notification(&reopened, &n).unwrap());
+        assert!(
+            !groups::apply_change_notification(&reopened, &note("LATE", vec![group()])).unwrap()
+        );
+        assert_eq!(read(&reopened), Some(saved));
+        assert_eq!(journal(&reopened), events);
+    }
+
+    #[tokio::test]
     async fn community_notices_are_ordered_durable_and_independent_of_membership() {
         use super::super::groups;
         use crate::{model::ids::EventCursor, store::ConsumerId, sync::SyncEvent};
