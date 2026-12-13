@@ -1,0 +1,70 @@
+{
+  "advance.txt": {
+    "bytes": 994,
+    "sha256": "fff4a6a3ee247489e54fbf363221c63598dc8e70c3bc5d80b78a698137630f6a"
+  },
+  "count.txt": {
+    "bytes": 2279,
+    "sha256": "821dfb40de8b66ccc469783f9125416497b674141a79a93ed06216d30ac0bf96"
+  },
+  "deadline.txt": {
+    "bytes": 1013,
+    "sha256": "94b41c8a498d9c2ddb6689adcc2c57a3ba0ecf94764c9c98240ff1fcab8ba679"
+  },
+  "eligible.txt": {
+    "bytes": 1369,
+    "sha256": "9517b9e9a8588f720817c4349119e07a24f91827872e369a152a4efde9de277d"
+  },
+  "enabled.txt": {
+    "bytes": 1904,
+    "sha256": "f93ab7bbb01ad0d38b591c0e1f3ea16027e64987417bb94d805d0ba9aa103ceb"
+  },
+  "flags.txt": {
+    "bytes": 1424,
+    "sha256": "bb55d60f10cf61e327a2139d8731633280136ba79af20e97f8651d2cebf46357"
+  },
+  "group-flag.txt": {
+    "bytes": 726,
+    "sha256": "15183032be1303f632046263496fc73107782a2b99ecd4f68a9e9733fad4d5da"
+  },
+  "group.txt": {
+    "bytes": 922,
+    "sha256": "44f3f7dc53ca6ec825aa34173643c919e92f7f104e2315acdb25ed7f41ab8423"
+  },
+  "inventory.json": {
+    "bytes": 2741,
+    "sha256": "362fcbfe5a062331bf8c4ee4c0eb6b616ee57b7a34d020c1a8b631aa9740a13a"
+  },
+  "length.txt": {
+    "bytes": 915,
+    "sha256": "e53fe81cb61b55bca5ed55c1376dccd40af34397972cdfb8c7a6eff8d4670848"
+  },
+  "manifest.json": {
+    "bytes": 1000,
+    "sha256": "af9eafff8b7060c2d4513d4adb98ec0d35c98c8b86dcf2b4ab47a31ae8fd25ef"
+  },
+  "parent.txt": {
+    "bytes": 1359,
+    "sha256": "b11f0106f84ce10061adbd99040129e8dad7ff8cf4517f71d34d320d285881a0"
+  },
+  "sequence.txt": {
+    "bytes": 3856,
+    "sha256": "ca00f09d2b9a207688fc99ef13335f2f36a9d94684fde9e7ddc91a746cd89a01"
+  },
+  "targets.json": {
+    "bytes": 3660,
+    "sha256": "da7f54bb549691ea5ec58624e36498e721bf5ae6c717b19707dd0b66dfdd4eff"
+  },
+  "tokens.json": {
+    "bytes": 23020,
+    "sha256": "eb23b56ce46354e68e6c09f38d69e568e8c3a7c012bc02450e15454531cb002a"
+  },
+  "trim-existing.txt": {
+    "bytes": 801,
+    "sha256": "5e4b82caa9dbd0281e03ab0fabdef8f8aabbe63d081c5047e534f137a71537a7"
+  },
+  "truth.txt": {
+    "bytes": 638,
+    "sha256": "af2021cd76ac3f9b6b19f524f93f3929a23d3470f0139f64fc07897b8c94f9b2"
+  }
+}

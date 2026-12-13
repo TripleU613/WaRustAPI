@@ -1,0 +1,91 @@
+# APK-derived structural disassembly: LX/1cd;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A00(JLZ) flags=0x19 registers=16
+  # full signature: LX/1cd;->A00(LX/1cb;Z)J
+  0000..0004 op=16 const-wide/16 v12, #0x0
+  0004..0006 op=12 const/4 v7, #0x1
+  0006..000a op=16 const-wide/16 v5, #0x0
+  000a..0010 op=6e invoke-virtual {v14}, LX/1cb;->A01()I
+  0010..0012 op=0a move-result v4
+  0012..0016 op=38 if-eqz v4, +0x31
+  0016..001a op=16 const-wide/16 v10, #0xffff (-1)
+  001a..001e op=38 if-eqz v7, +0x34
+  001e..0022 op=62 sget-object v0, LX/1cd;->A00:LX/1SG;
+  0022..0028 op=6e invoke-virtual {v0}, LX/1SG;->A03()Ljava/lang/Object;
+  0028..002a op=0c move-result-object v0
+  002a..002e op=1f check-cast v0, Ljava/lang/Boolean;
+  002e..0034 op=6e invoke-virtual {v0}, Ljava/lang/Boolean;->booleanValue()Z
+  0034..0036 op=0a move-result v0
+  0036..003a op=38 if-eqz v0, +0x25
+  003a..003e op=62 sget-object v9, LX/2BJ;->A00:[I
+  003e..0040 op=12 const/4 v8, #0x1
+  0040..0044 op=13 const/16 v7, #0x14
+  0044..0046 op=12 const/4 v3, #0x0
+  0046..004a op=90 add-int v2, v3, v7
+  004a..004c op=ba ?? v2, v8
+  004c..0050 op=da mul-int/lit8 v0, v2, #0x2
+  0050..0054 op=44 aget v1, v9, v0
+  0054..0058 op=d8 add-int/lit8 v0, v0, #0x1
+  0058..005c op=44 aget v0, v9, v0
+  005c..0060 op=35 if-ge v4, v1, +0x7
+  0060..0064 op=d8 add-int/lit8 v7, v2, #0xff (-1)
+  0064..0068 op=36 if-gt v3, v7, +0x63
+  0068..006a op=28 goto -0x11
+  006a..006e op=37 if-le v4, v0, +0xb
+  006e..0072 op=d8 add-int/lit8 v3, v2, #0x1
+  0072..0074 op=28 goto -0x7
+  0074..0078 op=62 sget-object v1, LX/1ck;->A00:[J
+  0078..007a op=84 long-to-int v0, v5
+  007a..007e op=45 aget-wide v3, v1, v0
+  007e..0080 op=28 goto +0x28
+  0080..0082 op=12 const/4 v7, #0x0
+  0082..0086 op=62 sget-object v3, LX/1ch;->A00:[I
+  0086..008a op=62 sget-object v0, LX/1ci;->A00:[S
+  008a..008c op=84 long-to-int v2, v5
+  008c..0090 op=4a aget-short v1, v0, v2
+  0090..0094 op=62 sget-object v0, LX/1cj;->A00:[S
+  0094..0098 op=4a aget-short v0, v0, v2
+  0098..009e op=71 invoke-static {v3, v1, v0, v4}, Ljava/util/Arrays;->binarySearch([IIII)I
+  009e..00a0 op=0a move-result v1
+  00a0..00a4 op=3a if-ltz v1, +0x3a
+  00a4..00a8 op=62 sget-object v0, LX/1cl;->A00:[J
+  00a8..00ac op=45 aget-wide v5, v0, v1
+  00ac..00b0 op=31 cmp-long v0, v5, v12
+  00b0..00b4 op=3b if-gez v0, -0x53
+  00b4..00b8 op=38 if-eqz v15, +0x37
+  00b8..00be op=6e invoke-virtual {v14}, LX/1cb;->A01()I
+  00be..00c0 op=0a move-result v0
+  00c0..00c4 op=39 if-nez v0, +0x35
+  00c4..00c8 op=31 cmp-long v0, v5, v10
+  00c8..00cc op=38 if-eqz v0, +0x31
+  00cc..00ce op=7d neg-long v3, v5
+  00ce..00d4 op=17 const-wide/32 v1, #0xdf53
+  00d4..00d8 op=31 cmp-long v0, v3, v1
+  00d8..00dc op=38 if-eqz v0, +0x2c
+  00dc..00e2 op=17 const-wide/32 v1, #0xdfe3
+  00e2..00e6 op=31 cmp-long v0, v3, v1
+  00e6..00ea op=38 if-eqz v0, +0x25
+  00ea..00f0 op=17 const-wide/32 v1, #0xdff3
+  00f0..00f4 op=31 cmp-long v0, v3, v1
+  00f4..00f8 op=39 if-nez v0, +0x5
+  00f8..00fc op=16 const-wide/16 v3, #0xf82
+  00fc..00fe op=10 return-wide v3
+  00fe..0104 op=17 const-wide/32 v1, #0xe542
+  0104..0108 op=31 cmp-long v0, v3, v1
+  0108..010c op=39 if-nez v0, -0x6
+  010c..0112 op=17 const-wide/32 v3, #0x9a01
+  0112..0114 op=10 return-wide v3
+  0114..0118 op=39 if-nez v15, +0xb
+  0118..011c op=62 sget-object v0, LX/1ck;->A00:[J
+  011c..0120 op=45 aget-wide v3, v0, v2
+  0120..0122 op=28 goto -0x29
+  0122..0126 op=31 cmp-long v0, v5, v10
+  0126..012a op=39 if-nez v0, -0x2d
+  012a..012e op=16 const-wide/16 v3, #0xffff (-1)
+  012e..0130 op=10 return-wide v3
+  0130..0134 op=16 const-wide/16 v3, #0x23d1
+  0134..0136 op=10 return-wide v3
+.end method

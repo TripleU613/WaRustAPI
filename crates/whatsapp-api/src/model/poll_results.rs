@@ -8,8 +8,10 @@ mod conflicts;
 mod creator_edit;
 pub use creator_edit::PollEditError;
 mod images;
+mod local_add;
 use super::message::MediaReference;
 pub use conflicts::{PollOptionDecision, PollOptionRow, PollOptionSource};
+pub use local_add::{LocalPollError, LocalPollRules, PreparedPollOption};
 use serde::{Deserialize, Serialize};
 
 /// One result row. Counts are claims, independent of delivered ballots.

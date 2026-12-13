@@ -1,3 +1,5 @@
+**Local poll additions (2026-12-13, offline).** AndroidPoll::prepare_local_option checks sender eligibility, deadline, capacity and duplicate names before deriving the option digest. [Evidence and runtime inputs](docs/protocol/poll-add.md#preparing-a-local-option)
+
 **Journal-bound poll edits (2026-12-13, offline).** The store checks the retained creation and automatically scoped option rows together. [Identity and history limits](docs/protocol/poll-add.md#journal-bound-creator-edit-check)
 
 **Saved poll edits (2026-12-13, offline).** Message::check_poll_edit derives ownership and quiz answer identity from the saved creation. [Snapshot requirements](docs/protocol/poll-add.md#checking-edits-from-a-saved-message)

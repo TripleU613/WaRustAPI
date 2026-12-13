@@ -1911,6 +1911,13 @@
       "description": "Read the expected creation and current automatic additions in one transaction. Validate retained choices and the supplied count of successful additions outside the checkpoint. PollEditCheck returns Allowed, Stale, UnresolvedCreator or Refused with a PollEditError. Trimmed cursors propagate store errors. No transmission or mutation."
     },
     {
+      "symbol": "whatsapp_api::model::poll_results::AndroidPoll::prepare_local_option",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Check local sender gates, clock, label and persisted rows with supplied LocalPollRules. Returns a trimmed name and padded Base64 option_sha256 or Disabled, InvalidName, CountRequired, MissingRows, Ineligible, Closed, Full or Duplicate. The optional count result is required beyond the scalar upper bound. No persistence or transmission."
+    },
+    {
       "symbol": "whatsapp_api::model::message::Message::check_poll_edit",
       "x-cli": null,
       "x-transport": ["library"],

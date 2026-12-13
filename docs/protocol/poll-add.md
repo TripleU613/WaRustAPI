@@ -486,3 +486,34 @@ No cursor acknowledgement, edit, reservation or vote mutation occurs.
 
 **Unknown** native alias merging and live edit acceptance. The journal check
 cannot reconstruct additions absent from the local checkpoint.
+
+## Preparing a local option
+
+**Confirmed in Android 2.26.43.72.** [EdN.A00](apk/2.26.43.72-poll-edit-count/add.txt)
+0020..0082 checks [Eea.A00](apk/2.26.43.72-poll-local-add/enabled.txt)
+and [Eea.A01](apk/2.26.43.72-poll-local-add/flags.txt) before trimming the
+proposed label. An open list uses 0x8b5d. Otherwise the creator needs 0x8bbb
+or a relevant group override 0x8bbc equal to true. Blank labels, more than
+2500 UTF-16 units or a [Jue count](apk/2.26.43.72-poll-local-add/count.txt)
+above 0x57f's configured value fail.
+
+At 0092..00c8 EdN needs persisted rows and [Etx.A01](apk/2.26.43.72-poll-local-add/eligible.txt)
+checks zero state, [F3D.A04](apk/2.26.43.72-poll-local-add/deadline.txt),
+[Etx.A00](apk/2.26.43.72-poll-local-add/parent.txt) and capacity.
+Local additions close when the deadline equals the clock. Etx excludes
+18U.A0a, quizzes and non-creators without open additions or with
+[0Fy.A0a](apk/2.26.43.72-poll-local-add/group.txt) true.
+At 01a8..01c0 existing names use [3q5.A0l](apk/2.26.43.72-poll-local-add/trim-existing.txt)
+before exact equality. At 00e2..0118 DwC receives the trimmed name and
+[18c.A00](apk/2.26.43.72-poll-image-votes/digest.txt) digest.
+
+**Inferred and offline tested.** AndroidPoll::prepare_local_option accepts
+the current same-poll snapshot and explicit runtime inputs. Each native
+[advance](apk/2.26.43.72-poll-local-add/advance.txt) consumes at least one
+code point. When the scalar count exceeds the configured limit, the callback
+must supply the exact Android sequence count or the result is CountRequired.
+Tests cover UTF-16 limits, duplicate case sensitivity, digest padding,
+creator override, participant restrictions and deadline equality.
+
+**Unknown** exact [sequence table](apk/2.26.43.72-poll-local-add/sequence.txt)
+selection and live settings. This library call does not persist or send.
