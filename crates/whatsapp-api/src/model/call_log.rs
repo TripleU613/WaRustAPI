@@ -4,6 +4,8 @@ pub use confirmation::{
     CallConfirmation, CallDisclosure, CallDisclosureInputs, CallReminderButton, CallSheetFrame,
     CallSheetLayout,
 };
+mod preview;
+pub use preview::DirectCallActivity;
 mod notification;
 pub use notification::{
     ReminderContent, ReminderDispatch, ReminderMessage, ReminderNotice, ReminderPreview,

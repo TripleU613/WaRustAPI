@@ -1,0 +1,23 @@
+# APK-derived structural disassembly: LX/F2B;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A07(ZL) flags=0x11 registers=5
+  # full signature: LX/F2B;->A07(LX/1gH;)Z
+  0000..0002 op=12 const/4 v2, #0x0
+  0002..0006 op=54 iget-object v1, v4, LX/1gH;->A00:LX/1eN;
+  0006..000c op=71 invoke-static {v4}, LX/F2B;->A03(LX/1gH;)Z
+  000c..000e op=0a move-result v0
+  000e..0012 op=38 if-eqz v0, +0x11
+  0012..0016 op=54 iget-object v0, v1, LX/1eM;->A02:LX/1eI;
+  0016..001a op=1f check-cast v0, LX/DxN;
+  001a..001e op=38 if-eqz v0, +0xb
+  001e..0024 op=71 invoke-static {v0}, LX/DxN;->A02(LX/DxN;)V
+  0024..0028 op=52 iget v0, v0, LX/DxN;->A0A:I
+  0028..002c op=39 if-nez v0, +0x4
+  002c..002e op=12 const/4 v0, #0x1
+  002e..0030 op=0f return v0
+  0030..0032 op=0f return v2
+  # exception table: 0 try range(s)
+.end method

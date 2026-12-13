@@ -1434,3 +1434,35 @@ and lazy resolvers for contact and content. Its output precedes the
 [notification builder](apk/2.26.43.72-call-reminder-privacy/format.txt).
 Exact formatter output, localized resources and handset display remain
 **unknown** for a given stored message.
+
+### Direct call reminder labels
+
+**Confirmed in Android 2.26.43.72.** [1bD.A07](apk/2.26.43.72-call-reminder-body/call.txt)
+000e–003a routes group JIDs, non-video raw types 2 and 3 and DxN.A0U
+to separate formatters. On the remaining path 028e–02ae selects
+0x7f120bd1 for display type 4 and an outgoing message before checking
+[F2B.A01](apk/2.26.43.72-call-reminder-direct/check01.txt) for an outgoing
+call key with result 7 (0x7f120bb6). The message direction and call key
+come from separate objects.
+
+At 03c8–04ac the [A04](apk/2.26.43.72-call-reminder-direct/check04.txt)
+outgoing branch maps null or −1 to Calling, 0 to Requesting, 1 to Reaching,
+2 to Connecting and 3 to Dialing. The next branches select
+[A08](apk/2.26.43.72-call-reminder-direct/check08.txt) Ringing or
+[A06](apk/2.26.43.72-call-reminder-direct/check06.txt) In call.
+[A07](apk/2.26.43.72-call-reminder-direct/check07.txt) requires a voice chat,
+so A04 and A08 require result zero here. The default resources from
+aapt2 dump resources combine the voice or video label with a bullet and status.
+
+At 04e8–0540, [A05](apk/2.26.43.72-call-reminder-direct/check05.txt)
+accepts results 0 through 4 for the inactive direct branch. Incoming messages
+then use Missed or Silenced according to [1bD.A01](apk/2.26.43.72-call-reminder-direct/silenced.txt).
+DND and privacy apply directly. Disabled app or call notifications also need
+setting 0x18a3. Other cases retain Voice call or Video call.
+
+**Inferred local integration.** Pass the resolved activity, message direction
+and setting to direct_preview_en inside the lazy call formatter of body_en.
+The Rust result is plain English, as FmQ converts the formatted span to text.
+**Unknown** live activity and localized resources require external inputs.
+Other call surfaces, unsupported outgoing stages and unresolved required
+notification modes return None.

@@ -1,0 +1,125 @@
+{
+  "apk_sha256": "887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e",
+  "include_exception_tables": true,
+  "include_register_flow": true,
+  "include_method_signatures": true,
+  "targets": {
+    "check00": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_log/preview.rs"
+      ],
+      "anchors": [],
+      "method": "A00",
+      "class": "LX/F2B;",
+      "method_shorty": "ZL"
+    },
+    "check01": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_log/preview.rs"
+      ],
+      "anchors": [],
+      "method": "A01",
+      "class": "LX/F2B;",
+      "method_shorty": "ZL"
+    },
+    "check02": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_log/preview.rs"
+      ],
+      "anchors": [],
+      "method": "A02",
+      "class": "LX/F2B;",
+      "method_shorty": "ZL"
+    },
+    "check03": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_log/preview.rs"
+      ],
+      "anchors": [],
+      "method": "A03",
+      "class": "LX/F2B;",
+      "method_shorty": "ZL"
+    },
+    "check04": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_log/preview.rs"
+      ],
+      "anchors": [],
+      "method": "A04",
+      "class": "LX/F2B;",
+      "method_shorty": "ZL"
+    },
+    "check05": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_log/preview.rs"
+      ],
+      "anchors": [],
+      "method": "A05",
+      "class": "LX/F2B;",
+      "method_shorty": "ZL"
+    },
+    "check06": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_log/preview.rs"
+      ],
+      "anchors": [],
+      "method": "A06",
+      "class": "LX/F2B;",
+      "method_shorty": "ZL"
+    },
+    "check07": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_log/preview.rs"
+      ],
+      "anchors": [],
+      "method": "A07",
+      "class": "LX/F2B;",
+      "method_shorty": "ZL"
+    },
+    "check08": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_log/preview.rs"
+      ],
+      "anchors": [],
+      "method": "A08",
+      "class": "LX/F2B;",
+      "method_shorty": "ZL"
+    },
+    "silenced": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_log/preview.rs"
+      ],
+      "anchors": [],
+      "method": "A01",
+      "class": "LX/1bD;",
+      "method_shorty": "ZL"
+    },
+    "kindU": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_log/preview.rs"
+      ],
+      "anchors": [],
+      "method": "A0U",
+      "class": "LX/DxN;",
+      "method_shorty": "Z"
+    },
+    "kindV": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_log/preview.rs"
+      ],
+      "anchors": [],
+      "method": "A0V",
+      "class": "LX/DxN;",
+      "method_shorty": "Z"
+    },
+    "kindd": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_log/preview.rs"
+      ],
+      "anchors": [],
+      "method": "A0d",
+      "class": "LX/DxN;",
+      "method_shorty": "Z"
+    }
+  }
+}

@@ -2581,6 +2581,13 @@
       "description": "Report the saved call clock path without exposing the timestamp."
     },
     {
+      "symbol": "whatsapp_api::model::call_log::CallHistoryRow::direct_preview_en",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Return an optional English direct call label from message_from_me, DirectCallActivity (Idle, Outgoing with optional stage, Ringing or InCall) and disabled_as_silenced. Other call surfaces and unresolved inputs return None."
+    },
+    {
       "symbol": "whatsapp_api::model::call_log::ReminderNotice::body_en",
       "x-cli": null,
       "x-transport": ["library"],

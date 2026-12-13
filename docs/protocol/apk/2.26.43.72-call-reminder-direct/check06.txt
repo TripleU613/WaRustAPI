@@ -1,0 +1,49 @@
+# APK-derived structural disassembly: LX/F2B;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A06(ZL) flags=0x11 registers=7
+  # full signature: LX/F2B;->A06(LX/1gH;)Z
+  0000..0002 op=12 const/4 v3, #0x0
+  0002..0008 op=71 invoke-static {v6, v3}, LX/00l;->A09(Ljava/lang/Object;I)V
+  0008..000c op=54 iget-object v4, v6, LX/1gH;->A00:LX/1eN;
+  000c..0010 op=54 iget-object v0, v4, LX/1eM;->A02:LX/1eI;
+  0010..0014 op=1f check-cast v0, LX/DxN;
+  0014..0016 op=12 const/4 v1, #0x0
+  0016..001a op=38 if-eqz v0, +0xa
+  001a..0020 op=6e invoke-virtual {v0}, LX/DxN;->A0V()Z
+  0020..0022 op=0a move-result v0
+  0022..0028 op=71 invoke-static {v0}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
+  0028..002a op=0c move-result-object v1
+  002a..002c op=12 const/4 v2, #0x1
+  002c..0032 op=71 invoke-static {v1, v2}, LX/2LC;->A1X(Ljava/lang/Object;Z)Z
+  0032..0034 op=0a move-result v0
+  0034..0038 op=38 if-eqz v0, +0xd
+  0038..003c op=54 iget-object v0, v4, LX/1eM;->A02:LX/1eI;
+  003c..0040 op=1f check-cast v0, LX/DxN;
+  0040..0044 op=38 if-eqz v0, +0x2a
+  0044..0048 op=54 iget-object v0, v0, LX/DxN;->A0F:LX/DxL;
+  0048..004c op=38 if-eqz v0, +0x26
+  004c..004e op=0f return v2
+  004e..0054 op=71 invoke-static {v1, v3}, LX/2LC;->A1X(Ljava/lang/Object;Z)Z
+  0054..0056 op=0a move-result v0
+  0056..005a op=38 if-eqz v0, +0x1f
+  005a..005e op=54 iget-object v0, v4, LX/1eM;->A02:LX/1eI;
+  005e..0062 op=1f check-cast v0, LX/DxN;
+  0062..0066 op=38 if-eqz v0, +0x19
+  0066..006a op=52 iget v0, v0, LX/DxN;->A07:I
+  006a..006e op=39 if-nez v0, +0x15
+  006e..0072 op=54 iget-object v0, v5, LX/F2B;->A00:LX/05a;
+  0072..0078 op=71 invoke-static {v0}, LX/05a;->A03(LX/05a;)Ljava/lang/Object;
+  0078..007a op=0c move-result-object v1
+  007a..007e op=1f check-cast v1, LX/Edu;
+  007e..0082 op=54 iget-object v0, v6, LX/18U;->A0j:LX/1dW;
+  0082..0086 op=54 iget-object v0, v0, LX/1dW;->A01:Ljava/lang/String;
+  0086..008c op=6e invoke-virtual {v1, v0}, LX/Edu;->A00(Ljava/lang/String;)Z
+  008c..008e op=0a move-result v0
+  008e..0092 op=38 if-eqz v0, +0x3
+  0092..0094 op=0f return v2
+  0094..0096 op=0f return v3
+  # exception table: 0 try range(s)
+.end method
