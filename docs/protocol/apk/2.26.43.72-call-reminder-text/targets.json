@@ -1,0 +1,86 @@
+{
+  "append": {
+    "class": "LX/1Xl;",
+    "file": "append.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0z",
+    "method_shorty": "LLL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/notification_text.rs",
+      "crates/whatsapp-api/src/model/calendar/label.rs",
+      "crates/whatsapp-api/src/model/call_log/message_preview.rs"
+    ]
+  },
+  "builder": {
+    "class": "LX/3q3;",
+    "file": "builder.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0i",
+    "method_shorty": "LL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/notification_text.rs",
+      "crates/whatsapp-api/src/model/calendar/label.rs",
+      "crates/whatsapp-api/src/model/call_log/message_preview.rs"
+    ]
+  },
+  "limit": {
+    "class": "LX/CMU;",
+    "file": "limit.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A01",
+    "method_shorty": "LL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/notification_text.rs",
+      "crates/whatsapp-api/src/model/calendar/label.rs",
+      "crates/whatsapp-api/src/model/call_log/message_preview.rs"
+    ]
+  },
+  "normal": {
+    "class": "LX/Ici;",
+    "file": "normal.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0A",
+    "method_shorty": "LL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log/message_preview.rs"
+    ]
+  },
+  "range": {
+    "class": "LX/0x9;",
+    "file": "range.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0A",
+    "method_shorty": "ZL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log/message_preview.rs"
+    ]
+  },
+  "special": {
+    "class": "LX/Ici;",
+    "file": "special.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A09",
+    "method_shorty": "LL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log/message_preview.rs"
+    ]
+  }
+}

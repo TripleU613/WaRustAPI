@@ -1,0 +1,49 @@
+# APK-derived structural disassembly: Lcom/whatsapp/infra/core/util/string/StringUtils;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A02(LL) flags=0x9 registers=9
+  # full signature: Lcom/whatsapp/infra/core/util/string/StringUtils;->A02(Ljava/lang/CharSequence;)Ljava/lang/CharSequence;
+  0000..0006 op=71 invoke-static {v8}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
+  0006..0008 op=0a move-result v0
+  0008..000c op=39 if-nez v0, +0x46
+  000c..0010 op=60 sget v1, Landroid/os/Build$VERSION;->SDK_INT:I
+  0010..0014 op=13 const/16 v0, #0x1a
+  0014..0018 op=34 if-lt v1, v0, +0x40
+  0018..001c op=13 const/16 v0, #0x1d
+  001c..0020 op=36 if-gt v1, v0, +0x3c
+  0020..0024 op=62 sget-object v0, LX/LXN;->A02:Ljava/util/regex/Pattern;
+  0024..0028 op=39 if-nez v0, +0xa
+  0028..002c op=1a const-string v0, "[\\u1680\\u2000-\\u200a\\u205f\\u3000]+\\u0020"
+  002c..0032 op=71 invoke-static {v0}, Ljava/util/regex/Pattern;->compile(Ljava/lang/String;)Ljava/util/regex/Pattern;
+  0032..0034 op=0c move-result-object v0
+  0034..0038 op=69 sput-object v0, LX/LXN;->A02:Ljava/util/regex/Pattern;
+  0038..003e op=6e invoke-virtual {v0, v8}, Ljava/util/regex/Pattern;->matcher(Ljava/lang/CharSequence;)Ljava/util/regex/Matcher;
+  003e..0040 op=0c move-result-object v7
+  0040..0046 op=6e invoke-virtual {v7}, Ljava/util/regex/Matcher;->find()Z
+  0046..0048 op=0a move-result v0
+  0048..004c op=38 if-eqz v0, +0x26
+  004c..0050 op=22 new-instance v6, Landroid/text/SpannableStringBuilder;
+  0050..0056 op=70 invoke-direct {v6, v8}, Landroid/text/SpannableStringBuilder;-><init>(Ljava/lang/CharSequence;)V
+  0056..0058 op=12 const/4 v5, #0x0
+  0058..005a op=12 const/4 v4, #0x0
+  005a..0060 op=6e invoke-virtual {v7, v5}, Ljava/util/regex/Matcher;->find(I)Z
+  0060..0062 op=0a move-result v0
+  0062..0066 op=38 if-eqz v0, +0x18
+  0066..006c op=6e invoke-virtual {v7}, Ljava/util/regex/Matcher;->end()I
+  006c..006e op=0a move-result v5
+  006e..0074 op=6e invoke-virtual {v7}, Ljava/util/regex/Matcher;->start()I
+  0074..0076 op=0a move-result v3
+  0076..007a op=91 sub-int v2, v5, v3
+  007a..007c op=b1 sub-int/2addr v3, v4
+  007c..0080 op=91 sub-int v1, v5, v4
+  0080..0084 op=1a const-string v0, " "
+  0084..008a op=6e invoke-virtual {v6, v3, v1, v0}, Landroid/text/SpannableStringBuilder;->replace(IILjava/lang/CharSequence;)Landroid/text/SpannableStringBuilder;
+  008a..008e op=d8 add-int/lit8 v0, v2, #0xff (-1)
+  008e..0090 op=b0 add-int/2addr v4, v0
+  0090..0092 op=28 goto -0x1b
+  0092..0094 op=11 return-object v6
+  0094..0096 op=11 return-object v8
+  # exception table: 0 try range(s)
+.end method

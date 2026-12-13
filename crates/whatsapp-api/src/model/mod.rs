@@ -15,6 +15,7 @@ pub mod jid;
 /// Received list menus and product groups.
 pub mod menu;
 pub mod message;
+mod notification_text;
 pub mod phone;
 pub mod poll_results;
 pub mod preview;

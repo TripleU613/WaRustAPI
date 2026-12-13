@@ -219,6 +219,79 @@ mod preview_tests {
         }
     }
     #[test]
+    fn ordinary_body_respects_generic_mode_and_sender_fallback() {
+        use crate::model::call_log::{
+            CallHistoryColumns, CallHistoryKey, ReminderCandidate, ReminderTextSettings,
+        };
+        let row = CallHistoryColumns::default().project(
+            CallHistoryKey {
+                call_id: "fixture".into(),
+                user: "peer".into(),
+                from_me: false,
+                transaction_id: 0,
+            },
+            None,
+            &[],
+            |_| None,
+        );
+        let notice = ReminderNotice {
+            row: &row,
+            id: "notice",
+            request_code: 1,
+            center_initial_message: false,
+        };
+        let settings = ReminderTextSettings {
+            sdk: 28,
+            special_chat: false,
+            special_sender: false,
+        };
+        let mut p = preview();
+        p.content = ReminderContent::Message;
+        p.generic = true;
+        assert_eq!(
+            notice
+                .message_body_en(
+                    p,
+                    settings,
+                    |_| panic!(),
+                    || panic!(),
+                    || panic!(),
+                    |_, _| panic!()
+                )
+                .as_deref(),
+            Some("Message")
+        );
+        p.generic = false;
+        assert_eq!(
+            notice
+                .message_body_en(
+                    p,
+                    settings,
+                    |_| Some("Ada".into()),
+                    Vec::new,
+                    || ReminderCandidate::Other,
+                    |_, _| panic!()
+                )
+                .as_deref(),
+            Some("Ada")
+        );
+        p.from_me = true;
+        assert_eq!(
+            notice
+                .message_body_en(
+                    p,
+                    settings,
+                    |_| panic!(),
+                    Vec::new,
+                    || ReminderCandidate::Text("Hi\u{2007} there".into()),
+                    |_, v| Some(v)
+                )
+                .as_deref(),
+            Some("You: Hi there")
+        );
+    }
+
+    #[test]
     fn call_body_uses_message_row_and_skips_private_resolution() {
         use crate::model::call_log::{CallHistoryColumns, CallHistoryKey, CallPreviewInputs};
         let mut row = CallHistoryColumns::default().project(

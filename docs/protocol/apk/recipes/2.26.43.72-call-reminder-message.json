@@ -1,0 +1,89 @@
+{
+  "apk_sha256": "887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e",
+  "include_exception_tables": true,
+  "include_register_flow": true,
+  "include_method_signatures": true,
+  "targets": {
+    "content": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_log/message_preview.rs"
+      ],
+      "anchors": [],
+      "method": "A00",
+      "class": "LX/C9s;",
+      "method_shorty": "LLZ"
+    },
+    "compose": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_log/message_preview.rs"
+      ],
+      "anchors": [],
+      "method": "A0N",
+      "class": "LX/1xU;",
+      "method_shorty": "LLLZ"
+    },
+    "spaces": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_log/message_preview.rs"
+      ],
+      "anchors": [],
+      "method": "A02",
+      "class": "Lcom/whatsapp/infra/core/util/string/StringUtils;",
+      "method_shorty": "LL"
+    },
+    "text": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_log/message_preview.rs"
+      ],
+      "anchors": [],
+      "method": "A0y",
+      "class": "LX/B1w;",
+      "method_shorty": "LL"
+    },
+    "decorate": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_log/message_preview.rs"
+      ],
+      "anchors": [],
+      "method": "A00",
+      "class": "LX/0Vz;",
+      "method_shorty": "LLLL"
+    },
+    "format": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_log/message_preview.rs"
+      ],
+      "anchors": [],
+      "method": "A03",
+      "class": "LX/1aZ;",
+      "method_shorty": "LLLL"
+    },
+    "type": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_log/message_preview.rs"
+      ],
+      "anchors": [],
+      "method": "A00",
+      "class": "LX/1dd;",
+      "method_shorty": "LI"
+    },
+    "predicate": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_log/message_preview.rs"
+      ],
+      "anchors": [],
+      "method": "A03",
+      "class": "LX/0x9;",
+      "method_shorty": "ZL"
+    },
+    "other": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_log/message_preview.rs"
+      ],
+      "anchors": [],
+      "method": "A06",
+      "class": "LX/0x9;",
+      "method_shorty": "ZL"
+    }
+  }
+}

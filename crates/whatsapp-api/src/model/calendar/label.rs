@@ -83,15 +83,9 @@ impl EventText {
 }
 
 fn decorate(resource_id: Option<&'static str>, text: &str) -> (Vec<u16>, Label) {
-    // LX/CMU.A01 takes 0x3fc units plus ellipsis above 0x400.
-    // A02 prepends the calendar and space only after this cut.
-    let mut units: Vec<_> = titlecase(text).encode_utf16().take(1025).collect();
-    let shortened = units.len() > 1024;
-    let split_surrogate = shortened && matches!(units[1020], 0xdc00..=0xdfff);
-    if shortened {
-        units.truncate(1020);
-        units.push(0x2026);
-    }
+    // CMU.A02 adds the calendar and space after the shared A01 cut.
+    let (units, shortened, split_surrogate) =
+        super::super::notification_text::limit(titlecase(text).encode_utf16());
     let body = "🗓 ".encode_utf16().chain(units).collect();
     (
         body,

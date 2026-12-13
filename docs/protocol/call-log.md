@@ -1551,3 +1551,37 @@ The notification direction drives both the name and the call wording.
 **Inferred.** A different label alone provides no evidence of a network
 transition. **Unknown.** Values assigned on a particular installation and
 the rendered Android notification remain unverified.
+
+### Ordinary reminder text
+
+**Confirmed in Android 2.26.43.72.** [FmQ.invokeSuspend](apk/2.26.43.72-call-reminder-body/content.txt)
+1b10–1b18 passes false to [1xU.A0N](apk/2.26.43.72-call-reminder-message/compose.txt).
+[C9s.A00](apk/2.26.43.72-call-reminder-message/content.txt) 0028–00dc collects
+DBZ.CTo results in order before selecting the first result other than 6Ek.
+With no selection, false routes to 1dp.B0g at 019c. An empty 6Ej is a
+selection. A non-text result takes 1xU.A0N 001c to 03ac and produces an
+empty string. The outer reminder may still contain the sender name.
+
+For 6Ej, C9s 0104–019a tests direction and [0x9.A03](apk/2.26.43.72-call-reminder-message/predicate.txt)
+on the chat and sender. Only incoming messages with either match select
+[Ici.A09](apk/2.26.43.72-call-reminder-text/special.txt). All others select
+[Ici.A0A](apk/2.26.43.72-call-reminder-text/normal.txt). Null becomes empty.
+[0Vz.A00](apk/2.26.43.72-call-reminder-message/decorate.txt) then dispatches
+to [1aZ.A03](apk/2.26.43.72-call-reminder-message/format.txt) for mentions.
+
+[StringUtils.A02](apk/2.26.43.72-call-reminder-message/spaces.txt) 000c–0096
+only on SDK 26 through 29 replaces runs of U+1680, U+2000–U+200A, U+205F
+and U+3000 followed by U+0020 with one U+0020. The implementation retains
+unmatched runs, repeated ordinary spaces and unpaired UTF-16 surrogates.
+
+[CMU.A01](apk/2.26.43.72-call-reminder-text/limit.txt) 0008–003e applies
+before Ici and again after context decoration at 1xU.A0N 0118. Lengths
+above 1,024 Java units keep the first 1,020 units and append U+2026.
+The calendar label shares this cut. Rust preserves a split surrogate
+through the formatting steps and uses U+FFFD at the final string boundary.
+
+**Inferred.** The Rust interface accepts ordered candidate values and lazy
+fallback, formatting and name callbacks so a generic reminder can bypass
+them. **Unknown.** Installed formatter order, message-type fallbacks, span
+styling, mention data, context-specific decorations and handset display
+remain caller supplied or unverified.

@@ -6,6 +6,8 @@ pub use confirmation::{
 };
 mod preview;
 pub use preview::{CallPreviewInputs, DirectCallActivity, GroupCallActivity};
+mod message_preview;
+pub use message_preview::{ReminderCandidate, ReminderTextSettings, ReminderTextStep};
 mod notification;
 pub use notification::{
     ReminderContent, ReminderDispatch, ReminderMessage, ReminderNotice, ReminderPreview,

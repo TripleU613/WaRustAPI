@@ -1,0 +1,52 @@
+# APK-derived structural disassembly: LX/1dd;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A00(LI) flags=0x1 registers=6
+  # full signature: LX/1dd;->A00(I)LX/1da;
+  0000..0004 op=54 iget-object v0, v4, LX/1dd;->A05:LX/0Si;
+  0004..0008 op=52 iget v1, v0, LX/0Sg;->A00:I
+  0008..000c op=52 iget v0, v0, LX/0Sg;->A01:I
+  000c..0010 op=36 if-gt v5, v0, +0x48
+  0010..0014 op=36 if-gt v1, v5, +0x46
+  0014..0018 op=54 iget-object v3, v4, LX/1dd;->A02:LX/00p;
+  0018..001e op=72 invoke-interface {v3}, LX/00p;->getValue()Ljava/lang/Object;
+  001e..0020 op=0c move-result-object v0
+  0020..0024 op=1f check-cast v0, Ljava/util/concurrent/atomic/AtomicReferenceArray;
+  0024..002a op=6e invoke-virtual {v0, v5}, Ljava/util/concurrent/atomic/AtomicReferenceArray;->get(I)Ljava/lang/Object;
+  002a..002c op=0c move-result-object v1
+  002c..0030 op=1f check-cast v1, LX/1da;
+  0030..0034 op=39 if-nez v1, +0x35
+  0034..0038 op=54 iget-object v0, v4, LX/1dd;->A03:LX/00p;
+  0038..003e op=72 invoke-interface {v0}, LX/00p;->getValue()Ljava/lang/Object;
+  003e..0040 op=0c move-result-object v0
+  0040..0044 op=1f check-cast v0, [LX/00v;
+  0044..0048 op=46 aget-object v0, v0, v5
+  0048..004c op=38 if-eqz v0, +0x8
+  004c..0052 op=72 invoke-interface {v0}, LX/00v;->get()Ljava/lang/Object;
+  0052..0054 op=0c move-result-object v2
+  0054..0058 op=39 if-nez v2, +0x8
+  0058..005c op=54 iget-object v0, v4, LX/1dd;->A01:LX/00p;
+  005c..0062 op=72 invoke-interface {v0}, LX/00p;->getValue()Ljava/lang/Object;
+  0062..0064 op=0c move-result-object v2
+  0064..006a op=72 invoke-interface {v3}, LX/00p;->getValue()Ljava/lang/Object;
+  006a..006c op=0c move-result-object v1
+  006c..0070 op=1f check-cast v1, Ljava/util/concurrent/atomic/AtomicReferenceArray;
+  0070..0072 op=12 const/4 v0, #0x0
+  0072..0078 op=71 invoke-static {v0, v2, v1, v5}, LX/0Eq;->A00(Ljava/lang/Object;Ljava/lang/Object;Ljava/util/concurrent/atomic/AtomicReferenceArray;I)Z
+  0078..007e op=72 invoke-interface {v3}, LX/00p;->getValue()Ljava/lang/Object;
+  007e..0080 op=0c move-result-object v0
+  0080..0084 op=1f check-cast v0, Ljava/util/concurrent/atomic/AtomicReferenceArray;
+  0084..008a op=6e invoke-virtual {v0, v5}, Ljava/util/concurrent/atomic/AtomicReferenceArray;->get(I)Ljava/lang/Object;
+  008a..008c op=0c move-result-object v1
+  008c..0090 op=1a const-string v0, "null cannot be cast to non-null type IP of com.whatsapp.infra.fmessage.platform.core.FMessageSubsystemApiCodegenImpl"
+  0090..0096 op=71 invoke-static {v1, v0}, LX/00l;->A0C(Ljava/lang/Object;Ljava/lang/String;)V
+  0096..009a op=1f check-cast v1, LX/1da;
+  009a..009c op=11 return-object v1
+  009c..00a0 op=54 iget-object v0, v4, LX/1dd;->A01:LX/00p;
+  00a0..00a6 op=72 invoke-interface {v0}, LX/00p;->getValue()Ljava/lang/Object;
+  00a6..00a8 op=0c move-result-object v1
+  00a8..00aa op=28 goto -0x9
+  # exception table: 0 try range(s)
+.end method

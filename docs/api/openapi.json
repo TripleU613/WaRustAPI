@@ -2581,6 +2581,34 @@
       "description": "Report the saved call clock path without exposing the timestamp."
     },
     {
+      "symbol": "whatsapp_api::model::call_log::ReminderNotice::message_body_en",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Compose a private English ordinary reminder from ReminderPreview, ReminderTextSettings, a name resolver, ordered candidate producer, lazy type fallback and UTF-16 transform. Generic mode skips callbacks. Call surfaces return None. Unpaired surrogates become U+FFFD on final conversion."
+    },
+    {
+      "symbol": "whatsapp_api::model::call_log::ReminderCandidate",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Skip passes to the next candidate. Other yields empty text. Text selects the supplied string including an empty string. Debug redacts content."
+    },
+    {
+      "symbol": "whatsapp_api::model::call_log::ReminderTextSettings",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Android sdk and supplied special_chat and special_sender results of 0x9.A03."
+    },
+    {
+      "symbol": "whatsapp_api::model::call_log::ReminderTextStep",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Ordinary or Special, then Mentions, then Context. The transform receives UTF-16 units and may return None for empty text. Identity preserves plain text."
+    },
+    {
       "symbol": "whatsapp_api::model::call_log::CallPreviewInputs::with_android_settings",
       "x-cli": null,
       "x-transport": ["library"],
