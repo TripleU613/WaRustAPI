@@ -1,0 +1,35 @@
+{
+  "append": {
+    "class": "LX/07Z;",
+    "file": "append.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A15",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/album/extra.rs"
+    ]
+  },
+  "ids": {
+    "class": "LX/DBh;",
+    "file": "ids.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A1O",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/album/extra.rs"
+    ]
+  },
+  "parent": {
+    "class": "LX/2L7;",
+    "file": "parent.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A1M",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/album/extra.rs"
+    ]
+  }
+}

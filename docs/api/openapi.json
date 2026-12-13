@@ -1813,6 +1813,20 @@
       "description": "Decode nullable item_sent and closed flags from Android request extra_data. Malformed input returns None."
     },
     {
+      "symbol": "whatsapp_api::model::album::TeeAlbumCandidate::claim",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Check the original selection against fresh supplied request rows and apply the existing Claim operation to the current row."
+    },
+    {
+      "symbol": "whatsapp_api::model::album::AlbumState::tee_selection",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Resolve the first marked parent, active or revoked row in supplied cursor order. Returns TooManyRows, OtherMember, CheckComposition or CurrentMember."
+    },
+    {
       "symbol": "whatsapp_api::model::album::AlbumState::remove",
       "x-cli": null,
       "x-transport": ["library"],

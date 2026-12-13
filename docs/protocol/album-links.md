@@ -199,3 +199,22 @@ supplied rows. Only Updated supplies new cache data. TooManyPeers represents
 the native exception. Unknown wire fields are retained as raw bytes.
 **Unknown.** Live transaction results, concurrent database behavior and
 byte equality for noncanonical unknown field encodings.
+
+## TEE album member selection
+
+**Confirmed, Android 2.26.43.72.** [Ezn.A04](apk/2.26.43.72-album-composition/composition.txt)
+12b4..12fe starts with a [singleton parent](apk/2.26.43.72-album-ids/parent.txt).
+[07Z.A15](apk/2.26.43.72-album-ids/append.txt) copies its second argument
+before appending the first, so the two calls append active then revoked lists.
+[DBh.A1O](apk/2.26.43.72-album-ids/ids.txt) collects 18U.A0k for every entry.
+The full list goes into Eiu at 1342 and [FXj.A01](apk/2.26.43.72-album-winner/winner.txt)
+at 1370. The first marked database row wins. At 137e..139a an absent winner
+leads to composition checks, a matching current ID jumps to 1664, and a
+different ID exits this selection path. The later check at 1710..1774
+filters the original list before querying again.
+
+**Offline implementation.** AlbumState.tee_selection takes rows in cursor
+order and returns an owned snapshot for TeeAlbumCandidate.claim. Evaluate
+composition when requested and supply fresh rows at claim time. An intervening
+peer marker prevents the write even if the in-memory album changed.
+**Unknown.** SQL ordering for multiple winners and live concurrency outcomes.

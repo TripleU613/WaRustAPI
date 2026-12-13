@@ -1,3 +1,5 @@
+**TEE album selection (2026-12-12, offline).** Parent, active and revoked rows participate in the initial lookup and a later peer recheck. [Evidence](docs/protocol/album-links.md#tee-album-member-selection)
+
 **TEE album request rows (2026-12-12, offline).** Rust updates supplied request rows and checks competing album markers. [Evidence](docs/protocol/album-links.md#tee-album-request-rows)
 
 **TEE album composition (2026-12-12, offline).** The library classifies declaration, timeout, closure and survivor readiness for supplied Android TEE album state. [Evidence](docs/protocol/album-links.md#tee-album-composition)
