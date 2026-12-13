@@ -1717,6 +1717,7 @@ Usage: whatsapp-cli events [OPTIONS]...
 
 | Flag | Value | Required | Default | Env | Values | Help |
 |------|-------|----------|---------|-----|--------|------|
+| --poll-images-at | POLL_IMAGES_AT | no |  |  |  | Count image poll options, matched slots and distinct attachments without reading media or acknowledging events |
 | --album-at | ALBUM_AT | no |  |  |  | Count current images, videos and edited captions at an album header cursor. Requires complete journal history. No content or acknowledgement |
 | --revision-at | REVISION_AT | no |  |  |  | Inspect accepted text, caption or poll question edits from a retained NewMessage cursor through the journal head. No message content or acknowledgement |
 | --call-history | CALL_HISTORY | no |  |  | `true`, `false` | Inspect private Android call history candidates in the next batch without acknowledging it |

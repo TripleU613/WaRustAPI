@@ -24,6 +24,16 @@ impl AndroidPollOption {
     }
 }
 
+impl super::PollOptionImage {
+    pub(crate) fn belongs_to(&self, parent: &crate::model::MessageId, earlier: bool) -> bool {
+        match (&self.parent_id, &self.pending_parent_id) {
+            (Some(id), None) => id == parent,
+            (None, Some(id)) => earlier && id == parent,
+            _ => false,
+        }
+    }
+}
+
 impl AndroidPoll {
     /// First surviving image per option, in original option order, with gaps.
     /// Supply the complete account journal for edits, deletions and clears.
@@ -77,12 +87,7 @@ impl AndroidPoll {
                     let MessageContent::PollOptionImage { image, .. } = &m.content else {
                         continue;
                     };
-                    let linked = image.parent_id.as_ref() == Some(&root.key.id)
-                        && image.pending_parent_id.is_none();
-                    let pending = image.parent_id.is_none()
-                        && image.pending_parent_id.as_ref() == Some(&root.key.id)
-                        && row.cursor < header.cursor;
-                    if linked || pending {
+                    if image.belongs_to(&root.key.id, row.cursor < header.cursor) {
                         children.push((row.cursor, m, image));
                     }
                 }

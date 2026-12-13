@@ -498,3 +498,22 @@ to model a known empty ballot. Duplicate and out-of-range positions are
 CLI errors. For synthetic negative counts, `--counts -2,3` and
 `--counts=-2,3` both show a zero label on the first option.
 No ballot is written. Remote vote state remains unknown.
+
+## Image poll inspection
+
+**Confirmed static, Android 2.26.43.72.** [18f.A14](apk/2.26.43.72-poll-image-map/map.txt)
+at 0034..009c searches independently for each label. A match does
+not consume the image. Two options can therefore share an attachment.
+
+**Inferred Rust mapping, offline.** Run
+`whatsapp-cli events --poll-images-at 42 --json` with the journal
+cursor of a retained image poll. The result counts original options,
+matched slots and distinct matched image messages. The reader considers
+earlier pending images and later linked images in one store snapshot.
+It checks the same bindings as [journal history](#image-options-from-journal-history).
+No image is downloaded, no label or digest is printed and the command
+leaves consumer positions unchanged. A missing, removed, protected or
+ambiguous header yields null. Trimmed history gives a cursor error.
+
+**Unknown.** Local association does not establish whether a file can
+be retrieved or whether a handset displayed it.

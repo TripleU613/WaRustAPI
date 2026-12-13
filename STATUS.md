@@ -1,3 +1,5 @@
+**Image poll counts (2026-12-13, offline).** [`events --poll-images-at`](docs/protocol/android-polls.md#image-poll-inspection) distinguishes matched options from distinct image messages. Both attachment inspectors retain only the latest relevant edit per member.
+
 **Album inspection (2026-12-13, offline).** [`events --album-at`](docs/protocol/album-links.md#local-album-inspection) reports visible image, video and edited-caption counts without revealing message content or moving a consumer cursor.
 
 **Current album captions (2026-12-13, offline).** [Current member reads](docs/protocol/album-links.md#current-member-captions) apply valid caption replacements to original media. Protected headers and members stay out of both linked and pending album views.

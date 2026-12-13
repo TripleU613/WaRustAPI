@@ -2485,6 +2485,13 @@
       "description": "Return the first surviving matching image per option in journal order, including earlier pending attachments. Missing slots are empty. Later edits suppress original images and allow the next match. An edited header yields no view. Supply complete history for edits and removals."
     },
     {
+      "symbol": "whatsapp_api::store::revision::PollImageSummary::read",
+      "x-cli": "events --poll-images-at <CURSOR>",
+      "x-transport": ["library", "cli"],
+      "x-live": false,
+      "description": "Count options, matches and distinct matched images in one complete journal snapshot. No labels, media retrieval, content or consumer advancement."
+    },
+    {
       "symbol": "whatsapp_api::store::revision::AlbumSummary::read",
       "x-cli": "events --album-at <CURSOR>",
       "x-transport": ["library", "cli"],
@@ -15267,6 +15274,12 @@
             "description": "Skip view-once sources and messages later cleared, deleted, edited or revoked. Timed hosts require a positive server timestamp at or before the local clock and a deadline strictly after it. CLI --call-history only. Inspect candidates from the next batch, without --ack or --summary. Count by default. --json emits a private array with the matching local silence reason or zero."
           },
           {
+            "name": "poll-images-at",
+            "in": "query",
+            "schema": {"type": "integer", "minimum": 1},
+            "description": "CLI only. Inspect a retained image poll header. Requires complete history. Exclusive with other filters, consumer, limit and acknowledgement."
+          },
+          {
             "name": "album-at",
             "in": "query",
             "schema": {"type": "integer", "minimum": 1},
@@ -15433,6 +15446,26 @@
           "x-transport": ["cli"],
           "x-live": false,
           "x-library": ["whatsapp_api::model::message::Message::is_recent_status", "whatsapp_api::transport::status_receipts::recent_status_page"]
+        },
+        "x-poll-images-at": {
+          "x-cli": "events --poll-images-at <CURSOR> --json",
+          "x-transport": ["cli"],
+          "x-live": false,
+          "x-library": ["whatsapp_api::store::revision::PollImageSummary::read"],
+          "description": "Counts for local image associations only. Null for missing, ambiguous, removed or unsupported parents. Trimmed history returns an error.",
+          "oneOf": [
+            {"type": "null"},
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["options", "matched", "attachments"],
+              "properties": {
+                "options": {"type": "integer", "minimum": 0},
+                "matched": {"type": "integer", "minimum": 0, "description": "Options with a matching image."},
+                "attachments": {"type": "integer", "minimum": 0, "description": "Distinct matched image messages."}
+              }
+            }
+          ]
         },
         "x-album-at": {
           "x-cli": "events --album-at <CURSOR> --json",

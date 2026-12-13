@@ -276,8 +276,11 @@ does not add revoked entries to the media counters.
 **Local policy, offline.** `whatsapp-cli events --album-at 42 --json`
 takes the journal cursor of an album header. AlbumSummary::read scans
 from the beginning in pages of 64 in one snapshot so earlier pending
-children and later edits are both considered. It holds candidate media,
-scoped removal events and relevant edits in memory. Trimmed history
+children and later edits are both considered. It shares its scan with [image poll inspection](android-polls.md#image-poll-inspection).
+It holds one candidate per linked ID and only its latest edit. Deletion
+or revocation discards both and retains the ID to suppress replays until
+the next chat clear. Memory grows with distinct removals and candidates,
+independently of the number of edits to a single member. Trimmed history
 produces a cursor error. A missing, duplicate, removed or ineligible
 header yields null. A visible empty album yields three zero counts.
 

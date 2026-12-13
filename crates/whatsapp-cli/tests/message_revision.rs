@@ -432,3 +432,162 @@ fn album_cli_counts_late_and_edited_members_across_pages_without_content() {
         }))
     ));
 }
+
+#[test]
+fn image_poll_cli_reconciles_pending_shared_images_and_removals() {
+    use whatsapp_api::model::{
+        message::{MediaKind, MediaReference},
+        poll_results::{AndroidPoll, AndroidPollOption, PollOptionImage},
+    };
+    let dir = tempfile::tempdir().unwrap();
+    let path = dir.path().join("poll.redb");
+    let open = |create| {
+        ProtocolStore::open(OpenOptions {
+            path: path.clone(),
+            create,
+            account_id: AccountId::new("fixture").unwrap(),
+            key_source: std::sync::Arc::new(StaticKeySource::new(MasterKey::from_bytes([23; 32]))),
+        })
+        .unwrap()
+    };
+    let db = open(true);
+    let mut header = parent();
+    let id = header.key.id.clone();
+    let option = |name: &str, hash: &str| AndroidPollOption {
+        name: name.into(),
+        hash: Some(hash.into()),
+        correct: false,
+    };
+    header.content = MessageContent::AndroidPoll {
+        poll: Box::new(AndroidPoll {
+            name: "private-question".into(),
+            version: 6,
+            images: true,
+            quiz: false,
+            selectable_count: 1,
+            options: vec![
+                option(
+                    "red",
+                    "afde6ff3ef7f48b494142a6c8c1d5b957e1b81c246bbb6b851343a5f657eaf7c",
+                ),
+                option(
+                    "blue",
+                    "b4125bb5fe75858796cfd32d434de86ccede6e161fe93eb2dc3f1aae06f8cae4",
+                ),
+                option(
+                    "gap",
+                    "49d62906b2ccb08e54bf041fb6d1b6b56b441028a8d7349b19194a39897322ea",
+                ),
+            ],
+            end_time_ms: None,
+            hide_participant_name: None,
+            allow_add_option: None,
+        }),
+        quoted: None,
+    };
+    let mut child = parent();
+    child.key.id = MessageId::new("EARLY").unwrap();
+    child.content = MessageContent::PollOptionImage {
+        image: Box::new(PollOptionImage {
+            parent_id: None,
+            pending_parent_id: Some(id.clone()),
+            file_sha256: Some([7; 32]),
+            option_name: None,
+            reference: MediaReference {
+                kind: MediaKind::Image,
+                spoiler: false,
+                album: None,
+                sealed: Default::default(),
+                mime_type: "image/png".into(),
+                length: None,
+            },
+            caption: Some("private-caption".into()),
+        }),
+        quoted: None,
+    };
+    db.append_event(SyncEvent::NewMessage(child.clone()))
+        .unwrap();
+    let start = db
+        .append_event(SyncEvent::NewMessage(header.clone()))
+        .unwrap()
+        .cursor;
+    let mut late = child.clone();
+    late.key.id = MessageId::new("LATE").unwrap();
+    db.append_event(SyncEvent::NewMessage(late.clone()))
+        .unwrap();
+    let mut fallback = late.clone();
+    fallback.key.id = MessageId::new("FALLBACK").unwrap();
+    let MessageContent::PollOptionImage { image, .. } = &mut fallback.content else {
+        panic!()
+    };
+    image.pending_parent_id = None;
+    image.parent_id = Some(id);
+    image.file_sha256 = None;
+    image.option_name = Some("blue".into());
+    db.append_event(SyncEvent::NewMessage(fallback.clone()))
+        .unwrap();
+    drop(db);
+    let inspect = || {
+        let out = std::process::Command::new(env!("CARGO_BIN_EXE_whatsapp-cli"))
+            .env_remove("WHATSAPP_API_PROFILE")
+            .args([
+                "--store",
+                path.to_str().unwrap(),
+                "--account",
+                "fixture",
+                "--key-env",
+                "WA_IMAGES_TEST",
+                "events",
+                "--poll-images-at",
+                &start.0.to_string(),
+                "--json",
+            ])
+            .env("WA_IMAGES_TEST", hex::encode([23; 32]))
+            .output()
+            .unwrap();
+        assert!(out.status.success());
+        let stderr = String::from_utf8_lossy(&out.stderr);
+        assert!(!stderr.contains("private-") && !stderr.contains("15550000000"));
+        serde_json::from_slice::<serde_json::Value>(&out.stdout).unwrap()
+    };
+    assert_eq!(
+        inspect(),
+        serde_json::json!({"options":3,"matched":2,"attachments":1})
+    );
+    open(false)
+        .append_event(SyncEvent::MessageDeleted(child.key.clone()))
+        .unwrap();
+    // This replay has a valid saved link, so only the deletion can
+    // prevent its digest from matching both original options again.
+    let MessageContent::PollOptionImage { image, .. } = &mut child.content else {
+        panic!()
+    };
+    image.parent_id = image.pending_parent_id.take();
+    open(false)
+        .append_event(SyncEvent::NewMessage(child))
+        .unwrap();
+    assert_eq!(
+        inspect(),
+        serde_json::json!({"options":3,"matched":1,"attachments":1})
+    );
+    open(false)
+        .append_event(edit(&fallback.key, text("changed"), 300))
+        .unwrap();
+    assert_eq!(
+        inspect(),
+        serde_json::json!({"options":3,"matched":0,"attachments":0})
+    );
+    let end = open(false)
+        .append_event(SyncEvent::MessageDeleted(header.key))
+        .unwrap()
+        .cursor;
+    assert_eq!(inspect(), serde_json::Value::Null);
+    let db = open(false);
+    assert_eq!(db.journal_head().unwrap(), end);
+    assert_eq!(
+        db.consumer_cursor(&ConsumerId::new("cli").unwrap())
+            .unwrap()
+            .0,
+        0
+    );
+}

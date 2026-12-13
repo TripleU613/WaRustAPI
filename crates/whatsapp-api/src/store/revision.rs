@@ -24,85 +24,10 @@ impl AlbumSummary {
     /// Scan one read snapshot, including pending children before the header.
     /// Trimmed history returns a cursor error instead of partial counts.
     pub fn read(tx: &ReadTx<'_>, cursor: EventCursor) -> Result<Option<Self>> {
-        use crate::model::album::{AlbumView, belongs, same_author};
-        let reader = ConsumerId::new("album-inspection")?;
-        let before = cursor
-            .0
-            .checked_sub(1)
-            .ok_or_else(|| Error::invalid("album", "expected a positive header cursor"))?;
-        let Some(header) = tx
-            .read_events(&reader, EventCursor(before), 1)?
-            .events
-            .pop()
-        else {
+        use crate::model::album::AlbumView;
+        let Some((header, rows)) = attachment_history(tx, cursor, AttachmentKind::Album)? else {
             return Ok(None);
         };
-        let SyncEvent::NewMessage(root) = &header.event else {
-            return Ok(None);
-        };
-        if header.cursor != cursor
-            || header.account_generation != tx.generation()
-            || !matches!(root.content, MessageContent::Album { .. })
-            || root.ephemerality.view_once
-            || root.ephemerality.expiration_seconds.is_some()
-        {
-            return Ok(None);
-        }
-        let mut after = EventCursor::START;
-        let mut rows = Vec::new();
-        let mut linked = std::collections::HashSet::new();
-        let mut duplicate_header = false;
-        loop {
-            let batch = tx.read_events(&reader, after, 64)?;
-            for row in batch.events {
-                if row.account_generation != header.account_generation
-                    || row.account_id != header.account_id
-                {
-                    continue;
-                }
-                // A late header may resolve a preceding declaration. Only
-                // retain relevant media and changes in this album's scope.
-                match &row.event {
-                    SyncEvent::ChatCleared { chat, .. } if chat == &root.key.chat => {
-                        if row.cursor >= cursor {
-                            return Ok(None);
-                        }
-                        rows.clear();
-                        linked.clear();
-                        duplicate_header = false;
-                        continue;
-                    }
-                    SyncEvent::NewMessage(m) if same_author(&root.key, &m.key) => {
-                        if m.key.id == root.key.id && row.cursor != cursor {
-                            duplicate_header = true;
-                            continue;
-                        }
-                        if !belongs(root, m, row.cursor < cursor) {
-                            continue;
-                        }
-                        linked.insert(m.key.id.clone());
-                    }
-                    SyncEvent::MessageDeleted(key) if same_author(&root.key, key) => {}
-                    SyncEvent::MessageUpdated(u) if same_author(&root.key, &u.key) => {
-                        match u.change {
-                            MessageChange::Revoked { .. } => {}
-                            MessageChange::Edited(_)
-                                if u.key.id == root.key.id || linked.contains(&u.key.id) => {}
-                            _ => continue,
-                        }
-                    }
-                    _ => continue,
-                }
-                rows.push(row);
-            }
-            if !batch.has_more {
-                break;
-            }
-            after = batch.ack_cursor;
-        }
-        if duplicate_header {
-            return Ok(None);
-        }
         let Some(members) = AlbumView::current_members(&header, &rows) else {
             return Ok(None);
         };
@@ -120,6 +45,165 @@ impl AlbumSummary {
         }
         Ok(Some(summary))
     }
+}
+
+/// Local image-poll associations. No option labels or file digests.
+#[derive(Debug, PartialEq, Eq, serde::Serialize)]
+pub struct PollImageSummary {
+    /// Original option count.
+    pub options: usize,
+    /// Options with a surviving matching image.
+    pub matched: usize,
+    /// Distinct matched messages. Several options can share an image.
+    pub attachments: usize,
+}
+
+impl PollImageSummary {
+    /// Evaluate the retained image poll and its complete journal in one snapshot.
+    pub fn read(tx: &ReadTx<'_>, cursor: EventCursor) -> Result<Option<Self>> {
+        use crate::model::poll_results::AndroidPoll;
+        let Some((header, rows)) = attachment_history(tx, cursor, AttachmentKind::Poll)? else {
+            return Ok(None);
+        };
+        let Some(slots) = AndroidPoll::images_from_journal(&header, &rows) else {
+            return Ok(None);
+        };
+        // Android 2.26.43.72 18f.A14 0034..009c searches independently
+        // for each option. Slot count and distinct attachment count can differ.
+        let attachments = slots
+            .iter()
+            .flatten()
+            .map(|m| &m.key.id)
+            .collect::<std::collections::HashSet<_>>()
+            .len();
+        Ok(Some(Self {
+            options: slots.len(),
+            matched: slots.iter().flatten().count(),
+            attachments,
+        }))
+    }
+}
+
+enum AttachmentKind {
+    Album,
+    Poll,
+}
+
+fn attachment_history(
+    tx: &ReadTx<'_>,
+    cursor: EventCursor,
+    kind: AttachmentKind,
+) -> Result<Option<(super::EventEnvelope, Vec<super::EventEnvelope>)>> {
+    use crate::model::album::{belongs, same_author};
+    use std::collections::{HashMap, HashSet};
+    let reader = ConsumerId::new("attachment-inspection")?;
+    let before = cursor
+        .0
+        .checked_sub(1)
+        .ok_or_else(|| Error::invalid("attachment", "expected a positive header cursor"))?;
+    let Some(header) = tx
+        .read_events(&reader, EventCursor(before), 1)?
+        .events
+        .pop()
+    else {
+        return Ok(None);
+    };
+    let SyncEvent::NewMessage(root) = &header.event else {
+        return Ok(None);
+    };
+    let supported = match (&kind, &root.content) {
+        (AttachmentKind::Album, MessageContent::Album { .. }) => true,
+        (AttachmentKind::Poll, MessageContent::AndroidPoll { poll, .. }) => {
+            poll.images && poll.end_time_ms.is_none_or(|t| t == 0)
+        }
+        _ => false,
+    };
+    if header.cursor != cursor
+        || header.account_generation != tx.generation()
+        || !supported
+        || root.ephemerality.view_once
+        || root.ephemerality.expiration_seconds.is_some()
+        || same_parent(&root.key, &root.key).is_none()
+    {
+        return Ok(None);
+    }
+    let mut after = EventCursor::START;
+    let mut removed = HashSet::new();
+    let mut children = HashMap::new();
+    let mut duplicate = false;
+    loop {
+        let batch = tx.read_events(&reader, after, 64)?;
+        for row in batch.events {
+            if row.account_generation != header.account_generation
+                || row.account_id != header.account_id
+            {
+                continue;
+            }
+            let key = match &row.event {
+                SyncEvent::ChatCleared { chat, .. } if chat == &root.key.chat => {
+                    if row.cursor >= cursor {
+                        return Ok(None);
+                    }
+                    removed.clear();
+                    children.clear();
+                    duplicate = false;
+                    continue;
+                }
+                SyncEvent::NewMessage(m) if same_author(&root.key, &m.key) => {
+                    if m.key.id == root.key.id {
+                        duplicate |= row.cursor != cursor;
+                        continue;
+                    }
+                    let earlier = row.cursor < cursor;
+                    let linked = match (&kind, &m.content) {
+                        (AttachmentKind::Album, _) => belongs(root, m, earlier),
+                        (AttachmentKind::Poll, MessageContent::PollOptionImage { image, .. }) => {
+                            image.belongs_to(&root.key.id, earlier)
+                                && !m.ephemerality.view_once
+                                && m.ephemerality.expiration_seconds.is_none()
+                        }
+                        _ => false,
+                    };
+                    if linked && !removed.contains(&m.key.id) {
+                        children.entry(m.key.id.clone()).or_insert((row, None));
+                    }
+                    continue;
+                }
+                SyncEvent::MessageDeleted(key) if same_author(&root.key, key) => key,
+                SyncEvent::MessageUpdated(u) if same_author(&root.key, &u.key) => match &u.change {
+                    MessageChange::Revoked { .. } => &u.key,
+                    MessageChange::Edited(_) => {
+                        if u.key.id == root.key.id && row.cursor > cursor {
+                            return Ok(None);
+                        }
+                        if let Some((_, latest)) = children.get_mut(&u.key.id) {
+                            *latest = Some(row);
+                        }
+                        continue;
+                    }
+                    _ => continue,
+                },
+                _ => continue,
+            };
+            // Retain only the ID so a removal before a later replay also
+            // suppresses it. Drop any member and its last edit immediately.
+            children.remove(&key.id);
+            removed.insert(key.id.clone());
+        }
+        if !batch.has_more {
+            break;
+        }
+        after = batch.ack_cursor;
+    }
+    if duplicate || removed.contains(&root.key.id) {
+        return Ok(None);
+    }
+    // Both projections use the original unsigned cursor for ordering.
+    let rows = children
+        .into_values()
+        .flat_map(|(child, edit)| std::iter::once(child).chain(edit))
+        .collect();
+    Ok(Some((header, rows)))
 }
 
 /// The current display value. Absence of a caption differs from an empty caption.
