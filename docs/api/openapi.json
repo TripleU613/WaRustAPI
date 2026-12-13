@@ -2485,6 +2485,13 @@
       "description": "Return the first surviving matching image per option in journal order, including earlier pending attachments. Missing slots are empty. Later edits suppress original images and allow the next match. An edited header yields no view. Supply complete history for edits and removals."
     },
     {
+      "symbol": "whatsapp_api::store::revision::AlbumSummary::read",
+      "x-cli": "events --album-at <CURSOR>",
+      "x-transport": ["library", "cli"],
+      "x-live": false,
+      "description": "Inspect current album counts across complete retained history in one read snapshot. Scan includes pending children before the header. Never advances the consumer."
+    },
+    {
       "symbol": "whatsapp_api::model::album::AlbumView::current_members",
       "x-cli": null,
       "x-transport": ["library"],
@@ -15260,6 +15267,12 @@
             "description": "Skip view-once sources and messages later cleared, deleted, edited or revoked. Timed hosts require a positive server timestamp at or before the local clock and a deadline strictly after it. CLI --call-history only. Inspect candidates from the next batch, without --ack or --summary. Count by default. --json emits a private array with the matching local silence reason or zero."
           },
           {
+            "name": "album-at",
+            "in": "query",
+            "schema": {"type": "integer", "minimum": 1},
+            "description": "CLI only. Count visible album members and applied caption replacements at a retained header cursor. Exclusive with other event filters, consumer, limit and acknowledgement. Requires complete journal history."
+          },
+          {
             "name": "revision-at",
             "in": "query",
             "schema": {"type": "integer", "minimum": 1},
@@ -15420,6 +15433,26 @@
           "x-transport": ["cli"],
           "x-live": false,
           "x-library": ["whatsapp_api::model::message::Message::is_recent_status", "whatsapp_api::transport::status_receipts::recent_status_page"]
+        },
+        "x-album-at": {
+          "x-cli": "events --album-at <CURSOR> --json",
+          "x-transport": ["cli"],
+          "x-live": false,
+          "x-library": ["whatsapp_api::store::revision::AlbumSummary::read"],
+          "description": "Returns observed member counts without identifiers or content. A missing, ambiguous, removed or ineligible header yields null. Trimmed history returns an error.",
+          "oneOf": [
+            {"type": "null"},
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["images", "videos", "edited_captions"],
+              "properties": {
+                "images": {"type": "integer", "minimum": 0},
+                "videos": {"type": "integer", "minimum": 0},
+                "edited_captions": {"type": "integer", "minimum": 0, "description": "Visible members with applied caption replacements, each counted once."}
+              }
+            }
+          ]
         },
         "x-revision-at": {
           "x-cli": "events --revision-at <CURSOR> --json",

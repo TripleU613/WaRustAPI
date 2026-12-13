@@ -266,3 +266,23 @@ exists only for the caller and leaves stored events unchanged.
 
 **Unknown.** Native album refresh order after edits and live handset
 presentation remain unverified.
+
+## Local album inspection
+
+**Confirmed static, Android 2.26.43.72.** [1fu.A01](#album-counter-callbacks)
+keeps expected and observed counts separate. [FZm.Cw8](#revoked-album-members)
+does not add revoked entries to the media counters.
+
+**Local policy, offline.** `whatsapp-cli events --album-at 42 --json`
+takes the journal cursor of an album header. AlbumSummary::read scans
+from the beginning in pages of 64 in one snapshot so earlier pending
+children and later edits are both considered. It holds candidate media,
+scoped removal events and relevant edits in memory. Trimmed history
+produces a cursor error. A missing, duplicate, removed or ineligible
+header yields null. A visible empty album yields three zero counts.
+
+The result reports visible images, videos and the number of members
+using a replacement caption. Each edited member counts once. Sender
+declarations, captions, filenames and identifiers stay out of the result.
+The command sends no acknowledgements and leaves consumer cursors alone.
+**Unknown.** These counts cannot establish a remote device's album state.

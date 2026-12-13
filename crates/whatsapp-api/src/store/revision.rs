@@ -9,6 +9,119 @@ use crate::{
     },
 };
 
+/// Content-free counts for a retained album. Sender declarations are excluded.
+#[derive(Debug, Default, PartialEq, Eq, serde::Serialize)]
+pub struct AlbumSummary {
+    /// Visible image members.
+    pub images: usize,
+    /// Visible video members.
+    pub videos: usize,
+    /// Visible members whose caption came from a replacement event.
+    pub edited_captions: usize,
+}
+
+impl AlbumSummary {
+    /// Scan one read snapshot, including pending children before the header.
+    /// Trimmed history returns a cursor error instead of partial counts.
+    pub fn read(tx: &ReadTx<'_>, cursor: EventCursor) -> Result<Option<Self>> {
+        use crate::model::album::{AlbumView, belongs, same_author};
+        let reader = ConsumerId::new("album-inspection")?;
+        let before = cursor
+            .0
+            .checked_sub(1)
+            .ok_or_else(|| Error::invalid("album", "expected a positive header cursor"))?;
+        let Some(header) = tx
+            .read_events(&reader, EventCursor(before), 1)?
+            .events
+            .pop()
+        else {
+            return Ok(None);
+        };
+        let SyncEvent::NewMessage(root) = &header.event else {
+            return Ok(None);
+        };
+        if header.cursor != cursor
+            || header.account_generation != tx.generation()
+            || !matches!(root.content, MessageContent::Album { .. })
+            || root.ephemerality.view_once
+            || root.ephemerality.expiration_seconds.is_some()
+        {
+            return Ok(None);
+        }
+        let mut after = EventCursor::START;
+        let mut rows = Vec::new();
+        let mut linked = std::collections::HashSet::new();
+        let mut duplicate_header = false;
+        loop {
+            let batch = tx.read_events(&reader, after, 64)?;
+            for row in batch.events {
+                if row.account_generation != header.account_generation
+                    || row.account_id != header.account_id
+                {
+                    continue;
+                }
+                // A late header may resolve a preceding declaration. Only
+                // retain relevant media and changes in this album's scope.
+                match &row.event {
+                    SyncEvent::ChatCleared { chat, .. } if chat == &root.key.chat => {
+                        if row.cursor >= cursor {
+                            return Ok(None);
+                        }
+                        rows.clear();
+                        linked.clear();
+                        duplicate_header = false;
+                        continue;
+                    }
+                    SyncEvent::NewMessage(m) if same_author(&root.key, &m.key) => {
+                        if m.key.id == root.key.id && row.cursor != cursor {
+                            duplicate_header = true;
+                            continue;
+                        }
+                        if !belongs(root, m, row.cursor < cursor) {
+                            continue;
+                        }
+                        linked.insert(m.key.id.clone());
+                    }
+                    SyncEvent::MessageDeleted(key) if same_author(&root.key, key) => {}
+                    SyncEvent::MessageUpdated(u) if same_author(&root.key, &u.key) => {
+                        match u.change {
+                            MessageChange::Revoked { .. } => {}
+                            MessageChange::Edited(_)
+                                if u.key.id == root.key.id || linked.contains(&u.key.id) => {}
+                            _ => continue,
+                        }
+                    }
+                    _ => continue,
+                }
+                rows.push(row);
+            }
+            if !batch.has_more {
+                break;
+            }
+            after = batch.ack_cursor;
+        }
+        if duplicate_header {
+            return Ok(None);
+        }
+        let Some(members) = AlbumView::current_members(&header, &rows) else {
+            return Ok(None);
+        };
+        let mut summary = Self::default();
+        for member in members {
+            if let MessageContent::Media { reference, .. } = &member.content {
+                match reference.kind {
+                    MediaKind::Image => summary.images += 1,
+                    MediaKind::Video => summary.videos += 1,
+                    _ => continue,
+                }
+                summary.edited_captions +=
+                    usize::from(matches!(member, std::borrow::Cow::Owned(_)));
+            }
+        }
+        Ok(Some(summary))
+    }
+}
+
 /// The current display value. Absence of a caption differs from an empty caption.
 /// Contains private content and deliberately has no serialization implementation.
 pub struct MessageRevision {

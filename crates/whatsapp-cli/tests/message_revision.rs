@@ -278,3 +278,157 @@ fn recent_status_cli_keeps_the_original_page_boundary_after_clear() {
         EventCursor::START
     );
 }
+
+#[test]
+fn album_cli_counts_late_and_edited_members_across_pages_without_content() {
+    use whatsapp_api::model::{
+        album::PendingAlbum,
+        message::{Album, AlbumLink, MediaKind, MediaReference},
+    };
+    let dir = tempfile::tempdir().unwrap();
+    let path = dir.path().join("album.redb");
+    let open = |create| {
+        ProtocolStore::open(OpenOptions {
+            path: path.clone(),
+            create,
+            account_id: AccountId::new("fixture").unwrap(),
+            key_source: std::sync::Arc::new(StaticKeySource::new(MasterKey::from_bytes([23; 32]))),
+        })
+        .unwrap()
+    };
+    let db = open(true);
+    let mut header = parent();
+    header.content = MessageContent::Album {
+        album: Box::new(Album {
+            caption: Some("private-header".into()),
+            expected_images: Some(25),
+            expected_videos: None,
+        }),
+        quoted: None,
+    };
+    let id = header.key.id.clone();
+    let media = |kind, linked: bool, caption: &str| MessageContent::Media {
+        reference: MediaReference {
+            kind,
+            spoiler: false,
+            album: linked.then(|| {
+                Box::new(AlbumLink {
+                    parent_id: id.clone(),
+                    message_index: None,
+                })
+            }),
+            sealed: Default::default(),
+            mime_type: "fixture".into(),
+            length: None,
+        },
+        caption: Some(caption.into()),
+        file_name: Some("private-file".into()),
+        quoted: None,
+    };
+    let mut early = parent();
+    early.key.id = MessageId::new("EARLY").unwrap();
+    early.pending_album = Some(Box::new(PendingAlbum {
+        parent_id: id.clone(),
+        message_index: None,
+    }));
+    early.content = media(MediaKind::Image, false, "private-image");
+    db.append_event(SyncEvent::NewMessage(early.clone()))
+        .unwrap();
+    let start = db
+        .append_event(SyncEvent::NewMessage(header.clone()))
+        .unwrap()
+        .cursor;
+    let mut movie = parent();
+    movie.key.id = MessageId::new("MOVIE").unwrap();
+    movie.content = media(MediaKind::Video, true, "private-video");
+    db.append_event(SyncEvent::NewMessage(movie.clone()))
+        .unwrap();
+    for i in 0..65 {
+        let mut other = parent();
+        other.key.id = MessageId::new(format!("other{i}")).unwrap();
+        db.append_event(SyncEvent::NewMessage(other)).unwrap();
+    }
+    db.append_event(edit(
+        &early.key,
+        media(MediaKind::Image, false, "private-revision"),
+        200,
+    ))
+    .unwrap();
+    drop(db);
+    let inspect = || {
+        let out = std::process::Command::new(env!("CARGO_BIN_EXE_whatsapp-cli"))
+            .env_remove("WHATSAPP_API_PROFILE")
+            .args([
+                "--store",
+                path.to_str().unwrap(),
+                "--account",
+                "fixture",
+                "--key-env",
+                "WA_ALBUM_TEST",
+                "events",
+                "--album-at",
+                &start.0.to_string(),
+                "--json",
+            ])
+            .env("WA_ALBUM_TEST", hex::encode([23; 32]))
+            .output()
+            .unwrap();
+        assert!(out.status.success());
+        let stderr = String::from_utf8_lossy(&out.stderr);
+        assert!(!stderr.contains("private-") && !stderr.contains("15550000000"));
+        serde_json::from_slice::<serde_json::Value>(&out.stdout).unwrap()
+    };
+    assert_eq!(
+        inspect(),
+        serde_json::json!({"images":1,"videos":1,"edited_captions":1})
+    );
+    open(false)
+        .append_event(SyncEvent::MessageDeleted(movie.key))
+        .unwrap();
+    assert_eq!(
+        inspect(),
+        serde_json::json!({"images":1,"videos":0,"edited_captions":1})
+    );
+    let end = open(false)
+        .append_event(SyncEvent::ChatCleared {
+            chat: header.key.chat.clone(),
+            cleared_at: Timestamp(300),
+        })
+        .unwrap()
+        .cursor;
+    assert_eq!(inspect(), serde_json::Value::Null);
+    let db = open(false);
+    assert_eq!(db.journal_head().unwrap(), end);
+    assert_eq!(
+        db.consumer_cursor(&ConsumerId::new("cli").unwrap())
+            .unwrap()
+            .0,
+        0
+    );
+    use whatsapp_api::{
+        Error,
+        model::EventCursor,
+        store::{StoreError, revision::AlbumSummary},
+    };
+    let fresh = db
+        .append_event(SyncEvent::NewMessage(header.clone()))
+        .unwrap()
+        .cursor;
+    assert_eq!(
+        db.read(|tx| AlbumSummary::read(tx, fresh)).unwrap(),
+        Some(AlbumSummary::default())
+    );
+    db.append_event(SyncEvent::NewMessage(header)).unwrap();
+    assert!(
+        db.read(|tx| AlbumSummary::read(tx, fresh))
+            .unwrap()
+            .is_none()
+    );
+    assert_eq!(db.write(|tx| tx.trim_events(EventCursor(1))).unwrap(), 1);
+    assert!(matches!(
+        db.read(|tx| AlbumSummary::read(tx, start)),
+        Err(Error::Storage(StoreError::CursorExpired {
+            floor: EventCursor(1)
+        }))
+    ));
+}

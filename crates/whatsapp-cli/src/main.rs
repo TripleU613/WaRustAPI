@@ -973,6 +973,9 @@ enum Cmd {
     },
     /// Read durable events for a consumer.
     Events {
+        /// Count current images, videos and edited captions at an album header cursor. Requires complete journal history. No content or acknowledgement.
+        #[arg(long, value_parser = clap::value_parser!(u64).range(1..), conflicts_with_all = ["revision_at","summary","ack","consumer","limit","call_history","matched_calls","quoted_calls","recent_statuses"])]
+        album_at: Option<u64>,
         /// Inspect accepted text, caption or poll question edits from a retained NewMessage cursor through the journal head. No message content or acknowledgement.
         #[arg(long, value_parser = clap::value_parser!(u64).range(1..), conflicts_with_all = ["summary","ack","consumer","limit","call_history","matched_calls","quoted_calls","recent_statuses"])]
         revision_at: Option<u64>,
@@ -3234,6 +3237,7 @@ async fn run(cli: Cli) -> Result<(), Error> {
             Ok(())
         }
         Cmd::Events {
+            album_at,
             revision_at,
             call_history,
             matched_calls,
@@ -3246,6 +3250,28 @@ async fn run(cli: Cli) -> Result<(), Error> {
         } => {
             let consumer = ConsumerId::new(consumer.clone())?;
             let c = open_client(&cli, false).await?;
+            if let Some(cursor) = *album_at {
+                use whatsapp_api::store::revision::AlbumSummary;
+                let result = c
+                    .store()
+                    .run_blocking(move |s| s.read(|tx| AlbumSummary::read(tx, EventCursor(cursor))))
+                    .await?;
+                if cli.json {
+                    println!(
+                        "{}",
+                        serde_json::to_string(&result)
+                            .map_err(|_| Error::invalid("album", "cannot encode summary"))?
+                    );
+                } else if let Some(summary) = result {
+                    println!(
+                        "{} images, {} videos, {} edited captions",
+                        summary.images, summary.videos, summary.edited_captions
+                    );
+                } else {
+                    println!("No displayable album");
+                }
+                return Ok(());
+            }
             if let Some(cursor) = *revision_at {
                 use whatsapp_api::store::revision::MessageRevision;
                 let result = c
@@ -3877,6 +3903,10 @@ mod group_reference_cli_tests {
     }
     #[test]
     fn revision_inspection_is_exclusive_and_read_only() {
+        let album = ["whatsapp-cli", "events", "--album-at", "1"];
+        assert!(Cli::try_parse_from(album.into_iter().chain(["--json"])).is_ok());
+        assert!(Cli::try_parse_from(["whatsapp-cli", "events", "--album-at", "0"]).is_err());
+        assert!(Cli::try_parse_from(album.into_iter().chain(["--revision-at=1"])).is_err());
         let args = ["whatsapp-cli", "events", "--revision-at", "1"];
         assert!(Cli::try_parse_from(args.into_iter().chain(["--json"])).is_ok());
         assert!(Cli::try_parse_from(["whatsapp-cli", "events", "--revision-at", "0"]).is_err());
@@ -3891,6 +3921,7 @@ mod group_reference_cli_tests {
             "--consumer=other",
         ] {
             assert!(Cli::try_parse_from(args.into_iter().chain([flag])).is_err());
+            assert!(Cli::try_parse_from(album.into_iter().chain([flag])).is_err());
         }
     }
     #[test]

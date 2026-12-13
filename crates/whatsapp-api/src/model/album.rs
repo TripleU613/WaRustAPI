@@ -373,7 +373,7 @@ impl std::fmt::Debug for AlbumView<'_> {
 }
 
 // Only from_journal can establish account, generation and relative cursor order.
-fn belongs(header: &Message, child: &Message, earlier: bool) -> bool {
+pub(crate) fn belongs(header: &Message, child: &Message, earlier: bool) -> bool {
     let MessageContent::Media { reference, .. } = &child.content else {
         return false;
     };
@@ -394,7 +394,7 @@ fn belongs(header: &Message, child: &Message, earlier: bool) -> bool {
 }
 
 // FZm.CxS and 7vc.A00/A01 check chat and author across devices.
-pub(super) fn same_author(a: &MessageKey, b: &MessageKey) -> bool {
+pub(crate) fn same_author(a: &MessageKey, b: &MessageKey) -> bool {
     a.chat == b.chat
         && a.direction == b.direction
         && a.sender.as_ref().map(|s| &s.contact) == b.sender.as_ref().map(|s| &s.contact)
