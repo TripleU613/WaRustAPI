@@ -152,6 +152,13 @@ pub enum MessageContent {
     },
     /// Content the library cannot interpret for this profile.
     Unsupported(UnsupportedMessage),
+    /// Received business catalog.
+    Catalog {
+        /// Private snapshot.
+        catalog: Box<super::menu::Catalog>,
+        /// Optional parent reference.
+        quoted: Option<MessageRef>,
+    },
     /// Received product.
     Product {
         /// Private sender data.

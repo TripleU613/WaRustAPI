@@ -1,0 +1,69 @@
+# class: LX/Cf0;
+# extends: Ljava/lang/Object;
+
+.method public CR7(LL)  # .registers 13
+    # full signature: LX/Cf0;->CR7(LX/F2D;)LX/18U;
+    0000..0002  const/4  v5, #0x0
+    0002..0008  invoke-static  {v12, v5}, LX/00l;->A09(Ljava/lang/Object;I)V
+    0008..000c  const/16  v1, #0x4e3
+    000c..0010  iget-object  v0, v11, LX/Cf0;->A00:LX/05a;
+    0010..0016  invoke-static  {v0, v1}, LX/2LA;->A0G(LX/05a;I)LX/05a;
+    0016..0018  move-result-object  v1
+    0018..001c  iget-object  v3, v12, LX/F2D;->A0G:LX/DiW;
+    001c..0022  invoke-virtual  {v3}, LX/DiW;->A0D()Z
+    0022..0024  move-result  v0
+    0024..0028  if-eqz  v0, +0x6a
+    0028..002c  iget-object  v0, v3, LX/DiW;->productMessage_:LX/BOW;
+    002c..0030  if-nez  v0, +0x4
+    0030..0034  sget-object  v0, LX/BOW;->DEFAULT_INSTANCE:LX/BOW;
+    0034..0038  iget  v0, v0, LX/BOW;->bitField0_:I
+    0038..003c  and-int/lit8  v0, v0, #0x4
+    003c..0040  if-eqz  v0, +0x5e
+    0040..0046  invoke-static  {v1}, LX/2L9;->A0V(LX/05a;)LX/0B0;
+    0046..0048  move-result-object  v2
+    0048..004c  const-string  v1, ""
+    004c..0050  const-string  v0, "fmessage-protobuf-catalog-deprecation"
+    0050..0056  invoke-virtual  {v2, v0, v1, v5}, LX/0B0;->A0g(Ljava/lang/String;Ljava/lang/String;Z)V
+    0056..005a  iget-object  v4, v3, LX/DiW;->productMessage_:LX/BOW;
+    005a..005e  if-nez  v4, +0xb
+    005e..0062  sget-object  v4, LX/BOW;->DEFAULT_INSTANCE:LX/BOW;
+    0062..0066  if-nez  v4, +0x7
+    0066..006c  invoke-static  {}, LX/2L8;->A1C()Ljava/lang/IllegalStateException;
+    006c..006e  move-result-object  v0
+    006e..0070  throw  v0
+    0070..0074  iget-object  v3, v12, LX/F2D;->A0A:LX/1dW;
+    0074..0078  iget-wide  v1, v12, LX/F2D;->A05:J
+    0078..007e  invoke-static  {v3, v5}, LX/00l;->A09(Ljava/lang/Object;I)V
+    007e..0082  const/16  v0, #0x25
+    0082..0086  new-instance  v6, LX/1g6;
+    0086..008c  invoke-direct  {v6, v3, v0, v1, v2}, LX/1g4;-><init>(LX/1dW;IJ)V
+    008c..0090  sget-object  v0, Lcom/whatsapp/infra/core/jid/UserJid;->Companion:LX/0Dj;
+    0090..0094  iget-object  v0, v4, LX/BOW;->businessOwnerJid_:Ljava/lang/String;
+    0094..009a  invoke-static  {v0}, LX/0Dj;->A01(Ljava/lang/String;)Lcom/whatsapp/infra/core/jid/UserJid;
+    009a..009c  move-result-object  v0
+    009c..00a0  iput-object  v0, v6, LX/1g6;->A00:Lcom/whatsapp/infra/core/jid/UserJid;
+    00a0..00a4  iget-object  v0, v6, LX/1g6;->A00:Lcom/whatsapp/infra/core/jid/UserJid;
+    00a4..00a8  if-eqz  v0, +0x24
+    00a8..00ac  iget-object  v1, v4, LX/BOW;->catalog_:LX/BOL;
+    00ac..00b0  if-nez  v1, +0x4
+    00b0..00b4  sget-object  v1, LX/BOL;->DEFAULT_INSTANCE:LX/BOL;
+    00b4..00b8  iget-object  v0, v1, LX/BOL;->title_:Ljava/lang/String;
+    00b8..00bc  iput-object  v0, v6, LX/1g6;->A02:Ljava/lang/String;
+    00bc..00c0  iget-object  v0, v1, LX/BOL;->description_:Ljava/lang/String;
+    00c0..00c4  iput-object  v0, v6, LX/1g6;->A01:Ljava/lang/String;
+    00c4..00c8  iget-object  v7, v1, LX/BOL;->catalogImage_:LX/DiL;
+    00c8..00cc  if-nez  v7, +0x4
+    00cc..00d0  sget-object  v7, LX/DiL;->DEFAULT_INSTANCE:LX/DiL;
+    00d0..00d4  iget-object  v5, v11, LX/Cf0;->A01:LX/EwA;
+    00d4..00da  invoke-virtual  {v12}, LX/F2D;->A06()Z
+    00da..00dc  move-result  v9
+    00dc..00e0  iget-boolean  v10, v12, LX/F2D;->A0X:Z
+    00e0..00e4  iget  v8, v12, LX/F2D;->A00:I
+    00e4..00ea  invoke-virtual/range  {v5..v10}, LX/EwA;->A03(LX/1g2;LX/DiL;IZZ)V
+    00ea..00ec  return-object  v6
+    00ec..00f0  new-instance  v0, LX/Dxp;
+    00f0..00f6  invoke-direct  {v0, v5}, LX/Dxp;-><init>(I)V
+    00f6..00f8  throw  v0
+    00f8..00fa  const/4  v6, #0x0
+    00fa..00fc  return-object  v6
+.end method

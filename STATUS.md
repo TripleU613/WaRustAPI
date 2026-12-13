@@ -1,3 +1,5 @@
+**Catalog snapshots (2026-12-12, offline).** Private events now expose the claimed owner, title, description and optional image metadata. [Evidence and limits](docs/protocol/catalog-cards.md).
+
 **Product cards and carousels (2026-12-12, offline).** Private events preserve ordered native-flow cards, product snapshots, integer prices and nested expiry. [Evidence and limits](docs/protocol/product-cards.md).
 
 **Native-flow menus (2026-12-12, offline).** Private events retain header and body metadata, ordered choices and opaque parameters. [APK evidence and limits](docs/protocol/interactive-menus.md).

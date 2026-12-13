@@ -6725,6 +6725,11 @@ mod tests {
                 Some("buttons"),
             ),
             (
+                "CATALOG-CARD",
+                b"\xf2\x01\x0c\x12\x051@lid\x22\x03\x12\x01T",
+                Some("catalog"),
+            ),
+            (
                 "PRODUCT-CARD",
                 b"\xf2\x01\x05\x0a\x03\x12\x01P",
                 Some("product"),
@@ -6843,6 +6848,10 @@ mod tests {
                     assert!(
                         matches!(&menu.buttons[0],crate::model::menu::MenuButton::Response{id,text} if id=="A" && text=="Y")
                     );
+                }
+                MessageContent::Catalog { catalog, .. } => {
+                    assert_eq!(kind, "catalog");
+                    assert_eq!(catalog.title.as_deref(), Some("T"));
                 }
                 MessageContent::Product { product, .. } => {
                     assert_eq!(kind, "product");

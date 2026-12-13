@@ -42,8 +42,8 @@ messages and encrypted own-device copies with duplicate delivery.
 **Inferred local policy.** Resolve all card and image contexts together.
 The earliest expiry applies. Conflicting quotes, expired or view-once
 content, nested decks, malformed cards, empty decks, outer headers and
-catalog variants leave the whole message opaque. No partial list is
-published. Each card is decoded at a single level. Empty native-flow
+embedded catalog variants leave the whole message opaque. No partial list is
+published. [Standalone catalog snapshots](catalog-cards.md) have a separate reader. Each card is decoded at a single level. Empty native-flow
 button lists retain the [existing policy](interactive-menus.md).
 
 **Unknown** are live acceptance, Android feature gate values, album display,

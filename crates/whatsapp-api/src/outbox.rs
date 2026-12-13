@@ -207,6 +207,9 @@ fn validate(req: &SendRequest, limits: &Limits) -> Result<()> {
         MessageContent::KeepInChat { target, .. } => {
             crate::transport::chat_settings::validate_keep(req.chat.jid(), target)
         }
+        MessageContent::Catalog { .. } => {
+            Err(Error::invalid("content", "catalogs are receive-only"))
+        }
         MessageContent::Product { .. } | MessageContent::Carousel { .. } => Err(Error::invalid(
             "content",
             "products and carousels are receive-only",

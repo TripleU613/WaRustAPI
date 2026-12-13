@@ -1,0 +1,42 @@
+{
+  "catalog-card-bol": {
+    "class": "LX/BOL;",
+    "file": "BOL.txt",
+    "method_filter": "dynamicMethod",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/interactive.rs",
+      "crates/whatsapp-api/src/model/menu.rs"
+    ]
+  },
+  "catalog-card-image": {
+    "class": "LX/EwA;",
+    "file": "image.txt",
+    "method_filter": "A03",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/interactive.rs",
+      "crates/whatsapp-api/src/model/menu.rs"
+    ]
+  },
+  "catalog-card-owner": {
+    "class": "LX/0Dj;",
+    "file": "owner.txt",
+    "method_filter": "A01",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/interactive.rs",
+      "crates/whatsapp-api/src/model/menu.rs"
+    ]
+  },
+  "catalog-card-reader": {
+    "class": "LX/Cf0;",
+    "file": "reader.txt",
+    "method_filter": "CR7",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/interactive.rs",
+      "crates/whatsapp-api/src/model/menu.rs"
+    ]
+  }
+}

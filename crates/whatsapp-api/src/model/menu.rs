@@ -287,3 +287,32 @@ pub struct Carousel {
     pub cards: Vec<InteractiveMenu>,
 }
 private_debug!(Carousel);
+
+/// Sender-supplied catalog snapshot.
+#[derive(Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct Catalog {
+    /// Claimed user JID. Ownership is unverified.
+    pub owner: String,
+    /// Catalog title.
+    pub title: Option<String>,
+    /// Catalog description.
+    pub description: Option<String>,
+    /// Display metadata only.
+    pub image: Option<CatalogImage>,
+}
+/// Unverified catalog image metadata.
+#[derive(Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct CatalogImage {
+    /// Declared media type.
+    pub mime_type: Option<String>,
+    /// Caption as received.
+    pub caption: Option<String>,
+    /// Declared pixel height.
+    pub height: Option<u32>,
+    /// Declared pixel width.
+    pub width: Option<u32>,
+    /// Accessibility description.
+    pub accessibility_label: Option<String>,
+}
+private_debug!(Catalog);
+private_debug!(CatalogImage);

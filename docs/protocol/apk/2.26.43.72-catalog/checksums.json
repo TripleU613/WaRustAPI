@@ -1,0 +1,34 @@
+{
+  "BOL.txt": {
+    "bytes": 3209,
+    "sha256": "a124353417c803b806fac50b1e33d2a3a3f24a207427ee92e032e91b980ae6cf"
+  },
+  "DiL.fields.txt": {
+    "bytes": 645,
+    "sha256": "7532d90c4d94bbdd8bb87507854a3395920cc55b2bf18ead564d308f6fb4e257"
+  },
+  "README.md": {
+    "bytes": 221,
+    "sha256": "2ab1c0aafccb922559ded73ddd4dbb52ae46177d39b51ae671abad08ec5322db"
+  },
+  "image.txt": {
+    "bytes": 21725,
+    "sha256": "d7c601e26aea4201d338047efb8569c02e471d423c0b5b6878e424da856509a6"
+  },
+  "manifest.json": {
+    "bytes": 1000,
+    "sha256": "af9eafff8b7060c2d4513d4adb98ec0d35c98c8b86dcf2b4ab47a31ae8fd25ef"
+  },
+  "owner.txt": {
+    "bytes": 810,
+    "sha256": "46b3472777fb65508d11858c1cebd85fd38feeacafa1514a62d3e8b6251d1caf"
+  },
+  "reader.txt": {
+    "bytes": 3669,
+    "sha256": "b5f1ced464f5f70b34f8d5964bafab8fd2fe6ab1d8ae7613fb9932f2d153e757"
+  },
+  "targets.json": {
+    "bytes": 1087,
+    "sha256": "9b5ebb040c31d6c268b45865351814054c257ee960f6f111c9a508b0c0409bfd"
+  }
+}

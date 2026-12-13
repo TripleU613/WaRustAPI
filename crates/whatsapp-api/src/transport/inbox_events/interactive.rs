@@ -6,7 +6,7 @@ use super::{
 };
 use crate::model::{
     jid::Jid,
-    menu::{Carousel, FlowButton, InteractiveMenu, ProductCard},
+    menu::{Carousel, Catalog, CatalogImage, FlowButton, InteractiveMenu, ProductCard},
     message::MessageRef,
 };
 use prost::Message;
@@ -118,6 +118,34 @@ struct Deck {
     #[prost(int32, optional, tag = "3")]
     card_type: Option<i32>,
 }
+// APK 2.26.43.72 BOL.dynamicMethod 0056, Cf0.CR7 00a8..00e4.
+#[derive(Message)]
+struct CatalogWire {
+    #[prost(message, optional, tag = "1")]
+    image: Option<CatalogPhoto>,
+    #[prost(string, optional, tag = "2")]
+    title: Option<String>,
+    #[prost(string, optional, tag = "3")]
+    description: Option<String>,
+}
+// DiL descriptor, EwA.A03. Omit URLs, keys, hashes and file contents.
+#[derive(Message)]
+struct CatalogPhoto {
+    #[prost(string, optional, tag = "2")]
+    mime_type: Option<String>,
+    #[prost(string, optional, tag = "3")]
+    caption: Option<String>,
+    #[prost(uint32, optional, tag = "6")]
+    height: Option<u32>,
+    #[prost(uint32, optional, tag = "7")]
+    width: Option<u32>,
+    #[prost(message, optional, tag = "17")]
+    context: Option<SharedContext>,
+    #[prost(bool, tag = "25")]
+    view_once: bool,
+    #[prost(string, optional, tag = "32")]
+    accessibility_label: Option<String>,
+}
 // BOW.dynamicMethod 0074 and BOZ.dynamicMethod 00bc. Tag 10 is unused.
 #[derive(Message)]
 struct Product {
@@ -125,8 +153,8 @@ struct Product {
     snapshot: Option<Snapshot>,
     #[prost(string, optional, tag = "2")]
     owner: Option<String>,
-    #[prost(bytes, optional, tag = "4")]
-    catalog: Option<Vec<u8>>,
+    #[prost(message, optional, tag = "4")]
+    catalog: Option<CatalogWire>,
     #[prost(string, optional, tag = "5")]
     body: Option<String>,
     #[prost(string, optional, tag = "6")]
@@ -223,6 +251,40 @@ pub(super) fn decode(
     let envelope = Envelope::decode(payload).ok()?;
     let mut ctx = Context::default();
     if let Some(p) = envelope.product {
+        if let Some(c) = p.catalog {
+            // Cf0.CR7 and 0Dj.A01 require a UserJid. Mixed snapshots are ambiguous.
+            let owner = p.owner?;
+            let jid = Jid::parse(&owner).ok()?;
+            if !jid.is_user_like()
+                || jid.is_ad()
+                || !jid.user.bytes().all(|b| b.is_ascii_digit())
+                || p.snapshot.is_some()
+            {
+                return None;
+            }
+            let (image, inner) = match c.image {
+                Some(i) if i.view_once => return None,
+                Some(i) => (
+                    Some(CatalogImage {
+                        mime_type: i.mime_type,
+                        caption: i.caption,
+                        height: i.height,
+                        width: i.width,
+                        accessibility_label: i.accessibility_label,
+                    }),
+                    i.context,
+                ),
+                None => (None, None),
+            };
+            let (quoted, expiry) = buttons::contexts(key, node, own, p.context, inner)?;
+            let catalog = Box::new(Catalog {
+                owner,
+                title: c.title,
+                description: c.description,
+                image,
+            });
+            return Some((MessageContent::Catalog { catalog, quoted }, expiry));
+        }
         let product = p.project(key, node, own, &mut ctx)?;
         return Some((
             MessageContent::Product {
@@ -479,6 +541,102 @@ mod tests {
         ] {
             assert!(matches!(
                 event(b"fixture", &node(), invalid),
+                SyncEvent::UnsupportedMessage(_)
+            ));
+        }
+    }
+
+    #[test]
+    fn catalog_card_projects_private_display_metadata() {
+        // Literal DiW.30 -> BOW.4 -> BOL.1 -> DiL, with an unexported media key.
+        let raw=b"\xf2\x01\x24\x12\x051@lid\x22\x1b\x0a\x14\x12\x01M\x1a\x01C\x30\x02\x38\x03\x42\x04hide\x82\x02\x01A\x12\x01T\x1a\x00";
+        for n in [node(), group_node()] {
+            let SyncEvent::NewMessage(m) = event(b"fixture", &n, raw) else {
+                panic!()
+            };
+            let MessageContent::Catalog { catalog, .. } = m.content else {
+                panic!()
+            };
+            assert_eq!(catalog.title.as_deref(), Some("T"));
+            assert_eq!(catalog.description.as_deref(), Some(""));
+            let i = catalog.image.as_ref().unwrap();
+            assert_eq!((i.height, i.width), (Some(2), Some(3)));
+            assert_eq!(i.accessibility_label.as_deref(), Some("A"));
+            assert_eq!(i.caption.as_deref(), Some("C"));
+            assert_eq!(i.mime_type.as_deref(), Some("M"));
+            assert_eq!(format!("{catalog:?}"), "Catalog([redacted])");
+            assert_eq!(format!("{i:?}"), "CatalogImage([redacted])");
+            assert!(!serde_json::to_string(&catalog).unwrap().contains("hide"));
+        }
+    }
+    #[test]
+    fn catalog_card_image_presence_and_owner_validation() {
+        for (owner, photo, valid) in [
+            ("1@lid", false, true),
+            ("123@s.whatsapp.net", true, true),
+            ("1@g.us", true, false),
+            ("1:3@lid", false, false),
+            ("bad", false, false),
+            ("x@lid", true, false),
+        ] {
+            let raw = Envelope {
+                product: Some(Product {
+                    owner: Some(owner.into()),
+                    catalog: Some(CatalogWire {
+                        image: photo.then(CatalogPhoto::default),
+                        ..Default::default()
+                    }),
+                    ..Default::default()
+                }),
+                ..Default::default()
+            }
+            .encode_to_vec();
+            let e = event(b"fixture", &node(), &raw);
+            if valid {
+                let SyncEvent::NewMessage(m) = e else {
+                    panic!()
+                };
+                let MessageContent::Catalog { catalog, .. } = m.content else {
+                    panic!()
+                };
+                assert_eq!(catalog.image.is_some(), photo);
+                assert_eq!(catalog.owner, owner);
+            } else {
+                assert!(matches!(e, SyncEvent::UnsupportedMessage(_)))
+            }
+        }
+    }
+    #[test]
+    fn catalog_card_rejects_conflicting_context_expiry_view_once_and_mixed_products() {
+        for mode in 0..4 {
+            let photo = CatalogPhoto {
+                view_once: mode == 0,
+                context: Some(SharedContext {
+                    stanza: (mode == 1).then(|| "B".into()),
+                    expiration: (mode == 2).then_some(1),
+                    ..Default::default()
+                }),
+                ..Default::default()
+            };
+            let raw = Envelope {
+                product: Some(Product {
+                    owner: Some("1@lid".into()),
+                    snapshot: (mode == 3).then(Snapshot::default),
+                    catalog: Some(CatalogWire {
+                        image: Some(photo),
+                        ..Default::default()
+                    }),
+                    context: Some(SharedContext {
+                        stanza: Some("A".into()),
+                        ..Default::default()
+                    }),
+                    ..Default::default()
+                }),
+                ..Default::default()
+            }
+            .encode_to_vec();
+            assert!(matches!(
+                event(b"fixture", &node(), &raw),
                 SyncEvent::UnsupportedMessage(_)
             ));
         }
