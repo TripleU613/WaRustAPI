@@ -172,6 +172,8 @@ pub enum SuggestionDecision {
     Unavailable,
     /// Members can only cancel.
     MemberRestricted,
+    /// The administrator row has no cancellation button.
+    AdminRestricted,
     /// No room for additional groups.
     Full,
     /// Approval would exceed the remaining capacity.
@@ -267,6 +269,8 @@ pub struct SuggestionRowTransition {
 pub struct SuggestionBulkPreview {
     /// Requested action.
     pub action: SuggestionAction,
+    /// Initial buttons in binding order for a single row. None for bulk.
+    pub row_buttons: Option<&'static [SuggestionAction]>,
     /// Result of the Android checks.
     pub decision: SuggestionDecision,
     /// Number of eligible rows before availability and role checks.
@@ -346,7 +350,18 @@ fn evaluate_with(
         }
         None => display().filter(|r| initial(&r.jid) == 0).collect(),
     };
+    // 2.26.43.72 2V4.setupButtons assigns 3Np cases 46/47 to ADMIN
+    // and case 48 to MEMBER. Only idle rows reach this binding.
+    let row_buttons = input.row_index.map(|_| -> &'static [SuggestionAction] {
+        use SuggestionAction::*;
+        match (rows.is_empty(), view.admin) {
+            (true, _) => &[],
+            (false, true) => &[Approve, Reject],
+            (false, false) => &[Cancel],
+        }
+    });
     let mut result = SuggestionBulkPreview {
+        row_buttons,
         action,
         decision: Empty,
         eligible: rows.len(),
@@ -359,6 +374,15 @@ fn evaluate_with(
         updates: None,
     };
     if rows.is_empty() {
+        return Ok(result);
+    }
+    // A missing button cannot launch the job or test availability.
+    if row_buttons.is_some_and(|buttons| !buttons.contains(&action)) {
+        result.decision = if view.admin {
+            AdminRestricted
+        } else {
+            MemberRestricted
+        };
         return Ok(result);
     }
     // 3jP.invokeSuspend case 1, 019a..0200, before the capacity check.
@@ -605,6 +629,47 @@ mod tests {
         assert_eq!(evaluate(view(false), &i).unwrap().decision, Unavailable);
         i.row_index = Some(3);
         assert!(evaluate(view(true), &i).is_err());
+    }
+
+    #[test]
+    fn suggested_groups_single_buttons_follow_role_before_availability() {
+        let mut i: SuggestionBulkInput = serde_json::from_str(
+            r#"{"action":"cancel","available":false,"row_index":1,"request_id":"fixture","simulated_result":{"kind":"failure"}}"#
+        ).unwrap();
+        for (admin, buttons) in [(true, vec![Approve, Reject]), (false, vec![Cancel])] {
+            for action in [Approve, Reject, Cancel] {
+                i.action = action;
+                let v = evaluate(view(admin), &i).unwrap();
+                assert_eq!(v.row_buttons, Some(buttons.as_slice()));
+                assert_eq!(
+                    v.decision,
+                    if buttons.contains(&action) {
+                        Unavailable
+                    } else if admin {
+                        AdminRestricted
+                    } else {
+                        MemberRestricted
+                    }
+                );
+                assert!(v.targets.is_empty() && v.updates.is_none() && v.request.is_none());
+            }
+        }
+        i.available = true;
+        let v = evaluate(view(true), &i).unwrap();
+        assert_eq!(v.decision, AdminRestricted);
+        assert_eq!(
+            serde_json::to_value(&v).unwrap()["row_buttons"],
+            serde_json::json!(["approve", "reject"])
+        );
+        i.row_states.insert("902@g.us".into(), 5);
+        assert_eq!(
+            evaluate(view(true), &i).unwrap().row_buttons,
+            Some([].as_slice())
+        );
+        i.row_index = None;
+        let bulk = evaluate(view(true), &i).unwrap();
+        assert!(bulk.row_buttons.is_none());
+        assert_eq!(bulk.decision, Selected);
     }
 
     #[test]

@@ -15333,7 +15333,7 @@
         "x-live": false,
         "summary": "Preview bulk or single-row suggestion selection offline",
         "operationId": "previewSuggestionBulk",
-        "description": "CLI only. Pipe up to 64 KiB of JSON to --bulk-preview. Exclusive with other modes. No queue, view time change or network operation. JSON output includes private targets. Approval uses local subgroup links and settled property 1238 plus one, defaulting to 101. Local links may be incomplete. Providing capacity overrides both inputs for this preview. Optional simulated_result models a reply or whole-job failure only after selection. Unselected group IDs in a selected reply are rejected. No updates are persisted. The iq variant decodes a local binary result for the expected ID and exact selected action and target multiset. Unknown errors or mismatched rows fail inspection. With request_id, selected actions include a private binary request fixture. The ID must match simulated_result.expected_id for an IQ reply. No dispatch, queue entry or ID reservation.",
+        "description": "CLI only. Pipe up to 64 KiB of JSON to --bulk-preview. Exclusive with other modes. No queue, view time change or network operation. JSON output includes private targets. Approval uses local subgroup links and settled property 1238 plus one, defaulting to 101. Local links may be incomplete. Providing capacity overrides both inputs for this preview. Optional simulated_result models a reply or whole-job failure only after selection. Unselected group IDs in a selected reply are rejected. No updates are persisted. The iq variant decodes a local binary result for the expected ID and exact selected action and target multiset. Unknown errors or mismatched rows fail inspection. With request_id, selected actions include a private binary request fixture. The ID must match simulated_result.expected_id for an IQ reply. No dispatch, queue entry or ID reservation. A single row checks its buttons before availability. Missing actions return admin_restricted for administrator cancellation or member_restricted for member approval and rejection. Eligible counts idle rows before role checks.",
         "parameters": [
           {
             "$ref": "#/components/parameters/Profile"
@@ -15487,7 +15487,10 @@
                     ]
                   },
                   "row_index": {
-                    "type": ["integer", "null"],
+                    "type": [
+                      "integer",
+                      "null"
+                    ],
                     "minimum": 0,
                     "description": "Simulate an individual callback by zero-based management position, existing then proposed, excluding headers. Only an idle row is selectable. A nonzero state yields an empty selection without advancing the index. Out-of-range indices fail. Omit or use null for bulk idle-row selection."
                   },
@@ -15526,7 +15529,8 @@
                         "capacity_source",
                         "updates",
                         "request",
-                        "rows"
+                        "rows",
+                        "row_buttons"
                       ],
                       "properties": {
                         "action": {
@@ -15545,7 +15549,8 @@
                             "member_restricted",
                             "full",
                             "confirm",
-                            "selected"
+                            "selected",
+                            "admin_restricted"
                           ]
                         },
                         "eligible": {
@@ -15742,6 +15747,20 @@
                               }
                             }
                           }
+                        },
+                        "row_buttons": {
+                          "description": "Initial button binding order. Null for bulk, empty for non-idle rows.",
+                          "enum": [
+                            null,
+                            [],
+                            [
+                              "approve",
+                              "reject"
+                            ],
+                            [
+                              "cancel"
+                            ]
+                          ]
                         }
                       }
                     }

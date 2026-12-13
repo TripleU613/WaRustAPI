@@ -1,0 +1,38 @@
+{
+  "click": {
+    "class": "LX/3Np;",
+    "file": "click.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "onClick",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/groups/suggestions/bulk.rs"
+    ]
+  },
+  "init": {
+    "class": "LX/3Np;",
+    "file": "init.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "<init>",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/groups/suggestions/bulk.rs"
+    ]
+  },
+  "listener": {
+    "class": "LX/3Np;",
+    "file": "listener.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A00",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/groups/suggestions/bulk.rs"
+    ]
+  }
+}

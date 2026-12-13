@@ -1,3 +1,5 @@
+**Suggestion row buttons (2026-12-13, offline).** Single-row previews report available actions and stop before job simulation when the role lacks the requested button. [APK evidence](docs/protocol/groups.md#suggestion-row-buttons).
+
 **Individual suggestion actions (2026-12-13, offline).** Add `row_index` to bulk preview input to select one creator and project group-wide results. [Evidence](docs/protocol/groups.md#individual-suggestion-actions).
 
 **Suggestion row transitions (2026-12-13, offline).** Bulk preview JSON now shows initial, pending and settled states for every displayed suggestion during a simulated job. [APK evidence](docs/protocol/groups.md#suggestion-row-transitions).

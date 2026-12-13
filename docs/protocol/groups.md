@@ -4586,3 +4586,25 @@ selection. The same job checks and group-keyed updates apply to both modes.
 updates both rows sharing its group while preserving unrelated states. Tests
 also cover role, availability, full capacity, cancellation and invalid position.
 All five nonzero states block selection. **Unknown** live outcomes and popup menu behavior. No saved data changes or network sends.
+
+## Suggestion row buttons
+
+**Confirmed in Android 2.26.43.72.** [2V4.setupButtons](apk/2.26.43.72-suggestion-single/setupButtons.txt)
+branches on [7dT role](apk/2.26.43.72-suggestion-management/role.txt) ordinal
+at 003c. ADMIN (0) binds listeners 46 and 47 at 00e0 and 00fc. MEMBER
+(1) hides the first button and binds 48 at 0076. [3Np.A00](apk/2.26.43.72-suggestion-buttons/listener.txt)
+passes the number to [the constructor](apk/2.26.43.72-suggestion-buttons/init.txt)
+which stores it in `$t`. [3Np.onClick](apk/2.26.43.72-suggestion-buttons/click.txt)
+dispatches cases 46, 47 and 48 at 0a16, 0a2c and 0a42, forwarding
+[2wQ](apk/2.26.43.72-suggestion-bulk/actions.txt) A02 (approve), A04
+(reject) and A03 (cancel) respectively.
+
+**Inferred Rust mapping.** With `row_index`, preview JSON reports
+`row_buttons` in binding order. Non-idle rows yield an empty array.
+An unavailable action stops before the job with `admin_restricted` or
+`member_restricted`. These are local decisions. Bulk selection has separate
+job checks and returns null for this field.
+
+**Offline tested.** Both roles across all three actions, unavailable jobs,
+empty buttons, blocked results and unchanged bulk selection.
+**Unknown** live acceptance and any further runtime visibility changes.
