@@ -35,6 +35,9 @@ pub struct GroupSettings {
     pub no_frequently_forwarded: bool,
     /// Presence of the suspended child.
     pub suspended: bool,
+    /// 0bC.A0l suspension transition flag, unknown without a gated update.
+    #[serde(default)]
+    pub can_auto_file: Option<bool>,
     /// Presence of the support child.
     pub support: bool,
     /// Presence of the allow_admin_reports child.
@@ -101,6 +104,7 @@ impl GroupSettings {
             incognito: node.child("incognito").is_some(),
             no_frequently_forwarded: node.child("no_frequently_forwarded").is_some(),
             suspended: node.child("suspended").is_some(),
+            can_auto_file: None,
             support: node.child("support").is_some(),
             allow_admin_reports: node.child("allow_admin_reports").is_some(),
             allow_non_admin_sub_group_creation: node

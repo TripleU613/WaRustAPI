@@ -1,5 +1,9 @@
 //! Android 2.26.43.72 0w9.A09 first-child settings changes.
-use super::{GroupSettings, GrowthLock, HistoryShareMode, Node, Result, Timestamp, settings::body};
+use super::{
+    GroupSettings, GroupSnapshot, GroupType, GrowthLock, HistoryShareMode, Jid, Node, Result,
+    Timestamp, key, settings::body,
+};
+use crate::store::{Table, WriteTx};
 
 /// 0Tp.A08 uses the default only for an absent attribute.
 pub(super) fn version(node: &Node, name: &str) -> Option<i64> {
@@ -9,12 +13,67 @@ pub(super) fn version(node: &Node, name: &str) -> Option<i64> {
     }
 }
 
+// 0wE.A0x 007c..00c0 checks 0jY.A0Y (group type 3) at the caller
+// boundary. A parent can need repair even if the child already agrees.
+pub(super) fn apply_parent_suspension(
+    tx: &mut WriteTx<'_>,
+    parent: &str,
+    notification: &Node,
+    event: &Node,
+) -> Result<bool> {
+    if !matches!(event.description.as_str(), "suspended" | "unsuspended")
+        || version(notification, "t").is_none()
+        || !Jid::parse(parent)
+            .is_ok_and(|jid| jid.require_group_id().is_ok() && jid.to_string() == parent)
+    {
+        return Ok(false);
+    }
+    let row = key(parent);
+    let Some(mut group): Option<GroupSnapshot> =
+        tx.get_json(Table::Checkpoints, row.as_bytes(), 1)?
+    else {
+        return Ok(false);
+    };
+    if group.jid != parent || group.group_type != Some(GroupType::Parent) {
+        return Ok(false);
+    }
+    let Some(settings) = group.settings.as_mut() else {
+        return Ok(false);
+    };
+    if !settings.apply_suspension(tx, event)? {
+        return Ok(false);
+    }
+    group.updated_at = Timestamp::now();
+    tx.put_json(Table::Checkpoints, row.as_bytes(), 1, &group)?;
+    Ok(true)
+}
+
 impl GroupSettings {
+    fn apply_suspension(&mut self, tx: &WriteTx<'_>, event: &Node) -> Result<bool> {
+        // 0bC.A0l 0078..0080 skips all writes for unchanged suspension.
+        let suspended = event.description == "suspended";
+        if self.suspended == suspended {
+            return Ok(false);
+        }
+        self.suspended = suspended;
+        // 0bC.A0l 00e0..0108 gates 11T.A0C. 0w9.A09 1270..1286
+        // and 12ac..12c2 check presence even for the string "false".
+        self.can_auto_file = super::super::abprops::property_value_in_write(tx, 0x3a03)?
+            .filter(|v| *v != 0)
+            .map(|_| {
+                event
+                    .get_attr("can_auto_file")
+                    .and_then(|v| v.as_text())
+                    .is_some()
+            });
+        Ok(true)
+    }
+
     /// Caller validates the envelope and selects the first event. Invalid
     /// numeric metadata leaves the saved settings intact without ending receive.
     pub(super) fn apply_event(
         &mut self,
-        tx: &crate::store::WriteTx<'_>,
+        tx: &WriteTx<'_>,
         notification: &Node,
         event: &Node,
     ) -> Result<()> {
@@ -34,6 +93,20 @@ impl GroupSettings {
                 }
             }
             "unlocked" => self.locked = false,
+            // 0w9.A09 10c6..110e and 425e write 11T.A1A.
+            "no_frequently_forwarded" => self.no_frequently_forwarded = true,
+            "frequently_forwarded_ok" => self.no_frequently_forwarded = false,
+            "suspended" | "unsuspended" => {
+                self.apply_suspension(tx, event)?;
+            }
+            // 0w9.A09 2050..2096 -> 0w9.A04 0028..0038, 00ac..00b8.
+            "allow_admin_reports" | "not_allow_admin_reports" => {
+                if super::super::abprops::property_value_in_write(tx, 0xe6f)?
+                    .is_some_and(|v| v != 0)
+                {
+                    self.allow_admin_reports = event.description == "allow_admin_reports";
+                }
+            }
             "announcement" | "not_announcement" => {
                 // 3eb6..3efc skips strictly older versions, including
                 // unversioned events after a positive version. 3f16 stores

@@ -1,0 +1,42 @@
+{
+  "admin-reports.txt": {
+    "bytes": 4799,
+    "sha256": "70732677330d46d088216bd6b7389e65e28bb01b5552a29d40d168fae2ca4dbf"
+  },
+  "default-subgroup.txt": {
+    "bytes": 820,
+    "sha256": "d73bb173362e9d8f404d4a069f1652d38fb692bcd00b9d085593c0c3efc71045"
+  },
+  "feature-flag.txt": {
+    "bytes": 671,
+    "sha256": "fe8d6c7e74cdda875660f0931b7a2d02b16a682cc4c2cfde5445197787dfe85f"
+  },
+  "inventory.json": {
+    "bytes": 2741,
+    "sha256": "362fcbfe5a062331bf8c4ee4c0eb6b616ee57b7a34d020c1a8b631aa9740a13a"
+  },
+  "manifest.json": {
+    "bytes": 1000,
+    "sha256": "af9eafff8b7060c2d4513d4adb98ec0d35c98c8b86dcf2b4ab47a31ae8fd25ef"
+  },
+  "parent.txt": {
+    "bytes": 783,
+    "sha256": "896f2c12789f990d8ae30fd42eaeab0330a28a56ffffade8ac71fa9b89de8e46"
+  },
+  "suspension-event.txt": {
+    "bytes": 6489,
+    "sha256": "29a2194119ff059db2f619d02cfa58c5ba038cdb984adaaed0e80bf939e825db"
+  },
+  "suspension-write.txt": {
+    "bytes": 8325,
+    "sha256": "4915770c41e90885154e9c23eba1a7a2bcb9a8ea378cd38b3a684d1071927119"
+  },
+  "targets.json": {
+    "bytes": 2339,
+    "sha256": "a898e217f9a704c6d8944212c06612c556538885d4056c349d7884bac4e37089"
+  },
+  "tokens.json": {
+    "bytes": 23020,
+    "sha256": "eb23b56ce46354e68e6c09f38d69e568e8c3a7c012bc02450e15454531cb002a"
+  }
+}

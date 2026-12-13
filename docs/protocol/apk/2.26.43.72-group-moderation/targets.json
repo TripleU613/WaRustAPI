@@ -1,0 +1,80 @@
+{
+  "admin-reports": {
+    "class": "LX/0w9;",
+    "file": "admin-reports.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A04",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/groups/changes.rs",
+      "crates/whatsapp-api/src/transport/groups/settings.rs"
+    ]
+  },
+  "default-subgroup": {
+    "class": "LX/0jY;",
+    "file": "default-subgroup.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0Y",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/groups/changes.rs",
+      "crates/whatsapp-api/src/transport/groups/settings.rs"
+    ]
+  },
+  "feature-flag": {
+    "class": "LX/00E;",
+    "file": "feature-flag.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A14",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/groups/changes.rs",
+      "crates/whatsapp-api/src/transport/groups/settings.rs"
+    ]
+  },
+  "parent": {
+    "class": "LX/0jY;",
+    "file": "parent.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A07",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/groups/changes.rs",
+      "crates/whatsapp-api/src/transport/groups/settings.rs"
+    ]
+  },
+  "suspension-event": {
+    "class": "LX/0wE;",
+    "file": "suspension-event.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0x",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/groups/changes.rs",
+      "crates/whatsapp-api/src/transport/groups/settings.rs"
+    ]
+  },
+  "suspension-write": {
+    "class": "LX/0bC;",
+    "file": "suspension-write.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0l",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/groups/changes.rs",
+      "crates/whatsapp-api/src/transport/groups/settings.rs"
+    ]
+  }
+}

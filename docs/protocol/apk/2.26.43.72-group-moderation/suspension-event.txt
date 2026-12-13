@@ -1,0 +1,106 @@
+# APK-derived structural disassembly: LX/0wE;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A0x(VLZZ) flags=0x1 registers=15
+  # full signature: LX/0wE;->A0x(LX/89Y;ZZ)V
+  0000..0004 op=39 if-nez v12, +0x8
+  0004..0008 op=1a const-string v0, "groupmgr/onGroupSuspensionChanged stanzaMetadata is null"
+  0008..000e op=71 invoke-static {v0}, Lcom/whatsapp/infra/logging/Log;->e(Ljava/lang/String;)V
+  000e..0010 op=0e return-void
+  0010..0014 op=1a const-string v0, "groupmgr/onGroupSuspensionChanged "
+  0014..0018 op=22 new-instance v1, Ljava/lang/StringBuilder;
+  0018..001e op=70 invoke-direct {v1, v0}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+  001e..0024 op=6e invoke-virtual {v1, v12}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+  0024..0028 op=1a const-string v0, "/"
+  0028..002e op=6e invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  002e..0034 op=6e invoke-virtual {v1, v13}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
+  0034..003a op=6e invoke-virtual {v1}, Ljava/lang/Object;->toString()Ljava/lang/String;
+  003a..003c op=0c move-result-object v0
+  003c..0042 op=71 invoke-static {v0}, Lcom/whatsapp/infra/logging/Log;->i(Ljava/lang/String;)V
+  0042..0046 op=54 iget-object v1, v12, LX/89Y;->A02:LX/0DY;
+  0046..004a op=62 sget-object v0, LX/1bc;->A01:LX/1bd;
+  004a..0050 op=71 invoke-static {v1}, LX/1bd;->A00(Lcom/whatsapp/infra/core/jid/Jid;)LX/1bc;
+  0050..0052 op=0c move-result-object v3
+  0052..0058 op=71 invoke-static {v3}, LX/00L;->A05(Ljava/lang/Object;)V
+  0058..005c op=54 iget-object v0, v11, LX/0wE;->A10:LX/0bD;
+  005c..0062 op=6e invoke-virtual {v0, v3}, LX/0bD;->A0B(LX/0DY;)LX/0wj;
+  0062..0064 op=0c move-result-object v0
+  0064..0068 op=38 if-eqz v0, +0x97
+  0068..006c op=1a const-string v0, "groupmgr/onGroupSuspensionChanged/updateGroupIsSuspended"
+  006c..0072 op=71 invoke-static {v0}, Lcom/whatsapp/infra/logging/Log;->i(Ljava/lang/String;)V
+  0072..0076 op=54 iget-object v2, v11, LX/0wE;->A0z:LX/0bC;
+  0076..007c op=6e invoke-virtual {v2, v3, v13, v14}, LX/0bC;->A0l(Lcom/whatsapp/infra/core/jid/GroupJid;ZZ)V
+  007c..0080 op=54 iget-object v1, v11, LX/0wE;->A0C:LX/00x;
+  0080..0086 op=72 invoke-interface {v1}, LX/00x;->get()Ljava/lang/Object;
+  0086..0088 op=0c move-result-object v0
+  0088..008c op=1f check-cast v0, LX/0jY;
+  008c..0092 op=6e invoke-virtual {v0, v3}, LX/0jY;->A0Y(Lcom/whatsapp/infra/core/jid/GroupJid;)Z
+  0092..0094 op=0a move-result v0
+  0094..0098 op=38 if-eqz v0, +0x16
+  0098..009e op=72 invoke-interface {v1}, LX/00x;->get()Ljava/lang/Object;
+  009e..00a0 op=0c move-result-object v0
+  00a0..00a4 op=1f check-cast v0, LX/0jY;
+  00a4..00aa op=6e invoke-virtual {v0, v3}, LX/0jY;->A07(LX/1bc;)LX/1bc;
+  00aa..00ac op=0c move-result-object v1
+  00ac..00b0 op=38 if-eqz v1, +0xa
+  00b0..00b4 op=1a const-string v0, "groupmgr/onGroupSuspensionChanged/updateGroupIsSuspended for community too"
+  00b4..00ba op=71 invoke-static {v0}, Lcom/whatsapp/infra/logging/Log;->i(Ljava/lang/String;)V
+  00ba..00c0 op=6e invoke-virtual {v2, v1, v13, v14}, LX/0bC;->A0l(Lcom/whatsapp/infra/core/jid/GroupJid;ZZ)V
+  00c0..00c4 op=38 if-eqz v13, +0x46
+  00c4..00c8 op=54 iget-object v0, v11, LX/0wE;->A1o:LX/00x;
+  00c8..00ce op=72 invoke-interface {v0}, LX/00x;->get()Ljava/lang/Object;
+  00ce..00d0 op=0c move-result-object v2
+  00d0..00d4 op=1f check-cast v2, LX/89t;
+  00d4..00d6 op=12 const/4 v0, #0x0
+  00d6..00dc op=71 invoke-static {v3, v0}, LX/00l;->A09(Ljava/lang/Object;I)V
+  00dc..00e2 op=71 invoke-static {v2, v3}, LX/89t;->A01(LX/89t;LX/1bc;)Z
+  00e2..00e4 op=0a move-result v0
+  00e4..00e8 op=38 if-eqz v0, +0x34
+  00e8..00ec op=54 iget-object v0, v2, LX/89t;->A00:LX/05a;
+  00ec..00f0 op=54 iget-object v0, v0, LX/05a;->A00:LX/00x;
+  00f0..00f6 op=72 invoke-interface {v0}, LX/00x;->get()Ljava/lang/Object;
+  00f6..00f8 op=0c move-result-object v0
+  00f8..00fc op=1f check-cast v0, LX/0Fy;
+  00fc..0102 op=6e invoke-virtual {v0, v3}, LX/0Fy;->A0A(Lcom/whatsapp/infra/core/jid/GroupJid;)I
+  0102..0104 op=0a move-result v1
+  0104..0106 op=12 const/4 v0, #0x1
+  0106..010a op=33 if-ne v1, v0, +0x2e
+  010a..010e op=54 iget-object v0, v2, LX/89t;->A01:LX/05a;
+  010e..0112 op=54 iget-object v0, v0, LX/05a;->A00:LX/00x;
+  0112..0118 op=72 invoke-interface {v0}, LX/00x;->get()Ljava/lang/Object;
+  0118..011a op=0c move-result-object v0
+  011a..011e op=1f check-cast v0, LX/0jY;
+  011e..0124 op=6e invoke-virtual {v0, v3}, LX/0jY;->A06(LX/1bc;)LX/1bc;
+  0124..0126 op=0c move-result-object v4
+  0126..012a op=39 if-nez v4, +0x17
+  012a..012e op=1a const-string v1, "GroupSuspendedNotificationManager/showGroupSuspendedNotification: CAG not found for parent "
+  012e..0132 op=22 new-instance v0, Ljava/lang/StringBuilder;
+  0132..0138 op=70 invoke-direct {v0, v1}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+  0138..013e op=6e invoke-virtual {v0, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+  013e..0144 op=6e invoke-virtual {v0}, Ljava/lang/Object;->toString()Ljava/lang/String;
+  0144..0146 op=0c move-result-object v0
+  0146..014c op=71 invoke-static {v0}, Lcom/whatsapp/infra/logging/Log;->e(Ljava/lang/String;)V
+  014c..0152 op=6e invoke-virtual {v12}, LX/89Y;->A01()V
+  0152..0154 op=0e return-void
+  0154..015a op=14 const v6, #0x7f12107b
+  015a..0160 op=14 const v7, #0x7f1210d1
+  0160..0162 op=28 goto +0x8
+  0162..0164 op=07 move-object v4, v3
+  0164..016a op=14 const v6, #0x7f122001
+  016a..0170 op=14 const v7, #0x7f122114
+  0170..0174 op=13 const/16 v9, #0x9
+  0174..0178 op=13 const/16 v8, #0x91
+  0178..017c op=1a const-string v5, "group_suspended"
+  017c..017e op=01 move v10, v9
+  017e..0184 op=77 invoke-static/range {v2..v10}, LX/89t;->A02(LX/89t;LX/1bc;LX/1bc;Ljava/lang/String;IIIII)Z
+  0184..0186 op=0a move-result v0
+  0186..018a op=38 if-eqz v0, -0x1d
+  018a..0190 op=71 invoke-static {v2, v3, v9}, LX/89t;->A00(LX/89t;LX/1bc;I)V
+  0190..0192 op=28 goto -0x22
+  0192..0196 op=1a const-string v0, "groupmgr/onGroupSuspensionChanged/new group"
+  0196..019c op=71 invoke-static {v0}, Lcom/whatsapp/infra/logging/Log;->i(Ljava/lang/String;)V
+  019c..019e op=28 goto -0x28
+  # exception table: 0 try range(s)
+.end method

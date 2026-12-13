@@ -413,8 +413,8 @@ pub fn notification_ack(node: &Node) -> Result<Option<Node>> {
 /// Here only an existing `group:<jid>` snapshot is updated; a group never
 /// fetched stays absent (group sends fetch membership fresh either way).
 /// Malformed participants are skipped; `false` means nothing was changed.
-/// APK 43.72 0w9.A09 also supplies lock, announcement and invitation
-/// changes for known settings. Descriptions and group links remain separate.
+/// APK 43.72 0w9.A09 supplies setting and moderation changes for known
+/// groups, including default-subgroup suspension updates to saved parents. Descriptions and group links remain separate.
 /// Requires the existing notification ACK envelope to be valid before any
 /// store access. This validates locally; it does not send an ACK or capture.
 pub fn apply_change_notification(store: &ProtocolStore, node: &Node) -> Result<bool> {
@@ -449,6 +449,7 @@ pub fn apply_change_notification(store: &ProtocolStore, node: &Node) -> Result<b
             return Ok(false);
         };
         let before = snapshot.clone();
+        let mut parent_changed = false;
         // APK43.72 0w9.A09 selects0Tp.A0D (index0) as the event.
         // Additional siblings may carry metadata, not another routing change.
         for change in node.child_nodes().iter().take(1) {
@@ -483,12 +484,18 @@ pub fn apply_change_notification(store: &ProtocolStore, node: &Node) -> Result<b
                         && let Some(settings) = snapshot.settings.as_mut()
                     {
                         settings.apply_event(tx, node, change)?;
+                        if snapshot.group_type == Some(GroupType::DefaultSubgroup)
+                            && let Some(parent) = snapshot.linked_parent.as_deref()
+                        {
+                            parent_changed =
+                                changes::apply_parent_suspension(tx, parent, node, change)?;
+                        }
                     }
                 }
             }
         }
         if snapshot == before {
-            return Ok(false);
+            return Ok(parent_changed);
         }
         snapshot.updated_at = Timestamp::now();
         tx.put_json(Table::Checkpoints, key.as_bytes(), 1, &snapshot)?;
@@ -2361,6 +2368,78 @@ mod tests {
         })
         .unwrap();
         (dir, s)
+    }
+
+    #[test]
+    fn group_moderation_uses_settled_flags_and_repairs_only_default_subgroup_parents() {
+        use super::super::{abprops, actions};
+        let (_dir, s) = store();
+        let parent = Jid::parse("123@g.us").unwrap();
+        let child = Jid::parse("124@g.us").unwrap();
+        let other = Jid::parse("125@g.us").unwrap();
+        let link = || Node::new("linked_parent").attr("jid", parent.clone());
+        let save = |jid: &Jid, children| {
+            let group = Node::new("group")
+                .attr("id", jid.clone())
+                .children(children);
+            record_info_reply(&s, &Node::new("iq").children(vec![group])).unwrap();
+        };
+        save(&parent, vec![Node::new("parent")]);
+        save(&child, vec![link(), Node::new("default_sub_group")]);
+        save(&other, vec![link()]);
+        let read = |jid: &Jid| get(&s, jid).unwrap().unwrap().settings.unwrap();
+        let apply = |jid: &Jid, event: Node| {
+            let note = Node::new("notification")
+                .attr("from", jid.clone())
+                .attr("type", "w:gp2")
+                .attr("id", "MOD")
+                .children(vec![event]);
+            apply_change_notification(&s, &note).unwrap()
+        };
+        let id = abprops::queue(&s).unwrap();
+        assert!(!apply(&child, Node::new("allow_admin_reports")));
+        actions::reserve_pending(&s).unwrap();
+        let flags = ["3695", "14851"].map(|code| {
+            Node::new("prop")
+                .attr("config_code", code)
+                .attr("config_value", "1")
+        });
+        actions::record_reply(
+            &s,
+            &Node::new("iq")
+                .attr("type", "result")
+                .attr("id", id)
+                .children(vec![
+                    Node::new("props")
+                        .attr("hash", "h")
+                        .children(flags.to_vec()),
+                ]),
+        )
+        .unwrap();
+        assert!(apply(&child, Node::new("allow_admin_reports")));
+        assert!(read(&child).allow_admin_reports);
+        assert!(!read(&parent).allow_admin_reports);
+        assert!(apply(&child, Node::new("not_allow_admin_reports")));
+        assert!(!read(&child).allow_admin_reports);
+        assert!(apply(&other, Node::new("suspended")));
+        assert!(!read(&parent).suspended);
+        let suspend = || Node::new("suspended").attr("can_auto_file", "false");
+        assert!(apply(&child, suspend()));
+        for jid in [&child, &parent] {
+            assert!(read(jid).suspended);
+            assert_eq!(read(jid).can_auto_file, Some(true));
+        }
+        assert!(!apply(&child, Node::new("suspended")));
+        assert_eq!(read(&child).can_auto_file, Some(true));
+        save(&parent, vec![Node::new("parent")]);
+        assert!(apply(&child, suspend()));
+        assert!(read(&parent).suspended);
+        assert!(apply(&child, Node::new("unsuspended")));
+        for jid in [&child, &parent] {
+            assert!(!read(jid).suspended);
+            assert_eq!(read(jid).can_auto_file, Some(false));
+        }
+        assert!(read(&other).suspended);
     }
 
     #[test]

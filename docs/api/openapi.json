@@ -4028,6 +4028,7 @@
           "incognito",
           "no_frequently_forwarded",
           "suspended",
+          "can_auto_file",
           "support",
           "allow_admin_reports",
           "allow_non_admin_sub_group_creation",
@@ -4085,11 +4086,15 @@
           },
           "no_frequently_forwarded": {
             "type": "boolean",
-            "description": "Presence of the no_frequently_forwarded child."
+            "description": "Forwarding restriction from the full reply or latest toggle."
           },
           "suspended": {
             "type": "boolean",
-            "description": "Presence of the suspended child."
+            "description": "Suspension from the full reply or a subsequent suspension change."
+          },
+          "can_auto_file": {
+            "type": ["boolean", "null"],
+            "description": "Attribute presence at the last suspension transition with settled property 14851 enabled. Null for full replies, legacy rows or transitions without a known enabled property."
           },
           "support": {
             "type": "boolean",
@@ -4097,7 +4102,7 @@
           },
           "allow_admin_reports": {
             "type": "boolean",
-            "description": "Presence of the allow_admin_reports child."
+            "description": "Admin reports from the full reply or latest toggle with settled property 3695 enabled."
           },
           "allow_non_admin_sub_group_creation": {
             "type": "boolean",
@@ -25560,7 +25565,7 @@
     "x-transport": true,
     "x-live": false,
     "x-library": ["whatsapp_api::transport::groups::apply_change_notification"],
-    "description": "Saved settings on an existing group accept locked, unlocked, announcement, not_announcement, growth_locked, growth_unlocked, membership_approval_mode, member_add_mode, member_link_mode and member_share_group_history_mode as the first w:gp2 event. The receive actor commits before ACK. Stale announcement versions, older join approval timestamps, missing settings and malformed numeric metadata leave settings unchanged. Unrecognized or absent member mode bodies clear the respective all-member flag or set history_share to unknown. Changes are visible in group list and group communities JSON. No new HTTP route.",
+    "description": "Saved settings on an existing group accept locked, unlocked, announcement, not_announcement, growth_locked, growth_unlocked, membership_approval_mode, member_add_mode, member_link_mode, member_share_group_history_mode, no_frequently_forwarded, frequently_forwarded_ok, suspended, unsuspended, allow_admin_reports and not_allow_admin_reports as the first w:gp2 event. Suspension also updates the confirmed parent of a default subgroup in the same transaction. Admin report toggles require property 3695. The receive actor commits before ACK. Stale announcement versions, older join approval timestamps, missing settings and malformed numeric metadata leave settings unchanged. Unrecognized or absent member mode bodies clear the respective all-member flag or set history_share to unknown. Changes are visible in group list and group communities JSON. No new HTTP route.",
     "evidence": "docs/protocol/groups.md#group-setting-notifications"
   },
   "x-group-notification-first-event-selection": {

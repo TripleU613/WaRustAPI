@@ -1,3 +1,5 @@
+**Group moderation (2026-12-13, offline).** Receive tracks forwarding restrictions, suspension and gated admin-report changes. A default subgroup also updates its confirmed parent atomically. [APK branches and configuration limits](docs/protocol/groups.md#group-moderation-notifications)
+
 **Group member permissions (2026-12-13, offline).** Receive updates member-add, member-link and history-sharing modes on existing group settings. [Android evidence and tests](docs/protocol/groups.md#group-member-mode-notifications)
 
 **Group join approval (2026-12-13, offline).** Existing group settings accept ordered join approval changes before acknowledgement. The last event timestamp survives restarts and full group refreshes. [Evidence and limits](docs/protocol/groups.md#group-join-approval-notifications)

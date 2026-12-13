@@ -3782,3 +3782,38 @@ and unknown history, duplicates and unchanged unrelated settings before
 ACK completion. Reopening retains the final modes.
 
 **Unknown.** Live delivery and parity with all metadata rejection paths.
+
+## Group moderation notifications
+
+**Confirmed in Android 2.26.43.72.** The [0w9.A09 handler](rea/2.26.43.72-notification-sync-obligations/handler-overrides.txt)
+dispatches three pairs of events.
+
+* At 10c6..110e, `no_frequently_forwarded` and `frequently_forwarded_ok`
+  select true and false. At 41c8..425e Android compares and writes 11T.A1A.
+* At 1252..12c8, `suspended` and `unsuspended` pass the new state and
+  whether `can_auto_file` is present, including a literal "false".
+  [0wE.A0x](apk/2.26.43.72-group-moderation/suspension-event.txt)
+  updates the group, then checks [0jY.A0Y](apk/2.26.43.72-group-moderation/default-subgroup.txt)
+  for group type 3 and repeats the update for the [resolved parent](apk/2.26.43.72-group-moderation/parent.txt).
+  [0bC.A0l](apk/2.26.43.72-group-moderation/suspension-write.txt) at
+  0078..0080 skips unchanged suspension. On transition it writes 11T.A19
+  at 0114. At 00e0..0108 flag 0x3a03 gates 11T.A0C (1 absent, 2 present).
+* At 2050..2096, `allow_admin_reports` and `not_allow_admin_reports`
+  call [0w9.A04](apk/2.26.43.72-group-moderation/admin-reports.txt).
+  [00E.A14](apk/2.26.43.72-group-moderation/feature-flag.txt) must return
+  true for 0xe6f before the 11T.A17 write at 00b4.
+
+**Inferred Rust mapping.** Use a nonzero settled property for 14851 or
+3695. Without that evidence the transition leaves `can_auto_file` unknown
+and report toggles leave the saved setting alone. Full replies reset the
+optional transition value to unknown. Only an existing, classified parent
+whose key matches the saved link is eligible. Both rows share one transaction.
+A duplicate can repair a refreshed parent without rewriting the subgroup.
+
+**Offline tested.** The actor checks forwarding, suspension and unknown
+flags before acknowledgement. Store tests cover unsettled and enabled
+properties, presence versus content, both directions, duplicate handling,
+parent repair and isolation of ordinary linked subgroups.
+
+**Unknown.** Android MobileConfig defaults, overrides and live delivery
+remain unverified. Rust records the settings without Android UI side effects.
