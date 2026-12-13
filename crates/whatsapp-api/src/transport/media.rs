@@ -162,6 +162,69 @@ impl AudioDisplay {
     }
 }
 
+/// Apply Android's audio display setters to a prepared audio message (DiW.8).
+/// Waveforms outside 1..=192 bytes and zero colors leave existing values
+/// unchanged. This neither uploads audio nor selects a status audience.
+pub fn audio_display_payload(
+    payload: &[u8],
+    waveform: &[u8],
+    background_argb: u32,
+) -> Result<Vec<u8>> {
+    use super::quotes::field;
+    use prost::encoding::{DecodeContext, bytes::encode, decode_key, skip_field};
+    let bad = || Error::invalid("audio", "invalid or oversized audio display payload");
+    let tags = crate::signal::payload_fields(payload)?;
+    if !matches!(tags.as_slice(), [8] | [35, 8] | [8, 35]) {
+        return Err(bad());
+    }
+    let context = if tags.contains(&35) {
+        Some(field(payload, 35).ok_or_else(bad)?)
+    } else {
+        None
+    };
+    let mut raw = field(payload, 8).ok_or_else(bad)?;
+    // Check the known Dhn wire types before preserving the remaining fields.
+    let mut checked = Audio::decode(raw).map_err(|_| bad())?;
+    checked.key.zeroize();
+    checked.waveform.zeroize();
+    // Android 2.26.43.72 FYS.AEU 01cc..01fe, FWg.AEV 038e..03c2.
+    let set_wave = (1..=192).contains(&waveform.len());
+    let mut body = Zeroizing::new(Vec::with_capacity(raw.len() + 202));
+    let mut seen = [false; 2];
+    while !raw.is_empty() {
+        let start = raw;
+        let (n, w) = decode_key(&mut raw).map_err(|_| bad())?;
+        skip_field(w, n, &mut raw, DecodeContext::default()).map_err(|_| bad())?;
+        // Keep view-once content outside the ordinary builder.
+        if n == 21
+            || ((19..=20).contains(&n) && std::mem::replace(&mut seen[(n - 19) as usize], true))
+        {
+            return Err(bad());
+        }
+        if !(n == 19 && set_wave || n == 20 && background_argb != 0) {
+            body.extend_from_slice(&start[..start.len() - raw.len()]);
+        }
+    }
+    // DWC.A04 and DWC.A00 set Dhn presence bits 12 and 13.
+    if set_wave {
+        let samples = Zeroizing::new(waveform.to_vec());
+        encode(19, &*samples, &mut *body);
+    }
+    if background_argb != 0 {
+        prost::encoding::fixed32::encode(20, &background_argb, &mut *body);
+    }
+    let mut out = Vec::new();
+    encode(8, &*body, &mut out);
+    if let Some(c) = context {
+        encode(35, &c.to_vec(), &mut out);
+    }
+    if out.len() > 65536 {
+        out.zeroize();
+        return Err(bad());
+    }
+    Ok(out)
+}
+
 impl Audio {
     fn display(&mut self) -> AudioDisplay {
         // Etl.A00 0022..0090, 019a..01a6. The null waveform path jumps
@@ -2093,6 +2156,49 @@ mod tests {
                 }
             }
         }
+    }
+
+    #[test]
+    fn audio_display_writer_checks_wave_and_color_independently() {
+        use super::super::quotes::field;
+        let original = b"\x42\x04\x28\x02\x30\x01\x9a\x02\x02\x08\x01";
+        for n in [0usize, 1, 192, 193] {
+            for argb in [0, 0xff123456] {
+                let wave = vec![7; n];
+                let result = audio_display_payload(original, &wave, argb).unwrap();
+                assert_eq!(field(&result, 35).unwrap(), b"\x08\x01");
+                let mut a = Audio::decode(field(&result, 8).unwrap()).unwrap();
+                assert!(a.ptt);
+                assert_eq!(a.seconds, Some(2));
+                assert_eq!(a.background_argb, (argb != 0).then_some(argb));
+                assert_eq!(a.waveform, if matches!(n, 1 | 192) { wave } else { vec![] });
+                let display = a.display().summary().unwrap();
+                assert_eq!(display.waveform_bytes, matches!(n, 1 | 192).then_some(n));
+                assert_eq!(display.background_argb, (argb != 0).then_some(argb));
+                assert_eq!(audio_display_payload(&result, &[], 0).unwrap(), result);
+            }
+        }
+        let raw = audio_display_payload(b"\x42\x02\x28\x01", &[7], 0xff123456).unwrap();
+        assert_eq!(
+            raw,
+            b"\x42\x0c\x28\x01\x9a\x01\x01\x07\xa5\x01\x56\x34\x12\xff"
+        );
+        let changed = audio_display_payload(&raw, &[2, 3], 1).unwrap();
+        let a = Audio::decode(field(&changed, 8).unwrap()).unwrap();
+        assert_eq!(a.waveform, [2, 3]);
+        assert_eq!(a.background_argb, Some(1));
+        for bad in [
+            &b"\x42\x03\xa8\x01\x01"[..],
+            b"\x42\x00\x42\x00",
+            b"\x42\x06\x9a\x01\x00\x9a\x01\x00",
+            b"\x42\x03\xa0\x01\x00",
+            b"\x0a\x00",
+        ] {
+            assert!(audio_display_payload(bad, &[], 0).is_err());
+        }
+        let mut full = vec![];
+        prost::encoding::bytes::encode(8, &vec![0x28; 65530], &mut full);
+        assert!(audio_display_payload(&full, &[1; 192], 0).is_err());
     }
 
     #[test]

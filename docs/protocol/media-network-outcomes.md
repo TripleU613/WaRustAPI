@@ -2179,3 +2179,25 @@ The literal Dhn test crosses absent, zero and high-bit colors with 0, 1,
 192 and 193 waveform bytes. Encrypted-store tests cover altered references,
 CLI/HTTP serialization and library access after reopening while disconnected.
 **Unknown live.** No handset waveform or Android drawing result was compared.
+
+## Audio display writer
+
+**Confirmed, Android 2.26.43.72.** [FYS.AEU](apk/2.26.43.72-audio-display-writer/audio.txt)
+01cc..01fe and [FWg.AEV](apk/2.26.43.72-audio-display-writer/alternate.txt)
+038e..03c2 send AQa.A09 to [DWC.A04](apk/2.26.43.72-audio-display-writer/wave.txt)
+only for 1 through 192 bytes. Missing, empty and oversized samples all
+branch to the color check. Nonzero AQa.A00 goes to
+[DWC.A00](apk/2.26.43.72-audio-display-writer/color.txt). The setters
+mark bits 12 and 13 of Dhn, matching [the reader](#audio-display-metadata).
+The [FQr.C9P copy path](apk/2.26.43.72-audio-display-writer/copy.txt)
+05da..05fa instead checks existing field presence for color.
+
+**Inferred, offline.** `media::audio_display_payload` applies the first
+two writers' setter conditions to a prepared DiW.8 message with optional
+context 35. Skipping a setter leaves an existing value intact. Tests check
+literal fixed32 byte order, non-PTT and PTT, lengths 0, 1, 192 and 193,
+replacement, context preservation and a 64 KiB local envelope bound.
+This ordinary builder rejects view-once markers and duplicate display fields.
+
+**Unknown.** Waveform generation from recorded audio, runtime writer
+selection and handset rendering. No audio status is posted here.

@@ -2030,6 +2030,13 @@
       "description": "Build a private question reply (106) from carrier bytes, an encoded question, resolved question target, optional participant, nonempty response text and optional signed server_id. Preserve existing ordinary quote and supplied media bytes. Write the low 32 bits of a present ID. Maximum 65536 encoded bytes. No upload, lookup or send."
     },
     {
+      "symbol": "whatsapp_api::transport::media::audio_display_payload",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Apply optional waveform bytes (1 to 192) and nonzero fixed32 ARGB independently to prepared Android audio (8). Invalid lengths and zero colors skip those setters. Preserve unrelated fields. Reject view-once markers, mixed roots, duplicate display fields and payloads above 65536 bytes. No upload or send."
+    },
+    {
       "symbol": "whatsapp_api::transport::reactions::update_status_notification_payload",
       "x-cli": null,
       "x-transport": ["library"],

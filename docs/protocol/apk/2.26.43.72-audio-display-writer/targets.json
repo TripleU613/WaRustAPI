@@ -1,0 +1,62 @@
+{
+  "alternate": {
+    "class": "LX/FWg;",
+    "file": "alternate.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "AEV",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/media.rs"
+    ]
+  },
+  "audio": {
+    "class": "LX/FYS;",
+    "file": "audio.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "AEU",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/media.rs"
+    ]
+  },
+  "color": {
+    "class": "LX/DWC;",
+    "file": "color.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A00",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/media.rs"
+    ]
+  },
+  "copy": {
+    "class": "LX/FQr;",
+    "file": "copy.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "C9P",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/media.rs"
+    ]
+  },
+  "wave": {
+    "class": "LX/DWC;",
+    "file": "wave.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A04",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/media.rs"
+    ]
+  }
+}
