@@ -1,4 +1,6 @@
 //! Private Android call log metadata, separate from local calling state.
+mod participants;
+pub use participants::CallGroupChecks;
 use serde::{Deserialize, Serialize};
 /// Android 2.26.43.72 ECC.forNumber and class initializer.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
@@ -585,23 +587,8 @@ impl CallHistoryRow {
     /// Counts for Android DxN.A08 and A0A, respectively. Supply normalized
     /// participant IDs. Later values replace earlier ones for the same ID.
     pub fn participant_result_counts(&self) -> (usize, usize) {
-        // DxN.<init> 006c..0098 puts by UserJid. A01 traverses A0G's
-        // snapshot of map values. Rebuild that view for older saved rows.
-        let mut results = std::collections::HashMap::new();
-        for (id, result) in &self.participants {
-            results.insert(id, *result);
-        }
-        let mut connected = 0;
-        let mut extra = 0;
-        for result in results.into_values() {
-            // DxM.A01 is callResult. A08 accepts 5, A0A adds 0x64.
-            match result {
-                5 => connected += 1,
-                100 => extra += 1,
-                _ => {}
-            }
-        }
-        (connected, connected + extra)
+        let (_, connected, inclusive) = self.participant_summary();
+        (connected, inclusive)
     }
 
     /// Evaluate the privacy-silence diagnostic on an existing local row.
@@ -618,13 +605,12 @@ impl CallHistoryRow {
         // A0W accepts incoming result 2. A0V tests the size of a map,
         // so repeated reports for one participant only contribute once.
         self.result == 2
-            || self.group.is_some()
             || has_call_link
-            || self.local.as_ref().is_some_and(|l| l.call_link.is_some())
-            || self
-                .participants
-                .first()
-                .is_some_and(|(first, _)| self.participants.iter().any(|(jid, _)| jid != first))
+            || self.group_context(
+                self.participants
+                    .first()
+                    .is_some_and(|(first, _)| self.participants.iter().any(|(id, _)| id != first)),
+            )
     }
 
     fn candidate(

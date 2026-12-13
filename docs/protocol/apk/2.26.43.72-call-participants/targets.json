@@ -1,0 +1,145 @@
+{
+  "group": {
+    "class": "LX/DxN;",
+    "file": "group.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0V",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log/participants.rs",
+      "crates/whatsapp-api/src/store/call_history.rs"
+    ]
+  },
+  "inclusive": {
+    "class": "LX/DxN;",
+    "file": "inclusive.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0f",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log/participants.rs",
+      "crates/whatsapp-api/src/store/call_history.rs"
+    ]
+  },
+  "key": {
+    "class": "LX/DxN;",
+    "file": "key.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0g",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log/participants.rs",
+      "crates/whatsapp-api/src/store/call_history.rs"
+    ]
+  },
+  "lookup": {
+    "class": "LX/DxN;",
+    "file": "lookup.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0B",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log/participants.rs",
+      "crates/whatsapp-api/src/store/call_history.rs"
+    ]
+  },
+  "result": {
+    "class": "LX/DxN;",
+    "file": "result.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0C",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log/participants.rs",
+      "crates/whatsapp-api/src/store/call_history.rs"
+    ]
+  },
+  "selected": {
+    "class": "LX/DxN;",
+    "file": "selected.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0h",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log/participants.rs",
+      "crates/whatsapp-api/src/store/call_history.rs"
+    ]
+  },
+  "small": {
+    "class": "LX/DxN;",
+    "file": "small.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0T",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log/participants.rs",
+      "crates/whatsapp-api/src/store/call_history.rs"
+    ]
+  },
+  "three": {
+    "class": "LX/DxN;",
+    "file": "three.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0e",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log/participants.rs",
+      "crates/whatsapp-api/src/store/call_history.rs"
+    ]
+  },
+  "types": {
+    "class": "LX/DxN;",
+    "file": "types.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0d",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log/participants.rs",
+      "crates/whatsapp-api/src/store/call_history.rs"
+    ]
+  },
+  "unscoped": {
+    "class": "LX/DxN;",
+    "file": "unscoped.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0U",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log/participants.rs",
+      "crates/whatsapp-api/src/store/call_history.rs"
+    ]
+  },
+  "user": {
+    "class": "LX/DxM;",
+    "file": "user.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A00",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log/participants.rs",
+      "crates/whatsapp-api/src/store/call_history.rs"
+    ]
+  }
+}

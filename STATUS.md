@@ -1,3 +1,5 @@
+**Saved group calls (2026-12-13, offline).** [Group checks](docs/protocol/call-log.md#saved-group-call-checks) use distinct normalized users, links and raw call type. First-match selection requires supplied identity resolution. Handset alias matching remains unverified.
+
 **Saved missed calls (2026-12-13, offline).** [Matched calls](docs/protocol/call-log.md#saved-missed-call-checks) distinguish offer silence, DND and disabled notification modes. Older rows preserve unknown modes. Live delivery remains unverified.
 
 **Saved call display (2026-12-13, offline).** [Matched calls](docs/protocol/call-log.md#saved-call-display-values) expose the Android display type and two participant result counts. The meaning of result 100 and live screen behavior remain unknown.

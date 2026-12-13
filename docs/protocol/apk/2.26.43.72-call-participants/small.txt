@@ -1,0 +1,24 @@
+# APK-derived structural disassembly: LX/DxN;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A0T(Z) flags=0x1 registers=3
+  # full signature: LX/DxN;->A0T()Z
+  0000..0004 op=54 iget-object v0, v2, LX/DxN;->A00:Ljava/util/Map;
+  0004..000a op=72 invoke-interface {v0}, Ljava/util/Map;->size()I
+  000a..000c op=0a move-result v1
+  000c..000e op=12 const/4 v0, #0x2
+  000e..0012 op=36 if-gt v1, v0, +0x10
+  0012..0016 op=52 iget v1, v2, LX/DxN;->A08:I
+  0016..0018 op=12 const/4 v0, #0x3
+  0018..001e op=71 invoke-static {v1, v0}, LX/2L9;->A1O(II)Z
+  001e..0020 op=0a move-result v0
+  0020..0024 op=38 if-eqz v0, +0x7
+  0024..0028 op=54 iget-object v1, v2, LX/DxN;->A0C:Lcom/whatsapp/infra/core/jid/GroupJid;
+  0028..002a op=12 const/4 v0, #0x1
+  002a..002e op=38 if-eqz v1, +0x3
+  002e..0030 op=12 const/4 v0, #0x0
+  0030..0032 op=0f return v0
+  # exception table: 0 try range(s)
+.end method

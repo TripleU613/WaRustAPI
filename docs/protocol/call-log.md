@@ -491,3 +491,32 @@ does not rewrite or suppress a saved row. The encrypted restart fixture
 checks that an incoming privacy miss with a silent ringer has false DND.
 **Unknown** are Android assertion handling, live notification delivery and
 the UI label for A0c.
+
+## Saved group call checks
+
+**Confirmed, Android 2.26.43.72.** [DxN.A0V](apk/2.26.43.72-call-participants/group.txt)
+accepts two or more distinct participant map entries, a saved call link or
+a group JID. [A0U](apk/2.26.43.72-call-participants/unscoped.txt) requires
+A0V, no group JID and a false [A0d](apk/2.26.43.72-call-participants/types.txt)
+(raw type outside 2 and 3). [A0T](apk/2.26.43.72-call-participants/small.txt)
+requires at most two keys, raw type 3 and no group JID. It does not call
+A0V. Like [A0e](apk/2.26.43.72-call-participants/three.txt), it tests A08
+before the [video display mapping](#saved-call-display-values).
+
+[A0B](apk/2.26.43.72-call-participants/lookup.txt) returns 2 on a map miss.
+[A0g](apk/2.26.43.72-call-participants/key.txt) compares the key user for
+incoming calls and delegates outgoing matches to 09F.BVC.
+[A0C](apk/2.26.43.72-call-participants/result.txt) and
+[A0h](apk/2.26.43.72-call-participants/selected.txt) both require A0V and
+a joined DxL row. Both stop at the first [participant user](apk/2.26.43.72-call-participants/user.txt)
+accepted by BVC. A0C returns that result, A0h uses
+[A0f](apk/2.26.43.72-call-participants/inclusive.txt) for 5 or 100.
+Missing prerequisites or no accepted user yield -1 and false respectively.
+
+**Offline Rust.** `events --matched-calls --json` reports group_checks
+without exposing participant identities. The saved map preserves first
+position and final result for each supplied normalized ID. The library
+takes a caller-supplied identity predicate for selected participant and
+key checks. The CLI does not infer the local user's aliases. The offer
+silence diagnostic shares the A0V group rule. **Unknown** are handset
+alias resolution and where these predicates affect live presentation.

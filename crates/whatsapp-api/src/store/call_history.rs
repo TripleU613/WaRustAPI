@@ -146,6 +146,8 @@ pub struct MatchedCallSummary {
     pub participants_result_5_or_100: usize,
     /// Saved call result and notification predicates.
     pub notification_checks: crate::model::call_log::CallNotificationChecks,
+    /// Android group checks over the saved participant map.
+    pub group_checks: crate::model::call_log::CallGroupChecks,
     /// Local offer silence reason.
     pub offer_silence_reason: i32,
     /// Android DxN.A02 check using the stored call link.
@@ -179,8 +181,8 @@ impl MatchedCallSummary {
             .read(tx, consumer, after, limit)?
             .into_iter()
             .map(|row| {
-                let (connected_participants, participants_result_5_or_100) =
-                    row.participant_result_counts();
+                let (group_checks, connected_participants, participants_result_5_or_100) =
+                    row.participant_summary();
                 let local = row.local.as_ref();
                 let extra = local.and_then(|d| d.extra.as_ref());
                 Self {
@@ -191,6 +193,7 @@ impl MatchedCallSummary {
                     display_call_type: row.display_call_type(),
                     connected_participants,
                     participants_result_5_or_100,
+                    group_checks,
                     notification_checks: row.notification_checks(),
                     offer_silence_reason: row.offer_silence_reason,
                     silence_invariant_holds: row.silence_invariant_holds(false),

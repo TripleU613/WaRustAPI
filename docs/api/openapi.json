@@ -2168,7 +2168,7 @@
       "x-cli": "events --matched-calls",
       "x-transport": ["library", "cli"],
       "x-live": false,
-      "description": "Skip view-once sources and messages later cleared, deleted, edited or revoked. Timed hosts require a positive server timestamp at or before the local clock and a deadline strictly after it. Project display type, missed call checks and participant result counts from saved local matches for ordinary call reports in journal order without exposing keys, addresses, timestamps, participant identities or local IDs. No cursor advance."
+      "description": "Skip view-once sources and messages later cleared, deleted, edited or revoked. Timed hosts require a positive server timestamp at or before the local clock and a deadline strictly after it. Project display type, group and missed call checks and participant result counts from saved local matches for ordinary call reports in journal order without exposing keys, addresses, timestamps, participant identities or local IDs. No cursor advance."
     },
     {
       "symbol": "whatsapp_api::store::call_history::CallHistoryView::read",
@@ -2190,6 +2190,34 @@
       "x-transport": ["library", "cli"],
       "x-live": false,
       "description": "Count final participant results equal to 5 and results equal to 5 or 100 by normalized identity."
+    },
+    {
+      "symbol": "whatsapp_api::model::call_log::CallHistoryRow::selected_participant_result",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "With group context and joined data return the first selected result and its membership in 5 or 100. Otherwise return -1 and false."
+    },
+    {
+      "symbol": "whatsapp_api::model::call_log::CallHistoryRow::matches_call_user",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Compare the incoming call key user or delegate an outgoing match to the supplied account predicate."
+    },
+    {
+      "symbol": "whatsapp_api::model::call_log::CallHistoryRow::participant_result",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Return the last result for a normalized user or 2 if absent."
+    },
+    {
+      "symbol": "whatsapp_api::model::call_log::CallHistoryRow::participant_summary",
+      "x-cli": "events --matched-calls --json",
+      "x-transport": ["library", "cli"],
+      "x-live": false,
+      "description": "Compute group checks and both participant counts from the normalized saved map. Uses raw call type."
     },
     {
       "symbol": "whatsapp_api::model::call_log::CallHistoryRow::notification_checks",
@@ -15407,7 +15435,7 @@
             "name": "matched-calls",
             "in": "query",
             "schema": {"type": "boolean"},
-            "description": "Skip view-once sources and messages later cleared, deleted, edited or revoked. Timed hosts require a positive server timestamp at or before the local clock and a deadline strictly after it. CLI only. Count matching ordinary call reports in the next journal page. --json emits identifier-free diagnostics including display type, missed call checks and participant result counts. Limit applies before filtering. Incompatible with --ack, --summary, --call-history, --quoted-calls and --recent-statuses."
+            "description": "Skip view-once sources and messages later cleared, deleted, edited or revoked. Timed hosts require a positive server timestamp at or before the local clock and a deadline strictly after it. CLI only. Count matching ordinary call reports in the next journal page. --json emits identifier-free diagnostics including display type, group and missed call checks and participant result counts. Limit applies before filtering. Incompatible with --ack, --summary, --call-history, --quoted-calls and --recent-statuses."
           },
           {
             "name": "recent-statuses",
@@ -15630,7 +15658,7 @@
           "x-library": [
             "whatsapp_api::store::call_history::MatchedCallSummary::read"
           ],
-          "description": "One row per ordinary match. Local result and silence codes, display type, participant entry and result counts, missed call checks, saved metadata presence, and privacy diagnostic using the stored link. Missing notification data and absent joined flags are null. No HTTP exposure.",
+          "description": "One row per ordinary match. Local result and silence codes, display type, participant entry and result counts, group and missed call checks, saved metadata presence, and privacy diagnostic using the stored link. Missing notification data and absent joined flags are null. No HTTP exposure.",
           "items": {
             "type": "object",
             "additionalProperties": false,
@@ -15647,6 +15675,7 @@
               "display_call_type",
               "connected_participants",
               "participants_result_5_or_100",
+              "group_checks",
               "notification_checks",
               "offer_silence_reason",
               "joinable_video_call",
@@ -15680,6 +15709,17 @@
               },
               "display_call_type": {"type": "integer", "description": "Video types 2 and 3 map to zero. Other types remain unchanged."},
               "connected_participants": {"type": "integer", "minimum": 0, "description": "Distinct participants with final result 5."},
+              "group_checks": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["distinct_participants", "group_call", "group_without_jid_except_types_2_3", "small_type_3_without_jid"],
+                "properties": {
+                  "distinct_participants": {"type": "integer", "minimum": 0},
+                  "group_call": {"type": "boolean", "description": "At least two distinct users, a saved link or a group JID."},
+                  "group_without_jid_except_types_2_3": {"type": "boolean", "description": "Group call without a group JID and raw type outside 2 and 3."},
+                  "small_type_3_without_jid": {"type": "boolean", "description": "At most two distinct users, raw type 3 and no group JID."}
+                }
+              },
               "notification_checks": {
                 "type": "object",
                 "additionalProperties": false,
