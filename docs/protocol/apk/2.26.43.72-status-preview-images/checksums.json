@@ -1,0 +1,34 @@
+{
+  "favicon.txt": {
+    "bytes": 4251,
+    "sha256": "3b5c476e8c97f4683459b105d2bb95ac9cad24f7309132142163f73e332985a5"
+  },
+  "icon.txt": {
+    "bytes": 591,
+    "sha256": "ffbb1343ebd636ded431cc31e8c3327eabaad5142988dc4970de61cf14bf81eb"
+  },
+  "inventory.json": {
+    "bytes": 2741,
+    "sha256": "362fcbfe5a062331bf8c4ee4c0eb6b616ee57b7a34d020c1a8b631aa9740a13a"
+  },
+  "manifest.json": {
+    "bytes": 1000,
+    "sha256": "af9eafff8b7060c2d4513d4adb98ec0d35c98c8b86dcf2b4ab47a31ae8fd25ef"
+  },
+  "set-icon.txt": {
+    "bytes": 820,
+    "sha256": "25dd00411c629445072b3fe195dd6ecc97295223f1202e102c5c350a2b3576b7"
+  },
+  "set-thumbnail.txt": {
+    "bytes": 820,
+    "sha256": "36845b81a9440525ead4abf71fc7a036f037172bcec773fae5b900d9352a802b"
+  },
+  "targets.json": {
+    "bytes": 1584,
+    "sha256": "0bd099176ce6fdb462cc52deb2254b0f0aeba5489c05749e6dea047b7dff5b91"
+  },
+  "tokens.json": {
+    "bytes": 23020,
+    "sha256": "eb23b56ce46354e68e6c09f38d69e568e8c3a7c012bc02450e15454531cb002a"
+  }
+}

@@ -148,13 +148,40 @@ pub enum StatusInviteGroupType {
     DefaultSub,
 }
 
-/// Private presentation of a link in a text status.
+/// Inert display metadata only. Presence does not authenticate an image.
+#[derive(Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+pub struct StatusPreviewImage {
+    /// Android signed width, including explicit zero.
+    pub width: Option<i32>,
+    /// Android signed height, including explicit zero.
+    pub height: Option<i32>,
+    /// Sender's key timestamp converted from seconds to milliseconds.
+    pub key_timestamp_ms: Option<i64>,
+    /// Encrypted hash field was present.
+    pub has_encrypted_hash: bool,
+    /// Media key field was present.
+    pub has_media_key: bool,
+}
+
+impl std::fmt::Debug for StatusPreviewImage {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str("StatusPreviewImage([redacted])")
+    }
+}
+
+/// Private presentation metadata for a text status.
 #[derive(Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct StatusPreview {
     /// Explicit style, including a sender-selected automatic layout.
     pub layout: Option<PreviewLayout>,
     /// Present only when the matched text is recognized in the body.
     pub link: Option<StatusLink>,
+    /// Remote thumbnail metadata, independent of the inline image.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub remote_thumbnail: Option<StatusPreviewImage>,
+    /// Separate favicon metadata.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub favicon: Option<StatusPreviewImage>,
 }
 
 /// Inert sender claims. No remote resource is resolved.

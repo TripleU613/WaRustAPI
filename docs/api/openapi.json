@@ -8264,6 +8264,19 @@
         "x-live": false,
         "description": "Optional private quoted_status for a status answer in supported text or media replies. Requires a unique matching target ID and one embedded message. Concealed content is excluded. By default incoming ownership follows the enclosing sender and synchronized outgoing replies require original fromMe and omit the participant. With settled property 36225 zero, participant reflects the quoted author and from_account uses the target direction, original fromMe and account identity match. These are private claims. The ordinary quote still names the target of the reply."
       },
+      "StatusPreviewImage": {
+        "type": "object",
+        "description": "Inert sender metadata for a nonempty path with a present hash field. No paths, hashes or media keys are exposed. No remote fetch. Presence does not establish validity.",
+        "required": ["width", "height", "key_timestamp_ms", "has_encrypted_hash", "has_media_key"],
+        "properties": {
+          "width": {"type": ["integer", "null"], "format": "int32"},
+          "height": {"type": ["integer", "null"], "format": "int32"},
+          "key_timestamp_ms": {"type": ["integer", "null"], "format": "int64", "description": "Sender seconds multiplied by 1000 with signed 64-bit wrapping."},
+          "has_encrypted_hash": {"type": "boolean"},
+          "has_media_key": {"type": "boolean"}
+        },
+        "additionalProperties": false
+      },
       "StatusPreviewMetadata": {
         "type": "object",
         "required": [
@@ -8277,6 +8290,8 @@
               "link"
             ],
             "properties": {
+              "remote_thumbnail": {"$ref": "#/components/schemas/StatusPreviewImage"},
+              "favicon": {"$ref": "#/components/schemas/StatusPreviewImage"},
               "layout": {
                 "enum": [
                   null,
@@ -8358,7 +8373,7 @@
         "x-cli": "events",
         "x-transport": "Android incoming private status events",
         "x-live": false,
-        "description": "Optional message metadata fragment on an extended text status. Layout is independent of the matched link. Matched text must occur in the body and equal the first accepted HTTP or HTTPS match. The search covers 4096 UTF-16 units and can include one immediately following slash. It remains an inert sender claim."
+        "description": "Optional message metadata fragment on an extended text status. Layout, remote_thumbnail and favicon are independent of the matched link. Absent image metadata is omitted, including on older records. Matched text must occur in the body and equal the first accepted HTTP or HTTPS match. The search covers 4096 UTF-16 units and can include one immediately following slash. It remains an inert sender claim."
       },
       "QuotedQuestionMetadata": {
         "type": "object",

@@ -153,3 +153,35 @@ an unknown integer, conflicting legacy data, absence, serialization,
 debug redaction and a body mismatch retaining the compact layout.
 **Unknown** whether Android protobuf parsing preserves an unknown
 integer's presence bit before FWj.CR9, and live display behavior.
+
+## Remote image metadata
+
+**Confirmed, Android 2.26.43.72.** [Di6.dynamicMethod](apk/2.26.43.72-status-previews/extended.txt)
+00b4..010a and 01bc describe fields 19 through 25. Field 33 carries
+[DgQ](apk/2.26.43.72-status-preview-images/favicon.txt), whose fields 1
+through 7 have the same order. Both contain a direct path, plaintext
+hash, encrypted hash, media key, timestamp, height and width.
+
+[FWj.CR9](apk/2.26.43.72-status-previews/reader.txt) 02cc..038a checks
+for a present nonempty path and a present hash. The hash presence bit
+is sufficient to reach construction. The other five fields are optional.
+The timestamp is multiplied by 1000 as a Java long. The dimensions are
+stored as ints. At 0390..045e the reader repeats these checks on the
+nested favicon. It attaches the [thumbnail](apk/2.26.43.72-status-preview-images/set-thumbnail.txt)
+under 9Lq with flag 0x20 and the [wrapped favicon](apk/2.26.43.72-status-preview-images/icon.txt)
+under [9Lp with flag 0x80](apk/2.26.43.72-status-preview-images/set-icon.txt).
+Both branches follow the layout read even after the link rejection branch.
+
+**Inferred Rust mapping.** StatusPreview.remote_thumbnail and favicon
+are independent optional StatusPreviewImage values. They expose signed
+dimensions, millisecond timestamp and presence flags for the encrypted
+hash and media key. Opaque fields are borrowed during parsing. No path,
+hash or key enters the projected metadata. No remote image is fetched.
+A repeated or malformed image field drops that descriptor. Older JSON
+omits these fields. Rust struct literals need both set to None when absent.
+
+**Verified offline.** A synthetic broadcast exercises both images after
+body mismatch, absent versus zero dimensions, signed overflow, empty
+hash presence, independent failure, duplicate fields, legacy JSON and
+spoiler exclusion. **Unknown** native duplicate handling, remote retrieval
+and actual rendering. Presence alone does not authenticate image bytes.

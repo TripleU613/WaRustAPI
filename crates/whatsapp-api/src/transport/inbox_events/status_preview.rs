@@ -1,6 +1,7 @@
 //! Android 2.26.43.72 FWj.CR9. See docs/protocol/status-previews.md.
 use crate::model::status_notification::{
     PreviewKind, PreviewLayout, StatusInviteGroupType, StatusLink, StatusPreview,
+    StatusPreviewImage,
 };
 use prost::Message;
 
@@ -68,6 +69,50 @@ fn link(ext: Extended, body: &str) -> Option<StatusLink> {
         thumbnail: ext.thumbnail.try_into().ok(),
     })
 }
+// Di6 fields 19..25 and DgQ fields 1..7 share the same order.
+// Borrow opaque bytes only to check presence. Malformed image fields
+// cannot suppress the other image or the separately decoded layout.
+fn image(mut raw: &[u8], first: u32) -> Option<StatusPreviewImage> {
+    use prost::encoding::{DecodeContext, WireType, decode_key, decode_varint, skip_field};
+    let mut present = 0u8;
+    let mut values = [None; 3];
+    while !raw.is_empty() {
+        let (tag, wire) = decode_key(&mut raw).ok()?;
+        if !(first..first + 7).contains(&tag) {
+            skip_field(wire, tag, &mut raw, DecodeContext::default()).ok()?;
+            continue;
+        }
+        let index = tag - first;
+        if present & (1 << index) != 0 {
+            return None;
+        }
+        present |= 1 << index;
+        match (index, wire) {
+            (0..=3, WireType::LengthDelimited) => {
+                let len = usize::try_from(decode_varint(&mut raw).ok()?).ok()?;
+                let (bytes, tail) = raw.split_at_checked(len)?;
+                if index == 0 && std::str::from_utf8(bytes).ok()?.is_empty() {
+                    return None;
+                }
+                raw = tail;
+            }
+            (4..=6, WireType::Varint) => {
+                values[(index - 4) as usize] = Some(decode_varint(&mut raw).ok()?)
+            }
+            _ => return None,
+        }
+    }
+    // FWj.CR9 02cc..038a and 0390..045e require path and hash
+    // presence. Java long multiplication wraps and getInt keeps low bits.
+    (present & 3 == 3).then(|| StatusPreviewImage {
+        width: values[2].map(|v| v as i32),
+        height: values[1].map(|v| v as i32),
+        key_timestamp_ms: values[0].map(|v| (v as i64).wrapping_mul(1000)),
+        has_encrypted_hash: present & 4 != 0,
+        has_media_key: present & 8 != 0,
+    })
+}
+
 pub(super) fn decode(payload: &[u8], body: &str) -> Option<Box<StatusPreview>> {
     let e = Envelope::decode(payload).ok()?;
     // FWj.CR9 027c..02cc reads layout independently of the URL match.
@@ -78,7 +123,20 @@ pub(super) fn decode(payload: &[u8], body: &str) -> Option<Box<StatusPreview>> {
         _ => PreviewLayout::Auto,
     });
     let link = link(e.extended?, body);
-    (layout.is_some() || link.is_some()).then(|| Box::new(StatusPreview { layout, link }))
+    // FWj.CR9 attaches 9Lq and 9Lp separately after the link branch.
+    let raw = super::context::field(payload, 6)?;
+    let remote_thumbnail = image(raw, 19);
+    let favicon = super::context::field(raw, 33).and_then(|icon| image(icon, 1));
+    (layout.is_some() || link.is_some() || remote_thumbnail.is_some() || favicon.is_some()).then(
+        || {
+            Box::new(StatusPreview {
+                layout,
+                link,
+                remote_thumbnail,
+                favicon,
+            })
+        },
+    )
 }
 
 #[cfg(test)]
@@ -207,6 +265,80 @@ mod tests {
             assert!(preview.link.is_none());
             assert_eq!(preview.layout, Some(PreviewLayout::Compact));
         }
+    }
+
+    #[test]
+    fn status_preview_images_are_independent_inert_and_private() {
+        use prost::encoding::{bytes, uint64};
+        let status = group_node().attr("from", "status@broadcast");
+        let wrap = |tag, data: &[u8]| {
+            let mut buf = Vec::new();
+            bytes::encode(tag, &data.to_vec(), &mut buf);
+            buf
+        };
+        let mut text = wrap(1, b"body");
+        text.extend(wrap(2, b"https://x.com"));
+        let base = text.clone();
+        text.extend(wrap(19, b"private-path"));
+        text.extend(wrap(20, b"private-hash"));
+        text.extend(wrap(21, b""));
+        text.extend(wrap(22, b"private-key"));
+        uint64::encode(23, &7, &mut text);
+        uint64::encode(24, &0, &mut text);
+        uint64::encode(25, &u64::from(u32::MAX), &mut text);
+        let mut icon = wrap(1, b"icon-path");
+        icon.extend(wrap(2, b""));
+        uint64::encode(5, &(i64::MAX as u64), &mut icon);
+        uint64::encode(6, &20, &mut icon);
+        let mut both = text.clone();
+        both.extend(wrap(33, &icon));
+        let SyncEvent::NewMessage(m) = event(b"fixture", &status, &wrap(6, &both)) else {
+            panic!()
+        };
+        let p = m.status_preview.unwrap();
+        assert!(p.link.is_none() && p.layout.is_none());
+        let thumb = p.remote_thumbnail.unwrap();
+        assert_eq!(
+            (thumb.width, thumb.height, thumb.key_timestamp_ms),
+            (Some(-1), Some(0), Some(7000))
+        );
+        assert!(thumb.has_media_key && thumb.has_encrypted_hash);
+        let fav = p.favicon.unwrap();
+        assert_eq!(
+            (fav.width, fav.height, fav.key_timestamp_ms),
+            (None, Some(20), Some(-1000))
+        );
+        assert!(!fav.has_media_key && !fav.has_encrypted_hash);
+        let json = serde_json::to_string(&p).unwrap();
+        assert!(!json.contains("private") && !json.contains("icon-path"));
+        assert_eq!(
+            serde_json::from_str::<Box<StatusPreview>>(&json).unwrap(),
+            p
+        );
+        assert_eq!(format!("{fav:?}"), "StatusPreviewImage([redacted])");
+        let old = r#"{"layout":"Auto","link":null}"#;
+        assert_eq!(
+            serde_json::to_string(&serde_json::from_str::<StatusPreview>(old).unwrap()).unwrap(),
+            old
+        );
+        for bad in [
+            wrap(19, b"a"),
+            wrap(20, b"b"),
+            [wrap(19, b""), wrap(20, b"b")].concat(),
+            [text.clone(), wrap(20, b"duplicate")].concat(),
+        ] {
+            let raw = wrap(6, &[base.clone(), bad, wrap(33, &icon)].concat());
+            let p = decode(&raw, "body").unwrap();
+            assert!(p.remote_thumbnail.is_none() && p.favicon.is_some());
+        }
+        let raw = wrap(6, &[text, wrap(33, b"\x0a\x08x")].concat());
+        let p = decode(&raw, "body").unwrap();
+        assert!(p.remote_thumbnail.is_some() && p.favicon.is_none());
+        both.extend(wrap(17, b"\xc8\x04\x01"));
+        let SyncEvent::NewMessage(m) = event(b"fixture", &status, &wrap(6, &both)) else {
+            panic!()
+        };
+        assert!(matches!(m.content, MessageContent::Spoiler(_)) && m.status_preview.is_none());
     }
 
     #[test]

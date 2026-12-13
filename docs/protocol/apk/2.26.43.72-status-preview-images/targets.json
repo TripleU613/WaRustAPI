@@ -1,0 +1,54 @@
+{
+  "favicon": {
+    "class": "LX/DgQ;",
+    "file": "favicon.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "dynamicMethod",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/status_preview.rs",
+      "crates/whatsapp-api/src/model/status_notification.rs"
+    ]
+  },
+  "icon": {
+    "class": "LX/9Lp;",
+    "file": "icon.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "<init>",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/status_preview.rs",
+      "crates/whatsapp-api/src/model/status_notification.rs"
+    ]
+  },
+  "set-icon": {
+    "class": "LX/A31;",
+    "file": "set-icon.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A01",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/status_preview.rs",
+      "crates/whatsapp-api/src/model/status_notification.rs"
+    ]
+  },
+  "set-thumbnail": {
+    "class": "LX/A30;",
+    "file": "set-thumbnail.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A01",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/status_preview.rs",
+      "crates/whatsapp-api/src/model/status_notification.rs"
+    ]
+  }
+}
