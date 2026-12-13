@@ -824,6 +824,128 @@ mod tests {
         assert_eq!(tally(&db, 0).voters, 0);
         assert!(tally(&db, 0).counts.is_empty());
         assert_eq!(tally(&db, 1).counts["A"], 1);
+        // The still-newer unresolved vote at t=10 survives the t=9 withdrawal.
+        let mut late = Envelope::decode(response(false, Some(OTHER)).as_slice()).unwrap();
+        late.addition
+            .as_mut()
+            .unwrap()
+            .choice
+            .as_mut()
+            .unwrap()
+            .name = "unknown".into();
+        let late_node = group_node()
+            .attr("id", "LATE")
+            .attr("participant", other.clone());
+        db.write(|tx| publish(tx, b"late", &late_node, &late.encode_to_vec()))
+            .unwrap();
+        assert_eq!(tally(&db, 0).counts["unknown"], 1);
+        assert_eq!(tally(&db, 1).counts["A"], 1);
+    }
+
+    #[test]
+    fn pending_vote_resolves_atomically_after_all_choices_arrive() {
+        use crate::{
+            model::{
+                ids::{ChatId, MessageId},
+                message::{MessageKey, MessageRef},
+            },
+            store::poll::DirectPollTally,
+            transport::polls,
+        };
+        for superseded in [false, true] {
+            let dir = tempfile::tempdir().unwrap();
+            let db = store(&dir);
+            let peer = Jid::parse(PEER).unwrap();
+            let target = MessageRef {
+                key: MessageKey {
+                    chat: ChatId::from_jid(&peer).unwrap(),
+                    sender: None,
+                    direction: Direction::Outgoing,
+                    id: MessageId::new("EVENT").unwrap(),
+                },
+            };
+            let mut creation = parent();
+            let bound = creation.iter().position(|v| *v == 0x20).unwrap();
+            creation[bound + 1] = 0;
+            let mut ctx = vec![];
+            prost::encoding::bytes::encode(3, &vec![5u8; 32], &mut ctx);
+            prost::encoding::bytes::encode(35, &ctx, &mut creation);
+            let cast = |tx: &mut WriteTx<'_>, id: u8, time: i64, labels: &[&str]| -> Result<()> {
+                let labels: Vec<_> = labels.iter().map(|s| s.to_string()).collect();
+                let encrypted =
+                    polls::encrypt_vote(&[5; 32], "EVENT", &peer, &peer, &labels, [id; 12])?;
+                let body = polls::vote_payload(&peer, &target, encrypted, time);
+                let name = format!("VOTE{id}");
+                assert!(publish(
+                    tx,
+                    format!("received:{PEER}:{name}").as_bytes(),
+                    &node().attr("id", name.as_str()),
+                    &body
+                )?);
+                Ok(())
+            };
+            let add = |tx: &mut WriteTx<'_>, name: &str| -> Result<()> {
+                let mut raw = Envelope::decode(response(true, None).as_slice()).unwrap();
+                raw.addition.as_mut().unwrap().choice.as_mut().unwrap().name = name.into();
+                assert!(publish(
+                    tx,
+                    name.as_bytes(),
+                    &node().attr("id", name),
+                    &raw.encode_to_vec()
+                )?);
+                Ok(())
+            };
+            let tally = |db: &ProtocolStore| {
+                db.read(|tx| {
+                    DirectPollTally::read(tx, &target.key.chat, Direction::Incoming, &target.key.id)
+                })
+                .unwrap()
+                .unwrap()
+            };
+            db.write(|tx| {
+                tx.put_json(
+                    Table::Checkpoints,
+                    format!("received:{PEER}:EVENT").as_bytes(),
+                    1,
+                    &serde_json::json!({"status":"decrypted","protobuf":creation}),
+                )?;
+                cast(tx, 1, 1, &["A"])?;
+                cast(tx, 2, 5, &["B", "C", "D"])?;
+                cast(tx, 3, 4, &["C"])?;
+                add(tx, "C")?;
+                if superseded {
+                    cast(tx, 4, 5, &[])?;
+                }
+                Ok(())
+            })
+            .unwrap();
+            drop(db);
+            let db = store(&dir);
+            let before = tally(&db);
+            assert_eq!(before.voters, usize::from(!superseded));
+            if !superseded {
+                assert_eq!(before.counts["A"], 1);
+            }
+            let head = db.journal_head().unwrap();
+            let aborted: Result<()> = db.write(|tx| {
+                add(tx, "D")?;
+                Err(crate::Error::Cancelled)
+            });
+            assert!(aborted.is_err());
+            assert_eq!(tally(&db), before);
+            db.write(|tx| add(tx, "D")).unwrap();
+            assert_eq!(db.journal_head().unwrap().0, head.0 + 1);
+            let after = tally(&db);
+            if superseded {
+                assert!(after.counts.is_empty());
+            } else {
+                assert_eq!(after.voters, 1);
+                assert_eq!(after.counts.len(), 3);
+                for label in ["B", "C", "D"] {
+                    assert_eq!(after.counts[label], 1);
+                }
+            }
+        }
     }
 
     #[test]
@@ -928,7 +1050,7 @@ mod tests {
                 &[],
             )?
             .unwrap();
-            DirectPollTally::record(tx, &event, &payload, true)
+            crate::store::poll::record_ballot(tx, &event, &payload, true)
         })
         .unwrap();
         drop(db);

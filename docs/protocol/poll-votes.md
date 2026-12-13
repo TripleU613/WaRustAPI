@@ -275,8 +275,7 @@ The checkpoint key binds account generation, chat, creator and poll ID.
 
 **Offline tested** a direct text vote after store reopen counts the exact
 label with surrounding spaces. Its trimmed spelling and opaque hash stay
-unresolved. **Unknown** live behavior, late reconciliation of votes received
-before the proposal and correction of existing totals after eviction.
+unresolved. See [pending ballots](#pending-ballots) for late arrivals. **Unknown** live behavior and correction of existing totals after eviction.
 
 ## Selection validation
 
@@ -343,3 +342,27 @@ same label, replacement from a different device, stale and unresolved votes,
 rollback, withdrawal, restart and stale redelivery after withdrawal.
 **Unknown** live behavior and native alias resolution. Distinct PN and LID
 identities stay separate. Counts cover newly projected votes only.
+
+## Pending ballots
+
+**Confirmed** Android 2.26.43.72 [Exp.A00](apk/2.26.43.72-poll-choice-lookup/vote-resolve.txt)
+006a..0086 returns a missing hash. [0ft.A04](apk/2.26.43.72-poll-ballots/vote-order.txt)
+0252..0356 updates an existing dependency or calls
+[0ft.A00](apk/2.26.43.72-poll-pending/park.txt) to park the vote.
+At 022c..02b0 the latter looks up the parent and voter and skips an older
+sender timestamp. [Eqw.A00](apk/2.26.43.72-poll-pending/row.txt) writes the
+dependency, checks 32-byte hashes at 010c and stores selected_option_hashes
+and sender_timestamp_ms at 0186..01a0.
+
+**Inferred local policy** retain one encrypted pending selection per voter
+on received parents. Store all hashes together. An accepted option causes
+a fresh lookup against all surviving choices in that transaction. Only a
+complete match updates the tally. The original event retains its unresolved
+hashes. A complete ballot at the same or later time cancels the pending
+selection, including on withdrawal. Older complete ballots can still
+update the visible tally until a newer pending ballot resolves.
+
+**Offline tested** multiple dependencies, a stale pending vote, same-time
+withdrawal, group creator isolation, restart and atomic rollback.
+**Unknown** native wake-up scheduling, expiry, edit dependencies and live
+delivery ordering. No backfill of previously published votes is performed.

@@ -2200,8 +2200,7 @@ pub(super) fn publish(
             return Ok(false);
         }
     }
-    crate::store::poll::DirectPollTally::record(tx, &projected, payload, false)?;
-    crate::store::poll::GroupPollTally::record(tx, &projected, payload)?;
+    crate::store::poll::record_ballot(tx, &projected, payload, false)?;
     let envelope = tx.append_event(projected)?;
     if let Some(parent) = proposal_parent.flatten() {
         crate::store::poll::PollCheckpoint::accept_inbox(tx, &envelope, &parent)?;
@@ -3788,7 +3787,9 @@ mod tests {
                     if let Some(event) = own_vote {
                         use crate::store::poll::DirectPollTally;
                         store
-                            .write(|tx| DirectPollTally::record(tx, &event, &payload, true))
+                            .write(|tx| {
+                                crate::store::poll::record_ballot(tx, &event, &payload, true)
+                            })
                             .unwrap();
                         let tally = store
                             .read(|tx| {

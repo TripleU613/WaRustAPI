@@ -697,7 +697,7 @@ pub(super) async fn process(
             "status":"decrypted", "source":source, "protobuf":&*received.plaintext,
             "capture":capture, "route":route_bytes, "received_at":crate::model::time::Timestamp::now()
         }))?;
-        crate::store::poll::DirectPollTally::record(tx,&event,&payload,true)?;
+        crate::store::poll::record_ballot(tx,&event,&payload,true)?;
         publish(tx, key.as_bytes(), event)?;
         Ok(IncomingResult::Decrypted)
     })

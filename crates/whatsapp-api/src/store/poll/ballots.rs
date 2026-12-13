@@ -81,37 +81,14 @@ impl DirectPollTally {
         feature = "experimental-noise",
         feature = "experimental-transport"
     ))]
-    pub(crate) fn record(
+    fn apply(
         tx: &mut crate::store::WriteTx<'_>,
-        event: &crate::sync::SyncEvent,
-        payload: &[u8],
+        parent: &MessageKey,
         own: bool,
+        time_ms: i64,
+        selected: &[String],
     ) -> Result<()> {
-        use crate::{model::message::MessageChange, sync::SyncEvent, transport::polls};
-        let SyncEvent::MessageUpdated(update) = event else {
-            return Ok(());
-        };
-        let MessageChange::PollVote {
-            selected,
-            unresolved,
-            ..
-        } = &update.change
-        else {
-            return Ok(());
-        };
-        if !matches!(&update.key.chat, ChatId::Direct(_)) || !unresolved.is_empty() {
-            return Ok(());
-        }
-        let Some(time_ms) = polls::vote_key_fields(payload).and_then(|v| v.sender_timestamp_ms)
-        else {
-            return Ok(());
-        };
-        let k = key(
-            tx.generation(),
-            &update.key.chat,
-            update.key.direction,
-            &update.key.id,
-        )?;
+        let k = key(tx.generation(), &parent.chat, parent.direction, &parent.id)?;
         let mut ballots = tx
             .get_json::<Ballots>(Table::Inbox, &k, 1)?
             .unwrap_or_default();
@@ -181,34 +158,18 @@ impl GroupPollTally {
         feature = "experimental-noise",
         feature = "experimental-transport"
     ))]
-    pub(crate) fn record(
+    fn apply(
         tx: &mut crate::store::WriteTx<'_>,
-        event: &crate::sync::SyncEvent,
-        payload: &[u8],
+        parent: &MessageKey,
+        by: &crate::model::ids::ContactId,
+        time_ms: i64,
+        selected: &[String],
     ) -> Result<()> {
-        use crate::{Error, model::message::MessageChange, sync::SyncEvent, transport::polls};
-        let SyncEvent::MessageUpdated(update) = event else {
+        use crate::Error;
+        let Some(scope) = Self::scope(tx.generation(), parent)? else {
             return Ok(());
         };
-        let MessageChange::PollVote {
-            by,
-            selected,
-            unresolved,
-        } = &update.change
-        else {
-            return Ok(());
-        };
-        if !unresolved.is_empty() {
-            return Ok(());
-        }
-        let Some(scope) = Self::scope(tx.generation(), &update.key)? else {
-            return Ok(());
-        };
-        let Some(time_ms) = polls::vote_key_fields(payload).and_then(|k| k.sender_timestamp_ms)
-        else {
-            return Ok(());
-        };
-        let voter = to_json(&("group-ballot-v1", &scope, &by.contact))?;
+        let voter = to_json(&("group-ballot-v1", &scope, by))?;
         let prior = tx.get_json::<Ballot>(Table::Inbox, &voter, 1)?;
         // 2.26.43.72 0ft.A04 00da..0100 rejects strictly older votes.
         if prior.as_ref().is_some_and(|b| b.time_ms > time_ms) {
@@ -247,3 +208,16 @@ impl GroupPollTally {
         tx.put_json(Table::Inbox, &scope, 1, &totals)
     }
 }
+
+#[cfg(all(
+    feature = "experimental-signal-crypto",
+    feature = "experimental-noise",
+    feature = "experimental-transport"
+))]
+mod pending;
+#[cfg(all(
+    feature = "experimental-signal-crypto",
+    feature = "experimental-noise",
+    feature = "experimental-transport"
+))]
+pub(crate) use pending::{reconcile, record};

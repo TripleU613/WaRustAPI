@@ -1,0 +1,24 @@
+{
+  "park": {
+    "class": "LX/0ft;",
+    "file": "park.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A00",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/store/poll/ballots.rs"
+    ]
+  },
+  "row": {
+    "class": "LX/Eqw;",
+    "file": "row.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A00",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/store/poll/ballots.rs"
+    ]
+  }
+}

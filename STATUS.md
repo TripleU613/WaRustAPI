@@ -1,3 +1,5 @@
+**Late poll choices (2026-12-13, offline).** Accepted additions now resolve pending direct and group ballots once every selected hash matches. The original journal entries stay unchanged. [Evidence](docs/protocol/poll-votes.md#pending-ballots)
+
 **Group poll totals (2026-12-13, offline).** Received group polls now retain the latest complete ballot per voter across devices and restarts. Counts and journal events commit together. [Evidence](docs/protocol/poll-votes.md#group-ballot-totals)
 
 **Incoming group votes (2026-12-13, offline).** A received group text poll can now produce vote updates with the original author and voting device kept separate. [Evidence](docs/protocol/poll-votes.md#incoming-group-votes)

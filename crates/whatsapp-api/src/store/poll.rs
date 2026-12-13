@@ -1,5 +1,11 @@
 //! Transactional poll option reconciliation on supplied Android message rows.
 mod ballots;
+#[cfg(all(
+    feature = "experimental-signal-crypto",
+    feature = "experimental-noise",
+    feature = "experimental-transport"
+))]
+pub(crate) use ballots::record as record_ballot;
 pub use ballots::{DirectPollTally, GroupPollTally};
 mod inbox;
 mod incoming;

@@ -1761,14 +1761,14 @@
       "x-cli": null,
       "x-transport": ["library"],
       "x-live": false,
-      "description": "Read locally observed group vote totals using the incoming parent MessageKey from a PollVote event. Scoped by account generation, group, author contact and message ID. None means an unsupported key or no complete ballot. voters counts active user identities and counts maps exact private labels to positive counts. Replacements and withdrawals use sender time across devices of each exact voter identity. No historical backfill or PN/LID merging."
+      "description": "Read locally observed group vote totals using the incoming parent MessageKey from a PollVote event. Scoped by account generation, group, author contact and message ID. None means an unsupported key or no complete ballot. voters counts active user identities and counts maps exact private labels to positive counts. Replacements and withdrawals use sender time across devices of each exact voter identity. Newly accepted choices reconcile pending ballots when all selected hashes match. No historical backfill or PN/LID merging."
     },
     {
       "symbol": "whatsapp_api::store::poll::DirectPollTally::read",
       "x-cli": null,
       "x-transport": ["library"],
       "x-live": false,
-      "description": "Read locally observed direct poll votes by chat, parent direction and poll ID. None means no resolved ballot was stored. voters counts nonempty ballots and counts maps exact private labels to voter counts. Peer and own-device updates replace prior choices by sender timestamp. Received addable text polls include accepted additions available when each vote arrives. Earlier unresolved votes are not replayed. Invalid selections leave the previous tally unchanged. Synchronized votes on received timed polls require a valid stanza time at or before the deadline."
+      "description": "Read locally observed direct poll votes by chat, parent direction and poll ID. None means no resolved ballot was stored. voters counts nonempty ballots and counts maps exact private labels to voter counts. Peer and own-device updates replace prior choices by sender timestamp. Received addable text polls include accepted additions available when each vote arrives. Accepted additions can resolve pending received-parent ballots once all choices match without re-emitting the vote. Invalid selections leave the previous tally unchanged. Synchronized votes on received timed polls require a valid stanza time at or before the deadline."
     },
     {
       "symbol": "whatsapp_api::store::poll::PollCheckpoint::read_inbox",
