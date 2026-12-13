@@ -657,13 +657,21 @@ mod tests {
         assert!(actions::record_reply(&store, &reply).unwrap());
         drop(store);
         let store = open(&path);
+        input.request_id = Some("fixture-request".into());
         let current = preview(&store, &input);
+        assert!(current.request.is_none());
         assert_eq!(current.capacity_source, Some(Source::SavedProperty));
         assert_eq!(current.capacity, Some([2, 3]));
         assert_eq!(current.decision, SuggestionDecision::Confirm);
         assert_eq!(current.remaining, Some(1));
         input.capacity = Some([1, 7]);
         let manual = preview(&store, &input);
+        let req = manual.request.as_ref().unwrap();
+        assert_eq!(
+            req.frame_hex,
+            preview(&store, &input).request.unwrap().frame_hex
+        );
+        assert!(!format!("{manual:?}").contains(&req.frame_hex));
         assert_eq!(manual.capacity_source, Some(Source::Override));
         assert_eq!(manual.decision, SuggestionDecision::Selected);
         input.capacity = None;

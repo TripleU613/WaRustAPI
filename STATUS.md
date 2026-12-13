@@ -1,3 +1,5 @@
+**Suggestion action request fixtures (2026-12-13, offline).** `group suggestions <PARENT> --bulk-preview` accepts an optional `request_id` to encode selected actions. JSON exposes private frame bytes. No dispatch. [Evidence](docs/protocol/groups.md#suggestion-action-request-fixtures).
+
 **Suggestion reply identity fields (2026-12-13, offline).** Bulk preview JSON exposes optional phone and username attributes by matched target index. Plain output and debug traces omit them. [Evidence](docs/protocol/groups.md#optional-suggestion-reply-identities)
 
 **Suggestion action IQ results (2026-12-13, offline).** Bulk previews accept a binary IQ payload and expected ID. Recognized per-group errors feed the pending and final UI states. [Evidence and correlation limits](docs/protocol/groups.md#binary-suggestion-action-results)

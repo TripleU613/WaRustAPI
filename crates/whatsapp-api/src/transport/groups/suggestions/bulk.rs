@@ -1,7 +1,9 @@
 //! Android 2.26.43.72 management bulk selection and local dispatch decisions.
 mod reply;
+mod request;
 use super::{Jid, ProtocolStore, Result, SuggestionManagement, invalid, management_in};
 pub use reply::SuggestionIdentity;
+pub use request::SuggestionRequest;
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeMap;
 
@@ -33,6 +35,8 @@ pub struct SuggestionBulkInput {
     /// A06 state overrides by group. Missing entries start at zero.
     #[serde(default)]
     pub row_states: BTreeMap<String, i32>,
+    /// Optional offline request fixture ID. No ID is generated or reserved.
+    pub request_id: Option<String>,
     /// Optional simulated job completion, applied only after selection.
     pub simulated_result: Option<SuggestionResult>,
 }
@@ -260,6 +264,8 @@ pub struct SuggestionBulkPreview {
     pub remaining: Option<i32>,
     /// Ordered selection, empty unless selected.
     pub targets: Vec<SuggestionTarget>,
+    /// Private comparison payload if an ID was supplied and selection succeeded.
+    pub request: Option<SuggestionRequest>,
     /// Local UI projection when a simulated result accompanied a selection.
     pub updates: Option<SuggestionUpdates>,
 }
@@ -275,7 +281,23 @@ pub fn preview_suggestion_bulk(
         let Some(view) = management_in(tx, parent)? else {
             return Ok(None);
         };
-        evaluate_with(view, input, || saved_capacity(tx, parent)).map(Some)
+        let mut preview = evaluate_with(view, input, || saved_capacity(tx, parent))?;
+        if let Some(id) = input.request_id.as_deref()
+            && preview.decision == SuggestionDecision::Selected
+        {
+            if let Some(SuggestionResult::Iq { expected_id, .. }) = &input.simulated_result
+                && expected_id != id
+            {
+                return Err(invalid("suggestion request and reply IDs differ"));
+            }
+            preview.request = Some(request::encode(
+                parent,
+                id,
+                preview.action,
+                &preview.targets,
+            )?);
+        }
+        Ok(Some(preview))
     })
 }
 
@@ -302,6 +324,7 @@ fn evaluate_with(
         capacity_source: None,
         remaining: None,
         targets: Vec::new(),
+        request: None,
         updates: None,
     };
     if rows.is_empty() {
@@ -473,6 +496,7 @@ mod tests {
             confirmed: false,
             row_states: BTreeMap::new(),
             simulated_result: None,
+            request_id: None,
         };
         assert!(evaluate(view(true), &i).is_err());
         i.capacity = Some([2, 5]);

@@ -1,0 +1,446 @@
+# APK-derived structural disassembly: LX/Dyu;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method <init>(VI) flags=0x10001 registers=5
+  # full signature: LX/Dyu;-><init>(I)V
+  0000..0004 op=59 iput v4, v3, LX/Dyu;->$t:I
+  0004..000a op=2c sparse-switch v4, payload@0xa8, cases=[1:@0x2a, 6:@0x92, 7:@0x98, 15:@0x56, 16:@0x62, 17:@0x6e, 18:@0x7a, 26:@0x86, 29:@0x86], default@0xa
+  000a..0010 op=70 invoke-direct {v3}, Ljava/lang/Object;-><init>()V
+  0010..0014 op=1a const-string v0, "announcement"
+  0014..001a op=71 invoke-static {v0}, LX/B1w;->A0a(Ljava/lang/String;)LX/0Tj;
+  001a..001c op=0c move-result-object v0
+  001c..0022 op=6e invoke-virtual {v0}, LX/0Tj;->A01()LX/0Tp;
+  0022..0024 op=0c move-result-object v0
+  0024..0028 op=5b iput-object v0, v3, LX/Dyu;->A00:Ljava/lang/Object;
+  0028..002a op=0e return-void
+  002a..0030 op=70 invoke-direct {v3}, Ljava/lang/Object;-><init>()V
+  0030..0034 op=1a const-string v0, "additional_notice"
+  0034..003a op=71 invoke-static {v0}, LX/B1w;->A0a(Ljava/lang/String;)LX/0Tj;
+  003a..003c op=0c move-result-object v2
+  003c..0040 op=1a const-string v1, "notice"
+  0040..0046 op=1b const-string/jumbo v0, "us_pay_tos"
+  0046..004c op=71 invoke-static {v2, v1, v0}, LX/B1y;->A1J(LX/0Tj;Ljava/lang/String;Ljava/lang/String;)V
+  004c..0052 op=6e invoke-virtual {v2}, LX/0Tj;->A01()LX/0Tp;
+  0052..0054 op=0c move-result-object v0
+  0054..0056 op=28 goto -0x18
+  0056..005c op=70 invoke-direct {v3}, Ljava/lang/Object;-><init>()V
+  005c..0060 op=1a const-string v0, "allow_admin_reports"
+  0060..0062 op=28 goto -0x26
+  0062..0068 op=70 invoke-direct {v3}, Ljava/lang/Object;-><init>()V
+  0068..006c op=1a const-string v0, "allow_non_admin_sub_group_creation"
+  006c..006e op=28 goto -0x2c
+  006e..0074 op=70 invoke-direct {v3}, Ljava/lang/Object;-><init>()V
+  0074..0078 op=1a const-string v0, "not_allow_admin_reports"
+  0078..007a op=28 goto -0x32
+  007a..0080 op=70 invoke-direct {v3}, Ljava/lang/Object;-><init>()V
+  0080..0084 op=1a const-string v0, "not_allow_non_admin_sub_group_creation"
+  0084..0086 op=28 goto -0x38
+  0086..008c op=70 invoke-direct {v3}, Ljava/lang/Object;-><init>()V
+  008c..0090 op=1a const-string v0, "hidden_group"
+  0090..0092 op=28 goto -0x3e
+  0092..0094 op=12 const/4 v1, #0x0
+  0094..0096 op=12 const/4 v0, #0x6
+  0096..0098 op=28 goto +0x3
+  0098..009a op=12 const/4 v1, #0x0
+  009a..009c op=12 const/4 v0, #0x7
+  009c..00a0 op=59 iput v0, v3, LX/Dyu;->$t:I
+  00a0..00a6 op=70 invoke-direct {v3, v1, v0}, LX/Dyu;-><init>(LX/Dz0;I)V
+  00a6..00a8 op=0e return-void
+  00a8..00f4 op=00 sparse-switch-payload size=9
+  # exception table: 0 try range(s)
+.end method
+
+.method <init>(VJI) flags=0x10001 registers=12
+  # full signature: LX/Dyu;-><init>(JI)V
+  0000..0004 op=59 iput v11, v8, LX/Dyu;->$t:I
+  0004..000a op=70 invoke-direct {v8}, Ljava/lang/Object;-><init>()V
+  000a..000e op=1a const-string v0, "integrator"
+  000e..0014 op=71 invoke-static {v0}, LX/B1w;->A0a(Ljava/lang/String;)LX/0Tj;
+  0014..0016 op=0c move-result-object v1
+  0016..001c op=71 invoke-static {v9, v10}, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
+  001c..001e op=0c move-result-object v2
+  001e..0022 op=16 const-wide/16 v3, #0x1
+  0022..0026 op=16 const-wide/16 v5, #0x3e7
+  0026..0028 op=12 const/4 v7, #0x0
+  0028..002e op=77 invoke-static/range {v2..v7}, LX/0Tk;->A05(Ljava/lang/Long;JJZ)Z
+  002e..0030 op=0a move-result v0
+  0030..0034 op=38 if-eqz v0, +0x7
+  0034..0038 op=1a const-string v0, "id"
+  0038..003e op=71 invoke-static {v1, v0, v9, v10}, LX/B1y;->A1I(LX/0Tj;Ljava/lang/String;J)V
+  003e..0044 op=6e invoke-virtual {v1}, LX/0Tj;->A01()LX/0Tp;
+  0044..0046 op=0c move-result-object v0
+  0046..004a op=5b iput-object v0, v8, LX/Dyu;->A00:Ljava/lang/Object;
+  004a..004c op=0e return-void
+  # exception table: 0 try range(s)
+.end method
+
+.method <init>(VJL) flags=0x10001 registers=12
+  # full signature: LX/Dyu;-><init>(JLjava/lang/String;)V
+  0000..0004 op=13 const/16 v0, #0x8
+  0004..0008 op=59 iput v0, v8, LX/Dyu;->$t:I
+  0008..000a op=12 const/4 v7, #0x0
+  000a..0010 op=71 invoke-static {v11, v7}, LX/00l;->A09(Ljava/lang/Object;I)V
+  0010..0016 op=70 invoke-direct {v8}, Ljava/lang/Object;-><init>()V
+  0016..001c op=1b const-string/jumbo v0, "user"
+  001c..0022 op=71 invoke-static {v0}, LX/B1w;->A0a(Ljava/lang/String;)LX/0Tj;
+  0022..0024 op=0c move-result-object v1
+  0024..0028 op=16 const-wide/16 v3, #0x1
+  0028..002e op=71 invoke-static {v11, v3, v4, v7}, LX/B20;->A1Y(Ljava/lang/String;JZ)Z
+  002e..0030 op=0a move-result v0
+  0030..0034 op=38 if-eqz v0, +0x7
+  0034..0038 op=1a const-string v0, "external_id"
+  0038..003e op=71 invoke-static {v1, v0, v11}, LX/B1y;->A1J(LX/0Tj;Ljava/lang/String;Ljava/lang/String;)V
+  003e..0044 op=71 invoke-static {v9, v10}, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
+  0044..0046 op=0c move-result-object v2
+  0046..004a op=16 const-wide/16 v5, #0x3e7
+  004a..0050 op=77 invoke-static/range {v2..v7}, LX/0Tk;->A05(Ljava/lang/Long;JJZ)Z
+  0050..0052 op=0a move-result v0
+  0052..0056 op=38 if-eqz v0, +0x7
+  0056..005a op=1a const-string v0, "integrator_id"
+  005a..0060 op=71 invoke-static {v1, v0, v9, v10}, LX/B1y;->A1I(LX/0Tj;Ljava/lang/String;J)V
+  0060..0066 op=6e invoke-virtual {v1}, LX/0Tj;->A01()LX/0Tp;
+  0066..0068 op=0c move-result-object v0
+  0068..006c op=5b iput-object v0, v8, LX/Dyu;->A00:Ljava/lang/Object;
+  006c..006e op=0e return-void
+  # exception table: 0 try range(s)
+.end method
+
+.method <init>(VLI) flags=0x10001 registers=5
+  # full signature: LX/Dyu;-><init>(LX/1bc;I)V
+  0000..0004 op=59 iput v4, v2, LX/Dyu;->$t:I
+  0004..0008 op=1a const-string v1, "jid"
+  0008..000a op=12 const/4 v0, #0x0
+  000a..0010 op=71 invoke-static {v3, v0}, LX/00l;->A09(Ljava/lang/Object;I)V
+  0010..0014 op=d9 rsub-int/lit8 v4, v4, #0xb
+  0014..0018 op=38 if-eqz v4, +0x15
+  0018..001e op=70 invoke-direct {v2}, Ljava/lang/Object;-><init>()V
+  001e..0022 op=1a const-string v0, "sub_group_suggestion"
+  0022..0028 op=71 invoke-static {v0}, LX/B1w;->A0a(Ljava/lang/String;)LX/0Tj;
+  0028..002a op=0c move-result-object v0
+  002a..0030 op=71 invoke-static {v3, v0, v1}, LX/B1y;->A1F(Lcom/whatsapp/infra/core/jid/Jid;LX/0Tj;Ljava/lang/String;)V
+  0030..0036 op=6e invoke-virtual {v0}, LX/0Tj;->A01()LX/0Tp;
+  0036..0038 op=0c move-result-object v0
+  0038..003c op=5b iput-object v0, v2, LX/Dyu;->A00:Ljava/lang/Object;
+  003c..003e op=0e return-void
+  003e..0044 op=70 invoke-direct {v2}, Ljava/lang/Object;-><init>()V
+  0044..0048 op=1a const-string v0, "group"
+  0048..004a op=28 goto -0x13
+  # exception table: 0 try range(s)
+.end method
+
+.method <init>(VLL) flags=0x10001 registers=5
+  # full signature: LX/Dyu;-><init>(LX/1bc;LX/Dyu;)V
+  0000..0004 op=13 const/16 v0, #0x19
+  0004..0008 op=59 iput v0, v2, LX/Dyu;->$t:I
+  0008..000c op=1a const-string v1, "jid"
+  000c..000e op=12 const/4 v0, #0x0
+  000e..0014 op=71 invoke-static {v3, v0}, LX/00l;->A09(Ljava/lang/Object;I)V
+  0014..001a op=70 invoke-direct {v2}, Ljava/lang/Object;-><init>()V
+  001a..001e op=1a const-string v0, "group"
+  001e..0024 op=71 invoke-static {v0}, LX/B1w;->A0a(Ljava/lang/String;)LX/0Tj;
+  0024..0026 op=0c move-result-object v0
+  0026..002c op=71 invoke-static {v3, v0, v1}, LX/B1y;->A1F(Lcom/whatsapp/infra/core/jid/Jid;LX/0Tj;Ljava/lang/String;)V
+  002c..0032 op=71 invoke-static {v0, v4}, LX/DBf;->A1C(LX/0Tj;LX/Dyu;)V
+  0032..0038 op=6e invoke-virtual {v0}, LX/0Tj;->A01()LX/0Tp;
+  0038..003a op=0c move-result-object v0
+  003a..003e op=5b iput-object v0, v2, LX/Dyu;->A00:Ljava/lang/Object;
+  003e..0040 op=0e return-void
+  # exception table: 0 try range(s)
+.end method
+
+.method <init>(VLLI) flags=0x10001 registers=7
+  # full signature: LX/Dyu;-><init>(LX/1bc;Lcom/whatsapp/infra/core/jid/UserJid;I)V
+  0000..0004 op=59 iput v6, v3, LX/Dyu;->$t:I
+  0004..0008 op=d9 rsub-int/lit8 v6, v6, #0x14
+  0008..000c op=38 if-eqz v6, +0x20
+  000c..0010 op=13 const/16 v0, #0x18
+  0010..0014 op=59 iput v0, v3, LX/Dyu;->$t:I
+  0014..0018 op=1a const-string v2, "creator"
+  0018..001c op=1a const-string v1, "jid"
+  001c..0022 op=70 invoke-direct {v3}, Ljava/lang/Object;-><init>()V
+  0022..0026 op=1a const-string v0, "sub_group_suggestion"
+  0026..002c op=71 invoke-static {v0}, LX/B1w;->A0a(Ljava/lang/String;)LX/0Tj;
+  002c..002e op=0c move-result-object v0
+  002e..0034 op=71 invoke-static {v5, v0, v2}, LX/B1y;->A1F(Lcom/whatsapp/infra/core/jid/Jid;LX/0Tj;Ljava/lang/String;)V
+  0034..003a op=71 invoke-static {v4, v0, v1}, LX/B1y;->A1F(Lcom/whatsapp/infra/core/jid/Jid;LX/0Tj;Ljava/lang/String;)V
+  003a..0040 op=6e invoke-virtual {v0}, LX/0Tj;->A01()LX/0Tp;
+  0040..0042 op=0c move-result-object v0
+  0042..0046 op=5b iput-object v0, v3, LX/Dyu;->A00:Ljava/lang/Object;
+  0046..0048 op=0e return-void
+  0048..004c op=13 const/16 v0, #0x14
+  004c..0050 op=59 iput v0, v3, LX/Dyu;->$t:I
+  0050..0054 op=1a const-string v2, "creator"
+  0054..0058 op=1a const-string v1, "jid"
+  0058..005e op=70 invoke-direct {v3}, Ljava/lang/Object;-><init>()V
+  005e..0062 op=1a const-string v0, "sub_group_suggestion"
+  0062..0068 op=71 invoke-static {v0}, LX/B1w;->A0a(Ljava/lang/String;)LX/0Tj;
+  0068..006a op=0c move-result-object v0
+  006a..0070 op=71 invoke-static {v5, v0, v2}, LX/B1y;->A1F(Lcom/whatsapp/infra/core/jid/Jid;LX/0Tj;Ljava/lang/String;)V
+  0070..0076 op=71 invoke-static {v4, v0, v1}, LX/B1y;->A1F(Lcom/whatsapp/infra/core/jid/Jid;LX/0Tj;Ljava/lang/String;)V
+  0076..007c op=6e invoke-virtual {v0}, LX/0Tj;->A01()LX/0Tp;
+  007c..007e op=0c move-result-object v0
+  007e..0082 op=5b iput-object v0, v3, LX/Dyu;->A00:Ljava/lang/Object;
+  0082..0084 op=0e return-void
+  # exception table: 0 try range(s)
+.end method
+
+.method <init>(VLI) flags=0x10001 registers=4
+  # full signature: LX/Dyu;-><init>(LX/Dz0;I)V
+  0000..0004 op=59 iput v3, v1, LX/Dyu;->$t:I
+  0004..000a op=70 invoke-direct {v1}, Ljava/lang/Object;-><init>()V
+  000a..000e op=1a const-string v0, "context"
+  000e..0014 op=71 invoke-static {v0}, LX/B1w;->A0a(Ljava/lang/String;)LX/0Tj;
+  0014..0016 op=0c move-result-object v0
+  0016..001a op=38 if-eqz v2, +0x5
+  001a..0020 op=71 invoke-static {v0, v2}, LX/B1x;->A1M(LX/0Tj;LX/Dz0;)V
+  0020..0026 op=6e invoke-virtual {v0}, LX/0Tj;->A01()LX/0Tp;
+  0026..0028 op=0c move-result-object v0
+  0028..002c op=5b iput-object v0, v1, LX/Dyu;->A00:Ljava/lang/Object;
+  002c..002e op=0e return-void
+  # exception table: 0 try range(s)
+.end method
+
+.method <init>(VLLLL) flags=0x10001 registers=6
+  # full signature: LX/Dyu;-><init>(LX/Dz0;LX/Dz4;LX/Dyx;LX/Dyx;)V
+  0000..0004 op=13 const/16 v0, #0xc
+  0004..0008 op=59 iput v0, v1, LX/Dyu;->$t:I
+  0008..000e op=70 invoke-direct {v1}, Ljava/lang/Object;-><init>()V
+  000e..0012 op=1a const-string v0, "picture"
+  0012..0018 op=71 invoke-static {v0}, LX/B1w;->A0a(Ljava/lang/String;)LX/0Tj;
+  0018..001a op=0c move-result-object v0
+  001a..001e op=38 if-eqz v2, +0x5
+  001e..0024 op=71 invoke-static {v0, v2}, LX/B1x;->A1M(LX/0Tj;LX/Dz0;)V
+  0024..002a op=71 invoke-static {v0, v4}, LX/DzW;->A03(LX/0Tj;LX/Dyx;)V
+  002a..0030 op=71 invoke-static {v0, v5}, LX/DzW;->A03(LX/0Tj;LX/Dyx;)V
+  0030..0036 op=71 invoke-static {v0, v3}, LX/DBd;->A1S(LX/0Tj;LX/D4r;)V
+  0036..003c op=6e invoke-virtual {v0}, LX/0Tj;->A01()LX/0Tp;
+  003c..003e op=0c move-result-object v0
+  003e..0042 op=5b iput-object v0, v1, LX/Dyu;->A00:Ljava/lang/Object;
+  0042..0044 op=0e return-void
+  # exception table: 0 try range(s)
+.end method
+
+.method <init>(VLL) flags=0x10001 registers=12
+  # full signature: LX/Dyu;-><init>(LX/Dz0;Ljava/lang/String;)V
+  0000..0002 op=12 const/4 v0, #0x2
+  0002..0006 op=59 iput v0, v9, LX/Dyu;->$t:I
+  0006..0008 op=12 const/4 v8, #0x0
+  0008..000a op=07 move-object v3, v11
+  000a..0010 op=71 invoke-static {v11, v8}, LX/00l;->A09(Ljava/lang/Object;I)V
+  0010..0016 op=70 invoke-direct {v9}, Ljava/lang/Object;-><init>()V
+  0016..001a op=1a const-string v0, "accounts_center_user_credentials"
+  001a..0020 op=71 invoke-static {v0}, LX/B1w;->A0a(Ljava/lang/String;)LX/0Tj;
+  0020..0022 op=0c move-result-object v2
+  0022..0026 op=1a const-string v0, "encryption_metadata"
+  0026..002c op=71 invoke-static {v0}, LX/B1w;->A0a(Ljava/lang/String;)LX/0Tj;
+  002c..002e op=0c move-result-object v0
+  002e..0034 op=71 invoke-static {v0, v10}, LX/B1x;->A1M(LX/0Tj;LX/Dz0;)V
+  0034..003a op=71 invoke-static {v0, v2}, LX/B1x;->A1L(LX/0Tj;LX/0Tj;)V
+  003a..003e op=1a const-string v0, "fbid"
+  003e..0044 op=71 invoke-static {v0}, LX/B1w;->A0a(Ljava/lang/String;)LX/0Tj;
+  0044..0046 op=0c move-result-object v1
+  0046..004a op=16 const-wide/16 v4, #0x1
+  004a..004e op=16 const-wide/16 v6, #0x14
+  004e..0054 op=77 invoke-static/range {v3..v8}, LX/0Tk;->A06(Ljava/lang/String;JJZ)Z
+  0054..0056 op=0a move-result v0
+  0056..005a op=38 if-eqz v0, +0x5
+  005a..0060 op=6e invoke-virtual {v1, v11}, LX/0Tj;->A05(Ljava/lang/String;)V
+  0060..0066 op=71 invoke-static {v1, v2}, LX/B21;->A0P(LX/0Tj;LX/0Tj;)LX/0Tp;
+  0066..0068 op=0c move-result-object v0
+  0068..006c op=5b iput-object v0, v9, LX/Dyu;->A00:Ljava/lang/Object;
+  006c..006e op=0e return-void
+  # exception table: 0 try range(s)
+.end method
+
+.method <init>(VL) flags=0x10001 registers=4
+  # full signature: LX/Dyu;-><init>(LX/Dz4;)V
+  0000..0004 op=13 const/16 v0, #0xd
+  0004..0008 op=59 iput v0, v2, LX/Dyu;->$t:I
+  0008..000e op=70 invoke-direct {v2}, Ljava/lang/Object;-><init>()V
+  000e..0012 op=1a const-string v0, "linked_groups"
+  0012..0018 op=71 invoke-static {v0}, LX/B1w;->A0a(Ljava/lang/String;)LX/0Tj;
+  0018..001a op=0c move-result-object v1
+  001a..001e op=54 iget-object v0, v3, LX/Dz4;->A00:Ljava/lang/Object;
+  001e..0024 op=71 invoke-static {v1, v0}, LX/DBe;->A0m(LX/0Tj;Ljava/lang/Object;)LX/0Tp;
+  0024..0026 op=0c move-result-object v0
+  0026..002a op=5b iput-object v0, v2, LX/Dyu;->A00:Ljava/lang/Object;
+  002a..002c op=0e return-void
+  # exception table: 0 try range(s)
+.end method
+
+.method <init>(VL) flags=0x10001 registers=3
+  # full signature: LX/Dyu;-><init>(LX/DzD;)V
+  0000..0002 op=12 const/4 v0, #0x3
+  0002..0006 op=59 iput v0, v1, LX/Dyu;->$t:I
+  0006..000c op=70 invoke-direct {v1}, Ljava/lang/Object;-><init>()V
+  000c..0010 op=1a const-string v0, "rule_state"
+  0010..0016 op=71 invoke-static {v0}, LX/B1w;->A0a(Ljava/lang/String;)LX/0Tj;
+  0016..0018 op=0c move-result-object v0
+  0018..001e op=71 invoke-static {v0, v2}, LX/DBd;->A1S(LX/0Tj;LX/D4r;)V
+  001e..0024 op=6e invoke-virtual {v0}, LX/0Tj;->A01()LX/0Tp;
+  0024..0026 op=0c move-result-object v0
+  0026..002a op=5b iput-object v0, v1, LX/Dyu;->A00:Ljava/lang/Object;
+  002a..002c op=0e return-void
+  # exception table: 0 try range(s)
+.end method
+
+.method <init>(VL) flags=0x10001 registers=4
+  # full signature: LX/Dyu;-><init>(Lcom/whatsapp/infra/core/jid/UserJid;)V
+  0000..0004 op=13 const/16 v0, #0xe
+  0004..0008 op=59 iput v0, v2, LX/Dyu;->$t:I
+  0008..000c op=1a const-string v1, "jid"
+  000c..000e op=12 const/4 v0, #0x0
+  000e..0014 op=71 invoke-static {v3, v0}, LX/00l;->A09(Ljava/lang/Object;I)V
+  0014..001a op=70 invoke-direct {v2}, Ljava/lang/Object;-><init>()V
+  001a..001e op=1a const-string v0, "participant"
+  001e..0024 op=71 invoke-static {v0}, LX/B1w;->A0a(Ljava/lang/String;)LX/0Tj;
+  0024..0026 op=0c move-result-object v0
+  0026..002c op=71 invoke-static {v3, v0, v1}, LX/B1y;->A1F(Lcom/whatsapp/infra/core/jid/Jid;LX/0Tj;Ljava/lang/String;)V
+  002c..0032 op=6e invoke-virtual {v0}, LX/0Tj;->A01()LX/0Tp;
+  0032..0034 op=0c move-result-object v0
+  0034..0038 op=5b iput-object v0, v2, LX/Dyu;->A00:Ljava/lang/Object;
+  0038..003a op=0e return-void
+  # exception table: 0 try range(s)
+.end method
+
+.method <init>(VLI) flags=0x10001 registers=14
+  # full signature: LX/Dyu;-><init>(Ljava/lang/String;I)V
+  0000..0004 op=59 iput v13, v11, LX/Dyu;->$t:I
+  0004..0006 op=07 move-object v5, v12
+  0006..000c op=2b packed-switch v13, payload@0xb4, cases=[0:@0x56, 1:@0xc, 2:@0xc, 3:@0xc, 4:@0x7c], default@0xc
+  000c..000e op=12 const/4 v10, #0x0
+  000e..0014 op=70 invoke-direct {v11}, Ljava/lang/Object;-><init>()V
+  0014..0018 op=1a const-string v0, "description"
+  0018..001e op=71 invoke-static {v0}, LX/B1w;->A0a(Ljava/lang/String;)LX/0Tj;
+  001e..0020 op=0c move-result-object v2
+  0020..0024 op=1a const-string v0, "body"
+  0024..002a op=71 invoke-static {v0}, LX/B1w;->A0a(Ljava/lang/String;)LX/0Tj;
+  002a..002c op=0c move-result-object v1
+  002c..0030 op=16 const-wide/16 v6, #0x1
+  0030..0036 op=17 const-wide/32 v8, #0x10000
+  0036..003c op=77 invoke-static/range {v5..v10}, LX/0Tk;->A06(Ljava/lang/String;JJZ)Z
+  003c..003e op=0a move-result v0
+  003e..0042 op=38 if-eqz v0, +0x5
+  0042..0048 op=6e invoke-virtual {v1, v12}, LX/0Tj;->A05(Ljava/lang/String;)V
+  0048..004e op=71 invoke-static {v1, v2}, LX/B21;->A0P(LX/0Tj;LX/0Tj;)LX/0Tp;
+  004e..0050 op=0c move-result-object v0
+  0050..0054 op=5b iput-object v0, v11, LX/Dyu;->A00:Ljava/lang/Object;
+  0054..0056 op=0e return-void
+  0056..005c op=70 invoke-direct {v11}, Ljava/lang/Object;-><init>()V
+  005c..0060 op=1a const-string v0, "id_token"
+  0060..0066 op=71 invoke-static {v0}, LX/B1w;->A0a(Ljava/lang/String;)LX/0Tj;
+  0066..0068 op=0c move-result-object v2
+  0068..006e op=71 invoke-static {v12}, LX/DBh;->A1Y(Ljava/lang/String;)Z
+  006e..0070 op=0a move-result v0
+  0070..0074 op=38 if-eqz v0, +0x1d
+  0074..007a op=6e invoke-virtual {v2, v12}, LX/0Tj;->A05(Ljava/lang/String;)V
+  007a..007c op=28 goto +0x18
+  007c..0080 op=1a const-string v4, "dhash"
+  0080..0082 op=12 const/4 v3, #0x0
+  0082..0088 op=70 invoke-direct {v11}, Ljava/lang/Object;-><init>()V
+  0088..008c op=1a const-string v0, "item"
+  008c..0092 op=71 invoke-static {v0}, LX/B1w;->A0a(Ljava/lang/String;)LX/0Tj;
+  0092..0094 op=0c move-result-object v2
+  0094..0098 op=16 const-wide/16 v0, #0x0
+  0098..009e op=71 invoke-static {v12, v0, v1, v3}, LX/B20;->A1Y(Ljava/lang/String;JZ)Z
+  009e..00a0 op=0a move-result v0
+  00a0..00a4 op=38 if-eqz v0, +0x5
+  00a4..00aa op=71 invoke-static {v2, v4, v12}, LX/B1y;->A1J(LX/0Tj;Ljava/lang/String;Ljava/lang/String;)V
+  00aa..00b0 op=6e invoke-virtual {v2}, LX/0Tj;->A01()LX/0Tp;
+  00b0..00b2 op=0c move-result-object v0
+  00b2..00b4 op=28 goto -0x31
+  00b4..00d0 op=00 packed-switch-payload size=5
+  # exception table: 0 try range(s)
+.end method
+
+.method <init>(VLL) flags=0x10001 registers=12
+  # full signature: LX/Dyu;-><init>(Ljava/lang/String;Ljava/lang/String;)V
+  0000..0002 op=12 const/4 v0, #0x5
+  0002..0006 op=59 iput v0, v9, LX/Dyu;->$t:I
+  0006..000a op=1a const-string v3, "key"
+  000a..000c op=12 const/4 v8, #0x0
+  000c..0012 op=1b const-string/jumbo v2, "value"
+  0012..0018 op=70 invoke-direct {v9}, Ljava/lang/Object;-><init>()V
+  0018..001c op=1a const-string v0, "metadata"
+  001c..0022 op=71 invoke-static {v0}, LX/B1w;->A0a(Ljava/lang/String;)LX/0Tj;
+  0022..0024 op=0c move-result-object v1
+  0024..0028 op=16 const-wide/16 v4, #0x1
+  0028..002e op=71 invoke-static {v10, v4, v5, v8}, LX/B20;->A1Y(Ljava/lang/String;JZ)Z
+  002e..0030 op=0a move-result v0
+  0030..0034 op=38 if-eqz v0, +0x5
+  0034..003a op=71 invoke-static {v1, v3, v10}, LX/B1y;->A1J(LX/0Tj;Ljava/lang/String;Ljava/lang/String;)V
+  003a..003e op=16 const-wide/16 v6, #0x3e8
+  003e..0040 op=07 move-object v3, v11
+  0040..0046 op=77 invoke-static/range {v3..v8}, LX/0Tk;->A06(Ljava/lang/String;JJZ)Z
+  0046..0048 op=0a move-result v0
+  0048..004c op=38 if-eqz v0, +0x5
+  004c..0052 op=71 invoke-static {v1, v2, v11}, LX/B1y;->A1J(LX/0Tj;Ljava/lang/String;Ljava/lang/String;)V
+  0052..0058 op=6e invoke-virtual {v1}, LX/0Tj;->A01()LX/0Tp;
+  0058..005a op=0c move-result-object v0
+  005a..005e op=5b iput-object v0, v9, LX/Dyu;->A00:Ljava/lang/Object;
+  005e..0060 op=0e return-void
+  # exception table: 0 try range(s)
+.end method
+
+.method <init>(VLI) flags=0x10001 registers=8
+  # full signature: LX/Dyu;-><init>(Ljava/util/List;I)V
+  0000..0004 op=59 iput v7, v5, LX/Dyu;->$t:I
+  0004..000a op=2b packed-switch v7, payload@0xe0, cases=[19:@0x4c, 20:@0xa, 21:@0x8e], default@0xa
+  000a..0010 op=70 invoke-direct {v5}, Ljava/lang/Object;-><init>()V
+  0010..0014 op=1a const-string v0, "reject"
+  0014..001a op=71 invoke-static {v0}, LX/B1w;->A0a(Ljava/lang/String;)LX/0Tj;
+  001a..001c op=0c move-result-object v4
+  001c..0020 op=16 const-wide/16 v2, #0x1
+  0020..0024 op=16 const-wide/16 v0, #0x3e8
+  0024..002a op=71 invoke-static {v6, v2, v3, v0, v1}, LX/0Tk;->A07(Ljava/util/List;JJ)Z
+  002a..002c op=0a move-result v0
+  002c..0030 op=38 if-eqz v0, +0x52
+  0030..0036 op=72 invoke-interface {v6}, Ljava/util/List;->iterator()Ljava/util/Iterator;
+  0036..0038 op=0c move-result-object v1
+  0038..003e op=72 invoke-interface {v1}, Ljava/util/Iterator;->hasNext()Z
+  003e..0040 op=0a move-result v0
+  0040..0044 op=38 if-eqz v0, +0x48
+  0044..004a op=71 invoke-static {v4, v1}, LX/B21;->A1C(LX/0Tj;Ljava/util/Iterator;)V
+  004a..004c op=28 goto -0x9
+  004c..0052 op=70 invoke-direct {v5}, Ljava/lang/Object;-><init>()V
+  0052..0056 op=1a const-string v0, "approve"
+  0056..005c op=71 invoke-static {v0}, LX/B1w;->A0a(Ljava/lang/String;)LX/0Tj;
+  005c..005e op=0c move-result-object v4
+  005e..0062 op=16 const-wide/16 v2, #0x1
+  0062..0066 op=16 const-wide/16 v0, #0x3e8
+  0066..006c op=71 invoke-static {v6, v2, v3, v0, v1}, LX/0Tk;->A07(Ljava/util/List;JJ)Z
+  006c..006e op=0a move-result v0
+  006e..0072 op=38 if-eqz v0, +0x31
+  0072..0078 op=72 invoke-interface {v6}, Ljava/util/List;->iterator()Ljava/util/Iterator;
+  0078..007a op=0c move-result-object v1
+  007a..0080 op=72 invoke-interface {v1}, Ljava/util/Iterator;->hasNext()Z
+  0080..0082 op=0a move-result v0
+  0082..0086 op=38 if-eqz v0, +0x27
+  0086..008c op=71 invoke-static {v4, v1}, LX/B21;->A1C(LX/0Tj;Ljava/util/Iterator;)V
+  008c..008e op=28 goto -0x9
+  008e..0094 op=70 invoke-direct {v5}, Ljava/lang/Object;-><init>()V
+  0094..0098 op=1a const-string v0, "cancel"
+  0098..009e op=71 invoke-static {v0}, LX/B1w;->A0a(Ljava/lang/String;)LX/0Tj;
+  009e..00a0 op=0c move-result-object v4
+  00a0..00a4 op=16 const-wide/16 v2, #0x1
+  00a4..00a8 op=16 const-wide/16 v0, #0x3e8
+  00a8..00ae op=71 invoke-static {v6, v2, v3, v0, v1}, LX/0Tk;->A07(Ljava/util/List;JJ)Z
+  00ae..00b0 op=0a move-result v0
+  00b0..00b4 op=38 if-eqz v0, +0x10
+  00b4..00ba op=72 invoke-interface {v6}, Ljava/util/List;->iterator()Ljava/util/Iterator;
+  00ba..00bc op=0c move-result-object v1
+  00bc..00c2 op=72 invoke-interface {v1}, Ljava/util/Iterator;->hasNext()Z
+  00c2..00c4 op=0a move-result v0
+  00c4..00c8 op=38 if-eqz v0, +0x6
+  00c8..00ce op=71 invoke-static {v4, v1}, LX/B21;->A1C(LX/0Tj;Ljava/util/Iterator;)V
+  00ce..00d0 op=28 goto -0x9
+  00d0..00d6 op=6e invoke-virtual {v4}, LX/0Tj;->A01()LX/0Tp;
+  00d6..00d8 op=0c move-result-object v0
+  00d8..00dc op=5b iput-object v0, v5, LX/Dyu;->A00:Ljava/lang/Object;
+  00dc..00de op=0e return-void
+  00de..00e0 op=00 nop
+  00e0..00f4 op=00 packed-switch-payload size=3
+  # exception table: 0 try range(s)
+.end method

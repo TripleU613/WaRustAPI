@@ -110,11 +110,7 @@ pub(super) fn decode(
     }
     // 7Oq.<init> 0050..010e and 018e..03ca. This local inspector admits
     // exactly one action and requires complete coverage of the preview.
-    let branch = match action {
-        SuggestionAction::Approve => "approve",
-        SuggestionAction::Reject => "reject",
-        SuggestionAction::Cancel => "cancel",
-    };
+    let branch = action.tag();
     let rows = only(only(&iq, "sub_group_suggestions_action")?, branch)?.child_nodes();
     if !(1..=1000).contains(&rows.len()) || rows.len() != targets.len() {
         return Err(invalid("incomplete suggestion reply"));

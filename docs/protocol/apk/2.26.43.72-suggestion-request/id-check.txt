@@ -1,0 +1,38 @@
+# APK-derived structural disassembly: LX/0Tk;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A06(ZLJJZ) flags=0x19 registers=10
+  # full signature: LX/0Tk;->A06(Ljava/lang/String;JJZ)Z
+  0000..0004 op=39 if-nez v4, +0xb
+  0004..0008 op=39 if-nez v9, +0x9
+  0008..000c op=1a const-string v1, "Received null value for non-optional ':string'."
+  000c..000e op=12 const/4 v0, #0x0
+  000e..0014 op=71 invoke-static {v0, v1}, LX/00L;->A0C(ZLjava/lang/String;)V
+  0014..0016 op=0f return v0
+  0016..0018 op=12 const/4 v3, #0x1
+  0018..001c op=38 if-eqz v4, +0x1d
+  001c..0022 op=6e invoke-virtual {v4}, Ljava/lang/String;->length()I
+  0022..0024 op=0a move-result v0
+  0024..0026 op=81 int-to-long v1, v0
+  0026..002a op=31 cmp-long v0, v1, v5
+  002a..002e op=3b if-gez v0, +0x15
+  002e..0032 op=1a const-string v0, "Length of string is less than the specified lower bound value of "
+  0032..0036 op=22 new-instance v1, Ljava/lang/StringBuilder;
+  0036..003c op=70 invoke-direct {v1, v0}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+  003c..0042 op=6e invoke-virtual {v1, v5, v6}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
+  0042..0048 op=6e invoke-virtual {v1}, Ljava/lang/Object;->toString()Ljava/lang/String;
+  0048..004a op=0c move-result-object v1
+  004a..004c op=12 const/4 v0, #0x0
+  004c..0052 op=71 invoke-static {v0, v1}, LX/00L;->A0C(ZLjava/lang/String;)V
+  0052..0054 op=0f return v3
+  0054..0058 op=31 cmp-long v0, v1, v7
+  0058..005c op=3d if-lez v0, -0x3
+  005c..0060 op=1a const-string v0, "Length of string is greater than the specified upper bound value of "
+  0060..0064 op=22 new-instance v1, Ljava/lang/StringBuilder;
+  0064..006a op=70 invoke-direct {v1, v0}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+  006a..0070 op=6e invoke-virtual {v1, v7, v8}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
+  0070..0072 op=28 goto -0x17
+  # exception table: 0 try range(s)
+.end method

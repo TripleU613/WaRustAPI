@@ -1,0 +1,19 @@
+# APK-derived structural disassembly: LX/DBi;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A0h(VLL) flags=0x9 registers=5
+  # full signature: LX/DBi;->A0h(LX/0Tj;Ljava/lang/String;)V
+  0000..0006 op=1b const-string/jumbo v1, "xmlns"
+  0006..000a op=22 new-instance v0, LX/0Tl;
+  000a..0010 op=70 invoke-direct {v0, v1, v4}, LX/0Tl;-><init>(Ljava/lang/String;Ljava/lang/String;)V
+  0010..0016 op=6e invoke-virtual {v3, v0}, LX/0Tj;->A02(LX/0Tl;)V
+  0016..001c op=1b const-string/jumbo v2, "type"
+  001c..0020 op=1a const-string v1, "set"
+  0020..0024 op=22 new-instance v0, LX/0Tl;
+  0024..002a op=70 invoke-direct {v0, v2, v1}, LX/0Tl;-><init>(Ljava/lang/String;Ljava/lang/String;)V
+  002a..0030 op=6e invoke-virtual {v3, v0}, LX/0Tj;->A02(LX/0Tl;)V
+  0030..0032 op=0e return-void
+  # exception table: 0 try range(s)
+.end method

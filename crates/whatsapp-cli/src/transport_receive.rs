@@ -2738,6 +2738,9 @@ pub(super) fn group(cli: &super::Cli, cmd: &super::GroupCmd) -> Result<(), Error
                     if let (Some([used, limit]), Some(source)) = (v.capacity, v.capacity_source) {
                         println!("Capacity: {used}/{limit} ({source:?})");
                     }
+                    if let Some(request) = v.request {
+                        println!("Offline request size: {} bytes", request.bytes);
+                    }
                     if let Some(u) = v.updates {
                         println!(
                             "Simulated groups: {} completed, {} failed",

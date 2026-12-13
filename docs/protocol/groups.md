@@ -4534,3 +4534,13 @@ phone-only and username-only records, missing required creator, wrong JID
 kind, UTF-16 lengths 2, 3, 35 and 36, and debug redaction.
 
 **Unknown.** Live presence and native logging of malformed optional fields.
+
+## Suggestion action request fixtures
+
+**Confirmed in Android 2.26.43.72.** [SubgroupSuggestionActionProtocolHelper.A00](apk/2.26.43.72-suggestion-result/action.txt) at 00c8–01fe builds Dyu children and calls the [Dzb constructor](apk/2.26.43.72-suggestion-request/action.txt) taking a 1bc, three Dyu arguments and a string. At 001a–0068 it creates an [iq](apk/2.26.43.72-suggestion-request/envelope.txt), sets [xmlns=w:g2 and type=set](apk/2.26.43.72-suggestion-request/set.txt), and adds the [typed parent to before id](apk/2.26.43.72-suggestion-request/identifier.txt). [DBf.A1C](apk/2.26.43.72-suggestion-request/append.txt) skips absent children, leaving one action under `sub_group_suggestions_action`.
+
+The [Dyu list constructor](apk/2.26.43.72-suggestion-request/children.txt) passes 1 and 1000 to [0Tk.A07](apk/2.26.43.72-suggestion-request/list-check.txt) before iterating. Each `sub_group_suggestion` under `approve` or `reject` carries the user `creator` before the group `jid` (002e–003a and 006a–0076). Under `cancel` it carries only `jid` (001e–0030).
+
+**Inferred Rust mapping.** Supply a nonempty `request_id` in bulk preview input to encode a selected action. A simulated IQ must use the same expected ID. Without an ID or selection, `request` is null. Normal output reports size only. JSON includes private unencrypted `frame_hex` with the flags byte. Encoding reserves no ID, changes no saved state and queues or sends nothing.
+
+**Offline tested.** Round trips check address types, order and duplicates. Tests cover bounds, invalid shapes, blocked confirmation and deterministic repeats. **Unknown** native ID lifecycle, exact native byte equivalence and live acceptance.
