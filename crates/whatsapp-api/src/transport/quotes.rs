@@ -773,6 +773,7 @@ mod saved {
     #[derive(Clone, Copy)]
     enum CardPart {
         Message,
+        Body,
         Header,
         Footer,
         Carousel,
@@ -802,7 +803,7 @@ mod saved {
                 (Template, 1 | 2 | 5) | (Title | Buttons, 1..=5) => 1,
                 (Buttons, 8) => 1 << n,
                 (Template, 3 | 4) => 1 << n,
-                (Message, 1 | 3 | 15) => 1 << n,
+                (Message, 1..=3 | 15) | (Body | Footer, 1) => 1 << n,
                 (Message, 4..=7) | (Header, 3 | 4 | 6..=9) | (Footer, 2) => 1,
                 _ => 0,
             };
@@ -823,6 +824,15 @@ mod saved {
                 (Title | Buttons, 3) => media_body(child()?, 3, depth)?,
                 (Title | Buttons, 4) => media_body(child()?, 9, depth)?,
                 (Message, 1) => card_body(child()?, Header, depth)?,
+                // Android 2.26.43.72 BOb.dynamicMethod, BNu.1, De0.1.
+                // Quotes are display-only. Omit action cases 4-6 (including
+                // BOG and BO5 parameters), widgets, URL tracking and unknowns.
+                (Message, 2) => card_body(child()?, Body, depth)?,
+                (Body | Footer, 1) | (Header, 1 | 2) => {
+                    std::str::from_utf8(child()?).ok()?;
+                    kept.extend_from_slice(item);
+                    continue;
+                }
                 (Message, 3) => card_body(child()?, Footer, depth)?,
                 (Message, 7) => card_body(child()?, Carousel, depth)?,
                 (Message, 15) => clean_context(child()?, depth)?,
@@ -833,6 +843,12 @@ mod saved {
                 (Header, 8) | (Title | Buttons, 5) => attachment_body(child()?, 5, depth)?,
                 (Header, 9) => attachment_body(child()?, 30, depth)?,
                 (Footer, 2) => media_body(child()?, 8, depth)?,
+                // DiR.5 is the attachment flag. Case 6 remains opaque.
+                (Header, 5) if w == prost::encoding::WireType::Varint => {
+                    kept.extend_from_slice(item);
+                    continue;
+                }
+                (Message | Header | Body | Footer, _) => continue,
                 _ => {
                     kept.extend_from_slice(item);
                     continue;
@@ -1369,6 +1385,49 @@ mod tests {
         assert_eq!(saved_quote(&comment(&concealed)), conversation(""));
         let dup = pack(77, &[pack(1, &text), pack(1, &text)].concat());
         assert_eq!(saved_quote(&dup), conversation(""));
+    }
+
+    #[test]
+    fn interactive_quotes_keep_display_text_without_actions_or_tracking() {
+        fn pack(n: u32, b: &[u8]) -> Vec<u8> {
+            let mut out = Vec::new();
+            prost::encoding::bytes::encode(n, &b.to_vec(), &mut out);
+            out
+        }
+        let display = |raw: bool| {
+            let mut card = Vec::new();
+            for n in 1..=3 {
+                let mut text = pack(1, "Café".as_bytes());
+                if raw {
+                    text.extend(pack(10, b"widget"));
+                }
+                card.extend(pack(n, &text));
+            }
+            card
+        };
+        let button = [pack(1, b"open_webview"), pack(2, b"private")].concat();
+        let flow = [pack(1, &button), pack(2, b"parameters")].concat();
+        let raw = [
+            display(true),
+            pack(6, &flow),
+            pack(8, b"widget"),
+            pack(16, b"tracking"),
+            pack(99, b"future"),
+        ]
+        .concat();
+        for wrap in [0, 1, 2] {
+            let outer = |card: &[u8]| match wrap {
+                0 => pack(45, card),
+                1 => pack(25, &pack(5, card)),
+                _ => pack(45, &pack(7, &pack(1, card))),
+            };
+            let expected = outer(&display(false));
+            assert_eq!(saved_quote(&outer(&raw)), expected);
+            assert_eq!(saved_quote(&expected), expected);
+        }
+        for bad in [pack(1, &[0xff]), [pack(1, b"a"), pack(1, b"b")].concat()] {
+            assert_eq!(saved_quote(&pack(45, &pack(2, &bad))), conversation(""));
+        }
     }
 
     #[test]

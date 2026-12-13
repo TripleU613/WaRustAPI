@@ -37,3 +37,21 @@ Keep empty button lists, other cases, widgets, footer media and header
 cases 6 and 9 opaque. No action executes. Outgoing menus are refused.
 **Unknown** on a handset are rendering, accepted parameter formats,
 per-action validation and fallback behavior.
+
+## Saved interactive previews
+
+**Confirmed static.** The Android 2.26.43.72 BOb, BOG, BO5, DiR,
+BNu and De0 descriptors [above](#android-native-flow-menus) separate
+display text from action parameters, widgets and URL tracking.
+
+**Local policy, offline.** Saved replies keep UTF-8 title, subtitle,
+body and footer text plus supported media and carousel cards. They
+omit BOb cases 4–6, widget 8, tracking 16, header widget 10, opaque
+header case 6 and unknown fields of the message, header, body and
+footer. Duplicate body fields or invalid display text suppress the
+snapshot. A private received event retains its original semantics.
+Fixtures exercise direct, template and carousel nesting and verify
+that a second pass leaves the result unchanged.
+
+**Unknown.** Android rendering of a preview without action fields and
+live behavior remain unverified.

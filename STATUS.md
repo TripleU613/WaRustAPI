@@ -1,3 +1,5 @@
+**Interactive replies (2026-12-13, offline).** [Saved previews](docs/protocol/interactive-menus.md#saved-interactive-previews) keep display text and supported attachments while omitting native-flow actions, widgets and tracking. Handset rendering is unknown.
+
 **Direct replies (2026-12-13, offline).** [Text and media replies](docs/protocol/quoted-media.md#direct-preview-reservation) recheck saved preview bytes before reserving a send. A changed preview aborts reservation. Changes after commit remain outside this check.
 
 **Reply invalidation (2026-12-13, offline).** [New journal changes](docs/protocol/quoted-media.md#preview-invalidation-after-journal-updates) suppress the original preview after edits, revocations and deletions. Retained journal history is checked on open. Previously trimmed events cannot be recovered.
