@@ -1,0 +1,55 @@
+# APK-derived structural disassembly: LX/16P;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A01(ZLLJJ) flags=0x19 registers=13
+  # full signature: LX/16P;->A01(LX/0aq;LX/16P;JJ)Z
+  0000..0004 op=54 iget-object v0, v8, LX/16P;->A00:LX/05a;
+  0004..0008 op=54 iget-object v0, v0, LX/05a;->A00:LX/00x;
+  0008..000e op=72 invoke-interface {v0}, LX/00x;->get()Ljava/lang/Object;
+  000e..0012 op=54 iget-object v7, v7, LX/0aq;->A02:LX/0KU;
+  0012..0018 op=71 invoke-static {v9, v10}, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
+  0018..001a op=0c move-result-object v3
+  001a..0020 op=71 invoke-static {v11, v12}, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
+  0020..0022 op=0c move-result-object v1
+  0022..0024 op=12 const/4 v0, #0x2
+  0024..0028 op=23 new-array v2, v0, [Ljava/lang/Object;
+  0028..002a op=12 const/4 v0, #0x0
+  002a..002e op=4d aput-object v3, v2, v0
+  002e..0030 op=12 const/4 v0, #0x1
+  0030..0034 op=4d aput-object v1, v2, v0
+  0034..0038 op=1a const-string v1, "MessageAddOnPollVoteStore/deletePollVoteSelectedOption"
+  0038..003c op=1a const-string v0, "\n          DELETE FROM message_add_on_poll_vote_selected_option\n          WHERE message_add_on_row_id IN (\n            SELECT _id\n            FROM message_add_on\n            WHERE parent_message_row_id = ?\n          )\n          AND message_poll_option_id = ?\n        "
+  003c..0042 op=6e invoke-virtual {v7, v0, v1, v2}, LX/0KU;->A0I(Ljava/lang/String;Ljava/lang/String;[Ljava/lang/Object;)V
+  0042..0046 op=54 iget-object v0, v8, LX/16P;->A02:LX/05a;
+  0046..004a op=54 iget-object v0, v0, LX/05a;->A00:LX/00x;
+  004a..0050 op=72 invoke-interface {v0}, LX/00x;->get()Ljava/lang/Object;
+  0050..0052 op=12 const/4 v8, #0x0
+  0052..0058 op=71 invoke-static {v9, v10}, Ljava/lang/String;->valueOf(J)Ljava/lang/String;
+  0058..005a op=0c move-result-object v6
+  005a..0060 op=71 invoke-static {v11, v12}, Ljava/lang/String;->valueOf(J)Ljava/lang/String;
+  0060..0062 op=0c move-result-object v5
+  0062..0064 op=12 const/4 v0, #0x2
+  0064..0068 op=23 new-array v3, v0, [Ljava/lang/String;
+  0068..006c op=4d aput-object v6, v3, v8
+  006c..006e op=12 const/4 v0, #0x1
+  006e..0072 op=4d aput-object v5, v3, v0
+  0072..0076 op=1a const-string v2, "PollVoteDeliveredOptionStore/deleteOption"
+  0076..007a op=1a const-string v1, "poll_vote_delivered_option"
+  007a..007e op=1a const-string v0, "parent_message_row_id = ? AND message_poll_option_id = ?"
+  007e..0084 op=6e invoke-virtual {v7, v1, v0, v2, v3}, LX/0KU;->A04(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;)I
+  0084..0086 op=12 const/4 v0, #0x2
+  0086..008a op=23 new-array v4, v0, [Ljava/lang/String;
+  008a..008e op=4d aput-object v6, v4, v8
+  008e..0090 op=12 const/4 v3, #0x1
+  0090..0094 op=4d aput-object v5, v4, v3
+  0094..0098 op=1a const-string v2, "PollMessageStore/deletePollOptionAndReferences/option"
+  0098..009c op=1a const-string v1, "message_poll_option"
+  009c..00a0 op=1a const-string v0, "message_row_id = ? AND _id = ?"
+  00a0..00a6 op=6e invoke-virtual {v7, v1, v0, v2, v4}, LX/0KU;->A04(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;)I
+  00a6..00a8 op=0a move-result v0
+  00a8..00ac op=33 if-ne v0, v3, +0x3
+  00ac..00ae op=0f return v3
+  00ae..00b0 op=0f return v8
+.end method

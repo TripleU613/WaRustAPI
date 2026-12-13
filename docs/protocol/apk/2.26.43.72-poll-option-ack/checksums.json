@@ -1,0 +1,22 @@
+{
+  "inventory.json": {
+    "bytes": 2741,
+    "sha256": "362fcbfe5a062331bf8c4ee4c0eb6b616ee57b7a34d020c1a8b631aa9740a13a"
+  },
+  "manifest.json": {
+    "bytes": 1000,
+    "sha256": "af9eafff8b7060c2d4513d4adb98ec0d35c98c8b86dcf2b4ab47a31ae8fd25ef"
+  },
+  "poll-option-ack.txt": {
+    "bytes": 23696,
+    "sha256": "a2c526438d7640dd5c876d590a30a3f342b06c2eacc4ed81408738a851a7da09"
+  },
+  "targets.json": {
+    "bytes": 294,
+    "sha256": "83d7672938a39598fd642e18bca1f5bc0246e16334732ebcd7242ec618abef98"
+  },
+  "tokens.json": {
+    "bytes": 23020,
+    "sha256": "eb23b56ce46354e68e6c09f38d69e568e8c3a7c012bc02450e15454531cb002a"
+  }
+}

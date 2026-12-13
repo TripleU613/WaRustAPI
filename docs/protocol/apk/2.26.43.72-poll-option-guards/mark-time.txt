@@ -1,0 +1,29 @@
+# APK-derived structural disassembly: LX/16P;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A00(ZLJJ) flags=0x19 registers=10
+  # full signature: LX/16P;->A00(LX/0aq;JJ)Z
+  0000..0002 op=12 const/4 v2, #0x1
+  0002..0006 op=22 new-instance v4, Landroid/content/ContentValues;
+  0006..000c op=70 invoke-direct {v4, v2}, Landroid/content/ContentValues;-><init>(I)V
+  000c..0010 op=1a const-string v1, "added_timestamp_ms"
+  0010..0016 op=71 invoke-static {v8, v9}, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
+  0016..0018 op=0c move-result-object v0
+  0018..001e op=6e invoke-virtual {v4, v1, v0}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/Long;)V
+  001e..0022 op=54 iget-object v3, v5, LX/0aq;->A02:LX/0KU;
+  0022..0028 op=71 invoke-static {v6, v7}, Ljava/lang/String;->valueOf(J)Ljava/lang/String;
+  0028..002a op=0c move-result-object v0
+  002a..002e op=23 new-array v8, v2, [Ljava/lang/String;
+  002e..0030 op=12 const/4 v1, #0x0
+  0030..0034 op=4d aput-object v0, v8, v1
+  0034..0038 op=1a const-string v7, "PollMessageStore/setPollOptionAddedTimestampIfUnresolved"
+  0038..003c op=1a const-string v5, "message_poll_option"
+  003c..0040 op=1a const-string v6, "_id = ? AND added_timestamp_ms IS NULL"
+  0040..0046 op=74 invoke-virtual/range {v3..v8}, LX/0KU;->A02(Landroid/content/ContentValues;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;)I
+  0046..0048 op=0a move-result v0
+  0048..004c op=33 if-ne v0, v2, +0x3
+  004c..004e op=0f return v2
+  004e..0050 op=0f return v1
+.end method

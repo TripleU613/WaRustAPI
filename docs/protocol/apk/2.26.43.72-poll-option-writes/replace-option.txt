@@ -1,0 +1,57 @@
+# APK-derived structural disassembly: LX/16P;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A0E(ZLJJJJ) flags=0x11 registers=21
+  # full signature: LX/16P;->A0E(LX/F1C;JJJJ)Z
+  0000..0002 op=12 const/4 v4, #0x1
+  0002..0006 op=54 iget-object v0, v11, LX/16P;->A05:LX/0Gs;
+  0006..000c op=6e invoke-virtual {v0}, LX/0Gs;->A08()LX/0aq;
+  000c..000e op=0c move-result-object v3
+  000e..0010 op=12 const/4 v0, #0x6
+  0010..0014 op=22 new-instance v6, Landroid/content/ContentValues;
+  0014..001a op=70 invoke-direct {v6, v0}, Landroid/content/ContentValues;-><init>(I)V
+  001a..001e op=1a const-string v1, "option_sha256"
+  001e..0022 op=54 iget-object v0, v12, LX/F1C;->A02:Ljava/lang/String;
+  0022..0028 op=6e invoke-virtual {v6, v1, v0}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/String;)V
+  0028..002c op=1a const-string v1, "option_name"
+  002c..0030 op=54 iget-object v0, v12, LX/F1C;->A04:Ljava/lang/String;
+  0030..0036 op=6e invoke-virtual {v6, v1, v0}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/String;)V
+  0036..003a op=1a const-string v1, "option_hash"
+  003a..003e op=54 iget-object v0, v12, LX/F1C;->A08:Ljava/lang/String;
+  003e..0044 op=6e invoke-virtual {v6, v1, v0}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/String;)V
+  0044..0048 op=1a const-string v1, "added_timestamp_ms"
+  0048..004e op=77 invoke-static/range {v15..v16}, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
+  004e..0050 op=0c move-result-object v0
+  0050..0056 op=6e invoke-virtual {v6, v1, v0}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/Long;)V
+  0056..005a op=1a const-string v1, "contributor_jid_row_id"
+  005a..0060 op=77 invoke-static/range {v17..v18}, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
+  0060..0062 op=0c move-result-object v0
+  0062..0068 op=6e invoke-virtual {v6, v1, v0}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/Long;)V
+  0068..006c op=1a const-string v1, "add_option_message_row_id"
+  006c..0072 op=77 invoke-static/range {v19..v20}, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
+  0072..0074 op=0c move-result-object v0
+  0074..007a op=6e invoke-virtual {v6, v1, v0}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/Long;)V
+  007a..007e op=54 iget-object v5, v3, LX/0aq;->A02:LX/0KU;
+  007e..0082 op=1a const-string v7, "message_poll_option"
+  0082..0086 op=1a const-string v8, "_id = ?"
+  0086..008c op=71 invoke-static {v13, v14}, Ljava/lang/String;->valueOf(J)Ljava/lang/String;
+  008c..008e op=0c move-result-object v2
+  008e..0090 op=12 const/4 v1, #0x1
+  0090..0094 op=23 new-array v10, v4, [Ljava/lang/String;
+  0094..0096 op=12 const/4 v0, #0x0
+  0096..009a op=4d aput-object v2, v10, v0
+  009a..009e op=1a const-string v9, "PollMessageStore/updateAcceptedPollOption"
+  009e..00a4 op=74 invoke-virtual/range {v5..v10}, LX/0KU;->A02(Landroid/content/ContentValues;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;)I
+  00a4..00a6 op=0a move-result v0
+  00a6..00aa op=32 if-eq v0, v4, +0x3
+  00aa..00ac op=12 const/4 v1, #0x0
+  00ac..00b2 op=6e invoke-virtual {v3}, LX/0aq;->close()V
+  00b2..00b4 op=0f return v1
+  00b4..00b6 op=0d move-exception v1
+  00b6..00b8 op=27 throw v1
+  00b8..00ba op=0d move-exception v0
+  00ba..00c0 op=71 invoke-static {v3, v1}, LX/08N;->A00(Ljava/io/Closeable;Ljava/lang/Throwable;)V
+  00c0..00c2 op=27 throw v0
+.end method

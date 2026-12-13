@@ -1,0 +1,42 @@
+{
+  "at-least.txt": {
+    "bytes": 612,
+    "sha256": "e5f94c253808850497189abdb32706f995eaf3a7ae319c328081c791e77b2f29"
+  },
+  "excluded.txt": {
+    "bytes": 910,
+    "sha256": "9dd16d0bc3ae34b4f9d5d586643205773959b019a34a1eeb660622415dfb1909"
+  },
+  "inventory.json": {
+    "bytes": 2741,
+    "sha256": "362fcbfe5a062331bf8c4ee4c0eb6b616ee57b7a34d020c1a8b631aa9740a13a"
+  },
+  "manifest.json": {
+    "bytes": 1000,
+    "sha256": "af9eafff8b7060c2d4513d4adb98ec0d35c98c8b86dcf2b4ab47a31ae8fd25ef"
+  },
+  "mark-time.txt": {
+    "bytes": 1748,
+    "sha256": "2486146e7b2715a70a929e4335d8cccd9cd6a28add256f041b07b50595c6db30"
+  },
+  "status-compare.txt": {
+    "bytes": 1229,
+    "sha256": "40024cc1ecb98de4d824dcf07f27155069e9a48c64563946aac21d72980043ca"
+  },
+  "status-order.txt": {
+    "bytes": 1241,
+    "sha256": "5670c09c7c5f61a141d6081e32e0874613e4da7ceff6c96dc5ae434589965179"
+  },
+  "targets.json": {
+    "bytes": 1688,
+    "sha256": "67d1e89dc6c809e1a727a68821a8483a3fb9f2ac63badac471b69a4911aeb6df"
+  },
+  "tokens.json": {
+    "bytes": 23020,
+    "sha256": "eb23b56ce46354e68e6c09f38d69e568e8c3a7c012bc02450e15454531cb002a"
+  },
+  "unique.txt": {
+    "bytes": 940,
+    "sha256": "d39ffd95b880ec2b317e5460013eee4c474a410bcb56251bba6833e6ad646db7"
+  }
+}

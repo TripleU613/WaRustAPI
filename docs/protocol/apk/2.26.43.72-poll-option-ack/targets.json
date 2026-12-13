@@ -1,0 +1,13 @@
+{
+  "poll-option-ack": {
+    "class": "LX/FZp;",
+    "file": "poll-option-ack.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "Cw9",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/poll_results/ack.rs"
+    ]
+  }
+}

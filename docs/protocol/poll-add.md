@@ -66,3 +66,30 @@ ID must exist and compare strictly lower to win.
 and affected input index for a supplied persisted snapshot. Pass only rows
 from this poll. Journal proposals remain immutable. **Unknown.** Live option
 limits, storage outcomes and later acknowledgement reconciliation.
+
+## Option acknowledgement
+
+**Confirmed, Android 2.26.43.72.** [FZp.Cw9](apk/2.26.43.72-poll-option-ack/poll-option-ack.txt)
+0020..0096 requires an own child, zero parent A00, positive A0E, a valid
+status and row ID other than -1. [1e4.A00](apk/2.26.43.72-poll-option-guards/status-compare.txt)
+uses [array order](apk/2.26.43.72-poll-option-guards/status-order.txt)
+for the [threshold of 4](apk/2.26.43.72-poll-option-guards/at-least.txt).
+[1dX.A0J](apk/2.26.43.72-poll-option-guards/excluded.txt) excludes 7, 20 and 21.
+00c4..017c stops on an already timestamped child. Replacement paths use a
+[single pending row](apk/2.26.43.72-poll-option-guards/unique.txt).
+0558..05dc checks for an accepted digest before
+[16P.A00](apk/2.26.43.72-poll-option-guards/mark-time.txt) conditionally
+writes a previously null timestamp.
+
+At 02c8..02de [16P.A0E](apk/2.26.43.72-poll-option-writes/replace-option.txt)
+updates the accepted duplicate in place. At 05e4..05fe
+[16P.A04](apk/2.26.43.72-poll-option-writes/clear-pending.txt) clears the pending row.
+At 0466..0486 the capacity path commits only after promotion and
+[16P.A01](apk/2.26.43.72-poll-option-writes/delete-option.txt) removal of
+the displaced option and its selected and delivered references.
+
+**Local policy.** Supply one poll after deadline validation. Require a unique
+pending row, matching label and digest, and a resolved contributor before
+mutation. Only successful decisions change the in-memory snapshot.
+Duplicate and capacity rejection cleanup is separate. **Unknown.** Live
+database outcomes, notification behavior and contributor fallback.

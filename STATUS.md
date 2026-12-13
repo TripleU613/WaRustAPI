@@ -1,3 +1,5 @@
+**Poll option acknowledgements (2026-12-13, offline).** Supplied poll snapshots can promote pending rows and reconcile winning duplicate and capacity claims. [Evidence](docs/protocol/poll-add.md#option-acknowledgement)
+
 **Poll insertion conflicts (2026-12-13, offline).** The library resolves duplicate and capacity collisions against supplied rows. [Evidence](docs/protocol/poll-add.md#insertion-conflicts)
 
 **Timed poll proposals (2026-12-13, offline).** Direct, group and own-copy option proposals share the inclusive vote deadline check. [Evidence](docs/protocol/poll-add.md#proposal-deadlines)

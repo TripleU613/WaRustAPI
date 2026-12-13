@@ -1757,6 +1757,13 @@
   },
   "x-library-capabilities": [
     {
+      "symbol": "whatsapp_api::model::poll_results::PollOptionSnapshot::acknowledge",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Reconcile a validated own PollOptionAck on supplied single-poll rows, selected and delivered references. Only Accepted mutates the snapshot. Ignored, AlreadyResolved, Unresolved, Duplicate and Capacity leave it unchanged."
+    },
+    {
       "symbol": "whatsapp_api::model::poll_results::PollAddition::resolve_option",
       "x-cli": null,
       "x-transport": ["library"],

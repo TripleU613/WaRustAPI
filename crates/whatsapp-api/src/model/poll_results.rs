@@ -1,4 +1,6 @@
 //! Private, sender-reported poll and quiz totals.
+mod ack;
+pub use ack::{PollAckResult, PollOptionAck, PollOptionSnapshot, PollStoredOption};
 mod conflicts;
 use super::message::MediaReference;
 pub use conflicts::{PollOptionDecision, PollOptionRow, PollOptionSource};

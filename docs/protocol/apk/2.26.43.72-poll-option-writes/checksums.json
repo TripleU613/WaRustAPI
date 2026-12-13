@@ -1,0 +1,30 @@
+{
+  "clear-pending.txt": {
+    "bytes": 1852,
+    "sha256": "fcdda2efd23d8fcc3debf43eb41db5ae03f49022d04374de1643f71ade889226"
+  },
+  "delete-option.txt": {
+    "bytes": 3499,
+    "sha256": "2b6a7ac154d0958d6ac38833e81e0d63ee7c41fe3323d7c3a8341cedcc6d872a"
+  },
+  "inventory.json": {
+    "bytes": 2741,
+    "sha256": "362fcbfe5a062331bf8c4ee4c0eb6b616ee57b7a34d020c1a8b631aa9740a13a"
+  },
+  "manifest.json": {
+    "bytes": 1000,
+    "sha256": "af9eafff8b7060c2d4513d4adb98ec0d35c98c8b86dcf2b4ab47a31ae8fd25ef"
+  },
+  "replace-option.txt": {
+    "bytes": 3632,
+    "sha256": "ea50c9765903d44e449b2003097c30951599f3beae6695b9f84daac806dc7ed9"
+  },
+  "targets.json": {
+    "bytes": 866,
+    "sha256": "3ccdc71be029f118c5849bc45f0b2bc5022b0c325a0f1ceb22e276fe69e656ce"
+  },
+  "tokens.json": {
+    "bytes": 23020,
+    "sha256": "eb23b56ce46354e68e6c09f38d69e568e8c3a7c012bc02450e15454531cb002a"
+  }
+}

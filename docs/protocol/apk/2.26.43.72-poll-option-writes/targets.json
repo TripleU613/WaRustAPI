@@ -1,0 +1,35 @@
+{
+  "clear-pending": {
+    "class": "LX/16P;",
+    "file": "clear-pending.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A04",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/poll_results/ack.rs"
+    ]
+  },
+  "delete-option": {
+    "class": "LX/16P;",
+    "file": "delete-option.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A01",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/poll_results/ack.rs"
+    ]
+  },
+  "replace-option": {
+    "class": "LX/16P;",
+    "file": "replace-option.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0E",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/poll_results/ack.rs"
+    ]
+  }
+}
