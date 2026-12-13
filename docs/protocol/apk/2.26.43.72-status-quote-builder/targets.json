@@ -1,0 +1,26 @@
+{
+  "build": {
+    "class": "LX/DBe;",
+    "file": "build.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0v",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/reactions.rs"
+    ]
+  },
+  "copy": {
+    "class": "LX/DBc;",
+    "file": "copy.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0y",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/reactions.rs"
+    ]
+  }
+}

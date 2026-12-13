@@ -113,6 +113,24 @@ fn resolved_key(
     Ok(key)
 }
 
+// Android 2.26.43.72 DiW.109, Dee.dynamicMethod and FPo.AET
+// 00bc..0162. Preserve present empty text and optional E9N type.
+#[derive(prost::Message)]
+struct StatusQuote {
+    #[prost(int32, optional, tag = "1")]
+    kind: Option<i32>,
+    #[prost(string, optional, tag = "2")]
+    text: Option<String>,
+    #[prost(bytes = "vec", optional, tag = "3")]
+    thumbnail: Option<Vec<u8>>,
+    #[prost(message, optional, tag = "4")]
+    original: Option<Key>,
+}
+#[derive(prost::Message)]
+struct StatusQuoteEnvelope {
+    #[prost(message, optional, tag = "109")]
+    quote: Option<StatusQuote>,
+}
 /// Encode the quoted message nested inside a reply to a status answer.
 /// A fresh status key omits the participant. Set `explicit_type` for
 /// QUESTION_ANSWER, or clear it when the source carries no recognized type.
@@ -129,26 +147,8 @@ pub fn quoted_status_payload(
     if !matches!(&original.chat,ChatId::Broadcast(b) if b.is_status()) || text.len() > 65536 {
         return Err(invalid("invalid quoted status content"));
     }
-    // Android 2.26.43.72 DiW.109, Dee.dynamicMethod and FPo.AET
-    // 00bc..0162. Preserve present empty text and optional E9N type.
-    #[derive(prost::Message)]
-    struct Quote {
-        #[prost(int32, optional, tag = "1")]
-        kind: Option<i32>,
-        #[prost(string, optional, tag = "2")]
-        text: Option<String>,
-        #[prost(bytes = "vec", optional, tag = "3")]
-        thumbnail: Option<Vec<u8>>,
-        #[prost(message, optional, tag = "4")]
-        original: Option<Key>,
-    }
-    #[derive(prost::Message)]
-    struct Envelope {
-        #[prost(message, optional, tag = "109")]
-        quote: Option<Quote>,
-    }
-    let message = Envelope {
-        quote: Some(Quote {
+    let message = StatusQuoteEnvelope {
+        quote: Some(StatusQuote {
             kind: explicit_type.then_some(1),
             text: Some(text.into()),
             thumbnail: thumbnail.map(|t| t.as_bytes().to_vec()),
@@ -161,6 +161,74 @@ pub fn quoted_status_payload(
         return Err(invalid("quoted status exceeds local payload limit"));
     }
     Ok(message.encode_to_vec())
+}
+
+/// Update an existing nested status answer as Android FPo.AET does.
+/// Text and the three core status key fields are replaced. An absent
+/// thumbnail or implicit type leaves the corresponding old value intact.
+/// Use only for the same local builder. Existing participant and extension
+/// fields are retained and do not establish ownership.
+pub fn update_quoted_status_payload(
+    existing: &[u8],
+    original: &crate::model::message::MessageKey,
+    text: &str,
+    thumbnail: Option<&crate::model::message::LocationThumbnail>,
+    explicit_type: bool,
+) -> Result<Vec<u8>> {
+    use super::quotes::{field, root};
+    use prost::encoding::{DecodeContext, bytes::encode, decode_key, skip_field};
+
+    fn malformed() -> Error {
+        invalid("invalid existing status quote")
+    }
+    // Retain bytes outside the setters, including unknown extensions.
+    // Reject duplicate singular fields instead of choosing a hidden value.
+    fn retain(mut raw: &[u8], replaced: &[u32], out: &mut Vec<u8>) -> Result<()> {
+        let mut seen = [false; 4];
+        while !raw.is_empty() {
+            let start = raw;
+            let (tag, wire) = decode_key(&mut raw).map_err(|_| malformed())?;
+            skip_field(wire, tag, &mut raw, DecodeContext::default()).map_err(|_| malformed())?;
+            if let Some(flag) = seen.get_mut(tag as usize - 1)
+                && std::mem::replace(flag, true)
+            {
+                return Err(malformed());
+            }
+            if !replaced.contains(&tag) {
+                out.extend_from_slice(&start[..start.len() - raw.len()]);
+            }
+        }
+        Ok(())
+    }
+    // DiW.109 can share the envelope only with message context 35.
+    if root(existing) != Some(109)
+        || (crate::signal::payload_fields(existing)?.contains(&35) && field(existing, 35).is_none())
+    {
+        return Err(malformed());
+    }
+    StatusQuoteEnvelope::decode(existing).map_err(|_| malformed())?;
+    let old = field(existing, 109).ok_or_else(malformed)?;
+    let old_key = field(old, 4).unwrap_or_default();
+    let fresh = quoted_status_payload(original, text, thumbnail, explicit_type)?;
+    let new = field(&fresh, 109).ok_or_else(malformed)?;
+    // DBc.A0y copies the DiT builder. EfE.A01 sets fields 1..3
+    // and skips 4 for status. DBe.A0v builds the result.
+    let mut key = field(new, 4).ok_or_else(malformed)?.to_vec();
+    retain(old_key, &[1, 2, 3], &mut key)?;
+    // FPo.AET 00bc..0162 always sets text and key, conditionally
+    // sets thumbnail and type, then replaces DiW.109.
+    let mut answer = Vec::new();
+    retain(new, &[4], &mut answer)?;
+    let changed = crate::signal::payload_fields(new)?;
+    retain(old, &changed, &mut answer)?;
+    encode(4, &key, &mut answer);
+    let mut result = Vec::new();
+    retain(existing, &[109], &mut result)?;
+    encode(109, &answer, &mut result);
+    if result.len() > 65536 {
+        return Err(invalid("quoted status exceeds local payload limit"));
+    }
+    Ok(result)
 }
 
 /// Android 2.26.43.72 writer selection. The caller resolves the chat and
@@ -886,6 +954,83 @@ mod tests {
         ids::{ChatId, DeviceAddress},
         message::MessageKey,
     };
+    #[test]
+    fn status_builder_keeps_unset_fields_and_extensions() {
+        use super::super::quotes::field;
+        use prost::encoding::bytes::encode;
+        let mut key = target(Direction::Incoming).key;
+        key.chat = ChatId::from_jid(&Jid::parse("status@broadcast").unwrap()).unwrap();
+        // DiT with old ID, outgoing direction, participant and unknown field 5.
+        let old_key = b"\x10\x01\x1a\x03OLD\x22\x053@lid\x28\x07".to_vec();
+        // Dee with type, text, thumbnail and an unrelated field 6.
+        let mut old = b"\x08\x63\x12\x03old\x1a\x03\xff\xd8\xff\x30\x09".to_vec();
+        encode(4, &old_key, &mut old);
+        let mut existing = b"\x9a\x02\x02\x08\x01".to_vec(); // DiW.35
+        encode(109, &old, &mut existing);
+        let updated = update_quoted_status_payload(&existing, &key, "", None, false).unwrap();
+        assert_eq!(field(&updated, 35).unwrap(), b"\x08\x01");
+        let inner = field(&updated, 109).unwrap();
+        assert!(inner.windows(2).any(|w| w == b"\x30\x09"));
+        assert!(field(inner, 4).unwrap().ends_with(b"\x28\x07"));
+        let quote = StatusQuoteEnvelope::decode(updated.as_slice())
+            .unwrap()
+            .quote
+            .unwrap();
+        assert_eq!(quote.text.as_deref(), Some(""));
+        assert_eq!(quote.kind, Some(99));
+        assert_eq!(quote.thumbnail.as_deref(), Some(&b"\xff\xd8\xff"[..]));
+        let original = quote.original.unwrap();
+        assert_eq!(original.id.as_deref(), Some(key.id.as_str()));
+        assert_eq!(original.remote_jid.as_deref(), Some("status@broadcast"));
+        assert_eq!(original.from_me, Some(false));
+        assert_eq!(original.participant.as_deref(), Some("3@lid"));
+        assert_eq!(
+            update_quoted_status_payload(&updated, &key, "", None, false).unwrap(),
+            updated
+        );
+        let new_thumb = crate::model::message::LocationThumbnail::try_from(
+            bytes::Bytes::from_static(b"\xff\xd8\xffnew"),
+        )
+        .unwrap();
+        let replaced =
+            update_quoted_status_payload(&updated, &key, "new", Some(&new_thumb), true).unwrap();
+        let quote = StatusQuoteEnvelope::decode(replaced.as_slice())
+            .unwrap()
+            .quote
+            .unwrap();
+        assert_eq!(quote.thumbnail.as_deref(), Some(new_thumb.as_bytes()));
+        assert_eq!(quote.text.as_deref(), Some("new"));
+        assert_eq!(quote.kind, Some(1));
+    }
+
+    #[test]
+    fn status_builder_rejects_ambiguous_or_oversized_quotes() {
+        let mut key = target(Direction::Outgoing).key;
+        key.chat = ChatId::from_jid(&Jid::parse("status@broadcast").unwrap()).unwrap();
+        let update =
+            |old: &[u8], text: &str| update_quoted_status_payload(old, &key, text, None, false);
+        let empty = b"\xea\x06\x00";
+        assert_eq!(
+            update(empty, "ok").unwrap(),
+            quoted_status_payload(&key, "ok", None, false).unwrap()
+        );
+        for bad in [
+            &b""[..],
+            b"\xea\x06\x00\xea\x06\x00",
+            b"\x0a\x00\xea\x06\x00",
+            b"\xea\x06\x04\x12\x00\x12\x00",
+            b"\xea\x06\x06\x22\x04\x10\x00\x10\x01",
+            b"\xea\x06\x02\x20\x00",
+            b"\x98\x02\x01\xea\x06\x00",
+        ] {
+            assert!(update(bad, "").is_err());
+        }
+        let mut old = Vec::new();
+        prost::encoding::bytes::encode(35, &vec![0u8; 65000], &mut old);
+        old.extend_from_slice(empty);
+        assert!(update(&old, &"x".repeat(600)).is_err());
+    }
+
     fn target(direction: Direction) -> MessageRef {
         let peer = Jid::parse("15555550101@s.whatsapp.net").unwrap();
         MessageRef {

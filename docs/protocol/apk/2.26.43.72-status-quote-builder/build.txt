@@ -1,0 +1,14 @@
+# APK-derived structural disassembly: LX/DBe;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A0v(LL) flags=0x9 registers=1
+  # full signature: LX/DBe;->A0v(Lcom/google/protobuf/GeneratedMessageLite$Builder;)LX/DiT;
+  0000..0006 op=6e invoke-virtual {v0}, Lcom/google/protobuf/GeneratedMessageLite$Builder;->build()Lcom/google/protobuf/GeneratedMessageLite;
+  0006..0008 op=0c move-result-object v0
+  0008..000c op=1f check-cast v0, LX/DiT;
+  000c..0012 op=6e invoke-virtual {v0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+  0012..0014 op=11 return-object v0
+  # exception table: 0 try range(s)
+.end method

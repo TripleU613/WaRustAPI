@@ -77,8 +77,29 @@ original, a validated optional thumbnail and a 64 KiB total limit. Tests
 wrap each combination of absent/present type and thumbnail in direct and
 group replies and check the separate reply target and original status ID.
 
-**Unknown.** Merging an existing builder
-and live acceptance. No status lookup or transmission occurs here.
+### Updating a quoted status answer
+
+**Confirmed, Android 2.26.43.72.** [FPo.AET](apk/2.26.43.72-status-quote-writer/writer.txt)
+0024..0044 calls toBuilder on the previous Dee or its default instance.
+0044..006c retrieves the previous DiT or its default and calls
+[DBc.A0y](apk/2.26.43.72-status-quote-builder/copy.txt), which also
+calls toBuilder. The key setters described above therefore replace remote,
+direction and ID while leaving an existing participant in place.
+[DBe.A0v](apk/2.26.43.72-status-quote-builder/build.txt) builds that DiT.
+At 00bc..0162 FPo always sets text and original key. The null branches for
+thumbnail and type skip their setters without clearing either field.
+
+**Inferred, offline.** `reactions::update_quoted_status_payload` takes the
+previous inner message from the same builder. It preserves untouched
+extension bytes and message context 35. A retained participant is a claim
+and does not change the receiver's ownership checks. Rust rejects mixed
+roots, duplicate known singular fields and inputs or results above 64 KiB.
+The `status_builder` tests cover an empty builder, repeated updates,
+extension retention, explicit false direction, thumbnail replacement,
+ambiguous inputs and growth beyond the bound.
+
+**Unknown.** Live acceptance, exact Android serialization order for
+extensions and runtime builder reuse. No status lookup or transmission occurs here.
 
 ## Media status quotes
 
