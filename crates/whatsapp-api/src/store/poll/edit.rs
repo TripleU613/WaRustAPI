@@ -104,6 +104,25 @@ impl PollCheckpoint {
 }
 
 pub(super) fn retained(tx: &ReadTx<'_>, expected: &EventEnvelope) -> Result<Option<EventEnvelope>> {
+    let Some(saved) = retained_record(tx, expected)? else {
+        return Ok(None);
+    };
+    // Local display policy. The ballot closing time governs voting, while
+    // the host's disappearing timer governs access to the whole poll.
+    if let SyncEvent::NewMessage(m) = &saved.event
+        && (m.ephemerality.view_once
+            || !m.within_disappearing_timer(crate::model::time::Timestamp::now()))
+    {
+        return Ok(None);
+    }
+    Ok(Some(saved))
+}
+
+// Settlement still needs the exact journal record after a poll disappears.
+pub(super) fn retained_record(
+    tx: &ReadTx<'_>,
+    expected: &EventEnvelope,
+) -> Result<Option<EventEnvelope>> {
     if expected.account_generation != tx.generation()
         || expected.account_id != *tx.store.account_id()
         || expected.cursor == EventCursor::START

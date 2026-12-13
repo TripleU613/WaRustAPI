@@ -31,3 +31,26 @@ containing expired, view-once or recursively wrapped content.
 
 **Unknown.** Live behavior, current option limit, late parent association,
 specialized wrapper combinations and outbound snapshot or image support.
+
+## Journal poll lifetime
+
+**Confirmed static, Android 2.26.43.72.** Dpl.A0H reads the personal
+ballot at 0042..0052 before binding choices at 01e6..020a. This is evidence
+for the display order. Native visibility checks before binding remain unknown.
+
+**Local policy, offline.** Rust checks the exact retained parent before
+reading ballots for results, quiz feedback, personal selection and controls.
+It also checks before preparing an edit, vote draft or local option.
+View-once parents stay hidden. A timed parent requires a positive server
+timestamp no later than the local clock and follows the [host deadline
+rule](call-log.md#timed-call-reports-and-quotes). The voting end time
+remains separate so a closed poll can still show results.
+
+An existing child acknowledgement still checks the exact journal row,
+generation, reservation and supersession. Expiration changes visibility
+without deleting ballots or cancelling pending settlement. Raw tally
+lookups and the historical event journal remain independent.
+
+The direct and group cases in `quiz_feedback_requires_own_current_ballot`
+exercise timed, expired, undated and view-once parents across the three
+personal display readers.

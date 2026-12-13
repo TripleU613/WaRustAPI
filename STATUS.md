@@ -1,3 +1,5 @@
+**Poll visibility (2026-12-13, offline).** [Journal poll views](docs/protocol/poll-results.md#journal-poll-lifetime) withhold view-once and expired parents. Existing local child acknowledgements retain their independent settlement checks.
+
 **Call display deadlines (2026-12-13, offline).** [Timed reports and quotes](docs/protocol/call-log.md#timed-call-reports-and-quotes) disappear from call views at the host deadline. Independent local call history remains available. Native call-specific behavior remains unverified.
 
 **Current journal views (2026-12-13, offline).** [Recent statuses](docs/protocol/status-context.md#current-journal-display) and [call report views](docs/protocol/call-log.md#current-call-views) check later clears, deletions, edits and revocations in a single read snapshot. Historical events and independent call history remain unchanged.

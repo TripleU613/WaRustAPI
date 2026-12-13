@@ -1789,7 +1789,7 @@
       "x-cli": null,
       "x-transport": ["library"],
       "x-live": false,
-      "description": "Read a retained quiz creation and the current account's resolved ballot from a single snapshot. choices contains Hidden, SelectedCorrect, SelectedIncorrect, UnselectedCorrect or UnselectedIncorrect per option in creation order. Returns None for stale, unsupported or ambiguous input. Trimmed cursors propagate store errors. No score, identity or option labels are returned."
+      "description": "Treat view-once or expired parents as unavailable. Timed parents need a positive server timestamp at or before the local clock. Read a retained quiz creation and the current account's resolved ballot from a single snapshot. choices contains Hidden, SelectedCorrect, SelectedIncorrect, UnselectedCorrect or UnselectedIncorrect per option in creation order. Returns None for stale, unsupported or ambiguous input. Trimmed cursors propagate store errors. No score, identity or option labels are returned."
     },
     {
       "symbol": "whatsapp_api::store::poll::GroupPollTally::read",
@@ -2196,14 +2196,14 @@
       "x-cli": null,
       "x-transport": ["library"],
       "x-live": false,
-      "description": "Supported journal edits preserve surviving choice IDs and exclude removed selections. Build an unsent PollVote from a retained plain or extended poll, local option id, now_ms and optional message_status. Preserves the parent key and exact selected labels. Empty selection withdraws. Returns None for stale, ambiguous, disabled or invalid selections. No notice handling, mutation, scheduling or dispatch."
+      "description": "Treat view-once or expired parents as unavailable. Timed parents need a positive server timestamp at or before the local clock. Supported journal edits preserve surviving choice IDs and exclude removed selections. Build an unsent PollVote from a retained plain or extended poll, local option id, now_ms and optional message_status. Preserves the parent key and exact selected labels. Empty selection withdraws. Returns None for stale, ambiguous, disabled or invalid selections. No notice handling, mutation, scheduling or dispatch."
     },
     {
       "symbol": "whatsapp_api::store::poll::PollSelection::read",
       "x-cli": null,
       "x-transport": ["library"],
       "x-live": false,
-      "description": "Supported journal edits preserve surviving choice IDs and exclude removed selections. Load ordered visible choices and the resolved personal ballot from a retained plain or extended Android poll. None for stale, unsupported or ambiguous data."
+      "description": "Treat view-once or expired parents as unavailable. Timed parents need a positive server timestamp at or before the local clock. Supported journal edits preserve surviving choice IDs and exclude removed selections. Load ordered visible choices and the resolved personal ballot from a retained plain or extended Android poll. None for stale, unsupported or ambiguous data."
     },
     {
       "symbol": "whatsapp_api::store::poll::PollSelection::visible",
@@ -2273,7 +2273,7 @@
       "x-cli": null,
       "x-transport": ["library"],
       "x-live": false,
-      "description": "Supported journal edits preserve surviving choice IDs and exclude removed selections. Read a retained plain or extended direct or incoming group poll and personal quiz feedback together. Returns ordered rows with id, votes, progress, optional checked (personal selection) and optional feedback. A resolved withdrawal leaves every row unchecked. Unknown personal membership leaves checked absent on regular polls without suppressing observed counts. Before any resolved ballot, visible options show local zero counts and zero progress. PollResults::read still requires a recorded tally. Unsupported parents, stale creations, ambiguous labels or unresolved quiz feedback return None."
+      "description": "Treat view-once or expired parents as unavailable. Timed parents need a positive server timestamp at or before the local clock. Supported journal edits preserve surviving choice IDs and exclude removed selections. Read a retained plain or extended direct or incoming group poll and personal quiz feedback together. Returns ordered rows with id, votes, progress, optional checked (personal selection) and optional feedback. A resolved withdrawal leaves every row unchecked. Unknown personal membership leaves checked absent on regular polls without suppressing observed counts. Before any resolved ballot, visible options show local zero counts and zero progress. PollResults::read still requires a recorded tally. Unsupported parents, stale creations, ambiguous labels or unresolved quiz feedback return None."
     },
     {
       "symbol": "whatsapp_api::store::poll::PollDisplayRow::bind",
@@ -2287,14 +2287,14 @@
       "x-cli": null,
       "x-transport": ["library"],
       "x-live": false,
-      "description": "Supported journal edits preserve surviving choice IDs and exclude removed selections. Read a retained plain or extended Android poll and its observed direct or incoming group ballots in one transaction. Returns distinct voters with visible selections and ordered rows with local id, votes and progress relative to the largest count. None for unavailable, stale, ambiguous or unsupported data."
+      "description": "Treat view-once or expired parents as unavailable. Timed parents need a positive server timestamp at or before the local clock. Supported journal edits preserve surviving choice IDs and exclude removed selections. Read a retained plain or extended Android poll and its observed direct or incoming group ballots in one transaction. Returns distinct voters with visible selections and ordered rows with local id, votes and progress relative to the largest count. None for unavailable, stale, ambiguous or unsupported data."
     },
     {
       "symbol": "whatsapp_api::store::poll::PollControls::read",
       "x-cli": null,
       "x-transport": ["library"],
       "x-live": false,
-      "description": "Replay supported edits before counting editor exclusions. Project visible option IDs in Android order, separate sender-local pending IDs, any_addition and removable option IDs from a retained poll, PollControlRules and excluded editor IDs. Returns None for an unavailable snapshot. No mutation or dispatch."
+      "description": "Treat view-once or expired parents as unavailable. Timed parents need a positive server timestamp at or before the local clock. Replay supported edits before counting editor exclusions. Project visible option IDs in Android order, separate sender-local pending IDs, any_addition and removable option IDs from a retained poll, PollControlRules and excluded editor IDs. Returns None for an unavailable snapshot. No mutation or dispatch."
     },
     {
       "symbol": "whatsapp_api::store::poll::PollChildRemoval::apply",
@@ -2315,21 +2315,21 @@
       "x-cli": null,
       "x-transport": ["library"],
       "x-live": false,
-      "description": "Supported parent edits free capacity and keep removed labels reserved. Save an unsent pending poll proposal with a retained creation, fresh child MessageId, label and LocalPollRules. A missing account LID yields MissingContributor. LocalPollSave returns Saved(cursor), IdInUse(cursor), MissingContributor or Refused(JournalPollOption). An ID collision gives no assurance of equal content. Retry uncertain commits only with the same ID. No send, server timestamp or acceptance."
+      "description": "Treat view-once or expired parents as unavailable. Timed parents need a positive server timestamp at or before the local clock. Supported parent edits free capacity and keep removed labels reserved. Save an unsent pending poll proposal with a retained creation, fresh child MessageId, label and LocalPollRules. A missing account LID yields MissingContributor. LocalPollSave returns Saved(cursor), IdInUse(cursor), MissingContributor or Refused(JournalPollOption). An ID collision gives no assurance of equal content. Retry uncertain commits only with the same ID. No send, server timestamp or acceptance."
     },
     {
       "symbol": "whatsapp_api::store::poll::PollCheckpoint::prepare_journal_option",
       "x-cli": null,
       "x-transport": ["library"],
       "x-live": false,
-      "description": "Supported parent edits free capacity and keep removed labels reserved. Read a retained Android poll and its automatic rows, derive ownership from the saved direction, and apply LocalPollRules to the supplied label using the bundled counter. JournalPollOption returns Prepared with name and option_sha256, Stale, NotPoll, UnresolvedCreator, SnapshotMismatch or Refused with LocalPollError. Trimmed cursors propagate store errors. No reservation, send or mutation."
+      "description": "Treat view-once or expired parents as unavailable. Timed parents need a positive server timestamp at or before the local clock. Supported parent edits free capacity and keep removed labels reserved. Read a retained Android poll and its automatic rows, derive ownership from the saved direction, and apply LocalPollRules to the supplied label using the bundled counter. JournalPollOption returns Prepared with name and option_sha256, Stale, NotPoll, UnresolvedCreator, SnapshotMismatch or Refused with LocalPollError. Trimmed cursors propagate store errors. No reservation, send or mutation."
     },
     {
       "symbol": "whatsapp_api::store::poll::PollCheckpoint::check_journal_edit",
       "x-cli": null,
       "x-transport": ["library"],
       "x-live": false,
-      "description": "Read the expected creation and current automatic additions in one transaction. Validate retained choices against surviving originals after supported edits and include the supplied count of successful additions outside the checkpoint. PollEditCheck returns Allowed, Stale, UnresolvedCreator or Refused with a PollEditError. Trimmed cursors propagate store errors. No transmission or mutation."
+      "description": "Treat view-once or expired parents as unavailable. Timed parents need a positive server timestamp at or before the local clock. Read the expected creation and current automatic additions in one transaction. Validate retained choices against surviving originals after supported edits and include the supplied count of successful additions outside the checkpoint. PollEditCheck returns Allowed, Stale, UnresolvedCreator or Refused with a PollEditError. Trimmed cursors propagate store errors. No transmission or mutation."
     },
     {
       "symbol": "whatsapp_api::model::poll_results::AndroidPoll::prepare_local_option",

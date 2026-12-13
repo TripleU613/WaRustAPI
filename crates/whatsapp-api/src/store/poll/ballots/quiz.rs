@@ -305,6 +305,30 @@ mod tests {
             let SyncEvent::NewMessage(mut plain) = saved.event.clone() else {
                 panic!()
             };
+            // Keep the same quiz shape and identity context. Only the
+            // message lifetime changes. Check the public views independently.
+            use crate::model::time::Timestamp;
+            for (id, once, sent, ttl, visible) in [
+                ("ONCE", true, None, None, false),
+                ("EXPIRED", false, Some(Timestamp(1)), Some(1), false),
+                ("MISSING", false, None, Some(60), false),
+                ("CURRENT", false, Some(Timestamp::now()), Some(3600), true),
+            ] {
+                let mut host = plain.clone();
+                host.key.id = MessageId::new(id).unwrap();
+                host.ephemerality.view_once = once;
+                host.ephemerality.expiration_seconds = ttl;
+                host.server_timestamp = sent;
+                let row = db.append_event(SyncEvent::NewMessage(host)).unwrap();
+                db.read(|tx| {
+                    assert!(crate::store::poll::edit::retained_record(tx, &row)?.is_some());
+                    assert_eq!(PollDisplayRow::read(tx, &row)?.is_some(), visible, "{id}");
+                    assert_eq!(QuizFeedback::read(tx, &row)?.is_some(), visible, "{id}");
+                    assert_eq!(PollSelection::read(tx, &row)?.is_some(), visible, "{id}");
+                    Ok(())
+                })
+                .unwrap();
+            }
             plain.key.id = MessageId::new("PLAIN").unwrap();
             plain.content = MessageContent::Poll {
                 name: "Q".into(),

@@ -1,7 +1,7 @@
 //! Android 2.26.43.72 FZp.CxR and Cw9 applied to retained local children.
 use super::{
     PollCheckpoint,
-    edit::{Creator, creator_rows, retained, superseded},
+    edit::{Creator, creator_rows, retained_record, superseded},
     local::reservation_key,
 };
 use crate::{
@@ -46,7 +46,7 @@ impl LocalPollAck {
         let unresolved = (Unresolved, PollChildVisibility::Unchanged);
         store.write(|tx| {
             let read = store.read_snapshot()?;
-            let Some(saved) = retained(&read, expected)? else {
+            let Some(saved) = retained_record(&read, expected)? else {
                 return Ok(unresolved);
             };
             let SyncEvent::NewMessage(parent) = &saved.event else {
