@@ -1,3 +1,5 @@
+**Saved media quotes (2026-12-13, offline).** [Image, video and document snapshots](docs/protocol/messaging-transport.md#saved-image-video-and-document-quotes) retain display fields and omit media credentials from ordinary direct replies. Wrapped media and handset rendering remain unverified.
+
 **Saved audio quotes (2026-12-13, offline).** [Reduced snapshots](docs/protocol/messaging-transport.md#saved-audio-quote-snapshots) omit audio keys and routes. Malformed outer quote framing falls back to empty content. Live rendering remains unverified.
 
 **Audio display writer (2026-12-13, offline).** [Waveform and ARGB setters](docs/protocol/media-network-outcomes.md#audio-display-writer) update prepared audio independently. Status posting and handset rendering remain unverified.

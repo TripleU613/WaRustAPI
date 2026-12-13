@@ -1,0 +1,26 @@
+# APK-derived structural disassembly: LX/EBG;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method forNumber(LI) flags=0x9 registers=2
+  # full signature: LX/EBG;->forNumber(I)LX/EBG;
+  0000..0004 op=38 if-eqz v1, +0x16
+  0004..0006 op=12 const/4 v0, #0x1
+  0006..000a op=32 if-eq v1, v0, +0x10
+  000a..000c op=12 const/4 v0, #0x2
+  000c..0010 op=32 if-eq v1, v0, +0xa
+  0010..0012 op=12 const/4 v0, #0x3
+  0012..0016 op=32 if-eq v1, v0, +0x4
+  0016..0018 op=12 const/4 v0, #0x0
+  0018..001a op=11 return-object v0
+  001a..001e op=62 sget-object v0, LX/EBG;->A02:LX/EBG;
+  001e..0020 op=11 return-object v0
+  0020..0024 op=62 sget-object v0, LX/EBG;->A04:LX/EBG;
+  0024..0026 op=11 return-object v0
+  0026..002a op=62 sget-object v0, LX/EBG;->A01:LX/EBG;
+  002a..002c op=11 return-object v0
+  002c..0030 op=62 sget-object v0, LX/EBG;->A03:LX/EBG;
+  0030..0032 op=11 return-object v0
+  # exception table: 0 try range(s)
+.end method

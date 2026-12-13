@@ -1,0 +1,58 @@
+{
+  "common.txt": {
+    "bytes": 689,
+    "sha256": "a2c999200c16835e9a38cd20e6f792916293bbe361f0b3075a09fe54a064be18"
+  },
+  "document.txt": {
+    "bytes": 6168,
+    "sha256": "5a540f52cce2daa53d0298815de63d6a3b9f97791d3a3c2ba8785ca6a21de243"
+  },
+  "gif.txt": {
+    "bytes": 1132,
+    "sha256": "8ce33f04cf7b3cead650eb7fb07d53ac320af01dfc21034fc93144ee935a03c2"
+  },
+  "image.txt": {
+    "bytes": 7626,
+    "sha256": "7f6720b291b7c5fd4dbcd4128df289bfd574a98992405fe516f3c15a9e2c2845"
+  },
+  "inventory.json": {
+    "bytes": 2741,
+    "sha256": "362fcbfe5a062331bf8c4ee4c0eb6b616ee57b7a34d020c1a8b631aa9740a13a"
+  },
+  "manifest.json": {
+    "bytes": 1000,
+    "sha256": "af9eafff8b7060c2d4513d4adb98ec0d35c98c8b86dcf2b4ab47a31ae8fd25ef"
+  },
+  "more.txt": {
+    "bytes": 687,
+    "sha256": "dbf4ac09715053e9a28aade230e06e7d0804a96fea8324418e329c9dc29cd385"
+  },
+  "names.txt": {
+    "bytes": 591,
+    "sha256": "3839c6d9b63160de9dd6169c5cc636274d84cd59f56c93154067f7d7b2f87d05"
+  },
+  "tail.txt": {
+    "bytes": 662,
+    "sha256": "f6c5a9bcaee2e6ed06ade05be246b7c4fd3589e4f777dbbf5521df21c039ee74"
+  },
+  "targets.json": {
+    "bytes": 3086,
+    "sha256": "29b39403326aa48a9d828886e1d909e357f6a113305753dc585cdc4f3cf719b9"
+  },
+  "tokens.json": {
+    "bytes": 23020,
+    "sha256": "eb23b56ce46354e68e6c09f38d69e568e8c3a7c012bc02450e15454531cb002a"
+  },
+  "values.txt": {
+    "bytes": 1858,
+    "sha256": "6e7f0121ec37122d09d2ee1beb3fa50a23942c991b2f5cdfe2bd812485e9ab36"
+  },
+  "video.txt": {
+    "bytes": 7972,
+    "sha256": "5075b0f755e0ad221a864f9e2664d6b71df112ec2fbe3014f7976795ea52e9d1"
+  },
+  "videonames.txt": {
+    "bytes": 817,
+    "sha256": "6d4747568bd0e6edfe1c7367baaaff853b3666b1cb13c502b0b074687363ced5"
+  }
+}

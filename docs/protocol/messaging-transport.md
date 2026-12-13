@@ -698,9 +698,28 @@ a malformed suffix could return the entire original buffer, including a
 poll secret. Tests put synthetic secret markers before malformed suffixes
 and in audio transport fields and verify they do not enter the reply.
 
-**Unknown.** Android rollout default, live rendering and acceptance. This
-change covers the saved audio branch only. Other media retain their prior
-snapshot policy.
+**Unknown.** Android rollout default, live rendering and acceptance. Other media branches are covered below.
+
+### Saved image, video and document quotes
+
+**Confirmed, Android 2.26.43.72.** [FQr.C9P](apk/2.26.43.72-audio-display-writer/copy.txt)
+00f2..01f2 builds a fresh [DiL](apk/2.26.43.72-media-quote-fields/image.txt)
+with present MIME, caption, dimensions, thumbnail, view-once, accessibility
+label and cleaned context. At 0220..0376 [DiM](apk/2.26.43.72-media-quote-fields/video.txt)
+also carries seconds, GIF playback and attribution. At 02ea..0304
+[EBG.forNumber](apk/2.26.43.72-media-quote-fields/gif.txt) recognizes
+0 through 3 and falls back to [A03, NONE](apk/2.26.43.72-media-quote-fields/values.txt)
+for a present unrecognized attribution. At 038c..0556 the
+[Di0 document](apk/2.26.43.72-media-quote-fields/document.txt) branch
+retains MIME, title, page count, file name, vCard flag, thumbnail and
+its dimensions, caption, accessibility label and cleaned context.
+
+**Local policy, offline.** Use these reduced forms for ordinary saved
+direct replies regardless of the rollout. Reject ambiguous roots,
+duplicate retained fields and any image or video view-once marker by
+quoting empty content. The encrypted-store test builds replies from four
+saved media types, checks exact nested bytes and verifies each unchanged
+source record. Wrapped media and handset rendering remain unverified.
 
 ### Contact device-list synchronization (comparison 2.26.37.71)
 

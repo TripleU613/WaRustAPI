@@ -1,0 +1,14 @@
+# APK-derived structural disassembly: LX/DBb;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A1G(VLLL) flags=0x9 registers=4
+  # full signature: LX/DBb;->A1G(Ljava/lang/Object;Ljava/lang/Object;[Ljava/lang/Object;)V
+  0000..0004 op=13 const/16 v0, #0x11
+  0004..0008 op=4d aput-object v1, v3, v0
+  0008..000c op=13 const/16 v0, #0x12
+  000c..0010 op=4d aput-object v2, v3, v0
+  0010..0012 op=0e return-void
+  # exception table: 0 try range(s)
+.end method

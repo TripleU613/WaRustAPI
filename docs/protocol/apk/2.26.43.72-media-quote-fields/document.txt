@@ -1,0 +1,114 @@
+# APK-derived structural disassembly: LX/Di0;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method dynamicMethod(LLLL) flags=0x11 registers=7
+  # full signature: LX/Di0;->dynamicMethod(Lcom/google/protobuf/GeneratedMessageLite$MethodToInvoke;Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+  0000..0006 op=6e invoke-virtual {v4}, Ljava/lang/Enum;->ordinal()I
+  0006..0008 op=0a move-result v2
+  0008..000a op=12 const/4 v1, #0x1
+  000a..000c op=12 const/4 v0, #0x0
+  000c..0012 op=2b packed-switch v2, payload@0x18c, cases=[0:@0x1c, 1:@0x26, 2:@0x2e, 3:@0x17e, 4:@0x13e, 5:@0x28, 6:@0x14a], default@0x12
+  0012..0018 op=71 invoke-static {}, LX/8t1;->A1K()Ljava/lang/UnsupportedOperationException;
+  0018..001a op=0c move-result-object v0
+  001a..001c op=27 throw v0
+  001c..0022 op=71 invoke-static {v1}, Ljava/lang/Byte;->valueOf(B)Ljava/lang/Byte;
+  0022..0024 op=0c move-result-object v0
+  0024..0026 op=11 return-object v0
+  0026..0028 op=11 return-object v0
+  0028..002c op=62 sget-object v0, LX/Di0;->DEFAULT_INSTANCE:LX/Di0;
+  002c..002e op=11 return-object v0
+  002e..0032 op=13 const/16 v0, #0x16
+  0032..0036 op=23 new-array v2, v0, [Ljava/lang/Object;
+  0036..003c op=71 invoke-static {v2}, LX/8t2;->A1Y([Ljava/lang/Object;)V
+  003c..0042 op=1b const-string/jumbo v0, "url_"
+  0042..0046 op=4d aput-object v0, v2, v1
+  0046..004a op=1a const-string v1, "mimetype_"
+  004a..004c op=12 const/4 v0, #0x2
+  004c..0050 op=4d aput-object v1, v2, v0
+  0050..0056 op=1b const-string/jumbo v0, "title_"
+  0056..005c op=71 invoke-static {v2, v0}, LX/DBg;->A1J([Ljava/lang/Object;Ljava/lang/Object;)V
+  005c..0060 op=1a const-string v1, "fileLength_"
+  0060..0062 op=12 const/4 v0, #0x5
+  0062..0066 op=4d aput-object v1, v2, v0
+  0066..006a op=1a const-string v1, "pageCount_"
+  006a..006c op=12 const/4 v0, #0x6
+  006c..0070 op=4d aput-object v1, v2, v0
+  0070..0074 op=1a const-string v1, "mediaKey_"
+  0074..0076 op=12 const/4 v0, #0x7
+  0076..007a op=4d aput-object v1, v2, v0
+  007a..007e op=1a const-string v1, "fileName_"
+  007e..0082 op=13 const/16 v0, #0x8
+  0082..0086 op=4d aput-object v1, v2, v0
+  0086..008a op=1a const-string v1, "fileEncSha256_"
+  008a..008e op=13 const/16 v0, #0x9
+  008e..0092 op=4d aput-object v1, v2, v0
+  0092..0096 op=1a const-string v1, "directPath_"
+  0096..009a op=13 const/16 v0, #0xa
+  009a..009e op=4d aput-object v1, v2, v0
+  009e..00a2 op=1a const-string v1, "mediaKeyTimestamp_"
+  00a2..00a6 op=13 const/16 v0, #0xb
+  00a6..00aa op=4d aput-object v1, v2, v0
+  00aa..00ae op=1a const-string v1, "contactVcard_"
+  00ae..00b2 op=13 const/16 v0, #0xc
+  00b2..00b6 op=4d aput-object v1, v2, v0
+  00b6..00bc op=1b const-string/jumbo v1, "thumbnailDirectPath_"
+  00bc..00c0 op=13 const/16 v0, #0xd
+  00c0..00c4 op=4d aput-object v1, v2, v0
+  00c4..00ca op=1b const-string/jumbo v1, "thumbnailSha256_"
+  00ca..00ce op=13 const/16 v0, #0xe
+  00ce..00d2 op=4d aput-object v1, v2, v0
+  00d2..00d8 op=1b const-string/jumbo v1, "thumbnailEncSha256_"
+  00d8..00dc op=13 const/16 v0, #0xf
+  00dc..00e0 op=4d aput-object v1, v2, v0
+  00e0..00e4 op=1a const-string v1, "jpegThumbnail_"
+  00e4..00e8 op=13 const/16 v0, #0x10
+  00e8..00ec op=4d aput-object v1, v2, v0
+  00ec..00f0 op=1a const-string v1, "contextInfo_"
+  00f0..00f4 op=13 const/16 v0, #0x11
+  00f4..00f8 op=4d aput-object v1, v2, v0
+  00f8..00fe op=1b const-string/jumbo v1, "thumbnailHeight_"
+  00fe..0102 op=13 const/16 v0, #0x12
+  0102..0106 op=4d aput-object v1, v2, v0
+  0106..010c op=1b const-string/jumbo v1, "thumbnailWidth_"
+  010c..0110 op=13 const/16 v0, #0x13
+  0110..0114 op=4d aput-object v1, v2, v0
+  0114..0118 op=1a const-string v1, "caption_"
+  0118..011c op=13 const/16 v0, #0x14
+  011c..0120 op=4d aput-object v1, v2, v0
+  0120..0124 op=1a const-string v1, "accessibilityLabel_"
+  0124..0128 op=13 const/16 v0, #0x15
+  0128..012c op=4d aput-object v1, v2, v0
+  012c..0130 op=1a const-string v1, "\u{1}\u{15}\0\u{1}\u{1}\u{15}\u{15}\0\0\0\u{1}ဈ\0\u{2}ဈ\u{1}\u{3}ဈ\u{2}\u{4}ည\u{3}\u{5}ဃ\u{4}\u{6}ဋ\u{5}\u{7}ည\u{6}\u{8}ဈ\u{7}\tည\u{8}\nဈ\t\u{b}ဂ\n\u{c}ဇ\u{b}\rဈ\u{c}\u{e}ည\r\u{f}ည\u{e}\u{10}ည\u{f}\u{11}ဉ\u{10}\u{12}ဋ\u{11}\u{13}ဋ\u{12}\u{14}ဈ\u{13}\u{15}ဈ\u{14}"
+  0130..0134 op=62 sget-object v0, LX/Di0;->DEFAULT_INSTANCE:LX/Di0;
+  0134..013a op=71 invoke-static {v0, v1, v2}, Lcom/google/protobuf/GeneratedMessageLite;->newMessageInfo(Lcom/google/protobuf/MessageLite;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/Object;
+  013a..013c op=0c move-result-object v0
+  013c..013e op=11 return-object v0
+  013e..0142 op=22 new-instance v0, LX/DW4;
+  0142..0148 op=70 invoke-direct {v0}, LX/DW4;-><init>()V
+  0148..014a op=11 return-object v0
+  014a..014e op=62 sget-object v0, LX/Di0;->PARSER:Lcom/google/protobuf/Parser;
+  014e..0152 op=39 if-nez v0, +0x1d
+  0152..0156 op=1c const-class v1, LX/Di0;
+  0156..0158 op=1d monitor-enter
+  0158..015c op=62 sget-object v0, LX/Di0;->PARSER:Lcom/google/protobuf/Parser;
+  015c..0160 op=39 if-nez v0, +0xc
+  0160..0164 op=62 sget-object v0, Lcom/google/protobuf/AbstractParser;->EMPTY_REGISTRY:Lcom/google/protobuf/ExtensionRegistryLite;
+  0164..0168 op=62 sget-object v0, LX/Di0;->DEFAULT_INSTANCE:LX/Di0;
+  0168..016e op=71 invoke-static {v0}, LX/8t1;->A0Y(Lcom/google/protobuf/GeneratedMessageLite;)Lcom/google/protobuf/GeneratedMessageLite$DefaultInstanceBasedParser;
+  016e..0170 op=0c move-result-object v0
+  0170..0174 op=69 sput-object v0, LX/Di0;->PARSER:Lcom/google/protobuf/Parser;
+  0174..0176 op=1e monitor-exit
+  0176..0178 op=11 return-object v0
+  0178..017a op=0d move-exception v0
+  017a..017c op=1e monitor-exit
+  017c..017e op=27 throw v0
+  017e..0182 op=22 new-instance v0, LX/Di0;
+  0182..0188 op=70 invoke-direct {v0}, LX/Di0;-><init>()V
+  0188..018a op=11 return-object v0
+  018a..018c op=00 nop
+  018c..01b0 op=00 packed-switch-payload size=7
+  # exception table: 1 try range(s)
+  # catch <all> code_units 00ac..00be -> 00bc
+.end method

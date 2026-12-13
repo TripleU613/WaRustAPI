@@ -844,7 +844,7 @@ pub(super) fn prepare_vote(
 /// known, our LID from the login reply for our own messages), matching what the
 /// comparison handset sent when it quoted our message (participant = our LID).
 /// `quotedMessage` is the referenced message when this store still holds it
-/// (an incoming snapshot without message context or audio credentials, or
+/// (an incoming snapshot without message context or ordinary media credentials, or
 /// our own text intent), else an empty `conversation`.
 fn reply_payload_for(
     store: &ProtocolStore,
@@ -5239,6 +5239,63 @@ mod quote_scope_tests {
         },
         store::{MasterKey, OpenOptions, StaticKeySource},
     };
+    #[test]
+    fn saved_media_replies_keep_display_bytes_and_leave_the_checkpoint_intact() {
+        use prost::encoding::bytes::encode;
+        let dir = tempfile::tempdir().unwrap();
+        let store = ProtocolStore::open(OpenOptions {
+            path: dir.path().join("media-quote.redb"),
+            account_id: AccountId::new("fixture").unwrap(),
+            key_source: std::sync::Arc::new(StaticKeySource::new(MasterKey::from_bytes([6; 32]))),
+            create: true,
+        })
+        .unwrap();
+        let account = AccountRecord {
+            own_jid: Some(Jid::parse("15555550199@s.whatsapp.net").unwrap()),
+            ..Default::default()
+        };
+        let peer = Jid::parse("15555550101@s.whatsapp.net").unwrap();
+        for (kind, display, key_tag) in [
+            (3, &b"\x1a\x03pic\x30\x00\x38\x02"[..], 8),
+            (7, b"\x42\x03doc\x30\x00\xa2\x01\x01x", 7),
+            (8, b"\x30\x00\x9a\x01\x00", 7),
+            (9, b"\x3a\x03vid\x40\x00\x98\x01\x03", 6),
+        ] {
+            let id = format!("MEDIA{kind}");
+            let target = MessageRef {
+                key: MessageKey {
+                    chat: ChatId::from_jid(&peer).unwrap(),
+                    direction: Direction::Incoming,
+                    sender: None,
+                    id: MessageId::new(id.clone()).unwrap(),
+                },
+            };
+            let mut body = display.to_vec();
+            for tag in [1, key_tag, 99] {
+                encode(tag, &b"SECRET".to_vec(), &mut body);
+            }
+            let mut raw = Vec::new();
+            encode(kind, &body, &mut raw);
+            encode(35, &b"SECRET".to_vec(), &mut raw);
+            let checkpoint = format!("received:{peer}:{id}");
+            let row = serde_json::json!({"protobuf":raw});
+            store
+                .write(|tx| tx.put_json(Table::Checkpoints, checkpoint.as_bytes(), 1, &row))
+                .unwrap();
+            let reply = reply_payload_for(&store, &account, &peer, &target, "reply").unwrap();
+            assert!(!reply.windows(6).any(|w| w == b"SECRET"));
+            let decoded = super::super::quotes::decode(&reply).unwrap();
+            assert_eq!(decoded.stanza_id, Some(id));
+            let mut expected = Vec::new();
+            encode(kind, &display.to_vec(), &mut expected);
+            assert_eq!(decoded.quoted, Some(expected));
+            let saved: Option<serde_json::Value> = store
+                .read(|tx| tx.get_json(Table::Checkpoints, checkpoint.as_bytes(), 1))
+                .unwrap();
+            assert_eq!(saved, Some(row));
+        }
+    }
+
     #[test]
     fn outgoing_quote_body_requires_the_saved_intents_original_chat() {
         let dir = tempfile::tempdir().unwrap();

@@ -426,38 +426,43 @@ fn without_field(mut buf: &[u8], omit: u32) -> Option<Vec<u8>> {
     Some(out)
 }
 
-// Android 2.26.43.72 FQr.C9P 0556..0692 creates a fresh Dhn for the
-// quote. Apply this locally regardless of the unknown 0x63e4 rollout.
+// FQr.C9P (Android 2.26.43.72) builds fresh submessages for four
+// ordinary media roots. Apply locally regardless of the 0x63e4 rollout.
 pub(super) fn saved_quote(payload: &[u8]) -> Vec<u8> {
-    let Some(tags) = crate::signal::payload_fields(payload).ok() else {
+    let Ok(tags) = crate::signal::payload_fields(payload) else {
         return conversation("");
     };
-    if !tags.contains(&8) {
+    if !tags.iter().any(|tag| matches!(tag, 3 | 7 | 8 | 9)) {
         return strip_message_context(payload);
     }
-    if root(payload) != Some(8) {
-        return conversation("");
-    }
-    audio_snapshot(payload).unwrap_or_else(|| conversation(""))
+    root(payload)
+        .and_then(|kind| media_snapshot(payload, kind))
+        .unwrap_or_else(|| conversation(""))
 }
 
-fn audio_snapshot(payload: &[u8]) -> Option<Vec<u8>> {
+fn media_snapshot(payload: &[u8], kind: u32) -> Option<Vec<u8>> {
     use prost::encoding::{DecodeContext, WireType, bytes::encode, decode_key, skip_field};
-    let mut audio = field(payload, 8)?;
+    let mut body = field(payload, kind)?;
     let mut kept = Vec::new();
-    let mut seen = [false; 23];
-    while !audio.is_empty() {
-        let start = audio;
-        let (n, w) = decode_key(&mut audio).ok()?;
-        skip_field(w, n, &mut audio, DecodeContext::default()).ok()?;
-        // FQr.C9P copies present MIME, seconds, PTT, waveform, color,
-        // view-once, accessibility label and cleaned context. Locally
-        // withhold any marked view-once content, even explicit false.
-        let expected = match n {
-            2 | 17 | 19 | 22 => WireType::LengthDelimited,
-            5 | 6 => WireType::Varint,
-            20 => WireType::ThirtyTwoBit,
-            21 => return None,
+    let mut seen = [false; 33];
+    while !body.is_empty() {
+        let start = body;
+        let (n, w) = decode_key(&mut body).ok()?;
+        skip_field(w, n, &mut body, DecodeContext::default()).ok()?;
+        // FQr.C9P 00f2..01f2 (DiL), 0220..0376 (DiM),
+        // 038c..0556 (Di0), 056a..0692 (Dhn). Preserve explicit defaults.
+        let expected = match (kind, n) {
+            (_, 2 | 17)
+            | (3, 3 | 16 | 32)
+            | (7, 3 | 8 | 16 | 20 | 21)
+            | (8, 19 | 22)
+            | (9, 7 | 16 | 26) => WireType::LengthDelimited,
+            (3, 6 | 7) | (7, 6 | 12 | 18 | 19) | (8, 5 | 6) | (9, 5 | 8 | 9 | 10 | 19) => {
+                WireType::Varint
+            }
+            (8, 20) => WireType::ThirtyTwoBit,
+            // Locally withhold any view-once marker, even explicit false.
+            (3, 25) | (8, 21) | (9, 20) => return None,
             _ => continue,
         };
         if w != expected || std::mem::replace(&mut seen[n as usize], true) {
@@ -467,12 +472,22 @@ fn audio_snapshot(payload: &[u8]) -> Option<Vec<u8>> {
             // DWL.A00 -> A01 clears DiB.mediaDomainInfo (74).
             let ctx = field(start, 17)?;
             encode(17, &without_field(ctx, 74)?, &mut kept);
+        } else if (kind, n) == (9, 19) {
+            // FQr.C9P 02ea..0304: EBG.forNumber falls back to A03 (NONE).
+            let mut value = start;
+            decode_key(&mut value).ok()?;
+            let raw = prost::encoding::decode_varint(&mut value).ok()? as i32;
+            prost::encoding::int32::encode(
+                19,
+                &if (0..=3).contains(&raw) { raw } else { 0 },
+                &mut kept,
+            );
         } else {
-            kept.extend_from_slice(&start[..start.len() - audio.len()]);
+            kept.extend_from_slice(&start[..start.len() - body.len()]);
         }
     }
     let mut result = Vec::new();
-    encode(8, &kept, &mut result);
+    encode(kind, &kept, &mut result);
     Some(result)
 }
 
@@ -612,6 +627,25 @@ mod tests {
             let bad = [&secret[..], tail].concat();
             assert_eq!(strip_message_context(&bad), conversation(""));
             assert_eq!(saved_quote(&bad), conversation(""));
+        }
+    }
+
+    #[test]
+    fn media_quote_handles_gif_fallback_and_concealed_roots() {
+        for value in [0, 1, 2, 3, 4, 127] {
+            let quote = saved_quote(&[0x4a, 3, 0x98, 1, value]);
+            assert_eq!(
+                quote,
+                [0x4a, 3, 0x98, 1, if value <= 3 { value } else { 0 }]
+            );
+        }
+        for bad in [
+            &b"\x1a\x03\xc8\x01\x01"[..],
+            b"\x4a\x03\xa0\x01\x01",
+            b"\x1a\x00\x4a\x00",
+            b"\x3a\x04\x42\x00\x42\x00",
+        ] {
+            assert_eq!(saved_quote(bad), conversation(""));
         }
     }
 
