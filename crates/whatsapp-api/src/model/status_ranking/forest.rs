@@ -3,6 +3,7 @@ mod boost;
 mod compact;
 pub mod logistic;
 mod proto;
+mod weights;
 use serde::{Deserialize, Serialize};
 use serde_json::Number;
 use std::collections::{BTreeMap, HashMap, HashSet};
@@ -22,7 +23,8 @@ struct Encoded {
     compact: bool,
     #[serde(default)]
     boost_config: boost::Rules,
-    weights: Option<HashMap<String, f32>>,
+    weights: Option<HashMap<String, f64>>,
+    weight_config: Option<weights::Config>,
 }
 
 impl TryFrom<Source> for Forest {
@@ -33,7 +35,12 @@ impl TryFrom<Source> for Forest {
             Source::Protobuf(input) => {
                 let bytes = hex::decode(input.proto_hex)
                     .map_err(|_| "expected hexadecimal status model")?;
-                proto::decode(&bytes, input.weights, input.compact, input.boost_config)
+                proto::decode(
+                    &bytes,
+                    weights::resolve(input.weights, input.weight_config)?,
+                    input.compact,
+                    input.boost_config,
+                )
             }
         }
     }
@@ -79,7 +86,8 @@ struct Model {
     objective: i32,
     #[serde(default)]
     boost_config: boost::Rules,
-    weights: Option<HashMap<String, f32>>,
+    weights: Option<HashMap<String, f64>>,
+    weight_config: Option<weights::Config>,
     trees: Vec<Tree>,
 }
 
@@ -101,6 +109,7 @@ struct Tree {
 impl TryFrom<Model> for Forest {
     type Error = &'static str;
     fn try_from(mut model: Model) -> Result<Self, Self::Error> {
+        model.weights = weights::resolve(model.weights.take(), model.weight_config.take())?;
         // HaK.<init> has at least one output. I4j.AI0 names an anonymous one "score".
         if model.outputs.is_empty() {
             model.outputs.push("score".into());
@@ -269,7 +278,7 @@ impl Forest {
             score += n * model
                 .weights
                 .as_ref()
-                .map_or(1.0, |w| f64::from(*w.get(name).unwrap_or(&0.0)));
+                .map_or(1.0, |w| *w.get(name).unwrap_or(&0.0));
             outputs.push((name.clone(), n));
         }
         Prediction {

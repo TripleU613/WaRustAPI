@@ -1326,3 +1326,51 @@ fn logistic_status_fallback_uses_monthly_clicks_and_handles_bad_weights() {
     data["forest"] = serde_json::json!({"proto_hex":"1800"});
     assert!(!run(&data.to_string(), "status-cache-read").status.success());
 }
+
+#[test]
+fn status_output_settings_select_exact_version_and_preserve_double_precision() {
+    let mut data = serde_json::json!({
+        "source":{"input":{"today":100,"day":90,"week":30,"thirty_days":1,"users":[1],"signals":[],"rows":[]}},
+        "blobs":[],"feature_selection":{"omit_personalised":false,"enabled_properties":[]},"viewer":{}
+    });
+    let score = |request: &serde_json::Value| {
+        let out = run(&request.to_string(), "status-cache-read");
+        assert!(
+            out.status.success(),
+            "{}",
+            String::from_utf8_lossy(&out.stderr)
+        );
+        serde_json::from_slice::<Vec<serde_json::Value>>(&out.stdout).unwrap()[0]["prediction"]["score"].as_f64().unwrap()
+    };
+    for model in [
+        serde_json::json!({"features":[],"feature_is_categorical":[],"outputs":["score"],"base_scores":[0.25],"objective":1,"trees":[{"values":[2.0],"features":[],"left":[],"right":[],"default_left":[]}]}),
+        serde_json::json!({"proto_hex":"0a08706c6174666f726d12260a010012180000000000000040000000000000f03f00000000000000401a01012201022a0101180121000000000000d03f","compact":true}),
+    ] {
+        data["forest"] = model;
+        let base = score(&data);
+        assert!(base > 0.0);
+        data["forest"]["weight_config"] =
+            serde_json::json!({"model_name":"m_v","version":-2,"settings":{"m_v_2":{"score":9}}});
+        assert_eq!(score(&data), base);
+        for (entry, weight) in [
+            (serde_json::json!({}), 0.0),
+            (serde_json::json!({"bad":null,"score":"NaN"}), 1.0),
+            (serde_json::json!({"unknown":1}), 0.0),
+            (
+                serde_json::json!({"bad":[],"score":"0.1000000001"}),
+                0.1000000001,
+            ),
+            (serde_json::json!(false), 1.0),
+        ] {
+            data["forest"]["weight_config"]["settings"]["m_v_-2"] = entry;
+            assert!((score(&data) - base * weight).abs() < 1e-14);
+        }
+        data["forest"]["weights"] = serde_json::json!({"score":0.1000000001});
+        assert!(!run(&data.to_string(), "status-cache-read").status.success());
+        data["forest"]
+            .as_object_mut()
+            .unwrap()
+            .remove("weight_config");
+        assert!((score(&data) - base * 0.1000000001).abs() < 1e-14);
+    }
+}

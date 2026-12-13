@@ -1447,7 +1447,7 @@ Android platform 2. Equality selects the right leaf, giving 2 + 0.25.
 Each result includes `prediction.outputs` in model order and a combined
 `prediction.score`. Input validation rejects reachable cycles, duplicate
 output names and nonfinite model values. The local format accepts resolved
-arrays, signed short indexes, integer category codes and float weights.
+arrays, signed short indexes, integer category codes and double weights.
 **Unknown.** The reader supports [model protobuf input](#android-status-model-protobuf).
 [Score adjustments](#status-score-adjustments) and [order](#status-presentation-order) use supplied inputs. There is no
 claim that the example uses production weights.
@@ -1653,3 +1653,34 @@ work with either model.
 **Unknown.** Live coefficients, the offset and the loader outcome depend
 on runtime state. Rust iterates numeric inputs in sorted key order.
 Floating-point rounding can differ if Android iterates in another order.
+
+## Model output weights
+
+**Confirmed, Android 2.26.43.72.** [I4h.A00](apk/2.26.43.72-status-output-weights/lookup.txt)
+0000–0044 reads HIM.A02 and HIM.A00. [1Xl.A11](apk/2.26.43.72-status-output-weights/key.txt)
+appends the underscore separator and signed integer to the model name.
+[GuL.A01](apk/2.26.43.72-status-output-weights/setting.txt) supplies
+property 37858 (0x93e2). The model key selects an object from this setting.
+
+I4h.A00 006e–00b6 skips NaN values and distinguishes a deliberately empty
+object from a failed lookup. [I4j.AI0](apk/2.26.43.72-status-forest/score.txt)
+0058–00cc sums all outputs when no weight map is returned. With a map,
+it multiplies in double precision and gives missing entries zero weight.
+These cases yield different combined scores for the same named outputs.
+
+| Selected entry | Combined score before adjustments |
+|---|---|
+| Missing, wrong type, or nonempty with no usable entries | Sum of outputs |
+| Empty object | Zero |
+| Usable entries | Weighted sum, including zero for missing names |
+
+**Local.** Either forest format accepts a direct `weights` object or the
+following `weight_config` field. The reader rejects simultaneous use.
+It accepts numeric strings in the setting and rejects infinite weights.
+
+```json
+{"weight_config":{"model_name":"example","version":2,"settings":{"example_2":{"view":0.7,"like":0.3}}}}
+```
+
+**Unknown.** Device model names, versions, settings and nonfinite server
+configurations have not been verified.

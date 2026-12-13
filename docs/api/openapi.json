@@ -24292,6 +24292,7 @@
                     }
                   },
                   "forest": {
+                    "not": {"required":["weights","weight_config"]},
                     "oneOf": [
                       {
                         "type": "object",
@@ -24349,11 +24350,22 @@
                             "type": "integer",
                             "format": "int32"
                           },
+                          "weight_config": {
+                            "type": "object",
+                            "additionalProperties": false,
+                            "required": ["model_name","version","settings"],
+                            "properties": {
+                              "model_name":{"type":"string"},
+                              "version":{"type":"integer","format":"int32"},
+                              "settings":{"type":"object","additionalProperties":true,"description":"Resolved Android property 37858. Select the object keyed by model_name, underscore and signed decimal version."}
+                            },
+                            "description":"Mutually exclusive with weights. A missing object or a nonempty object without usable coefficients sums the outputs. An empty object gives zero."
+                          },
                           "weights": {
                             "type": "object",
                             "additionalProperties": {
                               "type": "number",
-                              "format": "float"
+                              "format": "double"
                             }
                           },
                           "trees": {
@@ -24432,7 +24444,7 @@
                             }
                           }
                         },
-                        "description": "Resolved Android per-tree status model. Supply one base score per output, or one for an empty output list. Objective 1 adds the base, others use a logistic transform. Omitted weights sum all outputs. Missing entries in supplied weights contribute zero."
+                        "description": "Resolved Android per-tree status model. Supply one base score per output, or one for an empty output list. Objective 1 adds the base, others use a logistic transform. Without weights or weight_config the reader sums all outputs. Missing entries in supplied weights contribute zero."
                       },
                       {
                         "type": "object",
@@ -24451,11 +24463,22 @@
                             "type": "string",
                             "pattern": "^(?:[a-fA-F0-9]{2})*$"
                           },
+                          "weight_config": {
+                            "type": "object",
+                            "additionalProperties": false,
+                            "required": ["model_name","version","settings"],
+                            "properties": {
+                              "model_name":{"type":"string"},
+                              "version":{"type":"integer","format":"int32"},
+                              "settings":{"type":"object","additionalProperties":true,"description":"Resolved Android property 37858. Select the object keyed by model_name, underscore and signed decimal version."}
+                            },
+                            "description":"Mutually exclusive with weights. A missing object or a nonempty object without usable coefficients sums the outputs. An empty object gives zero."
+                          },
                           "weights": {
                             "type": "object",
                             "additionalProperties": {
                               "type": "number",
-                              "format": "float"
+                              "format": "double"
                             }
                           }
                         }

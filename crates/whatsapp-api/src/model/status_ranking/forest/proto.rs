@@ -115,7 +115,7 @@ impl AndroidTree {
 
 pub(super) fn decode(
     bytes: &[u8],
-    weights: Option<HashMap<String, f32>>,
+    weights: Option<HashMap<String, f64>>,
     compact: bool,
     boost_config: super::boost::Rules,
 ) -> Result<super::Forest, &'static str> {
@@ -151,6 +151,7 @@ pub(super) fn decode(
         objective,
         boost_config,
         weights,
+        weight_config: None,
         trees: m
             .trees
             .into_iter()
