@@ -1,3 +1,5 @@
+**Call history loading (2026-12-13, offline).** [Source rules](docs/protocol/call-log.md#loading-local-call-details) distinguish skipped updates from empty lists. The current key comes from the unfiltered input. Feature state and joined rows must be provided.
+
 **Call detail sections (2026-12-13, offline).** [Date grouping](docs/protocol/call-log.md#call-detail-date-sections) preserves first-seen labels, collapses to the first newest record when requested, and omits headings for singleton links. Localized labels are caller-supplied.
 
 **Call list publication (2026-12-13, offline).** [Snapshot refresh](docs/protocol/call-log.md#publishing-a-refreshed-list) retries competing changes and preserves the latest flag. Android observer scheduling remains unverified.

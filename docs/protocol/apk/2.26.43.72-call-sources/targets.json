@@ -1,0 +1,119 @@
+{
+  "equal": {
+    "class": "LX/2L9;",
+    "file": "equal.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A1O",
+    "method_shorty": "ZII",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log/sources.rs"
+    ]
+  },
+  "filter": {
+    "class": "Lcom/whatsapp/calling/ui/callhistory/calllog/CallLogActivityViewModel;",
+    "file": "filter.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A08",
+    "method_shorty": "LLL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log/sources.rs"
+    ]
+  },
+  "flag": {
+    "class": "LX/B20;",
+    "file": "flag.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A1V",
+    "method_shorty": "ZL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log/sources.rs"
+    ]
+  },
+  "gate": {
+    "class": "LX/1vA;",
+    "file": "gate.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0J",
+    "method_shorty": "ZLL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log/sources.rs"
+    ]
+  },
+  "history": {
+    "class": "LX/FmN;",
+    "file": "history.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "invokeSuspend",
+    "method_shorty": "LL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log/sources.rs"
+    ]
+  },
+  "incoming": {
+    "class": "LX/DxN;",
+    "file": "incoming.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0W",
+    "method_shorty": "Z",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log/sources.rs"
+    ]
+  },
+  "initial": {
+    "class": "Lcom/whatsapp/calling/ui/callhistory/calllog/CallLogActivityViewModel;",
+    "file": "initial.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "<init>",
+    "method_shorty": "VL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log/sources.rs"
+    ]
+  },
+  "present": {
+    "class": "LX/2L9;",
+    "file": "present.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A1W",
+    "method_shorty": "ZL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log/sources.rs"
+    ]
+  },
+  "selection": {
+    "class": "LX/FmR;",
+    "file": "selection.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "invokeSuspend",
+    "method_shorty": "LL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log/sources.rs"
+    ]
+  }
+}

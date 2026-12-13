@@ -973,4 +973,40 @@ return None. Use rows with completed link joins because older stored rows
 can lack that metadata. The display projection leaves the input intact.
 
 **Unknown.** Exact localized text, device timezone configuration, and the
-runtime policy that initially selects collapse mode remain unverified.
+active device feature value remain unverified. See the loading paths below.
+
+### Loading local call details
+
+**Confirmed, Android 2.26.43.72.** The [view model constructor](apk/2.26.43.72-call-sources/initial.txt)
+02a0–02bc reads full_history_mode. [B20.A1V](apk/2.26.43.72-call-sources/flag.txt)
+maps null to false. Both loading paths consult [1vA.A0J](apk/2.26.43.72-call-sources/gate.txt)
+with 02X.A01, which reads feature 0x7976. The constructor starts with an
+empty expanded snapshot. The following rules apply once local results arrive.
+
+| Loading path | When a new list is published | Collapse setting |
+| --- | --- | --- |
+| [FmN.invokeSuspend](apk/2.26.43.72-call-sources/history.txt) 0258–02d4 | After the resolved history query | Enabled only outside full history with 0x7976 on |
+| [FmR.invokeSuspend](apk/2.26.43.72-call-sources/selection.txt) 0d04–0dc8 | Outside full history with 0x7976 on, when the first resolved call passes A0V, fails A0U and has no call link | Always enabled when published |
+
+FmR skips unresolved keys before examining the first result. Both paths take
+the current key from the first original result, or null on empty input.
+The FmR branch to 0da8 skips publication but still updates that key.
+The [group checks](apk/2.26.43.72-call-participants/unscoped.txt) use the
+normalized participant map, group JID and raw call type.
+[2L9.A1W](apk/2.26.43.72-call-sources/present.txt) tests link presence.
+
+**Confirmed filtering.** [CallLogActivityViewModel.A08](apk/2.26.43.72-call-sources/filter.txt)
+0036–008a removes raw type 3, even for video. For raw type 2 it removes
+[incoming missed calls](apk/2.26.43.72-call-sources/incoming.txt) with
+offer silence reason 3. A separate F5A key equality check removes every match
+with the key returned by FvZ. Survivors stay in input order.
+
+**Inferred integration.** CallListSource::load takes already resolved local
+rows with completed participant and link joins, and an optional excluded key.
+Its optional replacement distinguishes skipping publication from publishing
+an empty snapshot. Pass that snapshot to sections for date grouping.
+The Rust projection stops at the row and collapse choices. It does not
+perform database reads or build every visual attribute in A05.
+
+**Unknown.** The live feature value, excluded key source at runtime and
+device observer timing have not been observed.

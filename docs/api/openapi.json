@@ -2560,6 +2560,13 @@
       "description": "Report the saved call clock path without exposing the timestamp."
     },
     {
+      "symbol": "whatsapp_api::model::call_log::CallListSource::load",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Project History or SelectedKeys from ordered resolved local rows, nullable full_history_mode, feature_7976 and optional excluded key. Return CallListLoad with current_key and replacement. A missing replacement preserves the previous list. A present replacement may be empty. Missing required local details return no result."
+    },
+    {
       "symbol": "whatsapp_api::model::call_log::CallListSnapshot::sections",
       "x-cli": null,
       "x-transport": ["library"],
