@@ -146,6 +146,8 @@ pub struct MatchedCallSummary {
     pub participant_sheet_code: i32,
     /// Display parts from saved local seconds when applicable.
     pub display_duration: Option<crate::model::call_log::CallDuration>,
+    /// Default English data usage text for a qualifying local call.
+    pub data_usage_en: Option<String>,
     /// Outgoing detail with Android property 0x4515 disabled.
     pub outcome_4515_off: Option<crate::model::call_log::CallOutcomeLabel>,
     /// Outgoing detail with Android property 0x4515 enabled.
@@ -209,6 +211,7 @@ impl MatchedCallSummary {
                     display_call_type: row.display_call_type(),
                     participant_sheet_code: row.participant_sheet_code(),
                     display_duration: row.display_duration(),
+                    data_usage_en: row.data_usage_en(),
                     outcome_4515_off: row.outcome_label(false),
                     outcome_4515_on: row.outcome_label(true),
                     heading: row.heading_with_groups(group_checks),

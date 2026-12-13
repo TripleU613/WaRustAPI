@@ -2504,6 +2504,13 @@
       "description": "Select the outgoing detail label for a supplied property 0x4515. The CLI shows both possibilities. Incoming and duration rows return null."
     },
     {
+      "symbol": "whatsapp_api::model::call_log::CallHistoryRow::data_usage_en",
+      "x-cli": "events --matched-calls --json",
+      "x-transport": ["library", "cli"],
+      "x-live": false,
+      "description": "Display positive saved byte counts for local results 5, 8 and 100 using the default English Android quantity strings."
+    },
+    {
       "symbol": "whatsapp_api::model::call_log::CallHistoryRow::display_duration",
       "x-cli": "events --matched-calls --json",
       "x-transport": ["library", "cli"],
@@ -16384,6 +16391,7 @@
               "display_call_type",
               "participant_sheet_code",
               "display_duration",
+              "data_usage_en",
               "outcome_4515_off",
               "outcome_4515_on",
               "appearances",
@@ -16459,6 +16467,11 @@
                 }
               },
               "outcome_4515_on": {"enum": [null, "not_answered", "unavailable", "declined", "failed", "canceled"], "description": "Outgoing detail with property 0x4515 enabled."},
+              "data_usage_en": {
+                "type": ["string", "null"],
+                "description": "Rounded default English transfer volume from the local call counter. Null for missing or nonpositive values and other results.",
+                "examples": ["1.0 kB", "1000 kB", "1.0 MB", "68.7 GB", null]
+              },
               "display_duration": {
                 "type": ["object", "null"],
                 "description": "Saved call duration parts. Absent higher units are null. Minutes and seconds retain zero after a higher unit.",

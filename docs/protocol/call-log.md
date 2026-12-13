@@ -714,3 +714,39 @@ were both directions, link and video booleans, results −1, 0 through 9 and
 100, raw types 0, 2, 3 and 4, modes −1 through 3 and both 0x40cd values.
 This checks branch translation with those inputs. It does not exercise the
 Android runtime or the selection of live properties.
+
+## Saved call data usage
+
+**Confirmed in Android 2.26.43.72.** [CallLogActivityViewModel.A05](apk/2.26.43.72-call-duration/duration.txt)
+014e–016c reaches 02a0 only for results 5, 8 and 100. A positive local
+DxN.A0B counter goes to [CPG.A06](apk/2.26.43.72-call-volume/label.txt).
+A missing row detail, nonpositive counter or different result yields null
+in the matched call JSON. The label uses the local transfer count only.
+
+[CPG.A01](apk/2.26.43.72-call-volume/quantity.txt) converts the signed long
+to double and divides by 1000 while the value exceeds 1000, at most three
+times. At 0162 a value with no prior division is divided once. At 015c the
+one-division branch uses zero decimal places. All other positive branches
+use one. [CPG.A07](apk/2.26.43.72-call-volume/format.txt) uses Java formatting.
+[0Pj.A03](apk/2.26.43.72-call-volume/template.txt) delegates quantity lookup
+to [0Pq.A01](apk/2.26.43.72-call-volume/reader.txt), which reads a count and
+seven-byte variant records. In assets/cldr_strings.pack the en variants for
+0x11a, 0x11b and 0x116 contain `%1$s kB`, `%1$s MB` and `%1$s GB`.
+[The C4S constructor](apk/2.26.43.72-call-volume/parts.txt) stores the prefix,
+number and suffix as A01, A02 and A00, the order used by A06.
+
+| Bytes | Default English |
+|---:|---|
+| 1,000 | 1.0 kB |
+| 1,001 | 1 kB |
+| 1,000,000 | 1000 kB |
+| 1,000,001 | 1.0 MB |
+| 1,000,000,000 | 1000.0 MB |
+| 1,000,000,001 | 1.0 GB |
+
+**Observed offline.** The Rust formatter matched a separate OpenJDK 27
+String.format implementation of these branches on 39,917 positive counts.
+Cases included consecutive small values, decimal half steps and adjacent
+bytes, seeded samples through 10^18 and the signed 64-bit maximum.
+**Unknown.** This comparison does not establish handset rendering, every
+possible floating-point rounding case or non-English quantity labels.

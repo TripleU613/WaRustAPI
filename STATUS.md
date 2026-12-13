@@ -1,3 +1,5 @@
+**Saved call data usage (2026-12-13, offline).** [Matched calls](docs/protocol/call-log.md#saved-call-data-usage) show default English transfer labels. The formatter matched 39,917 local Java examples. Device rendering remains unverified.
+
 **Saved call appearance (2026-12-13, offline).** [Matched call resources](docs/protocol/call-log.md#saved-call-appearance) cover icons, tints and detail colors across Android display modes. Active settings and theme rendering remain unverified.
 
 **Missed call explanations (2026-12-13, offline).** [Call notices](docs/protocol/call-log.md#missed-call-explanations) expose the candidate explanation, icon resource and conditional visibility independently of link headings. Handset visibility remains unverified.
