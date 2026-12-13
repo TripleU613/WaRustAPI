@@ -53,7 +53,7 @@ even without a deadline or an add-option flag. The extended reader requires
 one outer message secret of 32 bytes. V4 requires a single wrapper message
 and a single inner V1 creation. An inner context could introduce a second
 secret source, so it remains unsupported. Ordinary V3 retains its existing
-decoder. For quizzes see [text quiz ballots](#text-quiz-ballots). Image and anonymous ballots remain unsupported.
+decoder. For quizzes see [text quiz ballots](#text-quiz-ballots). See [image ballot lookup](#image-ballot-lookup) for image choices. Anonymous ballots remain unsupported.
 
 **Offline tested** with six plain fixtures and encrypted direct votes for
 each version, including over-selection, missing time and deadline equality.
@@ -77,7 +77,7 @@ A01 to Exp.A00 at 010c..011a. Neither call takes the correct answer.
 voters and fixed options, resolve votes against every label. Both correct
 and incorrect selections count. A quiz needs one answer with a single name
 matching a choice. The reader refuses conflicting type fields, anonymous
-voters, image content, answer hashes and addable quizzes. Absent content
+voters, duplicate hash fields and addable quizzes. Absent content
 type is treated as text for simple labels. A vote event carries the selected
 labels without copying the answer key or calculating a score.
 
@@ -87,4 +87,33 @@ Synchronized votes on received quizzes retain the original voter. A group
 voter selecting A on their own quiz declaring B contributes one vote for A
 after reopening storage.
 
-**Unknown.** Live version gates, scoring, anonymous ballots and image answers.
+**Unknown.** Live version gates, scoring and anonymous ballots.
+
+## Image ballot lookup
+
+**Confirmed, Android 2.26.43.72.** [FOy.A01](apk/2.26.43.72-poll-deadline/poll-deadline.txt)
+023c..024c reads the name and optional optionHash separately. At 0296..02a0
+it calls [F1C(String)](apk/2.26.43.72-poll-image-votes/choice.txt) with the
+name alone. This constructor fills A02 using
+[18c.A00](apk/2.26.43.72-poll-image-votes/digest.txt), which hashes
+[UTF-8](apk/2.26.43.72-poll-image-votes/charset.txt) bytes with SHA-256
+and encodes the digest using Android Base64 flag 2. FOy stores a nonempty
+optionHash separately in A08 at 02d2. Its image branch at 040a..042e
+follows option construction. [Exp.A00](apk/2.26.43.72-poll-choice-lookup/vote-resolve.txt)
+0042..004c uses A02 for membership. Quiz answers match by name at FOy
+02a8..02b8.
+
+**Inferred and implemented offline.** The shared ballot reader uses exact
+UTF-8 name digests for fixed image polls and image quizzes with visible
+voters. A named choice or answer can carry one optional hash in either
+field order. Missing or repeated names and repeated hash fields fail this
+reader. Vote lookup needs no media download. A resolved name alone gives
+no evidence that a particular attachment represents that option.
+
+**Offline tests** swap the two Base64 digest metadata values and check
+the exact selected name on encrypted direct votes across six versions,
+including timed quizzes. Unicode, whitespace, missing metadata and
+conflicting fields have separate fixtures.
+
+**Unknown** live image voting, image-to-option binding, addable images and
+anonymous vote handling.

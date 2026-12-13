@@ -182,7 +182,14 @@ pub(super) fn vote_parent(
     Ok(Some(parent))
 }
 
-/// Accept full text parents with an unambiguous message secret.
+// FOy.A01 023c..02d6 builds F1C from the name and stores Db9.optionHash
+// separately in A08. Only the name supplies the vote digest in A02.
+fn named_choice(raw: &[u8]) -> bool {
+    crate::signal::direct::payload_fields(raw)
+        .is_ok_and(|fields| matches!(fields.as_slice(), [1] | [1, 2] | [2, 1]))
+}
+
+/// Accept full text and image parents with an unambiguous message secret.
 /// FOy.A01 0388..03de keeps explicit zero distinct from absent endTime.
 pub(super) fn extended_vote_parent(payload: &[u8]) -> Option<VoteParent> {
     use super::context::{field, repeated, root};
@@ -216,29 +223,21 @@ pub(super) fn extended_vote_parent(payload: &[u8]) -> Option<VoteParent> {
         return None;
     }
     for choice in repeated(raw, 3, 13)? {
-        if crate::signal::direct::payload_fields(choice)
-            .ok()?
-            .as_slice()
-            != [1]
-        {
+        if !named_choice(choice) {
             return None;
         }
     }
-    // EAO.TEXT = 1, E9n.POLL = 0, E9n.QUIZ = 1 (2.26.43.72).
+    // EAO.TEXT = 1, EAO.IMAGE = 2, E9n.POLL = 0, E9n.QUIZ = 1 (2.26.43.72).
     // FOy.A01 checks the declared answer. Dji.A01 and 0ft.A04 use
     // the option list and selection limit for the actual vote.
     let (version, p) = creation(payload)?;
     let quiz = p.kind == Some(1);
-    if !matches!(p.content, None | Some(1))
+    if !matches!(p.content, None | Some(1 | 2))
         || !matches!(p.kind, None | Some(0 | 1))
         || p.hidden == Some(true)
         || p.answer.is_some() != quiz
-        || (quiz
-            && (p.add == Some(true)
-                || crate::signal::direct::payload_fields(field(raw, 8)?)
-                    .ok()?
-                    .as_slice()
-                    != [1]))
+        || ((quiz || p.content == Some(2)) && p.add == Some(true))
+        || (quiz && !named_choice(field(raw, 8)?))
     {
         return None;
     }
@@ -334,9 +333,9 @@ mod tests {
             b"\x42\x03\x0a\x01A",
             b"\x38\x01\x42\x03\x0a\x01b",
             b"\x38\x01\x42\x06\x0a\x01B\x0a\x01A",
-            b"\x38\x01\x42\x06\x0a\x01B\x12\x01H",
+            b"\x38\x01\x42\x09\x0a\x01B\x12\x01H\x12\x01H",
             b"\x38\x01\x42\x03\x0a\x01B\x50\x01",
-            b"\x38\x01\x42\x03\x0a\x01B\x30\x02",
+            b"\x38\x01\x42\x03\x0a\x01B\x30\x03",
             b"\x38\x01\x42\x03\x0a\x01B\x58\x01",
             b"\x38\x02",
             b"\x30\x00",
@@ -346,6 +345,41 @@ mod tests {
         for suffix in [b"\x38\x01".as_slice(), b"\x42\x03\x0a\x01B", b"\x50\x00"] {
             assert!(read(&[valid.as_slice(), suffix].concat()).is_none());
         }
+    }
+
+    #[test]
+    fn image_vote_uses_exact_utf8_name_independently_of_option_hash() {
+        use super::super::super::polls::{option_hash, resolve_options};
+        let name = " 🐦 ";
+        let hash = nested(2, b"other");
+        let label = nested(1, name.as_bytes());
+        let read = |choice: &[u8], extra: &[u8]| {
+            let body = [
+                nested(2, b"Q"),
+                nested(3, choice),
+                nested(3, &nested(1, b"B")),
+                vec![0x20, 1, 0x30, 2],
+                extra.to_vec(),
+            ]
+            .concat();
+            extended_vote_parent(&[nested(119, &body), nested(35, &nested(3, &[5; 32]))].concat())
+        };
+        for choice in [
+            label.clone(),
+            [hash.clone(), label.clone()].concat(),
+            [label.clone(), hash.clone()].concat(),
+        ] {
+            let parent = read(&choice, &[]).unwrap();
+            let hashes = [name, "🐦", "other"].map(|s| option_hash(s).to_vec());
+            let (resolved, missing) = resolve_options(&hashes, &parent.options);
+            assert_eq!(resolved, [name]);
+            assert_eq!(missing, [hex::encode(&hashes[1]), hex::encode(&hashes[2])]);
+        }
+        assert!(read(&hash, &[]).is_none());
+        assert!(read(&label.repeat(2), &[]).is_none());
+        assert!(read(&[label.clone(), hash.repeat(2)].concat(), &[]).is_none());
+        assert!(read(&label, &[0x58, 1]).is_none());
+        assert!(read(&label, &[0x50, 1]).is_none());
     }
 
     #[test]
@@ -367,7 +401,7 @@ mod tests {
         assert!(extended_vote_parent(&build(119, &quiz(), &secret)).is_none());
         assert!(extended_vote_parent(&build(119, &raw, &secret.repeat(2))).is_none());
         assert!(extended_vote_parent(&build(119, &raw, &nested(3, &[5; 31]))).is_none());
-        for suffix in [[0x48, 1], [0x50, 1], [0x60, 1], [0x30, 2]] {
+        for suffix in [[0x48, 1], [0x50, 1], [0x60, 1], [0x30, 3]] {
             raw.extend(suffix);
             assert!(extended_vote_parent(&build(64, &raw, &secret)).is_none());
             raw.truncate(raw.len() - 2);

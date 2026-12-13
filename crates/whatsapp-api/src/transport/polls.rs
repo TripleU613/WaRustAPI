@@ -387,7 +387,8 @@ pub fn decode_vote(payload: &[u8]) -> Option<EncryptedVote> {
     })
 }
 
-/// SHA-256 of an option name, the poll option hash.
+/// APK 2.26.43.72 F1C(String) → 18c.A00 uses 08u.A0E (UTF-8).
+/// These digest bytes precede Android Base64 encoding for membership checks.
 pub fn option_hash(name: &str) -> [u8; 32] {
     Sha256::digest(name.as_bytes()).into()
 }

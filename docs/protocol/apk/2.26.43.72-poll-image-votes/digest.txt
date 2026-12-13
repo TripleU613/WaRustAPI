@@ -1,0 +1,25 @@
+# APK-derived structural disassembly: LX/18c;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A00(LL) flags=0x9 registers=3
+  # full signature: LX/18c;->A00(Ljava/lang/String;)Ljava/lang/String;
+  0000..0004 op=1a const-string v0, "SHA-256"
+  0004..000a op=71 invoke-static {v0}, Ljava/security/MessageDigest;->getInstance(Ljava/lang/String;)Ljava/security/MessageDigest;
+  000a..000c op=0c move-result-object v1
+  000c..0010 op=62 sget-object v0, LX/08u;->A0E:Ljava/nio/charset/Charset;
+  0010..0016 op=6e invoke-virtual {v2, v0}, Ljava/lang/String;->getBytes(Ljava/nio/charset/Charset;)[B
+  0016..0018 op=0c move-result-object v0
+  0018..001e op=6e invoke-virtual {v1, v0}, Ljava/security/MessageDigest;->update([B)V
+  001e..0024 op=6e invoke-virtual {v1}, Ljava/security/MessageDigest;->digest()[B
+  0024..0026 op=0c move-result-object v1
+  0026..0028 op=12 const/4 v0, #0x2
+  0028..002e op=71 invoke-static {v1, v0}, Landroid/util/Base64;->encodeToString([BI)Ljava/lang/String;
+  002e..0030 op=0c move-result-object v0
+  0030..0032 op=11 return-object v0
+  0032..0034 op=0d move-exception v1
+  0034..0038 op=22 new-instance v0, Ljava/lang/RuntimeException;
+  0038..003e op=70 invoke-direct {v0, v1}, Ljava/lang/RuntimeException;-><init>(Ljava/lang/Throwable;)V
+  003e..0040 op=27 throw v0
+.end method

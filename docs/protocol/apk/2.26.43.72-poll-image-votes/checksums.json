@@ -1,0 +1,30 @@
+{
+  "charset.txt": {
+    "bytes": 8707,
+    "sha256": "27d400cf9513d629a49634957513c12f3bd2b11d01100dfdf645160fe48d5b65"
+  },
+  "choice.txt": {
+    "bytes": 1541,
+    "sha256": "0f86d2102847e28ff7f129be09b8a328bd2333861487163654e5fdc9390e7246"
+  },
+  "digest.txt": {
+    "bytes": 1511,
+    "sha256": "e84aa896ef49fefbea5313985ec47790fe3db680a2daa132051fa4d6d3a4a678"
+  },
+  "inventory.json": {
+    "bytes": 2741,
+    "sha256": "362fcbfe5a062331bf8c4ee4c0eb6b616ee57b7a34d020c1a8b631aa9740a13a"
+  },
+  "manifest.json": {
+    "bytes": 1000,
+    "sha256": "af9eafff8b7060c2d4513d4adb98ec0d35c98c8b86dcf2b4ab47a31ae8fd25ef"
+  },
+  "targets.json": {
+    "bytes": 832,
+    "sha256": "c0aa2fe6e03c3e57c53d24b3fe59610ba9a9d1e1a91c21779e832051294e6332"
+  },
+  "tokens.json": {
+    "bytes": 23020,
+    "sha256": "eb23b56ce46354e68e6c09f38d69e568e8c3a7c012bc02450e15454531cb002a"
+  }
+}

@@ -4904,12 +4904,14 @@ mod tests {
     fn timed_direct_vote_checks_stanza_time_before_projecting() {
         for tag in [49, 60, 64, 93, 111, 119] {
             for answer in [None, Some("Yes"), Some("No")] {
-                check_timed_direct_vote(tag, answer);
+                for image in [false, true] {
+                    check_timed_direct_vote(tag, answer, image);
+                }
             }
         }
     }
 
-    fn check_timed_direct_vote(tag: u32, answer: Option<&str>) {
+    fn check_timed_direct_vote(tag: u32, answer: Option<&str>, image: bool) {
         use super::super::polls;
         use crate::model::{jid::Jid, message::MessageRef};
         let dir = tempfile::tempdir().unwrap();
@@ -4924,11 +4926,32 @@ mod tests {
         let options = vec!["Yes".to_owned(), "No".to_owned()];
         let ordinary = polls::creation_payload("Lunch?", &options, 1, [5; 32]).unwrap();
         let mut body = context::field(&ordinary, 64).unwrap().to_vec();
+        if image {
+            body.clear();
+            prost::encoding::string::encode(2, &"Lunch?".into(), &mut body);
+            // Independent Android NO_WRAP SHA-256 fixtures for No, then Yes.
+            let swapped = [
+                "HqRCoTSyoYS9XUAQRAHyo3+8Cczz9LydoWHGCZvjaR0=",
+                "haOas0XWcv+MqbnGh2863Kz0XufB4tvSQI/TOL1V4H4=",
+            ];
+            for (name, other) in options.iter().zip(swapped) {
+                let mut choice = Vec::new();
+                prost::encoding::string::encode(1, name, &mut choice);
+                prost::encoding::string::encode(2, &other.to_owned(), &mut choice);
+                prost::encoding::bytes::encode(3, &choice, &mut body);
+            }
+            prost::encoding::uint32::encode(4, &1, &mut body);
+            prost::encoding::int32::encode(6, &2, &mut body);
+        }
         prost::encoding::int64::encode(9, &2000, &mut body);
         if let Some(answer) = answer {
             let mut choice = Vec::new();
             prost::encoding::string::encode(1, &answer.to_owned(), &mut choice);
-            prost::encoding::int32::encode(6, &1, &mut body);
+            if image {
+                prost::encoding::string::encode(2, &"opaque".into(), &mut choice);
+            } else {
+                prost::encoding::int32::encode(6, &1, &mut body);
+            }
             prost::encoding::int32::encode(7, &1, &mut body);
             prost::encoding::bytes::encode(8, &choice, &mut body);
         }
@@ -5001,7 +5024,10 @@ mod tests {
                     let ctx = poll_context(tx, &n, &payload)?.unwrap();
                     let result = poll_vote_event(key.as_bytes(), &n, &payload, &ctx);
                     assert_eq!(
-                        matches!(result, Some(SyncEvent::MessageUpdated(_))),
+                        matches!(result, Some(SyncEvent::MessageUpdated(update))
+                            if matches!(&update.change, crate::model::message::MessageChange::PollVote {
+                                selected, unresolved, ..
+                            } if selected.as_slice() == ["Yes"] && unresolved.is_empty())),
                         accepted,
                         "{time:?}"
                     );

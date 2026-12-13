@@ -1,3 +1,5 @@
+**Image poll and quiz votes (2026-12-13, offline).** Fixed image choices resolve by exact name digest even when the supplied option hash disagrees. Media association remains separate. [APK traces and tests](docs/protocol/android-polls.md#image-ballot-lookup)
+
 **Incoming text quiz votes (2026-12-13, offline).** Direct, synchronized and group votes count any valid choice on fixed text quizzes with visible voters. [APK evidence and limits](docs/protocol/android-polls.md#text-quiz-ballots)
 
 **Android poll versions (2026-12-13, offline).** Received plain and timed text ballot parents now cover V1–V6. V4 requires one V1 creation inside the wrapper and an outer secret. [Tests and limits](docs/protocol/android-polls.md#text-ballot-parents-across-versions)
