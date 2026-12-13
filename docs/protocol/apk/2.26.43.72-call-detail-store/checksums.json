@@ -1,0 +1,34 @@
+{
+  "cached.txt": {
+    "bytes": 1326,
+    "sha256": "a4f96d0508d800ac960cdca835a3a3bc270f7e9b5a28760a9e6dd4a275b04a98"
+  },
+  "excluded.txt": {
+    "bytes": 779,
+    "sha256": "95da64643723de63858b4d97e47a7ce63bd4b72ff5ef344c1eb9b8567ef63647"
+  },
+  "inventory.json": {
+    "bytes": 2741,
+    "sha256": "362fcbfe5a062331bf8c4ee4c0eb6b616ee57b7a34d020c1a8b631aa9740a13a"
+  },
+  "manifest.json": {
+    "bytes": 1000,
+    "sha256": "af9eafff8b7060c2d4513d4adb98ec0d35c98c8b86dcf2b4ab47a31ae8fd25ef"
+  },
+  "remember.txt": {
+    "bytes": 1552,
+    "sha256": "71f83b1f7a06c87735941b9915df1ff42a93ddb4f0e217575908211e19893478"
+  },
+  "route.txt": {
+    "bytes": 1001,
+    "sha256": "b1c8ae54707c10e130c37daaa5d61053926d323c080eb2a19b4d4b23c246e90f"
+  },
+  "targets.json": {
+    "bytes": 1373,
+    "sha256": "4281f931d3ef59aea03641c051d3dcf7be20a08eb78ff9c8183b3e863c38dc05"
+  },
+  "tokens.json": {
+    "bytes": 23020,
+    "sha256": "eb23b56ce46354e68e6c09f38d69e568e8c3a7c012bc02450e15454531cb002a"
+  }
+}

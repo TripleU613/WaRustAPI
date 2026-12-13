@@ -1,3 +1,5 @@
+**Stored call details (2026-12-13, offline).** [CallDetailRows](docs/protocol/call-log.md#reading-the-call-detail-list-from-local-storage) connects the same-account read transaction to call-list filtering and date sections. Chat mapping and message joins are supplied by the caller.
+
 **Call history loading (2026-12-13, offline).** [Source rules](docs/protocol/call-log.md#loading-local-call-details) distinguish skipped updates from empty lists. The current key comes from the unfiltered input. Feature state and joined rows must be provided.
 
 **Call detail sections (2026-12-13, offline).** [Date grouping](docs/protocol/call-log.md#call-detail-date-sections) preserves first-seen labels, collapses to the first newest record when requested, and omits headings for singleton links. Localized labels are caller-supplied.

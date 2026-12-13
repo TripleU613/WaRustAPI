@@ -1,4 +1,6 @@
 //! Account-local call history and read-only journal projections.
+mod detail;
+pub use detail::CallDetailRows;
 mod info;
 use super::{ConsumerId, ReadTx, Table, WriteTx, to_json};
 use crate::{

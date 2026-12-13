@@ -1010,3 +1010,35 @@ perform database reads or build every visual attribute in A05.
 
 **Unknown.** The live feature value, excluded key source at runtime and
 device observer timing have not been observed.
+
+### Reading the call detail list from local storage
+
+**Confirmed, Android 2.26.43.72.** [FmN.invokeSuspend](apk/2.26.43.72-call-sources/history.txt)
+0234–0258 and 02e2–0310 select the query by
+[0Dn.A0l](apk/2.26.43.72-call-detail-store/route.txt). Types 1 and 2
+take 0kd.A09 with the original JID. The early branch for
+[type 28](apk/2.26.43.72-call-detail-store/excluded.txt) returns false.
+Other types, including 28, use the mapped 0f5.A08 value if present, otherwise
+the original JID, with 0kd.A0A and 100. Both paths limit the message join
+before resolving the cursor rows. See [the group query](apk/2.26.43.72-call-info/group.txt)
+and [user query](apk/2.26.43.72-call-info/user.txt).
+
+[FmR.invokeSuspend](apk/2.26.43.72-call-sources/selection.txt) 0cce–0d18
+reconstructs the four key fields in input order and adds each non-null
+[0ka.A08](apk/2.26.43.72-call-detail-store/cached.txt) result. A cache miss
+calls 0kd.A07. Successful results go through
+[0kb.A00](apk/2.26.43.72-call-detail-store/remember.txt), which indexes
+by row ID and F5A. Repeated keys still produce repeated entries.
+
+**Inferred Rust integration.** CallDetailRows::history takes a resolved
+numeric JID type, original and optional mapped chat row IDs, and trusted
+message links for one account. CallDetailRows::selected reads ordered keys
+from the same encrypted read transaction and caches successful key hits
+within the call. Each result owns a snapshot. Its load method borrows
+that snapshot and applies the corresponding [loading rules](#loading-local-call-details).
+A second read after deletion skips the removed key while the old snapshot
+retains its original rows. These reads leave the event journal untouched.
+
+**Unknown.** The device cache eviction policy and the runtime chat mapping
+remain unverified. The Rust key lookup has no persistent cache or row-ID
+index. Callers provide the mapping and join facts.
