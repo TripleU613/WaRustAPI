@@ -1,6 +1,38 @@
 //! Android 2.26.43.72 loaded album assembly. See docs/protocol/album-links.md.
-use super::message::{Album, MediaKind, Message, MessageContent};
+use super::message::{Album, MediaKind, Message, MessageContent, MessageKey};
 use std::collections::HashSet;
+
+/// Android 2.26.43.72 MainMessageStore sort ID after successful insertion.
+/// Supply the actual inserted row, the optional requested row, 18U.A0l,
+/// 18U.A0A flags and the chat JID type. A conflicting row is an error
+/// in Android and returns None here.
+pub fn android_sort_id(
+    inserted: i64,
+    requested: Option<i64>,
+    mut sort: i64,
+    flags: i64,
+    chat_type: i32,
+) -> Option<i64> {
+    // 0xT.A0A 02bc..0314,0358..0394. Explicit IDs must match.
+    if inserted < 0 {
+        return None;
+    }
+    if let Some(row) = requested.filter(|r| *r > 0) {
+        if row != inserted {
+            return None;
+        }
+        if sort == -1 {
+            sort = row;
+        }
+    }
+    // 18U.A0Z preserves values below -1 or flag 0x100000.
+    // 18U.A0a delegates the type 21 check to 0Dn.A0a.
+    if !(-1..=0).contains(&sort) || flags & 0x100000 != 0 || chat_type == 21 {
+        Some(sort)
+    } else {
+        Some(inserted)
+    }
+}
 
 /// A borrowed view over already-linked messages from one account.
 /// Sender expectations stay separate from observed counts.
@@ -16,6 +48,71 @@ pub struct AlbumView<'a> {
 }
 
 impl<'a> AlbumView<'a> {
+    /// Assemble a complete local journal snapshot, including removal events.
+    /// The supplied header determines account and generation. Events may
+    /// arrive in any order. The local cursor orders members when Android
+    /// row IDs are unavailable. Partial histories can miss removals.
+    pub fn from_journal(
+        header: &'a crate::sync::EventEnvelope,
+        events: impl IntoIterator<Item = &'a crate::sync::EventEnvelope>,
+    ) -> Option<Self> {
+        use super::message::{MessageChange, MessageUpdate};
+        use crate::sync::SyncEvent;
+        let SyncEvent::NewMessage(root) = &header.event else {
+            return None;
+        };
+        if !matches!(root.content, MessageContent::Album { .. }) {
+            return None;
+        }
+        let mut cleared = None;
+        let mut removed = Vec::new();
+        let mut members = Vec::new();
+        for row in events {
+            if row.account_id != header.account_id
+                || row.account_generation != header.account_generation
+            {
+                continue;
+            }
+            match &row.event {
+                SyncEvent::ChatCleared { chat, .. } if chat == &root.key.chat => {
+                    if row.cursor >= header.cursor {
+                        return None;
+                    }
+                    cleared = Some(row.cursor.max(cleared.unwrap_or_default()));
+                }
+                SyncEvent::MessageDeleted(key)
+                | SyncEvent::MessageUpdated(MessageUpdate {
+                    key,
+                    change: MessageChange::Revoked { .. },
+                    ..
+                }) if same_author(&root.key, key) => removed.push((row.cursor, &key.id)),
+                SyncEvent::NewMessage(m)
+                    if same_author(&root.key, &m.key)
+                        && matches!(&m.content,MessageContent::Media{reference,..} if reference.album.as_ref().is_some_and(|a|a.parent_id==root.key.id)) =>
+                {
+                    members.push((row.cursor, m))
+                }
+                _ => {}
+            }
+        }
+        let active = |cursor| cleared.is_none_or(|cut| cursor > cut);
+        let tombstones: HashSet<_> = removed
+            .into_iter()
+            .filter_map(|(cursor, id)| active(cursor).then_some(id))
+            .collect();
+        if tombstones.contains(&root.key.id) {
+            return None;
+        }
+        // Preserve the full unsigned cursor range. Sort before deduplication.
+        members.sort_by_key(|&(cursor, _)| cursor);
+        Self::assemble(
+            root,
+            members.into_iter().filter_map(|(cursor, m)| {
+                (active(cursor) && !tombstones.contains(&m.key.id)).then_some((m, -1))
+            }),
+        )
+    }
+
     /// Assemble committed events from one account. Supply Android 18U.A0l
     /// order keys where known. Use -1 for all members to keep input order
     /// when those keys are unavailable. Do not use DiF.messageIndex.
@@ -33,12 +130,7 @@ impl<'a> AlbumView<'a> {
         for (m, order) in candidates {
             // FZm.CxS and 7vc.A00/A01 check chat and author. Compare
             // user identities across devices without inferring aliases.
-            if m.key.chat != header.key.chat
-                || m.key.direction != header.key.direction
-                || m.key.sender.as_ref().map(|s| &s.contact)
-                    != header.key.sender.as_ref().map(|s| &s.contact)
-                || m.key.id == header.key.id
-            {
+            if !same_author(&header.key, &m.key) || m.key.id == header.key.id {
                 continue;
             }
             let MessageContent::Media { reference, .. } = &m.content else {
@@ -85,5 +177,28 @@ impl std::fmt::Debug for AlbumView<'_> {
             .field("images", &self.images)
             .field("videos", &self.videos)
             .finish_non_exhaustive()
+    }
+}
+
+fn same_author(a: &MessageKey, b: &MessageKey) -> bool {
+    a.chat == b.chat
+        && a.direction == b.direction
+        && a.sender.as_ref().map(|s| &s.contact) == b.sender.as_ref().map(|s| &s.contact)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn main_store_sort_id_preserves_special_rows() {
+        for (sort, expected) in [(-2, -2), (-1, 42), (0, 42), (1, 1), (i64::MAX, i64::MAX)] {
+            assert_eq!(android_sort_id(42, None, sort, 0, 0), Some(expected));
+        }
+        assert_eq!(android_sort_id(42, None, -1, 0x100000, 0), Some(-1));
+        assert_eq!(android_sort_id(42, None, 0, 0, 21), Some(0));
+        assert_eq!(android_sort_id(42, Some(42), -1, 0, 21), Some(42));
+        assert_eq!(android_sort_id(42, Some(42), 3, 0, 0), Some(3));
+        assert_eq!(android_sort_id(42, Some(41), -1, 0, 0), None);
+        assert_eq!(android_sort_id(-1, None, 42, 0, 0), None);
     }
 }

@@ -1757,6 +1757,20 @@
   },
   "x-library-capabilities": [
     {
+      "symbol": "whatsapp_api::model::album::AlbumView::from_journal",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Build an account-generation scoped album from supplied events in unsigned cursor order. Apply chat clears, deletions and revocations. Requires complete history for complete removals."
+    },
+    {
+      "symbol": "whatsapp_api::model::album::android_sort_id",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Evaluate Android main message store sort ID selection from supplied row IDs, sort ID, flags and chat type. Returns None for failed or conflicting inserts."
+    },
+    {
       "symbol": "whatsapp_api::model::album::AlbumView::assemble",
       "x-cli": null,
       "x-transport": ["library"],

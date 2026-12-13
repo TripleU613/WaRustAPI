@@ -54,5 +54,28 @@ keeps the first eligible occurrence per child ID and returns observed counts.
 Use a common -1 to preserve input order when Android local keys are unavailable.
 The transmitted index loses information under Bfn and is never used for sorting.
 New links reject duplicate DiF or parent objects locally to prevent protobuf
-merging. GIF playback remains ordinary standalone media. **Unknown.** Native
-key generation, alias reconciliation, unloaded lists and late parent repair.
+merging. GIF playback remains ordinary standalone media. **Unknown.** Other native
+ordering paths, alias reconciliation, unloaded lists and late parent repair.
+
+## Local album order and removals
+
+**Confirmed, Android 2.26.43.72.** [0xT.A0A](apk/2.26.43.72-album-order/insert.txt)
+02bc..0314 names 18U.A0k as _id and 18U.A0l as sort_id. A positive
+requested row supplies an unset (-1) sort ID. At 0318..0346 a positive
+sort ID, [18U.A0Z](apk/2.26.43.72-album-order/preserve.txt) or 18U.A0a
+preserves the value. A0Z checks values below -1 and the 0x100000 bit
+through A0h. A0a delegates to 0Dn.A0a for chat type 21. At 0350..0394
+a negative insert result or conflicting explicit ID fails. Otherwise the
+ordinary branch copies the inserted row ID and updates sort_id at 039a..03de.
+This explains the loaded list comparison in FZm.Cw8.
+
+**Implemented offline.** android_sort_id evaluates those inputs. Rust journal
+cursors are local positions. They cannot recover a different database's IDs.
+AlbumView.from_journal orders supplied linked events by the full unsigned
+cursor, scopes by header account and generation, and reconciles matching
+deletions, revocations and chat clears. A removed header yields no view.
+The caller must supply complete history, including removals. This read-only
+local policy does not rewrite stored events or recover unlinked children.
+
+**Unknown.** Exact Android deletion timing, alternative insertion paths,
+late header reconciliation and alias changes.

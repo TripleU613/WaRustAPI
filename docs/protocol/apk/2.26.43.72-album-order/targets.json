@@ -1,0 +1,46 @@
+{
+  "chat": {
+    "class": "LX/18U;",
+    "file": "chat.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0a",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/album.rs"
+    ]
+  },
+  "flag": {
+    "class": "LX/18U;",
+    "file": "flag.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0h",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/album.rs"
+    ]
+  },
+  "insert": {
+    "class": "LX/0xT;",
+    "file": "insert.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0A",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/album.rs"
+    ]
+  },
+  "preserve": {
+    "class": "LX/18U;",
+    "file": "preserve.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0Z",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/album.rs"
+    ]
+  }
+}

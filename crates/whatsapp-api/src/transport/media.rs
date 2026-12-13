@@ -4417,6 +4417,7 @@ mod tests {
                 assert_eq!(a.message_index, (case == 0).then_some(0));
                 assert_eq!(format!("{a:?}"), "AlbumLink([redacted])");
                 check_loaded_album(m, case == 1);
+                check_album_history(&batch.events[0], m);
             } else {
                 assert!(
                     serde_json::to_value(reference)
@@ -4427,6 +4428,84 @@ mod tests {
             }
         }
     }
+    fn check_album_history(
+        row: &crate::sync::EventEnvelope,
+        child: &crate::model::message::Message,
+    ) {
+        use crate::{
+            model::{
+                album::AlbumView,
+                ids::{EventCursor, MessageId},
+                message::{Album, MessageChange, MessageContent, MessageUpdate},
+            },
+            sync::SyncEvent,
+        };
+        let mut header = child.clone();
+        header.key.id = MessageId::new("A").unwrap();
+        header.content = MessageContent::Album {
+            album: Box::new(Album {
+                caption: None,
+                expected_images: None,
+                expected_videos: None,
+            }),
+            quoted: None,
+        };
+        let event = |cursor, event| crate::sync::EventEnvelope {
+            cursor: EventCursor(cursor),
+            event,
+            ..row.clone()
+        };
+        let root = event(2, SyncEvent::NewMessage(header.clone()));
+        let first = event(3, SyncEvent::NewMessage(child.clone()));
+        let mut other = child.clone();
+        other.key.id = MessageId::new("second").unwrap();
+        let second = event(u64::MAX, SyncEvent::NewMessage(other));
+        let mut deletion = event(5, SyncEvent::MessageDeleted(child.key.clone()));
+        let revoke = event(
+            6,
+            SyncEvent::MessageUpdated(MessageUpdate {
+                key: child.key.clone(),
+                change: MessageChange::Revoked {
+                    by: child.key.sender.clone().unwrap(),
+                },
+                server_timestamp: None,
+            }),
+        );
+        let clear = |n| {
+            event(
+                n,
+                SyncEvent::ChatCleared {
+                    chat: child.key.chat.clone(),
+                    cleared_at: row.committed_at,
+                },
+            )
+        };
+        let view = AlbumView::from_journal(&root, [&second, &first, &first, &root]).unwrap();
+        assert_eq!(
+            view.members
+                .iter()
+                .map(|m| m.key.id.as_str())
+                .collect::<Vec<_>>(),
+            ["child", "second"]
+        );
+        for cut in [&deletion, &revoke] {
+            let view = AlbumView::from_journal(&root, [cut, &second, &first]).unwrap();
+            assert_eq!(view.members.len(), 1);
+            assert_eq!(view.members[0].key.id.as_str(), "second");
+        }
+        deletion.account_generation.0 += 1;
+        assert_eq!(
+            AlbumView::from_journal(&root, [&first, &deletion, &clear(1)])
+                .unwrap()
+                .members
+                .len(),
+            1
+        );
+        assert!(AlbumView::from_journal(&root, [&first, &clear(7)]).is_none());
+        let gone = event(8, SyncEvent::MessageDeleted(header.key));
+        assert!(AlbumView::from_journal(&root, [&first, &gone]).is_none());
+    }
+
     fn check_loaded_album(child: &crate::model::message::Message, video: bool) {
         use crate::model::{
             album::AlbumView,

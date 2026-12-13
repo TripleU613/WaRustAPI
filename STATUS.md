@@ -1,3 +1,5 @@
+**Album ordering (2026-12-12, offline).** The library models Android main-store order IDs and builds a cursor-ordered album view with deletion, revocation and chat-clear handling from supplied history. [Evidence](docs/protocol/album-links.md#local-album-order-and-removals).
+
 **Album assembly (2026-12-12, offline).** The library groups verified children with stable ordering and independent counts. New links exclude GIF playback and duplicate association objects. [Evidence](docs/protocol/album-links.md#loaded-album-assembly).
 
 **Remote thumbnails (2026-12-12, offline).** Document dimension writes require a complete remote preview declaration. Image and video preview selection accounts for JID type and timestamp defaults. [Evidence](docs/protocol/media-display.md#remote-thumbnail-declarations).
