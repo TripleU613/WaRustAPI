@@ -8,15 +8,32 @@ pub use composition::{TeeAlbumComposition, tee_member_ready};
 mod state;
 pub use state::{AlbumRow, AlbumState, StoredAlbum};
 
+use super::ids::{EventCursor, MessageId};
 use super::message::{Album, MediaKind, Message, MessageContent, MessageKey};
-use std::collections::HashSet;
+use std::collections::{HashMap, HashSet};
+
+/// Latest replacement within one account, generation, chat and author.
+/// The caller checks scope before recording. Input order is not significant.
+#[derive(Default)]
+pub(super) struct AttachmentEdits<'a>(HashMap<&'a MessageId, EventCursor>);
+
+impl<'a> AttachmentEdits<'a> {
+    pub(super) fn record(&mut self, id: &'a MessageId, cursor: EventCursor) {
+        let latest = self.0.entry(id).or_insert(cursor);
+        *latest = (*latest).max(cursor);
+    }
+
+    pub(super) fn replaced(&self, id: &MessageId, cursor: EventCursor) -> bool {
+        self.0.get(id).is_some_and(|edit| *edit > cursor)
+    }
+}
 
 /// Sender declaration for media observed before its album header.
 /// This is distinct from an established MediaReference.album relationship.
 #[derive(Clone, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
 pub struct PendingAlbum {
     /// DiF parent identifier scoped to the enclosing chat and author.
-    pub parent_id: super::ids::MessageId,
+    pub parent_id: MessageId,
     /// Raw optional DiF index, independent of journal order.
     pub message_index: Option<i32>,
 }
@@ -101,7 +118,8 @@ impl<'a> AlbumView<'a> {
     /// Assemble a complete local journal snapshot, including removal events.
     /// The supplied header determines account and generation. Events may
     /// arrive in any order. The local cursor orders members when Android
-    /// row IDs are unavailable. Partial histories can miss removals.
+    /// row IDs are unavailable. Later edits hide the original borrowed
+    /// content. Partial histories can miss edits and removals.
     pub fn from_journal(
         header: &'a crate::sync::EventEnvelope,
         events: impl IntoIterator<Item = &'a crate::sync::EventEnvelope>,
@@ -119,6 +137,7 @@ impl<'a> AlbumView<'a> {
         }
         let mut cleared = None;
         let mut removed = Vec::new();
+        let mut edits = AttachmentEdits::default();
         let mut revoked = Vec::new();
         let mut members = Vec::new();
         for row in events {
@@ -134,6 +153,11 @@ impl<'a> AlbumView<'a> {
                     }
                     cleared = Some(row.cursor.max(cleared.unwrap_or_default()));
                 }
+                SyncEvent::MessageUpdated(MessageUpdate {
+                    key,
+                    change: MessageChange::Edited(_),
+                    ..
+                }) if same_author(&root.key, key) => edits.record(&key.id, row.cursor),
                 SyncEvent::MessageDeleted(key) if same_author(&root.key, key) => {
                     removed.push((row.cursor, &key.id))
                 }
@@ -157,21 +181,32 @@ impl<'a> AlbumView<'a> {
             .filter_map(|(cursor, id)| active(cursor).then_some(id))
             .collect();
         revoked.retain(|(cursor, _)| active(*cursor));
-        if tombstones.contains(&root.key.id) || revoked.iter().any(|(_, key)| key.id == root.key.id)
+        if edits.replaced(&root.key.id, header.cursor)
+            || tombstones.contains(&root.key.id)
+            || revoked.iter().any(|(_, key)| key.id == root.key.id)
         {
             return None;
         }
         // Preserve the full unsigned cursor range. Sort before deduplication.
         members.sort_by_key(|&(cursor, _)| cursor);
+        let mut superseded = HashSet::new();
         let mut view = Self::collect_members(
             root,
             members.into_iter().filter_map(|(cursor, m)| {
-                (active(cursor) && !tombstones.contains(&m.key.id)).then_some((m, -1))
+                if !active(cursor) || tombstones.contains(&m.key.id) {
+                    return None;
+                }
+                if edits.replaced(&m.key.id, cursor) {
+                    superseded.insert(&m.key.id);
+                }
+                Some((m, -1))
             }),
         )?;
         // J3t.getRevokedAlbumMessages returns the second list. Only retain
         // keys whose original passed the same checks as an ordinary member.
-        if !revoked.is_empty() {
+        // An edit hides stale content without inventing a revocation.
+        // Preserve a real revocation even when a caption changed first.
+        if !revoked.is_empty() || !superseded.is_empty() {
             revoked.sort_by_key(|(cursor, _)| *cursor);
             let mut known: HashSet<_> = view.members.iter().map(|m| &m.key.id).collect();
             view.revoked = revoked
@@ -179,7 +214,7 @@ impl<'a> AlbumView<'a> {
                 .filter_map(|(_, key)| known.remove(&key.id).then_some(key))
                 .collect();
             view.members.retain(|m| {
-                if known.contains(&m.key.id) {
+                if known.contains(&m.key.id) && !superseded.contains(&m.key.id) {
                     return true;
                 }
                 if let MessageContent::Media { reference, .. } = &m.content {

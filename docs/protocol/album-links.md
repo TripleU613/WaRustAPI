@@ -218,3 +218,27 @@ order and returns an owned snapshot for TeeAlbumCandidate.claim. Evaluate
 composition when requested and supply fresh rows at claim time. An intervening
 peer marker prevents the write even if the in-memory album changed.
 **Unknown.** SQL ordering for multiple winners and live concurrency outcomes.
+
+## Edited attachment snapshots
+
+**Confirmed static, Android 2.26.43.72.** [FZm.Cw8](apk/2.26.43.72-album-assembly/insert.txt)
+separates ordinary members from the revoked list at 012c..0158.
+[18f.A14](apk/2.26.43.72-poll-image-map/map.txt) at 0034..009c
+selects the first matching attachment for each poll option. Neither
+method establishes which original messages survive a later edit.
+
+**Local policy, offline.** AlbumView::from_journal and
+AndroidPoll::images_from_journal borrow original messages. Those
+references could expose an old caption or an obsolete option binding.
+Both readers now compare the latest edit cursor for each message ID with
+the original cursor within the same account, generation, chat, direction
+and author contact. Device changes preserve contact identity. The cursor
+comparison uses the full unsigned range and is independent of input order.
+
+An edited header yields no borrowed view. An edited album member drops
+out of the visible counts. An actual revocation can still leave a key in
+the revoked list. An edited option image yields to the next matching
+attachment. These projections leave stored messages untouched and require
+the caller to supply complete history. [Revision inspection](message-edit.md#retained-message-revisions)
+is separate. **Unknown.** Native handling of edits in these lists and
+the availability of replacement attachment data remain unverified.

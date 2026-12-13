@@ -1,3 +1,5 @@
+**Album and image poll edits (2026-12-13, offline).** [Borrowed attachment views](docs/protocol/album-links.md#edited-attachment-snapshots) withhold superseded originals. Album counts reflect visible members and poll images can fall back to the next surviving match. Native edit behavior remains unknown.
+
 **Personal poll previews (2026-12-13, offline).** [Regular polls](docs/protocol/android-polls.md#regular-poll-preview) accept multiple checked positions or a known empty ballot. A signed first count works with either CLI spelling.
 
 **Answered quizzes (2026-12-13, offline).** [Quiz feedback](docs/protocol/android-polls.md#answered-quiz-rows) shares one membership rule across the journal and `poll-display`. The preview accepts one-based `--selected` and `--correct` positions with `--quiz`.

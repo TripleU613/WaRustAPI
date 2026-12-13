@@ -4753,6 +4753,32 @@ mod tests {
             }
         }
     }
+    fn attachment_edit(source: &crate::sync::EventEnvelope, at: u64) -> crate::sync::EventEnvelope {
+        use crate::{
+            model::{
+                EventCursor,
+                message::{MessageChange, MessageUpdate},
+            },
+            sync::SyncEvent,
+        };
+        let SyncEvent::NewMessage(message) = &source.event else {
+            panic!()
+        };
+        let mut replacement = message.content.clone();
+        if let crate::model::message::MessageContent::Media { caption, .. } = &mut replacement {
+            *caption = Some("updated album caption".to_owned());
+        }
+        crate::sync::EventEnvelope {
+            cursor: EventCursor(at),
+            event: SyncEvent::MessageUpdated(MessageUpdate {
+                key: message.key.clone(),
+                change: MessageChange::Edited(Box::new(replacement)),
+                server_timestamp: None,
+            }),
+            ..source.clone()
+        }
+    }
+
     fn check_late_image(child: &crate::sync::EventEnvelope, header: &crate::sync::EventEnvelope) {
         use crate::{
             model::{ids::EventCursor, message::MessageContent, poll_results::AndroidPoll},
@@ -4820,6 +4846,19 @@ mod tests {
         assert_eq!(
             AndroidPoll::images_from_journal(&later, [&duplicate, child, &removed]).unwrap(),
             [None, Some(second)]
+        );
+        let edit = attachment_edit(child, 21);
+        assert_eq!(
+            AndroidPoll::images_from_journal(&later, [&edit, &duplicate, child]).unwrap(),
+            [None, Some(second)]
+        );
+        let parent_edit = attachment_edit(&later, 22);
+        assert!(AndroidPoll::images_from_journal(&later, [&parent_edit, child]).is_none());
+        let mut foreign = edit.clone();
+        foreign.account_generation.0 += 1;
+        assert_eq!(
+            AndroidPoll::images_from_journal(&later, [&foreign, child]).unwrap(),
+            [None, Some(m)]
         );
         let mut both = header.clone();
         let SyncEvent::NewMessage(h) = &mut both.event else {
@@ -4967,6 +5006,21 @@ mod tests {
                 .collect::<Vec<_>>(),
             ["child", "second"]
         );
+        let edit = attachment_edit(&first, 4);
+        let earlier = attachment_edit(&first, 1);
+        let view = AlbumView::from_journal(&root, [&edit, &second, &earlier, &first]).unwrap();
+        assert_eq!(view.members.len(), 1);
+        assert_eq!(view.members[0].key.id.as_str(), "second");
+        assert_eq!(view.images + view.videos, 1);
+        assert!(view.revoked.is_empty());
+        let view = AlbumView::from_journal(&root, [&earlier, &first]).unwrap();
+        assert_eq!(view.members.len(), 1);
+        let view = AlbumView::from_journal(&root, [&revoke, &first, &edit]).unwrap();
+        assert_eq!(view.revoked, [&child.key]);
+        assert_eq!(view.images + view.videos, 0);
+        assert!(view.members.is_empty());
+        let parent_edit = attachment_edit(&root, u64::MAX);
+        assert!(AlbumView::from_journal(&root, [&first, &parent_edit]).is_none());
         for cut in [&deletion, &revoke] {
             let view = AlbumView::from_journal(&root, [cut, &second, &first]).unwrap();
             assert_eq!(view.members.len(), 1);

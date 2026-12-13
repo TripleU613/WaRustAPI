@@ -56,7 +56,7 @@ store inspections ([HTTP API parity](#http-api-parity)). Every other operation i
 | TEE album request rows | offline extra_data and peer checks | library | [Request rows](protocol/album-links.md#tee-album-request-rows) | Live transactions unknown |
 | TEE album composition | offline branch classification | library | [Composition](protocol/album-links.md#tee-album-composition) | Persistence and live outcomes unknown |
 | Album counters | offline stored row conversion and loaded and unloaded callbacks | library | [Counter rules](protocol/album-links.md#album-counter-callbacks) | Live callback timing unverified |
-| Album membership | offline links, late headers, journal ordering and removal reconciliation | `events`, library | [album links](protocol/album-links.md) | Native late-header behavior, alternative insertion paths and live validation |
+| Album membership | offline links, late headers, journal ordering and [edit and removal handling](protocol/album-links.md#edited-attachment-snapshots) | `events`, library | [album links](protocol/album-links.md) | Native late-header behavior, alternative insertion paths and live validation |
 | Group invitations and album headers | receive offline | `events` | [readers](protocol/collections.md) | Joining, album sending and live validation |
 | Calendar events and invitations | direct, group and held own-device receive offline | `events` | [calendar](protocol/calendar.md) | Updates, reminder scheduling, sending and live validation |
 | Order messages | direct, group and held own-device receive offline | `events` | [orders](protocol/order-messages.md) | Sending, order actions and live validation |
@@ -87,7 +87,7 @@ store inspections ([HTTP API parity](#http-api-parity)). Every other operation i
 | Poll proposal lookup | offline, automatic for new events and resumable for retained history | library | [Parent index](protocol/poll-add.md#historical-proposal-backfill) | Live verification pending |
 | Poll option additions | offline automatic direct and group reconciliation with local IDs | events, library | [Proposals](protocol/poll-add.md#automatic-inbox-poll-rows) | Historical reconstruction, sending and live validation |
 | Android poll creation and quizzes | offline metadata and parent links | `events` | [Android polls](protocol/android-polls.md) | Extended voting, timer enforcement, option mapping and live validation |
-| Late poll images | offline journal lookup with removal handling | library | [Image options](protocol/android-polls.md#image-options-from-journal-history) | Native duplicate ordering and live checks pending |
+| Late poll images | offline journal lookup with [edit and removal handling](protocol/album-links.md#edited-attachment-snapshots) | library | [Image options](protocol/android-polls.md#image-options-from-journal-history) | Native duplicate ordering and live checks pending |
 | Poll snapshots and option images | offline receive, including V3 quiz results | `events`, `media-list` | [poll results](protocol/poll-results.md) | Live validation and sending |
 | Image poll and quiz votes | offline exact name lookup independent of optional hash | events | [Image votes](protocol/android-polls.md#image-ballot-lookup) | [Unique attachment lookup](protocol/android-polls.md#matching-attachments-to-options) offline, live checks pending |
 | Personal quiz feedback | offline hidden and revealed choice states | library | [Quiz feedback](protocol/android-polls.md#personal-quiz-feedback) | Live rendering, anonymous voting and numeric scoring unverified |

@@ -1,7 +1,7 @@
 //! Android 2.26.43.72 18f.A14. See docs/protocol/android-polls.md.
 use super::{AndroidPoll, AndroidPollOption};
 use crate::model::{
-    album::same_author,
+    album::{AttachmentEdits, same_author},
     message::{Message, MessageChange, MessageContent, MessageUpdate},
 };
 use crate::sync::{EventEnvelope, SyncEvent};
@@ -26,7 +26,7 @@ impl AndroidPollOption {
 
 impl AndroidPoll {
     /// First surviving image per option, in original option order, with gaps.
-    /// Supply the complete account journal for deletion and clear coverage.
+    /// Supply the complete account journal for edits, deletions and clears.
     /// A pending image must precede its parent. No message is rewritten.
     pub fn images_from_journal<'a>(
         header: &EventEnvelope,
@@ -43,6 +43,7 @@ impl AndroidPoll {
         }
         let mut cleared = None;
         let mut removed = Vec::new();
+        let mut edits = AttachmentEdits::default();
         let mut children = Vec::new();
         for row in events {
             if row.account_id != header.account_id
@@ -57,6 +58,11 @@ impl AndroidPoll {
                     }
                     cleared = Some(row.cursor.max(cleared.unwrap_or_default()));
                 }
+                SyncEvent::MessageUpdated(MessageUpdate {
+                    key,
+                    change: MessageChange::Edited(_),
+                    ..
+                }) if same_author(&root.key, key) => edits.record(&key.id, row.cursor),
                 SyncEvent::MessageDeleted(key)
                 | SyncEvent::MessageUpdated(MessageUpdate {
                     key,
@@ -88,13 +94,13 @@ impl AndroidPoll {
             .into_iter()
             .filter_map(|(cursor, id)| active(cursor).then_some(id))
             .collect();
-        if seen.contains(&root.key.id) {
+        if edits.replaced(&root.key.id, header.cursor) || seen.contains(&root.key.id) {
             return None;
         }
         children.sort_by_key(|(cursor, _, _)| *cursor);
         let mut slots = vec![None; poll.options.len()];
         for (cursor, m, image) in children {
-            if !active(cursor) || !seen.insert(&m.key.id) {
+            if !active(cursor) || !seen.insert(&m.key.id) || edits.replaced(&m.key.id, cursor) {
                 continue;
             }
             // 18f.A14 0054..00a2 takes the first equal child for each

@@ -167,7 +167,7 @@ the same account generation, chat, direction and author scope can resolve
 this claim. An already linked image uses its saved link. Older linked images
 without a digest can use their recorded unique option_name. The view skips
 expiring and view-once messages, nonzero poll deadlines, cleared history,
-deletions and revocations. It leaves the original events and download access
+deletions, revocations and [superseded attachments](album-links.md#edited-attachment-snapshots). It leaves the original events and download access
 unchanged. Read complete history to include all removals.
 
 **Unknown** Android order for duplicate attachments, live late delivery,
