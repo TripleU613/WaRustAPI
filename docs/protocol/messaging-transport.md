@@ -762,6 +762,31 @@ path. Tests retain plaintext hashes, dimensions and titles and check
 that synthetic key markers are absent. Ambiguous nested metadata and
 view-once text fall back to empty content. Live rendering is unknown.
 
+### Wrapped media quotes
+
+**Confirmed in Android 2.26.43.72.** [F3d.A0B](apk/2.26.43.72-quote-preview-cleanup/clean.txt)
+001c..0058 copies the [DiW.66](apk/2.26.43.72-quote-wrapper-cleanup/message.txt)
+video note through [A09](apk/2.26.43.72-quote-wrapper-cleanup/video.txt).
+This clears video URL, path, key, timestamp, encrypted hash, thumbnail
+path and encrypted thumbnail hash and cleans context. See the
+[DiM fields](apk/2.26.43.72-media-quote-fields/video.txt).
+At 0526..09ee the wrapper branches call
+[A01](apk/2.26.43.72-quote-wrapper-cleanup/delegate.txt), which delegates
+to [A02](apk/2.26.43.72-quote-wrapper-cleanup/copy.txt). A02 reads
+[DXv.1](apk/2.26.43.72-quote-wrapper-cleanup/wrapper.txt), calls A0B on
+the child and [replaces it](apk/2.26.43.72-quote-wrapper-cleanup/attach.txt)
+before building the wrapper.
+
+**Local policy, offline.** Saved replies preserve a single supported
+child and share the eight-level limit with nested quotes. Video notes
+use a display allowlist that also drops external metadata URLs and
+unrecognized extensions. Marked view-once, ephemeral and spoiler
+wrappers are withheld entirely. Unsupported descendants, including
+wrapped stickers and polls, fall back to empty content. Tests check
+captioned documents, cover images, poll option images, question and
+reply media, child messages and explicit video-note hash retention.
+Runtime branch selection and handset rendering remain unknown.
+
 ### Contact device-list synchronization (comparison 2.26.37.71)
 
 Same build and hash as the prekey section. The cross-device class names

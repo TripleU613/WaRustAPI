@@ -432,7 +432,10 @@ pub(super) fn saved_quote(payload: &[u8]) -> Vec<u8> {
     let Ok(tags) = crate::signal::payload_fields(payload) else {
         return conversation("");
     };
-    if !tags.iter().any(|tag| matches!(tag, 3 | 6 | 7 | 8 | 9)) {
+    if !tags
+        .iter()
+        .any(|tag| matches!(tag, 3 | 6 | 7 | 8 | 9 | 66) || quote_wrapper(*tag))
+    {
         return strip_message_context(payload);
     }
     root(payload)
@@ -480,6 +483,62 @@ fn clean_preview(mut raw: &[u8], part: PreviewPart) -> Option<Vec<u8>> {
     Some(out)
 }
 
+// Android 2.26.43.72 F3d.A0B 0526..09ee. Each DXv contains a
+// DiW in field 1. Do not pass an unsupported child through as raw bytes.
+fn quote_wrapper(tag: u32) -> bool {
+    matches!(
+        tag,
+        37 | 40
+            | 53
+            | 55
+            | 58
+            | 59
+            | 62
+            | 67
+            | 74
+            | 85
+            | 87
+            | 90
+            | 91
+            | 93
+            | 101
+            | 103
+            | 104
+            | 106
+            | 116
+            | 118
+            | 132
+            | 134
+            | 137
+    )
+}
+
+fn wrapped_snapshot(payload: &[u8], kind: u32, depth: usize) -> Option<Vec<u8>> {
+    use prost::encoding::bytes::encode;
+    // Local privacy rule: no saved view-once, ephemeral or spoiler body
+    // is re-embedded in a reply, including via a second wrapper.
+    if matches!(kind, 37 | 40 | 55 | 59 | 118) {
+        return None;
+    }
+    let inner = unwrap(payload)?;
+    let tag = root(inner)?;
+    match kind {
+        53 if tag != 7 => return None,
+        85 | 90 if tag != 3 => return None,
+        101 | 106 if !matches!(tag, 1 | 3 | 6 | 8 | 9 | 66) => return None,
+        74 | 134 if tag != 26 => return None,
+        _ => {}
+    }
+    // F3d.A01 -> A02 copies DXv and replaces the message with
+    // the result of processing its child. Bound both forms of recursion.
+    let nested = snapshot(inner, tag, depth + 1)?;
+    let mut wrapper = Vec::new();
+    encode(1, &nested, &mut wrapper);
+    let mut out = Vec::new();
+    encode(kind, &wrapper, &mut out);
+    Some(out)
+}
+
 // F3w.A0A 0118..017c follows nested quotedMessage values. Limit
 // untrusted history to eight nested levels locally.
 fn snapshot(payload: &[u8], kind: u32, depth: usize) -> Option<Vec<u8>> {
@@ -500,7 +559,8 @@ fn snapshot(payload: &[u8], kind: u32, depth: usize) -> Option<Vec<u8>> {
             encode(6, &text, &mut result);
             Some(result)
         }
-        3 | 7 | 8 | 9 => media_snapshot(payload, kind, depth),
+        3 | 7 | 8 | 9 | 66 => media_snapshot(payload, kind, depth),
+        _ if quote_wrapper(kind) => wrapped_snapshot(payload, kind, depth),
         _ => None,
     }
 }
@@ -542,13 +602,16 @@ fn media_snapshot(payload: &[u8], kind: u32, depth: usize) -> Option<Vec<u8>> {
             | (3, 3 | 16 | 32)
             | (7, 3 | 8 | 16 | 20 | 21)
             | (8, 19 | 22)
-            | (9, 7 | 16 | 26) => WireType::LengthDelimited,
-            (3, 6 | 7) | (7, 6 | 12 | 18 | 19) | (8, 5 | 6) | (9, 5 | 8 | 9 | 10 | 19) => {
+            | (9 | 66, 7 | 16 | 26)
+            // F3d.A09 clears encrypted hashes on PTV. Preserve the
+            // plaintext file and thumbnail hashes, length and sidecar.
+            | (66,3|18|22) => WireType::LengthDelimited,
+            (3, 6 | 7) | (7, 6 | 12 | 18 | 19) | (8, 5 | 6) | (9 | 66, 5 | 8 | 9 | 10 | 19) | (66,4|28|29|31|34) => {
                 WireType::Varint
             }
             (8, 20) => WireType::ThirtyTwoBit,
             // Locally withhold any view-once marker, even explicit false.
-            (3, 25) | (8, 21) | (9, 20) => return None,
+            (3, 25) | (8, 21) | (9 | 66, 20) => return None,
             _ => continue,
         };
         if w != expected || std::mem::replace(&mut seen[n as usize], true) {
@@ -714,6 +777,62 @@ mod tests {
             assert_eq!(strip_message_context(&bad), conversation(""));
             assert_eq!(saved_quote(&bad), conversation(""));
         }
+    }
+
+    #[test]
+    fn wrapped_quotes_preserve_supported_shapes_without_media_secrets() {
+        use prost::encoding::bytes::encode;
+        fn pack(tag: u32, bytes: &[u8]) -> Vec<u8> {
+            let mut out = Vec::new();
+            encode(tag, &bytes.to_vec(), &mut out);
+            out
+        }
+        let wrap = |tag, body: &[u8]| pack(tag, &pack(1, body));
+        for (wrapper, kind, key, display) in [
+            (53, 7, 7, &b"\x42\x03doc"[..]),
+            (85, 3, 8, b"\x1a\x03pic"),
+            (90, 3, 8, b"\x1a\x03pic"),
+            (101, 8, 7, b"\x30\x01"),
+            (106, 66, 6, b"\x28\x05"),
+            (91, 9, 6, b"\x3a\x03vid"),
+        ] {
+            let mut media = display.to_vec();
+            encode(key, &b"SECRET".to_vec(), &mut media);
+            let mut msg = pack(kind, &media);
+            encode(35, &b"SECRET".to_vec(), &mut msg);
+            let quote = saved_quote(&wrap(wrapper, &msg));
+            assert_eq!(quote, wrap(wrapper, &pack(kind, display)));
+            assert_eq!(saved_quote(&quote), quote);
+            let reply = reply_payload("ok", "OLD", "1@lid", wrap(wrapper, &msg));
+            assert_eq!(decode(&saved_quote(&reply)).unwrap().quoted, Some(quote));
+        }
+        let mut video = b"\x1a\x01H\x28\x01\xb2\x01\x01T".to_vec();
+        let expected = pack(66, &video);
+        for tag in [1, 6, 11, 13, 21, 23] {
+            encode(tag, &b"SECRET".to_vec(), &mut video);
+        }
+        prost::encoding::int64::encode(14, &1, &mut video);
+        assert_eq!(saved_quote(&pack(66, &video)), expected);
+        for tag in [37, 40, 55, 59, 118] {
+            let concealed = wrap(tag, &conversation("SECRET"));
+            assert_eq!(saved_quote(&concealed), conversation(""));
+            assert_eq!(saved_quote(&wrap(58, &concealed)), conversation(""));
+        }
+        let msg = pack(3, b"\x1a\x03pic");
+        let duplicate = [pack(1, &msg), pack(1, &msg)].concat();
+        for bad in [
+            pack(85, &duplicate),
+            wrap(53, &msg),
+            wrap(85, &conversation("SECRET")),
+            pack(66, b"\xa0\x01\x01"),
+        ] {
+            assert_eq!(saved_quote(&bad), conversation(""));
+        }
+        let mut deep = msg;
+        for _ in 0..9 {
+            deep = wrap(91, &deep);
+        }
+        assert_eq!(saved_quote(&deep), conversation(""));
     }
 
     #[test]

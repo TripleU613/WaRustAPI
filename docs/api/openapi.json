@@ -2034,7 +2034,7 @@
       "x-cli": null,
       "x-transport": ["library"],
       "x-live": false,
-      "description": "Remove top-level messageContextInfo (35) before quoting. Malformed outer framing yields an empty conversation. Direct saved image, video, document and audio replies additionally reduce the embedded media to display fields and cleaned context. Saved extended text and media replies clean supported nested quotes to eight levels and clear unusable child targets. Quoted text removes download credentials for preview thumbnails, favicons and music artwork."
+      "description": "Remove top-level messageContextInfo (35) before quoting. Malformed outer framing yields an empty conversation. Direct saved image, video, document and audio replies additionally reduce the embedded media to display fields and cleaned context. Saved extended text and media replies clean supported nested quotes to eight levels and clear unusable child targets. Quoted text removes download credentials for preview thumbnails, favicons and music artwork. Video notes and recognized DXv wrappers use the same depth budget. View-once, spoiler, ephemeral and unsupported wrapped content yield empty quotes."
     },
     {
       "symbol": "whatsapp_api::transport::media::audio_display_payload",

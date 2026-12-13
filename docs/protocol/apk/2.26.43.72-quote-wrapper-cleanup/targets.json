@@ -1,0 +1,86 @@
+{
+  "attach": {
+    "class": "LX/DWM;",
+    "file": "attach.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A03",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/quotes.rs"
+    ]
+  },
+  "copy": {
+    "class": "LX/F3d;",
+    "file": "copy.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A02",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/quotes.rs"
+    ]
+  },
+  "delegate": {
+    "class": "LX/F3d;",
+    "file": "delegate.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A01",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/quotes.rs"
+    ]
+  },
+  "message": {
+    "class": "LX/DiW;",
+    "file": "message.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "dynamicMethod",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/quotes.rs"
+    ]
+  },
+  "names": {
+    "class": "LX/8t2;",
+    "file": "names.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A1Y",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/quotes.rs"
+    ]
+  },
+  "video": {
+    "class": "LX/F3d;",
+    "file": "video.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A09",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/quotes.rs"
+    ]
+  },
+  "wrapper": {
+    "class": "LX/DXv;",
+    "file": "wrapper.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "dynamicMethod",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/quotes.rs"
+    ]
+  }
+}

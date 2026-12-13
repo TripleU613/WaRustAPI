@@ -1,3 +1,5 @@
+**Wrapped media replies (2026-12-13, offline).** [Video notes and wrapped quotes](docs/protocol/messaging-transport.md#wrapped-media-quotes) retain supported display content after recursive cleanup. Concealed and unsupported wrapped bodies are withheld. Live rendering remains unknown.
+
 **Quoted preview cleanup (2026-12-13, offline).** [Saved link previews](docs/protocol/messaging-transport.md#quoted-link-previews) keep display metadata while removing remote thumbnail, icon and music artwork credentials. Live rendering remains unknown.
 
 **Nested quote cleanup (2026-12-13, offline).** [Bounded saved reply snapshots](docs/protocol/messaging-transport.md#nested-quote-cleanup) clean media inside earlier text and media replies. Unusable children lose their old target fields. Native depth limits remain unknown.
