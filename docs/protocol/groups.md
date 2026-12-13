@@ -3210,7 +3210,7 @@ children read by `A5V.A01`; `subject` (`102c`) carries `subject`, `s_t`, `s_o`
 those five and [selected settings](#group-setting-notifications) to an existing `group:<jid>` snapshot: members added/removed,
 `promote` sets role `admin`, `demote` clears it, subject fields replaced. A
 group never fetched is not created from a notification. Not applied:
-description, ephemeral, member add and member link modes,
+description, ephemeral settings,
 linked groups, `create`/`delete`, and the APK's role names beyond `admin`.
 Offline-tested only; no live change notification has been applied yet.
 
@@ -3716,7 +3716,7 @@ and reads the outer timestamp at 03f0..041e.
 
 **Inferred Rust mapping.** The existing group snapshot stores announcement_version
 alongside its flag. Legacy settings start at zero. Missing settings stay absent.
-Only complete replies establish the other settings. Malformed event content
+Complete replies establish the initial settings. Invalid numeric metadata
 leaves the row intact and follows the existing acknowledgement path for a
 valid envelope. No native system message or threshold UI is synthesized.
 
@@ -3756,3 +3756,29 @@ followed by a full refresh.
 unverified. The zero or absent time fallback uses the confirmed clock or
 local time. Android can also use NTP. Redelivery without a timestamp can
 therefore receive a fresh time and cannot be reliably ordered.
+
+## Group member mode notifications
+
+**Confirmed in Android 2.26.43.72.** [0w9.A09](rea/2.26.43.72-notification-sync-obligations/handler-overrides.txt)
+reads each selected event through [0Tp.A0I](apk/2.26.43.72-group-settings/text.txt).
+A missing byte body returns null. Each update requires metadata, looks up
+the group and compares the existing mode before writing.
+
+| Event | Android comparison and destination |
+| --- | --- |
+| `member_add_mode` | 1ca6..1dd4 compares exactly with `all_member_add` and writes 11T.A07. |
+| `member_link_mode` | 1f82..1fc0 compares exactly with `all_member_link`. [0wE.A0u](apk/2.26.43.72-group-member-modes/link-update.txt) updates 11T.A08 at 0104. |
+| `member_share_group_history_mode` | 1fc2..1ffc calls [837.A01](apk/2.26.43.72-group-settings/share.txt). [0wE.A0h](apk/2.26.43.72-group-member-modes/history-update.txt) writes 11T.A0B at 0104, including mode zero. |
+
+**Inferred Rust mapping.** Apply in arrival order to saved settings after
+envelope validation. A nonmatching body clears the corresponding all-member
+flag. History uses the same mapping as full replies. Missing and unknown
+bodies yield `unknown`. These are observations of group policy. Individual
+privileges and Android system messages are outside this projection.
+
+**Offline tested.** The simulated receive actor checks text and bytes,
+case and whitespace mismatches, both all-member history spellings, empty
+and unknown history, duplicates and unchanged unrelated settings before
+ACK completion. Reopening retains the final modes.
+
+**Unknown.** Live delivery and parity with all metadata rejection paths.

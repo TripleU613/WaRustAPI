@@ -69,11 +69,22 @@ pub struct GroupSettings {
 }
 
 // 0Tp.A0F chooses the first matching child. 0Tp.A0I reads its byte body.
-fn body<'a>(node: &'a Node, tag: &str) -> Option<&'a str> {
-    match &node.child(tag)?.content {
+pub(super) fn body(node: &Node) -> Option<&str> {
+    match &node.content {
         NodeContent::Text(value) => Some(value),
         NodeContent::Bytes(value) => std::str::from_utf8(value).ok(),
         _ => None,
+    }
+}
+
+impl HistoryShareMode {
+    // 837.A01 is shared by 8B4.A02 (snapshot) and 0w9.A09 (notification).
+    pub(super) fn from_node(node: Option<&Node>) -> Self {
+        match node.and_then(body) {
+            Some("admin_share") => Self::Admin,
+            Some("all_member_share" | "all_member_share_toggle_on") => Self::AllMembers,
+            _ => Self::Unknown,
+        }
     }
 }
 
@@ -101,11 +112,14 @@ impl GroupSettings {
             capi: node.child("capi").is_some(),
             limit_sharing_enabled: node.child("limit_sharing_enabled").is_some(),
             // 0244..0274, 0342 and 0Cf.A0Q. Invalid and absent default false.
-            limit_companion_sharing_enabled: body(node, "limit_companion_sharing_enabled")
+            limit_companion_sharing_enabled: node
+                .child("limit_companion_sharing_enabled")
+                .and_then(body)
                 == Some("true"),
             // 02a6..02ee, 0336..0342. No trimming or case folding.
-            all_member_add: body(node, "member_add_mode") == Some("all_member_add"),
-            all_member_link: body(node, "member_link_mode") == Some("all_member_link"),
+            all_member_add: node.child("member_add_mode").and_then(body) == Some("all_member_add"),
+            all_member_link: node.child("member_link_mode").and_then(body)
+                == Some("all_member_link"),
             // 8B4.A0A reads only the nested group_join state.
             join_approval: node
                 .child("membership_approval_mode")
@@ -120,13 +134,9 @@ impl GroupSettings {
                 .and_then(|n| n.get_attr("default_membership_approval_mode"))
                 .and_then(|a| a.as_text())
                 == Some("request_required"),
-            history_share: match body(node, "member_share_group_history_mode") {
-                Some("admin_share") => HistoryShareMode::Admin,
-                Some("all_member_share" | "all_member_share_toggle_on") => {
-                    HistoryShareMode::AllMembers
-                }
-                _ => HistoryShareMode::Unknown,
-            },
+            history_share: HistoryShareMode::from_node(
+                node.child("member_share_group_history_mode"),
+            ),
         })
     }
 }

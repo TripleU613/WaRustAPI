@@ -1,0 +1,28 @@
+{
+  "history-update": {
+    "class": "LX/0wE;",
+    "file": "history-update.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0h",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/groups/changes.rs",
+      "crates/whatsapp-api/src/transport/groups/settings.rs"
+    ]
+  },
+  "link-update": {
+    "class": "LX/0wE;",
+    "file": "link-update.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0u",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/groups/changes.rs",
+      "crates/whatsapp-api/src/transport/groups/settings.rs"
+    ]
+  }
+}

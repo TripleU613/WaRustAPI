@@ -25560,7 +25560,7 @@
     "x-transport": true,
     "x-live": false,
     "x-library": ["whatsapp_api::transport::groups::apply_change_notification"],
-    "description": "Saved settings on an existing group accept locked, unlocked, announcement, not_announcement, growth_locked, growth_unlocked and membership_approval_mode as the first w:gp2 event. The receive actor commits before ACK. Stale announcement versions, older join approval timestamps, missing settings and malformed event values leave settings unchanged. Changes are visible in group list and group communities JSON. No new HTTP route.",
+    "description": "Saved settings on an existing group accept locked, unlocked, announcement, not_announcement, growth_locked, growth_unlocked, membership_approval_mode, member_add_mode, member_link_mode and member_share_group_history_mode as the first w:gp2 event. The receive actor commits before ACK. Stale announcement versions, older join approval timestamps, missing settings and malformed numeric metadata leave settings unchanged. Unrecognized or absent member mode bodies clear the respective all-member flag or set history_share to unknown. Changes are visible in group list and group communities JSON. No new HTTP route.",
     "evidence": "docs/protocol/groups.md#group-setting-notifications"
   },
   "x-group-notification-first-event-selection": {

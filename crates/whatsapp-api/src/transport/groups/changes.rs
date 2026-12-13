@@ -1,5 +1,5 @@
 //! Android 2.26.43.72 0w9.A09 first-child settings changes.
-use super::{GroupSettings, GrowthLock, Node, Result, Timestamp};
+use super::{GroupSettings, GrowthLock, HistoryShareMode, Node, Result, Timestamp, settings::body};
 
 /// 0Tp.A08 uses the default only for an absent attribute.
 pub(super) fn version(node: &Node, name: &str) -> Option<i64> {
@@ -10,8 +10,8 @@ pub(super) fn version(node: &Node, name: &str) -> Option<i64> {
 }
 
 impl GroupSettings {
-    /// Caller validates the envelope and selects the first event. Malformed
-    /// event content leaves the saved settings intact without ending receive.
+    /// Caller validates the envelope and selects the first event. Invalid
+    /// numeric metadata leaves the saved settings intact without ending receive.
     pub(super) fn apply_event(
         &mut self,
         tx: &crate::store::WriteTx<'_>,
@@ -54,6 +54,14 @@ impl GroupSettings {
                 }
             }
             "growth_unlocked" => self.growth_lock = Some(GrowthLock::Unlocked),
+            // 0w9.A09 1ca6..1dd4 and 1f82..1fc0 compare the event body
+            // exactly. Nonmatching bodies clear the all-member mode.
+            "member_add_mode" => self.all_member_add = body(event) == Some("all_member_add"),
+            "member_link_mode" => self.all_member_link = body(event) == Some("all_member_link"),
+            // 1fc2..1ffc passes 837.A01's result, including zero, to 0wE.A0h.
+            "member_share_group_history_mode" => {
+                self.history_share = HistoryShareMode::from_node(Some(event));
+            }
             "membership_approval_mode" => {
                 // 0w9.A09 1ae0..1b5a takes the first group_join only.
                 let enabled = match event

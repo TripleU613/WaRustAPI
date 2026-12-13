@@ -5038,7 +5038,7 @@ pub(super) mod tests {
 
     #[tokio::test]
     async fn group_setting_events_commit_before_ack_and_ignore_older_versions() {
-        use super::super::groups::{self, GrowthLock};
+        use super::super::groups::{self, GrowthLock, HistoryShareMode};
         let dir = tempfile::tempdir().unwrap();
         let path = dir.path().join("group-settings.redb");
         let store = open(&path);
@@ -5061,6 +5061,7 @@ pub(super) mod tests {
         let mut fake = start(&store, false, None);
         fake.activate().await;
         (&mut fake.ready).await.unwrap();
+        let history = || Node::new("member_share_group_history_mode");
         for (id, child) in [
             ("OLD", Node::new("announcement").attr("v_id", "9")),
             ("BAD", Node::new("announcement").attr("v_id", "invalid")),
@@ -5085,6 +5086,32 @@ pub(super) mod tests {
                 Node::new("growth_locked").attr("type", "invite"),
             ),
             ("CLEAR", Node::new("growth_unlocked")),
+            (
+                "ADD-ALL",
+                Node::new("member_add_mode").text("all_member_add"),
+            ),
+            (
+                "LINK-ALL",
+                Node::new("member_link_mode").bytes(b"all_member_link".as_slice()),
+            ),
+            ("SHARE-ALL", history().text("all_member_share_toggle_on")),
+            ("SHARE-SAME", history().text("all_member_share")),
+            (
+                "ADD-OTHER",
+                Node::new("member_add_mode").text("all_member_add "),
+            ),
+            (
+                "LINK-OTHER",
+                Node::new("member_link_mode").text("ALL_MEMBER_LINK"),
+            ),
+            ("SHARE-UNKNOWN", history().text("other")),
+            ("SHARE-RESET", history().text("all_member_share")),
+            ("SHARE-EMPTY", history()),
+            ("SHARE-ADMIN", history().bytes(b"admin_share".as_slice())),
+            (
+                "ADD-RESTORE",
+                Node::new("member_add_mode").text("all_member_add"),
+            ),
         ] {
             let before = read(&store);
             match id {
@@ -5095,6 +5122,17 @@ pub(super) mod tests {
                 "UNLOCK" => expected.locked = false,
                 "INVITE" => expected.growth_lock = Some(GrowthLock::Invite { expiration: 456 }),
                 "CLEAR" => expected.growth_lock = Some(GrowthLock::Unlocked),
+                "ADD-ALL" | "ADD-RESTORE" => expected.all_member_add = true,
+                "ADD-OTHER" => expected.all_member_add = false,
+                "LINK-ALL" => expected.all_member_link = true,
+                "LINK-OTHER" => expected.all_member_link = false,
+                "SHARE-ALL" | "SHARE-RESET" => {
+                    expected.history_share = HistoryShareMode::AllMembers
+                }
+                "SHARE-UNKNOWN" | "SHARE-EMPTY" => {
+                    expected.history_share = HistoryShareMode::Unknown
+                }
+                "SHARE-ADMIN" => expected.history_share = HistoryShareMode::Admin,
                 _ => {}
             }
             let note = event(id, child);
