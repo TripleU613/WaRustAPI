@@ -1,0 +1,63 @@
+# class: LX/BOE;
+# extends: Lcom/google/protobuf/GeneratedMessageLite;
+
+.method public dynamicMethod(LLLL)  # .registers 8
+    # full signature: LX/BOE;->dynamicMethod(Lcom/google/protobuf/GeneratedMessageLite$MethodToInvoke;Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    0000..0006  invoke-virtual  {v5}, Ljava/lang/Enum;->ordinal()I
+    0006..0008  move-result  v2
+    0008..000a  const/4  v1, #0x1
+    000a..000c  const/4  v0, #0x0
+    000c..0012  packed-switch  v2, payload@0xc4, cases=[0:@0x66, 1:@0x64, 2:@0x1c, 3:@0xb6, 4:@0x76, 5:@0x70, 6:@0x82], default@0x12
+    0012..0018  invoke-static  {}, LX/8t1;->A1K()Ljava/lang/UnsupportedOperationException;
+    0018..001a  move-result-object  v0
+    001a..001c  throw  v0
+    001c..0020  sget-object  v3, LX/CYe;->A00:Lcom/google/protobuf/Internal$EnumVerifier;
+    0020..0022  const/4  v0, #0x6
+    0022..0026  new-array  v2, v0, [Ljava/lang/Object;
+    0026..002c  invoke-static  {v2}, LX/8t2;->A1Y([Ljava/lang/Object;)V
+    002c..0030  const-string  v0, "cards_"
+    0030..0034  aput-object  v0, v2, v1
+    0034..0038  const-class  v1, LX/BOb;
+    0038..003a  const/4  v0, #0x2
+    003a..003e  aput-object  v1, v2, v0
+    003e..0042  const-string  v1, "messageVersion_"
+    0042..0044  const/4  v0, #0x3
+    0044..0048  aput-object  v1, v2, v0
+    0048..004c  const-string  v0, "carouselCardType_"
+    004c..0052  invoke-static  {v0, v3, v2}, LX/8t1;->A1X(Ljava/lang/Object;Ljava/lang/Object;[Ljava/lang/Object;)V
+    0052..0056  const-string  v1, "\u{1}\u{3}\0\u{1}\u{1}\u{3}\u{3}\0\u{1}\0\u{1}\u{1b}\u{2}င\0\u{3}\u{180c}\u{1}"
+    0056..005a  sget-object  v0, LX/BOE;->DEFAULT_INSTANCE:LX/BOE;
+    005a..0060  invoke-static  {v0, v1, v2}, Lcom/google/protobuf/GeneratedMessageLite;->newMessageInfo(Lcom/google/protobuf/MessageLite;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/Object;
+    0060..0062  move-result-object  v0
+    0062..0064  return-object  v0
+    0064..0066  return-object  v0
+    0066..006c  invoke-static  {v1}, Ljava/lang/Byte;->valueOf(B)Ljava/lang/Byte;
+    006c..006e  move-result-object  v0
+    006e..0070  return-object  v0
+    0070..0074  sget-object  v0, LX/BOE;->DEFAULT_INSTANCE:LX/BOE;
+    0074..0076  return-object  v0
+    0076..007a  new-instance  v0, LX/BNK;
+    007a..0080  invoke-direct  {v0}, LX/BNK;-><init>()V
+    0080..0082  return-object  v0
+    0082..0086  sget-object  v0, LX/BOE;->PARSER:Lcom/google/protobuf/Parser;
+    0086..008a  if-nez  v0, +0x1d
+    008a..008e  const-class  v1, LX/BOE;
+    008e..0090  monitor-enter
+    0090..0094  sget-object  v0, LX/BOE;->PARSER:Lcom/google/protobuf/Parser;
+    0094..0098  if-nez  v0, +0xc
+    0098..009c  sget-object  v0, Lcom/google/protobuf/AbstractParser;->EMPTY_REGISTRY:Lcom/google/protobuf/ExtensionRegistryLite;
+    009c..00a0  sget-object  v0, LX/BOE;->DEFAULT_INSTANCE:LX/BOE;
+    00a0..00a6  invoke-static  {v0}, LX/8t1;->A0Y(Lcom/google/protobuf/GeneratedMessageLite;)Lcom/google/protobuf/GeneratedMessageLite$DefaultInstanceBasedParser;
+    00a6..00a8  move-result-object  v0
+    00a8..00ac  sput-object  v0, LX/BOE;->PARSER:Lcom/google/protobuf/Parser;
+    00ac..00ae  monitor-exit
+    00ae..00b0  return-object  v0
+    00b0..00b2  move-exception  v0
+    00b2..00b4  monitor-exit
+    00b4..00b6  throw  v0
+    00b6..00ba  new-instance  v0, LX/BOE;
+    00ba..00c0  invoke-direct  {v0}, LX/BOE;-><init>()V
+    00c0..00c2  return-object  v0
+    00c2..00c4  nop
+    00c4..00e8  packed-switch-payload  size=7
+.end method

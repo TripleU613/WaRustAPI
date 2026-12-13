@@ -49,7 +49,8 @@ store inspections ([HTTP API parity](#http-api-parity)). Every other operation i
 
 | Feature | State | CLI | Evidence | Blockers / next |
 |---|---|---|---|---|
-| Native-flow menus | structural direct, group and held own-device receive offline | `events` | [interactive](protocol/interactive-menus.md) | Action handling, carousel, widget, sending and display |
+| Product cards and carousels | structural direct, group and held own-device receive offline | `events` | [cards](protocol/product-cards.md) | Catalog, rendering, fetching, sending and live validation |
+| Native-flow menus | structural direct, group and held own-device receive offline | `events` | [interactive](protocol/interactive-menus.md) | Action handling, widget, sending and display |
 | Hydrated templates | direct, group and held own-device receive offline | `events` | [templates](protocol/template-menus.md) | Non-hydrated formats, attachment retrieval, sending and handset behavior |
 | Button menus | structural receive for direct, group and held own-device copies offline | `events` | [button menus](protocol/button-menus.md) | Flow-specific dispatch, media retrieval, forwarding exceptions, sending and handset behavior |
 | Single-select and product menus | direct, group and held own-device receive offline | `events` | [list menus](protocol/list-menus.md) | Runtime limits, reply matching, sending and handset behavior |

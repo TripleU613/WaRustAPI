@@ -1,0 +1,66 @@
+# class: LX/CAQ;
+# extends: Ljava/lang/Object;
+
+.method public A01(VLLIZZ)  # .registers 16
+    # full signature: LX/CAQ;->A01(LX/1g5;LX/BOW;IZZ)V
+    0000..0002  const/4  v1, #0x0
+    0002..0004  move-object  v5, v11
+    0004..0008  sget-object  v0, Lcom/whatsapp/infra/core/jid/UserJid;->Companion:LX/0Dj;
+    0008..000c  iget-object  v0, v12, LX/BOW;->businessOwnerJid_:Ljava/lang/String;
+    000c..0012  invoke-static  {v0}, LX/0Dj;->A01(Ljava/lang/String;)Lcom/whatsapp/infra/core/jid/UserJid;
+    0012..0014  move-result-object  v0
+    0014..0018  iput-object  v0, v11, LX/1g5;->A01:Lcom/whatsapp/infra/core/jid/UserJid;
+    0018..001c  iget-object  v0, v11, LX/1g5;->A01:Lcom/whatsapp/infra/core/jid/UserJid;
+    001c..0020  if-eqz  v0, +0x60
+    0020..0024  iget-object  v3, v12, LX/BOW;->product_:LX/BOZ;
+    0024..0028  if-nez  v3, +0x4
+    0028..002c  sget-object  v3, LX/BOZ;->DEFAULT_INSTANCE:LX/BOZ;
+    002c..0032  invoke-static  {v3}, LX/00l;->A05(Ljava/lang/Object;)V
+    0032..0036  iget-object  v0, v3, LX/BOZ;->productId_:Ljava/lang/String;
+    0036..003a  iput-object  v0, v11, LX/1g5;->A06:Ljava/lang/String;
+    003a..003e  iget-object  v0, v3, LX/BOZ;->title_:Ljava/lang/String;
+    003e..0042  iput-object  v0, v11, LX/1g5;->A0A:Ljava/lang/String;
+    0042..0046  iget-object  v0, v3, LX/BOZ;->description_:Ljava/lang/String;
+    0046..004a  iput-object  v0, v11, LX/1g5;->A04:Ljava/lang/String;
+    004a..004e  iget-object  v4, v3, LX/BOZ;->currencyCode_:Ljava/lang/String;
+    004e..0052  iput-object  v4, v11, LX/1g5;->A03:Ljava/lang/String;
+    0052..0056  if-eqz  v4, +0x26
+    0056..005c  invoke-virtual  {v4}, Ljava/lang/String;->length()I
+    005c..005e  move-result  v0
+    005e..0062  if-eqz  v0, +0x20
+    0062..0066  new-instance  v2, LX/14T;
+    0066..006c  invoke-direct  {v2, v4}, LX/14T;-><init>(Ljava/lang/String;)V
+    006c..0070  iget-wide  v0, v3, LX/BOZ;->priceAmount1000_:J
+    0070..0076  invoke-static  {v2, v0, v1}, LX/CHN;->A00(LX/14T;J)Ljava/math/BigDecimal;
+    0076..0078  move-result-object  v0
+    0078..007c  iput-object  v0, v11, LX/1g5;->A0B:Ljava/math/BigDecimal;
+    007c..0080  new-instance  v2, LX/14T;
+    0080..0086  invoke-direct  {v2, v4}, LX/14T;-><init>(Ljava/lang/String;)V
+    0086..008a  iget-wide  v0, v3, LX/BOZ;->salePriceAmount1000_:J
+    008a..0090  invoke-static  {v2, v0, v1}, LX/CHN;->A00(LX/14T;J)Ljava/math/BigDecimal;
+    0090..0092  move-result-object  v0
+    0092..0096  iput-object  v0, v11, LX/1g5;->A0C:Ljava/math/BigDecimal;
+    0096..0098  goto  +0x4
+    0098..009a  const/4  v0, #0x0
+    009a..009e  iput-object  v0, v11, LX/1g5;->A03:Ljava/lang/String;
+    009e..00a2  iget-object  v0, v3, LX/BOZ;->retailerId_:Ljava/lang/String;
+    00a2..00a6  iput-object  v0, v11, LX/1g5;->A08:Ljava/lang/String;
+    00a6..00aa  iget-object  v0, v3, LX/BOZ;->url_:Ljava/lang/String;
+    00aa..00ae  iput-object  v0, v11, LX/1g5;->A07:Ljava/lang/String;
+    00ae..00b2  iget-object  v0, v3, LX/BOZ;->signedUrl_:Ljava/lang/String;
+    00b2..00b6  iput-object  v0, v11, LX/1g5;->A09:Ljava/lang/String;
+    00b6..00ba  iget  v0, v3, LX/BOZ;->productImageCount_:I
+    00ba..00be  iput  v0, v11, LX/1g5;->A00:I
+    00be..00c2  iget-object  v6, v3, LX/BOZ;->productImage_:LX/DiL;
+    00c2..00c6  if-nez  v6, +0x4
+    00c6..00ca  sget-object  v6, LX/DiL;->DEFAULT_INSTANCE:LX/DiL;
+    00ca..00ce  iget-object  v4, v10, LX/CAQ;->A00:LX/EwA;
+    00ce..00d0  move  v7, v13
+    00d0..00d2  move  v8, v14
+    00d2..00d4  move  v9, v15
+    00d4..00da  invoke-virtual/range  {v4..v9}, LX/EwA;->A03(LX/1g2;LX/DiL;IZZ)V
+    00da..00dc  return-void
+    00dc..00e0  new-instance  v0, LX/Dxp;
+    00e0..00e6  invoke-direct  {v0, v1}, LX/Dxp;-><init>(I)V
+    00e6..00e8  throw  v0
+.end method

@@ -1,3 +1,5 @@
+**Product cards and carousels (2026-12-12, offline).** Private events preserve ordered native-flow cards, product snapshots, integer prices and nested expiry. [Evidence and limits](docs/protocol/product-cards.md).
+
 **Native-flow menus (2026-12-12, offline).** Private events retain header and body metadata, ordered choices and opaque parameters. [APK evidence and limits](docs/protocol/interactive-menus.md).
 
 **Hydrated templates (2026-12-12, offline).** Private events retain display text, optional footer, template ID and ordered reply, phone and URL choices. [APK evidence and limits](docs/protocol/template-menus.md).

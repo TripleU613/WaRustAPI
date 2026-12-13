@@ -6,13 +6,16 @@ use super::{
 };
 use crate::model::{
     jid::Jid,
-    menu::{FlowButton, InteractiveMenu},
+    menu::{Carousel, FlowButton, InteractiveMenu, ProductCard},
+    message::MessageRef,
 };
 use prost::Message;
 
 // DiW.interactiveMessage and BOb.dynamicMethod 00c0.
 #[derive(Message)]
 struct Envelope {
+    #[prost(message, optional, tag = "30")]
+    product: Option<Product>,
     #[prost(message, optional, tag = "45")]
     interactive: Option<Interactive>,
 }
@@ -39,8 +42,8 @@ enum Kind {
     Collection(Vec<u8>),
     #[prost(message, tag = "6")]
     Native(Flow),
-    #[prost(bytes, tag = "7")]
-    Carousel(Vec<u8>),
+    #[prost(message, tag = "7")]
+    Carousel(Deck),
 }
 // DiR 00ae uses the same media classes as BOX, with different tags.
 #[derive(Message)]
@@ -68,8 +71,8 @@ enum Media {
     Video(Video),
     #[prost(message, tag = "8")]
     Location(Pin),
-    #[prost(bytes, tag = "9")]
-    Other(Vec<u8>),
+    #[prost(message, tag = "9")]
+    Product(Box<Product>),
 }
 // BNu 003e and De0 0066.
 #[derive(Message)]
@@ -103,6 +106,110 @@ struct Button {
     #[prost(string, tag = "2")]
     params_json: String,
 }
+
+// APK 2.26.43.72 BOE.dynamicMethod 0052. Decode each BOb separately
+// to bound nesting to one level even for malicious carousel chains.
+#[derive(Message)]
+struct Deck {
+    #[prost(bytes = "vec", repeated, tag = "1")]
+    cards: Vec<Vec<u8>>,
+    #[prost(int32, optional, tag = "2")]
+    version: Option<i32>,
+    #[prost(int32, optional, tag = "3")]
+    card_type: Option<i32>,
+}
+// BOW.dynamicMethod 0074 and BOZ.dynamicMethod 00bc. Tag 10 is unused.
+#[derive(Message)]
+struct Product {
+    #[prost(message, optional, tag = "1")]
+    snapshot: Option<Snapshot>,
+    #[prost(string, optional, tag = "2")]
+    owner: Option<String>,
+    #[prost(bytes, optional, tag = "4")]
+    catalog: Option<Vec<u8>>,
+    #[prost(string, optional, tag = "5")]
+    body: Option<String>,
+    #[prost(string, optional, tag = "6")]
+    footer: Option<String>,
+    #[prost(message, optional, tag = "17")]
+    context: Option<SharedContext>,
+}
+#[derive(Message)]
+struct Snapshot {
+    #[prost(message, optional, tag = "1")]
+    image: Option<Image>,
+    #[prost(string, optional, tag = "2")]
+    id: Option<String>,
+    #[prost(string, optional, tag = "3")]
+    title: Option<String>,
+    #[prost(string, optional, tag = "4")]
+    description: Option<String>,
+    #[prost(string, optional, tag = "5")]
+    currency: Option<String>,
+    #[prost(int64, optional, tag = "6")]
+    price_amount_1000: Option<i64>,
+    #[prost(string, optional, tag = "7")]
+    retailer_id: Option<String>,
+    #[prost(string, optional, tag = "8")]
+    url: Option<String>,
+    #[prost(uint32, optional, tag = "9")]
+    image_count: Option<u32>,
+    #[prost(string, optional, tag = "11")]
+    first_image_id: Option<String>,
+    #[prost(int64, optional, tag = "12")]
+    sale_price_amount_1000: Option<i64>,
+    #[prost(string, optional, tag = "13")]
+    signed_url: Option<String>,
+}
+#[derive(Default)]
+struct Context {
+    quoted: Option<MessageRef>,
+    expiry: Option<u32>,
+}
+impl Context {
+    fn merge(&mut self, (quote, expiry): (Option<MessageRef>, Option<u32>)) -> Option<()> {
+        if self.quoted.is_some() && quote.is_some() && self.quoted != quote {
+            return None;
+        }
+        self.quoted = self.quoted.take().or(quote);
+        self.expiry = self.expiry.into_iter().chain(expiry).min();
+        Some(())
+    }
+}
+impl Product {
+    fn project(
+        self,
+        key: &[u8],
+        node: &Node,
+        own: &[Jid],
+        ctx: &mut Context,
+    ) -> Option<Box<ProductCard>> {
+        if self.catalog.is_some() {
+            return None;
+        }
+        let s = self.snapshot?;
+        let has_image = s.image.is_some();
+        let (_, image) = buttons::project_header(s.image.map(Header::Image))?;
+        ctx.merge(buttons::contexts(key, node, own, self.context, image)?)?;
+        Some(Box::new(ProductCard {
+            owner: self.owner,
+            body: self.body,
+            footer: self.footer,
+            has_image,
+            id: s.id,
+            title: s.title,
+            description: s.description,
+            currency: s.currency,
+            price_amount_1000: s.price_amount_1000,
+            retailer_id: s.retailer_id,
+            url: s.url,
+            image_count: s.image_count,
+            first_image_id: s.first_image_id,
+            sale_price_amount_1000: s.sale_price_amount_1000,
+            signed_url: s.signed_url,
+        }))
+    }
+}
 pub(super) fn decode(
     key: &[u8],
     node: &Node,
@@ -113,7 +220,75 @@ pub(super) fn decode(
     if fields.iter().filter(|&&n| n != 35).count() != 1 {
         return None;
     }
-    let t = Envelope::decode(payload).ok()?.interactive?;
+    let envelope = Envelope::decode(payload).ok()?;
+    let mut ctx = Context::default();
+    if let Some(p) = envelope.product {
+        let product = p.project(key, node, own, &mut ctx)?;
+        return Some((
+            MessageContent::Product {
+                product,
+                quoted: ctx.quoted,
+            },
+            ctx.expiry,
+        ));
+    }
+    let t = envelope.interactive?;
+    if let Some(Kind::Carousel(deck)) = t.kind {
+        // CNK.A02 0518..065a checks each card for case 6.
+        let f = t.footer.unwrap_or_default();
+        if deck.cards.is_empty()
+            || t.widget.is_some()
+            || t.header.is_some()
+            || f.attached
+            || f.media.is_some()
+        {
+            return None;
+        }
+        ctx.merge(buttons::contexts(key, node, own, t.context, None)?)?;
+        let cards = deck
+            .cards
+            .into_iter()
+            .map(|raw| {
+                card(
+                    Interactive::decode(raw.as_slice()).ok()?,
+                    key,
+                    node,
+                    own,
+                    &mut ctx,
+                )
+            })
+            .collect::<Option<Vec<_>>>()?;
+        let carousel = Box::new(Carousel {
+            text: t.body.and_then(|b| b.text),
+            footer: f.text,
+            version: deck.version,
+            card_type: deck.card_type,
+            cards,
+        });
+        return Some((
+            MessageContent::Carousel {
+                carousel,
+                quoted: ctx.quoted,
+            },
+            ctx.expiry,
+        ));
+    }
+    let menu = Box::new(card(t, key, node, own, &mut ctx)?);
+    Some((
+        MessageContent::InteractiveMenu {
+            menu,
+            quoted: ctx.quoted,
+        },
+        ctx.expiry,
+    ))
+}
+fn card(
+    t: Interactive,
+    key: &[u8],
+    node: &Node,
+    own: &[Jid],
+    ctx: &mut Context,
+) -> Option<InteractiveMenu> {
     let Kind::Native(flow) = t.kind? else {
         return None;
     };
@@ -127,8 +302,13 @@ pub(super) fn decode(
     {
         return None;
     }
+    let mut product = None;
     let media = match h.media {
         None => None,
+        Some(Media::Product(p)) => {
+            product = Some(p.project(key, node, own, ctx)?);
+            None
+        }
         Some(Media::Document(d)) => Some(Header::Document(d)),
         Some(Media::Image(i)) => Some(Header::Image(i)),
         Some(Media::Video(v)) => Some(Header::Video(v)),
@@ -136,8 +316,9 @@ pub(super) fn decode(
         _ => return None,
     };
     let (header, nested) = buttons::project_header(media)?;
-    let (quoted, expiration) = buttons::contexts(key, node, own, t.context, nested)?;
-    let menu = Box::new(InteractiveMenu {
+    ctx.merge(buttons::contexts(key, node, own, t.context, nested)?)?;
+    Some(InteractiveMenu {
+        product,
         title: h.title,
         subtitle: h.subtitle,
         has_media_attachment: h.attached,
@@ -151,8 +332,7 @@ pub(super) fn decode(
             .into_iter()
             .map(|Button { name, params_json }| FlowButton { name, params_json })
             .collect(),
-    });
-    Some((MessageContent::InteractiveMenu { menu, quoted }, expiration))
+    })
 }
 
 #[cfg(test)]
@@ -215,6 +395,90 @@ mod tests {
         ] {
             assert!(matches!(
                 event(b"fixture", &node(), &raw),
+                SyncEvent::UnsupportedMessage(_)
+            ));
+        }
+    }
+    fn deck(cards: Vec<Vec<u8>>) -> Vec<u8> {
+        Envelope {
+            product: None,
+            interactive: Some(Interactive {
+                kind: Some(Kind::Carousel(Deck {
+                    cards,
+                    version: Some(3),
+                    card_type: Some(1),
+                })),
+                body: Some(Body {
+                    text: Some("outer".into()),
+                }),
+                ..Default::default()
+            }),
+        }
+        .encode_to_vec()
+    }
+    #[test]
+    fn carousel_keeps_card_order_and_product_prices() {
+        // DiR product 9 -> BOW snapshot 1 -> BOZ ID 2, price 6,
+        // first image 11, sale price 12. Explicit free sale.
+        let product = frame(b"\x0a\x0f\x4a\x0d\x0a\x0b\x12\x01P\x30\xe8\x07\x5a\x01F\x60\x00");
+        let ordinary = frame(b"\x12\x03\x0a\x01Q");
+        let raw = deck(vec![ordinary[3..].to_vec(), product[3..].to_vec()]);
+        let SyncEvent::NewMessage(m) = event(b"fixture", &group_node(), &raw) else {
+            panic!()
+        };
+        let MessageContent::Carousel { carousel, .. } = m.content else {
+            panic!()
+        };
+        assert_eq!(carousel.text.as_deref(), Some("outer"));
+        assert_eq!((carousel.version, carousel.card_type), (Some(3), Some(1)));
+        assert_eq!(carousel.cards.len(), 2);
+        assert_eq!(carousel.cards[0].text.as_deref(), Some("Q"));
+        let p = carousel.cards[1].product.as_ref().unwrap();
+        assert_eq!(p.id.as_deref(), Some("P"));
+        assert_eq!(p.price_amount_1000, Some(1000));
+        assert_eq!(p.first_image_id.as_deref(), Some("F"));
+        assert_eq!(p.sale_price_amount_1000, Some(0));
+        assert_eq!(format!("{carousel:?}"), "Carousel([redacted])");
+        assert_eq!(format!("{p:?}"), "ProductCard([redacted])");
+    }
+    #[test]
+    fn carousel_rejects_invalid_or_private_siblings() {
+        let first = frame(b"\x7a\x03\x0a\x01A");
+        for other in [
+            frame(b"\x7a\x03\x0a\x01B")[3..].to_vec(),
+            frame(b"\x7a\x03\xc8\x01\x01")[3..].to_vec(),
+            frame(b"\x0a\x09\x4a\x07\x0a\x05\x0a\x03\xc8\x01\x01")[3..].to_vec(),
+            deck(vec![first[3..].to_vec()])[3..].to_vec(),
+            vec![0x22, 0],
+            vec![0x12],
+        ] {
+            let raw = deck(vec![first[3..].to_vec(), other]);
+            assert!(matches!(
+                event(b"fixture", &node(), &raw),
+                SyncEvent::UnsupportedMessage(_)
+            ));
+        }
+    }
+    #[test]
+    fn standalone_product_card_preserves_presence_and_refuses_private_images() {
+        let raw = b"\xf2\x01\x0c\x0a\x05\x0a\x00\x12\x01P\x12\x01O\x32\x00";
+        let SyncEvent::NewMessage(m) = event(b"fixture", &node(), raw) else {
+            panic!()
+        };
+        let MessageContent::Product { product, .. } = m.content else {
+            panic!()
+        };
+        assert_eq!(product.owner.as_deref(), Some("O"));
+        assert_eq!(product.footer.as_deref(), Some(""));
+        assert!(product.has_image);
+        assert_eq!(product.sale_price_amount_1000, None);
+        for invalid in [
+            &b"\xf2\x01\x07\x0a\x05\x0a\x03\xc8\x01\x01"[..],
+            b"\xf2\x01\x02\x22\x00",
+            b"\xf2\x01\x02\x0a\x00\x0a\x00",
+        ] {
+            assert!(matches!(
+                event(b"fixture", &node(), invalid),
                 SyncEvent::UnsupportedMessage(_)
             ));
         }

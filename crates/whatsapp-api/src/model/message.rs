@@ -152,6 +152,20 @@ pub enum MessageContent {
     },
     /// Content the library cannot interpret for this profile.
     Unsupported(UnsupportedMessage),
+    /// Received product.
+    Product {
+        /// Private sender data.
+        product: Box<super::menu::ProductCard>,
+        /// Optional parent reference.
+        quoted: Option<MessageRef>,
+    },
+    /// Received carousel.
+    Carousel {
+        /// Private sender data.
+        carousel: Box<super::menu::Carousel>,
+        /// Optional parent reference.
+        quoted: Option<MessageRef>,
+    },
     /// Incoming Android native-flow menu.
     InteractiveMenu {
         /// Private sender data.

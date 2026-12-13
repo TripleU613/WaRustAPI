@@ -6725,6 +6725,16 @@ mod tests {
                 Some("buttons"),
             ),
             (
+                "PRODUCT-CARD",
+                b"\xf2\x01\x05\x0a\x03\x12\x01P",
+                Some("product"),
+            ),
+            (
+                "CAROUSEL",
+                b"\xea\x02\x0e\x3a\x0c\x0a\x0a\x32\x08\x0a\x06\x0a\x01Y\x12\x01A",
+                Some("carousel"),
+            ),
+            (
                 "INTERACTIVE-MENU",
                 b"\xea\x02\x0f\x12\x03\x0a\x01Q\x32\x08\x0a\x06\x0a\x01Y\x12\x01A",
                 Some("interactive"),
@@ -6833,6 +6843,14 @@ mod tests {
                     assert!(
                         matches!(&menu.buttons[0],crate::model::menu::MenuButton::Response{id,text} if id=="A" && text=="Y")
                     );
+                }
+                MessageContent::Product { product, .. } => {
+                    assert_eq!(kind, "product");
+                    assert_eq!(product.id.as_deref(), Some("P"));
+                }
+                MessageContent::Carousel { carousel, .. } => {
+                    assert_eq!(kind, "carousel");
+                    assert_eq!(carousel.cards[0].buttons[0].name, "Y");
                 }
                 MessageContent::InteractiveMenu { menu, .. } => {
                     assert_eq!(kind, "interactive");

@@ -640,7 +640,7 @@ fn project(
         let Ok(fields) = crate::signal::direct::payload_fields(payload) else {
             return unsupported();
         };
-        if fields.contains(&45) {
+        if fields.contains(&45) || fields.contains(&30) {
             let Some(content) = interactive::decode(key, node, payload, &fields, own) else {
                 return unsupported();
             };

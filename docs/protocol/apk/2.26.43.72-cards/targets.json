@@ -1,0 +1,82 @@
+{
+  "product-card-boe": {
+    "class": "LX/BOE;",
+    "file": "BOE.txt",
+    "method_filter": "dynamicMethod",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/interactive.rs",
+      "crates/whatsapp-api/src/model/menu.rs"
+    ]
+  },
+  "product-card-bow": {
+    "class": "LX/BOW;",
+    "file": "BOW.txt",
+    "method_filter": "dynamicMethod",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/interactive.rs",
+      "crates/whatsapp-api/src/model/menu.rs"
+    ]
+  },
+  "product-card-boz": {
+    "class": "LX/BOZ;",
+    "file": "BOZ.txt",
+    "method_filter": "dynamicMethod",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/interactive.rs",
+      "crates/whatsapp-api/src/model/menu.rs"
+    ]
+  },
+  "product-card-image": {
+    "class": "LX/CAQ;",
+    "file": "image.txt",
+    "method_filter": "A01",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/interactive.rs",
+      "crates/whatsapp-api/src/model/menu.rs"
+    ]
+  },
+  "product-card-product": {
+    "class": "LX/Cez;",
+    "file": "product.txt",
+    "method_filter": "CR7",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/interactive.rs",
+      "crates/whatsapp-api/src/model/menu.rs"
+    ]
+  },
+  "product-card-reader": {
+    "class": "LX/CNK;",
+    "file": "reader.txt",
+    "method_filter": "A02",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/interactive.rs",
+      "crates/whatsapp-api/src/model/menu.rs"
+    ]
+  },
+  "product-card-types": {
+    "class": "LX/BtP;",
+    "file": "types.txt",
+    "method_filter": "forNumber",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/interactive.rs",
+      "crates/whatsapp-api/src/model/menu.rs"
+    ]
+  },
+  "product-card-values": {
+    "class": "LX/BtP;",
+    "file": "values.txt",
+    "method_filter": "<clinit>",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/interactive.rs",
+      "crates/whatsapp-api/src/model/menu.rs"
+    ]
+  }
+}

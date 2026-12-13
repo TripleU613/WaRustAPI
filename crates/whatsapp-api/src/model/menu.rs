@@ -203,6 +203,9 @@ private_debug!(TemplateAction);
 /// Structural Android native-flow message. No sender action is executed.
 #[derive(Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct InteractiveMenu {
+    /// Product header, separate from ordinary media.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub product: Option<Box<ProductCard>>,
     /// Header title, independent of attachment.
     pub title: Option<String>,
     /// Header subtitle.
@@ -232,3 +235,55 @@ pub struct FlowButton {
 }
 private_debug!(InteractiveMenu);
 private_debug!(FlowButton);
+
+/// Sender-supplied product snapshot. No external data is fetched.
+#[derive(Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct ProductCard {
+    /// Claimed business owner.
+    pub owner: Option<String>,
+    /// Product message body.
+    pub body: Option<String>,
+    /// Product message footer.
+    pub footer: Option<String>,
+    /// Embedded ordinary image present.
+    pub has_image: bool,
+    /// Product identifier.
+    pub id: Option<String>,
+    /// Title.
+    pub title: Option<String>,
+    /// Description.
+    pub description: Option<String>,
+    /// Currency code.
+    pub currency: Option<String>,
+    /// Price in thousandths.
+    pub price_amount_1000: Option<i64>,
+    /// Retailer identifier.
+    pub retailer_id: Option<String>,
+    /// Inert URL.
+    pub url: Option<String>,
+    /// Declared image count.
+    pub image_count: Option<u32>,
+    /// First image identifier.
+    pub first_image_id: Option<String>,
+    /// Sale price in thousandths.
+    pub sale_price_amount_1000: Option<i64>,
+    /// Inert signed URL.
+    pub signed_url: Option<String>,
+}
+private_debug!(ProductCard);
+
+/// Ordered Android native-flow cards.
+#[derive(Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct Carousel {
+    /// Outer body.
+    pub text: Option<String>,
+    /// Outer footer.
+    pub footer: Option<String>,
+    /// Declared message version.
+    pub version: Option<i32>,
+    /// Raw type, including unrecognized values.
+    pub card_type: Option<i32>,
+    /// Cards in sender order.
+    pub cards: Vec<InteractiveMenu>,
+}
+private_debug!(Carousel);

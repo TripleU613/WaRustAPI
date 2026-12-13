@@ -1,0 +1,46 @@
+{
+  "BOE.txt": {
+    "bytes": 3489,
+    "sha256": "f8172be371d282f7f003854b5a2f72c25effdef1366ed7b6d6d4367163754cdb"
+  },
+  "BOW.txt": {
+    "bytes": 3629,
+    "sha256": "71c3aa407e1de6d9b1a4477f953352630a5b886795fcc6ab6c6d12180ec1d575"
+  },
+  "BOZ.txt": {
+    "bytes": 4453,
+    "sha256": "563c00d66b675850a6e4c994fb827dfec1cc40a7fc346a7423c991500d0aedd4"
+  },
+  "README.md": {
+    "bytes": 175,
+    "sha256": "b77db543628d06d5e403542b33d3f38538779223390028d065c0457c4fb9bc42"
+  },
+  "image.txt": {
+    "bytes": 3751,
+    "sha256": "641231822e11818c6b7ae1d35ba19a461ec3b8798789f6c9996f08e18eec22a3"
+  },
+  "manifest.json": {
+    "bytes": 1000,
+    "sha256": "af9eafff8b7060c2d4513d4adb98ec0d35c98c8b86dcf2b4ab47a31ae8fd25ef"
+  },
+  "product.txt": {
+    "bytes": 2140,
+    "sha256": "3c77247f374db20493ef98148321f846e7357144bc2d2759500987fd721d99b4"
+  },
+  "reader.txt": {
+    "bytes": 23999,
+    "sha256": "26cc3c29bda81411c0c5e8844cddce92333190b8161952cb1789f55fd388394a"
+  },
+  "targets.json": {
+    "bytes": 2192,
+    "sha256": "8e63cac510a9a4579c329003d8dc07bc5477afc886da09ac54d3723481ef1228"
+  },
+  "types.txt": {
+    "bytes": 660,
+    "sha256": "30626dbfc98d8c32a23b1777669195c61c08ef84045d47996528229d9b02ed5e"
+  },
+  "values.txt": {
+    "bytes": 1239,
+    "sha256": "2358ef027fbdd655f435df019a65ed44efa06e777ac922c8c866b75b3ba50688"
+  }
+}
