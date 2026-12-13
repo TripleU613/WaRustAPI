@@ -103,18 +103,36 @@ fn decorate(resource_id: Option<&'static str>, text: &str) -> (Vec<u16>, Label) 
     )
 }
 
-/// English CLDR rows with explicit date resource 171 in the comparison APK.
-#[derive(Clone, Copy, Debug, Deserialize)]
+/// English date pattern after resolving key 171 against the regional and parent rows.
+#[derive(Clone, Copy, Debug)]
 pub enum DateLocale {
-    /// Generic English, day before month.
-    #[serde(rename = "en")]
+    /// Day before month.
     English,
-    /// US English, month before day.
-    #[serde(rename = "en-US")]
+    /// Month before day.
     Us,
-    /// South African English, two-digit day.
-    #[serde(rename = "en-ZA")]
+    /// Two-digit day.
     SouthAfrica,
+}
+
+impl<'de> Deserialize<'de> for DateLocale {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        let tag = String::deserialize(deserializer)?;
+        // LX/0Pj.A00 requests CLDR mode. LX/0GL.A01 loads en before
+        // en-XX, then LX/0Pr.<init> overlays the regional keys.
+        match tag.as_str() {
+            "en-AS" | "en-GU" | "en-MH" | "en-MP" | "en-PR" | "en-UM" | "en-US" | "en-VI" => {
+                Ok(Self::Us)
+            }
+            "en-BW" | "en-BZ" | "en-MT" | "en-ZA" | "en-ZW" => Ok(Self::SouthAfrica),
+            "en" => Ok(Self::English),
+            _ if matches!(tag.as_bytes(), [b'e', b'n', b'-', b'A'..=b'Z', b'A'..=b'Z']) => {
+                Ok(Self::English)
+            }
+            _ => Err(serde::de::Error::custom(
+                "expected en or en plus a two-letter uppercase region",
+            )),
+        }
+    }
 }
 
 impl DateLocale {
@@ -276,6 +294,37 @@ impl SummaryAction {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn english_regions_inherit_missing_keys() {
+        for tag in ["en-GB", "en-IN", "en-CA", "en-AU", "en-ZZ"] {
+            let locale: DateLocale = serde_json::from_value(serde_json::json!(tag)).unwrap();
+            assert_eq!(locale.date(0, 0), "1 Jan");
+        }
+        for tag in [
+            "fr",
+            "en-USA",
+            "en-us",
+            "en-01",
+            "en-Å",
+            "en-GB\n",
+            "en-Latn-US",
+        ] {
+            assert!(serde_json::from_value::<DateLocale>(serde_json::json!(tag)).is_err());
+        }
+    }
+    #[test]
+    fn all_explicit_english_date_rows() {
+        for (tags, expected) in [
+            ("en en-AE", "1 Jan"),
+            ("en-AS en-GU en-MH en-MP en-PR en-UM en-US en-VI", "Jan 1"),
+            ("en-BW en-BZ en-MT en-ZA en-ZW", "01 Jan"),
+        ] {
+            for tag in tags.split_whitespace() {
+                let locale: DateLocale = serde_json::from_value(serde_json::json!(tag)).unwrap();
+                assert_eq!(locale.date(0, 0), expected, "{tag}");
+            }
+        }
+    }
     #[test]
     fn date_rows_and_local_day_boundaries() {
         assert_eq!(DateLocale::English.date(0, 0), "1 Jan");

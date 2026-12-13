@@ -1,0 +1,44 @@
+# APK-derived structural disassembly: LX/0Pj;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A00(LLLL) flags=0x9 registers=8
+  # full signature: LX/0Pj;->A00(Landroid/content/Context;Landroid/content/res/Resources;Ljava/util/Locale;)LX/0Pq;
+  0000..0004 op=62 sget-object v0, LX/0P8;->A04:[Ljava/lang/String;
+  0004..000a op=6e invoke-virtual {v7}, Ljava/util/Locale;->toLanguageTag()Ljava/lang/String;
+  000a..000c op=0c move-result-object v4
+  000c..0010 op=62 sget-object v3, LX/0Pj;->A05:Ljava/lang/Object;
+  0010..0012 op=1d monitor-enter
+  0012..0016 op=62 sget-object v2, LX/0Pj;->A04:LX/01B;
+  0016..001c op=6e invoke-virtual {v2, v4}, LX/01B;->A02(Ljava/lang/Object;)I
+  001c..001e op=0a move-result v0
+  001e..0022 op=3a if-ltz v0, +0xa
+  0022..0028 op=6e invoke-virtual {v2, v0}, LX/01B;->A06(I)Ljava/lang/Object;
+  0028..002a op=0c move-result-object v0
+  002a..002e op=1f check-cast v0, LX/0Pq;
+  002e..0030 op=1e monitor-exit
+  0030..0032 op=11 return-object v0
+  0032..0034 op=1e monitor-exit
+  0034..0038 op=1a const-string v1, "cldr_strings"
+  0038..003a op=12 const/4 v0, #0x1
+  003a..0040 op=71 invoke-static {v5, v6, v1, v7, v0}, LX/0GL;->A00(Landroid/content/Context;Landroid/content/res/Resources;Ljava/lang/String;Ljava/util/Locale;Z)LX/0Pq;
+  0040..0042 op=0c move-result-object v0
+  0042..0044 op=1d monitor-enter
+  0044..004a op=6e invoke-virtual {v2, v4, v0}, LX/01B;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+  004a..004c op=1e monitor-exit
+  004c..004e op=11 return-object v0
+  004e..0050 op=0d move-exception v0
+  0050..0052 op=1e monitor-exit
+  0052..0054 op=27 throw v0
+  0054..0056 op=0d move-exception v0
+  0056..0058 op=27 throw v0
+  0058..005a op=0d move-exception v0
+  005a..005c op=1e monitor-exit
+  005c..005e op=27 throw v0
+  # exception table: 4 try range(s)
+  # catch <all> code_units 0009..001a -> 002c
+  # catch <all> code_units 001a..0021 -> 002a
+  # catch <all> code_units 0022..0029 -> 0027
+  # catch <all> code_units 002d..002e -> 002c
+.end method

@@ -432,3 +432,39 @@ three-letter English month abbreviations match the target device. The Rust
 month/day calculation matched desktop Java GregorianCalendar for epoch days
 −150000 through 150000. **Unknown** device-specific month abbreviations,
 time-zone rules and other locale fallback behavior.
+
+**Confirmed explicit English rows in 2.26.43.72.** Scanning all 268 locale
+tables for simple key 171 yields these fifteen English tags. The CLI accepts
+each tag exactly as shown. Each group shares the same pattern bytes.
+
+| String byte | Pattern | Locale tags |
+|---:|---|---|
+| 179883 | d MMM | en, en-AE |
+| 180531 | MMM d | en-AS, en-GU, en-MH, en-MP, en-PR, en-UM, en-US, en-VI |
+| 179882 | dd MMM | en-BW, en-BZ, en-MT, en-ZA, en-ZW |
+
+### English date inheritance
+
+**Confirmed in Android 2.26.43.72.** The APK contains 91 English locale
+rows, including the parent. Fifteen define simple key 171 directly. The other
+76 inherit the parent's `d MMM`. For example, en-GB contains regional data
+but lacks its own 171 entry.
+
+1. [LX/0Pj.A00](apk/2.26.43.72-calendar-inheritance/request.txt) loads
+   `cldr_strings` with true. [LX/0GL.A00](apk/2.26.43.72-calendar-inheritance/load.txt)
+   forwards this argument at 043e.
+2. [LX/0GL.A01](apk/2.26.43.72-calendar-inheritance/parents.txt) at 004e skips
+   the non-CLDR en-US branch. At 01b8 it considers the language tag before
+   the two-letter region at 00f2. Both must match the requested script.
+   [LX/0P8.A02](apk/2.26.43.72-calendar-inheritance/script.txt) returns
+   the empty script for these English tags without explicit scripts.
+3. [LX/0Pr constructor](apk/2.26.43.72-calendar-dates/index.txt) records
+   matching row offsets by parent-list index and loads them in order.
+   Later regional entries replace matching keys. An absent regional key
+   leaves the language entry intact.
+
+Use `created_local` with `en` or `en-XX` where XX is a two-letter uppercase
+region. A missing region table also leaves the parent date pattern intact.
+The parser accepts canonical tags only. **Unknown on device.** This covers
+date key 171 in CLDR mode. Other language families, script tags and the
+separate non-CLDR translation path remain unverified.

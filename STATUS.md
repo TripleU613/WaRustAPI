@@ -1,3 +1,7 @@
+**English date inheritance (2026-12-13, offline).** [Calendar date fallback](docs/protocol/calendar.md#english-date-inheritance) handles the 76 English rows without their own key 171. Locale scripts and other languages remain open.
+
+**English calendar date rows (2026-12-13, offline).** [All 15 explicit English rows](docs/protocol/calendar.md#calendar-date-patterns) for date key 171 now select their APK patterns. Locale inheritance remains unverified.
+
 **Local event dates (2026-12-13, offline).** [Three English date patterns](docs/protocol/calendar.md#calendar-date-patterns) use the event timestamp and supplied UTC offset. Other locale patterns and device time-zone lookup remain open.
 
 **Plain calendar summaries (2026-12-13, offline).** [Nine event actions](docs/protocol/calendar.md#plain-event-summaries) select Android resources from the action and supplied identity predicate. Dates use supplied labels. Device rendering remains open.
