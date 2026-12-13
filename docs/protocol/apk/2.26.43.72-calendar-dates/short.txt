@@ -1,0 +1,20 @@
+# APK-derived structural disassembly: LX/0Pr;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A00(ILI) flags=0x9 registers=4
+  # full signature: LX/0Pr;->A00(LX/0Pr;I)I
+  0000..0004 op=54 iget-object v2, v2, LX/0Pr;->A03:Ljava/nio/MappedByteBuffer;
+  0004..000a op=6e invoke-virtual {v2, v3}, Ljava/nio/ByteBuffer;->get(I)B
+  000a..000c op=0a move-result v0
+  000c..0010 op=d5 and-int/lit16 v1, v0, #0xff
+  0010..0014 op=d8 add-int/lit8 v0, v3, #0x1
+  0014..001a op=6e invoke-virtual {v2, v0}, Ljava/nio/ByteBuffer;->get(I)B
+  001a..001c op=0a move-result v0
+  001c..0020 op=d5 and-int/lit16 v0, v0, #0xff
+  0020..0024 op=e0 shl-int/lit8 v0, v0, #0x8
+  0024..0026 op=b6 or-int/2addr v0, v1
+  0026..0028 op=0f return v0
+  # exception table: 0 try range(s)
+.end method

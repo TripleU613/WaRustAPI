@@ -1,3 +1,5 @@
+**Local event dates (2026-12-13, offline).** [Three English date patterns](docs/protocol/calendar.md#calendar-date-patterns) use the event timestamp and supplied UTC offset. Other locale patterns and device time-zone lookup remain open.
+
 **Plain calendar summaries (2026-12-13, offline).** [Nine event actions](docs/protocol/calendar.md#plain-event-summaries) select Android resources from the action and supplied identity predicate. Dates use supplied labels. Device rendering remains open.
 
 **Calendar labels (2026-12-13, offline).** [Default English notification formatting](docs/protocol/calendar.md#default-english-notification-labels) selects start or reminder resources and applies the earlier UTF-16 limit. Other locales and device rendering remain open.

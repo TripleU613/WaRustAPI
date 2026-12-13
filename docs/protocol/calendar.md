@@ -391,3 +391,44 @@ The output reports resource `0x7f1219b8` and UTF-16 length metadata.
 For other actions supply just the type inside `action`. **Unknown on device.**
 The preview leaves localized date patterns, additional caller text limits and
 rich TextView rendering unverified.
+
+### Calendar date patterns
+
+**Confirmed in Android 2.26.43.72.** [LX/0Fe.A04](apk/2.26.43.72-calendar-summaries/date.txt)
+uses the default time zone and date key 0xab (171). [LX/0Pj.A02](apk/2.26.43.72-calendar-dates/resource.txt)
+calls [A01](apk/2.26.43.72-calendar-dates/lookup.txt), which queries
+[LX/0Pq.A00](apk/2.26.43.72-calendar-dates/string.txt). The following rows
+come directly from `assets/cldr_strings.pack` with SHA-256
+`e731f6ad7a19bdd5fe9a8a94a87c612ef8240bb54615976779f811563d768c9b`.
+
+| Locale | Key entry byte | String byte | Pattern | Example |
+|---|---:|---:|---|---|
+| en | 32657 | 179883 | d MMM | 1 Jan |
+| en-US | 42266 | 180531 | MMM d | Jan 1 |
+| en-ZA | 44126 | 179882 | dd MMM | 01 Jan |
+
+To reproduce, extract that single asset outside the repository.
+[LX/0Pr constructor](apk/2.26.43.72-calendar-dates/index.txt) uses
+[little-endian shorts](apk/2.26.43.72-calendar-dates/short.txt) and
+[integers](apk/2.26.43.72-calendar-dates/integer.txt). The header contains
+268 locales, index base 2959, encoding 0 and string base 179374. From byte
+11, each 11-byte row has a seven-byte padded tag and a four-byte offset
+relative to the index base. The first two shorts at that offset count simple
+and plural entries. Scan the simple entries starting four bytes later. Each
+is a two-byte key, four-byte relative string offset and two-byte byte count.
+
+For `whatsapp-cli --json calendar-preview`, use this input to derive the local
+date and time from one instant. Supply the offset in minutes at event start,
+including daylight saving. The original `created` action accepts a supplied
+date for any other pattern.
+
+```json
+{"kind":"event_summary","event_name":"Workshop","is_self":true,"action":{"type":"created_local","locale":"en-US","start_ms":0,"utc_offset_minutes":-60}}
+```
+
+This selects Dec 31 at 11:00PM. The result contains length and resource
+metadata only. **Inferred** the default Java Gregorian calendar cutover and
+three-letter English month abbreviations match the target device. The Rust
+month/day calculation matched desktop Java GregorianCalendar for epoch days
+−150000 through 150000. **Unknown** device-specific month abbreviations,
+time-zone rules and other locale fallback behavior.

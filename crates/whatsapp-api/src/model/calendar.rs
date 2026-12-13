@@ -1,6 +1,6 @@
 //! Private Android event snapshots and invitations.
 mod label;
-pub use label::SummaryAction;
+pub use label::{DateLocale, SummaryAction};
 mod reminder;
 use super::message::{Degrees, LocationThumbnail};
 pub use reminder::{

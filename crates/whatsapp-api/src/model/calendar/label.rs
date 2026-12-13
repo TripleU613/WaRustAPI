@@ -103,6 +103,70 @@ fn decorate(resource_id: Option<&'static str>, text: &str) -> (Vec<u16>, Label) 
     )
 }
 
+/// English CLDR rows with explicit date resource 171 in the comparison APK.
+#[derive(Clone, Copy, Debug, Deserialize)]
+pub enum DateLocale {
+    /// Generic English, day before month.
+    #[serde(rename = "en")]
+    English,
+    /// US English, month before day.
+    #[serde(rename = "en-US")]
+    Us,
+    /// South African English, two-digit day.
+    #[serde(rename = "en-ZA")]
+    SouthAfrica,
+}
+
+impl DateLocale {
+    fn date(self, start_ms: i64, offset: i32) -> String {
+        // LX/0Fe.A04 formats the local date. Divide first to avoid overflowing
+        // a Java long when the input is near either endpoint.
+        let day = (start_ms.div_euclid(60_000) + i64::from(offset)).div_euclid(1440);
+        let (month, day) = month_day(day);
+        let name = [
+            "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec",
+        ][month - 1];
+        // assets/cldr_strings.pack, LX/0Pq.A00 key 0xab at the three locale rows.
+        match self {
+            Self::English => format!("{day} {name}"),
+            Self::Us => format!("{name} {day}"),
+            Self::SouthAfrica => format!("{day:02} {name}"),
+        }
+    }
+}
+
+// March-based civil years put the leap day last. Preserve GregorianCalendar's
+// default change from Julian 1582-10-04 to Gregorian 1582-10-15.
+fn month_day(epoch_day: i64) -> (usize, i64) {
+    let march_day = if epoch_day < -141427 {
+        let cycle = (epoch_day + 719470).rem_euclid(1461);
+        cycle - 365 * (cycle / 365).min(3)
+    } else {
+        let cycle = (epoch_day + 719468).rem_euclid(146097);
+        let year = (cycle - cycle / 1460 + cycle / 36524 - cycle / 146096) / 365;
+        cycle - (year * 365 + year / 4 - year / 100)
+    };
+    let march_month = (5 * march_day + 2) / 153;
+    let day = march_day - (153 * march_month + 2) / 5 + 1;
+    (((march_month + 2) % 12 + 1) as usize, day)
+}
+
+fn creation(
+    name: &str,
+    is_self: bool,
+    date: &str,
+    start_ms: i64,
+    offset: i32,
+) -> (&'static str, String) {
+    let time = clock(start_ms, offset);
+    let (id, prefix) = if is_self {
+        ("0x7f1219b7", "created an event")
+    } else {
+        ("0x7f1219b8", "invited you to an event")
+    };
+    (id, format!("{prefix}: {name} on {date} at {time}"))
+}
+
 /// Plain event label branches in Android 2.26.43.72 LX/1ac.A00.
 #[derive(Deserialize)]
 #[serde(tag = "type", rename_all = "snake_case", deny_unknown_fields)]
@@ -114,6 +178,15 @@ pub enum SummaryAction {
         /// Event timestamp in milliseconds.
         start_ms: i64,
         /// Effective offset at the event start.
+        utc_offset_minutes: i32,
+    },
+    /// Case 0 with the local date derived from APK CLDR patterns.
+    CreatedLocal {
+        /// English date pattern selection.
+        locale: DateLocale,
+        /// Event timestamp in milliseconds.
+        start_ms: i64,
+        /// Offset at the event start including daylight saving.
         utc_offset_minutes: i32,
     },
     /// Case 1.
@@ -147,14 +220,18 @@ impl SummaryAction {
                 date_label,
                 start_ms,
                 utc_offset_minutes,
-            } => {
-                let time = clock(*start_ms, *utc_offset_minutes);
-                let prefix = select("created an event", "invited you to an event");
-                (
-                    select("0x7f1219b7", "0x7f1219b8"),
-                    format!("{prefix}: {name} on {date_label} at {time}"),
-                )
-            }
+            } => creation(name, is_self, date_label, *start_ms, *utc_offset_minutes),
+            Self::CreatedLocal {
+                locale,
+                start_ms,
+                utc_offset_minutes,
+            } => creation(
+                name,
+                is_self,
+                &locale.date(*start_ms, *utc_offset_minutes),
+                *start_ms,
+                *utc_offset_minutes,
+            ),
             Self::Updated => (
                 select("0x7f1219d3", "0x7f1219d4"),
                 format!("Updated {name}"),
@@ -199,6 +276,17 @@ impl SummaryAction {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn date_rows_and_local_day_boundaries() {
+        assert_eq!(DateLocale::English.date(0, 0), "1 Jan");
+        assert_eq!(DateLocale::Us.date(0, -1), "Dec 31");
+        assert_eq!(DateLocale::SouthAfrica.date(-1, 1), "01 Jan");
+        assert_eq!(DateLocale::Us.date(951782400000, 0), "Feb 29");
+        assert_eq!(month_day(-141428), (10, 4));
+        assert_eq!(month_day(-141427), (10, 15));
+        assert_eq!(month_day(-25508), (3, 1));
+        assert_eq!(month_day(47541), (3, 1));
+    }
     #[test]
     fn local_clock_and_default_templates() {
         assert_eq!(clock(-1, 0), "11:59PM");

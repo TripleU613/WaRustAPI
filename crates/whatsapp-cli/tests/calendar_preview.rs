@@ -476,3 +476,20 @@ fn plain_event_summary_selects_resources_and_redacts_event_fields() {
     assert_eq!(out["resource_id"], "0x7f121ab5");
     assert_eq!(out["kept_utf16"], 17);
 }
+
+#[test]
+fn local_event_dates_reproduce_supplied_date_labels() {
+    for (locale, offset, date) in [
+        ("en", 0, "1 Jan"),
+        ("en-US", -1, "Dec 31"),
+        ("en-ZA", 330, "01 Jan"),
+    ] {
+        let mut input = json!({"kind":"event_summary","event_name":"private","is_self":false,
+            "action":{"type":"created_local","locale":locale,"start_ms":0,"utc_offset_minutes":offset}});
+        let actual = preview(input.clone());
+        input["action"] =
+            json!({"type":"created","date_label":date,"start_ms":0,"utc_offset_minutes":offset});
+        assert_eq!(actual, preview(input));
+        assert!(!actual.to_string().contains("private"));
+    }
+}

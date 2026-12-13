@@ -1,0 +1,80 @@
+{
+  "index": {
+    "class": "LX/0Pr;",
+    "file": "index.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "<init>",
+    "method_shorty": "VLL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/calendar/label.rs"
+    ]
+  },
+  "integer": {
+    "class": "LX/0Pr;",
+    "file": "integer.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A01",
+    "method_shorty": "ILI",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/calendar/label.rs"
+    ]
+  },
+  "lookup": {
+    "class": "LX/0Pj;",
+    "file": "lookup.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A01",
+    "method_shorty": "LLI",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/calendar/label.rs"
+    ]
+  },
+  "resource": {
+    "class": "LX/0Pj;",
+    "file": "resource.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A02",
+    "method_shorty": "LI",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/calendar/label.rs"
+    ]
+  },
+  "short": {
+    "class": "LX/0Pr;",
+    "file": "short.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A00",
+    "method_shorty": "ILI",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/calendar/label.rs"
+    ]
+  },
+  "string": {
+    "class": "LX/0Pq;",
+    "file": "string.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A00",
+    "method_shorty": "LI",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/calendar/label.rs"
+    ]
+  }
+}
