@@ -14276,7 +14276,7 @@
           "Chat Actions"
         ],
         "summary": "Clear a direct or group chat's locally decrypted message bodies",
-        "description": "Clear a direct or group chat's locally decrypted message bodies (offline, local-only).",
+        "description": "Local only. Clear received message bodies in direct, group and broadcast chats. Existing outgoing text wire IDs in the chat no longer supply saved reply previews. Outbox records remain intact. Preview markers are excluded from received-message counts. A malformed outbox entry aborts the clear.",
         "operationId": "clearChat",
         "x-cli": "whatsapp-cli clear-chat",
         "x-transport": [

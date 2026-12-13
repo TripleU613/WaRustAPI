@@ -1,3 +1,5 @@
+**Outgoing previews after clear (2026-12-13, offline).** [Local clears](docs/protocol/quoted-media.md#local-clear-and-outgoing-text) suppress saved direct and group text previews for current wire IDs. The outbox remains intact. Earlier clears require a new local clear to cover retained outgoing text.
+
 **Chat clears and poll revisions (2026-12-13, offline).** [Revision inspection](docs/protocol/message-edit.md#clears-and-poll-question-display) hides earlier messages after a local chat clear and resolves eligible edited text poll questions. CLI output omits the question, choices and votes. Handset behavior remains unverified.
 
 **Message edit evidence (2026-12-13).** [Six retained Android 2.26.37.71 methods](docs/protocol/message-edit.md#retained-method-ownership) now have explicit Rust ownership. [Coverage](docs/protocol/apk-coverage.md) tracks 78 mapped records out of 968. Runtime parity remains unverified.

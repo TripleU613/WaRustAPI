@@ -24,7 +24,7 @@ use crate::{
         jid::{Jid, Server},
         time::Timestamp,
     },
-    store::{ProtocolStore, Table},
+    store::{ProtocolStore, Table, WriteTx},
     sync::SyncEvent,
 };
 
@@ -39,6 +39,45 @@ pub struct ClearSummary {
     pub cleared_messages: usize,
     /// `poll-secret:` rows deleted for this chat.
     pub cleared_poll_secrets: usize,
+}
+
+// Local privacy policy. Both direct and group reply builders can reconstruct
+// text from immutable outbox records even when no incoming checkpoint exists.
+// Suppress the display value without altering attempts or idempotency facts.
+fn hide_outgoing_previews(tx: &mut WriteTx<'_>, chat: &ChatId) -> Result<()> {
+    use crate::model::message::{Direction, MessageContent, MessageKey};
+    let mut cursor = None;
+    loop {
+        let rows = tx.scan_after(Table::Outbox, 1, cursor.as_deref(), 256)?;
+        let done = rows.len() < 256;
+        cursor = rows.last().map(|(key, _)| key.clone());
+        for (key, bytes) in rows {
+            let entry: crate::outbox::OutboxEntry = serde_json::from_slice(&bytes)
+                .map_err(|_| invalid("invalid saved outbox entry"))?;
+            if key.as_slice() != entry.local_id.0 {
+                return Err(invalid("inconsistent outbox identity"));
+            }
+            if &entry.intent.chat != chat
+                || !matches!(entry.intent.content, MessageContent::Text { .. })
+            {
+                continue;
+            }
+            let Some(id) = entry.wire_id else { continue };
+            let parent = MessageKey {
+                chat: chat.clone(),
+                direction: Direction::Outgoing,
+                sender: None,
+                id,
+            };
+            let marker = crate::store::stale_quote_key(tx.generation(), &parent)?;
+            if tx.get(Table::Checkpoints, marker.as_bytes(), 1)?.is_none() {
+                tx.put_json(Table::Checkpoints, marker.as_bytes(), 1, &true)?;
+            }
+        }
+        if done {
+            return Ok(());
+        }
+    }
 }
 
 /// Clear a chat's locally decrypted message bodies. Local-only: see the module
@@ -109,6 +148,7 @@ pub fn clear_chat(store: &ProtocolStore, chat: &Jid) -> Result<ClearSummary> {
                 break;
             }
         }
+        hide_outgoing_previews(tx, &chat_id)?;
         tx.append_event(SyncEvent::ChatCleared {
             chat: chat_id.clone(),
             cleared_at: Timestamp::now(),
@@ -136,6 +176,27 @@ mod tests {
         })
         .unwrap();
         (dir, s)
+    }
+
+    #[test]
+    fn malformed_outbox_aborts_the_entire_clear() {
+        let (_d, s) = store();
+        let chat = Jid::parse("12345@lid").unwrap();
+        let key = format!("received:{chat}:A");
+        let original = serde_json::json!({"status":"decrypted","protobuf":[1,2]});
+        s.write(|tx| {
+            tx.put_json(Table::Checkpoints, key.as_bytes(), 1, &original)?;
+            tx.put(Table::Outbox, b"invalid", 1, b"not an outbox record")
+        })
+        .unwrap();
+        let head = s.journal_head().unwrap();
+        assert!(clear_chat(&s, &chat).is_err());
+        assert_eq!(s.journal_head().unwrap(), head);
+        assert_eq!(
+            s.read(|tx| tx.get_json(Table::Checkpoints, key.as_bytes(), 1))
+                .unwrap(),
+            Some(original)
+        );
     }
 
     #[test]

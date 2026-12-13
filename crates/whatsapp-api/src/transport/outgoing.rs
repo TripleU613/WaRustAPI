@@ -5512,6 +5512,15 @@ mod quote_scope_tests {
 
     #[test]
     fn outgoing_quote_body_requires_the_saved_intents_original_chat() {
+        outgoing_quote_invalidation(false);
+    }
+
+    #[test]
+    fn direct_clear_hides_outgoing_quotes_without_changing_outbox() {
+        outgoing_quote_invalidation(true);
+    }
+
+    fn outgoing_quote_invalidation(clear: bool) {
         let dir = tempfile::tempdir().unwrap();
         let store = ProtocolStore::open(OpenOptions {
             path: dir.path().join("quote.redb"),
@@ -5585,11 +5594,31 @@ mod quote_scope_tests {
             .unwrap();
         let guard = DirectPreviewGuard::new(&original_target, &preview);
         store.write(|tx| guard.validate_in(tx)).unwrap();
-        store
-            .append_event(crate::sync::SyncEvent::MessageDeleted(
-                original_target.key.clone(),
-            ))
-            .unwrap();
+        if clear {
+            let saved = store.read(|tx| tx.scan(Table::Outbox, 1, 20)).unwrap();
+            super::super::chat_clear::clear_chat(&store, &foreign).unwrap();
+            store.write(|tx| guard.validate_in(tx)).unwrap();
+            let cleared = super::super::chat_clear::clear_chat(&store, &original).unwrap();
+            assert_eq!(cleared.cleared_messages, 0);
+            assert!(store.write(|tx| guard.validate_in(tx)).is_err());
+            let hidden =
+                reply_payload_for(&store, &account, &original, &original_target, "reply").unwrap();
+            assert_eq!(
+                super::super::quotes::decode(&hidden).unwrap().quoted,
+                Some(super::super::quotes::conversation(""))
+            );
+            assert_eq!(
+                store.read(|tx| tx.scan(Table::Outbox, 1, 20)).unwrap(),
+                saved
+            );
+            assert!(!store.write(|tx| outbox().enqueue(tx, &request)).unwrap().1);
+        } else {
+            store
+                .append_event(crate::sync::SyncEvent::MessageDeleted(
+                    original_target.key.clone(),
+                ))
+                .unwrap();
+        }
         assert!(store.write(|tx| guard.validate_in(tx)).is_err());
         let unknown = reply_payload_for(
             &store,

@@ -561,6 +561,63 @@ pub(super) mod tests {
         }
     }
     #[test]
+    fn group_clear_suppresses_retained_outgoing_text_and_invalidates_pending_reply() {
+        use crate::model::{ids::ClientRequestId, send::SendRequest};
+        let dir = tempfile::tempdir().unwrap();
+        let store = super::super::group_fanout::tests::open(&dir.path().join("clear.redb"));
+        let chat = jid("120363000000000001@g.us");
+        let own = jid("111111111111111@lid");
+        let target = reference(&chat, &own, true);
+        let outbox = Outbox::new("fixture-other-namespace", Limits::default());
+        let req = SendRequest {
+            client_request_id: ClientRequestId::new("group-clear-test").unwrap(),
+            chat: target.key.chat.clone(),
+            content: MessageContent::Text {
+                body: "retained".into(),
+                quoted: None,
+                style: Default::default(),
+            },
+        };
+        store
+            .write(|tx| {
+                let (ticket, _) = outbox.enqueue(tx, &req)?;
+                let mut entry = outbox.get_mut(tx, ticket.local_id)?.unwrap();
+                // Put the only assigned wire ID on the second physical page.
+                tx.delete(Table::Outbox, &entry.local_id.0)?;
+                for i in 0..256u128 {
+                    entry.local_id = crate::model::ids::LocalMessageId(i.to_be_bytes());
+                    tx.put_json(Table::Outbox, &entry.local_id.0, 1, &entry)?;
+                }
+                entry.local_id = crate::model::ids::LocalMessageId(256u128.to_be_bytes());
+                entry.wire_id = Some(target.key.id.clone());
+                tx.put_json(Table::Outbox, &entry.local_id.0, 1, &entry)
+            })
+            .unwrap();
+        let content = MessageContent::Text {
+            body: "reply".into(),
+            quoted: Some(target),
+            style: Default::default(),
+        };
+        let (before, _, guard) =
+            guarded_payload(&store, &chat, &own, &content, Timestamp::now()).unwrap();
+        assert_eq!(
+            quotes::decode(&before).unwrap().quoted,
+            Some(quotes::conversation("retained"))
+        );
+        super::super::chat_clear::clear_chat(&store, &chat).unwrap();
+        assert!(store.write(|tx| guard.validate_in(tx)).is_err());
+        let head = store.journal_head().unwrap();
+        store.write(|tx| tx.trim_events(head)).unwrap();
+        drop(store);
+        let reopened = super::super::group_fanout::tests::open(&dir.path().join("clear.redb"));
+        let (after, _) = payload(&reopened, &chat, &own, &content).unwrap();
+        assert_eq!(
+            quotes::decode(&after).unwrap().quoted,
+            Some(quotes::conversation(""))
+        );
+    }
+
+    #[test]
     fn group_preview_rechecks_edits_and_scopes_deletions_to_the_author() {
         let dir = tempfile::tempdir().unwrap();
         let store = super::super::group_fanout::tests::open(&dir.path().join("preview.redb"));

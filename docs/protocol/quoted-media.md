@@ -305,3 +305,30 @@ aborts the transaction before the send can be reserved.
 media between reads. Changes that leave the preview bytes identical pass.
 This check cannot detect a remote deletion before it reaches local storage
 or retract a reservation after commit. Live behavior remains unknown.
+
+## Local clear and outgoing text
+
+**Confirmed static.** Android's [clear operation](chat-actions.md#6-clear-chat-and-app-state-sync)
+has a separate synchronization component. Android 2.26.43.72
+[FQr.C9P](messaging-transport.md#saved-audio-quote-snapshots) supplies
+evidence for constructing previews. Neither observation establishes how
+Android handles Rust outbox records.
+
+**Local policy, offline.** Clearing a chat also suppresses outgoing text
+previews for its existing wire IDs. The transaction scans encrypted
+outbox entries across namespaces, 256 at a time. Each matching text
+intent with a wire ID gets the existing generation-scoped invalidation
+marker. This leaves original intents, progress, delivery records and
+idempotency entries unchanged. A malformed entry aborts the clear.
+Marker writes do not contribute to the count of cleared received rows.
+
+The direct and group reservation checks reject a changed preview.
+Subsequent replies keep the target with an empty preview. Tests check
+a foreign chat, a group parent from another namespace, journal trimming
+and reopening, duplicate enqueue, and rollback on a damaged outbox.
+
+**Limits.** Unassigned wire IDs have no quotable target at clear time.
+A later send can become a new parent. Old clear events lack a snapshot
+of the outbox, so this policy applies on the next local clear. No saved
+intent is erased and no previously committed send is retracted. Handset
+behavior and synchronized clears remain unknown.
