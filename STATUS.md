@@ -1,3 +1,5 @@
+**Status clock (2026-12-13, offline).** The recent view and revocation cleanup prefer a host-supplied NTP baseline. `clock-inspect` reports whether it is active. [Cache admission and limits](docs/protocol/status-context.md#status-clock-selection).
+
 **Pending status cleanup (2026-12-13, offline).** Daily maintenance removes pending revocations older than 48 hours. Existing untimed flags start their window at migration. [Cutoff evidence and clock limits](docs/protocol/status-context.md#pending-revocation-retention).
 
 **Early status revocations (2026-12-13, offline).** A saved revocation from the same poster suppresses a late post before journal publication, including across restart. [Android evidence and limits](docs/protocol/status-context.md#revocation-before-arrival).

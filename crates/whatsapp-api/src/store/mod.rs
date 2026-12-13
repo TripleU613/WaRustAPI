@@ -327,6 +327,7 @@ const RECORD_V1: u16 = 1;
 
 /// Encrypted protocol store for one account.
 pub struct ProtocolStore {
+    clock_opened: (i64, Option<i64>),
     db: Database,
     _owner_lock: OwnerLock,
     path: PathBuf,
@@ -507,6 +508,7 @@ impl ProtocolStore {
         Ok(Self {
             db,
             _owner_lock: owner_lock,
+            clock_opened: crate::transport::clock::opening_sample(),
             path: opts.path,
             account_id: opts.account_id,
             sealer,
@@ -996,6 +998,9 @@ fn journal_head_in<T: ReadableTable<u64, &'static [u8]>>(events: &T) -> Result<E
 }
 
 impl ReadTx<'_> {
+    pub(crate) fn clock_opened(&self) -> (i64, Option<i64>) {
+        self.store.clock_opened
+    }
     /// Check for maintenance work without decrypting or enumerating the full range.
     #[cfg(all(
         feature = "experimental-signal-crypto",
@@ -1181,6 +1186,17 @@ impl ReadTx<'_> {
 }
 
 impl WriteTx<'_> {
+    #[cfg(any(
+        test,
+        all(
+            feature = "experimental-signal-crypto",
+            feature = "experimental-noise",
+            feature = "experimental-transport"
+        )
+    ))]
+    pub(crate) fn clock_opened(&self) -> (i64, Option<i64>) {
+        self.store.clock_opened
+    }
     /// Fold authenticated v1 checkpoint values in key order, within this transaction.
     #[cfg(all(
         feature = "experimental-signal-crypto",

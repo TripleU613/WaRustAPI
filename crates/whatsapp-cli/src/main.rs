@@ -3221,9 +3221,7 @@ async fn run(cli: Cli) -> Result<(), Error> {
                 use whatsapp_api::model::time::Timestamp;
                 let local = Timestamp::now();
                 let tx = c.store().read_snapshot()?;
-                let now = Timestamp(
-                    whatsapp_api::transport::clock::server_now(&tx, local.0)?.unwrap_or(local.0),
-                );
+                let now = Timestamp(whatsapp_api::transport::clock::status_now(&tx, local.0)?);
                 let mut rows = Vec::new();
                 for event in &batch.events {
                     if let Some(message) =

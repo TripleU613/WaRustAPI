@@ -1,0 +1,38 @@
+{
+  "status-ntp-install": {
+    "class": "LX/08q;",
+    "file": "status-ntp-install.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A01",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/clock/ntp.rs"
+    ]
+  },
+  "status-ntp-resolve": {
+    "class": "LX/08q;",
+    "file": "status-ntp-resolve.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A00",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/clock/ntp.rs"
+    ]
+  },
+  "status-ntp-restore": {
+    "class": "LX/08q;",
+    "file": "status-ntp-restore.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "<init>",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/clock/ntp.rs"
+    ]
+  }
+}

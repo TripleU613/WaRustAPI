@@ -148,12 +148,12 @@ campaign branch. This check alone establishes no group status lifetime.
 incoming status broadcasts in the consumer's next batch. Add `--json`
 for private message records. The limit applies before filtering. The
 command leaves the cursor unchanged and sends no receipts. It uses one
-stored server clock estimate per batch, falling back to local time.
+[status clock](#status-clock-selection) reading per batch.
 It excludes missing, nonpositive and future timestamps, view-once
 messages and shorter disappearing timers at or beyond their deadline.
 The local observation time cannot make an old post fresh.
 
-**Unknown.** Campaign eligibility, native clock precedence and group
+**Unknown.** Campaign eligibility and group
 status expiry. The age check alone cannot establish present visibility.
 
 ## Poster revocations
@@ -233,12 +233,33 @@ both call 08q.A00.
 **Inferred Rust mapping, offline.** The local maintenance worker checks
 daily while connected or at disconnected catchup, independently of the
 poll property. An account check, paged deletion and schedule update share
-one transaction. Pending records use confirmed server time with local
-fallback. Duplicate records keep their first timestamp. Older true flags
+one transaction. Pending records use the status clock. Duplicate records keep their first timestamp. Older true flags
 start their window on first migration because their insertion time is
 unknown. Cleanup never removes journal events, late-post rejections or
 revocations already bound to an event. Tests cover the strict cutoff,
 multiple pages, account mismatch, transaction rollback and legacy migration.
 
-**Unknown.** Exact Android scheduling and live timing. The Rust clock lacks
-the NTP preference of 08q.A00. Expiration occurs on a cleanup pass.
+**Unknown.** Exact Android scheduling and live timing. Expiration occurs on a cleanup pass.
+
+### Status clock selection
+
+**Confirmed, Android 2.26.43.72.** The [clock trace](apk/2.26.43.72-status-ntp/)
+shows 08q.A00 0000..0040 preferring nonzero NTP baseline A03, then
+server baseline A04, then wall time minus saved server difference.
+08q.A01 0012..0028 installs wall plus signed NTP offset minus elapsed
+realtime. The constructor 0046..0098 restores an existing offset only
+for a positive saved wall time with absolute age below 86,400,000 ms.
+The getter does not repeat this age check.
+
+**Inferred Rust mapping, offline.** A host can supply a fresh signed
+millisecond offset using `clock::record_ntp_offset`. Linux and Android use
+suspend-aware elapsed time. For a different process epoch, store opening
+supplies the wall and elapsed pair for cache admission. Without elapsed
+time the status clock falls back to confirmed server time or local time.
+Both the recent broadcast view and pending revocation maintenance use
+this clock. Historical stanza estimates do not set it. The separate
+server clock used for token scheduling is unchanged. `clock-inspect`
+reports `status_ntp_active` separately from server clock provenance.
+
+**Unknown.** Automatic network acquisition, live synchronization and
+Android process lifetime equivalence across multiple store opens.

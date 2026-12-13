@@ -1,0 +1,30 @@
+{
+  "inventory.json": {
+    "bytes": 2741,
+    "sha256": "362fcbfe5a062331bf8c4ee4c0eb6b616ee57b7a34d020c1a8b631aa9740a13a"
+  },
+  "manifest.json": {
+    "bytes": 1000,
+    "sha256": "af9eafff8b7060c2d4513d4adb98ec0d35c98c8b86dcf2b4ab47a31ae8fd25ef"
+  },
+  "status-ntp-install.txt": {
+    "bytes": 2255,
+    "sha256": "8bda03a4f24529c9901e8795b6aae0ba17d0a622a2ed6c5ddcec3352ab2dd356"
+  },
+  "status-ntp-resolve.txt": {
+    "bytes": 1288,
+    "sha256": "0f9c8c14e3fac57dbdcdfea8962ba6a7f4246a1743a062f123b36e264a15c976"
+  },
+  "status-ntp-restore.txt": {
+    "bytes": 2591,
+    "sha256": "d1e05992d0a684901846869146698a72dc594da7550cd6d78cf8675a2c093ab4"
+  },
+  "targets.json": {
+    "bytes": 1002,
+    "sha256": "eba663e4d00021067293af5d19786a46105fd48c54e7d41fb05ecc596e6d38b7"
+  },
+  "tokens.json": {
+    "bytes": 23020,
+    "sha256": "eb23b56ce46354e68e6c09f38d69e568e8c3a7c012bc02450e15454531cb002a"
+  }
+}

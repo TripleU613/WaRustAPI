@@ -33,8 +33,7 @@ pub(super) fn record(tx: &mut WriteTx<'_>, key: &[u8]) -> Result<()> {
         return Ok(());
     }
     // ADn.A02 -> 2LE.A02 and FK1.Brp -> 2L9.A01 both call 08q.A00.
-    // Approximate with confirmed time until NTP preference is available.
-    let now = clock::a04_now_in_write(tx, Timestamp::now().0)?;
+    let now = clock::ntp::status_now_in_write(tx, Timestamp::now().0)?;
     tx.put_json(Table::Checkpoints, key, 1, &Pending::Created(now))
 }
 
@@ -61,7 +60,7 @@ pub(super) fn run(store: &ProtocolStore, expected: &[u8; 32]) -> Result<()> {
         {
             return Ok(());
         }
-        let now = clock::a04_now_in_write(tx, local)?;
+        let now = clock::ntp::status_now_in_write(tx, local)?;
         prune(tx, now)?;
         tx.put_json(Table::Checkpoints, LAST, 1, &local)
     })

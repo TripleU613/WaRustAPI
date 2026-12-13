@@ -2,7 +2,7 @@
 //!
 //! APK 37.71 08B.A04/A07, 0iS.A12/A0y and 1Qt.A02 establish
 //! login/server-ping clock inputs, elapsed baseline and persisted wall offset.
-//! See docs/protocol/token-clock-producers.md. NTP-preferred A00 parity and
+//! See docs/protocol/token-clock-producers.md. Network NTP acquisition and
 //! token refresh remain unported. Historical message/receipt samples remain
 //! explicitly inferred fallback only; absent samples never invent an offset.
 use crate::{
@@ -102,6 +102,12 @@ struct ConfirmedClock {
     client_server_diff_ms: i64,
     elapsed_base_ms: Option<i64>,
     process_epoch: Option<[u8; 16]>,
+}
+
+pub(super) mod ntp;
+pub use ntp::{record_ntp_offset, status_now};
+pub(crate) fn opening_sample() -> (i64, Option<i64>) {
+    (Timestamp::now().0, context().1)
 }
 
 fn context() -> (Option<[u8; 16]>, Option<i64>) {
@@ -249,6 +255,8 @@ pub struct ClockInspection {
     pub resolution: String,
     /// Whether a historical inferred sample exists, without exposing timestamps.
     pub inferred_sample_present: bool,
+    /// Whether the status clock currently selects an NTP elapsed baseline.
+    pub status_ntp_active: bool,
 }
 /// Inspect saved clock provenance offline without adopting captures or sampling a server.
 pub fn inspect(store: &ProtocolStore) -> Result<ClockInspection> {
@@ -268,6 +276,7 @@ pub fn inspect(store: &ProtocolStore) -> Result<ClockInspection> {
                 })
                 .into(),
             inferred_sample_present: inferred,
+            status_ntp_active: ntp::read(tx)?.is_some(),
         })
     })
 }
@@ -279,7 +288,7 @@ mod tests {
         model::ids::AccountId,
         store::{MasterKey, OpenOptions, StaticKeySource},
     };
-    fn open(dir: &tempfile::TempDir) -> ProtocolStore {
+    pub(super) fn open(dir: &tempfile::TempDir) -> ProtocolStore {
         ProtocolStore::open(OpenOptions {
             path: dir.path().join("clock.redb"),
             account_id: AccountId::new("test").unwrap(),
