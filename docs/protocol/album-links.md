@@ -31,6 +31,28 @@ control media access. Rust struct literals for MediaReference now require
 the album field. Set it to None for outgoing references.
 
 **Unknown.** Live Android behavior for late parents, alias changes, item
-order and deleted children. No retroactive grouping or album sending.
+order outside the loaded list and deleted children. No retroactive grouping or album sending.
 Tests use independently encoded association fields, reopen the store,
 replay each child and check access through its original media selector.
+
+## Loaded album assembly
+
+**Confirmed, Android 2.26.43.72.** [FZm.CxT](apk/2.26.43.72-album-assembly/eligible.txt)
+requires F3O.A02 or A04. [FOu.CR7](apk/2.26.43.72-media-dimensions/video.txt)
+001e..003a creates [9JT](apk/2.26.43.72-album-assembly/gif.txt) for GIF playback.
+Its type 13 maps to gif at F3O.A00 0034..003c and 010e, failing the video
+comparison. FZm.CxS delegates chat and author checks to 7vc.A00 and A01.
+[FZm.Cw8](apk/2.26.43.72-album-assembly/insert.txt) 0096..010e inserts
+into a loaded list before the first strictly greater 18U.A0l signed long.
+Equal keys retain arrival order. The [constructor](apk/2.26.43.72-album-assembly/defaults.txt)
+initializes this field to -1. The two counters at 0074..0092 and 0110..0128
+are incremented by child type.
+
+**Implemented offline.** AlbumView.assemble takes already linked messages
+from one account. It checks header ID, chat, direction and sender contact,
+keeps the first eligible occurrence per child ID and returns observed counts.
+Use a common -1 to preserve input order when Android local keys are unavailable.
+The transmitted index loses information under Bfn and is never used for sorting.
+New links reject duplicate DiF or parent objects locally to prevent protobuf
+merging. GIF playback remains ordinary standalone media. **Unknown.** Native
+key generation, alias reconciliation, unloaded lists and late parent repair.

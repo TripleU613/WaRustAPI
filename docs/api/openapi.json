@@ -1757,6 +1757,13 @@
   },
   "x-library-capabilities": [
     {
+      "symbol": "whatsapp_api::model::album::AlbumView::assemble",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Assemble linked private events from one account by header, chat, direction and author. Supply Android local order values or a common -1 for stable input order. Counts are independent of sender expectations."
+    },
+    {
       "symbol": "whatsapp_api::model::message::MediaDisplay::dimension_writes",
       "x-cli": null,
       "x-transport": ["library"],
@@ -4675,7 +4682,7 @@
           }
         },
         "additionalProperties": false,
-        "description": "Optional receive-only Media.reference.album in private events. Parent ID belongs to the enclosing chat and author. The raw message index has no guaranteed ordering semantics."
+        "description": "Optional receive-only Media.reference.album in private events. New links exclude GIF playback and duplicate association or parent objects. Parent ID belongs to the enclosing chat and author. The raw message index has no guaranteed ordering semantics."
       },
       "PackSticker": {
         "type": "object",

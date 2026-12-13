@@ -12,14 +12,10 @@ use prost::Message as _;
 
 // DiW.messageContextInfo -> DiV.messageAssociation -> DiF.dynamicMethod 0046.
 #[derive(prost::Message)]
-struct Envelope {
-    #[prost(message, optional, tag = "35")]
-    context: Option<Context>,
-}
-#[derive(prost::Message)]
-struct Context {
-    #[prost(message, optional, tag = "10")]
-    association: Option<Association>,
+struct Playback {
+    // Android DiM.8 drives FOu.CR7 001e..003a and 9JT type 13.
+    #[prost(bool, tag = "8")]
+    gif: bool,
 }
 #[derive(prost::Message)]
 struct Association {
@@ -36,7 +32,20 @@ fn association(payload: &[u8]) -> Option<Association> {
     if !matches!(fields.as_slice(), [3 | 9 | 90, 35] | [35, 3 | 9 | 90]) {
         return None;
     }
-    let a = Envelope::decode(payload).ok()?.context?.association?;
+    // FZm.CxT accepts images or videos. F3O.A00 maps 13 to gif,
+    // which fails F3O.A04. Do not rely on optional display projection.
+    if fields.contains(&9)
+        && Playback::decode(super::context::field(payload, 9)?)
+            .ok()?
+            .gif
+    {
+        return None;
+    }
+    // Never merge two separate DiF declarations into a synthetic link.
+    let outer = super::context::field(payload, 35)?;
+    let raw = super::context::field(outer, 10)?;
+    super::context::field(raw, 2)?;
+    let a = Association::decode(raw).ok()?;
     // 18l.<clinit> 0018 and Ey1.<clinit> 0024 map MEDIA_ALBUM to 1wm.A09.
     // 18l 0092 and Ey1 0078 map MEDIA_POLL (7) to 1wm.A0A.
     (a.kind == if fields.contains(&90) { 7 } else { 1 }).then_some(a)

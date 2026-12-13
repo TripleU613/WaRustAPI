@@ -4,6 +4,7 @@
 //! phone number, and a cryptographic session belongs to a [`ids::DeviceAddress`],
 //! never to a human-readable contact.
 
+pub mod album;
 pub mod annotation;
 pub mod calendar;
 pub mod call_log;

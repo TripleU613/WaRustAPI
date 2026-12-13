@@ -4280,7 +4280,7 @@ mod tests {
         };
         let peer = Jid::parse("15555550100@s.whatsapp.net").unwrap();
         let group = Jid::parse("120363000000000001@g.us").unwrap();
-        for case in 0..10 {
+        for case in 0..13 {
             let dir = tempfile::tempdir().unwrap();
             let open = || {
                 ProtocolStore::open(OpenOptions {
@@ -4345,7 +4345,9 @@ mod tests {
             if case != 1 {
                 assoc.extend([24, 0]);
             }
-            let mut payload = if group_chat {
+            let mut payload = if case == 10 {
+                video_payload(&video_fixture(), false, b"\x40\x01")
+            } else if group_chat {
                 video_payload(&video_fixture(), false, b"")
             } else {
                 nested(
@@ -4362,7 +4364,14 @@ mod tests {
                     .encode_to_vec(),
                 )
             };
-            payload.extend(nested(35, &nested(10, &assoc)));
+            if case == 12 {
+                assoc.extend(nested(2, &target));
+            }
+            let mut context = nested(10, &assoc);
+            if case == 11 {
+                context.extend(nested(10, &assoc));
+            }
+            payload.extend(nested(35, &context));
             let child = b"received:album-child";
             db.write(|tx| {
                 if case != 9 {
@@ -4407,6 +4416,7 @@ mod tests {
                 assert_eq!(a.parent_id.as_str(), "A");
                 assert_eq!(a.message_index, (case == 0).then_some(0));
                 assert_eq!(format!("{a:?}"), "AlbumLink([redacted])");
+                check_loaded_album(m, case == 1);
             } else {
                 assert!(
                     serde_json::to_value(reference)
@@ -4417,6 +4427,61 @@ mod tests {
             }
         }
     }
+    fn check_loaded_album(child: &crate::model::message::Message, video: bool) {
+        use crate::model::{
+            album::AlbumView,
+            ids::MessageId,
+            message::{Album, Direction, MessageContent},
+        };
+        let mut header = child.clone();
+        header.key.id = MessageId::new("A").unwrap();
+        header.content = MessageContent::Album {
+            album: Box::new(Album {
+                caption: None,
+                expected_images: Some(1),
+                expected_videos: None,
+            }),
+            quoted: None,
+        };
+        let mut earlier = child.clone();
+        earlier.key.id = MessageId::new("earlier").unwrap();
+        let mut tied = child.clone();
+        tied.key.id = MessageId::new("tied").unwrap();
+        let mut wrong = child.clone();
+        wrong.key.direction = Direction::Outgoing;
+        let view = AlbumView::assemble(
+            &header,
+            [
+                (&wrong, -99),
+                (child, 5),
+                (&earlier, -1),
+                (&tied, 5),
+                (child, -10),
+            ],
+        )
+        .unwrap();
+        assert_eq!(
+            view.members
+                .iter()
+                .map(|m| m.key.id.as_str())
+                .collect::<Vec<_>>(),
+            ["earlier", "child", "tied"]
+        );
+        assert_eq!(
+            (view.images, view.videos),
+            if video { (0, 3) } else { (3, 0) }
+        );
+        assert_eq!(view.header.expected_images, Some(1));
+        header.key.id = MessageId::new("other").unwrap();
+        assert!(
+            AlbumView::assemble(&header, [(child, 0)])
+                .unwrap()
+                .members
+                .is_empty()
+        );
+        assert!(AlbumView::assemble(child, []).is_none());
+    }
+
     #[test]
     fn album_link_own_copy_requires_matching_wrapper_and_saved_account() {
         use super::*;

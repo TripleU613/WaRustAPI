@@ -1,3 +1,5 @@
+**Album assembly (2026-12-12, offline).** The library groups verified children with stable ordering and independent counts. New links exclude GIF playback and duplicate association objects. [Evidence](docs/protocol/album-links.md#loaded-album-assembly).
+
 **Remote thumbnails (2026-12-12, offline).** Document dimension writes require a complete remote preview declaration. Image and video preview selection accounts for JID type and timestamp defaults. [Evidence](docs/protocol/media-display.md#remote-thumbnail-declarations).
 
 **Media labels (2026-12-12, offline).** New ordinary events skip empty captions, document titles and filenames and apply Android code point limits. Caption-only document handling skips thumbnail dimensions. [Evidence](docs/protocol/media-display.md#media-text-limits).

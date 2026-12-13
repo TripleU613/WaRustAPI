@@ -1,0 +1,50 @@
+# APK-derived structural disassembly: LX/18U;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method <init>(VLIJ) flags=0x10001 registers=8
+  # full signature: LX/18U;-><init>(LX/1dW;IJ)V
+  0000..0006 op=70 invoke-direct {v3}, Ljava/lang/Object;-><init>()V
+  0006..000a op=22 new-instance v0, Ljava/lang/Object;
+  000a..0010 op=70 invoke-direct {v0}, Ljava/lang/Object;-><init>()V
+  0010..0014 op=5b iput-object v0, v3, LX/18U;->A18:Ljava/lang/Object;
+  0014..0016 op=12 const/4 v2, #0x0
+  0016..001a op=5c iput-boolean v2, v3, LX/18U;->A11:Z
+  001a..001e op=22 new-instance v0, Ljava/util/concurrent/ConcurrentHashMap;
+  001e..0024 op=70 invoke-direct {v0}, Ljava/util/concurrent/ConcurrentHashMap;-><init>()V
+  0024..0028 op=5b iput-object v0, v3, LX/18U;->A19:Ljava/util/concurrent/ConcurrentHashMap;
+  0028..002c op=5c iput-boolean v2, v3, LX/18U;->A0x:Z
+  002c..0030 op=5c iput-boolean v2, v3, LX/18U;->A12:Z
+  0030..0034 op=5c iput-boolean v2, v3, LX/18U;->A0z:Z
+  0034..0038 op=5c iput-boolean v2, v3, LX/18U;->A15:Z
+  0038..003c op=5c iput-boolean v2, v3, LX/18U;->A13:Z
+  003c..0040 op=22 new-instance v0, Ljava/lang/Object;
+  0040..0046 op=70 invoke-direct {v0}, Ljava/lang/Object;-><init>()V
+  0046..004a op=5b iput-object v0, v3, LX/18U;->A17:Ljava/lang/Object;
+  004a..004e op=16 const-wide/16 v0, #0xffff (-1)
+  004e..0052 op=5a iput-wide v0, v3, LX/18U;->A0E:J
+  0052..0056 op=5a iput-wide v0, v3, LX/18U;->A0D:J
+  0056..005a op=5a iput-wide v0, v3, LX/18U;->A0k:J
+  005a..005e op=5a iput-wide v0, v3, LX/18U;->A0l:J
+  005e..0060 op=12 const/4 v0, #0x0
+  0060..0064 op=5b iput-object v0, v3, LX/18U;->A0L:Ljava/lang/Integer;
+  0064..0068 op=5b iput-object v0, v3, LX/18U;->A0T:Ljava/lang/String;
+  0068..006c op=5c iput-boolean v2, v3, LX/18U;->A0y:Z
+  006c..0070 op=59 iput v2, v3, LX/18U;->A0g:I
+  0070..0074 op=59 iput v2, v3, LX/18U;->A03:I
+  0074..0078 op=5c iput-boolean v2, v3, LX/18U;->A0b:Z
+  0078..007c op=5b iput-object v0, v3, LX/18U;->A0N:Ljava/lang/Long;
+  007c..0080 op=5c iput-boolean v2, v3, LX/18U;->A0Y:Z
+  0080..0084 op=5b iput-object v0, v3, LX/18U;->A0s:Ljava/lang/Integer;
+  0084..0088 op=5b iput-object v0, v3, LX/18U;->A0P:Ljava/lang/Long;
+  0088..008e op=71 invoke-static {v4}, LX/00L;->A05(Ljava/lang/Object;)V
+  008e..0092 op=5b iput-object v4, v3, LX/18U;->A0j:LX/1dW;
+  0092..0096 op=5a iput-wide v6, v3, LX/18U;->A0F:J
+  0096..009a op=59 iput v5, v3, LX/18U;->A0i:I
+  009a..00a0 op=71 invoke-static {}, Landroid/os/SystemClock;->uptimeMillis()J
+  00a0..00a2 op=0b move-result-wide v0
+  00a2..00a6 op=5a iput-wide v0, v3, LX/18U;->A16:J
+  00a6..00aa op=5a iput-wide v0, v3, LX/18U;->A0p:J
+  00aa..00ac op=0e return-void
+.end method

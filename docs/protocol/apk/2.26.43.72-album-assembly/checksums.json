@@ -1,0 +1,58 @@
+{
+  "author.txt": {
+    "bytes": 1015,
+    "sha256": "68d8fc557e83def71b8ac598295afe88ada88fda72bac7b28a1eb3d9d2b19a63"
+  },
+  "chat.txt": {
+    "bytes": 1049,
+    "sha256": "435877956aa160661289f83453c5cc01d9fb2dd2a0933f98560fe6b2dac43692"
+  },
+  "defaults.txt": {
+    "bytes": 2876,
+    "sha256": "d159f38bfb81241d8dab6fb4b300073193fd306a0e60c515add9b4b4e8513ff7"
+  },
+  "eligible.txt": {
+    "bytes": 971,
+    "sha256": "3ca68b949d25c981bb67c9dd4c0627668c4d6bdf80cd6de5bc8c3ad1ed8b7c7f"
+  },
+  "gif.txt": {
+    "bytes": 662,
+    "sha256": "53a93af668c79a6ceca61367260c6884f310064f1c1b8c5d5ec3371a8c093028"
+  },
+  "image.txt": {
+    "bytes": 777,
+    "sha256": "e3d5bc27dba75d0c1a0ac0a5a2b422429fb090e9d44c3eb9e749c19a2bf74cb1"
+  },
+  "insert.txt": {
+    "bytes": 5330,
+    "sha256": "f4fa98f21d18c7435d1444211b03a2fb6e57e5ec6ade9e7db30d51dd16cdee0e"
+  },
+  "inventory.json": {
+    "bytes": 2741,
+    "sha256": "362fcbfe5a062331bf8c4ee4c0eb6b616ee57b7a34d020c1a8b631aa9740a13a"
+  },
+  "manifest.json": {
+    "bytes": 1000,
+    "sha256": "af9eafff8b7060c2d4513d4adb98ec0d35c98c8b86dcf2b4ab47a31ae8fd25ef"
+  },
+  "scope.txt": {
+    "bytes": 1546,
+    "sha256": "2921b2d1ef4f6ddb39c22239655131c61fcea047571bba07b4254012c82e1c16"
+  },
+  "targets.json": {
+    "bytes": 3269,
+    "sha256": "07fcbac22de27839e0491547e6dc43c1af8ea20966826eccc36d74bfa256747e"
+  },
+  "tokens.json": {
+    "bytes": 23020,
+    "sha256": "eb23b56ce46354e68e6c09f38d69e568e8c3a7c012bc02450e15454531cb002a"
+  },
+  "types.txt": {
+    "bytes": 4230,
+    "sha256": "3dbfa69911dfcd18641526b9bb899aa65e5673c4dca8ec8ff0143b3d50e3ed33"
+  },
+  "video.txt": {
+    "bytes": 699,
+    "sha256": "7f9fe8a39d4e45b0bfa9352c608a3fe4544a5096d10c7953bdc4d7d2dbdeefd2"
+  }
+}
