@@ -1,4 +1,8 @@
 //! Private Android call log metadata, separate from local calling state.
+mod sections;
+pub use sections::{CallDay, CallListItem};
+mod refresh;
+pub use refresh::{CallListSnapshot, refresh_call_list};
 mod selection;
 pub use selection::{CallHistoryDisplay, CallRemovalEffects, CallSelection, CallSelectionFlags};
 mod clock;

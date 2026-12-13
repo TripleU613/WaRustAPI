@@ -922,3 +922,55 @@ two per key. All 2,048 combinations of visible rows (16), selected rows (16),
 key sets (4) and notification choices (2) matched expected survivor order,
 selection count and the four removal effects with empty reference slots.
 The focused tests also cover A00, A12 and A13 replacement.
+
+### Publishing a refreshed list
+
+**Confirmed, Android 2.26.43.72.** [CallLogActivityViewModel.A0H](apk/2.26.43.72-call-refresh/refresh.txt)
+reads A0j, passes the current A00 list through a transform, and constructs a new
+[Evb](apk/2.26.43.72-call-refresh/snapshot.txt) with the original A01 flag.
+The failed AHp branch at 0040 jumps back to getValue at 0004. A retry therefore
+takes both entries and flag from the newer snapshot. [Evb.equals](apk/2.26.43.72-call-refresh/compare.txt)
+compares the list and the boolean.
+
+**Inferred, offline Rust model.** `refresh_call_list` uses a shared immutable
+`CallListSnapshot<T>` behind an RwLock. Callers supply rendered entries with
+equality and a repeatable transformation. The local publisher retains equal
+snapshots and retries on a changed Arc, including distinct equal replacements.
+That can run the transform more often than a value-based compare-and-set.
+The removal caller A0G invokes A0H at 008e. Local tests inject a competing
+removal, a flag change alone, and exercise reordering and empty output.
+
+**Unknown.** The concrete AHp implementation's comparison
+rules and Android observer scheduling remain unresolved. This helper operates
+in memory without writing saved history.
+
+### Call detail date sections
+
+**Confirmed, Android 2.26.43.72.** [Evb.toString](apk/2.26.43.72-call-sections/label.txt)
+names A01 `collapseExtraCallLogs`. [Fil.emit](apk/2.26.43.72-call-sections/display.txt)
+06bc–0742 takes the first entry with the greatest signed
+[DxN.A01 timestamp](apk/2.26.43.72-call-sections/timestamp.txt) only when
+the flag is set and the list has more than one entry. The running maximum
+changes on strict increase, so equal timestamps keep their input order.
+Otherwise the full list passes through and the local show-more flag is false.
+
+At 0774–07cc Android checks DateUtils.isToday on the timestamp, then on the
+timestamp plus 86,400,000 milliseconds using signed long arithmetic. The
+second check can differ from calendar subtraction around clock changes.
+The labels from 0Fe.A00, A02 and A0K become keys in a
+[LinkedHashMap](apk/2.26.43.72-call-sections/groups.txt) with
+[one list per label](apk/2.26.43.72-call-sections/group.txt). Equal labels
+merge even when separated by other entries. At 0808–0880 a single row with
+non-null DxN.A0D (callLinkData) skips its header. Other groups prepend
+[FCX](apk/2.26.43.72-call-section-header/make.txt) with the
+[showMoreButton](apk/2.26.43.72-call-sections/header.txt) flag. This means a
+collapsed link can appear without a show-more header.
+
+**Inferred integration.** `CallListSnapshot::sections` returns source indexes
+and headings for locally joined rows. The caller supplies the local date
+predicate and rendered strings. Missing timestamps or required local details
+return None. Use rows with completed link joins because older stored rows
+can lack that metadata. The display projection leaves the input intact.
+
+**Unknown.** Exact localized text, device timezone configuration, and the
+runtime policy that initially selects collapse mode remain unverified.

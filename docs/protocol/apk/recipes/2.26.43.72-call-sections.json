@@ -1,0 +1,89 @@
+{
+  "apk_sha256": "887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e",
+  "include_exception_tables": true,
+  "include_register_flow": true,
+  "include_method_signatures": true,
+  "targets": {
+    "label": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_log/sections.rs"
+      ],
+      "anchors": [],
+      "method": "toString",
+      "class": "LX/Evb;",
+      "method_shorty": "L"
+    },
+    "display": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_log/sections.rs"
+      ],
+      "anchors": [],
+      "method": "emit",
+      "class": "LX/Fil;",
+      "method_shorty": "LLL"
+    },
+    "singleton": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_log/sections.rs"
+      ],
+      "anchors": [],
+      "method": "A1M",
+      "class": "LX/2L7;",
+      "method_shorty": "LL"
+    },
+    "groups": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_log/sections.rs"
+      ],
+      "anchors": [],
+      "method": "A1D",
+      "class": "LX/1Xl;",
+      "method_shorty": "L"
+    },
+    "group": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_log/sections.rs"
+      ],
+      "anchors": [],
+      "method": "A0I",
+      "class": "LX/2LF;",
+      "method_shorty": "LLL"
+    },
+    "add": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_log/sections.rs"
+      ],
+      "anchors": [],
+      "method": "A1Q",
+      "class": "LX/6oe;",
+      "method_shorty": "VLL"
+    },
+    "header": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_log/sections.rs"
+      ],
+      "anchors": [],
+      "method": "toString",
+      "class": "LX/FCX;",
+      "method_shorty": "L"
+    },
+    "combine": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_log/sections.rs"
+      ],
+      "anchors": [],
+      "method": "A15",
+      "class": "LX/07Z;",
+      "method_shorty": "LLL"
+    },
+    "timestamp": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_log/sections.rs"
+      ],
+      "anchors": [],
+      "method": "toString",
+      "class": "LX/DxN;",
+      "method_shorty": "L"
+    }
+  }
+}

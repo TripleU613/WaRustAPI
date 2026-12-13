@@ -2560,6 +2560,20 @@
       "description": "Report the saved call clock path without exposing the timestamp."
     },
     {
+      "symbol": "whatsapp_api::model::call_log::CallListSnapshot::sections",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Group local entries by supplied CallDay labels for Today, Yesterday or Date(milliseconds). Return ordered Header(label, show_more) and Row(source index) items. With collapse_extra_call_logs and multiple rows, retain the first newest call. Suppress singleton link headers. Return null for missing timestamps or required local details."
+    },
+    {
+      "symbol": "whatsapp_api::model::call_log::refresh_call_list",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Transform CallListSnapshot entries in memory, preserving collapse_extra_call_logs. Reapply the transform if the shared snapshot changed before publication. Return the accepted snapshot."
+    },
+    {
       "symbol": "whatsapp_api::model::call_log::CallHistoryDisplay::apply_removals",
       "x-cli": null,
       "x-transport": ["library"],

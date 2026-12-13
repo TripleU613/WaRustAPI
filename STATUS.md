@@ -1,3 +1,7 @@
+**Call detail sections (2026-12-13, offline).** [Date grouping](docs/protocol/call-log.md#call-detail-date-sections) preserves first-seen labels, collapses to the first newest record when requested, and omits headings for singleton links. Localized labels are caller-supplied.
+
+**Call list publication (2026-12-13, offline).** [Snapshot refresh](docs/protocol/call-log.md#publishing-a-refreshed-list) retries competing changes and preserves the latest flag. Android observer scheduling remains unverified.
+
 **Call list refresh (2026-12-13, offline).** [Display removals](docs/protocol/call-log.md#removing-calls-from-the-displayed-list) update visible rows, selection and retained references by key. The empty-list event is conditional. Stored history stays intact. Handset effects remain unverified.
 
 **Call selection refresh (2026-12-13, offline).** [Selection changes](docs/protocol/call-log.md#local-selection-refresh) update membership and the shared display flag. Unknown equality leaves prior state intact. The handset meaning of the shared flag remains unverified.
