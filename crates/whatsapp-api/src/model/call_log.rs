@@ -127,22 +127,6 @@ impl CallOutcome {
     }
 }
 
-impl MessageContent {
-    // Only admitted reply roles have a usable target. Concealed media must
-    // never produce a separately readable call snapshot.
-    pub(crate) fn call_quote_target(&self) -> Option<&super::message::MessageRef> {
-        match self {
-            Self::Text { quoted, .. }
-            | Self::Media { quoted, .. }
-            | Self::PollOptionImage { quoted, .. }
-            | Self::EventCover { quoted, .. } => quoted.as_ref(),
-            Self::Question(q) | Self::QuestionReply(q) => q.quoted.as_ref(),
-            Self::MediaQuestion(q) | Self::MediaQuestionReply(q) => q.quoted.as_ref(),
-            _ => None,
-        }
-    }
-}
-
 impl CallHistoryRow {
     /// Build the FPs.CR7 candidate before the F2D.A0X return branch.
     /// Supply a prior row from the same account with a normalized silence reason.
@@ -171,7 +155,7 @@ impl CallHistoryRow {
             let row = Self::from_message(message, Some(prior))?;
             return (row.key == prior.key).then(|| prior.clone());
         }
-        let reference = message.content.call_quote_target()?;
+        let reference = message.content.snapshot_target()?;
         if reference.key.chat != message.key.chat {
             return None;
         }

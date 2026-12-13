@@ -794,10 +794,10 @@ pub struct Message {
     /// Question and answer snapshot supplied with a reply.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub quoted_question: Option<Box<QuotedQuestion>>,
-    /// Sender-reported call in a text quote. This is not a local history record.
+    /// Sender-reported call in a text or media quote. This is not a local history record.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub quoted_call: Option<Box<super::call_log::CallLog>>,
-    /// A status answer carried by the quote inside a text reply.
+    /// A status answer carried by the quote inside a text or media reply.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub quoted_status: Option<Box<super::status_notification::QuotedStatusAnswer>>,
     /// Ephemerality indicators.
@@ -1022,6 +1022,22 @@ pub struct FeatureEligibilities {
     pub can_receive_multi_react: Option<bool>,
     /// Score override when resharing is enabled, even without a forward label.
     pub reshare_score: Option<i32>,
+}
+
+impl MessageContent {
+    // Only admitted reply roles have a usable target. Concealed media must
+    // never produce a separately readable snapshot.
+    pub(crate) fn snapshot_target(&self) -> Option<&MessageRef> {
+        match self {
+            Self::Text { quoted, .. }
+            | Self::Media { quoted, .. }
+            | Self::PollOptionImage { quoted, .. }
+            | Self::EventCover { quoted, .. } => quoted.as_ref(),
+            Self::Question(q) | Self::QuestionReply(q) => q.quoted.as_ref(),
+            Self::MediaQuestion(q) | Self::MediaQuestionReply(q) => q.quoted.as_ref(),
+            _ => None,
+        }
+    }
 }
 
 impl Message {

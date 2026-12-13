@@ -1,3 +1,5 @@
+**Status answers in media quotes (2026-12-13, offline).** Full events include eligible `quoted_status` on media replies. Own-device copies recheck the original status ownership. [Evidence](docs/protocol/status-interactions.md#media-status-quotes).
+
 **Call quotes on media replies (2026-12-13, offline).** `events --quoted-calls` now includes supported media replies. Concealed media expose no separate call. [Evidence](docs/protocol/call-log.md#media-call-quotes).
 
 **Quoted call reconciliation (2026-12-13, offline).** Text replies retain embedded call claims. `events --quoted-calls` inspects quoted snapshots without acknowledging events. The ordinary reconciliation branch needs a matching local row. [Evidence](docs/protocol/call-log.md#quoted-call-reconciliation).

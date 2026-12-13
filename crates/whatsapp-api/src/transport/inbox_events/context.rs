@@ -92,6 +92,16 @@ pub(super) fn outer<'a>(payload: &'a [u8], content: &MessageContent) -> Option<&
     field(field(payload, tag)?, context)
 }
 
+// Android 2.26.43.72 F2g.A05 2330..23c4: DiB.1 identifies the target
+// of DiB.3. Require one ID matching the resolved reference and one body.
+pub(super) fn snapshot<'a>(ctx: &'a [u8], content: &MessageContent) -> Option<&'a [u8]> {
+    let target = content.snapshot_target()?;
+    if field(ctx, 1)? != target.key.id.as_str().as_bytes() {
+        return None;
+    }
+    field(ctx, 3)
+}
+
 // Android 2.26.43.72 DiB.75 -> DXq.1, F2g.A05 29a4..29ee.
 // TextUtils.isEmpty permits whitespace. Never follow a quoted message.
 pub(super) fn selection(raw: &[u8]) -> Option<Box<SelectedText>> {

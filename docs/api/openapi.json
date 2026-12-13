@@ -8149,9 +8149,9 @@
         },
         "additionalProperties": false,
         "x-cli": "events",
-        "x-transport": "Android quoted status in private text events",
+        "x-transport": "Android quoted status in private text and media events",
         "x-live": false,
-        "description": "Optional message metadata fragment for a quoted question answer. Original status ownership follows the replying sender. The ordinary quote still names the target of the reply."
+        "description": "Optional private quoted_status for a status answer in supported text or media replies. Requires a unique matching target ID and one embedded message. Concealed content is excluded. Incoming ownership follows the enclosing sender. Synchronized outgoing replies require original fromMe and omit the participant. The ordinary quote still names the target of the reply."
       },
       "StatusPreviewMetadata": {
         "type": "object",

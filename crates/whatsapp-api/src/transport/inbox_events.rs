@@ -782,7 +782,6 @@ fn project(
     let unsupported = || unsupported_event(key);
     let mut styled_status = false;
     let mut status_preview = None;
-    let mut nested_quote = None;
     let (content, expiration_seconds) = if let Some(content) = content {
         content
     } else {
@@ -1154,7 +1153,6 @@ fn project(
             styled_status = fields.contains(&130);
             status_preview = status_preview::decode(payload, &text.text);
         }
-        nested_quote = text.quoted;
         (
             if matches!(role, super::quotes::TextRole::Question) {
                 MessageContent::Question(Box::new(crate::model::message::TextQuestion {
@@ -1192,9 +1190,6 @@ fn project(
             return unsupported();
         }
     }
-    let quoted_status = nested_quote
-        .as_deref()
-        .and_then(|q| status_quote::decode(q, Some(sender.contact.jid())));
     let outer = if styled_status {
         // Only the validated status text branch above accepts DiW.130
         // alongside DiW.6. Concealed events return before setting this flag.
@@ -1202,14 +1197,10 @@ fn project(
     } else {
         context::outer(payload, &content)
     };
-    // F2g.A05 2330..23c4: DiB.1 identifies the target of DiB.3.
-    // Require a unique context and matching ID before inspecting the body.
-    let quoted_call = outer.and_then(|ctx| {
-        let target = content.call_quote_target()?;
-        if context::field(ctx, 1)? != target.key.id.as_str().as_bytes() {
-            return None;
-        }
-        let raw = context::field(ctx, 3)?;
+    let snapshot = outer.and_then(|ctx| context::snapshot(ctx, &content));
+    let quoted_status =
+        snapshot.and_then(|raw| status_quote::decode(raw, Some(sender.contact.jid())));
+    let quoted_call = snapshot.and_then(|raw| {
         let fields = crate::signal::direct::payload_fields(raw).ok()?;
         match call_log::decode(raw, &fields)? {
             MessageContent::CallLog(log) => Some(log),
@@ -2062,8 +2053,9 @@ pub(super) fn own_device_message(
     // Re-evaluate ownership for synchronized replies. The temporary
     // projection sender is the destination, never the status author.
     if message.quoted_status.is_some() {
-        message.quoted_status = super::quotes::decode(payload)
-            .and_then(|t| status_quote::decode(t.quoted.as_deref()?, None));
+        message.quoted_status = context::outer(payload, &message.content)
+            .and_then(|ctx| context::snapshot(ctx, &message.content))
+            .and_then(|raw| status_quote::decode(raw, None));
     }
     message.key.direction = Direction::Outgoing;
     message.key.sender = None;

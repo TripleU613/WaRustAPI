@@ -48,3 +48,27 @@ records, redaction and thumbnail handling.
 **Unknown.** Effective ELa selection and live behavior. The alternate
 0234 path uses Ezp.A02 and DxC.A00. That branch, local status enrichment
 via 0kh.A08, other quote carriers and sending remain unimplemented.
+
+## Media status quotes
+
+**Confirmed in Android 2.26.43.72.** [F2g.A05](apk/2.26.43.72-call-context/parse.txt)
+at 2330–2378 builds the target and enclosing author separately. The
+[FPo.CR7 ownership checks](#quoted-status-answers) apply to the nested
+DiW.109. The media context layout is documented separately with the
+[2.26.37.71 descriptors](quoted-media.md#evidence-reused).
+
+**Inferred Rust mapping.** For admitted text and media replies, read one
+embedded body from the outer context only when its unique stanza ID
+matches the resolved reply target. Incoming ownership follows the sender
+of the enclosing message. Own-device projection rechecks the same body
+with the outgoing rule before publishing. The temporary destination cannot
+become the status owner. A missing original fromMe on an outgoing copy,
+ambiguous body or concealed attachment yields no separate `quoted_status`.
+The reply reference remains independent. Inspect private metadata with
+`events --json`. Inspection does not open the original status.
+
+**Offline fixtures.** Group video replies with distinct target, embedded
+participant and sender, wrapped question replies, concealed video and
+own copies with both values of fromMe and duplicate bodies.
+**Unknown.** Live presentation, effective feature selection and enrichment
+from a saved status record.

@@ -4918,6 +4918,139 @@ mod tests {
     }
 
     #[test]
+    fn quoted_status_media_uses_outer_sender_and_checks_own_copy() {
+        use super::*;
+        use crate::{
+            binary::Node,
+            model::{
+                ids::{AccountId, EventCursor},
+                jid::Jid,
+                message::MessageContent,
+            },
+            store::{ConsumerId, MasterKey, OpenOptions, StaticKeySource},
+            sync::SyncEvent,
+        };
+        let dir = tempfile::tempdir().unwrap();
+        let store = ProtocolStore::open(OpenOptions {
+            path: dir.path().join("status-quote.redb"),
+            account_id: AccountId::new("test").unwrap(),
+            create: true,
+            key_source: std::sync::Arc::new(StaticKeySource::new(MasterKey::from_bytes([7; 32]))),
+        })
+        .unwrap();
+        let me = Jid::parse("15555550100@s.whatsapp.net").unwrap();
+        let peer = Jid::parse("15555550101@s.whatsapp.net").unwrap();
+        let outgoing = Node::new("message")
+            .attr("from", me.with_device(2))
+            .attr("recipient", peer.clone())
+            .attr("id", "sent");
+        let incoming = Node::new("message")
+            .attr("from", "120363000000000001@g.us")
+            .attr("participant", peer.clone());
+        // DiW.109 -> Dee.4 -> DiT. Distinct original, target and enclosing users.
+        let media = |from_me: bool, duplicate: bool| {
+            let key = [
+                nested(1, b"status@broadcast"),
+                vec![16, u8::from(from_me)],
+                nested(3, b"STATUS"),
+                nested(4, b"3@lid"),
+            ]
+            .concat();
+            let body = nested(109, &[nested(2, b"answer"), nested(4, &key)].concat());
+            let mut ctx = [nested(1, b"TARGET"), nested(2, b"4@lid"), nested(3, &body)].concat();
+            if duplicate {
+                ctx.extend(nested(3, &body));
+            }
+            video_payload(&video_fixture(), false, &nested(17, &ctx))
+        };
+        store
+            .write(|tx| {
+                for (from_me, duplicate) in [(true, false), (false, false), (true, true)] {
+                    let raw = media(from_me, duplicate);
+                    let Some(SyncEvent::NewMessage(m)) =
+                        super::super::inbox_events::own_device_message(
+                            tx,
+                            b"own",
+                            &peer,
+                            &outgoing,
+                            &raw,
+                            std::slice::from_ref(&me),
+                        )?
+                    else {
+                        panic!()
+                    };
+                    assert!(matches!(
+                        m.content,
+                        MessageContent::Media {
+                            quoted: Some(_),
+                            ..
+                        }
+                    ));
+                    if from_me && !duplicate {
+                        let status = m.quoted_status.unwrap();
+                        assert_eq!(status.original.from_account, Some(true));
+                        assert!(status.original.participant.is_none());
+                    } else {
+                        assert!(m.quoted_status.is_none());
+                    }
+                }
+                for (tag, id) in [(0, "normal"), (106, "question"), (118, "concealed")] {
+                    let raw = media(false, false);
+                    let payload = if tag == 0 {
+                        raw
+                    } else {
+                        nested(tag, &nested(1, &raw))
+                    };
+                    let node = incoming.clone().attr("id", id);
+                    let key = format!("received:status-quote:{id}");
+                    tx.put_json(
+                        Table::Checkpoints,
+                        key.as_bytes(),
+                        1,
+                        &serde_json::json!({"status":"decrypted","protobuf":payload}),
+                    )?;
+                    super::super::inbox_events::publish(tx, key.as_bytes(), &node, &payload)?;
+                }
+                Ok(())
+            })
+            .unwrap();
+        let events = store
+            .read_events(&ConsumerId::new("test").unwrap(), EventCursor::START, 10)
+            .unwrap();
+        assert_eq!(events.events.len(), 3);
+        for e in events.events {
+            let SyncEvent::NewMessage(m) = e.event else {
+                panic!()
+            };
+            if matches!(m.content, MessageContent::Spoiler(_)) {
+                assert!(m.quoted_status.is_none());
+                continue;
+            }
+            let target = m.content.snapshot_target().unwrap();
+            assert_eq!(target.key.id.as_str(), "TARGET");
+            assert_eq!(
+                target
+                    .key
+                    .sender
+                    .as_ref()
+                    .unwrap()
+                    .contact
+                    .jid()
+                    .to_string(),
+                "4@lid"
+            );
+            let status = m.quoted_status.unwrap();
+            assert_eq!(status.original.id.as_str(), "STATUS");
+            assert_eq!(status.original.from_account, Some(false));
+            assert_eq!(
+                status.original.participant.as_deref(),
+                Some("15555550101@s.whatsapp.net")
+            );
+            assert_eq!(status.text, "answer");
+        }
+    }
+
+    #[test]
     fn album_link_own_copy_requires_matching_wrapper_and_saved_account() {
         use super::*;
         use crate::{
