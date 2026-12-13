@@ -154,3 +154,25 @@ in the same account generation and author scope. The first active revocation
 cursor orders each distinct key. A local deletion suppresses the key.
 These are local replay choices. **Unknown.** Native callback ordering across
 restarts and whether Android retains revoked rows after a later local delete.
+
+## TEE album composition
+
+**Confirmed, Android 2.26.43.72.** [Ezn.A04](apk/2.26.43.72-album-composition/composition.txt)
+1402..1426 checks the TEE request and albumCompositionClosed_ flag.
+At 1468..14b4 null expectations become zero before signed int addition.
+A nonpositive total takes the no-items branch. At 14b4..14da the sum of
+active and revoked list sizes at or above the declaration reaches the
+closure update at 1536..162c. Separate image and video totals need not match.
+Only a shortfall checks [2LC.A09](apk/2.26.43.72-album-composition/clock.txt)
+wall time minus 18U.A0F. The stuck diagnostic requires strictly more than
+300000 ms (14da..1536). Both shortfall paths converge at 11de.
+
+After closure, 1426..1468 checks for survivors and 1852..187e stops on
+the first false virtual BVL. Base [1eQ.BVL](apk/2.26.43.72-album-ready/ready.txt)
+accepts any non-null [AtH result](apk/2.26.43.72-album-ready/field.txt),
+MediaDataV2 A0V or A0S, including an empty string.
+
+**Implemented offline.** AlbumState.tee_composition classifies one phase.
+The caller supplies the closed flag, timestamps and virtual readiness.
+MarkClosed describes an attempted write. No TEE request or database is mutated.
+**Unknown.** Live write outcomes, overrides and applicability outside this path.

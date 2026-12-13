@@ -1,0 +1,24 @@
+{
+  "field": {
+    "class": "LX/1eQ;",
+    "file": "field.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "AtH",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/album/composition.rs"
+    ]
+  },
+  "ready": {
+    "class": "LX/1eQ;",
+    "file": "ready.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "BVL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/album/composition.rs"
+    ]
+  }
+}

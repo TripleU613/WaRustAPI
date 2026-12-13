@@ -1785,6 +1785,20 @@
       "description": "Append one Android revoked row to AlbumState.revoked in callback order, retaining duplicates and preserving media counters."
     },
     {
+      "symbol": "whatsapp_api::model::album::tee_member_ready",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Evaluate the base Android media readiness predicate from three nullable string values. Empty strings count as present."
+    },
+    {
+      "symbol": "whatsapp_api::model::album::AlbumState::tee_composition",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Classify Android TEE album composition with supplied wall time and readiness. MarkClosed describes the next persistence step only. No transport or storage changes."
+    },
+    {
       "symbol": "whatsapp_api::model::album::AlbumState::remove",
       "x-cli": null,
       "x-transport": ["library"],

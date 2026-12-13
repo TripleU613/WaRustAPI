@@ -1,0 +1,24 @@
+{
+  "clock": {
+    "class": "LX/2LC;",
+    "file": "clock.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A09",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/album/composition.rs"
+    ]
+  },
+  "composition": {
+    "class": "LX/Ezn;",
+    "file": "composition.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A04",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/album/composition.rs"
+    ]
+  }
+}

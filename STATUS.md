@@ -1,3 +1,5 @@
+**TEE album composition (2026-12-12, offline).** The library classifies declaration, timeout, closure and survivor readiness for supplied Android TEE album state. [Evidence](docs/protocol/album-links.md#tee-album-composition)
+
 **Revoked album members (2026-12-12, offline).** Album views expose verified revoked keys separately from active media and local deletions. [Evidence](docs/protocol/album-links.md#revoked-album-members)
 
 **Stored album counts (2026-12-12, offline).** Android album rows round-trip nullable expectations and observed counts in memory. [Evidence](docs/protocol/album-links.md#stored-album-counts)

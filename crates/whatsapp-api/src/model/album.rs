@@ -1,4 +1,6 @@
 //! Android 2.26.43.72 loaded album assembly. See docs/protocol/album-links.md.
+mod composition;
+pub use composition::{TeeAlbumComposition, tee_member_ready};
 mod state;
 pub use state::{AlbumRow, AlbumState, StoredAlbum};
 
