@@ -1,0 +1,80 @@
+{
+  "bool": {
+    "class": "LX/2L6;",
+    "file": "bool.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0s",
+    "method_shorty": "LIZ",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log/message_context.rs"
+    ]
+  },
+  "host": {
+    "class": "LX/Fwu;",
+    "file": "host.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A1W",
+    "method_shorty": "ZLL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log/message_context.rs"
+    ]
+  },
+  "inviteCode": {
+    "class": "LX/HOD;",
+    "file": "inviteCode.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A00",
+    "method_shorty": "LLL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log/message_context.rs"
+    ]
+  },
+  "inviteSetting": {
+    "class": "LX/EN3;",
+    "file": "inviteSetting.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "<clinit>",
+    "method_shorty": "V",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log/message_context.rs"
+    ]
+  },
+  "link": {
+    "class": "LX/1ae;",
+    "file": "link.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A04",
+    "method_shorty": "LL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log/message_context.rs"
+    ]
+  },
+  "scheme": {
+    "class": "LX/Fwt;",
+    "file": "scheme.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A1V",
+    "method_shorty": "ZLL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log/message_context.rs"
+    ]
+  }
+}

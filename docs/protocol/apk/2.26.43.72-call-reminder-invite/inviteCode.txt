@@ -1,0 +1,54 @@
+# APK-derived structural disassembly: LX/HOD;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A00(LLL) flags=0x9 registers=6
+  # full signature: LX/HOD;->A00(Landroid/net/Uri;Ljava/lang/String;)Ljava/lang/String;
+  0000..0002 op=12 const/4 v3, #0x0
+  0002..0006 op=38 if-eqz v4, +0x54
+  0006..000a op=1a const-string v0, "whatsapp"
+  000a..0010 op=71 invoke-static {v4, v0}, LX/Fwt;->A1V(Landroid/net/Uri;Ljava/lang/String;)Z
+  0010..0012 op=0a move-result v0
+  0012..0016 op=1a const-string v2, "code"
+  0016..001a op=38 if-eqz v0, +0x13
+  001a..0020 op=71 invoke-static {v4, v5}, LX/Fwu;->A1W(Landroid/net/Uri;Ljava/lang/String;)Z
+  0020..0022 op=0a move-result v0
+  0022..0026 op=38 if-eqz v0, +0x44
+  0026..002c op=6e invoke-virtual {v4, v2}, Landroid/net/Uri;->getQueryParameter(Ljava/lang/String;)Ljava/lang/String;
+  002c..002e op=0c move-result-object v0
+  002e..0032 op=39 if-nez v0, +0x6
+  0032..0038 op=6e invoke-virtual {v4}, Landroid/net/Uri;->getLastPathSegment()Ljava/lang/String;
+  0038..003a op=0c move-result-object v0
+  003a..003c op=11 return-object v0
+  003c..0040 op=1a const-string v0, "http"
+  0040..0046 op=71 invoke-static {v4, v0}, LX/Fwt;->A1V(Landroid/net/Uri;Ljava/lang/String;)Z
+  0046..0048 op=0a move-result v0
+  0048..004c op=39 if-nez v0, +0xa
+  004c..0050 op=1a const-string v0, "https"
+  0050..0056 op=71 invoke-static {v4, v0}, LX/Fwt;->A1V(Landroid/net/Uri;Ljava/lang/String;)Z
+  0056..0058 op=0a move-result v0
+  0058..005c op=38 if-eqz v0, +0x29
+  005c..0062 op=71 invoke-static {v5}, LX/1Xl;->A16(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  0062..0064 op=0c move-result-object v1
+  0064..0068 op=1a const-string v0, ".whatsapp.com"
+  0068..006e op=71 invoke-static {v0, v1}, LX/1Xl;->A0z(Ljava/lang/String;Ljava/lang/StringBuilder;)Ljava/lang/String;
+  006e..0070 op=0c move-result-object v0
+  0070..0076 op=71 invoke-static {v4, v0}, LX/Fwu;->A1W(Landroid/net/Uri;Ljava/lang/String;)Z
+  0076..0078 op=0a move-result v0
+  0078..007c op=39 if-nez v0, -0x23
+  007c..0080 op=1a const-string v0, "whatsapp.com"
+  0080..0086 op=71 invoke-static {v4, v0}, LX/Fwu;->A1W(Landroid/net/Uri;Ljava/lang/String;)Z
+  0086..0088 op=0a move-result v0
+  0088..008c op=38 if-eqz v0, +0x11
+  008c..0092 op=6e invoke-virtual {v4}, Landroid/net/Uri;->getLastPathSegment()Ljava/lang/String;
+  0092..0094 op=0c move-result-object v0
+  0094..009a op=6e invoke-virtual {v5, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+  009a..009c op=0a move-result v0
+  009c..00a0 op=38 if-eqz v0, +0x7
+  00a0..00a6 op=6e invoke-virtual {v4, v2}, Landroid/net/Uri;->getQueryParameter(Ljava/lang/String;)Ljava/lang/String;
+  00a6..00a8 op=0c move-result-object v0
+  00a8..00aa op=11 return-object v0
+  00aa..00ac op=11 return-object v3
+  # exception table: 0 try range(s)
+.end method

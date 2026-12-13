@@ -1,0 +1,44 @@
+# APK-derived structural disassembly: Lcom/whatsapp/infra/core/util/string/StringUtils;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A0H(LLI) flags=0x9 registers=7
+  # full signature: Lcom/whatsapp/infra/core/util/string/StringUtils;->A0H(Ljava/lang/String;I)Ljava/lang/String;
+  0000..0004 op=39 if-nez v5, +0x5
+  0004..0008 op=1a const-string v5, ""
+  0008..000a op=11 return-object v5
+  000a..0010 op=6e invoke-virtual {v5}, Ljava/lang/String;->length()I
+  0010..0012 op=0a move-result v0
+  0012..0016 op=37 if-le v0, v6, -0x5
+  0016..001c op=71 invoke-static {}, Ljava/util/Locale;->getDefault()Ljava/util/Locale;
+  001c..001e op=0c move-result-object v0
+  001e..0024 op=71 invoke-static {v0}, Ljava/text/BreakIterator;->getCharacterInstance(Ljava/util/Locale;)Ljava/text/BreakIterator;
+  0024..0026 op=0c move-result-object v4
+  0026..002c op=6e invoke-virtual {v4, v5}, Ljava/text/BreakIterator;->setText(Ljava/lang/String;)V
+  002c..0032 op=6e invoke-virtual {v4}, Ljava/text/BreakIterator;->first()I
+  0032..0034 op=0a move-result v3
+  0034..0036 op=12 const/4 v2, #0x0
+  0036..0038 op=12 const/4 v0, #0x0
+  0038..003a op=12 const/4 v1, #0xff (-1)
+  003a..003e op=35 if-ge v0, v6, +0xb
+  003e..0044 op=6e invoke-virtual {v4}, Ljava/text/BreakIterator;->next()I
+  0044..0046 op=0a move-result v3
+  0046..004a op=32 if-eq v3, v1, -0x1f
+  004a..004e op=d8 add-int/lit8 v0, v0, #0x1
+  004e..0050 op=28 goto -0xb
+  0050..0056 op=6e invoke-virtual {v4}, Ljava/text/BreakIterator;->next()I
+  0056..0058 op=0a move-result v0
+  0058..005c op=32 if-eq v0, v1, -0x28
+  005c..0060 op=22 new-instance v1, Ljava/lang/StringBuilder;
+  0060..0066 op=70 invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
+  0066..006c op=6e invoke-virtual {v5, v2, v3}, Ljava/lang/String;->substring(II)Ljava/lang/String;
+  006c..006e op=0c move-result-object v0
+  006e..0074 op=6e invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  0074..007a op=1b const-string/jumbo v0, "…"
+  007a..0080 op=6e invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  0080..0086 op=6e invoke-virtual {v1}, Ljava/lang/Object;->toString()Ljava/lang/String;
+  0086..0088 op=0c move-result-object v5
+  0088..008a op=11 return-object v5
+  # exception table: 0 try range(s)
+.end method

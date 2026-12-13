@@ -2581,6 +2581,34 @@
       "description": "Report the saved call clock path without exposing the timestamp."
     },
     {
+      "symbol": "whatsapp_api::model::call_log::ReminderContext",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Message kind, optional resolved quoted_chat_type, status_replies flag and optional ReminderLink for an enabled link preview. Debug redacts content."
+    },
+    {
+      "symbol": "whatsapp_api::model::call_log::ReminderLink",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Private title, optional url, raw_body, detected and suppressed checks, title_limit, Android UTF-16 character_ends excluding zero, invite_labels, invite_type and show_host. Debug redacts content."
+    },
+    {
+      "symbol": "whatsapp_api::model::call_log::ReminderContext::plain_formatter",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Transform callback for ReminderNotice::message_body_en. Apply English context at the Context step, preserving earlier plain text."
+    },
+    {
+      "symbol": "whatsapp_api::model::call_log::ReminderContext::decorate_en",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Decorate UTF-16 text with a status reply, group or community invite, listed host or title prefix. Preserve original text when required boundaries are unavailable. Output may include private URLs."
+    },
+    {
       "symbol": "whatsapp_api::model::call_log::ReminderNotice::message_body_en",
       "x-cli": null,
       "x-transport": ["library"],

@@ -1585,3 +1585,46 @@ fallback, formatting and name callbacks so a generic reminder can bypass
 them. **Unknown.** Installed formatter order, message-type fallbacks, span
 styling, mention data, context-specific decorations and handset display
 remain caller supplied or unverified.
+
+### Reminder context labels
+
+**Confirmed in Android 2.26.43.72.** [1xU.A0N](apk/2.26.43.72-call-reminder-message/compose.txt)
+0020–008e reads the [resolved quote](apk/2.26.43.72-call-reminder-context/quote.txt)
+and tests [chat type 5](apk/2.26.43.72-call-reminder-context/status.txt).
+For message types other than 103 with setting 0x24c5, default resource
+0x7f1247ca wraps the formatted text in a quoted status reply. This path
+skips link decoration.
+
+At 0122–01c4 a 1e2 message with 0x273a enabled needs a
+[nonblank title](apk/2.26.43.72-call-reminder-context/blank.txt), a
+[detected link](apk/2.26.43.72-call-reminder-invite/link.txt) and
+[EcS.A00](apk/2.26.43.72-call-reminder-context/suppress.txt) false.
+A0J treats U+200B and Java whitespace as blank.
+[EMi.A04](apk/2.26.43.72-call-reminder-context/settings.txt) identifies
+0x8c86. Positive limits call [StringUtils.A0H](apk/2.26.43.72-call-reminder-context/title.txt),
+which walks the default locale character iterator. It adds an ellipsis
+only when another character exists beyond the limit.
+
+For a standalone link, 01d0–026c checks [Hc5.A02](apk/2.26.43.72-call-reminder-context/invite.txt)
+and [HOD.A00](apk/2.26.43.72-call-reminder-invite/inviteCode.txt). Both
+[scheme](apk/2.26.43.72-call-reminder-invite/scheme.txt) and
+[host](apk/2.26.43.72-call-reminder-invite/host.txt) comparisons are exact.
+A nonempty result and [EN3.A04](apk/2.26.43.72-call-reminder-invite/inviteSetting.txt)
+0x9455 through [CAS.A01](apk/2.26.43.72-call-reminder-context/policy.txt)
+select the group label, or the community label for 1e2.A01 equal to 1.
+Default strings from aapt2 dump resources on this build are 0x7f123024
+and 0x7f123018 respectively. The display includes the original URL.
+
+At 0270–036c, [1xV.A00](apk/2.26.43.72-call-reminder-context/domain.txt)
+lowercases ASCII hosts for exact membership in [nine lists](apk/2.26.43.72-call-reminder-context/domains.txt).
+With 0x2838 and a standalone match, the title includes the host in its
+original case. Otherwise 0370–03ac prefixes the formatted body with the
+link title. ReminderContext.plain_formatter applies these branches at the
+Context step before the final CMU.A01 cut.
+
+**Inferred.** The Rust parser covers ordinary hierarchical URLs. Non-ASCII
+or CRLF titles needing shortening require supplied UTF-16 character ends.
+Missing or inconsistent ends preserve the undecorated body.
+**Unknown.** Android URI decoding and malformed input equivalence, local
+settings, link detection, suppression policy inputs, subsequent rich text
+processing and handset rendering remain unverified. No link is fetched.

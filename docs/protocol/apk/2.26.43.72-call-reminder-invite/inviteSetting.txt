@@ -1,0 +1,65 @@
+# APK-derived structural disassembly: LX/EN3;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method <clinit>(V) flags=0x10009 registers=3
+  # full signature: LX/EN3;-><clinit>()V
+  0000..0002 op=12 const/4 v2, #0x1
+  0002..0008 op=14 const v0, #0x8fbd
+  0008..000a op=12 const/4 v1, #0x0
+  000a..0010 op=71 invoke-static {v0, v1, v2}, LX/2L6;->A0t(IZZ)LX/00f;
+  0010..0012 op=0c move-result-object v0
+  0012..0016 op=69 sput-object v0, LX/EN3;->A00:LX/00f;
+  0016..001a op=13 const/16 v0, #0x7938
+  001a..001c op=12 const/4 v2, #0xff (-1)
+  001c..0022 op=71 invoke-static {v0, v2}, LX/6oe;->A0m(II)LX/0AB;
+  0022..0024 op=0c move-result-object v0
+  0024..0028 op=69 sput-object v0, LX/EN3;->A06:LX/0AB;
+  0028..002c op=13 const/16 v0, #0x7980
+  002c..0032 op=71 invoke-static {v0, v1}, LX/6oe;->A0m(II)LX/0AB;
+  0032..0034 op=0c move-result-object v0
+  0034..0038 op=69 sput-object v0, LX/EN3;->A07:LX/0AB;
+  0038..003e op=14 const v0, #0x8f74
+  003e..0044 op=71 invoke-static {v0, v2}, LX/6oe;->A0m(II)LX/0AB;
+  0044..0046 op=0c move-result-object v0
+  0046..004a op=69 sput-object v0, LX/EN3;->A08:LX/0AB;
+  004a..0050 op=14 const v0, #0x8c5d
+  0050..0056 op=71 invoke-static {v0, v1}, LX/6oe;->A0m(II)LX/0AB;
+  0056..0058 op=0c move-result-object v0
+  0058..005c op=69 sput-object v0, LX/EN3;->A09:LX/0AB;
+  005c..0062 op=14 const v0, #0x9c6d
+  0062..0068 op=71 invoke-static {v0, v1}, LX/6oe;->A0m(II)LX/0AB;
+  0068..006a op=0c move-result-object v0
+  006a..006e op=69 sput-object v0, LX/EN3;->A0A:LX/0AB;
+  006e..0074 op=14 const v0, #0x9a02
+  0074..007a op=71 invoke-static {v0, v1}, LX/2L6;->A0s(IZ)LX/00f;
+  007a..007c op=0c move-result-object v0
+  007c..0080 op=69 sput-object v0, LX/EN3;->A01:LX/00f;
+  0080..0086 op=14 const v0, #0x99ff
+  0086..008c op=71 invoke-static {v0, v1}, LX/6oe;->A0m(II)LX/0AB;
+  008c..008e op=0c move-result-object v0
+  008e..0092 op=69 sput-object v0, LX/EN3;->A0B:LX/0AB;
+  0092..0098 op=14 const v0, #0x9a00
+  0098..009e op=71 invoke-static {v0, v1}, LX/2L6;->A0s(IZ)LX/00f;
+  009e..00a0 op=0c move-result-object v0
+  00a0..00a4 op=69 sput-object v0, LX/EN3;->A02:LX/00f;
+  00a4..00aa op=14 const v0, #0x99fd
+  00aa..00b0 op=71 invoke-static {v0, v1}, LX/6oe;->A0m(II)LX/0AB;
+  00b0..00b2 op=0c move-result-object v0
+  00b2..00b6 op=69 sput-object v0, LX/EN3;->A0C:LX/0AB;
+  00b6..00ba op=13 const/16 v0, #0x7a54
+  00ba..00c0 op=71 invoke-static {v0, v1}, LX/2L6;->A0s(IZ)LX/00f;
+  00c0..00c2 op=0c move-result-object v0
+  00c2..00c6 op=69 sput-object v0, LX/EN3;->A03:LX/00f;
+  00c6..00cc op=14 const v0, #0x9455
+  00cc..00d2 op=71 invoke-static {v0, v1}, LX/2L6;->A0s(IZ)LX/00f;
+  00d2..00d4 op=0c move-result-object v0
+  00d4..00d8 op=69 sput-object v0, LX/EN3;->A04:LX/00f;
+  00d8..00de op=14 const v0, #0x96c4
+  00de..00e4 op=71 invoke-static {v0, v1}, LX/2L6;->A0s(IZ)LX/00f;
+  00e4..00e6 op=0c move-result-object v0
+  00e6..00ea op=69 sput-object v0, LX/EN3;->A05:LX/00f;
+  00ea..00ec op=0e return-void
+  # exception table: 0 try range(s)
+.end method

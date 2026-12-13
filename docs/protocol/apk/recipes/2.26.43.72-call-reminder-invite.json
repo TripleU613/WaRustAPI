@@ -1,0 +1,62 @@
+{
+  "apk_sha256": "887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e",
+  "include_exception_tables": true,
+  "include_register_flow": true,
+  "include_method_signatures": true,
+  "targets": {
+    "inviteCode": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_log/message_context.rs"
+      ],
+      "anchors": [],
+      "method": "A00",
+      "class": "LX/HOD;",
+      "method_shorty": "LLL"
+    },
+    "inviteSetting": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_log/message_context.rs"
+      ],
+      "anchors": [],
+      "method": "<clinit>",
+      "class": "LX/EN3;",
+      "method_shorty": "V"
+    },
+    "link": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_log/message_context.rs"
+      ],
+      "anchors": [],
+      "method": "A04",
+      "class": "LX/1ae;",
+      "method_shorty": "LL"
+    },
+    "scheme": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_log/message_context.rs"
+      ],
+      "anchors": [],
+      "method": "A1V",
+      "class": "LX/Fwt;",
+      "method_shorty": "ZLL"
+    },
+    "host": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_log/message_context.rs"
+      ],
+      "anchors": [],
+      "method": "A1W",
+      "class": "LX/Fwu;",
+      "method_shorty": "ZLL"
+    },
+    "bool": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_log/message_context.rs"
+      ],
+      "anchors": [],
+      "method": "A0s",
+      "class": "LX/2L6;",
+      "method_shorty": "LIZ"
+    }
+  }
+}

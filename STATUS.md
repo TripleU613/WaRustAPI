@@ -1,3 +1,5 @@
+**Reminder context (2026-12-13, offline).** [Status replies, invitations and link titles](docs/protocol/call-log.md#reminder-context-labels) now feed the ordinary reminder formatter. Android character boundaries and local policy checks remain supplied.
+
 **Ordinary reminder text (2026-12-13, offline).** [Formatter selection](docs/protocol/call-log.md#ordinary-reminder-text) now applies SDK-specific spacing and both UTF-16 length limits. Message-specific renderers and context decorations remain supplied.
 
 **Call reminder settings (2026-12-13, offline).** [Android label selection](docs/protocol/call-log.md#call-reminder-settings) now feeds the English notification body. Generic mode skips private lookups. Device settings and display remain unverified.
