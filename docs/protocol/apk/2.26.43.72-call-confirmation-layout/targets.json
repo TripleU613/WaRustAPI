@@ -1,0 +1,93 @@
+{
+  "attach": {
+    "class": "Lcom/whatsapp/calling/ui/callconfirmationsheet/PreCallSheet;",
+    "file": "attach.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A2A",
+    "method_shorty": "VLL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log/confirmation.rs"
+    ]
+  },
+  "height": {
+    "class": "LX/F3U;",
+    "file": "height.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A00",
+    "method_shorty": "IL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log/confirmation.rs"
+    ]
+  },
+  "limit": {
+    "class": "Lcom/whatsapp/calling/ui/callconfirmationsheet/PreCallSheet;",
+    "file": "limit.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A2b",
+    "method_shorty": "III",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log/confirmation.rs"
+    ]
+  },
+  "measure": {
+    "class": "Lcom/whatsapp/ui/coreui/components/MaxHeightLinearLayout;",
+    "file": "measure.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "onMeasure",
+    "method_shorty": "VII",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log/confirmation.rs"
+    ]
+  },
+  "resize": {
+    "class": "Lcom/whatsapp/calling/ui/callconfirmationsheet/PreCallSheet;",
+    "file": "resize.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A03",
+    "method_shorty": "V",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log/confirmation.rs"
+    ]
+  },
+  "rotate": {
+    "class": "Lcom/whatsapp/calling/ui/callconfirmationsheet/PreCallSheet;",
+    "file": "rotate.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "onConfigurationChanged",
+    "method_shorty": "VL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log/confirmation.rs"
+    ]
+  },
+  "set": {
+    "class": "Lcom/whatsapp/ui/coreui/components/MaxHeightLinearLayout;",
+    "file": "set.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "setMaxHeight",
+    "method_shorty": "VI",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log/confirmation.rs"
+    ]
+  }
+}

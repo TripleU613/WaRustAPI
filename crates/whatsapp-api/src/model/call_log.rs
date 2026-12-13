@@ -1,6 +1,8 @@
 //! Private Android call log metadata, separate from local calling state.
 mod confirmation;
-pub use confirmation::{CallConfirmation, CallDisclosure, CallDisclosureInputs};
+pub use confirmation::{
+    CallConfirmation, CallDisclosure, CallDisclosureInputs, CallSheetFrame, CallSheetLayout,
+};
 mod primary;
 pub use primary::{CallPrimaryPreview, CallTapContact};
 mod gestures;

@@ -1,0 +1,46 @@
+{
+  "attach.txt": {
+    "bytes": 4099,
+    "sha256": "5a3233b6de87d971fbcf489c3a6f96373dd73302d87367b2a88dcf16a2597635"
+  },
+  "height.txt": {
+    "bytes": 1620,
+    "sha256": "c647340b69d7c6a5cb6233115b2cafc8c4f839334dc5c6f2dde3ceda9af173d3"
+  },
+  "inventory.json": {
+    "bytes": 2741,
+    "sha256": "362fcbfe5a062331bf8c4ee4c0eb6b616ee57b7a34d020c1a8b631aa9740a13a"
+  },
+  "limit.txt": {
+    "bytes": 835,
+    "sha256": "f3be3f8b338a4b44246fe7ca520f60592902479f6aeec02b98eebdaad443d9bf"
+  },
+  "manifest.json": {
+    "bytes": 1000,
+    "sha256": "af9eafff8b7060c2d4513d4adb98ec0d35c98c8b86dcf2b4ab47a31ae8fd25ef"
+  },
+  "measure.txt": {
+    "bytes": 1717,
+    "sha256": "73b069d3ec6d2c3342f6fc1eb71c9c38f767d67ee33ea469eba8fc75e6e1dd48"
+  },
+  "resize.txt": {
+    "bytes": 1834,
+    "sha256": "06e744ba997f5c823a6ebeaf6f6e67b8152442ec67cdab1f033e1dcceb52ca5c"
+  },
+  "rotate.txt": {
+    "bytes": 1024,
+    "sha256": "192ae58ede32666cfc4453fbfbab1303d0fdcec18c5897d5d5c42e805ed85f35"
+  },
+  "set.txt": {
+    "bytes": 874,
+    "sha256": "86082f7548fb48fe445c6287ce5f0051601b7361552a9ba5909d52b5a53cf174"
+  },
+  "targets.json": {
+    "bytes": 2746,
+    "sha256": "42492b3c13a1d03ac541e8e7adfb27dfd653cd16b8545b3928197396bc221655"
+  },
+  "tokens.json": {
+    "bytes": 23020,
+    "sha256": "eb23b56ce46354e68e6c09f38d69e568e8c3a7c012bc02450e15454531cb002a"
+  }
+}

@@ -1,0 +1,27 @@
+# APK-derived structural disassembly: Lcom/whatsapp/calling/ui/callconfirmationsheet/PreCallSheet;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A03(V) flags=0x12 registers=4
+  # full signature: Lcom/whatsapp/calling/ui/callconfirmationsheet/PreCallSheet;->A03()V
+  0000..0006 op=6e invoke-virtual {v3}, Landroidx/fragment/app/Fragment;->A1G()LX/0IW;
+  0006..0008 op=0c move-result-object v0
+  0008..000c op=38 if-eqz v0, +0x1f
+  000c..0012 op=71 invoke-static {v0}, LX/F3U;->A00(Landroid/app/Activity;)I
+  0012..0014 op=0a move-result v2
+  0014..0018 op=54 iget-object v0, v3, Lcom/whatsapp/calling/ui/callconfirmationsheet/PreCallSheet;->A08:LX/00p;
+  0018..001e op=72 invoke-interface {v0}, LX/00p;->getValue()Ljava/lang/Object;
+  001e..0020 op=0c move-result-object v1
+  0020..0024 op=1f check-cast v1, Lcom/whatsapp/ui/coreui/components/MaxHeightLinearLayout;
+  0024..002a op=71 invoke-static {v3}, LX/2LC;->A0D(Landroidx/fragment/app/Fragment;)Landroid/content/res/Resources;
+  002a..002c op=0c move-result-object v0
+  002c..0032 op=6e invoke-virtual {v0}, Landroid/content/res/Resources;->getConfiguration()Landroid/content/res/Configuration;
+  0032..0034 op=0c move-result-object v0
+  0034..0038 op=52 iget v0, v0, Landroid/content/res/Configuration;->orientation:I
+  0038..003e op=6e invoke-virtual {v3, v2, v0}, Lcom/whatsapp/calling/ui/callconfirmationsheet/PreCallSheet;->A2b(II)I
+  003e..0040 op=0a move-result v0
+  0040..0046 op=6e invoke-virtual {v1, v0}, Lcom/whatsapp/ui/coreui/components/MaxHeightLinearLayout;->setMaxHeight(I)V
+  0046..0048 op=0e return-void
+  # exception table: 0 try range(s)
+.end method

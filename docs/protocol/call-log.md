@@ -1219,3 +1219,24 @@ from 009a to 015e in [CallConfirmationSheetReminderButtonUseCase.A00](apk/2.26.4
 with no reminder. Rust previews English resources from supplied local values.
 **Unknown** on a handset are the current profile, feature values and resource
 overrides. This preview neither renders Android views nor starts calls.
+
+### Confirmation sheet height
+
+**Confirmed in Android 2.26.43.72.** Both [PreCallSheet.A2A](apk/2.26.43.72-call-confirmation-layout/attach.txt)
+and [onConfigurationChanged](apk/2.26.43.72-call-confirmation-layout/rotate.txt)
+call [A03](apk/2.26.43.72-call-confirmation-layout/resize.txt). With no activity
+the old maximum survives. With an activity, [F3U.A00](apk/2.26.43.72-call-confirmation-layout/height.txt)
+returns zero for a missing window or subtracts the visible frame top from
+Display.getSize().y. [A2b](apk/2.26.43.72-call-confirmation-layout/limit.txt)
+multiplies that signed difference in single precision by 1 for orientation 2
+and 0.85 otherwise, then truncates to an integer.
+
+[MaxHeightLinearLayout.setMaxHeight](apk/2.26.43.72-call-confirmation-layout/set.txt)
+only requests layout when the maximum changes. [onMeasure](apk/2.26.43.72-call-confirmation-layout/measure.txt)
+leaves nonpositive limits and unknown modes alone. A positive limit becomes
+an AT_MOST constraint for UNSPECIFIED. EXACTLY and AT_MOST keep their modes
+and use the smaller of the incoming size and maximum. Width passes through.
+
+**Inferred** for the one-to-one sheet from the inherited methods. The local
+model accepts pixel inputs and returns the packed height constraint passed to
+LinearLayout. Actual content height and handset insets remain **unknown**.

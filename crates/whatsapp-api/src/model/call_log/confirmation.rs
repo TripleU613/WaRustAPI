@@ -271,3 +271,117 @@ mod tests {
         assert!(CallDisclosure::MetaAi.html_en().contains("AI from Meta"));
     }
 }
+
+/// Activity and window state at initial binding or a configuration change.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum CallSheetFrame {
+    /// The fragment has no activity.
+    Detached,
+    /// The activity has no window.
+    NoWindow,
+    /// Current display and visible window metrics.
+    Visible {
+        /// Display.getSize().y in pixels.
+        display_height: i32,
+        /// Visible display frame top in pixels.
+        frame_top: i32,
+        /// Android configuration orientation, with 2 indicating landscape.
+        orientation: i32,
+    },
+}
+
+/// Local equivalent of the confirmation sheet's MaxHeightLinearLayout.
+/// Start with the previous maximum in pixels, or zero for an uncapped view.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub struct CallSheetLayout {
+    /// Pixel limit applied during measurement. Nonpositive values disable it.
+    pub max_height: i32,
+}
+
+impl CallSheetLayout {
+    /// Returns whether Android requests another layout pass.
+    pub fn resize(&mut self, frame: CallSheetFrame) -> bool {
+        let next = match frame {
+            // 2.26.43.72 PreCallSheet.A03 skips detached fragments.
+            CallSheetFrame::Detached => return false,
+            // F3U.A00 0028..0030 returns zero without a window.
+            CallSheetFrame::NoWindow => 0,
+            CallSheetFrame::Visible {
+                display_height,
+                frame_top,
+                orientation,
+            } => {
+                // F3U.A00 003e..004a, PreCallSheet.A2b 0000..0018.
+                let height = display_height.wrapping_sub(frame_top) as f32;
+                let scale = if orientation == 2 {
+                    1.0
+                } else {
+                    f32::from_bits(0x3f59_999a)
+                };
+                (height * scale) as i32
+            }
+        };
+        // MaxHeightLinearLayout.setMaxHeight skips unchanged values.
+        if self.max_height == next {
+            return false;
+        }
+        self.max_height = next;
+        true
+    }
+
+    /// Packed Android height MeasureSpec forwarded to LinearLayout.onMeasure.
+    pub fn height_spec(self, incoming: u32) -> u32 {
+        // MaxHeightLinearLayout.onMeasure 0004..0050. The upper two bits
+        // encode UNSPECIFIED, EXACTLY, AT_MOST or an unrecognized mode.
+        const EXACT: u32 = 0x4000_0000;
+        const AT_MOST: u32 = 0x8000_0000;
+        const MODE: u32 = EXACT | AT_MOST;
+        if self.max_height <= 0 {
+            return incoming;
+        }
+        let limit = self.max_height as u32;
+        match incoming & MODE {
+            0 => AT_MOST | (limit & !MODE),
+            mode @ (EXACT | AT_MOST) => mode | (incoming & !MODE).min(limit),
+            _ => incoming,
+        }
+    }
+}
+
+#[cfg(test)]
+mod layout_tests {
+    use super::*;
+    #[test]
+    fn call_sheet_resize_tracks_rotation_and_window_loss() {
+        let mut layout = CallSheetLayout::default();
+        let frame = |orientation| CallSheetFrame::Visible {
+            display_height: 1001,
+            frame_top: 50,
+            orientation,
+        };
+        assert!(layout.resize(frame(1)));
+        assert_eq!(layout.max_height, 808);
+        assert!(!layout.resize(frame(0)));
+        assert!(layout.resize(frame(2)));
+        assert!(!layout.resize(CallSheetFrame::Detached));
+        assert_eq!(layout.max_height, 951);
+        assert!(layout.resize(CallSheetFrame::NoWindow));
+        assert_eq!(layout.max_height, 0);
+        assert!(!layout.resize(CallSheetFrame::NoWindow));
+    }
+
+    #[test]
+    fn call_sheet_measure_preserves_modes_and_smaller_constraints() {
+        let layout = CallSheetLayout { max_height: 300 };
+        for mode in [0x4000_0000, 0x8000_0000] {
+            for size in [0, 299, 300, 301, 0x3fff_ffff] {
+                assert_eq!(layout.height_spec(mode | size), mode | size.min(300));
+            }
+        }
+        assert_eq!(layout.height_spec(7), 0x8000_0000 | 300);
+        assert_eq!(layout.height_spec(0xffff_ffff), 0xffff_ffff);
+        for max_height in [-1, 0] {
+            assert_eq!(CallSheetLayout { max_height }.height_spec(7), 7);
+        }
+    }
+}

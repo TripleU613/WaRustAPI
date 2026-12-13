@@ -1,0 +1,14 @@
+# APK-derived structural disassembly: Lcom/whatsapp/ui/coreui/components/MaxHeightLinearLayout;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method setMaxHeight(VI) flags=0x1 registers=3
+  # full signature: Lcom/whatsapp/ui/coreui/components/MaxHeightLinearLayout;->setMaxHeight(I)V
+  0000..0004 op=52 iget v0, v1, Lcom/whatsapp/ui/coreui/components/MaxHeightLinearLayout;->A00:I
+  0004..0008 op=32 if-eq v0, v2, +0x7
+  0008..000c op=59 iput v2, v1, Lcom/whatsapp/ui/coreui/components/MaxHeightLinearLayout;->A00:I
+  000c..0012 op=6e invoke-virtual {v1}, Landroid/view/View;->requestLayout()V
+  0012..0014 op=0e return-void
+  # exception table: 0 try range(s)
+.end method

@@ -1,0 +1,71 @@
+{
+  "apk_sha256": "887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e",
+  "include_exception_tables": true,
+  "include_register_flow": true,
+  "include_method_signatures": true,
+  "targets": {
+    "height": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_log/confirmation.rs"
+      ],
+      "anchors": [],
+      "method": "A00",
+      "class": "LX/F3U;",
+      "method_shorty": "IL"
+    },
+    "measure": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_log/confirmation.rs"
+      ],
+      "anchors": [],
+      "method": "onMeasure",
+      "class": "Lcom/whatsapp/ui/coreui/components/MaxHeightLinearLayout;",
+      "method_shorty": "VII"
+    },
+    "set": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_log/confirmation.rs"
+      ],
+      "anchors": [],
+      "method": "setMaxHeight",
+      "class": "Lcom/whatsapp/ui/coreui/components/MaxHeightLinearLayout;",
+      "method_shorty": "VI"
+    },
+    "attach": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_log/confirmation.rs"
+      ],
+      "anchors": [],
+      "method": "A2A",
+      "class": "Lcom/whatsapp/calling/ui/callconfirmationsheet/PreCallSheet;",
+      "method_shorty": "VLL"
+    },
+    "resize": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_log/confirmation.rs"
+      ],
+      "anchors": [],
+      "method": "A03",
+      "class": "Lcom/whatsapp/calling/ui/callconfirmationsheet/PreCallSheet;",
+      "method_shorty": "V"
+    },
+    "limit": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_log/confirmation.rs"
+      ],
+      "anchors": [],
+      "method": "A2b",
+      "class": "Lcom/whatsapp/calling/ui/callconfirmationsheet/PreCallSheet;",
+      "method_shorty": "III"
+    },
+    "rotate": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_log/confirmation.rs"
+      ],
+      "anchors": [],
+      "method": "onConfigurationChanged",
+      "class": "Lcom/whatsapp/calling/ui/callconfirmationsheet/PreCallSheet;",
+      "method_shorty": "VL"
+    }
+  }
+}

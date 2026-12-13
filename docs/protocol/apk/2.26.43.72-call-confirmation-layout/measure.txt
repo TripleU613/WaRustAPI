@@ -1,0 +1,30 @@
+# APK-derived structural disassembly: Lcom/whatsapp/ui/coreui/components/MaxHeightLinearLayout;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method onMeasure(VII) flags=0x1 registers=6
+  # full signature: Lcom/whatsapp/ui/coreui/components/MaxHeightLinearLayout;->onMeasure(II)V
+  0000..0004 op=52 iget v0, v3, Lcom/whatsapp/ui/coreui/components/MaxHeightLinearLayout;->A00:I
+  0004..0008 op=3d if-lez v0, +0x14
+  0008..000e op=71 invoke-static {v5}, Landroid/view/View$MeasureSpec;->getSize(I)I
+  000e..0010 op=0a move-result v2
+  0010..0016 op=71 invoke-static {v5}, Landroid/view/View$MeasureSpec;->getMode(I)I
+  0016..0018 op=0a move-result v0
+  0018..001c op=15 const/high16 v1, #0x80000000
+  001c..0020 op=32 if-eq v0, v1, +0xc
+  0020..0024 op=38 if-eqz v0, +0x11
+  0024..0028 op=15 const/high16 v1, #0x40000000
+  0028..002c op=32 if-eq v0, v1, +0x6
+  002c..0032 op=6f invoke-super {v3, v4, v5}, Landroid/widget/LinearLayout;->onMeasure(II)V
+  0032..0034 op=0e return-void
+  0034..0038 op=52 iget v0, v3, Lcom/whatsapp/ui/coreui/components/MaxHeightLinearLayout;->A00:I
+  0038..003e op=71 invoke-static {v2, v0}, Ljava/lang/Math;->min(II)I
+  003e..0040 op=0a move-result v0
+  0040..0042 op=28 goto +0x3
+  0042..0046 op=52 iget v0, v3, Lcom/whatsapp/ui/coreui/components/MaxHeightLinearLayout;->A00:I
+  0046..004c op=71 invoke-static {v0, v1}, Landroid/view/View$MeasureSpec;->makeMeasureSpec(II)I
+  004c..004e op=0a move-result v5
+  004e..0050 op=28 goto -0x11
+  # exception table: 0 try range(s)
+.end method

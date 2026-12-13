@@ -2581,6 +2581,20 @@
       "description": "Report the saved call clock path without exposing the timestamp."
     },
     {
+      "symbol": "whatsapp_api::model::call_log::CallSheetLayout::resize",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Update max_height for Detached, NoWindow or Visible frames with display_height, frame_top and orientation. Returns whether to request layout."
+    },
+    {
+      "symbol": "whatsapp_api::model::call_log::CallSheetLayout::height_spec",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Return the packed Android height MeasureSpec forwarded to the parent layout for the current pixel cap."
+    },
+    {
       "symbol": "whatsapp_api::model::call_log::CallPrimaryPreview::confirmation_en",
       "x-cli": null,
       "x-transport": ["library"],
