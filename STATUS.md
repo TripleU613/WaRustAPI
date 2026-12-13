@@ -1,3 +1,5 @@
+**TEE album request rows (2026-12-12, offline).** Rust updates supplied request rows and checks competing album markers. [Evidence](docs/protocol/album-links.md#tee-album-request-rows)
+
 **TEE album composition (2026-12-12, offline).** The library classifies declaration, timeout, closure and survivor readiness for supplied Android TEE album state. [Evidence](docs/protocol/album-links.md#tee-album-composition)
 
 **Revoked album members (2026-12-12, offline).** Album views expose verified revoked keys separately from active media and local deletions. [Evidence](docs/protocol/album-links.md#revoked-album-members)

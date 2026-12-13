@@ -1799,6 +1799,20 @@
       "description": "Classify Android TEE album composition with supplied wall time and readiness. MarkClosed describes the next persistence step only. No transport or storage changes."
     },
     {
+      "symbol": "whatsapp_api::model::album::TeeAlbumUpdate::apply",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Apply Close or Claim to an existing row in a caller-owned map. Updated supplies replacement flags. Missing, Empty, TooManyPeers and AlreadyClaimed leave the map unchanged."
+    },
+    {
+      "symbol": "whatsapp_api::model::album::TeeAlbumFlags::decode",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Decode nullable item_sent and closed flags from Android request extra_data. Malformed input returns None."
+    },
+    {
       "symbol": "whatsapp_api::model::album::AlbumState::remove",
       "x-cli": null,
       "x-transport": ["library"],

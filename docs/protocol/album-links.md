@@ -176,3 +176,26 @@ MediaDataV2 A0V or A0S, including an empty string.
 The caller supplies the closed flag, timestamps and virtual readiness.
 MarkClosed describes an attempted write. No TEE request or database is mutated.
 **Unknown.** Live write outcomes, overrides and applicability outside this path.
+
+## TEE album request rows
+
+**Confirmed, Android 2.26.43.72.** [DbW.dynamicMethod](apk/2.26.43.72-album-extra/extra.txt)
+0036..004e names optional bools 1 (item sent) and 2 (composition closed).
+[FXj.A00](apk/2.26.43.72-album-extra/select.txt) reads extra_data by row ID.
+[EJp.A00](apk/2.26.43.72-album-winner/parse.txt) treats malformed data as absent.
+[Ezn.A04](apk/2.26.43.72-album-composition/composition.txt) 156a..162c
+and 1778..183a build from the current value or the default.
+[FgC.invoke](apk/2.26.43.72-album-extra/builder.txt) 0132..017e sets the
+corresponding bit and true value. Only a positive UPDATE count schedules
+the [Fc2.run](apk/2.26.43.72-album-extra/refresh.txt) cache assignment (0dd4).
+
+Ezn.A04 16cc..1774 rejects an empty input and excludes every occurrence of
+the target ID before [FXj.A01](apk/2.26.43.72-album-winner/winner.txt)
+queries peers. Empty peers produce no winner. A count of 976 or more
+throws. Otherwise a true field 1 on any peer prevents the update.
+
+**Offline implementation.** TeeAlbumUpdate.apply takes exclusive access to
+supplied rows. Only Updated supplies new cache data. TooManyPeers represents
+the native exception. Unknown wire fields are retained as raw bytes.
+**Unknown.** Live transaction results, concurrent database behavior and
+byte equality for noncanonical unknown field encodings.

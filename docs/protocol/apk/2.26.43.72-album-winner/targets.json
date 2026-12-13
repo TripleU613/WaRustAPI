@@ -1,0 +1,24 @@
+{
+  "parse": {
+    "class": "LX/EJp;",
+    "file": "parse.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A00",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/album/extra.rs"
+    ]
+  },
+  "winner": {
+    "class": "LX/FXj;",
+    "file": "winner.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A01",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/album/extra.rs"
+    ]
+  }
+}

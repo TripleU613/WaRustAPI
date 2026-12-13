@@ -52,6 +52,7 @@ store inspections ([HTTP API parity](#http-api-parity)). Every other operation i
 | Event responses | saved direct, group and held own-device fixtures offline | `events` | [responses](protocol/event-responses.md) | Live authentication, alias fallback, expiring parents, aggregation and sending |
 | Event covers | ordinary image receive and cached retrieval offline | `events`, `media-list` | [covers](protocol/event-covers.md) | Parent association, live download, sending and display |
 | Revoked album members | offline callbacks and scoped journal keys | library | [Revocations](protocol/album-links.md#revoked-album-members) | Live ordering unknown |
+| TEE album request rows | offline extra_data and peer checks | library | [Request rows](protocol/album-links.md#tee-album-request-rows) | Live transactions unknown |
 | TEE album composition | offline branch classification | library | [Composition](protocol/album-links.md#tee-album-composition) | Persistence and live outcomes unknown |
 | Album counters | offline stored row conversion and loaded and unloaded callbacks | library | [Counter rules](protocol/album-links.md#album-counter-callbacks) | Live callback timing unverified |
 | Album membership | offline links, late headers, journal ordering and removal reconciliation | `events`, library | [album links](protocol/album-links.md) | Native late-header behavior, alternative insertion paths and live validation |
