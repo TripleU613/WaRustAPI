@@ -1,0 +1,86 @@
+{
+  "description-attrs": {
+    "class": "LX/0Tp;",
+    "file": "description-attrs.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0Q",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/groups/description.rs",
+      "crates/whatsapp-api/src/transport/groups.rs"
+    ]
+  },
+  "description-empty": {
+    "class": "LX/11i;",
+    "file": "description-empty.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "<clinit>",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/groups/description.rs",
+      "crates/whatsapp-api/src/transport/groups.rs"
+    ]
+  },
+  "description-fields": {
+    "class": "LX/11i;",
+    "file": "description-fields.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "<init>",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/groups/description.rs",
+      "crates/whatsapp-api/src/transport/groups.rs"
+    ]
+  },
+  "description-jid": {
+    "class": "LX/0Tp;",
+    "file": "description-jid.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0A",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/groups/description.rs",
+      "crates/whatsapp-api/src/transport/groups.rs"
+    ]
+  },
+  "description-long": {
+    "class": "LX/0Tp;",
+    "file": "description-long.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A09",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/groups/description.rs",
+      "crates/whatsapp-api/src/transport/groups.rs"
+    ]
+  },
+  "description-time": {
+    "class": "LX/0Tp;",
+    "file": "description-time.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A08",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/groups/description.rs",
+      "crates/whatsapp-api/src/transport/groups.rs"
+    ]
+  },
+  "group-description": {
+    "class": "LX/8B4;",
+    "file": "group-description.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A04",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/groups/description.rs",
+      "crates/whatsapp-api/src/transport/groups.rs"
+    ]
+  }
+}

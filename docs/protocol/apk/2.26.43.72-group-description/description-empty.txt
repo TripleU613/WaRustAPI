@@ -1,0 +1,17 @@
+# APK-derived structural disassembly: LX/11i;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method <clinit>(V) flags=0x10009 registers=7
+  # full signature: LX/11i;-><clinit>()V
+  0000..0002 op=12 const/4 v1, #0x0
+  0002..0006 op=16 const-wide/16 v5, #0x0
+  0006..000a op=22 new-instance v0, LX/11i;
+  000a..000c op=07 move-object v2, v1
+  000c..000e op=07 move-object v3, v1
+  000e..0010 op=07 move-object v4, v1
+  0010..0016 op=76 invoke-direct/range {v0..v6}, LX/11i;-><init>(Lcom/whatsapp/infra/core/jid/PhoneUserJid;Lcom/whatsapp/infra/core/jid/UserJid;Ljava/lang/String;Ljava/lang/String;J)V
+  0016..001a op=69 sput-object v0, LX/11i;->A05:LX/11i;
+  001a..001c op=0e return-void
+.end method

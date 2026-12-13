@@ -3572,3 +3572,43 @@ and clearing previously present flags.
 **Unknown.** Settings can go stale between complete replies. Notification
 updates, runtime role checks, administrative changes and live behavior
 remain unverified.
+
+## Complete group descriptions
+
+**Confirmed in Android 2.26.43.72.** [8B4.A0C](apk/2.26.43.72-group-settings/reply.txt)
+at 01d4..01f4 uses bit 2 of its parser mask to decide whether to invoke
+[8B4.A04](apk/2.26.43.72-group-description/group-description.txt).
+A04 reads the first description, body and delete children. Its 0028 branch
+jumps to 0086 when body is absent, where [0Tp.A0Q](apk/2.26.43.72-group-description/description-attrs.txt)
+checks the description's attributes. The resulting cases are distinct.
+
+| Input | Android result |
+|---|---|
+| No description, or no body and no attributes | [11i.A05](apk/2.26.43.72-group-description/description-empty.txt) with null strings and time zero |
+| No body but attributes present, including a deletion | Empty string, metadata retained, no ID |
+| Body and delete children together | Error |
+| Body child with no byte data | Error |
+| Empty body data | Empty string, metadata retained, no ID |
+| Nonempty body data | Exact text, optional ID and metadata |
+
+[0Tp.A0I](apk/2.26.43.72-group-settings/text.txt) decodes with 08u.A0C
+(08u class initializer 01da..01ee, UTF-8). A04 at 00a0..0112 reads
+[t with default zero](apk/2.26.43.72-group-description/description-time.txt)
+via [Long.parseLong](apk/2.26.43.72-group-description/description-long.txt),
+then [typed participant and participant_pn](apk/2.26.43.72-group-description/description-jid.txt).
+The [11i constructor](apk/2.26.43.72-group-description/description-fields.txt)
+keeps ID and body in A04 and A03 respectively.
+
+**Inferred Rust mapping.** Complete snapshot reads enable this branch.
+`group list --json` returns a description object with body, id, timestamp,
+participant and participant_pn. A null object means a legacy record or local
+stub. The supported user addresses are non-device identities. Neither address
+updates contact mappings. The community index omits description data.
+
+**Offline tested.** Fixtures cover UTF-8, exact whitespace, missing and
+empty content, conflicting children, invalid signed timestamps, redacted
+errors, reopen, replacement and rollback of a malformed batch.
+
+**Unknown.** The parser mask on each runtime caller, unusual JID classes,
+exact replacement of all malformed byte sequences, change notifications
+and live results remain unverified.

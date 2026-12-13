@@ -1,3 +1,5 @@
+**Group descriptions (2026-12-13, offline).** Complete group replies retain description text, ID, timestamp and participant fields. Malformed descriptions prevent replacement. [Evidence and limits](docs/protocol/groups.md#complete-group-descriptions)
+
 **Group settings (2026-12-13, offline).** Complete replies retain 19 settings, including announcement, lock, approval and history sharing. Older snapshots report unknown settings. [APK evidence and tests](docs/protocol/groups.md#complete-group-settings)
 
 **Saved communities (2026-12-13, offline).** `group communities` lists counts of saved parents and subgroup links. Add `--json` for group IDs, subgroup types and unresolved reasons. [Evidence and limits](docs/protocol/groups.md#saved-community-links)

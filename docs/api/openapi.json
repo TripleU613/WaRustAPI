@@ -4118,6 +4118,55 @@
           }
         }
       },
+      "GroupDescription": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "description": "Android 2.26.43.72 8B4.A04 description record. Null on legacy snapshots and invite stubs. Body and delete together, body without data or an invalid timestamp prevent replacement. See docs/protocol/groups.md#complete-group-descriptions.",
+        "required": [
+          "body",
+          "id",
+          "timestamp",
+          "participant",
+          "participant_pn"
+        ],
+        "properties": {
+          "body": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "UTF-8 body with whitespace preserved. Null for the empty Android record and empty string for explicit empty text or a bodyless description carrying attributes."
+          },
+          "id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Description ID, read only for nonempty text."
+          },
+          "timestamp": {
+            "type": "integer",
+            "description": "Signed t attribute without unit conversion. Defaults to zero.",
+            "format": "int64"
+          },
+          "participant": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Supported user address from the description."
+          },
+          "participant_pn": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Optional phone address. Does not establish a contact alias."
+          }
+        }
+      },
       "Group": {
         "type": "object",
         "required": [
@@ -4149,6 +4198,9 @@
               null
             ],
             "description": "Complete-reply child classification in APK 37.71 ADs.A01 precedence order. Historical rows/local stubs are null, not inferred ordinary."
+          },
+          "description": {
+            "$ref": "#/components/schemas/GroupDescription"
           },
           "settings": {
             "$ref": "#/components/schemas/GroupSettings"

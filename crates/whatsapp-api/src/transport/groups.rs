@@ -15,10 +15,12 @@ use crate::{
 };
 use serde::{Deserialize, Serialize};
 mod community;
+mod description;
 mod settings;
 pub use community::{
     Community, CommunityChild, CommunityIndex, LinkIssue, UnresolvedLink, communities,
 };
+pub use description::GroupDescription;
 pub use settings::{GroupSettings, HistoryShareMode};
 
 const XMLNS: &str = "w:g2";
@@ -803,6 +805,9 @@ pub struct GroupSnapshot {
     /// Last complete reply settings, unknown on legacy rows or invite stubs.
     #[serde(default)]
     pub settings: Option<GroupSettings>,
+    /// Complete description record. Unknown on historical rows and invite stubs.
+    #[serde(default)]
+    pub description: Option<GroupDescription>,
     /// Subject.
     pub subject: Option<String>,
     /// Subject change time (`s_t`, seconds).
@@ -858,13 +863,19 @@ fn require_complete_group(node: &Node) -> Result<()> {
     Ok(())
 }
 
-/// Parse a complete `group` element; truncated or invalid flags yield no snapshot.
+/// Parse a complete group. Truncation, invalid flags or a malformed description yield no snapshot.
 pub fn parse_group(node: &Node) -> Option<GroupSnapshot> {
+    parse_complete(node).ok().flatten()
+}
+
+fn parse_complete(node: &Node) -> Result<Option<GroupSnapshot>> {
     if node.description != "group" {
-        return None;
+        return Ok(None);
     }
-    require_complete_group(node).ok()?;
-    let jid = attr_string(node, "id")?;
+    require_complete_group(node)?;
+    let Some(jid) = attr_string(node, "id") else {
+        return Ok(None);
+    };
     let jid = if jid.contains('@') {
         jid
     } else {
@@ -906,8 +917,9 @@ pub fn parse_group(node: &Node) -> Option<GroupSnapshot> {
             members.push(member);
         }
     }
-    Some(GroupSnapshot {
+    Ok(Some(GroupSnapshot {
         jid,
+        description: Some(GroupDescription::parse(node)?),
         group_type: Some(group_type(node)),
         settings: Some(GroupSettings::parse(node)),
         // APK 37.71 ADs.A03 0000..002a reads linked_parent child and typed
@@ -926,7 +938,7 @@ pub fn parse_group(node: &Node) -> Option<GroupSnapshot> {
         members,
         invite_code: None,
         updated_at: Timestamp::now(),
-    })
+    }))
 }
 
 fn unique_info_group(reply: &Node) -> Result<Option<&Node>> {
@@ -956,8 +968,7 @@ pub fn record_info_reply(store: &ProtocolStore, reply: &Node) -> Result<bool> {
     let Some(node) = unique_info_group(reply)? else {
         return Ok(false);
     };
-    require_complete_group(node)?;
-    let Some(group) = parse_group(node) else {
+    let Some(group) = parse_complete(node)? else {
         return Ok(false);
     };
     save_snapshot(store, group)?;
@@ -1069,8 +1080,7 @@ fn apply_reply_in(
         reply.child("group")
     };
     if let Some(node) = group_node {
-        require_complete_group(node)?;
-        let group = parse_group(node);
+        let group = parse_complete(node)?;
         if kind == "group-info" && group.is_none() {
             // Do not consume a pending projection when the selected group has
             // no usable identity. Snapshot absence is not successful application.
@@ -1108,6 +1118,7 @@ fn apply_reply_in(
                 group_type: None,
                 linked_parent: None,
                 settings: None,
+                description: None,
                 subject: None,
                 subject_time: None,
                 subject_owner: None,
@@ -1266,9 +1277,9 @@ fn apply_refresh_in(
                 size: size as u32,
             });
         } else {
-            require_complete_group(node)?;
             snapshots.push(
-                parse_group(node).ok_or_else(|| invalid("batch refresh group has no identity"))?,
+                parse_complete(node)?
+                    .ok_or_else(|| invalid("batch refresh group has no identity"))?,
             );
             outcome.complete += 1;
         }
@@ -1755,6 +1766,7 @@ mod tests {
             group_type: None,
             linked_parent: None,
             settings: None,
+            description: None,
             subject: Some("old".into()),
             subject_time: None,
             subject_owner: None,
@@ -2564,6 +2576,10 @@ mod tests {
                 .children(vec![
                     Node::new("announcement").text("false"),
                     Node::new("locked"),
+                    Node::new("description")
+                        .attr("id", "v1")
+                        .attr("t", "123")
+                        .children(vec![Node::new("body").text(" שבת ")]),
                     Node::new("general_chat"),
                     Node::new("linked_parent").attr("jid", "120363000000000002@g.us"),
                 ]),
@@ -2574,10 +2590,12 @@ mod tests {
         old.as_object_mut().unwrap().remove("group_type");
         old.as_object_mut().unwrap().remove("linked_parent");
         old.as_object_mut().unwrap().remove("settings");
+        old.as_object_mut().unwrap().remove("description");
         let historical: GroupSnapshot = serde_json::from_value(old.clone()).unwrap();
         assert_eq!(historical.group_type, None);
         assert_eq!(historical.linked_parent, None);
         assert_eq!(historical.settings, None);
+        assert_eq!(historical.description, None);
         let old_jid = "120363000000000003@g.us";
         old["jid"] = serde_json::json!(old_jid);
         s.write(|tx| tx.put_json(Table::Checkpoints, key(old_jid).as_bytes(), 1, &old))
@@ -2591,6 +2609,24 @@ mod tests {
         })
         .unwrap();
         assert_eq!(get(&s, &jid).unwrap(), Some(current));
+        let before = get(&s, &jid).unwrap().unwrap();
+        let desc = before.description.as_ref().unwrap();
+        assert_eq!(desc.body.as_deref(), Some(" שבת "));
+        assert_eq!(desc.id.as_deref(), Some("v1"));
+        assert_eq!(desc.timestamp, 123);
+        let head = s.journal_head().unwrap();
+        let malformed = Node::new("iq").children(vec![
+            Node::new("group")
+                .attr("id", jid.clone())
+                .attr("subject", "wrong")
+                .children(vec![Node::new("description").children(vec![
+                    Node::new("body").text("secret"),
+                    Node::new("delete"),
+                ])]),
+        ]);
+        assert!(record_info_reply(&s, &malformed).is_err());
+        assert_eq!(get(&s, &jid).unwrap(), Some(before));
+        assert_eq!(head, s.journal_head().unwrap());
         let index = communities(&s).unwrap();
         let flags = index.unresolved[0].child.settings.unwrap();
         assert!(flags.announcement && flags.locked);
@@ -2617,10 +2653,15 @@ mod tests {
             get(&s, &jid).unwrap().unwrap().settings,
             Some(GroupSettings::default())
         );
+        assert_eq!(
+            get(&s, &jid).unwrap().unwrap().description,
+            Some(GroupDescription::default())
+        );
         let historical = get(&s, &Jid::parse(old_jid).unwrap()).unwrap().unwrap();
         assert_eq!(historical.group_type, None);
         assert_eq!(historical.linked_parent, None);
         assert_eq!(historical.settings, None);
+        assert_eq!(historical.description, None);
     }
 
     #[test]
@@ -3292,6 +3333,7 @@ mod tests {
     fn batch_refresh_applies_only_complete_correlated_snapshots_atomically() {
         for case in [
             "complete",
+            "bad_description",
             "truncated",
             "missing",
             "duplicate",
@@ -3344,6 +3386,10 @@ mod tests {
             };
             let mut children = vec![full(&first), full(&second)];
             match case {
+                "bad_description" => {
+                    children[1] =
+                        full(&second).children(vec![Node::new("description").attr("t", "invalid")])
+                }
                 "truncated" => children[1] = full(&second).attr("truncated", "true"),
                 "missing" => {
                     children.pop();
