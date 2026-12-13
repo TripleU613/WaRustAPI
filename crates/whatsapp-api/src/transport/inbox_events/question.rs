@@ -9,6 +9,8 @@ use crate::model::{
 };
 use prost::Message;
 
+pub(super) mod quote;
+
 // DiW.101 -> DXv.message (field 1). Keep opaque bytes until the root
 // checks have ruled out duplicate, mixed or recursively nested content.
 #[derive(Message)]

@@ -1580,7 +1580,17 @@ mod tests {
                 &nested(1, &nested(3, &[image.as_slice(), suffix].concat())),
             )
         };
-        let mut raw = cover(b"\x1a\x01C");
+        let mut raw = if tag == 106 {
+            // DiB.68 -> Dd6 question and DwZ response (F2g.A05 2a40).
+            let pair = [
+                nested(2, b"\xaa\x06\x05\x0a\x03\x0a\x01?"),
+                nested(3, b"\xda\x06\x0f\x0a\x0a\x0a\x051@lid\x1a\x01Q\x12\x01A"),
+            ]
+            .concat();
+            cover(&[b"\x1a\x01C".as_slice(), &nested(17, &nested(68, &pair))].concat())
+        } else {
+            cover(b"\x1a\x01C")
+        };
         if tag == 90 {
             // DiV.10 -> DiF MEDIA_POLL, DiT.fromMe and parent id P.
             raw.extend(nested(
@@ -1641,6 +1651,11 @@ mod tests {
         let SyncEvent::NewMessage(m) = &batch.events[0].event else {
             panic!()
         };
+        if tag == 106 {
+            let pair = m.quoted_question.as_ref().unwrap();
+            assert_eq!(pair.prompt.as_deref(), Some("?"));
+            assert_eq!(pair.response, "A");
+        }
         let (reference, caption) = match (&m.content, tag) {
             (MessageContent::Spoiler(s), 118 | 73) => {
                 let crate::model::message::Spoiler::Media {

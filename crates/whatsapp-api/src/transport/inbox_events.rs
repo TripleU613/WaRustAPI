@@ -1132,6 +1132,7 @@ fn project(
     let quoted_status = nested_quote
         .as_deref()
         .and_then(|q| status_quote::decode(q, Some(sender.contact.jid())));
+    let quoted_question = question::quote::decode(payload, &content);
     SyncEvent::NewMessage(Message {
         key: MessageKey {
             chat,
@@ -1143,6 +1144,7 @@ fn project(
         observed_at: Timestamp::now(),
         content,
         status_preview,
+        quoted_question,
         quoted_status,
         ephemerality: Ephemerality {
             expiration_seconds,

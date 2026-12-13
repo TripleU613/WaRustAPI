@@ -126,6 +126,24 @@ pub struct MediaReference {
     pub length: Option<u64>,
 }
 
+/// Sender-supplied question and response embedded in a reply.
+#[derive(Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct QuotedQuestion {
+    /// Optional Android Dd6 identifier, independent of stanza IDs.
+    pub server_id: Option<i32>,
+    /// Question body or media caption.
+    pub prompt: Option<String>,
+    /// Original attachment type, without any keys or download selector.
+    pub media: Option<MediaKind>,
+    /// Text from the embedded question response.
+    pub response: String,
+}
+impl std::fmt::Debug for QuotedQuestion {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str("QuotedQuestion([redacted])")
+    }
+}
+
 /// Private question text with its original presentation and optional quote.
 #[derive(Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct TextQuestion {
@@ -751,6 +769,9 @@ pub struct Message {
     /// Link presentation attached to a text status, without fetching the link.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub status_preview: Option<Box<super::status_notification::StatusPreview>>,
+    /// Question and answer snapshot supplied with a reply.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub quoted_question: Option<Box<QuotedQuestion>>,
     /// A status answer carried by the quote inside a text reply.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub quoted_status: Option<Box<super::status_notification::QuotedStatusAnswer>>,

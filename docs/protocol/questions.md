@@ -106,3 +106,30 @@ video notes, explicit replies and concealment.
 **Unknown.** Which clients send the marker alone, live eligibility for
 each carrier, and native display of combined flags. No automatic reply
 or outgoing context writer is enabled.
+
+## Quoted question pairs
+
+**Confirmed in Android 2.26.43.72.** [DiB](apk/2.26.43.72-spoilers/status-context.txt)
+field 68 is questionReplyQuotedMessage. [Dd6](apk/2.26.43.72-question-answers/pair-fields.txt)
+contains optional int32 serverQuestionId (1), quotedQuestion (2) and
+quotedResponse (3). The last two are separate DiW messages.
+[F2g.A05 excerpt](apk/2.26.43.72-question-answers/pair-reader.txt) 2a40..2bda
+uses the ordinary reader and checks question metadata via 6q6.A02.
+It selects Ase or A0m for the prompt, accepts the response as DwZ,
+and stores the pair via DDw.A01. FP0.A01 016e..0216 creates DwZ from
+field 107 after checking the key and nonempty response. DBd.A1B widens
+the signed ID when present. [F2d.A05 excerpt](apk/2.26.43.72-question-answers/pair-writer.txt)
+shows the two separate serializations and the presence bit for the ID.
+
+**Inferred, offline.** The Rust reader accepts extended text and supported
+image, video, video note and audio carriers, including field 106 replies.
+A single question wrapper or the question context flag qualifies a prompt.
+The snapshot records only text or caption, media category, response and
+optional ID. A video note uses the Video category. There is no download,
+chat selection, or parent lookup from these claims. Ineligible nested
+content drops only the snapshot. Tests cover zero versus missing ID,
+ordinary reply attribution, redaction, private serialization, cached image
+replies after reopening, nested wrappers, spoilers, expiry and view-once.
+
+**Unknown.** Live eligibility, exact native handling of malformed nested
+messages and display of media-only prompts. No outbound pair writer.

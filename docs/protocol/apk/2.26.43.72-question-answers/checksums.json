@@ -63,12 +63,32 @@
     "bytes": 263,
     "sha256": "a295358f8b145277d816da4b3693be52091c22f418c5f1a704825f3ee3c3941f"
   },
+  "check-question.txt": {
+    "bytes": 480,
+    "sha256": "85cd6e051c4704b75059d079cdce86332446fe60c57070313a0cae392da925ce"
+  },
   "manifest.json": {
     "bytes": 1000,
     "sha256": "af9eafff8b7060c2d4513d4adb98ec0d35c98c8b86dcf2b4ab47a31ae8fd25ef"
   },
+  "pair-fields.txt": {
+    "bytes": 3207,
+    "sha256": "e4886adcdf53db7ebf084b60b1374782748d848305cf9bd4263c050006f3666b"
+  },
+  "pair-reader.txt": {
+    "bytes": 5110,
+    "sha256": "6d0751566342f47fa9edceeb8ad96970c7986ade1e0cdcaff005446f7bc91033"
+  },
+  "pair-writer.txt": {
+    "bytes": 7146,
+    "sha256": "86c3ea4a8467b951928a56c87140ea4ea963ffa7b6daa1e8f569ab89598b2003"
+  },
+  "server-id.txt": {
+    "bytes": 437,
+    "sha256": "f9fbf1e1836d74162e21547a7ff40c54f0b9047745826e7ebb8270b890c48f77"
+  },
   "targets.json": {
-    "bytes": 4266,
-    "sha256": "d8b91d828cc294fb124724d82829a76c7a78c25976212d8b2ec8fcceb72a8b58"
+    "bytes": 5127,
+    "sha256": "f575be3d9059d7a735da00cf8c8ba12e912d7d9a8c71a05ed3c475e3d622df39"
   }
 }

@@ -1,0 +1,103 @@
+# class: LX/F2g;
+# extends: Ljava/lang/Object;
+.method public A05(VLLLL)  # .registers 52
+    2a40..2a44  iget  v3, v2, LX/DiB;->bitField1_:I
+    2a44..2a48  and-int/lit16  v3, v3, #0x2000
+    2a48..2a4c  if-eqz  v3, +0xc9
+    2a4c..2a50  iget-object  v5, v2, LX/DiB;->questionReplyQuotedMessage_:LX/Dd6;
+    2a50..2a54  if-nez  v5, +0x4
+    2a54..2a58  sget-object  v5, LX/Dd6;->DEFAULT_INSTANCE:LX/Dd6;
+    2a58..2a5c  if-eqz  v4, +0xc1
+    2a5c..2a60  iget-object  v8, v1, LX/F2g;->A07:LX/00x;
+    2a60..2a66  invoke-interface  {v8}, LX/00x;->get()Ljava/lang/Object;
+    2a66..2a68  move-result-object  v2
+    2a68..2a6c  check-cast  v2, LX/0gA;
+    2a6c..2a6e  const/4  v6, #0x1
+    2a6e..2a74  invoke-virtual  {v2, v4, v6}, LX/0gA;->A03(LX/0DY;Z)LX/1dW;
+    2a74..2a76  move-result-object  v9
+    2a76..2a7a  iget  v2, v5, LX/Dd6;->bitField0_:I
+    2a7a..2a7e  and-int/lit8  v2, v2, #0x2
+    2a7e..2a82  if-eqz  v2, +0xae
+    2a82..2a84  const/4  v10, #0x0
+    2a84..2a88  iget-object  v7, v5, LX/Dd6;->quotedQuestion_:LX/DiW;
+    2a88..2a8c  if-nez  v7, +0x1a
+    2a8c..2a90  sget-object  v7, LX/DiW;->DEFAULT_INSTANCE:LX/DiW;
+    2a90..2a92  goto  +0x16
+    2abc..2ac0  const-wide/16  v2, #0x0
+    2ac0..2ac6  invoke-static  {v9, v7, v2, v3}, LX/EI8;->A00(LX/1dW;LX/DiW;J)LX/Edb;
+    2ac6..2ac8  move-result-object  v3
+    2ac8..2acc  iget-object  v2, v9, LX/1dW;->A00:LX/0DY;
+    2acc..2ad0  iput-object  v2, v3, LX/Edb;->A02:LX/0DY;
+    2ad0..2ad6  invoke-virtual  {v3}, LX/Edb;->A00()LX/F2D;
+    2ad6..2ad8  move-result-object  v2
+    2ad8..2adc  iget-object  v7, v1, LX/F2g;->A08:LX/00x;
+    2adc..2ae2  invoke-interface  {v7}, LX/00x;->get()Ljava/lang/Object;
+    2ae2..2ae4  move-result-object  v1
+    2ae4..2ae8  check-cast  v1, LX/1x6;
+    2ae8..2aee  invoke-virtual  {v1, v2}, LX/1x6;->A00(LX/F2D;)LX/18U;
+    2aee..2af0  move-result-object  v3
+    2af0..2af6  invoke-static  {v3}, LX/6q6;->A02(LX/18U;)Z
+    2af6..2af8  move-result  v1
+    2af8..2afc  if-eqz  v1, +0x71
+    2afc..2b00  instance-of  v1, v3, LX/1eQ;
+    2b00..2b04  if-eqz  v1, +0x22
+    2b04..2b06  move-object  v1, v3
+    2b06..2b0a  check-cast  v1, LX/1eQ;
+    2b0a..2b10  invoke-virtual  {v1}, LX/1eQ;->Ase()Ljava/lang/String;
+    2b10..2b12  move-result-object  v13
+    2b12..2b18  invoke-interface  {v8}, LX/00x;->get()Ljava/lang/Object;
+    2b18..2b1a  move-result-object  v1
+    2b1a..2b1e  check-cast  v1, LX/0gA;
+    2b1e..2b24  invoke-virtual  {v1, v4, v6}, LX/0gA;->A03(LX/0DY;Z)LX/1dW;
+    2b24..2b26  move-result-object  v6
+    2b26..2b2a  iget  v1, v5, LX/Dd6;->bitField0_:I
+    2b2a..2b2e  and-int/lit8  v1, v1, #0x4
+    2b2e..2b32  if-eqz  v1, +0x56
+    2b32..2b36  iget-object  v4, v5, LX/Dd6;->quotedResponse_:LX/DiW;
+    2b36..2b3a  if-nez  v4, +0xc
+    2b3a..2b3e  sget-object  v4, LX/DiW;->DEFAULT_INSTANCE:LX/DiW;
+    2b3e..2b42  if-nez  v4, +0x8
+    2b42..2b44  return-void
+    2b44..2b4a  invoke-virtual  {v3}, LX/18U;->A0m()Ljava/lang/String;
+    2b4a..2b4c  move-result-object  v13
+    2b4c..2b4e  goto  -0x1d
+    2b4e..2b52  const-wide/16  v1, #0x0
+    2b52..2b58  invoke-static  {v6, v4, v1, v2}, LX/EI8;->A00(LX/1dW;LX/DiW;J)LX/Edb;
+    2b58..2b5a  move-result-object  v2
+    2b5a..2b5e  iget-object  v1, v6, LX/1dW;->A00:LX/0DY;
+    2b5e..2b62  iput-object  v1, v2, LX/Edb;->A02:LX/0DY;
+    2b62..2b68  invoke-virtual  {v2}, LX/Edb;->A00()LX/F2D;
+    2b68..2b6a  move-result-object  v2
+    2b6a..2b70  invoke-interface  {v7}, LX/00x;->get()Ljava/lang/Object;
+    2b70..2b72  move-result-object  v1
+    2b72..2b76  check-cast  v1, LX/1x6;
+    2b76..2b7c  invoke-virtual  {v1, v2}, LX/1x6;->A00(LX/F2D;)LX/18U;
+    2b7c..2b7e  move-result-object  v2
+    2b7e..2b82  instance-of  v1, v2, LX/DwZ;
+    2b82..2b86  if-eqz  v1, +0x2c
+    2b86..2b8a  check-cast  v2, LX/DwZ;
+    2b8a..2b8e  if-eqz  v2, +0x28
+    2b8e..2b92  iget-object  v14, v2, LX/DwZ;->A00:Ljava/lang/String;
+    2b92..2b96  iget  v1, v5, LX/Dd6;->bitField0_:I
+    2b96..2b9c  invoke-static  {v1}, LX/DBg;->A1K(I)Z
+    2b9c..2b9e  move-result  v1
+    2b9e..2ba0  const/4  v12, #0x0
+    2ba0..2ba4  if-eqz  v1, +0xe
+    2ba4..2ba8  iget  v1, v5, LX/Dd6;->serverQuestionId_:I
+    2ba8..2bae  invoke-static  {v1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+    2bae..2bb0  move-result-object  v1
+    2bb0..2bb4  if-eqz  v1, +0x6
+    2bb4..2bba  invoke-static  {v1}, LX/DBd;->A1B(Ljava/lang/Number;)Ljava/lang/Long;
+    2bba..2bbc  move-result-object  v12
+    2bbc..2bc0  iget  v1, v3, LX/18U;->A0i:I
+    2bc0..2bc6  invoke-static  {v1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+    2bc6..2bc8  move-result-object  v11
+    2bc8..2bcc  new-instance  v9, LX/FMz;
+    2bcc..2bce  move-object  v15, v10
+    2bce..2bd4  invoke-direct/range  {v9..v15}, LX/FMz;-><init>(LX/18U;Ljava/lang/Integer;Ljava/lang/Long;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+    2bd4..2bda  invoke-static  {v0, v9}, LX/DDw;->A01(LX/18U;LX/FMz;)V
+    2bda..2bdc  return-void
+    2bdc..2be0  const/16  v0, #0xb
+    2be0..2be6  invoke-static  {v0}, LX/Dxp;->A04(I)LX/Dxp;
+    2be6..2be8  move-result-object  v1
+    2be8..2bea  throw  v1

@@ -7401,6 +7401,56 @@
         "x-live": false,
         "description": "Optional message metadata fragment on an extended text status. Layout is independent of the matched link. Matched text must occur in the body and match the HTTP or HTTPS candidate grammar within 4096 UTF-16 units. It remains an inert sender claim."
       },
+      "QuotedQuestionMetadata": {
+        "type": "object",
+        "required": [
+          "quoted_question"
+        ],
+        "properties": {
+          "quoted_question": {
+            "type": "object",
+            "required": [
+              "server_id",
+              "prompt",
+              "media",
+              "response"
+            ],
+            "properties": {
+              "server_id": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "format": "int32"
+              },
+              "prompt": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "media": {
+                "enum": [
+                  null,
+                  "Image",
+                  "Video",
+                  "Audio"
+                ]
+              },
+              "response": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "additionalProperties": false,
+        "x-cli": "events",
+        "x-transport": "Android private question reply context",
+        "x-live": false,
+        "description": "Optional message metadata fragment. Sender-supplied prompt or caption, original media category and response. The optional server ID can be zero. The snapshot carries no attachment selector and does not verify a parent."
+      },
       "LocationRequestContent": {
         "oneOf": [
           {
@@ -12678,6 +12728,9 @@
         },
         "x-status-preview-metadata": {
           "$ref": "#/components/schemas/StatusPreviewMetadata"
+        },
+        "x-quoted-question-metadata": {
+          "$ref": "#/components/schemas/QuotedQuestionMetadata"
         },
         "x-location-request-content": {
           "$ref": "#/components/schemas/LocationRequestContent"

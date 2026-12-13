@@ -1,3 +1,5 @@
+**Quoted question pairs (2026-12-12, offline).** Text and media replies can retain a sender-supplied question and response separately from the normal reply target. [Evidence](docs/protocol/questions.md#quoted-question-pairs).
+
 **Question context (2026-12-12, offline).** Incoming text and supported attachments can be identified as questions directly from Android message context. Spoilers stay concealed. [Evidence](docs/protocol/questions.md#context-flag).
 
 **Context spoilers (2026-12-12, offline).** Newly projected messages retain concealment for extended text, images, audio and video. Cache lookup rejects a changed spoiler marker. [Evidence](docs/protocol/spoilers.md#general-message-and-media-context).
