@@ -56,6 +56,16 @@ impl DirectPollTally {
         direction: Direction,
         id: &MessageId,
     ) -> Result<Option<Self>> {
+        Self::visible(tx, chat, direction, id, &BTreeSet::new())
+    }
+
+    pub(super) fn visible(
+        tx: &ReadTx<'_>,
+        chat: &ChatId,
+        direction: Direction,
+        id: &MessageId,
+        removed: &BTreeSet<String>,
+    ) -> Result<Option<Self>> {
         if !matches!(chat, ChatId::Direct(_)) {
             return Ok(None);
         }
@@ -67,7 +77,8 @@ impl DirectPollTally {
         let mut counts = BTreeMap::new();
         let mut voters = 0;
         // 2.26.43.72 0ft.A03 0136..0186 counts list membership per ballot.
-        for vote in [ballots.peer, ballots.own].into_iter().flatten() {
+        for mut vote in [ballots.peer, ballots.own].into_iter().flatten() {
+            vote.selected.retain(|name| !removed.contains(name));
             voters += usize::from(!vote.selected.is_empty());
             for name in vote.selected {
                 *counts.entry(name).or_default() += 1;
@@ -127,6 +138,44 @@ impl std::fmt::Debug for GroupPollTally {
 }
 
 impl GroupPollTally {
+    // Aggregate counts cannot distinguish overlapping selections. Use
+    // the exact voter index only when a removed row actually held votes.
+    pub(super) fn restrict(
+        &mut self,
+        tx: &ReadTx<'_>,
+        parent: &MessageKey,
+        removed: &BTreeSet<String>,
+    ) -> Result<bool> {
+        use crate::model::ids::ContactId;
+        if !removed.iter().any(|name| self.counts.contains_key(name)) {
+            return Ok(true);
+        }
+        let Some(scope) = Self::scope(tx.generation(), parent)? else {
+            return Ok(false);
+        };
+        self.counts.retain(|name, _| !removed.contains(name));
+        let mut voters = BTreeSet::new();
+        for (name, count) in &self.counts {
+            let Some(members) = tx.get_json::<BTreeSet<ContactId>>(
+                Table::Inbox,
+                &changes::members(&scope, name)?,
+                1,
+            )?
+            else {
+                return Ok(false);
+            };
+            if members.len() != *count {
+                return Ok(false);
+            }
+            voters.extend(members);
+        }
+        if voters.len() > self.voters {
+            return Ok(false);
+        }
+        self.voters = voters.len();
+        Ok(true)
+    }
+
     fn scope(generation: AccountGeneration, parent: &MessageKey) -> Result<Option<Vec<u8>>> {
         let (ChatId::Group(group), Direction::Incoming, Some(author)) =
             (&parent.chat, parent.direction, &parent.sender)

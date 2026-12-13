@@ -1929,14 +1929,14 @@
       "x-cli": null,
       "x-transport": ["library"],
       "x-live": false,
-      "description": "Build an unsent PollVote from a retained plain or extended poll, local option id, now_ms and optional message_status. Preserves the parent key and exact selected labels. Empty selection withdraws. Returns None for stale, ambiguous, disabled or invalid selections. No notice handling, mutation, scheduling or dispatch."
+      "description": "Supported journal edits preserve surviving choice IDs and exclude removed selections. Build an unsent PollVote from a retained plain or extended poll, local option id, now_ms and optional message_status. Preserves the parent key and exact selected labels. Empty selection withdraws. Returns None for stale, ambiguous, disabled or invalid selections. No notice handling, mutation, scheduling or dispatch."
     },
     {
       "symbol": "whatsapp_api::store::poll::PollSelection::read",
       "x-cli": null,
       "x-transport": ["library"],
       "x-live": false,
-      "description": "Load ordered visible choices and the resolved personal ballot from a retained plain or extended Android poll. None for stale, unsupported or ambiguous data."
+      "description": "Supported journal edits preserve surviving choice IDs and exclude removed selections. Load ordered visible choices and the resolved personal ballot from a retained plain or extended Android poll. None for stale, unsupported or ambiguous data."
     },
     {
       "symbol": "whatsapp_api::store::poll::PollSelection::visible",
@@ -2006,7 +2006,7 @@
       "x-cli": null,
       "x-transport": ["library"],
       "x-live": false,
-      "description": "Read a retained plain or extended direct or incoming group poll and personal quiz feedback together. Returns ordered rows with id, votes, progress, optional checked (personal selection) and optional feedback. A resolved withdrawal leaves every row unchecked. Unknown personal membership leaves checked absent on regular polls without suppressing observed counts. Before any resolved ballot, visible options show local zero counts and zero progress. PollResults::read still requires a recorded tally. Unsupported parents, stale creations, ambiguous labels or unresolved quiz feedback return None."
+      "description": "Supported journal edits preserve surviving choice IDs and exclude removed selections. Read a retained plain or extended direct or incoming group poll and personal quiz feedback together. Returns ordered rows with id, votes, progress, optional checked (personal selection) and optional feedback. A resolved withdrawal leaves every row unchecked. Unknown personal membership leaves checked absent on regular polls without suppressing observed counts. Before any resolved ballot, visible options show local zero counts and zero progress. PollResults::read still requires a recorded tally. Unsupported parents, stale creations, ambiguous labels or unresolved quiz feedback return None."
     },
     {
       "symbol": "whatsapp_api::store::poll::PollDisplayRow::bind",
@@ -2020,7 +2020,7 @@
       "x-cli": null,
       "x-transport": ["library"],
       "x-live": false,
-      "description": "Read a retained plain or extended Android poll and its observed direct or incoming group ballots in one transaction. Returns voters and ordered rows with local id, votes and progress relative to the largest count. None for unavailable, stale, ambiguous or unsupported data."
+      "description": "Supported journal edits preserve surviving choice IDs and exclude removed selections. Read a retained plain or extended Android poll and its observed direct or incoming group ballots in one transaction. Returns distinct voters with visible selections and ordered rows with local id, votes and progress relative to the largest count. None for unavailable, stale, ambiguous or unsupported data."
     },
     {
       "symbol": "whatsapp_api::store::poll::PollControls::read",

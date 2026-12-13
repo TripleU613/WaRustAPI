@@ -5,10 +5,7 @@ use crate::{
     model::message::MessageContent,
     store::{
         ConsumerId, ReadTx,
-        poll::{
-            PollCheckpoint,
-            edit::{retained, superseded},
-        },
+        poll::{edit::retained, results::VisibleBallot},
     },
     sync::{EventEnvelope, SyncEvent},
 };
@@ -69,15 +66,17 @@ impl PollSelection {
             } => (false, *selectable_count, None),
             _ => return Ok(None),
         };
-        if superseded(tx, &ConsumerId::new("poll-selection")?, &saved, &m.key)? {
-            return Ok(None);
-        }
         let Some(mut selected) = personal(tx, &m.key)? else {
             return Ok(None);
         };
-        let Some(checkpoint) = PollCheckpoint::ballot_rows(tx, m)? else {
+        let Some(VisibleBallot {
+            rows: checkpoint,
+            removed,
+        }) = VisibleBallot::load(tx, &saved, &ConsumerId::new("poll-selection")?)?
+        else {
             return Ok(None);
         };
+        selected.retain(|name| !removed.contains(name));
         let mut ordered = Vec::new();
         let mut labels = BTreeSet::new();
         let mut visible = Vec::new();

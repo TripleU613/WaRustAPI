@@ -608,3 +608,27 @@ with the creation bytes. No digest is exposed through events.
 publication, reopen, conflicting digest and clearing one of two chats
 with identical poll IDs. **Unknown.** Live rollout, synchronized imports,
 and revisions beyond [peer question edits](message-edit.md#peer-poll-questions).
+
+## Results after edits
+
+**Confirmed, Android 2.26.43.72.** [16C.A00](apk/2.26.43.72-poll-edit-time/poll-edit-manager.txt)
+0ba4..0c16 retains original choices in order and preserves additions.
+[0ft.A03](apk/2.26.43.72-poll-tally/tally.txt) 0136..0186 counts option
+membership across ballots. The edit trace does not establish the native
+voter total after removing a selected option.
+
+**Inferred Rust projection.** Results, display and tap previews replay
+journal edits from the retained creation within the same generation.
+Matching text edits can remove original choices in order. A changed
+selection limit, reordered or restored option, conflicting sender,
+deletion, revoke or chat clear invalidates the view. Existing labels and
+IDs survive. The reader drops removed selections before computing bars,
+checked rows and distinct voters. Direct totals use the latest two ballots.
+When a removed group row had votes, the reader unions the remaining
+per-option voter sets to avoid double-counting. Missing or inconsistent
+indexes suppress those results. Stored ballots and raw tally APIs stay
+unchanged. These checks do not authorize sending an edit.
+
+**Verified offline.** Direct and group fixtures retain rows 1 and 3 after
+removing selected row 2, drop its sole voter, refuse a tap on 2 and draft
+the exact surviving label for 3. **Unknown** live display after edits.

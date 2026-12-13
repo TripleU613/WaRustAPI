@@ -308,13 +308,13 @@ mod tests {
             plain.key.id = MessageId::new("PLAIN").unwrap();
             plain.content = MessageContent::Poll {
                 name: "Q".into(),
-                options: vec!["A".into(), " B ".into()],
-                selectable_count: 1,
+                options: vec!["A".into(), " B ".into(), "C".into()],
+                selectable_count: 0,
             };
             let target_key = plain.key.clone();
             let header = db.append_event(SyncEvent::NewMessage(plain)).unwrap();
             let head = db.journal_head().unwrap();
-            for (parent, feedback, size) in [(&header, None, 2), (&saved, Some(Hidden), 3)] {
+            for (parent, feedback, size) in [(&header, None, 3), (&saved, Some(Hidden), 3)] {
                 db.read(|tx| {
                     let rows = PollDisplayRow::read(tx, parent)?.unwrap();
                     assert_eq!(rows.len(), size);
@@ -340,7 +340,7 @@ mod tests {
             };
             assert_eq!(target.key, target_key);
             assert_eq!(selected, [" B "]);
-            assert!(draft(3).is_none());
+            assert!(draft(4).is_none());
             let selected = vec![" B ".to_string()];
             db.write(|tx| {
                 if group {
@@ -385,6 +385,75 @@ mod tests {
                     )
                 })
                 .unwrap();
+            }
+            let edit = |choices: Vec<String>| {
+                db.append_event(SyncEvent::MessageUpdated(
+                    crate::model::message::MessageUpdate {
+                        key: target_key.clone(),
+                        server_timestamp: None,
+                        change: crate::model::message::MessageChange::Edited(Box::new(
+                            MessageContent::Poll {
+                                name: "Updated".into(),
+                                options: choices,
+                                selectable_count: 0,
+                            },
+                        )),
+                    },
+                ))
+                .unwrap()
+            };
+            edit(vec!["A".into(), " B ".into(), "C".into()]);
+            assert_eq!(
+                db.read(|tx| PollDisplayRow::read(tx, &header))
+                    .unwrap()
+                    .unwrap()[1]
+                    .checked,
+                Some(true)
+            );
+            edit(vec!["A".into(), "C".into()]);
+            let rows = db
+                .read(|tx| PollDisplayRow::read(tx, &header))
+                .unwrap()
+                .unwrap();
+            assert_eq!(rows.iter().map(|r| r.id).collect::<Vec<_>>(), [1, 3]);
+            assert!(
+                rows.iter()
+                    .all(|r| r.checked == Some(false) && r.votes == Some(0))
+            );
+            assert_eq!(
+                db.read(|tx| crate::store::poll::PollResults::read(tx, &header))
+                    .unwrap()
+                    .unwrap()
+                    .voters,
+                0
+            );
+            assert!(draft(2).is_none());
+            assert!(
+                matches!(draft(3),Some(MessageContent::PollVote{selected,..}) if selected==["C"])
+            );
+            if group {
+                // One other voter on both surviving rows must count once.
+                db.write(|tx| {
+                    GroupPollTally::apply(
+                        tx,
+                        &target_key,
+                        &ContactId::from_jid(&Jid::parse("15555550103@s.whatsapp.net")?)?,
+                        2,
+                        &["A".into(), "C".into()],
+                    )
+                })
+                .unwrap();
+                let results = db
+                    .read(|tx| crate::store::poll::PollResults::read(tx, &header))
+                    .unwrap()
+                    .unwrap();
+                assert_eq!(results.voters, 1);
+                assert!(
+                    results
+                        .rows
+                        .iter()
+                        .all(|r| r.votes == 1 && r.progress == 100)
+                );
             }
             db.append_event(SyncEvent::MessageDeleted(target_key))
                 .unwrap();

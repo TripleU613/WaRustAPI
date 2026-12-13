@@ -169,6 +169,16 @@ pub(super) fn superseded(
     saved: &EventEnvelope,
     key: &MessageKey,
 ) -> Result<bool> {
+    invalidated(tx, consumer, saved, key, |_| false)
+}
+
+pub(super) fn invalidated(
+    tx: &ReadTx<'_>,
+    consumer: &ConsumerId,
+    saved: &EventEnvelope,
+    key: &MessageKey,
+    mut accept_edit: impl FnMut(&MessageContent) -> bool,
+) -> Result<bool> {
     let same =
         |k: &MessageKey| k.direction == key.direction && k.chat == key.chat && k.id == key.id;
     let mut after = saved.cursor;
@@ -184,10 +194,13 @@ pub(super) fn superseded(
                 SyncEvent::NewMessage(m) => same(&m.key),
                 SyncEvent::MessageUpdated(u) => {
                     same(&u.key)
-                        && matches!(
-                            u.change,
-                            MessageChange::Revoked { .. } | MessageChange::Edited(_)
-                        )
+                        && match u.change {
+                            MessageChange::Revoked { .. } => true,
+                            MessageChange::Edited(content) => {
+                                u.key != *key || !accept_edit(&content)
+                            }
+                            _ => false,
+                        }
                 }
                 _ => false,
             };

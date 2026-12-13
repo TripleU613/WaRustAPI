@@ -1,7 +1,7 @@
 //! Android 2.26.43.72 Dpl.A0H and DpU.A09 option progress.
 use super::{
     DirectPollTally, GroupPollTally, PollCheckpoint,
-    edit::{retained, superseded},
+    edit::{invalidated, retained},
 };
 use crate::{
     Result,
@@ -9,7 +9,7 @@ use crate::{
     store::{ConsumerId, ReadTx},
     sync::{EventEnvelope, SyncEvent},
 };
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 
 /// One visible choice in the loaded Android poll.
 #[derive(PartialEq, Eq)]
@@ -42,6 +42,106 @@ impl std::fmt::Debug for PollResults {
     }
 }
 
+pub(in crate::store::poll) struct VisibleBallot {
+    pub rows: PollCheckpoint,
+    pub removed: BTreeSet<String>,
+}
+
+impl VisibleBallot {
+    pub(in crate::store::poll) fn load(
+        tx: &ReadTx<'_>,
+        saved: &EventEnvelope,
+        consumer: &ConsumerId,
+    ) -> Result<Option<Self>> {
+        let SyncEvent::NewMessage(m) = &saved.event else {
+            return Ok(None);
+        };
+        let Some(rows) = PollCheckpoint::ballot_rows(tx, m)? else {
+            return Ok(None);
+        };
+        let mut current = Self {
+            rows,
+            removed: BTreeSet::new(),
+        };
+        if invalidated(tx, consumer, saved, &m.key, |next| {
+            current.apply(&m.content, next)
+        })? {
+            return Ok(None);
+        }
+        Ok(Some(current))
+    }
+
+    fn apply(
+        &mut self,
+        original: &crate::model::message::MessageContent,
+        next: &crate::model::message::MessageContent,
+    ) -> bool {
+        use crate::model::{message::MessageContent::*, poll_results::PollOptionSource};
+        let names: Vec<&str> = match (original, next) {
+            (
+                Poll {
+                    selectable_count: a,
+                    ..
+                },
+                Poll {
+                    selectable_count: b,
+                    options,
+                    ..
+                },
+            ) if a == b => options.iter().map(String::as_str).collect(),
+            (
+                AndroidPoll {
+                    poll: a,
+                    quoted: None,
+                },
+                AndroidPoll {
+                    poll: b,
+                    quoted: None,
+                },
+            ) if !a.quiz && !a.images => {
+                let mut expected = a.clone();
+                expected.name.clone_from(&b.name);
+                expected.options.clone_from(&b.options);
+                let mut before = a.options.iter();
+                if &expected != b || !b.options.iter().all(|choice| before.any(|o| o == choice)) {
+                    return false;
+                }
+                b.options.iter().map(|o| o.name.as_str()).collect()
+            }
+            _ => return false,
+        };
+        if names.len() < 2 {
+            return false;
+        }
+        // Android 2.26.43.72 16C.A00 0ba4..0c16 keeps original order
+        // and separately added options. Never renumber a surviving row.
+        let mut seen = BTreeSet::new();
+        for row in self.rows.loaded_rows(None).0 {
+            let Some(name) = row.name.as_deref() else {
+                return false;
+            };
+            if !seen.insert(name) || self.removed.contains(name) {
+                return false;
+            }
+        }
+        let mut kept = names.into_iter().peekable();
+        self.rows.rows.retain(|row| {
+            if row.source != PollOptionSource::Original {
+                return true;
+            }
+            let Some(name) = row.name.as_deref() else {
+                return false;
+            };
+            if kept.next_if_eq(&name).is_some() {
+                return true;
+            }
+            self.removed.insert(name.to_owned());
+            false
+        });
+        kept.next().is_none()
+    }
+}
+
 impl PollResults {
     /// Read an observed tally for a retained Android poll. Missing ballots,
     /// ambiguous rows and unsupported parents return None.
@@ -52,7 +152,7 @@ impl PollResults {
     pub(super) fn for_display(
         tx: &ReadTx<'_>,
         expected: &EventEnvelope,
-    ) -> Result<Option<(Self, PollCheckpoint)>> {
+    ) -> Result<Option<(Self, VisibleBallot)>> {
         Self::load(tx, expected, true)
     }
 
@@ -60,28 +160,36 @@ impl PollResults {
         tx: &ReadTx<'_>,
         expected: &EventEnvelope,
         display: bool,
-    ) -> Result<Option<(Self, PollCheckpoint)>> {
+    ) -> Result<Option<(Self, VisibleBallot)>> {
         let Some(saved) = retained(tx, expected)? else {
             return Ok(None);
         };
         let SyncEvent::NewMessage(m) = &saved.event else {
             return Ok(None);
         };
-        if superseded(tx, &ConsumerId::new("poll-results")?, &saved, &m.key)? {
-            return Ok(None);
-        }
-        let Some(checkpoint) = PollCheckpoint::ballot_rows(tx, m)? else {
+        let Some(ballot) = VisibleBallot::load(tx, &saved, &ConsumerId::new("poll-results")?)?
+        else {
             return Ok(None);
         };
         let observed = match &m.key.chat {
-            ChatId::Direct(_) => {
-                DirectPollTally::read(tx, &m.key.chat, m.key.direction, &m.key.id)?
-                    .map(|t| (t.voters, t.counts))
-            }
+            ChatId::Direct(_) => DirectPollTally::visible(
+                tx,
+                &m.key.chat,
+                m.key.direction,
+                &m.key.id,
+                &ballot.removed,
+            )?
+            .map(|t| (t.voters, t.counts)),
             ChatId::Group(_)
                 if m.key.direction == Direction::Incoming && m.key.sender.is_some() =>
             {
-                GroupPollTally::read(tx, &m.key)?.map(|t| (t.voters, t.counts))
+                let mut tally = GroupPollTally::read(tx, &m.key)?;
+                if let Some(t) = &mut tally
+                    && !t.restrict(tx, &m.key, &ballot.removed)?
+                {
+                    return Ok(None);
+                }
+                tally.map(|t| (t.voters, t.counts))
             }
             _ => return Ok(None),
         };
@@ -92,7 +200,7 @@ impl PollResults {
             None if display => (0, BTreeMap::new()),
             None => return Ok(None),
         };
-        Ok(Self::project(&checkpoint, voters, counts).map(|results| (results, checkpoint)))
+        Ok(Self::project(&ballot.rows, voters, counts).map(|results| (results, ballot)))
     }
 
     fn project(
@@ -100,7 +208,7 @@ impl PollResults {
         voters: usize,
         mut counts: BTreeMap<String, usize>,
     ) -> Option<Self> {
-        let mut seen = std::collections::BTreeSet::new();
+        let mut seen = BTreeSet::new();
         let mut rows = Vec::new();
         // Dpl.A0H 009e..00d2 takes the maximum over 18c.A0A.
         let mut maximum = 0;
@@ -175,4 +283,61 @@ fn poll_progress_uses_peak_and_rejects_ambiguous_labels() {
     assert!(PollResults::project(&checkpoint, 1, BTreeMap::from([("stale".into(), 1)])).is_none());
     checkpoint.rows[3].name = Some("A".into());
     assert!(PollResults::project(&checkpoint, 6, counts).is_none());
+}
+
+#[test]
+fn poll_edit_preserves_added_rows_and_rejects_restoration() {
+    use crate::model::{
+        message::MessageContent,
+        poll_results::{AndroidPoll, AndroidPollOption, PollOptionSource},
+    };
+    let poll = AndroidPoll {
+        version: 6,
+        name: "Q".into(),
+        options: ["A", "B", "C", "D"]
+            .into_iter()
+            .map(|name| AndroidPollOption {
+                name: name.into(),
+                hash: None,
+                correct: false,
+            })
+            .collect(),
+        selectable_count: 1,
+        quiz: false,
+        images: false,
+        end_time_ms: Some(100),
+        hide_participant_name: None,
+        allow_add_option: Some(true),
+    };
+    let mut rows = PollCheckpoint::originals(&poll);
+    rows.rows[3].source = PollOptionSource::Added(10);
+    let mut original = poll;
+    original.options.pop();
+    let content = |poll| MessageContent::AndroidPoll {
+        poll: Box::new(poll),
+        quoted: None,
+    };
+    let mut changed = original.clone();
+    changed.options.remove(1);
+    let original = content(original);
+    let mut ballot = VisibleBallot {
+        rows,
+        removed: BTreeSet::new(),
+    };
+    let mut late = changed.clone();
+    late.end_time_ms = Some(101);
+    assert!(!ballot.apply(&original, &content(late)));
+    assert!(ballot.apply(&original, &content(changed)));
+    assert_eq!(
+        ballot
+            .rows
+            .loaded_rows(None)
+            .0
+            .iter()
+            .map(|r| r.id)
+            .collect::<Vec<_>>(),
+        [1, 3, 4]
+    );
+    assert!(ballot.removed.contains("B"));
+    assert!(!ballot.apply(&original, &original));
 }

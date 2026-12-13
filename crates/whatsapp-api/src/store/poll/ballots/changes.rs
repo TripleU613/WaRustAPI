@@ -14,7 +14,7 @@ use crate::{
 use std::collections::BTreeSet;
 
 type Members = BTreeSet<ContactId>;
-fn members(scope: &[u8], label: &str) -> Result<Vec<u8>> {
+pub(super) fn members(scope: &[u8], label: &str) -> Result<Vec<u8>> {
     to_json(&("group-option-voters-v1", scope, label))
 }
 fn save(tx: &mut WriteTx<'_>, k: &[u8], set: &Members) -> Result<()> {

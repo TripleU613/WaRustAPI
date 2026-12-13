@@ -82,7 +82,7 @@ impl PollDisplayRow {
     /// choices in the same transaction. Until a ballot is recorded, visible
     /// options show local zeros. Newsletter ingestion is separate.
     pub fn read(tx: &ReadTx<'_>, expected: &EventEnvelope) -> Result<Option<Vec<Self>>> {
-        let Some((results, checkpoint)) = PollResults::for_display(tx, expected)? else {
+        let Some((results, ballot)) = PollResults::for_display(tx, expected)? else {
             return Ok(None);
         };
         let SyncEvent::NewMessage(m) = &expected.event else {
@@ -119,7 +119,8 @@ impl PollDisplayRow {
         {
             // The tally projection already checked exact label uniqueness.
             // Never expose a partial selection if a chosen label went missing.
-            for (row, option) in rows.iter_mut().zip(checkpoint.loaded_rows(None).0) {
+            selected.retain(|name| !ballot.removed.contains(name));
+            for (row, option) in rows.iter_mut().zip(ballot.rows.loaded_rows(None).0) {
                 row.checked = option.name.as_ref().map(|name| selected.remove(name));
             }
             if !selected.is_empty() {
