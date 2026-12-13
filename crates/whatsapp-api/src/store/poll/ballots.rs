@@ -203,12 +203,25 @@ impl GroupPollTally {
             .checked_sub(usize::from(!old.is_empty()))
             .and_then(|n| n.checked_add(usize::from(!next.selected.is_empty())))
             .ok_or_else(invalid)?;
+        changes::index(tx, &scope, by, &old, &next.selected)?;
         // Keep the timestamp even for an empty ballot so older votes stay stale.
         tx.put_json(Table::Inbox, &voter, 1, &next)?;
         tx.put_json(Table::Inbox, &scope, 1, &totals)
     }
 }
 
+#[cfg(all(
+    feature = "experimental-signal-crypto",
+    feature = "experimental-noise",
+    feature = "experimental-transport"
+))]
+mod changes;
+#[cfg(all(
+    feature = "experimental-signal-crypto",
+    feature = "experimental-noise",
+    feature = "experimental-transport"
+))]
+pub(super) use changes::change_option;
 #[cfg(all(
     feature = "experimental-signal-crypto",
     feature = "experimental-noise",

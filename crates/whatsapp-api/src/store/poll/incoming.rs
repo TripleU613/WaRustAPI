@@ -185,6 +185,17 @@ impl IncomingPollOption<'_> {
                     {
                         return Err(invalid());
                     }
+                    #[cfg(all(
+                        feature = "experimental-signal-crypto",
+                        feature = "experimental-noise",
+                        feature = "experimental-transport"
+                    ))]
+                    if chat.is_none() {
+                        let prior = poll.rows[i].name.as_deref().ok_or_else(invalid)?;
+                        let replacement =
+                            matches!(decision, ReplaceDuplicate(_)).then_some(p.name.as_str());
+                        super::ballots::change_option(tx, &expected.chat, p, prior, replacement)?;
+                    }
                     if matches!(decision, ReplaceDuplicate(_)) {
                         // 16P.A0E updates by _id. Existing votes retain their target.
                         row.id = old;

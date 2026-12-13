@@ -840,6 +840,51 @@ mod tests {
             .unwrap();
         assert_eq!(tally(&db, 0).counts["unknown"], 1);
         assert_eq!(tally(&db, 1).counts["A"], 1);
+        db.write(|tx| cast(tx, 18, &voter, 12, Some("unknown")))
+            .unwrap();
+        assert_eq!(tally(&db, 0).counts["unknown"], 2);
+        let add = |tx: &mut WriteTx<'_>, id: &str, label: &str, t: &str| -> Result<()> {
+            let mut body = Envelope::decode(response(false, Some(OTHER)).as_slice()).unwrap();
+            body.addition
+                .as_mut()
+                .unwrap()
+                .choice
+                .as_mut()
+                .unwrap()
+                .name = label.into();
+            let n = late_node.clone().attr("id", id).attr("t", t);
+            assert!(publish(tx, id.as_bytes(), &n, &body.encode_to_vec())?);
+            Ok(())
+        };
+        let aborted: Result<()> = db.write(|tx| {
+            add(tx, "EARLY", " unknown ", "122")?;
+            Err(crate::Error::Cancelled)
+        });
+        assert!(aborted.is_err());
+        assert_eq!(tally(&db, 0).counts["unknown"], 2);
+        db.write(|tx| add(tx, "EARLY", " unknown ", "122")).unwrap();
+        let result = tally(&db, 0);
+        assert_eq!(result.counts.len(), 1);
+        assert_eq!(result.counts[" unknown "], 2);
+        db.write(|tx| {
+            for i in 0..9 {
+                let id = format!("fill-{i}");
+                add(tx, &id, &id, "110")?;
+            }
+            Ok(())
+        })
+        .unwrap();
+        assert_eq!(tally(&db, 0).counts[" unknown "], 2);
+        drop(db);
+        let db = store(&dir);
+        db.write(|tx| add(tx, "WIN", "winner", "109")).unwrap();
+        assert_eq!(tally(&db, 0).voters, 0);
+        assert!(tally(&db, 0).counts.is_empty());
+        assert_eq!(tally(&db, 1).counts["A"], 1);
+        db.write(|tx| cast(tx, 19, &voter, 11, Some("A"))).unwrap();
+        assert_eq!(tally(&db, 0).voters, 0);
+        db.write(|tx| cast(tx, 20, &voter, 13, Some("A"))).unwrap();
+        assert_eq!(tally(&db, 0).counts["A"], 1);
     }
 
     #[test]
@@ -1067,6 +1112,31 @@ mod tests {
             .unwrap()
             .unwrap();
         assert_eq!(tally.counts[" C "], 2);
+        let mut earlier = Envelope::decode(response(true, None).as_slice()).unwrap();
+        earlier
+            .addition
+            .as_mut()
+            .unwrap()
+            .choice
+            .as_mut()
+            .unwrap()
+            .name = "C".into();
+        let n = node().attr("id", "EARLY").attr("t", "122");
+        db.write(|tx| publish(tx, b"early", &n, &earlier.encode_to_vec()))
+            .unwrap();
+        let changed = db
+            .read(|tx| {
+                DirectPollTally::read(
+                    tx,
+                    &received.key.chat,
+                    Direction::Incoming,
+                    &received.key.id,
+                )
+            })
+            .unwrap()
+            .unwrap();
+        assert_eq!(changed.counts.len(), 1);
+        assert_eq!(changed.counts["C"], 2);
     }
 
     #[test]

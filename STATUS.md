@@ -1,3 +1,5 @@
+**Poll option changes (2026-12-13, offline).** Direct and group ballots now follow a winning duplicate label and lose selections on displaced choices. Older unindexed group votes require retained voter evidence. [Evidence](docs/protocol/poll-votes.md#option-replacement-and-displacement)
+
 **Disconnected poll cleanup (2026-12-13, offline).** The comparison actor can run a missed cleanup while disconnected, without opening a connection. Shutdown ends the timer. [Evidence](docs/protocol/poll-votes.md#disconnected-cleanup)
 
 **Pending vote schedule (2026-12-13, offline).** Activated listeners check daily cleanup at startup and during maintenance. Account ownership, local midnight, a six-hour guard and the saved delay control admission. [Evidence](docs/protocol/poll-votes.md#daily-cleanup-schedule)

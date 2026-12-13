@@ -275,7 +275,7 @@ The checkpoint key binds account generation, chat, creator and poll ID.
 
 **Offline tested** a direct text vote after store reopen counts the exact
 label with surrounding spaces. Its trimmed spelling and opaque hash stay
-unresolved. See [pending ballots](#pending-ballots) for late arrivals. **Unknown** live behavior and correction of existing totals after eviction.
+unresolved. See [pending ballots](#pending-ballots) for late arrivals. See [option changes](#option-replacement-and-displacement) for local eviction behavior. **Unknown** live behavior.
 
 ## Selection validation
 
@@ -446,3 +446,30 @@ reply. At 899 seconds no run has completed. At 900 seconds the completion
 marker appears without a worker launch. Deadline tests cover stale,
 near-future and distant saved times. **Unknown** alarm delivery by the
 Android OS while the application process is absent and live behavior.
+
+## Option replacement and displacement
+
+**Confirmed** Android 2.26.43.72 [FZp.CwC](apk/2.26.43.72-poll-conflicts/insert-option.txt)
+03e4 calls [16P.A0E](apk/2.26.43.72-poll-option-writes/replace-option.txt)
+to change the name, digest and contributor on the existing row ID.
+At 0454 the displacement branch instead reaches
+[16P.A01](apk/2.26.43.72-poll-option-writes/delete-option.txt)
+through 16P.A0D. It removes selected and delivered references before
+deleting the option (0038..009c).
+
+**Inferred Rust mapping** an earlier duplicate can change the exact spelling
+of an added label. Existing votes follow that row to its winning spelling.
+Displacement removes just that selection and preserves the ballot timestamp.
+Only a ballot losing its final choice leaves the voter count. The change
+commits with the received option, before pending selections are resolved.
+
+Group votes maintain an encrypted per-option voter index. When a legacy
+index is incomplete, retained journal pages supply candidate contacts.
+Only their current stored ballots establish which labels they selected.
+**Unknown** voters missing from both the index and retained history.
+Their prior aggregate contributions can remain stale after a change.
+
+**Offline tests** direct peer and synchronized selections, two group voters,
+same-ID parent isolation, rollback, reopening, loss of the final choice,
+stale vote suppression and recovery of a multi-choice legacy ballot.
+Live client behavior remains unverified.
