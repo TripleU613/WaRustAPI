@@ -1,3 +1,5 @@
+**Poll editor after revisions (2026-12-13, offline).** [Removal controls and creator checks](docs/protocol/poll-add.md#controls-after-edits) now use surviving choices and preserve existing addition IDs.
+
 **Edited poll results (2026-12-13, offline).** [Results, display and drafts](docs/protocol/poll-votes.md#results-after-edits) now retain surviving IDs and count only voters with visible selections.
 
 **Own vote rechecks (2026-12-13, offline).** Direct votes on synchronized and locally created polls now [recheck the ballot and chat before writing](docs/protocol/own-device-vote.md#rechecking-own-ballots-before-writing). Older prepared own votes without a digest remain blocked.

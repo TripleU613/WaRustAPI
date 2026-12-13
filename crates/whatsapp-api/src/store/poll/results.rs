@@ -59,6 +59,18 @@ impl VisibleBallot {
         let Some(rows) = PollCheckpoint::ballot_rows(tx, m)? else {
             return Ok(None);
         };
+        Self::replay(tx, saved, consumer, rows)
+    }
+
+    pub(super) fn replay(
+        tx: &ReadTx<'_>,
+        saved: &EventEnvelope,
+        consumer: &ConsumerId,
+        rows: PollCheckpoint,
+    ) -> Result<Option<Self>> {
+        let SyncEvent::NewMessage(m) = &saved.event else {
+            return Ok(None);
+        };
         let mut current = Self {
             rows,
             removed: BTreeSet::new(),

@@ -471,8 +471,8 @@ that poll's originals before applying the retention rules.
 **Inferred local binding.** PollCheckpoint::check_journal_edit re-reads an
 expected event in a single read transaction and compares the entire envelope.
 It checks account, generation, direction, chat and message identity. It scans
-later rows in pages of 128 for a replacement creation, edit, deletion, revoke
-or chat clear. It rejects stale selections. A trimmed cursor propagates the
+later rows in pages of 128. It applies [supported edits](#controls-after-edits)
+and rejects replacement creations, deletion, revocation and chat clearing. A trimmed cursor propagates the
 store error. Vote updates do not supersede a creation.
 
 For addable polls the current login checkpoint supplies the account's phone
@@ -732,3 +732,23 @@ encodes the retained digest for sorting. Exclusions affect removable IDs only.
 
 **Unknown.** Android alias resolution for older phone-keyed pending rows and
 subsequent screen-specific ordering have no live comparison.
+
+### Controls after edits
+
+**Confirmed, Android 2.26.43.72.** [16C.A00](apk/2.26.43.72-poll-edit-time/poll-edit-manager.txt)
+0ba4..0c16 keeps surviving originals and separately added choices.
+[EYm.A00](apk/2.26.43.72-poll-creator-edit/rules.txt) 018c..0202 walks
+originals in order. [DGm.A03](apk/2.26.43.72-poll-controls/) 00b2..011e
+counts the remaining editor rows after exclusions.
+
+**Inferred Rust mapping.** The creator check and removal controls now
+share the [results replay](poll-votes.md#results-after-edits). The saved
+creation still identifies the poll. Replay filters an in-memory copy of
+the rows, so a later creator edit cannot restore a removed choice. The
+editor minimum applies after replay and caller exclusions. Option proposal
+saving and acknowledgement still reject an edited parent.
+
+**Verified offline.** The creator fixture reopens an addable poll after
+a journal page boundary and an edit. Original IDs 2 and 3 and an accepted
+addition remain. Excluding one of those three disables further removal.
+Deletion invalidates both readers. **Unknown** live editor behavior.

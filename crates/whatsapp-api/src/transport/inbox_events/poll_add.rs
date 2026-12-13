@@ -1859,7 +1859,7 @@ mod tests {
         let db = store(&dir);
         let me = Jid::parse(OTHER).unwrap();
         let peer = Jid::parse(PEER).unwrap();
-        let creation = parent();
+        let creation = poll(b"\x1a\x03\x0a\x01D\x58\x01");
         let key = format!("received-own:{PEER}:EVENT");
         let mut sent = Vec::new();
         prost::encoding::string::encode(1, &PEER.to_owned(), &mut sent);
@@ -1983,8 +1983,54 @@ mod tests {
         })
         .unwrap();
         assert_eq!(check(&db, &header), Allowed);
+        let mut replacement = m.content.clone();
+        let MessageContent::AndroidPoll { poll, .. } = &mut replacement else {
+            panic!()
+        };
+        let removed = poll.options.remove(0);
+        poll.name = "updated".into();
+        db.append_event(SyncEvent::MessageUpdated(
+            crate::model::message::MessageUpdate {
+                key: m.key.clone(),
+                server_timestamp: None,
+                change: crate::model::message::MessageChange::Edited(Box::new(replacement)),
+            },
+        ))
+        .unwrap();
+        drop(db);
+        let db = store(&dir);
+        assert_eq!(check(&db, &header), Allowed);
+        assert_eq!(
+            db.read(|tx| PollCheckpoint::check_journal_edit(tx, &header, &[removed], 0))
+                .unwrap(),
+            Refused(PollEditError::InvalidOrder)
+        );
+        use crate::store::poll::{PollControlRules, PollControls};
+        let controls = |excluded: &[i64]| {
+            db.read(|tx| {
+                PollControls::read(
+                    tx,
+                    &header,
+                    PollControlRules {
+                        creator_original: true,
+                        creator_addition: true,
+                        edit_originals: true,
+                        ..Default::default()
+                    },
+                    excluded,
+                )
+            })
+            .unwrap()
+        };
+        let visible = controls(&[]).unwrap();
+        assert_eq!(&visible.visible[..2], &[2, 3]);
+        assert_eq!(visible.visible.len(), 3);
+        assert!(visible.any_addition);
+        assert_eq!(visible.visible, visible.removable);
+        assert!(controls(&[2]).unwrap().removable.is_empty());
         db.append_event(SyncEvent::MessageDeleted(m.key.clone()))
             .unwrap();
+        assert!(controls(&[]).is_none());
         assert_eq!(prepare(&db, &header, "D"), Proposal::Stale);
         assert_eq!(check(&db, &header), Stale);
     }

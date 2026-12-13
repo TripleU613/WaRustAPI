@@ -49,25 +49,53 @@ impl PollCheckpoint {
         if m.key.direction != Direction::Outgoing {
             return Ok(Refused(PollEditError::NotCreator));
         }
-        let addable = match &m.content {
-            MessageContent::AndroidPoll { poll, .. } => poll.allow_add_option == Some(true),
-            MessageContent::Poll { .. } => false,
+        let checkpoint = match &m.content {
+            MessageContent::AndroidPoll { poll, .. } => {
+                let rows = if poll.allow_add_option == Some(true) {
+                    let Creator::Known(_, rows) = creator_rows(tx, &m.key)? else {
+                        return Ok(UnresolvedCreator);
+                    };
+                    rows
+                } else {
+                    None
+                };
+                let current = rows.unwrap_or_else(|| Self::originals(poll));
+                if !current.matches_originals(poll) {
+                    return Ok(Refused(PollEditError::SnapshotMismatch));
+                }
+                current
+            }
+            MessageContent::Poll { .. } => {
+                let Some(rows) = Self::ballot_rows(tx, m)? else {
+                    return Ok(Stale);
+                };
+                rows
+            }
             _ => return Ok(Refused(PollEditError::NotPoll)),
         };
-        if superseded(tx, &ConsumerId::new("poll-edit-check")?, &saved, &m.key)? {
+        let Some(current) = super::results::VisibleBallot::replay(
+            tx,
+            &saved,
+            &ConsumerId::new("poll-edit-check")?,
+            checkpoint,
+        )?
+        else {
             return Ok(Stale);
-        }
-        let checkpoint = if addable {
-            let Creator::Known(_, rows) = creator_rows(tx, &m.key)? else {
-                return Ok(UnresolvedCreator);
-            };
-            rows
-        } else {
-            None
         };
-        let snapshot = checkpoint.as_ref().map(Self::snapshot);
+        // EYm.A00 018c..0202 walks the remaining originals. Pair the
+        // projected labels with their original IDs and all accepted additions.
+        let mut parent = m.clone();
+        match &mut parent.content {
+            MessageContent::AndroidPoll { poll, .. } => {
+                poll.options.retain(|o| !current.removed.contains(&o.name))
+            }
+            MessageContent::Poll { options, .. } => {
+                options.retain(|name| !current.removed.contains(name))
+            }
+            _ => return Ok(Stale),
+        }
         Ok(
-            match m.check_poll_edit(snapshot.as_ref(), kept, new_additions) {
+            match parent.check_poll_edit(Some(&current.rows.snapshot()), kept, new_additions) {
                 Ok(()) => Allowed,
                 Err(e) => Refused(e),
             },

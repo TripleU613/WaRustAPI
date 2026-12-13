@@ -1,7 +1,7 @@
 //! Android 2.26.43.72 Eeb option rules and DGm.A03 row controls.
 use super::{
     PollCheckpoint,
-    edit::{Creator, creator_rows, retained, superseded},
+    edit::{Creator, creator_rows, retained},
 };
 use crate::{
     Result,
@@ -122,9 +122,6 @@ impl PollControls {
         let MessageContent::AndroidPoll { poll, .. } = &m.content else {
             return Ok(None);
         };
-        if superseded(tx, &ConsumerId::new("poll-controls")?, &saved, &m.key)? {
-            return Ok(None);
-        }
         let Creator::Known(_, current) = creator_rows(tx, &m.key)? else {
             return Ok(None);
         };
@@ -132,6 +129,15 @@ impl PollControls {
         if !checkpoint.matches_originals(poll) {
             return Ok(None);
         }
+        let Some(current) = super::results::VisibleBallot::replay(
+            tx,
+            &saved,
+            &ConsumerId::new("poll-controls")?,
+            checkpoint,
+        )?
+        else {
+            return Ok(None);
+        };
         let contributor = if let Some(contact) = own_lid(tx)? {
             let key = to_json(&("poll-contributor-v1", tx.generation(), contact))?;
             tx.get_json::<i64>(Table::Inbox, &key, 1)?
@@ -140,7 +146,7 @@ impl PollControls {
             None
         };
         Ok(Some(Self::project(
-            &checkpoint,
+            &current.rows,
             poll,
             m.key.direction == Direction::Outgoing,
             contributor,
