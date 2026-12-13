@@ -972,7 +972,10 @@ fn quote_for(
         let key = format!("received:{}:{id}", peer.to_non_ad());
         let saved: Option<serde_json::Value> =
             store.read(|tx| tx.get_json(Table::Checkpoints, key.as_bytes(), 1))?;
+        // Only inbox's decrypted checkpoint publishes a message body.
+        // A terminal marker takes precedence over any stale protobuf.
         let quoted = saved
+            .filter(|s| s["status"] == "decrypted")
             .and_then(|s| serde_json::from_value::<Vec<u8>>(s["protobuf"].clone()).ok())
             .map(|plain| super::quotes::saved_quote(&plain))
             .unwrap_or_else(|| super::quotes::conversation(""));
@@ -5240,6 +5243,56 @@ mod quote_scope_tests {
         store::{MasterKey, OpenOptions, StaticKeySource},
     };
     #[test]
+    fn direct_quote_requires_a_decrypted_parent_even_when_bytes_remain() {
+        let dir = tempfile::tempdir().unwrap();
+        let store = ProtocolStore::open(OpenOptions {
+            path: dir.path().join("media-quote.redb"),
+            account_id: AccountId::new("fixture").unwrap(),
+            key_source: std::sync::Arc::new(StaticKeySource::new(MasterKey::from_bytes([6; 32]))),
+            create: true,
+        })
+        .unwrap();
+        let account = AccountRecord {
+            own_jid: Some(Jid::parse("15555550199@s.whatsapp.net").unwrap()),
+            ..Default::default()
+        };
+        let peer = Jid::parse("15555550101@s.whatsapp.net").unwrap();
+
+        let target = MessageRef {
+            key: MessageKey {
+                chat: ChatId::from_jid(&peer).unwrap(),
+                direction: Direction::Incoming,
+                sender: None,
+                id: MessageId::new("PREVIEW").unwrap(),
+            },
+        };
+        let checkpoint = format!("received:{peer}:PREVIEW");
+        let raw = super::super::quotes::conversation("private parent");
+        let empty = super::super::quotes::conversation("");
+        for status in [Some("decrypted"), Some("consumed"), Some("unknown"), None] {
+            let mut row = serde_json::json!({"protobuf":raw});
+            if let Some(value) = status {
+                row["status"] = value.into();
+            }
+            store
+                .write(|tx| tx.put_json(Table::Checkpoints, checkpoint.as_bytes(), 1, &row))
+                .unwrap();
+            let reply = reply_payload_for(&store, &account, &peer, &target, "ok").unwrap();
+            let decoded = super::super::quotes::decode(&reply).unwrap();
+            assert_eq!(decoded.stanza_id.as_deref(), Some("PREVIEW"));
+            let expected = if status == Some("decrypted") {
+                &raw
+            } else {
+                &empty
+            };
+            assert_eq!(decoded.quoted.as_ref(), Some(expected), "{status:?}");
+            let after: Option<serde_json::Value> = store
+                .read(|tx| tx.get_json(Table::Checkpoints, checkpoint.as_bytes(), 1))
+                .unwrap();
+            assert_eq!(after, Some(row));
+        }
+    }
+    #[test]
     fn saved_media_replies_keep_display_bytes_and_leave_the_checkpoint_intact() {
         use prost::encoding::bytes::encode;
         let dir = tempfile::tempdir().unwrap();
@@ -5278,7 +5331,7 @@ mod quote_scope_tests {
             encode(kind, &body, &mut raw);
             encode(35, &b"SECRET".to_vec(), &mut raw);
             let checkpoint = format!("received:{peer}:{id}");
-            let row = serde_json::json!({"protobuf":raw});
+            let row = serde_json::json!({"status":"decrypted","protobuf":raw});
             store
                 .write(|tx| tx.put_json(Table::Checkpoints, checkpoint.as_bytes(), 1, &row))
                 .unwrap();

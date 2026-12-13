@@ -224,3 +224,20 @@ join links and invitation cover handle, retaining display fields. Apply
 ordinary location checks to the nested event location. Tests check field
 selection, repeated cleanup and live location suppression. **Unknown**
 whether Android applies equivalent exclusions to these replies.
+
+## Direct preview checkpoint eligibility
+
+**Observed offline.** A synthetic direct checkpoint marked consumed
+but retaining an ordinary text protobuf previously yielded the text in
+a saved reply. This was an inconsistent test row. It does not establish
+that normal view-once consumption leaves readable content.
+
+**Local policy.** Direct incoming previews require an explicit decrypted
+status before parsing the stored protobuf. For consumed, missing or unknown
+status keep the target and use an empty conversation. This matches the
+existing group preview eligibility rule. The encrypted-store regression
+checks the preview and reads back the original record after each case.
+
+**Unknown.** Android's storage policy. The Android 2.26.43.72 FQr.C9P
+[evidence for constructing a snapshot](messaging-transport.md#saved-audio-quote-snapshots)
+describes message construction. Rust checkpoint statuses are local.

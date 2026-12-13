@@ -1,3 +1,5 @@
+**Direct reply eligibility (2026-12-13, offline).** [Saved incoming previews](docs/protocol/quoted-media.md#direct-preview-checkpoint-eligibility) require a decrypted checkpoint. Consumed and unclassified rows retain only the target reference.
+
 **Saved selection previews (2026-12-13, offline).** [Display-only responses](docs/protocol/selection-replies.md#saved-selection-previews) omit action data. Unknown or mixed roots no longer pass through saved reply reconstruction. Call previews omit participant identities. Native display remains unverified.
 
 **Saved polls and cards (2026-12-13, offline).** [Reply cleanup](docs/protocol/quoted-media.md#saved-polls-contact-cards-and-locations) strips poll keys and quiz answers, processes each contact separately and withholds live locations. Order tokens, calendar join links and invitation cover handles are also omitted. Handset behavior remains unknown.
