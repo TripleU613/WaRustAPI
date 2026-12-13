@@ -336,18 +336,12 @@ impl<'a> AlbumView<'a> {
             let MessageContent::Media { reference, .. } = &m.content else {
                 continue;
             };
-            // FZm.CxT, F3O.A02/A04. GIF playback is type 13.
+            if !seen.insert(&m.key.id) {
+                continue;
+            }
             match reference.kind {
-                MediaKind::Image if seen.insert(&m.key.id) => images += 1,
-                MediaKind::Video
-                    if !m
-                        .media_display
-                        .as_ref()
-                        .is_some_and(|d| d.gif_playback == Some(true))
-                        && seen.insert(&m.key.id) =>
-                {
-                    videos += 1
-                }
+                MediaKind::Image => images += 1,
+                MediaKind::Video => videos += 1,
                 _ => continue,
             }
             accepted.push((m, order));
@@ -374,12 +368,22 @@ impl std::fmt::Debug for AlbumView<'_> {
     }
 }
 
-// Only from_journal can establish account, generation and relative cursor order.
 pub(crate) fn belongs(header: &Message, child: &Message, earlier: bool) -> bool {
     let MessageContent::Media { reference, .. } = &child.content else {
         return false;
     };
-    if header.key.id == child.key.id
+    // Android 2.26.43.72 FZm.CxT, F3O.A02/A04. Reject GIF playback
+    // (type 13) before storing a candidate or counting its revocation.
+    let eligible = match reference.kind {
+        MediaKind::Image => true,
+        MediaKind::Video => !child
+            .media_display
+            .as_ref()
+            .is_some_and(|d| d.gif_playback == Some(true)),
+        _ => false,
+    };
+    if !eligible
+        || header.key.id == child.key.id
         || child.ephemerality.view_once
         || child.ephemerality.expiration_seconds.is_some()
     {

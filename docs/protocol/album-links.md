@@ -278,14 +278,20 @@ takes the journal cursor of an album header. AlbumSummary::read scans
 from the beginning in pages of 64 in one snapshot so earlier pending
 children and later edits are both considered. It shares its scan with [image poll inspection](android-polls.md#image-poll-inspection).
 It holds one candidate per linked ID and only its latest edit. Deletion
-or revocation discards both and retains the ID to suppress replays until
+or revocation discards both and retains the ID and removal state until
 the next chat clear. Memory grows with distinct removals and candidates,
 independently of the number of edits to a single member. Trimmed history
 produces a cursor error. A missing, duplicate, removed or ineligible
-header yields null. A visible empty album yields three zero counts.
+header yields null. A visible empty album yields four zero counts.
 
-The result reports visible images, videos and the number of members
-using a replacement caption. Each edited member counts once. Sender
+The result reports visible images, videos, members using a replacement
+caption and distinct revoked members. Each edited member counts once.
+The [Android second list](#revoked-album-members) motivates a separate
+revoked count. The local journal counts a key once only when an eligible
+linked original exists, even when it arrives after a revocation. A replay
+never restores content. Local deletion wins in either order. GIF playback,
+unlinked media and protected children cannot establish membership.
+The first eligible linked child wins if an ineligible row reused its ID. Sender
 declarations, captions, filenames and identifiers stay out of the result.
 The command sends no acknowledgements and leaves consumer cursors alone.
 **Unknown.** These counts cannot establish a remote device's album state.

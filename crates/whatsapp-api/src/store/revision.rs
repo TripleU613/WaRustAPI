@@ -18,6 +18,8 @@ pub struct AlbumSummary {
     pub videos: usize,
     /// Visible members whose caption came from a replacement event.
     pub edited_captions: usize,
+    /// Distinct eligible members revoked and not subsequently deleted locally.
+    pub revoked: usize,
 }
 
 impl AlbumSummary {
@@ -25,13 +27,17 @@ impl AlbumSummary {
     /// Trimmed history returns a cursor error instead of partial counts.
     pub fn read(tx: &ReadTx<'_>, cursor: EventCursor) -> Result<Option<Self>> {
         use crate::model::album::AlbumView;
-        let Some((header, rows)) = attachment_history(tx, cursor, AttachmentKind::Album)? else {
+        let Some((header, rows, revoked)) = attachment_history(tx, cursor, AttachmentKind::Album)?
+        else {
             return Ok(None);
         };
         let Some(members) = AlbumView::current_members(&header, &rows) else {
             return Ok(None);
         };
-        let mut summary = Self::default();
+        let mut summary = Self {
+            revoked,
+            ..Self::default()
+        };
         for member in members {
             if let MessageContent::Media { reference, .. } = &member.content {
                 match reference.kind {
@@ -62,7 +68,7 @@ impl PollImageSummary {
     /// Evaluate the retained image poll and its complete journal in one snapshot.
     pub fn read(tx: &ReadTx<'_>, cursor: EventCursor) -> Result<Option<Self>> {
         use crate::model::poll_results::AndroidPoll;
-        let Some((header, rows)) = attachment_history(tx, cursor, AttachmentKind::Poll)? else {
+        let Some((header, rows, _)) = attachment_history(tx, cursor, AttachmentKind::Poll)? else {
             return Ok(None);
         };
         let Some(slots) = AndroidPoll::images_from_journal(&header, &rows) else {
@@ -89,13 +95,18 @@ enum AttachmentKind {
     Poll,
 }
 
+enum Removal {
+    Deleted,
+    Revoked { linked: bool },
+}
+
 fn attachment_history(
     tx: &ReadTx<'_>,
     cursor: EventCursor,
     kind: AttachmentKind,
-) -> Result<Option<(super::EventEnvelope, Vec<super::EventEnvelope>)>> {
+) -> Result<Option<(super::EventEnvelope, Vec<super::EventEnvelope>, usize)>> {
     use crate::model::album::{belongs, same_author};
-    use std::collections::{HashMap, HashSet};
+    use std::collections::HashMap;
     let reader = ConsumerId::new("attachment-inspection")?;
     let before = cursor
         .0
@@ -128,7 +139,7 @@ fn attachment_history(
         return Ok(None);
     }
     let mut after = EventCursor::START;
-    let mut removed = HashSet::new();
+    let mut removed = HashMap::new();
     let mut children = HashMap::new();
     let mut duplicate = false;
     loop {
@@ -139,7 +150,7 @@ fn attachment_history(
             {
                 continue;
             }
-            let key = match &row.event {
+            let (key, deleted) = match &row.event {
                 SyncEvent::ChatCleared { chat, .. } if chat == &root.key.chat => {
                     if row.cursor >= cursor {
                         return Ok(None);
@@ -164,14 +175,19 @@ fn attachment_history(
                         }
                         _ => false,
                     };
-                    if linked && !removed.contains(&m.key.id) {
+                    if linked && let Some(removal) = removed.get_mut(&m.key.id) {
+                        // A late original confirms membership without restoring content.
+                        if let Removal::Revoked { linked } = removal {
+                            *linked = true;
+                        }
+                    } else if linked {
                         children.entry(m.key.id.clone()).or_insert((row, None));
                     }
                     continue;
                 }
-                SyncEvent::MessageDeleted(key) if same_author(&root.key, key) => key,
+                SyncEvent::MessageDeleted(key) if same_author(&root.key, key) => (key, true),
                 SyncEvent::MessageUpdated(u) if same_author(&root.key, &u.key) => match &u.change {
-                    MessageChange::Revoked { .. } => &u.key,
+                    MessageChange::Revoked { .. } => (&u.key, false),
                     MessageChange::Edited(_) => {
                         if u.key.id == root.key.id && row.cursor > cursor {
                             return Ok(None);
@@ -185,17 +201,23 @@ fn attachment_history(
                 },
                 _ => continue,
             };
-            // Retain only the ID so a removal before a later replay also
-            // suppresses it. Drop any member and its last edit immediately.
-            children.remove(&key.id);
-            removed.insert(key.id.clone());
+            // 18i.A0w distinguishes revoked members. Keep only membership
+            // evidence after removal, never the child or its last caption.
+            let linked = children.remove(&key.id).is_some();
+            if deleted {
+                removed.insert(key.id.clone(), Removal::Deleted);
+            } else {
+                removed
+                    .entry(key.id.clone())
+                    .or_insert(Removal::Revoked { linked });
+            }
         }
         if !batch.has_more {
             break;
         }
         after = batch.ack_cursor;
     }
-    if duplicate || removed.contains(&root.key.id) {
+    if duplicate || removed.contains_key(&root.key.id) {
         return Ok(None);
     }
     // Both projections use the original unsigned cursor for ordering.
@@ -203,7 +225,11 @@ fn attachment_history(
         .into_values()
         .flat_map(|(child, edit)| std::iter::once(child).chain(edit))
         .collect();
-    Ok(Some((header, rows)))
+    let revoked = removed
+        .values()
+        .filter(|r| matches!(r, Removal::Revoked { linked: true }))
+        .count();
+    Ok(Some((header, rows, revoked)))
 }
 
 /// The current display value. Absence of a caption differs from an empty caption.

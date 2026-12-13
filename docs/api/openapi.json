@@ -2587,7 +2587,7 @@
       "x-cli": "events --album-at <CURSOR>",
       "x-transport": ["library", "cli"],
       "x-live": false,
-      "description": "Inspect current album counts across complete retained history in one read snapshot. Scan includes pending children before the header. Never advances the consumer."
+      "description": "Inspect visible and revoked album counts across complete retained history in one read snapshot. Scan includes pending children before the header. Never advances the consumer."
     },
     {
       "symbol": "whatsapp_api::model::album::AlbumView::current_members",
@@ -15374,7 +15374,7 @@
             "name": "album-at",
             "in": "query",
             "schema": {"type": "integer", "minimum": 1},
-            "description": "CLI only. Count visible album members and applied caption replacements at a retained header cursor. Exclusive with other event filters, consumer, limit and acknowledgement. Requires complete journal history."
+            "description": "CLI only. Count visible album members, applied caption replacements and distinct revoked members at a retained header cursor. Exclusive with other event filters, consumer, limit and acknowledgement. Requires complete journal history."
           },
           {
             "name": "revision-at",
@@ -15569,11 +15569,12 @@
             {
               "type": "object",
               "additionalProperties": false,
-              "required": ["images", "videos", "edited_captions"],
+              "required": ["images", "videos", "edited_captions", "revoked"],
               "properties": {
                 "images": {"type": "integer", "minimum": 0},
                 "videos": {"type": "integer", "minimum": 0},
-                "edited_captions": {"type": "integer", "minimum": 0, "description": "Visible members with applied caption replacements, each counted once."}
+                "edited_captions": {"type": "integer", "minimum": 0, "description": "Visible members with applied caption replacements, each counted once."},
+                "revoked": {"type": "integer", "minimum": 0, "description": "Distinct revoked members with an eligible original and no local deletion."}
               }
             }
           ]

@@ -976,7 +976,7 @@ enum Cmd {
         /// Count image poll options, matched slots and distinct attachments without reading media or acknowledging events.
         #[arg(long, value_parser = clap::value_parser!(u64).range(1..), conflicts_with_all = ["album_at","revision_at","summary","ack","consumer","limit","call_history","matched_calls","quoted_calls","recent_statuses"])]
         poll_images_at: Option<u64>,
-        /// Count current images, videos and edited captions at an album header cursor. Requires complete journal history. No content or acknowledgement.
+        /// Count visible images, videos, edited captions and revoked members at an album header cursor. Requires complete journal history. No content or acknowledgement.
         #[arg(long, value_parser = clap::value_parser!(u64).range(1..), conflicts_with_all = ["revision_at","summary","ack","consumer","limit","call_history","matched_calls","quoted_calls","recent_statuses"])]
         album_at: Option<u64>,
         /// Inspect accepted text, caption or poll question edits from a retained NewMessage cursor through the journal head. No message content or acknowledgement.
@@ -3292,8 +3292,8 @@ async fn run(cli: Cli) -> Result<(), Error> {
                     );
                 } else if let Some(summary) = result {
                     println!(
-                        "{} images, {} videos, {} edited captions",
-                        summary.images, summary.videos, summary.edited_captions
+                        "{} images, {} videos, {} edited captions, {} revoked",
+                        summary.images, summary.videos, summary.edited_captions, summary.revoked
                     );
                 } else {
                     println!("No displayable album");

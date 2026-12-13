@@ -341,6 +341,13 @@ fn album_cli_counts_late_and_edited_members_across_pages_without_content() {
     let mut movie = parent();
     movie.key.id = MessageId::new("MOVIE").unwrap();
     movie.content = media(MediaKind::Video, true, "private-video");
+    // An earlier GIF must not consume the video's candidate slot.
+    let mut gif = movie.clone();
+    gif.media_display = Some(Box::new(whatsapp_api::model::message::MediaDisplay {
+        gif_playback: Some(true),
+        ..Default::default()
+    }));
+    db.append_event(SyncEvent::NewMessage(gif.clone())).unwrap();
     db.append_event(SyncEvent::NewMessage(movie.clone()))
         .unwrap();
     for i in 0..65 {
@@ -380,14 +387,56 @@ fn album_cli_counts_late_and_edited_members_across_pages_without_content() {
     };
     assert_eq!(
         inspect(),
-        serde_json::json!({"images":1,"videos":1,"edited_captions":1})
+        serde_json::json!({"images":1,"videos":1,"edited_captions":1,"revoked":0})
+    );
+    let revoke = |key: &MessageKey| {
+        SyncEvent::MessageUpdated(MessageUpdate {
+            key: key.clone(),
+            server_timestamp: None,
+            change: MessageChange::Revoked {
+                by: whatsapp_api::model::ids::DeviceAddress::from_jid(key.chat.jid()).unwrap(),
+            },
+        })
+    };
+    let db = open(false);
+    let mut absent = movie.key.clone();
+    absent.id = MessageId::new("MISSING").unwrap();
+    gif.key.id = MessageId::new("GIF").unwrap();
+    db.append_event(SyncEvent::NewMessage(gif.clone())).unwrap();
+    db.append_event(revoke(&gif.key)).unwrap();
+    let mut protected = movie.clone();
+    protected.ephemerality.view_once = true;
+    protected.key.id = MessageId::new("PROTECTED").unwrap();
+    db.append_event(SyncEvent::NewMessage(protected.clone()))
+        .unwrap();
+    db.append_event(revoke(&protected.key)).unwrap();
+    db.append_event(revoke(&absent)).unwrap();
+    db.append_event(revoke(&movie.key)).unwrap();
+    db.append_event(revoke(&movie.key)).unwrap();
+    db.append_event(SyncEvent::NewMessage(movie.clone()))
+        .unwrap();
+    drop(db);
+    assert_eq!(
+        inspect(),
+        serde_json::json!({"images":1,"videos":0,"edited_captions":1,"revoked":1})
     );
     open(false)
-        .append_event(SyncEvent::MessageDeleted(movie.key))
+        .append_event(SyncEvent::MessageDeleted(movie.key.clone()))
         .unwrap();
     assert_eq!(
         inspect(),
-        serde_json::json!({"images":1,"videos":0,"edited_captions":1})
+        serde_json::json!({"images":1,"videos":0,"edited_captions":1,"revoked":0})
+    );
+    let db = open(false);
+    let mut late = movie.clone();
+    late.key = absent;
+    db.append_event(SyncEvent::NewMessage(late)).unwrap();
+    db.append_event(revoke(&movie.key)).unwrap();
+    db.append_event(revoke(&early.key)).unwrap();
+    drop(db);
+    assert_eq!(
+        inspect(),
+        serde_json::json!({"images":0,"videos":0,"edited_captions":0,"revoked":2})
     );
     let end = open(false)
         .append_event(SyncEvent::ChatCleared {

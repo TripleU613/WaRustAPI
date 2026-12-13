@@ -1,3 +1,5 @@
+**Revoked album counts (2026-12-13, offline).** [Album inspection](docs/protocol/album-links.md#local-album-inspection) now reports distinct revoked members with an eligible original. Local deletion suppresses the count. This is a retained journal view only.
+
 **Album observer callbacks (2026-12-13, offline).** [Commit and refresh](docs/protocol/album-links.md#album-observer-callbacks) model two per-chat count lists and parent notification decisions. Live scheduling and observer execution remain unverified.
 
 **Album reload (2026-12-13, offline).** [AlbumState::reload_members](docs/protocol/album-links.md#reloading-album-members) replaces both member lists after a successful read, preserving counters. SQL ties and live scheduling remain unverified.
