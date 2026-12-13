@@ -506,7 +506,7 @@ impl WhatsAppClient {
         Err(Error::unsupported(Capability::Media, "unreachable"))
     }
 
-    /// List account-bound ordinary image/voice-note references without network
+    /// List account-bound ordinary attachment references without network
     /// access. Requires explicit comparison-client configuration. View-once
     /// attachments never enter this replayable/exportable API.
     #[cfg(feature = "comparison-client")]
@@ -520,6 +520,26 @@ impl WhatsAppClient {
         self.inner
             .store
             .run_blocking(crate::transport::media::references)
+            .await
+    }
+
+    /// Read an ordinary audio file or voice note's bounded waveform locally.
+    /// Returns None when the sender supplied no usable waveform.
+    #[cfg(feature = "comparison-client")]
+    pub async fn audio_waveform(
+        &self,
+        reference: &crate::model::message::MediaReference,
+    ) -> Result<Option<zeroize::Zeroizing<Vec<u8>>>> {
+        if self.inner.media_config.is_none() {
+            return Err(Error::unsupported(
+                Capability::Media,
+                "comparison media requires explicit configuration",
+            ));
+        }
+        let reference = reference.clone();
+        self.inner
+            .store
+            .run_blocking(move |store| crate::transport::media::audio_waveform(store, &reference))
             .await
     }
 

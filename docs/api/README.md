@@ -98,7 +98,7 @@ structural checkpoint kinds, any other key prefix counted as `other`),
 `/v1/prekeys`, `/v1/outbox/suspended`, `/v1/actions` (list form only),
 `/v1/identity-conflicts`, `/v1/outbox/group-preparations`,
 `/v1/diagnostics/own-lid`, `/v1/inbox/undecodable`, `/v1/media` (the
-`media-list --json` array: each `{id, kind, bytes}`, where `id` is the SHA-256
+`media-list --json` array: each `{id, kind, bytes}` with optional `audio` or `sticker` metadata, where `id` is the SHA-256
 of the inbox key `received:{chat}:{message id}` and so not guessable from an
 address; no URL, MIME, key or chat) and
 `/v1/outbox/{local_id}/versions` (malformed ID

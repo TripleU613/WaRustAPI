@@ -43,6 +43,23 @@ pub struct MediaEntry {
     /// Declared sticker attributes, omitted when no attributes were supplied.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub sticker: Option<StickerAttributes>,
+    /// Declared audio display metadata, without raw waveform samples.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub audio: Option<AudioAttributes>,
+}
+
+/// Redacted Android audio metadata for ordinary files and voice notes.
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, serde::Serialize)]
+pub struct AudioAttributes {
+    /// Declared duration, independent of decoded playback length.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub seconds: Option<u32>,
+    /// Number of retained waveform bytes (1 through 192).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub waveform_bytes: Option<usize>,
+    /// Nonzero Android ARGB bit pattern.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub background_argb: Option<u32>,
 }
 
 /// Sender declarations only. No frame decoding or classification is implied.
@@ -119,8 +136,42 @@ struct Audio {
     key: Vec<u8>,
     #[prost(bytes = "vec", tag = "8")]
     enc_hash: Vec<u8>,
+    // APK 2.26.43.72 Dhn.dynamicMethod 00ba, presence bits 12 and 13.
+    #[prost(bytes = "vec", tag = "19")]
+    waveform: Vec<u8>,
+    #[prost(fixed32, optional, tag = "20")]
+    background_argb: Option<u32>,
     #[prost(bool, tag = "21")]
     once: bool,
+}
+
+#[derive(Default)]
+struct AudioDisplay {
+    attributes: AudioAttributes,
+    waveform: Option<Zeroizing<Vec<u8>>>,
+}
+
+impl AudioDisplay {
+    fn summary(&self) -> Option<AudioAttributes> {
+        (self.attributes != AudioAttributes::default()).then_some(self.attributes)
+    }
+}
+
+impl Audio {
+    fn display(&mut self) -> AudioDisplay {
+        // Etl.A00 0022..0090, 019a..01a6. The null waveform path jumps
+        // back to the color check. A color alone can create AQa.
+        let bytes = Zeroizing::new(std::mem::take(&mut self.waveform));
+        let waveform = (1..=192).contains(&bytes.len()).then_some(bytes);
+        AudioDisplay {
+            attributes: AudioAttributes {
+                seconds: self.seconds,
+                waveform_bytes: waveform.as_ref().map(|w| w.len()),
+                background_argb: self.background_argb.filter(|v| *v != 0),
+            },
+            waveform,
+        }
+    }
 }
 // APK 2.26.37.71 BZC.dynamicMethod 00de..00ec; names assembled by
 // 6al.A1W and Ayq.A11. Sticker hashes/key use 2/3/4, unlike ImageMessage.
@@ -257,6 +308,7 @@ struct Envelope {
     once_ext: Option<Vec<u8>>,
 }
 struct Descriptor {
+    audio: AudioDisplay,
     sticker: Option<StickerAttributes>,
     kind: MediaKind,
     url: String,
@@ -389,6 +441,7 @@ fn descriptor(bytes: &[u8]) -> Result<Option<Descriptor>> {
             return Ok(None);
         }
         Descriptor {
+            audio: AudioDisplay::default(),
             sticker: None,
             kind: MediaKind::Image,
             url: i.url,
@@ -398,7 +451,7 @@ fn descriptor(bytes: &[u8]) -> Result<Option<Descriptor>> {
             enc_hash: i.enc_hash,
             length: i.length,
         }
-    } else if let Some(a) = e.audio {
+    } else if let Some(mut a) = e.audio {
         // APK 2.26.43.72 FPQ.CR7 excludes view-once. DDS.A07 0144..0162
         // classifies Dhn.ptt=false as ordinary audio, including absent PTT.
         let kind = if a.ptt {
@@ -410,6 +463,7 @@ fn descriptor(bytes: &[u8]) -> Result<Option<Descriptor>> {
             return Ok(None);
         }
         Descriptor {
+            audio: a.display(),
             sticker: None,
             kind,
             url: a.url,
@@ -424,6 +478,7 @@ fn descriptor(bytes: &[u8]) -> Result<Option<Descriptor>> {
             return Ok(None);
         }
         Descriptor {
+            audio: AudioDisplay::default(),
             sticker: None,
             kind: video_kind,
             url: v.url,
@@ -435,6 +490,7 @@ fn descriptor(bytes: &[u8]) -> Result<Option<Descriptor>> {
         }
     } else if let Some(doc) = e.document {
         Descriptor {
+            audio: AudioDisplay::default(),
             sticker: None,
             kind: MediaKind::Document,
             url: doc.url,
@@ -463,6 +519,7 @@ fn descriptor(bytes: &[u8]) -> Result<Option<Descriptor>> {
             audio: s.audio.as_ref().and_then(sticker_audio),
         };
         Descriptor {
+            audio: AudioDisplay::default(),
             sticker: (attributes != StickerAttributes::default()).then_some(attributes),
             kind: MediaKind::Sticker,
             url: s.url,
@@ -562,6 +619,7 @@ pub fn list(store: &ProtocolStore) -> Result<Vec<MediaEntry>> {
             kind: d.kind,
             bytes: d.length,
             sticker: d.sticker,
+            audio: d.audio.summary(),
         })
     })
 }
@@ -785,6 +843,26 @@ pub fn reference_selector(
     store: &ProtocolStore,
     reference: &crate::model::message::MediaReference,
 ) -> Result<String> {
+    validated_reference(store, reference).map(|(id, _)| id)
+}
+
+/// Retrieve sender-supplied waveform bytes locally for an ordinary sealed
+/// audio reference. Rechecks account binding, metadata and expiry. No GET.
+pub fn audio_waveform(
+    store: &ProtocolStore,
+    reference: &crate::model::message::MediaReference,
+) -> Result<Option<Zeroizing<Vec<u8>>>> {
+    let (_, mut d) = validated_reference(store, reference)?;
+    if !matches!(d.kind, MediaKind::Audio | MediaKind::VoiceNote) {
+        return Err(bad("expected ordinary audio"));
+    }
+    Ok(d.audio.waveform.take())
+}
+
+fn validated_reference(
+    store: &ProtocolStore,
+    reference: &crate::model::message::MediaReference,
+) -> Result<(String, Descriptor)> {
     let plain = store.open_media_reference(REFERENCE_BINDING, &reference.sealed)?;
     let id = std::str::from_utf8(&plain).map_err(|_| bad("invalid reference"))?;
     if id.len() != 64 || !id.bytes().all(|b| b.is_ascii_hexdigit()) {
@@ -804,7 +882,7 @@ pub fn reference_selector(
         return Err(bad("reference metadata mismatch"));
     }
     media_url(&d)?;
-    Ok(id.to_owned())
+    Ok((id.to_owned(), d))
 }
 
 /// Export explicitly requested ordinary plaintext to a new private file. Never
@@ -1396,6 +1474,31 @@ mod tests {
     }
 
     #[test]
+    fn audio_display_preserves_independent_color_and_waveform_bounds() {
+        // Dhn.dynamicMethod 00ba: 5 uint32, 19 bytes, 20 fixed32.
+        for n in [0usize, 1, 192, 193] {
+            for color in [None, Some(0u32), Some(0xff123456)] {
+                let mut wire = vec![0x28, 0, 0x9a, 1];
+                prost::encoding::encode_varint(n as u64, &mut wire);
+                wire.extend(vec![0x7f; n]);
+                if let Some(argb) = color {
+                    wire.extend([0xa5, 1]);
+                    wire.extend(argb.to_le_bytes());
+                }
+                let mut a = Audio::decode(wire.as_slice()).unwrap();
+                let display = a.display();
+                let summary = display.summary().unwrap();
+                assert_eq!(summary.seconds, Some(0));
+                assert_eq!(summary.background_argb, color.filter(|v| *v != 0));
+                let expected = matches!(n, 1 | 192).then_some(n);
+                assert_eq!(summary.waveform_bytes, expected);
+                assert_eq!(display.waveform.as_ref().map(|w| w.len()), expected);
+            }
+        }
+        assert!(Audio::default().display().summary().is_none());
+    }
+
+    #[test]
     fn ordinary_audio_without_ptt_keeps_its_own_format_and_key_domain() {
         // Dhn field 6 is absent. The fixture exercises authentication,
         // not playback. Applying the voice-note Opus parser would reject it.
@@ -1492,7 +1595,9 @@ mod tests {
             let cache_key = format!("media-download:{id}");
             let mut envelope = Envelope {
                 audio: Some(Audio {
-                    seconds: None,
+                    seconds: Some(2),
+                    waveform: vec![37, 88, 124],
+                    background_argb: Some(0xff123456),
                     direct_path: String::new(),
                     url: "https://mmg.whatsapp.net/offline-fixture".into(),
                     mime: mime.into(),
@@ -1534,6 +1639,18 @@ mod tests {
                 assert_eq!(reference.kind, crate::model::message::MediaKind::Audio);
                 assert_eq!(reference.mime_type, mime);
                 assert_eq!(reference_selector(&store, &reference).unwrap(), id);
+                let wave = audio_waveform(&store, &reference).unwrap().unwrap();
+                assert_eq!(wave.as_slice(), &[37, 88, 124]);
+                let mut altered = reference.clone();
+                altered.length = None;
+                assert!(audio_waveform(&store, &altered).is_err());
+                let json = serde_json::to_value(list(&store).unwrap()).unwrap();
+                assert_eq!(
+                    json[0]["audio"],
+                    serde_json::json!({
+                        "seconds":2,"waveform_bytes":3,"background_argb":0xff123456u32
+                    })
+                );
                 assert_eq!(&*body, &plain);
             } else {
                 assert!(open(&store, &config, &id).await.is_err(), "{mime}");
@@ -2317,6 +2434,8 @@ mod tests {
         let audio_payload = Envelope {
             audio: Some(Audio {
                 seconds: None,
+                waveform: Vec::new(),
+                background_argb: None,
                 direct_path: String::new(),
                 url: "https://mmg.whatsapp.net/fixture".into(),
                 mime: "audio/ogg; codecs=opus".into(),
@@ -2579,6 +2698,21 @@ mod tests {
             once_ext: None,
         }
         .encode_to_vec();
+        let audio = Envelope {
+            audio: Some(Audio {
+                url: "https://mmg.whatsapp.net/audio-fixture".into(),
+                mime: "audio/ogg; codecs=opus".into(),
+                ptt: true,
+                waveform: vec![12, 34],
+                length: 32,
+                key: vec![1; 32],
+                hash: vec![2; 32],
+                enc_hash: vec![3; 32],
+                ..Default::default()
+            }),
+            ..Default::default()
+        }
+        .encode_to_vec();
         let id = hex::encode(Sha256::digest(b"received:cached-fixture"));
         store
             .write(|tx| {
@@ -2588,6 +2722,12 @@ mod tests {
                     ..Default::default()
                 }
                 .save(tx)?;
+                tx.put_json(
+                    Table::Checkpoints,
+                    b"received:waveform-fixture",
+                    1,
+                    &serde_json::json!({"status":"decrypted","protobuf":audio}),
+                )?;
                 tx.put_json(
                     Table::Checkpoints,
                     b"received:cached-fixture",
@@ -2612,7 +2752,25 @@ mod tests {
             .build()
             .await
             .unwrap();
-        let reference = client.received_media().await.unwrap().pop().unwrap();
+        let refs = client.received_media().await.unwrap();
+        let audio = refs
+            .iter()
+            .find(|r| r.kind == crate::model::message::MediaKind::Audio)
+            .unwrap();
+        assert_eq!(
+            client
+                .audio_waveform(audio)
+                .await
+                .unwrap()
+                .unwrap()
+                .as_slice(),
+            &[12, 34]
+        );
+        let reference = refs
+            .into_iter()
+            .find(|r| r.kind == crate::model::message::MediaKind::Image)
+            .unwrap();
+        assert!(client.audio_waveform(&reference).await.is_err());
         let sink = dir.path().join("download.bin");
         assert_eq!(
             client

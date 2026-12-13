@@ -2150,3 +2150,32 @@ It verifies list kind, sealed reference resolution, cached retrieval and
 refusal without reservations. Separate generated AAC, M4A, AMR, MP3 and
 Opus samples decoded locally through mpv stdin with null audio output.
 No live transfer or audible playback was tested.
+
+## Audio display metadata
+
+**Confirmed static, APK 2.26.43.72.** [Dhn.dynamicMethod](apk/2.26.43.72-media-audio-ingress/audio-descriptor.txt)
+at 00ba and the [field names](apk/2.26.43.72-media-audio-ingress/audio-fields.txt)
+identify seconds (5, uint32), waveform (19, bytes) and backgroundArgb
+(20, fixed32). [Etl.A00](apk/2.26.43.72-media-audio-ingress/audio-projector.txt)
+reads seconds at 01f8. At 0022..005e it checks presence bit 12 and accepts
+1 through 192 waveform bytes. The jumps at 002a, 003a and 004e all reach
+01a0, which sets v4 to null and jumps back to **005e**, the independent
+bit 13 color check. Missing color selects zero at 019a. At 0078..0090
+either a valid waveform or a nonzero color creates AQa. This qualifies
+the earlier ingress note about skipping the optional block. The byte
+limit applies to waveform only. Neither field requires PTT.
+
+**Implemented offline.** The ordinary media list includes optional audio
+metadata with declared seconds, retained waveform length and nonzero
+ARGB as an unsigned bit pattern. An explicit zero duration is preserved.
+The library's WhatsAppClient::audio_waveform returns the original bounded
+bytes in zeroizing memory after checking the sealed reference against the
+current ordinary inbox record. Missing or invalid-length samples yield
+None. No download or persistent sample copy is required. The redacted
+list never includes sample bytes. Sticker sound, view-once and expired
+attachments do not gain access through this method.
+
+The literal Dhn test crosses absent, zero and high-bit colors with 0, 1,
+192 and 193 waveform bytes. Encrypted-store tests cover altered references,
+CLI/HTTP serialization and library access after reopening while disconnected.
+**Unknown live.** No handset waveform or Android drawing result was compared.

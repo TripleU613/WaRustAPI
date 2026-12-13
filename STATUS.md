@@ -1,3 +1,5 @@
+**Audio display metadata (2026-12-12, offline).** Ordinary audio and voice notes now preserve declared seconds, bounded waveform data and independent background color. Only the sealed-reference library lookup returns samples. [Android branch trace and tests](docs/protocol/media-network-outcomes.md#audio-display-metadata).
+
 **Ordinary audio files (2026-12-12, offline).** Non-PTT audio now reaches the media list, authenticated retrieval, playback and private export. Voice notes retain their separate Opus checks. [APK trace and validation](docs/protocol/media-network-outcomes.md#ordinary-audio-files).
 
 **Sound stickers (2026-12-12, offline).** Ordinary WebP sticker listings now include supported embedded sound metadata. Audio playback remains unverified and unimplemented. [APK evidence](docs/protocol/stickers.md#embedded-sound-metadata-2026-12-12).
