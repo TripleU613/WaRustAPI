@@ -26,6 +26,11 @@ fn save(tx: &mut WriteTx<'_>, k: &[u8], set: &Members) -> Result<()> {
     Ok(())
 }
 
+#[cfg(all(
+    feature = "experimental-signal-crypto",
+    feature = "experimental-noise",
+    feature = "experimental-transport"
+))]
 pub(super) fn index(
     tx: &mut WriteTx<'_>,
     scope: &[u8],
@@ -111,8 +116,15 @@ pub(in crate::store::poll) fn change_option(
     if new == Some(old) {
         return Ok(());
     }
-    if matches!(chat, ChatId::Direct(_)) {
-        let k = key(tx.generation(), chat, Direction::Incoming, &p.poll_id)?;
+    if let ChatId::Direct(peer) = chat {
+        // parent::creator resolves direct parents to the peer or our own
+        // identity. An incoming proposal can belong to an outgoing poll.
+        let direction = if &Jid::parse(&p.creator)?.to_non_ad() == peer.jid() {
+            Direction::Incoming
+        } else {
+            Direction::Outgoing
+        };
+        let k = key(tx.generation(), chat, direction, &p.poll_id)?;
         if let Some(mut ballots) = tx.get_json::<Ballots>(Table::Inbox, &k, 1)? {
             for vote in [&mut ballots.peer, &mut ballots.own].into_iter().flatten() {
                 change(vote, old, new);
@@ -185,6 +197,11 @@ pub(in crate::store::poll) fn change_option(
     tx.put_json(Table::Inbox, &scope, 1, &totals)
 }
 
+#[cfg(all(
+    feature = "experimental-signal-crypto",
+    feature = "experimental-noise",
+    feature = "experimental-transport"
+))]
 #[cfg(test)]
 #[test]
 fn recover_legacy_group_vote_uses_current_ballot_and_preserves_other_choices() {
@@ -247,4 +264,62 @@ fn recover_legacy_group_vote_uses_current_ballot_and_preserves_other_choices() {
     db.write(|tx| GroupPollTally::apply(tx, &parent, &by.contact, 9, &[]))
         .unwrap();
     assert_eq!(read().voters, 0);
+}
+
+#[test]
+fn direct_option_change_is_scoped_by_creation_direction() {
+    use super::DirectPollTally;
+    use crate::{
+        model::ids::{AccountId, MessageId},
+        store::{MasterKey, OpenOptions, ProtocolStore, StaticKeySource},
+    };
+    let dir = tempfile::tempdir().unwrap();
+    let db = ProtocolStore::open(OpenOptions {
+        path: dir.path().join("direction.redb"),
+        account_id: AccountId::new("directions").unwrap(),
+        create: true,
+        key_source: std::sync::Arc::new(StaticKeySource::new(MasterKey::from_bytes([8; 32]))),
+    })
+    .unwrap();
+    let peer = Jid::parse("15555550101@s.whatsapp.net").unwrap();
+    let chat = ChatId::from_jid(&peer).unwrap();
+    let mut p = PollAddition {
+        poll_id: MessageId::new("SAME").unwrap(),
+        creator: "15555550102@s.whatsapp.net".into(),
+        name: "choice".into(),
+        hash: None,
+        digest: [0; 32],
+    };
+    let ballot = || Ballot {
+        time_ms: 10,
+        selected: BTreeSet::from(["choice".into()]),
+    };
+    db.write(|tx| {
+        for direction in [Direction::Outgoing, Direction::Incoming] {
+            let k = key(tx.generation(), &chat, direction, &p.poll_id)?;
+            tx.put_json(
+                Table::Inbox,
+                &k,
+                1,
+                &Ballots {
+                    peer: Some(ballot()),
+                    own: Some(ballot()),
+                },
+            )?;
+        }
+        change_option(tx, &chat, &p, "choice", Some(" choice "))
+    })
+    .unwrap();
+    let read = |direction| {
+        db.read(|tx| DirectPollTally::read(tx, &chat, direction, &p.poll_id))
+            .unwrap()
+            .unwrap()
+    };
+    assert_eq!(read(Direction::Outgoing).counts[" choice "], 2);
+    assert_eq!(read(Direction::Incoming).counts["choice"], 2);
+    p.creator = peer.to_string();
+    db.write(|tx| change_option(tx, &chat, &p, "choice", None))
+        .unwrap();
+    assert_eq!(read(Direction::Outgoing).voters, 2);
+    assert_eq!(read(Direction::Incoming).voters, 0);
 }

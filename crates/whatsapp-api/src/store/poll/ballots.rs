@@ -210,17 +210,7 @@ impl GroupPollTally {
     }
 }
 
-#[cfg(all(
-    feature = "experimental-signal-crypto",
-    feature = "experimental-noise",
-    feature = "experimental-transport"
-))]
 mod changes;
-#[cfg(all(
-    feature = "experimental-signal-crypto",
-    feature = "experimental-noise",
-    feature = "experimental-transport"
-))]
 pub(super) use changes::change_option;
 #[cfg(all(
     feature = "experimental-signal-crypto",

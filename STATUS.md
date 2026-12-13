@@ -1,3 +1,5 @@
+**Poll ballot reconciliation (2026-12-13, offline).** Removing an accepted option now updates stored direct and group ballots in the same transaction. [Direction, replacement and history limits](docs/protocol/poll-add.md#ballot-totals-after-option-changes)
+
 **Poll child removal (2026-12-13, offline).** PollChildRemoval::apply handles pending failures and property-controlled revocation against retained children. [Callback evidence and limits](docs/protocol/poll-add.md#removing-an-associated-option)
 
 **Saved poll acknowledgements (2026-12-13, offline).** LocalPollAck::apply reconciles supplied acknowledgement inputs against a reserved journal child and its creation. [Deadline, replay and cleanup](docs/protocol/poll-add.md#resolving-a-saved-local-child)

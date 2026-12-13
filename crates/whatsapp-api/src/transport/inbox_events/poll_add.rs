@@ -888,6 +888,16 @@ mod tests {
         drop(db);
         let db = store(&dir);
         db.write(|tx| add(tx, "WIN", "winner", "109")).unwrap();
+        let winner = db
+            .read_events(
+                &ConsumerId::new("group-winner").unwrap(),
+                EventCursor(db.journal_head().unwrap().0 - 1),
+                1,
+            )
+            .unwrap()
+            .events
+            .pop()
+            .unwrap();
         assert_eq!(tally(&db, 0).voters, 0);
         assert!(tally(&db, 0).counts.is_empty());
         assert_eq!(tally(&db, 1).counts["A"], 1);
@@ -895,6 +905,31 @@ mod tests {
         assert_eq!(tally(&db, 0).voters, 0);
         db.write(|tx| cast(tx, 20, &voter, 13, Some("A"))).unwrap();
         assert_eq!(tally(&db, 0).counts["A"], 1);
+        db.write(|tx| cast(tx, 21, &voter, 15, Some("winner")))
+            .unwrap();
+        db.write(|tx| cast(tx, 22, &other, 16, Some("winner")))
+            .unwrap();
+        let revoke = crate::store::poll::PollChildRemoval::Revoked {
+            displacement_property: 1,
+            status: None,
+        };
+        assert_eq!(tally(&db, 0).counts["winner"], 2);
+        let cancelled: Result<()> = db.write(|tx| {
+            assert!(revoke.apply(tx, &winner)?);
+            Err(crate::Error::Cancelled)
+        });
+        assert!(matches!(cancelled, Err(crate::Error::Cancelled)));
+        assert_eq!(tally(&db, 0).counts["winner"], 2);
+        assert!(db.write(|tx| revoke.apply(tx, &winner)).unwrap());
+        drop(db);
+        let db = store(&dir);
+        assert_eq!(tally(&db, 0).voters, 0);
+        assert!(tally(&db, 0).counts.is_empty());
+        assert_eq!(tally(&db, 1).counts["A"], 1);
+        db.write(|tx| cast(tx, 23, &voter, 14, Some("A"))).unwrap();
+        assert_eq!(tally(&db, 0).voters, 0);
+        db.write(|tx| cast(tx, 24, &voter, 17, Some("B"))).unwrap();
+        assert_eq!(tally(&db, 0).counts["B"], 1);
     }
 
     #[test]
@@ -999,6 +1034,27 @@ mod tests {
                 for label in ["B", "C", "D"] {
                     assert_eq!(after.counts[label], 1);
                 }
+            }
+            let child = db
+                .read_events(&ConsumerId::new("direct-remove").unwrap(), head, 1)
+                .unwrap()
+                .events
+                .pop()
+                .unwrap();
+            let revoke = crate::store::poll::PollChildRemoval::Revoked {
+                displacement_property: 1,
+                status: None,
+            };
+            assert!(db.write(|tx| revoke.apply(tx, &child)).unwrap());
+            drop(db);
+            let db = store(&dir);
+            let cleaned = tally(&db);
+            assert!(!cleaned.counts.contains_key("D"));
+            assert_eq!(cleaned.voters, after.voters);
+            if !superseded {
+                assert_eq!(cleaned.counts.len(), 2);
+                assert_eq!(cleaned.counts["B"], 1);
+                assert_eq!(cleaned.counts["C"], 1);
             }
         }
     }

@@ -185,11 +185,6 @@ impl IncomingPollOption<'_> {
                     {
                         return Err(invalid());
                     }
-                    #[cfg(all(
-                        feature = "experimental-signal-crypto",
-                        feature = "experimental-noise",
-                        feature = "experimental-transport"
-                    ))]
                     if chat.is_none() {
                         let prior = poll.rows[i].name.as_deref().ok_or_else(invalid)?;
                         let replacement =

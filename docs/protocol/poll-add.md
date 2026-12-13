@@ -658,5 +658,28 @@ message mode and ID reservation survive deletion. An eligible removal frees
 a slot for a new child and removes that option from future ballot choices.
 
 **Unknown** when a late acknowledgement triggers this callback in production.
-Historical label-based ballot totals, proposal history and notifications are
-outside the row and reference deletion implemented here.
+Proposal history and notification delivery remain separate.
+
+### Ballot totals after option changes
+
+**Confirmed in Android 2.26.43.72.** [16P.A0D](apk/2.26.43.72-poll-removal/delete.txt)
+delegates to [16P.A01](apk/2.26.43.72-poll-option-writes/delete-option.txt).
+Its SQL at 0038, 007a and 009c scopes selection, delivery and option deletion
+to the parent and option ID. [16P.A0E](apk/2.26.43.72-poll-option-writes/replace-option.txt)
+retains the row ID when replacing a duplicate.
+
+**Inferred Rust mapping, offline tested.** Ballots store exact labels.
+The automatic checkpoint passes the removed row's label into the ballot
+update in the same write transaction. A duplicate winner inherits the
+previous selections. Displacement and full revocation drop only the lost
+selection. Failed pending rows never contributed choices. Changes preserve
+ballot timestamps, including when the last choice is removed, so an older
+vote cannot restore the removed selection. Incoming proposals, saved local
+acknowledgements and removal callbacks share this logic.
+
+For direct polls, the resolved peer creator selects the incoming tally.
+The account creator selects the outgoing tally even for a proposal from
+the peer. Group tallies use the incoming creator contact. Group index
+recovery can identify older voters only from retained events. Counts for
+unrecoverable legacy voters remain untouched. This change applies on future
+mutations and does not reconstruct previously deleted option rows.

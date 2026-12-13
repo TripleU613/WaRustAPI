@@ -92,8 +92,17 @@ impl PollChildRemoval {
                 return Ok(false);
             }
         }
-        if !checkpoint.remove_link(child, m.key.id.as_str(), full) {
+        let Some(removed) = checkpoint.remove_link(child, m.key.id.as_str(), full) else {
             return Ok(false);
+        };
+        // 16P.A01 deletes selections only for the removed option ID.
+        // Pending rows have never supplied ballot choices.
+        if matches!(removed.source, PollOptionSource::Added(_)) {
+            let label = removed
+                .name
+                .as_deref()
+                .ok_or_else(|| crate::Error::invalid("poll", "missing accepted label"))?;
+            super::ballots::change_option(tx, chat, p, label, None)?;
         }
         tx.put_json(Table::Checkpoints, &scope, 1, &checkpoint)?;
         Ok(true)
@@ -101,31 +110,30 @@ impl PollChildRemoval {
 }
 
 impl PollCheckpoint {
-    fn remove_link(&mut self, child: i64, stanza: &str, full: bool) -> bool {
+    fn remove_link(&mut self, child: i64, stanza: &str, full: bool) -> Option<super::Row> {
         let mut matches = self
             .rows
             .iter()
             .enumerate()
             .filter(|(_, r)| r.child == Some(child));
-        let Some((index, row)) = matches.next() else {
-            return false;
-        };
+        let (index, row) = matches.next()?;
         if matches.next().is_some()
             || row.stanza_id.as_deref() != Some(stanza)
             || row.source == PollOptionSource::Original
             || (!full && row.source != PollOptionSource::Pending)
             || self.rows.iter().filter(|r| r.id == row.id).count() != 1
         {
-            return false;
+            return None;
         }
-        let id = self.rows.remove(index).id;
+        let removed = self.rows.remove(index);
+        let id = removed.id;
         // 16P.A0D -> A01 deletes both reference sets. A04 only deletes
         // a matching row with NULL added_timestamp_ms.
         if full {
             self.selected.retain(|v| *v != id);
             self.delivered.retain(|v| *v != id);
         }
-        true
+        Some(removed)
     }
 }
 
@@ -152,10 +160,10 @@ mod tests {
             delivered: vec![11, 10, 10],
             modes: Default::default(),
         };
-        assert!(!saved.remove_link(3, "other", true));
-        assert!(!saved.remove_link(3, "child", false));
-        assert!(saved.remove_link(3, "child", true));
-        assert!(!saved.remove_link(3, "child", true));
+        assert!(saved.remove_link(3, "other", true).is_none());
+        assert!(saved.remove_link(3, "child", false).is_none());
+        assert!(saved.remove_link(3, "child", true).is_some());
+        assert!(saved.remove_link(3, "child", true).is_none());
         assert_eq!(saved.rows.len(), 1);
         assert_eq!(saved.rows[0].id, 11);
         assert_eq!(saved.selected, [11, 11]);

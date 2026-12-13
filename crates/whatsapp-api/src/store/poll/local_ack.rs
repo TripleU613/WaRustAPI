@@ -148,6 +148,18 @@ impl LocalPollAck {
                 &mut views,
                 self.displacement_property,
             );
+            // 16P.A0E preserves references on a replacement. 16P.A01
+            // removes them on displacement. Decision indexes are pre-update.
+            use crate::model::poll_results::PollOptionDecision::{Displace, ReplaceDuplicate};
+            if let Accepted(decision @ (ReplaceDuplicate(i) | Displace(i))) = outcome.0 {
+                let old = stored.rows[i]
+                    .name
+                    .as_deref()
+                    .ok_or_else(|| crate::Error::invalid("poll", "missing accepted label"))?;
+                let next =
+                    matches!(decision, ReplaceDuplicate(_)).then_some(proposal.name.as_str());
+                super::ballots::change_option(tx, chat, proposal, old, next)?;
+            }
             if matches!(outcome.0, Accepted(_) | Duplicate | Capacity) {
                 let scope = PollCheckpoint::inbox_key(
                     store,
