@@ -1,0 +1,27 @@
+# APK-derived structural disassembly: LX/K3b;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A06(ZLI) flags=0x11 registers=7
+  # full signature: LX/K3b;->A06(Ljava/lang/CharSequence;I)Z
+  0000..0002 op=12 const/4 v3, #0x0
+  0002..0006 op=d8 add-int/lit8 v2, v6, #0x1
+  0006..000a op=d8 add-int/lit8 v1, v6, #0xfe (-2)
+  000a..0010 op=72 invoke-interface {v5}, Ljava/lang/CharSequence;->length()I
+  0010..0012 op=0a move-result v0
+  0012..0016 op=35 if-ge v2, v0, +0x16
+  0016..001c op=72 invoke-interface {v5, v2}, Ljava/lang/CharSequence;->charAt(I)C
+  001c..001e op=0a move-result v0
+  001e..0024 op=71 invoke-static {v0}, Ljava/lang/Character;->isWhitespace(C)Z
+  0024..0026 op=0a move-result v0
+  0026..002a op=39 if-nez v0, +0xc
+  002a..002e op=3a if-ltz v1, +0x8
+  002e..0034 op=71 invoke-static {v5, v1}, LX/K3b;->A03(Ljava/lang/CharSequence;I)Z
+  0034..0036 op=0a move-result v0
+  0036..003a op=38 if-eqz v0, +0x4
+  003a..003c op=12 const/4 v0, #0x1
+  003c..003e op=0f return v0
+  003e..0040 op=0f return v3
+  # exception table: 0 try range(s)
+.end method

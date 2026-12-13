@@ -1,0 +1,47 @@
+# APK-derived structural disassembly: LX/K3b;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A00(LL) flags=0x19 registers=6
+  # full signature: LX/K3b;->A00(Ljava/lang/CharSequence;)Ljava/lang/String;
+  0000..0002 op=12 const/4 v0, #0x0
+  0002..0008 op=71 invoke-static {v5, v0}, LX/00l;->A09(Ljava/lang/Object;I)V
+  0008..000c op=62 sget-object v0, LX/K3b;->A00:LX/K3b;
+  000c..0012 op=6e invoke-virtual {v0, v5}, LX/K3b;->A05(Ljava/lang/CharSequence;)Ljava/util/List;
+  0012..0014 op=0c move-result-object v1
+  0014..001a op=72 invoke-interface {v1}, Ljava/util/List;->isEmpty()Z
+  001a..001c op=0a move-result v0
+  001c..0020 op=38 if-eqz v0, +0x7
+  0020..0026 op=6e invoke-virtual {v5}, Ljava/lang/Object;->toString()Ljava/lang/String;
+  0026..0028 op=0c move-result-object v0
+  0028..002a op=11 return-object v0
+  002a..0030 op=72 invoke-interface {v5}, Ljava/lang/CharSequence;->length()I
+  0030..0032 op=0a move-result v0
+  0032..0036 op=22 new-instance v4, Ljava/lang/StringBuilder;
+  0036..003c op=70 invoke-direct {v4, v0}, Ljava/lang/StringBuilder;-><init>(I)V
+  003c..0042 op=72 invoke-interface {v1}, Ljava/util/List;->iterator()Ljava/util/Iterator;
+  0042..0044 op=0c move-result-object v3
+  0044..0046 op=12 const/4 v2, #0x0
+  0046..004c op=72 invoke-interface {v3}, Ljava/util/Iterator;->hasNext()Z
+  004c..004e op=0a move-result v0
+  004e..0052 op=38 if-eqz v0, +0x19
+  0052..0058 op=71 invoke-static {v3}, LX/2LB;->A1D(Ljava/util/Iterator;)LX/08T;
+  0058..005a op=0c move-result-object v1
+  005a..0060 op=71 invoke-static {v1}, LX/2LC;->A06(LX/08T;)I
+  0060..0062 op=0a move-result v0
+  0062..0068 op=71 invoke-static {v1}, LX/2LC;->A07(LX/08T;)I
+  0068..006a op=0a move-result v1
+  006a..0070 op=6e invoke-virtual {v4, v5, v2, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/CharSequence;II)Ljava/lang/StringBuilder;
+  0070..0074 op=1a const-string v0, "⠁⠂⠃⠄⠅⠆⠇"
+  0074..007a op=6e invoke-virtual {v4, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  007a..007e op=d8 add-int/lit8 v2, v1, #0x2
+  007e..0080 op=28 goto -0x1c
+  0080..0086 op=72 invoke-interface {v5}, Ljava/lang/CharSequence;->length()I
+  0086..0088 op=0a move-result v0
+  0088..008e op=6e invoke-virtual {v4, v5, v2, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/CharSequence;II)Ljava/lang/StringBuilder;
+  008e..0094 op=71 invoke-static {v4}, LX/2L7;->A1L(Ljava/lang/Object;)Ljava/lang/String;
+  0094..0096 op=0c move-result-object v0
+  0096..0098 op=11 return-object v0
+  # exception table: 0 try range(s)
+.end method

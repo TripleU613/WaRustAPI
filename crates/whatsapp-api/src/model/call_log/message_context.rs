@@ -117,7 +117,7 @@ impl<'a> ReminderContext<'a> {
 
 // StringUtils.A0J tests Java Character.isWhitespace plus ZERO WIDTH SPACE.
 fn blank(c: char) -> bool {
-    matches!(c,'\u{9}'..='\u{d}'|'\u{1c}'..=' '|'\u{1680}'|'\u{2000}'..='\u{2006}'|'\u{2008}'..='\u{200b}'|'\u{2028}'|'\u{2029}'|'\u{205f}'|'\u{3000}')
+    c == '\u{200b}' || u16::try_from(c).is_ok_and(super::message_mask::whitespace)
 }
 
 impl ReminderLink<'_> {

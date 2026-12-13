@@ -218,7 +218,7 @@ Resolved normal-edge packages: 205
 
 ## `whatsapp-api`
 
-Resolved normal-edge packages: 83
+Resolved normal-edge packages: 103
 
 | Crate | Version | Enabled features | Build script | `links` | Flags |
 |---|---|---|---|---|---|
@@ -243,6 +243,7 @@ Resolved normal-edge packages: 83
 | ctr | 0.9.2 | - | no | - | - |
 | ctutils | 0.4.7 | - | no | - | - |
 | digest | 0.11.3 | `block-api, default, mac` | no | - | - |
+| displaydoc | 0.2.7 | - | no | - | - |
 | either | 1.18.0 | `std, use_std` | no | - | - |
 | equivalent | 1.0.2 | - | no | - | - |
 | errno | 0.3.14 | `default, std` | no | - | - |
@@ -255,12 +256,18 @@ Resolved normal-edge packages: 83
 | hkdf | 0.13.0 | - | no | - | - |
 | hmac | 0.13.0 | - | no | - | - |
 | hybrid-array | 0.4.15 | - | no | - | - |
+| icu_collections | 2.3.0 | - | no | - | - |
+| icu_locale_core | 2.3.0 | `zerovec` | no | - | - |
+| icu_properties | 2.3.0 | `compiled_data` | no | - | - |
+| icu_properties_data | 2.3.0 | - | yes | - | - |
+| icu_provider | 2.3.1 | `baked` | no | - | - |
 | indexmap | 2.14.2 | `default, std` | no | - | - |
 | inout | 0.1.4 | - | no | - | - |
 | inout | 0.2.2 | - | no | - | - |
 | itertools | 0.14.0 | `default, use_alloc, use_std` | no | - | - |
 | itoa | 1.0.18 | - | no | - | - |
 | libc | 0.2.189 | `default, extra_traits, std` | yes | - | - |
+| litemap | 0.8.3 | - | no | - | - |
 | memchr | 2.8.3 | `alloc, default, std` | no | - | - |
 | miniz_oxide | 0.9.1 | `std, with-alloc` | no | - | - |
 | mio | 1.2.3 | `net, os-ext, os-poll` | no | - | - |
@@ -270,6 +277,7 @@ Resolved normal-edge packages: 83
 | pin-project-lite | 0.2.19 | - | no | - | - |
 | poly1305 | 0.9.1 | - | no | - | - |
 | polyval | 0.6.2 | - | no | - | - |
+| potential_utf | 0.1.6 | `zerovec` | no | - | - |
 | proc-macro2 | 1.0.107 | `default, proc-macro` | yes | - | - |
 | prost | 0.14.4 | `default, derive, std` | no | - | - |
 | prost-derive | 0.14.4 | - | no | - | - |
@@ -284,11 +292,14 @@ Resolved normal-edge packages: 83
 | sha1 | 0.11.0 | - | no | - | - |
 | sha2 | 0.11.1 | - | no | - | - |
 | signal-hook-registry | 1.4.8 | - | no | - | - |
+| stable_deref_trait | 1.2.1 | - | no | - | - |
 | subtle | 2.6.1 | - | no | - | - |
 | syn | 2.0.119 | `clone-impls, default, derive, extra-traits, full, parsing, printing, proc-macro, visit, visit-mut` | no | - | - |
-| syn | 3.0.6 | `clone-impls, default, derive, extra-traits, full, parsing, printing, proc-macro, visit, visit-mut` | no | - | - |
+| syn | 3.0.6 | `clone-impls, default, derive, extra-traits, fold, full, parsing, printing, proc-macro, visit, visit-mut` | no | - | - |
+| synstructure | 0.14.0 | `default, proc-macro` | no | - | - |
 | thiserror | 2.0.21 | `default, std` | yes | - | - |
 | thiserror-impl | 2.0.21 | - | no | - | - |
+| tinystr | 0.8.4 | `zerovec` | no | - | - |
 | tokio | 1.54.1 | `bytes, io-util, libc, macros, mio, net, process, rt, rt-multi-thread, signal, signal-hook-registry, socket2, sync, test-util, time, tokio-macros, windows-sys` | no | - | - |
 | tokio-macros | 2.7.2 | - | no | - | - |
 | tracing | 0.1.44 | `attributes, std, tracing-attributes` | no | - | - |
@@ -299,16 +310,25 @@ Resolved normal-edge packages: 83
 | unicode-ident | 1.0.26 | - | no | - | - |
 | universal-hash | 0.5.1 | - | no | - | - |
 | universal-hash | 0.6.1 | - | no | - | - |
+| utf8_iter | 1.0.4 | - | no | - | - |
 | whatsapp-api | 0.0.1 | `default, token-material` | no | - | - |
+| writeable | 0.6.4 | - | no | - | - |
+| yoke | 0.8.3 | `derive, zerofrom` | no | - | - |
+| yoke-derive | 0.8.4 | - | no | - | - |
+| zerofrom | 0.1.8 | `derive` | no | - | - |
+| zerofrom-derive | 0.1.8 | - | no | - | - |
 | zeroize | 1.9.1 | `alloc, derive, serde, zeroize_derive` | no | - | - |
 | zeroize_derive | 1.5.0 | - | no | - | - |
+| zerotrie | 0.2.5 | `yoke, zerofrom` | no | - | - |
+| zerovec | 0.11.8 | `derive, yoke` | no | - | - |
+| zerovec-derive | 0.11.6 | - | no | - | - |
 | zip | 9.2.1 | `_deflate-any, deflate-flate2, deflate-flate2-zlib-rs` | no | - | - |
 | zlib-rs | 0.6.8 | `rust-allocator` | no | - | - |
 | zmij | 1.0.23 | - | yes | - | - |
 
 ## `whatsapp-api +experimental-noise`
 
-Resolved normal-edge packages: 94
+Resolved normal-edge packages: 114
 
 | Crate | Version | Enabled features | Build script | `links` | Flags |
 |---|---|---|---|---|---|
@@ -340,6 +360,7 @@ Resolved normal-edge packages: 94
 | curve25519-dalek | 5.1.0 | - | yes | - | - |
 | curve25519-dalek-derive | 0.1.1 | - | no | - | - |
 | digest | 0.11.3 | `block-api, default, mac` | no | - | - |
+| displaydoc | 0.2.7 | - | no | - | - |
 | either | 1.18.0 | `std, use_std` | no | - | - |
 | equivalent | 1.0.2 | - | no | - | - |
 | errno | 0.3.14 | `default, std` | no | - | - |
@@ -354,12 +375,18 @@ Resolved normal-edge packages: 94
 | hkdf | 0.13.0 | - | no | - | - |
 | hmac | 0.13.0 | - | no | - | - |
 | hybrid-array | 0.4.15 | - | no | - | - |
+| icu_collections | 2.3.0 | - | no | - | - |
+| icu_locale_core | 2.3.0 | `zerovec` | no | - | - |
+| icu_properties | 2.3.0 | `compiled_data` | no | - | - |
+| icu_properties_data | 2.3.0 | - | yes | - | - |
+| icu_provider | 2.3.1 | `baked` | no | - | - |
 | indexmap | 2.14.2 | `default, std` | no | - | - |
 | inout | 0.1.4 | - | no | - | - |
 | inout | 0.2.2 | - | no | - | - |
 | itertools | 0.14.0 | `default, use_alloc, use_std` | no | - | - |
 | itoa | 1.0.18 | - | no | - | - |
 | libc | 0.2.189 | `default, extra_traits, std` | yes | - | - |
+| litemap | 0.8.3 | - | no | - | - |
 | memchr | 2.8.3 | `alloc, default, std` | no | - | - |
 | miniz_oxide | 0.9.1 | `std, with-alloc` | no | - | - |
 | mio | 1.2.3 | `net, os-ext, os-poll` | no | - | - |
@@ -370,6 +397,7 @@ Resolved normal-edge packages: 94
 | poly1305 | 0.9.1 | - | no | - | - |
 | polyval | 0.6.2 | - | no | - | - |
 | polyval | 0.7.3 | `hazmat` | no | - | - |
+| potential_utf | 0.1.6 | `zerovec` | no | - | - |
 | proc-macro2 | 1.0.107 | `default, proc-macro` | yes | - | - |
 | prost | 0.14.4 | `default, derive, std` | no | - | - |
 | prost-derive | 0.14.4 | - | no | - | - |
@@ -385,11 +413,14 @@ Resolved normal-edge packages: 94
 | sha2 | 0.11.1 | - | no | - | - |
 | signal-hook-registry | 1.4.8 | - | no | - | - |
 | snow | 0.10.3 | `aes-gcm, blake2, chacha20poly1305, curve25519-dalek, default-resolver, default-resolver-crypto, getrandom, sha2, use-aes-gcm, use-blake2, use-chacha20poly1305, use-curve25519, use-getrandom, use-sha2` | yes | - | - |
+| stable_deref_trait | 1.2.1 | - | no | - | - |
 | subtle | 2.6.1 | `const-generics` | no | - | - |
 | syn | 2.0.119 | `clone-impls, default, derive, extra-traits, full, parsing, printing, proc-macro, visit, visit-mut` | no | - | - |
-| syn | 3.0.6 | `clone-impls, default, derive, extra-traits, full, parsing, printing, proc-macro, visit, visit-mut` | no | - | - |
+| syn | 3.0.6 | `clone-impls, default, derive, extra-traits, fold, full, parsing, printing, proc-macro, visit, visit-mut` | no | - | - |
+| synstructure | 0.14.0 | `default, proc-macro` | no | - | - |
 | thiserror | 2.0.21 | `default, std` | yes | - | - |
 | thiserror-impl | 2.0.21 | - | no | - | - |
+| tinystr | 0.8.4 | `zerovec` | no | - | - |
 | tokio | 1.54.1 | `bytes, io-util, libc, macros, mio, net, process, rt, rt-multi-thread, signal, signal-hook-registry, socket2, sync, test-util, time, tokio-macros, windows-sys` | no | - | - |
 | tokio-macros | 2.7.2 | - | no | - | - |
 | tracing | 0.1.44 | `attributes, std, tracing-attributes` | no | - | - |
@@ -400,9 +431,18 @@ Resolved normal-edge packages: 94
 | unicode-ident | 1.0.26 | - | no | - | - |
 | universal-hash | 0.5.1 | - | no | - | - |
 | universal-hash | 0.6.1 | - | no | - | - |
+| utf8_iter | 1.0.4 | - | no | - | - |
 | whatsapp-api | 0.0.1 | `default, experimental-noise, token-material` | no | - | - |
+| writeable | 0.6.4 | - | no | - | - |
+| yoke | 0.8.3 | `derive, zerofrom` | no | - | - |
+| yoke-derive | 0.8.4 | - | no | - | - |
+| zerofrom | 0.1.8 | `derive` | no | - | - |
+| zerofrom-derive | 0.1.8 | - | no | - | - |
 | zeroize | 1.9.1 | `alloc, derive, serde, zeroize_derive` | no | - | - |
 | zeroize_derive | 1.5.0 | - | no | - | - |
+| zerotrie | 0.2.5 | `yoke, zerofrom` | no | - | - |
+| zerovec | 0.11.8 | `derive, yoke` | no | - | - |
+| zerovec-derive | 0.11.6 | - | no | - | - |
 | zip | 9.2.1 | `_deflate-any, deflate-flate2, deflate-flate2-zlib-rs` | no | - | - |
 | zlib-rs | 0.6.8 | `rust-allocator` | no | - | - |
 | zmij | 1.0.23 | - | yes | - | - |
@@ -563,7 +603,7 @@ Resolved normal-edge packages: 147
 
 ## `whatsapp-api +experimental-signal-crypto`
 
-Resolved normal-edge packages: 120
+Resolved normal-edge packages: 140
 
 | Crate | Version | Enabled features | Build script | `links` | Flags |
 |---|---|---|---|---|---|
@@ -600,6 +640,7 @@ Resolved normal-edge packages: 120
 | curve25519-dalek | 5.1.0 | `alloc, default, precomputed-tables, zeroize` | yes | - | - |
 | curve25519-dalek-derive | 0.1.1 | - | no | - | - |
 | digest | 0.11.3 | `block-api, default, mac` | no | - | - |
+| displaydoc | 0.2.7 | - | no | - | - |
 | either | 1.18.0 | `std, use_std` | no | - | - |
 | equivalent | 1.0.2 | - | no | - | - |
 | errno | 0.3.14 | `default, std` | no | - | - |
@@ -618,6 +659,11 @@ Resolved normal-edge packages: 120
 | hkdf | 0.13.0 | - | no | - | - |
 | hmac | 0.13.0 | - | no | - | - |
 | hybrid-array | 0.4.15 | `ctutils, extra-sizes, zeroize` | no | - | - |
+| icu_collections | 2.3.0 | - | no | - | - |
+| icu_locale_core | 2.3.0 | `zerovec` | no | - | - |
+| icu_properties | 2.3.0 | `compiled_data` | no | - | - |
+| icu_properties_data | 2.3.0 | - | yes | - | - |
+| icu_provider | 2.3.1 | `baked` | no | - | - |
 | indexmap | 2.14.2 | `default, std` | no | - | - |
 | inout | 0.1.4 | - | no | - | - |
 | inout | 0.2.2 | `block-padding` | no | - | - |
@@ -626,6 +672,7 @@ Resolved normal-edge packages: 120
 | keccak | 0.2.2 | - | no | - | - |
 | kem | 0.3.0 | - | no | - | - |
 | libc | 0.2.189 | `default, extra_traits, std` | yes | - | - |
+| litemap | 0.8.3 | - | no | - | - |
 | log | 0.4.34 | - | no | - | - |
 | memchr | 2.8.3 | `alloc, default, std` | no | - | - |
 | miniz_oxide | 0.9.1 | `std, with-alloc` | no | - | - |
@@ -641,6 +688,7 @@ Resolved normal-edge packages: 120
 | polyval | 0.6.2 | - | no | - | - |
 | polyval | 0.7.3 | `hazmat` | no | - | - |
 | portable-atomic | 1.15.0 | `fallback` | yes | - | - |
+| potential_utf | 0.1.6 | `zerovec` | no | - | - |
 | proc-macro2 | 1.0.107 | `default, proc-macro` | yes | - | - |
 | prost | 0.14.4 | `default, derive, std` | no | - | - |
 | prost-derive | 0.14.4 | - | no | - | - |
@@ -662,11 +710,14 @@ Resolved normal-edge packages: 120
 | simdutf8 | 0.1.5 | `std` | no | - | - |
 | smoothutf8 | 0.2.3 | `simdutf8` | no | - | - |
 | sponge-cursor | 0.1.0 | - | no | - | - |
+| stable_deref_trait | 1.2.1 | - | no | - | - |
 | subtle | 2.6.1 | `const-generics` | no | - | - |
 | syn | 2.0.119 | `clone-impls, default, derive, extra-traits, full, parsing, printing, proc-macro, visit, visit-mut` | no | - | - |
-| syn | 3.0.6 | `clone-impls, default, derive, extra-traits, full, parsing, printing, proc-macro, visit, visit-mut` | no | - | - |
+| syn | 3.0.6 | `clone-impls, default, derive, extra-traits, fold, full, parsing, printing, proc-macro, visit, visit-mut` | no | - | - |
+| synstructure | 0.14.0 | `default, proc-macro` | no | - | - |
 | thiserror | 2.0.21 | `default, std` | yes | - | - |
 | thiserror-impl | 2.0.21 | - | no | - | - |
+| tinystr | 0.8.4 | `zerovec` | no | - | - |
 | tokio | 1.54.1 | `bytes, io-util, libc, macros, mio, net, process, rt, rt-multi-thread, signal, signal-hook-registry, socket2, sync, test-util, time, tokio-macros, windows-sys` | no | - | - |
 | tokio-macros | 2.7.2 | - | no | - | - |
 | tracing | 0.1.44 | `attributes, std, tracing-attributes` | no | - | - |
@@ -677,20 +728,29 @@ Resolved normal-edge packages: 120
 | unicode-ident | 1.0.26 | - | no | - | - |
 | universal-hash | 0.5.1 | - | no | - | - |
 | universal-hash | 0.6.1 | - | no | - | - |
+| utf8_iter | 1.0.4 | - | no | - | - |
 | wacore-derive | 0.7.0 | - | no | - | - |
 | wacore-libsignal | 0.7.0 | - | no | - | - |
 | waproto | 0.7.0 | `default` | yes | - | - |
 | whatsapp-api | 0.0.1 | `default, experimental-signal-crypto, token-material` | no | - | - |
+| writeable | 0.6.4 | - | no | - | - |
 | x25519-dalek | 3.0.0 | `default, precomputed-tables, static_secrets, zeroize` | no | - | - |
+| yoke | 0.8.3 | `derive, zerofrom` | no | - | - |
+| yoke-derive | 0.8.4 | - | no | - | - |
+| zerofrom | 0.1.8 | `derive` | no | - | - |
+| zerofrom-derive | 0.1.8 | - | no | - | - |
 | zeroize | 1.9.1 | `alloc, derive, serde, zeroize_derive` | no | - | - |
 | zeroize_derive | 1.5.0 | - | no | - | - |
+| zerotrie | 0.2.5 | `yoke, zerofrom` | no | - | - |
+| zerovec | 0.11.8 | `derive, yoke` | no | - | - |
+| zerovec-derive | 0.11.6 | - | no | - | - |
 | zip | 9.2.1 | `_deflate-any, deflate-flate2, deflate-flate2-zlib-rs` | no | - | - |
 | zlib-rs | 0.6.8 | `rust-allocator` | no | - | - |
 | zmij | 1.0.23 | - | yes | - | - |
 
 ## `whatsapp-cli`
 
-Resolved normal-edge packages: 106
+Resolved normal-edge packages: 126
 
 | Crate | Version | Enabled features | Build script | `links` | Flags |
 |---|---|---|---|---|---|
@@ -725,6 +785,7 @@ Resolved normal-edge packages: 106
 | ctr | 0.9.2 | - | no | - | - |
 | ctutils | 0.4.7 | - | no | - | - |
 | digest | 0.11.3 | `block-api, default, mac` | no | - | - |
+| displaydoc | 0.2.7 | - | no | - | - |
 | either | 1.18.0 | `std, use_std` | no | - | - |
 | equivalent | 1.0.2 | - | no | - | - |
 | errno | 0.3.14 | `default, std` | no | - | - |
@@ -738,6 +799,11 @@ Resolved normal-edge packages: 106
 | hkdf | 0.13.0 | - | no | - | - |
 | hmac | 0.13.0 | - | no | - | - |
 | hybrid-array | 0.4.15 | - | no | - | - |
+| icu_collections | 2.3.0 | - | no | - | - |
+| icu_locale_core | 2.3.0 | `zerovec` | no | - | - |
+| icu_properties | 2.3.0 | `compiled_data` | no | - | - |
+| icu_properties_data | 2.3.0 | - | yes | - | - |
+| icu_provider | 2.3.1 | `baked` | no | - | - |
 | indexmap | 2.14.2 | `default, std` | no | - | - |
 | inout | 0.1.4 | - | no | - | - |
 | inout | 0.2.2 | - | no | - | - |
@@ -746,6 +812,7 @@ Resolved normal-edge packages: 106
 | itoa | 1.0.18 | - | no | - | - |
 | lazy_static | 1.5.0 | - | no | - | - |
 | libc | 0.2.189 | `default, extra_traits, std` | yes | - | - |
+| litemap | 0.8.3 | - | no | - | - |
 | matchers | 0.2.0 | - | no | - | - |
 | memchr | 2.8.3 | `alloc, default, std` | no | - | - |
 | miniz_oxide | 0.9.1 | `std, with-alloc` | no | - | - |
@@ -757,6 +824,7 @@ Resolved normal-edge packages: 106
 | pin-project-lite | 0.2.19 | - | no | - | - |
 | poly1305 | 0.9.1 | - | no | - | - |
 | polyval | 0.6.2 | - | no | - | - |
+| potential_utf | 0.1.6 | `zerovec` | no | - | - |
 | proc-macro2 | 1.0.107 | `default, proc-macro` | yes | - | - |
 | prost | 0.14.4 | `default, derive, std` | no | - | - |
 | prost-derive | 0.14.4 | - | no | - | - |
@@ -774,13 +842,16 @@ Resolved normal-edge packages: 106
 | sha2 | 0.11.1 | - | no | - | - |
 | sharded-slab | 0.1.7 | - | no | - | - |
 | signal-hook-registry | 1.4.8 | - | no | - | - |
+| stable_deref_trait | 1.2.1 | - | no | - | - |
 | strsim | 0.11.1 | - | no | - | - |
 | subtle | 2.6.1 | - | no | - | - |
 | syn | 2.0.119 | `clone-impls, default, derive, extra-traits, full, parsing, printing, proc-macro, visit, visit-mut` | no | - | - |
-| syn | 3.0.6 | `clone-impls, default, derive, extra-traits, full, parsing, printing, proc-macro, visit, visit-mut` | no | - | - |
+| syn | 3.0.6 | `clone-impls, default, derive, extra-traits, fold, full, parsing, printing, proc-macro, visit, visit-mut` | no | - | - |
+| synstructure | 0.14.0 | `default, proc-macro` | no | - | - |
 | thiserror | 2.0.21 | `default, std` | yes | - | - |
 | thiserror-impl | 2.0.21 | - | no | - | - |
 | thread_local | 1.1.10 | - | no | - | - |
+| tinystr | 0.8.4 | `zerovec` | no | - | - |
 | tokio | 1.54.1 | `bytes, io-util, libc, macros, mio, net, process, rt, rt-multi-thread, signal, signal-hook-registry, socket2, sync, test-util, time, tokio-macros, windows-sys` | no | - | - |
 | tokio-macros | 2.7.2 | - | no | - | - |
 | tracing | 0.1.44 | `attributes, std, tracing-attributes` | no | - | - |
@@ -792,11 +863,20 @@ Resolved normal-edge packages: 106
 | unicode-ident | 1.0.26 | - | no | - | - |
 | universal-hash | 0.5.1 | - | no | - | - |
 | universal-hash | 0.6.1 | - | no | - | - |
+| utf8_iter | 1.0.4 | - | no | - | - |
 | utf8parse | 0.2.2 | `default` | no | - | - |
 | whatsapp-api | 0.0.1 | `default, token-material` | no | - | - |
 | whatsapp-cli | 0.0.1 | `default` | no | - | - |
+| writeable | 0.6.4 | - | no | - | - |
+| yoke | 0.8.3 | `derive, zerofrom` | no | - | - |
+| yoke-derive | 0.8.4 | - | no | - | - |
+| zerofrom | 0.1.8 | `derive` | no | - | - |
+| zerofrom-derive | 0.1.8 | - | no | - | - |
 | zeroize | 1.9.1 | `alloc, derive, serde, zeroize_derive` | no | - | - |
 | zeroize_derive | 1.5.0 | - | no | - | - |
+| zerotrie | 0.2.5 | `yoke, zerofrom` | no | - | - |
+| zerovec | 0.11.8 | `derive, yoke` | no | - | - |
+| zerovec-derive | 0.11.6 | - | no | - | - |
 | zip | 9.2.1 | `_deflate-any, deflate-flate2, deflate-flate2-zlib-rs` | no | - | - |
 | zlib-rs | 0.6.8 | `rust-allocator` | no | - | - |
 | zmij | 1.0.23 | - | yes | - | - |

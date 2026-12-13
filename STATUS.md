@@ -1,3 +1,5 @@
+**Reminder headings and spoilers (2026-12-13, offline).** [Android formatter](docs/protocol/call-log.md#reminder-headings-and-spoiler-masking) applies gated heading removal and inline spoiler masking before the final text cut. Malformed and truncated ranges may remain visible. Handset display remains unverified.
+
 **Reminder context (2026-12-13, offline).** [Status replies, invitations and link titles](docs/protocol/call-log.md#reminder-context-labels) now feed the ordinary reminder formatter. Android character boundaries and local policy checks remain supplied.
 
 **Ordinary reminder text (2026-12-13, offline).** [Formatter selection](docs/protocol/call-log.md#ordinary-reminder-text) now applies SDK-specific spacing and both UTF-16 length limits. Message-specific renderers and context decorations remain supplied.

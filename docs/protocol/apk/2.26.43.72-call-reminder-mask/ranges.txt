@@ -1,0 +1,72 @@
+# APK-derived structural disassembly: LX/K3b;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A05(LL) flags=0x11 registers=12
+  # full signature: LX/K3b;->A05(Ljava/lang/CharSequence;)Ljava/util/List;
+  0000..0002 op=12 const/4 v0, #0x0
+  0002..0008 op=71 invoke-static {v11, v0}, LX/00l;->A09(Ljava/lang/Object;I)V
+  0008..000e op=72 invoke-interface {v11}, Ljava/lang/CharSequence;->length()I
+  000e..0010 op=0a move-result v7
+  0010..0012 op=12 const/4 v6, #0x0
+  0012..0014 op=12 const/4 v9, #0xff (-1)
+  0014..0018 op=13 const/16 v5, #0x20
+  0018..001c op=13 const/16 v1, #0x20
+  001c..001e op=12 const/4 v4, #0x0
+  001e..0020 op=12 const/4 v8, #0xff (-1)
+  0020..0024 op=35 if-ge v4, v7, +0x5b
+  0024..002a op=72 invoke-interface {v11, v4}, Ljava/lang/CharSequence;->charAt(I)C
+  002a..002c op=0a move-result v3
+  002c..0030 op=3b if-gez v9, +0x1e
+  0030..0034 op=13 const/16 v0, #0x7c
+  0034..0038 op=33 if-ne v3, v0, +0x15
+  0038..003c op=33 if-ne v5, v0, +0x13
+  003c..0040 op=32 if-eq v1, v0, +0x11
+  0040..0042 op=12 const/4 v0, #0x1
+  0042..0046 op=3a if-ltz v8, +0x6
+  0046..004a op=91 sub-int v0, v4, v0
+  004a..004e op=35 if-ge v8, v0, +0xa
+  004e..0054 op=6e invoke-virtual {v10, v11, v4}, LX/K3b;->A06(Ljava/lang/CharSequence;I)Z
+  0054..0056 op=0a move-result v0
+  0056..005a op=38 if-eqz v0, +0x4
+  005a..005e op=d8 add-int/lit8 v9, v4, #0x1
+  005e..0062 op=d8 add-int/lit8 v4, v4, #0x1
+  0062..0064 op=01 move v1, v5
+  0064..0066 op=01 move v5, v3
+  0066..0068 op=28 goto -0x23
+  0068..006e op=71 invoke-static {v11, v3, v5, v4, v8}, LX/K3b;->A02(Ljava/lang/CharSequence;CCII)Z
+  006e..0070 op=0a move-result v0
+  0070..0074 op=38 if-eqz v0, -0x9
+  0074..0078 op=d8 add-int/lit8 v2, v4, #0xff (-1)
+  0078..007c op=35 if-ge v9, v2, +0x2c
+  007c..0082 op=71 invoke-static {v11, v9, v2}, LX/K3b;->A04(Ljava/lang/CharSequence;II)Z
+  0082..0084 op=0a move-result v0
+  0084..0088 op=38 if-eqz v0, +0x26
+  0088..008c op=d8 add-int/lit8 v1, v4, #0x1
+  008c..0092 op=72 invoke-interface {v11}, Ljava/lang/CharSequence;->length()I
+  0092..0094 op=0a move-result v0
+  0094..0098 op=35 if-ge v1, v0, +0x8
+  0098..009e op=71 invoke-static {v11, v1}, LX/K3b;->A03(Ljava/lang/CharSequence;I)Z
+  009e..00a0 op=0a move-result v0
+  00a0..00a4 op=38 if-eqz v0, +0x18
+  00a4..00a8 op=39 if-nez v6, +0x6
+  00a8..00ae op=71 invoke-static {}, LX/1Xl;->A18()Ljava/util/ArrayList;
+  00ae..00b0 op=0c move-result-object v6
+  00b0..00b4 op=d8 add-int/lit8 v0, v9, #0xfe (-2)
+  00b4..00ba op=71 invoke-static {v0}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+  00ba..00bc op=0c move-result-object v1
+  00bc..00c2 op=71 invoke-static {v2}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+  00c2..00c4 op=0c move-result-object v0
+  00c4..00ca op=71 invoke-static {v1, v0, v6}, LX/2LC;->A1S(Ljava/lang/Object;Ljava/lang/Object;Ljava/util/AbstractCollection;)V
+  00ca..00cc op=01 move v8, v4
+  00cc..00ce op=12 const/4 v9, #0xff (-1)
+  00ce..00d0 op=28 goto -0x38
+  00d0..00d4 op=35 if-ge v9, v2, -0x39
+  00d4..00d6 op=28 goto -0x43
+  00d6..00da op=39 if-nez v6, +0x5
+  00da..00de op=62 sget-object v0, LX/01k;->A00:LX/01k;
+  00de..00e0 op=11 return-object v0
+  00e0..00e2 op=11 return-object v6
+  # exception table: 0 try range(s)
+.end method

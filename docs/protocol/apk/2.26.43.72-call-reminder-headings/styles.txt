@@ -1,0 +1,38 @@
+# APK-derived structural disassembly: LX/JQ6;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method <clinit>(V) flags=0x10009 registers=7
+  # full signature: LX/JQ6;-><clinit>()V
+  0000..0004 op=1a const-string v1, "H1"
+  0004..0006 op=12 const/4 v0, #0x0
+  0006..0008 op=12 const/4 v2, #0x1
+  0008..000c op=22 new-instance v6, LX/JQ6;
+  000c..0012 op=70 invoke-direct {v6, v1, v0, v2}, LX/JQ6;-><init>(Ljava/lang/String;II)V
+  0012..0016 op=69 sput-object v6, LX/JQ6;->A02:LX/JQ6;
+  0016..001a op=1a const-string v0, "H2"
+  001a..001c op=12 const/4 v1, #0x2
+  001c..0020 op=22 new-instance v5, LX/JQ6;
+  0020..0026 op=70 invoke-direct {v5, v0, v2, v1}, LX/JQ6;-><init>(Ljava/lang/String;II)V
+  0026..002a op=69 sput-object v5, LX/JQ6;->A03:LX/JQ6;
+  002a..002e op=1a const-string v0, "H3"
+  002e..0030 op=12 const/4 v4, #0x3
+  0030..0034 op=22 new-instance v3, LX/JQ6;
+  0034..003a op=70 invoke-direct {v3, v0, v1, v4}, LX/JQ6;-><init>(Ljava/lang/String;II)V
+  003a..003e op=69 sput-object v3, LX/JQ6;->A04:LX/JQ6;
+  003e..0042 op=1a const-string v2, "H4"
+  0042..0044 op=12 const/4 v0, #0x4
+  0044..0048 op=22 new-instance v1, LX/JQ6;
+  0048..004e op=70 invoke-direct {v1, v2, v4, v0}, LX/JQ6;-><init>(Ljava/lang/String;II)V
+  004e..0052 op=69 sput-object v1, LX/JQ6;->A05:LX/JQ6;
+  0052..0056 op=23 new-array v0, v0, [LX/JQ6;
+  0056..005c op=71 invoke-static {v6, v5, v3, v0}, LX/1Xm;->A0C(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;[Ljava/lang/Object;)V
+  005c..0060 op=4d aput-object v1, v0, v4
+  0060..0064 op=69 sput-object v0, LX/JQ6;->A01:[LX/JQ6;
+  0064..006a op=71 invoke-static {v0}, LX/068;->A00([Ljava/lang/Enum;)LX/06C;
+  006a..006c op=0c move-result-object v0
+  006c..0070 op=69 sput-object v0, LX/JQ6;->A00:LX/06B;
+  0070..0072 op=0e return-void
+  # exception table: 0 try range(s)
+.end method

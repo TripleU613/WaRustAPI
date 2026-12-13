@@ -19,7 +19,7 @@ comparison-client = ["experimental-noise", "experimental-transport", "experiment
 # the profile's handshake pattern is Observed rather than ReferenceOnly.
 experimental-noise = ["dep:snow"]
 # Opt-in comparison TCP connector; does not imply authenticated messaging.
-experimental-transport = ["tokio/net", "dep:chrono", "dep:icu_properties"]
+experimental-transport = ["tokio/net", "dep:chrono"]
 # Crypto and persisted lab registration; does not enable messaging or login.
 experimental-signal-crypto = ["dep:wacore-libsignal", "dep:rand", "dep:async-trait", "dep:ml-kem"]
 # Lab-only registration transport; maintained TLS provider, unverified protocol.
@@ -32,7 +32,7 @@ experimental-registration-https = [
 token-material = ["dep:zip"]
 
 [dependencies]
-icu_properties = { version = "2.3.0", default-features = false, features = ["compiled_data"], optional = true }
+icu_properties = { version = "2.3.0", default-features = false, features = ["compiled_data"] }
 chrono = { version = "0.4.45", default-features = false, features = ["clock"], optional = true }
 tokio = { workspace = true, features = ["rt", "sync", "time", "macros", "io-util"] }
 bytes.workspace = true

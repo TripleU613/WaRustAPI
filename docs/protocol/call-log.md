@@ -1628,3 +1628,42 @@ Missing or inconsistent ends preserve the undecorated body.
 **Unknown.** Android URI decoding and malformed input equivalence, local
 settings, link detection, suppression policy inputs, subsequent rich text
 processing and handset rendering remain unverified. No link is fetched.
+
+### Reminder headings and spoiler masking
+
+**Confirmed in Android 2.26.43.72.** [1xU.A0N](apk/2.26.43.72-call-reminder-message/compose.txt)
+008e–011e processes context labels, headings, spoiler ranges and the final
+CMU.A01 length limit in that order. Use ReminderPreview.android_formatter
+as the transform for message_body_en on the same preview. It leaves earlier
+plain text and mention steps unchanged. Generic mode bypasses the formatter.
+
+[1eC.A0A](apk/2.26.43.72-call-reminder-headings/identity.txt) 0000–003e
+requires an incoming message and a special chat or B6q author. The B6q
+check is independent of the B6v value used earlier. [DD4.A08](apk/2.26.43.72-call-reminder-headings/enabled.txt)
+requires 0x30fb and 0x2aea. [A0D](apk/2.26.43.72-call-reminder-headings/extra.txt)
+also checks 0x34da. [Ici.A01](apk/2.26.43.72-call-reminder-headings/headings.txt)
+removes the matched prefix and one space. [Ick.A02](apk/2.26.43.72-call-reminder-headings/match.txt)
+accepts a single hash at line start, or one through four with 0x34da
+([JQ6](apk/2.26.43.72-call-reminder-headings/styles.txt)). The separator
+must be U+0020 and the next character must exist and differ from LF.
+
+[27O.A00](apk/2.26.43.72-call-reminder-mask/flag.txt) passes bit 47 to
+[18U.A0h](apk/2.26.43.72-call-reminder-mask/test.txt). When present and
+0x56cd is enabled, [K3b.A05](apk/2.26.43.72-call-reminder-mask/ranges.txt)
+scans UTF-16 pipe pairs. [A06](apk/2.26.43.72-call-reminder-mask/open.txt)
+checks opening whitespace and the preceding boundary.
+[A02](apk/2.26.43.72-call-reminder-mask/close.txt) rejects a following pipe
+and overlap. [A04](apk/2.26.43.72-call-reminder-mask/openCheck.txt) rejects
+empty content and whitespace edges. [A03](apk/2.26.43.72-call-reminder-mask/boundary.txt)
+rejects slash, letters, decimal digits and combining marks, with exceptions
+for variation selector 16 and the keycap mark. It recognizes surrogate pairs
+from either side. [A00](apk/2.26.43.72-call-reminder-mask/mask.txt) 006a–008e
+replaces each matched span including its delimiters with ⠁⠂⠃⠄⠅⠆⠇.
+This operation covers matched inline formatting only. An unmatched opening
+delimiter, including one left by an earlier length cut, can remain visible.
+
+**Inferred.** Settings are a stable snapshot across DD4 calls. ICU properties
+supply character categories in default builds as well as transport builds.
+The [dependency report](dependency-report.md) records this change.
+**Unknown.** Installed Unicode data versions, live flag values, earlier rich
+text transformations and handset rendering remain unverified.

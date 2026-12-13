@@ -2581,6 +2581,13 @@
       "description": "Report the saved call clock path without exposing the timestamp."
     },
     {
+      "symbol": "whatsapp_api::model::call_log::ReminderPreview::android_formatter",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Transform for message_body_en on this preview. Supply ReminderContext, special_chat and special_author (B6q) predicates, message flags and an enabled reader for 0x30fb, 0x2aea, 0x34da and 0x56cd. Context decoration precedes incoming heading removal and matched inline spoiler masking with bit 47. Earlier text and mention steps pass through. Unmatched delimiters may remain visible."
+    },
+    {
       "symbol": "whatsapp_api::model::call_log::ReminderContext",
       "x-cli": null,
       "x-transport": ["library"],

@@ -1,0 +1,70 @@
+# APK-derived structural disassembly: LX/K3b;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A03(ZLI) flags=0x19 registers=6
+  # full signature: LX/K3b;->A03(Ljava/lang/CharSequence;I)Z
+  0000..0006 op=72 invoke-interface {v4, v5}, Ljava/lang/CharSequence;->charAt(I)C
+  0006..0008 op=0a move-result v1
+  0008..000c op=13 const/16 v0, #0x2f
+  000c..000e op=12 const/4 v3, #0x0
+  000e..0012 op=32 if-eq v1, v0, +0x69
+  0012..0018 op=72 invoke-interface {v4, v5}, Ljava/lang/CharSequence;->charAt(I)C
+  0018..001a op=0a move-result v2
+  001a..0020 op=14 const v0, #0xfe0f
+  0020..0024 op=32 if-eq v2, v0, +0x7
+  0024..0028 op=13 const/16 v1, #0x20e3
+  0028..002a op=12 const/4 v0, #0x0
+  002a..002e op=33 if-ne v2, v1, +0x3
+  002e..0030 op=12 const/4 v0, #0x1
+  0030..0032 op=12 const/4 v2, #0x1
+  0032..0036 op=39 if-nez v0, +0x18
+  0036..003c op=72 invoke-interface {v4}, Ljava/lang/CharSequence;->length()I
+  003c..003e op=0a move-result v0
+  003e..0040 op=b1 sub-int/2addr v0, v2
+  0040..0044 op=35 if-ge v5, v0, +0x12
+  0044..0048 op=d8 add-int/lit8 v0, v5, #0x1
+  0048..004e op=72 invoke-interface {v4, v0}, Ljava/lang/CharSequence;->charAt(I)C
+  004e..0050 op=0a move-result v1
+  0050..0056 op=14 const v0, #0xfe0f
+  0056..005a op=32 if-eq v1, v0, +0x6
+  005a..005e op=13 const/16 v0, #0x20e3
+  005e..0062 op=33 if-ne v1, v0, +0x3
+  0062..0064 op=0f return v2
+  0064..006a op=72 invoke-interface {v4, v5}, Ljava/lang/CharSequence;->charAt(I)C
+  006a..006c op=0a move-result v0
+  006c..0072 op=71 invoke-static {v0}, Ljava/lang/Character;->isLowSurrogate(C)Z
+  0072..0074 op=0a move-result v0
+  0074..0078 op=38 if-eqz v0, +0x31
+  0078..007c op=3d if-lez v5, +0x2f
+  007c..0080 op=d8 add-int/lit8 v1, v5, #0xff (-1)
+  0080..0086 op=72 invoke-interface {v4, v1}, Ljava/lang/CharSequence;->charAt(I)C
+  0086..0088 op=0a move-result v0
+  0088..008e op=71 invoke-static {v0}, Ljava/lang/Character;->isHighSurrogate(C)Z
+  008e..0090 op=0a move-result v0
+  0090..0094 op=38 if-eqz v0, +0x23
+  0094..009a op=72 invoke-interface {v4, v1}, Ljava/lang/CharSequence;->charAt(I)C
+  009a..009c op=0a move-result v1
+  009c..00a2 op=72 invoke-interface {v4, v5}, Ljava/lang/CharSequence;->charAt(I)C
+  00a2..00a4 op=0a move-result v0
+  00a4..00aa op=71 invoke-static {v1, v0}, Ljava/lang/Character;->toCodePoint(CC)I
+  00aa..00ac op=0a move-result v1
+  00ac..00b2 op=71 invoke-static {v1}, Ljava/lang/Character;->isLetterOrDigit(I)Z
+  00b2..00b4 op=0a move-result v0
+  00b4..00b8 op=39 if-nez v0, +0x16
+  00b8..00be op=71 invoke-static {v1}, Ljava/lang/Character;->getType(I)I
+  00be..00c0 op=0a move-result v1
+  00c0..00c2 op=12 const/4 v0, #0x6
+  00c2..00c6 op=32 if-eq v1, v0, +0xf
+  00c6..00c8 op=12 const/4 v0, #0x7
+  00c8..00cc op=32 if-eq v1, v0, +0xc
+  00cc..00d0 op=13 const/16 v0, #0x8
+  00d0..00d4 op=32 if-eq v1, v0, +0x8
+  00d4..00d6 op=0f return v2
+  00d6..00dc op=71 invoke-static {v4, v5}, Ljava/lang/Character;->codePointAt(Ljava/lang/CharSequence;I)I
+  00dc..00de op=0a move-result v1
+  00de..00e0 op=28 goto -0x19
+  00e0..00e2 op=0f return v3
+  # exception table: 0 try range(s)
+.end method
