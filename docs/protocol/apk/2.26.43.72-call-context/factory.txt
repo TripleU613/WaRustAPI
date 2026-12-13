@@ -1,0 +1,17 @@
+# APK-derived structural disassembly: LX/EI8;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A00(LLLJ) flags=0x19 registers=8
+  # full signature: LX/EI8;->A00(LX/1dW;LX/DiW;J)LX/Edb;
+  0000..0002 op=07 move-object v1, v4
+  0002..0004 op=07 move-object v2, v5
+  0004..000a op=71 invoke-static {v5, v4}, LX/00l;->A0A(Ljava/lang/Object;Ljava/lang/Object;)V
+  000a..000e op=22 new-instance v0, LX/Edb;
+  000e..0010 op=04 move-wide v4, v6
+  0010..0012 op=07 move-object v3, v2
+  0012..0018 op=76 invoke-direct/range {v0..v5}, LX/Edb;-><init>(LX/1dW;LX/DiW;LX/DiW;J)V
+  0018..001a op=11 return-object v0
+  # exception table: 0 try range(s)
+.end method

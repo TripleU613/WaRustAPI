@@ -1,0 +1,58 @@
+{
+  "builder.txt": {
+    "bytes": 5076,
+    "sha256": "6d679205882b2f33d80190813176a606c61e456cac044907ee2bde7123f7c9a2"
+  },
+  "context.txt": {
+    "bytes": 4004,
+    "sha256": "5f1d38781c9e44cc818507f82250711ecad7900082bb35598e4e340d214ff64c"
+  },
+  "default.txt": {
+    "bytes": 2570,
+    "sha256": "c90e2a4785a9348ee08eaf93944d487bbd5870accc1d5897050b7cf3878dd8b7"
+  },
+  "factory.txt": {
+    "bytes": 853,
+    "sha256": "e0356b9024d2c881b1abc104ff9320d930d646041f55ab29965ac55a1a4a24b3"
+  },
+  "inventory.json": {
+    "bytes": 2741,
+    "sha256": "362fcbfe5a062331bf8c4ee4c0eb6b616ee57b7a34d020c1a8b631aa9740a13a"
+  },
+  "manifest.json": {
+    "bytes": 1000,
+    "sha256": "af9eafff8b7060c2d4513d4adb98ec0d35c98c8b86dcf2b4ab47a31ae8fd25ef"
+  },
+  "nested.txt": {
+    "bytes": 5488,
+    "sha256": "d43e912fb8f323cc5aa2e516268c326c2fc98d75628acb94f04b1d5162521e93"
+  },
+  "nested2.txt": {
+    "bytes": 12016,
+    "sha256": "1bfc904ee878eb03292fb932d0796c1608a5c3c5a4d03b63d936096973442d6f"
+  },
+  "nested3.txt": {
+    "bytes": 21295,
+    "sha256": "62e0ce519b41d656b6378775f3d23522bd57e8560019dbfd566314c6e32b1830"
+  },
+  "nested4.txt": {
+    "bytes": 18961,
+    "sha256": "9efb502d57fd16a02ad959e5ff79354f3024fd12b93ff1fcf57cf0be24503756"
+  },
+  "parse.txt": {
+    "bytes": 154629,
+    "sha256": "b2ae471e785105889eba8a585c7744dcd5025997a0cdcb52406d3b0fbf6f434d"
+  },
+  "stored.txt": {
+    "bytes": 2657,
+    "sha256": "39c2b762ebf3546c3f88107ea7722096024ba9e257ad8bc6336b2b57ef12987a"
+  },
+  "targets.json": {
+    "bytes": 3051,
+    "sha256": "b208ce843cc5ae6fb2f520ca3b81132fd6940be57dc65bca5d4fa58e33a1048d"
+  },
+  "tokens.json": {
+    "bytes": 23020,
+    "sha256": "eb23b56ce46354e68e6c09f38d69e568e8c3a7c012bc02450e15454531cb002a"
+  }
+}

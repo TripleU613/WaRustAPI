@@ -1,0 +1,26 @@
+{
+  "names": {
+    "class": "LX/F2D;",
+    "file": "names.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "toString",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log.rs"
+    ]
+  },
+  "one": {
+    "class": "LX/2LA;",
+    "file": "one.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A1Z",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log.rs"
+    ]
+  }
+}

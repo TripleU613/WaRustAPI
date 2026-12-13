@@ -164,6 +164,63 @@ mod tests {
     }
 
     #[test]
+    fn call_history_quote_and_ordinary_return_branches_are_separate() {
+        let raw = b"\xaa\x04\x06\x08\x01\x10\x03\x20\x02";
+        for n in [node(), group_node()] {
+            let SyncEvent::NewMessage(ordinary) = event(b"fixture", &n, raw) else {
+                panic!()
+            };
+            let mut prior = CallHistoryRow::from_message(&ordinary, None).unwrap();
+            prior.video = false;
+            prior.result = 2;
+            prior.offer_silence_reason = 1;
+            assert!(CallHistoryRow::reconcile(&ordinary, None).is_none());
+            assert_eq!(
+                CallHistoryRow::reconcile(&ordinary, Some(&prior)),
+                Some(prior.clone())
+            );
+            let reply = |id: &str, body: Vec<u8>| {
+                let payload = crate::transport::quotes::reply_payload(
+                    "reply",
+                    id,
+                    "15555550100@s.whatsapp.net",
+                    body,
+                );
+                let SyncEvent::NewMessage(m) = event(b"fixture", &n, &payload) else {
+                    panic!()
+                };
+                m
+            };
+            let m = reply("target", raw.to_vec());
+            let row = CallHistoryRow::reconcile(&m, Some(&prior)).unwrap();
+            assert_eq!(row.key.call_id, "call:target");
+            assert_eq!(
+                (row.video, row.result, row.call_type, row.timestamp_ms),
+                (true, 4, 2, Some(0))
+            );
+            assert_eq!(row.offer_silence_reason, 0);
+            prior.key.call_id = row.key.call_id.clone();
+            assert!(CallHistoryRow::reconcile(&ordinary, Some(&prior)).is_none());
+            let mut expected = row.clone();
+            expected.offer_silence_reason = 1;
+            assert_eq!(CallHistoryRow::reconcile(&m, Some(&prior)), Some(expected));
+            assert_eq!(CallHistoryRow::reconcile(&m, None), Some(row));
+            let mut json = serde_json::to_value(&m).unwrap();
+            assert_eq!(
+                serde_json::from_value::<crate::model::message::Message>(json.clone()).unwrap(),
+                m
+            );
+            json.as_object_mut().unwrap().remove("quoted_call");
+            let old: crate::model::message::Message = serde_json::from_value(json.clone()).unwrap();
+            assert_eq!(serde_json::to_value(&old).unwrap(), json);
+            assert!(CallHistoryRow::reconcile(&old, Some(&prior)).is_none());
+            for bad in [raw[..5].to_vec(), [raw.as_slice(), b"\x0a\x00"].concat()] {
+                assert!(reply("target", bad).quoted_call.is_none());
+            }
+        }
+    }
+
+    #[test]
     fn call_log_explicit_defaults_and_sender_claims() {
         for n in [node(), group_node()] {
             let SyncEvent::NewMessage(m) =

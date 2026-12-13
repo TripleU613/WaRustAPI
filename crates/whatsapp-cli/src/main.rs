@@ -962,6 +962,9 @@ enum Cmd {
         /// Inspect private Android call history candidates in the next batch without acknowledging it.
         #[arg(long, conflicts_with_all = ["summary", "ack"])]
         call_history: bool,
+        /// Inspect private call snapshots embedded in text replies without acknowledging events.
+        #[arg(long, conflicts_with_all = ["summary", "ack", "call_history"])]
+        quoted_calls: bool,
         /// Print event kinds only, without message content or identifiers.
         /// With `--json`, one object with the cursors and the kinds.
         #[arg(long)]
@@ -3197,6 +3200,7 @@ async fn run(cli: Cli) -> Result<(), Error> {
         }
         Cmd::Events {
             call_history,
+            quoted_calls,
             summary,
             consumer,
             limit,
@@ -3207,11 +3211,14 @@ async fn run(cli: Cli) -> Result<(), Error> {
             let engine = c.events(consumer.clone());
             let after: EventCursor = engine.acknowledged_cursor().await?;
             let batch = engine.next_batch(after, *limit).await?;
-            if *call_history {
+            if *call_history || *quoted_calls {
                 let rows: Vec<_> = batch
                     .events
                     .iter()
                     .filter_map(|e| match &e.event {
+                        whatsapp_api::sync::SyncEvent::NewMessage(m) if *quoted_calls => {
+                            whatsapp_api::model::call_log::CallHistoryRow::reconcile(m, None)
+                        }
                         whatsapp_api::sync::SyncEvent::NewMessage(m) => {
                             whatsapp_api::model::call_log::CallHistoryRow::from_message(m, None)
                         }
@@ -3224,6 +3231,8 @@ async fn run(cli: Cli) -> Result<(), Error> {
                         serde_json::to_string_pretty(&rows)
                             .map_err(|_| Error::invalid("event", "cannot encode call history"))?
                     );
+                } else if *quoted_calls {
+                    println!("Quoted call snapshots: {}", rows.len());
                 } else {
                     println!("Call history candidates: {}", rows.len());
                 }
@@ -3734,6 +3743,14 @@ mod group_reference_cli_tests {
     use super::*;
     #[test]
     fn call_history_inspection_never_acknowledges_or_overrides_summary() {
+        assert!(
+            Cli::try_parse_from(["whatsapp-cli", "events", "--quoted-calls", "--json"]).is_ok()
+        );
+        for flag in ["--ack", "--summary", "--call-history"] {
+            assert!(
+                Cli::try_parse_from(["whatsapp-cli", "events", "--quoted-calls", flag]).is_err()
+            );
+        }
         assert!(
             Cli::try_parse_from(["whatsapp-cli", "events", "--call-history", "--json"]).is_ok()
         );

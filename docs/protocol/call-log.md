@@ -60,5 +60,44 @@ missing group sender and omission of sender duration.
 Add `--json` for private details. This uses no prior row, so the reason is zero.
 The CLI rejects `--summary` and `--ack` with this flag. It writes no call history.
 
-**Unknown.** F2D.A0X provenance, full identity resolution and live persistence.
+**Unknown.** Full identity resolution and live persistence. The flag is traced below.
 Rust uses the available server timestamp and leaves a missing timestamp null.
+
+## Quoted call reconciliation
+
+**Confirmed in Android 2.26.43.72.** [F2D.toString](apk/2.26.43.72-call-quote/names.txt)
+0054–005c and 0198–01ac links A0X through v26 to `isQuotedMessage`.
+The [constructor](apk/2.26.43.72-call-context/context.txt) copies v34.
+[Edb.A00](apk/2.26.43.72-call-context/builder.txt) passes A0P in v48
+of the v16–v51 range. [Edb initialization](apk/2.26.43.72-call-context/default.txt)
+sets it false. [F2g.A05](apk/2.26.43.72-call-context/parse.txt) at
+2330–2346 builds the target key from the quoted stanza ID. At 23ae–23c4
+it passes a zero timestamp to [EI8.A00](apk/2.26.43.72-call-context/factory.txt)
+and sets A0P true. [DtX.CR1](apk/2.26.43.72-call-context/stored.txt)
+also uses [true](apk/2.26.43.72-call-quote/one.txt) for quoted status.
+The remaining constructor paths propagate A0X through
+[F2D.A05](apk/2.26.43.72-call-context/nested.txt),
+[FQD.C9J](apk/2.26.43.72-call-context/nested2.txt),
+[FQJ.C9d](apk/2.26.43.72-call-context/nested3.txt) and both
+[FQK.C9d](apk/2.26.43.72-call-context/nested4.txt) calls.
+
+[FPs.CR7](apk/2.26.43.72-call-log/FPs-CR7.txt) 0222–0248 and 027a
+therefore returns the newly built candidate for a quote. An ordinary
+call log returns the local row unchanged on a hit and null on a miss.
+
+**Inferred Rust mapping, offline tested.** Supported text and question
+replies retain an optional private `quoted_call` claim. The quote must
+decode independently as a call log. `CallHistoryRow::reconcile` uses the
+existing reply target for identity. A matching prior row supplies only the
+validated local silence reason to a quote. Ordinary reports require an
+exact prior key. The separate `from_message` method still exposes the
+pre-decision candidate for inspection.
+
+Use `events --quoted-calls` to count snapshots in the next batch or add
+`--json` for private rows. No prior history is supplied. This read does
+not advance the cursor or modify history. Tests cover direct and group
+quotes, unrelated prior rows, mixed and truncated payloads, and loading
+older events without the new field.
+
+**Unknown.** Live rendering, complete sender attribution for own group
+quotes, nested status and media paths, and durable Android history parity.

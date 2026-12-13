@@ -148,7 +148,7 @@ store inspections ([HTTP API parity](#http-api-parity)). Every other operation i
 | Question and reply media | offline wrapped attachments and context-marked questions | events, media-list | [Media](protocol/questions.md#media-attachments) | Live rollout and sending |
 | Text questions | offline wrapper and context flag for direct, group and authenticated own copies | events | [Questions](protocol/questions.md) | Live settings and sending |
 | Channel invitations | offline admin and V2 follower receive | events | [Channel invitations](protocol/channel-invitations.md) | Live validation, legacy follower format, acceptance and sending |
-| Received call logs | offline direct, group and authenticated own copies | events | [Call logs](protocol/call-log.md) | [History candidates](protocol/call-log.md#history-candidates) via `events --call-history`. Native return policy, persistent history, live validation and sending open |
+| Received call logs | offline direct, group and authenticated own copies | events | [Call logs](protocol/call-log.md) | [History candidates](protocol/call-log.md#history-candidates) via `events --call-history`. [Quote reconciliation](protocol/call-log.md#quoted-call-reconciliation) via `events --quoted-calls`. Persistent history, live validation and sending open |
 | Calls (voice/video) | absent | — | — | Not researched |
 
 ## Groups, communities, channels, status, broadcast

@@ -1192,6 +1192,15 @@ fn project(
             return unsupported();
         }
     }
+    // F2g.A05 builds a separate isQuotedMessage context. Only expose
+    // a complete, unambiguous embedded call log on a supported reply.
+    let quoted_call = nested_quote.as_deref().and_then(|raw| {
+        let fields = crate::signal::direct::payload_fields(raw).ok()?;
+        match call_log::decode(raw, &fields)? {
+            MessageContent::CallLog(log) => Some(log),
+            _ => None,
+        }
+    });
     let quoted_status = nested_quote
         .as_deref()
         .and_then(|q| status_quote::decode(q, Some(sender.contact.jid())));
@@ -1235,6 +1244,7 @@ fn project(
         feature_eligibilities,
         forwarding,
         quoted_question,
+        quoted_call,
         quoted_status,
         ephemerality: Ephemerality {
             expiration_seconds,

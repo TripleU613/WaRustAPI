@@ -794,6 +794,9 @@ pub struct Message {
     /// Question and answer snapshot supplied with a reply.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub quoted_question: Option<Box<QuotedQuestion>>,
+    /// Sender-reported call in a text quote. This is not a local history record.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub quoted_call: Option<Box<super::call_log::CallLog>>,
     /// A status answer carried by the quote inside a text reply.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub quoted_status: Option<Box<super::status_notification::QuotedStatusAnswer>>,

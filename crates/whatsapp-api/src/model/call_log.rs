@@ -138,19 +138,59 @@ impl CallHistoryRow {
         let MessageContent::CallLog(log) = &message.content else {
             return None;
         };
+        Self::candidate(
+            &message.key,
+            log,
+            message.server_timestamp.map(|t| t.0),
+            prior,
+        )
+    }
+
+    /// Android 2.26.43.72 FPs.CR7 0222..0248. The caller supplies an
+    /// account-local history row. A quote is a private display snapshot.
+    /// Ordinary received reports cannot manufacture local history.
+    pub fn reconcile(message: &Message, prior: Option<&Self>) -> Option<Self> {
+        if matches!(&message.content, MessageContent::CallLog(_)) {
+            let prior = prior?;
+            let row = Self::from_message(message, Some(prior))?;
+            return (row.key == prior.key).then(|| prior.clone());
+        }
+        let reference = match &message.content {
+            MessageContent::Text { quoted, .. } => quoted.as_ref()?,
+            MessageContent::Question(q) => q.quoted.as_ref()?,
+            _ => return None,
+        };
+        if reference.key.chat != message.key.chat {
+            return None;
+        }
+        // F2g.A05 2330..2346 and 23ae..23c4 pass the quoted key and zero time.
+        Self::candidate(
+            &reference.key,
+            message.quoted_call.as_deref()?,
+            Some(0),
+            prior,
+        )
+    }
+
+    fn candidate(
+        message_key: &super::message::MessageKey,
+        log: &CallLog,
+        timestamp_ms: Option<i64>,
+        prior: Option<&Self>,
+    ) -> Option<Self> {
         // FPs.CR7 0116..0158, 01cc..01e4 and 0202..0222.
-        let (user, group) = match &message.key.chat {
+        let (user, group) = match &message_key.chat {
             ChatId::Direct(user) => (user, None),
             ChatId::Group(g) => (
-                &message.key.sender.as_ref()?.contact,
+                &message_key.sender.as_ref()?.contact,
                 Some(g.jid().to_string()),
             ),
             ChatId::Broadcast(_) => return None,
         };
         let key = CallHistoryKey {
-            call_id: format!("call:{}", message.key.id.as_str()),
+            call_id: format!("call:{}", message_key.id.as_str()),
             user: user.jid().to_string(),
-            from_me: message.key.direction == Direction::Outgoing,
+            from_me: message_key.direction == Direction::Outgoing,
             transaction_id: -1,
         };
         // 0kd.A07 compares all four columns. CR7 01ee..0202 copies
@@ -162,7 +202,7 @@ impl CallHistoryRow {
             key,
             group,
             offer_silence_reason,
-            timestamp_ms: message.server_timestamp.map(|t| t.0),
+            timestamp_ms,
             video: log.video,
             result: log.outcome.history_result(),
             call_type: match log.call_type {

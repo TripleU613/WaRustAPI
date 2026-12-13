@@ -106,6 +106,7 @@ impl PollCheckpoint {
                 feature_eligibilities: None,
                 forwarding: None,
                 quoted_question: None,
+                quoted_call: None,
                 quoted_status: None,
                 ephemerality: Default::default(),
             }))?;

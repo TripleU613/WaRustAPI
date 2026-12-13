@@ -14850,6 +14850,14 @@
               "type": "boolean"
             },
             "description": "CLI --call-history only. Inspect candidates from the next batch, without --ack or --summary. Count by default. --json emits a private array without prior history."
+          },
+          {
+            "name": "quoted-calls",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            },
+            "description": "CLI --quoted-calls. Count quoted call snapshots in the next batch. --json prints the private array. Incompatible with --summary, --ack and --call-history."
           }
         ],
         "responses": {
@@ -14869,7 +14877,8 @@
           "whatsapp_api::outbox::Outbox::by_wire_id",
           "whatsapp_api::outbox::Outbox::by_wire_id_in_write",
           "whatsapp_api::model::call_log::CallHistoryRow::from_message",
-          "whatsapp_api::model::call_log::CallOutcome::history_result"
+          "whatsapp_api::model::call_log::CallOutcome::history_result",
+          "whatsapp_api::model::call_log::CallHistoryRow::reconcile"
         ],
         "x-call-history": {
           "type": "array",
@@ -14976,6 +14985,22 @@
             }
           },
           "description": "CLI events --call-history --json. Candidates before native return policy, in journal order. No account history write."
+        },
+        "x-quoted-calls": {
+          "type": "array",
+          "items": {
+            "$ref": "#/paths/~1v1~1events/get/x-call-history/items"
+          },
+          "description": "CLI events --quoted-calls --json. Quoted snapshots with timestamp_ms zero, no prior history, no cursor advance."
+        },
+        "x-quoted-call-metadata": {
+          "type": "object",
+          "description": "Optional NewMessage.quoted_call on supported text replies. Private embedded sender claims only.",
+          "properties": {
+            "quoted_call": {
+              "$ref": "#/components/schemas/CallLogContent/properties/CallLog"
+            }
+          }
         }
       }
     },
