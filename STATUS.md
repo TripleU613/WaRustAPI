@@ -1,3 +1,5 @@
+**Poll label length (2026-12-13, offline).** Local option checks now use the Android sequence table when the caller supplies no count. [Extraction and limits](docs/protocol/poll-add.md#poll-label-sequence-length)
+
 **Local poll additions (2026-12-13, offline).** AndroidPoll::prepare_local_option checks sender eligibility, deadline, capacity and duplicate names before deriving the option digest. [Evidence and runtime inputs](docs/protocol/poll-add.md#preparing-a-local-option)
 
 **Journal-bound poll edits (2026-12-13, offline).** The store checks the retained creation and automatically scoped option rows together. [Identity and history limits](docs/protocol/poll-add.md#journal-bound-creator-edit-check)

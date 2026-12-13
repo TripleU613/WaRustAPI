@@ -7,6 +7,7 @@ pub use ack::{
 mod conflicts;
 mod creator_edit;
 pub use creator_edit::PollEditError;
+mod emoji;
 mod images;
 mod local_add;
 use super::message::MediaReference;

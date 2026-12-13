@@ -1,0 +1,14 @@
+# APK-derived structural disassembly: LX/2BJ;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method <clinit>(V) flags=0x10009 registers=1
+  # full signature: LX/2BJ;-><clinit>()V
+  0000..0004 op=13 const/16 v0, #0x2a
+  0004..0008 op=23 new-array v0, v0, [I
+  0008..000e op=26 fill-array-data v0, payload@0x14, element_width=4, size=42, data=[23 00 00 00 23 00 00 00 2a 00 00 00 2a 00 00 00 30 00 00 00 39 00 00 00 a9 00 00 00 a9 00 00 00 ae 00 00 00 ae 00 00 00 0d 20 00 00 0d 20 00 00 3c 20 00 00 3c 20 00 00 49 20 00 00 49 20 00 00 22 21 00 00 22 21 00 00 39 21 00 00 39 21 00 00 94 21 00 00 aa 21 00 00 1a 23 00 00 28 23 00 00 cf 23 00 00 64 27 00 00 95 27 00 00 bf 27 00 00 34 29 00 00 35 29 00 00 05 2b 00 00 55 2b 00 00 30 30 00 00 30 30 00 00 3d 30 00 00 3d 30 00 00 97 32 00 00 99 32 00 00 01 e0 00 00 37 e5 00 00 04 f0 01 00 f8 fa 01 00]
+  000e..0012 op=69 sput-object v0, LX/2BJ;->A00:[I
+  0012..0014 op=0e return-void
+  0014..00c4 op=00 fill-array-data-payload element_width=4, size=42, data=[23 00 00 00 23 00 00 00 2a 00 00 00 2a 00 00 00 30 00 00 00 39 00 00 00 a9 00 00 00 a9 00 00 00 ae 00 00 00 ae 00 00 00 0d 20 00 00 0d 20 00 00 3c 20 00 00 3c 20 00 00 49 20 00 00 49 20 00 00 22 21 00 00 22 21 00 00 39 21 00 00 39 21 00 00 94 21 00 00 aa 21 00 00 1a 23 00 00 28 23 00 00 cf 23 00 00 64 27 00 00 95 27 00 00 bf 27 00 00 34 29 00 00 35 29 00 00 05 2b 00 00 55 2b 00 00 30 30 00 00 30 30 00 00 3d 30 00 00 3d 30 00 00 97 32 00 00 99 32 00 00 01 e0 00 00 37 e5 00 00 04 f0 01 00 f8 fa 01 00]
+.end method

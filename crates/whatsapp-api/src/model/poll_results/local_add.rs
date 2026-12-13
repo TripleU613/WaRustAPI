@@ -37,7 +37,7 @@ pub enum LocalPollError {
     Disabled,
     /// Blank or over either limit.
     InvalidName,
-    /// A native sequence count is needed to decide the label limit.
+    /// Reserved for callers using older builds without a bundled counter.
     CountRequired,
     /// Persisted options unavailable.
     MissingRows,
@@ -68,6 +68,7 @@ impl std::fmt::Debug for PreparedPollOption {
 impl AndroidPoll {
     /// Evaluate EdN.A00 on the supplied poll rows. The optional counter
     /// receives the trimmed label when the scalar upper bound exceeds 0x57f.
+    /// Returning None selects the bundled Android 2.26.43.72 counter.
     /// No persistence, queueing or transmission occurs.
     pub fn prepare_local_option(
         &self,
@@ -97,7 +98,7 @@ impl AndroidPoll {
         }
         let limit = rules.label_limit as usize;
         if name.chars().count() > limit {
-            let n = count(name).ok_or(CountRequired)?;
+            let n = count(name).unwrap_or_else(|| super::emoji::count(name));
             if n == 0 || n > limit {
                 return Err(InvalidName);
             }
@@ -199,7 +200,8 @@ mod tests {
         assert!(prepare("b").is_ok());
         assert_eq!(prepare("  "), Err(InvalidName));
         assert_eq!(prepare(&"😀".repeat(1251)), Err(InvalidName));
-        assert_eq!(prepare("👩‍💻"), Err(CountRequired));
+        assert!(prepare("👩‍💻").is_ok());
+        assert_eq!(prepare("👩‍💻AB"), Err(InvalidName));
         assert!(
             p.prepare_local_option(Some(&s), " 👩‍💻 ", r, |v| {
                 assert_eq!(v, "👩‍💻");

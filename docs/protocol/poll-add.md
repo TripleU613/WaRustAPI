@@ -510,10 +510,28 @@ before exact equality. At 00e2..0118 DwC receives the trimmed name and
 **Inferred and offline tested.** AndroidPoll::prepare_local_option accepts
 the current same-poll snapshot and explicit runtime inputs. Each native
 [advance](apk/2.26.43.72-poll-local-add/advance.txt) consumes at least one
-code point. When the scalar count exceeds the configured limit, the callback
-must supply the exact Android sequence count or the result is CountRequired.
-Tests cover UTF-16 limits, duplicate case sensitivity, digest padding,
-creator override, participant restrictions and deadline equality.
+code point. Above the scalar limit the supplied counter can override the
+bundled Android count. Returning None uses the bundled count.
 
-**Unknown** exact [sequence table](apk/2.26.43.72-poll-local-add/sequence.txt)
-selection and live settings. This library call does not persist or send.
+### Poll label sequence length
+
+**Confirmed in Android 2.26.43.72.** [Jue.A01](apk/2.26.43.72-poll-local-add/count.txt)
+restarts [1cb.A01](apk/2.26.43.72-poll-emoji/reader.txt) at each label
+position. [1cd.A00](apk/2.26.43.72-poll-local-add/sequence.txt) with false
+searches sorted code points in 1ch between 1ci and 1cj offsets. Positive
+1cl links continue, negative links terminate, and a miss or end uses 1ck
+at the current node. A missing result advances one scalar. Otherwise
+[1cc.A04](apk/2.26.43.72-poll-emoji/advance.txt) counts the low four bits
+of the result in code points, skipping U+FE0F and including one trailing
+U+FE0F. The matched prefix and consumed span can differ. For example,
+1 followed by U+FE0E and U+20E3 consumes two scalars on the first step,
+leaving the combining keycap for the second step.
+
+**Offline verified.** Run `python docs/protocol/poll_emoji.py /path/to/WhatsApp.1.apk`
+and compare stdout with `crates/whatsapp-api/src/model/poll_results/emoji/table.rs`.
+The extractor pins the APK hash, locates the unique DEX array payloads using
+[retained initializer prefixes](apk/2.26.43.72-poll-emoji/targets.json)
+and checks every root key against optional 2BJ ranges. Only widths and
+transitions are retained in Rust. Tests visit all 6,538 recognized paths.
+This covers whole valid Unicode strings. **Unknown** live settings and
+handset behavior. The library call does not persist or send.

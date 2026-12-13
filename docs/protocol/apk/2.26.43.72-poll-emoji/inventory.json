@@ -1,0 +1,92 @@
+{
+  "categories": {
+    "android_metadata": {
+      "compressed_bytes": 14759286,
+      "entries": 2,
+      "uncompressed_bytes": 15093276
+    },
+    "dex": {
+      "compressed_bytes": 40961500,
+      "entries": 13,
+      "uncompressed_bytes": 100847852
+    },
+    "native_libraries": {
+      "compressed_bytes": 64513876,
+      "entries": 12,
+      "uncompressed_bytes": 64513876
+    },
+    "other_excluded": {
+      "compressed_bytes": 85639,
+      "entries": 144,
+      "uncompressed_bytes": 397261
+    },
+    "resources_and_assets_excluded": {
+      "compressed_bytes": 32313960,
+      "entries": 15550,
+      "uncompressed_bytes": 45812804
+    },
+    "signature_and_packaging_metadata": {
+      "compressed_bytes": 1176691,
+      "entries": 7,
+      "uncompressed_bytes": 2641285
+    }
+  },
+  "code_and_manifest": {
+    "AndroidManifest.xml": {
+      "bytes": 385516,
+      "sha256": "bdd4124e0cdc9197bc081f430093733c734a9114fe984463e6e9e87c949f8f81"
+    },
+    "classes.dex": {
+      "bytes": 10673760,
+      "sha256": "96fd9ecb4e4c75782e4049243e897196416649c6ba93ac507d6c829271ecda79"
+    },
+    "classes10.dex": {
+      "bytes": 7594660,
+      "sha256": "8980bf41b96b63435e5d63867178d4a913186f9c542e5dd660c38ee92a43b6af"
+    },
+    "classes11.dex": {
+      "bytes": 8888328,
+      "sha256": "cef58de51a799f5bfb0070e2cdcfcee58c34aff87db5c5fe12fbb31a032f5e53"
+    },
+    "classes12.dex": {
+      "bytes": 8947116,
+      "sha256": "9e446d0886989620b54549b7cbbd1c6bd0f7264873c0c3a61d4d17321165609d"
+    },
+    "classes13.dex": {
+      "bytes": 7597692,
+      "sha256": "5087cf91352d89799e2cf22cdc17fb5af617fcd4f1e793c33eefd03c3a17f9c1"
+    },
+    "classes2.dex": {
+      "bytes": 3333468,
+      "sha256": "ea27f84969639367868260a93cd747ce1b1bc7c3ad65deec5e100c9eb272ac69"
+    },
+    "classes3.dex": {
+      "bytes": 4970612,
+      "sha256": "87c04be8e5061de9c36eca2c2ba274c98246fe3e708e05d123e7049469f94b80"
+    },
+    "classes4.dex": {
+      "bytes": 8373888,
+      "sha256": "fb344162f9455b5ee279bc72bf4cad93c90d426133774b76bbc82eeae275ee88"
+    },
+    "classes5.dex": {
+      "bytes": 6620884,
+      "sha256": "4c07aa26aea9f3ce53d2215e638757d5828bebff4ae4abcf298a95afcd0b48b3"
+    },
+    "classes6.dex": {
+      "bytes": 7447252,
+      "sha256": "e145407c11616da58f7e312a3ec1841073f15ad817e31d844703ffd5fd32af10"
+    },
+    "classes7.dex": {
+      "bytes": 6993092,
+      "sha256": "d7f97f3dee810c15163962e41281f95f97acd47ccb044deee50746e19d194113"
+    },
+    "classes8.dex": {
+      "bytes": 10087444,
+      "sha256": "1a367652824a8af16f3e6fe7e7a4b45c52ac3488ffce658405660a7ce0367af5"
+    },
+    "classes9.dex": {
+      "bytes": 9319656,
+      "sha256": "69b5dd3dd103767394fdc386976a6ae606bac58704357a306bbb985a0d0598dc"
+    }
+  }
+}

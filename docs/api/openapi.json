@@ -1915,7 +1915,7 @@
       "x-cli": null,
       "x-transport": ["library"],
       "x-live": false,
-      "description": "Check local sender gates, clock, label and persisted rows with supplied LocalPollRules. Returns a trimmed name and padded Base64 option_sha256 or Disabled, InvalidName, CountRequired, MissingRows, Ineligible, Closed, Full or Duplicate. The optional count result is required beyond the scalar upper bound. No persistence or transmission."
+      "description": "Check local sender gates, clock, label and persisted rows with supplied LocalPollRules. Returns a trimmed name and padded Base64 option_sha256 or Disabled, InvalidName, MissingRows, Ineligible, Closed, Full or Duplicate. When the scalar upper bound exceeds the limit, a None callback result uses the bundled Android 2.26.43.72 sequence count. No persistence or transmission."
     },
     {
       "symbol": "whatsapp_api::model::message::Message::check_poll_edit",

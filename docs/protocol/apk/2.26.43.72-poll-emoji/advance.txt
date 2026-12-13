@@ -1,0 +1,38 @@
+# APK-derived structural disassembly: LX/1cc;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A04(IIJ) flags=0x1 registers=9
+  # full signature: LX/1cc;->A04(IJ)I
+  0000..0004 op=16 const-wide/16 v0, #0xf
+  0004..0006 op=c0 and-long/2addr v7, v0
+  0006..0008 op=84 long-to-int v4, v7
+  0008..000a op=12 const/4 v3, #0x0
+  000a..000c op=12 const/4 v2, #0x0
+  000c..0010 op=35 if-ge v3, v4, +0x19
+  0010..0014 op=54 iget-object v1, v5, LX/1cc;->A02:Ljava/lang/CharSequence;
+  0014..0018 op=90 add-int v0, v6, v2
+  0018..001e op=71 invoke-static {v1, v0}, Ljava/lang/Character;->codePointAt(Ljava/lang/CharSequence;I)I
+  001e..0020 op=0a move-result v1
+  0020..0026 op=71 invoke-static {v1}, Ljava/lang/Character;->charCount(I)I
+  0026..0028 op=0a move-result v0
+  0028..002a op=b0 add-int/2addr v2, v0
+  002a..0030 op=14 const v0, #0xfe0f
+  0030..0034 op=33 if-ne v1, v0, +0x4
+  0034..0038 op=d8 add-int/lit8 v3, v3, #0xff (-1)
+  0038..003c op=d8 add-int/lit8 v3, v3, #0x1
+  003c..003e op=28 goto -0x18
+  003e..0040 op=b0 add-int/2addr v6, v2
+  0040..0044 op=52 iget v0, v5, LX/1cc;->A01:I
+  0044..0048 op=35 if-ge v6, v0, +0x12
+  0048..004c op=54 iget-object v0, v5, LX/1cc;->A02:Ljava/lang/CharSequence;
+  004c..0052 op=71 invoke-static {v0, v6}, Ljava/lang/Character;->codePointAt(Ljava/lang/CharSequence;I)I
+  0052..0054 op=0a move-result v1
+  0054..005a op=14 const v0, #0xfe0f
+  005a..005e op=33 if-ne v1, v0, +0x7
+  005e..0064 op=71 invoke-static {v1}, Ljava/lang/Character;->charCount(I)I
+  0064..0066 op=0a move-result v0
+  0066..0068 op=b0 add-int/2addr v2, v0
+  0068..006a op=0f return v2
+.end method

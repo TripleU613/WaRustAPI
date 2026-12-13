@@ -1,0 +1,90 @@
+{
+  "1ch": {
+    "class": "LX/1ch;",
+    "file": "1ch.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "<clinit>",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/poll_results/emoji.rs"
+    ]
+  },
+  "1ci": {
+    "class": "LX/1ci;",
+    "file": "1ci.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "<clinit>",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/poll_results/emoji.rs"
+    ]
+  },
+  "1cj": {
+    "class": "LX/1cj;",
+    "file": "1cj.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "<clinit>",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/poll_results/emoji.rs"
+    ]
+  },
+  "1ck": {
+    "class": "LX/1ck;",
+    "file": "1ck.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "<clinit>",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/poll_results/emoji.rs"
+    ]
+  },
+  "1cl": {
+    "class": "LX/1cl;",
+    "file": "1cl.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "<clinit>",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/poll_results/emoji.rs"
+    ]
+  },
+  "2BJ": {
+    "class": "LX/2BJ;",
+    "file": "2BJ.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "<clinit>",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/poll_results/emoji.rs"
+    ]
+  },
+  "advance": {
+    "class": "LX/1cc;",
+    "file": "advance.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A04",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/poll_results/emoji.rs"
+    ]
+  },
+  "reader": {
+    "class": "LX/1cb;",
+    "file": "reader.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A01",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/poll_results/emoji.rs"
+    ]
+  }
+}
