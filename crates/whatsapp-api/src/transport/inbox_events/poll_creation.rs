@@ -381,9 +381,32 @@ pub(super) fn peer_edit(parent: &[u8], replacement: &[u8], time: i64) -> Option<
     })
 }
 
-pub(super) fn question_edit(parent: &[u8], replacement: &[u8], time: i64) -> Option<String> {
-    let edit = peer_edit(parent, replacement, time)?;
-    (edit.originals == edit.retained.len()).then_some(edit.name)
+pub(super) fn synchronized_edit(
+    saved: &serde_json::Value,
+    chat: &Jid,
+    replacement: &[u8],
+    time: i64,
+) -> crate::Result<Option<PeerEdit>> {
+    let wrapped = zeroize::Zeroizing::new(
+        serde_json::from_value::<Vec<u8>>(saved["protobuf"].clone())
+            .map_err(|_| crate::Error::invalid("poll", "invalid saved poll parent"))?,
+    );
+    let Some(plain) = super::super::own_device::payload(&wrapped, chat) else {
+        return Ok(None);
+    };
+    let Some(edit) = peer_edit(&plain, replacement, time) else {
+        return Ok(None);
+    };
+    // Only V3 has an own-device ballot reader. Other versions remain question-only.
+    if edit.retained.len() != edit.originals && super::super::polls::decode_poll(&plain).is_none() {
+        return Ok(None);
+    }
+    let prior = retained_indices(saved, edit.originals)?;
+    Ok(edit
+        .retained
+        .iter()
+        .all(|i| prior.contains(i))
+        .then_some(edit))
 }
 
 pub(in crate::transport) fn valid(payload: &[u8]) -> bool {
@@ -456,9 +479,9 @@ mod tests {
         };
         let original = poll(b'Q', 2000);
         let edit = poll(b'R', 2000);
-        assert_eq!(question_edit(&original, &edit, 2000).as_deref(), Some("R"));
-        assert!(question_edit(&original, &edit, 2001).is_none());
-        assert!(question_edit(&original, &poll(b'R', 3000), 2000).is_none());
+        assert_eq!(peer_edit(&original, &edit, 2000).unwrap().name, "R");
+        assert!(peer_edit(&original, &edit, 2001).is_none());
+        assert!(peer_edit(&original, &poll(b'R', 3000), 2000).is_none());
     }
     fn quiz() -> Vec<u8> {
         b"\x12\x01Q\x1a\x06\x0a\x01A\x12\x01H\x1a\x03\x0a\x01B\x20\x01\x30\x02\x38\x01\x42\x03\x0a\x01B\x48\x7b\x50\x01\x58\x00".to_vec()

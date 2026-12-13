@@ -5769,7 +5769,7 @@ mod tests {
             )
             .unwrap()
         );
-        let options = vec!["a".to_owned(), "b".to_owned()];
+        let options = vec!["a".to_owned(), "removed".to_owned(), "b".to_owned()];
         let creation = super::super::polls::Envelope {
             context: None,
             update: None,
@@ -6347,6 +6347,7 @@ mod tests {
             (6, 30, true),
             (7, 29, false),
             (8, 31, false),
+            (11, 31, false),
             (9, 0, true),
             (10, 32, false),
         ] {
@@ -6370,7 +6371,11 @@ mod tests {
                     let first = if index == 8 { "changed" } else { "a" };
                     super::super::polls::creation_payload(
                         "New?",
-                        &[first.into(), "b".into()],
+                        &if index == 11 {
+                            options.clone()
+                        } else {
+                            vec![first.into(), "b".into()]
+                        },
                         1,
                         [8; 32],
                     )
@@ -6476,6 +6481,8 @@ mod tests {
             .unwrap()
             .unwrap();
         assert_eq!(saved["poll_edit"]["id"], "OWN-EDIT-6");
+        assert_eq!(saved["poll_edit"]["retained"], serde_json::json!([0, 2]));
+        assert_eq!(saved["options"], serde_json::json!(["a", "b"]));
         assert_eq!(
             saved["poll_name_history"]["OWN-EDIT-6"],
             serde_json::json!(super::super::polls::option_hash("New?"))

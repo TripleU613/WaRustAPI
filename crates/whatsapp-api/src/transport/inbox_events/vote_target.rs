@@ -185,6 +185,7 @@ pub(in crate::transport) fn record_own(
     node: &super::Node,
     key: &[u8],
     event: &super::SyncEvent,
+    payload: &[u8],
 ) -> crate::Result<()> {
     use super::{MessageContent, SyncEvent, Table};
     use crate::model::message::MessageChange;
@@ -216,6 +217,7 @@ pub(in crate::transport) fn record_own(
         .and_then(|v| v.as_text())
         .ok_or_else(|| crate::Error::invalid("poll", "missing own edit ID"))?;
     let local = format!("poll-secret:{}", target.id.as_str());
+    let mut retained = None;
     let (parent, mut row) = if let Some(saved) =
         tx.get_json::<serde_json::Value>(Table::Checkpoints, local.as_bytes(), 1)?
     {
@@ -235,6 +237,19 @@ pub(in crate::transport) fn record_own(
         let Some(saved) = record.saved else {
             return Ok(());
         };
+        let invalid = || crate::Error::invalid("poll", "inconsistent own poll edit");
+        let edit = super::super::chat_settings::decode_edit(payload).ok_or_else(invalid)?;
+        let time = super::stanza_timestamp(node).ok_or_else(invalid)?;
+        retained = Some(
+            super::poll_creation::synchronized_edit(
+                &saved,
+                &record.chat,
+                &edit.replacement,
+                time.0,
+            )?
+            .ok_or_else(invalid)?
+            .retained,
+        );
         (record.key, saved)
     };
     let hash = polls::option_hash(name);
@@ -247,6 +262,9 @@ pub(in crate::transport) fn record_own(
         }
     }
     row["poll_edit"] = serde_json::json!({"id":id,"hash":hash});
+    if let Some(indices) = retained {
+        row["poll_edit"]["retained"] = serde_json::json!(indices);
+    }
     tx.put_json(Table::Checkpoints, parent.as_bytes(), 1, &row)
 }
 

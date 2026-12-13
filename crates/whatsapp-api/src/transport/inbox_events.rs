@@ -1670,7 +1670,14 @@ fn own_device_edit(
                 let Some(time) = stanza_timestamp(node) else {
                     return Ok(Some(unsupported_event(update_key)));
                 };
-                if poll_creation::question_edit(&plain, &edit.replacement, time.0).is_none() {
+                if poll_creation::synchronized_edit(
+                    &saved,
+                    &record.chat,
+                    &edit.replacement,
+                    time.0,
+                )?
+                .is_none()
+                {
                     return Ok(Some(unsupported_event(update_key)));
                 }
                 checked_poll_parent = true;

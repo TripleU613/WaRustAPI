@@ -189,8 +189,14 @@ unconfirmed own-edit path that skips the question stamp.
 replacement on a saved direct poll after source, recipient and parent
 checks. It requires edit 1, a distinct stanza ID, a stanza time and
 settled 24886 at least 2. The ordinary peer window does not apply.
-Saved synchronized parents use the same question-only and deadline
-checks as peer polls. Local reservations use the ordinary V3 choices and
+The [16C.A00 retention loop](#retaining-original-choices) also informs
+synchronized direct edits. Rust accepts ordered removals from ordinary V3
+parents with at least two original choices left. It stores their positions
+with the revision in the same transaction. Both incoming vote resolution
+and outgoing preparation rebuild the ballot from the authenticated creation
+and these positions. A later edit cannot restore a removed position.
+Extended synchronized polls still require unchanged options and the same
+deadline checks as peer polls. Local reservations use the ordinary V3 choices and
 selection count. Existing own-control history rejects older sender times
 and edits after revocation. Unknown parents remain unsupported.
 
@@ -202,7 +208,7 @@ alone supplies no delivery proof, so outgoing votes omit the question
 stamp until own edit confirmation is understood.
 
 **Offline regression.** The encrypted LID chat fixture exercises a valid
-change, older sender time, changed options, revoke, post-revoke edit,
+removal, older sender time, attempted restoration, renamed options, revoke, post-revoke edit,
 confirmation and duplicate replay after restart. The outbox fixture
 separately checks projection without rewriting send state.
 
@@ -230,4 +236,4 @@ Removed names no longer resolve for new votes. Direct sends recheck the
 revision and selected rows before writing. Historical votes are unchanged.
 
 **Unknown live.** Server and handset behavior after removal remains
-unverified. Own-device edits still require unchanged choices.
+unverified. See [synchronized originals](#synchronized-poll-questions) for own-device limits.

@@ -1,3 +1,5 @@
+**Synchronized V3 removals (2026-12-13, offline).** [Direct own-device edits](docs/protocol/message-edit.md#synchronized-poll-questions) now preserve surviving choices across ballot reloads. Local outbox polls still require unchanged choices.
+
 **Peer poll removals (2026-12-13, offline).** Direct and group edits can remove original choices. Votes preserve surviving IDs and exclude removed choices. [Evidence and limits](docs/protocol/message-edit.md#retaining-original-choices).
 
 **Synchronized question edits (2026-12-13, offline).** Authenticated own-device copies can update direct poll questions while retaining the original secret. [Ordering and history](docs/protocol/message-edit.md#synchronized-poll-questions).

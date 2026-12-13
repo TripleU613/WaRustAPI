@@ -283,7 +283,7 @@ pub(super) fn own_record_in(
     let Some(plain) = super::own_device::payload(&wrapped, &record.chat) else {
         return Ok(None);
     };
-    let Some(poll) = decode_poll(&plain) else {
+    let Some(mut poll) = decode_poll(&plain) else {
         return Ok(None);
     };
     let Some(secret) = poll.secret else {
@@ -296,6 +296,11 @@ pub(super) fn own_record_in(
         return Ok(None);
     };
     let own_lid = super::group_send::own_lid_in(tx)?;
+    super::inbox_events::poll_creation::filter_originals(
+        &saved,
+        poll.options.len(),
+        &mut poll.options,
+    )?;
     let mut own = serde_json::json!({
         "chat":record.chat.to_string(),"secret":secret,"options":poll.options,"name":poll.name,
         "selectable_count":poll.selectable_count,"creator_pn":own_pn.to_non_ad().to_string(),
