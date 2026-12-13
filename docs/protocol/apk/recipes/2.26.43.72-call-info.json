@@ -1,0 +1,56 @@
+{
+  "apk_sha256": "887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e",
+  "include_exception_tables": true,
+  "include_register_flow": true,
+  "include_method_signatures": true,
+  "targets": {
+    "group": {
+      "rust_files": [
+        "crates/whatsapp-api/src/store/call_history/info.rs"
+      ],
+      "anchors": [],
+      "method": "A09",
+      "class": "LX/0kd;"
+    },
+    "user": {
+      "rust_files": [
+        "crates/whatsapp-api/src/store/call_history/info.rs"
+      ],
+      "anchors": [],
+      "method": "A0A",
+      "class": "LX/0kd;"
+    },
+    "received": {
+      "rust_files": [
+        "crates/whatsapp-api/src/store/call_history/info.rs"
+      ],
+      "anchors": [],
+      "method": "A0B",
+      "class": "LX/0kd;"
+    },
+    "read": {
+      "rust_files": [
+        "crates/whatsapp-api/src/store/call_history/info.rs"
+      ],
+      "anchors": [],
+      "method": "A01",
+      "class": "LX/0kd;"
+    },
+    "project": {
+      "rust_files": [
+        "crates/whatsapp-api/src/store/call_history/info.rs"
+      ],
+      "anchors": [],
+      "method": "A04",
+      "class": "LX/F1o;"
+    },
+    "key": {
+      "rust_files": [
+        "crates/whatsapp-api/src/store/call_history/info.rs"
+      ],
+      "anchors": [],
+      "method": "A01",
+      "class": "LX/F1o;"
+    }
+  }
+}

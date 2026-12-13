@@ -1,0 +1,87 @@
+# APK-derived structural disassembly: LX/0kd;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A01(LLLLZ) flags=0x12 registers=16
+  # full signature: LX/0kd;->A01(Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;Z)Ljava/util/ArrayList;
+  0000..0004 op=22 new-instance v5, Ljava/util/ArrayList;
+  0004..000a op=70 invoke-direct {v5}, Ljava/util/ArrayList;-><init>()V
+  000a..000e op=54 iget-object v0, v11, LX/0kd;->A08:LX/0Gs;
+  000e..0014 op=6e invoke-virtual {v0}, LX/0Gs;->A07()LX/0aq;
+  0014..0016 op=0c move-result-object v2
+  0016..001a op=54 iget-object v1, v2, LX/0aq;->A02:LX/0KU;
+  001a..0020 op=6e invoke-virtual {v1, v12, v13, v14}, LX/0KU;->A0A(Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;)Landroid/database/Cursor;
+  0020..0022 op=0c move-result-object v4
+  0022..0026 op=1a const-string v0, "_id"
+  0026..002c op=72 invoke-interface {v4, v0}, Landroid/database/Cursor;->getColumnIndexOrThrow(Ljava/lang/String;)I
+  002c..002e op=0a move-result v6
+  002e..0034 op=72 invoke-interface {v4}, Landroid/database/Cursor;->moveToNext()Z
+  0034..0036 op=0a move-result v0
+  0036..0038 op=12 const/4 v3, #0x0
+  0038..003c op=38 if-eqz v0, +0x51
+  003c..0040 op=38 if-eqz v15, +0x3a
+  0040..0046 op=72 invoke-interface {v4, v6}, Landroid/database/Cursor;->getLong(I)J
+  0046..0048 op=0b move-result-wide v9
+  0048..004c op=1a const-string v8, "\n          SELECT \n            _id, \n            jid_row_id, \n            call_result\n          FROM \n            call_log_participant_v2\n          WHERE \n            call_log_row_id = ?\n          ORDER BY _id\n        "
+  004c..0052 op=71 invoke-static {v9, v10}, Ljava/lang/String;->valueOf(J)Ljava/lang/String;
+  0052..0054 op=0c move-result-object v3
+  0054..0056 op=12 const/4 v0, #0x1
+  0056..005a op=23 new-array v7, v0, [Ljava/lang/String;
+  005a..005c op=12 const/4 v0, #0x0
+  005c..0060 op=4d aput-object v3, v7, v0
+  0060..0064 op=22 new-instance v3, Ljava/lang/StringBuilder;
+  0064..006a op=70 invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
+  006a..006e op=1a const-string v0, "GET_CALL_LOG_PARTICIPANTS_BY_CALL_LOG_"
+  006e..0074 op=6e invoke-virtual {v3, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  0074..007a op=6e invoke-virtual {v3, v13}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  007a..0080 op=6e invoke-virtual {v3}, Ljava/lang/Object;->toString()Ljava/lang/String;
+  0080..0082 op=0c move-result-object v0
+  0082..0088 op=6e invoke-virtual {v1, v8, v0, v7}, LX/0KU;->A0A(Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;)Landroid/database/Cursor;
+  0088..008a op=0c move-result-object v3
+  008a..0090 op=71 invoke-static {v11}, LX/0kd;->A00(LX/0kd;)LX/F1o;
+  0090..0092 op=0c move-result-object v0
+  0092..0098 op=6e invoke-virtual {v0, v4, v3}, LX/F1o;->A04(Landroid/database/Cursor;Landroid/database/Cursor;)LX/DxN;
+  0098..009a op=0c move-result-object v0
+  009a..009e op=38 if-eqz v0, +0x5
+  009e..00a4 op=6e invoke-virtual {v5, v0}, Ljava/util/AbstractCollection;->add(Ljava/lang/Object;)Z
+  00a4..00a8 op=38 if-eqz v3, -0x3b
+  00a8..00ae op=72 invoke-interface {v3}, Landroid/database/Cursor;->close()V
+  00ae..00b0 op=28 goto -0x40
+  00b0..00b6 op=71 invoke-static {v11}, LX/0kd;->A00(LX/0kd;)LX/F1o;
+  00b6..00b8 op=0c move-result-object v0
+  00b8..00be op=6e invoke-virtual {v0, v4, v3}, LX/F1o;->A04(Landroid/database/Cursor;Landroid/database/Cursor;)LX/DxN;
+  00be..00c0 op=0c move-result-object v0
+  00c0..00c4 op=38 if-eqz v0, -0x49
+  00c4..00ca op=6e invoke-virtual {v5, v0}, Ljava/util/AbstractCollection;->add(Ljava/lang/Object;)Z
+  00ca..00cc op=28 goto -0x4e
+  00cc..00ce op=0d move-exception v1
+  00ce..00d0 op=27 throw v1
+  00d0..00d2 op=0d move-exception v0
+  00d2..00d8 op=71 invoke-static {v3, v1}, LX/08N;->A00(Ljava/io/Closeable;Ljava/lang/Throwable;)V
+  00d8..00da op=27 throw v0
+  00da..00e0 op=72 invoke-interface {v4}, Landroid/database/Cursor;->close()V
+  00e0..00e6 op=6e invoke-virtual {v2}, LX/0aq;->close()V
+  00e6..00e8 op=11 return-object v5
+  00e8..00ea op=0d move-exception v1
+  00ea..00ec op=27 throw v1
+  00ec..00ee op=0d move-exception v0
+  00ee..00f4 op=71 invoke-static {v4, v1}, LX/08N;->A00(Ljava/io/Closeable;Ljava/lang/Throwable;)V
+  00f4..00f6 op=27 throw v0
+  00f6..00f8 op=0d move-exception v1
+  00f8..00fa op=27 throw v1
+  00fa..00fc op=0d move-exception v0
+  00fc..0102 op=71 invoke-static {v2, v1}, LX/08N;->A00(Ljava/io/Closeable;Ljava/lang/Throwable;)V
+  0102..0104 op=27 throw v0
+  # exception table: 10 try range(s)
+  # catch <all> code_units 000b..0011 -> 007b
+  # catch <all> code_units 0011..0045 -> 0074
+  # catch <all> code_units 0045..0054 -> 0066
+  # catch <all> code_units 0054..0066 -> 0074
+  # catch <all> code_units 0067..0068 -> 0068
+  # catch <all> code_units 0069..006d -> 0074
+  # catch <all> code_units 006d..0070 -> 007b
+  # catch <all> code_units 0075..0076 -> 0076
+  # catch <all> code_units 0077..007b -> 007b
+  # catch <all> code_units 007c..007d -> 007d
+.end method

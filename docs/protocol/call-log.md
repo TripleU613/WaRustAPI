@@ -520,3 +520,37 @@ takes a caller-supplied identity predicate for selected participant and
 key checks. The CLI does not infer the local user's aliases. The offer
 silence diagnostic shares the A0V group rule. **Unknown** are handset
 alias resolution and where these predicates affect live presentation.
+
+## Call info queries
+
+**Confirmed, Android 2.26.43.72.** [0kd.A09](apk/2.26.43.72-call-info/group.txt)
+0032, [0kd.A0A](apk/2.26.43.72-call-info/user.txt) 002e and
+[0kd.A0B](apk/2.26.43.72-call-info/received.txt) 0034 join message to
+message_call_log to call_log. Each requires message type 90 and the
+requested chat row, excludes a joined joinable_call_log row, and orders
+by descending message sort_id before applying LIMIT. A09 binds 100 and
+does not require a group JID. A0A and A0B take a caller limit and require
+group_jid_row_id equal to zero with no participant row. A0B also requires
+from_me equal to zero. A null group column does not match zero.
+
+[0kd.A01](apk/2.26.43.72-call-info/read.txt) iterates the selected rows.
+A09 enables the separate participant query ordered by participant _id.
+The two user queries pass a null participant cursor. [F1o.A04](apk/2.26.43.72-call-info/project.txt)
+0010..0020 returns null if [F1o.A01](apk/2.26.43.72-call-info/key.txt)
+cannot resolve an eligible user. The cursor limit has already applied.
+The key uses a positive test for from_me, distinct from A0B's SQL equality.
+
+**Offline Rust mapping.** CallInfoQuery::read accepts a single account's
+trusted message links as CallInfoRow values and looks up encrypted local
+records in one ReadTx. Include unresolved keys as None. A missing key,
+changed row ID, direction mismatch or inconsistent saved join skips the
+row without filling the page. Raw participant presence matters even if
+all participant users failed resolution. Negative caller limits are
+unbounded. Equal sort IDs keep caller order. Duplicate links stay distinct.
+Tests cover nulls, signed extremes, the 100-row cutoff, replacement,
+deletion and a store with no journal reports.
+
+**Unknown.** Native SQL tie order and live database contents. The library
+does not import a phone database. The local journal lacks Android message
+row IDs and sort IDs, so the CLI's matched-call view remains a separate
+report-based query. Returned local records contain private call details.

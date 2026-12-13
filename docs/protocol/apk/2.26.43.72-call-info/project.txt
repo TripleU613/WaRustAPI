@@ -1,0 +1,24 @@
+# APK-derived structural disassembly: LX/F1o;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A04(LLL) flags=0x11 registers=10
+  # full signature: LX/F1o;->A04(Landroid/database/Cursor;Landroid/database/Cursor;)LX/DxN;
+  0000..0004 op=1a const-string v0, "_id"
+  0004..0006 op=07 move-object v1, v8
+  0006..000c op=71 invoke-static {v8, v0}, LX/1Xl;->A0F(Landroid/database/Cursor;Ljava/lang/String;)J
+  000c..000e op=0b move-result-wide v5
+  000e..0010 op=07 move-object v2, v7
+  0010..0016 op=71 invoke-static {v8, v7}, LX/F1o;->A01(Landroid/database/Cursor;LX/F1o;)LX/F5A;
+  0016..0018 op=0c move-result-object v3
+  0018..001c op=39 if-nez v3, +0x4
+  001c..001e op=12 const/4 v0, #0x0
+  001e..0020 op=11 return-object v0
+  0020..0026 op=71 invoke-static {v8, v9, v7}, LX/F1o;->A03(Landroid/database/Cursor;Landroid/database/Cursor;LX/F1o;)Ljava/util/ArrayList;
+  0026..0028 op=0c move-result-object v4
+  0028..002e op=77 invoke-static/range {v1..v6}, LX/F1o;->A00(Landroid/database/Cursor;LX/F1o;LX/F5A;Ljava/util/ArrayList;J)LX/DxN;
+  002e..0030 op=0c move-result-object v0
+  0030..0032 op=11 return-object v0
+  # exception table: 0 try range(s)
+.end method

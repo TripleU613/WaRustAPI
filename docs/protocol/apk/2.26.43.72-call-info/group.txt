@@ -1,0 +1,28 @@
+# APK-derived structural disassembly: LX/0kd;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A09(LL) flags=0x11 registers=7
+  # full signature: LX/0kd;->A09(LX/0DY;)Ljava/util/ArrayList;
+  0000..0004 op=13 const/16 v3, #0x64
+  0004..0006 op=12 const/4 v4, #0x0
+  0006..000a op=54 iget-object v0, v5, LX/0kd;->A0B:LX/0at;
+  000a..0010 op=6e invoke-virtual {v0, v6}, LX/0at;->A0F(LX/0DY;)J
+  0010..0012 op=0b move-result-wide v0
+  0012..0018 op=71 invoke-static {v0, v1}, Ljava/lang/String;->valueOf(J)Ljava/lang/String;
+  0018..001a op=0c move-result-object v2
+  001a..0020 op=71 invoke-static {v3}, Ljava/lang/String;->valueOf(I)Ljava/lang/String;
+  0020..0022 op=0c move-result-object v1
+  0022..0024 op=12 const/4 v0, #0x2
+  0024..0028 op=23 new-array v3, v0, [Ljava/lang/String;
+  0028..002c op=4d aput-object v2, v3, v4
+  002c..002e op=12 const/4 v2, #0x1
+  002e..0032 op=4d aput-object v1, v3, v2
+  0032..0036 op=1a const-string v1, "\n          \n          SELECT \n            call_log._id,\n            call_log.call_id,\n            call_log.jid_row_id,\n            call_log.from_me,\n            transaction_id,\n            call_log.timestamp,\n            video_call,\n            duration,\n            call_log.call_result,\n            is_dnd_mode_on,\n            bytes_transferred,\n            call_log.group_jid_row_id,\n            is_joinable_group_call,\n            call_creator_device_jid_row_id,\n            call_random_id,\n            call_type,\n            offer_silence_reason,\n            scheduled_id,\n            telecom_uuid,\n            terminated_by_device_switch,\n            joinable_call_log.call_log_row_id,\n            joinable_video_call,\n            phash_identifier,\n            self_other_device_connected,\n            is_lgc_add,\n            call_link._id AS call_link_id,\n            token,\n            creator_jid_row_id\n          FROM message\n          JOIN message_call_log\n            ON message_row_id = message._id\n          JOIN call_log\n            ON call_log._id = message_call_log.call_log_row_id\n          LEFT JOIN joinable_call_log\n            ON joinable_call_log.call_log_row_id = call_log._id\n          LEFT JOIN call_link\n            ON call_link._id = call_link_row_id\n        \n          WHERE \n            (message_type = 90)\n            AND\n            (chat_row_id = ?)\n            AND\n            (joinable_call_log.call_log_row_id IS NULL)\n             ORDER BY sort_id DESC\n            LIMIT ?\n        "
+  0036..003a op=1a const-string v0, "GET_CALL_LOGS_FOR_GROUP_CALL_INFO_SQL"
+  003a..0040 op=70 invoke-direct {v5, v1, v0, v3, v2}, LX/0kd;->A01(Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;Z)Ljava/util/ArrayList;
+  0040..0042 op=0c move-result-object v0
+  0042..0044 op=11 return-object v0
+  # exception table: 0 try range(s)
+.end method

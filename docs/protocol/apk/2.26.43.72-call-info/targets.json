@@ -1,0 +1,74 @@
+{
+  "group": {
+    "class": "LX/0kd;",
+    "file": "group.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A09",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/store/call_history/info.rs"
+    ]
+  },
+  "key": {
+    "class": "LX/F1o;",
+    "file": "key.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A01",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/store/call_history/info.rs"
+    ]
+  },
+  "project": {
+    "class": "LX/F1o;",
+    "file": "project.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A04",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/store/call_history/info.rs"
+    ]
+  },
+  "read": {
+    "class": "LX/0kd;",
+    "file": "read.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A01",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/store/call_history/info.rs"
+    ]
+  },
+  "received": {
+    "class": "LX/0kd;",
+    "file": "received.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0B",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/store/call_history/info.rs"
+    ]
+  },
+  "user": {
+    "class": "LX/0kd;",
+    "file": "user.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0A",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/store/call_history/info.rs"
+    ]
+  }
+}

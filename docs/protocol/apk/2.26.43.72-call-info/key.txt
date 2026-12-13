@@ -1,0 +1,43 @@
+# APK-derived structural disassembly: LX/F1o;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A01(LLL) flags=0x19 registers=7
+  # full signature: LX/F1o;->A01(Landroid/database/Cursor;LX/F1o;)LX/F5A;
+  0000..0004 op=1a const-string v0, "call_id"
+  0004..000a op=71 invoke-static {v5, v0}, LX/2LB;->A13(Landroid/database/Cursor;Ljava/lang/String;)Ljava/lang/String;
+  000a..000c op=0c move-result-object v4
+  000c..0010 op=1a const-string v0, "jid_row_id"
+  0010..0016 op=71 invoke-static {v5, v0}, LX/1Xl;->A0F(Landroid/database/Cursor;Ljava/lang/String;)J
+  0016..0018 op=0b move-result-wide v1
+  0018..001c op=62 sget-object v0, Lcom/whatsapp/infra/core/jid/UserJid;->Companion:LX/0Dj;
+  001c..0020 op=54 iget-object v0, v6, LX/F1o;->A01:LX/05a;
+  0020..0026 op=71 invoke-static {v0}, LX/2L8;->A14(LX/05a;)LX/0Wv;
+  0026..0028 op=0c move-result-object v0
+  0028..002e op=6e invoke-virtual {v0, v1, v2}, LX/0Wv;->A09(J)Lcom/whatsapp/infra/core/jid/Jid;
+  002e..0030 op=0c move-result-object v0
+  0030..0036 op=71 invoke-static {v0}, LX/0Dj;->A00(Lcom/whatsapp/infra/core/jid/Jid;)Lcom/whatsapp/infra/core/jid/UserJid;
+  0036..0038 op=0c move-result-object v3
+  0038..003c op=38 if-eqz v3, +0x22
+  003c..0042 op=71 invoke-static {v3}, LX/0Dn;->A0k(Lcom/whatsapp/infra/core/jid/Jid;)Z
+  0042..0044 op=0a move-result v0
+  0044..0048 op=38 if-eqz v0, +0x1c
+  0048..004c op=1a const-string v0, "from_me"
+  004c..0052 op=71 invoke-static {v5, v0}, LX/1Xl;->A02(Landroid/database/Cursor;Ljava/lang/String;)I
+  0052..0054 op=0a move-result v0
+  0054..005a op=71 invoke-static {v0}, LX/2L9;->A1N(I)Z
+  005a..005c op=0a move-result v1
+  005c..0062 op=1b const-string/jumbo v0, "transaction_id"
+  0062..0068 op=71 invoke-static {v5, v0}, LX/1Xl;->A02(Landroid/database/Cursor;Ljava/lang/String;)I
+  0068..006a op=0a move-result v0
+  006a..0070 op=71 invoke-static {v4}, LX/00l;->A08(Ljava/lang/Object;)V
+  0070..0074 op=22 new-instance v2, LX/F5A;
+  0074..007a op=70 invoke-direct {v2, v3, v4, v0, v1}, LX/F5A;-><init>(Lcom/whatsapp/infra/core/jid/UserJid;Ljava/lang/String;IZ)V
+  007a..007c op=11 return-object v2
+  007c..0080 op=1a const-string v0, "CallLogCursorReader/readKey/error getting jid; log jidRowId="
+  0080..0086 op=71 invoke-static {v0, v1, v2}, LX/DBh;->A1E(Ljava/lang/String;J)V
+  0086..0088 op=12 const/4 v2, #0x0
+  0088..008a op=11 return-object v2
+  # exception table: 0 try range(s)
+.end method

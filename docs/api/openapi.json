@@ -1988,6 +1988,13 @@
       "description": "Project supplied Android call_log columns row_id, timestamp, video_call, duration, call_result, bytes_transferred, is_joinable_group_call, terminated_by_device_switch, offer_silence_reason and call_type with a resolved key and optional group. CallParticipantColumns carries row_id, call_log_row_id, jid_row_id and call_result. Resolve user and Android JID type per row. LocalCallDetails holds row_id, duration, bytes_transferred, joinable and terminated_by_device_switch. No automatic save."
     },
     {
+      "symbol": "whatsapp_api::store::call_history::CallInfoQuery::read",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Read private saved calls for supplied same-account Android CallInfoRow links in descending signed sort order. Group caps at 100, User and Received use a signed limit. Unresolved or stale links consume selected slots. No journal dependency or acknowledgement."
+    },
+    {
       "symbol": "whatsapp_api::model::call_log::CallHistoryRow::save_local",
       "x-cli": null,
       "x-transport": ["library"],

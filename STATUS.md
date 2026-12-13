@@ -1,3 +1,5 @@
+**Local call info (2026-12-13, offline).** [Group, user and received queries](docs/protocol/call-log.md#call-info-queries) read encrypted local history without requiring journal reports. Callers supply Android message links. Phone database import remains open.
+
 **Saved group calls (2026-12-13, offline).** [Group checks](docs/protocol/call-log.md#saved-group-call-checks) use distinct normalized users, links and raw call type. First-match selection requires supplied identity resolution. Handset alias matching remains unverified.
 
 **Saved missed calls (2026-12-13, offline).** [Matched calls](docs/protocol/call-log.md#saved-missed-call-checks) distinguish offer silence, DND and disabled notification modes. Older rows preserve unknown modes. Live delivery remains unverified.

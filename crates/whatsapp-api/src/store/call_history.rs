@@ -1,4 +1,5 @@
 //! Account-local call history and read-only journal projections.
+mod info;
 use super::{ConsumerId, ReadTx, Table, WriteTx, to_json};
 use crate::{
     Error, Result,
@@ -10,6 +11,7 @@ use crate::{
     },
     sync::SyncEvent,
 };
+pub use info::{CallInfoQuery, CallInfoRow};
 
 /// Which Android call-log projection to return from a journal batch.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]

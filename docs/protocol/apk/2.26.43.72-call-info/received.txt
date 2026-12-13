@@ -1,0 +1,28 @@
+# APK-derived structural disassembly: LX/0kd;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A0B(LLI) flags=0x11 registers=8
+  # full signature: LX/0kd;->A0B(Lcom/whatsapp/infra/core/jid/UserJid;I)Ljava/util/ArrayList;
+  0000..0002 op=12 const/4 v4, #0x0
+  0002..0008 op=71 invoke-static {v6, v4}, LX/00l;->A09(Ljava/lang/Object;I)V
+  0008..000c op=54 iget-object v0, v5, LX/0kd;->A0B:LX/0at;
+  000c..0012 op=6e invoke-virtual {v0, v6}, LX/0at;->A0F(LX/0DY;)J
+  0012..0014 op=0b move-result-wide v0
+  0014..001a op=71 invoke-static {v0, v1}, Ljava/lang/String;->valueOf(J)Ljava/lang/String;
+  001a..001c op=0c move-result-object v3
+  001c..0022 op=71 invoke-static {v7}, Ljava/lang/String;->valueOf(I)Ljava/lang/String;
+  0022..0024 op=0c move-result-object v1
+  0024..0026 op=12 const/4 v0, #0x2
+  0026..002a op=23 new-array v2, v0, [Ljava/lang/String;
+  002a..002e op=4d aput-object v3, v2, v4
+  002e..0030 op=12 const/4 v0, #0x1
+  0030..0034 op=4d aput-object v1, v2, v0
+  0034..0038 op=1a const-string v1, "\n        \n          SELECT \n            call_log._id,\n            call_log.call_id,\n            call_log.jid_row_id,\n            call_log.from_me,\n            transaction_id,\n            call_log.timestamp,\n            video_call,\n            duration,\n            call_log.call_result,\n            is_dnd_mode_on,\n            bytes_transferred,\n            call_log.group_jid_row_id,\n            is_joinable_group_call,\n            call_creator_device_jid_row_id,\n            call_random_id,\n            call_type,\n            offer_silence_reason,\n            scheduled_id,\n            telecom_uuid,\n            terminated_by_device_switch,\n            joinable_call_log.call_log_row_id,\n            joinable_video_call,\n            phash_identifier,\n            self_other_device_connected,\n            is_lgc_add,\n            call_link._id AS call_link_id,\n            token,\n            creator_jid_row_id\n          FROM message\n          JOIN message_call_log\n            ON message_row_id = message._id\n          JOIN call_log\n            ON call_log._id = message_call_log.call_log_row_id\n          LEFT JOIN joinable_call_log\n            ON joinable_call_log.call_log_row_id = call_log._id\n          LEFT JOIN call_link\n            ON call_link._id = call_link_row_id\n        \n          LEFT JOIN call_log_participant_v2\n            ON call_log_participant_v2.call_log_row_id = call_log._id\n          WHERE \n            (message_type = 90)\n            AND\n            (chat_row_id = ?)\n            AND\n            (call_log.group_jid_row_id = 0)\n            AND\n            (call_log_participant_v2.call_log_row_id IS NULL)\n            AND \n            (joinable_call_log.call_log_row_id IS NULL)\n            AND\n            (call_log.from_me = 0)\n             ORDER BY sort_id DESC\n            LIMIT ?\n      "
+  0038..003c op=1a const-string v0, "GET_RECEIVED_CALL_LOGS_FROM_USER_SQL"
+  003c..0042 op=70 invoke-direct {v5, v1, v0, v2, v4}, LX/0kd;->A01(Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;Z)Ljava/util/ArrayList;
+  0042..0044 op=0c move-result-object v0
+  0044..0046 op=11 return-object v0
+  # exception table: 0 try range(s)
+.end method
