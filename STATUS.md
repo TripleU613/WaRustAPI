@@ -1,3 +1,5 @@
+**Remote thumbnails (2026-12-12, offline).** Document dimension writes require a complete remote preview declaration. Image and video preview selection accounts for JID type and timestamp defaults. [Evidence](docs/protocol/media-display.md#remote-thumbnail-declarations).
+
 **Media labels (2026-12-12, offline).** New ordinary events skip empty captions, document titles and filenames and apply Android code point limits. Caption-only document handling skips thumbnail dimensions. [Evidence](docs/protocol/media-display.md#media-text-limits).
 
 **Media dimensions (2026-12-12, offline).** The library resolves paired and independent dimension assignments with supplied Android context. New image and video events omit empty accessibility labels. [Evidence](docs/protocol/media-display.md#dimension-assignment).

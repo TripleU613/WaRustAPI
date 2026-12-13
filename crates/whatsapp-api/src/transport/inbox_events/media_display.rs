@@ -3,6 +3,7 @@ use super::context::{field, root, unwrap};
 use crate::model::message::{MediaDisplay, MediaKind, MessageContent};
 use prost::Message;
 
+mod previews;
 mod scans;
 mod variants;
 
@@ -21,6 +22,8 @@ pub(in crate::transport) fn media_label(mut text: String) -> Option<String> {
 // DiL.dynamicMethod. Optional scalars preserve zero and explicit false.
 #[derive(Message)]
 struct Image {
+    #[prost(int64, optional, tag = "12")]
+    key_timestamp: Option<i64>,
     // Android EBE.forNumber, verified by the descriptor above.
     #[prost(int32, optional, tag = "31")]
     image_source: Option<i32>,
@@ -34,6 +37,8 @@ struct Image {
 // DiM.dynamicMethod, shared by regular video and video notes.
 #[derive(Message)]
 struct Video {
+    #[prost(int64, optional, tag = "14")]
+    key_timestamp: Option<i64>,
     // DiM.dynamicMethod 0198..01a8, type 0x1002.
     #[prost(int64, optional, tag = "34")]
     smart_thumbnail_ts: Option<i64>,
@@ -75,6 +80,8 @@ struct Audio {
 // Di0.dynamicMethod
 #[derive(Message)]
 struct Document {
+    #[prost(int64, optional, tag = "11")]
+    key_timestamp: Option<i64>,
     #[prost(uint32, optional, tag = "6")]
     pages: Option<u32>,
     #[prost(bool, optional, tag = "12")]
@@ -112,6 +119,7 @@ pub(super) fn decode(payload: &[u8], content: &MessageContent) -> Option<Box<Med
             if i.once {
                 return None;
             }
+            result.remote_thumbnail = previews::decode(raw, 26, i.key_timestamp);
             // DiL.dynamicMethod 0184..0194. Retain a unique candidate only.
             result.image_qr = field(raw, 34).and_then(crate::model::image_qr::ImageQr::from_bytes);
             result.progressive = scans::decode(raw).map(Box::new);
@@ -125,6 +133,7 @@ pub(super) fn decode(payload: &[u8], content: &MessageContent) -> Option<Box<Med
             if v.once {
                 return None;
             }
+            result.remote_thumbnail = previews::decode(raw, 21, v.key_timestamp);
             result.video_source = v.video_source.and_then(|n| n.try_into().ok());
             result.gif_attribution = v.gif_attribution.and_then(|n| n.try_into().ok());
             // DiM.dynamicMethod and F1B.A05 03a8..0460.
@@ -160,6 +169,7 @@ pub(super) fn decode(payload: &[u8], content: &MessageContent) -> Option<Box<Med
         }
         (MediaKind::Document, 7) => {
             let d = Document::decode(raw).ok()?;
+            result.remote_thumbnail = previews::decode(raw, 13, d.key_timestamp);
             result.title = text(3).and_then(media_label);
             result.page_count = d.pages;
             result.contact_vcard = d.vcard;
@@ -344,12 +354,10 @@ mod tests {
             assert_eq!(d.accessibility_label.as_deref(), Some(" "));
         }
         let d = decode(&nested(7, b"\x90\x01\x05"), &media(MediaKind::Document)).unwrap();
+        assert_eq!(d.thumbnail_height, Some(5));
         assert_eq!(
             d.dimension_writes(MediaKind::Document, ctx),
-            DimensionWrites {
-                width: None,
-                height: Some(5)
-            }
+            DimensionWrites::default()
         );
     }
     #[test]

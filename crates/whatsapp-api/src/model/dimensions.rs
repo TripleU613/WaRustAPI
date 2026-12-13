@@ -23,7 +23,35 @@ pub struct DimensionWrites {
     pub height: Option<u32>,
 }
 
+/// Remote preview metadata only. No path, digest or key is retained.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
+#[serde(tag = "kind", rename_all = "snake_case")]
+pub enum RemoteThumbnail {
+    /// Eel.A01 0220..02fc requires both digests and the parent key.
+    Document {
+        /// Only assigned when Di0.11 is present.
+        key_timestamp_ms: Option<i64>,
+    },
+    /// EwA.A03 010c..0160 or F1B.A05 02f6..0352.
+    BothDigests {
+        /// Missing DiL.12 or DiM.14 defaults to zero.
+        key_timestamp_ms: i64,
+    },
+    /// EwA.A03 02fa..033e or F1B.A05 0488..04d0. Only for JID type 21.
+    PlainOnly,
+}
+
 impl MediaDisplay {
+    /// Select the remote preview declaration for an admitted attachment.
+    /// This does not verify the digests or attempt a download.
+    pub fn thumbnail_write(&self, context: DimensionContext) -> Option<RemoteThumbnail> {
+        if context.mode == 1 && !context.a06 {
+            return None;
+        }
+        self.remote_thumbnail
+            .filter(|v| *v != RemoteThumbnail::PlainOnly || context.chat_jid_type == 21)
+    }
+
     /// Evaluate Android dimension assignments for an admitted attachment.
     /// Documents return thumbnail assignments. Image and video fields
     /// retain their original wire presence on the event.
@@ -34,6 +62,15 @@ impl MediaDisplay {
             return DimensionWrites::default();
         }
         match kind {
+            // Eel.A01 022c..0254 skips the entire preview object if incomplete.
+            MediaKind::Document
+                if !matches!(
+                    self.thumbnail_write(context),
+                    Some(RemoteThumbnail::Document { .. })
+                ) =>
+            {
+                DimensionWrites::default()
+            }
             // Eel.A01 02ce..02f6 checks each preview dimension separately.
             MediaKind::Document => DimensionWrites {
                 width: self.thumbnail_width,
@@ -92,6 +129,9 @@ mod tests {
     #[test]
     fn document_caption_only_skips_even_present_thumbnail_dimensions() {
         let m = MediaDisplay {
+            remote_thumbnail: Some(RemoteThumbnail::Document {
+                key_timestamp_ms: None,
+            }),
             thumbnail_width: Some(11),
             thumbnail_height: Some(12),
             ..Default::default()

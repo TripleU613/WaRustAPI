@@ -1190,6 +1190,9 @@ pub struct MediaDisplay {
     pub page_count: Option<u32>,
     /// Document declares a contact card.
     pub contact_vcard: Option<bool>,
+    /// Remote thumbnail declaration, separate from the inline preview.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub remote_thumbnail: Option<super::dimensions::RemoteThumbnail>,
     /// Document thumbnail width.
     pub thumbnail_width: Option<u32>,
     /// Document thumbnail height.

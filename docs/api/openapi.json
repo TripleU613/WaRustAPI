@@ -8575,6 +8575,31 @@
                   "null"
                 ]
               },
+              "remote_thumbnail": {
+                "type": "object",
+                "description": "Private declaration before chat and caption selection. No path, key or digest is exposed. The inline thumbnail is independent.",
+                "x-library": ["whatsapp_api::model::message::MediaDisplay::thumbnail_write"],
+                "oneOf": [
+                  {
+                    "required": ["kind", "key_timestamp_ms"],
+                    "properties": {
+                      "kind": { "const": "document" },
+                      "key_timestamp_ms": { "type": ["integer", "null"], "format": "int64" }
+                    }
+                  },
+                  {
+                    "required": ["kind", "key_timestamp_ms"],
+                    "properties": {
+                      "kind": { "const": "both_digests" },
+                      "key_timestamp_ms": { "type": "integer", "format": "int64" }
+                    }
+                  },
+                  {
+                    "required": ["kind"],
+                    "properties": { "kind": { "const": "plain_only" } }
+                  }
+                ]
+              },
               "thumbnail_width": {
                 "type": [
                   "integer",

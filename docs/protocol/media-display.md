@@ -187,7 +187,7 @@ The dimension helper reports only whether each axis is written.
 |---|---|
 | A06 or [chat JID type 21](apk/2.26.43.72-video-links/type.txt) | Both presence bits required, otherwise neither axis is written |
 | Other image or video context | Both fields read directly, missing scalars default to zero |
-| Document preview | Each present axis written independently |
+| Document preview | Each present axis written independently only after the remote preview checks below |
 
 Image offsets 0072..008c and 04e8..0510 use masks 0x40 and 0x20.
 Video offsets 0062..007a and 0108..0130 use 0x200 and 0x100.
@@ -217,3 +217,26 @@ existing envelope checks. A sender filename remains display text only.
 The code point limit is tested independently of the smaller byte limit
 on inspected messages. Stored events are unchanged. **Unknown.** Rendering
 of truncated text on a handset.
+
+## Remote thumbnail declarations
+
+**Confirmed, Android 2.26.43.72.** [Eel.A01](apk/2.26.43.72-media-document-ingress/document-projector.txt)
+0092..00b8 accepts an inline thumbnail separately. At 0220..0254 it
+requires a nonempty path (Di0.13), both digest fields (14 and 15) and
+the parent media key (7). Failure jumps to 02fc, skipping both dimension
+assignments. Field 11 writes milliseconds only when present (0286..029c).
+
+[EwA.A03](apk/2.26.43.72-media-image-ingress/image-projector.txt) 00d2..0160
+and [F1B.A05](apk/2.26.43.72-media-image-ingress/video-projector.txt)
+02b8..0352 use the path and digest triplets DiL.26 through 28 and DiM.21
+through 23. With both digests they multiply DiL.12 or DiM.14 by 1000,
+including the zero default. Without the encrypted digest, 02fa..033e
+and 0488..04d0 require JID type 21, a nonempty path and the plain digest.
+Those branches skip the timestamp write. Caption-only updates exit earlier.
+
+**Implemented offline.** The journal keeps the declaration and timestamp
+without copying paths, keys or digests. Duplicate fields suppress the
+declaration locally. The library applies the supplied chat and caption
+context. Older events without evidence of a remote preview keep raw
+dimensions but report no document dimension writes. **Unknown.** Live
+download behavior and digest validity. Presence alone cannot establish either.
