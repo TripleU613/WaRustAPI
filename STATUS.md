@@ -1,3 +1,5 @@
+**List replies (2026-12-13, offline).** [Saved menus](docs/protocol/list-menus.md#saved-list-previews) preserve section headings and visible rows without row IDs or catalog references. Handset rendering is unknown.
+
 **Button menu replies (2026-12-13, offline).** [Saved labels](docs/protocol/button-menus.md#saved-option-labels) preserve order and duplicates while omitting response IDs and flow data. [Hydrated templates](docs/protocol/template-menus.md#saved-hydrated-choices) also omit action targets. Handset rendering is unknown.
 
 **Interactive replies (2026-12-13, offline).** [Saved previews](docs/protocol/interactive-menus.md#saved-interactive-previews) keep display text and supported attachments while omitting native-flow actions, widgets and tracking. Handset rendering is unknown.

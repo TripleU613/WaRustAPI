@@ -213,7 +213,8 @@ the same exclusions or how the resulting preview displays on a handset.
 
 **Confirmed static in Android 2.26.43.72.** The [order descriptor](order-messages.md)
 places the order token at 9 and context at 17. The [list descriptor](apk/2.26.43.72-menus/BOY.fields.txt)
-uses 8 for context. [Calendar events and invitations](calendar.md)
+uses 8 for context. [Saved list previews](list-menus.md#saved-list-previews)
+retain visible rows and omit selection IDs. [Calendar events and invitations](calendar.md)
 both use 1 for context. DhP.6 contains the join link, while DhX.6 is
 a caption. DhX.9 and .10 contain the call link and cover handle.
 [FOx.CR7](apk/2.26.43.72-calendar/event.txt) at 01a8 reads DhP.5

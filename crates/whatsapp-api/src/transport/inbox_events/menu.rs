@@ -227,6 +227,28 @@ mod tests {
         )
     }
     #[test]
+    fn list_preview_projects_typed_receive_fixtures_without_action_targets() {
+        fn preview(menu: Menu) -> Menu {
+            let original = Envelope { menu: Some(menu) }.encode_to_vec();
+            let projected = crate::transport::quotes::saved_quote(&original);
+            Envelope::decode(projected.as_slice())
+                .unwrap()
+                .menu
+                .unwrap()
+        }
+        let mut menu = select();
+        menu.sections[0].rows[0].id = "private".into();
+        let display = preview(menu);
+        assert_eq!(display.sections[0].rows[0].title, "R");
+        assert!(display.sections[0].rows[0].id.is_empty());
+
+        let summary = preview(product()).catalog.unwrap();
+        assert_eq!(summary.sections[0].title, "S");
+        assert!(summary.sections[0].items.is_empty());
+        assert!(summary.header.is_none());
+        assert!(summary.owner.is_empty());
+    }
+    #[test]
     fn list_menu_preserves_order_duplicate_ids_and_group_quote() {
         let mut m = select();
         m.context = Some(SharedContext {

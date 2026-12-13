@@ -53,3 +53,22 @@ lists. A synthetic encrypted copy checks outgoing row ID preservation
 and duplicate suppression. Its media label has no live confirmation.
 Native JID equivalence, matching replies to menus, active limits, sending
 and handset behavior remain unverified.
+
+## Saved list previews
+
+**Confirmed static.** The [Android 2.26.43.72 descriptors](#choices-and-products)
+put row labels and descriptions at BOK.1 and .2, with the selection
+ID at .3. The product path uses BOJ.1 for repeated BO8 sections.
+Each BO8 title is separate from its product collection.
+
+**Local policy, offline.** Replies preserve section order, duplicate
+row labels, row descriptions, menu text, list type and cleaned context.
+For product lists only the section headings survive inside the catalog.
+Row IDs, product references, catalog header, owner and unknown fields
+are omitted. The original private receive event stays unchanged.
+Synthetic tests check both projections, second-pass stability and
+ambiguous row titles.
+
+**Unknown.** The Android receive checks apply to complete incoming
+menus. Rendering of a quoted catalog with only headings remains
+unverified.

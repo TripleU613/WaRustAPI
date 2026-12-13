@@ -783,6 +783,10 @@ mod saved {
         OptionLabel,
         Hydrated,
         TemplateChoice,
+        List,
+        Section,
+        Row,
+        CatalogSections,
     }
 
     // Android 2.26.43.72 F3d.A03. BOE.1 repeats BOb messages,
@@ -800,13 +804,14 @@ mod saved {
             let (n, w) = decode_key(&mut raw).ok()?;
             skip_field(w, n, &mut raw, DecodeContext::default()).ok()?;
             let item = &start[..start.len() - raw.len()];
-            // Treat conflicting oneof cases as ambiguous. BOE cards and BOX
+            // Treat conflicting oneof cases as ambiguous. BOE cards, BOY sections, BO9 rows and BOX
             // options repeat in their original order.
             let bit = match (part, n) {
                 (Template, 1 | 2 | 5) | (Title | Hydrated | Buttons, 1..=5) => 1,
                 (Buttons, 6..=8 | 10) | (OptionLabel, 2) => 1 << n,
                 (Template, 3 | 4) | (Hydrated, 6 | 7) => 1 << n,
                 (TemplateChoice, 1..=3) => 1,
+                (List, 1..=4 | 6..=8) | (Section, 1) | (Row, 1 | 2) => 1 << n,
                 (Message, 1..=3 | 15) | (Body | Footer, 1) => 1 << n,
                 (Message, 4..=7) | (Header, 3 | 4 | 6..=9) | (Footer, 2) => 1,
                 _ => 0,
@@ -817,6 +822,25 @@ mod saved {
             seen |= bit;
             let child = || field(item, n);
             let clean = match (part, n) {
+                // Android 2.26.43.72 BOY.5 repeats BO9, BO9.2 repeats
+                // BOK. Keep headings and display text without BOK.3 row IDs.
+                (List, 5) => card_body(child()?, Section, depth)?,
+                (Section, 2) => card_body(child()?, Row, depth)?,
+                (List, 8) => clean_context(child()?, depth)?,
+                // BOY.6 is BOJ. Only its repeated BO8 titles are display
+                // text. Exclude products, header image and business owner.
+                (List, 6) | (CatalogSections, 1) => {
+                    let next = if matches!(part, List) {
+                        CatalogSections
+                    } else {
+                        Body
+                    };
+                    let headings = card_body(child()?, next, depth)?;
+                    if headings.is_empty() {
+                        continue;
+                    }
+                    headings
+                }
                 // DiS.format and DiS.hydratedTemplate may coexist.
                 // F3d.A05 and A0B use the same media cases for DgY and Dfi.
                 (Template, 1) => card_body(child()?, Title, depth)?,
@@ -851,7 +875,10 @@ mod saved {
                 // Quotes are display-only. Omit action cases 4-6 (including
                 // BOG and BO5 parameters), widgets, URL tracking and unknowns.
                 (Message, 2) => card_body(child()?, Body, depth)?,
-                (Body | Footer, 1)
+                (List, 1..=3 | 7)
+                | (Section, 1)
+                | (Row, 1 | 2)
+                | (Body | Footer, 1)
                 | (Header, 1 | 2)
                 | (Buttons, 1 | 6 | 7)
                 | (Hydrated, 2 | 6 | 7) => {
@@ -871,14 +898,16 @@ mod saved {
                 }
                 (Header, 9) => attachment_body(child()?, 30, depth)?,
                 (Footer, 2) => media_body(child()?, 8, depth)?,
-                // DiR.5 is the attachment flag. Case 6 remains opaque.
-                (Header, 5) | (Buttons, 10) if w == prost::encoding::WireType::Varint => {
+                // DiR.5 is the attachment flag. BOX.10 and BOY.4 are types.
+                (Header, 5) | (Buttons, 10) | (List, 4)
+                    if w == prost::encoding::WireType::Varint =>
+                {
                     kept.extend_from_slice(item);
                     continue;
                 }
                 (
                     Message | Header | Body | Footer | Buttons | OptionLabel | Hydrated
-                    | TemplateChoice,
+                    | TemplateChoice | List | Section | Row | CatalogSections,
                     _,
                 ) => continue,
                 _ => {
@@ -893,6 +922,9 @@ mod saved {
 
     fn attachment_body(mut body: &[u8], kind: u32, depth: usize) -> Option<Vec<u8>> {
         use prost::encoding::{DecodeContext, bytes::encode, decode_key, skip_field};
+        if kind == 36 {
+            return card_body(body, CardPart::List, depth);
+        }
         if kind == 42 {
             return card_body(body, CardPart::Buttons, depth);
         }
@@ -944,10 +976,8 @@ mod saved {
                 (38, 9) | (75, 6) | (122, 9 | 10) => continue,
                 // FOx.CR7 01a8 reads a nested DhQ, including its own context.
                 (75, 5) => attachment_body(field(start, n)?, 5, depth)?,
-                // DeT, DhQ, Dd9, Dhg, BOY, DhP and DhX descriptors (2.26.43.72).
-                (4 | 5 | 13 | 38, 17) | (36, 8) | (75 | 122, 1) => {
-                    clean_context(field(start, n)?, depth)?
-                }
+                // DeT, DhQ, Dd9, Dhg, DhP and DhX descriptors (2.26.43.72).
+                (4 | 5 | 13 | 38, 17) | (75 | 122, 1) => clean_context(field(start, n)?, depth)?,
                 // Sticker and archive transport fields. Drop every occurrence.
                 (26, 1 | 3 | 4 | 8 | 10) | (86, 7 | 8 | 9 | 13 | 15 | 17) => continue,
                 // BOW.product, catalog and context (F3d.A04).
@@ -1262,6 +1292,57 @@ mod tests {
         }
         assert_eq!(saved_quote(&[context.clone(), text.clone()].concat()), text);
         assert_eq!(saved_quote(&[text.clone(), context].concat()), text);
+    }
+
+    #[test]
+    fn saved_list_previews_keep_sections_but_drop_identifiers_and_catalog_links() {
+        fn pack(tag: u32, b: &[u8]) -> Vec<u8> {
+            let mut out = Vec::new();
+            prost::encoding::bytes::encode(tag, &b.to_vec(), &mut out);
+            out
+        }
+        let build = |catalog: bool, private: bool| {
+            let mut menu = pack(2, b"description");
+            menu.extend([0x20, if catalog { 2 } else { 1 }]);
+            let mut groups = Vec::new();
+            for heading in ["second", "first"] {
+                let mut section = pack(1, heading.as_bytes());
+                if catalog {
+                    if private {
+                        section.extend(pack(2, &pack(1, b"product-id")));
+                    }
+                    groups.extend(pack(1, &section));
+                } else {
+                    for name in ["two", "one", "one"] {
+                        let mut row = [pack(1, name.as_bytes()), pack(2, b"detail")].concat();
+                        if private {
+                            row.extend(pack(3, b"row-id"));
+                            row.extend(pack(77, b"future"));
+                        }
+                        section.extend(pack(2, &row));
+                    }
+                    menu.extend(pack(5, &section));
+                }
+            }
+            if catalog {
+                if private {
+                    groups.extend(pack(2, b"header"));
+                    groups.extend(pack(3, b"owner"));
+                }
+                menu.extend(pack(6, &groups));
+            }
+            pack(36, &menu)
+        };
+        for catalog in [false, true] {
+            let expected = build(catalog, false);
+            assert_eq!(saved_quote(&build(catalog, true)), expected);
+            assert_eq!(saved_quote(&expected), expected);
+        }
+        let row = [pack(1, b"a"), pack(1, b"b")].concat();
+        assert_eq!(
+            saved_quote(&pack(36, &pack(5, &pack(2, &row)))),
+            conversation("")
+        );
     }
 
     #[test]
