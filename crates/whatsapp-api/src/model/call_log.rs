@@ -69,7 +69,7 @@ use super::{
 };
 
 /// Account-local lookup columns from Android 2.26.43.72 F5A and 0kd.A07.
-#[derive(Clone, PartialEq, Eq, Serialize)]
+#[derive(Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct CallHistoryKey {
     /// 0Nv.A0B prefixes the message ID.
     pub call_id: String,
@@ -82,7 +82,7 @@ pub struct CallHistoryKey {
 }
 
 /// Private candidate for Android's received call history. No database write.
-#[derive(Clone, PartialEq, Eq, Serialize)]
+#[derive(Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct CallHistoryRow {
     /// Scoped to the current account.
     pub key: CallHistoryKey,

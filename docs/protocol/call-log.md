@@ -57,7 +57,7 @@ column independently and check ordered participant results, outgoing direction,
 missing group sender and omission of sender duration.
 
 `events --call-history` counts candidates in the consumer's next bounded batch.
-Add `--json` for private details. This uses no prior row, so the reason is zero.
+Add `--json` for private details. A matching local row supplies the silence reason, otherwise zero.
 The CLI rejects `--summary` and `--ack` with this flag. It writes no call history.
 
 **Unknown.** Full identity resolution and live persistence. The flag is traced below.
@@ -94,7 +94,7 @@ exact prior key. The separate `from_message` method still exposes the
 pre-decision candidate for inspection.
 
 Use `events --quoted-calls` to count snapshots in the next batch or add
-`--json` for private rows. No prior history is supplied. This read does
+`--json` for private rows. Matching local history supplies the silence reason. This read does
 not advance the cursor or modify history. Tests cover direct and group
 quotes, unrelated prior rows, mixed and truncated payloads, and loading
 older events without the new field.
@@ -152,4 +152,29 @@ history or suppresses a quote.
 order, unrelated transactions, duplicate participant addresses, link and
 group context, direction, missed and ongoing results, and quote metadata.
 **Unknown** native assertion handling, account alias resolution and live
-database ordering. The CLI still supplies no prior database rows.
+database ordering. See [encrypted history](#encrypted-history) for CLI lookup.
+
+## Encrypted history
+
+**Confirmed, Android 2.26.43.72.** [0kd.A07](apk/2.26.43.72-call-history/lookup.txt)
+001a..0088 selects by call ID, user row, direction and transaction ID.
+[FPs.CR7](apk/2.26.43.72-call-log/FPs-CR7.txt) 01ee..0202 copies a local
+silence reason. At 0222..0248 the quote and ordinary branches diverge.
+
+**Inferred Rust storage.** CallHistoryRow::save_local explicitly saves a
+trusted local row under a blinded key in the encrypted account store.
+CallHistoryKey::read_local and delete_local use the current generation and
+the same four columns. The latest committed write wins. The caller owns
+the local data source. Receiving or inspecting a report never saves it.
+
+CallHistoryView::read joins one bounded journal page and local rows in
+one snapshot. Candidates (events --call-history) and Quotes (events
+--quoted-calls) inherit only the matching silence reason. Matched returns
+the local row for ordinary hits and omits misses. It is library-only.
+The limit counts events before filtering. No view advances a cursor.
+Deleting a local row leaves the original journal event unchanged.
+
+**Verified offline.** Tests cover restart, replacement, direction,
+quote separation, cursor bounds, rollback, deletion and generation change.
+**Unknown** live native writes and full database parity. Rust does not
+import the phone database or place calls.

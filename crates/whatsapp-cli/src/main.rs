@@ -3236,6 +3236,31 @@ async fn run(cli: Cli) -> Result<(), Error> {
             let c = open_client(&cli, false).await?;
             let engine = c.events(consumer.clone());
             let after: EventCursor = engine.acknowledged_cursor().await?;
+            if *call_history || *quoted_calls {
+                use whatsapp_api::store::call_history::CallHistoryView;
+                let view = if *quoted_calls {
+                    CallHistoryView::Quotes
+                } else {
+                    CallHistoryView::Candidates
+                };
+                let limit = *limit;
+                let rows = c
+                    .store()
+                    .run_blocking(move |s| s.read(|tx| view.read(tx, &consumer, after, limit)))
+                    .await?;
+                if cli.json {
+                    println!(
+                        "{}",
+                        serde_json::to_string_pretty(&rows)
+                            .map_err(|_| Error::invalid("event", "cannot encode call history"))?
+                    );
+                } else if *quoted_calls {
+                    println!("Quoted call snapshots: {}", rows.len());
+                } else {
+                    println!("Call history candidates: {}", rows.len());
+                }
+                return Ok(());
+            }
             let batch = engine.next_batch(after, *limit).await?;
             if *recent_statuses {
                 use whatsapp_api::model::time::Timestamp;
@@ -3260,31 +3285,6 @@ async fn run(cli: Cli) -> Result<(), Error> {
                     );
                 } else {
                     println!("Recent status broadcasts: {}", rows.len());
-                }
-            } else if *call_history || *quoted_calls {
-                let rows: Vec<_> = batch
-                    .events
-                    .iter()
-                    .filter_map(|e| match &e.event {
-                        whatsapp_api::sync::SyncEvent::NewMessage(m) if *quoted_calls => {
-                            whatsapp_api::model::call_log::CallHistoryRow::reconcile(m, None)
-                        }
-                        whatsapp_api::sync::SyncEvent::NewMessage(m) => {
-                            whatsapp_api::model::call_log::CallHistoryRow::from_message(m, None)
-                        }
-                        _ => None,
-                    })
-                    .collect();
-                if cli.json {
-                    println!(
-                        "{}",
-                        serde_json::to_string_pretty(&rows)
-                            .map_err(|_| Error::invalid("event", "cannot encode call history"))?
-                    );
-                } else if *quoted_calls {
-                    println!("Quoted call snapshots: {}", rows.len());
-                } else {
-                    println!("Call history candidates: {}", rows.len());
                 }
             } else if *summary && cli.json {
                 println!(

@@ -164,6 +164,115 @@ mod tests {
     }
 
     #[test]
+    fn local_call_history_survives_restart_without_importing_reports() {
+        use crate::{
+            model::ids::{AccountId, EventCursor},
+            store::{
+                ConsumerId, MasterKey, OpenOptions, ProtocolStore, StaticKeySource,
+                call_history::CallHistoryView::*,
+            },
+        };
+        let dir = tempfile::tempdir().unwrap();
+        let open = || {
+            ProtocolStore::open(OpenOptions {
+                path: dir.path().join("history.redb"),
+                account_id: AccountId::new("fixture").unwrap(),
+                key_source: std::sync::Arc::new(StaticKeySource::new(MasterKey::from_bytes(
+                    [71; 32],
+                ))),
+                create: true,
+            })
+            .unwrap()
+        };
+        let db = open();
+        let raw = b"\xaa\x04\x06\x08\x01\x10\x03\x20\x02";
+        let ordinary = event(b"fixture", &node(), raw);
+        let SyncEvent::NewMessage(m) = &ordinary else {
+            panic!()
+        };
+        let mut prior = CallHistoryRow::from_message(m, None).unwrap();
+        prior.result = 2;
+        prior.video = false;
+        prior.offer_silence_reason = 2;
+        let cursor = db.append_event(ordinary).unwrap().cursor;
+        let reply = crate::transport::quotes::reply_payload(
+            "reply",
+            "fixture",
+            "15555550100@s.whatsapp.net",
+            raw.to_vec(),
+        );
+        db.append_event(event(b"reply", &node().attr("id", "reply"), &reply))
+            .unwrap();
+        let consumer = ConsumerId::new("history").unwrap();
+        let read = |db: &ProtocolStore, view: crate::store::call_history::CallHistoryView| {
+            db.read(|tx| view.read(tx, &consumer, EventCursor::START, 2))
+                .unwrap()
+        };
+        assert!(read(&db, Matched).is_empty());
+        assert_eq!(read(&db, Quotes)[0].offer_silence_reason, 0);
+        let head = db.journal_head().unwrap();
+        db.write(|tx| {
+            let mut other = prior.clone();
+            other.offer_silence_reason = 1;
+            other.save_local(tx)?;
+            prior.save_local(tx)?;
+            other.key.from_me = true;
+            other.save_local(tx)
+        })
+        .unwrap();
+        drop(db);
+        let db = open();
+        assert_eq!(read(&db, Matched).as_slice(), std::slice::from_ref(&prior));
+        assert!(
+            db.read(|tx| Quotes.read(tx, &consumer, EventCursor::START, 0))
+                .is_err()
+        );
+        let reports = read(&db, Candidates);
+        assert_eq!(reports.len(), 1);
+        assert_eq!(
+            (
+                reports[0].offer_silence_reason,
+                reports[0].video,
+                reports[0].result
+            ),
+            (2, true, 4)
+        );
+        let quotes = read(&db, Quotes);
+        assert_eq!(quotes.len(), 1);
+        assert_eq!(
+            (quotes[0].timestamp_ms, quotes[0].offer_silence_reason),
+            (Some(0), 2)
+        );
+        assert!(
+            db.read(|tx| Quotes.read(tx, &consumer, EventCursor::START, 1))
+                .unwrap()
+                .is_empty()
+        );
+        assert_eq!(
+            db.read(|tx| Quotes.read(tx, &consumer, cursor, 1)).unwrap(),
+            quotes
+        );
+        assert_eq!(db.journal_head().unwrap(), head);
+        let rollback: crate::Result<()> = db.write(|tx| {
+            prior.key.delete_local(tx)?;
+            Err(crate::Error::Cancelled)
+        });
+        assert!(rollback.is_err());
+        assert_eq!(
+            db.read(|tx| prior.key.read_local(tx)).unwrap(),
+            Some(prior.clone())
+        );
+        assert!(db.write(|tx| prior.key.delete_local(tx)).unwrap());
+        assert!(!db.write(|tx| prior.key.delete_local(tx)).unwrap());
+        assert!(read(&db, Matched).is_empty());
+        db.write(|tx| prior.save_local(tx)).unwrap();
+        db.write(|tx| tx.bump_generation()).unwrap();
+        assert!(read(&db, Candidates).is_empty());
+        assert!(read(&db, Quotes).is_empty());
+        assert!(db.read(|tx| prior.key.read_local(tx)).unwrap().is_none());
+    }
+
+    #[test]
     fn call_history_cursor_order_and_privacy_silence() {
         let SyncEvent::NewMessage(m) =
             event(b"fixture", &node(), b"\xaa\x04\x06\x08\x00\x10\x00\x20\x00")

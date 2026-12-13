@@ -9,6 +9,7 @@
 //! which moves the closure to a blocking thread. The account actor decides
 //! operation order; no database guard is ever held across an `await`.
 
+pub mod call_history;
 pub mod envelope;
 pub mod keys;
 pub mod poll;

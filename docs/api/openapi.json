@@ -1925,6 +1925,34 @@
       "description": "Project the GroupTerms continuation using the captured recheck flag and current PollNoticeContext. Returns Introduction or Callback, or None for other steps. Does not mutate notice state or submit a vote."
     },
     {
+      "symbol": "whatsapp_api::model::call_log::CallHistoryRow::save_local",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Explicitly save a trusted local history row in an encrypted write transaction. The last write replaces the same four-column key within the current generation. Received reports never call this method."
+    },
+    {
+      "symbol": "whatsapp_api::model::call_log::CallHistoryKey::read_local",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Return the local row matching call ID, user, direction and transaction ID in this account generation, or None."
+    },
+    {
+      "symbol": "whatsapp_api::model::call_log::CallHistoryKey::delete_local",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Delete the exact local row and return whether it existed. Journal events are independent."
+    },
+    {
+      "symbol": "whatsapp_api::store::call_history::CallHistoryView::read",
+      "x-cli": "events --call-history or --quoted-calls",
+      "x-transport": ["library", "cli"],
+      "x-live": false,
+      "description": "Join a bounded page after a consumer cursor with encrypted local rows in one snapshot. Candidates and Quotes inherit only the matching silence reason. Matched is library-only and returns prior local rows for ordinary reports. Limit counts events before filtering and must be positive. No cursor advance or history writes."
+    },
+    {
       "symbol": "whatsapp_api::model::call_log::CallHistoryRow::reconcile_history",
       "x-cli": null,
       "x-transport": ["library"],
@@ -14943,7 +14971,7 @@
             "schema": {
               "type": "boolean"
             },
-            "description": "CLI --call-history only. Inspect candidates from the next batch, without --ack or --summary. Count by default. --json emits a private array without prior history."
+            "description": "CLI --call-history only. Inspect candidates from the next batch, without --ack or --summary. Count by default. --json emits a private array with the matching local silence reason or zero."
           },
           {
             "name": "recent-statuses",
@@ -15080,7 +15108,7 @@
               },
               "offer_silence_reason": {
                 "type": "integer",
-                "const": 0
+                "format": "int32"
               }
             }
           },
@@ -15100,7 +15128,7 @@
           "items": {
             "$ref": "#/paths/~1v1~1events/get/x-call-history/items"
           },
-          "description": "CLI events --quoted-calls --json. Quoted snapshots with timestamp_ms zero, no prior history, no cursor advance."
+          "description": "CLI events --quoted-calls --json. Quoted snapshots with timestamp_ms zero, the matching local silence reason or zero, and no cursor advance."
         },
         "x-quoted-call-metadata": {
           "type": "object",
