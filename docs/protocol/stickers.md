@@ -67,7 +67,7 @@ Their plaintext is a crypto fixture, not evidence of a renderable WebP.
 
 **Unknown/live unverified:** no incoming sticker stanza or handset/viewer result
 has been captured. Animated WebP is accepted without separately validating its
-frames; actual display/playback is unverified. Lottie-marked WAS payloads support [private export](wrapped-media.md). DirectPath-only retrieval, sticker sending, pack metadata, avatar/AI
+frames; actual display/playback is unverified. Lottie-marked WAS payloads support [private export](wrapped-media.md). [Pack metadata](sticker-packs.md) is available offline. DirectPath-only retrieval, sticker sending, avatar/AI
 semantics and timestamp units are not implemented or established here. A missing
 URL refuses with `invalid media URL`; URLs/keys are not exposed by references.
 

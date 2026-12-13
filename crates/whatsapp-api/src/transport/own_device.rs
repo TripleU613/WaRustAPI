@@ -148,6 +148,9 @@ pub(super) fn payload(payload: &[u8], chat: &Jid) -> Option<Zeroizing<Vec<u8>>> 
         captioned_document: Option<Vec<u8>>,
         #[prost(bytes = "vec", optional, tag = "74")]
         lottie: Option<Vec<u8>>,
+        // APK 2.26.43.72 FPu.CR7, DiW.stickerPackMessage.
+        #[prost(bytes = "vec", optional, tag = "86")]
+        sticker_pack: Option<Vec<u8>>,
         // APK 2.26.43.72 F3d.A0B preserves DiW.eventCoverImage.
         #[prost(bytes = "vec", optional, tag = "85")]
         event_cover: Option<Vec<u8>>,
@@ -251,6 +254,7 @@ pub(super) fn payload(payload: &[u8], chat: &Jid) -> Option<Zeroizing<Vec<u8>>> 
                 | 76
                 | 83
                 | 85
+                | 86
                 | 122
                 | 136
                 | 138
@@ -296,6 +300,7 @@ pub(super) fn payload(payload: &[u8], chat: &Jid) -> Option<Zeroizing<Vec<u8>>> 
         || text.response.is_some()
         || text.captioned_document.is_some()
         || text.lottie.is_some()
+        || text.sticker_pack.is_some()
         || text.event_cover.is_some()
         || text.group_invite.is_some()
         || text.album.is_some()
@@ -986,14 +991,15 @@ mod tests {
             b"\xe2\x01\x08\x0a\x061@g.us",
             b"\xaa\x03\x04\x0a\x02\x3a\x00",
             b"\xd2\x04\x05\x0a\x03\xd2\x01\x00",
+            b"\xb2\x05\x03\x0a\x01A",
             b"\x9a\x05\x02\x18\x02",
             b"\x6a\x06\x12\x04\x82\x01\x01a",
         ] {
             let mut inner = root.to_vec();
             inner.extend(b"\x9a\x02\x02\x08\x01");
-            // Prost emits context 35 before the three higher-numbered roots.
+            // Prost emits context 35 before higher-numbered roots.
             let with_context = |context: &[u8]| {
-                if matches!(root.first(), Some(0x9a | 0xaa | 0xd2)) {
+                if matches!(root.first(), Some(0x9a | 0xaa | 0xd2 | 0xb2)) {
                     [context, root].concat()
                 } else {
                     [root, context].concat()

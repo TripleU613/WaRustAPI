@@ -1,0 +1,92 @@
+{
+  "sticker-pack-dg3-dynamicmethod": {
+    "class": "LX/Dg3;",
+    "file": "Dg3-dynamicMethod.txt",
+    "method_filter": "dynamicMethod",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/sticker_pack.rs",
+      "crates/whatsapp-api/src/model/sticker_pack.rs"
+    ]
+  },
+  "sticker-pack-di2-dynamicmethod": {
+    "class": "LX/Di2;",
+    "file": "Di2-dynamicMethod.txt",
+    "method_filter": "dynamicMethod",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/sticker_pack.rs",
+      "crates/whatsapp-api/src/model/sticker_pack.rs"
+    ]
+  },
+  "sticker-pack-ear-fornumber": {
+    "class": "LX/EAR;",
+    "file": "EAR-forNumber.txt",
+    "method_filter": "forNumber",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/sticker_pack.rs",
+      "crates/whatsapp-api/src/model/sticker_pack.rs"
+    ]
+  },
+  "sticker-pack-ear-values": {
+    "class": "LX/EAR;",
+    "file": "EAR-values.txt",
+    "method_filter": "<clinit>",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/sticker_pack.rs",
+      "crates/whatsapp-api/src/model/sticker_pack.rs"
+    ]
+  },
+  "sticker-pack-eii-a00": {
+    "class": "LX/EIi;",
+    "file": "EIi-A00.txt",
+    "method_filter": "A00",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/sticker_pack.rs",
+      "crates/whatsapp-api/src/model/sticker_pack.rs"
+    ]
+  },
+  "sticker-pack-ept-a00": {
+    "class": "LX/Ept;",
+    "file": "Ept-A00.txt",
+    "method_filter": "A00",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/sticker_pack.rs",
+      "crates/whatsapp-api/src/model/sticker_pack.rs"
+    ]
+  },
+  "sticker-pack-exc-a00": {
+    "class": "LX/Exc;",
+    "file": "Exc-A00.txt",
+    "method_filter": "A00",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/sticker_pack.rs",
+      "crates/whatsapp-api/src/model/sticker_pack.rs"
+    ]
+  },
+  "sticker-pack-fgc-invoke": {
+    "class": "LX/FgC;",
+    "file": "FgC-invoke.txt",
+    "method_filter": "invoke",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/sticker_pack.rs",
+      "crates/whatsapp-api/src/model/sticker_pack.rs"
+    ]
+  },
+  "sticker-pack-fpu-cr7": {
+    "class": "LX/FPu;",
+    "file": "FPu-CR7.txt",
+    "method_filter": "CR7",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/sticker_pack.rs",
+      "crates/whatsapp-api/src/model/sticker_pack.rs"
+    ]
+  }
+}

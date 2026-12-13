@@ -1,3 +1,5 @@
+**Sticker pack manifests (2026-12-12, offline).** Private events retain sender metadata, ordered sticker entries and emoji labels. [Evidence and limits](docs/protocol/sticker-packs.md).
+
 **Captioned documents and Lottie stickers (2026-12-12, offline).** Wrapped attachments use the original inbox selector and support authenticated private export. [Evidence and limits](docs/protocol/wrapped-media.md).
 
 **Album membership (2026-12-12, offline).** Images and videos can link to a previously saved album from the same chat and author. [Evidence and limits](docs/protocol/album-links.md).

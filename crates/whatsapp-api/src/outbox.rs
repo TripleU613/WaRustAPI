@@ -220,6 +220,9 @@ fn validate(req: &SendRequest, limits: &Limits) -> Result<()> {
         MessageContent::CalendarEvent { .. } | MessageContent::EventInvitation { .. } => Err(
             Error::invalid("content", "calendar messages are receive-only"),
         ),
+        MessageContent::StickerPack { .. } => {
+            Err(Error::invalid("content", "sticker packs are receive-only"))
+        }
         MessageContent::Order { .. } => Err(Error::invalid("content", "orders are receive-only")),
         MessageContent::Catalog { .. } => {
             Err(Error::invalid("content", "catalogs are receive-only"))

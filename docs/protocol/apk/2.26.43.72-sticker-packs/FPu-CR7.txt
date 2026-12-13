@@ -1,0 +1,212 @@
+# class: LX/FPu;
+# extends: Ljava/lang/Object;
+
+.method public CR7(LL)  # .registers 19
+    # full signature: LX/FPu;->CR7(LX/F2D;)LX/18U;
+    0000..0004  move-object/from16  v7, v18
+    0004..000a  invoke-static  {v7}, LX/F2D;->A02(LX/F2D;)LX/DiW;
+    000a..000c  move-result-object  v6
+    000c..0010  iget  v0, v6, LX/DiW;->bitField2_:I
+    0010..0014  and-int/lit8  v0, v0, #0x10
+    0014..0018  if-eqz  v0, +0x18a
+    0018..001c  move-object/from16  v0, v17
+    001c..0020  iget-object  v5, v0, LX/FPu;->A00:LX/08Y;
+    0020..0024  const/16  v0, #0x2630
+    0024..002a  invoke-virtual  {v5, v0}, LX/00E;->A14(I)Z
+    002a..002c  move-result  v0
+    002c..0030  if-nez  v0, +0xb
+    0030..0034  const/16  v1, #0x2714
+    0034..003a  invoke-static  {v7}, LX/F2D;->A00(LX/F2D;)LX/1f2;
+    003a..003c  move-result-object  v0
+    003c..0040  iput  v1, v0, LX/1f2;->A00:I
+    0040..0042  return-object  v0
+    0042..0046  iget-object  v3, v7, LX/F2D;->A0A:LX/1dW;
+    0046..004a  iget-wide  v1, v7, LX/F2D;->A05:J
+    004a..004c  const/4  v8, #0x0
+    004c..0052  invoke-static  {v3, v8}, LX/00l;->A09(Ljava/lang/Object;I)V
+    0052..0056  const/16  v0, #0x69
+    0056..005a  new-instance  v4, LX/9JP;
+    005a..0060  invoke-direct  {v4, v3, v0, v1, v2}, LX/1eQ;-><init>(LX/1dW;IJ)V
+    0060..0064  iget-object  v6, v6, LX/DiW;->stickerPackMessage_:LX/Di2;
+    0064..0068  if-nez  v6, +0x4
+    0068..006c  sget-object  v6, LX/Di2;->DEFAULT_INSTANCE:LX/Di2;
+    006c..0072  invoke-static  {v6}, LX/00l;->A05(Ljava/lang/Object;)V
+    0072..0078  invoke-virtual  {v7}, LX/F2D;->A06()Z
+    0078..007a  move-result  v1
+    007a..007e  new-instance  v3, LX/8tC;
+    007e..0084  invoke-direct  {v3}, LX/8tC;-><init>()V
+    0084..008a  invoke-virtual  {v4, v3}, LX/1eQ;->Ch0(LX/8tC;)V
+    008a..0090  invoke-virtual  {v4}, LX/18U;->A0a()Z
+    0090..0092  move-result  v0
+    0092..0096  const/16  v16, #0x0
+    0096..009a  if-nez  v1, +0x5
+    009a..009c  const/4  v15, #0x0
+    009c..00a0  if-eqz  v0, +0x3
+    00a0..00a2  const/4  v15, #0x1
+    00a2..00a6  iget  v0, v6, LX/Di2;->bitField0_:I
+    00a6..00aa  and-int/lit8  v0, v0, #0x40
+    00aa..00ae  if-eqz  v0, +0xd
+    00ae..00b2  iget-object  v0, v6, LX/Di2;->mediaKey_:Lcom/google/protobuf/ByteString;
+    00b2..00b8  invoke-static  {v0}, LX/DBc;->A1Z(Lcom/google/protobuf/ByteString;)[B
+    00b8..00ba  move-result-object  v0
+    00ba..00c0  invoke-static  {v4, v3, v0}, LX/Exc;->A00(LX/1eQ;LX/8tC;[B)V
+    00c0..00c4  if-nez  v0, +0x10
+    00c4..00c8  if-nez  v15, +0xe
+    00c8..00cc  iget-object  v1, v4, LX/18U;->A0j:LX/1dW;
+    00cc..00d0  const-string  v0, "FMessageStickerPackProtobuf/no media key; message.key="
+    00d0..00d6  invoke-static  {v0, v1}, LX/3q7;->A1W(Ljava/lang/String;Ljava/lang/Object;)V
+    00d6..00dc  invoke-static  {}, LX/Dxp;->A02()LX/Dxp;
+    00dc..00de  move-result-object  v0
+    00de..00e0  throw  v0
+    00e0..00e4  iget  v14, v6, LX/Di2;->bitField0_:I
+    00e4..00e8  and-int/lit16  v0, v14, #0x800
+    00e8..00ee  invoke-static  {v0}, LX/2L9;->A1M(I)Z
+    00ee..00f0  move-result  v0
+    00f0..00f4  const-wide/16  v12, #0x3e8
+    00f4..00f8  if-eqz  v0, +0x7
+    00f8..00fc  iget-wide  v0, v6, LX/Di2;->mediaKeyTimestamp_:J
+    00fc..00fe  mul-long/2addr  v0, v12
+    00fe..0102  iput-wide  v0, v3, LX/8tC;->A0G:J
+    0102..0106  const/16  v10, #0xe
+    0106..010a  const-string  v2, "FMessageStickerPackProtobuf/bogus sha-256 hash received; length="
+    010a..010e  const/16  v9, #0x20
+    010e..0112  const-string  v11, "; message.key="
+    0112..0114  const/4  v7, #0x2
+    0114..0118  if-eqz  v15, +0x6
+    0118..011c  and-int/lit8  v0, v14, #0x10
+    011c..0120  if-eqz  v0, +0xe
+    0120..0124  iget-object  v0, v6, LX/Di2;->fileSha256_:Lcom/google/protobuf/ByteString;
+    0124..012a  invoke-virtual  {v0}, Lcom/google/protobuf/ByteString;->toByteArray()[B
+    012a..012c  move-result-object  v0
+    012c..012e  array-length  v1, v0
+    012e..0132  if-ne  v1, v9, +0xf3
+    0132..0138  invoke-static  {v4, v0}, LX/DBc;->A1K(LX/1eQ;[B)V
+    0138..013c  iget  v0, v6, LX/Di2;->bitField0_:I
+    013c..0140  and-int/lit8  v0, v0, #0x20
+    0140..0144  if-eqz  v0, +0xe
+    0144..0148  iget-object  v0, v6, LX/Di2;->fileEncSha256_:Lcom/google/protobuf/ByteString;
+    0148..014e  invoke-virtual  {v0}, Lcom/google/protobuf/ByteString;->toByteArray()[B
+    014e..0150  move-result-object  v0
+    0150..0152  array-length  v1, v0
+    0152..0156  if-ne  v1, v9, +0xd7
+    0156..015c  invoke-static  {v4, v0}, LX/DBd;->A1R(LX/1eQ;[B)V
+    015c..0160  iget-object  v2, v6, LX/Di2;->directPath_:Ljava/lang/String;
+    0160..0164  if-eqz  v2, +0x9
+    0164..016a  invoke-virtual  {v2}, Ljava/lang/String;->length()I
+    016a..016c  move-result  v0
+    016c..016e  const/4  v1, #0x0
+    016e..0172  if-nez  v0, +0x3
+    0172..0174  const/4  v1, #0x1
+    0174..0178  if-eqz  v15, +0xa
+    0178..017c  iget  v0, v6, LX/Di2;->bitField0_:I
+    017c..0180  and-int/lit16  v0, v0, #0x80
+    0180..0184  if-eqz  v0, +0x6
+    0184..0188  if-nez  v1, +0x4
+    0188..018c  iput-object  v2, v3, LX/8tC;->A0V:Ljava/lang/String;
+    018c..0190  iget  v0, v6, LX/Di2;->bitField0_:I
+    0190..0194  and-int/lit8  v0, v0, #0x8
+    0194..0198  if-eqz  v0, +0xd
+    0198..019c  iget-wide  v2, v6, LX/Di2;->fileLength_:J
+    019c..01a0  const-wide/16  v9, #0x0
+    01a0..01a4  cmp-long  v0, v2, v9
+    01a4..01a8  if-ltz  v0, +0x9e
+    01a8..01ae  invoke-virtual  {v4, v2, v3}, LX/1eQ;->Ch9(J)V
+    01ae..01b2  iget-object  v0, v6, LX/Di2;->stickerPackId_:Ljava/lang/String;
+    01b2..01b6  iput-object  v0, v4, LX/9JP;->A06:Ljava/lang/String;
+    01b6..01ba  iget-object  v0, v6, LX/Di2;->name_:Ljava/lang/String;
+    01ba..01be  iput-object  v0, v4, LX/9JP;->A03:Ljava/lang/String;
+    01be..01c2  iget-object  v0, v6, LX/Di2;->publisher_:Ljava/lang/String;
+    01c2..01c6  iput-object  v0, v4, LX/9JP;->A05:Ljava/lang/String;
+    01c6..01ca  iget-object  v0, v6, LX/Di2;->packDescription_:Ljava/lang/String;
+    01ca..01ce  iput-object  v0, v4, LX/9JP;->A04:Ljava/lang/String;
+    01ce..01d2  iget-object  v0, v6, LX/Di2;->trayIconFileName_:Ljava/lang/String;
+    01d2..01d6  iput-object  v0, v4, LX/9JP;->A07:Ljava/lang/String;
+    01d6..01da  iget-object  v0, v6, LX/Di2;->imageDataHash_:Ljava/lang/String;
+    01da..01de  iput-object  v0, v4, LX/9JP;->A02:Ljava/lang/String;
+    01de..01e2  iget-wide  v0, v6, LX/Di2;->stickerPackSize_:J
+    01e2..01e8  invoke-static  {v0, v1}, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
+    01e8..01ea  move-result-object  v0
+    01ea..01ee  iput-object  v0, v4, LX/9JP;->A01:Ljava/lang/Long;
+    01ee..01f2  iget  v0, v6, LX/Di2;->stickerPackOrigin_:I
+    01f2..01f8  invoke-static  {v0}, LX/EAR;->forNumber(I)LX/EAR;
+    01f8..01fa  move-result-object  v0
+    01fa..01fe  if-nez  v0, +0x4
+    01fe..0202  sget-object  v0, LX/EAR;->A01:LX/EAR;
+    0202..0208  invoke-virtual  {v0}, Ljava/lang/Enum;->ordinal()I
+    0208..020a  move-result  v1
+    020a..020e  if-eq  v1, v8, +0x69
+    020e..0210  const/4  v0, #0x2
+    0210..0214  if-eq  v1, v7, +0x3
+    0214..0216  const/4  v0, #0x1
+    0216..021c  invoke-static  {v0}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+    021c..021e  move-result-object  v0
+    021e..0222  iput-object  v0, v4, LX/9JP;->A00:Ljava/lang/Integer;
+    0222..0226  iget-object  v3, v6, LX/Di2;->thumbnailDirectPath_:Ljava/lang/String;
+    0226..022a  if-eqz  v3, +0x8
+    022a..0230  invoke-virtual  {v3}, Ljava/lang/String;->length()I
+    0230..0232  move-result  v0
+    0232..0236  if-nez  v0, +0x4
+    0236..023a  const/16  v16, #0x1
+    023a..023e  iget  v1, v6, LX/Di2;->bitField0_:I
+    023e..0242  and-int/lit16  v0, v1, #0x2000
+    0242..0246  if-eqz  v0, +0x36
+    0246..024c  const  v0, #0x8000
+    024c..024e  and-int/2addr  v0, v1
+    024e..0252  if-eqz  v0, +0x30
+    0252..0256  and-int/lit16  v0, v1, #0x4000
+    0256..025a  if-eqz  v0, +0x2c
+    025a..025e  if-nez  v16, +0x2a
+    025e..0262  sget-object  v0, LX/1vU;->A09:LX/1vU;
+    0262..0268  invoke-static  {v0}, LX/DBg;->A0N(LX/1vU;)LX/2Go;
+    0268..026a  move-result-object  v2
+    026a..026e  iput-object  v3, v2, LX/2Go;->A06:Ljava/lang/String;
+    026e..0272  iget-object  v0, v6, LX/Di2;->thumbnailSha256_:Lcom/google/protobuf/ByteString;
+    0272..0278  invoke-virtual  {v0}, Lcom/google/protobuf/ByteString;->toByteArray()[B
+    0278..027a  move-result-object  v1
+    027a..027e  iget-object  v0, v6, LX/Di2;->thumbnailEncSha256_:Lcom/google/protobuf/ByteString;
+    027e..0284  invoke-static  {v0, v2, v1}, LX/DBh;->A0r(Lcom/google/protobuf/ByteString;LX/2Go;[B)V
+    0284..0288  iget-object  v0, v6, LX/Di2;->mediaKey_:Lcom/google/protobuf/ByteString;
+    0288..028e  invoke-static  {v0, v2}, LX/DBc;->A1G(Lcom/google/protobuf/ByteString;LX/2Go;)V
+    028e..0292  iget-wide  v0, v6, LX/Di2;->mediaKeyTimestamp_:J
+    0292..0294  mul-long/2addr  v0, v12
+    0294..0298  iput-wide  v0, v2, LX/2Go;->A02:J
+    0298..029c  iget  v0, v6, LX/Di2;->thumbnailWidth_:I
+    029c..02a0  iput  v0, v2, LX/2Go;->A01:I
+    02a0..02a4  iget  v0, v6, LX/Di2;->thumbnailHeight_:I
+    02a4..02a8  iput  v0, v2, LX/2Go;->A00:I
+    02a8..02ae  invoke-static  {v4, v2}, LX/2EB;->A01(LX/18U;LX/2Go;)V
+    02ae..02b2  iget-object  v3, v6, LX/Di2;->stickers_:Lcom/google/protobuf/Internal$ProtobufList;
+    02b2..02b6  if-eqz  v3, +0x14
+    02b6..02bc  invoke-static  {v5}, LX/EIi;->A00(LX/08Y;)I
+    02bc..02be  move-result  v2
+    02be..02c0  const/4  v0, #0x6
+    02c0..02c4  new-instance  v1, LX/FgC;
+    02c4..02ca  invoke-direct  {v1, v0}, LX/FgC;-><init>(I)V
+    02ca..02ce  const-string  v0, "stickerPackMessage.stickers"
+    02ce..02d4  invoke-static  {v0, v3, v1, v2}, LX/Ept;->A00(Ljava/lang/String;Ljava/util/List;Lkotlin/jvm/functions/Function1;I)Ljava/util/ArrayList;
+    02d4..02d6  move-result-object  v0
+    02d6..02da  iput-object  v0, v4, LX/9JP;->A08:Ljava/util/List;
+    02da..02dc  return-object  v4
+    02dc..02de  const/4  v0, #0x0
+    02de..02e0  goto  -0x64
+    02e0..02e4  iget-object  v1, v4, LX/18U;->A0j:LX/1dW;
+    02e4..02e8  const-string  v0, "FMessageStickerPackProtobuf/bogus media size received; fileLength="
+    02e8..02ee  invoke-static  {v0, v2, v3}, LX/1Xl;->A17(Ljava/lang/String;J)Ljava/lang/StringBuilder;
+    02ee..02f0  move-result-object  v0
+    02f0..02f6  invoke-static  {v1, v11, v0}, LX/DBh;->A1C(Ljava/lang/Object;Ljava/lang/String;Ljava/lang/StringBuilder;)V
+    02f6..02fc  invoke-static  {}, LX/Dxp;->A01()LX/Dxp;
+    02fc..02fe  move-result-object  v0
+    02fe..0300  throw  v0
+    0300..0304  iget-object  v0, v4, LX/18U;->A0j:LX/1dW;
+    0304..030a  invoke-static  {v0, v2, v11, v1}, LX/DBi;->A0l(Ljava/lang/Object;Ljava/lang/String;Ljava/lang/String;I)V
+    030a..0310  invoke-static  {v10}, LX/Dxp;->A04(I)LX/Dxp;
+    0310..0312  move-result-object  v0
+    0312..0314  throw  v0
+    0314..0318  iget-object  v0, v4, LX/18U;->A0j:LX/1dW;
+    0318..031e  invoke-static  {v0, v2, v11, v1}, LX/DBi;->A0l(Ljava/lang/Object;Ljava/lang/String;Ljava/lang/String;I)V
+    031e..0324  invoke-static  {v10}, LX/Dxp;->A04(I)LX/Dxp;
+    0324..0326  move-result-object  v0
+    0326..0328  throw  v0
+    0328..032a  const/4  v0, #0x0
+    032a..032c  return-object  v0
+.end method

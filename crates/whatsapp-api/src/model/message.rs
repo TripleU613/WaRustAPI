@@ -246,6 +246,13 @@ pub enum MessageContent {
         /// Optional parent reference.
         quoted: Option<MessageRef>,
     },
+    /// Received sticker pack manifest.
+    StickerPack {
+        /// Private metadata only.
+        pack: Box<super::sticker_pack::StickerPack>,
+        /// Optional parent reference.
+        quoted: Option<MessageRef>,
+    },
     /// Received order snapshot.
     Order {
         /// Private order metadata.

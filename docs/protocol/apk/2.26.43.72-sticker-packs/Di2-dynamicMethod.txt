@@ -1,0 +1,123 @@
+# class: LX/Di2;
+# extends: Lcom/google/protobuf/GeneratedMessageLite;
+
+.method public dynamicMethod(LLLL)  # .registers 8
+    # full signature: LX/Di2;->dynamicMethod(Lcom/google/protobuf/GeneratedMessageLite$MethodToInvoke;Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    0000..0006  invoke-virtual  {v5}, Ljava/lang/Enum;->ordinal()I
+    0006..0008  move-result  v2
+    0008..000a  const/4  v1, #0x1
+    000a..000c  const/4  v0, #0x0
+    000c..0012  packed-switch  v2, payload@0x1b8, cases=[0:@0x15a, 1:@0x158, 2:@0x1c, 3:@0x1aa, 4:@0x16a, 5:@0x164, 6:@0x176], default@0x12
+    0012..0018  invoke-static  {}, LX/8t1;->A1K()Ljava/lang/UnsupportedOperationException;
+    0018..001a  move-result-object  v0
+    001a..001c  throw  v0
+    001c..0020  sget-object  v3, LX/F9E;->A00:Lcom/google/protobuf/Internal$EnumVerifier;
+    0020..0024  const/16  v0, #0x19
+    0024..0028  new-array  v2, v0, [Ljava/lang/Object;
+    0028..002e  invoke-static  {v2}, LX/8t2;->A1Y([Ljava/lang/Object;)V
+    002e..0032  const-string  v0, "stickerPackId_"
+    0032..0036  aput-object  v0, v2, v1
+    0036..003a  const-string  v1, "name_"
+    003a..003c  const/4  v0, #0x2
+    003c..0040  aput-object  v1, v2, v0
+    0040..0044  const-string  v1, "publisher_"
+    0044..0046  const/4  v0, #0x3
+    0046..004a  aput-object  v1, v2, v0
+    004a..004e  const-string  v1, "stickers_"
+    004e..0050  const/4  v0, #0x4
+    0050..0054  aput-object  v1, v2, v0
+    0054..0058  const-class  v1, LX/Dg3;
+    0058..005a  const/4  v0, #0x5
+    005a..005e  aput-object  v1, v2, v0
+    005e..0062  const-string  v1, "fileLength_"
+    0062..0064  const/4  v0, #0x6
+    0064..0068  aput-object  v1, v2, v0
+    0068..006c  const-string  v1, "fileSha256_"
+    006c..006e  const/4  v0, #0x7
+    006e..0072  aput-object  v1, v2, v0
+    0072..0076  const-string  v1, "fileEncSha256_"
+    0076..007a  const/16  v0, #0x8
+    007a..007e  aput-object  v1, v2, v0
+    007e..0082  const-string  v1, "mediaKey_"
+    0082..0086  const/16  v0, #0x9
+    0086..008a  aput-object  v1, v2, v0
+    008a..008e  const-string  v1, "directPath_"
+    008e..0092  const/16  v0, #0xa
+    0092..0096  aput-object  v1, v2, v0
+    0096..009a  const-string  v1, "caption_"
+    009a..009e  const/16  v0, #0xb
+    009e..00a2  aput-object  v1, v2, v0
+    00a2..00a6  const-string  v1, "contextInfo_"
+    00a6..00aa  const/16  v0, #0xc
+    00aa..00ae  aput-object  v1, v2, v0
+    00ae..00b2  const-string  v1, "packDescription_"
+    00b2..00b6  const/16  v0, #0xd
+    00b6..00ba  aput-object  v1, v2, v0
+    00ba..00be  const-string  v1, "mediaKeyTimestamp_"
+    00be..00c2  const/16  v0, #0xe
+    00c2..00c6  aput-object  v1, v2, v0
+    00c6..00cc  const-string/jumbo  v1, "trayIconFileName_"
+    00cc..00d0  const/16  v0, #0xf
+    00d0..00d4  aput-object  v1, v2, v0
+    00d4..00da  const-string/jumbo  v1, "thumbnailDirectPath_"
+    00da..00de  const/16  v0, #0x10
+    00de..00e2  aput-object  v1, v2, v0
+    00e2..00e8  const-string/jumbo  v1, "thumbnailSha256_"
+    00e8..00ec  const/16  v0, #0x11
+    00ec..00f0  aput-object  v1, v2, v0
+    00f0..00f6  const-string/jumbo  v1, "thumbnailEncSha256_"
+    00f6..00fa  const/16  v0, #0x12
+    00fa..00fe  aput-object  v1, v2, v0
+    00fe..0104  const-string/jumbo  v1, "thumbnailHeight_"
+    0104..0108  const/16  v0, #0x13
+    0108..010c  aput-object  v1, v2, v0
+    010c..0112  const-string/jumbo  v1, "thumbnailWidth_"
+    0112..0116  const/16  v0, #0x14
+    0116..011a  aput-object  v1, v2, v0
+    011a..011e  const-string  v1, "imageDataHash_"
+    011e..0122  const/16  v0, #0x15
+    0122..0126  aput-object  v1, v2, v0
+    0126..012a  const-string  v1, "stickerPackSize_"
+    012a..012e  const/16  v0, #0x16
+    012e..0132  aput-object  v1, v2, v0
+    0132..0136  const-string  v1, "stickerPackOrigin_"
+    0136..013a  const/16  v0, #0x17
+    013a..013e  aput-object  v1, v2, v0
+    013e..0142  const/16  v0, #0x18
+    0142..0146  aput-object  v3, v2, v0
+    0146..014a  const-string  v1, "\u{1}\u{16}\0\u{1}\u{1}\u{16}\u{16}\0\u{1}\0\u{1}ဈ\0\u{2}ဈ\u{1}\u{3}ဈ\u{2}\u{4}\u{1b}\u{5}ဃ\u{3}\u{6}ည\u{4}\u{7}ည\u{5}\u{8}ည\u{6}\tဈ\u{7}\nဈ\u{8}\u{b}ဉ\t\u{c}ဈ\n\rဂ\u{b}\u{e}ဈ\u{c}\u{f}ဈ\r\u{10}ည\u{e}\u{11}ည\u{f}\u{12}ဋ\u{10}\u{13}ဋ\u{11}\u{14}ဈ\u{12}\u{15}ဃ\u{13}\u{16}\u{180c}\u{14}"
+    014a..014e  sget-object  v0, LX/Di2;->DEFAULT_INSTANCE:LX/Di2;
+    014e..0154  invoke-static  {v0, v1, v2}, Lcom/google/protobuf/GeneratedMessageLite;->newMessageInfo(Lcom/google/protobuf/MessageLite;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/Object;
+    0154..0156  move-result-object  v0
+    0156..0158  return-object  v0
+    0158..015a  return-object  v0
+    015a..0160  invoke-static  {v1}, Ljava/lang/Byte;->valueOf(B)Ljava/lang/Byte;
+    0160..0162  move-result-object  v0
+    0162..0164  return-object  v0
+    0164..0168  sget-object  v0, LX/Di2;->DEFAULT_INSTANCE:LX/Di2;
+    0168..016a  return-object  v0
+    016a..016e  new-instance  v0, LX/DRb;
+    016e..0174  invoke-direct  {v0}, LX/DRb;-><init>()V
+    0174..0176  return-object  v0
+    0176..017a  sget-object  v0, LX/Di2;->PARSER:Lcom/google/protobuf/Parser;
+    017a..017e  if-nez  v0, +0x1d
+    017e..0182  const-class  v1, LX/Di2;
+    0182..0184  monitor-enter
+    0184..0188  sget-object  v0, LX/Di2;->PARSER:Lcom/google/protobuf/Parser;
+    0188..018c  if-nez  v0, +0xc
+    018c..0190  sget-object  v0, Lcom/google/protobuf/AbstractParser;->EMPTY_REGISTRY:Lcom/google/protobuf/ExtensionRegistryLite;
+    0190..0194  sget-object  v0, LX/Di2;->DEFAULT_INSTANCE:LX/Di2;
+    0194..019a  invoke-static  {v0}, LX/8t1;->A0Y(Lcom/google/protobuf/GeneratedMessageLite;)Lcom/google/protobuf/GeneratedMessageLite$DefaultInstanceBasedParser;
+    019a..019c  move-result-object  v0
+    019c..01a0  sput-object  v0, LX/Di2;->PARSER:Lcom/google/protobuf/Parser;
+    01a0..01a2  monitor-exit
+    01a2..01a4  return-object  v0
+    01a4..01a6  move-exception  v0
+    01a6..01a8  monitor-exit
+    01a8..01aa  throw  v0
+    01aa..01ae  new-instance  v0, LX/Di2;
+    01ae..01b4  invoke-direct  {v0}, LX/Di2;-><init>()V
+    01b4..01b6  return-object  v0
+    01b6..01b8  nop
+    01b8..01dc  packed-switch-payload  size=7
+.end method

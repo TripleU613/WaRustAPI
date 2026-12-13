@@ -1,0 +1,14 @@
+# class: LX/EIi;
+# extends: Ljava/lang/Object;
+
+.method public A00(IL)  # .registers 2
+    # full signature: LX/EIi;->A00(LX/08Y;)I
+    0000..0002  const/4  v0, #0x0
+    0002..0008  invoke-static  {v1, v0}, LX/00l;->A09(Ljava/lang/Object;I)V
+    0008..000c  sget-object  v0, LX/0HA;->A0M:LX/0AB;
+    000c..0012  invoke-static  {v1, v0}, LX/2L7;->A00(LX/00E;LX/0AB;)I
+    0012..0014  move-result  v0
+    0014..0018  if-gtz  v0, +0x5
+    0018..001e  const  v0, #0x7fffffff
+    001e..0020  return  v0
+.end method

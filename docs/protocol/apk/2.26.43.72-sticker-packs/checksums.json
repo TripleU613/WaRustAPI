@@ -1,0 +1,50 @@
+{
+  "Dg3-dynamicMethod.txt": {
+    "bytes": 3582,
+    "sha256": "75bb0e91c358469a66990f1f57201b0a9c12c2afc8f100d6902b9c21e1f67b93"
+  },
+  "Di2-dynamicMethod.txt": {
+    "bytes": 6206,
+    "sha256": "33b69cac0fe0a181747aa2d2a209bc238d45a1fcb50242e0a4cce871ef89028b"
+  },
+  "EAR-forNumber.txt": {
+    "bytes": 660,
+    "sha256": "f9132b51d14e7b1a448352db93a5dbf57d52d4913cec76a3b404afc07eb5c8b8"
+  },
+  "EAR-values.txt": {
+    "bytes": 1242,
+    "sha256": "aba16c33a9da51e0d37312acb71399d6b9a248ca0a61e4c636e6a759ec539a78"
+  },
+  "EIi-A00.txt": {
+    "bytes": 510,
+    "sha256": "20b16a82a5c10bfcd7dab3a5ac5441f3aecf6c527ccbb23b2e752151df3aa181"
+  },
+  "Ept-A00.txt": {
+    "bytes": 1950,
+    "sha256": "955a68ac407a18b9d9f6256d82faa5c90fe16bbe8938ebaba6a45e9506263851"
+  },
+  "Exc-A00.txt": {
+    "bytes": 1186,
+    "sha256": "823ae4297ca343696add60982a675f6d05419936caef100f1c6fb6793b17b99f"
+  },
+  "FPu-CR7.txt": {
+    "bytes": 11221,
+    "sha256": "44145fe4e601c2058db089b7711a35fa6002067806ea38927ce0be2f0df50cb1"
+  },
+  "FgC-invoke.txt": {
+    "bytes": 10427,
+    "sha256": "78497bd0372bfa9707622b5baa451e9aee868799446dd93463fa8f5fa46f8d5a"
+  },
+  "README.md": {
+    "bytes": 205,
+    "sha256": "107db209beb83fc55ae585216319c1776d2d302f52f865695df2287ec6739fc8"
+  },
+  "manifest.json": {
+    "bytes": 1000,
+    "sha256": "af9eafff8b7060c2d4513d4adb98ec0d35c98c8b86dcf2b4ab47a31ae8fd25ef"
+  },
+  "targets.json": {
+    "bytes": 2639,
+    "sha256": "3a8a53d9de2b83571c65fa5b958c8b265b5494b9488f8432b2f74a5724be86c8"
+  }
+}

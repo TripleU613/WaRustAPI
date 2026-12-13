@@ -29,6 +29,7 @@ mod order;
 mod parent;
 mod rsvp;
 mod selection;
+mod sticker_pack;
 mod template;
 
 // APK 37.71 CnN.A02 root t -> CaF.A09 -> CgC.A01 00c2..00e0,
@@ -665,6 +666,12 @@ fn project(
         let Ok(fields) = crate::signal::direct::payload_fields(payload) else {
             return unsupported();
         };
+        if fields.contains(&86) {
+            let Some(content) = sticker_pack::decode(key, node, payload, &fields, own) else {
+                return unsupported();
+            };
+            return event_with_content(key, node, payload, Some(content), own);
+        }
         if fields.contains(&28) || fields.contains(&83) {
             let Some(content) = collections::decode(key, node, payload, &fields, own) else {
                 return unsupported();

@@ -13,6 +13,7 @@ pub mod message;
 pub mod phone;
 pub mod receipt;
 pub mod send;
+pub mod sticker_pack;
 pub mod time;
 
 pub use ids::{
