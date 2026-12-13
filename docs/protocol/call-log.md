@@ -1110,3 +1110,43 @@ names and is never added to the redacted Debug output.
 
 **Unknown.** Device-local time text, directional wrapping, theme resolution,
 animation timing and actual click actions remain unverified.
+
+### Call row gestures
+
+**Confirmed, Android 2.26.43.72.** [CallLogActivityV2.onCreate](apk/2.26.43.72-call-gesture-routing/activity.txt)
+01e8–028e passes FnB case 5, [Fn2 case 11](apk/2.26.43.72-call-gesture-routing/make_hold.txt)
+and [Fmt case 15](apk/2.26.43.72-call-gesture-routing/make_state.txt)
+through [DH2](apk/2.26.43.72-call-gesture-routing/adapter.txt).
+[Brc](apk/2.26.43.72-call-gesture-routing/create.txt) 0012–0044 builds
+[DlC](apk/2.26.43.72-call-row-gestures/holder.txt) for layout 0x7f0e034c.
+[DlC.A0O](apk/2.26.43.72-call-row-binding/bind.txt) installs the tap
+listener only for clickable rows and the long-press listener for both paths.
+
+[Fn2.invoke](apk/2.26.43.72-call-gesture-routing/hold.txt) 066a–06a6
+toggles membership, publishes the count via A0B and returns the new
+membership. [FnB.invoke](apk/2.26.43.72-call-gesture-routing/tap.txt)
+0dd6–0e0e performs the same toggle only when A0n is already true.
+Otherwise it branches to 0e68 outside the selection flow.
+
+[F5S.onClick](apk/2.26.43.72-call-row-gestures/tap.txt) 03d0–0436 and
+[F5Z.onLongClick](apk/2.26.43.72-call-row-gestures/hold.txt) 008c–00e2
+compare the result with the actual holder check through DlC.A01. A match
+skips both background and check writes. The long press still returns true.
+Otherwise [Fmt.invoke](apk/2.26.43.72-call-gesture-routing/state.txt)
+0518–0530 rechecks clickability after the toggle.
+[DlC.A00](apk/2.26.43.72-call-row-style/background.txt) first cancels a
+pending restore. In animated deselection the selectable branch clears the
+background and posts [FeY.run case 26](apk/2.26.43.72-call-row-gestures/restore.txt)
+with a 1 ms delay. The runnable reapplies the theme at 080c.
+[SelectionCheckView.A06](apk/2.26.43.72-call-row-gestures/check.txt)
+starts animation set A02 or A03 and writes A0D at 0092.
+
+**Offline Rust integration.** CallSelection::gesture acts on a bound item.
+The holder check is separate from model membership, so a toggle can change
+the count without an animation. Refresh the list after selection changes.
+The transition describes the requested delay. Rust does not schedule a
+handset callback. Unknown membership leaves selection intact. A primary tap
+returns a distinct outcome without invoking an action.
+
+**Unknown.** The final primary action, actual animation timing and physical
+device response remain unverified.

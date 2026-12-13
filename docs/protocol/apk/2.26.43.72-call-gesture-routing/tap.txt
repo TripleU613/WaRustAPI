@@ -1,0 +1,1117 @@
+# APK-derived structural disassembly: LX/FnB;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method invoke(LLL) flags=0x1041 registers=27
+  # full signature: LX/FnB;->invoke(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+  0000..0004 op=08 move-object/from16 v7, v26
+  0004..0008 op=08 move-object/from16 v3, v25
+  0008..000c op=08 move-object/from16 v1, v24
+  000c..0010 op=52 iget v0, v1, LX/FnB;->$t:I
+  0010..0016 op=2b packed-switch v0, payload@0x1014, cases=[0:@0x8ec, 1:@0x926, 2:@0x948, 3:@0xd20, 4:@0xd3e, 5:@0xdbc, 6:@0xe10, 7:@0xe30, 8:@0xefa, 9:@0xf56, 10:@0x36, 11:@0xf96], default@0x16
+  0016..001a op=1f check-cast v3, Ljava/util/List;
+  001a..001e op=1f check-cast v7, LX/Ewr;
+  001e..0024 op=71 invoke-static {v3, v7}, LX/00l;->A0A(Ljava/lang/Object;Ljava/lang/Object;)V
+  0024..0028 op=54 iget-object v0, v1, LX/0Lp;->receiver:Ljava/lang/Object;
+  0028..002c op=1f check-cast v0, LX/0hk;
+  002c..0032 op=6e invoke-virtual {v0, v7, v3}, LX/0hk;->A06(LX/Ewr;Ljava/util/List;)Ljava/util/ArrayList;
+  0032..0034 op=0c move-result-object v9
+  0034..0036 op=11 return-object v9
+  0036..003a op=1f check-cast v3, Ljava/io/File;
+  003a..0040 op=71 invoke-static {v7}, LX/2L6;->A1b(Ljava/lang/Object;)Z
+  0040..0042 op=0a move-result v9
+  0042..0044 op=12 const/4 v12, #0x0
+  0044..004a op=71 invoke-static {v3, v12}, LX/00l;->A09(Ljava/lang/Object;I)V
+  004a..004e op=1a const-string v5, "DbRepairEngine/repair/close-failed/"
+  004e..0052 op=1a const-string v4, "/"
+  0052..0056 op=1a const-string v23, "DbRepairEngine/repair/orphan-removal-verified/"
+  0056..005a op=1a const-string v22, "DbRepairEngine/repair/orphan-removal-verify-failed/"
+  005a..005e op=1a const-string v21, "DbRepairEngine/repair/open-failed/"
+  005e..0062 op=1a const-string v20, "DbRepairEngine/repair/open-failed-corrupt/"
+  0062..0068 op=6e invoke-virtual {v3}, Ljava/io/File;->exists()Z
+  0068..006a op=0a move-result v0
+  006a..006e op=39 if-nez v0, +0xe
+  006e..0074 op=6e invoke-virtual {v3}, Ljava/io/File;->getName()Ljava/lang/String;
+  0074..0076 op=0c move-result-object v1
+  0076..007a op=1a const-string v0, "DbRepairEngine/repair/db-not-found/"
+  007a..0080 op=71 invoke-static {v0, v1}, LX/2LA;->A1N(Ljava/lang/String;Ljava/lang/String;)V
+  0080..0084 op=62 sget-object v9, LX/Dvw;->A00:LX/Dvw;
+  0084..0086 op=11 return-object v9
+  0086..0088 op=12 const/4 v7, #0x0
+  0088..008e op=6e invoke-virtual {v3}, Ljava/io/File;->getAbsolutePath()Ljava/lang/String;
+  008e..0090 op=0c move-result-object v6
+  0090..0092 op=12 const/4 v2, #0x1
+  0092..0096 op=22 new-instance v1, LX/F4T;
+  0096..009c op=70 invoke-direct {v1, v3, v2}, LX/F4T;-><init>(Ljava/io/File;I)V
+  009c..00a0 op=13 const/16 v0, #0x10
+  00a0..00a6 op=71 invoke-static {v6, v7, v0, v1}, Landroid/database/sqlite/SQLiteDatabase;->openDatabase(Ljava/lang/String;Landroid/database/sqlite/SQLiteDatabase$CursorFactory;ILandroid/database/DatabaseErrorHandler;)Landroid/database/sqlite/SQLiteDatabase;
+  00a6..00a8 op=0c move-result-object v0
+  00a8..00ae op=71 invoke-static {v0}, LX/00l;->A05(Ljava/lang/Object;)V
+  00ae..00b0 op=07 move-object v7, v0
+  00b0..00b6 op=71 invoke-static {v3}, LX/8t2;->A19(Ljava/io/File;)Ljava/lang/String;
+  00b6..00b8 op=0c move-result-object v8
+  00b8..00bc op=1a const-string v1, "PRAGMA wal_checkpoint(TRUNCATE)"
+  00bc..00be op=12 const/4 v0, #0x0
+  00be..00c4 op=6e invoke-virtual {v7, v1, v0}, Landroid/database/sqlite/SQLiteDatabase;->rawQuery(Ljava/lang/String;[Ljava/lang/String;)Landroid/database/Cursor;
+  00c4..00c6 op=0c move-result-object v6
+  00c6..00cc op=72 invoke-interface {v6}, Landroid/database/Cursor;->moveToFirst()Z
+  00cc..00d2 op=72 invoke-interface {v6}, Landroid/database/Cursor;->close()V
+  00d2..00d4 op=28 goto +0x16
+  00d4..00d6 op=0d move-exception v1
+  00d6..00d8 op=27 throw v1
+  00d8..00da op=0d move-exception v0
+  00da..00e0 op=71 invoke-static {v6, v1}, LX/08N;->A00(Ljava/io/Closeable;Ljava/lang/Throwable;)V
+  00e0..00e2 op=27 throw v0
+  00e2..00e4 op=0d move-exception v0
+  00e4..00ea op=71 invoke-static {v0}, LX/1Xl;->A0t(Ljava/lang/Object;)Ljava/lang/String;
+  00ea..00ec op=0c move-result-object v1
+  00ec..00f0 op=1a const-string v0, "DbRepairEngine/checkpointWal/failed/"
+  00f0..00f6 op=71 invoke-static {v0, v8}, LX/000;->A05(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/StringBuilder;
+  00f6..00f8 op=0c move-result-object v0
+  00f8..00fe op=71 invoke-static {v4, v1, v0}, LX/DBh;->A1H(Ljava/lang/String;Ljava/lang/String;Ljava/lang/StringBuilder;)V
+  00fe..0104 op=71 invoke-static {v3}, LX/8t2;->A19(Ljava/io/File;)Ljava/lang/String;
+  0104..0106 op=0c move-result-object v6
+  0106..010a op=39 if-nez v9, +0x49
+  010a..0110 op=71 invoke-static {v7, v6}, LX/Ey0;->A00(Landroid/database/sqlite/SQLiteDatabase;Ljava/lang/String;)Z
+  0110..0112 op=0a move-result v0
+  0112..0116 op=38 if-eqz v0, +0x43
+  0116..011a op=1a const-string v0, "DbRepairEngine/attemptRepair/quick-check-ok/"
+  011a..0120 op=71 invoke-static {v0, v6}, LX/2LA;->A1N(Ljava/lang/String;Ljava/lang/String;)V
+  0120..0124 op=62 sget-object v9, LX/Dvv;->A00:LX/Dvv;
+  0124..0128 op=20 instance-of v0, v9, LX/Dvu;
+  0128..012c op=38 if-eqz v0, +0x748
+  012c..0132 op=6e invoke-virtual {v7}, Landroid/database/sqlite/SQLiteClosable;->close()V
+  0132..0138 op=6e invoke-virtual {v3}, Ljava/io/File;->getAbsolutePath()Ljava/lang/String;
+  0138..013a op=0c move-result-object v8
+  013a..013e op=22 new-instance v6, LX/F4T;
+  013e..0144 op=70 invoke-direct {v6, v3, v2}, LX/F4T;-><init>(Ljava/io/File;I)V
+  0144..0146 op=12 const/4 v1, #0x0
+  0146..014a op=13 const/16 v0, #0x10
+  014a..0150 op=71 invoke-static {v8, v1, v0, v6}, Landroid/database/sqlite/SQLiteDatabase;->openDatabase(Ljava/lang/String;Landroid/database/sqlite/SQLiteDatabase$CursorFactory;ILandroid/database/DatabaseErrorHandler;)Landroid/database/sqlite/SQLiteDatabase;
+  0150..0152 op=0c move-result-object v0
+  0152..0158 op=71 invoke-static {v0}, LX/00l;->A05(Ljava/lang/Object;)V
+  0158..015a op=07 move-object v7, v0
+  015a..0160 op=71 invoke-static {v3}, LX/8t2;->A19(Ljava/io/File;)Ljava/lang/String;
+  0160..0162 op=0c move-result-object v0
+  0162..0168 op=71 invoke-static {v7, v0}, LX/Ey0;->A00(Landroid/database/sqlite/SQLiteDatabase;Ljava/lang/String;)Z
+  0168..016a op=0a move-result v0
+  016a..016e op=39 if-nez v0, +0x383
+  016e..0174 op=71 invoke-static {v7}, LX/Exb;->A00(Landroid/database/sqlite/SQLiteDatabase;)LX/Eyw;
+  0174..0176 op=0c move-result-object v0
+  0176..017a op=52 iget v0, v0, LX/Eyw;->A00:I
+  017a..017e op=38 if-eqz v0, +0x37b
+  017e..0184 op=6e invoke-virtual {v3}, Ljava/io/File;->getName()Ljava/lang/String;
+  0184..0186 op=0c move-result-object v1
+  0186..018a op=08 move-object/from16 v0, v22
+  018a..0190 op=71 invoke-static {v0, v1}, LX/2LA;->A1M(Ljava/lang/String;Ljava/lang/String;)V
+  0190..0194 op=62 sget-object v9, LX/Dvy;->A00:LX/Dvy;
+  0194..0198 op=29 goto/16 +0x712
+  0198..019e op=71 invoke-static {v7}, LX/Exb;->A00(Landroid/database/sqlite/SQLiteDatabase;)LX/Eyw;
+  019e..01a0 op=0c move-result-object v13
+  01a0..01a4 op=52 iget v1, v13, LX/Eyw;->A00:I
+  01a4..01a8 op=39 if-nez v1, +0x5
+  01a8..01ac op=1a const-string v0, "DbRepairEngine/attemptRepair/already-healthy/"
+  01ac..01ae op=28 goto -0x49
+  01ae..01b2 op=3b if-gez v1, +0x145
+  01b2..01b6 op=55 iget-boolean v0, v13, LX/Eyw;->A06:Z
+  01b6..01ba op=39 if-nez v0, +0x134
+  01ba..01be op=54 iget-object v8, v13, LX/Eyw;->A02:Ljava/lang/String;
+  01be..01c2 op=38 if-eqz v8, +0x130
+  01c2..01c6 op=1a const-string v0, "malformed database schema"
+  01c6..01cc op=71 invoke-static {v8, v0, v2}, LX/0Cf;->A0z(Ljava/lang/CharSequence;Ljava/lang/CharSequence;Z)Z
+  01cc..01ce op=0a move-result v0
+  01ce..01d2 op=33 if-ne v0, v2, +0x128
+  01d2..01d6 op=1a const-string v0, "DbRepairEngine/attemptRepair/malformed-schema-recoverable/"
+  01d6..01dc op=71 invoke-static {v0, v6}, LX/2LE;->A1B(Ljava/lang/String;Ljava/lang/String;)V
+  01dc..01e0 op=1a const-string v8, "PRAGMA writable_schema = OFF"
+  01e0..01e4 op=1a const-string v16, "DbRepairEngine/removeOrphans/nothing-to-remove/"
+  01e4..01e8 op=1a const-string v1, "SELECT name FROM sqlite_master WHERE type = 'table'"
+  01e8..01ee op=71 invoke-static {}, LX/2L6;->A1G()Ljava/util/LinkedHashSet;
+  01ee..01f0 op=0c move-result-object v13
+  01f0..01f2 op=12 const/4 v0, #0x0
+  01f2..01f8 op=6e invoke-virtual {v7, v1, v0}, Landroid/database/sqlite/SQLiteDatabase;->rawQuery(Ljava/lang/String;[Ljava/lang/String;)Landroid/database/Cursor;
+  01f8..01fa op=0c move-result-object v9
+  01fa..0200 op=72 invoke-interface {v9}, Landroid/database/Cursor;->moveToNext()Z
+  0200..0202 op=0a move-result v0
+  0202..0206 op=38 if-eqz v0, +0xa
+  0206..020c op=71 invoke-static {v9, v12}, LX/6of;->A0y(Landroid/database/Cursor;I)Ljava/lang/String;
+  020c..020e op=0c move-result-object v0
+  020e..0214 op=72 invoke-interface {v13, v0}, Ljava/util/Collection;->add(Ljava/lang/Object;)Z
+  0214..0216 op=28 goto -0xd
+  0216..021c op=72 invoke-interface {v9}, Landroid/database/Cursor;->close()V
+  021c..0222 op=71 invoke-static {}, LX/1Xl;->A18()Ljava/util/ArrayList;
+  0222..0224 op=0c move-result-object v11
+  0224..022a op=71 invoke-static {}, LX/1Xl;->A18()Ljava/util/ArrayList;
+  022a..022c op=0c move-result-object v10
+  022c..0230 op=1a const-string v1, "SELECT type, name, tbl_name FROM sqlite_master WHERE type IN ('index', 'trigger') AND sql IS NOT NULL"
+  0230..0232 op=12 const/4 v0, #0x0
+  0232..0238 op=6e invoke-virtual {v7, v1, v0}, Landroid/database/sqlite/SQLiteDatabase;->rawQuery(Ljava/lang/String;[Ljava/lang/String;)Landroid/database/Cursor;
+  0238..023a op=0c move-result-object v9
+  023a..0240 op=72 invoke-interface {v9}, Landroid/database/Cursor;->moveToNext()Z
+  0240..0242 op=0a move-result v0
+  0242..0246 op=38 if-eqz v0, +0x2e
+  0246..024c op=72 invoke-interface {v9, v12}, Landroid/database/Cursor;->getString(I)Ljava/lang/String;
+  024c..024e op=0c move-result-object v15
+  024e..0254 op=72 invoke-interface {v9, v2}, Landroid/database/Cursor;->getString(I)Ljava/lang/String;
+  0254..0256 op=0c move-result-object v1
+  0256..0258 op=12 const/4 v0, #0x2
+  0258..025e op=72 invoke-interface {v9, v0}, Landroid/database/Cursor;->getString(I)Ljava/lang/String;
+  025e..0260 op=0c move-result-object v14
+  0260..0266 op=1b const-string/jumbo v0, "trigger"
+  0266..026c op=71 invoke-static {v15, v0}, LX/00l;->areEqual(Ljava/lang/Object;Ljava/lang/Object;)Z
+  026c..026e op=0a move-result v0
+  026e..0272 op=38 if-eqz v0, +0x9
+  0272..0278 op=71 invoke-static {v1}, LX/00l;->A08(Ljava/lang/Object;)V
+  0278..027e op=6e invoke-virtual {v10, v1}, Ljava/util/AbstractCollection;->add(Ljava/lang/Object;)Z
+  027e..0280 op=28 goto -0x22
+  0280..0284 op=38 if-eqz v14, +0x8
+  0284..028a op=72 invoke-interface {v13, v14}, Ljava/util/Collection;->contains(Ljava/lang/Object;)Z
+  028a..028c op=0a move-result v0
+  028c..0290 op=39 if-nez v0, -0x29
+  0290..0296 op=71 invoke-static {v1}, LX/00l;->A08(Ljava/lang/Object;)V
+  0296..029c op=6e invoke-virtual {v11, v1}, Ljava/util/AbstractCollection;->add(Ljava/lang/Object;)Z
+  029c..029e op=28 goto -0x31
+  029e..02a4 op=72 invoke-interface {v9}, Landroid/database/Cursor;->close()V
+  02a4..02aa op=6e invoke-virtual {v11}, Ljava/util/AbstractCollection;->isEmpty()Z
+  02aa..02ac op=0a move-result v0
+  02ac..02b0 op=38 if-eqz v0, +0x11
+  02b0..02b6 op=6e invoke-virtual {v10}, Ljava/util/AbstractCollection;->isEmpty()Z
+  02b6..02b8 op=0a move-result v0
+  02b8..02bc op=38 if-eqz v0, +0xb
+  02bc..02c0 op=08 move-object/from16 v0, v16
+  02c0..02c6 op=71 invoke-static {v0, v6}, LX/2LA;->A1M(Ljava/lang/String;Ljava/lang/String;)V
+  02c6..02ca op=62 sget-object v9, LX/Dvy;->A00:LX/Dvy;
+  02ca..02ce op=29 goto/16 -0xd3
+  02ce..02d2 op=1a const-string v0, "PRAGMA writable_schema = ON"
+  02d2..02d8 op=6e invoke-virtual {v7, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
+  02d8..02de op=6e invoke-virtual {v11}, Ljava/util/AbstractCollection;->iterator()Ljava/util/Iterator;
+  02de..02e0 op=0c move-result-object v13
+  02e0..02e6 op=72 invoke-interface {v13}, Ljava/util/Iterator;->hasNext()Z
+  02e6..02e8 op=0a move-result v0
+  02e8..02ec op=38 if-eqz v0, +0x10
+  02ec..02f2 op=71 invoke-static {v13}, LX/2LB;->A1A(Ljava/util/Iterator;)Ljava/lang/String;
+  02f2..02f4 op=0c move-result-object v9
+  02f4..02f8 op=1a const-string v1, "DELETE FROM sqlite_master WHERE type = 'index' AND name = ?"
+  02f8..02fc op=23 new-array v0, v2, [Ljava/lang/String;
+  02fc..0300 op=4d aput-object v9, v0, v12
+  0300..0306 op=6e invoke-virtual {v7, v1, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;[Ljava/lang/Object;)V
+  0306..0308 op=28 goto -0x13
+  0308..030e op=6e invoke-virtual {v10}, Ljava/util/AbstractCollection;->iterator()Ljava/util/Iterator;
+  030e..0310 op=0c move-result-object v13
+  0310..0316 op=72 invoke-interface {v13}, Ljava/util/Iterator;->hasNext()Z
+  0316..0318 op=0a move-result v0
+  0318..031c op=38 if-eqz v0, +0x10
+  031c..0322 op=71 invoke-static {v13}, LX/2LB;->A1A(Ljava/util/Iterator;)Ljava/lang/String;
+  0322..0324 op=0c move-result-object v9
+  0324..0328 op=1a const-string v1, "DELETE FROM sqlite_master WHERE type = 'trigger' AND name = ?"
+  0328..032c op=23 new-array v0, v2, [Ljava/lang/String;
+  032c..0330 op=4d aput-object v9, v0, v12
+  0330..0336 op=6e invoke-virtual {v7, v1, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;[Ljava/lang/Object;)V
+  0336..0338 op=28 goto -0x13
+  0338..033c op=1a const-string v13, "DbRepairEngine/removeOrphans/schema-hash-cleared/"
+  033c..0340 op=1a const-string v9, "DELETE FROM props WHERE prop_name = ?"
+  0340..0344 op=23 new-array v1, v2, [Ljava/lang/String;
+  0344..0348 op=1a const-string v0, "schema_version"
+  0348..034c op=4d aput-object v0, v1, v12
+  034c..0352 op=6e invoke-virtual {v7, v9, v1}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;[Ljava/lang/Object;)V
+  0352..0358 op=71 invoke-static {v13, v6}, LX/2LA;->A1N(Ljava/lang/String;Ljava/lang/String;)V
+  0358..035a op=28 goto +0xf
+  035a..035c op=0d move-exception v0
+  035c..0362 op=71 invoke-static {v0}, LX/1Xl;->A0t(Ljava/lang/Object;)Ljava/lang/String;
+  0362..0364 op=0c move-result-object v1
+  0364..0368 op=1a const-string v0, "DbRepairEngine/removeOrphans/schema-hash-clear-failed/"
+  0368..036e op=71 invoke-static {v0, v6}, LX/000;->A05(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/StringBuilder;
+  036e..0370 op=0c move-result-object v0
+  0370..0376 op=71 invoke-static {v4, v1, v0}, LX/DBh;->A1H(Ljava/lang/String;Ljava/lang/String;Ljava/lang/StringBuilder;)V
+  0376..037c op=6e invoke-virtual {v7, v8}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
+  037c..0382 op=6e invoke-virtual {v11}, Ljava/util/AbstractCollection;->size()I
+  0382..0384 op=0a move-result v9
+  0384..038a op=6e invoke-virtual {v10}, Ljava/util/AbstractCollection;->size()I
+  038a..038c op=0a move-result v8
+  038c..0392 op=71 invoke-static {}, LX/1Xl;->A13()Ljava/lang/StringBuilder;
+  0392..0394 op=0c move-result-object v1
+  0394..0398 op=1a const-string v0, "DbRepairEngine/removeOrphans/"
+  0398..039e op=6e invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  039e..03a4 op=6e invoke-virtual {v1, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  03a4..03a8 op=1a const-string v0, "/orphanIndexes="
+  03a8..03ae op=6e invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  03ae..03b4 op=6e invoke-virtual {v1, v9}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+  03b4..03b8 op=1a const-string v0, " triggers="
+  03b8..03be op=71 invoke-static {v0, v1, v8}, LX/DBh;->A1K(Ljava/lang/String;Ljava/lang/StringBuilder;I)V
+  03be..03c4 op=6e invoke-virtual {v11}, Ljava/util/AbstractCollection;->size()I
+  03c4..03c6 op=0a move-result v1
+  03c6..03cc op=6e invoke-virtual {v10}, Ljava/util/AbstractCollection;->size()I
+  03cc..03ce op=0a move-result v0
+  03ce..03d2 op=22 new-instance v9, LX/Dvu;
+  03d2..03d8 op=70 invoke-direct {v9, v1, v0}, LX/Dvu;-><init>(II)V
+  03d8..03dc op=29 goto/16 -0x15a
+  03dc..03de op=0d move-exception v0
+  03de..03e0 op=27 throw v0
+  03e0..03e2 op=0d move-exception v1
+  03e2..03e8 op=71 invoke-static {v9, v0}, LX/08N;->A00(Ljava/io/Closeable;Ljava/lang/Throwable;)V
+  03e8..03ea op=28 goto +0x5
+  03ea..03ec op=0d move-exception v1
+  03ec..03f2 op=6e invoke-virtual {v7, v8}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
+  03f2..03f4 op=27 throw v1
+  03f4..03f6 op=0d move-exception v8
+  03f6..03fc op=71 invoke-static {v8}, LX/1Xl;->A0t(Ljava/lang/Object;)Ljava/lang/String;
+  03fc..03fe op=0c move-result-object v1
+  03fe..0402 op=1a const-string v0, "DbRepairEngine/removeOrphans/failed/"
+  0402..0408 op=71 invoke-static {v0, v6}, LX/000;->A05(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/StringBuilder;
+  0408..040a op=0c move-result-object v0
+  040a..0410 op=71 invoke-static {v4, v1, v0}, LX/DBb;->A1J(Ljava/lang/String;Ljava/lang/String;Ljava/lang/StringBuilder;)V
+  0410..0414 op=22 new-instance v9, LX/Dvr;
+  0414..041a op=70 invoke-direct {v9, v8}, LX/Dvr;-><init>(Ljava/lang/Exception;)V
+  041a..041e op=29 goto/16 -0x17b
+  041e..0422 op=1a const-string v0, "DbRepairEngine/attemptRepair/integrity-check-failed/"
+  0422..0428 op=71 invoke-static {v0, v6}, LX/000;->A05(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/StringBuilder;
+  0428..042a op=0c move-result-object v6
+  042a..042e op=1a const-string v0, "/code="
+  042e..0434 op=6e invoke-virtual {v6, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  0434..0438 op=29 goto/16 +0x197
+  0438..043c op=54 iget-object v8, v13, LX/Eyw;->A04:Ljava/util/List;
+  043c..0442 op=72 invoke-interface {v8}, Ljava/util/List;->isEmpty()Z
+  0442..0444 op=0a move-result v0
+  0444..0448 op=1a const-string v10, "/fts="
+  0448..044c op=1a const-string v9, "/errors="
+  044c..0450 op=39 if-nez v0, +0x21
+  0450..0456 op=72 invoke-interface {v8}, Ljava/util/List;->size()I
+  0456..0458 op=0a move-result v8
+  0458..045c op=54 iget-object v0, v13, LX/Eyw;->A03:Ljava/util/List;
+  045c..0462 op=72 invoke-interface {v0}, Ljava/util/List;->size()I
+  0462..0464 op=0a move-result v13
+  0464..0468 op=1a const-string v0, "DbRepairEngine/attemptRepair/non-recoverable/"
+  0468..046e op=71 invoke-static {v0, v6, v9, v1}, LX/DBh;->A0g(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;I)Ljava/lang/StringBuilder;
+  046e..0470 op=0c move-result-object v6
+  0470..0474 op=1a const-string v0, "/nonIndex="
+  0474..047a op=71 invoke-static {v0, v10, v6, v8}, LX/DBb;->A1K(Ljava/lang/String;Ljava/lang/String;Ljava/lang/StringBuilder;I)V
+  047a..0480 op=6e invoke-virtual {v6, v13}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+  0480..0486 op=71 invoke-static {v6}, LX/DBb;->A15(Ljava/lang/Object;)V
+  0486..048a op=62 sget-object v9, LX/Dvy;->A00:LX/Dvy;
+  048a..048e op=29 goto/16 -0x1b3
+  048e..0492 op=54 iget-object v0, v13, LX/Eyw;->A03:Ljava/util/List;
+  0492..0496 op=08 move-object/from16 v16, v0
+  0496..049c op=78 invoke-interface/range {v16..v16}, Ljava/util/List;->isEmpty()Z
+  049c..049e op=0a move-result v14
+  049e..04a2 op=1a const-string v8, "/indexes="
+  04a2..04a6 op=54 iget-object v11, v13, LX/Eyw;->A05:Ljava/util/Map;
+  04a6..04ac op=72 invoke-interface {v11}, Ljava/util/Map;->isEmpty()Z
+  04ac..04ae op=0a move-result v0
+  04ae..04b2 op=39 if-nez v14, +0x14f
+  04b2..04b6 op=38 if-eqz v0, +0x129
+  04b6..04ba op=54 iget-object v15, v13, LX/Eyw;->A01:Lcom/google/common/collect/ImmutableList;
+  04ba..04c0 op=6e invoke-virtual {v15}, Ljava/util/AbstractCollection;->isEmpty()Z
+  04c0..04c2 op=0a move-result v0
+  04c2..04c6 op=39 if-nez v0, +0x121
+  04c6..04cc op=6e invoke-virtual {v15}, Ljava/util/AbstractCollection;->size()I
+  04cc..04ce op=0a move-result v14
+  04ce..04d4 op=78 invoke-interface/range {v16..v16}, Ljava/util/List;->size()I
+  04d4..04d6 op=0a move-result v0
+  04d6..04da op=33 if-ne v14, v0, +0x117
+  04da..04e0 op=71 invoke-static {v15}, LX/07Z;->A1R(Ljava/lang/Iterable;)Ljava/util/Set;
+  04e0..04e2 op=0c move-result-object v0
+  04e2..04e8 op=71 invoke-static {v0}, LX/07Z;->A1H(Ljava/lang/Iterable;)Ljava/util/List;
+  04e8..04ea op=0c move-result-object v19
+  04ea..04f0 op=78 invoke-interface/range {v19..v19}, Ljava/util/List;->size()I
+  04f0..04f2 op=0a move-result v8
+  04f2..04f6 op=1a const-string v0, "DbRepairEngine/rebuildFtsTables/starting/"
+  04f6..04fc op=71 invoke-static {v0, v6}, LX/000;->A05(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/StringBuilder;
+  04fc..04fe op=0c move-result-object v1
+  04fe..0502 op=1a const-string v0, "/tables="
+  0502..0508 op=71 invoke-static {v0, v1, v8}, LX/1Xl;->A1U(Ljava/lang/String;Ljava/lang/StringBuilder;I)V
+  0508..050e op=78 invoke-interface/range {v19..v19}, Ljava/util/List;->iterator()Ljava/util/Iterator;
+  050e..0510 op=0c move-result-object v18
+  0510..0516 op=78 invoke-interface/range {v18..v18}, Ljava/util/Iterator;->hasNext()Z
+  0516..0518 op=0a move-result v0
+  0518..051c op=38 if-eqz v0, +0xa1
+  051c..0522 op=77 invoke-static/range {v18..v18}, LX/2LB;->A1A(Ljava/util/Iterator;)Ljava/lang/String;
+  0522..0524 op=0c move-result-object v8
+  0524..0528 op=62 sget-object v0, LX/Ey0;->A01:LX/06K;
+  0528..052e op=6e invoke-virtual {v0, v8}, LX/06K;->A07(Ljava/lang/CharSequence;)Z
+  052e..0530 op=0a move-result v0
+  0530..0534 op=39 if-nez v0, +0xf
+  0534..0538 op=1a const-string v0, "DbRepairEngine/rebuildFtsTables/invalid-table-name/"
+  0538..053e op=71 invoke-static {v0, v6}, LX/000;->A05(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/StringBuilder;
+  053e..0540 op=0c move-result-object v0
+  0540..0546 op=71 invoke-static {v0}, LX/DBb;->A15(Ljava/lang/Object;)V
+  0546..054a op=62 sget-object v9, LX/Dvx;->A00:LX/Dvx;
+  054a..054e op=29 goto/16 -0x213
+  054e..0552 op=1a const-string v14, "DbRepairEngine/rebuildFtsTables/content-count-empty/"
+  0552..0556 op=1a const-string v13, "SELECT COUNT(*) FROM (SELECT 1 FROM "
+  0556..055c op=71 invoke-static {v8}, LX/1Xl;->A16(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  055c..055e op=0c move-result-object v1
+  055e..0562 op=1a const-string v0, "_content"
+  0562..0568 op=71 invoke-static {v0, v1}, LX/1Xl;->A0z(Ljava/lang/String;Ljava/lang/StringBuilder;)Ljava/lang/String;
+  0568..056a op=0c move-result-object v0
+  056a..056c op=12 const/4 v11, #0x0
+  056c..0572 op=71 invoke-static {v13, v0}, LX/000;->A05(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/StringBuilder;
+  0572..0574 op=0c move-result-object v1
+  0574..0578 op=1a const-string v0, " LIMIT ?)"
+  0578..057e op=71 invoke-static {v0, v1}, LX/1Xl;->A0z(Ljava/lang/String;Ljava/lang/StringBuilder;)Ljava/lang/String;
+  057e..0580 op=0c move-result-object v13
+  0580..0586 op=17 const-wide/32 v0, #0xc351
+  0586..058c op=71 invoke-static {v2, v0, v1}, LX/2LC;->A1Z(IJ)[Ljava/lang/String;
+  058c..058e op=0c move-result-object v0
+  058e..0594 op=6e invoke-virtual {v7, v13, v0}, Landroid/database/sqlite/SQLiteDatabase;->rawQuery(Ljava/lang/String;[Ljava/lang/String;)Landroid/database/Cursor;
+  0594..0596 op=0c move-result-object v13
+  0596..059c op=72 invoke-interface {v13}, Landroid/database/Cursor;->moveToFirst()Z
+  059c..059e op=0a move-result v0
+  059e..05a2 op=39 if-nez v0, +0xa
+  05a2..05a8 op=71 invoke-static {v14, v6}, LX/000;->A05(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/StringBuilder;
+  05a8..05aa op=0c move-result-object v0
+  05aa..05b0 op=71 invoke-static {v4, v8, v0}, LX/DBb;->A1J(Ljava/lang/String;Ljava/lang/String;Ljava/lang/StringBuilder;)V
+  05b0..05b2 op=28 goto +0x5
+  05b2..05b8 op=71 invoke-static {v13, v12}, LX/2L8;->A1F(Landroid/database/Cursor;I)Ljava/lang/Long;
+  05b8..05ba op=0c move-result-object v11
+  05ba..05c0 op=72 invoke-interface {v13}, Landroid/database/Cursor;->close()V
+  05c0..05c4 op=38 if-eqz v11, -0x3d
+  05c4..05c8 op=1a const-string v0, "DbRepairEngine/rebuildFtsTables/content-rows/"
+  05c8..05ce op=71 invoke-static {v0}, LX/2L6;->A1B(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  05ce..05d0 op=0c move-result-object v0
+  05d0..05d6 op=71 invoke-static {v6, v4, v8, v0}, LX/3q4;->A1J(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/StringBuilder;)V
+  05d6..05da op=1a const-string v13, "/rows="
+  05da..05e0 op=6e invoke-virtual {v0, v13}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  05e0..05e6 op=6e invoke-virtual {v0, v11}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+  05e6..05ea op=1a const-string v1, "/limit=50000"
+  05ea..05f0 op=71 invoke-static {v0, v1}, LX/2L9;->A1K(Ljava/lang/StringBuilder;Ljava/lang/String;)V
+  05f0..05f6 op=6e invoke-virtual {v11}, Ljava/lang/Number;->longValue()J
+  05f6..05f8 op=0b move-result-wide v16
+  05f8..05fe op=17 const-wide/32 v14, #0xc350
+  05fe..0602 op=31 cmp-long v0, v16, v14
+  0602..0606 op=3d if-lez v0, -0x79
+  0606..060a op=1a const-string v0, "DbRepairEngine/rebuildFtsTables/table-too-large/"
+  060a..0610 op=71 invoke-static {v0}, LX/2L6;->A1B(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  0610..0612 op=0c move-result-object v0
+  0612..0618 op=71 invoke-static {v6, v4, v8, v13, v0}, LX/DBg;->A1A(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/StringBuilder;)V
+  0618..061e op=6e invoke-virtual {v0, v11}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+  061e..0624 op=6e invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  0624..0626 op=28 goto -0x72
+  0626..0628 op=0d move-exception v1
+  0628..062a op=27 throw v1
+  062a..062c op=0d move-exception v0
+  062c..0632 op=71 invoke-static {v13, v1}, LX/08N;->A00(Ljava/io/Closeable;Ljava/lang/Throwable;)V
+  0632..0634 op=27 throw v0
+  0634..0636 op=0d move-exception v0
+  0636..063c op=71 invoke-static {v0}, LX/1Xl;->A0t(Ljava/lang/Object;)Ljava/lang/String;
+  063c..063e op=0c move-result-object v1
+  063e..0642 op=1a const-string v0, "DbRepairEngine/rebuildFtsTables/content-count-failed/"
+  0642..0648 op=71 invoke-static {v0}, LX/2L6;->A1B(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  0648..064a op=0c move-result-object v0
+  064a..0650 op=71 invoke-static {v6, v4, v8, v0}, LX/3q4;->A1J(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/StringBuilder;)V
+  0650..0656 op=71 invoke-static {v4, v1, v0}, LX/DBb;->A1J(Ljava/lang/String;Ljava/lang/String;Ljava/lang/StringBuilder;)V
+  0656..065a op=29 goto/16 -0x88
+  065a..0660 op=78 invoke-interface/range {v19..v19}, Ljava/util/List;->iterator()Ljava/util/Iterator;
+  0660..0662 op=0c move-result-object v12
+  0662..0664 op=12 const/4 v11, #0x0
+  0664..066a op=72 invoke-interface {v12}, Ljava/util/Iterator;->hasNext()Z
+  066a..066c op=0a move-result v0
+  066c..0670 op=38 if-eqz v0, +0x21
+  0670..0676 op=71 invoke-static {v12}, LX/2LB;->A1A(Ljava/util/Iterator;)Ljava/lang/String;
+  0676..0678 op=0c move-result-object v8
+  0678..067e op=71 invoke-static {}, LX/1Xl;->A13()Ljava/lang/StringBuilder;
+  067e..0680 op=0c move-result-object v1
+  0680..0684 op=1a const-string v0, "INSERT INTO "
+  0684..068a op=6e invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  068a..0690 op=71 invoke-static {v1, v8}, LX/DBe;->A1N(Ljava/lang/StringBuilder;Ljava/lang/String;)V
+  0690..0696 op=6e invoke-virtual {v1, v8}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  0696..069a op=1a const-string v0, ") VALUES('rebuild')"
+  069a..06a0 op=71 invoke-static {v0, v1}, LX/1Xl;->A0z(Ljava/lang/String;Ljava/lang/StringBuilder;)Ljava/lang/String;
+  06a0..06a2 op=0c move-result-object v0
+  06a2..06a8 op=6e invoke-virtual {v7, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
+  06a8..06ac op=d8 add-int/lit8 v11, v11, #0x1
+  06ac..06ae op=28 goto -0x24
+  06ae..06b4 op=71 invoke-static {v7}, LX/Exb;->A00(Landroid/database/sqlite/SQLiteDatabase;)LX/Eyw;
+  06b4..06b6 op=0c move-result-object v0
+  06b6..06ba op=52 iget v8, v0, LX/Eyw;->A00:I
+  06ba..06be op=39 if-nez v8, +0x14
+  06be..06c2 op=1a const-string v0, "DbRepairEngine/rebuildFtsTables/verified-healthy/"
+  06c2..06c8 op=71 invoke-static {v0, v6}, LX/000;->A05(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/StringBuilder;
+  06c8..06ca op=0c move-result-object v1
+  06ca..06ce op=1a const-string v0, "/repaired="
+  06ce..06d4 op=71 invoke-static {v0, v1, v11}, LX/1Xl;->A1U(Ljava/lang/String;Ljava/lang/StringBuilder;I)V
+  06d4..06d8 op=22 new-instance v9, LX/Dvs;
+  06d8..06de op=70 invoke-direct {v9, v11}, LX/Dvs;-><init>(I)V
+  06de..06e2 op=29 goto/16 -0x2dd
+  06e2..06e6 op=54 iget-object v0, v0, LX/Eyw;->A03:Ljava/util/List;
+  06e6..06ec op=72 invoke-interface {v0}, Ljava/util/List;->size()I
+  06ec..06ee op=0a move-result v1
+  06ee..06f2 op=1a const-string v0, "DbRepairEngine/rebuildFtsTables/verify-failed/"
+  06f2..06f8 op=71 invoke-static {v0, v6}, LX/000;->A05(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/StringBuilder;
+  06f8..06fa op=0c move-result-object v0
+  06fa..0700 op=71 invoke-static {v9, v10, v0, v8, v1}, LX/3q6;->A1J(Ljava/lang/String;Ljava/lang/String;Ljava/lang/StringBuilder;II)V
+  0700..0704 op=29 goto/16 -0xe0
+  0704..070a op=72 invoke-interface {v11}, Ljava/util/Map;->size()I
+  070a..070c op=0a move-result v12
+  070c..0712 op=78 invoke-interface/range {v16..v16}, Ljava/util/List;->size()I
+  0712..0714 op=0a move-result v11
+  0714..0718 op=54 iget-object v0, v13, LX/Eyw;->A01:Lcom/google/common/collect/ImmutableList;
+  0718..071e op=6e invoke-virtual {v0}, Ljava/util/AbstractCollection;->size()I
+  071e..0720 op=0a move-result v13
+  0720..0724 op=1a const-string v0, "DbRepairEngine/attemptRepair/non-recoverable-fts/"
+  0724..072a op=71 invoke-static {v0, v6}, LX/000;->A05(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/StringBuilder;
+  072a..072c op=0c move-result-object v6
+  072c..0732 op=71 invoke-static {v9, v8, v6, v1, v12}, LX/3q6;->A1J(Ljava/lang/String;Ljava/lang/String;Ljava/lang/StringBuilder;II)V
+  0732..0738 op=6e invoke-virtual {v6, v10}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  0738..073e op=6e invoke-virtual {v6, v11}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+  073e..0742 op=1a const-string v0, "/ftsTables="
+  0742..0748 op=6e invoke-virtual {v6, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  0748..074c op=29 goto/16 -0x167
+  074c..0750 op=38 if-eqz v0, +0x22
+  0750..0754 op=1a const-string v0, "DbRepairEngine/attemptRepair/no-indexes-to-repair/"
+  0754..075a op=71 invoke-static {v0, v6}, LX/000;->A05(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/StringBuilder;
+  075a..075c op=0c move-result-object v6
+  075c..0762 op=6e invoke-virtual {v6, v9}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  0762..0768 op=6e invoke-virtual {v6, v1}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+  0768..076c op=29 goto/16 -0x174
+  076c..076e op=0d move-exception v0
+  076e..0774 op=71 invoke-static {v0}, LX/1Xl;->A0t(Ljava/lang/Object;)Ljava/lang/String;
+  0774..0776 op=0c move-result-object v1
+  0776..077a op=1a const-string v0, "DbRepairEngine/rebuildFtsTables/rebuild-failed/"
+  077a..0780 op=71 invoke-static {v0, v6}, LX/000;->A05(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/StringBuilder;
+  0780..0782 op=0c move-result-object v0
+  0782..0788 op=71 invoke-static {v4, v1, v0}, LX/DBb;->A1J(Ljava/lang/String;Ljava/lang/String;Ljava/lang/StringBuilder;)V
+  0788..078c op=62 sget-object v9, LX/Dvx;->A00:LX/Dvx;
+  078c..0790 op=29 goto/16 -0x334
+  0790..0796 op=72 invoke-interface {v11}, Ljava/util/Map;->size()I
+  0796..0798 op=0a move-result v1
+  0798..079c op=1a const-string v0, "DbRepairEngine/attemptRepair/starting-reindex/"
+  079c..07a2 op=71 invoke-static {v0, v6}, LX/000;->A05(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/StringBuilder;
+  07a2..07a4 op=0c move-result-object v0
+  07a4..07aa op=71 invoke-static {v8, v0, v1}, LX/1Xl;->A1U(Ljava/lang/String;Ljava/lang/StringBuilder;I)V
+  07aa..07b0 op=71 invoke-static {v11}, LX/2LC;->A18(Ljava/util/Map;)Ljava/util/Iterator;
+  07b0..07b2 op=0c move-result-object v10
+  07b2..07b4 op=12 const/4 v8, #0x0
+  07b4..07ba op=72 invoke-interface {v10}, Ljava/util/Iterator;->hasNext()Z
+  07ba..07bc op=0a move-result v0
+  07bc..07c0 op=38 if-eqz v0, +0x2b
+  07c0..07c6 op=71 invoke-static {v10}, LX/1Xl;->A1E(Ljava/util/Iterator;)Ljava/util/Map$Entry;
+  07c6..07c8 op=0c move-result-object v0
+  07c8..07ce op=71 invoke-static {v0}, LX/2LB;->A1B(Ljava/util/Map$Entry;)Ljava/lang/String;
+  07ce..07d0 op=0c move-result-object v9
+  07d0..07d4 op=62 sget-object v0, LX/Ey0;->A01:LX/06K;
+  07d4..07da op=6e invoke-virtual {v0, v9}, LX/06K;->A07(Ljava/lang/CharSequence;)Z
+  07da..07dc op=0a move-result v0
+  07dc..07e0 op=39 if-nez v0, +0xb
+  07e0..07e4 op=1a const-string v0, "DbRepairEngine/attemptRepair/invalid-index-name/"
+  07e4..07ea op=71 invoke-static {v0, v6}, LX/2LA;->A1M(Ljava/lang/String;Ljava/lang/String;)V
+  07ea..07ee op=62 sget-object v9, LX/Dvz;->A00:LX/Dvz;
+  07ee..07f2 op=29 goto/16 -0x365
+  07f2..07f8 op=71 invoke-static {}, LX/1Xl;->A13()Ljava/lang/StringBuilder;
+  07f8..07fa op=0c move-result-object v1
+  07fa..07fe op=1a const-string v0, "REINDEX "
+  07fe..0804 op=71 invoke-static {v0, v9, v1}, LX/1Xl;->A0x(Ljava/lang/String;Ljava/lang/String;Ljava/lang/StringBuilder;)Ljava/lang/String;
+  0804..0806 op=0c move-result-object v0
+  0806..080c op=6e invoke-virtual {v7, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
+  080c..0810 op=d8 add-int/lit8 v8, v8, #0x1
+  0810..0812 op=28 goto -0x2e
+  0812..0818 op=71 invoke-static {v7}, LX/Exb;->A00(Landroid/database/sqlite/SQLiteDatabase;)LX/Eyw;
+  0818..081a op=0c move-result-object v0
+  081a..081e op=52 iget v0, v0, LX/Eyw;->A00:I
+  081e..0822 op=39 if-nez v0, +0x14
+  0822..0826 op=1a const-string v0, "DbRepairEngine/attemptRepair/verified-healthy/"
+  0826..082c op=71 invoke-static {v0, v6}, LX/000;->A05(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/StringBuilder;
+  082c..082e op=0c move-result-object v1
+  082e..0832 op=1a const-string v0, "/repaired="
+  0832..0838 op=71 invoke-static {v0, v1, v8}, LX/1Xl;->A1U(Ljava/lang/String;Ljava/lang/StringBuilder;I)V
+  0838..083c op=22 new-instance v9, LX/Dvt;
+  083c..0842 op=70 invoke-direct {v9, v8}, LX/Dvt;-><init>(I)V
+  0842..0846 op=29 goto/16 -0x38f
+  0846..084a op=1a const-string v0, "DbRepairEngine/attemptRepair/verify-failed-after-reindex/"
+  084a..084c op=28 goto -0x33
+  084c..084e op=0d move-exception v0
+  084e..0854 op=71 invoke-static {v0}, LX/1Xl;->A0t(Ljava/lang/Object;)Ljava/lang/String;
+  0854..0856 op=0c move-result-object v1
+  0856..085a op=1a const-string v0, "DbRepairEngine/attemptRepair/reindex-failed/"
+  085a..0860 op=71 invoke-static {v0, v6}, LX/000;->A05(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/StringBuilder;
+  0860..0862 op=0c move-result-object v0
+  0862..0868 op=71 invoke-static {v4, v1, v0}, LX/DBb;->A1J(Ljava/lang/String;Ljava/lang/String;Ljava/lang/StringBuilder;)V
+  0868..086c op=62 sget-object v9, LX/Dvz;->A00:LX/Dvz;
+  086c..0870 op=29 goto/16 -0x3a4
+  0870..0876 op=6e invoke-virtual {v3}, Ljava/io/File;->getName()Ljava/lang/String;
+  0876..0878 op=0c move-result-object v1
+  0878..087c op=08 move-object/from16 v0, v23
+  087c..0882 op=71 invoke-static {v0, v1}, LX/2LA;->A1N(Ljava/lang/String;Ljava/lang/String;)V
+  0882..0886 op=29 goto/16 +0x39b
+  0886..0888 op=0d move-exception v6
+  0888..088e op=6e invoke-virtual {v3}, Ljava/io/File;->getName()Ljava/lang/String;
+  088e..0890 op=0c move-result-object v2
+  0890..0896 op=71 invoke-static {v6}, LX/1Xl;->A0t(Ljava/lang/Object;)Ljava/lang/String;
+  0896..0898 op=0c move-result-object v1
+  0898..089c op=08 move-object/from16 v0, v21
+  089c..08a2 op=71 invoke-static {v0, v2}, LX/000;->A05(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/StringBuilder;
+  08a2..08a4 op=0c move-result-object v0
+  08a4..08aa op=71 invoke-static {v4, v1, v0}, LX/DBb;->A1J(Ljava/lang/String;Ljava/lang/String;Ljava/lang/StringBuilder;)V
+  08aa..08ae op=22 new-instance v9, LX/Dvr;
+  08ae..08b4 op=70 invoke-direct {v9, v6}, LX/Dvr;-><init>(Ljava/lang/Exception;)V
+  08b4..08b6 op=28 goto +0x18
+  08b6..08b8 op=0d move-exception v6
+  08b8..08be op=6e invoke-virtual {v3}, Ljava/io/File;->getName()Ljava/lang/String;
+  08be..08c0 op=0c move-result-object v2
+  08c0..08c6 op=71 invoke-static {v6}, LX/1Xl;->A0t(Ljava/lang/Object;)Ljava/lang/String;
+  08c6..08c8 op=0c move-result-object v1
+  08c8..08cc op=08 move-object/from16 v0, v20
+  08cc..08d2 op=71 invoke-static {v0, v2}, LX/000;->A05(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/StringBuilder;
+  08d2..08d4 op=0c move-result-object v0
+  08d4..08da op=71 invoke-static {v4, v1, v0}, LX/DBb;->A1J(Ljava/lang/String;Ljava/lang/String;Ljava/lang/StringBuilder;)V
+  08da..08de op=22 new-instance v9, LX/Dvr;
+  08de..08e4 op=70 invoke-direct {v9, v6}, LX/Dvr;-><init>(Ljava/lang/Exception;)V
+  08e4..08e8 op=38 if-eqz v7, -0x458
+  08e8..08ec op=29 goto/16 +0x368
+  08ec..08f0 op=1f check-cast v3, Ljava/lang/String;
+  08f0..08f4 op=1f check-cast v7, Ljava/lang/String;
+  08f4..08fa op=71 invoke-static {v3, v7}, LX/1Xl;->A1X(Ljava/lang/Object;Ljava/lang/Object;)Z
+  08fa..08fc op=0a move-result v4
+  08fc..0900 op=54 iget-object v2, v1, LX/0Lp;->receiver:Ljava/lang/Object;
+  0900..0904 op=1f check-cast v2, LX/F2p;
+  0904..0908 op=62 sget-object v5, LX/ECg;->A02:LX/ECg;
+  0908..090a op=12 const/4 v1, #0x0
+  090a..090e op=1a const-string v6, "session_start"
+  090e..0910 op=07 move-object v10, v1
+  0910..0912 op=07 move-object v8, v1
+  0912..0914 op=07 move-object v9, v3
+  0914..091a op=77 invoke-static/range {v5..v10}, LX/F2p;->A00(LX/ECg;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)LX/Dgr;
+  091a..091c op=0c move-result-object v0
+  091c..0922 op=71 invoke-static {v2, v0, v1, v4, v4}, LX/F2p;->A03(LX/F2p;LX/Dgr;Ljava/lang/String;ZZ)V
+  0922..0926 op=29 goto/16 +0x334
+  0926..092a op=1f check-cast v3, Ljava/lang/Integer;
+  092a..092e op=1f check-cast v7, Ljava/util/List;
+  092e..0930 op=12 const/4 v0, #0x1
+  0930..0936 op=71 invoke-static {v7, v0}, LX/00l;->A09(Ljava/lang/Object;I)V
+  0936..093a op=54 iget-object v0, v1, LX/0Lp;->receiver:Ljava/lang/Object;
+  093a..093e op=1f check-cast v0, LX/DFU;
+  093e..0944 op=71 invoke-static {v0, v3, v7}, LX/DFU;->A01(LX/DFU;Ljava/lang/Integer;Ljava/util/List;)V
+  0944..0948 op=29 goto/16 +0x323
+  0948..094c op=1f check-cast v3, LX/OaG;
+  094c..0950 op=1f check-cast v7, LX/DJo;
+  0950..0952 op=12 const/4 v9, #0x0
+  0952..0958 op=71 invoke-static {v3, v7, v9}, LX/1Xl;->A1Y(Ljava/lang/Object;Ljava/lang/Object;I)Z
+  0958..095a op=0a move-result v4
+  095a..095e op=54 iget-object v5, v1, LX/0Lp;->receiver:Ljava/lang/Object;
+  095e..0962 op=1f check-cast v5, Lcom/meta/wearable/warp/core/api/transport/acdc/Device;
+  0962..0966 op=54 iget-object v10, v7, LX/DJo;->A01:Ljava/lang/Integer;
+  0966..096a op=52 iget v6, v7, LX/DJo;->A00:I
+  096a..096e op=1a const-string v0, "Link State Updated: "
+  096e..0974 op=71 invoke-static {v3, v0}, LX/1Xl;->A15(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/StringBuilder;
+  0974..0976 op=0c move-result-object v1
+  0976..097a op=1a const-string v0, ". Type: "
+  097a..0980 op=71 invoke-static {v10, v0, v1}, LX/3q2;->A0J(Ljava/lang/Number;Ljava/lang/String;Ljava/lang/StringBuilder;)I
+  0980..0982 op=0a move-result v0
+  0982..0988 op=2b packed-switch v0, payload@0x104c, cases=[1:@0xb8e, 2:@0xb86], default@0x988
+  0988..098c op=1a const-string v8, "NORMAL"
+  098c..0992 op=6e invoke-virtual {v1, v8}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  0992..0996 op=1a const-string v0, " Reason: "
+  0996..099c op=71 invoke-static {v0, v1, v6}, LX/1Xl;->A11(Ljava/lang/String;Ljava/lang/StringBuilder;I)Ljava/lang/String;
+  099c..099e op=0c move-result-object v0
+  099e..09a4 op=71 invoke-static {v5, v0}, Lcom/meta/wearable/warp/core/api/transport/acdc/Device;->A0C(Lcom/meta/wearable/warp/core/api/transport/acdc/Device;Ljava/lang/String;)V
+  09a4..09a8 op=62 sget-object v2, Lcom/meta/wearable/warp/core/utils/logging/WarpLog;->Companion:Lcom/meta/wearable/warp/core/utils/logging/WarpLog$Companion;
+  09a8..09ac op=54 iget-object v1, v7, LX/DJo;->A02:Ljava/lang/String;
+  09ac..09b0 op=1a const-string v0, "Link State Update Message: "
+  09b0..09b6 op=71 invoke-static {v0, v1}, LX/000;->A04(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+  09b6..09b8 op=0c move-result-object v0
+  09b8..09bc op=1a const-string v11, "WARP.ACDCDevice"
+  09bc..09c2 op=6e invoke-virtual {v2, v11, v0}, Lcom/meta/wearable/warp/core/utils/logging/WarpLog$Companion;->d(Ljava/lang/String;Ljava/lang/String;)V
+  09c2..09c6 op=54 iget-object v12, v5, Lcom/meta/wearable/warp/core/api/transport/acdc/Device;->A0c:LX/OaG;
+  09c6..09c8 op=12 const/4 v2, #0x0
+  09c8..09cc op=38 if-eqz v12, +0xa
+  09cc..09d2 op=71 invoke-static {v12}, LX/EFu;->A00(LX/OaG;)Z
+  09d2..09d4 op=0a move-result v0
+  09d4..09d8 op=13 const/16 v17, #0x1
+  09d8..09dc op=32 if-eq v0, v4, +0x4
+  09dc..09e0 op=13 const/16 v17, #0x0
+  09e0..09e6 op=71 invoke-static {v3}, LX/EFu;->A00(LX/OaG;)Z
+  09e6..09e8 op=0a move-result v13
+  09e8..09ee op=6e invoke-virtual {v3}, Ljava/lang/Enum;->ordinal()I
+  09ee..09f0 op=0a move-result v1
+  09f0..09f2 op=12 const/4 v0, #0x4
+  09f2..09f6 op=32 if-eq v1, v0, +0x6
+  09f6..09fa op=32 if-eq v1, v9, +0x4
+  09fa..09fe op=33 if-ne v1, v4, +0x3
+  09fe..0a00 op=12 const/4 v9, #0x1
+  0a00..0a04 op=62 sget-object v0, LX/02X;->A01:Ljava/lang/Integer;
+  0a04..0a0a op=71 invoke-static {v10, v0}, LX/2L9;->A1Y(Ljava/lang/Object;Ljava/lang/Object;)Z
+  0a0a..0a0c op=0a move-result v16
+  0a0c..0a10 op=54 iget-object v0, v5, Lcom/meta/wearable/warp/core/api/transport/acdc/Device;->A0V:Ljava/util/concurrent/atomic/AtomicBoolean;
+  0a10..0a16 op=6e invoke-virtual {v0}, Ljava/util/concurrent/atomic/AtomicBoolean;->get()Z
+  0a16..0a18 op=0a move-result v15
+  0a18..0a1a op=12 const/4 v7, #0x0
+  0a1a..0a1e op=39 if-nez v17, +0xb3
+  0a1e..0a22 op=38 if-eqz v13, +0xb1
+  0a22..0a26 op=54 iget-object v0, v5, Lcom/meta/wearable/warp/core/api/transport/acdc/Device;->A0Y:Ljava/util/concurrent/atomic/AtomicLong;
+  0a26..0a2c op=6e invoke-virtual {v0}, Ljava/util/concurrent/atomic/AtomicLong;->incrementAndGet()J
+  0a2c..0a2e op=0b move-result-wide v0
+  0a2e..0a34 op=71 invoke-static {v0, v1}, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
+  0a34..0a36 op=0c move-result-object v14
+  0a36..0a3a op=5b iput-object v3, v5, Lcom/meta/wearable/warp/core/api/transport/acdc/Device;->A0c:LX/OaG;
+  0a3a..0a3e op=54 iget-object v0, v5, Lcom/meta/wearable/warp/core/api/transport/acdc/Device;->A0c:LX/OaG;
+  0a3e..0a42 op=62 sget-object v10, LX/OaG;->A02:LX/OaG;
+  0a42..0a46 op=32 if-eq v0, v10, +0x8a
+  0a46..0a4a op=54 iget-object v1, v5, Lcom/meta/wearable/warp/core/api/transport/acdc/Device;->A0c:LX/OaG;
+  0a4a..0a4e op=62 sget-object v0, LX/OaG;->A03:LX/OaG;
+  0a4e..0a52 op=32 if-eq v1, v0, +0x84
+  0a52..0a56 op=54 iget-object v1, v5, Lcom/meta/wearable/warp/core/api/transport/acdc/Device;->A0c:LX/OaG;
+  0a56..0a5a op=62 sget-object v0, LX/OaG;->A08:LX/OaG;
+  0a5a..0a5e op=33 if-ne v1, v0, +0x76
+  0a5e..0a62 op=62 sget-object v0, LX/DjT;->A00:LX/DjT;
+  0a62..0a68 op=71 invoke-static {v5, v0}, Lcom/meta/wearable/warp/core/api/transport/acdc/Device;->A08(Lcom/meta/wearable/warp/core/api/transport/acdc/Device;LX/EDj;)V
+  0a68..0a6c op=62 sget-object v1, LX/OaG;->A05:LX/OaG;
+  0a6c..0a70 op=33 if-ne v3, v1, +0x3
+  0a70..0a72 op=12 const/4 v2, #0x1
+  0a72..0a76 op=1a const-string v7, ":"
+  0a76..0a7a op=39 if-nez v2, +0x66
+  0a7a..0a7e op=55 iget-boolean v0, v5, Lcom/meta/wearable/warp/core/api/transport/acdc/Device;->A0F:Z
+  0a7e..0a82 op=38 if-eqz v0, +0x62
+  0a82..0a86 op=1a const-string v0, "link_state_changed:"
+  0a86..0a8c op=71 invoke-static {v0, v8, v7, v6}, LX/DBh;->A0g(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;I)Ljava/lang/StringBuilder;
+  0a8c..0a8e op=0c move-result-object v0
+  0a8e..0a94 op=6e invoke-virtual {v0}, Ljava/lang/Object;->toString()Ljava/lang/String;
+  0a94..0a96 op=0c move-result-object v0
+  0a96..0a9c op=71 invoke-static {v5, v0, v2}, Lcom/meta/wearable/warp/core/api/transport/acdc/Device;->A0F(Lcom/meta/wearable/warp/core/api/transport/acdc/Device;Ljava/lang/String;Z)V
+  0a9c..0aa2 op=71 invoke-static {v9}, LX/2L6;->A16(Z)Ljava/lang/Boolean;
+  0aa2..0aa4 op=0c move-result-object v0
+  0aa4..0aa6 op=12 const/4 v9, #0x0
+  0aa6..0aac op=71 invoke-static {v5, v0, v9}, Lcom/meta/wearable/warp/core/api/transport/acdc/Device;->A09(Lcom/meta/wearable/warp/core/api/transport/acdc/Device;Ljava/lang/Boolean;Ljava/lang/Boolean;)V
+  0aac..0ab2 op=71 invoke-static {v5, v13}, Lcom/meta/wearable/warp/core/api/transport/acdc/Device;->A0G(Lcom/meta/wearable/warp/core/api/transport/acdc/Device;Z)V
+  0ab2..0ab6 op=39 if-nez v17, +0x7b
+  0ab6..0aba op=38 if-eqz v13, +0xa7
+  0aba..0abe op=54 iget-object v1, v5, Lcom/meta/wearable/warp/core/api/transport/acdc/Device;->A0A:Lkotlin/jvm/functions/Function1;
+  0abe..0ac2 op=38 if-eqz v1, +0x6c
+  0ac2..0ac6 op=54 iget-object v0, v5, Lcom/meta/wearable/warp/core/api/transport/acdc/Device;->A07:LX/DJq;
+  0ac6..0acc op=71 invoke-static {v0, v1}, LX/2LD;->A1T(Ljava/lang/Object;Lkotlin/jvm/functions/Function1;)Z
+  0acc..0ace op=0a move-result v0
+  0ace..0ad2 op=39 if-nez v0, +0x64
+  0ad2..0ad6 op=62 sget-object v2, Lcom/meta/wearable/warp/core/utils/logging/WarpLog;->Companion:Lcom/meta/wearable/warp/core/utils/logging/WarpLog$Companion;
+  0ad6..0ada op=54 iget-object v0, v5, Lcom/meta/wearable/warp/core/api/transport/acdc/Device;->A07:LX/DJq;
+  0ada..0ade op=54 iget-object v1, v0, LX/DJq;->A06:Ljava/util/UUID;
+  0ade..0ae2 op=1a const-string v0, "Not starting DataX connection because it is not set to active "
+  0ae2..0ae8 op=71 invoke-static {v0, v1}, LX/1Xl;->A0w(Ljava/lang/String;Ljava/lang/Object;)Ljava/lang/String;
+  0ae8..0aea op=0c move-result-object v0
+  0aea..0af0 op=6e invoke-virtual {v2, v11, v0}, Lcom/meta/wearable/warp/core/utils/logging/WarpLog$Companion;->i(Ljava/lang/String;Ljava/lang/String;)V
+  0af0..0af4 op=1a const-string v0, "Inactive"
+  0af4..0afa op=71 invoke-static {v5, v0}, Lcom/meta/wearable/warp/core/api/transport/acdc/Device;->A0D(Lcom/meta/wearable/warp/core/api/transport/acdc/Device;Ljava/lang/String;)V
+  0afa..0afe op=54 iget-object v0, v5, Lcom/meta/wearable/warp/core/api/transport/acdc/Device;->A0O:LX/DJm;
+  0afe..0b02 op=54 iget-object v1, v0, LX/DJm;->A02:LX/Elh;
+  0b02..0b06 op=38 if-eqz v1, +0x244
+  0b06..0b0c op=71 invoke-static {v5}, LX/DJq;->A00(Lcom/meta/wearable/warp/core/api/transport/acdc/Device;)Ljava/lang/String;
+  0b0c..0b0e op=0c move-result-object v5
+  0b0e..0b12 op=54 iget-object v0, v1, LX/Elh;->A00:LX/Ebl;
+  0b12..0b16 op=38 if-eqz v0, +0xa
+  0b16..0b1c op=6e invoke-virtual {v0, v5}, LX/Ebl;->A00(Ljava/lang/String;)LX/EWL;
+  0b1c..0b1e op=0c move-result-object v0
+  0b1e..0b22 op=38 if-eqz v0, +0x4
+  0b22..0b26 op=5c iput-boolean v4, v0, LX/EWL;->A03:Z
+  0b26..0b2a op=54 iget-object v2, v1, LX/Elh;->A01:LX/F2p;
+  0b2a..0b2e op=54 iget-object v0, v1, LX/Elh;->A03:Ljava/lang/String;
+  0b2e..0b32 op=1a const-string v3, "Device is inactive because other active device exist"
+  0b32..0b34 op=07 move-object v4, v9
+  0b34..0b36 op=07 move-object v7, v0
+  0b36..0b38 op=07 move-object v6, v9
+  0b38..0b3e op=74 invoke-virtual/range {v2..v7}, LX/F2p;->A09(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+  0b3e..0b42 op=29 goto/16 +0x226
+  0b42..0b44 op=12 const/4 v0, #0x0
+  0b44..0b46 op=28 goto -0x57
+  0b46..0b4a op=38 if-eqz v9, -0x6f
+  0b4a..0b4e op=22 new-instance v0, LX/DjU;
+  0b4e..0b54 op=70 invoke-direct {v0, v7}, LX/DjU;-><init>(Ljava/lang/Throwable;)V
+  0b54..0b56 op=28 goto -0x79
+  0b56..0b5a op=1a const-string v0, "Connecting..."
+  0b5a..0b60 op=71 invoke-static {v5, v0}, Lcom/meta/wearable/warp/core/api/transport/acdc/Device;->A0D(Lcom/meta/wearable/warp/core/api/transport/acdc/Device;Ljava/lang/String;)V
+  0b60..0b64 op=54 iget-object v0, v5, Lcom/meta/wearable/warp/core/api/transport/acdc/Device;->A01:LX/Fsf;
+  0b64..0b68 op=38 if-eqz v0, +0xb
+  0b68..0b6c op=62 sget-object v1, LX/E6Z;->A06:LX/E6Z;
+  0b6c..0b70 op=22 new-instance v0, LX/DjR;
+  0b70..0b76 op=70 invoke-direct {v0, v1}, LX/DjR;-><init>(LX/E6Z;)V
+  0b76..0b7a op=29 goto/16 -0x8a
+  0b7a..0b7e op=62 sget-object v1, LX/E6Z;->A02:LX/E6Z;
+  0b7e..0b80 op=28 goto -0x9
+  0b80..0b82 op=07 move-object v14, v7
+  0b82..0b86 op=29 goto/16 -0xa6
+  0b86..0b8a op=1a const-string v8, "UNSURE"
+  0b8a..0b8e op=29 goto/16 -0xff
+  0b8e..0b92 op=1a const-string v8, "REGRETTABLE_ERROR"
+  0b92..0b96 op=29 goto/16 -0x103
+  0b96..0b9a op=54 iget-object v2, v5, Lcom/meta/wearable/warp/core/api/transport/acdc/Device;->A0a:LX/0TR;
+  0b9a..0b9e op=13 const/16 v0, #0xb
+  0b9e..0ba4 op=71 invoke-static {v14, v5, v9, v0}, LX/FmP;->A00(Ljava/lang/Object;Ljava/lang/Object;LX/0cf;I)LX/FmP;
+  0ba4..0ba6 op=0c move-result-object v0
+  0ba6..0ba8 op=28 goto +0x6e
+  0ba8..0bac op=33 if-ne v3, v1, +0x2e
+  0bac..0bb0 op=54 iget-object v0, v5, Lcom/meta/wearable/warp/core/api/transport/acdc/Device;->A09:Ljava/lang/Integer;
+  0bb0..0bb4 op=38 if-eqz v0, +0x1ed
+  0bb4..0bba op=6e invoke-virtual {v0}, Ljava/lang/Number;->intValue()I
+  0bba..0bbc op=0a move-result v1
+  0bbc..0bc0 op=1a const-string v0, "Link Ready: "
+  0bc0..0bc6 op=71 invoke-static {v0, v1}, LX/2LA;->A0p(Ljava/lang/String;I)Ljava/lang/String;
+  0bc6..0bc8 op=0c move-result-object v0
+  0bc8..0bce op=71 invoke-static {v5, v0}, Lcom/meta/wearable/warp/core/api/transport/acdc/Device;->A0D(Lcom/meta/wearable/warp/core/api/transport/acdc/Device;Ljava/lang/String;)V
+  0bce..0bd2 op=54 iget-object v2, v5, Lcom/meta/wearable/warp/core/api/transport/acdc/Device;->A0D:LX/0AD;
+  0bd2..0bd6 op=38 if-eqz v2, +0xd
+  0bd6..0bdc op=71 invoke-static {v1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+  0bdc..0bde op=0c move-result-object v1
+  0bde..0be4 op=71 invoke-static {v4}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
+  0be4..0be6 op=0c move-result-object v0
+  0be6..0bec op=72 invoke-interface {v2, v1, v0, v5, v3}, LX/0AD;->invoke(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+  0bec..0bf0 op=62 sget-object v1, LX/E6Z;->A06:LX/E6Z;
+  0bf0..0bf4 op=22 new-instance v0, LX/DjQ;
+  0bf4..0bfa op=70 invoke-direct {v0, v1}, LX/DjQ;-><init>(LX/E6Z;)V
+  0bfa..0c00 op=71 invoke-static {v5, v0}, Lcom/meta/wearable/warp/core/api/transport/acdc/Device;->A08(Lcom/meta/wearable/warp/core/api/transport/acdc/Device;LX/EDj;)V
+  0c00..0c04 op=29 goto/16 +0x1c5
+  0c04..0c08 op=1a const-string v4, "ACDCResultCode: "
+  0c08..0c0c op=33 if-ne v12, v1, +0xf
+  0c0c..0c10 op=38 if-eqz v13, +0xd
+  0c10..0c16 op=71 invoke-static {v4, v6}, LX/2LA;->A0p(Ljava/lang/String;I)Ljava/lang/String;
+  0c16..0c18 op=0c move-result-object v1
+  0c18..0c1c op=1a const-string v0, "[Connection] Lost high bandwidth link but still connected"
+  0c1c..0c22 op=71 invoke-static {v5, v0, v1}, Lcom/meta/wearable/warp/core/api/transport/acdc/Device;->A0E(Lcom/meta/wearable/warp/core/api/transport/acdc/Device;Ljava/lang/String;Ljava/lang/String;)V
+  0c22..0c26 op=29 goto/16 +0x1b4
+  0c26..0c2a op=1a const-string v2, " (Regrettable)"
+  0c2a..0c2e op=1a const-string v1, ""
+  0c2e..0c32 op=38 if-eqz v17, +0x32
+  0c32..0c36 op=39 if-nez v13, +0x30
+  0c36..0c3a op=38 if-eqz v15, +0x2e
+  0c3a..0c3e op=39 if-nez v16, +0x3
+  0c3e..0c40 op=07 move-object v2, v1
+  0c40..0c44 op=1a const-string v0, "Lost Connection: "
+  0c44..0c4a op=71 invoke-static {v0}, LX/2L6;->A1B(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  0c4a..0c4c op=0c move-result-object v0
+  0c4c..0c52 op=71 invoke-static {v2, v0, v6}, LX/1Xl;->A11(Ljava/lang/String;Ljava/lang/StringBuilder;I)Ljava/lang/String;
+  0c52..0c54 op=0c move-result-object v0
+  0c54..0c5a op=71 invoke-static {v5, v0}, Lcom/meta/wearable/warp/core/api/transport/acdc/Device;->A0D(Lcom/meta/wearable/warp/core/api/transport/acdc/Device;Ljava/lang/String;)V
+  0c5a..0c5e op=38 if-eqz v16, +0x19
+  0c5e..0c62 op=1a const-string v1, "[Connection][Regrettable] Lost connection"
+  0c62..0c68 op=71 invoke-static {v4, v6}, LX/2LA;->A0p(Ljava/lang/String;I)Ljava/lang/String;
+  0c68..0c6a op=0c move-result-object v0
+  0c6a..0c70 op=71 invoke-static {v5, v1, v0}, Lcom/meta/wearable/warp/core/api/transport/acdc/Device;->A0E(Lcom/meta/wearable/warp/core/api/transport/acdc/Device;Ljava/lang/String;Ljava/lang/String;)V
+  0c70..0c74 op=54 iget-object v2, v5, Lcom/meta/wearable/warp/core/api/transport/acdc/Device;->A0a:LX/0TR;
+  0c74..0c78 op=13 const/16 v1, #0x17
+  0c78..0c7c op=22 new-instance v0, LX/FmH;
+  0c7c..0c82 op=70 invoke-direct {v0, v5, v9, v1}, LX/FmH;-><init>(Ljava/lang/Object;LX/0cf;I)V
+  0c82..0c88 op=71 invoke-static {v0, v2}, LX/2L7;->A1W(LX/0AW;LX/0TR;)V
+  0c88..0c8c op=29 goto/16 +0x181
+  0c8c..0c90 op=1a const-string v1, "[Connection] Lost connection"
+  0c90..0c92 op=28 goto -0x17
+  0c92..0c96 op=32 if-eq v12, v10, +0x6
+  0c96..0c9a op=62 sget-object v0, LX/OaG;->A03:LX/OaG;
+  0c9a..0c9e op=33 if-ne v12, v0, +0x178
+  0c9e..0ca2 op=62 sget-object v0, LX/OaG;->A04:LX/OaG;
+  0ca2..0ca6 op=33 if-ne v3, v0, +0x174
+  0ca6..0caa op=38 if-eqz v15, +0x172
+  0caa..0cae op=39 if-nez v16, +0x3
+  0cae..0cb0 op=07 move-object v2, v1
+  0cb0..0cb4 op=1a const-string v0, "Link Failed: "
+  0cb4..0cba op=71 invoke-static {v0}, LX/2L6;->A1B(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  0cba..0cbc op=0c move-result-object v0
+  0cbc..0cc2 op=71 invoke-static {v2, v0, v6}, LX/1Xl;->A11(Ljava/lang/String;Ljava/lang/StringBuilder;I)Ljava/lang/String;
+  0cc2..0cc4 op=0c move-result-object v0
+  0cc4..0cca op=71 invoke-static {v5, v0}, Lcom/meta/wearable/warp/core/api/transport/acdc/Device;->A0D(Lcom/meta/wearable/warp/core/api/transport/acdc/Device;Ljava/lang/String;)V
+  0cca..0cce op=54 iget-object v0, v5, Lcom/meta/wearable/warp/core/api/transport/acdc/Device;->A01:LX/Fsf;
+  0cce..0cd2 op=38 if-eqz v0, +0x19
+  0cd2..0cd6 op=54 iget-object v0, v5, Lcom/meta/wearable/warp/core/api/transport/acdc/Device;->A0O:LX/DJm;
+  0cd6..0cda op=54 iget-object v2, v0, LX/DJm;->A02:LX/Elh;
+  0cda..0cde op=38 if-eqz v2, +0x13
+  0cde..0ce4 op=71 invoke-static {v5}, LX/DJq;->A00(Lcom/meta/wearable/warp/core/api/transport/acdc/Device;)Ljava/lang/String;
+  0ce4..0ce6 op=0c move-result-object v1
+  0ce6..0cea op=1a const-string v0, "link_failed:"
+  0cea..0cf0 op=71 invoke-static {v0, v8, v7, v6}, LX/DBh;->A0g(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;I)Ljava/lang/StringBuilder;
+  0cf0..0cf2 op=0c move-result-object v0
+  0cf2..0cf8 op=6e invoke-virtual {v0}, Ljava/lang/Object;->toString()Ljava/lang/String;
+  0cf8..0cfa op=0c move-result-object v0
+  0cfa..0d00 op=6e invoke-virtual {v2, v1, v0}, LX/Elh;->A02(Ljava/lang/String;Ljava/lang/String;)V
+  0d00..0d04 op=38 if-eqz v16, +0xd
+  0d04..0d08 op=1a const-string v1, "[Connection][Regrettable] Connection failed"
+  0d08..0d0e op=71 invoke-static {v4, v6}, LX/2LA;->A0p(Ljava/lang/String;I)Ljava/lang/String;
+  0d0e..0d10 op=0c move-result-object v0
+  0d10..0d16 op=71 invoke-static {v5, v1, v0}, Lcom/meta/wearable/warp/core/api/transport/acdc/Device;->A0E(Lcom/meta/wearable/warp/core/api/transport/acdc/Device;Ljava/lang/String;Ljava/lang/String;)V
+  0d16..0d1a op=29 goto/16 +0x13a
+  0d1a..0d1e op=1a const-string v1, "[Connection] Connection failed"
+  0d1e..0d20 op=28 goto -0xb
+  0d20..0d24 op=1f check-cast v3, Ljava/lang/String;
+  0d24..0d28 op=1f check-cast v7, Ljava/lang/String;
+  0d28..0d2e op=71 invoke-static {v3, v1}, LX/2LC;->A0w(Ljava/lang/Object;LX/0Lp;)Ljava/lang/Object;
+  0d2e..0d30 op=0c move-result-object v0
+  0d30..0d34 op=1f check-cast v0, Lcom/meta/wearable/warp/core/api/transport/acdc/Device;
+  0d34..0d3a op=71 invoke-static {v0, v3, v7}, Lcom/meta/wearable/warp/core/api/transport/acdc/Device;->A0E(Lcom/meta/wearable/warp/core/api/transport/acdc/Device;Ljava/lang/String;Ljava/lang/String;)V
+  0d3a..0d3e op=29 goto/16 +0x128
+  0d3e..0d42 op=1f check-cast v3, LX/E7j;
+  0d42..0d46 op=1f check-cast v7, LX/E7a;
+  0d46..0d48 op=12 const/4 v9, #0x0
+  0d48..0d4e op=71 invoke-static {v3, v7, v9}, LX/1Xl;->A1Y(Ljava/lang/Object;Ljava/lang/Object;I)Z
+  0d4e..0d50 op=0a move-result v8
+  0d50..0d54 op=1a const-string v6, "permission"
+  0d54..0d58 op=1a const-string v5, "result"
+  0d58..0d5c op=62 sget-object v10, LX/0hP;->A00:LX/0hP;
+  0d5c..0d60 op=62 sget-object v13, LX/02X;->A0B:Ljava/lang/Integer;
+  0d60..0d64 op=62 sget-object v12, LX/2St;->A0Y:LX/2St;
+  0d64..0d66 op=12 const/4 v0, #0x2
+  0d66..0d6a op=23 new-array v4, v0, [LX/08T;
+  0d6a..0d6e op=62 sget-object v2, LX/SfR;->A01:Lcom/google/common/collect/ImmutableSet;
+  0d6e..0d74 op=6e invoke-virtual {v2, v6}, Ljava/util/AbstractCollection;->contains(Ljava/lang/Object;)Z
+  0d74..0d78 op=22 new-instance v1, LX/SfR;
+  0d78..0d7e op=70 invoke-direct {v1, v6}, LX/SfR;-><init>(Ljava/lang/String;)V
+  0d7e..0d82 op=54 iget-object v0, v3, LX/E7j;->wireValue:Ljava/lang/String;
+  0d82..0d88 op=71 invoke-static {v1, v0, v4, v9}, LX/1Xl;->A1R(Ljava/lang/Object;Ljava/lang/Object;[Ljava/lang/Object;I)V
+  0d88..0d8e op=6e invoke-virtual {v2, v5}, Ljava/util/AbstractCollection;->contains(Ljava/lang/Object;)Z
+  0d8e..0d92 op=22 new-instance v1, LX/SfR;
+  0d92..0d98 op=70 invoke-direct {v1, v5}, LX/SfR;-><init>(Ljava/lang/String;)V
+  0d98..0d9c op=54 iget-object v0, v7, LX/E7a;->wireValue:Ljava/lang/String;
+  0d9c..0da2 op=71 invoke-static {v1, v0, v4, v8}, LX/1Xl;->A1R(Ljava/lang/Object;Ljava/lang/Object;[Ljava/lang/Object;I)V
+  0da2..0da8 op=71 invoke-static {v4}, LX/05p;->A0J([LX/08T;)Ljava/util/Map;
+  0da8..0daa op=0c move-result-object v15
+  0daa..0dae op=62 sget-object v11, LX/1Kw;->A0W:LX/1Kw;
+  0dae..0db2 op=1a const-string v14, "SystemPermissionPrompt"
+  0db2..0db8 op=74 invoke-virtual/range {v10..v15}, LX/0hP;->A0D(LX/1Kw;LX/2St;Ljava/lang/Integer;Ljava/lang/String;Ljava/util/Map;)V
+  0db8..0dbc op=29 goto/16 +0xe9
+  0dbc..0dc0 op=1f check-cast v3, Landroid/content/Context;
+  0dc0..0dc4 op=1f check-cast v7, LX/DxN;
+  0dc4..0dc6 op=12 const/4 v4, #0x0
+  0dc6..0dcc op=71 invoke-static {v3, v7, v4}, LX/1Xl;->A1Y(Ljava/lang/Object;Ljava/lang/Object;I)Z
+  0dcc..0dce op=0a move-result v11
+  0dce..0dd2 op=54 iget-object v2, v1, LX/0Lp;->receiver:Ljava/lang/Object;
+  0dd2..0dd6 op=1f check-cast v2, Lcom/whatsapp/calling/ui/callhistory/calllog/CallLogActivityViewModel;
+  0dd6..0dda op=54 iget-object v0, v2, Lcom/whatsapp/calling/ui/callhistory/calllog/CallLogActivityViewModel;->A0n:LX/0J8;
+  0dda..0de0 op=71 invoke-static {v0}, LX/2LD;->A1W(LX/0J8;)Z
+  0de0..0de2 op=0a move-result v0
+  0de2..0de6 op=38 if-eqz v0, +0x43
+  0de6..0dea op=54 iget-object v1, v2, Lcom/whatsapp/calling/ui/callhistory/calllog/CallLogActivityViewModel;->A0g:Ljava/util/HashSet;
+  0dea..0df0 op=6e invoke-virtual {v1, v7}, Ljava/util/AbstractCollection;->contains(Ljava/lang/Object;)Z
+  0df0..0df2 op=0a move-result v0
+  0df2..0df6 op=38 if-eqz v0, +0xa
+  0df6..0dfc op=6e invoke-virtual {v1, v7}, Ljava/util/AbstractCollection;->remove(Ljava/lang/Object;)Z
+  0dfc..0dfe op=12 const/4 v0, #0x0
+  0dfe..0e04 op=71 invoke-static {v2}, Lcom/whatsapp/calling/ui/callhistory/calllog/CallLogActivityViewModel;->A0B(Lcom/whatsapp/calling/ui/callhistory/calllog/CallLogActivityViewModel;)V
+  0e04..0e06 op=28 goto +0x2d
+  0e06..0e0c op=6e invoke-virtual {v1, v7}, Ljava/util/AbstractCollection;->add(Ljava/lang/Object;)Z
+  0e0c..0e0e op=12 const/4 v0, #0x1
+  0e0e..0e10 op=28 goto -0x8
+  0e10..0e14 op=1f check-cast v3, Landroid/view/View;
+  0e14..0e18 op=1f check-cast v7, LX/0DY;
+  0e18..0e1e op=71 invoke-static {v3, v7}, LX/00l;->A0A(Ljava/lang/Object;Ljava/lang/Object;)V
+  0e1e..0e22 op=54 iget-object v0, v1, LX/0Lp;->receiver:Ljava/lang/Object;
+  0e22..0e26 op=1f check-cast v0, Lcom/whatsapp/calling/ui/callhistory/calllog/CallLogActivityV2;
+  0e26..0e2c op=71 invoke-static {v3, v0, v7}, Lcom/whatsapp/calling/ui/callhistory/calllog/CallLogActivityV2;->A03(Landroid/view/View;Lcom/whatsapp/calling/ui/callhistory/calllog/CallLogActivityV2;LX/0DY;)V
+  0e2c..0e30 op=29 goto/16 +0xaf
+  0e30..0e34 op=1f check-cast v3, Landroid/view/View;
+  0e34..0e38 op=1f check-cast v7, LX/0DY;
+  0e38..0e3e op=71 invoke-static {v3, v7}, LX/00l;->A0A(Ljava/lang/Object;Ljava/lang/Object;)V
+  0e3e..0e42 op=54 iget-object v1, v1, LX/0Lp;->receiver:Ljava/lang/Object;
+  0e42..0e46 op=1f check-cast v1, Lcom/whatsapp/calling/ui/callhistory/calllog/CallLogActivityV2;
+  0e46..0e4a op=54 iget-object v0, v1, LX/0Ir;->A03:LX/09F;
+  0e4a..0e50 op=72 invoke-interface {v0, v7}, LX/09F;->BVC(LX/0DY;)Z
+  0e50..0e52 op=0a move-result v0
+  0e52..0e56 op=39 if-nez v0, +0x3e
+  0e56..0e5c op=71 invoke-static {v3, v1, v7}, Lcom/whatsapp/calling/ui/callhistory/calllog/CallLogActivityV2;->A03(Landroid/view/View;Lcom/whatsapp/calling/ui/callhistory/calllog/CallLogActivityV2;LX/0DY;)V
+  0e5c..0e5e op=12 const/4 v0, #0x1
+  0e5e..0e64 op=71 invoke-static {v0}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
+  0e64..0e66 op=0c move-result-object v9
+  0e66..0e68 op=11 return-object v9
+  0e68..0e6c op=54 iget-object v1, v2, Lcom/whatsapp/calling/ui/callhistory/calllog/CallLogActivityViewModel;->A0U:LX/08Y;
+  0e6c..0e70 op=62 sget-object v0, LX/1vA;->A01:Ljava/util/List;
+  0e70..0e76 op=71 invoke-static {v1, v4}, LX/00l;->A09(Ljava/lang/Object;I)V
+  0e76..0e7a op=62 sget-object v0, LX/EN5;->A06:LX/00f;
+  0e7a..0e80 op=71 invoke-static {v1, v0}, LX/2L7;->A1b(LX/00E;LX/00f;)Z
+  0e80..0e82 op=0a move-result v0
+  0e82..0e86 op=39 if-nez v0, +0x26
+  0e86..0e8a op=13 const/16 v0, #0x234a
+  0e8a..0e90 op=6e invoke-virtual {v1, v0}, LX/00E;->A14(I)Z
+  0e90..0e92 op=0a move-result v0
+  0e92..0e96 op=38 if-eqz v0, +0x1e
+  0e96..0e9c op=6e invoke-virtual {v7}, LX/DxN;->A0U()Z
+  0e9c..0e9e op=0a move-result v0
+  0e9e..0ea2 op=38 if-eqz v0, +0x1a
+  0ea2..0ea6 op=54 iget-object v0, v7, LX/DxN;->A0D:LX/Ejw;
+  0ea6..0eac op=71 invoke-static {v0}, LX/2L9;->A1W(Ljava/lang/Object;)Z
+  0eac..0eae op=0a move-result v0
+  0eae..0eb2 op=39 if-nez v0, +0x12
+  0eb2..0eb6 op=55 iget-boolean v1, v7, LX/DxN;->A0N:Z
+  0eb6..0eba op=54 iget-object v0, v7, LX/DxN;->A04:LX/F5A;
+  0eba..0ebe op=62 sget-object v8, LX/01k;->A00:LX/01k;
+  0ebe..0ec0 op=07 move-object v5, v2
+  0ec0..0ec2 op=07 move-object v6, v3
+  0ec2..0ec4 op=07 move-object v7, v0
+  0ec4..0ec6 op=01 move v9, v1
+  0ec6..0ec8 op=01 move v10, v4
+  0ec8..0ece op=74 invoke-virtual/range {v5..v11}, Lcom/whatsapp/calling/ui/callhistory/calllog/CallLogActivityViewModel;->A0x(Landroid/content/Context;LX/F5A;Ljava/util/List;ZZZ)V
+  0ece..0ed0 op=12 const/4 v0, #0x0
+  0ed0..0ed2 op=28 goto -0x39
+  0ed2..0ed6 op=54 iget-object v0, v2, Lcom/whatsapp/calling/ui/callhistory/calllog/CallLogActivityViewModel;->A0l:LX/0J8;
+  0ed6..0edc op=72 invoke-interface {v0}, LX/0J8;->getValue()Ljava/lang/Object;
+  0edc..0ede op=0c move-result-object v0
+  0ede..0ee2 op=38 if-eqz v0, -0x8
+  0ee2..0ee6 op=55 iget-boolean v1, v7, LX/DxN;->A0N:Z
+  0ee6..0eec op=6e invoke-virtual {v7}, LX/DxN;->A0d()Z
+  0eec..0eee op=0a move-result v4
+  0eee..0ef4 op=71 invoke-static {v0}, LX/2L7;->A1M(Ljava/lang/Object;)Ljava/util/List;
+  0ef4..0ef6 op=0c move-result-object v8
+  0ef6..0ef8 op=12 const/4 v0, #0x0
+  0ef8..0efa op=28 goto -0x1d
+  0efa..0f00 op=71 invoke-static {v3, v7}, LX/00l;->A0A(Ljava/lang/Object;Ljava/lang/Object;)V
+  0f00..0f04 op=54 iget-object v1, v1, LX/0Lp;->receiver:Ljava/lang/Object;
+  0f04..0f08 op=1f check-cast v1, LX/Eyx;
+  0f08..0f0c op=54 iget-object v8, v1, LX/Eyx;->A05:Ljava/lang/Object;
+  0f0c..0f0e op=1d monitor-enter
+  0f0e..0f12 op=54 iget-object v0, v1, LX/Eyx;->A06:Ljava/util/IdentityHashMap;
+  0f12..0f18 op=6e invoke-virtual {v0, v7}, Ljava/util/AbstractMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
+  0f18..0f1a op=0c move-result-object v7
+  0f1a..0f1e op=1f check-cast v7, LX/EWh;
+  0f1e..0f22 op=38 if-eqz v7, +0x17
+  0f22..0f26 op=54 iget-object v6, v1, LX/Eyx;->A07:Ljava/util/Map;
+  0f26..0f2c op=72 invoke-interface {v6, v3}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
+  0f2c..0f2e op=0c move-result-object v0
+  0f2e..0f32 op=1f check-cast v0, LX/EWh;
+  0f32..0f36 op=38 if-eqz v0, +0xa
+  0f36..0f3a op=53 iget-wide v4, v0, LX/EWh;->A04:J
+  0f3a..0f3e op=53 iget-wide v1, v7, LX/EWh;->A04:J
+  0f3e..0f42 op=31 cmp-long v0, v4, v1
+  0f42..0f46 op=3b if-gez v0, +0x5
+  0f46..0f4c op=72 invoke-interface {v6, v3, v7}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+  0f4c..0f4e op=1e monitor-exit
+  0f4e..0f50 op=28 goto +0x1e
+  0f50..0f52 op=0d move-exception v0
+  0f52..0f54 op=1e monitor-exit
+  0f54..0f56 op=27 throw v0
+  0f56..0f5c op=71 invoke-static {v3, v7}, LX/00l;->A0A(Ljava/lang/Object;Ljava/lang/Object;)V
+  0f5c..0f60 op=54 iget-object v4, v1, LX/0Lp;->receiver:Ljava/lang/Object;
+  0f60..0f64 op=1f check-cast v4, LX/Eyx;
+  0f64..0f68 op=54 iget-object v2, v4, LX/Eyx;->A05:Ljava/lang/Object;
+  0f68..0f6a op=1d monitor-enter
+  0f6a..0f6e op=54 iget-object v0, v4, LX/Eyx;->A06:Ljava/util/IdentityHashMap;
+  0f6e..0f74 op=6e invoke-virtual {v0, v7}, Ljava/util/AbstractMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
+  0f74..0f76 op=0c move-result-object v1
+  0f76..0f7a op=1f check-cast v1, LX/EWh;
+  0f7a..0f7e op=38 if-eqz v1, +0x7
+  0f7e..0f82 op=54 iget-object v0, v4, LX/Eyx;->A07:Ljava/util/Map;
+  0f82..0f88 op=71 invoke-static {v3, v1, v0}, LX/DBg;->A19(Ljava/lang/Object;Ljava/lang/Object;Ljava/util/Map;)V
+  0f88..0f8a op=1e monitor-exit
+  0f8a..0f8e op=62 sget-object v9, LX/05u;->A00:LX/05u;
+  0f8e..0f90 op=11 return-object v9
+  0f90..0f92 op=0d move-exception v0
+  0f92..0f94 op=1e monitor-exit
+  0f94..0f96 op=27 throw v0
+  0f96..0f9a op=1f check-cast v3, Ljava/io/File;
+  0f9a..0f9e op=1f check-cast v7, Ljava/lang/String;
+  0f9e..0fa0 op=12 const/4 v0, #0x1
+  0fa0..0fa6 op=71 invoke-static {v7, v0}, LX/00l;->A09(Ljava/lang/Object;I)V
+  0fa6..0faa op=54 iget-object v0, v1, LX/0Lp;->receiver:Ljava/lang/Object;
+  0faa..0fae op=1f check-cast v0, LX/F43;
+  0fae..0fb4 op=6e invoke-virtual {v0, v3, v7}, LX/F43;->A0i(Ljava/io/File;Ljava/lang/String;)Ljava/lang/String;
+  0fb4..0fb6 op=0c move-result-object v9
+  0fb6..0fb8 op=11 return-object v9
+  0fb8..0fbe op=6e invoke-virtual {v7}, Landroid/database/sqlite/SQLiteClosable;->close()V
+  0fbe..0fc0 op=11 return-object v9
+  0fc0..0fc2 op=0d move-exception v1
+  0fc2..0fc8 op=6e invoke-virtual {v3}, Ljava/io/File;->getName()Ljava/lang/String;
+  0fc8..0fca op=0c move-result-object v0
+  0fca..0fd0 op=71 invoke-static {v1}, LX/1Xl;->A0t(Ljava/lang/Object;)Ljava/lang/String;
+  0fd0..0fd2 op=0c move-result-object v1
+  0fd2..0fd8 op=71 invoke-static {v5, v0}, LX/000;->A05(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/StringBuilder;
+  0fd8..0fda op=0c move-result-object v0
+  0fda..0fe0 op=71 invoke-static {v4, v1, v0}, LX/DBb;->A1J(Ljava/lang/String;Ljava/lang/String;Ljava/lang/StringBuilder;)V
+  0fe0..0fe2 op=11 return-object v9
+  0fe2..0fe4 op=0d move-exception v2
+  0fe4..0fe8 op=38 if-eqz v7, +0x16
+  0fe8..0fee op=6e invoke-virtual {v7}, Landroid/database/sqlite/SQLiteClosable;->close()V
+  0fee..0ff0 op=27 throw v2
+  0ff0..0ff2 op=0d move-exception v1
+  0ff2..0ff8 op=6e invoke-virtual {v3}, Ljava/io/File;->getName()Ljava/lang/String;
+  0ff8..0ffa op=0c move-result-object v0
+  0ffa..1000 op=71 invoke-static {v1}, LX/1Xl;->A0t(Ljava/lang/Object;)Ljava/lang/String;
+  1000..1002 op=0c move-result-object v1
+  1002..1008 op=71 invoke-static {v5, v0}, LX/000;->A05(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/StringBuilder;
+  1008..100a op=0c move-result-object v0
+  100a..1010 op=71 invoke-static {v4, v1, v0}, LX/DBb;->A1J(Ljava/lang/String;Ljava/lang/String;Ljava/lang/StringBuilder;)V
+  1010..1012 op=27 throw v2
+  1012..1014 op=00 nop
+  1014..104c op=00 packed-switch-payload size=12
+  104c..105c op=00 packed-switch-payload size=2
+  # exception table: 36 try range(s)
+  # catch Landroid/database/sqlite/SQLiteDatabaseCorruptException; code_units 0044..005c -> 045b
+  # catch Landroid/database/sqlite/SQLiteException; code_units 0044..005c -> 0443
+  # catch <all> code_units 0044..005c -> 07f1
+  # catch Landroid/database/sqlite/SQLiteException; code_units 005c..0063 -> 0071
+  # catch Landroid/database/sqlite/SQLiteDatabaseCorruptException; code_units 005c..0063 -> 045b
+  # catch Landroid/database/sqlite/SQLiteException; code_units 005c..0063 -> 0443
+  # catch <all> code_units 005c..0063 -> 07f1
+  # catch <all> code_units 0063..0066 -> 006a
+  # catch Landroid/database/sqlite/SQLiteException; code_units 0066..006a -> 0071
+  # catch Landroid/database/sqlite/SQLiteDatabaseCorruptException; code_units 0066..006a -> 045b
+  # catch Landroid/database/sqlite/SQLiteException; code_units 0066..006a -> 0443
+  # catch <all> code_units 0066..006a -> 07f1
+  # catch <all> code_units 006b..006c -> 006c
+  # catch Landroid/database/sqlite/SQLiteException; code_units 006d..0071 -> 0071
+  # catch Landroid/database/sqlite/SQLiteDatabaseCorruptException; code_units 006d..0071 -> 045b
+  # catch Landroid/database/sqlite/SQLiteException; code_units 006d..0071 -> 0443
+  # catch <all> code_units 006d..0071 -> 07f1
+  # catch Landroid/database/sqlite/SQLiteDatabaseCorruptException; code_units 0071..00f2 -> 045b
+  # catch Landroid/database/sqlite/SQLiteException; code_units 0071..00f2 -> 0443
+  # catch <all> code_units 0071..00f2 -> 07f1
+  # catch Landroid/database/sqlite/SQLiteException; code_units 00f2..00fd -> 01fa
+  # catch Landroid/database/sqlite/SQLiteDatabaseCorruptException; code_units 00f2..00fd -> 045b
+  # catch Landroid/database/sqlite/SQLiteException; code_units 00f2..00fd -> 0443
+  # catch <all> code_units 00f2..00fd -> 07f1
+  # catch <all> code_units 00fd..010b -> 01ee
+  # catch Landroid/database/sqlite/SQLiteException; code_units 010b..011d -> 01fa
+  # catch Landroid/database/sqlite/SQLiteDatabaseCorruptException; code_units 010b..011d -> 045b
+  # catch Landroid/database/sqlite/SQLiteException; code_units 010b..011d -> 0443
+  # catch <all> code_units 010b..011d -> 07f1
+  # catch <all> code_units 011d..014f -> 01ee
+  # catch Landroid/database/sqlite/SQLiteException; code_units 014f..016c -> 01fa
+  # catch Landroid/database/sqlite/SQLiteDatabaseCorruptException; code_units 014f..016c -> 045b
+  # catch Landroid/database/sqlite/SQLiteException; code_units 014f..016c -> 0443
+  # catch <all> code_units 014f..016c -> 07f1
+  # catch <all> code_units 016c..019e -> 01f5
+  # catch Landroid/database/sqlite/SQLiteException; code_units 019e..01ad -> 01ad
+  # catch <all> code_units 019e..01ad -> 01f5
+  # catch <all> code_units 01ad..01bb -> 01f5
+  # catch Landroid/database/sqlite/SQLiteException; code_units 01bb..01ee -> 01fa
+  # catch Landroid/database/sqlite/SQLiteDatabaseCorruptException; code_units 01bb..01ee -> 045b
+  # catch Landroid/database/sqlite/SQLiteException; code_units 01bb..01ee -> 0443
+  # catch <all> code_units 01bb..01ee -> 07f1
+  # catch <all> code_units 01ef..01f0 -> 01f0
+  # catch Landroid/database/sqlite/SQLiteException; code_units 01f0..01fa -> 01fa
+  # catch Landroid/database/sqlite/SQLiteDatabaseCorruptException; code_units 01f0..01fa -> 045b
+  # catch Landroid/database/sqlite/SQLiteException; code_units 01f0..01fa -> 0443
+  # catch <all> code_units 01f0..01fa -> 07f1
+  # catch Landroid/database/sqlite/SQLiteDatabaseCorruptException; code_units 01fa..02b6 -> 045b
+  # catch Landroid/database/sqlite/SQLiteException; code_units 01fa..02b6 -> 0443
+  # catch <all> code_units 01fa..02b6 -> 07f1
+  # catch Landroid/database/sqlite/SQLiteException; code_units 02b6..02cb -> 031a
+  # catch Landroid/database/sqlite/SQLiteDatabaseCorruptException; code_units 02b6..02cb -> 045b
+  # catch Landroid/database/sqlite/SQLiteException; code_units 02b6..02cb -> 0443
+  # catch <all> code_units 02b6..02cb -> 07f1
+  # catch <all> code_units 02cb..02dd -> 0313
+  # catch Landroid/database/sqlite/SQLiteException; code_units 02dd..02e2 -> 031a
+  # catch Landroid/database/sqlite/SQLiteDatabaseCorruptException; code_units 02dd..02e2 -> 045b
+  # catch Landroid/database/sqlite/SQLiteException; code_units 02dd..02e2 -> 0443
+  # catch <all> code_units 02dd..02e2 -> 07f1
+  # catch Landroid/database/sqlite/SQLiteDatabaseCorruptException; code_units 02e2..0313 -> 045b
+  # catch Landroid/database/sqlite/SQLiteException; code_units 02e2..0313 -> 0443
+  # catch <all> code_units 02e2..0313 -> 07f1
+  # catch <all> code_units 0314..0315 -> 0315
+  # catch Landroid/database/sqlite/SQLiteException; code_units 0316..031a -> 031a
+  # catch Landroid/database/sqlite/SQLiteDatabaseCorruptException; code_units 0316..031a -> 045b
+  # catch Landroid/database/sqlite/SQLiteException; code_units 0316..031a -> 0443
+  # catch <all> code_units 0316..031a -> 07f1
+  # catch Landroid/database/sqlite/SQLiteDatabaseCorruptException; code_units 031a..033c -> 045b
+  # catch Landroid/database/sqlite/SQLiteException; code_units 031a..033c -> 0443
+  # catch <all> code_units 031a..033c -> 07f1
+  # catch Landroid/database/sqlite/SQLiteException; code_units 033c..0357 -> 03b6
+  # catch Landroid/database/sqlite/SQLiteDatabaseCorruptException; code_units 033c..0357 -> 045b
+  # catch Landroid/database/sqlite/SQLiteException; code_units 033c..0357 -> 0443
+  # catch <all> code_units 033c..0357 -> 07f1
+  # catch Landroid/database/sqlite/SQLiteDatabaseCorruptException; code_units 0357..03f9 -> 045b
+  # catch Landroid/database/sqlite/SQLiteException; code_units 0357..03f9 -> 0443
+  # catch <all> code_units 0357..03f9 -> 07f1
+  # catch Landroid/database/sqlite/SQLiteException; code_units 03f9..0409 -> 0426
+  # catch Landroid/database/sqlite/SQLiteDatabaseCorruptException; code_units 03f9..0409 -> 045b
+  # catch Landroid/database/sqlite/SQLiteException; code_units 03f9..0409 -> 0443
+  # catch <all> code_units 03f9..0409 -> 07f1
+  # catch Landroid/database/sqlite/SQLiteDatabaseCorruptException; code_units 0409..0443 -> 045b
+  # catch Landroid/database/sqlite/SQLiteException; code_units 0409..0443 -> 0443
+  # catch <all> code_units 0409..0443 -> 07f1
+  # catch <all> code_units 0444..045b -> 07f1
+  # catch <all> code_units 045c..0476 -> 07f1
+  # catch <all> code_units 0787..07a6 -> 07a8
+  # catch <all> code_units 07b5..07c4 -> 07c8
+  # catch Landroid/database/sqlite/SQLiteException; code_units 07dc..07e0 -> 07e0
+  # catch Landroid/database/sqlite/SQLiteException; code_units 07f4..07f7 -> 07f8
+.end method

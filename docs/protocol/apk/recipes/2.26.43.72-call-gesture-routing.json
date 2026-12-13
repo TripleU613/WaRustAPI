@@ -1,0 +1,80 @@
+{
+  "apk_sha256": "887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e",
+  "include_exception_tables": true,
+  "include_register_flow": true,
+  "include_method_signatures": true,
+  "targets": {
+    "activity": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_log/gestures.rs"
+      ],
+      "anchors": [],
+      "method": "onCreate",
+      "class": "Lcom/whatsapp/calling/ui/callhistory/calllog/CallLogActivityV2;",
+      "method_shorty": "VL"
+    },
+    "adapter": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_log/gestures.rs"
+      ],
+      "anchors": [],
+      "method": "<init>",
+      "class": "LX/DH2;",
+      "method_shorty": "VLLLLLLLL"
+    },
+    "create": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_log/gestures.rs"
+      ],
+      "anchors": [],
+      "method": "Brc",
+      "class": "LX/DH2;",
+      "method_shorty": "LLI"
+    },
+    "tap": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_log/gestures.rs"
+      ],
+      "anchors": [],
+      "method": "invoke",
+      "class": "LX/FnB;",
+      "method_shorty": "LLL"
+    },
+    "hold": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_log/gestures.rs"
+      ],
+      "anchors": [],
+      "method": "invoke",
+      "class": "LX/Fn2;",
+      "method_shorty": "LL"
+    },
+    "state": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_log/gestures.rs"
+      ],
+      "anchors": [],
+      "method": "invoke",
+      "class": "LX/Fmt;",
+      "method_shorty": "L"
+    },
+    "make_hold": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_log/gestures.rs"
+      ],
+      "anchors": [],
+      "method": "A13",
+      "class": "LX/DBb;",
+      "method_shorty": "LLI"
+    },
+    "make_state": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_log/gestures.rs"
+      ],
+      "anchors": [],
+      "method": "A1A",
+      "class": "LX/DBc;",
+      "method_shorty": "LLI"
+    }
+  }
+}

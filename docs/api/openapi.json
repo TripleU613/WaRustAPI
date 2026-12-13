@@ -2581,6 +2581,13 @@
       "description": "Report the saved call clock path without exposing the timestamp."
     },
     {
+      "symbol": "whatsapp_api::model::call_log::CallSelection::gesture",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Apply Tap or LongPress to a bound item using style and en5_a06. Return Disabled, Primary or Selection with selected, count and optional transition (background, checked and restore_selectable_after_ms). Unknown membership returns no result without mutation. No primary action or animation is executed."
+    },
+    {
       "symbol": "whatsapp_api::model::call_log::CallLogItem::bind",
       "x-cli": null,
       "x-transport": ["library"],

@@ -1,3 +1,5 @@
+**Call selection gestures (2026-12-13, offline).** [Taps and long presses](docs/protocol/call-log.md#call-row-gestures) now update local selection and describe check animations and delayed background restoration. Ordinary primary actions remain undispatched.
+
 **Call row binding (2026-12-13, offline).** [Saved call details](docs/protocol/call-log.md#binding-call-details-to-a-row) now expose time and caller composition, duration placement, background, clickability and recycled check state. Device-local formatting remains caller-supplied.
 
 **Call log items (2026-12-13, offline).** [English detail rows](docs/protocol/call-log.md#assembling-call-log-items) combine the label, icon, time, duration, usage, caller and notice. Selection refresh changes only membership and clickability. Handset rendering remains unverified.

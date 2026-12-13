@@ -1,0 +1,106 @@
+{
+  "boolean": {
+    "class": "LX/2L6;",
+    "file": "boolean.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A1b",
+    "method_shorty": "ZL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log/gestures.rs"
+    ]
+  },
+  "callback": {
+    "class": "LX/2LD;",
+    "file": "callback.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A1T",
+    "method_shorty": "ZLL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log/gestures.rs"
+    ]
+  },
+  "check": {
+    "class": "Lcom/whatsapp/ui/coreui/components/SelectionCheckView;",
+    "file": "check.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A06",
+    "method_shorty": "VZZ",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log/gestures.rs"
+    ]
+  },
+  "clickable": {
+    "class": "LX/2LD;",
+    "file": "clickable.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A1V",
+    "method_shorty": "ZL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log/gestures.rs"
+    ]
+  },
+  "hold": {
+    "class": "LX/F5Z;",
+    "file": "hold.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "onLongClick",
+    "method_shorty": "ZL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log/gestures.rs"
+    ]
+  },
+  "holder": {
+    "class": "LX/DlC;",
+    "file": "holder.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "<init>",
+    "method_shorty": "VLLLLL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log/gestures.rs"
+    ]
+  },
+  "restore": {
+    "class": "LX/FeY;",
+    "file": "restore.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "run",
+    "method_shorty": "V",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log/gestures.rs"
+    ]
+  },
+  "tap": {
+    "class": "LX/F5S;",
+    "file": "tap.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "onClick",
+    "method_shorty": "VL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log/gestures.rs"
+    ]
+  }
+}

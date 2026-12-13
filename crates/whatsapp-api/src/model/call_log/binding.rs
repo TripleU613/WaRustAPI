@@ -67,15 +67,7 @@ impl CallLogItem<'_> {
         } else {
             DurationPosition::Inline
         };
-        let background = if !clickable && !selected {
-            CallRowBackground::Clear
-        } else if self.platform_managed_background && !style.wds_list_item {
-            CallRowBackground::Platform
-        } else if selected {
-            CallRowBackground::Selected
-        } else {
-            CallRowBackground::Selectable
-        };
+        let background = self.background(style, clickable, selected);
         CallRowBinding {
             duration,
             show_data: self.data.is_some(),
@@ -84,6 +76,23 @@ impl CallLogItem<'_> {
             long_clickable: true,
             background,
             update_check: (style.check.unwrap_or(false) != selected).then_some(selected),
+        }
+    }
+
+    pub(super) fn background(
+        &self,
+        style: CallRowStyle,
+        clickable: bool,
+        selected: bool,
+    ) -> CallRowBackground {
+        if !clickable && !selected {
+            CallRowBackground::Clear
+        } else if self.platform_managed_background && !style.wds_list_item {
+            CallRowBackground::Platform
+        } else if selected {
+            CallRowBackground::Selected
+        } else {
+            CallRowBackground::Selectable
         }
     }
 

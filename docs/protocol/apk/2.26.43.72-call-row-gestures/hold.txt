@@ -1,0 +1,107 @@
+# APK-derived structural disassembly: LX/F5Z;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method onLongClick(ZL) flags=0x11 registers=7
+  # full signature: LX/F5Z;->onLongClick(Landroid/view/View;)Z
+  0000..0004 op=52 iget v0, v5, LX/F5Z;->$t:I
+  0004..000a op=2b packed-switch v0, payload@0x17c, cases=[0:@0x56, 1:@0x6c, 2:@0x8c, 3:@0x12c, 4:@0xe4], default@0xa
+  000a..000e op=54 iget-object v3, v5, LX/F5Z;->A00:Ljava/lang/Object;
+  000e..0012 op=1f check-cast v3, LX/DH4;
+  0012..0016 op=54 iget-object v0, v5, LX/F5Z;->A01:Ljava/lang/Object;
+  0016..001a op=1f check-cast v0, LX/1ZT;
+  001a..0020 op=6e invoke-virtual {v0}, LX/1ZT;->A0D()I
+  0020..0022 op=0a move-result v2
+  0022..0028 op=71 invoke-static {v2}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+  0028..002a op=0c move-result-object v1
+  002a..002c op=12 const/4 v0, #0xff (-1)
+  002c..0030 op=32 if-eq v2, v0, +0xa5
+  0030..0034 op=38 if-eqz v1, +0xa3
+  0034..003a op=6e invoke-virtual {v3, v2}, LX/Iod;->A0s(I)Ljava/lang/Object;
+  003a..003c op=0c move-result-object v0
+  003c..0040 op=1f check-cast v0, LX/18U;
+  0040..0044 op=54 iget-object v1, v0, LX/18U;->A0j:LX/1dW;
+  0044..0048 op=38 if-eqz v1, +0x99
+  0048..004c op=54 iget-object v0, v3, LX/DH4;->A02:Lkotlin/jvm/functions/Function1;
+  004c..0052 op=72 invoke-interface {v0, v1}, Lkotlin/jvm/functions/Function1;->invoke(Ljava/lang/Object;)Ljava/lang/Object;
+  0052..0054 op=12 const/4 v0, #0x1
+  0054..0056 op=0f return v0
+  0056..005a op=54 iget-object v0, v5, LX/F5Z;->A00:Ljava/lang/Object;
+  005a..005e op=1f check-cast v0, LX/Dl0;
+  005e..0062 op=54 iget-object v1, v5, LX/F5Z;->A01:Ljava/lang/Object;
+  0062..0066 op=1f check-cast v1, LX/Eob;
+  0066..006a op=54 iget-object v0, v0, LX/Dl0;->A09:LX/Fuu;
+  006a..006c op=28 goto +0xb
+  006c..0070 op=54 iget-object v0, v5, LX/F5Z;->A00:Ljava/lang/Object;
+  0070..0074 op=1f check-cast v0, LX/Dl3;
+  0074..0078 op=54 iget-object v1, v5, LX/F5Z;->A01:Ljava/lang/Object;
+  0078..007c op=1f check-cast v1, LX/Eob;
+  007c..0080 op=54 iget-object v0, v0, LX/Dl3;->A05:LX/Fuu;
+  0080..0084 op=38 if-eqz v0, +0x7b
+  0084..008a op=72 invoke-interface {v0, v1}, LX/Fuu;->C2p(LX/Eob;)V
+  008a..008c op=28 goto -0x1c
+  008c..0090 op=54 iget-object v4, v5, LX/F5Z;->A00:Ljava/lang/Object;
+  0090..0094 op=1f check-cast v4, LX/DlC;
+  0094..0098 op=54 iget-object v3, v5, LX/F5Z;->A01:Ljava/lang/Object;
+  0098..009c op=1f check-cast v3, LX/FCa;
+  009c..00a0 op=54 iget-object v1, v4, LX/DlC;->A0D:Lkotlin/jvm/functions/Function1;
+  00a0..00a4 op=54 iget-object v0, v3, LX/FCa;->A06:LX/DxN;
+  00a4..00aa op=71 invoke-static {v0, v1}, LX/2LD;->A1T(Ljava/lang/Object;Lkotlin/jvm/functions/Function1;)Z
+  00aa..00ac op=0a move-result v2
+  00ac..00b2 op=71 invoke-static {v4, v2}, LX/DlC;->A01(LX/DlC;Z)Z
+  00b2..00b4 op=0a move-result v0
+  00b4..00b6 op=12 const/4 v1, #0x1
+  00b6..00ba op=38 if-eqz v0, -0x32
+  00ba..00be op=54 iget-object v0, v4, LX/DlC;->A0C:Lkotlin/jvm/functions/Function0;
+  00be..00c4 op=71 invoke-static {v0}, LX/2LD;->A1V(Lkotlin/jvm/functions/Function0;)Z
+  00c4..00c6 op=0a move-result v0
+  00c6..00cc op=71 invoke-static {v3, v4, v2, v1, v0}, LX/DlC;->A00(LX/FCa;LX/DlC;ZZZ)V
+  00cc..00d0 op=54 iget-object v0, v4, LX/DlC;->A09:LX/00p;
+  00d0..00d6 op=71 invoke-static {v0}, LX/2L9;->A08(LX/00p;)Landroid/view/View;
+  00d6..00d8 op=0c move-result-object v0
+  00d8..00dc op=1f check-cast v0, Lcom/whatsapp/ui/coreui/components/SelectionCheckView;
+  00dc..00e2 op=6e invoke-virtual {v0, v2, v1}, Lcom/whatsapp/ui/coreui/components/SelectionCheckView;->A06(ZZ)V
+  00e2..00e4 op=28 goto -0x48
+  00e4..00e8 op=54 iget-object v1, v5, LX/F5Z;->A00:Ljava/lang/Object;
+  00e8..00ec op=1f check-cast v1, LX/DHf;
+  00ec..00f0 op=54 iget-object v0, v5, LX/F5Z;->A01:Ljava/lang/Object;
+  00f0..00f4 op=1f check-cast v0, LX/Dm2;
+  00f4..00f8 op=54 iget-object v2, v1, LX/DHf;->A00:LX/DmQ;
+  00f8..00fc op=38 if-eqz v2, -0x53
+  00fc..0100 op=54 iget-object v1, v0, LX/Dm2;->A08:LX/0DY;
+  0100..0106 op=71 invoke-static {v1}, LX/00l;->A05(Ljava/lang/Object;)V
+  0106..010a op=1f check-cast v2, Lcom/whatsapp/calling/ui/participantlist/viewmodel/ParticipantsListViewModelV2;
+  010a..010e op=1a const-string v0, "ParticipantsListViewModelV2/onParticipantLongPress "
+  010e..0114 op=71 invoke-static {v0, v1}, LX/2LA;->A1L(Ljava/lang/String;Ljava/lang/Object;)V
+  0114..011a op=71 invoke-static {v1}, LX/0Dn;->A0k(Lcom/whatsapp/infra/core/jid/Jid;)Z
+  011a..011c op=0a move-result v0
+  011c..0120 op=38 if-eqz v0, -0x65
+  0120..0124 op=54 iget-object v0, v2, Lcom/whatsapp/calling/ui/participantlist/viewmodel/ParticipantsListViewModelV2;->A0Q:LX/1ZA;
+  0124..012a op=6e invoke-virtual {v0, v1}, LX/07e;->A0D(Ljava/lang/Object;)V
+  012a..012c op=28 goto -0x6c
+  012c..0130 op=54 iget-object v3, v5, LX/F5Z;->A00:Ljava/lang/Object;
+  0130..0134 op=1f check-cast v3, LX/FCZ;
+  0134..0138 op=54 iget-object v2, v5, LX/F5Z;->A01:Ljava/lang/Object;
+  0138..013c op=1f check-cast v2, LX/DlB;
+  013c..0142 op=6e invoke-virtual {v6}, Landroid/view/View;->getParent()Landroid/view/ViewParent;
+  0142..0144 op=0c move-result-object v1
+  0144..0148 op=38 if-eqz v1, +0x6
+  0148..014a op=12 const/4 v0, #0x1
+  014a..0150 op=72 invoke-interface {v1, v0}, Landroid/view/ViewParent;->requestDisallowInterceptTouchEvent(Z)V
+  0150..0154 op=54 iget-object v0, v3, LX/FCZ;->A01:LX/0wj;
+  0154..015a op=6e invoke-virtual {v0}, LX/0wj;->A0A()LX/0DY;
+  015a..015c op=0c move-result-object v1
+  015c..0160 op=38 if-eqz v1, +0xd
+  0160..0164 op=54 iget-object v0, v2, LX/DlB;->A09:LX/0AW;
+  0164..016a op=72 invoke-interface {v0, v6, v1}, LX/0AW;->invoke(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+  016a..016c op=0c move-result-object v0
+  016c..0172 op=71 invoke-static {v0}, LX/2L6;->A1b(Ljava/lang/Object;)Z
+  0172..0174 op=0a move-result v0
+  0174..0176 op=0f return v0
+  0176..0178 op=12 const/4 v0, #0x0
+  0178..017a op=0f return v0
+  017a..017c op=00 nop
+  017c..0198 op=00 packed-switch-payload size=5
+  # exception table: 0 try range(s)
+.end method

@@ -1,0 +1,106 @@
+{
+  "activity": {
+    "class": "Lcom/whatsapp/calling/ui/callhistory/calllog/CallLogActivityV2;",
+    "file": "activity.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "onCreate",
+    "method_shorty": "VL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log/gestures.rs"
+    ]
+  },
+  "adapter": {
+    "class": "LX/DH2;",
+    "file": "adapter.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "<init>",
+    "method_shorty": "VLLLLLLLL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log/gestures.rs"
+    ]
+  },
+  "create": {
+    "class": "LX/DH2;",
+    "file": "create.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "Brc",
+    "method_shorty": "LLI",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log/gestures.rs"
+    ]
+  },
+  "hold": {
+    "class": "LX/Fn2;",
+    "file": "hold.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "invoke",
+    "method_shorty": "LL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log/gestures.rs"
+    ]
+  },
+  "make_hold": {
+    "class": "LX/DBb;",
+    "file": "make_hold.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A13",
+    "method_shorty": "LLI",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log/gestures.rs"
+    ]
+  },
+  "make_state": {
+    "class": "LX/DBc;",
+    "file": "make_state.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A1A",
+    "method_shorty": "LLI",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log/gestures.rs"
+    ]
+  },
+  "state": {
+    "class": "LX/Fmt;",
+    "file": "state.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "invoke",
+    "method_shorty": "L",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log/gestures.rs"
+    ]
+  },
+  "tap": {
+    "class": "LX/FnB;",
+    "file": "tap.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "invoke",
+    "method_shorty": "LLL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log/gestures.rs"
+    ]
+  }
+}

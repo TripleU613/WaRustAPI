@@ -1,0 +1,80 @@
+{
+  "apk_sha256": "887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e",
+  "include_exception_tables": true,
+  "include_register_flow": true,
+  "include_method_signatures": true,
+  "targets": {
+    "tap": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_log/gestures.rs"
+      ],
+      "anchors": [],
+      "method": "onClick",
+      "class": "LX/F5S;",
+      "method_shorty": "VL"
+    },
+    "hold": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_log/gestures.rs"
+      ],
+      "anchors": [],
+      "method": "onLongClick",
+      "class": "LX/F5Z;",
+      "method_shorty": "ZL"
+    },
+    "holder": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_log/gestures.rs"
+      ],
+      "anchors": [],
+      "method": "<init>",
+      "class": "LX/DlC;",
+      "method_shorty": "VLLLLL"
+    },
+    "restore": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_log/gestures.rs"
+      ],
+      "anchors": [],
+      "method": "run",
+      "class": "LX/FeY;",
+      "method_shorty": "V"
+    },
+    "boolean": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_log/gestures.rs"
+      ],
+      "anchors": [],
+      "method": "A1b",
+      "class": "LX/2L6;",
+      "method_shorty": "ZL"
+    },
+    "callback": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_log/gestures.rs"
+      ],
+      "anchors": [],
+      "method": "A1T",
+      "class": "LX/2LD;",
+      "method_shorty": "ZLL"
+    },
+    "clickable": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_log/gestures.rs"
+      ],
+      "anchors": [],
+      "method": "A1V",
+      "class": "LX/2LD;",
+      "method_shorty": "ZL"
+    },
+    "check": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_log/gestures.rs"
+      ],
+      "anchors": [],
+      "method": "A06",
+      "class": "Lcom/whatsapp/ui/coreui/components/SelectionCheckView;",
+      "method_shorty": "VZZ"
+    }
+  }
+}

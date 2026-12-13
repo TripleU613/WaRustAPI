@@ -1,4 +1,6 @@
 //! Private Android call log metadata, separate from local calling state.
+mod gestures;
+pub use gestures::{CallCheckTransition, CallGesture, CallGestureEffect};
 mod binding;
 pub use binding::{CallRowBackground, CallRowBinding, CallRowStyle, DurationPosition};
 mod items;

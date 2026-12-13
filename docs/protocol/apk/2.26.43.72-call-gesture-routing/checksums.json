@@ -1,0 +1,50 @@
+{
+  "activity.txt": {
+    "bytes": 29899,
+    "sha256": "2e9a5c2fb671e44860081a9519649ec19cb6efd67ab5a30007e221cc33fd4e71"
+  },
+  "adapter.txt": {
+    "bytes": 2329,
+    "sha256": "c35d92df06512e10870671a58fcfe4c44d5c8402d3224ad8a0906ff41c7bc3ed"
+  },
+  "create.txt": {
+    "bytes": 4067,
+    "sha256": "b4861311a26d55b8f77949442150c943207b49b70ee36fbde6b875a2d028c681"
+  },
+  "hold.txt": {
+    "bytes": 102506,
+    "sha256": "8fb10aa728a5928349cbfbee8e675f848ac9e080fa85130f4489e3c15642cfa0"
+  },
+  "inventory.json": {
+    "bytes": 2741,
+    "sha256": "362fcbfe5a062331bf8c4ee4c0eb6b616ee57b7a34d020c1a8b631aa9740a13a"
+  },
+  "make_hold.txt": {
+    "bytes": 605,
+    "sha256": "9fe32e53a2822f7718c04fd4615e2249174de80c5b815c356e4bea8af92d5332"
+  },
+  "make_state.txt": {
+    "bytes": 605,
+    "sha256": "fdd794c7fde9dc1069b7d72c2a3999571147fd38124a0d5ab2878822853317dc"
+  },
+  "manifest.json": {
+    "bytes": 1000,
+    "sha256": "af9eafff8b7060c2d4513d4adb98ec0d35c98c8b86dcf2b4ab47a31ae8fd25ef"
+  },
+  "state.txt": {
+    "bytes": 26628,
+    "sha256": "ee20709ff569d5d1cdc598376db66758cab58ababfc3d63e229959f53aa73eff"
+  },
+  "tap.txt": {
+    "bytes": 74892,
+    "sha256": "25cd920e998b3fe475f55ccedaf7a1c86e11d38b1f47f8720b7e0399fffb2592"
+  },
+  "targets.json": {
+    "bytes": 2806,
+    "sha256": "43aa021a00e55ccade8f221c91c9d9427ef9d6fdc23f78c9e8aa17dc5cde12fc"
+  },
+  "tokens.json": {
+    "bytes": 23020,
+    "sha256": "eb23b56ce46354e68e6c09f38d69e568e8c3a7c012bc02450e15454531cb002a"
+  }
+}
