@@ -1,0 +1,49 @@
+# APK-derived structural disassembly: LX/EeA;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A00(LJ) flags=0x1 registers=8
+  # full signature: LX/EeA;->A00(J)Ljava/util/ArrayList;
+  0000..0004 op=54 iget-object v0, v5, LX/EeA;->A00:LX/0Gs;
+  0004..000a op=6e invoke-virtual {v0}, LX/0Gs;->A07()LX/0aq;
+  000a..000c op=0c move-result-object v4
+  000c..0010 op=54 iget-object v3, v4, LX/0aq;->A02:LX/0KU;
+  0010..0014 op=62 sget-object v0, LX/1te;->A08:[I
+  0014..0018 op=1a const-string v2, "\n        SELECT \n          _id,\n          message_poll_option_id\n        FROM\n          message_add_on_poll_vote_selected_option\n        WHERE\n          message_add_on_row_id = ?\n      "
+  0018..001e op=71 invoke-static {v6, v7}, Ljava/lang/Long;->toString(J)Ljava/lang/String;
+  001e..0020 op=0c move-result-object v0
+  0020..0026 op=71 invoke-static {v0}, LX/1Xl;->A1b(Ljava/lang/Object;)[Ljava/lang/String;
+  0026..0028 op=0c move-result-object v1
+  0028..002c op=1a const-string v0, "GET_MESSAGE_ADD_ON_POLL_VOTE_SELECTED_OPTION_SQL"
+  002c..0032 op=6e invoke-virtual {v3, v2, v0, v1}, LX/0KU;->A0A(Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;)Landroid/database/Cursor;
+  0032..0034 op=0c move-result-object v3
+  0034..003a op=71 invoke-static {}, LX/1Xl;->A18()Ljava/util/ArrayList;
+  003a..003c op=0c move-result-object v2
+  003c..0042 op=72 invoke-interface {v3}, Landroid/database/Cursor;->moveToFirst()Z
+  0042..0044 op=0a move-result v0
+  0044..0048 op=38 if-eqz v0, +0x11
+  0048..004c op=1a const-string v0, "message_poll_option_id"
+  004c..0052 op=72 invoke-interface {v3, v0}, Landroid/database/Cursor;->getColumnIndexOrThrow(Ljava/lang/String;)I
+  0052..0054 op=0a move-result v1
+  0054..005a op=71 invoke-static {v3, v2, v1}, LX/DBg;->A0q(Landroid/database/Cursor;Ljava/util/AbstractCollection;I)V
+  005a..0060 op=72 invoke-interface {v3}, Landroid/database/Cursor;->moveToNext()Z
+  0060..0062 op=0a move-result v0
+  0062..0066 op=39 if-nez v0, -0x7
+  0066..006c op=72 invoke-interface {v3}, Landroid/database/Cursor;->close()V
+  006c..0072 op=6e invoke-virtual {v4}, LX/0aq;->close()V
+  0072..0074 op=11 return-object v2
+  0074..0076 op=0d move-exception v1
+  0076..007a op=38 if-eqz v3, +0xa
+  007a..0080 op=72 invoke-interface {v3}, Landroid/database/Cursor;->close()V
+  0080..0082 op=28 goto +0x5
+  0082..0084 op=0d move-exception v0
+  0084..008a op=71 invoke-static {v1, v0}, LX/Oy7;->A00(Ljava/lang/Throwable;Ljava/lang/Throwable;)V
+  008a..008c op=27 throw v1
+  008c..008e op=0d move-exception v1
+  008e..0094 op=6e invoke-virtual {v4}, LX/0aq;->close()V
+  0094..0096 op=27 throw v1
+  0096..0098 op=0d move-exception v0
+  0098..009e op=71 invoke-static {v1, v0}, LX/Oy7;->A00(Ljava/lang/Throwable;Ljava/lang/Throwable;)V
+  009e..00a0 op=27 throw v1
+.end method

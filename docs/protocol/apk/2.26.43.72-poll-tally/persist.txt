@@ -1,0 +1,87 @@
+# APK-derived structural disassembly: LX/16P;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A0C(VL) flags=0x11 registers=19
+  # full signature: LX/16P;->A0C(LX/18c;)V
+  0000..0002 op=12 const/4 v10, #0x0
+  0002..0006 op=13 const/16 v2, #0x4e3
+  0006..000a op=08 move-object/from16 v1, v17
+  000a..000e op=54 iget-object v0, v1, LX/16P;->A04:LX/05a;
+  000e..0012 op=54 iget-object v0, v0, LX/05a;->A00:LX/00x;
+  0012..0018 op=72 invoke-interface {v0}, LX/00x;->get()Ljava/lang/Object;
+  0018..001a op=0c move-result-object v0
+  001a..001e op=1f check-cast v0, LX/00X;
+  001e..0024 op=6e invoke-virtual {v0}, LX/00X;->A01()LX/00Y;
+  0024..0026 op=0c move-result-object v0
+  0026..002c op=71 invoke-static {v0, v2}, LX/09H;->A00(LX/00Y;I)LX/05a;
+  002c..002e op=0c move-result-object v7
+  002e..0032 op=54 iget-object v0, v1, LX/16P;->A05:LX/0Gs;
+  0032..0038 op=6e invoke-virtual {v0}, LX/0Gs;->A08()LX/0aq;
+  0038..003a op=0c move-result-object v4
+  003a..0040 op=6e invoke-virtual {v4}, LX/0aq;->A00()LX/1hk;
+  0040..0042 op=0c move-result-object v5
+  0042..0046 op=08 move-object/from16 v0, v18
+  0046..004a op=54 iget-object v0, v0, LX/18c;->A0A:Lcom/google/common/collect/ImmutableList;
+  004a..0050 op=71 invoke-static {v0}, LX/00l;->A05(Ljava/lang/Object;)V
+  0050..0056 op=6e invoke-virtual {v0}, Ljava/util/AbstractCollection;->iterator()Ljava/util/Iterator;
+  0056..0058 op=0c move-result-object v9
+  0058..005e op=72 invoke-interface {v9}, Ljava/util/Iterator;->hasNext()Z
+  005e..0060 op=0a move-result v0
+  0060..0064 op=38 if-eqz v0, +0x58
+  0064..006a op=72 invoke-interface {v9}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+  006a..006c op=0c move-result-object v2
+  006c..0070 op=1f check-cast v2, LX/F1C;
+  0070..0072 op=12 const/4 v6, #0x1
+  0072..0076 op=22 new-instance v12, Landroid/content/ContentValues;
+  0076..007c op=70 invoke-direct {v12, v6}, Landroid/content/ContentValues;-><init>(I)V
+  007c..0082 op=1b const-string/jumbo v1, "vote_total"
+  0082..0086 op=52 iget v0, v2, LX/F1C;->A00:I
+  0086..008c op=71 invoke-static {v0}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+  008c..008e op=0c move-result-object v0
+  008e..0094 op=6e invoke-virtual {v12, v1, v0}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/Integer;)V
+  0094..0098 op=54 iget-object v11, v4, LX/0aq;->A02:LX/0KU;
+  0098..009c op=1a const-string v13, "message_poll_option"
+  009c..00a0 op=1a const-string v14, "_id = ?"
+  00a0..00a4 op=53 iget-wide v0, v2, LX/F1C;->A01:J
+  00a4..00aa op=71 invoke-static {v0, v1}, Ljava/lang/String;->valueOf(J)Ljava/lang/String;
+  00aa..00ac op=0c move-result-object v1
+  00ac..00b0 op=23 new-array v0, v6, [Ljava/lang/String;
+  00b0..00b4 op=4d aput-object v1, v0, v10
+  00b4..00b8 op=1a const-string v15, "PollMessageStore/MESSAGE_POLL_OPTION_UPDATE_VOTE_TOTAL"
+  00b8..00bc op=08 move-object/from16 v16, v0
+  00bc..00c2 op=74 invoke-virtual/range {v11..v16}, LX/0KU;->A02(Landroid/content/ContentValues;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;)I
+  00c2..00c4 op=0a move-result v8
+  00c4..00c8 op=32 if-eq v8, v6, -0x36
+  00c8..00cc op=1a const-string v0, "PollMessageStore/updatePollOptionVoteTotals the row was not updated"
+  00cc..00d2 op=71 invoke-static {v0}, Lcom/whatsapp/infra/logging/Log;->e(Ljava/lang/String;)V
+  00d2..00d6 op=54 iget-object v0, v7, LX/05a;->A00:LX/00x;
+  00d6..00dc op=72 invoke-interface {v0}, LX/00x;->get()Ljava/lang/Object;
+  00dc..00de op=0c move-result-object v3
+  00de..00e2 op=1f check-cast v3, LX/0GO;
+  00e2..00e6 op=1a const-string v2, "PollMessageStore/updatePollOptionVoteTotals"
+  00e6..00ea op=22 new-instance v1, Ljava/lang/StringBuilder;
+  00ea..00f0 op=70 invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
+  00f0..00f4 op=1a const-string v0, "count="
+  00f4..00fa op=6e invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  00fa..0100 op=6e invoke-virtual {v1, v8}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+  0100..0106 op=6e invoke-virtual {v1}, Ljava/lang/Object;->toString()Ljava/lang/String;
+  0106..0108 op=0c move-result-object v0
+  0108..010e op=6e invoke-virtual {v3, v2, v0, v6}, LX/0B0;->A0g(Ljava/lang/String;Ljava/lang/String;Z)V
+  010e..0110 op=28 goto -0x5b
+  0110..0116 op=6e invoke-virtual {v5}, LX/1hk;->A00()V
+  0116..011c op=6e invoke-virtual {v5}, LX/1hk;->close()V
+  011c..0122 op=6e invoke-virtual {v4}, LX/0aq;->close()V
+  0122..0124 op=0e return-void
+  0124..0126 op=0d move-exception v1
+  0126..0128 op=27 throw v1
+  0128..012a op=0d move-exception v0
+  012a..0130 op=71 invoke-static {v5, v1}, LX/08N;->A00(Ljava/io/Closeable;Ljava/lang/Throwable;)V
+  0130..0132 op=27 throw v0
+  0132..0134 op=0d move-exception v1
+  0134..0136 op=27 throw v1
+  0136..0138 op=0d move-exception v0
+  0138..013e op=71 invoke-static {v4, v1}, LX/08N;->A00(Ljava/io/Closeable;Ljava/lang/Throwable;)V
+  013e..0140 op=27 throw v0
+.end method

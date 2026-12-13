@@ -227,3 +227,35 @@ extensions qualify. This reuses existing authenticated vote processing.
 Late or undated votes follow unsupported projection. Outbound voting,
 own-device copies, option additions and image associations are unchanged.
 **Unknown.** Native missing-time fallback, feature rollout and live results.
+
+## Direct ballot totals
+
+**Confirmed** in Android 2.26.43.72. [0ft.A04](apk/2.26.43.72-poll-ballots/vote-order.txt)
+0056..0066 loads a previous vote by sender and parent. 00da..0100 rejects
+strictly older sender timestamps. A separate adjustment branch at 00b2..00da
+can advance an older timestamp for the 02X.A0C operation.
+0592..05c2 writes DwT.A00 as sender_timestamp and invokes
+[EeA.A01](apk/2.26.43.72-poll-ballots/vote-write.txt). At 0014..0084
+it deletes previous selections by message_add_on_row_id before inserting
+each selected option ID. An empty list therefore clears the ballot.
+[EeA.A00](apk/2.26.43.72-poll-ballots/vote-read.txt) reads the saved IDs.
+
+[0ft.A03](apk/2.26.43.72-poll-tally/tally.txt) 00b0..00fc adjusts counts by
+set differences in one branch. At 0136..0186 the recount branch tests
+membership for each ballot. Repeated IDs count once per ballot.
+[16P.A0C](apk/2.26.43.72-poll-tally/persist.txt) 007c..0086 uses F1C.A00
+for vote_total.
+
+**Offline Rust implementation.** DirectPollTally::read looks up the account
+generation, chat, parent direction and ID. Authenticated peer votes and
+synchronized own votes occupy separate encrypted slots. Each slot keeps the
+sender timestamp from field 4, including on withdrawal. The store accepts
+equal times in publication order. Counts use distinct resolved labels within
+each ballot. Unknown hashes preserve the prior complete ballot. The update
+and journal event share the same transaction. No network action is taken.
+
+**Inferred** the ordinary timestamp comparison applies to these received
+events. The special adjustment branch is not applied. **Unknown** live
+ordering, pending hash reconciliation, group counts and historical completeness.
+These counts cover observed votes only. Sending a local vote by itself does
+not populate a synchronized ballot.

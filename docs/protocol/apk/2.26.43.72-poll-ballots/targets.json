@@ -1,0 +1,35 @@
+{
+  "vote-order": {
+    "class": "LX/0ft;",
+    "file": "vote-order.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A04",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/store/poll/ballots.rs"
+    ]
+  },
+  "vote-read": {
+    "class": "LX/EeA;",
+    "file": "vote-read.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A00",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/store/poll/ballots.rs"
+    ]
+  },
+  "vote-write": {
+    "class": "LX/EeA;",
+    "file": "vote-write.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A01",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/store/poll/ballots.rs"
+    ]
+  }
+}

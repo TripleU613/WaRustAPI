@@ -1,3 +1,5 @@
+**Direct poll totals (2026-12-13, offline).** Locally observed peer and own-device ballots now retain the latest complete selections and support withdrawals. [Evidence](docs/protocol/poll-votes.md#direct-ballot-totals)
+
 **Automatic inbox poll rows (2026-12-13, offline).** Eligible direct and group proposals now create and update encrypted poll rows in the journal transaction. IDs are local. Own copies, historical reconstruction and ballot totals remain separate. [Evidence](docs/protocol/poll-add.md#automatic-inbox-poll-rows)
 
 **Incoming poll transactions (2026-12-13, offline).** A retained proposal can now update a seeded poll, selected and delivered vote references, child modes and chat previews atomically. For manually seeded checkpoints the caller supplies row mappings. [Evidence](docs/protocol/poll-add.md#incoming-option-transaction)

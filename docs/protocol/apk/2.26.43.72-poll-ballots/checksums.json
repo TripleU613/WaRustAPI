@@ -1,0 +1,30 @@
+{
+  "inventory.json": {
+    "bytes": 2741,
+    "sha256": "362fcbfe5a062331bf8c4ee4c0eb6b616ee57b7a34d020c1a8b631aa9740a13a"
+  },
+  "manifest.json": {
+    "bytes": 1000,
+    "sha256": "af9eafff8b7060c2d4513d4adb98ec0d35c98c8b86dcf2b4ab47a31ae8fd25ef"
+  },
+  "targets.json": {
+    "bytes": 832,
+    "sha256": "8c238c7ac492d80654f734678199e59832a509dca6db84a6fbe3d4ff77bbf70e"
+  },
+  "tokens.json": {
+    "bytes": 23020,
+    "sha256": "eb23b56ce46354e68e6c09f38d69e568e8c3a7c012bc02450e15454531cb002a"
+  },
+  "vote-order.txt": {
+    "bytes": 30359,
+    "sha256": "b7501eb8150e8e667f87b7a2678a730989d0c9df5b1fb8c3a172e15d7975e85b"
+  },
+  "vote-read.txt": {
+    "bytes": 3000,
+    "sha256": "8803fe1be15ec17b3b492346cdb1c98b1424420d09a6ec8b84e812a8223964fb"
+  },
+  "vote-write.txt": {
+    "bytes": 2906,
+    "sha256": "27071665077c3f659ecd52cc50dd729608f117b52a16a2fa73d579586002a653"
+  }
+}

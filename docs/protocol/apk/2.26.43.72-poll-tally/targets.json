@@ -1,0 +1,24 @@
+{
+  "persist": {
+    "class": "LX/16P;",
+    "file": "persist.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0C",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/store/poll/ballots.rs"
+    ]
+  },
+  "tally": {
+    "class": "LX/0ft;",
+    "file": "tally.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A03",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/store/poll/ballots.rs"
+    ]
+  }
+}

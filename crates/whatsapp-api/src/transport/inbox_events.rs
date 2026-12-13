@@ -2182,6 +2182,7 @@ pub(super) fn publish(
             return Ok(false);
         }
     }
+    crate::store::poll::DirectPollTally::record(tx, &projected, payload, false)?;
     let envelope = tx.append_event(projected)?;
     if let Some(parent) = proposal_parent.flatten() {
         crate::store::poll::PollCheckpoint::accept_inbox(tx, &envelope, &parent)?;
@@ -3717,6 +3718,7 @@ mod tests {
                             )
                         })
                         .unwrap();
+                    let own_vote = event.clone();
                     if matches!(case, "good" | "empty" | "remote_other") {
                         let Some(SyncEvent::MessageUpdated(update)) = event else {
                             panic!("{peer}/{owns_parent}/{case}: update missing")
@@ -3731,6 +3733,25 @@ mod tests {
                     }
                     assert_eq!(snapshot(), before);
                     assert_eq!(store.journal_head().unwrap(), head);
+                    if let Some(event) = own_vote {
+                        use crate::store::poll::DirectPollTally;
+                        store
+                            .write(|tx| DirectPollTally::record(tx, &event, &payload, true))
+                            .unwrap();
+                        let tally = store
+                            .read(|tx| {
+                                DirectPollTally::read(
+                                    tx,
+                                    &target.key.chat,
+                                    direction,
+                                    &target.key.id,
+                                )
+                            })
+                            .unwrap()
+                            .unwrap();
+                        assert_eq!(tally.voters, usize::from(case != "empty"));
+                        assert_eq!(tally.counts.get("a").copied().unwrap_or(0), tally.voters);
+                    }
                 }
             }
         }
@@ -5028,6 +5049,70 @@ mod tests {
             events.last().unwrap().event,
             SyncEvent::UnsupportedMessage(_)
         ));
+        use crate::store::poll::DirectPollTally;
+        let id = MessageId::new("OURPOLL").unwrap();
+        let tally = |db: &ProtocolStore| {
+            db.read(|tx| DirectPollTally::read(tx, &target.key.chat, Direction::Outgoing, &id))
+                .unwrap()
+                .unwrap()
+        };
+        assert_eq!(tally(&store).counts["No"], 1);
+        let cast = |tx: &mut WriteTx<'_>, n: u8, ms: i64, names: &[String]| -> Result<bool> {
+            let encrypted = super::super::polls::encrypt_vote(
+                &[9; 32], "OURPOLL", &our_pn, &voter, names, [n; 12],
+            )?;
+            let body = super::super::polls::vote_payload(&our_pn, &target, encrypted, ms);
+            let node = Node::new("message")
+                .attr("from", voter.clone())
+                .attr("id", format!("VOTE{n}"))
+                .attr("t", "456");
+            publish(
+                tx,
+                format!("received:{voter}:VOTE{n}").as_bytes(),
+                &node,
+                &body,
+            )
+        };
+        let aborted: Result<()> = store.write(|tx| {
+            assert!(cast(tx, 3, 8, &options[..1])?);
+            Err(Error::Cancelled)
+        });
+        assert!(aborted.is_err());
+        assert_eq!(tally(&store).counts["No"], 1);
+        store.write(|tx| cast(tx, 3, 8, &options[..1])).unwrap();
+        store.write(|tx| cast(tx, 4, 7, &[])).unwrap();
+        store
+            .write(|tx| cast(tx, 5, 9, &["unknown".into()]))
+            .unwrap();
+        let latest = tally(&store);
+        assert_eq!(latest.voters, 1);
+        assert_eq!(latest.counts.len(), 1);
+        assert_eq!(latest.counts["Yes"], 1);
+        assert_eq!(format!("{latest:?}"), "DirectPollTally([redacted])");
+        store
+            .write(|tx| cast(tx, 6, 8, &["No".into(), "No".into()]))
+            .unwrap();
+        assert_eq!(tally(&store).counts["No"], 1);
+        assert!(
+            store
+                .read(|tx| DirectPollTally::read(tx, &target.key.chat, Direction::Incoming, &id))
+                .unwrap()
+                .is_none()
+        );
+        drop(store);
+        let store = ProtocolStore::open(OpenOptions {
+            path: dir.path().join("polls.redb"),
+            account_id: AccountId::new("test").unwrap(),
+            key_source: std::sync::Arc::new(StaticKeySource::new(MasterKey::from_bytes([3; 32]))),
+            create: false,
+        })
+        .unwrap();
+        assert_eq!(tally(&store).counts["No"], 1);
+        store.write(|tx| cast(tx, 7, 10, &[])).unwrap();
+        assert_eq!(tally(&store).voters, 0);
+        assert!(tally(&store).counts.is_empty());
+        store.write(|tx| cast(tx, 8, 9, &options)).unwrap();
+        assert_eq!(tally(&store).voters, 0);
     }
     #[test]
     fn event_and_marker_rollback_together_and_survive_restart_once() {
