@@ -200,3 +200,81 @@ fn revision_cli_redacts_content_and_never_acknowledges_or_restores_a_deletion() 
     drop(s);
     assert_eq!(inspect(at.0), serde_json::Value::Null);
 }
+
+#[test]
+fn recent_status_cli_keeps_the_original_page_boundary_after_clear() {
+    use whatsapp_api::model::ids::{DeviceAddress, EventCursor};
+    let dir = tempfile::tempdir().unwrap();
+    let path = dir.path().join("recent.redb");
+    let open = |create| {
+        ProtocolStore::open(OpenOptions {
+            path: path.clone(),
+            create,
+            account_id: AccountId::new("fixture").unwrap(),
+            key_source: std::sync::Arc::new(StaticKeySource::new(MasterKey::from_bytes([46; 32]))),
+        })
+        .unwrap()
+    };
+    let store = open(true);
+    let mut post = parent();
+    post.key.sender = Some(DeviceAddress::from_jid(post.key.chat.jid()).unwrap());
+    post.key.chat = ChatId::from_jid(&Jid::parse("status@broadcast").unwrap()).unwrap();
+    post.server_timestamp = Some(Timestamp::now());
+    store
+        .append_event(SyncEvent::NewMessage(post.clone()))
+        .unwrap();
+    store
+        .append_event(SyncEvent::ChatCleared {
+            chat: post.key.chat.clone(),
+            cleared_at: Timestamp::now(),
+        })
+        .unwrap();
+    post.key.id = MessageId::new("AFTER").unwrap();
+    post.content = text("after clear");
+    let head = store
+        .append_event(SyncEvent::NewMessage(post.clone()))
+        .unwrap()
+        .cursor;
+    drop(store);
+    let read = |limit: &str| {
+        let output = std::process::Command::new(env!("CARGO_BIN_EXE_whatsapp-cli"))
+            .env_remove("WHATSAPP_API_PROFILE")
+            .args([
+                "--store",
+                path.to_str().unwrap(),
+                "--account",
+                "fixture",
+                "--key-env",
+                "WA_STATUS_VIEW_TEST",
+                "events",
+                "--recent-statuses",
+                "--limit",
+                limit,
+                "--json",
+            ])
+            .env("WA_STATUS_VIEW_TEST", hex::encode([46; 32]))
+            .output()
+            .unwrap();
+        assert!(output.status.success());
+        let diagnostics = String::from_utf8(output.stderr).unwrap();
+        assert!(!diagnostics.contains("after clear"));
+        (
+            serde_json::from_slice::<Vec<Message>>(&output.stdout).unwrap(),
+            diagnostics,
+        )
+    };
+    let (empty, info) = read("1");
+    assert!(empty.is_empty());
+    assert!(info.contains("1 events after cursor 0; has_more=true"));
+    let (visible, info) = read("3");
+    assert_eq!(visible, [post]);
+    assert!(info.contains("3 events after cursor 0; has_more=false"));
+    let store = open(false);
+    assert_eq!(store.journal_head().unwrap(), head);
+    assert_eq!(
+        store
+            .consumer_cursor(&ConsumerId::new("cli").unwrap())
+            .unwrap(),
+        EventCursor::START
+    );
+}

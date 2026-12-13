@@ -292,6 +292,92 @@ mod tests {
             .unwrap();
     }
     #[test]
+    fn recent_page_checks_retained_identity_poster_scope_and_later_clears() {
+        use crate::transport::{inbox_events::event, status_receipts::recent_status_page};
+        let dir = tempfile::tempdir().unwrap();
+        let store = open_store(dir.path(), true);
+        let reader = ConsumerId::new("status-view").unwrap();
+        let now = Timestamp(124000);
+        let post = |actor: &str| {
+            event(
+                b"fixture",
+                &group_node()
+                    .attr("from", "status@broadcast")
+                    .attr("participant", actor),
+                b"\x0a\x04test",
+            )
+        };
+        let original = store
+            .append_event(post("15555550100@s.whatsapp.net"))
+            .unwrap();
+        let SyncEvent::NewMessage(first) = &original.event else {
+            panic!()
+        };
+        let second = store
+            .append_event(post("15555550101@s.whatsapp.net"))
+            .unwrap();
+        let SyncEvent::NewMessage(other) = &second.event else {
+            panic!()
+        };
+        let page = |limit| {
+            store
+                .read(|tx| recent_status_page(tx, &reader, EventCursor::START, limit, now))
+                .unwrap()
+        };
+        assert_eq!(page(2).messages.len(), 2);
+        let mut forged = original.clone();
+        forged.event = second.event.clone();
+        assert!(
+            store
+                .read(|tx| Ok(recent_status(tx, &forged, now)?.is_none()))
+                .unwrap()
+        );
+        let mut different = first.key.clone();
+        different.direction = Direction::Outgoing;
+        store
+            .write(|tx| {
+                for _ in 0..65 {
+                    tx.append_event(SyncEvent::MessageDeleted(different.clone()))?;
+                }
+                Ok(())
+            })
+            .unwrap();
+        let snapshot = store.read_snapshot().unwrap();
+        let mut removed = first.key.clone();
+        removed.sender = Some(
+            DeviceAddress::from_jid(&Jid::parse("15555550100:2@s.whatsapp.net").unwrap()).unwrap(),
+        );
+        store
+            .append_event(SyncEvent::MessageDeleted(removed))
+            .unwrap();
+        assert!(recent_status(&snapshot, &original, now).unwrap().is_some());
+        drop(snapshot);
+        let result = page(1);
+        assert_eq!((result.scanned, result.has_more), (1, true));
+        assert!(result.messages.is_empty());
+        assert_eq!(page(2).messages.as_slice(), std::slice::from_ref(other));
+        assert!(
+            store
+                .read(|tx| Ok(recent_status(tx, &original, now)?.is_none()))
+                .unwrap()
+        );
+        store
+            .append_event(SyncEvent::ChatCleared {
+                chat: first.key.chat.clone(),
+                cleared_at: now,
+            })
+            .unwrap();
+        store
+            .append_event(post("15555550102@s.whatsapp.net"))
+            .unwrap();
+        assert!(page(2).messages.is_empty());
+        assert_eq!(page(100).messages.len(), 1);
+        assert_eq!(store.consumer_cursor(&reader).unwrap(), EventCursor::START);
+        store.write(|tx| tx.bump_generation()).unwrap();
+        assert!(page(100).messages.is_empty());
+    }
+
+    #[test]
     fn status_revoke_is_atomic_poster_bound_and_cross_page() {
         let dir = tempfile::tempdir().unwrap();
         let open = |create| open_store(dir.path(), create);

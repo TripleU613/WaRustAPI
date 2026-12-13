@@ -24,22 +24,83 @@ pub(super) fn revoked_key(event: crate::model::ids::EventId) -> Vec<u8> {
     format!("status-revoked:{}", hex::encode(event.0)).into_bytes()
 }
 
-/// Select a recent incoming post unless a committed poster revocation exists,
-/// including updates outside the caller's journal page.
+/// A filtered page with counts from the original unfiltered journal range.
+/// Messages contain private data. No acknowledgement is made.
+pub struct RecentStatusPage {
+    /// Currently visible messages in original journal order.
+    pub messages: Vec<crate::model::message::Message>,
+    /// Number of events examined within the requested page.
+    pub scanned: usize,
+    /// Whether more events follow the unfiltered page.
+    pub has_more: bool,
+}
+
+impl std::fmt::Debug for RecentStatusPage {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str("RecentStatusPage([redacted])")
+    }
+}
+
+fn eligible(
+    tx: &crate::store::ReadTx<'_>,
+    event: &crate::sync::EventEnvelope,
+    message: &crate::model::message::Message,
+    now: Timestamp,
+) -> Result<bool> {
+    Ok(message.is_recent_status(now)
+        && !tx
+            .get_json::<bool>(Table::Checkpoints, &revoked_key(event.event_id), 1)?
+            .unwrap_or(false))
+}
+
+/// Read one page of recent posts and their later removals in a single snapshot.
+/// The page limit applies before filtering. No receipts or consumer writes.
+pub fn recent_status_page(
+    tx: &crate::store::ReadTx<'_>,
+    reader: &crate::store::ConsumerId,
+    after: crate::model::ids::EventCursor,
+    limit: u32,
+    now: Timestamp,
+) -> Result<RecentStatusPage> {
+    let (batch, scanned) = tx.display_page(reader, after, limit, |event, message| {
+        eligible(tx, event, message, now)
+    })?;
+    let messages = batch
+        .events
+        .into_iter()
+        .filter_map(|row| match row.event {
+            crate::sync::SyncEvent::NewMessage(message) => Some(message),
+            _ => None,
+        })
+        .collect();
+    Ok(RecentStatusPage {
+        messages,
+        scanned,
+        has_more: batch.has_more,
+    })
+}
+
+/// Check a caller's event against its retained original and later removals.
+/// An expired journal cursor propagates the store error.
 pub fn recent_status<'a>(
     tx: &crate::store::ReadTx<'_>,
     event: &'a crate::sync::EventEnvelope,
     now: Timestamp,
 ) -> Result<Option<&'a crate::model::message::Message>> {
-    if let crate::sync::SyncEvent::NewMessage(message) = &event.event
-        && message.is_recent_status(now)
-        && !tx
-            .get_json::<bool>(Table::Checkpoints, &revoked_key(event.event_id), 1)?
-            .unwrap_or(false)
-    {
-        return Ok(Some(message));
-    }
-    Ok(None)
+    use crate::{model::ids::EventCursor, store::ConsumerId, sync::SyncEvent};
+    let SyncEvent::NewMessage(message) = &event.event else {
+        return Ok(None);
+    };
+    let Some(before) = event.cursor.0.checked_sub(1) else {
+        return Ok(None);
+    };
+    let (batch, _) = tx.display_page(
+        &ConsumerId::new("recent-status")?,
+        EventCursor(before),
+        1,
+        |row, saved| Ok(row == event && eligible(tx, row, saved, now)?),
+    )?;
+    Ok((!batch.events.is_empty()).then_some(message))
 }
 
 const PREFIX: &str = "status-receipt:";

@@ -74,21 +74,19 @@ impl CallHistoryView {
         after: EventCursor,
         limit: u32,
     ) -> Result<Vec<CallHistoryRow>> {
-        if limit == 0 {
-            return Err(Error::invalid("limit", "must be positive"));
-        }
+        let (page, _) = tx.display_page(consumer, after, limit, |_, message| {
+            let ordinary = matches!(message.content, MessageContent::CallLog(_));
+            Ok(match self {
+                Self::Quotes => !ordinary && message.quoted_call.is_some(),
+                Self::Matched | Self::Candidates => ordinary,
+            })
+        })?;
         let mut rows = Vec::new();
-        for event in tx.read_events(consumer, after, limit)?.events {
-            if event.account_generation != tx.generation()
-                || event.account_id != *tx.store.account_id()
-            {
-                continue;
-            }
+        for event in page.events {
             let SyncEvent::NewMessage(message) = event.event else {
                 continue;
             };
             let candidate = match self {
-                Self::Quotes if matches!(message.content, MessageContent::CallLog(_)) => continue,
                 Self::Quotes => CallHistoryRow::reconcile(&message, None),
                 Self::Matched | Self::Candidates => CallHistoryRow::from_message(&message, None),
             };

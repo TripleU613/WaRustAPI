@@ -3317,20 +3317,24 @@ async fn run(cli: Cli) -> Result<(), Error> {
                 }
                 return Ok(());
             }
-            let batch = engine.next_batch(after, *limit).await?;
             if *recent_statuses {
                 use whatsapp_api::model::time::Timestamp;
-                let local = Timestamp::now();
-                let tx = c.store().read_snapshot()?;
-                let now = Timestamp(whatsapp_api::transport::clock::status_now(&tx, local.0)?);
-                let mut rows = Vec::new();
-                for event in &batch.events {
-                    if let Some(message) =
-                        whatsapp_api::transport::status_receipts::recent_status(&tx, event, now)?
-                    {
-                        rows.push(message);
-                    }
-                }
+                let limit = *limit;
+                let page = c
+                    .store()
+                    .run_blocking(move |s| {
+                        s.read(|tx| {
+                            let now = Timestamp(whatsapp_api::transport::clock::status_now(
+                                tx,
+                                Timestamp::now().0,
+                            )?);
+                            whatsapp_api::transport::status_receipts::recent_status_page(
+                                tx, &consumer, after, limit, now,
+                            )
+                        })
+                    })
+                    .await?;
+                let rows = page.messages;
                 if cli.json {
                     println!(
                         "{}",
@@ -3342,7 +3346,16 @@ async fn run(cli: Cli) -> Result<(), Error> {
                 } else {
                     println!("Recent status broadcasts: {}", rows.len());
                 }
-            } else if *summary && cli.json {
+                eprintln!(
+                    "{} events after cursor {}; has_more={}",
+                    page.scanned, after.0, page.has_more
+                );
+                drop(engine);
+                c.shutdown().await;
+                return Ok(());
+            }
+            let batch = engine.next_batch(after, *limit).await?;
+            if *summary && cli.json {
                 println!(
                     "{}",
                     serde_json::to_string_pretty(&events_summary(&consumer, after, &batch))

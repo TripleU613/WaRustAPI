@@ -395,3 +395,19 @@ scalars and unknown outcomes or types to avoid asserting a different call
 result. Tests cover direct previews and prior replies with explicit zeros.
 **Unknown** whether Android retains the same subset. This does not place
 a call or change local history.
+
+## Current call views
+
+**Confirmed static, Android 2.26.43.72.** [FPs.CR7](#encrypted-history)
+distinguishes ordinary reports and saved local matches. The following
+visibility rules are local policy.
+
+**Offline.** Candidates, quoted call snapshots and matched summaries
+share the [current journal display](status-context.md#current-journal-display)
+filter. A later chat clear, deletion, revocation or edit hides the
+original source message even beyond the requested page. For quotes this
+is the message containing the snapshot. Incoming group removals match
+the author across devices. The filter also excludes view-once sources
+and older account generations. It changes neither the local history row
+nor the journal. No additional reports fill a filtered page. Handset
+behavior and independent expiration of call snapshots remain unknown.

@@ -456,6 +456,36 @@ mod tests {
         assert!(!db.write(|tx| prior.key.delete_local(tx)).unwrap());
         assert!(read(&db, Matched).is_empty());
         db.write(|tx| prior.save_local(tx)).unwrap();
+        // Later events fall outside both original page limits. Withhold
+        // removed reports without erasing independently stored local calls.
+        let source = db.read_events(&consumer, EventCursor::START, 2).unwrap();
+        let SyncEvent::NewMessage(report) = &source.events[0].event else {
+            panic!()
+        };
+        let SyncEvent::NewMessage(quote) = &source.events[1].event else {
+            panic!()
+        };
+        db.append_event(SyncEvent::MessageDeleted(quote.key.clone()))
+            .unwrap();
+        assert!(read(&db, Quotes).is_empty());
+        assert_eq!(read(&db, Matched).len(), 1);
+        db.append_event(SyncEvent::ChatCleared {
+            chat: report.key.chat.clone(),
+            cleared_at: crate::model::time::Timestamp(999),
+        })
+        .unwrap();
+        assert!(read(&db, Candidates).is_empty());
+        assert!(read(&db, Matched).is_empty());
+        assert!(
+            db.read(|tx| MatchedCallSummary::read(tx, &consumer, EventCursor::START, 1))
+                .unwrap()
+                .is_empty()
+        );
+        assert_eq!(
+            db.read(|tx| prior.key.read_local(tx)).unwrap(),
+            Some(prior.clone())
+        );
+        assert_eq!(db.consumer_cursor(&consumer).unwrap(), EventCursor::START);
         db.write(|tx| tx.bump_generation()).unwrap();
         assert!(read(&db, Candidates).is_empty());
         assert!(read(&db, Quotes).is_empty());

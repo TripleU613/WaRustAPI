@@ -380,3 +380,27 @@ text, preserves the body, and rejects one extra byte. Font tests cover
 all nine values, absence, unknown values, both colors and route selection.
 **Unknown** whether Android protobuf parsing keeps the presence bit for
 an unknown font integer before the reader and how the UI renders it.
+
+## Current journal display
+
+**Confirmed static, Android 2.26.43.72.** [0bd.A0R](#broadcast-age-window)
+compares the timestamp with the status cutoff. [Ev6.A01](#poster-revocations)
+distinguishes the original poster from other senders. The committed
+status revocation checkpoint remains authoritative for that event.
+
+**Local policy, offline.** `recent_status_page` uses one store snapshot
+for the requested page and later updates. The CLI reads the status
+clock in that same snapshot. The limit applies to original events.
+The reader tracks eligible posts in page order, then checks subsequent
+events in groups of 64 until the snapshot ends or no candidates remain.
+A clear removes earlier messages in that chat. Deletion, revocation or
+editing suppresses the original body. Matching uses the chat, direction,
+ID and incoming broadcast poster without the device suffix. Missing
+poster information on a removal suppresses ambiguous matches. Alias
+resolution belongs to the event producer.
+
+The single-event reader requires the supplied envelope to equal the
+retained event at its cursor. A trimmed cursor produces a store error.
+Neither reader acknowledges events or sends receipts. The raw journal
+is still historical. The scan can grow with the retained history after
+the selected page. Live availability and remote deletion are unknown.

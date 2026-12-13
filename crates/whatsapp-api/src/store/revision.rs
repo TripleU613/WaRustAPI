@@ -63,13 +63,106 @@ fn same_parent(key: &MessageKey, other: &MessageKey) -> Option<bool> {
     if key.id != other.id || key.chat != other.chat || key.direction != other.direction {
         return Some(false);
     }
-    if key.direction == Direction::Incoming && matches!(key.chat, ChatId::Group(_)) {
+    if key.direction == Direction::Incoming
+        && matches!(key.chat, ChatId::Group(_) | ChatId::Broadcast(_))
+    {
         return Some(
             key.sender.as_ref()?.to_jid().to_non_ad()
                 == other.sender.as_ref()?.to_jid().to_non_ad(),
         );
     }
     Some(true)
+}
+
+// Keep only the selected page's candidates. A later clear removes all earlier
+// candidates for its chat, while an ordinary removal also checks the author.
+// Android 2.26.43.72 Ev6.A01 distinguishes status posters. Sender aliases
+// must already have been resolved by the event producer.
+#[derive(Default)]
+struct DisplayPage<'a> {
+    by_id:
+        std::collections::HashMap<&'a crate::model::ids::MessageId, Vec<(usize, &'a MessageKey)>>,
+}
+
+impl DisplayPage<'_> {
+    fn observe(&mut self, event: &SyncEvent) {
+        if let SyncEvent::ChatCleared { chat, .. } = event {
+            self.by_id.retain(|_, rows| {
+                rows.retain(|(_, key)| &key.chat != chat);
+                !rows.is_empty()
+            });
+        } else if let Some(target) = super::invalidated_parent(event)
+            && let Some(rows) = self.by_id.get_mut(&target.id)
+        {
+            // A missing author cannot safely disambiguate a group or status.
+            rows.retain(|(_, key)| same_parent(key, target) == Some(false));
+            if rows.is_empty() {
+                self.by_id.remove(&target.id);
+            }
+        }
+    }
+}
+
+impl ReadTx<'_> {
+    // Preserve the raw page boundary for diagnostics. Never expose this
+    // filtered batch as an acknowledgement position to a consumer.
+    pub(crate) fn display_page(
+        &self,
+        reader: &ConsumerId,
+        after: EventCursor,
+        limit: u32,
+        mut select: impl FnMut(
+            &crate::sync::EventEnvelope,
+            &crate::model::message::Message,
+        ) -> Result<bool>,
+    ) -> Result<(crate::sync::EventBatch, usize)> {
+        if limit == 0 {
+            return Err(Error::invalid("limit", "must be positive"));
+        }
+        let mut page = self.read_events(reader, after, limit)?;
+        let count = page.events.len();
+        let mut pending = DisplayPage::default();
+        for (index, row) in page.events.iter().enumerate() {
+            if row.account_generation != self.generation()
+                || row.account_id != *self.store.account_id()
+            {
+                continue;
+            }
+            if let SyncEvent::NewMessage(message) = &row.event {
+                if !message.ephemerality.view_once && select(row, message)? {
+                    pending
+                        .by_id
+                        .entry(&message.key.id)
+                        .or_default()
+                        .push((index, &message.key));
+                }
+            } else {
+                pending.observe(&row.event);
+            }
+        }
+        let mut cursor = page.ack_cursor;
+        let mut more = page.has_more;
+        while more && !pending.by_id.is_empty() {
+            let next = self.read_events(reader, cursor, 64)?;
+            if next.ack_cursor <= cursor {
+                return Err(Error::invalid("journal", "display scan did not advance"));
+            }
+            for row in next.events {
+                if row.account_generation == self.generation() {
+                    pending.observe(&row.event);
+                }
+            }
+            more = next.has_more;
+            cursor = next.ack_cursor;
+        }
+        let mut visible = vec![false; count];
+        for (index, _) in pending.by_id.into_values().flatten() {
+            visible[index] = true;
+        }
+        let mut keep = visible.into_iter();
+        page.events.retain(|_| keep.next().unwrap_or(false));
+        Ok((page, count))
+    }
 }
 
 impl MessageRevision {
