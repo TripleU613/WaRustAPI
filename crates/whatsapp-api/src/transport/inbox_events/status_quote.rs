@@ -50,6 +50,77 @@ pub(super) fn decode(raw: &[u8], incoming: Option<&Jid>) -> Option<Box<QuotedSta
     }))
 }
 
+// Android 2.26.43.72 ELa class initializer: field 0x8d81, default true.
+// Resolve only for a decoded status quote and only in the publishing transaction.
+pub(super) fn apply_policy(
+    tx: &crate::store::WriteTx<'_>,
+    message: &mut crate::model::message::Message,
+    payload: &[u8],
+    own: &[Jid],
+) -> crate::Result<()> {
+    use crate::model::message::Direction;
+    if message.quoted_status.is_none() {
+        return Ok(());
+    }
+    let checked = crate::transport::abprops::property_value_in_write(tx, 0x8d81)? != Some(0);
+    if checked && message.key.direction == Direction::Incoming {
+        return Ok(());
+    }
+    // Own copies were provisionally projected with the recipient as sender.
+    // Never carry that attribution across the outgoing direction correction.
+    message.quoted_status = (|| {
+        let ctx = super::context::outer(payload, &message.content)?;
+        let raw = super::context::snapshot(ctx, &message.content)?;
+        if checked {
+            return decode(raw, None);
+        }
+        let target = message.content.snapshot_target()?;
+        let participant = super::context::field(ctx, 2)
+            .and_then(|value| std::str::from_utf8(value).ok())
+            .and_then(|value| Jid::parse(value).ok())
+            .filter(Jid::is_user_like)
+            .map(|jid| jid.to_non_ad());
+        alternate(raw, target.key.direction, participant.as_ref(), own)
+    })();
+    Ok(())
+}
+
+// FPo.CR7 0234..0260 keeps DxC's key but replaces its participant
+// with F2D.A06, the quoted author. Only status remotes are supported.
+fn alternate(
+    raw: &[u8],
+    direction: crate::model::message::Direction,
+    participant: Option<&Jid>,
+    own: &[Jid],
+) -> Option<Box<QuotedStatusAnswer>> {
+    let answer = Envelope::decode(raw).ok()?.status?;
+    let key = answer.original?;
+    if key.remote.as_deref() != Some("status@broadcast") {
+        return None;
+    }
+    // DxC.A00 00ac copies fromMe for an outgoing target. On an incoming
+    // target 005a..0072 clears it, otherwise 0092 checks the embedded author.
+    let from_account = if direction == crate::model::message::Direction::Outgoing {
+        key.from_me
+    } else {
+        !key.from_me
+            && key
+                .participant
+                .as_deref()
+                .and_then(|s| Jid::parse(s).ok())
+                .is_some_and(|id| own.iter().any(|me| me.to_non_ad() == id.to_non_ad()))
+    };
+    Some(Box::new(QuotedStatusAnswer {
+        original: StatusReference {
+            id: MessageId::new(key.id).ok()?,
+            from_account: Some(from_account),
+            participant: participant.map(ToString::to_string),
+        },
+        text: answer.text?,
+        thumbnail: answer.thumbnail.try_into().ok(),
+    }))
+}
+
 #[cfg(test)]
 mod tests {
     use super::super::{
@@ -59,7 +130,7 @@ mod tests {
     use super::*;
     use crate::transport::quotes::reply_payload;
 
-    fn fixture() -> Envelope {
+    pub(super) fn fixture() -> Envelope {
         Envelope {
             status: Some(Answer {
                 kind: Some(99),
@@ -142,5 +213,120 @@ mod tests {
         assert!(decode(&wire(&a), None).is_none());
         a.original = None;
         assert!(decode(&wire(&a), None).is_none());
+    }
+}
+
+#[cfg(test)]
+mod policy_tests {
+    use super::*;
+    use crate::{
+        binary::Node,
+        model::ids::{AccountId, EventCursor},
+        store::{ConsumerId, MasterKey, OpenOptions, ProtocolStore, StaticKeySource},
+        sync::SyncEvent,
+        transport::{abprops, actions, quotes::reply_payload},
+    };
+
+    #[test]
+    fn status_quote_settled_flag_uses_target_direction_and_survives_restart() {
+        let dir = tempfile::tempdir().unwrap();
+        let open = |create| {
+            ProtocolStore::open(OpenOptions {
+                path: dir.path().join("status-policy.redb"),
+                account_id: AccountId::new("status-policy").unwrap(),
+                key_source: std::sync::Arc::new(StaticKeySource::new(MasterKey::from_bytes(
+                    [3; 32],
+                ))),
+                create,
+            })
+            .unwrap()
+        };
+        let store = open(true);
+        let me = Jid::parse("3@lid").unwrap();
+        let peer = Jid::parse("15555550100@s.whatsapp.net").unwrap();
+        let node = Node::new("message")
+            .attr("from", me.with_device(2))
+            .attr("recipient", peer.clone())
+            .attr("id", "sent");
+        let payload = |target: &str, from_me: bool| {
+            let mut log = tests::fixture();
+            log.status
+                .as_mut()
+                .unwrap()
+                .original
+                .as_mut()
+                .unwrap()
+                .from_me = from_me;
+            reply_payload("reply", "TARGET", target, log.encode_to_vec())
+        };
+        let outgoing = |store: &ProtocolStore, target: &str, flag: bool| {
+            let Some(SyncEvent::NewMessage(m)) = store
+                .write(|tx| {
+                    super::super::own_device_message(
+                        tx,
+                        b"sent",
+                        &peer,
+                        &node,
+                        &payload(target, flag),
+                        std::slice::from_ref(&me),
+                    )
+                })
+                .unwrap()
+            else {
+                panic!()
+            };
+            m.quoted_status.map(|v| v.original)
+        };
+        let id = abprops::queue(&store).unwrap();
+        assert!(outgoing(&store, "4@lid", false).is_none());
+        let settle = |store: &ProtocolStore, id: &str, value: &str| {
+            actions::reserve_pending(store).unwrap();
+            let prop = Node::new("prop")
+                .attr("config_code", "36225")
+                .attr("config_value", value.to_owned());
+            let props = Node::new("props").attr("hash", "h").children(vec![prop]);
+            assert!(
+                actions::record_reply(
+                    store,
+                    &Node::new("iq")
+                        .attr("type", "result")
+                        .attr("id", id.to_owned())
+                        .children(vec![props])
+                )
+                .unwrap()
+            );
+        };
+        settle(&store, &id, "0");
+        drop(store);
+        let store = open(false);
+        for (target, flag, expected) in [
+            ("4@lid", false, true),
+            ("4@lid", true, false),
+            ("3@lid", false, false),
+            ("3@lid", true, true),
+        ] {
+            let original = outgoing(&store, target, flag).unwrap();
+            assert_eq!(original.from_account, Some(expected));
+            assert_eq!(original.participant.as_deref(), Some(target));
+        }
+        let incoming = super::super::tests::group_node();
+        store
+            .write(|tx| {
+                super::super::publish(tx, b"status-policy", &incoming, &payload("4@lid", true))
+            })
+            .unwrap();
+        let batch = store
+            .read_events(&ConsumerId::new("test").unwrap(), EventCursor::START, 20)
+            .unwrap();
+        assert!(batch.events.iter().any(|e|matches!(&e.event,SyncEvent::NewMessage(m) if m.quoted_status.as_ref().unwrap().original.participant.as_deref()==Some("4@lid"))));
+        let id = abprops::queue_forced(&store).unwrap().unwrap();
+        settle(&store, &id, "1");
+        assert!(outgoing(&store, "4@lid", false).is_none());
+        assert!(
+            outgoing(&store, "4@lid", true)
+                .unwrap()
+                .participant
+                .is_none()
+        );
     }
 }

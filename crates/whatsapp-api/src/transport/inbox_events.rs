@@ -2050,15 +2050,9 @@ pub(super) fn own_device_message(
     {
         album::attach(tx, chat, &actor, &mut message, payload, own, true)?;
     }
-    // Re-evaluate ownership for synchronized replies. The temporary
-    // projection sender is the destination, never the status author.
-    if message.quoted_status.is_some() {
-        message.quoted_status = context::outer(payload, &message.content)
-            .and_then(|ctx| context::snapshot(ctx, &message.content))
-            .and_then(|raw| status_quote::decode(raw, None));
-    }
     message.key.direction = Direction::Outgoing;
     message.key.sender = None;
+    status_quote::apply_policy(tx, &mut message, payload, own)?;
     if let MessageContent::LocationRequestCancelled(c) = &mut message.content {
         location_request::resolve(c, &message.key.chat, message.key.direction);
     }
@@ -2209,6 +2203,10 @@ pub(super) fn publish(
         if !was_unsupported {
             return Ok(false);
         }
+    }
+    let mut projected = projected;
+    if let SyncEvent::NewMessage(message) = &mut projected {
+        status_quote::apply_policy(tx, message, payload, &own)?;
     }
     crate::store::poll::record_ballot(tx, &projected, payload, false)?;
     let envelope = tx.append_event(projected)?;

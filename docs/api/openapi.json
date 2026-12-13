@@ -8151,7 +8151,7 @@
         "x-cli": "events",
         "x-transport": "Android quoted status in private text and media events",
         "x-live": false,
-        "description": "Optional private quoted_status for a status answer in supported text or media replies. Requires a unique matching target ID and one embedded message. Concealed content is excluded. Incoming ownership follows the enclosing sender. Synchronized outgoing replies require original fromMe and omit the participant. The ordinary quote still names the target of the reply."
+        "description": "Optional private quoted_status for a status answer in supported text or media replies. Requires a unique matching target ID and one embedded message. Concealed content is excluded. By default incoming ownership follows the enclosing sender and synchronized outgoing replies require original fromMe and omit the participant. With settled property 36225 zero, participant reflects the quoted author and from_account uses the target direction, original fromMe and account identity match. These are private claims. The ordinary quote still names the target of the reply."
       },
       "StatusPreviewMetadata": {
         "type": "object",

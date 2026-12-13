@@ -45,9 +45,8 @@ The original ID remains a claim. No local status is opened or modified.
 The status_quote tests cover distinct participants, branch checks, legacy
 records, redaction and thumbnail handling.
 
-**Unknown.** Effective ELa selection and live behavior. The alternate
-0234 path uses Ezp.A02 and DxC.A00. That branch, local status enrichment
-via 0kh.A08, other quote carriers and sending remain unimplemented.
+**Unknown.** Live selection and local enrichment via 0kh.A08. See the
+[alternate branch](#quoted-status-ownership-setting) for offline behavior.
 
 ## Media status quotes
 
@@ -59,10 +58,10 @@ DiW.109. The media context layout is documented separately with the
 
 **Inferred Rust mapping.** For admitted text and media replies, read one
 embedded body from the outer context only when its unique stanza ID
-matches the resolved reply target. Incoming ownership follows the sender
+matches the resolved reply target. Under the default rule incoming ownership follows the sender
 of the enclosing message. Own-device projection rechecks the same body
 with the outgoing rule before publishing. The temporary destination cannot
-become the status owner. A missing original fromMe on an outgoing copy,
+become the status owner. Under that rule a missing original fromMe on an outgoing copy,
 ambiguous body or concealed attachment yields no separate `quoted_status`.
 The reply reference remains independent. Inspect private metadata with
 `events --json`. Inspection does not open the original status.
@@ -72,3 +71,36 @@ participant and sender, wrapped question replies, concealed video and
 own copies with both values of fromMe and duplicate bodies.
 **Unknown.** Live presentation, effective feature selection and enrichment
 from a saved status record.
+
+## Quoted status ownership setting
+
+**Confirmed in Android 2.26.43.72.** [FPo.CR7](apk/2.26.43.72-quoted-status/FPo-CR7-status.txt)
+0078–0088 branches to 0234 on false. [ELa initialization](apk/2.26.43.72-status-quote-policy/flag.txt)
+passes 0x8d81 (36225) and true through [2L6.A0s](apk/2.26.43.72-status-quote-policy/setting.txt)
+to [00f](apk/2.26.43.72-status-quote-policy/default.txt). [00E.A17](apk/2.26.43.72-status-quote-policy/resolve.txt)
+uses that code and Boolean. [A0D](apk/2.26.43.72-status-quote-policy/bool.txt)
+supplies [1XK case 2](apk/2.26.43.72-status-quote-policy/fallback.txt)
+to [A06](apk/2.26.43.72-status-quote-policy/lookup.txt). [A0C](apk/2.26.43.72-status-quote-policy/pref.txt)
+checks cached values and passes the default to getBoolean at 00ba–00c8.
+
+At 0244–0260 FPo passes the quoted context's A06 and A0A to
+[Ezp.A02](apk/2.26.43.72-quoted-status/Ezp-A02.txt). For a status remote,
+[DxC.A00](apk/2.26.43.72-status-quote-policy/alternate.txt) 0032 jumps to
+00ac for an outgoing quote target and copies the original fromMe. For an
+incoming target, original fromMe clears the new flag. Otherwise 0092–009e
+sets it only for an own embedded participant. [DBf.A0P](apk/2.26.43.72-status-quote-policy/key.txt)
+builds the key. FPo keeps the key but [pairs it](apk/2.26.43.72-status-quote-policy/binding.txt)
+with the quote context's participant. For ordinary user and group routes
+[F2g.A05](apk/2.26.43.72-call-context/parse.txt) 22bc–22ee and 23ba
+supply that participant through Edb.A02.
+
+**Inferred Rust mapping.** Only settled A/B property 36225 equal to zero
+selects this branch. All other values keep the default. Rust reads the
+setting in the write transaction for a supported status quote. It uses the
+resolved reply target direction and account PN/LID identities. The resulting
+metadata grants no access and does not rewrite prior journal entries.
+
+**Offline tested.** Unsettled query, settled zero after reopening storage,
+both target directions with both original flags, incoming group projection,
+and a subsequent settled one. **Unknown** live value, complete preference
+precedence, special chat types and original status enrichment.

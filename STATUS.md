@@ -1,3 +1,5 @@
+**Quoted status ownership (2026-12-13, offline).** Incoming events and own copies resolve property 36225 in the journal transaction. Zero selects the alternate target-based interpretation. [Evidence and limits](docs/protocol/status-interactions.md#quoted-status-ownership-setting).
+
 **Status answers in media quotes (2026-12-13, offline).** Full events include eligible `quoted_status` on media replies. Own-device copies recheck the original status ownership. [Evidence](docs/protocol/status-interactions.md#media-status-quotes).
 
 **Call quotes on media replies (2026-12-13, offline).** `events --quoted-calls` now includes supported media replies. Concealed media expose no separate call. [Evidence](docs/protocol/call-log.md#media-call-quotes).
