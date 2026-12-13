@@ -79,7 +79,10 @@ pub fn cache(json: bool) -> Result<(), Error> {
 }
 
 pub fn cache_read(json: bool) -> Result<(), Error> {
-    use whatsapp_api::model::status_ranking::{PostCache, PostRow, features::FeatureSelection};
+    use whatsapp_api::model::status_ranking::{
+        PostCache, PostRow,
+        features::{Activity, FeatureSelection},
+    };
     #[derive(serde::Deserialize)]
     #[serde(deny_unknown_fields)]
     struct PostHistory {
@@ -101,6 +104,7 @@ pub fn cache_read(json: bool) -> Result<(), Error> {
         #[serde(default)]
         include_rates: bool,
         feature_selection: Option<FeatureSelection>,
+        activity: Option<Activity>,
     }
     let Request {
         source,
@@ -110,6 +114,7 @@ pub fn cache_read(json: bool) -> Result<(), Error> {
         post_history,
         include_rates,
         feature_selection,
+        activity,
     } = read()?;
     let bytes = blobs
         .into_iter()
@@ -124,6 +129,13 @@ pub fn cache_read(json: bool) -> Result<(), Error> {
                 .counts(&history.rows, input.day, input.week, input.thirty_days)
         })
         .transpose()?;
+    if activity.is_some() && feature_selection.is_none() {
+        return Err(Error::invalid(
+            "status_cache_read",
+            "activity requires feature_selection",
+        ));
+    }
+    let activity = activity.map(|snapshot| (snapshot, source.input.users.clone()));
     let mut results = match chat_context {
         Some(context) => source.read_with_context(bytes, stored_participants, context)?,
         None => source.read_with_participants(bytes, stored_participants)?,
@@ -144,14 +156,13 @@ pub fn cache_read(json: bool) -> Result<(), Error> {
         }
         // Stream one position at a time, including for duplicate user keys.
         serde_json::Serializer::new(std::io::stdout().lock())
-            .collect_seq(results.iter().map(|input| {
-                Preview {
-                    input,
-                    numeric_features: feature_selection
-                        .as_ref()
-                        .map(|selection| selection.numeric(input)),
-                    rates: include_rates.then(|| input.windows.ranking_rates(posts)),
-                }
+            .collect_seq(results.iter().enumerate().map(|(index, input)| Preview {
+                input,
+                numeric_features: feature_selection.as_ref().map(|selection| match &activity {
+                    Some((snapshot, users)) => snapshot.numeric_for(selection, users[index], input),
+                    None => selection.numeric(input),
+                }),
+                rates: include_rates.then(|| input.windows.ranking_rates(posts)),
             }))
             .map_err(std::io::Error::other)?;
         println!();

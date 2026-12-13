@@ -1,0 +1,50 @@
+{
+  "bind.txt": {
+    "bytes": 15611,
+    "sha256": "01294ff2f9ed7f9d1b6245f3bac9345ff2ebca2285c7f751fbb13f1229b8b9e6"
+  },
+  "clock.txt": {
+    "bytes": 707,
+    "sha256": "f2a6d56e8bd6780fe0796bb78ace9eccce3aec9463aa99a6dd158f609fb0ec6d"
+  },
+  "contains.txt": {
+    "bytes": 760,
+    "sha256": "d9223a259d3f32a337107f970fdc36ad5e954aee5e1c7d0bd205f1223ee1110b"
+  },
+  "elapsed.txt": {
+    "bytes": 2337,
+    "sha256": "be0d88d2e40a4a29e0c34368ef7a9a461fff4d91c8ae88fb2f8ce83beb752622"
+  },
+  "favorite.txt": {
+    "bytes": 1440,
+    "sha256": "d575a64eea33eca9f69262a7934edcde820c459097033e4827fd3497a04109e5"
+  },
+  "inventory.json": {
+    "bytes": 2741,
+    "sha256": "362fcbfe5a062331bf8c4ee4c0eb6b616ee57b7a34d020c1a8b631aa9740a13a"
+  },
+  "manifest.json": {
+    "bytes": 1000,
+    "sha256": "af9eafff8b7060c2d4513d4adb98ec0d35c98c8b86dcf2b4ab47a31ae8fd25ef"
+  },
+  "mode.txt": {
+    "bytes": 789,
+    "sha256": "48b791c499793c9edd636d7ad1624097ceb435ca7524920f21b223c848b67940"
+  },
+  "parse.txt": {
+    "bytes": 2681,
+    "sha256": "103770da753109c53dab344e4307421d2aec28751636f33be797afa27ed18016"
+  },
+  "subscriptions.txt": {
+    "bytes": 1217,
+    "sha256": "41ef66452da6acba7589033573f03f7fcfd40f457c1f13947a130f1606ae3d33"
+  },
+  "targets.json": {
+    "bytes": 2812,
+    "sha256": "b30db20a85d09f377fe92406912b242f8c2209e19fbc658f77bda502a56c5b13"
+  },
+  "tokens.json": {
+    "bytes": 23020,
+    "sha256": "eb23b56ce46354e68e6c09f38d69e568e8c3a7c012bc02450e15454531cb002a"
+  }
+}

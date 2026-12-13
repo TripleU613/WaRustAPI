@@ -1,0 +1,80 @@
+{
+  "apk_sha256": "887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e",
+  "include_exception_tables": true,
+  "include_register_flow": true,
+  "include_method_signatures": true,
+  "targets": {
+    "bind": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/status_ranking/features.rs"
+      ],
+      "anchors": [],
+      "method": "invoke",
+      "class": "LX/IDr;",
+      "method_shorty": "LL"
+    },
+    "elapsed": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/status_ranking/features.rs"
+      ],
+      "anchors": [],
+      "method": "A08",
+      "class": "LX/Hfj;",
+      "method_shorty": "LLLZ"
+    },
+    "favorite": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/status_ranking/features.rs"
+      ],
+      "anchors": [],
+      "method": "A0I",
+      "class": "Lcom/whatsapp/favorites/FavoriteManager;",
+      "method_shorty": "ZL"
+    },
+    "contains": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/status_ranking/features.rs"
+      ],
+      "anchors": [],
+      "method": "A0w",
+      "class": "LX/Fwu;",
+      "method_shorty": "LLL"
+    },
+    "subscriptions": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/status_ranking/features.rs"
+      ],
+      "anchors": [],
+      "method": "A02",
+      "class": "LX/CLk;",
+      "method_shorty": "L"
+    },
+    "parse": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/status_ranking/features.rs"
+      ],
+      "anchors": [],
+      "method": "A00",
+      "class": "LX/CLk;",
+      "method_shorty": "LL"
+    },
+    "clock": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/status_ranking/features.rs"
+      ],
+      "anchors": [],
+      "method": "A09",
+      "class": "LX/2LC;",
+      "method_shorty": "JL"
+    },
+    "mode": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/status_ranking/features.rs"
+      ],
+      "anchors": [],
+      "method": "A01",
+      "class": "LX/16V;",
+      "method_shorty": "Z"
+    }
+  }
+}

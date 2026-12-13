@@ -2297,6 +2297,16 @@
       "description": "Rank resolved frequent group rows by summed type counts and effective chat time."
     },
     {
+      "symbol": "whatsapp_api::model::status_ranking::features::Activity::numeric_for",
+      "x-cli": "status-cache-read",
+      "x-transport": [
+        "library",
+        "cli"
+      ],
+      "x-live": false,
+      "description": "Add eligible favorite, subscription and elapsed chat time values to the numeric map."
+    },
+    {
       "symbol": "whatsapp_api::model::status_ranking::features::FeatureSelection::allows",
       "x-cli": "status-cache-read",
       "x-transport": [
@@ -23923,6 +23933,7 @@
         "operationId": "statusCacheRead",
         "x-library": [
           "whatsapp_cli::status_engagement::cache_read",
+          "whatsapp_api::model::status_ranking::features::Activity::numeric_for",
           "whatsapp_api::model::status_ranking::features::FeatureSelection::numeric",
           "whatsapp_api::model::status_ranking::features::FeatureSelection::allows",
           "whatsapp_api::model::status_ranking::Windows::ranking_rates",
@@ -23943,9 +23954,50 @@
               "schema": {
                 "type": "object",
                 "additionalProperties": false,
+                "dependentRequired": {"activity": ["feature_selection"]},
                 "properties": {
                   "source": {
                     "$ref": "#/paths/~1v1~1diagnostics~1status-window-cache/post/requestBody/content/application~1json/schema"
+                  },
+                  "activity": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "favorites_ready",
+                      "favorites",
+                      "now_ms",
+                      "clamp_elapsed"
+                    ],
+                    "properties": {
+                      "favorites_ready": {
+                        "type": "boolean"
+                      },
+                      "favorites": {
+                        "type": "array",
+                        "items": {
+                          "type": "integer",
+                          "format": "int64"
+                        }
+                      },
+                      "subscriptions": {
+                        "type": [
+                          "null",
+                          "array"
+                        ],
+                        "items": {
+                          "type": "integer",
+                          "format": "int64"
+                        }
+                      },
+                      "now_ms": {
+                        "type": "integer",
+                        "format": "int64"
+                      },
+                      "clamp_elapsed": {
+                        "type": "boolean"
+                      }
+                    },
+                    "description": "Resolved local membership sets and supplied wall clock. Chat elapsed time also requires chat_context."
                   },
                   "feature_selection": {
                     "type": "object",
@@ -24267,6 +24319,9 @@
                         "type": "object",
                         "description": "Partial numeric projection when feature_selection is supplied. Unknown values and disabled keys are omitted.",
                         "properties": {
+                          "is_favorite": {"type":"integer","enum":[0,1]},
+                          "is_status_notification_enabled": {"type":"integer","enum":[0,1]},
+                          "last_activity_elapsed_time": {"type":"integer","format":"int64","description":"Seconds since the effective chat timestamp."},
                           "ctr_at_1d": {
                             "type": "number"
                           },

@@ -217,6 +217,83 @@ fn definition(key: &str) -> Option<(Option<i32>, bool)> {
     }
 }
 
+/// Resolved snapshots for IDr.invoke's per-user status inputs. Membership
+/// is checked with the supplied local numeric keys.
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Activity {
+    /// FavoriteManager.A0G must be true before the set can match.
+    pub favorites_ready: bool,
+    /// Resolved FavoriteManager.A0H entries.
+    pub favorites: HashSet<i64>,
+    /// Missing means unavailable. An empty set is a known non-match.
+    pub subscriptions: Option<HashSet<i64>>,
+    /// Wall clock for Hfj.A08, in milliseconds.
+    pub now_ms: i64,
+    /// 16V.A01 selects zero for invalid times and clips negative elapsed time.
+    pub clamp_elapsed: bool,
+}
+
+impl std::fmt::Debug for Activity {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str("Activity([redacted])")
+    }
+}
+
+impl Activity {
+    fn elapsed(&self, timestamp: i64) -> Option<i64> {
+        // IDr.invoke 0352 passes false, so Hfj.A08 uses 2LC.A09's
+        // wall clock. TimeUnit.MILLISECONDS.toSeconds truncates toward zero.
+        if timestamp <= 0 {
+            return self.clamp_elapsed.then_some(0);
+        }
+        let delta = self.now_ms.wrapping_sub(timestamp);
+        Some(
+            if self.clamp_elapsed {
+                delta.max(0)
+            } else {
+                delta
+            } / 1000,
+        )
+    }
+
+    /// Extend the numeric map with eligible activity inputs for one key.
+    pub fn numeric_for(
+        &self,
+        selection: &FeatureSelection,
+        user: i64,
+        row: &RankingInputs,
+    ) -> BTreeMap<String, Number> {
+        let mut map = selection.numeric(row);
+        // IDr.invoke 02e6–031a, 034e–0360 and Hdu.A05 018e–01e4.
+        for (key, value) in [
+            (
+                "is_favorite",
+                Some(i64::from(
+                    self.favorites_ready && self.favorites.contains(&user),
+                )),
+            ),
+            (
+                "is_status_notification_enabled",
+                self.subscriptions
+                    .as_ref()
+                    .map(|set| i64::from(set.contains(&user))),
+            ),
+            (
+                "last_activity_elapsed_time",
+                row.chat_timestamp.and_then(|t| self.elapsed(t)),
+            ),
+        ] {
+            if let Some(n) = value
+                && selection.allows(key)
+            {
+                map.insert(key.to_owned(), n.into());
+            }
+        }
+        map
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

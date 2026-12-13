@@ -1,0 +1,52 @@
+# APK-derived structural disassembly: LX/CLk;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A00(LL) flags=0x12 registers=7
+  # full signature: LX/CLk;->A00(Ljava/lang/String;)Ljava/util/Set;
+  0000..0004 op=54 iget-object v4, v5, LX/CLk;->A06:Ljava/lang/Object;
+  0004..0006 op=1d monitor-enter
+  0006..000a op=54 iget-object v1, v5, LX/CLk;->A01:LX/CBr;
+  000a..000e op=38 if-eqz v1, +0xd
+  000e..0012 op=54 iget-object v0, v1, LX/CBr;->A00:Ljava/lang/String;
+  0012..0018 op=71 invoke-static {v0, v6}, LX/00l;->areEqual(Ljava/lang/Object;Ljava/lang/Object;)Z
+  0018..001a op=0a move-result v0
+  001a..001e op=38 if-eqz v0, +0x5
+  001e..0022 op=54 iget-object v3, v1, LX/CBr;->A01:Ljava/util/Set;
+  0022..0024 op=28 goto +0x34
+  0024..002a op=6e invoke-virtual {v6}, Ljava/lang/String;->length()I
+  002a..002c op=0a move-result v0
+  002c..002e op=12 const/4 v3, #0x0
+  002e..0032 op=39 if-nez v0, +0x5
+  0032..0036 op=62 sget-object v1, LX/06e;->A00:LX/06e;
+  0036..0038 op=28 goto +0x20
+  0038..003c op=1c const-class v2, LX/0DY;
+  003c..0042 op=71 invoke-static {v6}, LX/2LF;->A0T(Ljava/lang/CharSequence;)Ljava/util/List;
+  0042..0044 op=0c move-result-object v0
+  0044..004a op=71 invoke-static {}, LX/2L6;->A1F()Ljava/util/HashSet;
+  004a..004c op=0c move-result-object v1
+  004c..0052 op=71 invoke-static {v2, v0, v1}, LX/0Dn;->A0I(Ljava/lang/Class;Ljava/util/Collection;Ljava/util/Collection;)V
+  0052..0056 op=20 instance-of v0, v1, Ljava/util/Set;
+  0056..005a op=39 if-nez v0, +0x3
+  005a..005c op=07 move-object v1, v3
+  005c..0060 op=38 if-eqz v1, +0xc
+  0060..0064 op=22 new-instance v0, Ljava/util/HashSet;
+  0064..006a op=70 invoke-direct {v0, v1}, Ljava/util/HashSet;-><init>(Ljava/util/Collection;)V
+  006a..0070 op=71 invoke-static {v0}, Ljava/util/Collections;->unmodifiableSet(Ljava/util/Set;)Ljava/util/Set;
+  0070..0072 op=0c move-result-object v1
+  0072..0074 op=28 goto +0x2
+  0074..0076 op=07 move-object v1, v3
+  0076..007a op=38 if-eqz v1, +0xa
+  007a..007e op=22 new-instance v0, LX/CBr;
+  007e..0084 op=70 invoke-direct {v0, v6, v1}, LX/CBr;-><init>(Ljava/lang/String;Ljava/util/Set;)V
+  0084..0088 op=5b iput-object v0, v5, LX/CLk;->A01:LX/CBr;
+  0088..008a op=07 move-object v3, v1
+  008a..008c op=1e monitor-exit
+  008c..008e op=11 return-object v3
+  008e..0090 op=0d move-exception v0
+  0090..0092 op=1e monitor-exit
+  0092..0094 op=27 throw v0
+  # exception table: 1 try range(s)
+  # catch <all> code_units 0003..0045 -> 0047
+.end method

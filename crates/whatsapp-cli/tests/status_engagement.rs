@@ -585,3 +585,49 @@ fn numeric_features_respect_personalisation_properties_and_sparse_calls() {
     );
     assert!(filtered[0].get("rates").is_none());
 }
+
+#[test]
+fn activity_selects_resolved_memberships_and_wall_clock_seconds() {
+    let mut data = serde_json::json!({
+        "source":{"input":{"today":100,"day":90,"week":30,"thirty_days":1,"users":[1,2,3,1],"signals":[],"rows":[]}},
+        "blobs":[],
+        "chat_context":{"use_fallback":false,"contacts":[],"chats":[[1,{"primary":1001,"comparison":0}],[2,{"primary":7999,"comparison":0}]]},
+        "feature_selection":{"omit_personalised":false,"enabled_properties":[]},
+        "activity":{"now_ms":5000,"clamp_elapsed":false,"favorites_ready":true,"favorites":[1],"subscriptions":[2,2]}
+    });
+    let preview = |request: &serde_json::Value| {
+        let out = run(&request.to_string(), "status-cache-read");
+        assert!(
+            out.status.success(),
+            "{}",
+            String::from_utf8_lossy(&out.stderr)
+        );
+        serde_json::from_slice::<Vec<serde_json::Value>>(&out.stdout)
+            .unwrap()
+            .into_iter()
+            .map(|mut row| row["numeric_features"].take())
+            .collect::<Vec<_>>()
+    };
+    let rows = preview(&data);
+    assert_eq!(rows[0], rows[3]);
+    assert_eq!(rows[0]["is_favorite"], 1);
+    assert_eq!(rows[0]["is_status_notification_enabled"], 0);
+    assert_eq!(rows[1]["is_status_notification_enabled"], 1);
+    assert_eq!(rows[0]["last_activity_elapsed_time"], 3);
+    assert_eq!(rows[1]["last_activity_elapsed_time"], -2);
+    assert!(rows[2].get("last_activity_elapsed_time").is_none());
+    data["activity"]["clamp_elapsed"] = true.into();
+    data["activity"]["favorites_ready"] = false.into();
+    data["activity"]["subscriptions"] = serde_json::Value::Null;
+    let rows = preview(&data);
+    assert_eq!(rows[0]["is_favorite"], 0);
+    assert!(rows[0].get("is_status_notification_enabled").is_none());
+    assert_eq!(rows[1]["last_activity_elapsed_time"], 0);
+    assert_eq!(rows[2]["last_activity_elapsed_time"], 0);
+    data["feature_selection"]["omit_personalised"] = true.into();
+    let rows = preview(&data);
+    assert!(rows[0].get("is_favorite").is_none());
+    assert!(rows[0].get("last_activity_elapsed_time").is_none());
+    data.as_object_mut().unwrap().remove("feature_selection");
+    assert!(!run(&data.to_string(), "status-cache-read").status.success());
+}

@@ -1,3 +1,5 @@
+**Status activity (2026-12-13, offline).** [Resolved favorites, subscriptions and chat age](docs/protocol/status.md#status-activity-inputs) feed the selected numeric map. The caller supplies the wall clock and mode. Final ranking remains open.
+
 **Status feature selection (2026-12-13, offline).** [Numeric preview](docs/protocol/status.md#numeric-feature-selection) applies supplied property and personalization settings. The catalog covers 92 keys. Numeric projection covers a subset and model scoring remains open.
 
 **Status engagement rates (2026-12-13, offline).** [Rate preview](docs/protocol/status.md#engagement-rate-preview) computes nine values per window. Feature selection and final ordering remain open.

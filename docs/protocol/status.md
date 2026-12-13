@@ -1191,3 +1191,31 @@ skip the map. The library also checks individual names with `allows`.
 
 **Unknown.** The caller supplies the device settings. The preview has
 no categorical vector, full per-story inputs or model evaluation.
+
+## Status activity inputs
+
+**Confirmed, Android 2.26.43.72.** [IDr.invoke](apk/2.26.43.72-status-activity/bind.txt)
+02e6–031a calls [FavoriteManager.A0I](apk/2.26.43.72-status-activity/favorite.txt).
+The result requires a ready manager and collection membership.
+A present subscription set uses [Fwu.A0w](apk/2.26.43.72-status-activity/contains.txt).
+The [preference reader](apk/2.26.43.72-status-activity/subscriptions.txt)
+uses [CLk.A00](apk/2.26.43.72-status-activity/parse.txt) to obtain the set.
+
+At 034e–0360 the same binder passes false to
+[Hfj.A08](apk/2.26.43.72-status-activity/elapsed.txt). This selects
+[wall time](apk/2.26.43.72-status-activity/clock.txt) in milliseconds.
+[16V.A01](apk/2.26.43.72-status-activity/mode.txt) determines whether
+nonpositive timestamps yield zero or null, and whether to clamp negative
+differences to zero. Conversion to seconds truncates toward zero.
+[Hdu.A05](apk/2.26.43.72-status-rates/assemble.txt) 018e–01e4 inserts
+the three values subject to personalization.
+
+**Local implementation.** Supply `activity` alongside `feature_selection`
+in status-cache-read, for example
+`{"now_ms":5000,"clamp_elapsed":true,"favorites_ready":true,"favorites":[1],"subscriptions":[2]}`.
+The arrays contain resolved numeric keys. A missing subscription set
+omits the notification flag. An empty one supplies zero. Chat age requires
+`chat_context`. No identifiers enter the output.
+
+**Unknown.** The preview assumes a stable clock and supplied mode across
+all requested positions. Preference parsing and final ranking remain open.

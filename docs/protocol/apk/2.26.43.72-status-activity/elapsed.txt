@@ -1,0 +1,47 @@
+# APK-derived structural disassembly: LX/Hfj;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A08(LLLZ) flags=0x19 registers=12
+  # full signature: LX/Hfj;->A08(LX/Hfj;Ljava/lang/Long;Z)Ljava/lang/Long;
+  0000..0004 op=54 iget-object v0, v9, LX/Hfj;->A0D:LX/05a;
+  0004..000a op=71 invoke-static {v0}, LX/05a;->A03(LX/05a;)Ljava/lang/Object;
+  000a..000c op=0c move-result-object v0
+  000c..0010 op=1f check-cast v0, LX/16V;
+  0010..0016 op=6e invoke-virtual {v0}, LX/16V;->A01()Z
+  0016..0018 op=0a move-result v8
+  0018..001c op=16 const-wide/16 v6, #0x0
+  001c..001e op=12 const/4 v1, #0x0
+  001e..0022 op=38 if-eqz v10, +0x2f
+  0022..0028 op=6e invoke-virtual {v10}, Ljava/lang/Number;->longValue()J
+  0028..002a op=0b move-result-wide v4
+  002a..002e op=31 cmp-long v0, v4, v6
+  002e..0032 op=3d if-lez v0, +0x27
+  0032..0036 op=38 if-eqz v8, +0x1e
+  0036..003a op=38 if-eqz v11, +0x1c
+  003a..003e op=54 iget-object v0, v9, LX/Hfj;->A0I:LX/05a;
+  003e..0044 op=71 invoke-static {v0}, LX/2LE;->A02(LX/05a;)J
+  0044..0046 op=0b move-result-wide v2
+  0046..0048 op=bc sub-long/2addr v2, v4
+  0048..004c op=62 sget-object v1, Ljava/util/concurrent/TimeUnit;->MILLISECONDS:Ljava/util/concurrent/TimeUnit;
+  004c..0050 op=38 if-eqz v8, +0x8
+  0050..0054 op=31 cmp-long v0, v2, v6
+  0054..0058 op=3b if-gez v0, +0x4
+  0058..005c op=16 const-wide/16 v2, #0x0
+  005c..0062 op=6e invoke-virtual {v1, v2, v3}, Ljava/util/concurrent/TimeUnit;->toSeconds(J)J
+  0062..0064 op=0b move-result-wide v0
+  0064..006a op=71 invoke-static {v0, v1}, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
+  006a..006c op=0c move-result-object v0
+  006c..006e op=11 return-object v0
+  006e..0072 op=54 iget-object v0, v9, LX/Hfj;->A0I:LX/05a;
+  0072..0078 op=71 invoke-static {v0}, LX/2LC;->A09(LX/05a;)J
+  0078..007a op=0b move-result-wide v2
+  007a..007c op=28 goto -0x1a
+  007c..0080 op=38 if-eqz v8, +0x7
+  0080..0086 op=71 invoke-static {v6, v7}, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
+  0086..0088 op=0c move-result-object v0
+  0088..008a op=11 return-object v0
+  008a..008c op=11 return-object v1
+  # exception table: 0 try range(s)
+.end method
