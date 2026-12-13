@@ -40,7 +40,7 @@ places context at 17 and fixed32 text and background colors at 7 and 8.
 FWj reads font 9 via [ECJ](apk/2.26.43.72-spoilers/ECJ-values.txt), with
 the same nine known values as the older C44. A missing font skips assignment.
 The reader falls back to sans serif for an unrecognized enum that reaches
-its switch. Rust retains only known wire fonts. At 0040..004a the reader
+its switch. Rust applies the [status-specific fallback](status-context.md#text-status-presentation) only on status routes. At 0040..004a the reader
 limits the body to 65536 [code points](apk/2.26.43.72-spoilers/status-limit.txt).
 The Rust journal already limits the entire encoded payload to 65536 bytes,
 so a decoded body cannot exceed that character bound.

@@ -129,6 +129,81 @@ mod tests {
         nested(6, &[b"\x0a\x01X".as_slice(), &nested(17, ctx)].concat())
     }
     #[test]
+    fn status_font_fallback_only_applies_to_present_status_fields() {
+        use crate::model::message::{MessageContent, Spoiler};
+        use crate::transport::quotes::{self, StatusFont};
+        let status = group_node().attr("from", "status@broadcast");
+        let payload = |font: Option<u8>, ctx: &[u8]| {
+            let mut extended = b"\x0a\x01X\x3d\x01\x02\x03\x04\x45\x05\x06\x07\x08".to_vec();
+            if let Some(value) = font {
+                extended.extend_from_slice(&[0x48, value]);
+            }
+            extended.extend(nested(17, ctx));
+            nested(6, &extended)
+        };
+        let font_of = |n: &crate::binary::Node, raw: &[u8]| {
+            let SyncEvent::NewMessage(m) = event(b"fixture", n, raw) else {
+                panic!()
+            };
+            let MessageContent::Text { style, .. } = m.content else {
+                panic!()
+            };
+            assert_eq!(style.text_argb, Some(0x04030201));
+            assert_eq!(style.background_argb, Some(0x08070605));
+            style.font
+        };
+        assert_eq!(font_of(&status, &payload(None, &[])), None);
+        for code in 0..=8 {
+            assert_eq!(
+                font_of(&status, &payload(Some(code), &[])),
+                StatusFont::from_wire(i32::from(code))
+            );
+        }
+        let raw = payload(Some(99), &[]);
+        assert_eq!(font_of(&status, &raw), Some(StatusFont::SansSerif));
+        assert_eq!(font_of(&node(), &raw), None);
+        assert_eq!(font_of(&group_node(), &raw), None);
+        assert_eq!(quotes::decode(&raw).unwrap().style.font, None);
+        let marked = payload(Some(99), b"\x90\x04\x01");
+        assert_eq!(font_of(&group_node(), &marked), Some(StatusFont::SansSerif));
+        let concealed = payload(Some(99), b"\xc8\x04\x01");
+        let SyncEvent::NewMessage(m) = event(b"fixture", &status, &concealed) else {
+            panic!()
+        };
+        assert!(
+            matches!(m.content,MessageContent::Spoiler(s) if matches!(*s,Spoiler::Text{style,..} if style.font==Some(StatusFont::SansSerif)))
+        );
+        assert!(m.status_preview.is_none());
+        let question = payload(Some(99), b"\xf8\x03\x01");
+        let SyncEvent::NewMessage(m) = event(b"fixture", &status, &question) else {
+            panic!()
+        };
+        assert!(
+            matches!(m.content,MessageContent::Question(q) if q.style.font==Some(StatusFont::SansSerif))
+        );
+    }
+
+    #[test]
+    fn status_text_payload_limit_precedes_android_display_limit() {
+        use crate::model::message::MessageContent;
+        let status = group_node().attr("from", "status@broadcast");
+        // Both length-delimited fields have a one-byte key and a three-byte length.
+        for text in ["a".repeat(65528), "😀".repeat(16382)] {
+            let raw = nested(6, &nested(1, text.as_bytes()));
+            assert_eq!(raw.len(), 65536);
+            let SyncEvent::NewMessage(m) = event(b"fixture", &status, &raw) else {
+                panic!()
+            };
+            assert!(matches!(m.content,MessageContent::Text{body,..} if body==text));
+            let over = nested(6, &nested(1, format!("{text}a").as_bytes()));
+            assert!(matches!(
+                event(b"fixture", &status, &over),
+                SyncEvent::UnsupportedMessage(_)
+            ));
+        }
+    }
+
+    #[test]
     fn group_status_context_requires_outer_group_marker_and_preserves_route() {
         use crate::model::ids::ChatId;
         const MARK: &[u8] = b"\x90\x04\x01";

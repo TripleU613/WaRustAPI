@@ -349,3 +349,34 @@ rollback, mode changes, ownership and cancellation.
 **Unknown.** Exact OS dispatch, scheduling overrides, native replacement
 policy and live property values. Rust does not install a background
 service. Due work resumes only with an opted-in listener.
+
+## Text status presentation
+
+**Confirmed, Android 2.26.43.72.** [FWj.CR9](apk/2.26.43.72-status-previews/reader.txt)
+003c..004c retains the original extended text in v3 and keeps the display
+copy in v16. [StringUtils.A0F](apk/2.26.43.72-spoilers/status-limit.txt)
+limits that copy to 65536 code points. The containment check at 00de
+reads v3. The constructor at 024a receives v16.
+
+At 01c6..0212 the reader checks presence separately for each color
+and the font. [Di6.dynamicMethod](apk/2.26.43.72-status-previews/extended.txt)
+identifies fields 7 and 8 as fixed32 ARGB colors and 9 as the font.
+A missing font skips assignment. [ECJ.forNumber](apk/2.26.43.72-spoilers/ECJ-forNumber.txt)
+recognizes 0 through 8 and returns null outside that range. FWj.CR9
+0202..0206 then selects [ECJ.A07](apk/2.26.43.72-spoilers/ECJ-values.txt),
+the zero-valued sans serif font.
+
+**Inferred Rust mapping.** Only a status broadcast or an extended group
+message with the outer status marker gets the fallback for an unknown
+integer. This includes questions and context-marked spoilers. Generic
+quote decoding and ordinary chats continue to omit unknown fonts.
+Concealment still takes priority over visible question and link rendering.
+
+**Verified offline.** The journal projection checks the 65536-byte
+envelope limit in signal::payload_fields before decoding extended text.
+Consequently no accepted UTF-8 body can exceed the display limit. The
+fixture accepts exactly 65536 encoded bytes for ASCII and supplementary
+text, preserves the body, and rejects one extra byte. Font tests cover
+all nine values, absence, unknown values, both colors and route selection.
+**Unknown** whether Android protobuf parsing keeps the presence bit for
+an unknown font integer before the reader and how the UI renders it.

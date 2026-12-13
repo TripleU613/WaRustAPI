@@ -1187,7 +1187,7 @@ fn project(
         {
             return unsupported();
         }
-        let Some((text, role)) = super::quotes::decode_with_role(payload) else {
+        let Some((text, role)) = super::quotes::decode_with_role(payload, status_text) else {
             return unsupported();
         };
         let Some(quoted) = text_quote(key, node, &text, own) else {

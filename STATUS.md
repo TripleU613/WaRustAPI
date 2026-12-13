@@ -1,3 +1,5 @@
+**Text status presentation (2026-12-13, offline).** [Status font fallback](docs/protocol/status-context.md#text-status-presentation) distinguishes missing and unknown values on broadcasts and marked group posts. The journal payload bound precedes the display limit.
+
 **Dependency audit (2026-12-13).** [Noise dependency refresh](docs/adr/0004-noise-backend-snow-without-ring.md#dependency-refresh-2026-12-13), serde_json 1.0.157 and url 2.5.9 address the seven previous lockfile findings. Local cargo-audit 0.23.0 reported one maintenance warning for chrono 0.4.45, also pulled by wacore-libsignal.
 
 **Status invite previews (2026-12-13, offline).** [V2 invite categories](docs/protocol/status-previews.md#invite-category) survive accepted link decoding and JSON round trips. Missing categories remain absent.

@@ -106,7 +106,7 @@ pub struct TextStyle {
     pub background_argb: Option<u32>,
     /// `textArgb`, ARGB with the alpha byte most significant.
     pub text_argb: Option<u32>,
-    /// `font`, when it names a font this build enumerates.
+    /// Present font, including the Android status reader’s SansSerif fallback.
     pub font: Option<StatusFont>,
 }
 
@@ -145,7 +145,7 @@ impl QuotedText {
 /// ignored. Callers gate on the top-level field set first. Returns None for
 /// context-marked spoilers to avoid presenting concealed text as ordinary text.
 pub fn decode(payload: &[u8]) -> Option<QuotedText> {
-    let (text, role) = decode_with_role(payload)?;
+    let (text, role) = decode_with_role(payload, false)?;
     // Callers that can only represent ordinary text (including quote
     // builders) must not silently discard the status spoiler marker.
     (!matches!(role, TextRole::Spoiler)).then_some(text)
@@ -159,7 +159,10 @@ pub(super) enum TextRole {
 
 /// F2g.A05 29ee..2a40 applies both flags independently. A concealed
 /// question must never fall through to the visible question renderer.
-pub(super) fn decode_with_role(payload: &[u8]) -> Option<(QuotedText, TextRole)> {
+pub(super) fn decode_with_role(
+    payload: &[u8],
+    status_text: bool,
+) -> Option<(QuotedText, TextRole)> {
     let envelope = Envelope::decode(payload).ok()?;
     let role = match envelope.extended.as_ref().and_then(|e| e.context.as_ref()) {
         Some(c) if c.is_spoiler => TextRole::Spoiler,
@@ -192,9 +195,12 @@ pub(super) fn decode_with_role(payload: &[u8]) -> Option<(QuotedText, TextRole)>
                 style: TextStyle {
                     background_argb,
                     text_argb,
-                    // An unrecognized font value is dropped rather than guessed
-                    // at: this build enumerates exactly 0..=8.
-                    font: font.and_then(StatusFont::from_wire),
+                    // Android 2.26.43.72 FWj.CR9 01ea..0212 checks presence
+                    // before falling back to ECJ.A07 for an unknown integer.
+                    font: font.and_then(|value| {
+                        StatusFont::from_wire(value)
+                            .or_else(|| status_text.then_some(StatusFont::SansSerif))
+                    }),
                 },
                 expiration: context.expiration.filter(|v| *v != 0),
                 stanza_id: context.stanza_id,
