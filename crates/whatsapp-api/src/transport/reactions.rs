@@ -83,6 +83,76 @@ fn invalid(reason: &'static str) -> Error {
     Error::invalid("reaction", reason)
 }
 
+/// Encode an Android sticker interaction offline, using an already resolved
+/// target chat, direction and optional participant. The participant is a
+/// user JID selected by the caller, independent of the target's device.
+/// Does not select recipients, transmit, or mutate the original status.
+pub fn status_sticker_payload(
+    target: &crate::model::message::MessageKey,
+    participant: Option<&Jid>,
+    sticker_key: &str,
+    kind: crate::model::status_notification::StickerInteractionKind,
+) -> Result<Vec<u8>> {
+    use crate::model::{ids::ChatId, status_notification::StickerInteractionKind};
+    // Android 2.26.43.72 FWs.AEW 000c..0020 checks String.length.
+    // Bound the input before copying, then check the entire journal payload.
+    if sticker_key.is_empty() || sticker_key.len() > 65536 {
+        return Err(invalid("invalid status sticker identifier length"));
+    }
+    let remote = target.chat.jid();
+    if remote.is_ad()
+        || remote.user.is_empty()
+        || ChatId::from_jid(remote).ok().as_ref() != Some(&target.chat)
+    {
+        return Err(invalid("invalid sticker target chat"));
+    }
+    if participant.is_some_and(|j| {
+        !j.is_user_like() || j.is_ad() || Jid::parse(&j.to_string()).as_ref().ok() != Some(j)
+    }) {
+        return Err(invalid("invalid sticker target participant"));
+    }
+    // DiW.110 -> DdS.dynamicMethod fields 1..3. Both false and UNKNOWN
+    // are written explicitly by DWO.A07 and FWs.AEW 00c6..00fa.
+    #[derive(prost::Message)]
+    struct Interaction {
+        #[prost(message, optional, tag = "1")]
+        target: Option<Key>,
+        #[prost(string, tag = "2")]
+        sticker_key: String,
+        #[prost(int32, optional, tag = "3")]
+        kind: Option<i32>,
+    }
+    #[derive(prost::Message)]
+    struct Status {
+        #[prost(message, optional, tag = "110")]
+        interaction: Option<Interaction>,
+    }
+    // EfE.A01 0068..00c6, DWO setters and DiT.dynamicMethod.
+    let key = Key {
+        remote_jid: Some(remote.to_string()),
+        from_me: Some(target.direction == Direction::Outgoing),
+        id: Some(target.id.as_str().to_owned()),
+        participant: participant.map(ToString::to_string),
+    };
+    if key_failure(&key).is_some() {
+        return Err(invalid("invalid sticker target key"));
+    }
+    let status = Status {
+        interaction: Some(Interaction {
+            target: Some(key),
+            sticker_key: sticker_key.into(),
+            kind: Some(match kind {
+                StickerInteractionKind::Unknown => 0,
+                StickerInteractionKind::Reaction => 1,
+            }),
+        }),
+    };
+    if status.encoded_len() > 65536 {
+        return Err(invalid("status sticker interaction exceeds journal limit"));
+    }
+    Ok(status.encode_to_vec())
+}
+
 /// Validate a reaction intent for a primary direct chat.
 pub fn validate(chat: &Jid, target: &MessageRef, emoji: Option<&str>) -> Result<()> {
     if target.key.chat.jid().to_non_ad() != chat.to_non_ad() {

@@ -145,3 +145,45 @@ alias and reopening the journal.
 **Unknown.** Live behavior, native cache invalidation after number changes,
 fallback settings and full local presentation. The saved association is
 historical evidence. See [own status lookup](status-notifications.md#own-status-lookup) for posts from this account.
+
+## Sticker interaction writer
+
+**Confirmed, Android 2.26.43.72 static.** Two field writes to
+DiW.statusStickerInteractionMessage_ appear in classes8.dex.
+[FWs.AEW](apk/2.26.43.72-status-interaction-writer/writer.txt)
+000c–0020 checks for null or zero Java string length, branching to
+the error path at 0128. At 0078–00be it attaches the key and sticker
+identifier. At 00be–00fa it uses E9r.forNumber, falls back to A02
+and sets the type presence bit. At 0114 it attaches DdS to DiW.
+[Djf.AET](apk/2.26.43.72-status-interaction-writer/legacy.txt)
+has a separate missing-string branch controlled by F1S.A05 at 0026.
+The [field descriptors and enum](apk/2.26.43.72-status-interactions/)
+identify root 110 and types UNKNOWN (0) and REACTION (1).
+
+[Ele.A02](apk/2.26.43.72-status-interaction-writer/resolve.txt)
+and Djf.AET both reach [EfE.A01](apk/2.26.43.72-status-interaction-writer/key.txt).
+At 0068–0094 this writes the remote, ID and fromMe bit through DWO.
+[EfE.A00](apk/2.26.43.72-status-interaction-key/address.txt) can substitute
+an address and falls back to the original. The [remote setter](apk/2.26.43.72-status-interaction-key/remote.txt)
+and [participant setter](apk/2.26.43.72-status-interaction-key/author.txt)
+write distinct strings. [A04](apk/2.26.43.72-status-interaction-writer/id.txt)
+sets the ID and [A07](apk/2.26.43.72-status-interaction-writer/direction.txt)
+writes even a false direction. Participant inclusion at 0094–00c6
+depends on the available identity, flags and JID category. See the
+[DiT descriptor](apk/2.26.43.72-album-links/DiT-dynamicMethod.txt).
+
+**Inferred Rust mapping.** The offline library takes the resolved target
+and optional participant separately. It never promotes a device sender
+or a received participant claim automatically. Outgoing target means
+fromMe true. The existing reaction key type preserves field presence.
+The 65536-byte envelope bound and user-level participant requirement
+are local constraints.
+
+**Verified offline.** A literal byte fixture checks present false, explicit
+unknown, absent participant and a whitespace sticker key. Incoming direct
+projection reverses direction. The own-copy reader preserves both directions
+on a status target with a separate participant. Invalid participant,
+empty identifier and oversized envelope fail locally.
+
+**Unknown.** Effective writer selection, automatic identity resolution,
+delivery and application to a saved status remain unverified.

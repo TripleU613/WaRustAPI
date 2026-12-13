@@ -1988,6 +1988,13 @@
       "description": "Delete the exact local row and return whether it existed. Journal events are independent."
     },
     {
+      "symbol": "whatsapp_api::transport::reactions::status_sticker_payload",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Encode an offline status sticker interaction from a resolved target MessageKey, optional user-level participant JID, nonempty sticker_key and Unknown or Reaction kind. The target direction determines fromMe. No device sender inference, status mutation or transmission. Maximum 65536 encoded bytes."
+    },
+    {
       "symbol": "whatsapp_api::transport::group_send::status_preview_with_uploads",
       "x-cli": null,
       "x-transport": [

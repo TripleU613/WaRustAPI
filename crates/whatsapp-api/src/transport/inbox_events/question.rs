@@ -217,6 +217,60 @@ mod tests {
         .encode_to_vec()
     }
     #[test]
+    fn status_interaction_writer_direction_and_presence() {
+        use crate::{
+            model::status_notification::StickerInteractionKind::*,
+            transport::reactions::status_sticker_payload as encode,
+        };
+        let mut target = MessageKey {
+            chat: ChatId::from_jid(&Jid::parse("1@lid").unwrap()).unwrap(),
+            sender: None,
+            direction: Direction::Incoming,
+            id: MessageId::new("Q").unwrap(),
+        };
+        let raw = encode(&target, None, " ", Unknown).unwrap();
+        assert_eq!(
+            raw,
+            b"\xf2\x06\x13\x0a\x0c\x0a\x051@lid\x10\x00\x1a\x01Q\x12\x01 \x18\x00"
+        );
+        let SyncEvent::NewMessage(m) = event(b"fixture", &node(), &raw) else {
+            panic!()
+        };
+        let MessageContent::StatusStickerInteraction(s) = m.content else {
+            panic!()
+        };
+        assert_eq!(s.target.direction, Direction::Outgoing);
+        assert_eq!(s.kind, Unknown);
+        assert_eq!(s.sticker_key, " ");
+        assert!(encode(&target, None, "", Reaction).is_err());
+        assert!(encode(&target, None, &"x".repeat(65536), Reaction).is_err());
+        let group = Jid::parse("123@g.us").unwrap();
+        assert!(encode(&target, Some(&group), "S", Reaction).is_err());
+        let author = Jid::parse("2@lid").unwrap();
+        assert!(encode(&target, Some(&author.with_device(1)), "S", Reaction).is_err());
+        target.chat = ChatId::from_jid(&Jid::parse("status@broadcast").unwrap()).unwrap();
+        for direction in [Direction::Incoming, Direction::Outgoing] {
+            target.direction = direction;
+            let raw = encode(&target, Some(&author), "🎉", Reaction).unwrap();
+            let (MessageContent::StatusStickerInteraction(s), None) = decode(
+                b"fixture",
+                &group_node(),
+                &raw,
+                &[110],
+                &[],
+                Direction::Outgoing,
+            )
+            .unwrap() else {
+                panic!()
+            };
+            assert_eq!(s.target, target);
+            assert_eq!(s.kind, Reaction);
+            assert_eq!(s.sticker_key, "🎉");
+            assert_eq!(s.participant.as_deref(), Some("2@lid"));
+        }
+    }
+
+    #[test]
     fn status_interaction_scoped_and_redacted() {
         use crate::model::status_notification::StickerInteractionKind::*;
         let raw = b"\xf2\x06\x11\x0a\x0a\x0a\x051@lid\x1a\x01Q\x12\x01S\x18\x01";
