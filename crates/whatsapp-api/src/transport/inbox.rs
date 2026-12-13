@@ -6709,6 +6709,11 @@ mod tests {
                 b"\xda\x02\x05\x0a\x01B\x20\x01",
                 Some("button"),
             ),
+            (
+                "FLOW-REPLY",
+                b"\x82\x03\x09\x0a\x03\x0a\x01X\x12\x02\x18\x02",
+                Some("flow"),
+            ),
             ("ONE-CARD", b"\x22\x06\x82\x01\x03abc", Some("vcard")),
             (
                 "MANY-CARDS",
@@ -6793,6 +6798,9 @@ mod tests {
                             single_select: true,
                             ..
                         } if row_id == "L" => assert_eq!(kind, "list"),
+                        SelectionReply::NativeFlow {
+                            version: 2, text, ..
+                        } if text == "X" => assert_eq!(kind, "flow"),
                         SelectionReply::Button { id, .. } if id == "B" => {
                             assert_eq!(kind, "button")
                         }

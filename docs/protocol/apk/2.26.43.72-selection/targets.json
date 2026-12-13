@@ -99,6 +99,136 @@
       "crates/whatsapp-api/src/model/message.rs"
     ]
   },
+  "selection-flow-account": {
+    "class": "LX/09O;",
+    "file": "flow-account.txt",
+    "method_filter": "BU7",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/selection.rs",
+      "crates/whatsapp-api/src/model/message.rs"
+    ]
+  },
+  "selection-flow-body": {
+    "class": "LX/BO6;",
+    "file": "flow-body.txt",
+    "method_filter": "dynamicMethod",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/selection.rs",
+      "crates/whatsapp-api/src/model/message.rs"
+    ]
+  },
+  "selection-flow-case": {
+    "class": "LX/BOa;",
+    "file": "flow-case.txt",
+    "method_filter": "A00",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/selection.rs",
+      "crates/whatsapp-api/src/model/message.rs"
+    ]
+  },
+  "selection-flow-delegate": {
+    "class": "LX/09G;",
+    "file": "flow-delegate.txt",
+    "method_filter": "BU7",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/selection.rs",
+      "crates/whatsapp-api/src/model/message.rs"
+    ]
+  },
+  "selection-flow-device": {
+    "class": "LX/09O;",
+    "file": "flow-device.txt",
+    "method_filter": "BU8",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/selection.rs",
+      "crates/whatsapp-api/src/model/message.rs"
+    ]
+  },
+  "selection-flow-format": {
+    "class": "LX/BtJ;",
+    "file": "flow-format.txt",
+    "method_filter": "forNumber",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/selection.rs",
+      "crates/whatsapp-api/src/model/message.rs"
+    ]
+  },
+  "selection-flow-integer": {
+    "class": "LX/00E;",
+    "file": "flow-integer.txt",
+    "method_filter": "A0a",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/selection.rs",
+      "crates/whatsapp-api/src/model/message.rs"
+    ]
+  },
+  "selection-flow-map": {
+    "class": "LX/08Y;",
+    "file": "flow-map.txt",
+    "method_filter": "<init>",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/selection.rs",
+      "crates/whatsapp-api/src/model/message.rs"
+    ]
+  },
+  "selection-flow-outer": {
+    "class": "LX/BOa;",
+    "file": "flow-outer.txt",
+    "method_filter": "dynamicMethod",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/selection.rs",
+      "crates/whatsapp-api/src/model/message.rs"
+    ]
+  },
+  "selection-flow-payload": {
+    "class": "LX/BOI;",
+    "file": "flow-payload.txt",
+    "method_filter": "dynamicMethod",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/selection.rs",
+      "crates/whatsapp-api/src/model/message.rs"
+    ]
+  },
+  "selection-flow-primary": {
+    "class": "Lcom/whatsapp/infra/core/jid/UserJid;",
+    "file": "flow-primary.txt",
+    "method_filter": "getPrimaryDevice",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/selection.rs",
+      "crates/whatsapp-api/src/model/message.rs"
+    ]
+  },
+  "selection-flow-property": {
+    "class": "LX/08Y;",
+    "file": "flow-property.txt",
+    "method_filter": "A0I",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/selection.rs",
+      "crates/whatsapp-api/src/model/message.rs"
+    ]
+  },
+  "selection-flow-values": {
+    "class": "LX/BtJ;",
+    "file": "flow-values.txt",
+    "method_filter": "<clinit>",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/selection.rs",
+      "crates/whatsapp-api/src/model/message.rs"
+    ]
+  },
   "selection-list": {
     "class": "LX/Cf2;",
     "file": "list.txt",

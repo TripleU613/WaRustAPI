@@ -1,0 +1,5 @@
+# LX/BO6;  (2 fields)
+#   followed helper LX/8t2;->A1Y
+#   followed helper LX/2L7;->A1U
+   1  text
+   2  format

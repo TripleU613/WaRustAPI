@@ -1,3 +1,5 @@
+**Native flow responses (2026-12-12, offline).** Private selection events retain body, format, name, version and opaque parameter text. Incoming and synchronized versions follow separate rules. A call permission response is recorded without granting permission. [Trace](docs/protocol/selection-replies.md#native-flow-responses).
+
 **Selection replies (2026-12-12, offline).** Direct, group and held own-device events preserve template selections, list replies and display-text button replies. [APK trace and limits](docs/protocol/selection-replies.md).
 
 **Location cancellation targets (2026-12-12, offline).** New private events derive the parent key from the authenticated chat, the cancellation direction and sender claims, including the status exception. Older events remain unchanged. [APK trace](docs/protocol/location.md#cancellation-target-keys).

@@ -53,6 +53,55 @@ duplicate suppression for all three roots. Their media labels are synthetic.
 Literal and synthetic fixtures cover group quotes, UTF-16 boundaries,
 unknown enums, missing defaults and explicit carousel zero.
 
-**Unknown.** Native flow responses, validation against an original menu,
+**Unknown.** Validation against an original menu,
 display transformations after the reader, sending and live handset behavior
 remain unverified here.
+
+## Native flow responses
+
+**Confirmed static, Android 2.26.43.72.** [DiW field 48](apk/2.26.43.72-selection/BOa.refs.txt)
+reaches [Cf2.CR7](apk/2.26.43.72-selection/list.txt) at 010a.
+[BOa.dynamicMethod](apk/2.26.43.72-selection/flow-outer.txt) at 006e
+places body at 1, a oneof message at 2 and context at 15.
+[BOa.A00](apk/2.26.43.72-selection/flow-case.txt) checks case 2 and casts
+the object to BOI. [BOI](apk/2.26.43.72-selection/BOI.fields.txt)
+holds name, paramsJson and a signed version. [BO6](apk/2.26.43.72-selection/BO6.fields.txt)
+holds text and format. At 027a..028e [BtJ.forNumber](apk/2.26.43.72-selection/flow-format.txt)
+maps 1 to [EXTENSIONS_1](apk/2.26.43.72-selection/flow-values.txt).
+Unrecognized values default to DEFAULT.
+
+At 0158..017c Cf2 compares Java String.length on the parameters with
+[00E.A0a](apk/2.26.43.72-selection/flow-integer.txt) property 0x7e6f.
+[08Y.A0I](apk/2.26.43.72-selection/flow-property.txt) inserts 0x40000
+(262144 UTF-16 units) for that key into the [constructor map](apk/2.26.43.72-selection/flow-map.txt).
+Rust uses this bundled value. Its existing 65536-byte wire admission limit
+applies first. The effective server override is **unknown**.
+
+At 01d8..022a the envelope ownership bit controls the version branch.
+An own message or version at least three jumps to 02fa, which passes
+the version-greater-than-three flag to 024c. A received lower version
+logs and retains the initial rejection flag. Thus incoming accepts exactly
+three and own copies accept signed values up to three. Missing body,
+empty text or more than 1024 UTF-16 units fails at 029c..02b4. At
+02b4..02f4 the factory copies the parameter string without parsing it.
+
+**Implemented offline.** The private Selection.NativeFlow reply preserves
+opaque parameter text, including malformed JSON. No action is executed.
+The shared context path resolves quotes and rejects expired content.
+Tests cover direction, format fallback, missing and oversized fields,
+supplementary characters, duplicate roots, opaque parameters and an
+encrypted own-device version-two copy. Summary output omits these fields.
+
+**Confirmed static.** Cf2 only routes call_permission_request to the
+special fallback when 09F.BU7 is true. Both [declared implementations](apk/2.26.43.72-selection/flow-overrides.txt)
+call [09O.BU8(false)](apk/2.26.43.72-selection/flow-device.txt).
+At 000e..002e it reads the local registration_device_id with default
+zero and returns true for positive values. [UserJid.getPrimaryDevice](apk/2.26.43.72-selection/flow-primary.txt)
+passes zero to the device factory.
+
+**Inferred for this primary client.** The local device is zero even
+when the message is a copy sent by another device. The ordinary flow
+reader applies. Recording the result does not grant call permission.
+
+**Unknown.** Runtime dispatch, property overrides, handset behavior and
+parent validation remain unverified.

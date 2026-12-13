@@ -49,7 +49,7 @@ store inspections ([HTTP API parity](#http-api-parity)). Every other operation i
 
 | Feature | State | CLI | Evidence | Blockers / next |
 |---|---|---|---|---|
-| Template, list and button replies | direct, group and held own-device receive offline | `events` | [selection replies](protocol/selection-replies.md) | Native flow responses, parent validation, sending and handset behavior |
+| Template, list, button and native flow replies | direct, group and held own-device receive offline | `events` | [selection replies](protocol/selection-replies.md) | Runtime limits, parent validation, sending and handset behavior |
 | Location requests and cancellations | requests, direct cancellation keys and own copies offline | `events` | [location](protocol/location.md#requests-and-cancellations) | Stored parent matching, sending and handset behavior |
 | Live-location snapshots | direct, group and held own-device receive offline | `events` | [location](protocol/location.md#live-location-snapshots) | Session expiry, update ordering, sending and handset behavior |
 | Static map pins with signature-checked previews | direct, group and held own-device receive offline | `events` | [location](protocol/location.md) | Live receive, native preview classifier, sending and live updates |

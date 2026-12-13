@@ -1,5 +1,5 @@
 //! Android 2.26.43.72 reply readers. See docs/protocol/selection-replies.md.
-use super::{MessageContent, Node, SharedContext};
+use super::{Direction, MessageContent, Node, SharedContext};
 use crate::model::{jid::Jid, message::SelectionReply};
 use prost::Message;
 
@@ -12,6 +12,72 @@ struct Envelope {
     list: Option<List>,
     #[prost(message, optional, tag = "43")]
     button: Option<Button>,
+    // DiW.interactiveResponseMessage. BOa.dynamicMethod 006e.
+    #[prost(message, optional, tag = "48")]
+    interactive: Option<Interactive>,
+}
+
+#[derive(Message)]
+struct Interactive {
+    #[prost(message, optional, tag = "1")]
+    body: Option<Body>,
+    // BOa.A00 checks oneof case 2 and casts to BOI.
+    #[prost(message, optional, tag = "2")]
+    flow: Option<Flow>,
+    #[prost(message, optional, tag = "15")]
+    context: Option<SharedContext>,
+}
+
+// BO6.dynamicMethod and BtJ.forNumber.
+#[derive(Message)]
+struct Body {
+    #[prost(string, tag = "1")]
+    text: String,
+    #[prost(int32, tag = "2")]
+    format: i32,
+}
+
+// BOI.dynamicMethod 0056. The version is int32.
+#[derive(Message)]
+struct Flow {
+    #[prost(string, tag = "1")]
+    name: String,
+    #[prost(string, tag = "2")]
+    params_json: String,
+    #[prost(int32, tag = "3")]
+    version: i32,
+}
+
+impl Interactive {
+    fn selection(self, direction: Direction) -> Option<(SelectionReply, Option<SharedContext>)> {
+        let f = self.flow?;
+        let b = self.body?;
+        // Cf2.CR7 0158..017c, 08Y.A0I 4f7c..4f9a. The outer 64 KiB
+        // admission limit is stricter than property 0x7e6f's bundled value.
+        if f.params_json.encode_utf16().count() > 0x40000 {
+            return None;
+        }
+        // Cf2.CR7 01a8..0254, 02fa..0302. The call permission exception
+        // requires 09O.BU8(false) = local device ID > 0. We are primary,
+        // even when processing a synchronized copy from a different device.
+        if f.version > 3 || (direction == Direction::Incoming && f.version < 3) {
+            return None;
+        }
+        // Cf2.CR7 0298..02b4 counts Java UTF-16 units.
+        if b.text.is_empty() || b.text.encode_utf16().count() > 1024 {
+            return None;
+        }
+        Some((
+            SelectionReply::NativeFlow {
+                name: f.name,
+                params_json: f.params_json,
+                version: f.version,
+                text: b.text,
+                extensions_1: b.format == 1,
+            },
+            self.context,
+        ))
+    }
 }
 
 // BOV.dynamicMethod 006a. Cey.CR7 checks presence only for the carousel.
@@ -68,12 +134,15 @@ pub(super) fn decode(
     payload: &[u8],
     fields: &[u32],
     own: &[Jid],
+    direction: Direction,
 ) -> Option<(MessageContent, Option<u32>)> {
     if fields.iter().filter(|&&n| n != 35).count() != 1 {
         return None;
     }
     let e = Envelope::decode(payload).ok()?;
-    let (reply, context) = if let Some(t) = e.template {
+    let (reply, context) = if let Some(i) = e.interactive {
+        i.selection(direction)?
+    } else if let Some(t) = e.template {
         (
             SelectionReply::Template {
                 id: t.id,
@@ -127,6 +196,101 @@ mod tests {
         tests::{group_node, node},
     };
     use super::*;
+    #[test]
+    fn native_flow_literal_keeps_opaque_parameters_and_quote() {
+        let raw=b"\x82\x03\x19\x0a\x05\x0a\x01X\x10\x01\x12\x0b\x0a\x01F\x12\x04oops\x18\x03\x7a\x03\x0a\x01Q";
+        let SyncEvent::NewMessage(m) = event(b"fixture", &group_node(), raw) else {
+            panic!()
+        };
+        let json = serde_json::to_vec(&m.content).unwrap();
+        assert_eq!(
+            serde_json::from_slice::<MessageContent>(&json).unwrap(),
+            m.content
+        );
+        let MessageContent::Selection {
+            reply,
+            quoted: Some(q),
+        } = m.content
+        else {
+            panic!()
+        };
+        assert_eq!(q.key.id.as_str(), "Q");
+        assert_eq!(q.key.chat, m.key.chat);
+        assert_eq!(format!("{reply:?}"), "SelectionReply([redacted])");
+        assert_eq!(
+            reply,
+            SelectionReply::NativeFlow {
+                name: "F".into(),
+                params_json: "oops".into(),
+                version: 3,
+                text: "X".into(),
+                extensions_1: true
+            }
+        );
+    }
+
+    #[test]
+    fn native_flow_direction_limits_defaults_and_fallbacks() {
+        let make = |version| Interactive {
+            body: Some(Body {
+                text: "🌍".repeat(512),
+                format: 99,
+            }),
+            flow: Some(Flow {
+                version,
+                ..Default::default()
+            }),
+            context: None,
+        };
+        for version in [-1, 0, 1, 2, 3, 4] {
+            for direction in [Direction::Incoming, Direction::Outgoing] {
+                let expected = version == 3 || (version < 3 && direction == Direction::Outgoing);
+                let result = make(version).selection(direction);
+                assert_eq!(result.is_some(), expected);
+                if let Some((reply, _)) = result {
+                    assert!(matches!(
+                        reply,
+                        SelectionReply::NativeFlow {
+                            extensions_1: false,
+                            ..
+                        }
+                    ));
+                }
+            }
+        }
+        let mut max = make(3);
+        max.flow.as_mut().unwrap().params_json = "a".repeat(0x40000);
+        assert!(max.selection(Direction::Incoming).is_some());
+        let mut permission = make(3);
+        permission.flow.as_mut().unwrap().name = "call_permission_request".into();
+        assert!(
+            matches!(permission.selection(Direction::Incoming),Some((SelectionReply::NativeFlow{name,..},None)) if name=="call_permission_request")
+        );
+        for case in 0..5 {
+            let mut i = make(3);
+            match case {
+                0 => i.body = None,
+                1 => i.flow = None,
+                2 => i.body.as_mut().unwrap().text.clear(),
+                3 => i.body.as_mut().unwrap().text.push('x'),
+                _ => i.flow.as_mut().unwrap().params_json = "a".repeat(0x40001),
+            }
+            assert!(i.selection(Direction::Incoming).is_none());
+        }
+        for raw in [
+            &b"\x82\x03\x00"[..],
+            b"\x82\x03\x00\xea\x01\x00",
+            b"\x82\x03\x00\x82\x03\x00",
+            b"\x82\x03\x09\x0a\x03\x0a\x01X\x12\x02\x18\x02",
+            b"\x82\x03\x0e\x0a\x03\x0a\x01X\x12\x02\x18\x03\x7a\x03\xc8\x01\x01",
+        ] {
+            assert!(matches!(
+                event(b"fixture", &node(), raw),
+                SyncEvent::UnsupportedMessage(_)
+            ));
+        }
+    }
+
     #[test]
     fn selection_wire_defaults_quotes_and_unknown_types() {
         for (bytes, want) in [

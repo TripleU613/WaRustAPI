@@ -636,8 +636,10 @@ fn project(
         let Ok(fields) = crate::signal::direct::payload_fields(payload) else {
             return unsupported();
         };
-        if fields.iter().any(|n| matches!(n, 29 | 39 | 43)) {
-            let Some(content) = selection::decode(key, node, payload, &fields, own) else {
+        if fields.iter().any(|n| matches!(n, 29 | 39 | 43 | 48)) {
+            let Some(content) =
+                selection::decode(key, node, payload, &fields, own, Direction::Incoming)
+            else {
                 return unsupported();
             };
             return event_with_content(key, node, payload, Some(content), own);
@@ -1647,13 +1649,16 @@ pub(super) fn own_device_message(
     if node.get_attr("edit").is_some() {
         return Ok(None);
     }
-    if crate::signal::direct::payload_fields(payload).is_ok_and(|fields| fields.contains(&51)) {
+    let Ok(fields) = crate::signal::direct::payload_fields(payload) else {
+        return Ok(None);
+    };
+    if fields.contains(&51) {
         return own_device_keep(tx, chat, node, payload);
     }
-    if crate::signal::direct::payload_fields(payload).is_ok_and(|fields| fields.contains(&46)) {
+    if fields.contains(&46) {
         return own_device_reaction(tx, chat, node, payload);
     }
-    if crate::signal::direct::payload_fields(payload).is_ok_and(|fields| fields.contains(&50)) {
+    if fields.contains(&50) {
         return own_device_vote(tx, chat, node, payload);
     }
     let mut projection = Node::new("message")
@@ -1663,11 +1668,27 @@ pub(super) fn own_device_message(
         projection = projection.attr("t", t.clone());
     }
     let projection_key = format!("received:{chat}:{id}");
+    // Cf2.CR7 checks the authenticated envelope's direction for legacy flow versions.
+    let content = if fields.contains(&48) {
+        let Some(reply) = selection::decode(
+            projection_key.as_bytes(),
+            &projection,
+            payload,
+            &fields,
+            own,
+            Direction::Outgoing,
+        ) else {
+            return Ok(None);
+        };
+        Some(reply)
+    } else {
+        None
+    };
     let projected = project(
         projection_key.as_bytes(),
         &projection,
         payload,
-        None,
+        content,
         None,
         None,
         own,

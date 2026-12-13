@@ -258,6 +258,19 @@ impl TryFrom<Bytes> for LocationThumbnail {
 /// Android selection replies, without executing any associated action.
 #[derive(Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub enum SelectionReply {
+    /// Native flow result, kept as untrusted message data.
+    NativeFlow {
+        /// Flow name.
+        name: String,
+        /// Original parameter text. No parsing or action is implied.
+        params_json: String,
+        /// Wire version.
+        version: i32,
+        /// Display body.
+        text: String,
+        /// Android EXTENSIONS_1 format. False denotes DEFAULT.
+        extensions_1: bool,
+    },
     /// Template button selection.
     Template {
         /// Selected identifier.

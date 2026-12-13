@@ -1,0 +1,21 @@
+# class: LX/BtJ;
+# extends: Ljava/lang/Enum;
+
+.method public <clinit>(V)  # .registers 4
+    # full signature: LX/BtJ;-><clinit>()V
+    0000..0004  const-string  v1, "DEFAULT"
+    0004..0006  const/4  v0, #0x0
+    0006..000a  new-instance  v3, LX/BtJ;
+    000a..0010  invoke-direct  {v3, v1, v0, v0}, LX/BtJ;-><init>(Ljava/lang/String;II)V
+    0010..0014  sput-object  v3, LX/BtJ;->A01:LX/BtJ;
+    0014..0018  const-string  v2, "EXTENSIONS_1"
+    0018..001a  const/4  v0, #0x1
+    001a..001e  new-instance  v1, LX/BtJ;
+    001e..0024  invoke-direct  {v1, v2, v0, v0}, LX/BtJ;-><init>(Ljava/lang/String;II)V
+    0024..0028  sput-object  v1, LX/BtJ;->A02:LX/BtJ;
+    0028..002a  const/4  v0, #0x2
+    002a..002e  new-array  v0, v0, [LX/BtJ;
+    002e..0034  invoke-static  {v3, v1, v0}, LX/2L7;->A1V(Ljava/lang/Object;Ljava/lang/Object;[Ljava/lang/Object;)V
+    0034..0038  sput-object  v0, LX/BtJ;->A00:[LX/BtJ;
+    0038..003a  return-void
+.end method

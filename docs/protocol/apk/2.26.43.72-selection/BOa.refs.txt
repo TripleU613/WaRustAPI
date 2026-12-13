@@ -1,0 +1,18 @@
+classes7.dex  LX/BWr;->AER(VLL)
+  read opcode 0x54, dex byte offset: 0x318aa8
+classes7.dex  LX/Cf2;->CR7(LL)
+  read opcode 0x54, dex byte offset: 0x52b16a
+classes7.dex  LX/Ci4;->AER(VLL)
+  read opcode 0x54, dex byte offset: 0x547508
+classes7.dex  LX/CvX;->run(V)
+  read opcode 0x54, dex byte offset: 0x5b0086
+classes8.dex  LX/DDS;->A07(LL)
+  read opcode 0x54, dex byte offset: 0x3f48ba
+classes8.dex  LX/DWP;->A0a(VL)
+  write opcode 0x5b, dex byte offset: 0x44c864
+classes8.dex  LX/F2g;->A01(LLL)
+  read opcode 0x54, dex byte offset: 0x681336
+classes8.dex  LX/F2g;->A04(VLL)
+  read opcode 0x54, dex byte offset: 0x681dfa
+classes8.dex  LX/F44;->A0U(LLLL)
+  read opcode 0x54, dex byte offset: 0x6d93c0

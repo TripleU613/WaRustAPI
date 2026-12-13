@@ -1,0 +1,14 @@
+# class: LX/08Y;
+# extends: LX/00E;
+
+.method public A0I(VL)  # .registers 56
+    # full signature: LX/08Y;->A0I(Lcom/google/common/collect/ImmutableMap$Builder;)V
+    # selected instruction ranges only
+    4f7c..4f80  const/16  v0, #0x7e6f
+    4f80..4f86  invoke-static  {v0}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+    4f86..4f88  move-result-object  v1
+    4f88..4f8c  const/high16  v0, #0x40000
+    4f8c..4f92  invoke-static  {v0}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+    4f92..4f94  move-result-object  v0
+    4f94..4f9a  invoke-virtual  {v14, v1, v0}, Lcom/google/common/collect/ImmutableMap$Builder;->put(Ljava/lang/Object;Ljava/lang/Object;)Lcom/google/common/collect/ImmutableMap$Builder;
+.end method

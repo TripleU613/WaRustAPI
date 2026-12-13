@@ -131,6 +131,9 @@ pub(super) fn payload(payload: &[u8], chat: &Jid) -> Option<Zeroizing<Vec<u8>>> 
         list_reply: Option<Vec<u8>>,
         #[prost(bytes = "vec", optional, tag = "43")]
         button_reply: Option<Vec<u8>>,
+        // DiW.interactiveResponseMessage, Cf2.CR7.
+        #[prost(bytes = "vec", optional, tag = "48")]
+        flow_reply: Option<Vec<u8>>,
         #[prost(bytes = "vec", optional, tag = "66")]
         ptv: Option<Vec<u8>>,
         #[prost(bytes = "vec", optional, tag = "12")]
@@ -191,6 +194,7 @@ pub(super) fn payload(payload: &[u8], chat: &Jid) -> Option<Zeroizing<Vec<u8>>> 
                 | 39
                 | 43
                 | 46
+                | 48
                 | 50
                 | 51
                 | 64
@@ -235,6 +239,7 @@ pub(super) fn payload(payload: &[u8], chat: &Jid) -> Option<Zeroizing<Vec<u8>>> 
         || text.template_reply.is_some()
         || text.list_reply.is_some()
         || text.button_reply.is_some()
+        || text.flow_reply.is_some()
     {
         text.context = Some(outer.context.unwrap_or_default());
         Some(Zeroizing::new(text.encode_to_vec()))
