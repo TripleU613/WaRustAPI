@@ -141,3 +141,38 @@ features, 26 default CLI/API-symbol tests and the experimental CLI build.
 The seven-topic APK bundle reproduced exactly. The reduced-feature build retains
 three existing unused warnings in app-state test helpers and outgoing media;
 strict all-feature checks pass without warnings.
+
+### Peer poll questions
+
+**Confirmed, Android 2.26.43.72.** The [edit manager and predicates](apk/2.26.43.72-poll-edit-time/)
+show 16C.A00 0470..04ae checking the two poll types and chat exclusion.
+1xJ.A01 0014..002a reads integer 0x6136 (24886) and compares it with 2.
+On that enabled branch F3D.A05 0008..0026 reports a late edit only when
+the incoming timestamp exceeds the saved end time. At 0b12..0b1c the
+manager copies the new question into the cloned poll. At 0420 and 2206
+it calls [Eec.A00](apk/2.26.43.72-poll-history/poll-history-edit.txt)
+to append a named revision if history exists. [Dji.AET](apk/2.26.43.72-vote-clock/writer.txt)
+01ce..0246 pairs the digest with the nonempty edit stanza ID.
+
+**Inferred mapping.** The peer projector requires the enabled branch,
+an authenticated original direct or group parent and the existing 2983
+edit window. Rust accepts a full text poll replacement only when version,
+ordered choices, selection limit, deadline and other projected settings
+match. Quiz, image, hidden and quoted forms are excluded. The journal
+emits an Edited event. The encrypted parent keeps its original creation
+bytes and secret. A separate current revision stores the digest, edit ID
+and stanza time. Older edits cannot replace it. Existing question history
+keeps each admitted edit digest under its ID. These writes share the event
+transaction and chat clearing removes both revision fields.
+
+Votes referencing edits require a matching saved revision. Direct vote
+preparation binds the latest edit ID and digest into its existing pre-write
+check and includes both in metadata when property 31593 is enabled.
+The original options and vote secret continue to determine the ballot.
+
+**Verified offline.** Deadline equality and overflow past the deadline,
+changed end time, stale and duplicate edits, changed choices, direct and
+group isolation, journal updates, reopen and stamped direct vote decryption.
+
+**Unknown.** Live delivery, own-device question edits, option mutations,
+revoked or orphaned edit reconciliation and historical edit imports.

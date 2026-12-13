@@ -144,6 +144,7 @@ fn project(version: u8, p: Creation) -> Option<(AndroidPoll, Option<SharedContex
 }
 
 pub(in crate::transport) struct VoteParent {
+    pub edit: Option<(String, [u8; 32])>,
     pub name: String,
     pub secret: [u8; 32],
     pub options: Vec<String>,
@@ -178,6 +179,7 @@ pub(in crate::transport) fn vote_parent(
 pub(in crate::transport) fn decoded_parent(plain: &[u8]) -> Option<VoteParent> {
     if let Some(poll) = super::super::polls::decode_poll(plain) {
         return Some(VoteParent {
+            edit: None,
             name: poll.name,
             secret: poll.secret?,
             options: poll.options,
@@ -253,6 +255,7 @@ pub(super) fn extended_vote_parent(payload: &[u8]) -> Option<VoteParent> {
     let secret = field(field(payload, 35)?, 3)?.try_into().ok()?;
     let addable = poll.allow_add_option == Some(true);
     Some(VoteParent {
+        edit: None,
         name: poll.name,
         secret,
         options: poll.options.into_iter().map(|o| o.name).collect(),
@@ -261,6 +264,42 @@ pub(super) fn extended_vote_parent(payload: &[u8]) -> Option<VoteParent> {
         addable,
         quiz_or_image: poll.quiz || poll.images,
     })
+}
+
+// Android 2.26.43.72 16C.A00 0b12..0b1c copies the edited name.
+// Compare all projected poll attributes before admitting a question-only edit.
+pub(super) fn question_edit(parent: &[u8], replacement: &[u8], time: i64) -> Option<String> {
+    let (mut original, context) = parse(parent)?;
+    let (edited, new_context) = parse(replacement)?;
+    if context.is_some()
+        || new_context.is_some()
+        || original.images
+        || original.quiz
+        || original.hide_participant_name == Some(true)
+        || original.end_time_ms.is_some_and(|end| time > end)
+    {
+        return None;
+    }
+    for payload in [parent, replacement] {
+        let tag = super::context::root(payload)?;
+        let mut body = super::context::field(payload, tag)?;
+        if tag == 93 {
+            body = super::context::field(super::context::field(body, 1)?, 49)?;
+        }
+        let fields = crate::signal::direct::payload_fields(body).ok()?;
+        if fields.iter().any(|f| !matches!(f,2..=4|6|7|9..=11))
+            || [2, 4, 6, 7, 9, 10, 11]
+                .iter()
+                .any(|n| fields.iter().filter(|f| *f == n).count() > 1)
+            || !super::context::repeated(body, 3, 13)?
+                .into_iter()
+                .all(named_choice)
+        {
+            return None;
+        }
+    }
+    original.name.clone_from(&edited.name);
+    (original == edited).then_some(edited.name)
 }
 
 pub(in crate::transport) fn valid(payload: &[u8]) -> bool {
@@ -295,6 +334,20 @@ mod tests {
         let mut out = Vec::new();
         prost::encoding::bytes::encode(tag, &body.to_vec(), &mut out);
         out
+    }
+    #[test]
+    fn poll_question_edit_deadline_and_immutable_options() {
+        let poll = |q: u8, end: i64| {
+            let mut body = b"\x12\x01Q\x1a\x03\x0a\x01A\x1a\x03\x0a\x01B\x20\x01".to_vec();
+            body[2] = q;
+            prost::encoding::int64::encode(9, &end, &mut body);
+            nested(119, &body)
+        };
+        let original = poll(b'Q', 2000);
+        let edit = poll(b'R', 2000);
+        assert_eq!(question_edit(&original, &edit, 2000).as_deref(), Some("R"));
+        assert!(question_edit(&original, &edit, 2001).is_none());
+        assert!(question_edit(&original, &poll(b'R', 3000), 2000).is_none());
     }
     fn quiz() -> Vec<u8> {
         b"\x12\x01Q\x1a\x06\x0a\x01A\x12\x01H\x1a\x03\x0a\x01B\x20\x01\x30\x02\x38\x01\x42\x03\x0a\x01B\x48\x7b\x50\x01\x58\x00".to_vec()

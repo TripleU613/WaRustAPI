@@ -577,10 +577,10 @@ pub fn vote_payload(
     vote: EncValue,
     sender_timestamp_ms: i64,
 ) -> Vec<u8> {
-    vote_payload_with_question(remote, target, vote, sender_timestamp_ms, None)
+    vote_payload_with_question(remote, target, vote, sender_timestamp_ms, None, None)
 }
 
-/// Dji.AET 01d6..0268 stamps the original question without an edit ID.
+/// Dji.AET 01d6..0268 stamps the current question and any verified edit ID.
 /// Callers supply the saved question only after checking property 31593.
 pub(super) fn vote_payload_with_question(
     remote: &Jid,
@@ -588,9 +588,14 @@ pub(super) fn vote_payload_with_question(
     vote: EncValue,
     sender_timestamp_ms: i64,
     question: Option<&str>,
+    revision: Option<&(String, [u8; 32])>,
 ) -> Vec<u8> {
     let mut metadata = Vec::new();
-    if let Some(name) = question.filter(|s| !s.is_empty()) {
+    if let Some((id, hash)) = revision {
+        // Dji.AET 01ce..0246, DbC.1 and DbC.2 for a received edit.
+        prost::encoding::bytes::encode(1, &hash.to_vec(), &mut metadata);
+        prost::encoding::string::encode(2, id, &mut metadata);
+    } else if let Some(name) = question.filter(|s| !s.is_empty()) {
         // DbC.dynamicMethod 0048 field 1. DBb.A0x and 2LD.A1X use
         // the same SHA-256 over UTF-8 as the option name digest.
         prost::encoding::bytes::encode(1, &option_hash(name).to_vec(), &mut metadata);

@@ -46,6 +46,19 @@ pub(super) fn load(
     };
     let mut digest = Sha256::new();
     digest.update(Sha256::digest(&*plain));
+    // A later question edit invalidates a prepared revision stamp.
+    if let Some(edit) = saved.get("poll_edit") {
+        let id = edit["id"]
+            .as_str()
+            .filter(|s| !s.is_empty())
+            .ok_or_else(|| Error::invalid("poll", "missing poll edit ID"))?;
+        let hash: [u8; 32] = serde_json::from_value(edit["hash"].clone())
+            .map_err(|_| Error::invalid("poll", "invalid poll edit hash"))?;
+        digest.update(hash);
+        digest.update((id.len() as u64).to_be_bytes());
+        digest.update(id.as_bytes());
+        poll.edit = Some((id.to_owned(), hash));
+    }
     for name in selected {
         let mut found = poll
             .options

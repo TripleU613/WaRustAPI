@@ -1,0 +1,30 @@
+{
+  "inventory.json": {
+    "bytes": 2741,
+    "sha256": "362fcbfe5a062331bf8c4ee4c0eb6b616ee57b7a34d020c1a8b631aa9740a13a"
+  },
+  "manifest.json": {
+    "bytes": 1000,
+    "sha256": "af9eafff8b7060c2d4513d4adb98ec0d35c98c8b86dcf2b4ab47a31ae8fd25ef"
+  },
+  "poll-edit-gate.txt": {
+    "bytes": 1002,
+    "sha256": "0571f7857f2eb42d0c00bd19a97b35810c8130b581c981469b2f46baf9d3024f"
+  },
+  "poll-edit-manager.txt": {
+    "bytes": 141878,
+    "sha256": "daebc8e6bac42c517a20e0cc5187f08128ce18ce92555885b087f04edd08f0b1"
+  },
+  "poll-edit-time.txt": {
+    "bytes": 922,
+    "sha256": "b1ad9a06dfc8d74db6f69cb733e58d9e9b4a904e04f639c6426e0a1b134ae55f"
+  },
+  "targets.json": {
+    "bytes": 990,
+    "sha256": "2e26ebd49955511fcfc8bcda278436227db0385972fe9d84c7e3166ba30bf866"
+  },
+  "tokens.json": {
+    "bytes": 23020,
+    "sha256": "eb23b56ce46354e68e6c09f38d69e568e8c3a7c012bc02450e15454531cb002a"
+  }
+}

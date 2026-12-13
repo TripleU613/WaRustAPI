@@ -28,7 +28,7 @@ pub(super) struct VoteTarget {
     pub revision: Revision,
 }
 
-// 2.26.37.71 BWH, BZa and BSp.dynamicMethod. Reject merged keys and edits.
+// 2.26.37.71 BWH, BZa and BSp.dynamicMethod. Reject merged keys and duplicate metadata.
 pub(super) fn parse(payload: &[u8]) -> Option<VoteTarget> {
     let raw = context::field(payload, 50)?;
     if !unique(raw, &[1, 2, 3, 4])
@@ -40,6 +40,7 @@ pub(super) fn parse(payload: &[u8]) -> Option<VoteTarget> {
     let update = polls::Envelope::decode(payload).ok()?.update?;
     // Dji.A01 033e..038a defaults the edit ID to "" for the original.
     // An edited revision needs its own saved name history (Etc.A01).
+    let mut edit_id = None;
     let original_hash = match update.metadata.as_deref() {
         None | Some([]) => None,
         Some(bytes) => {
@@ -47,25 +48,27 @@ pub(super) fn parse(payload: &[u8]) -> Option<VoteTarget> {
                 return None;
             }
             let metadata = Metadata::decode(bytes).ok()?;
-            if metadata.edit_id.is_some_and(|id| !id.is_empty()) {
-                return None;
+            if let Some(id) = metadata.edit_id.filter(|id| !id.is_empty()) {
+                edit_id = Some(super::MessageId::new(id).ok()?);
             }
             Some(metadata.name_hash?.try_into().ok()?)
         }
     };
     Some(VoteTarget {
         key: update.poll_creation_message_key?,
-        revision: Revision(original_hash),
+        revision: Revision(original_hash, edit_id),
     })
 }
 
-pub(super) struct Revision(Option<[u8; 32]>);
+pub(super) struct Revision(Option<[u8; 32]>, Option<super::MessageId>);
 
 impl Revision {
     // Dji.AET 01d6..021a uses SHA-256 over UTF-8, as in option_hash.
     pub(super) fn matches_name(&self, name: Option<&str>) -> bool {
-        self.0
-            .is_none_or(|hash| name.is_some_and(|s| !s.is_empty() && hash == polls::option_hash(s)))
+        self.1.is_none()
+            && self.0.is_none_or(|hash| {
+                name.is_some_and(|s| !s.is_empty() && hash == polls::option_hash(s))
+            })
     }
 
     pub(super) fn matches_saved(&self, row: &serde_json::Value, name: &str) -> crate::Result<bool> {
@@ -75,6 +78,14 @@ impl Revision {
         let Some(history) = row.get("poll_name_history") else {
             return Ok(self.matches_name(Some(name)));
         };
+        if let Some(id) = &self.1 {
+            let Some(entry) = history.get(id.as_str()) else {
+                return Ok(false);
+            };
+            let expected: [u8; 32] = serde_json::from_value(entry.clone())
+                .map_err(|_| crate::Error::invalid("poll", "invalid edited question history"))?;
+            return Ok(expected == hash);
+        }
         // Eg4.A02 addresses the original revision with an empty edit stanza ID.
         let original: [u8; 32] = serde_json::from_value(history[""].clone())
             .map_err(|_| crate::Error::invalid("poll", "invalid original question history"))?;
@@ -122,6 +133,47 @@ pub(super) fn remember_original(
     tx.put_json(Table::Checkpoints, key, 1, &row)
 }
 
+pub(super) struct PendingEdit {
+    pub parent: Vec<u8>,
+    pub id: super::MessageId,
+    pub name: String,
+    pub time: i64,
+}
+
+impl PendingEdit {
+    pub(super) fn apply(self, tx: &mut super::WriteTx<'_>) -> crate::Result<bool> {
+        use super::Table;
+        let Some(mut row) =
+            tx.get_json::<serde_json::Value>(Table::Checkpoints, &self.parent, 1)?
+        else {
+            return Ok(false);
+        };
+        if row["status"] != "decrypted"
+            || row["poll_edit"]["time"]
+                .as_i64()
+                .is_some_and(|t| t > self.time)
+        {
+            return Ok(false);
+        }
+        // Eec.A00 only appends to existing history. Eg4.A00 preserves the first digest.
+        if let Some(history) = row.get_mut("poll_name_history") {
+            let entries = history
+                .as_object_mut()
+                .ok_or_else(|| crate::Error::invalid("poll", "invalid question history"))?;
+            if !entries.contains_key("") || entries.contains_key(self.id.as_str()) {
+                return Ok(false);
+            }
+            entries.insert(
+                self.id.as_str().to_owned(),
+                serde_json::json!(polls::option_hash(&self.name)),
+            );
+        }
+        row["poll_edit"] = serde_json::json!({"time":self.time,"id":self.id.as_str(),"hash":polls::option_hash(&self.name)});
+        tx.put_json(Table::Checkpoints, &self.parent, 1, &row)?;
+        Ok(true)
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -158,11 +210,15 @@ mod tests {
         let grouped = group_inbox::key(&group, &peer, "fixture").unwrap();
         let raw = polls::creation_payload("Q", &["A".into(), "B".into()], 1, [7; 32]).unwrap();
         let save = |tx: &mut super::super::WriteTx<'_>, key: &str, n: Node| {
+            let route = crate::binary::Encoder::new(
+                crate::binary::TokenDictionary::comparison_2_26_37_71(),
+            )
+            .encode(&n)?;
             tx.put_json(
                 Table::Checkpoints,
                 key.as_bytes(),
                 1,
-                &serde_json::json!({"status":"decrypted","protobuf":raw}),
+                &serde_json::json!({"status":"decrypted","protobuf":raw,"route":route}),
             )?;
             assert!(publish(tx, key.as_bytes(), &n, &raw)?);
             Ok(())
@@ -186,7 +242,17 @@ mod tests {
         let prop = Node::new("prop")
             .attr("config_code", "31592")
             .attr("config_value", "1");
-        let props = Node::new("props").attr("hash", "h").children(vec![prop]);
+        let property = |code: &str, value: &str| {
+            Node::new("prop")
+                .attr("config_code", code.to_owned())
+                .attr("config_value", value.to_owned())
+        };
+        let props = Node::new("props").attr("hash", "h").children(vec![
+            prop,
+            property("24886", "2"),
+            property("2983", "60"),
+            property("31593", "1"),
+        ]);
         assert!(
             actions::record_reply(
                 &store,
@@ -220,13 +286,108 @@ mod tests {
         for key in [&direct, &grouped] {
             let row = read(&store, key).unwrap();
             assert_eq!(row["poll_name_history"][""], serde_json::json!(hash));
-            assert!(Revision(Some(hash)).matches_saved(&row, "Q").unwrap());
+            assert!(Revision(Some(hash), None).matches_saved(&row, "Q").unwrap());
             assert!(
-                !Revision(Some(polls::option_hash("X")))
+                !Revision(Some(polls::option_hash("X")), None)
                     .matches_saved(&row, "X")
                     .unwrap()
             );
         }
+        let edit = |n: Node, id: &str, t: &str, question: &str, option: &str| {
+            let replacement =
+                polls::creation_payload(question, &[option.into(), "B".into()], 1, [8; 32])
+                    .unwrap();
+            let mut key = Vec::new();
+            prost::encoding::string::encode(3, &"fixture".to_string(), &mut key);
+            let mut protocol = Vec::new();
+            prost::encoding::bytes::encode(1, &key, &mut protocol);
+            protocol.extend([16, 14]);
+            prost::encoding::bytes::encode(14, &replacement, &mut protocol);
+            let mut body = Vec::new();
+            prost::encoding::bytes::encode(12, &protocol, &mut body);
+            let n = n
+                .attr("id", id.to_owned())
+                .attr("t", t.to_owned())
+                .attr("edit", "1");
+            store
+                .write(|tx| publish(tx, id.as_bytes(), &n, &body))
+                .unwrap()
+        };
+        assert!(edit(node(), "R1", "140", "New", "A"));
+        assert!(!edit(node(), "R1", "140", "New", "A"));
+        assert!(edit(node(), "R2", "139", "Stale", "A"));
+        assert!(edit(node(), "R3", "141", "Changed", "X"));
+        assert!(edit(group_node(), "G1", "142", "Group", "A"));
+        let direct_row = read(&store, &direct).unwrap();
+        assert_eq!(direct_row["poll_edit"]["id"], "R1");
+        assert_eq!(direct_row["protobuf"], serde_json::json!(raw));
+        assert_eq!(
+            direct_row["poll_name_history"].as_object().unwrap().len(),
+            2
+        );
+        let revision = Revision(
+            Some(polls::option_hash("New")),
+            Some(super::super::MessageId::new("R1").unwrap()),
+        );
+        assert!(revision.matches_saved(&direct_row, "Q").unwrap());
+        let group_row = read(&store, &grouped).unwrap();
+        assert_eq!(group_row["poll_edit"]["id"], "G1");
+        assert!(!revision.matches_saved(&group_row, "Q").unwrap());
+        let events = store
+            .read_events(
+                &crate::store::ConsumerId::new("edits").unwrap(),
+                crate::model::ids::EventCursor::START,
+                20,
+            )
+            .unwrap();
+        assert_eq!(
+            events
+                .events
+                .iter()
+                .filter(|e| matches!(e.event, super::super::SyncEvent::MessageUpdated(_)))
+                .count(),
+            2
+        );
+        drop(store);
+        let store = open(false);
+        assert!(
+            revision
+                .matches_saved(&read(&store, &direct).unwrap(), "Q")
+                .unwrap()
+        );
+        let account = crate::session::AccountRecord {
+            own_jid: Some(Jid::parse("15555550199@s.whatsapp.net").unwrap()),
+            registration: crate::session::RegistrationStatus::Registered,
+            ..Default::default()
+        };
+        let target = crate::model::message::MessageRef {
+            key: super::super::MessageKey {
+                chat: super::super::ChatId::from_jid(&peer).unwrap(),
+                sender: None,
+                direction: super::super::Direction::Incoming,
+                id: super::super::MessageId::new("fixture").unwrap(),
+            },
+        };
+        let vote = crate::transport::outgoing::vote_payload_for(
+            &store,
+            &account,
+            &peer,
+            &target,
+            &["A".into()],
+        )
+        .unwrap();
+        let stamped = parse(&vote).unwrap().revision;
+        assert_eq!(stamped.1.as_ref().unwrap().as_str(), "R1");
+        assert!(stamped.matches_saved(&direct_row, "Q").unwrap());
+        let selected = polls::decrypt_vote(
+            &[7; 32],
+            "fixture",
+            &peer,
+            account.own_jid.as_ref().unwrap(),
+            &polls::decode_vote(&vote).unwrap(),
+        )
+        .unwrap();
+        assert_eq!(selected, vec![polls::option_hash("A").to_vec()]);
         chat_clear::clear_chat(&store, &peer).unwrap();
         assert!(
             read(&store, &direct)

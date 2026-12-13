@@ -733,6 +733,7 @@ pub(super) fn prepare_vote(
     let (own_pn, own_lid) = store.write(|tx| login_identity(tx, account))?;
     let peer_lid = super::inbox::lid_for(store, peer)?;
     let mut binding = None;
+    let mut revision = None;
     let (secret, options, selectable, creator, deadline, question) =
         if target.key.direction == Direction::Incoming {
             if !matches!(target.key.chat, crate::model::ids::ChatId::Direct(_))
@@ -749,6 +750,7 @@ pub(super) fn prepare_vote(
             }
             let (poll, digest) = store.read(|tx| vote::load(tx, target, selected))?;
             binding = Some(digest);
+            revision = poll.edit;
             (
                 poll.secret,
                 poll.options,
@@ -833,6 +835,7 @@ pub(super) fn prepare_vote(
             enc,
             now,
             question.as_deref().filter(|_| stamp),
+            revision.as_ref().filter(|_| stamp),
         ),
         binding,
     ))

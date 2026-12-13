@@ -545,14 +545,14 @@ a mismatching hash. Eg4.A02 queries by poll row and revision ID.
 **Inferred Rust policy, verified offline.** For an incoming group vote,
 use the saved authenticated original question for the empty revision.
 Missing or empty metadata keeps the existing path. Otherwise require a
-single matching 32-byte hash. Edited, duplicate, incomplete and unknown
+single matching 32-byte hash. Unverified edits, duplicate, incomplete and unknown
 metadata stay unsupported. Android can skip comparison without history.
 Rust requires the saved question for this branch. Author, voter, vote
 authentication, deadline and selection checks still apply. The regression
 uses a fixed SHA-256 digest for Q, an added option, same-ID polls from
 different creators and a reopened encrypted journal.
 
-**Unknown.** Live group behavior and revision history after edits.
+**Unknown.** Live group behavior. See [peer question edits](message-edit.md#peer-poll-questions) for saved revision lookup.
 
 ### Outgoing original question hash
 
@@ -581,7 +581,7 @@ a fixed Q digest, a forced property update, an own Unicode question and
 legacy reservations. The vote still decrypts to the selected options.
 
 **Unknown.** Live property rollout, metadata supplied by earlier Android
-builders, edited parent history and server handling of stamped ballots.
+builders, full edited parent history and server handling of stamped ballots.
 
 ### Original revision storage
 
@@ -607,4 +607,4 @@ with the creation bytes. No digest is exposed through events.
 **Offline tests.** Pending property, transaction rollback, duplicate
 publication, reopen, conflicting digest and clearing one of two chats
 with identical poll IDs. **Unknown.** Live rollout, synchronized imports,
-edit admission and subsequent revision handling.
+and revisions beyond [peer question edits](message-edit.md#peer-poll-questions).

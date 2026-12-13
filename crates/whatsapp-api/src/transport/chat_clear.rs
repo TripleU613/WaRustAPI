@@ -88,6 +88,7 @@ pub fn clear_chat(store: &ProtocolStore, chat: &Jid) -> Result<ClearSummary> {
                     if let Some(obj) = saved.as_object_mut() {
                         obj.remove("protobuf");
                         obj.remove("poll_name_history");
+                        obj.remove("poll_edit");
                         obj.insert("status".into(), serde_json::json!("cleared"));
                     }
                     tx.put_json(Table::Checkpoints, &key, 1, &saved)?;

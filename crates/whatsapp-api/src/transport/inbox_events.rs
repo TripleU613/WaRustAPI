@@ -640,15 +640,16 @@ fn direct_parent_edit(
 /// stanza-minus-parent server time. The property is read from a settled A/B
 /// reply; no default is invented, so without it the edit is not applied.
 /// Own-device edits (`recipient` set) go through `own_device_message`, and
-/// group peer edits are not ported here.
+/// group peer edits use the authenticated original participant.
 fn peer_edit_event(
     tx: &WriteTx<'_>,
     key: &[u8],
     node: &Node,
     payload: &[u8],
     own: &[crate::model::jid::Jid],
+    revision: &mut Option<vote_target::PendingEdit>,
 ) -> Result<Option<SyncEvent>> {
-    let Some(edit) = super::chat_settings::decode_edit(payload) else {
+    let Some(edit) = super::chat_settings::decode_peer_edit(payload, true) else {
         return Ok(None);
     };
     // The sender marks an edit with edit="1"; revoke/other versions are
@@ -735,6 +736,41 @@ fn peer_edit_event(
     let media_caption = super::media::caption_fields(&edit.replacement)?;
     #[cfg(not(feature = "experimental-registration-https"))]
     let media_caption: Option<super::media::MediaCaption> = None;
+    let poll_edit = matches!(
+        context::root(&edit.replacement),
+        Some(49 | 60 | 64 | 93 | 111 | 119)
+    );
+    if poll_edit {
+        // 1xJ.A01 and 16C.A00 0470..04ae. Only the enabled branch is modeled.
+        if super::abprops::property_value_in_write(tx, 0x6136)?.unwrap_or_default() < 2 {
+            return Ok(Some(unsupported_event(key)));
+        }
+        let Some(name) = parent_payload
+            .as_deref()
+            .and_then(|plain| poll_creation::question_edit(plain, &edit.replacement, stanza.0))
+        else {
+            return Ok(Some(unsupported_event(key)));
+        };
+        let Some(id) = node
+            .get_attr("id")
+            .and_then(|v| v.as_text())
+            .and_then(|id| MessageId::new(id).ok())
+            .filter(|id| id != &target.id)
+        else {
+            return Ok(Some(unsupported_event(key)));
+        };
+        let Some(parent) = parent_seal.clone() else {
+            return Ok(Some(unsupported_event(key)));
+        };
+        *revision = Some(vote_target::PendingEdit {
+            parent,
+            id,
+            name,
+            time: stanza.0,
+        });
+    } else if parent_payload.as_deref().is_some_and(poll_creation::valid) {
+        return Ok(Some(unsupported_event(key)));
+    }
     let content = if let Some(labels) = media_caption {
         let (Some(parent_payload), Some(parent_seal)) = (&parent_payload, &parent_seal) else {
             return Ok(Some(unsupported_event(key)));
@@ -2129,10 +2165,11 @@ pub(super) fn publish(
     if let Some(like) = super::status_receipts::like_from_payload(payload, node) {
         super::status_receipts::record_like_in(tx, &like)?;
     }
+    let mut poll_revision = None;
     let peer_edit = if revoke_too_old {
         None
     } else {
-        peer_edit_event(tx, key, node, payload, &own)?
+        peer_edit_event(tx, key, node, payload, &own, &mut poll_revision)?
     };
     let response = if crate::signal::direct::payload_fields(payload)
         .is_ok_and(|f| f.contains(&76) || f.contains(&121))
@@ -2242,6 +2279,12 @@ pub(super) fn publish(
         status_quote::apply_policy(tx, message, payload, &own)?;
         status_notification::enrich(tx, &mut message.content)?;
         status_context::apply_audience(tx, message.status_context.as_deref_mut())?;
+    }
+    if let Some(edit) = poll_revision
+        && matches!(&projected, SyncEvent::MessageUpdated(update) if matches!(&update.change,crate::model::message::MessageChange::Edited(content) if matches!(content.as_ref(),MessageContent::Poll{..}|MessageContent::AndroidPoll{..})))
+        && !edit.apply(tx)?
+    {
+        projected = unsupported_event(key);
     }
     crate::store::poll::record_ballot(tx, &projected, payload, false)?;
     let envelope = tx.append_event(projected)?;

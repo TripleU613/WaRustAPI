@@ -1,3 +1,5 @@
+**Poll question edits (2026-12-13, offline).** Incoming direct and group [question changes](docs/protocol/message-edit.md#peer-poll-questions) preserve the original ballot data. Direct vote preparation binds the latest accepted question revision.
+
 **Poll question history (2026-12-13, offline).** Received direct and group polls retain the [original revision](docs/protocol/poll-votes.md#original-revision-storage) under property 31592. Chat clearing removes its digest.
 
 **Direct vote metadata (2026-12-13, offline).** Outbox preparation follows [property 31593](docs/protocol/poll-votes.md#outgoing-original-question-hash) for saved original question hashes.
