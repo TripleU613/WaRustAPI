@@ -1501,6 +1501,7 @@ mod tests {
     #[tokio::test]
     async fn poll_option_reference_survives_restart_and_rechecks_source() {
         check_wrapped_image(90).await;
+        wrapped_image_order(90, true).await;
     }
     #[tokio::test]
     async fn spoiler_reference_survives_restart_and_rechecks_source() {
@@ -1517,6 +1518,9 @@ mod tests {
         }
     }
     async fn check_wrapped_image(tag: u32) {
+        wrapped_image_order(tag, false).await;
+    }
+    async fn wrapped_image_order(tag: u32, late: bool) {
         use super::*;
         use crate::{
             binary::Node,
@@ -1613,6 +1617,7 @@ mod tests {
         } else {
             cover(b"\x1a\x01C")
         };
+        let mut delayed = None;
         if tag == 90 {
             // DiV.10 -> DiF MEDIA_POLL, DiT.fromMe and parent id P.
             raw.extend(nested(
@@ -1638,16 +1643,20 @@ mod tests {
                 ]
                 .concat(),
             );
-            store
-                .write(|tx| {
-                    tx.put_json(
-                        Table::Checkpoints,
-                        b"received:15555550100@s.whatsapp.net:P",
-                        1,
-                        &serde_json::json!({"status":"decrypted","protobuf":parent}),
-                    )
-                })
-                .unwrap();
+            if late {
+                delayed = Some(parent);
+            } else {
+                store
+                    .write(|tx| {
+                        tx.put_json(
+                            Table::Checkpoints,
+                            b"received:15555550100@s.whatsapp.net:P",
+                            1,
+                            &serde_json::json!({"status":"decrypted","protobuf":parent}),
+                        )
+                    })
+                    .unwrap();
+            }
         }
 
         store
@@ -1671,6 +1680,20 @@ mod tests {
                     &serde_json::json!({"status":"downloaded","body":enc.body}),
                 )?;
                 assert!(super::super::inbox_events::publish(tx, key, &node, &raw)?);
+                if let Some(parent) = &delayed {
+                    let n = Node::new("message")
+                        .attr("from", "15555550100@s.whatsapp.net")
+                        .attr("id", "P")
+                        .attr("t", "124");
+                    let k = b"received:15555550100@s.whatsapp.net:P";
+                    tx.put_json(
+                        Table::Checkpoints,
+                        k,
+                        1,
+                        &serde_json::json!({"status":"decrypted","protobuf":parent}),
+                    )?;
+                    assert!(super::super::inbox_events::publish(tx, k, &n, parent)?);
+                }
                 Ok(())
             })
             .unwrap();
@@ -1684,6 +1707,11 @@ mod tests {
         let batch = store
             .read_events(&ConsumerId::new("test").unwrap(), EventCursor::START, 10)
             .unwrap();
+        if late {
+            assert_eq!(batch.events.len(), 2);
+            check_late_image(&batch.events[0], &batch.events[1]);
+            return;
+        }
         assert_eq!(batch.events.len(), 1);
         let SyncEvent::NewMessage(m) = &batch.events[0].event else {
             panic!()
@@ -4495,6 +4523,90 @@ mod tests {
             }
         }
     }
+    fn check_late_image(child: &crate::sync::EventEnvelope, header: &crate::sync::EventEnvelope) {
+        use crate::{
+            model::{ids::EventCursor, message::MessageContent, poll_results::AndroidPoll},
+            sync::SyncEvent,
+        };
+        let SyncEvent::NewMessage(m) = &child.event else {
+            panic!()
+        };
+        let MessageContent::PollOptionImage { image, .. } = &m.content else {
+            panic!()
+        };
+        assert!(image.parent_id.is_none() && image.option_name.is_none());
+        assert_eq!(image.pending_parent_id.as_ref().unwrap().as_str(), "P");
+        let view = AndroidPoll::images_from_journal;
+        assert_eq!(
+            view(header, [header, child, child]).unwrap(),
+            [None, Some(m)]
+        );
+        let empty = |row: &crate::sync::EventEnvelope| {
+            assert_eq!(
+                AndroidPoll::images_from_journal(header, [row]).unwrap(),
+                [None, None]
+            )
+        };
+        let mut other = child.clone();
+        other.account_generation.0 += 1;
+        empty(&other);
+        other = child.clone();
+        other.cursor = header.cursor.next();
+        empty(&other);
+        let mut removed = child.clone();
+        removed.cursor = header.cursor.next();
+        removed.event = SyncEvent::MessageDeleted(m.key.clone());
+        assert_eq!(
+            AndroidPoll::images_from_journal(header, [child, &removed]).unwrap(),
+            [None, None]
+        );
+        removed.event = SyncEvent::ChatCleared {
+            chat: m.key.chat.clone(),
+            cleared_at: child.committed_at,
+        };
+        assert!(AndroidPoll::images_from_journal(header, [child, &removed]).is_none());
+        removed.cursor = child.cursor;
+        assert_eq!(
+            AndroidPoll::images_from_journal(header, [child, &removed]).unwrap(),
+            [None, None]
+        );
+        let mut later = header.clone();
+        later.cursor = EventCursor(20);
+        let mut duplicate = child.clone();
+        duplicate.cursor = EventCursor(10);
+        let SyncEvent::NewMessage(d) = &mut duplicate.event else {
+            panic!()
+        };
+        d.key.id = crate::model::MessageId::new("OTHER").unwrap();
+        let SyncEvent::NewMessage(second) = &duplicate.event else {
+            panic!()
+        };
+        assert_eq!(
+            AndroidPoll::images_from_journal(&later, [&duplicate, child]).unwrap(),
+            [None, Some(m)]
+        );
+        removed.event = SyncEvent::MessageDeleted(m.key.clone());
+        removed.cursor = EventCursor(21);
+        assert_eq!(
+            AndroidPoll::images_from_journal(&later, [&duplicate, child, &removed]).unwrap(),
+            [None, Some(second)]
+        );
+        let mut both = header.clone();
+        let SyncEvent::NewMessage(h) = &mut both.event else {
+            panic!()
+        };
+        let MessageContent::AndroidPoll { poll, .. } = &mut h.content else {
+            panic!()
+        };
+        poll.options[0].hash =
+            Some("13b7fdf5c51d781b63d2ea9c0d4fb010067651cb6b0c48874b9cf89f81d1bef8".into());
+        both.cursor = EventCursor(20);
+        assert_eq!(
+            AndroidPoll::images_from_journal(&both, [child]).unwrap(),
+            [Some(m), Some(m)]
+        );
+    }
+
     fn check_late_header(child: &crate::sync::EventEnvelope, header: &crate::sync::EventEnvelope) {
         use crate::{
             model::{

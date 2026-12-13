@@ -494,6 +494,8 @@ fn quoted_media_content(
                     reference,
                     caption,
                     option_name: None,
+                    file_sha256: None,
+                    pending_parent_id: None,
                     parent_id: None,
                 }),
                 quoted,

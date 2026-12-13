@@ -2002,6 +2002,13 @@
       "description": "Apply one eligible Android album insertion with supplied first-list feature value and local row and sort IDs."
     },
     {
+      "symbol": "whatsapp_api::model::poll_results::AndroidPoll::images_from_journal",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Return the first surviving matching image per option in journal order, including earlier pending attachments. Missing slots are empty. Supply complete history for removals."
+    },
+    {
       "symbol": "whatsapp_api::model::album::AlbumView::from_journal",
       "x-cli": null,
       "x-transport": ["library"],
@@ -4483,6 +4490,17 @@
                   "parent_id": {
                     "type": "string",
                     "description": "Previously stored same-author image poll in this chat. Absent when unresolved."
+                  },
+                  "pending_parent_id": {
+                    "type": "string",
+                    "description": "Unconfirmed same-sender claim for an image received before the poll."
+                  },
+                  "file_sha256": {
+                    "type": "array",
+                    "minItems": 32,
+                    "maxItems": 32,
+                    "items": { "type": "integer", "minimum": 0, "maximum": 255 },
+                    "description": "Declared plaintext digest for attachment matching. Download verification runs separately."
                   },
                   "option_name": {
                     "type": "string",

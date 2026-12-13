@@ -5,6 +5,7 @@ pub use ack::{
     PollStoredOption,
 };
 mod conflicts;
+mod images;
 use super::message::MediaReference;
 pub use conflicts::{PollOptionDecision, PollOptionRow, PollOptionSource};
 use serde::{Deserialize, Serialize};
@@ -47,6 +48,12 @@ pub struct PollOptionImage {
     /// Saved image poll from this sender, when confirmed in this chat.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub parent_id: Option<super::ids::MessageId>,
+    /// Scoped sender claim for an image received before its parent.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub pending_parent_id: Option<super::ids::MessageId>,
+    /// Declared plaintext file digest used for local association only.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub file_sha256: Option<[u8; 32]>,
     /// Unique label matching the parent and declared plaintext file digest.
     /// This association alone does not verify downloaded bytes.
     #[serde(default, skip_serializing_if = "Option::is_none")]

@@ -96,6 +96,16 @@ pub(super) fn attach(
     let Some(raw) = parent::load(tx, chat, actor, parent_id.as_str(), ours)? else {
         // FZm.ACi requires a saved parent. Keep only the scoped DiF claim
         // for a possible later journal match, never a verified reference.
+        if a.kind == 7
+            && !message.ephemerality.view_once
+            && message.ephemerality.expiration_seconds.is_none()
+            && let MessageContent::PollOptionImage { image, .. } = &mut message.content
+            && let Some(hash) = image_digest(payload)
+        {
+            image.pending_parent_id = Some(parent_id);
+            image.file_sha256 = Some(hash);
+            return Ok(());
+        }
         if a.kind == 1
             && matches!(message.content, MessageContent::Media { .. })
             && !message.ephemerality.view_once
@@ -126,7 +136,8 @@ pub(super) fn attach(
                 && poll.images
                 && poll.end_time_ms.is_none_or(|time| time == 0)
             {
-                image.option_name = option_name(payload, &poll.options);
+                image.file_sha256 = image_digest(payload);
+                image.option_name = option_name(image.file_sha256.as_ref(), &poll.options);
                 image.parent_id = Some(parent_id);
             }
         }
@@ -149,31 +160,19 @@ pub(super) fn attach(
     Ok(())
 }
 
-// 2.26.43.72 18f.A14 compares 7sY.A00 with F1C.A08 for each label.
-// An attachment may match multiple labels. Do not invent a single winner.
+fn image_digest(payload: &[u8]) -> Option<[u8; 32]> {
+    use super::context::{field, unwrap};
+    // FOs.CR7 and EwA.A03: DiW.imageMessage (3), DiL.fileSha256 (4).
+    field(field(unwrap(payload)?, 3)?, 4)?.try_into().ok()
+}
+
+// A reverse mapping is unique only when exactly one label matches.
 fn option_name(
-    payload: &[u8],
+    hash: Option<&[u8; 32]>,
     options: &[crate::model::poll_results::AndroidPollOption],
 ) -> Option<String> {
-    use super::context::{field, unwrap};
-    use sha2::{Digest, Sha256};
-    // FOs.CR7: DXv.message -> DiW.imageMessage (3). EwA.A03 and DBc.A1K
-    // convert DiL.fileSha256 (4) into the padded Base64 used by 1eQ.Asq.
-    let image = field(unwrap(payload)?, 3)?;
-    let hash: &[u8; 32] = field(image, 4)?.try_into().ok()?;
-    let file = crate::registration::token::standard_base64_padded(hash);
-    let mut matches = options.iter().filter(|option| {
-        let Some(expected) = &option.hash else {
-            return false;
-        };
-        // HeE.A05 + StringUtils.A0I twice, 3q6.A0i joins without a separator.
-        let name = hex::encode(Sha256::digest(option.name.as_bytes()));
-        let binding = Sha256::new()
-            .chain_update(name)
-            .chain_update(&file)
-            .finalize();
-        hex::encode(binding) == *expected
-    });
+    let digest = hash?;
+    let mut matches = options.iter().filter(|o| o.matches_image(digest));
     let first = matches.next()?;
     matches.next().is_none().then(|| first.name.clone())
 }
@@ -192,6 +191,7 @@ fn poll_image_binding_requires_one_exact_match_and_one_file_hash() {
     let digest = Sha256::digest(b"synthetic cover");
     let field = nested(4, &digest);
     let payload = wrapped(&field);
+    let option_name = |raw: &[u8], options: &[_]| option_name(image_digest(raw).as_ref(), options);
     let choice = |name: &str, hash: &str| AndroidPollOption {
         name: name.into(),
         hash: Some(hash.into()),

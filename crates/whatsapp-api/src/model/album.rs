@@ -284,7 +284,7 @@ fn belongs(header: &Message, child: &Message, earlier: bool) -> bool {
 }
 
 // FZm.CxS and 7vc.A00/A01 check chat and author across devices.
-fn same_author(a: &MessageKey, b: &MessageKey) -> bool {
+pub(super) fn same_author(a: &MessageKey, b: &MessageKey) -> bool {
     a.chat == b.chat
         && a.direction == b.direction
         && a.sender.as_ref().map(|s| &s.contact) == b.sender.as_ref().map(|s| &s.contact)

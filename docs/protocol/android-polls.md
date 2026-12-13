@@ -148,3 +148,27 @@ a collision between two valid associations, and a stored image reopened
 and decrypted from cache. Older events deserialize without the field.
 
 **Unknown** live behavior, late parents and list ordering for duplicate images.
+
+## Image options from journal history
+
+**Confirmed in Android 2.26.43.72.** [18f.A14](apk/2.26.43.72-poll-image-map/map.txt)
+0034..009c scans the supplied image list from the beginning for each option.
+It stores the first match by name, including null for a missing match.
+Consequently the same attachment can match multiple options. The
+[association check](apk/2.26.43.72-android-polls/FZn-ACi.txt) needs a
+stored poll. The [binding calculation](#matching-attachments-to-options)
+remains independent of sender-declared order.
+
+**Inferred offline mapping.** AndroidPoll::images_from_journal returns one
+slot per option in declaration order. Journal cursor order substitutes for
+the supplied Android list. A missing parent can leave a scoped pending_parent_id
+and declared file_sha256 in a new private image event. Only a later poll in
+the same account generation, chat, direction and author scope can resolve
+this claim. An already linked image uses its saved link. Older linked images
+without a digest can use their recorded unique option_name. The view skips
+expiring and view-once messages, nonzero poll deadlines, cleared history,
+deletions and revocations. It leaves the original events and download access
+unchanged. Read complete history to include all removals.
+
+**Unknown** Android order for duplicate attachments, live late delivery,
+and reconstruction of old unlinked rows without the declaration.

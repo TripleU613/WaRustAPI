@@ -1,3 +1,5 @@
+**Late poll images (2026-12-13, offline).** A read-only journal view matches earlier images to later polls, preserving empty slots and handling removals. [Evidence](docs/protocol/android-polls.md#image-options-from-journal-history)
+
 **Poll attachment lookup (2026-12-13, offline).** Incoming option images expose option_name for unique digest matches on linked image polls. [Android evidence and limits](docs/protocol/android-polls.md#matching-attachments-to-options)
 
 **Image poll and quiz votes (2026-12-13, offline).** Fixed image choices resolve by exact name digest even when the supplied option hash disagrees. Media association remains separate. [APK traces and tests](docs/protocol/android-polls.md#image-ballot-lookup)
