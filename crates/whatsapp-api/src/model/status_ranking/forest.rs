@@ -1,12 +1,48 @@
-//! Android 2.26.43.72 status ranking, resolved per-tree representation.
+//! Android 2.26.43.72 status ranking, resolved trees and compact forests.
+mod compact;
+mod proto;
 use serde::{Deserialize, Serialize};
 use serde_json::Number;
 use std::collections::{BTreeMap, HashMap, HashSet};
 
-/// Resolved HaK inputs and I0V trees, without a model file or device state.
 #[derive(Deserialize)]
-#[serde(try_from = "Model")]
-pub struct Forest(Model);
+#[serde(untagged)]
+enum Source {
+    Protobuf(Encoded),
+    Arrays(Model),
+}
+
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct Encoded {
+    proto_hex: String,
+    #[serde(default)]
+    compact: bool,
+    weights: Option<HashMap<String, f32>>,
+}
+
+impl TryFrom<Source> for Forest {
+    type Error = &'static str;
+    fn try_from(input: Source) -> Result<Self, Self::Error> {
+        match input {
+            Source::Arrays(model) => Self::try_from(model),
+            Source::Protobuf(input) => {
+                let bytes = hex::decode(input.proto_hex)
+                    .map_err(|_| "expected hexadecimal status model")?;
+                proto::decode(&bytes, input.weights, input.compact)
+            }
+        }
+    }
+}
+
+/// Android HaK model from resolved arrays or a hex-encoded GCl protobuf.
+#[derive(Deserialize)]
+#[serde(try_from = "Source")]
+pub struct Forest {
+    model: Model,
+    packed: Option<compact::Compact>,
+    requested_compact: bool,
+}
 
 impl std::fmt::Debug for Forest {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
@@ -21,6 +57,9 @@ pub struct Prediction {
     pub outputs: Vec<(String, f64)>,
     /// Sum or weighted sum, before boosting.
     pub score: f64,
+    /// Present when the caller requested compact storage. False means fallback.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub compact_used: Option<bool>,
 }
 
 #[derive(Deserialize)]
@@ -84,7 +123,11 @@ impl TryFrom<Model> for Forest {
             }
             tree.validate()?;
         }
-        Ok(Self(model))
+        Ok(Self {
+            model,
+            packed: None,
+            requested_compact: false,
+        })
     }
 }
 
@@ -119,20 +162,17 @@ impl Tree {
         Ok(())
     }
 
-    fn category_right(&self, split: f32, value: f32) -> bool {
+    fn category_right(offsets: &[usize], categories: &[i32], split: f32, value: f32) -> bool {
         // I0X.A00 006a–00ca. Membership goes right, an invalid category left.
         if !(0.0..16_777_216.0).contains(&value) || split < 0.0 || split.fract() != 0.0 {
             return false;
         }
         let slot = split as usize;
-        let Some(&end) = slot
-            .checked_add(1)
-            .and_then(|i| self.category_offsets.get(i))
-        else {
+        let Some(&end) = slot.checked_add(1).and_then(|i| offsets.get(i)) else {
             return false;
         };
-        let start = self.category_offsets[slot];
-        self.category_values
+        let start = offsets[slot];
+        categories
             .get(start..end)
             .is_some_and(|slice| slice.contains(&(value as i32)))
     }
@@ -152,7 +192,9 @@ impl Tree {
             let index = feature as usize;
             let right = match inputs.get(index).copied().flatten() {
                 None => !self.default_left.get(node).copied().unwrap_or(false),
-                Some(n) if categorical.get(index) == Some(&true) => self.category_right(value, n),
+                Some(n) if categorical.get(index) == Some(&true) => {
+                    Self::category_right(&self.category_offsets, &self.category_values, value, n)
+                }
                 Some(n) => n >= value,
             };
             let next = if right { *self.right.get(node)? } else { left };
@@ -168,7 +210,7 @@ impl Forest {
         numeric: &BTreeMap<String, Number>,
         strings: &BTreeMap<String, String>,
     ) -> Prediction {
-        let model = &self.0;
+        let model = &self.model;
         // HaK.A01 resolves in feature order. Unknown category labels remain missing.
         let inputs: Vec<_> = model
             .features
@@ -185,6 +227,9 @@ impl Forest {
             })
             .collect();
         let mut sums = vec![0.0; model.outputs.len()];
+        if let Some(compact) = &self.packed {
+            compact.accumulate(&inputs, &model.feature_is_categorical, &mut sums);
+        }
         for tree in &model.trees {
             let Some(leaf) = tree.leaf(&inputs, &model.feature_is_categorical) else {
                 continue;
@@ -220,6 +265,10 @@ impl Forest {
                 .map_or(1.0, |w| f64::from(*w.get(name).unwrap_or(&0.0)));
             outputs.push((name.clone(), n));
         }
-        Prediction { outputs, score }
+        Prediction {
+            outputs,
+            score,
+            compact_used: self.requested_compact.then_some(self.packed.is_some()),
+        }
     }
 }

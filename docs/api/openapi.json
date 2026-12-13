@@ -24215,141 +24215,167 @@
                     "description": "Resolved local membership sets and supplied wall clock. Chat elapsed time also requires chat_context."
                   },
                   "forest": {
-                    "type": "object",
-                    "additionalProperties": false,
-                    "required": [
-                      "features",
-                      "feature_is_categorical",
-                      "outputs",
-                      "base_scores",
-                      "objective",
-                      "trees"
-                    ],
-                    "properties": {
-                      "features": {
-                        "type": "array",
-                        "items": {
-                          "type": "string"
-                        }
-                      },
-                      "feature_is_categorical": {
-                        "type": "array",
-                        "items": {
-                          "type": "boolean"
-                        }
-                      },
-                      "categories": {
+                    "oneOf": [
+                      {
                         "type": "object",
-                        "additionalProperties": {
-                          "type": "object",
-                          "additionalProperties": {
-                            "type": "integer",
-                            "format": "int32"
-                          }
-                        }
-                      },
-                      "outputs": {
-                        "type": "array",
-                        "items": {
-                          "type": "string"
-                        },
-                        "uniqueItems": true
-                      },
-                      "base_scores": {
-                        "type": "array",
-                        "items": {
-                          "type": "number",
-                          "format": "float"
-                        }
-                      },
-                      "objective": {
-                        "type": "integer",
-                        "format": "int32"
-                      },
-                      "weights": {
-                        "type": "object",
-                        "additionalProperties": {
-                          "type": "number",
-                          "format": "float"
-                        }
-                      },
-                      "trees": {
-                        "type": "array",
-                        "items": {
-                          "type": "object",
-                          "additionalProperties": false,
-                          "required": [
-                            "values",
-                            "features",
-                            "left",
-                            "right",
-                            "default_left"
-                          ],
-                          "properties": {
-                            "values": {
-                              "type": "array",
-                              "items": {
-                                "type": "number",
-                                "format": "float"
-                              }
-                            },
-                            "features": {
-                              "type": "array",
-                              "items": {
-                                "type": "integer",
-                                "minimum": -32768,
-                                "maximum": 32767
-                              }
-                            },
-                            "left": {
-                              "type": "array",
-                              "items": {
-                                "type": "integer",
-                                "minimum": -32768,
-                                "maximum": 32767
-                              }
-                            },
-                            "right": {
-                              "type": "array",
-                              "items": {
-                                "type": "integer",
-                                "minimum": -32768,
-                                "maximum": 32767
-                              }
-                            },
-                            "default_left": {
-                              "type": "array",
-                              "items": {
-                                "type": "boolean"
-                              }
-                            },
-                            "category_offsets": {
-                              "type": "array",
-                              "items": {
-                                "type": "integer",
-                                "minimum": 0
-                              }
-                            },
-                            "category_values": {
-                              "type": "array",
-                              "items": {
+                        "additionalProperties": false,
+                        "required": [
+                          "features",
+                          "feature_is_categorical",
+                          "outputs",
+                          "base_scores",
+                          "objective",
+                          "trees"
+                        ],
+                        "properties": {
+                          "features": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          },
+                          "feature_is_categorical": {
+                            "type": "array",
+                            "items": {
+                              "type": "boolean"
+                            }
+                          },
+                          "categories": {
+                            "type": "object",
+                            "additionalProperties": {
+                              "type": "object",
+                              "additionalProperties": {
                                 "type": "integer",
                                 "format": "int32"
                               }
-                            },
-                            "leaf_vectors": {
-                              "type": "array",
-                              "items": {
-                                "type": "number",
-                                "format": "float"
-                              }
                             }
                           },
-                          "description": "I0X arrays indexed from zero. A negative or absent left child marks a leaf. A vector leaf value points into leaf_vectors. Cycles are rejected."
+                          "outputs": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            },
+                            "uniqueItems": true
+                          },
+                          "base_scores": {
+                            "type": "array",
+                            "items": {
+                              "type": "number",
+                              "format": "float"
+                            }
+                          },
+                          "objective": {
+                            "type": "integer",
+                            "format": "int32"
+                          },
+                          "weights": {
+                            "type": "object",
+                            "additionalProperties": {
+                              "type": "number",
+                              "format": "float"
+                            }
+                          },
+                          "trees": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "additionalProperties": false,
+                              "required": [
+                                "values",
+                                "features",
+                                "left",
+                                "right",
+                                "default_left"
+                              ],
+                              "properties": {
+                                "values": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "number",
+                                    "format": "float"
+                                  }
+                                },
+                                "features": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "integer",
+                                    "minimum": -32768,
+                                    "maximum": 32767
+                                  }
+                                },
+                                "left": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "integer",
+                                    "minimum": -32768,
+                                    "maximum": 32767
+                                  }
+                                },
+                                "right": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "integer",
+                                    "minimum": -32768,
+                                    "maximum": 32767
+                                  }
+                                },
+                                "default_left": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "boolean"
+                                  }
+                                },
+                                "category_offsets": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "integer",
+                                    "minimum": 0
+                                  }
+                                },
+                                "category_values": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                  }
+                                },
+                                "leaf_vectors": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "number",
+                                    "format": "float"
+                                  }
+                                }
+                              },
+                              "description": "I0X arrays indexed from zero. A negative or absent left child marks a leaf. A vector leaf value points into leaf_vectors. Cycles are rejected."
+                            }
+                          }
+                        },
+                        "description": "Resolved Android per-tree status model. Supply one base score per output, or one for an empty output list. Objective 1 adds the base, others use a logistic transform. Omitted weights sum all outputs. Missing entries in supplied weights contribute zero."
+                      },
+                      {
+                        "type": "object",
+                        "required": [
+                          "proto_hex"
+                        ],
+                        "additionalProperties": false,
+                        "description": "Android 2.26.43.72 GCl model bytes in hexadecimal. The reader uses per-tree storage unless compact storage is requested and all trees qualify.",
+                        "properties": {
+                          "compact": {"type":"boolean","default":false,"description":"Request the Android packed forest path. An incompatible tree selects per-tree storage for the entire model."},
+                          "proto_hex": {
+                            "type": "string",
+                            "pattern": "^(?:[a-fA-F0-9]{2})*$"
+                          },
+                          "weights": {
+                            "type": "object",
+                            "additionalProperties": {
+                              "type": "number",
+                              "format": "float"
+                            }
+                          }
                         }
                       }
-                    },
-                    "description": "Resolved Android per-tree status model. Supply one base score per output, or one for an empty output list. Objective 1 adds the base, others use a logistic transform. Omitted weights sum all outputs. Missing entries in supplied weights contribute zero."
+                    ]
                   },
                   "viewer": {
                     "type": "object",
@@ -24684,6 +24710,7 @@
                           "score"
                         ],
                         "properties": {
+                          "compact_used": {"type":"boolean","description":"Present only for a compact request. False indicates fallback."},
                           "outputs": {
                             "type": "array",
                             "items": {

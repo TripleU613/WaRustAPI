@@ -1,3 +1,5 @@
+**Android status model import (2026-12-13, offline).** [GCl model bytes](docs/protocol/status.md#android-status-model-protobuf) now feed per-tree and [compact scoring](docs/protocol/status.md#compact-status-forests). Fixtures use independently encoded synthetic models. Production weights and final handset order remain unverified.
+
 **Status scoring (2026-12-13, offline).** [Resolved Android forests](docs/protocol/status.md#per-tree-status-scores) now consume numeric and categorical previews. Local tests use synthetic trees. Device weights, boosts and final status ordering remain open.
 
 **Status channel counters (2026-12-13, offline).** [Cached newsletter data](docs/protocol/status.md#channel-cache-inputs) now supplies five optional counters for channel stories. The supplied privacy setting and property 30057 can remove personalized keys. Live cache production and model scores remain open.

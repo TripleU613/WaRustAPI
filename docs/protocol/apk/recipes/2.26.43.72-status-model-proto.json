@@ -1,0 +1,89 @@
+{
+  "apk_sha256": "887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e",
+  "include_exception_tables": true,
+  "include_register_flow": true,
+  "include_method_signatures": true,
+  "targets": {
+    "model": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/status_ranking/forest/proto.rs"
+      ],
+      "anchors": [],
+      "method": "dynamicMethod",
+      "class": "LX/GCl;",
+      "method_shorty": "LLLL"
+    },
+    "tree": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/status_ranking/forest/proto.rs"
+      ],
+      "anchors": [],
+      "method": "dynamicMethod",
+      "class": "LX/GCm;",
+      "method_shorty": "LLLL"
+    },
+    "split": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/status_ranking/forest/proto.rs"
+      ],
+      "anchors": [],
+      "method": "dynamicMethod",
+      "class": "LX/GCf;",
+      "method_shorty": "LLLL"
+    },
+    "mapping": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/status_ranking/forest/proto.rs"
+      ],
+      "anchors": [],
+      "method": "dynamicMethod",
+      "class": "LX/GCe;",
+      "method_shorty": "LLLL"
+    },
+    "entry": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/status_ranking/forest/proto.rs"
+      ],
+      "anchors": [],
+      "method": "<clinit>",
+      "class": "LX/P6D;",
+      "method_shorty": "V"
+    },
+    "objective": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/status_ranking/forest/proto.rs"
+      ],
+      "anchors": [],
+      "method": "<clinit>",
+      "class": "LX/GiZ;",
+      "method_shorty": "V"
+    },
+    "enum": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/status_ranking/forest/proto.rs"
+      ],
+      "anchors": [],
+      "method": "forNumber",
+      "class": "LX/GiZ;",
+      "method_shorty": "LI"
+    },
+    "zero": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/status_ranking/forest/proto.rs"
+      ],
+      "anchors": [],
+      "method": "A1Z",
+      "class": "LX/6oi;",
+      "method_shorty": "ZL"
+    },
+    "multiple": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/status_ranking/forest/proto.rs"
+      ],
+      "anchors": [],
+      "method": "A1K",
+      "class": "LX/2LD;",
+      "method_shorty": "ZII"
+    }
+  }
+}

@@ -1,0 +1,24 @@
+# APK-derived structural disassembly: LX/GiZ;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method <clinit>(V) flags=0x10009 registers=4
+  # full signature: LX/GiZ;-><clinit>()V
+  0000..0004 op=1a const-string v1, "CLASSIFIER"
+  0004..0006 op=12 const/4 v0, #0x0
+  0006..000a op=22 new-instance v3, LX/GiZ;
+  000a..0010 op=70 invoke-direct {v3, v1, v0, v0}, LX/GiZ;-><init>(Ljava/lang/String;II)V
+  0010..0014 op=69 sput-object v3, LX/GiZ;->A01:LX/GiZ;
+  0014..0018 op=1a const-string v2, "RANKER"
+  0018..001a op=12 const/4 v0, #0x1
+  001a..001e op=22 new-instance v1, LX/GiZ;
+  001e..0024 op=70 invoke-direct {v1, v2, v0, v0}, LX/GiZ;-><init>(Ljava/lang/String;II)V
+  0024..0028 op=69 sput-object v1, LX/GiZ;->A02:LX/GiZ;
+  0028..002a op=12 const/4 v0, #0x2
+  002a..002e op=23 new-array v0, v0, [LX/GiZ;
+  002e..0034 op=71 invoke-static {v3, v1, v0}, LX/2L7;->A1V(Ljava/lang/Object;Ljava/lang/Object;[Ljava/lang/Object;)V
+  0034..0038 op=69 sput-object v0, LX/GiZ;->A00:[LX/GiZ;
+  0038..003a op=0e return-void
+  # exception table: 0 try range(s)
+.end method

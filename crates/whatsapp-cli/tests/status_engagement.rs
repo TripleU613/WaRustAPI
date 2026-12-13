@@ -1080,3 +1080,101 @@ fn status_forest_transforms_vector_leaves_and_weights_in_output_order() {
     data["forest"]["outputs"] = serde_json::json!(["x", "x", "z"]);
     assert!(!run(&data.to_string(), "status-cache-read").status.success());
 }
+
+#[test]
+fn status_model_reads_android_protobuf_and_legacy_thresholds() {
+    // Independently serialized with protoc from Android 2.26.43.72
+    // GCl/GCm/GCf/GCe descriptors. See docs/protocol/status.md.
+    let mut data = serde_json::json!({
+        "source":{"input":{"today":100,"day":90,"week":30,"thirty_days":1,"users":[1],"signals":[],"rows":[]}},
+        "blobs":[],"viewer":{"language_tag":"ji-US"},
+        "feature_selection":{"omit_personalised":false,"enabled_properties":[39845]},
+        "forest":{"proto_hex":"0a08706c6174666f726d12260a010012180000000000000040000000000000f03f00000000000000401a01012201022a0101180121000000000000d03f"}
+    });
+    let read = |request: &serde_json::Value| {
+        let out = run(&request.to_string(), "status-cache-read");
+        assert!(
+            out.status.success(),
+            "{}",
+            String::from_utf8_lossy(&out.stderr)
+        );
+        serde_json::from_slice::<Vec<serde_json::Value>>(&out.stdout).unwrap()[0]["prediction"]
+            .take()
+    };
+    assert_eq!(read(&data)["score"], 2.25);
+    data["forest"]["compact"] = true.into();
+    let packed = read(&data);
+    assert_eq!(packed["compact_used"], true);
+    assert_eq!(packed["score"], 2.25);
+    // Float node values override the double list. Categorical split order
+    // wins over GCf.node=99. The second output inherits the scalar base.
+    data["forest"]["proto_hex"]="0a066c6f63616c65123d0a0100120800000000000045401a01012201022a0101320508631201073a10000000000000803f0000004000008040420c000000000000000000000040180121000000000000d03f2a01612a016232040000003f3a100a066c6f63616c6512060a0279691007420101".into();
+    assert_eq!(
+        read(&data)["outputs"],
+        serde_json::json!([["a", 2.5], ["b", 4.25]])
+    );
+    data["forest"]["weights"] = serde_json::json!({"b":-2});
+    assert_eq!(read(&data)["score"], -8.5);
+    data["viewer"]["language_tag"] = "fr".into();
+    assert_eq!(read(&data)["score"], -2.5);
+    // Child integers 65537 and 65538 narrow to signed shorts 1 and 2.
+    data["forest"] = serde_json::json!({"proto_hex":"0a08706c6174666f726d121b0a01001a038180042203828004420c000000400000803f000000401801"});
+    assert_eq!(read(&data)["score"], 2.0);
+    data["forest"]["compact"] = true.into();
+    let fallback = read(&data);
+    assert_eq!(fallback["compact_used"], false);
+    assert_eq!(fallback["score"], 2.0);
+    // Missing vector data contributes nothing on a two-output tree.
+    data["forest"]["proto_hex"] = "120642040000803f180121000000000000d03f2a01612a0162".into();
+    assert_eq!(read(&data)["score"], 0.5);
+    // Default classifier, zero base and no trees.
+    data["forest"]["proto_hex"] = "1800".into();
+    assert_eq!(read(&data)["score"], 0.5);
+    for invalid in [
+        serde_json::json!({"proto_hex":"not-hex"}),
+        serde_json::json!({"proto_hex":"0a03ff"}),
+        serde_json::json!({"proto_hex":"1801","trees":[]}),
+    ] {
+        data["forest"] = invalid;
+        assert!(!run(&data.to_string(), "status-cache-read").status.success());
+    }
+}
+
+#[test]
+fn packed_status_defaults_cross_word_boundaries_and_fall_back_together() {
+    // GCl.trees field 2. Each GCm splits on the missing feature with leaves 1 and 2.
+    let tree = |left: bool| {
+        format!(
+            "121a0a01001a01012201022a01{:02x}420c000000000000803f00000040",
+            u8::from(left)
+        )
+    };
+    let mut hex = String::from("0a01781801");
+    for i in 0..67 {
+        hex.push_str(&tree(matches!(i, 0 | 63 | 64 | 66)));
+    }
+    let mut request = serde_json::json!({
+        "source":{"input":{"today":100,"day":90,"week":30,"thirty_days":1,"users":[1],"signals":[],"rows":[]}},
+        "blobs":[],"viewer":{},"feature_selection":{"omit_personalised":false,"enabled_properties":[]},
+        "forest":{"proto_hex":hex,"compact":true}
+    });
+    let read = |request: &serde_json::Value| {
+        let out = run(&request.to_string(), "status-cache-read");
+        assert!(
+            out.status.success(),
+            "{}",
+            String::from_utf8_lossy(&out.stderr)
+        );
+        serde_json::from_slice::<Vec<serde_json::Value>>(&out.stdout).unwrap()[0]["prediction"]
+            .take()
+    };
+    let p = read(&request);
+    assert_eq!(p["compact_used"], true);
+    assert_eq!(p["score"], 130.0);
+    // A nonadjacent right child forces fallback even after 67 eligible trees.
+    hex.push_str(&tree(true).replace("220102", "220103"));
+    request["forest"]["proto_hex"] = hex.into();
+    let p = read(&request);
+    assert_eq!(p["compact_used"], false);
+    assert_eq!(p["score"], 131.0);
+}

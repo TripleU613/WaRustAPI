@@ -1,0 +1,119 @@
+{
+  "entry": {
+    "class": "LX/P6D;",
+    "file": "entry.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "<clinit>",
+    "method_shorty": "V",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/status_ranking/forest/proto.rs"
+    ]
+  },
+  "enum": {
+    "class": "LX/GiZ;",
+    "file": "enum.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "forNumber",
+    "method_shorty": "LI",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/status_ranking/forest/proto.rs"
+    ]
+  },
+  "mapping": {
+    "class": "LX/GCe;",
+    "file": "mapping.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "dynamicMethod",
+    "method_shorty": "LLLL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/status_ranking/forest/proto.rs"
+    ]
+  },
+  "model": {
+    "class": "LX/GCl;",
+    "file": "model.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "dynamicMethod",
+    "method_shorty": "LLLL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/status_ranking/forest/proto.rs"
+    ]
+  },
+  "multiple": {
+    "class": "LX/2LD;",
+    "file": "multiple.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A1K",
+    "method_shorty": "ZII",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/status_ranking/forest/proto.rs"
+    ]
+  },
+  "objective": {
+    "class": "LX/GiZ;",
+    "file": "objective.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "<clinit>",
+    "method_shorty": "V",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/status_ranking/forest/proto.rs"
+    ]
+  },
+  "split": {
+    "class": "LX/GCf;",
+    "file": "split.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "dynamicMethod",
+    "method_shorty": "LLLL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/status_ranking/forest/proto.rs"
+    ]
+  },
+  "tree": {
+    "class": "LX/GCm;",
+    "file": "tree.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "dynamicMethod",
+    "method_shorty": "LLLL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/status_ranking/forest/proto.rs"
+    ]
+  },
+  "zero": {
+    "class": "LX/6oi;",
+    "file": "zero.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A1Z",
+    "method_shorty": "ZL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/status_ranking/forest/proto.rs"
+    ]
+  }
+}

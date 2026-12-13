@@ -1,0 +1,65 @@
+# APK-derived structural disassembly: LX/I0W;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method AI3(VLL) flags=0x1 registers=25
+  # full signature: LX/I0W;->AI3([D[Ljava/lang/Number;)V
+  0000..0004 op=13 const/16 v20, #0x0
+  0004..0008 op=08 move-object/from16 v14, v22
+  0008..000c op=54 iget-object v8, v14, LX/I0W;->A06:[I
+  000c..000e op=21 array-length v0, v8
+  000e..0012 op=d8 add-int/lit8 v7, v0, #0xff (-1)
+  0012..0014 op=12 const/4 v2, #0x0
+  0014..0018 op=35 if-ge v2, v7, +0x57
+  0018..001c op=44 aget v16, v8, v2
+  001c..0020 op=54 iget-object v0, v14, LX/I0W;->A07:[I
+  0020..0024 op=44 aget v17, v0, v2
+  0024..0028 op=d8 add-int/lit8 v13, v2, #0x1
+  0028..002c op=44 aget v18, v0, v13
+  002c..0030 op=91 sub-int v18, v18, v17
+  0030..0034 op=44 aget v19, v8, v13
+  0034..0038 op=91 sub-int v19, v19, v16
+  0038..003c op=08 move-object/from16 v15, v24
+  003c..0040 op=02 move/from16 v21, v2
+  0040..0046 op=76 invoke-direct/range {v14..v21}, LX/I0W;->A00([Ljava/lang/Number;IIIIII)I
+  0046..0048 op=0a move-result v4
+  0048..004c op=3a if-ltz v4, +0x14
+  004c..0050 op=55 iget-boolean v0, v14, LX/I0W;->A0A:Z
+  0050..0054 op=08 move-object/from16 v11, v23
+  0054..0058 op=39 if-nez v0, +0x10
+  0058..005c op=45 aget-wide v2, v23, v20
+  005c..0060 op=54 iget-object v0, v14, LX/I0W;->A02:[F
+  0060..0064 op=90 add-int v16, v16, v4
+  0064..0068 op=44 aget v0, v0, v16
+  0068..006a op=89 float-to-double v0, v0
+  006a..006c op=cb add-double/2addr v2, v0
+  006c..0070 op=4c aput-wide v2, v23, v20
+  0070..0072 op=01 move v2, v13
+  0072..0074 op=28 goto -0x2f
+  0074..0078 op=54 iget-object v10, v14, LX/I0W;->A0B:[F
+  0078..007c op=38 if-eqz v10, -0x4
+  007c..0080 op=54 iget-object v1, v14, LX/I0W;->A0C:[I
+  0080..0084 op=44 aget v9, v1, v2
+  0084..0088 op=54 iget-object v0, v14, LX/I0W;->A02:[F
+  0088..008c op=90 add-int v16, v16, v4
+  008c..0090 op=44 aget v0, v0, v16
+  0090..0092 op=87 float-to-int v12, v0
+  0092..0094 op=b0 add-int/2addr v12, v9
+  0094..0098 op=44 aget v6, v1, v13
+  0098..009a op=21 array-length v5, v11
+  009a..009c op=12 const/4 v4, #0x0
+  009c..00a0 op=35 if-ge v4, v5, -0x16
+  00a0..00a4 op=90 add-int v0, v12, v4
+  00a4..00a8 op=34 if-lt v0, v9, +0xc
+  00a8..00ac op=35 if-ge v0, v6, +0xa
+  00ac..00b0 op=45 aget-wide v2, v23, v4
+  00b0..00b4 op=44 aget v0, v10, v0
+  00b4..00b6 op=89 float-to-double v0, v0
+  00b6..00b8 op=cb add-double/2addr v2, v0
+  00b8..00bc op=4c aput-wide v2, v23, v4
+  00bc..00c0 op=d8 add-int/lit8 v4, v4, #0x1
+  00c0..00c2 op=28 goto -0x12
+  00c2..00c4 op=0e return-void
+  # exception table: 0 try range(s)
+.end method

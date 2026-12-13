@@ -1448,6 +1448,71 @@ Each result includes `prediction.outputs` in model order and a combined
 `prediction.score`. Input validation rejects reachable cycles, duplicate
 output names and nonfinite model values. The local format accepts resolved
 arrays, signed short indexes, integer category codes and float weights.
-**Unknown.** The reader does not import model files, run the compact forest
-path, apply boosting rules or reproduce final device ordering. There is no
+**Unknown.** The reader supports [model protobuf input](#android-status-model-protobuf).
+Boosting and final device ordering remain open. There is no
 claim that the example uses production weights.
+
+## Android status model protobuf
+
+**Confirmed in Android 2.26.43.72.** [HeC.A0C](apk/2.26.43.72-status-forest/model.txt)
+0000–0014 parses a [GCl model](apk/2.26.43.72-status-model-proto/model.txt).
+The protobuf-lite message descriptors list the field numbers, types and
+backing fields. GCl fields 1–8 hold feature names, trees, model type,
+scalar base, output names, vector bases, category mappings and categorical
+flags. [GCe](apk/2.26.43.72-status-model-proto/mapping.txt) maps a feature
+name to [string and unsigned integer pairs](apk/2.26.43.72-status-model-proto/entry.txt).
+
+At 0130–0222 the [zero helper](apk/2.26.43.72-status-model-proto/zero.txt)
+and [GiZ](apk/2.26.43.72-status-model-proto/objective.txt) distinguish
+classifier 0 from ranker 1. The scalar base defaults to 0.5 for the
+classifier and zero for the ranker. Explicit vector entries replace the
+corresponding defaults. Missing entries inherit the scalar value.
+
+The per-tree branch at 0650–090c converts [GCm](apk/2.26.43.72-status-model-proto/tree.txt)
+fields 1, 3 and 4 to signed shorts for feature and child indexes. Field 5
+supplies missing-value decisions. Nonempty field 8 float values take
+precedence over field 2 doubles. Field 6 holds [GCf records](apk/2.26.43.72-status-model-proto/split.txt).
+This branch flattens their category lists in record order without reading
+the node field. [2LD.A1K](apk/2.26.43.72-status-model-proto/multiple.txt)
+selects field 7 vector leaves when there is more than one output.
+
+**Local implementation.** Pass the serialized model as `forest.proto_hex`
+in place of the resolved arrays. Optional `forest.weights` still combines
+the output scores. This fragment uses a synthetic ranker with a legacy
+double split at platform 2, left and right leaves 1 and 2, and base 0.25.
+
+```json
+{"forest":{"proto_hex":"0a08706c6174666f726d12260a010012180000000000000040000000000000f03f00000000000000401a01012201022a0101180121000000000000d03f"}}
+```
+
+The example returns 2.25 with the Android platform input. Tests use
+independent protoc fixtures for both node formats, partial base arrays,
+category order, missing vectors and short narrowing. Invalid wire data
+is an input error.
+
+**Unknown.** Production model selection and device
+scores have no live comparison. Model acquisition is outside this reader.
+
+## Compact status forests
+
+**Confirmed in Android 2.26.43.72.** [HeC.A0C](apk/2.26.43.72-status-forest/model.txt)
+004a–0056 reads property 33136. At 0222–0314 and 0544–059a it checks
+whether the model can use [I0W storage](apk/2.26.43.72-status-compact-forest/storage.txt).
+Each tree needs equally many split indexes and left and right children,
+no more default directions than split indexes and at most 16,777,216
+node values. Split indexes and children must fit signed bytes. A negative
+left child requires the same right child. Otherwise the right child must
+equal the left plus one. Failure selects per-tree storage for the entire model.
+
+[The walk](apk/2.26.43.72-status-compact-forest/walk.txt) uses separate
+tree offsets for split records and node values. Missing inputs read one
+bit from the shared default-direction array at 0112–0138. The right branch
+advances the signed left child by one at 0142. [I0W.AI3](apk/2.26.43.72-status-compact-forest/score.txt)
+bounds vector values to the current tree before adding them to each score.
+
+**Local implementation.** Add `"compact":true` alongside `forest.proto_hex`
+to request this representation. Only a compact request adds
+`prediction.compact_used` to each result. False reports per-tree fallback.
+Tests cover defaults on either side of a 64-bit boundary and a late
+incompatible tree. **Unknown.** The caller supplies the property decision.
+No live device selection or performance comparison has been established.

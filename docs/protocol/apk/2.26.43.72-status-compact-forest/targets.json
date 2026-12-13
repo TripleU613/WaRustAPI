@@ -1,0 +1,41 @@
+{
+  "score": {
+    "class": "LX/I0W;",
+    "file": "score.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "AI3",
+    "method_shorty": "VLL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/status_ranking/forest/compact.rs"
+    ]
+  },
+  "storage": {
+    "class": "LX/I0W;",
+    "file": "storage.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "<init>",
+    "method_shorty": "VLLLLLLLLLLLLZ",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/status_ranking/forest/compact.rs"
+    ]
+  },
+  "walk": {
+    "class": "LX/I0W;",
+    "file": "walk.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A00",
+    "method_shorty": "ILIIIIII",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/status_ranking/forest/compact.rs"
+    ]
+  }
+}
