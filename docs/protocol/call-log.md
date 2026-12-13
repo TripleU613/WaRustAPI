@@ -554,3 +554,39 @@ deletion and a store with no journal reports.
 does not import a phone database. The local journal lacks Android message
 row IDs and sort IDs, so the CLI's matched-call view remains a separate
 report-based query. Returned local records contain private call details.
+
+## Participant sheet classification
+
+**Confirmed in Android 2.26.43.72.** [CallLogMessageParticipantBottomSheetViewModel.A00](apk/2.26.43.72-call-participant-sheet/participant_sheet.txt)
+returns 45 when [DxN.A0W](apk/2.26.43.72-call-silence/A0W.txt) succeeds
+for an incoming call with local result 2. At 0012 it reads F5A.A03
+(direction) and then DxN.A07 (local result). Only an outgoing call with
+result 7 returns 47. All other combinations return 46.
+
+`events --matched-calls --json` includes `participant_sheet_code` in each
+matched history summary. The calculation uses the existing saved row,
+preserves its result and needs no participant identifiers. **Unknown** how
+the handset presents these three codes. This check does not place calls.
+
+## Saved call duration
+
+**Confirmed in Android 2.26.43.72.** [CallLogActivityViewModel.A05](apk/2.26.43.72-call-duration/duration.txt)
+at 00fc–0116 routes local results 5, 8 and 100 to 02f0. There it reads
+[DxN.A09](apk/2.26.43.72-call-display/labels.txt), widens the integer to a long
+and multiplies by 1,000. This is the saved duration in seconds. The
+[nonnegative check](apk/2.26.43.72-call-duration/positive.txt) precedes the
+division into hours, minutes and seconds.
+
+[A03](apk/2.26.43.72-call-duration/unit.txt) selects quantity resources
+0x118 for hours, 0x11d for minutes and 0x123 for seconds. At 034e the
+hour branch [pairs](apk/2.26.43.72-call-duration/pair.txt) minutes with
+seconds before adding hours. At 0396 the shorter branch skips a zero
+minute component. Thus one hour has all three fields even when the
+last two are zero. Hours do not wrap at 24.
+
+`events --matched-calls --json` includes `display_duration` for each match.
+The value is null outside the duration branch, with no saved local details,
+or when a negative duration fails the check. Rust leaves those rows readable.
+The diagnostic uses the local duration only and never substitutes a sender's
+reported duration. **Unknown on device.** Localized unit wording and whether
+the device rejects a corrupt negative row remain unverified.

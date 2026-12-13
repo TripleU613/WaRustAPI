@@ -1,3 +1,7 @@
+**Saved call duration (2026-12-13, offline).** [Local duration units](docs/protocol/call-log.md#saved-call-duration) are available in matched call summaries for Android results 5, 8 and 100. Localized wording remains unverified.
+
+**Call participant sheet (2026-12-13, offline).** [Saved call classification](docs/protocol/call-log.md#participant-sheet-classification) exposes the Android view model code in matched history summaries. Handset presentation remains unverified.
+
 **English date inheritance (2026-12-13, offline).** [Calendar date fallback](docs/protocol/calendar.md#english-date-inheritance) handles the 76 English rows without their own key 171. Locale scripts and other languages remain open.
 
 **English calendar date rows (2026-12-13, offline).** [All 15 explicit English rows](docs/protocol/calendar.md#calendar-date-patterns) for date key 171 now select their APK patterns. Locale inheritance remains unverified.

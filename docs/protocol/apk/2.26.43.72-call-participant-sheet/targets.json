@@ -1,0 +1,15 @@
+{
+  "participant_sheet": {
+    "class": "Lcom/whatsapp/calling/ui/chatmessages/CallLogMessageParticipantBottomSheetViewModel;",
+    "file": "participant_sheet.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A00",
+    "method_shorty": "IL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log.rs"
+    ]
+  }
+}

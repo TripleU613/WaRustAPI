@@ -142,6 +142,10 @@ pub struct MatchedCallSummary {
     pub participant_count: usize,
     /// DxN.A09 call type after the video-specific mapping.
     pub display_call_type: i32,
+    /// Android participant sheet classification for the matched history row.
+    pub participant_sheet_code: i32,
+    /// Display parts from saved local seconds when applicable.
+    pub display_duration: Option<crate::model::call_log::CallDuration>,
     /// Distinct participants with final result 5.
     pub connected_participants: usize,
     /// Distinct participants with final result 5 or 100.
@@ -193,6 +197,8 @@ impl MatchedCallSummary {
                     result: row.result,
                     participant_count: row.participants.len(),
                     display_call_type: row.display_call_type(),
+                    participant_sheet_code: row.participant_sheet_code(),
+                    display_duration: row.display_duration(),
                     connected_participants,
                     participants_result_5_or_100,
                     group_checks,

@@ -347,7 +347,7 @@ mod tests {
             serde_json::to_value(first).unwrap(),
             serde_json::json!([{
                 "from_me":false,"video":false,"result":2,"participant_count":2,
-                "display_call_type":0,"connected_participants":1,"participants_result_5_or_100":1,
+                "display_call_type":0,"participant_sheet_code":45,"display_duration":null,"connected_participants":1,"participants_result_5_or_100":1,
                 "offer_silence_reason":2,"silence_invariant_holds":true,
                 "group_checks":{"distinct_participants":2,"group_call":true,"group_without_jid_except_types_2_3":true,"small_type_3_without_jid":false},
                 "notification_checks":{"missed":true,"rejected":false,"incoming_except_5_6_9":true,

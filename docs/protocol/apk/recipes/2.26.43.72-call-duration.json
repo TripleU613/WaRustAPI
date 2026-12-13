@@ -1,0 +1,44 @@
+{
+  "apk_sha256": "887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e",
+  "include_exception_tables": true,
+  "include_register_flow": true,
+  "include_method_signatures": true,
+  "targets": {
+    "duration": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_log.rs"
+      ],
+      "anchors": [],
+      "method": "A05",
+      "class": "Lcom/whatsapp/calling/ui/callhistory/calllog/CallLogActivityViewModel;",
+      "method_shorty": "LLL"
+    },
+    "unit": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_log.rs"
+      ],
+      "anchors": [],
+      "method": "A03",
+      "class": "Lcom/whatsapp/calling/ui/callhistory/calllog/CallLogActivityViewModel;",
+      "method_shorty": "LLII"
+    },
+    "positive": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_log.rs"
+      ],
+      "anchors": [],
+      "method": "A1V",
+      "class": "LX/6oi;",
+      "method_shorty": "ZI"
+    },
+    "pair": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_log.rs"
+      ],
+      "anchors": [],
+      "method": "A1b",
+      "class": "LX/3q0;",
+      "method_shorty": "LLLII"
+    }
+  }
+}

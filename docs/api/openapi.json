@@ -2462,6 +2462,20 @@
       "description": "Evaluate incoming result, missed call and notification mode checks independently without modifying saved rows."
     },
     {
+      "symbol": "whatsapp_api::model::call_log::CallHistoryRow::display_duration",
+      "x-cli": "events --matched-calls --json",
+      "x-transport": ["library", "cli"],
+      "x-live": false,
+      "description": "Split nonnegative local duration seconds for result 5, 8 or 100 into Android display units. Other results or missing details return null."
+    },
+    {
+      "symbol": "whatsapp_api::model::call_log::CallHistoryRow::participant_sheet_code",
+      "x-cli": "events --matched-calls --json",
+      "x-transport": ["library", "cli"],
+      "x-live": false,
+      "description": "Return the Android participant sheet code for the saved direction and local result."
+    },
+    {
       "symbol": "whatsapp_api::model::call_log::CallHistoryRow::display_call_type",
       "x-cli": "events --matched-calls --json",
       "x-transport": ["library", "cli"],
@@ -16315,6 +16329,8 @@
               "result",
               "participant_count",
               "display_call_type",
+              "participant_sheet_code",
+              "display_duration",
               "connected_participants",
               "participants_result_5_or_100",
               "group_checks",
@@ -16349,6 +16365,18 @@
               "result": {
                 "type": "integer"
               },
+              "display_duration": {
+                "type": ["object", "null"],
+                "description": "Saved call duration parts. Absent higher units are null. Minutes and seconds retain zero after a higher unit.",
+                "additionalProperties": false,
+                "required": ["hours", "minutes", "seconds"],
+                "properties": {
+                  "hours": {"type": ["integer", "null"], "minimum": 1, "maximum": 596523},
+                  "minutes": {"type": ["integer", "null"], "minimum": 0, "maximum": 59},
+                  "seconds": {"type": "integer", "minimum": 0, "maximum": 59}
+                }
+              },
+              "participant_sheet_code": {"type": "integer", "enum": [45, 46, 47], "description": "45 for incoming result 2, 47 for outgoing result 7, otherwise 46."},
               "display_call_type": {"type": "integer", "description": "Video types 2 and 3 map to zero. Other types remain unchanged."},
               "connected_participants": {"type": "integer", "minimum": 0, "description": "Distinct participants with final result 5."},
               "group_checks": {

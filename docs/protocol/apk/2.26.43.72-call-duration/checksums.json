@@ -1,0 +1,34 @@
+{
+  "duration.txt": {
+    "bytes": 17512,
+    "sha256": "bc73e582743d34babc71c28c25f9f4e8e9f361dcf33d10759b71279a9bf0a08f"
+  },
+  "inventory.json": {
+    "bytes": 2741,
+    "sha256": "362fcbfe5a062331bf8c4ee4c0eb6b616ee57b7a34d020c1a8b631aa9740a13a"
+  },
+  "manifest.json": {
+    "bytes": 1000,
+    "sha256": "af9eafff8b7060c2d4513d4adb98ec0d35c98c8b86dcf2b4ab47a31ae8fd25ef"
+  },
+  "pair.txt": {
+    "bytes": 686,
+    "sha256": "c8135343ab24acb98b238300c39e5b4162562afdd0c527d2347f759611a4a210"
+  },
+  "positive.txt": {
+    "bytes": 551,
+    "sha256": "a889633096de0a2f8bceda6ee639e27354896fc1c0e29a9a12bbe2a7ae8f8947"
+  },
+  "targets.json": {
+    "bytes": 1455,
+    "sha256": "fdf7093eb026f1fa6be64ace3c8f2efb4037c2961fe90e1928b10bc9a6a6baf4"
+  },
+  "tokens.json": {
+    "bytes": 23020,
+    "sha256": "eb23b56ce46354e68e6c09f38d69e568e8c3a7c012bc02450e15454531cb002a"
+  },
+  "unit.txt": {
+    "bytes": 1799,
+    "sha256": "1445b1eb9e8edfa934995b506e2da0c38934920b664217cf13f3e45aa7774a84"
+  }
+}

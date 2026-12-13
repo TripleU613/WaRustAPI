@@ -575,6 +575,33 @@ impl CallHistoryRow {
         Some(candidate)
     }
 
+    /// Numeric parts used by Android 2.26.43.72 CallLogActivityViewModel.A05.
+    /// Missing details, negative durations and other result branches return None.
+    pub fn display_duration(&self) -> Option<CallDuration> {
+        if !matches!(self.result, 5 | 8 | 100) {
+            return None;
+        }
+        // A05 02f4 reads DxN.A09, a local seconds column. Its conversion
+        // through long milliseconds is exact for the complete i32 range.
+        let total = u32::try_from(self.local.as_ref()?.duration).ok()?;
+        Some(CallDuration {
+            hours: (total >= 3600).then_some(total / 3600),
+            minutes: (total >= 60).then_some(total / 60 % 60),
+            seconds: total % 60,
+        })
+    }
+
+    /// Android 2.26.43.72 CallLogMessageParticipantBottomSheetViewModel.A00.
+    /// These are view model codes. Preserve the original result for other consumers.
+    pub fn participant_sheet_code(&self) -> i32 {
+        match (self.key.from_me, self.result) {
+            // DxN.A0W checks incoming result 2 before the outgoing branch.
+            (false, 2) => 45,
+            (true, 7) => 47,
+            _ => 46,
+        }
+    }
+
     /// Android 2.26.43.72 DxN.A09, used by DxN.toString for callType.
     /// Keep the raw stored type available for other consumers.
     pub fn display_call_type(&self) -> i32 {
@@ -993,6 +1020,85 @@ fn joined_call_lookup_selects_before_decoding_and_preserves_column_widths() {
         )
         .is_err()
     );
+}
+
+/// Local call duration units in display order. Zero lower units are retained.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize)]
+pub struct CallDuration {
+    /// A03 selector 2, quantity resource 0x118.
+    pub hours: Option<u32>,
+    /// A03 selector 1, quantity resource 0x11d.
+    pub minutes: Option<u32>,
+    /// A03 selector 0, quantity resource 0x123.
+    pub seconds: u32,
+}
+
+#[test]
+fn call_duration_uses_local_seconds_and_keeps_zero_lower_units() {
+    let key = CallHistoryKey {
+        call_id: "fixture".into(),
+        user: "12345@lid".into(),
+        from_me: false,
+        transaction_id: 0,
+    };
+    let mut row = CallHistoryColumns::default().project(key, None, &[], |_| None);
+    for result in [5, 8, 100] {
+        row.result = result;
+        for (total, hours, minutes, seconds) in [
+            (0, None, None, 0),
+            (59, None, None, 59),
+            (60, None, Some(1), 0),
+            (3599, None, Some(59), 59),
+            (3600, Some(1), Some(0), 0),
+            (86401, Some(24), Some(0), 1),
+            (i32::MAX, Some(596523), Some(14), 7),
+        ] {
+            row.local.as_mut().unwrap().duration = total;
+            assert_eq!(
+                row.display_duration(),
+                Some(CallDuration {
+                    hours,
+                    minutes,
+                    seconds
+                })
+            );
+        }
+    }
+    for result in [0, 2, 4, 7, 9, 99] {
+        row.result = result;
+        assert_eq!(row.display_duration(), None);
+    }
+    row.result = 5;
+    row.local.as_mut().unwrap().duration = -1;
+    assert_eq!(row.display_duration(), None);
+    row.local = None;
+    assert_eq!(row.display_duration(), None);
+}
+
+#[test]
+fn participant_sheet_code_uses_direction_and_local_result() {
+    let key = CallHistoryKey {
+        call_id: "fixture".into(),
+        user: "12345@lid".into(),
+        from_me: false,
+        transaction_id: 0,
+    };
+    let mut row = CallHistoryColumns::default().project(key, None, &[], |_| None);
+    for (result, incoming, outgoing) in [
+        (i32::MIN, 46, 46),
+        (0, 46, 46),
+        (2, 45, 46),
+        (4, 46, 46),
+        (7, 46, 47),
+        (i32::MAX, 46, 46),
+    ] {
+        row.result = result;
+        row.key.from_me = false;
+        assert_eq!(row.participant_sheet_code(), incoming);
+        row.key.from_me = true;
+        assert_eq!(row.participant_sheet_code(), outgoing);
+        assert_eq!(row.result, result);
+    }
 }
 
 #[test]
