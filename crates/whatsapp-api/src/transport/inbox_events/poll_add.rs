@@ -1216,15 +1216,8 @@ mod tests {
             };
             assert_eq!(r.creator, creator);
             let automatic = || {
-                db.read(|tx| {
-                    crate::store::poll::PollCheckpoint::read_inbox(
-                        tx,
-                        &m.key.chat,
-                        creator,
-                        &r.poll_id,
-                    )
-                })
-                .unwrap()
+                db.read(|tx| PollCheckpoint::read_inbox(tx, &m.key.chat, creator, &r.poll_id))
+                    .unwrap()
             };
             let saved = automatic().unwrap();
             let snapshot = saved.snapshot();
@@ -1296,6 +1289,52 @@ mod tests {
                     .events,
                 retained.events
             );
+            // A late journal creation must still use the stored participant's
+            // proposals, even if the caller supplies creator privileges.
+            use crate::model::poll_results::{LocalPollError, LocalPollRules};
+            use crate::store::poll::{JournalPollOption, PollCheckpoint};
+            assert!(
+                db.write(|tx| publish(tx, b"late-parent", &original, &creation))
+                    .unwrap()
+            );
+            let saved_parent = db
+                .read_events(&ConsumerId::new("late-parent").unwrap(), EventCursor(3), 1)
+                .unwrap()
+                .events
+                .pop()
+                .unwrap();
+            let prepare = |status| {
+                db.read(|tx| {
+                    PollCheckpoint::prepare_journal_option(
+                        tx,
+                        &saved_parent,
+                        "C",
+                        LocalPollRules {
+                            from_me: true,
+                            state: 0,
+                            excluded_chat: false,
+                            group_status: status,
+                            participant_enabled: true,
+                            creator_enabled: true,
+                            group_override: None,
+                            now_ms: 1,
+                            label_limit: 1,
+                            option_limit: None,
+                        },
+                    )
+                })
+                .unwrap()
+            };
+            assert_eq!(
+                prepare(None),
+                JournalPollOption::Refused(LocalPollError::Duplicate)
+            );
+            if group {
+                assert_eq!(
+                    prepare(Some(3)),
+                    JournalPollOption::Refused(LocalPollError::Ineligible)
+                );
+            }
             db.write(|tx| tx.bump_generation()).unwrap();
             assert!(automatic().is_none());
             assert!(page(None).events.is_empty());
@@ -1349,6 +1388,31 @@ mod tests {
             db.read(|tx| PollCheckpoint::check_journal_edit(tx, row, &kept, 0))
                 .unwrap()
         };
+        use crate::model::poll_results::{LocalPollError, LocalPollRules};
+        use crate::store::poll::JournalPollOption as Proposal;
+        let prepare = |db: &ProtocolStore, row: &crate::sync::EventEnvelope, label: &str| {
+            db.read(|tx| {
+                PollCheckpoint::prepare_journal_option(
+                    tx,
+                    row,
+                    label,
+                    LocalPollRules {
+                        from_me: false,
+                        state: 0,
+                        excluded_chat: false,
+                        group_status: Some(3),
+                        participant_enabled: true,
+                        creator_enabled: false,
+                        group_override: None,
+                        now_ms: 1,
+                        label_limit: 1,
+                        option_limit: None,
+                    },
+                )
+            })
+            .unwrap()
+        };
+        assert_eq!(prepare(&db, &header, "C"), Proposal::UnresolvedCreator);
         assert_eq!(check(&db, &header), UnresolvedCreator);
         db.write(|tx| {
             tx.put_json(
@@ -1359,6 +1423,14 @@ mod tests {
             )
         })
         .unwrap();
+        assert_eq!(
+            prepare(&db, &header, " A "),
+            Proposal::Refused(LocalPollError::Duplicate)
+        );
+        assert!(matches!(
+            prepare(&db, &header, " C "),
+            Proposal::Prepared(_)
+        ));
         assert_eq!(check(&db, &header), Refused(PollEditError::TooFewOptions));
         db.write(|tx| {
             assert!(publish(tx, b"child", &node(), &response(false, None))?);
@@ -1368,6 +1440,11 @@ mod tests {
         drop(db);
         let db = store(&dir);
         assert_eq!(check(&db, &header), Allowed);
+        assert_eq!(
+            prepare(&db, &header, "C"),
+            Proposal::Refused(LocalPollError::Duplicate)
+        );
+        assert!(matches!(prepare(&db, &header, "👩‍💻"), Proposal::Prepared(_)));
         let mut forged = header.clone();
         forged.account_generation.0 += 1;
         assert_eq!(check(&db, &forged), Stale);
@@ -1397,6 +1474,7 @@ mod tests {
         assert_eq!(check(&db, &header), Allowed);
         db.append_event(SyncEvent::MessageDeleted(m.key.clone()))
             .unwrap();
+        assert_eq!(prepare(&db, &header, "D"), Proposal::Stale);
         assert_eq!(check(&db, &header), Stale);
     }
 

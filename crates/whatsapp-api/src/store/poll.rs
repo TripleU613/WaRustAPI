@@ -8,7 +8,7 @@ mod edit;
 ))]
 pub(crate) use ballots::record as record_ballot;
 pub use ballots::{DirectPollTally, GroupPollTally};
-pub use edit::PollEditCheck;
+pub use edit::{JournalPollOption, PollEditCheck};
 mod inbox;
 mod incoming;
 pub use incoming::IncomingPollOption;

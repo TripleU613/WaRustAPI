@@ -535,3 +535,25 @@ and checks every root key against optional 2BJ ranges. Only widths and
 transitions are retained in Rust. Tests visit all 6,538 recognized paths.
 This covers whole valid Unicode strings. **Unknown** live settings and
 handset behavior. The library call does not persist or send.
+
+### Journal-bound local poll options
+
+**Confirmed in Android 2.26.43.72.** [EdN.A00](apk/2.26.43.72-poll-edit-count/add.txt)
+checks the loaded parent and its current rows before constructing a type
+0x89 child (0102..0118). At 012c it passes the child and parent to
+0y6.ACj, then passes 0x20000000 to 18U.A0L. The later ExH.A06,
+0wZ.A0U and FLk.A02 calls precede the log entry at 0180. That entry
+alone cannot establish server acceptance.
+
+**Inferred Rust mapping, offline.** PollCheckpoint::prepare_journal_option
+rereads the expected creation and checks later journal changes in one read
+transaction. It overrides LocalPollRules.from_me from the retained direction.
+Incoming direct polls use the peer, groups use the original sender, and
+outgoing polls use the same account identity lookup as creator edits.
+Original names and hashes must match in order. Before the first automatic
+checkpoint, original rows use the same projection as inbox insertion.
+A read cannot reserve a choice. Later changes require a fresh check.
+
+**Unknown** effects of the downstream Android calls on persistence and
+scheduling. This helper ends at label and digest preparation. Chat policy,
+effective properties, clock and poll state remain caller inputs.

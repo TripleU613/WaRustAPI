@@ -7,6 +7,34 @@ use crate::{
 };
 
 impl PollCheckpoint {
+    pub(super) fn originals(parent: &crate::model::poll_results::AndroidPoll) -> Self {
+        use super::Row;
+        use crate::model::poll_results::PollOptionSource;
+        use sha2::{Digest, Sha256};
+        // Android 2.26.43.72 18c.A00 digests the untrimmed label.
+        let rows = parent
+            .options
+            .iter()
+            .enumerate()
+            .map(|(i, o)| Row {
+                id: i as i64 + 1,
+                child: None,
+                contributor: None,
+                digest: Some(Sha256::digest(o.name.as_bytes()).into()),
+                name: Some(o.name.clone()),
+                hash: o.hash.clone(),
+                source: PollOptionSource::Original,
+                stanza_id: None,
+            })
+            .collect();
+        Self {
+            rows,
+            selected: vec![],
+            delivered: vec![],
+            modes: Default::default(),
+        }
+    }
+
     pub(super) fn inbox_key(
         store: &ProtocolStore,
         generation: AccountGeneration,
@@ -91,16 +119,15 @@ impl PollCheckpoint {
         entry: &crate::sync::EventEnvelope,
         parent: &crate::model::poll_results::AndroidPoll,
     ) -> Result<()> {
-        use super::{IncomingPollOption, Row};
+        use super::IncomingPollOption;
         use crate::{
             Error,
             model::{
                 message::{Direction, MessageContent},
-                poll_results::PollOptionSource,
                 preview::PreviewQuery,
             },
             sync::SyncEvent,
-            transport::{abprops::property_value_in_write, polls::option_hash},
+            transport::abprops::property_value_in_write,
         };
         let SyncEvent::NewMessage(m) = &entry.event else {
             return Ok(());
@@ -128,32 +155,7 @@ impl PollCheckpoint {
             &p.poll_id,
         )?;
         if tx.get(Table::Checkpoints, &key, 1)?.is_none() {
-            let rows = parent
-                .options
-                .iter()
-                .enumerate()
-                .map(|(i, o)| Row {
-                    id: i as i64 + 1,
-                    child: None,
-                    contributor: None,
-                    digest: Some(option_hash(&o.name)),
-                    name: Some(o.name.clone()),
-                    hash: o.hash.clone(),
-                    source: PollOptionSource::Original,
-                    stanza_id: None,
-                })
-                .collect();
-            tx.put_json(
-                Table::Checkpoints,
-                &key,
-                1,
-                &Self {
-                    rows,
-                    selected: vec![],
-                    delivered: vec![],
-                    modes: Default::default(),
-                },
-            )?;
+            tx.put_json(Table::Checkpoints, &key, 1, &Self::originals(parent))?;
         }
         let identity = to_json(&("poll-contributor-v1", tx.generation(), &sender.contact))?;
         let contributor = match tx.get_json::<i64>(Table::Inbox, &identity, 1)? {

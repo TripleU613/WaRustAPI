@@ -1904,6 +1904,13 @@
       "description": "Reconcile an own acknowledgement including rejected pending rows and supplied PollMessageViews. Returns PollAckResult and Unchanged, Missing, LegacyDisplacement or Hidden with refresh_preview. LegacyDisplacement removes the supplied old row and cache entry and invalidates matching preview slots. Uses the supplied displacement property. No notification is sent."
     },
     {
+      "symbol": "whatsapp_api::store::poll::PollCheckpoint::prepare_journal_option",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Read a retained Android poll and its automatic rows, derive ownership from the saved direction, and apply LocalPollRules to the supplied label using the bundled counter. JournalPollOption returns Prepared with name and option_sha256, Stale, NotPoll, UnresolvedCreator, SnapshotMismatch or Refused with LocalPollError. Trimmed cursors propagate store errors. No reservation, send or mutation."
+    },
+    {
       "symbol": "whatsapp_api::store::poll::PollCheckpoint::check_journal_edit",
       "x-cli": null,
       "x-transport": ["library"],

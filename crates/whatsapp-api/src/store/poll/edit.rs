@@ -3,10 +3,13 @@ use super::PollCheckpoint;
 use crate::{
     Result,
     model::{
-        ids::EventCursor,
+        ids::{ChatId, EventCursor},
         jid::{Jid, Server},
         message::{Direction, MessageChange, MessageContent, MessageKey},
-        poll_results::{AndroidPollOption, PollEditError},
+        poll_results::{
+            AndroidPollOption, LocalPollError, LocalPollRules, PollEditError, PollOptionSource,
+            PreparedPollOption,
+        },
     },
     store::{ConsumerId, ReadTx, Table},
     sync::{EventEnvelope, SyncEvent},
@@ -36,23 +39,9 @@ impl PollCheckpoint {
         new_additions: usize,
     ) -> Result<PollEditCheck> {
         use PollEditCheck::*;
-        if expected.account_generation != tx.generation()
-            || expected.account_id != *tx.store.account_id()
-            || expected.cursor == EventCursor::START
-        {
-            return Ok(Stale);
-        }
-        let consumer = ConsumerId::new("poll-edit-check")?;
-        let Some(saved) = tx
-            .read_events(&consumer, EventCursor(expected.cursor.0 - 1), 1)?
-            .events
-            .pop()
-        else {
+        let Some(saved) = retained(tx, expected)? else {
             return Ok(Stale);
         };
-        if saved != *expected {
-            return Ok(Stale);
-        }
         let SyncEvent::NewMessage(m) = &saved.event else {
             return Ok(Stale);
         };
@@ -65,53 +54,17 @@ impl PollCheckpoint {
             MessageContent::Poll { .. } => false,
             _ => return Ok(Refused(PollEditError::NotPoll)),
         };
-        if superseded(tx, &consumer, &saved, &m.key)? {
+        if superseded(tx, &ConsumerId::new("poll-edit-check")?, &saved, &m.key)? {
             return Ok(Stale);
         }
-        let mut checkpoint = None;
-        if addable {
-            // Synchronized outgoing events have no sender. Use the same local
-            // account identities as incoming proposal resolution in parent.rs.
-            let Some(identity) =
-                tx.get_json::<serde_json::Value>(Table::Checkpoints, b"login-identity", 1)?
-            else {
+        let checkpoint = if addable {
+            let Creator::Known(rows) = creator_rows(tx, &m.key)? else {
                 return Ok(UnresolvedCreator);
             };
-            let mut found = false;
-            let mut sender_matches = m.key.sender.is_none();
-            for (field, server) in [("pn", Server::User), ("lid", Server::Lid)] {
-                if identity[field].is_null() {
-                    continue;
-                }
-                let Some(jid) = identity[field]
-                    .as_str()
-                    .and_then(|s| Jid::parse(s).ok())
-                    .map(|j| j.to_non_ad())
-                else {
-                    return Ok(UnresolvedCreator);
-                };
-                if jid.server != server
-                    || jid.user.is_empty()
-                    || !jid.user.bytes().all(|b| b.is_ascii_digit())
-                {
-                    return Ok(UnresolvedCreator);
-                }
-                found = true;
-                sender_matches |= m
-                    .key
-                    .sender
-                    .as_ref()
-                    .is_some_and(|s| s.contact.jid() == &jid);
-                if let Some(rows) = Self::read_inbox(tx, &m.key.chat, &jid.to_string(), &m.key.id)?
-                    && checkpoint.replace(rows).is_some()
-                {
-                    return Ok(UnresolvedCreator);
-                }
-            }
-            if !found || !sender_matches {
-                return Ok(UnresolvedCreator);
-            }
-        }
+            rows
+        } else {
+            None
+        };
         let snapshot = checkpoint.as_ref().map(Self::snapshot);
         Ok(
             match m.check_poll_edit(snapshot.as_ref(), kept, new_additions) {
@@ -120,6 +73,89 @@ impl PollCheckpoint {
             },
         )
     }
+}
+
+fn retained(tx: &ReadTx<'_>, expected: &EventEnvelope) -> Result<Option<EventEnvelope>> {
+    if expected.account_generation != tx.generation()
+        || expected.account_id != *tx.store.account_id()
+        || expected.cursor == EventCursor::START
+    {
+        return Ok(None);
+    }
+    let consumer = ConsumerId::new("poll-edit-check")?;
+    let Some(saved) = tx
+        .read_events(&consumer, EventCursor(expected.cursor.0 - 1), 1)?
+        .events
+        .pop()
+    else {
+        return Ok(None);
+    };
+    if saved != *expected {
+        return Ok(None);
+    }
+    Ok(Some(saved))
+}
+
+enum Creator {
+    Unknown,
+    Known(Option<PollCheckpoint>),
+}
+
+fn creator_rows(tx: &ReadTx<'_>, key: &MessageKey) -> Result<Creator> {
+    if key.direction == Direction::Incoming {
+        let sender = key.sender.as_ref().map(|s| s.contact.jid());
+        let jid = match (&key.chat, sender) {
+            (ChatId::Direct(c), s) if s.is_none_or(|j| j == c.jid()) => c.jid(),
+            (ChatId::Group(_), Some(j)) => j,
+            _ => return Ok(Creator::Unknown),
+        };
+        return Ok(Creator::Known(PollCheckpoint::read_inbox(
+            tx,
+            &key.chat,
+            &jid.to_string(),
+            &key.id,
+        )?));
+    }
+    let mut checkpoint = None;
+    // Synchronized outgoing events have no sender. Use the same local
+    // account identities as incoming proposal resolution in parent.rs.
+    let Some(identity) =
+        tx.get_json::<serde_json::Value>(Table::Checkpoints, b"login-identity", 1)?
+    else {
+        return Ok(Creator::Unknown);
+    };
+    let mut found = false;
+    let mut sender_matches = key.sender.is_none();
+    for (field, server) in [("pn", Server::User), ("lid", Server::Lid)] {
+        if identity[field].is_null() {
+            continue;
+        }
+        let Some(jid) = identity[field]
+            .as_str()
+            .and_then(|s| Jid::parse(s).ok())
+            .map(|j| j.to_non_ad())
+        else {
+            return Ok(Creator::Unknown);
+        };
+        if jid.server != server
+            || jid.user.is_empty()
+            || !jid.user.bytes().all(|b| b.is_ascii_digit())
+        {
+            return Ok(Creator::Unknown);
+        }
+        found = true;
+        sender_matches |= key.sender.as_ref().is_some_and(|s| s.contact.jid() == &jid);
+        if let Some(rows) = PollCheckpoint::read_inbox(tx, &key.chat, &jid.to_string(), &key.id)?
+            && checkpoint.replace(rows).is_some()
+        {
+            return Ok(Creator::Unknown);
+        }
+    }
+    if !found || !sender_matches {
+        return Ok(Creator::Unknown);
+    }
+
+    Ok(Creator::Known(checkpoint))
 }
 
 fn superseded(
@@ -158,5 +194,71 @@ fn superseded(
             return Ok(false);
         }
         after = batch.ack_cursor;
+    }
+}
+
+/// Read-only preparation against a specific journal creation.
+#[derive(Debug, PartialEq, Eq)]
+pub enum JournalPollOption {
+    /// Validated label and digest before local message creation.
+    Prepared(PreparedPollOption),
+    /// Creation is absent, changed or deleted.
+    Stale,
+    /// The event is not an Android poll creation.
+    NotPoll,
+    /// Missing creator identity or ambiguous checkpoint.
+    UnresolvedCreator,
+    /// Stored originals disagree with the journal creation.
+    SnapshotMismatch,
+    /// Android local policy refused the option.
+    Refused(LocalPollError),
+}
+
+impl PollCheckpoint {
+    /// Apply EdN.A00 through label preparation. The journal overrides
+    /// rules.from_me. No message is queued or reserved by this read.
+    pub fn prepare_journal_option(
+        tx: &ReadTx<'_>,
+        expected: &EventEnvelope,
+        label: &str,
+        mut rules: LocalPollRules,
+    ) -> Result<JournalPollOption> {
+        use JournalPollOption::*;
+        let Some(saved) = retained(tx, expected)? else {
+            return Ok(Stale);
+        };
+        let SyncEvent::NewMessage(m) = &saved.event else {
+            return Ok(NotPoll);
+        };
+        let MessageContent::AndroidPoll { poll, .. } = &m.content else {
+            return Ok(NotPoll);
+        };
+        if superseded(tx, &ConsumerId::new("poll-edit-check")?, &saved, &m.key)? {
+            return Ok(Stale);
+        }
+        let Creator::Known(current) = creator_rows(tx, &m.key)? else {
+            return Ok(UnresolvedCreator);
+        };
+        let checkpoint = current.unwrap_or_else(|| Self::originals(poll));
+        // A reused parent ID must not silently attach another poll's rows.
+        let originals = checkpoint
+            .rows
+            .iter()
+            .filter(|r| r.source == PollOptionSource::Original)
+            .map(|r| (r.name.as_deref(), r.hash.as_deref()));
+        if !originals.eq(poll
+            .options
+            .iter()
+            .map(|o| (Some(o.name.as_str()), o.hash.as_deref())))
+        {
+            return Ok(SnapshotMismatch);
+        }
+        rules.from_me = m.key.direction == Direction::Outgoing;
+        Ok(
+            match poll.prepare_local_option(Some(&checkpoint.snapshot()), label, rules, |_| None) {
+                Ok(option) => Prepared(option),
+                Err(e) => Refused(e),
+            },
+        )
     }
 }
