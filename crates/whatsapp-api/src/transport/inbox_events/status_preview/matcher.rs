@@ -1,6 +1,28 @@
 //! Exact candidate checks from 2.26.43.72 1ae.A09/A03, 27N.A01 and 1af.A01.
 //! This is a presentation rule only. Never use it to admit a network request.
 
+use icu_properties::{
+    CodePointMapData, CodePointSetData,
+    props::{Alphabetic, GeneralCategory, GeneralCategoryGroup},
+};
+
+// 27N.A01 uses ICU \d for port digits and \w in the xn-- branch.
+// Numeric symbols and fractions do not count as decimal digits.
+fn decimal(c: char) -> bool {
+    CodePointMapData::<GeneralCategory>::new().get(c) == GeneralCategory::DecimalNumber
+}
+
+fn word(c: char) -> bool {
+    let category = CodePointMapData::<GeneralCategory>::new().get(c);
+    CodePointSetData::new::<Alphabetic>().contains(c)
+        || GeneralCategoryGroup::Mark.contains(category)
+        || matches!(
+            category,
+            GeneralCategory::DecimalNumber | GeneralCategory::ConnectorPunctuation
+        )
+        || matches!(c, '\u{200c}' | '\u{200d}')
+}
+
 // Non-ASCII ranges shared by label and path character classes in 27N.<clinit>.
 // Supplementary planes exclude their final two code points and most of plane 14.
 fn international(c: char) -> bool {
@@ -23,10 +45,9 @@ fn label(s: &str) -> bool {
 
 fn suffix(s: &str) -> bool {
     if let Some(p) = s.strip_prefix("xn--") {
-        return (1..=59).contains(&p.len())
+        return (1..=59).contains(&p.chars().count())
             && !p.ends_with('-')
-            && p.bytes()
-                .all(|c| c.is_ascii_alphanumeric() || matches!(c, b'_' | b'-'));
+            && p.chars().all(|c| c == '-' || word(c));
     }
     (2..=63).contains(&s.chars().count())
         && s.chars()
@@ -61,7 +82,7 @@ fn host_and_tail(rest: &str) -> bool {
     let host = match authority.split_once(':') {
         // The pattern constrains width, not the socket port range.
         Some((name, port))
-            if (1..=5).contains(&port.len()) && port.bytes().all(|c| c.is_ascii_digit()) =>
+            if (1..=5).contains(&port.chars().count()) && port.chars().all(decimal) =>
         {
             name
         }
@@ -84,7 +105,7 @@ fn has_host_prefix(mut rest: &str) -> bool {
             break;
         }
         for (end, c) in next.char_indices().take(64) {
-            if !c.is_ascii_alphanumeric() && suffix(&next[..end]) {
+            if (c == '_' || !word(c)) && suffix(&next[..end]) {
                 return true;
             }
             if c == '.' {
@@ -111,7 +132,10 @@ pub(super) fn recognized(s: &str) -> bool {
     let Some((scheme, rest)) = s.split_once("://") else {
         return false;
     };
-    if !scheme.eq_ignore_ascii_case("https") && !scheme.eq_ignore_ascii_case("http") {
+    // 27N.A01 inline case folding and 1af.A01 regionMatches(true,...)
+    // also admit the long s in the final position of HTTPS.
+    let base = scheme.strip_suffix(['s', 'S', 'ſ']).unwrap_or(scheme);
+    if !base.eq_ignore_ascii_case("http") {
         return false;
     }
     // '?' may be either a query delimiter or part of the optional user info.
@@ -136,7 +160,7 @@ pub(super) fn recognized(s: &str) -> bool {
 mod tests {
     use super::recognized;
     #[test]
-    fn status_preview_matcher_java_vectors() {
+    fn status_preview_matcher_icu_vectors() {
         for row in include_str!("../../../../fixtures/status-link-vectors.txt").lines() {
             let (expected, s) = row.split_once(' ').unwrap();
             assert_eq!(recognized(s), expected == "1", "{s:?}");
@@ -150,6 +174,9 @@ mod tests {
         assert!(recognized(&format!("{s}/")));
         assert!(!recognized(&format!("{s}//")));
         assert!(!recognized(&format!("{s}a")));
+        let ascii = format!("https://x.com/{}/", "a".repeat(4082));
+        assert_eq!(ascii.len(), 4097);
+        assert!(recognized(&ascii));
         let incomplete = format!("https://x.com/{}%4/", "a".repeat(4080));
         assert_eq!(incomplete.len(), 4097);
         assert!(!recognized(&incomplete));

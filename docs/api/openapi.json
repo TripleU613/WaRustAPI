@@ -8301,8 +8301,9 @@
                 "properties": {
                   "matched_text": {
                     "type": "string",
+                    "description": "Inert preview text. ICU-style decimal port digits and Unicode word characters in xn-- suffixes are allowed. The 4097th UTF-16 unit can only be a trailing slash. This field does not authorize a network request.",
                     "minLength": 1,
-                    "maxLength": 4096
+                    "maxLength": 4097
                   },
                   "title": {
                     "type": [

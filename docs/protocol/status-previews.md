@@ -42,12 +42,12 @@ international ranges, port digit count, optional user information and
 percent-encoded tokens. The question mark can start a query or occur in
 user information. The wire text remains private and inert.
 
-The [75 fixtures](../../crates/whatsapp-api/fixtures/status-link-vectors.txt)
+The [105 fixtures](../../crates/whatsapp-api/fixtures/status-link-vectors.txt)
 use 1 for match and 0 for rejection. To reproduce, take the string at 0034
 in [27N](apk/2.26.43.72-status-previews/patterns.txt), undo the disassembler's
 doubled backslashes and braced Unicode escapes, and compile it with
-OpenJDK 27 Pattern.compile. For each line after its two-character prefix,
-use Matcher.find and require a match at zero ending at the full length
+ICU4C 78.3 RegexPattern::compile with flags zero. For each line after its two-character prefix,
+use RegexMatcher::find and require a match at zero ending at the full length
 with an HTTP or HTTPS scheme as above. All fixture lines fit in the search window.
 Separate Rust tests cover UTF-16 length and user information token limits.
 
@@ -85,3 +85,34 @@ combinations of user information, host labels, suffixes and tails.
 The retained vectors include 22 ambiguous cases. Decoder tests separately
 check supplementary characters, slash extension, body containment and
 layout survival. **Unknown** Android ICU equivalence outside these cases.
+
+## Unicode character classes
+
+**Confirmed, Android 2.26.43.72 static.** [27N.A01](apk/2.26.43.72-status-previews/patterns.txt)
+at initializer offset 0034 uses `\d{1,5}` for a port and
+`xn--[\w\-]{0,58}\w` for one suffix alternative. The pattern uses
+inline case-insensitive matching for the scheme.
+[1af.A01](apk/2.26.43.72-status-previews/scheme.txt) 0012..002a
+also checks the scheme with regionMatches ignoring case, then checks
+the literal delimiter.
+
+**Observed offline, ICU4C 78.3.** Compiling the retained pattern with
+flags zero accepted `https://a.xn--例`, which the earlier OpenJDK 27
+default regex rejected. The same ICU run accepted decimal digits from
+multiple scripts in one port, combining marks and join controls in the
+word class, and long s at the end of HTTPS. Java regionMatches also
+accepted long s. Superscript two did not match the decimal class.
+The fixture expectations use ICU for all 105 cases.
+
+**Inferred Rust mapping.** ICU4X compiled properties classify decimal
+digits, alphabetic characters, marks and connector punctuation. The
+word class also includes U+200C and U+200D. Count characters for these
+quantifiers and UTF-16 units for the outer search. Keep the separate
+ASCII restrictions on percent escapes and user information. These
+rules apply only to inert preview metadata.
+
+**Verified offline.** The Rust matcher agreed with ICU4C on 9674 generated
+cases including ambiguous query prefixes and Unicode hosts, ports and
+tails. The ASCII slash-extension fixture reaches 4097 characters, so the
+OpenAPI upper bound also admits that length. **Unknown** ICU version and
+regex behavior on a particular Android installation.

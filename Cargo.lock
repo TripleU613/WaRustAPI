@@ -2559,6 +2559,7 @@ dependencies = [
  "hex",
  "hkdf",
  "hmac",
+ "icu_properties",
  "md-5",
  "miniz_oxide",
  "ml-kem",
