@@ -87,3 +87,23 @@ field for counting and stores no samples. Duplicate waveform fields suppress
 the count under the local unique-field rule. Android handling of duplicates
 is unknown. The existing local audio reader provides samples separately.
 View-once audio and spoiler references remain excluded from display projection.
+
+## Image and video source declarations
+
+**Confirmed, Android 2.26.43.72.** DiL.dynamicMethod (0164..0178) assigns
+imageSourceType to field 31. DiM.dynamicMethod (00c8..00d2 and 0176..018c)
+assigns gifAttribution to 19 and videoSourceType to 31. The descriptors
+load the enum verifiers at 001c..0024. Each verifier calls forNumber.
+Following each returned static field to its class initializer gives this
+mapping. The fallback returns null in all three methods.
+
+| Field | Verifier and enum | Values in order from zero |
+|---|---|---|
+| Image 31 | F8q, [EBE](apk/2.26.43.72-media-sources/ebe-number.txt) | USER_IMAGE, AI_GENERATED, AI_MODIFIED, RASTERIZED_TEXT_STATUS |
+| Video 31 | F9G, [E9s](apk/2.26.43.72-media-sources/e9s-number.txt) | USER_VIDEO, AI_GENERATED |
+| Video 19 | F9F, [EBG](apk/2.26.43.72-media-sources/ebg-number.txt) | NONE, GIPHY, TENOR, KLIPY |
+
+**Implemented offline.** Events keep each known declaration independently
+of playback flags, including explicit NONE. Unknown values are omitted.
+These labels describe sender claims. They do not verify how content was made.
+**Unknown.** Android rendering, duplicate field resolution and live delivery.

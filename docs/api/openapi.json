@@ -8049,6 +8049,34 @@
               "thumbnail"
             ],
             "properties": {
+              "image_source": {
+                "type": "string",
+                "enum": [
+                  "user_image",
+                  "ai_generated",
+                  "ai_modified",
+                  "rasterized_text_status"
+                ],
+                "description": "Sender-declared image source. Omitted for absent or unknown values."
+              },
+              "video_source": {
+                "type": "string",
+                "enum": [
+                  "user_video",
+                  "ai_generated"
+                ],
+                "description": "Sender-declared video source. Omitted for absent or unknown values."
+              },
+              "gif_attribution": {
+                "type": "string",
+                "enum": [
+                  "none",
+                  "giphy",
+                  "tenor",
+                  "klipy"
+                ],
+                "description": "Sender-declared gif attribution. Omitted for absent or unknown values."
+              },
               "waveform_bytes": {
                 "type": "integer",
                 "minimum": 1,

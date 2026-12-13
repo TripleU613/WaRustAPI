@@ -1089,9 +1089,59 @@ impl std::fmt::Debug for StickerSidecar {
     }
 }
 
+/// Sender declaration from Android 2.26.43.72 EBE.forNumber and class initializer.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize, prost::Enumeration)]
+#[repr(i32)]
+#[serde(rename_all = "snake_case")]
+pub enum ImageSource {
+    /// Android USER_IMAGE.
+    UserImage = 0,
+    /// Android AI_GENERATED.
+    AiGenerated = 1,
+    /// Android AI_MODIFIED.
+    AiModified = 2,
+    /// Android RASTERIZED_TEXT_STATUS.
+    RasterizedTextStatus = 3,
+}
+
+/// Sender declaration from Android 2.26.43.72 E9s.forNumber and class initializer.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize, prost::Enumeration)]
+#[repr(i32)]
+#[serde(rename_all = "snake_case")]
+pub enum VideoSource {
+    /// Android USER_VIDEO.
+    UserVideo = 0,
+    /// Android AI_GENERATED.
+    AiGenerated = 1,
+}
+
+/// Sender declaration from Android 2.26.43.72 EBG.forNumber and class initializer.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize, prost::Enumeration)]
+#[repr(i32)]
+#[serde(rename_all = "snake_case")]
+pub enum GifAttribution {
+    /// Android NONE.
+    None = 0,
+    /// Android GIPHY.
+    Giphy = 1,
+    /// Android TENOR.
+    Tenor = 2,
+    /// Android KLIPY.
+    Klipy = 3,
+}
+
 /// Sender-provided display hints. Independent of the download selector and media verification.
 #[derive(Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
 pub struct MediaDisplay {
+    /// Sender-declared image source.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub image_source: Option<ImageSource>,
+    /// Sender-declared video source.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub video_source: Option<VideoSource>,
+    /// Sender-declared gif attribution.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub gif_attribution: Option<GifAttribution>,
     /// Validated progressive image declarations.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub progressive: Option<Box<super::progressive::ProgressiveImage>>,

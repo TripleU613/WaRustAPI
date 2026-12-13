@@ -8,6 +8,9 @@ mod scans;
 // DiL.dynamicMethod. Optional scalars preserve zero and explicit false.
 #[derive(Message)]
 struct Image {
+    // Android EBE.forNumber, verified by the descriptor above.
+    #[prost(int32, optional, tag = "31")]
+    image_source: Option<i32>,
     #[prost(uint32, optional, tag = "6")]
     height: Option<u32>,
     #[prost(uint32, optional, tag = "7")]
@@ -18,6 +21,12 @@ struct Image {
 // DiM.dynamicMethod, shared by regular video and video notes.
 #[derive(Message)]
 struct Video {
+    // Android EBG.forNumber, verified by the descriptor above.
+    #[prost(int32, optional, tag = "19")]
+    gif_attribution: Option<i32>,
+    // Android E9s.forNumber, verified by the descriptor above.
+    #[prost(int32, optional, tag = "31")]
+    video_source: Option<i32>,
     // DiM.dynamicMethod 01a4 and F1B.A05 0368..0398.
     #[prost(uint32, optional, tag = "28")]
     external_seconds: Option<u32>,
@@ -88,6 +97,7 @@ pub(super) fn decode(payload: &[u8], content: &MessageContent) -> Option<Box<Med
                 return None;
             }
             result.progressive = scans::decode(raw).map(Box::new);
+            result.image_source = i.image_source.and_then(|n| n.try_into().ok());
             result.width = i.width;
             result.height = i.height;
             32
@@ -97,6 +107,8 @@ pub(super) fn decode(payload: &[u8], content: &MessageContent) -> Option<Box<Med
             if v.once {
                 return None;
             }
+            result.video_source = v.video_source.and_then(|n| n.try_into().ok());
+            result.gif_attribution = v.gif_attribution.and_then(|n| n.try_into().ok());
             result.width = v.width;
             result.height = v.height;
             result.seconds = v.seconds;
@@ -169,6 +181,60 @@ mod tests {
             file_name: None,
             quoted: None,
         }
+    }
+    #[test]
+    fn media_source_values_survive_replay_without_inventing_defaults() {
+        for (tag, kind, key, field, labels) in [
+            (
+                3,
+                MediaKind::Image,
+                0xf8,
+                "image_source",
+                &[
+                    "user_image",
+                    "ai_generated",
+                    "ai_modified",
+                    "rasterized_text_status",
+                ][..],
+            ),
+            (
+                9,
+                MediaKind::Video,
+                0xf8,
+                "video_source",
+                &["user_video", "ai_generated"][..],
+            ),
+            (
+                9,
+                MediaKind::Video,
+                0x98,
+                "gif_attribution",
+                &["none", "giphy", "tenor", "klipy"][..],
+            ),
+        ] {
+            let m = media(kind);
+            for (value, label) in labels.iter().enumerate() {
+                let raw = [key, 1, value as u8];
+                let d = decode(&nested(tag, &raw), &m).unwrap();
+                let json = serde_json::to_value(&d).unwrap();
+                assert_eq!(json[field], *label);
+                assert_eq!(serde_json::from_value::<MediaDisplay>(json).unwrap(), *d);
+            }
+            assert!(decode(&nested(tag, &[key, 1, labels.len() as u8]), &m).is_none());
+        }
+    }
+    #[test]
+    fn video_note_attribution_is_independent_of_source_and_playback() {
+        let m = media(MediaKind::Video);
+        let raw = b"\xf8\x01\x02\x98\x01\x03\x40\x00";
+        let d = decode(&nested(66, raw), &m).unwrap();
+        assert!(d.video_source.is_none());
+        assert_eq!(d.gif_playback, Some(false));
+        assert_eq!(
+            d.gif_attribution,
+            Some(crate::model::message::GifAttribution::Klipy)
+        );
+        assert!(decode(&nested(66, &[raw.as_slice(), b"\xa0\x01\x01"].concat()), &m).is_none());
     }
     #[test]
     fn audio_display_preserves_color_independently_of_waveform() {

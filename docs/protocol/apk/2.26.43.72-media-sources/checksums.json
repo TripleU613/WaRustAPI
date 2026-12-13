@@ -1,0 +1,54 @@
+{
+  "e9s-names.txt": {
+    "bytes": 1231,
+    "sha256": "abb458b2fc657fe0dfe0095eb0a3c4abb92707aa351c6722e6a00944bd85f917"
+  },
+  "e9s-number.txt": {
+    "bytes": 762,
+    "sha256": "7fceff7e39dc56974554ba59aef57d6c793bd3a2a2d840d8972e24a97ca88e55"
+  },
+  "ebe-names.txt": {
+    "bytes": 1858,
+    "sha256": "cb3ad1f2d00cb4198384705c49b83f128a7f2ea54f8a2df7815e173f24ea1814"
+  },
+  "ebe-number.txt": {
+    "bytes": 1096,
+    "sha256": "82ed352476c1a1fd0d80c10cd5828d80d9724ed7f599d63f05a0e471a152eb11"
+  },
+  "ebg-names.txt": {
+    "bytes": 1822,
+    "sha256": "fbbe49811553cb703eb6b3a5366a8736ad521f75822488dcffb0e34e8018082c"
+  },
+  "ebg-number.txt": {
+    "bytes": 1096,
+    "sha256": "143861b1c0fedcd8cfcfc480cca0f3b34a726e45f6b9dd8d9315a6820421f8f4"
+  },
+  "f8q-verify.txt": {
+    "bytes": 636,
+    "sha256": "a0e3864a6ef9592942783456dc8125d7da25dda5783ec48a9f924954f7f5f160"
+  },
+  "f9f-verify.txt": {
+    "bytes": 636,
+    "sha256": "d87251c6b651dd374f8fe9bc46c19ac8bfa447735eeec1e2c6558c35dad0a6fc"
+  },
+  "f9g-verify.txt": {
+    "bytes": 636,
+    "sha256": "9e1ed31d64fa4888edb0a5f22401809c3fc3f95618e8cea5425f462fed9e9580"
+  },
+  "inventory.json": {
+    "bytes": 2741,
+    "sha256": "362fcbfe5a062331bf8c4ee4c0eb6b616ee57b7a34d020c1a8b631aa9740a13a"
+  },
+  "manifest.json": {
+    "bytes": 1000,
+    "sha256": "af9eafff8b7060c2d4513d4adb98ec0d35c98c8b86dcf2b4ab47a31ae8fd25ef"
+  },
+  "targets.json": {
+    "bytes": 3153,
+    "sha256": "dad4b0eaff6ba1f5ffac454475d2449620dbea82e07f1374c9eb5f653e6c6e57"
+  },
+  "tokens.json": {
+    "bytes": 23020,
+    "sha256": "eb23b56ce46354e68e6c09f38d69e568e8c3a7c012bc02450e15454531cb002a"
+  }
+}

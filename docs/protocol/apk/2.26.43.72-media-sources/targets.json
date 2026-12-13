@@ -1,0 +1,110 @@
+{
+  "e9s-names": {
+    "class": "LX/E9s;",
+    "file": "e9s-names.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "<clinit>",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/media_display.rs",
+      "crates/whatsapp-api/src/model/message.rs"
+    ]
+  },
+  "e9s-number": {
+    "class": "LX/E9s;",
+    "file": "e9s-number.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "forNumber",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/media_display.rs",
+      "crates/whatsapp-api/src/model/message.rs"
+    ]
+  },
+  "ebe-names": {
+    "class": "LX/EBE;",
+    "file": "ebe-names.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "<clinit>",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/media_display.rs",
+      "crates/whatsapp-api/src/model/message.rs"
+    ]
+  },
+  "ebe-number": {
+    "class": "LX/EBE;",
+    "file": "ebe-number.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "forNumber",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/media_display.rs",
+      "crates/whatsapp-api/src/model/message.rs"
+    ]
+  },
+  "ebg-names": {
+    "class": "LX/EBG;",
+    "file": "ebg-names.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "<clinit>",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/media_display.rs",
+      "crates/whatsapp-api/src/model/message.rs"
+    ]
+  },
+  "ebg-number": {
+    "class": "LX/EBG;",
+    "file": "ebg-number.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "forNumber",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/media_display.rs",
+      "crates/whatsapp-api/src/model/message.rs"
+    ]
+  },
+  "f8q-verify": {
+    "class": "LX/F8q;",
+    "file": "f8q-verify.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "isInRange",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/media_display.rs",
+      "crates/whatsapp-api/src/model/message.rs"
+    ]
+  },
+  "f9f-verify": {
+    "class": "LX/F9F;",
+    "file": "f9f-verify.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "isInRange",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/media_display.rs",
+      "crates/whatsapp-api/src/model/message.rs"
+    ]
+  },
+  "f9g-verify": {
+    "class": "LX/F9G;",
+    "file": "f9g-verify.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "isInRange",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/media_display.rs",
+      "crates/whatsapp-api/src/model/message.rs"
+    ]
+  }
+}
