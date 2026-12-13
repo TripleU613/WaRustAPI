@@ -2602,11 +2602,18 @@
       "description": "Resolve an outgoing or incoming English candidate. Skip is explicit. None delegates unresolved cases."
     },
     {
+      "symbol": "whatsapp_api::model::call_log::ReminderDetail",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Private inputs for Expense(title), Paid(name), History(mode,date), Poll(title,quiz), Product(A0A,A02,A05), Cart(items,note,order_request), Contacts(ordered optional names), Sticker(metadata,single_emoji,enabled) or AlternateText(selected,value). A mismatched detail delegates. Debug is redacted."
+    },
+    {
       "symbol": "whatsapp_api::model::call_log::ReminderRenderInputs",
       "x-cli": null,
       "x-transport": ["library"],
       "x-live": false,
-      "description": "Private text, alternate, extra, question, missed_kind, channel, group, expanded, sent_media and has_record inputs. Media uses text for source caption, contact, location or event title, resolved for Cr0.A01 or D6w.Avq, duration for positive formatted video length, order_status, round_pin, music_supported and event_level. For kind 126 supply alternate only for 7M1. Missing required gates delegate. Debug hides all values."
+      "description": "Optional type-specific detail (ReminderDetail). Private text, alternate, extra, question, missed_kind, channel, group, expanded, sent_media and has_record inputs. Media uses text for source caption, contact, location or event title, resolved for Cr0.A01 or D6w.Avq, duration for positive formatted video length, order_status, round_pin, music_supported and event_level. For kind 126 supply alternate only for 7M1. Missing required gates delegate. Debug hides all values."
     },
     {
       "symbol": "whatsapp_api::model::call_log::ReminderContext::builtin_fallback",

@@ -10,9 +10,11 @@ mod message_context;
 mod message_headings;
 mod message_mask;
 pub use message_context::{ReminderContext, ReminderLink};
+mod message_details;
 #[cfg(test)]
 mod message_renderer_tests;
 mod message_renderers;
+pub use message_details::ReminderDetail;
 pub use message_renderers::{ReminderRenderInputs, ReminderRenderer};
 mod message_providers;
 pub use message_providers::ReminderFormatter;

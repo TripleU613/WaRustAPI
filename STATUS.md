@@ -1,3 +1,5 @@
+**Type-specific reminders (2026-12-13, offline).** [Details](docs/protocol/call-log.md#type-specific-reminder-details) cover 11 more types including contacts, carts and polls. 65 slots can yield text, 82 default to skip and 7 still delegate. Local inputs are supplied. Handset display remains unverified.
+
 **Media reminder captions (2026-12-13, offline).** [Caption rules](docs/protocol/call-log.md#media-reminder-captions) cover 20 additional types. 54 slots can yield text, 82 default to skip and 18 still delegate. Local fields and duration strings are supplied. No handset comparison.
 
 **Reminder renderer bindings (2026-12-13, offline).** [Renderer lookup](docs/protocol/call-log.md#reminder-renderer-bindings) resolves 56 providers to 54 methods. Built-in English previews cover 34 text-capable slots and 82 default skips. The remaining 38 slots delegate. Live output is unverified.

@@ -92,8 +92,8 @@
     },
     {
       "apk_sha256": "887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e",
-      "bundles": 294,
-      "topics": 2102,
+      "bundles": 298,
+      "topics": 2122,
       "version": "2.26.43.72"
     }
   ],
@@ -128,7 +128,7 @@
       "crates/whatsapp-api/src/model/call_log/message_mask.rs": 11,
       "crates/whatsapp-api/src/model/call_log/message_preview.rs": 15,
       "crates/whatsapp-api/src/model/call_log/message_providers.rs": 65,
-      "crates/whatsapp-api/src/model/call_log/message_renderers.rs": 143,
+      "crates/whatsapp-api/src/model/call_log/message_renderers.rs": 163,
       "crates/whatsapp-api/src/model/call_log/notification.rs": 12,
       "crates/whatsapp-api/src/model/call_log/participants.rs": 15,
       "crates/whatsapp-api/src/model/call_log/preview.rs": 27,
@@ -339,7 +339,7 @@
     },
     "missing": [],
     "scope": "crates/whatsapp-api/src/**/*.rs excluding generated proto code",
-    "total": 325,
+    "total": 326,
     "uncited": [
       "crates/whatsapp-api/src/binary/mod.rs",
       "crates/whatsapp-api/src/capabilities.rs",
@@ -350,6 +350,7 @@
       "crates/whatsapp-api/src/fingerprint/qr/decode.rs",
       "crates/whatsapp-api/src/fingerprint/qr/v3.rs",
       "crates/whatsapp-api/src/lib.rs",
+      "crates/whatsapp-api/src/model/call_log/message_details.rs",
       "crates/whatsapp-api/src/model/call_log/message_renderer_tests.rs",
       "crates/whatsapp-api/src/model/ids.rs",
       "crates/whatsapp-api/src/model/image_qr.rs",
@@ -646,6 +647,6 @@
         "topic": "writer"
       }
     ],
-    "total": 3408
+    "total": 3428
   }
 }

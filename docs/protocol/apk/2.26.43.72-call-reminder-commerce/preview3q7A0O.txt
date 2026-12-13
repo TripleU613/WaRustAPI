@@ -1,0 +1,17 @@
+# APK-derived structural disassembly: LX/3q7;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A0O(LLLL) flags=0x9 registers=4
+  # full signature: LX/3q7;->A0O(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+  0000..0004 op=22 new-instance v0, Ljava/lang/StringBuilder;
+  0004..000a op=70 invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
+  000a..0010 op=6e invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  0010..0016 op=6e invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  0016..001c op=6e invoke-virtual {v0, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  001c..0022 op=6e invoke-virtual {v0}, Ljava/lang/Object;->toString()Ljava/lang/String;
+  0022..0024 op=0c move-result-object v0
+  0024..0026 op=11 return-object v0
+  # exception table: 0 try range(s)
+.end method

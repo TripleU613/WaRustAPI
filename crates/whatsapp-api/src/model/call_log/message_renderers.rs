@@ -46,6 +46,8 @@ pub struct ReminderRenderInputs<'a> {
     pub music_supported: Option<bool>,
     /// Feature 0x67fa for event invitations.
     pub event_level: Option<i32>,
+    /// Additional local values for the selected formatter, if available.
+    pub detail: Option<super::ReminderDetail<'a>>,
     /// B3p.A00 returned a record.
     pub has_record: bool,
 }
@@ -257,14 +259,35 @@ impl ReminderRenderer {
             "Cqh" => input.resolved.unwrap_or_default(),
             "Cqr" if input.order_status => input.resolved.unwrap_or_default(),
             "Cqp" => return Some(Text(input.contact())),
+            "2Ik" | "2Iy" | "2Is" | "BTC" | "Cqw" | "Cqu" | "Cqj" | "Adi" | "Adk" => {
+                return input.detail?.candidate(self.owner, input);
+            }
             _ => return input.media(self.owner).map(Text),
         };
         Some(Text(s.to_owned()))
     }
 }
 
+pub(super) fn caption_value(
+    caption: Option<&str>,
+    icon: &str,
+    label: &str,
+    question: bool,
+) -> String {
+    // CMU.A02 calls A01 before adding either prefix. As at the public
+    // String boundary, a split surrogate becomes U+FFFD.
+    let mut value = format!("{}{icon} ", if question { "❓" } else { "" });
+    if let Some(caption) = caption.filter(|s| !s.is_empty()) {
+        let units = crate::model::notification_text::limit(caption.encode_utf16()).0;
+        value.push_str(&String::from_utf16_lossy(&units));
+    } else {
+        value.push_str(label);
+    }
+    value
+}
+
 // 0Fv.A01 via 0Cf.A0R.
-fn android_space(c: char) -> bool {
+pub(super) fn android_space(c: char) -> bool {
     matches!(c, '\u{a0}' | '\u{2007}' | '\u{202f}')
         || u16::try_from(c).is_ok_and(super::message_mask::whitespace)
 }
@@ -340,15 +363,7 @@ impl ReminderRenderInputs<'_> {
             }
             _ => return None,
         };
-        // CMU.A02 calls A01 before adding either prefix. As at the public
-        // String boundary, a split surrogate becomes U+FFFD.
-        let mut value = format!("{}{icon} ", if question { "❓" } else { "" });
-        if let Some(caption) = caption.filter(|s| !s.is_empty()) {
-            let units = crate::model::notification_text::limit(caption.encode_utf16()).0;
-            value.push_str(&String::from_utf16_lossy(&units));
-        } else {
-            value.push_str(label);
-        }
+        let mut value = caption_value(caption, icon, label, question);
         let video = matches!(owner, "Cqt" | "Cqm");
         if (video || owner == "Cqx")
             && let Some(duration) = self.duration
@@ -362,7 +377,7 @@ impl ReminderRenderInputs<'_> {
         Some(value)
     }
 
-    fn ordinary(self) -> String {
+    pub(super) fn ordinary(self) -> String {
         // Cqk.B0g 0008..00c2. Only the COt.A04 branch trims.
         // 0Fv.A01 uses Java whitespace OR space characters.
         let text = self.text.unwrap_or_default();
@@ -414,6 +429,10 @@ mod tests {
         for k in 0..154 {
             let r = ReminderFormatter::for_kind(k).renderer().unwrap();
             providers.insert(r.provider);
+            let input = ReminderRenderInputs {
+                detail: super::super::message_details::sample(r.owner),
+                ..input
+            };
             counts[match r.candidate_en(false, input) {
                 Some(Text(_)) => 0,
                 Some(Skip) => 1,
@@ -422,7 +441,7 @@ mod tests {
             }] += 1;
         }
         assert_eq!(providers.len(), 56);
-        assert_eq!(counts, [54, 82, 18]);
+        assert_eq!(counts, [65, 82, 7]);
         assert!(render(10, false, Default::default()).is_none());
         assert!(render(25, false, Default::default()).is_none());
         assert!(matches!(

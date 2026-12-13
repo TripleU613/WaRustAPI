@@ -6,14 +6,14 @@ This measures traceability. A link alone cannot establish implementation, test c
 
 | Directory | Linked | Files linked | Bundle | REA | Unlinked |
 |---|---|---:|---:|---:|---:|
-| **All** | `███████···` 73% | 238/325 | 230 | 17 | 87 |
+| **All** | `███████···` 73% | 238/326 | 230 | 17 | 88 |
 | binary | `████████··` 80% | 4/5 | 4 | 0 | 1 |
 | fingerprint | `··········` 0% | 0/1 | 0 | 0 | 1 |
 | fingerprint/qr | `··········` 0% | 0/2 | 0 | 0 | 2 |
 | model | `██████····` 60% | 14/23 | 14 | 0 | 9 |
 | model/album | `██████████` 100% | 4/4 | 4 | 0 | 0 |
 | model/calendar | `██████████` 100% | 2/2 | 2 | 0 | 0 |
-| model/call_log | `█████████·` 96% | 26/27 | 26 | 0 | 1 |
+| model/call_log | `█████████·` 92% | 26/28 | 26 | 0 | 2 |
 | model/poll_results | `██████████` 100% | 6/6 | 6 | 0 | 0 |
 | model/poll_results/emoji | `··········` 0% | 0/1 | 0 | 0 | 1 |
 | model/status_ranking | `██████████` 100% | 11/11 | 11 | 0 | 0 |
@@ -84,6 +84,7 @@ Check each file for existing evidence before scheduling research. Infrastructure
 
 ### model/call_log
 
+- [`message_details.rs`](../../crates/whatsapp-api/src/model/call_log/message_details.rs)
 - [`message_renderer_tests.rs`](../../crates/whatsapp-api/src/model/call_log/message_renderer_tests.rs)
 
 ### model/poll_results/emoji
