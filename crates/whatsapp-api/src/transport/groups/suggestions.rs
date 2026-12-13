@@ -20,6 +20,66 @@ struct Pending {
 struct Saved {
     authority: [u8; 32],
     rows: Vec<SuggestedGroup>,
+    #[serde(default)]
+    changed: Option<bool>,
+    #[serde(default)]
+    banner_acknowledged: Option<bool>,
+}
+
+/// Parent-scoped Android TreeSet view of the last accepted response.
+#[derive(Debug, Clone, Serialize)]
+pub struct SuggestionCache {
+    /// Full-record set difference on the last update. Unknown on older rows.
+    pub changed: Option<bool>,
+    /// Android 11T.A15. A change resets it. None means unobserved.
+    pub banner_acknowledged: Option<bool>,
+    /// Distinct comparator keys, ascending by time, group address and creator.
+    pub rows: Vec<SuggestedGroup>,
+}
+
+// 3eR.compare -> 00l.A01 and Jid.compareTo. Java compares UTF-16 code units.
+fn compare(a: &SuggestedGroup, b: &SuggestedGroup) -> std::cmp::Ordering {
+    a.creation_time
+        .cmp(&b.creation_time)
+        .then_with(|| a.jid.encode_utf16().cmp(b.jid.encode_utf16()))
+        .then_with(|| a.creator.encode_utf16().cmp(b.creator.encode_utf16()))
+}
+
+impl Saved {
+    fn cache(mut self) -> SuggestionCache {
+        // Stable ordering retains the first value for equal TreeSet keys.
+        self.rows.sort_by(compare);
+        self.rows.dedup_by(|a, b| compare(a, b).is_eq());
+        SuggestionCache {
+            changed: self.changed,
+            banner_acknowledged: self.banner_acknowledged,
+            rows: self.rows,
+        }
+    }
+
+    fn replace(previous: Option<Self>, authority: [u8; 32], rows: Vec<SuggestedGroup>) -> Self {
+        use std::collections::HashSet;
+        let old = previous
+            .filter(|p| p.authority == authority)
+            .map(Self::cache);
+        // MemberSuggestedGroupsManager.A06 0008..0054 compares the previous
+        // TreeSet to the incoming iterable using 3G4.equals on all fields.
+        let before: HashSet<_> = old.iter().flat_map(|cache| cache.rows.iter()).collect();
+        let incoming: HashSet<_> = rows.iter().collect();
+        let changed = before != incoming;
+        // 1Xl.A1X returns false for 0bC.A0r. 11Q.A01 names the A15 flag.
+        let banner_acknowledged = if changed {
+            Some(false)
+        } else {
+            old.as_ref().and_then(|v| v.banner_acknowledged)
+        };
+        Self {
+            authority,
+            rows,
+            changed: Some(changed),
+            banner_acknowledged,
+        }
+    }
 }
 
 fn pending(parent: &Jid) -> String {
@@ -119,15 +179,10 @@ pub fn apply_suggested_groups(store: &ProtocolStore, parent: &Jid, reply: &Node)
         }
         // MemberSuggestedGroupsManager.A06 replaces parent-scoped suggestions.
         // Keep response order here, apart from membership and session state.
-        tx.put_json(
-            Table::Checkpoints,
-            saved(parent).as_bytes(),
-            1,
-            &Saved {
-                authority: entry.authority,
-                rows: suggestions,
-            },
-        )?;
+        let storage_key = saved(parent);
+        let previous = tx.get_json::<Saved>(Table::Checkpoints, storage_key.as_bytes(), 1)?;
+        let next = Saved::replace(previous, entry.authority, suggestions);
+        tx.put_json(Table::Checkpoints, storage_key.as_bytes(), 1, &next)?;
         tx.delete(Table::Checkpoints, k.as_bytes())?;
         Ok(true)
     })
@@ -139,6 +194,18 @@ pub fn saved_suggested_groups(
     store: &ProtocolStore,
     parent: &Jid,
 ) -> Result<Option<Vec<SuggestedGroup>>> {
+    Ok(read_saved(store, parent)?.map(|result| result.rows))
+}
+
+/// Inspect the Android cache order and parent banner state without writing.
+pub fn suggested_group_cache(
+    store: &ProtocolStore,
+    parent: &Jid,
+) -> Result<Option<SuggestionCache>> {
+    Ok(read_saved(store, parent)?.map(Saved::cache))
+}
+
+fn read_saved(store: &ProtocolStore, parent: &Jid) -> Result<Option<Saved>> {
     parent.require_group_id()?;
     store.read(|tx| {
         let Some(result) = tx.get_json::<Saved>(Table::Checkpoints, saved(parent).as_bytes(), 1)?
@@ -150,7 +217,7 @@ pub fn saved_suggested_groups(
         if result.authority != authority {
             return Ok(None);
         }
-        Ok(Some(result.rows))
+        Ok(Some(result))
     })
 }
 
@@ -233,6 +300,64 @@ mod tests {
     }
 
     #[test]
+    fn suggested_groups_cache_compares_full_sets_and_keeps_first_equal_key() {
+        let parent = Jid::parse("901@g.us").unwrap();
+        let base = mex::parse_json_response(&result("id", json!([edge()])))
+            .unwrap()
+            .suggested_groups(&parent)
+            .unwrap()
+            .remove(0);
+        let mut early = base.clone();
+        early.creation_time = i64::MIN;
+        let mut creator = base.clone();
+        creator.creator = "101@lid".into();
+        let mut group = base.clone();
+        group.jid = "1000@g.us".into();
+        let mut changed = base.clone();
+        changed.hidden_group = !changed.hidden_group;
+        let current = vec![
+            creator.clone(),
+            base.clone(),
+            group.clone(),
+            early.clone(),
+            base.clone(),
+        ];
+        let mut saved = Saved::replace(None, [1; 32], current.clone());
+        assert_eq!(saved.changed, Some(true));
+        saved.banner_acknowledged = Some(true);
+        let next = Saved::replace(
+            Some(saved),
+            [1; 32],
+            vec![early.clone(), group.clone(), base.clone(), creator.clone()],
+        );
+        assert_eq!(next.changed, Some(false));
+        assert_eq!(next.banner_acknowledged, Some(true));
+        let edited = Saved::replace(
+            Some(next),
+            [1; 32],
+            vec![
+                creator.clone(),
+                base.clone(),
+                changed.clone(),
+                group.clone(),
+                early.clone(),
+            ],
+        );
+        assert_eq!(edited.changed, Some(true));
+        assert_eq!(edited.banner_acknowledged, Some(false));
+        let cache = edited.cache();
+        assert_eq!(cache.rows, vec![early, group, base, creator]);
+        assert!(!format!("{cache:?}").contains("private title"));
+        let legacy = serde_json::json!({"authority":vec![0;32],"rows":current});
+        let old = serde_json::from_value::<Saved>(legacy).unwrap();
+        assert_eq!(old.changed, None);
+        assert_eq!(old.banner_acknowledged, None);
+        let empty = Saved::replace(Some(old), [1; 32], Vec::new());
+        assert_eq!(empty.changed, Some(false));
+        assert_eq!(empty.banner_acknowledged, None);
+    }
+
+    #[test]
     fn suggested_groups_correlate_across_restart_and_protect_previous_result() {
         let dir = tempfile::tempdir().unwrap();
         let path = dir.path().join("suggestions.redb");
@@ -276,6 +401,13 @@ mod tests {
         assert!(apply(&good).unwrap());
         assert!(!apply(&good).unwrap());
         assert_eq!(read().unwrap().len(), 1);
+        let cache = || suggested_group_cache(&s, &parent).unwrap().unwrap();
+        assert_eq!(cache().changed, Some(true));
+        let refresh = prepare(&s);
+        assert!(apply(&result(&refresh, json!([edge(), edge()]))).unwrap());
+        assert_eq!(read().unwrap().len(), 2);
+        assert_eq!(cache().rows.len(), 1);
+        assert_eq!(cache().changed, Some(false));
         let id = prepare(&s);
         assert!(apply(&result(&id, json!([edge(), {}]))).is_err());
         assert!(apply(&result(&id, Value::Null)).is_err());
@@ -284,12 +416,19 @@ mod tests {
         c.subject = Some("changed".into());
         super::super::save_snapshot(&s, c).unwrap();
         assert!(!apply(&result(&id, json!([]))).unwrap());
-        assert_eq!(read().unwrap().len(), 1);
+        assert_eq!(read().unwrap().len(), 2);
+        assert_eq!(cache().changed, Some(false));
         let last = prepare(&s);
         assert!(apply(&result(&last, json!([]))).unwrap());
         assert_eq!(read(), Some(vec![]));
+        assert_eq!(cache().changed, Some(true));
+        drop(s);
+        let reopened = open(&path);
+        let saved = suggested_group_cache(&reopened, &parent).unwrap().unwrap();
+        assert_eq!(saved.banner_acknowledged, Some(false));
+        assert!(saved.rows.is_empty());
         assert!(
-            super::super::get(&s, &Jid::parse("903@g.us").unwrap())
+            super::super::get(&reopened, &Jid::parse("903@g.us").unwrap())
                 .unwrap()
                 .is_none()
         );

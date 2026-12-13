@@ -1,3 +1,5 @@
+**Suggested group cache (2026-12-13, offline).** `group suggestions <PARENT> --cache` reports ordered suggestion counts, the last set comparison and pending banner state. JSON includes private rows. [Evidence](docs/protocol/groups.md#suggestion-cache-order-and-change-detection)
+
 **Suggested group results (2026-12-13, offline).** Prepare and correlate JSON MEX suggestions against the saved account and both community snapshots. `group suggestions <PARENT>` counts the last accepted result. JSON includes private metadata. [Evidence and limits](docs/protocol/groups.md#suggested-group-results)
 
 **Community admin parent state (2026-12-13, offline).** Self promotion resets the parent dialog flag. Eligible self demotion records a suggested-groups hint. The offline request builder checks current parent policy and the announcement link. [Evidence and limits](docs/protocol/groups.md#community-admin-parent-state)

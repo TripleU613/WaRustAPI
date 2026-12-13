@@ -1,0 +1,100 @@
+# APK-derived structural disassembly: LX/3Zc;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A02(VL) flags=0x11 registers=12
+  # full signature: LX/3Zc;->A02(Ljava/lang/Iterable;)V
+  0000..0004 op=54 iget-object v0, v10, LX/3Zc;->A00:LX/0an;
+  0004..000a op=6e invoke-virtual {v0}, LX/0Xp;->A07()LX/0aq;
+  000a..000c op=0c move-result-object v4
+  000c..0012 op=6e invoke-virtual {v4}, LX/0aq;->A00()LX/1hk;
+  0012..0014 op=0c move-result-object v5
+  0014..001a op=72 invoke-interface {v11}, Ljava/lang/Iterable;->iterator()Ljava/util/Iterator;
+  001a..001c op=0c move-result-object v9
+  001c..0022 op=72 invoke-interface {v9}, Ljava/util/Iterator;->hasNext()Z
+  0022..0024 op=0a move-result v0
+  0024..0028 op=38 if-eqz v0, +0x79
+  0028..002e op=72 invoke-interface {v9}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+  002e..0030 op=0c move-result-object v3
+  0030..0034 op=1f check-cast v3, LX/3G4;
+  0034..0038 op=13 const/16 v0, #0x8
+  0038..003c op=22 new-instance v6, Landroid/content/ContentValues;
+  003c..0042 op=70 invoke-direct {v6, v0}, Landroid/content/ContentValues;-><init>(I)V
+  0042..0046 op=54 iget-object v0, v3, LX/3G4;->A02:LX/1bc;
+  0046..004c op=6e invoke-virtual {v0}, Lcom/whatsapp/infra/core/jid/Jid;->getRawString()Ljava/lang/String;
+  004c..004e op=0c move-result-object v1
+  004e..0052 op=1a const-string v0, "group_jid"
+  0052..0058 op=6e invoke-virtual {v6, v0, v1}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/String;)V
+  0058..005c op=54 iget-object v0, v3, LX/3G4;->A03:LX/1bc;
+  005c..0062 op=6e invoke-virtual {v0}, Lcom/whatsapp/infra/core/jid/Jid;->getRawString()Ljava/lang/String;
+  0062..0064 op=0c move-result-object v1
+  0064..0068 op=1a const-string v0, "parent_group_jid"
+  0068..006e op=6e invoke-virtual {v6, v0, v1}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/String;)V
+  006e..0072 op=1a const-string v1, "subject"
+  0072..0076 op=54 iget-object v0, v3, LX/3G4;->A06:Ljava/lang/String;
+  0076..007c op=6e invoke-virtual {v6, v1, v0}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/String;)V
+  007c..0080 op=1a const-string v1, "description"
+  0080..0084 op=54 iget-object v0, v3, LX/3G4;->A05:Ljava/lang/String;
+  0084..008a op=6e invoke-virtual {v6, v1, v0}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/String;)V
+  008a..008e op=54 iget-object v0, v3, LX/3G4;->A04:Lcom/whatsapp/infra/core/jid/UserJid;
+  008e..0094 op=6e invoke-virtual {v0}, Lcom/whatsapp/infra/core/jid/Jid;->getRawString()Ljava/lang/String;
+  0094..0096 op=0c move-result-object v1
+  0096..009a op=1a const-string v0, "creator_jid"
+  009a..00a0 op=6e invoke-virtual {v6, v0, v1}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/String;)V
+  00a0..00a4 op=53 iget-wide v0, v3, LX/3G4;->A00:J
+  00a4..00aa op=71 invoke-static {v0, v1}, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
+  00aa..00ac op=0c move-result-object v1
+  00ac..00b0 op=1a const-string v0, "request_creation_time"
+  00b0..00b6 op=6e invoke-virtual {v6, v0, v1}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/Long;)V
+  00b6..00ba op=53 iget-wide v1, v3, LX/3G4;->A01:J
+  00ba..00be op=16 const-wide/16 v7, #0x0
+  00be..00c2 op=31 cmp-long v0, v1, v7
+  00c2..00c6 op=3d if-lez v0, +0xb
+  00c6..00cc op=71 invoke-static {v1, v2}, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
+  00cc..00ce op=0c move-result-object v1
+  00ce..00d2 op=1a const-string v0, "participant_count"
+  00d2..00d8 op=6e invoke-virtual {v6, v0, v1}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/Long;)V
+  00d8..00dc op=55 iget-boolean v0, v3, LX/3G4;->A07:Z
+  00dc..00e0 op=38 if-eqz v0, +0xb
+  00e0..00e6 op=71 invoke-static {v0}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
+  00e6..00e8 op=0c move-result-object v1
+  00e8..00ec op=1a const-string v0, "is_existing_group"
+  00ec..00f2 op=6e invoke-virtual {v6, v0, v1}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/Boolean;)V
+  00f2..00f6 op=1a const-string v1, "is_hidden_subgroup"
+  00f6..00fa op=55 iget-boolean v0, v3, LX/3G4;->A08:Z
+  00fa..0100 op=71 invoke-static {v6, v1, v0}, LX/7jv;->A00(Landroid/content/ContentValues;Ljava/lang/String;Z)V
+  0100..0104 op=54 iget-object v3, v4, LX/0aq;->A02:LX/0KU;
+  0104..0106 op=12 const/4 v2, #0x5
+  0106..010a op=1a const-string v1, "member_suggested_groups_v2.insert"
+  010a..010e op=1a const-string v0, "member_suggested_groups_v2"
+  010e..0114 op=6e invoke-virtual {v3, v0, v1, v6, v2}, LX/0KU;->A09(Ljava/lang/String;Ljava/lang/String;Landroid/content/ContentValues;I)J
+  0114..0116 op=28 goto -0x7c
+  0116..011c op=6e invoke-virtual {v5}, LX/1hk;->A00()V
+  011c..0122 op=6e invoke-virtual {v5}, LX/1hk;->close()V
+  0122..0128 op=6e invoke-virtual {v4}, LX/0aq;->close()V
+  0128..012a op=0e return-void
+  012a..012c op=0d move-exception v1
+  012c..012e op=27 throw v1
+  012e..0130 op=0d move-exception v0
+  0130..0136 op=71 invoke-static {v5, v1}, LX/08N;->A00(Ljava/io/Closeable;Ljava/lang/Throwable;)V
+  0136..0138 op=27 throw v0
+  0138..013a op=0d move-exception v1
+  013a..013c op=27 throw v1
+  013c..013e op=0d move-exception v0
+  013e..0144 op=71 invoke-static {v4, v1}, LX/08N;->A00(Ljava/io/Closeable;Ljava/lang/Throwable;)V
+  0144..0146 op=27 throw v0
+  0146..0148 op=0d move-exception v0
+  0148..014e op=71 invoke-static {v0}, Lcom/whatsapp/infra/logging/Log;->e(Ljava/lang/Throwable;)V
+  014e..0150 op=0e return-void
+  # exception table: 9 try range(s)
+  # catch Landroid/database/sqlite/SQLiteDatabaseCorruptException; code_units 0000..0006 -> 00a3
+  # catch <all> code_units 0006..000a -> 009c
+  # catch <all> code_units 000a..008e -> 0095
+  # catch <all> code_units 008e..0091 -> 009c
+  # catch Landroid/database/sqlite/SQLiteDatabaseCorruptException; code_units 0091..0095 -> 00a3
+  # catch <all> code_units 0096..0097 -> 0097
+  # catch <all> code_units 0098..009c -> 009c
+  # catch <all> code_units 009d..009e -> 009e
+  # catch Landroid/database/sqlite/SQLiteDatabaseCorruptException; code_units 009f..00a3 -> 00a3
+.end method

@@ -2691,8 +2691,36 @@ pub(super) fn group(cli: &super::Cli, cmd: &super::GroupCmd) -> Result<(), Error
             );
             Ok(())
         }
-        super::GroupCmd::Suggestions { parent } => {
-            let rows = groups::saved_suggested_groups(&store, &Jid::parse(parent)?)?;
+        super::GroupCmd::Suggestions { parent, cache } => {
+            let parent = Jid::parse(parent)?;
+            if *cache {
+                let saved = groups::suggested_group_cache(&store, &parent)?;
+                if cli.json {
+                    println!(
+                        "{}",
+                        serde_json::to_string_pretty(&saved).map_err(|_| Error::invalid(
+                            "group",
+                            "cannot encode suggestion cache"
+                        ))?
+                    );
+                } else if let Some(saved) = saved {
+                    let state = |flag: Option<bool>| match flag {
+                        None => "unknown",
+                        Some(true) => "yes",
+                        Some(false) => "no",
+                    };
+                    println!(
+                        "{} cached suggestions, changed={}, banner_acknowledged={}",
+                        saved.rows.len(),
+                        state(saved.changed),
+                        state(saved.banner_acknowledged)
+                    );
+                } else {
+                    println!("No saved suggestion result");
+                }
+                return Ok(());
+            }
+            let rows = groups::saved_suggested_groups(&store, &parent)?;
             if cli.json {
                 println!(
                     "{}",

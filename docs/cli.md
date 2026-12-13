@@ -372,6 +372,7 @@ Usage: whatsapp-cli group suggestions [OPTIONS]...
 
 | Flag | Value | Required | Default | Env | Values | Help |
 |------|-------|----------|---------|-----|--------|------|
+| --cache | CACHE | no |  |  | `true`, `false` | Show Android cache order, change detection and banner state |
 |  | PARENT | yes |  |  |  | Parent community group JID |
 
 ## whatsapp-cli group own-lid

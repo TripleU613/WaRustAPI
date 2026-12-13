@@ -1,0 +1,66 @@
+{
+  "banner-read.txt": {
+    "bytes": 33581,
+    "sha256": "231a80dcd721ed813334d695262b3b899cb1a37ece10a6891d133fb546de4d89"
+  },
+  "banner-write.txt": {
+    "bytes": 15756,
+    "sha256": "2341eafa4429de42df0fb90006cd4bb2e60c905e2ee507aa8476f430f81012ac"
+  },
+  "cache.txt": {
+    "bytes": 1979,
+    "sha256": "97688094e22f10388cdeed42f37fbbca25cee54f881486c304b12a21a8e6f873"
+  },
+  "delete.txt": {
+    "bytes": 5138,
+    "sha256": "6d01d8367fdb29b58888579b5117248cf9fd550c68e55f4bd04db508270bf2a4"
+  },
+  "difference.txt": {
+    "bytes": 2550,
+    "sha256": "72adc4abcfa4cb97bf21ce588171499a5089a1dd353b2b495be00caf7e158c1b"
+  },
+  "false-value.txt": {
+    "bytes": 708,
+    "sha256": "fb07e7c553ebefe26ca3a2e9da81311c22af370f62560a8631339db9a2fd882b"
+  },
+  "indicator.txt": {
+    "bytes": 2774,
+    "sha256": "a4215595a2def4236f1882ca3765b6d07ae38dd1dbb9125caf4542798b2205e4"
+  },
+  "inventory.json": {
+    "bytes": 2741,
+    "sha256": "362fcbfe5a062331bf8c4ee4c0eb6b616ee57b7a34d020c1a8b631aa9740a13a"
+  },
+  "jid.txt": {
+    "bytes": 1519,
+    "sha256": "d12e4c6b38e85149e9e5e77756b3fb3bf3ae9d755b6c7fb23ec7fcfafb48908c"
+  },
+  "long.txt": {
+    "bytes": 737,
+    "sha256": "6c1ff0f6c9d5051912bad0c996c087466d6c402bb8845ff2584405fa7431b6a8"
+  },
+  "manifest.json": {
+    "bytes": 1000,
+    "sha256": "af9eafff8b7060c2d4513d4adb98ec0d35c98c8b86dcf2b4ab47a31ae8fd25ef"
+  },
+  "order.txt": {
+    "bytes": 1566,
+    "sha256": "d6e12b84540836604e42887d75adf2afd68c2c7f9e2498433715c363ffd736b0"
+  },
+  "targets.json": {
+    "bytes": 3939,
+    "sha256": "4c3d90e123040e1afd1f210143ca289ddbbc60fe06ee7bd79c66c9f71b4e2477"
+  },
+  "tokens.json": {
+    "bytes": 23020,
+    "sha256": "eb23b56ce46354e68e6c09f38d69e568e8c3a7c012bc02450e15454531cb002a"
+  },
+  "union.txt": {
+    "bytes": 1966,
+    "sha256": "a09ca671313d75ac748e9be13fcc0c5cf1e48cb605f2106245d5d085711f9846"
+  },
+  "write.txt": {
+    "bytes": 6280,
+    "sha256": "47b8d6badf16d46ce5c53e04700dbd890ee62490836aaa15450fde9e36565289"
+  }
+}

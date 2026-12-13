@@ -1,0 +1,146 @@
+{
+  "banner-read": {
+    "class": "LX/11Q;",
+    "file": "banner-read.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A01",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/groups/suggestions.rs"
+    ]
+  },
+  "banner-write": {
+    "class": "LX/7PC;",
+    "file": "banner-write.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0O",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/groups/suggestions.rs"
+    ]
+  },
+  "cache": {
+    "class": "Lcom/whatsapp/community/membersuggestedgroups/MemberSuggestedGroupsManager;",
+    "file": "cache.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A03",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/groups/suggestions.rs"
+    ]
+  },
+  "delete": {
+    "class": "LX/3Zc;",
+    "file": "delete.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A01",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/groups/suggestions.rs"
+    ]
+  },
+  "difference": {
+    "class": "LX/0Ef;",
+    "file": "difference.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A08",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/groups/suggestions.rs"
+    ]
+  },
+  "false-value": {
+    "class": "LX/1Xl;",
+    "file": "false-value.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A1X",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/groups/suggestions.rs"
+    ]
+  },
+  "indicator": {
+    "class": "LX/0bC;",
+    "file": "indicator.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0r",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/groups/suggestions.rs"
+    ]
+  },
+  "jid": {
+    "class": "Lcom/whatsapp/infra/core/jid/Jid;",
+    "file": "jid.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "compareTo",
+    "methods": 2,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/groups/suggestions.rs"
+    ]
+  },
+  "long": {
+    "class": "LX/00l;",
+    "file": "long.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A01",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/groups/suggestions.rs"
+    ]
+  },
+  "order": {
+    "class": "LX/3eR;",
+    "file": "order.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "compare",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/groups/suggestions.rs"
+    ]
+  },
+  "union": {
+    "class": "LX/0Ef;",
+    "file": "union.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A06",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/groups/suggestions.rs"
+    ]
+  },
+  "write": {
+    "class": "LX/3Zc;",
+    "file": "write.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A02",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/groups/suggestions.rs"
+    ]
+  }
+}

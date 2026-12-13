@@ -33,7 +33,10 @@ pub use community::{
 };
 pub use description::GroupDescription;
 pub use settings::{GroupSettings, HistoryShareMode};
-pub use suggestions::{apply_suggested_groups, prepare_suggested_groups, saved_suggested_groups};
+pub use suggestions::{
+    SuggestionCache, apply_suggested_groups, prepare_suggested_groups, saved_suggested_groups,
+    suggested_group_cache,
+};
 
 const XMLNS: &str = "w:g2";
 const INGESTED_PREFIX: &str = "groups-ingested:";

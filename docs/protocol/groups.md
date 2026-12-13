@@ -4226,5 +4226,37 @@ not join groups, change the roster or dispatch any requests.
 invalid required fields, integer conversion, explicit empty replacement and
 preservation of a previous result after a malformed reply.
 
-**Unknown.** Live transport, Android set ordering and the native suggestion
-change indicator remain unverified.
+## Suggestion cache order and change detection
+
+**Confirmed in Android 2.26.43.72.** [MemberSuggestedGroupsManager.A06](apk/2.26.43.72-community-admin-effects/apply.txt)
+at 0008–0054 compares the A03 cache and incoming rows as sets. It combines
+both [differences](apk/2.26.43.72-suggestion-cache/difference.txt) by
+[union](apk/2.26.43.72-suggestion-cache/union.txt).
+[3G4.equals](apk/2.26.43.72-suggested-group-response/equality.txt) checks
+all nine fields, so even an edited description can trigger a change.
+On a nonempty difference [0bC.A0r](apk/2.26.43.72-suggestion-cache/indicator.txt)
+receives [false](apk/2.26.43.72-suggestion-cache/false-value.txt) for 11T.A15.
+[11Q.A01](apk/2.26.43.72-suggestion-cache/banner-read.txt) at 03f2–0416 and
+[7PC.A0O](apk/2.26.43.72-suggestion-cache/banner-write.txt) at 0172 and 02ee
+identify the field as `is_pending_suggestions_banner_acknowledged`.
+
+A06 at 011a–0138 rebuilds the TreeSet with the comparator used by
+[A03](apk/2.26.43.72-suggestion-cache/cache.txt).
+[3eR.compare](apk/2.26.43.72-suggestion-cache/order.txt) orders by ascending
+[signed creation time](apk/2.26.43.72-suggestion-cache/long.txt), then group
+and creator [raw JID strings](apk/2.26.43.72-suggestion-cache/jid.txt) in Java UTF-16 order.
+
+**Inferred Rust mapping.** `group suggestions <PARENT> --cache` uses a stable
+sort and keeps the first row for each equal comparator key. The default
+view preserves response order and duplicates. Compare the previous cache
+(empty without a result for this account) against the full incoming set.
+`changed` describes this comparison alone. A change clears
+`banner_acknowledged`, otherwise it retains its value. Older records have
+null flags until known. JSON exposes private rows.
+
+**Offline tested.** Signed time extremes, lexical ties, conflicting metadata,
+reordering, duplicate entries, reopening storage and malformed replies.
+
+**Unknown.** Live refresh, UI acknowledgement and Android database reload
+normalization remain open. [3Zc.A02](apk/2.26.43.72-suggestion-cache/write.txt)
+can omit nonpositive participant counts on write.

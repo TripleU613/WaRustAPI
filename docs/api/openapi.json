@@ -2654,6 +2654,57 @@
         },
         "description": "Structured journal JID. Parent and subgroup addresses have server Group."
       },
+      "SuggestedGroup": {
+        "type": "object",
+        "required": [
+          "parent",
+          "jid",
+          "creator",
+          "subject",
+          "description",
+          "creation_time",
+          "total_participants_count",
+          "is_existing_group",
+          "hidden_group"
+        ],
+        "properties": {
+          "parent": {
+            "type": "string"
+          },
+          "jid": {
+            "type": "string"
+          },
+          "creator": {
+            "type": "string"
+          },
+          "subject": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "description": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "creation_time": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "total_participants_count": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "is_existing_group": {
+            "type": "boolean"
+          },
+          "hidden_group": {
+            "type": "boolean"
+          }
+        }
+      },
       "CommunityAdminNotice": {
         "type": "object",
         "required": ["group", "notification_id", "promoted", "participant", "timestamp", "users"],
@@ -15020,9 +15071,10 @@
         ],
         "x-live": false,
         "x-library": [
-          "whatsapp_api::transport::groups::saved_suggested_groups"
+          "whatsapp_api::transport::groups::saved_suggested_groups",
+          "whatsapp_api::transport::groups::suggested_group_cache"
         ],
-        "description": "CLI only. Default output counts suggestions or reports no saved result. JSON exposes private metadata. Null means no accepted result for this account. An empty array is a saved result. Suggestions do not establish membership.",
+        "description": "CLI only. Default output counts suggestions or reports no saved result. JSON exposes private metadata. Null means no accepted result for this account. An empty array is a saved result. Suggestions do not establish membership. With --cache, JSON returns null or an object with ordered rows, changed (last set comparison) and banner_acknowledged (reset to false on change). Unknown flags are null.",
         "parameters": [
           {
             "$ref": "#/components/parameters/Profile"
@@ -15047,6 +15099,16 @@
               "type": "string"
             },
             "description": "Parent group JID."
+          },
+          {
+            "name": "cache",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false
+            },
+            "description": "Use --cache for sorted, deduplicated rows and change flags.",
+            "in": "query"
           }
         ],
         "responses": {
@@ -15055,61 +15117,45 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "type": [
-                    "array",
-                    "null"
-                  ],
-                  "items": {
-                    "type": "object",
-                    "required": [
-                      "parent",
-                      "jid",
-                      "creator",
-                      "subject",
-                      "description",
-                      "creation_time",
-                      "total_participants_count",
-                      "is_existing_group",
-                      "hidden_group"
-                    ],
-                    "properties": {
-                      "parent": {
-                        "type": "string"
-                      },
-                      "jid": {
-                        "type": "string"
-                      },
-                      "creator": {
-                        "type": "string"
-                      },
-                      "subject": {
-                        "type": [
-                          "string",
-                          "null"
-                        ]
-                      },
-                      "description": {
-                        "type": [
-                          "string",
-                          "null"
-                        ]
-                      },
-                      "creation_time": {
-                        "type": "integer",
-                        "format": "int64"
-                      },
-                      "total_participants_count": {
-                        "type": "integer",
-                        "format": "int64"
-                      },
-                      "is_existing_group": {
-                        "type": "boolean"
-                      },
-                      "hidden_group": {
-                        "type": "boolean"
+                  "oneOf": [
+                    {
+                      "type": "null"
+                    },
+                    {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/SuggestedGroup"
+                      }
+                    },
+                    {
+                      "type": "object",
+                      "required": [
+                        "rows",
+                        "changed",
+                        "banner_acknowledged"
+                      ],
+                      "properties": {
+                        "rows": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/SuggestedGroup"
+                          }
+                        },
+                        "changed": {
+                          "type": [
+                            "boolean",
+                            "null"
+                          ]
+                        },
+                        "banner_acknowledged": {
+                          "type": [
+                            "boolean",
+                            "null"
+                          ]
+                        }
                       }
                     }
-                  }
+                  ]
                 }
               }
             }

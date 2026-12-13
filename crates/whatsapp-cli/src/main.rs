@@ -1067,6 +1067,9 @@ enum GroupCmd {
 
     /// Count saved group suggestions offline. JSON includes private metadata.
     Suggestions {
+        /// Show Android cache order, change detection and banner state.
+        #[arg(long)]
+        cache: bool,
         /// Parent community group JID.
         parent: String,
     },
