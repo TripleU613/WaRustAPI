@@ -1,0 +1,71 @@
+{
+  "apk_sha256": "887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e",
+  "include_exception_tables": true,
+  "include_register_flow": true,
+  "include_method_signatures": true,
+  "targets": {
+    "click": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_log/reminder.rs"
+      ],
+      "anchors": [],
+      "method": "onClick",
+      "class": "LX/CVv;",
+      "method_shorty": "VL"
+    },
+    "route": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_log/reminder.rs"
+      ],
+      "anchors": [],
+      "method": "A2h",
+      "class": "Lcom/whatsapp/calling/ui/callconfirmationsheet/OneOnOneCallConfirmationSheet;",
+      "method_shorty": "VZ"
+    },
+    "open": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_log/reminder.rs"
+      ],
+      "anchors": [],
+      "method": "A00",
+      "class": "LX/JuZ;",
+      "method_shorty": "LJ"
+    },
+    "present": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_log/reminder.rs"
+      ],
+      "anchors": [],
+      "method": "A01",
+      "class": "LX/Hec;",
+      "method_shorty": "VLL"
+    },
+    "cancel": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_log/reminder.rs"
+      ],
+      "anchors": [],
+      "method": "A01",
+      "class": "Lcom/whatsapp/calling/ui/callconfirmationsheet/vm/usecase/CallConfirmationSheetReminderButtonUseCase;",
+      "method_shorty": "VJ"
+    },
+    "duration": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_log/reminder.rs"
+      ],
+      "anchors": [],
+      "method": "A2A",
+      "class": "Lcom/whatsapp/reminders/view/ReminderDurationBottomSheet;",
+      "method_shorty": "VLL"
+    },
+    "plural": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_log/reminder.rs"
+      ],
+      "anchors": [],
+      "method": "A0W",
+      "class": "LX/2LE;",
+      "method_shorty": "LLIIII"
+    }
+  }
+}

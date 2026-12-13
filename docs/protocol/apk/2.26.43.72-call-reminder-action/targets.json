@@ -1,0 +1,93 @@
+{
+  "cancel": {
+    "class": "Lcom/whatsapp/calling/ui/callconfirmationsheet/vm/usecase/CallConfirmationSheetReminderButtonUseCase;",
+    "file": "cancel.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A01",
+    "method_shorty": "VJ",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log/reminder.rs"
+    ]
+  },
+  "click": {
+    "class": "LX/CVv;",
+    "file": "click.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "onClick",
+    "method_shorty": "VL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log/reminder.rs"
+    ]
+  },
+  "duration": {
+    "class": "Lcom/whatsapp/reminders/view/ReminderDurationBottomSheet;",
+    "file": "duration.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A2A",
+    "method_shorty": "VLL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log/reminder.rs"
+    ]
+  },
+  "open": {
+    "class": "LX/JuZ;",
+    "file": "open.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A00",
+    "method_shorty": "LJ",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log/reminder.rs"
+    ]
+  },
+  "plural": {
+    "class": "LX/2LE;",
+    "file": "plural.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0W",
+    "method_shorty": "LLIIII",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log/reminder.rs"
+    ]
+  },
+  "present": {
+    "class": "LX/Hec;",
+    "file": "present.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A01",
+    "method_shorty": "VLL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log/reminder.rs"
+    ]
+  },
+  "route": {
+    "class": "Lcom/whatsapp/calling/ui/callconfirmationsheet/OneOnOneCallConfirmationSheet;",
+    "file": "route.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A2h",
+    "method_shorty": "VZ",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log/reminder.rs"
+    ]
+  }
+}

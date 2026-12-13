@@ -1274,3 +1274,27 @@ notified field. A row ID of 78 remains valid even though source 78 is excluded.
 A complete lookup is required because ordinary history can omit the reminder
 join. Whether a cached snapshot still matches the current record is **unknown**.
 The preview performs no scheduling or cancellation.
+
+### Reminder clicks and duration
+
+**Confirmed in Android 2.26.43.72.** [CVv.onClick](apk/2.26.43.72-call-reminder-action/click.txt)
+0240–02a0 passes true for CZt and dismisses after dispatch.
+[OneOnOneCallConfirmationSheet.A2h](apk/2.26.43.72-call-reminder-action/route.txt)
+requires a non-null DGW.A09 on either path. [JuZ.A00](apk/2.26.43.72-call-reminder-action/open.txt)
+puts the signed call_log_row_id and surface CALL_CONFIRMATION_SHEET into the picker.
+The false path instead [launches ArY](apk/2.26.43.72-call-reminder-action/cancel.txt).
+[ReminderRepository.A02](apk/2.26.43.72-call-reminder-time/delete.txt)
+can find no reminder at cancellation time, so a request alone cannot prove removal.
+
+[ReminderDurationBottomSheet.A2A](apk/2.26.43.72-call-reminder-action/duration.txt)
+stores the call ID in JyE.A01, selecting 0x7f123dd6 over message text
+0x7f123dd7. The default title (0x7f123dc9), notice and plural (0x7f100276)
+were read with aapt2 dump resources. Buttons at 017a–023a show 2, 8 and 24
+hours. [KWr.invoke](apk/2.26.43.72-call-reminder-time/apply.txt) supplies
+those same values at 0268, 0240 and 0380. [JyE.A02](apk/2.26.43.72-call-reminder-time/offset.txt)
+sets the calendar from the clock and adds hours times 3,600,000 in field 14.
+
+**Inferred** for ordinary Unix timestamps, this is an elapsed interval even
+across daylight-saving transitions. The library returns the action and preset
+target locally. Custom date selection, alarm scheduling, persistence and
+actual cancellation remain **unverified**.

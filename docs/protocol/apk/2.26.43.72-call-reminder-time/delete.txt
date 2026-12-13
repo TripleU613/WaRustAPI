@@ -1,0 +1,99 @@
+# APK-derived structural disassembly: Lcom/whatsapp/reminders/repository/ReminderRepository;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A02(LLLJ) flags=0x19 registers=18
+  # full signature: Lcom/whatsapp/reminders/repository/ReminderRepository;->A02(Lcom/whatsapp/reminders/repository/ReminderRepository;LX/0cf;J)Ljava/lang/Object;
+  0000..0004 op=05 move-wide/from16 v12, v16
+  0004..0006 op=12 const/4 v6, #0x3
+  0006..000a op=20 instance-of v0, v15, LX/6Pw;
+  000a..000e op=38 if-eqz v0, +0x8b
+  000e..0010 op=07 move-object v5, v15
+  0010..0014 op=1f check-cast v5, LX/6Pw;
+  0014..0018 op=52 iget v0, v5, LX/6Pw;->$t:I
+  0018..001c op=33 if-ne v0, v6, +0x84
+  001c..0020 op=52 iget v2, v5, LX/6Pw;->A01:I
+  0020..0024 op=15 const/high16 v1, #0x80000000
+  0024..0028 op=95 and-int v0, v2, v1
+  0028..002c op=38 if-eqz v0, +0x7c
+  002c..002e op=b1 sub-int/2addr v2, v1
+  002e..0032 op=59 iput v2, v5, LX/6Pw;->A01:I
+  0032..0036 op=54 iget-object v8, v5, LX/6Pw;->A05:Ljava/lang/Object;
+  0036..003a op=62 sget-object v4, LX/0dd;->A02:LX/0dd;
+  003a..003e op=52 iget v0, v5, LX/6Pw;->A01:I
+  003e..0040 op=12 const/4 v7, #0x0
+  0040..0042 op=12 const/4 v1, #0x2
+  0042..0044 op=12 const/4 v3, #0x1
+  0044..0048 op=38 if-eqz v0, +0x1a
+  0048..004c op=32 if-eq v0, v3, +0x37
+  004c..0050 op=32 if-eq v0, v1, +0xc
+  0050..0054 op=33 if-ne v0, v6, +0x6e
+  0054..005a op=71 invoke-static {v8}, LX/0dg;->A01(Ljava/lang/Object;)V
+  005a..0060 op=71 invoke-static {v3}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
+  0060..0062 op=0c move-result-object v0
+  0062..0064 op=11 return-object v0
+  0064..0068 op=52 iget v1, v5, LX/6Pw;->A00:I
+  0068..006c op=53 iget-wide v12, v5, LX/6Pw;->A02:J
+  006c..0070 op=54 iget-object v2, v5, LX/6Pw;->A03:Ljava/lang/Object;
+  0070..0076 op=71 invoke-static {v8}, LX/0dg;->A01(Ljava/lang/Object;)V
+  0076..0078 op=28 goto +0x3d
+  0078..007e op=71 invoke-static {v8}, LX/0dg;->A01(Ljava/lang/Object;)V
+  007e..0084 op=71 invoke-static {v14}, Lcom/whatsapp/reminders/repository/ReminderRepository;->A00(Lcom/whatsapp/reminders/repository/ReminderRepository;)LX/8UA;
+  0084..0086 op=0c move-result-object v9
+  0086..008a op=5a iput-wide v12, v5, LX/6Pw;->A02:J
+  008a..008e op=59 iput v3, v5, LX/6Pw;->A01:I
+  008e..0092 op=54 iget-object v0, v9, LX/8UA;->A00:LX/05a;
+  0092..0098 op=71 invoke-static {v0}, LX/2L8;->A1Q(LX/05a;)LX/021;
+  0098..009a op=0c move-result-object v0
+  009a..009c op=12 const/4 v10, #0x0
+  009c..009e op=12 const/4 v11, #0x4
+  009e..00a2 op=22 new-instance v8, LX/8hd;
+  00a2..00a8 op=76 invoke-direct/range {v8..v13}, LX/8hd;-><init>(Ljava/lang/Object;LX/0cf;IJ)V
+  00a8..00ae op=71 invoke-static {v5, v0, v8}, LX/0cl;->A00(LX/0cf;LX/01z;LX/0AW;)Ljava/lang/Object;
+  00ae..00b0 op=0c move-result-object v8
+  00b0..00b4 op=33 if-ne v8, v4, +0x8
+  00b4..00b6 op=11 return-object v4
+  00b6..00ba op=53 iget-wide v12, v5, LX/6Pw;->A02:J
+  00ba..00c0 op=71 invoke-static {v8}, LX/0dg;->A01(Ljava/lang/Object;)V
+  00c0..00c4 op=1f check-cast v8, LX/5UX;
+  00c4..00c8 op=38 if-eqz v8, +0x3b
+  00c8..00cc op=5b iput-object v8, v5, LX/6Pw;->A03:Ljava/lang/Object;
+  00cc..00ce op=12 const/4 v0, #0x0
+  00ce..00d2 op=5b iput-object v0, v5, LX/6Pw;->A04:Ljava/lang/Object;
+  00d2..00d6 op=5a iput-wide v12, v5, LX/6Pw;->A02:J
+  00d6..00da op=59 iput v7, v5, LX/6Pw;->A00:I
+  00da..00de op=59 iput v1, v5, LX/6Pw;->A01:I
+  00de..00e4 op=71 invoke-static {v14, v8, v5}, Lcom/whatsapp/reminders/repository/ReminderRepository;->A01(Lcom/whatsapp/reminders/repository/ReminderRepository;LX/5UX;LX/0cf;)Ljava/lang/Object;
+  00e4..00e6 op=0c move-result-object v0
+  00e6..00ea op=32 if-eq v0, v4, -0x19
+  00ea..00ec op=07 move-object v2, v8
+  00ec..00ee op=12 const/4 v1, #0x0
+  00ee..00f0 op=07 move-object v8, v0
+  00f0..00f6 op=71 invoke-static {v8}, LX/2L6;->A1b(Ljava/lang/Object;)Z
+  00f6..00f8 op=0a move-result v0
+  00f8..00fc op=38 if-eqz v0, +0x1f
+  00fc..00fe op=12 const/4 v0, #0x0
+  00fe..0102 op=5b iput-object v0, v5, LX/6Pw;->A03:Ljava/lang/Object;
+  0102..0106 op=5b iput-object v0, v5, LX/6Pw;->A04:Ljava/lang/Object;
+  0106..010a op=5a iput-wide v12, v5, LX/6Pw;->A02:J
+  010a..010e op=59 iput v1, v5, LX/6Pw;->A00:I
+  010e..0112 op=59 iput v6, v5, LX/6Pw;->A01:I
+  0112..0118 op=71 invoke-static {v14, v5, v12, v13}, Lcom/whatsapp/reminders/repository/ReminderRepository;->A03(Lcom/whatsapp/reminders/repository/ReminderRepository;LX/0cf;J)Ljava/lang/Object;
+  0118..011a op=0c move-result-object v0
+  011a..011e op=33 if-ne v0, v4, -0x60
+  011e..0120 op=11 return-object v4
+  0120..0124 op=22 new-instance v5, LX/6Pw;
+  0124..012a op=70 invoke-direct {v5, v14, v15, v6}, LX/6Pw;-><init>(Ljava/lang/Object;LX/0cf;I)V
+  012a..012c op=28 goto -0x7c
+  012c..0132 op=71 invoke-static {}, LX/000;->A03()Ljava/lang/IllegalStateException;
+  0132..0134 op=0c move-result-object v0
+  0134..0136 op=27 throw v0
+  0136..013a op=39 if-nez v2, +0x7
+  013a..013e op=1a const-string v0, "ReminderRepository/cancelReminderForCall reminder not found for cancellation"
+  013e..0144 op=71 invoke-static {v0}, Lcom/whatsapp/infra/logging/Log;->e(Ljava/lang/String;)V
+  0144..014a op=71 invoke-static {v7}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
+  014a..014c op=0c move-result-object v0
+  014c..014e op=11 return-object v0
+  # exception table: 0 try range(s)
+.end method

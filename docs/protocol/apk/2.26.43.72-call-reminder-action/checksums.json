@@ -1,0 +1,46 @@
+{
+  "cancel.txt": {
+    "bytes": 1394,
+    "sha256": "aac08b2b8dc369b49fbae6d1aaa955ecf2340c48c8d63c2d6d16e127a00a1f36"
+  },
+  "click.txt": {
+    "bytes": 10588,
+    "sha256": "e287c1b07d608c27dead625ebf9819096df1cbd1650d799a2ee5c67b4217ff1f"
+  },
+  "duration.txt": {
+    "bytes": 10702,
+    "sha256": "a865792729982ca6e528463280235853089334e7c0cde19658c64ed4ee59c0c4"
+  },
+  "inventory.json": {
+    "bytes": 2741,
+    "sha256": "362fcbfe5a062331bf8c4ee4c0eb6b616ee57b7a34d020c1a8b631aa9740a13a"
+  },
+  "manifest.json": {
+    "bytes": 1000,
+    "sha256": "af9eafff8b7060c2d4513d4adb98ec0d35c98c8b86dcf2b4ab47a31ae8fd25ef"
+  },
+  "open.txt": {
+    "bytes": 1317,
+    "sha256": "32adc77b9c4ca13acbe8cc1001c0a17b211189dbf120af2dd48c3c5c2a22e93c"
+  },
+  "plural.txt": {
+    "bytes": 921,
+    "sha256": "8918992f972171eca143b6ffe840089ba5605d1d7a02fcc3996b454cd14901ff"
+  },
+  "present.txt": {
+    "bytes": 917,
+    "sha256": "a2199807c6ee921477e3bd872a6d6808ae6353f377a6ae82cf42780cee8247c6"
+  },
+  "route.txt": {
+    "bytes": 2843,
+    "sha256": "38928a31c146f41055894d97049dd623aeaa823869af4ef7731e58bec124eea0"
+  },
+  "targets.json": {
+    "bytes": 2598,
+    "sha256": "6fb647866d4a0fe918c236e5d66637404cf8fb0131030d392dc8a332f8d0375a"
+  },
+  "tokens.json": {
+    "bytes": 23020,
+    "sha256": "eb23b56ce46354e68e6c09f38d69e568e8c3a7c012bc02450e15454531cb002a"
+  }
+}

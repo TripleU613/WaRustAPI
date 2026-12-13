@@ -1,0 +1,20 @@
+# APK-derived structural disassembly: LX/JuZ;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A00(LJ) flags=0x19 registers=6
+  # full signature: LX/JuZ;->A00(J)Lcom/whatsapp/reminders/view/ReminderDurationBottomSheet;
+  0000..0004 op=22 new-instance v3, Lcom/whatsapp/reminders/view/ReminderDurationBottomSheet;
+  0004..000a op=70 invoke-direct {v3}, Lcom/whatsapp/reminders/view/ReminderDurationBottomSheet;-><init>()V
+  000a..0010 op=71 invoke-static {}, LX/2L6;->A01()Landroid/os/Bundle;
+  0010..0012 op=0c move-result-object v2
+  0012..0016 op=1a const-string v0, "call_log_row_id"
+  0016..001c op=6e invoke-virtual {v2, v0, v4, v5}, Landroid/os/BaseBundle;->putLong(Ljava/lang/String;J)V
+  001c..0020 op=1a const-string v1, "surface"
+  0020..0024 op=1a const-string v0, "CALL_CONFIRMATION_SHEET"
+  0024..002a op=6e invoke-virtual {v2, v1, v0}, Landroid/os/BaseBundle;->putString(Ljava/lang/String;Ljava/lang/String;)V
+  002a..0030 op=6e invoke-virtual {v3, v2}, Landroidx/fragment/app/Fragment;->A1U(Landroid/os/Bundle;)V
+  0030..0032 op=11 return-object v3
+  # exception table: 0 try range(s)
+.end method

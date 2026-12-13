@@ -1,0 +1,53 @@
+{
+  "apk_sha256": "887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e",
+  "include_exception_tables": true,
+  "include_register_flow": true,
+  "include_method_signatures": true,
+  "targets": {
+    "choose": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_log/reminder.rs"
+      ],
+      "anchors": [],
+      "method": "onClick",
+      "class": "LX/K8M;",
+      "method_shorty": "VL"
+    },
+    "apply": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_log/reminder.rs"
+      ],
+      "anchors": [],
+      "method": "invoke",
+      "class": "LX/KWr;",
+      "method_shorty": "L"
+    },
+    "offset": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_log/reminder.rs"
+      ],
+      "anchors": [],
+      "method": "A02",
+      "class": "LX/JyE;",
+      "method_shorty": "VI"
+    },
+    "task": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_log/reminder.rs"
+      ],
+      "anchors": [],
+      "method": "invokeSuspend",
+      "class": "LX/ArY;",
+      "method_shorty": "LL"
+    },
+    "delete": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_log/reminder.rs"
+      ],
+      "anchors": [],
+      "method": "A02",
+      "class": "Lcom/whatsapp/reminders/repository/ReminderRepository;",
+      "method_shorty": "LLLJ"
+    }
+  }
+}

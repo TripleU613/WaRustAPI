@@ -1,3 +1,5 @@
+**Call reminder clicks (2026-12-13, offline).** [Duration picker](docs/protocol/call-log.md#reminder-clicks-and-duration) resolves call row actions and fixed target times. No device alarms or cancellations are executed.
+
 **Call reminders (2026-12-13, offline).** [Reminder button selection](docs/protocol/call-log.md#reminder-button-selection) skips excluded sources and distinguishes creation from cancellation. Scheduling remains unverified.
 
 **Call sheet layout (2026-12-13, offline).** [Height constraints](docs/protocol/call-log.md#confirmation-sheet-height) now follow Android rotation, visible frame and parent measurement rules. Handset rendering remains unverified.

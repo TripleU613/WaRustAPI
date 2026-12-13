@@ -1,0 +1,43 @@
+# APK-derived structural disassembly: LX/JyE;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A02(VI) flags=0x11 registers=7
+  # full signature: LX/JyE;->A02(I)V
+  0000..0004 op=1a const-string v0, "ReminderDurationSheetStateHolder/setPresetDuration relativeHours: "
+  0004..000a op=71 invoke-static {v0, v6}, LX/2LA;->A1K(Ljava/lang/String;I)V
+  000a..000e op=54 iget-object v3, v5, LX/JyE;->A07:LX/00p;
+  000e..0014 op=71 invoke-static {v3}, LX/IWS;->A1B(LX/00p;)Ljava/util/Calendar;
+  0014..0016 op=0c move-result-object v2
+  0016..001a op=54 iget-object v0, v5, LX/JyE;->A05:LX/05a;
+  001a..0020 op=71 invoke-static {v0}, LX/2LC;->A09(LX/05a;)J
+  0020..0022 op=0b move-result-wide v0
+  0022..0028 op=6e invoke-virtual {v2, v0, v1}, Ljava/util/Calendar;->setTimeInMillis(J)V
+  0028..002e op=71 invoke-static {v3}, LX/IWS;->A1B(LX/00p;)Ljava/util/Calendar;
+  002e..0030 op=0c move-result-object v4
+  0030..0032 op=81 int-to-long v2, v6
+  0032..0038 op=17 const-wide/32 v0, #0x36ee80
+  0038..003a op=bd mul-long/2addr v2, v0
+  003a..003c op=84 long-to-int v1, v2
+  003c..0040 op=13 const/16 v0, #0xe
+  0040..0046 op=6e invoke-virtual {v4, v0, v1}, Ljava/util/Calendar;->add(II)V
+  0046..0048 op=12 const/4 v0, #0x0
+  0048..004e op=71 invoke-static {v5, v0}, LX/JyE;->A00(LX/JyE;Z)Z
+  004e..0052 op=54 iget-object v0, v5, LX/JyE;->A04:LX/05a;
+  0052..0058 op=71 invoke-static {v0}, LX/05a;->A03(LX/05a;)Ljava/lang/Object;
+  0058..005a op=0c move-result-object v3
+  005a..005e op=1f check-cast v3, LX/3JJ;
+  005e..0062 op=54 iget-object v2, v3, LX/3JJ;->A00:Ljava/lang/String;
+  0062..0066 op=38 if-eqz v2, +0xb
+  0066..0068 op=12 const/4 v1, #0x0
+  0068..006a op=12 const/4 v0, #0x4
+  006a..0070 op=71 invoke-static {v3, v1, v1, v2, v0}, LX/3JJ;->A00(LX/3JJ;Ljava/lang/Integer;Ljava/lang/Integer;Ljava/lang/String;I)V
+  0070..0072 op=12 const/4 v0, #0x0
+  0072..0076 op=5b iput-object v0, v3, LX/3JJ;->A00:Ljava/lang/String;
+  0076..0078 op=0e return-void
+  0078..007c op=1a const-string v0, "ReminderUserJourneyEventLogger/logPresetDurationClickEventAndEndFunnel invalid funnel"
+  007c..0082 op=71 invoke-static {v0}, Lcom/whatsapp/infra/logging/Log;->e(Ljava/lang/String;)V
+  0082..0084 op=28 goto -0x9
+  # exception table: 0 try range(s)
+.end method

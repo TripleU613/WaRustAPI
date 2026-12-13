@@ -2581,6 +2581,34 @@
       "description": "Report the saved call clock path without exposing the timestamp."
     },
     {
+      "symbol": "whatsapp_api::model::call_log::CallReminderButton::click",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Return Choose or Cancel with the signed call row ID. Missing IDs fail locally. No alarm or storage mutation."
+    },
+    {
+      "symbol": "whatsapp_api::model::call_log::CallReminderAction::presets",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Return TwoHours, EightHours and Day in display order for Choose and no presets for Cancel. Picker constants SURFACE, TITLE_EN and NOTICE_EN identify the call view."
+    },
+    {
+      "symbol": "whatsapp_api::model::call_log::CallReminderPreset::label_en",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Return the default English duration label."
+    },
+    {
+      "symbol": "whatsapp_api::model::call_log::CallReminderPreset::target_ms",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Add the selected elapsed duration to the supplied Unix time in milliseconds."
+    },
+    {
       "symbol": "whatsapp_api::model::call_log::CallReminderButton::for_row",
       "x-cli": null,
       "x-transport": ["library"],
