@@ -1,0 +1,95 @@
+//! Read-only checks for a direct vote between preparation and socket handoff.
+use crate::{
+    Error, Result,
+    model::{
+        message::{Direction, MessageContent, MessageRef},
+        time::Timestamp,
+    },
+    store::{ReadTx, Table, poll::PollCheckpoint},
+    transport::{
+        clock,
+        inbox_events::poll_creation::{VoteParent, decoded_parent},
+    },
+};
+use sha2::{Digest, Sha256};
+use zeroize::Zeroizing;
+
+/// Bind the exact creation bytes and selected addition IDs. Unrelated
+/// additions and ballot changes need not invalidate a prepared vote.
+pub(super) fn load(
+    tx: &ReadTx<'_>,
+    target: &MessageRef,
+    selected: &[String],
+) -> Result<(VoteParent, [u8; 32])> {
+    let parent = &target.key;
+    let peer = parent.chat.jid().to_non_ad();
+    let key = format!("received:{peer}:{}", parent.id.as_str());
+    let mut saved: serde_json::Value = tx
+        .get_json(Table::Checkpoints, key.as_bytes(), 1)?
+        .filter(|s: &serde_json::Value| s["status"] == "decrypted")
+        .ok_or_else(|| Error::invalid("poll", "unknown incoming poll for this chat"))?;
+    let plain = Zeroizing::new(
+        serde_json::from_value::<Vec<u8>>(saved["protobuf"].take())
+            .map_err(|_| Error::invalid("poll", "poll record has no authenticated payload"))?,
+    );
+    let mut poll = decoded_parent(&plain)
+        .filter(|p| !p.quiz_or_image)
+        .ok_or_else(|| Error::invalid("poll", "unsupported incoming poll"))?;
+    let originals = poll.options.len();
+    let additions = if poll.addable
+        && let Some(saved) =
+            PollCheckpoint::read_inbox(tx, &parent.chat, &peer.to_string(), &parent.id)?
+    {
+        saved.extend_resolved(&mut poll.options)
+    } else {
+        Vec::new()
+    };
+    let mut digest = Sha256::new();
+    digest.update(Sha256::digest(&*plain));
+    for name in selected {
+        let mut found = poll
+            .options
+            .iter()
+            .enumerate()
+            .filter(|(_, label)| *label == name);
+        let Some((index, _)) = found.next() else {
+            return Err(Error::invalid(
+                "poll",
+                "selected option is not part of the poll",
+            ));
+        };
+        if found.next().is_some() {
+            return Err(Error::invalid("poll", "ambiguous selected option"));
+        }
+        let id = if index < originals {
+            index as i64 + 1
+        } else {
+            additions[index - originals]
+        };
+        digest.update(id.to_be_bytes());
+    }
+    Ok((poll, digest.finalize().into()))
+}
+
+pub(in crate::transport) fn check(
+    tx: &ReadTx<'_>,
+    content: &MessageContent,
+    binding: Option<[u8; 32]>,
+) -> Result<()> {
+    if let MessageContent::PollVote { target, selected } = content
+        && target.key.direction == Direction::Incoming
+    {
+        let (poll, current) = load(tx, target, selected)?;
+        if binding != Some(current) {
+            return Err(Error::invalid("poll", "poll changed before write"));
+        }
+        // F3D.A04 closes at equality. Recheck locally, leaving frozen bytes intact.
+        let now = clock::receipt_now(tx, Timestamp::now().as_millis())?;
+        if poll.end.is_some_and(|end| end <= now) {
+            return Err(Error::invalid("poll", "poll deadline reached before write"));
+        }
+    } else if binding.is_some() {
+        return Err(Error::invalid("poll", "unexpected vote binding"));
+    }
+    Ok(())
+}

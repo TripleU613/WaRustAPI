@@ -111,36 +111,48 @@ impl PollCheckpoint {
         parent: &MessageId,
         names: &mut Vec<String>,
     ) -> Result<()> {
-        use crate::{
-            model::poll_results::PollOptionSource::{Added, Original},
-            transport::polls::option_hash,
-        };
         let key = Self::inbox_key(tx.store, tx.generation(), chat, creator, parent)?;
         let Some(saved) = tx.get_json::<Self>(Table::Checkpoints, &key, 1)? else {
             return Ok(());
         };
-        if !saved
+        saved.extend_resolved(names);
+        Ok(())
+    }
+
+    #[cfg(all(
+        feature = "experimental-signal-crypto",
+        feature = "experimental-noise",
+        feature = "experimental-transport"
+    ))]
+    pub(crate) fn extend_resolved(self, names: &mut Vec<String>) -> Vec<i64> {
+        use crate::{
+            model::poll_results::PollOptionSource::{Added, Original},
+            transport::polls::option_hash,
+        };
+        let mut ids = Vec::new();
+        if !self
             .rows
             .iter()
             .filter(|r| r.source == Original)
             .map(|r| r.name.as_ref())
             .eq(names.iter().map(Some))
         {
-            return Ok(());
+            return ids;
         }
         // Android 2.26.43.72 16P.A02 stores option_sha256 separately from option_hash.
-        for row in saved.rows {
+        for row in self.rows {
             if matches!(row.source, Added(_))
                 && let Some(child) = row.child
-                && let Some(mode) = saved.modes.get(&child)
+                && let Some(mode) = self.modes.get(&child)
                 && *mode != Some(100)
                 && let Some(name) = row.name
                 && row.digest == Some(option_hash(&name))
             {
+                ids.push(row.id);
                 names.push(name);
             }
         }
-        Ok(())
+        ids
     }
 
     #[cfg(all(

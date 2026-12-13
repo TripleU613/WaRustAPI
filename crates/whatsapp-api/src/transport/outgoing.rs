@@ -17,6 +17,7 @@ use crate::{
     transport::ConnectionEpoch,
 };
 use zeroize::Zeroizing;
+pub(super) mod vote;
 
 pub(crate) fn outbox() -> Outbox {
     Outbox::new("comparison-driver", Limits::default())
@@ -243,6 +244,7 @@ pub fn identity_suspension(
 /// Connection-local authority for one newly committed ordinary message.
 #[derive(Clone)]
 pub(crate) struct MessageWriteGuard {
+    vote_binding: Option<[u8; 32]>,
     account_authority: [u8; 32],
     local_id: LocalMessageId,
     payload_sha256: [u8; 32],
@@ -326,6 +328,7 @@ impl MessageWriteGuard {
             if owner.wire_id != wire_id || owner.account_authority != account_authority {
                 return Err(Error::invalid("outbox", "message ACK owner changed"));
             }
+            let mut vote_binding = None;
             let preparation_key = if group {
                 super::outgoing_group::check_reserved_message_in(tx, local_id, &account_authority)?;
                 super::outgoing_group::key(local_id)
@@ -336,6 +339,9 @@ impl MessageWriteGuard {
                 if query["status"] != "answered" {
                     return Err(Error::invalid("outbox", "direct query is not answered"));
                 }
+                vote_binding = serde_json::from_value(query["vote_binding"].clone())
+                    .map_err(|_| Error::invalid("poll", "invalid vote binding"))?;
+                vote::check(tx, &entry.intent.content, vote_binding)?;
                 query_key(local_id)
             };
             let snapshot = |table, key: &[u8]| -> Result<_> {
@@ -347,6 +353,7 @@ impl MessageWriteGuard {
                 account_authority,
                 local_id,
                 payload_sha256,
+                vote_binding,
                 entry: snapshot(Table::Outbox, &local_id.0)?,
                 ack_owner: snapshot(Table::Checkpoints, ack_owner_key(local_id).as_bytes())?,
                 preparation: snapshot(Table::Checkpoints, preparation_key.as_bytes())?,
@@ -391,6 +398,12 @@ impl MessageWriteGuard {
                         "committed message reservation changed before write",
                     ));
                 }
+            }
+            if self.vote_binding.is_some() {
+                let entry = outbox()
+                    .get(tx, self.local_id)?
+                    .ok_or_else(|| Error::invalid("poll", "missing vote intent"))?;
+                vote::check(tx, &entry.intent.content, self.vote_binding)?;
             }
             Ok(())
         })
@@ -678,6 +691,7 @@ fn login_identity(
 /// received poll's plaintext (their poll) or from `poll-secret:<id>` (ours).
 /// Identities follow the chat's addressing: the contact's LID when known,
 /// our LID from the login reply when known, else phone-number JIDs.
+#[cfg(test)]
 pub(super) fn vote_payload_for(
     store: &ProtocolStore,
     account: &AccountRecord,
@@ -685,6 +699,16 @@ pub(super) fn vote_payload_for(
     target: &crate::model::message::MessageRef,
     selected: &[String],
 ) -> Result<Vec<u8>> {
+    prepare_vote(store, account, peer, target, selected).map(|v| v.0)
+}
+type PreparedVote = (Vec<u8>, Option<[u8; 32]>);
+pub(super) fn prepare_vote(
+    store: &ProtocolStore,
+    account: &AccountRecord,
+    peer: &crate::model::jid::Jid,
+    target: &crate::model::message::MessageRef,
+    selected: &[String],
+) -> Result<PreparedVote> {
     use crate::model::message::Direction;
     if target.key.chat.jid().to_non_ad() != peer.to_non_ad() {
         return Err(Error::invalid("poll", "vote targets another chat"));
@@ -708,6 +732,7 @@ pub(super) fn vote_payload_for(
     };
     let (own_pn, own_lid) = store.write(|tx| login_identity(tx, account))?;
     let peer_lid = super::inbox::lid_for(store, peer)?;
+    let mut binding = None;
     let (secret, options, selectable, creator, deadline) =
         if target.key.direction == Direction::Incoming {
             if !matches!(target.key.chat, crate::model::ids::ChatId::Direct(_))
@@ -722,27 +747,8 @@ pub(super) fn vote_payload_for(
                     "incoming poll sender does not match chat",
                 ));
             }
-            let key = format!("received:{}:{poll_id}", peer.to_non_ad());
-            let poll = store.write(|tx| {
-                let saved: serde_json::Value = tx
-                    .get_json(Table::Checkpoints, key.as_bytes(), 1)?
-                    .filter(|s: &serde_json::Value| s["status"] == "decrypted")
-                    .ok_or_else(|| Error::invalid("poll", "unknown incoming poll for this chat"))?;
-                let plain = Zeroizing::new(
-                    serde_json::from_value::<Vec<u8>>(saved["protobuf"].clone()).map_err(|_| {
-                        Error::invalid("poll", "poll record has no authenticated payload")
-                    })?,
-                );
-                super::inbox_events::poll_creation::vote_parent(
-                    tx,
-                    &plain,
-                    &target.key.chat,
-                    peer,
-                    &target.key.id,
-                )?
-                .filter(|p| !p.quiz_or_image)
-                .ok_or_else(|| Error::invalid("poll", "unsupported incoming poll"))
-            })?;
+            let (poll, digest) = store.read(|tx| vote::load(tx, target, selected))?;
+            binding = Some(digest);
             (
                 poll.secret,
                 poll.options,
@@ -803,7 +809,10 @@ pub(super) fn vote_payload_for(
     getrandom::fill(&mut iv).map_err(|_| Error::invalid("poll", "vote entropy unavailable"))?;
     let enc = super::polls::encrypt_vote(&secret, &poll_id, &creator, &voter, selected, iv)?;
     let remote = peer_lid.unwrap_or_else(|| peer.to_non_ad());
-    Ok(super::polls::vote_payload(&remote, target, enc, now))
+    Ok((
+        super::polls::vote_payload(&remote, target, enc, now),
+        binding,
+    ))
 }
 
 /// Encode a quoted reply to `target` in the chat with `peer`. `participant` is
@@ -1425,6 +1434,7 @@ impl Pending {
         };
         // Poll creation keeps its fresh message secret for decrypting votes.
         let mut poll_secret: Option<(Vec<u8>, Vec<String>, String)> = None;
+        let mut vote_binding = None;
         let poll_payload = match &entry.intent.content {
             MessageContent::Poll {
                 name,
@@ -1440,10 +1450,11 @@ impl Pending {
                     "creation",
                 ))
             }
-            MessageContent::PollVote { target, selected } => Some((
-                vote_payload_for(store, account, peer, target, selected)?,
-                "vote",
-            )),
+            MessageContent::PollVote { target, selected } => {
+                let (payload, binding) = prepare_vote(store, account, peer, target, selected)?;
+                vote_binding = binding;
+                Some((payload, "vote"))
+            }
             _ => None,
         };
         let reply = match &entry.intent.content {
@@ -1546,7 +1557,12 @@ impl Pending {
             Encoder::new(TokenDictionary::comparison_2_26_37_71()).encode(node)?;
         store.write(|tx| {
             self.check_account_in(tx)?;
-            let mut current = outbox()
+            if vote_binding.is_some(){
+let read=store.read_snapshot()?;
+if read.generation()!=tx.generation(){return Err(Error::invalid("poll","vote generation changed"));}
+vote::check(&read,&entry.intent.content,vote_binding)?;
+}
+let mut current = outbox()
                 .get_mut(tx, self.local_id)?
                 .ok_or_else(|| Error::invalid("outbox", "missing intent"))?;
             let old_session: Option<Vec<u8>> =
@@ -1639,13 +1655,15 @@ impl Pending {
                     code: None,
                 },
             )?;
-            tx.put_json(
+            let mut answered=serde_json::json!({"status":"answered","query_id":self.query_id,
+                    "reply":directory_reply,
+                    "observed_at":query.get("observed_at").cloned().unwrap_or_else(|| serde_json::json!(Timestamp::now()))});
+if let Some(digest)=vote_binding {answered["vote_binding"]=serde_json::json!(digest);}
+tx.put_json(
                 Table::Checkpoints,
                 query_key(self.local_id).as_bytes(),
                 1,
-                &serde_json::json!({"status":"answered","query_id":self.query_id,
-                    "reply":directory_reply,
-                    "observed_at":query.get("observed_at").cloned().unwrap_or_else(|| serde_json::json!(Timestamp::now()))}),
+                &answered,
             )
         })?;
         Ok(Some(stanza))
@@ -5398,6 +5416,34 @@ mod poll_scope_tests {
         save(119, i64::MAX, "cleared", &[]);
         assert!(vote(&target, &[]).is_err());
         save(119, i64::MAX, "decrypted", &[]);
+        save(119, 1700000060000, "decrypted", &[]);
+        let selected = vec!["A".to_string()];
+        let (_, binding) = prepare_vote(&store, &account, &peer, &target, &selected).unwrap();
+        let intent = MessageContent::PollVote {
+            target: target.clone(),
+            selected,
+        };
+        let verify = |b| store.read(|tx| vote::check(tx, &intent, b));
+        verify(binding).unwrap();
+        assert!(verify(None).is_err());
+        save(119, i64::MAX, "decrypted", &[]);
+        assert!(verify(binding).is_err());
+        save(119, 1700000060000, "decrypted", &[]);
+        verify(binding).unwrap();
+        store
+            .write(|tx| {
+                super::super::clock::observe_login(
+                    tx,
+                    &Node::new("success").attr("t", "1700000060"),
+                )
+            })
+            .unwrap();
+        assert!(
+            verify(binding)
+                .unwrap_err()
+                .to_string()
+                .contains("deadline")
+        );
         target.key.sender = Some(crate::model::ids::DeviceAddress::from_jid(&own).unwrap());
         assert!(vote(&target, &[]).is_err());
     }

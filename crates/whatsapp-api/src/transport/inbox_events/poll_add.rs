@@ -1156,9 +1156,17 @@ mod tests {
         else {
             panic!()
         };
-        let encoded =
-            crate::transport::outgoing::vote_payload_for(&db, &account, &peer, &parent_ref, &draft)
+        let (encoded, binding) =
+            crate::transport::outgoing::prepare_vote(&db, &account, &peer, &parent_ref, &draft)
                 .unwrap();
+        let intent = MessageContent::PollVote {
+            target: parent_ref.clone(),
+            selected: draft.clone(),
+        };
+        let check = |tx: &crate::store::ReadTx<'_>| {
+            crate::transport::outgoing::vote::check(tx, &intent, binding)
+        };
+        db.read(check).unwrap();
         let ballot = polls::decode_vote(&encoded).unwrap();
         assert_eq!(
             polls::decrypt_vote(&[5; 32], "EVENT", &peer, &voter, &ballot).unwrap(),
@@ -1243,6 +1251,8 @@ mod tests {
             .unwrap()
             .unwrap();
         assert_eq!(tally.counts[" C "], 2);
+        // New ballots and a store reopen preserve the selected row.
+        db.read(check).unwrap();
         let mut earlier = Envelope::decode(response(true, None).as_slice()).unwrap();
         earlier
             .addition
@@ -1255,7 +1265,8 @@ mod tests {
         let n = node().attr("id", "EARLY").attr("t", "122");
         db.write(|tx| publish(tx, b"early", &n, &earlier.encode_to_vec()))
             .unwrap();
-        // The original selected label was displaced before preparation.
+        // Displacement invalidates both the prepared vote and a fresh draft.
+        assert!(db.read(check).is_err());
         assert!(
             crate::transport::outgoing::vote_payload_for(&db, &account, &peer, &parent_ref, &draft)
                 .is_err()

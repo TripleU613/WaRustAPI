@@ -503,4 +503,26 @@ draft fails after that label is displaced.
 
 **Unknown.** The preferred Android NTP baseline is unavailable here.
 Preparation does not establish notice completion, server acceptance or
-handset delivery. A later deadline crossing after preparation is untested.
+handset delivery.
+
+## Rechecking a prepared vote
+
+**Confirmed in Android 2.26.43.72.** [F3D.A04](apk/2.26.43.72-poll-local-add/deadline.txt)
+closes voting at the deadline. [F1F.A05](apk/2.26.43.72-poll-selection/apply.txt)
+passes the choice to [DwT](apk/2.26.43.72-poll-draft/vote.txt), which copies
+the selected row IDs.
+
+**Inferred Rust safeguard.** While preparing a direct vote on a received
+text poll, Rust hashes the creation payload and binds its digest to the
+selected row IDs in order. This lets unrelated ballots change independently.
+Rust checks the parent, rows and current deadline under the writer lock
+before reserving the send. The encrypted answered query retains the binding
+for handoff and the final write check. A failed check after reservation
+leaves the attempt in flight without automatically replaying it.
+
+**Offline tested.** Replacing the creation, losing the binding, reaching
+the deadline or displacing an added choice invalidates preparation.
+The selection survives unrelated ballots and reopening the store.
+
+**Unknown.** Native recheck timing, changes after the last read and live
+delivery remain unverified. This check excludes own and group polls.

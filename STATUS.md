@@ -1,3 +1,5 @@
+**Prepared votes (2026-12-13, offline).** Direct votes on received text polls recheck the creation, selected rows and deadline before reservation and socket write. [Evidence and limits](docs/protocol/poll-votes.md#rechecking-a-prepared-vote)
+
 **Direct text vote payloads (2026-12-13, offline).** The encoder resolves received V1–V6 polls and accepted additions. It checks deadlines against the adjusted sender timestamp. [Tests and limits](docs/protocol/poll-votes.md#outgoing-direct-text-votes)
 
 **Unsent vote drafts (2026-12-13, offline).** PollSelection::draft builds PollVote content from saved rows. Plain text polls now share selection, totals and display with extended polls. [Evidence and limits](docs/protocol/android-polls.md#unsent-vote-drafts)

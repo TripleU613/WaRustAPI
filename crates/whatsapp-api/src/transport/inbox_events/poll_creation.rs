@@ -159,17 +159,7 @@ pub(in crate::transport) fn vote_parent(
     creator: &Jid,
     id: &super::MessageId,
 ) -> crate::Result<Option<VoteParent>> {
-    if let Some(poll) = super::super::polls::decode_poll(plain) {
-        return Ok(poll.secret.map(|secret| VoteParent {
-            secret,
-            options: poll.options,
-            end: None,
-            selectable_count: poll.selectable_count,
-            addable: false,
-            quiz_or_image: false,
-        }));
-    }
-    let Some(mut parent) = extended_vote_parent(plain) else {
+    let Some(mut parent) = decoded_parent(plain) else {
         return Ok(None);
     };
     if parent.addable {
@@ -182,6 +172,20 @@ pub(in crate::transport) fn vote_parent(
         )?;
     }
     Ok(Some(parent))
+}
+
+pub(in crate::transport) fn decoded_parent(plain: &[u8]) -> Option<VoteParent> {
+    if let Some(poll) = super::super::polls::decode_poll(plain) {
+        return Some(VoteParent {
+            secret: poll.secret?,
+            options: poll.options,
+            end: None,
+            selectable_count: poll.selectable_count,
+            addable: false,
+            quiz_or_image: false,
+        });
+    }
+    extended_vote_parent(plain)
 }
 
 // FOy.A01 023c..02d6 builds F1C from the name and stores Db9.optionHash
