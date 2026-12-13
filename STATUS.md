@@ -1,3 +1,5 @@
+**Question context (2026-12-12, offline).** Incoming text and supported attachments can be identified as questions directly from Android message context. Spoilers stay concealed. [Evidence](docs/protocol/questions.md#context-flag).
+
 **Context spoilers (2026-12-12, offline).** Newly projected messages retain concealment for extended text, images, audio and video. Cache lookup rejects a changed spoiler marker. [Evidence](docs/protocol/spoilers.md#general-message-and-media-context).
 
 **Concealed status text (2026-12-12, offline).** New inbox projections preserve the status spoiler marker, styling and reply reference while omitting separate previews. Previously committed events are unchanged. [Evidence](docs/protocol/spoilers.md#status-text).

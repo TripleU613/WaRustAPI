@@ -1,0 +1,13 @@
+# class: LX/F2d;
+# extends: Ljava/lang/Object;
+.method public A05(LLL)  # .registers 23
+    04da..04dc  const/4  v10, #0x1
+    0c0c..0c12  invoke-static  {v9}, LX/6q6;->A00(LX/18U;)LX/8Q9;
+    0c12..0c14  move-result-object  v0
+    0c14..0c18  if-eqz  v0, +0xe
+    0c18..0c1e  invoke-static  {v7}, LX/DBc;->A0s(Lcom/google/protobuf/GeneratedMessageLite$Builder;)LX/DiB;
+    0c1e..0c20  move-result-object  v1
+    0c20..0c24  iget  v0, v1, LX/DiB;->bitField1_:I
+    0c24..0c28  or-int/lit16  v0, v0, #0x200
+    0c28..0c2c  iput  v0, v1, LX/DiB;->bitField1_:I
+    0c2c..0c30  iput-boolean  v10, v1, LX/DiB;->isQuestion_:Z

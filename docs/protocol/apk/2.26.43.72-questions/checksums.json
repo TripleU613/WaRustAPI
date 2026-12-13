@@ -35,12 +35,36 @@
     "bytes": 234,
     "sha256": "fbdb3c59da8a6115ccc23285cfa6ed6e3ea03515f163cec94562c76b2264a20c"
   },
+  "context-reader.txt": {
+    "bytes": 996,
+    "sha256": "ebd4eed870e77166e52a65c083d6761771cfa6a3189d62c5d2de7000dc1dfbf2"
+  },
+  "context-writer.txt": {
+    "bytes": 620,
+    "sha256": "8ea5ca87c4b727cc103efee9303ba560407e0ea64e1906a4b75c3982c2621fe2"
+  },
   "manifest.json": {
     "bytes": 1000,
     "sha256": "af9eafff8b7060c2d4513d4adb98ec0d35c98c8b86dcf2b4ab47a31ae8fd25ef"
   },
+  "question-context-refs.txt": {
+    "bytes": 159,
+    "sha256": "bc9dc7c08d2ebab5fcb8fff11d5dba50880f9a48f00ab302d0d811bfeeb2df8a"
+  },
+  "question-model.txt": {
+    "bytes": 396,
+    "sha256": "7897eedcc696ca87b34dcdff093c72f1f2aa9b176c14d1101b3cf760199a1387"
+  },
+  "question-read.txt": {
+    "bytes": 553,
+    "sha256": "86f4bb3b847cdf333de927a0ea50342a3c1d47fc08dbb8cbd86504bc58249483"
+  },
+  "question-set.txt": {
+    "bytes": 639,
+    "sha256": "a4766de9970615b958cba5b54409365d5df57ab46e3234fa318814ec1f8e1694"
+  },
   "targets.json": {
-    "bytes": 2263,
-    "sha256": "fbc1e16df83ca44638bbcbcd5720ecb612050579b5b041746ad1d7bab106db20"
+    "bytes": 3220,
+    "sha256": "bb390f6ee39c5cead127717baabe405a53a9f5ca6e579c6859306520140626dd"
   }
 }

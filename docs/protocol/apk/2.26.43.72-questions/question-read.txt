@@ -1,0 +1,14 @@
+# class: LX/6q6;
+# extends: Ljava/lang/Object;
+
+.method public A00(LL)  # .registers 2
+    # full signature: LX/6q6;->A00(LX/18U;)LX/8Q9;
+    0000..0002  const/4  v0, #0x0
+    0002..0008  invoke-static  {v1, v0}, LX/00l;->A09(Ljava/lang/Object;I)V
+    0008..000c  const-class  v0, LX/8Q9;
+    000c..0012  invoke-virtual  {v1, v0}, LX/18U;->A0B(Ljava/lang/Class;)LX/1eN;
+    0012..0014  move-result-object  v0
+    0014..0018  iget-object  v0, v0, LX/1eM;->A02:LX/1eI;
+    0018..001c  check-cast  v0, LX/8Q9;
+    001c..001e  return-object  v0
+.end method

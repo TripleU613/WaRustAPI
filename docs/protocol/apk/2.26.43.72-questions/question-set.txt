@@ -1,0 +1,16 @@
+# class: LX/6q6;
+# extends: Ljava/lang/Object;
+
+.method public A01(VLL)  # .registers 4
+    # full signature: LX/6q6;->A01(LX/18U;LX/8Q9;)V
+    0000..0006  const-wide/32  v0, #0x10000000
+    0006..000a  if-eqz  v3, +0xf
+    000a..0010  invoke-virtual  {v2, v0, v1}, LX/18U;->A0K(J)V
+    0010..0014  const-class  v0, LX/8Q9;
+    0014..001a  invoke-virtual  {v2, v0}, LX/18U;->A0B(Ljava/lang/Class;)LX/1eN;
+    001a..001c  move-result-object  v0
+    001c..0022  invoke-virtual  {v0, v3}, LX/1eM;->A03(LX/1eI;)V
+    0022..0024  return-void
+    0024..002a  invoke-virtual  {v2, v0, v1}, LX/18U;->A0M(J)V
+    002a..002c  goto  -0xd
+.end method

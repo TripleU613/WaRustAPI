@@ -14,7 +14,7 @@ the usual reader. See [method index](apk/2.26.43.72-questions/targets.json).
 uses the existing text decoder for the body, presentation, quote and expiry.
 The quote stores a message reference only. The outer authenticated chat,
 sender, ID and timestamp remain authoritative. An expiration without a
-usable timestamp or a past deadline keeps the event opaque. Only a single
+usable timestamp or a past deadline keeps the event opaque. For the wrapped form, only a single
 wrapper around a single text root is eligible, with optional message context
 at each message level. Malformed, mixed and nested wrappers stay opaque.
 The literal aa 06 05 0a 03 0a 01 3f represents a one-character question.
@@ -77,3 +77,32 @@ A removed source, mixed roots or another wrapper cannot supply a file.
 
 **Unknown.** Effective selector lists, live availability by chat type
 and sending. The tests use local synthetic encrypted fixtures.
+
+## Context flag
+
+**Confirmed, Android 2.26.43.72.** DiB.dynamicMethod assigns boolean
+[isQuestion](apk/2.26.43.72-spoilers/status-context.txt) to field 63
+with presence bit 41. The [field scan](apk/2.26.43.72-questions/question-context-refs.txt)
+finds two accesses. [F2g.A05 excerpt](apk/2.26.43.72-questions/context-reader.txt)
+checks bitField1 mask 0x200 and the value, then constructs 8Q9(0,true,0).
+[6q6.A01](apk/2.26.43.72-questions/question-set.txt) sets 0x10000000
+and stores the object. [F2d.A05 excerpt](apk/2.26.43.72-questions/context-writer.txt)
+calls [6q6.A00](apk/2.26.43.72-questions/question-read.txt) and writes
+the flag when that object exists. Reproduce the field scan with xtask
+apk-field-refs on class LX/DiB; field isQuestion_ type Z. The reader
+then handles the spoiler independently.
+
+**Inferred and tested offline.** A true marker on ordinary extended text
+or an image, audio, video or video note selects the existing question
+event. A false or missing marker leaves ordinary content unchanged.
+Explicit reply wrappers retain their role. Conflicting event covers and
+poll option wrappers stay opaque. The event schema has one
+content type, so a simultaneous spoiler takes priority over a visible
+question. The private text retains its style, reply reference and expiry.
+Question media uses the original sealed attachment selector. Tests cover
+direct, group and synchronized text, cached image retrieval after restart,
+video notes, explicit replies and concealment.
+
+**Unknown.** Which clients send the marker alone, live eligibility for
+each carrier, and native display of combined flags. No automatic reply
+or outgoing context writer is enabled.

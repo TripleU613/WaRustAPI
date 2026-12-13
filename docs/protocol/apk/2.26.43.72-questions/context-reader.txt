@@ -1,0 +1,22 @@
+# class: LX/F2g;
+# extends: Ljava/lang/Object;
+.method public A05(VLLLL)  # .registers 52
+    29ee..29f2  iget  v3, v2, LX/DiB;->bitField1_:I
+    29f2..29f6  and-int/lit16  v3, v3, #0x200
+    29f6..29fa  if-eqz  v3, +0x12
+    29fa..29fe  iget-boolean  v3, v2, LX/DiB;->isQuestion_:Z
+    29fe..2a02  if-eqz  v3, +0xe
+    2a02..2a06  const-wide/16  v6, #0x0
+    2a06..2a08  const/4  v8, #0x1
+    2a08..2a0c  new-instance  v5, LX/8Q9;
+    2a0c..2a0e  move-wide  v9, v6
+    2a0e..2a14  invoke-direct/range  {v5..v10}, LX/8Q9;-><init>(JZJ)V
+    2a14..2a1a  invoke-static  {v0, v5}, LX/6q6;->A01(LX/18U;LX/8Q9;)V
+    2a1a..2a1e  iget  v5, v2, LX/DiB;->bitField1_:I
+    2a1e..2a22  const/high16  v3, #0x40000
+    2a22..2a24  and-int/2addr  v5, v3
+    2a24..2a28  if-eqz  v5, +0xe
+    2a28..2a2c  iget-boolean  v3, v2, LX/DiB;->isSpoiler_:Z
+    2a2c..2a36  const-wide  v5, #0x800000000000 (140737488355328)
+    2a36..2a3a  if-eqz  v3, +0x2e
+    2a3a..2a40  invoke-virtual  {v0, v5, v6}, LX/18U;->A0L(J)V

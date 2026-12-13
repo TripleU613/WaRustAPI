@@ -359,6 +359,9 @@ struct ContextOnly {
 // Keep quote detection separate from expiry enforcement.
 #[derive(Message)]
 struct MediaContext {
+    // 2.26.43.72 DiB.dynamicMethod field 63. F2g.A05 29ee.
+    #[prost(bool, tag = "63")]
+    question: bool,
     // 2.26.43.72 DiB.dynamicMethod field 73. F2g.A05 2a1a, EfR.A01 007e.
     #[prost(bool, tag = "73")]
     spoiler: bool,
@@ -635,8 +638,25 @@ pub(super) fn ordinary_body(payload: &[u8]) -> Result<Option<(&[u8], AttachmentR
     if role == AttachmentRole::Spoiler || (inner.len() == payload.len() && roots == 0) {
         return Ok(Some((inner, role)));
     }
-    if !media_context(inner)?.is_some_and(|ctx| ctx.spoiler) {
+    let Some(context) = media_context(inner)? else {
         return Ok(Some((inner, role)));
+    };
+    if !context.spoiler {
+        if !context.question
+            || matches!(
+                role,
+                AttachmentRole::Question | AttachmentRole::QuestionReply
+            )
+        {
+            return Ok(Some((inner, role)));
+        }
+        // No combined cover/poll/question role. Accept the same media roots
+        // as FQH.C9d and reject ambiguous references in both cache and inbox.
+        return Ok(matches!(
+            fields.as_slice(),
+            [3 | 8 | 9 | 66] | [35, 3 | 8 | 9 | 66] | [3 | 8 | 9 | 66, 35]
+        )
+        .then_some((inner, AttachmentRole::Question)));
     }
     // Other roles have no concealed representation in the event schema.
     if role != AttachmentRole::Ordinary
@@ -863,6 +883,7 @@ pub(super) fn caption_fields(payload: &[u8]) -> Result<Option<MediaCaption>> {
     if once
         || media_context(payload)?.is_some_and(|c| {
             c.spoiler
+                || c.question
                 || c.stanza.is_some()
                 || c.quoted.is_some()
                 || c.expiration.is_some_and(|v| v != 0)
@@ -920,7 +941,7 @@ pub(super) fn event_content(
         .ok_or_else(|| bad("missing media"))?;
     let context = media_context(payload)?;
     if context.as_ref().is_some_and(|c| {
-        (!allow_quote && c.spoiler)
+        (!allow_quote && (c.spoiler || c.question))
             || (c.stanza.is_some() || c.quoted.is_some()) && (!allow_quote || c.stanza.is_none())
     }) {
         return Ok(None);
@@ -1491,7 +1512,7 @@ mod tests {
     }
     #[tokio::test]
     async fn question_media_images_reopen_and_recheck_source() {
-        for tag in [101, 106] {
+        for tag in [63, 101, 106] {
             check_wrapped_image(tag).await;
         }
     }
@@ -1542,6 +1563,12 @@ mod tests {
             .attr("id", "COVER")
             .attr("t", "123");
         let cover = |suffix: &[u8]| {
+            if tag == 63 {
+                return nested(
+                    3,
+                    &[image.as_slice(), suffix, &nested(17, b"\xf8\x03\x01")].concat(),
+                );
+            }
             if tag == 73 {
                 return nested(
                     3,
@@ -1631,7 +1658,7 @@ mod tests {
                 assert!(reference_selector(&store, &changed).is_err());
                 (reference, caption)
             }
-            (MessageContent::MediaQuestion(c), 101)
+            (MessageContent::MediaQuestion(c), 63 | 101)
             | (MessageContent::MediaQuestionReply(c), 106) => {
                 assert_eq!(format!("{c:?}"), "QuestionMedia([redacted])");
                 assert!(!c.reference.spoiler);
@@ -4444,6 +4471,33 @@ mod tests {
         mixed.extend(video_payload(&fixture, true, b""));
         assert!(descriptor(&mixed).is_err());
     }
+    #[test]
+    fn question_context_media_roles() {
+        let fixture = video_fixture();
+        for ptv in [false, true] {
+            let raw = video_payload(&fixture, ptv, b"\x8a\x01\x03\xf8\x03\x01");
+            assert_eq!(
+                ordinary_body(&raw).unwrap().unwrap().1,
+                AttachmentRole::Question
+            );
+            let reply = nested(106, &nested(1, &raw));
+            assert_eq!(
+                ordinary_body(&reply).unwrap().unwrap().1,
+                AttachmentRole::QuestionReply
+            );
+            let plain = video_payload(&fixture, ptv, b"\x8a\x01\x03\xf8\x03\x00");
+            assert_eq!(
+                ordinary_body(&plain).unwrap().unwrap().1,
+                AttachmentRole::Ordinary
+            );
+        }
+        let both = video_payload(&fixture, false, b"\x8a\x01\x06\xf8\x03\x01\xc8\x04\x01");
+        assert_eq!(
+            ordinary_body(&both).unwrap().unwrap().1,
+            AttachmentRole::Spoiler
+        );
+    }
+
     #[test]
     fn question_media_video_and_video_note_boundaries() {
         let fixture = video_fixture();

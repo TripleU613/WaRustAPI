@@ -1,0 +1,11 @@
+# class: LX/8Q9;
+# extends: Ljava/lang/Object;
+
+.method public <init>(VJZJ)  # .registers 6
+    # full signature: LX/8Q9;-><init>(JZJ)V
+    0000..0006  invoke-direct  {v0}, Ljava/lang/Object;-><init>()V
+    0006..000a  iput-wide  v1, v0, LX/8Q9;->A00:J
+    000a..000e  iput-wide  v4, v0, LX/8Q9;->A01:J
+    000e..0012  iput-boolean  v3, v0, LX/8Q9;->A02:Z
+    0012..0014  return-void
+.end method

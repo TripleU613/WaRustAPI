@@ -245,6 +245,42 @@ mod tests {
         }
     }
     #[test]
+    fn question_context_text_keeps_style_quote_and_expiration() {
+        // DiW.6 -> Di6.17 -> DiB.63 with a reply to Q and font 3.
+        let raw = b"\x32\x0e\x0a\x01?\x48\x03\x8a\x01\x06\x0a\x01Q\xf8\x03\x01";
+        for n in [node(), group_node()] {
+            let SyncEvent::NewMessage(m) = event(b"fixture", &n, raw) else {
+                panic!()
+            };
+            let MessageContent::Question(q) = m.content else {
+                panic!()
+            };
+            assert_eq!(q.body, "?");
+            assert_eq!(q.quoted.unwrap().key.id.as_str(), "Q");
+            assert_eq!(
+                q.style.font,
+                Some(crate::transport::quotes::StatusFont::BebasNeueRegular)
+            );
+        }
+        let expired = b"\x32\x0c\x0a\x01?\x8a\x01\x06\xf8\x03\x01\xc8\x01\x01";
+        assert!(matches!(
+            event(b"fixture", &node(), expired),
+            SyncEvent::UnsupportedMessage(_)
+        ));
+        let both = b"\x32\x0c\x0a\x01?\x8a\x01\x06\xf8\x03\x01\xc8\x04\x01";
+        let SyncEvent::NewMessage(m) = event(b"fixture", &node(), both) else {
+            panic!()
+        };
+        assert!(matches!(m.content, MessageContent::Spoiler(_)));
+        let mut plain = raw.to_vec();
+        *plain.last_mut().unwrap() = 0;
+        let SyncEvent::NewMessage(m) = event(b"fixture", &node(), &plain) else {
+            panic!()
+        };
+        assert!(matches!(m.content, MessageContent::Text { .. }));
+    }
+
+    #[test]
     fn question_reply_and_answers_keep_distinct_kinds() {
         let raw = b"\xd2\x06\x0d\x0a\x0b\x32\x09\x0a\x01A\x8a\x01\x03\x0a\x01Q";
         let SyncEvent::NewMessage(m) = event(b"fixture", &node(), raw) else {

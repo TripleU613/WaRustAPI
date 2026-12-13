@@ -78,5 +78,38 @@
       "crates/whatsapp-api/src/transport/inbox_events/question.rs",
       "crates/whatsapp-api/src/model/message.rs"
     ]
+  },
+  "question-model": {
+    "class": "LX/8Q9;",
+    "file": "question-model.txt",
+    "method_filter": "<init>",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/media.rs",
+      "crates/whatsapp-api/src/transport/quotes.rs",
+      "crates/whatsapp-api/src/transport/inbox_events.rs"
+    ]
+  },
+  "question-read": {
+    "class": "LX/6q6;",
+    "file": "question-read.txt",
+    "method_filter": "A00",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/media.rs",
+      "crates/whatsapp-api/src/transport/quotes.rs",
+      "crates/whatsapp-api/src/transport/inbox_events.rs"
+    ]
+  },
+  "question-set": {
+    "class": "LX/6q6;",
+    "file": "question-set.txt",
+    "method_filter": "A01",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/media.rs",
+      "crates/whatsapp-api/src/transport/quotes.rs",
+      "crates/whatsapp-api/src/transport/inbox_events.rs"
+    ]
   }
 }

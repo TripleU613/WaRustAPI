@@ -1,0 +1,4 @@
+classes8.dex  LX/F2d;->A05(LLL)
+  write opcode 0x5c, dex byte offset: 0x67f2d0
+classes8.dex  LX/F2g;->A05(VLLLL)
+  read opcode 0x55, dex byte offset: 0x684e3e

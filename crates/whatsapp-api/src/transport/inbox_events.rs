@@ -1072,7 +1072,7 @@ fn project(
         {
             return unsupported();
         }
-        let Some((text, concealed)) = super::quotes::decode_with_concealment(payload) else {
+        let Some((text, role)) = super::quotes::decode_with_role(payload) else {
             return unsupported();
         };
         let Some(quoted) = text_quote(key, node, &text, own) else {
@@ -1080,7 +1080,7 @@ fn project(
         };
         // F2g.A05 2a1a and FWj.CR9 0050: the marker is independent of the
         // DiW.118 wrapper. Keep derived previews out of ordinary metadata.
-        if concealed {
+        if matches!(role, super::quotes::TextRole::Spoiler) {
             let content = MessageContent::Spoiler(Box::new(crate::model::message::Spoiler::Text {
                 body: text.text,
                 quoted,
@@ -1093,11 +1093,18 @@ fn project(
         }
         nested_quote = text.quoted;
         (
-            MessageContent::Text {
-                body: text.text,
-                quoted,
-                // Colour and font of a styled status; all-None for ordinary text.
-                style: text.style,
+            if matches!(role, super::quotes::TextRole::Question) {
+                MessageContent::Question(Box::new(crate::model::message::TextQuestion {
+                    body: text.text,
+                    quoted,
+                    style: text.style,
+                }))
+            } else {
+                MessageContent::Text {
+                    body: text.text,
+                    quoted,
+                    style: text.style,
+                }
             },
             text.expiration,
         )

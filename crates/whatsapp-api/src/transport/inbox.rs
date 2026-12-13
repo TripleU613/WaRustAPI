@@ -6704,6 +6704,11 @@ mod tests {
                 Some("follower"),
             ),
             (
+                "CONTEXT-QUESTION",
+                b"\x32\x09\x0a\x01?\x8a\x01\x03\xf8\x03\x01",
+                Some("question"),
+            ),
+            (
                 "QUESTION",
                 b"\xaa\x06\x05\x0a\x03\x0a\x01?",
                 Some("question"),

@@ -6584,7 +6584,7 @@
         "x-cli": "events",
         "x-transport": "Android incoming question",
         "x-live": false,
-        "description": "Private received text question, including the original text presentation and optional quoted reference. No reply is sent."
+        "description": "Private received text question from a wrapper or Android context field 63, including the original text presentation and optional quoted reference. No reply is sent."
       },
       "QuestionAnswerContent": {
         "oneOf": [
@@ -7085,7 +7085,7 @@
         "x-cli": "events",
         "x-transport": "Android incoming question media",
         "x-live": false,
-        "description": "Private caption, quote and sealed attachment reference for image, audio, video or video note. The media list preserves voice note and video note subtypes."
+        "description": "Private caption, quote and sealed attachment reference for image, audio, video or video note. A question may be identified by its wrapper or context field 63. An explicit reply wrapper retains its role. The media list preserves voice note and video note subtypes."
       },
       "StatusNotificationContent": {
         "type": "object",

@@ -45,6 +45,9 @@ struct Context {
     participant: Option<String>,
     #[prost(bytes = "vec", optional, tag = "3")]
     quoted: Option<Vec<u8>>,
+    // Android 2.26.43.72 DiB.dynamicMethod field 63, F2g.A05 29ee.
+    #[prost(bool, tag = "63")]
+    is_question: bool,
     // Android 2.26.43.72 DiB.dynamicMethod field 73, presence bit 50.
     #[prost(bool, tag = "73")]
     is_spoiler: bool,
@@ -142,21 +145,27 @@ impl QuotedText {
 /// ignored. Callers gate on the top-level field set first. Returns None for
 /// context-marked spoilers to avoid presenting concealed text as ordinary text.
 pub fn decode(payload: &[u8]) -> Option<QuotedText> {
-    let (text, concealed) = decode_with_concealment(payload)?;
+    let (text, role) = decode_with_role(payload)?;
     // Callers that can only represent ordinary text (including quote
     // builders) must not silently discard the status spoiler marker.
-    (!concealed).then_some(text)
+    (!matches!(role, TextRole::Spoiler)).then_some(text)
 }
 
-/// FWj.CR9 0050..00b2 reads Di6.contextInfo.isSpoiler for text statuses.
-/// F2g.A05 2a1a also reads it for general message context.
-pub(super) fn decode_with_concealment(payload: &[u8]) -> Option<(QuotedText, bool)> {
+pub(super) enum TextRole {
+    Ordinary,
+    Question,
+    Spoiler,
+}
+
+/// F2g.A05 29ee..2a40 applies both flags independently. A concealed
+/// question must never fall through to the visible question renderer.
+pub(super) fn decode_with_role(payload: &[u8]) -> Option<(QuotedText, TextRole)> {
     let envelope = Envelope::decode(payload).ok()?;
-    let concealed = envelope
-        .extended
-        .as_ref()
-        .and_then(|e| e.context.as_ref())
-        .is_some_and(|c| c.is_spoiler);
+    let role = match envelope.extended.as_ref().and_then(|e| e.context.as_ref()) {
+        Some(c) if c.is_spoiler => TextRole::Spoiler,
+        Some(c) if c.is_question => TextRole::Question,
+        _ => TextRole::Ordinary,
+    };
     let decoded = match (envelope.conversation, envelope.extended) {
         // A bare `conversation` carries no styling; only extendedTextMessage does.
         (Some(text), None) => Some(QuotedText {
@@ -195,7 +204,7 @@ pub(super) fn decode_with_concealment(payload: &[u8]) -> Option<(QuotedText, boo
         }
         _ => None,
     }?;
-    Some((decoded, concealed))
+    Some((decoded, role))
 }
 
 /// Encode a quoted reply: `extendedTextMessage{text, contextInfo{stanzaId,
@@ -211,6 +220,7 @@ pub fn reply_payload(text: &str, stanza_id: &str, participant: &str, quoted: Vec
             background_argb: None,
             font: None,
             context: Some(Context {
+                is_question: false,
                 is_spoiler: false,
                 stanza_id: Some(stanza_id.to_owned()),
                 participant: Some(participant.to_owned()),
@@ -238,6 +248,7 @@ pub fn media_reply_payload(
     use prost::encoding::{WireType, decode_varint, encode_key, encode_varint};
     let invalid = |reason| crate::Error::invalid("reply", reason);
     let context = Context {
+        is_question: false,
         is_spoiler: false,
         stanza_id: Some(stanza_id.to_owned()),
         participant: Some(participant.to_owned()),

@@ -103,8 +103,8 @@ store inspections ([HTTP API parity](#http-api-parity)). Every other operation i
 | Video/document/sticker send, HD variants | document and MP4 video send live 2026-11-02 (private JSON `document` / `video`); sticker/HD absent | — | [why](protocol/unknowns.md#document-and-video-sending-2026-10-13) | Stanza `enc mediatype` for document/video untraced (key domains and schemas are known); thumbnails untraced |
 | Question replies and status answers | offline text and scoped parent references | events | [Answers](protocol/questions.md#replies-and-answers) | Live validation, parent verification and sending |
 | Spoiler messages | offline wrapped text, image and video plus context-marked text, image, audio and video | events, media-list | [Spoilers](protocol/spoilers.md) | Live eligibility, UI reveal behavior and sending |
-| Question and reply media | offline attachment events and lookup | events, media-list | [Media](protocol/questions.md#media-attachments) | Live rollout and sending |
-| Text questions | offline direct, group and authenticated own copies | events | [Questions](protocol/questions.md) | Live settings and sending |
+| Question and reply media | offline wrapped attachments and context-marked questions | events, media-list | [Media](protocol/questions.md#media-attachments) | Live rollout and sending |
+| Text questions | offline wrapper and context flag for direct, group and authenticated own copies | events | [Questions](protocol/questions.md) | Live settings and sending |
 | Channel invitations | offline admin and V2 follower receive | events | [Channel invitations](protocol/channel-invitations.md) | Live validation, legacy follower format, acceptance and sending |
 | Received call logs | offline direct, group and authenticated own copies | events | [Call logs](protocol/call-log.md) | Live validation, Android history reconciliation and sending |
 | Calls (voice/video) | absent | — | — | Not researched |
