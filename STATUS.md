@@ -1,3 +1,5 @@
+**Reminder changes (2026-12-13, offline).** [Attendance and edits](docs/protocol/calendar.md#reminder-changes-and-attendance) use the supplied RSVP and event snapshots to distinguish old reminder cancellation, current cancellation and replacement scheduling. Device alarms remain unverified.
+
 **Calendar reminders (2026-12-13, offline).** [Reminder decisions](docs/protocol/calendar.md#reminder-decisions) cover scheduling time and initial alarm checks with supplied clocks. No alarms or notifications are created.
 
 **Calendar preview (2026-12-13, offline).** [Event text checks and invitation display status](docs/protocol/calendar.md#calendar-preview) use supplied Android limits and history context. Stored invitation status is preserved. Device settings and display remain unverified.

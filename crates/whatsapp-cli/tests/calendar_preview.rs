@@ -125,3 +125,100 @@ fn reminder_fire_checks_grace_then_start_then_chat() {
         assert_eq!(result, json!({"kind":"reminder","decision":outcome}));
     }
 }
+
+fn change(enabled: bool, change: Value, cancel: bool, decision: Option<&str>) {
+    let actual = preview(json!({"kind":"reminder_change","enabled":enabled,"change":change}));
+    assert_eq!(
+        actual,
+        json!({"kind":"reminder_change","cancel_previous":cancel,"decision":decision})
+    );
+}
+
+fn candidate() -> Value {
+    json!({"event":{"start_ms":10000,"has_reminder":true,"offset_sec":2},
+    "canceled":false,"eligible_state":true,"eligibility_ms":7000,"schedule_ms":7999})
+}
+
+#[test]
+fn attendance_update_and_incoming_edit_have_distinct_decline_effects() {
+    let current = candidate();
+    for (attendance, accepted) in [
+        (Some("Going"), Some(true)),
+        (Some("Maybe"), Some(true)),
+        (Some("NotGoing"), Some(false)),
+        (Some("Unknown"), None),
+        (None, None),
+    ] {
+        for include in [false, true] {
+            let response = json!({"attendance":attendance,"include_unknown":include});
+            let yes = accepted.unwrap_or(include);
+            change(
+                true,
+                json!({"action":"attendance_update","current":current,"response":response}),
+                false,
+                Some(if yes { "schedule" } else { "cancel_current" }),
+            );
+            change(
+                true,
+                json!({"action":"edit","previous":current["event"],"current":current,"incoming":response}),
+                true,
+                Some(if yes { "schedule" } else { "skip" }),
+            );
+        }
+    }
+}
+
+#[test]
+fn reminder_change_checks_old_and_new_events_separately() {
+    let mut current = candidate();
+    let previous = current["event"].clone();
+    change(
+        true,
+        json!({"action":"remove","previous":previous}),
+        true,
+        None,
+    );
+    change(
+        false,
+        json!({"action":"remove","previous":previous}),
+        false,
+        None,
+    );
+    current["eligibility_ms"] = json!(10001);
+    change(
+        true,
+        json!({"action":"add","current":current}),
+        false,
+        Some("elapsed"),
+    );
+    current["end_ms"] = json!(10001);
+    current["schedule_ms"] = json!(10001);
+    change(
+        true,
+        json!({"action":"add","current":current}),
+        false,
+        Some("trigger_not_future"),
+    );
+    current["eligible_state"] = json!(false);
+    change(
+        true,
+        json!({"action":"add","current":current}),
+        false,
+        Some("ineligible"),
+    );
+    current["canceled"] = json!(true);
+    change(
+        true,
+        json!({"action":"edit","previous":previous,"current":current}),
+        true,
+        Some("canceled"),
+    );
+    let mut inactive = previous;
+    inactive["offset_sec"] = json!(0);
+    change(
+        true,
+        json!({"action":"edit","previous":inactive,"current":candidate()}),
+        false,
+        Some("schedule"),
+    );
+}

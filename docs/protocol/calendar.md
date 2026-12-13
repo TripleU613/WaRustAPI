@@ -140,3 +140,52 @@ checks the feature, old reminder flag and positive offset before attempting canc
 Only one branch directly invokes A05. The other enters
 [A04](apk/2.26.43.72-calendar-reminders/incoming.txt). A scheduling preview alone
 cannot establish what happens for an incoming edit.
+
+### Reminder changes and attendance
+
+**Confirmed in Android 2.26.43.72.** [LX/8Tu.A07](apk/2.26.43.72-calendar-reminders/before.txt)
+and [A04](apk/2.26.43.72-calendar-reminders/incoming.txt) both reject elapsed
+events, cancellation, a state other than `7M3.A03 == 02X.A00`, and inactive reminders.
+[LX/89h.A0A](apk/2.26.43.72-calendar-reminders/elapsed.txt) compares the optional end
+or, if absent, the start against the first clock. Equality passes. Scheduling uses
+its own clock. The preview expects stable property 0x559c throughout a callback.
+
+**Confirmed callback path.** A04 passes case 5 to [LX/87y.A01](apk/2.26.43.72-calendar-attendance/lookup.txt).
+That method requests [LX/8dg.invoke case 42](apk/2.26.43.72-calendar-attendance/attendance.txt)
+at 184e. It takes the first response matching the identity predicate in map order.
+[The enum](apk/2.26.43.72-calendar-attendance/response.txt) maps A02 to Going,
+A03 to Maybe and A04 to NotGoing. Going and Maybe return true, NotGoing returns
+false, and missing or Unknown uses property 0x520d. The two Boolean helpers
+LX/2LB.A1Z and LX/2L6.A1b box and unbox the callback value.
+
+[LX/8dD.invoke case 5](apk/2.26.43.72-calendar-attendance/callback.txt) calls A05
+on true. On false, it calls A02 only if the captured flag is true.
+[A07](apk/2.26.43.72-calendar-reminders/before.txt) supplies false while
+[LX/8Tu.C4O](apk/2.26.43.72-calendar-attendance/update.txt) supplies true for
+change code 41. **Inferred** the latter represents an attendance update.
+The preview takes the resolved entry. It does not look up user identities.
+
+Example stdin for `whatsapp-cli --json calendar-preview` follows.
+
+```json
+{
+  "kind": "reminder_change",
+  "enabled": true,
+  "change": {
+    "action": "attendance_update",
+    "current": {
+      "event": {"start_ms": 10000, "has_reminder": true, "offset_sec": 2},
+      "canceled": false, "eligible_state": true,
+      "eligibility_ms": 7000, "schedule_ms": 7999
+    },
+    "response": {"attendance": "NotGoing", "include_unknown": true}
+  }
+}
+```
+
+This requests `cancel_current`. Use `add` or `edit` with an optional `incoming`
+response for the initial decision. Omit `incoming` for the direct branch.
+An edit also takes `previous` in the same shape as `event`. Removal takes only
+`action: remove` and `previous`. The output separates the old cancellation
+request from the replacement decision. **Unknown** whether the device has
+a matching alarm to cancel. Start alarms remain separate.

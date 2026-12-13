@@ -3149,6 +3149,90 @@
       }
     },
     "schemas": {
+      "CalendarReminderEvent": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "start_ms",
+          "has_reminder",
+          "offset_sec"
+        ],
+        "properties": {
+          "start_ms": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "has_reminder": {
+            "type": "boolean"
+          },
+          "offset_sec": {
+            "type": "integer",
+            "format": "int64"
+          }
+        }
+      },
+      "CalendarReminderCandidate": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "event",
+          "canceled",
+          "eligible_state",
+          "eligibility_ms",
+          "schedule_ms"
+        ],
+        "properties": {
+          "event": {
+            "$ref": "#/components/schemas/CalendarReminderEvent"
+          },
+          "end_ms": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int64"
+          },
+          "canceled": {
+            "type": "boolean"
+          },
+          "eligible_state": {
+            "type": "boolean"
+          },
+          "eligibility_ms": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "schedule_ms": {
+            "type": "integer",
+            "format": "int64"
+          }
+        }
+      },
+      "CalendarReminderResponse": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "include_unknown"
+        ],
+        "properties": {
+          "attendance": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "Unknown",
+              "Going",
+              "NotGoing",
+              "Maybe",
+              null
+            ]
+          },
+          "include_unknown": {
+            "type": "boolean"
+          }
+        }
+      },
       "UsyncRefusalFailure": {
         "type": "string",
         "enum": [
@@ -26519,7 +26603,7 @@
           "Messages"
         ],
         "summary": "Preview Android calendar text checks, reminder decisions or invitation status offline",
-        "description": "CLI only. JSON stdin up to 8 MiB. Supply signed UTF-16 limits for name and details, or feature level and parser context. Text checks return the first failure number or null. A disabled invitation feature returns null for displayed. No links are opened or messages sent. Reminder scheduling assumes caller eligibility. Alarm processing uses now_ms for the grace check and start_check_ms for the second reading. Continue means further checks remain. Neither preview sets alarms or posts notifications.",
+        "description": "CLI only. JSON stdin up to 8 MiB. Supply signed UTF-16 limits for name and details, or feature level and parser context. Text checks return the first failure number or null. A disabled invitation feature returns null for displayed. No links are opened or messages sent. Reminder scheduling assumes caller eligibility. Alarm processing uses now_ms for the grace check and start_check_ms for the second reading. Continue means further checks remain. Neither preview sets alarms or posts notifications. For reminder_change use incoming only for received events. Supply the first matching RSVP and property 0x520d as include_unknown. eligible_state represents 7M3.A03 equal to 02X.A00. The previous cancellation request precedes the new decision. Removal returns null for decision.",
         "operationId": "calendarPreview",
         "x-library": [
           "whatsapp_cli::calendar_preview::run",
@@ -26718,6 +26802,124 @@
                         "type": "boolean"
                       }
                     }
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "kind",
+                      "enabled",
+                      "change"
+                    ],
+                    "properties": {
+                      "kind": {
+                        "type": "string",
+                        "const": "reminder_change"
+                      },
+                      "enabled": {
+                        "type": "boolean"
+                      },
+                      "change": {
+                        "oneOf": [
+                          {
+                            "type": "object",
+                            "additionalProperties": false,
+                            "required": [
+                              "action",
+                              "previous"
+                            ],
+                            "properties": {
+                              "action": {
+                                "type": "string",
+                                "const": "remove"
+                              },
+                              "previous": {
+                                "$ref": "#/components/schemas/CalendarReminderEvent"
+                              }
+                            }
+                          },
+                          {
+                            "type": "object",
+                            "additionalProperties": false,
+                            "required": [
+                              "action",
+                              "previous",
+                              "current"
+                            ],
+                            "properties": {
+                              "action": {
+                                "type": "string",
+                                "const": "edit"
+                              },
+                              "previous": {
+                                "$ref": "#/components/schemas/CalendarReminderEvent"
+                              },
+                              "current": {
+                                "$ref": "#/components/schemas/CalendarReminderCandidate"
+                              },
+                              "incoming": {
+                                "oneOf": [
+                                  {
+                                    "$ref": "#/components/schemas/CalendarReminderResponse"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              }
+                            }
+                          },
+                          {
+                            "type": "object",
+                            "additionalProperties": false,
+                            "required": [
+                              "action",
+                              "current"
+                            ],
+                            "properties": {
+                              "action": {
+                                "type": "string",
+                                "const": "add"
+                              },
+                              "current": {
+                                "$ref": "#/components/schemas/CalendarReminderCandidate"
+                              },
+                              "incoming": {
+                                "oneOf": [
+                                  {
+                                    "$ref": "#/components/schemas/CalendarReminderResponse"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              }
+                            }
+                          },
+                          {
+                            "type": "object",
+                            "additionalProperties": false,
+                            "required": [
+                              "action",
+                              "current",
+                              "response"
+                            ],
+                            "properties": {
+                              "action": {
+                                "type": "string",
+                                "const": "attendance_update"
+                              },
+                              "current": {
+                                "$ref": "#/components/schemas/CalendarReminderCandidate"
+                              },
+                              "response": {
+                                "$ref": "#/components/schemas/CalendarReminderResponse"
+                              }
+                            }
+                          }
+                        ]
+                      }
+                    }
                   }
                 ]
               }
@@ -26826,6 +27028,42 @@
                             "muted",
                             "archived",
                             "continue"
+                          ]
+                        }
+                      }
+                    },
+                    {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "kind",
+                        "cancel_previous",
+                        "decision"
+                      ],
+                      "properties": {
+                        "kind": {
+                          "type": "string",
+                          "const": "reminder_change"
+                        },
+                        "cancel_previous": {
+                          "type": "boolean"
+                        },
+                        "decision": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "enum": [
+                            "disabled",
+                            "elapsed",
+                            "canceled",
+                            "ineligible",
+                            "inactive",
+                            "trigger_not_future",
+                            "schedule",
+                            "skip",
+                            "cancel_current",
+                            null
                           ]
                         }
                       }

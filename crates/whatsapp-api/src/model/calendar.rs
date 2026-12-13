@@ -1,7 +1,7 @@
 //! Private Android event snapshots and invitations.
 mod reminder;
 use super::message::{Degrees, LocationThumbnail};
-pub use reminder::{Decision as ReminderDecision, Reminder};
+pub use reminder::{Change as ReminderChange, Decision as ReminderDecision, Reminder};
 use serde::{Deserialize, Serialize};
 /// Android EC5 status before local membership overrides.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
@@ -177,6 +177,13 @@ impl InvitationStatus {
 #[derive(Deserialize)]
 #[serde(tag = "kind", rename_all = "snake_case", deny_unknown_fields)]
 pub enum CalendarPreview {
+    /// Preview a reminder lifecycle callback.
+    ReminderChange {
+        /// Resolved property 0x559c.
+        enabled: bool,
+        /// Supplied event change.
+        change: ReminderChange,
+    },
     /// LX/8Tu.A05 after caller eligibility checks.
     ReminderSchedule {
         /// Event reminder inputs.
@@ -239,6 +246,13 @@ impl std::fmt::Debug for CalendarPreview {
 #[derive(Debug, Serialize)]
 #[serde(tag = "kind", rename_all = "snake_case")]
 pub enum CalendarResult {
+    /// Ordered reminder effects for one callback.
+    ReminderChange {
+        /// Whether to request cancellation of the original reminder first.
+        cancel_previous: bool,
+        /// New decision, absent for removal.
+        decision: Option<ReminderDecision>,
+    },
     /// Local alarm decision only.
     Reminder {
         /// First matching outcome.
@@ -262,6 +276,7 @@ impl CalendarPreview {
     /// Apply the resolved Android 2.26.43.72 checks offline.
     pub fn evaluate(&self) -> CalendarResult {
         match self {
+            Self::ReminderChange { enabled, change } => change.evaluate(*enabled),
             Self::ReminderSchedule {
                 event,
                 enabled,
