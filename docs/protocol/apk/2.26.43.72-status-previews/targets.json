@@ -1,4 +1,13 @@
 {
+  "status-preview-bounds": {
+    "class": "LX/1af;",
+    "file": "bounds.txt",
+    "method_filter": "A00",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/status_preview/matcher.rs"
+    ]
+  },
   "status-preview-ebf-fornumber": {
     "class": "LX/EBF;",
     "file": "EBF-forNumber.txt",
@@ -56,7 +65,8 @@
     "methods": 1,
     "rust_files": [
       "crates/whatsapp-api/src/transport/inbox_events/status_preview.rs",
-      "crates/whatsapp-api/src/model/status_notification.rs"
+      "crates/whatsapp-api/src/model/status_notification.rs",
+      "crates/whatsapp-api/src/transport/inbox_events/status_preview/matcher.rs"
     ]
   },
   "status-preview-layout": {
@@ -76,7 +86,17 @@
     "methods": 1,
     "rust_files": [
       "crates/whatsapp-api/src/transport/inbox_events/status_preview.rs",
-      "crates/whatsapp-api/src/model/status_notification.rs"
+      "crates/whatsapp-api/src/model/status_notification.rs",
+      "crates/whatsapp-api/src/transport/inbox_events/status_preview/matcher.rs"
+    ]
+  },
+  "status-preview-pairs": {
+    "class": "LX/Ict;",
+    "file": "pairs.txt",
+    "method_filter": "A00",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/status_preview/matcher.rs"
     ]
   },
   "status-preview-patterns": {
@@ -86,7 +106,8 @@
     "methods": 1,
     "rust_files": [
       "crates/whatsapp-api/src/transport/inbox_events/status_preview.rs",
-      "crates/whatsapp-api/src/model/status_notification.rs"
+      "crates/whatsapp-api/src/model/status_notification.rs",
+      "crates/whatsapp-api/src/transport/inbox_events/status_preview/matcher.rs"
     ]
   },
   "status-preview-reader": {
@@ -107,6 +128,15 @@
     "rust_files": [
       "crates/whatsapp-api/src/transport/inbox_events/status_preview.rs",
       "crates/whatsapp-api/src/model/status_notification.rs"
+    ]
+  },
+  "status-preview-scheme": {
+    "class": "LX/1af;",
+    "file": "scheme.txt",
+    "method_filter": "A01",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/status_preview/matcher.rs"
     ]
   },
   "status-preview-type-map": {

@@ -1,0 +1,23 @@
+# class: LX/1af;
+# extends: Ljava/lang/Object;
+
+.method public A01(ZLL)  # .registers 8
+    # full signature: LX/1af;->A01(Ljava/lang/String;Ljava/lang/String;)Z
+    0000..0002  move-object  v5, v7
+    0002..0008  invoke-virtual  {v7}, Ljava/lang/String;->length()I
+    0008..000a  move-result  v7
+    000a..000c  const/4  v4, #0x0
+    000c..000e  const/4  v3, #0x1
+    000e..0010  move-object  v2, v6
+    0010..0012  move  v6, v4
+    0012..0018  invoke-virtual/range  {v2..v7}, Ljava/lang/String;->regionMatches(ZILjava/lang/String;II)Z
+    0018..001a  move-result  v0
+    001a..001e  if-eqz  v0, +0xc
+    001e..0022  const-string  v1, "://"
+    0022..0024  const/4  v0, #0x3
+    0024..002a  invoke-virtual  {v2, v7, v1, v4, v0}, Ljava/lang/String;->regionMatches(ILjava/lang/String;II)Z
+    002a..002c  move-result  v0
+    002c..0030  if-eqz  v0, +0x3
+    0030..0032  return  v3
+    0032..0034  return  v4
+.end method

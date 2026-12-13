@@ -19,6 +19,10 @@
     "bytes": 225,
     "sha256": "9920112e5119b6f62bc6b4705a61ddbe099dedc41fa62778e162fd1a691b6969"
   },
+  "bounds.txt": {
+    "bytes": 7070,
+    "sha256": "2f8c1407a83e85b92432302ce57aedc3675691f238bc672eab0bb0eb724470a1"
+  },
   "extended.txt": {
     "bytes": 7754,
     "sha256": "5fa1cd0839e50e194d5d029bc96a3fb3dda6baa9f420a04236f4067fcf3c2245"
@@ -39,6 +43,10 @@
     "bytes": 936,
     "sha256": "0ffb9ec70843df6f931e7bd5cacc5956304240e1536592d3d45d4330cf76fd76"
   },
+  "pairs.txt": {
+    "bytes": 3338,
+    "sha256": "2ee8be7e21b47dd085f4d0952102cb70db8f23aabb5ca38e3d7cc590feecc2fa"
+  },
   "patterns.txt": {
     "bytes": 19534,
     "sha256": "9a9e5ebdefa68fcc8050f5d88135277a6a7803a851591c7c0ed84bade66ae5e5"
@@ -51,9 +59,13 @@
     "bytes": 2910,
     "sha256": "c834bb2a1cf9c98726a4df79e4270f058c1f901e216e23a3c0e09cc68144f91c"
   },
+  "scheme.txt": {
+    "bytes": 920,
+    "sha256": "dd02f8ec55d3b464582801b3bf56cd7ec3f13ca89f838ae376204d85f21d5417"
+  },
   "targets.json": {
-    "bytes": 3617,
-    "sha256": "f3498458aef21f1642c0e134bd464c94c73e0a6dcba83cae4f36c62e50ac725f"
+    "bytes": 4572,
+    "sha256": "b50d9b5bb7751ebf6ba3c579d326af308ae3666d135c6135de9d35bad085c7cf"
   },
   "type-map.txt": {
     "bytes": 3521,

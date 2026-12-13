@@ -7398,7 +7398,7 @@
         "x-cli": "events",
         "x-transport": "Android incoming private status events",
         "x-live": false,
-        "description": "Optional message metadata fragment on an extended text status. Layout is independent of the matched link. Matched text is an inert sender claim limited to 4096 UTF-16 units."
+        "description": "Optional message metadata fragment on an extended text status. Layout is independent of the matched link. Matched text must occur in the body and match the HTTP or HTTPS candidate grammar within 4096 UTF-16 units. It remains an inert sender claim."
       },
       "LocationRequestContent": {
         "oneOf": [
