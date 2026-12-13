@@ -1915,7 +1915,7 @@
       "x-cli": null,
       "x-transport": ["library"],
       "x-live": false,
-      "description": "Project any_addition and removable option IDs from a retained poll, PollControlRules and excluded editor IDs. Returns None for an unavailable snapshot. No mutation or dispatch."
+      "description": "Project visible option IDs in Android order, separate sender-local pending IDs, any_addition and removable option IDs from a retained poll, PollControlRules and excluded editor IDs. Returns None for an unavailable snapshot. No mutation or dispatch."
     },
     {
       "symbol": "whatsapp_api::store::poll::PollChildRemoval::apply",

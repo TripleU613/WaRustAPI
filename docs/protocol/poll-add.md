@@ -704,7 +704,7 @@ account LID. In 16P.A0F at 00d4..0178 the loader uses contributor
 matches to build the set of owned option IDs.
 
 **Inferred Rust mapping.** PollControls::read projects a retained creation
-and matching checkpoint in stored order. The caller supplies runtime
+and matching checkpoint in Android loader order. The caller supplies runtime
 flags, state, clock and excluded IDs. New local proposals require the
 account LID. A phone number alone returns MissingContributor. Existing
 rows are unchanged, so older phone-keyed additions may lack an ownership
@@ -712,3 +712,23 @@ match. This read does not remove rows or send anything.
 
 **Unknown.** Live property values, exact rendering order and handling
 of unresolved foreign candidates outside the stored snapshot remain unverified.
+
+## Poll loader order
+
+**Confirmed for Android 2.26.43.72.** [16P.A0F](apk/2.26.43.72-poll-controls/load.txt)
+at 00d4..0148 partitions the output of [Eyh.A01](apk/2.26.43.72-poll-visible/visible.txt).
+An unresolved contributor option becomes a separate candidate for the local
+sender and disappears for another sender. Neither contributes to the loaded
+option count. Originals keep their order. The [sort methods](apk/2.26.43.72-poll-visible/targets.json)
+show Eyh selecting FgZ cases 44 and 45. Fez case 32 compares F1C.A06 then
+F1C.A02 ascending with null first. The [column writer](apk/2.26.43.72-poll-incoming/insert-option.txt)
+identifies A02 as option_sha256. [18c.A00](apk/2.26.43.72-poll-image-votes/digest.txt)
+uses padded Base64 without wrapping. The comparator therefore uses encoded text.
+07Z.A15 appends sorted additions to originals.
+
+**Inferred.** PollControls projects visible and pending IDs without modifying
+storage. It uses the current contributor LID mapping for sender locality and
+encodes the retained digest for sorting. Exclusions affect removable IDs only.
+
+**Unknown.** Android alias resolution for older phone-keyed pending rows and
+subsequent screen-specific ordering have no live comparison.

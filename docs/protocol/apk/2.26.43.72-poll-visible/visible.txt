@@ -1,0 +1,45 @@
+# APK-derived structural disassembly: LX/Eyh;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A01(LL) flags=0x11 registers=12
+  # full signature: LX/Eyh;->A01(LX/F1C;)LX/FsM;
+  0000..0002 op=12 const/4 v9, #0x0
+  0002..0008 op=71 invoke-static {v11, v9}, LX/00l;->A09(Ljava/lang/Object;I)V
+  0008..000c op=54 iget-object v1, v11, LX/F1C;->A07:Ljava/lang/Long;
+  000c..0010 op=38 if-eqz v1, +0x40
+  0010..0014 op=54 iget-object v0, v11, LX/F1C;->A06:Ljava/lang/Long;
+  0014..0018 op=39 if-nez v0, +0x3c
+  0018..001c op=54 iget-object v0, v10, LX/Eyh;->A00:LX/05a;
+  001c..0022 op=71 invoke-static {v0}, LX/2L8;->A14(LX/05a;)LX/0Wv;
+  0022..0024 op=0c move-result-object v3
+  0024..0028 op=1c const-class v2, Lcom/whatsapp/infra/core/jid/UserJid;
+  0028..002e op=6e invoke-virtual {v1}, Ljava/lang/Number;->longValue()J
+  002e..0030 op=0b move-result-wide v0
+  0030..0036 op=6e invoke-virtual {v3, v2, v0, v1}, LX/0Wv;->A0C(Ljava/lang/Class;J)Lcom/whatsapp/infra/core/jid/Jid;
+  0036..0038 op=0c move-result-object v1
+  0038..003c op=1f check-cast v1, LX/0DY;
+  003c..0040 op=54 iget-object v0, v10, LX/Eyh;->A01:LX/05a;
+  0040..0046 op=71 invoke-static {v0, v1}, LX/2LA;->A1Y(LX/05a;LX/0DY;)Z
+  0046..0048 op=0a move-result v0
+  0048..004c op=38 if-eqz v0, +0x1b
+  004c..0050 op=53 iget-wide v7, v11, LX/F1C;->A01:J
+  0050..0054 op=54 iget-object v5, v11, LX/F1C;->A04:Ljava/lang/String;
+  0054..005a op=71 invoke-static {v5}, LX/00l;->A05(Ljava/lang/Object;)V
+  005a..005e op=54 iget-object v6, v11, LX/F1C;->A02:Ljava/lang/String;
+  005e..0062 op=54 iget-object v4, v11, LX/F1C;->A05:Ljava/lang/Long;
+  0062..0064 op=12 const/4 v3, #0x0
+  0064..0068 op=62 sget-object v2, LX/02X;->A00:Ljava/lang/Integer;
+  0068..006c op=22 new-instance v1, LX/Emx;
+  006c..0072 op=76 invoke-direct/range {v1..v9}, LX/Emx;-><init>(Ljava/lang/Integer;Ljava/lang/Long;Ljava/lang/Long;Ljava/lang/String;Ljava/lang/String;JZ)V
+  0072..0076 op=22 new-instance v0, LX/FZs;
+  0076..007c op=70 invoke-direct {v0, v1}, LX/FZs;-><init>(LX/Emx;)V
+  007c..007e op=11 return-object v0
+  007e..0082 op=1a const-string v0, "PollOptionCandidateClassifier/classify unresolved option is not sender-local"
+  0082..0088 op=71 invoke-static {v0}, Lcom/whatsapp/infra/logging/Log;->e(Ljava/lang/String;)V
+  0088..008a op=12 const/4 v0, #0x0
+  008a..008c op=11 return-object v0
+  008c..0090 op=62 sget-object v0, LX/FZt;->A00:LX/FZt;
+  0090..0092 op=11 return-object v0
+.end method

@@ -39,6 +39,10 @@ pub struct PollControlRules {
 /// Local eligibility only. No edits or revocations are dispatched.
 #[derive(PartialEq, Eq)]
 pub struct PollControls {
+    /// 16P.A0F loaded option IDs before editor exclusions.
+    pub visible: Vec<i64>,
+    /// Eyh.A01 sender-local unresolved proposals, separate from loaded options.
+    pub pending: Vec<i64>,
     /// Eeb.A01 over all loaded options, before filtering the editor rows.
     pub any_addition: bool,
     /// Existing option IDs whose DGm.A03 control is enabled.
@@ -122,14 +126,41 @@ impl PollControls {
         rules: PollControlRules,
         excluded: &[i64],
     ) -> Self {
+        // 16P.A0F 00d4..0148 partitions before computing ownership or counts.
+        let mut rows = Vec::new();
+        let mut additions = Vec::new();
+        let mut pending = Vec::new();
+        for row in &checkpoint.rows {
+            match row.source {
+                PollOptionSource::Original => rows.push(row),
+                PollOptionSource::Pending => {
+                    if contributor.is_some() && row.contributor == contributor {
+                        pending.push(row.id);
+                    }
+                }
+                PollOptionSource::Added(time) => {
+                    // Eyh.<clinit>, FgZ.invoke 44/45: F1C.A06 then A02.
+                    // 18c.A00 stores the computed label digest as NO_WRAP Base64.
+                    let hash = row
+                        .digest
+                        .as_ref()
+                        .map(|bytes| crate::registration::token::standard_base64_padded(bytes));
+                    additions.push((time, hash, row));
+                }
+            }
+        }
+        additions.sort_by(|a, b| a.0.cmp(&b.0).then_with(|| a.1.cmp(&b.1)));
+        rows.extend(additions.into_iter().map(|(_, _, row)| row));
         let mut result = Self {
+            visible: rows.iter().map(|r| r.id).collect(),
+            pending,
             any_addition: false,
             removable: Vec::new(),
         };
         if rules.excluded_chat || poll.end_time_ms.is_some_and(|end| end <= rules.now_ms) {
             return result;
         }
-        let rows = &checkpoint.rows;
+
         // DGm.A03 00ae..011e subtracts both exclusion sets before the size test.
         let enough =
             rules.allow_below_two || rows.iter().filter(|r| !excluded.contains(&r.id)).count() > 2;
@@ -155,7 +186,7 @@ impl PollControls {
                 continue;
             }
             // Eeb.A01 counts the full list, then skips original rows.
-            result.any_addition |= !original && rules.state == 0 && rows.len() > 2;
+            result.any_addition |= !original && rules.state == 0 && result.visible.len() > 2;
             // DGm.A03 0190..01d8, 0Cf.A0q uses Kotlin whitespace.
             if enough
                 && !excluded.contains(&row.id)
@@ -238,4 +269,33 @@ fn poll_controls_protect_answer_and_count_visible_rows() {
     ] {
         assert!(visible(off, &[]).is_empty());
     }
+
+    // 0xfc starts with '/' in Base64 and sorts before 0x00 ('A').
+    let mut checkpoint = checkpoint;
+    for (id, time, byte) in [(31, 7, 0), (32, 7, 252), (33, 6, 0), (34, 7, 0)] {
+        checkpoint.rows.push(super::Row {
+            id,
+            child: Some(id),
+            contributor: Some(9),
+            digest: Some([byte; 32]),
+            name: Some(id.to_string()),
+            hash: None,
+            source: PollOptionSource::Added(time),
+            stanza_id: None,
+        });
+    }
+    let view = PollControls::project(
+        &checkpoint,
+        &poll,
+        true,
+        None,
+        PollControlRules {
+            creator_addition: true,
+            ..rules
+        },
+        &[32],
+    );
+    assert_eq!(&view.visible[3..], &[33, 32, 31, 34]);
+    assert_eq!(view.removable, [a, c, 33, 31, 34]);
+    assert!(view.any_addition);
 }

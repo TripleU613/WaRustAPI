@@ -1514,6 +1514,31 @@ mod tests {
         );
         assert_eq!(row.option.stanza_id, Some("LOCAL"));
         assert_eq!(row.option.name, Some("C"));
+        use crate::store::poll::{PollControlRules, PollControls};
+        let controls = |db: &ProtocolStore, excluded: &[i64]| {
+            db.read(|tx| {
+                PollControls::read(
+                    tx,
+                    &header,
+                    PollControlRules {
+                        participant_addition: true,
+                        now_ms: 123,
+                        ..Default::default()
+                    },
+                    excluded,
+                )
+            })
+            .unwrap()
+            .unwrap()
+        };
+        let pending = controls(&db, &[]);
+        assert_eq!(pending.visible.len(), 2);
+        assert_eq!(pending.pending, [14]);
+        assert!(!pending.any_addition);
+        assert!(pending.removable.is_empty());
+        identity(&db, "67891@lid");
+        assert!(controls(&db, &[]).pending.is_empty());
+        identity(&db, "67890@lid");
         assert_eq!(row.child, Some(3));
         assert_eq!(page.events.len(), 1);
         let SyncEvent::NewMessage(child) = &page.events[0].event else {
@@ -1585,30 +1610,15 @@ mod tests {
         })
         .unwrap();
         assert_eq!(names, ["A", "B", "C"]);
-        use crate::store::poll::{PollControlRules, PollControls};
-        let controls = |excluded: &[i64]| {
-            db.read(|tx| {
-                PollControls::read(
-                    tx,
-                    &header,
-                    PollControlRules {
-                        participant_addition: true,
-                        now_ms: 123,
-                        ..Default::default()
-                    },
-                    excluded,
-                )
-            })
-            .unwrap()
-            .unwrap()
-        };
-        assert!(controls(&[]).any_addition);
-        assert_eq!(controls(&[]).removable, [14]);
-        assert!(controls(&[14]).any_addition);
-        assert!(controls(&[14]).removable.is_empty());
+        assert!(controls(&db, &[]).pending.is_empty());
+        assert_eq!(controls(&db, &[]).visible.last(), Some(&14));
+        assert!(controls(&db, &[]).any_addition);
+        assert_eq!(controls(&db, &[]).removable, [14]);
+        assert!(controls(&db, &[14]).any_addition);
+        assert!(controls(&db, &[14]).removable.is_empty());
         identity(&db, "67891@lid");
-        assert!(!controls(&[]).any_addition);
-        assert!(controls(&[]).removable.is_empty());
+        assert!(!controls(&db, &[]).any_addition);
+        assert!(controls(&db, &[]).removable.is_empty());
         identity(&db, "67890@lid");
 
         assert_eq!(save(&db, "REJECT", "D"), Saved(EventCursor(3)));

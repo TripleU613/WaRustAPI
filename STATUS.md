@@ -1,3 +1,5 @@
+**Poll loader (2026-12-13, offline).** Pending additions no longer enable removal. PollControls separates local proposals and sorts resolved options by time and encoded digest. [Evidence](docs/protocol/poll-add.md#poll-loader-order)
+
 **Poll editing controls (2026-12-13, offline).** PollControls::read reports removable rows. New local additions require the account LID. [Android rules and legacy rows](docs/protocol/poll-add.md#poll-option-controls)
 
 **Personal quiz feedback (2026-12-13, offline).** QuizFeedback::read projects the Android hidden and four revealed option states from a retained quiz and the account’s ballot. [Evidence and limits](docs/protocol/android-polls.md#personal-quiz-feedback)

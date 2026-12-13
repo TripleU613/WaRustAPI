@@ -1,0 +1,68 @@
+{
+  "combine": {
+    "class": "LX/07Z;",
+    "file": "combine.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A15",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/store/poll/controls.rs"
+    ]
+  },
+  "compare": {
+    "class": "LX/Fez;",
+    "file": "compare.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "compare",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/store/poll/controls.rs"
+    ]
+  },
+  "keys": {
+    "class": "LX/Eyh;",
+    "file": "keys.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "<clinit>",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/store/poll/controls.rs"
+    ]
+  },
+  "nullable": {
+    "class": "LX/1lN;",
+    "file": "nullable.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A00",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/store/poll/controls.rs"
+    ]
+  },
+  "selectors": {
+    "class": "LX/FgZ;",
+    "file": "selectors.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "invoke",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/store/poll/controls.rs"
+    ]
+  },
+  "visible": {
+    "class": "LX/Eyh;",
+    "file": "visible.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A01",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/store/poll/controls.rs"
+    ]
+  }
+}
