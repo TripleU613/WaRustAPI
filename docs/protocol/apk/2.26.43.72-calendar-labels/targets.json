@@ -1,0 +1,119 @@
+{
+  "append": {
+    "class": "LX/1Xl;",
+    "file": "append.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0v",
+    "method_shorty": "LLLL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/calendar/label.rs"
+    ]
+  },
+  "builder": {
+    "class": "LX/3q3;",
+    "file": "builder.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0i",
+    "method_shorty": "LL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/calendar/label.rs"
+    ]
+  },
+  "codes": {
+    "class": "LX/02X;",
+    "file": "codes.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "<clinit>",
+    "method_shorty": "V",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/calendar/label.rs"
+    ]
+  },
+  "format": {
+    "class": "LX/1ac;",
+    "file": "format.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A00",
+    "method_shorty": "LLLLLLL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/calendar/label.rs"
+    ]
+  },
+  "init": {
+    "class": "LX/1Xl;",
+    "file": "init.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A16",
+    "method_shorty": "LL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/calendar/label.rs"
+    ]
+  },
+  "prefix": {
+    "class": "LX/CMU;",
+    "file": "prefix.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A02",
+    "method_shorty": "LLLLZ",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/calendar/label.rs"
+    ]
+  },
+  "shorten": {
+    "class": "LX/CMU;",
+    "file": "shorten.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A01",
+    "method_shorty": "LL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/calendar/label.rs"
+    ]
+  },
+  "suffix": {
+    "class": "LX/1Xl;",
+    "file": "suffix.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0z",
+    "method_shorty": "LLL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/calendar/label.rs"
+    ]
+  },
+  "units": {
+    "class": "LX/0Zn;",
+    "file": "units.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "<clinit>",
+    "method_shorty": "V",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/calendar/label.rs"
+    ]
+  }
+}

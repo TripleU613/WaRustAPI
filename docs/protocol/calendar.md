@@ -323,3 +323,31 @@ either fire preview. Omit `incoming` for a local event.
 The optional builder result only appears if the helper runs. A ready result
 describes the supplied inputs. **Unknown on device.** Actual localized body
 formatting, OS acceptance and display remain unverified.
+
+### Default English notification labels
+
+**Confirmed in Android 2.26.43.72.** [LX/8bn.A00](apk/2.26.43.72-calendar-notifications/display.txt)
+and [LX/8bm.A00](apk/2.26.43.72-calendar-display/reminder_display.txt) call
+[LX/1ac.A00](apk/2.26.43.72-calendar-labels/format.txt) with
+[LX/02X](apk/2.26.43.72-calendar-labels/codes.txt) values 7 and 9 respectively.
+The start branch uses resource 0x7f121ab5. The reminder branch compares the
+offset to one day converted to seconds, using [LX/0Zn](apk/2.26.43.72-calendar-labels/units.txt)
+A02 and A08. Equality selects 0x7f121a77. Other positive offsets select
+0x7f121a7e. The time argument uses the event start, formatted as `h:mma`.
+Check the three default resources with `aapt2 dump resources` on this build.
+
+With the notification caller's zero presentation mode, the formatter titlecases
+the first Java char, then [LX/CMU.A01](apk/2.26.43.72-calendar-labels/shorten.txt)
+shortens text over 1,024 UTF-16 units to 1,020 units followed by an ellipsis.
+[LX/CMU.A02](apk/2.26.43.72-calendar-labels/prefix.txt) prefixes 🗓 and a space.
+The result can thus occupy 1,027 units at the exact boundary. The separate
+5,120-unit builder limit still applies to supplied preformatted strings.
+
+For either fire preview, replace `display.content.body` with an object like
+`{"event_name":"Workshop","utc_offset_minutes":330}`. Supply the effective
+offset at the event start. The resulting `builder.label` reports the resource
+ID and any early truncation or split surrogate. The CLI omits the label text.
+
+**Unknown on device.** Default English resources are the only localized
+templates implemented here. The preview does not resolve a device time zone
+or guarantee identical Unicode casing across Android and Rust versions.

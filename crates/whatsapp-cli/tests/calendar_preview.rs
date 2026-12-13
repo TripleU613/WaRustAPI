@@ -391,3 +391,34 @@ fn notification_builder_guards_and_utf16_limits_are_redacted() {
         assert!(preview(input)["display"].get("builder").is_none());
     }
 }
+
+#[test]
+fn event_label_uses_earlier_limit_and_one_day_resource() {
+    let mut input = json!({"kind":"start_fire","start_ms":10000,"now_ms":10000,"canceled":false,"muted":false,"archived":false,
+        "display":{"sdk_int":26,"channel_capable":true,"channel_present":true,"content":{"record_present":true,"title":"Team","body":{"event_name":"x".repeat(1012),"utc_offset_minutes":0}}}});
+    let at_limit = preview(input.clone());
+    let builder = &at_limit["display"]["builder"];
+    assert_eq!(builder["label"]["shortened"], false);
+    assert_eq!(builder["body"]["kept_utf16"], 1027);
+    input["display"]["content"]["body"]["event_name"] = json!("x".repeat(1019) + "🚲private");
+    let cut = preview(input.clone());
+    let builder = &cut["display"]["builder"];
+    assert_eq!(
+        builder["label"],
+        json!({"resource_id":"0x7f121ab5","shortened":true,"split_surrogate":true})
+    );
+    assert_eq!(builder["body"]["kept_utf16"], 1024);
+    assert!(!cut.to_string().contains("private"));
+    for (offset, id) in [
+        (86399, "0x7f121a7e"),
+        (86400, "0x7f121a77"),
+        (86401, "0x7f121a7e"),
+    ] {
+        let event = json!({"start_ms":100000000,"has_reminder":true,"offset_sec":offset});
+        let now = 100000000 - offset * 1000;
+        let result = preview(
+            json!({"kind":"reminder_fire","event":event,"now_ms":now,"start_check_ms":now,"canceled":false,"muted":false,"archived":false,"display":input["display"]}),
+        );
+        assert_eq!(result["display"]["builder"]["label"]["resource_id"], id);
+    }
+}

@@ -6,13 +6,13 @@ This measures traceability. A link alone cannot establish implementation, test c
 
 | Directory | Linked | Files linked | Bundle | REA | Unlinked |
 |---|---|---:|---:|---:|---:|
-| **All** | `███████···` 70% | 210/296 | 202 | 17 | 86 |
+| **All** | `███████···` 71% | 211/297 | 203 | 17 | 86 |
 | binary | `████████··` 80% | 4/5 | 4 | 0 | 1 |
 | fingerprint | `··········` 0% | 0/1 | 0 | 0 | 1 |
 | fingerprint/qr | `··········` 0% | 0/2 | 0 | 0 | 2 |
 | model | `█████·····` 59% | 13/22 | 13 | 0 | 9 |
 | model/album | `██████████` 100% | 4/4 | 4 | 0 | 0 |
-| model/calendar | `██████████` 100% | 1/1 | 1 | 0 | 0 |
+| model/calendar | `██████████` 100% | 2/2 | 2 | 0 | 0 |
 | model/call_log | `██████████` 100% | 2/2 | 2 | 0 | 0 |
 | model/poll_results | `██████████` 100% | 6/6 | 6 | 0 | 0 |
 | model/poll_results/emoji | `··········` 0% | 0/1 | 0 | 0 | 1 |

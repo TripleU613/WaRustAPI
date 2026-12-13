@@ -1,0 +1,71 @@
+# APK-derived structural disassembly: LX/0Zn;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method <clinit>(V) flags=0x10009 registers=10
+  # full signature: LX/0Zn;-><clinit>()V
+  0000..0002 op=12 const/4 v2, #0x0
+  0002..0006 op=62 sget-object v1, Ljava/util/concurrent/TimeUnit;->NANOSECONDS:Ljava/util/concurrent/TimeUnit;
+  0006..000a op=1a const-string v0, "NANOSECONDS"
+  000a..000e op=22 new-instance v9, LX/0Zn;
+  000e..0014 op=70 invoke-direct {v9, v0, v1, v2}, LX/0Zn;-><init>(Ljava/lang/String;Ljava/util/concurrent/TimeUnit;I)V
+  0014..0018 op=69 sput-object v9, LX/0Zn;->A07:LX/0Zn;
+  0018..001a op=12 const/4 v2, #0x1
+  001a..001e op=62 sget-object v1, Ljava/util/concurrent/TimeUnit;->MICROSECONDS:Ljava/util/concurrent/TimeUnit;
+  001e..0022 op=1a const-string v0, "MICROSECONDS"
+  0022..0026 op=22 new-instance v8, LX/0Zn;
+  0026..002c op=70 invoke-direct {v8, v0, v1, v2}, LX/0Zn;-><init>(Ljava/lang/String;Ljava/util/concurrent/TimeUnit;I)V
+  002c..0030 op=69 sput-object v8, LX/0Zn;->A04:LX/0Zn;
+  0030..0032 op=12 const/4 v2, #0x2
+  0032..0036 op=62 sget-object v1, Ljava/util/concurrent/TimeUnit;->MILLISECONDS:Ljava/util/concurrent/TimeUnit;
+  0036..003a op=1a const-string v0, "MILLISECONDS"
+  003a..003e op=22 new-instance v7, LX/0Zn;
+  003e..0044 op=70 invoke-direct {v7, v0, v1, v2}, LX/0Zn;-><init>(Ljava/lang/String;Ljava/util/concurrent/TimeUnit;I)V
+  0044..0048 op=69 sput-object v7, LX/0Zn;->A05:LX/0Zn;
+  0048..004a op=12 const/4 v2, #0x3
+  004a..004e op=62 sget-object v1, Ljava/util/concurrent/TimeUnit;->SECONDS:Ljava/util/concurrent/TimeUnit;
+  004e..0052 op=1a const-string v0, "SECONDS"
+  0052..0056 op=22 new-instance v6, LX/0Zn;
+  0056..005c op=70 invoke-direct {v6, v0, v1, v2}, LX/0Zn;-><init>(Ljava/lang/String;Ljava/util/concurrent/TimeUnit;I)V
+  005c..0060 op=69 sput-object v6, LX/0Zn;->A08:LX/0Zn;
+  0060..0062 op=12 const/4 v2, #0x4
+  0062..0066 op=62 sget-object v1, Ljava/util/concurrent/TimeUnit;->MINUTES:Ljava/util/concurrent/TimeUnit;
+  0066..006a op=1a const-string v0, "MINUTES"
+  006a..006e op=22 new-instance v5, LX/0Zn;
+  006e..0074 op=70 invoke-direct {v5, v0, v1, v2}, LX/0Zn;-><init>(Ljava/lang/String;Ljava/util/concurrent/TimeUnit;I)V
+  0074..0078 op=69 sput-object v5, LX/0Zn;->A06:LX/0Zn;
+  0078..007a op=12 const/4 v2, #0x5
+  007a..007e op=62 sget-object v1, Ljava/util/concurrent/TimeUnit;->HOURS:Ljava/util/concurrent/TimeUnit;
+  007e..0082 op=1a const-string v0, "HOURS"
+  0082..0086 op=22 new-instance v4, LX/0Zn;
+  0086..008c op=70 invoke-direct {v4, v0, v1, v2}, LX/0Zn;-><init>(Ljava/lang/String;Ljava/util/concurrent/TimeUnit;I)V
+  008c..0090 op=69 sput-object v4, LX/0Zn;->A03:LX/0Zn;
+  0090..0092 op=12 const/4 v3, #0x6
+  0092..0096 op=62 sget-object v1, Ljava/util/concurrent/TimeUnit;->DAYS:Ljava/util/concurrent/TimeUnit;
+  0096..009a op=1a const-string v0, "DAYS"
+  009a..009e op=22 new-instance v2, LX/0Zn;
+  009e..00a4 op=70 invoke-direct {v2, v0, v1, v3}, LX/0Zn;-><init>(Ljava/lang/String;Ljava/util/concurrent/TimeUnit;I)V
+  00a4..00a8 op=69 sput-object v2, LX/0Zn;->A02:LX/0Zn;
+  00a8..00aa op=12 const/4 v0, #0x7
+  00aa..00ae op=23 new-array v1, v0, [LX/0Zn;
+  00ae..00b0 op=12 const/4 v0, #0x0
+  00b0..00b4 op=4d aput-object v9, v1, v0
+  00b4..00b6 op=12 const/4 v0, #0x1
+  00b6..00ba op=4d aput-object v8, v1, v0
+  00ba..00bc op=12 const/4 v0, #0x2
+  00bc..00c0 op=4d aput-object v7, v1, v0
+  00c0..00c2 op=12 const/4 v0, #0x3
+  00c2..00c6 op=4d aput-object v6, v1, v0
+  00c6..00c8 op=12 const/4 v0, #0x4
+  00c8..00cc op=4d aput-object v5, v1, v0
+  00cc..00ce op=12 const/4 v0, #0x5
+  00ce..00d2 op=4d aput-object v4, v1, v0
+  00d2..00d6 op=4d aput-object v2, v1, v3
+  00d6..00da op=69 sput-object v1, LX/0Zn;->A01:[LX/0Zn;
+  00da..00e0 op=71 invoke-static {v1}, LX/068;->A00([Ljava/lang/Enum;)LX/06C;
+  00e0..00e2 op=0c move-result-object v0
+  00e2..00e6 op=69 sput-object v0, LX/0Zn;->A00:LX/06B;
+  00e6..00e8 op=0e return-void
+  # exception table: 0 try range(s)
+.end method

@@ -313,7 +313,7 @@ pub struct Display {
 pub(super) fn display(
     decision: &Decision,
     context: Option<&DisplayContext>,
-    kind: NotificationKind,
+    kind: NotificationKind<'_>,
 ) -> Option<Display> {
     if !matches!(decision, Decision::Continue) {
         return None;
@@ -342,9 +342,9 @@ pub(super) fn display(
     })
 }
 
-pub(super) enum NotificationKind {
+pub(super) enum NotificationKind<'a> {
     Start,
-    Reminder,
+    Reminder(&'a Reminder),
 }
 
 #[derive(Deserialize)]
@@ -352,7 +352,7 @@ pub(super) enum NotificationKind {
 struct Content {
     record_present: bool,
     title: Option<String>,
-    body: Option<String>,
+    body: Option<super::label::Body>,
 }
 impl std::fmt::Debug for Content {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
@@ -370,6 +370,8 @@ enum Builder {
         notification_id: u16,
         title: TextLimit,
         body: Option<TextLimit>,
+        #[serde(skip_serializing_if = "Option::is_none")]
+        label: Option<super::label::Label>,
     },
 }
 #[derive(Debug, Serialize)]
@@ -391,7 +393,7 @@ fn text_limit(value: &str) -> TextLimit {
     }
 }
 impl Content {
-    fn build(&self, kind: NotificationKind) -> Builder {
+    fn build(&self, kind: NotificationKind<'_>) -> Builder {
         // LX/8bn.A00 and LX/8bm.A00 return at 0014 and 0020 for nulls.
         if !self.record_present {
             return Builder::MissingRecord;
@@ -400,15 +402,33 @@ impl Content {
             return Builder::MissingTitle;
         };
         // A0L at 009c and final LX/12Q.Bhc argument at 0168 or 016e.
-        let (category, notification_id) = match kind {
-            NotificationKind::Start => ("event", 0x54),
-            NotificationKind::Reminder => ("reminder", 0x87),
+        let (category, notification_id, timing) = match kind {
+            NotificationKind::Start => ("event", 0x54, None),
+            NotificationKind::Reminder(event) => {
+                ("reminder", 0x87, Some((event.start_ms, event.offset_sec)))
+            }
+        };
+        let (body, label) = match &self.body {
+            None => (None, None),
+            Some(super::label::Body::Formatted(text)) => (Some(text_limit(text)), None),
+            Some(super::label::Body::Event(event)) => {
+                let (units, label) = event.render(timing);
+                (
+                    Some(TextLimit {
+                        kept_utf16: units.len(),
+                        truncated: false,
+                        split_surrogate: false,
+                    }),
+                    Some(label),
+                )
+            }
         };
         Builder::Ready {
             category,
             notification_id,
             title: text_limit(title),
-            body: self.body.as_deref().map(text_limit),
+            body,
+            label,
         }
     }
 }

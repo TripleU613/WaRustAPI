@@ -1,3 +1,5 @@
+**Calendar labels (2026-12-13, offline).** [Default English notification formatting](docs/protocol/calendar.md#default-english-notification-labels) selects start or reminder resources and applies the earlier UTF-16 limit. Other locales and device rendering remain open.
+
 **Calendar notification builder (2026-12-13, offline).** [Builder checks](docs/protocol/calendar.md#calendar-notification-builder) distinguish missing labels, limit title and body independently in UTF-16 and report the start or reminder ID. Device rendering remains unverified.
 
 **Calendar notification channels (2026-12-13, offline).** [Display decisions](docs/protocol/calendar.md#notification-channel-and-current-attendance) use the supplied SDK, chat settings and current RSVP for both alarms. OS delivery remains unverified.

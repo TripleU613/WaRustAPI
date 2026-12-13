@@ -1,4 +1,5 @@
 //! Private Android event snapshots and invitations.
+mod label;
 mod reminder;
 use super::message::{Degrees, LocationThumbnail};
 pub use reminder::{
@@ -363,7 +364,7 @@ impl CalendarPreview {
                     display: reminder::display(
                         &decision,
                         display.as_ref(),
-                        reminder::NotificationKind::Reminder,
+                        reminder::NotificationKind::Reminder(event),
                     ),
                     decision,
                 }

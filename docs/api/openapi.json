@@ -3166,9 +3166,30 @@
             ]
           },
           "body": {
-            "type": [
-              "string",
-              "null"
+            "oneOf": [
+              {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "event_name",
+                  "utc_offset_minutes"
+                ],
+                "properties": {
+                  "event_name": {
+                    "type": "string"
+                  },
+                  "utc_offset_minutes": {
+                    "type": "integer",
+                    "format": "int32"
+                  }
+                }
+              }
             ]
           }
         }
@@ -3258,6 +3279,31 @@
                     "type": "null"
                   }
                 ]
+              },
+              "label": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "resource_id",
+                  "shortened",
+                  "split_surrogate"
+                ],
+                "properties": {
+                  "resource_id": {
+                    "type": "string",
+                    "enum": [
+                      "0x7f121ab5",
+                      "0x7f121a77",
+                      "0x7f121a7e"
+                    ]
+                  },
+                  "shortened": {
+                    "type": "boolean"
+                  },
+                  "split_surrogate": {
+                    "type": "boolean"
+                  }
+                }
               }
             }
           },
@@ -3296,6 +3342,31 @@
                     "type": "null"
                   }
                 ]
+              },
+              "label": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "resource_id",
+                  "shortened",
+                  "split_surrogate"
+                ],
+                "properties": {
+                  "resource_id": {
+                    "type": "string",
+                    "enum": [
+                      "0x7f121ab5",
+                      "0x7f121a77",
+                      "0x7f121a7e"
+                    ]
+                  },
+                  "shortened": {
+                    "type": "boolean"
+                  },
+                  "split_surrogate": {
+                    "type": "boolean"
+                  }
+                }
               }
             }
           }
@@ -26855,7 +26926,7 @@
           "Messages"
         ],
         "summary": "Preview Android calendar text checks, start alarms, reminder decisions or invitation status offline",
-        "description": "CLI only. JSON stdin up to 8 MiB. Supply signed UTF-16 limits for name and details, or feature level and parser context. Text checks return the first failure number or null. A disabled invitation feature returns null for displayed. No links are opened or messages sent. Reminder scheduling assumes caller eligibility. Alarm processing uses now_ms for the grace check and start_check_ms for the second reading. Continue means further checks remain. Neither preview sets alarms or posts notifications. For reminder_change use incoming only for received events. Supply the first matching RSVP and property 0x520d as include_unknown. eligible_state represents 7M3.A03 equal to 02X.A00. The previous cancellation request precedes the new decision. Removal returns null for decision. For start_change, now_ms controls the event elapsed check. The shared change snapshot retains reminder fields but start scheduling ignores them. A schedule decision indicates a call to the alarm manager only. For start_fire, the absolute Java long difference between start_ms and now_ms must be at most eleven minutes. Continue leaves display checks pending. For start_fire and reminder_fire, optional display supplies the current Android SDK, channel settings and a fresh attendance response. Omit incoming for a locally authored event. Only a continue decision with settings includes display. The channel field identifies the argument source and invoke_display indicates a call to the display helper. Optional display.content contains resolved record presence, title and formatted body. If the display helper runs, builder reports missing inputs or the category, notification ID and retained UTF-16 lengths. No text or event identifier is returned.",
+        "description": "CLI only. JSON stdin up to 8 MiB. Supply signed UTF-16 limits for name and details, or feature level and parser context. Text checks return the first failure number or null. A disabled invitation feature returns null for displayed. No links are opened or messages sent. Reminder scheduling assumes caller eligibility. Alarm processing uses now_ms for the grace check and start_check_ms for the second reading. Continue means further checks remain. Neither preview sets alarms or posts notifications. For reminder_change use incoming only for received events. Supply the first matching RSVP and property 0x520d as include_unknown. eligible_state represents 7M3.A03 equal to 02X.A00. The previous cancellation request precedes the new decision. Removal returns null for decision. For start_change, now_ms controls the event elapsed check. The shared change snapshot retains reminder fields but start scheduling ignores them. A schedule decision indicates a call to the alarm manager only. For start_fire, the absolute Java long difference between start_ms and now_ms must be at most eleven minutes. Continue leaves display checks pending. For start_fire and reminder_fire, optional display supplies the current Android SDK, channel settings and a fresh attendance response. Omit incoming for a locally authored event. Only a continue decision with settings includes display. The channel field identifies the argument source and invoke_display indicates a call to the display helper. Optional display.content contains resolved record presence, title and formatted body. If the display helper runs, builder reports missing inputs or the category, notification ID and retained UTF-16 lengths. No text or event identifier is returned. Alternatively pass body as an event_name and utc_offset_minutes object. Default English formatting applies the earlier 1024-unit limit and includes label metadata. Supply the effective UTC offset at the event start.",
         "operationId": "calendarPreview",
         "x-library": [
           "whatsapp_cli::calendar_preview::run",
