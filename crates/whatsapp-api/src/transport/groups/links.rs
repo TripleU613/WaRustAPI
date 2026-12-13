@@ -283,6 +283,13 @@ fn admin_notice(tx: &mut WriteTx<'_>, group: &Jid, node: &Node, event: &Node) ->
     if !visible {
         return Ok(false);
     }
+    if let Some(parent) = row.linked_parent.as_deref()
+        && super::community::valid(parent)
+        && parent != name
+        && super::lifecycle::affects_self(tx, &users)?
+    {
+        update_parent_admin_state(tx, parent, &name, promoted)?;
+    }
     let timestamp = notice_time(tx, seconds)?;
     tx.append_event(SyncEvent::CommunityAdminNotice(CommunityAdminNotice {
         group: GroupId::from_jid(group)?,
@@ -293,4 +300,85 @@ fn admin_notice(tx: &mut WriteTx<'_>, group: &Jid, node: &Node, event: &Node) ->
         users,
     }))?;
     Ok(true)
+}
+
+fn update_parent_admin_state(
+    tx: &mut WriteTx<'_>,
+    parent: &str,
+    child: &str,
+    promoted: bool,
+) -> Result<()> {
+    let k = key(parent);
+    let Some(mut row) = tx.get_json::<GroupSnapshot>(Table::Checkpoints, k.as_bytes(), 1)? else {
+        return Ok(());
+    };
+    if row.jid != parent || row.group_type != Some(GroupType::Parent) || row.deactivation.is_some()
+    {
+        return Ok(());
+    }
+    if promoted {
+        // 0w9.A09 0cd8 passes false to 0jY.A0U. 3eO.run case 28
+        // persists has_new_community_admin_dialog_been_acknowledged.
+        if row.admin_dialog_acknowledged == Some(false) && row.suggested_groups_hint.is_none() {
+            return Ok(());
+        }
+        row.admin_dialog_acknowledged = Some(false);
+        row.suggested_groups_hint = None;
+    } else {
+        // 8bR.run case 18 skips when 11T.A0u (0wE.A0o) is true.
+        if row
+            .settings
+            .is_none_or(|s| s.allow_non_admin_sub_group_creation)
+            || row.suggested_groups_hint.as_deref() == Some(child)
+        {
+            return Ok(());
+        }
+        row.suggested_groups_hint = Some(child.to_owned());
+    }
+    row.updated_at = Timestamp::now();
+    tx.put_json(Table::Checkpoints, k.as_bytes(), 1, &row)
+}
+
+/// Build the offline JSON MEX query for a still-linked self-demotion hint.
+/// Does not send, queue, consume the hint or change account state.
+pub fn suggested_groups_request(
+    store: &super::ProtocolStore,
+    parent: &Jid,
+    iq_id: &str,
+) -> Result<Option<Node>> {
+    parent.require_group_id()?;
+    store.read(|tx| {
+        let Some(row) = super::get_in(tx, parent)? else {
+            return Ok(None);
+        };
+        let Some(hint) = row.suggested_groups_hint.as_deref() else {
+            return Ok(None);
+        };
+        if row.jid != parent.to_string()
+            || row.group_type != Some(GroupType::Parent)
+            || row.deactivation.is_some()
+            || row
+                .settings
+                .is_none_or(|s| s.allow_non_admin_sub_group_creation)
+            || !super::community::valid(hint)
+            || hint == row.jid
+        {
+            return Ok(None);
+        }
+        let Some(child) = super::get_in(tx, &Jid::parse(hint)?)? else {
+            return Ok(None);
+        };
+        if child.jid != hint
+            || child.group_type != Some(GroupType::DefaultSubgroup)
+            || child.deactivation.is_some()
+            || child.linked_parent.as_deref() != Some(&row.jid)
+        {
+            return Ok(None);
+        }
+        // 2.26.43.72 GetSuggestedGroupsGraphQlHandler.A00 00a8..00f4
+        // and QuerySuggestedGroups.doc_id in persisted-ids.json.
+        super::super::mex::group_query(iq_id,"26012055225051917",serde_json::json!({
+            "group_input":{"group_id":row.jid,"sub_group_hint":hint,"query_context":"INTERACTIVE"}
+        })).map(Some)
+    })
 }

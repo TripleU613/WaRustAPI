@@ -1,0 +1,16 @@
+# APK-derived structural disassembly: Lcom/whatsapp/community/membersuggestedgroups/MemberSuggestedGroupsManager;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A05(VLL) flags=0x11 registers=6
+  # full signature: Lcom/whatsapp/community/membersuggestedgroups/MemberSuggestedGroupsManager;->A05(LX/1bc;LX/1bc;)V
+  0000..0004 op=54 iget-object v2, v3, Lcom/whatsapp/community/membersuggestedgroups/MemberSuggestedGroupsManager;->A0A:LX/0TR;
+  0004..0006 op=12 const/4 v1, #0x0
+  0006..000a op=13 const/16 v0, #0x30
+  000a..0010 op=71 invoke-static {v5, v3, v4, v1, v0}, LX/3k9;->A02(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;LX/0cf;I)LX/3k9;
+  0010..0012 op=0c move-result-object v0
+  0012..0018 op=71 invoke-static {v0, v2}, LX/2L7;->A1W(LX/0AW;LX/0TR;)V
+  0018..001a op=0e return-void
+  # exception table: 0 try range(s)
+.end method

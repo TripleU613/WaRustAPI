@@ -1,0 +1,145 @@
+{
+  "apply": {
+    "class": "Lcom/whatsapp/community/membersuggestedgroups/MemberSuggestedGroupsManager;",
+    "file": "apply.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A06",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/groups/links.rs",
+      "crates/whatsapp-api/src/transport/groups.rs"
+    ]
+  },
+  "creation-policy": {
+    "class": "LX/0wE;",
+    "file": "creation-policy.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0o",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/groups/links.rs",
+      "crates/whatsapp-api/src/transport/groups.rs"
+    ]
+  },
+  "creation-toggle": {
+    "class": "LX/Fch;",
+    "file": "creation-toggle.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "run",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/groups/links.rs",
+      "crates/whatsapp-api/src/transport/groups.rs"
+    ]
+  },
+  "demote-args": {
+    "class": "LX/8bR;",
+    "file": "demote-args.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "<init>",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/groups/links.rs",
+      "crates/whatsapp-api/src/transport/groups.rs"
+    ]
+  },
+  "dialog": {
+    "class": "LX/3eO;",
+    "file": "dialog.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "run",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/groups/links.rs",
+      "crates/whatsapp-api/src/transport/groups.rs"
+    ]
+  },
+  "dispatch": {
+    "class": "LX/3k9;",
+    "file": "dispatch.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "invokeSuspend",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/groups/links.rs",
+      "crates/whatsapp-api/src/transport/groups.rs"
+    ]
+  },
+  "fetch": {
+    "class": "Lcom/whatsapp/community/membersuggestedgroups/MemberSuggestedGroupsManager;",
+    "file": "fetch.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A00",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/groups/links.rs",
+      "crates/whatsapp-api/src/transport/groups.rs"
+    ]
+  },
+  "parent-lookup": {
+    "class": "LX/0ja;",
+    "file": "parent-lookup.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A02",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/groups/links.rs",
+      "crates/whatsapp-api/src/transport/groups.rs"
+    ]
+  },
+  "query": {
+    "class": "Lcom/whatsapp/community/membersuggestedgroups/MemberSuggestedGroupsManager;",
+    "file": "query.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A01",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/groups/links.rs",
+      "crates/whatsapp-api/src/transport/groups.rs"
+    ]
+  },
+  "schedule": {
+    "class": "Lcom/whatsapp/community/membersuggestedgroups/MemberSuggestedGroupsManager;",
+    "file": "schedule.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A05",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/groups/links.rs",
+      "crates/whatsapp-api/src/transport/groups.rs"
+    ]
+  },
+  "suggestions": {
+    "class": "Lcom/whatsapp/community/mex/GetSuggestedGroupsGraphQlHandler;",
+    "file": "suggestions.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A00",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/groups/links.rs",
+      "crates/whatsapp-api/src/transport/groups.rs"
+    ]
+  }
+}

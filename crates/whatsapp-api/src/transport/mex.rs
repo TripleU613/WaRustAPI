@@ -610,20 +610,6 @@ pub fn group_info_request(
     doc_id: &str,
     context: GroupQueryContext,
 ) -> Result<Node> {
-    if iq_id.is_empty() || iq_id.len() > 256 || iq_id.chars().any(char::is_control) {
-        return Err(Error::invalid(
-            "mex.iq_id",
-            "expected 1..256 bytes without control characters",
-        ));
-    }
-    // 9QZ.<init>(VLLLL)+005c..0076 checks 1..20 Java characters;
-    // requiring decimal ASCII here also prevents using the longer client ID.
-    if doc_id.is_empty() || doc_id.len() > 20 || !doc_id.bytes().all(|b| b.is_ascii_digit()) {
-        return Err(Error::invalid(
-            "mex.doc_id",
-            "expected 1..20 decimal ASCII digits",
-        ));
-    }
     // Reparse because Jid's fields are publicly editable. APK 0Xo.A02 receives
     // a typed group JID, never a user/device JID masquerading as group input.
     let group = Jid::parse(&group.to_string())?;
@@ -640,11 +626,29 @@ pub fn group_info_request(
     // 0Xo.A02 -> J8H.A02 -> GraphQlCallInput.A00/A01 recursively maps
     // the input object. Lai.<init>+003e..005a wraps it in queryId/variables;
     // 1xg.A1P invokes JSONObject.toString, not an encoded query or call name.
-    let body = serde_json::json!({
-        "queryId": doc_id,
-        "variables": {"input": {"group_jid": group.to_string(), "query_context": context.as_str()}}
-    })
-    .to_string();
+    group_query(
+        iq_id,
+        doc_id,
+        serde_json::json!({"input": {"group_jid": group.to_string(), "query_context": context.as_str()}}),
+    )
+}
+
+pub(super) fn group_query(iq_id: &str, doc_id: &str, variables: serde_json::Value) -> Result<Node> {
+    if iq_id.is_empty() || iq_id.len() > 256 || iq_id.chars().any(char::is_control) {
+        return Err(Error::invalid(
+            "mex.iq_id",
+            "expected 1..256 bytes without control characters",
+        ));
+    }
+    // 9QZ.<init>(VLLLL)+005c..0076 checks 1..20 Java characters;
+    // requiring decimal ASCII here also prevents using the longer client ID.
+    if doc_id.is_empty() || doc_id.len() > 20 || !doc_id.bytes().all(|b| b.is_ascii_digit()) {
+        return Err(Error::invalid(
+            "mex.doc_id",
+            "expected 1..20 decimal ASCII digits",
+        ));
+    }
+    let body = serde_json::json!({"queryId":doc_id,"variables":variables}).to_string();
     // Lai+0060..007a supplies doc_id to BpQ(selector 3). BpQ+004e..008e
     // places that ID, rather than a random telemetry value, in trace/flow_id.
     let trace = Node::new("trace").children(vec![Node::new("flow_id").text(doc_id)]);

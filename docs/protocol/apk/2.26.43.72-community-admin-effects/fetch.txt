@@ -1,0 +1,59 @@
+# APK-derived structural disassembly: Lcom/whatsapp/community/membersuggestedgroups/MemberSuggestedGroupsManager;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A00(LLLLL) flags=0x19 registers=10
+  # full signature: Lcom/whatsapp/community/membersuggestedgroups/MemberSuggestedGroupsManager;->A00(Lcom/whatsapp/community/membersuggestedgroups/MemberSuggestedGroupsManager;LX/1bc;LX/1bc;LX/0cf;)Ljava/lang/Object;
+  0000..0002 op=12 const/4 v5, #0x2
+  0002..0006 op=20 instance-of v0, v9, LX/3hm;
+  0006..000a op=38 if-eqz v0, +0x54
+  000a..000c op=07 move-object v4, v9
+  000c..0010 op=1f check-cast v4, LX/3hm;
+  0010..0014 op=52 iget v0, v4, LX/3hm;->$t:I
+  0014..0018 op=33 if-ne v0, v5, +0x4d
+  0018..001c op=52 iget v2, v4, LX/3hm;->A00:I
+  001c..0020 op=15 const/high16 v1, #0x80000000
+  0020..0024 op=95 and-int v0, v2, v1
+  0024..0028 op=38 if-eqz v0, +0x45
+  0028..002a op=b1 sub-int/2addr v2, v1
+  002a..002e op=59 iput v2, v4, LX/3hm;->A00:I
+  002e..0032 op=54 iget-object v1, v4, LX/3hm;->A03:Ljava/lang/Object;
+  0032..0036 op=62 sget-object v3, LX/0dd;->A02:LX/0dd;
+  0036..003a op=52 iget v0, v4, LX/3hm;->A00:I
+  003a..003c op=12 const/4 v2, #0x1
+  003c..0040 op=38 if-eqz v0, +0xc
+  0040..0044 op=32 if-eq v0, v2, +0x22
+  0044..0048 op=33 if-ne v0, v5, +0x3b
+  0048..004e op=71 invoke-static {v1}, LX/0dg;->A01(Ljava/lang/Object;)V
+  004e..0052 op=62 sget-object v0, LX/05u;->A00:LX/05u;
+  0052..0054 op=11 return-object v0
+  0054..005a op=71 invoke-static {v1}, LX/0dg;->A01(Ljava/lang/Object;)V
+  005a..005e op=1a const-string v0, "MemberSuggestedGroupsManager/fetch/parent: "
+  005e..0064 op=71 invoke-static {v7, v0}, LX/1Xl;->A15(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/StringBuilder;
+  0064..0066 op=0c move-result-object v1
+  0066..006a op=1a const-string v0, ", hint: "
+  006a..0070 op=71 invoke-static {v8, v0, v1}, LX/2LA;->A1J(Ljava/lang/Object;Ljava/lang/String;Ljava/lang/StringBuilder;)V
+  0070..0076 op=71 invoke-static {v7, v8, v4, v2}, LX/3hm;->A00(Ljava/lang/Object;Ljava/lang/Object;LX/3hm;I)V
+  0076..007c op=70 invoke-direct {v6, v7, v4, v2}, Lcom/whatsapp/community/membersuggestedgroups/MemberSuggestedGroupsManager;->A02(LX/1bc;LX/0cf;Z)Ljava/lang/Object;
+  007c..007e op=0c move-result-object v0
+  007e..0082 op=33 if-ne v0, v3, +0xe
+  0082..0084 op=11 return-object v3
+  0084..0088 op=54 iget-object v8, v4, LX/3hm;->A02:Ljava/lang/Object;
+  0088..008c op=1f check-cast v8, LX/1bc;
+  008c..0090 op=54 iget-object v7, v4, LX/3hm;->A01:Ljava/lang/Object;
+  0090..0094 op=1f check-cast v7, LX/1bc;
+  0094..009a op=71 invoke-static {v1}, LX/0dg;->A01(Ljava/lang/Object;)V
+  009a..00a0 op=71 invoke-static {v4, v5}, LX/3hm;->A02(LX/3hm;I)V
+  00a0..00a6 op=71 invoke-static {v6, v7, v8, v4}, Lcom/whatsapp/community/membersuggestedgroups/MemberSuggestedGroupsManager;->A01(Lcom/whatsapp/community/membersuggestedgroups/MemberSuggestedGroupsManager;LX/1bc;LX/1bc;LX/0cf;)Ljava/lang/Object;
+  00a6..00a8 op=0c move-result-object v0
+  00a8..00ac op=33 if-ne v0, v3, -0x2d
+  00ac..00ae op=11 return-object v3
+  00ae..00b2 op=22 new-instance v4, LX/3hm;
+  00b2..00b8 op=70 invoke-direct {v4, v6, v9, v5}, LX/3hm;-><init>(Ljava/lang/Object;LX/0cf;I)V
+  00b8..00ba op=28 goto -0x45
+  00ba..00c0 op=71 invoke-static {}, LX/000;->A03()Ljava/lang/IllegalStateException;
+  00c0..00c2 op=0c move-result-object v0
+  00c2..00c4 op=27 throw v0
+  # exception table: 0 try range(s)
+.end method

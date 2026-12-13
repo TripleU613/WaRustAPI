@@ -4291,6 +4291,20 @@
           "jid": {
             "$ref": "#/components/schemas/Jid"
           },
+          "admin_dialog_acknowledged": {
+            "type": ["boolean", "null"],
+            "description": "Parent chat acknowledgement flag. Self promotion clears it. Null when unobserved.",
+            "x-cli": "group list --json",
+            "x-transport": ["cli"],
+            "x-live": false
+          },
+          "suggested_groups_hint": {
+            "type": ["string", "null"],
+            "description": "Announcement group address recorded on eligible self demotion. The offline builder checks the current relationship again.",
+            "x-cli": "group list --json",
+            "x-transport": ["cli"],
+            "x-live": false
+          },
           "participation": {
             "type": "string",
             "enum": ["unset", "not_participant", "participant", "admin", "super_admin"],
@@ -25650,6 +25664,14 @@
     "x-library": ["whatsapp_api::transport::groups::apply_change_notification", "whatsapp_api::transport::groups::communities"],
     "description": "First-event sibling_group link and unlink notifications on a default subgroup update sibling associations atomically before ACK. Links use the saved parent and apply hidden_group presence to existing settings. Unlink removes the association without resetting the stored type. group communities includes association-only children without creating group membership, with null settings until a full reply.",
     "evidence": "docs/protocol/groups.md#community-sibling-notifications"
+  },
+  "x-community-admin-effects": {
+    "x-cli": false,
+    "x-transport": false,
+    "x-live": false,
+    "x-library": ["whatsapp_api::transport::groups::suggested_groups_request"],
+    "description": "Offline QuerySuggestedGroups JSON MEX construction from a parent and a current announcement group hint. group_input contains group_id, sub_group_hint and INTERACTIVE query_context. The allow_non_admin_sub_group_creation and not_allow_non_admin_sub_group_creation notifications update the parent setting. No action is scheduled.",
+    "evidence": "docs/protocol/groups.md#community-admin-parent-state"
   },
   "x-group-modify-event": {
     "x-cli": false,

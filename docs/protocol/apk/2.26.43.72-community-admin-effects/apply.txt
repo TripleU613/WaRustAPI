@@ -1,0 +1,101 @@
+# APK-derived structural disassembly: Lcom/whatsapp/community/membersuggestedgroups/MemberSuggestedGroupsManager;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A06(VLL) flags=0x11 registers=12
+  # full signature: Lcom/whatsapp/community/membersuggestedgroups/MemberSuggestedGroupsManager;->A06(LX/1bc;Ljava/lang/Iterable;)V
+  0000..0006 op=71 invoke-static {v10, v11}, LX/1Xl;->A1X(Ljava/lang/Object;Ljava/lang/Object;)Z
+  0006..0008 op=0a move-result v3
+  0008..000e op=6e invoke-virtual {v9, v10}, Lcom/whatsapp/community/membersuggestedgroups/MemberSuggestedGroupsManager;->A03(LX/1bc;)Ljava/util/SortedSet;
+  000e..0010 op=0c move-result-object v0
+  0010..0016 op=71 invoke-static {v0}, LX/07Z;->A1S(Ljava/lang/Iterable;)Ljava/util/Set;
+  0016..0018 op=0c move-result-object v2
+  0018..001e op=71 invoke-static {v11}, LX/07Z;->A1S(Ljava/lang/Iterable;)Ljava/util/Set;
+  001e..0020 op=0c move-result-object v0
+  0020..0026 op=71 invoke-static {v2, v3, v0}, LX/2L9;->A1B(Ljava/lang/Object;ILjava/lang/Object;)V
+  0026..002c op=71 invoke-static {v0, v2}, LX/0Ef;->A08(Ljava/lang/Iterable;Ljava/util/Set;)Ljava/util/Set;
+  002c..002e op=0c move-result-object v1
+  002e..0034 op=71 invoke-static {v2, v0}, LX/0Ef;->A08(Ljava/lang/Iterable;Ljava/util/Set;)Ljava/util/Set;
+  0034..0036 op=0c move-result-object v0
+  0036..003c op=71 invoke-static {v0, v1}, LX/0Ef;->A06(Ljava/lang/Iterable;Ljava/util/Set;)Ljava/util/LinkedHashSet;
+  003c..003e op=0c move-result-object v0
+  003e..0044 op=72 invoke-interface {v0}, Ljava/util/Collection;->isEmpty()Z
+  0044..0046 op=0a move-result v0
+  0046..004a op=39 if-nez v0, +0x7
+  004a..004e op=54 iget-object v0, v9, Lcom/whatsapp/community/membersuggestedgroups/MemberSuggestedGroupsManager;->A06:LX/0bC;
+  004e..0054 op=6e invoke-virtual {v0, v10, v3}, LX/0bC;->A0r(LX/1bc;Z)V
+  0054..0058 op=54 iget-object v0, v9, Lcom/whatsapp/community/membersuggestedgroups/MemberSuggestedGroupsManager;->A02:LX/00x;
+  0058..005e op=72 invoke-interface {v0}, LX/00x;->get()Ljava/lang/Object;
+  005e..0060 op=0c move-result-object v8
+  0060..0064 op=1f check-cast v8, LX/3Zc;
+  0064..0068 op=54 iget-object v0, v8, LX/3Zc;->A00:LX/0an;
+  0068..006e op=6e invoke-virtual {v0}, LX/0Xp;->A07()LX/0aq;
+  006e..0070 op=0c move-result-object v6
+  0070..0076 op=6e invoke-virtual {v6}, LX/0aq;->A00()LX/1hk;
+  0076..0078 op=0c move-result-object v7
+  0078..007e op=6e invoke-virtual {v8, v10}, LX/3Zc;->A00(LX/1bc;)Ljava/util/ArrayList;
+  007e..0080 op=0c move-result-object v1
+  0080..0086 op=71 invoke-static {v11}, LX/07Z;->A1S(Ljava/lang/Iterable;)Ljava/util/Set;
+  0086..0088 op=0c move-result-object v0
+  0088..008e op=71 invoke-static {v1, v0}, LX/07Z;->A1B(Ljava/lang/Iterable;Ljava/lang/Iterable;)Ljava/util/LinkedHashSet;
+  008e..0090 op=0c move-result-object v0
+  0090..0096 op=71 invoke-static {v0}, LX/1Xl;->A19(Ljava/lang/Iterable;)Ljava/util/ArrayList;
+  0096..0098 op=0c move-result-object v5
+  0098..009e op=72 invoke-interface {v0}, Ljava/util/Collection;->iterator()Ljava/util/Iterator;
+  009e..00a0 op=0c move-result-object v4
+  00a0..00a6 op=72 invoke-interface {v4}, Ljava/util/Iterator;->hasNext()Z
+  00a6..00a8 op=0a move-result v0
+  00a8..00ac op=38 if-eqz v0, +0x17
+  00ac..00b2 op=72 invoke-interface {v4}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+  00b2..00b4 op=0c move-result-object v0
+  00b4..00b8 op=1f check-cast v0, LX/3G4;
+  00b8..00bc op=54 iget-object v3, v0, LX/3G4;->A03:LX/1bc;
+  00bc..00c0 op=54 iget-object v2, v0, LX/3G4;->A02:LX/1bc;
+  00c0..00c4 op=54 iget-object v1, v0, LX/3G4;->A04:Lcom/whatsapp/infra/core/jid/UserJid;
+  00c4..00c8 op=22 new-instance v0, LX/3EI;
+  00c8..00ce op=70 invoke-direct {v0, v3, v2, v1}, LX/3EI;-><init>(LX/1bc;LX/1bc;Lcom/whatsapp/infra/core/jid/UserJid;)V
+  00ce..00d4 op=6e invoke-virtual {v5, v0}, Ljava/util/AbstractCollection;->add(Ljava/lang/Object;)Z
+  00d4..00d6 op=28 goto -0x1a
+  00d6..00dc op=6e invoke-virtual {v8, v10, v5}, LX/3Zc;->A01(LX/1bc;Ljava/lang/Iterable;)V
+  00dc..00e2 op=6e invoke-virtual {v8, v11}, LX/3Zc;->A02(Ljava/lang/Iterable;)V
+  00e2..00e8 op=6e invoke-virtual {v7}, LX/1hk;->A00()V
+  00e8..00ee op=6e invoke-virtual {v7}, LX/1hk;->close()V
+  00ee..00f4 op=6e invoke-virtual {v6}, LX/0aq;->close()V
+  00f4..00f6 op=28 goto +0x13
+  00f6..00f8 op=0d move-exception v1
+  00f8..00fa op=27 throw v1
+  00fa..00fc op=0d move-exception v0
+  00fc..0102 op=71 invoke-static {v7, v1}, LX/08N;->A00(Ljava/io/Closeable;Ljava/lang/Throwable;)V
+  0102..0104 op=27 throw v0
+  0104..0106 op=0d move-exception v1
+  0106..0108 op=27 throw v1
+  0108..010a op=0d move-exception v0
+  010a..0110 op=71 invoke-static {v6, v1}, LX/08N;->A00(Ljava/io/Closeable;Ljava/lang/Throwable;)V
+  0110..0112 op=27 throw v0
+  0112..0114 op=0d move-exception v0
+  0114..011a op=71 invoke-static {v0}, Lcom/whatsapp/infra/logging/Log;->e(Ljava/lang/Throwable;)V
+  011a..011e op=54 iget-object v2, v9, Lcom/whatsapp/community/membersuggestedgroups/MemberSuggestedGroupsManager;->A07:LX/0fi;
+  011e..0122 op=54 iget-object v1, v9, Lcom/whatsapp/community/membersuggestedgroups/MemberSuggestedGroupsManager;->A05:LX/3eR;
+  0122..0126 op=22 new-instance v0, Ljava/util/TreeSet;
+  0126..012c op=70 invoke-direct {v0, v1}, Ljava/util/TreeSet;-><init>(Ljava/util/Comparator;)V
+  012c..0132 op=71 invoke-static {v11, v0}, LX/07Z;->A1V(Ljava/lang/Iterable;Ljava/util/Collection;)V
+  0132..0138 op=6e invoke-virtual {v2, v10, v0}, LX/0fi;->A0N(Ljava/lang/Object;Ljava/lang/Object;)V
+  0138..013c op=54 iget-object v0, v9, Lcom/whatsapp/community/membersuggestedgroups/MemberSuggestedGroupsManager;->A03:LX/00x;
+  013c..0142 op=71 invoke-static {v0}, LX/2L6;->A0p(LX/00x;)LX/07o;
+  0142..0144 op=0c move-result-object v2
+  0144..0148 op=62 sget-object v1, LX/0Kl;->A03:LX/0Kl;
+  0148..014a op=12 const/4 v0, #0x1
+  014a..0150 op=71 invoke-static {v2, v1, v10, v0}, LX/3XP;->A00(LX/07o;LX/0Kl;Ljava/lang/Object;I)V
+  0150..0152 op=0e return-void
+  # exception table: 9 try range(s)
+  # catch Landroid/database/sqlite/SQLiteDatabaseCorruptException; code_units 0032..0038 -> 0089
+  # catch <all> code_units 0038..003c -> 0082
+  # catch <all> code_units 003c..0074 -> 007b
+  # catch <all> code_units 0074..0077 -> 0082
+  # catch Landroid/database/sqlite/SQLiteDatabaseCorruptException; code_units 0077..007b -> 0089
+  # catch <all> code_units 007c..007d -> 007d
+  # catch <all> code_units 007e..0082 -> 0082
+  # catch <all> code_units 0083..0084 -> 0084
+  # catch Landroid/database/sqlite/SQLiteDatabaseCorruptException; code_units 0085..0089 -> 0089
+.end method

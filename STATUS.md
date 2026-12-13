@@ -1,3 +1,5 @@
+**Community admin parent state (2026-12-13, offline).** Self promotion resets the parent dialog flag. Eligible self demotion records a suggested-groups hint. The offline request builder checks current parent policy and the announcement link. [Evidence and limits](docs/protocol/groups.md#community-admin-parent-state)
+
 **Community admin notices (2026-12-13, offline).** `events --summary` reports `community_admin_notice` for announcement-group promotions and visible demotions. The journal preserves the original visibility decision on replay. [Evidence and limits](docs/protocol/groups.md#community-admin-notices)
 
 **Participant number changes (2026-12-13, offline).** Group modify notifications move the saved role to the replacement address. Missing membership can queue one group-info recovery per notification. [Evidence and limits](docs/protocol/groups.md#participant-number-changes)

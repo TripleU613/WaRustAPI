@@ -25,6 +25,7 @@ pub use lifecycle::{GroupDeactivation, Participation};
 mod links;
 pub use details::GroupReplyDetails;
 pub use growth::GrowthLock;
+pub use links::suggested_groups_request;
 mod settings;
 pub use community::{
     Community, CommunityChild, CommunityIndex, LinkIssue, UnresolvedLink, communities,
@@ -513,6 +514,21 @@ pub fn apply_change_notification(store: &ProtocolStore, node: &Node) -> Result<b
                         snapshot.apply_parent_event(node, change);
                     }
                 }
+                // 0w9.A09 2028..204c and 4fda..504a -> Fch case 2 -> 0wE.A0o.
+                "allow_non_admin_sub_group_creation" | "not_allow_non_admin_sub_group_creation" => {
+                    if snapshot.jid == group.to_string()
+                        && group.require_group_id().is_ok()
+                        && snapshot.group_type == Some(GroupType::Parent)
+                        && changes::version(node, "t").is_some()
+                        && let Some(settings) = snapshot.settings.as_mut()
+                    {
+                        settings.allow_non_admin_sub_group_creation =
+                            change.description == "allow_non_admin_sub_group_creation";
+                        if settings.allow_non_admin_sub_group_creation {
+                            snapshot.suggested_groups_hint = None;
+                        }
+                    }
+                }
                 "description" | "ephemeral" | "not_ephemeral" => {
                     if snapshot.jid == group.to_string() && group.require_group_id().is_ok() {
                         snapshot.apply_content_event(tx, node, change)?;
@@ -875,6 +891,12 @@ pub struct GroupSnapshot {
     /// Cached local account role. Historical records default to unset.
     #[serde(default)]
     pub participation: Participation,
+    /// Parent chat flag cleared on self promotion. None means unobserved.
+    #[serde(default)]
+    pub admin_dialog_acknowledged: Option<bool>,
+    /// Announcement group hint recorded on self demotion for an offline query.
+    #[serde(default)]
+    pub suggested_groups_hint: Option<String>,
     /// Parent JID from a complete reply or a subsequent parent-group event.
     #[serde(default)]
     pub linked_parent: Option<String>,
@@ -926,6 +948,8 @@ fn invite_stub(group: &str, updated_at: Timestamp) -> GroupSnapshot {
         group_type: None,
         deactivation: None,
         participation: Participation::Unset,
+        admin_dialog_acknowledged: None,
+        suggested_groups_hint: None,
         linked_parent: None,
         settings: None,
         description: None,
@@ -997,6 +1021,8 @@ fn parse_complete(node: &Node) -> Result<Option<GroupSnapshot>> {
         group_type: Some(group_type(node)),
         deactivation: None,
         participation: Participation::Unset,
+        admin_dialog_acknowledged: None,
+        suggested_groups_hint: None,
         settings: Some(details.settings),
         // APK 37.71 ADs.A03 0000..002a reads linked_parent child and typed
         // group jid. An unsupported/missing identity stays absent; type is
@@ -1448,6 +1474,18 @@ fn save_snapshot_in(tx: &mut crate::store::WriteTx<'_>, mut group: GroupSnapshot
         tx.get_json(Table::Checkpoints, key(&group.jid).as_bytes(), 1)?;
     if let Some(previous) = &previous {
         group.deactivation = previous.deactivation;
+        if group.group_type == Some(GroupType::Parent) && previous.group_type == group.group_type {
+            group.admin_dialog_acknowledged = previous.admin_dialog_acknowledged;
+            if group
+                .settings
+                .is_some_and(|s| !s.allow_non_admin_sub_group_creation)
+                && group.deactivation.is_none()
+            {
+                group
+                    .suggested_groups_hint
+                    .clone_from(&previous.suggested_groups_hint);
+            }
+        }
         if group.deactivation == Some(GroupDeactivation::ParentDeleted) {
             group.members.clear();
         }
@@ -1882,6 +1920,8 @@ mod tests {
             group_type: None,
             deactivation: None,
             participation: Participation::Unset,
+            admin_dialog_acknowledged: None,
+            suggested_groups_hint: None,
             linked_parent: None,
             settings: None,
             description: None,
@@ -2444,6 +2484,98 @@ mod tests {
         })
         .unwrap();
         (dir, s)
+    }
+
+    #[test]
+    fn community_admin_effects_require_self_and_current_parent_policy() {
+        let (_dir, s) = store();
+        let parent = Jid::parse("901@g.us").unwrap();
+        let child = Jid::parse("902@g.us").unwrap();
+        let own = Jid::parse("100@lid").unwrap();
+        s.write(|tx| super::super::group_send::record_own_lid(tx, &own))
+            .unwrap();
+        let mut p = parse_group(
+            &Node::new("group")
+                .attr("id", "901")
+                .children(vec![Node::new("parent")]),
+        )
+        .unwrap();
+        p.admin_dialog_acknowledged = Some(true);
+        save_snapshot(&s, p.clone()).unwrap();
+        let mut c = parse_group(&Node::new("group").attr("id", "902").children(vec![
+            Node::new("default_sub_group"),
+            Node::new("linked_parent").attr("jid", parent.clone()),
+        ]))
+        .unwrap();
+        save_snapshot(&s, c.clone()).unwrap();
+        let read = || get(&s, &parent).unwrap().unwrap();
+        let request = || suggested_groups_request(&s, &parent, "Q").unwrap();
+        let apply = |id: &str, route: &Jid, event: Node| {
+            apply_change_notification(
+                &s,
+                &Node::new("notification")
+                    .attr("type", "w:gp2")
+                    .attr("from", route.clone())
+                    .attr("id", id)
+                    .children(vec![event]),
+            )
+            .unwrap()
+        };
+        let change = |id: &str, kind: &str, user: &Jid| {
+            apply(
+                id,
+                &child,
+                Node::new(kind).children(vec![Node::new("participant").attr("jid", user.clone())]),
+            )
+        };
+        assert!(change(
+            "OTHER",
+            "linked_group_promote",
+            &Jid::parse("200@lid").unwrap()
+        ));
+        assert_eq!(read().admin_dialog_acknowledged, Some(true));
+        assert!(change("P", "linked_group_promote", &own));
+        assert_eq!(read().admin_dialog_acknowledged, Some(false));
+        assert!(apply(
+            "ALLOW",
+            &parent,
+            Node::new("allow_non_admin_sub_group_creation")
+        ));
+        assert!(change("D1", "linked_group_demote", &own));
+        assert!(request().is_none());
+        assert!(apply(
+            "DENY",
+            &parent,
+            Node::new("not_allow_non_admin_sub_group_creation")
+        ));
+        assert!(change("D2", "linked_group_demote", &own));
+        assert!(!change("P", "linked_group_promote", &own));
+        save_snapshot(&s, p).unwrap();
+        assert_eq!(read().admin_dialog_acknowledged, Some(false));
+        let iq = request().unwrap();
+        let crate::binary::NodeContent::Text(body) = &iq.child("query").unwrap().content else {
+            panic!("missing body")
+        };
+        let body: serde_json::Value = serde_json::from_str(body).unwrap();
+        assert_eq!(
+            body,
+            serde_json::json!({"queryId":"26012055225051917","variables":{"group_input":{"group_id":"901@g.us","sub_group_hint":"902@g.us","query_context":"INTERACTIVE"}}})
+        );
+        assert!(
+            super::super::actions::reserve_pending(&s)
+                .unwrap()
+                .is_empty()
+        );
+        assert!(suggested_groups_request(&s, &parent, "").is_err());
+        c.linked_parent = None;
+        save_snapshot(&s, c).unwrap();
+        assert!(request().is_none());
+        assert!(apply(
+            "ALLOW2",
+            &parent,
+            Node::new("allow_non_admin_sub_group_creation")
+        ));
+        assert_eq!(read().suggested_groups_hint, None);
     }
 
     #[test]

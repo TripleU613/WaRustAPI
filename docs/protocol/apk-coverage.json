@@ -88,8 +88,8 @@
     },
     {
       "apk_sha256": "887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e",
-      "bundles": 109,
-      "topics": 798,
+      "bundles": 110,
+      "topics": 809,
       "version": "2.26.43.72"
     }
   ],
@@ -173,14 +173,14 @@
       "crates/whatsapp-api/src/transport/group_receipts.rs": 93,
       "crates/whatsapp-api/src/transport/group_references.rs": 60,
       "crates/whatsapp-api/src/transport/group_send.rs": 96,
-      "crates/whatsapp-api/src/transport/groups.rs": 142,
+      "crates/whatsapp-api/src/transport/groups.rs": 153,
       "crates/whatsapp-api/src/transport/groups/changes.rs": 20,
       "crates/whatsapp-api/src/transport/groups/community.rs": 6,
       "crates/whatsapp-api/src/transport/groups/description.rs": 9,
       "crates/whatsapp-api/src/transport/groups/details.rs": 15,
       "crates/whatsapp-api/src/transport/groups/growth.rs": 5,
       "crates/whatsapp-api/src/transport/groups/lifecycle.rs": 35,
-      "crates/whatsapp-api/src/transport/groups/links.rs": 27,
+      "crates/whatsapp-api/src/transport/groups/links.rs": 38,
       "crates/whatsapp-api/src/transport/groups/modify.rs": 12,
       "crates/whatsapp-api/src/transport/groups/settings.rs": 30,
       "crates/whatsapp-api/src/transport/handshake.rs": 2,
@@ -366,7 +366,7 @@
   },
   "source": "docs/protocol/apk/*/{manifest,targets}.json only; REA records are accounted separately in rea; unexported APK code is outside this report",
   "topics": {
-    "multi_release": 25,
+    "multi_release": 26,
     "multi_release_topics": [
       {
         "releases": [
@@ -461,6 +461,13 @@
       },
       {
         "releases": [
+          "2.26.37.71",
+          "2.26.43.72"
+        ],
+        "topic": "parent-lookup"
+      },
+      {
+        "releases": [
           "2.26.37.70",
           "2.26.37.71"
         ],
@@ -544,6 +551,6 @@
         "topic": "writer"
       }
     ],
-    "total": 2702
+    "total": 2709
   }
 }

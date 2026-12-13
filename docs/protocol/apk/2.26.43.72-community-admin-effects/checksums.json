@@ -1,0 +1,62 @@
+{
+  "apply.txt": {
+    "bytes": 6754,
+    "sha256": "463d35f88e752f3c831c0c28474d3f84c0697363ed41a534e0f2ee30a4e38efc"
+  },
+  "creation-policy.txt": {
+    "bytes": 6907,
+    "sha256": "fca0935f674e7ace9bca84da37d2e79adebf8de25ef60f5e727612cee8afaed5"
+  },
+  "creation-toggle.txt": {
+    "bytes": 2525,
+    "sha256": "550e3395054f68ebfb863efbe1b87a94ba38e5369d02dc1d32bd24ea1d0f6654"
+  },
+  "demote-args.txt": {
+    "bytes": 841,
+    "sha256": "7688cbfabdf96c28876cdb4104d172356b9a401459a3d8ad32f3001c9b5fc71f"
+  },
+  "dialog.txt": {
+    "bytes": 66475,
+    "sha256": "e9f19ab6754894821fbb36376ed300a39056c901ed8bb6fa8468b77e848bc1aa"
+  },
+  "dispatch.txt": {
+    "bytes": 99077,
+    "sha256": "7b165fe8954ddbd923e7a9b94a2cae142a81c5fa9d2e294f89640cf87eab7c5a"
+  },
+  "fetch.txt": {
+    "bytes": 3629,
+    "sha256": "b095f9b383f9e0b2b3ec87f2bedfb168f35cfa247349c7168efeaf01b19405b7"
+  },
+  "inventory.json": {
+    "bytes": 2741,
+    "sha256": "362fcbfe5a062331bf8c4ee4c0eb6b616ee57b7a34d020c1a8b631aa9740a13a"
+  },
+  "manifest.json": {
+    "bytes": 1000,
+    "sha256": "af9eafff8b7060c2d4513d4adb98ec0d35c98c8b86dcf2b4ab47a31ae8fd25ef"
+  },
+  "parent-lookup.txt": {
+    "bytes": 838,
+    "sha256": "3b1d17bd8bfca045ae544662116e2827cbac8b44ee93f07c62dd9af25b19b1e5"
+  },
+  "query.txt": {
+    "bytes": 6399,
+    "sha256": "1327766135d4cc9092ff1bae960923bafa42d5bf90263224a7f9e92c9addb73c"
+  },
+  "schedule.txt": {
+    "bytes": 1052,
+    "sha256": "170c720a608991a147e8d9c183ca0ceaeffa48a3bfb23e92e795234e647c904b"
+  },
+  "suggestions.txt": {
+    "bytes": 11170,
+    "sha256": "13a0ac0dd95bd86cce008c22b15c73b13a3b35d7aad9040ad02e839fcb88884b"
+  },
+  "targets.json": {
+    "bytes": 4418,
+    "sha256": "4ee5a14a978147a49deec6d6f2a4c21d32f05eee5e949234bfdc50ebd7307acd"
+  },
+  "tokens.json": {
+    "bytes": 23020,
+    "sha256": "eb23b56ce46354e68e6c09f38d69e568e8c3a7c012bc02450e15454531cb002a"
+  }
+}

@@ -127,6 +127,7 @@ pub(super) fn apply_delete(
     {
         return Ok(false);
     }
+    group.suggested_groups_hint = None;
     let mut changed = false;
     if state == GroupDeactivation::ParentDeleted {
         changed = detach_children(tx, &group.jid, None)?;
@@ -218,6 +219,11 @@ pub(super) fn sees_demotion(tx: &WriteTx<'_>, row: &GroupSnapshot, users: &[Jid]
     let own = OwnIds::load(tx, needs_lid)?;
     Ok(users.iter().any(|jid| own.0.contains(jid))
         || (row.participation == Participation::Unset && admin(own.rank(row))))
+}
+
+pub(super) fn affects_self(tx: &WriteTx<'_>, users: &[Jid]) -> Result<bool> {
+    let own = OwnIds::load(tx, users.iter().any(|jid| jid.server == super::Server::Lid))?;
+    Ok(users.iter().any(|jid| own.0.contains(jid)))
 }
 
 struct OwnIds(Vec<Jid>);

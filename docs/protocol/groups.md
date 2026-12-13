@@ -4152,4 +4152,42 @@ unchanged membership, restart and replay.
 **Unknown.** Live delivery and alias equivalence remain unverified.
 Self promotion also calls [0jY.A0U](apk/2.26.43.72-community-admin-notices/promote-self.txt)
 on the parent. Self demotion schedules [8bR.run](apk/2.26.43.72-community-admin-notices/demote-self.txt)
-case 18 for suggested groups. These secondary effects remain open.
+case 18 for suggested groups. See [parent state](#community-admin-parent-state) for the supported effects.
+
+## Community admin parent state
+
+**Confirmed in Android 2.26.43.72.** On self promotion, 0w9.A09
+0ca8..0cde resolves the [parent](apk/2.26.43.72-community-admin-effects/parent-lookup.txt)
+and passes false to 0jY.A0U. [3eO.run](apk/2.26.43.72-community-admin-effects/dialog.txt)
+case 28 persists the flag as has_new_community_admin_dialog_been_acknowledged.
+On self demotion the [8bR constructor](apk/2.26.43.72-community-admin-effects/demote-args.txt)
+assigns the parent to A01 and announcement group to A02. Case 18 exits
+when parent 11T.A0u is true. The two non-admin subgroup creation events
+at 2028..204c dispatch through [Fch.run](apk/2.26.43.72-community-admin-effects/creation-toggle.txt)
+to [0wE.A0o](apk/2.26.43.72-community-admin-effects/creation-policy.txt),
+which identifies that flag and writes it at 00d0.
+
+[Manager.A05](apk/2.26.43.72-community-admin-effects/schedule.txt)
+selects [3k9 case 48](apk/2.26.43.72-community-admin-effects/dispatch.txt).
+[Manager.A00](apk/2.26.43.72-community-admin-effects/fetch.txt) passes the
+parent and hint through [A01](apk/2.26.43.72-community-admin-effects/query.txt)
+to [GetSuggestedGroupsGraphQlHandler.A00](apk/2.26.43.72-community-admin-effects/suggestions.txt).
+Offsets 00a8..00f4 put both raw JIDs and INTERACTIVE into group_input.
+The [persisted ID map](apk/2.26.43.72-usync-mex-query-id/persisted-ids.json)
+assigns server document 26012055225051917 to QuerySuggestedGroups.
+
+**Inferred Rust mapping.** Store the dialog reset or announcement hint with
+the notice and replay decision. Inspect both via `group list --json`.
+Promotion and enabling non-admin creation clear the hint. The library
+`groups::suggested_groups_request` reads both active snapshots together
+and requires a current default-subgroup link and known disabled setting.
+It builds the [JSON MEX envelope](mex.md) offline. The hint is a saved
+observation, never permission to transmit.
+
+**Offline tested.** Self and peer changes, policy toggles, replay after
+demotion, snapshot refresh, unlinked hint refusal, exact query variables
+and an empty action queue.
+
+**Unknown.** Live transport selection, suggestion response application,
+dialog acknowledgement by the UI and policy-change system messages remain
+unverified.
