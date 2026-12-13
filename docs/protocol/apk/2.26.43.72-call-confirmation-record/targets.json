@@ -1,0 +1,41 @@
+{
+  "append": {
+    "class": "LX/1Xl;",
+    "file": "append.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A12",
+    "method_shorty": "LLLZ",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log/confirmation.rs"
+    ]
+  },
+  "fields": {
+    "class": "LX/5UX;",
+    "file": "fields.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "<init>",
+    "method_shorty": "VLLLLJZ",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log/confirmation.rs"
+    ]
+  },
+  "record": {
+    "class": "LX/5UX;",
+    "file": "record.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "toString",
+    "method_shorty": "L",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log/confirmation.rs"
+    ]
+  }
+}

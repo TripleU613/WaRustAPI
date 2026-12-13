@@ -1,3 +1,5 @@
+**Call reminders (2026-12-13, offline).** [Reminder button selection](docs/protocol/call-log.md#reminder-button-selection) skips excluded sources and distinguishes creation from cancellation. Scheduling remains unverified.
+
 **Call sheet layout (2026-12-13, offline).** [Height constraints](docs/protocol/call-log.md#confirmation-sheet-height) now follow Android rotation, visible frame and parent measurement rules. Handset rendering remains unverified.
 
 **Call confirmation (2026-12-13, offline).** [One-to-one sheet](docs/protocol/call-log.md#one-to-one-call-confirmation) previews the title, icon, business disclosure and hidden reminder for primary taps. Handset rendering remains unverified.

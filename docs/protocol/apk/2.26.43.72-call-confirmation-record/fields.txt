@@ -1,0 +1,19 @@
+# APK-derived structural disassembly: LX/5UX;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method <init>(VLLLLJZ) flags=0x10001 registers=9
+  # full signature: LX/5UX;-><init>(LX/7ex;Ljava/lang/Long;Ljava/lang/Long;Ljava/lang/String;JZ)V
+  0000..0002 op=12 const/4 v0, #0x2
+  0002..0008 op=71 invoke-static {v2, v0}, LX/00l;->A09(Ljava/lang/Object;I)V
+  0008..000e op=70 invoke-direct {v1}, Ljava/lang/Object;-><init>()V
+  000e..0012 op=5b iput-object v5, v1, LX/5UX;->A04:Ljava/lang/String;
+  0012..0016 op=5b iput-object v3, v1, LX/5UX;->A03:Ljava/lang/Long;
+  0016..001a op=5b iput-object v2, v1, LX/5UX;->A01:LX/7ex;
+  001a..001e op=5a iput-wide v6, v1, LX/5UX;->A00:J
+  001e..0022 op=5b iput-object v4, v1, LX/5UX;->A02:Ljava/lang/Long;
+  0022..0026 op=5c iput-boolean v8, v1, LX/5UX;->A05:Z
+  0026..0028 op=0e return-void
+  # exception table: 0 try range(s)
+.end method

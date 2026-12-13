@@ -126,7 +126,7 @@ impl CallPrimaryPreview {
                 15
             },
             // ReminderButtonUseCase.A00 009a jumps to 015e for null row IDs.
-            reminder_visible: false,
+            reminder_visible: CallReminderButton::for_one_to_one(None, 0, |_| None).is_some(),
         })
     }
 }
@@ -382,6 +382,125 @@ mod layout_tests {
         assert_eq!(layout.height_spec(0xffff_ffff), 0xffff_ffff);
         for max_height in [-1, 0] {
             assert_eq!(CallSheetLayout { max_height }.height_spec(7), 7);
+        }
+    }
+}
+
+/// Local reminder button chosen by the Android call confirmation use case.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum CallReminderButton {
+    /// Offer to create a reminder.
+    RemindLater,
+    /// Offer to cancel an existing reminder.
+    Cancel,
+}
+
+impl CallReminderButton {
+    /// Resolve a row lazily. The callback returns the 5UX.A05 notified flag,
+    /// or None for a missing record. The one-to-one sheet passes no source.
+    pub fn for_row(
+        source: Option<i32>,
+        row_id: Option<i64>,
+        flags: i32,
+        lookup: impl FnOnce(i64) -> Option<bool>,
+    ) -> Option<Self> {
+        // Android 2.26.43.72 CallConfirmationSheetReminderButtonUseCase.A00
+        // 009a..00ae checks EGY.A00 before scheduling any database work.
+        let id = row_id?;
+        if matches!(source, Some(4 | 71..=72 | 78..=83 | 85..=87)) {
+            return None;
+        }
+        match lookup(id) {
+            // 0052..0092 and 3Bb.A00 test flag 0x3da5 bit 5.
+            // A failed cancel gate goes directly to 015e.
+            Some(false) => (flags & 0x20 != 0).then_some(Self::Cancel),
+            // 010a..0152 tests bit 2 of the same value.
+            None | Some(true) => (flags & 4 != 0).then_some(Self::RemindLater),
+        }
+    }
+
+    /// Look up a reminder by call row ID for the individual confirmation sheet.
+    /// Supply a complete lookup. Ordinary history may omit the reminder join.
+    pub fn for_one_to_one<'a>(
+        row_id: Option<i64>,
+        flags: i32,
+        lookup: impl FnOnce(i64) -> Option<&'a super::CallReminder>,
+    ) -> Option<Self> {
+        // FmW.invokeSuspend 04e8..0514 passes null for source. 5UX.toString
+        // 0014 and 0064..006e name the boolean appended by 1Xl.A12.
+        Self::for_row(None, row_id, flags, |id| lookup(id).map(|row| row.notified))
+    }
+
+    /// Default English button text from the Android resource table.
+    pub fn label_en(self) -> &'static str {
+        match self {
+            Self::RemindLater => "Remind me later", // 0x7f123dca
+            Self::Cancel => "Cancel reminder",      // 0x7f120cc7
+        }
+    }
+}
+
+#[cfg(test)]
+mod reminder_tests {
+    use super::CallReminderButton as Button;
+
+    #[test]
+    fn reminder_button_individual_uses_call_row_and_notified_state() {
+        let mut record = super::super::CallReminder {
+            id: String::new(),
+            message_row_id: 71,
+            timestamp: 0,
+            notified: false,
+        };
+        assert_eq!(Button::for_one_to_one(None, 36, |_| panic!()), None);
+        let resolve = |id| {
+            assert_eq!(id, 78);
+            Some(&record)
+        };
+        assert_eq!(
+            Button::for_one_to_one(Some(78), 36, resolve),
+            Some(Button::Cancel)
+        );
+        record.notified = true;
+        assert_eq!(
+            Button::for_one_to_one(Some(78), 36, |_| Some(&record)),
+            Some(Button::RemindLater)
+        );
+        assert_eq!(
+            Button::for_one_to_one(Some(78), 4, |_| None),
+            Some(Button::RemindLater)
+        );
+    }
+
+    #[test]
+    fn reminder_button_skips_lookup_for_absent_row_or_excluded_source() {
+        assert_eq!(Button::for_row(None, None, -1, |_| panic!()), None);
+        for source in -1..=100 {
+            let excluded = [4, 71, 72, 78, 79, 80, 81, 82, 83, 85, 86, 87].contains(&source);
+            let button = Button::for_row(Some(source), Some(0), -1, |id| {
+                assert!(!excluded);
+                assert_eq!(id, 0);
+                None
+            });
+            assert_eq!(button, (!excluded).then_some(Button::RemindLater));
+        }
+    }
+
+    #[test]
+    fn reminder_button_cancel_never_falls_through_to_create() {
+        for flags in 0..64 {
+            for record in [None, Some(true), Some(false)] {
+                let button = Button::for_row(None, Some(9), flags, |id| {
+                    assert_eq!(id, 9);
+                    record
+                });
+                let expected = if record == Some(false) {
+                    (flags >= 32).then_some("Cancel reminder")
+                } else {
+                    (flags % 8 >= 4).then_some("Remind me later")
+                };
+                assert_eq!(button.map(Button::label_en), expected);
+            }
         }
     }
 }

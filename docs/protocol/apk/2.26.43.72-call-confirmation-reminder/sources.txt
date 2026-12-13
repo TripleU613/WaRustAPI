@@ -1,0 +1,57 @@
+# APK-derived structural disassembly: LX/EGY;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A00(L) flags=0x19 registers=15
+  # full signature: LX/EGY;->A00()Ljava/util/Set;
+  0000..0002 op=12 const/4 v14, #0x4
+  0002..0008 op=71 invoke-static {v14}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+  0008..000a op=0c move-result-object v11
+  000a..000e op=13 const/16 v0, #0x47
+  000e..0014 op=71 invoke-static {v0}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+  0014..0016 op=0c move-result-object v10
+  0016..001a op=13 const/16 v0, #0x48
+  001a..0020 op=71 invoke-static {v0}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+  0020..0022 op=0c move-result-object v9
+  0022..0026 op=13 const/16 v0, #0x4e
+  0026..002c op=71 invoke-static {v0}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+  002c..002e op=0c move-result-object v8
+  002e..0032 op=13 const/16 v0, #0x4f
+  0032..0038 op=71 invoke-static {v0}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+  0038..003a op=0c move-result-object v13
+  003a..003e op=13 const/16 v0, #0x50
+  003e..0044 op=71 invoke-static {v0}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+  0044..0046 op=0c move-result-object v7
+  0046..004a op=13 const/16 v0, #0x51
+  004a..0050 op=71 invoke-static {v0}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+  0050..0052 op=0c move-result-object v6
+  0052..0056 op=13 const/16 v0, #0x52
+  0056..005c op=71 invoke-static {v0}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+  005c..005e op=0c move-result-object v12
+  005e..0062 op=13 const/16 v0, #0x53
+  0062..0068 op=71 invoke-static {v0}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+  0068..006a op=0c move-result-object v5
+  006a..006e op=13 const/16 v0, #0x55
+  006e..0074 op=71 invoke-static {v0}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+  0074..0076 op=0c move-result-object v4
+  0076..007a op=13 const/16 v0, #0x56
+  007a..0080 op=71 invoke-static {v0}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+  0080..0082 op=0c move-result-object v3
+  0082..0086 op=13 const/16 v0, #0x57
+  0086..008c op=71 invoke-static {v0}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+  008c..008e op=0c move-result-object v2
+  008e..0092 op=13 const/16 v0, #0xc
+  0092..0096 op=23 new-array v1, v0, [Ljava/lang/Integer;
+  0096..009c op=71 invoke-static {v11, v10, v9, v8, v1}, LX/2LA;->A18(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;[Ljava/lang/Object;)V
+  009c..00a0 op=4d aput-object v13, v1, v14
+  00a0..00a6 op=71 invoke-static {v7, v6, v1}, LX/DBb;->A1B(Ljava/lang/Object;Ljava/lang/Object;[Ljava/lang/Object;)V
+  00a6..00a8 op=12 const/4 v0, #0x7
+  00a8..00ac op=4d aput-object v12, v1, v0
+  00ac..00b2 op=71 invoke-static {v5, v4, v3, v1}, LX/3q6;->A18(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;[Ljava/lang/Object;)V
+  00b2..00b6 op=13 const/16 v0, #0xb
+  00b6..00bc op=71 invoke-static {v2, v1, v0}, LX/3q0;->A12(Ljava/lang/Object;[Ljava/lang/Object;I)Ljava/util/Set;
+  00bc..00be op=0c move-result-object v0
+  00be..00c0 op=11 return-object v0
+  # exception table: 0 try range(s)
+.end method

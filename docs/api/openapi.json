@@ -2581,6 +2581,27 @@
       "description": "Report the saved call clock path without exposing the timestamp."
     },
     {
+      "symbol": "whatsapp_api::model::call_log::CallReminderButton::for_row",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Select Cancel, RemindLater or no button from optional source, optional row_id, flags and a lazy lookup returning the notified flag or None. No reminder is changed."
+    },
+    {
+      "symbol": "whatsapp_api::model::call_log::CallReminderButton::for_one_to_one",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Preview the individual sheet reminder button using an optional call row ID, flags and a complete reminder lookup. Reads CallReminder.notified and passes a null source."
+    },
+    {
+      "symbol": "whatsapp_api::model::call_log::CallReminderButton::label_en",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Return the default English reminder button text."
+    },
+    {
       "symbol": "whatsapp_api::model::call_log::CallSheetLayout::resize",
       "x-cli": null,
       "x-transport": ["library"],

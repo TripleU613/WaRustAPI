@@ -1240,3 +1240,37 @@ and use the smaller of the incoming size and maximum. Width passes through.
 **Inferred** for the one-to-one sheet from the inherited methods. The local
 model accepts pixel inputs and returns the packed height constraint passed to
 LinearLayout. Actual content height and handset insets remain **unknown**.
+
+### Reminder button selection
+
+**Confirmed in Android 2.26.43.72.** [CallConfirmationSheetReminderButtonUseCase.A00](apk/2.26.43.72-call-confirmation/reminder.txt)
+at 009a–00ae skips the lookup for a null row ID or membership in
+[EGY.A00](apk/2.26.43.72-call-confirmation-reminder/sources.txt).
+Its twelve entries are 4, 71–72, 78–83 and 85–87. The
+[array helpers](apk/2.26.43.72-call-confirmation-flags/targets.json) fill
+slots 0–3, 5–6 and 8–10 before the final set conversion. In particular 84
+does permit a lookup. [FmW.invokeSuspend](apk/2.26.43.72-call-confirmation/produce.txt)
+04e8–0514 passes DGW.A09 and a null source. Substituting the sheet's
+call_from_ui here would wrongly suppress some lookups.
+
+| Lookup result | Required bits of 0x3da5 | Default button if enabled |
+|---|---|---|
+| Record with 5UX.A05 false | 0x20 | Cancel reminder (0x7f120cc7) |
+| Missing record or 5UX.A05 true | 0x04 | Remind me later (0x7f123dca) |
+
+At 0052 and 005a the missing and true branches both land at 010a. A false
+record instead reaches [3Bb.A00](apk/2.26.43.72-call-confirmation-reminder/gate.txt),
+where [2L9.A1M](apk/2.26.43.72-call-confirmation-flags/bit.txt) tests for
+a nonzero mask. A disabled cancel action jumps to 015e without trying creation.
+[PreCallSheet.A2g](apk/2.26.43.72-call-confirmation-style/button.txt) hides
+a null result and binds resource text otherwise. Labels were checked with
+`aapt2 dump resources` on this APK.
+
+**Confirmed in 2.26.43.72.** [5UX.toString](apk/2.26.43.72-call-confirmation-record/record.txt)
+loads A05 into v4 at 0014. [1Xl.A12](apk/2.26.43.72-call-confirmation-record/append.txt)
+appends the label notified and then v4 as a boolean. The individual sheet
+therefore accepts a lookup returning a borrowed CallReminder and reads its
+notified field. A row ID of 78 remains valid even though source 78 is excluded.
+A complete lookup is required because ordinary history can omit the reminder
+join. Whether a cached snapshot still matches the current record is **unknown**.
+The preview performs no scheduling or cancellation.
