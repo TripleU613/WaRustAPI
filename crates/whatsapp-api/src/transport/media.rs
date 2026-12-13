@@ -38,6 +38,29 @@ pub struct MediaEntry {
     pub kind: MediaKind,
     /// Advertised plaintext length.
     pub bytes: u64,
+    /// Declared sticker attributes, omitted when no attributes were supplied.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub sticker: Option<StickerAttributes>,
+}
+
+/// Sender declarations only. No frame decoding or classification is implied.
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, serde::Serialize)]
+pub struct StickerAttributes {
+    /// Declared pixel height.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub height: Option<u32>,
+    /// Declared pixel width.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub width: Option<u32>,
+    /// Animation flag.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub animated: Option<bool>,
+    /// Avatar sticker flag.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub avatar: Option<bool>,
+    /// AI sticker flag.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub ai: Option<bool>,
 }
 // Pinned43.72 DiL.dynamicMethod and EwA.A03 confirm the core field mapping.
 // See docs/protocol/apk/2.26.43.72-media-image-ingress; full HTTP parity remains open.
@@ -91,6 +114,18 @@ struct Sticker {
     key: Vec<u8>,
     #[prost(string, tag = "5")]
     mime: String,
+    // 2.26.43.72 Di4.dynamicMethod slots 8,9,15,19,20 and descriptor
+    // at 0144. Preserve presence even for zero dimensions and false flags.
+    #[prost(uint32, optional, tag = "6")]
+    height: Option<u32>,
+    #[prost(uint32, optional, tag = "7")]
+    width: Option<u32>,
+    #[prost(bool, optional, tag = "13")]
+    animated: Option<bool>,
+    #[prost(bool, optional, tag = "19")]
+    avatar: Option<bool>,
+    #[prost(bool, optional, tag = "20")]
+    ai: Option<bool>,
     #[prost(uint64, tag = "9")]
     length: u64,
     #[prost(bool, tag = "21")]
@@ -162,6 +197,7 @@ struct Envelope {
     once_ext: Option<Vec<u8>>,
 }
 struct Descriptor {
+    sticker: Option<StickerAttributes>,
     kind: MediaKind,
     url: String,
     mime: String,
@@ -293,6 +329,7 @@ fn descriptor(bytes: &[u8]) -> Result<Option<Descriptor>> {
             return Ok(None);
         }
         Descriptor {
+            sticker: None,
             kind: MediaKind::Image,
             url: i.url,
             mime: i.mime,
@@ -310,6 +347,7 @@ fn descriptor(bytes: &[u8]) -> Result<Option<Descriptor>> {
             return Ok(None);
         }
         Descriptor {
+            sticker: None,
             kind: MediaKind::VoiceNote,
             url: a.url,
             mime: a.mime,
@@ -323,6 +361,7 @@ fn descriptor(bytes: &[u8]) -> Result<Option<Descriptor>> {
             return Ok(None);
         }
         Descriptor {
+            sticker: None,
             kind: video_kind,
             url: v.url,
             mime: v.mime,
@@ -333,6 +372,7 @@ fn descriptor(bytes: &[u8]) -> Result<Option<Descriptor>> {
         }
     } else if let Some(doc) = e.document {
         Descriptor {
+            sticker: None,
             kind: MediaKind::Document,
             url: doc.url,
             mime: doc.mime,
@@ -351,7 +391,15 @@ fn descriptor(bytes: &[u8]) -> Result<Option<Descriptor>> {
         if s.lottie || !supported_mime(MediaKind::Sticker, &s.mime) {
             return Ok(None);
         }
+        let attributes = StickerAttributes {
+            height: s.height,
+            width: s.width,
+            animated: s.animated,
+            avatar: s.avatar,
+            ai: s.ai,
+        };
         Descriptor {
+            sticker: (attributes != StickerAttributes::default()).then_some(attributes),
             kind: MediaKind::Sticker,
             url: s.url,
             mime: s.mime,
@@ -449,6 +497,7 @@ pub fn list(store: &ProtocolStore) -> Result<Vec<MediaEntry>> {
             id: hex::encode(Sha256::digest(key)),
             kind: d.kind,
             bytes: d.length,
+            sticker: d.sticker,
         })
     })
 }
@@ -2486,6 +2535,22 @@ mod tests {
     }
 
     #[test]
+    fn sticker_display_fields_preserve_presence() {
+        let encrypted = crate::signal::image::encrypt(b"fixture").unwrap();
+        let payload = sticker_fixture(&encrypted);
+        let mut envelope = Envelope::decode(payload.as_slice()).unwrap();
+        assert!(descriptor(&payload).unwrap().unwrap().sticker.is_none());
+        let sticker = envelope.sticker.as_mut().unwrap();
+        sticker.width = Some(u32::MAX);
+        sticker.animated = Some(false);
+        let d = descriptor(&envelope.encode_to_vec()).unwrap().unwrap();
+        assert_eq!(
+            serde_json::to_value(d.sticker).unwrap(),
+            serde_json::json!({"width":u32::MAX,"animated":false})
+        );
+    }
+
+    #[test]
     fn sticker_literal_schema_crypto_and_exclusion_guards() {
         // Synthetic crypto plaintext: this test does not claim renderer validity.
         let encrypted = crate::signal::image::encrypt(b"sticker crypto fixture").unwrap();
@@ -2547,7 +2612,21 @@ mod tests {
             serde_json::from_str(crate::registration::request::TEMPLATE_JSON).unwrap();
         config.token = Zeroizing::new("offline-fixture".into());
         let encrypted = crate::signal::image::encrypt(b"sticker crypto fixture").unwrap();
-        let payload = sticker_fixture(&encrypted);
+        let mut payload = sticker_fixture(&encrypted);
+        // Di4 literal wire tags, independent of the Rust encoder. The label
+        // and emoji are private, and explicit false differs from absence.
+        let extra = [
+            0x30, 0x80, 0x02, 0x38, 0x80, 0x04, 0x68, 1, 0x98, 1, 0, 0xa0, 1, 1, 0xb2, 1, 3, b'c',
+            b'a', b't', 0xca, 1, 1, b'x',
+        ];
+        let mut body = RawEnvelope::decode(payload.as_slice())
+            .unwrap()
+            .sticker
+            .unwrap();
+        body.extend(extra);
+        payload = vec![0xd2, 1];
+        prost::encoding::encode_varint(body.len() as u64, &mut payload);
+        payload.extend(body);
         let key = b"received:sticker-fixture";
         let id = hex::encode(Sha256::digest(key));
         let content = store
@@ -2585,6 +2664,14 @@ mod tests {
         assert!(caption.is_none());
         assert_eq!(reference_selector(&store, &reference).unwrap(), id);
         assert_eq!(references(&store).unwrap().len(), 1);
+        let entries = list(&store).unwrap();
+        assert_eq!(
+            serde_json::to_value(entries).unwrap(),
+            serde_json::json!([{
+                "id": id, "kind":"sticker", "bytes": encrypted.plaintext_len,
+                "sticker":{"width":512, "height":256, "animated":true, "avatar":false, "ai":true}
+            }])
+        );
         let serialized = serde_json::to_string(&reference).unwrap();
         assert!(!serialized.contains("whatsapp.net"));
         assert!(!serialized.contains(&hex::encode(encrypted.media_key)));

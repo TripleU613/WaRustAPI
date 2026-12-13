@@ -87,3 +87,34 @@ within ASCII rather than stripping parameters/whitespace; invalid metadata and
 Lottie cannot authorize cached plaintext or a new GET. Embedded audio, full Java
 Unicode folding and native empty-file transfer remain unverified.
 [Evidence and regression scope](apk/2.26.43.72-media-sticker-ingress/README.md).
+
+## Declared display attributes (2026-12-12)
+
+**Confirmed static.** In APK 2.26.43.72, [Di4.dynamicMethod](apk/2.26.43.72-media-sticker-ingress/sticker-descriptor.txt)
+writes height and width into slots 8 and 9 at 006a..0084, isAnimated into
+15 at 00c0..00cc and isAvatar and isAiSticker into 19 and 20 at 00f0..0108.
+The descriptor at 0144 uses one oneof pair and one presence word. Subtract
+those three slots to get the zero-based normal field ordinal, then read
+the corresponding tag, type and presence triple. The tags are 6 and 7
+(uint32), 13, 19 and 20 (bool). The last two follow the gap at 14–15.
+This agrees with the separate BZC trace for 2.26.37.71 above.
+
+**Implemented offline.** Rust Sticker maps those five fields into
+StickerAttributes on an admitted MediaEntry. The optional sticker object in
+`media-list --json` and its read-only HTTP response preserves explicit zero
+and false. Missing values stay absent. These declarations do not establish
+actual dimensions, playback or authorship. Text labels and emoji stay private.
+The text CLI and sealed reference remain unchanged.
+
+The literal-wire fixture in `sticker_projection_reference_and_cached_retrieval`
+checks the complete JSON projection from the encrypted store, including redaction.
+`sticker_display_fields_preserve_presence` checks missing and partial metadata
+and the unsigned width limit. **Unknown live.** No handset sample has verified
+these fields or the embedded audio branch.
+
+**Confirmed consumer.** In the same build [FPx.A00](apk/2.26.43.72-media-sticker-ingress/sticker-projector.txt)
+reads height and width at 01a2..01ae and copies animation at 027a..0282.
+At 0246..026e it combines Lottie (bit 0), AI (bit 1) and avatar (bit 2)
+into 9JS.A02. AI and avatar can coexist. Rust exposes their independent
+wire values and preserves presence instead of copying the packed Java
+storage representation. The WebP receiver still excludes Lottie.
