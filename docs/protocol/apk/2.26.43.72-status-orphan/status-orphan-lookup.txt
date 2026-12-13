@@ -1,0 +1,45 @@
+# APK-derived structural disassembly: LX/1vq;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A04(ZLLL) flags=0x11 registers=11
+  # full signature: LX/1vq;->A04(LX/0Dx;LX/0aq;Ljava/lang/String;)Z
+  0000..0002 op=12 const/4 v6, #0x0
+  0002..0004 op=12 const/4 v5, #0x1
+  0004..0006 op=12 const/4 v4, #0x2
+  0006..000a op=54 iget-object v0, v7, LX/1vq;->A03:LX/05a;
+  000a..000e op=54 iget-object v0, v0, LX/05a;->A00:LX/00x;
+  000e..0014 op=72 invoke-interface {v0}, LX/00x;->get()Ljava/lang/Object;
+  0014..0016 op=0c move-result-object v0
+  0016..001a op=1f check-cast v0, LX/0cM;
+  001a..0020 op=6e invoke-virtual {v0}, LX/0cM;->A07()Z
+  0020..0022 op=0a move-result v0
+  0022..0026 op=39 if-nez v0, +0x3
+  0026..0028 op=0f return v6
+  0028..002c op=54 iget-object v3, v9, LX/0aq;->A02:LX/0KU;
+  002c..0032 op=6e invoke-virtual {v8}, Lcom/whatsapp/infra/core/jid/Jid;->getRawString()Ljava/lang/String;
+  0032..0034 op=0c move-result-object v1
+  0034..0036 op=12 const/4 v0, #0x3
+  0036..003a op=23 new-array v2, v0, [Ljava/lang/String;
+  003a..003e op=4d aput-object v10, v2, v6
+  003e..0042 op=4d aput-object v1, v2, v5
+  0042..0046 op=1a const-string v0, "5"
+  0046..004a op=4d aput-object v0, v2, v4
+  004a..004e op=1a const-string v1, "StatusOrphanStore/HAS_REVOKE_TOMBSTONE_IN_TRANSACTION"
+  004e..0052 op=1a const-string v0, "SELECT 1 FROM status_orphan WHERE parent_key_id = ? AND parent_sender_user_jid = ? AND orphan_type = ? LIMIT 1"
+  0052..0058 op=6e invoke-virtual {v3, v0, v1, v2}, LX/0KU;->A0A(Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;)Landroid/database/Cursor;
+  0058..005a op=0c move-result-object v2
+  005a..0060 op=72 invoke-interface {v2}, Landroid/database/Cursor;->moveToFirst()Z
+  0060..0062 op=0a move-result v0
+  0062..0068 op=72 invoke-interface {v2}, Landroid/database/Cursor;->close()V
+  0068..006a op=0f return v0
+  006a..006c op=0d move-exception v1
+  006c..006e op=27 throw v1
+  006e..0070 op=0d move-exception v0
+  0070..0076 op=71 invoke-static {v2, v1}, LX/08N;->A00(Ljava/io/Closeable;Ljava/lang/Throwable;)V
+  0076..0078 op=27 throw v0
+  # exception table: 2 try range(s)
+  # catch <all> code_units 002d..0031 -> 0035
+  # catch <all> code_units 0036..0037 -> 0037
+.end method

@@ -6,19 +6,15 @@ use super::{
 use crate::{
     model::{
         ids::EventId,
+        jid::Jid,
         message::{MessageChange, MessageUpdate},
     },
+    store::Table,
     transport::{chat_settings, inbox},
 };
 
-pub(super) fn project(
-    tx: &WriteTx<'_>,
-    node: &Node,
-    payload: &[u8],
-) -> Result<Option<(SyncEvent, EventId)>> {
-    let Some((chat, actor)) = inbox::sender_key_chat(node) else {
-        return Ok(None);
-    };
+fn target(node: &Node, payload: &[u8]) -> Option<(Jid, Jid, MessageId)> {
+    let (chat, actor) = inbox::sender_key_chat(node)?;
     if node.description != "message"
         || chat.to_string() != "status@broadcast"
         || actor.agent != 0
@@ -26,23 +22,83 @@ pub(super) fn project(
         || !chat_settings::sender_revoke_edit(node)
         || context::root(payload) != Some(12)
     {
-        return Ok(None);
+        return None;
     }
     // FWh.CR9 checks presence before comparing ECd.A0T (REVOKE = 0).
-    let Some(protocol) = chat_settings::decode_envelope(payload).and_then(|p| p.protocol) else {
-        return Ok(None);
-    };
-    let Some(key) = protocol.key else {
-        return Ok(None);
-    };
+    let protocol = chat_settings::decode_envelope(payload)?.protocol?;
+    let key = protocol.key?;
     if protocol.type_ != Some(0)
         || key.from_me != Some(true)
         || key.remote_jid.as_deref() != Some("status@broadcast")
         || key.participant.is_some_and(|p| !p.is_empty())
     {
-        return Ok(None);
+        return None;
     }
-    let Some(id) = key.id.and_then(|v| MessageId::new(v).ok()) else {
+
+    DeviceAddress::from_jid(&actor).ok()?;
+    Some((chat, actor, MessageId::new(key.id?).ok()?))
+}
+
+// Android 2.26.43.72 ADn.A02 inserts type 5 for the authenticated poster
+// and parent key. 1vq.A04 checks that pair within the insertion transaction.
+fn orphan_key(actor: &Jid, id: &str) -> Vec<u8> {
+    format!("status-orphan-revoke:{}:{id}", actor.to_non_ad()).into_bytes()
+}
+
+pub(super) fn remember_missing(tx: &mut WriteTx<'_>, node: &Node, payload: &[u8]) -> Result<()> {
+    let Some((_, actor, id)) = target(node, payload) else {
+        return Ok(());
+    };
+    let raw = id.as_str();
+    let base = status_quote::lookup::base_id(raw);
+    for candidate in [Some(raw), (base != raw).then_some(base)]
+        .into_iter()
+        .flatten()
+    {
+        if tx
+            .get(
+                Table::Inbox,
+                format!("received:status@broadcast:{candidate}").as_bytes(),
+                1,
+            )?
+            .is_some()
+        {
+            return Ok(());
+        }
+    }
+    tx.put_json(Table::Checkpoints, &orphan_key(&actor, raw), 1, &true)
+}
+
+// 1tj.A0e 01c4..021c skips insertion on a matching revoke tombstone.
+pub(super) fn precedes(tx: &WriteTx<'_>, node: &Node, id: &MessageId) -> Result<bool> {
+    let Some((chat, actor)) = inbox::sender_key_chat(node) else {
+        return Ok(false);
+    };
+    if chat.to_string() != "status@broadcast" || actor.agent != 0 {
+        return Ok(false);
+    }
+    let raw = id.as_str();
+    let base = status_quote::lookup::base_id(raw);
+    for candidate in [Some(raw), (base != raw).then_some(base)]
+        .into_iter()
+        .flatten()
+    {
+        if tx
+            .get_json::<bool>(Table::Checkpoints, &orphan_key(&actor, candidate), 1)?
+            .unwrap_or(false)
+        {
+            return Ok(true);
+        }
+    }
+    Ok(false)
+}
+
+pub(super) fn project(
+    tx: &WriteTx<'_>,
+    node: &Node,
+    payload: &[u8],
+) -> Result<Option<(SyncEvent, EventId)>> {
+    let Some((chat, actor, id)) = target(node, payload) else {
         return Ok(None);
     };
     // Android 2.26.43.72 F17.A03 0124, 027a..02bc checks the base
@@ -51,7 +107,7 @@ pub(super) fn project(
     let id = if base != id.as_str()
         && tx
             .get(
-                crate::store::Table::Inbox,
+                Table::Inbox,
                 format!("received:status@broadcast:{base}").as_bytes(),
                 1,
             )?
@@ -99,7 +155,7 @@ mod tests {
             ids::{AccountId, EventCursor},
             time::Timestamp,
         },
-        store::{ConsumerId, MasterKey, OpenOptions, ProtocolStore, StaticKeySource, Table},
+        store::{ConsumerId, MasterKey, OpenOptions, ProtocolStore, StaticKeySource},
         transport::{
             inbox_events::{publish, tests::group_node},
             reactions,
@@ -131,6 +187,56 @@ mod tests {
             }),
             ..Default::default()
         }
+    }
+
+    #[test]
+    fn status_revoke_before_post_is_poster_bound_and_durable() {
+        let dir = tempfile::tempdir().unwrap();
+        let store = open_store(dir.path(), true);
+        let status = group_node().attr("from", "status@broadcast");
+        let revoke = status.clone().attr("id", "rev").attr("edit", "7");
+        let payload = revoke_envelope("fixture").encode_to_vec();
+        let rollback: Result<()> = store.write(|tx| {
+            assert!(publish(tx, b"rev", &revoke, &payload)?);
+            Err(crate::Error::invalid("test", "rollback"))
+        });
+        assert!(rollback.is_err());
+        let id = MessageId::new("fixture").unwrap();
+        store
+            .write(|tx| {
+                assert!(!precedes(tx, &status, &id)?);
+                assert!(publish(tx, b"rev", &revoke, &payload)?);
+                assert!(!publish(tx, b"rev", &revoke, &payload)?);
+                Ok(())
+            })
+            .unwrap();
+        drop(store);
+        let store = open_store(dir.path(), false);
+        store
+            .write(|tx| {
+                assert!(!precedes(
+                    tx,
+                    &status.clone().attr("participant", "2@lid"),
+                    &id
+                )?);
+                assert!(!precedes(tx, &status, &MessageId::new("other")?)?);
+                assert!(precedes(tx, &status, &MessageId::new("fixture__part__1")?)?);
+                let key = b"received:status@broadcast:fixture";
+                assert!(publish(tx, key, &status, b"\x0a\x04test")?);
+                assert!(!publish(tx, key, &status, b"\x0a\x04test")?);
+                Ok(())
+            })
+            .unwrap();
+        let events = store
+            .read_events(&ConsumerId::new("test").unwrap(), EventCursor::START, 10)
+            .unwrap();
+        assert_eq!(events.events.len(), 2);
+        assert!(
+            events
+                .events
+                .iter()
+                .all(|e| matches!(e.event, SyncEvent::UnsupportedMessage(_)))
+        );
     }
 
     #[test]
@@ -177,7 +283,7 @@ mod tests {
                 assert_eq!(update.key.id.as_str(), "fixture");
                 assert!(publish(tx, b"rev", &revoke, &payload)?);
                 assert!(project(tx, &revoke, &payload)?.is_none());
-                let actor = crate::model::jid::Jid::parse("15555550100@s.whatsapp.net").unwrap();
+                let actor = Jid::parse("15555550100@s.whatsapp.net").unwrap();
                 assert_eq!(
                     status_quote::lookup::saved_status(tx, part, &actor)?
                         .unwrap()

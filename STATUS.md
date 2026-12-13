@@ -1,3 +1,5 @@
+**Early status revocations (2026-12-13, offline).** A saved revocation from the same poster suppresses a late post before journal publication, including across restart. [Android evidence and limits](docs/protocol/status-context.md#revocation-before-arrival).
+
 **Status revocations (2026-12-13, offline).** [Multipart lookup](docs/protocol/status-context.md#multipart-revocation-lookup) now checks the base before the exact part. Matched poster revocations hide saved incoming posts from the recent view across journal pages while retaining the original event. [Evidence and limits](docs/protocol/status-context.md#poster-revocations).
 
 **Status broadcast age (2026-12-13, offline).** `events --recent-statuses` filters the next journal batch by server timestamp without acknowledging it. [Android cutoff and limits](docs/protocol/status-context.md#broadcast-age-window).

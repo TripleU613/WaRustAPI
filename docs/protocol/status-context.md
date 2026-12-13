@@ -193,5 +193,30 @@ a second delivery from revoking a different row. The update carries the
 resolved journal ID. The two-row regression uses repeated markers and
 checks the exact fallback, base precedence and replay after revocation.
 
-**Unknown.** Live key variants, part assembly, revocation before the
-original arrives and native retention. No live status was sent or revoked.
+**Unknown.** Live key variants, part assembly and native retention. No live status was sent or revoked.
+
+### Revocation before arrival
+
+**Confirmed, Android 2.26.43.72.** The [retained methods](apk/2.26.43.72-status-orphan/)
+separate legacy orphans from poster-bound revocation records. ADn.A01
+0072..008c logs the legacy case when both poster and post are unresolved.
+At 058c..0596 a resolved poster reaches ADn.A03, which calls ADn.A02
+inside a transaction. With 0cM.A07 enabled, ADn.A02 003c..0066 writes
+a type-5 record carrying the poster and target ID. 1vq.A04 queries
+status_orphan by parent_key_id, parent_sender_user_jid and type 5.
+1tj.A0e 01c4..021c checks for this record inside the insert transaction
+and takes the early completion path on a match.
+
+**Inferred Rust mapping, offline.** For a validated incoming revocation
+with no original inbox marker, save a checkpoint by bare authenticated
+poster and raw target ID. A late status checks its ID and, for a part,
+the base ID. The extra base check follows the multipart lookup convention.
+Matching content never becomes a new message in the journal. The journal
+retains opaque placeholders for the two deliveries, and the late post's
+marker blocks reprocessing. The encrypted capture is unchanged. Tests
+cover rollback, reopen, redelivery, different posters and unrelated IDs.
+
+**Unknown.** Native gate rollout, retention duration, poster alias changes,
+legacy orphan resolution and live multipart ordering. Rust currently
+requires the same bare identity for an early revocation and has no
+time-based cleanup for these checkpoints.

@@ -2079,7 +2079,12 @@ pub(super) fn publish(
 ) -> Result<bool> {
     if tx
         .get_json::<serde_json::Value>(Table::Inbox, key, 1)?
-        .is_some_and(|marker| marker["rejection"] == "sender_revoke_too_old")
+        .is_some_and(|marker| {
+            matches!(
+                marker["rejection"].as_str(),
+                Some("sender_revoke_too_old" | "status_revoked_before_arrival")
+            )
+        })
     {
         return Ok(false);
     }
@@ -2214,7 +2219,21 @@ pub(super) fn publish(
             return Ok(false);
         }
     }
-    let mut projected = projected;
+    let revoked_before_arrival = match &projected {
+        SyncEvent::NewMessage(message) if matches!(&message.key.chat,ChatId::Broadcast(b) if b.is_status()) => {
+            status_revoke::precedes(tx, node, &message.key.id)?
+        }
+        SyncEvent::UnsupportedMessage(_) => {
+            status_revoke::remember_missing(tx, node, payload)?;
+            false
+        }
+        _ => false,
+    };
+    let mut projected = if revoked_before_arrival {
+        unsupported_event(key)
+    } else {
+        projected
+    };
     if let SyncEvent::NewMessage(message) = &mut projected {
         status_quote::apply_policy(tx, message, payload, &own)?;
         status_notification::enrich(tx, &mut message.content)?;
@@ -2234,6 +2253,9 @@ pub(super) fn publish(
         crate::store::poll::PollCheckpoint::accept_inbox(tx, &envelope, &parent)?;
     }
     let mut marker = serde_json::json!({"event_id":envelope.event_id,"kind":envelope.event.kind()});
+    if revoked_before_arrival {
+        marker["rejection"] = "status_revoked_before_arrival".into();
+    }
     if revoke_too_old {
         marker["rejection"] = "sender_revoke_too_old".into();
     }

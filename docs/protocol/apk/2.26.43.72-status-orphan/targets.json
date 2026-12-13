@@ -1,0 +1,62 @@
+{
+  "status-orphan-insert": {
+    "class": "LX/1tj;",
+    "file": "status-orphan-insert.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0e",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/status_revoke.rs"
+    ]
+  },
+  "status-orphan-lookup": {
+    "class": "LX/1vq;",
+    "file": "status-orphan-lookup.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A04",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/status_revoke.rs"
+    ]
+  },
+  "status-orphan-manager": {
+    "class": "LX/ADn;",
+    "file": "status-orphan-manager.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A01",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/status_revoke.rs"
+    ]
+  },
+  "status-orphan-transaction": {
+    "class": "LX/ADn;",
+    "file": "status-orphan-transaction.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A03",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/status_revoke.rs"
+    ]
+  },
+  "status-orphan-write": {
+    "class": "LX/ADn;",
+    "file": "status-orphan-write.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A02",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/status_revoke.rs"
+    ]
+  }
+}
