@@ -1,0 +1,38 @@
+{
+  "action.txt": {
+    "bytes": 1076,
+    "sha256": "d2db667c14d1a9458c9ff71a336cb00e04747bb1bcbebf2c71948a5c3def4aa6"
+  },
+  "first.txt": {
+    "bytes": 940,
+    "sha256": "dc1a68c80e5ac2921acf67a0ff705a4adbb1ab8ebbd26784beca39262dee5cca"
+  },
+  "intent.txt": {
+    "bytes": 760,
+    "sha256": "a828975fdeabbc7ec9053830a53b732d6149c7e142948579ca1bf860e10e7ef1"
+  },
+  "inventory.json": {
+    "bytes": 2741,
+    "sha256": "362fcbfe5a062331bf8c4ee4c0eb6b616ee57b7a34d020c1a8b631aa9740a13a"
+  },
+  "manifest.json": {
+    "bytes": 1000,
+    "sha256": "af9eafff8b7060c2d4513d4adb98ec0d35c98c8b86dcf2b4ab47a31ae8fd25ef"
+  },
+  "revoked.txt": {
+    "bytes": 828,
+    "sha256": "049419d182cfffb9a33a9b5fd6a1b7e68c14c148efad29f95200c56f8d06d38d"
+  },
+  "targets.json": {
+    "bytes": 1719,
+    "sha256": "3b07378ca4595c07c9bba27802218ccc91da331030adc05cd26e1f60639aa110"
+  },
+  "title.txt": {
+    "bytes": 707,
+    "sha256": "fa07ae2b0e4b1edd348472145abdbbf01dbdab0bc2c1baeebcaad986f2292820"
+  },
+  "tokens.json": {
+    "bytes": 23020,
+    "sha256": "eb23b56ce46354e68e6c09f38d69e568e8c3a7c012bc02450e15454531cb002a"
+  }
+}

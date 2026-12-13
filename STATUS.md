@@ -1,3 +1,5 @@
+**Reminder dispatch (2026-12-13, offline).** [Message eligibility](docs/protocol/call-log.md#reminder-dispatch-decisions) checks settings, the payment exception and revoked types before exposing a notice. Explicit completion uses the original snapshot. No handset notification was sent.
+
 **Reminder notifications (2026-12-13, offline).** [Dispatch results](docs/protocol/call-log.md#reminder-notification-state) update the encrypted reminder and change the available button. Related message flags can be updated in memory. Device delivery remains unverified.
 
 **Stored reminder results (2026-12-13, offline).** [Call reminder persistence](docs/protocol/call-log.md#stored-call-reminder-results) applies supplied creation and cancellation results to encrypted local call history. Remote operations and device alarms remain unverified.

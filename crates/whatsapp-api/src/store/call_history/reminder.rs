@@ -322,4 +322,84 @@ mod tests {
         }
         assert_eq!(CallReminder::update_message_flags(&mut [], false), (54, 0));
     }
+
+    #[test]
+    fn reminder_dispatch_gates_and_snapshot_completion() {
+        use crate::model::call_log::{ReminderDispatch::*, ReminderMessage};
+        let (_dir, db) = temp_store(MasterKey::from_bytes([86; 32]));
+        let row = call(17);
+        let read = || db.read(|tx| row.key.read_local(tx)).unwrap().unwrap();
+        db.write(|tx| {
+            row.save_local(tx)?;
+            request().save_result(tx, &row, &[7], None, Some("Aa"), 100)
+        })
+        .unwrap();
+        let first = read();
+        // "Aa" and "BB" collide in Java. Never match by request code.
+        assert!(matches!(
+            first.reminder_dispatch("BB", 32, false, |_| panic!()),
+            Inactive
+        ));
+        assert!(matches!(
+            first.reminder_dispatch("Aa", 32, false, |_| None),
+            MissingMessage
+        ));
+        let revoked = |kind| Some(ReminderMessage { kind, actions: &[] });
+        for kind in [15, 64] {
+            assert!(matches!(
+                first.reminder_dispatch("Aa", 0, false, |_| revoked(kind)),
+                Disabled
+            ));
+            assert!(matches!(
+                first.reminder_dispatch("Aa", 32, false, |_| revoked(kind)),
+                Revoked
+            ));
+        }
+        for actions in [
+            &[None, Some("payment_reminder")][..],
+            &[Some("Payment_Reminder")][..],
+        ] {
+            assert!(matches!(
+                first.reminder_dispatch("Aa", 0, true, |_| Some(ReminderMessage {
+                    kind: 0,
+                    actions
+                })),
+                Disabled
+            ));
+        }
+        let eligible = |id| {
+            assert_eq!(id, 7);
+            Some(ReminderMessage {
+                kind: 0,
+                actions: &[Some("payment_reminder")],
+            })
+        };
+        assert!(matches!(
+            first.reminder_dispatch("Aa", 16, false, eligible),
+            Disabled
+        ));
+        let Ready(old) = first.reminder_dispatch("Aa", 16, true, eligible) else {
+            panic!()
+        };
+        assert!(old.center_initial_message);
+        assert_eq!(old.request_code, 2112);
+        assert!(!format!("{old:?}").contains("Aa"));
+        db.write(|tx| {
+            request().save_result(tx, &first, &[7], None, Some("BB"), 200)?;
+            assert!(!old.record_dispatched(tx)?);
+            Ok(())
+        })
+        .unwrap();
+        let second = read();
+        let Ready(current) = second.reminder_dispatch("BB", 32, false, eligible) else {
+            panic!()
+        };
+        assert_eq!(current.request_code, 2112);
+        assert!(!current.center_initial_message);
+        assert!(db.write(|tx| current.record_dispatched(tx)).unwrap());
+        assert!(matches!(
+            read().reminder_dispatch("BB", 32, false, |_| panic!()),
+            Inactive
+        ));
+    }
 }

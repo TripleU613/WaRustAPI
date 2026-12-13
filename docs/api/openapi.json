@@ -2581,6 +2581,20 @@
       "description": "Report the saved call clock path without exposing the timestamp."
     },
     {
+      "symbol": "whatsapp_api::model::call_log::CallHistoryRow::reminder_dispatch",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Resolve a matching reminder ID with flags, payment_enabled and a lookup returning message kind and ordered BUW actions. Outcomes are Inactive, MissingMessage, Disabled, Revoked or Ready with request_code, center_initial_message, TITLE_EN and GROUP."
+    },
+    {
+      "symbol": "whatsapp_api::model::call_log::ReminderNotice::record_dispatched",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Consume a ready notice after platform dispatch and record the event in a write transaction. Stale or repeated completions return false."
+    },
+    {
       "symbol": "whatsapp_api::model::call_log::CallHistoryRow::mark_reminder_notified",
       "x-cli": null,
       "x-transport": ["library"],

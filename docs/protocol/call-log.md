@@ -1380,3 +1380,28 @@ the associated message flags separately for in-memory updates. The ordinary
 history projection does not contain these flag words. No timer advances
 notification state. Native scheduling, handset display and user observation
 remain **unknown**.
+
+### Reminder dispatch decisions
+
+**Confirmed in Android 2.26.43.72.** [ReminderNotificationHandler$handleNotification$1.invokeSuspend](apk/2.26.43.72-call-reminder-notified/handler.txt)
+0274–0308 exits for a missing message. If [3Bb.A00](apk/2.26.43.72-call-confirmation-reminder/gate.txt)
+finds bit 0x20 clear in setting 0x3da5, the sole exception requires BUW,
+the exact action payment_reminder and setting 0x5fd9 enabled.
+[CVV.A00](apk/2.26.43.72-call-reminder-dispatch/action.txt) reads the
+[first action only](apk/2.26.43.72-call-reminder-dispatch/first.txt).
+[1dX.A0Q](apk/2.26.43.72-call-reminder-dispatch/revoked.txt) then excludes
+18U.A0i values 15 and 64. These exits bypass reminderNotified.
+
+At 0318–039c the Java hash of the reminder ID becomes the
+[request code](apk/2.26.43.72-call-reminder-dispatch/intent.txt).
+Bit 0x10 controls extra_center_initial_message. The handler sets
+extra_is_from_reminder_notification true and attaches a separate logging ID.
+At 03ea [F3q.A08](apk/2.26.43.72-call-reminder-dispatch/title.txt) reads
+0x7f123de5 (default 🔔 Reminder in aapt2 dump resources). The notification
+group at 0494 is group_reminders.
+
+**Inferred local integration.** Rust filters unmatched and already notified
+records before lookup, then lets the caller supply the message kind and BUW
+action names. A ready notice retains the original snapshot and full ID so a
+colliding request code cannot mark a replacement. Only an explicit dispatch
+completion changes the store. Platform presentation and delivery remain **unknown**.
