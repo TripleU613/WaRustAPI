@@ -6,7 +6,7 @@ pub use extra::{
 mod composition;
 pub use composition::{TeeAlbumComposition, tee_member_ready};
 mod state;
-pub use state::{AlbumRow, AlbumState, StoredAlbum};
+pub use state::{AlbumMember, AlbumRow, AlbumState, StoredAlbum};
 
 use super::ids::{EventCursor, MessageId};
 use super::message::{Album, MediaKind, Message, MessageContent, MessageKey};

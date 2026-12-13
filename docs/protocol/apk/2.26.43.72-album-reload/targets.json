@@ -1,0 +1,74 @@
+{
+  "dispatch": {
+    "class": "LX/DEN;",
+    "file": "dispatch.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "BbA",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/album/state.rs"
+    ]
+  },
+  "eligible": {
+    "class": "LX/DEN;",
+    "file": "eligible.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "BM8",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/album/state.rs"
+    ]
+  },
+  "flag": {
+    "class": "LX/18U;",
+    "file": "flag.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0g",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/album/state.rs"
+    ]
+  },
+  "load": {
+    "class": "LX/DEN;",
+    "file": "load.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A00",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/album/state.rs"
+    ]
+  },
+  "pair": {
+    "class": "LX/18i;",
+    "file": "pair.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0x",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/album/state.rs"
+    ]
+  },
+  "query": {
+    "class": "LX/0y7;",
+    "file": "query.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "AW6",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/album/state.rs"
+    ]
+  }
+}

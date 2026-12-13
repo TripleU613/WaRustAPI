@@ -289,3 +289,29 @@ using a replacement caption. Each edited member counts once. Sender
 declarations, captions, filenames and identifiers stay out of the result.
 The command sends no acknowledgements and leaves consumer cursors alone.
 **Unknown.** These counts cannot establish a remote device's album state.
+
+## Reloading album members
+
+**Confirmed, Android 2.26.43.72.** [DEN.BM8](apk/2.26.43.72-album-reload/eligible.txt)
+0008..0038 checks that the parent is 18i, [18U.A0g](apk/2.26.43.72-album-reload/flag.txt)
+finds 0x800 in A0o, and property 0x2150 is enabled. In
+[DEN.BbA](apk/2.26.43.72-album-reload/dispatch.txt) property 0x3a2a controls
+locking on 18i.A04. Both branches invoke A00.
+
+[DEN.A00](apk/2.26.43.72-album-reload/load.txt) passes the parent row and
+1wm.A09 to 0y6.AW6. The [0y7 query](apk/2.26.43.72-album-reload/query.txt)
+joins available_message_view and orders by signed sort_id ascending. At
+0062..0082 the loader appends 1eQ rows to the first list and otherwise
+1f0 rows to the second. Null and other results fall through. There is no
+deduplication. Both close calls precede the [18i.A0x pair assignment](apk/2.26.43.72-album-reload/pair.txt).
+No counter or flag assignment occurs in this loader.
+
+**Offline Rust mapping.** AlbumState::reload_members accepts decoded rows
+for one album. Stable sorting each list preserves its relative cursor order.
+An empty successful load replaces both lists. A skipped load consumes no
+rows and an error leaves both lists unchanged. A later insertion uses the
+[loaded list rules](#loaded-album-assembly). Journal cursors carry no Android
+sort IDs, so journal inspection continues to use local history.
+
+**Unknown.** SQL tie order, live feature settings and scheduling across
+concurrent callbacks. Equal sort IDs retain caller order in Rust.

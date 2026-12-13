@@ -1,0 +1,31 @@
+# APK-derived structural disassembly: LX/DEN;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method BbA(VL) flags=0x1 registers=5
+  # full signature: LX/DEN;->BbA(LX/1eN;)V
+  0000..0006 op=71 invoke-static {v4}, LX/8t4;->A0X(LX/1eN;)LX/18U;
+  0006..0008 op=0c move-result-object v2
+  0008..000c op=20 instance-of v0, v2, LX/18i;
+  000c..0010 op=38 if-eqz v0, +0x1e
+  0010..0014 op=1f check-cast v2, LX/18i;
+  0014..0018 op=38 if-eqz v2, +0x1a
+  0018..001c op=54 iget-object v1, v3, LX/DEN;->A02:LX/08Y;
+  001c..0020 op=13 const/16 v0, #0x3a2a
+  0020..0026 op=6e invoke-virtual {v1, v0}, LX/00E;->A14(I)Z
+  0026..0028 op=0a move-result v0
+  0028..002c op=38 if-eqz v0, +0xd
+  002c..0030 op=54 iget-object v1, v2, LX/18i;->A04:LX/1eN;
+  0030..0032 op=1d monitor-enter
+  0032..0038 op=70 invoke-direct {v3, v2}, LX/DEN;->A00(LX/18i;)V
+  0038..003a op=1e monitor-exit
+  003a..003c op=0e return-void
+  003c..003e op=0d move-exception v0
+  003e..0040 op=1e monitor-exit
+  0040..0042 op=27 throw v0
+  0042..0048 op=70 invoke-direct {v3, v2}, LX/DEN;->A00(LX/18i;)V
+  0048..004a op=0e return-void
+  # exception table: 1 try range(s)
+  # catch <all> code_units 0019..001c -> 001e
+.end method

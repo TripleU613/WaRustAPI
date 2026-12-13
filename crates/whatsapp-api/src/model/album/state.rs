@@ -9,6 +9,17 @@ pub struct AlbumRow {
     pub sort_id: i64,
 }
 
+/// Decoded associated row from the Android album cursor.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum AlbumMember {
+    /// DEN.A00 first checks for 1eQ.
+    Media(AlbumRow),
+    /// Non-media 1f0 row.
+    Revoked(AlbumRow),
+    /// Null or unrecognized decoded message.
+    Other,
+}
+
 /// Observed Android album counters and optional loaded media list.
 /// Invoke once per native callback. Use AlbumView for deduplicated journal input.
 #[derive(Default, Clone, Debug, PartialEq, Eq)]
@@ -29,6 +40,39 @@ pub struct AlbumState {
 const HAS_MEDIA: i64 = 0x800;
 
 impl AlbumState {
+    /// Replay DEN.BM8 and BbA for this album. Supply Android property
+    /// 0x2150 and decoded A09 associations for this parent only. A skipped
+    /// load returns false without consuming rows. A failed read preserves
+    /// both lists. Equal sort IDs preserve the supplied order.
+    pub fn reload_members<E>(
+        &mut self,
+        enabled: bool,
+        rows: impl IntoIterator<Item = Result<AlbumMember, E>>,
+    ) -> Result<bool, E> {
+        // 2.26.43.72 DEN.BM8 calls 18U.A0g(0x800). BbA calls A00
+        // in both synchronization branches of property 0x3a2a.
+        if self.flags & HAS_MEDIA == 0 || !enabled {
+            return Ok(false);
+        }
+        let mut media = Vec::new();
+        let mut revoked = Vec::new();
+        for row in rows {
+            match row? {
+                AlbumMember::Media(row) => media.push(row),
+                AlbumMember::Revoked(row) => revoked.push(row),
+                AlbumMember::Other => {}
+            }
+        }
+        // 0y7.AW6 orders by sort_id ASC. Stable sorting each partition
+        // gives the same subsequences as DEN.A00's single ordered cursor.
+        media.sort_by_key(|row| row.sort_id);
+        revoked.sort_by_key(|row| row.sort_id);
+        // DEN.A00 0082..0094 publishes the pair only after both closes.
+        self.loaded = Some(media);
+        self.revoked = revoked;
+        Ok(true)
+    }
+
     fn counter(&mut self, kind: i32) -> Option<&mut i64> {
         // F3O.A02 and A04 via A00. Type 13 is GIF and 82 is PTV.
         match kind {
@@ -174,6 +218,57 @@ mod tests {
     fn row(row_id: i64, sort_id: i64) -> AlbumRow {
         AlbumRow { row_id, sort_id }
     }
+    #[test]
+    fn reload_replaces_both_lists_only_after_a_complete_read() {
+        use AlbumMember::{Media, Other, Revoked};
+        let mut state = AlbumState {
+            images: 12,
+            videos: 3,
+            flags: 4,
+            loaded: Some(vec![row(10, 5)]),
+            revoked: vec![row(11, 6)],
+        };
+        let unread = || {
+            std::iter::from_fn(|| -> Option<Result<AlbumMember, ()>> {
+                panic!("skipped cursor read")
+            })
+        };
+        assert_eq!(state.reload_members(true, unread()), Ok(false));
+        state.flags |= HAS_MEDIA;
+        assert_eq!(state.reload_members(false, unread()), Ok(false));
+        let before = state.clone();
+        let a = row(1, i64::MAX);
+        let b = row(2, i64::MIN);
+        let c = row(3, i64::MIN);
+        assert_eq!(
+            state.reload_members(true, [Ok(Media(a)), Ok(Revoked(b)), Err("read")]),
+            Err("read")
+        );
+        assert_eq!(state, before);
+        let input = [
+            Media(a),
+            Revoked(a),
+            Media(c),
+            Other,
+            Revoked(b),
+            Media(b),
+            Revoked(b),
+        ];
+        assert_eq!(state.reload_members(true, input.map(Ok::<_, ()>)), Ok(true));
+        assert_eq!(state.loaded, Some(vec![c, b, a]));
+        assert_eq!(state.revoked, [b, b, a]);
+        assert_eq!(
+            (state.images, state.videos, state.flags),
+            (12, 3, 4 | HAS_MEDIA)
+        );
+        assert!(state.insert(row(4, 0), 1, false));
+        assert_eq!(state.loaded, Some(vec![c, b, row(4, 0), a]));
+        assert_eq!(state.reload_members::<()>(true, []), Ok(true));
+        assert_eq!(state.loaded, Some(vec![]));
+        assert!(state.revoked.is_empty());
+        assert_eq!(state.images, 13);
+    }
+
     #[test]
     fn revoked_callbacks_preserve_order_and_survive_removal() {
         let mut state = AlbumState::default();

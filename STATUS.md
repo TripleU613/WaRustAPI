@@ -1,3 +1,5 @@
+**Album reload (2026-12-13, offline).** [AlbumState::reload_members](docs/protocol/album-links.md#reloading-album-members) replaces both member lists after a successful read, preserving counters. SQL ties and live scheduling remain unverified.
+
 **Poll image associations (2026-12-13, offline).** [Replay](docs/protocol/android-polls.md#image-association-replay) now joins ordered loading, kind changes, append, invalidation and reload on borrowed messages. Child metadata is computed separately. Live order remains unknown.
 
 **Poll image refresh (2026-12-13, offline).** [PollImageState](docs/protocol/android-polls.md#image-cache-refresh) tracks Android parent status and clears loaded winners independently. Callers supply association counts and keys. Live callbacks remain unverified.

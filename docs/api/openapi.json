@@ -2415,6 +2415,13 @@
       "description": "Project Android message_album columns from the parent row ID, observed counts and nullable expectations."
     },
     {
+      "symbol": "whatsapp_api::model::album::AlbumState::reload_members",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Supply property 0x2150 and fallible AlbumMember rows for one Android album. With the media flag set and property enabled, replace active and revoked lists in signed sort order after a complete read. Keep duplicates, flags and stored counters. Returns false on skip."
+    },
+    {
       "symbol": "whatsapp_api::model::album::AlbumState::append_revoked",
       "x-cli": null,
       "x-transport": ["library"],
