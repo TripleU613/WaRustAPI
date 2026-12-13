@@ -1605,12 +1605,51 @@ sorts against A07 directly, with no model evaluation.
 a list of local user key and prediction pairs. A prediction uses the same
 `outputs` and `score` fields as the reader returns. Last entry wins.
 Use `force_refresh: true` to ignore those entries. In ordinary reads a saved
-prediction bypasses the supplied forest and any adjustments. The CLI still
+prediction bypasses the supplied model and any adjustments. The CLI still
 projects requested feature maps for inspection. Each row reports
-`score_source` as `cached`, `computed` or `missing`. With no forest, missing
+`score_source` as `cached`, `computed` or `missing`. With no scoring model, missing
 predictions remain absent. This snapshot is independent of daily engagement
 cache hits. The library can retain the updated map across refreshes.
 The CLI uses one in-memory snapshot per invocation.
 
 **Unknown.** Device refresh triggers, cache lifetime beyond this ranker
 instance and production feature availability have not been verified.
+
+## Fallback status scores
+
+**Confirmed, Android 2.26.43.72.** [I4h.CV0](apk/2.26.43.72-status-boost/apply.txt)
+010c–015e selects I4i if the tree model loader returns null.
+[IDJ.invoke](apk/2.26.43.72-status-categories/resolve.txt) 049c–04e2
+passes string property 13646 (0x354e) and the integer in 195.A01.
+[195 construction](apk/2.26.43.72-status-logistic-settings/lazy.txt)
+assigns that lazy field case 27. [1XC.invoke](apk/2.26.43.72-status-logistic-settings/offset.txt)
+case 27 enters 0756 and reads property 11493 (0x2ce5) through the
+[integer getter](apk/2.26.43.72-status-logistic-settings/property.txt).
+Case 28 belongs to a different field.
+
+The [I4i constructor](apk/2.26.43.72-status-logistic/coefficients.txt)
+reads double coefficients from a JSON object. A JSON exception anywhere
+in the loop discards the entire map. [I4i.AI0](apk/2.26.43.72-status-logistic/predict.txt)
+0014–0096 converts each numeric input to float, widens to double,
+multiplies by the corresponding double weight or zero and adds the
+intercept last. Missing coefficients therefore yield a prior of 0.5.
+
+[Hex construction](apk/2.26.43.72-status-logistic/resolve.txt) 0012–0048
+copies HMX.A00 and A02 from Hdu.A07. [Hdu.A05](apk/2.26.43.72-status-rates/assemble.txt)
+0734–0752 pairs A07.A02 with [Ggz.A0S](apk/2.26.43.72-status-rates/keys.txt),
+the thirty-day impressions key. The [click ratio](apk/2.26.43.72-status-rates/click.txt)
+uses A00 as numerator. AI0 0096–0106 adds thirty-day clicks to the sigmoid
+prior, then divides by thirty-day impressions plus the constructor offset.
+The denominator uses wrapping Java int addition. A negative or nonfinite
+result becomes zero. Named outputs are empty. The same score adjustment
+rules run afterward.
+
+**Local.** In JSON for `status-cache-read`, supply `feature_selection` and
+`"logistic":{"coefficients":"{}","denominator_offset":5}` to select this
+path. With two clicks and five impressions, the score is 0.25. Supplying
+both forest and logistic fails validation. Order keys and saved scores
+work with either model.
+
+**Unknown.** Live coefficients, the offset and the loader outcome depend
+on runtime state. Rust iterates numeric inputs in sorted key order.
+Floating-point rounding can differ if Android iterates in another order.

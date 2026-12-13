@@ -1,0 +1,53 @@
+{
+  "apk_sha256": "887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e",
+  "include_exception_tables": true,
+  "include_register_flow": true,
+  "include_method_signatures": true,
+  "targets": {
+    "coefficients": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/status_ranking/forest/logistic.rs"
+      ],
+      "anchors": [],
+      "method": "<init>",
+      "class": "LX/I4i;",
+      "method_shorty": "VLI"
+    },
+    "predict": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/status_ranking/forest/logistic.rs"
+      ],
+      "anchors": [],
+      "method": "AI0",
+      "class": "LX/I4i;",
+      "method_shorty": "LL"
+    },
+    "resolve": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/status_ranking/forest/logistic.rs"
+      ],
+      "anchors": [],
+      "method": "<init>",
+      "class": "LX/Hex;",
+      "method_shorty": "VLLLL"
+    },
+    "clicks": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/status_ranking/forest/logistic.rs"
+      ],
+      "anchors": [],
+      "method": "A0J",
+      "class": "LX/3q5;",
+      "method_shorty": "IL"
+    },
+    "impressions": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/status_ranking/forest/logistic.rs"
+      ],
+      "anchors": [],
+      "method": "A05",
+      "class": "LX/6og;",
+      "method_shorty": "ILI"
+    }
+  }
+}

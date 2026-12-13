@@ -2318,6 +2318,13 @@
       "x-live": false
     },
     {
+      "symbol": "whatsapp_api::model::status_ranking::forest::logistic::Logistic::predict",
+      "description": "Calculate the Android fallback status score using numeric features and thirty-day counters.",
+      "x-cli": "status-cache-read",
+      "x-transport": ["library", "cli"],
+      "x-live": false
+    },
+    {
       "symbol": "whatsapp_api::model::status_ranking::forest::Forest::predict",
       "description": "Score the projected status maps with a supplied per-tree model and return named outputs and their weighted sum.",
       "x-cli": "status-cache-read",
@@ -23987,6 +23994,7 @@
           "whatsapp_api::model::status_ranking::score_cache::ScoreCache::get",
           "whatsapp_api::model::status_ranking::score_cache::ScoreCache::refresh",
           "whatsapp_api::model::status_ranking::order::presentation_order",
+          "whatsapp_api::model::status_ranking::forest::logistic::Logistic::predict",
           "whatsapp_api::model::status_ranking::forest::Forest::predict",
           "whatsapp_api::model::status_ranking::features::Viewer::categories",
           "whatsapp_api::model::status_ranking::features::Categories::for_row",
@@ -24238,11 +24246,22 @@
                     },
                     "description": "Resolved local membership sets and supplied wall clock. Chat elapsed time also requires chat_context."
                   },
+                  "logistic": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "description": "Offline I4i fallback. Requires feature_selection and excludes forest. Uses thirty-day clicks and impressions. No viewer is required.",
+                    "required": ["coefficients", "denominator_offset"],
+                    "properties": {
+                      "coefficients": {"type":"string","description":"Android property 13646 as a JSON object string with numeric feature weights and optional intercept. An invalid entry discards the coefficient map."},
+                      "denominator_offset": {"type":"integer","format":"int32","description":"Android property 11493, a signed offset added to thirty-day impressions before division."},
+                      "boost_config": {"type":"string","description":"Optional status adjustment rules in the same format as forest.boost_config."}
+                    }
+                  },
                   "score_cache": {
                     "type": "object",
                     "additionalProperties": false,
                     "required": ["entries"],
-                    "description": "Optional local status predictions for JSON output. Last entry per local user key wins. With a forest, compute only missing scores.",
+                    "description": "Optional local status predictions for JSON output. Last entry per local user key wins. With forest or logistic, compute only missing scores.",
                     "properties": {
                       "entries": {
                         "type": "array",
@@ -24261,7 +24280,7 @@
                   },
                   "order_keys": {
                     "type": "array",
-                    "description": "JSON output only. Supply one resolved HeD key per source.input.users position, including repeats. Without a forest only supplied saved scores are available.",
+                    "description": "JSON output only. Supply one resolved HeD key per source.input.users position, including repeats. Without a scoring model only supplied saved scores are available.",
                     "items": {
                       "type": "object",
                       "additionalProperties": false,
@@ -24727,6 +24746,9 @@
                     }
                   }
                 },
+                "allOf": [
+                  {"if":{"required":["logistic"]},"then":{"required":["feature_selection"],"not":{"required":["forest"]}}}
+                ],
                 "required": [
                   "source",
                   "blobs"
@@ -24809,7 +24831,7 @@
                             "format": "double"
                           }
                         },
-                        "description": "Present for saved or computed scores. Named predictions in model order and combined score after any eligible boost_config adjustments."
+                        "description": "Present for saved or computed scores. Named predictions in model order and combined score after any eligible boost_config adjustments. Logistic scores have an empty outputs array."
                       },
                       "categorical_features": {
                         "type": "object",

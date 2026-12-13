@@ -82,7 +82,7 @@ pub fn cache_read(json: bool) -> Result<(), Error> {
     use whatsapp_api::model::status_ranking::{
         PostCache, PostRow,
         features::{Activity, FeatureSelection, Viewer},
-        forest::{Forest, Prediction},
+        forest::{Forest, Prediction, logistic::Logistic},
         order::{OrderKey, presentation_order},
         score_cache::ScoreCache,
     };
@@ -110,6 +110,7 @@ pub fn cache_read(json: bool) -> Result<(), Error> {
         activity: Option<Activity>,
         viewer: Option<Viewer>,
         forest: Option<Forest>,
+        logistic: Option<Logistic>,
         order_keys: Option<Vec<OrderKey>>,
         score_cache: Option<ScoreCache>,
     }
@@ -124,6 +125,7 @@ pub fn cache_read(json: bool) -> Result<(), Error> {
         activity,
         viewer,
         forest,
+        logistic,
         order_keys,
         mut score_cache,
     } = read()?;
@@ -159,6 +161,12 @@ pub fn cache_read(json: bool) -> Result<(), Error> {
                 "order_keys requires JSON output",
             ));
         }
+    }
+    if logistic.is_some() && (forest.is_some() || feature_selection.is_none()) {
+        return Err(Error::invalid(
+            "status_cache_read",
+            "logistic requires feature_selection and excludes forest",
+        ));
     }
     if forest.is_some() && viewer.is_none() {
         return Err(Error::invalid(
@@ -229,21 +237,32 @@ pub fn cache_read(json: bool) -> Result<(), Error> {
                 .map(|user| cache.get(*user).is_some())
                 .collect::<Vec<_>>()
         });
-        if let (Some(cache), Some(model)) = (&mut score_cache, &forest) {
+        let predict =
+            |index: usize,
+             numeric: &std::collections::BTreeMap<String, serde_json::Number>,
+             strings: Option<&std::collections::BTreeMap<String, String>>| {
+                if let Some(model) = &logistic {
+                    Some(model.predict(numeric, results[index].windows.thirty_days))
+                } else {
+                    Some(forest.as_ref()?.predict(numeric, strings?))
+                }
+            };
+        let scoring = forest.is_some() || logistic.is_some();
+        if let Some(cache) = &mut score_cache
+            && scoring
+        {
             cache.refresh(&users, |i| {
                 let (numeric, strings) = project(i);
-                Some(model.predict(&numeric?, &strings?))
+                predict(i, &numeric?, strings.as_ref())
             });
         }
         let preview = |(index, input)| {
             let (numeric_features, categorical_features) = project(index);
             let prediction = match &score_cache {
                 Some(cache) => cache.get(users[index]).cloned(),
-                None => forest
+                None => numeric_features
                     .as_ref()
-                    .zip(numeric_features.as_ref())
-                    .zip(categorical_features.as_ref())
-                    .map(|((model, numeric), strings)| model.predict(numeric, strings)),
+                    .and_then(|numeric| predict(index, numeric, categorical_features.as_ref())),
             };
             let score_source = hits.as_ref().map(|found| {
                 if found[index] {
@@ -273,7 +292,7 @@ pub fn cache_read(json: bool) -> Result<(), Error> {
                 keys.into_iter()
                     .zip(users.iter().map(|id| cache.get(*id).map(|p| p.score)))
                     .collect()
-            } else if forest.is_none() {
+            } else if !scoring {
                 keys.into_iter().map(|k| (k, None)).collect()
             } else {
                 keys.into_iter()

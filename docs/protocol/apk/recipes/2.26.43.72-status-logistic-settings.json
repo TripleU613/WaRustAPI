@@ -1,0 +1,35 @@
+{
+  "apk_sha256": "887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e",
+  "include_exception_tables": true,
+  "include_register_flow": true,
+  "include_method_signatures": true,
+  "targets": {
+    "lazy": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/status_ranking/forest/logistic.rs"
+      ],
+      "anchors": [],
+      "method": "<init>",
+      "class": "LX/195;",
+      "method_shorty": "V"
+    },
+    "offset": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/status_ranking/forest/logistic.rs"
+      ],
+      "anchors": [],
+      "method": "invoke",
+      "class": "LX/1XC;",
+      "method_shorty": "L"
+    },
+    "property": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/status_ranking/forest/logistic.rs"
+      ],
+      "anchors": [],
+      "method": "A05",
+      "class": "LX/00E;",
+      "method_shorty": "LLI"
+    }
+  }
+}

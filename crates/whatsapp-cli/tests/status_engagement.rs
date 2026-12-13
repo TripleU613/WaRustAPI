@@ -1280,3 +1280,49 @@ fn cached_status_scores_can_order_without_a_model_or_fill_only_misses() {
     assert_ne!(fresh[0]["prediction"], saved[0]["prediction"]);
     assert_eq!(fresh[0]["prediction"], fresh[2]["prediction"]);
 }
+
+#[test]
+fn logistic_status_fallback_uses_monthly_clicks_and_handles_bad_weights() {
+    let mut data = serde_json::json!({
+    "source":{"input":{"today":100,"day":90,"week":30,"thirty_days":1,"users":[1,2],"signals":[],"rows":[
+    {"user":1,"date_time":2,"counts":{"clicks":2,"impressions":5}}]}},
+    "blobs":[],"feature_selection":{"omit_personalised":false,"enabled_properties":[]},
+    "order_keys":[{"jid_type":0,"secondary":3},{"jid_type":0,"secondary":9}],
+    "logistic":{"coefficients":"{\"platform\":\"1.5\",\"intercept\":-3}","denominator_offset":5}
+    });
+    let read = |data: &serde_json::Value| {
+        let out = run(&data.to_string(), "status-cache-read");
+        assert!(
+            out.status.success(),
+            "{}",
+            String::from_utf8_lossy(&out.stderr)
+        );
+        serde_json::from_slice::<Vec<serde_json::Value>>(&out.stdout).unwrap()
+    };
+    let rows = read(&data);
+    assert_eq!(
+        rows[0]["prediction"],
+        serde_json::json!({"score":0.25,"outputs":[]})
+    );
+    assert_eq!(rows[1]["prediction"]["score"], 0.1);
+    assert_eq!(rows[0]["presentation_position"], 1);
+    data["logistic"]["coefficients"] = r#"{"intercept":9,"invalid":false}"#.into();
+    assert_eq!(read(&data), rows);
+    data["logistic"]["coefficients"] = r#"{"platform":1.5}"#.into();
+    data["score_cache"] = serde_json::json!({"entries":[]});
+    let scored = read(&data);
+    assert_eq!(scored[1]["score_source"], "computed");
+    assert!(
+        (scored[1]["prediction"]["score"].as_f64().unwrap() - 0.19051482536448665).abs() < 1e-14
+    );
+    for offset in [0, -6, i32::MAX] {
+        data["logistic"]["denominator_offset"] = offset.into();
+        let rows = read(&data);
+        assert_eq!(
+            rows[if offset == 0 { 1 } else { 0 }]["prediction"]["score"],
+            0.0
+        );
+    }
+    data["forest"] = serde_json::json!({"proto_hex":"1800"});
+    assert!(!run(&data.to_string(), "status-cache-read").status.success());
+}

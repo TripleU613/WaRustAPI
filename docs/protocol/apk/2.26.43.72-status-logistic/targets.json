@@ -1,0 +1,67 @@
+{
+  "clicks": {
+    "class": "LX/3q5;",
+    "file": "clicks.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0J",
+    "method_shorty": "IL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/status_ranking/forest/logistic.rs"
+    ]
+  },
+  "coefficients": {
+    "class": "LX/I4i;",
+    "file": "coefficients.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "<init>",
+    "method_shorty": "VLI",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/status_ranking/forest/logistic.rs"
+    ]
+  },
+  "impressions": {
+    "class": "LX/6og;",
+    "file": "impressions.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A05",
+    "method_shorty": "ILI",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/status_ranking/forest/logistic.rs"
+    ]
+  },
+  "predict": {
+    "class": "LX/I4i;",
+    "file": "predict.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "AI0",
+    "method_shorty": "LL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/status_ranking/forest/logistic.rs"
+    ]
+  },
+  "resolve": {
+    "class": "LX/Hex;",
+    "file": "resolve.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "<init>",
+    "method_shorty": "VLLLL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/status_ranking/forest/logistic.rs"
+    ]
+  }
+}

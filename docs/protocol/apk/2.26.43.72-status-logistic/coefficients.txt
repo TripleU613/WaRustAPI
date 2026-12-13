@@ -1,0 +1,43 @@
+# APK-derived structural disassembly: LX/I4i;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method <init>(VLI) flags=0x10001 registers=9
+  # full signature: LX/I4i;-><init>(Ljava/lang/String;I)V
+  0000..0002 op=12 const/4 v0, #0x0
+  0002..0008 op=71 invoke-static {v7, v0}, LX/00l;->A09(Ljava/lang/Object;I)V
+  0008..000e op=70 invoke-direct {v6}, Ljava/lang/Object;-><init>()V
+  000e..0012 op=59 iput v8, v6, LX/I4i;->A00:I
+  0012..0018 op=71 invoke-static {v7}, LX/3q0;->A1B(Ljava/lang/String;)Lorg/json/JSONObject;
+  0018..001a op=0c move-result-object v5
+  001a..0020 op=71 invoke-static {}, LX/2L6;->A1E()Ljava/util/HashMap;
+  0020..0022 op=0c move-result-object v4
+  0022..0028 op=6e invoke-virtual {v5}, Lorg/json/JSONObject;->keys()Ljava/util/Iterator;
+  0028..002a op=0c move-result-object v3
+  002a..0030 op=72 invoke-interface {v3}, Ljava/util/Iterator;->hasNext()Z
+  0030..0032 op=0a move-result v0
+  0032..0036 op=38 if-eqz v0, +0x12
+  0036..003c op=71 invoke-static {v3}, LX/2LB;->A1A(Ljava/util/Iterator;)Ljava/lang/String;
+  003c..003e op=0c move-result-object v2
+  003e..0044 op=6e invoke-virtual {v5, v2}, Lorg/json/JSONObject;->getDouble(Ljava/lang/String;)D
+  0044..0046 op=0b move-result-wide v0
+  0046..004c op=71 invoke-static {v0, v1}, Ljava/lang/Double;->valueOf(D)Ljava/lang/Double;
+  004c..004e op=0c move-result-object v0
+  004e..0054 op=6e invoke-virtual {v4, v2, v0}, Ljava/util/AbstractMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+  0054..0056 op=28 goto -0x15
+  0056..0058 op=12 const/4 v0, #0x0
+  0058..005e op=71 invoke-static {v4, v0}, LX/00l;->A09(Ljava/lang/Object;I)V
+  005e..0062 op=22 new-instance v0, Lcom/google/common/collect/ImmutableMap$Builder;
+  0062..0068 op=70 invoke-direct {v0}, Lcom/google/common/collect/ImmutableMap$Builder;-><init>()V
+  0068..006e op=6e invoke-virtual {v0, v4}, Lcom/google/common/collect/ImmutableMap$Builder;->putAll(Ljava/util/Map;)Lcom/google/common/collect/ImmutableMap$Builder;
+  006e..0074 op=6e invoke-virtual {v0}, Lcom/google/common/collect/ImmutableMap$Builder;->build()Lcom/google/common/collect/ImmutableMap;
+  0074..0076 op=0c move-result-object v0
+  0076..007c op=71 invoke-static {v0}, LX/00l;->A05(Ljava/lang/Object;)V
+  007c..007e op=28 goto +0x2
+  007e..0080 op=12 const/4 v0, #0x0
+  0080..0084 op=5b iput-object v0, v6, LX/I4i;->A01:Ljava/util/Map;
+  0084..0086 op=0e return-void
+  # exception table: 1 try range(s)
+  # catch Lorg/json/JSONException; code_units 0009..003f -> 003f
+.end method

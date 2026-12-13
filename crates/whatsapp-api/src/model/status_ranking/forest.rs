@@ -1,6 +1,7 @@
 //! Android 2.26.43.72 status ranking, resolved trees and compact forests.
 mod boost;
 mod compact;
+pub mod logistic;
 mod proto;
 use serde::{Deserialize, Serialize};
 use serde_json::Number;

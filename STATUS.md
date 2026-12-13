@@ -1,3 +1,5 @@
+**Fallback status scores (2026-12-13, offline).** The [Android logistic fallback](docs/protocol/status.md#fallback-status-scores) uses supplied coefficients and merged thirty-day counters. The caller selects the model. Live settings remain unknown.
+
 **Status prediction reuse (2026-12-13, offline).** [Supplied scores](docs/protocol/status.md#status-prediction-reuse) can order a list without a model. A forest fills misses. A forced refresh ignores all supplied scores. The reader never writes back to a device or store.
 
 **Status presentation order (2026-12-13, offline).** [Resolved row keys](docs/protocol/status.md#status-presentation-order) and optional model scores now produce one-based display positions. Device ordering and score reuse across refreshes remain unverified.

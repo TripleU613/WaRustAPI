@@ -1,0 +1,41 @@
+{
+  "lazy": {
+    "class": "LX/195;",
+    "file": "lazy.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "<init>",
+    "method_shorty": "V",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/status_ranking/forest/logistic.rs"
+    ]
+  },
+  "offset": {
+    "class": "LX/1XC;",
+    "file": "offset.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "invoke",
+    "method_shorty": "L",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/status_ranking/forest/logistic.rs"
+    ]
+  },
+  "property": {
+    "class": "LX/00E;",
+    "file": "property.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A05",
+    "method_shorty": "LLI",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/status_ranking/forest/logistic.rs"
+    ]
+  }
+}

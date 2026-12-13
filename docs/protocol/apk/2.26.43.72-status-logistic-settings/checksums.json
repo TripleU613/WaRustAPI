@@ -1,0 +1,30 @@
+{
+  "inventory.json": {
+    "bytes": 2741,
+    "sha256": "362fcbfe5a062331bf8c4ee4c0eb6b616ee57b7a34d020c1a8b631aa9740a13a"
+  },
+  "lazy.txt": {
+    "bytes": 1499,
+    "sha256": "fc89227943b86044d64332f93bdc1987819c570f30bd51c0681cee73cb714cfd"
+  },
+  "manifest.json": {
+    "bytes": 1000,
+    "sha256": "af9eafff8b7060c2d4513d4adb98ec0d35c98c8b86dcf2b4ab47a31ae8fd25ef"
+  },
+  "offset.txt": {
+    "bytes": 37838,
+    "sha256": "1643b1ac5640ceae096fa6cd2dbbd24a66c07d85e398af3d8b1d7fbeec601e00"
+  },
+  "property.txt": {
+    "bytes": 703,
+    "sha256": "514696d6ecfeeca622330cb101a319b10c81f15f6ec6da56776d4fb92dcadf28"
+  },
+  "targets.json": {
+    "bytes": 1064,
+    "sha256": "9b015574c22a9c8dc893b113d0aac1a4a4bb223fd3b0c1a0f92345cd88e8b3e1"
+  },
+  "tokens.json": {
+    "bytes": 23020,
+    "sha256": "eb23b56ce46354e68e6c09f38d69e568e8c3a7c012bc02450e15454531cb002a"
+  }
+}
