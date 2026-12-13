@@ -118,7 +118,7 @@ pub fn cache_bytes(
 /// Caller-resolved ordered GroupJid lists and user membership sets.
 #[derive(Debug, Deserialize)]
 #[serde(deny_unknown_fields)]
-pub struct CommonGroups {
+pub struct CommonGroups<M = Vec<(i64, Vec<i64>)>> {
     /// Frequent groups in Android order, after filtering non-groups.
     #[serde(deserialize_with = "super::frequent::deserialize_groups")]
     pub frequent: Vec<i64>,
@@ -126,7 +126,7 @@ pub struct CommonGroups {
     #[serde(deserialize_with = "super::recent::deserialize_groups")]
     pub recent: Vec<i64>,
     /// Per-user memberships. Include an empty set for a known user with no groups.
-    pub memberships: Vec<(i64, Vec<i64>)>,
+    pub memberships: M,
 }
 
 // HeT.A04 scans in list order. Index multiplicity and first position once
@@ -154,7 +154,7 @@ fn matches(
 }
 
 impl CommonGroups {
-    fn project(self) -> HashMap<i64, GroupFeatures> {
+    pub(super) fn project(self) -> HashMap<i64, GroupFeatures> {
         let frequent = positions(self.frequent);
         let recent = positions(self.recent);
         self.memberships
@@ -181,9 +181,66 @@ impl CommonGroups {
     }
 }
 
+#[derive(Deserialize)]
+#[serde(untagged)]
+enum Memberships {
+    Lists(Vec<(i64, Vec<i64>)>),
+    Rows(super::membership::ParticipantRows),
+}
+
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct Request {
+    input: RefreshInput,
+    #[serde(default)]
+    groups: Vec<(i64, GroupFeatures)>,
+    common_groups: Option<CommonGroups<Memberships>>,
+    #[serde(default)]
+    calls: Vec<(i64, CachedCalls)>,
+}
+
+impl TryFrom<Request> for CacheInput {
+    type Error = &'static str;
+    fn try_from(request: Request) -> Result<Self, Self::Error> {
+        let Request {
+            input,
+            mut groups,
+            common_groups,
+            calls,
+        } = request;
+        let mut raw = None;
+        if let Some(CommonGroups {
+            frequent,
+            recent,
+            memberships,
+        }) = common_groups
+        {
+            if !groups.is_empty() {
+                return Err("choose either groups or common_groups");
+            }
+            match memberships {
+                Memberships::Lists(memberships) => {
+                    raw = Some(CommonGroups {
+                        frequent,
+                        recent,
+                        memberships,
+                    })
+                }
+                Memberships::Rows(rows) => groups.extend(rows.features(frequent, recent)),
+            }
+        }
+        Ok(Self {
+            input,
+            groups,
+            common_groups: raw,
+            calls,
+        })
+    }
+}
+
 /// Resolved numeric sources for a single local refresh.
 #[derive(Debug, Deserialize)]
-#[serde(deny_unknown_fields)]
+#[serde(try_from = "Request")]
 pub struct CacheInput {
     /// Daily rows, signal table and local boundaries.
     pub input: RefreshInput,

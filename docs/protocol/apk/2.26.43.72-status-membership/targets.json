@@ -1,0 +1,80 @@
+{
+  "lid": {
+    "class": "LX/2LK;",
+    "file": "lid.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "getPrimaryDevice",
+    "method_shorty": "L",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/status_ranking/membership.rs"
+    ]
+  },
+  "lookup": {
+    "class": "LX/0j7;",
+    "file": "lookup.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0D",
+    "method_shorty": "JL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/status_ranking/membership.rs"
+    ]
+  },
+  "phone": {
+    "class": "LX/0EG;",
+    "file": "phone.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "getPrimaryDevice",
+    "method_shorty": "L",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/status_ranking/membership.rs"
+    ]
+  },
+  "query": {
+    "class": "LX/0j7;",
+    "file": "query.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0L",
+    "method_shorty": "LL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/status_ranking/membership.rs"
+    ]
+  },
+  "resolve": {
+    "class": "LX/0Wv;",
+    "file": "resolve.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0E",
+    "method_shorty": "LLL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/status_ranking/membership.rs"
+    ]
+  },
+  "row": {
+    "class": "LX/0Wv;",
+    "file": "row.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A07",
+    "method_shorty": "JL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/status_ranking/membership.rs"
+    ]
+  }
+}

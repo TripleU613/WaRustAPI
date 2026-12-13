@@ -230,3 +230,30 @@ fn recent_snapshot_matches_ordered_groups_and_redacts_sort_keys() {
     data["common_groups"]["recent"]["visibility"] = "disabled".into();
     check(&data, &[9, 8]);
 }
+
+#[test]
+fn participant_rows_use_own_aliases_and_preserve_known_empty_membership() {
+    let mut data = serde_json::json!({"input":{"today":100,"day":90,"week":30,"thirty_days":1,"users":[1,2,3,4,5,6,1],"signals":[],"rows":[]},
+    "common_groups":{"frequent":[7,8,9],"recent":[9,7],"memberships":{
+        "users":[[1,11],[2,12],[3,13],[4,14],[5,13]],
+        "groups":[[71,7],[72,7],[81,8],[91,9],[99,null]],
+        "participants":[[11,91],[12,81],[13,71],[13,72],[13,72],[13,91],[14,99],[14,12345678],[15,81],[16,71]],
+        "self_phone":[1,15],"self_lid":[2,16]
+    }}});
+    let rows = run(&data.to_string(), "status-window-cache");
+    assert!(
+        rows.status.success(),
+        "{}",
+        String::from_utf8_lossy(&rows.stderr)
+    );
+    let values: Vec<Option<String>> = serde_json::from_slice(&rows.stdout).unwrap();
+    assert_eq!(values[2], values[4]);
+    assert_eq!(values[0], values[6]);
+    assert!(values[3].as_ref().unwrap().ends_with("22022800"));
+    assert!(values[5].is_none());
+    data["common_groups"]["memberships"] =
+        serde_json::json!([[1, [8]], [2, [7]], [3, [7, 9]], [4, []], [5, [9, 7]]]);
+    let direct = run(&data.to_string(), "status-window-cache");
+    assert!(direct.status.success());
+    assert_eq!(rows.stdout, direct.stdout);
+}

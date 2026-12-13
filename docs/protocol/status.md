@@ -942,3 +942,35 @@ echo '{"input":{"today":100,"day":90,"week":30,"thirty_days":1,"users":[1],"sign
 
 **Unknown.** Account-specific property values and live snapshot timing.
 The caller supplies resolved chat records, visibility gates and memberships.
+
+### Participant membership lookup
+
+**Confirmed, Android 2.26.43.72.** [HeT.A06](apk/2.26.43.72-status-call-cache/build.txt)
+at 0422–045a calls [0j7.A0L](apk/2.26.43.72-status-membership/query.txt)
+for each UserJid. [0j7.A0D](apk/2.26.43.72-status-membership/lookup.txt)
+first compares the user with the account phone identity, then its LID.
+It substitutes [MeJid](apk/2.26.43.72-status-membership/phone.txt)
+or [LidMeJid](apk/2.26.43.72-status-membership/lid.txt) before
+[0Wv.A07](apk/2.26.43.72-status-membership/row.txt) supplies the lookup row.
+
+A0L selects group_jid_row_id from group_participant_user where
+user_jid_row_id equals that lookup row. It deduplicates row IDs at
+0052–007e. [0Wv.A0E](apk/2.26.43.72-status-membership/resolve.txt)
+resolves cached and stored IDs. A0L at 0090–00c4 discards nulls and
+collects a second set, so aliases for the same group count once.
+
+**Local implementation.** In common_groups.memberships, users pairs
+each requested local key with its ordinary user row. Optional self_phone
+and self_lid each pair a local key with the substitute row. Participants
+pair user rows with group rows. Groups pair group rows with resolved
+local group keys or null. Later mappings replace earlier ones. Users
+sharing a lookup row reuse the same computed features. A listed user
+without any resolved group receives total zero. Unlisted keys make no
+group contribution. Existing arrays of resolved memberships still work.
+
+```sh
+echo '{"input":{"today":100,"day":90,"week":30,"thirty_days":1,"users":[1,2,3],"signals":[],"rows":[]},"common_groups":{"frequent":[7],"recent":[],"memberships":{"users":[[1,11],[2,12]],"groups":[[71,7],[72,7]],"participants":[[11,71],[11,72]]}}}' | whatsapp-cli --json status-window-cache
+```
+
+**Unknown.** The caller supplies the account identity mapping and resolved
+JID rows. The preview does not allocate rows or inspect a handset database.

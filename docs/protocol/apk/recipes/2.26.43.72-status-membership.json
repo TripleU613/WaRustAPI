@@ -1,0 +1,62 @@
+{
+  "apk_sha256": "887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e",
+  "include_exception_tables": true,
+  "include_register_flow": true,
+  "include_method_signatures": true,
+  "targets": {
+    "query": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/status_ranking/membership.rs"
+      ],
+      "anchors": [],
+      "method": "A0L",
+      "class": "LX/0j7;",
+      "method_shorty": "LL"
+    },
+    "lookup": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/status_ranking/membership.rs"
+      ],
+      "anchors": [],
+      "method": "A0D",
+      "class": "LX/0j7;",
+      "method_shorty": "JL"
+    },
+    "resolve": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/status_ranking/membership.rs"
+      ],
+      "anchors": [],
+      "method": "A0E",
+      "class": "LX/0Wv;",
+      "method_shorty": "LLL"
+    },
+    "row": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/status_ranking/membership.rs"
+      ],
+      "anchors": [],
+      "method": "A07",
+      "class": "LX/0Wv;",
+      "method_shorty": "JL"
+    },
+    "phone": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/status_ranking/membership.rs"
+      ],
+      "anchors": [],
+      "method": "getPrimaryDevice",
+      "class": "LX/0EG;",
+      "method_shorty": "L"
+    },
+    "lid": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/status_ranking/membership.rs"
+      ],
+      "anchors": [],
+      "method": "getPrimaryDevice",
+      "class": "LX/2LK;",
+      "method_shorty": "L"
+    }
+  }
+}

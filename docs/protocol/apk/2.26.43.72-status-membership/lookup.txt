@@ -1,0 +1,40 @@
+# APK-derived structural disassembly: LX/0j7;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A0D(JL) flags=0x1 registers=4
+  # full signature: LX/0j7;->A0D(Lcom/whatsapp/infra/core/jid/UserJid;)J
+  0000..0006 op=6e invoke-virtual {v3}, Lcom/whatsapp/infra/core/jid/Jid;->getRawString()Ljava/lang/String;
+  0006..0008 op=0c move-result-object v0
+  0008..000e op=71 invoke-static {v0}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
+  000e..0010 op=0a move-result v0
+  0010..0014 op=df xor-int/lit8 v1, v0, #0x1
+  0014..0018 op=1a const-string v0, "ParticipantUserStore/invalid-jid"
+  0018..001e op=71 invoke-static {v1, v0}, LX/00L;->A0D(ZLjava/lang/String;)V
+  001e..0022 op=54 iget-object v1, v2, LX/0j7;->A0C:LX/09F;
+  0022..0028 op=72 invoke-interface {v1}, LX/09F;->Aum()Lcom/whatsapp/infra/core/jid/PhoneUserJid;
+  0028..002a op=0c move-result-object v0
+  002a..002e op=38 if-eqz v0, +0x15
+  002e..0034 op=72 invoke-interface {v1}, LX/09F;->Aum()Lcom/whatsapp/infra/core/jid/PhoneUserJid;
+  0034..0036 op=0c move-result-object v0
+  0036..003c op=6e invoke-virtual {v0, v3}, Ljava/lang/Object;->equals(Ljava/lang/Object;)Z
+  003c..003e op=0a move-result v0
+  003e..0042 op=38 if-eqz v0, +0xb
+  0042..0046 op=62 sget-object v3, LX/0EG;->A00:LX/0EG;
+  0046..004a op=54 iget-object v0, v2, LX/0j7;->A0F:LX/0Wv;
+  004a..0050 op=6e invoke-virtual {v0, v3}, LX/0Wv;->A07(Lcom/whatsapp/infra/core/jid/Jid;)J
+  0050..0052 op=0b move-result-wide v0
+  0052..0054 op=10 return-wide v0
+  0054..005a op=72 invoke-interface {v1}, LX/09F;->Auj()LX/0Dx;
+  005a..005c op=0c move-result-object v0
+  005c..0060 op=38 if-eqz v0, -0xb
+  0060..0066 op=72 invoke-interface {v1}, LX/09F;->Auj()LX/0Dx;
+  0066..0068 op=0c move-result-object v0
+  0068..006e op=6e invoke-virtual {v0, v3}, Ljava/lang/Object;->equals(Ljava/lang/Object;)Z
+  006e..0070 op=0a move-result v0
+  0070..0074 op=38 if-eqz v0, -0x15
+  0074..0078 op=62 sget-object v3, LX/2LK;->A00:LX/2LK;
+  0078..007a op=28 goto -0x19
+  # exception table: 0 try range(s)
+.end method

@@ -1,3 +1,5 @@
+**Status participant lookup (2026-12-13, offline).** [Participant records](docs/protocol/status.md#participant-membership-lookup) can now supply group features directly. The preview still needs resolved local row mappings.
+
 **Recent group ordering (2026-12-13, offline).** [Snapshot projection](docs/protocol/status.md#recent-group-ordering) derives status cache positions from ordinary group records, inbox settings and comparison keys. Live snapshot timing remains open.
 
 **History frequency rebuild (2026-12-13, offline).** [Two-pass scan](docs/protocol/status.md#frequency-rebuild-from-history) feeds status ranking from supplied numeric message history. Resolved group keys and the recent list are still required.

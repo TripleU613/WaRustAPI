@@ -2255,6 +2255,13 @@
       "description": "Resolve missing status expiry and refresh engagement for stale or absent signal rows."
     },
     {
+      "symbol": "whatsapp_api::model::status_ranking::membership::ParticipantRows::features",
+      "x-cli": "status-window-cache",
+      "x-transport": ["library", "cli"],
+      "x-live": false,
+      "description": "Resolve participant rows into status group counts and positions, preserving known empty memberships."
+    },
+    {
       "symbol": "whatsapp_api::model::status_ranking::recent::RecentGroups::ordered",
       "x-cli": "status-window-cache",
       "x-transport": ["library", "cli"],
@@ -23857,7 +23864,7 @@
           "Messages"
         ],
         "summary": "Encode Android status cache writes offline",
-        "description": "JSON on stdin up to 8 MiB. Input follows status-refresh. Optional group and call pairs are keyed by resolved local ID and use the same cutoff. The last pair wins per key. Omitted or null group counters remain absent. JSON output gives lowercase protobuf hex or null at each position. Does not persist data. Use common_groups with resolved frequent and recent lists plus membership pairs in place of precomputed groups. A listed user with no matches gets total zero. For common_groups.frequent use an ordered array or an object with eligible group rows in cursor order. Set use_fallback explicitly. Optional chats supply comparison times. Optional tie_order supplies Android map order for equal scores and times. Remaining ties follow earliest contributing cursor position. To rebuild counts, replace rows with history and now (milliseconds). Include all chats for sampling. Group is a resolved eligible group key or null. Optional include_cross and count_cross default to false and affect only auxiliary counts. For common_groups.recent supply an ordered array or a snapshot of ordinary groups with resolved chat state. Use synthetic UTF-16 sort keys preserving raw identifier order. The result omits those keys.",
+        "description": "JSON on stdin up to 8 MiB. Input follows status-refresh. Optional group and call pairs are keyed by resolved local ID and use the same cutoff. The last pair wins per key. Omitted or null group counters remain absent. JSON output gives lowercase protobuf hex or null at each position. Does not persist data. Use common_groups with resolved frequent and recent lists plus membership pairs in place of precomputed groups. A listed user with no matches gets total zero. For common_groups.frequent use an ordered array or an object with eligible group rows in cursor order. Set use_fallback explicitly. Optional chats supply comparison times. Optional tie_order supplies Android map order for equal scores and times. Remaining ties follow earliest contributing cursor position. To rebuild counts, replace rows with history and now (milliseconds). Include all chats for sampling. Group is a resolved eligible group key or null. Optional include_cross and count_cross default to false and affect only auxiliary counts. For common_groups.recent supply an ordered array or a snapshot of ordinary groups with resolved chat state. Use synthetic UTF-16 sort keys preserving raw identifier order. The result omits those keys. For memberships supply resolved pairs or participant tables. Users map local keys to user row IDs, groups map group row IDs to nullable local keys, participants pair user and group row IDs. Optional self_phone and self_lid pairs substitute account lookup rows. The last mapping for each key wins.",
         "operationId": "statusWindowCache",
         "x-library": [
           "whatsapp_cli::status_engagement::cache",
@@ -23867,7 +23874,8 @@
           "whatsapp_api::model::status_ranking::frequent::FrequencyHistory::start_sort_id",
           "whatsapp_api::model::status_ranking::frequent::FrequencyHistory::counts",
           "whatsapp_api::model::status_ranking::frequent::FrequencyHistory::ordered",
-          "whatsapp_api::model::status_ranking::recent::RecentGroups::ordered"
+          "whatsapp_api::model::status_ranking::recent::RecentGroups::ordered",
+          "whatsapp_api::model::status_ranking::membership::ParticipantRows::features"
         ],
         "x-cli": "whatsapp-cli status-window-cache",
         "x-live": false,
@@ -24365,25 +24373,141 @@
                         ]
                       },
                       "memberships": {
-                        "type": "array",
-                        "items": {
-                          "type": "array",
-                          "minItems": 2,
-                          "maxItems": 2,
-                          "prefixItems": [
-                            {
-                              "type": "integer",
-                              "format": "int64"
-                            },
-                            {
+                        "oneOf": [
+                          {
+                            "type": "array",
+                            "items": {
                               "type": "array",
-                              "items": {
-                                "type": "integer",
-                                "format": "int64"
-                              }
+                              "minItems": 2,
+                              "maxItems": 2,
+                              "prefixItems": [
+                                {
+                                  "type": "integer",
+                                  "format": "int64"
+                                },
+                                {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "integer",
+                                    "format": "int64"
+                                  }
+                                }
+                              ]
                             }
-                          ]
-                        }
+                          },
+                          {
+                            "type": "object",
+                            "additionalProperties": false,
+                            "properties": {
+                              "users": {
+                                "type": "array",
+                                "items": {
+                                  "type": "array",
+                                  "minItems": 2,
+                                  "maxItems": 2,
+                                  "prefixItems": [
+                                    {
+                                      "type": "integer",
+                                      "format": "int64"
+                                    },
+                                    {
+                                      "type": "integer",
+                                      "format": "int64"
+                                    }
+                                  ]
+                                }
+                              },
+                              "groups": {
+                                "type": "array",
+                                "items": {
+                                  "type": "array",
+                                  "minItems": 2,
+                                  "maxItems": 2,
+                                  "prefixItems": [
+                                    {
+                                      "type": "integer",
+                                      "format": "int64"
+                                    },
+                                    {
+                                      "type": [
+                                        "integer",
+                                        "null"
+                                      ],
+                                      "format": "int64"
+                                    }
+                                  ]
+                                }
+                              },
+                              "participants": {
+                                "type": "array",
+                                "items": {
+                                  "type": "array",
+                                  "minItems": 2,
+                                  "maxItems": 2,
+                                  "prefixItems": [
+                                    {
+                                      "type": "integer",
+                                      "format": "int64"
+                                    },
+                                    {
+                                      "type": "integer",
+                                      "format": "int64"
+                                    }
+                                  ]
+                                }
+                              },
+                              "self_phone": {
+                                "oneOf": [
+                                  {
+                                    "type": "array",
+                                    "minItems": 2,
+                                    "maxItems": 2,
+                                    "prefixItems": [
+                                      {
+                                        "type": "integer",
+                                        "format": "int64"
+                                      },
+                                      {
+                                        "type": "integer",
+                                        "format": "int64"
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "self_lid": {
+                                "oneOf": [
+                                  {
+                                    "type": "array",
+                                    "minItems": 2,
+                                    "maxItems": 2,
+                                    "prefixItems": [
+                                      {
+                                        "type": "integer",
+                                        "format": "int64"
+                                      },
+                                      {
+                                        "type": "integer",
+                                        "format": "int64"
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              }
+                            },
+                            "required": [
+                              "users",
+                              "groups",
+                              "participants"
+                            ]
+                          }
+                        ]
                       }
                     },
                     "additionalProperties": false,
