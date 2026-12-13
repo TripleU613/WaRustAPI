@@ -1967,7 +1967,7 @@ pub(super) fn own_device_message(
         if !own.iter().any(|j| j.to_non_ad() == actor) {
             return Ok(None);
         }
-        let Some(response) = linked_content(tx, node, chat, &actor, payload, own)? else {
+        let Some((response, _)) = linked_content(tx, node, chat, &actor, payload, own)? else {
             return Ok(None);
         };
         Some((response, None))
@@ -2115,6 +2115,7 @@ pub(super) fn publish(
     } else {
         None
     };
+    let (response, proposal_parent) = response.unzip();
     let projected = if let Some(event) = peer_edit {
         event
     } else if revoke_too_old {
@@ -2182,6 +2183,9 @@ pub(super) fn publish(
         }
     }
     let envelope = tx.append_event(projected)?;
+    if let Some(parent) = proposal_parent.flatten() {
+        crate::store::poll::PollCheckpoint::accept_inbox(tx, &envelope, &parent)?;
+    }
     let mut marker = serde_json::json!({"event_id":envelope.event_id,"kind":envelope.event.kind()});
     if revoke_too_old {
         marker["rejection"] = "sender_revoke_too_old".into();
@@ -2354,6 +2358,11 @@ impl BackfillProjection<'_> {
     }
 }
 
+type LinkedContent = (
+    MessageContent,
+    Option<Box<crate::model::poll_results::AndroidPoll>>,
+);
+
 fn linked_content(
     tx: &WriteTx<'_>,
     node: &Node,
@@ -2361,11 +2370,11 @@ fn linked_content(
     actor: &crate::model::jid::Jid,
     payload: &[u8],
     own: &[crate::model::jid::Jid],
-) -> Result<Option<MessageContent>> {
+) -> Result<Option<LinkedContent>> {
     if crate::signal::direct::payload_fields(payload).is_ok_and(|f| f.contains(&121)) {
-        poll_add::resolve(tx, node, chat, actor, payload, own)
+        Ok(poll_add::resolve(tx, node, chat, actor, payload, own)?.map(|(c, p)| (c, Some(p))))
     } else {
-        rsvp::resolve(tx, chat, actor, payload, own)
+        Ok(rsvp::resolve(tx, chat, actor, payload, own)?.map(|c| (c, None)))
     }
 }
 

@@ -6,7 +6,10 @@ use super::{
 };
 use crate::{
     Result,
-    model::{jid::Jid, poll_results::PollAddition},
+    model::{
+        jid::Jid,
+        poll_results::{AndroidPoll, PollAddition},
+    },
 };
 use prost::Message;
 
@@ -49,7 +52,7 @@ pub(super) fn resolve(
     actor: &Jid,
     payload: &[u8],
     own: &[Jid],
-) -> Result<Option<MessageContent>> {
+) -> Result<Option<(MessageContent, Box<AndroidPoll>)>> {
     let Some((target, c)) = parse(payload) else {
         return Ok(None);
     };
@@ -67,7 +70,7 @@ fn project(
     id: String,
     c: Choice,
     proposal: &Node,
-) -> Option<MessageContent> {
+) -> Option<(MessageContent, Box<AndroidPoll>)> {
     let node = Node::new("message")
         .attr("from", creator.clone())
         .attr("id", id.as_str());
@@ -90,14 +93,17 @@ fn project(
     {
         return None;
     }
-    Some(MessageContent::PollOptionAdded(Box::new(PollAddition {
-        poll_id: MessageId::new(id).ok()?,
-        creator: creator.to_string(),
-        // 18c.A00: digest the untrimmed label independently of Db9.hash.
-        digest: super::super::polls::option_hash(&c.name),
-        name: c.name,
-        hash: c.hash.filter(|h| !calendar::trimmed(h.clone()).is_empty()),
-    })))
+    Some((
+        MessageContent::PollOptionAdded(Box::new(PollAddition {
+            poll_id: MessageId::new(id).ok()?,
+            creator: creator.to_string(),
+            // 18c.A00: digest the untrimmed label independently of Db9.hash.
+            digest: super::super::polls::option_hash(&c.name),
+            name: c.name,
+            hash: c.hash.filter(|h| !calendar::trimmed(h.clone()).is_empty()),
+        })),
+        poll,
+    ))
 }
 
 #[cfg(test)]
@@ -255,6 +261,34 @@ mod tests {
                 .collect::<Vec<_>>()
         };
         assert_eq!(ids(&view), ["early", "z", "a"]);
+        let automatic =
+            crate::store::poll::PollCheckpoint::read_inbox(&tx, &m.key.chat, PEER, &parent)
+                .unwrap()
+                .unwrap();
+        let snapshot = automatic.snapshot();
+        assert_eq!(snapshot.rows.len(), 5);
+        assert_eq!(snapshot.rows[0].option.name, Some("A"));
+        assert_eq!(snapshot.rows[1].option.name, Some("B"));
+        assert_eq!(snapshot.rows[2].id, 13);
+        assert_eq!(snapshot.rows[2].child, Some(69));
+        assert_eq!(
+            snapshot.rows[2..]
+                .iter()
+                .map(|r| r.option.stanza_id.unwrap())
+                .collect::<Vec<_>>(),
+            ids(&view)
+        );
+        assert!(snapshot.rows[2..].iter().all(|r| r.contributor == Some(1)));
+        assert!(!automatic.modes.contains_key(&2));
+        assert_eq!(
+            automatic
+                .modes
+                .values()
+                .filter(|mode| **mode == Some(100))
+                .count(),
+            65
+        );
+        assert!(!automatic.modes.contains_key(&71));
         let resolve = |value| {
             PollProposals::resolve_with_property(
                 &tx,
@@ -625,6 +659,27 @@ mod tests {
                 panic!()
             };
             assert_eq!(r.creator, creator);
+            let automatic = || {
+                db.read(|tx| {
+                    crate::store::poll::PollCheckpoint::read_inbox(
+                        tx,
+                        &m.key.chat,
+                        creator,
+                        &r.poll_id,
+                    )
+                })
+                .unwrap()
+            };
+            let saved = automatic().unwrap();
+            let snapshot = saved.snapshot();
+            assert_eq!(snapshot.rows.len(), 3);
+            assert_eq!(snapshot.rows[2].digest, Some(r.digest));
+            assert_eq!(snapshot.rows[2].child, Some(2));
+            assert_eq!(snapshot.rows[2].option.stanza_id, Some(m.key.id.as_str()));
+            assert_eq!(
+                snapshot.rows[2].option.source,
+                crate::model::poll_results::PollOptionSource::Added(123000)
+            );
             assert_eq!(r.poll_id.as_str(), "EVENT");
 
             assert_eq!(r.name, " C ");
@@ -657,11 +712,13 @@ mod tests {
                 Err(crate::Error::Cancelled)
             });
             assert!(aborted.is_err());
+            assert_eq!(automatic().unwrap().modes.len(), 1);
             assert_eq!(page(None).events, batch.events);
             assert!(
                 db.write(|tx| publish(tx, b"second", &second, &raw))
                     .unwrap()
             );
+            assert_eq!(automatic().unwrap().modes.get(&3), Some(&Some(100)));
             let latest = page(None);
             assert_eq!(latest.events[0].cursor, EventCursor(2));
             assert_eq!(latest.next, Some(EventCursor(1)));
@@ -684,6 +741,7 @@ mod tests {
                 retained.events
             );
             db.write(|tx| tx.bump_generation()).unwrap();
+            assert!(automatic().is_none());
             assert!(page(None).events.is_empty());
         }
     }

@@ -54,7 +54,6 @@ impl IncomingPollOption<'_> {
         expected: &MessageKey,
         load: impl FnMut(i64) -> Option<(i64, Option<i32>)>,
     ) -> Result<Option<(PollOptionDecision, PollChildVisibility)>> {
-        use PollOptionDecision::*;
         let invalid = || Error::invalid("poll", "unresolved incoming option mapping");
         if self.cursor == EventCursor::START
             || self.child <= 0
@@ -82,17 +81,44 @@ impl IncomingPollOption<'_> {
         if &m.key != expected {
             return Err(invalid());
         }
-        let MessageContent::PollOptionAdded(p) = m.content else {
+        self.apply_message(tx, Some(chat), &m, load)
+    }
+
+    pub(super) fn apply_message(
+        self,
+        tx: &mut WriteTx<'_>,
+        chat: Option<PreviewKey>,
+        m: &crate::model::message::Message,
+        load: impl FnMut(i64) -> Option<(i64, Option<i32>)>,
+    ) -> Result<Option<(PollOptionDecision, PollChildVisibility)>> {
+        use PollOptionDecision::*;
+        let expected = &m.key;
+        let invalid = || Error::invalid("poll", "unresolved incoming option mapping");
+        let MessageContent::PollOptionAdded(p) = &m.content else {
             return Err(invalid());
         };
-        let marker = crate::store::to_json(&("incoming-option-v1", tx.generation(), expected))?;
+        let namespace = if chat.is_some() {
+            "incoming-option-v1"
+        } else {
+            "inbox-option-v1"
+        };
+        let marker = crate::store::to_json(&(namespace, tx.generation(), expected))?;
         if tx.get_json::<bool>(Table::Inbox, &marker, 1)?.is_some() {
             return Ok(None);
         }
         let Some(time) = m.server_timestamp.map(|t| t.0).filter(|t| *t >= 0) else {
             return Ok(Some((Deferred, PollChildVisibility::Unchanged)));
         };
-        let key = PollCheckpoint::key(tx.store, chat, &p)?;
+        let key = match chat {
+            Some(chat) => PollCheckpoint::key(tx.store, chat, p)?,
+            None => PollCheckpoint::inbox_key(
+                tx.store,
+                tx.generation(),
+                &expected.chat,
+                &p.creator,
+                &p.poll_id,
+            )?,
+        };
         let mut poll = tx
             .get_json::<PollCheckpoint>(Table::Checkpoints, &key, 1)?
             .ok_or_else(invalid)?;
@@ -133,8 +159,8 @@ impl IncomingPollOption<'_> {
                     child: Some(self.child),
                     contributor: Some(self.contributor),
                     digest: Some(p.digest),
-                    name: Some(p.name),
-                    hash: p.hash,
+                    name: Some(p.name.clone()),
+                    hash: p.hash.clone(),
                     source: PollOptionSource::Added(time),
                     stanza_id: Some(expected.id.as_str().to_owned()),
                 };
@@ -181,7 +207,9 @@ impl IncomingPollOption<'_> {
             }
         };
         let updates = views.refresh(before, changed, effect, self.query);
-        save_preview(tx, chat, self.prior, updates, load)?;
+        if let Some(chat) = chat {
+            save_preview(tx, chat, self.prior, updates, load)?;
+        }
         poll.modes = views.persisted;
         tx.put_json(Table::Checkpoints, &key, 1, &poll)?;
         tx.put_json(Table::Inbox, &marker, 1, &true)?;

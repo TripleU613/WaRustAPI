@@ -363,4 +363,43 @@ restart, repeated references and replay.
 
 **Unknown** native transaction boundaries and live observer effects.
 This library call updates checkpoint references. It does not reconstruct
-vote totals, allocate Android row IDs or dispatch automatically from receive.
+vote totals or allocate Android row IDs. Automatic receive uses a separate local mapping.
+
+## Automatic inbox poll rows
+
+**Confirmed** on Android 2.26.43.72. [FZp.CwC](apk/2.26.43.72-poll-conflicts/insert-option.txt)
+0046..0056 checks the child row and 0092..00a8 loads parent options before
+comparing candidates. [1xJ.A00](apk/2.26.43.72-poll-displaced/hide-property.txt)
+uses property 0x9416 for displacement. The same APK's 08Y.A0Q registers zero
+for that property. The relevant instructions follow. Register v12 retains
+the boxed zero until the put.
+
+```
+    0000..0002  const/4  v2, #0x0
+    0040..0046  invoke-static  {v2}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+    0046..0048  move-result-object  v12
+    1248..124e  const  v0, #0x9416
+    124e..1254  invoke-static  {v0}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+    1254..1256  move-result-object  v0
+    1256..125c  invoke-virtual  {v13, v0, v12}, Lcom/google/common/collect/ImmutableMap$Builder;->put(Ljava/lang/Object;Ljava/lang/Object;)Lcom/google/common/collect/ImmutableMap$Builder;
+```
+
+**Offline Rust implementation.** When direct or group publication yields an
+incoming proposal with a usable server timestamp, retain the validated parent
+through journal append. Seed original options on the first eligible event
+and run the [incoming transaction](#incoming-option-transaction) before
+committing the projection marker. Saved property inputs control the option
+limit and displacement. The inbox uses a separate encrypted checkpoint
+scoped by generation, chat, creator and parent ID. Read it through
+PollCheckpoint::read_inbox. Original option IDs start at 1. The journal
+cursor plus 12 reserves an added option ID, plus 1 a child ID. A contributor
+keeps their first qualifying cursor across devices sharing the contact.
+These are local logical identifiers. No device database IDs are inferred.
+
+Direct and group tests exercise replay, rollback, reopen and account
+generation changes. A 70-event fixture checks the stored winners against
+the read-only resolver and confirms that a missing clock defers mutation.
+**Unknown** live behavior and observer delivery. The inbox checkpoint begins
+with newly published events and empty vote references. Historical index
+backfill does not reconstruct this checkpoint. Own copies, chat preview
+mapping, ballot totals and synchronization across contact aliases remain open.

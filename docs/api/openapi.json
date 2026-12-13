@@ -1757,6 +1757,13 @@
   },
   "x-library-capabilities": [
     {
+      "symbol": "whatsapp_api::store::poll::PollCheckpoint::read_inbox",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Read the optional encrypted poll automatically populated during publication of eligible received additions. Lookup uses chat, creator, parent ID and current generation. Returns original and accepted rows with Rust-local IDs and child modes. Caller-seeded snapshots are separate."
+    },
+    {
       "symbol": "whatsapp_api::store::poll::IncomingPollOption::apply",
       "x-cli": null,
       "x-transport": ["library"],

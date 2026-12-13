@@ -1,0 +1,143 @@
+//! Generation-scoped local IDs for authenticated incoming poll proposals.
+use super::PollCheckpoint;
+use crate::{
+    Result,
+    model::ids::{AccountGeneration, ChatId, MessageId},
+    store::{ProtocolStore, ReadTx, Table, to_json},
+};
+
+impl PollCheckpoint {
+    pub(super) fn inbox_key(
+        store: &ProtocolStore,
+        generation: AccountGeneration,
+        chat: &ChatId,
+        creator: &str,
+        parent: &MessageId,
+    ) -> Result<Vec<u8>> {
+        let mut key = b"poll-inbox:".to_vec();
+        key.extend(store.blinded_index(
+            Table::Checkpoints,
+            &to_json(&("poll-inbox-v1", generation, chat, creator, parent))?,
+        ));
+        Ok(key)
+    }
+
+    /// Read the automatically populated incoming poll, separate from caller-seeded
+    /// snapshots. Local option and child IDs are scoped to this account generation.
+    pub fn read_inbox(
+        tx: &ReadTx<'_>,
+        chat: &ChatId,
+        creator: &str,
+        parent: &MessageId,
+    ) -> Result<Option<Self>> {
+        tx.get_json(
+            Table::Checkpoints,
+            &Self::inbox_key(tx.store, tx.generation(), chat, creator, parent)?,
+            1,
+        )
+    }
+
+    #[cfg(all(
+        feature = "experimental-signal-crypto",
+        feature = "experimental-noise",
+        feature = "experimental-transport"
+    ))]
+    pub(crate) fn accept_inbox(
+        tx: &mut crate::store::WriteTx<'_>,
+        entry: &crate::sync::EventEnvelope,
+        parent: &crate::model::poll_results::AndroidPoll,
+    ) -> Result<()> {
+        use super::{IncomingPollOption, Row};
+        use crate::{
+            Error,
+            model::{
+                message::{Direction, MessageContent},
+                poll_results::PollOptionSource,
+                preview::PreviewQuery,
+            },
+            sync::SyncEvent,
+            transport::{abprops::property_value_in_write, polls::option_hash},
+        };
+        let SyncEvent::NewMessage(m) = &entry.event else {
+            return Ok(());
+        };
+        let MessageContent::PollOptionAdded(p) = &m.content else {
+            return Ok(());
+        };
+        let Some(sender) = &m.key.sender else {
+            return Ok(());
+        };
+        if m.key.direction != Direction::Incoming || m.server_timestamp.is_none_or(|t| t.0 < 0) {
+            return Ok(());
+        }
+        // Local row numbering: reserve 1 for the Android empty message sentinel,
+        // and 1..=12 for original options (Etx.A03). Journal positions never repeat.
+        let position = i64::try_from(entry.cursor.0)
+            .ok()
+            .filter(|n| *n > 0 && *n <= i64::MAX - 12)
+            .ok_or_else(|| Error::invalid("poll", "row space exhausted"))?;
+        let key = Self::inbox_key(
+            tx.store,
+            tx.generation(),
+            &m.key.chat,
+            &p.creator,
+            &p.poll_id,
+        )?;
+        if tx.get(Table::Checkpoints, &key, 1)?.is_none() {
+            let rows = parent
+                .options
+                .iter()
+                .enumerate()
+                .map(|(i, o)| Row {
+                    id: i as i64 + 1,
+                    child: None,
+                    contributor: None,
+                    digest: Some(option_hash(&o.name)),
+                    name: Some(o.name.clone()),
+                    hash: o.hash.clone(),
+                    source: PollOptionSource::Original,
+                    stanza_id: None,
+                })
+                .collect();
+            tx.put_json(
+                Table::Checkpoints,
+                &key,
+                1,
+                &Self {
+                    rows,
+                    selected: vec![],
+                    delivered: vec![],
+                    modes: Default::default(),
+                },
+            )?;
+        }
+        let identity = to_json(&("poll-contributor-v1", tx.generation(), &sender.contact))?;
+        let contributor = match tx.get_json::<i64>(Table::Inbox, &identity, 1)? {
+            Some(id) => id,
+            None => {
+                tx.put_json(Table::Inbox, &identity, 1, &position)?;
+                position
+            }
+        };
+        let input = IncomingPollOption {
+            cursor: entry.cursor,
+            child: position + 1,
+            contributor,
+            option: position + 12,
+            mode: None,
+            // Fg4.invoke case 48; 1xJ.A00, 08Y.A0Q 1248..125c defaults to zero.
+            limit_property: property_value_in_write(tx, 0x580)?,
+            displacement_property: property_value_in_write(tx, 0x9416)?.unwrap_or(0),
+            // Inbox journal IDs have no corresponding Android chat preview rows.
+            prior: None,
+            query: PreviewQuery {
+                rows: &[],
+                now: 0,
+                extended: false,
+                mode_nine_fallback: false,
+            },
+        };
+        input.apply_message(tx, None, m, |_| None)?;
+        Ok(())
+    }
+}

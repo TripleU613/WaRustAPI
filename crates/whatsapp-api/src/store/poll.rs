@@ -1,4 +1,5 @@
 //! Transactional poll option reconciliation on supplied Android message rows.
+mod inbox;
 mod incoming;
 pub use incoming::IncomingPollOption;
 mod proposals;
