@@ -780,6 +780,9 @@ mod saved {
         Template,
         Title,
         Buttons,
+        OptionLabel,
+        Hydrated,
+        TemplateChoice,
     }
 
     // Android 2.26.43.72 F3d.A03. BOE.1 repeats BOb messages,
@@ -797,12 +800,13 @@ mod saved {
             let (n, w) = decode_key(&mut raw).ok()?;
             skip_field(w, n, &mut raw, DecodeContext::default()).ok()?;
             let item = &start[..start.len() - raw.len()];
-            // Treat conflicting oneof cases as ambiguous. Only BOE cards
-            // repeat. Unrelated metadata passes through in its original order.
+            // Treat conflicting oneof cases as ambiguous. BOE cards and BOX
+            // options repeat in their original order.
             let bit = match (part, n) {
-                (Template, 1 | 2 | 5) | (Title | Buttons, 1..=5) => 1,
-                (Buttons, 8) => 1 << n,
-                (Template, 3 | 4) => 1 << n,
+                (Template, 1 | 2 | 5) | (Title | Hydrated | Buttons, 1..=5) => 1,
+                (Buttons, 6..=8 | 10) | (OptionLabel, 2) => 1 << n,
+                (Template, 3 | 4) | (Hydrated, 6 | 7) => 1 << n,
+                (TemplateChoice, 1..=3) => 1,
                 (Message, 1..=3 | 15) | (Body | Footer, 1) => 1 << n,
                 (Message, 4..=7) | (Header, 3 | 4 | 6..=9) | (Footer, 2) => 1,
                 _ => 0,
@@ -815,20 +819,42 @@ mod saved {
             let clean = match (part, n) {
                 // DiS.format and DiS.hydratedTemplate may coexist.
                 // F3d.A05 and A0B use the same media cases for DgY and Dfi.
-                (Template, 1 | 2 | 4) => card_body(child()?, Title, depth)?,
+                (Template, 1) => card_body(child()?, Title, depth)?,
+                (Template, 2 | 4) => card_body(child()?, Hydrated, depth)?,
+                // DiS.2 and .4 carry DgY. Its repeated DiG actions use
+                // Dau, DfO or Dat. All three store displayText at 1.
+                // Android 2.26.43.72 BOX.9 repeats BOO. Only BOO.2
+                // contains BNt displayText (1). Omit empty projections.
+                (Hydrated, 8) | (Buttons, 9) | (OptionLabel, 2) | (TemplateChoice, 1..=3) => {
+                    let next = match part {
+                        Hydrated => TemplateChoice,
+                        Buttons => OptionLabel,
+                        _ => Body,
+                    };
+                    let display = card_body(child()?, next, depth)?;
+                    if display.is_empty() {
+                        continue;
+                    }
+                    display
+                }
+                // Dfi.8 carries Ddv, whose labels are not DiG strings.
+                (Title, 8) => continue,
                 (Template, 3) => clean_context(child()?, depth)?,
                 (Template, 5) => card_body(child()?, Message, depth)?,
                 // BOX.2 is a document, unlike DgY.2 (text).
                 (Buttons, 8) => clean_context(child()?, depth)?,
-                (Buttons, 2) | (Title, 1) => media_body(child()?, 7, depth)?,
-                (Title | Buttons, 3) => media_body(child()?, 3, depth)?,
-                (Title | Buttons, 4) => media_body(child()?, 9, depth)?,
+                (Buttons, 2) | (Title | Hydrated, 1) => media_body(child()?, 7, depth)?,
+                (Title | Hydrated | Buttons, 3) => media_body(child()?, 3, depth)?,
+                (Title | Hydrated | Buttons, 4) => media_body(child()?, 9, depth)?,
                 (Message, 1) => card_body(child()?, Header, depth)?,
                 // Android 2.26.43.72 BOb.dynamicMethod, BNu.1, De0.1.
                 // Quotes are display-only. Omit action cases 4-6 (including
                 // BOG and BO5 parameters), widgets, URL tracking and unknowns.
                 (Message, 2) => card_body(child()?, Body, depth)?,
-                (Body | Footer, 1) | (Header, 1 | 2) => {
+                (Body | Footer, 1)
+                | (Header, 1 | 2)
+                | (Buttons, 1 | 6 | 7)
+                | (Hydrated, 2 | 6 | 7) => {
                     std::str::from_utf8(child()?).ok()?;
                     kept.extend_from_slice(item);
                     continue;
@@ -840,15 +866,21 @@ mod saved {
                 (Header, 3) => media_body(child()?, 7, depth)?,
                 (Header, 4) => media_body(child()?, 3, depth)?,
                 (Header, 7) => media_body(child()?, 9, depth)?,
-                (Header, 8) | (Title | Buttons, 5) => attachment_body(child()?, 5, depth)?,
+                (Header, 8) | (Title | Hydrated | Buttons, 5) => {
+                    attachment_body(child()?, 5, depth)?
+                }
                 (Header, 9) => attachment_body(child()?, 30, depth)?,
                 (Footer, 2) => media_body(child()?, 8, depth)?,
                 // DiR.5 is the attachment flag. Case 6 remains opaque.
-                (Header, 5) if w == prost::encoding::WireType::Varint => {
+                (Header, 5) | (Buttons, 10) if w == prost::encoding::WireType::Varint => {
                     kept.extend_from_slice(item);
                     continue;
                 }
-                (Message | Header | Body | Footer, _) => continue,
+                (
+                    Message | Header | Body | Footer | Buttons | OptionLabel | Hydrated
+                    | TemplateChoice,
+                    _,
+                ) => continue,
                 _ => {
                     kept.extend_from_slice(item);
                     continue;
@@ -1347,6 +1379,61 @@ mod tests {
     }
 
     #[test]
+    fn hydrated_quotes_reduce_all_action_cases_to_display_text() {
+        fn pack(n: u32, bytes: &[u8]) -> Vec<u8> {
+            let mut out = Vec::new();
+            prost::encoding::bytes::encode(n, &bytes.to_vec(), &mut out);
+            out
+        }
+        let mut source = pack(6, b"menu");
+        let mut display = source.clone();
+        for case in [3, 2, 1] {
+            let text = pack(1, format!("label {case}").as_bytes());
+            let action = [text.clone(), pack(2, b"target"), pack(3, b"alternate")].concat();
+            source.extend(pack(8, &pack(case, &action)));
+            display.extend(pack(8, &pack(case, &text)));
+        }
+        source.extend(pack(9, b"id"));
+        let wrap = |body: &[u8]| pack(25, &[pack(2, body), pack(4, body)].concat());
+        assert_eq!(saved_quote(&wrap(&source)), wrap(&display));
+        assert_eq!(saved_quote(&wrap(&display)), wrap(&display));
+        let mixed = [pack(1, b""), pack(2, b"")].concat();
+        assert_eq!(saved_quote(&wrap(&pack(8, &mixed))), conversation(""));
+        assert_eq!(
+            saved_quote(&pack(25, &pack(1, &pack(8, b"opaque")))),
+            pack(25, &pack(1, b""))
+        );
+    }
+
+    #[test]
+    fn saved_button_options_keep_ordered_labels_without_action_data() {
+        fn pack(n: u32, bytes: &[u8]) -> Vec<u8> {
+            let mut out = Vec::new();
+            prost::encoding::bytes::encode(n, &bytes.to_vec(), &mut out);
+            out
+        }
+        let mut original = pack(6, b"choose");
+        let mut expected = original.clone();
+        for name in ["B", "A", "B"] {
+            let label = pack(1, name.as_bytes());
+            let nested = [label.clone(), pack(3, b"private")].concat();
+            let option = [pack(1, b"id"), pack(2, &nested), pack(4, b"flow")].concat();
+            original.extend(pack(9, &option));
+            original.extend(pack(9, &pack(4, b"flow-only")));
+            expected.extend(pack(9, &pack(2, &label)));
+        }
+        let clean = pack(42, &expected);
+        assert_eq!(saved_quote(&pack(42, &original)), clean);
+        assert_eq!(saved_quote(&clean), clean);
+        let label = pack(2, &pack(1, b"name"));
+        let duplicate = [label.clone(), label].concat();
+        assert_eq!(
+            saved_quote(&pack(42, &pack(9, &duplicate))),
+            conversation("")
+        );
+    }
+
+    #[test]
     fn comment_snapshot_preserves_target_and_cleans_menu_media() {
         fn pack(n: u32, b: &[u8]) -> Vec<u8> {
             let mut out = Vec::new();
@@ -1368,8 +1455,8 @@ mod tests {
                         pack(tag, &display),
                         pack(6, b"choose"),
                         pack(8, &ctx),
-                        pack(9, b"a"),
-                        pack(9, b"b"),
+                        pack(9, &pack(2, &pack(1, b"a"))),
+                        pack(9, &pack(2, &pack(1, b"b"))),
                     ]
                     .concat(),
                 )

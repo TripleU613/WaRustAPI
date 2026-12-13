@@ -63,3 +63,17 @@ Format 5 delegates to the interactive cleaner at 0ece.
 reader would prefer one. Reject conflicting formats or title cases.
 Tests cover all three media slots with every alternate format and the
 independent hydrated body. **Unknown** whether Android renders each combination.
+
+## Saved hydrated choices
+
+**Confirmed static.** In Android 2.26.43.72 [DiG.dynamicMethod](apk/2.26.43.72-templates/DiG.txt)
+at 0048..0074 places Dau, DfO and Dat at 1–3. The [choice descriptors](#choice-projection)
+all put display text at 1. Dfi instead uses repeated Ddv at 8,
+as shown in its [descriptor](apk/2.26.43.72-quote-template/title.txt).
+
+**Local policy, offline.** In both hydrated slots keep the action case
+and its visible label in original order. Remove URLs, phone numbers,
+reply IDs, webview settings and the inner template ID. Skip the opaque
+Ddv options in the alternate format. Fixtures cover the three action
+cases in both slots and conflicting alternatives. No action executes.
+**Unknown** whether a handset renders a label without its target.

@@ -1,3 +1,5 @@
+**Button menu replies (2026-12-13, offline).** [Saved labels](docs/protocol/button-menus.md#saved-option-labels) preserve order and duplicates while omitting response IDs and flow data. [Hydrated templates](docs/protocol/template-menus.md#saved-hydrated-choices) also omit action targets. Handset rendering is unknown.
+
 **Interactive replies (2026-12-13, offline).** [Saved previews](docs/protocol/interactive-menus.md#saved-interactive-previews) keep display text and supported attachments while omitting native-flow actions, widgets and tracking. Handset rendering is unknown.
 
 **Direct replies (2026-12-13, offline).** [Text and media replies](docs/protocol/quoted-media.md#direct-preview-reservation) recheck saved preview bytes before reserving a send. A changed preview aborts reservation. Changes after commit remain outside this check.

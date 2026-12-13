@@ -81,3 +81,21 @@ Ambiguous headers, duplicate message bodies and concealed children
 withhold the affected snapshot. Offline tests nest button menus in
 comments to exercise the two paths together. **Unknown** whether Android
 renders that particular combination.
+
+## Saved option labels
+
+**Confirmed static.** Android 2.26.43.72 [BOX.dynamicMethod and
+Cf3.CR7](#options) distinguish repeated options from their display
+text. [BOO](apk/2.26.43.72-menus/BOO.fields.txt) places the ID at 1,
+label at 2, action type at 3 and native flow at 4. The nested
+[BNt](apk/2.26.43.72-menus/BNt.fields.txt) has display text at 1.
+
+**Local policy, offline.** Preserve visible labels in wire order,
+including repeated labels. Skip flow-only options. Drop IDs, action
+types, native-flow data and unrecognized fields from the option and
+label. Duplicate label fields suppress the snapshot. The receive
+event is unchanged. Fixtures cover comments, duplicate names,
+ambiguous fields and a second pass through the same projection.
+
+**Unknown.** Android rendering of a label without a response ID
+remains unverified.
