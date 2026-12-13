@@ -12,8 +12,29 @@ pub struct CallPreviewInputs<'a> {
     pub peer: Option<&'a str>,
     /// Whether disabled calls count as silenced.
     pub disabled_as_silenced: bool,
-    /// Optional EGR.A00 progress stage.
+    /// Optional EGR.A00 label selector, independent of elapsed time.
     pub outgoing_stage: Option<i32>,
+}
+
+impl CallPreviewInputs<'_> {
+    /// Apply a supplied Android settings snapshot while preserving message fields.
+    /// The outgoing selector chooses wording, independent of network progress.
+    #[must_use]
+    pub fn with_android_settings(
+        mut self,
+        integer: impl FnOnce(u32) -> i32,
+        boolean: impl FnOnce(u32) -> bool,
+    ) -> Self {
+        // 2.26.43.72 EKJ.<clinit> and EGR.A00 select 02X.A00/A01/A0C/A0N.
+        // 02X.<clinit> boxes 0 through 3 respectively.
+        self.outgoing_stage = match integer(0x936b) {
+            value @ 1..=4 => Some(value - 1),
+            _ => None,
+        };
+        // 1bD.A01 0038..0048 gates the disabled-app or disabled-calls label.
+        self.disabled_as_silenced = boolean(0x18a3);
+        self
+    }
 }
 
 impl std::fmt::Debug for CallPreviewInputs<'_> {
@@ -294,6 +315,53 @@ mod tests {
             |_| None,
         )
     }
+    #[test]
+    fn setting_selects_calling_wording_and_resets_previous_values() {
+        let row = direct();
+        for (raw, expected) in [
+            (i32::MIN, "Calling"),
+            (-1, "Calling"),
+            (0, "Calling"),
+            (1, "Requesting"),
+            (2, "Reaching"),
+            (3, "Connecting"),
+            (4, "Dialing"),
+            (5, "Calling"),
+            (i32::MAX, "Calling"),
+        ] {
+            let input = super::CallPreviewInputs {
+                message_key_id: Some("call:fixture"),
+                peer: Some("peer"),
+                message_from_me: true,
+                outgoing_stage: Some(99),
+                disabled_as_silenced: true,
+            }
+            .with_android_settings(
+                |key| {
+                    assert_eq!(key, 0x936b);
+                    raw
+                },
+                |key| {
+                    assert_eq!(key, 0x18a3);
+                    false
+                },
+            );
+            assert!(!input.disabled_as_silenced);
+            assert_eq!(input.peer, Some("peer"));
+            assert_eq!(
+                row.call_preview_en(
+                    input,
+                    |key| {
+                        assert_eq!(key, "fixture");
+                        Some(1)
+                    },
+                    |_| false
+                ),
+                Some(format!("Voice call • {expected}"))
+            );
+        }
+    }
+
     #[test]
     fn snapshot_resolves_direction_and_ordinals() {
         let mut row = direct();

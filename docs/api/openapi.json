@@ -2581,6 +2581,20 @@
       "description": "Report the saved call clock path without exposing the timestamp."
     },
     {
+      "symbol": "whatsapp_api::model::call_log::CallPreviewInputs::with_android_settings",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Apply the supplied integer 0x936b (1 through 4 select outgoing_stage 0 through 3, otherwise absent) and Boolean 0x18a3 (disabled_as_silenced). Preserve message fields."
+    },
+    {
+      "symbol": "whatsapp_api::model::call_log::ReminderNotice::call_body_en",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Compose a private English call reminder with a name resolver, lazy message call row and inputs, state lookup and account predicate. ReminderPreview.from_me controls both name and label. Generic and MissingCall skip call resolution. Message returns None."
+    },
+    {
       "symbol": "whatsapp_api::model::call_log::CallHistoryRow::call_preview_en",
       "x-cli": null,
       "x-transport": ["library"],

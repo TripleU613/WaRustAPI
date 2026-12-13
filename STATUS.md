@@ -1,3 +1,5 @@
+**Call reminder settings (2026-12-13, offline).** [Android label selection](docs/protocol/call-log.md#call-reminder-settings) now feeds the English notification body. Generic mode skips private lookups. Device settings and display remain unverified.
+
 **Call preview activity (2026-12-13, offline).** [State lookup](docs/protocol/call-log.md#call-preview-activity) connects supplied message state and local group records to English reminder labels. Live updates remain unverified.
 
 **Group call previews (2026-12-13, offline).** [Group and voice chat labels](docs/protocol/call-log.md#group-call-reminder-labels) use participant results and supplied activity. Live state and handset appearance remain unverified.

@@ -1514,9 +1514,40 @@ Other rows require result zero and an active map entry.
 [1bD.A07](apk/2.26.43.72-call-reminder-body/call.txt) 03d0–03e8 tests
 F2B.A04 before A08. For CALLING, an incoming message jumps from 03e4
 to 0466 (resource 0x7f120bb3, “%1$s • Calling” in aapt2 default resources).
-Only outgoing messages consult the progress stage. A08 shares A04's
+Only outgoing messages consult the label setting. A08 shares A04's
 exception for unsilenced voice chats with nonzero results.
 
 **Inferred.** Rust uses one consistent snapshot and treats ordinals outside
-this build as absent. **Unknown.** Live map updates, stage timing and device
+this build as absent. **Unknown.** Live map updates, setting values and device
 rendering remain unverified.
+
+### Call reminder settings
+
+**Confirmed in Android 2.26.43.72.** [EKJ static initialization](apk/2.26.43.72-call-reminder-stage/setting.txt)
+0000–0014 passes 0x936b and zero to [6oe.A0m](apk/2.26.43.72-call-reminder-stage/property.txt),
+which constructs 0AB(0x936b, 0, 0). [EGR.A00](apk/2.26.43.72-call-reminder-stage/stage.txt)
+0012–004e reads the integer and returns one of four boxed values or null.
+[02X static initialization](apk/2.26.43.72-call-reminder-stage/values.txt) 0008–004c
+identifies these fields. [1bD.A07](apk/2.26.43.72-call-reminder-body/call.txt)
+03dc–046c uses them only for outgoing CALLING messages on the direct path.
+
+| Setting | Boxed field | Selector | English suffix |
+|---|---|---:|---|
+| 1 | A00 | 0 | Requesting |
+| 2 | A01 | 1 | Reaching |
+| 3 | A0C | 2 | Connecting |
+| 4 | A0N | 3 | Dialing |
+| Other | null | absent | Calling |
+
+[1bD.A01](apk/2.26.43.72-call-reminder-direct/silenced.txt) 0018–0048
+consults Boolean 0x18a3 for calls missed because calls or the app were
+disabled. Rust reads both settings once when constructing a local snapshot.
+[ReminderNotificationHandler.A00](apk/2.26.43.72-call-reminder-body/compose.txt)
+00a0–00be bypasses private resolution in generic mode. At 014c–017a
+the handler checks the referenced message's call row. The Rust call
+resolver therefore supplies that row separately from the dispatch record.
+The notification direction drives both the name and the call wording.
+
+**Inferred.** A different label alone provides no evidence of a network
+transition. **Unknown.** Values assigned on a particular installation and
+the rendered Android notification remain unverified.

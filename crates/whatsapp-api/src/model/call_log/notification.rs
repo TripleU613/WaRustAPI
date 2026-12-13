@@ -139,6 +139,30 @@ impl std::fmt::Debug for ReminderPreview<'_> {
 }
 
 impl ReminderNotice<'_> {
+    /// Render a call reminder from the message's own call history. The
+    /// notification's direction takes precedence over the supplied inputs.
+    /// Ordinary messages require body_en. Generic and missing-call previews
+    /// skip call resolution, including settings and participant lookups.
+    pub fn call_body_en<'a>(
+        &self,
+        preview: ReminderPreview<'_>,
+        resolve_name: impl FnOnce(&str) -> Option<String>,
+        resolve_call: impl FnOnce() -> Option<(&'a CallHistoryRow, super::CallPreviewInputs<'a>)>,
+        lookup: impl FnOnce(&str) -> Option<u8>,
+        is_account: impl FnMut(&str) -> bool,
+    ) -> Option<String> {
+        if preview.content == ReminderContent::Message {
+            return None;
+        }
+        // ReminderNotificationHandler.A00 014c..019c reads 1eM.A02
+        // from the resolved message. The reminder row may be different.
+        self.body_en(preview, resolve_name, |_| {
+            let (row, mut input) = resolve_call()?;
+            input.message_from_me = preview.from_me;
+            row.call_preview_en(input, lookup, is_account)
+        })
+    }
+
     /// Compose the default English notification body lazily. The callbacks
     /// provide the contact display name and the selected formatter's text.
     /// The returned text may contain private content.
@@ -194,6 +218,82 @@ mod preview_tests {
             content: ReminderContent::Call,
         }
     }
+    #[test]
+    fn call_body_uses_message_row_and_skips_private_resolution() {
+        use crate::model::call_log::{CallHistoryColumns, CallHistoryKey, CallPreviewInputs};
+        let mut row = CallHistoryColumns::default().project(
+            CallHistoryKey {
+                call_id: "fixture".into(),
+                user: "peer".into(),
+                from_me: false,
+                transaction_id: 0,
+            },
+            None,
+            &[],
+            |_| None,
+        );
+        let mut message_row = row.clone();
+        row.video = true;
+        message_row.video = false;
+        let notice = ReminderNotice {
+            row: &row,
+            id: "notice",
+            request_code: 1,
+            center_initial_message: false,
+        };
+        let mut p = preview();
+        let call = || {
+            Some((
+                &message_row,
+                CallPreviewInputs {
+                    message_key_id: Some("call:fixture"),
+                    ..Default::default()
+                }
+                .with_android_settings(|_| 4, |_| true),
+            ))
+        };
+        p.from_me = true;
+        assert_eq!(
+            notice
+                .call_body_en(p, |_| panic!(), call, |_| Some(1), |_| panic!())
+                .as_deref(),
+            Some("You: Voice call • Dialing")
+        );
+        p.from_me = false;
+        assert_eq!(
+            notice
+                .call_body_en(p, |_| Some("Ada".into()), call, |_| Some(1), |_| panic!())
+                .as_deref(),
+            Some("Ada: Voice call • Calling")
+        );
+        p.generic = true;
+        assert_eq!(
+            notice
+                .call_body_en(p, |_| panic!(), || panic!(), |_| panic!(), |_| panic!())
+                .as_deref(),
+            Some("Message")
+        );
+        p.generic = false;
+        p.content = ReminderContent::MissingCall;
+        assert_eq!(
+            notice
+                .call_body_en(
+                    p,
+                    |_| Some("Ada".into()),
+                    || panic!(),
+                    |_| panic!(),
+                    |_| panic!()
+                )
+                .as_deref(),
+            Some("Ada")
+        );
+        p.content = ReminderContent::Message;
+        assert_eq!(
+            notice.call_body_en(p, |_| panic!(), || panic!(), |_| panic!(), |_| panic!()),
+            None
+        );
+    }
+
     #[test]
     fn reminder_generic_never_resolves_private_fields() {
         let p = ReminderPreview {
