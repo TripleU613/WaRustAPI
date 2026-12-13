@@ -1,0 +1,33 @@
+# APK-derived structural disassembly: LX/0cV;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A07(ZLL) flags=0x9 registers=6
+  # full signature: LX/0cV;->A07(LX/0cV;LX/0DY;)Z
+  0000..0006 op=71 invoke-static {v5}, LX/0Dn;->A0a(Lcom/whatsapp/infra/core/jid/Jid;)Z
+  0006..0008 op=0a move-result v0
+  0008..000a op=12 const/4 v3, #0x1
+  000a..000e op=38 if-eqz v0, +0x25
+  000e..0012 op=54 iget-object v0, v4, LX/0cV;->A09:LX/00x;
+  0012..0018 op=72 invoke-interface {v0}, LX/00x;->get()Ljava/lang/Object;
+  0018..001a op=0c move-result-object v0
+  001a..001e op=1f check-cast v0, LX/0MX;
+  001e..0024 op=6e invoke-virtual {v0}, LX/0MX;->A0C()Z
+  0024..0026 op=0a move-result v0
+  0026..0028 op=12 const/4 v2, #0x0
+  0028..002c op=38 if-eqz v0, +0x17
+  002c..0030 op=54 iget-object v0, v4, LX/0cV;->A06:LX/0Fy;
+  0030..0036 op=6e invoke-virtual {v0, v5}, LX/0Fy;->A0G(LX/0DY;)LX/0i4;
+  0036..0038 op=0c move-result-object v1
+  0038..003c op=38 if-eqz v1, +0xf
+  003c..0040 op=20 instance-of v0, v1, LX/7KM;
+  0040..0044 op=38 if-eqz v0, +0xa
+  0044..0048 op=1f check-cast v1, LX/7KM;
+  0048..004e op=6e invoke-virtual {v1}, LX/7KM;->A0v()Z
+  004e..0050 op=0a move-result v0
+  0050..0054 op=39 if-nez v0, +0x3
+  0054..0056 op=0f return v3
+  0056..0058 op=0f return v2
+  # exception table: 0 try range(s)
+.end method

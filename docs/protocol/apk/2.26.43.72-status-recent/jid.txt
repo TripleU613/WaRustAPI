@@ -1,0 +1,27 @@
+# APK-derived structural disassembly: Lcom/whatsapp/infra/core/jid/Jid;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method compareTo(IL) flags=0x1 registers=4
+  # full signature: Lcom/whatsapp/infra/core/jid/Jid;->compareTo(Lcom/whatsapp/infra/core/jid/Jid;)I
+  0000..0002 op=12 const/4 v0, #0x0
+  0002..0008 op=71 invoke-static {v3, v0}, LX/00l;->A09(Ljava/lang/Object;I)V
+  0008..000e op=6e invoke-virtual {v2}, Lcom/whatsapp/infra/core/jid/Jid;->getRawString()Ljava/lang/String;
+  000e..0010 op=0c move-result-object v1
+  0010..0016 op=6e invoke-virtual {v3}, Lcom/whatsapp/infra/core/jid/Jid;->getRawString()Ljava/lang/String;
+  0016..0018 op=0c move-result-object v0
+  0018..001e op=6e invoke-virtual {v1, v0}, Ljava/lang/String;->compareTo(Ljava/lang/String;)I
+  001e..0020 op=0a move-result v0
+  0020..0022 op=0f return v0
+  # exception table: 0 try range(s)
+.end method
+
+.method compareTo(IL) flags=0x1041 registers=3
+  # full signature: Lcom/whatsapp/infra/core/jid/Jid;->compareTo(Ljava/lang/Object;)I
+  0000..0004 op=1f check-cast v2, Lcom/whatsapp/infra/core/jid/Jid;
+  0004..000a op=6e invoke-virtual {v1, v2}, Lcom/whatsapp/infra/core/jid/Jid;->compareTo(Lcom/whatsapp/infra/core/jid/Jid;)I
+  000a..000c op=0a move-result v0
+  000c..000e op=0f return v0
+  # exception table: 0 try range(s)
+.end method

@@ -1,0 +1,28 @@
+# APK-derived structural disassembly: LX/0cW;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A03(L) flags=0x1 registers=2
+  # full signature: LX/0cW;->A03()Ljava/util/List;
+  0000..0004 op=54 iget-object v0, v1, LX/0cW;->A02:Ljava/util/ArrayList;
+  0004..0008 op=39 if-nez v0, +0x5
+  0008..000c op=54 iget-object v0, v1, LX/0cW;->A03:Ljava/util/List;
+  000c..000e op=11 return-object v0
+  000e..0010 op=1d monitor-enter
+  0010..0014 op=54 iget-object v0, v1, LX/0cW;->A02:Ljava/util/ArrayList;
+  0014..0018 op=38 if-eqz v0, +0xb
+  0018..001e op=71 invoke-static {v0}, Ljava/util/Collections;->unmodifiableList(Ljava/util/List;)Ljava/util/List;
+  001e..0020 op=0c move-result-object v0
+  0020..0024 op=5b iput-object v0, v1, LX/0cW;->A03:Ljava/util/List;
+  0024..0026 op=12 const/4 v0, #0x0
+  0026..002a op=5b iput-object v0, v1, LX/0cW;->A02:Ljava/util/ArrayList;
+  002a..002e op=54 iget-object v0, v1, LX/0cW;->A03:Ljava/util/List;
+  002e..0030 op=1e monitor-exit
+  0030..0032 op=11 return-object v0
+  0032..0034 op=0d move-exception v0
+  0034..0036 op=1e monitor-exit
+  0036..0038 op=27 throw v0
+  # exception table: 1 try range(s)
+  # catch <all> code_units 0008..001b -> 0019
+.end method

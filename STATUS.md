@@ -1,3 +1,5 @@
+**Recent group ordering (2026-12-13, offline).** [Snapshot projection](docs/protocol/status.md#recent-group-ordering) derives status cache positions from ordinary group records, inbox settings and comparison keys. Live snapshot timing remains open.
+
 **History frequency rebuild (2026-12-13, offline).** [Two-pass scan](docs/protocol/status.md#frequency-rebuild-from-history) feeds status ranking from supplied numeric message history. Resolved group keys and the recent list are still required.
 
 **Frequent groups (2026-12-13, offline).** [Status cache ordering](docs/protocol/status.md#frequent-group-ordering) accepts resolved frequent rows and chat times. Exact ties require Android map order. A subsequent offline change adds the history scan.

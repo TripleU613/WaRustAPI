@@ -202,3 +202,31 @@ fn rebuilt_frequency_cache_uses_both_message_types() {
     assert!(ordered.status.success());
     assert_eq!(rebuilt.stdout, ordered.stdout);
 }
+
+#[test]
+fn recent_snapshot_matches_ordered_groups_and_redacts_sort_keys() {
+    let row = |group: i64, key: &str, t: i64| serde_json::json!({"group":group,"sort_key":key,"time":{"primary":t,"comparison":0},"state":{"j":1,"k":2,"s":0},"group_state":0,"secondary_value":0,"marked":false});
+    let mut data = serde_json::json!({"input":{"today":100,"day":90,"week":30,"thirty_days":1,"users":[1,2,3],"signals":[],"rows":[]},
+        "common_groups":{"frequent":[],"recent":{"rows":[row(7,"private-test",3),row(8,"\u{e000}",2),row(9,"\u{10000}",2)],"unified_inbox_option":0,"use_fallback":false,"allow_fallback_state":false,"visibility":"marked"},"memberships":[[1,[7]],[2,[8]],[3,[9]]]}});
+    let check = |data: &serde_json::Value, expected: &[i64]| {
+        let result = run(&data.to_string(), "status-window-cache");
+        assert!(result.status.success());
+        assert!(!String::from_utf8_lossy(&result.stdout).contains("private-test"));
+        let mut ordered = data.clone();
+        ordered["common_groups"]["recent"] = serde_json::json!(expected);
+        let baseline = run(&ordered.to_string(), "status-window-cache");
+        assert!(baseline.status.success());
+        assert_eq!(result.stdout, baseline.stdout);
+    };
+    check(&data, &[7, 9, 8]);
+    data["common_groups"]["recent"]["rows"][0]["secondary_value"] = 1.into();
+    data["common_groups"]["recent"]["rows"][1]["marked"] = true.into();
+    data["common_groups"]["recent"]["rows"][2]["visibility"] = false.into();
+    check(&data, &[]);
+    data["common_groups"]["recent"]["unified_inbox_option"] = 1.into();
+    data["common_groups"]["recent"]["rows"][1]["visibility"] = true.into();
+    check(&data, &[7, 8]);
+    data["common_groups"]["recent"]["rows"][0]["group_state"] = 1.into();
+    data["common_groups"]["recent"]["visibility"] = "disabled".into();
+    check(&data, &[9, 8]);
+}

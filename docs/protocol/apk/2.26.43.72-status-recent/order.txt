@@ -1,0 +1,26 @@
+# APK-derived structural disassembly: LX/0nS;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method compareTo(IL) flags=0x1041 registers=7
+  # full signature: LX/0nS;->compareTo(Ljava/lang/Object;)I
+  0000..0004 op=1f check-cast v6, LX/0nS;
+  0004..0006 op=12 const/4 v0, #0x0
+  0006..000c op=71 invoke-static {v6, v0}, LX/00l;->A09(Ljava/lang/Object;I)V
+  000c..0010 op=53 iget-wide v3, v5, LX/0nS;->A00:J
+  0010..0014 op=53 iget-wide v1, v6, LX/0nS;->A00:J
+  0014..0018 op=31 cmp-long v0, v3, v1
+  0018..001c op=39 if-nez v0, +0xb
+  001c..0020 op=54 iget-object v1, v5, LX/0nS;->A01:LX/0DY;
+  0020..0024 op=54 iget-object v0, v6, LX/0nS;->A01:LX/0DY;
+  0024..002a op=6e invoke-virtual {v1, v0}, Lcom/whatsapp/infra/core/jid/Jid;->compareTo(Lcom/whatsapp/infra/core/jid/Jid;)I
+  002a..002c op=0a move-result v1
+  002c..002e op=0f return v1
+  002e..0032 op=31 cmp-long v0, v3, v1
+  0032..0034 op=12 const/4 v1, #0xff (-1)
+  0034..0038 op=3b if-gez v0, -0x4
+  0038..003a op=12 const/4 v1, #0x1
+  003a..003c op=0f return v1
+  # exception table: 0 try range(s)
+.end method

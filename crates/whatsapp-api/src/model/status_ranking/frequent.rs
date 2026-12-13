@@ -26,7 +26,7 @@ pub struct ChatTime {
     pub fallback: Option<i64>,
 }
 impl ChatTime {
-    fn effective(&self, use_fallback: bool) -> i64 {
+    pub(super) fn effective(&self, use_fallback: bool) -> i64 {
         if self.primary != 0 {
             self.primary.max(self.comparison)
         } else if use_fallback {

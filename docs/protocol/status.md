@@ -897,3 +897,48 @@ echo '{"input":{"today":100,"day":90,"week":30,"thirty_days":1,"users":[1],"sign
 **Unknown.** Native order among equal sort IDs is unspecified. The
 preview keeps input order for those ties and defaults both auxiliary
 flags to false. No handset database or server properties are read.
+
+### Recent group ordering
+
+**Confirmed, Android 2.26.43.72.** [0Go.A02](apk/2.26.43.72-status-recent/load.txt)
+at 0048–0068 checks whether unified_inbox_option equals
+[COMBINED](apk/2.26.43.72-status-recent/inbox.txt) (1).
+At 00ae–0116 the main list accepts existing chats passing 0cV.A07,
+excludes [group state 1](apk/2.26.43.72-status-recent/excluded.txt)
+and sends [secondary records](apk/2.26.43.72-status-recent/secondary.txt)
+to a separate list unless combined. This projection handles existing ordinary
+type 1 and 2 group records. The special type 21 check in
+[0cV.A07](apk/2.26.43.72-status-recent/eligible.txt) and type 18 check in
+[0Fy.A0h](apk/2.26.43.72-status-recent/last.txt) do not apply to them.
+
+Supply group_state from 0i4.A04 and secondary_value from 0i4.A06.
+[0Fy.A0W](apk/2.26.43.72-status-recent/exists.txt) excludes a
+[matching state](apk/2.26.43.72-status-recent/stale.txt) unless
+property 0x480b and a present A16 permit it. Supply state.j, k and s
+from 0i4.A0J, A0K and A0S. J and K must match and J must be at least S.
+The explicit early exit for zero S and minimum J is preserved.
+A present time.fallback models a present A16, including time zero.
+
+[0cW.A04](apk/2.26.43.72-status-recent/sort.txt) sorts a copy.
+[0nS.compareTo](apk/2.26.43.72-status-recent/order.txt) puts the larger
+[0Fy.A0D time](apk/2.26.43.72-status-frequent/time.txt) first, then
+[Jid.compareTo](apk/2.26.43.72-status-recent/jid.txt) compares raw strings
+in ascending Java UTF-16 code-unit order. Synthetic sort_key values can
+preserve tie order without disclosing identifiers.
+
+[0cV.A0I](apk/2.26.43.72-status-recent/list.txt) reads the main snapshot.
+For [0cV.A09](apk/2.26.43.72-status-recent/filter.txt), disabled means
+0No.A06 is false. Standard means only A06 is true and excludes explicit
+false in 0i4.A0r. Marked means both A06 and A00 are true. Records matching
+6pq.A09 then require explicit true. Other records use the standard check.
+Removing filtered rows before the stable sort preserves the surviving order.
+
+**Local implementation.** The original recent array remains available.
+An object instead asks the preview to compute recent positions.
+
+```sh
+echo '{"input":{"today":100,"day":90,"week":30,"thirty_days":1,"users":[1],"signals":[],"rows":[]},"common_groups":{"frequent":[],"recent":{"unified_inbox_option":1,"use_fallback":false,"allow_fallback_state":false,"visibility":"standard","rows":[{"group":9,"sort_key":"A","time":{"primary":81,"comparison":78},"state":{"j":1,"k":2,"s":0},"group_state":0,"secondary_value":0,"marked":false}]},"memberships":[[1,[9]]]}}' | whatsapp-cli --json status-window-cache
+```
+
+**Unknown.** Account-specific property values and live snapshot timing.
+The caller supplies resolved chat records, visibility gates and memberships.

@@ -25,12 +25,8 @@ fn read<T: serde::de::DeserializeOwned>() -> Result<T, Error> {
     if bytes.len() as u64 > MAX {
         return Err(Error::invalid("status_engagement", "input exceeds 8 MiB"));
     }
-    serde_json::from_slice(&bytes).map_err(|_| {
-        Error::invalid(
-            "status_engagement",
-            "expected numeric status engagement input on stdin",
-        )
-    })
+    serde_json::from_slice(&bytes)
+        .map_err(|_| Error::invalid("status_engagement", "expected status ranking JSON on stdin"))
 }
 
 pub fn refresh(json: bool) -> Result<(), Error> {

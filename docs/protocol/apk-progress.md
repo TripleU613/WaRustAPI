@@ -6,7 +6,7 @@ This measures traceability. A link alone cannot establish implementation, test c
 
 | Directory | Linked | Files linked | Bundle | REA | Unlinked |
 |---|---|---:|---:|---:|---:|
-| **All** | `██████····` 69% | 194/280 | 186 | 17 | 86 |
+| **All** | `██████····` 69% | 195/281 | 187 | 17 | 86 |
 | binary | `████████··` 80% | 4/5 | 4 | 0 | 1 |
 | fingerprint | `··········` 0% | 0/1 | 0 | 0 | 1 |
 | fingerprint/qr | `··········` 0% | 0/2 | 0 | 0 | 2 |
@@ -15,7 +15,7 @@ This measures traceability. A link alone cannot establish implementation, test c
 | model/call_log | `██████████` 100% | 2/2 | 2 | 0 | 0 |
 | model/poll_results | `██████████` 100% | 6/6 | 6 | 0 | 0 |
 | model/poll_results/emoji | `··········` 0% | 0/1 | 0 | 0 | 1 |
-| model/status_ranking | `██████████` 100% | 2/2 | 2 | 0 | 0 |
+| model/status_ranking | `██████████` 100% | 3/3 | 3 | 0 | 0 |
 | registration | `███████···` 70% | 7/10 | 7 | 2 | 3 |
 | root | `███·······` 30% | 3/10 | 3 | 0 | 7 |
 | runtime | `███·······` 33% | 1/3 | 1 | 0 | 2 |

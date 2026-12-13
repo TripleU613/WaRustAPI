@@ -123,6 +123,7 @@ pub struct CommonGroups {
     #[serde(deserialize_with = "super::frequent::deserialize_groups")]
     pub frequent: Vec<i64>,
     /// Recent groups in Android order, after filtering non-groups.
+    #[serde(deserialize_with = "super::recent::deserialize_groups")]
     pub recent: Vec<i64>,
     /// Per-user memberships. Include an empty set for a known user with no groups.
     pub memberships: Vec<(i64, Vec<i64>)>,
