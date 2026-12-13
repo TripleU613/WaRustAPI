@@ -9,6 +9,26 @@
       "crates/whatsapp-api/src/model/message.rs"
     ]
   },
+  "location-live-receive": {
+    "class": "LX/FPb;",
+    "file": "FPb.txt",
+    "method_filter": "CR7",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/location.rs",
+      "crates/whatsapp-api/src/model/message.rs"
+    ]
+  },
+  "location-live-schema": {
+    "class": "LX/Dh9;",
+    "file": "Dh9.txt",
+    "method_filter": "dynamicMethod",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/location.rs",
+      "crates/whatsapp-api/src/model/message.rs"
+    ]
+  },
   "location-receive": {
     "class": "LX/Cf5;",
     "file": "Cf5.txt",

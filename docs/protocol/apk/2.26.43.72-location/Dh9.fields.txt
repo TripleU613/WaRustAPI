@@ -1,0 +1,12 @@
+# LX/Dh9;  (10 fields)
+#   followed helper LX/8t2;->A1Y
+   1  degreesLatitude
+   2  degreesLongitude
+   3  accuracyInMeters
+   4  speedInMps
+   5  degreesClockwiseFromMagneticNorth
+   6  caption
+   7  sequenceNumber
+   8  timeOffset
+  16  jpegThumbnail
+  17  contextInfo

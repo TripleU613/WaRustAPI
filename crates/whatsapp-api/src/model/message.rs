@@ -152,6 +152,13 @@ pub enum MessageContent {
     },
     /// Content the library cannot interpret for this profile.
     Unsupported(UnsupportedMessage),
+    /// One received live-location message, with no freshness guarantee.
+    LiveLocation {
+        /// The point recorded in this message.
+        snapshot: LiveLocationSnapshot,
+        /// Optional quoted message.
+        quoted: Option<MessageRef>,
+    },
     /// A received static map pin. The optional link is untrusted text.
     Location {
         /// Coordinates and sender-provided labels.
@@ -231,6 +238,28 @@ impl TryFrom<Bytes> for LocationThumbnail {
         } else {
             Err("unsupported location thumbnail")
         }
+    }
+}
+
+/// One private point from a live-location envelope. No tracking state is implied.
+#[derive(Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct LiveLocationSnapshot {
+    /// Latitude in degrees.
+    pub latitude: Degrees<90>,
+    /// Longitude in degrees.
+    pub longitude: Degrees<180>,
+    /// Sender-provided caption, including explicitly empty captions.
+    pub caption: Option<String>,
+    /// Android's signed protobuf sequence value, defaulting to zero.
+    pub sequence: i64,
+    /// Optional untrusted preview.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub thumbnail: Option<LocationThumbnail>,
+}
+
+impl std::fmt::Debug for LiveLocationSnapshot {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str("LiveLocationSnapshot([redacted])")
     }
 }
 

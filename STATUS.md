@@ -1,3 +1,5 @@
+**Live-location snapshots (2026-12-12, offline).** Direct, group and held own-device messages expose one private point, caption, sequence and optional preview. No freshness or sharing state is inferred. [APK trace](docs/protocol/location.md#live-location-snapshots).
+
 **Static locations (2026-12-12, offline).** Direct, group and synchronized pins use checked coordinates and Unicode label limits. Full events include private coordinates and optional signature-checked JPEG or PNG preview bytes. Native classification remains unverified. [Trace and tests](docs/protocol/location.md).
 
 **Own-device contact copies (2026-12-12, offline).** Authenticated single and bundled cards from an existing session now appear as outgoing events in the recipient chat. [Trace and encrypted regression](docs/protocol/contact-cards.md#own-device-copies).

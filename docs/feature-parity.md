@@ -49,6 +49,7 @@ store inspections ([HTTP API parity](#http-api-parity)). Every other operation i
 
 | Feature | State | CLI | Evidence | Blockers / next |
 |---|---|---|---|---|
+| Live-location snapshots | direct, group and held own-device receive offline | `events` | [location](protocol/location.md#live-location-snapshots) | Session expiry, update ordering, requests, sending and handset behavior |
 | Static map pins with signature-checked previews | direct, group and held own-device receive offline | `events` | [location](protocol/location.md) | Live receive, native preview classifier, sending and live updates |
 | Shared contact cards and bundles | direct, group and held own-device receive offline | `events` | [contact cards](protocol/contact-cards.md) | Live receive and sync, sending |
 | Direct text (PN or LID) | live, incl. normal outbox (`send` + `listen --send-outbox`: delivery and read receipts 2026-09-19) | `send`, `outbox-send` | [messaging-transport](protocol/messaging-transport.md), [messaging-completion](messaging-completion.md) | `outbox-send` test: read receipt and handset confirmation pending |

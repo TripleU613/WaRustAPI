@@ -634,7 +634,7 @@ fn project(
         let Ok(fields) = crate::signal::direct::payload_fields(payload) else {
             return unsupported();
         };
-        if fields.contains(&5) {
+        if fields.contains(&5) || fields.contains(&18) {
             let Some(content) = location::decode(key, node, payload, &fields, own) else {
                 return unsupported();
             };

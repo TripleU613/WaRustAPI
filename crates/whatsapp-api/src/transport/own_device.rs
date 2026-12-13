@@ -106,6 +106,9 @@ pub(super) fn payload(payload: &[u8], chat: &Jid) -> Option<Zeroizing<Vec<u8>>> 
         // APK 2.26.43.72 DiW.locationMessage, consumed by Cf5.CR7.
         #[prost(bytes = "vec", optional, tag = "5")]
         location: Option<Vec<u8>>,
+        // APK 2.26.43.72 DiW.liveLocationMessage, consumed by FPb.CR7.
+        #[prost(bytes = "vec", optional, tag = "18")]
+        live_location: Option<Vec<u8>>,
         #[prost(bytes = "vec", optional, tag = "13")]
         contacts: Option<Vec<u8>>,
         #[prost(bytes = "vec", optional, tag = "7")]
@@ -160,7 +163,7 @@ pub(super) fn payload(payload: &[u8], chat: &Jid) -> Option<Zeroizing<Vec<u8>>> 
     if fields.iter().any(|f| {
         !matches!(
             f,
-            1 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 12 | 13 | 26 | 35 | 46 | 50 | 51 | 64 | 66
+            1 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 12 | 13 | 18 | 26 | 35 | 46 | 50 | 51 | 64 | 66
         )
     }) || fields.iter().filter(|&&f| f != 35).count() != 1
     {
@@ -193,6 +196,7 @@ pub(super) fn payload(payload: &[u8], chat: &Jid) -> Option<Zeroizing<Vec<u8>>> 
         || text.contact.is_some()
         || text.contacts.is_some()
         || text.location.is_some()
+        || text.live_location.is_some()
     {
         text.context = Some(outer.context.unwrap_or_default());
         Some(Zeroizing::new(text.encode_to_vec()))

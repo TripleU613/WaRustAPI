@@ -6683,6 +6683,11 @@ mod tests {
                 b"\x2a\x14\x09\x00\x00\x00\x00\x00\x00\xf0\x3f\x1a\x03Pin\x82\x01\x03\xff\xd8\xff",
                 Some("location"),
             ),
+            (
+                "LIVE-POINT",
+                b"\x92\x01\x07\x32\x03Map\x38\x09",
+                Some("live_location"),
+            ),
             ("ONE-CARD", b"\x22\x06\x82\x01\x03abc", Some("vcard")),
             (
                 "MANY-CARDS",
@@ -6750,6 +6755,11 @@ mod tests {
             assert!(card.key.sender.is_none());
             assert_eq!(card.key.chat.jid().to_string(), "67890@lid");
             match &card.content {
+                MessageContent::LiveLocation { snapshot, .. } => {
+                    assert_eq!(kind, "live_location");
+                    assert_eq!(snapshot.caption.as_deref(), Some("Map"));
+                    assert_eq!(snapshot.sequence, 9);
+                }
                 MessageContent::Location { pin, .. } => {
                     assert_eq!(kind, "location");
                     assert_eq!(pin.latitude.value(), 1.);

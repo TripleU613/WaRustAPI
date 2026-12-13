@@ -8,6 +8,26 @@ struct Envelope {
     // DiW.dynamicMethod locationMessage. Live updates have their own root.
     #[prost(message, optional, tag = "5")]
     pin: Option<Pin>,
+    // DiW.liveLocationMessage, separate from DhQ.isLive.
+    #[prost(message, optional, tag = "18")]
+    snapshot: Option<Snapshot>,
+}
+
+// APK 2.26.43.72 Dh9.dynamicMethod 00a6 and FPb.CR7 0042..00a6.
+#[derive(Message)]
+struct Snapshot {
+    #[prost(double, tag = "1")]
+    latitude: f64,
+    #[prost(double, tag = "2")]
+    longitude: f64,
+    #[prost(string, optional, tag = "6")]
+    caption: Option<String>,
+    #[prost(int64, tag = "7")]
+    sequence: i64,
+    #[prost(bytes = "bytes", tag = "16")]
+    thumbnail: bytes::Bytes,
+    #[prost(message, optional, tag = "17")]
+    context: Option<SharedContext>,
 }
 
 // DhQ.dynamicMethod descriptor at 00be. Eem.A01 reads the double defaults.
@@ -48,12 +68,27 @@ pub(super) fn decode(
     fields: &[u32],
     own: &[Jid],
 ) -> Option<(MessageContent, Option<u32>)> {
-    if fields.iter().any(|n| !matches!(n, 5 | 35))
-        || fields.iter().filter(|n| **n == 5).count() != 1
-    {
+    let mut roots = fields.iter().copied().filter(|n| *n != 35);
+    if !matches!(roots.next(), Some(5 | 18)) || roots.next().is_some() {
         return None;
     }
-    let p = Envelope::decode(payload).ok()?.pin?;
+    let envelope = Envelope::decode(payload).ok()?;
+    if let Some(s) = envelope.snapshot {
+        // Keep our finite coordinate bounds even though FPb copies raw doubles.
+        let snapshot = crate::model::message::LiveLocationSnapshot {
+            latitude: s.latitude.try_into().ok()?,
+            longitude: s.longitude.try_into().ok()?,
+            caption: s.caption,
+            sequence: s.sequence,
+            thumbnail: s.thumbnail.try_into().ok(),
+        };
+        let (quoted, expiration) = s.context.unwrap_or_default().resolve(key, node, own)?;
+        return Some((
+            MessageContent::LiveLocation { snapshot, quoted },
+            expiration,
+        ));
+    }
+    let p = envelope.pin?;
     if p.live {
         return None;
     }
@@ -113,7 +148,9 @@ mod tests {
             wire(-90.0001, 0.),
             wire(0., 180.001),
             vec![0x2a, 2, 0x30, 1],
-            vec![0x92, 1, 0],
+            vec![0x92, 1, 0, 0x2a, 0],
+            vec![0x92, 1, 0, 0x92, 1, 0],
+            vec![0x92, 1, 6, 0x8a, 1, 3, 0xc8, 1, 1],
             vec![0x2a, 0, 0x2a, 0],
             vec![0x2a, 0, 0x0a, 1, 65],
             vec![0x2a, 6, 0x8a, 1, 3, 0xc8, 1, 1],
@@ -158,8 +195,75 @@ mod tests {
     }
 
     #[test]
+    fn live_snapshot_preserves_caption_sequence_and_preview_without_static_labels() {
+        let raw = b"\x92\x01\x0c\x32\x00\x38\x96\x01\x82\x01\x04\xff\xd8\xffx";
+        let SyncEvent::NewMessage(m) = event(b"fixture", &node(), raw) else {
+            panic!()
+        };
+        let json = serde_json::to_vec(&m.content).unwrap();
+        assert_eq!(
+            serde_json::from_slice::<MessageContent>(&json).unwrap(),
+            m.content
+        );
+        let MessageContent::LiveLocation {
+            snapshot,
+            quoted: None,
+        } = m.content
+        else {
+            panic!()
+        };
+        assert_eq!(snapshot.latitude.value(), 0.);
+        assert_eq!(snapshot.caption.as_deref(), Some(""));
+        assert_eq!(snapshot.sequence, 150);
+        assert_eq!(format!("{snapshot:?}"), "LiveLocationSnapshot([redacted])");
+        assert_eq!(snapshot.thumbnail.unwrap().as_bytes(), b"\xff\xd8\xffx");
+    }
+
+    #[test]
+    fn live_snapshot_uses_group_context_and_checked_coordinates() {
+        let payload = |latitude| {
+            Envelope {
+                pin: None,
+                snapshot: Some(Snapshot {
+                    latitude,
+                    longitude: -180.,
+                    sequence: i64::MIN,
+                    context: Some(SharedContext {
+                        stanza: Some("quoted".into()),
+                        ..Default::default()
+                    }),
+                    ..Default::default()
+                }),
+            }
+            .encode_to_vec()
+        };
+        for lat in [f64::NAN, 91., f64::NEG_INFINITY] {
+            assert!(matches!(
+                event(b"fixture", &group_node(), &payload(lat)),
+                SyncEvent::UnsupportedMessage(_)
+            ));
+        }
+        let SyncEvent::NewMessage(m) = event(b"fixture", &group_node(), &payload(90.)) else {
+            panic!()
+        };
+        let MessageContent::LiveLocation {
+            snapshot,
+            quoted: Some(q),
+        } = m.content
+        else {
+            panic!()
+        };
+        assert_eq!(q.key.chat, m.key.chat);
+        assert_eq!(snapshot.latitude.value(), 90.);
+        assert_eq!(snapshot.longitude.value(), -180.);
+        assert_eq!(snapshot.sequence, i64::MIN);
+        assert!(snapshot.caption.is_none());
+    }
+
+    #[test]
     fn location_pin_group_quote_and_unicode_limits() {
         let payload = Envelope {
+            snapshot: None,
             pin: Some(Pin {
                 name: Some("🌍".repeat(257)),
                 address: Some("a".repeat(1025)),

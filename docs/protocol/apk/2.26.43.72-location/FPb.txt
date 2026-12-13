@@ -1,0 +1,50 @@
+# class: LX/FPb;
+# extends: Ljava/lang/Object;
+
+.method public CR7(LL)  # .registers 7
+    # full signature: LX/FPb;->CR7(LX/F2D;)LX/18U;
+    0000..0004  iget-object  v2, v6, LX/F2D;->A0G:LX/DiW;
+    0004..0008  iget  v1, v2, LX/DiW;->bitField0_:I
+    0008..000c  const/high16  v0, #0x10000
+    000c..0012  invoke-static  {v1, v0}, LX/DBg;->A1L(II)Z
+    0012..0014  move-result  v0
+    0014..0018  if-eqz  v0, +0x4a
+    0018..001c  iget-object  v3, v2, LX/DiW;->liveLocationMessage_:LX/Dh9;
+    001c..0020  if-nez  v3, +0x4
+    0020..0024  sget-object  v3, LX/Dh9;->DEFAULT_INSTANCE:LX/Dh9;
+    0024..002a  invoke-static  {v3}, LX/00L;->A05(Ljava/lang/Object;)V
+    002a..002e  iget-object  v4, v6, LX/F2D;->A0A:LX/1dW;
+    002e..0032  iget-wide  v0, v6, LX/F2D;->A05:J
+    0032..0036  new-instance  v2, LX/28v;
+    0036..003c  invoke-direct  {v2, v4, v0, v1}, LX/28v;-><init>(LX/1dW;J)V
+    003c..003e  const/4  v0, #0x1
+    003e..0042  iput  v0, v2, LX/18U;->A01:I
+    0042..0046  iget-wide  v0, v3, LX/Dh9;->degreesLatitude_:D
+    0046..004a  iput-wide  v0, v2, LX/1gC;->A00:D
+    004a..004e  iget-wide  v0, v3, LX/Dh9;->degreesLongitude_:D
+    004e..0052  iput-wide  v0, v2, LX/1gC;->A01:D
+    0052..0056  iget  v0, v3, LX/Dh9;->bitField0_:I
+    0056..005a  and-int/lit16  v0, v0, #0x100
+    005a..005e  if-eqz  v0, +0x18
+    005e..0062  iget-object  v0, v3, LX/Dh9;->jpegThumbnail_:Lcom/google/protobuf/ByteString;
+    0062..0068  invoke-virtual  {v0}, Lcom/google/protobuf/ByteString;->toByteArray()[B
+    0068..006a  move-result-object  v1
+    006a..006c  array-length  v0, v1
+    006c..0070  if-lez  v0, +0xf
+    0070..0074  iget-object  v0, v5, LX/FPb;->A00:Lcom/whatsapp/infra/attachment/E2EThumbnailValidator;
+    0074..007a  invoke-virtual  {v0, v1}, Lcom/whatsapp/infra/attachment/E2EThumbnailValidator;->isValidThumbnail([B)Z
+    007a..007c  move-result  v0
+    007c..0080  if-eqz  v0, +0x7
+    0080..0084  iget-boolean  v0, v6, LX/F2D;->A0X:Z
+    0084..008a  invoke-virtual  {v2, v1, v0}, LX/18U;->A0U([BZ)V
+    008a..008e  iget  v0, v3, LX/Dh9;->bitField0_:I
+    008e..0092  and-int/lit8  v0, v0, #0x20
+    0092..0096  if-eqz  v0, +0x6
+    0096..009a  iget-object  v0, v3, LX/Dh9;->caption_:Ljava/lang/String;
+    009a..009e  iput-object  v0, v2, LX/28v;->A03:Ljava/lang/String;
+    009e..00a2  iget-wide  v0, v3, LX/Dh9;->sequenceNumber_:J
+    00a2..00a6  iput-wide  v0, v2, LX/28v;->A01:J
+    00a6..00a8  return-object  v2
+    00a8..00aa  const/4  v2, #0x0
+    00aa..00ac  return-object  v2
+.end method

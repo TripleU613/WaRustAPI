@@ -35,7 +35,7 @@ include private coordinates. Debug and event summaries omit the pin data.
 Outbox validation refuses this received-only form.
 
 **Local limits and unknowns.** The active property value is unknown.
-Rust leaves isLive=true, live updates, requests and mixed envelopes opaque.
+Rust leaves isLive=true in field 5, requests and mixed envelopes opaque.
 Thumbnail rendering, accuracy, speed, bearing, comment handling, location
 sending and live handset behavior remain unverified or unimplemented.
 The encrypted fixture exercises ordinary own-device projection, while
@@ -62,3 +62,35 @@ ceiling. Full private event JSON includes optional pin.thumbnail as octets.
 Older pins without that key still load. No image decoder runs. Literal
 fixtures include signature-only JPEG, PNG, truncated and corrupt signatures,
 empty bytes and WebP. An encrypted own-device fixture checks preservation.
+
+## Live-location snapshots
+
+**Confirmed static, APK 2.26.43.72.** The [field reads](apk/2.26.43.72-location/liverefs.txt)
+link DiW field 18 to [FPb.CR7](apk/2.26.43.72-location/FPb.txt).
+At 0004..0024 it tests presence mask 0x10000 and loads Dh9. Its
+[descriptor at 00a6](apk/2.26.43.72-location/Dh9.txt) and
+[field names](apk/2.26.43.72-location/Dh9.fields.txt) identify the fields.
+FPb copies doubles 1 and 2 at 0042..0052, checks preview 16 through the
+same byte-array validator at 0052..008a, preserves caption 6 only under
+mask 0x20 and copies signed int64 sequence 7 at 009e..00a6. Missing
+coordinates and sequence read as zero. This method does not copy fields
+3–5 or 8. The static Cf5.CR7 and Eem.A01 path likewise does not copy
+DhQ accuracy, speed, bearing or comment. The two roots have different
+field numbers and semantics.
+
+**Implemented offline.** Rust projects one LiveLocation snapshot per
+accepted event. It applies local finite angle bounds, the signature check
+above, and shared quote and expiration handling on context 17. A failed
+preview leaves the point intact. Duplicate and mixed roots stay opaque.
+Full events contain private data. Debug and summary output omit the point.
+The outbox rejects this form. Literal direct and synthetic group tests
+cover presence, signed sequence, bounds, quote context and expiry.
+
+**Inferred.** The generic Exh.A01 unwrap described above also applies
+to a held own-device copy. An encrypted synthetic fixture exercises
+outgoing attribution and duplicate suppression. Its media label is
+fixture input and has no live confirmation.
+
+**Unknown.** Sharing duration, stop signals, ordering across updates,
+request roots 136 and 138, and live handset behavior remain unresolved.
+A stored event establishes neither freshness nor ongoing sharing.
