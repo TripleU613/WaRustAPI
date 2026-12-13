@@ -1,0 +1,43 @@
+# APK-derived structural disassembly: LX/DxN;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A02(VL) flags=0x9 registers=4
+  # full signature: LX/DxN;->A02(LX/DxN;)V
+  0000..0004 op=52 iget v1, v3, LX/DxN;->A0A:I
+  0004..0006 op=12 const/4 v0, #0x2
+  0006..000a op=33 if-ne v1, v0, +0x41
+  000a..0010 op=6e invoke-virtual {v3}, LX/DxN;->A0V()Z
+  0010..0012 op=0a move-result v0
+  0012..0016 op=38 if-eqz v0, +0x8
+  0016..001a op=54 iget-object v0, v3, LX/DxN;->A04:LX/F5A;
+  001a..001e op=55 iget-boolean v0, v0, LX/F5A;->A03:Z
+  001e..0022 op=38 if-eqz v0, +0xd
+  0022..0028 op=6e invoke-virtual {v3}, LX/DxN;->A0W()Z
+  0028..002a op=0a move-result v0
+  002a..002e op=39 if-nez v0, +0x7
+  002e..0032 op=52 iget v0, v3, LX/DxN;->A07:I
+  0032..0034 op=12 const/4 v2, #0x0
+  0034..0038 op=39 if-nez v0, +0x3
+  0038..003a op=12 const/4 v2, #0x1
+  003a..003e op=1a const-string v0, "CallLog/validateOfferSilenceReasonInvariants A 1:1 call silenced for privacy reasons should be a missed call. isGroupCall="
+  003e..0044 op=71 invoke-static {v0}, LX/2L6;->A1B(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  0044..0046 op=0c move-result-object v1
+  0046..004c op=6e invoke-virtual {v3}, LX/DxN;->A0V()Z
+  004c..004e op=0a move-result v0
+  004e..0054 op=6e invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
+  0054..0058 op=1a const-string v0, " isFromMe="
+  0058..005e op=6e invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  005e..0062 op=54 iget-object v0, v3, LX/DxN;->A04:LX/F5A;
+  0062..0066 op=55 iget-boolean v0, v0, LX/F5A;->A03:Z
+  0066..006c op=6e invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
+  006c..0070 op=1a const-string v0, " callResult="
+  0070..0076 op=6e invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  0076..007a op=52 iget v0, v3, LX/DxN;->A07:I
+  007a..0080 op=71 invoke-static {v1, v0}, LX/B1x;->A10(Ljava/lang/StringBuilder;I)Ljava/lang/String;
+  0080..0082 op=0c move-result-object v0
+  0082..0088 op=71 invoke-static {v2, v0}, LX/00L;->A0C(ZLjava/lang/String;)V
+  0088..008a op=0e return-void
+  # exception table: 0 try range(s)
+.end method

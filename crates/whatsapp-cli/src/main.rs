@@ -959,6 +959,9 @@ enum Cmd {
     },
     /// Read durable events for a consumer.
     Events {
+        /// Inspect private Android call history candidates in the next batch without acknowledging it.
+        #[arg(long, conflicts_with_all = ["summary", "ack"])]
+        call_history: bool,
         /// Print event kinds only, without message content or identifiers.
         /// With `--json`, one object with the cursors and the kinds.
         #[arg(long)]
@@ -3193,6 +3196,7 @@ async fn run(cli: Cli) -> Result<(), Error> {
             Ok(())
         }
         Cmd::Events {
+            call_history,
             summary,
             consumer,
             limit,
@@ -3203,7 +3207,27 @@ async fn run(cli: Cli) -> Result<(), Error> {
             let engine = c.events(consumer.clone());
             let after: EventCursor = engine.acknowledged_cursor().await?;
             let batch = engine.next_batch(after, *limit).await?;
-            if *summary && cli.json {
+            if *call_history {
+                let rows: Vec<_> = batch
+                    .events
+                    .iter()
+                    .filter_map(|e| match &e.event {
+                        whatsapp_api::sync::SyncEvent::NewMessage(m) => {
+                            whatsapp_api::model::call_log::CallHistoryRow::from_message(m, None)
+                        }
+                        _ => None,
+                    })
+                    .collect();
+                if cli.json {
+                    println!(
+                        "{}",
+                        serde_json::to_string_pretty(&rows)
+                            .map_err(|_| Error::invalid("event", "cannot encode call history"))?
+                    );
+                } else {
+                    println!("Call history candidates: {}", rows.len());
+                }
+            } else if *summary && cli.json {
                 println!(
                     "{}",
                     serde_json::to_string_pretty(&events_summary(&consumer, after, &batch))
@@ -3708,6 +3732,18 @@ mod openapi_coverage {
 #[cfg(test)]
 mod group_reference_cli_tests {
     use super::*;
+    #[test]
+    fn call_history_inspection_never_acknowledges_or_overrides_summary() {
+        assert!(
+            Cli::try_parse_from(["whatsapp-cli", "events", "--call-history", "--json"]).is_ok()
+        );
+        for flag in ["--ack", "--summary"] {
+            assert!(
+                Cli::try_parse_from(["whatsapp-cli", "events", "--call-history", flag]).is_err()
+            );
+        }
+    }
+
     #[test]
     fn keep_participant_and_preview_flags_do_not_conflict_with_target_direction() {
         let cli = Cli::try_parse_from([

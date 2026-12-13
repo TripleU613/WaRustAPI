@@ -95,6 +95,73 @@ mod tests {
         tests::{group_node, node},
     };
     use super::*;
+    use crate::model::call_log::CallHistoryRow;
+
+    #[test]
+    fn call_history_uses_all_lookup_columns_and_only_preserves_local_silence() {
+        use CallOutcome::*;
+        assert_eq!(
+            [
+                Connected,
+                Missed,
+                Failed,
+                Rejected,
+                AcceptedElsewhere,
+                Ongoing,
+                SilencedByDnd,
+                SilencedUnknownCaller
+            ]
+            .map(CallOutcome::history_result),
+            [5, 2, 3, 4, 6, 0, 2, 2]
+        );
+        for (n, group) in [(node(), false), (group_node(), true)] {
+            let SyncEvent::NewMessage(mut m) =
+                event(b"fixture", &n, b"\xaa\x04\x06\x08\x00\x10\x01\x20\x01")
+            else {
+                panic!()
+            };
+            let row = CallHistoryRow::from_message(&m, None).unwrap();
+            assert_eq!(row.key.call_id, "call:fixture");
+            assert_eq!(row.key.user, "15555550100@s.whatsapp.net");
+            assert_eq!(row.key.transaction_id, -1);
+            assert!(!row.key.from_me);
+            assert_eq!(
+                row.group.as_deref(),
+                group.then_some("120363000000000001@g.us")
+            );
+            assert_eq!(
+                (row.result, row.call_type, row.offer_silence_reason),
+                (2, 1, 0)
+            );
+            assert!(!format!("{row:?}{:?}", row.key).contains("fixture"));
+            let mut old = row.clone();
+            old.offer_silence_reason = 1;
+            old.result = 5;
+            old.video = true;
+            let merged = CallHistoryRow::from_message(&m, Some(&old)).unwrap();
+            assert_eq!(
+                (merged.offer_silence_reason, merged.result, merged.video),
+                (1, 2, false)
+            );
+            for field in 0..4 {
+                let mut other = old.clone();
+                match field {
+                    0 => other.key.user.push('x'),
+                    1 => other.key.transaction_id = 0,
+                    2 => other.key.call_id.push('x'),
+                    _ => other.key.from_me = true,
+                }
+                assert_eq!(CallHistoryRow::from_message(&m, Some(&other)).unwrap(), row);
+            }
+            m.key.sender = None;
+            m.key.direction = crate::model::message::Direction::Outgoing;
+            if group {
+                assert!(CallHistoryRow::from_message(&m, None).is_none());
+            } else {
+                assert!(CallHistoryRow::from_message(&m, None).unwrap().key.from_me);
+            }
+        }
+    }
 
     #[test]
     fn call_log_explicit_defaults_and_sender_claims() {
@@ -117,6 +184,18 @@ mod tests {
         let SyncEvent::NewMessage(m) = event(b"fixture", &node(), raw) else {
             panic!()
         };
+        let candidate = CallHistoryRow::from_message(&m, None).unwrap();
+        assert_eq!(
+            candidate.participants,
+            [("1@lid".into(), 6), ("2@lid".into(), 4)]
+        );
+        assert_eq!((candidate.result, candidate.call_type), (2, 2));
+        assert!(
+            serde_json::to_value(candidate)
+                .unwrap()
+                .get("duration_secs")
+                .is_none()
+        );
         let MessageContent::CallLog(log) = m.content else {
             panic!()
         };

@@ -1,0 +1,21 @@
+# APK-derived structural disassembly: LX/DxN;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A0J(VI) flags=0x20001 registers=3
+  # full signature: LX/DxN;->A0J(I)V
+  0000..0002 op=1d monitor-enter
+  0002..0006 op=52 iget v0, v1, LX/DxN;->A07:I
+  0006..000a op=32 if-eq v0, v2, +0x7
+  000a..000e op=59 iput v2, v1, LX/DxN;->A07:I
+  000e..0014 op=6e invoke-virtual {v1}, LX/Fbk;->A06()V
+  0014..0016 op=1e monitor-exit
+  0016..0018 op=0e return-void
+  0018..001a op=0d move-exception v0
+  001a..001c op=1e monitor-exit
+  001c..001e op=27 throw v0
+  # exception table: 2 try range(s)
+  # catch <all> code_units 0001..000a -> 000c
+  # catch <all> code_units 000d..000e -> 000c
+.end method

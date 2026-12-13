@@ -1,3 +1,5 @@
+**Received call history candidates (2026-12-13, offline).** `events --call-history` counts candidates in the next journal batch. JSON includes private Android lookup keys and result codes. No cursor advance or history writes. [Evidence](docs/protocol/call-log.md#history-candidates).
+
 **Bulk suggestion entry points (2026-12-13, offline).** Preview exposes the approval prompt and reselects current rows on confirmation. Cancellation requires an individual row. [Evidence](docs/protocol/groups.md#bulk-suggestion-entry-points).
 
 **Suggestion row buttons (2026-12-13, offline).** Single-row previews report available actions and stop before job simulation when the role lacks the requested button. [APK evidence](docs/protocol/groups.md#suggestion-row-buttons).

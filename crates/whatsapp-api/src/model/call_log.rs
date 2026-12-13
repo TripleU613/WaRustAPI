@@ -62,3 +62,119 @@ impl std::fmt::Debug for CallLog {
         f.write_str("CallLog([redacted])")
     }
 }
+
+use super::{
+    ids::ChatId,
+    message::{Direction, Message, MessageContent},
+};
+
+/// Account-local lookup columns from Android 2.26.43.72 F5A and 0kd.A07.
+#[derive(Clone, PartialEq, Eq, Serialize)]
+pub struct CallHistoryKey {
+    /// 0Nv.A0B prefixes the message ID.
+    pub call_id: String,
+    /// Logical user identity before Android resolves the database row ID.
+    pub user: String,
+    /// Direction relative to this account.
+    pub from_me: bool,
+    /// FPs.CR7 014c always supplies -1.
+    pub transaction_id: i32,
+}
+
+/// Private candidate for Android's received call history. No database write.
+#[derive(Clone, PartialEq, Eq, Serialize)]
+pub struct CallHistoryRow {
+    /// Scoped to the current account.
+    pub key: CallHistoryKey,
+    /// Group context is separate from the lookup user.
+    pub group: Option<String>,
+    /// Available server timestamp in milliseconds.
+    pub timestamp_ms: Option<i64>,
+    /// Received video flag.
+    pub video: bool,
+    /// Android local result, not the wire enum.
+    pub result: i32,
+    /// Local call type from FPs.CR7 01ae..01e8.
+    pub call_type: i32,
+    /// Android participant result codes in wire order, paired with their user.
+    pub participants: Vec<(String, i32)>,
+    /// Already normalized local silence reason. Never supplied by the sender.
+    pub offer_silence_reason: i32,
+}
+
+impl std::fmt::Debug for CallHistoryKey {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str("CallHistoryKey([redacted])")
+    }
+}
+impl std::fmt::Debug for CallHistoryRow {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str("CallHistoryRow([redacted])")
+    }
+}
+
+impl CallOutcome {
+    /// Android 2.26.43.72 EGQ.A00, used for both overall and participant results.
+    pub fn history_result(self) -> i32 {
+        match self {
+            Self::Connected => 5,
+            Self::Missed | Self::SilencedByDnd | Self::SilencedUnknownCaller => 2,
+            Self::Failed => 3,
+            Self::Rejected => 4,
+            Self::AcceptedElsewhere => 6,
+            Self::Ongoing => 0,
+        }
+    }
+}
+
+impl CallHistoryRow {
+    /// Build the FPs.CR7 candidate before the F2D.A0X return branch.
+    /// Supply a prior row from the same account with a normalized silence reason.
+    /// An unrelated row is a lookup miss. This never applies a history update.
+    pub fn from_message(
+        message: &Message,
+        prior: Option<&CallHistoryRow>,
+    ) -> Option<CallHistoryRow> {
+        let MessageContent::CallLog(log) = &message.content else {
+            return None;
+        };
+        // FPs.CR7 0116..0158, 01cc..01e4 and 0202..0222.
+        let (user, group) = match &message.key.chat {
+            ChatId::Direct(user) => (user, None),
+            ChatId::Group(g) => (
+                &message.key.sender.as_ref()?.contact,
+                Some(g.jid().to_string()),
+            ),
+            ChatId::Broadcast(_) => return None,
+        };
+        let key = CallHistoryKey {
+            call_id: format!("call:{}", message.key.id.as_str()),
+            user: user.jid().to_string(),
+            from_me: message.key.direction == Direction::Outgoing,
+            transaction_id: -1,
+        };
+        // 0kd.A07 compares all four columns. CR7 01ee..0202 copies
+        // DxN.A0A after A02 validation, or supplies zero at 0236.
+        let offer_silence_reason = prior
+            .filter(|p| p.key == key)
+            .map_or(0, |p| p.offer_silence_reason);
+        Some(CallHistoryRow {
+            key,
+            group,
+            offer_silence_reason,
+            timestamp_ms: message.server_timestamp.map(|t| t.0),
+            video: log.video,
+            result: log.outcome.history_result(),
+            call_type: match log.call_type {
+                CallType::Regular => 0,
+                CallType::ScheduledCall => 1,
+                CallType::VoiceChat => 2,
+            },
+            participants: log
+                .participants
+                .iter()
+                .map(|p| (p.jid.clone(), p.outcome.history_result()))
+                .collect(),
+        })
+    }
+}

@@ -14842,6 +14842,14 @@
           },
           {
             "$ref": "#/components/parameters/ProfilesDir"
+          },
+          {
+            "name": "call-history",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            },
+            "description": "CLI --call-history only. Inspect candidates from the next batch, without --ack or --summary. Count by default. --json emits a private array without prior history."
           }
         ],
         "responses": {
@@ -14859,8 +14867,116 @@
         "x-library": [
           "whatsapp_api::WhatsAppClient::events",
           "whatsapp_api::outbox::Outbox::by_wire_id",
-          "whatsapp_api::outbox::Outbox::by_wire_id_in_write"
-        ]
+          "whatsapp_api::outbox::Outbox::by_wire_id_in_write",
+          "whatsapp_api::model::call_log::CallHistoryRow::from_message",
+          "whatsapp_api::model::call_log::CallOutcome::history_result"
+        ],
+        "x-call-history": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "key",
+              "group",
+              "timestamp_ms",
+              "video",
+              "result",
+              "call_type",
+              "participants",
+              "offer_silence_reason"
+            ],
+            "properties": {
+              "key": {
+                "type": "object",
+                "required": [
+                  "call_id",
+                  "user",
+                  "from_me",
+                  "transaction_id"
+                ],
+                "properties": {
+                  "call_id": {
+                    "type": "string",
+                    "pattern": "^call:"
+                  },
+                  "user": {
+                    "type": "string"
+                  },
+                  "from_me": {
+                    "type": "boolean"
+                  },
+                  "transaction_id": {
+                    "const": -1
+                  }
+                }
+              },
+              "group": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "timestamp_ms": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "format": "int64"
+              },
+              "video": {
+                "type": "boolean"
+              },
+              "result": {
+                "type": "integer",
+                "enum": [
+                  0,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6
+                ]
+              },
+              "call_type": {
+                "type": "integer",
+                "enum": [
+                  0,
+                  1,
+                  2
+                ]
+              },
+              "participants": {
+                "type": "array",
+                "items": {
+                  "type": "array",
+                  "prefixItems": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "integer",
+                      "enum": [
+                        0,
+                        2,
+                        3,
+                        4,
+                        5,
+                        6
+                      ]
+                    }
+                  ],
+                  "minItems": 2,
+                  "maxItems": 2
+                }
+              },
+              "offer_silence_reason": {
+                "type": "integer",
+                "const": 0
+              }
+            }
+          },
+          "description": "CLI events --call-history --json. Candidates before native return policy, in journal order. No account history write."
+        }
       }
     },
     "/v1/events/summary": {
