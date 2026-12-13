@@ -1,0 +1,329 @@
+//! Android 2.26.43.72 Dpl.A0H per-option quiz feedback.
+use super::{Ballot, Ballots, GroupPollTally, key};
+use crate::{
+    Result,
+    model::{
+        ids::{ChatId, ContactId},
+        jid::{Jid, Server},
+        message::{MessageContent, MessageKey},
+        poll_results::AndroidPoll,
+    },
+    store::{
+        ConsumerId, ReadTx, Table,
+        poll::edit::{retained, superseded},
+        to_json,
+    },
+    sync::{EventEnvelope, SyncEvent},
+};
+
+/// Quiz row presentation, in creation order.
+#[derive(Clone, Copy, PartialEq, Eq)]
+pub enum QuizChoice {
+    /// DpZ, no current selection.
+    Hidden,
+    /// DpW.
+    SelectedCorrect,
+    /// DpY.
+    SelectedIncorrect,
+    /// DpV.
+    UnselectedCorrect,
+    /// DpX.
+    UnselectedIncorrect,
+}
+impl std::fmt::Debug for QuizChoice {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str("QuizChoice([redacted])")
+    }
+}
+
+/// Private feedback for this account's latest resolved quiz ballot.
+#[derive(PartialEq, Eq)]
+pub struct QuizFeedback {
+    /// One state for each original option, without names or voter IDs.
+    pub choices: Vec<QuizChoice>,
+}
+impl std::fmt::Debug for QuizFeedback {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str("QuizFeedback([redacted])")
+    }
+}
+
+impl QuizFeedback {
+    /// Read the retained creation and its current personal ballot in one snapshot.
+    /// None means unsupported, stale or ambiguous data. No numeric score is inferred.
+    pub fn read(tx: &ReadTx<'_>, expected: &EventEnvelope) -> Result<Option<Self>> {
+        let Some(saved) = retained(tx, expected)? else {
+            return Ok(None);
+        };
+        let SyncEvent::NewMessage(m) = &saved.event else {
+            return Ok(None);
+        };
+        let MessageContent::AndroidPoll { poll, .. } = &m.content else {
+            return Ok(None);
+        };
+        if !poll.quiz
+            || poll.hide_participant_name == Some(true)
+            || poll.allow_add_option == Some(true)
+            || superseded(tx, &ConsumerId::new("quiz-feedback")?, &saved, &m.key)?
+        {
+            return Ok(None);
+        }
+        let mut candidates = Vec::new();
+        match &m.key.chat {
+            ChatId::Direct(_) => {
+                let k = key(tx.generation(), &m.key.chat, m.key.direction, &m.key.id)?;
+                if let Some(vote) = tx
+                    .get_json::<Ballots>(Table::Inbox, &k, 1)?
+                    .and_then(|b| b.own)
+                {
+                    candidates.push(vote);
+                }
+            }
+            ChatId::Group(_) => {
+                let Some(own) = group_ballots(tx, &m.key)? else {
+                    return Ok(None);
+                };
+                candidates = own;
+            }
+            _ => return Ok(None),
+        }
+        Ok(feedback(poll, &candidates))
+    }
+}
+
+fn group_ballots(tx: &ReadTx<'_>, parent: &MessageKey) -> Result<Option<Vec<Ballot>>> {
+    let Some(scope) = GroupPollTally::scope(tx.generation(), parent)? else {
+        return Ok(None);
+    };
+    let Some(identity) =
+        tx.get_json::<serde_json::Value>(Table::Checkpoints, b"login-identity", 1)?
+    else {
+        return Ok(None);
+    };
+    let mut known = false;
+    let mut own = Vec::new();
+    for (field, server) in [("pn", Server::User), ("lid", Server::Lid)] {
+        if identity[field].is_null() {
+            continue;
+        }
+        let Some(jid) = identity[field].as_str().and_then(|s| Jid::parse(s).ok()) else {
+            return Ok(None);
+        };
+        if jid.server != server
+            || jid.user.is_empty()
+            || !jid.user.bytes().all(|b| b.is_ascii_digit())
+        {
+            return Ok(None);
+        }
+        known = true;
+        let k = to_json(&("group-ballot-v1", &scope, ContactId::from_jid(&jid)?))?;
+        if let Some(vote) = tx.get_json::<Ballot>(Table::Inbox, &k, 1)? {
+            own.push(vote)
+        }
+    }
+    // F3D.A02 breaks ties by list order, which separate identity rows lack.
+    if let [a, b] = own.as_slice()
+        && a.time_ms > 0
+        && a.time_ms == b.time_ms
+        && a.selected != b.selected
+    {
+        return Ok(None);
+    }
+    Ok(known.then_some(own))
+}
+
+fn feedback(poll: &AndroidPoll, own: &[Ballot]) -> Option<QuizFeedback> {
+    use QuizChoice::*;
+    // F3D.A02 starts at zero and replaces only on a strict increase.
+    let mut time = 0;
+    let mut selected = None;
+    for vote in own {
+        if vote.time_ms > time {
+            time = vote.time_ms;
+            selected = Some(&vote.selected);
+        }
+    }
+    // F1C.A01 is a row ID. Exact labels can stand in only when unique.
+    let names: std::collections::BTreeSet<_> = poll.options.iter().map(|o| &o.name).collect();
+    if names.len() != poll.options.len() || poll.options.iter().filter(|o| o.correct).count() != 1 {
+        return None;
+    }
+    let Some(selected) = selected.filter(|s| !s.is_empty()) else {
+        return Some(QuizFeedback {
+            choices: vec![Hidden; poll.options.len()],
+        });
+    };
+    if selected.iter().any(|label| !names.contains(label)) {
+        return None;
+    }
+    // Dpl.A0H 01e6..023c and 028c..02b2.
+    let choices = poll
+        .options
+        .iter()
+        .map(|o| match (selected.contains(&o.name), o.correct) {
+            (true, true) => SelectedCorrect,
+            (true, false) => SelectedIncorrect,
+            (false, true) => UnselectedCorrect,
+            (false, false) => UnselectedIncorrect,
+        })
+        .collect();
+    Some(QuizFeedback { choices })
+}
+
+#[cfg(all(
+    test,
+    feature = "experimental-transport",
+    feature = "experimental-noise",
+    feature = "experimental-signal-crypto"
+))]
+mod tests {
+    use super::super::DirectPollTally;
+    use super::*;
+    use crate::{
+        model::{
+            ids::{AccountId, DeviceAddress, MessageId},
+            message::{Direction, Message},
+            poll_results::AndroidPollOption,
+        },
+        store::{MasterKey, OpenOptions, ProtocolStore, StaticKeySource},
+    };
+    use QuizChoice::*;
+
+    #[test]
+    fn quiz_feedback_requires_own_current_ballot() {
+        for group in [false, true] {
+            let dir = tempfile::tempdir().unwrap();
+            let open = || {
+                ProtocolStore::open(OpenOptions {
+                    path: dir.path().join("quiz.redb"),
+                    account_id: AccountId::new("quiz").unwrap(),
+                    create: true,
+                    key_source: std::sync::Arc::new(StaticKeySource::new(MasterKey::from_bytes(
+                        [7; 32],
+                    ))),
+                })
+                .unwrap()
+            };
+            let db = open();
+            let peer = Jid::parse("15555550101@s.whatsapp.net").unwrap();
+            let me = Jid::parse("15555550102@s.whatsapp.net").unwrap();
+            let chat = if group {
+                Jid::parse("120363000000000001@g.us").unwrap()
+            } else {
+                peer.clone()
+            };
+            let key = MessageKey {
+                chat: ChatId::from_jid(&chat).unwrap(),
+                sender: Some(DeviceAddress::from_jid(&peer).unwrap()),
+                direction: Direction::Incoming,
+                id: MessageId::new("QUIZ").unwrap(),
+            };
+            let poll = AndroidPoll {
+                version: 6,
+                name: "Question".into(),
+                options: ["A", "B", "C"]
+                    .map(|name| AndroidPollOption {
+                        name: name.into(),
+                        hash: None,
+                        correct: name == "B",
+                    })
+                    .to_vec(),
+                selectable_count: 1,
+                quiz: true,
+                images: group,
+                end_time_ms: None,
+                hide_participant_name: None,
+                allow_add_option: None,
+            };
+            let saved = db
+                .append_event(SyncEvent::NewMessage(Message {
+                    key: key.clone(),
+                    observed_at: Default::default(),
+                    server_timestamp: None,
+                    content: MessageContent::AndroidPoll {
+                        poll: Box::new(poll),
+                        quoted: None,
+                    },
+                    pending_album: None,
+                    media_display: None,
+                    sticker_display: None,
+                    status_context: None,
+                    status_preview: None,
+                    selected_text: None,
+                    feature_eligibilities: None,
+                    forwarding: None,
+                    quoted_question: None,
+                    quoted_status: None,
+                    ephemerality: Default::default(),
+                }))
+                .unwrap();
+            let read = |db: &ProtocolStore| db.read(|tx| QuizFeedback::read(tx, &saved)).unwrap();
+            let vote = |db: &ProtocolStore, own: bool, t: i64, label: Option<&str>| {
+                let selected = label.into_iter().map(str::to_owned).collect::<Vec<_>>();
+                db.write(|tx| {
+                    if group {
+                        GroupPollTally::apply(
+                            tx,
+                            &key,
+                            &ContactId::from_jid(if own { &me } else { &peer })?,
+                            t,
+                            &selected,
+                        )
+                    } else {
+                        DirectPollTally::apply(tx, &key, own, t, &selected)
+                    }
+                })
+                .unwrap();
+            };
+            if group {
+                assert!(read(&db).is_none());
+            }
+            db.write(|tx| {
+                tx.put_json(
+                    Table::Checkpoints,
+                    b"login-identity",
+                    1,
+                    &serde_json::json!({"pn":me.to_string()}),
+                )
+            })
+            .unwrap();
+            vote(&db, false, 99, Some("B"));
+            vote(&db, true, 0, Some("B"));
+            assert_eq!(read(&db).unwrap().choices, [Hidden; 3]);
+            vote(&db, true, 2, Some("A"));
+            vote(&db, true, 1, Some("B"));
+            drop(db);
+            let db = open();
+            let answer = read(&db).unwrap();
+            assert_eq!(
+                answer.choices,
+                [SelectedIncorrect, UnselectedCorrect, UnselectedIncorrect]
+            );
+            assert_eq!(format!("{answer:?}"), "QuizFeedback([redacted])");
+            vote(&db, true, 3, Some("B"));
+            assert_eq!(
+                read(&db).unwrap().choices,
+                [UnselectedIncorrect, SelectedCorrect, UnselectedIncorrect]
+            );
+            if group {
+                db.write(|tx| {
+                    tx.put_json(
+                        Table::Checkpoints,
+                        b"login-identity",
+                        1,
+                        &serde_json::json!({"pn":me.to_string(),"lid":"12345@lid"}),
+                    )?;
+                    let alt = ContactId::from_jid(&Jid::parse("12345@lid")?)?;
+                    GroupPollTally::apply(tx, &key, &alt, 3, &["A".into()])
+                })
+                .unwrap();
+                assert!(read(&db).is_none());
+            }
+            vote(&db, true, 4, None);
+            assert_eq!(read(&db).unwrap().choices, [Hidden; 3]);
+            db.append_event(SyncEvent::MessageDeleted(key.clone()))
+                .unwrap();
+            assert!(read(&db).is_none());
+        }
+    }
+}

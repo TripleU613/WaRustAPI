@@ -172,3 +172,38 @@ unchanged. Read complete history to include all removals.
 
 **Unknown** Android order for duplicate attachments, live late delivery,
 and reconstruction of old unlinked rows without the declaration.
+
+## Personal quiz feedback
+
+**Confirmed in Android 2.26.43.72.** [Dpl.A0J](apk/2.26.43.72-quiz-feedback/quiz.txt)
+uses [2L9.A1Y](apk/2.26.43.72-quiz-feedback/same.txt) to compare the
+creation kind with [E5l.A03](apk/2.26.43.72-poll-results/E5l-values.txt)
+(QUIZ). [Dpl.A0H](apk/2.26.43.72-quiz-feedback/bind.txt) 0042..0052 calls
+[F3D.A02](apk/2.26.43.72-quiz-feedback/own.txt) on the message add-ons.
+It keeps the A06 row IDs from the own DwT with the greatest A00 strictly
+above zero, taking the first on a tie. At 01e6..023c the binder checks
+membership of F1C.A01 and [nonempty selection](apk/2.26.43.72-quiz-feedback/nonempty.txt).
+A missing or empty selection gives DpZ. Otherwise 028c..02b2 combines
+membership with the F1C.A03 answer flag. [Dpl.A08](apk/2.26.43.72-quiz-feedback/feedback.txt)
+also branches on this flag for animation.
+
+| Selected | Correct | APK state | Rust choice |
+|---|---|---|---|
+| Yes | Yes | DpW | SelectedCorrect |
+| Yes | No | DpY | SelectedIncorrect |
+| No | Yes | DpV | UnselectedCorrect |
+| No | No | DpX | UnselectedIncorrect |
+| No active selection | Either | DpZ | Hidden |
+
+**Inferred Rust mapping.** QuizFeedback::read rechecks the creation and
+later journal changes, then uses the current direct own ballot or the
+stored account contacts on an incoming group poll. Exact unique labels
+stand in for row IDs. Conflicting equal-time group identity rows have no
+known list order and return None. The ballot store already collapses
+same-voter updates. An unresolved vote leaves the previous complete
+selection in place. The result contains only per-choice states.
+Anonymous and addable quizzes and outgoing group parents are unsupported.
+
+**Offline tests** cover text and image quiz metadata, another user's vote,
+nonpositive times, stale updates, reopening, withdrawal and parent deletion.
+**Unknown** live rendering, numeric scoring and group identity tie order.

@@ -224,3 +224,5 @@ mod pending;
     feature = "experimental-transport"
 ))]
 pub(crate) use pending::{reconcile, record};
+mod quiz;
+pub use quiz::{QuizChoice, QuizFeedback};

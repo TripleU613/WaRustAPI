@@ -1,0 +1,68 @@
+{
+  "bind": {
+    "class": "LX/Dpl;",
+    "file": "bind.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0H",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/store/poll/ballots/quiz.rs"
+    ]
+  },
+  "feedback": {
+    "class": "LX/Dpl;",
+    "file": "feedback.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A08",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/store/poll/ballots/quiz.rs"
+    ]
+  },
+  "nonempty": {
+    "class": "LX/3q1;",
+    "file": "nonempty.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A1Z",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/store/poll/ballots/quiz.rs"
+    ]
+  },
+  "own": {
+    "class": "LX/F3D;",
+    "file": "own.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A02",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/store/poll/ballots/quiz.rs"
+    ]
+  },
+  "quiz": {
+    "class": "LX/Dpl;",
+    "file": "quiz.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0J",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/store/poll/ballots/quiz.rs"
+    ]
+  },
+  "same": {
+    "class": "LX/2L9;",
+    "file": "same.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A1Y",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/store/poll/ballots/quiz.rs"
+    ]
+  }
+}

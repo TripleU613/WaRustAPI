@@ -87,6 +87,7 @@ store inspections ([HTTP API parity](#http-api-parity)). Every other operation i
 | Late poll images | offline journal lookup with removal handling | library | [Image options](protocol/android-polls.md#image-options-from-journal-history) | Native duplicate ordering and live checks pending |
 | Poll snapshots and option images | offline receive, including V3 quiz results | `events`, `media-list` | [poll results](protocol/poll-results.md) | Live validation and sending |
 | Image poll and quiz votes | offline exact name lookup independent of optional hash | events | [Image votes](protocol/android-polls.md#image-ballot-lookup) | [Unique attachment lookup](protocol/android-polls.md#matching-attachments-to-options) offline, live checks pending |
+| Personal quiz feedback | offline hidden and revealed choice states | library | [Quiz feedback](protocol/android-polls.md#personal-quiz-feedback) | Live rendering, anonymous voting and numeric scoring unverified |
 | Text quiz ballots | offline direct, synchronized and group receive | events | [Quiz votes](protocol/android-polls.md#text-quiz-ballots) | Anonymous votes, scoring and live checks pending |
 | Text ballot parents V1–V6 | offline shared decoder including wrapped V4 | events | [Versions](protocol/android-polls.md#text-ballot-parents-across-versions) | Live secret placement and feature gates unknown |
 | Timed text votes | offline direct, synchronized and group receive with saved peer parent | events | [Deadline](protocol/poll-votes.md#incoming-timed-text-votes) | Live timestamp mapping unknown |

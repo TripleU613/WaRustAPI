@@ -1764,6 +1764,13 @@
       "description": "Local write transaction maintenance for pending direct and group ballots. Returns the number of expired ballots removed. Disabled unless saved property 0x7d26 is enabled. Property 0x582 defaults to 31 days. Only ballots parked strictly before the cutoff are removed. Missing creation times and completed tallies are preserved. Explicit calls run immediately when enabled. The activated listener checks automatic cleanup on startup and during maintenance. While disconnected, a running comparison actor can schedule a local 15-minute catch-up without connecting. Actor shutdown stops the timer. Local midnight, the six-hour guard, saved last run and optional randomized delay from property 0x1599 govern automatic calls."
     },
     {
+      "symbol": "whatsapp_api::store::poll::QuizFeedback::read",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Read a retained quiz creation and the current account's resolved ballot from a single snapshot. choices contains Hidden, SelectedCorrect, SelectedIncorrect, UnselectedCorrect or UnselectedIncorrect per option in creation order. Returns None for stale, unsupported or ambiguous input. Trimmed cursors propagate store errors. No score, identity or option labels are returned."
+    },
+    {
       "symbol": "whatsapp_api::store::poll::GroupPollTally::read",
       "x-cli": null,
       "x-transport": ["library"],

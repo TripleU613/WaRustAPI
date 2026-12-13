@@ -1,0 +1,16 @@
+# APK-derived structural disassembly: LX/Dpl;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A08(VLLL) flags=0x19 registers=5
+  # full signature: LX/Dpl;->A08(Landroid/view/View;LX/Dpl;LX/F1C;)V
+  0000..0004 op=55 iget-boolean v1, v4, LX/F1C;->A03:Z
+  0004..000a op=70 invoke-direct {v3}, LX/Dpl;->getQuizAnimations()LX/EeM;
+  000a..000c op=0c move-result-object v0
+  000c..0010 op=38 if-eqz v1, +0x6
+  0010..0016 op=6e invoke-virtual {v0, v2}, LX/EeM;->A00(Landroid/view/View;)V
+  0016..0018 op=0e return-void
+  0018..001e op=6e invoke-virtual {v0, v2}, LX/EeM;->A01(Landroid/view/View;)V
+  001e..0020 op=0e return-void
+.end method

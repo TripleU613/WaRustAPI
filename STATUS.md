@@ -1,3 +1,5 @@
+**Personal quiz feedback (2026-12-13, offline).** QuizFeedback::read projects the Android hidden and four revealed option states from a retained quiz and the account’s ballot. [Evidence and limits](docs/protocol/android-polls.md#personal-quiz-feedback)
+
 **Poll ballot reconciliation (2026-12-13, offline).** Removing an accepted option now updates stored direct and group ballots in the same transaction. [Direction, replacement and history limits](docs/protocol/poll-add.md#ballot-totals-after-option-changes)
 
 **Poll child removal (2026-12-13, offline).** PollChildRemoval::apply handles pending failures and property-controlled revocation against retained children. [Callback evidence and limits](docs/protocol/poll-add.md#removing-an-associated-option)
