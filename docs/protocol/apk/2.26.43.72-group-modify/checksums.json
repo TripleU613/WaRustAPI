@@ -1,0 +1,66 @@
+{
+  "add.txt": {
+    "bytes": 1107,
+    "sha256": "42f030f6b8b0fb8b6ee2187e0ab9021a8246df28ce8fdad6c3c10c931b9fc125"
+  },
+  "envelope.txt": {
+    "bytes": 14630,
+    "sha256": "2c835f79d8ae05a5faab70dabbe067d3f8e65048e8cdbf13b9ca2270a5e3df1f"
+  },
+  "inventory.json": {
+    "bytes": 2741,
+    "sha256": "362fcbfe5a062331bf8c4ee4c0eb6b616ee57b7a34d020c1a8b631aa9740a13a"
+  },
+  "lookup.txt": {
+    "bytes": 1544,
+    "sha256": "c8c4a7823b5338ebff784b15eb17fdeeed58b599bc4827e1cdb17636126110f6"
+  },
+  "manifest.json": {
+    "bytes": 1000,
+    "sha256": "af9eafff8b7060c2d4513d4adb98ec0d35c98c8b86dcf2b4ab47a31ae8fd25ef"
+  },
+  "map-remove.txt": {
+    "bytes": 1728,
+    "sha256": "18beebc5bd8ad9d4d1a485d5604cb431a6f5a1844297b09ffcc547b4b8d37cd2"
+  },
+  "map.txt": {
+    "bytes": 911,
+    "sha256": "0530a6b972705e79f0c9d12a9d42404a5f144ac74cad9b91559e7fd2d23b543f"
+  },
+  "participant.txt": {
+    "bytes": 2572,
+    "sha256": "e5b001e11e70a32184e5202676596ce0293889bba33339a6ff236d24eee71d8c"
+  },
+  "record.txt": {
+    "bytes": 1374,
+    "sha256": "c74cdaeb1f1faaa641ba5915d45ac052d5d448a34008d2e0b25c80e9c719e67f"
+  },
+  "recovery.txt": {
+    "bytes": 872,
+    "sha256": "8336df9bb926e5e4d0de9df1a942c354f6530eca75a46c58ae43dc2af32fb691"
+  },
+  "remove.txt": {
+    "bytes": 1305,
+    "sha256": "a0e8d3d0b390261b3ca94cb12ab3c74e23c0e0fd39906894c54f576b4d055b02"
+  },
+  "save.txt": {
+    "bytes": 11275,
+    "sha256": "9465fbd94215349e80b4ffbb2f272fdee349a7a7ef2c43997f050e16c10727b1"
+  },
+  "stanza.txt": {
+    "bytes": 5717,
+    "sha256": "40c4d61d718b1a4dd8cd34ac04474a9989a36adc0c45e0ab28bad425d0c12089"
+  },
+  "targets.json": {
+    "bytes": 4401,
+    "sha256": "de70b0eb86b3625c7b6d597a89ee2a566c624508d786c98e1d71891953742ae0"
+  },
+  "tokens.json": {
+    "bytes": 23020,
+    "sha256": "eb23b56ce46354e68e6c09f38d69e568e8c3a7c012bc02450e15454531cb002a"
+  },
+  "upsert.txt": {
+    "bytes": 5442,
+    "sha256": "a559a950f60496d214d004cb7b634ccbefe8b600c8743d401a3194df70b12399"
+  }
+}

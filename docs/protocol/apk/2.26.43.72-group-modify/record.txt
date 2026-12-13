@@ -1,0 +1,20 @@
+# APK-derived structural disassembly: LX/3GI;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method <init>(VLLLLLLLLL) flags=0x10001 registers=10
+  # full signature: LX/3GI;-><init>(LX/2p3;LX/0Dx;Lcom/whatsapp/infra/core/jid/PhoneUserJid;Lcom/whatsapp/infra/core/jid/UserJid;Ljava/lang/Boolean;Ljava/lang/Long;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+  0000..0006 op=70 invoke-direct {v0}, Ljava/lang/Object;-><init>()V
+  0006..000a op=5b iput-object v4, v0, LX/3GI;->A03:Lcom/whatsapp/infra/core/jid/UserJid;
+  000a..000e op=5b iput-object v7, v0, LX/3GI;->A07:Ljava/lang/String;
+  000e..0012 op=5b iput-object v2, v0, LX/3GI;->A01:LX/0Dx;
+  0012..0016 op=5b iput-object v8, v0, LX/3GI;->A06:Ljava/lang/String;
+  0016..001a op=5b iput-object v3, v0, LX/3GI;->A02:Lcom/whatsapp/infra/core/jid/PhoneUserJid;
+  001a..001e op=5b iput-object v9, v0, LX/3GI;->A08:Ljava/lang/String;
+  001e..0022 op=5b iput-object v1, v0, LX/3GI;->A00:LX/2p3;
+  0022..0026 op=5b iput-object v6, v0, LX/3GI;->A05:Ljava/lang/Long;
+  0026..002a op=5b iput-object v5, v0, LX/3GI;->A04:Ljava/lang/Boolean;
+  002a..002c op=0e return-void
+  # exception table: 0 try range(s)
+.end method

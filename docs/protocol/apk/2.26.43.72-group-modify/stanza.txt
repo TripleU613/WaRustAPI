@@ -1,0 +1,91 @@
+# APK-derived structural disassembly: LX/Eoh;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method toString(L) flags=0x1 registers=5
+  # full signature: LX/Eoh;->toString()Ljava/lang/String;
+  0000..0004 op=1a const-string v0, "[StanzaKey"
+  0004..000a op=71 invoke-static {v0}, LX/2L6;->A1B(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  000a..000c op=0c move-result-object v2
+  000c..0010 op=54 iget-object v1, v4, LX/Eoh;->A02:Lcom/whatsapp/infra/core/jid/Jid;
+  0010..0014 op=1a const-string v3, ""
+  0014..0018 op=39 if-nez v1, +0x8e
+  0018..001a op=07 move-object v0, v3
+  001a..0020 op=6e invoke-virtual {v2, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  0020..0024 op=54 iget-object v1, v4, LX/Eoh;->A06:Ljava/lang/String;
+  0024..0028 op=39 if-nez v1, +0x7e
+  0028..002a op=07 move-object v0, v3
+  002a..0030 op=6e invoke-virtual {v2, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  0030..0034 op=54 iget-object v1, v4, LX/Eoh;->A08:Ljava/lang/String;
+  0034..0038 op=39 if-nez v1, +0x6f
+  0038..003a op=07 move-object v0, v3
+  003a..0040 op=6e invoke-virtual {v2, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  0040..0044 op=54 iget-object v1, v4, LX/Eoh;->A09:Ljava/lang/String;
+  0044..0048 op=39 if-nez v1, +0x60
+  0048..004a op=07 move-object v0, v3
+  004a..0050 op=6e invoke-virtual {v2, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  0050..0054 op=54 iget-object v1, v4, LX/Eoh;->A05:Ljava/lang/String;
+  0054..0058 op=39 if-nez v1, +0x51
+  0058..005a op=07 move-object v0, v3
+  005a..0060 op=6e invoke-virtual {v2, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  0060..0064 op=54 iget-object v1, v4, LX/Eoh;->A01:Lcom/whatsapp/infra/core/jid/Jid;
+  0064..0068 op=39 if-nez v1, +0x42
+  0068..006a op=07 move-object v0, v3
+  006a..0070 op=6e invoke-virtual {v2, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  0070..0074 op=54 iget-object v1, v4, LX/Eoh;->A03:Lcom/whatsapp/infra/core/jid/UserJid;
+  0074..0078 op=39 if-nez v1, +0x33
+  0078..007a op=07 move-object v0, v3
+  007a..0080 op=6e invoke-virtual {v2, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  0080..0084 op=54 iget-object v1, v4, LX/Eoh;->A07:Ljava/lang/String;
+  0084..0088 op=39 if-nez v1, +0x24
+  0088..008a op=07 move-object v0, v3
+  008a..0090 op=6e invoke-virtual {v2, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  0090..0094 op=1a const-string v0, " loggableStanzaId="
+  0094..009a op=6e invoke-virtual {v2, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  009a..009e op=53 iget-wide v0, v4, LX/Eoh;->A00:J
+  009e..00a4 op=6e invoke-virtual {v2, v0, v1}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
+  00a4..00a8 op=54 iget-object v1, v4, LX/Eoh;->A04:LX/0Tp;
+  00a8..00ac op=38 if-eqz v1, +0x8
+  00ac..00b0 op=1a const-string v0, " optionalChild="
+  00b0..00b6 op=71 invoke-static {v0, v1}, LX/1Xl;->A0w(Ljava/lang/String;Ljava/lang/Object;)Ljava/lang/String;
+  00b6..00b8 op=0c move-result-object v3
+  00b8..00be op=6e invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  00be..00c2 op=1a const-string v0, "]"
+  00c2..00c8 op=71 invoke-static {v0, v2}, LX/1Xl;->A0z(Ljava/lang/String;Ljava/lang/StringBuilder;)Ljava/lang/String;
+  00c8..00ca op=0c move-result-object v0
+  00ca..00cc op=11 return-object v0
+  00cc..00d0 op=1a const-string v0, " editVersion="
+  00d0..00d6 op=71 invoke-static {v0, v1}, LX/000;->A04(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+  00d6..00d8 op=0c move-result-object v0
+  00d8..00da op=28 goto -0x27
+  00da..00de op=1a const-string v0, " recipient="
+  00de..00e4 op=71 invoke-static {v0, v1}, LX/1Xl;->A0w(Ljava/lang/String;Ljava/lang/Object;)Ljava/lang/String;
+  00e4..00e6 op=0c move-result-object v0
+  00e6..00e8 op=28 goto -0x36
+  00e8..00ec op=1a const-string v0, " participant="
+  00ec..00f2 op=71 invoke-static {v0, v1}, LX/1Xl;->A0w(Ljava/lang/String;Ljava/lang/Object;)Ljava/lang/String;
+  00f2..00f4 op=0c move-result-object v0
+  00f4..00f6 op=28 goto -0x45
+  00f6..00fa op=1a const-string v0, " category="
+  00fa..0100 op=71 invoke-static {v0, v1}, LX/000;->A04(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+  0100..0102 op=0c move-result-object v0
+  0102..0104 op=28 goto -0x54
+  0104..0108 op=1a const-string v0, " type="
+  0108..010e op=71 invoke-static {v0, v1}, LX/000;->A04(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+  010e..0110 op=0c move-result-object v0
+  0110..0112 op=28 goto -0x63
+  0112..0116 op=1a const-string v0, " id="
+  0116..011c op=71 invoke-static {v0, v1}, LX/000;->A04(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+  011c..011e op=0c move-result-object v0
+  011e..0120 op=28 goto -0x72
+  0120..0124 op=1a const-string v0, " cls="
+  0124..012a op=71 invoke-static {v0, v1}, LX/000;->A04(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+  012a..012c op=0c move-result-object v0
+  012c..0130 op=29 goto/16 -0x81
+  0130..0134 op=1a const-string v0, " remoteJid="
+  0134..013a op=71 invoke-static {v0, v1}, LX/1Xl;->A0w(Ljava/lang/String;Ljava/lang/Object;)Ljava/lang/String;
+  013a..013c op=0c move-result-object v0
+  013c..0140 op=29 goto/16 -0x91
+  # exception table: 0 try range(s)
+.end method

@@ -1,0 +1,91 @@
+# APK-derived structural disassembly: LX/1fm;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A00(LLLLLLLIJZZ) flags=0x9 registers=24
+  # full signature: LX/1fm;->A00(Lcom/whatsapp/infra/core/jid/UserJid;LX/1fm;Ljava/lang/Integer;Ljava/lang/Integer;Ljava/lang/String;Ljava/util/Collection;IJZZ)LX/0j4;
+  0000..0002 op=12 const/4 v0, #0x0
+  0002..0004 op=07 move-object v5, v13
+  0004..000a op=6e invoke-virtual {v14, v13, v0}, LX/1fm;->A0G(Lcom/whatsapp/infra/core/jid/UserJid;Z)LX/0j4;
+  000a..000c op=0c move-result-object v4
+  000c..000e op=07 move-object v6, v15
+  000e..0012 op=08 move-object/from16 v7, v16
+  0012..0016 op=08 move-object/from16 v8, v17
+  0016..001a op=02 move/from16 v10, v19
+  001a..001e op=05 move-wide/from16 v11, v20
+  001e..0022 op=02 move/from16 v13, v22
+  0022..0026 op=38 if-eqz v4, +0x11
+  0026..002a op=59 iput v10, v4, LX/0j4;->A00:I
+  002a..002e op=5c iput-boolean v13, v4, LX/0j4;->A05:Z
+  002e..0032 op=5a iput-wide v11, v4, LX/0j4;->A01:J
+  0032..0036 op=5b iput-object v8, v4, LX/0j4;->A04:Ljava/lang/String;
+  0036..003a op=5b iput-object v15, v4, LX/0j4;->A03:Ljava/lang/Integer;
+  003a..003e op=38 if-eqz v16, +0x4
+  003e..0042 op=5b iput-object v7, v4, LX/0j4;->A02:Ljava/lang/Integer;
+  0042..0044 op=11 return-object v4
+  0044..0048 op=63 sget-boolean v0, LX/0j4;->A08:Z
+  0048..004c op=54 iget-object v0, v14, LX/1fm;->A06:LX/08Y;
+  004c..0050 op=08 move-object/from16 v1, v18
+  0050..0056 op=71 invoke-static {v0, v1}, LX/1fm;->A03(LX/08Y;Ljava/util/Collection;)Ljava/util/HashSet;
+  0056..0058 op=0c move-result-object v9
+  0058..005c op=22 new-instance v4, LX/0j4;
+  005c..0062 op=76 invoke-direct/range {v4..v13}, LX/0j4;-><init>(Lcom/whatsapp/infra/core/jid/UserJid;Ljava/lang/Integer;Ljava/lang/Integer;Ljava/lang/String;Ljava/util/Set;IJZ)V
+  0062..0068 op=71 invoke-static {v5}, LX/0Dn;->A0d(Lcom/whatsapp/infra/core/jid/Jid;)Z
+  0068..006a op=0a move-result v0
+  006a..006e op=38 if-eqz v0, +0x23
+  006e..0072 op=54 iget-object v3, v14, LX/1fm;->A0C:Ljava/util/Map;
+  0072..0078 op=72 invoke-interface {v3}, Ljava/util/Map;->size()I
+  0078..007a op=0a move-result v2
+  007a..007e op=54 iget-object v1, v14, LX/1fm;->A07:LX/7sz;
+  007e..0084 op=6e invoke-virtual {v1, v5, v2}, LX/7sz;->A00(Ljava/lang/Object;I)V
+  0084..0088 op=54 iget-object v0, v14, LX/1fm;->A05:LX/00x;
+  0088..008e op=72 invoke-interface {v0}, LX/00x;->get()Ljava/lang/Object;
+  008e..0090 op=0c move-result-object v0
+  0090..0094 op=1f check-cast v0, LX/0YH;
+  0094..0098 op=54 iget-object v0, v0, LX/0YH;->A00:LX/0Ws;
+  0098..009e op=6e invoke-virtual {v0, v5}, LX/0Ws;->A0K(Lcom/whatsapp/infra/core/jid/UserJid;)Lcom/whatsapp/infra/core/jid/UserJid;
+  009e..00a0 op=0c move-result-object v0
+  00a0..00a4 op=38 if-eqz v0, +0x5
+  00a4..00aa op=6e invoke-virtual {v1, v0, v2}, LX/7sz;->A00(Ljava/lang/Object;I)V
+  00aa..00b0 op=72 invoke-interface {v3, v5, v4}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+  00b0..00b6 op=71 invoke-static {v5}, LX/0Dn;->A0Y(Lcom/whatsapp/infra/core/jid/Jid;)Z
+  00b6..00b8 op=0a move-result v0
+  00b8..00bc op=39 if-nez v0, +0xe
+  00bc..00c2 op=71 invoke-static {v5}, LX/0Dn;->A0W(Lcom/whatsapp/infra/core/jid/Jid;)Z
+  00c2..00c4 op=0a move-result v0
+  00c4..00c8 op=39 if-nez v0, +0x8
+  00c8..00ce op=71 invoke-static {v5}, LX/0Dn;->A0O(Lcom/whatsapp/infra/core/jid/Jid;)Z
+  00ce..00d0 op=0a move-result v0
+  00d0..00d4 op=38 if-eqz v0, +0x35
+  00d4..00d8 op=52 iget v0, v14, LX/1fm;->A00:I
+  00d8..00dc op=38 if-eqz v0, +0x31
+  00dc..00e0 op=54 iget-object v3, v14, LX/1fm;->A0B:Ljava/util/Map;
+  00e0..00e6 op=72 invoke-interface {v3}, Ljava/util/Map;->size()I
+  00e6..00e8 op=0a move-result v2
+  00e8..00ec op=54 iget-object v1, v14, LX/1fm;->A07:LX/7sz;
+  00ec..00f2 op=6e invoke-virtual {v1, v5, v2}, LX/7sz;->A00(Ljava/lang/Object;I)V
+  00f2..00f6 op=54 iget-object v0, v14, LX/1fm;->A05:LX/00x;
+  00f6..00fc op=72 invoke-interface {v0}, LX/00x;->get()Ljava/lang/Object;
+  00fc..00fe op=0c move-result-object v0
+  00fe..0102 op=1f check-cast v0, LX/0YH;
+  0102..0106 op=54 iget-object v0, v0, LX/0YH;->A00:LX/0Ws;
+  0106..010c op=6e invoke-virtual {v0, v5}, LX/0Ws;->A0K(Lcom/whatsapp/infra/core/jid/UserJid;)Lcom/whatsapp/infra/core/jid/UserJid;
+  010c..010e op=0c move-result-object v0
+  010e..0112 op=38 if-eqz v0, +0x5
+  0112..0118 op=6e invoke-virtual {v1, v0, v2}, LX/7sz;->A00(Ljava/lang/Object;I)V
+  0118..011e op=72 invoke-interface {v3, v5, v4}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+  011e..0120 op=0c move-result-object v0
+  0120..0124 op=39 if-nez v0, +0xd
+  0124..012a op=71 invoke-static {v5}, LX/0Dn;->A0O(Lcom/whatsapp/infra/core/jid/Jid;)Z
+  012a..012c op=0a move-result v0
+  012c..0130 op=38 if-eqz v0, +0x7
+  0130..0134 op=54 iget-object v0, v14, LX/1fm;->A0F:Ljava/util/concurrent/atomic/AtomicInteger;
+  0134..013a op=6e invoke-virtual {v0}, Ljava/util/concurrent/atomic/AtomicInteger;->incrementAndGet()I
+  013a..013c op=12 const/4 v0, #0x1
+  013c..0140 op=5c iput-boolean v0, v14, LX/1fm;->A0G:Z
+  0140..0144 op=38 if-eqz v23, -0x7f
+  0144..014a op=6e invoke-virtual {v14}, LX/1fm;->A0R()V
+  014a..014c op=11 return-object v4
+  # exception table: 0 try range(s)
+.end method

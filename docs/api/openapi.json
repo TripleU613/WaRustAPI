@@ -25629,6 +25629,14 @@
     "description": "First-event sibling_group link and unlink notifications on a default subgroup update sibling associations atomically before ACK. Links use the saved parent and apply hidden_group presence to existing settings. Unlink removes the association without resetting the stored type. group communities includes association-only children without creating group membership, with null settings until a full reply.",
     "evidence": "docs/protocol/groups.md#community-sibling-notifications"
   },
+  "x-group-modify-event": {
+    "x-cli": false,
+    "x-transport": true,
+    "x-live": false,
+    "x-library": ["whatsapp_api::transport::groups::apply_change_notification"],
+    "description": "A first w:gp2 modify event replaces the outer participant with the first supported nested participant, retaining the old rank. Missing group, absent original member or known local nonmembership queues one group-info recovery per generation, group and notification ID. No alias or key migration. Inspect via group list --json.",
+    "evidence": "docs/protocol/groups.md#participant-number-changes"
+  },
   "x-group-delete-event": {
     "x-cli": false,
     "x-transport": true,

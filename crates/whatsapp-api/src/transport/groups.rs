@@ -20,6 +20,7 @@ mod description;
 mod details;
 mod growth;
 mod lifecycle;
+mod modify;
 pub use lifecycle::{GroupDeactivation, Participation};
 mod links;
 pub use details::GroupReplyDetails;
@@ -457,6 +458,11 @@ pub fn apply_change_notification(store: &ProtocolStore, node: &Node) -> Result<b
             && let Some(changed) = links::record_notice(tx, &group, node, event)?
         {
             return Ok(changed);
+        }
+        if let Some(event) = node.child_nodes().first()
+            && event.description == "modify"
+        {
+            return modify::apply(tx, &group, node, event);
         }
         let Some(mut snapshot): Option<GroupSnapshot> =
             tx.get_json(Table::Checkpoints, key.as_bytes(), 1)?
@@ -2438,6 +2444,83 @@ mod tests {
         })
         .unwrap();
         (dir, s)
+    }
+
+    #[test]
+    fn group_modify_recovery_is_atomic_and_does_not_invent_members() {
+        let (_dir, s) = store();
+        let group = Jid::parse("901@g.us").unwrap();
+        let note = |id: &str| {
+            Node::new("notification")
+                .attr("type", "w:gp2")
+                .attr("id", id)
+                .attr("from", group.clone())
+                .attr("participant", Jid::parse("100@lid").unwrap())
+                .children(vec![Node::new("modify").children(vec![
+                    Node::new("participant").attr("jid", Jid::parse("200@lid").unwrap()),
+                ])])
+        };
+        let reserve = || super::super::actions::reserve_pending(&s).unwrap();
+        assert!(!apply_change_notification(&s, &note("BAD").attr("t", "broken")).unwrap());
+        assert!(reserve().is_empty());
+        assert!(apply_change_notification(&s, &note("MISSING")).unwrap());
+        assert!(!apply_change_notification(&s, &note("MISSING")).unwrap());
+        assert!(get(&s, &group).unwrap().is_none());
+        let actions = reserve();
+        assert_eq!(actions.len(), 1);
+        assert_eq!(
+            super::super::receipts::jid(&actions[0], "to"),
+            Some(group.clone())
+        );
+        assert!(actions[0].child("query").is_some());
+        let snapshot = parse_group(&Node::new("group").attr("id", "901")).unwrap();
+        save_snapshot(&s, snapshot.clone()).unwrap();
+        assert!(apply_change_notification(&s, &note("ABSENT")).unwrap());
+        assert_eq!(get(&s, &group).unwrap(), Some(snapshot));
+        assert_eq!(reserve().len(), 1);
+    }
+
+    #[test]
+    fn group_modify_merges_existing_destination_and_refreshes_self_rank() {
+        let (_dir, s) = store();
+        let group = Jid::parse("901@g.us").unwrap();
+        let old = Jid::parse("100@lid").unwrap();
+        let new = Jid::parse("200@lid").unwrap();
+        s.write(|tx| super::super::group_send::record_own_lid(tx, &new))
+            .unwrap();
+        let member = |jid: Jid| Node::new("participant").attr("jid", jid);
+        save_snapshot(
+            &s,
+            parse_group(&Node::new("group").attr("id", "901").children(vec![
+                member(old.clone()).attr("type", "superadmin"),
+                member(new.clone()),
+            ]))
+            .unwrap(),
+        )
+        .unwrap();
+        let note = Node::new("notification")
+            .attr("type", "w:gp2")
+            .attr("id", "MOD")
+            .attr("from", group.clone())
+            .attr("participant", old)
+            .children(vec![
+                Node::new("modify").children(vec![member(new.clone())]),
+            ]);
+        assert!(apply_change_notification(&s, &note).unwrap());
+        let row = get(&s, &group).unwrap().unwrap();
+        assert_eq!(row.participation, Participation::SuperAdmin);
+        assert_eq!(
+            row.members,
+            vec![Member {
+                jid: new.to_string(),
+                role: Some("superadmin".into())
+            }]
+        );
+        assert!(
+            super::super::actions::reserve_pending(&s)
+                .unwrap()
+                .is_empty()
+        );
     }
 
     #[test]

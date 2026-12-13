@@ -5169,6 +5169,80 @@ pub(super) mod tests {
     }
 
     #[tokio::test]
+    async fn group_modify_moves_the_original_rank_before_ack_once_across_restart() {
+        use super::super::{group_send, groups};
+        let dir = tempfile::tempdir().unwrap();
+        let path = dir.path().join("modify.redb");
+        let store = open(&path);
+        let group = Jid::parse("901@g.us").unwrap();
+        let own = Jid::parse("300@lid").unwrap();
+        store
+            .write(|tx| group_send::record_own_lid(tx, &own))
+            .unwrap();
+        let old = Jid::parse("100@lid").unwrap();
+        let new = Jid::parse("200@lid").unwrap();
+        let member = |jid: Jid| Node::new("participant").attr("jid", jid);
+        let note = |id: &str| {
+            Node::new("notification")
+                .attr("type", "w:gp2")
+                .attr("id", id)
+                .attr("from", group.clone())
+        };
+        let create = note("CREATE").children(vec![Node::new("create").children(vec![
+            Node::new("group").attr("id", "901").children(vec![
+                member(old.clone()).attr("type", "admin"),
+                member(own.clone()),
+            ]),
+        ])]);
+        assert!(groups::apply_change_notification(&store, &create).unwrap());
+        let event = Node::new("modify").children(vec![
+            Node::new("metadata"),
+            Node::new("participant"),
+            member(new.clone()).attr("type", "superadmin"),
+            member(own.clone()),
+        ]);
+        assert!(
+            !groups::apply_change_notification(
+                &store,
+                &note("NOOLD").children(vec![event.clone()])
+            )
+            .unwrap()
+        );
+        let change = note("CHANGE")
+            .attr("participant", old.clone())
+            .children(vec![
+                event,
+                Node::new("remove").children(vec![member(own.clone())]),
+            ]);
+        let mut fake = start(&store, false, None);
+        fake.activate().await;
+        (&mut fake.ready).await.unwrap();
+        fake.deliver(change.clone()).await;
+        let (ack, written) = fake.written().await;
+        assert_eq!(ack.description, "ack");
+        let saved = groups::get(&store, &group).unwrap().unwrap();
+        assert_eq!(saved.members.len(), 2);
+        assert_eq!(saved.members[0].jid, own.to_string());
+        assert_eq!(saved.members[1].jid, new.to_string());
+        assert_eq!(saved.members[1].role.as_deref(), Some("admin"));
+        written.send(Ok(())).unwrap();
+        fake.stop_cleanly().await;
+        drop(store);
+        let reopened = open(&path);
+        let rejoin = note("ADD").children(vec![Node::new("add").children(vec![member(old)])]);
+        assert!(groups::apply_change_notification(&reopened, &rejoin).unwrap());
+        assert!(!groups::apply_change_notification(&reopened, &change).unwrap());
+        assert_eq!(
+            groups::get(&reopened, &group)
+                .unwrap()
+                .unwrap()
+                .members
+                .len(),
+            3
+        );
+    }
+
+    #[tokio::test]
     async fn group_delete_blocks_routing_before_ack_and_after_restart() {
         use super::super::{group_send, groups};
         let dir = tempfile::tempdir().unwrap();

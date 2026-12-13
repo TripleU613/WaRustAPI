@@ -1,0 +1,42 @@
+# APK-derived structural disassembly: LX/843;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A00(LLLLLLLLLL) flags=0x9 registers=13
+  # full signature: LX/843;->A00(LX/2p3;Lcom/whatsapp/infra/core/jid/UserJid;Lcom/whatsapp/infra/core/jid/UserJid;Lcom/whatsapp/infra/core/jid/UserJid;Ljava/lang/Boolean;Ljava/lang/Long;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)LX/3GI;
+  0000..0002 op=07 move-object v3, v7
+  0002..0004 op=07 move-object v2, v6
+  0004..0006 op=12 const/4 v1, #0x0
+  0006..000c op=71 invoke-static {v6}, LX/0Dn;->A0Y(Lcom/whatsapp/infra/core/jid/Jid;)Z
+  000c..000e op=0a move-result v0
+  000e..0012 op=38 if-eqz v0, +0x2e
+  0012..0018 op=71 invoke-static {v6}, LX/6oe;->A1O(Ljava/lang/Object;)V
+  0018..001c op=1f check-cast v2, LX/0Dx;
+  001c..0022 op=71 invoke-static {v7}, LX/0Dn;->A0d(Lcom/whatsapp/infra/core/jid/Jid;)Z
+  0022..0024 op=0a move-result v0
+  0024..0028 op=38 if-eqz v0, +0x21
+  0028..002c op=1a const-string v0, "null cannot be cast to non-null type com.whatsapp.infra.core.jid.PhoneUserJid"
+  002c..0032 op=71 invoke-static {v7, v0}, LX/00l;->A0C(Ljava/lang/Object;Ljava/lang/String;)V
+  0032..0036 op=1f check-cast v3, Lcom/whatsapp/infra/core/jid/PhoneUserJid;
+  0036..003c op=71 invoke-static {v4}, LX/0Dn;->A0W(Lcom/whatsapp/infra/core/jid/Jid;)Z
+  003c..003e op=0a move-result v0
+  003e..0042 op=38 if-eqz v0, +0x8
+  0042..0044 op=07 move-object v1, v4
+  0044..0048 op=1a const-string v0, "null cannot be cast to non-null type com.whatsapp.infra.core.jid.InteropUserJid"
+  0048..004e op=71 invoke-static {v4, v0}, LX/00l;->A0C(Ljava/lang/Object;Ljava/lang/String;)V
+  004e..0052 op=22 new-instance v0, LX/3GI;
+  0052..0054 op=07 move-object v4, v5
+  0054..0056 op=07 move-object v5, v8
+  0056..0058 op=07 move-object v6, v9
+  0058..005a op=07 move-object v8, v10
+  005a..005c op=07 move-object v7, v11
+  005c..005e op=07 move-object v9, v12
+  005e..0064 op=76 invoke-direct/range {v0..v9}, LX/3GI;-><init>(LX/2p3;LX/0Dx;Lcom/whatsapp/infra/core/jid/PhoneUserJid;Lcom/whatsapp/infra/core/jid/UserJid;Ljava/lang/Boolean;Ljava/lang/Long;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+  0064..0066 op=11 return-object v0
+  0066..0068 op=07 move-object v3, v1
+  0068..006a op=28 goto -0x19
+  006a..006c op=07 move-object v2, v1
+  006c..006e op=28 goto -0x28
+  # exception table: 0 try range(s)
+.end method

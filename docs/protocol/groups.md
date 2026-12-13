@@ -4082,3 +4082,41 @@ decoding, unsupported rank and integrity cleanup.
 
 **Unknown.** Live delivery, all native identity aliases and cache update
 ordering relative to independent account changes remain unverified.
+
+## Participant number changes
+
+**Confirmed in Android 2.26.43.72.** [0v6.A01](apk/2.26.43.72-group-modify/envelope.txt)
+014e..0156 copies [Eoh.A01](apk/2.26.43.72-group-modify/stanza.txt)
+(the participant at 0060 and 00e8) into the handler.
+[0w9.A09](rea/2.26.43.72-notification-sync-obligations/handler-overrides.txt)
+0014..001c reads this old user. At 0844..08b4 it takes the first value
+of [838.A01](apk/2.26.43.72-group-modify/map.txt). The
+[8B4.A05 participant map](apk/2.26.43.72-group-create-event/create-map.txt)
+skips missing user JIDs. [843.A00](apk/2.26.43.72-group-modify/participant.txt)
+and [3GI construction](apk/2.26.43.72-group-modify/record.txt) place
+the replacement user in A03.
+
+Offsets 4694..46f2 [look up](apk/2.26.43.72-group-modify/lookup.txt)
+and [remove](apk/2.26.43.72-group-modify/remove.txt) the old member.
+The saved A00 rank passes through [1fm.A0S](apk/2.26.43.72-group-modify/add.txt)
+to [1fm.A00](apk/2.26.43.72-group-modify/upsert.txt), which overwrites
+an existing destination rank at 0026. A destination matching self is
+removed first. The handler calls [0i9.A0f](apk/2.26.43.72-group-modify/save.txt).
+Missing chat, missing old member or absent local participation reaches
+[0yO.A05](apk/2.26.43.72-group-modify/recovery.txt) at 4706..47a8.
+
+**Inferred Rust mapping.** Apply the first event only. Require distinct
+user addresses, a valid group route and a valid timestamp when present.
+Preserve the old role and recompute cached participation. Use the existing
+interactive group-info action for recovery. Unset local participation
+alone does not trigger recovery. Deactivated rows stay untouched. The
+roster, any queued action and the replay marker commit together before
+ACK. The marker uses account generation, group and notification ID.
+
+**Offline tested.** Rank transfer before ACK, participant selection, existing
+destination, local role change, missing roster recovery and redelivery after
+restart and rejoin.
+
+**Unknown.** Live behavior, exact recovery scheduling and wire context,
+native alias resolution, device metadata, location sharing and system
+notices remain open. Rust does not transfer identity keys or sessions.

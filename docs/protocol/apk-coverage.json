@@ -88,8 +88,8 @@
     },
     {
       "apk_sha256": "887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e",
-      "bundles": 107,
-      "topics": 777,
+      "bundles": 108,
+      "topics": 789,
       "version": "2.26.43.72"
     }
   ],
@@ -173,7 +173,7 @@
       "crates/whatsapp-api/src/transport/group_receipts.rs": 93,
       "crates/whatsapp-api/src/transport/group_references.rs": 60,
       "crates/whatsapp-api/src/transport/group_send.rs": 96,
-      "crates/whatsapp-api/src/transport/groups.rs": 130,
+      "crates/whatsapp-api/src/transport/groups.rs": 142,
       "crates/whatsapp-api/src/transport/groups/changes.rs": 20,
       "crates/whatsapp-api/src/transport/groups/community.rs": 6,
       "crates/whatsapp-api/src/transport/groups/description.rs": 9,
@@ -181,6 +181,7 @@
       "crates/whatsapp-api/src/transport/groups/growth.rs": 5,
       "crates/whatsapp-api/src/transport/groups/lifecycle.rs": 35,
       "crates/whatsapp-api/src/transport/groups/links.rs": 18,
+      "crates/whatsapp-api/src/transport/groups/modify.rs": 12,
       "crates/whatsapp-api/src/transport/groups/settings.rs": 30,
       "crates/whatsapp-api/src/transport/handshake.rs": 2,
       "crates/whatsapp-api/src/transport/identity_conflicts.rs": 152,
@@ -264,7 +265,7 @@
     },
     "missing": [],
     "scope": "crates/whatsapp-api/src/**/*.rs excluding generated proto code",
-    "total": 254,
+    "total": 255,
     "uncited": [
       "crates/whatsapp-api/src/binary/mod.rs",
       "crates/whatsapp-api/src/capabilities.rs",
@@ -543,6 +544,6 @@
         "topic": "writer"
       }
     ],
-    "total": 2686
+    "total": 2694
   }
 }

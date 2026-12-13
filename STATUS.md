@@ -1,3 +1,5 @@
+**Participant number changes (2026-12-13, offline).** Group modify notifications move the saved role to the replacement address. Missing membership can queue one group-info recovery per notification. [Evidence and limits](docs/protocol/groups.md#participant-number-changes)
+
 **Group participation (2026-12-13, offline).** `group list --json` exposes the saved account role. Snapshot refresh and roster events update it. Integrity deletion checks known participation before falling back to the roster. [Evidence](docs/protocol/groups.md#cached-group-participation)
 
 **Group deletion (2026-12-13, offline).** Supported delete events block recipient planning. Parent deletion removes stored parent membership and matching community links while retaining history. Integrity deletion now uses saved self-membership to classify default subgroups. Missing identity evidence can leave a link unresolved. [Evidence](docs/protocol/groups.md#group-deletion-notifications)
