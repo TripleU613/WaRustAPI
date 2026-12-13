@@ -2642,6 +2642,45 @@
         },
         "description": "Structured phone number with country code and national components"
       },
+      "CommunityNoticeAddress": {
+        "type": "object",
+        "required": ["user", "agent", "device", "server", "kind"],
+        "properties": {
+          "user": {"type": "string"},
+          "agent": {"type": "integer"},
+          "device": {"type": "integer"},
+          "server": {"type": "string"},
+          "kind": {"type": "string"}
+        },
+        "description": "Structured journal JID. Parent and subgroup addresses have server Group."
+      },
+      "CommunityNotice": {
+        "type": "object",
+        "required": ["parent", "notification_id", "linked", "participant", "timestamp", "groups"],
+        "properties": {
+          "parent": {"$ref": "#/components/schemas/CommunityNoticeAddress"},
+          "notification_id": {"type": "string"},
+          "linked": {"type": "boolean", "description": "True for link, false for unlink."},
+          "participant": {"oneOf": [{"$ref": "#/components/schemas/CommunityNoticeAddress"}, {"type": "null"}]},
+          "timestamp": {"type": "integer", "format": "int64", "description": "Milliseconds, with receipt clock fallback."},
+          "groups": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["id", "subject"],
+              "properties": {
+                "id": {"$ref": "#/components/schemas/CommunityNoticeAddress"},
+                "subject": {"type": "string", "minLength": 1}
+              }
+            }
+          }
+        },
+        "description": "Received community_notice payload under event.CommunityNotice. Ordered descriptors can repeat after subject timestamps are removed. No membership change.",
+        "x-cli": "whatsapp-cli events",
+        "x-transport": ["cli"],
+        "x-live": false,
+        "x-library": ["whatsapp_api::sync::SyncEvent::CommunityNotice"]
+      },
       "Jid": {
         "type": "string",
         "example": "15551234567@s.whatsapp.net",
@@ -9973,7 +10012,7 @@
           "payload": {
             "type": "object",
             "additionalProperties": true,
-            "description": "Event-specific data. A GroupHistoryNotice event carries key, metadata (HistoryNoticeMetadata), server_timestamp and observed_at. The enum serialization is received-only; MessageContent/SendRequest cannot deserialize this event as outgoing content. KeepInChat enum data additionally carries by, kept and optional sender_timestamp (signed int64 milliseconds) and update_id (supported wire MessageId string). The received change is event.MessageUpdated.change.KeepInChat in full CLI EventEnvelope JSON; MessageUpdate.key.id is the target, not update_id. Optional fields are omitted for historical or unavailable metadata."
+            "description": "Event-specific data. A CommunityNotice carries ordered subgroup descriptors (see CommunityNotice schema). A GroupHistoryNotice event carries key, metadata (HistoryNoticeMetadata), server_timestamp and observed_at. The enum serialization is received-only; MessageContent/SendRequest cannot deserialize this event as outgoing content. KeepInChat enum data additionally carries by, kept and optional sender_timestamp (signed int64 milliseconds) and update_id (supported wire MessageId string). The received change is event.MessageUpdated.change.KeepInChat in full CLI EventEnvelope JSON; MessageUpdate.key.id is the target, not update_id. Optional fields are omitted for historical or unavailable metadata."
           }
         },
         "description": "Entry in the durable event journal"
@@ -12627,7 +12666,7 @@
             "items": {
               "type": "string"
             },
-            "description": "SyncEvent::kind names in journal order. As of 2026-10-13 the set is new_message, message_updated, message_deleted, receipt_updated, send_status_changed, group_created, group_updated, identity_changed, history_gap, group_history_notice, unsupported_message, session_revoked and chat_cleared; SyncEvent::kind in crates/whatsapp-api/src/sync.rs is authoritative."
+            "description": "SyncEvent::kind names in journal order. The set is new_message, message_updated, message_deleted, receipt_updated, send_status_changed, group_created, group_updated, identity_changed, history_gap, group_history_notice, community_notice, unsupported_message, session_revoked and chat_cleared; SyncEvent::kind in crates/whatsapp-api/src/sync.rs is authoritative."
           }
         },
         "description": "`events --summary --json` and GET /v1/events/summary: cursors and event kinds only."

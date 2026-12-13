@@ -413,7 +413,8 @@ pub fn notification_ack(node: &Node) -> Result<Option<Node>> {
 /// `subject`, `s_t` and `s_o`. The APK then updates its group store (`0yw`).
 /// Here only an existing `group:<jid>` snapshot is updated; a group never
 /// fetched stays absent (group sends fetch membership fresh either way).
-/// Malformed participants are skipped; `false` means nothing was changed.
+/// Parent-side notices can enter the journal even without a group snapshot.
+/// Malformed participants are skipped. False means nothing was changed.
 /// APK 43.72 0w9.A09 supplies setting and moderation changes for known
 /// groups, including default-subgroup suspension updates to saved parents.
 /// Description and timer changes require an existing record of that field.
@@ -445,6 +446,11 @@ pub fn apply_change_notification(store: &ProtocolStore, node: &Node) -> Result<b
     };
     let key = key(&group.to_string());
     store.write(|tx| {
+        if let Some(event) = node.child_nodes().first()
+            && let Some(changed) = links::record_notice(tx, &group, node, event)?
+        {
+            return Ok(changed);
+        }
         let Some(mut snapshot): Option<GroupSnapshot> =
             tx.get_json(Table::Checkpoints, key.as_bytes(), 1)?
         else {

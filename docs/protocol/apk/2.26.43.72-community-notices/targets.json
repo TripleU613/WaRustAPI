@@ -1,0 +1,54 @@
+{
+  "notice-descriptor": {
+    "class": "LX/89S;",
+    "file": "notice-descriptor.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "<init>",
+    "methods": 2,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/groups/links.rs",
+      "crates/whatsapp-api/src/sync.rs"
+    ]
+  },
+  "notice-groups": {
+    "class": "LX/21G;",
+    "file": "notice-groups.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A14",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/groups/links.rs",
+      "crates/whatsapp-api/src/sync.rs"
+    ]
+  },
+  "notice-list": {
+    "class": "LX/1z6;",
+    "file": "notice-list.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A12",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/groups/links.rs",
+      "crates/whatsapp-api/src/sync.rs"
+    ]
+  },
+  "notice-node": {
+    "class": "Lcom/whatsapp/infra/fmessage/systemmessage/base/GroupNode;",
+    "file": "notice-node.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "<init>",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/groups/links.rs",
+      "crates/whatsapp-api/src/sync.rs"
+    ]
+  }
+}

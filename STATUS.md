@@ -1,3 +1,5 @@
+**Parent-side community notices (2026-12-13, offline).** The journal records received subgroup link and unlink notices once per account generation, group and notification ID. `events --summary` reports `community_notice`. [Evidence and scope](docs/protocol/groups.md#parent-side-community-notices)
+
 **Community siblings (2026-12-13, offline).** Default subgroup notifications update sibling links and known hidden flags. Community inspection includes associations without a membership snapshot. [Evidence and limits](docs/protocol/groups.md#community-sibling-notifications)
 
 **Community parent changes (2026-12-13, offline).** Subgroup-side parent link and unlink notifications update classified snapshots and the saved community index before acknowledgement. [Evidence and limits](docs/protocol/groups.md#community-parent-notifications)

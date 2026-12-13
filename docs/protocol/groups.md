@@ -3209,8 +3209,8 @@ children read by `A5V.A01`; `subject` (`102c`) carries `subject`, `s_t`, `s_o`
 `groups::apply_change_notification` (called by `listen` before the ACK) applies
 those five and [selected settings](#group-setting-notifications) to an existing `group:<jid>` snapshot: members added/removed,
 `promote` sets role `admin`, `demote` clears it, subject fields replaced. A
-group never fetched is not created from a notification. [Description and timer changes](#group-description-and-timer-notifications) require known fields. Remaining gaps include
-parent-side link notices, `create`/`delete`, and the APK's role names beyond `admin`.
+group never fetched is not created from a notification. [Description and timer changes](#group-description-and-timer-notifications) require known fields. [Parent-side notices](#parent-side-community-notices) enter the journal. Remaining gaps include
+ `create`/`delete`, and the APK's role names beyond `admin`.
 Offline-tested only; no live change notification has been applied yet.
 
 
@@ -3904,7 +3904,7 @@ without the group-type reset used by parent notifications.
 
 The parent-side `sub_group` branches at 12f4..137a and 180c..1898 build
 system notices 0x6e and 0x6f. No direct membership write was identified
-there. Downstream processing of those notices is unverified.
+there. See [journal projection](#parent-side-community-notices).
 
 **Inferred Rust mapping.** Accept first-event sibling changes from a saved
 default subgroup. Ignore self, parent and invalid descriptors. The final
@@ -3921,3 +3921,33 @@ repeated hidden flags, replay, reopening, full-reply replacement, missing
 parent, unlink and rollback on a corrupt later row.
 
 **Unknown.** Live ordering, notices and hidden status for unfetched groups.
+
+## Parent-side community notices
+
+**Confirmed in Android 2.26.43.72.** [0w9.A09](rea/2.26.43.72-notification-sync-obligations/handler-overrides.txt)
+at 12f4..137a and 180c..1898 builds 21H (0x6e) for link and 21K (0x6f)
+for unlink when the type is `sub_group`. Each receives the actor, timestamp
+and [ordered set](apk/2.26.43.72-community-links/group-set.txt) of type-2
+[descriptors](apk/2.26.43.72-community-notices/notice-descriptor.txt).
+[89S.equals](apk/2.26.43.72-community-links/entry-equality.txt) compares
+subject time before [21G.A14](apk/2.26.43.72-community-notices/notice-groups.txt)
+copies ID, subject and group type into [GroupNode](apk/2.26.43.72-community-notices/notice-node.txt)
+with a final zero. [1z6.A12](apk/2.26.43.72-community-notices/notice-list.txt)
+replaces the list in iteration order. Two different times may therefore
+produce identical displayed descriptors.
+
+**Inferred Rust mapping.** A validated first event commits a typed
+`SyncEvent::CommunityNotice` and its replay marker together before ACK.
+The marker uses account generation, parent route and notification ID.
+A group snapshot is unnecessary. No group, association or participant
+record is created. Full `events` output includes private subjects and
+structured identities. Use `events --summary` for the kind alone.
+The outer time uses the same fallback as join approval.
+
+**Offline tested.** A simulated actor checks journal visibility before
+ACK completion, ordered duplicate handling, link and unlink, redacted
+debug formatting, absence of membership, replay across restart and
+reuse of the same notification ID on a different route.
+
+**Unknown.** Live delivery, native deduplication and UI behavior remain
+unverified. The journal marker is a local persistence choice.

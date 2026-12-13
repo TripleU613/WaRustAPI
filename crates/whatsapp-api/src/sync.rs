@@ -111,6 +111,44 @@ pub struct SendStatusUpdate {
     pub fact: Option<DeliveryFact>,
 }
 
+/// A group descriptor in a received community notice (Android 21G.A14).
+#[derive(Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct CommunityNoticeGroup {
+    /// Subgroup identity.
+    pub id: GroupId,
+    /// Exact nonempty subject supplied with the notification.
+    pub subject: String,
+}
+
+impl std::fmt::Debug for CommunityNoticeGroup {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str("CommunityNoticeGroup([redacted])")
+    }
+}
+
+/// Parent-side Android 21H/21K system notice. Does not establish membership.
+#[derive(Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct CommunityNotice {
+    /// Parent route from the notification.
+    pub parent: GroupId,
+    /// Original notification ID within that route.
+    pub notification_id: String,
+    /// True for link (0x6e), false for unlink (0x6f).
+    pub linked: bool,
+    /// Supported non-device participant when available.
+    pub participant: Option<crate::model::jid::Jid>,
+    /// Outer timestamp in milliseconds, with receipt clock fallback.
+    pub timestamp: Timestamp,
+    /// Descriptors in original set iteration order.
+    pub groups: Vec<CommunityNoticeGroup>,
+}
+
+impl std::fmt::Debug for CommunityNotice {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str("CommunityNotice([redacted])")
+    }
+}
+
 /// Domain events (docs/design/README.md section 14).
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[non_exhaustive]
@@ -149,6 +187,8 @@ pub enum SyncEvent {
         /// When projection occurred locally.
         observed_at: Timestamp,
     },
+    /// A parent-side community link or unlink system notice.
+    CommunityNotice(CommunityNotice),
     /// An inbound message could not be interpreted.
     UnsupportedMessage(UnsupportedMessage),
     /// The session was revoked.
@@ -179,6 +219,7 @@ impl SyncEvent {
             Self::IdentityChanged(_) => "identity_changed",
             Self::HistoryGap(_) => "history_gap",
             Self::GroupHistoryNotice { .. } => "group_history_notice",
+            Self::CommunityNotice(_) => "community_notice",
             Self::UnsupportedMessage(_) => "unsupported_message",
             Self::SessionRevoked(_) => "session_revoked",
             Self::ChatCleared { .. } => "chat_cleared",

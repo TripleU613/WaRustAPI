@@ -5169,6 +5169,105 @@ pub(super) mod tests {
     }
 
     #[tokio::test]
+    async fn community_notices_are_ordered_durable_and_independent_of_membership() {
+        use super::super::groups;
+        use crate::{model::ids::EventCursor, store::ConsumerId, sync::SyncEvent};
+        let dir = tempfile::tempdir().unwrap();
+        let path = dir.path().join("notices.redb");
+        let store = open(&path);
+        let parent = Jid::parse("100@g.us").unwrap();
+        let actor = Jid::parse("123@s.whatsapp.net").unwrap();
+        let child = |id: &str| {
+            Node::new("group")
+                .attr("jid", Jid::parse(id).unwrap())
+                .attr("subject", "private title")
+        };
+        let link = Node::new("link")
+            .attr("link_type", "sub_group")
+            .children(vec![
+                child("300@g.us"),
+                child("200@g.us"),
+                child("300@g.us").attr("subject_ts", "bad"),
+                child("300@g.us").attr("subject_ts", "2"),
+                Node::new("group").attr("jid", parent.clone()),
+            ]);
+        let unlink = Node::new("unlink")
+            .attr("unlink_type", "sub_group")
+            .children(vec![child("200@g.us")]);
+        let note = |from: Jid, id: &str, t: &str, event: Node| {
+            Node::new("notification")
+                .attr("type", "w:gp2")
+                .attr("from", from)
+                .attr("id", id)
+                .attr("participant", actor.clone())
+                .attr("t", t)
+                .children(vec![event])
+        };
+        let first = note(parent.clone(), "LINK", "42", link.clone());
+        let second = note(parent.clone(), "UNLINK", "43", unlink);
+        let read = |s: &ProtocolStore| {
+            s.read_events(&ConsumerId::new("notice").unwrap(), EventCursor::START, 20)
+                .unwrap()
+                .events
+        };
+        let mut fake = start(&store, false, None);
+        fake.activate().await;
+        (&mut fake.ready).await.unwrap();
+        for (n, count) in [(first.clone(), 1), (first.clone(), 1), (second.clone(), 2)] {
+            fake.deliver(n).await;
+            let (ack, written) = fake.written().await;
+            assert_eq!(ack.description, "ack");
+            assert_eq!(read(&store).len(), count);
+            written.send(Ok(())).unwrap();
+        }
+        fake.stop_cleanly().await;
+        let saved = read(&store);
+        for (i, envelope) in saved.iter().enumerate() {
+            assert_eq!(envelope.event.kind(), "community_notice");
+            assert!(!format!("{:?}", envelope.event).contains("private title"));
+            let SyncEvent::CommunityNotice(notice) = &envelope.event else {
+                panic!("wrong kind")
+            };
+            assert_eq!(notice.linked, i == 0);
+            assert_eq!(
+                notice.timestamp.as_millis(),
+                if i == 0 { 42000 } else { 43000 }
+            );
+            assert_eq!(notice.parent.jid(), &parent);
+            assert_eq!(notice.participant.as_ref(), Some(&actor));
+            assert!(notice.groups.iter().all(|g| g.subject == "private title"));
+            let ids: Vec<_> = notice
+                .groups
+                .iter()
+                .map(|g| g.id.jid().to_string())
+                .collect();
+            if i == 0 {
+                assert_eq!(ids, ["300@g.us", "200@g.us", "300@g.us"]);
+            } else {
+                assert_eq!(ids, ["200@g.us"]);
+            }
+        }
+        assert!(groups::list(&store).unwrap().is_empty());
+        drop(store);
+        let reopened = open(&path);
+        assert!(!groups::apply_change_notification(&reopened, &first).unwrap());
+        assert!(!groups::apply_change_notification(&reopened, &second).unwrap());
+        assert_eq!(read(&reopened), saved);
+        let other = Jid::parse("400@g.us").unwrap();
+        assert!(
+            !groups::apply_change_notification(
+                &reopened,
+                &note(other.clone(), "LINK", "bad", link.clone())
+            )
+            .unwrap()
+        );
+        assert!(
+            groups::apply_change_notification(&reopened, &note(other, "LINK", "0", link)).unwrap()
+        );
+        assert_eq!(read(&reopened).len(), 3);
+    }
+
+    #[tokio::test]
     async fn sibling_events_commit_before_ack_without_creating_group_membership() {
         use super::super::groups::{self, GroupType};
         let dir = tempfile::tempdir().unwrap();

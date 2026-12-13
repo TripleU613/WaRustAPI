@@ -1,4 +1,4 @@
-//! Android 2.26.43.72 0w9.A09 subgroup-side community notifications.
+//! Android 2.26.43.72 0w9.A09 community notifications.
 use super::super::receipts;
 use super::{GroupSnapshot, GroupType, Jid, Node, changes::version};
 use super::{Result, Timestamp, invalid, key};
@@ -162,4 +162,65 @@ impl GroupSnapshot {
         }
         Ok(changed)
     }
+}
+
+/// None leaves non-notice branches to the ordinary group handler.
+pub(super) fn record_notice(
+    tx: &mut WriteTx<'_>,
+    parent: &Jid,
+    node: &Node,
+    event: &Node,
+) -> Result<Option<bool>> {
+    use crate::{
+        model::ids::GroupId,
+        sync::{CommunityNotice, CommunityNoticeGroup, SyncEvent},
+    };
+    // 0w9.A09 12f4..137a and 180c..1898 dispatch 21H and 21K.
+    let linked = match event.description.as_str() {
+        "link" if text(event, "link_type") == Some("sub_group") => true,
+        "unlink" if text(event, "unlink_type") == Some("sub_group") => false,
+        _ => return Ok(None),
+    };
+    let (Some(id), Some(seconds)) = (text(node, "id"), version(node, "t")) else {
+        return Ok(Some(false));
+    };
+    if parent.require_group_id().is_err() {
+        return Ok(Some(false));
+    }
+    // Local exactly-once projection. The route is a canonical numeric group
+    // JID, so it cannot contain the separator preceding the opaque ID.
+    let marker = format!("community-notice:{}:{parent}:{id}", tx.generation().0);
+    if tx
+        .get_json::<bool>(Table::Checkpoints, marker.as_bytes(), 1)?
+        .is_some()
+    {
+        return Ok(Some(false));
+    }
+    // 0w9.A03 deduplicates 89S before 21G.A14 drops subject timestamps
+    // and copies the ordered list to 1z6.A12. Every entry has role 2.
+    let mut seen = BTreeSet::new();
+    let mut groups = Vec::new();
+    for ((jid, subject, seconds), _) in entries(event) {
+        if seen.insert((jid.clone(), subject, seconds)) {
+            groups.push(CommunityNoticeGroup {
+                id: GroupId::from_jid(&jid)?,
+                subject: subject.to_owned(),
+            });
+        }
+    }
+    // 0w9.A09 03f0..041e. Use the same fallback as join approval.
+    let mut ms = seconds.wrapping_mul(1000);
+    if ms == 0 {
+        ms = super::super::clock::a04_now_in_write(tx, Timestamp::now().as_millis())?;
+    }
+    tx.append_event(SyncEvent::CommunityNotice(CommunityNotice {
+        parent: GroupId::from_jid(parent)?,
+        notification_id: id.to_owned(),
+        linked,
+        participant: receipts::jid(node, "participant").filter(|j| j.is_user_like() && !j.is_ad()),
+        timestamp: Timestamp(ms),
+        groups,
+    }))?;
+    tx.put_json(Table::Checkpoints, marker.as_bytes(), 1, &true)?;
+    Ok(Some(true))
 }

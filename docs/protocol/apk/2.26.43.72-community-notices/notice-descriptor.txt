@@ -1,0 +1,36 @@
+# APK-derived structural disassembly: LX/89S;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method <init>(VLLLLLIJ) flags=0x10001 registers=10
+  # full signature: LX/89S;-><init>(Lcom/whatsapp/infra/core/jid/GroupJid;Ljava/lang/Integer;Ljava/lang/Integer;Ljava/lang/Long;Ljava/lang/String;IJ)V
+  0000..0002 op=12 const/4 v0, #0x0
+  0002..0008 op=71 invoke-static {v2, v0}, LX/00l;->A09(Ljava/lang/Object;I)V
+  0008..000e op=70 invoke-direct {v1}, Ljava/lang/Object;-><init>()V
+  000e..0012 op=5b iput-object v2, v1, LX/89S;->A02:Lcom/whatsapp/infra/core/jid/GroupJid;
+  0012..0016 op=5b iput-object v6, v1, LX/89S;->A06:Ljava/lang/String;
+  0016..001a op=5a iput-wide v8, v1, LX/89S;->A01:J
+  001a..001e op=59 iput v7, v1, LX/89S;->A00:I
+  001e..0022 op=5b iput-object v3, v1, LX/89S;->A03:Ljava/lang/Integer;
+  0022..0026 op=5b iput-object v5, v1, LX/89S;->A05:Ljava/lang/Long;
+  0026..002a op=5b iput-object v4, v1, LX/89S;->A04:Ljava/lang/Integer;
+  002a..002c op=0e return-void
+  # exception table: 0 try range(s)
+.end method
+
+.method <init>(VLLIJ) flags=0x10001 registers=15
+  # full signature: LX/89S;-><init>(Lcom/whatsapp/infra/core/jid/GroupJid;Ljava/lang/String;IJ)V
+  0000..0002 op=07 move-object v1, v10
+  0002..0004 op=07 move-object v5, v11
+  0004..000a op=71 invoke-static {v10, v11}, LX/00l;->A0A(Ljava/lang/Object;Ljava/lang/Object;)V
+  000a..000c op=12 const/4 v2, #0x0
+  000c..000e op=07 move-object v0, v9
+  000e..0010 op=07 move-object v3, v2
+  0010..0012 op=07 move-object v4, v2
+  0012..0014 op=01 move v6, v12
+  0014..0016 op=04 move-wide v7, v13
+  0016..001c op=76 invoke-direct/range {v0..v8}, LX/89S;-><init>(Lcom/whatsapp/infra/core/jid/GroupJid;Ljava/lang/Integer;Ljava/lang/Integer;Ljava/lang/Long;Ljava/lang/String;IJ)V
+  001c..001e op=0e return-void
+  # exception table: 0 try range(s)
+.end method
