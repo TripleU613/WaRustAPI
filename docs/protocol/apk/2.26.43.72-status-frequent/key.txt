@@ -1,0 +1,25 @@
+# APK-derived structural disassembly: LX/HFl;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method equals(ZL) flags=0x1 registers=6
+  # full signature: LX/HFl;->equals(Ljava/lang/Object;)Z
+  0000..0002 op=12 const/4 v3, #0x1
+  0002..0006 op=32 if-eq v4, v5, +0x1a
+  0006..000a op=20 instance-of v0, v5, LX/HFl;
+  000a..000c op=12 const/4 v2, #0x0
+  000c..0010 op=38 if-eqz v0, +0x14
+  0010..0014 op=1f check-cast v5, LX/HFl;
+  0014..0018 op=54 iget-object v1, v4, LX/HFl;->A01:LX/0DY;
+  0018..001c op=54 iget-object v0, v5, LX/HFl;->A01:LX/0DY;
+  001c..0022 op=71 invoke-static {v1, v0}, LX/00l;->areEqual(Ljava/lang/Object;Ljava/lang/Object;)Z
+  0022..0024 op=0a move-result v0
+  0024..0028 op=38 if-eqz v0, +0x8
+  0028..002c op=52 iget v1, v4, LX/HFl;->A00:I
+  002c..0030 op=52 iget v0, v5, LX/HFl;->A00:I
+  0030..0034 op=32 if-eq v1, v0, +0x3
+  0034..0036 op=0f return v2
+  0036..0038 op=0f return v3
+  # exception table: 0 try range(s)
+.end method

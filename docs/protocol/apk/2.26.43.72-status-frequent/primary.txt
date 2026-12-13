@@ -1,0 +1,14 @@
+# APK-derived structural disassembly: LX/3eX;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A00(ILLL) flags=0x9 registers=3
+  # full signature: LX/3eX;->A00(LX/3eX;Ljava/lang/Object;Ljava/lang/Object;)I
+  0000..0004 op=54 iget-object v0, v0, LX/3eX;->A00:Ljava/lang/Object;
+  0004..0008 op=1f check-cast v0, Ljava/util/Comparator;
+  0008..000e op=72 invoke-interface {v0, v1, v2}, Ljava/util/Comparator;->compare(Ljava/lang/Object;Ljava/lang/Object;)I
+  000e..0010 op=0a move-result v0
+  0010..0012 op=0f return v0
+  # exception table: 0 try range(s)
+.end method

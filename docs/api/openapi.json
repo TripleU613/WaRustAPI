@@ -2255,6 +2255,13 @@
       "description": "Resolve missing status expiry and refresh engagement for stale or absent signal rows."
     },
     {
+      "symbol": "whatsapp_api::model::status_ranking::frequent::FrequentGroups::ordered",
+      "x-cli": "status-window-cache",
+      "x-transport": ["library", "cli"],
+      "x-live": false,
+      "description": "Rank resolved frequent group rows by summed type counts and effective chat time."
+    },
+    {
       "symbol": "whatsapp_api::model::status_ranking::cache::cache_bytes",
       "x-cli": "status-window-cache",
       "x-transport": ["library", "cli"],
@@ -23822,12 +23829,13 @@
           "Messages"
         ],
         "summary": "Encode Android status cache writes offline",
-        "description": "Numeric stdin up to 8 MiB. Input follows status-refresh. Optional group and call pairs are keyed by resolved local ID and use the same cutoff. The last pair wins per key. Omitted or null group counters remain absent. JSON output gives lowercase protobuf hex or null at each position. Does not persist data. Use common_groups with resolved frequent and recent lists plus membership pairs in place of precomputed groups. A listed user with no matches gets total zero.",
+        "description": "Numeric stdin up to 8 MiB. Input follows status-refresh. Optional group and call pairs are keyed by resolved local ID and use the same cutoff. The last pair wins per key. Omitted or null group counters remain absent. JSON output gives lowercase protobuf hex or null at each position. Does not persist data. Use common_groups with resolved frequent and recent lists plus membership pairs in place of precomputed groups. A listed user with no matches gets total zero. For common_groups.frequent use an ordered array or an object with eligible group rows in cursor order. Set use_fallback explicitly. Optional chats supply comparison times. Optional tie_order supplies Android map order for equal scores and times. Remaining ties follow earliest contributing cursor position.",
         "operationId": "statusWindowCache",
         "x-library": [
           "whatsapp_cli::status_engagement::cache",
           "whatsapp_api::model::status_ranking::cache::CacheInput::writes",
-          "whatsapp_api::model::status_ranking::cache::cache_bytes"
+          "whatsapp_api::model::status_ranking::cache::cache_bytes",
+          "whatsapp_api::model::status_ranking::frequent::FrequentGroups::ordered"
         ],
         "x-cli": "whatsapp-cli status-window-cache",
         "x-live": false,
@@ -23967,11 +23975,100 @@
                     ],
                     "properties": {
                       "frequent": {
-                        "type": "array",
-                        "items": {
-                          "type": "integer",
-                          "format": "int64"
-                        }
+                        "oneOf": [
+                          {
+                            "type": "array",
+                            "items": {
+                              "type": "integer",
+                              "format": "int64"
+                            }
+                          },
+                          {
+                            "type": "object",
+                            "additionalProperties": false,
+                            "properties": {
+                              "rows": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "additionalProperties": false,
+                                  "properties": {
+                                    "group": {
+                                      "type": "integer",
+                                      "format": "int64"
+                                    },
+                                    "message_type": {
+                                      "type": "integer",
+                                      "format": "int32"
+                                    },
+                                    "message_count": {
+                                      "type": "integer",
+                                      "format": "int32"
+                                    }
+                                  },
+                                  "required": [
+                                    "group",
+                                    "message_type",
+                                    "message_count"
+                                  ]
+                                }
+                              },
+                              "chats": {
+                                "type": "array",
+                                "items": {
+                                  "type": "array",
+                                  "minItems": 2,
+                                  "maxItems": 2,
+                                  "prefixItems": [
+                                    {
+                                      "type": "integer",
+                                      "format": "int64"
+                                    },
+                                    {
+                                      "type": "object",
+                                      "additionalProperties": false,
+                                      "properties": {
+                                        "primary": {
+                                          "type": "integer",
+                                          "format": "int64"
+                                        },
+                                        "comparison": {
+                                          "type": "integer",
+                                          "format": "int64"
+                                        },
+                                        "fallback": {
+                                          "type": [
+                                            "integer",
+                                            "null"
+                                          ],
+                                          "format": "int64"
+                                        }
+                                      },
+                                      "required": [
+                                        "primary",
+                                        "comparison"
+                                      ]
+                                    }
+                                  ]
+                                }
+                              },
+                              "use_fallback": {
+                                "type": "boolean"
+                              },
+                              "tie_order": {
+                                "type": "array",
+                                "items": {
+                                  "type": "integer",
+                                  "format": "int64"
+                                }
+                              }
+                            },
+                            "required": [
+                              "rows",
+                              "use_fallback"
+                            ]
+                          }
+                        ]
                       },
                       "recent": {
                         "type": "array",

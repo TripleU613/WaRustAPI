@@ -1,0 +1,78 @@
+{
+  "array.txt": {
+    "bytes": 827,
+    "sha256": "3f2a2780bfeab244ed2c754e262dd8bec695fd1e2ca2280af574f6325c6b6bb5"
+  },
+  "boxed.txt": {
+    "bytes": 733,
+    "sha256": "60656bd42adbd6f135885790bba3e0eed099cebfb1cd14f32a85a694172e2fe7"
+  },
+  "compare.txt": {
+    "bytes": 933,
+    "sha256": "30430e8b5c5a46ae30707a1c7a36b759c127ebb83f39a100ef53954094182301"
+  },
+  "data.txt": {
+    "bytes": 577,
+    "sha256": "fe37ea94ee0ba89906a62a7ffca00f98d08d7e310c6a59b2506e8bcd72c7dc78"
+  },
+  "fallback.txt": {
+    "bytes": 827,
+    "sha256": "58ad65f108a9d62a5f6fda7b17595a0d692681a131fb96588e4042952849a62f"
+  },
+  "inventory.json": {
+    "bytes": 2741,
+    "sha256": "362fcbfe5a062331bf8c4ee4c0eb6b616ee57b7a34d020c1a8b631aa9740a13a"
+  },
+  "key.txt": {
+    "bytes": 1153,
+    "sha256": "1325473b4ec6c6ce152ea835894b9868da97978559bf94436b86e7c9ce290df5"
+  },
+  "load.txt": {
+    "bytes": 7486,
+    "sha256": "be4d24dcfc54533c362199f71b36204dea09458e01eed2f916b264accf9d3bcb"
+  },
+  "manifest.json": {
+    "bytes": 1000,
+    "sha256": "af9eafff8b7060c2d4513d4adb98ec0d35c98c8b86dcf2b4ab47a31ae8fd25ef"
+  },
+  "order.txt": {
+    "bytes": 5056,
+    "sha256": "7eb583bfb8ad7fc3df612ad077536e828e01e06c26b9ca9e515ec42425fcafb1"
+  },
+  "primary.txt": {
+    "bytes": 771,
+    "sha256": "6964d014be7a30452b8baf4aec295ecfce3462d526fd697be7f6793af8d4dc14"
+  },
+  "score.txt": {
+    "bytes": 20240,
+    "sha256": "d15e57199ccd1671657ffb5ab2d0b1a37f92181f96152a04baf0d86104de6ecc"
+  },
+  "skip.txt": {
+    "bytes": 885,
+    "sha256": "4e4c2503bed9d23a098072cb64613fda7e2253cc44b22bdbd8ef29b8882543da"
+  },
+  "sorted.txt": {
+    "bytes": 2118,
+    "sha256": "aae32c6737f54897fa767e7f34051e52d79385b0215d9fad930367bd0e35cb3c"
+  },
+  "source.txt": {
+    "bytes": 1816,
+    "sha256": "90fb60c6cb6de1eebe7d5541367d6de35534d488d6502f83a6eb818f2d990638"
+  },
+  "targets.json": {
+    "bytes": 5176,
+    "sha256": "9d9dfe85d0e35ec7570ce90926db5a1ceba6830189786d6a13c280a107d44ff0"
+  },
+  "tie.txt": {
+    "bytes": 32099,
+    "sha256": "efc5d31814b7434f86fa00484a92fa6207010013602f78ccb9c484d0c1259be6"
+  },
+  "time.txt": {
+    "bytes": 2040,
+    "sha256": "af15b7d492f248d01249094c96245fba51c693859269855b7ee9a7ac7d183f9a"
+  },
+  "tokens.json": {
+    "bytes": 23020,
+    "sha256": "eb23b56ce46354e68e6c09f38d69e568e8c3a7c012bc02450e15454531cb002a"
+  }
+}

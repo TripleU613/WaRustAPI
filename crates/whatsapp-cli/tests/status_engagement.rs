@@ -168,3 +168,21 @@ fn common_groups_preserve_list_multiplicity_set_membership_and_nulls() {
             .success()
     );
 }
+
+#[test]
+fn frequent_rows_feed_group_positions_and_keep_ordered_inputs() {
+    let mut data = serde_json::json!({"input":{"today":100,"day":90,"week":30,"thirty_days":1,"users":[1,2],"signals":[],"rows":[]},
+    "common_groups":{"frequent":{"rows":[{"group":9,"message_type":1,"message_count":3},{"group":8,"message_type":2,"message_count":4},{"group":9,"message_type":2,"message_count":1}],"chats":[[8,{"primary":10,"comparison":0}]],"use_fallback":false},"recent":[],"memberships":[[1,[9]],[2,[8]]]}});
+    let derived = run(&data.to_string(), "status-window-cache");
+    assert!(derived.status.success());
+    data["common_groups"]["frequent"] = serde_json::json!([8, 9]);
+    let direct = run(&data.to_string(), "status-window-cache");
+    assert!(direct.status.success());
+    assert_eq!(derived.stdout, direct.stdout);
+    data["common_groups"]["frequent"] = serde_json::json!({"rows":[]});
+    assert!(
+        !run(&data.to_string(), "status-window-cache")
+            .status
+            .success()
+    );
+}

@@ -120,6 +120,7 @@ pub fn cache_bytes(
 #[serde(deny_unknown_fields)]
 pub struct CommonGroups {
     /// Frequent groups in Android order, after filtering non-groups.
+    #[serde(deserialize_with = "super::frequent::deserialize_groups")]
     pub frequent: Vec<i64>,
     /// Recent groups in Android order, after filtering non-groups.
     pub recent: Vec<i64>,

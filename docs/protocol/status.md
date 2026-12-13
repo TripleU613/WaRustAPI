@@ -819,3 +819,42 @@ groups. For example, frequent [7,8,8], recent [8,9] and memberships
 user 1. Membership duplicates collapse. Include a pair with an empty
 list to represent a known user with no matches. **Unknown.** The preview
 does not derive either ordered list from chat history.
+
+### Frequent group ordering
+
+**Confirmed, Android 2.26.43.72.** [HeT.A07](apk/2.26.43.72-status-common-groups/frequent.txt)
+calls [0xv.A09](apk/2.26.43.72-status-frequent/source.txt) with a null
+weight provider, true and false. [0xv.A0B](apk/2.26.43.72-status-frequent/load.txt)
+reuses the cached map or reads the frequent table. At 0136–018a it
+narrows the type to a signed byte and puts each row under a
+[resolved JID and type](apk/2.26.43.72-status-frequent/key.txt).
+A later row with the same key replaces the earlier one.
+
+[0xv.A01](apk/2.26.43.72-status-frequent/order.txt) skips
+[types 22 and 23](apk/2.26.43.72-status-frequent/skip.txt) of JID
+and uses Gl5.A02, the message_count column. The status path skips the
+optional type multiplier. Individual zero counts are skipped before
+aggregation. Signed int sums can wrap and remain present.
+[3eW.compare case 30](apk/2.26.43.72-status-frequent/score.txt) compares
+the second score against the first. [3eX.compare case 17](apk/2.26.43.72-status-frequent/tie.txt)
+applies the same direction to the long time on equal scores.
+[0Fy.A0D](apk/2.26.43.72-status-frequent/time.txt) returns zero for
+a missing chat. A nonzero primary time takes the maximum with the
+comparison time. Otherwise property 0x27bc selects whether to compare
+the [fallback time](apk/2.26.43.72-status-frequent/fallback.txt)
+(default zero) with the comparison time or use the comparison time alone.
+
+**Local implementation.** Pass common_groups.frequent as the original
+ordered array or as an object with eligible, resolved group rows in
+cursor order. Supply chat times as primary (0i4.A0e), comparison (0i4.A0c)
+and optional fallback (0i4.A16 via 1fL.A02). Set use_fallback explicitly.
+
+```sh
+echo '{"input":{"today":100,"day":90,"week":30,"thirty_days":1,"users":[1],"signals":[],"rows":[]},"common_groups":{"frequent":{"rows":[{"group":9,"message_type":1,"message_count":5}],"use_fallback":false},"recent":[],"memberships":[[1,[9]]]}}' | whatsapp-cli --json status-window-cache
+```
+
+**Inferred.** For exact ties the [array sort](apk/2.26.43.72-status-frequent/array.txt)
+preserves score-map order. Supply that order in tie_order when available.
+Unlisted groups follow the first cursor position of a contributing type.
+**Unknown.** Native map iteration, population of the frequent table from
+raw history and the recent list remain outside this projection.

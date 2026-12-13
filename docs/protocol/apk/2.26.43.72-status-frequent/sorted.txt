@@ -1,0 +1,36 @@
+# APK-derived structural disassembly: LX/07Z;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A1O(LLL) flags=0x19 registers=6
+  # full signature: LX/07Z;->A1O(Ljava/lang/Iterable;Ljava/util/Comparator;)Ljava/util/List;
+  0000..0002 op=12 const/4 v3, #0x0
+  0002..0008 op=71 invoke-static {v4, v3}, LX/00l;->A09(Ljava/lang/Object;I)V
+  0008..000a op=12 const/4 v2, #0x1
+  000a..0010 op=71 invoke-static {v5, v2}, LX/00l;->A09(Ljava/lang/Object;I)V
+  0010..0014 op=20 instance-of v0, v4, Ljava/util/Collection;
+  0014..0018 op=38 if-eqz v0, +0x24
+  0018..001a op=07 move-object v1, v4
+  001a..001e op=1f check-cast v1, Ljava/util/Collection;
+  001e..0024 op=72 invoke-interface {v1}, Ljava/util/Collection;->size()I
+  0024..0026 op=0a move-result v0
+  0026..002a op=36 if-gt v0, v2, +0x7
+  002a..0030 op=71 invoke-static {v4}, LX/07Z;->A1H(Ljava/lang/Iterable;)Ljava/util/List;
+  0030..0032 op=0c move-result-object v0
+  0032..0034 op=11 return-object v0
+  0034..0038 op=23 new-array v0, v3, [Ljava/lang/Object;
+  0038..003e op=72 invoke-interface {v1, v0}, Ljava/util/Collection;->toArray([Ljava/lang/Object;)[Ljava/lang/Object;
+  003e..0040 op=0c move-result-object v0
+  0040..0046 op=71 invoke-static {v0, v5}, LX/02C;->A07([Ljava/lang/Object;Ljava/util/Comparator;)V
+  0046..004c op=71 invoke-static {v0, v3}, LX/00l;->A09(Ljava/lang/Object;I)V
+  004c..0052 op=71 invoke-static {v0}, Ljava/util/Arrays;->asList([Ljava/lang/Object;)Ljava/util/List;
+  0052..0054 op=0c move-result-object v0
+  0054..005a op=71 invoke-static {v0}, LX/00l;->A05(Ljava/lang/Object;)V
+  005a..005c op=11 return-object v0
+  005c..0062 op=71 invoke-static {v4}, LX/07Z;->A1I(Ljava/lang/Iterable;)Ljava/util/List;
+  0062..0064 op=0c move-result-object v0
+  0064..006a op=71 invoke-static {v0, v5}, LX/07V;->A0J(Ljava/util/List;Ljava/util/Comparator;)V
+  006a..006c op=11 return-object v0
+  # exception table: 0 try range(s)
+.end method
