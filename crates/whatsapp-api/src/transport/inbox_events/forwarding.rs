@@ -1,8 +1,5 @@
 //! Android 2.26.43.72 F2g.A05 1286..14b6. See docs/protocol/forwarding.md.
-use super::{
-    MessageContent,
-    context::{field, root, unwrap},
-};
+use super::context::field;
 use crate::model::{
     jid::{Jid, Server},
     message::{ChannelContent, FeatureEligibilities, ForwardOrigin, ForwardedChannel, Forwarding},
@@ -103,11 +100,7 @@ fn metadata(raw: &[u8], flags: &Flags) -> Option<Box<Forwarding>> {
 }
 type ContextLabels = (Option<Box<Forwarding>>, Option<Box<FeatureEligibilities>>);
 
-pub(super) fn decode(payload: &[u8], content: &MessageContent) -> ContextLabels {
-    context(payload, content).map(labels).unwrap_or_default()
-}
-
-fn labels(raw: &[u8]) -> ContextLabels {
+pub(super) fn labels(raw: &[u8]) -> ContextLabels {
     let Ok(flags) = Flags::decode(raw) else {
         return Default::default();
     };
@@ -126,33 +119,6 @@ fn labels(raw: &[u8]) -> ContextLabels {
             })
         });
     (metadata(raw, &flags), features)
-}
-
-fn context<'a>(payload: &'a [u8], content: &MessageContent) -> Option<&'a [u8]> {
-    if matches!(content, MessageContent::Spoiler(_)) {
-        return None;
-    }
-    // DiW roots and DXv envelopes as in the corresponding inbox decoders.
-    // Read only the outer message's own context, never its reply target.
-    let payload = match root(payload)? {
-        53 | 74 | 85 | 90 | 93 | 101 | 106 => unwrap(payload)?,
-        _ => payload,
-    };
-    let tag = root(payload)?;
-    let context = match tag {
-        3..=9 | 13 | 18 | 26 | 30 | 38 | 66 | 83 | 122 => 17,
-        28 => 7,
-        42 | 36 => 8,
-        75 | 54 | 136 => 1,
-        78 => 6,
-        113 => 5,
-        45 | 48 => 15,
-        86 => 11,
-        25 | 88 | 115 => 3,
-        49 | 60 | 64 | 111 | 119 => 5,
-        _ => return None,
-    };
-    field(field(payload, tag)?, context)
 }
 
 #[cfg(test)]
@@ -216,7 +182,11 @@ mod tests {
                 .is_none()
         );
         let quoted = nested(6, &nested(17, &nested(3, raw)));
-        assert!(decode(&quoted, &m.content).0.is_none());
+        assert!(
+            super::super::context::outer(&quoted, &m.content)
+                .and_then(|v| labels(v).0)
+                .is_none()
+        );
     }
     #[test]
     fn forwarding_flags_and_attribution() {

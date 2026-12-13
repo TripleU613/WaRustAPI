@@ -769,6 +769,9 @@ pub struct Message {
     /// Link presentation attached to a text status, without fetching the link.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub status_preview: Option<Box<super::status_notification::StatusPreview>>,
+    /// Sender-supplied partial selection, independent of the reply target.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub selected_text: Option<Box<SelectedText>>,
     /// Declared message features, independent of forwarding attribution.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub feature_eligibilities: Option<Box<FeatureEligibilities>>,
@@ -1012,5 +1015,16 @@ impl Message {
             .as_ref()
             .and_then(|f| f.reshare_score)
             .or_else(|| self.forwarding.as_ref().map(|f| f.score))
+    }
+}
+
+/// Private text fragment supplied by the sender. It does not authenticate a parent.
+#[derive(Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(transparent)]
+pub struct SelectedText(pub String);
+
+impl std::fmt::Debug for SelectedText {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str("SelectedText([redacted])")
     }
 }

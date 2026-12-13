@@ -1590,7 +1590,15 @@ mod tests {
             cover(
                 &[
                     b"\x1a\x01C".as_slice(),
-                    &nested(17, &[nested(68, &pair), b"\xb0\x01\x01".to_vec()].concat()),
+                    &nested(
+                        17,
+                        &[
+                            nested(68, &pair),
+                            nested(75, &nested(1, b"fragment")),
+                            b"\xb0\x01\x01".to_vec(),
+                        ]
+                        .concat(),
+                    ),
                 ]
                 .concat(),
             )
@@ -1658,6 +1666,7 @@ mod tests {
             panic!()
         };
         if tag == 106 {
+            assert_eq!(m.selected_text.as_ref().unwrap().0, "fragment");
             assert_eq!(m.forwarding.as_ref().unwrap().score, 1);
             let pair = m.quoted_question.as_ref().unwrap();
             assert_eq!(pair.prompt.as_deref(), Some("?"));

@@ -1,0 +1,12 @@
+{
+  "partially-selected-content": {
+    "class": "LX/DXq;",
+    "file": "selection.txt",
+    "method_filter": "dynamicMethod",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/context.rs",
+      "crates/whatsapp-api/src/model/message.rs"
+    ]
+  }
+}

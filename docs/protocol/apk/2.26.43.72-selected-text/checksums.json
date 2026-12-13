@@ -1,0 +1,22 @@
+{
+  "manifest.json": {
+    "bytes": 1000,
+    "sha256": "af9eafff8b7060c2d4513d4adb98ec0d35c98c8b86dcf2b4ab47a31ae8fd25ef"
+  },
+  "reader.txt": {
+    "bytes": 1063,
+    "sha256": "7756cd14499df48f436814f08296aad1760ff56449da052792563e1774d44f20"
+  },
+  "selection.txt": {
+    "bytes": 2882,
+    "sha256": "fd94713a37e3f1b38b56f3dbaea0265a73dccf9a859819df2fef189c271e4f46"
+  },
+  "targets.json": {
+    "bytes": 293,
+    "sha256": "380f43b67d6096f3be006fba90a86e503f80a9c1d589250a197b6a9a86fdcf9c"
+  },
+  "writer.txt": {
+    "bytes": 2145,
+    "sha256": "adc9fd568b86e5bc5be33a045f8d0d67871ff6451ffdf41f954eede539cb104d"
+  }
+}

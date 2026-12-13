@@ -7609,6 +7609,23 @@
         "x-live": false,
         "description": "Optional private message fragment. Null means omitted. A true can_be_reshared supplies a score override even if the forwarding label is absent. Sender claims grant no permissions."
       },
+      "SelectedTextMetadata": {
+        "type": "object",
+        "required": [
+          "selected_text"
+        ],
+        "properties": {
+          "selected_text": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "additionalProperties": false,
+        "x-cli": "events",
+        "x-transport": "Android private message context",
+        "x-live": false,
+        "description": "Optional private message fragment containing the sender-supplied selection. Preserves whitespace. The selection does not authenticate or resolve the quoted message."
+      },
       "LocationRequestContent": {
         "oneOf": [
           {
@@ -12895,6 +12912,9 @@
         },
         "x-message-feature-metadata": {
           "$ref": "#/components/schemas/MessageFeatureMetadata"
+        },
+        "x-selected-text-metadata": {
+          "$ref": "#/components/schemas/SelectedTextMetadata"
         },
         "x-location-request-content": {
           "$ref": "#/components/schemas/LocationRequestContent"

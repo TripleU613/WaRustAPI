@@ -1,0 +1,21 @@
+# class: LX/F2g;
+# extends: Ljava/lang/Object;
+.method public A05(VLLLL)  # .registers 52
+    29a4..29a8  iget  v5, v2, LX/DiB;->bitField1_:I
+    29a8..29ac  const/high16  v3, #0x100000
+    29ac..29ae  and-int/2addr  v5, v3
+    29ae..29b2  if-eqz  v5, +0x20
+    29b2..29b6  iget-object  v5, v2, LX/DiB;->partiallySelectedContent_:LX/DXq;
+    29b6..29ba  if-nez  v5, +0x4
+    29ba..29be  sget-object  v5, LX/DXq;->DEFAULT_INSTANCE:LX/DXq;
+    29be..29c2  iget  v3, v5, LX/DXq;->bitField0_:I
+    29c2..29c6  and-int/lit8  v3, v3, #0x1
+    29c6..29ca  if-eqz  v3, +0x14
+    29ca..29ce  iget-object  v3, v5, LX/DXq;->text_:Ljava/lang/String;
+    29ce..29d4  invoke-static  {v3}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
+    29d4..29d6  move-result  v3
+    29d6..29da  if-nez  v3, +0xc
+    29da..29de  iget-object  v5, v5, LX/DXq;->text_:Ljava/lang/String;
+    29de..29e2  new-instance  v3, LX/Eg9;
+    29e2..29e8  invoke-direct  {v3, v5}, LX/Eg9;-><init>(Ljava/lang/String;)V
+    29e8..29ee  invoke-static  {v0, v3}, LX/Epw;->A01(LX/18U;LX/Eg9;)V
