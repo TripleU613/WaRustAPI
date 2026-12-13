@@ -14,6 +14,8 @@ pub struct Reminder {
 #[derive(Debug, Serialize)]
 #[serde(rename_all = "snake_case")]
 pub enum Decision {
+    /// Start alarm outside the symmetric eleven-minute window.
+    OutsideWindow,
     /// Event end (or start if absent) has passed.
     Elapsed,
     /// Event state failed the Android identity check.
@@ -70,8 +72,6 @@ impl Reminder {
         muted: bool,
         archived: bool,
     ) -> Decision {
-        // LX/8bm.<clinit> converts eleven minutes to milliseconds.
-        const GRACE_MS: i64 = 11 * 60 * 1000;
         if canceled {
             return Decision::Canceled;
         }
@@ -82,13 +82,39 @@ impl Reminder {
             Decision::TooLate
         } else if start_check > self.start_ms {
             Decision::Started
-        } else if muted {
-            Decision::Muted
-        } else if archived {
-            Decision::Archived
         } else {
-            Decision::Continue
+            chat_check(muted, archived)
         }
+    }
+}
+
+// LX/8bm.<clinit> and LX/8bn.<clinit> both convert eleven minutes.
+const GRACE_MS: i64 = 11 * 60 * 1000;
+
+fn chat_check(muted: bool, archived: bool) -> Decision {
+    if muted {
+        Decision::Muted
+    } else if archived {
+        Decision::Archived
+    } else {
+        Decision::Continue
+    }
+}
+
+pub(super) fn start_fire(
+    start: i64,
+    now: i64,
+    canceled: bool,
+    muted: bool,
+    archived: bool,
+) -> Decision {
+    // LX/8bn.run 0070–0096 uses Java Math.abs(long), including MIN_VALUE.
+    if canceled {
+        Decision::Canceled
+    } else if start.wrapping_sub(now).wrapping_abs() > GRACE_MS {
+        Decision::OutsideWindow
+    } else {
+        chat_check(muted, archived)
     }
 }
 

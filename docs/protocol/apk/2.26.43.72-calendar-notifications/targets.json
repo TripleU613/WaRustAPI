@@ -1,0 +1,41 @@
+{
+  "display": {
+    "class": "LX/8bn;",
+    "file": "display.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A00",
+    "method_shorty": "VLLLLL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/calendar/reminder.rs"
+    ]
+  },
+  "fire": {
+    "class": "LX/8bn;",
+    "file": "fire.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "run",
+    "method_shorty": "V",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/calendar/reminder.rs"
+    ]
+  },
+  "tolerance": {
+    "class": "LX/8bn;",
+    "file": "tolerance.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "<clinit>",
+    "method_shorty": "V",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/calendar/reminder.rs"
+    ]
+  }
+}

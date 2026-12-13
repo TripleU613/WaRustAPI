@@ -27,6 +27,9 @@ pub fn run(json: bool) -> Result<(), Error> {
         println!();
     } else {
         match result {
+            CalendarResult::StartFire { decision } => {
+                println!("Calendar start notification {decision:?}")
+            }
             CalendarResult::StartChange {
                 cancel_previous,
                 decision,

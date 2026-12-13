@@ -177,6 +177,19 @@ impl InvitationStatus {
 #[derive(Deserialize)]
 #[serde(tag = "kind", rename_all = "snake_case", deny_unknown_fields)]
 pub enum CalendarPreview {
+    /// Start notification after successful event and chat lookup.
+    StartFire {
+        /// Event start in milliseconds.
+        start_ms: i64,
+        /// Adjusted clock in milliseconds.
+        now_ms: i64,
+        /// Event cancellation.
+        canceled: bool,
+        /// Chat notification suppression.
+        muted: bool,
+        /// Chat archive flag.
+        archived: bool,
+    },
     /// Event start alarm, independent of advance reminders.
     StartChange {
         /// Adjusted clock at the start alarm eligibility check.
@@ -253,6 +266,11 @@ impl std::fmt::Debug for CalendarPreview {
 #[derive(Debug, Serialize)]
 #[serde(tag = "kind", rename_all = "snake_case")]
 pub enum CalendarResult {
+    /// Initial checks for a start notification.
+    StartFire {
+        /// First outcome before display processing.
+        decision: ReminderDecision,
+    },
     /// Event start alarm requests only.
     StartChange {
         /// Whether to cancel the original start alarm.
@@ -290,6 +308,15 @@ impl CalendarPreview {
     /// Apply the resolved Android 2.26.43.72 checks offline.
     pub fn evaluate(&self) -> CalendarResult {
         match self {
+            Self::StartFire {
+                start_ms,
+                now_ms,
+                canceled,
+                muted,
+                archived,
+            } => CalendarResult::StartFire {
+                decision: reminder::start_fire(*start_ms, *now_ms, *canceled, *muted, *archived),
+            },
             Self::StartChange { now_ms, change } => change.start(*now_ms),
             Self::ReminderChange { enabled, change } => change.evaluate(*enabled),
             Self::ReminderSchedule {

@@ -234,3 +234,24 @@ advance reminder and reaches the start scheduler exactly at the end boundary.
 At 12001 the result changes from `schedule` to `elapsed`. **Unknown on device.**
 The preview models alarm requests only. OS acceptance, notification display and
 the outcome of submitting a past timestamp remain unverified.
+
+### Event start notifications
+
+**Confirmed in Android 2.26.43.72.** After resolving the event and chat,
+[LX/8bn.run](apk/2.26.43.72-calendar-notifications/fire.txt) checks cancellation,
+then computes `Math.abs(start_ms - now_ms)` at 0070–0096. The subtraction wraps
+as a Java long. The absolute value of the minimum long remains negative.
+[LX/8bn.<clinit>](apk/2.26.43.72-calendar-notifications/tolerance.txt) converts
+eleven minutes to milliseconds. Both exact boundaries pass. The advance
+reminder handler checks a deadline instead. Muted notifications take precedence
+over archive state at 00a8–00c6.
+
+Example stdin for `whatsapp-cli --json calendar-preview` follows.
+
+```json
+{"kind":"start_fire","start_ms":1000000,"now_ms":340000,"canceled":false,"muted":false,"archived":false}
+```
+
+This returns `continue`. One millisecond earlier returns `outside_window`.
+**Unknown on device.** Further [display processing](apk/2.26.43.72-calendar-notifications/display.txt)
+and actual notification delivery remain unverified.

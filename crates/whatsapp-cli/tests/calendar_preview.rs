@@ -286,3 +286,24 @@ fn start_alarm_decline_only_cancels_current_on_attendance_update() {
         Some("schedule"),
     );
 }
+
+#[test]
+fn start_notification_accepts_both_exact_boundaries_and_java_min_value() {
+    for (now, canceled, muted, archived, expected) in [
+        (-660001, false, true, true, "outside_window"),
+        (-660000, false, false, false, "continue"),
+        (660000, false, false, false, "continue"),
+        (660001, false, true, true, "outside_window"),
+        (660001, true, true, true, "canceled"),
+        (0, false, true, true, "muted"),
+        (0, false, false, true, "archived"),
+        (i64::MIN, false, false, false, "continue"),
+    ] {
+        assert_eq!(
+            preview(
+                json!({"kind":"start_fire","start_ms":0,"now_ms":now,"canceled":canceled,"muted":muted,"archived":archived})
+            ),
+            json!({"kind":"start_fire","decision":expected})
+        );
+    }
+}
