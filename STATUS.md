@@ -1,3 +1,5 @@
+**Status notification updates (2026-12-13, offline).** [Two independent key updates](docs/protocol/status-notifications.md#updating-an-existing-notification) retain each participant only in its previous slot when omitted. Live builder reuse is unverified.
+
 **Status notification writer (2026-12-13, offline).** [Four categories](docs/protocol/status-notifications.md#notification-writer) preserve response and original keys separately. Unknown remains receive-only. No transmission was attempted.
 
 **Quoted status updates (2026-12-13, offline).** [Existing builder support](docs/protocol/status-interactions.md#updating-a-quoted-status-answer) preserves a previous participant, optional values without replacements, context and extension bytes. Live reuse remains unverified.

@@ -51,6 +51,24 @@ The writer rejects Unknown and non-status targets in either slot.
 **Unknown.** How callers resolve each participant at runtime, reuse of
 previous notification builders, delivery routes and live acceptance.
 
+### Updating an existing notification
+
+**Confirmed, Android 2.26.43.72.** [FOp.AET](apk/2.26.43.72-status-notifications/FOp-AET-status.txt)
+0036..0048 copies DiE. The response at 0052..0066 and original at
+00c0..00d4 each go through [DBc.A0y](apk/2.26.43.72-status-quote-builder/copy.txt)
+on their own prior DiT or the default instance. The two calls to
+[EfE.A01](apk/2.26.43.72-status-quote-writer/key.txt) pass distinct
+participant inputs. For the [status address](status-interactions.md#quoted-status-writer)
+the participant setter is skipped when that input is null, preserving the
+old value in that slot. FOp replaces the category at 0142..015e.
+
+**Inferred, offline.** `reactions::update_status_notification_payload`
+accepts an existing notification from the same builder. It retains context
+and extensions, rejects duplicate known fields and limits both input and
+result to 64 KiB. Regression tests swap the two IDs and directions while
+changing one participant at a time. The prior values remain unverified
+claims. Runtime reuse and live delivery remain unknown.
+
 ## Original status row
 
 **Confirmed, Android 2.26.43.72.** [FOp.CR7](apk/2.26.43.72-status-notifications/FOp-CR7.txt)

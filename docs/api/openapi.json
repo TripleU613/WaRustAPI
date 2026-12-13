@@ -2030,6 +2030,13 @@
       "description": "Build a private question reply (106) from carrier bytes, an encoded question, resolved question target, optional participant, nonempty response text and optional signed server_id. Preserve existing ordinary quote and supplied media bytes. Write the low 32 bits of a present ID. Maximum 65536 encoded bytes. No upload, lookup or send."
     },
     {
+      "symbol": "whatsapp_api::transport::reactions::update_status_notification_payload",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Update an existing nested status notification from the same builder. Replace the category and both core keys. Each absent participant keeps the prior value in that slot. Preserve context and extension bytes. Reject ambiguous known fields and payloads above 65536 bytes. Offline only."
+    },
+    {
       "symbol": "whatsapp_api::transport::reactions::status_notification_payload",
       "x-cli": null,
       "x-transport": ["library"],

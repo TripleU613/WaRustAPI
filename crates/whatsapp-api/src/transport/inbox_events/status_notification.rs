@@ -105,6 +105,62 @@ mod tests {
     use super::*;
 
     #[test]
+    fn status_notification_update_keeps_participants_in_their_own_slots() {
+        use crate::{
+            model::{ids::ChatId, message::MessageKey},
+            transport::reactions::{
+                status_notification_payload, update_status_notification_payload,
+            },
+        };
+        let key = |id, direction| MessageKey {
+            chat: ChatId::from_jid(&Jid::parse("status@broadcast").unwrap()).unwrap(),
+            direction,
+            sender: None,
+            id: MessageId::new(id).unwrap(),
+        };
+        let first = key("FIRST", Direction::Outgoing);
+        let second = key("SECOND", Direction::Incoming);
+        let a = Jid::parse("1@lid").unwrap();
+        let b = Jid::parse("2@lid").unwrap();
+        let c = Jid::parse("3@lid").unwrap();
+        let mut previous = b"\x9a\x02\x02\x08\x01".to_vec();
+        previous.extend(
+            status_notification_payload(&first, Some(&a), &second, Some(&b), Kind::AddYours)
+                .unwrap(),
+        );
+        for (r, o, want_r, want_o) in [
+            (Some(&c), None, "3@lid", "2@lid"),
+            (None, Some(&c), "1@lid", "3@lid"),
+            (None, None, "1@lid", "2@lid"),
+        ] {
+            let update =
+                |old| update_status_notification_payload(old, &second, r, &first, o, Kind::Reshare);
+            let changed = update(&previous).unwrap();
+            assert_eq!(update(&changed).unwrap(), changed);
+            assert!(changed.starts_with(&previous[..5]));
+            let n = Envelope::decode(changed.as_slice())
+                .unwrap()
+                .notice
+                .unwrap();
+            assert_eq!(n.kind, Some(2));
+            let response = n.response.unwrap();
+            let original = n.original.unwrap();
+            assert_eq!(response.id, "SECOND");
+            assert_eq!(original.id, "FIRST");
+            assert!(!response.from_me && original.from_me);
+            assert_eq!(response.participant.as_deref(), Some(want_r));
+            assert_eq!(original.participant.as_deref(), Some(want_o));
+            for bad in [
+                &b"\x92\x06\x04\x0a\x00\x0a\x00"[..],
+                b"\x92\x06\x06\x12\x04\x10\x00\x10\x01",
+                b"\xea\x06\x00",
+            ] {
+                assert!(update(bad).is_err());
+            }
+        }
+    }
+
+    #[test]
     fn status_notification_writer_separates_both_keys_and_rejects_unknown() {
         use crate::{
             model::{ids::ChatId, message::MessageKey},

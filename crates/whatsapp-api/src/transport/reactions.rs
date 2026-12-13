@@ -113,23 +113,62 @@ fn resolved_key(
     Ok(key)
 }
 
-// Android 2.26.43.72 DiW.109, Dee.dynamicMethod and FPo.AET
-// 00bc..0162. Preserve present empty text and optional E9N type.
+fn invalid_status_builder() -> Error {
+    invalid("invalid existing status builder")
+}
+
+// Retain bytes outside the setters, including unknown extensions.
+// N counts consecutive singular fields starting at tag 1. Use zero
+// for the envelope, whose two allowed tags existing_status checks.
+// Reject duplicate singular fields instead of choosing a hidden value.
+fn retain_status_fields<const N: usize>(
+    mut raw: &[u8],
+    replaced: &[u32],
+    out: &mut Vec<u8>,
+) -> Result<()> {
+    use prost::encoding::{DecodeContext, decode_key, skip_field};
+    let mut seen = [false; N];
+    while !raw.is_empty() {
+        let start = raw;
+        let (tag, wire) = decode_key(&mut raw).map_err(|_| invalid_status_builder())?;
+        skip_field(wire, tag, &mut raw, DecodeContext::default())
+            .map_err(|_| invalid_status_builder())?;
+        if let Some(flag) = seen.get_mut(tag as usize - 1)
+            && std::mem::replace(flag, true)
+        {
+            return Err(invalid_status_builder());
+        }
+        if !replaced.contains(&tag) {
+            out.extend_from_slice(&start[..start.len() - raw.len()]);
+        }
+    }
+    Ok(())
+}
+// Both status messages admit one optional context alongside the payload.
+fn existing_status(existing: &[u8], tag: u32) -> Result<&[u8]> {
+    use super::quotes::{field, root};
+    if root(existing) != Some(tag)
+        || (crate::signal::payload_fields(existing)?.contains(&35) && field(existing, 35).is_none())
+    {
+        return Err(invalid_status_builder());
+    }
+    field(existing, tag).ok_or_else(invalid_status_builder)
+}
+// DiW.98 -> DiE.dynamicMethod. FOp.AET calls EfE.A01 with
+// F1A.A00 for each participant and F1A.A01 for each key.
 #[derive(prost::Message)]
-struct StatusQuote {
-    #[prost(int32, optional, tag = "1")]
-    kind: Option<i32>,
-    #[prost(string, optional, tag = "2")]
-    text: Option<String>,
-    #[prost(bytes = "vec", optional, tag = "3")]
-    thumbnail: Option<Vec<u8>>,
-    #[prost(message, optional, tag = "4")]
+struct StatusNotice {
+    #[prost(message, optional, tag = "1")]
+    response: Option<Key>,
+    #[prost(message, optional, tag = "2")]
     original: Option<Key>,
+    #[prost(int32, tag = "3")]
+    kind: i32,
 }
 #[derive(prost::Message)]
-struct StatusQuoteEnvelope {
-    #[prost(message, optional, tag = "109")]
-    quote: Option<StatusQuote>,
+struct StatusNoticeEnvelope {
+    #[prost(message, optional, tag = "98")]
+    notice: Option<StatusNotice>,
 }
 /// Encode a fresh Android status notification. Both keys are resolved
 /// independently by the caller. This does not select a delivery chat.
@@ -156,24 +195,8 @@ pub fn status_notification_payload(
         Kind::GroupStatusReply => 4,
         Kind::Unknown => return Err(invalid("unsupported status notification type")),
     };
-    // DiW.98 -> DiE.dynamicMethod. FOp.AET calls EfE.A01 with
-    // F1A.A00 for each participant and F1A.A01 for each key.
-    #[derive(prost::Message)]
-    struct Notice {
-        #[prost(message, optional, tag = "1")]
-        response: Option<Key>,
-        #[prost(message, optional, tag = "2")]
-        original: Option<Key>,
-        #[prost(int32, tag = "3")]
-        kind: i32,
-    }
-    #[derive(prost::Message)]
-    struct Envelope {
-        #[prost(message, optional, tag = "98")]
-        notice: Option<Notice>,
-    }
-    let envelope = Envelope {
-        notice: Some(Notice {
+    let envelope = StatusNoticeEnvelope {
+        notice: Some(StatusNotice {
             response: Some(resolved_key(response, response_participant)?),
             original: Some(resolved_key(original, original_participant)?),
             kind,
@@ -183,6 +206,69 @@ pub fn status_notification_payload(
         return Err(invalid("status notification exceeds local payload limit"));
     }
     Ok(envelope.encode_to_vec())
+}
+
+/// Update a previous notification from the same local builder. Each
+/// participant is retained unless a replacement is supplied for its key.
+/// Existing fields are claims and do not establish sender identity.
+pub fn update_status_notification_payload(
+    existing: &[u8],
+    response: &crate::model::message::MessageKey,
+    response_participant: Option<&Jid>,
+    original: &crate::model::message::MessageKey,
+    original_participant: Option<&Jid>,
+    kind: crate::model::status_notification::StatusNotificationKind,
+) -> Result<Vec<u8>> {
+    use super::quotes::field;
+    use prost::encoding::bytes::encode;
+    let old = existing_status(existing, 98)?;
+    StatusNoticeEnvelope::decode(existing).map_err(|_| invalid_status_builder())?;
+    let fresh = status_notification_payload(
+        response,
+        response_participant,
+        original,
+        original_participant,
+        kind,
+    )?;
+    let new = field(&fresh, 98).ok_or_else(invalid_status_builder)?;
+    // FOp.AET 0042..011c starts from separate DiT builders. EfE.A01
+    // sets field 4 only for a resolved participant on this status path.
+    let mut notice = Vec::new();
+    for tag in [1, 2] {
+        let mut key = field(new, tag).ok_or_else(invalid_status_builder)?.to_vec();
+        let setters = crate::signal::payload_fields(&key)?;
+        retain_status_fields::<4>(field(old, tag).unwrap_or_default(), &setters, &mut key)?;
+        encode(tag, &key, &mut notice);
+    }
+    // FOp.AET 0142..017c always replaces the category and DiW.98.
+    retain_status_fields::<3>(new, &[1, 2], &mut notice)?;
+    retain_status_fields::<3>(old, &[1, 2, 3], &mut notice)?;
+    let mut result = Vec::new();
+    retain_status_fields::<0>(existing, &[98], &mut result)?;
+    encode(98, &notice, &mut result);
+    if result.len() > 65536 {
+        return Err(invalid("status notification exceeds local payload limit"));
+    }
+    Ok(result)
+}
+
+// Android 2.26.43.72 DiW.109, Dee.dynamicMethod and FPo.AET
+// 00bc..0162. Preserve present empty text and optional E9N type.
+#[derive(prost::Message)]
+struct StatusQuote {
+    #[prost(int32, optional, tag = "1")]
+    kind: Option<i32>,
+    #[prost(string, optional, tag = "2")]
+    text: Option<String>,
+    #[prost(bytes = "vec", optional, tag = "3")]
+    thumbnail: Option<Vec<u8>>,
+    #[prost(message, optional, tag = "4")]
+    original: Option<Key>,
+}
+#[derive(prost::Message)]
+struct StatusQuoteEnvelope {
+    #[prost(message, optional, tag = "109")]
+    quote: Option<StatusQuote>,
 }
 
 /// Encode the quoted message nested inside a reply to a status answer.
@@ -229,55 +315,27 @@ pub fn update_quoted_status_payload(
     thumbnail: Option<&crate::model::message::LocationThumbnail>,
     explicit_type: bool,
 ) -> Result<Vec<u8>> {
-    use super::quotes::{field, root};
-    use prost::encoding::{DecodeContext, bytes::encode, decode_key, skip_field};
+    use super::quotes::field;
+    use prost::encoding::bytes::encode;
 
-    fn malformed() -> Error {
-        invalid("invalid existing status quote")
-    }
-    // Retain bytes outside the setters, including unknown extensions.
-    // Reject duplicate singular fields instead of choosing a hidden value.
-    fn retain(mut raw: &[u8], replaced: &[u32], out: &mut Vec<u8>) -> Result<()> {
-        let mut seen = [false; 4];
-        while !raw.is_empty() {
-            let start = raw;
-            let (tag, wire) = decode_key(&mut raw).map_err(|_| malformed())?;
-            skip_field(wire, tag, &mut raw, DecodeContext::default()).map_err(|_| malformed())?;
-            if let Some(flag) = seen.get_mut(tag as usize - 1)
-                && std::mem::replace(flag, true)
-            {
-                return Err(malformed());
-            }
-            if !replaced.contains(&tag) {
-                out.extend_from_slice(&start[..start.len() - raw.len()]);
-            }
-        }
-        Ok(())
-    }
-    // DiW.109 can share the envelope only with message context 35.
-    if root(existing) != Some(109)
-        || (crate::signal::payload_fields(existing)?.contains(&35) && field(existing, 35).is_none())
-    {
-        return Err(malformed());
-    }
-    StatusQuoteEnvelope::decode(existing).map_err(|_| malformed())?;
-    let old = field(existing, 109).ok_or_else(malformed)?;
+    let old = existing_status(existing, 109)?;
+    StatusQuoteEnvelope::decode(existing).map_err(|_| invalid_status_builder())?;
     let old_key = field(old, 4).unwrap_or_default();
     let fresh = quoted_status_payload(original, text, thumbnail, explicit_type)?;
-    let new = field(&fresh, 109).ok_or_else(malformed)?;
+    let new = field(&fresh, 109).ok_or_else(invalid_status_builder)?;
     // DBc.A0y copies the DiT builder. EfE.A01 sets fields 1..3
     // and skips 4 for status. DBe.A0v builds the result.
-    let mut key = field(new, 4).ok_or_else(malformed)?.to_vec();
-    retain(old_key, &[1, 2, 3], &mut key)?;
+    let mut key = field(new, 4).ok_or_else(invalid_status_builder)?.to_vec();
+    retain_status_fields::<4>(old_key, &[1, 2, 3], &mut key)?;
     // FPo.AET 00bc..0162 always sets text and key, conditionally
     // sets thumbnail and type, then replaces DiW.109.
     let mut answer = Vec::new();
-    retain(new, &[4], &mut answer)?;
+    retain_status_fields::<4>(new, &[4], &mut answer)?;
     let changed = crate::signal::payload_fields(new)?;
-    retain(old, &changed, &mut answer)?;
+    retain_status_fields::<4>(old, &changed, &mut answer)?;
     encode(4, &key, &mut answer);
     let mut result = Vec::new();
-    retain(existing, &[109], &mut result)?;
+    retain_status_fields::<0>(existing, &[109], &mut result)?;
     encode(109, &answer, &mut result);
     if result.len() > 65536 {
         return Err(invalid("quoted status exceeds local payload limit"));
