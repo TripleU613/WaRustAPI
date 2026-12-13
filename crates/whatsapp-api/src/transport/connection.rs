@@ -5169,6 +5169,115 @@ pub(super) mod tests {
     }
 
     #[tokio::test]
+    async fn group_content_events_compare_text_and_id_and_validate_timer_before_ack() {
+        use super::super::groups;
+        let dir = tempfile::tempdir().unwrap();
+        let path = dir.path().join("content.redb");
+        let store = open(&path);
+        let jid = Jid::parse("123456-789@g.us").unwrap();
+        let group = Node::new("group")
+            .attr("id", jid.clone())
+            .children(vec![Node::new("parent")]);
+        groups::record_info_reply(&store, &Node::new("iq").children(vec![group])).unwrap();
+        let read = |store: &ProtocolStore| groups::get(store, &jid).unwrap().unwrap();
+        let desc = |id: &str, body: &str| {
+            Node::new("description")
+                .attr("id", id)
+                .attr("t", "invalid-nested")
+                .children(vec![Node::new("body").text(body)])
+        };
+        let timer = |s: &str| Node::new("ephemeral").attr("expiration", s);
+        let mut fake = start(&store, false, None);
+        fake.activate().await;
+        (&mut fake.ready).await.unwrap();
+        for (id, event, changed, seconds, body, revision) in [
+            ("A", desc("1", "one"), true, 0, "one", Some("1")),
+            ("SAME-ID", desc("1", "two"), false, 0, "one", Some("1")),
+            ("SAME-TEXT", desc("2", "one"), false, 0, "one", Some("1")),
+            ("B", desc("2", "two"), true, 0, "two", Some("2")),
+            (
+                "BAD",
+                Node::new("description")
+                    .children(vec![Node::new("body").text("x"), Node::new("delete")]),
+                false,
+                0,
+                "two",
+                Some("2"),
+            ),
+            ("DAY", timer("86400"), true, 86400, "two", Some("2")),
+            (
+                "MISSING",
+                Node::new("ephemeral"),
+                false,
+                86400,
+                "two",
+                Some("2"),
+            ),
+            (
+                "OVERFLOW",
+                timer("2147483648"),
+                false,
+                86400,
+                "two",
+                Some("2"),
+            ),
+            ("NEGATIVE", timer("-1"), true, 0, "two", Some("2")),
+            (
+                "WEEK",
+                timer("604800").attr("trigger", "unknown"),
+                true,
+                604800,
+                "two",
+                Some("2"),
+            ),
+            (
+                "OFF",
+                Node::new("not_ephemeral").attr("expiration", "42"),
+                true,
+                0,
+                "two",
+                Some("2"),
+            ),
+            (
+                "DELETE",
+                Node::new("description")
+                    .attr("id", "3")
+                    .children(vec![Node::new("delete")]),
+                true,
+                0,
+                "",
+                None,
+            ),
+        ] {
+            let note = Node::new("notification")
+                .attr("type", "w:gp2")
+                .attr("id", id)
+                .attr("from", jid.clone())
+                .attr("participant", Jid::parse("123@s.whatsapp.net").unwrap())
+                .attr("t", "42")
+                .children(vec![event]);
+            let before = read(&store);
+            fake.deliver(note.clone()).await;
+            let (ack, written) = fake.written().await;
+            assert_eq!(ack.description, "ack");
+            let after = read(&store);
+            assert_eq!(before != after, changed, "{id}");
+            let saved = after.description.as_ref().unwrap();
+            assert_eq!(saved.body.as_deref(), Some(body), "{id}");
+            assert_eq!(saved.id.as_deref(), revision);
+            assert_eq!(saved.timestamp, 42);
+            assert_eq!(saved.participant.as_deref(), Some("123@s.whatsapp.net"));
+            assert_eq!(after.ephemeral_expiration, Some(seconds));
+            written.send(Ok(())).unwrap();
+            assert!(!groups::apply_change_notification(&store, &note).unwrap());
+        }
+        fake.stop_cleanly().await;
+        let expected = read(&store);
+        drop(store);
+        assert_eq!(read(&open(&path)), expected);
+    }
+
+    #[tokio::test]
     async fn group_join_events_order_across_restart_and_refresh() {
         use super::super::groups;
         let dir = tempfile::tempdir().unwrap();

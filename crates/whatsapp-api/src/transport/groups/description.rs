@@ -3,7 +3,7 @@ use super::{Node, Result, Server, attr_string, invalid};
 use crate::binary::NodeContent;
 use serde::{Deserialize, Serialize};
 
-/// Description from a complete group reply. The default represents 11i.A05.
+/// Description from a complete reply or notification. The default represents 11i.A05.
 #[derive(Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
 pub struct GroupDescription {
     /// UTF-8 text, including an explicit empty string. None for 11i.A05.
@@ -30,6 +30,12 @@ impl GroupDescription {
         let Some(desc) = group.child("description") else {
             return Ok(Self::default());
         };
+        Self::parse_with_metadata(desc, desc)
+    }
+
+    // 8B4.A04 reads body and ID on the description. Its second argument
+    // supplies the author and timestamp (outer node for 0w9.A09 1008).
+    pub(super) fn parse_with_metadata(desc: &Node, metadata: &Node) -> Result<Self> {
         let body = match desc.child("body") {
             Some(_) if desc.child("delete").is_some() => {
                 return Err(invalid("group description has both body and delete"));
@@ -50,14 +56,15 @@ impl GroupDescription {
         } else {
             attr_string(desc, "id")
         };
-        let timestamp = match attr_string(desc, "t") {
+        let timestamp = match attr_string(metadata, "t") {
             None => 0,
             Some(raw) => raw
                 .parse()
                 .map_err(|_| invalid("invalid group description timestamp"))?,
         };
-        let user =
-            |key| super::super::receipts::jid(desc, key).filter(|j| j.is_user_like() && !j.is_ad());
+        let user = |key| {
+            super::super::receipts::jid(metadata, key).filter(|j| j.is_user_like() && !j.is_ad())
+        };
         Ok(Self {
             body: Some(body),
             id,

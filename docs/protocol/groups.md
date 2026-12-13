@@ -3209,8 +3209,7 @@ children read by `A5V.A01`; `subject` (`102c`) carries `subject`, `s_t`, `s_o`
 `groups::apply_change_notification` (called by `listen` before the ACK) applies
 those five and [selected settings](#group-setting-notifications) to an existing `group:<jid>` snapshot: members added/removed,
 `promote` sets role `admin`, `demote` clears it, subject fields replaced. A
-group never fetched is not created from a notification. Not applied:
-description, ephemeral settings,
+group never fetched is not created from a notification. [Description and timer changes](#group-description-and-timer-notifications) require known fields. Remaining gaps include
 linked groups, `create`/`delete`, and the APK's role names beyond `admin`.
 Offline-tested only; no live change notification has been applied yet.
 
@@ -3610,7 +3609,7 @@ empty content, conflicting children, invalid signed timestamps, redacted
 errors, reopen, replacement and rollback of a malformed batch.
 
 **Unknown.** Runtime participating-group masks, unusual JID classes,
-exact replacement of all malformed byte sequences, change notifications
+exact replacement of all malformed byte sequences
 and live results remain unverified.
 
 ## Group reply field selection
@@ -3817,3 +3816,37 @@ parent repair and isolation of ordinary linked subgroups.
 
 **Unknown.** Android MobileConfig defaults, overrides and live delivery
 remain unverified. Rust records the settings without Android UI side effects.
+
+## Group description and timer notifications
+
+**Confirmed in Android 2.26.43.72.** [0w9.A09](rea/2.26.43.72-notification-sync-obligations/handler-overrides.txt)
+at 0ff8..102a passes the outer notification twice to
+[8B4.A04](apk/2.26.43.72-group-description/group-description.txt).
+It reads body and ID from the nested description. The second argument supplies
+timestamp and participant identities. At 3970..3984 and 3af6..3b0a both
+parent and ordinary paths compare the [11i.A03 body](apk/2.26.43.72-group-description/description-fields.txt).
+Only changed text reaches [0bC.A0o](apk/2.26.43.72-group-content-events/description-update.txt).
+[0wj.A0G](apk/2.26.43.72-group-content-events/description-write.txt) then
+skips replacement when A04 (ID) compares equal, including two null IDs.
+
+At 11b4..1252, `not_ephemeral` supplies zero and `ephemeral` requires
+[integer expiration](apk/2.26.43.72-group-content-events/timer-required.txt).
+Flag 0x1be5 selects the branch that also parses the
+[optional trigger](apk/2.26.43.72-group-content-events/timer-optional.txt).
+At 13f8..1442 and in [0wE.A0t](apk/2.26.43.72-group-content-events/timer-event.txt)
+negative values become zero. [7ss.A00](apk/2.26.43.72-group-content-events/timer-check.txt)
+requires an existing group and a different duration before
+[0bC.A0m](apk/2.26.43.72-group-content-events/timer-write.txt) writes 11T.A03.
+
+**Inferred Rust mapping.** Require the corresponding saved field. Use
+a settled nonzero property 7141 for the trigger branch. Missing configuration
+selects the plain duration path. Ignore invalid selected values while keeping
+the valid envelope acknowledgement path. These updates do not schedule message deletion.
+
+**Offline tested.** The receive actor checks both description comparisons,
+author and time selection, conflicting children, deletion, missing and
+overflowing expiration, negative duration, disabling, duplicates and reopen.
+Store tests exercise malformed and valid triggers with the property enabled.
+
+**Unknown.** Live behavior, native configuration defaults, author mapping
+side effects and Android system-message presentation remain unverified.

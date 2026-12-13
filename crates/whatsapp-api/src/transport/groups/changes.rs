@@ -1,7 +1,7 @@
 //! Android 2.26.43.72 0w9.A09 first-child settings changes.
 use super::{
-    GroupSettings, GroupSnapshot, GroupType, GrowthLock, HistoryShareMode, Jid, Node, Result,
-    Timestamp, key, settings::body,
+    GroupDescription, GroupSettings, GroupSnapshot, GroupType, GrowthLock, HistoryShareMode, Jid,
+    Node, Result, Timestamp, key, settings::body,
 };
 use crate::store::{Table, WriteTx};
 
@@ -156,6 +156,66 @@ impl GroupSettings {
                 if ms >= self.join_approval_timestamp_ms {
                     self.join_approval = enabled;
                     self.join_approval_timestamp_ms = ms;
+                }
+            }
+            _ => {}
+        }
+        Ok(())
+    }
+}
+
+impl GroupSnapshot {
+    pub(super) fn apply_content_event(
+        &mut self,
+        tx: &WriteTx<'_>,
+        notification: &Node,
+        event: &Node,
+    ) -> Result<()> {
+        if version(notification, "t").is_none() {
+            return Ok(());
+        }
+        match event.description.as_str() {
+            "description" => {
+                // 0w9.A09 3970 and 3af6 compare 11i.A03 (body) first.
+                // 0bC.A0o -> 0wj.A0G also requires a different A04 (ID).
+                if let Some(old) = self.description.as_ref()
+                    && let Ok(next) = GroupDescription::parse_with_metadata(event, notification)
+                    && old.body != next.body
+                    && old.id != next.id
+                {
+                    self.description = Some(next);
+                }
+            }
+            "ephemeral" | "not_ephemeral" => {
+                // 7ss.A00 requires an existing record. Both 0wE.A0t and
+                // 0w9.A09 13f8 clamp negative expirations before comparison.
+                let Some(old) = self.ephemeral_expiration else {
+                    return Ok(());
+                };
+                let next = if event.description == "not_ephemeral" {
+                    0
+                } else {
+                    // 0w9.A09 1202..1230 requires an integer expiration.
+                    // Only the 0x1be5 branch parses the optional trigger.
+                    let Some(seconds) = event
+                        .get_attr("expiration")
+                        .and_then(|v| v.as_text())
+                        .and_then(|v| v.parse::<i32>().ok())
+                    else {
+                        return Ok(());
+                    };
+                    if event
+                        .get_attr("trigger")
+                        .is_some_and(|v| v.as_text().is_none_or(|s| s.parse::<i32>().is_err()))
+                        && super::super::abprops::property_value_in_write(tx, 0x1be5)?
+                            .is_some_and(|v| v != 0)
+                    {
+                        return Ok(());
+                    }
+                    seconds.max(0)
+                };
+                if old != next {
+                    self.ephemeral_expiration = Some(next);
                 }
             }
             _ => {}

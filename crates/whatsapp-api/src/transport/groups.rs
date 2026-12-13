@@ -414,7 +414,8 @@ pub fn notification_ack(node: &Node) -> Result<Option<Node>> {
 /// fetched stays absent (group sends fetch membership fresh either way).
 /// Malformed participants are skipped; `false` means nothing was changed.
 /// APK 43.72 0w9.A09 supplies setting and moderation changes for known
-/// groups, including default-subgroup suspension updates to saved parents. Descriptions and group links remain separate.
+/// groups, including default-subgroup suspension updates to saved parents.
+/// Description and timer changes require an existing record of that field.
 /// Requires the existing notification ACK envelope to be valid before any
 /// store access. This validates locally; it does not send an ACK or capture.
 pub fn apply_change_notification(store: &ProtocolStore, node: &Node) -> Result<bool> {
@@ -477,6 +478,11 @@ pub fn apply_change_notification(store: &ProtocolStore, node: &Node) -> Result<b
                     snapshot.subject = attr_string(change, "subject");
                     snapshot.subject_time = attr_u64(change, "s_t");
                     snapshot.subject_owner = attr_string(change, "s_o");
+                }
+                "description" | "ephemeral" | "not_ephemeral" => {
+                    if snapshot.jid == group.to_string() && group.require_group_id().is_ok() {
+                        snapshot.apply_content_event(tx, node, change)?;
+                    }
                 }
                 _ => {
                     if snapshot.jid == group.to_string()
@@ -831,7 +837,7 @@ pub struct GroupSnapshot {
     /// Size in the last complete reply. May differ from current local members.
     #[serde(default)]
     pub size: Option<i32>,
-    /// Last complete ephemeral expiration, unknown for old rows and local stubs.
+    /// Latest observed ephemeral expiration, unknown for old rows and local stubs.
     #[serde(default)]
     pub ephemeral_expiration: Option<i32>,
     /// Subject.
@@ -2399,7 +2405,7 @@ mod tests {
         let id = abprops::queue(&s).unwrap();
         assert!(!apply(&child, Node::new("allow_admin_reports")));
         actions::reserve_pending(&s).unwrap();
-        let flags = ["3695", "14851"].map(|code| {
+        let flags = ["3695", "14851", "7141"].map(|code| {
             Node::new("prop")
                 .attr("config_code", code)
                 .attr("config_value", "1")
@@ -2416,6 +2422,17 @@ mod tests {
                 ]),
         )
         .unwrap();
+        let timer = |trigger: &str| {
+            Node::new("ephemeral")
+                .attr("trigger", trigger)
+                .attr("expiration", "60")
+        };
+        assert!(!apply(&child, timer("invalid")));
+        assert!(apply(&child, timer("1")));
+        assert_eq!(
+            get(&s, &child).unwrap().unwrap().ephemeral_expiration,
+            Some(60)
+        );
         assert!(apply(&child, Node::new("allow_admin_reports")));
         assert!(read(&child).allow_admin_reports);
         assert!(!read(&parent).allow_admin_reports);

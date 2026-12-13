@@ -4169,7 +4169,7 @@
           "object",
           "null"
         ],
-        "description": "Android 2.26.43.72 8B4.A04 description record. Null on legacy snapshots and invite stubs. Body and delete together, body without data or an invalid timestamp prevent replacement. See docs/protocol/groups.md#complete-group-descriptions.",
+        "description": "Android 2.26.43.72 8B4.A04 description record. Notifications update existing records when both text and ID differ, using outer timestamp and author. Null on legacy snapshots and invite stubs. Body and delete together, body without data or an invalid timestamp prevent replacement. See docs/protocol/groups.md#complete-group-descriptions.",
         "required": [
           "body",
           "id",
@@ -4256,7 +4256,7 @@
           "ephemeral_expiration": {
             "type": ["integer", "null"],
             "format": "int32",
-            "description": "Signed expiration from the first ephemeral child, zero on absence or parse failure. Unknown on old snapshots or invite stubs. This observation does not start a deletion timer."
+            "description": "Signed expiration from the first ephemeral child of a complete reply, zero on absence or parse failure. Later ephemeral events require a signed integer and clamp negative values to zero. not_ephemeral clears the duration. Unknown on old snapshots or invite stubs. This observation does not start a deletion timer."
           },
           "settings": {
             "$ref": "#/components/schemas/GroupSettings"
@@ -25567,6 +25567,14 @@
     "x-library": ["whatsapp_api::transport::groups::apply_change_notification"],
     "description": "Saved settings on an existing group accept locked, unlocked, announcement, not_announcement, growth_locked, growth_unlocked, membership_approval_mode, member_add_mode, member_link_mode, member_share_group_history_mode, no_frequently_forwarded, frequently_forwarded_ok, suspended, unsuspended, allow_admin_reports and not_allow_admin_reports as the first w:gp2 event. Suspension also updates the confirmed parent of a default subgroup in the same transaction. Admin report toggles require property 3695. The receive actor commits before ACK. Stale announcement versions, older join approval timestamps, missing settings and malformed numeric metadata leave settings unchanged. Unrecognized or absent member mode bodies clear the respective all-member flag or set history_share to unknown. Changes are visible in group list and group communities JSON. No new HTTP route.",
     "evidence": "docs/protocol/groups.md#group-setting-notifications"
+  },
+  "x-group-content-events": {
+    "x-cli": false,
+    "x-transport": true,
+    "x-live": false,
+    "x-library": ["whatsapp_api::transport::groups::apply_change_notification"],
+    "description": "The first w:gp2 event can update a known description or ephemeral_expiration before ACK. description compares body then ID. ephemeral validates trigger only with settled nonzero property 7141. not_ephemeral sets zero. Malformed selected content leaves the record intact. Inspect via group list --json.",
+    "evidence": "docs/protocol/groups.md#group-description-and-timer-notifications"
   },
   "x-group-notification-first-event-selection": {
     "x-cli": false,

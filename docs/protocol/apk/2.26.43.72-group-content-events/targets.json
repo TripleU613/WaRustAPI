@@ -1,0 +1,88 @@
+{
+  "description-update": {
+    "class": "LX/0bC;",
+    "file": "description-update.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0o",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/groups/changes.rs",
+      "crates/whatsapp-api/src/transport/groups/description.rs"
+    ]
+  },
+  "description-write": {
+    "class": "LX/0wj;",
+    "file": "description-write.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0G",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/groups/changes.rs",
+      "crates/whatsapp-api/src/transport/groups/description.rs"
+    ]
+  },
+  "timer-check": {
+    "class": "LX/7ss;",
+    "file": "timer-check.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A00",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/groups/changes.rs"
+    ]
+  },
+  "timer-event": {
+    "class": "LX/0wE;",
+    "file": "timer-event.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0t",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/groups/changes.rs"
+    ]
+  },
+  "timer-optional": {
+    "class": "LX/0Tp;",
+    "file": "timer-optional.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A05",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/groups/changes.rs"
+    ]
+  },
+  "timer-required": {
+    "class": "LX/0Tp;",
+    "file": "timer-required.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A06",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/groups/changes.rs"
+    ]
+  },
+  "timer-write": {
+    "class": "LX/0bC;",
+    "file": "timer-write.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0m",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/groups/changes.rs"
+    ]
+  }
+}

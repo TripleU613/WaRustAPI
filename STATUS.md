@@ -1,3 +1,5 @@
+**Group description and timer changes (2026-12-13, offline).** Existing group records accept description edits, deletions and disappearing-message duration updates before acknowledgement. Message deletion scheduling remains separate. [Android comparisons and tests](docs/protocol/groups.md#group-description-and-timer-notifications)
+
 **Group moderation (2026-12-13, offline).** Receive tracks forwarding restrictions, suspension and gated admin-report changes. A default subgroup also updates its confirmed parent atomically. [APK branches and configuration limits](docs/protocol/groups.md#group-moderation-notifications)
 
 **Group member permissions (2026-12-13, offline).** Receive updates member-add, member-link and history-sharing modes on existing group settings. [Android evidence and tests](docs/protocol/groups.md#group-member-mode-notifications)

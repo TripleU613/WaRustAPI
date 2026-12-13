@@ -1,0 +1,31 @@
+# APK-derived structural disassembly: LX/7ss;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A00(ZLI) flags=0x11 registers=5
+  # full signature: LX/7ss;->A00(LX/1bc;I)Z
+  0000..0002 op=12 const/4 v1, #0x0
+  0002..0008 op=71 invoke-static {v3, v1}, LX/00l;->A09(Ljava/lang/Object;I)V
+  0008..000c op=54 iget-object v0, v2, LX/7ss;->A00:LX/05a;
+  000c..0012 op=71 invoke-static {v0}, LX/2LB;->A0Z(LX/05a;)LX/0bD;
+  0012..0014 op=0c move-result-object v0
+  0014..001a op=6e invoke-virtual {v0, v3}, LX/0bD;->A0B(LX/0DY;)LX/0wj;
+  001a..001c op=0c move-result-object v0
+  001c..0020 op=38 if-eqz v0, +0x13
+  0020..0026 op=6e invoke-virtual {v0}, LX/0wj;->A05()LX/11k;
+  0026..0028 op=0c move-result-object v0
+  0028..002c op=54 iget-object v0, v0, LX/11k;->A00:LX/11T;
+  002c..0030 op=52 iget v0, v0, LX/11T;->A03:I
+  0030..0034 op=32 if-eq v0, v4, +0xc
+  0034..0038 op=1a const-string v0, "groupmgr/onGroupEphemeralChanged/changed"
+  0038..003e op=71 invoke-static {v0}, Lcom/whatsapp/infra/logging/Log;->i(Ljava/lang/String;)V
+  003e..0040 op=12 const/4 v0, #0x1
+  0040..0042 op=0f return v0
+  0042..0046 op=1a const-string v0, "groupmgr/onGroupEphemeralChanged/new group"
+  0046..0048 op=28 goto +0x3
+  0048..004c op=1a const-string v0, "groupmgr/onGroupEphemeralChanged/did not change"
+  004c..0052 op=71 invoke-static {v0}, Lcom/whatsapp/infra/logging/Log;->i(Ljava/lang/String;)V
+  0052..0054 op=0f return v1
+  # exception table: 0 try range(s)
+.end method
