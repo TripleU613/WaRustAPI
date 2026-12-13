@@ -33,8 +33,7 @@ With a stanza ID, projection produces the media content and the shared
 of our login identities means our outgoing message; otherwise the participant
 is the quoted author (often a third member in a group), falling back to the
 stanza sender when absent or unparseable. An unrepresentable stanza ID leaves
-the event opaque. The quote is a reference only: the quoted body is not
-stored, verified against a saved parent, or fetched.
+the event opaque. The quote is a reference with optional [call metadata](call-log.md#media-call-quotes). No quoted attachment is fetched or verified against a saved parent.
 
 Own-device synchronized media uses the same projection key as its text path
 for attribution and the original record key for sealing the media reference.

@@ -100,4 +100,28 @@ quotes, unrelated prior rows, mixed and truncated payloads, and loading
 older events without the new field.
 
 **Unknown.** Live rendering, complete sender attribution for own group
-quotes, nested status and media paths, and durable Android history parity.
+quotes, nested status paths, and durable Android history parity.
+
+## Media call quotes
+
+**Confirmed.** The [2.26.37.71 media descriptors](quoted-media.md#evidence-reused)
+place context at field 17. In Android 2.26.43.72
+[F2g.A05](apk/2.26.43.72-call-context/parse.txt) at 2330–2346 reads
+the embedded message and target ID from the shared context. The
+[quoted branch](#quoted-call-reconciliation) receives the target key.
+See [question wrappers](questions.md) for the outer media roles.
+
+**Inferred Rust mapping.** After ordinary attachment admission, inspect
+only the unique outer context. Require one field 1 matching the resolved
+quote ID and one field 3 containing an independently valid call log.
+The same checks apply to text. The existing quote reference supplies chat,
+author and direction. The original attachment stays on the reply.
+A malformed embedded call adds no call metadata. The optional
+`quoted_call` is a sender claim. `events --quoted-calls` reconciles it
+without fetching attachments, acknowledging events or writing history.
+Spoilers expose no separate call snapshot.
+
+**Offline tests.** Reopen the encrypted journal and inspect direct and
+group image replies, third-party attribution, own direction, wrapped
+questions and replies, concealed images, truncated calls and missing IDs.
+**Unknown.** Native rendering, live media traffic and complete wrapper parity.

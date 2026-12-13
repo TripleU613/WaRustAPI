@@ -1192,15 +1192,6 @@ fn project(
             return unsupported();
         }
     }
-    // F2g.A05 builds a separate isQuotedMessage context. Only expose
-    // a complete, unambiguous embedded call log on a supported reply.
-    let quoted_call = nested_quote.as_deref().and_then(|raw| {
-        let fields = crate::signal::direct::payload_fields(raw).ok()?;
-        match call_log::decode(raw, &fields)? {
-            MessageContent::CallLog(log) => Some(log),
-            _ => None,
-        }
-    });
     let quoted_status = nested_quote
         .as_deref()
         .and_then(|q| status_quote::decode(q, Some(sender.contact.jid())));
@@ -1211,6 +1202,20 @@ fn project(
     } else {
         context::outer(payload, &content)
     };
+    // F2g.A05 2330..23c4: DiB.1 identifies the target of DiB.3.
+    // Require a unique context and matching ID before inspecting the body.
+    let quoted_call = outer.and_then(|ctx| {
+        let target = content.call_quote_target()?;
+        if context::field(ctx, 1)? != target.key.id.as_str().as_bytes() {
+            return None;
+        }
+        let raw = context::field(ctx, 3)?;
+        let fields = crate::signal::direct::payload_fields(raw).ok()?;
+        match call_log::decode(raw, &fields)? {
+            MessageContent::CallLog(log) => Some(log),
+            _ => None,
+        }
+    });
     let status_context = if matches!(&chat,ChatId::Broadcast(b) if b.is_status()) {
         outer.and_then(status_context::decode)
     } else {

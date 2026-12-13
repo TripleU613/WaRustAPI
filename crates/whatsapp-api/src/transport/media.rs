@@ -3939,7 +3939,7 @@ mod tests {
         }
         // BWx contextInfo=17 with stanzaId=1, optional participant=2 and a
         // quotedMessage=3 conversation, appended to an ordinary image.
-        let image = |stanza: Option<&str>, participant: Option<&str>| {
+        let with_body = |stanza: Option<&str>, participant: Option<&str>, body: &[u8]| {
             let mut context = Vec::new();
             if let Some(stanza) = stanza {
                 prost::encoding::string::encode(1, &stanza.to_owned(), &mut context);
@@ -3947,7 +3947,7 @@ mod tests {
             if let Some(participant) = participant {
                 prost::encoding::string::encode(2, &participant.to_owned(), &mut context);
             }
-            prost::encoding::bytes::encode(3, &b"\x0a\x02hi".to_vec(), &mut context);
+            prost::encoding::bytes::encode(3, &body.to_vec(), &mut context);
             let mut nested = Image {
                 url: "https://mmg.whatsapp.net/fixture".into(),
                 mime: "image/png".into(),
@@ -3961,6 +3961,8 @@ mod tests {
             prost::encoding::bytes::encode(17, &context, &mut nested);
             RawImage { image: nested }.encode_to_vec()
         };
+        let image = |id, author| with_body(id, author, b"\x0a\x02hi");
+        let call = b"\xaa\x04\x06\x08\x01\x10\x03\x20\x02";
         let direct = |id: &str| {
             Node::new("message")
                 .attr("from", "15555550100@s.whatsapp.net")
@@ -3999,6 +4001,30 @@ mod tests {
                     "ORIG3",
                 )),
             ),
+            (
+                direct("Q6"),
+                with_body(Some("CALL1"), Some("15555550999@s.whatsapp.net"), call),
+                Some((Direction::Outgoing, None, "CALL1")),
+            ),
+            (
+                group("Q7"),
+                with_body(Some("CALL2"), Some("15555550103@s.whatsapp.net"), call),
+                Some((
+                    Direction::Incoming,
+                    Some("15555550103@s.whatsapp.net"),
+                    "CALL2",
+                )),
+            ),
+            (
+                direct("Q8"),
+                with_body(Some("BAD"), None, &call[..5]),
+                Some((
+                    Direction::Incoming,
+                    Some("15555550100@s.whatsapp.net"),
+                    "BAD",
+                )),
+            ),
+            (direct("Q9"), with_body(None, None, call), None),
             // quotedMessage without stanzaId names no target: opaque.
             (direct("Q4"), image(None, None), None),
             // An unrepresentable stanza ID stays opaque too.
@@ -4019,10 +4045,52 @@ mod tests {
                 })
                 .unwrap();
         }
+        let wrapped = [101, 106, 118];
+        for tag in wrapped {
+            let id = format!("WRAP{tag}");
+            let node = direct(&id);
+            let key = format!("received:quoted:{id}");
+            let payload = nested(tag, &nested(1, &with_body(Some("CALL3"), None, call)));
+            store
+                .write(|tx| {
+                    tx.put_json(
+                        Table::Checkpoints,
+                        key.as_bytes(),
+                        1,
+                        &serde_json::json!({"status":"decrypted", "protobuf":payload}),
+                    )?;
+                    super::super::inbox_events::publish(tx, key.as_bytes(), &node, &payload)
+                })
+                .unwrap();
+        }
+        drop(store);
+        let store = ProtocolStore::open(OpenOptions {
+            path: dir.path().join("quoted-media.redb"),
+            account_id: AccountId::new("test").unwrap(),
+            key_source: std::sync::Arc::new(StaticKeySource::new(MasterKey::from_bytes([4; 32]))),
+            create: false,
+        })
+        .unwrap();
         let events = store
-            .read_events(&ConsumerId::new("test").unwrap(), EventCursor::START, 10)
+            .read_events(&ConsumerId::new("test").unwrap(), EventCursor::START, 20)
             .unwrap();
-        assert_eq!(events.events.len(), cases.len());
+        assert_eq!(events.events.len(), cases.len() + wrapped.len());
+        for (tag, event) in wrapped.into_iter().zip(&events.events[cases.len()..]) {
+            let SyncEvent::NewMessage(m) = &event.event else {
+                panic!("missing wrapper {tag}")
+            };
+            let row = crate::model::call_log::CallHistoryRow::reconcile(m, None);
+            if tag == 118 {
+                assert!(matches!(m.content, MessageContent::Spoiler(_)));
+                assert!(m.quoted_call.is_none() && row.is_none());
+            } else {
+                assert!(matches!(
+                    m.content,
+                    MessageContent::MediaQuestion(_) | MessageContent::MediaQuestionReply(_)
+                ));
+                assert_eq!(row.unwrap().key.call_id, "call:CALL3");
+            }
+        }
         for (event, (_, _, expected)) in events.events.iter().zip(&cases) {
             match expected {
                 None => assert!(matches!(event.event, SyncEvent::UnsupportedMessage(_))),
@@ -4043,6 +4111,20 @@ mod tests {
                         quoted.key.sender.as_ref().map(|s| s.to_jid().to_string()),
                         sender.map(str::to_owned)
                     );
+                    let snapshot = crate::model::call_log::CallHistoryRow::reconcile(message, None);
+                    if id.starts_with("CALL") {
+                        let row = snapshot.unwrap();
+                        assert_eq!(row.key.call_id, format!("call:{id}"));
+                        assert_eq!(row.key.from_me, *direction == Direction::Outgoing);
+                        assert_eq!(row.key.user, sender.unwrap_or("15555550100@s.whatsapp.net"));
+                        assert_eq!(
+                            (row.result, row.video, row.timestamp_ms),
+                            (4, true, Some(0))
+                        );
+                        assert_eq!(row.group.is_some(), *id == "CALL2");
+                    } else {
+                        assert!(snapshot.is_none() && message.quoted_call.is_none());
+                    }
                     assert_eq!(quoted.key.chat, message.key.chat);
                 }
             }

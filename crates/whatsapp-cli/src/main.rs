@@ -962,7 +962,7 @@ enum Cmd {
         /// Inspect private Android call history candidates in the next batch without acknowledging it.
         #[arg(long, conflicts_with_all = ["summary", "ack"])]
         call_history: bool,
-        /// Inspect private call snapshots embedded in text replies without acknowledging events.
+        /// Inspect private call snapshots embedded in text or media replies without acknowledging events.
         #[arg(long, conflicts_with_all = ["summary", "ack", "call_history"])]
         quoted_calls: bool,
         /// Print event kinds only, without message content or identifiers.
