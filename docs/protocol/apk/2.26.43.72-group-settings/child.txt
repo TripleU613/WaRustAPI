@@ -1,0 +1,23 @@
+# APK-derived structural disassembly: LX/0Tp;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A0F(LL) flags=0x1 registers=8
+  # full signature: LX/0Tp;->A0F(Ljava/lang/String;)LX/0Tp;
+  0000..0004 op=54 iget-object v5, v6, LX/0Tp;->A02:[LX/0Tp;
+  0004..0006 op=12 const/4 v4, #0x0
+  0006..000a op=38 if-eqz v5, +0x14
+  000a..000c op=21 array-length v3, v5
+  000c..000e op=12 const/4 v2, #0x0
+  000e..0012 op=35 if-ge v2, v3, +0x10
+  0012..0016 op=46 aget-object v1, v5, v2
+  0016..001a op=54 iget-object v0, v1, LX/0Tp;->A00:Ljava/lang/String;
+  001a..0020 op=71 invoke-static {v7, v0}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
+  0020..0022 op=0a move-result v0
+  0022..0026 op=38 if-eqz v0, +0x3
+  0026..0028 op=11 return-object v1
+  0028..002c op=d8 add-int/lit8 v2, v2, #0x1
+  002c..002e op=28 goto -0xf
+  002e..0030 op=11 return-object v4
+.end method

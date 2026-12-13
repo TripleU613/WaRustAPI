@@ -4007,6 +4007,117 @@
         },
         "description": "Address book contact with WhatsApp verification status"
       },
+      "GroupSettings": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "description": "Last complete reply settings from Android 2.26.43.72 8B4.A0C. Null for old records or local stubs. These flags do not determine current member privileges. See docs/protocol/groups.md#complete-group-settings.",
+        "required": [
+          "locked",
+          "announcement",
+          "incognito",
+          "no_frequently_forwarded",
+          "suspended",
+          "support",
+          "allow_admin_reports",
+          "allow_non_admin_sub_group_creation",
+          "group_history",
+          "auto_add_disabled",
+          "hidden_group",
+          "capi",
+          "limit_sharing_enabled",
+          "limit_companion_sharing_enabled",
+          "all_member_add",
+          "all_member_link",
+          "join_approval",
+          "default_join_approval",
+          "history_share"
+        ],
+        "properties": {
+          "locked": {
+            "type": "boolean",
+            "description": "Presence of the locked child."
+          },
+          "announcement": {
+            "type": "boolean",
+            "description": "Presence of the announcement child."
+          },
+          "incognito": {
+            "type": "boolean",
+            "description": "Presence of the incognito child."
+          },
+          "no_frequently_forwarded": {
+            "type": "boolean",
+            "description": "Presence of the no_frequently_forwarded child."
+          },
+          "suspended": {
+            "type": "boolean",
+            "description": "Presence of the suspended child."
+          },
+          "support": {
+            "type": "boolean",
+            "description": "Presence of the support child."
+          },
+          "allow_admin_reports": {
+            "type": "boolean",
+            "description": "Presence of the allow_admin_reports child."
+          },
+          "allow_non_admin_sub_group_creation": {
+            "type": "boolean",
+            "description": "Presence of the allow_non_admin_sub_group_creation child."
+          },
+          "group_history": {
+            "type": "boolean",
+            "description": "Presence of the group_history child."
+          },
+          "auto_add_disabled": {
+            "type": "boolean",
+            "description": "Presence of the auto_add_disabled child."
+          },
+          "hidden_group": {
+            "type": "boolean",
+            "description": "Presence of the hidden_group child."
+          },
+          "capi": {
+            "type": "boolean",
+            "description": "Presence of the capi child."
+          },
+          "limit_sharing_enabled": {
+            "type": "boolean",
+            "description": "Presence of the limit_sharing_enabled child."
+          },
+          "limit_companion_sharing_enabled": {
+            "type": "boolean",
+            "description": "Exact true text in limit_companion_sharing_enabled."
+          },
+          "all_member_add": {
+            "type": "boolean",
+            "description": "Exact all_member_add in member_add_mode."
+          },
+          "all_member_link": {
+            "type": "boolean",
+            "description": "Exact all_member_link in member_link_mode."
+          },
+          "join_approval": {
+            "type": "boolean",
+            "description": "Group join approval state is on."
+          },
+          "default_join_approval": {
+            "type": "boolean",
+            "description": "Parent default membership approval is request_required."
+          },
+          "history_share": {
+            "type": "string",
+            "enum": [
+              "unknown",
+              "admin",
+              "all_members"
+            ],
+            "description": "Android 837.A01 returns 0 for missing or unknown, 1 for admin_share and 2 for both all-member spellings."
+          }
+        }
+      },
       "Group": {
         "type": "object",
         "required": [
@@ -4038,6 +4149,9 @@
               null
             ],
             "description": "Complete-reply child classification in APK 37.71 ADs.A01 precedence order. Historical rows/local stubs are null, not inferred ordinary."
+          },
+          "settings": {
+            "$ref": "#/components/schemas/GroupSettings"
           },
           "linked_parent": {
             "type": [
@@ -14711,7 +14825,7 @@
         "x-library": [
           "whatsapp_api::transport::groups::communities"
         ],
-        "description": "Read saved snapshots without ingesting actions, querying groups or starting a session. Default output gives counts. --json includes group JIDs in lexical order and omits members, subjects and invites. Only explicitly classified parents receive children. Historical rows count as unclassified. Invalid stored group identities fail the read. No HTTP handler. See docs/protocol/groups.md#saved-community-links.",
+        "description": "Read saved snapshots without ingesting actions, querying groups or starting a session. Default output gives counts. --json includes group JIDs and last complete settings in lexical JID order and omits members, subjects and invites. Only explicitly classified parents receive children. Historical rows count as unclassified. Invalid stored group identities fail the read. No HTTP handler. See docs/protocol/groups.md#saved-community-links.",
         "parameters": [
           {
             "$ref": "#/components/parameters/Profile"
@@ -14748,7 +14862,8 @@
                         "type": "object",
                         "required": [
                           "jid",
-                          "children"
+                          "children",
+                          "settings"
                         ],
                         "properties": {
                           "jid": {
@@ -14760,7 +14875,8 @@
                               "type": "object",
                               "required": [
                                 "jid",
-                                "group_type"
+                                "group_type",
+                                "settings"
                               ],
                               "properties": {
                                 "jid": {
@@ -14773,9 +14889,15 @@
                                     "default_subgroup",
                                     "general_chat"
                                   ]
+                                },
+                                "settings": {
+                                  "$ref": "#/components/schemas/GroupSettings"
                                 }
                               }
                             }
+                          },
+                          "settings": {
+                            "$ref": "#/components/schemas/GroupSettings"
                           }
                         }
                       }
@@ -14794,7 +14916,8 @@
                             "type": "object",
                             "required": [
                               "jid",
-                              "group_type"
+                              "group_type",
+                              "settings"
                             ],
                             "properties": {
                               "jid": {
@@ -14807,6 +14930,9 @@
                                   "default_subgroup",
                                   "general_chat"
                                 ]
+                              },
+                              "settings": {
+                                "$ref": "#/components/schemas/GroupSettings"
                               }
                             }
                           },

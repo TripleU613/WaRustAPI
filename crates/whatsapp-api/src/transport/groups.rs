@@ -15,9 +15,11 @@ use crate::{
 };
 use serde::{Deserialize, Serialize};
 mod community;
+mod settings;
 pub use community::{
     Community, CommunityChild, CommunityIndex, LinkIssue, UnresolvedLink, communities,
 };
+pub use settings::{GroupSettings, HistoryShareMode};
 
 const XMLNS: &str = "w:g2";
 const INGESTED_PREFIX: &str = "groups-ingested:";
@@ -798,6 +800,9 @@ pub struct GroupSnapshot {
     /// Typed group JID from `linked_parent@jid`; null if absent or unsupported.
     #[serde(default)]
     pub linked_parent: Option<String>,
+    /// Last complete reply settings, unknown on legacy rows or invite stubs.
+    #[serde(default)]
+    pub settings: Option<GroupSettings>,
     /// Subject.
     pub subject: Option<String>,
     /// Subject change time (`s_t`, seconds).
@@ -904,6 +909,7 @@ pub fn parse_group(node: &Node) -> Option<GroupSnapshot> {
     Some(GroupSnapshot {
         jid,
         group_type: Some(group_type(node)),
+        settings: Some(GroupSettings::parse(node)),
         // APK 37.71 ADs.A03 0000..002a reads linked_parent child and typed
         // group jid. An unsupported/missing identity stays absent; type is
         // independently determined by child presence, not valid parent data.
@@ -1101,6 +1107,7 @@ fn apply_reply_in(
                 jid: group.clone(),
                 group_type: None,
                 linked_parent: None,
+                settings: None,
                 subject: None,
                 subject_time: None,
                 subject_owner: None,
@@ -1747,6 +1754,7 @@ mod tests {
             jid: group.into(),
             group_type: None,
             linked_parent: None,
+            settings: None,
             subject: Some("old".into()),
             subject_time: None,
             subject_owner: None,
@@ -2554,6 +2562,8 @@ mod tests {
                 .attr("id", jid.clone())
                 .attr("subject", "Example")
                 .children(vec![
+                    Node::new("announcement").text("false"),
+                    Node::new("locked"),
                     Node::new("general_chat"),
                     Node::new("linked_parent").attr("jid", "120363000000000002@g.us"),
                 ]),
@@ -2563,9 +2573,11 @@ mod tests {
         let mut old = serde_json::to_value(&current).unwrap();
         old.as_object_mut().unwrap().remove("group_type");
         old.as_object_mut().unwrap().remove("linked_parent");
+        old.as_object_mut().unwrap().remove("settings");
         let historical: GroupSnapshot = serde_json::from_value(old.clone()).unwrap();
         assert_eq!(historical.group_type, None);
         assert_eq!(historical.linked_parent, None);
+        assert_eq!(historical.settings, None);
         let old_jid = "120363000000000003@g.us";
         old["jid"] = serde_json::json!(old_jid);
         s.write(|tx| tx.put_json(Table::Checkpoints, key(old_jid).as_bytes(), 1, &old))
@@ -2579,9 +2591,36 @@ mod tests {
         })
         .unwrap();
         assert_eq!(get(&s, &jid).unwrap(), Some(current));
+        let index = communities(&s).unwrap();
+        let flags = index.unresolved[0].child.settings.unwrap();
+        assert!(flags.announcement && flags.locked);
+        let truncated = Node::new("iq").children(vec![
+            Node::new("group")
+                .attr("id", jid.clone())
+                .attr("truncated", "true"),
+        ]);
+        assert!(record_info_reply(&s, &truncated).is_err());
+        assert_eq!(get(&s, &jid).unwrap().unwrap().settings, Some(flags));
+        let replacement = Node::new("iq").children(vec![
+            Node::new("group")
+                .attr("id", jid.clone())
+                .attr("subject", "Example")
+                .children(vec![
+                    Node::new("general_chat"),
+                    Node::new("linked_parent").attr("jid", "120363000000000002@g.us"),
+                ]),
+        ]);
+        let head = s.journal_head().unwrap();
+        assert!(record_info_reply(&s, &replacement).unwrap());
+        assert_eq!(s.journal_head().unwrap(), head);
+        assert_eq!(
+            get(&s, &jid).unwrap().unwrap().settings,
+            Some(GroupSettings::default())
+        );
         let historical = get(&s, &Jid::parse(old_jid).unwrap()).unwrap().unwrap();
         assert_eq!(historical.group_type, None);
         assert_eq!(historical.linked_parent, None);
+        assert_eq!(historical.settings, None);
     }
 
     #[test]

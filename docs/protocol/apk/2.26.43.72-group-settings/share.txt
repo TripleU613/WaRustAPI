@@ -1,0 +1,31 @@
+# APK-derived structural disassembly: LX/837;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A01(IL) flags=0x19 registers=3
+  # full signature: LX/837;->A01(Ljava/lang/String;)I
+  0000..0004 op=38 if-eqz v2, +0x1e
+  0004..000a op=6e invoke-virtual {v2}, Ljava/lang/String;->hashCode()I
+  000a..000c op=0a move-result v1
+  000c..0012 op=14 const v0, #0xa39ad303
+  0012..0016 op=32 if-eq v1, v0, +0x1f
+  0016..001c op=14 const v0, #0xf765beef
+  001c..0020 op=32 if-eq v1, v0, +0x12
+  0020..0026 op=14 const v0, #0x2a5abfd8
+  0026..002a op=33 if-ne v1, v0, +0xb
+  002a..002e op=1a const-string v0, "all_member_share"
+  002e..0034 op=6e invoke-virtual {v2, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+  0034..0036 op=0a move-result v0
+  0036..0038 op=12 const/4 v1, #0x2
+  0038..003c op=39 if-nez v0, +0x3
+  003c..003e op=12 const/4 v1, #0x0
+  003e..0040 op=0f return v1
+  0040..0044 op=1a const-string v0, "admin_share"
+  0044..004a op=6e invoke-virtual {v2, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+  004a..004c op=0a move-result v0
+  004c..004e op=12 const/4 v1, #0x1
+  004e..0050 op=28 goto -0xb
+  0050..0054 op=1a const-string v0, "all_member_share_toggle_on"
+  0054..0056 op=28 goto -0x13
+.end method

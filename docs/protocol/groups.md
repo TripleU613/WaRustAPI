@@ -3527,3 +3527,48 @@ reopening, moving a child and refusal of a mismatched key.
 **Unknown.** Local records can be incomplete or stale. This join does not
 establish current membership, announcement privileges or server ordering.
 Community creation and changes to group links remain unimplemented.
+
+## Complete group settings
+
+**Confirmed in Android 2.26.43.72.** [8B4.A0C](apk/2.26.43.72-group-settings/reply.txt)
+takes a size-only path at 002e..0078 for truncated replies. The complete
+path constructs 87m at 0322. At 0286..0296 it uses [A01](apk/2.26.43.72-group-settings/kind.txt)
+and [A03](apk/2.26.43.72-group-settings/parent.txt) for the classification
+and parent address, consistent with the earlier 2.26.37.71 trace.
+
+* At 0130..019c and 0208..0244 the 13 presence checks use
+  [6ok.A1a](apk/2.26.43.72-group-settings/presence.txt) and
+  [0Tp.A0F](apk/2.26.43.72-group-settings/child.txt). The first matching
+  child suffices even with false text. This covers locked, announcement,
+  incognito, no_frequently_forwarded, suspended, support, allow_admin_reports,
+  allow_non_admin_sub_group_creation, group_history, auto_add_disabled,
+  hidden_group, capi and limit_sharing_enabled.
+* [8B4.A0A](apk/2.26.43.72-group-settings/join.txt) checks group_join
+  under membership_approval_mode for state equal to on.
+  [8B4.A0B](apk/2.26.43.72-group-settings/default.txt) checks a parent's
+  [default_membership_approval_mode attribute](apk/2.26.43.72-group-settings/attribute.txt)
+  for request_required. These decisions are independent.
+* At 0244..0274 and 02a6..02ee the parser reads [child bodies](apk/2.26.43.72-group-settings/text.txt).
+  Only [lowercase true](apk/2.26.43.72-group-settings/boolean.txt) enables
+  limit_companion_sharing_enabled. Member add and link modes compare exactly
+  with all_member_add and all_member_link. Missing children default to false
+  at 0336..0346.
+* [8B4.A02](apk/2.26.43.72-group-settings/history.txt) delegates the history
+  mode to [837.A01](apk/2.26.43.72-group-settings/share.txt). admin_share
+  maps to 1, all_member_share and all_member_share_toggle_on to 2, and
+  absent or unknown values to 0.
+
+**Inferred Rust mapping.** `group list --json` exposes these observations
+as settings. `group communities --json` includes them on each parent and
+child, including unresolved children. A historical row or invite stub lacks
+the entire object. A fresh complete reply replaces it, including explicit
+false results for absent flags. A settings-only refresh emits no membership
+or subject event.
+
+**Offline tested.** Synthetic replies cover misleading attributes, duplicate
+children, byte and text modes, historical rows, reopening, truncated refusal
+and clearing previously present flags.
+
+**Unknown.** Settings can go stale between complete replies. Notification
+updates, runtime role checks, administrative changes and live behavior
+remain unverified.

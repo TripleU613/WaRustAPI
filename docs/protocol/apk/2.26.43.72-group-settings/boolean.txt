@@ -1,0 +1,27 @@
+# APK-derived structural disassembly: LX/0Cf;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A0Q(LL) flags=0x19 registers=3
+  # full signature: LX/0Cf;->A0Q(Ljava/lang/String;)Ljava/lang/Boolean;
+  0000..0002 op=12 const/4 v1, #0x0
+  0002..0008 op=71 invoke-static {v2, v1}, LX/00l;->A09(Ljava/lang/Object;I)V
+  0008..000e op=1b const-string/jumbo v0, "true"
+  000e..0014 op=6e invoke-virtual {v2, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+  0014..0016 op=0a move-result v0
+  0016..001a op=38 if-eqz v0, +0x8
+  001a..001c op=12 const/4 v0, #0x1
+  001c..0022 op=71 invoke-static {v0}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
+  0022..0024 op=0c move-result-object v0
+  0024..0026 op=11 return-object v0
+  0026..002a op=1a const-string v0, "false"
+  002a..0030 op=6e invoke-virtual {v2, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+  0030..0032 op=0a move-result v0
+  0032..0036 op=38 if-eqz v0, +0x7
+  0036..003c op=71 invoke-static {v1}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
+  003c..003e op=0c move-result-object v0
+  003e..0040 op=11 return-object v0
+  0040..0042 op=12 const/4 v0, #0x0
+  0042..0044 op=11 return-object v0
+.end method

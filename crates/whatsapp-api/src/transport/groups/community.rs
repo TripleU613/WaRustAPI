@@ -1,5 +1,5 @@
 //! Local projection of complete Android group replies.
-use super::{GroupType, Jid, ProtocolStore, Result, invalid, key};
+use super::{GroupSettings, GroupType, Jid, ProtocolStore, Result, invalid, key};
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeMap;
 
@@ -19,6 +19,8 @@ pub struct CommunityIndex {
 pub struct Community {
     /// Parent group JID.
     pub jid: String,
+    /// Last complete reply settings when retained.
+    pub settings: Option<GroupSettings>,
     /// Subgroups in JID order, without member data or invite codes.
     pub children: Vec<CommunityChild>,
 }
@@ -28,6 +30,8 @@ pub struct Community {
 pub struct CommunityChild {
     /// Subgroup JID.
     pub jid: String,
+    /// Last complete reply settings when retained.
+    pub settings: Option<GroupSettings>,
     /// Linked, default or general chat.
     pub group_type: GroupType,
 }
@@ -63,6 +67,7 @@ pub enum LinkIssue {
 struct Row {
     jid: String,
     group_type: Option<GroupType>,
+    settings: Option<GroupSettings>,
     linked_parent: Option<String>,
 }
 
@@ -79,7 +84,7 @@ pub fn communities(store: &ProtocolStore) -> Result<CommunityIndex> {
             if k != key(&row.jid).as_bytes() || !valid(&row.jid) {
                 return Err(invalid("invalid saved community identity"));
             }
-            rows.insert(row.jid, (row.group_type, row.linked_parent));
+            rows.insert(row.jid.clone(), row);
             Ok(rows)
         })?;
         let mut parents = BTreeMap::new();
@@ -87,13 +92,14 @@ pub fn communities(store: &ProtocolStore) -> Result<CommunityIndex> {
         let mut unclassified = 0;
         // APK 2.26.37.71 ADs.A01 classifies first. A03 extracts the link
         // independently. A parent with a stray linked_parent remains a root.
-        for (jid, (kind, _)) in &rows {
-            match kind {
+        for (jid, row) in &rows {
+            match row.group_type {
                 Some(GroupType::Parent) => {
                     parents.insert(
                         jid.clone(),
                         Community {
                             jid: jid.clone(),
+                            settings: row.settings,
                             children: Vec::new(),
                         },
                     );
@@ -102,20 +108,21 @@ pub fn communities(store: &ProtocolStore) -> Result<CommunityIndex> {
                 _ => {}
             }
         }
-        for (jid, (kind, link)) in &rows {
+        for (jid, row) in &rows {
             let Some(
                 group_type @ (GroupType::LinkedSubgroup
                 | GroupType::DefaultSubgroup
                 | GroupType::GeneralChat),
-            ) = *kind
+            ) = row.group_type
             else {
                 continue;
             };
             let child = CommunityChild {
                 jid: jid.clone(),
+                settings: row.settings,
                 group_type,
             };
-            let linked_parent = link.as_ref().filter(|s| valid(s));
+            let linked_parent = row.linked_parent.as_ref().filter(|s| valid(s));
             let reason = match linked_parent {
                 None => LinkIssue::MissingAddress,
                 Some(id) if id == jid => LinkIssue::SelfLink,
@@ -126,7 +133,9 @@ pub fn communities(store: &ProtocolStore) -> Result<CommunityIndex> {
                     }
                     match rows.get(id) {
                         None => LinkIssue::MissingSnapshot,
-                        Some((None, _)) => LinkIssue::UnclassifiedParent,
+                        Some(parent) if parent.group_type.is_none() => {
+                            LinkIssue::UnclassifiedParent
+                        }
                         Some(_) => LinkIssue::NotParent,
                     }
                 }

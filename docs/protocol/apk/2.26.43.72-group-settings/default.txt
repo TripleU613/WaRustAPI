@@ -1,0 +1,26 @@
+# APK-derived structural disassembly: LX/8B4;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A0B(IL) flags=0x11 registers=6
+  # full signature: LX/8B4;->A0B(LX/0Tp;)I
+  0000..0002 op=12 const/4 v3, #0x0
+  0002..0008 op=71 invoke-static {v5}, LX/8B4;->A01(LX/0Tp;)I
+  0008..000a op=0a move-result v0
+  000a..000c op=12 const/4 v2, #0x1
+  000c..0010 op=33 if-ne v0, v2, +0x19
+  0010..0014 op=1a const-string v0, "parent"
+  0014..001a op=6e invoke-virtual {v5, v0}, LX/0Tp;->A0F(Ljava/lang/String;)LX/0Tp;
+  001a..001c op=0c move-result-object v1
+  001c..0020 op=38 if-eqz v1, +0x11
+  0020..0024 op=1a const-string v0, "default_membership_approval_mode"
+  0024..002a op=71 invoke-static {v1, v0}, LX/6oe;->A18(LX/0Tp;Ljava/lang/String;)Ljava/lang/String;
+  002a..002c op=0c move-result-object v1
+  002c..0030 op=1a const-string v0, "request_required"
+  0030..0036 op=6e invoke-virtual {v0, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+  0036..0038 op=0a move-result v0
+  0038..003c op=38 if-eqz v0, +0x3
+  003c..003e op=0f return v2
+  003e..0040 op=0f return v3
+.end method

@@ -1,3 +1,5 @@
+**Group settings (2026-12-13, offline).** Complete replies retain 19 settings, including announcement, lock, approval and history sharing. Older snapshots report unknown settings. [APK evidence and tests](docs/protocol/groups.md#complete-group-settings)
+
 **Saved communities (2026-12-13, offline).** `group communities` lists counts of saved parents and subgroup links. Add `--json` for group IDs, subgroup types and unresolved reasons. [Evidence and limits](docs/protocol/groups.md#saved-community-links)
 
 **Personal poll checks (2026-12-13, offline).** PollDisplayRow now includes the current account’s selection alongside each option’s count and quiz feedback. [Identity handling and tests](docs/protocol/android-polls.md#personal-checks-on-display-rows)

@@ -1,0 +1,66 @@
+{
+  "attribute.txt": {
+    "bytes": 651,
+    "sha256": "92bc766e595c71edd59463bc48917c41e394d0d8492d63403143128222219435"
+  },
+  "boolean.txt": {
+    "bytes": 1386,
+    "sha256": "a25d49063117c8b325e071bd4c7e07512342d5391f27bfa4a9d7be2e68232f4f"
+  },
+  "child.txt": {
+    "bytes": 1104,
+    "sha256": "fd756bcab4ac7427227a0a250087ca487a00c522407cec1e41daed54a99b09f4"
+  },
+  "default.txt": {
+    "bytes": 1286,
+    "sha256": "7117197abac5d3537da64f106735f720c87770b443c988b41982cd04046080dd"
+  },
+  "history.txt": {
+    "bytes": 931,
+    "sha256": "6002ba6de9bade031fd60b2d3d1ed37bb19d225d561287ed733b6c744125c410"
+  },
+  "inventory.json": {
+    "bytes": 2741,
+    "sha256": "362fcbfe5a062331bf8c4ee4c0eb6b616ee57b7a34d020c1a8b631aa9740a13a"
+  },
+  "join.txt": {
+    "bytes": 1322,
+    "sha256": "fc372d61fa1acc698c17e6d60a80ad3d1fabf0fce6e6a0892fb4066d9e8d296d"
+  },
+  "kind.txt": {
+    "bytes": 1755,
+    "sha256": "023b2e781b3a2693c454401fa4951452bed36416f4756ba1dc626bba04457875"
+  },
+  "manifest.json": {
+    "bytes": 1000,
+    "sha256": "af9eafff8b7060c2d4513d4adb98ec0d35c98c8b86dcf2b4ab47a31ae8fd25ef"
+  },
+  "parent.txt": {
+    "bytes": 1011,
+    "sha256": "f45df3fb5a36c7d54cbcc1ba5a024025ba8896cfe4287b966662d716098819c4"
+  },
+  "presence.txt": {
+    "bytes": 665,
+    "sha256": "d495d5e4564c6fd249ededd99a8bf26454cea2962f1a26438306526cdd2caf93"
+  },
+  "reply.txt": {
+    "bytes": 13080,
+    "sha256": "73934cc2dafbbe127fb88a4884bae48542394a2f7508aea8d962446013684528"
+  },
+  "share.txt": {
+    "bytes": 1431,
+    "sha256": "4ef1d03611b606608417ff2dfa5a9652ab58877b6a03f7ffccd1e019ba0a03c3"
+  },
+  "targets.json": {
+    "bytes": 3661,
+    "sha256": "d067af8b9418df91ecc748a2344716bb717d5baad8f94c7b692687abf63952ad"
+  },
+  "text.txt": {
+    "bytes": 811,
+    "sha256": "f3ec93480851d24976dd49fca917740a3ca2ac03bfd7622b58ab077b1036f26d"
+  },
+  "tokens.json": {
+    "bytes": 23020,
+    "sha256": "eb23b56ce46354e68e6c09f38d69e568e8c3a7c012bc02450e15454531cb002a"
+  }
+}
