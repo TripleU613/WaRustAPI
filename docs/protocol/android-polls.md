@@ -36,4 +36,26 @@ mismatched parents leave the image independently accessible.
 
 **Unknown.** Current feature settings, exact option identifiers for images,
 late parents, completion counters, reduced-content polls and live behavior.
-Sending and voting on these extended forms remain unimplemented.
+Sending remains unimplemented. See [text ballot support](#text-ballot-parents-across-versions) for incoming votes.
+
+## Text ballot parents across versions
+
+**Confirmed** in Android 2.26.43.72, [FOy.CR7 and FOy.A01](apk/2.26.43.72-android-polls/)
+read the same creation fields after selecting the version. V4 alone traverses
+field 93, DXv.message (1), then DiW.pollCreationMessage (49).
+[0ft.A04](apk/2.26.43.72-poll-ballots/vote-order.txt) passes the saved options
+to Exp.A00. [Dji.A01](apk/2.26.43.72-poll-deadline/vote-deadline.txt) permits
+a vote exactly at the deadline.
+
+**Inferred and implemented offline.** The shared received-parent reader for
+direct, synchronized and group votes now accepts simple text across V1–V6
+even without a deadline or an add-option flag. The extended reader requires
+one outer message secret of 32 bytes. V4 requires a single wrapper message
+and a single inner V1 creation. An inner context could introduce a second
+secret source, so it remains unsupported. Ordinary V3 retains its existing
+decoder. Quiz, image and anonymous ballot semantics remain outside this change.
+
+**Offline tested** with six plain fixtures and encrypted direct votes for
+each version, including over-selection, missing time and deadline equality.
+Malformed wrappers, nested contexts and wrapped quizzes fail the new reader.
+**Unknown** live V4 secret placement and version-specific runtime gates.

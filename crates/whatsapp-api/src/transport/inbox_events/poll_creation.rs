@@ -173,15 +173,28 @@ pub(super) fn vote_parent(
     Ok(Some(parent))
 }
 
-/// Accept timed or addable text parents with an unambiguous message secret.
+/// Accept full text parents with an unambiguous message secret.
 /// FOy.A01 0388..03de keeps explicit zero distinct from absent endTime.
 pub(super) fn extended_vote_parent(payload: &[u8]) -> Option<VoteParent> {
     use super::context::{field, repeated, root};
     let tag = root(payload)?;
-    if !matches!(tag, 49 | 60 | 64 | 111 | 119) {
-        return None;
-    }
-    let raw = field(payload, tag)?;
+    let raw = match tag {
+        49 | 60 | 64 | 111 | 119 => field(payload, tag)?,
+        // FOy.CR7 (2.26.43.72) follows DXv.message to DiW field 49.
+        // Require one outer secret source and no second inner context.
+        93 => {
+            let inner = super::context::unwrap(payload)?;
+            if crate::signal::direct::payload_fields(inner)
+                .ok()?
+                .as_slice()
+                != [49]
+            {
+                return None;
+            }
+            field(inner, 49)?
+        }
+        _ => return None,
+    };
     let fields = crate::signal::direct::payload_fields(raw).ok()?;
     if fields.iter().any(|n| !matches!(n, 2..=4 | 9 | 11))
         || [9, 11]
@@ -205,9 +218,6 @@ pub(super) fn extended_vote_parent(payload: &[u8]) -> Option<VoteParent> {
     let (poll, _) = parse(payload)?;
     let secret = field(field(payload, 35)?, 3)?.try_into().ok()?;
     let addable = poll.allow_add_option == Some(true);
-    if poll.end_time_ms.is_none() && !addable {
-        return None;
-    }
     Some(VoteParent {
         secret,
         options: poll.options.into_iter().map(|o| o.name).collect(),
@@ -253,6 +263,35 @@ mod tests {
     fn quiz() -> Vec<u8> {
         b"\x12\x01Q\x1a\x06\x0a\x01A\x12\x01H\x1a\x03\x0a\x01B\x20\x01\x30\x02\x38\x01\x42\x03\x0a\x01B\x48\x7b\x50\x01\x58\x00".to_vec()
     }
+    #[test]
+    fn plain_text_ballot_versions_and_v4_context_boundary() {
+        let plain = b"\x12\x01Q\x1a\x03\x0a\x01A\x1a\x03\x0a\x01B\x20\x01";
+        let context = nested(35, &nested(3, &[7; 32]));
+        let inner = nested(49, plain);
+        let wrapper = nested(1, &inner);
+        let build = |tag, body: &[u8]| [nested(tag, body), context.clone()].concat();
+        for tag in [49, 60, 64, 93, 111, 119] {
+            let raw = build(tag, if tag == 93 { &wrapper } else { plain });
+            let parent = extended_vote_parent(&raw).unwrap();
+            assert_eq!(parent.options, ["A", "B"]);
+            assert_eq!(parent.secret, [7; 32]);
+            assert_eq!(parent.selectable_count, 1);
+            assert_eq!(parent.end, None);
+            assert!(!parent.addable);
+        }
+        for bad in [
+            wrapper.repeat(2),
+            nested(1, &inner.repeat(2)),
+            nested(1, &build(49, plain)),
+            nested(1, &nested(64, plain)),
+            nested(1, &nested(93, &wrapper)),
+            nested(1, &nested(49, &quiz())),
+        ] {
+            assert!(extended_vote_parent(&build(93, &bad)).is_none());
+        }
+        assert!(extended_vote_parent(&nested(93, &wrapper)).is_none());
+    }
+
     #[test]
     fn timed_ballots_require_plain_options_and_a_unique_secret() {
         let mut raw = b"\x12\x01Q\x1a\x03\x0a\x01A\x1a\x03\x0a\x01B\x20\x01\x48\x00".to_vec();

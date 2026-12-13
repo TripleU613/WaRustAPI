@@ -1,3 +1,5 @@
+**Android poll versions (2026-12-13, offline).** Received plain and timed text ballot parents now cover V1–V6. V4 requires one V1 creation inside the wrapper and an outer secret. [Tests and limits](docs/protocol/android-polls.md#text-ballot-parents-across-versions)
+
 **Poll option changes (2026-12-13, offline).** Direct and group ballots now follow a winning duplicate label and lose selections on displaced choices. Older unindexed group votes require retained voter evidence. [Evidence](docs/protocol/poll-votes.md#option-replacement-and-displacement)
 
 **Disconnected poll cleanup (2026-12-13, offline).** The comparison actor can run a missed cleanup while disconnected, without opening a connection. Shutdown ends the timer. [Evidence](docs/protocol/poll-votes.md#disconnected-cleanup)

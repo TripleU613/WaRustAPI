@@ -4891,6 +4891,12 @@ mod tests {
 
     #[test]
     fn timed_direct_vote_checks_stanza_time_before_projecting() {
+        for tag in [49, 60, 64, 93, 111, 119] {
+            check_timed_direct_vote(tag);
+        }
+    }
+
+    fn check_timed_direct_vote(tag: u32) {
         use super::super::polls;
         use crate::model::{jid::Jid, message::MessageRef};
         let dir = tempfile::tempdir().unwrap();
@@ -4912,7 +4918,13 @@ mod tests {
             &context::field(&ordinary, 35).unwrap().to_vec(),
             &mut timed,
         );
-        prost::encoding::bytes::encode(119, &body, &mut timed);
+        if tag == 93 {
+            let mut inner = Vec::new();
+            prost::encoding::bytes::encode(49, &body, &mut inner);
+            body.clear();
+            prost::encoding::bytes::encode(1, &inner, &mut body);
+        }
+        prost::encoding::bytes::encode(tag, &body, &mut timed);
         assert!(polls::decode_poll(&timed).is_none());
         let target = MessageRef {
             key: MessageKey {

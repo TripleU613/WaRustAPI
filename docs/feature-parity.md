@@ -82,6 +82,7 @@ store inspections ([HTTP API parity](#http-api-parity)). Every other operation i
 | Poll option additions | offline automatic direct and group reconciliation with local IDs | events, library | [Proposals](protocol/poll-add.md#automatic-inbox-poll-rows) | Historical reconstruction, sending and live validation |
 | Android poll creation and quizzes | offline metadata and parent links | `events` | [Android polls](protocol/android-polls.md) | Extended voting, timer enforcement, option mapping and live validation |
 | Poll snapshots and option images | offline receive, including V3 quiz results | `events`, `media-list` | [poll results](protocol/poll-results.md) | Live validation, option association and sending |
+| Text ballot parents V1–V6 | offline shared decoder including wrapped V4 | events | [Versions](protocol/android-polls.md#text-ballot-parents-across-versions) | Live secret placement and feature gates unknown |
 | Timed text votes | offline direct, synchronized and group receive with saved peer parent | events | [Deadline](protocol/poll-votes.md#incoming-timed-text-votes) | Live timestamp mapping unknown |
 | Pending vote expiry | offline daily cleanup with disconnected catch-up | library, listen | [Retention](protocol/poll-votes.md#pending-vote-cleanup) | Live timing and native clock parity pending |
 | Poll totals after option changes | offline duplicate replacement and displacement | library | [Vote updates](protocol/poll-votes.md#option-replacement-and-displacement) | Trimmed legacy group history and live checks pending |
