@@ -76,6 +76,16 @@
       "crates/whatsapp-api/src/transport/media.rs"
     ]
   },
+  "spoiler-status-audio": {
+    "class": "LX/FWg;",
+    "file": "status-audio.txt",
+    "method_filter": "CR9",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/media.rs",
+      "crates/whatsapp-api/src/transport/inbox_events.rs"
+    ]
+  },
   "spoiler-status-context": {
     "class": "LX/DiB;",
     "file": "status-context.txt",
@@ -87,6 +97,26 @@
       "crates/whatsapp-api/src/transport/inbox_events/spoiler.rs"
     ]
   },
+  "spoiler-status-flags": {
+    "class": "LX/EfR;",
+    "file": "status-flags.txt",
+    "method_filter": "A01",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/media.rs",
+      "crates/whatsapp-api/src/transport/inbox_events.rs"
+    ]
+  },
+  "spoiler-status-image": {
+    "class": "LX/FWi;",
+    "file": "status-image.txt",
+    "method_filter": "A00",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/media.rs",
+      "crates/whatsapp-api/src/transport/inbox_events.rs"
+    ]
+  },
   "spoiler-status-limit": {
     "class": "Lcom/whatsapp/infra/core/util/string/StringUtils;",
     "file": "status-limit.txt",
@@ -96,6 +126,26 @@
       "crates/whatsapp-api/src/transport/quotes.rs",
       "crates/whatsapp-api/src/transport/inbox_events.rs",
       "crates/whatsapp-api/src/transport/inbox_events/spoiler.rs"
+    ]
+  },
+  "spoiler-status-video": {
+    "class": "LX/FWf;",
+    "file": "status-video.txt",
+    "method_filter": "CR9",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/media.rs",
+      "crates/whatsapp-api/src/transport/inbox_events.rs"
+    ]
+  },
+  "spoiler-status-video-alt": {
+    "class": "LX/FWk;",
+    "file": "status-video-alt.txt",
+    "method_filter": "A01",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/media.rs",
+      "crates/whatsapp-api/src/transport/inbox_events.rs"
     ]
   }
 }

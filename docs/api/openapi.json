@@ -6903,6 +6903,7 @@
                           "kind": {
                             "enum": [
                               "Image",
+                              "Audio",
                               "Video"
                             ]
                           },
@@ -6942,9 +6943,9 @@
         },
         "additionalProperties": false,
         "x-cli": "events",
-        "x-transport": "Android incoming spoiler wrapper",
+        "x-transport": "Android incoming spoiler wrapper or context marker",
         "x-live": false,
-        "description": "Private content. Conceal text, captions and media until explicitly revealed. Includes extended text statuses flagged in the Android message context. Their ordinary link preview and quoted status metadata are omitted. Full JSON includes the body or caption. No automatic display or download."
+        "description": "Private content. Conceal text, captions and media until explicitly revealed. Includes context-marked extended text, image, audio and video. Text link previews and quoted status metadata are omitted. Full JSON includes the body or caption. No automatic display or download."
       },
       "QuestionMediaContent": {
         "oneOf": [

@@ -112,10 +112,10 @@ mod tests {
             group_node(),
             group_node().attr("from", "123@broadcast"),
         ] {
-            assert!(matches!(
-                event(b"fixture", &n, raw),
-                SyncEvent::UnsupportedMessage(_)
-            ));
+            let SyncEvent::NewMessage(m) = event(b"fixture", &n, raw) else {
+                panic!()
+            };
+            assert!(matches!(m.content, MessageContent::Spoiler(_)));
         }
         assert!(matches!(
             event(b"fixture", &status, raw),

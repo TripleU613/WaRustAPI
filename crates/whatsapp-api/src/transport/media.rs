@@ -359,6 +359,9 @@ struct ContextOnly {
 // Keep quote detection separate from expiry enforcement.
 #[derive(Message)]
 struct MediaContext {
+    // 2.26.43.72 DiB.dynamicMethod field 73. F2g.A05 2a1a, EfR.A01 007e.
+    #[prost(bool, tag = "73")]
+    spoiler: bool,
     #[prost(string, optional, tag = "1")]
     stanza: Option<String>,
     #[prost(string, optional, tag = "2")]
@@ -615,6 +618,42 @@ pub(super) enum AttachmentRole {
 /// Normalize exactly one Android wrapper for journal and cache lookup alike.
 pub(super) fn ordinary_body(payload: &[u8]) -> Result<Option<(&[u8], AttachmentRole)>> {
     let fields = crate::signal::direct::payload_fields(payload)?;
+    let Some((inner, role)) = unwrap_attachment(payload, &fields)? else {
+        return Ok(None);
+    };
+    // A wrapper must not hide a context spoiler from the cache or journal.
+    // F2g.A05 2a28 assigns the same flag used by 27O.A00 for DiW.118.
+    // Check before prost can merge two media roots and let a later
+    // unmarked item erase the first item's concealment flag.
+    let roots = fields
+        .iter()
+        .filter(|f| matches!(f, 3 | 7 | 8 | 9 | 26 | 66))
+        .count();
+    if roots > 1 {
+        return Ok(None);
+    }
+    if role == AttachmentRole::Spoiler || (inner.len() == payload.len() && roots == 0) {
+        return Ok(Some((inner, role)));
+    }
+    if !media_context(inner)?.is_some_and(|ctx| ctx.spoiler) {
+        return Ok(Some((inner, role)));
+    }
+    // Other roles have no concealed representation in the event schema.
+    if role != AttachmentRole::Ordinary
+        || !matches!(
+            fields.as_slice(),
+            [3 | 8 | 9] | [3 | 8 | 9, 35] | [35, 3 | 8 | 9]
+        )
+    {
+        return Ok(None);
+    }
+    Ok(Some((inner, AttachmentRole::Spoiler)))
+}
+
+fn unwrap_attachment<'a>(
+    payload: &'a [u8],
+    fields: &[u32],
+) -> Result<Option<(&'a [u8], AttachmentRole)>> {
     // 2.26.43.72 FQH.C9d and FQG.C9d. F44.A0U ties their presence
     // masks to image, audio, video and PTV. See docs/protocol/questions.md.
     for (tag, role) in [
@@ -823,7 +862,10 @@ pub(super) fn caption_fields(payload: &[u8]) -> Result<Option<MediaCaption>> {
     // shortcut: quoted/expiring edits need their native context lifecycle before projection.
     if once
         || media_context(payload)?.is_some_and(|c| {
-            c.stanza.is_some() || c.quoted.is_some() || c.expiration.is_some_and(|v| v != 0)
+            c.spoiler
+                || c.stanza.is_some()
+                || c.quoted.is_some()
+                || c.expiration.is_some_and(|v| v != 0)
         })
     {
         return Ok(None);
@@ -878,7 +920,8 @@ pub(super) fn event_content(
         .ok_or_else(|| bad("missing media"))?;
     let context = media_context(payload)?;
     if context.as_ref().is_some_and(|c| {
-        (c.stanza.is_some() || c.quoted.is_some()) && (!allow_quote || c.stanza.is_none())
+        (!allow_quote && c.spoiler)
+            || (c.stanza.is_some() || c.quoted.is_some()) && (!allow_quote || c.stanza.is_none())
     }) {
         return Ok(None);
     }
@@ -1443,6 +1486,10 @@ mod tests {
         check_wrapped_image(118).await;
     }
     #[tokio::test]
+    async fn context_spoiler_image_reopens_as_concealed() {
+        check_wrapped_image(73).await;
+    }
+    #[tokio::test]
     async fn question_media_images_reopen_and_recheck_source() {
         for tag in [101, 106] {
             check_wrapped_image(tag).await;
@@ -1495,6 +1542,12 @@ mod tests {
             .attr("id", "COVER")
             .attr("t", "123");
         let cover = |suffix: &[u8]| {
+            if tag == 73 {
+                return nested(
+                    3,
+                    &[image.as_slice(), suffix, &nested(17, b"\xc8\x04\x01")].concat(),
+                );
+            }
             nested(
                 tag,
                 &nested(1, &nested(3, &[image.as_slice(), suffix].concat())),
@@ -1562,7 +1615,7 @@ mod tests {
             panic!()
         };
         let (reference, caption) = match (&m.content, tag) {
-            (MessageContent::Spoiler(s), 118) => {
+            (MessageContent::Spoiler(s), 118 | 73) => {
                 let crate::model::message::Spoiler::Media {
                     reference, caption, ..
                 } = s.as_ref()
@@ -1914,6 +1967,13 @@ mod tests {
             body.extend(bytes);
         }
         body.extend([0x20, plain.len() as u8]);
+        let flagged = nested(8, &[body.as_slice(), b"\x8a\x01\x03\xc8\x04\x01"].concat());
+        let (inner, role) = ordinary_body(&flagged).unwrap().unwrap();
+        assert_eq!(role, AttachmentRole::Spoiler);
+        assert_eq!(
+            &**decrypt(&descriptor(inner).unwrap().unwrap(), &enc.body).unwrap(),
+            plain
+        );
         let mut payload = vec![0x42]; // Message.audioMessage = 8
         prost::encoding::encode_varint(body.len() as u64, &mut payload);
         payload.extend(body);
@@ -4428,6 +4488,39 @@ mod tests {
             }
         }
     }
+    #[test]
+    fn context_spoiler_video_routes_and_wrappers() {
+        let fixture = video_fixture();
+        let marker = b"\x8a\x01\x03\xc8\x04\x01";
+        let raw = video_payload(&fixture, false, marker);
+        let (inner, role) = ordinary_body(&raw).unwrap().unwrap();
+        assert_eq!(role, AttachmentRole::Spoiler);
+        assert_eq!(descriptor(inner).unwrap().unwrap().kind, MediaKind::Video);
+        assert!(caption_fields(inner).unwrap().is_none());
+        let clear = video_payload(&fixture, false, b"\x8a\x01\x03\xc8\x04\x00");
+        assert_eq!(
+            ordinary_body(&clear).unwrap().unwrap().1,
+            AttachmentRole::Ordinary
+        );
+        for payload in [
+            video_payload(&fixture, true, marker),
+            nested(101, &nested(1, &raw)),
+            [raw.clone(), clear].concat(),
+        ] {
+            assert!(ordinary_body(&payload).unwrap().is_none());
+        }
+        let once = video_payload(
+            &fixture,
+            false,
+            &[marker.as_slice(), b"\xa0\x01\x01"].concat(),
+        );
+        assert!(
+            descriptor(ordinary_body(&once).unwrap().unwrap().0)
+                .unwrap()
+                .is_none()
+        );
+    }
+
     #[test]
     fn spoiler_video_requires_one_ordinary_video() {
         let fixture = video_fixture();

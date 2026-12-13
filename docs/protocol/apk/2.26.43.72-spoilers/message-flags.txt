@@ -1,0 +1,14 @@
+# class: LX/F2g;
+# extends: Ljava/lang/Object;
+.method public A05(VLLLL)  # .registers 52
+    2a1a..2a1e  iget  v5, v2, LX/DiB;->bitField1_:I
+    2a1e..2a22  const/high16  v3, #0x40000
+    2a22..2a24  and-int/2addr  v5, v3
+    2a24..2a28  if-eqz  v5, +0xe
+    2a28..2a2c  iget-boolean  v3, v2, LX/DiB;->isSpoiler_:Z
+    2a2c..2a36  const-wide  v5, #0x800000000000 (140737488355328)
+    2a36..2a3a  if-eqz  v3, +0x2e
+    2a3a..2a40  invoke-virtual  {v0, v5, v6}, LX/18U;->A0L(J)V
+    2a40..2a44  iget  v3, v2, LX/DiB;->bitField1_:I
+    2a92..2a98  invoke-virtual  {v0, v5, v6}, LX/18U;->A0N(J)V
+    2a98..2a9a  goto  -0x2c

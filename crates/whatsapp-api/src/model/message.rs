@@ -158,7 +158,7 @@ impl std::fmt::Debug for QuestionAnswer {
     }
 }
 
-/// Private content under Android's spoiler wrapper. Conceal until revealed.
+/// Private content with an Android spoiler wrapper or context flag. Conceal until revealed.
 #[derive(Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub enum Spoiler {
     /// Text and optional quote.
@@ -170,7 +170,7 @@ pub enum Spoiler {
         /// Optional parent.
         quoted: Option<MessageRef>,
     },
-    /// Image or video. No thumbnail or media bytes in the journal.
+    /// Image, audio or video. No thumbnail or media bytes in the journal.
     Media {
         /// Account-bound reference.
         reference: MediaReference,

@@ -50,9 +50,35 @@ a true marker yields Spoiler.Text with the same style, reply target and
 expiration checks as ordinary text. The private event contains the body.
 No separate card or quoted status is projected outside the concealed content.
 Plain-text decoders return no text for this flag, including when building
-quotes. On other routes the flagged root remains unsupported. An explicit
-false preserves ordinary behavior. The status_spoiler tests exercise literal
+quotes. An explicit false preserves ordinary behavior. The status_spoiler tests exercise literal
 wire fixtures, serialization, redaction, expiry and routing.
 
 **Unknown.** Effective rollout, live behavior and Android reveal state.
 Historical events already written to the journal are not migrated.
+
+## General message and media context
+
+**Confirmed, Android 2.26.43.72.** The [field scan](apk/2.26.43.72-spoilers/spmedia.refs.txt)
+identifies two additional readers beyond FWj. [F2g.A05 excerpt](apk/2.26.43.72-spoilers/message-flags.txt)
+2a1a..2a40 and 2a92..2a98 uses DiB.isSpoiler to set or clear
+0x800000000000 on the general message. This is the bit checked by 27O.A00.
+[EfR.A01](apk/2.26.43.72-spoilers/status-flags.txt) 007e..00a0 and
+015c..016c updates the separate status flag 0x100000. Its
+[five callers](apk/2.26.43.72-spoilers/EfR.callers.txt) include FWi.A00
+for images, FWg.CR9 for audio and FWf.CR9 plus FWk.A01 for videos.
+The same status helper runs in FWj.CR9 for text. Reproduce the scans
+with xtask apk-field-refs on LX/DiB; isSpoiler_ Z and apk-callers on
+LX/EfR; A01. See the [retained readers](apk/2.26.43.72-spoilers/targets.json).
+
+**Inferred, offline.** Preserve concealment for extended text on direct,
+group and broadcast routes and for ordinary image, audio and video roots.
+The journal and cached reference lookup classify media from the same
+saved context. Duplicate media roots are rejected before protobuf merging.
+Conflicting wrappers, unsupported marked media and concealed caption edits
+stay opaque. A false marker never cancels a separate spoiler wrapper.
+The context_spoiler tests exercise cached image retrieval after reopening,
+flag changes, video boundaries and view-once exclusion. The ordinary audio
+test checks decryption with the context marker present.
+
+**Unknown.** Native eligibility for each chat type and combinations of
+other wrappers with these flags. No live capture or journal rewrite.

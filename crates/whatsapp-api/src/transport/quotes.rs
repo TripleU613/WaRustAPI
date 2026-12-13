@@ -149,7 +149,7 @@ pub fn decode(payload: &[u8]) -> Option<QuotedText> {
 }
 
 /// FWj.CR9 0050..00b2 reads Di6.contextInfo.isSpoiler for text statuses.
-/// Only the status projection can consume this marker without losing it.
+/// F2g.A05 2a1a also reads it for general message context.
 pub(super) fn decode_with_concealment(payload: &[u8]) -> Option<(QuotedText, bool)> {
     let envelope = Envelope::decode(payload).ok()?;
     let concealed = envelope

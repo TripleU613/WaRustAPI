@@ -1078,12 +1078,9 @@ fn project(
         let Some(quoted) = text_quote(key, node, &text, own) else {
             return unsupported();
         };
-        // FWj.CR9 0050..00b2: the status marker is independent of the
+        // F2g.A05 2a1a and FWj.CR9 0050: the marker is independent of the
         // DiW.118 wrapper. Keep derived previews out of ordinary metadata.
         if concealed {
-            if !status_text {
-                return unsupported();
-            }
             let content = MessageContent::Spoiler(Box::new(crate::model::message::Spoiler::Text {
                 body: text.text,
                 quoted,

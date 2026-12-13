@@ -15,6 +15,10 @@
     "bytes": 3104,
     "sha256": "813600260af18a8f722a229250afb3f9c24461acd22fb1c7fb40c238d76f84fb"
   },
+  "EfR.callers.txt": {
+    "bytes": 330,
+    "sha256": "5c7ae69ffe3c90ef8863a4b0d3632348cce163b1022c1a02338794c56d60f93d"
+  },
   "Exd-A01-spoiler.txt": {
     "bytes": 9737,
     "sha256": "dccb6b9228dca523d18ab5109d4f1a5237ee85b7ca2186173adf324464d07abb"
@@ -35,16 +39,44 @@
     "bytes": 1000,
     "sha256": "af9eafff8b7060c2d4513d4adb98ec0d35c98c8b86dcf2b4ab47a31ae8fd25ef"
   },
+  "message-flags.txt": {
+    "bytes": 622,
+    "sha256": "7491deac4233f43bff85eddbd1d83791685b4b9dde8f47954bb8154356200f12"
+  },
+  "spmedia.refs.txt": {
+    "bytes": 548,
+    "sha256": "5d4fd73651236f893bae9e82755c44221a6968307324b8b126eb9b5173adf0dc"
+  },
+  "status-audio.txt": {
+    "bytes": 11375,
+    "sha256": "dc051833fd6815d3383f7b760e9f9000f5190527c4c45973363d8940f2e838fa"
+  },
   "status-context.txt": {
     "bytes": 13386,
     "sha256": "95e7605829b007c0230245962f8ced7690b9801fd3551e71daa25ac813dfc2ce"
+  },
+  "status-flags.txt": {
+    "bytes": 26231,
+    "sha256": "ac7a093a60d8c0ce769a0ac81cdf0b9d726435d2fc2b15558745fdfef3e0e8c0"
+  },
+  "status-image.txt": {
+    "bytes": 21928,
+    "sha256": "c8c64fb65af6443f9a91dc9fa75cd4bb2bcf1e7c14fff47008a51bbbe1b26a38"
   },
   "status-limit.txt": {
     "bytes": 873,
     "sha256": "f3adfcf0b392bb216e2327da9e520cb31d0fa3b4e3e2dcda984738b365dbecda"
   },
+  "status-video-alt.txt": {
+    "bytes": 4886,
+    "sha256": "2de02118e6c26b55b6e3039d44466e384e1acfc83c314a9985992fc778d2abe6"
+  },
+  "status-video.txt": {
+    "bytes": 5125,
+    "sha256": "fd619c5beeb923700197d89f4f71d41fe6934b057c05382192f970aaf21ed428"
+  },
   "targets.json": {
-    "bytes": 3083,
-    "sha256": "f25118682d5a8346b99a98cd7e9099c2b52225b7b3b7a1a66258fb9ff30222bb"
+    "bytes": 4446,
+    "sha256": "78d00be7943c9ced7bb9c2aa30cb642736f03ff87d7e0a844061a6764cf99e1a"
   }
 }
