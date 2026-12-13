@@ -1,0 +1,65 @@
+# APK-derived structural disassembly: LX/0y7;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method Bfq(VLL) flags=0x1 registers=13
+  # full signature: LX/0y7;->Bfq(LX/0aq;LX/18U;)V
+  0000..0002 op=12 const/4 v8, #0x0
+  0002..0004 op=12 const/4 v1, #0x1
+  0004..000a op=71 invoke-static {v12, v1}, LX/00l;->A09(Ljava/lang/Object;I)V
+  000a..000e op=54 iget-object v0, v10, LX/0y7;->A04:LX/05a;
+  000e..0012 op=54 iget-object v0, v0, LX/05a;->A00:LX/00x;
+  0012..0018 op=72 invoke-interface {v0}, LX/00x;->get()Ljava/lang/Object;
+  0018..001a op=0c move-result-object v2
+  001a..001e op=1f check-cast v2, LX/17r;
+  001e..0022 op=23 new-array v1, v1, [LX/1eN;
+  0022..0028 op=71 invoke-static {v12}, LX/ADE;->A01(LX/18U;)LX/1eN;
+  0028..002a op=0c move-result-object v0
+  002a..002e op=4d aput-object v0, v1, v8
+  002e..0034 op=6e invoke-virtual {v2, v1}, LX/17r;->A0D([LX/1eN;)V
+  0034..003a op=71 invoke-static {v12}, LX/ADE;->A02(LX/18U;)LX/FMx;
+  003a..003c op=0c move-result-object v3
+  003c..0040 op=38 if-eqz v3, +0x54
+  0040..0044 op=54 iget-object v0, v10, LX/0y7;->A0F:LX/00p;
+  0044..004a op=72 invoke-interface {v0}, LX/00p;->getValue()Ljava/lang/Object;
+  004a..004c op=0c move-result-object v1
+  004c..0050 op=1f check-cast v1, Ljava/util/AbstractCollection;
+  0050..0054 op=54 iget-object v0, v3, LX/FMx;->A01:LX/1wm;
+  0054..005a op=6e invoke-virtual {v1, v0}, Ljava/util/AbstractCollection;->contains(Ljava/lang/Object;)Z
+  005a..005c op=0a move-result v0
+  005c..0060 op=38 if-eqz v0, +0x44
+  0060..0064 op=54 iget-object v0, v10, LX/0y7;->A05:LX/05a;
+  0064..0068 op=54 iget-object v0, v0, LX/05a;->A00:LX/00x;
+  0068..006e op=72 invoke-interface {v0}, LX/00x;->get()Ljava/lang/Object;
+  006e..0070 op=0c move-result-object v2
+  0070..0074 op=1f check-cast v2, LX/0xT;
+  0074..0078 op=53 iget-wide v0, v12, LX/18U;->A0k:J
+  0078..007e op=71 invoke-static {v0, v1}, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
+  007e..0080 op=0c move-result-object v0
+  0080..0086 op=6e invoke-virtual {v2, v0}, LX/0xT;->A07(Ljava/lang/Long;)Ljava/lang/Integer;
+  0086..0088 op=0c move-result-object v5
+  0088..008e op=71 invoke-static {v10}, LX/0y7;->A00(LX/0y7;)LX/0a2;
+  008e..0090 op=0c move-result-object v2
+  0090..0094 op=53 iget-wide v0, v3, LX/FMx;->A00:J
+  0094..0098 op=54 iget-object v2, v2, LX/0a2;->A02:LX/0a6;
+  0098..009e op=6e invoke-virtual {v2, v0, v1}, LX/0a6;->A05(J)LX/18U;
+  009e..00a0 op=0c move-result-object v4
+  00a0..00a4 op=38 if-eqz v4, +0x22
+  00a4..00aa op=6e invoke-virtual {v10, v11, v12}, LX/0y7;->A01(LX/0aq;LX/18U;)V
+  00aa..00ae op=54 iget-object v0, v10, LX/0y7;->A0C:LX/00p;
+  00ae..00b4 op=72 invoke-interface {v0}, LX/00p;->getValue()Ljava/lang/Object;
+  00b4..00b6 op=0c move-result-object v1
+  00b6..00ba op=1f check-cast v1, Ljava/util/Map;
+  00ba..00be op=54 iget-object v0, v3, LX/FMx;->A01:LX/1wm;
+  00be..00c4 op=72 invoke-interface {v1, v0}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
+  00c4..00c6 op=0c move-result-object v3
+  00c6..00ca op=1f check-cast v3, LX/FvX;
+  00ca..00ce op=38 if-eqz v3, +0xd
+  00ce..00d2 op=53 iget-wide v0, v12, LX/18U;->A0k:J
+  00d2..00d8 op=72 invoke-interface {v3, v4, v5, v0, v1}, LX/FvX;->Cw7(LX/18U;Ljava/lang/Integer;J)Z
+  00d8..00da op=0a move-result v9
+  00da..00de op=53 iget-wide v6, v12, LX/18U;->A0k:J
+  00de..00e4 op=78 invoke-interface/range {v3..v9}, LX/FvX;->CwA(LX/18U;Ljava/lang/Integer;JZZ)V
+  00e4..00e6 op=0e return-void
+.end method

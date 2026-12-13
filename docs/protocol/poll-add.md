@@ -627,3 +627,36 @@ even if it logs a downgrade. Fcy then calls 0a2.A09 with reason 23.
 status by generation and journal cursor. PastDeadline repeats after reopen
 even if a different earlier time is supplied. A previously accepted child
 keeps its original timestamp on conflicting replays.
+
+### Removing an associated option
+
+**Confirmed in Android 2.26.43.72.** For an own DwC with status 21,
+[FZp.CwD](apk/2.26.43.72-poll-removal/status-change.txt) 0032..007e
+calls [F11.A04](apk/2.26.43.72-poll-removal/refresh.txt) and FZp.A05.
+The option deletion appears in another callback.
+[0y7.Bfq](apk/2.26.43.72-poll-removal/change.txt) passes false as the first
+boolean of FvX.CwA. [0y7.C4R](apk/2.26.43.72-poll-removal/callback.txt)
+passes its boolean argument through.
+[FZp.CwA](apk/2.26.43.72-poll-removal/remove.txt) requires type 0x89.
+
+* With that flag true and [1xJ.A00](apk/2.26.43.72-poll-displaced/hide-property.txt)
+  enabled (0x9416 at least one), offsets 005e..00c8 find the child by
+  F1C.A05. [16P.A0D](apk/2.26.43.72-poll-removal/delete.txt) wraps
+  [16P.A01](apk/2.26.43.72-poll-option-writes/delete-option.txt) in a
+  transaction to remove selected and delivered references and the option.
+* Otherwise 00e4..013e loads an own child and checks
+  [1dX.A0J](apk/2.26.43.72-poll-option-guards/excluded.txt) for 7, 20 or
+  21. [16P.A04](apk/2.26.43.72-poll-option-writes/clear-pending.txt)
+  deletes the matching pending row only.
+
+**Inferred Rust mapping.** PollChildRemoval::apply models the first flag
+as Revoked based on the removeRevokedOption log. Changed models false.
+The caller supplies the callback separately. Saved status 21 takes precedence
+over the supplied status. Rust requires an exact retained child, the local
+reservation for outgoing children and a unique checkpoint row. The journal,
+message mode and ID reservation survive deletion. An eligible removal frees
+a slot for a new child and removes that option from future ballot choices.
+
+**Unknown** when a late acknowledgement triggers this callback in production.
+Historical label-based ballot totals, proposal history and notifications are
+outside the row and reference deletion implemented here.

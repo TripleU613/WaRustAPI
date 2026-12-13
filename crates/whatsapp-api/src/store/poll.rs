@@ -3,6 +3,7 @@ mod ballots;
 mod edit;
 mod local;
 mod local_ack;
+mod removal;
 #[cfg(all(
     feature = "experimental-signal-crypto",
     feature = "experimental-noise",
@@ -13,6 +14,7 @@ pub use ballots::{DirectPollTally, GroupPollTally};
 pub use edit::{JournalPollOption, PollEditCheck};
 pub use local::LocalPollSave;
 pub use local_ack::LocalPollAck;
+pub use removal::PollChildRemoval;
 mod inbox;
 mod incoming;
 pub use incoming::IncomingPollOption;

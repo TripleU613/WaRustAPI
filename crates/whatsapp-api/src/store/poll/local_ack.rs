@@ -7,7 +7,7 @@ use super::{
 use crate::{
     Result,
     model::{
-        ids::{EventCursor, MessageId},
+        ids::{AccountGeneration, EventCursor, MessageId},
         message::{Direction, MessageContent},
         poll_results::{
             PollAckResult, PollAddition, PollChildVisibility, PollMessageViews, PollOptionAck,
@@ -121,7 +121,7 @@ impl LocalPollAck {
             }
             // Fcy.run 0192..01be and 18U.A0J set 0x15 before update reason 0x17.
             const LATE: i32 = 21;
-            let status_key = to_json(&("poll-child-status-v1", tx.generation(), at))?;
+            let status_key = status_key(tx.generation(), at)?;
             if tx.get_json::<i32>(Table::Inbox, &status_key, 1)? == Some(LATE) {
                 return Ok((PastDeadline, PollChildVisibility::Unchanged));
             }
@@ -180,4 +180,8 @@ impl std::fmt::Debug for LocalPollAck {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         f.write_str("LocalPollAck([redacted])")
     }
+}
+
+pub(super) fn status_key(generation: AccountGeneration, at: EventCursor) -> Result<Vec<u8>> {
+    to_json(&("poll-child-status-v1", generation, at))
 }

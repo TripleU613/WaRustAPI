@@ -1255,6 +1255,19 @@ mod tests {
                 .events
                 .is_empty()
             );
+            use crate::store::poll::PollChildRemoval;
+            let rollback: Result<()> = db.write(|tx| {
+                let original_child = &batch.events[0];
+                let change = PollChildRemoval::Changed { status: Some(21) };
+                assert!(!change.apply(tx, original_child)?);
+                let revoke = PollChildRemoval::Revoked {
+                    displacement_property: 1,
+                    status: None,
+                };
+                assert!(revoke.apply(tx, original_child)?);
+                Err(crate::Error::Cancelled)
+            });
+            assert!(matches!(rollback, Err(crate::Error::Cancelled)));
             let second = n.clone().attr("id", "second");
             let aborted: Result<()> = db.write(|tx| {
                 assert!(publish(tx, b"second", &second, &raw)?);
@@ -1545,7 +1558,44 @@ mod tests {
             ack.apply(&db, &header, &late_id).unwrap().0,
             Ack::PastDeadline
         );
-        assert_eq!(db.write(|tx| tx.trim_events(EventCursor(4))).unwrap(), 4);
+        use crate::store::poll::PollChildRemoval::{Changed, Revoked};
+        let late_entry = db
+            .read_events(&ConsumerId::new("poll-child").unwrap(), EventCursor(3), 1)
+            .unwrap()
+            .events
+            .pop()
+            .unwrap();
+        let cleanup = Changed { status: None };
+        let mut forged = late_entry.clone();
+        forged.event_id = header.event_id;
+        assert!(!db.write(|tx| cleanup.apply(tx, &forged)).unwrap());
+        assert_eq!(
+            save(&db, "NEW", "D"),
+            Refused(JournalPollOption::Refused(LocalPollError::Duplicate))
+        );
+        let aborted: Result<()> = db.write(|tx| {
+            assert!(cleanup.apply(tx, &late_entry)?);
+            Err(crate::Error::Cancelled)
+        });
+        assert!(aborted.is_err());
+        assert!(db.write(|tx| cleanup.apply(tx, &late_entry)).unwrap());
+        assert!(!db.write(|tx| cleanup.apply(tx, &late_entry)).unwrap());
+        assert_eq!(save(&db, "LATE", "D"), IdInUse(EventCursor(4)));
+        assert_eq!(save(&db, "NEW", "D"), Saved(EventCursor(5)));
+        let revoke = |property| Revoked {
+            displacement_property: property,
+            status: Some(7),
+        };
+        assert!(!db.write(|tx| revoke(0).apply(tx, &page.events[0])).unwrap());
+        assert!(db.write(|tx| revoke(1).apply(tx, &page.events[0])).unwrap());
+        assert_eq!(ack.apply(&db, &header, &id).unwrap().0, Ack::Unresolved);
+        let mut remaining = vec!["A".to_owned(), "B".to_owned()];
+        db.write(|tx| {
+            PollCheckpoint::extend_vote_options(tx, &m.key.chat, PEER, &m.key.id, &mut remaining)
+        })
+        .unwrap();
+        assert_eq!(remaining, ["A", "B"]);
+        assert_eq!(db.write(|tx| tx.trim_events(EventCursor(5))).unwrap(), 5);
         assert_eq!(save(&db, "LOCAL", "C"), IdInUse(at));
         db.write(|tx| tx.bump_generation()).unwrap();
         assert_eq!(save(&db, "LOCAL", "C"), Refused(JournalPollOption::Stale));

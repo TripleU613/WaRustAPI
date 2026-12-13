@@ -1,0 +1,42 @@
+{
+  "callback.txt": {
+    "bytes": 6206,
+    "sha256": "17189b33e773892300069f438bd2042609970ce06b50c420c38e66d184b9c00b"
+  },
+  "change.txt": {
+    "bytes": 3650,
+    "sha256": "7edf10bb6bb867ac0643d711d306dc6555717a48952a1c3962fec329dae85605"
+  },
+  "delete.txt": {
+    "bytes": 1422,
+    "sha256": "3f83673895c0bff0bb954217f358c79aa90fe8e7d5b4727b1c7534bab800d290"
+  },
+  "inventory.json": {
+    "bytes": 2741,
+    "sha256": "362fcbfe5a062331bf8c4ee4c0eb6b616ee57b7a34d020c1a8b631aa9740a13a"
+  },
+  "manifest.json": {
+    "bytes": 1000,
+    "sha256": "af9eafff8b7060c2d4513d4adb98ec0d35c98c8b86dcf2b4ab47a31ae8fd25ef"
+  },
+  "refresh.txt": {
+    "bytes": 839,
+    "sha256": "a3e5ab863aa38e43b5299fede127c375fde5238a2f533bd771c5ff52ccabe5b6"
+  },
+  "remove.txt": {
+    "bytes": 5530,
+    "sha256": "d6b7956dab7dfbf50d5df6a86174d4ef178ea4db5deb06065bc80ec1c39b340a"
+  },
+  "status-change.txt": {
+    "bytes": 1906,
+    "sha256": "17e093f1dcc845febacd97a83641be1090ed0bf10c2ddaac7927eef1c04cc826"
+  },
+  "targets.json": {
+    "bytes": 1637,
+    "sha256": "d33ecd6988a4ce6d79bab45076f497b206c77e1c597a472fcec77195432f90e9"
+  },
+  "tokens.json": {
+    "bytes": 23020,
+    "sha256": "eb23b56ce46354e68e6c09f38d69e568e8c3a7c012bc02450e15454531cb002a"
+  }
+}

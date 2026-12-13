@@ -1904,6 +1904,13 @@
       "description": "Reconcile an own acknowledgement including rejected pending rows and supplied PollMessageViews. Returns PollAckResult and Unchanged, Missing, LegacyDisplacement or Hidden with refresh_preview. LegacyDisplacement removes the supplied old row and cache entry and invalidates matching preview slots. Uses the supplied displacement property. No notification is sent."
     },
     {
+      "symbol": "whatsapp_api::store::poll::PollChildRemoval::apply",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Apply an offline poll association removal to a retained child EventEnvelope inside a write transaction. Changed takes optional status. Revoked takes displacement_property and optional status. Returns true only on option deletion. Trimmed cursors propagate store errors. No network action or journal deletion."
+    },
+    {
       "symbol": "whatsapp_api::store::poll::LocalPollAck::apply",
       "x-cli": null,
       "x-transport": ["library"],

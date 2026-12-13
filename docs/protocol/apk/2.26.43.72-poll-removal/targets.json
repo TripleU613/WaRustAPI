@@ -1,0 +1,68 @@
+{
+  "callback": {
+    "class": "LX/0y7;",
+    "file": "callback.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "C4R",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/store/poll/removal.rs"
+    ]
+  },
+  "change": {
+    "class": "LX/0y7;",
+    "file": "change.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "Bfq",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/store/poll/removal.rs"
+    ]
+  },
+  "delete": {
+    "class": "LX/16P;",
+    "file": "delete.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0D",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/store/poll/removal.rs"
+    ]
+  },
+  "refresh": {
+    "class": "LX/F11;",
+    "file": "refresh.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A04",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/store/poll/removal.rs"
+    ]
+  },
+  "remove": {
+    "class": "LX/FZp;",
+    "file": "remove.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "CwA",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/store/poll/removal.rs"
+    ]
+  },
+  "status-change": {
+    "class": "LX/FZp;",
+    "file": "status-change.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "CwD",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/store/poll/removal.rs"
+    ]
+  }
+}

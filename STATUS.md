@@ -1,3 +1,5 @@
+**Poll child removal (2026-12-13, offline).** PollChildRemoval::apply handles pending failures and property-controlled revocation against retained children. [Callback evidence and limits](docs/protocol/poll-add.md#removing-an-associated-option)
+
 **Saved poll acknowledgements (2026-12-13, offline).** LocalPollAck::apply reconciles supplied acknowledgement inputs against a reserved journal child and its creation. [Deadline, replay and cleanup](docs/protocol/poll-add.md#resolving-a-saved-local-child)
 
 **Pending poll children (2026-12-13, offline).** Local proposals can be saved with their parent index, pending row and replay reservation in one encrypted transaction. [Storage and limits](docs/protocol/poll-add.md#saving-a-pending-local-child)
