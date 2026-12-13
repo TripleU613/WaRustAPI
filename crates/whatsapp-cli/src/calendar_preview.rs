@@ -27,6 +27,15 @@ pub fn run(json: bool) -> Result<(), Error> {
         println!();
     } else {
         match result {
+            CalendarResult::EventSummary {
+                resource_id,
+                kept_utf16,
+                shortened,
+                split_surrogate,
+            } => println!(
+                "Calendar summary {} ({kept_utf16} UTF-16 units, shortened {shortened}, split surrogate {split_surrogate})",
+                resource_id.unwrap_or("name")
+            ),
             CalendarResult::StartFire {
                 display: Some(display),
                 ..

@@ -422,3 +422,57 @@ fn event_label_uses_earlier_limit_and_one_day_resource() {
         assert_eq!(result["display"]["builder"]["label"]["resource_id"], id);
     }
 }
+
+#[test]
+fn plain_event_summary_selects_resources_and_redacts_event_fields() {
+    for own in [true, false] {
+        for (kind, a, b, prefix) in [
+            ("updated", "19d3", "19d4", "Updated "),
+            ("canceled", "1993", "1994", "Canceled "),
+            ("going", "1a9a", "1a9b", "Going to "),
+            ("going_with_guest", "1a9d", "1a9e", "Going with guest to "),
+            ("not_going", "1aa1", "1aa2", "Not going to "),
+            ("maybe", "1a9f", "1aa0", "Maybe going to "),
+        ] {
+            let out = preview(
+                json!({"kind":"event_summary","event_name":"private","is_self":own,"action":{"type":kind}}),
+            );
+            assert_eq!(
+                out["resource_id"],
+                format!("0x7f12{}", if own { a } else { b })
+            );
+            assert_eq!(out["kept_utf16"], prefix.len() + 7 + 3);
+            assert!(!out.to_string().contains("private"));
+        }
+        let out = preview(
+            json!({"kind":"event_summary","event_name":"private","is_self":own,"action":{"type":"created","date_label":"Fri","start_ms":0,"utc_offset_minutes":330}}),
+        );
+        let prefix = if own {
+            "Created an event"
+        } else {
+            "Invited you to an event"
+        };
+        assert_eq!(
+            out["kept_utf16"],
+            format!("🗓 {prefix}: private on Fri at 5:30AM")
+                .encode_utf16()
+                .count()
+        );
+        assert_eq!(
+            out["resource_id"],
+            if own { "0x7f1219b7" } else { "0x7f1219b8" }
+        );
+        assert!(!out.to_string().contains("Fri"));
+    }
+    let out = preview(
+        json!({"kind":"event_summary","event_name":"a".repeat(1019)+"🚲test","is_self":false,"action":{"type":"name"}}),
+    );
+    assert!(out["resource_id"].is_null());
+    assert_eq!(out["split_surrogate"], true);
+    assert_eq!(out["kept_utf16"], 1024);
+    let out = preview(
+        json!({"kind":"event_summary","event_name":"🚲","is_self":false,"action":{"type":"started"}}),
+    );
+    assert_eq!(out["resource_id"], "0x7f121ab5");
+    assert_eq!(out["kept_utf16"], 17);
+}

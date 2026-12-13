@@ -1,0 +1,35 @@
+{
+  "apk_sha256": "887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e",
+  "include_exception_tables": true,
+  "include_register_flow": true,
+  "include_method_signatures": true,
+  "targets": {
+    "date": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/calendar/label.rs"
+      ],
+      "anchors": [],
+      "method": "A04",
+      "class": "LX/0Fe;",
+      "method_shorty": "LLJ"
+    },
+    "local_hour": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/calendar/label.rs"
+      ],
+      "anchors": [],
+      "method": "A03",
+      "class": "LX/B3t;",
+      "method_shorty": "LLLJ"
+    },
+    "grammar": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/calendar/label.rs"
+      ],
+      "anchors": [],
+      "method": "A00",
+      "class": "LX/B3s;",
+      "method_shorty": "LLLIZ"
+    }
+  }
+}

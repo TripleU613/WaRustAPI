@@ -2438,7 +2438,7 @@
       "x-cli": "calendar-preview",
       "x-transport": ["library", "cli"],
       "x-live": false,
-      "description": "Evaluate supplied Android calendar text limits, start alarms, reminder decisions or invitation status context without printing event text."
+      "description": "Evaluate supplied Android calendar summaries, text limits, start alarms, reminder decisions or invitation status context without printing event text."
     },
     {
       "symbol": "whatsapp_api::model::status_ranking::engagement",
@@ -26926,7 +26926,7 @@
           "Messages"
         ],
         "summary": "Preview Android calendar text checks, start alarms, reminder decisions or invitation status offline",
-        "description": "CLI only. JSON stdin up to 8 MiB. Supply signed UTF-16 limits for name and details, or feature level and parser context. Text checks return the first failure number or null. A disabled invitation feature returns null for displayed. No links are opened or messages sent. Reminder scheduling assumes caller eligibility. Alarm processing uses now_ms for the grace check and start_check_ms for the second reading. Continue means further checks remain. Neither preview sets alarms or posts notifications. For reminder_change use incoming only for received events. Supply the first matching RSVP and property 0x520d as include_unknown. eligible_state represents 7M3.A03 equal to 02X.A00. The previous cancellation request precedes the new decision. Removal returns null for decision. For start_change, now_ms controls the event elapsed check. The shared change snapshot retains reminder fields but start scheduling ignores them. A schedule decision indicates a call to the alarm manager only. For start_fire, the absolute Java long difference between start_ms and now_ms must be at most eleven minutes. Continue leaves display checks pending. For start_fire and reminder_fire, optional display supplies the current Android SDK, channel settings and a fresh attendance response. Omit incoming for a locally authored event. Only a continue decision with settings includes display. The channel field identifies the argument source and invoke_display indicates a call to the display helper. Optional display.content contains resolved record presence, title and formatted body. If the display helper runs, builder reports missing inputs or the category, notification ID and retained UTF-16 lengths. No text or event identifier is returned. Alternatively pass body as an event_name and utc_offset_minutes object. Default English formatting applies the earlier 1024-unit limit and includes label metadata. Supply the effective UTC offset at the event start.",
+        "description": "CLI only. JSON stdin up to 8 MiB. Supply signed UTF-16 limits for name and details, or feature level and parser context. Text checks return the first failure number or null. A disabled invitation feature returns null for displayed. No links are opened or messages sent. Reminder scheduling assumes caller eligibility. Alarm processing uses now_ms for the grace check and start_check_ms for the second reading. Continue means further checks remain. Neither preview sets alarms or posts notifications. For reminder_change use incoming only for received events. Supply the first matching RSVP and property 0x520d as include_unknown. eligible_state represents 7M3.A03 equal to 02X.A00. The previous cancellation request precedes the new decision. Removal returns null for decision. For start_change, now_ms controls the event elapsed check. The shared change snapshot retains reminder fields but start scheduling ignores them. A schedule decision indicates a call to the alarm manager only. For start_fire, the absolute Java long difference between start_ms and now_ms must be at most eleven minutes. Continue leaves display checks pending. For start_fire and reminder_fire, optional display supplies the current Android SDK, channel settings and a fresh attendance response. Omit incoming for a locally authored event. Only a continue decision with settings includes display. The channel field identifies the argument source and invoke_display indicates a call to the display helper. Optional display.content contains resolved record presence, title and formatted body. If the display helper runs, builder reports missing inputs or the category, notification ID and retained UTF-16 lengths. No text or event identifier is returned. Alternatively pass body as an event_name and utc_offset_minutes object. Default English formatting applies the earlier 1024-unit limit and includes label metadata. Supply the effective UTC offset at the event start. For event_summary, is_self supplies the resolved identity predicate. Created actions require a preformatted date_label and the effective offset at start_ms. The result omits all text and returns a null resource_id for a bare name.",
         "operationId": "calendarPreview",
         "x-library": [
           "whatsapp_cli::calendar_preview::run",
@@ -27299,6 +27299,81 @@
                         ]
                       }
                     }
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "kind",
+                      "event_name",
+                      "is_self",
+                      "action"
+                    ],
+                    "properties": {
+                      "kind": {
+                        "type": "string",
+                        "const": "event_summary"
+                      },
+                      "event_name": {
+                        "type": "string"
+                      },
+                      "is_self": {
+                        "type": "boolean"
+                      },
+                      "action": {
+                        "oneOf": [
+                          {
+                            "type": "object",
+                            "additionalProperties": false,
+                            "required": [
+                              "type",
+                              "date_label",
+                              "start_ms",
+                              "utc_offset_minutes"
+                            ],
+                            "properties": {
+                              "type": {
+                                "type": "string",
+                                "const": "created"
+                              },
+                              "date_label": {
+                                "type": "string"
+                              },
+                              "start_ms": {
+                                "type": "integer",
+                                "format": "int64"
+                              },
+                              "utc_offset_minutes": {
+                                "type": "integer",
+                                "format": "int32"
+                              }
+                            }
+                          },
+                          {
+                            "type": "object",
+                            "additionalProperties": false,
+                            "required": [
+                              "type"
+                            ],
+                            "properties": {
+                              "type": {
+                                "type": "string",
+                                "enum": [
+                                  "updated",
+                                  "canceled",
+                                  "going",
+                                  "going_with_guest",
+                                  "not_going",
+                                  "maybe",
+                                  "started",
+                                  "name"
+                                ]
+                              }
+                            }
+                          }
+                        ]
+                      }
+                    }
                   }
                 ]
               }
@@ -27547,6 +27622,58 @@
                               "$ref": "#/components/schemas/CalendarBuilder"
                             }
                           }
+                        }
+                      }
+                    },
+                    {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "kind",
+                        "resource_id",
+                        "kept_utf16",
+                        "shortened",
+                        "split_surrogate"
+                      ],
+                      "properties": {
+                        "kind": {
+                          "type": "string",
+                          "const": "event_summary"
+                        },
+                        "resource_id": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "enum": [
+                            "0x7f1219b7",
+                            "0x7f1219b8",
+                            "0x7f1219d3",
+                            "0x7f1219d4",
+                            "0x7f121993",
+                            "0x7f121994",
+                            "0x7f121a9a",
+                            "0x7f121a9b",
+                            "0x7f121a9d",
+                            "0x7f121a9e",
+                            "0x7f121aa1",
+                            "0x7f121aa2",
+                            "0x7f121a9f",
+                            "0x7f121aa0",
+                            "0x7f121ab5",
+                            null
+                          ]
+                        },
+                        "kept_utf16": {
+                          "type": "integer",
+                          "minimum": 3,
+                          "maximum": 1027
+                        },
+                        "shortened": {
+                          "type": "boolean"
+                        },
+                        "split_surrogate": {
+                          "type": "boolean"
                         }
                       }
                     }

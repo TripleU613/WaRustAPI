@@ -169,7 +169,7 @@ impl Cli {
 enum Cmd {
     /// Preview ordinary poll or quiz rows offline from supplied counts.
     PollDisplay(poll_display::Preview),
-    /// Check calendar text limits, start alarms, reminders or invitation display status from JSON on stdin, offline.
+    /// Check calendar summaries, text limits, start alarms, reminders or invitation display status from JSON on stdin, offline.
     CalendarPreview,
     /// Aggregate status engagement from daily numeric rows on stdin, offline.
     StatusEngagement,

@@ -351,3 +351,43 @@ ID and any early truncation or split surrogate. The CLI omits the label text.
 **Unknown on device.** Default English resources are the only localized
 templates implemented here. The preview does not resolve a device time zone
 or guarantee identical Unicode casing across Android and Rust versions.
+
+### Plain event summaries
+
+**Confirmed in Android 2.26.43.72.** [LX/1ac.A00](apk/2.26.43.72-calendar-labels/format.txt)
+reads the LX/09F.BVC result at 000c before dispatching on the action at 001c.
+The preview takes this resolved predicate as `is_self`. Cases 0 through 6
+select distinct resources for each identity. The default English wording
+differs only for creation. Resource suffixes below follow 0x7f12 and can
+be checked with `aapt2 dump resources` on the same APK.
+
+| Case | Action | Self | Other |
+|---|---|---|---|
+| 0 | created | 19b7 | 19b8 |
+| 1 | updated | 19d3 | 19d4 |
+| 2 | canceled | 1993 | 1994 |
+| 3 | going | 1a9a | 1a9b |
+| 4 | going_with_guest | 1a9d | 1a9e |
+| 5 | not_going | 1aa1 | 1aa2 |
+| 6 | maybe | 1a9f | 1aa0 |
+| 7 | started | 1ab5 | 1ab5 |
+| 8 | name | none | none |
+
+Creation uses [LX/0Fe.A04](apk/2.26.43.72-calendar-summaries/date.txt) with
+date pattern key 0xab. Supply the formatted date as `date_label`. The clock
+uses the effective offset at the event start. [LX/B3t.A03](apk/2.26.43.72-calendar-summaries/local_hour.txt)
+passes the local hour to [LX/B3s.A00](apk/2.26.43.72-calendar-summaries/grammar.txt),
+which leaves English text unchanged. The plain output path uses the
+[same titlecase, shortening and calendar prefix](#default-english-notification-labels)
+as start notifications.
+
+Example JSON stdin for `whatsapp-cli --json calendar-preview` follows.
+
+```json
+{"kind":"event_summary","event_name":"Workshop","is_self":false,"action":{"type":"created","date_label":"Thu","start_ms":0,"utc_offset_minutes":330}}
+```
+
+The output reports resource `0x7f1219b8` and UTF-16 length metadata.
+For other actions supply just the type inside `action`. **Unknown on device.**
+The preview leaves localized date patterns, additional caller text limits and
+rich TextView rendering unverified.

@@ -17,7 +17,7 @@ pub(super) struct EventText {
 
 #[derive(Debug, Serialize)]
 pub(super) struct Label {
-    resource_id: &'static str,
+    resource_id: Option<&'static str>,
     shortened: bool,
     split_surrogate: bool,
 }
@@ -78,24 +78,121 @@ impl EventText {
                 }
             }
         };
-        // LX/CMU.A01 takes 0x3fc units plus ellipsis above 0x400.
-        // A02 prepends the calendar and space only after this cut.
-        let mut units: Vec<_> = titlecase(&text).encode_utf16().take(1025).collect();
-        let shortened = units.len() > 1024;
-        let split_surrogate = shortened && matches!(units[1020], 0xdc00..=0xdfff);
-        if shortened {
-            units.truncate(1020);
-            units.push(0x2026);
+        decorate(Some(resource_id), &text)
+    }
+}
+
+fn decorate(resource_id: Option<&'static str>, text: &str) -> (Vec<u16>, Label) {
+    // LX/CMU.A01 takes 0x3fc units plus ellipsis above 0x400.
+    // A02 prepends the calendar and space only after this cut.
+    let mut units: Vec<_> = titlecase(text).encode_utf16().take(1025).collect();
+    let shortened = units.len() > 1024;
+    let split_surrogate = shortened && matches!(units[1020], 0xdc00..=0xdfff);
+    if shortened {
+        units.truncate(1020);
+        units.push(0x2026);
+    }
+    let body = "🗓 ".encode_utf16().chain(units).collect();
+    (
+        body,
+        Label {
+            resource_id,
+            shortened,
+            split_surrogate,
+        },
+    )
+}
+
+/// Plain event label branches in Android 2.26.43.72 LX/1ac.A00.
+#[derive(Deserialize)]
+#[serde(tag = "type", rename_all = "snake_case", deny_unknown_fields)]
+pub enum SummaryAction {
+    /// Case 0 with resolved LX/0Fe.A04 date.
+    Created {
+        /// Android-formatted date in the event time zone.
+        date_label: String,
+        /// Event timestamp in milliseconds.
+        start_ms: i64,
+        /// Effective offset at the event start.
+        utc_offset_minutes: i32,
+    },
+    /// Case 1.
+    Updated,
+    /// Case 2.
+    Canceled,
+    /// Case 3.
+    Going,
+    /// Case 4.
+    GoingWithGuest,
+    /// Case 5.
+    NotGoing,
+    /// Case 6.
+    Maybe,
+    /// Case 7.
+    Started,
+    /// Case 8.
+    Name,
+}
+impl std::fmt::Debug for SummaryAction {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str("SummaryAction([redacted])")
+    }
+}
+impl SummaryAction {
+    fn template(&self, name: &str, is_self: bool) -> (Option<&'static str>, String) {
+        // LX/1ac.A00 0172–02b8, default strings from the same APK's resources.arsc.
+        let select = |own, other| if is_self { own } else { other };
+        let (id, text) = match self {
+            Self::Created {
+                date_label,
+                start_ms,
+                utc_offset_minutes,
+            } => {
+                let time = clock(*start_ms, *utc_offset_minutes);
+                let prefix = select("created an event", "invited you to an event");
+                (
+                    select("0x7f1219b7", "0x7f1219b8"),
+                    format!("{prefix}: {name} on {date_label} at {time}"),
+                )
+            }
+            Self::Updated => (
+                select("0x7f1219d3", "0x7f1219d4"),
+                format!("Updated {name}"),
+            ),
+            Self::Canceled => (
+                select("0x7f121993", "0x7f121994"),
+                format!("Canceled {name}"),
+            ),
+            Self::Going => (
+                select("0x7f121a9a", "0x7f121a9b"),
+                format!("Going to {name}"),
+            ),
+            Self::GoingWithGuest => (
+                select("0x7f121a9d", "0x7f121a9e"),
+                format!("Going with guest to {name}"),
+            ),
+            Self::NotGoing => (
+                select("0x7f121aa1", "0x7f121aa2"),
+                format!("Not going to {name}"),
+            ),
+            Self::Maybe => (
+                select("0x7f121a9f", "0x7f121aa0"),
+                format!("Maybe going to {name}"),
+            ),
+            Self::Started => ("0x7f121ab5", format!("{name} has started")),
+            Self::Name => return (None, name.to_owned()),
+        };
+        (Some(id), text)
+    }
+    pub(super) fn evaluate(&self, name: &str, is_self: bool) -> super::CalendarResult {
+        let (resource_id, text) = self.template(name, is_self);
+        let (units, label) = decorate(resource_id, &text);
+        super::CalendarResult::EventSummary {
+            resource_id,
+            kept_utf16: units.len(),
+            shortened: label.shortened,
+            split_surrogate: label.split_surrogate,
         }
-        let body = "🗓 ".encode_utf16().chain(units).collect();
-        (
-            body,
-            Label {
-                resource_id,
-                shortened,
-                split_surrogate,
-            },
-        )
     }
 }
 

@@ -1,0 +1,41 @@
+{
+  "date": {
+    "class": "LX/0Fe;",
+    "file": "date.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A04",
+    "method_shorty": "LLJ",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/calendar/label.rs"
+    ]
+  },
+  "grammar": {
+    "class": "LX/B3s;",
+    "file": "grammar.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A00",
+    "method_shorty": "LLLIZ",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/calendar/label.rs"
+    ]
+  },
+  "local_hour": {
+    "class": "LX/B3t;",
+    "file": "local_hour.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A03",
+    "method_shorty": "LLLJ",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/calendar/label.rs"
+    ]
+  }
+}

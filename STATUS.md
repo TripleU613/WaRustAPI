@@ -1,3 +1,5 @@
+**Plain calendar summaries (2026-12-13, offline).** [Nine event actions](docs/protocol/calendar.md#plain-event-summaries) select Android resources from the action and supplied identity predicate. Dates use supplied labels. Device rendering remains open.
+
 **Calendar labels (2026-12-13, offline).** [Default English notification formatting](docs/protocol/calendar.md#default-english-notification-labels) selects start or reminder resources and applies the earlier UTF-16 limit. Other locales and device rendering remain open.
 
 **Calendar notification builder (2026-12-13, offline).** [Builder checks](docs/protocol/calendar.md#calendar-notification-builder) distinguish missing labels, limit title and body independently in UTF-16 and report the start or reminder ID. Device rendering remains unverified.

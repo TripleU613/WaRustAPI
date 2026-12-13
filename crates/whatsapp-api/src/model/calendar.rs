@@ -1,5 +1,6 @@
 //! Private Android event snapshots and invitations.
 mod label;
+pub use label::SummaryAction;
 mod reminder;
 use super::message::{Degrees, LocationThumbnail};
 pub use reminder::{
@@ -180,6 +181,15 @@ impl InvitationStatus {
 #[derive(Deserialize)]
 #[serde(tag = "kind", rename_all = "snake_case", deny_unknown_fields)]
 pub enum CalendarPreview {
+    /// Default English plain event summary in LX/1ac.A00.
+    EventSummary {
+        /// Private name, never echoed.
+        event_name: String,
+        /// Supplied LX/09F.BVC result for the selected identity.
+        is_self: bool,
+        /// Action and any date inputs.
+        action: SummaryAction,
+    },
     /// Start notification after successful event and chat lookup.
     StartFire {
         /// Event start in milliseconds.
@@ -273,6 +283,17 @@ impl std::fmt::Debug for CalendarPreview {
 #[derive(Debug, Serialize)]
 #[serde(tag = "kind", rename_all = "snake_case")]
 pub enum CalendarResult {
+    /// Redacted plain event summary metadata.
+    EventSummary {
+        /// Selected Android resource, absent for a bare name.
+        resource_id: Option<&'static str>,
+        /// Final UTF-16 units including calendar prefix.
+        kept_utf16: usize,
+        /// Whether the earlier 1,024-unit limit was crossed.
+        shortened: bool,
+        /// Whether the cut split a surrogate pair.
+        split_surrogate: bool,
+    },
     /// Initial checks for a start notification.
     StartFire {
         /// First outcome before display processing.
@@ -321,6 +342,11 @@ impl CalendarPreview {
     /// Apply the resolved Android 2.26.43.72 checks offline.
     pub fn evaluate(&self) -> CalendarResult {
         match self {
+            Self::EventSummary {
+                event_name,
+                is_self,
+                action,
+            } => action.evaluate(event_name, *is_self),
             Self::StartFire {
                 start_ms,
                 now_ms,

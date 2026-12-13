@@ -36,7 +36,7 @@ Usage: whatsapp-cli poll-display [OPTIONS]...
 
 ## whatsapp-cli calendar-preview
 
-Check calendar text limits, start alarms, reminders or invitation display status from JSON on stdin, offline
+Check calendar summaries, text limits, start alarms, reminders or invitation display status from JSON on stdin, offline
 
 ```
 Usage: whatsapp-cli calendar-preview [OPTIONS]...
