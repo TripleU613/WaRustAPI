@@ -1,0 +1,89 @@
+{
+  "apk_sha256": "887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e",
+  "include_exception_tables": true,
+  "include_register_flow": true,
+  "include_method_signatures": true,
+  "targets": {
+    "schedule": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/calendar/reminder.rs"
+      ],
+      "anchors": [],
+      "method": "A05",
+      "class": "LX/8Tu;",
+      "method_shorty": "VL"
+    },
+    "before": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/calendar/reminder.rs"
+      ],
+      "anchors": [],
+      "method": "A07",
+      "class": "LX/8Tu;",
+      "method_shorty": "VL"
+    },
+    "incoming": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/calendar/reminder.rs"
+      ],
+      "anchors": [],
+      "method": "A04",
+      "class": "LX/8Tu;",
+      "method_shorty": "VLZ"
+    },
+    "cancel": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/calendar/reminder.rs"
+      ],
+      "anchors": [],
+      "method": "A02",
+      "class": "LX/8Tu;",
+      "method_shorty": "VLL"
+    },
+    "edit": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/calendar/reminder.rs"
+      ],
+      "anchors": [],
+      "method": "C4X",
+      "class": "LX/8Tu;",
+      "method_shorty": "VLL"
+    },
+    "remove": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/calendar/reminder.rs"
+      ],
+      "anchors": [],
+      "method": "C4j",
+      "class": "LX/8Tu;",
+      "method_shorty": "VLL"
+    },
+    "elapsed": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/calendar/reminder.rs"
+      ],
+      "anchors": [],
+      "method": "A0A",
+      "class": "LX/89h;",
+      "method_shorty": "ZL"
+    },
+    "tolerance": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/calendar/reminder.rs"
+      ],
+      "anchors": [],
+      "method": "<clinit>",
+      "class": "LX/8bm;",
+      "method_shorty": "V"
+    },
+    "fire": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/calendar/reminder.rs"
+      ],
+      "anchors": [],
+      "method": "run",
+      "class": "LX/8bm;",
+      "method_shorty": "V"
+    }
+  }
+}

@@ -1,5 +1,7 @@
 //! Private Android event snapshots and invitations.
+mod reminder;
 use super::message::{Degrees, LocationThumbnail};
+pub use reminder::{Decision as ReminderDecision, Reminder};
 use serde::{Deserialize, Serialize};
 /// Android EC5 status before local membership overrides.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
@@ -171,10 +173,34 @@ impl InvitationStatus {
     }
 }
 
-/// Resolved inputs for Android's event text checks or invitation status.
+/// Resolved inputs for Android's event text, reminder or invitation checks.
 #[derive(Deserialize)]
 #[serde(tag = "kind", rename_all = "snake_case", deny_unknown_fields)]
 pub enum CalendarPreview {
+    /// LX/8Tu.A05 after caller eligibility checks.
+    ReminderSchedule {
+        /// Event reminder inputs.
+        event: Reminder,
+        /// Resolved property 0x559c.
+        enabled: bool,
+        /// Adjusted clock in milliseconds.
+        now_ms: i64,
+    },
+    /// Initial LX/8bm.run checks after event and chat lookup.
+    ReminderFire {
+        /// Event reminder inputs.
+        event: Reminder,
+        /// Current cancellation flag.
+        canceled: bool,
+        /// Adjusted clock at the grace check.
+        now_ms: i64,
+        /// Separate clock at the event start check.
+        start_check_ms: i64,
+        /// Resolved notification suppression.
+        muted: bool,
+        /// Current chat state.
+        archived: bool,
+    },
     /// FOx.CR7 text checks only. The preview never returns the supplied text.
     EventText {
         /// Optional event name to validate.
@@ -213,6 +239,11 @@ impl std::fmt::Debug for CalendarPreview {
 #[derive(Debug, Serialize)]
 #[serde(tag = "kind", rename_all = "snake_case")]
 pub enum CalendarResult {
+    /// Local alarm decision only.
+    Reminder {
+        /// First matching outcome.
+        decision: ReminderDecision,
+    },
     /// First failed text check in Android order.
     EventText {
         /// EpW check number or null if all text checks pass.
@@ -231,6 +262,23 @@ impl CalendarPreview {
     /// Apply the resolved Android 2.26.43.72 checks offline.
     pub fn evaluate(&self) -> CalendarResult {
         match self {
+            Self::ReminderSchedule {
+                event,
+                enabled,
+                now_ms,
+            } => CalendarResult::Reminder {
+                decision: event.schedule(*enabled, *now_ms),
+            },
+            Self::ReminderFire {
+                event,
+                canceled,
+                now_ms,
+                start_check_ms,
+                muted,
+                archived,
+            } => CalendarResult::Reminder {
+                decision: event.fire(*canceled, *now_ms, *start_check_ms, *muted, *archived),
+            },
             Self::Invitation {
                 feature_level,
                 status_code,

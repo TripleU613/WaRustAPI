@@ -1,0 +1,119 @@
+{
+  "before": {
+    "class": "LX/8Tu;",
+    "file": "before.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A07",
+    "method_shorty": "VL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/calendar/reminder.rs"
+    ]
+  },
+  "cancel": {
+    "class": "LX/8Tu;",
+    "file": "cancel.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A02",
+    "method_shorty": "VLL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/calendar/reminder.rs"
+    ]
+  },
+  "edit": {
+    "class": "LX/8Tu;",
+    "file": "edit.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "C4X",
+    "method_shorty": "VLL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/calendar/reminder.rs"
+    ]
+  },
+  "elapsed": {
+    "class": "LX/89h;",
+    "file": "elapsed.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0A",
+    "method_shorty": "ZL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/calendar/reminder.rs"
+    ]
+  },
+  "fire": {
+    "class": "LX/8bm;",
+    "file": "fire.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "run",
+    "method_shorty": "V",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/calendar/reminder.rs"
+    ]
+  },
+  "incoming": {
+    "class": "LX/8Tu;",
+    "file": "incoming.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A04",
+    "method_shorty": "VLZ",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/calendar/reminder.rs"
+    ]
+  },
+  "remove": {
+    "class": "LX/8Tu;",
+    "file": "remove.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "C4j",
+    "method_shorty": "VLL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/calendar/reminder.rs"
+    ]
+  },
+  "schedule": {
+    "class": "LX/8Tu;",
+    "file": "schedule.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A05",
+    "method_shorty": "VL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/calendar/reminder.rs"
+    ]
+  },
+  "tolerance": {
+    "class": "LX/8bm;",
+    "file": "tolerance.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "<clinit>",
+    "method_shorty": "V",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/calendar/reminder.rs"
+    ]
+  }
+}

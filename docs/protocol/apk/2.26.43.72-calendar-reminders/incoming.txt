@@ -1,0 +1,43 @@
+# APK-derived structural disassembly: LX/8Tu;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A04(VLZ) flags=0x12 registers=9
+  # full signature: LX/8Tu;->A04(LX/18U;Z)V
+  0000..0004 op=20 instance-of v0, v7, LX/7M3;
+  0004..0008 op=38 if-eqz v0, +0x3a
+  0008..000c op=54 iget-object v0, v6, LX/8Tu;->A02:LX/05a;
+  000c..0012 op=71 invoke-static {v0}, LX/05a;->A03(LX/05a;)Ljava/lang/Object;
+  0012..0014 op=0c move-result-object v0
+  0014..0018 op=1f check-cast v0, LX/89h;
+  0018..001a op=07 move-object v5, v7
+  001a..001e op=1f check-cast v5, LX/7M3;
+  001e..0024 op=6e invoke-virtual {v0, v5}, LX/89h;->A0A(LX/7M3;)Z
+  0024..0026 op=0a move-result v0
+  0026..002a op=39 if-nez v0, +0x29
+  002a..002e op=55 iget-boolean v0, v5, LX/7M3;->A0A:Z
+  002e..0032 op=39 if-nez v0, +0x26
+  0032..0036 op=54 iget-object v1, v5, LX/7M3;->A03:Ljava/lang/Integer;
+  0036..003a op=62 sget-object v0, LX/02X;->A00:Ljava/lang/Integer;
+  003a..003e op=33 if-ne v1, v0, +0x20
+  003e..0042 op=55 iget-boolean v0, v5, LX/7M3;->A09:Z
+  0042..0046 op=38 if-eqz v0, +0x1b
+  0046..004a op=53 iget-wide v3, v5, LX/7M3;->A00:J
+  004a..004e op=16 const-wide/16 v1, #0x0
+  004e..0052 op=31 cmp-long v0, v3, v1
+  0052..0056 op=3d if-lez v0, +0x13
+  0056..005a op=54 iget-object v0, v6, LX/8Tu;->A03:LX/05a;
+  005a..0060 op=71 invoke-static {v0}, LX/05a;->A03(LX/05a;)Ljava/lang/Object;
+  0060..0062 op=0c move-result-object v2
+  0062..0066 op=1f check-cast v2, LX/87y;
+  0066..0068 op=12 const/4 v1, #0x5
+  0068..006c op=22 new-instance v0, LX/8dD;
+  006c..0072 op=70 invoke-direct {v0, v6, v7, v1, v8}, LX/8dD;-><init>(Ljava/lang/Object;Ljava/lang/Object;IZ)V
+  0072..0078 op=6e invoke-virtual {v2, v5, v0}, LX/87y;->A01(LX/7M3;Lkotlin/jvm/functions/Function1;)V
+  0078..007a op=0e return-void
+  007a..007e op=1a const-string v0, "Cannot set reminder for a cancelled event"
+  007e..0084 op=71 invoke-static {v0}, Lcom/whatsapp/infra/logging/Log;->w(Ljava/lang/String;)V
+  0084..0086 op=0e return-void
+  # exception table: 0 try range(s)
+.end method

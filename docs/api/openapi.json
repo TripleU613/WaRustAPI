@@ -2438,7 +2438,7 @@
       "x-cli": "calendar-preview",
       "x-transport": ["library", "cli"],
       "x-live": false,
-      "description": "Evaluate supplied Android calendar text limits or invitation status context without printing event text."
+      "description": "Evaluate supplied Android calendar text limits, reminder decisions or invitation status context without printing event text."
     },
     {
       "symbol": "whatsapp_api::model::status_ranking::engagement",
@@ -26518,8 +26518,8 @@
         "tags": [
           "Messages"
         ],
-        "summary": "Preview Android calendar text checks or invitation display status offline",
-        "description": "CLI only. JSON stdin up to 8 MiB. Supply signed UTF-16 limits for name and details, or feature level and parser context. Text checks return the first failure number or null. A disabled invitation feature returns null for displayed. No links are opened or messages sent.",
+        "summary": "Preview Android calendar text checks, reminder decisions or invitation status offline",
+        "description": "CLI only. JSON stdin up to 8 MiB. Supply signed UTF-16 limits for name and details, or feature level and parser context. Text checks return the first failure number or null. A disabled invitation feature returns null for displayed. No links are opened or messages sent. Reminder scheduling assumes caller eligibility. Alarm processing uses now_ms for the grace check and start_check_ms for the second reading. Continue means further checks remain. Neither preview sets alarms or posts notifications.",
         "operationId": "calendarPreview",
         "x-library": [
           "whatsapp_cli::calendar_preview::run",
@@ -26615,6 +26615,109 @@
                         "format": "int32"
                       }
                     }
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "kind",
+                      "event",
+                      "enabled",
+                      "now_ms"
+                    ],
+                    "properties": {
+                      "kind": {
+                        "type": "string",
+                        "const": "reminder_schedule"
+                      },
+                      "event": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": [
+                          "start_ms",
+                          "has_reminder",
+                          "offset_sec"
+                        ],
+                        "properties": {
+                          "start_ms": {
+                            "type": "integer",
+                            "format": "int64"
+                          },
+                          "has_reminder": {
+                            "type": "boolean"
+                          },
+                          "offset_sec": {
+                            "type": "integer",
+                            "format": "int64"
+                          }
+                        }
+                      },
+                      "enabled": {
+                        "type": "boolean"
+                      },
+                      "now_ms": {
+                        "type": "integer",
+                        "format": "int64"
+                      }
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "kind",
+                      "event",
+                      "canceled",
+                      "now_ms",
+                      "start_check_ms",
+                      "muted",
+                      "archived"
+                    ],
+                    "properties": {
+                      "kind": {
+                        "type": "string",
+                        "const": "reminder_fire"
+                      },
+                      "event": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": [
+                          "start_ms",
+                          "has_reminder",
+                          "offset_sec"
+                        ],
+                        "properties": {
+                          "start_ms": {
+                            "type": "integer",
+                            "format": "int64"
+                          },
+                          "has_reminder": {
+                            "type": "boolean"
+                          },
+                          "offset_sec": {
+                            "type": "integer",
+                            "format": "int64"
+                          }
+                        }
+                      },
+                      "canceled": {
+                        "type": "boolean"
+                      },
+                      "now_ms": {
+                        "type": "integer",
+                        "format": "int64"
+                      },
+                      "start_check_ms": {
+                        "type": "integer",
+                        "format": "int64"
+                      },
+                      "muted": {
+                        "type": "boolean"
+                      },
+                      "archived": {
+                        "type": "boolean"
+                      }
+                    }
                   }
                 ]
               }
@@ -26694,6 +26797,35 @@
                             "LeftEvent",
                             "RemovedFromInviteList",
                             null
+                          ]
+                        }
+                      }
+                    },
+                    {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "kind",
+                        "decision"
+                      ],
+                      "properties": {
+                        "kind": {
+                          "type": "string",
+                          "const": "reminder"
+                        },
+                        "decision": {
+                          "type": "string",
+                          "enum": [
+                            "disabled",
+                            "canceled",
+                            "inactive",
+                            "trigger_not_future",
+                            "schedule",
+                            "too_late",
+                            "started",
+                            "muted",
+                            "archived",
+                            "continue"
                           ]
                         }
                       }

@@ -1,0 +1,70 @@
+# APK-derived structural disassembly: LX/8Tu;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A05(VL) flags=0x11 registers=12
+  # full signature: LX/8Tu;->A05(LX/7M3;)V
+  0000..0002 op=12 const/4 v6, #0x0
+  0002..0008 op=71 invoke-static {v11, v6}, LX/00l;->A09(Ljava/lang/Object;I)V
+  0008..000c op=54 iget-object v0, v10, LX/8Tu;->A01:LX/05a;
+  000c..0010 op=54 iget-object v0, v0, LX/05a;->A00:LX/00x;
+  0010..0016 op=71 invoke-static {v0, v6}, LX/2L9;->A0O(LX/00x;I)LX/00E;
+  0016..0018 op=0c move-result-object v1
+  0018..001c op=13 const/16 v0, #0x559c
+  001c..0022 op=6e invoke-virtual {v1, v0}, LX/00E;->A14(I)Z
+  0022..0024 op=0a move-result v0
+  0024..0028 op=39 if-nez v0, +0x8
+  0028..002c op=1a const-string v0, "EventStartAlarmManager Event reminders feature flag disabled, skipping scheduling"
+  002c..0032 op=71 invoke-static {v0}, Lcom/whatsapp/infra/logging/Log;->i(Ljava/lang/String;)V
+  0032..0034 op=0e return-void
+  0034..0038 op=55 iget-boolean v0, v11, LX/7M3;->A09:Z
+  0038..003c op=38 if-eqz v0, +0x3b
+  003c..0040 op=53 iget-wide v2, v11, LX/7M3;->A00:J
+  0040..0044 op=16 const-wide/16 v4, #0x0
+  0044..0048 op=31 cmp-long v0, v2, v4
+  0048..004c op=3d if-lez v0, +0x33
+  004c..0050 op=53 iget-wide v7, v11, LX/7M3;->A01:J
+  0050..0054 op=16 const-wide/16 v0, #0x3e8
+  0054..0056 op=bd mul-long/2addr v2, v0
+  0056..0058 op=bc sub-long/2addr v7, v2
+  0058..005c op=54 iget-object v0, v10, LX/8Tu;->A04:LX/05a;
+  005c..0062 op=71 invoke-static {v0}, LX/2LC;->A09(LX/05a;)J
+  0062..0064 op=0b move-result-wide v0
+  0064..0068 op=31 cmp-long v2, v7, v0
+  0068..006c op=3c if-gtz v2, +0x26
+  006c..0070 op=53 iget-wide v2, v11, LX/7M3;->A01:J
+  0070..0074 op=53 iget-wide v4, v11, LX/7M3;->A00:J
+  0074..0078 op=1a const-string v6, "EventStartAlarmManager Skipping reminder alarm, trigger time is in the past. Event start: "
+  0078..007e op=71 invoke-static {v6, v2, v3}, LX/1Xl;->A17(Ljava/lang/String;J)Ljava/lang/StringBuilder;
+  007e..0080 op=0c move-result-object v3
+  0080..0084 op=1a const-string v2, ", Offset: "
+  0084..008a op=6e invoke-virtual {v3, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  008a..0090 op=6e invoke-virtual {v3, v4, v5}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
+  0090..0094 op=1a const-string v2, "s, Trigger: "
+  0094..009a op=6e invoke-virtual {v3, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  009a..00a0 op=6e invoke-virtual {v3, v7, v8}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
+  00a0..00a4 op=1a const-string v2, ", Current: "
+  00a4..00aa op=71 invoke-static {v2, v3, v0, v1}, LX/2L9;->A10(Ljava/lang/String;Ljava/lang/StringBuilder;J)Ljava/lang/String;
+  00aa..00ac op=0c move-result-object v0
+  00ac..00ae op=28 goto -0x40
+  00ae..00b2 op=1a const-string v0, "EventStartAlarmManager Event does not have a reminder"
+  00b2..00b4 op=28 goto -0x43
+  00b4..00b8 op=53 iget-wide v0, v11, LX/7M3;->A00:J
+  00b8..00bc op=1a const-string v2, "EventStartAlarmManager Scheduling alarm for event reminder notification at "
+  00bc..00c2 op=71 invoke-static {v2, v7, v8}, LX/1Xl;->A17(Ljava/lang/String;J)Ljava/lang/StringBuilder;
+  00c2..00c4 op=0c move-result-object v3
+  00c4..00c8 op=1a const-string v2, " ("
+  00c8..00ce op=6e invoke-virtual {v3, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  00ce..00d4 op=6e invoke-virtual {v3, v0, v1}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
+  00d4..00d8 op=1a const-string v0, "s before event)"
+  00d8..00de op=71 invoke-static {v3, v0}, LX/2L9;->A1K(Ljava/lang/StringBuilder;Ljava/lang/String;)V
+  00de..00e2 op=54 iget-object v0, v10, LX/8Tu;->A05:LX/0W4;
+  00e2..00e8 op=70 invoke-direct {v10, v11}, LX/8Tu;->A00(LX/7M3;)Landroid/app/PendingIntent;
+  00e8..00ea op=0c move-result-object v5
+  00ea..00ec op=12 const/4 v9, #0x1
+  00ec..00f0 op=54 iget-object v4, v0, LX/0W4;->A00:LX/0W8;
+  00f0..00f6 op=74 invoke-virtual/range {v4..v9}, LX/0W8;->A02(Landroid/app/PendingIntent;IJZ)Z
+  00f6..00f8 op=0e return-void
+  # exception table: 0 try range(s)
+.end method

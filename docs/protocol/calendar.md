@@ -97,3 +97,46 @@ displayed is null. Stored events are unchanged.
 
 **Unknown.** Effective property values, which history messages carry the
 bundle context and device rendering remain unverified.
+
+### Reminder decisions
+
+**Confirmed in Android 2.26.43.72.** The [alarm scheduler](apk/2.26.43.72-calendar-reminders/schedule.txt)
+(`LX/8Tu.A05`, 0018–006c) checks property 0x559c, the reminder flag and a positive
+offset in seconds. It subtracts offset × 1000 from the event start in milliseconds
+using signed Java long arithmetic. Only a trigger strictly after the adjusted
+clock reaches scheduling. This preview starts after the [caller](apk/2.26.43.72-calendar-reminders/before.txt)
+has selected an eligible event. Editing and removing device alarms remain outside it.
+
+**Confirmed in the same build.** After lookup, [LX/8bm.run](apk/2.26.43.72-calendar-reminders/fire.txt)
+0062–00fa checks cancellation and reminder settings first. It allows the exact
+trigger plus [eleven minutes](apk/2.26.43.72-calendar-reminders/tolerance.txt)
+(`LX/8bm.<clinit>`). A second clock reading must be at or before the event start.
+The routine then skips muted notifications before checking archived chats.
+No lower time bound appears in these checks. The CLI takes resolved chat flags
+and two clock readings so a clock tick between comparisons remains testable.
+
+Run `whatsapp-cli --json calendar-preview` with one JSON object on stdin.
+
+```json
+{"kind":"reminder_schedule","event":{"start_ms":1000000,"has_reminder":true,"offset_sec":900},"enabled":true,"now_ms":99999}
+```
+
+This returns `schedule`. At 100000 ms the same input returns `trigger_not_future`.
+
+```json
+{"kind":"reminder_fire","event":{"start_ms":1000000,"has_reminder":true,"offset_sec":900},"canceled":false,"now_ms":760000,"start_check_ms":760000,"muted":false,"archived":false}
+```
+
+This returns `continue`. One millisecond later the grace check returns `too_late`.
+**Unknown on device.** Later display checks, OS alarm behavior and actual notification delivery remain unverified.
+
+**Confirmed edit and removal paths in 2.26.43.72.** For two event messages,
+[LX/8Tu.C4X](apk/2.26.43.72-calendar-reminders/edit.txt) invokes A01 for the
+old start alarm. After separate start handling it calls A02 on the old reminder
+and A07 on the replacement. [C4j](apk/2.26.43.72-calendar-reminders/remove.txt)
+also invokes A01 and A02 for removed events. [A02](apk/2.26.43.72-calendar-reminders/cancel.txt)
+checks the feature, old reminder flag and positive offset before attempting cancellation.
+[A07](apk/2.26.43.72-calendar-reminders/before.txt) branches on the message key.
+Only one branch directly invokes A05. The other enters
+[A04](apk/2.26.43.72-calendar-reminders/incoming.txt). A scheduling preview alone
+cannot establish what happens for an incoming edit.

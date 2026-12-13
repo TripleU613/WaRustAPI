@@ -85,3 +85,43 @@ fn invitation_overrides_require_both_context_fields() {
         json!({"kind":"invitation","original":"Unknown","displayed":null})
     );
 }
+
+#[test]
+fn reminder_schedule_checks_feature_offset_and_strict_future() {
+    for (enabled, flag, offset, now, outcome) in [
+        (false, false, 0, 0, "disabled"),
+        (true, false, 1, 0, "inactive"),
+        (true, true, 0, 0, "inactive"),
+        (true, true, -1, 0, "inactive"),
+        (true, true, 1, 999, "schedule"),
+        (true, true, 1, 1000, "trigger_not_future"),
+        (true, true, i64::MAX, 2999, "schedule"),
+    ] {
+        let result = preview(
+            json!({"kind":"reminder_schedule","enabled":enabled,"now_ms":now,
+        "event":{"start_ms":2000,"has_reminder":flag,"offset_sec":offset}}),
+        );
+        assert_eq!(result, json!({"kind":"reminder","decision":outcome}));
+    }
+}
+
+#[test]
+fn reminder_fire_checks_grace_then_start_then_chat() {
+    for (canceled, offset, now, second, muted, archived, outcome) in [
+        (true, 0, 0, 0, true, true, "canceled"),
+        (false, 0, 0, 0, true, true, "inactive"),
+        (false, 900, 760001, 1000001, true, true, "too_late"),
+        (false, 900, 760000, 1000000, false, false, "continue"),
+        (false, 900, 760000, 1000001, true, true, "started"),
+        (false, 900, 760000, 760000, true, true, "muted"),
+        (false, 900, 760000, 760000, false, true, "archived"),
+        (false, 900, 99999, 99999, false, false, "continue"),
+    ] {
+        let result = preview(
+            json!({"kind":"reminder_fire","canceled":canceled,"now_ms":now,
+        "start_check_ms":second,"muted":muted,"archived":archived,
+        "event":{"start_ms":1000000,"has_reminder":true,"offset_sec":offset}}),
+        );
+        assert_eq!(result, json!({"kind":"reminder","decision":outcome}));
+    }
+}
