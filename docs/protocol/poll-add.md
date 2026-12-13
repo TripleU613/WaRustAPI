@@ -251,3 +251,27 @@ database bytes for fixture labels and identifiers. Atomicity across the two
 checkpoints is a Rust guarantee. **Unknown** whether Android uses the same
 transaction boundary. The library still needs a caller to seed rows and
 deliver acknowledgements. Live observer delivery remains unverified.
+
+## Proposal index
+
+**Confirmed** in Android 2.26.43.72. [FOw.CR7 and Ezp.A02](apk/2.26.43.72-poll-add/targets.json)
+associate DiW.121 proposals with their parent creation key. See the field
+trace above. **Unknown** native index layout and live delivery order.
+
+**Offline Rust implementation.** Each newly journaled PollOptionAdded
+message appends a blinded Inbox link for the account generation, chat,
+creator and parent message ID in the same transaction. Each encrypted link
+stores the event ID and previous cursor. The text remains in the journal.
+This also indexes own-device events and keeps their direction intact.
+PollProposals::read returns original events newest first. Pass None for
+the first page and reuse next within the same read snapshot, with a page
+size of 1 through 256. Reads check the parent, generation, event ID and
+descending cursor order. A proposal does not establish acceptance.
+
+The index stops at the journal floor. Trimming leaves obsolete link metadata
+but removes the journal content. A full trim preserves the cursor high-water
+mark. Requests beyond the head are clamped and older trims cannot regress
+the floor. Direct and group fixtures cover reopen, replay, rollback, paging,
+partial and full trimming, subsequent publication and generation isolation.
+Events predating the index remain accessible through ordinary journal reads
+until trimmed. There is no automatic historical backfill.

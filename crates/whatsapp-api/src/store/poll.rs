@@ -1,4 +1,5 @@
 //! Transactional poll option reconciliation on supplied Android message rows.
+mod proposals;
 use super::{
     ProtocolStore, ReadTx, Table, WriteTx,
     preview::{PreviewKey, PreviewSave},
@@ -13,6 +14,8 @@ use crate::{
         preview::{ChatPreview, PreviewQuery},
     },
 };
+pub use proposals::PollProposals;
+pub(super) use proposals::index_proposal;
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeMap;
 

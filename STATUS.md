@@ -1,3 +1,5 @@
+**Poll proposal lookup (2026-12-13, offline).** New proposal events automatically acquire an encrypted parent index. Journal cursors now advance beyond a full trim. [Evidence](docs/protocol/poll-add.md#proposal-index)
+
 **Poll transactions (2026-12-13, offline).** The library reconciles stored option rows, vote references, child modes and matching chat previews in one encrypted transaction. Live ingestion and observers remain pending. [Evidence](docs/protocol/poll-add.md#stored-poll-reconciliation)
 
 **Encrypted chat previews (2026-12-13, offline).** Library transactions can store and reopen the six preview columns. Missing rows require creation facts. Automatic inbox writes remain pending. [Evidence](docs/protocol/poll-add.md#encrypted-preview-checkpoints)

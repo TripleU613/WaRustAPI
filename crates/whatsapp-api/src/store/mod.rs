@@ -1108,7 +1108,12 @@ impl ReadTx<'_> {
     /// Journal head.
     pub fn journal_head(&self) -> Result<EventCursor> {
         let e = self.tx.open_table(EVENTS).map_err(StoreError::from)?;
-        journal_head_in(&e)
+        let head = journal_head_in(&e)?;
+        if head != EventCursor::START {
+            return Ok(head);
+        }
+        let meta = self.tx.open_table(META).map_err(StoreError::from)?;
+        journal_floor_in(&meta)
     }
 
     /// Bounded batch of events after `after`.
@@ -1339,9 +1344,13 @@ impl WriteTx<'_> {
     /// Append a domain event to the journal. Committed atomically with the
     /// rest of this transaction.
     pub fn append_event(&mut self, event: SyncEvent) -> Result<EventEnvelope> {
-        let mut events = self.tx.open_table(EVENTS).map_err(StoreError::from)?;
-        let head = journal_head_in(&events)?;
+        // A fully trimmed journal still owns all positions through its floor.
+        let head = self.journal_head()?;
         let cursor = head.next();
+        if cursor == head {
+            return Err(Error::invalid("journal", "cursor exhausted"));
+        }
+        let mut events = self.tx.open_table(EVENTS).map_err(StoreError::from)?;
         let event_id = EventId::generate()?;
         let committed_at = Timestamp::now();
         let rec = EventRecord {
@@ -1363,6 +1372,8 @@ impl WriteTx<'_> {
         events
             .insert(cursor.0, sealed.as_slice())
             .map_err(StoreError::from)?;
+        drop(events);
+        poll::index_proposal(self, &rec.event, cursor, event_id)?;
         Ok(EventEnvelope {
             account_id: self.store.account_id.clone(),
             account_generation: self.generation,
@@ -1382,7 +1393,12 @@ impl WriteTx<'_> {
     /// Journal head.
     pub fn journal_head(&self) -> Result<EventCursor> {
         let e = self.tx.open_table(EVENTS).map_err(StoreError::from)?;
-        journal_head_in(&e)
+        let head = journal_head_in(&e)?;
+        if head != EventCursor::START {
+            return Ok(head);
+        }
+        let meta = self.tx.open_table(META).map_err(StoreError::from)?;
+        journal_floor_in(&meta)
     }
 
     /// Bounded batch of events after `after`.
@@ -1441,6 +1457,13 @@ impl WriteTx<'_> {
             Some(m) => up_to.min(m),
             None => up_to,
         };
+        let limit = limit.min(self.journal_head()?);
+        let meta = self.tx.open_table(META).map_err(StoreError::from)?;
+        let floor = journal_floor_in(&meta)?;
+        drop(meta);
+        if limit <= floor {
+            return Ok(0);
+        }
         let mut events = self.tx.open_table(EVENTS).map_err(StoreError::from)?;
         let removed = events
             .extract_if(|k, _| k <= limit.0)

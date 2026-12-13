@@ -251,6 +251,60 @@ mod tests {
             assert_eq!(r.hash.as_deref(), Some("opaque"));
             assert_eq!(r.digest, super::super::super::polls::option_hash(" C "));
             assert_eq!(format!("{r:?}"), "PollAddition([redacted])");
+            use crate::store::poll::PollProposals;
+            let page = |start| {
+                db.read(|tx| PollProposals::read(tx, &m.key.chat, creator, &r.poll_id, start, 1))
+                    .unwrap()
+            };
+            assert_eq!(page(None).events, batch.events);
+            assert!(page(None).next.is_none());
+            assert!(
+                db.read(|tx| PollProposals::read(
+                    tx,
+                    &m.key.chat,
+                    "different",
+                    &r.poll_id,
+                    None,
+                    1
+                ))
+                .unwrap()
+                .events
+                .is_empty()
+            );
+            let second = n.clone().attr("id", "second");
+            let aborted: Result<()> = db.write(|tx| {
+                assert!(publish(tx, b"second", &second, &raw)?);
+                Err(crate::Error::Cancelled)
+            });
+            assert!(aborted.is_err());
+            assert_eq!(page(None).events, batch.events);
+            assert!(
+                db.write(|tx| publish(tx, b"second", &second, &raw))
+                    .unwrap()
+            );
+            let latest = page(None);
+            assert_eq!(latest.events[0].cursor, EventCursor(2));
+            assert_eq!(latest.next, Some(EventCursor(1)));
+            assert_eq!(page(latest.next).events, batch.events);
+            assert_eq!(db.write(|tx| tx.trim_events(EventCursor(1))).unwrap(), 1);
+            assert!(page(None).next.is_none());
+            assert_eq!(db.write(|tx| tx.trim_events(EventCursor(100))).unwrap(), 1);
+            assert!(page(None).events.is_empty());
+            assert_eq!(db.journal_head().unwrap(), EventCursor(2));
+            assert_eq!(db.write(|tx| tx.trim_events(EventCursor(1))).unwrap(), 0);
+            let third = n.clone().attr("id", "third");
+            assert!(db.write(|tx| publish(tx, b"third", &third, &raw)).unwrap());
+            let retained = page(None);
+            assert_eq!(retained.events[0].cursor, EventCursor(3));
+            assert!(retained.next.is_none());
+            assert_eq!(
+                db.read_events(&ConsumerId::new("poll_add").unwrap(), EventCursor(2), 1)
+                    .unwrap()
+                    .events,
+                retained.events
+            );
+            db.write(|tx| tx.bump_generation()).unwrap();
+            assert!(page(None).events.is_empty());
         }
     }
     #[test]
@@ -307,6 +361,20 @@ mod tests {
             panic!()
         };
         assert_eq!(m.key.direction, Direction::Outgoing);
+        let saved = db.append_event(SyncEvent::NewMessage(m.clone())).unwrap();
+        let page = db
+            .read(|tx| {
+                crate::store::poll::PollProposals::read(
+                    tx,
+                    &m.key.chat,
+                    PEER,
+                    &MessageId::new("EVENT")?,
+                    None,
+                    1,
+                )
+            })
+            .unwrap();
+        assert_eq!(page.events, vec![saved]);
         let MessageContent::PollOptionAdded(r) = m.content else {
             panic!()
         };

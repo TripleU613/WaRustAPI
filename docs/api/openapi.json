@@ -1757,6 +1757,13 @@
   },
   "x-library-capabilities": [
     {
+      "symbol": "whatsapp_api::store::poll::PollProposals::read",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Read 1 to 256 newly indexed PollOptionAdded journal events in reverse cursor order for chat, creator and poll ID within the current generation. Start with None, then pass next on the same snapshot. Returns events and next. Trimmed entries expire."
+    },
+    {
       "symbol": "whatsapp_api::store::poll::PollCheckpoint::seed",
       "x-cli": null,
       "x-transport": ["library"],
