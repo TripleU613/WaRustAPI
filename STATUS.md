@@ -1,3 +1,5 @@
+**Saved reply safety (2026-12-13, offline).** [Question pairs](docs/protocol/questions.md#saved-question-pair-cleanup) now clean both children. Video note field 34 no longer exceeds the duplicate tracker. Native rendering remains unverified.
+
 **Sticker and music quotes (2026-12-13, offline).** [Saved sticker, pack and music snapshots](docs/protocol/messaging-transport.md#sticker-and-music-quotes) preserve ordered pack entries and remove nested download credentials. Live rendering remains unknown.
 
 **Wrapped media replies (2026-12-13, offline).** [Video notes and wrapped quotes](docs/protocol/messaging-transport.md#wrapped-media-quotes) retain supported display content after recursive cleanup. Concealed and unsupported wrapped bodies are withheld. Live rendering remains unknown.

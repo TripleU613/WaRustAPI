@@ -127,6 +127,23 @@ struct Pair {
     response: Vec<u8>,
 }
 
+// Dd6.dynamicMethod (2.26.43.72). Rebuild only complete pairs,
+// preserving the distinction between absent and explicit zero IDs.
+pub(super) fn snapshot_pair(
+    raw: &[u8],
+    clean: impl Fn(&[u8]) -> Option<Vec<u8>>,
+) -> Option<Vec<u8>> {
+    let mut tags = payload_fields(raw).ok()?;
+    tags.sort_unstable();
+    if !matches!(tags.as_slice(), [2, 3] | [1, 2, 3]) {
+        return None;
+    }
+    let mut pair = Pair::decode(raw).ok()?;
+    pair.question = clean(&pair.question)?;
+    pair.response = clean(&pair.response)?;
+    Some(pair.encode_to_vec())
+}
+
 // Replace a unique field after the caller checked its type and contents.
 // Preserve all unrelated bytes, including an ordinary reply stanza ID.
 fn replace(mut bytes: &[u8], tag: u32, value: &[u8]) -> Result<Vec<u8>> {

@@ -267,3 +267,17 @@ flags. Generated question and reply images also pass the encrypted
 store reopen and source checks, retaining caption, forwarding and selection.
 Synthetic fixtures do not verify file validity. **Unknown.** Runtime eligibility, address substitution, live
 transmission and presentation on a handset.
+
+## Saved question pair cleanup
+
+**Confirmed in Android 2.26.43.72.** The [pair writer](apk/2.26.43.72-question-answers/pair-writer.txt)
+at 11c2..125e places two separately encoded messages inside DiB.68.
+Cleaning the ordinary quote at DiB.3 alone leaves both children untouched.
+
+**Inferred Rust policy.** When projecting saved text and media replies,
+apply the same snapshot rules to both children, charging one level of
+the existing eight-level budget for each descent. Keep a present zero ID
+distinct from absence. Drop an incomplete, ambiguous or unsupported pair
+as a unit so a response cannot be attributed to the wrong prompt.
+The offline fixture uses image URLs in both positions to exercise cleanup.
+**Unknown** whether Android accepts that combination or cleans it identically.

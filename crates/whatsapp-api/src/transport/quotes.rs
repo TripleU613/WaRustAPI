@@ -569,7 +569,18 @@ fn snapshot(payload: &[u8], kind: u32, depth: usize) -> Option<Vec<u8>> {
 fn clean_context(ctx: &[u8], depth: usize) -> Option<Vec<u8>> {
     // DWL.A00 -> A01 removes mediaDomainInfo (74). F3w.A03
     // independently clears the embedded e2EeMediaKey.
-    let cleaned = without_field(ctx, 74)?;
+    let mut cleaned = without_field(ctx, 74)?;
+    // F2d.A05 11c2..125e (2.26.43.72): DiB.68 carries two
+    // independent DiW children, even without an ordinary quote.
+    if has_field(&cleaned, 68)? {
+        let pair = field(&cleaned, 68).and_then(|raw| {
+            super::questions::snapshot_pair(raw, |msg| snapshot(msg, root(msg)?, depth + 1))
+        });
+        cleaned = without_field(&cleaned, 68)?;
+        if let Some(pair) = pair {
+            prost::encoding::bytes::encode(68, &pair, &mut cleaned);
+        }
+    }
     if !has_field(&cleaned, 3)? {
         return Some(cleaned);
     }
@@ -632,7 +643,7 @@ fn media_snapshot(payload: &[u8], kind: u32, depth: usize) -> Option<Vec<u8>> {
 fn media_body(mut body: &[u8], kind: u32, depth: usize) -> Option<Vec<u8>> {
     use prost::encoding::{DecodeContext, WireType, bytes::encode, decode_key, skip_field};
     let mut kept = Vec::new();
-    let mut seen = [false; 33];
+    let mut seen = [false; 35];
     while !body.is_empty() {
         let start = body;
         let (n, w) = decode_key(&mut body).ok()?;
@@ -656,7 +667,7 @@ fn media_body(mut body: &[u8], kind: u32, depth: usize) -> Option<Vec<u8>> {
             (3, 25) | (8, 21) | (9 | 66, 20) => return None,
             _ => continue,
         };
-        if w != expected || std::mem::replace(&mut seen[n as usize], true) {
+        if w != expected || std::mem::replace(seen.get_mut(n as usize)?, true) {
             return None;
         }
         if n == 17 {
@@ -820,6 +831,27 @@ mod tests {
     }
 
     #[test]
+    fn saved_question_pair_cleans_both_messages_and_preserves_optional_zero() {
+        fn pack(tag: u32, bytes: &[u8]) -> Vec<u8> {
+            let mut out = Vec::new();
+            prost::encoding::bytes::encode(tag, &bytes.to_vec(), &mut out);
+            out
+        }
+        let carrier = |pair: &[u8]| pack(6, &pack(17, &pack(68, pair)));
+        let image = pack(3, &[pack(1, b"SECRET"), pack(2, b"jpeg")].concat());
+        let clean = pack(3, &pack(2, b"jpeg"));
+        for id in [&b""[..], b"\x08\x00"] {
+            let pair = |msg: &[u8]| [id.to_vec(), pack(2, msg), pack(3, msg)].concat();
+            let original = pair(&image);
+            let expected = carrier(&pair(&clean));
+            assert_eq!(saved_quote(&carrier(&original)), expected);
+            assert_eq!(saved_quote(&expected), expected);
+            let duplicate = [original, pack(3, &image)].concat();
+            assert_eq!(saved_quote(&carrier(&duplicate)), pack(6, &pack(17, b"")));
+        }
+    }
+
+    #[test]
     fn sticker_and_music_snapshots_keep_their_own_fields() {
         use prost::encoding::bytes::encode;
         fn pack(tag: u32, bytes: &[u8]) -> Vec<u8> {
@@ -912,12 +944,15 @@ mod tests {
             assert_eq!(decode(&saved_quote(&reply)).unwrap().quoted, Some(quote));
         }
         let mut video = b"\x1a\x01H\x28\x01\xb2\x01\x01T".to_vec();
+        prost::encoding::int32::encode(34, &1, &mut video);
         let expected = pack(66, &video);
         for tag in [1, 6, 11, 13, 21, 23] {
             encode(tag, &b"SECRET".to_vec(), &mut video);
         }
         prost::encoding::int64::encode(14, &1, &mut video);
         assert_eq!(saved_quote(&pack(66, &video)), expected);
+        prost::encoding::int32::encode(34, &0, &mut video);
+        assert_eq!(saved_quote(&pack(66, &video)), conversation(""));
         for tag in [37, 40, 55, 59, 118] {
             let concealed = wrap(tag, &conversation("SECRET"));
             assert_eq!(saved_quote(&concealed), conversation(""));
