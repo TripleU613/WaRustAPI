@@ -5,7 +5,7 @@ use super::{
 };
 use crate::model::{
     jid::{Jid, Server},
-    message::{ChannelContent, ForwardOrigin, ForwardedChannel, Forwarding},
+    message::{ChannelContent, FeatureEligibilities, ForwardOrigin, ForwardedChannel, Forwarding},
 };
 use prost::Message;
 
@@ -67,8 +67,19 @@ fn user(raw: &[u8], outer: u32, inner: u32) -> Option<String> {
     let id = Jid::parse(std::str::from_utf8(field(field(raw, outer)?, inner)?).ok()?).ok()?;
     id.is_user_like().then(|| id.to_non_ad().to_string())
 }
-fn metadata(raw: &[u8]) -> Option<Box<Forwarding>> {
-    let flags = Flags::decode(raw).ok()?;
+// 99u.dynamicMethod. Tag 3 is unused in 2.26.43.72.
+#[derive(Message)]
+struct Features {
+    #[prost(bool, optional, tag = "1")]
+    cannot_be_reacted_to: Option<bool>,
+    #[prost(bool, optional, tag = "2")]
+    cannot_be_ranked: Option<bool>,
+    #[prost(bool, optional, tag = "4")]
+    can_be_reshared: Option<bool>,
+    #[prost(bool, optional, tag = "5")]
+    can_receive_multi_react: Option<bool>,
+}
+fn metadata(raw: &[u8], flags: &Flags) -> Option<Box<Forwarding>> {
     if !flags.forwarded {
         return None;
     }
@@ -90,7 +101,34 @@ fn metadata(raw: &[u8]) -> Option<Box<Forwarding>> {
         bot: user(raw, 56, 2),
     }))
 }
-pub(super) fn decode(payload: &[u8], content: &MessageContent) -> Option<Box<Forwarding>> {
+type ContextLabels = (Option<Box<Forwarding>>, Option<Box<FeatureEligibilities>>);
+
+pub(super) fn decode(payload: &[u8], content: &MessageContent) -> ContextLabels {
+    context(payload, content).map(labels).unwrap_or_default()
+}
+
+fn labels(raw: &[u8]) -> ContextLabels {
+    let Ok(flags) = Flags::decode(raw) else {
+        return Default::default();
+    };
+    // DiB.49 is independent of DiB.22. F2g.A05 267c..2730 overwrites
+    // the base score with max(0, signed score) only for a true reshare bit.
+    let features = field(raw, 49)
+        .and_then(|v| Features::decode(v).ok())
+        .map(|f| {
+            Box::new(FeatureEligibilities {
+                cannot_be_reacted_to: f.cannot_be_reacted_to,
+                cannot_be_ranked: f.cannot_be_ranked,
+                can_be_reshared: f.can_be_reshared,
+                can_receive_multi_react: f.can_receive_multi_react,
+                reshare_score: (f.can_be_reshared == Some(true))
+                    .then_some((flags.score as i32).max(0)),
+            })
+        });
+    (metadata(raw, &flags), features)
+}
+
+fn context<'a>(payload: &'a [u8], content: &MessageContent) -> Option<&'a [u8]> {
     if matches!(content, MessageContent::Spoiler(_)) {
         return None;
     }
@@ -114,7 +152,7 @@ pub(super) fn decode(payload: &[u8], content: &MessageContent) -> Option<Box<For
         49 | 60 | 64 | 111 | 119 => 5,
         _ => return None,
     };
-    metadata(field(field(payload, tag)?, context)?)
+    field(field(payload, tag)?, context)
 }
 
 #[cfg(test)]
@@ -125,6 +163,39 @@ mod tests {
         let mut out = vec![];
         prost::encoding::bytes::encode(tag, &b.to_vec(), &mut out);
         out
+    }
+    #[test]
+    fn forwarding_feature_overrides() {
+        // DiB.49 -> 99u.1/2/4/5. Explicit false is distinct from omission.
+        let active = b"\x8a\x03\x08\x08\x00\x10\x01\x20\x01\x28\x01";
+        let forwarded = b"\xb0\x01\x01";
+        for (flag, score, expected) in [
+            (forwarded.as_slice(), &[][..], 0),
+            (forwarded, b"\xa8\x01\xff\xff\xff\xff\x0f", 0),
+            (b"", b"\xa8\x01\x07", 7),
+        ] {
+            let ctx = [flag, score, active].concat();
+            let raw = nested(6, &[b"\x0a\x01X".as_slice(), &nested(17, &ctx)].concat());
+            let SyncEvent::NewMessage(m) = event(b"fixture", &node(), &raw) else {
+                panic!()
+            };
+            let m: crate::model::message::Message =
+                serde_json::from_slice(&serde_json::to_vec(&m).unwrap()).unwrap();
+            assert_eq!(m.forwarding.is_some(), !flag.is_empty());
+            assert_eq!(m.effective_forwarding_score(), Some(expected));
+            let f = m.feature_eligibilities.unwrap();
+            assert_eq!(f.cannot_be_reacted_to, Some(false));
+            assert_eq!(f.cannot_be_ranked, Some(true));
+            assert_eq!(f.can_receive_multi_react, Some(true));
+        }
+        let (base, f) = labels(b"\xb0\x01\x01\x8a\x03\x02\x20\x00");
+        assert_eq!(base.unwrap().score, 1);
+        let f = f.unwrap();
+        assert_eq!(f.reshare_score, None);
+        assert_eq!(f.can_be_reshared, Some(false));
+        assert_eq!(f.cannot_be_ranked, None);
+        let (base, f) = labels(b"\xb0\x01\x01\x8a\x03\x01\x20");
+        assert!(base.is_some() && f.is_none());
     }
     #[test]
     fn forwarding_text_replay() {
@@ -145,12 +216,12 @@ mod tests {
                 .is_none()
         );
         let quoted = nested(6, &nested(17, &nested(3, raw)));
-        assert!(decode(&quoted, &m.content).is_none());
+        assert!(decode(&quoted, &m.content).0.is_none());
     }
     #[test]
     fn forwarding_flags_and_attribution() {
-        assert!(metadata(b"\xa8\x01\x05").is_none());
-        assert!(metadata(b"\xa8\x01\x05\xb0\x01\x00").is_none());
+        assert!(labels(b"\xa8\x01\x05").0.is_none());
+        assert!(labels(b"\xa8\x01\x05\xb0\x01\x00").0.is_none());
         let mut raw = Flags {
             score: u32::MAX,
             forwarded: true,
@@ -166,7 +237,9 @@ mod tests {
             ..Default::default()
         };
         for valid in [true, false] {
-            let f = metadata(&[raw.as_slice(), &nested(43, &c.encode_to_vec())].concat()).unwrap();
+            let f = labels(&[raw.as_slice(), &nested(43, &c.encode_to_vec())].concat())
+                .0
+                .unwrap();
             assert_eq!(format!("{f:?}"), "Forwarding([redacted])");
             assert_eq!((f.score, f.origin), (1, ForwardOrigin::Unknown));
             assert_eq!(f.business_owner.as_deref(), Some("1@lid"));

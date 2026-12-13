@@ -769,6 +769,9 @@ pub struct Message {
     /// Link presentation attached to a text status, without fetching the link.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub status_preview: Option<Box<super::status_notification::StatusPreview>>,
+    /// Declared message features, independent of forwarding attribution.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub feature_eligibilities: Option<Box<FeatureEligibilities>>,
     /// Sender-provided forwarding label and attribution.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub forwarding: Option<Box<Forwarding>>,
@@ -983,5 +986,31 @@ pub struct ForwardedChannel {
 impl std::fmt::Debug for ForwardedChannel {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         f.write_str("ForwardedChannel([redacted])")
+    }
+}
+
+/// Private context declarations. Absence differs from explicit false.
+/// These are sender claims and grant no local permissions.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct FeatureEligibilities {
+    /// Sender requested no reactions.
+    pub cannot_be_reacted_to: Option<bool>,
+    /// Sender requested exclusion from ranking.
+    pub cannot_be_ranked: Option<bool>,
+    /// Sender marked the message as reshareable.
+    pub can_be_reshared: Option<bool>,
+    /// Sender advertised support for multiple reactions.
+    pub can_receive_multi_react: Option<bool>,
+    /// Score override when resharing is enabled, even without a forward label.
+    pub reshare_score: Option<i32>,
+}
+
+impl Message {
+    /// Score after Android's reshare override. Check forwarding separately for attribution.
+    pub fn effective_forwarding_score(&self) -> Option<i32> {
+        self.feature_eligibilities
+            .as_ref()
+            .and_then(|f| f.reshare_score)
+            .or_else(|| self.forwarding.as_ref().map(|f| f.score))
     }
 }

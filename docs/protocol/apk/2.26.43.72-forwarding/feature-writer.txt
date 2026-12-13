@@ -1,0 +1,66 @@
+# class: LX/F2d;
+# extends: Ljava/lang/Object;
+.method public A05(LLL)  # .registers 23
+    04e0..04e4  iget-boolean  v0, v2, LX/AQc;->A0I:Z
+    04e4..04e8  if-eqz  v0, +0x27
+    04e8..04ec  iget-object  v0, v7, Lcom/google/protobuf/GeneratedMessageLite$Builder;->instance:Lcom/google/protobuf/GeneratedMessageLite;
+    04ec..04f0  check-cast  v0, LX/DiB;
+    04f0..04f4  iget-object  v0, v0, LX/DiB;->featureEligibilities_:LX/99u;
+    04f4..04f8  if-nez  v0, +0x4
+    04f8..04fc  sget-object  v0, LX/99u;->DEFAULT_INSTANCE:LX/99u;
+    04fc..0502  invoke-static  {v0}, LX/DBd;->A0Q(Lcom/google/protobuf/GeneratedMessageLite;)Lcom/google/protobuf/GeneratedMessageLite$Builder;
+    0502..0504  move-result-object  v3
+    0504..0508  iget-object  v1, v3, Lcom/google/protobuf/GeneratedMessageLite$Builder;->instance:Lcom/google/protobuf/GeneratedMessageLite;
+    0508..050c  check-cast  v1, LX/99u;
+    050c..0510  sget-object  v0, LX/99u;->DEFAULT_INSTANCE:LX/99u;
+    0510..0514  iget  v0, v1, LX/99u;->bitField0_:I
+    0514..0518  or-int/lit8  v0, v0, #0x8
+    0518..051c  iput  v0, v1, LX/99u;->bitField0_:I
+    051c..0520  iput-boolean  v10, v1, LX/99u;->canReceiveMultiReact_:Z
+    0520..0526  invoke-virtual  {v3}, Lcom/google/protobuf/GeneratedMessageLite$Builder;->build()Lcom/google/protobuf/GeneratedMessageLite;
+    0526..0528  move-result-object  v0
+    0528..052c  check-cast  v0, LX/99u;
+    052c..0532  invoke-virtual  {v7, v0}, LX/DWL;->A07(LX/99u;)V
+    05f2..05f6  iget-boolean  v0, v2, LX/AQc;->A0J:Z
+    05f6..05fa  if-eqz  v0, +0x27
+    05fa..05fe  iget-object  v0, v7, Lcom/google/protobuf/GeneratedMessageLite$Builder;->instance:Lcom/google/protobuf/GeneratedMessageLite;
+    05fe..0602  check-cast  v0, LX/DiB;
+    0602..0606  iget-object  v0, v0, LX/DiB;->featureEligibilities_:LX/99u;
+    0606..060a  if-nez  v0, +0x4
+    060a..060e  sget-object  v0, LX/99u;->DEFAULT_INSTANCE:LX/99u;
+    060e..0614  invoke-static  {v0}, LX/DBd;->A0Q(Lcom/google/protobuf/GeneratedMessageLite;)Lcom/google/protobuf/GeneratedMessageLite$Builder;
+    0614..0616  move-result-object  v3
+    0616..061a  iget-object  v1, v3, Lcom/google/protobuf/GeneratedMessageLite$Builder;->instance:Lcom/google/protobuf/GeneratedMessageLite;
+    061a..061e  check-cast  v1, LX/99u;
+    061e..0622  sget-object  v0, LX/99u;->DEFAULT_INSTANCE:LX/99u;
+    0622..0626  iget  v0, v1, LX/99u;->bitField0_:I
+    0626..062a  or-int/lit8  v0, v0, #0x2
+    062a..062e  iput  v0, v1, LX/99u;->bitField0_:I
+    062e..0632  iput-boolean  v10, v1, LX/99u;->cannotBeRanked_:Z
+    0632..0638  invoke-virtual  {v3}, Lcom/google/protobuf/GeneratedMessageLite$Builder;->build()Lcom/google/protobuf/GeneratedMessageLite;
+    0638..063a  move-result-object  v0
+    063a..063e  check-cast  v0, LX/99u;
+    063e..0644  invoke-virtual  {v7, v0}, LX/DWL;->A07(LX/99u;)V
+    0644..064a  invoke-virtual  {v2}, LX/AQc;->A0G()Z
+    064a..064c  move-result  v0
+    064c..0650  if-eqz  v0, +0x2c
+    0650..0654  iget-object  v0, v7, Lcom/google/protobuf/GeneratedMessageLite$Builder;->instance:Lcom/google/protobuf/GeneratedMessageLite;
+    0654..0658  check-cast  v0, LX/DiB;
+    0658..065c  iget-object  v0, v0, LX/DiB;->featureEligibilities_:LX/99u;
+    065c..0660  if-nez  v0, +0x4
+    0660..0664  sget-object  v0, LX/99u;->DEFAULT_INSTANCE:LX/99u;
+    0664..066a  invoke-static  {v0}, LX/DBd;->A0Q(Lcom/google/protobuf/GeneratedMessageLite;)Lcom/google/protobuf/GeneratedMessageLite$Builder;
+    066a..066c  move-result-object  v3
+    066c..0670  iget-object  v1, v3, Lcom/google/protobuf/GeneratedMessageLite$Builder;->instance:Lcom/google/protobuf/GeneratedMessageLite;
+    0670..0674  check-cast  v1, LX/99u;
+    0674..0678  sget-object  v0, LX/99u;->DEFAULT_INSTANCE:LX/99u;
+    0678..067c  iget  v0, v1, LX/99u;->bitField0_:I
+    067c..0680  or-int/lit8  v0, v0, #0x4
+    0680..0684  iput  v0, v1, LX/99u;->bitField0_:I
+    0684..0688  iput-boolean  v10, v1, LX/99u;->canBeReshared_:Z
+    0688..068c  iget  v0, v9, LX/18U;->A02:I
+    068c..0692  invoke-virtual  {v7, v0}, LX/DWL;->A05(I)V
+    0692..0698  invoke-virtual  {v3}, Lcom/google/protobuf/GeneratedMessageLite$Builder;->build()Lcom/google/protobuf/GeneratedMessageLite;
+    0698..069a  move-result-object  v0
+    069a..069e  check-cast  v0, LX/99u;
+    069e..06a4  invoke-virtual  {v7, v0}, LX/DWL;->A07(LX/99u;)V

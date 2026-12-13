@@ -7551,6 +7551,64 @@
         "x-live": false,
         "description": "Optional message fragment for sender-declared forwarding. Base score precedes reshare policy. Attribution does not verify identity."
       },
+      "MessageFeatureMetadata": {
+        "type": "object",
+        "required": [
+          "feature_eligibilities"
+        ],
+        "properties": {
+          "feature_eligibilities": {
+            "type": "object",
+            "required": [
+              "cannot_be_reacted_to",
+              "cannot_be_ranked",
+              "can_be_reshared",
+              "can_receive_multi_react",
+              "reshare_score"
+            ],
+            "properties": {
+              "cannot_be_reacted_to": {
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              },
+              "cannot_be_ranked": {
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              },
+              "can_be_reshared": {
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              },
+              "can_receive_multi_react": {
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              },
+              "reshare_score": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 0,
+                "maximum": 2147483647
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "additionalProperties": false,
+        "x-cli": "events",
+        "x-transport": "Android private message context",
+        "x-live": false,
+        "description": "Optional private message fragment. Null means omitted. A true can_be_reshared supplies a score override even if the forwarding label is absent. Sender claims grant no permissions."
+      },
       "LocationRequestContent": {
         "oneOf": [
           {
@@ -12834,6 +12892,9 @@
         },
         "x-forwarding-metadata": {
           "$ref": "#/components/schemas/ForwardingMetadata"
+        },
+        "x-message-feature-metadata": {
+          "$ref": "#/components/schemas/MessageFeatureMetadata"
         },
         "x-location-request-content": {
           "$ref": "#/components/schemas/LocationRequestContent"

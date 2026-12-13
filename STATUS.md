@@ -1,3 +1,5 @@
+**Reshare and reaction metadata (2026-12-12, offline).** Inbox events retain all four feature declarations independently of the forwarding label. The effective score includes Android's reshare override. [Evidence](docs/protocol/forwarding.md#message-features).
+
 **Forwarding labels (2026-12-12, offline).** New private inbox events preserve declared forwarding score, origin and optional attribution. [Evidence](docs/protocol/forwarding.md).
 
 **Quoted question pairs (2026-12-12, offline).** Text and media replies can retain a sender-supplied question and response separately from the normal reply target. [Evidence](docs/protocol/questions.md#quoted-question-pairs).

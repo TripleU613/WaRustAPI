@@ -59,6 +59,16 @@
       "crates/whatsapp-api/src/model/message.rs"
     ]
   },
+  "forwarding-features": {
+    "class": "LX/99u;",
+    "file": "features.txt",
+    "method_filter": "dynamicMethod",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/forwarding.rs",
+      "crates/whatsapp-api/src/model/message.rs"
+    ]
+  },
   "forwarding-kind": {
     "class": "LX/9b8;",
     "file": "kind.txt",

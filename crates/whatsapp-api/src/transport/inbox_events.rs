@@ -1134,7 +1134,7 @@ fn project(
     let quoted_status = nested_quote
         .as_deref()
         .and_then(|q| status_quote::decode(q, Some(sender.contact.jid())));
-    let forwarding = forwarding::decode(payload, &content);
+    let (forwarding, feature_eligibilities) = forwarding::decode(payload, &content);
     let quoted_question = question::quote::decode(payload, &content);
     SyncEvent::NewMessage(Message {
         key: MessageKey {
@@ -1147,6 +1147,7 @@ fn project(
         observed_at: Timestamp::now(),
         content,
         status_preview,
+        feature_eligibilities,
         forwarding,
         quoted_question,
         quoted_status,

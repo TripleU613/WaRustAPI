@@ -1,0 +1,59 @@
+# class: LX/F2g;
+# extends: Ljava/lang/Object;
+.method public A05(VLLLL)  # .registers 52
+    2108..210a  const/4  v3, #0x0
+    210a..210e  if-lez  v5, +0x28
+    210e..2112  if-le  v12, v5, +0x26
+    2140..2144  if-eqz  v5, +0xd
+    2144..214a  invoke-static  {v11}, LX/Dxp;->A04(I)LX/Dxp;
+    214a..214c  move-result-object  v1
+    214c..214e  throw  v1
+    214e..2152  const-string  v3, "MessageContextInfoDeserializer/handleIncomingMessageContextInfo/ received invalid nonJidMentionsBitmap: "
+    2152..2158  invoke-static  {v3, v6}, LX/6ol;->A1L(Ljava/lang/String;I)V
+    2158..215a  goto  -0x38
+    215a..2160  invoke-static  {v0, v10}, LX/1et;->A04(LX/18U;Ljava/util/List;)V
+    267c..2680  iget  v6, v2, LX/DiB;->bitField0_:I
+    2680..2684  const/high16  v5, #0x40000000
+    2684..2686  and-int/2addr  v6, v5
+    2686..268c  invoke-static  {v6}, LX/2L9;->A1M(I)Z
+    268c..268e  move-result  v5
+    268e..2690  const/4  v7, #0x1
+    2690..2694  if-eqz  v5, +0x50
+    2694..2698  iget-object  v5, v2, LX/DiB;->featureEligibilities_:LX/99u;
+    2698..269c  if-nez  v5, +0x4
+    269c..26a0  sget-object  v5, LX/99u;->DEFAULT_INSTANCE:LX/99u;
+    26a0..26a4  iget-boolean  v5, v5, LX/99u;->cannotBeRanked_:Z
+    26a4..26a8  if-eqz  v5, +0xb
+    26a8..26ae  invoke-static  {v0}, LX/8vT;->A01(LX/18U;)LX/AQc;
+    26ae..26b0  move-result-object  v5
+    26b0..26b6  invoke-static  {v5}, LX/AQc;->A01(LX/AQc;)V
+    26b6..26ba  iput-boolean  v7, v5, LX/AQc;->A0J:Z
+    26ba..26be  iget-object  v5, v2, LX/DiB;->featureEligibilities_:LX/99u;
+    26be..26c2  if-nez  v5, +0x4
+    26c2..26c6  sget-object  v5, LX/99u;->DEFAULT_INSTANCE:LX/99u;
+    26c6..26ca  iget-boolean  v5, v5, LX/99u;->canBeReshared_:Z
+    26ca..26ce  if-eqz  v5, +0x18
+    26ce..26d0  const/4  v6, #0x0
+    26d0..26d4  iget  v5, v2, LX/DiB;->bitField0_:I
+    26d4..26d8  and-int/lit16  v5, v5, #0x80
+    26d8..26dc  if-eqz  v5, +0x8
+    26dc..26e0  iget  v5, v2, LX/DiB;->forwardingScore_:I
+    26e0..26e6  invoke-static  {v3, v5}, Ljava/lang/Math;->max(II)I
+    26e6..26e8  move-result  v6
+    26e8..26ec  iput  v6, v0, LX/18U;->A02:I
+    26ec..26f2  invoke-static  {v0}, LX/8vT;->A01(LX/18U;)LX/AQc;
+    26f2..26f4  move-result-object  v3
+    26f4..26fa  invoke-virtual  {v3, v7}, LX/AQc;->A0D(Z)V
+    26fa..26fe  iget-object  v3, v2, LX/DiB;->featureEligibilities_:LX/99u;
+    26fe..2702  if-nez  v3, +0x4
+    2702..2706  sget-object  v3, LX/99u;->DEFAULT_INSTANCE:LX/99u;
+    2706..270a  iget-boolean  v3, v3, LX/99u;->canReceiveMultiReact_:Z
+    270a..270e  if-eqz  v3, +0x13
+    270e..2714  invoke-static  {v0}, LX/8vT;->A01(LX/18U;)LX/AQc;
+    2714..2716  move-result-object  v5
+    2716..271a  iget-object  v3, v2, LX/DiB;->featureEligibilities_:LX/99u;
+    271a..271e  if-nez  v3, +0x4
+    271e..2722  sget-object  v3, LX/99u;->DEFAULT_INSTANCE:LX/99u;
+    2722..2726  iget-boolean  v3, v3, LX/99u;->canReceiveMultiReact_:Z
+    2726..272c  invoke-static  {v5}, LX/AQc;->A01(LX/AQc;)V
+    272c..2730  iput-boolean  v3, v5, LX/AQc;->A0I:Z

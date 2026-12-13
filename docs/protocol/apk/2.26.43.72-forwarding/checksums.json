@@ -23,6 +23,18 @@
     "bytes": 1969,
     "sha256": "f3c235e860ad2373677a460002547d4b184b2880f35dc20c21a2d29ea81f2f20"
   },
+  "feature-reader.txt": {
+    "bytes": 3014,
+    "sha256": "fce5aa974cbc230afd8289daab4de93f3dbc3dd488b52bccb5b0a52e14c9c1b7"
+  },
+  "feature-writer.txt": {
+    "bytes": 4343,
+    "sha256": "4d6136701c6961801a03c51c744b6b6396ba110eabedcb3c17cfaacd5de02746"
+  },
+  "features.txt": {
+    "bytes": 3425,
+    "sha256": "e76cc5a027b5f8acd7a32c0e86bccc4d9434b9417beffc4482efd2a84a46f349"
+  },
   "kind.txt": {
     "bytes": 1234,
     "sha256": "24d9cb31124abf933cdb394313867ba63e0364ac9a02de10287699ced647dabf"
@@ -40,8 +52,8 @@
     "sha256": "e6127f1bd30df5b6414c2c3f901161e239936f8969af6ae345879627dea01f1a"
   },
   "targets.json": {
-    "bytes": 2215,
-    "sha256": "051fb5c6717e5b00e6ddb7ee961995b427a0fc21fd7d353c4554cfa9dd441d83"
+    "bytes": 2500,
+    "sha256": "f1adb392c2fed91a8ec3ac12b98e42d1448a70db1a40186d7867a8e6460f4f5f"
   },
   "writer.txt": {
     "bytes": 551,
