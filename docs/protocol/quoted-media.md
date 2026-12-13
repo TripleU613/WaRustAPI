@@ -262,7 +262,30 @@ The marker survives journal trimming. Group reservation rechecks it.
 The reply keeps its target with an empty preview, without reconstructing
 an edit from the original message.
 
-**Unknown and limits.** This does not backfill pre-existing history,
+**Unknown and limits.** The [retained history pass](#retained-history-on-open) cannot recover trimmed events,
 erase original records or retract already prepared messages. Direct
 lookup checks eligibility when constructing the preview. Android rendering
 and live behavior remain unverified.
+
+## Retained history on open
+
+**Local policy, offline.** The [Android parent checks](#preview-invalidation-after-journal-updates)
+inform which updates invalidate a preview. Rust journal migration is a
+local storage decision. It runs under the existing owner lock before
+returning a store handle. Starting at the later of the retained journal
+floor and an encrypted generation-specific metadata cursor, each transaction
+reads at most 64 events and stores missing invalidations alongside its
+new cursor. A different account generation cannot invalidate the current
+one. No consumer advances and no message is republished.
+
+**Verified offline.** A synthetic legacy store with removed markers spans
+three retained pages and two account generations. Reopening restores the
+current generation's markers, preserving the journal head. A separate
+fixture injects a record version mismatch on the second page. Its partial
+writes roll back and processing resumes after the last committed page
+once the fixture is repaired.
+
+**Limits.** First open can take time proportional to retained history.
+Later opens process events after the previous checkpoint. A read or write
+error propagates to the opener. Events trimmed before any invalidation
+was recorded cannot be reconstructed from the journal.

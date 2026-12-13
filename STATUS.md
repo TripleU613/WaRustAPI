@@ -1,4 +1,4 @@
-**Reply invalidation (2026-12-13, offline).** [New journal changes](docs/protocol/quoted-media.md#preview-invalidation-after-journal-updates) suppress the original preview after edits, revocations and deletions. Earlier history is not backfilled.
+**Reply invalidation (2026-12-13, offline).** [New journal changes](docs/protocol/quoted-media.md#preview-invalidation-after-journal-updates) suppress the original preview after edits, revocations and deletions. Retained journal history is checked on open. Previously trimmed events cannot be recovered.
 
 **Direct reply eligibility (2026-12-13, offline).** [Saved incoming previews](docs/protocol/quoted-media.md#direct-preview-checkpoint-eligibility) require a decrypted checkpoint. Consumed and unclassified rows retain only the target reference.
 

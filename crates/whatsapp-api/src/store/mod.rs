@@ -506,7 +506,7 @@ impl ProtocolStore {
         let sealer = Sealer::new(&data_keys.data_key, data_keys.key_id());
         let index_key = data_keys.index_key;
 
-        Ok(Self {
+        let store = Self {
             db,
             _owner_lock: owner_lock,
             clock_opened: crate::transport::clock::opening_sample(),
@@ -521,7 +521,75 @@ impl ProtocolStore {
                 feature = "experimental-transport"
             ))]
             status_index: Default::default(),
-        })
+        };
+        store.backfill_quote_markers()?;
+        Ok(store)
+    }
+
+    // Migration progress belongs to storage metadata. Putting it in
+    // Checkpoints changes protocol-visible rows merely by reopening a store.
+    fn quote_progress(
+        &self,
+        meta: &impl ReadableTable<&'static str, &'static [u8]>,
+        key: &str,
+    ) -> Result<EventCursor> {
+        let Some(raw) = meta.get(key).map_err(StoreError::from)? else {
+            return Ok(EventCursor::START);
+        };
+        let bytes = self
+            .sealer
+            .open(&quote_progress_aad(self.generation(), key), raw.value())?;
+        from_json(&bytes)
+    }
+
+    // The owner lock is held and the handle has not escaped yet. Read only
+    // retained events beyond the last completed page. No consumer is created.
+    fn backfill_quote_markers(&self) -> Result<()> {
+        let key = format!("quote-backfill-v1:{}", self.generation().0);
+        let (mut after, head) = self.read(|tx| {
+            let meta = tx.tx.open_table(META).map_err(StoreError::from)?;
+            let floor = journal_floor_in(&meta)?;
+            let cursor = self.quote_progress(&meta, &key)?;
+            Ok((cursor.max(floor), tx.journal_head()?))
+        })?;
+        if after > head {
+            return Err(StoreError::CursorAhead {
+                cursor: after,
+                head,
+            }
+            .into());
+        }
+        let reader = ConsumerId::new("quote-backfill")?;
+        while after < head {
+            after = self.write(|tx| {
+                let page = tx.read_events(&reader, after, 64)?;
+                if page.ack_cursor <= after {
+                    return Err(StoreError::MalformedEnvelope("missing quote journal page").into());
+                }
+                for item in page.events {
+                    if item.account_generation != tx.generation() {
+                        continue;
+                    }
+                    if let Some(parent) = invalidated_parent(&item.event) {
+                        let marker = stale_quote_key(tx.generation(), parent)?;
+                        if tx.get(Table::Checkpoints, marker.as_bytes(), 1)?.is_none() {
+                            tx.put_json(Table::Checkpoints, marker.as_bytes(), 1, &true)?;
+                        }
+                    }
+                }
+                let sealed = self.sealer.seal(
+                    &quote_progress_aad(tx.generation(), &key),
+                    &to_json(&page.ack_cursor)?,
+                )?;
+                tx.tx
+                    .open_table(META)
+                    .map_err(StoreError::from)?
+                    .insert(key.as_str(), sealed.as_slice())
+                    .map_err(StoreError::from)?;
+                Ok(page.ack_cursor)
+            })?;
+        }
+        Ok(())
     }
 
     /// Rotate the master key: re-wrap the data keys under a KEK derived from
@@ -818,6 +886,31 @@ fn bytes_to_u64(b: &[u8]) -> u64 {
     let n = b.len().min(8);
     a[8 - n..].copy_from_slice(&b[..n]);
     u64::from_be_bytes(a)
+}
+
+fn quote_progress_aad(generation: AccountGeneration, key: &str) -> RecordAad<'_> {
+    RecordAad {
+        generation: generation.0,
+        table: "meta",
+        key: key.as_bytes(),
+        record_version: RECORD_V1,
+    }
+}
+
+fn invalidated_parent(event: &SyncEvent) -> Option<&crate::model::message::MessageKey> {
+    use crate::model::message::MessageChange;
+    match event {
+        SyncEvent::MessageDeleted(key) => Some(key),
+        SyncEvent::MessageUpdated(update)
+            if matches!(
+                &update.change,
+                MessageChange::Revoked { .. } | MessageChange::Edited(_)
+            ) =>
+        {
+            Some(&update.key)
+        }
+        _ => None,
+    }
 }
 
 // A journal update can invalidate the saved body without replacing its
@@ -1484,20 +1577,7 @@ impl WriteTx<'_> {
             .map_err(StoreError::from)?;
         drop(events);
         poll::index_proposal(self, &rec.event, cursor, event_id)?;
-        use crate::model::message::MessageChange;
-        let stale = match &rec.event {
-            SyncEvent::MessageDeleted(key) => Some(key),
-            SyncEvent::MessageUpdated(update)
-                if matches!(
-                    &update.change,
-                    MessageChange::Revoked { .. } | MessageChange::Edited(_)
-                ) =>
-            {
-                Some(&update.key)
-            }
-            _ => None,
-        };
-        if let Some(key) = stale {
+        if let Some(key) = invalidated_parent(&rec.event) {
             self.put_json(
                 Table::Checkpoints,
                 stale_quote_key(self.generation, key)?.as_bytes(),
@@ -1944,6 +2024,140 @@ mod tests {
             direction: Direction::Incoming,
             id: MessageId::new(format!("MSG{n}")).unwrap(),
         })
+    }
+
+    #[test]
+    fn quote_backfill_distinguishes_reactions_from_revocations() {
+        use crate::model::{
+            ids::DeviceAddress,
+            message::{MessageChange, MessageUpdate},
+        };
+        let (_dir, store) = temp_store(MasterKey::from_bytes([8; 32]));
+        let SyncEvent::MessageDeleted(key) = sample_event(8) else {
+            unreachable!()
+        };
+        let by = DeviceAddress::from_jid(key.chat.jid()).unwrap();
+        let marker = stale_quote_key(store.generation(), &key).unwrap();
+        let update = |change| {
+            SyncEvent::MessageUpdated(MessageUpdate {
+                key: key.clone(),
+                change,
+                server_timestamp: None,
+            })
+        };
+        store
+            .append_event(update(MessageChange::Reaction {
+                by: by.clone(),
+                emoji: None,
+            }))
+            .unwrap();
+        store.backfill_quote_markers().unwrap();
+        assert!(!disk_get(&store, marker.as_bytes()));
+        store
+            .append_event(update(MessageChange::Revoked { by }))
+            .unwrap();
+        assert!(disk_get(&store, marker.as_bytes()));
+        store
+            .write(|tx| tx.delete(Table::Checkpoints, marker.as_bytes()))
+            .unwrap();
+        store.backfill_quote_markers().unwrap();
+        assert!(disk_get(&store, marker.as_bytes()));
+    }
+
+    #[test]
+    fn quote_backfill_rolls_back_only_the_failed_page_and_resumes() {
+        let (_dir, store) = temp_store(MasterKey::from_bytes([6; 32]));
+        let marker = |n| {
+            let SyncEvent::MessageDeleted(key) = sample_event(n) else {
+                unreachable!()
+            };
+            stale_quote_key(store.generation(), &key).unwrap()
+        };
+        let key = format!("quote-backfill-v1:{}", store.generation().0);
+        store
+            .write(|tx| {
+                for n in 1..=66 {
+                    tx.append_event(sample_event(n))?;
+                    tx.delete(Table::Checkpoints, marker(n).as_bytes())?;
+                }
+                // Simulate an unreadable marker at the end of the second page.
+                tx.put_json(Table::Checkpoints, marker(66).as_bytes(), 2, &true)
+            })
+            .unwrap();
+        let progress = || {
+            store
+                .read(|tx| {
+                    let meta = tx.tx.open_table(META).map_err(StoreError::from)?;
+                    store.quote_progress(&meta, &key)
+                })
+                .unwrap()
+        };
+        assert!(store.backfill_quote_markers().is_err());
+        assert_eq!(progress(), EventCursor(64));
+        assert!(!disk_get(&store, marker(65).as_bytes()));
+        store
+            .write(|tx| tx.delete(Table::Checkpoints, marker(66).as_bytes()))
+            .unwrap();
+        store.backfill_quote_markers().unwrap();
+        assert_eq!(progress(), EventCursor(66));
+        assert!(disk_get(&store, marker(65).as_bytes()));
+        assert!(disk_get(&store, marker(66).as_bytes()));
+    }
+
+    #[test]
+    fn legacy_quote_markers_rebuild_from_retained_pages_without_republishing() {
+        let (dir, store) = temp_store(MasterKey::from_bytes([5; 32]));
+        let reopen = || {
+            ProtocolStore::open(OpenOptions {
+                path: dir.path().join("protocol.redb"),
+                account_id: AccountId::new("acct-1").unwrap(),
+                key_source: Arc::new(StaticKeySource::new(MasterKey::from_bytes([5; 32]))),
+                create: false,
+            })
+            .unwrap()
+        };
+        let marker = |generation, n| {
+            let SyncEvent::MessageDeleted(key) = sample_event(n) else {
+                unreachable!()
+            };
+            stale_quote_key(generation, &key).unwrap()
+        };
+        let old = store.generation();
+        for n in [1, 2, 0] {
+            store.append_event(sample_event(n)).unwrap();
+        }
+        store.write(|tx| tx.bump_generation()).unwrap();
+        let current = store.generation();
+        store
+            .write(|tx| {
+                for n in 3..=135 {
+                    tx.append_event(sample_event(n))?;
+                    tx.delete(Table::Checkpoints, marker(current, n).as_bytes())?;
+                }
+                tx.trim_events(EventCursor(2))?;
+                Ok(())
+            })
+            .unwrap();
+        let head = store.journal_head().unwrap();
+        drop(store);
+        let store = reopen();
+        assert_eq!(store.journal_head().unwrap(), head);
+        assert_ne!(marker(current, 0), marker(old, 0));
+        for n in [0, 1, 2, 3, 66, 135] {
+            let found = store
+                .read(|tx| tx.get(Table::Checkpoints, marker(current, n).as_bytes(), 1))
+                .unwrap();
+            assert_eq!(found.is_some(), n >= 3, "event {n}");
+        }
+        store.write(|tx| tx.trim_events(head)).unwrap();
+        drop(store);
+        let store = reopen();
+        assert!(
+            store
+                .read(|tx| tx.get(Table::Checkpoints, marker(current, 135).as_bytes(), 1))
+                .unwrap()
+                .is_some()
+        );
     }
 
     /// A newly created store file is private; an existing file's mode is
