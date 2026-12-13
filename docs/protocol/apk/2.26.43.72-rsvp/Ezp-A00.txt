@@ -1,0 +1,32 @@
+# class: LX/Ezp;
+# extends: Ljava/lang/Object;
+
+.method public A00(LLLL)  # .registers 5
+    # full signature: LX/Ezp;->A00(Lcom/whatsapp/infra/core/jid/UserJid;LX/1dW;Ljava/lang/String;)LX/FtN;
+    0000..0004  const-string  v0, "Poll Vote"
+    0004..000a  invoke-static  {v4, v0}, LX/00l;->areEqual(Ljava/lang/Object;Ljava/lang/Object;)Z
+    000a..000c  move-result  v0
+    000c..0010  if-eqz  v0, +0xa
+    0010..0014  new-instance  v1, LX/FOf;
+    0014..001a  invoke-direct  {v1, v2, v3}, LX/FOf;-><init>(Lcom/whatsapp/infra/core/jid/UserJid;LX/1dW;)V
+    001a..001e  check-cast  v1, LX/FtN;
+    001e..0020  return-object  v1
+    0020..0024  const-string  v0, "Event Response"
+    0024..002a  invoke-static  {v4, v0}, LX/00l;->areEqual(Ljava/lang/Object;Ljava/lang/Object;)Z
+    002a..002c  move-result  v0
+    002c..0030  if-eqz  v0, +0x8
+    0030..0034  new-instance  v1, LX/FOe;
+    0034..003a  invoke-direct  {v1, v2, v3}, LX/FOe;-><init>(Lcom/whatsapp/infra/core/jid/UserJid;LX/1dW;)V
+    003a..003c  goto  -0x10
+    003c..0040  const-string  v0, "WASA"
+    0040..0046  invoke-static  {v4, v0}, LX/00l;->areEqual(Ljava/lang/Object;Ljava/lang/Object;)Z
+    0046..0048  move-result  v0
+    0048..004c  if-eqz  v0, +0xa
+    004c..0050  iget-object  v0, v3, LX/1dW;->A01:Ljava/lang/String;
+    0050..0054  new-instance  v1, LX/FOg;
+    0054..005a  invoke-direct  {v1, v0, v2}, LX/FOg;-><init>(Ljava/lang/String;Lcom/whatsapp/infra/core/jid/UserJid;)V
+    005a..005c  goto  -0x20
+    005c..0060  new-instance  v0, LX/FOd;
+    0060..0066  invoke-direct  {v0}, Ljava/lang/Object;-><init>()V
+    0066..0068  return-object  v0
+.end method

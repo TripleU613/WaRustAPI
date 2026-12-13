@@ -1,0 +1,189 @@
+{
+  "event-rsvp-1oo-a00": {
+    "class": "LX/1oO;",
+    "file": "1oO-A00.txt",
+    "method_filter": "A00",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/rsvp.rs",
+      "crates/whatsapp-api/src/transport/polls.rs",
+      "crates/whatsapp-api/src/model/calendar.rs"
+    ]
+  },
+  "event-rsvp-1oo-a01": {
+    "class": "LX/1oO;",
+    "file": "1oO-A01.txt",
+    "method_filter": "A01",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/rsvp.rs",
+      "crates/whatsapp-api/src/transport/polls.rs",
+      "crates/whatsapp-api/src/model/calendar.rs"
+    ]
+  },
+  "event-rsvp-1op-a00": {
+    "class": "LX/1oP;",
+    "file": "1oP-A00.txt",
+    "method_filter": "A00",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/rsvp.rs",
+      "crates/whatsapp-api/src/transport/polls.rs",
+      "crates/whatsapp-api/src/model/calendar.rs"
+    ]
+  },
+  "event-rsvp-dbg-a1a": {
+    "class": "LX/DBg;",
+    "file": "DBg-A1A.txt",
+    "method_filter": "A1A",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/rsvp.rs",
+      "crates/whatsapp-api/src/transport/polls.rs",
+      "crates/whatsapp-api/src/model/calendar.rs"
+    ]
+  },
+  "event-rsvp-dde-dynamicmethod": {
+    "class": "LX/DdE;",
+    "file": "DdE-dynamicMethod.txt",
+    "method_filter": "dynamicMethod",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/rsvp.rs",
+      "crates/whatsapp-api/src/transport/polls.rs",
+      "crates/whatsapp-api/src/model/calendar.rs"
+    ]
+  },
+  "event-rsvp-ebc-fornumber": {
+    "class": "LX/EBC;",
+    "file": "EBC-forNumber.txt",
+    "method_filter": "forNumber",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/rsvp.rs",
+      "crates/whatsapp-api/src/transport/polls.rs",
+      "crates/whatsapp-api/src/model/calendar.rs"
+    ]
+  },
+  "event-rsvp-ebc-values": {
+    "class": "LX/EBC;",
+    "file": "EBC-values.txt",
+    "method_filter": "<clinit>",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/rsvp.rs",
+      "crates/whatsapp-api/src/transport/polls.rs",
+      "crates/whatsapp-api/src/model/calendar.rs"
+    ]
+  },
+  "event-rsvp-eia-a00": {
+    "class": "LX/EIa;",
+    "file": "EIa-A00.txt",
+    "method_filter": "A00",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/rsvp.rs",
+      "crates/whatsapp-api/src/transport/polls.rs",
+      "crates/whatsapp-api/src/model/calendar.rs"
+    ]
+  },
+  "event-rsvp-epn-a00": {
+    "class": "LX/EpN;",
+    "file": "EpN-A00.txt",
+    "method_filter": "A00",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/rsvp.rs",
+      "crates/whatsapp-api/src/transport/polls.rs",
+      "crates/whatsapp-api/src/model/calendar.rs"
+    ]
+  },
+  "event-rsvp-ezp-a00": {
+    "class": "LX/Ezp;",
+    "file": "Ezp-A00.txt",
+    "method_filter": "A00",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/rsvp.rs",
+      "crates/whatsapp-api/src/transport/polls.rs",
+      "crates/whatsapp-api/src/model/calendar.rs"
+    ]
+  },
+  "event-rsvp-ezp-a01": {
+    "class": "LX/Ezp;",
+    "file": "Ezp-A01.txt",
+    "method_filter": "A01",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/rsvp.rs",
+      "crates/whatsapp-api/src/transport/polls.rs",
+      "crates/whatsapp-api/src/model/calendar.rs"
+    ]
+  },
+  "event-rsvp-ezp-a04": {
+    "class": "LX/Ezp;",
+    "file": "Ezp-A04.txt",
+    "method_filter": "A04",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/rsvp.rs",
+      "crates/whatsapp-api/src/transport/polls.rs",
+      "crates/whatsapp-api/src/model/calendar.rs"
+    ]
+  },
+  "event-rsvp-f0w-a02": {
+    "class": "LX/F0W;",
+    "file": "F0W-A02.txt",
+    "method_filter": "A02",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/rsvp.rs",
+      "crates/whatsapp-api/src/transport/polls.rs",
+      "crates/whatsapp-api/src/model/calendar.rs"
+    ]
+  },
+  "event-rsvp-fiq-invoke": {
+    "class": "LX/FiQ;",
+    "file": "FiQ-invoke.txt",
+    "method_filter": "invoke",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/rsvp.rs",
+      "crates/whatsapp-api/src/transport/polls.rs",
+      "crates/whatsapp-api/src/model/calendar.rs"
+    ]
+  },
+  "event-rsvp-foe-auk": {
+    "class": "LX/FOe;",
+    "file": "FOe-AUK.txt",
+    "method_filter": "AUK",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/rsvp.rs",
+      "crates/whatsapp-api/src/transport/polls.rs",
+      "crates/whatsapp-api/src/model/calendar.rs"
+    ]
+  },
+  "event-rsvp-reader": {
+    "class": "LX/FP0;",
+    "file": "reader.txt",
+    "method_filter": "A01",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/rsvp.rs",
+      "crates/whatsapp-api/src/transport/polls.rs",
+      "crates/whatsapp-api/src/model/calendar.rs"
+    ]
+  },
+  "event-rsvp-update": {
+    "class": "LX/DdC;",
+    "file": "update.txt",
+    "method_filter": "dynamicMethod",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/rsvp.rs",
+      "crates/whatsapp-api/src/transport/polls.rs",
+      "crates/whatsapp-api/src/model/calendar.rs"
+    ]
+  }
+}

@@ -207,6 +207,10 @@ fn validate(req: &SendRequest, limits: &Limits) -> Result<()> {
         MessageContent::KeepInChat { target, .. } => {
             crate::transport::chat_settings::validate_keep(req.chat.jid(), target)
         }
+        MessageContent::EventResponse(_) => Err(Error::invalid(
+            "content",
+            "event responses are receive-only",
+        )),
         MessageContent::EventCover { .. } => {
             Err(Error::invalid("content", "event covers are receive-only"))
         }

@@ -1,0 +1,17 @@
+# class: LX/1oO;
+# extends: Ljava/lang/Object;
+
+.method public A00(LLLI)  # .registers 4
+    # full signature: LX/1oO;->A00([B[BI)[B
+    0000..0004  const/16  v0, #0x20
+    0004..0008  new-array  v0, v0, [B
+    0008..000e  invoke-static  {v1, v0}, LX/1oP;->A00([B[B)[B
+    000e..0010  move-result-object  v0
+    0010..0016  invoke-static  {v0, v2, v3}, LX/1oO;->A01([B[BI)[B
+    0016..0018  move-result-object  v0
+    0018..001a  return-object  v0
+    001a..001c  move-exception  v1
+    001c..0020  new-instance  v0, Ljava/lang/AssertionError;
+    0020..0026  invoke-direct  {v0, v1}, Ljava/lang/AssertionError;-><init>(Ljava/lang/Object;)V
+    0026..0028  throw  v0
+.end method

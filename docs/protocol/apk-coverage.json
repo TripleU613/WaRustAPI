@@ -88,8 +88,8 @@
     },
     {
       "apk_sha256": "887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e",
-      "bundles": 11,
-      "topics": 156,
+      "bundles": 12,
+      "topics": 173,
       "version": "2.26.43.72"
     }
   ],
@@ -100,7 +100,7 @@
       "crates/whatsapp-api/src/binary/node.rs": 1,
       "crates/whatsapp-api/src/binary/tokens.rs": 1,
       "crates/whatsapp-api/src/client.rs": 9,
-      "crates/whatsapp-api/src/model/calendar.rs": 21,
+      "crates/whatsapp-api/src/model/calendar.rs": 38,
       "crates/whatsapp-api/src/model/menu.rs": 71,
       "crates/whatsapp-api/src/model/message.rs": 63,
       "crates/whatsapp-api/src/outbox.rs": 25,
@@ -156,6 +156,7 @@
       "crates/whatsapp-api/src/transport/inbox_events/location_request.rs": 19,
       "crates/whatsapp-api/src/transport/inbox_events/menu.rs": 17,
       "crates/whatsapp-api/src/transport/inbox_events/order.rs": 11,
+      "crates/whatsapp-api/src/transport/inbox_events/rsvp.rs": 17,
       "crates/whatsapp-api/src/transport/inbox_events/selection.rs": 25,
       "crates/whatsapp-api/src/transport/inbox_events/template.rs": 14,
       "crates/whatsapp-api/src/transport/jid_map.rs": 61,
@@ -175,7 +176,7 @@
       "crates/whatsapp-api/src/transport/own_device.rs": 142,
       "crates/whatsapp-api/src/transport/participant_hash.rs": 5,
       "crates/whatsapp-api/src/transport/peer_keys.rs": 26,
-      "crates/whatsapp-api/src/transport/polls.rs": 41,
+      "crates/whatsapp-api/src/transport/polls.rs": 58,
       "crates/whatsapp-api/src/transport/prekeys.rs": 6,
       "crates/whatsapp-api/src/transport/protobuf_enum.rs": 18,
       "crates/whatsapp-api/src/transport/reactions.rs": 74,
@@ -194,7 +195,7 @@
     },
     "missing": [],
     "scope": "crates/whatsapp-api/src/**/*.rs excluding generated proto code",
-    "total": 173,
+    "total": 174,
     "uncited": [
       "crates/whatsapp-api/src/binary/mod.rs",
       "crates/whatsapp-api/src/capabilities.rs",
@@ -433,6 +434,6 @@
         "topic": "socket-sequence"
       }
     ],
-    "total": 2118
+    "total": 2135
   }
 }

@@ -1,0 +1,121 @@
+# class: LX/Ezp;
+# extends: Ljava/lang/Object;
+
+.method public A04(LL)  # .registers 15
+    # full signature: LX/Ezp;->A04(LX/EnD;)[B
+    0000..0004  const/16  v1, #0x4e3
+    0004..0008  iget-object  v0, v13, LX/Ezp;->A04:LX/05a;
+    0008..000e  invoke-static  {v0, v1}, LX/8t6;->A0Q(LX/05a;I)Ljava/lang/Object;
+    000e..0010  move-result-object  v4
+    0010..0014  check-cast  v4, LX/0B0;
+    0014..0018  iget-object  v2, v14, LX/EnD;->A04:LX/1dW;
+    0018..001c  iget-object  v1, v14, LX/EnD;->A05:LX/DiT;
+    001c..0020  iget-object  v0, v14, LX/EnD;->A02:LX/0DY;
+    0020..0026  invoke-virtual  {v13, v0, v2, v1}, LX/Ezp;->A02(LX/0DY;LX/1dW;LX/DiT;)LX/F1A;
+    0026..0028  move-result-object  v0
+    0028..002c  iget-object  v9, v0, LX/F1A;->A01:LX/1dW;
+    002c..0030  iget-object  v0, v13, LX/Ezp;->A03:LX/05a;
+    0030..0036  invoke-static  {v0, v9}, LX/Ewf;->A00(LX/05a;LX/1dW;)LX/1dW;
+    0036..0038  move-result-object  v1
+    0038..003c  iget-object  v0, v13, LX/Ezp;->A01:LX/05a;
+    003c..0042  invoke-static  {v0, v1}, LX/6ok;->A0T(LX/05a;LX/1dW;)LX/18U;
+    0042..0044  move-result-object  v3
+    0044..0048  if-nez  v3, +0x9
+    0048..004c  const-string  v0, "MessageSecretCryptoHelper/decrypt/target message was not found. Cannot decrypt the message. Save message as orphan if needed"
+    004c..0052  invoke-static  {v0}, Lcom/whatsapp/infra/logging/Log;->i(Ljava/lang/String;)V
+    0052..0054  const/4  v0, #0x0
+    0054..0056  return-object  v0
+    0056..005a  iget-object  v2, v13, LX/Ezp;->A07:LX/1f7;
+    005a..005e  iget-wide  v0, v3, LX/18U;->A0k:J
+    005e..0064  invoke-virtual  {v2, v0, v1}, LX/1f7;->A02(J)[B
+    0064..0066  move-result-object  v10
+    0066..006a  if-nez  v10, +0x2c
+    006a..006e  iget-wide  v0, v3, LX/18U;->A0k:J
+    006e..0072  iget  v6, v3, LX/18U;->A0i:I
+    0072..0078  invoke-virtual  {v3}, LX/18U;->A0W()Z
+    0078..007a  move-result  v5
+    007a..007e  const-string  v2, "parentMsgRowId = "
+    007e..0084  invoke-static  {v2, v0, v1}, LX/1Xl;->A17(Ljava/lang/String;J)Ljava/lang/StringBuilder;
+    0084..0086  move-result-object  v1
+    0086..008a  const-string  v0, "; parentType = "
+    008a..0090  invoke-virtual  {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    0090..0096  invoke-virtual  {v1, v6}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+    0096..009a  const-string  v0, "; parentHasSecret = "
+    009a..00a0  invoke-virtual  {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    00a0..00a6  invoke-virtual  {v1, v5}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
+    00a6..00aa  const-string  v0, ";"
+    00aa..00b0  invoke-static  {v0, v1}, LX/1Xl;->A0z(Ljava/lang/String;Ljava/lang/StringBuilder;)Ljava/lang/String;
+    00b0..00b2  move-result-object  v2
+    00b2..00b4  const/4  v1, #0x1
+    00b4..00b8  const-string  v0, "MessageSecretCryptoHelper/message secret not found for message"
+    00b8..00be  invoke-virtual  {v4, v0, v2, v1}, LX/0B0;->A0g(Ljava/lang/String;Ljava/lang/String;Z)V
+    00be..00c2  iget-object  v0, v13, LX/Ezp;->A06:LX/0fS;
+    00c2..00c8  invoke-virtual  {v0, v3}, LX/0fS;->A01(LX/18U;)Lcom/whatsapp/infra/core/jid/UserJid;
+    00c8..00ca  move-result-object  v11
+    00ca..00ce  iget-object  v5, v14, LX/EnD;->A00:Lcom/google/protobuf/ByteString;
+    00ce..00d2  iget-object  v4, v14, LX/EnD;->A01:Lcom/google/protobuf/ByteString;
+    00d2..00d6  iget-object  v12, v14, LX/EnD;->A03:Lcom/whatsapp/infra/core/jid/UserJid;
+    00d6..00da  new-instance  v6, LX/FiQ;
+    00da..00e0  invoke-direct  {v6, v14, v13}, LX/FiQ;-><init>(LX/EnD;LX/Ezp;)V
+    00e0..00e2  const/4  v3, #0x0
+    00e2..00e6  if-nez  v10, +0x17
+    00e6..00ea  const-string  v0, "MessageSecretCryptoHelper/decryptionParamValidation/message secret missing for parent message key: "
+    00ea..00f0  invoke-static  {v0, v9}, LX/2LE;->A1A(Ljava/lang/String;Ljava/lang/Object;)V
+    00f0..00f4  const/16  v0, #0x42
+    00f4..00fa  invoke-static  {v0}, LX/Dxp;->A04(I)LX/Dxp;
+    00fa..00fc  move-result-object  v0
+    00fc..0102  invoke-static  {v0}, LX/0dg;->A00(Ljava/lang/Throwable;)LX/0Dt;
+    0102..0104  move-result-object  v0
+    0104..010a  invoke-static  {v0}, LX/0dg;->A01(Ljava/lang/Object;)V
+    010a..010e  check-cast  v0, [B
+    010e..0110  return-object  v0
+    0110..0112  array-length  v1, v10
+    0112..0116  const/16  v0, #0x20
+    0116..011a  if-eq  v1, v0, +0x14
+    011a..011e  const-string  v0, "MessageSecretCryptoHelper/decryptionParamValidation/message secret of invalid length="
+    011e..0124  invoke-static  {v1, v0}, LX/1Xl;->A14(ILjava/lang/String;)Ljava/lang/StringBuilder;
+    0124..0126  move-result-object  v1
+    0126..012a  const-string  v0, " for parent message key: "
+    012a..0130  invoke-static  {v9, v0, v1}, LX/6ok;->A16(Ljava/lang/Object;Ljava/lang/String;Ljava/lang/StringBuilder;)V
+    0130..0134  const/16  v0, #0x43
+    0134..013a  invoke-static  {v0}, LX/Dxp;->A04(I)LX/Dxp;
+    013a..013c  move-result-object  v0
+    013c..013e  goto  -0x20
+    013e..0142  const/16  v2, #0xb
+    0142..0146  if-eqz  v5, +0x3c
+    0146..014c  invoke-virtual  {v5}, Lcom/google/protobuf/ByteString;->size()I
+    014c..014e  move-result  v1
+    014e..0152  const/16  v0, #0xc
+    0152..0156  if-ne  v1, v0, +0x34
+    0156..015a  if-eqz  v4, +0x2b
+    015a..0160  invoke-virtual  {v4}, Lcom/google/protobuf/ByteString;->isEmpty()Z
+    0160..0162  move-result  v0
+    0162..0166  if-nez  v0, +0x25
+    0166..016a  if-nez  v11, +0x9
+    016a..016e  const-string  v0, "MessageSecretCryptoHelper/decryptionParamValidation/targetSenderUserJid is null"
+    016e..0174  invoke-static  {v0, v3}, LX/Dxp;->A05(Ljava/lang/String;I)LX/Dxp;
+    0174..0176  move-result-object  v0
+    0176..0178  goto  -0x3d
+    0178..017c  if-nez  v12, +0x9
+    017c..0180  const-string  v0, "MessageSecretCryptoHelper/decryptionParamValidation/senderUserJid is null"
+    0180..0186  invoke-static  {v0, v3}, LX/Dxp;->A05(Ljava/lang/String;I)LX/Dxp;
+    0186..0188  move-result-object  v0
+    0188..018a  goto  -0x46
+    018a..0190  invoke-static  {v5}, LX/DBd;->A1a(Lcom/google/protobuf/ByteString;)[B
+    0190..0192  move-result-object  v7
+    0192..0198  invoke-static  {v4}, LX/DBd;->A1a(Lcom/google/protobuf/ByteString;)[B
+    0198..019a  move-result-object  v8
+    019a..01a0  invoke-virtual/range  {v6..v12}, LX/FiQ;->invoke(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    01a0..01a2  move-result-object  v0
+    01a2..01a6  check-cast  v0, LX/0Dr;
+    01a6..01aa  iget-object  v0, v0, LX/0Dr;->value:Ljava/lang/Object;
+    01aa..01ac  goto  -0x53
+    01ac..01b0  const-string  v0, "MessageSecretCryptoHelper/decryptionParamValidation/encPayload missing or invalid"
+    01b0..01b6  invoke-static  {v0, v2}, LX/Dxp;->A05(Ljava/lang/String;I)LX/Dxp;
+    01b6..01b8  move-result-object  v0
+    01b8..01ba  goto  -0x5e
+    01ba..01be  const-string  v0, "MessageSecretCryptoHelper/decryptionParamValidation/encIv missing or invalid"
+    01be..01c4  invoke-static  {v0, v2}, LX/Dxp;->A05(Ljava/lang/String;I)LX/Dxp;
+    01c4..01c6  move-result-object  v0
+    01c6..01c8  goto  -0x65
+.end method

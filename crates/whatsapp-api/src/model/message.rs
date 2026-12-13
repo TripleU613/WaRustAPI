@@ -100,6 +100,8 @@ pub enum MessageContent {
         /// The revoked message.
         target: MessageRef,
     },
+    /// Authenticated calendar response.
+    EventResponse(Box<super::calendar::EventResponse>),
     /// Received Android event cover. The wrapper alone identifies no event.
     EventCover {
         /// Account-bound image and caption.

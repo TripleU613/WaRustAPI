@@ -1,0 +1,46 @@
+# class: LX/1oO;
+# extends: Ljava/lang/Object;
+
+.method public A01(LLLI)  # .registers 11
+    # full signature: LX/1oO;->A01([B[BI)[B
+    0000..0004  const-string  v7, "HmacSHA256"
+    0004..0006  int-to-double  v2, v10
+    0006..000a  const-wide/high16  v0, #0x4040000000000000
+    000a..000c  div-double/2addr  v2, v0
+    000c..0012  invoke-static  {v2, v3}, Ljava/lang/Math;->ceil(D)D
+    0012..0014  move-result-wide  v0
+    0014..0016  double-to-int  v6, v0
+    0016..0018  const/4  v5, #0x0
+    0018..001c  new-array  v4, v5, [B
+    001c..0020  new-instance  v3, Ljava/io/ByteArrayOutputStream;
+    0020..0026  invoke-direct  {v3}, Ljava/io/ByteArrayOutputStream;-><init>()V
+    0026..0028  const/4  v2, #0x1
+    0028..002c  add-int/lit8  v0, v6, #0x1
+    002c..0030  if-ge  v2, v0, +0x2a
+    0030..0036  invoke-static  {v7}, Ljavax/crypto/Mac;->getInstance(Ljava/lang/String;)Ljavax/crypto/Mac;
+    0036..0038  move-result-object  v1
+    0038..003c  new-instance  v0, Ljavax/crypto/spec/SecretKeySpec;
+    003c..0042  invoke-direct  {v0, v8, v7}, Ljavax/crypto/spec/SecretKeySpec;-><init>([BLjava/lang/String;)V
+    0042..0048  invoke-virtual  {v1, v0}, Ljavax/crypto/Mac;->init(Ljava/security/Key;)V
+    0048..004e  invoke-virtual  {v1, v4}, Ljavax/crypto/Mac;->update([B)V
+    004e..0052  if-eqz  v9, +0x5
+    0052..0058  invoke-virtual  {v1, v9}, Ljavax/crypto/Mac;->update([B)V
+    0058..005a  int-to-byte  v0, v2
+    005a..0060  invoke-virtual  {v1, v0}, Ljavax/crypto/Mac;->update(B)V
+    0060..0066  invoke-virtual  {v1}, Ljavax/crypto/Mac;->doFinal()[B
+    0066..0068  move-result-object  v4
+    0068..006a  array-length  v0, v4
+    006a..0070  invoke-static  {v10, v0}, Ljava/lang/Math;->min(II)I
+    0070..0072  move-result  v0
+    0072..0078  invoke-virtual  {v3, v4, v5, v0}, Ljava/io/OutputStream;->write([BII)V
+    0078..007a  sub-int/2addr  v10, v0
+    007a..007e  add-int/lit8  v2, v2, #0x1
+    007e..0080  goto  -0x2b
+    0080..0086  invoke-virtual  {v3}, Ljava/io/ByteArrayOutputStream;->toByteArray()[B
+    0086..0088  move-result-object  v0
+    0088..008a  return-object  v0
+    008a..008c  move-exception  v1
+    008c..0090  new-instance  v0, Ljava/lang/AssertionError;
+    0090..0096  invoke-direct  {v0, v1}, Ljava/lang/AssertionError;-><init>(Ljava/lang/Object;)V
+    0096..0098  throw  v0
+.end method

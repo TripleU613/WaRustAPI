@@ -1,0 +1,130 @@
+# class: LX/FiQ;
+# extends: Ljava/lang/Object;
+
+.method public invoke(LLLLLLL)  # .registers 29
+    # full signature: LX/FiQ;->invoke(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    0000..0004  move-object/from16  v6, v28
+    0004..0008  move-object/from16  v7, v27
+    0008..000c  move-object/from16  v13, v26
+    000c..0010  move-object/from16  v8, v25
+    0010..0014  move-object/from16  v12, v24
+    0014..0018  move-object/from16  v11, v23
+    0018..001c  move-object/from16  v0, v22
+    001c..0020  iget-object  v9, v0, LX/FiQ;->A01:LX/Ezp;
+    0020..0024  iget-object  v0, v0, LX/FiQ;->A00:LX/EnD;
+    0024..0028  check-cast  v11, [B
+    0028..002c  check-cast  v12, [B
+    002c..0030  check-cast  v8, LX/1dW;
+    0030..0034  check-cast  v13, [B
+    0034..0038  check-cast  v7, Lcom/whatsapp/infra/core/jid/UserJid;
+    0038..003c  check-cast  v6, Lcom/whatsapp/infra/core/jid/UserJid;
+    003c..0042  invoke-static  {v11, v12}, LX/3q0;->A1P(Ljava/lang/Object;Ljava/lang/Object;)V
+    0042..0048  invoke-static  {v8, v13, v7, v6}, LX/8t1;->A1W(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)V
+    0048..004c  iget-object  v10, v0, LX/EnD;->A06:Ljava/lang/String;
+    004c..0052  invoke-static/range  {v6..v13}, LX/Ezp;->A01(Lcom/whatsapp/infra/core/jid/UserJid;Lcom/whatsapp/infra/core/jid/UserJid;LX/1dW;LX/Ezp;Ljava/lang/String;[B[B[B)[B
+    0052..0054  move-result-object  v3
+    0054..0058  if-nez  v3, +0xab
+    0058..005e  invoke-static  {v6}, LX/0Dn;->A0d(Lcom/whatsapp/infra/core/jid/Jid;)Z
+    005e..0060  move-result  v5
+    0060..0064  if-eqz  v5, +0x9
+    0064..006a  invoke-static  {v7}, LX/0Dn;->A0d(Lcom/whatsapp/infra/core/jid/Jid;)Z
+    006a..006c  move-result  v0
+    006c..006e  const/4  v4, #0x1
+    006e..0072  if-nez  v0, +0x3
+    0072..0074  const/4  v4, #0x0
+    0074..007a  invoke-static  {v6}, LX/0Dn;->A0Z(Lcom/whatsapp/infra/core/jid/Jid;)Z
+    007a..007c  move-result  v3
+    007c..0080  if-eqz  v3, +0x9
+    0080..0086  invoke-static  {v7}, LX/0Dn;->A0Z(Lcom/whatsapp/infra/core/jid/Jid;)Z
+    0086..0088  move-result  v0
+    0088..008a  const/4  v2, #0x1
+    008a..008e  if-nez  v0, +0x3
+    008e..0090  const/4  v2, #0x0
+    0090..0092  const/4  v1, #0x0
+    0092..0094  move-object  v14, v1
+    0094..0098  if-eqz  v5, +0x3
+    0098..009a  move-object  v14, v6
+    009a..009e  instance-of  v0, v14, Lcom/whatsapp/infra/core/jid/PhoneUserJid;
+    009e..00a2  if-eqz  v0, +0x91
+    00a2..00a6  check-cast  v14, Lcom/whatsapp/infra/core/jid/PhoneUserJid;
+    00a6..00aa  if-nez  v3, +0x3
+    00aa..00ac  move-object  v6, v1
+    00ac..00b0  instance-of  v0, v6, LX/0Dx;
+    00b0..00b4  if-eqz  v0, +0x85
+    00b4..00b8  check-cast  v6, LX/0Dw;
+    00b8..00be  invoke-static  {v7}, LX/0Dn;->A0d(Lcom/whatsapp/infra/core/jid/Jid;)Z
+    00be..00c0  move-result  v0
+    00c0..00c2  move-object  v15, v1
+    00c2..00c6  if-eqz  v0, +0x3
+    00c6..00c8  move-object  v15, v7
+    00c8..00cc  instance-of  v0, v15, Lcom/whatsapp/infra/core/jid/PhoneUserJid;
+    00cc..00d0  if-eqz  v0, +0x75
+    00d0..00d4  check-cast  v15, Lcom/whatsapp/infra/core/jid/PhoneUserJid;
+    00d4..00da  invoke-static  {v7}, LX/0Dn;->A0Z(Lcom/whatsapp/infra/core/jid/Jid;)Z
+    00da..00dc  move-result  v0
+    00dc..00e0  if-nez  v0, +0x3
+    00e0..00e2  move-object  v7, v1
+    00e2..00e6  instance-of  v0, v7, LX/0Dx;
+    00e6..00ea  if-eqz  v0, +0x5
+    00ea..00ec  move-object  v1, v7
+    00ec..00f0  check-cast  v1, LX/0Dw;
+    00f0..00f4  if-nez  v4, +0x2c
+    00f4..00f8  if-nez  v14, +0xa
+    00f8..00fc  if-eqz  v6, +0x8
+    00fc..0100  iget-object  v0, v9, LX/Ezp;->A08:LX/0Ws;
+    0100..0106  invoke-virtual  {v0, v6}, LX/0Ws;->A0J(LX/0Dw;)Lcom/whatsapp/infra/core/jid/PhoneUserJid;
+    0106..0108  move-result-object  v14
+    0108..010c  if-nez  v15, +0xa
+    010c..0110  if-eqz  v1, +0x8
+    0110..0114  iget-object  v0, v9, LX/Ezp;->A08:LX/0Ws;
+    0114..011a  invoke-virtual  {v0, v1}, LX/0Ws;->A0J(LX/0Dw;)Lcom/whatsapp/infra/core/jid/PhoneUserJid;
+    011a..011c  move-result-object  v15
+    011c..0120  if-eqz  v14, +0x16
+    0120..0124  if-eqz  v15, +0x14
+    0124..0128  move-object/from16  v16, v8
+    0128..012c  move-object/from16  v17, v9
+    012c..0130  move-object/from16  v18, v10
+    0130..0134  move-object/from16  v19, v11
+    0134..0138  move-object/from16  v20, v12
+    0138..013c  move-object/from16  v21, v13
+    013c..0142  invoke-static/range  {v14..v21}, LX/Ezp;->A01(Lcom/whatsapp/infra/core/jid/UserJid;Lcom/whatsapp/infra/core/jid/UserJid;LX/1dW;LX/Ezp;Ljava/lang/String;[B[B[B)[B
+    0142..0144  move-result-object  v3
+    0144..0148  if-nez  v3, +0x33
+    0148..014c  if-nez  v2, +0x27
+    014c..0150  if-nez  v6, +0xa
+    0150..0154  if-eqz  v14, +0x8
+    0154..0158  iget-object  v0, v9, LX/Ezp;->A08:LX/0Ws;
+    0158..015e  invoke-virtual  {v0, v14}, LX/0Ws;->A0G(Lcom/whatsapp/infra/core/jid/PhoneUserJid;)LX/0Dx;
+    015e..0160  move-result-object  v6
+    0160..0164  if-nez  v1, +0xa
+    0164..0168  if-eqz  v15, +0x8
+    0168..016c  iget-object  v0, v9, LX/Ezp;->A08:LX/0Ws;
+    016c..0172  invoke-virtual  {v0, v15}, LX/0Ws;->A0G(Lcom/whatsapp/infra/core/jid/PhoneUserJid;)LX/0Dx;
+    0172..0174  move-result-object  v1
+    0174..0178  if-eqz  v6, +0x11
+    0178..017c  if-eqz  v1, +0xf
+    017c..017e  move-object  v0, v6
+    017e..0180  move-object  v2, v8
+    0180..0182  move-object  v3, v9
+    0182..0184  move-object  v4, v10
+    0184..0186  move-object  v5, v11
+    0186..0188  move-object  v6, v12
+    0188..018a  move-object  v7, v13
+    018a..0190  invoke-static/range  {v0..v7}, LX/Ezp;->A01(Lcom/whatsapp/infra/core/jid/UserJid;Lcom/whatsapp/infra/core/jid/UserJid;LX/1dW;LX/Ezp;Ljava/lang/String;[B[B[B)[B
+    0190..0192  move-result-object  v3
+    0192..0196  if-nez  v3, +0xc
+    0196..019a  const/16  v0, #0x33
+    019a..01a0  invoke-static  {v0}, LX/Dxp;->A04(I)LX/Dxp;
+    01a0..01a2  move-result-object  v0
+    01a2..01a8  invoke-static  {v0}, LX/0dg;->A00(Ljava/lang/Throwable;)LX/0Dt;
+    01a8..01aa  move-result-object  v3
+    01aa..01ae  new-instance  v0, LX/0Dr;
+    01ae..01b4  invoke-direct  {v0, v3}, LX/0Dr;-><init>(Ljava/lang/Object;)V
+    01b4..01b6  return-object  v0
+    01b6..01b8  move-object  v15, v1
+    01b8..01ba  goto  -0x72
+    01ba..01bc  move-object  v6, v1
+    01bc..01c0  goto/16  -0x82
+    01c0..01c2  move-object  v14, v1
+    01c2..01c6  goto/16  -0x8e
+.end method

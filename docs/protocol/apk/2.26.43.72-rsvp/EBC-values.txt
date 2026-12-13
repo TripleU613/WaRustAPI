@@ -1,0 +1,32 @@
+# class: LX/EBC;
+# extends: Ljava/lang/Enum;
+
+.method public <clinit>(V)  # .registers 6
+    # full signature: LX/EBC;-><clinit>()V
+    0000..0004  const-string  v1, "UNKNOWN"
+    0004..0006  const/4  v0, #0x0
+    0006..000a  new-instance  v5, LX/EBC;
+    000a..0010  invoke-direct  {v5, v1, v0, v0}, LX/EBC;-><init>(Ljava/lang/String;II)V
+    0010..0014  sput-object  v5, LX/EBC;->A04:LX/EBC;
+    0014..0018  const-string  v1, "GOING"
+    0018..001a  const/4  v0, #0x1
+    001a..001e  new-instance  v4, LX/EBC;
+    001e..0024  invoke-direct  {v4, v1, v0, v0}, LX/EBC;-><init>(Ljava/lang/String;II)V
+    0024..0028  sput-object  v4, LX/EBC;->A01:LX/EBC;
+    0028..002c  const-string  v1, "NOT_GOING"
+    002c..002e  const/4  v0, #0x2
+    002e..0032  new-instance  v3, LX/EBC;
+    0032..0038  invoke-direct  {v3, v1, v0, v0}, LX/EBC;-><init>(Ljava/lang/String;II)V
+    0038..003c  sput-object  v3, LX/EBC;->A03:LX/EBC;
+    003c..0040  const-string  v0, "MAYBE"
+    0040..0042  const/4  v2, #0x3
+    0042..0046  new-instance  v1, LX/EBC;
+    0046..004c  invoke-direct  {v1, v0, v2, v2}, LX/EBC;-><init>(Ljava/lang/String;II)V
+    004c..0050  sput-object  v1, LX/EBC;->A02:LX/EBC;
+    0050..0052  const/4  v0, #0x4
+    0052..0056  new-array  v0, v0, [LX/EBC;
+    0056..005c  invoke-static  {v5, v4, v3, v0}, LX/1Xm;->A0C(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;[Ljava/lang/Object;)V
+    005c..0060  aput-object  v1, v0, v2
+    0060..0064  sput-object  v0, LX/EBC;->A00:[LX/EBC;
+    0064..0066  return-void
+.end method

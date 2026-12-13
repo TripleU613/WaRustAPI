@@ -1,0 +1,21 @@
+# class: LX/FOe;
+# extends: Ljava/lang/Object;
+
+.method public AUK(L)  # .registers 4
+    # full signature: LX/FOe;->AUK()[B
+    0000..0004  iget-object  v0, v3, LX/FOe;->A01:LX/1dW;
+    0004..0008  iget-object  v1, v0, LX/1dW;->A01:Ljava/lang/String;
+    0008..000c  iget-object  v0, v3, LX/FOe;->A00:Lcom/whatsapp/infra/core/jid/UserJid;
+    000c..0012  invoke-virtual  {v0}, Lcom/whatsapp/infra/core/jid/Jid;->getRawString()Ljava/lang/String;
+    0012..0014  move-result-object  v2
+    0014..001a  invoke-static  {v1}, LX/1Xl;->A16(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    001a..001c  move-result-object  v1
+    001c..0020  const-string  v0, "\0"
+    0020..0026  invoke-static  {v0, v2, v1}, LX/1Xl;->A0x(Ljava/lang/String;Ljava/lang/String;Ljava/lang/StringBuilder;)Ljava/lang/String;
+    0026..0028  move-result-object  v1
+    0028..002c  sget-object  v0, LX/08u;->A0E:Ljava/nio/charset/Charset;
+    002c..0032  invoke-static  {v0}, LX/00l;->A06(Ljava/lang/Object;)V
+    0032..0038  invoke-static  {v1, v0}, LX/6og;->A1a(Ljava/lang/String;Ljava/nio/charset/Charset;)[B
+    0038..003a  move-result-object  v0
+    003a..003c  return-object  v0
+.end method

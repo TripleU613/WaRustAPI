@@ -116,3 +116,35 @@ impl std::fmt::Debug for EventCover {
         f.write_str("EventCover([redacted])")
     }
 }
+
+/// Android EBC response before any attendance aggregation.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub enum Attendance {
+    /// Missing or unrecognized value.
+    Unknown,
+    /// Attending.
+    Going,
+    /// Declined.
+    NotGoing,
+    /// Tentative.
+    Maybe,
+}
+/// Authenticated event reply, retained independently from the original event.
+#[derive(Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct EventResponse {
+    /// Parent ID in the envelope chat.
+    pub event_id: super::ids::MessageId,
+    /// Authenticated parent author.
+    pub creator: String,
+    /// Interpreted response.
+    pub attendance: Attendance,
+    /// Sender timestamp in milliseconds.
+    pub timestamp_ms: i64,
+    /// Nonnegative additional guest count.
+    pub extra_guests: i32,
+}
+impl std::fmt::Debug for EventResponse {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str("EventResponse([redacted])")
+    }
+}

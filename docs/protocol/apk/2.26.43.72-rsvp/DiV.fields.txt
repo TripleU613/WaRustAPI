@@ -1,0 +1,23 @@
+# LX/DiV;  (21 fields)
+#   followed helper LX/8t2;->A1Y
+   1  deviceListMetadata
+   2  deviceListMetadataVersion
+   3  messageSecret
+   4  paddingBytes
+   5  messageAddOnDurationInSecs
+   6  botMessageSecret
+   7  botMetadata
+   8  reportingTokenVersion
+   9  messageAddOnExpiryType
+  10  messageAssociation
+  11  capiCreatedGroup
+  12  supportPayload
+  13  limitSharing
+  14  limitSharingV2
+  15  threadIds
+  16  weblinkRenderConfig
+  17  teeBotMetadata
+  18  accountEncryptionAttestation
+  19  associatedPrimaryIdentityKey
+  20  teeContextAnchorMessageId
+  21  acp2Setting

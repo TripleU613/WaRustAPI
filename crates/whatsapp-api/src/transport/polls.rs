@@ -392,19 +392,26 @@ pub fn decode_vote(payload: &[u8]) -> Option<EncryptedVote> {
 pub fn option_hash(name: &str) -> [u8; 32] {
     Sha256::digest(name.as_bytes()).into()
 }
-fn derive_key(secret: &[u8; 32], poll_id: &str, creator: &Jid, voter: &Jid) -> [u8; 32] {
+// APK 2.26.43.72 F0W.A02 shares this layout across poll and event replies.
+pub(super) fn derive_key(
+    secret: &[u8; 32],
+    poll_id: &str,
+    creator: &Jid,
+    voter: &Jid,
+    label: &[u8],
+) -> [u8; 32] {
     let mut info = Vec::new();
     info.extend_from_slice(poll_id.as_bytes());
     info.extend_from_slice(creator.to_non_ad().to_string().as_bytes());
     info.extend_from_slice(voter.to_non_ad().to_string().as_bytes());
-    info.extend_from_slice(b"Poll Vote");
+    info.extend_from_slice(label);
     let hk = hkdf::Hkdf::<Sha256>::new(None, secret);
     let mut key = [0u8; 32];
     hk.expand(&info, &mut key)
         .expect("32 bytes is a valid HKDF length");
     key
 }
-fn aad(poll_id: &str, voter: &Jid) -> Vec<u8> {
+pub(super) fn aad(poll_id: &str, voter: &Jid) -> Vec<u8> {
     let mut aad = Vec::new();
     aad.extend_from_slice(poll_id.as_bytes());
     aad.push(0);
@@ -428,7 +435,11 @@ pub fn encrypt_vote(
             .collect(),
     }
     .encode_to_vec();
-    let cipher = Aes256Gcm::new(derive_key(secret, poll_id, creator, voter).as_ref().into());
+    let cipher = Aes256Gcm::new(
+        derive_key(secret, poll_id, creator, voter, b"Poll Vote")
+            .as_ref()
+            .into(),
+    );
     let enc_payload = cipher
         .encrypt(
             Nonce::from_slice(&iv),
@@ -454,7 +465,11 @@ pub fn decrypt_vote(
     if vote.enc_iv.len() != 12 {
         return Err(invalid("vote IV must be 12 bytes"));
     }
-    let cipher = Aes256Gcm::new(derive_key(secret, poll_id, creator, voter).as_ref().into());
+    let cipher = Aes256Gcm::new(
+        derive_key(secret, poll_id, creator, voter, b"Poll Vote")
+            .as_ref()
+            .into(),
+    );
     let plain = cipher
         .decrypt(
             Nonce::from_slice(&vote.enc_iv),

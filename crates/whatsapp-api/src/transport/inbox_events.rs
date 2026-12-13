@@ -23,6 +23,7 @@ mod location;
 mod location_request;
 mod menu;
 mod order;
+mod rsvp;
 mod selection;
 mod template;
 
@@ -1735,7 +1736,18 @@ pub(super) fn own_device_message(
     }
     let projection_key = format!("received:{chat}:{id}");
     // Cf2.CR7 checks the authenticated envelope's direction for legacy flow versions.
-    let content = if fields.contains(&48) {
+    let content = if fields.contains(&76) {
+        let Some(actor) = super::receipts::jid(node, "from").map(|j| j.to_non_ad()) else {
+            return Ok(None);
+        };
+        if !own.iter().any(|j| j.to_non_ad() == actor) {
+            return Ok(None);
+        }
+        let Some(response) = rsvp::resolve(tx, chat, &actor, payload, own)? else {
+            return Ok(None);
+        };
+        Some((response, None))
+    } else if fields.contains(&48) {
         let Some(reply) = selection::decode(
             projection_key.as_bytes(),
             &projection,
@@ -1853,6 +1865,19 @@ pub(super) fn publish(
     } else {
         peer_edit_event(tx, key, node, payload, &own)?
     };
+    let response = if crate::signal::direct::payload_fields(payload).is_ok_and(|f| f.contains(&76))
+        && node.get_attr("edit").is_none()
+    {
+        let route = super::inbox::group_sender(node)
+            .or_else(|| super::inbox::session_sender(node).map(|j| (j.clone(), j)));
+        if let Some((chat, actor)) = route {
+            rsvp::resolve(tx, &chat, &actor.to_non_ad(), payload, &own)?
+        } else {
+            None
+        }
+    } else {
+        None
+    };
     let projected = if let Some(event) = peer_edit {
         event
     } else if revoke_too_old {
@@ -1862,7 +1887,7 @@ pub(super) fn publish(
             key,
             node,
             payload,
-            None,
+            response.map(|c| (c, None)),
             poll.as_ref(),
             reference_target.as_ref(),
             &own,

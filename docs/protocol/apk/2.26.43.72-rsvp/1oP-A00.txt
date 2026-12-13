@@ -1,0 +1,15 @@
+# class: LX/1oP;
+# extends: Ljava/lang/Object;
+
+.method public A00(LLL)  # .registers 5
+    # full signature: LX/1oP;->A00([B[B)[B
+    0000..0004  const-string  v2, "HmacSHA256"
+    0004..000a  invoke-static  {v2}, Ljavax/crypto/Mac;->getInstance(Ljava/lang/String;)Ljavax/crypto/Mac;
+    000a..000c  move-result-object  v1
+    000c..0010  new-instance  v0, Ljavax/crypto/spec/SecretKeySpec;
+    0010..0016  invoke-direct  {v0, v4, v2}, Ljavax/crypto/spec/SecretKeySpec;-><init>([BLjava/lang/String;)V
+    0016..001c  invoke-virtual  {v1, v0}, Ljavax/crypto/Mac;->init(Ljava/security/Key;)V
+    001c..0022  invoke-virtual  {v1, v3}, Ljavax/crypto/Mac;->doFinal([B)[B
+    0022..0024  move-result-object  v0
+    0024..0026  return-object  v0
+.end method
