@@ -2,7 +2,7 @@
 use super::{AndroidPoll, AndroidPollOption, PollOptionImage};
 use crate::model::{
     album::{AttachmentEdits, same_author},
-    message::{Message, MessageChange, MessageContent, MessageUpdate},
+    message::{Message, MessageChange, MessageContent, MessageKey, MessageUpdate},
 };
 use crate::sync::{EventEnvelope, SyncEvent};
 use sha2::{Digest, Sha256};
@@ -78,14 +78,8 @@ impl AndroidPoll {
         let mut rows: Vec<_> = loaded.into_iter().collect();
         rows.sort_by_key(|&(_, sort_id)| sort_id);
         let mut slots = vec![None; poll.options.len()];
-        let eligible = |m: &Message| {
-            matches!(&m.content, MessageContent::PollOptionImage{image,..} if image.belongs_to(&header.key.id,false))
-                && m.key.id != header.key.id
-                && same_author(&header.key, &m.key)
-                && persistent(m)
-        };
         for (m, _) in rows {
-            if eligible(m)
+            if eligible(header, m)
                 && let MessageContent::PollOptionImage { image, .. } = &m.content
             {
                 poll.bind_image(&mut slots, m, image);
@@ -94,17 +88,20 @@ impl AndroidPoll {
         // FZn.Cw8 0038..005c copies 18f.A13's non-null winners in option
         // order before appending. A shared image may now win another slot.
         for added in additions {
-            if !eligible(added) {
-                continue;
-            }
-            let previous = std::mem::replace(&mut slots, vec![None; poll.options.len()]);
-            for m in previous.into_iter().flatten().chain(std::iter::once(added)) {
-                if let MessageContent::PollOptionImage { image, .. } = &m.content {
-                    poll.bind_image(&mut slots, m, image);
-                }
+            if eligible(header, added) {
+                poll.append_image(&mut slots, added);
             }
         }
         Some(slots)
+    }
+
+    fn append_image<'a>(&self, slots: &mut Vec<Option<&'a Message>>, added: &'a Message) {
+        let previous = std::mem::replace(slots, vec![None; self.options.len()]);
+        for m in previous.into_iter().flatten().chain(std::iter::once(added)) {
+            if let MessageContent::PollOptionImage { image, .. } = &m.content {
+                self.bind_image(slots, m, image);
+            }
+        }
     }
 
     /// First surviving image per option, in original option order, with gaps.
@@ -189,6 +186,13 @@ impl AndroidPoll {
     }
 }
 
+fn eligible(header: &Message, m: &Message) -> bool {
+    matches!(&m.content, MessageContent::PollOptionImage{image,..} if image.belongs_to(&header.key.id,false))
+        && m.key.id != header.key.id
+        && same_author(&header.key, &m.key)
+        && persistent(m)
+}
+
 fn persistent(m: &Message) -> bool {
     !m.ephemerality.view_once && m.ephemerality.expiration_seconds.is_none()
 }
@@ -271,6 +275,120 @@ impl<K: PartialEq> PollImageState<K> {
             update_parent,
             invalidated,
         }
+    }
+}
+
+/// Child-side writes from FZn.ACi for a media poll association.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct PollImageLink {
+    /// FMx.A00 for association 1wm.A0A.
+    pub parent_row: i64,
+    /// Updated 18U.A0A.
+    pub flags: u64,
+    /// Child 18U.A0M, independent of parent status.
+    pub status: i32,
+}
+
+impl PollImageLink {
+    /// Android 2.26.43.72 FZn.ACi skips exactly the unstored row sentinel.
+    pub fn associate(parent_row: i64, child_flags: u64) -> Option<Self> {
+        // 18U.A0L ORs the mask, B20.A1A writes 100.
+        (parent_row != -1).then_some(Self {
+            parent_row,
+            flags: child_flags | 0x4000000,
+            status: 100,
+        })
+    }
+}
+
+/// Offline replay of callbacks on a single persistent Android image poll.
+/// Borrowed messages are current snapshots from one account.
+pub struct PollImageCache<'a> {
+    header: &'a Message,
+    poll: &'a AndroidPoll,
+    image_kind: bool,
+    status: Option<i32>,
+    slots: Option<Vec<Option<&'a Message>>>,
+}
+
+impl std::fmt::Debug for PollImageCache<'_> {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str("PollImageCache([redacted])")
+    }
+}
+
+impl<'a> PollImageCache<'a> {
+    /// Begin unloaded. The caller supplies 18U.A0M and the current 7el kind.
+    pub fn new(header: &'a Message, status: Option<i32>, image_kind: bool) -> Option<Self> {
+        let MessageContent::AndroidPoll { poll, .. } = &header.content else {
+            return None;
+        };
+        if !poll.images || poll.end_time_ms.is_some_and(|t| t != 0) || !persistent(header) {
+            return None;
+        }
+        Some(Self {
+            header,
+            poll,
+            status,
+            image_kind,
+            slots: None,
+        })
+    }
+
+    /// Replace the loaded snapshot using Android sort order.
+    pub fn load(&mut self, rows: impl IntoIterator<Item = (&'a Message, i64)>) {
+        self.slots = AndroidPoll::images_from_android_rows(self.header, rows, []);
+    }
+
+    /// Current option winners. None means a load is required.
+    pub fn winners(&self) -> Option<&[Option<&'a Message>]> {
+        self.slots.as_deref()
+    }
+
+    /// Current parent 18U.A0M.
+    pub fn status(&self) -> Option<i32> {
+        self.status
+    }
+
+    /// FZn.Cw8 returns whether 7el changed, independently of slot changes.
+    /// Supply None for the non-image branch. An ineligible image is refused
+    /// with None and leaves both the kind and the slots unchanged.
+    pub fn append(&mut self, image: Option<&'a Message>) -> Option<bool> {
+        if let Some(m) = image {
+            if !eligible(self.header, m) {
+                return None;
+            }
+            if let Some(slots) = &mut self.slots {
+                self.poll.append_image(slots, m);
+            }
+        }
+        // 7el.<clinit> A02 is IMAGE and A03 is TEXT.
+        let changed = self.image_kind != image.is_some();
+        self.image_kind = image.is_some();
+        Some(changed)
+    }
+
+    /// Apply parent effects with full message-key equality and drop stale
+    /// slots immediately. Supply the Android association count separately.
+    pub fn apply(
+        &mut self,
+        callback: PollImageCallback<'_, MessageKey>,
+        image_child: bool,
+        associations: Option<i32>,
+    ) -> PollImageEffects {
+        let mut state = PollImageState {
+            status: self.status,
+            winners: self
+                .slots
+                .as_ref()
+                .map(|slots| slots.iter().map(|m| m.map(|m| m.key.clone())).collect()),
+        };
+        let effects = state.apply(self.poll, callback, image_child, associations);
+        self.status = state.status;
+        if effects.invalidated {
+            self.slots = None;
+        }
+        effects
     }
 }
 

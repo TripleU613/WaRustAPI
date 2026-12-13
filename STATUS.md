@@ -1,3 +1,5 @@
+**Poll image associations (2026-12-13, offline).** [Replay](docs/protocol/android-polls.md#image-association-replay) now joins ordered loading, kind changes, append, invalidation and reload on borrowed messages. Child metadata is computed separately. Live order remains unknown.
+
 **Poll image refresh (2026-12-13, offline).** [PollImageState](docs/protocol/android-polls.md#image-cache-refresh) tracks Android parent status and clears loaded winners independently. Callers supply association counts and keys. Live callbacks remain unverified.
 
 **Duplicate poll images (2026-12-13, offline).** [Android image order](docs/protocol/android-polls.md#duplicate-image-order) uses ascending sort IDs for database loads and append order for later callbacks. The library accepts both sources. Journal cursors remain a fallback.

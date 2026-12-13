@@ -2478,6 +2478,55 @@
       "description": "Apply one eligible Android album insertion with supplied first-list feature value and local row and sort IDs."
     },
     {
+      "symbol": "whatsapp_api::model::poll_results::PollImageCache::winners",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Read loaded option slots or None while unloaded."
+    },
+    {
+      "symbol": "whatsapp_api::model::poll_results::PollImageCache::status",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Read the nullable Android parent status."
+    },
+    {
+      "symbol": "whatsapp_api::model::poll_results::PollImageCache::apply",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Replay a parent callback using full winner keys and a separate row count. Invalidation discards the current snapshot."
+    },
+    {
+      "symbol": "whatsapp_api::model::poll_results::PollImageCache::append",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Rebind loaded winners for an eligible linked image or select text with None. Returns the kind change or None for a refused image."
+    },
+    {
+      "symbol": "whatsapp_api::model::poll_results::PollImageCache::load",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Load or replace option winners from same-account snapshots in signed sort order."
+    },
+    {
+      "symbol": "whatsapp_api::model::poll_results::PollImageCache::new",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Start unloaded on a persistent image poll using caller-provided parent status and kind."
+    },
+    {
+      "symbol": "whatsapp_api::model::poll_results::PollImageLink::associate",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Compute child association metadata from a signed Android parent row and existing flags. Row -1 yields no link."
+    },
+    {
       "symbol": "whatsapp_api::model::poll_results::PollImageState::apply",
       "x-cli": null,
       "x-transport": ["library"],

@@ -4804,6 +4804,40 @@ mod tests {
         earlier.key.id = crate::model::MessageId::new("EARLIER").unwrap();
         let mut protected = linked.clone();
         protected.ephemerality.view_once = true;
+        {
+            use crate::model::poll_results::{
+                PollImageCache, PollImageCallback::Refresh, PollImageLink,
+            };
+            assert_eq!(PollImageLink::associate(-1, 0), None);
+            let link = PollImageLink::associate(0, 1 << 63).unwrap();
+            assert_eq!(
+                (link.parent_row, link.flags, link.status),
+                (0, 0x8000000004000000, 100)
+            );
+            let mut cache = PollImageCache::new(root, None, false).unwrap();
+            assert_eq!(cache.append(Some(&protected)), None);
+            assert_eq!(cache.append(Some(&linked)), Some(true));
+            assert!(cache.winners().is_none());
+            cache.load([]);
+            assert_eq!(cache.append(Some(&linked)), Some(false));
+            assert_eq!(cache.winners().unwrap(), [None, Some(&linked)]);
+            assert_eq!(cache.append(None), Some(true));
+            assert_eq!(cache.append(None), Some(false));
+            assert_eq!(cache.winners().unwrap(), [None, Some(&linked)]);
+            assert!(!cache.apply(Refresh(&linked.key), true, Some(1)).invalidated);
+            let mut other = linked.key.clone();
+            use crate::model::message::Direction;
+            other.direction = match other.direction {
+                Direction::Incoming => Direction::Outgoing,
+                Direction::Outgoing => Direction::Incoming,
+            };
+            let effects = cache.apply(Refresh(&other), true, Some(2));
+            assert!(effects.invalidated && effects.update_parent);
+            assert_eq!(cache.status(), Some(0));
+            assert!(cache.winners().is_none());
+            cache.load([(&linked, 7), (&earlier, 1)]);
+            assert_eq!(cache.winners().unwrap(), [None, Some(&earlier)]);
+        }
         // Deliberately reverse input order. The signed SQL order decides
         // a load, while a later callback cannot displace an existing match.
         assert_eq!(

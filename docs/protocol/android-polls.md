@@ -580,3 +580,30 @@ parent state. Use full child keys with Android-equivalent equality. An empty
 loaded cache differs from an unloaded cache. **Unknown** are the live callback
 sequence and actual database counts. Journal image summaries cannot supply
 those counts, so this helper leaves the journal unchanged.
+
+## Image association replay
+
+**Confirmed, Android 2.26.43.72.** [FZn.ACi](apk/2.26.43.72-poll-image-link/associate.txt)
+0006..002e skips parent row -1. Otherwise it constructs
+[FMx](apk/2.26.43.72-poll-image-link/link.txt) with 1wm.A0A and the signed
+parent row, [sets the child association](apk/2.26.43.72-poll-image-link/set.txt),
+[ORs](apk/2.26.43.72-poll-image-link/flag.txt) 0x4000000 into existing
+child flags and [writes 100](apk/2.26.43.72-poll-image-state/status.txt)
+to the child. This differs from Cw7, which writes the associated parent.
+
+For an 18f parent, [FZn.Cw8](apk/2.26.43.72-poll-image-order/append.txt)
+selects [7el](apk/2.26.43.72-poll-image-link/kind.txt) A02 (IMAGE) for
+1g4 and A03 (TEXT) otherwise. Only the image branch rebinds loaded slots.
+The boolean compares the new kind with 18f.A01 after that branch. A new
+winner with unchanged kind therefore returns false. Switching to TEXT
+leaves the existing loaded values in place.
+
+**Offline Rust mapping.** PollImageLink::associate computes child writes.
+PollImageCache accepts current, persistent image poll snapshots from one
+account. Supply the starting kind and status, load by signed sort ID,
+append a linked image or pass None for the text branch, then apply the
+[refresh callback](#image-cache-refresh) with a separate association count.
+Invalidation discards all borrowed winners until the next explicit load.
+The test changes direction with the same message ID to check full Rust key
+comparison. **Unknown** are exact Android key equivalence across devices
+and live callback order. No journal rows are modified.
