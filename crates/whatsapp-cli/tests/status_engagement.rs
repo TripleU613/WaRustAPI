@@ -1416,3 +1416,46 @@ fn contact_cache_reads_cutoff_and_keeps_aliases_one_hop() {
         |row| row.get("mutual_contact_rank").is_none() && row.get("profile_pic_rank").is_none()
     ));
 }
+
+#[test]
+fn contact_refresh_is_due_at_equality_and_caps_before_aliasing() {
+    let entries: Vec<_> = (1..=51).map(|i| (i, i)).collect();
+    let mut data = serde_json::json!({
+        "source":{"input":{"today":100,"day":90,"week":30,"thirty_days":1,"users":[1,49,50,51],"signals":[],"rows":[]}},
+        "blobs":[],"feature_selection":{"omit_personalised":false,"enabled_properties":[27345,27346]},
+        "activity":{"now_ms":0,"clamp_elapsed":false,"favorites_ready":false,"favorites":[],
+          "contact_ranks":{"enabled":true,"now_ms":86400100,"retention_days":1,"aliases":[[1,200]],"rows":[
+            {"chat":200,"signal_type":0,"value":8,"update_ts":100},
+            {"chat":200,"signal_type":1,"value":7,"update_ts":100}
+          ],"refresh":{"check_ms":86400000,"interval_days":1,"write_ms":86400100,"cleanup_ms":86400100,
+            "batches":[{"ordinal":4,"entries":entries},{"ordinal":8,"entries":[[51,7],[51,9],[null,8]]},{"ordinal":9,"entries":[[50,11]]}]}}
+        }
+    });
+    let read = |data: &serde_json::Value| {
+        let out = run(&data.to_string(), "status-cache-read");
+        assert!(
+            out.status.success(),
+            "{}",
+            String::from_utf8_lossy(&out.stderr)
+        );
+        serde_json::from_slice::<Vec<serde_json::Value>>(&out.stdout)
+            .unwrap()
+            .into_iter()
+            .map(|mut row| row["numeric_features"].take())
+            .collect::<Vec<_>>()
+    };
+    let rows = read(&data);
+    assert_eq!(rows[0]["mutual_contact_rank"], 1.0);
+    assert_eq!(rows[0]["profile_pic_rank"], 7.0);
+    assert_eq!(rows[1]["mutual_contact_rank"], 49.0);
+    assert!(rows[2].get("mutual_contact_rank").is_none());
+    assert_eq!(rows[3]["mutual_contact_rank"], 51.0);
+    assert_eq!(rows[3]["profile_pic_rank"], 9.0);
+    data["activity"]["contact_ranks"]["refresh"]["last_fetch_ms"] = 1.into();
+    assert_eq!(read(&data)[0]["mutual_contact_rank"], 8.0);
+    data["activity"]["contact_ranks"]["refresh"]["last_fetch_ms"] = 0.into();
+    data["activity"]["contact_ranks"]["refresh"]["cleanup_ms"] = 86400101.into();
+    assert!(read(&data)[0].get("profile_pic_rank").is_none());
+    data["activity"]["contact_ranks"]["refresh"]["batches"] = serde_json::json!([]);
+    assert_eq!(read(&data)[0]["profile_pic_rank"], 7.0);
+}

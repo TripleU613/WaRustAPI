@@ -1,0 +1,80 @@
+{
+  "apk_sha256": "887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e",
+  "include_exception_tables": true,
+  "include_register_flow": true,
+  "include_method_signatures": true,
+  "targets": {
+    "sort": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/status_ranking/contact_cache/refresh.rs"
+      ],
+      "anchors": [],
+      "method": "A00",
+      "class": "LX/ICF;",
+      "method_shorty": "LLI"
+    },
+    "compare": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/status_ranking/contact_cache/refresh.rs"
+      ],
+      "anchors": [],
+      "method": "compare",
+      "class": "LX/ICF;",
+      "method_shorty": "ILL"
+    },
+    "order": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/status_ranking/contact_cache/refresh.rs"
+      ],
+      "anchors": [],
+      "method": "A00",
+      "class": "LX/1lN;",
+      "method_shorty": "ILL"
+    },
+    "count": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/status_ranking/contact_cache/refresh.rs"
+      ],
+      "anchors": [],
+      "method": "A0n",
+      "class": "LX/3q2;",
+      "method_shorty": "LL"
+    },
+    "value": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/status_ranking/contact_cache/refresh.rs"
+      ],
+      "anchors": [],
+      "method": "A0y",
+      "class": "LX/2LB;",
+      "method_shorty": "LL"
+    },
+    "previous": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/status_ranking/contact_cache/refresh.rs"
+      ],
+      "anchors": [],
+      "method": "A0D",
+      "class": "LX/1Xl;",
+      "method_shorty": "JLL"
+    },
+    "map": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/status_ranking/contact_cache/refresh.rs"
+      ],
+      "anchors": [],
+      "method": "A1D",
+      "class": "LX/1Xl;",
+      "method_shorty": "L"
+    },
+    "take": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/status_ranking/contact_cache/refresh.rs"
+      ],
+      "anchors": [],
+      "method": "A1L",
+      "class": "LX/07Z;",
+      "method_shorty": "LLI"
+    }
+  }
+}

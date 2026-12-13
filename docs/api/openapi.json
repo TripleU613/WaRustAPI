@@ -24082,6 +24082,27 @@
                             "properties":{
                               "enabled":{"type":"boolean","description":"Resolved property 27337."},
                               "now_ms":{"type":"integer","format":"int64","description":"Adjusted time used for this cache query."},
+                              "refresh":{
+                                "type":"object","additionalProperties":false,
+                                "description":"Apply a supplied daily signal result before the local read. No network or storage access. Times are signed milliseconds.",
+                                "required":["check_ms","interval_days","write_ms","cleanup_ms","batches"],
+                                "properties":{
+                                  "check_ms":{"type":"integer","format":"int64"},
+                                  "last_fetch_ms":{"type":"integer","format":"int64","default":0},
+                                  "interval_days":{"type":"integer","format":"int32","description":"Resolved property 27338. Equality is due."},
+                                  "write_ms":{"type":"integer","format":"int64"},
+                                  "cleanup_ms":{"type":"integer","format":"int64"},
+                                  "batches":{"type":"array","items":{
+                                    "type":"object","additionalProperties":false,"required":["ordinal","entries"],
+                                    "properties":{
+                                      "ordinal":{"type":"integer","format":"int32","description":"GhL ordinal 4 for mutual contacts and 8 for profile pictures. Other ordinals are ignored."},
+                                      "entries":{"type":"array","description":"Local user key or null and signed rank. Unresolved keys are skipped.","items":{
+                                        "type":"array","minItems":2,"maxItems":2,"prefixItems":[{"type":["integer","null"],"format":"int64"},{"type":"integer","format":"int32"}]
+                                      }}
+                                    }
+                                  }}
+                                }
+                              },
                               "retention_days":{"type":"integer","format":"int32","description":"Resolved property 27340, in days."},
                               "aliases":{"type":"array","description":"Optional one-hop pairs of user key and resolved chat key. Last pair wins.","items":{"type":"array","minItems":2,"maxItems":2,"items":{"type":"integer","format":"int64"}}},
                               "rows":{"type":"array","items":{

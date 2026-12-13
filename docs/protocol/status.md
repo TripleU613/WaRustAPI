@@ -1719,3 +1719,38 @@ is enabled. The record lies exactly on the inclusive boundary.
 **Unknown.** Live mappings, property values, refresh timing and device
 database order remain unverified. The preview takes supplied data and
 performs no database writes.
+
+## Daily contact refresh
+
+**Confirmed, Android 2.26.43.72.** [HwZ.onDailyCron](apk/2.26.43.72-status-contact-cache/refresh.txt)
+0014–007e checks property 27337 and elapsed time since
+`contact_suggestion_signals_last_fetch_time_ms`. The [preference
+reader](apk/2.26.43.72-status-contact-refresh/previous.txt) defaults to zero.
+Equality with property 27338 in days passes. An empty batch list at
+00c4 exits before cleanup. Ordinals 4 and 8 at 00fc–016e select mutual
+contact and profile picture respectively. The routine converts each
+integer value to a single-precision float and skips unresolved users.
+
+The [linked map](apk/2.26.43.72-status-contact-refresh/map.txt) preserves
+first occurrence. [ICF.A00](apk/2.26.43.72-status-contact-refresh/sort.txt)
+sorts with [case 42](apk/2.26.43.72-status-contact-refresh/compare.txt)
+at 02be, comparing the second [list size](apk/2.26.43.72-status-contact-refresh/count.txt)
+to the first. Repeated entries count separately. At 0184 the method
+[takes the first 50](apk/2.26.43.72-status-contact-refresh/take.txt)
+before mapping aliases. At 02f4–037a the update key is chat and signal
+type. Later values replace earlier ones. At 03c8–0418 stale records are
+deleted using the retention property and a new clock reading.
+
+**Local.** Supply `refresh` inside the [contact snapshot](#contact-rank-cache).
+The example is due at equality. The second entry for user 7 replaces the
+first. Times are milliseconds. The caller provides resolved alias pairs
+for the write and read steps using the same snapshot.
+
+```json
+{"check_ms":86400000,"interval_days":1,"write_ms":86400001,"cleanup_ms":86400002,
+ "batches":[{"ordinal":4,"entries":[[7,12],[7,15]]}]}
+```
+
+**Unknown.** Device scheduling, service responses, alias changes during
+refresh and persistent transaction outcomes remain unverified. This local
+preview consumes supplied rows only and does not update preferences.

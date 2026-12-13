@@ -1,4 +1,5 @@
 //! Offline Android 2.26.43.72 Hfj.A0D cached contact rank lookup.
+mod refresh;
 use super::features::{ContactRanks, RankKind};
 use serde::Deserialize;
 use std::collections::HashMap;
@@ -21,6 +22,7 @@ pub(super) struct Snapshot {
     #[serde(default)]
     aliases: Vec<(i64, i64)>,
     rows: Vec<Row>,
+    refresh: Option<refresh::Refresh>,
 }
 
 #[derive(Deserialize)]
@@ -43,10 +45,13 @@ impl TryFrom<Source> for ContactRanks {
 }
 
 impl Snapshot {
-    fn read(self) -> Result<ContactRanks, &'static str> {
+    fn read(mut self) -> Result<ContactRanks, &'static str> {
         // Hfj.A0D 0010–0030 reads property 27337 before any database work.
         if !self.enabled {
             return Ok(ContactRanks::default());
+        }
+        if let Some(refresh) = self.refresh {
+            refresh.apply(&mut self.rows, &self.aliases, self.retention_days);
         }
         // 27340 is in days. 2L8.A03 widens to long before multiplying.
         let cutoff = self
