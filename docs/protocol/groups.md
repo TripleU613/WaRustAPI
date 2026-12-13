@@ -4608,3 +4608,30 @@ job checks and returns null for this field.
 **Offline tested.** Both roles across all three actions, unavailable jobs,
 empty buttons, blocked results and unchanged bulk selection.
 **Unknown** live acceptance and any further runtime visibility changes.
+
+## Bulk suggestion entry points
+
+**Confirmed in Android 2.26.43.72.** Running `xtask apk-callers` for
+`Lcom/whatsapp/community/product/membersuggestedgroups/MemberSuggestedGroupsManagementViewModel;`
+method A0w found three direct callers. [3Np.onClick](apk/2.26.43.72-suggestion-buttons/click.txt)
+09fc–0a14 passes approve and false. [3Pb.Bnu](apk/2.26.43.72-suggestion-entry/reject.txt)
+2558–2570 passes reject and false. [3PX.Bnu](apk/2.26.43.72-suggestion-entry/confirm.txt)
+02f0–030c reads 2hO.A02 and passes true to [A0w](apk/2.26.43.72-suggestion-bulk/bulk.txt),
+which selects idle rows again.
+
+The only direct constructor caller for [2hO](apk/2.26.43.72-suggestion-entry/prompt.txt)
+is [3jP.invokeSuspend](apk/2.26.43.72-suggestion-bulk/job.txt). At 0248–0298
+only approval with partial capacity reaches it. A02 holds the action,
+A01 the selected count and A00 the count minus excess. No row IDs are captured
+by the prompt.
+
+**Inferred Rust mapping.** With idle rows, bulk cancellation returns
+`no_bulk_entry`. A member can still cancel with `row_index`. This local
+decision reflects the observed callers. **Unknown** indirect callers and
+server policy. For `confirm`, JSON `prompt` gives `action`, `selected` and
+`remaining`. Preview again with `confirmed: true` and current row states.
+The current view and capacity determine the result.
+
+**Offline tested.** A busy row drops out on confirmation, both remaining
+creators stay selected despite one available place, and full capacity
+still blocks. Bulk cancellation produces no fixture or simulated result.

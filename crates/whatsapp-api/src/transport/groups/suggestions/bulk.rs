@@ -174,6 +174,8 @@ pub enum SuggestionDecision {
     MemberRestricted,
     /// The administrator row has no cancellation button.
     AdminRestricted,
+    /// No matching Android bulk callback was found for this operation.
+    NoBulkEntry,
     /// No room for additional groups.
     Full,
     /// Approval would exceed the remaining capacity.
@@ -264,6 +266,18 @@ pub struct SuggestionRowTransition {
     pub settled: i32,
 }
 
+/// 2.26.43.72 2hO constructor fields A02, A01 and A00.
+/// Confirmation re-enters A0w with the action, without freezing target IDs.
+#[derive(Debug, Copy, Clone, PartialEq, Eq, Serialize)]
+pub struct SuggestionPrompt {
+    /// Action carried by the confirmation callback.
+    pub action: SuggestionAction,
+    /// Number of idle rows when prompted.
+    pub selected: i32,
+    /// Places left at prompt time.
+    pub remaining: i32,
+}
+
 /// A local decision. JSON targets include private JIDs.
 #[derive(Debug, Serialize)]
 pub struct SuggestionBulkPreview {
@@ -279,6 +293,8 @@ pub struct SuggestionBulkPreview {
     pub capacity: Option<[i32; 2]>,
     /// How the capacity was obtained.
     pub capacity_source: Option<SuggestionCapacitySource>,
+    /// Native prompt values if partial capacity requires confirmation.
+    pub prompt: Option<SuggestionPrompt>,
     /// Available places in the 2hO confirmation prompt.
     pub remaining: Option<i32>,
     /// Ordered selection, empty unless selected.
@@ -367,6 +383,7 @@ fn evaluate_with(
         eligible: rows.len(),
         capacity: None,
         capacity_source: None,
+        prompt: None,
         remaining: None,
         rows: Vec::new(),
         targets: Vec::new(),
@@ -374,6 +391,12 @@ fn evaluate_with(
         updates: None,
     };
     if rows.is_empty() {
+        return Ok(result);
+    }
+    // 2.26.43.72 A0w direct callers: 3Np.onClick (approve), 3Pb.Bnu
+    // (reject), 3PX.Bnu (2hO approval confirmation). Cancel is row-only.
+    if input.row_index.is_none() && action == SuggestionAction::Cancel {
+        result.decision = NoBulkEntry;
         return Ok(result);
     }
     // A missing button cannot launch the job or test availability.
@@ -414,7 +437,13 @@ fn evaluate_with(
             }
             if input.row_index.is_some() || !input.confirmed {
                 result.decision = Confirm;
-                result.remaining = Some(count.wrapping_sub(excess));
+                let remaining = count.wrapping_sub(excess);
+                result.remaining = Some(remaining);
+                result.prompt = Some(SuggestionPrompt {
+                    action,
+                    selected: count,
+                    remaining,
+                });
                 return Ok(result);
             }
         }
@@ -505,10 +534,15 @@ mod tests {
         i.action = Cancel;
         let result = evaluate(view(false), &i).unwrap();
         assert_eq!(result.eligible, 2);
+        assert_eq!(result.decision, NoBulkEntry);
+        assert!(result.targets.is_empty());
+        i.row_index = Some(1);
+        let single = evaluate(view(false), &i).unwrap();
         assert_eq!(
-            serde_json::to_value(result.targets).unwrap(),
-            serde_json::json!([{"group":"902@g.us"},{"group":"902@g.us"}])
+            serde_json::to_value(single.targets).unwrap(),
+            serde_json::json!([{"group":"902@g.us"}])
         );
+        i.row_index = None;
         i.row_states.insert("902@g.us".into(), 1);
         i.available = false;
         assert_eq!(evaluate(view(false), &i).unwrap().decision, Empty);
@@ -574,13 +608,19 @@ mod tests {
         i.simulated_result = Some(SuggestionResult::Reply {
             failed_groups: vec![],
         });
-        for (action, state) in [(Approve, 2), (Reject, 3), (Cancel, 4)] {
+        for (action, state) in [(Approve, 2), (Reject, 3)] {
             i.action = action;
             i.capacity = Some([0, 3]);
             let u = evaluate(view(true), &i).unwrap().updates.unwrap();
             assert_eq!((u.completed, u.failed), (2, 0));
             assert!(u.settled.values().all(|v| *v == state));
         }
+        i.action = Cancel;
+        i.row_index = Some(1);
+        let u = evaluate(view(false), &i).unwrap().updates.unwrap();
+        assert_eq!(u.settled["902@g.us"], 4);
+        assert_eq!(u.completed, 1);
+        i.row_index = None;
         i.action = Approve;
         i.capacity = Some([1, 3]);
         assert!(evaluate(view(true), &i).unwrap().updates.is_none());
@@ -669,7 +709,8 @@ mod tests {
         i.row_index = None;
         let bulk = evaluate(view(true), &i).unwrap();
         assert!(bulk.row_buttons.is_none());
-        assert_eq!(bulk.decision, Selected);
+        assert_eq!(bulk.decision, NoBulkEntry);
+        assert!(bulk.targets.is_empty() && bulk.updates.is_none() && bulk.request.is_none());
     }
 
     #[test]
@@ -691,9 +732,23 @@ mod tests {
         let prompt = evaluate(view(true), &i).unwrap();
         assert_eq!(prompt.decision, Confirm);
         assert_eq!(prompt.remaining, Some(2));
+        assert_eq!(
+            prompt.prompt,
+            Some(SuggestionPrompt {
+                action: Approve,
+                selected: 3,
+                remaining: 2
+            })
+        );
         assert!(prompt.targets.is_empty());
         i.confirmed = true;
         assert_eq!(evaluate(view(true), &i).unwrap().targets.len(), 3);
+        i.row_states.insert("903@g.us".into(), 1);
+        i.capacity = Some([4, 5]);
+        let fresh = evaluate(view(true), &i).unwrap();
+        assert!(fresh.prompt.is_none());
+        assert_eq!(fresh.targets.len(), 2);
+        assert!(fresh.targets.iter().all(|r| r.group == "902@g.us"));
         i.capacity = Some([5, 5]);
         assert_eq!(evaluate(view(true), &i).unwrap().decision, Full);
         i.capacity = Some([-1, 5]);

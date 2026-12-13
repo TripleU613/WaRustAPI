@@ -2750,8 +2750,11 @@ pub(super) fn group(cli: &super::Cli, cmd: &super::GroupCmd) -> Result<(), Error
                             u.completed, u.failed
                         );
                     }
-                    if let Some(n) = v.remaining {
-                        println!("Remaining capacity: {n}");
+                    if let Some(prompt) = v.prompt {
+                        println!(
+                            "Confirmation for {} rows, {} places remaining",
+                            prompt.selected, prompt.remaining
+                        );
                     }
                 } else {
                     println!("No saved suggestion result");

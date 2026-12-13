@@ -15333,7 +15333,7 @@
         "x-live": false,
         "summary": "Preview bulk or single-row suggestion selection offline",
         "operationId": "previewSuggestionBulk",
-        "description": "CLI only. Pipe up to 64 KiB of JSON to --bulk-preview. Exclusive with other modes. No queue, view time change or network operation. JSON output includes private targets. Approval uses local subgroup links and settled property 1238 plus one, defaulting to 101. Local links may be incomplete. Providing capacity overrides both inputs for this preview. Optional simulated_result models a reply or whole-job failure only after selection. Unselected group IDs in a selected reply are rejected. No updates are persisted. The iq variant decodes a local binary result for the expected ID and exact selected action and target multiset. Unknown errors or mismatched rows fail inspection. With request_id, selected actions include a private binary request fixture. The ID must match simulated_result.expected_id for an IQ reply. No dispatch, queue entry or ID reservation. A single row checks its buttons before availability. Missing actions return admin_restricted for administrator cancellation or member_restricted for member approval and rejection. Eligible counts idle rows before role checks.",
+        "description": "CLI only. Pipe up to 64 KiB of JSON to --bulk-preview. Exclusive with other modes. No queue, view time change or network operation. JSON output includes private targets. Approval uses local subgroup links and settled property 1238 plus one, defaulting to 101. Local links may be incomplete. Providing capacity overrides both inputs for this preview. Optional simulated_result models a reply or whole-job failure only after selection. Unselected group IDs in a selected reply are rejected. No updates are persisted. The iq variant decodes a local binary result for the expected ID and exact selected action and target multiset. Unknown errors or mismatched rows fail inspection. With request_id, selected actions include a private binary request fixture. The ID must match simulated_result.expected_id for an IQ reply. No dispatch, queue entry or ID reservation. A single row checks its buttons before availability. Missing actions return admin_restricted for administrator cancellation or member_restricted for member approval and rejection. Eligible counts idle rows before role checks. With idle rows, cancel without row_index returns no_bulk_entry. Approval confirmation reevaluates the current management view and capacity. The prompt does not reserve targets.",
         "parameters": [
           {
             "$ref": "#/components/parameters/Profile"
@@ -15530,7 +15530,8 @@
                         "updates",
                         "request",
                         "rows",
-                        "row_buttons"
+                        "row_buttons",
+                        "prompt"
                       ],
                       "properties": {
                         "action": {
@@ -15550,7 +15551,8 @@
                             "full",
                             "confirm",
                             "selected",
-                            "admin_restricted"
+                            "admin_restricted",
+                            "no_bulk_entry"
                           ]
                         },
                         "eligible": {
@@ -15761,6 +15763,32 @@
                               "cancel"
                             ]
                           ]
+                        },
+                        "prompt": {
+                          "type": [
+                            "object",
+                            "null"
+                          ],
+                          "description": "Present for confirm, otherwise null. Counts describe the initial selection before dispatch.",
+                          "required": [
+                            "action",
+                            "selected",
+                            "remaining"
+                          ],
+                          "properties": {
+                            "action": {
+                              "type": "string",
+                              "const": "approve"
+                            },
+                            "selected": {
+                              "type": "integer",
+                              "minimum": 1
+                            },
+                            "remaining": {
+                              "type": "integer",
+                              "minimum": 1
+                            }
+                          }
                         }
                       }
                     }
