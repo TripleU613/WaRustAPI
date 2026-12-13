@@ -25,6 +25,8 @@ struct Pin {
     url: Option<String>,
     #[prost(bool, tag = "6")]
     live: bool,
+    #[prost(bytes = "bytes", tag = "16")]
+    thumbnail: bytes::Bytes,
     #[prost(message, optional, tag = "17")]
     context: Option<SharedContext>,
 }
@@ -62,6 +64,8 @@ pub(super) fn decode(
         name: label(p.name, 256),
         address: label(p.address, 1024),
         url: label(p.url, 8192),
+        // Eem.A01 0112..0146 drops failed previews without losing the pin.
+        thumbnail: p.thumbnail.try_into().ok(),
     };
     let (quoted, expiration) = p.context.unwrap_or_default().resolve(key, node, own)?;
     Some((MessageContent::Location { pin, quoted }, expiration))
@@ -119,6 +123,37 @@ mod tests {
                 event(b"fixture", &node(), &bytes),
                 SyncEvent::UnsupportedMessage(_)
             ));
+        }
+    }
+
+    #[test]
+    fn optional_preview_uses_android_signature_branch() {
+        for (data, accepted) in [
+            (&b"\xff\xd8\xff"[..], true),
+            (b"\x89PNG\r\n\x1a\nextra", true),
+            (b"", false),
+            (b"\xff\xd8", false),
+            (b"\x89PNG\r\n\x1a\x00", false),
+            (b"RIFF1234WEBP", false),
+        ] {
+            let mut raw = vec![0x2a, 3 + data.len() as u8, 0x82, 1, data.len() as u8];
+            raw.extend(data);
+            let SyncEvent::NewMessage(m) = event(b"fixture", &node(), &raw) else {
+                panic!()
+            };
+            let MessageContent::Location { pin, .. } = m.content else {
+                panic!()
+            };
+            assert_eq!(
+                pin.thumbnail.as_ref().map(|t| t.as_bytes()),
+                accepted.then_some(data)
+            );
+            if let Some(t) = &pin.thumbnail {
+                assert_eq!(format!("{t:?}"), "LocationThumbnail([redacted])");
+            }
+            let json = serde_json::to_value(&pin).unwrap();
+            assert_eq!(json.get("thumbnail").is_some(), accepted);
+            assert_eq!(serde_json::from_value::<LocationPin>(json).unwrap(), pin);
         }
     }
 

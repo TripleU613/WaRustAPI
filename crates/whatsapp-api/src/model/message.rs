@@ -200,6 +200,40 @@ impl<const LIMIT: u8> Degrees<LIMIT> {
     }
 }
 
+/// Untrusted static map preview with a recognized signature. Never decoded here.
+#[derive(Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(try_from = "Bytes")]
+pub struct LocationThumbnail(Bytes);
+
+impl LocationThumbnail {
+    /// Original wire bytes. A signature does not establish image validity.
+    pub fn as_bytes(&self) -> &[u8] {
+        &self.0
+    }
+}
+
+impl std::fmt::Debug for LocationThumbnail {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str("LocationThumbnail([redacted])")
+    }
+}
+
+impl TryFrom<Bytes> for LocationThumbnail {
+    type Error = &'static str;
+
+    fn try_from(bytes: Bytes) -> Result<Self, Self::Error> {
+        // APK 2.26.43.72 E2EThumbnailValidator.<clinit> and A02([BI).
+        // The 64 KiB ceiling is local, matching our inbound envelope limit.
+        if bytes.len() <= 65536
+            && (bytes.starts_with(b"\xff\xd8\xff") || bytes.starts_with(b"\x89PNG\r\n\x1a\n"))
+        {
+            Ok(Self(bytes))
+        } else {
+            Err("unsupported location thumbnail")
+        }
+    }
+}
+
 /// Static location from an Android message. No link is opened.
 #[derive(Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct LocationPin {
@@ -213,6 +247,9 @@ pub struct LocationPin {
     pub address: Option<String>,
     /// Optional sender-supplied URL, retained as opaque text.
     pub url: Option<String>,
+    /// Optional untrusted map preview.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub thumbnail: Option<LocationThumbnail>,
 }
 
 impl std::fmt::Debug for LocationPin {

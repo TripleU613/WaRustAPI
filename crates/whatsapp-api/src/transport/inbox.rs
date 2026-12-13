@@ -6680,7 +6680,7 @@ mod tests {
             ("BAD-CARDS", b"\x6a\x02\x12\x00".as_slice(), None),
             (
                 "MAP-PIN",
-                b"\x2a\x0e\x09\x00\x00\x00\x00\x00\x00\xf0\x3f\x1a\x03Pin",
+                b"\x2a\x14\x09\x00\x00\x00\x00\x00\x00\xf0\x3f\x1a\x03Pin\x82\x01\x03\xff\xd8\xff",
                 Some("location"),
             ),
             ("ONE-CARD", b"\x22\x06\x82\x01\x03abc", Some("vcard")),
@@ -6754,6 +6754,7 @@ mod tests {
                     assert_eq!(kind, "location");
                     assert_eq!(pin.latitude.value(), 1.);
                     assert_eq!(pin.name.as_deref(), Some("Pin"));
+                    assert_eq!(pin.thumbnail.as_ref().unwrap().as_bytes(), b"\xff\xd8\xff");
                 }
                 MessageContent::Contacts {
                     cards: SharedContacts::Single { vcard, .. },

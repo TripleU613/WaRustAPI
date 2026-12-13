@@ -29,6 +29,36 @@
       "crates/whatsapp-api/src/model/message.rs"
     ]
   },
+  "location-thumbnail-prefix": {
+    "class": "Lcom/whatsapp/infra/attachment/E2EThumbnailValidator;",
+    "file": "prefix.txt",
+    "method_filter": "A02",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/location.rs",
+      "crates/whatsapp-api/src/model/message.rs"
+    ]
+  },
+  "location-thumbnail-signatures": {
+    "class": "Lcom/whatsapp/infra/attachment/E2EThumbnailValidator;",
+    "file": "signatures.txt",
+    "method_filter": "<clinit>",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/location.rs",
+      "crates/whatsapp-api/src/model/message.rs"
+    ]
+  },
+  "location-thumbnail-validator": {
+    "class": "Lcom/whatsapp/infra/attachment/E2EThumbnailValidator;",
+    "file": "validator.txt",
+    "method_filter": "isValidThumbnail",
+    "methods": 4,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/location.rs",
+      "crates/whatsapp-api/src/model/message.rs"
+    ]
+  },
   "location-validation": {
     "class": "LX/Eem;",
     "file": "Eem.txt",

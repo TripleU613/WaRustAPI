@@ -1,0 +1,35 @@
+# class: Lcom/whatsapp/infra/attachment/E2EThumbnailValidator;
+# extends: Ljava/lang/Object;
+
+.method public <clinit>(V)  # .registers 8
+    # full signature: Lcom/whatsapp/infra/attachment/E2EThumbnailValidator;-><clinit>()V
+    0000..0002  const/4  v7, #0x2
+    0002..0004  const/4  v6, #0x0
+    0004..0006  const/4  v5, #0x1
+    0006..000a  new-array  v0, v7, [Ljava/lang/String;
+    000a..000e  const-string  v4, "image/jpeg"
+    000e..0012  aput-object  v4, v0, v6
+    0012..0016  const-string  v3, "image/png"
+    0016..001c  invoke-static  {v3, v0, v5}, LX/2L6;->A1H(Ljava/lang/Object;[Ljava/lang/Object;I)Ljava/util/List;
+    001c..001e  move-result-object  v0
+    001e..0022  sput-object  v0, Lcom/whatsapp/infra/attachment/E2EThumbnailValidator;->A06:Ljava/util/List;
+    0022..0024  const/4  v2, #0x3
+    0024..0028  new-array  v1, v2, [Ljava/lang/String;
+    0028..002c  aput-object  v4, v1, v6
+    002c..0030  aput-object  v3, v1, v5
+    0030..0034  const-string  v0, "image/webp"
+    0034..003a  invoke-static  {v0, v1, v7}, LX/2L6;->A1H(Ljava/lang/Object;[Ljava/lang/Object;I)Ljava/util/List;
+    003a..003c  move-result-object  v0
+    003c..0040  sput-object  v0, Lcom/whatsapp/infra/attachment/E2EThumbnailValidator;->A05:Ljava/util/List;
+    0040..0044  new-array  v0, v2, [B
+    0044..004a  fill-array-data  v0, payload@0x64, element_width=1, size=3, data=[ff d8 ff]
+    004a..004e  sput-object  v0, Lcom/whatsapp/infra/attachment/E2EThumbnailValidator;->A03:[B
+    004e..0052  const/16  v0, #0x8
+    0052..0056  new-array  v0, v0, [B
+    0056..005c  fill-array-data  v0, payload@0x70, element_width=1, size=8, data=[89 50 4e 47 0d 0a 1a 0a]
+    005c..0060  sput-object  v0, Lcom/whatsapp/infra/attachment/E2EThumbnailValidator;->A04:[B
+    0060..0062  return-void
+    0062..0064  nop
+    0064..0070  fill-array-data-payload  element_width=1, size=3, data=[ff d8 ff]
+    0070..0080  fill-array-data-payload  element_width=1, size=8, data=[89 50 4e 47 0d 0a 1a 0a]
+.end method

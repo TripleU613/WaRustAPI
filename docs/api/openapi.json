@@ -3803,6 +3803,17 @@
                   "url"
                 ],
                 "properties": {
+                  "thumbnail": {
+                    "description": "Private untrusted octets with a JPEG or PNG signature. Omitted on signature failure or absence. No image decoding.",
+                    "type": "array",
+                    "minItems": 3,
+                    "maxItems": 65536,
+                    "items": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 255
+                    }
+                  },
                   "latitude": {
                     "type": "number",
                     "minimum": -90,

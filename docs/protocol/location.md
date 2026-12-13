@@ -41,3 +41,24 @@ sending and live handset behavior remain unverified or unimplemented.
 The encrypted fixture exercises ordinary own-device projection, while
 literal and synthetic fixtures check boundary values, expiry, invalid
 wire input, Unicode limits, group quoting and JSON round trips.
+
+## Optional preview bytes
+
+**Confirmed static, APK 2.26.43.72.** Eem.A01 at 0112..0146 checks bit
+0x400 and nonempty DhQ field 16 before calling
+[E2EThumbnailValidator.isValidThumbnail(byte[])](apk/2.26.43.72-location/validator.txt).
+The check controls only the preview assignment. At 0018..0028, with property
+0x46c2 disabled, [A02](apk/2.26.43.72-location/prefix.txt) compares the
+[initializer constants](apk/2.26.43.72-location/signatures.txt) against
+the first three JPEG bytes or all eight PNG signature bytes. The field
+name jpegThumbnail therefore understates the accepted formats.
+
+**Unknown at runtime.** With the property enabled the ByteBuffer path calls
+Kaleidoscope.liteCheckBuf with A06 (JPEG and PNG) and accepts scores from
+0 through 79 at 0078..009c. The active flag and native scoring are unknown.
+
+**Implemented offline.** Rust uses the prefix branch and a local 64 KiB
+ceiling. Full private event JSON includes optional pin.thumbnail as octets.
+Older pins without that key still load. No image decoder runs. Literal
+fixtures include signature-only JPEG, PNG, truncated and corrupt signatures,
+empty bytes and WebP. An encrypted own-device fixture checks preservation.

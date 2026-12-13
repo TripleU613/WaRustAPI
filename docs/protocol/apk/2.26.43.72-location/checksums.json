@@ -12,8 +12,8 @@
     "sha256": "1bd787baf39908b6e907e5150050b2c942142de53ae1847506151bf4702f00a9"
   },
   "README.md": {
-    "bytes": 330,
-    "sha256": "05fa92c26e60e8e02f5ce6628a83497d48a4bc69879bdfe4f45559f64300181d"
+    "bytes": 443,
+    "sha256": "4cc9354d2017ea7ae3ba0be45651e160909cf9873af5fd67da0d65f952df0696"
   },
   "locfields.txt": {
     "bytes": 281,
@@ -31,8 +31,20 @@
     "bytes": 1000,
     "sha256": "af9eafff8b7060c2d4513d4adb98ec0d35c98c8b86dcf2b4ab47a31ae8fd25ef"
   },
+  "prefix.txt": {
+    "bytes": 1346,
+    "sha256": "96800c955ccdd845fbf4d8001c97649aaf045d301a105847735a2fa7b27c9891"
+  },
+  "signatures.txt": {
+    "bytes": 1995,
+    "sha256": "742a23e9e543e5c84e8df0f16229dd1e8984f78bab55702166737dc8d38000f1"
+  },
   "targets.json": {
-    "bytes": 1124,
-    "sha256": "696d5829a9b072d0f44e3b3a6405c4380a3d57141cd73040b2884a8b9433cf78"
+    "bytes": 2125,
+    "sha256": "7887c90bfde8e52ffa32e3ef8c5278d4ac20f8b9a2ee782a50f1bcb73c3ed2f3"
+  },
+  "validator.txt": {
+    "bytes": 9918,
+    "sha256": "a70d1aade3425421a18b167ddb76a2bb92c555e250a61264395e98ef48b2199c"
   }
 }

@@ -1,0 +1,34 @@
+# class: Lcom/whatsapp/infra/attachment/E2EThumbnailValidator;
+# extends: Ljava/lang/Object;
+
+.method public A02(ZLI)  # .registers 9
+    # full signature: Lcom/whatsapp/infra/attachment/E2EThumbnailValidator;->A02([BI)Z
+    0000..0002  const/4  v6, #0x0
+    0002..0006  sget-object  v2, Lcom/whatsapp/infra/attachment/E2EThumbnailValidator;->A03:[B
+    0006..0008  const/4  v0, #0x3
+    0008..000c  if-lt  v8, v0, +0x2b
+    000c..0010  aget-byte  v1, v7, v6
+    0010..0014  aget-byte  v0, v2, v6
+    0014..0016  const/4  v5, #0x1
+    0016..001a  if-ne  v1, v0, +0x10
+    001a..001e  aget-byte  v1, v7, v5
+    001e..0022  aget-byte  v0, v2, v5
+    0022..0026  if-ne  v1, v0, +0xa
+    0026..0028  const/4  v0, #0x2
+    0028..002c  aget-byte  v1, v7, v0
+    002c..0030  aget-byte  v0, v2, v0
+    0030..0034  if-ne  v1, v0, +0x3
+    0034..0036  return  v5
+    0036..003a  sget-object  v4, Lcom/whatsapp/infra/attachment/E2EThumbnailValidator;->A04:[B
+    003a..003e  const/16  v0, #0x8
+    003e..0042  const/16  v3, #0x8
+    0042..0046  if-lt  v8, v0, +0xe
+    0046..0048  const/4  v2, #0x0
+    0048..004c  aget-byte  v1, v7, v2
+    004c..0050  aget-byte  v0, v4, v2
+    0050..0054  if-ne  v1, v0, +0x7
+    0054..0058  add-int/lit8  v2, v2, #0x1
+    0058..005c  if-ge  v2, v3, -0x12
+    005c..005e  goto  -0xa
+    005e..0060  return  v6
+.end method

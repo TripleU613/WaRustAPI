@@ -1,0 +1,170 @@
+# class: Lcom/whatsapp/infra/attachment/E2EThumbnailValidator;
+# extends: Ljava/lang/Object;
+
+.method public isValidThumbnail(ZL)  # .registers 5
+    # full signature: Lcom/whatsapp/infra/attachment/E2EThumbnailValidator;->isValidThumbnail(Ljava/io/File;)Z
+    0000..0002  const/4  v2, #0x0
+    0002..0008  invoke-static  {v4, v2}, LX/00l;->A09(Ljava/lang/Object;I)V
+    0008..000e  invoke-static  {v4}, LX/8t2;->A1B(Ljava/io/File;)Ljava/lang/String;
+    000e..0010  move-result-object  v0
+    0010..0016  invoke-virtual  {v3, v0}, Lcom/whatsapp/infra/attachment/E2EThumbnailValidator;->isValidThumbnail(Ljava/lang/String;)Z
+    0016..0018  move-result  v0
+    0018..001a  return  v0
+    001a..001c  move-exception  v0
+    001c..0022  invoke-static  {v0}, LX/1Xl;->A0t(Ljava/lang/Object;)Ljava/lang/String;
+    0022..0024  move-result-object  v1
+    0024..0028  const-string  v0, "E2EThumbnailValidator/isValidThumbnail: Validation failed: "
+    0028..002e  invoke-static  {v0, v1}, LX/2LE;->A1B(Ljava/lang/String;Ljava/lang/String;)V
+    002e..0030  return  v2
+.end method
+
+.method public isValidThumbnail(ZL)  # .registers 9
+    # full signature: Lcom/whatsapp/infra/attachment/E2EThumbnailValidator;->isValidThumbnail(Ljava/lang/String;)Z
+    0000..0004  const-string  v6, "E2EThumbnailValidator/isValidThumbnail: Magic byte check failed: "
+    0004..0006  const/4  v2, #0x0
+    0006..000c  invoke-static  {v8, v2}, LX/00l;->A09(Ljava/lang/Object;I)V
+    000c..0010  sget-object  v0, LX/00M;->A03:Ljava/lang/Boolean;
+    0010..0012  const/4  v3, #0x1
+    0012..0016  iget-object  v1, v7, Lcom/whatsapp/infra/attachment/E2EThumbnailValidator;->A02:LX/08Y;
+    0016..001a  const/16  v0, #0x46c2
+    001a..0020  invoke-virtual  {v1, v0}, LX/00E;->A14(I)Z
+    0020..0022  move-result  v0
+    0022..0026  if-nez  v0, +0x30
+    0026..002a  new-instance  v5, Ljava/io/FileInputStream;
+    002a..0030  invoke-direct  {v5, v8}, Ljava/io/FileInputStream;-><init>(Ljava/lang/String;)V
+    0030..0034  const/16  v4, #0x8
+    0034..0038  new-array  v3, v4, [B
+    0038..003a  const/4  v1, #0x0
+    003a..003e  rsub-int/lit8  v0, v1, #0x8
+    003e..0044  invoke-virtual  {v5, v3, v1, v0}, Ljava/io/InputStream;->read([BII)I
+    0044..0046  move-result  v0
+    0046..004a  if-ltz  v0, +0x6
+    004a..004c  add-int/2addr  v1, v0
+    004c..0050  if-ge  v1, v4, +0x3
+    0050..0052  goto  -0xb
+    0052..0058  invoke-static  {v3, v1}, Lcom/whatsapp/infra/attachment/E2EThumbnailValidator;->A02([BI)Z
+    0058..005a  move-result  v0
+    005a..0060  invoke-virtual  {v5}, Ljava/io/InputStream;->close()V
+    0060..0062  return  v0
+    0062..0064  move-exception  v1
+    0064..0066  throw  v1
+    0066..0068  move-exception  v0
+    0068..006e  invoke-static  {v5, v1}, LX/08N;->A00(Ljava/io/Closeable;Ljava/lang/Throwable;)V
+    006e..0070  throw  v0
+    0070..0072  move-exception  v0
+    0072..0078  invoke-static  {v0}, LX/1Xl;->A0t(Ljava/lang/Object;)Ljava/lang/String;
+    0078..007a  move-result-object  v0
+    007a..0080  invoke-static  {v6, v0}, LX/2LE;->A1B(Ljava/lang/String;Ljava/lang/String;)V
+    0080..0082  return  v2
+    0082..0086  iget-object  v0, v7, Lcom/whatsapp/infra/attachment/E2EThumbnailValidator;->A01:LX/05a;
+    0086..008c  invoke-static  {v0}, LX/05a;->A03(LX/05a;)Ljava/lang/Object;
+    008c..008e  move-result-object  v0
+    008e..0092  check-cast  v0, LX/0D8;
+    0092..0096  check-cast  v0, Lcom/whatsapp/infra/nativelibloader/WhatsAppLibLoader;
+    0096..009c  invoke-virtual  {v0}, Lcom/whatsapp/infra/nativelibloader/WhatsAppLibLoader;->BbM()Z
+    009c..00a0  sget-object  v1, Lcom/whatsapp/infra/attachment/Kaleidoscope;->Companion:Lcom/whatsapp/infra/attachment/Kaleidoscope$Companion;
+    00a0..00a4  sget-object  v0, Lcom/whatsapp/infra/attachment/E2EThumbnailValidator;->A06:Ljava/util/List;
+    00a4..00aa  invoke-virtual  {v1, v8, v0}, Lcom/whatsapp/infra/attachment/Kaleidoscope$Companion;->liteCheck(Ljava/lang/String;Ljava/util/List;)Lcom/whatsapp/infra/attachment/Kaleidoscope$KaleidoscopeCheckResult;
+    00aa..00ac  move-result-object  v0
+    00ac..00b0  iget  v1, v0, Lcom/whatsapp/infra/attachment/Kaleidoscope$KaleidoscopeCheckResult;->score:I
+    00b0..00b4  if-ltz  v1, +0x7
+    00b4..00b8  const/16  v0, #0x50
+    00b8..00bc  if-ge  v1, v0, +0x3
+    00bc..00be  return  v3
+    00be..00c0  return  v2
+    00c0..00c2  move-exception  v0
+    00c2..00c8  invoke-static  {v0}, LX/1Xl;->A0t(Ljava/lang/Object;)Ljava/lang/String;
+    00c8..00ca  move-result-object  v1
+    00ca..00ce  const-string  v0, "E2EThumbnailValidator/isValidThumbnail: Validation failed: "
+    00ce..00d4  invoke-static  {v0, v1}, LX/2LE;->A1B(Ljava/lang/String;Ljava/lang/String;)V
+    00d4..00d6  return  v2
+.end method
+
+.method public isValidThumbnail(ZL)  # .registers 6
+    # full signature: Lcom/whatsapp/infra/attachment/E2EThumbnailValidator;->isValidThumbnail(Ljava/nio/ByteBuffer;)Z
+    0000..0002  const/4  v3, #0x0
+    0002..0008  invoke-static  {v5, v3}, LX/00l;->A09(Ljava/lang/Object;I)V
+    0008..000c  sget-object  v0, LX/00M;->A03:Ljava/lang/Boolean;
+    000c..000e  const/4  v2, #0x1
+    000e..0012  iget-object  v1, v4, Lcom/whatsapp/infra/attachment/E2EThumbnailValidator;->A02:LX/08Y;
+    0012..0016  const/16  v0, #0x46c2
+    0016..001c  invoke-virtual  {v1, v0}, LX/00E;->A14(I)Z
+    001c..001e  move-result  v0
+    001e..0022  if-nez  v0, +0x20
+    0022..0028  invoke-virtual  {v5}, Ljava/nio/Buffer;->remaining()I
+    0028..002a  move-result  v1
+    002a..002c  const/4  v0, #0x3
+    002c..0030  if-lt  v1, v0, +0x37
+    0030..0034  const/16  v0, #0x8
+    0034..003a  invoke-static  {v1, v0}, Ljava/lang/Math;->min(II)I
+    003a..003c  move-result  v2
+    003c..0040  new-array  v1, v2, [B
+    0040..0046  invoke-virtual  {v5}, Ljava/nio/Buffer;->position()I
+    0046..0048  move-result  v0
+    0048..004e  invoke-virtual  {v5, v1}, Ljava/nio/ByteBuffer;->get([B)Ljava/nio/ByteBuffer;
+    004e..0054  invoke-virtual  {v5, v0}, Ljava/nio/Buffer;->position(I)Ljava/nio/Buffer;
+    0054..005a  invoke-static  {v1, v2}, Lcom/whatsapp/infra/attachment/E2EThumbnailValidator;->A02([BI)Z
+    005a..005c  move-result  v0
+    005c..005e  return  v0
+    005e..0062  iget-object  v0, v4, Lcom/whatsapp/infra/attachment/E2EThumbnailValidator;->A01:LX/05a;
+    0062..0068  invoke-static  {v0}, LX/05a;->A03(LX/05a;)Ljava/lang/Object;
+    0068..006a  move-result-object  v0
+    006a..006e  check-cast  v0, LX/0D8;
+    006e..0072  check-cast  v0, Lcom/whatsapp/infra/nativelibloader/WhatsAppLibLoader;
+    0072..0078  invoke-virtual  {v0}, Lcom/whatsapp/infra/nativelibloader/WhatsAppLibLoader;->BbM()Z
+    0078..007c  sget-object  v1, Lcom/whatsapp/infra/attachment/Kaleidoscope;->Companion:Lcom/whatsapp/infra/attachment/Kaleidoscope$Companion;
+    007c..0080  sget-object  v0, Lcom/whatsapp/infra/attachment/E2EThumbnailValidator;->A06:Ljava/util/List;
+    0080..0086  invoke-virtual  {v1, v5, v0}, Lcom/whatsapp/infra/attachment/Kaleidoscope$Companion;->liteCheckBuf(Ljava/nio/ByteBuffer;Ljava/util/List;)Lcom/whatsapp/infra/attachment/Kaleidoscope$KaleidoscopeCheckResult;
+    0086..0088  move-result-object  v0
+    0088..008c  iget  v1, v0, Lcom/whatsapp/infra/attachment/Kaleidoscope$KaleidoscopeCheckResult;->score:I
+    008c..0090  if-ltz  v1, +0x7
+    0090..0094  const/16  v0, #0x50
+    0094..0098  if-ge  v1, v0, +0x3
+    0098..009a  return  v2
+    009a..009c  return  v3
+    009c..009e  move-exception  v2
+    009e..00a4  invoke-virtual  {v5}, Ljava/nio/Buffer;->remaining()I
+    00a4..00a6  move-result  v1
+    00a6..00aa  const-string  v0, "E2EThumbnailValidator/isValidThumbnail: Validation failed for buffer (size: "
+    00aa..00b0  invoke-static  {v0, v1}, LX/2LF;->A0M(Ljava/lang/String;I)Ljava/lang/String;
+    00b0..00b2  move-result-object  v0
+    00b2..00b8  invoke-static  {v0, v2}, Lcom/whatsapp/infra/logging/Log;->w(Ljava/lang/String;Ljava/lang/Throwable;)V
+    00b8..00ba  return  v3
+.end method
+
+.method public isValidThumbnail(ZL)  # .registers 6
+    # full signature: Lcom/whatsapp/infra/attachment/E2EThumbnailValidator;->isValidThumbnail([B)Z
+    0000..0002  const/4  v3, #0x0
+    0002..0008  invoke-static  {v5, v3}, LX/00l;->A09(Ljava/lang/Object;I)V
+    0008..000c  sget-object  v0, LX/00M;->A03:Ljava/lang/Boolean;
+    000c..000e  array-length  v2, v5
+    000e..0012  if-nez  v2, +0x3
+    0012..0014  return  v3
+    0014..0018  iget-object  v1, v4, Lcom/whatsapp/infra/attachment/E2EThumbnailValidator;->A02:LX/08Y;
+    0018..001c  const/16  v0, #0x46c2
+    001c..0022  invoke-virtual  {v1, v0}, LX/00E;->A14(I)Z
+    0022..0024  move-result  v0
+    0024..0028  if-nez  v0, +0x7
+    0028..002e  invoke-static  {v5, v2}, Lcom/whatsapp/infra/attachment/E2EThumbnailValidator;->A02([BI)Z
+    002e..0030  move-result  v0
+    0030..0032  return  v0
+    0032..0036  const/16  v0, #0x40
+    0036..003a  if-ge  v2, v0, +0x3
+    003a..003c  goto  +0x6
+    003c..0042  invoke-static  {v5, v2}, LX/8t5;->A0w([BI)Ljava/nio/ByteBuffer;
+    0042..0044  move-result-object  v0
+    0044..0046  goto  +0x8
+    0046..004c  invoke-static  {v5}, Ljava/nio/ByteBuffer;->wrap([B)Ljava/nio/ByteBuffer;
+    004c..004e  move-result-object  v0
+    004e..0054  invoke-static  {v0}, LX/00l;->A05(Ljava/lang/Object;)V
+    0054..005a  invoke-virtual  {v4, v0}, Lcom/whatsapp/infra/attachment/E2EThumbnailValidator;->isValidThumbnail(Ljava/nio/ByteBuffer;)Z
+    005a..005c  move-result  v0
+    005c..005e  return  v0
+    005e..0060  move-exception  v2
+    0060..0062  array-length  v1, v5
+    0062..0066  const-string  v0, "E2EThumbnailValidator/isValidThumbnail: Validation failed for byte array (size: "
+    0066..006c  invoke-static  {v0, v1}, LX/2LF;->A0M(Ljava/lang/String;I)Ljava/lang/String;
+    006c..006e  move-result-object  v0
+    006e..0074  invoke-static  {v0, v2}, Lcom/whatsapp/infra/logging/Log;->w(Ljava/lang/String;Ljava/lang/Throwable;)V
+    0074..0076  return  v3
+.end method
