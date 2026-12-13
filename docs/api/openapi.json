@@ -2255,6 +2255,20 @@
       "description": "Resolve missing status expiry and refresh engagement for stale or absent signal rows."
     },
     {
+      "symbol": "whatsapp_api::model::status_ranking::cache::cache_bytes",
+      "x-cli": "status-window-cache",
+      "x-transport": ["library", "cli"],
+      "x-live": false,
+      "description": "Encode Android status windows with optional group and call data."
+    },
+    {
+      "symbol": "whatsapp_api::model::status_ranking::cache::CacheInput::writes",
+      "x-cli": "status-window-cache",
+      "x-transport": ["library", "cli"],
+      "x-live": false,
+      "description": "Project status cache writes for stale positions with any source data."
+    },
+    {
       "symbol": "whatsapp_api::model::status_ranking::engagement",
       "x-cli": "status-engagement",
       "x-transport": ["library", "cli"],
@@ -23795,6 +23809,245 @@
                     "total",
                     "users"
                   ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/diagnostics/status-window-cache": {
+      "post": {
+        "tags": [
+          "Messages"
+        ],
+        "summary": "Encode Android status cache writes offline",
+        "description": "Numeric stdin up to 8 MiB. Input follows status-refresh. Optional group and call pairs are keyed by resolved local ID and use the same cutoff. The last pair wins per key. Omitted or null group counters remain absent. JSON output gives lowercase protobuf hex or null at each position. Does not persist data. Use common_groups with resolved frequent and recent lists plus membership pairs in place of precomputed groups. A listed user with no matches gets total zero.",
+        "operationId": "statusWindowCache",
+        "x-library": [
+          "whatsapp_cli::status_engagement::cache",
+          "whatsapp_api::model::status_ranking::cache::CacheInput::writes",
+          "whatsapp_api::model::status_ranking::cache::cache_bytes"
+        ],
+        "x-cli": "whatsapp-cli status-window-cache",
+        "x-live": false,
+        "x-transport": [
+          "cli"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "input": {
+                    "$ref": "#/paths/~1v1~1diagnostics~1status-refresh/post/requestBody/content/application~1json/schema"
+                  },
+                  "groups": {
+                    "type": "array",
+                    "items": {
+                      "type": "array",
+                      "minItems": 2,
+                      "maxItems": 2,
+                      "prefixItems": [
+                        {
+                          "type": "integer",
+                          "format": "int64"
+                        },
+                        {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "common_frequent_groups_number": {
+                              "type": [
+                                "integer",
+                                "null"
+                              ],
+                              "format": "int32"
+                            },
+                            "common_recent_groups_number": {
+                              "type": [
+                                "integer",
+                                "null"
+                              ],
+                              "format": "int32"
+                            },
+                            "frequents_most_common_group_position": {
+                              "type": [
+                                "integer",
+                                "null"
+                              ],
+                              "format": "int32"
+                            },
+                            "recents_most_common_group_position": {
+                              "type": [
+                                "integer",
+                                "null"
+                              ],
+                              "format": "int32"
+                            },
+                            "total_common_groups": {
+                              "type": [
+                                "integer",
+                                "null"
+                              ],
+                              "format": "int32"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  "calls": {
+                    "type": "array",
+                    "items": {
+                      "type": "array",
+                      "minItems": 2,
+                      "maxItems": 2,
+                      "prefixItems": [
+                        {
+                          "type": "integer",
+                          "format": "int64"
+                        },
+                        {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "counts": {
+                              "type": "object",
+                              "additionalProperties": false,
+                              "properties": {
+                                "audio": {
+                                  "type": "integer",
+                                  "format": "int32"
+                                },
+                                "video": {
+                                  "type": "integer",
+                                  "format": "int32"
+                                }
+                              },
+                              "required": [
+                                "audio",
+                                "video"
+                              ]
+                            },
+                            "total": {
+                              "type": "object",
+                              "additionalProperties": false,
+                              "properties": {
+                                "audio": {
+                                  "type": "integer",
+                                  "format": "int32"
+                                },
+                                "video": {
+                                  "type": "integer",
+                                  "format": "int32"
+                                }
+                              },
+                              "required": [
+                                "audio",
+                                "video"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "counts",
+                            "total"
+                          ]
+                        }
+                      ]
+                    }
+                  },
+                  "common_groups": {
+                    "type": [
+                      "object",
+                      "null"
+                    ],
+                    "properties": {
+                      "frequent": {
+                        "type": "array",
+                        "items": {
+                          "type": "integer",
+                          "format": "int64"
+                        }
+                      },
+                      "recent": {
+                        "type": "array",
+                        "items": {
+                          "type": "integer",
+                          "format": "int64"
+                        }
+                      },
+                      "memberships": {
+                        "type": "array",
+                        "items": {
+                          "type": "array",
+                          "minItems": 2,
+                          "maxItems": 2,
+                          "prefixItems": [
+                            {
+                              "type": "integer",
+                              "format": "int64"
+                            },
+                            {
+                              "type": "array",
+                              "items": {
+                                "type": "integer",
+                                "format": "int64"
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    },
+                    "additionalProperties": false,
+                    "required": [
+                      "frequent",
+                      "recent",
+                      "memberships"
+                    ]
+                  }
+                },
+                "required": [
+                  "input"
+                ],
+                "if": {
+                  "required": [
+                    "common_groups"
+                  ],
+                  "properties": {
+                    "common_groups": {
+                      "type": "object"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "groups": {
+                      "maxItems": 0
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "One cached_engagement_data blob per pending position. Null for current or unmatched positions.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "pattern": "^([0-9a-f]{2})+$"
+                  }
                 }
               }
             }

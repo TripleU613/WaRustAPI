@@ -1,3 +1,5 @@
+**Status cache values (2026-12-13, offline).** [Cache writer](docs/protocol/status.md#engagement-cache-values) encodes stale daily, group and call inputs into protobuf values and derives shared group counts from ordered lists. Persistence and final ranking remain open.
+
 **Status refresh (2026-12-13, offline).** [Signal projection](docs/protocol/status.md#status-signal-refresh) resolves expiry using account history and selects stale contacts for daily engagement calculations. Cache serialization and final scores remain open.
 
 **Status engagement (2026-12-13, offline).** [Daily windows](docs/protocol/status.md#daily-engagement-windows) aggregate nine supplied counters over one, seven and thirty calendar days. Final ranking remains open.

@@ -1,0 +1,87 @@
+{
+  "call": {
+    "class": "LX/GCh;",
+    "file": "call.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "dynamicMethod",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/status_ranking/cache.rs"
+    ]
+  },
+  "counts": {
+    "class": "LX/Hd1;",
+    "file": "counts.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A00",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/status_ranking/cache.rs"
+    ]
+  },
+  "daily": {
+    "class": "LX/GCk;",
+    "file": "daily.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "dynamicMethod",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/status_ranking/cache.rs"
+    ]
+  },
+  "defaults": {
+    "class": "LX/Hd1;",
+    "file": "defaults.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "<init>",
+    "method_shorty": "VLLLLLLI",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/status_ranking/cache.rs"
+    ]
+  },
+  "group": {
+    "class": "LX/GCj;",
+    "file": "group.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "dynamicMethod",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/status_ranking/cache.rs"
+    ]
+  },
+  "outer": {
+    "class": "LX/GCi;",
+    "file": "outer.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "dynamicMethod",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/status_ranking/cache.rs"
+    ]
+  },
+  "write": {
+    "class": "LX/HeT;",
+    "file": "write.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A08",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/status_ranking/cache.rs"
+    ]
+  }
+}

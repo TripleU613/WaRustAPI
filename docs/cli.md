@@ -50,6 +50,14 @@ Preview status signal refresh decisions and stale engagement windows from offlin
 Usage: whatsapp-cli status-refresh [OPTIONS]...
 ```
 
+## whatsapp-cli status-window-cache
+
+Encode pending status cache values from offline JSON without changing a store
+
+```
+Usage: whatsapp-cli status-window-cache [OPTIONS]...
+```
+
 ## whatsapp-cli status-call-counts
 
 Preview status ranking call counts from numeric JSON on stdin. No store or network access

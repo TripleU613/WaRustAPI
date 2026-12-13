@@ -109,3 +109,62 @@ fn refresh_uses_account_minimum_and_midnight_even_without_blob() {
         23
     );
 }
+
+#[test]
+fn cache_matches_proto2_fixture_and_only_writes_stale_union() {
+    let calls = serde_json::json!({"counts":{"audio":0,"video":1},"total":{"audio":2,"video":3}});
+    let data = serde_json::json!({
+        "input":{"today":100,"day":90,"week":30,"thirty_days":1,"users":[1,2,3,4,5,1,6],
+            "signals":[[2,{"cached_engagement_timestamp":100}]],
+            "rows":[{"user":1,"date_time":90,"counts":{"impressions":0,"clicks":1,"views":2,"likes":3,"text_replies":4,"quick_replies":5,"reshares":6,"dwell_time_ms":7,"incoming_views":8}}]},
+        "groups":[[1,{"common_frequent_groups_number":0,"common_recent_groups_number":1,"frequents_most_common_group_position":2,"recents_most_common_group_position":3,"total_common_groups":4}],
+        [2,{}],[3,{"total_common_groups":0}],[6,{"total_common_groups":null}]],
+        "calls":[[1,calls],[2,calls],[4,calls]]
+    });
+    let result = run(&data.to_string(), "status-window-cache");
+    assert!(
+        result.status.success(),
+        "{}",
+        String::from_utf8_lossy(&result.stderr)
+    );
+    let values: Vec<Option<String>> = serde_json::from_slice(&result.stdout).unwrap();
+    // protoc --encode=Cache from 2.26.43.72 GCi/GCk/GCj/GCh.dynamicMethod.
+    let expected = "0a1208001001180220032804300538064007480812120800100118022003280430053806400748081a12080010011802200328043005380640074808220a080010011802200328042a080800100118022003";
+    let empty = "0a1208001000180020002800300038004000480012120800100018002000280030003800400048001a12080010001800200028003000380040004800";
+    assert_eq!(
+        values,
+        vec![
+            Some(expected.into()),
+            None,
+            Some(format!("{empty}22022800")),
+            Some(format!("{empty}2a080800100118022003")),
+            None,
+            Some(expected.into()),
+            Some(format!("{empty}2200"))
+        ]
+    );
+}
+
+#[test]
+fn common_groups_preserve_list_multiplicity_set_membership_and_nulls() {
+    let mut input = serde_json::json!({"input":{"today":100,"day":90,"week":30,"thirty_days":1,"users":[1,2,3],"signals":[],"rows":[]},
+    "common_groups":{"frequent":[7,8,8],"recent":[8,9],"memberships":[[1,[8,8]],[2,[]]]}});
+    let result = run(&input.to_string(), "status-window-cache");
+    assert!(result.status.success());
+    let values: Vec<Option<String>> = serde_json::from_slice(&result.stdout).unwrap();
+    // GCj counts 2+1, positions 1 and 0, total 3. Empty set emits only total zero.
+    assert!(
+        values[0]
+            .as_ref()
+            .unwrap()
+            .ends_with("220a08021001180120002803")
+    );
+    assert!(values[1].as_ref().unwrap().ends_with("22022800"));
+    assert_eq!(values[2], None);
+    input["groups"] = serde_json::json!([[1, {}]]);
+    assert!(
+        !run(&input.to_string(), "status-window-cache")
+            .status
+            .success()
+    );
+}

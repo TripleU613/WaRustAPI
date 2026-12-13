@@ -1,0 +1,88 @@
+# APK-derived structural disassembly: LX/Hd1;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A00(LL) flags=0x19 registers=5
+  # full signature: LX/Hd1;->A00(LX/HXZ;)LX/GCk;
+  0000..0004 op=62 sget-object v0, LX/GCk;->DEFAULT_INSTANCE:LX/GCk;
+  0004..000a op=6e invoke-virtual {v0}, Lcom/google/protobuf/GeneratedMessageLite;->createBuilder()Lcom/google/protobuf/GeneratedMessageLite$Builder;
+  000a..000c op=0c move-result-object v3
+  000c..0010 op=52 iget v2, v4, LX/HXZ;->A02:I
+  0010..0016 op=71 invoke-static {v3}, LX/8t1;->A0Z(Lcom/google/protobuf/GeneratedMessageLite$Builder;)Lcom/google/protobuf/GeneratedMessageLite;
+  0016..0018 op=0c move-result-object v1
+  0018..001c op=1f check-cast v1, LX/GCk;
+  001c..0020 op=52 iget v0, v1, LX/GCk;->bitField0_:I
+  0020..0024 op=de or-int/lit8 v0, v0, #0x1
+  0024..0028 op=59 iput v0, v1, LX/GCk;->bitField0_:I
+  0028..002c op=59 iput v2, v1, LX/GCk;->impressions_:I
+  002c..0030 op=52 iget v2, v4, LX/HXZ;->A00:I
+  0030..0036 op=71 invoke-static {v3}, LX/8t1;->A0Z(Lcom/google/protobuf/GeneratedMessageLite$Builder;)Lcom/google/protobuf/GeneratedMessageLite;
+  0036..0038 op=0c move-result-object v1
+  0038..003c op=1f check-cast v1, LX/GCk;
+  003c..0040 op=52 iget v0, v1, LX/GCk;->bitField0_:I
+  0040..0044 op=de or-int/lit8 v0, v0, #0x2
+  0044..0048 op=59 iput v0, v1, LX/GCk;->bitField0_:I
+  0048..004c op=59 iput v2, v1, LX/GCk;->clicks_:I
+  004c..0050 op=52 iget v2, v4, LX/HXZ;->A08:I
+  0050..0056 op=71 invoke-static {v3}, LX/8t1;->A0Z(Lcom/google/protobuf/GeneratedMessageLite$Builder;)Lcom/google/protobuf/GeneratedMessageLite;
+  0056..0058 op=0c move-result-object v1
+  0058..005c op=1f check-cast v1, LX/GCk;
+  005c..0060 op=52 iget v0, v1, LX/GCk;->bitField0_:I
+  0060..0064 op=de or-int/lit8 v0, v0, #0x4
+  0064..0068 op=59 iput v0, v1, LX/GCk;->bitField0_:I
+  0068..006c op=59 iput v2, v1, LX/GCk;->views_:I
+  006c..0070 op=52 iget v2, v4, LX/HXZ;->A04:I
+  0070..0076 op=71 invoke-static {v3}, LX/8t1;->A0Z(Lcom/google/protobuf/GeneratedMessageLite$Builder;)Lcom/google/protobuf/GeneratedMessageLite;
+  0076..0078 op=0c move-result-object v1
+  0078..007c op=1f check-cast v1, LX/GCk;
+  007c..0080 op=52 iget v0, v1, LX/GCk;->bitField0_:I
+  0080..0084 op=de or-int/lit8 v0, v0, #0x8
+  0084..0088 op=59 iput v0, v1, LX/GCk;->bitField0_:I
+  0088..008c op=59 iput v2, v1, LX/GCk;->likes_:I
+  008c..0090 op=52 iget v2, v4, LX/HXZ;->A07:I
+  0090..0096 op=71 invoke-static {v3}, LX/8t1;->A0Z(Lcom/google/protobuf/GeneratedMessageLite$Builder;)Lcom/google/protobuf/GeneratedMessageLite;
+  0096..0098 op=0c move-result-object v1
+  0098..009c op=1f check-cast v1, LX/GCk;
+  009c..00a0 op=52 iget v0, v1, LX/GCk;->bitField0_:I
+  00a0..00a4 op=de or-int/lit8 v0, v0, #0x10
+  00a4..00a8 op=59 iput v0, v1, LX/GCk;->bitField0_:I
+  00a8..00ac op=59 iput v2, v1, LX/GCk;->textReplies_:I
+  00ac..00b0 op=52 iget v2, v4, LX/HXZ;->A05:I
+  00b0..00b6 op=71 invoke-static {v3}, LX/8t1;->A0Z(Lcom/google/protobuf/GeneratedMessageLite$Builder;)Lcom/google/protobuf/GeneratedMessageLite;
+  00b6..00b8 op=0c move-result-object v1
+  00b8..00bc op=1f check-cast v1, LX/GCk;
+  00bc..00c0 op=52 iget v0, v1, LX/GCk;->bitField0_:I
+  00c0..00c4 op=de or-int/lit8 v0, v0, #0x20
+  00c4..00c8 op=59 iput v0, v1, LX/GCk;->bitField0_:I
+  00c8..00cc op=59 iput v2, v1, LX/GCk;->quickReplies_:I
+  00cc..00d0 op=52 iget v2, v4, LX/HXZ;->A06:I
+  00d0..00d6 op=71 invoke-static {v3}, LX/8t1;->A0Z(Lcom/google/protobuf/GeneratedMessageLite$Builder;)Lcom/google/protobuf/GeneratedMessageLite;
+  00d6..00d8 op=0c move-result-object v1
+  00d8..00dc op=1f check-cast v1, LX/GCk;
+  00dc..00e0 op=52 iget v0, v1, LX/GCk;->bitField0_:I
+  00e0..00e4 op=de or-int/lit8 v0, v0, #0x40
+  00e4..00e8 op=59 iput v0, v1, LX/GCk;->bitField0_:I
+  00e8..00ec op=59 iput v2, v1, LX/GCk;->reshares_:I
+  00ec..00f0 op=52 iget v2, v4, LX/HXZ;->A01:I
+  00f0..00f6 op=71 invoke-static {v3}, LX/8t1;->A0Z(Lcom/google/protobuf/GeneratedMessageLite$Builder;)Lcom/google/protobuf/GeneratedMessageLite;
+  00f6..00f8 op=0c move-result-object v1
+  00f8..00fc op=1f check-cast v1, LX/GCk;
+  00fc..0100 op=52 iget v0, v1, LX/GCk;->bitField0_:I
+  0100..0104 op=d6 or-int/lit16 v0, v0, #0x80
+  0104..0108 op=59 iput v0, v1, LX/GCk;->bitField0_:I
+  0108..010c op=59 iput v2, v1, LX/GCk;->dwellTimeMs_:I
+  010c..0110 op=52 iget v2, v4, LX/HXZ;->A03:I
+  0110..0116 op=71 invoke-static {v3}, LX/8t1;->A0Z(Lcom/google/protobuf/GeneratedMessageLite$Builder;)Lcom/google/protobuf/GeneratedMessageLite;
+  0116..0118 op=0c move-result-object v1
+  0118..011c op=1f check-cast v1, LX/GCk;
+  011c..0120 op=52 iget v0, v1, LX/GCk;->bitField0_:I
+  0120..0124 op=d6 or-int/lit16 v0, v0, #0x100
+  0124..0128 op=59 iput v0, v1, LX/GCk;->bitField0_:I
+  0128..012c op=59 iput v2, v1, LX/GCk;->incomingViews_:I
+  012c..0132 op=6e invoke-virtual {v3}, Lcom/google/protobuf/GeneratedMessageLite$Builder;->build()Lcom/google/protobuf/GeneratedMessageLite;
+  0132..0134 op=0c move-result-object v0
+  0134..0138 op=1f check-cast v0, LX/GCk;
+  0138..013a op=11 return-object v0
+  # exception table: 0 try range(s)
+.end method

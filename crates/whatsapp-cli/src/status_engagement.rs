@@ -64,3 +64,20 @@ pub fn run(json: bool) -> Result<(), Error> {
     }
     Ok(())
 }
+
+pub fn cache(json: bool) -> Result<(), Error> {
+    use whatsapp_api::model::status_ranking::cache::CacheInput;
+    let writes = read::<CacheInput>()?.writes()?;
+    if json {
+        let hex: Vec<_> = writes.into_iter().map(|v| v.map(hex::encode)).collect();
+        serde_json::to_writer(std::io::stdout().lock(), &hex).map_err(std::io::Error::other)?;
+        println!();
+    } else {
+        println!(
+            "{} of {} requested positions have cache writes",
+            writes.iter().flatten().count(),
+            writes.len()
+        );
+    }
+    Ok(())
+}

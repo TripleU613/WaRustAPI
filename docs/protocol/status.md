@@ -761,3 +761,61 @@ echo '{"today":2678400000,"day":2592000000,"week":2073600000,"thirty_days":86400
 **Inferred.** Missing numeric fields and an empty minimum use zero in
 the preview. **Unknown.** Memo lifetime across database changes and
 final scoring remain open. This command neither reads nor writes blobs.
+
+## Engagement cache values
+
+**Confirmed, Android 2.26.43.72.** [HeT.A06](apk/2.26.43.72-status-call-cache/build.txt)
+at 060a–06ac combines the keys from daily, group and call maps with
+0Ef.A06, which adds both inputs to a linked hash set. A key without daily
+counts gets the [Hd1 default constructor](apk/2.26.43.72-status-window-cache/defaults.txt)
+with three zero-filled HXZ records. A key absent from all maps produces no entry.
+
+[HeT.A08](apk/2.26.43.72-status-window-cache/write.txt) builds the
+[GCi message](apk/2.26.43.72-status-window-cache/outer.txt) at 0040–02be.
+Its dynamicMethod descriptor assigns fields 1–3 to the one, seven and
+thirty day windows. [Hd1.A00](apk/2.26.43.72-status-window-cache/counts.txt)
+sets every [GCk counter](apk/2.26.43.72-status-window-cache/daily.txt),
+including zero. Text replies and quick replies precede reshares on disk.
+Field 4 is an optional [GCj group](apk/2.26.43.72-status-window-cache/group.txt)
+with five independently nullable integers. Field 5 is an optional
+[GCh call record](apk/2.26.43.72-status-window-cache/call.txt) with user
+audio, user video, total audio and total video counts. The writer sets all
+four when present. At 035c–03b4 Android writes the blob and timestamp to
+status_info_ranking_signals, trying update before insert.
+
+**Local implementation.** The CLI accepts a status-refresh input plus
+optional keyed group and call pairs. Supply the same resolved keys and
+cutoff for every source. Output is hex in requested order, with null for
+current entries and keys without any source. Duplicate positions repeat
+the preview. An empty group object emits a present empty submessage.
+
+```sh
+echo '{"input":{"today":2678400000,"day":2592000000,"week":2073600000,"thirty_days":86400000,"users":[1,2],"signals":[],"rows":[]},"groups":[[1,{"total_common_groups":0}]]}' | whatsapp-cli --json status-window-cache
+```
+
+**Inferred and tested offline.** The CLI regression fixture uses protoc
+with the four descriptors reconstructed as proto2. The daily fixture sets
+fields 1–9 to 0–8 in each window, group fields to 0–4 and calls to 0–3.
+**Unknown.** Device byte equality, source list construction and final
+ranking remain unverified. The preview does not change a database.
+
+### Common group inputs
+
+**Confirmed, Android 2.26.43.72.** HeT.A06 at 0372–0406 filters the two
+resolved lists to GroupJid before measuring positions. The first comes
+from [HeT.A07](apk/2.26.43.72-status-common-groups/frequent.txt).
+The [HeT.A04 scan](apk/2.26.43.72-status-common-groups/matches.txt)
+counts every list item in the user's membership set and retains the
+first zero-based match. Both values stay null when nothing matches.
+HeT.A06 0486–04be uses [3q5.A0J](apk/2.26.43.72-status-common-groups/zero.txt)
+and [6og.A05](apk/2.26.43.72-status-common-groups/fallback.txt) with a
+zero fallback for the sum. A shared group in both lists contributes twice.
+[HX0](apk/2.26.43.72-status-common-groups/record.txt) stores the two
+counts, two positions and total in the order consumed by HeT.A08.
+
+**Local implementation.** Supply common_groups instead of precomputed
+groups. For example, frequent [7,8,8], recent [8,9] and memberships
+[[1,[8,8]]] produce counts 2 and 1, positions 1 and 0 and total 3 for
+user 1. Membership duplicates collapse. Include a pair with an empty
+list to represent a known user with no matches. **Unknown.** The preview
+does not derive either ordered list from chat history.
