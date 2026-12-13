@@ -123,10 +123,28 @@ pub struct MediaReference {
     pub length: Option<u64>,
 }
 
+/// Private question text with its original presentation and optional quote.
+#[derive(Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct TextQuestion {
+    /// Question body.
+    pub body: String,
+    /// Referenced message, without the embedded body.
+    pub quoted: Option<MessageRef>,
+    /// Inner extended text presentation.
+    pub style: crate::transport::quotes::TextStyle,
+}
+impl std::fmt::Debug for TextQuestion {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str("TextQuestion([redacted])")
+    }
+}
+
 /// Domain message content.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[non_exhaustive]
 pub enum MessageContent {
+    /// Received Android text question. No reply is generated.
+    Question(Box<TextQuestion>),
     /// Plain text (may quote another message).
     Text {
         /// Body text.

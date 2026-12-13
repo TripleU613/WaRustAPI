@@ -32,6 +32,7 @@ mod parent;
 mod poll_add;
 pub(super) mod poll_creation;
 mod poll_results;
+mod question;
 mod rsvp;
 mod selection;
 mod sticker_pack;
@@ -307,6 +308,21 @@ fn chat_and_sender(key: &[u8], node: &Node) -> Option<(ChatId, DeviceAddress)> {
         ChatId::from_jid(&chat_jid).ok()?,
         DeviceAddress::from_jid(&sender_jid).ok()?,
     ))
+}
+
+/// Missing quote metadata is valid. An embedded quote without an ID is opaque.
+fn text_quote(
+    key: &[u8],
+    node: &Node,
+    text: &super::quotes::QuotedText,
+    own: &[crate::model::jid::Jid],
+) -> Option<Option<crate::model::message::MessageRef>> {
+    // Comparison 2.26.37.71: contextInfo stanzaId=1, participant=2, quotedMessage=3.
+    match (&text.stanza_id, &text.quoted) {
+        (None, None) => Some(None),
+        (Some(id), _) => quote_reference(key, node, id, text.participant.as_deref(), own).map(Some),
+        (None, Some(_)) => None,
+    }
 }
 
 /// Reply target named by BWx stanzaId=1/participant=2, shared by text and media
@@ -683,6 +699,12 @@ fn project(
         let Ok(fields) = crate::signal::direct::payload_fields(payload) else {
             return unsupported();
         };
+        if fields.contains(&101) {
+            let Some(content) = question::decode(key, node, payload, &fields, own) else {
+                return unsupported();
+            };
+            return event_with_content(key, node, payload, Some(content), own);
+        }
         if fields.iter().any(|f| matches!(f, 49 | 60 | 93 | 111 | 119))
             || (fields.contains(&64) && !super::polls::ordinary_creation_fields(payload))
         {
@@ -1004,17 +1026,8 @@ fn project(
         let Some(text) = super::quotes::decode(payload) else {
             return unsupported();
         };
-        // A quoted reply (comparison 2.26.37.71 `contextInfo` stanzaId=1,
-        // participant=2, quotedMessage=3, observed live).
-        let quoted = match (&text.stanza_id, &text.quoted) {
-            (None, None) => None,
-            (Some(stanza_id), _) => {
-                match quote_reference(key, node, stanza_id, text.participant.as_deref(), own) {
-                    Some(reference) => Some(reference),
-                    None => return unsupported(),
-                }
-            }
-            (None, Some(_)) => return unsupported(),
+        let Some(quoted) = text_quote(key, node, &text, own) else {
+            return unsupported();
         };
         (
             MessageContent::Text {

@@ -1,0 +1,36 @@
+# class: LX/FQH;
+# extends: Ljava/lang/Object;
+
+.method public A00(ZLI)  # .registers 5
+    # full signature: LX/FQH;->A00(LX/08Y;I)Z
+    0000..0004  const/16  v0, #0x3b8e
+    0004..000a  invoke-virtual  {v3, v0}, LX/00E;->A0i(I)Ljava/lang/String;
+    000a..000c  move-result-object  v2
+    000c..000e  const/4  v1, #0x0
+    000e..0012  if-eqz  v2, +0x30
+    0012..0018  invoke-virtual  {v2}, Ljava/lang/String;->length()I
+    0018..001a  move-result  v0
+    001a..001e  if-eqz  v0, +0x2a
+    001e..0022  const/16  v0, #0x4411
+    0022..0028  invoke-virtual  {v3, v0}, LX/00E;->A14(I)Z
+    0028..002a  move-result  v0
+    002a..002e  if-eqz  v0, +0x22
+    002e..0030  const/4  v0, #0x1
+    0030..0036  invoke-static  {v2, v0}, LX/B20;->A0z(Ljava/lang/CharSequence;I)Ljava/util/List;
+    0036..0038  move-result-object  v0
+    0038..003e  invoke-static  {}, LX/1Xl;->A18()Ljava/util/ArrayList;
+    003e..0040  move-result-object  v2
+    0040..0046  invoke-interface  {v0}, Ljava/util/List;->iterator()Ljava/util/Iterator;
+    0046..0048  move-result-object  v1
+    0048..004e  invoke-interface  {v1}, Ljava/util/Iterator;->hasNext()Z
+    004e..0050  move-result  v0
+    0050..0054  if-eqz  v0, +0x6
+    0054..005a  invoke-static  {v2, v1}, LX/DBi;->A0q(Ljava/util/AbstractCollection;Ljava/util/Iterator;)V
+    005a..005c  goto  -0x9
+    005c..0062  invoke-static  {v2}, LX/07Z;->A1S(Ljava/lang/Iterable;)Ljava/util/Set;
+    0062..0064  move-result-object  v0
+    0064..006a  invoke-static  {v0, v4}, LX/2L8;->A1b(Ljava/util/Set;I)Z
+    006a..006c  move-result  v0
+    006c..006e  return  v0
+    006e..0070  return  v1
+.end method

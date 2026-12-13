@@ -207,6 +207,7 @@ fn validate(req: &SendRequest, limits: &Limits) -> Result<()> {
         MessageContent::KeepInChat { target, .. } => {
             crate::transport::chat_settings::validate_keep(req.chat.jid(), target)
         }
+        MessageContent::Question(_) => Err(Error::invalid("content", "questions are receive-only")),
         MessageContent::ChannelInvitation { .. } => Err(Error::invalid(
             "content",
             "channel invitations are receive-only",

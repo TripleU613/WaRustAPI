@@ -1,0 +1,46 @@
+{
+  "DBc-A0x-question.txt": {
+    "bytes": 347,
+    "sha256": "b361b933ab2574529d8d7d6d20dd010f62721432fe227a4dcb7d4e14f33ee1d9"
+  },
+  "DiW-A0H-question.txt": {
+    "bytes": 371,
+    "sha256": "e7369895777adadf6d702448107e8b640a3e197503eafb1587c2cb3c5f70685f"
+  },
+  "F2D-A05-question.txt": {
+    "bytes": 5030,
+    "sha256": "f5cfb4524f63f08872bc10681355daff1ae29eb9cfa33fb1e38f3eaa32fa3e37"
+  },
+  "FGj-A02-question.txt": {
+    "bytes": 858,
+    "sha256": "e46926cfc8c661fc87f68a1f534911482010166da99ec147aafc50091e22935b"
+  },
+  "FGj-A05-question.txt": {
+    "bytes": 613,
+    "sha256": "3b29dff4b498c2e1efe3dd405f5f7663fcd4d30b2a8200b53dcf8098ea924b6a"
+  },
+  "FQH-A00-question.txt": {
+    "bytes": 1629,
+    "sha256": "9857d7051a19b76f891fc06eedcc29a3aa95037830f0939baacf4eb5faf2815d"
+  },
+  "FQH-C9d.txt": {
+    "bytes": 5078,
+    "sha256": "90373cfbfa98abe64613730f98f9ba7eeed3a97103d3fbd5218f3457ae9db3af"
+  },
+  "FQp-C9P.txt": {
+    "bytes": 1967,
+    "sha256": "4fd79c5b4c2063f14e99faaba4e65f0baa260d646f8fda9111d00d67d3a44228"
+  },
+  "README.md": {
+    "bytes": 234,
+    "sha256": "fbdb3c59da8a6115ccc23285cfa6ed6e3ea03515f163cec94562c76b2264a20c"
+  },
+  "manifest.json": {
+    "bytes": 1000,
+    "sha256": "af9eafff8b7060c2d4513d4adb98ec0d35c98c8b86dcf2b4ab47a31ae8fd25ef"
+  },
+  "targets.json": {
+    "bytes": 2263,
+    "sha256": "fbc1e16df83ca44638bbcbcd5720ecb612050579b5b041746ad1d7bab106db20"
+  }
+}

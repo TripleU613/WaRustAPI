@@ -6703,6 +6703,11 @@ mod tests {
                 b"\x8a\x07\x0e\x0a\x0c1@newsletter",
                 Some("follower"),
             ),
+            (
+                "QUESTION",
+                b"\xaa\x06\x05\x0a\x03\x0a\x01?",
+                Some("question"),
+            ),
             ("ASK-PHONE", b"\xb2\x03\x00", Some("phone_request")),
             ("ASK-MAP", b"\xc2\x08\x00", Some("request")),
             (
@@ -6938,6 +6943,10 @@ mod tests {
                             _ => panic!(),
                         }
                     );
+                }
+                MessageContent::Question(q) => {
+                    assert_eq!(kind, "question");
+                    assert_eq!(q.body, "?");
                 }
                 MessageContent::PhoneNumberRequest { quoted: None } => {
                     assert_eq!(kind, "phone_request")

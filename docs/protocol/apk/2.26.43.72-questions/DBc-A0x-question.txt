@@ -1,0 +1,10 @@
+# class: LX/DBc;
+# extends: Ljava/lang/Object;
+
+.method public A0x(LL)  # .registers 1
+    # full signature: LX/DBc;->A0x(LX/DXv;)LX/DiW;
+    0000..0004  iget-object  v0, v0, LX/DXv;->message_:LX/DiW;
+    0004..0008  if-nez  v0, +0x4
+    0008..000c  sget-object  v0, LX/DiW;->DEFAULT_INSTANCE:LX/DiW;
+    000c..000e  return-object  v0
+.end method

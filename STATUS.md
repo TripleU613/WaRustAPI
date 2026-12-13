@@ -1,3 +1,5 @@
+**Text questions (2026-12-12, offline).** Private events preserve question identity, inner text styling and quotes. Expired messages stay opaque. [Evidence](docs/protocol/questions.md).
+
 **Channel invitations (2026-12-12, offline).** Private events decode admin and V2 follower invitations, including quotes, bounded previews and admin expiration. [Evidence](docs/protocol/channel-invitations.md).
 
 **Call logs (2026-12-12, offline).** Private events decode Android call type, video flag, reported outcome, participant claims and optional duration. [Evidence](docs/protocol/call-log.md).

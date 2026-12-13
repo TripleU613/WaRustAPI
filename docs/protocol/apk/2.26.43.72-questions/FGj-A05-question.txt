@@ -1,0 +1,18 @@
+# class: LX/FGj;
+# extends: Ljava/lang/Object;
+
+.method public A05(Z)  # .registers 3
+    # full signature: LX/FGj;->A05()Z
+    0000..0004  iget-object  v1, v2, LX/FGj;->A01:LX/08Y;
+    0004..0008  const/16  v0, #0x691f
+    0008..000e  invoke-virtual  {v1, v0}, LX/00E;->A14(I)Z
+    000e..0010  move-result  v0
+    0010..0014  if-eqz  v0, +0xb
+    0014..0018  const/16  v0, #0x4411
+    0018..001e  invoke-virtual  {v1, v0}, LX/00E;->A14(I)Z
+    001e..0020  move-result  v1
+    0020..0022  const/4  v0, #0x1
+    0022..0026  if-nez  v1, +0x3
+    0026..0028  const/4  v0, #0x0
+    0028..002a  return  v0
+.end method

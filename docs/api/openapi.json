@@ -6508,6 +6508,84 @@
         "x-live": false,
         "description": "Private admin or V2 follower invitation. Receipt leaves channel membership unchanged."
       },
+      "QuestionContent": {
+        "type": "object",
+        "required": [
+          "Question"
+        ],
+        "properties": {
+          "Question": {
+            "type": "object",
+            "required": [
+              "body",
+              "quoted",
+              "style"
+            ],
+            "properties": {
+              "body": {
+                "type": "string"
+              },
+              "quoted": {
+                "type": [
+                  "object",
+                  "null"
+                ]
+              },
+              "style": {
+                "type": "object",
+                "required": [
+                  "text_argb",
+                  "background_argb",
+                  "font"
+                ],
+                "properties": {
+                  "text_argb": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ],
+                    "minimum": 0,
+                    "maximum": 4294967295
+                  },
+                  "background_argb": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ],
+                    "minimum": 0,
+                    "maximum": 4294967295
+                  },
+                  "font": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "enum": [
+                      "SansSerif",
+                      "Serif",
+                      "FacebookScriptRegular",
+                      "BebasNeueRegular",
+                      "SystemBold",
+                      "MorningBreezeRegular",
+                      "CalistogaRegular",
+                      "Exo2ExtraBold",
+                      "CourierPrimeBold",
+                      null
+                    ]
+                  }
+                },
+                "additionalProperties": false
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "additionalProperties": false,
+        "x-cli": "events",
+        "x-transport": "Android incoming question",
+        "x-live": false,
+        "description": "Private received text question, including the original text presentation and optional quoted reference. No reply is sent."
+      },
       "LocationRequestContent": {
         "oneOf": [
           {
@@ -11757,6 +11835,9 @@
         },
         "x-channel-invitation-content": {
           "$ref": "#/components/schemas/ChannelInvitationContent"
+        },
+        "x-question-content": {
+          "$ref": "#/components/schemas/QuestionContent"
         },
         "x-location-request-content": {
           "$ref": "#/components/schemas/LocationRequestContent"

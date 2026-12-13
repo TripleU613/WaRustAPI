@@ -1,0 +1,96 @@
+# class: LX/F2D;
+# extends: Ljava/lang/Object;
+
+.method public A05(LL)  # .registers 58
+    # full signature: LX/F2D;->A05(LX/DiW;)LX/F2D;
+    0000..0002  const/4  v1, #0x0
+    0002..0006  move-object/from16  v55, v57
+    0006..000a  move-object/from16  v0, v55
+    000a..0010  invoke-static  {v0, v1}, LX/00l;->A09(Ljava/lang/Object;I)V
+    0010..0014  move-object/from16  v0, v56
+    0014..0018  iget-object  v1, v0, LX/F2D;->A0H:LX/DiW;
+    0018..001c  move-object/from16  v54, v1
+    001c..0020  iget-object  v1, v0, LX/F2D;->A0F:LX/DiB;
+    0020..0024  move-object/from16  v53, v1
+    0024..0028  iget-object  v1, v0, LX/F2D;->A0E:LX/Cgo;
+    0028..002c  move-object/from16  v52, v1
+    002c..0030  iget-object  v1, v0, LX/F2D;->A0B:LX/1dW;
+    0030..0034  move-object/from16  v29, v1
+    0034..0038  iget-object  v1, v0, LX/F2D;->A0A:LX/1dW;
+    0038..003c  move-object/from16  v28, v1
+    003c..0040  iget-object  v1, v0, LX/F2D;->A06:LX/0DY;
+    0040..0044  move-object/from16  v27, v1
+    0044..0048  iget-wide  v4, v0, LX/F2D;->A05:J
+    0048..004c  iget-boolean  v1, v0, LX/F2D;->A0U:Z
+    004c..0050  move/from16  v26, v1
+    0050..0054  iget-boolean  v1, v0, LX/F2D;->A0W:Z
+    0054..0058  move/from16  v25, v1
+    0058..005c  iget-boolean  v1, v0, LX/F2D;->A0T:Z
+    005c..0060  move/from16  v24, v1
+    0060..0064  iget-boolean  v1, v0, LX/F2D;->A0X:Z
+    0064..0068  move/from16  v23, v1
+    0068..006c  iget  v1, v0, LX/F2D;->A00:I
+    006c..0070  move/from16  v22, v1
+    0070..0074  iget-object  v1, v0, LX/F2D;->A0P:Ljava/lang/String;
+    0074..0078  move-object/from16  v30, v1
+    0078..007c  iget-object  v1, v0, LX/F2D;->A0L:Ljava/lang/String;
+    007c..0080  move-object/from16  v31, v1
+    0080..0084  iget-object  v1, v0, LX/F2D;->A0R:Ljava/lang/String;
+    0084..0088  move-object/from16  v21, v1
+    0088..008c  iget-object  v1, v0, LX/F2D;->A0M:Ljava/lang/String;
+    008c..0090  move-object/from16  v20, v1
+    0090..0094  iget-object  v1, v0, LX/F2D;->A0J:Ljava/lang/String;
+    0094..0098  move-object/from16  v18, v1
+    0098..009c  iget-object  v1, v0, LX/F2D;->A08:Lcom/whatsapp/infra/core/jid/UserJid;
+    009c..00a0  move-object/from16  v19, v1
+    00a0..00a4  iget-boolean  v1, v0, LX/F2D;->A02:Z
+    00a4..00a8  move/from16  v17, v1
+    00a8..00ac  iget-boolean  v15, v0, LX/F2D;->A01:Z
+    00ac..00b0  iget  v14, v0, LX/F2D;->A04:I
+    00b0..00b4  iget-object  v13, v0, LX/F2D;->A07:Lcom/whatsapp/infra/core/jid/Jid;
+    00b4..00b8  iget-object  v12, v0, LX/F2D;->A0I:Ljava/lang/Integer;
+    00b8..00bc  iget-object  v11, v0, LX/F2D;->A0S:Ljava/lang/String;
+    00bc..00c0  iget-object  v10, v0, LX/F2D;->A0O:Ljava/lang/String;
+    00c0..00c4  iget-object  v9, v0, LX/F2D;->A0Q:Ljava/lang/String;
+    00c4..00c8  iget-boolean  v8, v0, LX/F2D;->A0V:Z
+    00c8..00cc  iget-object  v7, v0, LX/F2D;->A0K:Ljava/lang/String;
+    00cc..00d0  iget-object  v6, v0, LX/F2D;->A0N:Ljava/lang/String;
+    00d0..00d4  iget-object  v3, v0, LX/F2D;->A0C:LX/F1A;
+    00d4..00d8  iget-object  v2, v0, LX/F2D;->A09:Lcom/whatsapp/infra/core/jid/UserJid;
+    00d8..00dc  iget-object  v1, v0, LX/F2D;->A0D:LX/F1A;
+    00dc..00e0  iget  v0, v0, LX/F2D;->A03:I
+    00e0..00e4  new-instance  v16, LX/F2D;
+    00e4..00e8  move-object/from16  v32, v21
+    00e8..00ec  move-object/from16  v33, v20
+    00ec..00f0  move-object/from16  v34, v18
+    00f0..00f4  move-object/from16  v35, v11
+    00f4..00f8  move-object/from16  v36, v10
+    00f8..00fc  move-object/from16  v37, v9
+    00fc..0100  move-object/from16  v38, v7
+    0100..0104  move-object/from16  v39, v6
+    0104..0108  move/from16  v40, v22
+    0108..010c  move/from16  v41, v14
+    010c..0110  move/from16  v42, v0
+    0110..0114  move-wide/from16  v43, v4
+    0114..0118  move/from16  v45, v26
+    0118..011c  move/from16  v46, v25
+    011c..0120  move/from16  v47, v24
+    0120..0124  move/from16  v48, v23
+    0124..0128  move/from16  v49, v17
+    0128..012c  move/from16  v50, v15
+    012c..0130  move/from16  v51, v8
+    0130..0134  move-object/from16  v17, v27
+    0134..0138  move-object/from16  v18, v13
+    0138..013c  move-object/from16  v20, v2
+    013c..0140  move-object/from16  v21, v29
+    0140..0144  move-object/from16  v22, v28
+    0144..0148  move-object/from16  v23, v3
+    0148..014c  move-object/from16  v24, v1
+    014c..0150  move-object/from16  v25, v52
+    0150..0154  move-object/from16  v26, v53
+    0154..0158  move-object/from16  v27, v55
+    0158..015c  move-object/from16  v28, v54
+    015c..0160  move-object/from16  v29, v12
+    0160..0166  invoke-direct/range  {v16..v51}, LX/F2D;-><init>(LX/0DY;Lcom/whatsapp/infra/core/jid/Jid;Lcom/whatsapp/infra/core/jid/UserJid;Lcom/whatsapp/infra/core/jid/UserJid;LX/1dW;LX/1dW;LX/F1A;LX/F1A;LX/Cgo;LX/DiB;LX/DiW;LX/DiW;Ljava/lang/Integer;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;IIIJZZZZZZZ)V
+    0166..0168  return-object  v16
+.end method
