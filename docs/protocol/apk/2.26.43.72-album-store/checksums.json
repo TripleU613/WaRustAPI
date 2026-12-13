@@ -1,0 +1,26 @@
+{
+  "album-null.txt": {
+    "bytes": 934,
+    "sha256": "3e7b735accd93e7fa3f222071db008c744e6bf9444c493ca380e7e41e8b616f3"
+  },
+  "album-write.txt": {
+    "bytes": 3587,
+    "sha256": "3fe5e7760b473ca81a784d315e5e525d4c9d1ff17fae19ba64833e277f2a7cb4"
+  },
+  "inventory.json": {
+    "bytes": 2741,
+    "sha256": "362fcbfe5a062331bf8c4ee4c0eb6b616ee57b7a34d020c1a8b631aa9740a13a"
+  },
+  "manifest.json": {
+    "bytes": 1000,
+    "sha256": "af9eafff8b7060c2d4513d4adb98ec0d35c98c8b86dcf2b4ab47a31ae8fd25ef"
+  },
+  "targets.json": {
+    "bytes": 557,
+    "sha256": "82ca5db01727fcd1e7a09498fc74b6c0195754ddc2ff9e6768b04a8ed7580221"
+  },
+  "tokens.json": {
+    "bytes": 23020,
+    "sha256": "eb23b56ce46354e68e6c09f38d69e568e8c3a7c012bc02450e15454531cb002a"
+  }
+}

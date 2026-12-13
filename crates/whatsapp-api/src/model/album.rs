@@ -1,6 +1,6 @@
 //! Android 2.26.43.72 loaded album assembly. See docs/protocol/album-links.md.
 mod state;
-pub use state::{AlbumRow, AlbumState};
+pub use state::{AlbumRow, AlbumState, StoredAlbum};
 
 use super::message::{Album, MediaKind, Message, MessageContent, MessageKey};
 use std::collections::HashSet;

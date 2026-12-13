@@ -1,3 +1,5 @@
+**Stored album counts (2026-12-12, offline).** Android album rows round-trip nullable expectations and observed counts in memory. [Evidence](docs/protocol/album-links.md#stored-album-counts)
+
 **Album counters (2026-12-12, offline).** The library models Android insert and removal callbacks separately from idempotent loaded-view deletions. [Evidence](docs/protocol/album-links.md#album-counter-callbacks).
 
 **Late album headers (2026-12-12, offline).** Journal views can reconcile pending media with a later header without changing original events or selectors. [Evidence](docs/protocol/album-links.md#late-headers-in-a-local-journal).

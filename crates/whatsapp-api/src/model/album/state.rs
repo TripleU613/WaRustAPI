@@ -80,8 +80,86 @@ impl AlbumState {
     }
 }
 
+/// Android message_album columns, distinct from individual child rows.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct StoredAlbum {
+    /// Parent 18U.A0k.
+    pub message_row_id: i64,
+    /// 18i.A00.
+    pub image_count: i64,
+    /// 18i.A01.
+    pub video_count: i64,
+    /// 18i.A02.
+    pub expected_image_count: Option<i32>,
+    /// 18i.A03.
+    pub expected_video_count: Option<i32>,
+}
+
+impl AlbumState {
+    /// Project 1fu.A00 ContentValues. Keep the wire uint32 bits in Java Integer.
+    pub fn stored_row(&self, message_row_id: i64, header: &super::Album) -> StoredAlbum {
+        StoredAlbum {
+            message_row_id,
+            image_count: self.images,
+            video_count: self.videos,
+            expected_image_count: header.expected_images.map(u32::cast_signed),
+            expected_video_count: header.expected_videos.map(u32::cast_signed),
+        }
+    }
+
+    /// Apply 1fu.A01 for the requested parent. A missed lookup is a no-op.
+    pub fn restore_row(
+        &mut self,
+        message_row_id: i64,
+        header: &mut super::Album,
+        row: Option<StoredAlbum>,
+    ) -> bool {
+        let Some(row) = row.filter(|r| r.message_row_id == message_row_id) else {
+            return false;
+        };
+        self.images = row.image_count;
+        self.videos = row.video_count;
+        // 0MQ.A03 preserves NULL. Java getInt returns the signed word.
+        header.expected_images = row.expected_image_count.map(i32::cast_unsigned);
+        header.expected_videos = row.expected_video_count.map(i32::cast_unsigned);
+        true
+    }
+}
+
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn store_round_trip_changes_only_matching_count_columns() {
+        let mut header = super::super::Album {
+            caption: Some("caption".into()),
+            expected_images: Some(u32::MAX),
+            expected_videos: None,
+        };
+        let mut s = AlbumState {
+            images: i64::MAX,
+            videos: -1,
+            flags: 15,
+            loaded: Some(vec![row(2, 4)]),
+        };
+        let saved = s.stored_row(7, &header);
+        assert_eq!(saved.expected_image_count, Some(-1));
+        assert_eq!(saved.expected_video_count, None);
+        let original = s.clone();
+        s.images = 0;
+        s.videos = 1;
+        header.expected_images = None;
+        header.expected_videos = Some(0);
+        let before = s.stored_row(8, &header);
+        assert_eq!(before.expected_video_count, Some(0));
+        assert!(!s.restore_row(8, &mut header, Some(saved)));
+        assert!(!s.restore_row(7, &mut header, None));
+        assert_eq!(s.stored_row(8, &header), before);
+        assert!(s.restore_row(7, &mut header, Some(saved)));
+        assert_eq!(s, original);
+        assert_eq!(header.caption.as_deref(), Some("caption"));
+        assert_eq!(s.stored_row(7, &header), saved);
+    }
+
     use super::*;
     fn row(row_id: i64, sort_id: i64) -> AlbumRow {
         AlbumRow { row_id, sort_id }

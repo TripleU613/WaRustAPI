@@ -1,0 +1,57 @@
+# APK-derived structural disassembly: LX/1fu;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A00(VL) flags=0x11 registers=8
+  # full signature: LX/1fu;->A00(LX/18i;)V
+  0000..0002 op=12 const/4 v0, #0x0
+  0002..0008 op=71 invoke-static {v7, v0}, LX/00l;->A09(Ljava/lang/Object;I)V
+  0008..000c op=54 iget-object v0, v6, LX/1fu;->A00:LX/0Gs;
+  000c..0012 op=6e invoke-virtual {v0}, LX/0Gs;->A08()LX/0aq;
+  0012..0014 op=0c move-result-object v5
+  0014..0016 op=12 const/4 v0, #0x3
+  0016..001a op=22 new-instance v4, Landroid/content/ContentValues;
+  001a..0020 op=70 invoke-direct {v4, v0}, Landroid/content/ContentValues;-><init>(I)V
+  0020..0024 op=53 iget-wide v0, v7, LX/18U;->A0k:J
+  0024..002a op=71 invoke-static {v0, v1}, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
+  002a..002c op=0c move-result-object v1
+  002c..0030 op=1a const-string v0, "message_row_id"
+  0030..0036 op=6e invoke-virtual {v4, v0, v1}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/Long;)V
+  0036..003a op=53 iget-wide v0, v7, LX/18i;->A00:J
+  003a..0040 op=71 invoke-static {v0, v1}, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
+  0040..0042 op=0c move-result-object v1
+  0042..0046 op=1a const-string v0, "image_count"
+  0046..004c op=6e invoke-virtual {v4, v0, v1}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/Long;)V
+  004c..0050 op=53 iget-wide v0, v7, LX/18i;->A01:J
+  0050..0056 op=71 invoke-static {v0, v1}, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
+  0056..0058 op=0c move-result-object v1
+  0058..005c op=1a const-string v0, "video_count"
+  005c..0062 op=6e invoke-virtual {v4, v0, v1}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/Long;)V
+  0062..0066 op=1a const-string v1, "expected_image_count"
+  0066..006a op=54 iget-object v0, v7, LX/18i;->A02:Ljava/lang/Integer;
+  006a..0070 op=6e invoke-virtual {v4, v1, v0}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/Integer;)V
+  0070..0074 op=1a const-string v1, "expected_video_count"
+  0074..0078 op=54 iget-object v0, v7, LX/18i;->A03:Ljava/lang/Integer;
+  0078..007e op=6e invoke-virtual {v4, v1, v0}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/Integer;)V
+  007e..0082 op=54 iget-object v3, v5, LX/0aq;->A02:LX/0KU;
+  0082..0086 op=1a const-string v2, "message_album"
+  0086..008a op=1a const-string v1, "AlbumMessageStore/insertOrUpdateMessageAlbum"
+  008a..008c op=12 const/4 v0, #0x5
+  008c..0092 op=6e invoke-virtual {v3, v2, v1, v4, v0}, LX/0KU;->A09(Ljava/lang/String;Ljava/lang/String;Landroid/content/ContentValues;I)J
+  0092..0094 op=0b move-result-wide v3
+  0094..0098 op=16 const-wide/16 v1, #0xffff (-1)
+  0098..009c op=31 cmp-long v0, v3, v1
+  009c..00a0 op=38 if-eqz v0, +0x6
+  00a0..00a6 op=6e invoke-virtual {v5}, LX/0aq;->close()V
+  00a6..00a8 op=0e return-void
+  00a8..00ac op=1a const-string v1, "AlbumMessageStore/insertOrUpdateMessageAlbum the row was not updated"
+  00ac..00b0 op=22 new-instance v0, Landroid/database/SQLException;
+  00b0..00b6 op=70 invoke-direct {v0, v1}, Landroid/database/SQLException;-><init>(Ljava/lang/String;)V
+  00b6..00b8 op=27 throw v0
+  00b8..00ba op=0d move-exception v1
+  00ba..00bc op=27 throw v1
+  00bc..00be op=0d move-exception v0
+  00be..00c4 op=71 invoke-static {v5, v1}, LX/08N;->A00(Ljava/io/Closeable;Ljava/lang/Throwable;)V
+  00c4..00c6 op=27 throw v0
+.end method

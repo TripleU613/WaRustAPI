@@ -1,0 +1,24 @@
+{
+  "album-null": {
+    "class": "LX/0MQ;",
+    "file": "album-null.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A03",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/album/state.rs"
+    ]
+  },
+  "album-write": {
+    "class": "LX/1fu;",
+    "file": "album-write.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A00",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/album/state.rs"
+    ]
+  }
+}

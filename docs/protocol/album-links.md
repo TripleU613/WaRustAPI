@@ -121,3 +121,18 @@ is whether a type was supplied. The return value cannot prove removal.
 local rows and flags. AlbumView.remove_member instead handles scoped journal
 keys idempotently, changing only the borrowed view. Neither rewrites the
 sender declarations. **Unknown.** Live property values and callback timing.
+
+## Stored album counts
+
+**Confirmed, Android 2.26.43.72.** [1fu.A00](apk/2.26.43.72-album-store/album-write.txt)
+0020..007e writes the parent row ID, two Long counters and two nullable
+Integer expectations to message_album. The call at 008c uses mode 5 and
+throws on result -1. [1fu.A01](apk/2.26.43.72-album-counts/load.txt)
+0018..00a6 filters on the parent row ID and skips assignments on a miss.
+[0MQ.A03](apk/2.26.43.72-album-store/album-null.txt) checks isNull before
+getInt, preserving explicit zero. No caption, flags or list are assigned.
+
+**Offline implementation.** StoredAlbum models these five columns in memory.
+The Rust header keeps unsigned wire words, so Java signed words round-trip
+bit for bit. **Unknown.** Whether live albums ever contain high-bit counts.
+Database execution and failure handling remain outside these conversions.

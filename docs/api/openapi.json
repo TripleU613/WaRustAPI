@@ -1764,6 +1764,20 @@
       "description": "Remove a matching loaded member once by scoped key. Preserve sender expectations and stored events."
     },
     {
+      "symbol": "whatsapp_api::model::album::AlbumState::restore_row",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Apply matching message_album counts to supplied state and header. Missing and mismatched rows leave both unchanged."
+    },
+    {
+      "symbol": "whatsapp_api::model::album::AlbumState::stored_row",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Project Android message_album columns from the parent row ID, observed counts and nullable expectations."
+    },
+    {
       "symbol": "whatsapp_api::model::album::AlbumState::remove",
       "x-cli": null,
       "x-transport": ["library"],
