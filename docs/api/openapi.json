@@ -1999,14 +1999,14 @@
       "x-cli": null,
       "x-transport": ["library"],
       "x-live": false,
-      "description": "Read a retained plain or extended direct or incoming group poll and personal quiz feedback together. Returns ordered rows with id, votes, progress and optional feedback. Before any resolved ballot, visible options show local zero counts and zero progress. PollResults::read still requires a recorded tally. Unsupported parents, stale creations, ambiguous labels or unresolved quiz feedback return None."
+      "description": "Read a retained plain or extended direct or incoming group poll and personal quiz feedback together. Returns ordered rows with id, votes, progress, optional checked (personal selection) and optional feedback. A resolved withdrawal leaves every row unchecked. Unknown personal membership leaves checked absent on regular polls without suppressing observed counts. Before any resolved ballot, visible options show local zero counts and zero progress. PollResults::read still requires a recorded tally. Unsupported parents, stale creations, ambiguous labels or unresolved quiz feedback return None."
     },
     {
       "symbol": "whatsapp_api::store::poll::PollDisplayRow::bind",
       "x-cli": null,
       "x-transport": ["library"],
       "x-live": false,
-      "description": "Bind supplied ordered option IDs and signed counts with optional QuizFeedback and NewsletterViewer (role and a0q, the deleted flag). Only undeleted admin and owner roles retain the newsletter quiz count exception. Hidden newsletter quiz counts return absent votes and zero progress. Empty rows, duplicate IDs or inconsistent feedback return None. No network or storage access."
+      "description": "Bind supplied ordered option IDs and signed counts with optional QuizFeedback and NewsletterViewer (role and a0q, the deleted flag). Only undeleted admin and owner roles retain the newsletter quiz count exception. The optional checked flag follows the supplied quiz feedback and is absent without it. Hidden newsletter quiz counts return absent votes and zero progress. Empty rows, duplicate IDs or inconsistent feedback return None. No network or storage access."
     },
     {
       "symbol": "whatsapp_api::store::poll::PollResults::read",

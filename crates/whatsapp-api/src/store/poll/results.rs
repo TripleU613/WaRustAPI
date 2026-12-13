@@ -46,14 +46,21 @@ impl PollResults {
     /// Read an observed tally for a retained Android poll. Missing ballots,
     /// ambiguous rows and unsupported parents return None.
     pub fn read(tx: &ReadTx<'_>, expected: &EventEnvelope) -> Result<Option<Self>> {
-        Self::load(tx, expected, false)
+        Ok(Self::load(tx, expected, false)?.map(|(results, _)| results))
     }
 
-    pub(super) fn for_display(tx: &ReadTx<'_>, expected: &EventEnvelope) -> Result<Option<Self>> {
+    pub(super) fn for_display(
+        tx: &ReadTx<'_>,
+        expected: &EventEnvelope,
+    ) -> Result<Option<(Self, PollCheckpoint)>> {
         Self::load(tx, expected, true)
     }
 
-    fn load(tx: &ReadTx<'_>, expected: &EventEnvelope, display: bool) -> Result<Option<Self>> {
+    fn load(
+        tx: &ReadTx<'_>,
+        expected: &EventEnvelope,
+        display: bool,
+    ) -> Result<Option<(Self, PollCheckpoint)>> {
         let Some(saved) = retained(tx, expected)? else {
             return Ok(None);
         };
@@ -85,7 +92,7 @@ impl PollResults {
             None if display => (0, BTreeMap::new()),
             None => return Ok(None),
         };
-        Ok(Self::project(&checkpoint, voters, counts))
+        Ok(Self::project(&checkpoint, voters, counts).map(|results| (results, checkpoint)))
     }
 
     fn project(

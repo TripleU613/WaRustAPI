@@ -1308,6 +1308,12 @@ mod tests {
         assert_eq!(selection.tap(replacement, 0, None), PollTap::Withdraw);
         assert_eq!(selection.tap(1, 0, None), PollTap::Propose(vec![1]));
         assert_eq!(selection.checked(), [replacement]);
+        let rows = db
+            .read(|tx| crate::store::poll::PollDisplayRow::read(tx, &header))
+            .unwrap()
+            .unwrap();
+        assert_eq!(rows[2].id, replacement);
+        assert_eq!(rows[2].checked, Some(true));
         assert_eq!(results.voters, 2);
         assert_eq!(
             results

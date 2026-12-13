@@ -16,6 +16,9 @@ pub struct PollDisplayRow {
     pub votes: Option<i32>,
     /// Hidden count bars are reset to zero.
     pub progress: u8,
+    /// Whether this account selected the row. None when personal
+    /// membership is unresolved or no personal selection was supplied.
+    pub checked: Option<bool>,
     /// None for a regular poll.
     pub feedback: Option<QuizChoice>,
 }
@@ -62,6 +65,12 @@ impl PollDisplayRow {
                         id,
                         votes: (!hide).then_some(count.max(0)),
                         progress: if hide { 0 } else { progress(count, peak) },
+                        checked: feedback.map(|choice| {
+                            matches!(
+                                choice,
+                                QuizChoice::SelectedCorrect | QuizChoice::SelectedIncorrect
+                            )
+                        }),
                         feedback,
                     }
                 })
@@ -73,26 +82,53 @@ impl PollDisplayRow {
     /// choices in the same transaction. Until a ballot is recorded, visible
     /// options show local zeros. Newsletter ingestion is separate.
     pub fn read(tx: &ReadTx<'_>, expected: &EventEnvelope) -> Result<Option<Vec<Self>>> {
-        let Some(results) = PollResults::for_display(tx, expected)? else {
+        let Some((results, checkpoint)) = PollResults::for_display(tx, expected)? else {
             return Ok(None);
         };
         let SyncEvent::NewMessage(m) = &expected.event else {
             return Ok(None);
         };
-        let feedback = if matches!(&m.content,MessageContent::AndroidPoll{poll,..} if poll.quiz) {
-            let Some(answers) = QuizFeedback::read(tx, expected)? else {
-                return Ok(None);
-            };
-            Some(answers)
-        } else {
-            None
+        // Dpl.A0H 0042..0052 reads the personal ballot once, before
+        // testing option IDs at 01e6..020a for both quizzes and polls.
+        let personal = super::ballots::quiz::personal(tx, &m.key)?;
+        let feedback = match &m.content {
+            MessageContent::AndroidPoll { poll, .. } if poll.quiz => {
+                if poll.allow_add_option == Some(true) {
+                    return Ok(None);
+                }
+                let Some(answers) = personal
+                    .as_ref()
+                    .and_then(|selected| super::ballots::quiz::feedback(poll, selected))
+                else {
+                    return Ok(None);
+                };
+                Some(answers)
+            }
+            _ => None,
         };
         let counts = results
             .rows
             .iter()
             .map(|r| (r.id, r.votes as i32))
             .collect::<Vec<_>>();
-        Ok(Self::bind(&counts, feedback.as_ref(), None))
+        let Some(mut rows) = Self::bind(&counts, feedback.as_ref(), None) else {
+            return Ok(None);
+        };
+        if feedback.is_none()
+            && let Some(mut selected) = personal
+        {
+            // The tally projection already checked exact label uniqueness.
+            // Never expose a partial selection if a chosen label went missing.
+            for (row, option) in rows.iter_mut().zip(checkpoint.loaded_rows(None).0) {
+                row.checked = option.name.as_ref().map(|name| selected.remove(name));
+            }
+            if !selected.is_empty() {
+                for row in &mut rows {
+                    row.checked = None;
+                }
+            }
+        }
+        Ok(Some(rows))
     }
 }
 
@@ -124,6 +160,10 @@ fn newsletter_quiz_count_visibility() {
     };
     for role in [Guest, Subscribed, Admin, Owner] {
         let rows = bind(role, false, Some(&hidden));
+        assert!(rows.iter().all(|r| r.checked == Some(false)));
+        let answered = bind(role, false, Some(&revealed));
+        assert_eq!(answered[0].checked, Some(true));
+        assert_eq!(answered[1].checked, Some(false));
         if matches!(role, Guest | Subscribed) {
             assert!(rows.iter().all(|r| r.votes.is_none() && r.progress == 0));
         } else {
@@ -149,6 +189,7 @@ fn newsletter_quiz_count_visibility() {
     assert!(PollDisplayRow::bind(&[(1, 3)], Some(&hidden), None).is_none());
     assert!(PollDisplayRow::bind(&[(1, 3), (1, 4)], None, None).is_none());
     let rows = PollDisplayRow::bind(&[(1, -2), (2, 4)], None, None).unwrap();
+    assert_eq!(rows[0].checked, None);
     assert_eq!(rows[0].votes, Some(0));
     assert_eq!(rows[0].progress, 0);
 }

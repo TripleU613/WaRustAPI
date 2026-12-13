@@ -226,7 +226,7 @@ mod pending;
 pub(crate) use pending::{reconcile, record};
 mod notice;
 pub use notice::{PollAgent, PollNotice, PollNoticeContext};
-mod quiz;
+pub(super) mod quiz;
 pub use quiz::{QuizChoice, QuizFeedback};
 mod selection;
 pub use selection::{PollSelection, PollTap};

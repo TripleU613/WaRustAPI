@@ -75,7 +75,7 @@ impl QuizFeedback {
     }
 }
 
-pub(super) fn personal(
+pub(in crate::store::poll) fn personal(
     tx: &ReadTx<'_>,
     parent: &MessageKey,
 ) -> Result<Option<std::collections::BTreeSet<String>>> {
@@ -151,7 +151,7 @@ fn group_ballots(tx: &ReadTx<'_>, parent: &MessageKey) -> Result<Option<Vec<Ball
     Ok(known.then_some(own))
 }
 
-fn feedback(
+pub(in crate::store::poll) fn feedback(
     poll: &AndroidPoll,
     selected: &std::collections::BTreeSet<String>,
 ) -> Option<QuizFeedback> {
@@ -322,6 +322,7 @@ mod tests {
                         assert_eq!(row.votes, Some(0));
                         assert_eq!(row.progress, 0);
                         assert_eq!(row.feedback, feedback);
+                        assert_eq!(row.checked, Some(false));
                     }
                     assert!(crate::store::poll::PollResults::read(tx, parent)?.is_none());
                     Ok(())
@@ -357,7 +358,33 @@ mod tests {
                 .unwrap()
                 .unwrap();
             assert_eq!(rows[1].votes, Some(1));
+            assert_eq!(rows[0].checked, Some(false));
+            assert_eq!(rows[1].checked, Some(true));
             assert!(rows[1].feedback.is_none());
+            if group {
+                db.write(|tx| tx.delete(Table::Checkpoints, b"login-identity"))
+                    .unwrap();
+                let rows = db
+                    .read(|tx| PollDisplayRow::read(tx, &header))
+                    .unwrap()
+                    .unwrap();
+                assert_eq!(rows[1].votes, Some(1));
+                assert!(rows.iter().all(|row| row.checked.is_none()));
+                assert!(
+                    db.read(|tx| PollDisplayRow::read(tx, &saved))
+                        .unwrap()
+                        .is_none()
+                );
+                db.write(|tx| {
+                    tx.put_json(
+                        Table::Checkpoints,
+                        b"login-identity",
+                        1,
+                        &serde_json::json!({"pn":me.to_string()}),
+                    )
+                })
+                .unwrap();
+            }
             db.append_event(SyncEvent::MessageDeleted(target_key))
                 .unwrap();
             assert!(draft(1).is_none());
@@ -391,6 +418,8 @@ mod tests {
             );
             let shown = display(&db);
             assert_eq!(shown[0].feedback, Some(SelectedIncorrect));
+            assert_eq!(shown[0].checked, Some(true));
+            assert_eq!(shown[1].checked, Some(false));
             assert_eq!(shown[1].progress, 100);
             let answer = read(&db).unwrap();
             assert_eq!(
@@ -418,6 +447,7 @@ mod tests {
                 assert!(read(&db).is_none());
             }
             vote(&db, true, 4, None);
+            assert!(display(&db).iter().all(|row| row.checked == Some(false)));
             assert_eq!(read(&db).unwrap().choices, [Hidden; 3]);
             db.append_event(SyncEvent::MessageDeleted(key.clone()))
                 .unwrap();

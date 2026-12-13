@@ -401,3 +401,26 @@ from an observed withdrawal. Neither read records a ballot.
 **Offline tested.** Direct and group fixtures cover initial row order,
 zero votes, zero progress, hidden quiz answers, the first vote and deletion.
 **Unknown.** Local zeros cannot establish whether any remote votes exist.
+
+## Personal checks on display rows
+
+**Confirmed in Android 2.26.43.72.** [Dpl.A0H](apk/2.26.43.72-quiz-feedback/bind.txt)
+reads [F3D.A02](apk/2.26.43.72-quiz-feedback/own.txt) at 0042..0052.
+Before testing the quiz kind, it checks F1C.A01 membership in the personal
+ID list at 01e6..020a. That boolean in v26 reaches DpU.A09 at 027e.
+At 0290 it also selects the quiz feedback branch. Counts alone cannot
+determine whether this account selected an option.
+
+**Inferred Rust mapping.** PollDisplayRow::read joins the personal ballot
+and counts in the same snapshot using the same validated option order.
+An empty personal ballot yields checked = Some(false) throughout.
+For a regular group poll with unresolved account identity, counts remain
+available and checked is None. A quiz requires resolved personal feedback.
+PollDisplayRow::bind has no ballot input and can derive checked only from
+supplied quiz states.
+
+**Offline tested.** Direct and group reads cover initial choices, a vote,
+identity loss, restored quiz feedback after reopening and withdrawal.
+An accepted replacement option follows the reconciled personal selection.
+**Unknown.** Handset rendering and the freshness of remote ballots remain
+unverified.
