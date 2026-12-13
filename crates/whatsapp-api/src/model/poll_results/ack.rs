@@ -101,7 +101,7 @@ pub enum PollChildVisibility {
     Unchanged,
     /// No linked row or the message update could not match a row.
     Missing,
-    /// Android delegates displacement to 0wZ.A0X with reason 16.
+    /// The supplied displaced message was removed and matching preview slots invalidated.
     LegacyDisplacement,
     /// Mode 100 was written in both supplied views.
     Hidden {
@@ -125,6 +125,43 @@ impl PollMessageViews {
 }
 
 impl PollOptionSnapshot<'_> {
+    /// As acknowledge_with_views, additionally refill any invalidated legacy
+    /// preview slots using this chat's pre-deletion available rows. The third
+    /// result carries the newly applied row/sort pairs for changed slots only.
+    pub fn acknowledge_with_preview(
+        &mut self,
+        proposal: &PollAddition,
+        ack: PollOptionAck,
+        limit: usize,
+        views: &mut PollMessageViews,
+        displacement_property: i32,
+        query: crate::model::preview::PreviewQuery<'_>,
+    ) -> (
+        PollAckResult,
+        PollChildVisibility,
+        [Option<crate::model::preview::PreviewPointer>; 2],
+    ) {
+        let before = views.preview;
+        let (result, effect) =
+            self.acknowledge_with_views(proposal, ack, limit, views, displacement_property);
+        let mut updates = [None; 2];
+        if effect == PollChildVisibility::LegacyDisplacement
+            && let Some(deleted) = before
+                .iter()
+                .zip(views.preview)
+                .find_map(|(&old, new)| old.filter(|_| new.is_none()))
+        {
+            let replacements = query.after_delete(deleted);
+            for (i, old) in before.into_iter().enumerate() {
+                if old == Some(deleted) {
+                    views.preview[i] = Some(replacements[i].id);
+                    updates[i] = Some(replacements[i]);
+                }
+            }
+        }
+        (result, effect, updates)
+    }
+
     /// Apply an acknowledgement including rejection cleanup. Supply the
     /// Android 1xJ.A00 property 0x9416 for previously accepted children.
     /// Rejected pending children always use the view-mode write.
@@ -157,6 +194,14 @@ impl PollOptionSnapshot<'_> {
                         if displacement_property >= 1 {
                             views.hide(id)
                         } else {
+                            // FZp.A02 -> 0wZ.A0X reason 16 -> 3fo.invoke case 3.
+                            views.persisted.remove(&id);
+                            views.cached.remove(&id);
+                            for slot in &mut views.preview {
+                                if *slot == Some(id) {
+                                    *slot = None;
+                                }
+                            }
                             PollChildVisibility::LegacyDisplacement
                         }
                     }
@@ -436,7 +481,7 @@ mod tests {
                         LegacyDisplacement
                     }
                 );
-                assert_eq!(v.persisted[&41], Some(if property >= 1 { 100 } else { 3 }));
+                assert_eq!(v.persisted.get(&41), (property >= 1).then_some(&Some(100)));
                 assert_eq!(v.persisted[&42], None);
                 assert_eq!(
                     s.acknowledge_with_views(&p, a, 1, &mut v, property),
@@ -444,6 +489,54 @@ mod tests {
                 );
                 assert_eq!(format!("{v:?}"), "PollMessageViews([redacted])");
             }
+        }
+    }
+
+    #[test]
+    fn legacy_displacement_replaces_only_affected_slots_once() {
+        use crate::model::preview::{PreviewPointer, PreviewQuery, PreviewRow};
+        for old in [[Some(41), Some(41)], [Some(41), Some(99)], [None, Some(41)]] {
+            let (p, a, mut s) = fixture();
+            let mut views = PollMessageViews {
+                preview: old,
+                ..Default::default()
+            };
+            views.persisted.insert(41, Some(3));
+            views.persisted.insert(42, None);
+            views.cached.insert(41, 3);
+            let rows = [
+                PreviewRow {
+                    id: 41,
+                    sort: 999,
+                    ..Default::default()
+                },
+                PreviewRow {
+                    id: 42,
+                    sort: 12,
+                    ..Default::default()
+                },
+            ];
+            let q = PreviewQuery {
+                rows: &rows,
+                now: 0,
+                extended: true,
+                mode_nine_fallback: false,
+            };
+            let (_, effect, updates) = s.acknowledge_with_preview(&p, a, 1, &mut views, 0, q);
+            assert_eq!(effect, PollChildVisibility::LegacyDisplacement);
+            assert_eq!(
+                updates,
+                old.map(|x| (x == Some(41)).then_some(PreviewPointer { id: 42, sort: 12 }))
+            );
+            assert!(!views.persisted.contains_key(&41) && !views.cached.contains_key(&41));
+            assert_eq!(
+                views.preview,
+                old.map(|x| if x == Some(41) { Some(42) } else { x })
+            );
+            assert_eq!(
+                s.acknowledge_with_preview(&p, a, 1, &mut views, 0, q),
+                (AlreadyResolved, PollChildVisibility::Unchanged, [None; 2])
+            );
         }
     }
 

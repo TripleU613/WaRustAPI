@@ -116,5 +116,34 @@ to 0wZ.A0X with 16 and false. [Ecv.A00](apk/2.26.43.72-poll-rejection/chat-updat
 
 **Offline implementation.** PollOptionSnapshot.acknowledge_with_views uses
 supplied per-chat rows and reports preview work without dispatch. A missing
-message leaves the cache untouched. Legacy displacement is reported only.
+message leaves the cache untouched. Legacy displacement follows the local deletion path below.
 **Unknown.** Live property values, persistence and notification delivery.
+
+## Legacy message removal and chat preview
+
+**Confirmed, Android 2.26.43.72.** FZp.A02 property below one calls
+[0wZ.A0X](apk/2.26.43.72-message-preview/legacy-delete.txt) with reason 16.
+[0wZ.A0Y](apk/2.26.43.72-message-preview/delete-main.txt) checks the positive
+[0a2.A00](apk/2.26.43.72-message-preview/delete-subsystem.txt) result before
+refreshing the chat. [3fo.invoke](apk/2.26.43.72-message-preview/delete-row.txt)
+case 3 at 0c68..0c8a deletes message by row ID. A0Y 006c..00fe checks
+both old pointers against that ID and [0at.A0Z](apk/2.26.43.72-message-preview/preview-assign.txt)
+0032..0052 updates each matched slot.
+
+[0x9.A03](apk/2.26.43.72-preview-fallback/preview-chat.txt) selects whether
+[0hW.A07](apk/2.26.43.72-message-preview/preview-id.txt) and
+[0hX.A0A](apk/2.26.43.72-message-preview/preview-sort.txt) exclude types
+87, 88, 100, 102, 138 and 142. All branches exclude 128 and expired unkept
+rows. Equality at expiry survives. The [base sort query](apk/2.26.43.72-message-preview/preview-sort-base.txt)
+alone omits the action 226 exclusion in the [base ID query](apk/2.26.43.72-message-preview/preview-id-base.txt).
+Empty results use ID 1 and minimum signed long sort ID.
+[0wZ.A08](apk/2.26.43.72-message-preview/preview-special.txt) gates a mode 9
+fallback for the first pointer. [0wZ.A01](apk/2.26.43.72-preview-fallback/preview-fallback.txt)
+limits the descending query to 100 before loaded-message eligibility checks.
+
+**Local model.** Removal from the supplied main-store snapshot invalidates
+matching pointers and evicts the cached mode. With supplied available rows
+the preview variant refills only invalidated pointers. Callers supply the
+chat branch, clock, mode 9 setting and fallback eligibility. Equal sort IDs
+preserve input order. **Unknown.** Native tie order, live database outcomes,
+observer side effects and cache lifetime.

@@ -1757,11 +1757,25 @@
   },
   "x-library-capabilities": [
     {
+      "symbol": "whatsapp_api::model::poll_results::PollOptionSnapshot::acknowledge_with_preview",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Apply acknowledgement cleanup and recompute invalidated legacy preview slots. Return decision, visibility effect and changed row and sort pointers. Operates on supplied snapshots only."
+    },
+    {
+      "symbol": "whatsapp_api::model::preview::PreviewQuery::after_delete",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Compute both Android preview pointers after a main-store deletion in supplied available rows. Independent message ID and sort queries use 1 and i64::MIN on empty results."
+    },
+    {
       "symbol": "whatsapp_api::model::poll_results::PollOptionSnapshot::acknowledge_with_views",
       "x-cli": null,
       "x-transport": ["library"],
       "x-live": false,
-      "description": "Reconcile an own acknowledgement including rejected pending rows and supplied PollMessageViews. Returns PollAckResult and Unchanged, Missing, LegacyDisplacement or Hidden with refresh_preview. Uses the supplied displacement property. No notification is sent."
+      "description": "Reconcile an own acknowledgement including rejected pending rows and supplied PollMessageViews. Returns PollAckResult and Unchanged, Missing, LegacyDisplacement or Hidden with refresh_preview. LegacyDisplacement removes the supplied old row and cache entry and invalidates matching preview slots. Uses the supplied displacement property. No notification is sent."
     },
     {
       "symbol": "whatsapp_api::model::poll_results::PollOptionSnapshot::acknowledge",

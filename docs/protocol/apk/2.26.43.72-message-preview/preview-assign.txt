@@ -1,0 +1,52 @@
+# APK-derived structural disassembly: LX/0at;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A0Z(VLLJJZZZ) flags=0x1 registers=16
+  # full signature: LX/0at;->A0Z(LX/0DY;LX/18U;JJZZZ)V
+  0000..0004 op=54 iget-object v0, v6, LX/0at;->A0A:LX/0Fy;
+  0004..000a op=6e invoke-virtual {v0, v7}, LX/0Fy;->A0G(LX/0DY;)LX/0i4;
+  000a..000c op=0c move-result-object v3
+  000c..0010 op=38 if-eqz v3, +0x4b
+  0010..0014 op=16 const-wide/16 v4, #0x1
+  0014..0018 op=31 cmp-long v0, v9, v4
+  0018..001c op=38 if-eqz v0, +0xb
+  001c..0020 op=39 if-nez v15, +0x9
+  0020..0024 op=38 if-eqz v8, +0x7
+  0024..0028 op=53 iget-wide v0, v8, LX/18U;->A0F:J
+  0028..002e op=6e invoke-virtual {v3, v0, v1}, LX/0i4;->A0e(J)V
+  002e..0032 op=38 if-eqz v13, +0x8
+  0032..0036 op=5a iput-wide v9, v3, LX/0i4;->A0a:J
+  0036..003a op=5a iput-wide v11, v3, LX/0i4;->A0b:J
+  003a..003e op=5b iput-object v8, v3, LX/0i4;->A0l:LX/18U;
+  003e..0042 op=38 if-eqz v14, +0x32
+  0042..0048 op=6e invoke-virtual {v3, v9, v10}, LX/0i4;->A0X(J)V
+  0048..004e op=6e invoke-virtual {v3, v11, v12}, LX/0i4;->A0Y(J)V
+  004e..0052 op=5b iput-object v8, v3, LX/0i4;->A0k:LX/18U;
+  0052..0056 op=38 if-eqz v8, +0x11
+  0056..005a op=54 iget-object v1, v8, LX/18U;->A0M:Ljava/lang/Integer;
+  005a..005e op=13 const/16 v0, #0x9
+  005e..0064 op=71 invoke-static {v0}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+  0064..0066 op=0c move-result-object v0
+  0066..006c op=71 invoke-static {v1, v0}, LX/0EQ;->A00(Ljava/lang/Object;Ljava/lang/Object;)Z
+  006c..006e op=0a move-result v0
+  006e..0070 op=12 const/4 v1, #0x1
+  0070..0074 op=39 if-nez v0, +0x3
+  0074..0076 op=12 const/4 v1, #0x0
+  0076..007a op=31 cmp-long v0, v9, v4
+  007a..007e op=39 if-nez v0, +0x4
+  007e..0082 op=19 const-wide/high16 v11, #0x8000000000000000
+  0082..0084 op=1d monitor-enter
+  0084..0088 op=39 if-nez v1, +0x8
+  0088..008c op=53 iget-wide v1, v3, LX/0i4;->A0Y:J
+  008c..0090 op=31 cmp-long v0, v1, v11
+  0090..0094 op=3d if-lez v0, +0x4
+  0094..0098 op=5a iput-wide v11, v3, LX/0i4;->A0Y:J
+  0098..009a op=1e monitor-exit
+  009a..009c op=0e return-void
+  009c..009e op=0d move-exception v0
+  009e..00a0 op=1e monitor-exit
+  00a0..00a2 op=27 throw v0
+  00a2..00a4 op=0e return-void
+.end method

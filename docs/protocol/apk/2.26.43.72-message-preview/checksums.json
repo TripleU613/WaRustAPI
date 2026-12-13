@@ -1,0 +1,58 @@
+{
+  "delete-main.txt": {
+    "bytes": 7811,
+    "sha256": "9929bff370f6097fc77dd1218287cb3d1685ce46c8ea2817c4d9c8b81ca048bd"
+  },
+  "delete-row.txt": {
+    "bytes": 55253,
+    "sha256": "2e40df8e7fcbfcf1688afc0cca86229be23ecb7d9f533dada9661eec499d48c6"
+  },
+  "delete-subsystem.txt": {
+    "bytes": 9112,
+    "sha256": "b98c20c3f7674b8e47aaa3c3a3a595344d9a326e901beb3bb3798875a3960b37"
+  },
+  "inventory.json": {
+    "bytes": 2741,
+    "sha256": "362fcbfe5a062331bf8c4ee4c0eb6b616ee57b7a34d020c1a8b631aa9740a13a"
+  },
+  "legacy-delete.txt": {
+    "bytes": 538,
+    "sha256": "fa0fc166820be6fe2eb4c3c6ce4a7d9a73e97aa2e28904057589904ad5ef7102"
+  },
+  "manifest.json": {
+    "bytes": 1000,
+    "sha256": "af9eafff8b7060c2d4513d4adb98ec0d35c98c8b86dcf2b4ab47a31ae8fd25ef"
+  },
+  "preview-assign.txt": {
+    "bytes": 2436,
+    "sha256": "8169842620c96615f2173383b9801047b39db1e2063b18aa83020a7147f94dbf"
+  },
+  "preview-id-base.txt": {
+    "bytes": 4590,
+    "sha256": "4e3af70f49b5d800d8b06ea818f8a5f402e3b6700c46627a2b93cc3427ec7f34"
+  },
+  "preview-id.txt": {
+    "bytes": 5014,
+    "sha256": "f1001cc77af1adaabf2d3c20ecace5a7c5df9c3b87edc7b789b8a347c4ff3561"
+  },
+  "preview-sort-base.txt": {
+    "bytes": 3608,
+    "sha256": "ade6da187a4377f0a812925ed4fd67b583cc86a4d656ff39b6060f11de932078"
+  },
+  "preview-sort.txt": {
+    "bytes": 4459,
+    "sha256": "4da2e5c0cf3870309ac9bf65d9bec87d465fa13566f61389e4734ebbf78fc041"
+  },
+  "preview-special.txt": {
+    "bytes": 1548,
+    "sha256": "7b674ca3821789203d47ca050774c786cc723ec4d9286cf402120db5822af412"
+  },
+  "targets.json": {
+    "bytes": 3382,
+    "sha256": "3abab8cf124ef1aad235ef1dd4e59d071fc4cd45bc49c497301495523d00b21c"
+  },
+  "tokens.json": {
+    "bytes": 23020,
+    "sha256": "eb23b56ce46354e68e6c09f38d69e568e8c3a7c012bc02450e15454531cb002a"
+  }
+}

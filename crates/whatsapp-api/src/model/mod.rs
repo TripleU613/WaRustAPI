@@ -17,6 +17,7 @@ pub mod menu;
 pub mod message;
 pub mod phone;
 pub mod poll_results;
+pub mod preview;
 pub mod progressive;
 pub mod receipt;
 pub mod send;

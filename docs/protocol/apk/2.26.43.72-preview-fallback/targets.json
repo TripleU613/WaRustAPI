@@ -1,0 +1,38 @@
+{
+  "preview-chat": {
+    "class": "LX/0x9;",
+    "file": "preview-chat.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A03",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/poll_results/ack.rs",
+      "crates/whatsapp-api/src/model/preview.rs"
+    ]
+  },
+  "preview-eligible": {
+    "class": "LX/DE7;",
+    "file": "preview-eligible.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0m",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/poll_results/ack.rs",
+      "crates/whatsapp-api/src/model/preview.rs"
+    ]
+  },
+  "preview-fallback": {
+    "class": "LX/0wZ;",
+    "file": "preview-fallback.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A01",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/poll_results/ack.rs",
+      "crates/whatsapp-api/src/model/preview.rs"
+    ]
+  }
+}

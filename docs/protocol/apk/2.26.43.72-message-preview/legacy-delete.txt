@@ -1,0 +1,11 @@
+# APK-derived structural disassembly: LX/0wZ;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A0X(VLIZ) flags=0x1 registers=5
+  # full signature: LX/0wZ;->A0X(LX/18U;IZ)V
+  0000..0002 op=12 const/4 v0, #0x0
+  0002..0008 op=6e invoke-virtual {v1, v2, v3, v4, v0}, LX/0wZ;->A0Y(LX/18U;IZZ)V
+  0008..000a op=0e return-void
+.end method
