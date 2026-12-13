@@ -1,0 +1,17 @@
+# class: LX/G0Z;
+# extends: Ljava/lang/Object;
+
+.method public A0Q(IL)  # .registers 3
+    # full signature: LX/G0Z;->A0Q(Ljava/lang/String;)I
+    0000..0006  invoke-static  {v2}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
+    0006..0008  move-result  v0
+    0008..000c  if-eqz  v0, +0x4
+    000c..000e  const/4  v0, #0x1
+    000e..0010  return  v0
+    0010..0016  invoke-static  {v2}, Landroid/net/Uri;->parse(Ljava/lang/String;)Landroid/net/Uri;
+    0016..0018  move-result-object  v0
+    0018..001e  invoke-static  {v0, v1}, LX/G0Z;->A01(Landroid/net/Uri;LX/G0Z;)LX/H1h;
+    001e..0020  move-result-object  v0
+    0020..0024  iget  v0, v0, LX/H1h;->A01:I
+    0024..0026  return  v0
+.end method

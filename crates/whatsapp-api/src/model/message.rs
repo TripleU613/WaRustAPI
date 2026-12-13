@@ -152,6 +152,20 @@ pub enum MessageContent {
     },
     /// Content the library cannot interpret for this profile.
     Unsupported(UnsupportedMessage),
+    /// Incoming calendar metadata.
+    CalendarEvent {
+        /// Private sender data.
+        event: Box<super::calendar::CalendarEvent>,
+        /// Optional parent reference.
+        quoted: Option<MessageRef>,
+    },
+    /// Incoming calendar metadata.
+    EventInvitation {
+        /// Private sender data.
+        event: Box<super::calendar::EventInvitation>,
+        /// Optional parent reference.
+        quoted: Option<MessageRef>,
+    },
     /// Received order snapshot.
     Order {
         /// Private order metadata.

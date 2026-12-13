@@ -207,6 +207,9 @@ fn validate(req: &SendRequest, limits: &Limits) -> Result<()> {
         MessageContent::KeepInChat { target, .. } => {
             crate::transport::chat_settings::validate_keep(req.chat.jid(), target)
         }
+        MessageContent::CalendarEvent { .. } | MessageContent::EventInvitation { .. } => Err(
+            Error::invalid("content", "calendar messages are receive-only"),
+        ),
         MessageContent::Order { .. } => Err(Error::invalid("content", "orders are receive-only")),
         MessageContent::Catalog { .. } => {
             Err(Error::invalid("content", "catalogs are receive-only"))

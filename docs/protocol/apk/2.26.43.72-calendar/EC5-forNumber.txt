@@ -1,0 +1,25 @@
+# class: LX/EC5;
+# extends: Ljava/lang/Enum;
+
+.method public forNumber(LI)  # .registers 1
+    # full signature: LX/EC5;->forNumber(I)LX/EC5;
+    0000..0006  packed-switch  v0, payload@0x34, cases=[0:@0xa, 1:@0x10, 2:@0x16, 3:@0x1c, 4:@0x22, 5:@0x28, 6:@0x2e], default@0x6
+    0006..0008  const/4  v0, #0x0
+    0008..000a  return-object  v0
+    000a..000e  sget-object  v0, LX/EC5;->A07:LX/EC5;
+    000e..0010  return-object  v0
+    0010..0014  sget-object  v0, LX/EC5;->A01:LX/EC5;
+    0014..0016  return-object  v0
+    0016..001a  sget-object  v0, LX/EC5;->A02:LX/EC5;
+    001a..001c  return-object  v0
+    001c..0020  sget-object  v0, LX/EC5;->A06:LX/EC5;
+    0020..0022  return-object  v0
+    0022..0026  sget-object  v0, LX/EC5;->A03:LX/EC5;
+    0026..0028  return-object  v0
+    0028..002c  sget-object  v0, LX/EC5;->A04:LX/EC5;
+    002c..002e  return-object  v0
+    002e..0032  sget-object  v0, LX/EC5;->A05:LX/EC5;
+    0032..0034  return-object  v0
+    0034..0058  packed-switch-payload  size=7
+    # exception table: 0 try range(s)
+.end method

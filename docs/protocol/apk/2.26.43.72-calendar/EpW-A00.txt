@@ -1,0 +1,11 @@
+# class: LX/EpW;
+# extends: Ljava/lang/Object;
+
+.method public A00(VIZ)  # .registers 3
+    # full signature: LX/EpW;->A00(IZ)V
+    0000..0004  new-instance  v0, LX/Fft;
+    0004..000a  invoke-direct  {v0, v1}, LX/Fft;-><init>(I)V
+    000a..0010  invoke-static  {v0, v2}, LX/EpW;->A01(Lkotlin/jvm/functions/Function0;Z)V
+    0010..0012  return-void
+    # exception table: 0 try range(s)
+.end method

@@ -4,6 +4,7 @@
 //! phone number, and a cryptographic session belongs to a [`ids::DeviceAddress`],
 //! never to a human-readable contact.
 
+pub mod calendar;
 pub mod ids;
 pub mod jid;
 /// Received list menus and product groups.

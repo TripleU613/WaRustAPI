@@ -6725,6 +6725,16 @@ mod tests {
                 Some("buttons"),
             ),
             (
+                "CALENDAR",
+                b"\xda\x04\x07\x10\x00\x1a\x01E\x38\x02",
+                Some("calendar"),
+            ),
+            (
+                "INVITATION",
+                b"\xd2\x07\x08\x12\x01I\x1a\x01T\x68\x01",
+                Some("invitation"),
+            ),
+            (
                 "ORDER-CARD",
                 b"\xb2\x02\x05\x0a\x01O\x20\x02",
                 Some("order"),
@@ -6853,6 +6863,14 @@ mod tests {
                     assert!(
                         matches!(&menu.buttons[0],crate::model::menu::MenuButton::Response{id,text} if id=="A" && text=="Y")
                     );
+                }
+                MessageContent::CalendarEvent { event, .. } => {
+                    assert_eq!(kind, "calendar");
+                    assert_eq!(event.start_ms, 2000);
+                }
+                MessageContent::EventInvitation { event, .. } => {
+                    assert_eq!(kind, "invitation");
+                    assert_eq!(event.id, "I");
                 }
                 MessageContent::Order { order, .. } => {
                     assert_eq!(kind, "order");

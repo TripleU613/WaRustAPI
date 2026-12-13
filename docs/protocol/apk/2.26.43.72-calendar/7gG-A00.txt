@@ -1,0 +1,17 @@
+# class: LX/7gG;
+# extends: Ljava/lang/Enum;
+
+.method public A00(Z)  # .registers 2
+    # full signature: LX/7gG;->A00()Z
+    0000..0006  invoke-virtual  {v1}, Ljava/lang/Enum;->ordinal()I
+    0006..0008  move-result  v0
+    0008..000e  packed-switch  v0, payload@0x20, cases=[0:@0x1c, 1:@0x1c, 2:@0x1c, 3:@0x1c, 4:@0x18, 5:@0x18, 6:@0x18], default@0xe
+    000e..0014  invoke-static  {}, LX/2L6;->A1N()LX/2K2;
+    0014..0016  move-result-object  v0
+    0016..0018  throw  v0
+    0018..001a  const/4  v0, #0x1
+    001a..001c  return  v0
+    001c..001e  const/4  v0, #0x0
+    001e..0020  return  v0
+    0020..0044  packed-switch-payload  size=7
+.end method

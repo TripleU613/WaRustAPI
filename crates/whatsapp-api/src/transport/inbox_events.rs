@@ -16,6 +16,7 @@ use crate::{
 };
 use sha2::{Digest, Sha256};
 mod buttons;
+mod calendar;
 mod contact_cards;
 mod interactive;
 mod location;
@@ -641,6 +642,12 @@ fn project(
         let Ok(fields) = crate::signal::direct::payload_fields(payload) else {
             return unsupported();
         };
+        if fields.contains(&75) || fields.contains(&122) {
+            let Some(content) = calendar::decode(key, node, payload, &fields, own) else {
+                return unsupported();
+            };
+            return event_with_content(key, node, payload, Some(content), own);
+        }
         if fields.contains(&38) {
             let Some(content) = order::decode(key, node, payload, &fields, own) else {
                 return unsupported();

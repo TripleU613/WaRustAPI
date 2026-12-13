@@ -1,3 +1,5 @@
+**Calendar events and invitations (2026-12-12, offline).** Private events retain event times, locations, reminder fields, invitation status and optional previews. [Evidence and limits](docs/protocol/calendar.md).
+
 **Order messages (2026-12-12, offline).** Private events retain order details, status, seller, optional thumbnail and currency-scaled totals. [Evidence and limits](docs/protocol/order-messages.md).
 
 **Catalog snapshots (2026-12-12, offline).** Private events now expose the claimed owner, title, description and optional image metadata. [Evidence and limits](docs/protocol/catalog-cards.md).

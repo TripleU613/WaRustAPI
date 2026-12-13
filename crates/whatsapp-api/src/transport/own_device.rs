@@ -135,6 +135,11 @@ pub(super) fn payload(payload: &[u8], chat: &Jid) -> Option<Zeroizing<Vec<u8>>> 
         // APK 2.26.43.72 DiW.buttonsMessage, Cf3.CR7.
         #[prost(bytes = "vec", optional, tag = "42")]
         buttons: Option<Vec<u8>>,
+        // APK 2.26.43.72 DiW.eventMessage and eventInviteMessage.
+        #[prost(bytes = "vec", optional, tag = "75")]
+        calendar: Option<Vec<u8>>,
+        #[prost(bytes = "vec", optional, tag = "122")]
+        invitation: Option<Vec<u8>>,
         // APK 2.26.43.72 DiW.orderMessage, FPg.CR7.
         #[prost(bytes = "vec", optional, tag = "38")]
         order: Option<Vec<u8>>,
@@ -223,6 +228,8 @@ pub(super) fn payload(payload: &[u8], chat: &Jid) -> Option<Zeroizing<Vec<u8>>> 
                 | 51
                 | 64
                 | 66
+                | 75
+                | 122
                 | 136
                 | 138
         )
@@ -264,6 +271,8 @@ pub(super) fn payload(payload: &[u8], chat: &Jid) -> Option<Zeroizing<Vec<u8>>> 
         || text.list_reply.is_some()
         || text.menu.is_some()
         || text.buttons.is_some()
+        || text.calendar.is_some()
+        || text.invitation.is_some()
         || text.order.is_some()
         || text.product.is_some()
         || text.interactive.is_some()

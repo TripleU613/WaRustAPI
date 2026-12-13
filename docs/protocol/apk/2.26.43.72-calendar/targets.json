@@ -1,0 +1,162 @@
+{
+  "calendar-0cf-a0r": {
+    "class": "LX/0Cf;",
+    "file": "0Cf-A0R.txt",
+    "method_filter": "A0R",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/calendar.rs",
+      "crates/whatsapp-api/src/model/calendar.rs"
+    ]
+  },
+  "calendar-0fv-a01": {
+    "class": "LX/0Fv;",
+    "file": "0Fv-A01.txt",
+    "method_filter": "A01",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/calendar.rs",
+      "crates/whatsapp-api/src/model/calendar.rs"
+    ]
+  },
+  "calendar-2l9-a1m": {
+    "class": "LX/2L9;",
+    "file": "2L9-A1M.txt",
+    "method_filter": "A1M",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/calendar.rs",
+      "crates/whatsapp-api/src/model/calendar.rs"
+    ]
+  },
+  "calendar-2lc-a0z": {
+    "class": "LX/2LC;",
+    "file": "2LC-A0z.txt",
+    "method_filter": "A0z",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/calendar.rs",
+      "crates/whatsapp-api/src/model/calendar.rs"
+    ]
+  },
+  "calendar-3q5-a0l": {
+    "class": "LX/3q5;",
+    "file": "3q5-A0l.txt",
+    "method_filter": "A0l",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/calendar.rs",
+      "crates/whatsapp-api/src/model/calendar.rs"
+    ]
+  },
+  "calendar-7gg-a00": {
+    "class": "LX/7gG;",
+    "file": "7gG-A00.txt",
+    "method_filter": "A00",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/calendar.rs",
+      "crates/whatsapp-api/src/model/calendar.rs"
+    ]
+  },
+  "calendar-ec5-fornumber": {
+    "class": "LX/EC5;",
+    "file": "EC5-forNumber.txt",
+    "method_filter": "forNumber",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/calendar.rs",
+      "crates/whatsapp-api/src/model/calendar.rs"
+    ]
+  },
+  "calendar-ec5-values": {
+    "class": "LX/EC5;",
+    "file": "EC5-values.txt",
+    "method_filter": "<clinit>",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/calendar.rs",
+      "crates/whatsapp-api/src/model/calendar.rs"
+    ]
+  },
+  "calendar-epw-a00": {
+    "class": "LX/EpW;",
+    "file": "EpW-A00.txt",
+    "method_filter": "A00",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/calendar.rs",
+      "crates/whatsapp-api/src/model/calendar.rs"
+    ]
+  },
+  "calendar-epw-a01": {
+    "class": "LX/EpW;",
+    "file": "EpW-A01.txt",
+    "method_filter": "A01",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/calendar.rs",
+      "crates/whatsapp-api/src/model/calendar.rs"
+    ]
+  },
+  "calendar-event": {
+    "class": "LX/FOx;",
+    "file": "event.txt",
+    "method_filter": "CR7",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/calendar.rs",
+      "crates/whatsapp-api/src/model/calendar.rs"
+    ]
+  },
+  "calendar-event-fields": {
+    "class": "LX/DhP;",
+    "file": "event-fields.txt",
+    "method_filter": "dynamicMethod",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/calendar.rs",
+      "crates/whatsapp-api/src/model/calendar.rs"
+    ]
+  },
+  "calendar-g0z-a0q": {
+    "class": "LX/G0Z;",
+    "file": "G0Z-A0Q.txt",
+    "method_filter": "A0Q",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/calendar.rs",
+      "crates/whatsapp-api/src/model/calendar.rs"
+    ]
+  },
+  "calendar-g0z-a0u": {
+    "class": "LX/G0Z;",
+    "file": "G0Z-A0U.txt",
+    "method_filter": "A0U",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/calendar.rs",
+      "crates/whatsapp-api/src/model/calendar.rs"
+    ]
+  },
+  "calendar-invite": {
+    "class": "LX/FPi;",
+    "file": "invite.txt",
+    "method_filter": "CR7",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/calendar.rs",
+      "crates/whatsapp-api/src/model/calendar.rs"
+    ]
+  },
+  "calendar-invite-fields": {
+    "class": "LX/DhX;",
+    "file": "invite-fields.txt",
+    "method_filter": "dynamicMethod",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/calendar.rs",
+      "crates/whatsapp-api/src/model/calendar.rs"
+    ]
+  }
+}
