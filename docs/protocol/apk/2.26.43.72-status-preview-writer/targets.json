@@ -1,0 +1,80 @@
+{
+  "invite": {
+    "class": "LX/DW5;",
+    "file": "invite.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A01",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/group_send/status_preview.rs",
+      "crates/whatsapp-api/src/transport/inbox_events/status_preview/matcher.rs"
+    ]
+  },
+  "kind": {
+    "class": "LX/DW5;",
+    "file": "kind.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A02",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/group_send/status_preview.rs",
+      "crates/whatsapp-api/src/transport/inbox_events/status_preview/matcher.rs"
+    ]
+  },
+  "match": {
+    "class": "LX/1ae;",
+    "file": "match.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A05",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/group_send/status_preview.rs",
+      "crates/whatsapp-api/src/transport/inbox_events/status_preview/matcher.rs"
+    ]
+  },
+  "profile": {
+    "class": "LX/2L7;",
+    "file": "profile.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A19",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/group_send/status_preview.rs",
+      "crates/whatsapp-api/src/transport/inbox_events/status_preview/matcher.rs"
+    ]
+  },
+  "style": {
+    "class": "LX/Aht;",
+    "file": "style.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "<init>",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/group_send/status_preview.rs",
+      "crates/whatsapp-api/src/transport/inbox_events/status_preview/matcher.rs"
+    ]
+  },
+  "writer": {
+    "class": "LX/FWj;",
+    "file": "writer.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "AEV",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/group_send/status_preview.rs",
+      "crates/whatsapp-api/src/transport/inbox_events/status_preview/matcher.rs"
+    ]
+  }
+}

@@ -46,7 +46,7 @@ mod spoiler;
 mod status_attribution;
 mod status_context;
 mod status_notification;
-mod status_preview;
+pub(super) mod status_preview;
 mod status_quote;
 mod status_revoke;
 mod sticker_display;

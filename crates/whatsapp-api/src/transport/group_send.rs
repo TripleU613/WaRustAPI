@@ -63,6 +63,9 @@ use crate::{
 /// Checkpoint holding this account's own LID, learned from `<success>`.
 pub const OWN_LID_KEY: &[u8] = b"own-lid";
 
+mod status_preview;
+pub use status_preview::status_preview_payload;
+
 fn invalid(reason: impl Into<String>) -> Error {
     Error::invalid("group_send", reason)
 }

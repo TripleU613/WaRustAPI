@@ -37,7 +37,7 @@ struct Extended {
     invite_group_type_v2: Option<i32>,
 }
 
-mod matcher;
+pub(in crate::transport) mod matcher;
 use matcher::recognized;
 
 fn link(ext: Extended, body: &str) -> Option<StatusLink> {
@@ -339,6 +339,105 @@ mod tests {
             panic!()
         };
         assert!(matches!(m.content, MessageContent::Spoiler(_)) && m.status_preview.is_none());
+    }
+
+    #[test]
+    fn status_preview_writer_round_trips_and_omits_auto() {
+        use crate::transport::{
+            group_send::status_preview_payload,
+            quotes::{StatusFont, TextStyle},
+        };
+        let style = TextStyle {
+            text_argb: Some(0),
+            background_argb: Some(1),
+            font: Some(StatusFont::SansSerif),
+        };
+        let mut p = StatusPreview {
+            layout: Some(PreviewLayout::Auto),
+            link: None,
+            remote_thumbnail: None,
+            favicon: None,
+        };
+        let plain = status_preview_payload("X", &style, &p).unwrap();
+        assert_eq!(
+            plain,
+            b"\x32\x14\x0a\x01X\x3d\0\0\0\0\x45\x01\0\0\0\x48\0\x50\0\xe8\x01\0"
+        );
+        assert!(status_preview_payload("X", &TextStyle::default(), &p).is_err());
+        let url = "https://x.com/a(b)";
+        let body = format!("See ({url}), https://y.org");
+        p.link = Some(StatusLink {
+            matched_text: url.into(),
+            title: Some("T".into()),
+            description: Some(String::new()),
+            kind: Some(PreviewKind::Profile),
+            invite_group_type: Some(StatusInviteGroupType::DefaultSub),
+            thumbnail: Some(
+                bytes::Bytes::from_static(b"\xff\xd8\xff")
+                    .try_into()
+                    .unwrap(),
+            ),
+        });
+        let status = group_node().attr("from", "status@broadcast");
+        for layout in [
+            PreviewLayout::Auto,
+            PreviewLayout::Compact,
+            PreviewLayout::Full,
+            PreviewLayout::Immersive,
+        ] {
+            p.layout = Some(layout);
+            let raw = status_preview_payload(&body, &style, &p).unwrap();
+            let SyncEvent::NewMessage(m) = event(b"fixture", &status, &raw) else {
+                panic!()
+            };
+            let preview = m.status_preview.unwrap();
+            assert_eq!(
+                preview.layout,
+                (layout != PreviewLayout::Auto).then_some(layout)
+            );
+            let link = preview.link.unwrap();
+            assert_eq!(link.matched_text, url);
+            assert_eq!(link.title.as_deref(), Some("T"));
+            assert_eq!(link.description, None);
+            assert_eq!(link.kind, Some(PreviewKind::Profile));
+            assert_eq!(
+                link.invite_group_type,
+                Some(StatusInviteGroupType::DefaultSub)
+            );
+            assert!(link.thumbnail.is_some());
+            assert!(matches!(m.content,MessageContent::Text{style:s,..} if s==style));
+        }
+        assert!(status_preview_payload("https://y.org", &style, &p).is_err());
+        p.link.as_mut().unwrap().title = Some("x".repeat(65536));
+        assert!(status_preview_payload(&body, &style, &p).is_err());
+        p.link = None;
+        p.remote_thumbnail = Some(StatusPreviewImage {
+            width: None,
+            height: None,
+            key_timestamp_ms: None,
+            has_encrypted_hash: false,
+            has_media_key: false,
+        });
+        assert!(status_preview_payload(&body, &style, &p).is_err());
+    }
+
+    #[test]
+    fn status_preview_writer_first_link_boundaries() {
+        use super::matcher::first_for_status;
+        for (body, expected) in [
+            ("see https://x.com/path.,!?", Some("https://x.com/path")),
+            ("_https://x.com/a_", Some("https://x.com/a")),
+            ("https://x.com/a(b))", Some("https://x.com/a(b)")),
+            ("[https://x.com/path]", Some("https://x.com/path")),
+            ("www.x.com https://a.org", Some("https://a.org")),
+            ("@https://x.com https://a.org", Some("https://a.org")),
+            ("wordhttps://x.com", None),
+            ("www.x.com/https://a.org", None),
+            ("https://例子.测试/😀!", Some("https://例子.测试/😀")),
+            ("https://x.com/path?x=2", Some("https://x.com/path?x=2")),
+        ] {
+            assert_eq!(first_for_status(body), expected, "{body}");
+        }
     }
 
     #[test]

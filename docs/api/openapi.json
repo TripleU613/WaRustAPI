@@ -1988,6 +1988,13 @@
       "description": "Delete the exact local row and return whether it existed. Journal events are independent."
     },
     {
+      "symbol": "whatsapp_api::transport::group_send::status_preview_payload",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Encode text, explicit TextStyle and StatusPreview as offline protobuf bytes. Require both colors and font, 1–4096 UTF-8 text bytes and a matching first link for a supplied card. Reject remote image descriptors. No upload or send."
+    },
+    {
       "symbol": "whatsapp_api::store::call_history::MatchedCallSummary::read",
       "x-cli": "events --matched-calls",
       "x-transport": ["library", "cli"],

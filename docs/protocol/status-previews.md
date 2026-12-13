@@ -185,3 +185,37 @@ body mismatch, absent versus zero dimensions, signed overflow, empty
 hash presence, independent failure, duplicate fields, legacy JSON and
 spoiler exclusion. **Unknown** native duplicate handling, remote retrieval
 and actual rendering. Presence alone does not authenticate image bytes.
+
+## Offline preview writer
+
+**Confirmed, Android 2.26.43.72.** In the [FWj.AEV trace](apk/2.26.43.72-status-preview-writer/writer.txt)
+001c–0066, body text comes from 9Kb.A07 and matched text comes from
+[1ae.A05](apk/2.26.43.72-status-preview-writer/match.txt) 0000–0022.
+It selects the first eligible result of A03(true, true, false, true).
+The last flag differs from the reader. In [1af.A00](apk/2.26.43.72-status-boundaries/adjust.txt)
+0000–0066 and 00e2–01fa, check the preceding @, paired delimiters and
+trailing punctuation. The writer trims trailing period, comma, exclamation
+and question marks and unmatched closing parentheses.
+
+**Confirmed.** FWj.AEV 0066–00be skips empty titles and descriptions.
+00be–00e0 and 0260–0282 select defaults before invoking
+[DW5.A01](apk/2.26.43.72-status-preview-writer/invite.txt) and
+[DW5.A02](apk/2.26.43.72-status-preview-writer/kind.txt).
+Thus Di6.29 and Di6.10 retain explicit zero values. The profile mapping
+uses [2L7.A19](apk/2.26.43.72-status-preview-writer/profile.txt) for 7.
+0282–0316 writes both ARGB colors, font and optional inline JPEG.
+0506–0562 skips zero or unmapped layout and wraps a mapped nonzero DYC.1
+in DiW.130.
+
+**Inferred implementation.** The Rust library function
+`group_send::status_preview_payload` requires a complete style because
+the writer reads all three values and the Aht constructor alone does
+not establish editor defaults. It derives the link locally, checks a supplied
+card against it and rejects redacted remote image descriptors. The 4096-byte
+text and 65536-byte payload limits are local. Tests named
+`status_preview_writer` check byte presence, layouts, receive projection
+and link boundaries.
+
+**Unknown.** Full Android ICU equivalence, editor defaults, remote uploads
+and live acceptance remain open. The encoder does not select an audience,
+fetch links or change the posting path.

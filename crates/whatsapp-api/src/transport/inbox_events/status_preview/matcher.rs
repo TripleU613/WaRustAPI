@@ -156,6 +156,109 @@ pub(super) fn recognized(s: &str) -> bool {
     host_and_tail(rest)
 }
 
+// Android 2.26.43.72 1ae.A05 uses the first accepted match with
+// punctuation adjustment enabled. The caller caps input at 4096 bytes.
+pub(in crate::transport) fn first_for_status(body: &str) -> Option<&str> {
+    let mut resume = 0;
+    for (start, initial) in body.char_indices() {
+        if start < resume || !matches!(initial, 'h' | 'H' | 'w' | 'W') {
+            continue;
+        }
+        let previous = body[..start].chars().next_back();
+        if previous.is_some_and(|c| c != '_' && word(c)) {
+            continue;
+        }
+        let rest = &body[start..];
+        let www = rest
+            .get(..4)
+            .is_some_and(|s| s.eq_ignore_ascii_case("www."));
+        let offset = if www {
+            4
+        } else if rest
+            .get(..7)
+            .is_some_and(|s| s.eq_ignore_ascii_case("http://"))
+        {
+            7
+        } else if rest
+            .get(..8)
+            .is_some_and(|s| s.eq_ignore_ascii_case("https://"))
+        {
+            8
+        } else if rest
+            .get(..9)
+            .is_some_and(|s| s.eq_ignore_ascii_case("httpſ://"))
+        {
+            9
+        } else {
+            continue;
+        };
+        // Stop at a hard separator. Try the longest matching prefix whose
+        // following character satisfies 27N's nonword/end/underscore check.
+        let limit = rest
+            .find(|c: char| !(c.is_ascii_graphic() || international(c)))
+            .unwrap_or(rest.len());
+        // A dotted host is required. Avoid testing every suffix of
+        // repeated malformed scheme prefixes.
+        let authority = rest[offset..limit]
+            .split(['/', '#'])
+            .next()
+            .unwrap_or_default();
+        if !authority.contains('.') {
+            continue;
+        }
+        let mut ends = std::iter::once(limit).chain(
+            rest[..limit]
+                .char_indices()
+                .rev()
+                .filter_map(|(i, c)| (c == '_' || !word(c)).then_some(i)),
+        );
+        let Some(end) = ends.find(|&end| {
+            end > offset
+                && if www {
+                    host_and_tail(&rest[offset..end])
+                } else {
+                    recognized(&rest[..end])
+                }
+        }) else {
+            continue;
+        };
+        resume = start + end;
+        // 1af.A00 rejects a preceding @. The scheme filter skips www.
+        if www || previous == Some('@') {
+            continue;
+        }
+        let mut found = &rest[..end];
+        // Ict.A00 checks the outer pair before the preceding/last pair.
+        let closing = match previous {
+            Some('(') => Some(')'),
+            Some('[') => Some(']'),
+            Some('{') => Some('}'),
+            Some(c @ ('*' | '~' | '_')) => Some(c),
+            _ => None,
+        };
+        if let Some(c) = closing
+            && !rest[end..].starts_with(c)
+            && let Some(inner) = found.strip_suffix(c)
+        {
+            found = inner;
+        }
+        // 1af.A00 00e2..01fa trims punctuation and only unmatched ')'.
+        let mut depth = 0usize;
+        let mut keep = 0;
+        for (i, c) in found.char_indices() {
+            match c {
+                '(' => depth += 1,
+                ')' if depth > 0 => depth -= 1,
+                ')' | '.' | ',' | '!' | '?' => continue,
+                _ => {}
+            }
+            keep = i + c.len_utf8();
+        }
+        return Some(&found[..keep]);
+    }
+    None
+}
+
 #[cfg(test)]
 mod tests {
     use super::recognized;
