@@ -265,6 +265,12 @@ pub fn media_reply_payload(
 
 /// Android 2.26.43.72 DiW.3 -> DiL.17. Accept only the plain image
 /// envelope produced by the upload path. Preserve unknown inner fields.
+#[cfg(all(
+    feature = "experimental-registration-https",
+    feature = "experimental-signal-crypto",
+    feature = "experimental-noise",
+    feature = "experimental-transport"
+))]
 pub(super) fn status_image_context(payload: &[u8], context: &[u8]) -> crate::Result<Vec<u8>> {
     append_media_context(payload, context, true)
 }
@@ -426,347 +432,395 @@ fn without_field(mut buf: &[u8], omit: u32) -> Option<Vec<u8>> {
     Some(out)
 }
 
-// FQr.C9P (Android 2.26.43.72) builds fresh submessages for four
-// ordinary media roots. Apply locally regardless of the 0x63e4 rollout.
-pub(super) fn saved_quote(payload: &[u8]) -> Vec<u8> {
-    let Ok(tags) = crate::signal::payload_fields(payload) else {
-        return conversation("");
-    };
-    if !tags.iter().any(|tag| {
-        matches!(tag, 3 | 6 | 7 | 8 | 9 | 25 | 26 | 30 | 45 | 66 | 86 | 129) || quote_wrapper(*tag)
-    }) {
-        return strip_message_context(payload);
-    }
-    root(payload)
-        .and_then(|kind| snapshot(payload, kind, 0))
-        .unwrap_or_else(|| conversation(""))
-}
-
-// Android 2.26.43.72 F3d.A0B 0084..02d4 and F3d.A00.
-// Preserve plain hashes, dimensions, inline thumbnails and captions.
-// Follow only these fixed descriptor edges, never arbitrary field numbers.
-#[derive(Clone, Copy)]
-enum PreviewPart {
-    Text,
-    Icon,
-    Link,
-    Music,
-}
-
-fn clean_preview(mut raw: &[u8], part: PreviewPart) -> Option<Vec<u8>> {
-    use PreviewPart::*;
-    use prost::encoding::{DecodeContext, bytes::encode, decode_key, skip_field};
-    let mut out = Vec::new();
-    while !raw.is_empty() {
-        let start = raw;
-        let (n, w) = decode_key(&mut raw).ok()?;
-        skip_field(w, n, &mut raw, DecodeContext::default()).ok()?;
-        let child = match (part, n) {
-            // Di6.17 is rebuilt separately by snapshot.
-            (Text, 17 | 19 | 21..=23) | (Icon, 1 | 3..=5) | (Music, 5 | 7 | 11) => continue,
-            // Local policy for marked view-once text.
-            (Text, 30) => return None,
-            (Text, 33) => Icon,
-            (Text, 34) => Link,
-            // F3d.A00 processes Dgy.8. Apply the same rule to
-            // Di6.38 locally because it is also a 9AJ music record.
-            (Link, 8) | (Text, 38) => Music,
-            _ => {
-                out.extend_from_slice(&start[..start.len() - raw.len()]);
-                continue;
-            }
-        };
-        let cleaned = clean_preview(field(start, n)?, child)?;
-        encode(n, &cleaned, &mut out);
-    }
-    Some(out)
-}
-
-// Android 2.26.43.72 F3d.A0B 0526..09ee. Each DXv contains a
-// DiW in field 1. Do not pass an unsupported child through as raw bytes.
-fn quote_wrapper(tag: u32) -> bool {
-    matches!(
-        tag,
-        37 | 40
-            | 53
-            | 55
-            | 58
-            | 59
-            | 62
-            | 67
-            | 74
-            | 85
-            | 87
-            | 90
-            | 91
-            | 93
-            | 101
-            | 103
-            | 104
-            | 106
-            | 116
-            | 118
-            | 132
-            | 134
-            | 137
+#[cfg(any(
+    test,
+    all(
+        feature = "experimental-signal-crypto",
+        feature = "experimental-noise",
+        feature = "experimental-transport"
     )
-}
+))]
+pub(super) use saved::saved_quote;
 
-fn wrapped_snapshot(payload: &[u8], kind: u32, depth: usize) -> Option<Vec<u8>> {
-    use prost::encoding::bytes::encode;
-    // Local privacy rule: no saved view-once, ephemeral or spoiler body
-    // is re-embedded in a reply, including via a second wrapper.
-    if matches!(kind, 37 | 40 | 55 | 59 | 118) {
-        return None;
-    }
-    let inner = unwrap(payload)?;
-    let tag = root(inner)?;
-    match kind {
-        53 if tag != 7 => return None,
-        85 | 90 if tag != 3 => return None,
-        101 | 106 if !matches!(tag, 1 | 3 | 6 | 8 | 9 | 66) => return None,
-        74 | 134 if tag != 26 => return None,
-        _ => {}
-    }
-    // F3d.A01 -> A02 copies DXv and replaces the message with
-    // the result of processing its child. Bound both forms of recursion.
-    let nested = snapshot(inner, tag, depth + 1)?;
-    let mut wrapper = Vec::new();
-    encode(1, &nested, &mut wrapper);
-    let mut out = Vec::new();
-    encode(kind, &wrapper, &mut out);
-    Some(out)
-}
-
-// F3w.A0A 0118..017c follows nested quotedMessage values. Limit
-// untrusted history to eight nested levels locally.
-fn snapshot(payload: &[u8], kind: u32, depth: usize) -> Option<Vec<u8>> {
-    use prost::encoding::bytes::encode;
-    if depth > 8 {
-        return None;
-    }
-    match kind {
-        1 => Some(conversation(std::str::from_utf8(field(payload, 1)?).ok()?)),
-        6 => {
-            let body = field(payload, 6)?;
-            let mut text = clean_preview(body, PreviewPart::Text)?;
-            if has_field(body, 17)? {
-                let ctx = clean_context(field(body, 17)?, depth)?;
-                encode(17, &ctx, &mut text);
-            }
-            let mut result = Vec::new();
-            encode(6, &text, &mut result);
-            Some(result)
-        }
-        3 | 7 | 8 | 9 | 66 => media_snapshot(payload, kind, depth),
-        25 | 26 | 30 | 45 | 86 | 129 => attachment_snapshot(payload, kind, depth),
-        _ if quote_wrapper(kind) => wrapped_snapshot(payload, kind, depth),
-        _ => None,
-    }
-}
-
-// Android 2.26.43.72 DiB.dynamicMethod. DWL.A01 clears 74.
-// Locally omit ephemeralSharedSecret (27) and partnerDeepLinkToken (83).
-// Inspect every expiration (25) and spoiler (73), including duplicates.
-fn context_snapshot(mut buf: &[u8]) -> Option<Vec<u8>> {
-    use prost::encoding::{DecodeContext, WireType, decode_key, decode_varint, skip_field};
-    let mut kept = Vec::new();
-    while !buf.is_empty() {
-        let start = buf;
-        let (tag, wire) = decode_key(&mut buf).ok()?;
-        if matches!(tag, 25 | 73) {
-            if wire != WireType::Varint || decode_varint(&mut buf).ok()? != 0 {
-                return None;
-            }
-        } else {
-            skip_field(wire, tag, &mut buf, DecodeContext::default()).ok()?;
-        }
-        if !matches!(tag, 27 | 74 | 83) {
-            kept.extend_from_slice(&start[..start.len() - buf.len()]);
-        }
-    }
-    Some(kept)
-}
-
-fn clean_context(ctx: &[u8], depth: usize) -> Option<Vec<u8>> {
-    // DWL.A00 -> A01 removes mediaDomainInfo (74). F3w.A03
-    // independently clears the embedded e2EeMediaKey.
-    let mut cleaned = context_snapshot(ctx)?;
-    // F2d.A05 11c2..125e (2.26.43.72): DiB.68 carries two
-    // independent DiW children, even without an ordinary quote.
-    if has_field(&cleaned, 68)? {
-        let pair = field(&cleaned, 68).and_then(|raw| {
-            super::questions::snapshot_pair(raw, |msg| snapshot(msg, root(msg)?, depth + 1))
-        });
-        cleaned = without_field(&cleaned, 68)?;
-        if let Some(pair) = pair {
-            prost::encoding::bytes::encode(68, &pair, &mut cleaned);
-        }
-    }
-    if !has_field(&cleaned, 3)? {
-        return Some(cleaned);
-    }
-    let nested = field(&cleaned, 3).and_then(|msg| snapshot(msg, root(msg)?, depth + 1));
-    let mut kept = without_field(&cleaned, 3)?;
-    if let Some(nested) = nested {
-        prost::encoding::bytes::encode(3, &nested, &mut kept);
-    } else {
-        // F3w.A08 0094..00de, DWL.A02 and A03. Never orphan an
-        // older author or stanza ID when dropping an unsafe quote.
-        for n in [1, 2, 4] {
-            kept = without_field(&kept, n)?;
-        }
-    }
-    Some(kept)
-}
-
-// F3d.A04 (Android 2.26.43.72): BOZ.1 and BOL.1 both hold
-// a DiL. Locally omit the signed URL (BOZ.13) from saved replies.
-fn product_part(raw: &[u8], product: bool, depth: usize) -> Option<Vec<u8>> {
-    let mut kept = without_field(raw, 1)?;
-    if product {
-        kept = without_field(&kept, 13)?;
-    }
-    if has_field(raw, 1)? {
-        let image = media_body(field(raw, 1)?, 3, depth)?;
-        prost::encoding::bytes::encode(1, &image, &mut kept);
-    }
-    Some(kept)
-}
-
-// Android 2.26.43.72 F3d.A0A (Di4), F3d.A0B (Di2, Dg1).
-// Copy repeated manifest entries in order and clean each context at
-// its own field number. The same tag can hold unrelated data elsewhere.
-fn attachment_snapshot(payload: &[u8], kind: u32, depth: usize) -> Option<Vec<u8>> {
-    let kept = attachment_body(field(payload, kind)?, kind, depth)?;
-    let mut result = Vec::new();
-    prost::encoding::bytes::encode(kind, &kept, &mut result);
-    Some(result)
-}
-
-#[derive(Clone, Copy)]
-enum CardPart {
-    Message,
-    Header,
-    Footer,
-    Carousel,
-    Template,
-    Title,
-}
-
-// Android 2.26.43.72 F3d.A03. BOE.1 repeats BOb messages,
-// DiR.9 is BOW (not DiW), and De0.2 is a bare Dhn audio body.
-fn card_body(mut raw: &[u8], part: CardPart, depth: usize) -> Option<Vec<u8>> {
-    use CardPart::*;
-    use prost::encoding::{DecodeContext, bytes::encode, decode_key, skip_field};
-    if depth > 8 {
-        return None;
-    }
-    let mut kept = Vec::new();
-    let mut seen = 0u32;
-    while !raw.is_empty() {
-        let start = raw;
-        let (n, w) = decode_key(&mut raw).ok()?;
-        skip_field(w, n, &mut raw, DecodeContext::default()).ok()?;
-        let item = &start[..start.len() - raw.len()];
-        // Treat conflicting oneof cases as ambiguous. Only BOE cards
-        // repeat. Unrelated metadata passes through in its original order.
-        let bit = match (part, n) {
-            (Template, 1 | 2 | 5) | (Title, 1..=5) => 1,
-            (Template, 3 | 4) => 1 << n,
-            (Message, 1 | 3 | 15) => 1 << n,
-            (Message, 4..=7) | (Header, 3 | 4 | 6..=9) | (Footer, 2) => 1,
-            _ => 0,
+#[cfg(any(
+    test,
+    all(
+        feature = "experimental-signal-crypto",
+        feature = "experimental-noise",
+        feature = "experimental-transport"
+    )
+))]
+mod saved {
+    use super::{
+        conversation, field, has_field, root, strip_message_context, unwrap, without_field,
+    };
+    // FQr.C9P (Android 2.26.43.72) builds fresh submessages for four
+    // ordinary media roots. Apply locally regardless of the 0x63e4 rollout.
+    pub(in crate::transport) fn saved_quote(payload: &[u8]) -> Vec<u8> {
+        let Ok(tags) = crate::signal::payload_fields(payload) else {
+            return conversation("");
         };
-        if seen & bit != 0 {
+        if !tags.iter().any(|tag| {
+            matches!(
+                tag,
+                3 | 6 | 7 | 8 | 9 | 25 | 26 | 30 | 42 | 45 | 66 | 77 | 86 | 129
+            ) || quote_wrapper(*tag)
+        }) {
+            return strip_message_context(payload);
+        }
+        root(payload)
+            .and_then(|kind| snapshot(payload, kind, 0))
+            .unwrap_or_else(|| conversation(""))
+    }
+
+    // Android 2.26.43.72 F3d.A0B 0084..02d4 and F3d.A00.
+    // Preserve plain hashes, dimensions, inline thumbnails and captions.
+    // Follow only these fixed descriptor edges, never arbitrary field numbers.
+    #[derive(Clone, Copy)]
+    enum PreviewPart {
+        Text,
+        Icon,
+        Link,
+        Music,
+    }
+
+    fn clean_preview(mut raw: &[u8], part: PreviewPart) -> Option<Vec<u8>> {
+        use PreviewPart::*;
+        use prost::encoding::{DecodeContext, bytes::encode, decode_key, skip_field};
+        let mut out = Vec::new();
+        while !raw.is_empty() {
+            let start = raw;
+            let (n, w) = decode_key(&mut raw).ok()?;
+            skip_field(w, n, &mut raw, DecodeContext::default()).ok()?;
+            let child = match (part, n) {
+                // Di6.17 is rebuilt separately by snapshot.
+                (Text, 17 | 19 | 21..=23) | (Icon, 1 | 3..=5) | (Music, 5 | 7 | 11) => continue,
+                // Local policy for marked view-once text.
+                (Text, 30) => return None,
+                (Text, 33) => Icon,
+                (Text, 34) => Link,
+                // F3d.A00 processes Dgy.8. Apply the same rule to
+                // Di6.38 locally because it is also a 9AJ music record.
+                (Link, 8) | (Text, 38) => Music,
+                _ => {
+                    out.extend_from_slice(&start[..start.len() - raw.len()]);
+                    continue;
+                }
+            };
+            let cleaned = clean_preview(field(start, n)?, child)?;
+            encode(n, &cleaned, &mut out);
+        }
+        Some(out)
+    }
+
+    // Android 2.26.43.72 F3d.A0B 0526..09ee. Each DXv contains a
+    // DiW in field 1. Do not pass an unsupported child through as raw bytes.
+    fn quote_wrapper(tag: u32) -> bool {
+        matches!(
+            tag,
+            37 | 40
+                | 53
+                | 55
+                | 58
+                | 59
+                | 62
+                | 67
+                | 74
+                | 85
+                | 87
+                | 90
+                | 91
+                | 93
+                | 101
+                | 103
+                | 104
+                | 106
+                | 116
+                | 118
+                | 132
+                | 134
+                | 137
+        )
+    }
+
+    fn wrapped_snapshot(payload: &[u8], kind: u32, depth: usize) -> Option<Vec<u8>> {
+        use prost::encoding::bytes::encode;
+        // Local privacy rule: no saved view-once, ephemeral or spoiler body
+        // is re-embedded in a reply, including via a second wrapper.
+        if matches!(kind, 37 | 40 | 55 | 59 | 118) {
             return None;
         }
-        seen |= bit;
-        let child = || field(item, n);
-        let clean = match (part, n) {
-            // DiS.format and DiS.hydratedTemplate may coexist.
-            // F3d.A05 and A0B use the same media cases for DgY and Dfi.
-            (Template, 1 | 2 | 4) => card_body(child()?, Title, depth)?,
-            (Template, 3) => clean_context(child()?, depth)?,
-            (Template, 5) => card_body(child()?, Message, depth)?,
-            (Title, 1) => media_body(child()?, 7, depth)?,
-            (Title, 3) => media_body(child()?, 3, depth)?,
-            (Title, 4) => media_body(child()?, 9, depth)?,
-            (Message, 1) => card_body(child()?, Header, depth)?,
-            (Message, 3) => card_body(child()?, Footer, depth)?,
-            (Message, 7) => card_body(child()?, Carousel, depth)?,
-            (Message, 15) => clean_context(child()?, depth)?,
-            (Carousel, 1) => card_body(child()?, Message, depth + 1)?,
-            (Header, 3) => media_body(child()?, 7, depth)?,
-            (Header, 4) => media_body(child()?, 3, depth)?,
-            (Header, 7) => media_body(child()?, 9, depth)?,
-            (Header, 9) => attachment_body(child()?, 30, depth)?,
-            (Footer, 2) => media_body(child()?, 8, depth)?,
-            _ => {
-                kept.extend_from_slice(item);
-                continue;
+        let inner = unwrap(payload)?;
+        let tag = root(inner)?;
+        match kind {
+            53 if tag != 7 => return None,
+            85 | 90 if tag != 3 => return None,
+            101 | 106 if !matches!(tag, 1 | 3 | 6 | 8 | 9 | 66) => return None,
+            74 | 134 if tag != 26 => return None,
+            _ => {}
+        }
+        // F3d.A01 -> A02 copies DXv and replaces the message with
+        // the result of processing its child. Bound both forms of recursion.
+        let nested = snapshot(inner, tag, depth + 1)?;
+        let mut wrapper = Vec::new();
+        encode(1, &nested, &mut wrapper);
+        let mut out = Vec::new();
+        encode(kind, &wrapper, &mut out);
+        Some(out)
+    }
+
+    // F3w.A0A 0118..017c follows nested quotedMessage values. Limit
+    // untrusted history to eight nested levels locally.
+    fn snapshot(payload: &[u8], kind: u32, depth: usize) -> Option<Vec<u8>> {
+        use prost::encoding::bytes::encode;
+        if depth > 8 {
+            return None;
+        }
+        match kind {
+            1 => Some(conversation(std::str::from_utf8(field(payload, 1)?).ok()?)),
+            6 => {
+                let body = field(payload, 6)?;
+                let mut text = clean_preview(body, PreviewPart::Text)?;
+                if has_field(body, 17)? {
+                    let ctx = clean_context(field(body, 17)?, depth)?;
+                    encode(17, &ctx, &mut text);
+                }
+                let mut result = Vec::new();
+                encode(6, &text, &mut result);
+                Some(result)
             }
-        };
-        encode(n, &clean, &mut kept);
+            3 | 7 | 8 | 9 | 66 => media_snapshot(payload, kind, depth),
+            25 | 26 | 30 | 42 | 45 | 77 | 86 | 129 => attachment_snapshot(payload, kind, depth),
+            _ if quote_wrapper(kind) => wrapped_snapshot(payload, kind, depth),
+            _ => None,
+        }
     }
-    Some(kept)
-}
 
-fn attachment_body(mut body: &[u8], kind: u32, depth: usize) -> Option<Vec<u8>> {
-    use prost::encoding::{DecodeContext, bytes::encode, decode_key, skip_field};
-    if kind == 25 {
-        return card_body(body, CardPart::Template, depth);
-    }
-    if kind == 45 {
-        return card_body(body, CardPart::Message, depth);
-    }
-    let mut kept = Vec::new();
-    while !body.is_empty() {
-        let start = body;
-        let (n, w) = decode_key(&mut body).ok()?;
-        skip_field(w, n, &mut body, DecodeContext::default()).ok()?;
-        let child = match (kind, n) {
-            // Sticker and archive transport fields. Drop every occurrence.
-            (26, 1 | 3 | 4 | 8 | 10) | (86, 7 | 8 | 9 | 13 | 15 | 17) => continue,
-            // BOW.product, catalog and context (F3d.A04).
-            (30, 1 | 4) => product_part(field(start, n)?, n == 1, depth)?,
-            (26, 17) | (30, 17) | (86, 11) | (129, 5) => clean_context(field(start, n)?, depth)?,
-            // Di4.audio is Dhn itself. Locally apply the same limits
-            // and display projection as an ordinary audio quote.
-            (26, 26) => media_body(field(start, n)?, 8, depth)?,
-            // Dg1.embeddedMusic -> 9AJ. F3d.A00 clears artwork secrets.
-            (129, 1) => clean_preview(field(start, n)?, PreviewPart::Music)?,
-            _ => {
-                kept.extend_from_slice(&start[..start.len() - body.len()]);
-                continue;
+    // Android 2.26.43.72 DiB.dynamicMethod. DWL.A01 clears 74.
+    // Locally omit ephemeralSharedSecret (27) and partnerDeepLinkToken (83).
+    // Inspect every expiration (25) and spoiler (73), including duplicates.
+    fn context_snapshot(mut buf: &[u8]) -> Option<Vec<u8>> {
+        use prost::encoding::{DecodeContext, WireType, decode_key, decode_varint, skip_field};
+        let mut kept = Vec::new();
+        while !buf.is_empty() {
+            let start = buf;
+            let (tag, wire) = decode_key(&mut buf).ok()?;
+            if matches!(tag, 25 | 73) {
+                if wire != WireType::Varint || decode_varint(&mut buf).ok()? != 0 {
+                    return None;
+                }
+            } else {
+                skip_field(wire, tag, &mut buf, DecodeContext::default()).ok()?;
             }
-        };
-        encode(n, &child, &mut kept);
+            if !matches!(tag, 27 | 74 | 83) {
+                kept.extend_from_slice(&start[..start.len() - buf.len()]);
+            }
+        }
+        Some(kept)
     }
-    Some(kept)
-}
 
-fn media_snapshot(payload: &[u8], kind: u32, depth: usize) -> Option<Vec<u8>> {
-    let mut result = Vec::new();
-    prost::encoding::bytes::encode(
-        kind,
-        &media_body(field(payload, kind)?, kind, depth)?,
-        &mut result,
-    );
-    Some(result)
-}
+    fn clean_context(ctx: &[u8], depth: usize) -> Option<Vec<u8>> {
+        // DWL.A00 -> A01 removes mediaDomainInfo (74). F3w.A03
+        // independently clears the embedded e2EeMediaKey.
+        let mut cleaned = context_snapshot(ctx)?;
+        // F2d.A05 11c2..125e (2.26.43.72): DiB.68 carries two
+        // independent DiW children, even without an ordinary quote.
+        if has_field(&cleaned, 68)? {
+            let pair = field(&cleaned, 68).and_then(|raw| {
+                crate::transport::questions::snapshot_pair(raw, |msg| {
+                    snapshot(msg, root(msg)?, depth + 1)
+                })
+            });
+            cleaned = without_field(&cleaned, 68)?;
+            if let Some(pair) = pair {
+                prost::encoding::bytes::encode(68, &pair, &mut cleaned);
+            }
+        }
+        if !has_field(&cleaned, 3)? {
+            return Some(cleaned);
+        }
+        let nested = field(&cleaned, 3).and_then(|msg| snapshot(msg, root(msg)?, depth + 1));
+        let mut kept = without_field(&cleaned, 3)?;
+        if let Some(nested) = nested {
+            prost::encoding::bytes::encode(3, &nested, &mut kept);
+        } else {
+            // F3w.A08 0094..00de, DWL.A02 and A03. Never orphan an
+            // older author or stanza ID when dropping an unsafe quote.
+            for n in [1, 2, 4] {
+                kept = without_field(&kept, n)?;
+            }
+        }
+        Some(kept)
+    }
 
-fn media_body(mut body: &[u8], kind: u32, depth: usize) -> Option<Vec<u8>> {
-    use prost::encoding::{DecodeContext, WireType, bytes::encode, decode_key, skip_field};
-    let mut kept = Vec::new();
-    let mut seen = [false; 35];
-    while !body.is_empty() {
-        let start = body;
-        let (n, w) = decode_key(&mut body).ok()?;
-        skip_field(w, n, &mut body, DecodeContext::default()).ok()?;
-        // FQr.C9P 00f2..01f2 (DiL), 0220..0376 (DiM),
-        // 038c..0556 (Di0), 056a..0692 (Dhn). Preserve explicit defaults.
-        let expected = match (kind, n) {
+    // F3d.A04 (Android 2.26.43.72): BOZ.1 and BOL.1 both hold
+    // a DiL. Locally omit the signed URL (BOZ.13) from saved replies.
+    fn product_part(raw: &[u8], product: bool, depth: usize) -> Option<Vec<u8>> {
+        let mut kept = without_field(raw, 1)?;
+        if product {
+            kept = without_field(&kept, 13)?;
+        }
+        if has_field(raw, 1)? {
+            let image = media_body(field(raw, 1)?, 3, depth)?;
+            prost::encoding::bytes::encode(1, &image, &mut kept);
+        }
+        Some(kept)
+    }
+
+    // Android 2.26.43.72 F3d.A0A (Di4), F3d.A0B (Di2, Dg1).
+    // Copy repeated manifest entries in order and clean each context at
+    // its own field number. The same tag can hold unrelated data elsewhere.
+    fn attachment_snapshot(payload: &[u8], kind: u32, depth: usize) -> Option<Vec<u8>> {
+        let kept = attachment_body(field(payload, kind)?, kind, depth)?;
+        let mut result = Vec::new();
+        prost::encoding::bytes::encode(kind, &kept, &mut result);
+        Some(result)
+    }
+
+    #[derive(Clone, Copy)]
+    enum CardPart {
+        Message,
+        Header,
+        Footer,
+        Carousel,
+        Template,
+        Title,
+        Buttons,
+    }
+
+    // Android 2.26.43.72 F3d.A03. BOE.1 repeats BOb messages,
+    // DiR.9 is BOW (not DiW), and De0.2 is a bare Dhn audio body.
+    fn card_body(mut raw: &[u8], part: CardPart, depth: usize) -> Option<Vec<u8>> {
+        use CardPart::*;
+        use prost::encoding::{DecodeContext, bytes::encode, decode_key, skip_field};
+        if depth > 8 {
+            return None;
+        }
+        let mut kept = Vec::new();
+        let mut seen = 0u32;
+        while !raw.is_empty() {
+            let start = raw;
+            let (n, w) = decode_key(&mut raw).ok()?;
+            skip_field(w, n, &mut raw, DecodeContext::default()).ok()?;
+            let item = &start[..start.len() - raw.len()];
+            // Treat conflicting oneof cases as ambiguous. Only BOE cards
+            // repeat. Unrelated metadata passes through in its original order.
+            let bit = match (part, n) {
+                (Template, 1 | 2 | 5) | (Title | Buttons, 1..=5) => 1,
+                (Buttons, 8) => 1 << n,
+                (Template, 3 | 4) => 1 << n,
+                (Message, 1 | 3 | 15) => 1 << n,
+                (Message, 4..=7) | (Header, 3 | 4 | 6..=9) | (Footer, 2) => 1,
+                _ => 0,
+            };
+            if seen & bit != 0 {
+                return None;
+            }
+            seen |= bit;
+            let child = || field(item, n);
+            let clean = match (part, n) {
+                // DiS.format and DiS.hydratedTemplate may coexist.
+                // F3d.A05 and A0B use the same media cases for DgY and Dfi.
+                (Template, 1 | 2 | 4) => card_body(child()?, Title, depth)?,
+                (Template, 3) => clean_context(child()?, depth)?,
+                (Template, 5) => card_body(child()?, Message, depth)?,
+                // BOX.2 is a document, unlike DgY.2 (text).
+                (Buttons, 8) => clean_context(child()?, depth)?,
+                (Buttons, 2) | (Title, 1) => media_body(child()?, 7, depth)?,
+                (Title | Buttons, 3) => media_body(child()?, 3, depth)?,
+                (Title | Buttons, 4) => media_body(child()?, 9, depth)?,
+                (Message, 1) => card_body(child()?, Header, depth)?,
+                (Message, 3) => card_body(child()?, Footer, depth)?,
+                (Message, 7) => card_body(child()?, Carousel, depth)?,
+                (Message, 15) => clean_context(child()?, depth)?,
+                (Carousel, 1) => card_body(child()?, Message, depth + 1)?,
+                (Header, 3) => media_body(child()?, 7, depth)?,
+                (Header, 4) => media_body(child()?, 3, depth)?,
+                (Header, 7) => media_body(child()?, 9, depth)?,
+                (Header, 9) => attachment_body(child()?, 30, depth)?,
+                (Footer, 2) => media_body(child()?, 8, depth)?,
+                _ => {
+                    kept.extend_from_slice(item);
+                    continue;
+                }
+            };
+            encode(n, &clean, &mut kept);
+        }
+        Some(kept)
+    }
+
+    fn attachment_body(mut body: &[u8], kind: u32, depth: usize) -> Option<Vec<u8>> {
+        use prost::encoding::{DecodeContext, bytes::encode, decode_key, skip_field};
+        if kind == 42 {
+            return card_body(body, CardPart::Buttons, depth);
+        }
+        // F3d.A0B 0a4e..0a8a. Db1.1 carries a DiW, while Db1.2
+        // retains the original comment target. Do not copy unknown bodies.
+        if kind == 77 {
+            let msg = field(body, 1)?;
+            let nested = snapshot(msg, root(msg)?, depth + 1)?;
+            let mut out = Vec::new();
+            encode(1, &nested, &mut out);
+            if has_field(body, 2)? {
+                encode(2, &field(body, 2)?.to_vec(), &mut out);
+            }
+            return Some(out);
+        }
+        if kind == 25 {
+            return card_body(body, CardPart::Template, depth);
+        }
+        if kind == 45 {
+            return card_body(body, CardPart::Message, depth);
+        }
+        let mut kept = Vec::new();
+        while !body.is_empty() {
+            let start = body;
+            let (n, w) = decode_key(&mut body).ok()?;
+            skip_field(w, n, &mut body, DecodeContext::default()).ok()?;
+            let child = match (kind, n) {
+                // Sticker and archive transport fields. Drop every occurrence.
+                (26, 1 | 3 | 4 | 8 | 10) | (86, 7 | 8 | 9 | 13 | 15 | 17) => continue,
+                // BOW.product, catalog and context (F3d.A04).
+                (30, 1 | 4) => product_part(field(start, n)?, n == 1, depth)?,
+                (26, 17) | (30, 17) | (86, 11) | (129, 5) => {
+                    clean_context(field(start, n)?, depth)?
+                }
+                // Di4.audio is Dhn itself. Locally apply the same limits
+                // and display projection as an ordinary audio quote.
+                (26, 26) => media_body(field(start, n)?, 8, depth)?,
+                // Dg1.embeddedMusic -> 9AJ. F3d.A00 clears artwork secrets.
+                (129, 1) => clean_preview(field(start, n)?, PreviewPart::Music)?,
+                _ => {
+                    kept.extend_from_slice(&start[..start.len() - body.len()]);
+                    continue;
+                }
+            };
+            encode(n, &child, &mut kept);
+        }
+        Some(kept)
+    }
+
+    fn media_snapshot(payload: &[u8], kind: u32, depth: usize) -> Option<Vec<u8>> {
+        let mut result = Vec::new();
+        prost::encoding::bytes::encode(
+            kind,
+            &media_body(field(payload, kind)?, kind, depth)?,
+            &mut result,
+        );
+        Some(result)
+    }
+
+    fn media_body(mut body: &[u8], kind: u32, depth: usize) -> Option<Vec<u8>> {
+        use prost::encoding::{DecodeContext, WireType, bytes::encode, decode_key, skip_field};
+        let mut kept = Vec::new();
+        let mut seen = [false; 35];
+        while !body.is_empty() {
+            let start = body;
+            let (n, w) = decode_key(&mut body).ok()?;
+            skip_field(w, n, &mut body, DecodeContext::default()).ok()?;
+            // FQr.C9P 00f2..01f2 (DiL), 0220..0376 (DiM),
+            // 038c..0556 (Di0), 056a..0692 (Dhn). Preserve explicit defaults.
+            let expected = match (kind, n) {
             (_, 2 | 17)
             | (3, 3 | 16 | 32)
             | (7, 3 | 8 | 16 | 20 | 21)
@@ -783,28 +837,29 @@ fn media_body(mut body: &[u8], kind: u32, depth: usize) -> Option<Vec<u8>> {
             (3, 25) | (8, 21) | (9 | 66, 20) => return None,
             _ => continue,
         };
-        if w != expected || std::mem::replace(seen.get_mut(n as usize)?, true) {
-            return None;
+            if w != expected || std::mem::replace(seen.get_mut(n as usize)?, true) {
+                return None;
+            }
+            if n == 17 {
+                // DWL.A00 -> A01 clears DiB.mediaDomainInfo (74).
+                let ctx = field(start, 17)?;
+                encode(17, &clean_context(ctx, depth)?, &mut kept);
+            } else if (kind, n) == (9, 19) {
+                // FQr.C9P 02ea..0304: EBG.forNumber falls back to A03 (NONE).
+                let mut value = start;
+                decode_key(&mut value).ok()?;
+                let raw = prost::encoding::decode_varint(&mut value).ok()? as i32;
+                prost::encoding::int32::encode(
+                    19,
+                    &if (0..=3).contains(&raw) { raw } else { 0 },
+                    &mut kept,
+                );
+            } else {
+                kept.extend_from_slice(&start[..start.len() - body.len()]);
+            }
         }
-        if n == 17 {
-            // DWL.A00 -> A01 clears DiB.mediaDomainInfo (74).
-            let ctx = field(start, 17)?;
-            encode(17, &clean_context(ctx, depth)?, &mut kept);
-        } else if (kind, n) == (9, 19) {
-            // FQr.C9P 02ea..0304: EBG.forNumber falls back to A03 (NONE).
-            let mut value = start;
-            decode_key(&mut value).ok()?;
-            let raw = prost::encoding::decode_varint(&mut value).ok()? as i32;
-            prost::encoding::int32::encode(
-                19,
-                &if (0..=3).contains(&raw) { raw } else { 0 },
-                &mut kept,
-            );
-        } else {
-            kept.extend_from_slice(&start[..start.len() - body.len()]);
-        }
+        Some(kept)
     }
-    Some(kept)
 }
 
 #[cfg(test)]
@@ -944,6 +999,47 @@ mod tests {
             assert_eq!(strip_message_context(&bad), conversation(""));
             assert_eq!(saved_quote(&bad), conversation(""));
         }
+    }
+
+    #[test]
+    fn comment_snapshot_preserves_target_and_cleans_menu_media() {
+        fn pack(n: u32, b: &[u8]) -> Vec<u8> {
+            let mut out = Vec::new();
+            prost::encoding::bytes::encode(n, &b.to_vec(), &mut out);
+            out
+        }
+        let target = pack(2, &pack(3, b"ID"));
+        let comment = |m: &[u8]| pack(77, &[pack(1, m), target.clone()].concat());
+        for tag in 2..=4 {
+            let menu = |raw: bool| {
+                let mut display = pack(2, b"mime");
+                if raw {
+                    display.extend(pack(1, b"SECRET"));
+                }
+                let ctx = if raw { pack(74, b"SECRET") } else { vec![] };
+                pack(
+                    42,
+                    &[
+                        pack(tag, &display),
+                        pack(6, b"choose"),
+                        pack(8, &ctx),
+                        pack(9, b"a"),
+                        pack(9, b"b"),
+                    ]
+                    .concat(),
+                )
+            };
+            assert_eq!(saved_quote(&menu(true)), menu(false));
+            assert_eq!(saved_quote(&comment(&menu(true))), comment(&menu(false)));
+        }
+        let text = pack(42, &pack(1, b"header"));
+        assert_eq!(saved_quote(&text), text);
+        let mixed = pack(42, &[pack(1, b"header"), pack(2, b"")].concat());
+        assert_eq!(saved_quote(&comment(&mixed)), conversation(""));
+        let concealed = pack(37, &pack(1, &text));
+        assert_eq!(saved_quote(&comment(&concealed)), conversation(""));
+        let dup = pack(77, &[pack(1, &text), pack(1, &text)].concat());
+        assert_eq!(saved_quote(&dup), conversation(""));
     }
 
     #[test]

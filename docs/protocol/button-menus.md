@@ -58,3 +58,26 @@ options and expiry. The fixture media label is synthetic.
 **Unknown.** Forwarded validation exceptions at 0162..017a, runtime
 native-flow support, specialized transformations, attachment retrieval,
 parent matching, sending and live handset behavior remain unverified.
+
+## Saved button menus and comments
+
+**Confirmed static in Android 2.26.43.72.** [F3d.A0B](apk/2.26.43.72-quote-preview-cleanup/clean.txt)
+at 0c52..0d4c passes BOX document, image and video headers through
+A07, A08 and A09 respectively. At 0cc0 it calls DWL.A00 for the
+context. The [BOX descriptor](apk/2.26.43.72-menus/button-BOX.txt)
+places text at 1 and document at 2, the reverse of a hydrated title.
+Image and video still use 3 and 4.
+
+[DiW.77](apk/2.26.43.72-contact-cards/fields.txt) is a comment.
+[Db1.dynamicMethod](apk/2.26.43.72-quote-comment/comment.txt)
+and the [name helper](apk/2.26.43.72-quote-comment/names.txt)
+identify message 1 and targetMessageKey 2. F3d.A0B at 0a4e..0a8a
+recursively cleans the message and writes it back.
+
+**Inferred local policy.** Keep button order, title text and the comment
+target. Use the same display projection as ordinary quotes for media.
+Each comment consumes a level of the existing eight-level budget.
+Ambiguous headers, duplicate message bodies and concealed children
+withhold the affected snapshot. Offline tests nest button menus in
+comments to exercise the two paths together. **Unknown** whether Android
+renders that particular combination.

@@ -143,7 +143,10 @@ fn parent_in(
     let text = if include_text && saved["status"] == "decrypted" {
         serde_json::from_value::<Vec<u8>>(saved["protobuf"].clone())
             .ok()
-            .and_then(|p| quotes::decode(&p))
+            // Group previews flatten text, so validate the original DiW root
+            // and DiB expiration/spoiler flags before discarding its context.
+            .filter(|p| matches!(quotes::root(p), Some(1 | 6)))
+            .and_then(|p| quotes::decode(&quotes::saved_quote(&p)))
             .map(|q| q.text)
     } else {
         None
@@ -539,6 +542,38 @@ pub(super) mod tests {
             );
         }
     }
+    #[test]
+    fn group_preview_does_not_flatten_expiring_or_mixed_text() {
+        let dir = tempfile::tempdir().unwrap();
+        let store = super::super::group_fanout::tests::open(&dir.path().join("preview.redb"));
+        let chat = jid("120363000000000001@g.us");
+        let own = jid("111111111111111@lid");
+        let sender = jid("222222222222222:3@lid");
+        let content = MessageContent::Text {
+            body: "reply".into(),
+            quoted: Some(reference(&chat, &sender, false)),
+            style: Default::default(),
+        };
+        // DiW.6 / Di6.17 / DiB.25 (2.26.43.72). A trailing zero
+        // must not undo an earlier expiration or spoiler flag.
+        for (parent, expected) in [
+            (&b"\x32\x09\x0a\x01X\x8a\x01\x03\xc8\x01\x00"[..], "X"),
+            (b"\x32\x09\x0a\x01X\x8a\x01\x03\xc8\x01\x01", ""),
+            (b"\x32\x0c\x0a\x01X\x8a\x01\x06\xc8\x01\x01\xc8\x01\x00", ""),
+            (b"\x32\x0c\x0a\x01X\x8a\x01\x06\xc8\x04\x01\xc8\x04\x00", ""),
+            (b"\x0a\x01X\x1a\x00", ""),
+        ] {
+            save_parent(&store, &chat, &sender, parent).unwrap();
+            let (encoded, _) = payload(&store, &chat, &own, &content).unwrap();
+            let reply = quotes::decode(&encoded).unwrap();
+            assert_eq!(reply.participant.as_deref(), Some("222222222222222@lid"));
+            assert_eq!(
+                quotes::decode(&reply.quoted.unwrap()).unwrap().text,
+                expected
+            );
+        }
+    }
+
     #[test]
     fn references_do_not_copy_a_foreign_sender_body_or_media_and_inspection_is_read_only() {
         let dir = tempfile::tempdir().unwrap();

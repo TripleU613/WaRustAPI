@@ -129,6 +129,14 @@ struct Pair {
 
 // Dd6.dynamicMethod (2.26.43.72). Rebuild only complete pairs,
 // preserving the distinction between absent and explicit zero IDs.
+#[cfg(any(
+    test,
+    all(
+        feature = "experimental-signal-crypto",
+        feature = "experimental-noise",
+        feature = "experimental-transport"
+    )
+))]
 pub(super) fn snapshot_pair(
     raw: &[u8],
     clean: impl Fn(&[u8]) -> Option<Vec<u8>>,

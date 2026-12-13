@@ -254,6 +254,14 @@ pub(super) fn receipt_now(tx: &ReadTx<'_>, local_ms: i64) -> Result<i64> {
 
 // APK43.72 08q.A04: elapsed baseline, otherwise wall minus saved offset.
 // No historical inferred stanza sample or NTP-preferred A00 is used here.
+#[cfg(any(
+    test,
+    all(
+        feature = "experimental-signal-crypto",
+        feature = "experimental-noise",
+        feature = "experimental-transport"
+    )
+))]
 pub(crate) fn a04_now_in_write(tx: &crate::store::WriteTx<'_>, local_ms: i64) -> Result<i64> {
     let value = tx.get_json::<ConfirmedClock>(Table::Checkpoints, CONFIRMED_KEY, 1)?;
     let (epoch, elapsed) = context();

@@ -1,3 +1,5 @@
+**Saved menus and comments (2026-12-13, offline).** [Button headers and comment bodies](docs/protocol/button-menus.md#saved-button-menus-and-comments) use the same privacy checks as ordinary saved media. Group text previews now withhold mixed and expiring bodies. Live rendering remains unverified.
+
 **Interactive quotes (2026-12-13, offline).** [Carousel snapshots](docs/protocol/product-cards.md#interactive-reply-snapshots) clean supported header and footer media in card order. [Template snapshots](docs/protocol/template-menus.md#saved-template-replies) clean both hydrated slots. Live rendering remains unverified.
 
 **Product quotes (2026-12-13, offline).** [Saved product cards](docs/protocol/product-cards.md#saved-product-replies) clean both product and catalog images. Interactive headers remain unverified.

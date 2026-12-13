@@ -470,6 +470,14 @@ pub fn encrypt_vote(
         enc_iv: Some(iv.to_vec()),
     })
 }
+#[cfg(any(
+    test,
+    all(
+        feature = "experimental-signal-crypto",
+        feature = "experimental-noise",
+        feature = "experimental-transport"
+    )
+))]
 pub(super) use crate::model::poll_results::valid_selection;
 
 #[cfg(test)]

@@ -145,3 +145,36 @@ field number is **unverified here**: field 4 comes from general protocol
 knowledge, and no committed 2.26.37.71 `BWx` dump records it. The fix, once
 traced, is to leave the quote unattributed (or attribute it to that chat) when
 `remoteJid` names a different chat.
+
+## Saved direct reply coverage
+
+**Implemented offline, 2026-12-13.** In the Rust direct outbox,
+`quote_for` reads a saved incoming message and calls `saved_quote`.
+The following table links the Android 2.26.43.72 evidence and the local
+rules applied when building that snapshot.
+
+| Saved content | Projection and evidence |
+| --- | --- |
+| Extended text | [Preview cleanup](messaging-transport.md#quoted-link-previews) and [earlier replies](messaging-transport.md#nested-quote-cleanup) |
+| Ordinary media | [Audio](messaging-transport.md#saved-audio-quote-snapshots), [images, videos and documents](messaging-transport.md#saved-image-video-and-document-quotes), [video notes and wrappers](messaging-transport.md#wrapped-media-quotes) |
+| Stickers and music | [Sticker packs, audio and artwork](messaging-transport.md#sticker-and-music-quotes) |
+| Question pairs | [Both nested messages](questions.md#saved-question-pair-cleanup) |
+| Product and interactive cards | [Product and catalog images](product-cards.md#saved-product-replies), [headers, footers and carousels](product-cards.md#interactive-reply-snapshots) |
+| Templates, buttons and comments | [Alternate formats](template-menus.md#saved-template-replies), [menu headers and comment bodies](button-menus.md#saved-button-menus-and-comments) |
+
+**Limits.** [Private context cleanup](messaging-transport.md#private-fields-in-saved-reply-context)
+covers supported paths. Unrecognized top-level types can still pass through
+with only their outer message context removed. The direct outgoing-history
+branch reconstructs text and otherwise returns an empty conversation.
+These tests do not establish live handset display or group behavior.
+
+## Saved group text previews
+
+**Inferred local policy, Android 2.26.43.72 field mapping.** After
+authenticating the stored group route, group references accept only a
+single conversation or extended text root. Apply the [DiB context checks](messaging-transport.md#private-fields-in-saved-reply-context)
+before flattening to text. Otherwise the copied text could outlive the
+expiration attached to the original. An unsafe parent keeps the reference
+and participant with an empty preview. Tests exercise mixed roots, explicit
+zero, nonzero expiry and conflicting duplicate flags. **Unknown** whether
+Android displays the same fallback.
