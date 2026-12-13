@@ -8,6 +8,7 @@ pub mod annotation;
 pub mod calendar;
 pub mod call_log;
 pub mod ids;
+pub mod image_qr;
 pub mod jid;
 /// Received list menus and product groups.
 pub mod menu;

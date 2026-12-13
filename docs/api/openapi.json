@@ -8153,6 +8153,16 @@
                 "format": "int64",
                 "description": "Raw signed Android timestamp. Units unknown."
               },
+              "image_qr": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 4096,
+                "description": "Private untrusted image QR candidate before feature checks. Maximum 4096 UTF-8 bytes. No URI is opened.",
+                "x-library": [
+                  "whatsapp_api::model::image_qr::ImageQr::required_feature",
+                  "whatsapp_api::model::image_qr::ImageQr::display_text"
+                ]
+              },
               "waveform_bytes": {
                 "type": "integer",
                 "minimum": 1,

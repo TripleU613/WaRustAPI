@@ -1562,6 +1562,7 @@ mod tests {
         image.extend(nested(22, &[4]));
         image.extend_from_slice(b"\xb0\x01\x05");
         image.extend(nested(32, b"garden"));
+        image.extend(nested(34, b"upi://pay?fixture"));
         image.extend(nested(30, b"\x12\x03\x1a\x01X"));
         let key = b"received:15555550100@s.whatsapp.net:COVER";
         let id = hex::encode(Sha256::digest(key));
@@ -1676,6 +1677,12 @@ mod tests {
             assert!(m.media_display.is_none());
         } else {
             let d = m.media_display.as_ref().unwrap();
+            let qr = d.image_qr.as_ref().unwrap();
+            assert_eq!(qr.display_text(|_| None), None);
+            assert_eq!(
+                qr.display_text(|id| Some(id == 0x4c0a)),
+                Some("upi://pay?fixture")
+            );
             let scans = d.progressive.as_ref().unwrap();
             assert_eq!(scans.lengths(), &[4, 5]);
             assert_eq!(scans.first_scan(), (4, &[3; 10]));

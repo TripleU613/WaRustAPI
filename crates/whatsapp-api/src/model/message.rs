@@ -1148,6 +1148,9 @@ pub struct MediaDisplay {
     /// DiM.34 raw smart thumbnail timestamp, units unknown.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub smart_thumbnail_ts: Option<i64>,
+    /// Private, inert image QR candidate before Android feature selection.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub image_qr: Option<super::image_qr::ImageQr>,
     /// Validated progressive image declarations.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub progressive: Option<Box<super::progressive::ProgressiveImage>>,

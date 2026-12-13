@@ -100,6 +100,8 @@ pub(super) fn decode(payload: &[u8], content: &MessageContent) -> Option<Box<Med
             if i.once {
                 return None;
             }
+            // DiL.dynamicMethod 0184..0194. Retain a unique candidate only.
+            result.image_qr = field(raw, 34).and_then(crate::model::image_qr::ImageQr::from_bytes);
             result.progressive = scans::decode(raw).map(Box::new);
             result.image_source = i.image_source.and_then(|n| n.try_into().ok());
             result.width = i.width;
@@ -241,6 +243,19 @@ mod tests {
             Some(crate::model::message::GifAttribution::Klipy)
         );
         assert!(decode(&nested(66, &[raw.as_slice(), b"\xa0\x01\x01"].concat()), &m).is_none());
+    }
+    #[test]
+    fn qr_field_is_image_only_and_fails_independently() {
+        let m = media(MediaKind::Image);
+        let raw = b"\x92\x02\x01X";
+        assert!(decode(&nested(9, raw), &media(MediaKind::Video)).is_none());
+        assert!(decode(&nested(3, &[raw.as_slice(), b"\xc8\x01\x01"].concat()), &m).is_none());
+        for bad in [raw.repeat(2), nested(34, &[255]), nested(34, &[0; 4097])] {
+            let body = [bad, nested(32, b"label")].concat();
+            let d = decode(&nested(3, &body), &m).unwrap();
+            assert_eq!(d.accessibility_label.as_deref(), Some("label"));
+            assert!(d.image_qr.is_none());
+        }
     }
     #[test]
     fn audio_display_preserves_color_independently_of_waveform() {

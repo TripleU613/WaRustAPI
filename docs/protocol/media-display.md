@@ -128,3 +128,22 @@ are dropped. Malformed or display-empty variants are skipped. Unknown quality
 leaves other metadata intact.
 
 **Unknown.** Timestamp units, native limits, rendition selection and playback.
+
+## Image QR selection
+
+**Confirmed, Android 2.26.43.72.** [DiL.dynamicMethod](apk/2.26.43.72-media-image-ingress/image-descriptor.txt)
+0184..0194 declares qrUrl as string 34. [EwA.A03](apk/2.26.43.72-media-image-ingress/image-projector.txt)
+0526..0536 skips empty input. The case-sensitive prefix upi://pay selects
+feature 0x4c0a. At 0562..058e the prefix 000201 plus a Locale.ROOT
+lowercase substring br.gov.bcb.pix jumps directly to the original-string
+store at 055c. The relative branch is -0x19 code units. Other input
+selects 0x878c and jumps to the lookup at 0550. A false lookup skips storage.
+
+**Implemented offline.** The encrypted private event preserves a candidate
+before selection so the library can evaluate it with supplied flag values.
+ImageQr.display_text suppresses gated text when the flag is unknown.
+The decision retains original spelling and performs no QR scanning, URI
+launch, network access or payment validation. Debug output hides the text.
+The local ceiling is 4096 UTF-8 bytes, also enforced on replay. Invalid or
+duplicate fields leave unrelated display data intact. Existing spoiler and
+view-once exclusions apply. **Unknown.** Runtime flag values and native UI.

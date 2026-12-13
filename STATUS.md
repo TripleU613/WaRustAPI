@@ -1,3 +1,5 @@
+**Image QR selection (2026-12-12, offline).** Private image events preserve bounded QR candidates. The library applies Android prefix and feature rules with caller-supplied values. [Evidence](docs/protocol/media-display.md#image-qr-selection).
+
 **Processed video metadata (2026-12-12, offline).** Video events retain bounded variant lists and signed thumbnail timestamps. [Evidence](docs/protocol/media-display.md#processed-video-variants).
 
 **Media sources (2026-12-12, offline).** Image, video and video note events keep recognized source and GIF provider declarations, including explicit zero values. [Evidence](docs/protocol/media-display.md#image-and-video-source-declarations).
