@@ -1587,6 +1587,16 @@ fn number_configured_by(
     Ok(None)
 }
 
+#[cfg(feature = "experimental-transport")]
+fn account_access(login_status: Option<&str>, login_code: Option<i64>) -> &'static str {
+    match (login_status, login_code) {
+        (Some("refused"), Some(403)) => "restricted",
+        (Some("refused"), Some(405)) => "client_version_retired",
+        (Some("refused"), _) => "refused_unknown",
+        _ => "unknown",
+    }
+}
+
 fn accounts_status(cli: &Cli, name: Option<&str>) -> Result<(), Error> {
     use whatsapp_api::store::OpenOptions;
 
@@ -1695,15 +1705,23 @@ fn accounts_status(cli: &Cli, name: Option<&str>) -> Result<(), Error> {
                         entry["outbox_pending"] = serde_json::json!(outbox);
                         entry["actions_queued"] = serde_json::json!(0);
                         entry["login_checkpoint"] = serde_json::json!("none");
+                        entry["login_failure_code"] = serde_json::json!(null);
+                        entry["account_access"] = serde_json::json!("unknown");
 
                         #[cfg(feature = "experimental-transport")]
                         {
                             use whatsapp_api::transport::connection;
-                            if let Ok(login_status) = connection::last_login_status(&store) {
-                                entry["login_checkpoint"] = serde_json::json!(
-                                    login_status.unwrap_or_else(|| "none".to_string())
-                                );
-                            }
+                            let login_status = connection::last_login_status(&store).ok().flatten();
+                            let login_code =
+                                connection::last_login_failure_code(&store).ok().flatten();
+                            entry["login_checkpoint"] = serde_json::json!(
+                                login_status.clone().unwrap_or_else(|| "none".to_string())
+                            );
+                            entry["login_failure_code"] = serde_json::json!(login_code);
+                            entry["account_access"] = serde_json::json!(account_access(
+                                login_status.as_deref(),
+                                login_code,
+                            ));
                             if let Ok(actions) = whatsapp_api::transport::actions::outcomes(&store)
                             {
                                 // Only actions still waiting for a write, not
@@ -1759,9 +1777,14 @@ fn accounts_status(cli: &Cli, name: Option<&str>) -> Result<(), Error> {
                 let actions = entry["actions_queued"].as_u64().unwrap_or(0);
                 let registration_state = entry["registration_state"].as_str().unwrap_or("?");
                 let login_checkpoint = entry["login_checkpoint"].as_str().unwrap_or("?");
+                let account_access = entry["account_access"].as_str().unwrap_or("unknown");
+                let login_code = entry["login_failure_code"]
+                    .as_i64()
+                    .map(|code| format!(" code={code}"))
+                    .unwrap_or_default();
 
                 println!(
-                    "{name}: store={store} phone={phone} registered={registered} registration_state={registration_state} last_authenticated_at={last_auth} login_checkpoint={login_checkpoint} appeal_token_saved={appeal} outbox_pending={outbox} actions_queued={actions}"
+                    "{name}: store={store} phone={phone} registered={registered} registration_state={registration_state} last_authenticated_at={last_auth} login_checkpoint={login_checkpoint}{login_code} account_access={account_access} appeal_token_saved={appeal} outbox_pending={outbox} actions_queued={actions}"
                 );
             }
         }
@@ -3492,6 +3515,23 @@ mod accounts_tests {
         // The default directory (relative to the working directory, the
         // crate source tree under `cargo test`) must not be created either.
         assert!(!std::path::Path::new("lab/accounts/test_profile").exists());
+    }
+
+    #[test]
+    #[cfg(feature = "experimental-transport")]
+    fn account_access_distinguishes_restriction_from_retired_client() {
+        assert_eq!(account_access(Some("refused"), Some(403)), "restricted");
+        assert_eq!(
+            account_access(Some("refused"), Some(405)),
+            "client_version_retired"
+        );
+        assert_eq!(
+            account_access(Some("refused"), Some(500)),
+            "refused_unknown"
+        );
+        assert_eq!(account_access(Some("refused"), None), "refused_unknown");
+        assert_eq!(account_access(Some("success"), Some(403)), "unknown");
+        assert_eq!(account_access(None, Some(403)), "unknown");
     }
 
     #[test]

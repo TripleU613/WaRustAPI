@@ -161,20 +161,24 @@ Rust (`transport::pq_delete`):
   unresolved. An absent A/B reply is unknown and never inferred off.
 - A definite `result` wipes all local KEM rows; consumption markers and the
   next-ID cursor are kept so a late upload reply still validates and IDs are
-  never reused. A refusal keeps the rows and records it; because deletion is
-  idempotent a refused request may be queued again, while a queued or
-  uncertain one blocks a duplicate.
+  never reused. A terminal 4xx also wipes them, matching the native completion
+  guard. Both the removal count and refusal are saved: inspection reports
+  `status=refused`, `rows=0`, `deleted=Some(n)`, never server success. Other
+  errors keep the rows and record the refusal; because deletion is idempotent
+  such a refused request may be queued again, while a queued or uncertain one
+  blocks a duplicate and an empty inventory never queues another delete.
 - **Local differences, deliberate:** no PQ-session deletion and no
-  `pq_session_upgrade_device_state` cleanup (not modelled here), and a
-  terminal 4xx keeps local rows instead of the native wipe because the server
-  deletion is then unconfirmed and the next startup re-queues it.
+  `pq_session_upgrade_device_state` cleanup (not modelled here). Native 5xx
+  backoff is not reproduced as an automatic retry.
 - CLI: `pq-delete --show` inspects the lifecycle and whether the automatic
   trigger is ready; `pq-delete --queue --confirm --allow-live-request` queues
   it manually.
 
 Tests: `delete_request_is_the_native_pq_delete_shape`,
-`queue_requires_inventory_and_wipes_only_after_a_result`,
-`refusal_keeps_rows_and_allows_a_new_request`,
+`queue_requires_inventory_and_wipes_after_a_result`,
+`refusal_keeps_rows_and_allows_a_new_request` (500 keeps the rows),
+`terminal_4xx_wipes_rows_but_preserves_refusal_and_never_requeues_empty_inventory`
+(406 wipes, remains refused and survives reopen),
 `automatic_trigger_needs_a_settled_disabled_property_and_rows`, the fake-link
 `pq_disabled_inventory_is_deleted_once_by_the_native_request`, and the CLI
 guard `pq_delete_needs_show_or_a_confirmed_queue`.

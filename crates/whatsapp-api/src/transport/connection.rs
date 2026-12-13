@@ -289,6 +289,29 @@ fn record_login_reply_checked(
             1,
             &serde_json::json!({"status":status,"code":code,"at":Timestamp::now()}),
         )?;
+        // The official client persists support_ban_appeal_token from a 403
+        // failure response and later drives its review UI from that state.
+        // Preserve the same credential here without creating a missing account.
+        if status != "success"
+            && let Some(token) = reply
+                .get_attr("appeal_token")
+                .and_then(|value| value.as_text())
+                .filter(|token| !token.is_empty() && token.len() <= 4096)
+            && let Some(mut account) = AccountRecord::load_in_write(tx)?
+            && account.credentials.len() < 64
+            && !account
+                .credentials
+                .iter()
+                .any(|credential| credential.name == "noise_appeal_token")
+        {
+            account.credentials.push(ObservedCredential {
+                name: "noise_appeal_token".into(),
+                value: zeroize::Zeroizing::new(token.as_bytes().to_vec()),
+                observed_at: Timestamp::now(),
+                source_step: Some("login-failure".into()),
+            });
+            account.save(tx)?;
+        }
         if status == "success" {
             super::clock::observe_login(tx, reply)?;
             let mut current = AccountRecord::load_in_write(tx)?.ok_or(Error::NotRegistered)?;
@@ -1214,6 +1237,28 @@ pub fn last_login_status(store: &ProtocolStore) -> Result<Option<String>> {
                     .ok_or_else(|| Error::invalid("checkpoint", "status field is not a string"))
             })
             .transpose()
+    })
+}
+
+/// Numeric server reason retained by a refused login. The official client shows
+/// its account-restriction/review UI for this class (403 was independently
+/// observed in a fresh APK install); this getter classifies nothing and grants
+/// no retry.
+pub fn last_login_failure_code(store: &ProtocolStore) -> Result<Option<i64>> {
+    store.read(|tx| {
+        let Some(value) = tx.get_json::<serde_json::Value>(Table::Checkpoints, LOGIN_KEY, 1)?
+        else {
+            return Ok(None);
+        };
+        if value["status"].as_str() != Some("refused") {
+            return Ok(None);
+        }
+        match &value["code"] {
+            serde_json::Value::Null => Ok(None),
+            code => code.as_i64().map(Some).ok_or_else(|| {
+                Error::invalid("checkpoint", "login refusal code is not an integer")
+            }),
+        }
     })
 }
 
@@ -2796,8 +2841,13 @@ pub(super) mod tests {
                 .unwrap();
             assert_eq!(outcome["status"], "refused");
             assert_eq!(outcome["code"], serde_json::json!(code));
+            assert_eq!(
+                last_login_failure_code(&store).unwrap(),
+                code.map(i64::from)
+            );
         }
         record_login_reply(&store, &Node::new("success")).unwrap();
+        assert_eq!(last_login_failure_code(&store).unwrap(), None);
         assert_eq!(
             store
                 .read(|tx| tx.get_json::<serde_json::Value>(
@@ -2825,6 +2875,44 @@ pub(super) mod tests {
         );
         assert_eq!(store.journal_head().unwrap(), head);
     }
+    #[test]
+    fn initial_login_failure_persists_the_first_appeal_token() {
+        let dir = tempfile::tempdir().unwrap();
+        let store = open(&dir.path().join("login-appeal-token.redb"));
+        let failure = |token: &str| {
+            Node::new("failure")
+                .attr("reason", "403")
+                .attr("appeal_token", token)
+        };
+        assert!(matches!(
+            record_login_reply(&store, &failure("first-appeal-token")),
+            Err(Error::Authentication { code: Some(403) })
+        ));
+        let account = store.read(AccountRecord::load).unwrap().unwrap();
+        let tokens: Vec<_> = account
+            .credentials
+            .iter()
+            .filter(|credential| credential.name == "noise_appeal_token")
+            .collect();
+        assert_eq!(tokens.len(), 1);
+        assert_eq!(tokens[0].value.as_slice(), b"first-appeal-token");
+        assert_eq!(tokens[0].source_step.as_deref(), Some("login-failure"));
+
+        // A later refusal cannot replace the first observed credential.
+        record_login_reply(&store, &failure("second-appeal-token")).unwrap_err();
+        let account = store.read(AccountRecord::load).unwrap().unwrap();
+        assert_eq!(
+            account
+                .credentials
+                .iter()
+                .find(|credential| credential.name == "noise_appeal_token")
+                .unwrap()
+                .value
+                .as_slice(),
+            b"first-appeal-token"
+        );
+    }
+
     fn login_snapshot(store: &ProtocolStore) -> Vec<Vec<(Vec<u8>, Vec<u8>)>> {
         store
             .read(|tx| {

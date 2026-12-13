@@ -3116,7 +3116,7 @@ pub(super) fn pq_delete(cli: &super::Cli, show: bool) -> Result<(), Error> {
     });
     if !cli.json {
         println!(
-            "PQ delete: native request needs a definite server result before local KEM rows are removed; no retry after a refusal."
+            "PQ delete: a result or terminal 4xx removes local KEM rows; terminal 4xx stays refused. Other refusals keep rows; no retry is automatic."
         );
     }
     println!(

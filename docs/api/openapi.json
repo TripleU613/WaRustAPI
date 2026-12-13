@@ -4394,6 +4394,23 @@
             ],
             "description": "Last primary-login checkpoint: success, refused, outcome_unknown, or none"
           },
+          "login_failure_code": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "Numeric server reason retained with a refused login, when present"
+          },
+          "account_access": {
+            "type": "string",
+            "enum": [
+              "unknown",
+              "restricted",
+              "client_version_retired",
+              "refused_unknown"
+            ],
+            "description": "Local diagnostic projection of the login checkpoint. refused + 403 is restricted: the exact 2.26.43.72 APK independently showed its 'This account can't use WhatsApp' review UI for this class. refused + 405 is client_version_retired. This grants no retry or appeal authority; refused_unknown means the saved code is absent or not one of those values."
+          },
           "appeal_token_saved": {
             "type": "boolean",
             "description": "True if a ban appeal token is persisted"
@@ -4407,7 +4424,7 @@
             "description": "Number of chat actions queued (blocks, reports, privacy settings)"
           }
         },
-        "description": "Status summary of a registered account"
+        "description": "Status summary of a registered account. account_access and login_failure_code are read-only diagnostics of the saved login checkpoint; restricted does not grant retry and does not itself submit an appeal."
       },
       "DerivedToken": {
         "type": "object",
@@ -11138,7 +11155,7 @@
           "Account"
         ],
         "summary": "Inspect or queue the native PQ prekey deletion",
-        "description": "Reproduces APK 2.26.43.72 DeleteKyberPreKeysJob: when Boolean property 21198 is settled off while local ML-KEM rows exist, the daily-cron condition queues one `iq xmlns=encrypt type=set` with `<op mode=\"delete\"/>` and `<pq_list/>`; `listen` transmits it. A definite result deletes all local KEM rows (consumption markers and the next-ID cursor are kept so a late upload reply still validates); a refusal keeps them and records it. Deletion is idempotent, so a refused request may be queued again; a queued or uncertain one blocks a duplicate, as does an unresolved prekey upload. PQ session deletion and pq_session_upgrade_device_state cleanup are not ported, and the native wipe on a terminal 4xx is deliberately replaced by keep-and-retry because the server deletion would be unconfirmed. --show is read-only; --queue requires --confirm and --allow-live-request. CLI only; no served HTTP route.",
+        "description": "Reproduces APK 2.26.43.72 DeleteKyberPreKeysJob: when Boolean property 21198 is settled off while local ML-KEM rows exist, the daily-cron condition queues one `iq xmlns=encrypt type=set` with `<op mode=\"delete\"/>` and `<pq_list/>`; `listen` transmits it. A definite result deletes all local KEM rows (consumption markers and the next-ID cursor are kept so a late upload reply still validates). A terminal 4xx also deletes them, matching the native deletedPq completion guard, but inspection retains status=refused with the removed-row count rather than reporting server success. Other refusals keep the rows. Deletion is idempotent, so a refused request that kept its rows may be queued again; a queued or uncertain one blocks a duplicate, as does an unresolved prekey upload, and an empty inventory never queues another delete. PQ session deletion and pq_session_upgrade_device_state cleanup are not ported, and native 5xx backoff remains separate. --show is read-only; --queue requires --confirm and --allow-live-request. CLI only; no served HTTP route.",
         "operationId": "pqDeletePrekeys",
         "x-cli": "whatsapp-cli pq-delete",
         "x-transport": [

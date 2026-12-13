@@ -7,8 +7,14 @@ account.
 ## What is saved
 
 The `appeal_token` is automatically extracted and persisted as the `noise_appeal_token`
-credential the moment a `failure` node arrives during login. Future restarts can still
-send it without making another login attempt.
+credential when a `failure` node arrives during the initial Noise login
+(`source_step=login-failure`) or during the active receive loop. Future restarts
+can still send it without making another login attempt. The initial-login path
+was corrected on 2026-11-25 after the exact official APK was observed storing a
+216-character `support_ban_appeal_token` alongside `IN_REVIEW`; the earlier
+implementation only persisted tokens from the active receive loop or a capture
+scan. Empty, oversized and replacement tokens are refused, and no missing
+account is created.
 
 When no credential exists, `ban-appeal` recovers the token from the preserved `failure`
 capture (encoded in the Checkpoints table as `inbound:sha256:<hash>`) and persists it

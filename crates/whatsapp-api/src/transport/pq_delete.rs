@@ -10,10 +10,10 @@
 //!
 //! This module reproduces the request, the local KEM wipe and the trigger. It
 //! does **not** delete saved PQ sessions or the `pq_session_upgrade_device_state`
-//! equivalents (not modelled here), and it wipes only after a definite server
-//! result, not after a terminal refusal: the native code also wipes on a
-//! terminal 4xx, but the server deletion is then unconfirmed, so rows are kept
-//! and the next trigger retries. That difference is deliberate and local.
+//! equivalents (not modelled here). A definite result wipes the local rows. A
+//! terminal 4xx also wipes them, as the native completion does, while retaining
+//! the refusal so inspection never reports that local wipe as server success.
+//! Other errors keep the rows; native 5xx backoff is not an automatic retry here.
 //!
 //! Deletion is idempotent; the settled 21198 reply is the only automatic
 //! trigger, matching the daily cron. An uncertain prekey upload blocks the
@@ -35,10 +35,10 @@ fn invalid(reason: &'static str) -> Error {
 #[derive(Serialize, Deserialize)]
 struct Saved {
     id: String,
-    /// Local rows removed after a definite result.
+    /// Local rows removed after a definite result or terminal 4xx.
     #[serde(default)]
     deleted: Option<usize>,
-    /// A definite refusal was recorded; rows were kept.
+    /// A definite refusal was recorded. A terminal 4xx may also have wiped rows.
     #[serde(default)]
     refused: bool,
 }
@@ -146,7 +146,7 @@ pub struct Inspection {
     pub status: String,
     /// Local KEM rows currently stored.
     pub rows: usize,
-    /// Rows removed by a definite result.
+    /// Rows removed by a definite result or terminal 4xx.
     pub deleted: Option<usize>,
 }
 
@@ -163,10 +163,12 @@ fn inspect_in(tx: &ReadTx<'_>) -> Result<Option<Inspection>> {
     let Some((outcome, _reply)) = actions::view_in(tx, &saved.id)? else {
         return Err(invalid("saved delete action is missing"));
     };
-    let status = if saved.deleted.is_some() {
-        "deleted"
-    } else if saved.refused {
+    let status = if saved.refused {
+        // A terminal 4xx has both markers: local deletion never turns the
+        // server's refusal into a successful response.
         "refused"
+    } else if saved.deleted.is_some() {
+        "deleted"
     } else {
         match outcome.status {
             actions::ActionStatus::Queued => "queued",
@@ -182,9 +184,9 @@ fn inspect_in(tx: &ReadTx<'_>) -> Result<Option<Inspection>> {
     }))
 }
 
-/// Settle the saved delete if `id` is its action. A definite result wipes the
-/// local KEM rows; a refusal is recorded and keeps them. Returns the number of
-/// rows removed when this call performed the wipe.
+/// Settle the saved delete if `id` is its action. A definite result or terminal
+/// 4xx wipes the local KEM rows; other refusals keep them. The refusal remains
+/// recorded in either error case. Returns the rows removed by this call.
 pub fn settle_reply(store: &ProtocolStore, id: &str) -> Result<Option<usize>> {
     let saved: Option<Saved> = store.read(|tx| tx.get_json(Table::Checkpoints, MARKER, 1))?;
     let Some(saved) = saved.filter(|saved| saved.id == id) else {
@@ -196,8 +198,9 @@ pub fn settle_reply(store: &ProtocolStore, id: &str) -> Result<Option<usize>> {
     settle_pending(store)
 }
 
-/// Wipe KEM rows when the saved delete has a definite result. Idempotent; also
-/// run at startup so a crash between reply settlement and the wipe recovers.
+/// Wipe KEM rows when the saved delete has a definite result or terminal 4xx.
+/// Idempotent; also run at startup so a crash between reply settlement and the
+/// wipe recovers. A terminal 4xx retains its refused status after the wipe.
 pub fn settle_pending(store: &ProtocolStore) -> Result<Option<usize>> {
     store.write(|tx| {
         let Some(mut saved) = tx.get_json::<Saved>(Table::Checkpoints, MARKER, 1)? else {
@@ -217,9 +220,22 @@ pub fn settle_pending(store: &ProtocolStore) -> Result<Option<usize>> {
                 Ok(Some(removed))
             }
             actions::ActionStatus::Error => {
-                saved.refused = true;
-                tx.put_json(Table::Checkpoints, MARKER, 1, &saved)?;
-                Ok(None)
+                // C32659EaO.A00 wipes when deletedPq is set, independently of
+                // IQ success. Keep the refusal visible alongside that local wipe.
+                if outcome
+                    .error_code
+                    .is_some_and(|code| (400..=499).contains(&code))
+                {
+                    let removed = super::kem_prekeys::delete_all_in(tx)?;
+                    saved.deleted = Some(removed);
+                    saved.refused = true;
+                    tx.put_json(Table::Checkpoints, MARKER, 1, &saved)?;
+                    Ok(Some(removed))
+                } else {
+                    saved.refused = true;
+                    tx.put_json(Table::Checkpoints, MARKER, 1, &saved)?;
+                    Ok(None)
+                }
             }
             _ => Ok(None),
         }
@@ -251,18 +267,32 @@ mod tests {
     }
 
     fn settle(store: &ProtocolStore, id: &str, result: bool) {
-        actions::reserve_pending(store).unwrap();
-        let reply = if result {
-            crate::binary::Node::new("iq")
-                .attr("id", id)
-                .attr("type", "result")
+        if result {
+            actions::reserve_pending(store).unwrap();
+            actions::record_reply(
+                store,
+                &crate::binary::Node::new("iq")
+                    .attr("id", id)
+                    .attr("type", "result"),
+            )
+            .unwrap();
         } else {
-            crate::binary::Node::new("iq")
+            settle_error(store, id, 500);
+        }
+    }
+
+    fn settle_error(store: &ProtocolStore, id: &str, code: u16) {
+        actions::reserve_pending(store).unwrap();
+        actions::record_reply(
+            store,
+            &crate::binary::Node::new("iq")
                 .attr("id", id)
                 .attr("type", "error")
-                .children(vec![crate::binary::Node::new("error").attr("code", "500")])
-        };
-        actions::record_reply(store, &reply).unwrap();
+                .children(vec![
+                    crate::binary::Node::new("error").attr("code", code.to_string()),
+                ]),
+        )
+        .unwrap();
     }
 
     fn settle_abprops(store: &ProtocolStore, value: &str) {
@@ -308,7 +338,7 @@ mod tests {
     }
 
     #[test]
-    fn queue_requires_inventory_and_wipes_only_after_a_result() {
+    fn queue_requires_inventory_and_wipes_after_a_result() {
         let dir = tempfile::tempdir().unwrap();
         let store = open(&dir.path().join("delete.redb"));
         assert!(queue(&store).is_err());
@@ -348,6 +378,36 @@ mod tests {
         // Deletion is idempotent, so a refused request may be repeated.
         let again = queue(&store).unwrap();
         assert_ne!(again.action_id, queued.action_id);
+    }
+
+    #[test]
+    fn terminal_4xx_wipes_rows_but_preserves_refusal_and_never_requeues_empty_inventory() {
+        let dir = tempfile::tempdir().unwrap();
+        let path = dir.path().join("terminal-refusal.redb");
+        let store = open(&path);
+        settle_abprops(&store, "0");
+        add_row(&store, true);
+        add_row(&store, false);
+        let queued = queue(&store).unwrap();
+        settle_error(&store, &queued.action_id, 406);
+
+        assert_eq!(settle_reply(&store, &queued.action_id).unwrap(), Some(2));
+        let view = inspect(&store).unwrap().unwrap();
+        assert_eq!(view.status, "refused");
+        assert_eq!(view.rows, 0);
+        assert_eq!(view.deleted, Some(2));
+        assert_eq!(settle_pending(&store).unwrap(), None);
+        assert_eq!(settle_reply(&store, &queued.action_id).unwrap(), None);
+        assert!(queue(&store).is_err());
+        assert_eq!(queue_if_disabled(&store).unwrap(), None);
+        assert!(!automatic_trigger_ready(&store).unwrap());
+
+        drop(store);
+        let store = open(&path);
+        assert_eq!(inspect(&store).unwrap(), Some(view));
+        assert_eq!(settle_pending(&store).unwrap(), None);
+        assert_eq!(queue_if_disabled(&store).unwrap(), None);
+        assert!(queue(&store).is_err());
     }
 
     #[test]
