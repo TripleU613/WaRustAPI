@@ -152,6 +152,7 @@ pub(crate) fn reconcile(
     chat: &ChatId,
     p: &PollAddition,
     parent: &AndroidPoll,
+    removed: &std::collections::BTreeSet<String>,
 ) -> Result<()> {
     let key = index(tx, chat, &p.creator, &p.poll_id)?;
     let Some(mut waiting) = load(tx, &key)? else {
@@ -159,6 +160,7 @@ pub(crate) fn reconcile(
     };
     let mut names: Vec<_> = parent.options.iter().map(|o| o.name.clone()).collect();
     PollCheckpoint::extend_vote_options(tx, chat, &p.creator, &p.poll_id, &mut names)?;
+    names.retain(|label| !removed.contains(label));
     let target = MessageKey {
         chat: chat.clone(),
         sender: Some(DeviceAddress::from_jid(&Jid::parse(&p.creator)?)?),

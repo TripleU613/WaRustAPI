@@ -2041,21 +2041,21 @@
       "x-cli": null,
       "x-transport": ["library"],
       "x-live": false,
-      "description": "Offline mutation for a saved pending child using the retained creation and child MessageId. Supply parent_state, status, time_ms, limit_property and displacement_property. Returns PollAckResult and PollChildVisibility. Replacement and displacement reconcile stored ballots. PastDeadline records status 21 for the reserved child. Stale or inconsistent links return Unresolved. Trimmed cursors propagate store errors. Does not authenticate a server response or transmit."
+      "description": "Supported parent edits free capacity while decision indices reference the full stored rows. Offline mutation for a saved pending child using the retained creation and child MessageId. Supply parent_state, status, time_ms, limit_property and displacement_property. Returns PollAckResult and PollChildVisibility. Replacement and displacement reconcile stored ballots. PastDeadline records status 21 for the reserved child. Stale or inconsistent links return Unresolved. Trimmed cursors propagate store errors. Does not authenticate a server response or transmit."
     },
     {
       "symbol": "whatsapp_api::store::poll::PollCheckpoint::save_local_option",
       "x-cli": null,
       "x-transport": ["library"],
       "x-live": false,
-      "description": "Save an unsent pending poll proposal with a retained creation, fresh child MessageId, label and LocalPollRules. A missing account LID yields MissingContributor. LocalPollSave returns Saved(cursor), IdInUse(cursor), MissingContributor or Refused(JournalPollOption). An ID collision gives no assurance of equal content. Retry uncertain commits only with the same ID. No send, server timestamp or acceptance."
+      "description": "Supported parent edits free capacity and keep removed labels reserved. Save an unsent pending poll proposal with a retained creation, fresh child MessageId, label and LocalPollRules. A missing account LID yields MissingContributor. LocalPollSave returns Saved(cursor), IdInUse(cursor), MissingContributor or Refused(JournalPollOption). An ID collision gives no assurance of equal content. Retry uncertain commits only with the same ID. No send, server timestamp or acceptance."
     },
     {
       "symbol": "whatsapp_api::store::poll::PollCheckpoint::prepare_journal_option",
       "x-cli": null,
       "x-transport": ["library"],
       "x-live": false,
-      "description": "Read a retained Android poll and its automatic rows, derive ownership from the saved direction, and apply LocalPollRules to the supplied label using the bundled counter. JournalPollOption returns Prepared with name and option_sha256, Stale, NotPoll, UnresolvedCreator, SnapshotMismatch or Refused with LocalPollError. Trimmed cursors propagate store errors. No reservation, send or mutation."
+      "description": "Supported parent edits free capacity and keep removed labels reserved. Read a retained Android poll and its automatic rows, derive ownership from the saved direction, and apply LocalPollRules to the supplied label using the bundled counter. JournalPollOption returns Prepared with name and option_sha256, Stale, NotPoll, UnresolvedCreator, SnapshotMismatch or Refused with LocalPollError. Trimmed cursors propagate store errors. No reservation, send or mutation."
     },
     {
       "symbol": "whatsapp_api::store::poll::PollCheckpoint::check_journal_edit",

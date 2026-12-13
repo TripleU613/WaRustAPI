@@ -1556,6 +1556,129 @@ mod tests {
         }
     }
     #[test]
+    fn pending_poll_ack_after_edit_reclaims_capacity_without_reusing_original_ids() {
+        use crate::model::{
+            ids::MessageId,
+            message::{MessageChange, MessageUpdate},
+            poll_results::{LocalPollError, LocalPollRules, PollAckResult, PollOptionDecision},
+        };
+        use crate::store::poll::{
+            JournalPollOption, LocalPollAck, LocalPollSave, PollCheckpoint, PollDisplayRow,
+        };
+        let dir = tempfile::tempdir().unwrap();
+        let db = store(&dir);
+        db.write(|tx| {
+            tx.put_json(
+                Table::Checkpoints,
+                b"login-identity",
+                1,
+                &serde_json::json!({"pn":OTHER,"lid":"67890@lid"}),
+            )?;
+            assert!(publish(
+                tx,
+                b"parent",
+                &node().attr("id", "EVENT"),
+                &poll(b"\x1a\x03\x0a\x01D\x58\x01")
+            )?);
+            Ok(())
+        })
+        .unwrap();
+        let header = db
+            .read_events(&ConsumerId::new("edit-ack").unwrap(), EventCursor::START, 1)
+            .unwrap()
+            .events
+            .pop()
+            .unwrap();
+        let SyncEvent::NewMessage(m) = &header.event else {
+            panic!()
+        };
+        let save = |db: &ProtocolStore, id: &str, label: &str, limit| {
+            PollCheckpoint::save_local_option(
+                db,
+                &header,
+                &MessageId::new(id).unwrap(),
+                label,
+                LocalPollRules {
+                    from_me: false,
+                    state: 0,
+                    excluded_chat: false,
+                    group_status: None,
+                    participant_enabled: true,
+                    creator_enabled: false,
+                    group_override: None,
+                    now_ms: 1,
+                    label_limit: 1,
+                    option_limit: Some(limit),
+                },
+            )
+            .unwrap()
+        };
+        assert_eq!(
+            save(&db, "LOCAL", "C", 4),
+            LocalPollSave::Saved(EventCursor(2))
+        );
+        let mut replacement = m.content.clone();
+        let MessageContent::AndroidPoll { poll, .. } = &mut replacement else {
+            panic!()
+        };
+        poll.options.remove(1);
+        db.append_event(SyncEvent::MessageUpdated(MessageUpdate {
+            key: m.key.clone(),
+            server_timestamp: None,
+            change: MessageChange::Edited(Box::new(replacement)),
+        }))
+        .unwrap();
+        drop(db);
+        let db = store(&dir);
+        let ack = LocalPollAck {
+            parent_state: 0,
+            status: 4,
+            time_ms: 200,
+            limit_property: Some(3),
+            displacement_property: 0,
+        };
+        let id = MessageId::new("LOCAL").unwrap();
+        assert_eq!(
+            ack.apply(&db, &header, &id).unwrap().0,
+            PollAckResult::Accepted(PollOptionDecision::Insert)
+        );
+        assert_eq!(
+            save(&db, "REMOVED", " B ", 4),
+            LocalPollSave::Refused(JournalPollOption::Refused(LocalPollError::Duplicate))
+        );
+        assert_eq!(
+            save(&db, "SECOND", "E", 4),
+            LocalPollSave::Saved(EventCursor(4))
+        );
+        let earlier = LocalPollAck {
+            time_ms: 100,
+            ..ack
+        };
+        let second = MessageId::new("SECOND").unwrap();
+        assert_eq!(
+            earlier.apply(&db, &header, &second).unwrap().0,
+            PollAckResult::Accepted(PollOptionDecision::Displace(3))
+        );
+        drop(db);
+        let db = store(&dir);
+        assert_eq!(
+            earlier.apply(&db, &header, &second).unwrap().0,
+            PollAckResult::AlreadyResolved
+        );
+        let rows = db
+            .read(|tx| PollDisplayRow::read(tx, &header))
+            .unwrap()
+            .unwrap();
+        assert_eq!(rows.iter().map(|r| r.id).collect::<Vec<_>>(), [1, 3, 16]);
+        db.append_event(SyncEvent::MessageDeleted(m.key.clone()))
+            .unwrap();
+        assert_eq!(
+            earlier.apply(&db, &header, &second).unwrap().0,
+            PollAckResult::Unresolved
+        );
+    }
+
+    #[test]
     fn local_poll_child_is_pending_once_across_reopen() {
         use crate::model::poll_results::{LocalPollError, LocalPollRules};
         use crate::store::poll::{

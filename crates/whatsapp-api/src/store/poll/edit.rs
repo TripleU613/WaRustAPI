@@ -279,9 +279,6 @@ impl PollCheckpoint {
         let MessageContent::AndroidPoll { poll, .. } = &m.content else {
             return Ok(NotPoll);
         };
-        if superseded(tx, &ConsumerId::new("poll-edit-check")?, &saved, &m.key)? {
-            return Ok(Stale);
-        }
         let Creator::Known(_, current) = creator_rows(tx, &m.key)? else {
             return Ok(UnresolvedCreator);
         };
@@ -289,9 +286,25 @@ impl PollCheckpoint {
         if !checkpoint.matches_originals(poll) {
             return Ok(SnapshotMismatch);
         }
+        let snapshot = checkpoint.snapshot();
+        let Some(visible) = super::results::VisibleBallot::replay(
+            tx,
+            &saved,
+            &ConsumerId::new("poll-edit-check")?,
+            Self::capture(&snapshot, Default::default()),
+        )?
+        else {
+            return Ok(Stale);
+        };
         rules.from_me = m.key.direction == Direction::Outgoing;
         Ok(
-            match poll.prepare_local_option(Some(&checkpoint.snapshot()), label, rules, |_| None) {
+            match poll.prepare_after_edit(
+                Some(&snapshot),
+                label,
+                rules,
+                |_| None,
+                visible.removed.len(),
+            ) {
                 Ok(option) => Prepared(option),
                 Err(e) => Refused(e),
             },

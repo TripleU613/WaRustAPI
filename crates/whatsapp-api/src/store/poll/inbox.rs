@@ -233,7 +233,7 @@ impl PollCheckpoint {
         if let Some((Insert | ReplaceDuplicate(_) | Displace(_), _)) =
             input.apply_message(tx, None, m, |_| None)?
         {
-            super::ballots::reconcile(tx, &m.key.chat, p, parent)?;
+            super::ballots::reconcile(tx, &m.key.chat, p, parent, &Default::default())?;
         }
         Ok(())
     }

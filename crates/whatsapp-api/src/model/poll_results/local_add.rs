@@ -77,6 +77,17 @@ impl AndroidPoll {
         rules: LocalPollRules,
         count: impl FnOnce(&str) -> Option<usize>,
     ) -> Result<PreparedPollOption, LocalPollError> {
+        self.prepare_after_edit(rows, label, rules, count, 0)
+    }
+
+    pub(crate) fn prepare_after_edit(
+        &self,
+        rows: Option<&PollOptionSnapshot<'_>>,
+        label: &str,
+        rules: LocalPollRules,
+        count: impl FnOnce(&str) -> Option<usize>,
+        removed: usize,
+    ) -> Result<PreparedPollOption, LocalPollError> {
         use LocalPollError::*;
         // Eea.A00/A01: the group override belongs only to the creator
         // branch when allowAddOption is false.
@@ -118,7 +129,11 @@ impl AndroidPoll {
         {
             return Err(Ineligible);
         }
-        if rows.rows.len() >= PollAddition::option_limit(rules.option_limit) {
+        // Removed originals free capacity, but keep their keys reserved:
+        // an old selection must not transfer to a new row with the same label.
+        if rows.rows.len().checked_sub(removed).ok_or(MissingRows)?
+            >= PollAddition::option_limit(rules.option_limit)
+        {
             return Err(Full);
         }
         // 3q5.A0l trims persisted names. A hash cannot stand in for a label.

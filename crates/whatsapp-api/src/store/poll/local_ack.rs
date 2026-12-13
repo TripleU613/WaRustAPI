@@ -83,7 +83,6 @@ impl LocalPollAck {
                 || child.key.chat != *chat
                 || child.key.id != *child_id
                 || proposal.poll_id != parent.key.id
-                || superseded(&read, &consumer, &saved, &parent.key)?
                 || superseded(&read, &consumer, &entry, &child.key)?
             {
                 return Ok(unresolved);
@@ -98,6 +97,15 @@ impl LocalPollAck {
             if owner.to_string() != proposal.creator || !stored.matches_originals(poll) {
                 return Ok(unresolved);
             }
+            let Some(visible) = super::results::VisibleBallot::replay(
+                &read,
+                &saved,
+                &consumer,
+                PollCheckpoint::capture(&stored.snapshot(), Default::default()),
+            )?
+            else {
+                return Ok(unresolved);
+            };
             // Only the saved pending child can transition to the late status.
             // Never downgrade an already accepted row on a conflicting replay.
             let mut matching = stored.rows.iter().filter(|r| r.child == Some(id));
@@ -130,12 +138,26 @@ impl LocalPollAck {
                 tx.put_json(Table::Inbox, &status_key, 1, &LATE)?;
                 return Ok((PastDeadline, PollChildVisibility::Unchanged));
             }
-            let mut state = stored.snapshot();
+            // 16C.A00 0ba4..0c16 removes only originals. FZp.Cw9
+            // resolves capacity against the surviving rows. Preserve the
+            // full creation prefix for future parent verification.
+            let mut state = visible.rows.snapshot();
+            let removed = visible.removed.len();
+            let originals = poll.options.len();
+            if removed != 0
+                && stored
+                    .rows
+                    .iter()
+                    .take(originals)
+                    .any(|r| r.source != PollOptionSource::Original)
+            {
+                return Ok(unresolved);
+            }
             let mut views = PollMessageViews {
                 persisted: stored.modes.clone(),
                 ..Default::default()
             };
-            let outcome = state.acknowledge_with_views(
+            let mut outcome = state.acknowledge_with_views(
                 proposal,
                 PollOptionAck {
                     from_me: true,
@@ -152,6 +174,13 @@ impl LocalPollAck {
             // removes them on displacement. Decision indexes are pre-update.
             use crate::model::poll_results::PollOptionDecision::{Displace, ReplaceDuplicate};
             if let Accepted(decision @ (ReplaceDuplicate(i) | Displace(i))) = outcome.0 {
+                // Added rows follow the full original prefix in storage.
+                let i = i + removed;
+                outcome.0 = Accepted(if matches!(decision, ReplaceDuplicate(_)) {
+                    ReplaceDuplicate(i)
+                } else {
+                    Displace(i)
+                });
                 let old = stored.rows[i]
                     .name
                     .as_deref()
@@ -168,6 +197,12 @@ impl LocalPollAck {
                     &proposal.creator,
                     &proposal.poll_id,
                 )?;
+                if removed != 0 {
+                    state.rows.splice(
+                        ..originals - removed,
+                        stored.snapshot().rows.into_iter().take(originals),
+                    );
+                }
                 tx.put_json(
                     Table::Checkpoints,
                     &scope,
@@ -180,7 +215,7 @@ impl LocalPollAck {
                     feature = "experimental-transport"
                 ))]
                 if matches!(outcome.0, Accepted(_)) && parent.key.direction == Direction::Incoming {
-                    super::ballots::reconcile(tx, chat, proposal, poll)?;
+                    super::ballots::reconcile(tx, chat, proposal, poll, &visible.removed)?;
                 }
             }
             Ok(outcome)

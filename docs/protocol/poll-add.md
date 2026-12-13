@@ -745,10 +745,36 @@ counts the remaining editor rows after exclusions.
 share the [results replay](poll-votes.md#results-after-edits). The saved
 creation still identifies the poll. Replay filters an in-memory copy of
 the rows, so a later creator edit cannot restore a removed choice. The
-editor minimum applies after replay and caller exclusions. Option proposal
-saving and acknowledgement still reject an edited parent.
+editor minimum applies after replay and caller exclusions. See [pending choices after edits](#pending-choices-after-edits) for local writes.
 
 **Verified offline.** The creator fixture reopens an addable poll after
 a journal page boundary and an edit. Original IDs 2 and 3 and an accepted
 addition remain. Excluding one of those three disables further removal.
 Deletion invalidates both readers. **Unknown** live editor behavior.
+
+### Pending choices after edits
+
+**Confirmed, Android 2.26.43.72.** [16C.A00](apk/2.26.43.72-poll-edit-time/poll-edit-manager.txt)
+0ba4..0c16 filters originals and preserves separate additions.
+[FZp.Cw9](apk/2.26.43.72-poll-option-ack/poll-option-ack.txt) 00c4..017c
+checks child identity, 0466..0486 handles displacement and 0558..05dc
+marks an accepted pending option. See [acknowledgement](#option-acknowledgement).
+
+**Inferred local behavior.** Preparation, saving and acknowledgement replay
+supported parent edits before deciding capacity. Pending and accepted
+children keep their row IDs. Removed labels stay reserved under the same
+trimmed-name comparison because a recycled label could inherit earlier
+votes. Acknowledgement applies to the surviving rows and maps replacement
+or displacement indices back to the original checkpoint before updating
+ballots. The encrypted checkpoint keeps all original rows for comparison
+with the authenticated creation. During this local acknowledgement,
+waiting votes cannot resolve through a removed original. Changes to the
+child itself, parent deletion or revocation still block resolution.
+
+**Verified offline.** A pending child created before an edit fills a freed
+slot at limit three after restart. An earlier second acknowledgement
+displaces the first addition at stored index 3. Reopening and replaying
+leaves visible IDs 1, 3 and 16. Deletion then prevents replay.
+
+**Unknown** live ordering and native reuse of removed labels. The separate
+incoming peer proposal path still uses the full original count.
