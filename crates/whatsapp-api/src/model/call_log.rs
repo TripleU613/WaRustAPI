@@ -1,4 +1,6 @@
 //! Private Android call log metadata, separate from local calling state.
+mod items;
+pub use items::CallLogItem;
 mod sources;
 pub use sources::{CallListLoad, CallListSource};
 mod sections;

@@ -1,0 +1,67 @@
+# APK-derived structural disassembly: LX/FCa;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method toString(L) flags=0x1 registers=17
+  # full signature: LX/FCa;->toString()Ljava/lang/String;
+  0000..0004 op=08 move-object/from16 v0, v16
+  0004..0008 op=54 iget-object v3, v0, LX/FCa;->A06:LX/DxN;
+  0008..000c op=52 iget v15, v0, LX/FCa;->A00:I
+  000c..0010 op=52 iget v14, v0, LX/FCa;->A01:I
+  0010..0014 op=54 iget-object v13, v0, LX/FCa;->A04:LX/Et5;
+  0014..0018 op=54 iget-object v12, v0, LX/FCa;->A08:Ljava/lang/Integer;
+  0018..001c op=54 iget-object v11, v0, LX/FCa;->A07:Ljava/lang/Integer;
+  001c..0020 op=53 iget-wide v1, v0, LX/FCa;->A02:J
+  0020..0024 op=54 iget-object v10, v0, LX/FCa;->A03:LX/Et5;
+  0024..0028 op=54 iget-object v9, v0, LX/FCa;->A09:Ljava/lang/String;
+  0028..002c op=54 iget-object v8, v0, LX/FCa;->A05:LX/Et5;
+  002c..0030 op=54 iget-object v7, v0, LX/FCa;->A0A:LX/08T;
+  0030..0034 op=55 iget-boolean v6, v0, LX/FCa;->A0B:Z
+  0034..0038 op=55 iget-boolean v5, v0, LX/FCa;->A0D:Z
+  0038..003c op=55 iget-boolean v4, v0, LX/FCa;->A0C:Z
+  003c..0040 op=1a const-string v0, "CallLogItem(callLog="
+  0040..0046 op=71 invoke-static {v3, v0}, LX/1Xl;->A15(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/StringBuilder;
+  0046..0048 op=0c move-result-object v3
+  0048..004c op=1a const-string v0, ", callTypeIcon="
+  004c..0052 op=6e invoke-virtual {v3, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  0052..0058 op=6e invoke-virtual {v3, v15}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+  0058..005c op=1a const-string v0, ", callTypeIconColor="
+  005c..0062 op=6e invoke-virtual {v3, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  0062..0068 op=6e invoke-virtual {v3, v14}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+  0068..006c op=1a const-string v0, ", callTypeLabel="
+  006c..0072 op=6e invoke-virtual {v3, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  0072..0078 op=6e invoke-virtual {v3, v13}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+  0078..007c op=1a const-string v0, ", callTypeLabelColor="
+  007c..0082 op=6e invoke-virtual {v3, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  0082..0088 op=6e invoke-virtual {v3, v12}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+  0088..008c op=1a const-string v0, ", avIcon="
+  008c..0092 op=6e invoke-virtual {v3, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  0092..0098 op=6e invoke-virtual {v3, v11}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+  0098..009c op=1a const-string v0, ", callDateTime="
+  009c..00a2 op=6e invoke-virtual {v3, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  00a2..00a8 op=6e invoke-virtual {v3, v1, v2}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
+  00a8..00ac op=1a const-string v0, ", callDurationString="
+  00ac..00b2 op=6e invoke-virtual {v3, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  00b2..00b8 op=6e invoke-virtual {v3, v10}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+  00b8..00bc op=1a const-string v0, ", callDataString="
+  00bc..00c2 op=6e invoke-virtual {v3, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  00c2..00c8 op=6e invoke-virtual {v3, v9}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  00c8..00cc op=1a const-string v0, ", callerInfoString="
+  00cc..00d2 op=6e invoke-virtual {v3, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  00d2..00d8 op=6e invoke-virtual {v3, v8}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+  00d8..00dc op=1a const-string v0, ", silencedReasonLabelIconPair="
+  00dc..00e2 op=6e invoke-virtual {v3, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  00e2..00e8 op=6e invoke-virtual {v3, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+  00e8..00ec op=1a const-string v0, ", isPlatformManagedBackground="
+  00ec..00f2 op=6e invoke-virtual {v3, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  00f2..00f8 op=6e invoke-virtual {v3, v6}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
+  00f8..00fc op=1a const-string v0, ", isSelected="
+  00fc..0102 op=6e invoke-virtual {v3, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  0102..0108 op=6e invoke-virtual {v3, v5}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
+  0108..010c op=1a const-string v0, ", isRowClickable="
+  010c..0112 op=71 invoke-static {v0, v3, v4}, LX/1Xl;->A12(Ljava/lang/String;Ljava/lang/StringBuilder;Z)Ljava/lang/String;
+  0112..0114 op=0c move-result-object v0
+  0114..0116 op=11 return-object v0
+  # exception table: 0 try range(s)
+.end method

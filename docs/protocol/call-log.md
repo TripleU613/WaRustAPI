@@ -1042,3 +1042,31 @@ retains its original rows. These reads leave the event journal untouched.
 **Unknown.** The device cache eviction policy and the runtime chat mapping
 remain unverified. The Rust key lookup has no persistent cache or row-ID
 index. Callers provide the mapping and join facts.
+
+### Assembling call log items
+
+**Confirmed, Android 2.26.43.72.** [FCa.toString](apk/2.26.43.72-call-list-items/labels.txt)
+reads A0B, A0D and A0C into v6, v5 and v4 at 0030–003c. At 00e8–010c
+it labels those values isPlatformManagedBackground, isSelected and
+isRowClickable. The [constructor](apk/2.26.43.72-call-list-items/fields.txt)
+stores the last three arguments in that order. [CallLogActivityViewModel.A05](apk/2.26.43.72-call-list-items/build.txt)
+sets v30 to null at 006c and v37 to false at 021a, then passes v24–v39
+at 0232. The constructor and label order identify v30 as avIcon and v37
+as the platform background flag. The other fields include separate icon
+and label colors, a call time, duration, data usage, caller and notice.
+[FgL.invoke](apk/2.26.43.72-call-list-items/update.txt) 00ce–0160
+reuses an item with equal clickability and selection. For changed items it
+copies every other field, including the original platform background flag.
+
+**Offline Rust integration.** CallListSnapshot::items_en builds a row for
+each source entry before date grouping. CallListItem::Row indexes this
+array. Supply a clock sample, English duration locale, feature lookup and
+account-local name resolver. The resolver is used only for applicable
+incoming group calls. Debug output hides caller and call details.
+CallSelectionFlags.display_flag represents row clickability.
+CallListSnapshot::refresh_selection stages changes to those flags before
+applying them. An unresolved equality comparison leaves all items intact.
+Existing text allocations survive selection changes.
+
+**Unknown.** The final theme colors, localized resources beyond the
+available English labels, and click handling on a handset remain unverified.

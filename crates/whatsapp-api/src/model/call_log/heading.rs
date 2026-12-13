@@ -169,7 +169,15 @@ impl CallHistoryRow {
         property_3d76: bool,
         resolve: impl FnOnce(&str, i32) -> Option<String>,
     ) -> Option<String> {
-        let modes = self.caller_name_modes()?;
+        self.caller_line_with_modes(self.caller_name_modes()?, property_3d76, resolve)
+    }
+
+    pub(super) fn caller_line_with_modes(
+        &self,
+        modes: CallerNameModes,
+        property_3d76: bool,
+        resolve: impl FnOnce(&str, i32) -> Option<String>,
+    ) -> Option<String> {
         let mode = if property_3d76 {
             modes.property_on
         } else {

@@ -1,3 +1,5 @@
+**Call log items (2026-12-13, offline).** [English detail rows](docs/protocol/call-log.md#assembling-call-log-items) combine the label, icon, time, duration, usage, caller and notice. Selection refresh changes only membership and clickability. Handset rendering remains unverified.
+
 **Stored call details (2026-12-13, offline).** [CallDetailRows](docs/protocol/call-log.md#reading-the-call-detail-list-from-local-storage) connects the same-account read transaction to call-list filtering and date sections. Chat mapping and message joins are supplied by the caller.
 
 **Call history loading (2026-12-13, offline).** [Source rules](docs/protocol/call-log.md#loading-local-call-details) distinguish skipped updates from empty lists. The current key comes from the unfiltered input. Feature state and joined rows must be provided.

@@ -2581,6 +2581,20 @@
       "description": "Report the saved call clock path without exposing the timestamp."
     },
     {
+      "symbol": "whatsapp_api::model::call_log::CallListSnapshot::items_en",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Assemble local rows using selection, appearance_mode, duration_locale, optional clock, enabled property lookup and name resolver. CallLogItem contains row, appearance, heading, av_icon, date_time_ms, duration, data, caller, notice, platform_managed_background and flags. Returns no snapshot on unknown membership."
+    },
+    {
+      "symbol": "whatsapp_api::model::call_log::CallListSnapshot::refresh_selection",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Update selected and display_flag (row clickability) from selection and en5_a06 without recomputing content. Return changed item count or no result without mutation on unknown membership."
+    },
+    {
       "symbol": "whatsapp_api::model::call_log::CallListSource::load",
       "x-cli": null,
       "x-transport": ["library"],

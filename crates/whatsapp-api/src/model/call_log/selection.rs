@@ -23,7 +23,7 @@ impl std::fmt::Debug for CallSelection<'_> {
 pub struct CallSelectionFlags {
     /// FCa.A0D, membership in the selected set.
     pub selected: bool,
-    /// FCa.A0C from A0z. Its visual meaning remains unverified.
+    /// FCa.A0C from A0z. FCa.toString names it isRowClickable.
     pub display_flag: bool,
 }
 
