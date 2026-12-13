@@ -10,6 +10,7 @@ use std::path::{Path, PathBuf};
 
 use serde_json::{Value, json};
 
+mod chart;
 #[path = "coverage_rea.rs"]
 mod rea;
 
@@ -20,19 +21,26 @@ const REPORT: &str = "docs/protocol/apk-coverage.json";
 pub fn run(root: &Path, check: bool) -> Result<(), String> {
     let report = build(root)?;
     let rendered = serde_json::to_string_pretty(&report).map_err(|e| e.to_string())? + "\n";
-    let path = root.join(REPORT);
-    if check {
-        let saved = std::fs::read_to_string(&path)
-            .map_err(|e| format!("cannot read {}: {e}", path.display()))?;
-        if saved != rendered {
-            return Err(format!(
-                "{REPORT} is stale; run `cargo run -p xtask -- apk-coverage` and commit it"
-            ));
+    let chart = chart::render(
+        &report,
+        &rust_files(&root.join("crates/whatsapp-api/src"), root)?,
+    );
+    for (name, rendered) in [(REPORT, rendered), ("docs/protocol/apk-progress.md", chart)] {
+        let path = root.join(name);
+        if check {
+            let saved = std::fs::read_to_string(&path)
+                .map_err(|e| format!("cannot read {}: {e}", path.display()))?;
+            if saved != rendered {
+                return Err(format!(
+                    "{name} is stale; run `cargo run -p xtask -- apk-coverage` and commit it"
+                ));
+            }
+            println!("{name} is current");
+            continue;
         }
-        println!("{REPORT} is current");
-        return Ok(());
+        std::fs::write(&path, rendered)
+            .map_err(|e| format!("cannot write {}: {e}", path.display()))?;
     }
-    std::fs::write(&path, rendered).map_err(|e| format!("cannot write {}: {e}", path.display()))?;
     print_summary(&report);
     Ok(())
 }
@@ -212,12 +220,7 @@ mod tests {
     #[test]
     fn committed_report_is_current() {
         let root = Path::new(env!("CARGO_MANIFEST_DIR")).parent().unwrap();
-        let expected = serde_json::to_string_pretty(&build(root).unwrap()).unwrap() + "\n";
-        let saved = std::fs::read_to_string(root.join(REPORT)).unwrap();
-        assert!(
-            saved == expected,
-            "{REPORT} is stale; run `cargo run -p xtask -- apk-coverage` and commit it"
-        );
+        run(root, true).unwrap();
     }
 
     /// A synthetic tree: two releases, one shared topic, one stale citation.

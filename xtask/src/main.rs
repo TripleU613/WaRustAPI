@@ -73,7 +73,7 @@ enum Cmd {
     /// Compare checksum-verified cached topic files without rescanning either APK.
     ApkResearchDiff { old: PathBuf, new: PathBuf },
     /// Report which releases and Rust files the committed research bundles
-    /// cover (no APK needed); writes docs/protocol/apk-coverage.json.
+    /// cover (no APK needed); writes apk-coverage.json and apk-progress.md in docs/protocol.
     /// Generate fixture vectors from the independent desktop Java protobuf
     /// oracles (docs/protocol/*Oracle.java); needs `java` and the pinned
     /// protobuf-javalite 4.36.1 JAR plus the compiled oracle classes.

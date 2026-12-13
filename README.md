@@ -1,5 +1,7 @@
 # WaRustAPI
 
+[Android evidence coverage by Rust directory](docs/protocol/apk-progress.md)
+
 Experimental Rust workspace for a standalone WhatsApp **primary-device** client.
 The goal is phone-number registration and messaging without a paired phone or
 another running WhatsApp client.

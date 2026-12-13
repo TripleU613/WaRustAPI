@@ -195,6 +195,7 @@ impl Plan {
         } else if path == "docs/protocol/dependency-report.md" {
             self.dependencies = true;
         } else if path == "docs/protocol/apk-coverage.json"
+            || path == "docs/protocol/apk-progress.md"
             || (path.starts_with("docs/protocol/rea/") && path.ends_with(".json"))
             || (path.starts_with("docs/protocol/apk/")
                 && (path.ends_with("/manifest.json") || path.ends_with("/targets.json")))
@@ -402,6 +403,7 @@ mod tests {
     fn coverage_inputs_run_the_xtask_report_check() {
         for path in [
             "docs/protocol/apk-coverage.json",
+            "docs/protocol/apk-progress.md",
             "docs/protocol/apk/2.26.37.71-core/targets.json",
             "docs/protocol/apk/2.26.37.70/manifest.json",
             "docs/protocol/rea/2.26.43.72-registration-recovery/register-phone-number.json",
