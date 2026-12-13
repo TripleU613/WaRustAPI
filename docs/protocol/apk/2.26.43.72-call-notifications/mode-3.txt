@@ -1,0 +1,13 @@
+# APK-derived structural disassembly: LX/DxE;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method <init>(V) flags=0x10001 registers=3
+  # full signature: LX/DxE;-><init>()V
+  0000..0004 op=1a const-string v1, "DISABLED_APP_NOTIFICATIONS"
+  0004..0006 op=12 const/4 v0, #0x3
+  0006..000c op=70 invoke-direct {v2, v1, v0, v0}, LX/E8d;-><init>(Ljava/lang/String;II)V
+  000c..000e op=0e return-void
+  # exception table: 0 try range(s)
+.end method

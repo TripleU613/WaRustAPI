@@ -1,0 +1,122 @@
+{
+  "mode-1": {
+    "class": "LX/DxH;",
+    "file": "mode-1.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "<init>",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log.rs"
+    ]
+  },
+  "mode-2": {
+    "class": "LX/DxF;",
+    "file": "mode-2.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "<init>",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log.rs"
+    ]
+  },
+  "mode-3": {
+    "class": "LX/DxE;",
+    "file": "mode-3.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "<init>",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log.rs"
+    ]
+  },
+  "mode-4": {
+    "class": "LX/DxG;",
+    "file": "mode-4.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "<init>",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log.rs"
+    ]
+  },
+  "mode-5": {
+    "class": "LX/DxK;",
+    "file": "mode-5.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "<init>",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log.rs"
+    ]
+  },
+  "mode-6": {
+    "class": "LX/DxJ;",
+    "file": "mode-6.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "<init>",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log.rs"
+    ]
+  },
+  "mode-7": {
+    "class": "LX/DxI;",
+    "file": "mode-7.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "<init>",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log.rs"
+    ]
+  },
+  "modes": {
+    "class": "LX/E8d;",
+    "file": "modes.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "<clinit>",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log.rs"
+    ]
+  },
+  "reminder": {
+    "class": "LX/ElD;",
+    "file": "reminder.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "<init>",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log.rs"
+    ]
+  },
+  "value": {
+    "class": "LX/E8d;",
+    "file": "value.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "<init>",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log.rs"
+    ]
+  }
+}

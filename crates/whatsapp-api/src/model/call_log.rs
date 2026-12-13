@@ -120,6 +120,62 @@ pub struct CallParticipantColumns {
     pub call_result: i32,
 }
 
+/// Android 2.26.43.72 E8d database values for is_dnd_mode_on.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub enum CallNotificationMode {
+    /// No recorded notification restriction.
+    None,
+    /// Do Not Disturb mode.
+    DoNotDisturb,
+    /// Disabled call notifications.
+    DisabledCalls,
+    /// Disabled application notifications.
+    DisabledApp,
+    /// Disabled group notifications.
+    DisabledGroup,
+    /// Vibrate ringer mode.
+    Vibrate,
+    /// Silent ringer mode.
+    Silent,
+    /// Group chat addition.
+    GroupChatAdd,
+}
+
+impl CallNotificationMode {
+    fn from_column(value: i32) -> Self {
+        // E8d.<clinit>, DxH/F/E/G/K/J/I constructors, F1o.A00 00e8..0122.
+        match value {
+            1 => Self::DoNotDisturb,
+            2 => Self::DisabledCalls,
+            3 => Self::DisabledApp,
+            4 => Self::DisabledGroup,
+            5 => Self::Vibrate,
+            6 => Self::Silent,
+            7 => Self::GroupChatAdd,
+            _ => Self::None,
+        }
+    }
+}
+
+/// Private reminder from a joined Android call cursor.
+#[derive(Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct CallReminder {
+    /// Non-null reminder_id, including an empty string.
+    pub id: String,
+    /// Local message_row_id.
+    pub message_row_id: i64,
+    /// Raw reminder_timestamp.
+    pub timestamp: i64,
+    /// Positive notified value.
+    pub notified: bool,
+}
+
+impl std::fmt::Debug for CallReminder {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str("CallReminder([redacted])")
+    }
+}
+
 /// Local-only Android history fields. Never derived from a sender report.
 #[derive(Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct LocalCallDetails {
@@ -133,6 +189,35 @@ pub struct LocalCallDetails {
     pub joinable: bool,
     /// Whether a device switch terminated the call.
     pub terminated_by_device_switch: bool,
+    /// Absent when the local mode column was never supplied.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub notification_mode: Option<CallNotificationMode>,
+    /// Present only for a non-null joined reminder ID.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub reminder: Option<CallReminder>,
+}
+
+impl LocalCallDetails {
+    /// Replace the notification fields from the same local cursor row.
+    /// Pass None for a missing or null reminder_id. Other reminder
+    /// columns are ignored in that case. This schedules no notification.
+    pub fn apply_notification_columns(
+        &mut self,
+        is_dnd_mode_on: i32,
+        reminder_id: Option<&str>,
+        message_row_id: i64,
+        reminder_timestamp: i64,
+        notified: i32,
+    ) {
+        self.notification_mode = Some(CallNotificationMode::from_column(is_dnd_mode_on));
+        // F1o.A00 01f4..0266 and ElD.<init>. 2L9.A1N tests > 0.
+        self.reminder = reminder_id.map(|id| CallReminder {
+            id: id.to_owned(),
+            message_row_id,
+            timestamp: reminder_timestamp,
+            notified: notified > 0,
+        });
+    }
 }
 
 /// Private local row or candidate for Android's received call history.
@@ -233,6 +318,8 @@ impl CallHistoryColumns {
                 bytes_transferred: self.bytes_transferred,
                 joinable: self.is_joinable_group_call > 0,
                 terminated_by_device_switch: self.terminated_by_device_switch > 0,
+                notification_mode: None,
+                reminder: None,
             }),
         }
     }
@@ -379,5 +466,40 @@ impl std::fmt::Debug for CallParticipantColumns {
 impl std::fmt::Debug for LocalCallDetails {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         f.write_str("LocalCallDetails([redacted])")
+    }
+}
+
+#[test]
+fn android_call_notification_columns_keep_absence_and_unknown_distinct() {
+    use CallNotificationMode as Mode;
+    let legacy = serde_json::json!({"row_id":7,"duration":0,"bytes_transferred":0,"joinable":false,"terminated_by_device_switch":false});
+    let mut local: LocalCallDetails = serde_json::from_value(legacy.clone()).unwrap();
+    assert_eq!(local.notification_mode, None);
+    assert_eq!(serde_json::to_value(&local).unwrap(), legacy);
+    for (value, mode) in [
+        Mode::None,
+        Mode::DoNotDisturb,
+        Mode::DisabledCalls,
+        Mode::DisabledApp,
+        Mode::DisabledGroup,
+        Mode::Vibrate,
+        Mode::Silent,
+        Mode::GroupChatAdd,
+    ]
+    .into_iter()
+    .enumerate()
+    {
+        local.apply_notification_columns(value as i32, Some(""), i64::MAX, i64::MIN, -1);
+        assert_eq!(local.notification_mode, Some(mode));
+        let r = local.reminder.as_ref().unwrap();
+        assert_eq!(
+            (r.id.as_str(), r.message_row_id, r.timestamp, r.notified),
+            ("", i64::MAX, i64::MIN, false)
+        );
+    }
+    for unknown in [-1, 8, i32::MAX] {
+        local.apply_notification_columns(unknown, None, 1, 2, 3);
+        assert_eq!(local.notification_mode, Some(Mode::None));
+        assert!(local.reminder.is_none());
     }
 }

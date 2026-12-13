@@ -207,5 +207,42 @@ CallHistoryRow now need a local field, normally None.
 
 **Verified offline.** The restart fixture supplies shuffled, duplicate,
 foreign and unresolved participants, a negative video flag and a transfer
-count above 32 bits. **Unknown** full phone database import, call links,
-DND mapping and reminder hydration.
+count above 32 bits. **Unknown** full phone database import and call links.
+See [notification columns](#notification-columns) for DND and reminders.
+
+## Notification columns
+
+**Confirmed, Android 2.26.43.72.** [F1o.A00](apk/2.26.43.72-call-columns/read-call.txt)
+0040..004c and 00e8..0122 compare is_dnd_mode_on with the
+[E8d database value](apk/2.26.43.72-call-notifications/value.txt).
+Unknown integers use A07, the zero entry in the
+[initializer](apk/2.26.43.72-call-notifications/modes.txt).
+Each subclass constructor passes the value at 0004..000c.
+
+| Column | Android meaning |
+|---|---|
+| 0 | None |
+| 1 | [Do Not Disturb](apk/2.26.43.72-call-notifications/mode-1.txt) |
+| 2 | [Disabled call notifications](apk/2.26.43.72-call-notifications/mode-2.txt) |
+| 3 | [Disabled app notifications](apk/2.26.43.72-call-notifications/mode-3.txt) |
+| 4 | [Disabled group notifications](apk/2.26.43.72-call-notifications/mode-4.txt) |
+| 5 | [Vibrate](apk/2.26.43.72-call-notifications/mode-5.txt) |
+| 6 | [Silent](apk/2.26.43.72-call-notifications/mode-6.txt) |
+| 7 | [Group chat add](apk/2.26.43.72-call-notifications/mode-7.txt) |
+
+F1o.A00 01f4..0266 skips a missing or null reminder_id. An empty
+string reaches [ElD](apk/2.26.43.72-call-notifications/reminder.txt).
+The message row and timestamp are signed longs. The
+[notified conversion](apk/2.26.43.72-call-columns/positive.txt) tests
+for a positive integer. The [ordinary key lookup](apk/2.26.43.72-call-history/lookup.txt)
+does not select these optional reminder columns.
+
+**Inferred Rust mapping.** Apply the supplied columns to LocalCallDetails
+before saving. Omitted notification_mode distinguishes older records from
+an explicitly decoded None mode. A missing reminder ID clears an earlier
+reminder. Matched reads preserve both fields. Candidates and quotes
+expose neither. This does not schedule notifications.
+
+**Verified offline.** Tests cover all modes, unknown values, legacy JSON,
+empty and absent IDs, signed extremes, debug redaction and encrypted reopen.
+**Unknown** live scheduling and phone database import.

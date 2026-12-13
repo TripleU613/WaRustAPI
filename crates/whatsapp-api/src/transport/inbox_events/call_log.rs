@@ -228,7 +228,7 @@ mod tests {
             part(6, 43, 1, 6),
             part(7, 42, 4, 0),
         ];
-        let prior = columns.project(candidate.key.clone(), None, &rows, |id| {
+        let mut prior = columns.project(candidate.key.clone(), None, &rows, |id| {
             if id == 3 {
                 return None;
             }
@@ -242,7 +242,11 @@ mod tests {
             [("12341@lid".into(), 4), ("12342@lid".into(), 5)]
         );
         assert_eq!(prior.call_type, 0);
-        let details = prior.local.as_ref().unwrap();
+        let details = prior.local.as_mut().unwrap();
+        details.apply_notification_columns(6, Some("private-id"), 19, 1_i64 << 36, 2);
+        let reminder = details.reminder.as_ref().unwrap();
+        assert!(reminder.notified);
+        assert!(!format!("{reminder:?}").contains("private-id"));
         assert_eq!(
             (details.duration, details.bytes_transferred),
             (71, 1_i64 << 36)
