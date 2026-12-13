@@ -1,0 +1,171 @@
+{
+  "assemble": {
+    "class": "LX/Hdu;",
+    "file": "assemble.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A05",
+    "method_shorty": "LLLZ",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/status_ranking.rs"
+    ]
+  },
+  "click": {
+    "class": "LX/HfB;",
+    "file": "click.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A01",
+    "method_shorty": "FL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/status_ranking.rs"
+    ]
+  },
+  "dwell": {
+    "class": "LX/HfB;",
+    "file": "dwell.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A00",
+    "method_shorty": "DL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/status_ranking.rs"
+    ]
+  },
+  "insert": {
+    "class": "LX/Hdu;",
+    "file": "insert.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A00",
+    "method_shorty": "VLLLL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/status_ranking.rs"
+    ]
+  },
+  "keys": {
+    "class": "LX/Ggz;",
+    "file": "keys.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "<clinit>",
+    "method_shorty": "V",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/status_ranking.rs"
+    ]
+  },
+  "like": {
+    "class": "LX/HfB;",
+    "file": "like.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A02",
+    "method_shorty": "FL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/status_ranking.rs"
+    ]
+  },
+  "quick": {
+    "class": "LX/HfB;",
+    "file": "quick.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A03",
+    "method_shorty": "FL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/status_ranking.rs"
+    ]
+  },
+  "ratio": {
+    "class": "LX/GoI;",
+    "file": "ratio.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A00",
+    "method_shorty": "FLL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/status_ranking.rs"
+    ]
+  },
+  "reciprocal": {
+    "class": "LX/HfB;",
+    "file": "reciprocal.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A07",
+    "method_shorty": "FLL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/status_ranking.rs"
+    ]
+  },
+  "reshare": {
+    "class": "LX/HfB;",
+    "file": "reshare.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A04",
+    "method_shorty": "FL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/status_ranking.rs"
+    ]
+  },
+  "reverse": {
+    "class": "LX/HfB;",
+    "file": "reverse.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A08",
+    "method_shorty": "FLL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/status_ranking.rs"
+    ]
+  },
+  "text": {
+    "class": "LX/HfB;",
+    "file": "text.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A05",
+    "method_shorty": "FL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/status_ranking.rs"
+    ]
+  },
+  "view": {
+    "class": "LX/HfB;",
+    "file": "view.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A06",
+    "method_shorty": "FL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/status_ranking.rs"
+    ]
+  }
+}

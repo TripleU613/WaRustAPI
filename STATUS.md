@@ -1,3 +1,5 @@
+**Status engagement rates (2026-12-13, offline).** [Rate preview](docs/protocol/status.md#engagement-rate-preview) computes nine values per window. Feature selection and final ordering remain open.
+
 **Account post totals (2026-12-13, offline).** The status reader [sums account posts](docs/protocol/status.md#account-post-totals) from three calendar cutoffs, including today. Final ranking remains open.
 
 **Status chat inputs (2026-12-13, offline).** The reader can [join chat times and business flags](docs/protocol/status.md#chat-times-and-business-contacts) from resolved snapshots. A missing contact leaves the flag unknown. Final ranking remains open.

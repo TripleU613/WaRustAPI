@@ -1127,3 +1127,33 @@ PostCache per account. Integer overflow fails the preview.
 **Unknown.** The preview assumes one stable calendar snapshot. Cache
 invalidation by other writers and the contribution to the final score
 remain unverified.
+
+## Engagement rate preview
+
+**Confirmed, Android 2.26.43.72.** [Hdu.A05](apk/2.26.43.72-status-rates/assemble.txt)
+05ea–08ee calls HfB for three windows. [Ggz](apk/2.26.43.72-status-rates/keys.txt)
+supplies the numeric feature names. [GoI.A00](apk/2.26.43.72-status-rates/ratio.txt)
+converts both operands to single precision and returns zero for a nonfinite
+or negative quotient. Values above one survive. The disassembly prints
+unknown mnemonics for opcodes c9 and c6. The [Android instruction table](https://source.android.com/docs/core/runtime/dalvik-bytecode)
+identifies these as float division and addition in two-address form.
+
+[Clicks](apk/2.26.43.72-status-rates/click.txt),
+[views](apk/2.26.43.72-status-rates/view.txt),
+[likes](apk/2.26.43.72-status-rates/like.txt),
+[text replies](apk/2.26.43.72-status-rates/text.txt),
+[quick replies](apk/2.26.43.72-status-rates/quick.txt) and
+[reshares](apk/2.26.43.72-status-rates/reshare.txt) divide by impressions.
+[Average dwell](apk/2.26.43.72-status-rates/dwell.txt) divides milliseconds
+by views, then divides by 1000 before widening to double.
+[Reverse views](apk/2.26.43.72-status-rates/reverse.txt) divide incoming
+views by account posts. [Reciprocal score](apk/2.26.43.72-status-rates/reciprocal.txt)
+uses twice the view rate times the reverse rate divided by their sum.
+
+**Local implementation.** Set `include_rates` to true on `status-cache-read`
+to add the 27 values under `rates` after merging today's activity.
+Without post history the null denominator yields zero for reverse and
+reciprocal rates. The preview reports the values before
+[Hdu.A00](apk/2.26.43.72-status-rates/insert.txt) checks the feature mask
+and personalization setting. **Unknown.** Device feature selection,
+model weights and final ordering.

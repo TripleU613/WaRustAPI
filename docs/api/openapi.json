@@ -2297,6 +2297,13 @@
       "description": "Rank resolved frequent group rows by summed type counts and effective chat time."
     },
     {
+      "symbol": "whatsapp_api::model::status_ranking::Windows::ranking_rates",
+      "x-cli": "status-cache-read",
+      "x-transport": ["library", "cli"],
+      "x-live": false,
+      "description": "Project 27 numeric status rates before personalization and feature filtering."
+    },
+    {
       "symbol": "whatsapp_api::model::status_ranking::PostCache::counts",
       "x-cli": "status-cache-read",
       "x-transport": ["library", "cli"],
@@ -23896,6 +23903,7 @@
         "operationId": "statusCacheRead",
         "x-library": [
           "whatsapp_cli::status_engagement::cache_read",
+          "whatsapp_api::model::status_ranking::Windows::ranking_rates",
           "whatsapp_api::model::status_ranking::PostCache::counts",
           "whatsapp_api::model::status_ranking::cache::CacheInput::read",
           "whatsapp_api::model::status_ranking::cache::CacheInput::read_with_participants",
@@ -23916,6 +23924,10 @@
                 "properties": {
                   "source": {
                     "$ref": "#/paths/~1v1~1diagnostics~1status-window-cache/post/requestBody/content/application~1json/schema"
+                  },
+                  "include_rates": {
+                    "type": "boolean",
+                    "default": false
                   },
                   "post_history": {
                     "type": "object",
@@ -24206,6 +24218,123 @@
                           {
                             "type": "null"
                           }
+                        ]
+                      },
+                      "rates": {
+                        "type": "object",
+                        "description": "Unfiltered numeric rates when include_rates is true. Average dwell times use seconds. Without post totals reverse and reciprocal rates are zero.",
+                        "additionalProperties": false,
+                        "properties": {
+                          "ctr_at_1d": {
+                            "type": "number"
+                          },
+                          "view_rate_at_1d": {
+                            "type": "number"
+                          },
+                          "like_rate_at_1d": {
+                            "type": "number"
+                          },
+                          "text_reply_rate_at_1d": {
+                            "type": "number"
+                          },
+                          "quick_reply_rate_at_1d": {
+                            "type": "number"
+                          },
+                          "reshare_at_1d": {
+                            "type": "number"
+                          },
+                          "avg_dwell_time_at_1d": {
+                            "type": "number"
+                          },
+                          "reverse_view_rate_at_1d": {
+                            "type": "number"
+                          },
+                          "reciprocal_view_score_at_1d": {
+                            "type": "number"
+                          },
+                          "ctr_at_7d": {
+                            "type": "number"
+                          },
+                          "view_rate_at_7d": {
+                            "type": "number"
+                          },
+                          "like_rate_at_7d": {
+                            "type": "number"
+                          },
+                          "text_reply_rate_at_7d": {
+                            "type": "number"
+                          },
+                          "quick_reply_rate_at_7d": {
+                            "type": "number"
+                          },
+                          "reshare_at_7d": {
+                            "type": "number"
+                          },
+                          "avg_dwell_time_at_7d": {
+                            "type": "number"
+                          },
+                          "reverse_view_rate_at_7d": {
+                            "type": "number"
+                          },
+                          "reciprocal_view_score_at_7d": {
+                            "type": "number"
+                          },
+                          "ctr_at_30d": {
+                            "type": "number"
+                          },
+                          "view_rate_at_30d": {
+                            "type": "number"
+                          },
+                          "like_rate_at_30d": {
+                            "type": "number"
+                          },
+                          "text_reply_rate_at_30d": {
+                            "type": "number"
+                          },
+                          "quick_reply_rate_at_30d": {
+                            "type": "number"
+                          },
+                          "reshare_at_30d": {
+                            "type": "number"
+                          },
+                          "avg_dwell_time_at_30d": {
+                            "type": "number"
+                          },
+                          "reverse_view_rate_at_30d": {
+                            "type": "number"
+                          },
+                          "reciprocal_view_score_at_30d": {
+                            "type": "number"
+                          }
+                        },
+                        "required": [
+                          "ctr_at_1d",
+                          "view_rate_at_1d",
+                          "like_rate_at_1d",
+                          "text_reply_rate_at_1d",
+                          "quick_reply_rate_at_1d",
+                          "reshare_at_1d",
+                          "avg_dwell_time_at_1d",
+                          "reverse_view_rate_at_1d",
+                          "reciprocal_view_score_at_1d",
+                          "ctr_at_7d",
+                          "view_rate_at_7d",
+                          "like_rate_at_7d",
+                          "text_reply_rate_at_7d",
+                          "quick_reply_rate_at_7d",
+                          "reshare_at_7d",
+                          "avg_dwell_time_at_7d",
+                          "reverse_view_rate_at_7d",
+                          "reciprocal_view_score_at_7d",
+                          "ctr_at_30d",
+                          "view_rate_at_30d",
+                          "like_rate_at_30d",
+                          "text_reply_rate_at_30d",
+                          "quick_reply_rate_at_30d",
+                          "reshare_at_30d",
+                          "avg_dwell_time_at_30d",
+                          "reverse_view_rate_at_30d",
+                          "reciprocal_view_score_at_30d"
                         ]
                       },
                       "my_posts": {

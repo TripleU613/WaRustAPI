@@ -338,3 +338,67 @@ impl PostCache {
         })
     }
 }
+
+/// GoI.A00 (Android 2.26.43.72) uses floatValue on both operands.
+/// Preserve signed zero and finite values above one.
+fn rate(numerator: f32, denominator: f32) -> f32 {
+    let value = numerator / denominator;
+    if value.is_finite() && value >= 0.0 {
+        value
+    } else {
+        0.0
+    }
+}
+
+impl Windows {
+    /// Project the HfB engagement ratios before Hdu.A00 filters feature keys.
+    /// Call on the reader's merged windows. Absent post totals follow
+    /// HfB.A08's null denominator branch.
+    pub fn ranking_rates(
+        &self,
+        posts: Option<PostCounts>,
+    ) -> std::collections::BTreeMap<String, f64> {
+        let mut rates = std::collections::BTreeMap::new();
+        // Hdu.A05 05ea–08ee pairs each HMX with the corresponding global
+        // post count. Ggz.<clinit> supplies the output key spellings.
+        for (suffix, counts, total) in [
+            ("1d", self.day, posts.map(|p| p.day)),
+            ("7d", self.week, posts.map(|p| p.week)),
+            ("30d", self.thirty_days, posts.map(|p| p.thirty_days)),
+        ] {
+            let impressions = counts.impressions as f32;
+            let views = counts.views as f32;
+            let view_rate = rate(views, impressions);
+            let reverse = rate(
+                counts.incoming_views as f32,
+                total.unwrap_or_default() as f32,
+            );
+            // HfB.A07 multiplies left to right before dividing by the sum.
+            let reciprocal = rate(2.0 * view_rate * reverse, view_rate + reverse);
+            for (key, number) in [
+                ("ctr", rate(counts.clicks as f32, impressions)),
+                ("view_rate", view_rate),
+                ("like_rate", rate(counts.likes as f32, impressions)),
+                (
+                    "text_reply_rate",
+                    rate(counts.text_replies as f32, impressions),
+                ),
+                (
+                    "quick_reply_rate",
+                    rate(counts.quick_replies as f32, impressions),
+                ),
+                ("reshare", rate(counts.reshares as f32, impressions)),
+                // HfB.A00 divides by 1000 as a float before widening to double.
+                (
+                    "avg_dwell_time",
+                    rate(counts.dwell_time_ms as f32, views) / 1000.0,
+                ),
+                ("reverse_view_rate", reverse),
+                ("reciprocal_view_score", reciprocal),
+            ] {
+                rates.insert(format!("{key}_at_{suffix}"), f64::from(number));
+            }
+        }
+        rates
+    }
+}

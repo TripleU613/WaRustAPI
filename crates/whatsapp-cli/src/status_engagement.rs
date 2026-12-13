@@ -98,6 +98,8 @@ pub fn cache_read(json: bool) -> Result<(), Error> {
         stored_participants: Option<StoredParticipants>,
         chat_context: Option<ChatContext>,
         post_history: Option<PostHistory>,
+        #[serde(default)]
+        include_rates: bool,
     }
     let Request {
         source,
@@ -105,6 +107,7 @@ pub fn cache_read(json: bool) -> Result<(), Error> {
         stored_participants,
         chat_context,
         post_history,
+        include_rates,
     } = read()?;
     let bytes = blobs
         .into_iter()
@@ -127,7 +130,21 @@ pub fn cache_read(json: bool) -> Result<(), Error> {
         row.my_posts = posts;
     }
     if json {
-        serde_json::to_writer(std::io::stdout().lock(), &results).map_err(std::io::Error::other)?;
+        use serde::Serializer;
+        #[derive(serde::Serialize)]
+        struct Preview<'a> {
+            #[serde(flatten)]
+            input: &'a whatsapp_api::model::status_ranking::cache::RankingInputs,
+            #[serde(skip_serializing_if = "Option::is_none")]
+            rates: Option<std::collections::BTreeMap<String, f64>>,
+        }
+        // Stream one position at a time, including for duplicate user keys.
+        serde_json::Serializer::new(std::io::stdout().lock())
+            .collect_seq(results.iter().map(|input| Preview {
+                input,
+                rates: include_rates.then(|| input.windows.ranking_rates(posts)),
+            }))
+            .map_err(std::io::Error::other)?;
         println!();
     } else {
         println!(

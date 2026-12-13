@@ -486,3 +486,51 @@ fn post_windows_include_today_and_reuse_only_the_matching_offset() {
     data["post_history"]["rows"] = serde_json::json!([row(90, i64::MAX), row(90, 1)]);
     assert!(!run(&data.to_string(), "status-cache-read").status.success());
 }
+
+#[test]
+fn ranking_rates_use_merged_rows_and_float_arithmetic() {
+    let mut data = serde_json::json!({
+        "source":{"input":{"today":100,"day":90,"week":30,"thirty_days":1,"users":[1,2],"signals":[],"rows":[
+            {"user":1,"date_time":100,"counts":{"views":3,"impressions":6,"clicks":9,"likes":-1,"dwell_time_ms":4500,"incoming_views":1,"quick_replies":2,"text_replies":3,"reshares":6}},
+            {"user":1,"date_time":30,"counts":{"impressions":6}},
+            {"user":1,"date_time":1,"counts":{"impressions":12}},
+            {"user":2,"date_time":90,"counts":{"views":1,"clicks":1}}
+        ]}},
+        "blobs":[],"include_rates":true,
+        "post_history":{"rows":[{"date_time":90,"my_posts_count_per_day":4}]}
+    });
+    let preview = |request: &serde_json::Value| {
+        let out = run(&request.to_string(), "status-cache-read");
+        assert!(
+            out.status.success(),
+            "{}",
+            String::from_utf8_lossy(&out.stderr)
+        );
+        serde_json::from_slice::<Vec<serde_json::Value>>(&out.stdout).unwrap()
+    };
+    let rows = preview(&data);
+    let rates = &rows[0]["rates"];
+    assert_eq!(rates.as_object().unwrap().len(), 27);
+    for (key, value) in [
+        ("ctr_at_1d", 1.5),
+        ("view_rate_at_7d", 0.25),
+        ("view_rate_at_30d", 0.125),
+        ("like_rate_at_1d", 0.0),
+        ("text_reply_rate_at_1d", 0.5),
+        ("quick_reply_rate_at_1d", f64::from(2.0_f32 / 6.0)),
+        ("reshare_at_1d", 1.0),
+        ("avg_dwell_time_at_1d", 1.5),
+        ("reverse_view_rate_at_1d", 0.25),
+        ("reciprocal_view_score_at_1d", f64::from(1.0_f32 / 3.0)),
+    ] {
+        assert_eq!(rates[key], value, "{key}");
+    }
+    assert_eq!(rows[1]["rates"]["view_rate_at_1d"], 0.0);
+    data.as_object_mut().unwrap().remove("post_history");
+    assert_eq!(
+        preview(&data)[0]["rates"]["reciprocal_view_score_at_1d"],
+        0.0
+    );
+    data["include_rates"] = false.into();
+    assert!(preview(&data)[0].get("rates").is_none());
+}
