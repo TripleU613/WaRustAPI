@@ -1,0 +1,18 @@
+# APK-derived structural disassembly: LX/F3q;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A09(VLIZ) flags=0x9 registers=4
+  # full signature: LX/F3q;->A09(LX/F3q;IZ)V
+  0000..0004 op=54 iget-object v1, v1, LX/F3q;->A08:Landroid/app/Notification;
+  0004..0008 op=52 iget v0, v1, Landroid/app/Notification;->flags:I
+  0008..000c op=38 if-eqz v3, +0x6
+  000c..000e op=b6 or-int/2addr v2, v0
+  000e..0012 op=59 iput v2, v1, Landroid/app/Notification;->flags:I
+  0012..0014 op=0e return-void
+  0014..0018 op=df xor-int/lit8 v2, v2, #0xff (-1)
+  0018..001a op=b5 and-int/2addr v2, v0
+  001a..001c op=28 goto -0x6
+  # exception table: 0 try range(s)
+.end method

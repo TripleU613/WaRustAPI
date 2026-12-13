@@ -1,0 +1,62 @@
+{
+  "apk_sha256": "887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e",
+  "include_exception_tables": true,
+  "include_register_flow": true,
+  "include_method_signatures": true,
+  "targets": {
+    "label": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/calendar/reminder.rs"
+      ],
+      "anchors": [],
+      "method": "A1L",
+      "class": "LX/2L8;",
+      "method_shorty": "LL"
+    },
+    "title": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/calendar/reminder.rs"
+      ],
+      "anchors": [],
+      "method": "A0P",
+      "class": "LX/F3q;",
+      "method_shorty": "VL"
+    },
+    "text": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/calendar/reminder.rs"
+      ],
+      "anchors": [],
+      "method": "A0O",
+      "class": "LX/F3q;",
+      "method_shorty": "VL"
+    },
+    "truncate": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/calendar/reminder.rs"
+      ],
+      "anchors": [],
+      "method": "A05",
+      "class": "LX/F3q;",
+      "method_shorty": "LL"
+    },
+    "flag": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/calendar/reminder.rs"
+      ],
+      "anchors": [],
+      "method": "A0R",
+      "class": "LX/F3q;",
+      "method_shorty": "VZ"
+    },
+    "flags": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/calendar/reminder.rs"
+      ],
+      "anchors": [],
+      "method": "A09",
+      "class": "LX/F3q;",
+      "method_shorty": "VLIZ"
+    }
+  }
+}

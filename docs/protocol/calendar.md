@@ -292,3 +292,34 @@ the display call because the current response is NotGoing.
 The output includes `display` only after `continue` with settings supplied.
 **Unknown on device.** Whether Android shows a notification after the helper
 is invoked remains unverified.
+
+### Calendar notification builder
+
+**Confirmed in Android 2.26.43.72.** [LX/8bn.A00](apk/2.26.43.72-calendar-notifications/display.txt)
+and [LX/8bm.A00](apk/2.26.43.72-calendar-display/reminder_display.txt) both return
+at the 0014 or 0020 null checks when the chat record or its
+[LX/2L8.A1L label](apk/2.26.43.72-calendar-builder/label.txt) is missing.
+An empty label passes. Both attach the event key under
+`show_event_message_on_create_bundle`. The start path sets A0L to `event`
+and passes 84 to Bhc. The reminder path uses `reminder` and 135.
+These numeric IDs are shared across events. The separate notification tag is
+outside this preview.
+
+[LX/F3q.A0P](apk/2.26.43.72-calendar-builder/title.txt) and
+[A0O](apk/2.26.43.72-calendar-builder/text.txt) independently call
+[A05](apk/2.26.43.72-calendar-builder/truncate.txt) on the label and formatted
+body. It keeps at most 0x1400 UTF-16 units, including a possible unpaired
+high surrogate. Rust counts the retained units and checks whether the next unit
+is a low surrogate. This preserves the cut position without emitting invalid
+Unicode or disclosing text.
+
+To inspect these decisions add the following object as `display.content` in
+either fire preview. Omit `incoming` for a local event.
+
+```json
+{"record_present":true,"title":"Team","body":"Meeting"}
+```
+
+The optional builder result only appears if the helper runs. A ready result
+describes the supplied inputs. **Unknown on device.** Actual localized body
+formatting, OS acceptance and display remain unverified.

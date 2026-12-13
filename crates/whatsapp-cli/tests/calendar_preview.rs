@@ -348,3 +348,46 @@ fn notification_channel_and_fresh_attendance_apply_to_both_alarms() {
         assert!(muted.get("display").is_none());
     }
 }
+
+#[test]
+fn notification_builder_guards_and_utf16_limits_are_redacted() {
+    for (mut input, category, id) in [
+        (
+            json!({"kind":"start_fire","start_ms":10000,"now_ms":9000,"canceled":false,"muted":false,"archived":false}),
+            "event",
+            84,
+        ),
+        (
+            json!({"kind":"reminder_fire","event":candidate()["event"],"now_ms":9000,"start_check_ms":9000,"canceled":false,"muted":false,"archived":false}),
+            "reminder",
+            135,
+        ),
+    ] {
+        input["display"] = json!({"sdk_int":26,"channel_capable":true,"channel_present":true,"content":{"record_present":false}});
+        assert_eq!(
+            preview(input.clone())["display"]["builder"]["status"],
+            "missing_record"
+        );
+        input["display"]["content"]["record_present"] = json!(true);
+        assert_eq!(
+            preview(input.clone())["display"]["builder"]["status"],
+            "missing_title"
+        );
+        input["display"]["content"]["title"] = json!("");
+        let empty = preview(input.clone());
+        assert_eq!(empty["display"]["builder"]["title"]["kept_utf16"], 0);
+        assert!(empty["display"]["builder"]["body"].is_null());
+        input["display"]["content"]["title"] = json!("x".repeat(5119) + "🚲private");
+        input["display"]["content"]["body"] = json!("🚲".repeat(2560));
+        let result = preview(input.clone());
+        assert!(!result.to_string().contains("private"));
+        assert_eq!(
+            result["display"]["builder"],
+            json!({"status":"ready","category":category,"notification_id":id,
+            "title":{"kept_utf16":5120,"truncated":true,"split_surrogate":true},
+            "body":{"kept_utf16":5120,"truncated":false,"split_surrogate":false}})
+        );
+        input["display"]["incoming"] = json!({"attendance":"NotGoing","include_unknown":true});
+        assert!(preview(input)["display"].get("builder").is_none());
+    }
+}

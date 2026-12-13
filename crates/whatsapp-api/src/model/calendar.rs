@@ -331,7 +331,11 @@ impl CalendarPreview {
                 let decision =
                     reminder::start_fire(*start_ms, *now_ms, *canceled, *muted, *archived);
                 CalendarResult::StartFire {
-                    display: reminder::display(&decision, display.as_ref()),
+                    display: reminder::display(
+                        &decision,
+                        display.as_ref(),
+                        reminder::NotificationKind::Start,
+                    ),
                     decision,
                 }
             }
@@ -356,7 +360,11 @@ impl CalendarPreview {
             } => {
                 let decision = event.fire(*canceled, *now_ms, *start_check_ms, *muted, *archived);
                 CalendarResult::Reminder {
-                    display: reminder::display(&decision, display.as_ref()),
+                    display: reminder::display(
+                        &decision,
+                        display.as_ref(),
+                        reminder::NotificationKind::Reminder,
+                    ),
                     decision,
                 }
             }

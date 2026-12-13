@@ -286,6 +286,7 @@ pub struct DisplayContext {
     channel_capable: bool,
     channel_present: bool,
     incoming: Option<Response>,
+    content: Option<Content>,
 }
 
 /// Source of the channel argument passed to the notification helper.
@@ -305,9 +306,15 @@ pub enum Channel {
 pub struct Display {
     channel: Channel,
     invoke_display: bool,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    builder: Option<Builder>,
 }
 
-pub(super) fn display(decision: &Decision, context: Option<&DisplayContext>) -> Option<Display> {
+pub(super) fn display(
+    decision: &Decision,
+    context: Option<&DisplayContext>,
+    kind: NotificationKind,
+) -> Option<Display> {
     if !matches!(decision, Decision::Continue) {
         return None;
     }
@@ -322,8 +329,86 @@ pub(super) fn display(decision: &Decision, context: Option<&DisplayContext>) -> 
         Channel::Other
     };
     // LX/8dM.invoke 0038 and 0118 gate A00 on a fresh LX/87y.A01 response.
+    let invoke_display = ctx.incoming.as_ref().is_none_or(Response::allowed);
+    let builder = if invoke_display {
+        ctx.content.as_ref().map(|c| c.build(kind))
+    } else {
+        None
+    };
     Some(Display {
         channel,
-        invoke_display: ctx.incoming.as_ref().is_none_or(Response::allowed),
+        invoke_display,
+        builder,
     })
+}
+
+pub(super) enum NotificationKind {
+    Start,
+    Reminder,
+}
+
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct Content {
+    record_present: bool,
+    title: Option<String>,
+    body: Option<String>,
+}
+impl std::fmt::Debug for Content {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str("Content([redacted])")
+    }
+}
+
+#[derive(Debug, Serialize)]
+#[serde(tag = "status", rename_all = "snake_case")]
+enum Builder {
+    MissingRecord,
+    MissingTitle,
+    Ready {
+        category: &'static str,
+        notification_id: u16,
+        title: TextLimit,
+        body: Option<TextLimit>,
+    },
+}
+#[derive(Debug, Serialize)]
+struct TextLimit {
+    kept_utf16: usize,
+    truncated: bool,
+    split_surrogate: bool,
+}
+fn text_limit(value: &str) -> TextLimit {
+    // LX/F3q.A05 takes subSequence(0, 0x1400) for both A0P and A0O.
+    const LIMIT: usize = 0x1400;
+    let mut units = value.encode_utf16();
+    let kept_utf16 = units.by_ref().take(LIMIT).count();
+    let next = units.next();
+    TextLimit {
+        kept_utf16,
+        truncated: next.is_some(),
+        split_surrogate: matches!(next, Some(0xdc00..=0xdfff)),
+    }
+}
+impl Content {
+    fn build(&self, kind: NotificationKind) -> Builder {
+        // LX/8bn.A00 and LX/8bm.A00 return at 0014 and 0020 for nulls.
+        if !self.record_present {
+            return Builder::MissingRecord;
+        }
+        let Some(title) = self.title.as_deref() else {
+            return Builder::MissingTitle;
+        };
+        // A0L at 009c and final LX/12Q.Bhc argument at 0168 or 016e.
+        let (category, notification_id) = match kind {
+            NotificationKind::Start => ("event", 0x54),
+            NotificationKind::Reminder => ("reminder", 0x87),
+        };
+        Builder::Ready {
+            category,
+            notification_id,
+            title: text_limit(title),
+            body: self.body.as_deref().map(text_limit),
+        }
+    }
 }
