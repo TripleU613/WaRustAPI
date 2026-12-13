@@ -15076,7 +15076,7 @@
           "whatsapp_api::transport::groups::reloaded_suggested_groups",
           "whatsapp_api::transport::groups::suggested_group_counts"
         ],
-        "description": "CLI only. Default output counts suggestions or reports no saved result. JSON exposes private metadata. Null means no accepted result for this account. An empty array is a saved result. Suggestions do not establish membership. With --cache, JSON returns null or an object with ordered rows, changed (last set comparison) and banner_acknowledged (reset to false on change). Unknown flags are null. Choose at most one of --cache, --reloaded and --counts. Reload projects the array after database replacement and sorting. Counts return distinct group IDs as a total and the number of surviving suggestions strictly newer than --view-time-seconds. Inspection does not advance the view time.",
+        "description": "CLI only. Default output counts suggestions or reports no saved result. JSON exposes private metadata. Null means no accepted result for this account. An empty array is a saved result. Suggestions do not establish membership. With --cache, JSON returns null or an object with ordered rows, changed (last set comparison) and banner_acknowledged (reset to false on change). Unknown flags are null. Choose at most one of --cache, --reloaded and --counts. Reload projects the array after database replacement and sorting. Counts return distinct group IDs as a total and the number of surviving suggestions strictly newer than --view-time-seconds. Inspection does not advance the view time. Without an explicit override, --counts uses the saved view time for this account and community, or zero if absent.",
         "parameters": [
           {
             "$ref": "#/components/parameters/Profile"
@@ -15137,10 +15137,9 @@
             "required": false,
             "schema": {
               "type": "integer",
-              "format": "int64",
-              "default": 0
+              "format": "int64"
             },
-            "description": "--view-time-seconds requires --counts. Signed seconds since epoch.",
+            "description": "--view-time-seconds overrides the saved cutoff for this --counts read only. Signed seconds since epoch.",
             "in": "query"
           }
         ],
@@ -15206,6 +15205,79 @@
                       }
                     }
                   ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Groups"
+        ],
+        "x-cli": "whatsapp-cli group suggestions",
+        "x-transport": [
+          "cli"
+        ],
+        "x-live": false,
+        "summary": "Record a local suggestion management view",
+        "operationId": "markSuggestionsViewed",
+        "description": "CLI only. --mark-viewed stores the current clock in seconds for this account and community, even before a result exists. Exclusive with all inspection modes. Does not send receipts or acknowledge a banner.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Profile"
+          },
+          {
+            "$ref": "#/components/parameters/Store"
+          },
+          {
+            "$ref": "#/components/parameters/Account"
+          },
+          {
+            "$ref": "#/components/parameters/KeyEnv"
+          },
+          {
+            "$ref": "#/components/parameters/ProfilesDir"
+          },
+          {
+            "in": "path",
+            "name": "parent",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Parent group JID."
+          },
+          {
+            "name": "mark_viewed",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "boolean",
+              "const": true
+            },
+            "description": "--mark-viewed"
+          }
+        ],
+        "x-library": [
+          "whatsapp_api::transport::groups::mark_suggestions_viewed"
+        ],
+        "responses": {
+          "200": {
+            "description": "Saved local view time.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "view_time_seconds"
+                  ],
+                  "properties": {
+                    "view_time_seconds": {
+                      "type": "integer",
+                      "format": "int64"
+                    }
+                  }
                 }
               }
             }

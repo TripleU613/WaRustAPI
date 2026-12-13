@@ -2697,8 +2697,18 @@ pub(super) fn group(cli: &super::Cli, cmd: &super::GroupCmd) -> Result<(), Error
             reloaded,
             counts,
             view_time_seconds,
+            mark_viewed,
         } => {
             let parent = Jid::parse(parent)?;
+            if *mark_viewed {
+                let seconds = groups::mark_suggestions_viewed(&store, &parent)?;
+                if cli.json {
+                    println!("{}", serde_json::json!({"view_time_seconds":seconds}));
+                } else {
+                    println!("Recorded local suggestion view");
+                }
+                return Ok(());
+            }
             if *counts {
                 let saved = groups::suggested_group_counts(&store, &parent, *view_time_seconds)?;
                 if cli.json {

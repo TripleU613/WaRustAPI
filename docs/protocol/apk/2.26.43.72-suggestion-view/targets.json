@@ -1,0 +1,26 @@
+{
+  "now": {
+    "class": "LX/08q;",
+    "file": "now.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A00",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/groups/suggestions.rs"
+    ]
+  },
+  "view": {
+    "class": "LX/3jj;",
+    "file": "view.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "invokeSuspend",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/groups/suggestions.rs"
+    ]
+  }
+}

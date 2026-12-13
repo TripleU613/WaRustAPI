@@ -375,7 +375,8 @@ Usage: whatsapp-cli group suggestions [OPTIONS]...
 | --cache | CACHE | no |  |  | `true`, `false` | Show Android cache order, change detection and banner state |
 | --reloaded | RELOADED | no |  |  | `true`, `false` | Project the cache after Android database reload |
 | --counts | COUNTS | no |  |  | `true`, `false` | Count distinct groups and new suggestions after database replacement |
-| --view-time-seconds | VIEW_TIME_SECONDS | no |  |  |  | Last view in seconds for --counts (defaults to zero) |
+| --mark-viewed | MARK_VIEWED | no |  |  | `true`, `false` | Record a local management view without sending a receipt |
+| --view-time-seconds | VIEW_TIME_SECONDS | no |  |  |  | Override saved view seconds for --counts without writing |
 |  | PARENT | yes |  |  |  | Parent community group JID |
 
 ## whatsapp-cli group own-lid

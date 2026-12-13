@@ -4289,4 +4289,31 @@ view time and banner state. No accepted response yields JSON null.
 nonpositive count normalization, strict signed cutoffs, missing results and
 empty results after restart.
 
-**Unknown.** Native view-time updates, failed database writes and live refresh.
+**Unknown.** Failed database writes and live refresh.
+
+## Suggestion view time
+
+**Confirmed in Android 2.26.43.72.** The management view model branch in
+[3jj.invokeSuspend](apk/2.26.43.72-suggestion-view/view.txt) at 1140–11e8
+takes the community JID from A06. It converts [08q.A00](apk/2.26.43.72-suggestion-view/now.txt)
+milliseconds to seconds using TimeUnit, updates
+`community_settings.suggested_groups_view_time_seconds` by community JID,
+then inserts if the update matched no row. This store is independent of
+suggestion rows. [8bX.run](apk/2.26.43.72-suggestion-counts/counts.txt)
+uses that value at 0402–0472 for the strict creation-time cutoff.
+
+**Inferred Rust mapping.** `group suggestions <PARENT> --mark-viewed` explicitly
+records a management view. It upserts an encrypted, account-bound checkpoint
+even before the first result. It leaves the pending banner acknowledgement
+unchanged and sends no receipt. JSON returns `view_time_seconds`.
+`--counts` reads rows and cutoff in the same transaction. Missing or stale
+account markers use zero. `--view-time-seconds` changes one read only.
+
+**Offline tested.** Pre-result write, restart, parent isolation, foreign
+authority, read override, backward clock correction, signed truncation,
+unchanged banner and incompatible CLI modes.
+
+**Unknown and incomplete.** The native clock prefers an elapsed-time NTP
+baseline. Rust uses the available [fallback](token-clock-producers.md) with a
+confirmed elapsed baseline or wall time adjusted by the saved offset. Native
+UI activation and downstream observer dispatch remain unported.

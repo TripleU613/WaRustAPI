@@ -5,7 +5,10 @@ use super::super::{
     receipts,
 };
 use super::{GroupSnapshot, Jid, Node, ProtocolStore, Result, Table, invalid, key, links};
-use crate::{session::AccountRecord, store::WriteTx};
+use crate::{
+    session::AccountRecord,
+    store::{ReadTx, WriteTx},
+};
 use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
 
@@ -259,29 +262,78 @@ pub fn reloaded_suggested_groups(
     Ok(read_saved(store, parent)?.map(Saved::reloaded))
 }
 
-/// Inspect Android suggestion counts. Missing community view time defaults to zero.
+#[derive(Serialize, Deserialize)]
+struct LastView {
+    authority: [u8; 32],
+    seconds: i64,
+}
+
+fn view_key(parent: &Jid) -> String {
+    format!("community-suggestions-view:{parent}")
+}
+
+/// Record a local opening of the suggestion manager. Returns the stored epoch
+/// seconds. Does not acknowledge the banner or send a receipt.
+pub fn mark_suggestions_viewed(store: &ProtocolStore, parent: &Jid) -> Result<i64> {
+    record_view(store, parent, super::Timestamp::now().as_millis())
+}
+
+fn record_view(store: &ProtocolStore, parent: &Jid, local_ms: i64) -> Result<i64> {
+    parent.require_group_id()?;
+    store.write(|tx| {
+        let authority = account_authority::fingerprint(
+            tx.generation(),
+            AccountRecord::load_in_write(tx)?.as_ref(),
+        )?;
+        // 3jj.invokeSuspend 1174..11e8 upserts community_settings independently
+        // of response arrival. 08q.A00 falls back to A04 without an NTP baseline.
+        let seconds = super::super::clock::a04_now_in_write(tx, local_ms)? / 1000;
+        tx.put_json(
+            Table::Checkpoints,
+            view_key(parent).as_bytes(),
+            1,
+            &LastView { authority, seconds },
+        )?;
+        Ok(seconds)
+    })
+}
+
+/// Inspect Android suggestion counts. An explicit cutoff overrides the saved
+/// community view time for this read only. Missing view time defaults to zero.
 pub fn suggested_group_counts(
     store: &ProtocolStore,
     parent: &Jid,
     view_time_seconds: Option<i64>,
 ) -> Result<Option<SuggestionCounts>> {
-    Ok(read_saved(store, parent)?.map(|s| s.counts(view_time_seconds.unwrap_or_default())))
+    parent.require_group_id()?;
+    store.read(|tx| {
+        let Some(result) = saved_in(tx, parent)? else {
+            return Ok(None);
+        };
+        let cutoff = match view_time_seconds {
+            Some(t) => t,
+            None => tx
+                .get_json::<LastView>(Table::Checkpoints, view_key(parent).as_bytes(), 1)?
+                .filter(|v| v.authority == result.authority)
+                .map_or(0, |v| v.seconds),
+        };
+        Ok(Some(result.counts(cutoff)))
+    })
 }
 
 fn read_saved(store: &ProtocolStore, parent: &Jid) -> Result<Option<Saved>> {
     parent.require_group_id()?;
-    store.read(|tx| {
-        let Some(result) = tx.get_json::<Saved>(Table::Checkpoints, saved(parent).as_bytes(), 1)?
-        else {
-            return Ok(None);
-        };
-        let authority =
-            account_authority::fingerprint(tx.generation(), AccountRecord::load(tx)?.as_ref())?;
-        if result.authority != authority {
-            return Ok(None);
-        }
-        Ok(Some(result))
-    })
+    store.read(|tx| saved_in(tx, parent))
+}
+
+fn saved_in(tx: &ReadTx<'_>, parent: &Jid) -> Result<Option<Saved>> {
+    let Some(result) = tx.get_json::<Saved>(Table::Checkpoints, saved(parent).as_bytes(), 1)?
+    else {
+        return Ok(None);
+    };
+    let authority =
+        account_authority::fingerprint(tx.generation(), AccountRecord::load(tx)?.as_ref())?;
+    Ok((result.authority == authority).then_some(result))
 }
 
 #[cfg(test)]
@@ -456,6 +508,70 @@ mod tests {
         let empty = Saved::replace(Some(old), [1; 32], Vec::new());
         assert_eq!(empty.changed, Some(false));
         assert_eq!(empty.banner_acknowledged, None);
+    }
+
+    #[test]
+    fn suggested_groups_view_survives_refresh_and_is_scoped_to_parent_and_account() {
+        let dir = tempfile::tempdir().unwrap();
+        let path = dir.path().join("view.redb");
+        let parent = Jid::parse("901@g.us").unwrap();
+        let other = Jid::parse("902@g.us").unwrap();
+        let s = open(&path);
+        assert!(mark_suggestions_viewed(&s, &Jid::parse("100@lid").unwrap()).is_err());
+        assert_eq!(record_view(&s, &parent, 12_999).unwrap(), 12);
+        assert_eq!(suggested_group_counts(&s, &parent, None).unwrap(), None);
+        let mut row = mex::parse_json_response(&result("id", json!([edge()])))
+            .unwrap()
+            .suggested_groups(&parent)
+            .unwrap()
+            .remove(0);
+        row.creation_time = 12;
+        s.write(|tx| {
+            let authority = account_authority::fingerprint(tx.generation(), None)?;
+            for jid in [&parent, &other] {
+                row.parent = jid.to_string();
+                let saved_rows = Saved::replace(None, authority, vec![row.clone()]);
+                tx.put_json(Table::Checkpoints, saved(jid).as_bytes(), 1, &saved_rows)?;
+            }
+            Ok(())
+        })
+        .unwrap();
+        drop(s);
+        let s = open(&path);
+        let count = |p: &Jid, t| {
+            suggested_group_counts(&s, p, t)
+                .unwrap()
+                .unwrap()
+                .new_suggestions
+        };
+        assert_eq!(count(&parent, Some(11)), 1);
+        assert_eq!(count(&parent, None), 0);
+        assert_eq!(count(&other, None), 1);
+        assert_eq!(record_view(&s, &parent, 11_999).unwrap(), 11);
+        assert_eq!(count(&parent, None), 1);
+        assert_eq!(record_view(&s, &parent, -1_999).unwrap(), -1);
+        s.write(|tx| {
+            tx.put_json(
+                Table::Checkpoints,
+                view_key(&parent).as_bytes(),
+                1,
+                &LastView {
+                    authority: [7; 32],
+                    seconds: 99,
+                },
+            )
+        })
+        .unwrap();
+        assert_eq!(count(&parent, None), 1);
+        mark_suggestions_viewed(&s, &parent).unwrap();
+        assert_eq!(count(&parent, None), 0);
+        assert_eq!(
+            suggested_group_cache(&s, &parent)
+                .unwrap()
+                .unwrap()
+                .banner_acknowledged,
+            Some(false)
+        );
     }
 
     #[test]

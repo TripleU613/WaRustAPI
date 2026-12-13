@@ -1076,7 +1076,10 @@ enum GroupCmd {
         /// Count distinct groups and new suggestions after database replacement.
         #[arg(long, conflicts_with_all=["cache","reloaded"])]
         counts: bool,
-        /// Last view in seconds for --counts (defaults to zero).
+        /// Record a local management view without sending a receipt.
+        #[arg(long, conflicts_with_all=["counts","cache","reloaded"])]
+        mark_viewed: bool,
+        /// Override saved view seconds for --counts without writing.
         #[arg(long, requires = "counts", allow_negative_numbers = true)]
         view_time_seconds: Option<i64>,
         /// Parent community group JID.
@@ -3945,6 +3948,10 @@ mod identity_change_preview_cli_tests {
         };
         assert!(parse(&["--counts", "--view-time-seconds", "-1"]).is_ok());
         assert!(parse(&["--reloaded"]).is_ok());
+        assert!(parse(&["--mark-viewed"]).is_ok());
+        for mode in ["--counts", "--cache", "--reloaded"] {
+            assert!(parse(&["--mark-viewed", mode]).is_err());
+        }
         assert!(parse(&["--view-time-seconds", "0"]).is_err());
         for pair in [
             ["--counts", "--cache"],
