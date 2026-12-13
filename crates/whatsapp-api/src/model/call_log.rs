@@ -1,4 +1,8 @@
 //! Private Android call log metadata, separate from local calling state.
+mod clock;
+pub use clock::{CallClock, CallTimeSource};
+mod duration;
+pub use duration::CallDurationLabels;
 mod appearance;
 mod volume;
 pub use appearance::{CallAppearance, CallAppearances};

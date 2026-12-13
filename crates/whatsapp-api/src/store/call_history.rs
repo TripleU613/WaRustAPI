@@ -146,6 +146,10 @@ pub struct MatchedCallSummary {
     pub participant_sheet_code: i32,
     /// Display parts from saved local seconds when applicable.
     pub display_duration: Option<crate::model::call_log::CallDuration>,
+    /// Clock path only. No call timestamp or device clock samples.
+    pub time_source: Option<crate::model::call_log::CallTimeSource>,
+    /// Default, Australian and Canadian English call duration strings.
+    pub duration_labels: Option<crate::model::call_log::CallDurationLabels>,
     /// Default English data usage text for a qualifying local call.
     pub data_usage_en: Option<String>,
     /// Outgoing detail with Android property 0x4515 disabled.
@@ -205,6 +209,7 @@ impl MatchedCallSummary {
                     row.participant_summary();
                 let local = row.local.as_ref();
                 let extra = local.and_then(|d| d.extra.as_ref());
+                let display_duration = row.display_duration();
                 Self {
                     from_me: row.key.from_me,
                     video: row.video,
@@ -212,7 +217,9 @@ impl MatchedCallSummary {
                     participant_count: row.participants.len(),
                     display_call_type: row.display_call_type(),
                     participant_sheet_code: row.participant_sheet_code(),
-                    display_duration: row.display_duration(),
+                    display_duration,
+                    time_source: row.time_source(),
+                    duration_labels: display_duration.map(|duration| duration.english_labels()),
                     data_usage_en: row.data_usage_en(),
                     outcome_4515_off: row.outcome_label(false),
                     outcome_4515_on: row.outcome_label(true),

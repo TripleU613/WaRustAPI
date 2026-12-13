@@ -1,0 +1,28 @@
+{
+  "combine": {
+    "class": "LX/0Fc;",
+    "file": "combine.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0L",
+    "method_shorty": "LIL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log/duration.rs"
+    ]
+  },
+  "quantity": {
+    "class": "LX/0Fc;",
+    "file": "quantity.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0T",
+    "method_shorty": "LLIJ",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log/duration.rs"
+    ]
+  }
+}

@@ -2525,6 +2525,41 @@
       "description": "Display positive saved byte counts for local results 5, 8 and 100 using the default English Android quantity strings."
     },
     {
+      "symbol": "whatsapp_api::model::call_log::CallDuration::english_label",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Format a saved duration for en or en plus a two-letter uppercase region. Unsupported tags return null."
+    },
+    {
+      "symbol": "whatsapp_api::model::call_log::CallDuration::english_labels",
+      "x-cli": "events --matched-calls --json",
+      "x-transport": ["library", "cli"],
+      "x-live": false,
+      "description": "Return the three English duration labels present in the Android language pack."
+    },
+    {
+      "symbol": "whatsapp_api::model::call_log::CallClock::reference_ms",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Read the first nonzero elapsed-time base or the second wall reading minus its offset."
+    },
+    {
+      "symbol": "whatsapp_api::model::call_log::CallHistoryRow::display_timestamp_ms",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Use the saved link time or convert the stored timestamp with supplied Android clock samples. Missing inputs return null."
+    },
+    {
+      "symbol": "whatsapp_api::model::call_log::CallHistoryRow::time_source",
+      "x-cli": "events --matched-calls --json",
+      "x-transport": ["library", "cli"],
+      "x-live": false,
+      "description": "Report the saved call clock path without exposing the timestamp."
+    },
+    {
       "symbol": "whatsapp_api::model::call_log::CallHistoryRow::display_duration",
       "x-cli": "events --matched-calls --json",
       "x-transport": ["library", "cli"],
@@ -16405,6 +16440,8 @@
               "display_call_type",
               "participant_sheet_code",
               "display_duration",
+              "time_source",
+              "duration_labels",
               "data_usage_en",
               "outcome_4515_off",
               "outcome_4515_on",
@@ -16496,6 +16533,21 @@
                 "type": ["string", "null"],
                 "description": "Rounded default English transfer volume from the local call counter. Null for missing or nonpositive values and other results.",
                 "examples": ["1.0 kB", "1000 kB", "1.0 MB", "68.7 GB", null]
+              },
+              "duration_labels": {
+                "type": ["object", "null"],
+                "description": "English duration strings. Null whenever display_duration is null.",
+                "additionalProperties": false,
+                "required": ["en", "en_au", "en_ca"],
+                "properties": {
+                  "en": {"type": "string", "examples": ["1h 0m 0s"]},
+                  "en_au": {"type": "string", "examples": ["1h 0min. 0s."]},
+                  "en_ca": {"type": "string", "examples": ["1h 0min 0s"]}
+                }
+              },
+              "time_source": {
+                "enum": [null, "saved_link", "adjusted"],
+                "description": "The selected call timestamp path. Null when no local timestamp is available."
               },
               "display_duration": {
                 "type": ["object", "null"],

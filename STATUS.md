@@ -1,3 +1,7 @@
+**Saved call clock (2026-12-13, offline).** [Call display timestamps](docs/protocol/call-log.md#saved-call-clock) use supplied clock samples for ordinary rows and the saved time for links. The CLI reports the clock path alone. Live clock samples remain unknown.
+
+**English call duration labels (2026-12-13, offline).** [Matched calls](docs/protocol/call-log.md#english-duration-labels) expose default, Australian and Canadian English text. All 910 sample labels matched the extracted pack templates. Handset rendering remains unverified.
+
 **Incoming group caller line (2026-12-13, offline).** [Matched calls](docs/protocol/call-log.md#incoming-group-caller-line) report name lookup modes. English rendering uses a caller-supplied resolver. The CLI omits identities and resolved names.
 
 **Saved call data usage (2026-12-13, offline).** [Matched calls](docs/protocol/call-log.md#saved-call-data-usage) show default English transfer labels. The formatter matched 39,917 local Java examples. Device rendering remains unverified.

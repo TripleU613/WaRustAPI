@@ -767,3 +767,48 @@ to resource 0x7f1226d0, whose default text is `%s called` in aapt2 output.
 presentation remain unverified. The library delegates mapping and display-name
 lookup to the supplied resolver. The matched call JSON exposes only the two
 possible mode values. Null means the lookup is skipped.
+
+## English duration labels
+
+**Confirmed, Android 2.26.43.72.** [CallLogActivityViewModel.A03](apk/2.26.43.72-call-duration/unit.txt)
+formats the number with %d and supplies the count and formatted value to
+[0Fc.A0T](apk/2.26.43.72-call-time-text/quantity.txt).
+[A05](apk/2.26.43.72-call-duration/duration.txt) 0340–03a4 uses key 0xef with
+[0Fc.A0L](apk/2.26.43.72-call-time-text/combine.txt). It joins minutes and
+seconds before adding the hour component. The English pair template is
+`%1$s %2$s`. [0Pr](apk/2.26.43.72-calendar-dates/index.txt) at 019e–01a8
+overlays quantity keys separately from ordinary strings. The
+[parent order](apk/2.26.43.72-calendar-inheritance/parents.txt) allows an
+English region to replace only the keys it defines.
+
+| English row | Hours 0x118 | Minutes 0x11d | Seconds 0x123 | One hour |
+|---|---|---|---|---|
+| en | h | m | s | 1h 0m 0s |
+| en-AU | inherited | min. | s. | 1h 0min. 0s. |
+| en-CA | inherited | min | inherited | 1h 0min 0s |
+
+**Observed offline.** A separate reader of assets/cldr_strings.pack applied
+the base and regional templates to ten duration samples for each of 91 English
+rows. All 910 labels matched the Rust formatter. Samples included zero,
+59/60 seconds, 3599/3600 seconds, 25 hours and the signed 32-bit maximum.
+The matched summary returns null when the numeric duration is absent.
+**Unknown.** Handset rendering and other languages remain unverified.
+
+## Saved call clock
+
+**Confirmed, Android 2.26.43.72.** [CallLogActivityViewModel.A05](apk/2.26.43.72-call-duration/duration.txt)
+00ec–00fc reads DxN.A01 into v20 when a link is present. With no link,
+the branch at 00f0 reaches 03a4–03b4 and passes the same column through
+[08q.A06](apk/2.26.43.72-call-clock/adjust.txt). Both paths supply the
+long argument at v35 to the FCa constructor at 0232.
+
+A06 adds the first wall reading to the saved timestamp and subtracts
+[08q.A00](apk/2.26.43.72-call-clock/clock.txt). A00 reads elapsedRealtime
+and adds A03 if nonzero, then tries A04 if A03 was zero. With both bases
+zero it samples currentTimeMillis again and subtracts A02. The two wall
+readings may differ. Negative bases qualify and signed long arithmetic wraps.
+
+**Unknown.** Actual clock samples and the handset time-zone rendering are
+unverified. Rust takes explicit samples to reproduce the computation. It
+leaves missing time or a required missing clock unresolved. Matched call JSON
+reports only the source choice and omits timestamps and samples.

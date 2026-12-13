@@ -355,7 +355,7 @@ mod tests {
                   "alternate_off":{"icon":"0x7f080f35","tint":"0x7f0607c9","detail_color":"0x7f060371"},
                   "alternate_on":{"icon":"0x7f080f35","tint":"0x7f0607c9","detail_color":"0x7f060371"}
                 },
-                "display_call_type":0,"participant_sheet_code":45,"display_duration":null,"data_usage_en":null,"outcome_4515_off":null,"outcome_4515_on":null,"connected_participants":1,"participants_result_5_or_100":1,
+                "display_call_type":0,"participant_sheet_code":45,"display_duration":null,"time_source":"saved_link","duration_labels":null,"data_usage_en":null,"outcome_4515_off":null,"outcome_4515_on":null,"connected_participants":1,"participants_result_5_or_100":1,
                 "offer_silence_reason":2,"silence_invariant_holds":true,
                 "group_checks":{"distinct_participants":2,"group_call":true,"group_without_jid_except_types_2_3":true,"small_type_3_without_jid":false},
                 "notification_checks":{"missed":true,"rejected":false,"incoming_except_5_6_9":true,

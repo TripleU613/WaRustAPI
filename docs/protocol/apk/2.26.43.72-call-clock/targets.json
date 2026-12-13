@@ -1,0 +1,28 @@
+{
+  "adjust": {
+    "class": "LX/08q;",
+    "file": "adjust.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A06",
+    "method_shorty": "JJ",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log/clock.rs"
+    ]
+  },
+  "clock": {
+    "class": "LX/08q;",
+    "file": "clock.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A00",
+    "method_shorty": "JL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log/clock.rs"
+    ]
+  }
+}
