@@ -218,3 +218,36 @@ impl RefreshInput {
             .collect())
     }
 }
+
+/// Hfj.A0A 0624–06f2 copies H6W's seven counters into H5c (2.26.43.72).
+#[derive(Debug, Clone, Copy, Serialize)]
+pub struct SignalCounts {
+    /// User mentions.
+    pub user_mentioned_count: i32,
+    /// Group mentions.
+    pub group_mentioned_count: i32,
+    /// Statuses with music.
+    pub has_music_count: i32,
+    /// Resharable statuses.
+    pub resharable_status_count: i32,
+    /// Close sharing statuses.
+    pub close_sharing_status_count: i32,
+    /// Facebook imports.
+    pub cross_app_from_fb_count: i32,
+    /// Instagram imports.
+    pub cross_app_from_ig_count: i32,
+}
+
+impl From<Signals> for SignalCounts {
+    fn from(s: Signals) -> Self {
+        Self {
+            user_mentioned_count: s.user_mentioned_count,
+            group_mentioned_count: s.group_mentioned_count,
+            has_music_count: s.has_music_count,
+            resharable_status_count: s.resharable_status_count,
+            close_sharing_status_count: s.close_sharing_status_count,
+            cross_app_from_fb_count: s.cross_app_from_fb_count,
+            cross_app_from_ig_count: s.cross_app_from_ig_count,
+        }
+    }
+}

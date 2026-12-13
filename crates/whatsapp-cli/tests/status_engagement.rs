@@ -349,3 +349,73 @@ fn stored_participants_fill_only_absent_group_records() {
     assert_eq!(rows[3]["groups"]["total_common_groups"], 0);
     assert!(rows[3]["groups"]["common_recent_groups_number"].is_null());
 }
+
+#[test]
+fn raw_call_log_keeps_history_separate_from_current_counts() {
+    let row = |user: i64, timestamp: i64, video: i64| serde_json::json!({"user":user,"timestamp":timestamp,"video":video,"duration":1,"group":0,"link":0});
+    let mut source = serde_json::json!({"input":{"today":100,"day":90,"week":30,"thirty_days":1,"users":[1,2,3,1],"signals":[],"rows":[]},"call_log":[row(1,1,0),row(2,99,1),row(4,80,0),row(4,0,0),row(1,100,1),row(4,101,0)]});
+    let writer = run(&source.to_string(), "status-window-cache");
+    assert!(writer.status.success());
+    let blobs: Vec<String> = serde_json::from_slice(&writer.stdout).unwrap();
+    assert_eq!(blobs[0], blobs[3]);
+    source["input"]["signals"] = serde_json::json!([[1,{"cached_engagement_timestamp":100}],[2,{"cached_engagement_timestamp":100}]]);
+    let data = serde_json::json!({"source":source,"blobs":[[1,blobs[0]],[2,""]]});
+    let out = run(&data.to_string(), "status-cache-read");
+    assert!(out.status.success());
+    let values: Vec<serde_json::Value> = serde_json::from_slice(&out.stdout).unwrap();
+    assert_eq!(values[0], values[3]);
+    assert_eq!(
+        values[0]["calls"]["counts"],
+        serde_json::json!({"audio":1,"video":0})
+    );
+    assert_eq!(
+        values[0]["ranked_calls"]["counts"],
+        serde_json::json!({"audio":1,"video":1})
+    );
+    assert!(values[1]["calls"].is_null());
+    assert_eq!(values[1]["ranked_calls"]["counts"]["video"], 1);
+    assert_eq!(values[2]["calls"]["counts"]["audio"], 0);
+    assert_eq!(
+        values[2]["calls"]["total"],
+        serde_json::json!({"audio":2,"video":1})
+    );
+    for item in values {
+        assert_eq!(
+            item["ranked_calls"]["total"],
+            serde_json::json!({"audio":3,"video":2})
+        );
+    }
+    source["calls"] =
+        serde_json::json!([[1,{"counts":{"audio":0,"video":0},"total":{"audio":0,"video":0}}]]);
+    assert!(
+        !run(&source.to_string(), "status-window-cache")
+            .status
+            .success()
+    );
+    source["calls"] = serde_json::json!([]);
+    source["call_log"] = serde_json::json!([]);
+    source["input"]["signals"] = serde_json::json!([]);
+    let empty = run(&source.to_string(), "status-window-cache");
+    assert_eq!(
+        serde_json::from_slice::<Vec<String>>(&empty.stdout)
+            .unwrap()
+            .len(),
+        4
+    );
+}
+
+#[test]
+fn ranking_counters_come_from_the_last_signal_even_on_a_miss() {
+    let counts = serde_json::json!({"user_mentioned_count": -1, "group_mentioned_count": 2, "has_music_count": 3, "resharable_status_count": 4, "close_sharing_status_count": 5, "cross_app_from_fb_count": 6, "cross_app_from_ig_count": 7});
+    let mut signal = counts.clone();
+    signal["cached_engagement_timestamp"] = 99.into();
+    signal["first_status_timestamp"] = 42.into();
+    let data = serde_json::json!({"source":{"input":{"today":100,"day":90,"week":30,"thirty_days":1,"users":[1,2,3],"signals":[[1,{}],[1,signal],[2,{"cached_engagement_timestamp":100}]],"rows":[]}},"blobs":[[1,""],[2,""]]});
+    let out = run(&data.to_string(), "status-cache-read");
+    let values: Vec<serde_json::Value> = serde_json::from_slice(&out.stdout).unwrap();
+    assert_eq!(values[0]["lookup"], "stale");
+    assert_eq!(values[0]["signal_counts"], counts);
+    assert_eq!(values[1]["signal_counts"]["user_mentioned_count"], 0);
+    assert!(values[2].get("signal_counts").is_none());
+    assert!(values[1].get("ranked_calls").is_none());
+}

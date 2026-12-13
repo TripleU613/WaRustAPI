@@ -2,7 +2,9 @@
 //! Field numbers come from GCi, GCk, GCj and GCh.dynamicMethod.
 //! See docs/protocol/status.md and the retained status-window-cache bundle.
 use super::{Engagement, RefreshInput, Windows};
-use crate::model::call_log::ranking::CachedCalls;
+use crate::model::call_log::ranking::{
+    CachedCalls, RankingCall, StatusCallCache, StatusCallCounts,
+};
 use prost::Message;
 use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
@@ -240,6 +242,7 @@ struct Request {
     common_groups: Option<CommonGroups<Memberships>>,
     #[serde(default)]
     calls: Vec<(i64, CachedCalls)>,
+    call_log: Option<Vec<RankingCall>>,
 }
 
 impl TryFrom<Request> for CacheInput {
@@ -250,6 +253,7 @@ impl TryFrom<Request> for CacheInput {
             mut groups,
             common_groups,
             calls,
+            call_log,
         } = request;
         let mut raw = None;
         if let Some(CommonGroups {
@@ -277,6 +281,7 @@ impl TryFrom<Request> for CacheInput {
             groups,
             common_groups: raw,
             calls,
+            call_log,
         })
     }
 }
@@ -295,11 +300,36 @@ pub struct CacheInput {
     /// Per-user and account call counts for the same cutoff.
     #[serde(default)]
     pub calls: Vec<(i64, CachedCalls)>,
+    /// Raw rows instead of historical pairs. An empty log is known empty.
+    pub call_log: Option<Vec<RankingCall>>,
 }
 
 impl CacheInput {
+    // HeT.A06 builds an HWh even for users with no qualifying calls.
+    fn prepare_calls(&mut self) -> Result<Option<Vec<RankingCall>>, crate::Error> {
+        let Some(rows) = self.call_log.take() else {
+            return Ok(None);
+        };
+        if !self.calls.is_empty() {
+            return Err(crate::Error::invalid(
+                "status_window_cache",
+                "choose either calls or call_log",
+            ));
+        }
+        self.calls = StatusCallCache::default()
+            .build(
+                &rows,
+                &self.input.users,
+                self.input.thirty_days,
+                self.input.today,
+            )
+            .cache_entries();
+        Ok(Some(rows))
+    }
+
     /// Project cache writes in request order. Current or unmatched keys yield None.
-    pub fn writes(self) -> Result<Vec<Option<Vec<u8>>>, crate::Error> {
+    pub fn writes(mut self) -> Result<Vec<Option<Vec<u8>>>, crate::Error> {
+        self.prepare_calls()?;
         let today = self.input.today;
         Ok(self
             .project(|_, s| s.is_none_or(|s| s.cached_engagement_timestamp < today))?
@@ -371,6 +401,12 @@ pub struct RankingInputs {
     pub groups: Option<GroupFeatures>,
     /// Historical per-user and account call counts.
     pub calls: Option<CachedCalls>,
+    /// Seven H5c counters when a signal row exists, independent of cache age.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub signal_counts: Option<super::SignalCounts>,
+    /// Current call counts when a raw call log is supplied.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub ranked_calls: Option<CachedCalls>,
 }
 
 impl From<Blob> for RankingInputs {
@@ -378,6 +414,8 @@ impl From<Blob> for RankingInputs {
         use crate::model::call_log::ranking::CallCounts;
         Self {
             lookup: Lookup::Hit,
+            signal_counts: None,
+            ranked_calls: None,
             windows: Windows {
                 day: blob.day.into(),
                 week: blob.week.into(),
@@ -408,21 +446,18 @@ impl CacheInput {
     /// Hfj.A0A 0418–061a fills absent group records after cache selection.
     /// Omit the lists to leave unavailable group inputs unknown.
     pub fn read_with_participants(
-        self,
+        mut self,
         blobs: HashMap<i64, Vec<u8>>,
         participants: Option<StoredParticipants>,
     ) -> Result<Vec<RankingInputs>, crate::Error> {
+        let rows = self.prepare_calls()?;
+        let start = self.input.thirty_days;
         let indexes = std::cell::LazyCell::new(move || {
             participants.map(|p| (participant_index(p.frequent), participant_index(p.recent)))
         });
         let midnight = self.input.today;
         let users = self.input.users.clone();
-        let timestamps: HashMap<_, _> = self
-            .input
-            .signals
-            .iter()
-            .map(|(id, s)| (*id, s.cached_engagement_timestamp))
-            .collect();
+        let signals: HashMap<_, _> = self.input.signals.iter().copied().collect();
         // Hfj.A0A 0300–0362 indexes GPR.A0P's equality query in cursor order.
         let today: HashMap<_, _> = self
             .input
@@ -436,18 +471,19 @@ impl CacheInput {
         let mut selected = HashMap::new();
         for &id in &users {
             selected.entry(id).or_insert_with(|| {
-                let (Some(timestamp), Some(bytes)) = (timestamps.get(&id), blobs.get(&id)) else {
+                let (Some(signal), Some(bytes)) = (signals.get(&id), blobs.get(&id)) else {
                     return Err(Lookup::Missing);
                 };
-                if *timestamp < midnight {
+                if signal.cached_engagement_timestamp < midnight {
                     return Err(Lookup::Stale);
                 }
                 Blob::decode(bytes.as_slice()).map_err(|_| Lookup::Malformed)
             });
         }
         let fallback = self.project(|id, _| selected[&id].is_err())?;
-        Ok(users
-            .into_iter()
+        let mut result: Vec<_> = users
+            .iter()
+            .copied()
             .zip(fallback)
             .map(|(id, rebuilt)| {
                 let mut result = match selected[&id] {
@@ -456,6 +492,8 @@ impl CacheInput {
                         let (windows, groups, calls) = rebuilt.unwrap_or_default();
                         RankingInputs {
                             lookup,
+                            signal_counts: None,
+                            ranked_calls: None,
                             windows,
                             groups,
                             calls,
@@ -476,8 +514,25 @@ impl CacheInput {
                         recent.get(&id).copied().unwrap_or_default(),
                     ));
                 }
+                result.signal_counts = signals.get(&id).copied().map(Into::into);
                 result
             })
-            .collect())
+            .collect();
+        // Hfj.A0A 06fc calls Hfj.A01 after historical selection.
+        if let Some(rows) = rows {
+            let historical: Vec<_> = users
+                .iter()
+                .zip(&result)
+                .filter_map(|(&user, item)| item.calls.map(|call| (user, call)))
+                .collect();
+            let ranked = StatusCallCounts::ranked(&rows, &users, start, midnight, &historical);
+            for (user, item) in users.into_iter().zip(&mut result) {
+                item.ranked_calls = Some(CachedCalls {
+                    counts: ranked.users.get(&user).copied().unwrap_or_default(),
+                    total: ranked.total,
+                });
+            }
+        }
+        Ok(result)
     }
 }

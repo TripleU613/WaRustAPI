@@ -1003,7 +1003,7 @@ Signed integer addition wraps.
 and numeric key and protobuf hex pairs as blobs. Repeated blob keys use
 the last pair. Invalid hex fails input validation. Well-formed hex with
 undecodable bytes triggers a miss. Output follows requested positions
-and omits identifiers. Calls here are historical. No cache writes occur.
+and omits identifiers. The calls field is historical. No cache writes occur.
 
 ```sh
 echo '{"source":{"input":{"today":100,"day":90,"week":30,"thirty_days":1,"users":[1],"signals":[[1,{"cached_engagement_timestamp":100}]],"rows":[{"user":1,"date_time":90,"counts":{"views":2}},{"user":1,"date_time":100,"counts":{"views":1}}]}},"blobs":[[1,"0a02ff"]]}' | whatsapp-cli --json status-cache-read
@@ -1038,3 +1038,38 @@ preserves unknown group data. This preview accepts only resolved users.
 
 **Unknown.** Device preference decoding and final ranking equivalence
 have not been checked against a running Android client.
+
+## Call rows in status cache requests
+
+**Confirmed, Android 2.26.43.72.** [HeT.A06](apk/2.26.43.72-status-call-cache/build.txt)
+04de–05f0 builds a historical call record even for users without calls.
+[Hfj.A0A](apk/2.26.43.72-status-cache-read/read.txt) 06fc–0702 passes
+the selected historical records to [Hfj.A01](apk/2.26.43.72-status-call-ranking/cache.txt).
+Its [current counts](#call-counts-for-status-ranking) include today's calls.
+A cache hit without a call record uses the full window for that user.
+
+**Local implementation.** Supply optional `call_log` in `status-window-cache`
+or under `source` in `status-cache-read`. Use the numeric rows described
+for `status-call-counts` and omit precomputed `calls`. An empty array
+means a known empty log. Omission leaves the previous behavior unchanged.
+The writer uses the supplied thirty-day cutoff through yesterday.
+The reader leaves `calls` historical and emits `ranked_calls` with current
+counts and one shared total. A missing sparse pair displays as zero.
+Unrequested users can contribute to account totals.
+
+**Inferred.** Requested order stands in for Android map iteration when
+selecting the first historical total. **Unknown.** If historical totals
+disagree, device order may select a different total. Final ranking scores
+remain unverified.
+
+## Signal counters for ranking
+
+**Confirmed, Android 2.26.43.72.** [Hfj.A0A](apk/2.26.43.72-status-cache-read/read.txt)
+0624–06f2 iterates signal records independently of blob validity. It copies
+[H6W](apk/2.26.43.72-status-signals/record.txt) fields A06, A03, A04, A05,
+A00, A01 and A02 into [H5c](apk/2.26.43.72-status-inputs/counts.txt) in
+constructor order. See [signal columns](#status-signal-refresh).
+The reader exposes these seven signed values in `signal_counts` for
+present rows, including stale rows. Missing rows omit the object.
+The last supplied signal wins per key. No timestamps enter this object.
+**Unknown.** The contribution of each counter to final ordering.
