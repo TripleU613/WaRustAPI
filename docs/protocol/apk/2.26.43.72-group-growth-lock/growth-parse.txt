@@ -1,0 +1,41 @@
+# APK-derived structural disassembly: LX/8B4;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A0D(LL) flags=0x11 registers=8
+  # full signature: LX/8B4;->A0D(LX/0Tp;)LX/0iP;
+  0000..0002 op=12 const/4 v5, #0x0
+  0002..0008 op=71 invoke-static {v7}, LX/8B4;->A01(LX/0Tp;)I
+  0008..000a op=0a move-result v0
+  000a..000c op=12 const/4 v4, #0x0
+  000c..000e op=12 const/4 v3, #0x1
+  000e..0012 op=32 if-eq v0, v3, +0x34
+  0012..0016 op=1a const-string v0, "growth_locked"
+  0016..001c op=6e invoke-virtual {v7, v0}, LX/0Tp;->A0F(Ljava/lang/String;)LX/0Tp;
+  001c..001e op=0c move-result-object v2
+  001e..0022 op=39 if-nez v2, +0xa
+  0022..0026 op=16 const-wide/16 v0, #0x0
+  0026..002a op=22 new-instance v2, LX/0iP;
+  002a..0030 op=70 invoke-direct {v2, v5, v0, v1}, LX/0iP;-><init>(IJ)V
+  0030..0032 op=11 return-object v2
+  0032..0036 op=1a const-string v1, "type"
+  0036..003a op=1a const-string v0, ""
+  003a..0040 op=6e invoke-virtual {v2, v1, v0}, LX/0Tp;->A0M(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+  0040..0042 op=0c move-result-object v1
+  0042..0046 op=1a const-string v0, "invite"
+  0046..004c op=6e invoke-virtual {v0, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+  004c..004e op=0a move-result v0
+  004e..0052 op=39 if-nez v0, +0x8
+  0052..0056 op=1a const-string v0, "GroupProtocolTreeNodeHelper/getGrowthLock unexpected type: "
+  0056..005c op=71 invoke-static {v0, v1}, LX/2LA;->A1N(Ljava/lang/String;Ljava/lang/String;)V
+  005c..005e op=11 return-object v4
+  005e..0062 op=1a const-string v0, "expiration"
+  0062..0068 op=6e invoke-virtual {v2, v0}, LX/0Tp;->A07(Ljava/lang/String;)J
+  0068..006a op=0b move-result-wide v0
+  006a..006e op=22 new-instance v2, LX/0iP;
+  006e..0074 op=70 invoke-direct {v2, v3, v0, v1}, LX/0iP;-><init>(IJ)V
+  0074..0076 op=11 return-object v2
+  0076..0078 op=11 return-object v4
+  # exception table: 0 try range(s)
+.end method

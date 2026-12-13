@@ -3651,3 +3651,39 @@ truncation, historical rows, reopen and replacement.
 
 **Unknown.** The observed traces do not establish a single mask for every
 sync or the live property selection. Rust uses ASCII decimal parsing.
+
+## Group invitation restrictions
+
+**Confirmed in Android 2.26.43.72.** [8B4.A0C](apk/2.26.43.72-group-settings/reply.txt)
+at 01fc..0208 calls [8B4.A0D](apk/2.26.43.72-group-growth-lock/growth-parse.txt)
+independently of the participant and description bits. A0D checks the
+[group kind](apk/2.26.43.72-group-settings/kind.txt) before the first
+growth_locked child. Its parent branch jumps directly to 0076.
+
+| Input | Android record | Rust settings.growth_lock |
+|---|---|---|
+| Parent, regardless of children | null | null |
+| Other group without growth_locked | level 0, time 0 | `{"level":"unlocked"}` |
+| First child type is exactly invite | level 1, supplied expiration | `{"level":"invite","expiration":123}` for value 123 |
+| Missing or unknown type | null | null |
+
+At 005e..0076 [0Tp.A07](apk/2.26.43.72-group-growth-lock/growth-long.txt)
+uses [required attribute access](apk/2.26.43.72-group-growth-lock/growth-required.txt)
+and [signed long parsing](apk/2.26.43.72-group-description/description-long.txt).
+The [0iP constructor](apk/2.26.43.72-group-growth-lock/growth-construct.txt)
+retains level and expiration. The chat insert path
+[0jg.A00](apk/2.26.43.72-group-growth-lock/growth-store.txt) at 0062..0096
+writes growth_lock_level and growth_lock_expiration_ts for a non-null
+record without converting its time.
+
+**Inferred Rust mapping.** `group list --json` and `group communities --json`
+expose the last reply state. A historical settings object lacking this field
+returns null. An invalid invite expiration prevents snapshot replacement.
+The separate locked flag and ephemeral_expiration remain independent.
+
+**Offline tested.** Fixtures cover all four masks, first-child precedence,
+parent exclusion, missing and overflowing times, signed limits, reopen,
+legacy JSON, a transition to unlocked and rollback of a malformed batch.
+
+**Unknown.** No time unit, automatic expiry, current permission or live
+notification behavior is inferred from the stored value.

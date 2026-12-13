@@ -1,0 +1,20 @@
+# APK-derived structural disassembly: LX/0iP;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method <init>(VIJ) flags=0x10001 registers=7
+  # full signature: LX/0iP;-><init>(IJ)V
+  0000..0006 op=70 invoke-direct {v3}, Ljava/lang/Object;-><init>()V
+  0006..000a op=59 iput v4, v3, LX/0iP;->A00:I
+  000a..000e op=39 if-nez v4, +0xe
+  000e..0012 op=16 const-wide/16 v1, #0x0
+  0012..0016 op=31 cmp-long v0, v5, v1
+  0016..001a op=38 if-eqz v0, +0x8
+  001a..001e op=1a const-string v0, "GrowthLock Nonzero expiration for unlocked GrowthLock"
+  001e..0024 op=71 invoke-static {v0}, Lcom/whatsapp/infra/logging/Log;->e(Ljava/lang/String;)V
+  0024..0026 op=0e return-void
+  0026..002a op=5a iput-wide v5, v3, LX/0iP;->A01:J
+  002a..002c op=0e return-void
+  # exception table: 0 try range(s)
+.end method

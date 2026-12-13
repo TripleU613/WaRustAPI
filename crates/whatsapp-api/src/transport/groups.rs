@@ -17,7 +17,9 @@ use serde::{Deserialize, Serialize};
 mod community;
 mod description;
 mod details;
+mod growth;
 pub use details::GroupReplyDetails;
+pub use growth::GrowthLock;
 mod settings;
 pub use community::{
     Community, CommunityChild, CommunityIndex, LinkIssue, UnresolvedLink, communities,
@@ -899,7 +901,7 @@ fn parse_complete(node: &Node) -> Result<Option<GroupSnapshot>> {
         size: details.size,
         ephemeral_expiration: Some(details.ephemeral_expiration),
         group_type: Some(group_type(node)),
-        settings: Some(GroupSettings::parse(node)),
+        settings: Some(details.settings),
         // APK 37.71 ADs.A03 0000..002a reads linked_parent child and typed
         // group jid. An unsupported/missing identity stays absent; type is
         // independently determined by child presence, not valid parent data.
@@ -2603,6 +2605,9 @@ mod tests {
                         .attr("id", "v1")
                         .attr("t", "123")
                         .children(vec![Node::new("body").text(" שבת ")]),
+                    Node::new("growth_locked")
+                        .attr("type", "invite")
+                        .attr("expiration", "4294967297"),
                     Node::new("ephemeral").attr("expiration", "604800"),
                     Node::new("general_chat"),
                     Node::new("linked_parent").attr("jid", "120363000000000002@g.us"),
@@ -2660,6 +2665,19 @@ mod tests {
         let index = communities(&s).unwrap();
         let flags = index.unresolved[0].child.settings.unwrap();
         assert!(flags.announcement && flags.locked);
+        assert_eq!(
+            flags.growth_lock,
+            Some(GrowthLock::Invite {
+                expiration: 4294967297
+            })
+        );
+        let invalid = Node::new("iq").children(vec![
+            Node::new("group")
+                .attr("id", jid.clone())
+                .children(vec![Node::new("growth_locked").attr("type", "invite")]),
+        ]);
+        assert!(record_info_reply(&s, &invalid).is_err());
+        assert_eq!(get(&s, &jid).unwrap().unwrap().settings, Some(flags));
         let truncated = Node::new("iq").children(vec![
             Node::new("group")
                 .attr("id", jid.clone())
@@ -2681,7 +2699,10 @@ mod tests {
         assert_eq!(s.journal_head().unwrap(), head);
         assert_eq!(
             get(&s, &jid).unwrap().unwrap().settings,
-            Some(GroupSettings::default())
+            Some(GroupSettings {
+                growth_lock: Some(GrowthLock::Unlocked),
+                ..Default::default()
+            })
         );
         assert_eq!(
             get(&s, &jid).unwrap().unwrap().description,
@@ -3369,6 +3390,7 @@ mod tests {
         for case in [
             "complete",
             "bad_description",
+            "bad_growth_lock",
             "truncated",
             "missing",
             "duplicate",
@@ -3421,6 +3443,13 @@ mod tests {
             };
             let mut children = vec![full(&first), full(&second)];
             match case {
+                "bad_growth_lock" => {
+                    children[1] = full(&second).children(vec![
+                        Node::new("growth_locked")
+                            .attr("type", "invite")
+                            .attr("expiration", "bad"),
+                    ])
+                }
                 "bad_description" => {
                     children[1] =
                         full(&second).children(vec![Node::new("description").attr("t", "invalid")])

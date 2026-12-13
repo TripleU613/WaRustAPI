@@ -1,3 +1,5 @@
+**Group invitation restrictions (2026-12-13, offline).** Group and community JSON distinguish an unlocked group, an invite restriction with its raw expiration and an unknown state. [APK trace and tests](docs/protocol/groups.md#group-invitation-restrictions)
+
 **Group reply fields (2026-12-13, offline).** GroupReplyDetails reads members and descriptions independently. Complete snapshots retain reported size and ephemeral expiration. [Evidence and limits](docs/protocol/groups.md#group-reply-field-selection)
 
 **Group descriptions (2026-12-13, offline).** Complete group replies retain description text, ID, timestamp and participant fields. Malformed descriptions prevent replacement. [Evidence and limits](docs/protocol/groups.md#complete-group-descriptions)

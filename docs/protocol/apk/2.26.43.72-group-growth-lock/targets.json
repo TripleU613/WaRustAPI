@@ -1,0 +1,72 @@
+{
+  "growth-construct": {
+    "class": "LX/0iP;",
+    "file": "growth-construct.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "<init>",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/groups/growth.rs",
+      "crates/whatsapp-api/src/transport/groups/details.rs",
+      "crates/whatsapp-api/src/transport/groups/settings.rs"
+    ]
+  },
+  "growth-long": {
+    "class": "LX/0Tp;",
+    "file": "growth-long.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A07",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/groups/growth.rs",
+      "crates/whatsapp-api/src/transport/groups/details.rs",
+      "crates/whatsapp-api/src/transport/groups/settings.rs"
+    ]
+  },
+  "growth-parse": {
+    "class": "LX/8B4;",
+    "file": "growth-parse.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0D",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/groups/growth.rs",
+      "crates/whatsapp-api/src/transport/groups/details.rs",
+      "crates/whatsapp-api/src/transport/groups/settings.rs"
+    ]
+  },
+  "growth-required": {
+    "class": "LX/0Tp;",
+    "file": "growth-required.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0L",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/groups/growth.rs",
+      "crates/whatsapp-api/src/transport/groups/details.rs",
+      "crates/whatsapp-api/src/transport/groups/settings.rs"
+    ]
+  },
+  "growth-store": {
+    "class": "LX/0jg;",
+    "file": "growth-store.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A00",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/groups/growth.rs",
+      "crates/whatsapp-api/src/transport/groups/details.rs",
+      "crates/whatsapp-api/src/transport/groups/settings.rs"
+    ]
+  }
+}

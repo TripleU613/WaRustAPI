@@ -1999,7 +1999,7 @@
       "x-cli": null,
       "x-transport": ["library"],
       "x-live": false,
-      "description": "Project one non-truncated group node with the Android parser mask. PARTICIPANTS (1) enables members and size. DESCRIPTION (2) enables the description. FULL (3) enables both. Higher bits are ignored. Skipped fields return None. The signed ephemeral_expiration is always read with zero fallback. Does not update saved groups. See docs/protocol/groups.md#group-reply-field-selection."
+      "description": "Project one non-truncated group node with the Android parser mask. PARTICIPANTS (1) enables members and size. DESCRIPTION (2) enables the description. FULL (3) enables both. Higher bits are ignored. Skipped fields return None. The signed ephemeral_expiration is always read with zero fallback. The settings object includes growth_lock regardless of the mask. Missing or invalid invite expiration fails the read. Does not update saved groups. See docs/protocol/groups.md#group-reply-field-selection."
     },
     {
       "symbol": "whatsapp_api::store::poll::PollDisplayRow::read",
@@ -4021,6 +4021,7 @@
         ],
         "description": "Last complete reply settings from Android 2.26.43.72 8B4.A0C. Null for old records or local stubs. These flags do not determine current member privileges. See docs/protocol/groups.md#complete-group-settings.",
         "required": [
+          "growth_lock",
           "locked",
           "announcement",
           "incognito",
@@ -4042,6 +4043,27 @@
           "history_share"
         ],
         "properties": {
+          "growth_lock": {
+            "description": "Android 2.26.43.72 8B4.A0D. Null for parent groups, unknown types or legacy settings. Only the first growth_locked child is inspected. Type invite requires a signed expiration. No current privilege is inferred. See docs/protocol/groups.md#group-invitation-restrictions.",
+            "oneOf": [
+              { "type": "null" },
+              {
+                "type": "object",
+                "required": ["level"],
+                "properties": { "level": { "const": "unlocked" } },
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "required": ["level", "expiration"],
+                "properties": {
+                  "level": { "const": "invite" },
+                  "expiration": { "type": "integer", "format": "int64" }
+                },
+                "additionalProperties": false
+              }
+            ]
+          },
           "locked": {
             "type": "boolean",
             "description": "Presence of the locked child."

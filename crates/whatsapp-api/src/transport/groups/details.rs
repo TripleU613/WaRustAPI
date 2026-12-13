@@ -5,6 +5,8 @@ use super::{GroupDescription, Member, Node, Result, attr_string, invalid, requir
 /// distinct from an empty list or a description record without text.
 #[derive(Clone, PartialEq, Eq)]
 pub struct GroupReplyDetails {
+    /// Settings read independently of the participants and description mask.
+    pub settings: super::GroupSettings,
     /// Ordered, deduplicated participants when requested.
     pub members: Option<Vec<Member>>,
     /// Parsed size or participant map length when requested.
@@ -64,6 +66,7 @@ impl GroupReplyDetails {
             .and_then(|s| s.parse().ok())
             .unwrap_or(0);
         Ok(Self {
+            settings: super::GroupSettings::parse(node)?,
             members,
             size,
             description,

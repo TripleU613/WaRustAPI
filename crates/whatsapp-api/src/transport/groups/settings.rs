@@ -19,6 +19,9 @@ pub enum HistoryShareMode {
 /// an authorization decision for a particular member.
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize, Deserialize)]
 pub struct GroupSettings {
+    /// None for a parent, unsupported type or historical settings record.
+    #[serde(default)]
+    pub growth_lock: Option<super::GrowthLock>,
     /// Presence of the locked child.
     pub locked: bool,
     /// Presence of the announcement child.
@@ -69,8 +72,9 @@ fn body<'a>(node: &'a Node, tag: &str) -> Option<&'a str> {
 }
 
 impl GroupSettings {
-    pub(super) fn parse(node: &Node) -> Self {
-        Self {
+    pub(super) fn parse(node: &Node) -> crate::Result<Self> {
+        Ok(Self {
+            growth_lock: super::GrowthLock::parse(node)?,
             // 8B4.A0C 0130..019c and 0208..0244 invoke 6ok.A1a.
             locked: node.child("locked").is_some(),
             announcement: node.child("announcement").is_some(),
@@ -113,7 +117,7 @@ impl GroupSettings {
                 }
                 _ => HistoryShareMode::Unknown,
             },
-        }
+        })
     }
 }
 
@@ -147,7 +151,7 @@ fn settings_follow_android_presence_attribute_and_body_rules() {
         Node::new("limit_companion_sharing_enabled").text("true"),
         Node::new("member_share_group_history_mode").text("all_member_share_toggle_on"),
     ]);
-    let full = GroupSettings::parse(&Node::new("group").children(children));
+    let full = GroupSettings::parse(&Node::new("group").children(children)).unwrap();
     let value = serde_json::to_value(full).unwrap();
     for tag in tags {
         assert_eq!(value[tag], true, "{tag}");
@@ -168,7 +172,10 @@ fn settings_follow_android_presence_attribute_and_body_rules() {
             Node::new("limit_companion_sharing_enabled").text("True"),
             Node::new("member_share_group_history_mode").text("ALL_MEMBER_SHARE"),
         ]);
-    assert_eq!(GroupSettings::parse(&misleading), GroupSettings::default());
+    assert_eq!(
+        GroupSettings::parse(&misleading).unwrap(),
+        GroupSettings::default()
+    );
     for (text, mode) in [
         ("admin_share", HistoryShareMode::Admin),
         ("all_member_share", HistoryShareMode::AllMembers),
@@ -176,6 +183,6 @@ fn settings_follow_android_presence_attribute_and_body_rules() {
         let node = Node::new("group").children(vec![
             Node::new("member_share_group_history_mode").text(text),
         ]);
-        assert_eq!(GroupSettings::parse(&node).history_share, mode);
+        assert_eq!(GroupSettings::parse(&node).unwrap().history_share, mode);
     }
 }
