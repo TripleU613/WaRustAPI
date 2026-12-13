@@ -1,3 +1,5 @@
+**Retained message revisions (2026-12-13, offline).** [Local text and caption display](docs/protocol/message-edit.md#retained-message-revisions) resolves accepted edits through the journal head. `events --revision-at` reports only revision metadata. No change to saved quotes or outgoing messages.
+
 **List replies (2026-12-13, offline).** [Saved menus](docs/protocol/list-menus.md#saved-list-previews) preserve section headings and visible rows without row IDs or catalog references. Handset rendering is unknown.
 
 **Button menu replies (2026-12-13, offline).** [Saved labels](docs/protocol/button-menus.md#saved-option-labels) preserve order and duplicates while omitting response IDs and flow data. [Hydrated templates](docs/protocol/template-menus.md#saved-hydrated-choices) also omit action targets. Handset rendering is unknown.

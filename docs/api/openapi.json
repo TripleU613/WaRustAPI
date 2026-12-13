@@ -1757,6 +1757,13 @@
   },
   "x-library-capabilities": [
     {
+      "symbol": "whatsapp_api::store::revision::MessageRevision::read",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Read one retained NewMessage cursor in a store read transaction. Optional private result contains original sent_at, latest revision cursor, accepted edit count (edits), media kind or None for text, and display text or optional caption. No media access or serialization. Trimmed history reports CursorExpired."
+    },
+    {
       "symbol": "whatsapp_api::store::poll::PollCheckpoint::cleanup_pending_votes",
       "x-cli": null,
       "x-transport": ["library"],
@@ -15199,6 +15206,12 @@
             "description": "CLI --call-history only. Inspect candidates from the next batch, without --ack or --summary. Count by default. --json emits a private array with the matching local silence reason or zero."
           },
           {
+            "name": "revision-at",
+            "in": "query",
+            "schema": {"type": "integer", "minimum": 1},
+            "description": "CLI only. Supply a retained NewMessage cursor to inspect accepted edits through the snapshot head. Incompatible with consumer, limit, ack and other event views. Never acknowledges events."
+          },
+          {
             "name": "matched-calls",
             "in": "query",
             "schema": {"type": "boolean"},
@@ -15353,6 +15366,26 @@
           "x-transport": ["cli"],
           "x-live": false,
           "x-library": ["whatsapp_api::model::message::Message::is_recent_status"]
+        },
+        "x-revision-at": {
+          "x-cli": "events --revision-at <CURSOR> --json",
+          "x-transport": ["cli"],
+          "x-live": false,
+          "x-library": ["whatsapp_api::store::revision::MessageRevision::read"],
+          "description": "Redacted inspection of a text or media caption. Null for unavailable, unsupported, protected, ambiguous or removed parents. A trimmed cursor is an error.",
+          "oneOf": [
+            {"type": "null"},
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["kind", "edits", "revision_cursor"],
+              "properties": {
+                "kind": {"type": "string", "enum": ["text", "caption"]},
+                "edits": {"type": "integer", "minimum": 0},
+                "revision_cursor": {"type": "integer", "minimum": 1, "description": "Last accepted edit or the original cursor when unchanged."}
+              }
+            }
+          ]
         },
         "x-matched-calls": {
           "type": "array",

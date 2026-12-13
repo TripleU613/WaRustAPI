@@ -237,3 +237,32 @@ revision and selected rows before writing. Historical votes are unchanged.
 
 **Unknown live.** Server and handset behavior after removal remains
 unverified. See [synchronized originals](#synchronized-poll-questions) for own-device limits.
+
+## Retained message revisions
+
+**Confirmed static, Android 2.26.37.71.** The [parent mapper and edit ordering](#native-evidence)
+in Ayo.A0S and 152.A00/A03 distinguish parent identity, terminal state,
+matching content kind and sender time. The edit stanza timestamp alone
+cannot establish replacement order.
+
+**Inferred Rust mapping, offline.** In one store read transaction,
+`MessageRevision::read` takes the cursor of a retained `NewMessage`.
+It follows already accepted updates in commit order through that snapshot's
+head, reading 64 events at a time. It preserves original stanza time,
+distinguishes a missing caption from an empty string and returns only the
+display value, media kind, edit count and latest revision cursor. Group
+authors match across devices within the same address namespace. A missing
+incoming group author makes a matching update ambiguous.
+
+For a message at journal cursor 42, run `whatsapp-cli events --revision-at 42 --json`.
+The CLI shows only kind, edit count and revision cursor. A null result
+means no eligible display value. A trimmed parent raises a cursor error.
+The operation leaves consumer positions, original records and saved reply
+previews unchanged. It scans the retained suffix once per lookup.
+
+**Limits.** This is a local view of committed events. It does not reapply
+server admission policy, resolve address aliases or fetch missing parents.
+Deleted, revoked, duplicate, wrong-generation, view-once, disappearing,
+spoiler, broadcast and unsupported parents are withheld. Only ordinary text
+and image, video or document captions are supported. The result cannot
+establish current handset state or remote availability.

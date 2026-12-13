@@ -970,6 +970,9 @@ enum Cmd {
     },
     /// Read durable events for a consumer.
     Events {
+        /// Inspect accepted text or caption edits from a retained NewMessage cursor through the journal head. No message content or acknowledgement.
+        #[arg(long, value_parser = clap::value_parser!(u64).range(1..), conflicts_with_all = ["summary","ack","consumer","limit","call_history","matched_calls","quoted_calls","recent_statuses"])]
+        revision_at: Option<u64>,
         /// Inspect private Android call history candidates in the next batch without acknowledging it.
         #[arg(long, conflicts_with_all = ["summary", "ack"])]
         call_history: bool,
@@ -3227,6 +3230,7 @@ async fn run(cli: Cli) -> Result<(), Error> {
             Ok(())
         }
         Cmd::Events {
+            revision_at,
             call_history,
             matched_calls,
             quoted_calls,
@@ -3238,6 +3242,34 @@ async fn run(cli: Cli) -> Result<(), Error> {
         } => {
             let consumer = ConsumerId::new(consumer.clone())?;
             let c = open_client(&cli, false).await?;
+            if let Some(cursor) = *revision_at {
+                use whatsapp_api::store::revision::MessageRevision;
+                let result = c
+                    .store()
+                    .run_blocking(move |s| {
+                        s.read(|tx| {
+                            Ok(MessageRevision::read(tx, EventCursor(cursor))?.map(|row| {
+                                serde_json::json!({
+                                    "kind": if row.media.is_some() { "caption" } else { "text" },
+                                    "edits": row.edits,
+                                    "revision_cursor": row.cursor.0
+                                })
+                            }))
+                        })
+                    })
+                    .await?;
+                if cli.json {
+                    println!("{}", result.unwrap_or(serde_json::Value::Null));
+                } else if let Some(summary) = result {
+                    println!(
+                        "{} accepted edits through revision cursor {}",
+                        summary["edits"], summary["revision_cursor"]
+                    );
+                } else {
+                    println!("No displayable revision");
+                }
+                return Ok(());
+            }
             let engine = c.events(consumer.clone());
             let after: EventCursor = engine.acknowledged_cursor().await?;
             if *matched_calls {
@@ -3824,6 +3856,24 @@ mod group_reference_cli_tests {
             assert!(
                 Cli::try_parse_from(["whatsapp-cli", "events", "--recent-statuses", flag]).is_err()
             );
+        }
+    }
+    #[test]
+    fn revision_inspection_is_exclusive_and_read_only() {
+        let args = ["whatsapp-cli", "events", "--revision-at", "1"];
+        assert!(Cli::try_parse_from(args.into_iter().chain(["--json"])).is_ok());
+        assert!(Cli::try_parse_from(["whatsapp-cli", "events", "--revision-at", "0"]).is_err());
+        for flag in [
+            "--ack",
+            "--summary",
+            "--matched-calls",
+            "--call-history",
+            "--quoted-calls",
+            "--recent-statuses",
+            "--limit=1",
+            "--consumer=other",
+        ] {
+            assert!(Cli::try_parse_from(args.into_iter().chain([flag])).is_err());
         }
     }
     #[test]

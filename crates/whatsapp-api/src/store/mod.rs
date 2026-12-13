@@ -14,6 +14,7 @@ pub mod envelope;
 pub mod keys;
 pub mod poll;
 pub mod preview;
+pub mod revision;
 #[cfg(all(
     feature = "experimental-signal-crypto",
     feature = "experimental-noise",
@@ -1873,7 +1874,7 @@ mod tests {
     use crate::model::message::MessageKey;
     use crate::model::{Direction, MessageId};
 
-    fn temp_store(key: MasterKey) -> (tempfile::TempDir, Arc<ProtocolStore>) {
+    pub(super) fn temp_store(key: MasterKey) -> (tempfile::TempDir, Arc<ProtocolStore>) {
         let dir = tempfile::tempdir().unwrap();
         let store = ProtocolStore::open(OpenOptions {
             path: dir.path().join("protocol.redb"),
