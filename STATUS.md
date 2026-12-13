@@ -1,3 +1,5 @@
+**Status call cache (2026-12-13, offline).** [Cache construction](docs/protocol/status.md#building-the-status-call-cache) refreshes user pairs while reusing totals for the same midnight. The CLI builds a fresh snapshot. Live refresh timing remains unverified.
+
 **Status ranking call counts (2026-12-13, offline).** [Numeric preview](docs/protocol/status.md#call-counts-for-status-ranking) computes account and contact audio/video counts with calendar boundaries and optional cached pairs. Final ranking remains open.
 
 **Local call info (2026-12-13, offline).** [Group, user and received queries](docs/protocol/call-log.md#call-info-queries) read encrypted local history without requiring journal reports. Callers supply Android message links. Phone database import remains open.

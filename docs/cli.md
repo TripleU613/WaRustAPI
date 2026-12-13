@@ -42,6 +42,10 @@ Preview status ranking call counts from numeric JSON on stdin. No store or netwo
 Usage: whatsapp-cli status-call-counts [OPTIONS]...
 ```
 
+| Flag | Value | Required | Default | Env | Values | Help |
+|------|-------|----------|---------|-----|--------|------|
+| --build-cache | BUILD_CACHE | no |  |  | `true`, `false` | Build the pre-midnight cache from raw calls. Omit supplied cache entries |
+
 ## whatsapp-cli fingerprint-display
 
 Compute native fingerprint displays from explicit private inputs (offline; no verification)

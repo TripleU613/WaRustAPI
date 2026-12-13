@@ -68,11 +68,61 @@ impl std::fmt::Debug for StatusCallCounts {
     }
 }
 
+/// HeT.A00 holds the account totals for a single cutoff.
+/// Keep one instance per account generation. No participant IDs are retained.
+#[derive(Default, Debug)]
+pub struct StatusCallCache {
+    total: Option<(i64, CallCounts)>,
+}
+
+impl StatusCallCache {
+    /// Rebuild individual counts and reuse the aggregate only at the same
+    /// Android midnight. Supply the local 30-day boundary and cutoff in ms.
+    pub fn build(
+        &mut self,
+        rows: &[RankingCall],
+        users: &[i64],
+        start: i64,
+        today: i64,
+    ) -> StatusCallCounts {
+        // HeT.A06 04de..0548 compares only the end time before calling
+        // 0kd.A04. The separate 0kd.A02 query runs for each nonempty list.
+        let cached = self
+            .total
+            .filter(|(cutoff, _)| *cutoff == today)
+            .map(|(_, total)| total);
+        let mut out = StatusCallCounts::aggregate(rows, users, start, today, cached);
+        self.total = Some((today, out.total));
+        // HeT.A06 0574..05f0 creates an HWh even on a missing pair.
+        for &id in users {
+            out.users.entry(id).or_default();
+        }
+        out
+    }
+}
+
 impl StatusCallCounts {
     /// Combine 0kd.A02 and A04 over one snapshot. The upper bound is
     /// exclusive except for i64::MAX, which omits the upper predicate.
     pub fn window(rows: &[RankingCall], users: &[i64], start: i64, end: i64) -> Self {
-        let mut out = Self::default();
+        Self::aggregate(rows, users, start, end, None)
+    }
+
+    fn aggregate(
+        rows: &[RankingCall],
+        users: &[i64],
+        start: i64,
+        end: i64,
+        cached: Option<CallCounts>,
+    ) -> Self {
+        let mut out = Self {
+            total: cached.unwrap_or_default(),
+            ..Default::default()
+        };
+        if cached.is_some() && users.is_empty() {
+            return out;
+        }
+
         let requested: std::collections::HashSet<_> = users.iter().copied().collect();
         for row in rows {
             // 0kd.A02 0176..01a4 and A04 0070..008e use SQL equality.
@@ -89,7 +139,9 @@ impl StatusCallCounts {
                 audio: i32::from(row.video == Some(0)),
                 video: i32::from(row.video == Some(1)),
             };
-            out.total = out.total.add(delta);
+            if cached.is_none() {
+                out.total = out.total.add(delta);
+            }
             if let Some(id) = row.user
                 && requested.contains(&id)
             {
@@ -99,6 +151,23 @@ impl StatusCallCounts {
             }
         }
         out
+    }
+
+    /// Expand a built snapshot into HWh entries accepted by ranked.
+    /// All entries carry the same account totals.
+    pub fn cache_entries(&self) -> Vec<(i64, CachedCalls)> {
+        self.users
+            .iter()
+            .map(|(&id, &counts)| {
+                (
+                    id,
+                    CachedCalls {
+                        counts,
+                        total: self.total,
+                    },
+                )
+            })
+            .collect()
     }
 
     /// Replay Hfj.A01 with caller-resolved GPR local calendar boundaries.
@@ -168,6 +237,32 @@ mod tests {
     fn pair(audio: i32, video: i32) -> CallCounts {
         CallCounts { audio, video }
     }
+    #[test]
+    fn midnight_cache_reuses_only_totals_and_supplies_explicit_zeroes() {
+        let mut cache = StatusCallCache::default();
+        let calls = [row(1, 0, 0), row(9, 9, 1), row(2, 10, 1), row(1, -1, 0)];
+        let snapshot = cache.build(&calls, &[1, 2, 2], 0, 10);
+        assert_eq!(snapshot.total, pair(1, 1));
+        assert_eq!(
+            snapshot.users,
+            HashMap::from([(1, pair(1, 0)), (2, pair(0, 0))])
+        );
+        let merged = StatusCallCounts::ranked(&calls, &[1, 2], 0, 10, &snapshot.cache_entries());
+        assert_eq!(
+            merged,
+            StatusCallCounts::ranked(&calls, &[1, 2], 0, 10, &[])
+        );
+        let changed = cache.build(&[row(2, 5, 1)], &[1, 2], 0, 10);
+        assert_eq!(changed.total, pair(1, 1));
+        assert_eq!(changed.users[&1], pair(0, 0));
+        assert_eq!(changed.users[&2], pair(0, 1));
+        let rolled = cache.build(&calls, &[], 0, 11);
+        assert_eq!(rolled.total, pair(1, 2));
+        assert!(rolled.users.is_empty());
+        assert_eq!(cache.build(&[], &[1], 0, 11).total, rolled.total);
+        assert_eq!(cache.build(&[], &[1], 0, 10).total, pair(0, 0));
+    }
+
     #[test]
     fn ranking_window_keeps_exact_sql_nulls_and_bounds() {
         let r = row(1, 10, 0);

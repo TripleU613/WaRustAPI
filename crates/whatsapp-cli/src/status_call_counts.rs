@@ -2,7 +2,7 @@
 use std::io::Read;
 use whatsapp_api::{
     Error,
-    model::call_log::ranking::{CachedCalls, RankingCall, StatusCallCounts},
+    model::call_log::ranking::{CachedCalls, RankingCall, StatusCallCache, StatusCallCounts},
 };
 
 #[derive(serde::Deserialize)]
@@ -16,7 +16,7 @@ struct Input {
     cache: Vec<(i64, CachedCalls)>,
 }
 
-pub fn run(json: bool) -> Result<(), Error> {
+pub fn run(json: bool, build_cache: bool) -> Result<(), Error> {
     const MAX: u64 = 8 * 1024 * 1024;
     let mut bytes = Vec::new();
     std::io::stdin()
@@ -32,13 +32,23 @@ pub fn run(json: bool) -> Result<(), Error> {
             "expected numeric status call input on stdin",
         )
     })?;
-    let counts = StatusCallCounts::ranked(
-        &input.calls,
-        &input.users,
-        input.start,
-        input.today,
-        &input.cache,
-    );
+    let counts = if build_cache {
+        if !input.cache.is_empty() {
+            return Err(Error::invalid(
+                "status_call_counts",
+                "omit cache entries with --build-cache",
+            ));
+        }
+        StatusCallCache::default().build(&input.calls, &input.users, input.start, input.today)
+    } else {
+        StatusCallCounts::ranked(
+            &input.calls,
+            &input.users,
+            input.start,
+            input.today,
+            &input.cache,
+        )
+    };
     if json {
         let users: Vec<_> = input.users.iter().map(|id| counts.users.get(id)).collect();
         println!(

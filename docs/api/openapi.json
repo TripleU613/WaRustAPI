@@ -2220,6 +2220,20 @@
       "description": "Return the last result for a normalized user or 2 if absent."
     },
     {
+      "symbol": "whatsapp_api::model::call_log::ranking::StatusCallCache::build",
+      "x-cli": "status-call-counts --build-cache",
+      "x-transport": ["library", "cli"],
+      "x-live": false,
+      "description": "Compute completed-day call counts. Reuse account totals for identical cutoffs on the same instance. Refresh all requested user counts including zeroes."
+    },
+    {
+      "symbol": "whatsapp_api::model::call_log::ranking::StatusCallCounts::cache_entries",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Expand a snapshot into per-user HWh entries with a shared total for the ranked reader."
+    },
+    {
       "symbol": "whatsapp_api::model::call_log::ranking::StatusCallCounts::ranked",
       "x-cli": "status-call-counts",
       "x-transport": ["library", "cli"],
@@ -23545,6 +23559,7 @@
         "operationId": "statusCallCounts",
         "x-library": [
           "whatsapp_cli::status_call_counts::run",
+          "whatsapp_api::model::call_log::ranking::StatusCallCache::build",
           "whatsapp_api::model::call_log::ranking::StatusCallCounts::ranked",
           "whatsapp_api::model::call_log::ranking::StatusCallCounts::window"
         ],
@@ -23552,6 +23567,14 @@
         "x-live": false,
         "x-transport": [
           "cli"
+        ],
+        "parameters": [
+          {
+            "name": "build-cache",
+            "in": "query",
+            "description": "Build completed-day counts with a fresh cache. Exclude today and emit zero pairs for missing users. Reject nonempty supplied cache entries.",
+            "schema": {"type": "boolean", "default": false}
+          }
         ],
         "requestBody": {
           "required": true,

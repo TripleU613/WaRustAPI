@@ -673,3 +673,32 @@ The result contains account totals and one pair or null per requested position.
 Identifiers stay out of the output. No store is opened. Saved call projections
 lose raw flag and nullable join values, so they cannot reconstruct these inputs.
 **Unknown** are live cache contents, alias resolution and final feed ordering.
+
+## Building the status call cache
+
+**Confirmed, Android 2.26.43.72.** [IBw.run](apk/2.26.43.72-status-call-cache/caller.txt)
+06c4..06d4 reads GPR.A0Q's local midnight into v2/v3 and passes it to
+[HeT.A06](apk/2.26.43.72-status-call-cache/build.txt) at 075c. At 04c6..04de
+HeT obtains the 30-day start. At 04de..0548 it compares the supplied cutoff
+to the cached timestamp under a monitor. Equality reuses the account total.
+A miss calls 0kd.A04 and replaces the timestamp and total together.
+
+At 0548..0608, a nonempty user list still triggers 0kd.A02 with both
+boundaries. A missing user pair defaults to two zeros. HeT builds
+[HWh](apk/2.26.43.72-status-call-cache/record.txt) from the per-user pair
+and the same [first](apk/2.26.43.72-status-call-cache/first.txt) and
+[second](apk/2.26.43.72-status-call-cache/second.txt) totals for every user.
+At 0684..06ac the record enters [Hd1.A00](apk/2.26.43.72-status-call-cache/combined.txt).
+See [window and merge rules](#call-counts-for-status-ranking).
+
+**Offline Rust.** Keep one StatusCallCache per account generation. Its build
+method refreshes user rows even when the total is reused. Pass the returned
+snapshot's cache_entries to StatusCallCounts::ranked with the same calendar
+boundaries. The CLI starts fresh each invocation. Supply the same numeric
+input as above without cache entries and run
+`whatsapp-cli --json status-call-counts --build-cache`. The total includes
+all eligible users. Each requested position contains a pair, including
+zeroes for missing users. No IDs or cache files are written.
+
+**Unknown.** Other invalidation paths, live refresh timing and final feed
+ordering. The caller supplies calendar boundaries and raw local columns.

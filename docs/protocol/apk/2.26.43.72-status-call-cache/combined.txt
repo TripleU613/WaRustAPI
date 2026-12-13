@@ -1,0 +1,62 @@
+# APK-derived structural disassembly: LX/Hd1;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method <init>(V) flags=0x10001 registers=9
+  # full signature: LX/Hd1;-><init>()V
+  0000..0004 op=13 const/16 v7, #0x1f
+  0004..0006 op=12 const/4 v1, #0x0
+  0006..0008 op=07 move-object v0, v8
+  0008..000a op=07 move-object v2, v1
+  000a..000c op=07 move-object v3, v1
+  000c..000e op=07 move-object v4, v1
+  000e..0010 op=07 move-object v5, v1
+  0010..0012 op=07 move-object v6, v1
+  0012..0018 op=76 invoke-direct/range {v0..v7}, LX/Hd1;-><init>(LX/HWh;LX/HX0;LX/HXZ;LX/HXZ;LX/HXZ;LX/2yy;I)V
+  0018..001a op=0e return-void
+  # exception table: 0 try range(s)
+.end method
+
+.method <init>(VLLLLL) flags=0x10001 registers=6
+  # full signature: LX/Hd1;-><init>(LX/HWh;LX/HX0;LX/HXZ;LX/HXZ;LX/HXZ;)V
+  0000..0006 op=70 invoke-direct {v0}, Ljava/lang/Object;-><init>()V
+  0006..000a op=5b iput-object v3, v0, LX/Hd1;->A02:LX/HXZ;
+  000a..000e op=5b iput-object v4, v0, LX/Hd1;->A03:LX/HXZ;
+  000e..0012 op=5b iput-object v5, v0, LX/Hd1;->A04:LX/HXZ;
+  0012..0016 op=5b iput-object v2, v0, LX/Hd1;->A01:LX/HX0;
+  0016..001a op=5b iput-object v1, v0, LX/Hd1;->A00:LX/HWh;
+  001a..001c op=0e return-void
+  # exception table: 0 try range(s)
+.end method
+
+.method <init>(VLLLLLLI) flags=0x11001 registers=21
+  # full signature: LX/Hd1;-><init>(LX/HWh;LX/HX0;LX/HXZ;LX/HXZ;LX/HXZ;LX/2yy;I)V
+  0000..0002 op=12 const/4 v1, #0x0
+  0002..0006 op=22 new-instance v0, LX/HXZ;
+  0006..0008 op=01 move v2, v1
+  0008..000a op=01 move v3, v1
+  000a..000c op=01 move v4, v1
+  000c..000e op=01 move v5, v1
+  000e..0010 op=01 move v6, v1
+  0010..0012 op=01 move v7, v1
+  0012..0014 op=01 move v8, v1
+  0014..0016 op=01 move v9, v1
+  0016..001c op=76 invoke-direct/range {v0..v9}, LX/HXZ;-><init>(IIIIIIIII)V
+  001c..0020 op=22 new-instance v2, LX/HXZ;
+  0020..0022 op=01 move v10, v1
+  0022..0024 op=01 move v11, v1
+  0024..002a op=76 invoke-direct/range {v2..v11}, LX/HXZ;-><init>(IIIIIIIII)V
+  002a..002e op=22 new-instance v3, LX/HXZ;
+  002e..0030 op=01 move v12, v1
+  0030..0036 op=76 invoke-direct/range {v3..v12}, LX/HXZ;-><init>(IIIIIIIII)V
+  0036..0038 op=12 const/4 v5, #0x0
+  0038..003a op=07 move-object v4, v13
+  003a..003c op=07 move-object v6, v5
+  003c..003e op=07 move-object v7, v0
+  003e..0040 op=07 move-object v8, v2
+  0040..0042 op=07 move-object v9, v3
+  0042..0048 op=76 invoke-direct/range {v4..v9}, LX/Hd1;-><init>(LX/HWh;LX/HX0;LX/HXZ;LX/HXZ;LX/HXZ;)V
+  0048..004a op=0e return-void
+  # exception table: 0 try range(s)
+.end method

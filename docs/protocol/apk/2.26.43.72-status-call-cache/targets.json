@@ -1,0 +1,74 @@
+{
+  "build": {
+    "class": "LX/HeT;",
+    "file": "build.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A06",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log/ranking.rs"
+    ]
+  },
+  "caller": {
+    "class": "LX/IBw;",
+    "file": "caller.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "run",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log/ranking.rs"
+    ]
+  },
+  "combined": {
+    "class": "LX/Hd1;",
+    "file": "combined.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "<init>",
+    "methods": 3,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log/ranking.rs"
+    ]
+  },
+  "first": {
+    "class": "LX/2LC;",
+    "file": "first.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A06",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log/ranking.rs"
+    ]
+  },
+  "record": {
+    "class": "LX/HWh;",
+    "file": "record.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "<init>",
+    "methods": 2,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log/ranking.rs"
+    ]
+  },
+  "second": {
+    "class": "LX/2LC;",
+    "file": "second.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A07",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log/ranking.rs"
+    ]
+  }
+}
