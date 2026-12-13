@@ -1,0 +1,50 @@
+{
+  "capacity.txt": {
+    "bytes": 10351,
+    "sha256": "bc8152ea60b7a02e1cdf6ec281e2f6e50890ea8f20ac78d9a751287c7d843b89"
+  },
+  "count-options.txt": {
+    "bytes": 1707,
+    "sha256": "3ce501131b01c3fc08c37895252eb0530d6fbdc8d03b76de187bf2b513c55ac3"
+  },
+  "duplicate-option.txt": {
+    "bytes": 1942,
+    "sha256": "55b020bb618a0ba68408818fa251bfe74329ee01d9d0dbe8e3cdafbf2030152d"
+  },
+  "insert-option.txt": {
+    "bytes": 19218,
+    "sha256": "12457cbe16a651c9390980cd48e684f63d5540f1443c4f766c307c9bffac9d8b"
+  },
+  "inventory.json": {
+    "bytes": 2741,
+    "sha256": "362fcbfe5a062331bf8c4ee4c0eb6b616ee57b7a34d020c1a8b631aa9740a13a"
+  },
+  "manifest.json": {
+    "bytes": 1000,
+    "sha256": "af9eafff8b7060c2d4513d4adb98ec0d35c98c8b86dcf2b4ab47a31ae8fd25ef"
+  },
+  "max-time.txt": {
+    "bytes": 1680,
+    "sha256": "3870b6e1cdc4d42c3b3f418593b0067cfba860de60ebab56d9ebe035757279ef"
+  },
+  "option-key.txt": {
+    "bytes": 1335,
+    "sha256": "a01251d5876ba3c01bb7f1aa152df14309d9bff66853e6edf1e39a0583b082a9"
+  },
+  "original-option.txt": {
+    "bytes": 686,
+    "sha256": "def9567e7225b9429ccc583b479faa262ad345854dee50949e94f05f28acd3bf"
+  },
+  "targets.json": {
+    "bytes": 2327,
+    "sha256": "e738b67f124d443950c8b0fd0ce9f02222d1148b37aa4a40cca15847895044f1"
+  },
+  "tokens.json": {
+    "bytes": 23020,
+    "sha256": "eb23b56ce46354e68e6c09f38d69e568e8c3a7c012bc02450e15454531cb002a"
+  },
+  "trim-option.txt": {
+    "bytes": 728,
+    "sha256": "5bfb16048e90e4b4f227e47816d0ca9c34d6df5d8f41f5da6a954b37359f5638"
+  }
+}

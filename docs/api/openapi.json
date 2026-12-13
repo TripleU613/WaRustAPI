@@ -1757,6 +1757,13 @@
   },
   "x-library-capabilities": [
     {
+      "symbol": "whatsapp_api::model::poll_results::PollAddition::resolve_option",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Resolve duplicate and capacity conflicts against supplied PollOptionRow values for one poll. Returns Deferred, Insert, Duplicate, ReplaceDuplicate(index), Capacity or Displace(index) without writing ballots."
+    },
+    {
       "symbol": "whatsapp_api::model::album::AlbumView::remove_member",
       "x-cli": null,
       "x-transport": ["library"],

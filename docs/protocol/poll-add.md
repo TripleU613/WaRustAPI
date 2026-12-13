@@ -40,3 +40,29 @@ qualify a timed proposal. Untimed proposals require no clock. The existing
 parent and author checks still apply. **Unknown.** Native fallback when
 time is absent and live outcomes. No outgoing acknowledgement handling
 or modification of ballot totals is implemented by this change.
+
+## Insertion conflicts
+
+**Confirmed, Android 2.26.43.72.** [FZp.CwC](apk/2.26.43.72-poll-conflicts/insert-option.txt)
+00d2..0172 and 0204..0258 handles duplicates before capacity. A missing
+incoming time defers reconciliation. Originals win. A resolved duplicate
+is replaced only for a strictly earlier timestamp.
+[Edp.A00](apk/2.26.43.72-poll-conflicts/duplicate-option.txt) takes the
+first matching eligible row. [Shm.A00](apk/2.26.43.72-poll-conflicts/option-key.txt)
+uses the trimmed nonempty name, otherwise a separate nonempty hash key.
+[F1C.A02](apk/2.26.43.72-poll-conflicts/original-option.txt) tests absence
+of both A07 and A06. [Edp.A01](apk/2.26.43.72-poll-conflicts/count-options.txt)
+counts these originals and timestamped additions, skipping unresolved additions.
+
+[FZp.A01](apk/2.26.43.72-poll-conflicts/capacity.txt) 00c8..0156 accepts
+below the configured limit and rejects above it. At capacity it finds the
+[maximum](apk/2.26.43.72-poll-conflicts/max-time.txt) non-null timestamp.
+A strictly earlier proposal displaces a unique latest addition directly.
+Otherwise 01d6..02bc requires every latest row ID and selects the greatest
+Java string, retaining the first equal row. On equal times the incoming
+ID must exist and compare strictly lower to win.
+
+**Offline implementation.** PollAddition.resolve_option returns the decision
+and affected input index for a supplied persisted snapshot. Pass only rows
+from this poll. Journal proposals remain immutable. **Unknown.** Live option
+limits, storage outcomes and later acknowledgement reconciliation.

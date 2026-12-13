@@ -1,0 +1,90 @@
+{
+  "capacity": {
+    "class": "LX/FZp;",
+    "file": "capacity.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A01",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/poll_results/conflicts.rs"
+    ]
+  },
+  "count-options": {
+    "class": "LX/Edp;",
+    "file": "count-options.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A01",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/poll_results/conflicts.rs"
+    ]
+  },
+  "duplicate-option": {
+    "class": "LX/Edp;",
+    "file": "duplicate-option.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A00",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/poll_results/conflicts.rs"
+    ]
+  },
+  "insert-option": {
+    "class": "LX/FZp;",
+    "file": "insert-option.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "CwC",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/poll_results/conflicts.rs"
+    ]
+  },
+  "max-time": {
+    "class": "LX/07Z;",
+    "file": "max-time.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0h",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/poll_results/conflicts.rs"
+    ]
+  },
+  "option-key": {
+    "class": "LX/Shm;",
+    "file": "option-key.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A00",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/poll_results/conflicts.rs"
+    ]
+  },
+  "original-option": {
+    "class": "LX/F1C;",
+    "file": "original-option.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A02",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/poll_results/conflicts.rs"
+    ]
+  },
+  "trim-option": {
+    "class": "LX/2LC;",
+    "file": "trim-option.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0z",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/poll_results/conflicts.rs"
+    ]
+  }
+}

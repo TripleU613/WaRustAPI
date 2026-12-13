@@ -1,5 +1,7 @@
 //! Private, sender-reported poll and quiz totals.
+mod conflicts;
 use super::message::MediaReference;
+pub use conflicts::{PollOptionDecision, PollOptionRow, PollOptionSource};
 use serde::{Deserialize, Serialize};
 
 /// One result row. Counts are claims, independent of delivered ballots.

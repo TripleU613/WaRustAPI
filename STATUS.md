@@ -1,3 +1,5 @@
+**Poll insertion conflicts (2026-12-13, offline).** The library resolves duplicate and capacity collisions against supplied rows. [Evidence](docs/protocol/poll-add.md#insertion-conflicts)
+
 **Timed poll proposals (2026-12-13, offline).** Direct, group and own-copy option proposals share the inclusive vote deadline check. [Evidence](docs/protocol/poll-add.md#proposal-deadlines)
 
 **Timed direct votes (2026-12-13, offline).** Saved incoming timed text polls support vote projection through the deadline. [Evidence](docs/protocol/poll-votes.md#incoming-timed-text-votes)
