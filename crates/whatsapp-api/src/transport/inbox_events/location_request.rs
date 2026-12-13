@@ -90,6 +90,16 @@ pub(super) fn link(tx: &super::WriteTx<'_>, message: &mut super::Message) -> cra
     let outgoing = target.direction == Direction::Outgoing;
     let prefix = if outgoing { "received-own" } else { "received" };
     let id = target.id.as_str();
+    let stored;
+    let chat = if !outgoing && chat.server == crate::model::jid::Server::Lid {
+        let Some(found) = super::super::inbox::referenced_direct_chat(tx, chat, id)? else {
+            return Ok(());
+        };
+        stored = found;
+        &stored
+    } else {
+        chat
+    };
     let key = format!("{prefix}:{chat}:{id}");
     let Some(marker) = tx.get_json::<serde_json::Value>(super::Table::Inbox, key.as_bytes(), 1)?
     else {
@@ -219,15 +229,44 @@ mod tests {
                 assert!(send(tx, "phone", node(), cancel)?);
                 set(tx, "cleared", &[])?;
                 assert!(send(tx, "cleared", node(), cancel)?);
+                let lid = node().attr("from", "2@lid");
+                let legacy = lid
+                    .clone()
+                    .attr("sender_pn", "15555550100@s.whatsapp.net")
+                    .attr("id", "Q");
+                let row = serde_json::json!({"status":"decrypted","route":
+                    Encoder::new(TokenDictionary::comparison_2_26_37_71()).encode(&legacy).unwrap(),
+                    "protobuf":[194,8,0]});
+                tx.put_json(Table::Checkpoints, parent, 1, &row)?;
+                assert!(send(tx, "unmapped", lid.clone(), cancel)?);
+                tx.put_json(
+                    Table::Checkpoints,
+                    b"authenticated-lid:2@lid",
+                    1,
+                    &Jid::parse("15555550100@s.whatsapp.net").unwrap(),
+                )?;
+                set(tx, "decrypted", b"\xc2\x08\x00")?;
+                assert!(send(tx, "wrong-route", lid.clone(), cancel)?);
+                tx.put_json(
+                    Table::Checkpoints,
+                    parent,
+                    1,
+                    &serde_json::json!({"status":"decrypted"}),
+                )?;
+                assert!(send(tx, "missing-proof", lid.clone(), cancel)?);
+                tx.put_json(Table::Checkpoints, parent, 1, &row)?;
+                assert!(send(tx, "legacy", lid.clone(), cancel)?);
+                tx.put_json(Table::Checkpoints, b"received:2@lid:Q", 1, &row)?;
+                assert!(send(tx, "ambiguous", lid, cancel)?);
                 Ok(())
             })
             .unwrap();
         drop(store);
         let store = open(false);
         let batch = store
-            .read_events(&ConsumerId::new("test").unwrap(), EventCursor::START, 10)
+            .read_events(&ConsumerId::new("test").unwrap(), EventCursor::START, 16)
             .unwrap();
-        assert_eq!(batch.events.len(), 7);
+        assert_eq!(batch.events.len(), 12);
         for (i, e) in batch.events.iter().enumerate() {
             let SyncEvent::NewMessage(m) = &e.event else {
                 panic!()
@@ -241,14 +280,14 @@ mod tests {
             };
             assert_eq!(
                 c.request_event_id,
-                (i == 2).then_some(batch.events[1].event_id)
+                (matches!(i, 2 | 10)).then_some(batch.events[1].event_id)
             );
             assert_eq!(
                 serde_json::to_value(c)
                     .unwrap()
                     .get("request_event_id")
                     .is_some(),
-                i == 2
+                matches!(i, 2 | 10)
             );
         }
     }

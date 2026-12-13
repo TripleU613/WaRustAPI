@@ -190,6 +190,27 @@ reopening, duplicate delivery, mismatches, a phone request and a held
 encrypted own-device exchange. This records a reference only. It does
 not share coordinates or stop an active location session.
 
-**Unknown.** Alias resolution, out-of-order updates, native request
+**Unknown.** General alias resolution, out-of-order updates, native request
 reopening, expiry at cancellation time and live delivery. A saved event
 identifier does not guarantee that the journal still retains the body.
+
+### Chat row selection
+
+**Confirmed, Android 2.26.43.72.** In the [retained lookup methods](apk/2.26.43.72-location-chat/),
+`0a2.AtU` delegates to `0a6.AtU`, which checks `A07` before the database
+path. The query in `0a6.A01` (002e onward) binds chat row, from-me and
+key ID. At 0046 it obtains the row via `0at.A0F`. That method checks a
+map, calls `0Fy.A0G` (see also `0Fy.A00`) and has a fallback to
+`0at.A01` at 006c. A matching ID alone cannot establish the parent.
+
+**Inferred storage policy, tested offline.** A Rust inbox created under
+the older phone-keyed layout can contain a request received from a LID.
+For an incoming LID cancellation the local authenticated mapping selects
+one candidate phone. Its saved route or capture must agree on sender,
+phone and ID. Only the storage lookup changes. The cancellation keeps
+its original chat. Missing proof or two matching records leave the
+reference unset. Delivery retains its stricter duplicate handling.
+The location journal regression checks the results after reopening.
+
+**Unknown.** Android's complete migration rules, including the row
+fallback, and behavior on a live handset with competing records.

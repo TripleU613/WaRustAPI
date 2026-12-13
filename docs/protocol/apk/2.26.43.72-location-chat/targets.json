@@ -1,0 +1,74 @@
+{
+  "location-chat-cache": {
+    "class": "LX/0a6;",
+    "file": "location-chat-cache.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "AtU",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/location_request.rs"
+    ]
+  },
+  "location-chat-dispatch": {
+    "class": "LX/0a2;",
+    "file": "location-chat-dispatch.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "AtU",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/location_request.rs"
+    ]
+  },
+  "location-chat-get": {
+    "class": "LX/0Fy;",
+    "file": "location-chat-get.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0G",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/location_request.rs"
+    ]
+  },
+  "location-chat-map": {
+    "class": "LX/0Fy;",
+    "file": "location-chat-map.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A00",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/location_request.rs"
+    ]
+  },
+  "location-chat-query": {
+    "class": "LX/0a6;",
+    "file": "location-chat-query.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A01",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/location_request.rs"
+    ]
+  },
+  "location-chat-row": {
+    "class": "LX/0at;",
+    "file": "location-chat-row.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0F",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/location_request.rs"
+    ]
+  }
+}

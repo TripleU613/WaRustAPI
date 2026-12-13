@@ -197,7 +197,39 @@ pub(super) struct DirectRecord {
 /// Capture checks are local deduplication guards, not APK migration behavior.
 pub(super) fn direct_record_in(
     node: &Node,
+    get: impl FnMut(&[u8]) -> Result<Option<serde_json::Value>>,
+) -> Result<Option<DirectRecord>> {
+    lookup_direct(node, get, DirectLookup::Delivery)
+}
+
+enum DirectLookup {
+    Delivery,
+    Reference,
+}
+
+/// A reference may remain unresolved. Delivery must still reject an
+/// ambiguous record to avoid processing an authenticated message twice.
+pub(super) fn referenced_direct_chat(
+    tx: &WriteTx<'_>,
+    chat: &Jid,
+    id: &str,
+) -> Result<Option<Jid>> {
+    let node = Node::new("message")
+        .attr("from", chat.clone())
+        .attr("id", id);
+    Ok(lookup_direct(
+        &node,
+        |key| tx.get_json(Table::Checkpoints, key, 1),
+        DirectLookup::Reference,
+    )?
+    .filter(|r| r.saved.is_some())
+    .map(|r| r.chat))
+}
+
+fn lookup_direct(
+    node: &Node,
     mut get: impl FnMut(&[u8]) -> Result<Option<serde_json::Value>>,
+    purpose: DirectLookup,
 ) -> Result<Option<DirectRecord>> {
     let Some(chat) = session_sender(node) else {
         return Ok(None);
@@ -249,6 +281,9 @@ pub(super) fn direct_record_in(
             None
         };
         let Some(wire) = wire else {
+            if matches!(purpose, DirectLookup::Reference) {
+                return Ok(None);
+            }
             return Err(Error::invalid(
                 "inbox",
                 "legacy direct inbox route unavailable",
@@ -272,6 +307,9 @@ pub(super) fn direct_record_in(
             continue;
         }
         if selected.saved.is_some() {
+            if matches!(purpose, DirectLookup::Reference) {
+                return Ok(None);
+            }
             return Err(Error::invalid(
                 "inbox",
                 "multiple authenticated direct inbox records",

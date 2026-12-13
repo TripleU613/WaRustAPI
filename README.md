@@ -7,7 +7,8 @@ another running WhatsApp client.
 **What works live (experimental lab path):** registration by SMS code with the
 APK-derived recipe, authenticated login, and end-to-end encrypted messaging:
 direct text, images, voice notes, view-once images, replies, reactions, polls,
-group send/receive, status posts and receipts. Calls, stickers/video sending,
+group send/receive, documents, MP4 video, status posts and receipts.
+The November 2 MP4 test recorded delivery and read receipts. Calls, sticker sending,
 privacy settings and companion pairing are not done, and some features are
 server-acknowledged but not yet confirmed on a handset. The per-feature matrix
 is [feature-parity](docs/feature-parity.md); dated evidence is in

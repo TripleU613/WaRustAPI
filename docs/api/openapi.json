@@ -9550,7 +9550,7 @@
                   "request_event_id": {
                     "type": "string",
                     "pattern": "^[0-9a-f]{32}$",
-                    "description": "Journal event ID of a saved direct location request with matching chat, direction and ID. Omitted when unresolved."
+                    "description": "Journal event ID of a saved direct location request with matching chat, direction and ID. Legacy phone-keyed matches require authenticated LID mapping and original route proof. Omitted when unresolved or ambiguous."
                   },
                   "target": {
                     "type": "object",

@@ -1,0 +1,42 @@
+{
+  "inventory.json": {
+    "bytes": 2741,
+    "sha256": "362fcbfe5a062331bf8c4ee4c0eb6b616ee57b7a34d020c1a8b631aa9740a13a"
+  },
+  "location-chat-cache.txt": {
+    "bytes": 1082,
+    "sha256": "f54f61d8a99487cb8fd376c4f306c8f22eb3a0c6fbd71c118ce26c77c1a3bc9a"
+  },
+  "location-chat-dispatch.txt": {
+    "bytes": 637,
+    "sha256": "2eb95bd72ff8965e4ea0540c9ebdc79cda744297bf7efd95d86a20ee0026a839"
+  },
+  "location-chat-get.txt": {
+    "bytes": 731,
+    "sha256": "ac87d40242f14f9870df3ff75755fab9ef50a59359d638a466b9a43331b72eab"
+  },
+  "location-chat-map.txt": {
+    "bytes": 1057,
+    "sha256": "20ba7fc7a74b3058732a24600da5d3729cf2212f26196b5d665d937e2b0c18ff"
+  },
+  "location-chat-query.txt": {
+    "bytes": 4591,
+    "sha256": "6a16c225f11bf78296f1a492c0fff69df756caea6edd537851e711658c8ca8b3"
+  },
+  "location-chat-row.txt": {
+    "bytes": 2243,
+    "sha256": "b8d4ecb495467b876200ecacf8104f66e9e2ec0a158808cb2e26a1f147291fd0"
+  },
+  "manifest.json": {
+    "bytes": 1000,
+    "sha256": "af9eafff8b7060c2d4513d4adb98ec0d35c98c8b86dcf2b4ab47a31ae8fd25ef"
+  },
+  "targets.json": {
+    "bytes": 2121,
+    "sha256": "815bc7397bc424fb686f985678ecea09f149ad6ea412b15d3a0a1c47d22d8aff"
+  },
+  "tokens.json": {
+    "bytes": 23020,
+    "sha256": "eb23b56ce46354e68e6c09f38d69e568e8c3a7c012bc02450e15454531cb002a"
+  }
+}

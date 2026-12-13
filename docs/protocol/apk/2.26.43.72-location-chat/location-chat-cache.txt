@@ -1,0 +1,22 @@
+# APK-derived structural disassembly: LX/0a6;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method AtU(LL) flags=0x1 registers=5
+  # full signature: LX/0a6;->AtU(LX/1dW;)LX/18U;
+  0000..0004 op=38 if-eqz v4, +0x14
+  0004..0008 op=54 iget-object v2, v4, LX/1dW;->A00:LX/0DY;
+  0008..000c op=38 if-eqz v2, +0x10
+  000c..0012 op=6e invoke-virtual {v3, v4}, LX/0a6;->A07(LX/1dW;)LX/18U;
+  0012..0014 op=0c move-result-object v0
+  0014..0018 op=39 if-nez v0, +0x9
+  0018..001a op=12 const/4 v1, #0x1
+  001a..001e op=1a const-string v0, "CachedMessageStore/getMessage/key"
+  001e..0024 op=71 invoke-static {v2, v4, v3, v0, v1}, LX/0a6;->A01(LX/0DY;LX/1dW;LX/0a6;Ljava/lang/String;Z)LX/18U;
+  0024..0026 op=0c move-result-object v0
+  0026..0028 op=11 return-object v0
+  0028..002a op=12 const/4 v0, #0x0
+  002a..002c op=11 return-object v0
+  # exception table: 0 try range(s)
+.end method
