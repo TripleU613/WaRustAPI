@@ -1,0 +1,30 @@
+# APK-derived structural disassembly: LX/1vA;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A0I(ZLL) flags=0x19 registers=6
+  # full signature: LX/1vA;->A0I(LX/08Y;Ljava/lang/Integer;)Z
+  0000..0002 op=12 const/4 v3, #0x0
+  0002..0004 op=12 const/4 v0, #0x1
+  0004..000a op=71 invoke-static {v5, v0}, LX/00l;->A09(Ljava/lang/Object;I)V
+  000a..0010 op=6e invoke-virtual {v5}, Ljava/lang/Number;->intValue()I
+  0010..0012 op=0a move-result v2
+  0012..0016 op=32 if-eq v2, v3, +0x15
+  0016..001a op=13 const/16 v1, #0x7976
+  001a..001e op=32 if-eq v2, v0, +0x13
+  001e..0020 op=12 const/4 v0, #0x2
+  0020..0024 op=13 const/16 v1, #0x7978
+  0024..0028 op=32 if-eq v2, v0, +0xe
+  0028..002a op=12 const/4 v0, #0x3
+  002a..002e op=33 if-ne v2, v0, +0x3
+  002e..0030 op=0f return v3
+  0030..0034 op=22 new-instance v0, LX/2K2;
+  0034..003a op=70 invoke-direct {v0}, LX/2K2;-><init>()V
+  003a..003c op=27 throw v0
+  003c..0040 op=13 const/16 v1, #0x7977
+  0040..0046 op=6e invoke-virtual {v4, v1}, LX/00E;->A14(I)Z
+  0046..0048 op=0a move-result v0
+  0048..004a op=0f return v0
+  # exception table: 0 try range(s)
+.end method

@@ -2462,6 +2462,20 @@
       "description": "Evaluate incoming result, missed call and notification mode checks independently without modifying saved rows."
     },
     {
+      "symbol": "whatsapp_api::model::call_log::CallHistoryRow::heading",
+      "x-cli": "events --matched-calls --json",
+      "x-transport": ["library", "cli"],
+      "x-live": false,
+      "description": "Return default Android heading alternatives and property keys. A missed call with an unresolved notification mode can yield null."
+    },
+    {
+      "symbol": "whatsapp_api::model::call_log::CallHeading::resolve",
+      "x-cli": "events --matched-calls --json",
+      "x-transport": ["library", "cli"],
+      "x-live": false,
+      "description": "Select a heading with supplied Android properties. The CLI shows both alternatives without guessing the current setting."
+    },
+    {
       "symbol": "whatsapp_api::model::call_log::CallHistoryRow::outcome_label",
       "x-cli": "events --matched-calls --json",
       "x-transport": ["library", "cli"],
@@ -16340,6 +16354,7 @@
               "display_duration",
               "outcome_4515_off",
               "outcome_4515_on",
+              "heading",
               "connected_participants",
               "participants_result_5_or_100",
               "group_checks",
@@ -16375,6 +16390,18 @@
                 "type": "integer"
               },
               "outcome_4515_off": {"enum": [null, "not_answered", "unavailable", "declined", "failed", "canceled"], "description": "Outgoing detail with property 0x4515 disabled."},
+              "heading": {
+                "type": ["object", "null"],
+                "description": "Default Android strings. A null property means fixed text. Null heading means insufficient local evidence.",
+                "additionalProperties": false,
+                "required": ["compact", "expanded", "property", "compact_if_18a3"],
+                "properties": {
+                  "compact": {"type": "string"},
+                  "expanded": {"type": "string"},
+                  "property": {"enum": [null, "0x7976", "0x7977", "0x7978"]},
+                  "compact_if_18a3": {"type": "boolean", "description": "If true, enabling 0x18a3 selects compact text regardless of the category property."}
+                }
+              },
               "outcome_4515_on": {"enum": [null, "not_answered", "unavailable", "declined", "failed", "canceled"], "description": "Outgoing detail with property 0x4515 enabled."},
               "display_duration": {
                 "type": ["object", "null"],

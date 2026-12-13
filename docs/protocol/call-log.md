@@ -612,3 +612,39 @@ resource or falls through to the same resource as result 2.
 **Unknown.** The saved row does not establish the current property or visible
 handset text. The matched call JSON exposes both alternatives in
 `outcome_4515_off` and `outcome_4515_on`. Null applies only to this detail line.
+
+## Saved call headings
+
+**Confirmed in Android 2.26.43.72.** [CallLogActivityViewModel.A05](apk/2.26.43.72-call-duration/duration.txt)
+00ba–00d6 uses a saved call link before the notification tests. Its video flag
+selects Video call link or Voice call link. Otherwise 03c4–0466 checks the
+incoming missed-call predicates in this order.
+
+1. Privacy silence (DxN.A0X) selects Silenced immediately.
+2. Disabled app or call notifications (A0a) with property 0x18a3 select Missed.
+3. Do not disturb (A0Y) selects Silenced. The disabled and do-not-disturb modes are mutually exclusive.
+
+Incoming results 6 and 9 select Accepted on another device. In the remaining
+cases the direction and local result determine the [F2J.A00](apk/2.26.43.72-call-heading/heading.txt)
+argument. The [02X initializer](apk/2.26.43.72-annotation-music/annotation-02x-init.txt)
+maps A00, A01, A0C and A0N to 0, 1, 2 and 3. The default resource strings
+were checked with aapt2 dump resources.
+
+| Direction and result | Compact | Expanded voice | Expanded video |
+|---|---|---|---|
+| Outgoing | Outgoing | Outgoing voice call | Outgoing video call |
+| Incoming 5 | Incoming | Incoming voice call | Incoming video call |
+| Other incoming after earlier checks | Missed | Missed voice call | Missed video call |
+
+[1vA.A01](apk/2.26.43.72-call-heading/category.txt) checks
+[DxN.A0U](apk/2.26.43.72-call-heading/group.txt) before
+[DxN.A0V](apk/2.26.43.72-call-heading/multiple.txt).
+[1vA.A0I](apk/2.26.43.72-call-heading/property.txt) therefore uses 0x7978
+for a group without a group JID and raw type outside 2 and 3, 0x7976 for
+remaining groups and 0x7977 for direct calls. When enabled, the applicable
+property selects expanded text unless the earlier disabled-notification rule wins.
+
+**Unknown on device.** The current properties, active translation and final
+rendering have not been observed. The matched call JSON reports the alternatives.
+Rust returns null for a missed call without a mode when neither a link nor privacy
+has settled the heading. This preserves uncertainty about which label applies.

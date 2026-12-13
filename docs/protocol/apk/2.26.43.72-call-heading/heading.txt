@@ -1,0 +1,38 @@
+# APK-derived structural disassembly: LX/F2J;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A00(ILLLZ) flags=0x19 registers=8
+  # full signature: LX/F2J;->A00(LX/08Y;Ljava/lang/Integer;Ljava/lang/Integer;Z)I
+  0000..0002 op=12 const/4 v2, #0x0
+  0002..0004 op=12 const/4 v1, #0x1
+  0004..000a op=71 invoke-static {v5, v1}, LX/00l;->A09(Ljava/lang/Object;I)V
+  000a..0010 op=6e invoke-virtual {v6}, Ljava/lang/Number;->intValue()I
+  0010..0012 op=0a move-result v0
+  0012..0016 op=32 if-eq v0, v2, +0x1d
+  0016..001a op=32 if-eq v0, v1, +0x11
+  001a..0020 op=71 invoke-static {v4, v5}, LX/1vA;->A0I(LX/08Y;Ljava/lang/Integer;)Z
+  0020..0022 op=0a move-result v0
+  0022..0026 op=38 if-eqz v0, +0x27
+  0026..002c op=14 const v3, #0x7f122b65
+  002c..0030 op=38 if-eqz v7, +0x5
+  0030..0036 op=14 const v3, #0x7f122b63
+  0036..0038 op=0f return v3
+  0038..003e op=14 const v2, #0x7f1223ff
+  003e..0044 op=14 const v1, #0x7f12240c
+  0044..004a op=14 const v3, #0x7f122409
+  004a..004c op=28 goto +0xa
+  004c..0052 op=14 const v2, #0x7f1231e9
+  0052..0058 op=14 const v1, #0x7f1231ed
+  0058..005e op=14 const v3, #0x7f1231eb
+  005e..0064 op=71 invoke-static {v4, v5}, LX/1vA;->A0I(LX/08Y;Ljava/lang/Integer;)Z
+  0064..0066 op=0a move-result v0
+  0066..006a op=38 if-eqz v0, +0x9
+  006a..006e op=39 if-nez v7, -0x1a
+  006e..0070 op=0f return v1
+  0070..0076 op=14 const v3, #0x7f122b4a
+  0076..0078 op=0f return v3
+  0078..007a op=0f return v2
+  # exception table: 0 try range(s)
+.end method
