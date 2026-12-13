@@ -482,7 +482,7 @@ pub fn apply_change_notification(store: &ProtocolStore, node: &Node) -> Result<b
                         && group.require_group_id().is_ok()
                         && let Some(settings) = snapshot.settings.as_mut()
                     {
-                        settings.apply_event(node, change);
+                        settings.apply_event(tx, node, change)?;
                     }
                 }
             }
@@ -1377,6 +1377,10 @@ fn save_snapshot_in(tx: &mut crate::store::WriteTx<'_>, mut group: GroupSnapshot
         tx.get_json(Table::Checkpoints, key(&group.jid).as_bytes(), 1)?;
     if let Some(previous) = &previous {
         group.invite_code = previous.invite_code.clone();
+        // 0w9.A09 stores notification ordering separately from group info.
+        if let (Some(old), Some(new)) = (&previous.settings, &mut group.settings) {
+            new.join_approval_timestamp_ms = old.join_approval_timestamp_ms;
+        }
     }
     let Some(model) = to_model(&group) else {
         return Err(invalid("group reply carries an invalid JID"));

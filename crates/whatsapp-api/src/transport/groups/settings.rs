@@ -59,6 +59,9 @@ pub struct GroupSettings {
     pub all_member_link: bool,
     /// Group join approval state is on.
     pub join_approval: bool,
+    /// Last accepted group_join_request_timestamp (0w9.A09), in milliseconds.
+    #[serde(default)]
+    pub join_approval_timestamp_ms: i64,
     /// Parent default membership approval is request_required.
     pub default_join_approval: bool,
     /// member_share_group_history_mode mapped by 8B4.A02 and 837.A01.
@@ -110,6 +113,7 @@ impl GroupSettings {
                 .and_then(|n| n.get_attr("state"))
                 .and_then(|a| a.as_text())
                 == Some("on"),
+            join_approval_timestamp_ms: 0,
             // 8B4.A0B. Parent wins classification whenever this child exists.
             default_join_approval: node
                 .child("parent")

@@ -4040,6 +4040,7 @@
           "all_member_add",
           "all_member_link",
           "join_approval",
+          "join_approval_timestamp_ms",
           "default_join_approval",
           "history_share"
         ],
@@ -4136,7 +4137,12 @@
           },
           "join_approval": {
             "type": "boolean",
-            "description": "Group join approval state is on."
+            "description": "Group join approval is on in the latest complete reply or accepted membership_approval_mode event."
+          },
+          "join_approval_timestamp_ms": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Last accepted join approval event time in milliseconds. Zero before any event. Preserved across complete group refreshes."
           },
           "default_join_approval": {
             "type": "boolean",
@@ -25554,7 +25560,7 @@
     "x-transport": true,
     "x-live": false,
     "x-library": ["whatsapp_api::transport::groups::apply_change_notification"],
-    "description": "Saved settings on an existing group accept locked, unlocked, announcement, not_announcement, growth_locked and growth_unlocked as the first w:gp2 event. The receive actor commits before ACK. Stale announcement versions, missing settings and malformed event values leave settings unchanged. Changes are visible in group list and group communities JSON. No new HTTP route.",
+    "description": "Saved settings on an existing group accept locked, unlocked, announcement, not_announcement, growth_locked, growth_unlocked and membership_approval_mode as the first w:gp2 event. The receive actor commits before ACK. Stale announcement versions, older join approval timestamps, missing settings and malformed event values leave settings unchanged. Changes are visible in group list and group communities JSON. No new HTTP route.",
     "evidence": "docs/protocol/groups.md#group-setting-notifications"
   },
   "x-group-notification-first-event-selection": {

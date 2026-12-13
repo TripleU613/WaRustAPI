@@ -5119,6 +5119,66 @@ pub(super) mod tests {
     }
 
     #[tokio::test]
+    async fn group_join_events_order_across_restart_and_refresh() {
+        use super::super::groups;
+        let dir = tempfile::tempdir().unwrap();
+        let path = dir.path().join("approval.redb");
+        let store = open(&path);
+        let jid = Jid::parse("123456-789@g.us").unwrap();
+        let reply = Node::new("iq").children(vec![Node::new("group").attr("id", jid.clone())]);
+        groups::record_info_reply(&store, &reply).unwrap();
+        let read =
+            |store: &ProtocolStore| groups::get(store, &jid).unwrap().unwrap().settings.unwrap();
+        let mut expected = read(&store);
+        let event = |id: &str, state: &str| {
+            Node::new("notification")
+                .attr("type", "w:gp2")
+                .attr("from", jid.clone())
+                .attr("id", id)
+                .children(vec![Node::new("membership_approval_mode").children(vec![
+                    Node::new("metadata"),
+                    Node::new("group_join").attr("state", state),
+                    Node::new("group_join").attr("state", "off"),
+                ])])
+        };
+        let mut fake = start(&store, false, None);
+        fake.activate().await;
+        (&mut fake.ready).await.unwrap();
+        for (id, t, state, enabled, ms) in [
+            ("FIRST", "10", "on", true, 10000),
+            ("ADVANCE", "11", "on", true, 11000),
+            ("STALE", "10", "off", true, 11000),
+            ("INVALID", "13", "ON", true, 11000),
+            ("BADTIME", "bad", "off", true, 11000),
+            ("EQUAL", "11", "off", false, 11000),
+            ("NEW", "12", "on", true, 12000),
+        ] {
+            let note = event(id, state).attr("t", t);
+            fake.deliver(note.clone()).await;
+            let (ack, written) = fake.written().await;
+            assert_eq!(ack.description, "ack");
+            expected.join_approval = enabled;
+            expected.join_approval_timestamp_ms = ms;
+            assert_eq!(read(&store), expected, "{id}");
+            written.send(Ok(())).unwrap();
+            assert!(!groups::apply_change_notification(&store, &note).unwrap());
+        }
+        fake.stop_cleanly().await;
+        drop(store);
+        let reopened = open(&path);
+        assert_eq!(read(&reopened), expected);
+        groups::record_info_reply(&reopened, &reply).unwrap();
+        expected.join_approval = false;
+        assert_eq!(read(&reopened), expected);
+        assert!(
+            !groups::apply_change_notification(&reopened, &event("OLD", "on").attr("t", "11"))
+                .unwrap()
+        );
+        assert!(groups::apply_change_notification(&reopened, &event("CLOCK", "on")).unwrap());
+        assert!(read(&reopened).join_approval_timestamp_ms > 12000);
+    }
+
+    #[tokio::test]
     async fn corrupt_group_snapshot_is_not_acknowledged_as_applied() {
         let dir = tempfile::tempdir().unwrap();
         let path = dir.path().join("corrupt-group-notification.redb");

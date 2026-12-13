@@ -3210,7 +3210,7 @@ children read by `A5V.A01`; `subject` (`102c`) carries `subject`, `s_t`, `s_o`
 those five and [selected settings](#group-setting-notifications) to an existing `group:<jid>` snapshot: members added/removed,
 `promote` sets role `admin`, `demote` clears it, subject fields replaced. A
 group never fetched is not created from a notification. Not applied:
-description, ephemeral and membership modes,
+description, ephemeral, member add and member link modes,
 linked groups, `create`/`delete`, and the APK's role names beyond `admin`.
 Offline-tested only; no live change notification has been applied yet.
 
@@ -3728,3 +3728,31 @@ announcement after reopening.
 **Unknown.** Live delivery and alternate feature branches remain unverified.
 Lock and invitation updates use arrival order. The announcement version
 comparison does not protect those settings from out-of-order delivery.
+
+## Group join approval notifications
+
+**Confirmed in Android 2.26.43.72.** [0w9.A09](rea/2.26.43.72-notification-sync-obligations/handler-overrides.txt)
+at 03f0..041e multiplies outer `t` by 1000 with signed long arithmetic and
+uses 08q.A00 when the product is zero. At 1ac4..1b5a the
+`membership_approval_mode` branch selects the first nested `group_join`.
+Only exact `on` and `off` states qualify. At 1b5a..1c42 it skips the
+write when SNS.A01 is strictly newer and persists
+`group_join_request_timestamp` in the separate group_notification_version table.
+See the [row reader](apk/2.26.43.72-group-setting-events/announcement-version-read.txt)
+and [SNS constructor](apk/2.26.43.72-group-setting-events/announcement-version-fields.txt).
+The path through 490a..49d8 writes the boolean to 11T.A1C on change.
+
+**Inferred Rust mapping.** Save the timestamp alongside the flag, initially
+zero for legacy rows. A complete reply replaces the flag but keeps this
+event timestamp. The parent default remains independent. Invalid event
+content leaves settings intact while a valid envelope can still be acknowledged.
+
+**Offline tested.** A simulated actor checks the encrypted snapshot before ACK
+completion, including equal and stale times, unchanged state at a later time,
+duplicate delivery, conflicting children, malformed input and reopening
+followed by a full refresh.
+
+**Unknown.** Live behavior and Android side effects for linked groups remain
+unverified. The zero or absent time fallback uses the confirmed clock or
+local time. Android can also use NTP. Redelivery without a timestamp can
+therefore receive a fresh time and cannot be reliably ordered.

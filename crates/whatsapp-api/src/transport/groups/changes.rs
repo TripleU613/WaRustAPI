@@ -1,5 +1,5 @@
 //! Android 2.26.43.72 0w9.A09 first-child settings changes.
-use super::{GroupSettings, GrowthLock, Node};
+use super::{GroupSettings, GrowthLock, Node, Result, Timestamp};
 
 /// 0Tp.A08 uses the default only for an absent attribute.
 pub(super) fn version(node: &Node, name: &str) -> Option<i64> {
@@ -12,11 +12,16 @@ pub(super) fn version(node: &Node, name: &str) -> Option<i64> {
 impl GroupSettings {
     /// Caller validates the envelope and selects the first event. Malformed
     /// event content leaves the saved settings intact without ending receive.
-    pub(super) fn apply_event(&mut self, notification: &Node, event: &Node) {
+    pub(super) fn apply_event(
+        &mut self,
+        tx: &crate::store::WriteTx<'_>,
+        notification: &Node,
+        event: &Node,
+    ) -> Result<()> {
         // 0w9.A09 03f0..041e reads the outer timestamp before dispatch.
-        if version(notification, "t").is_none() {
-            return;
-        }
+        let Some(seconds) = version(notification, "t") else {
+            return Ok(());
+        };
         match event.description.as_str() {
             // 1036..1092 reads a signed threshold only on lock. 3e0c
             // stores the requested boolean independently of that threshold.
@@ -34,7 +39,7 @@ impl GroupSettings {
                 // unversioned events after a positive version. 3f16 stores
                 // the version even when the boolean did not change.
                 let Some(incoming) = version(event, "v_id") else {
-                    return;
+                    return Ok(());
                 };
                 if incoming >= self.announcement_version {
                     self.announcement = event.description == "announcement";
@@ -49,7 +54,31 @@ impl GroupSettings {
                 }
             }
             "growth_unlocked" => self.growth_lock = Some(GrowthLock::Unlocked),
+            "membership_approval_mode" => {
+                // 0w9.A09 1ae0..1b5a takes the first group_join only.
+                let enabled = match event
+                    .child("group_join")
+                    .and_then(|n| n.get_attr("state"))
+                    .and_then(|a| a.as_text())
+                {
+                    Some("on") => true,
+                    Some("off") => false,
+                    _ => return Ok(()),
+                };
+                // 0402..041e uses Java long multiplication and 08q.A00
+                // on zero. Use its confirmed-clock fallback until NTP exists.
+                let mut ms = seconds.wrapping_mul(1000);
+                if ms == 0 {
+                    ms = super::super::clock::a04_now_in_write(tx, Timestamp::now().as_millis())?;
+                }
+                // 1b80..1bbe skips strictly older timestamps only.
+                if ms >= self.join_approval_timestamp_ms {
+                    self.join_approval = enabled;
+                    self.join_approval_timestamp_ms = ms;
+                }
+            }
             _ => {}
         }
+        Ok(())
     }
 }
