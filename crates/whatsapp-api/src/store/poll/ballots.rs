@@ -226,3 +226,5 @@ mod pending;
 pub(crate) use pending::{reconcile, record};
 mod quiz;
 pub use quiz::{QuizChoice, QuizFeedback};
+mod selection;
+pub use selection::{PollSelection, PollTap};

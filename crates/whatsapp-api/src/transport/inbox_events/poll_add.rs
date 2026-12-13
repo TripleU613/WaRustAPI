@@ -1247,6 +1247,17 @@ mod tests {
             .read(|tx| crate::store::poll::PollResults::read(tx, &header))
             .unwrap()
             .unwrap();
+        use crate::store::poll::{PollSelection, PollTap};
+        let selection = db
+            .read(|tx| PollSelection::read(tx, &header))
+            .unwrap()
+            .unwrap();
+        let replacement = results.rows[2].id;
+        assert_eq!(selection.visible(), [1, 2, replacement]);
+        assert_eq!(selection.checked(), [replacement]);
+        assert_eq!(selection.tap(replacement, 0, None), PollTap::Withdraw);
+        assert_eq!(selection.tap(1, 0, None), PollTap::Propose(vec![1]));
+        assert_eq!(selection.checked(), [replacement]);
         assert_eq!(results.voters, 2);
         assert_eq!(
             results

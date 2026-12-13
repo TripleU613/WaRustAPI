@@ -1911,6 +1911,34 @@
       "description": "Reconcile an own acknowledgement including rejected pending rows and supplied PollMessageViews. Returns PollAckResult and Unchanged, Missing, LegacyDisplacement or Hidden with refresh_preview. LegacyDisplacement removes the supplied old row and cache entry and invalidates matching preview slots. Uses the supplied displacement property. No notification is sent."
     },
     {
+      "symbol": "whatsapp_api::store::poll::PollSelection::read",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Load ordered visible choices and the resolved personal ballot from a retained Android poll. None for stale, unsupported or ambiguous data."
+    },
+    {
+      "symbol": "whatsapp_api::store::poll::PollSelection::visible",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Return loaded local option IDs in display order without pending proposals."
+    },
+    {
+      "symbol": "whatsapp_api::store::poll::PollSelection::checked",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Return the personal ballot as local option IDs in display order."
+    },
+    {
+      "symbol": "whatsapp_api::store::poll::PollSelection::tap",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Preview one click using id, now_ms and optional message_status. PollTap returns Disabled, AnsweredQuiz, UnknownOption, Withdraw or Propose with ordered candidate IDs. No downstream validation, mutation or dispatch."
+    },
+    {
       "symbol": "whatsapp_api::store::poll::NewsletterViewer::from_columns",
       "x-cli": null,
       "x-transport": ["library"],

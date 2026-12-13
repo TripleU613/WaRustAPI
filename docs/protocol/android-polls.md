@@ -287,3 +287,36 @@ never restores a prior role.
 **Unknown.** The caller supplies local rows and the latest action.
 Channel sync, actual marker insertion and removal, and server state
 remain outside this offline poll projection.
+
+## Personal vote selection
+
+**Confirmed, Android 2.26.43.72.** [Dpl.A0H](apk/2.26.43.72-poll-progress/maximum.txt)
+at 0074..009e and 01c0..01e6 withholds FGJ when F3D.A04 says the deadline
+has been reached or the parent 18U.A0M equals 20. This local deadline
+includes equality. The incoming vote timestamp check is separate.
+
+[FGJ.C6b](apk/2.26.43.72-poll-selection/tap.txt) at 0004..002c ignores
+a quiz with a nonempty personal selection. Otherwise it clicks the
+checkbox. With 18c.A01 equal to one it includes only the clicked ID
+if now checked. For other limits [07Z.A14](apk/2.26.43.72-poll-selection/zip.txt)
+pairs the loaded choices with their checkboxes. FGJ collects checked IDs
+in list order and skips ID -1. It does not truncate to a numeric limit
+in this callback.
+
+An empty list invokes the callback immediately. A nonempty list passes
+through 6pv.A02. [Fff.invoke case 8](apk/2.26.43.72-poll-selection/callback.txt)
+forwards the list to [EaH.A00](apk/2.26.43.72-poll-selection/handler.txt),
+which rechecks 18U.A0M before handing off to [F1F.A05](apk/2.26.43.72-poll-selection/apply.txt).
+
+**Inferred Rust mapping.** PollSelection::read uses the retained poll,
+ordered visible options and latest resolved personal ballot in one
+transaction. Exact labels map to local IDs. Duplicate labels, unknown
+selections, unresolved identity and stale parents return None. Pending
+additions are absent. The read shares the personal ballot resolver with
+quiz feedback. Each tap previews a single change from that snapshot.
+Withdraw represents an empty list. Propose carries the ordered candidate
+IDs before any downstream validation.
+
+**Unknown.** Other interaction gates and live acceptance are unverified.
+The caller supplies time and 18U.A0M. The preview does not persist a vote,
+advance a cursor or send a message.

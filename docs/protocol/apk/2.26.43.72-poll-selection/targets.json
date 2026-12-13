@@ -1,0 +1,57 @@
+{
+  "apply": {
+    "class": "LX/F1F;",
+    "file": "apply.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A05",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/store/poll/ballots/selection.rs"
+    ]
+  },
+  "callback": {
+    "class": "LX/Fff;",
+    "file": "callback.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "invoke",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/store/poll/ballots/selection.rs"
+    ]
+  },
+  "handler": {
+    "class": "LX/EaH;",
+    "file": "handler.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A00",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/store/poll/ballots/selection.rs"
+    ]
+  },
+  "tap": {
+    "class": "LX/FGJ;",
+    "file": "tap.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "C6b",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/store/poll/ballots/selection.rs"
+    ]
+  },
+  "zip": {
+    "class": "LX/07Z;",
+    "file": "zip.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A14",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/store/poll/ballots/selection.rs"
+    ]
+  }
+}

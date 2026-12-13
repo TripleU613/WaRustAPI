@@ -1,0 +1,91 @@
+# APK-derived structural disassembly: LX/FGJ;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method C6b(VL) flags=0x1 registers=11
+  # full signature: LX/FGJ;->C6b(LX/F1C;)V
+  0000..0004 op=54 iget-object v7, v9, LX/FGJ;->A01:LX/Dpl;
+  0004..000a op=71 invoke-static {v7}, LX/Dpl;->A0J(LX/Dpl;)Z
+  000a..000c op=0a move-result v0
+  000c..0010 op=38 if-eqz v0, +0x10
+  0010..0014 op=54 iget-object v0, v9, LX/FGJ;->A04:Ljava/util/List;
+  0014..0018 op=38 if-eqz v0, +0xc
+  0018..001e op=72 invoke-interface {v0}, Ljava/util/List;->isEmpty()Z
+  001e..0020 op=0a move-result v0
+  0020..0022 op=12 const/4 v1, #0x1
+  0022..0026 op=df xor-int/lit8 v0, v0, #0x1
+  0026..002a op=33 if-ne v0, v1, +0x3
+  002a..002c op=0e return-void
+  002c..0030 op=54 iget-object v0, v9, LX/FGJ;->A02:LX/DpU;
+  0030..0034 op=54 iget-object v4, v0, LX/DpU;->A0A:Landroid/widget/CheckBox;
+  0034..003a op=6e invoke-virtual {v4}, Landroid/view/View;->performClick()Z
+  003a..003e op=54 iget-object v3, v7, LX/Dpl;->A0E:Ljava/util/List;
+  003e..0042 op=54 iget-object v6, v9, LX/FGJ;->A03:LX/18c;
+  0042..0046 op=54 iget-object v2, v6, LX/18c;->A0A:Lcom/google/common/collect/ImmutableList;
+  0046..004c op=71 invoke-static {v2}, LX/00l;->A05(Ljava/lang/Object;)V
+  004c..0052 op=6e invoke-virtual {v7}, LX/Dpl;->getFMessage()LX/18c;
+  0052..0054 op=0c move-result-object v1
+  0054..0058 op=1a const-string v0, "null cannot be cast to non-null type com.whatsapp.infra.stores.addons.model.FMessagePoll"
+  0058..005e op=71 invoke-static {v1, v0}, LX/00l;->A0C(Ljava/lang/Object;Ljava/lang/String;)V
+  005e..0062 op=52 iget v1, v1, LX/18c;->A01:I
+  0062..0064 op=12 const/4 v0, #0x1
+  0064..006a op=71 invoke-static {}, LX/1Xl;->A18()Ljava/util/ArrayList;
+  006a..006c op=0c move-result-object v5
+  006c..0070 op=33 if-ne v1, v0, +0x41
+  0070..0076 op=6e invoke-virtual {v4}, Landroid/widget/CompoundButton;->isChecked()Z
+  0076..0078 op=0a move-result v0
+  0078..007c op=38 if-eqz v0, +0xd
+  007c..0080 op=53 iget-wide v0, v10, LX/F1C;->A01:J
+  0080..0084 op=16 const-wide/16 v3, #0xffff (-1)
+  0084..0088 op=31 cmp-long v2, v0, v3
+  0088..008c op=38 if-eqz v2, +0x5
+  008c..0092 op=71 invoke-static {v5, v0, v1}, LX/2LB;->A1X(Ljava/util/AbstractCollection;J)V
+  0092..0096 op=54 iget-object v1, v9, LX/FGJ;->A00:LX/05a;
+  0096..009a op=13 const/16 v0, #0x8
+  009a..009e op=22 new-instance v4, LX/Fff;
+  009e..00a4 op=70 invoke-direct {v4, v5, v1, v6, v0}, LX/Fff;-><init>(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;I)V
+  00a4..00aa op=6e invoke-virtual {v5}, Ljava/util/AbstractCollection;->isEmpty()Z
+  00aa..00ac op=0a move-result v0
+  00ac..00b0 op=38 if-eqz v0, +0xf
+  00b0..00b6 op=6e invoke-virtual {v4}, LX/Fff;->invoke()Ljava/lang/Object;
+  00b6..00bc op=71 invoke-static {v7}, LX/Dpl;->A0J(LX/Dpl;)Z
+  00bc..00be op=0a move-result v0
+  00be..00c2 op=38 if-eqz v0, +0x46
+  00c2..00c8 op=71 invoke-static {v7, v7, v10}, LX/Dpl;->A08(Landroid/view/View;LX/Dpl;LX/F1C;)V
+  00c8..00ca op=0e return-void
+  00ca..00d0 op=71 invoke-static {v7}, LX/Dpl;->A02(LX/Dpl;)LX/6pv;
+  00d0..00d2 op=0c move-result-object v3
+  00d2..00d8 op=71 invoke-static {v7}, LX/2L8;->A05(Landroid/view/View;)Landroid/content/Context;
+  00d8..00da op=0c move-result-object v2
+  00da..00de op=54 iget-object v0, v6, LX/18U;->A0j:LX/1dW;
+  00de..00e2 op=54 iget-object v1, v0, LX/1dW;->A00:LX/0DY;
+  00e2..00e6 op=62 sget-object v0, LX/2xR;->A0K:LX/2xR;
+  00e6..00ec op=6e invoke-virtual {v3, v2, v0, v1, v4}, LX/6pv;->A02(Landroid/content/Context;LX/2xR;LX/0DY;Lkotlin/jvm/functions/Function0;)Z
+  00ec..00ee op=28 goto -0x1b
+  00ee..00f4 op=71 invoke-static {v2, v3}, LX/07Z;->A14(Ljava/lang/Iterable;Ljava/lang/Iterable;)Ljava/util/ArrayList;
+  00f4..00f6 op=0c move-result-object v0
+  00f6..00fc op=6e invoke-virtual {v0}, Ljava/util/AbstractCollection;->iterator()Ljava/util/Iterator;
+  00fc..00fe op=0c move-result-object v8
+  00fe..0104 op=72 invoke-interface {v8}, Ljava/util/Iterator;->hasNext()Z
+  0104..0106 op=0a move-result v0
+  0106..010a op=38 if-eqz v0, -0x3a
+  010a..0110 op=71 invoke-static {v8}, LX/2LB;->A1D(Ljava/util/Iterator;)LX/08T;
+  0110..0112 op=0c move-result-object v0
+  0112..0116 op=54 iget-object v1, v0, LX/08T;->first:Ljava/lang/Object;
+  0116..011a op=1f check-cast v1, LX/F1C;
+  011a..011e op=54 iget-object v0, v0, LX/08T;->second:Ljava/lang/Object;
+  011e..0122 op=1f check-cast v0, LX/DpU;
+  0122..0126 op=54 iget-object v0, v0, LX/DpU;->A0A:Landroid/widget/CheckBox;
+  0126..012c op=6e invoke-virtual {v0}, Landroid/widget/CompoundButton;->isChecked()Z
+  012c..012e op=0a move-result v0
+  012e..0132 op=38 if-eqz v0, -0x18
+  0132..0136 op=53 iget-wide v3, v1, LX/F1C;->A01:J
+  0136..013a op=16 const-wide/16 v1, #0xffff (-1)
+  013a..013e op=31 cmp-long v0, v3, v1
+  013e..0142 op=38 if-eqz v0, -0x20
+  0142..0148 op=71 invoke-static {v5, v3, v4}, LX/2LB;->A1X(Ljava/util/AbstractCollection;J)V
+  0148..014a op=28 goto -0x25
+  014a..0150 op=71 invoke-static {v7}, LX/Dpl;->A0A(LX/Dpl;)V
+  0150..0152 op=0e return-void
+.end method

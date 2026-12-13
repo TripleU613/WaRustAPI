@@ -68,27 +68,46 @@ impl QuizFeedback {
         {
             return Ok(None);
         }
-        let mut candidates = Vec::new();
-        match &m.key.chat {
-            ChatId::Direct(_) => {
-                let k = key(tx.generation(), &m.key.chat, m.key.direction, &m.key.id)?;
-                if let Some(vote) = tx
-                    .get_json::<Ballots>(Table::Inbox, &k, 1)?
-                    .and_then(|b| b.own)
-                {
-                    candidates.push(vote);
-                }
-            }
-            ChatId::Group(_) => {
-                let Some(own) = group_ballots(tx, &m.key)? else {
-                    return Ok(None);
-                };
-                candidates = own;
-            }
-            _ => return Ok(None),
-        }
-        Ok(feedback(poll, &candidates))
+        let Some(selected) = personal(tx, &m.key)? else {
+            return Ok(None);
+        };
+        Ok(feedback(poll, &selected))
     }
+}
+
+pub(super) fn personal(
+    tx: &ReadTx<'_>,
+    parent: &MessageKey,
+) -> Result<Option<std::collections::BTreeSet<String>>> {
+    let mut candidates = Vec::new();
+    match &parent.chat {
+        ChatId::Direct(_) => {
+            let k = key(tx.generation(), &parent.chat, parent.direction, &parent.id)?;
+            if let Some(vote) = tx
+                .get_json::<Ballots>(Table::Inbox, &k, 1)?
+                .and_then(|b| b.own)
+            {
+                candidates.push(vote);
+            }
+        }
+        ChatId::Group(_) => {
+            let Some(own) = group_ballots(tx, parent)? else {
+                return Ok(None);
+            };
+            candidates = own;
+        }
+        _ => return Ok(None),
+    }
+    // F3D.A02 starts at zero and replaces only on a strict increase.
+    let mut time = 0;
+    let mut selected = std::collections::BTreeSet::new();
+    for vote in candidates {
+        if vote.time_ms > time {
+            time = vote.time_ms;
+            selected = vote.selected;
+        }
+    }
+    Ok(Some(selected))
 }
 
 fn group_ballots(tx: &ReadTx<'_>, parent: &MessageKey) -> Result<Option<Vec<Ballot>>> {
@@ -132,23 +151,17 @@ fn group_ballots(tx: &ReadTx<'_>, parent: &MessageKey) -> Result<Option<Vec<Ball
     Ok(known.then_some(own))
 }
 
-fn feedback(poll: &AndroidPoll, own: &[Ballot]) -> Option<QuizFeedback> {
+fn feedback(
+    poll: &AndroidPoll,
+    selected: &std::collections::BTreeSet<String>,
+) -> Option<QuizFeedback> {
     use QuizChoice::*;
-    // F3D.A02 starts at zero and replaces only on a strict increase.
-    let mut time = 0;
-    let mut selected = None;
-    for vote in own {
-        if vote.time_ms > time {
-            time = vote.time_ms;
-            selected = Some(&vote.selected);
-        }
-    }
     // F1C.A01 is a row ID. Exact labels can stand in only when unique.
     let names: std::collections::BTreeSet<_> = poll.options.iter().map(|o| &o.name).collect();
     if names.len() != poll.options.len() || poll.options.iter().filter(|o| o.correct).count() != 1 {
         return None;
     }
-    let Some(selected) = selected.filter(|s| !s.is_empty()) else {
+    if selected.is_empty() {
         return Some(QuizFeedback {
             choices: vec![Hidden; poll.options.len()],
         });
@@ -301,6 +314,15 @@ mod tests {
             vote(&db, true, 1, Some("B"));
             drop(db);
             let db = open();
+            let selection = db
+                .read(|tx| crate::store::poll::PollSelection::read(tx, &saved))
+                .unwrap()
+                .unwrap();
+            assert_eq!(selection.checked(), [1]);
+            assert_eq!(
+                selection.tap(2, 0, None),
+                crate::store::poll::PollTap::AnsweredQuiz
+            );
             let shown = display(&db);
             assert_eq!(shown[0].feedback, Some(SelectedIncorrect));
             assert_eq!(shown[1].progress, 100);

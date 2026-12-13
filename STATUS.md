@@ -1,3 +1,5 @@
+**Personal poll selection (2026-12-13, offline).** PollSelection previews a tap from the retained personal ballot, including withdrawal, replacement and answered quizzes. [Callback trace](docs/protocol/android-polls.md#personal-vote-selection)
+
 **Quiz visibility correction (2026-12-13, offline).** The newsletter deleted flag disables the manager exception. Supplied membership rows now support Android deletion and refresh transitions. [Branch evidence](docs/protocol/android-polls.md#newsletter-membership-and-deletion)
 
 **Quiz count visibility (2026-12-13, offline).** PollDisplayRow joins retained quiz feedback and vote counts. Supplied newsletter rows follow Android role and visibility rules. [Evidence and limits](docs/protocol/android-polls.md#quiz-count-visibility)

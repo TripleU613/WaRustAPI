@@ -17,7 +17,9 @@ mod results;
     feature = "experimental-transport"
 ))]
 pub(crate) use ballots::record as record_ballot;
-pub use ballots::{DirectPollTally, GroupPollTally, QuizChoice, QuizFeedback};
+pub use ballots::{
+    DirectPollTally, GroupPollTally, PollSelection, PollTap, QuizChoice, QuizFeedback,
+};
 pub use edit::{JournalPollOption, PollEditCheck};
 pub use local::LocalPollSave;
 pub use local_ack::LocalPollAck;
