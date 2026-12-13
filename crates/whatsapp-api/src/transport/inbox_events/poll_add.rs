@@ -642,6 +642,7 @@ mod tests {
         .unwrap();
         drop(db);
         let db = store(&dir);
+        let mut parents = vec![];
         for (i, case) in [
             "valid",
             "missing",
@@ -733,6 +734,7 @@ mod tests {
                 Some(DeviceAddress::from_jid(if own { &actor } else { &original }).unwrap())
             );
             assert_eq!(update.key.id.as_str(), "EVENT");
+            parents.push(update.key.clone());
             assert_eq!(update.key.chat.jid(), &chat);
             assert_eq!(
                 update.change,
@@ -743,6 +745,85 @@ mod tests {
                 }
             );
         }
+        use crate::store::poll::GroupPollTally;
+        let tally = |db: &ProtocolStore, i: usize| {
+            db.read(|tx| GroupPollTally::read(tx, &parents[i]))
+                .unwrap()
+                .unwrap()
+        };
+        assert_eq!(tally(&db, 0).counts[" C "], 1);
+        assert_eq!(tally(&db, 1).counts["A"], 1);
+        let other = Jid::parse("15555550102@s.whatsapp.net").unwrap();
+        let cast = |tx: &mut WriteTx<'_>,
+                    seq: u8,
+                    by: &Jid,
+                    time: i64,
+                    label: Option<&str>|
+         -> Result<()> {
+            let names = label.into_iter().map(str::to_owned).collect::<Vec<_>>();
+            let encrypted = polls::encrypt_vote(
+                &[5; 32],
+                "EVENT",
+                &author,
+                &by.to_non_ad(),
+                &names,
+                [seq; 12],
+            )?;
+            let body = polls::Envelope {
+                context: None,
+                creation_v3: None,
+                update: Some(polls::PollUpdate {
+                    poll_creation_message_key: Some(reactions::Key {
+                        remote_jid: Some(chat.to_string()),
+                        from_me: Some(false),
+                        id: Some("EVENT".into()),
+                        participant: Some(OTHER.into()),
+                    }),
+                    vote: Some(encrypted),
+                    metadata: None,
+                    sender_timestamp_ms: Some(time),
+                }),
+            }
+            .encode_to_vec();
+            let id = format!("vote-{seq}");
+            let n = group_node()
+                .attr("participant", by.clone())
+                .attr("id", id.as_str());
+            let k = group_inbox::key(&chat, by, &id)?;
+            assert!(publish(tx, k.as_bytes(), &n, &body)?);
+            Ok(())
+        };
+        let head = db.journal_head().unwrap();
+        let aborted: Result<()> = db.write(|tx| {
+            cast(tx, 11, &other, 8, Some(" C "))?;
+            Err(crate::Error::Cancelled)
+        });
+        assert!(aborted.is_err());
+        assert_eq!(db.journal_head().unwrap(), head);
+        assert_eq!(tally(&db, 0).voters, 1);
+        db.write(|tx| cast(tx, 11, &other, 8, Some(" C "))).unwrap();
+        assert_eq!(tally(&db, 0).counts[" C "], 2);
+        db.write(|tx| cast(tx, 12, &voter.with_device(8), 7, Some("A")))
+            .unwrap();
+        db.write(|tx| cast(tx, 13, &voter, 6, Some("B"))).unwrap();
+        db.write(|tx| cast(tx, 14, &other, 10, Some("unknown")))
+            .unwrap();
+        let current = tally(&db, 0);
+        assert_eq!(current.voters, 2);
+        assert_eq!(current.counts.len(), 2);
+        assert_eq!(current.counts[" C "], 1);
+        assert_eq!(current.counts["A"], 1);
+        assert_eq!(format!("{current:?}"), "GroupPollTally([redacted])");
+        db.write(|tx| cast(tx, 15, &other, 9, None)).unwrap();
+        drop(db);
+        let db = store(&dir);
+        db.write(|tx| cast(tx, 16, &other, 8, Some("B"))).unwrap();
+        assert_eq!(tally(&db, 0).voters, 1);
+        assert_eq!(tally(&db, 0).counts.len(), 1);
+        db.write(|tx| cast(tx, 17, &voter, 11, None)).unwrap();
+        assert_eq!(tally(&db, 0).voters, 0);
+        assert!(tally(&db, 0).counts.is_empty());
+        assert_eq!(tally(&db, 1).counts["A"], 1);
     }
 
     #[test]

@@ -1,6 +1,6 @@
 //! Transactional poll option reconciliation on supplied Android message rows.
 mod ballots;
-pub use ballots::DirectPollTally;
+pub use ballots::{DirectPollTally, GroupPollTally};
 mod inbox;
 mod incoming;
 pub use incoming::IncomingPollOption;

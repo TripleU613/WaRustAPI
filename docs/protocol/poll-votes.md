@@ -318,5 +318,28 @@ missing and conflicting authors, mismatched voter, excess choices, mixed
 payload, expiry and duplicate publication. These fixtures start at the
 authenticated journal boundary. They do not exercise live group transport.
 
-**Unknown** live address aliases and edited parent policy. Group sends,
-votes targeting our own group polls and aggregate group totals remain open.
+**Unknown** live address aliases and edited parent policy. Group sends
+and votes targeting our own group polls remain open.
+
+## Group ballot totals
+
+**Confirmed** Android 2.26.43.72 [0ft.A04](apk/2.26.43.72-poll-ballots/vote-order.txt)
+0056..0066 looks up the previous vote by sender and parent, and 00da..0100
+rejects strictly older timestamps in the ordinary branch.
+[0ft.A03](apk/2.26.43.72-poll-tally/tally.txt) 00b0..00fc updates totals
+by set difference. [EeA.A01](apk/2.26.43.72-poll-ballots/vote-write.txt)
+0014..0084 removes old selections before inserting the replacement.
+
+**Inferred** apply that branch to authenticated incoming group votes.
+GroupPollTally::read accepts the parent key of a PollVote event. Rust keys
+the aggregate by generation, group, creator contact and poll ID. A separate
+encrypted record per voter contact lets one replacement read only its
+prior ballot and the aggregate. Both records share the journal transaction.
+An empty vote retains the timestamp. Equal times follow publication order.
+Unresolved ballots leave the previous complete ballot unchanged.
+
+**Offline tested** two authors sharing a poll ID, another voter on the
+same label, replacement from a different device, stale and unresolved votes,
+rollback, withdrawal, restart and stale redelivery after withdrawal.
+**Unknown** live behavior and native alias resolution. Distinct PN and LID
+identities stay separate. Counts cover newly projected votes only.

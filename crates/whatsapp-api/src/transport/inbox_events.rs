@@ -2201,6 +2201,7 @@ pub(super) fn publish(
         }
     }
     crate::store::poll::DirectPollTally::record(tx, &projected, payload, false)?;
+    crate::store::poll::GroupPollTally::record(tx, &projected, payload)?;
     let envelope = tx.append_event(projected)?;
     if let Some(parent) = proposal_parent.flatten() {
         crate::store::poll::PollCheckpoint::accept_inbox(tx, &envelope, &parent)?;
