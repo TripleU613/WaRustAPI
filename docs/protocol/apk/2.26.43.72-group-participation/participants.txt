@@ -1,0 +1,58 @@
+# APK-derived structural disassembly: LX/0iB;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A05(VL) flags=0x11 registers=8
+  # full signature: LX/0iB;->A05(LX/1fm;)V
+  0000..0004 op=54 iget-object v5, v7, LX/1fm;->A08:LX/0nT;
+  0004..0008 op=1a const-string v1, "GroupMemberChatsCache/updateMeParticipating: "
+  0008..000c op=22 new-instance v0, Ljava/lang/StringBuilder;
+  000c..0012 op=70 invoke-direct {v0, v1}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+  0012..0018 op=6e invoke-virtual {v0, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+  0018..001e op=6e invoke-virtual {v0}, Ljava/lang/Object;->toString()Ljava/lang/String;
+  001e..0020 op=0c move-result-object v0
+  0020..0026 op=71 invoke-static {v0}, Lcom/whatsapp/infra/logging/Log;->i(Ljava/lang/String;)V
+  0026..002a op=54 iget-object v0, v6, LX/0iB;->A06:LX/0Gs;
+  002a..0030 op=6e invoke-virtual {v0}, LX/0Gs;->A08()LX/0aq;
+  0030..0032 op=0c move-result-object v4
+  0032..0038 op=6e invoke-virtual {v7}, LX/1fm;->A0B()Lcom/google/common/collect/ImmutableSet;
+  0038..003a op=0c move-result-object v0
+  003a..0040 op=71 invoke-static {v0}, LX/00l;->A05(Ljava/lang/Object;)V
+  0040..0046 op=72 invoke-interface {v0}, Ljava/util/Set;->iterator()Ljava/util/Iterator;
+  0046..0048 op=0c move-result-object v3
+  0048..004e op=72 invoke-interface {v3}, Ljava/util/Iterator;->hasNext()Z
+  004e..0050 op=0a move-result v0
+  0050..0052 op=12 const/4 v2, #0x0
+  0052..0056 op=38 if-eqz v0, +0x13
+  0056..005c op=72 invoke-interface {v3}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+  005c..005e op=0c move-result-object v2
+  005e..0060 op=07 move-object v0, v2
+  0060..0064 op=1f check-cast v0, LX/0j4;
+  0064..0068 op=54 iget-object v1, v6, LX/0iB;->A04:LX/09F;
+  0068..006c op=54 iget-object v0, v0, LX/0j4;->A06:Lcom/whatsapp/infra/core/jid/UserJid;
+  006c..0072 op=72 invoke-interface {v1, v0}, LX/09F;->BVC(LX/0DY;)Z
+  0072..0074 op=0a move-result v0
+  0074..0078 op=38 if-eqz v0, -0x16
+  0078..007c op=1f check-cast v2, LX/0j4;
+  007c..0080 op=38 if-eqz v2, +0xe
+  0080..0086 op=71 invoke-static {v4}, LX/00l;->A08(Ljava/lang/Object;)V
+  0086..008c op=71 invoke-static {v5}, LX/00l;->A05(Ljava/lang/Object;)V
+  008c..0090 op=52 iget v0, v2, LX/0j4;->A00:I
+  0090..0096 op=6e invoke-virtual {v6, v5, v4, v0}, LX/0iB;->A03(LX/0nT;LX/0aq;I)V
+  0096..0098 op=28 goto +0xc
+  0098..009e op=71 invoke-static {v4}, LX/00l;->A08(Ljava/lang/Object;)V
+  009e..00a4 op=71 invoke-static {v5}, LX/00l;->A05(Ljava/lang/Object;)V
+  00a4..00a8 op=62 sget-object v0, LX/0i5;->A04:LX/0i5;
+  00a8..00ae op=71 invoke-static {v6, v5, v4, v0}, LX/0iB;->A01(LX/0iB;LX/0nT;LX/0aq;LX/0i5;)V
+  00ae..00b4 op=6e invoke-virtual {v4}, LX/0aq;->close()V
+  00b4..00b6 op=0e return-void
+  00b6..00b8 op=0d move-exception v1
+  00b8..00ba op=27 throw v1
+  00ba..00bc op=0d move-exception v0
+  00bc..00c2 op=71 invoke-static {v4, v1}, LX/08N;->A00(Ljava/io/Closeable;Ljava/lang/Throwable;)V
+  00c2..00c4 op=27 throw v0
+  # exception table: 2 try range(s)
+  # catch <all> code_units 0019..0057 -> 005b
+  # catch <all> code_units 005c..005d -> 005d
+.end method

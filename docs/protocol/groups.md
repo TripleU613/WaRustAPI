@@ -4046,6 +4046,39 @@ reset other classified subgroups to ordinary. Tests exercise the two
 membership outcomes, unresolved identity, fallback deactivation, role
 cleanup and duplicate delivery after relinking.
 
-**Unknown.** Native alternate membership state, multiple conflicting
+**Unknown.** Multiple conflicting
 default records, live behavior, location-sharing cleanup, reactivation
 and system notices remain open.
+
+## Cached group participation
+
+**Confirmed in Android 2.26.43.72.** [0i5 class initialization](apk/2.26.43.72-group-participation/states.txt)
+defines five states. [0iB.A05](apk/2.26.43.72-group-participation/participants.txt)
+scans participants for the local identity at 0064..0078. A match passes
+the rank to [A03](apk/2.26.43.72-group-participation/rank.txt), where
+0, 1 and 2 select participant, admin and super admin. Unknown ranks skip
+the write. A miss selects not participant. [A01](apk/2.26.43.72-group-participation/write.txt)
+updates chat participation_status and the cached record.
+
+[0i9.A0l](apk/2.26.43.72-group-participation/membership.txt) checks
+[0iB.A06](apk/2.26.43.72-group-participation/cached.txt) first.
+[0Fy.A0J](apk/2.26.43.72-group-participation/lookup.txt) returns unset
+for a missing record. Only unset falls through to the participant map.
+[A07](apk/2.26.43.72-group-participation/member.txt) accepts all three
+positive ranks.
+
+**Inferred Rust mapping.** Read `participation` with `group list --json`.
+A complete save or roster change computes the local role from the saved
+phone and LID. Use unset for legacy records, unsupported rank strings and
+unresolved absence. This prevents an older positive rank surviving an
+unrecognized replacement. Removing the last known self address from a
+one-member list records not participant. Parent deletion and integrity
+cleanup also record departure. Integrity reconciliation uses cached
+participation first. This field grants no routing permissions.
+
+**Offline tested.** Creation before ACK and after reopen, full refresh,
+promotion, demotion, removal, rejoin, repeated notifications, legacy
+decoding, unsupported rank and integrity cleanup.
+
+**Unknown.** Live delivery, all native identity aliases and cache update
+ordering relative to independent account changes remain unverified.

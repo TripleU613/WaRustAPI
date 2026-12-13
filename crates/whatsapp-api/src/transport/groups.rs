@@ -20,7 +20,7 @@ mod description;
 mod details;
 mod growth;
 mod lifecycle;
-pub use lifecycle::GroupDeactivation;
+pub use lifecycle::{GroupDeactivation, Participation};
 mod links;
 pub use details::GroupReplyDetails;
 pub use growth::GrowthLock;
@@ -528,6 +528,16 @@ pub fn apply_change_notification(store: &ProtocolStore, node: &Node) -> Result<b
                 }
             }
         }
+        if snapshot.members != before.members
+            && node.child_nodes().first().is_some_and(|event| {
+                matches!(
+                    event.description.as_str(),
+                    "add" | "remove" | "promote" | "demote"
+                )
+            })
+        {
+            lifecycle::refresh_participation(tx, &mut snapshot, Some(&before))?;
+        }
         if snapshot == before {
             return Ok(related_changed);
         }
@@ -856,6 +866,9 @@ pub struct GroupSnapshot {
     /// Local deletion state. Older snapshots contain no such evidence.
     #[serde(default)]
     pub deactivation: Option<GroupDeactivation>,
+    /// Cached local account role. Historical records default to unset.
+    #[serde(default)]
+    pub participation: Participation,
     /// Parent JID from a complete reply or a subsequent parent-group event.
     #[serde(default)]
     pub linked_parent: Option<String>,
@@ -906,6 +919,7 @@ fn invite_stub(group: &str, updated_at: Timestamp) -> GroupSnapshot {
         jid: group.to_owned(),
         group_type: None,
         deactivation: None,
+        participation: Participation::Unset,
         linked_parent: None,
         settings: None,
         description: None,
@@ -976,6 +990,7 @@ fn parse_complete(node: &Node) -> Result<Option<GroupSnapshot>> {
         ephemeral_expiration: Some(details.ephemeral_expiration),
         group_type: Some(group_type(node)),
         deactivation: None,
+        participation: Participation::Unset,
         settings: Some(details.settings),
         // APK 37.71 ADs.A03 0000..002a reads linked_parent child and typed
         // group jid. An unsupported/missing identity stays absent; type is
@@ -1436,6 +1451,7 @@ fn save_snapshot_in(tx: &mut crate::store::WriteTx<'_>, mut group: GroupSnapshot
             new.join_approval_timestamp_ms = old.join_approval_timestamp_ms;
         }
     }
+    lifecycle::refresh_participation(tx, &mut group, previous.as_ref())?;
     let Some(model) = to_model(&group) else {
         return Err(invalid("group reply carries an invalid JID"));
     };
@@ -1859,6 +1875,7 @@ mod tests {
             jid: group.into(),
             group_type: None,
             deactivation: None,
+            participation: Participation::Unset,
             linked_parent: None,
             settings: None,
             description: None,
@@ -2424,6 +2441,55 @@ mod tests {
     }
 
     #[test]
+    fn group_participation_tracks_saved_rank_and_membership() {
+        let (_dir, s) = store();
+        let jid = Jid::parse("901@g.us").unwrap();
+        let own = Jid::parse("100@lid").unwrap();
+        let participant = || Node::new("participant").attr("jid", own.clone());
+        let read = || get(&s, &jid).unwrap().unwrap();
+        let save = |role: &str| {
+            let row = parse_group(
+                &Node::new("group")
+                    .attr("id", "901")
+                    .children(vec![participant().attr("type", role)]),
+            )
+            .unwrap();
+            save_snapshot(&s, row).unwrap();
+        };
+        save("superadmin");
+        assert_eq!(read().participation, Participation::Unset);
+        s.write(|tx| super::super::group_send::record_own_lid(tx, &own))
+            .unwrap();
+        save("superadmin");
+        assert_eq!(read().participation, Participation::SuperAdmin);
+        let mut legacy = serde_json::to_value(read()).unwrap();
+        legacy.as_object_mut().unwrap().remove("participation");
+        assert_eq!(
+            serde_json::from_value::<GroupSnapshot>(legacy)
+                .unwrap()
+                .participation,
+            Participation::Unset
+        );
+        for (id, kind, expected) in [
+            ("D", "demote", Participation::Participant),
+            ("P", "promote", Participation::Admin),
+            ("R", "remove", Participation::NotParticipant),
+            ("A", "add", Participation::Participant),
+        ] {
+            let event = Node::new("notification")
+                .attr("type", "w:gp2")
+                .attr("from", jid.clone())
+                .attr("id", id)
+                .children(vec![Node::new(kind).children(vec![participant()])]);
+            assert!(apply_change_notification(&s, &event).unwrap());
+            assert_eq!(read().participation, expected);
+            assert!(!apply_change_notification(&s, &event).unwrap());
+        }
+        save("unexpected");
+        assert_eq!(read().participation, Participation::Unset);
+    }
+
+    #[test]
     fn group_delete_integrity_routes_by_membership_and_replays_once() {
         let (_dir, s) = store();
         let own = Jid::parse("100@lid").unwrap();
@@ -2469,6 +2535,7 @@ mod tests {
         for id in ["901", "902"] {
             let row = read(id);
             assert_eq!(row.deactivation, Some(GroupDeactivation::Integrity));
+            assert_eq!(row.participation, Participation::NotParticipant);
             assert_eq!(row.members.len(), 1);
             assert_eq!(row.members[0].jid, "200@lid");
             assert_eq!(row.members[0].role, None);

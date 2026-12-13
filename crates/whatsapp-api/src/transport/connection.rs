@@ -5222,6 +5222,11 @@ pub(super) mod tests {
         let dir = tempfile::tempdir().unwrap();
         let path = dir.path().join("create.redb");
         let store = open(&path);
+        store
+            .write(|tx| {
+                super::super::group_send::record_own_lid(tx, &Jid::parse("100@lid").unwrap())
+            })
+            .unwrap();
         let route = Jid::parse("123-456@g.us").unwrap();
         let note = |id: &str, children| {
             Node::new("notification")
@@ -5290,6 +5295,7 @@ pub(super) mod tests {
         let (ack, written) = fake.written().await;
         assert_eq!(ack.description, "ack");
         let saved = read(&store).unwrap();
+        assert_eq!(saved.participation, groups::Participation::Admin);
         assert_eq!(saved.size, Some(2));
         assert_eq!(saved.members.len(), 2);
         assert_eq!(saved.members[0].role.as_deref(), Some("admin"));

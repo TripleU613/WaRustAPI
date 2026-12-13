@@ -131,9 +131,10 @@ pub(super) fn apply_delete(
     if state == GroupDeactivation::ParentDeleted {
         changed = detach_children(tx, &group.jid, None)?;
         group.members.clear();
+        group.participation = Participation::NotParticipant;
     }
     if reason == Some(Some("integrity_delete_parent")) {
-        let own = OwnIds::load(tx)?;
+        let own = OwnIds::load(tx, true)?;
         if kind == GroupType::Parent {
             changed = detach_children(tx, &group.jid, Some(&own))?;
         }
@@ -146,33 +147,120 @@ pub(super) fn apply_delete(
     Ok(changed)
 }
 
+/// Android 2.26.43.72 0i5.<clinit> and 0iB.A01 participation_status.
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, serde::Deserialize, serde::Serialize)]
+#[serde(rename_all = "snake_case")]
+pub enum Participation {
+    /// No supported evidence for the local account.
+    #[default]
+    Unset,
+    /// Local account absent from the resolved roster or explicitly removed.
+    NotParticipant,
+    /// Membership without an administrator rank.
+    Participant,
+    /// Administrator rank.
+    Admin,
+    /// Super administrator rank.
+    SuperAdmin,
+}
+
+impl Participation {
+    // 0iB.A06/A07: only UNSET falls back to the participant map.
+    fn present(self) -> Option<bool> {
+        match self {
+            Self::Unset => None,
+            Self::NotParticipant => Some(false),
+            Self::Participant | Self::Admin | Self::SuperAdmin => Some(true),
+        }
+    }
+}
+
+pub(super) fn refresh_participation(
+    tx: &WriteTx<'_>,
+    row: &mut GroupSnapshot,
+    previous: Option<&GroupSnapshot>,
+) -> Result<()> {
+    if row.deactivation == Some(GroupDeactivation::ParentDeleted) {
+        row.participation = Participation::NotParticipant;
+        return Ok(());
+    }
+    // Phone-only snapshots do not depend on unrelated LID authority.
+    let roster: &GroupSnapshot = if row.members.is_empty() {
+        previous.unwrap_or(row)
+    } else {
+        row
+    };
+    let needs_lid = roster
+        .members
+        .iter()
+        .any(|m| Jid::parse(&m.jid).is_ok_and(|j| j.server == super::Server::Lid));
+    let own = OwnIds::load(tx, needs_lid)?;
+    row.participation = own.rank(row);
+    if row.members.is_empty() && previous.is_some_and(|old| own.matches(old)) {
+        row.participation = Participation::NotParticipant;
+    }
+    Ok(())
+}
+
 struct OwnIds(Vec<Jid>);
 
 impl OwnIds {
-    fn load(tx: &WriteTx<'_>) -> Result<Self> {
+    fn load(tx: &WriteTx<'_>, needs_lid: bool) -> Result<Self> {
         let phone = crate::session::AccountRecord::load_in_write(tx)?
             .and_then(|a| a.own_jid)
             .map(|jid| jid.to_non_ad());
-        let lid = super::super::group_send::own_lid_in(tx)?;
+        let lid = if needs_lid {
+            super::super::group_send::own_lid_in(tx)?
+        } else {
+            None
+        };
         Ok(Self([phone, lid].into_iter().flatten().collect()))
     }
 
-    // 0i9.A0l -> 1fm.A0c tests local participation. Missing authority
-    // for any represented namespace leaves a negative result unresolved.
-    fn participates(&self, row: &GroupSnapshot) -> Option<bool> {
+    fn matches(&self, row: &GroupSnapshot) -> bool {
+        row.members
+            .iter()
+            .any(|m| self.0.iter().any(|own| own.to_string() == m.jid))
+    }
+
+    // 0iB.A05 scans for self, then A03 maps ranks 0, 1, 2.
+    // Without a local identity for each namespace, absence is ambiguous.
+    fn rank(&self, row: &GroupSnapshot) -> Participation {
         let mut known = !row.members.is_empty();
         for member in &row.members {
-            let jid = Jid::parse(&member.jid).ok()?;
+            let Ok(jid) = Jid::parse(&member.jid) else {
+                return Participation::Unset;
+            };
             if self.0.contains(&jid) {
-                return Some(true);
+                return match member.role.as_deref() {
+                    None => Participation::Participant,
+                    Some("admin") => Participation::Admin,
+                    Some("superadmin") => Participation::SuperAdmin,
+                    Some(_) => Participation::Unset,
+                };
             }
             known &= self.0.iter().any(|own| own.server == jid.server);
         }
-        known.then_some(false)
+        if known {
+            Participation::NotParticipant
+        } else {
+            Participation::Unset
+        }
+    }
+
+    fn participates(&self, row: &GroupSnapshot) -> Option<bool> {
+        row.participation.present().or_else(|| {
+            if self.matches(row) {
+                Some(true)
+            } else {
+                self.rank(row).present()
+            }
+        })
     }
 
     // 0wE.A0C 002a..00a0 removes both local addresses and zeros roles.
     fn leave(&self, row: &mut GroupSnapshot) {
+        row.participation = Participation::NotParticipant;
         row.members.retain_mut(|member| {
             member.role = None;
             !self.0.iter().any(|own| own.to_string() == member.jid)

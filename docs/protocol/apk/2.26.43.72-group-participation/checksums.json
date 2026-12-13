@@ -1,0 +1,54 @@
+{
+  "cached.txt": {
+    "bytes": 820,
+    "sha256": "1a70e5aaf44c25450647ef29a0007b12160e27529ce1094a3dcfe874921ea0b8"
+  },
+  "inventory.json": {
+    "bytes": 2741,
+    "sha256": "362fcbfe5a062331bf8c4ee4c0eb6b616ee57b7a34d020c1a8b631aa9740a13a"
+  },
+  "lookup.txt": {
+    "bytes": 966,
+    "sha256": "414ef3ff9c3ca2455bf1eafe57518a190aea735542ce093e84de240af2025ae5"
+  },
+  "manifest.json": {
+    "bytes": 1000,
+    "sha256": "af9eafff8b7060c2d4513d4adb98ec0d35c98c8b86dcf2b4ab47a31ae8fd25ef"
+  },
+  "member.txt": {
+    "bytes": 1008,
+    "sha256": "d7041a24a3e0d2af2758c08ea24b35356a40d29d089d954fbecd2846a25686d8"
+  },
+  "membership.txt": {
+    "bytes": 1196,
+    "sha256": "a9c01d000ac8bac93dece44fdd2777da7ecad6dd969871b470e2d940f693a552"
+  },
+  "participants.txt": {
+    "bytes": 3347,
+    "sha256": "1760079bdc3df3855139a3502e880995067ab58bfb1f10230c5dc6f3a594f330"
+  },
+  "rank.txt": {
+    "bytes": 1841,
+    "sha256": "09119d85dd75e830b0fcfe8fb7bc5d5b34ce13a4eb8c30c6314b38140906ce4c"
+  },
+  "refresh.txt": {
+    "bytes": 815,
+    "sha256": "60f92b08e31a4496d0bc00a005afa3d093c06e4a879656e19395c47d44aa2b77"
+  },
+  "states.txt": {
+    "bytes": 2667,
+    "sha256": "9a575a2743afcb605d86ca6445071e7c626f45223b09277099caabfca32bfe7e"
+  },
+  "targets.json": {
+    "bytes": 2859,
+    "sha256": "2d5a9fd452878c65565da8eb163891de2ce17083ca240ea038605cc832658f48"
+  },
+  "tokens.json": {
+    "bytes": 23020,
+    "sha256": "eb23b56ce46354e68e6c09f38d69e568e8c3a7c012bc02450e15454531cb002a"
+  },
+  "write.txt": {
+    "bytes": 5649,
+    "sha256": "21c94ad9fdb5d7ce45d2581564014461e998c00ef01d5388b9b6dde1b01a1d4a"
+  }
+}

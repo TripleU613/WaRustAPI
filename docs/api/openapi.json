@@ -4269,6 +4269,15 @@
           "jid": {
             "$ref": "#/components/schemas/Jid"
           },
+          "participation": {
+            "type": "string",
+            "enum": ["unset", "not_participant", "participant", "admin", "super_admin"],
+            "default": "unset",
+            "description": "Saved role of this account in this group. Unknown identities and older rows default to unset. This field alone cannot authorize a send.",
+            "x-cli": "group list --json",
+            "x-transport": true,
+            "x-live": false
+          },
           "deactivation": {
             "type": ["string", "null"],
             "enum": ["deactivated", "parent_deleted", "integrity", null],
