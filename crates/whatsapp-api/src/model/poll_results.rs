@@ -94,3 +94,23 @@ impl std::fmt::Debug for AndroidPoll {
         f.write_str("AndroidPoll([redacted])")
     }
 }
+
+/// Private option proposal, independent of the ballot ledger.
+#[derive(Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct PollAddition {
+    /// Referenced poll in the authenticated chat.
+    pub poll_id: super::ids::MessageId,
+    /// Original author.
+    pub creator: String,
+    /// Untrimmed option text.
+    pub name: String,
+    /// Optional opaque sender hash.
+    pub hash: Option<String>,
+    /// SHA-256 of the original UTF-8 label, before Android Base64 encoding.
+    pub digest: [u8; 32],
+}
+impl std::fmt::Debug for PollAddition {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str("PollAddition([redacted])")
+    }
+}

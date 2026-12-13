@@ -1,0 +1,62 @@
+{
+  "poll-add-08u-values": {
+    "class": "LX/08u;",
+    "file": "08u-values.txt",
+    "method_filter": "<clinit>",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/poll_add.rs",
+      "crates/whatsapp-api/src/model/poll_results.rs"
+    ]
+  },
+  "poll-add-0cf-a0q": {
+    "class": "LX/0Cf;",
+    "file": "0Cf-A0q.txt",
+    "method_filter": "A0q",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/poll_add.rs",
+      "crates/whatsapp-api/src/model/poll_results.rs"
+    ]
+  },
+  "poll-add-18c-a00": {
+    "class": "LX/18c;",
+    "file": "18c-A00.txt",
+    "method_filter": "A00",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/poll_add.rs",
+      "crates/whatsapp-api/src/model/poll_results.rs"
+    ]
+  },
+  "poll-add-ddn-dynamicmethod": {
+    "class": "LX/DdN;",
+    "file": "DdN-dynamicMethod.txt",
+    "method_filter": "dynamicMethod",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/poll_add.rs",
+      "crates/whatsapp-api/src/model/poll_results.rs"
+    ]
+  },
+  "poll-add-ezp-a02": {
+    "class": "LX/Ezp;",
+    "file": "Ezp-A02.txt",
+    "method_filter": "A02",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/poll_add.rs",
+      "crates/whatsapp-api/src/model/poll_results.rs"
+    ]
+  },
+  "poll-add-fow-cr7": {
+    "class": "LX/FOw;",
+    "file": "FOw-CR7.txt",
+    "method_filter": "CR7",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/poll_add.rs",
+      "crates/whatsapp-api/src/model/poll_results.rs"
+    ]
+  }
+}

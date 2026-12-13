@@ -27,6 +27,7 @@ mod location_request;
 mod menu;
 mod order;
 mod parent;
+mod poll_add;
 pub(super) mod poll_creation;
 mod poll_results;
 mod rsvp;
@@ -1775,14 +1776,14 @@ pub(super) fn own_device_message(
     }
     let projection_key = format!("received:{chat}:{id}");
     // Cf2.CR7 checks the authenticated envelope's direction for legacy flow versions.
-    let content = if fields.contains(&76) {
+    let content = if fields.contains(&76) || fields.contains(&121) {
         let Some(actor) = super::receipts::jid(node, "from").map(|j| j.to_non_ad()) else {
             return Ok(None);
         };
         if !own.iter().any(|j| j.to_non_ad() == actor) {
             return Ok(None);
         }
-        let Some(response) = rsvp::resolve(tx, chat, &actor, payload, own)? else {
+        let Some(response) = linked_content(tx, chat, &actor, payload, own)? else {
             return Ok(None);
         };
         Some((response, None))
@@ -1910,13 +1911,14 @@ pub(super) fn publish(
     } else {
         peer_edit_event(tx, key, node, payload, &own)?
     };
-    let response = if crate::signal::direct::payload_fields(payload).is_ok_and(|f| f.contains(&76))
+    let response = if crate::signal::direct::payload_fields(payload)
+        .is_ok_and(|f| f.contains(&76) || f.contains(&121))
         && node.get_attr("edit").is_none()
     {
         let route = super::inbox::group_sender(node)
             .or_else(|| super::inbox::session_sender(node).map(|j| (j.clone(), j)));
         if let Some((chat, actor)) = route {
-            rsvp::resolve(tx, &chat, &actor.to_non_ad(), payload, &own)?
+            linked_content(tx, &chat, &actor.to_non_ad(), payload, &own)?
         } else {
             None
         }
@@ -2159,6 +2161,20 @@ impl BackfillProjection<'_> {
             tx.put_json(Table::Checkpoints, mapping.as_bytes(), 1, &phone)?;
         }
         publish(tx, key, node, payload)
+    }
+}
+
+fn linked_content(
+    tx: &WriteTx<'_>,
+    chat: &crate::model::jid::Jid,
+    actor: &crate::model::jid::Jid,
+    payload: &[u8],
+    own: &[crate::model::jid::Jid],
+) -> Result<Option<MessageContent>> {
+    if crate::signal::direct::payload_fields(payload).is_ok_and(|f| f.contains(&121)) {
+        poll_add::resolve(tx, chat, actor, payload, own)
+    } else {
+        rsvp::resolve(tx, chat, actor, payload, own)
     }
 }
 

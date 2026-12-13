@@ -8,7 +8,7 @@ use crate::{
     Result,
     model::{
         calendar::{Attendance, EventResponse},
-        jid::{Jid, Server},
+        jid::Jid,
     },
 };
 use aes_gcm::{
@@ -44,12 +44,6 @@ struct Reply {
     guests: i32,
 }
 
-fn user(j: &Jid) -> bool {
-    matches!(j.server, Server::User | Server::Lid)
-        && !j.is_ad()
-        && !j.user.is_empty()
-        && j.user.bytes().all(|b| b.is_ascii_digit())
-}
 fn parse(payload: &[u8]) -> Option<(Target, Update)> {
     let fields = crate::signal::direct::payload_fields(payload).ok()?;
     if fields.iter().filter(|&&f| f != 35).copied().ne([76]) {
@@ -107,51 +101,9 @@ pub(super) fn resolve(
     let Some((target, update)) = parse(payload) else {
         return Ok(None);
     };
-    if !user(actor) || (!chat.is_group() && !user(chat)) {
+    let Some((creator, own_parent)) = super::parent::creator(&target, chat, actor, own) else {
         return Ok(None);
-    }
-    let ours = |j: &Jid| own.iter().any(|a| a.to_non_ad() == *j);
-    let participant = match target.participant.as_deref() {
-        None | Some("") => None,
-        Some(raw) => {
-            let Some(j) = Jid::parse(raw).ok().filter(user) else {
-                return Ok(None);
-            };
-            Some(j)
-        }
     };
-    // DiT.fromMe is relative to the response sender. Scope every lookup by
-    // the authenticated chat; the embedded remote never selects another chat.
-    if let Some(remote) = target.remote.as_deref().filter(|s| !s.is_empty()) {
-        let Ok(r) = Jid::parse(remote) else {
-            return Ok(None);
-        };
-        if r != *chat && (chat.is_group() || !ours(&r)) {
-            return Ok(None);
-        }
-    }
-    let creator = if target.from_me {
-        actor.clone()
-    } else if chat.is_group() {
-        let Some(j) = participant.clone() else {
-            return Ok(None);
-        };
-        if j == *actor {
-            return Ok(None);
-        }
-        j
-    } else if ours(actor) {
-        chat.clone()
-    } else {
-        let Some(j) = own.iter().find(|j| j.server == actor.server) else {
-            return Ok(None);
-        };
-        j.to_non_ad()
-    };
-    if !user(&creator) || participant.is_some_and(|j| j != creator) {
-        return Ok(None);
-    }
-    let own_parent = ours(&creator);
     let Some(raw) = super::parent::load(tx, chat, &creator, &target.id, own_parent)? else {
         return Ok(None);
     };

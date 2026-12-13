@@ -19,6 +19,63 @@ pub(super) struct Target {
     pub(super) participant: Option<String>,
 }
 
+fn user(j: &Jid) -> bool {
+    matches!(
+        j.server,
+        crate::model::jid::Server::User | crate::model::jid::Server::Lid
+    ) && !j.is_ad()
+        && !j.user.is_empty()
+        && j.user.bytes().all(|b| b.is_ascii_digit())
+}
+
+pub(super) fn creator(
+    target: &Target,
+    chat: &Jid,
+    actor: &Jid,
+    own: &[Jid],
+) -> Option<(Jid, bool)> {
+    if !user(actor) || (!chat.is_group() && !user(chat)) {
+        return None;
+    }
+    let ours = |j: &Jid| own.iter().any(|a| a.to_non_ad() == *j);
+    let participant = match target.participant.as_deref() {
+        None | Some("") => None,
+        Some(raw) => {
+            let j = Jid::parse(raw).ok().filter(user)?;
+            Some(j)
+        }
+    };
+    // DiT.fromMe is relative to the response sender. Scope every lookup by
+    // the authenticated chat; the embedded remote never selects another chat.
+    if let Some(remote) = target.remote.as_deref().filter(|s| !s.is_empty()) {
+        let Ok(r) = Jid::parse(remote) else {
+            return None;
+        };
+        if r != *chat && (chat.is_group() || !ours(&r)) {
+            return None;
+        }
+    }
+    let creator = if target.from_me {
+        actor.clone()
+    } else if chat.is_group() {
+        let j = participant.clone()?;
+        if j == *actor {
+            return None;
+        }
+        j
+    } else if ours(actor) {
+        chat.clone()
+    } else {
+        let j = own.iter().find(|j| j.server == actor.server)?;
+        j.to_non_ad()
+    };
+    if !user(&creator) || participant.is_some_and(|j| j != creator) {
+        return None;
+    }
+    let own_parent = ours(&creator);
+    Some((creator, own_parent))
+}
+
 pub(super) fn load(
     tx: &WriteTx<'_>,
     chat: &Jid,

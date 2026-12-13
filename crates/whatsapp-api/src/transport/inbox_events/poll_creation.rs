@@ -54,11 +54,11 @@ struct Creation {
 }
 // Db9.dynamicMethod 0048.
 #[derive(Message)]
-struct Choice {
+pub(super) struct Choice {
     #[prost(string, tag = "1")]
-    name: String,
+    pub(super) name: String,
     #[prost(string, optional, tag = "2")]
-    hash: Option<String>,
+    pub(super) hash: Option<String>,
 }
 
 fn parse(payload: &[u8]) -> Option<(AndroidPoll, Option<SharedContext>)> {

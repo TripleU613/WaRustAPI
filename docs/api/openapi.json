@@ -4041,6 +4041,59 @@
         "x-live": false,
         "description": "Private receive-only metadata. Extended V3 payloads are excluded from ordinary poll voting."
       },
+      "PollAdditionContent": {
+        "type": "object",
+        "required": [
+          "PollOptionAdded"
+        ],
+        "properties": {
+          "PollOptionAdded": {
+            "type": "object",
+            "required": [
+              "poll_id",
+              "creator",
+              "name",
+              "hash",
+              "digest"
+            ],
+            "properties": {
+              "poll_id": {
+                "type": "string",
+                "maxLength": 128
+              },
+              "creator": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string",
+                "description": "Nonblank, up to 2500 UTF-16 units."
+              },
+              "hash": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "digest": {
+                "type": "array",
+                "minItems": 32,
+                "maxItems": 32,
+                "items": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 255
+                }
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "additionalProperties": false,
+        "x-cli": "events",
+        "x-transport": "Android incoming poll option",
+        "x-live": false,
+        "description": "Private proposal for a stored poll. The local digest covers the original label. Ballot totals remain unchanged."
+      },
       "PollResult": {
         "type": "object",
         "required": [
@@ -11448,6 +11501,9 @@
         },
         "x-android-poll-content": {
           "$ref": "#/components/schemas/AndroidPollContent"
+        },
+        "x-poll-add-content": {
+          "$ref": "#/components/schemas/PollAdditionContent"
         },
         "x-poll-snapshot-content": {
           "$ref": "#/components/schemas/PollSnapshotContent"

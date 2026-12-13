@@ -157,6 +157,8 @@ pub enum MessageContent {
         /// The revoked message.
         target: MessageRef,
     },
+    /// A sender proposed an option for a saved Android poll.
+    PollOptionAdded(Box<super::poll_results::PollAddition>),
     /// Received poll creation with Android-specific options or version.
     AndroidPoll {
         /// Private creation metadata.

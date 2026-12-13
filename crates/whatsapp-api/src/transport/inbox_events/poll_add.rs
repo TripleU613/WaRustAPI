@@ -1,0 +1,293 @@
+//! Android 2.26.43.72 FOw.CR7. See docs/protocol/poll-add.md.
+use super::{
+    MessageContent, MessageId, Node, WriteTx, calendar,
+    parent::{self, Target},
+    poll_creation::{self, Choice},
+};
+use crate::{
+    Result,
+    model::{jid::Jid, poll_results::PollAddition},
+};
+use prost::Message;
+
+// DiW.121 -> DdN.dynamicMethod. Metadata (3) is unused.
+#[derive(Message)]
+struct Envelope {
+    #[prost(message, optional, tag = "121")]
+    addition: Option<Addition>,
+}
+#[derive(Message)]
+struct Addition {
+    #[prost(message, optional, tag = "1")]
+    target: Option<Target>,
+    #[prost(message, optional, tag = "2")]
+    choice: Option<Choice>,
+}
+fn parse(payload: &[u8]) -> Option<(Target, Choice)> {
+    let fields = crate::signal::direct::payload_fields(payload).ok()?;
+    if !matches!(fields.as_slice(), [121] | [35, 121] | [121, 35]) {
+        return None;
+    }
+    let update = Envelope::decode(payload).ok()?.addition?;
+    let t = update.target?;
+    let c = update.choice?;
+    // FOw.CR7 / 0Cf.A0q: Java length and nonblank name.
+    if t.id.is_empty()
+        || t.id.len() > 128
+        || c.name.encode_utf16().count() > 2500
+        || calendar::trimmed(c.name.clone()).is_empty()
+    {
+        return None;
+    }
+    MessageId::new(t.id.clone()).ok()?;
+    Some((t, c))
+}
+pub(super) fn resolve(
+    tx: &WriteTx<'_>,
+    chat: &Jid,
+    actor: &Jid,
+    payload: &[u8],
+    own: &[Jid],
+) -> Result<Option<MessageContent>> {
+    let Some((target, c)) = parse(payload) else {
+        return Ok(None);
+    };
+    let Some((creator, ours)) = parent::creator(&target, chat, actor, own) else {
+        return Ok(None);
+    };
+    let Some(raw) = parent::load(tx, chat, &creator, &target.id, ours)? else {
+        return Ok(None);
+    };
+    Ok(project(&raw, &creator, target.id, c))
+}
+fn project(raw: &[u8], creator: &Jid, id: String, c: Choice) -> Option<MessageContent> {
+    let node = Node::new("message")
+        .attr("from", creator.clone())
+        .attr("id", id.as_str());
+    let (MessageContent::AndroidPoll { poll, .. }, None) =
+        poll_creation::decode(b"parent", &node, raw, &[])?
+    else {
+        return None;
+    };
+    // Conservative local policy until poll lifetimes and option reconciliation are known.
+    let name = calendar::trimmed(c.name.clone());
+    if poll.allow_add_option != Some(true)
+        || poll.quiz
+        || poll.images
+        || poll.end_time_ms.unwrap_or_default() != 0
+        || poll.options.len() >= 12
+        || poll
+            .options
+            .iter()
+            .any(|o| calendar::trimmed(o.name.clone()) == name)
+    {
+        return None;
+    }
+    Some(MessageContent::PollOptionAdded(Box::new(PollAddition {
+        poll_id: MessageId::new(id).ok()?,
+        creator: creator.to_string(),
+        // 18c.A00: digest the untrimmed label independently of Db9.hash.
+        digest: super::super::polls::option_hash(&c.name),
+        name: c.name,
+        hash: c.hash.filter(|h| !calendar::trimmed(h.clone()).is_empty()),
+    })))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::super::{super::group_inbox, Table};
+    use super::super::{
+        own_device_message, publish,
+        tests::{group_node, node},
+    };
+    use super::*;
+    use crate::{
+        binary::{Encoder, TokenDictionary},
+        model::{
+            ids::{AccountId, EventCursor},
+            message::Direction,
+        },
+        store::{ConsumerId, MasterKey, OpenOptions, ProtocolStore, StaticKeySource},
+        sync::SyncEvent,
+    };
+    const PEER: &str = "15555550100@s.whatsapp.net";
+    const OTHER: &str = "15555550101@s.whatsapp.net";
+
+    fn poll(extra: &[u8]) -> Vec<u8> {
+        let mut out = Vec::new();
+        let mut body = b"\x12\x01Q\x1a\x03\x0a\x01A\x1a\x03\x0a\x01B\x20\x01".to_vec();
+        body.extend_from_slice(extra);
+        prost::encoding::bytes::encode(119, &body, &mut out);
+        out
+    }
+    fn parent() -> Vec<u8> {
+        poll(b"\x58\x01")
+    }
+    fn response(from_me: bool, participant: Option<&str>) -> Vec<u8> {
+        Envelope {
+            addition: Some(Addition {
+                target: Some(Target {
+                    from_me,
+                    id: "EVENT".into(),
+                    participant: participant.map(str::to_owned),
+                    ..Default::default()
+                }),
+                choice: Some(Choice {
+                    name: " C ".into(),
+                    hash: Some("opaque".into()),
+                }),
+            }),
+        }
+        .encode_to_vec()
+    }
+    fn store(dir: &tempfile::TempDir) -> ProtocolStore {
+        ProtocolStore::open(OpenOptions {
+            path: dir.path().join("events.redb"),
+            account_id: AccountId::new("test").unwrap(),
+            create: true,
+            key_source: std::sync::Arc::new(StaticKeySource::new(MasterKey::from_bytes([3; 32]))),
+        })
+        .unwrap()
+    }
+    #[test]
+    fn poll_add_direct_and_group_reopen_once() {
+        for group in [false, true] {
+            let dir = tempfile::tempdir().unwrap();
+            let db = store(&dir);
+            let (n, raw, key, creator) = if group {
+                (
+                    group_node(),
+                    response(false, Some(OTHER)),
+                    group_inbox::key(
+                        &Jid::parse("120363000000000001@g.us").unwrap(),
+                        &Jid::parse(OTHER).unwrap(),
+                        "EVENT",
+                    )
+                    .unwrap(),
+                    OTHER,
+                )
+            } else {
+                (
+                    node(),
+                    response(true, None),
+                    format!("received:{PEER}:EVENT"),
+                    PEER,
+                )
+            };
+            let mut original = n.clone().attr("id", "EVENT");
+            if group {
+                original = original.attr("participant", OTHER);
+            }
+            let route = Encoder::new(TokenDictionary::comparison_2_26_37_71())
+                .encode(&original)
+                .unwrap();
+            db.write(|tx| {
+                tx.put_json(
+                    Table::Checkpoints,
+                    key.as_bytes(),
+                    1,
+                    &serde_json::json!({"status":"decrypted","route":route,"protobuf":parent()}),
+                )?;
+                assert!(publish(tx, b"fixture", &n, &raw)?);
+                Ok(())
+            })
+            .unwrap();
+            drop(db);
+            let db = store(&dir);
+            assert!(!db.write(|tx| publish(tx, b"fixture", &n, &raw)).unwrap());
+            let batch = db
+                .read_events(
+                    &ConsumerId::new("poll_add").unwrap(),
+                    EventCursor::START,
+                    10,
+                )
+                .unwrap();
+            assert_eq!(batch.events.len(), 1);
+            let SyncEvent::NewMessage(m) = &batch.events[0].event else {
+                panic!("group={group}")
+            };
+            let MessageContent::PollOptionAdded(r) = &m.content else {
+                panic!()
+            };
+            assert_eq!(r.creator, creator);
+            assert_eq!(r.poll_id.as_str(), "EVENT");
+
+            assert_eq!(r.name, " C ");
+            assert_eq!(r.hash.as_deref(), Some("opaque"));
+            assert_eq!(r.digest, super::super::super::polls::option_hash(" C "));
+            assert_eq!(format!("{r:?}"), "PollAddition([redacted])");
+        }
+    }
+    #[test]
+    fn poll_add_own_copy_uses_account_actor_and_received_parent() {
+        let dir = tempfile::tempdir().unwrap();
+        let db = store(&dir);
+        let peer = Jid::parse(PEER).unwrap();
+        let me = Jid::parse(OTHER).unwrap();
+        let n = Node::new("message")
+            .attr("from", me.with_device(2))
+            .attr("recipient", peer.clone())
+            .attr("id", "REPLY");
+        let raw = response(false, None);
+        let result = db
+            .write(|tx| {
+                tx.put_json(
+                    Table::Checkpoints,
+                    format!("received:{PEER}:EVENT").as_bytes(),
+                    1,
+                    &serde_json::json!({"status":"decrypted","protobuf":parent()}),
+                )?;
+                assert!(own_device_message(tx, b"own", &peer, &n, &raw, &[])?.is_none());
+                own_device_message(tx, b"own", &peer, &n, &raw, &[me])
+            })
+            .unwrap();
+        let Some(SyncEvent::NewMessage(m)) = result else {
+            panic!()
+        };
+        assert_eq!(m.key.direction, Direction::Outgoing);
+        let MessageContent::PollOptionAdded(r) = m.content else {
+            panic!()
+        };
+
+        assert_eq!(r.creator, PEER);
+    }
+    #[test]
+    fn poll_add_boundaries() {
+        let peer = Jid::parse(PEER).unwrap();
+        let mut envelope = Envelope::decode(response(true, None).as_slice()).unwrap();
+        for (name, valid) in [
+            ("\u{2003}".into(), false),
+            ("😀".repeat(1250), true),
+            ("😀".repeat(1251), false),
+        ] {
+            envelope
+                .addition
+                .as_mut()
+                .unwrap()
+                .choice
+                .as_mut()
+                .unwrap()
+                .name = name;
+            assert_eq!(parse(&envelope.encode_to_vec()).is_some(), valid);
+        }
+        let (mut t, mut c) = parse(&response(true, None)).unwrap();
+        t.remote = Some(OTHER.into());
+        assert!(parent::creator(&t, &peer, &peer, &[]).is_none());
+        for raw in [poll(&[]), poll(b"\x58\x01\x48\x01"), vec![]] {
+            assert!(
+                project(
+                    &raw,
+                    &peer,
+                    t.id.clone(),
+                    Choice {
+                        name: c.name.clone(),
+                        hash: None
+                    }
+                )
+                .is_none()
+            );
+        }
+        c.name = " A ".into();
+        assert!(project(&parent(), &peer, t.id, c).is_none());
+    }
+}

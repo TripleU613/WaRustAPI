@@ -1,0 +1,38 @@
+{
+  "08u-values.txt": {
+    "bytes": 8200,
+    "sha256": "9494e0a67a0ca7180a624eead562b2f59a20531a6995fffe7b37f75249e184d8"
+  },
+  "0Cf-A0q.txt": {
+    "bytes": 830,
+    "sha256": "343f98e080abd88ab8d19f9257eb8f59765fb78a0c8a52565bf5754d17b9f58d"
+  },
+  "18c-A00.txt": {
+    "bytes": 1225,
+    "sha256": "422d97eed926ed891dda49b50cb57736ee34cd6e9d4b655ff37cba2b62618b67"
+  },
+  "DdN-dynamicMethod.txt": {
+    "bytes": 3202,
+    "sha256": "388cba11410553b8312d72aff86d76fdbc6f2d2717beaf94edbca50582c91ec1"
+  },
+  "Ezp-A02.txt": {
+    "bytes": 909,
+    "sha256": "05a64088b9b24035b8f2383728d9b5b6e309efedcdaedaacbe27832237e08038"
+  },
+  "FOw-CR7.txt": {
+    "bytes": 4930,
+    "sha256": "950c2d93a579f99ac3d7606560c42a0dcee232fca0f7bda326b7e4459ade1eb4"
+  },
+  "README.md": {
+    "bytes": 241,
+    "sha256": "691c4cc85afd16432da5d9767f74389c3e823d51d77485c1a0141685aa6b1f4f"
+  },
+  "manifest.json": {
+    "bytes": 1000,
+    "sha256": "af9eafff8b7060c2d4513d4adb98ec0d35c98c8b86dcf2b4ab47a31ae8fd25ef"
+  },
+  "targets.json": {
+    "bytes": 1688,
+    "sha256": "f91a388a93de8f1081852a1681b41a79314992f047b261d648745dfe64baef39"
+  }
+}
