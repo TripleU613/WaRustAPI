@@ -72,6 +72,10 @@ pub(in crate::transport::inbox_events) fn decode(
     }
     // DiB.68 -> Dd6 {serverQuestionId, quotedQuestion, quotedResponse}.
     let context = field(field(carrier, tag)?, 17)?;
+    pair(context)
+}
+
+pub(in crate::transport::inbox_events) fn pair(context: &[u8]) -> Option<Box<QuotedQuestion>> {
     let pair = field(context, 68)?;
     let (prompt, media) = prompt(field(pair, 2)?)?;
     let response = field(pair, 3)?;
@@ -117,6 +121,17 @@ mod tests {
             6,
             &[b"\x0a\x01!".as_slice(), &nested(17, &context)].concat(),
         )
+    }
+    #[test]
+    fn styled_status_question_snapshot() {
+        let mut raw = reply(QUESTION, ANSWER, b"");
+        raw.extend_from_slice(b"\x92\x08\x02\x08\x03");
+        let status = group_node().attr("from", "status@broadcast");
+        let SyncEvent::NewMessage(m) = event(b"fixture", &status, &raw) else {
+            panic!()
+        };
+        assert_eq!(m.quoted_question.unwrap().response, "A");
+        assert!(m.status_preview.is_some());
     }
     #[test]
     fn question_quote_preserves_snapshot_separately() {

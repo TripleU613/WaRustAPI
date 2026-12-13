@@ -1,0 +1,42 @@
+{
+  "status-context-audience": {
+    "class": "LX/DeO;",
+    "file": "audience.txt",
+    "method_filter": "dynamicMethod",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/status_context.rs",
+      "crates/whatsapp-api/src/model/status_notification.rs"
+    ]
+  },
+  "status-context-defaults": {
+    "class": "LX/DeO;",
+    "file": "defaults.txt",
+    "method_filter": "<init>",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/status_context.rs",
+      "crates/whatsapp-api/src/model/status_notification.rs"
+    ]
+  },
+  "status-context-numbers": {
+    "class": "LX/EB9;",
+    "file": "numbers.txt",
+    "method_filter": "forNumber",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/status_context.rs",
+      "crates/whatsapp-api/src/model/status_notification.rs"
+    ]
+  },
+  "status-context-values": {
+    "class": "LX/EB9;",
+    "file": "values.txt",
+    "method_filter": "<clinit>",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/status_context.rs",
+      "crates/whatsapp-api/src/model/status_notification.rs"
+    ]
+  }
+}

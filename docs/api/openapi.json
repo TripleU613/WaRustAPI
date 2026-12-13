@@ -7626,6 +7626,84 @@
         "x-live": false,
         "description": "Optional private message fragment containing the sender-supplied selection. Preserves whitespace. The selection does not authenticate or resolve the quoted message."
       },
+      "StatusContextMetadata": {
+        "type": "object",
+        "required": [
+          "status_context"
+        ],
+        "properties": {
+          "status_context": {
+            "type": "object",
+            "required": [
+              "ranking_version",
+              "poster_status_id",
+              "audience"
+            ],
+            "properties": {
+              "ranking_version": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "format": "int32"
+              },
+              "poster_status_id": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "audience": {
+                "type": [
+                  "object",
+                  "null"
+                ],
+                "required": [
+                  "kind",
+                  "list_name",
+                  "list_emoji",
+                  "org_id"
+                ],
+                "properties": {
+                  "kind": {
+                    "enum": [
+                      "Unknown",
+                      "CloseFriends",
+                      "CustomList",
+                      "Organization"
+                    ]
+                  },
+                  "list_name": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "list_emoji": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "org_id": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                },
+                "additionalProperties": false
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "additionalProperties": false,
+        "x-cli": "events",
+        "x-transport": "Android incoming status context",
+        "x-live": false,
+        "description": "Optional private status event fragment. Preserves wire declarations independently of layout. Audience fields do not establish membership or grant permissions."
+      },
       "LocationRequestContent": {
         "oneOf": [
           {
@@ -12915,6 +12993,9 @@
         },
         "x-selected-text-metadata": {
           "$ref": "#/components/schemas/SelectedTextMetadata"
+        },
+        "x-status-context-metadata": {
+          "$ref": "#/components/schemas/StatusContextMetadata"
         },
         "x-location-request-content": {
           "$ref": "#/components/schemas/LocationRequestContent"

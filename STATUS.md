@@ -1,3 +1,5 @@
+**Status context (2026-12-12, offline).** Styled text statuses keep selections, forwarding labels, reshare overrides and quoted answers. Status events can also retain private audience declarations, ranking version and poster ID. [Evidence](docs/protocol/status-context.md).
+
 **Selected text (2026-12-12, offline).** Private events retain nonempty text selections separately from the reply target. Debug output redacts the selection. [Evidence](docs/protocol/selected-text.md).
 
 **Reshare and reaction metadata (2026-12-12, offline).** Inbox events retain all four feature declarations independently of the forwarding label. The effective score includes Android's reshare override. [Evidence](docs/protocol/forwarding.md#message-features).

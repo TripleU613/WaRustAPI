@@ -155,3 +155,48 @@ impl std::fmt::Debug for StatusPreview {
         f.write_str("StatusPreview([redacted])")
     }
 }
+
+/// EB9 audience categories. These declarations never confer access.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+pub enum StatusAudienceKind {
+    /// Missing or unrecognized category.
+    Unknown,
+    /// Close friends.
+    CloseFriends,
+    /// Named list.
+    CustomList,
+    /// Organization.
+    Organization,
+}
+/// Private status audience description supplied by the sender.
+#[derive(Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct StatusAudience {
+    /// Audience category.
+    pub kind: StatusAudienceKind,
+    /// Optional list name.
+    pub list_name: Option<String>,
+    /// Optional list emoji.
+    pub list_emoji: Option<String>,
+    /// Optional organization identifier.
+    pub org_id: Option<String>,
+}
+/// Sender-supplied status metadata, independent of link presentation.
+#[derive(Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct StatusContext {
+    /// Ranking version as read by Android.
+    pub ranking_version: Option<i32>,
+    /// Poster status identifier, never used as a lookup key.
+    pub poster_status_id: Option<String>,
+    /// Declared audience, without any membership inference.
+    pub audience: Option<StatusAudience>,
+}
+impl std::fmt::Debug for StatusContext {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str("StatusContext([redacted])")
+    }
+}
+impl std::fmt::Debug for StatusAudience {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str("StatusAudience([redacted])")
+    }
+}

@@ -766,6 +766,9 @@ pub struct Message {
     pub observed_at: Timestamp,
     /// Content.
     pub content: MessageContent,
+    /// Sender-declared metadata on a status broadcast.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub status_context: Option<Box<super::status_notification::StatusContext>>,
     /// Link presentation attached to a text status, without fetching the link.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub status_preview: Option<Box<super::status_notification::StatusPreview>>,

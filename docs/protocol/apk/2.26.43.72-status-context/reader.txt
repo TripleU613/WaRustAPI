@@ -1,0 +1,65 @@
+# class: LX/F2g;
+# extends: Ljava/lang/Object;
+.method public A05(VLLLL)  # .registers 52
+    2730..2734  iget  v3, v2, LX/DiB;->bitField1_:I
+    2734..2738  and-int/lit16  v3, v3, #0x80
+    2738..273c  if-eqz  v3, +0x11
+    273c..2742  invoke-static  {v0}, LX/8vT;->A01(LX/18U;)LX/AQc;
+    2742..2744  move-result-object  v5
+    2744..2748  iget  v3, v2, LX/DiB;->rankingVersion_:I
+    2748..274e  invoke-static  {v3}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+    274e..2750  move-result-object  v3
+    2750..2756  invoke-static  {v5}, LX/AQc;->A01(LX/AQc;)V
+    2756..275a  iput-object  v3, v5, LX/AQc;->A09:Ljava/lang/Integer;
+    275a..275e  iget  v5, v2, LX/DiB;->bitField1_:I
+    275e..2762  const/high16  v3, #0x1000000
+    2762..2764  and-int/2addr  v5, v3
+    2764..2768  if-eqz  v5, +0xd
+    2768..276e  invoke-static  {v0}, LX/8vT;->A01(LX/18U;)LX/AQc;
+    276e..2770  move-result-object  v5
+    2770..2774  iget-object  v3, v2, LX/DiB;->posterStatusId_:Ljava/lang/String;
+    2774..277a  invoke-static  {v5}, LX/AQc;->A01(LX/AQc;)V
+    277a..277e  iput-object  v3, v5, LX/AQc;->A0D:Ljava/lang/String;
+    277e..2782  iget  v3, v2, LX/DiB;->bitField1_:I
+    2782..2786  and-int/lit16  v3, v3, #0x4000
+    2786..278a  if-eqz  v3, +0x54
+    278a..278e  iget-object  v3, v2, LX/DiB;->statusAudienceMetadata_:LX/DeO;
+    278e..2790  move-object  v6, v3
+    2790..2794  if-nez  v3, +0x4
+    2794..2798  sget-object  v3, LX/DeO;->DEFAULT_INSTANCE:LX/DeO;
+    2798..279c  iget  v3, v3, LX/DeO;->audienceType_:I
+    279c..27a2  invoke-static  {v3}, LX/EB9;->forNumber(I)LX/EB9;
+    27a2..27a4  move-result-object  v5
+    27a4..27a8  if-nez  v5, +0x4
+    27a8..27ac  sget-object  v5, LX/EB9;->A04:LX/EB9;
+    27ac..27b0  sget-object  v3, LX/EB9;->A01:LX/EB9;
+    27b0..27b4  if-eq  v5, v3, +0x14
+    27b4..27b8  if-nez  v6, +0x4
+    27b8..27bc  sget-object  v6, LX/DeO;->DEFAULT_INSTANCE:LX/DeO;
+    27bc..27c0  iget  v3, v6, LX/DeO;->audienceType_:I
+    27c0..27c6  invoke-static  {v3}, LX/EB9;->forNumber(I)LX/EB9;
+    27c6..27c8  move-result-object  v5
+    27c8..27cc  if-nez  v5, +0x4
+    27cc..27d0  sget-object  v5, LX/EB9;->A04:LX/EB9;
+    27d0..27d4  sget-object  v3, LX/EB9;->A02:LX/EB9;
+    27d4..27d8  if-ne  v5, v3, +0x2d
+    27d8..27de  invoke-static/range  {v18..v18}, LX/2L6;->A0d(LX/00x;)LX/00E;
+    27de..27e0  move-result-object  v5
+    27e0..27e4  const/16  v3, #0x4664
+    27e4..27ea  invoke-virtual  {v5, v3}, LX/00E;->A14(I)Z
+    27ea..27ec  move-result  v3
+    27ec..27f0  if-eqz  v3, +0x21
+    27f0..27f4  iget-object  v3, v2, LX/DiB;->statusAudienceMetadata_:LX/DeO;
+    27f4..27f8  if-nez  v3, +0x4
+    27f8..27fc  sget-object  v3, LX/DeO;->DEFAULT_INSTANCE:LX/DeO;
+    27fc..2802  invoke-static  {v0}, LX/8vT;->A01(LX/18U;)LX/AQc;
+    2802..2804  move-result-object  v9
+    2804..280a  invoke-static  {v9}, LX/AQc;->A01(LX/AQc;)V
+    280a..280e  iput-boolean  v7, v9, LX/AQc;->A0L:Z
+    280e..2812  iget-object  v8, v3, LX/DeO;->listName_:Ljava/lang/String;
+    2812..2816  iget-object  v6, v3, LX/DeO;->listEmoji_:Ljava/lang/String;
+    2816..281a  new-instance  v5, LX/9zJ;
+    281a..281e  move-object/from16  v3, v16
+    281e..2824  invoke-direct  {v5, v8, v6, v3}, LX/9zJ;-><init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+    2824..282a  invoke-static  {v9}, LX/AQc;->A01(LX/AQc;)V
+    282a..282e  iput-object  v5, v9, LX/AQc;->A03:LX/9zJ;

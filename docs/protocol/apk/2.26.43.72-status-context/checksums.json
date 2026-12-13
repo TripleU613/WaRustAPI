@@ -1,0 +1,34 @@
+{
+  "audience.txt": {
+    "bytes": 3463,
+    "sha256": "646778e24d5366e9b0e460aba974777ab9331e8159a520a7588c73a86eea9c4a"
+  },
+  "defaults.txt": {
+    "bytes": 545,
+    "sha256": "c47d3a14f932deafbaf2e5bc1cd9d169859aef7160a0d3efb660617a30430005"
+  },
+  "manifest.json": {
+    "bytes": 1000,
+    "sha256": "af9eafff8b7060c2d4513d4adb98ec0d35c98c8b86dcf2b4ab47a31ae8fd25ef"
+  },
+  "numbers.txt": {
+    "bytes": 819,
+    "sha256": "407470ac1a0275824b170814fbd4f4af89beead016bddbf59684a15d3228cd42"
+  },
+  "reader.txt": {
+    "bytes": 3399,
+    "sha256": "1bfbcc5099d77fbb7ce9b6f83adb81ef2111cfa220daa3517ce1c5ee3ba62c72"
+  },
+  "targets.json": {
+    "bytes": 1201,
+    "sha256": "3d75063cb86832adee61c359985ff93c125d79a7a5eacd9bdda5a687d44146ce"
+  },
+  "values.txt": {
+    "bytes": 1537,
+    "sha256": "3af55a7011ef798182764a546e658040afd41a56d4fd11e256b5ca2468b230e5"
+  },
+  "writer.txt": {
+    "bytes": 4674,
+    "sha256": "b04babdc526c68b48bf45bf2113a1a01c731c1c907997ded0ab35457bf7d633e"
+  }
+}

@@ -1,0 +1,143 @@
+//! Android 2.26.43.72 F2g.A05 2730..282e. See docs/protocol/status-context.md.
+use super::context::field;
+use crate::model::status_notification::{StatusAudience, StatusAudienceKind, StatusContext};
+use prost::Message;
+
+// DiB.dynamicMethod. Decode independent fields separately so a malformed
+// list or poster string cannot suppress the remaining metadata.
+#[derive(Message)]
+struct Ranking {
+    #[prost(int32, optional, tag = "60")]
+    version: Option<i32>,
+}
+// DeO.dynamicMethod
+#[derive(Message)]
+struct Audience {
+    #[prost(int32, tag = "1")]
+    kind: i32,
+    #[prost(string, optional, tag = "2")]
+    name: Option<String>,
+    #[prost(string, optional, tag = "3")]
+    emoji: Option<String>,
+    #[prost(string, optional, tag = "4")]
+    org: Option<String>,
+}
+pub(super) fn decode(raw: &[u8]) -> Option<Box<StatusContext>> {
+    let ranking_version = Ranking::decode(raw).ok().and_then(|r| r.version);
+    let poster_status_id = field(raw, 79)
+        .and_then(|s| std::str::from_utf8(s).ok())
+        .map(str::to_owned);
+    let audience = field(raw, 69)
+        .and_then(|data| Audience::decode(data).ok())
+        .map(|v| StatusAudience {
+            // EB9.forNumber. Preserve wire declarations independently of UI gate 0x4664.
+            kind: match v.kind {
+                1 => StatusAudienceKind::CloseFriends,
+                2 => StatusAudienceKind::CustomList,
+                3 => StatusAudienceKind::Organization,
+                _ => StatusAudienceKind::Unknown,
+            },
+            list_name: v.name,
+            list_emoji: v.emoji,
+            org_id: v.org,
+        });
+    if ranking_version.is_none() && poster_status_id.is_none() && audience.is_none() {
+        return None;
+    }
+    Some(Box::new(StatusContext {
+        ranking_version,
+        poster_status_id,
+        audience,
+    }))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::super::{
+        SyncEvent, event,
+        tests::{group_node, node},
+    };
+    use super::*;
+    fn nested(tag: u32, b: &[u8]) -> Vec<u8> {
+        let mut out = Vec::new();
+        prost::encoding::bytes::encode(tag, &b.to_vec(), &mut out);
+        out
+    }
+    const LAYOUT: &[u8] = b"\x92\x08\x02\x08\x03";
+    const CONTEXT:&[u8]=b"\xe0\x03\x00\xfa\x04\x01P\xaa\x04\x08\x08\x02\x12\x01N\x1a\x01E\xb0\x01\x01\x8a\x03\x02\x20\x01\xda\x04\x03\x0a\x01S";
+    fn body(ctx: &[u8]) -> Vec<u8> {
+        nested(6, &[b"\x0a\x01X".as_slice(), &nested(17, ctx)].concat())
+    }
+    #[test]
+    fn styled_status_preserves_context_in_either_order() {
+        let status = group_node().attr("from", "status@broadcast");
+        let text = body(CONTEXT);
+        for raw in [
+            text.clone(),
+            [LAYOUT, &text].concat(),
+            [text.as_slice(), b"\x9a\x02\x00", LAYOUT].concat(),
+        ] {
+            let SyncEvent::NewMessage(m) = event(b"fixture", &status, &raw) else {
+                panic!()
+            };
+            assert_eq!(m.status_preview.is_some(), raw != text);
+            assert_eq!(m.selected_text.as_ref().unwrap().0, "S");
+            assert_eq!(m.effective_forwarding_score(), Some(0));
+            assert_eq!(m.forwarding.as_ref().unwrap().score, 1);
+            let c = m.status_context.as_ref().unwrap();
+            assert_eq!(c.ranking_version, Some(0));
+            assert_eq!(c.poster_status_id.as_deref(), Some("P"));
+            let a = c.audience.as_ref().unwrap();
+            assert_eq!(a.kind, StatusAudienceKind::CustomList);
+            assert_eq!(a.list_name.as_deref(), Some("N"));
+            assert_eq!(a.list_emoji.as_deref(), Some("E"));
+            assert_eq!(format!("{c:?}"), "StatusContext([redacted])");
+            let json = serde_json::to_vec(&m).unwrap();
+            assert_eq!(
+                serde_json::from_slice::<crate::model::message::Message>(&json).unwrap(),
+                m
+            );
+        }
+        for n in [node(), group_node()] {
+            let SyncEvent::NewMessage(m) = event(b"fixture", &n, &text) else {
+                panic!()
+            };
+            assert!(m.status_context.is_none());
+            assert!(matches!(
+                event(b"fixture", &n, &[LAYOUT, &text].concat()),
+                SyncEvent::UnsupportedMessage(_)
+            ));
+        }
+        let hidden = body(&[CONTEXT, b"\xc8\x04\x01"].concat());
+        let SyncEvent::NewMessage(m) = event(b"fixture", &status, &[LAYOUT, &hidden].concat())
+        else {
+            panic!()
+        };
+        assert!(
+            m.status_context.is_none()
+                && m.selected_text.is_none()
+                && m.forwarding.is_none()
+                && m.status_preview.is_none()
+        );
+    }
+    #[test]
+    fn status_audience_values_and_malformed_records() {
+        for (v, kind) in [
+            (0, StatusAudienceKind::Unknown),
+            (1, StatusAudienceKind::CloseFriends),
+            (3, StatusAudienceKind::Organization),
+            (99, StatusAudienceKind::Unknown),
+        ] {
+            let a = decode(&nested(69, &[8, v, 34, 1, 79]))
+                .unwrap()
+                .audience
+                .unwrap();
+            assert_eq!(a.kind, kind);
+            assert_eq!(a.org_id.as_deref(), Some("O"));
+        }
+        let c = decode(b"\xe0\x03\x04\xaa\x04\x01\x08\xfa\x04\x01\xff").unwrap();
+        assert_eq!(c.ranking_version, Some(4));
+        assert!(c.poster_status_id.is_none() && c.audience.is_none());
+        assert!(decode(&nested(69, b"").repeat(2)).is_none());
+    }
+}

@@ -1,0 +1,12 @@
+# class: LX/DeO;
+# extends: Lcom/google/protobuf/GeneratedMessageLite;
+
+.method public <init>(V)  # .registers 2
+    # full signature: LX/DeO;-><init>()V
+    0000..0006  invoke-direct  {v1}, Lcom/google/protobuf/GeneratedMessageLite;-><init>()V
+    0006..000a  const-string  v0, ""
+    000a..000e  iput-object  v0, v1, LX/DeO;->listName_:Ljava/lang/String;
+    000e..0012  iput-object  v0, v1, LX/DeO;->listEmoji_:Ljava/lang/String;
+    0012..0016  iput-object  v0, v1, LX/DeO;->orgId_:Ljava/lang/String;
+    0016..0018  return-void
+.end method

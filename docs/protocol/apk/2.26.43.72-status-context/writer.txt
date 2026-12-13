@@ -1,0 +1,81 @@
+# class: LX/F2d;
+# extends: Ljava/lang/Object;
+.method public A05(LLL)  # .registers 23
+    06a4..06a8  iget-object  v0, v2, LX/AQc;->A09:Ljava/lang/Integer;
+    06a8..06ac  if-eqz  v0, +0x12
+    06ac..06b2  invoke-virtual  {v0}, Ljava/lang/Number;->intValue()I
+    06b2..06b4  move-result  v3
+    06b4..06ba  invoke-static  {v7}, LX/DBc;->A0s(Lcom/google/protobuf/GeneratedMessageLite$Builder;)LX/DiB;
+    06ba..06bc  move-result-object  v1
+    06bc..06c0  iget  v0, v1, LX/DiB;->bitField1_:I
+    06c0..06c4  or-int/lit16  v0, v0, #0x80
+    06c4..06c8  iput  v0, v1, LX/DiB;->bitField1_:I
+    06c8..06cc  iput  v3, v1, LX/DiB;->rankingVersion_:I
+    06cc..06d2  invoke-virtual  {v2}, LX/AQc;->A03()I
+    06d2..06d4  move-result  v1
+    06d4..06d6  const/4  v0, #0x4
+    06d6..06da  if-eq  v1, v0, +0x8
+    06da..06e0  invoke-virtual  {v2}, LX/AQc;->A0H()Z
+    06e0..06e2  move-result  v0
+    06e2..06e6  if-eqz  v0, +0x6c
+    06e6..06ea  const/16  v0, #0x4a82
+    06ea..06f0  invoke-virtual  {v4, v0}, LX/00E;->A14(I)Z
+    06f0..06f2  move-result  v0
+    06f2..06f6  if-eqz  v0, +0x64
+    06f6..06fa  iget-object  v0, v7, Lcom/google/protobuf/GeneratedMessageLite$Builder;->instance:Lcom/google/protobuf/GeneratedMessageLite;
+    06fa..06fe  check-cast  v0, LX/DiB;
+    06fe..0702  iget-object  v0, v0, LX/DiB;->statusAudienceMetadata_:LX/DeO;
+    0702..0706  if-nez  v0, +0x4
+    0706..070a  sget-object  v0, LX/DeO;->DEFAULT_INSTANCE:LX/DeO;
+    070a..0710  invoke-virtual  {v0}, Lcom/google/protobuf/GeneratedMessageLite;->toBuilder()Lcom/google/protobuf/GeneratedMessageLite$Builder;
+    0710..0712  move-result-object  v3
+    0712..0716  check-cast  v3, LX/DVn;
+    0716..071a  sget-object  v0, LX/EB9;->A01:LX/EB9;
+    071a..0720  invoke-virtual  {v3, v0}, LX/DVn;->A00(LX/EB9;)V
+    0720..0726  invoke-virtual  {v2}, LX/AQc;->A04()LX/9zJ;
+    0726..0728  move-result-object  v0
+    0728..072c  if-eqz  v0, +0x2d1
+    072c..0732  invoke-static  {v0}, LX/00L;->A05(Ljava/lang/Object;)V
+    0732..0736  iget-object  v1, v0, LX/9zJ;->A02:Ljava/lang/String;
+    0736..073c  invoke-static  {v1}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
+    073c..073e  move-result  v0
+    073e..0742  if-nez  v0, +0xa
+    0742..0748  invoke-virtual  {v3, v1}, LX/DVn;->A01(Ljava/lang/String;)V
+    0748..074c  sget-object  v0, LX/EB9;->A02:LX/EB9;
+    074c..0752  invoke-virtual  {v3, v0}, LX/DVn;->A00(LX/EB9;)V
+    0752..0758  invoke-virtual  {v2}, LX/AQc;->A04()LX/9zJ;
+    0758..075a  move-result-object  v0
+    075a..0760  invoke-static  {v0}, LX/00L;->A05(Ljava/lang/Object;)V
+    0760..0764  iget-object  v2, v0, LX/9zJ;->A00:Ljava/lang/String;
+    0764..076a  invoke-static  {v2}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
+    076a..076c  move-result  v0
+    076c..0770  if-nez  v0, +0x15
+    0770..0776  invoke-static  {v3}, LX/8t1;->A0Z(Lcom/google/protobuf/GeneratedMessageLite$Builder;)Lcom/google/protobuf/GeneratedMessageLite;
+    0776..0778  move-result-object  v1
+    0778..077c  check-cast  v1, LX/DeO;
+    077c..0780  sget  v0, LX/DeO;->AUDIENCE_TYPE_FIELD_NUMBER:I
+    0780..0786  invoke-virtual  {v2}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+    0786..078a  iget  v0, v1, LX/DeO;->bitField0_:I
+    078a..078e  or-int/lit8  v0, v0, #0x4
+    078e..0792  iput  v0, v1, LX/DeO;->bitField0_:I
+    0792..0796  iput-object  v2, v1, LX/DeO;->listEmoji_:Ljava/lang/String;
+    0796..079c  invoke-virtual  {v3}, Lcom/google/protobuf/GeneratedMessageLite$Builder;->build()Lcom/google/protobuf/GeneratedMessageLite;
+    079c..079e  move-result-object  v0
+    079e..07a2  check-cast  v0, LX/DeO;
+    07a2..07a8  invoke-static  {v7, v0}, LX/DBg;->A0S(Lcom/google/protobuf/GeneratedMessageLite$Builder;Ljava/lang/Object;)LX/DiB;
+    07a8..07aa  move-result-object  v1
+    07aa..07ae  iput-object  v0, v1, LX/DiB;->statusAudienceMetadata_:LX/DeO;
+    0850..0854  iget-object  v0, v5, LX/F2d;->A03:LX/00x;
+    0854..085a  invoke-interface  {v0}, LX/00x;->get()Ljava/lang/Object;
+    085a..085c  move-result-object  v0
+    085c..0860  check-cast  v0, LX/0kk;
+    0860..0866  invoke-virtual  {v0, v1}, LX/0kk;->A06(Ljava/lang/String;)Ljava/lang/String;
+    0866..0868  move-result-object  v3
+    0868..086c  if-eqz  v3, +0xf
+    086c..0872  invoke-static  {v7}, LX/DBc;->A0s(Lcom/google/protobuf/GeneratedMessageLite$Builder;)LX/DiB;
+    0872..0874  move-result-object  v2
+    0874..0878  iget  v1, v2, LX/DiB;->bitField1_:I
+    0878..087c  const/high16  v0, #0x1000000
+    087c..087e  or-int/2addr  v1, v0
+    087e..0882  iput  v1, v2, LX/DiB;->bitField1_:I
+    0882..0886  iput-object  v3, v2, LX/DiB;->posterStatusId_:Ljava/lang/String;

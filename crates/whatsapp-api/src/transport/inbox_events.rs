@@ -38,6 +38,7 @@ mod question;
 mod rsvp;
 mod selection;
 mod spoiler;
+mod status_context;
 mod status_notification;
 mod status_preview;
 mod status_quote;
@@ -721,6 +722,7 @@ fn project(
     own: &[crate::model::jid::Jid],
 ) -> SyncEvent {
     let unsupported = || unsupported_event(key);
+    let mut styled_status = false;
     let mut status_preview = None;
     let mut nested_quote = None;
     let (content, expiration_seconds) = if let Some(content) = content {
@@ -1091,6 +1093,7 @@ fn project(
             return event_with_content(key, node, payload, Some((content, text.expiration)), own);
         }
         if status_text {
+            styled_status = fields.contains(&130);
             status_preview = status_preview::decode(payload, &text.text);
         }
         nested_quote = text.quoted;
@@ -1134,10 +1137,25 @@ fn project(
     let quoted_status = nested_quote
         .as_deref()
         .and_then(|q| status_quote::decode(q, Some(sender.contact.jid())));
-    let outer = context::outer(payload, &content);
+    let outer = if styled_status {
+        // Only the validated status text branch above accepts DiW.130
+        // alongside DiW.6. Concealed events return before setting this flag.
+        context::field(payload, 6).and_then(|body| context::field(body, 17))
+    } else {
+        context::outer(payload, &content)
+    };
+    let status_context = if matches!(&chat,ChatId::Broadcast(b) if b.is_status()) {
+        outer.and_then(status_context::decode)
+    } else {
+        None
+    };
     let selected_text = outer.and_then(context::selection);
     let (forwarding, feature_eligibilities) = outer.map(forwarding::labels).unwrap_or_default();
-    let quoted_question = question::quote::decode(payload, &content);
+    let quoted_question = if styled_status && matches!(content, MessageContent::Text { .. }) {
+        outer.and_then(question::quote::pair)
+    } else {
+        question::quote::decode(payload, &content)
+    };
     SyncEvent::NewMessage(Message {
         key: MessageKey {
             chat,
@@ -1148,6 +1166,7 @@ fn project(
         server_timestamp,
         observed_at: Timestamp::now(),
         content,
+        status_context,
         status_preview,
         selected_text,
         feature_eligibilities,
