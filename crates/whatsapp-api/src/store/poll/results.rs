@@ -46,6 +46,14 @@ impl PollResults {
     /// Read an observed tally for a retained Android poll. Missing ballots,
     /// ambiguous rows and unsupported parents return None.
     pub fn read(tx: &ReadTx<'_>, expected: &EventEnvelope) -> Result<Option<Self>> {
+        Self::load(tx, expected, false)
+    }
+
+    pub(super) fn for_display(tx: &ReadTx<'_>, expected: &EventEnvelope) -> Result<Option<Self>> {
+        Self::load(tx, expected, true)
+    }
+
+    fn load(tx: &ReadTx<'_>, expected: &EventEnvelope, display: bool) -> Result<Option<Self>> {
         let Some(saved) = retained(tx, expected)? else {
             return Ok(None);
         };
@@ -63,12 +71,21 @@ impl PollResults {
                 DirectPollTally::read(tx, &m.key.chat, m.key.direction, &m.key.id)?
                     .map(|t| (t.voters, t.counts))
             }
-            ChatId::Group(_) if m.key.direction == Direction::Incoming => {
+            ChatId::Group(_)
+                if m.key.direction == Direction::Incoming && m.key.sender.is_some() =>
+            {
                 GroupPollTally::read(tx, &m.key)?.map(|t| (t.voters, t.counts))
             }
-            _ => None,
+            _ => return Ok(None),
         };
-        Ok(observed.and_then(|(voters, counts)| Self::project(&checkpoint, voters, counts)))
+        // Android 2.26.43.72 0ft.A03 0142..0186 starts every option at
+        // zero, even with no ballots. Only the display assumes an empty list.
+        let (voters, counts) = match observed {
+            Some(tally) => tally,
+            None if display => (0, BTreeMap::new()),
+            None => return Ok(None),
+        };
+        Ok(Self::project(&checkpoint, voters, counts))
     }
 
     fn project(

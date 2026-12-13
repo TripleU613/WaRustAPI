@@ -70,9 +70,10 @@ impl PollDisplayRow {
     }
 
     /// Bind retained direct or incoming group rows and this account's quiz
-    /// choices in the same transaction. Newsletter ingestion is separate.
+    /// choices in the same transaction. Until a ballot is recorded, visible
+    /// options show local zeros. Newsletter ingestion is separate.
     pub fn read(tx: &ReadTx<'_>, expected: &EventEnvelope) -> Result<Option<Vec<Self>>> {
-        let Some(results) = PollResults::read(tx, expected)? else {
+        let Some(results) = PollResults::for_display(tx, expected)? else {
             return Ok(None);
         };
         let SyncEvent::NewMessage(m) = &expected.event else {

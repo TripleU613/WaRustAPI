@@ -1999,7 +1999,7 @@
       "x-cli": null,
       "x-transport": ["library"],
       "x-live": false,
-      "description": "Read a retained plain or extended direct or incoming group poll and personal quiz feedback together. Returns ordered rows with id, votes, progress and optional feedback. Missing results or ambiguous quiz feedback returns None."
+      "description": "Read a retained plain or extended direct or incoming group poll and personal quiz feedback together. Returns ordered rows with id, votes, progress and optional feedback. Before any resolved ballot, visible options show local zero counts and zero progress. PollResults::read still requires a recorded tally. Unsupported parents, stale creations, ambiguous labels or unresolved quiz feedback return None."
     },
     {
       "symbol": "whatsapp_api::store::poll::PollDisplayRow::bind",

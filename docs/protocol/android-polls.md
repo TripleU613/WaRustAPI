@@ -382,3 +382,22 @@ A draft does not update the saved vote or reserve an outgoing message.
 **Unknown.** A draft does not prove eligibility to send, notice acceptance,
 clock equivalence, transport support for that poll format or delivery.
 Android clock sampling and scheduling are outside this read-only operation.
+
+## Initial poll display
+
+**Confirmed in Android 2.26.43.72.** In the recomputation branch of
+[0ft.A03](apk/2.26.43.72-poll-tally/tally.txt) at 0136..0186, each F1C
+gets its own zero accumulator. An empty DwT list skips the membership
+loop and writes zero to F1C.A00. With a zero maximum,
+[DpU.A09](apk/2.26.43.72-poll-progress/progress.txt) resets progress.
+
+**Inferred Rust mapping.** PollDisplayRow::read treats a missing local
+tally as an empty list only after resolving a retained direct or incoming
+group creation with a supported key. Ambiguous labels, deleted parents
+and unresolved quiz identities still prevent display. PollResults::read
+requires a recorded tally, so clients can distinguish this initial display
+from an observed withdrawal. Neither read records a ballot.
+
+**Offline tested.** Direct and group fixtures cover initial row order,
+zero votes, zero progress, hidden quiz answers, the first vote and deletion.
+**Unknown.** Local zeros cannot establish whether any remote votes exist.

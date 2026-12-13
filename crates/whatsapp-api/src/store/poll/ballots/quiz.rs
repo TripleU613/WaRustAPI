@@ -312,6 +312,23 @@ mod tests {
             };
             let target_key = plain.key.clone();
             let header = db.append_event(SyncEvent::NewMessage(plain)).unwrap();
+            let head = db.journal_head().unwrap();
+            for (parent, feedback, size) in [(&header, None, 2), (&saved, Some(Hidden), 3)] {
+                db.read(|tx| {
+                    let rows = PollDisplayRow::read(tx, parent)?.unwrap();
+                    assert_eq!(rows.len(), size);
+                    for (index, row) in rows.iter().enumerate() {
+                        assert_eq!(row.id, index as i64 + 1);
+                        assert_eq!(row.votes, Some(0));
+                        assert_eq!(row.progress, 0);
+                        assert_eq!(row.feedback, feedback);
+                    }
+                    assert!(crate::store::poll::PollResults::read(tx, parent)?.is_none());
+                    Ok(())
+                })
+                .unwrap();
+            }
+            assert_eq!(db.journal_head().unwrap(), head);
             let draft = |id| {
                 db.read(|tx| PollSelection::draft(tx, &header, id, 123, None))
                     .unwrap()
@@ -344,6 +361,11 @@ mod tests {
             db.append_event(SyncEvent::MessageDeleted(target_key))
                 .unwrap();
             assert!(draft(1).is_none());
+            assert!(
+                db.read(|tx| PollDisplayRow::read(tx, &header))
+                    .unwrap()
+                    .is_none()
+            );
             vote(&db, false, 99, Some("B"));
             vote(&db, true, 0, Some("B"));
             assert_eq!(read(&db).unwrap().choices, [Hidden; 3]);
