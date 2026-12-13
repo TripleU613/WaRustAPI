@@ -1,0 +1,30 @@
+# APK-derived structural disassembly: LX/8B8;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A0N(LLL) flags=0x19 registers=11
+  # full signature: LX/8B8;->A0N(LX/0Tp;LX/8B6;)LX/7O1;
+  0000..0002 op=12 const/4 v8, #0x0
+  0002..0004 op=12 const/4 v0, #0x1
+  0004..0008 op=23 new-array v7, v0, [Ljava/lang/String;
+  0008..000c op=1a const-string v0, "phone_number"
+  000c..0010 op=4d aput-object v0, v7, v8
+  0010..0014 op=1c const-class v3, Lcom/whatsapp/infra/core/jid/UserJid;
+  0014..001a op=71 invoke-static {}, LX/6oi;->A0r()Ljava/lang/Long;
+  001a..001c op=0c move-result-object v4
+  001c..0022 op=71 invoke-static {}, LX/6oi;->A0s()Ljava/lang/Long;
+  0022..0024 op=0c move-result-object v5
+  0024..0026 op=12 const/4 v6, #0x0
+  0026..0028 op=07 move-object v2, v9
+  0028..002a op=07 move-object v1, v10
+  002a..0030 op=74 invoke-virtual/range {v1..v8}, LX/8B6;->A0J(LX/0Tp;Ljava/lang/Class;Ljava/lang/Long;Ljava/lang/Long;Ljava/lang/Object;[Ljava/lang/String;Z)Ljava/lang/Object;
+  0030..0032 op=0c move-result-object v1
+  0032..0036 op=1f check-cast v1, Lcom/whatsapp/infra/core/jid/UserJid;
+  0036..003a op=39 if-nez v1, +0x3
+  003a..003c op=11 return-object v6
+  003c..0040 op=22 new-instance v0, LX/7O1;
+  0040..0046 op=70 invoke-direct {v0, v1, v9}, LX/7O1;-><init>(Lcom/whatsapp/infra/core/jid/UserJid;LX/0Tp;)V
+  0046..0048 op=11 return-object v0
+  # exception table: 0 try range(s)
+.end method

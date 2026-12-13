@@ -35,7 +35,7 @@ pub use description::GroupDescription;
 pub use settings::{GroupSettings, HistoryShareMode};
 pub use suggestions::bulk::{
     SuggestionAction, SuggestionBulkInput, SuggestionBulkPreview, SuggestionCapacitySource,
-    SuggestionDecision, SuggestionResult, SuggestionTarget, SuggestionUpdates,
+    SuggestionDecision, SuggestionIdentity, SuggestionResult, SuggestionTarget, SuggestionUpdates,
     preview_suggestion_bulk,
 };
 pub use suggestions::{

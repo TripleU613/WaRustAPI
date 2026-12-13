@@ -15599,7 +15599,8 @@
                             "settled",
                             "completed",
                             "failed",
-                            "errors"
+                            "errors",
+                            "identities"
                           ],
                           "properties": {
                             "pending": {
@@ -15644,6 +15645,36 @@
                                     "433",
                                     "500"
                                   ]
+                                }
+                              }
+                            },
+                            "identities": {
+                              "type": "object",
+                              "description": "Private optional attributes keyed by zero-based target index. Unverified, available only on decoded IQ rows. Missing or malformed fields are omitted.",
+                              "propertyNames": {
+                                "pattern": "^(0|[1-9][0-9]*)$"
+                              },
+                              "additionalProperties": {
+                                "type": "object",
+                                "minProperties": 1,
+                                "additionalProperties": false,
+                                "properties": {
+                                  "creator_pn": {
+                                    "type": "string",
+                                    "description": "Optional creator user JID on approval or rejection."
+                                  },
+                                  "creator_username": {
+                                    "type": "string",
+                                    "description": "Creator username on approval or rejection, 3 to 35 UTF-16 units."
+                                  },
+                                  "phone_number": {
+                                    "type": "string",
+                                    "description": "Optional user JID on rejection or cancellation."
+                                  },
+                                  "username": {
+                                    "type": "string",
+                                    "description": "Username on rejection or cancellation, 3 to 35 UTF-16 units."
+                                  }
                                 }
                               }
                             }

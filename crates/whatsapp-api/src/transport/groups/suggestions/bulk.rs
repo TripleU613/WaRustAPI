@@ -1,6 +1,7 @@
 //! Android 2.26.43.72 management bulk selection and local dispatch decisions.
 mod reply;
 use super::{Jid, ProtocolStore, Result, SuggestionManagement, invalid, management_in};
+pub use reply::SuggestionIdentity;
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeMap;
 
@@ -82,6 +83,8 @@ pub struct SuggestionUpdates {
     pub failed: usize,
     /// Recognized error values by group, populated only by an IQ payload.
     pub errors: BTreeMap<String, Vec<String>>,
+    /// Optional identity attributes by zero-based target index. Private, unverified.
+    pub identities: BTreeMap<usize, SuggestionIdentity>,
 }
 
 impl std::fmt::Debug for SuggestionUpdates {
@@ -110,12 +113,15 @@ impl SuggestionResult {
             SuggestionAction::Cancel => 4,
         };
         let mut errors = BTreeMap::new();
+        let mut identities = BTreeMap::new();
         match self {
             Self::Iq {
                 expected_id,
                 frame_hex,
             } => {
-                errors = reply::decode(expected_id, frame_hex, action, targets)?;
+                let decoded = reply::decode(expected_id, frame_hex, action, targets)?;
+                errors = decoded.errors;
+                identities = decoded.identities;
                 for (group, state) in &mut settled {
                     *state = if errors.contains_key(group) {
                         5
@@ -144,6 +150,7 @@ impl SuggestionResult {
             completed,
             failed,
             errors,
+            identities,
         })
     }
 }

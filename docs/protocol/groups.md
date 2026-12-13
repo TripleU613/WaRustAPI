@@ -4498,6 +4498,39 @@ Synthetic inputs leave the error map empty.
 results, typed and text JIDs, cancellation multiplicity, wrong creator, ID,
 action, unknown error, missing rows, malformed and trailing data.
 
-**Unknown.** Native tolerance for partial or mixed branches, optional creator
-metadata, live response shapes and sender authentication. This inspector
+**Unknown.** Native tolerance for partial or mixed branches,
+live response shapes and sender authentication. This inspector
 does not authenticate the input or write server outcomes.
+
+## Optional suggestion reply identities
+
+**Confirmed in Android 2.26.43.72.** [8RN.ABJ](apk/2.26.43.72-suggestion-iq/parse.txt)
+11ea–11fc and 130e–1320 call [8B8.A07](apk/2.26.43.72-suggestion-iq/field-A07.txt)
+and [A0B](apk/2.26.43.72-suggestion-iq/field-A0B.txt) on approval and
+rejection. A07 requires the creator and group before it calls
+[A00](apk/2.26.43.72-suggestion-identity/creator-phone.txt) for optional
+`creator_pn`. A0B reads `creator_username`.
+
+At 132a and 136c, rejection and cancellation also use
+[A01](apk/2.26.43.72-suggestion-iq/field-A01.txt), which tries
+[both](apk/2.26.43.72-suggestion-identity/both.txt),
+[phone alone](apk/2.26.43.72-suggestion-identity/phone-only.txt) or
+[username alone](apk/2.26.43.72-suggestion-identity/username-only.txt).
+[A0N](apk/2.26.43.72-suggestion-identity/phone.txt) reads `phone_number`
+as UserJid. [A0O](apk/2.26.43.72-suggestion-identity/username.txt) and A0B
+pass bounds 3 and 35 to [8B6.A0J](apk/2.26.43.72-suggestion-identity/read.txt).
+At 0124–0188 the reader uses Java String.length, counting UTF-16 code units.
+
+**Inferred Rust mapping.** In `--bulk-preview` IQ mode, JSON
+`updates.identities` maps zero-based indices in `targets` to private fields.
+The decoder matches the required group and creator before reading optional
+attributes. Identical keys consume target indices in order. Missing or
+invalid optional fields are omitted independently. Rows without usable
+fields have no entry. Synthetic results return an empty map. These values
+never change contact records, recipient selection or the saved account.
+
+**Offline tested.** Reordered creators, repeated cancellation targets,
+phone-only and username-only records, missing required creator, wrong JID
+kind, UTF-16 lengths 2, 3, 35 and 36, and debug redaction.
+
+**Unknown.** Live presence and native logging of malformed optional fields.

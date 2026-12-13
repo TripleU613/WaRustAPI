@@ -1,0 +1,86 @@
+{
+  "both": {
+    "class": "LX/8SB;",
+    "file": "both.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "ABJ",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/groups/suggestions/bulk/reply.rs"
+    ]
+  },
+  "creator-phone": {
+    "class": "LX/8B8;",
+    "file": "creator-phone.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A00",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/groups/suggestions/bulk/reply.rs"
+    ]
+  },
+  "phone": {
+    "class": "LX/8B8;",
+    "file": "phone.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0N",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/groups/suggestions/bulk/reply.rs"
+    ]
+  },
+  "phone-only": {
+    "class": "LX/8SC;",
+    "file": "phone-only.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "ABJ",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/groups/suggestions/bulk/reply.rs"
+    ]
+  },
+  "read": {
+    "class": "LX/8B6;",
+    "file": "read.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0J",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/groups/suggestions/bulk/reply.rs"
+    ]
+  },
+  "username": {
+    "class": "LX/8B8;",
+    "file": "username.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0O",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/groups/suggestions/bulk/reply.rs"
+    ]
+  },
+  "username-only": {
+    "class": "LX/8SD;",
+    "file": "username-only.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "ABJ",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/groups/suggestions/bulk/reply.rs"
+    ]
+  }
+}

@@ -1,3 +1,5 @@
+**Suggestion reply identity fields (2026-12-13, offline).** Bulk preview JSON exposes optional phone and username attributes by matched target index. Plain output and debug traces omit them. [Evidence](docs/protocol/groups.md#optional-suggestion-reply-identities)
+
 **Suggestion action IQ results (2026-12-13, offline).** Bulk previews accept a binary IQ payload and expected ID. Recognized per-group errors feed the pending and final UI states. [Evidence and correlation limits](docs/protocol/groups.md#binary-suggestion-action-results)
 
 **Suggestion action results (2026-12-13, offline).** Bulk previews accept a simulated whole-job failure or group-level errors. JSON reports pending and final row states by group. [Evidence and limits](docs/protocol/groups.md#bulk-suggestion-results)
