@@ -16,6 +16,25 @@ fn base_id(raw: &str) -> &str {
     }
 }
 
+// Android 2.26.43.72 A8u.A01 -> 0Ws.A0H/A0G compares user identities
+// in the LID namespace. Both endpoints are known here, so check the exact
+// authenticated pair without scanning unrelated checkpoints.
+fn same_author(tx: &WriteTx<'_>, saved: &Jid, quoted: &Jid) -> Result<bool> {
+    use crate::model::jid::Server;
+    let saved = saved.to_non_ad();
+    let quoted = quoted.to_non_ad();
+    if saved == quoted {
+        return Ok(true);
+    }
+    let (lid, phone) = match (&saved.server, &quoted.server) {
+        (Server::Lid, Server::User) => (saved, quoted),
+        (Server::User, Server::Lid) => (quoted, saved),
+        _ => return Ok(false),
+    };
+    let key = format!("authenticated-lid:{lid}");
+    Ok(tx.get_json::<Jid>(Table::Checkpoints, key.as_bytes(), 1)? == Some(phone))
+}
+
 pub(super) fn original_event(
     tx: &WriteTx<'_>,
     original: &StatusReference,
@@ -52,7 +71,7 @@ pub(super) fn original_event(
     if node.description != "message"
         || node.get_attr("id").and_then(|v| v.as_text()) != Some(id)
         || chat.to_string() != "status@broadcast"
-        || sender.to_non_ad() != expected.to_non_ad()
+        || !same_author(tx, &sender, &expected)?
     {
         return Ok(None);
     }
@@ -123,6 +142,28 @@ mod tests {
                     &node().attr("from", "2@lid").attr("id", "other"),
                     &payload,
                 )?;
+                let phone = Jid::parse("15555550100@s.whatsapp.net").unwrap();
+                let lid = Jid::parse("2@lid").unwrap();
+                let alias = |id: &str| node().attr("from", lid.clone()).attr("id", id.to_owned());
+                tx.put_json(
+                    Table::Checkpoints,
+                    format!("lid-for:{phone}").as_bytes(),
+                    1,
+                    &lid,
+                )?;
+                publish(tx, b"contact", &alias("contact"), &payload)?;
+                let mapping = b"authenticated-lid:2@lid";
+                tx.put_json(
+                    Table::Checkpoints,
+                    mapping,
+                    1,
+                    &Jid::parse("15555550101@s.whatsapp.net").unwrap(),
+                )?;
+                publish(tx, b"mismatch", &alias("mismatch"), &payload)?;
+                tx.put_json(Table::Checkpoints, mapping, 1, &phone)?;
+                assert!(same_author(tx, &lid.with_device(3), &phone)?);
+                assert!(!same_author(tx, &lid, &Jid::parse("3@lid").unwrap())?);
+                publish(tx, b"matched", &alias("matched"), &payload)?;
                 tx.put_json(
                     Table::Checkpoints,
                     key,
@@ -136,7 +177,7 @@ mod tests {
         let batch = open(false)
             .read_events(&ConsumerId::new("test").unwrap(), EventCursor::START, 10)
             .unwrap();
-        assert_eq!(batch.events.len(), 4);
+        assert_eq!(batch.events.len(), 7);
         for (index, event) in batch.events.iter().enumerate().skip(1) {
             let SyncEvent::NewMessage(m) = &event.event else {
                 panic!()
@@ -145,7 +186,7 @@ mod tests {
             assert_eq!(answer.original.id.as_str(), raw);
             assert_eq!(
                 answer.original_event_id,
-                (index == 1).then_some(batch.events[0].event_id)
+                matches!(index, 1 | 5).then_some(batch.events[0].event_id)
             );
         }
     }

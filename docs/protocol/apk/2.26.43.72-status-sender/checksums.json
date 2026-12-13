@@ -1,0 +1,30 @@
+{
+  "inventory.json": {
+    "bytes": 2741,
+    "sha256": "362fcbfe5a062331bf8c4ee4c0eb6b616ee57b7a34d020c1a8b631aa9740a13a"
+  },
+  "lookup.txt": {
+    "bytes": 3996,
+    "sha256": "0d0addd3ced8c6e2c7ef18f2707cd83747401750c6cd7d4d9549f2cdb7b6e2c8"
+  },
+  "manifest.json": {
+    "bytes": 1000,
+    "sha256": "af9eafff8b7060c2d4513d4adb98ec0d35c98c8b86dcf2b4ab47a31ae8fd25ef"
+  },
+  "phone.txt": {
+    "bytes": 1241,
+    "sha256": "55337654d6e2ea5f9d84795a0bb71f7b1a27d0b468d132f8e489c7659fb15a76"
+  },
+  "targets.json": {
+    "bytes": 990,
+    "sha256": "79894ae47f1fd720e33b01b95b80a17b035a1801ad9bfb00365a0a78c083e792"
+  },
+  "tokens.json": {
+    "bytes": 23020,
+    "sha256": "eb23b56ce46354e68e6c09f38d69e568e8c3a7c012bc02450e15454531cb002a"
+  },
+  "user.txt": {
+    "bytes": 1603,
+    "sha256": "393baa21233338465ef251ae17023219eec6602efbbf39d83bba318b5fda9b0b"
+  }
+}

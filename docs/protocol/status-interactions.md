@@ -124,6 +124,24 @@ route for the status chat, ID and same user after removing device IDs.
 This link does not open the status or send receipts. It does not guarantee
 later availability. Existing events are unchanged.
 
-**Unknown.** Live behavior, full local presentation and the mapping of
-[A8u.A01](apk/2.26.43.72-status-quote-lookup/sender.txt) aliases to local
-accounts. Own statuses and cross-namespace matches remain unlinked.
+### Status sender aliases
+
+**Confirmed, Android 2.26.43.72.** [A8u.A01](apk/2.26.43.72-status-quote-lookup/sender.txt)
+calls [0Ws.A0H](apk/2.26.43.72-status-sender/user.txt) at 0042. That method
+returns an existing LID directly and routes phone JIDs through
+[0Ws.A0G](apk/2.26.43.72-status-sender/phone.txt). The latter checks the
+[0Ws.A0E repository result](apk/2.26.43.72-status-sender/lookup.txt) for
+a LID before returning it. This branch can therefore resolve two different
+address forms to the same status author.
+
+**Inferred Rust mapping, offline.** When the saved author and quote use
+different namespaces, the lookup checks the exact LID against the phone
+association saved by the authenticated direct inbox. This uses one keyed
+read. Contact hints and matching numeric parts alone cannot establish a link.
+The journal retains the original sender representation. Regression coverage
+includes both directions, device removal, an unrelated phone, a contact-only
+alias and reopening the journal.
+
+**Unknown.** Live behavior, native cache invalidation after number changes,
+fallback settings and full local presentation. The saved association is
+historical evidence. Own statuses remain unlinked.

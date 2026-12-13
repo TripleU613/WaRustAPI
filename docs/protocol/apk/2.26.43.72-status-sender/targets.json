@@ -1,0 +1,38 @@
+{
+  "lookup": {
+    "class": "LX/0Ws;",
+    "file": "lookup.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0E",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/status_quote/lookup.rs"
+    ]
+  },
+  "phone": {
+    "class": "LX/0Ws;",
+    "file": "phone.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0G",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/status_quote/lookup.rs"
+    ]
+  },
+  "user": {
+    "class": "LX/0Ws;",
+    "file": "user.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0H",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/status_quote/lookup.rs"
+    ]
+  }
+}

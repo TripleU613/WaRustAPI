@@ -1,3 +1,5 @@
+**Status sender aliases (2026-12-13, offline).** Saved status links recognize an authenticated phone and LID pair in either direction. [APK trace and limits](docs/protocol/status-interactions.md#status-sender-aliases).
+
 **Saved status matches (2026-12-13, offline).** Quoted answers can link to an incoming status already in the journal. The lookup checks the original sender and preserves the complete multipart ID. [Evidence and limits](docs/protocol/status-interactions.md#saved-status-lookup).
 
 **Quoted status ownership (2026-12-13, offline).** Incoming events and own copies resolve property 36225 in the journal transaction. Zero selects the alternate target-based interpretation. [Evidence and limits](docs/protocol/status-interactions.md#quoted-status-ownership-setting).
