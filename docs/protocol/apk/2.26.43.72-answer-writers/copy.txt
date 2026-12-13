@@ -1,0 +1,20 @@
+# APK-derived structural disassembly: LX/Dx8;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method AHO(LLLJ) flags=0x1041 registers=8
+  # full signature: LX/Dx8;->AHO(LX/18U;LX/1dW;J)LX/18U;
+  0000..0004 op=1f check-cast v4, LX/DwZ;
+  0004..000a op=71 invoke-static {v4, v5}, LX/00l;->A0A(Ljava/lang/Object;Ljava/lang/Object;)V
+  000a..000e op=22 new-instance v2, LX/DwZ;
+  000e..0014 op=70 invoke-direct {v2, v5, v6, v7}, LX/DwZ;-><init>(LX/1dW;J)V
+  0014..0018 op=53 iget-wide v0, v4, LX/1eq;->A02:J
+  0018..001c op=5a iput-wide v0, v2, LX/1eq;->A02:J
+  001c..0020 op=54 iget-object v0, v4, LX/DwZ;->A00:Ljava/lang/String;
+  0020..0024 op=5b iput-object v0, v2, LX/DwZ;->A00:Ljava/lang/String;
+  0024..0028 op=55 iget-boolean v0, v4, LX/DwZ;->A01:Z
+  0028..002c op=5c iput-boolean v0, v2, LX/DwZ;->A01:Z
+  002c..002e op=11 return-object v2
+  # exception table: 0 try range(s)
+.end method

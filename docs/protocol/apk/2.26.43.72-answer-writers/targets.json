@@ -1,0 +1,86 @@
+{
+  "answer": {
+    "class": "LX/Dje;",
+    "file": "answer.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "AET",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/reactions.rs"
+    ]
+  },
+  "attach": {
+    "class": "LX/DWP;",
+    "file": "attach.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0k",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/reactions.rs"
+    ]
+  },
+  "copy": {
+    "class": "LX/Dx8;",
+    "file": "copy.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "AHO",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/reactions.rs"
+    ]
+  },
+  "newsletter": {
+    "class": "LX/7Og;",
+    "file": "newsletter.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A00",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/reactions.rs"
+    ]
+  },
+  "response": {
+    "class": "LX/Djd;",
+    "file": "response.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "AET",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/reactions.rs"
+    ]
+  },
+  "text": {
+    "class": "LX/DVU;",
+    "file": "text.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A00",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/reactions.rs"
+    ]
+  },
+  "writer": {
+    "class": "LX/FWq;",
+    "file": "writer.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "AEW",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/reactions.rs"
+    ]
+  }
+}

@@ -133,3 +133,43 @@ replies after reopening, nested wrappers, spoilers, expiry and view-once.
 
 **Unknown.** Live eligibility, exact native handling of malformed nested
 messages and display of media-only prompts. No outbound pair writer.
+
+## Answer writers and newsletter responses
+
+**Confirmed, Android 2.26.43.72 static.** A search for writes to DiW
+fields 105 and 107 finds [DWP.A0k](apk/2.26.43.72-answer-writers/attach.txt)
+and [Djd.AET](apk/2.26.43.72-answer-writers/response.txt) respectively.
+[FWq.AEW](apk/2.26.43.72-answer-writers/writer.txt) 0010–001c rejects
+empty text. At 0074–00aa it delegates the key to Ele.A02, sets DbH.key,
+calls [DVU.A00](apk/2.26.43.72-answer-writers/text.txt) for DbH.text
+and attaches field 105. [Dje.AET](apk/2.26.43.72-answer-writers/answer.txt)
+00b2–00ec writes the same pair via EfE.A01. See the
+[resolved key setters](status-interactions.md#sticker-interaction-writer).
+
+Djd.AET 003a–0068 checks DwZ.A01. True creates a fresh DbH builder
+and supplies only text to field 105. False takes the DbD path, sets
+the resolved key at 00ea, text at 011c and field 107 at 013a.
+[Dx8.AHO](apk/2.26.43.72-answer-writers/copy.txt) preserves the flag.
+The other write to DwZ.A01 occurs in [7Og.A00](apk/2.26.43.72-answer-writers/newsletter.txt)
+017c–0182 inside the newsletter status response job. At 00b2–00e6
+that reader checks field 105 and [nonzero Java length](apk/2.26.43.72-video-links/length.txt).
+At 0152–015a it copies the parent server ID from the job to 1eq.A02.
+The 8Q8 constructor receives a separate string at 015e. It does not need DbH.key to extract the answer text.
+
+The ordinary [EJl.A00 reader](apk/2.26.43.72-question-answers/EJl-A00-question.txt)
+002a–0042 substitutes a default key if absent. That key lacks the ID
+and remote required by [EG0.A00](apk/2.26.43.72-question-answers/EG0-A00-question.txt).
+This explains why the keyless form stays outside the ordinary inbox.
+
+**Inferred Rust mapping.** AnswerTarget selects the three content shapes
+explicitly. The caller supplies already resolved identities for keyed
+answers. The newsletter reader only extracts private text. Its local
+65536-byte bound and single-root rule allow optional message context
+and reject mixed or repeated roots. No author or parent is inferred.
+
+**Verified offline.** The question answer tests check literal bytes,
+whitespace, Unicode, both directions, participant preservation, malformed
+and oversized input, and rejection of keyless answers in direct and group
+inboxes. **Unknown.** Runtime writer selection, the optional outer context
+branch at FWq.AEW 00aa–00cc, live delivery and newsletter job integration
+remain outside the tested content path.

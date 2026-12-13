@@ -1988,6 +1988,27 @@
       "description": "Delete the exact local row and return whether it existed. Journal events are independent."
     },
     {
+      "symbol": "whatsapp_api::transport::reactions::AnswerTarget",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Status and Question each take a resolved MessageKey and optional participant user JID. Newsletter uses external parent context and carries no embedded key."
+    },
+    {
+      "symbol": "whatsapp_api::transport::reactions::answer_payload",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Encode nonempty answer text offline for an AnswerTarget. Status and Newsletter use field 105, Question uses 107. Whitespace is significant. Maximum 65536 encoded bytes. No upload, fetch or send."
+    },
+    {
+      "symbol": "whatsapp_api::transport::reactions::newsletter_answer_text",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Read nonempty private text from one field 105 with optional field 35 in a newsletter job payload up to 65536 bytes. Return None for invalid or ambiguous input. Supplies no parent or author and never changes the ordinary inbox."
+    },
+    {
       "symbol": "whatsapp_api::transport::reactions::status_sticker_payload",
       "x-cli": null,
       "x-transport": ["library"],

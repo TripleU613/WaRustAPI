@@ -83,6 +83,113 @@ fn invalid(reason: &'static str) -> Error {
     Error::invalid("reaction", reason)
 }
 
+fn resolved_key(
+    target: &crate::model::message::MessageKey,
+    participant: Option<&Jid>,
+) -> Result<Key> {
+    use crate::model::ids::ChatId;
+    let remote = target.chat.jid();
+    if remote.is_ad()
+        || remote.user.is_empty()
+        || ChatId::from_jid(remote).ok().as_ref() != Some(&target.chat)
+    {
+        return Err(invalid("invalid interaction target chat"));
+    }
+    if participant.is_some_and(|j| {
+        !j.is_user_like() || j.is_ad() || Jid::parse(&j.to_string()).as_ref().ok() != Some(j)
+    }) {
+        return Err(invalid("invalid interaction target participant"));
+    }
+    // EfE.A01 0068..00c6, DWO setters and DiT.dynamicMethod.
+    let key = Key {
+        remote_jid: Some(remote.to_string()),
+        from_me: Some(target.direction == Direction::Outgoing),
+        id: Some(target.id.as_str().to_owned()),
+        participant: participant.map(ToString::to_string),
+    };
+    if key_failure(&key).is_some() {
+        return Err(invalid("invalid interaction target key"));
+    }
+    Ok(key)
+}
+
+/// Android 2.26.43.72 writer selection. The caller resolves the chat and
+/// optional participant before encoding, as for status sticker interactions.
+pub enum AnswerTarget<'a> {
+    /// FWq.AEW and Dje.AET, keyed status answer.
+    Status(&'a crate::model::message::MessageKey, Option<&'a Jid>),
+    /// Djd.AET, ordinary keyed response.
+    Question(&'a crate::model::message::MessageKey, Option<&'a Jid>),
+    /// Djd.AET with DwZ.A01 set. Parent comes from the newsletter job.
+    Newsletter,
+}
+
+impl std::fmt::Debug for AnswerTarget<'_> {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str("AnswerTarget([redacted])")
+    }
+}
+
+// DiW.dynamicMethod and DbH/DbD.dynamicMethod. Both use the same two
+// fields, but Djd.AET 003a..0068 deliberately omits the newsletter key.
+#[derive(prost::Message)]
+struct AnswerEnvelope {
+    #[prost(message, optional, tag = "105")]
+    status: Option<AnswerBody>,
+    #[prost(message, optional, tag = "107")]
+    response: Option<AnswerBody>,
+}
+#[derive(prost::Message)]
+struct AnswerBody {
+    #[prost(message, optional, tag = "1")]
+    key: Option<Key>,
+    #[prost(string, tag = "2")]
+    text: String,
+}
+
+/// Encode private answer bytes offline without fetching a parent or sending.
+/// Whitespace counts as text. Empty text and oversized envelopes fail.
+pub fn answer_payload(target: AnswerTarget<'_>, text: &str) -> Result<Vec<u8>> {
+    // FWq.AEW 0010..001c and Djd.AET 0018..003a test Java length.
+    if text.is_empty() || text.len() > 65536 {
+        return Err(invalid("invalid question answer length"));
+    }
+    let key = match target {
+        AnswerTarget::Status(t, p) | AnswerTarget::Question(t, p) => Some(resolved_key(t, p)?),
+        AnswerTarget::Newsletter => None,
+    };
+    let body = AnswerBody {
+        key,
+        text: text.into(),
+    };
+    let mut env = AnswerEnvelope::default();
+    if matches!(target, AnswerTarget::Question(..)) {
+        env.response = Some(body);
+    } else {
+        env.status = Some(body);
+    }
+    if env.encoded_len() > 65536 {
+        return Err(invalid("question answer exceeds journal limit"));
+    }
+    Ok(env.encode_to_vec())
+}
+
+/// Extract private response text from a newsletter job's message bytes.
+/// No claim about the parent, author or authenticity. Do not use this to
+/// admit ordinary inbox messages, which require a valid embedded key.
+pub fn newsletter_answer_text(payload: &[u8]) -> Option<String> {
+    // 7Og.A00 00b2..00e6 checks DiW.105 presence and Java text length.
+    // Reject repeated/mixed roots locally. Field 35 is message context.
+    if !matches!(
+        crate::signal::payload_fields(payload).ok()?.as_slice(),
+        [105] | [35, 105] | [105, 35]
+    ) {
+        return None;
+    }
+    let text = AnswerEnvelope::decode(payload).ok()?.status?.text;
+    (!text.is_empty()).then_some(text)
+}
+
 /// Encode an Android sticker interaction offline, using an already resolved
 /// target chat, direction and optional participant. The participant is a
 /// user JID selected by the caller, independent of the target's device.
@@ -93,23 +200,11 @@ pub fn status_sticker_payload(
     sticker_key: &str,
     kind: crate::model::status_notification::StickerInteractionKind,
 ) -> Result<Vec<u8>> {
-    use crate::model::{ids::ChatId, status_notification::StickerInteractionKind};
+    use crate::model::status_notification::StickerInteractionKind;
     // Android 2.26.43.72 FWs.AEW 000c..0020 checks String.length.
     // Bound the input before copying, then check the entire journal payload.
     if sticker_key.is_empty() || sticker_key.len() > 65536 {
         return Err(invalid("invalid status sticker identifier length"));
-    }
-    let remote = target.chat.jid();
-    if remote.is_ad()
-        || remote.user.is_empty()
-        || ChatId::from_jid(remote).ok().as_ref() != Some(&target.chat)
-    {
-        return Err(invalid("invalid sticker target chat"));
-    }
-    if participant.is_some_and(|j| {
-        !j.is_user_like() || j.is_ad() || Jid::parse(&j.to_string()).as_ref().ok() != Some(j)
-    }) {
-        return Err(invalid("invalid sticker target participant"));
     }
     // DiW.110 -> DdS.dynamicMethod fields 1..3. Both false and UNKNOWN
     // are written explicitly by DWO.A07 and FWs.AEW 00c6..00fa.
@@ -127,16 +222,7 @@ pub fn status_sticker_payload(
         #[prost(message, optional, tag = "110")]
         interaction: Option<Interaction>,
     }
-    // EfE.A01 0068..00c6, DWO setters and DiT.dynamicMethod.
-    let key = Key {
-        remote_jid: Some(remote.to_string()),
-        from_me: Some(target.direction == Direction::Outgoing),
-        id: Some(target.id.as_str().to_owned()),
-        participant: participant.map(ToString::to_string),
-    };
-    if key_failure(&key).is_some() {
-        return Err(invalid("invalid sticker target key"));
-    }
+    let key = resolved_key(target, participant)?;
     let status = Status {
         interaction: Some(Interaction {
             target: Some(key),

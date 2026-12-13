@@ -1,0 +1,64 @@
+# APK-derived structural disassembly: LX/FWq;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method AEW(VLL) flags=0x1041 registers=11
+  # full signature: LX/FWq;->AEW(LX/2IV;LX/Emw;)V
+  0000..0004 op=1f check-cast v9, LX/Dzi;
+  0004..0006 op=12 const/4 v4, #0x0
+  0006..000c op=71 invoke-static {v9, v4}, LX/00l;->A09(Ljava/lang/Object;I)V
+  000c..0010 op=54 iget-object v7, v9, LX/Dzi;->A00:Ljava/lang/String;
+  0010..0016 op=6e invoke-virtual {v7}, Ljava/lang/String;->length()I
+  0016..0018 op=0a move-result v0
+  0018..001c op=38 if-eqz v0, +0x5b
+  001c..0020 op=54 iget-object v6, v10, LX/Emw;->A00:LX/DWP;
+  0020..0024 op=54 iget-object v0, v6, Lcom/google/protobuf/GeneratedMessageLite$Builder;->instance:Lcom/google/protobuf/GeneratedMessageLite;
+  0024..0028 op=1f check-cast v0, LX/DiW;
+  0028..002c op=54 iget-object v0, v0, LX/DiW;->statusQuestionAnswerMessage_:LX/DbH;
+  002c..0030 op=39 if-nez v0, +0x4
+  0030..0034 op=62 sget-object v0, LX/DbH;->DEFAULT_INSTANCE:LX/DbH;
+  0034..003a op=6e invoke-virtual {v0}, Lcom/google/protobuf/GeneratedMessageLite;->toBuilder()Lcom/google/protobuf/GeneratedMessageLite$Builder;
+  003a..003c op=0c move-result-object v5
+  003c..0040 op=1f check-cast v5, LX/DVU;
+  0040..0044 op=54 iget-object v0, v5, Lcom/google/protobuf/GeneratedMessageLite$Builder;->instance:Lcom/google/protobuf/GeneratedMessageLite;
+  0044..0048 op=1f check-cast v0, LX/DbH;
+  0048..004c op=54 iget-object v0, v0, LX/DbH;->key_:LX/DiT;
+  004c..0050 op=39 if-nez v0, +0x4
+  0050..0054 op=62 sget-object v0, LX/DiT;->DEFAULT_INSTANCE:LX/DiT;
+  0054..005a op=71 invoke-static {v0}, LX/DBc;->A0y(Lcom/google/protobuf/GeneratedMessageLite;)LX/DWO;
+  005a..005c op=0c move-result-object v3
+  005c..0060 op=54 iget-object v0, v8, LX/FWq;->A00:LX/05a;
+  0060..0066 op=71 invoke-static {v0}, LX/05a;->A03(LX/05a;)Ljava/lang/Object;
+  0066..0068 op=0c move-result-object v2
+  0068..006c op=1f check-cast v2, LX/Ele;
+  006c..0070 op=54 iget-object v1, v9, LX/2IV;->A08:LX/Dwc;
+  0070..0074 op=55 iget-boolean v0, v10, LX/Emw;->A05:Z
+  0074..007a op=6e invoke-virtual {v2, v1, v3, v0, v4}, LX/Ele;->A02(LX/Dwc;LX/DWO;ZZ)LX/DiT;
+  007a..007c op=0c move-result-object v0
+  007c..0082 op=71 invoke-static {v5}, LX/8t1;->A0Z(Lcom/google/protobuf/GeneratedMessageLite$Builder;)Lcom/google/protobuf/GeneratedMessageLite;
+  0082..0084 op=0c move-result-object v1
+  0084..0088 op=1f check-cast v1, LX/DbH;
+  0088..008e op=6e invoke-virtual {v0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+  008e..0092 op=5b iput-object v0, v1, LX/DbH;->key_:LX/DiT;
+  0092..0096 op=52 iget v0, v1, LX/DbH;->bitField0_:I
+  0096..009a op=de or-int/lit8 v0, v0, #0x1
+  009a..009e op=59 iput v0, v1, LX/DbH;->bitField0_:I
+  009e..00a4 op=6e invoke-virtual {v5, v7}, LX/DVU;->A00(Ljava/lang/String;)V
+  00a4..00aa op=6e invoke-virtual {v6, v5}, LX/DWP;->A0k(LX/DVU;)V
+  00aa..00ae op=54 iget-object v2, v9, LX/Dzi;->A01:[B
+  00ae..00b2 op=38 if-eqz v2, +0xf
+  00b2..00b6 op=55 iget-boolean v0, v10, LX/Emw;->A03:Z
+  00b6..00ba op=39 if-nez v0, +0xb
+  00ba..00be op=54 iget-object v1, v10, LX/Emw;->A01:LX/DWJ;
+  00be..00c4 op=71 invoke-static {v2, v4}, LX/DBc;->A09([BI)Lcom/google/protobuf/ByteString;
+  00c4..00c6 op=0c move-result-object v0
+  00c6..00cc op=6e invoke-virtual {v1, v0}, LX/DWJ;->A02(Lcom/google/protobuf/ByteString;)V
+  00cc..00ce op=0e return-void
+  00ce..00d0 op=12 const/4 v1, #0x0
+  00d0..00d4 op=13 const/16 v0, #0x69
+  00d4..00da op=71 invoke-static {v1, v0}, LX/EDZ;->A06(Ljava/lang/String;I)LX/EDZ;
+  00da..00dc op=0c move-result-object v0
+  00dc..00de op=27 throw v0
+  # exception table: 0 try range(s)
+.end method

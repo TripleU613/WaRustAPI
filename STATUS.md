@@ -1,3 +1,5 @@
+**Question answer formats (2026-12-13, offline).** [Answer writers](docs/protocol/questions.md#answer-writers-and-newsletter-responses) distinguish keyed status answers, regular responses and newsletter answers with an external parent. The newsletter reader is separate from the inbox.
+
 **Status sticker interaction writer (2026-12-13, offline).** The [library encoder](docs/protocol/status-interactions.md#sticker-interaction-writer) writes explicit direction and type, including false and unknown. Address selection and live delivery remain open.
 
 **Status preview upload fields (2026-12-13, offline).** The [private image encoder](docs/protocol/status-previews.md#private-image-encoding) accepts existing thumbnail and favicon upload data independently. It does not perform uploads or post statuses.

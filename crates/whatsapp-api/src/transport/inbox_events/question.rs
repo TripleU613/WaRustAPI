@@ -217,6 +217,97 @@ mod tests {
         .encode_to_vec()
     }
     #[test]
+    fn question_answer_writer_preserves_routes_and_direction() {
+        use crate::transport::reactions::{AnswerTarget, answer_payload, newsletter_answer_text};
+        let mut key = MessageKey {
+            chat: ChatId::from_jid(&Jid::parse("1@lid").unwrap()).unwrap(),
+            sender: None,
+            direction: Direction::Incoming,
+            id: MessageId::new("Q").unwrap(),
+        };
+        let target = AnswerTarget::Question(&key, None);
+        assert_eq!(format!("{target:?}"), "AnswerTarget([redacted])");
+        let raw = answer_payload(target, " ").unwrap();
+        assert_eq!(
+            raw,
+            b"\xda\x06\x11\x0a\x0c\x0a\x051@lid\x10\x00\x1a\x01Q\x12\x01 "
+        );
+        assert!(newsletter_answer_text(&raw).is_none());
+        let SyncEvent::NewMessage(m) = event(b"fixture", &node(), &raw) else {
+            panic!()
+        };
+        let MessageContent::QuestionResponse(a) = m.content else {
+            panic!()
+        };
+        assert_eq!(a.target.direction, Direction::Outgoing);
+        assert_eq!(a.target.chat, m.key.chat);
+        key.chat = ChatId::from_jid(&Jid::parse("status@broadcast").unwrap()).unwrap();
+        let author = Jid::parse("2@lid").unwrap();
+        for direction in [Direction::Outgoing, Direction::Incoming] {
+            key.direction = direction;
+            let bytes = answer_payload(AnswerTarget::Status(&key, Some(&author)), "🎉").unwrap();
+            assert_eq!(&bytes[..2], &[0xca, 6]);
+            assert_eq!(newsletter_answer_text(&bytes).as_deref(), Some("🎉"));
+            let (MessageContent::StatusQuestionAnswer(a), None) = decode(
+                b"fixture",
+                &group_node(),
+                &bytes,
+                &[105],
+                &[],
+                Direction::Outgoing,
+            )
+            .unwrap() else {
+                panic!()
+            };
+            assert_eq!(a.target, key);
+            assert_eq!(a.participant.as_deref(), Some("2@lid"));
+            assert_eq!(a.body, "🎉");
+        }
+        assert!(
+            answer_payload(
+                AnswerTarget::Status(&key, Some(&author.with_device(1))),
+                "X"
+            )
+            .is_err()
+        );
+    }
+
+    #[test]
+    fn question_newsletter_answer_stays_out_of_ordinary_inbox() {
+        use crate::transport::reactions::{
+            AnswerTarget::Newsletter, answer_payload, newsletter_answer_text,
+        };
+        let raw = answer_payload(Newsletter, " ").unwrap();
+        assert_eq!(raw, b"\xca\x06\x03\x12\x01 ");
+        assert_eq!(newsletter_answer_text(&raw).as_deref(), Some(" "));
+        let context = &[0x9a, 2, 0][..];
+        assert_eq!(
+            newsletter_answer_text(&[context, &raw].concat()).as_deref(),
+            Some(" ")
+        );
+        for n in [node(), group_node()] {
+            assert!(matches!(
+                event(b"fixture", &n, &raw),
+                SyncEvent::UnsupportedMessage(_)
+            ));
+        }
+        for invalid in [
+            raw.repeat(2),
+            [&raw[..], b"\x0a\x01X"].concat(),
+            raw[..5].to_vec(),
+            b"\xca\x06\x02\x12\x00".to_vec(),
+        ] {
+            assert!(newsletter_answer_text(&invalid).is_none());
+        }
+        assert!(answer_payload(Newsletter, "").is_err());
+        let max = "a".repeat(65527);
+        let bytes = answer_payload(Newsletter, &max).unwrap();
+        assert_eq!(bytes.len(), 65536);
+        assert_eq!(newsletter_answer_text(&bytes).as_ref(), Some(&max));
+        assert!(answer_payload(Newsletter, &(max + "a")).is_err());
+    }
+
+    #[test]
     fn status_interaction_writer_direction_and_presence() {
         use crate::{
             model::status_notification::StickerInteractionKind::*,
