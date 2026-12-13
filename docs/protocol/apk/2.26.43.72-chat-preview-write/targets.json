@@ -1,0 +1,79 @@
+{
+  "chat-read-last": {
+    "class": "LX/0i4;",
+    "file": "chat-read-last.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0B",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/preview.rs"
+    ]
+  },
+  "chat-read-sort": {
+    "class": "LX/0i4;",
+    "file": "chat-read-sort.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0C",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/preview.rs"
+    ]
+  },
+  "chat-read-time": {
+    "class": "LX/0i4;",
+    "file": "chat-read-time.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0F",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/preview.rs"
+    ]
+  },
+  "chat-write": {
+    "class": "LX/0at;",
+    "file": "chat-write.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0b",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/preview.rs"
+    ]
+  },
+  "chat-write-last": {
+    "class": "LX/0i4;",
+    "file": "chat-write-last.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0X",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/preview.rs"
+    ]
+  },
+  "chat-write-sort": {
+    "class": "LX/0i4;",
+    "file": "chat-write-sort.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0Y",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/preview.rs"
+    ]
+  },
+  "chat-write-time": {
+    "class": "LX/0i4;",
+    "file": "chat-write-time.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0e",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/preview.rs"
+    ]
+  }
+}

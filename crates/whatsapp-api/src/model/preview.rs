@@ -43,6 +43,62 @@ pub struct PreviewPointer {
     pub sort: i64,
 }
 
+/// Six chat columns written together by Android 2.26.43.72 0at.A0b.
+#[derive(Clone, Copy, PartialEq, Eq)]
+pub struct ChatPreview {
+    /// display_message_row_id and display_message_sort_id.
+    pub display: PreviewPointer,
+    /// last_message_row_id and last_message_sort_id.
+    pub last: PreviewPointer,
+    /// last_sticker_annotation_sort_id.
+    pub last_sticker_annotation_sort_id: i64,
+    /// sort_timestamp.
+    pub sort_timestamp: i64,
+}
+
+impl std::fmt::Debug for ChatPreview {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str("ChatPreview([redacted])")
+    }
+}
+
+impl ChatPreview {
+    /// Apply the Hidden updates from acknowledge_with_preview to the prior
+    /// chat snapshot. Supply the loaded message timestamp and view mode, or
+    /// None for a failed load. Returns the full write, or None for no match.
+    pub fn hidden_write(
+        mut self,
+        updates: [Option<PreviewPointer>; 2],
+        load: impl FnOnce(i64) -> Option<(i64, Option<i32>)>,
+    ) -> Option<Self> {
+        let [display, last] = updates;
+        // Ecv.A00 00d0..00ee loads the shared replacement once, except sentinel 1.
+        let pointer = display.or(last)?;
+        let loaded = if pointer.id == 1 {
+            None
+        } else {
+            load(pointer.id)
+        };
+        // 0at.A0Z 0010..003e, 0i4.A0e. The timestamp precedes both slot guards.
+        if let Some((timestamp, _)) = loaded {
+            self.sort_timestamp = timestamp;
+        }
+        if let Some(row) = display {
+            self.display = row;
+        }
+        if let Some(row) = last {
+            self.last = row;
+            // 0at.A0Z 0052..0098 clamps only for the second slot, outside mode 9.
+            if !matches!(loaded, Some((_, Some(9)))) {
+                let limit = if row.id == 1 { i64::MIN } else { row.sort };
+                self.last_sticker_annotation_sort_id =
+                    self.last_sticker_annotation_sort_id.min(limit);
+            }
+        }
+        Some(self)
+    }
+}
+
 impl std::fmt::Debug for PreviewPointer {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         f.write_str("PreviewPointer([redacted])")
@@ -278,4 +334,65 @@ fn hidden_preview_filters_both_queries() {
             sort: i64::MIN
         }
     );
+}
+
+#[test]
+fn chat_hidden_write_tracks_load_and_slot_guards() {
+    let display = PreviewPointer { id: 42, sort: 101 };
+    let last = PreviewPointer { id: 41, sort: 100 };
+    let old = ChatPreview {
+        display,
+        last,
+        last_sticker_annotation_sort_id: 90,
+        sort_timestamp: 12345,
+    };
+    let row = PreviewPointer { id: 33, sort: 80 };
+    assert_eq!(old.hidden_write([None, None], |_| panic!()), None);
+    assert_eq!(
+        old.hidden_write([Some(row), None], |id| {
+            assert_eq!(id, 33);
+            Some((222, None))
+        }),
+        Some(ChatPreview {
+            display: row,
+            sort_timestamp: 222,
+            ..old
+        })
+    );
+    assert_eq!(
+        old.hidden_write([None, Some(row)], |_| None),
+        Some(ChatPreview {
+            last: row,
+            last_sticker_annotation_sort_id: 80,
+            ..old
+        })
+    );
+    assert_eq!(
+        old.hidden_write([None, Some(row)], |_| Some((222, Some(9)))),
+        Some(ChatPreview {
+            last: row,
+            sort_timestamp: 222,
+            ..old
+        })
+    );
+    let higher = PreviewPointer { id: 55, sort: 105 };
+    assert_eq!(
+        old.hidden_write([None, Some(higher)], |_| Some((333, None))),
+        Some(ChatPreview {
+            last: higher,
+            sort_timestamp: 333,
+            ..old
+        })
+    );
+    let empty = PreviewPointer { id: 1, sort: 77 };
+    assert_eq!(
+        old.hidden_write([Some(empty); 2], |_| panic!()),
+        Some(ChatPreview {
+            display: empty,
+            last: empty,
+            last_sticker_annotation_sort_id: i64::MIN,
+            ..old
+        })
+    );
+    assert_eq!(format!("{old:?}"), "ChatPreview([redacted])");
 }

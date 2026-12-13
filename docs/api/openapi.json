@@ -1757,6 +1757,13 @@
   },
   "x-library-capabilities": [
     {
+      "symbol": "whatsapp_api::model::preview::ChatPreview::hidden_write",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Project hidden poll option updates onto six Android chat columns. Supply both prior pointers, last_sticker_annotation_sort_id, sort_timestamp and a replacement message lookup. Returns no write if neither slot matched."
+    },
+    {
       "symbol": "whatsapp_api::model::preview::PreviewQuery::after_hide",
       "x-cli": null,
       "x-transport": ["library"],

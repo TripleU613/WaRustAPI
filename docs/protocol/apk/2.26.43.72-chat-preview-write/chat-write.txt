@@ -1,0 +1,54 @@
+# APK-derived structural disassembly: LX/0at;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A0b(ZL) flags=0x1 registers=6
+  # full signature: LX/0at;->A0b(LX/0i4;)Z
+  0000..0002 op=12 const/4 v0, #0x6
+  0002..0006 op=22 new-instance v3, Landroid/content/ContentValues;
+  0006..000c op=70 invoke-direct {v3, v0}, Landroid/content/ContentValues;-><init>(I)V
+  000c..000e op=1d monitor-enter
+  000e..0012 op=1a const-string v2, "display_message_row_id"
+  0012..0016 op=53 iget-wide v0, v5, LX/0i4;->A0a:J
+  0016..001c op=71 invoke-static {v0, v1}, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
+  001c..001e op=0c move-result-object v0
+  001e..0024 op=6e invoke-virtual {v3, v2, v0}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/Long;)V
+  0024..0028 op=1a const-string v2, "display_message_sort_id"
+  0028..002c op=53 iget-wide v0, v5, LX/0i4;->A0b:J
+  002c..0032 op=71 invoke-static {v0, v1}, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
+  0032..0034 op=0c move-result-object v0
+  0034..003a op=6e invoke-virtual {v3, v2, v0}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/Long;)V
+  003a..003e op=1a const-string v2, "last_message_row_id"
+  003e..0044 op=6e invoke-virtual {v5}, LX/0i4;->A0B()J
+  0044..0046 op=0b move-result-wide v0
+  0046..004c op=71 invoke-static {v0, v1}, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
+  004c..004e op=0c move-result-object v0
+  004e..0054 op=6e invoke-virtual {v3, v2, v0}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/Long;)V
+  0054..0058 op=1a const-string v2, "last_message_sort_id"
+  0058..005e op=6e invoke-virtual {v5}, LX/0i4;->A0C()J
+  005e..0060 op=0b move-result-wide v0
+  0060..0066 op=71 invoke-static {v0, v1}, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
+  0066..0068 op=0c move-result-object v0
+  0068..006e op=6e invoke-virtual {v3, v2, v0}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/Long;)V
+  006e..0072 op=1a const-string v2, "last_sticker_annotation_sort_id"
+  0072..0076 op=53 iget-wide v0, v5, LX/0i4;->A0Y:J
+  0076..007c op=71 invoke-static {v0, v1}, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
+  007c..007e op=0c move-result-object v0
+  007e..0084 op=6e invoke-virtual {v3, v2, v0}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/Long;)V
+  0084..008a op=1b const-string/jumbo v2, "sort_timestamp"
+  008a..0090 op=6e invoke-virtual {v5}, LX/0i4;->A0F()J
+  0090..0092 op=0b move-result-wide v0
+  0092..0098 op=71 invoke-static {v0, v1}, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
+  0098..009a op=0c move-result-object v0
+  009a..00a0 op=6e invoke-virtual {v3, v2, v0}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/Long;)V
+  00a0..00a2 op=1e monitor-exit
+  00a2..00a8 op=6e invoke-virtual {v4, v3, v5}, LX/0at;->A0a(Landroid/content/ContentValues;LX/0i4;)Z
+  00a8..00aa op=0a move-result v0
+  00aa..00ac op=0f return v0
+  00ac..00ae op=0d move-exception v0
+  00ae..00b0 op=27 throw v0
+  00b0..00b2 op=0d move-exception v0
+  00b2..00b4 op=1e monitor-exit
+  00b4..00b6 op=27 throw v0
+.end method

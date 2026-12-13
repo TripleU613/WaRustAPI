@@ -167,3 +167,27 @@ minimum signed 64-bit sort (00a6 and 00a8).
 **Offline** acknowledgement snapshots overlay persisted modes on the supplied
 chat rows so an earlier hide stays effective. Equal sort keys retain input order.
 **Unknown** live observer timing and database tie ordering.
+
+## Chat preview write
+
+**Confirmed** on Android 2.26.43.72. [Ecv.A00](apk/2.26.43.72-poll-rejection/chat-update.txt)
+00d0..0126 skips the replacement message load for row 1 and otherwise loads
+once. It passes false as the final flag, then attempts one
+[0at.A0b](apk/2.26.43.72-chat-preview-write/chat-write.txt) write and logs failure.
+At 000e..00a8 this writer snapshots display and last row/sort pairs,
+last_sticker_annotation_sort_id and sort_timestamp under the monitor before
+calling A0a. The [0i4 getters and setters](apk/2.26.43.72-chat-preview-write/targets.json)
+A0B/A0X, A0C/A0Y and A0F/A0e pair the last ID, last sort and timestamp
+with A0R, A0S and A0c respectively.
+
+[0at.A0Z](apk/2.26.43.72-message-preview/preview-assign.txt) 0010..0098
+copies the loaded message timestamp before checking either slot, so a
+display-only replacement can reorder a chat. Only the last slot clamps the
+sticker annotation sort downward to the new sort, using Long.MIN_VALUE for
+row 1. A loaded mode-nine message skips the clamp. Failed loads preserve
+the timestamp and still allow the clamp.
+
+**Offline** pass the Hidden update pair from acknowledge_with_preview and
+the prior ChatPreview to hidden_write. No match yields no write.
+**Unknown** observer delivery and live persistence. This function prepares
+the values in memory and does not commit the chat or poll.

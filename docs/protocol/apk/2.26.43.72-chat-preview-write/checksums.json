@@ -1,0 +1,46 @@
+{
+  "chat-read-last.txt": {
+    "bytes": 629,
+    "sha256": "d07588ab3f4ebb0a8e2712dc55613eb116a4a516ac51e6c8b7231358dea8f52f"
+  },
+  "chat-read-sort.txt": {
+    "bytes": 629,
+    "sha256": "c1fe304a8edab1a09ee5d8e283c19f4878c2caef4fdd99a2d48a0e01c9533f7d"
+  },
+  "chat-read-time.txt": {
+    "bytes": 629,
+    "sha256": "b7d4993baf16e0221c8a0b7b46392388a4e66ae0cb2082541f69d3b7a11c85ba"
+  },
+  "chat-write-last.txt": {
+    "bytes": 628,
+    "sha256": "124beecbb0dbe56b6500c8c99957693fdc18a0d4acd30376afe22080d39e3cb5"
+  },
+  "chat-write-sort.txt": {
+    "bytes": 628,
+    "sha256": "c709f79ce7da125d5c83013b681c8a17532f10d39d48be00d587fcb16f865757"
+  },
+  "chat-write-time.txt": {
+    "bytes": 628,
+    "sha256": "8c4fa420817aeb8fda003ecc6e508b55a9ea3cdb2a94b747c20de50850517a4a"
+  },
+  "chat-write.txt": {
+    "bytes": 3284,
+    "sha256": "66630363789c480093127893784f734ee296c7a09e203aa16ab5e5c93937b424"
+  },
+  "inventory.json": {
+    "bytes": 2741,
+    "sha256": "362fcbfe5a062331bf8c4ee4c0eb6b616ee57b7a34d020c1a8b631aa9740a13a"
+  },
+  "manifest.json": {
+    "bytes": 1000,
+    "sha256": "af9eafff8b7060c2d4513d4adb98ec0d35c98c8b86dcf2b4ab47a31ae8fd25ef"
+  },
+  "targets.json": {
+    "bytes": 1961,
+    "sha256": "052d26e91d2f535b124d967f94451cdee62a3e59b46837d9b09713591aad4bdb"
+  },
+  "tokens.json": {
+    "bytes": 23020,
+    "sha256": "eb23b56ce46354e68e6c09f38d69e568e8c3a7c012bc02450e15454531cb002a"
+  }
+}

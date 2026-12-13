@@ -606,6 +606,25 @@ mod tests {
                 }
             );
             assert_eq!(updates, [Some(PreviewPointer { id: 99, sort: 3 }), None]);
+            let chat = crate::model::preview::ChatPreview {
+                display: PreviewPointer {
+                    id: hidden,
+                    sort: hidden,
+                },
+                last: PreviewPointer { id: 99, sort: 3 },
+                last_sticker_annotation_sort_id: 10,
+                sort_timestamp: 200,
+            };
+            let write = chat
+                .hidden_write(updates, |id| {
+                    assert_eq!(id, 99);
+                    Some((150, None))
+                })
+                .unwrap();
+            assert_eq!(write.display, chat.last);
+            assert_eq!(write.last, chat.last);
+            assert_eq!(write.sort_timestamp, 150);
+            assert_eq!(write.last_sticker_annotation_sort_id, 10);
             assert_eq!(views.preview, [Some(99); 2]);
             assert_eq!(
                 s.acknowledge_with_preview(&p, a, 1, &mut views, property, q)
