@@ -15055,7 +15055,7 @@
         "x-recent-statuses": {
           "type": "array",
           "items": {"type": "object", "required": ["key", "content", "server_timestamp"]},
-          "description": "Private Message records from the selected journal batch in journal order. No cursor advance. Excludes stored poster revocations even outside this batch. Multipart revocations resolve the base post first and the exact part only if the base is absent. A matching early revocation prevents later post content from entering the journal. Historical events remain available. Current availability is not guaranteed.",
+          "description": "Private Message records from the selected journal batch in journal order. No cursor advance. Excludes stored poster revocations even outside this batch. Multipart revocations resolve the base post first and the exact part only if the base is absent. A matching pending revocation prevents later post content from entering the journal. Local maintenance removes pending revocations older than 48 hours. Historical events remain available. Current availability is not guaranteed.",
           "x-cli": "events --recent-statuses --json",
           "x-transport": ["cli"],
           "x-live": false,

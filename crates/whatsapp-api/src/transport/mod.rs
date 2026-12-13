@@ -321,6 +321,12 @@ pub mod send_path;
 pub mod send_versions;
 #[cfg(feature = "experimental-transport")]
 pub mod socket;
+#[cfg(all(
+    feature = "experimental-signal-crypto",
+    feature = "experimental-noise",
+    feature = "experimental-transport"
+))]
+mod status_cleanup;
 pub mod status_receipts;
 #[cfg(all(
     feature = "experimental-registration-https",

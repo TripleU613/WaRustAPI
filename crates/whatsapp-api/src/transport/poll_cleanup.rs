@@ -27,6 +27,10 @@ impl Schedule {
             return;
         }
         self.checked = Some(instant);
+        // Status maintenance has its own durable schedule and no poll gate.
+        if super::status_cleanup::run(store, expected).is_err() {
+            tracing::warn!("pending status cleanup deferred");
+        }
         if run(store, expected).is_err() {
             // Djp.A08 02e0..0314 isolates individual job failures.
             tracing::warn!("pending poll cleanup deferred");
@@ -186,7 +190,18 @@ pub(crate) mod offline {
                 ))
         })?;
         if !enabled {
-            return Ok(None);
+            // Keep status maintenance independent of the pending-vote gate.
+            // The existing disconnected timer wakes after WINDOW either way.
+            return store.read(|tx| {
+                let Some(account) = AccountRecord::load(tx)?.filter(AccountRecord::is_registered)
+                else {
+                    return Ok(None);
+                };
+                Ok(Some((
+                    account_authority::fingerprint(tx.generation(), Some(&account))?,
+                    WINDOW,
+                )))
+            });
         }
         store.write(|tx| {
             let Some(account) =

@@ -1,3 +1,5 @@
+**Pending status cleanup (2026-12-13, offline).** Daily maintenance removes pending revocations older than 48 hours. Existing untimed flags start their window at migration. [Cutoff evidence and clock limits](docs/protocol/status-context.md#pending-revocation-retention).
+
 **Early status revocations (2026-12-13, offline).** A saved revocation from the same poster suppresses a late post before journal publication, including across restart. [Android evidence and limits](docs/protocol/status-context.md#revocation-before-arrival).
 
 **Status revocations (2026-12-13, offline).** [Multipart lookup](docs/protocol/status-context.md#multipart-revocation-lookup) now checks the base before the exact part. Matched poster revocations hide saved incoming posts from the recent view across journal pages while retaining the original event. [Evidence and limits](docs/protocol/status-context.md#poster-revocations).

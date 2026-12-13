@@ -216,7 +216,29 @@ retains opaque placeholders for the two deliveries, and the late post's
 marker blocks reprocessing. The encrypted capture is unchanged. Tests
 cover rollback, reopen, redelivery, different posters and unrelated IDs.
 
-**Unknown.** Native gate rollout, retention duration, poster alias changes,
-legacy orphan resolution and live multipart ordering. Rust currently
-requires the same bare identity for an early revocation and has no
-time-based cleanup for these checkpoints.
+**Unknown.** Native gate rollout, poster alias changes, legacy orphan
+resolution and live multipart ordering. Rust requires the same bare
+identity for an early revocation.
+
+### Pending revocation retention
+
+**Confirmed, Android 2.26.43.72.** In the [cleanup trace](apk/2.26.43.72-status-retention/),
+FK1.Brp 0ede..0ee6 loads 0xa4cb800 (172,800,000 ms). The first delete
+excludes type 5. At 0f40..0f8c it subtracts the same interval from a
+fresh clock reading and deletes type 5 rows with timestamp strictly below
+the cutoff. A record exactly 48 hours old survives this pass. The clock
+helpers 2L9.A01 for cleanup and 2LE.A02 for [ADn.A02](apk/2.26.43.72-status-orphan/status-orphan-write.txt)
+both call 08q.A00.
+
+**Inferred Rust mapping, offline.** The local maintenance worker checks
+daily while connected or at disconnected catchup, independently of the
+poll property. An account check, paged deletion and schedule update share
+one transaction. Pending records use confirmed server time with local
+fallback. Duplicate records keep their first timestamp. Older true flags
+start their window on first migration because their insertion time is
+unknown. Cleanup never removes journal events, late-post rejections or
+revocations already bound to an event. Tests cover the strict cutoff,
+multiple pages, account mismatch, transaction rollback and legacy migration.
+
+**Unknown.** Exact Android scheduling and live timing. The Rust clock lacks
+the NTP preference of 08q.A00. Expiration occurs on a cleanup pass.

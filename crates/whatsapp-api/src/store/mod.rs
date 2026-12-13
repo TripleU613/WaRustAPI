@@ -996,6 +996,26 @@ fn journal_head_in<T: ReadableTable<u64, &'static [u8]>>(events: &T) -> Result<E
 }
 
 impl ReadTx<'_> {
+    /// Check for maintenance work without decrypting or enumerating the full range.
+    #[cfg(all(
+        feature = "experimental-signal-crypto",
+        feature = "experimental-noise",
+        feature = "experimental-transport"
+    ))]
+    pub(crate) fn has_checkpoint_prefix(&self, prefix: &[u8]) -> Result<bool> {
+        let table = self
+            .tx
+            .open_table(Table::Checkpoints.def())
+            .map_err(StoreError::from)?;
+        let first = table
+            .range::<&[u8]>(prefix..)
+            .map_err(StoreError::from)?
+            .next()
+            .transpose()
+            .map_err(StoreError::from)?;
+        Ok(first.is_some_and(|(key, _)| key.value().starts_with(prefix)))
+    }
+
     /// Fold authenticated v1 checkpoint values in key order, within this transaction.
     #[cfg(all(
         feature = "experimental-signal-crypto",

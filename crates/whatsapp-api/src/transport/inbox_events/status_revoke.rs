@@ -10,7 +10,7 @@ use crate::{
         message::{MessageChange, MessageUpdate},
     },
     store::Table,
-    transport::{chat_settings, inbox},
+    transport::{chat_settings, inbox, status_cleanup},
 };
 
 fn target(node: &Node, payload: &[u8]) -> Option<(Jid, Jid, MessageId)> {
@@ -42,7 +42,7 @@ fn target(node: &Node, payload: &[u8]) -> Option<(Jid, Jid, MessageId)> {
 // Android 2.26.43.72 ADn.A02 inserts type 5 for the authenticated poster
 // and parent key. 1vq.A04 checks that pair within the insertion transaction.
 fn orphan_key(actor: &Jid, id: &str) -> Vec<u8> {
-    format!("status-orphan-revoke:{}:{id}", actor.to_non_ad()).into_bytes()
+    format!("{}{}:{id}", status_cleanup::PREFIX, actor.to_non_ad()).into_bytes()
 }
 
 pub(super) fn remember_missing(tx: &mut WriteTx<'_>, node: &Node, payload: &[u8]) -> Result<()> {
@@ -66,7 +66,7 @@ pub(super) fn remember_missing(tx: &mut WriteTx<'_>, node: &Node, payload: &[u8]
             return Ok(());
         }
     }
-    tx.put_json(Table::Checkpoints, &orphan_key(&actor, raw), 1, &true)
+    status_cleanup::record(tx, &orphan_key(&actor, raw))
 }
 
 // 1tj.A0e 01c4..021c skips insertion on a matching revoke tombstone.
@@ -83,10 +83,7 @@ pub(super) fn precedes(tx: &WriteTx<'_>, node: &Node, id: &MessageId) -> Result<
         .into_iter()
         .flatten()
     {
-        if tx
-            .get_json::<bool>(Table::Checkpoints, &orphan_key(&actor, candidate), 1)?
-            .unwrap_or(false)
-        {
+        if status_cleanup::present(tx, &orphan_key(&actor, candidate))? {
             return Ok(true);
         }
     }
