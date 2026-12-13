@@ -1,0 +1,72 @@
+{
+  "wrapped-media-dbc-a0x": {
+    "class": "LX/DBc;",
+    "file": "DBc-A0x.txt",
+    "method_filter": "A0x",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/media.rs",
+      "crates/whatsapp-api/src/transport/inbox_events.rs"
+    ]
+  },
+  "wrapped-media-di0-dynamicmethod": {
+    "class": "LX/Di0;",
+    "file": "Di0-dynamicMethod.txt",
+    "method_filter": "dynamicMethod",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/media.rs",
+      "crates/whatsapp-api/src/transport/inbox_events.rs"
+    ]
+  },
+  "wrapped-media-dxv-dynamicmethod": {
+    "class": "LX/DXv;",
+    "file": "DXv-dynamicMethod.txt",
+    "method_filter": "dynamicMethod",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/media.rs",
+      "crates/whatsapp-api/src/transport/inbox_events.rs"
+    ]
+  },
+  "wrapped-media-eel-a01": {
+    "class": "LX/Eel;",
+    "file": "Eel-A01.txt",
+    "method_filter": "A01",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/media.rs",
+      "crates/whatsapp-api/src/transport/inbox_events.rs"
+    ]
+  },
+  "wrapped-media-fot-cr7": {
+    "class": "LX/FOt;",
+    "file": "FOt-CR7.txt",
+    "method_filter": "CR7",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/media.rs",
+      "crates/whatsapp-api/src/transport/inbox_events.rs"
+    ]
+  },
+  "wrapped-media-fpx-a00": {
+    "class": "LX/FPx;",
+    "file": "FPx-A00.txt",
+    "method_filter": "A00",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/media.rs",
+      "crates/whatsapp-api/src/transport/inbox_events.rs"
+    ]
+  },
+  "wrapped-media-fpx-cr7": {
+    "class": "LX/FPx;",
+    "file": "FPx-CR7.txt",
+    "method_filter": "CR7",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/media.rs",
+      "crates/whatsapp-api/src/transport/inbox_events.rs"
+    ]
+  }
+}

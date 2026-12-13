@@ -67,8 +67,7 @@ Their plaintext is a crypto fixture, not evidence of a renderable WebP.
 
 **Unknown/live unverified:** no incoming sticker stanza or handset/viewer result
 has been captured. Animated WebP is accepted without separately validating its
-frames; actual display/playback is unverified. Lottie-marked payloads are left
-unsupported. DirectPath-only retrieval, sticker sending, pack metadata, avatar/AI
+frames; actual display/playback is unverified. Lottie-marked WAS payloads support [private export](wrapped-media.md). DirectPath-only retrieval, sticker sending, pack metadata, avatar/AI
 semantics and timestamp units are not implemented or established here. A missing
 URL refuses with `invalid media URL`; URLs/keys are not exposed by references.
 
@@ -79,7 +78,7 @@ proof that the schema is unavailable. Reproduce the trace with `xtask apk-smali`
 for `BZC.dynamicMethod`, `6al.A1W`, `Ayq.A11` and `1qB.<clinit>` against the
 identified APK. Bulk dumps remain private under ignored `lab/`.
 
-## Current whole-MIME preflight (2026-11-06)
+## Historical WebP preflight (2026-11-06)
 
 Pinned43.72 Di4 normal fields/FPx parser confirm core sticker tags despite the
 new audio oneof. The WebP-only receiver now compares whole MIME case-insensitively

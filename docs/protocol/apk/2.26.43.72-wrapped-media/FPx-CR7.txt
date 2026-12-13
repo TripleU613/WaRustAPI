@@ -1,0 +1,46 @@
+# class: LX/FPx;
+# extends: Ljava/lang/Object;
+
+.method public CR7(LL)  # .registers 5
+    # full signature: LX/FPx;->CR7(LX/F2D;)LX/18U;
+    0000..0006  invoke-static  {v4}, LX/F2D;->A02(LX/F2D;)LX/DiW;
+    0006..0008  move-result-object  v2
+    0008..000c  iget  v1, v2, LX/DiW;->bitField0_:I
+    000c..0010  const/high16  v0, #0x200000
+    0010..0016  invoke-static  {v1, v0}, LX/DBg;->A1L(II)Z
+    0016..0018  move-result  v0
+    0018..001c  if-eqz  v0, +0x7
+    001c..0022  invoke-direct  {v3, v4}, LX/FPx;->A00(LX/F2D;)LX/9JS;
+    0022..0024  move-result-object  v0
+    0024..0026  return-object  v0
+    0026..002a  iget  v1, v2, LX/DiW;->bitField1_:I
+    002a..002e  const/high16  v0, #0x8000000
+    002e..0034  invoke-static  {v1, v0}, LX/DBg;->A1L(II)Z
+    0034..0036  move-result  v0
+    0036..003a  if-eqz  v0, +0x2e
+    003a..003e  iget-object  v0, v2, LX/DiW;->lottieStickerMessage_:LX/DXv;
+    003e..0042  if-nez  v0, +0x4
+    0042..0046  sget-object  v0, LX/DXv;->DEFAULT_INSTANCE:LX/DXv;
+    0046..004a  iget-object  v0, v0, LX/DXv;->message_:LX/DiW;
+    004a..004c  move-object  v2, v0
+    004c..0050  if-nez  v0, +0x4
+    0050..0054  sget-object  v0, LX/DiW;->DEFAULT_INSTANCE:LX/DiW;
+    0054..0058  iget  v1, v0, LX/DiW;->bitField0_:I
+    0058..005c  const/high16  v0, #0x200000
+    005c..0062  invoke-static  {v1, v0}, LX/DBg;->A1L(II)Z
+    0062..0064  move-result  v0
+    0064..0068  if-eqz  v0, +0x12
+    0068..006c  if-nez  v2, +0x4
+    006c..0070  sget-object  v2, LX/DiW;->DEFAULT_INSTANCE:LX/DiW;
+    0070..0076  invoke-static  {v2}, LX/00l;->A05(Ljava/lang/Object;)V
+    0076..007c  invoke-virtual  {v4, v2}, LX/F2D;->A05(LX/DiW;)LX/F2D;
+    007c..007e  move-result-object  v0
+    007e..0084  invoke-direct  {v3, v0}, LX/FPx;->A00(LX/F2D;)LX/9JS;
+    0084..0086  move-result-object  v0
+    0086..0088  return-object  v0
+    0088..008e  invoke-static  {}, LX/Dxp;->A00()LX/Dxp;
+    008e..0090  move-result-object  v0
+    0090..0092  throw  v0
+    0092..0094  const/4  v0, #0x0
+    0094..0096  return-object  v0
+.end method

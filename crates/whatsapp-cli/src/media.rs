@@ -51,13 +51,12 @@ pub(super) async fn open(
     if !account.is_registered() || account.phone.as_ref() != Some(&config.phone) {
         return Err(Error::NotRegistered);
     }
-    if media::list(&store)?
-        .iter()
-        .any(|entry| entry.id == id && entry.kind == MediaKind::Document)
-    {
+    if media::list(&store)?.iter().any(|entry| {
+        entry.id == id && matches!(entry.kind, MediaKind::Document | MediaKind::LottieSticker)
+    }) {
         return Err(Error::invalid(
             "media",
-            "document retrieval requires media-save --output",
+            "documents and Lottie stickers require media-save --output",
         ));
     }
     let (kind, plain) = media::open(&store, &config, id).await?;
@@ -83,10 +82,10 @@ pub(super) async fn open(
             command.args(["--no-video", "--access-references=no", "--demuxer=lavf"]);
         }
         MediaKind::Video | MediaKind::VideoNote => {}
-        MediaKind::Document => {
+        MediaKind::Document | MediaKind::LottieSticker => {
             return Err(Error::invalid(
                 "media",
-                "document retrieval requires media-save --output",
+                "documents and Lottie stickers require media-save --output",
             ));
         }
     }

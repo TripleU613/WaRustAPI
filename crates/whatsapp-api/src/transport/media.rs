@@ -20,8 +20,10 @@ pub enum MediaKind {
     VoiceNote,
     /// Ordinary non-PTT audio, distinct from a recorded voice note.
     Audio,
-    /// Ordinary WebP sticker (including animated WebP); Lottie is unsupported.
+    /// Ordinary WebP sticker (including animated WebP).
     Sticker,
+    /// Android WAS sticker. Export only, without animation playback.
+    LottieSticker,
     /// Ordinary MP4 video.
     Video,
     /// MP4 push-to-video note; preserves its distinct inbox selector kind.
@@ -507,7 +509,12 @@ fn descriptor(bytes: &[u8]) -> Result<Option<Descriptor>> {
         // case-insensitively. Parameters/whitespace cannot authorize retrieval.
         // ASCII MIME scope; full Java Unicode case folding is not claimed.
         // See docs/protocol/apk/2.26.43.72-media-sticker-ingress.
-        if s.lottie || !supported_mime(MediaKind::Sticker, &s.mime) {
+        let kind = if s.lottie {
+            MediaKind::LottieSticker
+        } else {
+            MediaKind::Sticker
+        };
+        if !supported_mime(kind, &s.mime) {
             return Ok(None);
         }
         let attributes = StickerAttributes {
@@ -521,7 +528,7 @@ fn descriptor(bytes: &[u8]) -> Result<Option<Descriptor>> {
         Descriptor {
             audio: AudioDisplay::default(),
             sticker: (attributes != StickerAttributes::default()).then_some(attributes),
-            kind: MediaKind::Sticker,
+            kind,
             url: s.url,
             mime: s.mime,
             hash: s.hash,
@@ -548,7 +555,10 @@ type Candidate = (Vec<u8>, Descriptor, Zeroizing<Vec<u8>>);
 // APK 2.26.43.72 F44.A0U 1d38 -> A0D -> A0E -> DBc.A0x.
 // Borrow the inner DiW without copying its keys. The original inbox row
 // remains the sole selector and expiry authority. Never recurse into wrappers.
-pub(super) fn cover_image(payload: &[u8]) -> Option<&[u8]> {
+fn wrapped_body(payload: &[u8], wrapper: u32, body: u32) -> Option<&[u8]> {
+    if payload.len() > 65536 {
+        return None;
+    }
     use prost::encoding::{DecodeContext, WireType, decode_key, decode_varint, skip_field};
     fn single(mut bytes: &[u8], expected: u32, allow_context: bool) -> Option<&[u8]> {
         let mut result = None;
@@ -573,10 +583,53 @@ pub(super) fn cover_image(payload: &[u8]) -> Option<&[u8]> {
         }
         result
     }
-    // DiW.85 -> DXv.message 1 -> DiW.imageMessage 3.
-    let inner = single(single(payload, 85, true)?, 1, false)?;
-    single(inner, 3, true)?;
+    // DXv.dynamicMethod 003e declares message at field 1.
+    let inner = single(single(payload, wrapper, true)?, 1, false)?;
+    single(inner, body, true)?;
     Some(inner)
+}
+
+fn cover_image(payload: &[u8]) -> Option<&[u8]> {
+    wrapped_body(payload, 85, 3)
+}
+
+/// Normalize exactly one Android wrapper for journal and cache lookup alike.
+/// The boolean distinguishes calendar cover images from ordinary attachments.
+pub(super) fn ordinary_body(payload: &[u8]) -> Result<Option<(&[u8], bool)>> {
+    let fields = crate::signal::direct::payload_fields(payload)?;
+    if fields.contains(&85) {
+        return Ok(cover_image(payload).map(|inner| (inner, true)));
+    }
+    // 2.26.43.72 FOt.CR7 007e..009a, FPx.CR7 003a..0084.
+    if fields.contains(&53) {
+        return Ok(wrapped_body(payload, 53, 7).map(|inner| (inner, false)));
+    }
+    if fields.contains(&74) {
+        let Some(inner) = wrapped_body(payload, 74, 26) else {
+            return Ok(None);
+        };
+        // A WebP embedded under the Lottie wrapper is ambiguous.
+        // Inspect just the Di4 flag here, without copying media keys.
+        #[derive(Message)]
+        struct StickerFlag {
+            #[prost(bool, tag = "21")]
+            lottie: bool,
+        }
+        #[derive(Message)]
+        struct FlagEnvelope {
+            #[prost(message, optional, tag = "26")]
+            sticker: Option<StickerFlag>,
+        }
+        if !FlagEnvelope::decode(inner)
+            .ok()
+            .and_then(|e| e.sticker)
+            .is_some_and(|s| s.lottie)
+        {
+            return Ok(None);
+        }
+        return Ok(Some((inner, false)));
+    }
+    Ok(Some((payload, false)))
 }
 
 fn candidate_descriptor(tx: &ReadTx<'_>, key: &[u8], bytes: &[u8]) -> Result<Option<Descriptor>> {
@@ -598,13 +651,8 @@ fn candidate_descriptor(tx: &ReadTx<'_>, key: &[u8], bytes: &[u8]) -> Result<Opt
     } else {
         plain
     };
-    let payload = if crate::signal::direct::payload_fields(&plain)?.contains(&85) {
-        let Some(inner) = cover_image(&plain) else {
-            return Ok(None);
-        };
-        inner
-    } else {
-        plain.as_slice()
+    let Some((payload, _)) = ordinary_body(&plain)? else {
+        return Ok(None);
     };
     if let Some(d) = descriptor(payload)? {
         if let Some(duration) = media_context(payload)?
@@ -840,7 +888,9 @@ pub(super) fn event_content(
                     MediaKind::VoiceNote | MediaKind::Audio => {
                         crate::model::message::MediaKind::Audio
                     }
-                    MediaKind::Sticker => crate::model::message::MediaKind::Sticker,
+                    MediaKind::Sticker | MediaKind::LottieSticker => {
+                        crate::model::message::MediaKind::Sticker
+                    }
                     MediaKind::Document => crate::model::message::MediaKind::Document,
                     MediaKind::Video | MediaKind::VideoNote => {
                         crate::model::message::MediaKind::Video
@@ -871,7 +921,9 @@ pub fn references(store: &ProtocolStore) -> Result<Vec<crate::model::message::Me
             kind: match d.kind {
                 MediaKind::Image => crate::model::message::MediaKind::Image,
                 MediaKind::VoiceNote | MediaKind::Audio => crate::model::message::MediaKind::Audio,
-                MediaKind::Sticker => crate::model::message::MediaKind::Sticker,
+                MediaKind::Sticker | MediaKind::LottieSticker => {
+                    crate::model::message::MediaKind::Sticker
+                }
                 MediaKind::Document => crate::model::message::MediaKind::Document,
                 MediaKind::Video | MediaKind::VideoNote => crate::model::message::MediaKind::Video,
             },
@@ -917,7 +969,7 @@ fn validated_reference(
     let kind = match d.kind {
         MediaKind::Image => crate::model::message::MediaKind::Image,
         MediaKind::VoiceNote | MediaKind::Audio => crate::model::message::MediaKind::Audio,
-        MediaKind::Sticker => crate::model::message::MediaKind::Sticker,
+        MediaKind::Sticker | MediaKind::LottieSticker => crate::model::message::MediaKind::Sticker,
         MediaKind::Document => crate::model::message::MediaKind::Document,
         MediaKind::Video | MediaKind::VideoNote => crate::model::message::MediaKind::Video,
     };
@@ -979,6 +1031,8 @@ pub(super) fn supported_mime(kind: MediaKind, mime: &str) -> bool {
         MediaKind::Audio => audio_format(mime).is_some(),
         MediaKind::VoiceNote => mime == "audio/ogg; codecs=opus",
         MediaKind::Sticker => mime.eq_ignore_ascii_case("image/webp"),
+        // 2.26.43.72 FPx.A00 015e..016a, only when Di4.isLottie is true.
+        MediaKind::LottieSticker => mime.eq_ignore_ascii_case("application/was"),
         MediaKind::Video | MediaKind::VideoNote => mime == "video/mp4",
         // Export-only MIME policy is local. Preserve its existing parameter/base
         // handling; native document ingestion does not use these visual rules.
@@ -1021,7 +1075,9 @@ fn decrypt(d: &Descriptor, body: &[u8]) -> Result<Zeroizing<Vec<u8>>> {
     let f = match d.kind {
         // APK 1qB.<clinit> 02a0..02be passes the image-key label v7
         // to the sticker type constructor; there is no separate sticker domain.
-        MediaKind::Image | MediaKind::Sticker => crate::signal::image::decrypt,
+        MediaKind::Image | MediaKind::Sticker | MediaKind::LottieSticker => {
+            crate::signal::image::decrypt
+        }
         MediaKind::VoiceNote | MediaKind::Audio => crate::signal::image::decrypt_audio,
         MediaKind::Document => crate::signal::image::decrypt_document,
         MediaKind::Video | MediaKind::VideoNote => crate::signal::image::decrypt_video,
@@ -1277,6 +1333,30 @@ mod tests {
         let mut buf = Vec::new();
         prost::encoding::bytes::encode(tag, &body.to_vec(), &mut buf);
         buf
+    }
+    #[test]
+    fn strict_document_and_sticker_wrappers() {
+        use super::ordinary_body;
+        let doc = nested(7, b"");
+        let body = nested(1, &doc);
+        let wrapped = nested(53, &body);
+        assert_eq!(
+            ordinary_body(&wrapped).unwrap(),
+            Some((doc.as_slice(), false))
+        );
+        for bad in [
+            nested(74, &body),
+            nested(53, &nested(1, &nested(26, b""))),
+            nested(53, &nested(1, &wrapped)),
+            nested(53, &nested(1, &nested(37, &doc))),
+            [wrapped.clone(), doc.clone()].concat(),
+            [wrapped.clone(), wrapped.clone()].concat(),
+            nested(53, &[body.clone(), body].concat()),
+            nested(53, &nested(1, &[doc.clone(), doc].concat())),
+            [wrapped, nested(35, b""), nested(35, b"")].concat(),
+        ] {
+            assert!(ordinary_body(&bad).unwrap().is_none());
+        }
     }
     fn wrap_cover(image: &[u8]) -> Vec<u8> {
         nested(85, &nested(1, image))
@@ -3255,6 +3335,59 @@ mod tests {
         let (kind, plain) = open(&store, &config, &id).await.unwrap();
         assert_eq!(kind, MediaKind::Sticker);
         assert_eq!(&*plain, b"sticker crypto fixture");
+        let mut was = Envelope::decode(payload.as_slice()).unwrap();
+        let sticker = was.sticker.as_mut().unwrap();
+        sticker.mime = "application/was".into();
+        sticker.lottie = true;
+        let wrapped = nested(74, &nested(1, &was.encode_to_vec()));
+        let node = crate::binary::Node::new("message")
+            .attr("from", "15555550100@s.whatsapp.net")
+            .attr("id", "wrapped");
+        store
+            .write(|tx| {
+                tx.put_json(
+                    Table::Checkpoints,
+                    key,
+                    1,
+                    &serde_json::json!({"status":"decrypted","protobuf":wrapped}),
+                )?;
+                assert!(super::super::inbox_events::publish(
+                    tx, key, &node, &wrapped
+                )?);
+                assert!(!super::super::inbox_events::publish(
+                    tx, key, &node, &wrapped
+                )?);
+                Ok(())
+            })
+            .unwrap();
+        let batch = store
+            .read_events(
+                &crate::store::ConsumerId::new("was").unwrap(),
+                crate::model::ids::EventCursor::START,
+                10,
+            )
+            .unwrap();
+        let crate::sync::SyncEvent::NewMessage(m) = &batch.events.last().unwrap().event else {
+            panic!()
+        };
+        let crate::model::message::MessageContent::Media {
+            reference: was_ref, ..
+        } = &m.content
+        else {
+            panic!()
+        };
+        assert_eq!(was_ref.mime_type, "application/was");
+        assert_eq!(reference_selector(&store, was_ref).unwrap(), id);
+        assert!(reference_selector(&store, &reference).is_err());
+        assert_eq!(list(&store).unwrap()[0].kind, MediaKind::LottieSticker);
+        let path = dir.path().join("fixture.was");
+        save(&store, &config, &id, &path).await.unwrap();
+        assert_eq!(std::fs::read(path).unwrap(), b"sticker crypto fixture");
+        assert!(
+            ordinary_body(&nested(74, &nested(1, &payload)))
+                .unwrap()
+                .is_none()
+        );
         // Valid cached ciphertext cannot override unsupported MIME/Lottie
         // metadata. ASCII case variants match the pinned native WebP rule.
         for (mime, lottie, accepted) in [
@@ -3264,7 +3397,11 @@ mod tests {
             (" image/webp", false, false),
             ("image/webp ", false, false),
             ("image/png", false, false),
-            ("application/was", true, false),
+            ("application/was", true, true),
+            ("APPLICATION/WAS", true, true),
+            ("application/was", false, false),
+            (" application/was", true, false),
+            ("application/was;test", true, false),
             ("image/webp", true, false),
         ] {
             let mut envelope = Envelope::decode(payload.as_slice()).unwrap();
@@ -3600,7 +3737,14 @@ mod tests {
     }
     #[tokio::test]
     async fn document_journal_cached_save_restart_metadata_and_overwrite_guards() {
-        check_cached_document(document_fixture(), b"synthetic document domain fixture").await;
+        for wrapped in [false, true] {
+            check_cached_document(
+                document_fixture(),
+                b"synthetic document domain fixture",
+                wrapped,
+            )
+            .await;
+        }
     }
 
     #[tokio::test]
@@ -3625,10 +3769,14 @@ mod tests {
         corrupt[25] ^= 1;
         d.enc_hash = Sha256::digest(&corrupt).to_vec();
         assert!(decrypt(&d, &corrupt).is_err());
-        check_cached_document(fixture, b"").await;
+        check_cached_document(fixture, b"", false).await;
     }
 
-    async fn check_cached_document(fixture: crate::signal::image::EncryptedImage, expected: &[u8]) {
+    async fn check_cached_document(
+        fixture: crate::signal::image::EncryptedImage,
+        expected: &[u8],
+        wrapped: bool,
+    ) {
         use crate::{
             model::ids::{AccountId, EventCursor},
             store::{ConsumerId, MasterKey, OpenOptions, StaticKeySource},
@@ -3646,6 +3794,11 @@ mod tests {
         config.token = Zeroizing::new("offline-fixture".into());
         // Sender filename is metadata only, even if it looks like a relative path.
         let payload = document_payload(&fixture, b"\x42\x0b../file.txt\xa2\x01\x07caption");
+        let payload = if wrapped {
+            nested(53, &nested(1, &payload))
+        } else {
+            payload
+        };
         let key = b"received:document";
         let id = hex::encode(Sha256::digest(key));
         let node = crate::binary::Node::new("message")
