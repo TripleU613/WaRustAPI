@@ -60,9 +60,9 @@ impl AndroidPoll {
                 }
                 SyncEvent::MessageUpdated(MessageUpdate {
                     key,
-                    change: MessageChange::Edited(_),
+                    change: MessageChange::Edited(content),
                     ..
-                }) if same_author(&root.key, key) => edits.record(&key.id, row.cursor),
+                }) if same_author(&root.key, key) => edits.record(&key.id, row.cursor, content),
                 SyncEvent::MessageDeleted(key)
                 | SyncEvent::MessageUpdated(MessageUpdate {
                     key,
@@ -94,13 +94,16 @@ impl AndroidPoll {
             .into_iter()
             .filter_map(|(cursor, id)| active(cursor).then_some(id))
             .collect();
-        if edits.replaced(&root.key.id, header.cursor) || seen.contains(&root.key.id) {
+        if edits.replacement(&root.key.id, header.cursor).is_some() || seen.contains(&root.key.id) {
             return None;
         }
         children.sort_by_key(|(cursor, _, _)| *cursor);
         let mut slots = vec![None; poll.options.len()];
         for (cursor, m, image) in children {
-            if !active(cursor) || !seen.insert(&m.key.id) || edits.replaced(&m.key.id, cursor) {
+            if !active(cursor)
+                || !seen.insert(&m.key.id)
+                || edits.replacement(&m.key.id, cursor).is_some()
+            {
                 continue;
             }
             // 18f.A14 0054..00a2 takes the first equal child for each

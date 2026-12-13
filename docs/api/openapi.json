@@ -2485,11 +2485,18 @@
       "description": "Return the first surviving matching image per option in journal order, including earlier pending attachments. Missing slots are empty. Later edits suppress original images and allow the next match. An edited header yields no view. Supply complete history for edits and removals."
     },
     {
+      "symbol": "whatsapp_api::model::album::AlbumView::current_members",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Return ordered current album messages from a complete journal. Borrow unchanged members. Copy only a supported nonempty replacement caption onto a clone of the original message. Ignore replacement attachment metadata. Withhold unsupported revisions and protected rows. An edited, removed or protected header yields no view."
+    },
+    {
       "symbol": "whatsapp_api::model::album::AlbumView::from_journal",
       "x-cli": null,
       "x-transport": ["library"],
       "x-live": false,
-      "description": "Build an account-generation scoped album from supplied events in unsigned cursor order. Expose distinct verified revoked member keys in first revocation order. Local deletion and chat clear suppress these keys. Resolve scoped pending_album declarations only against later non-expiring headers. Later edits hide borrowed originals and suppress an edited header. An edit alone creates no revoked key. Supply complete history for edits and removals."
+      "description": "Build an account-generation scoped album from supplied events in unsigned cursor order. Reject view-once or timed headers and omit view-once or timed members. Expose distinct verified revoked member keys in first revocation order. Local deletion and chat clear suppress these keys. Resolve scoped pending_album declarations only against later non-expiring headers. Later edits hide borrowed originals and suppress an edited header. An edit alone creates no revoked key. Supply complete history for edits and removals."
     },
     {
       "symbol": "whatsapp_api::model::album::android_sort_id",
@@ -2503,7 +2510,7 @@
       "x-cli": null,
       "x-transport": ["library"],
       "x-live": false,
-      "description": "Assemble linked private events from one account by header, chat, direction and author. Supply Android local order values or a common -1 for stable input order. Counts are independent of sender expectations."
+      "description": "Assemble linked private events from one account by header, chat, direction and author. Reject view-once or timed headers and omit view-once or timed members. Supply Android local order values or a common -1 for stable input order. Counts are independent of sender expectations."
     },
     {
       "symbol": "whatsapp_api::model::message::MediaDisplay::dimension_writes",

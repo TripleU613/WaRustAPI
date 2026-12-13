@@ -10,21 +10,37 @@ pub use state::{AlbumRow, AlbumState, StoredAlbum};
 
 use super::ids::{EventCursor, MessageId};
 use super::message::{Album, MediaKind, Message, MessageContent, MessageKey};
-use std::collections::{HashMap, HashSet};
+use std::{
+    borrow::Cow,
+    collections::{HashMap, HashSet},
+};
 
 /// Latest replacement within one account, generation, chat and author.
 /// The caller checks scope before recording. Input order is not significant.
 #[derive(Default)]
-pub(super) struct AttachmentEdits<'a>(HashMap<&'a MessageId, EventCursor>);
+pub(super) struct AttachmentEdits<'a>(HashMap<&'a MessageId, (EventCursor, &'a MessageContent)>);
 
 impl<'a> AttachmentEdits<'a> {
-    pub(super) fn record(&mut self, id: &'a MessageId, cursor: EventCursor) {
-        let latest = self.0.entry(id).or_insert(cursor);
-        *latest = (*latest).max(cursor);
+    pub(super) fn record(
+        &mut self,
+        id: &'a MessageId,
+        cursor: EventCursor,
+        content: &'a MessageContent,
+    ) {
+        let latest = self.0.entry(id).or_insert((cursor, content));
+        if latest.0 < cursor {
+            *latest = (cursor, content);
+        }
     }
 
-    pub(super) fn replaced(&self, id: &MessageId, cursor: EventCursor) -> bool {
-        self.0.get(id).is_some_and(|edit| *edit > cursor)
+    pub(super) fn replacement(
+        &self,
+        id: &MessageId,
+        cursor: EventCursor,
+    ) -> Option<&'a MessageContent> {
+        self.0
+            .get(id)
+            .and_then(|&(edit, content)| (edit > cursor).then_some(content))
     }
 }
 
@@ -124,6 +140,59 @@ impl<'a> AlbumView<'a> {
         header: &'a crate::sync::EventEnvelope,
         events: impl IntoIterator<Item = &'a crate::sync::EventEnvelope>,
     ) -> Option<Self> {
+        Self::journal_view(header, events, |_, _| false)
+    }
+
+    /// Current album members in journal order. Borrow unchanged messages
+    /// and clone only members with a supported caption replacement.
+    /// Supply the complete journal including all edits and removals.
+    pub fn current_members(
+        header: &'a crate::sync::EventEnvelope,
+        events: impl IntoIterator<Item = &'a crate::sync::EventEnvelope>,
+    ) -> Option<Vec<Cow<'a, Message>>> {
+        let mut captions = HashMap::new();
+        let view = Self::journal_view(header, events, |original, replacement| {
+            let MessageContent::Media { reference, .. } = &original.content else {
+                return false;
+            };
+            let MessageContent::Media {
+                reference: next,
+                caption: Some(text),
+                ..
+            } = replacement
+            else {
+                return false;
+            };
+            // Android 2.26.37.71 CiA.A03 and Cmr.A05 require nonempty captions.
+            // 152.A00 keeps the original attachment and copies only the caption.
+            if text.is_empty() || reference.kind != next.kind || reference.spoiler || next.spoiler {
+                return false;
+            }
+            captions.insert(&original.key.id, text.as_str());
+            true
+        })?;
+        Some(
+            view.members
+                .into_iter()
+                .map(|member| {
+                    let Some(text) = captions.get(&member.key.id) else {
+                        return Cow::Borrowed(member);
+                    };
+                    let mut updated = member.clone();
+                    if let MessageContent::Media { caption, .. } = &mut updated.content {
+                        *caption = Some((*text).to_owned());
+                    }
+                    Cow::Owned(updated)
+                })
+                .collect(),
+        )
+    }
+
+    fn journal_view(
+        header: &'a crate::sync::EventEnvelope,
+        events: impl IntoIterator<Item = &'a crate::sync::EventEnvelope>,
+        mut apply_edit: impl FnMut(&'a Message, &'a MessageContent) -> bool,
+    ) -> Option<Self> {
         use super::message::{MessageChange, MessageUpdate};
         use crate::sync::SyncEvent;
         let SyncEvent::NewMessage(root) = &header.event else {
@@ -155,9 +224,9 @@ impl<'a> AlbumView<'a> {
                 }
                 SyncEvent::MessageUpdated(MessageUpdate {
                     key,
-                    change: MessageChange::Edited(_),
+                    change: MessageChange::Edited(content),
                     ..
-                }) if same_author(&root.key, key) => edits.record(&key.id, row.cursor),
+                }) if same_author(&root.key, key) => edits.record(&key.id, row.cursor, content),
                 SyncEvent::MessageDeleted(key) if same_author(&root.key, key) => {
                     removed.push((row.cursor, &key.id))
                 }
@@ -181,7 +250,7 @@ impl<'a> AlbumView<'a> {
             .filter_map(|(cursor, id)| active(cursor).then_some(id))
             .collect();
         revoked.retain(|(cursor, _)| active(*cursor));
-        if edits.replaced(&root.key.id, header.cursor)
+        if edits.replacement(&root.key.id, header.cursor).is_some()
             || tombstones.contains(&root.key.id)
             || revoked.iter().any(|(_, key)| key.id == root.key.id)
         {
@@ -196,7 +265,9 @@ impl<'a> AlbumView<'a> {
                 if !active(cursor) || tombstones.contains(&m.key.id) {
                     return None;
                 }
-                if edits.replaced(&m.key.id, cursor) {
+                if let Some(content) = edits.replacement(&m.key.id, cursor)
+                    && !apply_edit(m, content)
+                {
                     superseded.insert(&m.key.id);
                 }
                 Some((m, -1))
@@ -237,6 +308,9 @@ impl<'a> AlbumView<'a> {
         header: &'a Message,
         candidates: impl IntoIterator<Item = (&'a Message, i64)>,
     ) -> Option<Self> {
+        if header.ephemerality.view_once || header.ephemerality.expiration_seconds.is_some() {
+            return None;
+        }
         Self::collect_members(
             header,
             candidates
@@ -303,15 +377,16 @@ fn belongs(header: &Message, child: &Message, earlier: bool) -> bool {
     let MessageContent::Media { reference, .. } = &child.content else {
         return false;
     };
-    if header.key.id == child.key.id {
+    if header.key.id == child.key.id
+        || child.ephemerality.view_once
+        || child.ephemerality.expiration_seconds.is_some()
+    {
         return false;
     }
     if let Some(link) = &reference.album {
         return link.parent_id == header.key.id;
     }
     earlier
-        && !child.ephemerality.view_once
-        && child.ephemerality.expiration_seconds.is_none()
         && child
             .pending_album
             .as_ref()

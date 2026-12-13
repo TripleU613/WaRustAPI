@@ -1,3 +1,5 @@
+**Current album captions (2026-12-13, offline).** [Current member reads](docs/protocol/album-links.md#current-member-captions) apply valid caption replacements to original media. Protected headers and members stay out of both linked and pending album views.
+
 **Album and image poll edits (2026-12-13, offline).** [Borrowed attachment views](docs/protocol/album-links.md#edited-attachment-snapshots) withhold superseded originals. Album counts reflect visible members and poll images can fall back to the next surviving match. Native edit behavior remains unknown.
 
 **Personal poll previews (2026-12-13, offline).** [Regular polls](docs/protocol/android-polls.md#regular-poll-preview) accept multiple checked positions or a known empty ballot. A signed first count works with either CLI spelling.

@@ -242,3 +242,27 @@ attachment. These projections leave stored messages untouched and require
 the caller to supply complete history. [Revision inspection](message-edit.md#retained-message-revisions)
 is separate. **Unknown.** Native handling of edits in these lists and
 the availability of replacement attachment data remain unverified.
+
+## Current member captions
+
+**Confirmed static, Android 2.26.37.71.** [152.A00](media-caption-edit.md#original-attachment-and-native-kinds)
+clones the original media and copies the caption. CiA.A03 and Cmr.A05
+require a nonempty caption for ordinary image and video edits. The
+[album assembly](#loaded-album-assembly) evidence comes from 2.26.43.72.
+
+**Inferred Rust mapping, offline.** AlbumView::current_members takes
+the complete journal used by from_journal. It borrows unchanged messages
+and clones an edited member only when its latest replacement has the
+same media kind and a nonempty caption. The original filename, attachment
+reference, quote and album link stay intact. Missing or empty captions,
+concealed replacements and unsupported kinds suppress that member.
+An invalid latest edit cannot reveal an earlier caption. Deletion,
+revocation and chat clearing still remove the member.
+
+**Local policy.** Both journal projections and assemble exclude timed
+and view-once headers and children even when a link is already saved.
+Borrowed from_journal still omits edited rows. The owned caption copy
+exists only for the caller and leaves stored events unchanged.
+
+**Unknown.** Native album refresh order after edits and live handset
+presentation remain unverified.

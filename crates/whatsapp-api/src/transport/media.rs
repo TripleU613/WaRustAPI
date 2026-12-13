@@ -5008,6 +5008,103 @@ mod tests {
         );
         let edit = attachment_edit(&first, 4);
         let earlier = attachment_edit(&first, 1);
+        let mut latest = attachment_edit(&first, 5);
+        let SyncEvent::MessageUpdated(MessageUpdate {
+            change: MessageChange::Edited(content),
+            ..
+        }) = &mut latest.event
+        else {
+            panic!()
+        };
+        let MessageContent::Media {
+            caption, file_name, ..
+        } = content.as_mut()
+        else {
+            panic!()
+        };
+        *caption = Some("newest".into());
+        *file_name = Some("ignore replacement filename".into());
+        let mut expected = child.clone();
+        let MessageContent::Media { caption, .. } = &mut expected.content else {
+            panic!()
+        };
+        *caption = Some("newest".into());
+        let current = AlbumView::current_members(&root, [&latest, &second, &edit, &first]).unwrap();
+        assert_eq!(current.len(), 2);
+        assert!(matches!(&current[0], std::borrow::Cow::Owned(_)));
+        assert_eq!(current[0].as_ref(), &expected);
+        assert!(matches!(&current[1], std::borrow::Cow::Borrowed(_)));
+        assert!(
+            AlbumView::current_members(&root, [&latest, &first, &revoke])
+                .unwrap()
+                .is_empty()
+        );
+        let SyncEvent::MessageUpdated(MessageUpdate {
+            change: MessageChange::Edited(content),
+            ..
+        }) = &mut latest.event
+        else {
+            panic!()
+        };
+        let MessageContent::Media { caption, .. } = content.as_mut() else {
+            panic!()
+        };
+        *caption = Some(String::new());
+        assert!(
+            AlbumView::current_members(&root, [&latest, &first, &edit])
+                .unwrap()
+                .is_empty()
+        );
+        let mut invalid = attachment_edit(&first, 7);
+        let SyncEvent::MessageUpdated(MessageUpdate {
+            change: MessageChange::Edited(content),
+            ..
+        }) = &mut invalid.event
+        else {
+            panic!()
+        };
+        let MessageContent::Media { reference, .. } = content.as_mut() else {
+            panic!()
+        };
+        reference.kind = crate::model::message::MediaKind::Document;
+        assert!(
+            AlbumView::current_members(&root, [&first, &invalid, &edit])
+                .unwrap()
+                .is_empty()
+        );
+        let mut foreign_edit = edit.clone();
+        foreign_edit.account_generation.0 += 1;
+        let untouched = AlbumView::current_members(&root, [&foreign_edit, &first]).unwrap();
+        assert_eq!(untouched[0].as_ref(), child);
+        for once in [true, false] {
+            let mut protected = first.clone();
+            let SyncEvent::NewMessage(member) = &mut protected.event else {
+                panic!()
+            };
+            member.ephemerality.view_once = once;
+            member.ephemerality.expiration_seconds = (!once).then_some(60);
+            assert!(
+                AlbumView::assemble(&header, [(&*member, 0)])
+                    .unwrap()
+                    .members
+                    .is_empty()
+            );
+            let mut protected_header = header.clone();
+            protected_header.ephemerality = member.ephemerality;
+            assert!(AlbumView::assemble(&protected_header, [(child, 0)]).is_none());
+            assert!(
+                AlbumView::from_journal(&root, [&protected])
+                    .unwrap()
+                    .members
+                    .is_empty()
+            );
+            assert!(
+                AlbumView::current_members(&root, [&protected, &edit])
+                    .unwrap()
+                    .is_empty()
+            );
+        }
+
         let view = AlbumView::from_journal(&root, [&edit, &second, &earlier, &first]).unwrap();
         assert_eq!(view.members.len(), 1);
         assert_eq!(view.members[0].key.id.as_str(), "second");
