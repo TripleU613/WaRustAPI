@@ -7,7 +7,7 @@ pub use request::SuggestionRequest;
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeMap;
 
-/// 2wQ.<clinit> in ordinal order.
+/// `2wQ.<clinit>` in ordinal order.
 #[derive(Debug, Copy, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum SuggestionAction {

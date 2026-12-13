@@ -148,7 +148,7 @@ pub(super) fn apply_delete(
     Ok(changed)
 }
 
-/// Android 2.26.43.72 0i5.<clinit> and 0iB.A01 participation_status.
+/// Android 2.26.43.72 `0i5.<clinit>` and 0iB.A01 participation_status.
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq, serde::Deserialize, serde::Serialize)]
 #[serde(rename_all = "snake_case")]
 pub enum Participation {
