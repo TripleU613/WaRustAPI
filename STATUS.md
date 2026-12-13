@@ -1,3 +1,5 @@
+**Status link previews (2026-12-13, offline).** [First-match bounds](docs/protocol/status-previews.md#first-match-bounds) account for an immediately following slash and ambiguous user information in queries. Rejected links leave the layout intact.
+
 **Joined call cursor (2026-12-13, offline).** [CallHistoryKey::project_lookup](docs/protocol/call-log.md#joined-lookup) selects the final matching row before resolving participants and joined data. It returns a local row for explicit storage.
 
 **Matched call inspection (2026-12-13, offline).** [`events --matched-calls`](docs/protocol/call-log.md#matched-call-inspection) counts local matches. JSON reports identifier-free diagnostics without acknowledging the journal.

@@ -128,6 +128,33 @@ mod tests {
     }
 
     #[test]
+    fn status_preview_first_match_preserves_layout_on_rejection() {
+        let prefix = format!("https://x.com/{}", "😀".repeat(2041));
+        for (matched, accepted) in [
+            (format!("{prefix}/"), true),
+            (format!("{prefix}//"), false),
+            ("https://x.com?u@a.com,".into(), false),
+            ("https://x.com?u@a.com1".into(), true),
+        ] {
+            let raw = Envelope {
+                extended: Some(Extended {
+                    matched: matched.clone(),
+                    ..Default::default()
+                }),
+                metadata: Some(Metadata { style: Some(2) }),
+            }
+            .encode_to_vec();
+            let preview = decode(&raw, &format!("before {matched} after")).unwrap();
+            assert_eq!(preview.layout, Some(PreviewLayout::Full));
+            assert_eq!(
+                preview.link.map(|l| l.matched_text),
+                accepted.then_some(matched)
+            );
+            assert!(decode(&raw, "unrelated").unwrap().link.is_none());
+        }
+    }
+
+    #[test]
     fn status_preview_inert_links() {
         for s in [
             "https://example.org/a",

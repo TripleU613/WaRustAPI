@@ -74,11 +74,40 @@ fn host_and_tail(rest: &str) -> bool {
     suffix(tld) && labels.split('.').all(label) && tokens(tail, None)
 }
 
-pub(super) fn recognized(s: &str) -> bool {
-    // A03's 4096 UTF-16 search window and A09's equality check.
-    if s.encode_utf16().take(4097).count() > 4096 {
-        return false;
+// 27N.A01 ends the authority with a non-word, end or underscore lookahead.
+// When a greedy user-info branch succeeds on a shorter authority, Matcher.find
+// commits to it. A09 then rejects the shorter string instead of retrying it
+// as a longer query. Only inspect possible suffixes after valid labels.
+fn has_host_prefix(mut rest: &str) -> bool {
+    while let Some((name, next)) = rest.split_once('.') {
+        if !label(name) {
+            break;
+        }
+        for (end, c) in next.char_indices().take(64) {
+            if !c.is_ascii_alphanumeric() && suffix(&next[..end]) {
+                return true;
+            }
+            if c == '.' {
+                break;
+            }
+        }
+        rest = next;
     }
+    false
+}
+
+pub(super) fn recognized(s: &str) -> bool {
+    // 1ae.A03 001c..0038 searches at most 4096 UTF-16 units. 1af.A00
+    // 001c..003c uses the original string and can add one following slash.
+    // No other expansion can satisfy A09's exact equality check.
+    let s = match s.encode_utf16().take(4098).count() {
+        0..=4096 => s,
+        4097 => match s.strip_suffix('/') {
+            Some(prefix) => prefix,
+            None => return false,
+        },
+        _ => return false,
+    };
     let Some((scheme, rest)) = s.split_once("://") else {
         return false;
     };
@@ -86,17 +115,21 @@ pub(super) fn recognized(s: &str) -> bool {
         return false;
     }
     // '?' may be either a query delimiter or part of the optional user info.
-    if host_and_tail(rest) {
-        return true;
+    if let Some((info, host)) = rest.split_once('@') {
+        let valid = match info.split_once(':') {
+            Some((name, password)) => tokens(name, Some(64)) && tokens(password, Some(25)),
+            None => tokens(info, Some(64)),
+        };
+        if valid {
+            if host_and_tail(host) {
+                return true;
+            }
+            if info.contains('?') && has_host_prefix(host) {
+                return false;
+            }
+        }
     }
-    let Some((info, host)) = rest.split_once('@') else {
-        return false;
-    };
-    let valid = match info.split_once(':') {
-        Some((name, password)) => tokens(name, Some(64)) && tokens(password, Some(25)),
-        None => tokens(info, Some(64)),
-    };
-    valid && host_and_tail(host)
+    host_and_tail(rest)
 }
 
 #[cfg(test)]
@@ -114,7 +147,16 @@ mod tests {
         let s = format!("https://x.com/{}", "😀".repeat(2041));
         assert_eq!(s.encode_utf16().count(), 4096);
         assert!(recognized(&s));
+        assert!(recognized(&format!("{s}/")));
+        assert!(!recognized(&format!("{s}//")));
         assert!(!recognized(&format!("{s}a")));
+        let incomplete = format!("https://x.com/{}%4/", "a".repeat(4080));
+        assert_eq!(incomplete.len(), 4097);
+        assert!(!recognized(&incomplete));
+        assert!(!recognized(&format!(
+            "https://x.com/{}😀",
+            "a".repeat(4081)
+        )));
         for (n, p, ok) in [(64, 25, true), (65, 25, false), (64, 26, false)] {
             assert_eq!(
                 recognized(&format!(

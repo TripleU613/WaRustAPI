@@ -36,19 +36,52 @@ The only entries are HTTP and HTTPS. The last flag is false, so at 0062
 pair before the optional punctuation trimming loop. A09 then requires
 exact equality to the supplied candidate. FWj.CR9 checks the body separately.
 
-**Inferred and tested offline.** Rust checks the entire candidate without
-searching substrings. It handles the pattern's label lengths, suffix and
+**Inferred and tested offline.** Rust checks exact candidate equality after applying the
+[first-match bounds](#first-match-bounds). It handles the pattern's label lengths, suffix and
 international ranges, port digit count, optional user information and
 percent-encoded tokens. The question mark can start a query or occur in
 user information. The wire text remains private and inert.
 
-The [53 fixtures](../../crates/whatsapp-api/fixtures/status-link-vectors.txt)
+The [75 fixtures](../../crates/whatsapp-api/fixtures/status-link-vectors.txt)
 use 1 for match and 0 for rejection. To reproduce, take the string at 0034
 in [27N](apk/2.26.43.72-status-previews/patterns.txt), undo the disassembler's
 doubled backslashes and braced Unicode escapes, and compile it with
 OpenJDK 27 Pattern.compile. For each line after its two-character prefix,
-use Matcher.matches and require an HTTP or HTTPS scheme as above.
+use Matcher.find and require a match at zero ending at the full length
+with an HTTP or HTTPS scheme as above. All fixture lines fit in the search window.
 Separate Rust tests cover UTF-16 length and user information token limits.
 
 **Unknown.** Full equivalence to Android ICU and substring boundary adjustments, remote thumbnail resolution, Android UI
 rendering and live results. This change adds no status writer.
+
+## First-match bounds
+
+**Confirmed, Android 2.26.43.72.** [1ae.A03](apk/2.26.43.72-status-previews/extract.txt)
+001c..003a truncates the regex input to 4096 UTF-16 units. At 0056
+it passes the original string to [1af.A00](apk/2.26.43.72-status-previews/bounds.txt),
+which extends the end by one if the following character is a slash.
+[Ict.A00](apk/2.26.43.72-status-boundaries/adjust.txt) checks the outer
+and inner boundary pairs. [Ict initialization](apk/2.26.43.72-status-boundaries/initial.txt),
+[Icu construction](apk/2.26.43.72-status-boundaries/pairs.txt) and
+[Icu.A00](apk/2.26.43.72-status-boundaries/is-pair.txt) pair parentheses,
+braces, brackets and matching markup characters. No pair starts with
+the first letter of an HTTP scheme or the zero sentinel at the start.
+Thus a full-string candidate cannot lose punctuation through this step.
+A03 00d0..00dc returns on the first accepted match with the flags from
+[1ae.A09](apk/2.26.43.72-status-previews/matcher.txt). A09 compares it
+with the entire supplied value.
+
+**Inferred Rust mapping.** A 4097-unit candidate can only pass if the
+last unit is a slash and the preceding window matches. An ambiguous
+query such as `https://x.com?u@a.com,` first matches through the second
+host because the optional user information is greedy. The comma prevents
+exact equality. With `a.com1` instead, the digit prevents the suffix
+boundary and the query interpretation can consume the full string.
+The bounded prefix check only runs when valid user information containing
+a question mark precedes a failed full host match.
+
+**Verified offline.** OpenJDK 27 and Rust agreed on 6650 generated
+combinations of user information, host labels, suffixes and tails.
+The retained vectors include 22 ambiguous cases. Decoder tests separately
+check supplementary characters, slash extension, body containment and
+layout survival. **Unknown** Android ICU equivalence outside these cases.

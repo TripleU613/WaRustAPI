@@ -1,0 +1,50 @@
+{
+  "adjust": {
+    "class": "LX/Ict;",
+    "file": "adjust.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A00",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/status_preview/matcher.rs"
+    ]
+  },
+  "initial": {
+    "class": "LX/Ict;",
+    "file": "initial.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "<clinit>",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/status_preview/matcher.rs"
+    ]
+  },
+  "is-pair": {
+    "class": "LX/Icu;",
+    "file": "is-pair.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A00",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/status_preview/matcher.rs"
+    ]
+  },
+  "pairs": {
+    "class": "LX/Icu;",
+    "file": "pairs.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "<init>",
+    "methods": 2,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/status_preview/matcher.rs"
+    ]
+  }
+}

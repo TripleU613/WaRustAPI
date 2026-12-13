@@ -8352,7 +8352,7 @@
         "x-cli": "events",
         "x-transport": "Android incoming private status events",
         "x-live": false,
-        "description": "Optional message metadata fragment on an extended text status. Layout is independent of the matched link. Matched text must occur in the body and match the HTTP or HTTPS candidate grammar within 4096 UTF-16 units. It remains an inert sender claim."
+        "description": "Optional message metadata fragment on an extended text status. Layout is independent of the matched link. Matched text must occur in the body and equal the first accepted HTTP or HTTPS match. The search covers 4096 UTF-16 units and can include one immediately following slash. It remains an inert sender claim."
       },
       "QuotedQuestionMetadata": {
         "type": "object",

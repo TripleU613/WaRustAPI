@@ -1,0 +1,25 @@
+# APK-derived structural disassembly: LX/Ict;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method <clinit>(V) flags=0x10009 registers=4
+  # full signature: LX/Ict;-><clinit>()V
+  0000..0004 op=1a const-string v1, "({["
+  0004..0008 op=1a const-string v0, ")}]"
+  0008..000c op=22 new-instance v3, LX/Icu;
+  000c..0012 op=70 invoke-direct {v3, v1, v0}, LX/Icu;-><init>(Ljava/lang/String;Ljava/lang/String;)V
+  0012..0016 op=69 sput-object v3, LX/Ict;->A02:LX/Icu;
+  0016..001a op=1a const-string v0, "*~_"
+  001a..001e op=22 new-instance v2, LX/Icu;
+  001e..0024 op=70 invoke-direct {v2, v0, v0}, LX/Icu;-><init>(Ljava/lang/String;Ljava/lang/String;)V
+  0024..0028 op=69 sput-object v2, LX/Ict;->A00:LX/Icu;
+  0028..002a op=12 const/4 v0, #0x2
+  002a..002e op=23 new-array v1, v0, [LX/Icu;
+  002e..0034 op=71 invoke-static {v3, v2, v1}, LX/1Xl;->A1Q(Ljava/lang/Object;Ljava/lang/Object;[Ljava/lang/Object;)V
+  0034..0038 op=22 new-instance v0, LX/Icu;
+  0038..003e op=70 invoke-direct {v0, v1}, LX/Icu;-><init>([LX/Icu;)V
+  003e..0042 op=69 sput-object v0, LX/Ict;->A01:LX/Icu;
+  0042..0044 op=0e return-void
+  # exception table: 0 try range(s)
+.end method
