@@ -769,6 +769,9 @@ pub struct Message {
     /// Link presentation attached to a text status, without fetching the link.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub status_preview: Option<Box<super::status_notification::StatusPreview>>,
+    /// Sender-provided forwarding label and attribution.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub forwarding: Option<Box<Forwarding>>,
     /// Question and answer snapshot supplied with a reply.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub quoted_question: Option<Box<QuotedQuestion>>,
@@ -910,5 +913,75 @@ mod keep_serialization_tests {
             serde_json::from_value::<crate::sync::EventEnvelope>(json).unwrap(),
             event
         );
+    }
+}
+
+/// Android forwarding context category.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+pub enum ForwardOrigin {
+    /// Android Unknown category.
+    Unknown,
+    /// Android Chat category.
+    Chat,
+    /// Android Status category.
+    Status,
+    /// Android Channels category.
+    Channels,
+    /// Android MetaAi category.
+    MetaAi,
+    /// Android Ugc category.
+    Ugc,
+}
+
+/// Android forwarding context category.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+pub enum ChannelContent {
+    /// Android Update category.
+    Update,
+    /// Android UpdateCard category.
+    UpdateCard,
+    /// Android LinkCard category.
+    LinkCard,
+}
+
+/// Unverified forwarding metadata from private message context.
+#[derive(Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct Forwarding {
+    /// Android base score before reshare policy.
+    pub score: i32,
+    /// Declared wire origin.
+    pub origin: ForwardOrigin,
+    /// Channel attribution.
+    pub channel: Option<ForwardedChannel>,
+    /// Claimed business owner.
+    pub business_owner: Option<String>,
+    /// Claimed bot identifier.
+    pub bot: Option<String>,
+}
+impl std::fmt::Debug for Forwarding {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str("Forwarding([redacted])")
+    }
+}
+
+/// Unverified forwarding metadata from private message context.
+#[derive(Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct ForwardedChannel {
+    /// Channel address.
+    pub jid: String,
+    /// Channel message number or -1 when absent.
+    pub server_message_id: i32,
+    /// Display name.
+    pub name: String,
+    /// Profile name.
+    pub profile_name: Option<String>,
+    /// Accessibility description.
+    pub accessibility_text: Option<String>,
+    /// Channel content category.
+    pub kind: Option<ChannelContent>,
+}
+impl std::fmt::Debug for ForwardedChannel {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str("ForwardedChannel([redacted])")
     }
 }

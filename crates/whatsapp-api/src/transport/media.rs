@@ -1587,7 +1587,13 @@ mod tests {
                 nested(3, b"\xda\x06\x0f\x0a\x0a\x0a\x051@lid\x1a\x01Q\x12\x01A"),
             ]
             .concat();
-            cover(&[b"\x1a\x01C".as_slice(), &nested(17, &nested(68, &pair))].concat())
+            cover(
+                &[
+                    b"\x1a\x01C".as_slice(),
+                    &nested(17, &[nested(68, &pair), b"\xb0\x01\x01".to_vec()].concat()),
+                ]
+                .concat(),
+            )
         } else {
             cover(b"\x1a\x01C")
         };
@@ -1652,6 +1658,7 @@ mod tests {
             panic!()
         };
         if tag == 106 {
+            assert_eq!(m.forwarding.as_ref().unwrap().score, 1);
             let pair = m.quoted_question.as_ref().unwrap();
             assert_eq!(pair.prompt.as_deref(), Some("?"));
             assert_eq!(pair.response, "A");

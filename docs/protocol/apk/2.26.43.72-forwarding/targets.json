@@ -1,0 +1,82 @@
+{
+  "forwarding-9a7": {
+    "class": "LX/9A7;",
+    "file": "9A7.txt",
+    "method_filter": "dynamicMethod",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/forwarding.rs",
+      "crates/whatsapp-api/src/model/message.rs"
+    ]
+  },
+  "forwarding-9bl-fornumber": {
+    "class": "LX/9bL;",
+    "file": "9bL-forNumber.txt",
+    "method_filter": "forNumber",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/forwarding.rs",
+      "crates/whatsapp-api/src/model/message.rs"
+    ]
+  },
+  "forwarding-9bl-values": {
+    "class": "LX/9bL;",
+    "file": "9bL-values.txt",
+    "method_filter": "<clinit>",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/forwarding.rs",
+      "crates/whatsapp-api/src/model/message.rs"
+    ]
+  },
+  "forwarding-bns": {
+    "class": "LX/BNs;",
+    "file": "BNs.txt",
+    "method_filter": "dynamicMethod",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/forwarding.rs",
+      "crates/whatsapp-api/src/model/message.rs"
+    ]
+  },
+  "forwarding-count": {
+    "class": "LX/Jue;",
+    "file": "count.txt",
+    "method_filter": "A01",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/forwarding.rs",
+      "crates/whatsapp-api/src/model/message.rs"
+    ]
+  },
+  "forwarding-dcr": {
+    "class": "LX/Dcr;",
+    "file": "Dcr.txt",
+    "method_filter": "dynamicMethod",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/forwarding.rs",
+      "crates/whatsapp-api/src/model/message.rs"
+    ]
+  },
+  "forwarding-kind": {
+    "class": "LX/9b8;",
+    "file": "kind.txt",
+    "method_filter": "<clinit>",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/forwarding.rs",
+      "crates/whatsapp-api/src/model/message.rs"
+    ]
+  },
+  "forwarding-length": {
+    "class": "LX/Jue;",
+    "file": "length.txt",
+    "method_filter": "A00",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/forwarding.rs",
+      "crates/whatsapp-api/src/model/message.rs"
+    ]
+  }
+}

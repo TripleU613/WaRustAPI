@@ -1,0 +1,68 @@
+# class: LX/9A7;
+# extends: Lcom/google/protobuf/GeneratedMessageLite;
+
+.method public dynamicMethod(LLLL)  # .registers 8
+    # full signature: LX/9A7;->dynamicMethod(Lcom/google/protobuf/GeneratedMessageLite$MethodToInvoke;Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    0000..0006  invoke-virtual  {v5}, Ljava/lang/Enum;->ordinal()I
+    0006..0008  move-result  v2
+    0008..000a  const/4  v1, #0x1
+    000a..000c  const/4  v0, #0x0
+    000c..0012  packed-switch  v2, payload@0xd8, cases=[0:@0x7c, 1:@0x7a, 2:@0x1c, 3:@0xcc, 4:@0x8c, 5:@0x86, 6:@0x98], default@0x12
+    0012..0018  invoke-static  {}, LX/8t1;->A1K()Ljava/lang/UnsupportedOperationException;
+    0018..001a  move-result-object  v0
+    001a..001c  throw  v0
+    001c..0020  sget-object  v3, LX/AKr;->A00:Lcom/google/protobuf/Internal$EnumVerifier;
+    0020..0024  const/16  v0, #0x8
+    0024..0028  new-array  v2, v0, [Ljava/lang/Object;
+    0028..002e  invoke-static  {v2}, LX/8t2;->A1Y([Ljava/lang/Object;)V
+    002e..0032  const-string  v0, "newsletterJid_"
+    0032..0036  aput-object  v0, v2, v1
+    0036..003a  const-string  v1, "serverMessageId_"
+    003a..003c  const/4  v0, #0x2
+    003c..0040  aput-object  v1, v2, v0
+    0040..0044  const-string  v1, "newsletterName_"
+    0044..0046  const/4  v0, #0x3
+    0046..004a  aput-object  v1, v2, v0
+    004a..004e  const-string  v0, "contentType_"
+    004e..0054  invoke-static  {v0, v3, v2}, LX/8t1;->A1X(Ljava/lang/Object;Ljava/lang/Object;[Ljava/lang/Object;)V
+    0054..0058  const-string  v1, "accessibilityText_"
+    0058..005a  const/4  v0, #0x6
+    005a..005e  aput-object  v1, v2, v0
+    005e..0062  const-string  v1, "profileName_"
+    0062..0064  const/4  v0, #0x7
+    0064..0068  aput-object  v1, v2, v0
+    0068..006c  const-string  v1, "\u{1}\u{6}\0\u{1}\u{1}\u{6}\u{6}\0\0\0\u{1}ဈ\0\u{2}င\u{1}\u{3}ဈ\u{2}\u{4}\u{180c}\u{3}\u{5}ဈ\u{4}\u{6}ဈ\u{5}"
+    006c..0070  sget-object  v0, LX/9A7;->DEFAULT_INSTANCE:LX/9A7;
+    0070..0076  invoke-static  {v0, v1, v2}, Lcom/google/protobuf/GeneratedMessageLite;->newMessageInfo(Lcom/google/protobuf/MessageLite;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/Object;
+    0076..0078  move-result-object  v0
+    0078..007a  return-object  v0
+    007a..007c  return-object  v0
+    007c..0082  invoke-static  {v1}, Ljava/lang/Byte;->valueOf(B)Ljava/lang/Byte;
+    0082..0084  move-result-object  v0
+    0084..0086  return-object  v0
+    0086..008a  sget-object  v0, LX/9A7;->DEFAULT_INSTANCE:LX/9A7;
+    008a..008c  return-object  v0
+    008c..0090  new-instance  v0, LX/98I;
+    0090..0096  invoke-direct  {v0}, LX/98I;-><init>()V
+    0096..0098  return-object  v0
+    0098..009c  sget-object  v0, LX/9A7;->PARSER:Lcom/google/protobuf/Parser;
+    009c..00a0  if-nez  v0, +0x1d
+    00a0..00a4  const-class  v1, LX/9A7;
+    00a4..00a6  monitor-enter
+    00a6..00aa  sget-object  v0, LX/9A7;->PARSER:Lcom/google/protobuf/Parser;
+    00aa..00ae  if-nez  v0, +0xc
+    00ae..00b2  sget-object  v0, Lcom/google/protobuf/AbstractParser;->EMPTY_REGISTRY:Lcom/google/protobuf/ExtensionRegistryLite;
+    00b2..00b6  sget-object  v0, LX/9A7;->DEFAULT_INSTANCE:LX/9A7;
+    00b6..00bc  invoke-static  {v0}, LX/8t1;->A0Y(Lcom/google/protobuf/GeneratedMessageLite;)Lcom/google/protobuf/GeneratedMessageLite$DefaultInstanceBasedParser;
+    00bc..00be  move-result-object  v0
+    00be..00c2  sput-object  v0, LX/9A7;->PARSER:Lcom/google/protobuf/Parser;
+    00c2..00c4  monitor-exit
+    00c4..00c6  return-object  v0
+    00c6..00c8  move-exception  v0
+    00c8..00ca  monitor-exit
+    00ca..00cc  throw  v0
+    00cc..00d0  new-instance  v0, LX/9A7;
+    00d0..00d6  invoke-direct  {v0}, LX/9A7;-><init>()V
+    00d6..00d8  return-object  v0
+    00d8..00fc  packed-switch-payload  size=7
+.end method

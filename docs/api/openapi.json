@@ -7451,6 +7451,106 @@
         "x-live": false,
         "description": "Optional message metadata fragment. Sender-supplied prompt or caption, original media category and response. The optional server ID can be zero. The snapshot carries no attachment selector and does not verify a parent."
       },
+      "ForwardingMetadata": {
+        "type": "object",
+        "required": [
+          "forwarding"
+        ],
+        "properties": {
+          "forwarding": {
+            "type": "object",
+            "required": [
+              "score",
+              "origin",
+              "channel",
+              "business_owner",
+              "bot"
+            ],
+            "properties": {
+              "score": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 2147483647
+              },
+              "origin": {
+                "enum": [
+                  "Unknown",
+                  "Chat",
+                  "Status",
+                  "Channels",
+                  "MetaAi",
+                  "Ugc"
+                ]
+              },
+              "channel": {
+                "type": [
+                  "object",
+                  "null"
+                ],
+                "required": [
+                  "jid",
+                  "server_message_id",
+                  "name",
+                  "profile_name",
+                  "accessibility_text",
+                  "kind"
+                ],
+                "properties": {
+                  "jid": {
+                    "type": "string"
+                  },
+                  "server_message_id": {
+                    "type": "integer",
+                    "format": "int32"
+                  },
+                  "name": {
+                    "type": "string"
+                  },
+                  "profile_name": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "accessibility_text": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "kind": {
+                    "enum": [
+                      null,
+                      "Update",
+                      "UpdateCard",
+                      "LinkCard"
+                    ]
+                  }
+                },
+                "additionalProperties": false
+              },
+              "business_owner": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "bot": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "additionalProperties": false,
+        "x-cli": "events",
+        "x-transport": "Android private message context",
+        "x-live": false,
+        "description": "Optional message fragment for sender-declared forwarding. Base score precedes reshare policy. Attribution does not verify identity."
+      },
       "LocationRequestContent": {
         "oneOf": [
           {
@@ -12731,6 +12831,9 @@
         },
         "x-quoted-question-metadata": {
           "$ref": "#/components/schemas/QuotedQuestionMetadata"
+        },
+        "x-forwarding-metadata": {
+          "$ref": "#/components/schemas/ForwardingMetadata"
         },
         "x-location-request-content": {
           "$ref": "#/components/schemas/LocationRequestContent"

@@ -1,0 +1,50 @@
+{
+  "9A7.txt": {
+    "bytes": 3775,
+    "sha256": "db152a21b73648e34e69ab333fae107071a9519aa31a2c91073ad9432e28330a"
+  },
+  "9bL-forNumber.txt": {
+    "bytes": 1137,
+    "sha256": "e81046d59806c9b60a5b59458cee448e7466a4601ba7744510fbb32beacef4af"
+  },
+  "9bL-values.txt": {
+    "bytes": 2146,
+    "sha256": "08f8a1799b4caae467daaea718bd52918b7372a5435d65765ae89895056dc855"
+  },
+  "BNs.txt": {
+    "bytes": 2894,
+    "sha256": "c99185cfc24761c4da0435191bca2e9f5dddd44e2d962efc705e310e5fd978e4"
+  },
+  "Dcr.txt": {
+    "bytes": 3152,
+    "sha256": "8a3372f58c55f1ef96d226e99810364e98a722f700362ee65de8678e90a78ce4"
+  },
+  "count.txt": {
+    "bytes": 1969,
+    "sha256": "f3c235e860ad2373677a460002547d4b184b2880f35dc20c21a2d29ea81f2f20"
+  },
+  "kind.txt": {
+    "bytes": 1234,
+    "sha256": "24d9cb31124abf933cdb394313867ba63e0364ac9a02de10287699ced647dabf"
+  },
+  "length.txt": {
+    "bytes": 651,
+    "sha256": "90ba9afc5ec244ab249b266f1fd4bcaf6df21856e08e05a3c820f6f58f68528d"
+  },
+  "manifest.json": {
+    "bytes": 1000,
+    "sha256": "af9eafff8b7060c2d4513d4adb98ec0d35c98c8b86dcf2b4ab47a31ae8fd25ef"
+  },
+  "reader.txt": {
+    "bytes": 8676,
+    "sha256": "e6127f1bd30df5b6414c2c3f901161e239936f8969af6ae345879627dea01f1a"
+  },
+  "targets.json": {
+    "bytes": 2215,
+    "sha256": "051fb5c6717e5b00e6ddb7ee961995b427a0fc21fd7d353c4554cfa9dd441d83"
+  },
+  "writer.txt": {
+    "bytes": 551,
+    "sha256": "acb0c24a8d06cd37a761e327595bb62e442d9717015804404f980bda8af2065e"
+  }
+}

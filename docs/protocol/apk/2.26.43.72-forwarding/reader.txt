@@ -1,0 +1,174 @@
+# class: LX/F2g;
+# extends: Ljava/lang/Object;
+.method public A05(VLLLL)  # .registers 52
+    1286..128a  iget  v5, v2, LX/DiB;->bitField0_:I
+    128a..128e  and-int/lit16  v5, v5, #0x100
+    128e..1292  if-eqz  v5, +0x114
+    1292..1296  iget-boolean  v5, v2, LX/DiB;->isForwarded_:Z
+    1296..129a  if-eqz  v5, +0x110
+    129a..129e  const-wide/16  v5, #0x1
+    129e..12a4  invoke-virtual  {v0, v5, v6}, LX/18U;->A0L(J)V
+    12a4..12a6  const/4  v6, #0x1
+    12a6..12aa  iget  v5, v2, LX/DiB;->bitField0_:I
+    12aa..12ae  and-int/lit16  v5, v5, #0x80
+    12ae..12b2  if-eqz  v5, +0x8
+    12b2..12b6  iget  v5, v2, LX/DiB;->forwardingScore_:I
+    12b6..12bc  invoke-static  {v6, v5}, Ljava/lang/Math;->max(II)I
+    12bc..12be  move-result  v6
+    12be..12c2  iput  v6, v0, LX/18U;->A02:I
+    12c2..12c6  iget  v5, v2, LX/DiB;->forwardOrigin_:I
+    12c6..12cc  invoke-static  {v5}, LX/9bL;->forNumber(I)LX/9bL;
+    12cc..12ce  move-result-object  v5
+    12ce..12d2  if-nez  v5, +0x4
+    12d2..12d6  sget-object  v5, LX/9bL;->A06:LX/9bL;
+    12d6..12dc  invoke-static  {v5}, LX/A2u;->A00(LX/9bL;)LX/1eF;
+    12dc..12de  move-result-object  v5
+    12de..12e2  iput-object  v5, v0, LX/18U;->A0G:LX/1eF;
+    12e2..12e6  iget  v6, v2, LX/DiB;->bitField0_:I
+    12e6..12ea  const/high16  v5, #0x2000000
+    12ea..12ec  and-int/2addr  v6, v5
+    12ec..12f2  invoke-static  {v6}, LX/2L9;->A1M(I)Z
+    12f2..12f4  move-result  v5
+    12f4..12f8  const-string  v13, ""
+    12f8..12fa  const/4  v12, #0x0
+    12fa..12fe  if-eqz  v5, +0x73
+    12fe..1302  iget-object  v11, v2, LX/DiB;->forwardedNewsletterMessageInfo_:LX/9A7;
+    1302..1306  if-nez  v11, +0x4
+    1306..130a  sget-object  v11, LX/9A7;->DEFAULT_INSTANCE:LX/9A7;
+    130a..130e  iget  v5, v11, LX/9A7;->bitField0_:I
+    130e..1312  and-int/lit8  v5, v5, #0x1
+    1312..1316  if-eqz  v5, +0x67
+    1316..131a  iget-object  v6, v11, LX/9A7;->newsletterJid_:Ljava/lang/String;
+    131a..131e  sget-object  v5, LX/1cO;->A03:LX/1cQ;
+    131e..1324  invoke-virtual  {v5, v6}, LX/1cQ;->A02(Ljava/lang/String;)LX/1cO;
+    1324..1326  move-result-object  v18
+    1326..132a  iget  v6, v11, LX/9A7;->bitField0_:I
+    132a..132e  and-int/lit8  v5, v6, #0x4
+    132e..1332  if-eqz  v5, +0x20b
+    1332..1336  iget-object  v15, v11, LX/9A7;->newsletterName_:Ljava/lang/String;
+    1336..133a  and-int/lit8  v5, v6, #0x20
+    133a..133e  if-eqz  v5, +0x202
+    133e..1342  iget-object  v10, v11, LX/9A7;->profileName_:Ljava/lang/String;
+    1342..1346  if-eqz  v18, +0x4f
+    1346..134c  invoke-static  {v15}, LX/Jue;->A00(Ljava/lang/CharSequence;)I
+    134c..134e  move-result  v5
+    134e..1352  const/16  v6, #0x64
+    1352..1356  if-gt  v5, v6, +0x47
+    1356..135c  invoke-static  {v10}, LX/Jue;->A00(Ljava/lang/CharSequence;)I
+    135c..135e  move-result  v5
+    135e..1362  if-gt  v5, v6, +0x41
+    1362..1366  iget  v8, v11, LX/9A7;->bitField0_:I
+    1366..136a  and-int/lit8  v5, v8, #0x2
+    136a..136e  if-eqz  v5, +0x1e7
+    136e..1372  iget  v6, v11, LX/9A7;->serverMessageId_:I
+    1372..1376  and-int/lit8  v5, v8, #0x8
+    1376..137a  if-eqz  v5, +0x1dd
+    137a..137e  iget  v5, v11, LX/9A7;->contentType_:I
+    137e..1384  invoke-static  {v5}, LX/9b8;->forNumber(I)LX/9b8;
+    1384..1386  move-result-object  v5
+    1386..138a  if-nez  v5, +0x4
+    138a..138e  sget-object  v5, LX/9b8;->A02:LX/9b8;
+    138e..1394  invoke-virtual  {v5}, Ljava/lang/Enum;->ordinal()I
+    1394..1396  move-result  v14
+    1396..1398  const/4  v5, #0x0
+    1398..139c  if-eq  v14, v5, +0x1c8
+    139c..139e  const/4  v5, #0x1
+    139e..13a2  if-eq  v14, v5, +0x1c1
+    13a2..13a4  const/4  v5, #0x2
+    13a4..13a8  if-eq  v14, v5, +0x1ba
+    13a8..13ac  const/16  v19, #0x0
+    13ac..13b0  and-int/lit8  v5, v8, #0x10
+    13b0..13b4  if-eqz  v5, +0x1b1
+    13b4..13b8  iget-object  v5, v11, LX/9A7;->accessibilityText_:Ljava/lang/String;
+    13b8..13bc  new-instance  v8, LX/AQH;
+    13bc..13c0  move-object/from16  v21, v5
+    13c0..13c4  move-object/from16  v22, v10
+    13c4..13c8  move/from16  v23, v6
+    13c8..13cc  move-object/from16  v20, v15
+    13cc..13d0  move-object/from16  v17, v8
+    13d0..13d6  invoke-direct/range  {v17..v23}, LX/AQH;-><init>(LX/1cO;LX/9a6;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;I)V
+    13d6..13da  const-class  v5, LX/AQH;
+    13da..13e0  invoke-static  {v8, v0, v5}, LX/8t2;->A1R(LX/1eI;LX/18U;Ljava/lang/Class;)V
+    13e0..13e4  iget  v6, v2, LX/DiB;->bitField0_:I
+    13e4..13e8  const/high16  v5, #0x4000000
+    13e8..13ea  and-int/2addr  v6, v5
+    13ea..13ee  if-eqz  v6, +0x20
+    13ee..13f2  iget-object  v6, v2, LX/DiB;->businessMessageForwardInfo_:LX/BNs;
+    13f2..13f6  if-nez  v6, +0x4
+    13f6..13fa  sget-object  v6, LX/BNs;->DEFAULT_INSTANCE:LX/BNs;
+    13fa..13fe  iget  v5, v6, LX/BNs;->bitField0_:I
+    13fe..1402  and-int/lit8  v5, v5, #0x1
+    1402..1406  if-eqz  v5, +0x14
+    1406..140a  iget-object  v5, v6, LX/BNs;->businessOwnerJid_:Ljava/lang/String;
+    140a..1410  invoke-static  {v5}, LX/6of;->A0d(Ljava/lang/String;)Lcom/whatsapp/infra/core/jid/UserJid;
+    1410..1412  move-result-object  v5
+    1412..1416  if-eqz  v5, +0xc
+    1416..141a  new-instance  v6, LX/AQG;
+    141a..1420  invoke-direct  {v6, v12, v5}, LX/AQG;-><init>(LX/0wj;Lcom/whatsapp/infra/core/jid/UserJid;)V
+    1420..1424  const-class  v5, LX/AQG;
+    1424..142a  invoke-static  {v6, v0, v5}, LX/8t2;->A1R(LX/1eI;LX/18U;Ljava/lang/Class;)V
+    142a..142e  iget  v5, v2, LX/DiB;->bitField1_:I
+    142e..1432  and-int/lit8  v5, v5, #0x8
+    1432..1436  if-eqz  v5, +0x42
+    1436..143a  iget-object  v6, v2, LX/DiB;->forwardedAiBotMessageInfo_:LX/Dcr;
+    143a..143e  if-nez  v6, +0x4
+    143e..1442  sget-object  v6, LX/Dcr;->DEFAULT_INSTANCE:LX/Dcr;
+    1442..1446  iget  v5, v6, LX/Dcr;->bitField0_:I
+    1446..144a  and-int/lit8  v5, v5, #0x2
+    144a..144e  if-eqz  v5, +0x36
+    144e..1452  iget-object  v6, v6, LX/Dcr;->botJid_:Ljava/lang/String;
+    1452..1456  sget-object  v5, LX/0xC;->A01:LX/0xE;
+    1456..145c  invoke-virtual  {v5, v6}, LX/0xE;->A03(Ljava/lang/String;)LX/0xC;
+    145c..145e  move-result-object  v8
+    145e..1462  if-eqz  v8, +0x2c
+    1462..1466  new-instance  v6, LX/1eL;
+    1466..146c  invoke-direct  {v6, v8}, LX/1eL;-><init>(LX/0xC;)V
+    146c..1470  const-class  v5, LX/1eL;
+    1470..1476  invoke-static  {v6, v0, v5}, LX/8t2;->A1R(LX/1eI;LX/18U;Ljava/lang/Class;)V
+    1476..147a  sget-object  v6, LX/DE1;->A04:LX/DE1;
+    147a..147e  new-instance  v5, LX/FMR;
+    147e..1484  invoke-direct  {v5, v12, v6, v13}, LX/FMR;-><init>(Lcom/whatsapp/infra/core/jid/UserJid;LX/DE1;Ljava/lang/String;)V
+    1484..148a  invoke-static  {v0, v5}, LX/DEH;->A01(LX/18U;LX/FMR;)V
+    148a..148e  sget-object  v5, LX/1cK;->A00:LX/0xC;
+    148e..1494  invoke-virtual  {v8, v5}, Ljava/lang/Object;->equals(Ljava/lang/Object;)Z
+    1494..1496  move-result  v5
+    1496..149a  if-eqz  v5, +0x10
+    149a..149e  iget-object  v6, v0, LX/18U;->A0G:LX/1eF;
+    149e..14a2  sget-object  v5, LX/1eF;->A07:LX/1eF;
+    14a2..14a6  if-eq  v6, v5, +0x6
+    14a6..14aa  sget-object  v5, LX/1eF;->A08:LX/1eF;
+    14aa..14ae  if-ne  v6, v5, +0x6
+    14ae..14b2  sget-object  v5, LX/1eF;->A02:LX/1eF;
+    14b2..14b6  iput-object  v5, v0, LX/18U;->A0G:LX/1eF;
+    1712..1714  move-object  v5, v12
+    1714..1718  goto/16  -0x1ae
+    1718..171c  sget-object  v19, LX/9a6;->A02:LX/9a6;
+    171c..1720  goto/16  -0x1b8
+    1720..1724  sget-object  v19, LX/9a6;->A04:LX/9a6;
+    1724..1728  goto/16  -0x1bc
+    1728..172c  sget-object  v19, LX/9a6;->A03:LX/9a6;
+    172c..1730  goto/16  -0x1c0
+    1730..1734  move-object/from16  v19, v12
+    1734..1738  goto/16  -0x1c4
+    1738..173a  const/4  v6, #0xff (-1)
+    173a..173e  goto/16  -0x1e4
+    173e..1740  move-object  v10, v12
+    1740..1744  goto/16  -0x1ff
+    1744..1746  move-object  v15, v13
+    1746..174a  goto/16  -0x208
+    26ba..26be  iget-object  v5, v2, LX/DiB;->featureEligibilities_:LX/99u;
+    26be..26c2  if-nez  v5, +0x4
+    26c2..26c6  sget-object  v5, LX/99u;->DEFAULT_INSTANCE:LX/99u;
+    26c6..26ca  iget-boolean  v5, v5, LX/99u;->canBeReshared_:Z
+    26ca..26ce  if-eqz  v5, +0x18
+    26ce..26d0  const/4  v6, #0x0
+    26d0..26d4  iget  v5, v2, LX/DiB;->bitField0_:I
+    26d4..26d8  and-int/lit16  v5, v5, #0x80
+    26d8..26dc  if-eqz  v5, +0x8
+    26dc..26e0  iget  v5, v2, LX/DiB;->forwardingScore_:I
+    26e0..26e6  invoke-static  {v3, v5}, Ljava/lang/Math;->max(II)I
+    26e6..26e8  move-result  v6
+    26e8..26ec  iput  v6, v0, LX/18U;->A02:I
+    26ec..26f2  invoke-static  {v0}, LX/8vT;->A01(LX/18U;)LX/AQc;
+    26f2..26f4  move-result-object  v3
+    26f4..26fa  invoke-virtual  {v3, v7}, LX/AQc;->A0D(Z)V

@@ -1,0 +1,12 @@
+# class: LX/F2d;
+# extends: Ljava/lang/Object;
+.method public A05(LLL)  # .registers 23
+    08c4..08c8  iget  v0, v1, LX/DiB;->bitField0_:I
+    08c8..08cc  or-int/lit16  v0, v0, #0x100
+    08cc..08d0  iput  v0, v1, LX/DiB;->bitField0_:I
+    08d0..08d4  iput-boolean  v10, v1, LX/DiB;->isForwarded_:Z
+    08d4..08d8  iget  v0, v9, LX/18U;->A02:I
+    08d8..08de  invoke-virtual  {v7, v0}, LX/DWL;->A05(I)V
+    08de..08e2  iget-object  v0, v9, LX/18U;->A0G:LX/1eF;
+    08e2..08e6  if-nez  v0, +0x1ee
+    08e6..08ea  sget-object  v0, LX/9bL;->A06:LX/9bL;

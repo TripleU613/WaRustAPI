@@ -1,0 +1,40 @@
+# class: LX/Jue;
+# extends: Ljava/lang/Object;
+
+.method public A01(ILII)  # .registers 7
+    # full signature: LX/Jue;->A01(Ljava/lang/CharSequence;II)I
+    0000..0002  const/4  v0, #0x0
+    0002..0008  invoke-interface  {v4}, Ljava/lang/CharSequence;->length()I
+    0008..000a  move-result  v2
+    000a..000e  if-ltz  v5, +0x21
+    000e..0012  if-gt  v6, v2, +0x1f
+    0012..0016  if-gt  v5, v6, +0x1d
+    0016..0018  const/4  v3, #0x0
+    0018..001c  if-nez  v2, +0x3
+    001c..001e  return  v0
+    001e..0022  new-instance  v2, LX/1cc;
+    0022..0028  invoke-direct  {v2, v4}, LX/1cc;-><init>(Ljava/lang/CharSequence;)V
+    0028..002c  if-ge  v5, v6, +0x11
+    002c..0030  iput  v5, v2, LX/1cc;->A00:I
+    0030..0032  const/4  v0, #0x0
+    0032..0038  invoke-static  {v2, v0}, LX/1cd;->A00(LX/1cb;Z)J
+    0038..003a  move-result-wide  v0
+    003a..0040  invoke-virtual  {v2, v5, v0, v1}, LX/1cc;->A03(IJ)I
+    0040..0042  move-result  v0
+    0042..0044  add-int/2addr  v5, v0
+    0044..0048  add-int/lit8  v3, v3, #0x1
+    0048..004a  goto  -0x10
+    004a..004c  return  v3
+    004c..0050  const-string  v0, "Invalid indexes: begin="
+    0050..0056  invoke-static  {v5, v0}, LX/1Xl;->A14(ILjava/lang/String;)Ljava/lang/StringBuilder;
+    0056..0058  move-result-object  v1
+    0058..005c  const-string  v0, ", end="
+    005c..0062  invoke-virtual  {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    0062..0068  invoke-virtual  {v1, v6}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+    0068..006c  const-string  v0, ", length="
+    006c..0072  invoke-static  {v0, v1, v2}, LX/1Xl;->A11(Ljava/lang/String;Ljava/lang/StringBuilder;I)Ljava/lang/String;
+    0072..0074  move-result-object  v1
+    0074..0078  new-instance  v0, Ljava/lang/IndexOutOfBoundsException;
+    0078..007e  invoke-direct  {v0, v1}, Ljava/lang/IndexOutOfBoundsException;-><init>(Ljava/lang/String;)V
+    007e..0080  throw  v0
+.end method
