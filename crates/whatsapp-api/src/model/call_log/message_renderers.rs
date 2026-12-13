@@ -38,6 +38,8 @@ pub struct ReminderRenderInputs<'a> {
     pub resolved: Option<&'a str>,
     /// 6qC.A07 formatted duration for positive 1eQ.Asl, otherwise None.
     pub duration: Option<&'a str>,
+    /// Raw 1eQ.Asl seconds, used when no formatted duration was supplied.
+    pub duration_seconds: Option<i32>,
     /// BUa with the order_status discriminator.
     pub order_status: bool,
     /// Location icon selection from feature 0x722a.
@@ -369,7 +371,7 @@ impl ReminderRenderInputs<'_> {
         let mut value = caption_value(caption, icon, label, question);
         let video = matches!(owner, "Cqt" | "Cqm");
         if (video || owner == "Cqx")
-            && let Some(duration) = self.duration
+            && let Some(duration) = self.media_duration(false)
         {
             value.push_str(&format!(" ({duration})"));
         }

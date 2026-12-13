@@ -11,6 +11,8 @@ mod message_headings;
 mod message_mask;
 pub use message_context::{ReminderContext, ReminderLink};
 mod message_attachments;
+mod message_audio;
+pub use message_audio::{ReminderAudio, ReminderTranscription, TranscriptTrigger};
 mod message_details;
 mod message_files;
 pub use message_attachments::{ReminderFile, ReminderMedia, ReminderPin};

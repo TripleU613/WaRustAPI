@@ -1825,8 +1825,8 @@ with 128 code points, preserving an empty name in compact mode.
 | Adj.A00, 6Ep.B0g | Music requires ADc.A05. Event levels below 2 for 0x67fa return 6Ek. |
 
 **Inferred** offline integration uses caller-supplied local values including
-CAS.A00 and CAS.A01, resolved captions and the formatted 6qC.A07 duration
-only for positive Asl. [6qC.A0M](apk/2.26.43.72-call-reminder-media-text/preview6qCA0M.txt)
+CAS.A00 and CAS.A01 and resolved captions. Supply raw Asl seconds or
+a formatted 6qC.A07 duration. See [audio sources](#audio-reminder-sources). [6qC.A0M](apk/2.26.43.72-call-reminder-media-text/preview6qCA0M.txt)
 selects a locale pattern. **Unknown** active locale patterns, live feature
 values and handset display. These helpers perform no media download.
 
@@ -1906,3 +1906,53 @@ values, calendar strings, system extension MIME and the 6Et source.
 **Unknown** exact platform and locale differences, availability of these
 values on live rows, and output on a handset. No contact, transcript or file
 content is needed in logs. Debug output for these inputs is redacted.
+
+### Audio reminder sources
+
+**Confirmed** in Android 2.26.43.72. [Adl.A00](apk/2.26.43.72-call-reminder-media/previewAdlA00.txt)
+uses 18U.A05 == 1 for compact previews. Expanded wording calls
+[Jzu.A02](apk/2.26.43.72-call-reminder-audio-documents/previewJzuA02.txt),
+which accepts subtype 1 immediately. For other subtypes with the exact MIME
+`audio/ogg; codecs=opus`, [Jzu.A01](apk/2.26.43.72-call-reminder-audio-source/previewJzuA01.txt)
+accepts a false 1dX.A0a result, and otherwise calls
+[Jzu.A00](apk/2.26.43.72-call-reminder-voice-mode/previewJzuA00.txt)
+which accepts a true result. With a stable message these exhaust both branches.
+
+**Confirmed** transcript selection, in order, for an existing nonempty 8tC.A0m.
+
+1. [IXK.A0M](apk/2.26.43.72-call-reminder-voice-mode/previewIXKA0M.txt)
+   checks 0xb4a and the enabled preference.
+   [IXK.A07](apk/2.26.43.72-call-reminder-voice-language/previewIXKA07.txt)
+   reads 0x1b73. Engine zero selects the speech recognizer. An unavailable
+   recognizer or a callback count above a positive Ja2.A09 limit causes a
+   Unity fallback. [Jpb](apk/2.26.43.72-call-reminder-voice-engine/previewJpbinit.txt)
+   stores the effective engine in A01. Only the speech recognizer has
+   [ordinal zero](apk/2.26.43.72-call-reminder-voice-engine/previewJQAclinit.txt)
+   and maps to [02X.A00](apk/2.26.43.72-call-reminder-voice-language/previewJXwA00.txt).
+   This reaches true directly at 004e. With stable settings, the remaining
+   engines cannot pass [IXK.A0G](apk/2.26.43.72-call-reminder-voice-language/previewIXKA0G.txt),
+   which requires that same ordinal. They check for a non-null
+   [global language preference](apk/2.26.43.72-call-reminder-voice-language/previewIXKA09.txt).
+2. [IXK.A08](apk/2.26.43.72-call-reminder-audio-source/previewIXKA08.txt)
+   returns NONE if unavailable, MANUAL without 0x1a98 and AUTOMATIC with
+   0x1a98 but without 0x367d. With both enabled, saved mode 2 is automatic,
+   mode 0 uses 0x367c and all other values are manual. See
+   [BrC](apk/2.26.43.72-call-reminder-audio-source/previewBrCclinit.txt).
+3. Adl.A00 0096..010e requires AUTOMATIC, Ja2.A07 and a clear 0x8f57.
+   A positive 0x8f58 caps the transcript before the existing grapheme formatter.
+
+**Observed offline** in `assets/cldr_strings.pack` (SHA-256
+`e731f6ad7a19bdd5fe9a8a94a87c612ef8240bb54615976779f811563d768c9b`).
+[6qC.A07](apk/2.26.43.72-call-reminder-voice-mode/preview6qCA07.txt)
+passes false for colon substitution. [6qC.A0M](apk/2.26.43.72-call-reminder-voice-mode/preview6qCA0M.txt)
+uses [0Fc.A0I](apk/2.26.43.72-call-reminder-audio-source/preview0FcA0I.txt)
+keys 0xdd and 0xde. English records at byte offsets 32889 and 32897 point
+to `h:mm:ss` and `m:ss` at 180033 and 180036. English AU and GB agree.
+Adl omits zero. C8j and Cqx require a positive duration.
+
+**Inferred** local integration uses one stable settings snapshot.
+`ReminderDetail::AudioSource` applies the checks during formatting.
+`ReminderDetail::Audio` still accepts resolved values. Explicit duration
+text takes precedence over raw seconds. **Unknown** actual device settings,
+changes between consecutive reads, non-English patterns and live rendering.
+These paths neither start transcription nor persist any text.

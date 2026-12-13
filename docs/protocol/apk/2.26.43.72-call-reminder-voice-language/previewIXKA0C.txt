@@ -1,0 +1,106 @@
+# APK-derived structural disassembly: LX/IXK;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A0C(L) flags=0x11 registers=6
+  # full signature: LX/IXK;->A0C()Ljava/util/Set;
+  0000..0004 op=54 iget-object v1, v5, LX/IXK;->A06:LX/08Y;
+  0004..0008 op=62 sget-object v0, LX/Ja2;->A0C:LX/0AC;
+  0008..000e op=71 invoke-static {v0}, LX/00l;->A06(Ljava/lang/Object;)V
+  000e..0014 op=6e invoke-virtual {v1, v0}, LX/00E;->A0q(LX/0AC;)Lorg/json/JSONObject;
+  0014..0016 op=0c move-result-object v1
+  0016..001a op=1a const-string v0, "locales"
+  001a..0020 op=6e invoke-virtual {v1, v0}, Lorg/json/JSONObject;->getJSONArray(Ljava/lang/String;)Lorg/json/JSONArray;
+  0020..0022 op=0c move-result-object v3
+  0022..0028 op=6e invoke-virtual {v3}, Lorg/json/JSONArray;->length()I
+  0028..002a op=0a move-result v0
+  002a..002c op=12 const/4 v4, #0x0
+  002c..0032 op=71 invoke-static {v4, v0}, LX/0HS;->A09(II)LX/0Si;
+  0032..0034 op=0c move-result-object v1
+  0034..0038 op=20 instance-of v0, v1, Ljava/util/Collection;
+  0038..003c op=38 if-eqz v0, +0x2d
+  003c..003e op=07 move-object v0, v1
+  003e..0042 op=1f check-cast v0, Ljava/util/Collection;
+  0042..0048 op=72 invoke-interface {v0}, Ljava/util/Collection;->isEmpty()Z
+  0048..004a op=0a move-result v0
+  004a..004e op=38 if-eqz v0, +0x24
+  004e..0054 op=6e invoke-virtual {v3}, Lorg/json/JSONArray;->length()I
+  0054..0056 op=0a move-result v0
+  0056..005c op=71 invoke-static {v4, v0}, LX/0HS;->A09(II)LX/0Si;
+  005c..005e op=0c move-result-object v0
+  005e..0064 op=71 invoke-static {v0}, LX/2L9;->A11(Ljava/lang/Iterable;)Ljava/util/ArrayList;
+  0064..0066 op=0c move-result-object v2
+  0066..006c op=72 invoke-interface {v0}, Ljava/lang/Iterable;->iterator()Ljava/util/Iterator;
+  006c..006e op=0c move-result-object v1
+  006e..0074 op=72 invoke-interface {v1}, Ljava/util/Iterator;->hasNext()Z
+  0074..0076 op=0a move-result v0
+  0076..007a op=38 if-eqz v0, +0x2f
+  007a..0080 op=71 invoke-static {v1}, LX/3q0;->A09(Ljava/lang/Object;)I
+  0080..0082 op=0a move-result v0
+  0082..0088 op=6e invoke-virtual {v3, v0}, Lorg/json/JSONArray;->getString(I)Ljava/lang/String;
+  0088..008a op=0c move-result-object v0
+  008a..0090 op=6e invoke-virtual {v2, v0}, Ljava/util/AbstractCollection;->add(Ljava/lang/Object;)Z
+  0090..0092 op=28 goto -0x11
+  0092..0098 op=72 invoke-interface {v1}, Ljava/lang/Iterable;->iterator()Ljava/util/Iterator;
+  0098..009a op=0c move-result-object v2
+  009a..00a0 op=72 invoke-interface {v2}, Ljava/util/Iterator;->hasNext()Z
+  00a0..00a2 op=0a move-result v0
+  00a2..00a6 op=38 if-eqz v0, -0x2a
+  00a6..00ac op=71 invoke-static {v2}, LX/3q0;->A09(Ljava/lang/Object;)I
+  00ac..00ae op=0a move-result v0
+  00ae..00b4 op=6e invoke-virtual {v3, v0}, Lorg/json/JSONArray;->getString(I)Ljava/lang/String;
+  00b4..00b6 op=0c move-result-object v1
+  00b6..00ba op=1a const-string v0, "*"
+  00ba..00c0 op=71 invoke-static {v1, v0}, LX/00l;->areEqual(Ljava/lang/Object;Ljava/lang/Object;)Z
+  00c0..00c2 op=0a move-result v0
+  00c2..00c6 op=38 if-eqz v0, -0x14
+  00c6..00ca op=62 sget-object v0, LX/1xe;->A07:LX/00p;
+  00ca..00d0 op=71 invoke-static {v0}, LX/2L6;->A1K(LX/00p;)Ljava/util/Set;
+  00d0..00d2 op=0c move-result-object v0
+  00d2..00d4 op=11 return-object v0
+  00d4..00d8 op=62 sget-object v3, LX/1xe;->A01:LX/1xf;
+  00d8..00de op=71 invoke-static {v2}, LX/2L9;->A11(Ljava/lang/Iterable;)Ljava/util/ArrayList;
+  00de..00e0 op=0c move-result-object v4
+  00e0..00e6 op=72 invoke-interface {v2}, Ljava/util/List;->iterator()Ljava/util/Iterator;
+  00e6..00e8 op=0c move-result-object v2
+  00e8..00ee op=72 invoke-interface {v2}, Ljava/util/Iterator;->hasNext()Z
+  00ee..00f0 op=0a move-result v0
+  00f0..00f4 op=38 if-eqz v0, +0x13
+  00f4..00fa op=71 invoke-static {v2}, LX/2LB;->A1A(Ljava/util/Iterator;)Ljava/lang/String;
+  00fa..00fc op=0c move-result-object v0
+  00fc..0102 op=6e invoke-virtual {v3, v0}, LX/1xf;->A00(Ljava/lang/String;)I
+  0102..0104 op=0a move-result v1
+  0104..0108 op=22 new-instance v0, LX/1xe;
+  0108..010e op=70 invoke-direct {v0, v1}, LX/1xe;-><init>(I)V
+  010e..0114 op=6e invoke-virtual {v4, v0}, Ljava/util/AbstractCollection;->add(Ljava/lang/Object;)Z
+  0114..0116 op=28 goto -0x16
+  0116..011c op=71 invoke-static {}, LX/1Xl;->A18()Ljava/util/ArrayList;
+  011c..011e op=0c move-result-object v3
+  011e..0124 op=72 invoke-interface {v4}, Ljava/util/List;->iterator()Ljava/util/Iterator;
+  0124..0126 op=0c move-result-object v2
+  0126..012c op=72 invoke-interface {v2}, Ljava/util/Iterator;->hasNext()Z
+  012c..012e op=0a move-result v0
+  012e..0132 op=38 if-eqz v0, +0x15
+  0132..0138 op=72 invoke-interface {v2}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+  0138..013a op=0c move-result-object v1
+  013a..013c op=07 move-object v0, v1
+  013c..0140 op=1f check-cast v0, LX/1xe;
+  0140..0144 op=52 iget v0, v0, LX/1xe;->A00:I
+  0144..014a op=71 invoke-static {v0}, LX/6oi;->A1U(I)Z
+  014a..014c op=0a move-result v0
+  014c..0150 op=39 if-nez v0, -0x13
+  0150..0156 op=6e invoke-virtual {v3, v1}, Ljava/util/AbstractCollection;->add(Ljava/lang/Object;)Z
+  0156..0158 op=28 goto -0x18
+  0158..015e op=71 invoke-static {v3}, LX/07Z;->A1S(Ljava/lang/Iterable;)Ljava/util/Set;
+  015e..0160 op=0c move-result-object v0
+  0160..0162 op=11 return-object v0
+  0162..0164 op=0d move-exception v1
+  0164..0168 op=1a const-string v0, "PttTranscriptionConfig:speechRecognizerSelectableLocaleIds"
+  0168..016e op=71 invoke-static {v0, v1}, Lcom/whatsapp/infra/logging/Log;->e(Ljava/lang/String;Ljava/lang/Throwable;)V
+  016e..0172 op=62 sget-object v0, LX/06e;->A00:LX/06e;
+  0172..0174 op=11 return-object v0
+  # exception table: 2 try range(s)
+  # catch Ljava/lang/Exception; code_units 0000..00a2 -> 00b1
+  # catch Ljava/lang/Exception; code_units 00a8..00b1 -> 00b1
+.end method

@@ -69,7 +69,11 @@ private_debug!(ReminderFile, ReminderPin, ReminderMedia);
 
 impl ReminderDetail<'_> {
     pub(super) fn attachment(self, owner: &str, input: ReminderRenderInputs<'_>) -> Option<String> {
-        Some(match (owner, self) {
+        let detail = match self {
+            Self::AudioSource(source) if owner == "Adl" => source.resolve(input.expanded),
+            other => other,
+        };
+        Some(match (owner, detail) {
             ("2J0", Self::Pin(pin)) => pin.label(input.round_pin),
             ("6Et", Self::Media(media)) => media.label()?,
             (
@@ -110,7 +114,7 @@ impl ReminderDetail<'_> {
                     (true, false) => "Sent an audio file",
                 };
                 let mut s = format!("{icon} {label}");
-                if let Some(d) = input.duration {
+                if let Some(d) = input.media_duration(true) {
                     s.push_str(&format!(" ({d})"));
                 }
                 if let Some(t) = transcript.filter(|s| !s.is_empty()) {

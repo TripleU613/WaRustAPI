@@ -6,6 +6,8 @@ use super::{ReminderCandidate, ReminderRenderInputs};
 /// delegates. Null fields inside a supplied variant follow the Android branch.
 #[derive(Clone, Copy)]
 pub enum ReminderDetail<'a> {
+    /// Raw Adl inputs. Voice type and transcript eligibility resolve during formatting.
+    AudioSource(super::ReminderAudio<'a>),
     /// Adl.A00. Use the resolved voice predicate and only eligible transcripts.
     Audio {
         /// Jzu.A02 in expanded mode, otherwise 18U.A05 == 1.

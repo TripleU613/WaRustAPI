@@ -1,0 +1,46 @@
+{
+  "inventory.json": {
+    "bytes": 2741,
+    "sha256": "362fcbfe5a062331bf8c4ee4c0eb6b616ee57b7a34d020c1a8b631aa9740a13a"
+  },
+  "manifest.json": {
+    "bytes": 1000,
+    "sha256": "af9eafff8b7060c2d4513d4adb98ec0d35c98c8b86dcf2b4ab47a31ae8fd25ef"
+  },
+  "preview07ZA1A.txt": {
+    "bytes": 1872,
+    "sha256": "936b20cd3f911e745253ff24cdd0463e00fcaaa2739c9cf82cdd137889f7e358"
+  },
+  "previewIXKA07.txt": {
+    "bytes": 3780,
+    "sha256": "7c3e4370a7a64f4cabe9fb3d43207612c9786ff4574c9cdc5abede70fc314f0c"
+  },
+  "previewIXKA09.txt": {
+    "bytes": 976,
+    "sha256": "19600800cb2a2a805d039ab8f5c9e0b9a94eeabfa934c2ee95391a096e517718"
+  },
+  "previewIXKA0B.txt": {
+    "bytes": 4654,
+    "sha256": "5b98df5dd6693a3c51eafea2ded888e5e8092cb873951e3f6ca145fd6691209a"
+  },
+  "previewIXKA0C.txt": {
+    "bytes": 5988,
+    "sha256": "7ce12106a622448a5333480a887e5e5600afccf7935668db1b8b091e9f182130"
+  },
+  "previewIXKA0G.txt": {
+    "bytes": 1164,
+    "sha256": "970002655a9c9cd68e90acc251fb905e4a94590d98b08bdac7bab2352c781d2f"
+  },
+  "previewJXwA00.txt": {
+    "bytes": 1460,
+    "sha256": "832ee6387a64fb6b76bfdae459ea604a82458e31b9acb06f6b863258f0cfeb5a"
+  },
+  "targets.json": {
+    "bytes": 2505,
+    "sha256": "6a6c43cbf0f1056d7d3becf0d6b63e717d16ad423d22c450fcc03c9cb24bc469"
+  },
+  "tokens.json": {
+    "bytes": 23020,
+    "sha256": "eb23b56ce46354e68e6c09f38d69e568e8c3a7c012bc02450e15454531cb002a"
+  }
+}

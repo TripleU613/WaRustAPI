@@ -1,0 +1,61 @@
+# APK-derived structural disassembly: LX/1dX;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A0a(ZL) flags=0x11 registers=8
+  # full signature: LX/1dX;->A0a(LX/18U;)Z
+  0000..0002 op=12 const/4 v5, #0x0
+  0002..000c op=18 const-wide v3, #0x16486a33400 (1531267200000)
+  000c..0010 op=53 iget-wide v1, v7, LX/18U;->A0F:J
+  0010..0014 op=31 cmp-long v0, v3, v1
+  0014..0018 op=3c if-gtz v0, +0x49
+  0018..001c op=16 const-wide/16 v0, #0x1
+  001c..0022 op=6e invoke-virtual {v7, v0, v1}, LX/18U;->A0h(J)Z
+  0022..0024 op=0a move-result v0
+  0024..0028 op=38 if-eqz v0, +0x41
+  0028..002e op=71 invoke-static {v7}, LX/COt;->A04(LX/18U;)Z
+  002e..0030 op=0a move-result v0
+  0030..0032 op=12 const/4 v2, #0x1
+  0032..0036 op=39 if-nez v0, +0x44
+  0036..003a op=52 iget v1, v7, LX/18U;->A0i:I
+  003a..003e op=38 if-eqz v1, +0x37
+  003e..0042 op=32 if-eq v1, v2, +0x3e
+  0042..0044 op=12 const/4 v0, #0x2
+  0044..0048 op=32 if-eq v1, v0, +0x3b
+  0048..004a op=12 const/4 v0, #0x3
+  004a..004e op=32 if-eq v1, v0, +0x38
+  004e..0050 op=12 const/4 v0, #0x4
+  0050..0054 op=32 if-eq v1, v0, +0x35
+  0054..0056 op=12 const/4 v0, #0x5
+  0056..005a op=32 if-eq v1, v0, +0x32
+  005a..005e op=13 const/16 v0, #0xd
+  005e..0062 op=32 if-eq v1, v0, +0x2e
+  0062..0066 op=13 const/16 v0, #0xe
+  0066..006a op=32 if-eq v1, v0, +0x2a
+  006a..006e op=13 const/16 v0, #0x3e
+  006e..0072 op=32 if-eq v1, v0, +0x26
+  0072..0076 op=13 const/16 v0, #0x3f
+  0076..007a op=32 if-eq v1, v0, +0x22
+  007a..007e op=13 const/16 v0, #0x69
+  007e..0082 op=32 if-eq v1, v0, +0x1e
+  0082..0086 op=13 const/16 v0, #0x6a
+  0086..008a op=32 if-eq v1, v0, +0x1a
+  008a..008e op=13 const/16 v0, #0x6e
+  008e..0092 op=32 if-eq v1, v0, +0x16
+  0092..0096 op=13 const/16 v0, #0x6f
+  0096..009a op=32 if-eq v1, v0, +0x12
+  009a..00a0 op=2c sparse-switch v1, payload@0xbc, cases=[9:@0xba, 20:@0xba, 23:@0xba, 32:@0xba, 37:@0xba, 52:@0xba, 55:@0xba, 57:@0xba, 81:@0xba, 85:@0xba, 99:@0xba], default@0xa0
+  00a0..00a6 op=2b packed-switch v1, payload@0x118, cases=[25:@0xba, 26:@0xba, 27:@0xba, 28:@0xba, 29:@0xba, 30:@0xba], default@0xa6
+  00a6..00a8 op=0f return v5
+  00a8..00ae op=71 invoke-static {v7}, LX/B3p;->A00(LX/18U;)LX/Cgo;
+  00ae..00b0 op=0c move-result-object v1
+  00b0..00b2 op=12 const/4 v0, #0x0
+  00b2..00b6 op=39 if-nez v1, +0x3
+  00b6..00b8 op=12 const/4 v0, #0x1
+  00b8..00ba op=0f return v0
+  00ba..00bc op=0f return v2
+  00bc..0118 op=00 sparse-switch-payload size=11
+  0118..0138 op=00 packed-switch-payload size=6
+  # exception table: 0 try range(s)
+.end method

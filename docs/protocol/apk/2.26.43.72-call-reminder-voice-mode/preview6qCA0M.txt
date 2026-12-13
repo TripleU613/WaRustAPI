@@ -1,0 +1,100 @@
+# APK-derived structural disassembly: LX/6qC;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A0M(LLLJZ) flags=0x9 registers=23
+  # full signature: LX/6qC;->A0M(LX/0Fc;Ljava/lang/String;JZ)Ljava/lang/String;
+  0000..0004 op=08 move-object/from16 v7, v19
+  0004..0008 op=16 const-wide/16 v3, #0x0
+  0008..000c op=16 const-wide/16 v1, #0xe10
+  000c..0010 op=31 cmp-long v0, v20, v1
+  0010..0014 op=3a if-ltz v0, +0x7f
+  0014..0018 op=9e div-long v16, v20, v1
+  0018..001c op=9d mul-long v1, v1, v16
+  001c..0020 op=9c sub-long v20, v20, v1
+  0020..0024 op=16 const-wide/16 v1, #0x3c
+  0024..0028 op=31 cmp-long v0, v20, v1
+  0028..002c op=3a if-ltz v0, +0x70
+  002c..0030 op=9e div-long v14, v20, v1
+  0030..0032 op=bd mul-long/2addr v1, v14
+  0032..0036 op=9c sub-long v20, v20, v1
+  0036..003a op=08 move-object/from16 v5, v18
+  003a..003e op=39 if-nez v19, +0xe
+  003e..0042 op=31 cmp-long v1, v16, v3
+  0042..0046 op=13 const/16 v0, #0xde
+  0046..004a op=3d if-lez v1, +0x4
+  004a..004e op=13 const/16 v0, #0xdd
+  004e..0054 op=6e invoke-virtual {v5, v0}, LX/0Fc;->A0I(I)Ljava/lang/String;
+  0054..0056 op=0c move-result-object v7
+  0056..005c op=6e invoke-virtual {v7}, Ljava/lang/String;->length()I
+  005c..005e op=0a move-result v9
+  005e..0062 op=22 new-instance v8, Ljava/lang/StringBuilder;
+  0062..0068 op=70 invoke-direct {v8, v9}, Ljava/lang/StringBuilder;-><init>(I)V
+  0068..006e op=6e invoke-virtual {v5}, LX/0Fc;->A0X()Ljava/util/Locale;
+  006e..0070 op=0c move-result-object v6
+  0070..0072 op=12 const/4 v13, #0x0
+  0072..0074 op=12 const/4 v12, #0x0
+  0074..0078 op=35 if-ge v12, v9, +0x50
+  0078..007e op=6e invoke-virtual {v7, v12}, Ljava/lang/String;->charAt(I)C
+  007e..0080 op=0a move-result v11
+  0080..0084 op=13 const/16 v10, #0x73
+  0084..0088 op=13 const/16 v4, #0x6d
+  0088..008c op=13 const/16 v1, #0x68
+  008c..008e op=12 const/4 v0, #0x1
+  008e..0092 op=32 if-eq v11, v1, +0xc
+  0092..0096 op=32 if-eq v11, v4, +0xa
+  0096..009a op=32 if-eq v11, v10, +0x8
+  009a..00a0 op=6e invoke-virtual {v8, v11}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
+  00a0..00a4 op=d8 add-int/lit8 v12, v12, #0x1
+  00a4..00a6 op=28 goto -0x18
+  00a6..00aa op=d8 add-int/lit8 v3, v12, #0x1
+  00aa..00ae op=35 if-ge v3, v9, +0x2b
+  00ae..00b4 op=6e invoke-virtual {v7, v3}, Ljava/lang/String;->charAt(I)C
+  00b4..00b6 op=0a move-result v2
+  00b6..00ba op=33 if-ne v2, v11, +0x25
+  00ba..00be op=1a const-string v2, "%02d"
+  00be..00c2 op=32 if-eq v11, v1, +0x1c
+  00c2..00c6 op=32 if-eq v11, v4, +0x15
+  00c6..00ca op=33 if-ne v11, v10, +0x11
+  00ca..00d0 op=77 invoke-static/range {v20..v21}, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
+  00d0..00d2 op=0c move-result-object v1
+  00d2..00d6 op=23 new-array v0, v0, [Ljava/lang/Object;
+  00d6..00da op=4d aput-object v1, v0, v13
+  00da..00e0 op=71 invoke-static {v6, v2, v0}, Ljava/lang/String;->format(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+  00e0..00e2 op=0c move-result-object v0
+  00e2..00e8 op=6e invoke-virtual {v8, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  00e8..00ea op=01 move v12, v3
+  00ea..00ec op=28 goto -0x25
+  00ec..00f2 op=71 invoke-static {v14, v15}, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
+  00f2..00f4 op=0c move-result-object v1
+  00f4..00f6 op=28 goto -0x11
+  00f6..00fc op=77 invoke-static/range {v16..v17}, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
+  00fc..00fe op=0c move-result-object v1
+  00fe..0100 op=28 goto -0x16
+  0100..0104 op=1a const-string v2, "%d"
+  0104..0106 op=01 move v3, v12
+  0106..0108 op=28 goto -0x24
+  0108..010c op=16 const-wide/16 v14, #0x0
+  010c..010e op=28 goto -0x6b
+  010e..0112 op=16 const-wide/16 v16, #0x0
+  0112..0114 op=28 goto -0x79
+  0114..011a op=6e invoke-virtual {v8}, Ljava/lang/Object;->toString()Ljava/lang/String;
+  011a..011c op=0c move-result-object v3
+  011c..0120 op=38 if-eqz v22, +0x1c
+  0120..0124 op=13 const/16 v2, #0x3a
+  0124..012a op=6e invoke-virtual {v7, v2}, Ljava/lang/String;->indexOf(I)I
+  012a..012c op=0a move-result v0
+  012c..0130 op=3a if-ltz v0, +0x14
+  0130..0134 op=1a const-string v1, "en"
+  0134..013a op=6e invoke-virtual {v5}, LX/0Fc;->A0D()Ljava/lang/String;
+  013a..013c op=0c move-result-object v0
+  013c..0142 op=6e invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+  0142..0144 op=0a move-result v0
+  0144..0148 op=38 if-eqz v0, +0x8
+  0148..014c op=13 const/16 v0, #0x2236
+  014c..0152 op=6e invoke-virtual {v3, v2, v0}, Ljava/lang/String;->replace(CC)Ljava/lang/String;
+  0152..0154 op=0c move-result-object v3
+  0154..0156 op=11 return-object v3
+  # exception table: 0 try range(s)
+.end method

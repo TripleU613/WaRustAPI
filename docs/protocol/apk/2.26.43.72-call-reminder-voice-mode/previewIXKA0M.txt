@@ -1,0 +1,51 @@
+# APK-derived structural disassembly: LX/IXK;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A0M(Z) flags=0x11 registers=4
+  # full signature: LX/IXK;->A0M()Z
+  0000..0004 op=54 iget-object v1, v3, LX/IXK;->A06:LX/08Y;
+  0004..0008 op=13 const/16 v0, #0xb4a
+  0008..000e op=6e invoke-virtual {v1, v0}, LX/00E;->A14(I)Z
+  000e..0010 op=0a move-result v0
+  0010..0012 op=12 const/4 v2, #0x0
+  0012..0016 op=38 if-eqz v0, +0x43
+  0016..001a op=54 iget-object v0, v3, LX/IXK;->A07:LX/09S;
+  001a..001e op=54 iget-object v0, v0, LX/09S;->A1Y:LX/00x;
+  001e..0024 op=71 invoke-static {v0}, LX/2L9;->A06(LX/00x;)Landroid/content/SharedPreferences;
+  0024..0026 op=0c move-result-object v1
+  0026..002a op=1a const-string v0, "voice_message_transcription_enabled"
+  002a..0030 op=72 invoke-interface {v1, v0, v2}, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String;Z)Z
+  0030..0032 op=0a move-result v0
+  0032..0036 op=38 if-eqz v0, +0x33
+  0036..003c op=6e invoke-virtual {v3}, LX/IXK;->A07()LX/Jpb;
+  003c..003e op=0c move-result-object v0
+  003e..0042 op=54 iget-object v0, v0, LX/Jpb;->A01:LX/JQA;
+  0042..0048 op=71 invoke-static {v0}, LX/JXw;->A00(LX/JQA;)Ljava/lang/Integer;
+  0048..004a op=0c move-result-object v1
+  004a..004e op=62 sget-object v0, LX/02X;->A00:Ljava/lang/Integer;
+  004e..0052 op=32 if-eq v1, v0, +0x1a
+  0052..0058 op=6e invoke-virtual {v3}, LX/IXK;->A0G()Z
+  0058..005a op=0a move-result v0
+  005a..005e op=38 if-eqz v0, +0x16
+  005e..0064 op=6e invoke-virtual {v3}, LX/IXK;->A0B()Ljava/util/Set;
+  0064..0066 op=0c move-result-object v1
+  0066..006c op=6e invoke-virtual {v3}, LX/IXK;->A0C()Ljava/util/Set;
+  006c..006e op=0c move-result-object v0
+  006e..0074 op=71 invoke-static {v1, v0}, LX/07Z;->A1A(Ljava/lang/Iterable;Ljava/lang/Iterable;)Ljava/util/LinkedHashSet;
+  0074..0076 op=0c move-result-object v0
+  0076..007c op=72 invoke-interface {v0}, Ljava/util/Collection;->isEmpty()Z
+  007c..007e op=0a move-result v0
+  007e..0082 op=39 if-nez v0, +0xb
+  0082..0084 op=12 const/4 v0, #0x1
+  0084..0086 op=0f return v0
+  0086..008c op=6e invoke-virtual {v3}, LX/IXK;->A09()Ljava/lang/String;
+  008c..008e op=0c move-result-object v0
+  008e..0092 op=38 if-eqz v0, +0x3
+  0092..0094 op=28 goto -0x8
+  0094..0096 op=12 const/4 v0, #0x0
+  0096..0098 op=0f return v0
+  0098..009a op=0f return v2
+  # exception table: 0 try range(s)
+.end method

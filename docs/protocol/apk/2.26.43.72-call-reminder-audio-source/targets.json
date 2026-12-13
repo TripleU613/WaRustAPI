@@ -1,0 +1,54 @@
+{
+  "preview0FcA0I": {
+    "class": "LX/0Fc;",
+    "file": "preview0FcA0I.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0I",
+    "method_shorty": "LI",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log/message_audio.rs"
+    ]
+  },
+  "previewBrCclinit": {
+    "class": "LX/BrC;",
+    "file": "previewBrCclinit.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "<clinit>",
+    "method_shorty": "V",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log/message_audio.rs"
+    ]
+  },
+  "previewIXKA08": {
+    "class": "LX/IXK;",
+    "file": "previewIXKA08.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A08",
+    "method_shorty": "L",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log/message_audio.rs"
+    ]
+  },
+  "previewJzuA01": {
+    "class": "LX/Jzu;",
+    "file": "previewJzuA01.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A01",
+    "method_shorty": "ZL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log/message_audio.rs"
+    ]
+  }
+}

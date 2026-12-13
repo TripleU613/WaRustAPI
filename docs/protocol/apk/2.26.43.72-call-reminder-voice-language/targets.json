@@ -1,0 +1,93 @@
+{
+  "preview07ZA1A": {
+    "class": "LX/07Z;",
+    "file": "preview07ZA1A.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A1A",
+    "method_shorty": "LLL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log/message_audio.rs"
+    ]
+  },
+  "previewIXKA07": {
+    "class": "LX/IXK;",
+    "file": "previewIXKA07.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A07",
+    "method_shorty": "L",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log/message_audio.rs"
+    ]
+  },
+  "previewIXKA09": {
+    "class": "LX/IXK;",
+    "file": "previewIXKA09.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A09",
+    "method_shorty": "L",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log/message_audio.rs"
+    ]
+  },
+  "previewIXKA0B": {
+    "class": "LX/IXK;",
+    "file": "previewIXKA0B.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0B",
+    "method_shorty": "L",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log/message_audio.rs"
+    ]
+  },
+  "previewIXKA0C": {
+    "class": "LX/IXK;",
+    "file": "previewIXKA0C.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0C",
+    "method_shorty": "L",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log/message_audio.rs"
+    ]
+  },
+  "previewIXKA0G": {
+    "class": "LX/IXK;",
+    "file": "previewIXKA0G.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0G",
+    "method_shorty": "Z",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log/message_audio.rs"
+    ]
+  },
+  "previewJXwA00": {
+    "class": "LX/JXw;",
+    "file": "previewJXwA00.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A00",
+    "method_shorty": "LL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log/message_audio.rs"
+    ]
+  }
+}

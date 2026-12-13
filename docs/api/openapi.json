@@ -2623,18 +2623,46 @@
       "description": "Legacy text, Generic or Target(kind,text,suppressed) after local lookup. Use round_pin for the detailed pin icon."
     },
     {
+      "symbol": "whatsapp_api::model::call_log::ReminderAudio",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Private subtype, mime, transcript and optional settings for audio reminders. Missing settings suppress transcript text. Debug is redacted."
+    },
+    {
+      "symbol": "whatsapp_api::model::call_log::ReminderTranscription",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Local available, enabled, engine_id, recognizer_available, callback_errors, error_limit, has_language, automatic, use_preference, trigger_mode, default_automatic, show_preview, suppress_preview and preview_limit settings. Defaults disable transcripts."
+    },
+    {
+      "symbol": "whatsapp_api::model::call_log::ReminderTranscription::trigger",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Resolve the trigger from a stable local configuration. This performs no transcription."
+    },
+    {
+      "symbol": "whatsapp_api::model::call_log::TranscriptTrigger",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "None, Manual or Automatic. Only Automatic can include an eligible saved transcript."
+    },
+    {
       "symbol": "whatsapp_api::model::call_log::ReminderDetail",
       "x-cli": null,
       "x-transport": ["library"],
       "x-live": false,
-      "description": "Private inputs for Audio(voice,transcript,limit), File(ReminderFile), Event(created,title,date,time), Album(photos,videos,captions), Pin(ReminderPin), Media(ReminderMedia), Expense(title), Paid(name), History(mode,date), Poll(title,quiz), Product(A0A,A02,A05), Cart(items,note,order_request), Contacts(ordered optional names), Sticker(metadata,single_emoji,enabled) or AlternateText(selected,value). A mismatched detail delegates. Debug is redacted."
+      "description": "Private inputs for AudioSource(ReminderAudio), Audio(voice,transcript,limit), File(ReminderFile), Event(created,title,date,time), Album(photos,videos,captions), Pin(ReminderPin), Media(ReminderMedia), Expense(title), Paid(name), History(mode,date), Poll(title,quiz), Product(A0A,A02,A05), Cart(items,note,order_request), Contacts(ordered optional names), Sticker(metadata,single_emoji,enabled) or AlternateText(selected,value). A mismatched detail delegates. Debug is redacted."
     },
     {
       "symbol": "whatsapp_api::model::call_log::ReminderRenderInputs",
       "x-cli": null,
       "x-transport": ["library"],
       "x-live": false,
-      "description": "Optional type-specific detail (ReminderDetail). Private text, alternate, extra, question, missed_kind, channel, group, expanded, sent_media and has_record inputs. Media uses text for source caption, contact, location or event title, resolved for Cr0.A01 or D6w.Avq, duration for positive formatted video length, order_status, round_pin, music_supported and event_level. For kind 126 supply alternate only for 7M1. Missing required gates delegate. Debug hides all values."
+      "description": "Optional type-specific detail (ReminderDetail). Private text, alternate, extra, question, missed_kind, channel, group, expanded, sent_media and has_record inputs. Media uses text for source caption, contact, location or event title, resolved for Cr0.A01 or D6w.Avq, duration for explicit formatted length or duration_seconds for raw audio and video length, order_status, round_pin, music_supported and event_level. For kind 126 supply alternate only for 7M1. Missing required gates delegate. Debug hides all values."
     },
     {
       "symbol": "whatsapp_api::model::call_log::ReminderContext::builtin_fallback",

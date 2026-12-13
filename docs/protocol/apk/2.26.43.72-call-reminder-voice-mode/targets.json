@@ -1,0 +1,80 @@
+{
+  "preview1dXA0a": {
+    "class": "LX/1dX;",
+    "file": "preview1dXA0a.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0a",
+    "method_shorty": "ZL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log/message_audio.rs"
+    ]
+  },
+  "preview2LBA00": {
+    "class": "LX/2LB;",
+    "file": "preview2LBA00.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A00",
+    "method_shorty": "ILL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log/message_audio.rs"
+    ]
+  },
+  "preview6qCA07": {
+    "class": "LX/6qC;",
+    "file": "preview6qCA07.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A07",
+    "method_shorty": "LLJ",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log/message_audio.rs"
+    ]
+  },
+  "preview6qCA0M": {
+    "class": "LX/6qC;",
+    "file": "preview6qCA0M.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0M",
+    "method_shorty": "LLLJZ",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log/message_audio.rs"
+    ]
+  },
+  "previewIXKA0M": {
+    "class": "LX/IXK;",
+    "file": "previewIXKA0M.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0M",
+    "method_shorty": "Z",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log/message_audio.rs"
+    ]
+  },
+  "previewJzuA00": {
+    "class": "LX/Jzu;",
+    "file": "previewJzuA00.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A00",
+    "method_shorty": "ZL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log/message_audio.rs"
+    ]
+  }
+}

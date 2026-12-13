@@ -1,0 +1,41 @@
+{
+  "preview0PjA02": {
+    "class": "LX/0Pj;",
+    "file": "preview0PjA02.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A02",
+    "method_shorty": "LI",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log/message_audio.rs"
+    ]
+  },
+  "previewJQAclinit": {
+    "class": "LX/JQA;",
+    "file": "previewJQAclinit.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "<clinit>",
+    "method_shorty": "V",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log/message_audio.rs"
+    ]
+  },
+  "previewJpbinit": {
+    "class": "LX/Jpb;",
+    "file": "previewJpbinit.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "<init>",
+    "method_shorty": "VLL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log/message_audio.rs"
+    ]
+  }
+}

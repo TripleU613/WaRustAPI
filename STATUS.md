@@ -1,3 +1,5 @@
+**Audio reminder sources (2026-12-13, offline).** [Voice and duration selection](docs/protocol/call-log.md#audio-reminder-sources) uses local message data, raw seconds and a settings snapshot to format English previews. Existing transcripts require automatic mode and display permission. Device settings and handset output are unverified.
+
 **Reminder dispatch (2026-12-13, offline).** [Attachment and event branches](docs/protocol/call-log.md#attachment-and-event-reminder-branches) cover seven more slots. With local inputs 72 slots can yield text and 82 default to skip. All 154 have branches. Handset rendering and live data resolution remain unverified.
 
 **Type-specific reminders (2026-12-13, offline).** [Details](docs/protocol/call-log.md#type-specific-reminder-details) cover 11 more types including contacts, carts and polls. 65 slots can yield text, 82 default to skip and 7 still delegate. Local inputs are supplied. Handset display remains unverified.
