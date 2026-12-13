@@ -156,6 +156,7 @@ fn poll_context_for(
         }) = poll_creation::vote_parent(
             tx,
             &plain,
+            &saved,
             &ChatId::from_jid(&sender)?,
             &sender,
             &vote.poll_id,
@@ -745,9 +746,9 @@ fn peer_edit_event(
         if super::abprops::property_value_in_write(tx, 0x6136)?.unwrap_or_default() < 2 {
             return Ok(Some(unsupported_event(key)));
         }
-        let Some(name) = parent_payload
+        let Some(change) = parent_payload
             .as_deref()
-            .and_then(|plain| poll_creation::question_edit(plain, &edit.replacement, stanza.0))
+            .and_then(|plain| poll_creation::peer_edit(plain, &edit.replacement, stanza.0))
         else {
             return Ok(Some(unsupported_event(key)));
         };
@@ -765,7 +766,7 @@ fn peer_edit_event(
         *revision = Some(vote_target::PendingEdit {
             parent,
             id,
-            name,
+            change,
             time: stanza.0,
         });
     } else if parent_payload.as_deref().is_some_and(poll_creation::valid) {

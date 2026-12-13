@@ -157,7 +157,7 @@ to append a named revision if history exists. [Dji.AET](apk/2.26.43.72-vote-cloc
 **Inferred mapping.** The peer projector requires the enabled branch,
 an authenticated original direct or group parent and the existing 2983
 edit window. Rust accepts a full text poll replacement only when version,
-ordered choices, selection limit, deadline and other projected settings
+selection limit, deadline and other projected settings
 match. Quiz, image, hidden and quoted forms are excluded. The journal
 emits an Edited event. The encrypted parent keeps its original creation
 bytes and secret. A separate current revision stores the digest, edit ID
@@ -168,10 +168,10 @@ transaction and chat clearing removes both revision fields.
 Votes referencing edits require a matching saved revision. Direct vote
 preparation binds the latest edit ID and digest into its existing pre-write
 check and includes both in metadata when property 31593 is enabled.
-The original options and vote secret continue to determine the ballot.
+The ballot uses retained originals, accepted additions and the original secret.
 
 **Verified offline.** Deadline equality and overflow past the deadline,
-changed end time, stale and duplicate edits, changed choices, direct and
+changed end time, stale and duplicate edits, renamed choices, direct and
 group isolation, journal updates, reopen and stamped direct vote decryption.
 
 **Unknown.** Live delivery, option mutations,
@@ -208,3 +208,26 @@ separately checks projection without rewriting send state.
 
 **Unknown.** Live synchronization, native own edit confirmation, option
 changes, and own group edits.
+
+### Retaining original choices
+
+**Confirmed, Android 2.26.43.72.** In the [edit manager](apk/2.26.43.72-poll-edit-time/poll-edit-manager.txt),
+16C.A00 0b2c..0b44 checks 1xJ.A01 and excludes JID type 21. At
+0b4e..0ba4 it builds a set of replacement keys using Shm.A00 with the
+option name or fallback hash. At 0ba4..0c16 it walks saved options in
+order. It keeps added rows and tests original rows (F1C.A02) against
+the set. The [creator checks](poll-add.md#creator-option-edits) also
+constrain order and count.
+
+**Inferred Rust mapping, verified offline.** Direct and group peer edits
+accept an ordered subsequence of at least two exact original choices.
+This conservative minimum excludes edits relying on additions to reach
+two. A later edit cannot restore a removed choice. The encrypted revision
+stores zero-based original positions. Older revisions without positions
+retain all originals. Vote resolution loads additions before filtering,
+so surviving choices keep their original IDs and added rows stay available.
+Removed names no longer resolve for new votes. Direct sends recheck the
+revision and selected rows before writing. Historical votes are unchanged.
+
+**Unknown live.** Server and handset behavior after removal remains
+unverified. Own-device edits still require unchanged choices.

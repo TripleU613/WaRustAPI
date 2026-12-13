@@ -51,7 +51,8 @@ pub(super) fn project(
     target.sender = Some(DeviceAddress::from_jid(&original)?);
     let raw: zeroize::Zeroizing<Vec<u8>> = serde_json::from_value(saved["protobuf"].take())
         .map_err(|_| crate::Error::invalid("poll", "invalid stored group parent"))?;
-    let Some(parent) = poll_creation::vote_parent(tx, &raw, &target.chat, &creator, &target.id)?
+    let Some(parent) =
+        poll_creation::vote_parent(tx, &raw, &saved, &target.chat, &creator, &target.id)?
     else {
         return Ok(None);
     };

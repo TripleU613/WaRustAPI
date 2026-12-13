@@ -136,7 +136,7 @@ pub(super) fn remember_original(
 pub(super) struct PendingEdit {
     pub parent: Vec<u8>,
     pub id: super::MessageId,
-    pub name: String,
+    pub change: super::poll_creation::PeerEdit,
     pub time: i64,
 }
 
@@ -155,6 +155,10 @@ impl PendingEdit {
         {
             return Ok(false);
         }
+        let previous = super::poll_creation::retained_indices(&row, self.change.originals)?;
+        if self.change.retained.iter().any(|i| !previous.contains(i)) {
+            return Ok(false);
+        }
         // Eec.A00 only appends to existing history. Eg4.A00 preserves the first digest.
         if let Some(history) = row.get_mut("poll_name_history") {
             let entries = history
@@ -165,10 +169,10 @@ impl PendingEdit {
             }
             entries.insert(
                 self.id.as_str().to_owned(),
-                serde_json::json!(polls::option_hash(&self.name)),
+                serde_json::json!(polls::option_hash(&self.change.name)),
             );
         }
-        row["poll_edit"] = serde_json::json!({"time":self.time,"id":self.id.as_str(),"hash":polls::option_hash(&self.name)});
+        row["poll_edit"] = serde_json::json!({"time":self.time,"retained":self.change.retained,"id":self.id.as_str(),"hash":polls::option_hash(&self.change.name)});
         tx.put_json(Table::Checkpoints, &self.parent, 1, &row)?;
         Ok(true)
     }
@@ -280,7 +284,9 @@ mod tests {
         let group = Jid::parse("120363000000000001@g.us").unwrap();
         let direct = format!("received:{peer}:fixture");
         let grouped = group_inbox::key(&group, &peer, "fixture").unwrap();
-        let raw = polls::creation_payload("Q", &["A".into(), "B".into()], 1, [7; 32]).unwrap();
+        let raw =
+            polls::creation_payload("Q", &["A".into(), "Removed".into(), "B".into()], 1, [7; 32])
+                .unwrap();
         let save = |tx: &mut super::super::WriteTx<'_>, key: &str, n: Node| {
             let route = crate::binary::Encoder::new(
                 crate::binary::TokenDictionary::comparison_2_26_37_71(),
@@ -366,9 +372,17 @@ mod tests {
             );
         }
         let edit = |n: Node, id: &str, t: &str, question: &str, option: &str| {
-            let replacement =
-                polls::creation_payload(question, &[option.into(), "B".into()], 1, [8; 32])
-                    .unwrap();
+            let replacement = polls::creation_payload(
+                question,
+                &if option == "restore" {
+                    vec!["A".into(), "Removed".into(), "B".into()]
+                } else {
+                    vec![option.into(), "B".into()]
+                },
+                1,
+                [8; 32],
+            )
+            .unwrap();
             let mut key = Vec::new();
             prost::encoding::string::encode(3, &"fixture".to_string(), &mut key);
             let mut protocol = Vec::new();
@@ -389,6 +403,7 @@ mod tests {
         assert!(!edit(node(), "R1", "140", "New", "A"));
         assert!(edit(node(), "R2", "139", "Stale", "A"));
         assert!(edit(node(), "R3", "141", "Changed", "X"));
+        assert!(edit(node(), "R4", "142", "Resurrect", "restore"));
         assert!(edit(group_node(), "G1", "142", "Group", "A"));
         let direct_row = read(&store, &direct).unwrap();
         assert_eq!(direct_row["poll_edit"]["id"], "R1");
@@ -440,6 +455,20 @@ mod tests {
                 id: super::super::MessageId::new("fixture").unwrap(),
             },
         };
+        assert_eq!(
+            direct_row["poll_edit"]["retained"],
+            serde_json::json!([0, 2])
+        );
+        assert!(
+            crate::transport::outgoing::vote_payload_for(
+                &store,
+                &account,
+                &peer,
+                &target,
+                &["Removed".into()]
+            )
+            .is_err()
+        );
         let vote = crate::transport::outgoing::vote_payload_for(
             &store,
             &account,

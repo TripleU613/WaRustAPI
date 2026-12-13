@@ -157,6 +157,7 @@ pub(in crate::transport) struct VoteParent {
 pub(in crate::transport) fn vote_parent(
     tx: &super::WriteTx<'_>,
     plain: &[u8],
+    saved: &serde_json::Value,
     chat: &super::ChatId,
     creator: &Jid,
     id: &super::MessageId,
@@ -164,6 +165,7 @@ pub(in crate::transport) fn vote_parent(
     let Some(mut parent) = decoded_parent(plain) else {
         return Ok(None);
     };
+    let originals = parent.options.len();
     if parent.addable {
         crate::store::poll::PollCheckpoint::extend_vote_options(
             tx,
@@ -173,7 +175,43 @@ pub(in crate::transport) fn vote_parent(
             &mut parent.options,
         )?;
     }
+    filter_originals(saved, originals, &mut parent.options)?;
     Ok(Some(parent))
+}
+
+// 16C.A00 0b4e..0c16 retains original rows by membership in the edit
+// and leaves additions intact. Resolve additions against the full sequence first.
+pub(in crate::transport) fn filter_originals(
+    saved: &serde_json::Value,
+    originals: usize,
+    options: &mut Vec<String>,
+) -> crate::Result<Vec<usize>> {
+    let indices = retained_indices(saved, originals)?;
+    let mut position = 0;
+    options.retain(|_| {
+        let keep = position >= originals || indices.contains(&position);
+        position += 1;
+        keep
+    });
+    Ok(indices)
+}
+
+pub(super) fn retained_indices(
+    saved: &serde_json::Value,
+    originals: usize,
+) -> crate::Result<Vec<usize>> {
+    let Some(value) = saved["poll_edit"].get("retained") else {
+        return Ok((0..originals).collect());
+    };
+    let invalid = || crate::Error::invalid("poll", "invalid retained original rows");
+    let indices: Vec<usize> = serde_json::from_value(value.clone()).map_err(|_| invalid())?;
+    if indices.len() < 2
+        || indices.iter().any(|i| *i >= originals)
+        || indices.windows(2).any(|p| p[0] >= p[1])
+    {
+        return Err(invalid());
+    }
+    Ok(indices)
 }
 
 pub(in crate::transport) fn decoded_parent(plain: &[u8]) -> Option<VoteParent> {
@@ -311,16 +349,41 @@ fn editable_poll(payload: &[u8]) -> Option<AndroidPoll> {
     Some(poll)
 }
 
-// Android 2.26.43.72 16C.A00 0b12..0b1c copies the edited name.
-// Compare all projected attributes before admitting a question-only edit.
-pub(super) fn question_edit(parent: &[u8], replacement: &[u8], time: i64) -> Option<String> {
+pub(super) struct PeerEdit {
+    pub name: String,
+    pub originals: usize,
+    pub retained: Vec<usize>,
+}
+
+// 16C.A00 0b12..0c16 copies the question and filters original rows.
+// EYm.A00 consumes retained originals in order. Require exact names and
+// hashes here so the event never renames an option or changes its digest.
+pub(super) fn peer_edit(parent: &[u8], replacement: &[u8], time: i64) -> Option<PeerEdit> {
     let mut original = editable_poll(parent)?;
-    let edited = editable_poll(replacement)?;
+    let mut edited = editable_poll(replacement)?;
     if original.end_time_ms.is_some_and(|end| time > end) {
         return None;
     }
+    let originals = original.options.len();
+    let mut remaining = original.options.iter().enumerate();
+    let mut retained = Vec::new();
+    for choice in &edited.options {
+        let (position, _) = remaining.find(|(_, opt)| *opt == choice)?;
+        retained.push(position);
+    }
+    original.options.clear();
+    edited.options.clear();
     original.name.clone_from(&edited.name);
-    (original == edited).then_some(edited.name)
+    (original == edited).then_some(PeerEdit {
+        name: edited.name,
+        originals,
+        retained,
+    })
+}
+
+pub(super) fn question_edit(parent: &[u8], replacement: &[u8], time: i64) -> Option<String> {
+    let edit = peer_edit(parent, replacement, time)?;
+    (edit.originals == edit.retained.len()).then_some(edit.name)
 }
 
 pub(in crate::transport) fn valid(payload: &[u8]) -> bool {
@@ -355,6 +418,33 @@ mod tests {
         let mut out = Vec::new();
         prost::encoding::bytes::encode(tag, &body.to_vec(), &mut out);
         out
+    }
+    #[test]
+    fn poll_edit_removals_keep_original_ids_and_added_rows() {
+        let build = |labels: &[&str]| {
+            super::super::super::polls::creation_payload(
+                "Q",
+                &labels.iter().map(|s| s.to_string()).collect::<Vec<_>>(),
+                1,
+                [7; 32],
+            )
+            .unwrap()
+        };
+        let parent = build(&["A", "B", "C"]);
+        let edit = peer_edit(&parent, &build(&["A", "C"]), 123).unwrap();
+        assert_eq!(edit.retained, [0, 2]);
+        assert!(peer_edit(&parent, &build(&["C", "A"]), 123).is_none());
+        assert!(peer_edit(&parent, &build(&["A", "X"]), 123).is_none());
+        let mut labels = vec!["A".into(), "B".into(), "C".into(), "added".into()];
+        let row = |ids: Vec<usize>| serde_json::json!({"poll_edit":{"retained":ids}});
+        assert_eq!(
+            filter_originals(&row(edit.retained), 3, &mut labels).unwrap(),
+            [0, 2]
+        );
+        assert_eq!(labels, ["A", "C", "added"]);
+        for invalid in [vec![0], vec![0, 0], vec![2, 1], vec![1, 3]] {
+            assert!(retained_indices(&row(invalid), 3).is_err());
+        }
     }
     #[test]
     fn poll_question_edit_deadline_and_immutable_options() {

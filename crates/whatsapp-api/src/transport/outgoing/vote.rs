@@ -8,7 +8,7 @@ use crate::{
     store::{ReadTx, Table, poll::PollCheckpoint},
     transport::{
         clock,
-        inbox_events::poll_creation::{VoteParent, decoded_parent},
+        inbox_events::poll_creation::{VoteParent, decoded_parent, filter_originals},
     },
 };
 use sha2::{Digest, Sha256};
@@ -44,6 +44,7 @@ pub(super) fn load(
     } else {
         Vec::new()
     };
+    let retained = filter_originals(&saved, originals, &mut poll.options)?;
     let mut digest = Sha256::new();
     digest.update(Sha256::digest(&*plain));
     // A later question edit invalidates a prepared revision stamp.
@@ -74,10 +75,10 @@ pub(super) fn load(
         if found.next().is_some() {
             return Err(Error::invalid("poll", "ambiguous selected option"));
         }
-        let id = if index < originals {
-            index as i64 + 1
+        let id = if index < retained.len() {
+            retained[index] as i64 + 1
         } else {
-            additions[index - originals]
+            additions[index - retained.len()]
         };
         digest.update(id.to_be_bytes());
     }
