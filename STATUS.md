@@ -1,3 +1,5 @@
+**NTP schedule recovery (2026-12-13, offline).** Opted-in listeners resume saved deadlines across restarts. `clock-inspect` reports the saved schedule state. [Period calculation and limits](docs/protocol/status-context.md#restart-and-missed-periods).
+
 **Periodic status clock (2026-12-13, offline).** `listen --ntp-server HOST` enables listener-scoped NTP scheduling. [Android alarm and work branches](docs/protocol/status-context.md#periodic-ntp-scheduling).
 
 **NTP acquisition (2026-12-13, loopback).** Explicit `clock-sync` acquires a status clock offset over UDP. [APK trace, guard and limits](docs/protocol/status-context.md#ntp-acquisition).

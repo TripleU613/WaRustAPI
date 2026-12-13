@@ -1,0 +1,59 @@
+# APK-derived structural disassembly: LX/FKB;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method onDailyCron(V) flags=0x1 registers=13
+  # full signature: LX/FKB;->onDailyCron()V
+  0000..0004 op=54 iget-object v8, v12, LX/FKB;->A00:LX/EbM;
+  0004..0008 op=54 iget-object v10, v8, LX/EbM;->A02:LX/00p;
+  0008..000e op=71 invoke-static {v10}, LX/1Xl;->A0L(LX/00p;)Landroid/content/SharedPreferences;
+  000e..0010 op=0c move-result-object v0
+  0010..0014 op=1a const-string v9, "/ntp/last_event_timestamp"
+  0014..0018 op=16 const-wide/16 v3, #0x0
+  0018..001e op=72 invoke-interface {v0, v9, v3, v4}, Landroid/content/SharedPreferences;->getLong(Ljava/lang/String;J)J
+  001e..0020 op=0b move-result-wide v5
+  0020..0026 op=71 invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
+  0026..0028 op=0b move-result-wide v1
+  0028..002c op=31 cmp-long v0, v5, v3
+  002c..002e op=1d monitor-enter
+  002e..0032 op=39 if-nez v0, +0xa
+  0032..0038 op=71 invoke-static {v10}, LX/2LE;->A05(LX/00p;)Landroid/content/SharedPreferences$Editor;
+  0038..003a op=0c move-result-object v0
+  003a..0040 op=71 invoke-static {v0, v9, v1, v2}, LX/2LB;->A1K(Landroid/content/SharedPreferences$Editor;Ljava/lang/String;J)V
+  0040..0042 op=28 goto +0x3b
+  0042..0048 op=71 invoke-static {v10}, LX/1Xl;->A0L(LX/00p;)Landroid/content/SharedPreferences;
+  0048..004a op=0c move-result-object v0
+  004a..004e op=1a const-string v11, "/ntp/started"
+  004e..0050 op=12 const/4 v3, #0x0
+  0050..0056 op=72 invoke-interface {v0, v11, v3}, Landroid/content/SharedPreferences;->getInt(Ljava/lang/String;I)I
+  0056..005c op=71 invoke-static {v10}, LX/1Xl;->A0L(LX/00p;)Landroid/content/SharedPreferences;
+  005c..005e op=0c move-result-object v0
+  005e..0062 op=1a const-string v7, "/ntp/succeeded"
+  0062..0068 op=72 invoke-interface {v0, v7, v3}, Landroid/content/SharedPreferences;->getInt(Ljava/lang/String;I)I
+  0068..006e op=71 invoke-static {v10}, LX/1Xl;->A0L(LX/00p;)Landroid/content/SharedPreferences;
+  006e..0070 op=0c move-result-object v0
+  0070..0074 op=1a const-string v6, "/ntp/failed"
+  0074..007a op=72 invoke-interface {v0, v6, v3}, Landroid/content/SharedPreferences;->getInt(Ljava/lang/String;I)I
+  007a..0080 op=71 invoke-static {v10}, LX/1Xl;->A0L(LX/00p;)Landroid/content/SharedPreferences;
+  0080..0082 op=0c move-result-object v5
+  0082..0086 op=1a const-string v0, "/ntp/work_manager_init"
+  0086..008a op=16 const-wide/16 v3, #0xffff (-1)
+  008a..0090 op=72 invoke-interface {v5, v0, v3, v4}, Landroid/content/SharedPreferences;->getLong(Ljava/lang/String;J)J
+  0090..0096 op=71 invoke-static {v10}, LX/2LE;->A05(LX/00p;)Landroid/content/SharedPreferences$Editor;
+  0096..0098 op=0c move-result-object v0
+  0098..009e op=72 invoke-interface {v0, v11}, Landroid/content/SharedPreferences$Editor;->remove(Ljava/lang/String;)Landroid/content/SharedPreferences$Editor;
+  009e..00a0 op=0c move-result-object v0
+  00a0..00a6 op=72 invoke-interface {v0, v7}, Landroid/content/SharedPreferences$Editor;->remove(Ljava/lang/String;)Landroid/content/SharedPreferences$Editor;
+  00a6..00a8 op=0c move-result-object v0
+  00a8..00ae op=72 invoke-interface {v0, v6}, Landroid/content/SharedPreferences$Editor;->remove(Ljava/lang/String;)Landroid/content/SharedPreferences$Editor;
+  00ae..00b0 op=0c move-result-object v0
+  00b0..00b6 op=71 invoke-static {v0, v9, v1, v2}, LX/2LB;->A1K(Landroid/content/SharedPreferences$Editor;Ljava/lang/String;J)V
+  00b6..00b8 op=1e monitor-exit
+  00b8..00ba op=0e return-void
+  00ba..00bc op=0d move-exception v0
+  00bc..00be op=1e monitor-exit
+  00be..00c0 op=27 throw v0
+  # exception table: 1 try range(s)
+  # catch <all> code_units 0019..005b -> 005d
+.end method

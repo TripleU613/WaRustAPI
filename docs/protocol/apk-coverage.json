@@ -88,8 +88,8 @@
     },
     {
       "apk_sha256": "887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e",
-      "bundles": 141,
-      "topics": 1030,
+      "bundles": 142,
+      "topics": 1034,
       "version": "2.26.43.72"
     }
   ],
@@ -163,7 +163,7 @@
       "crates/whatsapp-api/src/transport/clock.rs": 22,
       "crates/whatsapp-api/src/transport/clock/acquire.rs": 3,
       "crates/whatsapp-api/src/transport/clock/ntp.rs": 3,
-      "crates/whatsapp-api/src/transport/clock/schedule.rs": 5,
+      "crates/whatsapp-api/src/transport/clock/schedule.rs": 9,
       "crates/whatsapp-api/src/transport/companion_admission.rs": 120,
       "crates/whatsapp-api/src/transport/comparison.rs": 1,
       "crates/whatsapp-api/src/transport/connection.rs": 184,
@@ -570,6 +570,6 @@
         "topic": "writer"
       }
     ],
-    "total": 2854
+    "total": 2858
   }
 }

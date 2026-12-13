@@ -1,0 +1,34 @@
+{
+  "inventory.json": {
+    "bytes": 2741,
+    "sha256": "362fcbfe5a062331bf8c4ee4c0eb6b616ee57b7a34d020c1a8b631aa9740a13a"
+  },
+  "manifest.json": {
+    "bytes": 1000,
+    "sha256": "af9eafff8b7060c2d4513d4adb98ec0d35c98c8b86dcf2b4ab47a31ae8fd25ef"
+  },
+  "ntp-period-daily.txt": {
+    "bytes": 3887,
+    "sha256": "2a0d233af480937fc1957bc2a687f8132d82063ceccec8ed37ffcf834814ccd0"
+  },
+  "ntp-period-enqueue.txt": {
+    "bytes": 2406,
+    "sha256": "482408e55c1b7d3fddb058405bf984446661d83c927b2f6fa7aae151f10cf28f"
+  },
+  "ntp-period-next.txt": {
+    "bytes": 2326,
+    "sha256": "6827a337ab094a785978eb07d4245ec81a9a0b0b37f75dac34fe79188d1dbdc8"
+  },
+  "ntp-period-work.txt": {
+    "bytes": 1639,
+    "sha256": "f34261a4829c81ba4dd75561ec731dc7d536d9309a424df3421303c7ec69f208"
+  },
+  "targets.json": {
+    "bytes": 1343,
+    "sha256": "b2dfac8d25ac95579d7d2558801fa37deb8860724d9cedb021c79c6bbc49a61c"
+  },
+  "tokens.json": {
+    "bytes": 23020,
+    "sha256": "eb23b56ce46354e68e6c09f38d69e568e8c3a7c012bc02450e15454531cb002a"
+  }
+}

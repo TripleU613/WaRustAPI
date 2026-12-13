@@ -19810,7 +19810,7 @@
                   },
                   "ntp_server": {
                     "type": "string",
-                    "description": "Optional NTP hostname or IP. Enables UDP port 123 only for this listener. Uses a 12-hour repeat and property 170 to select initial sync and flex timing.",
+                    "description": "Optional NTP hostname or IP. Enables UDP port 123 only for this listener. Resumes a saved per-account deadline without persisting the host. Uses a 12-hour repeat and property 170 to select initial sync and flex timing.",
                     "x-cli": "listen --ntp-server HOST",
                     "x-transport": ["cli"],
                     "x-live": false,
@@ -24559,7 +24559,8 @@
                     "confirmed_source",
                     "resolution",
                     "inferred_sample_present",
-                    "status_ntp_active"
+                    "status_ntp_active",
+                    "ntp_schedule"
                   ],
                   "properties": {
                     "confirmed_source": {
@@ -24583,6 +24584,7 @@
                       ]
                     },
                     "status_ntp_active": {"type": "boolean"},
+                    "ntp_schedule": {"type": "string", "enum": ["absent", "waiting", "due", "mode_changed"], "description": "Saved periodic deadline for the current account. Does not establish that a listener is active."},
                     "inferred_sample_present": {
                       "type": "boolean"
                     }

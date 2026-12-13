@@ -281,6 +281,13 @@ pub struct ClockInspection {
     pub inferred_sample_present: bool,
     /// Whether the status clock currently selects an NTP elapsed baseline.
     pub status_ntp_active: bool,
+    /// Saved periodic work state, independent of whether a listener is running.
+    #[cfg(all(
+        feature = "experimental-signal-crypto",
+        feature = "experimental-noise",
+        feature = "experimental-transport"
+    ))]
+    pub ntp_schedule: &'static str,
 }
 /// Inspect saved clock provenance offline without adopting captures or sampling a server.
 pub fn inspect(store: &ProtocolStore) -> Result<ClockInspection> {
@@ -301,6 +308,12 @@ pub fn inspect(store: &ProtocolStore) -> Result<ClockInspection> {
                 .into(),
             inferred_sample_present: inferred,
             status_ntp_active: ntp::read(tx)?.is_some(),
+            #[cfg(all(
+                feature = "experimental-signal-crypto",
+                feature = "experimental-noise",
+                feature = "experimental-transport"
+            ))]
+            ntp_schedule: schedule::inspect(tx)?,
         })
     })
 }

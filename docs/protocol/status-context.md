@@ -311,14 +311,41 @@ the alarm to Djl.A00. Both Djl.A00 0060..006a and NtpSyncWorker.A0D
 opts in to UDP port 123 while the listener runs. Without the flag the
 listener makes no NTP request. The library future is `clock::run_ntp_schedule`.
 An absent property selects the alarm path. The worker path starts immediately
-and chooses the beginning of each flex window, at hours 6, 18, 30 and so on.
+and uses the six-hour first delay followed by twelve-hour intervals.
 The alarm path starts at hour 12. Missed intervals coalesce. The listener
 drops the timer and any outstanding exchange on exit. Sync failures leave
 the listener running. Account ownership is checked before acquisition and
 again before committing the offset and guard. A loopback test replaces the
 account while the response is outstanding and checks that neither record
-is written. Paused-time tests exercise both schedules and cancellation.
+is written. Offline tests exercise both schedules and cancellation.
 
-**Unknown.** Android's exact launch time within the window, OS wakeups,
-scheduler persistence and live property values. Rust starts a fresh
-schedule per listener and does not install an operating-system service.
+### Restart and missed periods
+
+**Confirmed, Android 2.26.43.72.** In the [period calculation trace](apk/2.26.43.72-ntp-period/),
+MDJ.A05 004c..0074 passes the work name and policy to MW2. Km7.A00
+0020..005e passes period count, enqueue time, initial delay, flex and
+interval to LbA.A00. On its ordinary periodic path without override or
+backoff, 0068..008a adds initial delay plus interval minus flex to the
+first enqueue time. Later periods use enqueue time plus interval
+(008a..0090). FKB.onDailyCron 0042..00b6 reads the NTP initialization
+timestamp and clears counters. That timestamp alone does not identify
+the next deadline.
+
+**Inferred Rust mapping, offline.** One encrypted schedule per account
+stores a deadline and mode. Elapsed time takes precedence within a process.
+On reopening in another process, the remaining wall delay is bounded by
+one period and reanchored. Claiming a due interval advances the deadline
+before UDP. An interrupted attempt can therefore miss one interval.
+After a long gap, alarm mode keeps its phase and work mode starts a full
+interval from the new claim. Replacing the account or changing mode
+starts a separate schedule. The host is supplied on each opt-in invocation.
+
+`clock-inspect` reports `ntp_schedule` as `absent`, `waiting`, `due` or
+`mode_changed`. Inspection leaves saved work untouched. A pending deadline
+does not imply a running process. Tests cover reopen around the first
+deadline, multiple missed intervals, repeated claims, clock shifts,
+rollback, mode changes, ownership and cancellation.
+
+**Unknown.** Exact OS dispatch, scheduling overrides, native replacement
+policy and live property values. Rust does not install a background
+service. Due work resumes only with an opted-in listener.

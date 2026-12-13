@@ -1,0 +1,50 @@
+{
+  "ntp-period-daily": {
+    "class": "LX/FKB;",
+    "file": "ntp-period-daily.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "onDailyCron",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/clock/schedule.rs"
+    ]
+  },
+  "ntp-period-enqueue": {
+    "class": "LX/MDJ;",
+    "file": "ntp-period-enqueue.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A05",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/clock/schedule.rs"
+    ]
+  },
+  "ntp-period-next": {
+    "class": "LX/LbA;",
+    "file": "ntp-period-next.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A00",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/clock/schedule.rs"
+    ]
+  },
+  "ntp-period-work": {
+    "class": "LX/Km7;",
+    "file": "ntp-period-work.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A00",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/clock/schedule.rs"
+    ]
+  }
+}
