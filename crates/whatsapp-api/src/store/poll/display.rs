@@ -1,39 +1,11 @@
 //! Android 2.26.43.72 DpU.A09 count visibility and quiz feedback.
-use super::{PollResults, QuizChoice, QuizFeedback};
+use super::{NewsletterViewer, PollResults, QuizChoice, QuizFeedback};
 use crate::{
     Result,
     model::message::MessageContent,
     store::ReadTx,
     sync::{EventEnvelope, SyncEvent},
 };
-
-/// Android 7g4 newsletter roles.
-#[derive(Clone, Copy, PartialEq, Eq, Debug)]
-pub enum NewsletterRole {
-    /// 7g4.A03.
-    Guest,
-    /// 7g4.A05.
-    Subscribed,
-    /// 7g4.A02.
-    Admin,
-    /// 7g4.A04.
-    Owner,
-}
-
-/// Fields read by 7KM.A0t on the chat's NewsletterInfo.
-#[derive(Clone, Copy)]
-pub struct NewsletterViewer {
-    /// 7KM.A05.
-    pub role: NewsletterRole,
-    /// 7KM.A0Q. The producer of this flag is unverified.
-    pub a0q: bool,
-}
-
-impl std::fmt::Debug for NewsletterViewer {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        f.write_str("NewsletterViewer([redacted])")
-    }
-}
 
 /// One option's count display after DpU.A09 binding.
 #[derive(PartialEq, Eq)]
@@ -76,13 +48,7 @@ impl PollDisplayRow {
             return None;
         }
         // DpU.A09 0020..0076 and 0192..01ae, 7KM.A0t.
-        let restricted = matches!(
-            viewer,
-            Some(NewsletterViewer {
-                role: NewsletterRole::Guest | NewsletterRole::Subscribed,
-                a0q: false
-            })
-        );
+        let restricted = viewer.is_some_and(|v| !v.is_active_manager());
         let peak = counts.iter().fold(0, |m, (_, v)| m.max(*v));
         Some(
             counts
@@ -143,7 +109,7 @@ pub(super) fn progress(value: i32, peak: i32) -> u8 {
 
 #[test]
 fn newsletter_quiz_count_visibility() {
-    use NewsletterRole::*;
+    use super::NewsletterRole::*;
     let hidden = QuizFeedback {
         choices: vec![QuizChoice::Hidden; 2],
     };
@@ -166,8 +132,15 @@ fn newsletter_quiz_count_visibility() {
             assert_eq!(rows[0].votes, Some(2));
             assert_eq!(rows[0].progress, 66);
         }
+        let deleted = bind(role, true, Some(&hidden));
+        assert!(
+            deleted
+                .iter()
+                .all(|row| row.votes.is_none() && row.progress == 0)
+        );
         for shown in [
-            bind(role, true, Some(&hidden)),
+            bind(role, true, Some(&revealed)),
+            bind(role, true, None),
             bind(role, false, Some(&revealed)),
             bind(role, false, None),
         ] {

@@ -1911,6 +1911,41 @@
       "description": "Reconcile an own acknowledgement including rejected pending rows and supplied PollMessageViews. Returns PollAckResult and Unchanged, Missing, LegacyDisplacement or Hidden with refresh_preview. LegacyDisplacement removes the supplied old row and cache entry and invalidates matching preview slots. Uses the supplied displacement property. No notification is sent."
     },
     {
+      "symbol": "whatsapp_api::store::poll::NewsletterViewer::from_columns",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Decode Android membership 0 guest, 1 subscribed, 2 admin or 3 owner and deleted 0 or 1. Other pairs return None."
+    },
+    {
+      "symbol": "whatsapp_api::store::poll::NewsletterViewer::columns",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Return the membership and deleted integer pair for this supplied viewer."
+    },
+    {
+      "symbol": "whatsapp_api::store::poll::NewsletterViewer::is_active_manager",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Return true only for undeleted newsletter administrators and owners."
+    },
+    {
+      "symbol": "whatsapp_api::store::poll::NewsletterViewer::mark_deleted",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Project deletion locally. Active owners become guests and active admins become subscribers. Return Unchanged if latest_action is 133 or InsertDeletion otherwise. No storage or network effects."
+    },
+    {
+      "symbol": "whatsapp_api::store::poll::NewsletterViewer::clear_deleted",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Clear the supplied deleted flag locally without altering membership. Return RemoveDeletion on transition or Unchanged otherwise. No storage or network effects."
+    },
+    {
       "symbol": "whatsapp_api::store::poll::PollDisplayRow::read",
       "x-cli": null,
       "x-transport": ["library"],
@@ -1922,7 +1957,7 @@
       "x-cli": null,
       "x-transport": ["library"],
       "x-live": false,
-      "description": "Bind supplied ordered option IDs and signed counts with optional QuizFeedback and NewsletterViewer (role and a0q). Hidden newsletter quiz counts return absent votes and zero progress. Empty rows, duplicate IDs or inconsistent feedback return None. No network or storage access."
+      "description": "Bind supplied ordered option IDs and signed counts with optional QuizFeedback and NewsletterViewer (role and a0q, the deleted flag). Only undeleted admin and owner roles retain the newsletter quiz count exception. Hidden newsletter quiz counts return absent votes and zero progress. Empty rows, duplicate IDs or inconsistent feedback return None. No network or storage access."
     },
     {
       "symbol": "whatsapp_api::store::poll::PollResults::read",

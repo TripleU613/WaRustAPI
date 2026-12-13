@@ -236,8 +236,8 @@ at 020a..0240 supplies DpZ for a quiz without a personal selection.
 [DpU.A09](apk/2.26.43.72-poll-progress/progress.txt) checks E5l.A03
 (QUIZ), resolves the message chat via 6oh.A0V and checks whether the result
 is 7KM with A0t false. The [role and lookup methods](apk/2.26.43.72-poll-display/targets.json)
-identify 7KM as NewsletterInfo. A0t returns true for A0Q or either of
-7g4.A02 (ADMIN) and A04 (OWNER).
+identify 7KM as NewsletterInfo. A0t requires an undeleted record and
+either 7g4.A02 (ADMIN) or A04 (OWNER).
 
 When all three conditions hold (quiz, newsletter with A0t false, DpZ),
 DpU.A09 at 0192..01b4 sets count visibility to 8. At 0268 and 055a..0566
@@ -251,6 +251,39 @@ optional newsletter metadata. It represents a hidden label as absent
 votes, distinct from a visible zero. Feedback must follow the same
 option order. Supplying no feedback represents a regular poll.
 
-**Unknown.** The producer of 7KM.A0Q, live newsletter ingestion and
+**Unknown.** Live newsletter ingestion and
 localized text formatting remain unverified. The caller supplies the
 newsletter fields for the offline projection.
+
+## Newsletter membership and deletion
+
+**Confirmed, Android 2.26.43.72.** The [retained methods](apk/2.26.43.72-newsletter-membership/targets.json)
+tie 7KM.A05 to membership and 7KM.A0Q to deleted through 0jA.A0O
+at 036a..0384 and 0516..0524. 7jv.A00 writes booleans as 0 or 1.
+[7g4 initialization](apk/2.26.43.72-poll-display/roles.txt) and its
+constructor assign guest 0, subscribed 1, admin 2 and owner 3.
+
+**Correction.** The previous projection inverted the deleted branch.
+In [7KM.A0t](apk/2.26.43.72-newsletter-membership/active.txt) byte 0004
+plus 14 two-byte code units reaches 0020, which returns false. Only
+undeleted admins and owners pass. A deleted record with any role hides
+unanswered quiz counts when the newsletter object is present.
+
+**Confirmed.** For an existing row, 7wL.A00 at 00b0..00fc and 0192..01a2
+tests 7KM.A0x and A0s. Active owners become guests, active admins become
+subscribers and other roles stay unchanged. It sets deleted and writes both
+columns. At 014a..0190 it skips a new action 133 when the latest system
+message already carries that action. On refresh 8B5.A0E at 00ae calls
+7KM.A01. If deleted was set, it clears the flag and invokes 821.A01,
+which looks for the first action 133 row and requests cleanup for a
+resolved system message.
+
+**Inferred Rust mapping.** NewsletterViewer retains the public a0q field
+for compatibility and exposes canonical column conversion. The two
+transitions mutate only the supplied viewer. NewsletterMarker describes
+requested work without claiming persistence. Clearing the flag alone
+never restores a prior role.
+
+**Unknown.** The caller supplies local rows and the latest action.
+Channel sync, actual marker insertion and removal, and server state
+remain outside this offline poll projection.

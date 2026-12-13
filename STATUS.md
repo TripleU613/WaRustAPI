@@ -1,3 +1,5 @@
+**Quiz visibility correction (2026-12-13, offline).** The newsletter deleted flag disables the manager exception. Supplied membership rows now support Android deletion and refresh transitions. [Branch evidence](docs/protocol/android-polls.md#newsletter-membership-and-deletion)
+
 **Quiz count visibility (2026-12-13, offline).** PollDisplayRow joins retained quiz feedback and vote counts. Supplied newsletter rows follow Android role and visibility rules. [Evidence and limits](docs/protocol/android-polls.md#quiz-count-visibility)
 
 **Poll result bars (2026-12-13, offline).** PollResults::read returns observed counts and relative bar lengths in Android option order. [Calculation and limits](docs/protocol/android-polls.md#relative-vote-bars)
