@@ -3609,6 +3609,45 @@ updates contact mappings. The community index omits description data.
 empty content, conflicting children, invalid signed timestamps, redacted
 errors, reopen, replacement and rollback of a malformed batch.
 
-**Unknown.** The parser mask on each runtime caller, unusual JID classes,
+**Unknown.** Runtime participating-group masks, unusual JID classes,
 exact replacement of all malformed byte sequences, change notifications
 and live results remain unverified.
+
+## Group reply field selection
+
+**Confirmed in Android 2.26.43.72.** [7Nt.A7r](apk/2.26.43.72-group-reply-fields/group-full-first.txt)
+and [7Nv.A7r](apk/2.26.43.72-group-reply-fields/group-full-second.txt)
+pass mask 3 at 0034 and 0032 respectively. The participating-groups path
+has a separate source. [0wE.A09](apk/2.26.43.72-group-reply-fields/group-mask-merge.txt)
+combines pending values with bitwise OR. [0wE.A08](apk/2.26.43.72-group-reply-fields/group-mask-source.txt)
+reads A03 at 0006, supplies the mask to the [8RC constructor](apk/2.26.43.72-group-reply-fields/group-mask-init.txt)
+at 015c and selects participants and description independently.
+[8RC.CK4](apk/2.26.43.72-group-reply-fields/group-mask-read.txt) forwards
+A00 at 0032..0096 in one branch and checks both bits itself at 025a..02ce
+in the other.
+
+[8B4.A0C](apk/2.26.43.72-group-settings/reply.txt) at 019c..01f4 and
+0346..0352 omits both size and the participant map when bit 1 is clear.
+Otherwise [0HF.A00](apk/2.26.43.72-group-reply-fields/group-size.txt)
+parses size as a signed integer with map length as the fallback for absent,
+empty or invalid text. Bit 2 controls [description parsing](#complete-group-descriptions).
+At 01f4 the parser also calls [8B4.A00](apk/2.26.43.72-group-reply-fields/group-duration.txt)
+regardless of the mask. It reads expiration on the first ephemeral child
+via [0Tp.A05](apk/2.26.43.72-group-reply-fields/group-int-default.txt)
+and [0Tp.A06](apk/2.26.43.72-group-reply-fields/group-int.txt).
+Missing or malformed values return zero.
+
+**Inferred Rust mapping.** GroupReplyDetails::parse accepts a caller-supplied
+mask and never writes a group. It distinguishes skipped description parsing
+from a requested empty record. The existing complete snapshot paths use
+FULL. The stored size is a point-in-time observation and may differ from
+the member list after later changes. `group list --json` reports size and
+ephemeral_expiration as null on old rows and invite stubs. Reading a duration
+does not schedule message deletion.
+
+**Offline tested.** Fixtures cover independent bits, higher bits, skipped
+malformed descriptions, duplicates, refused members, signed values, overflow,
+truncation, historical rows, reopen and replacement.
+
+**Unknown.** The observed traces do not establish a single mask for every
+sync or the live property selection. Rust uses ASCII decimal parsing.

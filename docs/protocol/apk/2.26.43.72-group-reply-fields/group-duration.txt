@@ -1,0 +1,25 @@
+# APK-derived structural disassembly: LX/8B4;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A00(IL) flags=0x19 registers=5
+  # full signature: LX/8B4;->A00(LX/0Tp;)I
+  0000..0002 op=12 const/4 v3, #0x0
+  0002..0006 op=1a const-string v0, "ephemeral"
+  0006..000c op=6e invoke-virtual {v4, v0}, LX/0Tp;->A0F(Ljava/lang/String;)LX/0Tp;
+  000c..000e op=0c move-result-object v1
+  000e..0012 op=38 if-eqz v1, +0x13
+  0012..0016 op=1a const-string v0, "expiration"
+  0016..001c op=6e invoke-virtual {v1, v0, v3}, LX/0Tp;->A05(Ljava/lang/String;I)I
+  001c..001e op=0a move-result v0
+  001e..0020 op=0f return v0
+  0020..0022 op=0d move-exception v2
+  0022..0028 op=6e invoke-virtual {v2}, Ljava/lang/Throwable;->getMessage()Ljava/lang/String;
+  0028..002a op=0c move-result-object v1
+  002a..002e op=1a const-string v0, "GroupProtocolTreeNodeHelper/getEphemeralDuration "
+  002e..0034 op=71 invoke-static {v0, v1, v2}, LX/6oe;->A1R(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)V
+  0034..0036 op=0f return v3
+  # exception table: 1 try range(s)
+  # catch Ljava/lang/Exception; code_units 0001..0010 -> 0010
+.end method

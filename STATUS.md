@@ -1,3 +1,5 @@
+**Group reply fields (2026-12-13, offline).** GroupReplyDetails reads members and descriptions independently. Complete snapshots retain reported size and ephemeral expiration. [Evidence and limits](docs/protocol/groups.md#group-reply-field-selection)
+
 **Group descriptions (2026-12-13, offline).** Complete group replies retain description text, ID, timestamp and participant fields. Malformed descriptions prevent replacement. [Evidence and limits](docs/protocol/groups.md#complete-group-descriptions)
 
 **Group settings (2026-12-13, offline).** Complete replies retain 19 settings, including announcement, lock, approval and history sharing. Older snapshots report unknown settings. [APK evidence and tests](docs/protocol/groups.md#complete-group-settings)

@@ -16,6 +16,8 @@ use crate::{
 use serde::{Deserialize, Serialize};
 mod community;
 mod description;
+mod details;
+pub use details::GroupReplyDetails;
 mod settings;
 pub use community::{
     Community, CommunityChild, CommunityIndex, LinkIssue, UnresolvedLink, communities,
@@ -808,6 +810,12 @@ pub struct GroupSnapshot {
     /// Complete description record. Unknown on historical rows and invite stubs.
     #[serde(default)]
     pub description: Option<GroupDescription>,
+    /// Size in the last complete reply. May differ from current local members.
+    #[serde(default)]
+    pub size: Option<i32>,
+    /// Last complete ephemeral expiration, unknown for old rows and local stubs.
+    #[serde(default)]
+    pub ephemeral_expiration: Option<i32>,
     /// Subject.
     pub subject: Option<String>,
     /// Subject change time (`s_t`, seconds).
@@ -881,6 +889,37 @@ fn parse_complete(node: &Node) -> Result<Option<GroupSnapshot>> {
     } else {
         format!("{jid}@g.us")
     };
+    let details = GroupReplyDetails::read_fields(node, GroupReplyDetails::FULL)?;
+    let members = details
+        .members
+        .ok_or_else(|| invalid("full group omitted participants"))?;
+    Ok(Some(GroupSnapshot {
+        jid,
+        description: details.description,
+        size: details.size,
+        ephemeral_expiration: Some(details.ephemeral_expiration),
+        group_type: Some(group_type(node)),
+        settings: Some(GroupSettings::parse(node)),
+        // APK 37.71 ADs.A03 0000..002a reads linked_parent child and typed
+        // group jid. An unsupported/missing identity stays absent; type is
+        // independently determined by child presence, not valid parent data.
+        linked_parent: node
+            .child("linked_parent")
+            .and_then(|parent| super::receipts::jid(parent, "jid"))
+            .filter(|jid| jid.server == Server::Group && !jid.user.is_empty() && !jid.is_ad())
+            .map(|jid| jid.to_string()),
+        subject: attr_string(node, "subject"),
+        subject_time: attr_u64(node, "s_t"),
+        subject_owner: attr_string(node, "s_o"),
+        creator: attr_string(node, "creator"),
+        creation: attr_u64(node, "creation"),
+        members,
+        invite_code: None,
+        updated_at: Timestamp::now(),
+    }))
+}
+
+fn parse_members(node: &Node) -> Vec<Member> {
     let mut members: Vec<Member> = Vec::new();
     let mut member_indices = std::collections::HashMap::new();
     for participant in node
@@ -917,28 +956,7 @@ fn parse_complete(node: &Node) -> Result<Option<GroupSnapshot>> {
             members.push(member);
         }
     }
-    Ok(Some(GroupSnapshot {
-        jid,
-        description: Some(GroupDescription::parse(node)?),
-        group_type: Some(group_type(node)),
-        settings: Some(GroupSettings::parse(node)),
-        // APK 37.71 ADs.A03 0000..002a reads linked_parent child and typed
-        // group jid. An unsupported/missing identity stays absent; type is
-        // independently determined by child presence, not valid parent data.
-        linked_parent: node
-            .child("linked_parent")
-            .and_then(|parent| super::receipts::jid(parent, "jid"))
-            .filter(|jid| jid.server == Server::Group && !jid.user.is_empty() && !jid.is_ad())
-            .map(|jid| jid.to_string()),
-        subject: attr_string(node, "subject"),
-        subject_time: attr_u64(node, "s_t"),
-        subject_owner: attr_string(node, "s_o"),
-        creator: attr_string(node, "creator"),
-        creation: attr_u64(node, "creation"),
-        members,
-        invite_code: None,
-        updated_at: Timestamp::now(),
-    }))
+    members
 }
 
 fn unique_info_group(reply: &Node) -> Result<Option<&Node>> {
@@ -1119,6 +1137,8 @@ fn apply_reply_in(
                 linked_parent: None,
                 settings: None,
                 description: None,
+                size: None,
+                ephemeral_expiration: None,
                 subject: None,
                 subject_time: None,
                 subject_owner: None,
@@ -1767,6 +1787,8 @@ mod tests {
             linked_parent: None,
             settings: None,
             description: None,
+            size: None,
+            ephemeral_expiration: None,
             subject: Some("old".into()),
             subject_time: None,
             subject_owner: None,
@@ -2572,6 +2594,7 @@ mod tests {
         let reply = Node::new("iq").children(vec![
             Node::new("group")
                 .attr("id", jid.clone())
+                .attr("size", "37")
                 .attr("subject", "Example")
                 .children(vec![
                     Node::new("announcement").text("false"),
@@ -2580,6 +2603,7 @@ mod tests {
                         .attr("id", "v1")
                         .attr("t", "123")
                         .children(vec![Node::new("body").text(" שבת ")]),
+                    Node::new("ephemeral").attr("expiration", "604800"),
                     Node::new("general_chat"),
                     Node::new("linked_parent").attr("jid", "120363000000000002@g.us"),
                 ]),
@@ -2591,11 +2615,15 @@ mod tests {
         old.as_object_mut().unwrap().remove("linked_parent");
         old.as_object_mut().unwrap().remove("settings");
         old.as_object_mut().unwrap().remove("description");
+        old.as_object_mut().unwrap().remove("size");
+        old.as_object_mut().unwrap().remove("ephemeral_expiration");
         let historical: GroupSnapshot = serde_json::from_value(old.clone()).unwrap();
         assert_eq!(historical.group_type, None);
         assert_eq!(historical.linked_parent, None);
         assert_eq!(historical.settings, None);
         assert_eq!(historical.description, None);
+        assert_eq!(historical.size, None);
+        assert_eq!(historical.ephemeral_expiration, None);
         let old_jid = "120363000000000003@g.us";
         old["jid"] = serde_json::json!(old_jid);
         s.write(|tx| tx.put_json(Table::Checkpoints, key(old_jid).as_bytes(), 1, &old))
@@ -2610,6 +2638,8 @@ mod tests {
         .unwrap();
         assert_eq!(get(&s, &jid).unwrap(), Some(current));
         let before = get(&s, &jid).unwrap().unwrap();
+        assert_eq!(before.size, Some(37));
+        assert_eq!(before.ephemeral_expiration, Some(604800));
         let desc = before.description.as_ref().unwrap();
         assert_eq!(desc.body.as_deref(), Some(" שבת "));
         assert_eq!(desc.id.as_deref(), Some("v1"));
@@ -2657,11 +2687,16 @@ mod tests {
             get(&s, &jid).unwrap().unwrap().description,
             Some(GroupDescription::default())
         );
+        let refreshed = get(&s, &jid).unwrap().unwrap();
+        assert_eq!(refreshed.size, Some(0));
+        assert_eq!(refreshed.ephemeral_expiration, Some(0));
         let historical = get(&s, &Jid::parse(old_jid).unwrap()).unwrap().unwrap();
         assert_eq!(historical.group_type, None);
         assert_eq!(historical.linked_parent, None);
         assert_eq!(historical.settings, None);
         assert_eq!(historical.description, None);
+        assert_eq!(historical.size, None);
+        assert_eq!(historical.ephemeral_expiration, None);
     }
 
     #[test]

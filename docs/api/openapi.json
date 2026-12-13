@@ -1995,6 +1995,13 @@
       "description": "Clear the supplied deleted flag locally without altering membership. Return RemoveDeletion on transition or Unchanged otherwise. No storage or network effects."
     },
     {
+      "symbol": "whatsapp_api::transport::groups::GroupReplyDetails::parse",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Project one non-truncated group node with the Android parser mask. PARTICIPANTS (1) enables members and size. DESCRIPTION (2) enables the description. FULL (3) enables both. Higher bits are ignored. Skipped fields return None. The signed ephemeral_expiration is always read with zero fallback. Does not update saved groups. See docs/protocol/groups.md#group-reply-field-selection."
+    },
+    {
       "symbol": "whatsapp_api::store::poll::PollDisplayRow::read",
       "x-cli": null,
       "x-transport": ["library"],
@@ -4201,6 +4208,16 @@
           },
           "description": {
             "$ref": "#/components/schemas/GroupDescription"
+          },
+          "size": {
+            "type": ["integer", "null"],
+            "format": "int32",
+            "description": "Size from the last complete reply, falling back to its deduplicated member count. Can differ from current local membership. Unknown on old snapshots or invite stubs."
+          },
+          "ephemeral_expiration": {
+            "type": ["integer", "null"],
+            "format": "int32",
+            "description": "Signed expiration from the first ephemeral child, zero on absence or parse failure. Unknown on old snapshots or invite stubs. This observation does not start a deletion timer."
           },
           "settings": {
             "$ref": "#/components/schemas/GroupSettings"

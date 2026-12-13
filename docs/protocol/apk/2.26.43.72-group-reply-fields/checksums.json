@@ -1,0 +1,58 @@
+{
+  "group-duration.txt": {
+    "bytes": 1333,
+    "sha256": "834100be251f92db7bcaf07d57d79b1662aed71e034b7324199cb60a00ba9153"
+  },
+  "group-full-first.txt": {
+    "bytes": 1452,
+    "sha256": "4160e8c3908a0f1addfc2e9793718340ce5d97a99c631461bf67f455e31ed9ef"
+  },
+  "group-full-second.txt": {
+    "bytes": 1451,
+    "sha256": "bc0a6977100669d1dcf6dfaab7f9476fabf08c5f240dab4d7c2e943528ff45a7"
+  },
+  "group-int-default.txt": {
+    "bytes": 855,
+    "sha256": "f30ce9ab2d1f54450273d4559d49708a3c0de41b01a43f9f0a988ec9bfd5979b"
+  },
+  "group-int.txt": {
+    "bytes": 1960,
+    "sha256": "6e7eb81aeafee083a9887f5b5f22e1da5ed0df3a0d229bf085c4151e392fd53f"
+  },
+  "group-mask-init.txt": {
+    "bytes": 1121,
+    "sha256": "35cbb750a44efeb43897a51fa228dd467f4f1ed1ade22b57f647cc8a818d0098"
+  },
+  "group-mask-merge.txt": {
+    "bytes": 2140,
+    "sha256": "3bea47b25ffec7515c3dd1bd3415da92e2cbfc8dbf264b957e69d551d4cc1fa7"
+  },
+  "group-mask-read.txt": {
+    "bytes": 19960,
+    "sha256": "9d2f56c0ffcc38555ea2e6d1ac1744dfff427de7922b84e0fdff3ca9b864961d"
+  },
+  "group-mask-source.txt": {
+    "bytes": 9796,
+    "sha256": "4031dccd0ad7fa015d4e83ae4e9f89f46540347e8167b0732c69b187c41a41a6"
+  },
+  "group-size.txt": {
+    "bytes": 888,
+    "sha256": "207d16119cd15832d483578345a586ee44af9898b0e40286bd31a859b2c12f3d"
+  },
+  "inventory.json": {
+    "bytes": 2741,
+    "sha256": "362fcbfe5a062331bf8c4ee4c0eb6b616ee57b7a34d020c1a8b631aa9740a13a"
+  },
+  "manifest.json": {
+    "bytes": 1000,
+    "sha256": "af9eafff8b7060c2d4513d4adb98ec0d35c98c8b86dcf2b4ab47a31ae8fd25ef"
+  },
+  "targets.json": {
+    "bytes": 3838,
+    "sha256": "7da6aa62b3dcbcfec1bad585b71201bfa3cff983ff63d1f053a74354a84e96ad"
+  },
+  "tokens.json": {
+    "bytes": 23020,
+    "sha256": "eb23b56ce46354e68e6c09f38d69e568e8c3a7c012bc02450e15454531cb002a"
+  }
+}
