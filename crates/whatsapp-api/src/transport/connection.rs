@@ -1375,6 +1375,7 @@ pub(crate) async fn drive(
     // Maintenance stays on its own local cadence. Native 1A7.A05 restarts
     // periodic ping scheduling from each accepted response, not a fixed tick.
     let mut maintenance_due = tokio::time::Instant::now() + ping_period;
+    let mut poll_cleanup = super::poll_cleanup::Schedule::default();
     let mut next_ping_due = maintenance_due;
     let mut pending_ping: Option<PendingPing> = None;
     // Pending jobs stay durable, but callback authority is local to this link.
@@ -1482,6 +1483,7 @@ pub(crate) async fn drive(
             _ = tokio::time::sleep_until(maintenance_or_ping_due), if ready.is_none() => {
                 if tokio::time::Instant::now() >= maintenance_due {
                     maintenance_due = tokio::time::Instant::now() + ping_period;
+                    poll_cleanup.tick(&store,&epoch_authority.expected);
                     // Authenticated primary-key changes and offline requests can
                     // queue work during this connection without a devices notification.
                     if device_query.is_none() && group_outgoing.as_ref().is_none_or(|g| !g.devices_pending())
@@ -1614,6 +1616,7 @@ pub(crate) async fn drive(
                         // delete IQ; a crash after reply settlement also finishes
                         // the local wipe here.
                         super::pq_delete::settle_pending(&store)?;
+                        poll_cleanup.tick(&store,&epoch_authority.expected);
                         if super::pq_delete::queue_if_disabled(&store)?.is_some() {
                             tracing::info!("PQ disabled with local KEM prekeys; queued the native delete request");
                         }

@@ -157,6 +157,12 @@ pub mod peer_verification;
     feature = "experimental-noise",
     feature = "experimental-transport"
 ))]
+mod poll_cleanup;
+#[cfg(all(
+    feature = "experimental-signal-crypto",
+    feature = "experimental-noise",
+    feature = "experimental-transport"
+))]
 pub mod pq_delete;
 #[cfg(all(
     feature = "experimental-signal-crypto",

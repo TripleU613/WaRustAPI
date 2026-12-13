@@ -1,4 +1,6 @@
-**Pending vote expiry (2026-12-13, offline).** A library maintenance call checks the Android enable flag and retention period, preserving undated legacy rows. Automatic scheduling remains open. [Evidence](docs/protocol/poll-votes.md#pending-vote-cleanup)
+**Pending vote schedule (2026-12-13, offline).** Activated listeners check daily cleanup at startup and during maintenance. Account ownership, local midnight, a six-hour guard and the saved delay control admission. [Evidence](docs/protocol/poll-votes.md#daily-cleanup-schedule)
+
+**Pending vote expiry (2026-12-13, offline).** A library maintenance call checks the Android enable flag and retention period, preserving undated legacy rows. The listener now schedules this call. [Evidence](docs/protocol/poll-votes.md#pending-vote-cleanup)
 
 **Late poll choices (2026-12-13, offline).** Accepted additions now resolve pending direct and group ballots once every selected hash matches. The original journal entries stay unchanged. [Evidence](docs/protocol/poll-votes.md#pending-ballots)
 

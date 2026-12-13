@@ -389,7 +389,7 @@ At 006a..0084 it deletes pending rows strictly older by creation time.
 01b6..01cc writes that field as created_timestamp_ms independently of sender time.
 
 **Inferred local mapping** use the confirmed clock offset or wall time.
-PollCheckpoint::cleanup_pending_votes is caller scheduled. It visits encrypted
+PollCheckpoint::cleanup_pending_votes supports explicit and scheduled calls. It visits encrypted
 checkpoint values in pages of 128 blinded parent keys in one transaction.
 Older Inbox rows still load by their exact key and migrate on mutation.
 Undated votes survive. Negative retention and cutoff overflow are rejected
@@ -397,3 +397,30 @@ locally. No vote history or completed tally is deleted.
 
 **Offline tested** strict cutoff, disabled cleanup, paging, migration, rollback
 and reopen. **Unknown** live configuration, scheduling and preferred NTP time.
+
+## Daily cleanup schedule
+
+**Confirmed** Android 2.26.43.72 [Djp.A08](apk/2.26.43.72-poll-schedule/run.txt)
+0074..0094 schedules the next alarm and checks frequency. At 02e0..0314
+individual job exceptions are handled separately. At 032e..0348 the
+executor saves wall time as last_daily_cron. [Djp.A02](apk/2.26.43.72-poll-schedule/guard.txt)
+0010..009a skips a last run inside the fixed 86,400,000 ms window starting
+at local midnight. It also skips strictly positive elapsed times below
+21,600,000 ms. [Djp.A01](apk/2.26.43.72-poll-schedule/alarm.txt)
+0016..0076 and 00c2..00d8 choose next local midnight plus a random integer
+below positive property 0x1599, converted from seconds by
+[2L8.A02](apk/2.26.43.72-poll-schedule/delay.txt).
+
+**Inferred Rust mapping** activated listeners check at activation and on
+maintenance ticks, coalesced to at most once per minute. The host local
+calendar supplies midnight. The first eligible check of a day draws the
+delay, shared across reconnects. The write rechecks account ownership,
+the enable flag and the stored schedule. Cleanup and its completion marker
+commit together. Failures leave the job eligible for a later check.
+The explicit library method bypasses scheduling and retains its enable gate.
+
+**Offline tests** cover day and elapsed boundaries, disabled configuration,
+wrong account, a stored future alarm, rollback and restart. **Unknown**
+Android catch-up timing, device-specific clock behavior and live results.
+No background alarm runs while the listener is stopped. Nonexistent local
+midnight skips that date and an ambiguous midnight uses the earlier instant.

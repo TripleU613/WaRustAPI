@@ -1,0 +1,62 @@
+# APK-derived structural disassembly: LX/Djp;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A01(VL) flags=0x9 registers=8
+  # full signature: LX/Djp;->A01(LX/Djp;)V
+  0000..0004 op=62 sget-object v2, LX/Djp;->A09:Ljava/lang/String;
+  0004..0006 op=12 const/4 v0, #0x2
+  0006..0008 op=12 const/4 v4, #0x0
+  0008..000e op=24 filled-new-array {v4, v0}, [I
+  000e..0010 op=0c move-result-object v0
+  0010..0016 op=6e invoke-virtual {v7, v2, v0}, LX/Eoc;->A04(Ljava/lang/String;[I)V
+  0016..001c op=71 invoke-static {}, Ljava/util/Calendar;->getInstance()Ljava/util/Calendar;
+  001c..001e op=0c move-result-object v3
+  001e..0020 op=12 const/4 v1, #0x5
+  0020..0022 op=12 const/4 v0, #0x1
+  0022..0028 op=6e invoke-virtual {v3, v1, v0}, Ljava/util/Calendar;->add(II)V
+  0028..002c op=13 const/16 v0, #0xe
+  002c..0032 op=6e invoke-virtual {v3, v0, v4}, Ljava/util/Calendar;->set(II)V
+  0032..0036 op=13 const/16 v0, #0xd
+  0036..003c op=6e invoke-virtual {v3, v0, v4}, Ljava/util/Calendar;->set(II)V
+  003c..0040 op=13 const/16 v0, #0xc
+  0040..0046 op=6e invoke-virtual {v3, v0, v4}, Ljava/util/Calendar;->set(II)V
+  0046..004a op=13 const/16 v0, #0xb
+  004a..0050 op=6e invoke-virtual {v3, v0, v4}, Ljava/util/Calendar;->set(II)V
+  0050..0056 op=6e invoke-virtual {v3}, Ljava/util/Calendar;->getTimeInMillis()J
+  0056..0058 op=0b move-result-wide v5
+  0058..005c op=54 iget-object v3, v7, LX/Djp;->A06:LX/EQH;
+  005c..0060 op=13 const/16 v1, #0x1599
+  0060..0064 op=54 iget-object v0, v3, LX/EQH;->A00:LX/08Y;
+  0064..006a op=6e invoke-virtual {v0, v1}, LX/00E;->A0a(I)I
+  006a..006c op=0a move-result v1
+  006c..0070 op=3c if-gtz v1, +0x2b
+  0070..0074 op=16 const-wide/16 v0, #0x0
+  0074..0076 op=bb add-long/2addr v5, v0
+  0076..007a op=1a const-string v0, "DailyCronAction/setupDailyCronAlarm; alarmTimeMillis="
+  007a..0080 op=71 invoke-static {v0}, LX/2L6;->A1B(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  0080..0082 op=0c move-result-object v1
+  0082..0088 op=71 invoke-static {v5, v6}, LX/G0f;->A03(J)Ljava/lang/String;
+  0088..008a op=0c move-result-object v0
+  008a..0090 op=71 invoke-static {v1, v0}, LX/2L9;->A1K(Ljava/lang/StringBuilder;Ljava/lang/String;)V
+  0090..0094 op=13 const/16 v1, #0xa
+  0094..0098 op=15 const/high16 v0, #0x8000000
+  0098..009e op=6e invoke-virtual {v7, v2, v1, v0}, LX/Eoc;->A03(Ljava/lang/String;II)Landroid/app/PendingIntent;
+  009e..00a0 op=0c move-result-object v3
+  00a0..00a4 op=54 iget-object v0, v7, LX/Djp;->A07:LX/0W4;
+  00a4..00a8 op=54 iget-object v2, v0, LX/0W4;->A00:LX/0W8;
+  00a8..00aa op=01 move v7, v4
+  00aa..00b0 op=74 invoke-virtual/range {v2..v7}, LX/0W8;->A02(Landroid/app/PendingIntent;IJZ)Z
+  00b0..00b2 op=0a move-result v0
+  00b2..00b6 op=39 if-nez v0, +0x7
+  00b6..00ba op=1a const-string v0, "DailyCronAction/setupDailyCronAlarm AlarmManager is null"
+  00ba..00c0 op=71 invoke-static {v0}, Lcom/whatsapp/infra/logging/Log;->w(Ljava/lang/String;)V
+  00c0..00c2 op=0e return-void
+  00c2..00c6 op=54 iget-object v0, v3, LX/EQH;->A01:Ljava/util/Random;
+  00c6..00cc op=6e invoke-virtual {v0, v1}, Ljava/util/Random;->nextInt(I)I
+  00cc..00ce op=0a move-result v0
+  00ce..00d4 op=71 invoke-static {v0}, LX/2L8;->A02(I)J
+  00d4..00d6 op=0b move-result-wide v0
+  00d6..00d8 op=28 goto -0x31
+.end method

@@ -1,0 +1,47 @@
+# APK-derived structural disassembly: LX/Djp;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A02(Z) flags=0x2 registers=12
+  # full signature: LX/Djp;->A02()Z
+  0000..0004 op=54 iget-object v0, v11, LX/Djp;->A02:LX/09S;
+  0004..0008 op=54 iget-object v0, v0, LX/09S;->A0M:LX/00x;
+  0008..000e op=71 invoke-static {v0}, LX/2L9;->A06(LX/00x;)Landroid/content/SharedPreferences;
+  000e..0010 op=0c move-result-object v3
+  0010..0014 op=1a const-string v0, "last_daily_cron"
+  0014..0018 op=16 const-wide/16 v1, #0x0
+  0018..001e op=72 invoke-interface {v3, v0, v1, v2}, Landroid/content/SharedPreferences;->getLong(Ljava/lang/String;J)J
+  001e..0020 op=0b move-result-wide v9
+  0020..0026 op=71 invoke-static {}, Ljava/util/Calendar;->getInstance()Ljava/util/Calendar;
+  0026..0028 op=0c move-result-object v3
+  0028..002c op=13 const/16 v0, #0xe
+  002c..002e op=12 const/4 v6, #0x0
+  002e..0034 op=6e invoke-virtual {v3, v0, v6}, Ljava/util/Calendar;->set(II)V
+  0034..0038 op=13 const/16 v0, #0xd
+  0038..003e op=6e invoke-virtual {v3, v0, v6}, Ljava/util/Calendar;->set(II)V
+  003e..0042 op=13 const/16 v0, #0xc
+  0042..0048 op=6e invoke-virtual {v3, v0, v6}, Ljava/util/Calendar;->set(II)V
+  0048..004c op=13 const/16 v0, #0xb
+  004c..0052 op=6e invoke-virtual {v3, v0, v6}, Ljava/util/Calendar;->set(II)V
+  0052..0058 op=6e invoke-virtual {v3}, Ljava/util/Calendar;->getTimeInMillis()J
+  0058..005a op=0b move-result-wide v7
+  005a..0060 op=17 const-wide/32 v3, #0x5265c00
+  0060..0062 op=bb add-long/2addr v3, v7
+  0062..0064 op=12 const/4 v5, #0x1
+  0064..0068 op=31 cmp-long v0, v9, v7
+  0068..006c op=3a if-ltz v0, +0x7
+  006c..0070 op=31 cmp-long v0, v9, v3
+  0070..0074 op=3b if-gez v0, +0x3
+  0074..0076 op=0f return v5
+  0076..007c op=71 invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
+  007c..007e op=0b move-result-wide v3
+  007e..0080 op=bc sub-long/2addr v3, v9
+  0080..0084 op=31 cmp-long v0, v3, v1
+  0084..0088 op=3d if-lez v0, +0xa
+  0088..008e op=17 const-wide/32 v1, #0x1499700
+  008e..0092 op=31 cmp-long v0, v3, v1
+  0092..0096 op=3b if-gez v0, +0x3
+  0096..0098 op=0f return v5
+  0098..009a op=0f return v6
+.end method
