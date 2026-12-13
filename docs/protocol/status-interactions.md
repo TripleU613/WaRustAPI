@@ -48,6 +48,38 @@ records, redaction and thumbnail handling.
 **Unknown.** Live selection. See the
 [alternate branch](#quoted-status-ownership-setting) for offline behavior.
 
+### Quoted status writer
+
+**Confirmed, Android 2.26.43.72.** [FPo.AET](apk/2.26.43.72-status-quote-writer/writer.txt)
+0014..0024 tests the text and original reference for null. Present empty
+text survives. At 0078..0086 the original key goes to
+[EfE.A01](apk/2.26.43.72-status-quote-writer/key.txt) with no supplied
+participant and two false flags ([1Xl.A1X](apk/2.26.43.72-status-quote-writer/flag.txt)
+returns zero). EfE writes the remote, ID and direction at 0068..0094.
+FPo writes text and the resulting original key unconditionally. It writes
+thumbnail bytes only when available and type only when E9N resolves.
+The [Dee descriptor](apk/2.26.43.72-status-quote-writer/fields.txt)
+maps these to fields 2, 4, 3 and 1 inside DiW.109.
+
+**Confirmed for fresh status keys.** [2p4.getType](apk/2.26.43.72-broadcast-ack-text/status-class.txt)
+returns 5. [0Dn.A0m](apk/2.26.43.72-status-quote-address/category.txt)
+covers [types 1 and 2](apk/2.26.43.72-status-quote-address/ordinary.txt)
+and [type 28](apk/2.26.43.72-status-quote-address/special.txt).
+Thus EfE.A01 reaches 0036 with the lookup condition false for either
+direction. Both paths of setting 0x2ffb leave v4 null. Even though
+[A0P](apk/2.26.43.72-status-quote-address/broadcast.txt) accepts type 5,
+00b8 skips the participant setter. A literal incoming fixture checks that
+the false direction is present and participant is absent.
+
+**Inferred, offline.** `reactions::quoted_status_payload` constructs the
+nested message for a fresh quote. Callers indicate whether QUESTION_ANSWER is explicit. Rust requires a status
+original, a validated optional thumbnail and a 64 KiB total limit. Tests
+wrap each combination of absent/present type and thumbnail in direct and
+group replies and check the separate reply target and original status ID.
+
+**Unknown.** Merging an existing builder
+and live acceptance. No status lookup or transmission occurs here.
+
 ## Media status quotes
 
 **Confirmed in Android 2.26.43.72.** [F2g.A05](apk/2.26.43.72-call-context/parse.txt)

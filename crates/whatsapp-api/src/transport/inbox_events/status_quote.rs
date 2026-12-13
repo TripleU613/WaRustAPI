@@ -166,6 +166,68 @@ mod tests {
         }
     }
     #[test]
+    fn quoted_status_writer_preserves_presence_and_reply_target() {
+        use crate::model::{
+            ids::ChatId,
+            message::{Direction, LocationThumbnail, MessageKey},
+        };
+        use crate::transport::reactions::quoted_status_payload;
+        let chat = |s| ChatId::from_jid(&Jid::parse(s).unwrap()).unwrap();
+        let mut key = MessageKey {
+            chat: chat("status@broadcast"),
+            direction: Direction::Outgoing,
+            sender: None,
+            id: MessageId::new("STATUS").unwrap(),
+        };
+        let thumb =
+            LocationThumbnail::try_from(bytes::Bytes::from_static(b"\xff\xd8\xff")).unwrap();
+        for explicit in [false, true] {
+            for image in [None, Some(&thumb)] {
+                let raw = quoted_status_payload(&key, "", image, explicit).unwrap();
+                let fields = Envelope::decode(raw.as_slice()).unwrap().status.unwrap();
+                assert_eq!(fields.kind, explicit.then_some(1));
+                assert_eq!(fields.text.as_deref(), Some(""));
+                let answer = decode(&raw, None).unwrap();
+                assert_eq!(answer.thumbnail.as_ref(), image);
+                let payload = reply_payload("reply", "TARGET", "4@lid", raw);
+                for n in [node(), group_node()] {
+                    let SyncEvent::NewMessage(m) = event(b"fixture", &n, &payload) else {
+                        panic!()
+                    };
+                    assert_eq!(m.quoted_status.unwrap().original.id.as_str(), "STATUS");
+                    let super::super::MessageContent::Text {
+                        quoted: Some(q), ..
+                    } = m.content
+                    else {
+                        panic!()
+                    };
+                    assert_eq!(q.key.id.as_str(), "TARGET");
+                }
+            }
+        }
+        assert!(quoted_status_payload(&key, &"x".repeat(65536), None, false).is_err());
+        key.direction = Direction::Incoming;
+        let peer = Jid::parse("3@lid").unwrap();
+        let raw = quoted_status_payload(&key, "answer", None, true).unwrap();
+        assert!(decode(&raw, None).is_none());
+        assert_eq!(decode(&raw, Some(&peer)).unwrap().text, "answer");
+        let original = Envelope::decode(raw.as_slice())
+            .unwrap()
+            .status
+            .unwrap()
+            .original
+            .unwrap();
+        assert!(original.participant.is_none());
+        // DiW.109 -> Dee.4 -> DiT.2 is present even when false.
+        assert_eq!(raw,b"\xea\x06\x28\x08\x01\x12\x06answer\x22\x1c\x0a\x10status@broadcast\x10\x00\x1a\x06STATUS");
+        assert!(!original.from_me);
+        for remote in ["123@broadcast", "4@lid"] {
+            key.chat = chat(remote);
+            assert!(quoted_status_payload(&key, "", None, false).is_err());
+        }
+    }
+
+    #[test]
     fn status_quote_sender_owns_original_not_reply_target() {
         let raw = fixture().encode_to_vec();
         assert_eq!(raw[..2], [0xea, 6]);

@@ -1,3 +1,5 @@
+**Quoted status writer (2026-12-13, offline).** The [nested answer encoder](docs/protocol/status-interactions.md#quoted-status-writer) keeps the original status key separate from the enclosing reply target. Fresh status keys omit the participant. Live handling remains unverified.
+
 **Question and reply writers (2026-12-13, offline).** [Encoding and snapshot checks](docs/protocol/questions.md#question-and-reply-encoding) preserve the ordinary reply target separately from the prompt and answer. The shared reader rejects ambiguous concealment and expiry flags in a snapshot. No live send.
 
 **Newsletter question responses (2026-12-13, offline).** The [page decoder](docs/protocol/questions.md#newsletter-response-pages) checks job context, separates response and status IDs, and projects sender hints, flags and private text in order. No fetch or contact lookup.

@@ -113,6 +113,56 @@ fn resolved_key(
     Ok(key)
 }
 
+/// Encode the quoted message nested inside a reply to a status answer.
+/// A fresh status key omits the participant. Set `explicit_type` for
+/// QUESTION_ANSWER, or clear it when the source carries no recognized type.
+/// This returns the inner message only, without a reply target or transmission.
+pub fn quoted_status_payload(
+    original: &crate::model::message::MessageKey,
+    text: &str,
+    thumbnail: Option<&crate::model::message::LocationThumbnail>,
+    explicit_type: bool,
+) -> Result<Vec<u8>> {
+    use crate::model::ids::ChatId;
+    // FPo.AET 0014..0024 checks presence, not length. Restrict this
+    // local writer to status originals accepted by FPo.CR7.
+    if !matches!(&original.chat,ChatId::Broadcast(b) if b.is_status()) || text.len() > 65536 {
+        return Err(invalid("invalid quoted status content"));
+    }
+    // Android 2.26.43.72 DiW.109, Dee.dynamicMethod and FPo.AET
+    // 00bc..0162. Preserve present empty text and optional E9N type.
+    #[derive(prost::Message)]
+    struct Quote {
+        #[prost(int32, optional, tag = "1")]
+        kind: Option<i32>,
+        #[prost(string, optional, tag = "2")]
+        text: Option<String>,
+        #[prost(bytes = "vec", optional, tag = "3")]
+        thumbnail: Option<Vec<u8>>,
+        #[prost(message, optional, tag = "4")]
+        original: Option<Key>,
+    }
+    #[derive(prost::Message)]
+    struct Envelope {
+        #[prost(message, optional, tag = "109")]
+        quote: Option<Quote>,
+    }
+    let message = Envelope {
+        quote: Some(Quote {
+            kind: explicit_type.then_some(1),
+            text: Some(text.into()),
+            thumbnail: thumbnail.map(|t| t.as_bytes().to_vec()),
+            // FPo.AET passes null. Status type 5 fails 0Dn.A0m,
+            // so EfE.A01 never substitutes a participant for a fresh key.
+            original: Some(resolved_key(original, None)?),
+        }),
+    };
+    if message.encoded_len() > 65536 {
+        return Err(invalid("quoted status exceeds local payload limit"));
+    }
+    Ok(message.encode_to_vec())
+}
+
 /// Android 2.26.43.72 writer selection. The caller resolves the chat and
 /// optional participant before encoding, as for status sticker interactions.
 pub enum AnswerTarget<'a> {

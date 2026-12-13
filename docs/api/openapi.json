@@ -2030,6 +2030,13 @@
       "description": "Build a private question reply (106) from carrier bytes, an encoded question, resolved question target, optional participant, nonempty response text and optional signed server_id. Preserve existing ordinary quote and supplied media bytes. Write the low 32 bits of a present ID. Maximum 65536 encoded bytes. No upload, lookup or send."
     },
     {
+      "symbol": "whatsapp_api::transport::reactions::quoted_status_payload",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Encode a nested quoted status answer (109) with an original status key without a participant, required possibly empty text, optional LocationThumbnail and explicit_type selecting QUESTION_ANSWER or absent type. Maximum 65536 encoded bytes. No lookup or transmission."
+    },
+    {
       "symbol": "whatsapp_api::transport::reactions::AnswerTarget",
       "x-cli": null,
       "x-transport": ["library"],
