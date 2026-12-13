@@ -19,6 +19,7 @@ mod community;
 mod description;
 mod details;
 mod growth;
+mod links;
 pub use details::GroupReplyDetails;
 pub use growth::GrowthLock;
 mod settings;
@@ -479,6 +480,11 @@ pub fn apply_change_notification(store: &ProtocolStore, node: &Node) -> Result<b
                     snapshot.subject_time = attr_u64(change, "s_t");
                     snapshot.subject_owner = attr_string(change, "s_o");
                 }
+                "link" | "unlink" => {
+                    if snapshot.jid == group.to_string() && group.require_group_id().is_ok() {
+                        snapshot.apply_parent_event(node, change);
+                    }
+                }
                 "description" | "ephemeral" | "not_ephemeral" => {
                     if snapshot.jid == group.to_string() && group.require_group_id().is_ok() {
                         snapshot.apply_content_event(tx, node, change)?;
@@ -822,10 +828,10 @@ fn group_type(node: &Node) -> GroupType {
 pub struct GroupSnapshot {
     /// Group JID.
     pub jid: String,
-    /// Complete-reply classification; null for historical rows or local stubs.
+    /// Saved classification after supported link changes. Unknown on historical rows and stubs.
     #[serde(default)]
     pub group_type: Option<GroupType>,
-    /// Typed group JID from `linked_parent@jid`; null if absent or unsupported.
+    /// Parent JID from a complete reply or a subsequent parent-group event.
     #[serde(default)]
     pub linked_parent: Option<String>,
     /// Last complete reply settings, unknown on legacy rows or invite stubs.

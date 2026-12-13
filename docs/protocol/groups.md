@@ -3210,7 +3210,7 @@ children read by `A5V.A01`; `subject` (`102c`) carries `subject`, `s_t`, `s_o`
 those five and [selected settings](#group-setting-notifications) to an existing `group:<jid>` snapshot: members added/removed,
 `promote` sets role `admin`, `demote` clears it, subject fields replaced. A
 group never fetched is not created from a notification. [Description and timer changes](#group-description-and-timer-notifications) require known fields. Remaining gaps include
-linked groups, `create`/`delete`, and the APK's role names beyond `admin`.
+sibling and parent-side link events, `create`/`delete`, and the APK's role names beyond `admin`.
 Offline-tested only; no live change notification has been applied yet.
 
 
@@ -3525,7 +3525,7 @@ reopening, moving a child and refusal of a mismatched key.
 
 **Unknown.** Local records can be incomplete or stale. This join does not
 establish current membership, announcement privileges or server ordering.
-Community creation and changes to group links remain unimplemented.
+See [parent notifications](#community-parent-notifications) for supported changes. Community creation remains unimplemented.
 
 ## Complete group settings
 
@@ -3850,3 +3850,40 @@ Store tests exercise malformed and valid triggers with the property enabled.
 
 **Unknown.** Live behavior, native configuration defaults, author mapping
 side effects and Android system-message presentation remain unverified.
+
+## Community parent notifications
+
+**Confirmed in Android 2.26.43.72.** [0w9.A09](rea/2.26.43.72-notification-sync-obligations/handler-overrides.txt)
+selects `link_type=parent_group` at 1548..1578 and
+`unlink_type=parent_group` at 189a..18ca. [0w9.A03](apk/2.26.43.72-community-links/group-set.txt)
+collects non-null [A02 results](apk/2.26.43.72-community-links/group-entry.txt)
+from direct group children. A02 requires a typed JID and nonempty subject.
+Malformed subject_ts falls back to zero. For these fixed-role records
+[89S.equals](apk/2.26.43.72-community-links/entry-equality.txt) distinguishes
+JID, subject and time. Each path requires exactly one distinct result.
+
+* Link at 444a..4506 builds the receiving group as type 2 and passes it
+  with the parent to [0wE.A0J](apk/2.26.43.72-community-links/link.txt).
+  [8bT.run](apk/2.26.43.72-community-links/link-task.txt) at 1a16..1a32
+  updates the [group type](apk/2.26.43.72-community-links/type-save.txt)
+  and [parent association](apk/2.26.43.72-community-links/link-save.txt).
+* Unlink at 18ca..192c excludes reason 3 (`integrity_delete_parent` at
+  19f8..1a10) and type 6 (general chat). [0jY.A0T](apk/2.26.43.72-community-links/unlink.txt)
+  schedules [8bk.run](apk/2.26.43.72-community-links/unlink-task.txt).
+  At 085a..0870 it [removes the link](apk/2.26.43.72-community-links/unlink-save.txt)
+  by subgroup and resets type to zero.
+
+**Inferred Rust mapping.** Require a classified receiving snapshot and
+reject self-links. Update its classification and parent address in a single
+write. A missing parent stays unresolved in [community inspection](#saved-community-links).
+The descriptor does not create or rename a parent. Unlink uses the receiving
+subgroup as its key. No version or prior-parent comparison was found in this
+path, so an older unlink arriving after a relink can clear the newer link.
+
+**Offline tested.** The simulated actor checks the snapshot and community
+index before ACK completion, including missing subjects, self-links, duplicate
+and conflicting descriptors, ignored reasons, replay, relinking and restart.
+A general chat retains its parent on unlink.
+
+**Unknown.** Live delivery, Android system notices, sibling changes and
+parent-side membership updates remain unverified.

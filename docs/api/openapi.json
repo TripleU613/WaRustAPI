@@ -4243,7 +4243,7 @@
               "general_chat",
               null
             ],
-            "description": "Complete-reply child classification in APK 37.71 ADs.A01 precedence order. Historical rows/local stubs are null, not inferred ordinary."
+            "description": "Complete-reply classification in APK 37.71 ADs.A01 precedence order with subsequent supported parent_group changes. Historical rows/local stubs are null, not inferred ordinary."
           },
           "description": {
             "$ref": "#/components/schemas/GroupDescription"
@@ -4266,7 +4266,7 @@
               "string",
               "null"
             ],
-            "description": "Supported non-device concrete group JID from the first linked_parent child; absent/invalid identities remain null independently of classification."
+            "description": "Parent group JID from the first linked_parent child or a supported parent_group link event. A supported unlink clears the address."
           },
           "subject": {
             "type": [
@@ -14933,7 +14933,7 @@
         "x-library": [
           "whatsapp_api::transport::groups::communities"
         ],
-        "description": "Read saved snapshots without ingesting actions, querying groups or starting a session. Default output gives counts. --json includes group JIDs and last complete settings in lexical JID order and omits members, subjects and invites. Only explicitly classified parents receive children. Historical rows count as unclassified. Invalid stored group identities fail the read. No HTTP handler. See docs/protocol/groups.md#saved-community-links.",
+        "description": "Read saved snapshots without ingesting actions, querying groups or starting a session. Default output gives counts. --json includes group JIDs and saved settings including supported notification changes in lexical JID order and omits members, subjects and invites. Only explicitly classified parents receive children. Historical rows count as unclassified. Invalid stored group identities fail the read. No HTTP handler. See docs/protocol/groups.md#saved-community-links.",
         "parameters": [
           {
             "$ref": "#/components/parameters/Profile"
@@ -25567,6 +25567,14 @@
     "x-library": ["whatsapp_api::transport::groups::apply_change_notification"],
     "description": "Saved settings on an existing group accept locked, unlocked, announcement, not_announcement, growth_locked, growth_unlocked, membership_approval_mode, member_add_mode, member_link_mode, member_share_group_history_mode, no_frequently_forwarded, frequently_forwarded_ok, suspended, unsuspended, allow_admin_reports and not_allow_admin_reports as the first w:gp2 event. Suspension also updates the confirmed parent of a default subgroup in the same transaction. Admin report toggles require property 3695. The receive actor commits before ACK. Stale announcement versions, older join approval timestamps, missing settings and malformed numeric metadata leave settings unchanged. Unrecognized or absent member mode bodies clear the respective all-member flag or set history_share to unknown. Changes are visible in group list and group communities JSON. No new HTTP route.",
     "evidence": "docs/protocol/groups.md#group-setting-notifications"
+  },
+  "x-group-parent-events": {
+    "x-cli": false,
+    "x-transport": true,
+    "x-live": false,
+    "x-library": ["whatsapp_api::transport::groups::apply_change_notification"],
+    "description": "The first w:gp2 link or unlink with corresponding link_type or unlink_type parent_group requires one distinct supported group descriptor with jid and nonempty subject. A link sets linked_subgroup and linked_parent on a classified snapshot. Unlink sets ordinary and clears the parent except for general chats and integrity_delete_parent. Self-links are ignored. Inspect via group communities or group list --json.",
+    "evidence": "docs/protocol/groups.md#community-parent-notifications"
   },
   "x-group-content-events": {
     "x-cli": false,

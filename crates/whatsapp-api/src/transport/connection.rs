@@ -5169,6 +5169,129 @@ pub(super) mod tests {
     }
 
     #[tokio::test]
+    async fn group_parent_events_project_one_distinct_record_before_ack() {
+        use super::super::groups::{self, GroupType};
+        let dir = tempfile::tempdir().unwrap();
+        let path = dir.path().join("links.redb");
+        let store = open(&path);
+        let jid = Jid::parse("123@g.us").unwrap();
+        let parent = Jid::parse("456@g.us").unwrap();
+        let save = |id: &Jid, children| {
+            let group = Node::new("group").attr("id", id.clone()).children(children);
+            groups::record_info_reply(&store, &Node::new("iq").children(vec![group])).unwrap();
+        };
+        save(&jid, vec![Node::new("locked")]);
+        save(&parent, vec![Node::new("parent")]);
+        let entry = || {
+            Node::new("group")
+                .attr("jid", parent.clone())
+                .attr("subject", "Community")
+        };
+        let link = || Node::new("link").attr("link_type", "parent_group");
+        let unlink = || {
+            Node::new("unlink")
+                .attr("unlink_type", "parent_group")
+                .children(vec![entry()])
+        };
+        let note = |id: &str, event: Node| {
+            Node::new("notification")
+                .attr("id", id)
+                .attr("from", jid.clone())
+                .attr("type", "w:gp2")
+                .children(vec![event])
+        };
+        let read = |s: &ProtocolStore| groups::get(s, &jid).unwrap().unwrap();
+        let base = read(&store);
+        let parent_base = groups::get(&store, &parent).unwrap();
+        let mut fake = start(&store, false, None);
+        fake.activate().await;
+        (&mut fake.ready).await.unwrap();
+        for (id, event, linked) in [
+            (
+                "NONE",
+                link().children(vec![Node::new("group").attr("jid", parent.clone())]),
+                false,
+            ),
+            (
+                "SELF",
+                link().children(vec![
+                    Node::new("group")
+                        .attr("jid", jid.clone())
+                        .attr("subject", "self"),
+                ]),
+                false,
+            ),
+            (
+                "TWO",
+                link().children(vec![entry(), entry().attr("subject_ts", "1")]),
+                false,
+            ),
+            (
+                "LINK",
+                link().children(vec![
+                    entry(),
+                    entry().attr("subject_ts", "bad"),
+                    Node::new("group"),
+                ]),
+                true,
+            ),
+            (
+                "IGNORE",
+                unlink().attr("unlink_reason", "integrity_delete_parent"),
+                true,
+            ),
+            (
+                "OTHER",
+                Node::new("unlink")
+                    .attr("unlink_type", "sub_group")
+                    .children(vec![entry()]),
+                true,
+            ),
+            (
+                "CLEAR",
+                unlink().attr("unlink_reason", "unlink_group"),
+                false,
+            ),
+            ("RELINK", link().children(vec![entry()]), true),
+        ] {
+            let n = note(id, event);
+            let before = read(&store);
+            fake.deliver(n.clone()).await;
+            let (ack, written) = fake.written().await;
+            assert_eq!(ack.description, "ack");
+            let after = read(&store);
+            let mut expected = base.clone();
+            if linked {
+                expected.group_type = Some(GroupType::LinkedSubgroup);
+                expected.linked_parent = Some(parent.to_string());
+            }
+            if expected.group_type != before.group_type {
+                expected.updated_at = after.updated_at;
+            } else {
+                expected.updated_at = before.updated_at;
+            }
+            assert_eq!(after, expected, "{id}");
+            let index = groups::communities(&store).unwrap();
+            assert_eq!(index.parents[0].children.len(), usize::from(linked));
+            assert_eq!(groups::get(&store, &parent).unwrap(), parent_base);
+            written.send(Ok(())).unwrap();
+            assert!(!groups::apply_change_notification(&store, &n).unwrap());
+        }
+        fake.stop_cleanly().await;
+        let expected = read(&store);
+        drop(store);
+        let reopened = open(&path);
+        assert_eq!(read(&reopened), expected);
+        let general = Node::new("group").attr("id", jid.clone()).children(vec![
+            Node::new("general_chat"),
+            Node::new("linked_parent").attr("jid", parent.clone()),
+        ]);
+        groups::record_info_reply(&reopened, &Node::new("iq").children(vec![general])).unwrap();
+        assert!(!groups::apply_change_notification(&reopened, &note("GENERAL", unlink())).unwrap());
+        assert_eq!(read(&reopened).group_type, Some(GroupType::GeneralChat));
+    }
+
+    #[tokio::test]
     async fn group_content_events_compare_text_and_id_and_validate_timer_before_ack() {
         use super::super::groups;
         let dir = tempfile::tempdir().unwrap();

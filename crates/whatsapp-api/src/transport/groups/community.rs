@@ -1,4 +1,4 @@
-//! Local projection of complete Android group replies.
+//! Local projection of Android group replies and supported parent events.
 use super::{GroupSettings, GroupType, Jid, ProtocolStore, Result, invalid, key};
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeMap;
@@ -25,7 +25,7 @@ pub struct Community {
     pub children: Vec<CommunityChild>,
 }
 
-/// Subgroup identity and complete-reply classification.
+/// Subgroup identity and saved classification.
 #[derive(Serialize)]
 pub struct CommunityChild {
     /// Subgroup JID.
