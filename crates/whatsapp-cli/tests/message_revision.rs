@@ -140,12 +140,61 @@ fn revision_cli_redacts_content_and_never_acknowledges_or_restores_a_deletion() 
         inspect(at.0),
         serde_json::json!({"kind":"poll_question","edits":1,"revision_cursor":updated.0})
     );
+    #[cfg(feature = "experimental-transport")]
+    {
+        use whatsapp_api::store::Table;
+        let chat = poll_key.chat.jid().to_string();
+        let incoming = format!("received:{chat}:QUESTION");
+        open(false)
+            .write(|tx| {
+                tx.put_json(
+                    Table::Checkpoints,
+                    incoming.as_bytes(),
+                    1,
+                    &serde_json::json!({"status":"decrypted","protobuf":[1,2,3]}),
+                )?;
+                tx.put_json(
+                    Table::Checkpoints,
+                    b"poll-secret:QUESTION",
+                    1,
+                    &serde_json::json!({"chat":chat}),
+                )
+            })
+            .unwrap();
+        for count in [1, 0] {
+            let output = std::process::Command::new(env!("CARGO_BIN_EXE_whatsapp-cli"))
+                .env_remove("WHATSAPP_API_PROFILE")
+                .args([
+                    "--store",
+                    path.to_str().unwrap(),
+                    "--account",
+                    "fixture",
+                    "--key-env",
+                    "WA_REVISION_TEST",
+                    "clear-chat",
+                    "--chat",
+                    &chat,
+                    "--json",
+                ])
+                .env("WA_REVISION_TEST", hex::encode([23; 32]))
+                .output()
+                .unwrap();
+            assert!(output.status.success());
+            assert_eq!(
+                serde_json::from_slice::<serde_json::Value>(&output.stdout).unwrap(),
+                serde_json::json!({"cleared_messages":count,"cleared_poll_secrets":count})
+            );
+            assert_eq!(inspect(at.0), serde_json::Value::Null);
+        }
+    }
+    #[cfg(not(feature = "experimental-transport"))]
+    open(false)
+        .append_event(SyncEvent::ChatCleared {
+            chat: poll_key.chat.clone(),
+            cleared_at: Timestamp(310),
+        })
+        .unwrap();
     let s = open(false);
-    s.append_event(SyncEvent::ChatCleared {
-        chat: poll_key.chat.clone(),
-        cleared_at: Timestamp(310),
-    })
-    .unwrap();
     s.append_event(edit(&poll_key, question("later"), 320))
         .unwrap();
     drop(s);

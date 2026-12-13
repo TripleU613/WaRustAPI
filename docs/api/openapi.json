@@ -14314,7 +14314,13 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/Ok"
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["cleared_messages", "cleared_poll_secrets"],
+                  "properties": {
+                    "cleared_messages": {"type": "integer", "minimum": 0, "description": "Incoming and own-device message rows newly marked cleared."},
+                    "cleared_poll_secrets": {"type": "integer", "minimum": 0, "description": "Local poll secret rows removed for this chat."}
+                  }
                 }
               }
             }

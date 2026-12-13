@@ -591,7 +591,15 @@ redeliveries and receipt correlation still dedupe by id), deletes any
 matches, and appends `sync::SyncEvent::ChatCleared`. The [revision reader](message-edit.md#clears-and-poll-question-display)
 withholds older messages from that chat after the clear. The same
 transaction [suppresses outgoing text previews](quoted-media.md#local-clear-and-outgoing-text)
-for existing wire IDs without changing outbox records. Writing the
+for existing wire IDs without changing outbox records.
+
+**Observed offline.** The [CLI fixture](../../crates/whatsapp-cli/tests/message_revision.rs)
+clears a stored chat twice across process restarts. JSON reports the
+number of newly cleared message rows and removed poll secrets. A second
+clear with no new rows reports zero for both. The revision reader returns
+null after each clear and after a later edit to the old question.
+
+Writing the
 `clearChatAction` app-state patch so companion devices see the clear is
 **deferred and not implemented**; nothing here has been live-verified against
 a WhatsApp server.
