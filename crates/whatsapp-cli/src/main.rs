@@ -174,7 +174,7 @@ enum Cmd {
     StatusRefresh,
     /// Encode pending status cache values from offline JSON with optional call_log rows.
     StatusWindowCache,
-    /// Read status cache blobs offline, rebuild misses, merge today’s activity and optionally use stored_participants and source.call_log.
+    /// Read status cache blobs offline, rebuild misses, merge today’s activity and optionally use stored_participants, source.call_log and chat_context.
     StatusCacheRead,
     /// Preview status ranking call counts from numeric JSON on stdin. No store or network access.
     StatusCallCounts {

@@ -1073,3 +1073,33 @@ The reader exposes these seven signed values in `signal_counts` for
 present rows, including stale rows. Missing rows omit the object.
 The last supplied signal wins per key. No timestamps enter this object.
 **Unknown.** The contribution of each counter to final ordering.
+
+## Chat times and business contacts
+
+**Confirmed, Android 2.26.43.72.** [Hfj.A0A](apk/2.26.43.72-status-cache-read/read.txt)
+074c and 094e request two maps. [Hfj.A0B](apk/2.26.43.72-status-chat-inputs/times.txt)
+looks up every requested chat. [0Fy.A0D](apk/2.26.43.72-status-chat-inputs/clock.txt)
+returns zero for a missing chat. A nonzero primary time is compared with
+the comparison time and the larger value applies. When primary
+is zero, property 0x27bc selects between the comparison alone and its maximum
+with the fallback time (zero if absent).
+
+[Hfj.A0C](apk/2.26.43.72-status-chat-inputs/contacts.txt) requests a set of
+contacts and iterates only the returned entries. [0wj.A0T](apk/2.26.43.72-status-chat-inputs/business.txt)
+uses [0wj.A04](apk/2.26.43.72-status-chat-inputs/wrapper.txt) to access
+[11m.A00](apk/2.26.43.72-status-chat-inputs/predicate.txt). The predicate
+requires a non-null 11T.A0n and a signed 11T.A0E other than zero or −1.
+The string contents are unnecessary.
+
+**Local implementation.** Add the following optional object under
+`chat_context` in a `status-cache-read` request. Keys refer to resolved
+users. The last supplied record wins per key.
+
+```json
+{"use_fallback":true,"chats":[[1,{"primary":0,"comparison":5,"fallback":8}]],"contacts":[[1,{"has_a0n":true,"a0e":1}]]}
+```
+
+User 1 receives `chat_timestamp` 8 and `is_business` true. A missing
+contact omits the flag. Omitting the entire snapshot omits both outputs.
+**Unknown.** The caller supplies the property setting and resolved contact
+rows. Device equivalence and the final score remain unverified.

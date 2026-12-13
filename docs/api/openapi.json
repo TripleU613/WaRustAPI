@@ -2297,6 +2297,13 @@
       "description": "Rank resolved frequent group rows by summed type counts and effective chat time."
     },
     {
+      "symbol": "whatsapp_api::model::status_ranking::cache::CacheInput::read_with_context",
+      "x-cli": "status-cache-read",
+      "x-transport": ["library", "cli"],
+      "x-live": false,
+      "description": "Join chat timestamps and business flags from resolved numeric snapshots."
+    },
+    {
       "symbol": "whatsapp_api::model::status_ranking::cache::CacheInput::read_with_participants",
       "x-cli": "status-cache-read",
       "x-transport": ["library", "cli"],
@@ -23883,7 +23890,8 @@
         "x-library": [
           "whatsapp_cli::status_engagement::cache_read",
           "whatsapp_api::model::status_ranking::cache::CacheInput::read",
-          "whatsapp_api::model::status_ranking::cache::CacheInput::read_with_participants"
+          "whatsapp_api::model::status_ranking::cache::CacheInput::read_with_participants",
+          "whatsapp_api::model::status_ranking::cache::CacheInput::read_with_context"
         ],
         "x-cli": "whatsapp-cli status-cache-read",
         "x-live": false,
@@ -23900,6 +23908,92 @@
                 "properties": {
                   "source": {
                     "$ref": "#/paths/~1v1~1diagnostics~1status-window-cache/post/requestBody/content/application~1json/schema"
+                  },
+                  "chat_context": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "use_fallback": {
+                        "type": "boolean"
+                      },
+                      "chats": {
+                        "type": "array",
+                        "items": {
+                          "type": "array",
+                          "minItems": 2,
+                          "maxItems": 2,
+                          "prefixItems": [
+                            {
+                              "type": "integer",
+                              "format": "int64"
+                            },
+                            {
+                              "type": "object",
+                              "additionalProperties": false,
+                              "properties": {
+                                "primary": {
+                                  "type": "integer",
+                                  "format": "int64"
+                                },
+                                "comparison": {
+                                  "type": "integer",
+                                  "format": "int64"
+                                },
+                                "fallback": {
+                                  "type": [
+                                    "integer",
+                                    "null"
+                                  ],
+                                  "format": "int64"
+                                }
+                              },
+                              "required": [
+                                "primary",
+                                "comparison"
+                              ]
+                            }
+                          ]
+                        }
+                      },
+                      "contacts": {
+                        "type": "array",
+                        "items": {
+                          "type": "array",
+                          "minItems": 2,
+                          "maxItems": 2,
+                          "prefixItems": [
+                            {
+                              "type": "integer",
+                              "format": "int64"
+                            },
+                            {
+                              "type": "object",
+                              "additionalProperties": false,
+                              "properties": {
+                                "has_a0n": {
+                                  "type": "boolean",
+                                  "description": "Whether 11T.A0n is non-null."
+                                },
+                                "a0e": {
+                                  "type": "integer",
+                                  "format": "int32"
+                                }
+                              },
+                              "required": [
+                                "has_a0n",
+                                "a0e"
+                              ]
+                            }
+                          ]
+                        }
+                      }
+                    },
+                    "required": [
+                      "use_fallback",
+                      "chats",
+                      "contacts"
+                    ],
+                    "description": "Resolved key and record pairs. The last record wins per key. use_fallback applies only when primary is zero."
                   },
                   "stored_participants": {
                     "type": "object",
@@ -23991,6 +24085,15 @@
                             "type": "null"
                           }
                         ]
+                      },
+                      "chat_timestamp": {
+                        "type": "integer",
+                        "format": "int64",
+                        "description": "Effective chat timestamp. Zero for a missing chat. Omitted without chat_context."
+                      },
+                      "is_business": {
+                        "type": "boolean",
+                        "description": "Only present for a resolved contact in chat_context."
                       },
                       "signal_counts": {
                         "type": "object",

@@ -419,3 +419,41 @@ fn ranking_counters_come_from_the_last_signal_even_on_a_miss() {
     assert!(values[2].get("signal_counts").is_none());
     assert!(values[1].get("ranked_calls").is_none());
 }
+
+#[test]
+fn context_preserves_absence_and_applies_chat_time_gate() {
+    let mut data = serde_json::json!({
+        "source":{"input":{"today":100,"day":90,"week":30,"thirty_days":1,
+            "users":[1,2,3,4,5,6,1],"signals":[[1,{"cached_engagement_timestamp":100}]],"rows":[]}},
+        "blobs":[[1,""]],
+        "chat_context":{"use_fallback":true,
+            "chats":[[1,{"primary":2,"comparison":5,"fallback":8}],
+                [2,{"primary":0,"comparison":5,"fallback":8}],
+                [3,{"primary":0,"comparison":-5}],[4,{"primary":-2,"comparison":-3}]],
+            "contacts":[[1,{"has_a0n":true,"a0e":1}],[2,{"has_a0n":false,"a0e":1}],
+                [3,{"has_a0n":true,"a0e":0}],[4,{"has_a0n":true,"a0e":-1}],
+                [5,{"has_a0n":true,"a0e":-2}]]}
+    });
+    for (gate, expected) in [
+        (true, [5, 8, 0, -2, 0, 0, 5]),
+        (false, [5, 5, -5, -2, 0, 0, 5]),
+    ] {
+        data["chat_context"]["use_fallback"] = gate.into();
+        let out = run(&data.to_string(), "status-cache-read");
+        assert!(
+            out.status.success(),
+            "{}",
+            String::from_utf8_lossy(&out.stderr)
+        );
+        let values: Vec<serde_json::Value> = serde_json::from_slice(&out.stdout).unwrap();
+        assert_eq!(values.len(), expected.len());
+        for (item, time) in values.iter().zip(expected) {
+            assert_eq!(item["chat_timestamp"], time);
+        }
+        for (item, flag) in values.iter().zip([true, false, false, false, true]) {
+            assert_eq!(item["is_business"], flag);
+        }
+        assert!(values[5].get("is_business").is_none());
+        assert_eq!(values[0], values[6]);
+    }
+}

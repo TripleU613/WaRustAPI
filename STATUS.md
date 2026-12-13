@@ -1,3 +1,5 @@
+**Status chat inputs (2026-12-13, offline).** The reader can [join chat times and business flags](docs/protocol/status.md#chat-times-and-business-contacts) from resolved snapshots. A missing contact leaves the flag unknown. Final ranking remains open.
+
 **Status call inputs (2026-12-13, offline).** [Call rows](docs/protocol/status.md#call-rows-in-status-cache-requests) now feed historical cache writes and current ranking inputs. The reader reports each separately alongside [seven signal counters](docs/protocol/status.md#signal-counters-for-ranking). The final score is still unknown.
 
 **Status group fallback (2026-12-13, offline).** [Stored participants](docs/protocol/status.md#stored-group-participants) fill missing group records on cache hits and misses. Inputs are resolved numeric sets. Device preference decoding and final scores remain open.

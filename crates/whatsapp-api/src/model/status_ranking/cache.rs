@@ -401,6 +401,12 @@ pub struct RankingInputs {
     pub groups: Option<GroupFeatures>,
     /// Historical per-user and account call counts.
     pub calls: Option<CachedCalls>,
+    /// Effective 0Fy.A0D timestamp when a chat snapshot is supplied.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub chat_timestamp: Option<i64>,
+    /// Hfj.A0C result for a resolved contact.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub is_business: Option<bool>,
     /// Seven H5c counters when a signal row exists, independent of cache age.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub signal_counts: Option<super::SignalCounts>,
@@ -414,6 +420,8 @@ impl From<Blob> for RankingInputs {
         use crate::model::call_log::ranking::CallCounts;
         Self {
             lookup: Lookup::Hit,
+            chat_timestamp: None,
+            is_business: None,
             signal_counts: None,
             ranked_calls: None,
             windows: Windows {
@@ -492,6 +500,8 @@ impl CacheInput {
                         let (windows, groups, calls) = rebuilt.unwrap_or_default();
                         RankingInputs {
                             lookup,
+                            chat_timestamp: None,
+                            is_business: None,
                             signal_counts: None,
                             ranked_calls: None,
                             windows,
@@ -534,5 +544,55 @@ impl CacheInput {
             }
         }
         Ok(result)
+    }
+}
+
+/// Numeric chat snapshots and resolved contacts for Hfj.A0B and Hfj.A0C.
+#[derive(Debug, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct ChatContext {
+    /// Ordered pairs of local key and 0Fy.A0D inputs.
+    pub chats: Vec<(i64, super::frequent::ChatTime)>,
+    /// 0Fy.A0D property 0x27bc.
+    pub use_fallback: bool,
+    /// Resolved contact rows returned by 0bD.A0G.
+    pub contacts: Vec<(i64, BusinessFields)>,
+}
+
+/// Minimal 11T inputs for 11m.A00. No field contents or identifiers.
+#[derive(Debug, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct BusinessFields {
+    /// 11T.A0n is non-null, including when empty.
+    pub has_a0n: bool,
+    /// Signed 11T.A0E.
+    pub a0e: i32,
+}
+
+impl CacheInput {
+    /// Join Hfj.A0B chat times and Hfj.A0C business flags in requested order.
+    pub fn read_with_context(
+        self,
+        blobs: HashMap<i64, Vec<u8>>,
+        participants: Option<StoredParticipants>,
+        context: ChatContext,
+    ) -> Result<Vec<RankingInputs>, crate::Error> {
+        let users = self.input.users.clone();
+        let mut results = self.read_with_participants(blobs, participants)?;
+        let chats: HashMap<_, _> = context.chats.into_iter().collect();
+        let contacts: HashMap<_, _> = context.contacts.into_iter().collect();
+        for (id, item) in users.into_iter().zip(&mut results) {
+            // 0Fy.A0D 0014–001c returns zero for a missing chat.
+            item.chat_timestamp = Some(
+                chats
+                    .get(&id)
+                    .map_or(0, |time| time.effective(context.use_fallback)),
+            );
+            // Hfj.A0C only walks contact results. 11m.A00 rejects 0 and -1.
+            item.is_business = contacts
+                .get(&id)
+                .map(|row| row.has_a0n && !matches!(row.a0e, 0 | -1));
+        }
+        Ok(results)
     }
 }
