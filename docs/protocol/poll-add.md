@@ -274,4 +274,27 @@ mark. Requests beyond the head are clamped and older trims cannot regress
 the floor. Direct and group fixtures cover reopen, replay, rollback, paging,
 partial and full trimming, subsequent publication and generation isolation.
 Events predating the index remain accessible through ordinary journal reads
-until trimmed. There is no automatic historical backfill.
+until trimmed. Backfill is explicit.
+
+## Historical proposal backfill
+
+**Confirmed** on Android 2.26.43.72. [FOw.CR7](apk/2.26.43.72-poll-add/FOw-CR7.txt)
+0124 passes the creation key to [Ezp.A02](apk/2.26.43.72-poll-add/Ezp-A02.txt).
+**Unknown** whether Android uses a comparable migration.
+
+**Offline Rust migration.** Call PollProposals::backfill inside a write
+transaction and propagate errors. Commit one batch at a time until has_more
+is false. A batch visits at most the requested 1 through 256 journal records,
+including unrelated events. The scanned count includes existing proposals.
+The indexed count includes only newly created links. The encrypted progress
+record and links commit together. The scan starts at the current journal head
+and moves toward the trim floor. Only events from the current account
+generation qualify. Each parent retains the nearest newer cursor so older
+rows can be linked without replacing a newer head. New arrivals continue
+through the ordinary append path.
+
+The migration fixture removes the index while retaining the original sealed
+events. It checks transaction cancellation, an already indexed entry,
+restart, arrival between batches, trimming during the scan, unchanged
+journal head and a final empty pass. Trimmed messages cannot be recovered
+by this operation. No votes or option acceptance flags are changed.

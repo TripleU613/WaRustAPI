@@ -1,3 +1,5 @@
+**Historical poll proposals (2026-12-13, offline).** A resumable library operation now links retained proposals to their parents without re-emitting events. [Evidence](docs/protocol/poll-add.md#historical-proposal-backfill)
+
 **Poll proposal lookup (2026-12-13, offline).** New proposal events automatically acquire an encrypted parent index. Journal cursors now advance beyond a full trim. [Evidence](docs/protocol/poll-add.md#proposal-index)
 
 **Poll transactions (2026-12-13, offline).** The library reconciles stored option rows, vote references, child modes and matching chat previews in one encrypted transaction. Live ingestion and observers remain pending. [Evidence](docs/protocol/poll-add.md#stored-poll-reconciliation)

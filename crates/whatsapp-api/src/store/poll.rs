@@ -14,8 +14,8 @@ use crate::{
         preview::{ChatPreview, PreviewQuery},
     },
 };
-pub use proposals::PollProposals;
 pub(super) use proposals::index_proposal;
+pub use proposals::{PollProposals, ProposalBackfill};
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeMap;
 

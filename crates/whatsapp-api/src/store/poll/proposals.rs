@@ -1,4 +1,5 @@
 //! Parent lookup for journaled DiW.121 proposals. No second copy of message content.
+mod backfill;
 use crate::{
     Error, Result,
     model::{
@@ -10,6 +11,7 @@ use crate::{
     },
     sync::{EventEnvelope, SyncEvent},
 };
+pub use backfill::ProposalBackfill;
 use serde::{Deserialize, Serialize};
 
 #[derive(Serialize, Deserialize)]
@@ -58,6 +60,10 @@ pub(in crate::store) fn index_proposal(
         return Err(Error::invalid("poll", "unordered proposal cursor"));
     }
     tx.put_json(Table::Inbox, &at(cursor)?, 1, &Link { event_id, previous })?;
+    if previous == EventCursor::START {
+        // First live arrival can precede discovery of older, unindexed rows.
+        tx.put_json(Table::Inbox, &backfill::tail_key(&head), 1, &cursor)?;
+    }
     tx.put_json(Table::Inbox, &head, 1, &cursor)
 }
 

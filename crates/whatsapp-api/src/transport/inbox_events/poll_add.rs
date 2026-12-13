@@ -180,6 +180,107 @@ mod tests {
         assert!(accept(&timed(123001), &node()));
     }
     #[test]
+    fn poll_backfill_resumes_around_live_appends_and_trim() {
+        use crate::store::poll::{PollProposals, ProposalBackfill};
+        let dir = tempfile::tempdir().unwrap();
+        let db = store(&dir);
+        let raw = response(true, None);
+        let original = node().attr("id", "EVENT");
+        let route = Encoder::new(TokenDictionary::comparison_2_26_37_71())
+            .encode(&original)
+            .unwrap();
+        let append = |tx: &mut WriteTx<'_>, id: &str| -> Result<()> {
+            assert!(publish(tx, id.as_bytes(), &node().attr("id", id), &raw)?);
+            Ok(())
+        };
+        db.write(|tx| {
+            tx.put_json(
+                Table::Checkpoints,
+                format!("received:{PEER}:EVENT").as_bytes(),
+                1,
+                &serde_json::json!({"status":"decrypted","route":route,"protobuf":parent()}),
+            )?;
+            for id in ["old1", "old2", "old3", "old4"] {
+                append(tx, id)?;
+            }
+            Ok(())
+        })
+        .unwrap();
+        let batch = db
+            .read_events(&ConsumerId::new("history").unwrap(), EventCursor::START, 10)
+            .unwrap();
+        let SyncEvent::NewMessage(m) = &batch.events[0].event else {
+            panic!()
+        };
+        let parent = MessageId::new("EVENT").unwrap();
+        let cursors = |db: &ProtocolStore| {
+            db.read(|tx| PollProposals::read(tx, &m.key.chat, PEER, &parent, None, 10))
+                .unwrap()
+                .events
+                .into_iter()
+                .map(|e| e.cursor.0)
+                .collect::<Vec<_>>()
+        };
+        // Simulate a pre-index database while preserving its original sealed journal.
+        db.write(|tx| {
+            for c in 0..=4 {
+                let key = serde_json::to_vec(&(
+                    "poll-proposal-v1",
+                    tx.generation(),
+                    &m.key.chat,
+                    PEER,
+                    &parent,
+                    EventCursor(c),
+                ))
+                .unwrap();
+                assert!(tx.delete(Table::Inbox, &key)?);
+                if c == 0 {
+                    assert!(
+                        tx.delete(Table::Inbox, &[b"proposal-tail:".as_slice(), &key].concat())?
+                    );
+                }
+            }
+            append(tx, "recent")
+        })
+        .unwrap();
+        assert_eq!(cursors(&db), [5]);
+        assert!(db.write(|tx| PollProposals::backfill(tx, 0)).is_err());
+        assert!(db.write(|tx| PollProposals::backfill(tx, 257)).is_err());
+        let abort: Result<()> = db.write(|tx| {
+            assert_eq!(PollProposals::backfill(tx, 2)?.indexed, 1);
+            Err(crate::Error::Cancelled)
+        });
+        assert!(abort.is_err());
+        assert_eq!(cursors(&db), [5]);
+        assert_eq!(
+            db.write(|tx| PollProposals::backfill(tx, 2)).unwrap(),
+            ProposalBackfill {
+                scanned: 2,
+                indexed: 1,
+                has_more: true
+            }
+        );
+        assert_eq!(cursors(&db), [5, 4]);
+        drop(db);
+        let db = store(&dir);
+        db.write(|tx| append(tx, "live")).unwrap();
+        db.write(|tx| tx.trim_events(EventCursor(1))).unwrap();
+        assert_eq!(
+            db.write(|tx| PollProposals::backfill(tx, 2)).unwrap(),
+            ProposalBackfill {
+                scanned: 2,
+                indexed: 2,
+                has_more: false
+            }
+        );
+        assert_eq!(cursors(&db), [6, 5, 4, 3, 2]);
+        assert_eq!(
+            db.write(|tx| PollProposals::backfill(tx, 2)).unwrap(),
+            ProposalBackfill::default()
+        );
+        assert_eq!(db.journal_head().unwrap(), EventCursor(6));
+    }
+    #[test]
     fn poll_add_direct_and_group_reopen_once() {
         for (group, creation) in [
             (false, parent()),

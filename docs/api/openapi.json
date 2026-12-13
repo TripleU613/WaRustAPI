@@ -1757,6 +1757,13 @@
   },
   "x-library-capabilities": [
     {
+      "symbol": "whatsapp_api::store::poll::PollProposals::backfill",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Index 1 to 256 retained historical journal entries per write transaction. ProposalBackfill reports scanned entries, newly indexed proposals and has_more. Progress resumes per generation. Propagate errors for rollback."
+    },
+    {
       "symbol": "whatsapp_api::store::poll::PollProposals::read",
       "x-cli": null,
       "x-transport": ["library"],
