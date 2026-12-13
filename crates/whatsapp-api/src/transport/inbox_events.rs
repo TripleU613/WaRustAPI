@@ -88,6 +88,7 @@ fn poll_content(poll: super::polls::Poll) -> Option<MessageContent> {
 #[derive(Clone, Debug)]
 pub(super) struct PollContext {
     pub(super) poll_id: String,
+    end_time_ms: Option<i64>,
     /// Original saved poll chat, including a retained legacy PN selector.
     pub(super) target_chat: Option<crate::model::jid::Jid>,
     pub(super) secret: [u8; 32],
@@ -132,10 +133,14 @@ fn poll_context_for(
         let Ok(plain) = serde_json::from_value::<Vec<u8>>(saved["protobuf"].clone()) else {
             return Ok(None);
         };
-        let Some(poll) = super::polls::decode_poll(&plain) else {
-            return Ok(None);
-        };
-        let Some(secret) = poll.secret else {
+        let (secret, options, end_time_ms) = if let Some(poll) = super::polls::decode_poll(&plain) {
+            let Some(secret) = poll.secret else {
+                return Ok(None);
+            };
+            (secret, poll.options, None)
+        } else if let Some((secret, options, end)) = poll_creation::timed_vote_parent(&plain) {
+            (secret, options, Some(end))
+        } else {
             return Ok(None);
         };
         let mut creators = vec![sender.to_non_ad()];
@@ -153,7 +158,8 @@ fn poll_context_for(
             poll_id,
             target_chat: Some(sender),
             secret,
-            options: poll.options,
+            options,
+            end_time_ms,
             creators,
         }));
     }
@@ -191,6 +197,7 @@ fn poll_context_for(
     Ok(Some(PollContext {
         poll_id,
         target_chat: Some(original),
+        end_time_ms: None,
         secret,
         options,
         creators,
@@ -202,6 +209,15 @@ fn poll_vote_event(
     payload: &[u8],
     context: &PollContext,
 ) -> Option<SyncEvent> {
+    // Android 2.26.43.72 Dji.A01 0092, 019c..01bc compares the message
+    // time to the parent deadline, independently of Dea.senderTimestampMs.
+    if let Some(end) = context.end_time_ms {
+        // A wrapped time must not turn a late vote into an early one.
+        let seconds = super::mex::java_decimal_long(node.get_attr("t")?.as_text()?)?;
+        if seconds < 0 || seconds.checked_mul(1000)? > end {
+            return None;
+        }
+    }
     let vote = super::polls::decode_vote(payload)?;
     let sender = super::inbox::sender_for_record(key, node)?;
     let (chat, by) = (
@@ -4779,6 +4795,87 @@ mod tests {
             }
         );
         assert_eq!(events.len(), 2);
+    }
+
+    #[test]
+    fn timed_direct_vote_checks_stanza_time_before_projecting() {
+        use super::super::polls;
+        use crate::model::{jid::Jid, message::MessageRef};
+        let dir = tempfile::tempdir().unwrap();
+        let store = ProtocolStore::open(OpenOptions {
+            path: dir.path().join("timed.redb"),
+            account_id: AccountId::new("timed").unwrap(),
+            key_source: std::sync::Arc::new(StaticKeySource::new(MasterKey::from_bytes([3; 32]))),
+            create: true,
+        })
+        .unwrap();
+        let peer = Jid::parse("15555550101@s.whatsapp.net").unwrap();
+        let options = vec!["Yes".to_owned(), "No".to_owned()];
+        let ordinary = polls::creation_payload("Lunch?", &options, 1, [5; 32]).unwrap();
+        let mut body = context::field(&ordinary, 64).unwrap().to_vec();
+        prost::encoding::int64::encode(9, &2000, &mut body);
+        let mut timed = Vec::new();
+        prost::encoding::bytes::encode(
+            35,
+            &context::field(&ordinary, 35).unwrap().to_vec(),
+            &mut timed,
+        );
+        prost::encoding::bytes::encode(119, &body, &mut timed);
+        assert!(polls::decode_poll(&timed).is_none());
+        let target = MessageRef {
+            key: MessageKey {
+                chat: ChatId::from_jid(&peer).unwrap(),
+                sender: None,
+                direction: Direction::Outgoing,
+                id: MessageId::new("TIMED").unwrap(),
+            },
+        };
+        let key = format!("received:{peer}:VOTE");
+        store
+            .write(|tx| {
+                tx.put_json(
+                    Table::Checkpoints,
+                    format!("received:{peer}:TIMED").as_bytes(),
+                    1,
+                    &serde_json::json!({"status":"decrypted","protobuf":timed}),
+                )?;
+                for (time, embedded, accepted) in [
+                    (Some("1"), 9000, true),
+                    (Some("2"), 9000, true),
+                    (Some("3"), 1, false),
+                    (None, 1, false),
+                    (Some("bad"), 1, false),
+                    (Some("2305843009213693952"), 1, false),
+                    (Some("-2305843009213693952"), 1, false),
+                    (Some("-1"), 1, false),
+                ] {
+                    let vote = polls::encrypt_vote(
+                        &[5; 32],
+                        "TIMED",
+                        &peer,
+                        &peer,
+                        &options[..1],
+                        [8; 12],
+                    )
+                    .unwrap();
+                    let payload = polls::vote_payload(&peer, &target, vote, embedded);
+                    let mut n = Node::new("message")
+                        .attr("from", peer.clone())
+                        .attr("id", "VOTE");
+                    if let Some(t) = time {
+                        n = n.attr("t", t);
+                    }
+                    let ctx = poll_context(tx, &n, &payload)?.unwrap();
+                    let result = poll_vote_event(key.as_bytes(), &n, &payload, &ctx);
+                    assert_eq!(
+                        matches!(result, Some(SyncEvent::MessageUpdated(_))),
+                        accepted,
+                        "{time:?}"
+                    );
+                }
+                Ok(())
+            })
+            .unwrap();
     }
 
     #[test]

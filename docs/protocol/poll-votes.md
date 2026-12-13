@@ -209,3 +209,21 @@ uncertain `sent` actions), nine acknowledged receipts, empty outbox and event
 summary were unchanged. Fifteen decrypted payloads remained fifteen; capture
 shape lines increased 432 to 437, not five user messages. No fresh DM/poll/vote
 established new attribution behavior. No uncertain send/action was replayed.
+
+## Incoming timed text votes
+
+**Confirmed, Android 2.26.43.72.** [FOy.A01](apk/2.26.43.72-poll-deadline/poll-deadline.txt)
+0388..03de boxes field 9 only when present. Explicit zero is a deadline.
+[Dji.A01](apk/2.26.43.72-poll-deadline/vote-deadline.txt) 0092 reads
+[F2D.A05](apk/2.26.43.72-poll-deadline/message-time.txt) into v6.
+The sender timestamp at 0118 goes into v0. At 019c..01bc a missing
+deadline or v6 less than or equal to 18c.A05 skips the late-vote path.
+The late branch records poll_update_past_end_time at 031e.
+
+**Inferred local mapping.** Use stanza t in seconds converted to milliseconds.
+Require a nonnegative time with checked conversion for a timed parent. Only saved direct
+text parents with a single context secret, simple choices and no other
+extensions qualify. This reuses existing authenticated vote processing.
+Late or undated votes follow unsupported projection. Outbound voting,
+own-device copies, option additions and image associations are unchanged.
+**Unknown.** Native missing-time fallback, feature rollout and live results.

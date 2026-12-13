@@ -88,8 +88,8 @@
     },
     {
       "apk_sha256": "887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e",
-      "bundles": 52,
-      "topics": 461,
+      "bundles": 53,
+      "topics": 464,
       "version": "2.26.43.72"
     }
   ],
@@ -158,7 +158,7 @@
       "crates/whatsapp-api/src/transport/identity_notifications/pq.rs": 4,
       "crates/whatsapp-api/src/transport/identity_query.rs": 47,
       "crates/whatsapp-api/src/transport/inbox.rs": 269,
-      "crates/whatsapp-api/src/transport/inbox_events.rs": 284,
+      "crates/whatsapp-api/src/transport/inbox_events.rs": 287,
       "crates/whatsapp-api/src/transport/inbox_events/album.rs": 20,
       "crates/whatsapp-api/src/transport/inbox_events/annotation.rs": 17,
       "crates/whatsapp-api/src/transport/inbox_events/buttons.rs": 9,
@@ -178,7 +178,7 @@
       "crates/whatsapp-api/src/transport/inbox_events/order.rs": 11,
       "crates/whatsapp-api/src/transport/inbox_events/parent.rs": 1,
       "crates/whatsapp-api/src/transport/inbox_events/poll_add.rs": 6,
-      "crates/whatsapp-api/src/transport/inbox_events/poll_creation.rs": 7,
+      "crates/whatsapp-api/src/transport/inbox_events/poll_creation.rs": 10,
       "crates/whatsapp-api/src/transport/inbox_events/poll_results.rs": 10,
       "crates/whatsapp-api/src/transport/inbox_events/question.rs": 29,
       "crates/whatsapp-api/src/transport/inbox_events/question/quote.rs": 3,
@@ -481,6 +481,6 @@
         "topic": "socket-sequence"
       }
     ],
-    "total": 2417
+    "total": 2420
   }
 }

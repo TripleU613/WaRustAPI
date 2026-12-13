@@ -4151,7 +4151,7 @@
         "x-cli": "events",
         "x-transport": "Android incoming poll creation",
         "x-live": false,
-        "description": "Private receive-only metadata. Extended V3 payloads are excluded from ordinary poll voting."
+        "description": "Private receive-only metadata. Saved direct timed text polls with unique secrets can resolve incoming votes at or before their deadline using stanza time. Missing time leaves them unsupported. Extended V3 remains excluded from outbound voting."
       },
       "PollAdditionContent": {
         "type": "object",

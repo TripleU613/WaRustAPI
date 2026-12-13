@@ -134,6 +134,41 @@ fn parse(payload: &[u8]) -> Option<(AndroidPoll, Option<SharedContext>)> {
     ))
 }
 
+/// Only accept timed text parents with an unambiguous message secret.
+/// FOy.A01 0388..03de keeps explicit zero distinct from absent endTime.
+pub(super) fn timed_vote_parent(payload: &[u8]) -> Option<([u8; 32], Vec<String>, i64)> {
+    use super::context::{field, repeated, root};
+    let tag = root(payload)?;
+    if !matches!(tag, 49 | 60 | 64 | 111 | 119) {
+        return None;
+    }
+    let raw = field(payload, tag)?;
+    let fields = crate::signal::direct::payload_fields(raw).ok()?;
+    if fields.iter().any(|n| !matches!(n, 2..=4 | 9))
+        || [2, 4, 9]
+            .iter()
+            .any(|n| fields.iter().filter(|f| *f == n).count() != 1)
+    {
+        return None;
+    }
+    for choice in repeated(raw, 3, 13)? {
+        if crate::signal::direct::payload_fields(choice)
+            .ok()?
+            .as_slice()
+            != [1]
+        {
+            return None;
+        }
+    }
+    let (poll, _) = parse(payload)?;
+    let secret = field(field(payload, 35)?, 3)?.try_into().ok()?;
+    Some((
+        secret,
+        poll.options.into_iter().map(|o| o.name).collect(),
+        poll.end_time_ms?,
+    ))
+}
+
 pub(in crate::transport) fn valid(payload: &[u8]) -> bool {
     parse(payload).is_some()
 }
@@ -169,6 +204,26 @@ mod tests {
     }
     fn quiz() -> Vec<u8> {
         b"\x12\x01Q\x1a\x06\x0a\x01A\x12\x01H\x1a\x03\x0a\x01B\x20\x01\x30\x02\x38\x01\x42\x03\x0a\x01B\x48\x7b\x50\x01\x58\x00".to_vec()
+    }
+    #[test]
+    fn timed_ballots_require_plain_options_and_a_unique_secret() {
+        let mut raw = b"\x12\x01Q\x1a\x03\x0a\x01A\x1a\x03\x0a\x01B\x20\x01\x48\x00".to_vec();
+        let secret = nested(3, &[5; 32]);
+        let build = |tag, p: &[u8], s: &[u8]| [nested(tag, p), nested(35, s)].concat();
+        for tag in [49, 60, 64, 111, 119] {
+            let (key, names, end) = timed_vote_parent(&build(tag, &raw, &secret)).unwrap();
+            assert_eq!(key, [5; 32]);
+            assert_eq!(names, ["A", "B"]);
+            assert_eq!(end, 0);
+        }
+        assert!(timed_vote_parent(&build(119, &quiz(), &secret)).is_none());
+        assert!(timed_vote_parent(&build(119, &raw, &secret.repeat(2))).is_none());
+        assert!(timed_vote_parent(&build(119, &raw, &nested(3, &[5; 31]))).is_none());
+        for suffix in [[0x48, 1], [0x50, 1], [0x58, 1], [0x30, 2]] {
+            raw.extend(suffix);
+            assert!(timed_vote_parent(&build(64, &raw, &secret)).is_none());
+            raw.truncate(raw.len() - 2);
+        }
     }
     #[test]
     fn android_polls_versions_quiz_and_private_metadata() {

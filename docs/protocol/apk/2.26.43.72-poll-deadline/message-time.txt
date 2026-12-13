@@ -1,0 +1,65 @@
+# APK-derived structural disassembly: LX/F2D;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method <init>(VLLLLLLLLLLLLLLLLLLLLLLLIIIJZZZZZZZ) flags=0x10001 registers=38
+  # full signature: LX/F2D;-><init>(LX/0DY;Lcom/whatsapp/infra/core/jid/Jid;Lcom/whatsapp/infra/core/jid/UserJid;Lcom/whatsapp/infra/core/jid/UserJid;LX/1dW;LX/1dW;LX/F1A;LX/F1A;LX/Cgo;LX/DiB;LX/DiW;LX/DiW;Ljava/lang/Integer;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;IIIJZZZZZZZ)V
+  0000..0006 op=70 invoke-direct {v2}, Ljava/lang/Object;-><init>()V
+  0006..000a op=5b iput-object v13, v2, LX/F2D;->A0G:LX/DiW;
+  000a..000e op=5b iput-object v14, v2, LX/F2D;->A0H:LX/DiW;
+  000e..0012 op=5b iput-object v12, v2, LX/F2D;->A0F:LX/DiB;
+  0012..0016 op=5b iput-object v11, v2, LX/F2D;->A0E:LX/Cgo;
+  0016..001a op=5b iput-object v7, v2, LX/F2D;->A0B:LX/1dW;
+  001a..001e op=5b iput-object v8, v2, LX/F2D;->A0A:LX/1dW;
+  001e..0022 op=5b iput-object v3, v2, LX/F2D;->A06:LX/0DY;
+  0022..0026 op=05 move-wide/from16 v0, v29
+  0026..002a op=5a iput-wide v0, v2, LX/F2D;->A05:J
+  002a..002e op=02 move/from16 v0, v31
+  002e..0032 op=5c iput-boolean v0, v2, LX/F2D;->A0U:Z
+  0032..0036 op=02 move/from16 v0, v32
+  0036..003a op=5c iput-boolean v0, v2, LX/F2D;->A0W:Z
+  003a..003e op=02 move/from16 v0, v33
+  003e..0042 op=5c iput-boolean v0, v2, LX/F2D;->A0T:Z
+  0042..0046 op=02 move/from16 v0, v34
+  0046..004a op=5c iput-boolean v0, v2, LX/F2D;->A0X:Z
+  004a..004e op=02 move/from16 v0, v26
+  004e..0052 op=59 iput v0, v2, LX/F2D;->A00:I
+  0052..0056 op=08 move-object/from16 v0, v16
+  0056..005a op=5b iput-object v0, v2, LX/F2D;->A0P:Ljava/lang/String;
+  005a..005e op=08 move-object/from16 v0, v17
+  005e..0062 op=5b iput-object v0, v2, LX/F2D;->A0L:Ljava/lang/String;
+  0062..0066 op=08 move-object/from16 v0, v18
+  0066..006a op=5b iput-object v0, v2, LX/F2D;->A0R:Ljava/lang/String;
+  006a..006e op=08 move-object/from16 v0, v19
+  006e..0072 op=5b iput-object v0, v2, LX/F2D;->A0M:Ljava/lang/String;
+  0072..0076 op=08 move-object/from16 v0, v20
+  0076..007a op=5b iput-object v0, v2, LX/F2D;->A0J:Ljava/lang/String;
+  007a..007e op=5b iput-object v5, v2, LX/F2D;->A08:Lcom/whatsapp/infra/core/jid/UserJid;
+  007e..0082 op=02 move/from16 v0, v35
+  0082..0086 op=5c iput-boolean v0, v2, LX/F2D;->A02:Z
+  0086..008a op=02 move/from16 v0, v36
+  008a..008e op=5c iput-boolean v0, v2, LX/F2D;->A01:Z
+  008e..0092 op=02 move/from16 v0, v27
+  0092..0096 op=59 iput v0, v2, LX/F2D;->A04:I
+  0096..009a op=5b iput-object v4, v2, LX/F2D;->A07:Lcom/whatsapp/infra/core/jid/Jid;
+  009a..009e op=5b iput-object v15, v2, LX/F2D;->A0I:Ljava/lang/Integer;
+  009e..00a2 op=08 move-object/from16 v0, v21
+  00a2..00a6 op=5b iput-object v0, v2, LX/F2D;->A0S:Ljava/lang/String;
+  00a6..00aa op=08 move-object/from16 v0, v22
+  00aa..00ae op=5b iput-object v0, v2, LX/F2D;->A0O:Ljava/lang/String;
+  00ae..00b2 op=08 move-object/from16 v0, v23
+  00b2..00b6 op=5b iput-object v0, v2, LX/F2D;->A0Q:Ljava/lang/String;
+  00b6..00ba op=02 move/from16 v0, v37
+  00ba..00be op=5c iput-boolean v0, v2, LX/F2D;->A0V:Z
+  00be..00c2 op=08 move-object/from16 v0, v24
+  00c2..00c6 op=5b iput-object v0, v2, LX/F2D;->A0K:Ljava/lang/String;
+  00c6..00ca op=08 move-object/from16 v0, v25
+  00ca..00ce op=5b iput-object v0, v2, LX/F2D;->A0N:Ljava/lang/String;
+  00ce..00d2 op=5b iput-object v9, v2, LX/F2D;->A0C:LX/F1A;
+  00d2..00d6 op=5b iput-object v6, v2, LX/F2D;->A09:Lcom/whatsapp/infra/core/jid/UserJid;
+  00d6..00da op=5b iput-object v10, v2, LX/F2D;->A0D:LX/F1A;
+  00da..00de op=02 move/from16 v0, v28
+  00de..00e2 op=59 iput v0, v2, LX/F2D;->A03:I
+  00e2..00e4 op=0e return-void
+.end method

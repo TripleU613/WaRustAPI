@@ -1,0 +1,38 @@
+{
+  "message-time": {
+    "class": "LX/F2D;",
+    "file": "message-time.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "<init>",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events.rs",
+      "crates/whatsapp-api/src/transport/inbox_events/poll_creation.rs"
+    ]
+  },
+  "poll-deadline": {
+    "class": "LX/FOy;",
+    "file": "poll-deadline.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A01",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events.rs",
+      "crates/whatsapp-api/src/transport/inbox_events/poll_creation.rs"
+    ]
+  },
+  "vote-deadline": {
+    "class": "LX/Dji;",
+    "file": "vote-deadline.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A01",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events.rs",
+      "crates/whatsapp-api/src/transport/inbox_events/poll_creation.rs"
+    ]
+  }
+}
