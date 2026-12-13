@@ -6,6 +6,7 @@ use crate::{
         call_log::{CallHistoryKey, CallHistoryRow},
         ids::{AccountGeneration, EventCursor},
         message::MessageContent,
+        time::Timestamp,
     },
     sync::SyncEvent,
 };
@@ -74,7 +75,23 @@ impl CallHistoryView {
         after: EventCursor,
         limit: u32,
     ) -> Result<Vec<CallHistoryRow>> {
+        self.read_at(tx, consumer, after, limit, Timestamp::now())
+    }
+
+    pub(crate) fn read_at(
+        self,
+        tx: &ReadTx<'_>,
+        consumer: &ConsumerId,
+        after: EventCursor,
+        limit: u32,
+        now: Timestamp,
+    ) -> Result<Vec<CallHistoryRow>> {
         let (page, _) = tx.display_page(consumer, after, limit, |_, message| {
+            // FPs.CR7 can substitute a prior row. Check the host message
+            // before that join so the local call time never extends its life.
+            if !message.within_disappearing_timer(now) {
+                return Ok(false);
+            }
             let ordinary = matches!(message.content, MessageContent::CallLog(_));
             Ok(match self {
                 Self::Quotes => !ordinary && message.quoted_call.is_some(),

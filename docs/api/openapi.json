@@ -2168,14 +2168,14 @@
       "x-cli": "events --matched-calls",
       "x-transport": ["library", "cli"],
       "x-live": false,
-      "description": "Skip view-once sources and messages later cleared, deleted, edited or revoked. Project saved local matches for ordinary call reports in journal order without exposing keys, addresses, timestamps, participant identities or local IDs. No cursor advance."
+      "description": "Skip view-once sources and messages later cleared, deleted, edited or revoked. Timed hosts require a positive server timestamp at or before the local clock and a deadline strictly after it. Project saved local matches for ordinary call reports in journal order without exposing keys, addresses, timestamps, participant identities or local IDs. No cursor advance."
     },
     {
       "symbol": "whatsapp_api::store::call_history::CallHistoryView::read",
       "x-cli": "events --call-history or --quoted-calls",
       "x-transport": ["library", "cli"],
       "x-live": false,
-      "description": "Skip view-once sources and messages later cleared, deleted, edited or revoked. Join a bounded page after a consumer cursor with encrypted local rows in one snapshot. Candidates and Quotes inherit only the matching silence reason. Matched returns prior local rows for ordinary reports. Only the library exposes the full saved rows. Limit counts events before filtering and must be positive. No cursor advance or history writes."
+      "description": "Skip view-once sources and messages later cleared, deleted, edited or revoked. Timed hosts require a positive server timestamp at or before the local clock and a deadline strictly after it. Join a bounded page after a consumer cursor with encrypted local rows in one snapshot. Candidates and Quotes inherit only the matching silence reason. Matched returns prior local rows for ordinary reports. Only the library exposes the full saved rows. Limit counts events before filtering and must be positive. No cursor advance or history writes."
     },
     {
       "symbol": "whatsapp_api::model::call_log::CallHistoryRow::reconcile_history",
@@ -15223,7 +15223,7 @@
             "schema": {
               "type": "boolean"
             },
-            "description": "Skip view-once sources and messages later cleared, deleted, edited or revoked. CLI --call-history only. Inspect candidates from the next batch, without --ack or --summary. Count by default. --json emits a private array with the matching local silence reason or zero."
+            "description": "Skip view-once sources and messages later cleared, deleted, edited or revoked. Timed hosts require a positive server timestamp at or before the local clock and a deadline strictly after it. CLI --call-history only. Inspect candidates from the next batch, without --ack or --summary. Count by default. --json emits a private array with the matching local silence reason or zero."
           },
           {
             "name": "revision-at",
@@ -15235,7 +15235,7 @@
             "name": "matched-calls",
             "in": "query",
             "schema": {"type": "boolean"},
-            "description": "Skip view-once sources and messages later cleared, deleted, edited or revoked. CLI only. Count matching ordinary call reports in the next journal page. --json emits identifier-free diagnostics. Limit applies before filtering. Incompatible with --ack, --summary, --call-history, --quoted-calls and --recent-statuses."
+            "description": "Skip view-once sources and messages later cleared, deleted, edited or revoked. Timed hosts require a positive server timestamp at or before the local clock and a deadline strictly after it. CLI only. Count matching ordinary call reports in the next journal page. --json emits identifier-free diagnostics. Limit applies before filtering. Incompatible with --ack, --summary, --call-history, --quoted-calls and --recent-statuses."
           },
           {
             "name": "recent-statuses",
@@ -15249,7 +15249,7 @@
             "schema": {
               "type": "boolean"
             },
-            "description": "Skip view-once sources and messages later cleared, deleted, edited or revoked. CLI --quoted-calls. Count quoted call snapshots from text and media replies in the next batch. --json prints the private array. Incompatible with --summary, --ack and --call-history."
+            "description": "Skip view-once sources and messages later cleared, deleted, edited or revoked. Timed hosts require a positive server timestamp at or before the local clock and a deadline strictly after it. CLI --quoted-calls. Count quoted call snapshots from text and media replies in the next batch. --json prints the private array. Incompatible with --summary, --ack and --call-history."
           }
         ],
         "responses": {

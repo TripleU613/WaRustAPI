@@ -465,13 +465,53 @@ mod tests {
         let SyncEvent::NewMessage(quote) = &source.events[1].event else {
             panic!()
         };
+        // Each host expires independently of the call time in the saved row.
+        use crate::model::time::Timestamp;
+        let mut timed = report.clone();
+        timed.ephemerality.expiration_seconds = Some(1);
+        timed.server_timestamp = Some(Timestamp(1_000));
+        let mut reply = quote.clone();
+        reply.ephemerality.expiration_seconds = Some(2);
+        reply.server_timestamp = timed.server_timestamp;
+        db.append_event(SyncEvent::NewMessage(timed.clone()))
+            .unwrap();
+        db.append_event(SyncEvent::NewMessage(reply)).unwrap();
+        let count = |view: crate::store::call_history::CallHistoryView, now| {
+            db.read(|tx| view.read_at(tx, &consumer, head, 2, Timestamp(now)))
+                .unwrap()
+                .len()
+        };
+        for view in [Candidates, Matched] {
+            assert_eq!(count(view, 999), 0);
+            assert_eq!(count(view, 1_999), 1);
+            assert_eq!(count(view, 2_000), 0);
+        }
+        assert_eq!(count(Quotes, 2_000), 1);
+        assert_eq!(count(Quotes, 3_000), 0);
+        let after_timed = db.journal_head().unwrap();
+        timed.server_timestamp = None;
+        db.append_event(SyncEvent::NewMessage(timed)).unwrap();
+        assert!(
+            db.read(|tx| Matched.read_at(tx, &consumer, after_timed, 1, Timestamp(1_500)))
+                .unwrap()
+                .is_empty()
+        );
+        assert!(
+            db.read(|tx| MatchedCallSummary::read(tx, &consumer, head, 3))
+                .unwrap()
+                .is_empty()
+        );
+        assert_eq!(
+            db.read(|tx| prior.key.read_local(tx)).unwrap(),
+            Some(prior.clone())
+        );
         db.append_event(SyncEvent::MessageDeleted(quote.key.clone()))
             .unwrap();
         assert!(read(&db, Quotes).is_empty());
         assert_eq!(read(&db, Matched).len(), 1);
         db.append_event(SyncEvent::ChatCleared {
             chat: report.key.chat.clone(),
-            cleared_at: crate::model::time::Timestamp(999),
+            cleared_at: Timestamp(999),
         })
         .unwrap();
         assert!(read(&db, Candidates).is_empty());

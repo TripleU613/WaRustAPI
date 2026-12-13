@@ -1,3 +1,5 @@
+**Call display deadlines (2026-12-13, offline).** [Timed reports and quotes](docs/protocol/call-log.md#timed-call-reports-and-quotes) disappear from call views at the host deadline. Independent local call history remains available. Native call-specific behavior remains unverified.
+
 **Current journal views (2026-12-13, offline).** [Recent statuses](docs/protocol/status-context.md#current-journal-display) and [call report views](docs/protocol/call-log.md#current-call-views) check later clears, deletions, edits and revocations in a single read snapshot. Historical events and independent call history remain unchanged.
 
 **Clear-chat CLI (2026-12-13, offline).** The [documented JSON response](docs/protocol/chat-actions.md#6-clear-chat-and-app-state-sync) now describes both existing counts. The CLI regression checks repeated clears and subsequent revision inspection.

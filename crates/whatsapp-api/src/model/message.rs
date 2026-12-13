@@ -1062,9 +1062,17 @@ impl Message {
         {
             return false;
         }
-        self.ephemerality
-            .expiration_seconds
-            .is_none_or(|ttl| sent.0.saturating_add(i64::from(ttl) * 1000) > now.0)
+        self.within_disappearing_timer(now)
+    }
+
+    /// Recheck the inbox deadline at display time. Never substitute local
+    /// observation time for a missing stanza timestamp on timed messages.
+    pub(crate) fn within_disappearing_timer(&self, now: Timestamp) -> bool {
+        self.ephemerality.expiration_seconds.is_none_or(|ttl| {
+            self.server_timestamp.is_some_and(|sent| {
+                sent.0 > 0 && sent <= now && sent.0.saturating_add(i64::from(ttl) * 1000) > now.0
+            })
+        })
     }
 
     /// Score after Android's reshare override. Check forwarding separately for attribution.

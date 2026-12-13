@@ -411,3 +411,23 @@ the author across devices. The filter also excludes view-once sources
 and older account generations. It changes neither the local history row
 nor the journal. No additional reports fill a filtered page. Handset
 behavior and independent expiration of call snapshots remain unknown.
+
+### Timed call reports and quotes
+
+**Local policy, offline.** Android 2.26.43.72 [FPs.CR7](#encrypted-history)
+selects prior rows. That selection alone gives no evidence for how long a
+report stays visible. Rust rechecks the inbox timer before joining each
+report or quote to local history. A message can expire after admission.
+
+One local clock reading applies to the page. A timed message needs a
+positive server timestamp no later than that clock. The deadline is the
+timestamp in milliseconds plus the duration in seconds converted to
+milliseconds. At equality the host disappears from all three projections.
+For a quote, the host is the reply containing the snapshot. A missing
+timer leaves the ordinary call view unchanged. Neither the local call time
+nor the time the journal was read can restart the timer.
+
+**Verified offline.** `local_call_history_survives_restart_without_importing_reports`
+checks different report and reply deadlines, missing and future timestamps,
+redacted matches, and survival of the local row. This filter does not
+erase stored events. Native call-specific expiry behavior remains unknown.
