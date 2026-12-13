@@ -5400,6 +5400,116 @@ pub(super) mod tests {
     }
 
     #[tokio::test]
+    async fn community_admin_notice_visibility_is_durable_before_ack() {
+        use super::super::{group_send, groups};
+        use crate::{model::ids::EventCursor, store::ConsumerId, sync::SyncEvent};
+        let dir = tempfile::tempdir().unwrap();
+        let path = dir.path().join("admin-notices.redb");
+        let store = open(&path);
+        let own = Jid::parse("100@lid").unwrap();
+        let other = Jid::parse("200@lid").unwrap();
+        let author = Jid::parse("300@lid").unwrap();
+        store
+            .write(|tx| group_send::record_own_lid(tx, &own))
+            .unwrap();
+        let group = Jid::parse("901@g.us").unwrap();
+        let participant = |jid: &Jid| Node::new("participant").attr("jid", jid.clone());
+        let note = |id: &str, event: Node| {
+            Node::new("notification")
+                .attr("type", "w:gp2")
+                .attr("from", group.clone())
+                .attr("participant", author.clone())
+                .attr("id", id)
+                .attr("t", "42")
+                .children(vec![event])
+        };
+        let demote = |id: &str, target: &Jid| {
+            note(
+                id,
+                Node::new("linked_group_demote").children(vec![participant(target)]),
+            )
+        };
+        let hidden = demote("HIDDEN", &other);
+        let create = note(
+            "CREATE",
+            Node::new("create").children(vec![Node::new("group").attr("id", "901").children(
+                vec![
+                    Node::new("default_sub_group"),
+                    participant(&own),
+                    participant(&other),
+                ],
+            )]),
+        );
+        assert!(groups::apply_change_notification(&store, &create).unwrap());
+        let snapshot = groups::get(&store, &group).unwrap();
+        let promote = note(
+            "PROMOTE",
+            Node::new("linked_group_promote").children(vec![
+                participant(&other),
+                participant(&own),
+                participant(&other),
+                Node::new("participant"),
+            ]),
+        );
+        let read = |s: &ProtocolStore| {
+            s.read_events(&ConsumerId::new("admin").unwrap(), EventCursor::START, 20)
+                .unwrap()
+                .events
+                .into_iter()
+                .filter(|e| e.event.kind() == "community_admin_notice")
+                .collect::<Vec<_>>()
+        };
+        let mut fake = start(&store, false, None);
+        fake.activate().await;
+        (&mut fake.ready).await.unwrap();
+        for (n, count) in [
+            (hidden.clone(), 0),
+            (promote.clone(), 1),
+            (promote.clone(), 1),
+            (demote("SELF", &own), 2),
+        ] {
+            fake.deliver(n).await;
+            let (ack, written) = fake.written().await;
+            assert_eq!(ack.description, "ack");
+            assert_eq!(read(&store).len(), count);
+            written.send(Ok(())).unwrap();
+        }
+        fake.stop_cleanly().await;
+        assert_eq!(groups::get(&store, &group).unwrap(), snapshot);
+        let first = read(&store).remove(0);
+        let SyncEvent::CommunityAdminNotice(notice) = first.event else {
+            panic!("wrong event")
+        };
+        assert_eq!(notice.users, vec![other.clone(), own.clone()]);
+        assert!(notice.promoted);
+        assert_eq!(notice.timestamp.as_millis(), 42000);
+        assert_eq!(notice.participant, Some(author.clone()));
+        assert!(!format!("{notice:?}").contains("@lid"));
+        drop(store);
+        let reopened = open(&path);
+        assert!(
+            groups::apply_change_notification(
+                &reopened,
+                &note(
+                    "RANK",
+                    Node::new("promote").children(vec![participant(&own)])
+                )
+            )
+            .unwrap()
+        );
+        assert!(!groups::apply_change_notification(&reopened, &hidden).unwrap());
+        assert!(!groups::apply_change_notification(&reopened, &promote).unwrap());
+        assert!(groups::apply_change_notification(&reopened, &demote("VISIBLE", &other)).unwrap());
+        let events = read(&reopened);
+        assert_eq!(events.len(), 3);
+        let SyncEvent::CommunityAdminNotice(last) = &events[2].event else {
+            panic!("wrong event")
+        };
+        assert!(!last.promoted);
+        assert_eq!(last.users, vec![other]);
+    }
+
+    #[tokio::test]
     async fn community_notices_are_ordered_durable_and_independent_of_membership() {
         use super::super::groups;
         use crate::{model::ids::EventCursor, store::ConsumerId, sync::SyncEvent};

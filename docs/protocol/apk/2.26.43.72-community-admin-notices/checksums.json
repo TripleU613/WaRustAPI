@@ -1,0 +1,54 @@
+{
+  "admin-fallback.txt": {
+    "bytes": 1217,
+    "sha256": "852f018a688d6e32742b72363eab1c9d4832cfccc074358b0541c07661ce2bcd"
+  },
+  "admin-state.txt": {
+    "bytes": 914,
+    "sha256": "33ff0588cdb9b13347aabed39c2f2d64fc777941e81f0e1a2bd5ae6deff20a60"
+  },
+  "demote-self.txt": {
+    "bytes": 91367,
+    "sha256": "1d23a42b80f5d974295eb3584c7d269ef798a58a23e40f839fbe9c03f251d3ea"
+  },
+  "flag-read.txt": {
+    "bytes": 755,
+    "sha256": "ed0cca9cf959b16f2741931d10dad01aab6d7faae23cb9e03f17639ebd851e4e"
+  },
+  "flag-write.txt": {
+    "bytes": 759,
+    "sha256": "b63f537bf52c22384b33f61adb27f4df2dbef27f040c34bedb35ac07a60b87d1"
+  },
+  "inventory.json": {
+    "bytes": 2741,
+    "sha256": "362fcbfe5a062331bf8c4ee4c0eb6b616ee57b7a34d020c1a8b631aa9740a13a"
+  },
+  "is-admin.txt": {
+    "bytes": 1197,
+    "sha256": "d3590883ca4f2530e9c72949c9c9964b1dbf23376a5cc63bda8b68fd9feb8ad0"
+  },
+  "manifest.json": {
+    "bytes": 1000,
+    "sha256": "af9eafff8b7060c2d4513d4adb98ec0d35c98c8b86dcf2b4ab47a31ae8fd25ef"
+  },
+  "parent.txt": {
+    "bytes": 783,
+    "sha256": "896f2c12789f990d8ae30fd42eaeab0330a28a56ffffade8ac71fa9b89de8e46"
+  },
+  "promote-self.txt": {
+    "bytes": 1492,
+    "sha256": "25484fb43567bb18b5dbf3d1dadc69f3f66e545ae6749a9393c00347aca4e6bf"
+  },
+  "system-message.txt": {
+    "bytes": 2727,
+    "sha256": "cba31b247db221eb2049bf5ad761d484b3a69329c6189f72f3b270c81f58a004"
+  },
+  "targets.json": {
+    "bytes": 3253,
+    "sha256": "b7a685e87dc7540c670a652a65535d5e130f43578fd5b004d4076aebe1fed122"
+  },
+  "tokens.json": {
+    "bytes": 23020,
+    "sha256": "eb23b56ce46354e68e6c09f38d69e568e8c3a7c012bc02450e15454531cb002a"
+  }
+}

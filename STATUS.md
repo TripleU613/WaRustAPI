@@ -1,3 +1,5 @@
+**Community admin notices (2026-12-13, offline).** `events --summary` reports `community_admin_notice` for announcement-group promotions and visible demotions. The journal preserves the original visibility decision on replay. [Evidence and limits](docs/protocol/groups.md#community-admin-notices)
+
 **Participant number changes (2026-12-13, offline).** Group modify notifications move the saved role to the replacement address. Missing membership can queue one group-info recovery per notification. [Evidence and limits](docs/protocol/groups.md#participant-number-changes)
 
 **Group participation (2026-12-13, offline).** `group list --json` exposes the saved account role. Snapshot refresh and roster events update it. Integrity deletion checks known participation before falling back to the roster. [Evidence](docs/protocol/groups.md#cached-group-participation)

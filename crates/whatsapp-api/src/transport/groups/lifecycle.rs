@@ -202,6 +202,24 @@ pub(super) fn refresh_participation(
     Ok(())
 }
 
+// 0w9.A09 0d1c..0d44: administrators and affected accounts see demotions.
+// 0i9.A0m checks the cached rank before consulting the roster.
+pub(super) fn sees_demotion(tx: &WriteTx<'_>, row: &GroupSnapshot, users: &[Jid]) -> Result<bool> {
+    let admin = |role| matches!(role, Participation::Admin | Participation::SuperAdmin);
+    if admin(row.participation) {
+        return Ok(true);
+    }
+    let needs_lid = users.iter().any(|jid| jid.server == super::Server::Lid)
+        || (row.participation == Participation::Unset
+            && row
+                .members
+                .iter()
+                .any(|m| Jid::parse(&m.jid).is_ok_and(|j| j.server == super::Server::Lid)));
+    let own = OwnIds::load(tx, needs_lid)?;
+    Ok(users.iter().any(|jid| own.0.contains(jid))
+        || (row.participation == Participation::Unset && admin(own.rank(row))))
+}
+
 struct OwnIds(Vec<Jid>);
 
 impl OwnIds {

@@ -4120,3 +4120,36 @@ restart and rejoin.
 **Unknown.** Live behavior, exact recovery scheduling and wire context,
 native alias resolution, device metadata, location sharing and system
 notices remain open. Rust does not transfer identity keys or sessions.
+
+## Community admin notices
+
+**Confirmed in Android 2.26.43.72.** [0w9.A09](rea/2.26.43.72-notification-sync-obligations/handler-overrides.txt)
+07ec..083c and 0c14..0c64 parse `linked_group_demote` and
+`linked_group_promote` with [838.A01](apk/2.26.43.72-group-modify/map.txt).
+Both require a nonempty participant map. Offsets 0dae..0dc0 and
+0c70..0c7e check for type 3. The two branches copy the ordered key set to
+[1fI.A01](apk/2.26.43.72-community-admin-notices/system-message.txt)
+with status 0x51 for promotion or 0x52 for demotion.
+
+Only demotion checks [0i9.A0m](apk/2.26.43.72-community-admin-notices/is-admin.txt)
+or local inclusion in the affected users at 0d1c..0d44.
+[0iB.A08](apk/2.26.43.72-community-admin-notices/admin-state.txt)
+accepts admin and super admin. An unset rank falls through to
+[1fm.A0d](apk/2.26.43.72-community-admin-notices/admin-fallback.txt).
+
+**Inferred Rust mapping.** On a saved active default subgroup, journal the
+actor, affected users, promotion flag, route, ID and timestamp. Deduplicate
+users by first occurrence. The visibility decision and any event share a
+transaction keyed by generation, group and notification ID. This prevents a
+hidden demotion appearing on replay after a later promotion. The event
+leaves both local and remote roster roles unchanged. Inspect the redacted
+kind with `events --summary` or the full payload with `events`.
+
+**Offline tested.** The actor regression checks ordering and visibility
+before ACK, self demotion, later admin access, redacted debug output,
+unchanged membership, restart and replay.
+
+**Unknown.** Live delivery and alias equivalence remain unverified.
+Self promotion also calls [0jY.A0U](apk/2.26.43.72-community-admin-notices/promote-self.txt)
+on the parent. Self demotion schedules [8bR.run](apk/2.26.43.72-community-admin-notices/demote-self.txt)
+case 18 for suggested groups. These secondary effects remain open.

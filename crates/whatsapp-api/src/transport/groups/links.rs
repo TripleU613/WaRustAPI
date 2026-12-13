@@ -179,6 +179,9 @@ pub(super) fn record_notice(
     let linked = match event.description.as_str() {
         "link" if text(event, "link_type") == Some("sub_group") => true,
         "unlink" if text(event, "unlink_type") == Some("sub_group") => false,
+        "linked_group_promote" | "linked_group_demote" => {
+            return admin_notice(tx, parent, node, event).map(Some);
+        }
         _ => return Ok(None),
     };
     let (Some(id), Some(seconds)) = (text(node, "id"), version(node, "t")) else {
@@ -209,18 +212,85 @@ pub(super) fn record_notice(
         }
     }
     // 0w9.A09 03f0..041e. Use the same fallback as join approval.
-    let mut ms = seconds.wrapping_mul(1000);
-    if ms == 0 {
-        ms = super::super::clock::a04_now_in_write(tx, Timestamp::now().as_millis())?;
-    }
+    let timestamp = notice_time(tx, seconds)?;
     tx.append_event(SyncEvent::CommunityNotice(CommunityNotice {
         parent: GroupId::from_jid(parent)?,
         notification_id: id.to_owned(),
         linked,
         participant: receipts::jid(node, "participant").filter(|j| j.is_user_like() && !j.is_ad()),
-        timestamp: Timestamp(ms),
+        timestamp,
         groups,
     }))?;
     tx.put_json(Table::Checkpoints, marker.as_bytes(), 1, &true)?;
     Ok(Some(true))
+}
+
+fn notice_time(tx: &WriteTx<'_>, seconds: i64) -> Result<Timestamp> {
+    let ms = seconds.wrapping_mul(1000);
+    Ok(Timestamp(if ms == 0 {
+        super::super::clock::a04_now_in_write(tx, Timestamp::now().as_millis())?
+    } else {
+        ms
+    }))
+}
+
+fn admin_notice(tx: &mut WriteTx<'_>, group: &Jid, node: &Node, event: &Node) -> Result<bool> {
+    use crate::{
+        model::ids::GroupId,
+        sync::{CommunityAdminNotice, SyncEvent},
+    };
+    let (Some(id), Some(seconds)) = (text(node, "id"), version(node, "t")) else {
+        return Ok(false);
+    };
+    if group.require_group_id().is_err() {
+        return Ok(false);
+    }
+    let marker = format!("community-admin-notice:{}:{group}:{id}", tx.generation().0);
+    if tx
+        .get_json::<bool>(Table::Checkpoints, marker.as_bytes(), 1)?
+        .is_some()
+    {
+        return Ok(false);
+    }
+    let name = group.to_string();
+    let Some(row) = tx.get_json::<GroupSnapshot>(Table::Checkpoints, key(&name).as_bytes(), 1)?
+    else {
+        return Ok(false);
+    };
+    // 0w9.A09 0c70..0c7e and 0dae..0dc0 require announcement group type 3.
+    if row.jid != name
+        || row.group_type != Some(GroupType::DefaultSubgroup)
+        || row.deactivation.is_some()
+    {
+        return Ok(false);
+    }
+    // 838.A01 -> 8B4.A05, then ArrayList(map.keySet()) in both branches.
+    let mut seen = BTreeSet::new();
+    let users: Vec<_> = event
+        .child_nodes()
+        .iter()
+        .filter(|child| child.description == "participant")
+        .filter_map(|child| receipts::jid(child, "jid"))
+        .filter(|jid| jid.is_user_like() && !jid.is_ad() && seen.insert(jid.to_string()))
+        .collect();
+    if users.is_empty() {
+        return Ok(false);
+    }
+    let promoted = event.description == "linked_group_promote";
+    let visible = promoted || super::lifecycle::sees_demotion(tx, &row, &users)?;
+    // Keep the original visibility decision even if the account is promoted later.
+    tx.put_json(Table::Checkpoints, marker.as_bytes(), 1, &visible)?;
+    if !visible {
+        return Ok(false);
+    }
+    let timestamp = notice_time(tx, seconds)?;
+    tx.append_event(SyncEvent::CommunityAdminNotice(CommunityAdminNotice {
+        group: GroupId::from_jid(group)?,
+        notification_id: id.to_owned(),
+        promoted,
+        participant: receipts::jid(node, "participant").filter(|j| j.is_user_like() && !j.is_ad()),
+        timestamp,
+        users,
+    }))?;
+    Ok(true)
 }

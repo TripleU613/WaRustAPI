@@ -126,6 +126,29 @@ impl std::fmt::Debug for CommunityNoticeGroup {
     }
 }
 
+/// Received Android announcement-group admin status message.
+#[derive(Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct CommunityAdminNotice {
+    /// Announcement group that received the notification.
+    pub group: GroupId,
+    /// Original notification ID on this route.
+    pub notification_id: String,
+    /// Promotion (0x51) or demotion (0x52).
+    pub promoted: bool,
+    /// Supported user address of the actor, when supplied.
+    pub participant: Option<crate::model::jid::Jid>,
+    /// Stanza time in milliseconds with receipt clock fallback.
+    pub timestamp: Timestamp,
+    /// Affected users in first-seen order.
+    pub users: Vec<crate::model::jid::Jid>,
+}
+
+impl std::fmt::Debug for CommunityAdminNotice {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str("CommunityAdminNotice([redacted])")
+    }
+}
+
 /// Parent-side Android 21H/21K system notice. Does not establish membership.
 #[derive(Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct CommunityNotice {
@@ -189,6 +212,8 @@ pub enum SyncEvent {
     },
     /// A parent-side community link or unlink system notice.
     CommunityNotice(CommunityNotice),
+    /// A community admin promotion or visible demotion notice.
+    CommunityAdminNotice(CommunityAdminNotice),
     /// An inbound message could not be interpreted.
     UnsupportedMessage(UnsupportedMessage),
     /// The session was revoked.
@@ -220,6 +245,7 @@ impl SyncEvent {
             Self::HistoryGap(_) => "history_gap",
             Self::GroupHistoryNotice { .. } => "group_history_notice",
             Self::CommunityNotice(_) => "community_notice",
+            Self::CommunityAdminNotice(_) => "community_admin_notice",
             Self::UnsupportedMessage(_) => "unsupported_message",
             Self::SessionRevoked(_) => "session_revoked",
             Self::ChatCleared { .. } => "chat_cleared",
