@@ -457,3 +457,32 @@ fn context_preserves_absence_and_applies_chat_time_gate() {
         assert_eq!(values[0], values[6]);
     }
 }
+
+#[test]
+fn post_windows_include_today_and_reuse_only_the_matching_offset() {
+    let row = |date_time: i64, count: i64| serde_json::json!({"date_time":date_time,"my_posts_count_per_day":count});
+    let mut data = serde_json::json!({
+        "source":{"input":{"today":100,"day":90,"week":30,"thirty_days":1,
+            "users":[1,2],"signals":[],"rows":[]}},
+        "blobs":[],
+        "post_history":{"rows":[row(0,64),row(1,1),row(30,2),row(90,4),row(100,8),
+            row(101,16),row(i64::MAX,32),{"date_time":100},{"my_posts_count_per_day":128}],
+            "cache":{"day":{"start":89,"count":44},"week":{"start":30,"count":91}}}
+    });
+    let out = run(&data.to_string(), "status-cache-read");
+    let values: Vec<serde_json::Value> = serde_json::from_slice(&out.stdout).unwrap();
+    assert_eq!(
+        values[0]["my_posts"],
+        serde_json::json!({"day":28,"week":91,"thirty_days":31})
+    );
+    assert_eq!(values[0]["my_posts"], values[1]["my_posts"]);
+    data["post_history"] = serde_json::json!({"rows":[]});
+    let empty = run(&data.to_string(), "status-cache-read");
+    let values: Vec<serde_json::Value> = serde_json::from_slice(&empty.stdout).unwrap();
+    assert_eq!(
+        values[0]["my_posts"],
+        serde_json::json!({"day":0,"week":0,"thirty_days":0})
+    );
+    data["post_history"]["rows"] = serde_json::json!([row(90, i64::MAX), row(90, 1)]);
+    assert!(!run(&data.to_string(), "status-cache-read").status.success());
+}

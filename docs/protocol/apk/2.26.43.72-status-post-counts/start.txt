@@ -1,0 +1,17 @@
+# APK-derived structural disassembly: LX/GPR;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A0O(JI) flags=0x11 registers=5
+  # full signature: LX/GPR;->A0O(I)J
+  0000..0006 op=6e invoke-virtual {v3}, LX/GPR;->A0Q()Ljava/util/Calendar;
+  0006..0008 op=0c move-result-object v2
+  0008..000a op=12 const/4 v1, #0x5
+  000a..000c op=7b neg-int v0, v4
+  000c..0012 op=6e invoke-virtual {v2, v1, v0}, Ljava/util/Calendar;->add(II)V
+  0012..0018 op=6e invoke-virtual {v2}, Ljava/util/Calendar;->getTimeInMillis()J
+  0018..001a op=0b move-result-wide v0
+  001a..001c op=10 return-wide v0
+  # exception table: 0 try range(s)
+.end method

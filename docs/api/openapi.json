@@ -2297,6 +2297,13 @@
       "description": "Rank resolved frequent group rows by summed type counts and effective chat time."
     },
     {
+      "symbol": "whatsapp_api::model::status_ranking::PostCache::counts",
+      "x-cli": "status-cache-read",
+      "x-transport": ["library", "cli"],
+      "x-live": false,
+      "description": "Compute account post totals using one, seven and thirty calendar day offsets."
+    },
+    {
       "symbol": "whatsapp_api::model::status_ranking::cache::CacheInput::read_with_context",
       "x-cli": "status-cache-read",
       "x-transport": ["library", "cli"],
@@ -23889,6 +23896,7 @@
         "operationId": "statusCacheRead",
         "x-library": [
           "whatsapp_cli::status_engagement::cache_read",
+          "whatsapp_api::model::status_ranking::PostCache::counts",
           "whatsapp_api::model::status_ranking::cache::CacheInput::read",
           "whatsapp_api::model::status_ranking::cache::CacheInput::read_with_participants",
           "whatsapp_api::model::status_ranking::cache::CacheInput::read_with_context"
@@ -23908,6 +23916,120 @@
                 "properties": {
                   "source": {
                     "$ref": "#/paths/~1v1~1diagnostics~1status-window-cache/post/requestBody/content/application~1json/schema"
+                  },
+                  "post_history": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "rows": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "date_time": {
+                              "type": [
+                                "integer",
+                                "null"
+                              ],
+                              "format": "int64"
+                            },
+                            "my_posts_count_per_day": {
+                              "type": [
+                                "integer",
+                                "null"
+                              ],
+                              "format": "int64"
+                            }
+                          }
+                        }
+                      },
+                      "cache": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "properties": {
+                          "day": {
+                            "oneOf": [
+                              {
+                                "type": "object",
+                                "additionalProperties": false,
+                                "properties": {
+                                  "start": {
+                                    "type": "integer",
+                                    "format": "int64"
+                                  },
+                                  "count": {
+                                    "type": "integer",
+                                    "format": "int64"
+                                  }
+                                },
+                                "required": [
+                                  "start",
+                                  "count"
+                                ]
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "week": {
+                            "oneOf": [
+                              {
+                                "type": "object",
+                                "additionalProperties": false,
+                                "properties": {
+                                  "start": {
+                                    "type": "integer",
+                                    "format": "int64"
+                                  },
+                                  "count": {
+                                    "type": "integer",
+                                    "format": "int64"
+                                  }
+                                },
+                                "required": [
+                                  "start",
+                                  "count"
+                                ]
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "thirty_days": {
+                            "oneOf": [
+                              {
+                                "type": "object",
+                                "additionalProperties": false,
+                                "properties": {
+                                  "start": {
+                                    "type": "integer",
+                                    "format": "int64"
+                                  },
+                                  "count": {
+                                    "type": "integer",
+                                    "format": "int64"
+                                  }
+                                },
+                                "required": [
+                                  "start",
+                                  "count"
+                                ]
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          }
+                        }
+                      }
+                    },
+                    "required": [
+                      "rows"
+                    ],
+                    "description": "Account daily post rows and optional cached sums. Counts include today. Each cached start must match its own offset to be used."
                   },
                   "chat_context": {
                     "type": "object",
@@ -24085,6 +24207,30 @@
                             "type": "null"
                           }
                         ]
+                      },
+                      "my_posts": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "properties": {
+                          "day": {
+                            "type": "integer",
+                            "format": "int64"
+                          },
+                          "week": {
+                            "type": "integer",
+                            "format": "int64"
+                          },
+                          "thirty_days": {
+                            "type": "integer",
+                            "format": "int64"
+                          }
+                        },
+                        "required": [
+                          "day",
+                          "week",
+                          "thirty_days"
+                        ],
+                        "description": "Shared account totals. Only emitted for supplied post_history."
                       },
                       "chat_timestamp": {
                         "type": "integer",

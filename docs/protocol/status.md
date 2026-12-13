@@ -1103,3 +1103,27 @@ User 1 receives `chat_timestamp` 8 and `is_business` true. A missing
 contact omits the flag. Omitting the entire snapshot omits both outputs.
 **Unknown.** The caller supplies the property setting and resolved contact
 rows. Device equivalence and the final score remain unverified.
+
+## Account post totals
+
+**Confirmed, Android 2.26.43.72.** [Hfj.A0A](apk/2.26.43.72-status-cache-read/read.txt)
+0972–09be calls [7PA.A0O](apk/2.26.43.72-status-post-counts/posts.txt) for
+offsets 1, 7 and 30. [GPR.A0O](apk/2.26.43.72-status-post-counts/start.txt)
+subtracts calendar days from local midnight. At 0022–004c each cached
+[7yr](apk/2.26.43.72-status-post-counts/entry.txt) is reused only when
+its start matches. The SQL at 006a sums my_posts_count_per_day from
+status_ranking_global where date_time is at least the start and below
+Long.MAX_VALUE. This includes today and even future rows within the bound.
+The [cursor helper](apk/2.26.43.72-status-post-counts/cursor.txt)
+returns a signed long with zero as the fallback.
+
+**Local implementation.** In `status-cache-read`, supply `post_history`
+with a `rows` array of date_time and my_posts_count_per_day values.
+An optional `cache` object accepts day, week and thirty_days entries
+with start and count fields. Each result includes the same account-wide
+`my_posts` object. Without the input the field is omitted. Use a separate
+PostCache per account. Integer overflow fails the preview.
+
+**Unknown.** The preview assumes one stable calendar snapshot. Cache
+invalidation by other writers and the contribution to the final score
+remain unverified.

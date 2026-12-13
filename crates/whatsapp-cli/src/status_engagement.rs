@@ -79,6 +79,14 @@ pub fn cache(json: bool) -> Result<(), Error> {
 }
 
 pub fn cache_read(json: bool) -> Result<(), Error> {
+    use whatsapp_api::model::status_ranking::{PostCache, PostRow};
+    #[derive(serde::Deserialize)]
+    #[serde(deny_unknown_fields)]
+    struct PostHistory {
+        rows: Vec<PostRow>,
+        #[serde(default)]
+        cache: PostCache,
+    }
     use whatsapp_api::model::status_ranking::cache::{
         CacheInput, ChatContext, Lookup, StoredParticipants,
     };
@@ -89,22 +97,35 @@ pub fn cache_read(json: bool) -> Result<(), Error> {
         blobs: Vec<(i64, String)>,
         stored_participants: Option<StoredParticipants>,
         chat_context: Option<ChatContext>,
+        post_history: Option<PostHistory>,
     }
     let Request {
         source,
         blobs,
         stored_participants,
         chat_context,
+        post_history,
     } = read()?;
     let bytes = blobs
         .into_iter()
         .map(|(id, value)| hex::decode(value).map(|v| (id, v)))
         .collect::<Result<_, _>>()
         .map_err(|_| Error::invalid("status_cache_read", "expected hexadecimal cache values"))?;
-    let results = match chat_context {
+    let posts = post_history
+        .map(|mut history| {
+            let input = &source.input;
+            history
+                .cache
+                .counts(&history.rows, input.day, input.week, input.thirty_days)
+        })
+        .transpose()?;
+    let mut results = match chat_context {
         Some(context) => source.read_with_context(bytes, stored_participants, context)?,
         None => source.read_with_participants(bytes, stored_participants)?,
     };
+    for row in &mut results {
+        row.my_posts = posts;
+    }
     if json {
         serde_json::to_writer(std::io::stdout().lock(), &results).map_err(std::io::Error::other)?;
         println!();

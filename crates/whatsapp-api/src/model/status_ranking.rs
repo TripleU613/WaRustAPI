@@ -251,3 +251,90 @@ impl From<Signals> for SignalCounts {
         }
     }
 }
+
+/// Nullable status_ranking_global columns read by 7PA.A0O.
+#[derive(Debug, Clone, Copy, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct PostRow {
+    /// Local calendar time, in milliseconds.
+    pub date_time: Option<i64>,
+    /// Account posts recorded on this day.
+    pub my_posts_count_per_day: Option<i64>,
+}
+
+/// Hfj.A0A 0972–09be queries these three calendar offsets.
+#[derive(Debug, Clone, Copy, Serialize, PartialEq, Eq)]
+pub struct PostCounts {
+    /// From yesterday's midnight onward.
+    pub day: i64,
+    /// From seven days ago onward.
+    pub week: i64,
+    /// From thirty days ago onward.
+    pub thirty_days: i64,
+}
+
+/// Android 7yr stores both the start time and the sum.
+#[derive(Debug, Clone, Copy, Deserialize, Serialize)]
+#[serde(deny_unknown_fields)]
+pub struct PostEntry {
+    /// GPR.A0O boundary for this offset.
+    pub start: i64,
+    /// Cached SQLite sum.
+    pub count: i64,
+}
+
+/// One account's cached entries, indexed by calendar offset.
+#[derive(Debug, Default, Clone, Copy, Deserialize, Serialize)]
+#[serde(default, deny_unknown_fields)]
+pub struct PostCache {
+    /// One day.
+    pub day: Option<PostEntry>,
+    /// Seven days.
+    pub week: Option<PostEntry>,
+    /// Thirty days.
+    pub thirty_days: Option<PostEntry>,
+}
+
+impl PostCache {
+    /// Reuse a sum only while its matching calendar boundary is unchanged.
+    pub fn counts(
+        &mut self,
+        rows: &[PostRow],
+        day: i64,
+        week: i64,
+        thirty_days: i64,
+    ) -> Result<PostCounts, crate::Error> {
+        fn query(
+            slot: &mut Option<PostEntry>,
+            start: i64,
+            rows: &[PostRow],
+        ) -> Result<i64, crate::Error> {
+            // 7PA.A0O 0022–004c compares the cached boundary, not row contents.
+            if let Some(entry) = slot
+                && entry.start == start
+            {
+                return Ok(entry.count);
+            }
+            // 0050–00ba uses an exclusive Long.MAX_VALUE upper bound and
+            // COALESCE(SUM(...), 0). SQLite integer overflow fails the query.
+            let count = rows
+                .iter()
+                .filter(|row| {
+                    row.date_time
+                        .is_some_and(|t| (start..i64::MAX).contains(&t))
+                })
+                .filter_map(|row| row.my_posts_count_per_day)
+                .try_fold(0_i64, i64::checked_add)
+                .ok_or_else(|| {
+                    crate::Error::invalid("status_post_counts", "integer sum overflow")
+                })?;
+            *slot = Some(PostEntry { start, count });
+            Ok(count)
+        }
+        Ok(PostCounts {
+            day: query(&mut self.day, day, rows)?,
+            week: query(&mut self.week, week, rows)?,
+            thirty_days: query(&mut self.thirty_days, thirty_days, rows)?,
+        })
+    }
+}

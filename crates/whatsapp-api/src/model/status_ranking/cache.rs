@@ -401,6 +401,9 @@ pub struct RankingInputs {
     pub groups: Option<GroupFeatures>,
     /// Historical per-user and account call counts.
     pub calls: Option<CachedCalls>,
+    /// Account-wide post counts when supplied through the reader.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub my_posts: Option<super::PostCounts>,
     /// Effective 0Fy.A0D timestamp when a chat snapshot is supplied.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub chat_timestamp: Option<i64>,
@@ -420,6 +423,7 @@ impl From<Blob> for RankingInputs {
         use crate::model::call_log::ranking::CallCounts;
         Self {
             lookup: Lookup::Hit,
+            my_posts: None,
             chat_timestamp: None,
             is_business: None,
             signal_counts: None,
@@ -500,6 +504,7 @@ impl CacheInput {
                         let (windows, groups, calls) = rebuilt.unwrap_or_default();
                         RankingInputs {
                             lookup,
+                            my_posts: None,
                             chat_timestamp: None,
                             is_business: None,
                             signal_counts: None,
