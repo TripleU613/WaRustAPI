@@ -76,7 +76,98 @@ pub enum PollAckResult {
     Accepted(PollOptionDecision),
 }
 
+/// Android message modes and chat preview references for a single poll's chat.
+/// Keys are message row IDs. Missing rows stay missing.
+#[derive(Default)]
+pub struct PollMessageViews {
+    /// message.view_mode, including nullable values.
+    pub persisted: std::collections::BTreeMap<i64, Option<i32>>,
+    /// Loaded 18U.A0M values.
+    pub cached: std::collections::BTreeMap<i64, i32>,
+    /// Chat 0i4.A0a and A0B() message IDs when available.
+    pub preview: [Option<i64>; 2],
+}
+
+impl std::fmt::Debug for PollMessageViews {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str("PollMessageViews([redacted])")
+    }
+}
+
+/// Child visibility effect of an acknowledgement. No notification is dispatched.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum PollChildVisibility {
+    /// No child needs hiding.
+    Unchanged,
+    /// No linked row or the message update could not match a row.
+    Missing,
+    /// Android delegates displacement to 0wZ.A0X with reason 16.
+    LegacyDisplacement,
+    /// Mode 100 was written in both supplied views.
+    Hidden {
+        /// Ecv.A00 matches at least one chat preview pointer.
+        refresh_preview: bool,
+    },
+}
+
+impl PollMessageViews {
+    fn hide(&mut self, child: i64) -> PollChildVisibility {
+        let Some(mode) = self.persisted.get_mut(&child) else {
+            return PollChildVisibility::Missing;
+        };
+        // FZp.A06 and A02 pass 0x64 to 0xT.A0C, then DBc.A1J.
+        *mode = Some(100);
+        self.cached.insert(child, 100);
+        PollChildVisibility::Hidden {
+            refresh_preview: self.preview.contains(&Some(child)),
+        }
+    }
+}
+
 impl PollOptionSnapshot<'_> {
+    /// Apply an acknowledgement including rejection cleanup. Supply the
+    /// Android 1xJ.A00 property 0x9416 for previously accepted children.
+    /// Rejected pending children always use the view-mode write.
+    pub fn acknowledge_with_views(
+        &mut self,
+        proposal: &PollAddition,
+        ack: PollOptionAck,
+        limit: usize,
+        views: &mut PollMessageViews,
+        displacement_property: i32,
+    ) -> (PollAckResult, PollChildVisibility) {
+        // The winning decision refers to positions before the replacement.
+        let children: Vec<_> = self.rows.iter().map(|r| r.child).collect();
+        let result = self.acknowledge(proposal, ack, limit);
+        let effect = match result {
+            PollAckResult::Duplicate | PollAckResult::Capacity => {
+                // FZp.A04 always invokes 16P.A04, even after a failed hide.
+                let effect = views.hide(ack.child);
+                self.rows.retain(|r| {
+                    r.child != Some(ack.child) || r.option.source != PollOptionSource::Pending
+                });
+                effect
+            }
+            PollAckResult::Accepted(
+                PollOptionDecision::ReplaceDuplicate(i) | PollOptionDecision::Displace(i),
+            ) => {
+                // Cw9 0608..0614, 0660..066c calls A02 on a loaded old child.
+                match children[i] {
+                    Some(id) if views.persisted.contains_key(&id) => {
+                        if displacement_property >= 1 {
+                            views.hide(id)
+                        } else {
+                            PollChildVisibility::LegacyDisplacement
+                        }
+                    }
+                    _ => PollChildVisibility::Missing,
+                }
+            }
+            _ => PollChildVisibility::Unchanged,
+        };
+        (result, effect)
+    }
+
     /// Reconcile a validated own acknowledgement against this poll. Supply
     /// a complete snapshot with the child stanza ID and contributor resolved.
     pub fn acknowledge(
@@ -272,6 +363,90 @@ mod tests {
         );
         assert_eq!(s.acknowledge(&p, a, 2), AlreadyResolved);
     }
+    #[test]
+    fn rejected_children_clear_pending_even_when_the_message_is_missing() {
+        use PollChildVisibility::*;
+        for duplicate in [false, true] {
+            for found in [false, true] {
+                let (p, mut a, mut s) = fixture();
+                a.time_ms = 201;
+                if duplicate {
+                    s.rows[0].option.name = Some("B");
+                }
+                let mut v = PollMessageViews {
+                    preview: [None, Some(42)],
+                    ..Default::default()
+                };
+                v.persisted.insert(41, Some(8));
+                v.cached.insert(42, 5);
+                if found {
+                    v.persisted.insert(42, None);
+                }
+                let (decision, effect) = s.acknowledge_with_views(&p, a, 1, &mut v, 0);
+                assert_eq!(decision, if duplicate { Duplicate } else { Capacity });
+                assert_eq!(
+                    effect,
+                    if found {
+                        Hidden {
+                            refresh_preview: true,
+                        }
+                    } else {
+                        Missing
+                    }
+                );
+                assert_eq!(v.persisted.get(&42), found.then_some(&Some(100)));
+                assert_eq!(v.cached[&42], if found { 100 } else { 5 });
+                assert_eq!(v.persisted[&41], Some(8));
+                assert_eq!(s.rows.len(), 1);
+                assert_eq!(s.rows[0].child, Some(41));
+                assert_eq!(s.selected, [1, 9, 1]);
+                assert_eq!(s.delivered, [9, 1]);
+                assert_eq!(
+                    s.acknowledge_with_views(&p, a, 1, &mut v, 1),
+                    (Unresolved, Unchanged)
+                );
+            }
+        }
+    }
+
+    #[test]
+    fn displacement_hides_old_child_only_when_enabled() {
+        use PollChildVisibility::*;
+        for property in [-1, 0, 1, 2] {
+            for duplicate in [false, true] {
+                let (p, a, mut s) = fixture();
+                if duplicate {
+                    s.rows[0].option.name = Some("B");
+                }
+                let mut v = PollMessageViews {
+                    preview: [Some(42), None],
+                    ..Default::default()
+                };
+                v.persisted.insert(41, Some(3));
+                v.persisted.insert(42, None);
+                let (result, effect) = s.acknowledge_with_views(&p, a, 1, &mut v, property);
+                assert!(matches!(result, Accepted(_)));
+                assert_eq!(
+                    effect,
+                    if property >= 1 {
+                        Hidden {
+                            refresh_preview: false,
+                        }
+                    } else {
+                        LegacyDisplacement
+                    }
+                );
+                assert_eq!(v.persisted[&41], Some(if property >= 1 { 100 } else { 3 }));
+                assert_eq!(v.persisted[&42], None);
+                assert_eq!(
+                    s.acknowledge_with_views(&p, a, 1, &mut v, property),
+                    (AlreadyResolved, Unchanged)
+                );
+                assert_eq!(format!("{v:?}"), "PollMessageViews([redacted])");
+            }
+        }
+    }
+
     #[test]
     fn losing_claims_do_not_change_ballots() {
         let (p, mut a, mut s) = fixture();

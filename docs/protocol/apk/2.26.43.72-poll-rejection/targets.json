@@ -1,0 +1,68 @@
+{
+  "cache-mode": {
+    "class": "LX/DBc;",
+    "file": "cache-mode.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A1J",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/poll_results/ack.rs"
+    ]
+  },
+  "chat-update": {
+    "class": "LX/Ecv;",
+    "file": "chat-update.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A00",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/poll_results/ack.rs"
+    ]
+  },
+  "reject-ack": {
+    "class": "LX/FZp;",
+    "file": "reject-ack.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A04",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/poll_results/ack.rs"
+    ]
+  },
+  "reject-change": {
+    "class": "LX/FZp;",
+    "file": "reject-change.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A05",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/poll_results/ack.rs"
+    ]
+  },
+  "reject-hide": {
+    "class": "LX/FZp;",
+    "file": "reject-hide.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A06",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/poll_results/ack.rs"
+    ]
+  },
+  "view-mode": {
+    "class": "LX/0xT;",
+    "file": "view-mode.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0C",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/poll_results/ack.rs"
+    ]
+  }
+}

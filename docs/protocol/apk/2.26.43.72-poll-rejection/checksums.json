@@ -1,0 +1,42 @@
+{
+  "cache-mode.txt": {
+    "bytes": 621,
+    "sha256": "b16d7f0677812ae5dcc2646d5004cca2665f6c7539d34913c6dae49193dd2d5f"
+  },
+  "chat-update.txt": {
+    "bytes": 4242,
+    "sha256": "2879fea0fb108e6ea1737f3db820028de561b0020f476187879ce3dbce45f28d"
+  },
+  "inventory.json": {
+    "bytes": 2741,
+    "sha256": "362fcbfe5a062331bf8c4ee4c0eb6b616ee57b7a34d020c1a8b631aa9740a13a"
+  },
+  "manifest.json": {
+    "bytes": 1000,
+    "sha256": "af9eafff8b7060c2d4513d4adb98ec0d35c98c8b86dcf2b4ab47a31ae8fd25ef"
+  },
+  "reject-ack.txt": {
+    "bytes": 1491,
+    "sha256": "7a143b2e31cbfc3855f9520dbe7c7d20672c235e09f42409971f527142959390"
+  },
+  "reject-change.txt": {
+    "bytes": 2127,
+    "sha256": "27e8819407bc999e979f2df2e496f62ce0baebd22fddc4ab7b74ec28170f4139"
+  },
+  "reject-hide.txt": {
+    "bytes": 1769,
+    "sha256": "00ec5f49826585c8269c6ed141aec321f559639e70421b4e7c00d3b5cd8ee20d"
+  },
+  "targets.json": {
+    "bytes": 1697,
+    "sha256": "53cbb4729cad0fab6261839a80473a7920d83693d04559e72a6f23766115409f"
+  },
+  "tokens.json": {
+    "bytes": 23020,
+    "sha256": "eb23b56ce46354e68e6c09f38d69e568e8c3a7c012bc02450e15454531cb002a"
+  },
+  "view-mode.txt": {
+    "bytes": 2197,
+    "sha256": "852453a746e55420b6c053d023eb61c4cd8c9686060c94494c44f190541a9bd2"
+  }
+}

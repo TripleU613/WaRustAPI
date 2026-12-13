@@ -1,3 +1,5 @@
+**Poll rejection cleanup (2026-12-13, offline).** Supplied snapshots clear rejected pending options and update child visibility with chat preview checks. [Evidence](docs/protocol/poll-add.md#rejected-and-displaced-poll-options)
+
 **Poll option acknowledgements (2026-12-13, offline).** Supplied poll snapshots can promote pending rows and reconcile winning duplicate and capacity claims. [Evidence](docs/protocol/poll-add.md#option-acknowledgement)
 
 **Poll insertion conflicts (2026-12-13, offline).** The library resolves duplicate and capacity collisions against supplied rows. [Evidence](docs/protocol/poll-add.md#insertion-conflicts)

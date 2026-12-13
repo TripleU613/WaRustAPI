@@ -1757,6 +1757,13 @@
   },
   "x-library-capabilities": [
     {
+      "symbol": "whatsapp_api::model::poll_results::PollOptionSnapshot::acknowledge_with_views",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Reconcile an own acknowledgement including rejected pending rows and supplied PollMessageViews. Returns PollAckResult and Unchanged, Missing, LegacyDisplacement or Hidden with refresh_preview. Uses the supplied displacement property. No notification is sent."
+    },
+    {
       "symbol": "whatsapp_api::model::poll_results::PollOptionSnapshot::acknowledge",
       "x-cli": null,
       "x-transport": ["library"],

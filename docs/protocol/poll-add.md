@@ -93,3 +93,28 @@ pending row, matching label and digest, and a resolved contributor before
 mutation. Only successful decisions change the in-memory snapshot.
 Duplicate and capacity rejection cleanup is separate. **Unknown.** Live
 database outcomes, notification behavior and contributor fallback.
+
+## Rejected and displaced poll options
+
+**Confirmed, Android 2.26.43.72.** [FZp.Cw9](apk/2.26.43.72-poll-option-ack/poll-option-ack.txt)
+03ec and 061a use [FZp.A04](apk/2.26.43.72-poll-rejection/reject-ack.txt)
+for capacity and duplicate rejection. [FZp.A06](apk/2.26.43.72-poll-rejection/reject-hide.txt)
+0014..0038 passes 100 to [0xT.A0C](apk/2.26.43.72-poll-rejection/view-mode.txt).
+Exactly one message row must update before [DBc.A1J](apk/2.26.43.72-poll-rejection/cache-mode.txt)
+sets 18U.A0M. Regardless of that result, A04 calls
+[16P.A04](apk/2.26.43.72-poll-option-writes/clear-pending.txt) for the
+parent and child with null addition timestamp. A failed update passes a null
+child to [FZp.A05](apk/2.26.43.72-poll-rejection/reject-change.txt).
+
+Cw9 060c and 0664 handle a displaced old child through
+[FZp.A02](apk/2.26.43.72-poll-displaced/displaced-mode.txt).
+[1xJ.A00](apk/2.26.43.72-poll-displaced/hide-property.txt) enables the
+mode write when property 0x9416 is at least one. Otherwise A02 delegates
+to 0wZ.A0X with 16 and false. [Ecv.A00](apk/2.26.43.72-poll-rejection/chat-update.txt)
+0062..0098 refreshes chat preview data if either stored row ID
+[equals](apk/2.26.43.72-poll-displaced/same-row.txt) the hidden row.
+
+**Offline implementation.** PollOptionSnapshot.acknowledge_with_views uses
+supplied per-chat rows and reports preview work without dispatch. A missing
+message leaves the cache untouched. Legacy displacement is reported only.
+**Unknown.** Live property values, persistence and notification delivery.

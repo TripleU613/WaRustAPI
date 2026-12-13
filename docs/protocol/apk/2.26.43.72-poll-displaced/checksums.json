@@ -1,0 +1,34 @@
+{
+  "displaced-mode.txt": {
+    "bytes": 2225,
+    "sha256": "46cb55eca044f3e0d0a7bea7ff14480678aaffa0fdb9529c9b4e5f899215c445"
+  },
+  "hide-property.txt": {
+    "bytes": 927,
+    "sha256": "2344276c19f413817f00b79d91e3a4ba71d7c58825b1ab8f0eeb588e43feae42"
+  },
+  "inventory.json": {
+    "bytes": 2741,
+    "sha256": "362fcbfe5a062331bf8c4ee4c0eb6b616ee57b7a34d020c1a8b631aa9740a13a"
+  },
+  "manifest.json": {
+    "bytes": 1000,
+    "sha256": "af9eafff8b7060c2d4513d4adb98ec0d35c98c8b86dcf2b4ab47a31ae8fd25ef"
+  },
+  "same-row.txt": {
+    "bytes": 515,
+    "sha256": "19454da358c5d90511af984ac66d7aecd49215fdc1bc41dc4afa8d3113c79c08"
+  },
+  "targets.json": {
+    "bytes": 1139,
+    "sha256": "a9c9d4417b368c024e7612c685b783cd395f5e6ea74b01da9e013db5a1cbf9ca"
+  },
+  "tokens.json": {
+    "bytes": 23020,
+    "sha256": "eb23b56ce46354e68e6c09f38d69e568e8c3a7c012bc02450e15454531cb002a"
+  },
+  "transaction.txt": {
+    "bytes": 640,
+    "sha256": "450e6de5e924449a71b06358f42fd6ee9b505757ede931346962e94ffde8d61b"
+  }
+}
