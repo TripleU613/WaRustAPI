@@ -78,10 +78,7 @@ impl PollDisplayRow {
         let SyncEvent::NewMessage(m) = &expected.event else {
             return Ok(None);
         };
-        let MessageContent::AndroidPoll { poll, .. } = &m.content else {
-            return Ok(None);
-        };
-        let feedback = if poll.quiz {
+        let feedback = if matches!(&m.content,MessageContent::AndroidPoll{poll,..} if poll.quiz) {
             let Some(answers) = QuizFeedback::read(tx, expected)? else {
                 return Ok(None);
             };

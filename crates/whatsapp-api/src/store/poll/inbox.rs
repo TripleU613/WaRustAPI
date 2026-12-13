@@ -8,21 +8,28 @@ use crate::{
 
 impl PollCheckpoint {
     pub(super) fn originals(parent: &crate::model::poll_results::AndroidPoll) -> Self {
+        Self::original_labels(
+            parent
+                .options
+                .iter()
+                .map(|o| (o.name.as_str(), o.hash.clone())),
+        )
+    }
+
+    fn original_labels<'a>(labels: impl Iterator<Item = (&'a str, Option<String>)>) -> Self {
         use super::Row;
         use crate::model::poll_results::PollOptionSource;
         use sha2::{Digest, Sha256};
         // Android 2.26.43.72 18c.A00 digests the untrimmed label.
-        let rows = parent
-            .options
-            .iter()
+        let rows = labels
             .enumerate()
-            .map(|(i, o)| Row {
+            .map(|(i, (name, hash))| Row {
                 id: i as i64 + 1,
                 child: None,
                 contributor: None,
-                digest: Some(Sha256::digest(o.name.as_bytes()).into()),
-                name: Some(o.name.clone()),
-                hash: o.hash.clone(),
+                digest: Some(Sha256::digest(name.as_bytes()).into()),
+                name: Some(name.to_owned()),
+                hash,
                 source: PollOptionSource::Original,
                 stanza_id: None,
             })
@@ -32,6 +39,33 @@ impl PollCheckpoint {
             selected: vec![],
             delivered: vec![],
             modes: Default::default(),
+        }
+    }
+
+    pub(super) fn ballot_rows(
+        tx: &ReadTx<'_>,
+        m: &crate::model::message::Message,
+    ) -> Result<Option<Self>> {
+        use super::edit::{Creator, creator_rows};
+        use crate::model::message::MessageContent;
+        match &m.content {
+            MessageContent::Poll { options, .. } => Ok(Some(Self::original_labels(
+                options.iter().map(|name| (name.as_str(), None)),
+            ))),
+            MessageContent::AndroidPoll { poll, .. }
+                if poll.hide_participant_name != Some(true) =>
+            {
+                let checkpoint = if poll.allow_add_option == Some(true) {
+                    let Creator::Known(_, current) = creator_rows(tx, &m.key)? else {
+                        return Ok(None);
+                    };
+                    current.unwrap_or_else(|| Self::originals(poll))
+                } else {
+                    Self::originals(poll)
+                };
+                Ok(checkpoint.matches_originals(poll).then_some(checkpoint))
+            }
+            _ => Ok(None),
         }
     }
 

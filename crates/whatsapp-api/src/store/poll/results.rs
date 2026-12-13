@@ -1,14 +1,11 @@
 //! Android 2.26.43.72 Dpl.A0H and DpU.A09 option progress.
 use super::{
     DirectPollTally, GroupPollTally, PollCheckpoint,
-    edit::{Creator, creator_rows, retained, superseded},
+    edit::{retained, superseded},
 };
 use crate::{
     Result,
-    model::{
-        ids::ChatId,
-        message::{Direction, MessageContent},
-    },
+    model::{ids::ChatId, message::Direction},
     store::{ConsumerId, ReadTx},
     sync::{EventEnvelope, SyncEvent},
 };
@@ -55,25 +52,12 @@ impl PollResults {
         let SyncEvent::NewMessage(m) = &saved.event else {
             return Ok(None);
         };
-        let MessageContent::AndroidPoll { poll, .. } = &m.content else {
-            return Ok(None);
-        };
-        if poll.hide_participant_name == Some(true)
-            || superseded(tx, &ConsumerId::new("poll-results")?, &saved, &m.key)?
-        {
+        if superseded(tx, &ConsumerId::new("poll-results")?, &saved, &m.key)? {
             return Ok(None);
         }
-        let checkpoint = if poll.allow_add_option == Some(true) {
-            let Creator::Known(_, current) = creator_rows(tx, &m.key)? else {
-                return Ok(None);
-            };
-            current.unwrap_or_else(|| PollCheckpoint::originals(poll))
-        } else {
-            PollCheckpoint::originals(poll)
-        };
-        if !checkpoint.matches_originals(poll) {
+        let Some(checkpoint) = PollCheckpoint::ballot_rows(tx, m)? else {
             return Ok(None);
-        }
+        };
         let observed = match &m.key.chat {
             ChatId::Direct(_) => {
                 DirectPollTally::read(tx, &m.key.chat, m.key.direction, &m.key.id)?

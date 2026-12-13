@@ -7,7 +7,7 @@ use crate::{
         ConsumerId, ReadTx,
         poll::{
             PollCheckpoint,
-            edit::{Creator, creator_rows, retained, superseded},
+            edit::{retained, superseded},
         },
     },
     sync::{EventEnvelope, SyncEvent},
@@ -18,6 +18,7 @@ use std::collections::BTreeSet;
 pub struct PollSelection {
     visible: Vec<i64>,
     checked: Vec<i64>,
+    labels: Vec<String>,
     quiz: bool,
     limit: u32,
     end: Option<i64>,
@@ -59,28 +60,25 @@ impl PollSelection {
         let SyncEvent::NewMessage(m) = &saved.event else {
             return Ok(None);
         };
-        let MessageContent::AndroidPoll { poll, .. } = &m.content else {
-            return Ok(None);
+        let (quiz, limit, end) = match &m.content {
+            MessageContent::AndroidPoll { poll, .. } => {
+                (poll.quiz, poll.selectable_count, poll.end_time_ms)
+            }
+            MessageContent::Poll {
+                selectable_count, ..
+            } => (false, *selectable_count, None),
+            _ => return Ok(None),
         };
-        if poll.hide_participant_name == Some(true)
-            || superseded(tx, &ConsumerId::new("poll-selection")?, &saved, &m.key)?
-        {
+        if superseded(tx, &ConsumerId::new("poll-selection")?, &saved, &m.key)? {
             return Ok(None);
         }
         let Some(mut selected) = personal(tx, &m.key)? else {
             return Ok(None);
         };
-        let checkpoint = if poll.allow_add_option == Some(true) {
-            let Creator::Known(_, current) = creator_rows(tx, &m.key)? else {
-                return Ok(None);
-            };
-            current.unwrap_or_else(|| PollCheckpoint::originals(poll))
-        } else {
-            PollCheckpoint::originals(poll)
-        };
-        if !checkpoint.matches_originals(poll) {
+        let Some(checkpoint) = PollCheckpoint::ballot_rows(tx, m)? else {
             return Ok(None);
-        }
+        };
+        let mut ordered = Vec::new();
         let mut labels = BTreeSet::new();
         let mut visible = Vec::new();
         let mut checked = Vec::new();
@@ -92,6 +90,7 @@ impl PollSelection {
                 return Ok(None);
             }
             visible.push(row.id);
+            ordered.push(name.to_owned());
             if selected.remove(name) {
                 checked.push(row.id)
             }
@@ -102,10 +101,65 @@ impl PollSelection {
         Ok(Some(Self {
             visible,
             checked,
-            quiz: poll.quiz,
-            limit: poll.selectable_count,
-            end: poll.end_time_ms,
+            labels: ordered,
+            quiz,
+            limit,
+            end,
         }))
+    }
+
+    /// Build an unsent PollVote from a fresh retained parent and one tap.
+    /// This never submits a vote, handles consent or updates a ballot.
+    pub fn draft(
+        tx: &ReadTx<'_>,
+        expected: &EventEnvelope,
+        id: i64,
+        now_ms: i64,
+        message_status: Option<i32>,
+    ) -> Result<Option<MessageContent>> {
+        let Some(current) = Self::read(tx, expected)? else {
+            return Ok(None);
+        };
+        let SyncEvent::NewMessage(m) = &expected.event else {
+            return Ok(None);
+        };
+        let Some(selected) = current.draft_labels(id, now_ms, message_status) else {
+            return Ok(None);
+        };
+        // F1F.A05 calls F1A.A01 with the creation key and sender.
+        // retained() has already checked the entire supplied event for equality.
+        Ok(Some(MessageContent::PollVote {
+            target: crate::model::message::MessageRef { key: m.key.clone() },
+            selected,
+        }))
+    }
+
+    fn draft_labels(
+        &self,
+        id: i64,
+        now_ms: i64,
+        message_status: Option<i32>,
+    ) -> Option<Vec<String>> {
+        use sha2::{Digest, Sha256};
+        let ids = match self.tap(id, now_ms, message_status) {
+            PollTap::Withdraw => return Some(Vec::new()),
+            PollTap::Propose(ids) => ids,
+            _ => return None,
+        };
+        let names: Vec<_> = self
+            .visible
+            .iter()
+            .zip(&self.labels)
+            .filter(|(id, _)| ids.contains(id))
+            .map(|(_, name)| name.clone())
+            .collect();
+        let hashes: Vec<_> = names
+            .iter()
+            .map(|name| Sha256::digest(name.as_bytes()))
+            .collect();
+        (names.len() == ids.len()
+            && crate::model::poll_results::valid_selection(&hashes, self.limit))
+        .then_some(names)
     }
 
     /// Local option IDs in the same order as the rendered rows.
@@ -155,6 +209,7 @@ fn preview_android_taps() {
     let mut s = PollSelection {
         visible: vec![1, 2, 15, 14],
         checked: vec![14],
+        labels: vec!["A".into(), "B".into(), " C ".into(), "D".into()],
         quiz: false,
         limit: 1,
         end: Some(10),
@@ -169,6 +224,10 @@ fn preview_android_taps() {
     s.checked = vec![1, 14];
     s.limit = 2;
     assert_eq!(s.tap(15, 9, None), Propose(vec![1, 15, 14]));
+    assert!(s.draft_labels(15, 9, None).is_none());
+    assert_eq!(s.draft_labels(14, 9, None).unwrap(), ["A"]);
+    s.limit = 0;
+    assert_eq!(s.draft_labels(15, 9, None).unwrap(), ["A", " C ", "D"]);
     assert_eq!(s.tap(14, 9, None), Propose(vec![1]));
     assert_eq!(s.checked(), [1, 14]);
     s.quiz = true;

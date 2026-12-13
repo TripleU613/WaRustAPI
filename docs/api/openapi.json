@@ -1925,11 +1925,18 @@
       "description": "Project the GroupTerms continuation using the captured recheck flag and current PollNoticeContext. Returns Introduction or Callback, or None for other steps. Does not mutate notice state or submit a vote."
     },
     {
+      "symbol": "whatsapp_api::store::poll::PollSelection::draft",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Build an unsent PollVote from a retained plain or extended poll, local option id, now_ms and optional message_status. Preserves the parent key and exact selected labels. Empty selection withdraws. Returns None for stale, ambiguous, disabled or invalid selections. No notice handling, mutation, scheduling or dispatch."
+    },
+    {
       "symbol": "whatsapp_api::store::poll::PollSelection::read",
       "x-cli": null,
       "x-transport": ["library"],
       "x-live": false,
-      "description": "Load ordered visible choices and the resolved personal ballot from a retained Android poll. None for stale, unsupported or ambiguous data."
+      "description": "Load ordered visible choices and the resolved personal ballot from a retained plain or extended Android poll. None for stale, unsupported or ambiguous data."
     },
     {
       "symbol": "whatsapp_api::store::poll::PollSelection::visible",
@@ -1992,7 +1999,7 @@
       "x-cli": null,
       "x-transport": ["library"],
       "x-live": false,
-      "description": "Read a retained direct or incoming group poll and personal quiz feedback together. Returns ordered rows with id, votes, progress and optional feedback. Missing results or ambiguous quiz feedback returns None."
+      "description": "Read a retained plain or extended direct or incoming group poll and personal quiz feedback together. Returns ordered rows with id, votes, progress and optional feedback. Missing results or ambiguous quiz feedback returns None."
     },
     {
       "symbol": "whatsapp_api::store::poll::PollDisplayRow::bind",
@@ -2006,7 +2013,7 @@
       "x-cli": null,
       "x-transport": ["library"],
       "x-live": false,
-      "description": "Read a retained Android poll and its observed direct or incoming group ballots in one transaction. Returns voters and ordered rows with local id, votes and progress relative to the largest count. None for unavailable, stale, ambiguous or unsupported data."
+      "description": "Read a retained plain or extended Android poll and its observed direct or incoming group ballots in one transaction. Returns voters and ordered rows with local id, votes and progress relative to the largest count. None for unavailable, stale, ambiguous or unsupported data."
     },
     {
       "symbol": "whatsapp_api::store::poll::PollControls::read",

@@ -355,3 +355,30 @@ the resulting vote.
 **Unknown.** Live cache contents, feature settings, notice availability,
 dialog completion and server acceptance remain unverified. These functions
 do not display dialogs, persist consent or transmit anything.
+
+## Unsent vote drafts
+
+**Confirmed, Android 2.26.43.72.** [F1F.A05](apk/2.26.43.72-poll-selection/apply.txt)
+builds the association from the poll and its key. [F1A.A01](apk/2.26.43.72-poll-draft/target.txt)
+also reads the parent sender. F1F takes two clock samples around the
+parent timestamp argument and constructs [DwT](apk/2.26.43.72-poll-draft/vote.txt).
+The overload with three trailing longs sets type 0x43 and copies selected
+row IDs into A06. [EvB.A02](apk/2.26.43.72-poll-draft/schedule.txt)
+schedules work after construction.
+
+**Inferred Rust mapping.** PollSelection::draft rereads the exact saved
+creation and personal ballot in one transaction. It preserves the full
+parent key and translates the ordered row IDs into exact labels for the
+existing MessageContent::PollVote type. An empty list withdraws a vote.
+The draft and transport share the [Exp.A02 bounds](apk/2.26.43.72-poll-choice-lookup/vote-limit.txt)
+on count, configured limit and distinct SHA-256 values. An over-limit
+tap can therefore preview a candidate but yields no draft.
+
+Plain MessageContent::Poll creations use the original one-based IDs.
+Extended AndroidPoll creations also resolve accepted additions in loader
+order. The two formats share ballot rows for selection, totals and display.
+A draft does not update the saved vote or reserve an outgoing message.
+
+**Unknown.** A draft does not prove eligibility to send, notice acceptance,
+clock equivalence, transport support for that poll format or delivery.
+Android clock sampling and scheduling are outside this read-only operation.

@@ -1,0 +1,46 @@
+{
+  "clock": {
+    "class": "LX/F1F;",
+    "file": "clock.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A00",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/store/poll/ballots/selection.rs"
+    ]
+  },
+  "schedule": {
+    "class": "LX/EvB;",
+    "file": "schedule.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A02",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/store/poll/ballots/selection.rs"
+    ]
+  },
+  "target": {
+    "class": "LX/F1A;",
+    "file": "target.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A01",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/store/poll/ballots/selection.rs"
+    ]
+  },
+  "vote": {
+    "class": "LX/DwT;",
+    "file": "vote.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "<init>",
+    "methods": 3,
+    "rust_files": [
+      "crates/whatsapp-api/src/store/poll/ballots/selection.rs"
+    ]
+  }
+}

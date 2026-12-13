@@ -1,0 +1,46 @@
+# APK-derived structural disassembly: LX/DwT;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method <init>(VJLLLJJ) flags=0x10001 registers=12
+  # full signature: LX/DwT;-><init>(JLX/1dW;LX/F1A;Ljava/util/List;JJ)V
+  0000..0002 op=12 const/4 v1, #0x0
+  0002..0006 op=13 const/16 v0, #0x43
+  0006..000c op=70 invoke-direct {v2, v5, v0, v3, v4}, LX/1eq;-><init>(LX/1dW;IJ)V
+  000c..0010 op=5b iput-object v6, v2, LX/1eq;->A05:LX/F1A;
+  0010..0014 op=5b iput-object v1, v2, LX/1eq;->A04:LX/F1A;
+  0014..0018 op=5a iput-wide v8, v2, LX/1eq;->A02:J
+  0018..001e op=71 invoke-static {}, LX/1Xl;->A18()Ljava/util/ArrayList;
+  001e..0020 op=0c move-result-object v0
+  0020..0024 op=5b iput-object v0, v2, LX/DwT;->A06:Ljava/util/List;
+  0024..0028 op=5b iput-object v7, v2, LX/DwT;->A01:Ljava/util/List;
+  0028..002c op=5a iput-wide v10, v2, LX/DwT;->A00:J
+  002c..002e op=0e return-void
+.end method
+
+.method <init>(VLJ) flags=0x10001 registers=5
+  # full signature: LX/DwT;-><init>(LX/1dW;J)V
+  0000..0004 op=13 const/16 v0, #0x43
+  0004..000a op=70 invoke-direct {v1, v2, v0, v3, v4}, LX/1eq;-><init>(LX/1dW;IJ)V
+  000a..0010 op=71 invoke-static {}, LX/1Xl;->A18()Ljava/util/ArrayList;
+  0010..0012 op=0c move-result-object v0
+  0012..0016 op=5b iput-object v0, v1, LX/DwT;->A06:Ljava/util/List;
+  0016..0018 op=0e return-void
+.end method
+
+.method <init>(VLLLJJJ) flags=0x10001 registers=12
+  # full signature: LX/DwT;-><init>(LX/1dW;LX/F1A;Ljava/util/List;JJJ)V
+  0000..0002 op=12 const/4 v1, #0x0
+  0002..0006 op=13 const/16 v0, #0x43
+  0006..000c op=70 invoke-direct {v2, v3, v0, v6, v7}, LX/1eq;-><init>(LX/1dW;IJ)V
+  000c..0010 op=5b iput-object v4, v2, LX/1eq;->A05:LX/F1A;
+  0010..0014 op=5b iput-object v1, v2, LX/1eq;->A04:LX/F1A;
+  0014..0018 op=5a iput-wide v8, v2, LX/1eq;->A02:J
+  0018..001e op=71 invoke-static {}, LX/1Xl;->A18()Ljava/util/ArrayList;
+  001e..0020 op=0c move-result-object v0
+  0020..0024 op=5b iput-object v0, v2, LX/DwT;->A06:Ljava/util/List;
+  0024..002a op=6e invoke-virtual {v0, v5}, Ljava/util/AbstractCollection;->addAll(Ljava/util/Collection;)Z
+  002a..002e op=5a iput-wide v10, v2, LX/DwT;->A00:J
+  002e..0030 op=0e return-void
+.end method

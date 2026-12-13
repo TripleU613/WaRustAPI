@@ -300,11 +300,55 @@ mod tests {
                 )
             })
             .unwrap();
+            use crate::store::poll::{PollDisplayRow, PollSelection};
+            let SyncEvent::NewMessage(mut plain) = saved.event.clone() else {
+                panic!()
+            };
+            plain.key.id = MessageId::new("PLAIN").unwrap();
+            plain.content = MessageContent::Poll {
+                name: "Q".into(),
+                options: vec!["A".into(), " B ".into()],
+                selectable_count: 1,
+            };
+            let target_key = plain.key.clone();
+            let header = db.append_event(SyncEvent::NewMessage(plain)).unwrap();
+            let draft = |id| {
+                db.read(|tx| PollSelection::draft(tx, &header, id, 123, None))
+                    .unwrap()
+            };
+            let Some(MessageContent::PollVote { target, selected }) = draft(2) else {
+                panic!()
+            };
+            assert_eq!(target.key, target_key);
+            assert_eq!(selected, [" B "]);
+            assert!(draft(3).is_none());
+            let selected = vec![" B ".to_string()];
+            db.write(|tx| {
+                if group {
+                    GroupPollTally::apply(tx, &target_key, &ContactId::from_jid(&me)?, 1, &selected)
+                } else {
+                    DirectPollTally::apply(tx, &target_key, true, 1, &selected)
+                }
+            })
+            .unwrap();
+            let Some(MessageContent::PollVote { selected, .. }) = draft(2) else {
+                panic!()
+            };
+            assert!(selected.is_empty());
+            let rows = db
+                .read(|tx| PollDisplayRow::read(tx, &header))
+                .unwrap()
+                .unwrap();
+            assert_eq!(rows[1].votes, Some(1));
+            assert!(rows[1].feedback.is_none());
+            db.append_event(SyncEvent::MessageDeleted(target_key))
+                .unwrap();
+            assert!(draft(1).is_none());
             vote(&db, false, 99, Some("B"));
             vote(&db, true, 0, Some("B"));
             assert_eq!(read(&db).unwrap().choices, [Hidden; 3]);
             let display = |db: &ProtocolStore| {
-                db.read(|tx| crate::store::poll::PollDisplayRow::read(tx, &saved))
+                db.read(|tx| PollDisplayRow::read(tx, &saved))
                     .unwrap()
                     .unwrap()
             };
@@ -315,7 +359,7 @@ mod tests {
             drop(db);
             let db = open();
             let selection = db
-                .read(|tx| crate::store::poll::PollSelection::read(tx, &saved))
+                .read(|tx| PollSelection::read(tx, &saved))
                 .unwrap()
                 .unwrap();
             assert_eq!(selection.checked(), [1]);

@@ -137,3 +137,13 @@ impl std::fmt::Debug for PollAddition {
         f.write_str("PollAddition([redacted])")
     }
 }
+
+// Android 2.26.43.72 Exp.A02 0004..00a6 checks the list before lookup.
+// Rust already has the decoded SHA-256 bytes. Empty lists withdraw a ballot.
+pub(crate) fn valid_selection<T: AsRef<[u8]>>(hashes: &[T], limit: u32) -> bool {
+    hashes.len() <= 12
+        && (limit == 0 || hashes.len() <= limit as usize)
+        && hashes.iter().enumerate().all(|(i, h)| {
+            h.as_ref().len() == 32 && !hashes[..i].iter().any(|prev| prev.as_ref() == h.as_ref())
+        })
+}
