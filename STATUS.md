@@ -1,3 +1,5 @@
+**Status channel counters (2026-12-13, offline).** [Cached newsletter data](docs/protocol/status.md#channel-cache-inputs) now supplies five optional counters for channel stories. The supplied privacy setting and property 30057 can remove personalized keys. Live cache production and model scores remain open.
+
 **Status chat lists (2026-12-13, offline).** [Frequent and recent positions, pinned chats and allow-list membership](docs/protocol/status.md#chat-list-positions) now follow separate group and direct lists. Resolved local keys are required. Final scores remain open.
 
 **Contact ranks (2026-12-13, offline).** The status reader [projects supplied contact ranks](docs/protocol/status.md#contact-rank-inputs) with independent feature settings. Rank generation and device ordering remain unverified.

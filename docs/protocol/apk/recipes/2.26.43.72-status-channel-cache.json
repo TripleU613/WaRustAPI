@@ -1,0 +1,89 @@
+{
+  "apk_sha256": "887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e",
+  "include_exception_tables": true,
+  "include_register_flow": true,
+  "include_method_signatures": true,
+  "targets": {
+    "empty": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/status_ranking/channels.rs"
+      ],
+      "anchors": [],
+      "method": "A0K",
+      "class": "LX/05p;",
+      "method_shorty": "L"
+    },
+    "is_empty": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/status_ranking/channels.rs"
+      ],
+      "anchors": [],
+      "method": "isEmpty",
+      "class": "LX/05q;",
+      "method_shorty": "Z"
+    },
+    "member": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/status_ranking/channels.rs"
+      ],
+      "anchors": [],
+      "method": "A1W",
+      "class": "LX/07Z;",
+      "method_shorty": "ZLL"
+    },
+    "copy": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/status_ranking/channels.rs"
+      ],
+      "anchors": [],
+      "method": "A1M",
+      "class": "LX/2LE;",
+      "method_shorty": "VLL"
+    },
+    "validate": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/status_ranking/channels.rs"
+      ],
+      "anchors": [],
+      "method": "A02",
+      "class": "LX/1cQ;",
+      "method_shorty": "LL"
+    },
+    "address": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/status_ranking/channels.rs"
+      ],
+      "anchors": [],
+      "method": "A01",
+      "class": "LX/1cQ;",
+      "method_shorty": "LL"
+    },
+    "privacy": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/status_ranking/channels.rs"
+      ],
+      "anchors": [],
+      "method": "A1B",
+      "class": "LX/09S;",
+      "method_shorty": "Z"
+    },
+    "parse": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/status_ranking/channels.rs"
+      ],
+      "anchors": [],
+      "method": "A07",
+      "class": "LX/Hfj;",
+      "method_shorty": "LLL"
+    },
+    "record": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/status_ranking/channels.rs"
+      ],
+      "anchors": [],
+      "method": "<init>",
+      "class": "LX/HKm;",
+      "method_shorty": "VLLLLL"
+    }
+  }
+}

@@ -24033,6 +24033,26 @@
                         "type": "object",
                         "additionalProperties": false,
                         "properties": {
+                          "channels": {
+                            "type": "object",
+                            "additionalProperties": false,
+                            "required": ["keys","privacy_channels_recommendation_opt_out"],
+                            "properties": {
+                              "keys": {
+                                "type": "array",
+                                "description": "Unique local key and plain newsletter address pairs. Addresses never appear in the result.",
+                                "items": {"type":"array","minItems":2,"maxItems":2,"prefixItems":[{"type":"integer","format":"int64"},{"type":"string","pattern":"^.+@newsletter$"}]}
+                              },
+                              "privacy_channels_recommendation_opt_out": {
+                                "type": "boolean",
+                                "description": "With property 30057 omit personalized numeric features for channel stories."
+                              },
+                              "newsletter_ranking_features": {
+                                "type": ["string","null"],
+                                "description": "Cached Android JSON array string. Use jid and optional channelNumGuestOpens28d, channelNumFollow1d, userFollowNum1d, channelNumGuestOpens7d and channelNumFollowerOpens7d. Invalid counters discard the cache."
+                              }
+                            }
+                          },
                           "chat_lists": {
                             "type": "object",
                             "additionalProperties": false,
@@ -24564,6 +24584,11 @@
                           "groups_recents_number": {"type":"integer","minimum":1},
                           "groups_is_pinned": {"type":"integer","enum":[0,1]},
                           "groups_pinned_number": {"type":"integer","minimum":1},
+                          "wach_channel_num_guest_opens_28d": {"type":"integer","format":"int32","description":"Type 2 only. Requires property 25155 and personalized inputs."},
+                          "wach_channel_num_follow_1d": {"type":"integer","format":"int32","description":"Type 2 only. Requires property 25155 and personalized inputs."},
+                          "wach_user_follow_num_1d": {"type":"integer","format":"int32","description":"Type 2 only. Requires property 25155 and personalized inputs."},
+                          "wach_channel_num_guest_opens_7d": {"type":"integer","format":"int32","description":"Type 2 only. Requires property 25155 and personalized inputs."},
+                          "wach_channel_num_follower_opens_7d": {"type":"integer","format":"int32","description":"Type 2 only. Requires property 25155 and personalized inputs."},
                           "mutual_contact_rank": {"type":"number","format":"float","description":"Property 27345 and personalization required."},
                           "profile_pic_rank": {"type":"number","format":"float","description":"Property 27346 required."},
                           "is_favorite": {"type":"integer","enum":[0,1]},

@@ -1,0 +1,19 @@
+# APK-derived structural disassembly: LX/Hfj;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A07(LLL) flags=0x19 registers=3
+  # full signature: LX/Hfj;->A07(Ljava/lang/String;Lorg/json/JSONObject;)Ljava/lang/Integer;
+  0000..0006 op=6e invoke-virtual {v2, v1}, Lorg/json/JSONObject;->has(Ljava/lang/String;)Z
+  0006..0008 op=0a move-result v0
+  0008..000c op=38 if-eqz v0, +0xb
+  000c..0012 op=6e invoke-virtual {v2, v1}, Lorg/json/JSONObject;->getInt(Ljava/lang/String;)I
+  0012..0014 op=0a move-result v0
+  0014..001a op=71 invoke-static {v0}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+  001a..001c op=0c move-result-object v0
+  001c..001e op=11 return-object v0
+  001e..0020 op=12 const/4 v0, #0x0
+  0020..0022 op=11 return-object v0
+  # exception table: 0 try range(s)
+.end method

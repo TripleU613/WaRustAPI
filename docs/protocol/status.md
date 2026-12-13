@@ -1352,3 +1352,40 @@ Omitting the snapshot or the matching story leaves these features absent.
 **Unknown.** The reader takes already resolved local collections. It does
 not load device contacts or infer identity mappings. The on-device ranking
 of a given snapshot remains unverified.
+
+## Channel cache inputs
+
+**Confirmed in Android 2.26.43.72.** [Hfj.A0A](apk/2.26.43.72-status-cache-read/read.txt)
+075e–0944 checks property 25155 and the requested 1cO addresses before
+reading `newsletter_ranking_features`. Each array item must be an object.
+[1cQ.A02](apk/2.26.43.72-status-channel-cache/validate.txt) skips invalid
+addresses before reading counts. For a valid channel,
+[Hfj.A07](apk/2.26.43.72-status-channel-cache/parse.txt) checks presence
+before calling getInt. Each [HKm object](apk/2.26.43.72-status-channel-cache/record.txt)
+replaces any earlier entry with that address. The method filters the completed
+map for requested keys. The exception handlers at 090a and 0920 substitute
+an [empty map](apk/2.26.43.72-status-channel-cache/empty.txt).
+
+[IDr.invoke](apk/2.26.43.72-status-activity/bind.txt) 019c–0218 binds the
+record only for HWg type 2. When [09S.A1B](apk/2.26.43.72-status-channel-cache/privacy.txt)
+reports an opt-out and property 30057 is enabled, Hdu.A0S suppresses
+personalized features. [Hdu.A05](apk/2.26.43.72-status-rates/assemble.txt)
+057c–05ea reads HKm fields A02, A00, A04, A03 and A01 in constructor order.
+
+**Local implementation.** Supply `activity.stories.channels` with unique
+`keys` pairs such as `[[1,"100@newsletter"]]`, the resolved boolean
+`privacy_channels_recommendation_opt_out` and an optional JSON string
+`newsletter_ranking_features`. A synthetic decoded array looks like this.
+
+```json
+[{"jid":"100@newsletter","channelNumGuestOpens28d":42,"channelNumFollow1d":3,"userFollowNum1d":0,"channelNumGuestOpens7d":1,"channelNumFollowerOpens7d":4}]
+```
+
+The reader accepts standard JSON and plain local newsletter addresses.
+It follows Android [JSONObject.getInt](https://android.googlesource.com/platform/libcore/+/refs/heads/main/json/src/main/java/org/json/JSONObject.java)
+and [JSON.toInteger](https://android.googlesource.com/platform/libcore/+/refs/heads/main/json/src/main/java/org/json/JSON.java)
+for ordinary integer, floating-point and decimal-string inputs. A supplied
+global personalization exclusion remains effective for every row.
+**Unknown.** Android's permissive JSON syntax, unusual numeric literals and
+address normalization outside this subset have no equivalence test. No
+live channel fetch or model evaluation is performed.

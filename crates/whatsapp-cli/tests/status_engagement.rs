@@ -937,3 +937,67 @@ fn chat_list_positions_use_filtered_order_and_type_specific_totals() {
         assert!(!run(&data.to_string(), "status-cache-read").status.success());
     }
 }
+
+#[test]
+fn channel_counts_follow_the_cached_android_object_and_opt_out() {
+    let mut data = serde_json::json!({
+        "source":{"input":{"today":100,"day":90,"week":30,"thirty_days":1,"users":[1,2,1],"signals":[],"rows":[]}},
+        "blobs":[],"feature_selection":{"omit_personalised":false,"enabled_properties":[25155,30057]},
+        "activity":{"now_ms":0,"clamp_elapsed":false,"favorites_ready":true,"favorites":[1,2],
+        "stories":{"elapsed_realtime_ms":0,"primary_offset_ms":0,"secondary_offset_ms":0,"wall_offset_ms":0,
+        "channels":{"keys":[[1,"100@newsletter"],[2,"200@newsletter"]],"privacy_channels_recommendation_opt_out":false,
+        "newsletter_ranking_features":serde_json::json!([
+            {"jid":"100@newsletter","channelNumFollow1d":55},
+            {"jid":"100@newsletter","channelNumGuestOpens28d":42,"channelNumFollow1d":"3.7","userFollowNum1d":0,"channelNumGuestOpens7d":4294967297_i64,"channelNumFollowerOpens7d":4},
+            {"jid":"200@newsletter","channelNumFollow1d":42},
+            {"jid":"invalid","channelNumFollow1d":null}
+        ]).to_string()},
+        "rows":[[1,{"latest_ms":1,"posts_no":1,"total_stories":2,"is_group":false,"status_type":2}],
+        [2,{"latest_ms":1,"posts_no":1,"total_stories":2,"is_group":false,"status_type":0}]]}}
+    });
+    let read = |request: &serde_json::Value| {
+        let out = run(&request.to_string(), "status-cache-read");
+        assert!(
+            out.status.success(),
+            "{}",
+            String::from_utf8_lossy(&out.stderr)
+        );
+        assert!(!String::from_utf8_lossy(&out.stdout).contains("@newsletter"));
+        serde_json::from_slice::<Vec<serde_json::Value>>(&out.stdout)
+            .unwrap()
+            .into_iter()
+            .map(|mut row| row["numeric_features"].take())
+            .collect::<Vec<_>>()
+    };
+    let rows = read(&data);
+    assert_eq!(rows[0], rows[2]);
+    for (k, v) in [
+        ("wach_channel_num_guest_opens_28d", 42),
+        ("wach_channel_num_follow_1d", 3),
+        ("wach_user_follow_num_1d", 0),
+        ("wach_channel_num_guest_opens_7d", 1),
+        ("wach_channel_num_follower_opens_7d", 4),
+    ] {
+        assert_eq!(rows[0][k], v, "{k}");
+    }
+    assert!(rows[1].get("wach_channel_num_follow_1d").is_none());
+    data["activity"]["stories"]["channels"]["privacy_channels_recommendation_opt_out"] =
+        true.into();
+    let hidden = read(&data);
+    assert!(hidden[0].get("wach_channel_num_follow_1d").is_none());
+    assert!(hidden[0].get("is_favorite").is_none());
+    assert_eq!(hidden[1]["is_favorite"], 1);
+    data["feature_selection"]["enabled_properties"] = serde_json::json!([25155]);
+    assert_eq!(read(&data)[0]["wach_channel_num_follow_1d"], 3);
+    data["feature_selection"]["enabled_properties"] = serde_json::json!([]);
+    assert!(read(&data)[0].get("wach_channel_num_follow_1d").is_none());
+    data["feature_selection"]["enabled_properties"] = serde_json::json!([25155]);
+    for raw in [
+        "[",
+        r#"[{"jid":"100@newsletter","channelNumFollow1d":1},{"jid":"300@newsletter","userFollowNum1d":null}]"#,
+        r#"[{"jid":"100@newsletter","channelNumFollow1d":1},5]"#,
+    ] {
+        data["activity"]["stories"]["channels"]["newsletter_ranking_features"] = raw.into();
+        assert!(read(&data)[0].get("wach_channel_num_follow_1d").is_none());
+    }
+}

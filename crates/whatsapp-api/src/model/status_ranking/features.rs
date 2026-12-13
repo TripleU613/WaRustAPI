@@ -217,6 +217,10 @@ fn definition(key: &str) -> Option<(Option<i32>, bool)> {
     }
 }
 
+pub(super) fn personalised(key: &str) -> bool {
+    definition(key).is_some_and(|(_, personalised)| personalised)
+}
+
 /// Pre-indexed rank records from the HMo.A0A snapshot used by IDr.invoke.
 #[derive(Default, Deserialize)]
 #[serde(try_from = "Vec<(i64,Vec<(RankKind,f32)>)>")]
@@ -358,6 +362,12 @@ impl Activity {
             if let Some(lists) = &stories.chat_lists {
                 lists.insert(&mut map, selection, user, story.status_type);
             }
+            // IDr.invoke 019c binds HKm only for type 2.
+            if story.status_type == 2
+                && let Some(channels) = &stories.channels
+            {
+                channels.insert(&mut map, selection, user);
+            }
         }
         map
     }
@@ -383,6 +393,8 @@ pub struct Story {
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct Stories {
+    /// Optional newsletter cache and resolved channel settings.
+    pub channels: Option<super::channels::Channels>,
     /// Optional resolved chat list inputs, indexed once per snapshot.
     pub chat_lists: Option<super::lists::ChatLists>,
     /// Android elapsedRealtime().
