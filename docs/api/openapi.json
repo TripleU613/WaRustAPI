@@ -6432,6 +6432,82 @@
         "x-live": false,
         "description": "Private sender claims, including optional wire duration. Explicit unknown outcome and type values fall back to Connected and Regular. No local call is initiated or verified."
       },
+      "ChannelInvitationContent": {
+        "type": "object",
+        "required": [
+          "ChannelInvitation"
+        ],
+        "properties": {
+          "ChannelInvitation": {
+            "type": "object",
+            "required": [
+              "invite",
+              "quoted"
+            ],
+            "properties": {
+              "invite": {
+                "type": "object",
+                "required": [
+                  "channel",
+                  "name",
+                  "caption",
+                  "admin_expiration_ms",
+                  "thumbnail"
+                ],
+                "properties": {
+                  "channel": {
+                    "type": "string"
+                  },
+                  "name": {
+                    "type": "string",
+                    "maxLength": 100
+                  },
+                  "caption": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 65536
+                  },
+                  "admin_expiration_ms": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ],
+                    "format": "int64",
+                    "description": "Admin expiration in milliseconds, including zero. Null for follower invitations."
+                  },
+                  "thumbnail": {
+                    "type": [
+                      "array",
+                      "null"
+                    ],
+                    "maxItems": 65536,
+                    "items": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 255
+                    }
+                  }
+                },
+                "additionalProperties": false
+              },
+              "quoted": {
+                "type": [
+                  "object",
+                  "null"
+                ]
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "additionalProperties": false,
+        "x-cli": "events",
+        "x-transport": "Android incoming channel invitation",
+        "x-live": false,
+        "description": "Private admin or V2 follower invitation. Receipt leaves channel membership unchanged."
+      },
       "LocationRequestContent": {
         "oneOf": [
           {
@@ -11678,6 +11754,9 @@
         },
         "x-call-log-content": {
           "$ref": "#/components/schemas/CallLogContent"
+        },
+        "x-channel-invitation-content": {
+          "$ref": "#/components/schemas/ChannelInvitationContent"
         },
         "x-location-request-content": {
           "$ref": "#/components/schemas/LocationRequestContent"

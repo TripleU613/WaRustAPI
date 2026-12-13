@@ -255,6 +255,13 @@ pub enum MessageContent {
         /// Optional parent reference.
         quoted: Option<MessageRef>,
     },
+    /// An invitation to administer or follow a channel.
+    ChannelInvitation {
+        /// Private sender claims. Receipt never changes membership.
+        invite: Box<ChannelInvitation>,
+        /// Optional quoted message.
+        quoted: Option<MessageRef>,
+    },
     /// Inert invitation. Receipt does not change membership.
     GroupInvitation {
         /// Private invite details.
@@ -439,6 +446,26 @@ impl TryFrom<Bytes> for LocationThumbnail {
         } else {
             Err("unsupported location thumbnail")
         }
+    }
+}
+
+/// Private Android channel invitation metadata.
+#[derive(Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct ChannelInvitation {
+    /// Channel address.
+    pub channel: String,
+    /// Display name, truncated to Android's code point limit.
+    pub name: String,
+    /// An admin invitation can omit the caption.
+    pub caption: Option<String>,
+    /// Present only for admin invitations, in milliseconds.
+    pub admin_expiration_ms: Option<i64>,
+    /// Optional bounded preview.
+    pub thumbnail: Option<LocationThumbnail>,
+}
+impl std::fmt::Debug for ChannelInvitation {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str("ChannelInvitation([redacted])")
     }
 }
 

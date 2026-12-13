@@ -207,6 +207,10 @@ fn validate(req: &SendRequest, limits: &Limits) -> Result<()> {
         MessageContent::KeepInChat { target, .. } => {
             crate::transport::chat_settings::validate_keep(req.chat.jid(), target)
         }
+        MessageContent::ChannelInvitation { .. } => Err(Error::invalid(
+            "content",
+            "channel invitations are receive-only",
+        )),
         MessageContent::GroupInvitation { .. } | MessageContent::Album { .. } => Err(
             Error::invalid("content", "group invitations and albums are receive-only"),
         ),

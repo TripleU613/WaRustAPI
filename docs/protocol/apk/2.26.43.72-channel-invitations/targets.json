@@ -1,0 +1,72 @@
+{
+  "channel-invite-1cq-a01-channel": {
+    "class": "LX/1cQ;",
+    "file": "1cQ-A01-channel.txt",
+    "method_filter": "A01",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/channel.rs",
+      "crates/whatsapp-api/src/model/message.rs"
+    ]
+  },
+  "channel-invite-1cq-a02-channel": {
+    "class": "LX/1cQ;",
+    "file": "1cQ-A02-channel.txt",
+    "method_filter": "A02",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/channel.rs",
+      "crates/whatsapp-api/src/model/message.rs"
+    ]
+  },
+  "channel-invite-dfq-dynamicmethod": {
+    "class": "LX/DfQ;",
+    "file": "DfQ-dynamicMethod.txt",
+    "method_filter": "dynamicMethod",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/channel.rs",
+      "crates/whatsapp-api/src/model/message.rs"
+    ]
+  },
+  "channel-invite-dg2-dynamicmethod": {
+    "class": "LX/Dg2;",
+    "file": "Dg2-dynamicMethod.txt",
+    "method_filter": "dynamicMethod",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/channel.rs",
+      "crates/whatsapp-api/src/model/message.rs"
+    ]
+  },
+  "channel-invite-fpa-cr7": {
+    "class": "LX/FPa;",
+    "file": "FPa-CR7.txt",
+    "method_filter": "CR7",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/channel.rs",
+      "crates/whatsapp-api/src/model/message.rs"
+    ]
+  },
+  "channel-invite-fpc-cr7": {
+    "class": "LX/FPc;",
+    "file": "FPc-CR7.txt",
+    "method_filter": "CR7",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/channel.rs",
+      "crates/whatsapp-api/src/model/message.rs"
+    ]
+  },
+  "channel-invite-stringutils-a0f-channel": {
+    "class": "Lcom/whatsapp/infra/core/util/string/StringUtils;",
+    "file": "StringUtils-A0F-channel.txt",
+    "method_filter": "A0F",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/channel.rs",
+      "crates/whatsapp-api/src/model/message.rs"
+    ]
+  }
+}

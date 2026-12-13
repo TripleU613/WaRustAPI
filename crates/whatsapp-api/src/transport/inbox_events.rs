@@ -20,6 +20,7 @@ mod album;
 mod buttons;
 mod calendar;
 mod call_log;
+mod channel;
 mod collections;
 mod contact_cards;
 mod interactive;
@@ -698,6 +699,12 @@ fn project(
         }
         if fields.contains(&86) {
             let Some(content) = sticker_pack::decode(key, node, payload, &fields, own) else {
+                return unsupported();
+            };
+            return event_with_content(key, node, payload, Some(content), own);
+        }
+        if fields.contains(&78) || fields.contains(&113) {
+            let Some(content) = channel::decode(key, node, payload, &fields, own) else {
                 return unsupported();
             };
             return event_with_content(key, node, payload, Some(content), own);

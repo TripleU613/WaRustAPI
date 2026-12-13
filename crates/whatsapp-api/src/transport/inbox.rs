@@ -6693,6 +6693,16 @@ mod tests {
                 b"\xaa\x04\x06\x08\x00\x10\x01\x20\x00",
                 Some("call_log"),
             ),
+            (
+                "CHANNEL-ADMIN",
+                b"\xf2\x04\x10\x0a\x0c1@newsletter\x28\x09",
+                Some("admin"),
+            ),
+            (
+                "CHANNEL-FOLLOW",
+                b"\x8a\x07\x0e\x0a\x0c1@newsletter",
+                Some("follower"),
+            ),
             ("ASK-PHONE", b"\xb2\x03\x00", Some("phone_request")),
             ("ASK-MAP", b"\xc2\x08\x00", Some("request")),
             (
@@ -6914,6 +6924,20 @@ mod tests {
                 MessageContent::CallLog(log) => {
                     assert_eq!(kind, "call_log");
                     assert_eq!(log.outcome, crate::model::call_log::CallOutcome::Missed);
+                }
+                MessageContent::ChannelInvitation {
+                    invite,
+                    quoted: None,
+                } => {
+                    assert_eq!(invite.channel, "1@newsletter");
+                    assert_eq!(
+                        invite.admin_expiration_ms,
+                        match kind {
+                            "admin" => Some(9000),
+                            "follower" => None,
+                            _ => panic!(),
+                        }
+                    );
                 }
                 MessageContent::PhoneNumberRequest { quoted: None } => {
                     assert_eq!(kind, "phone_request")

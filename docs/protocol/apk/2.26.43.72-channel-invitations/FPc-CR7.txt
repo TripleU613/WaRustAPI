@@ -1,0 +1,66 @@
+# class: LX/FPc;
+# extends: Ljava/lang/Object;
+
+.method public CR7(LL)  # .registers 8
+    # full signature: LX/FPc;->CR7(LX/F2D;)LX/18U;
+    0000..0002  const/4  v5, #0x0
+    0002..0008  invoke-static  {v7, v5}, LX/00l;->A09(Ljava/lang/Object;I)V
+    0008..000c  iget-object  v2, v7, LX/F2D;->A0G:LX/DiW;
+    000c..0010  iget  v1, v2, LX/DiW;->bitField1_:I
+    0010..0014  const/high16  v0, #0x80000000
+    0014..0016  and-int/2addr  v1, v0
+    0016..001a  if-eqz  v1, +0x66
+    001a..001e  iget-object  v2, v2, LX/DiW;->newsletterAdminInviteMessage_:LX/Dg2;
+    001e..0022  if-nez  v2, +0x4
+    0022..0026  sget-object  v2, LX/Dg2;->DEFAULT_INSTANCE:LX/Dg2;
+    0026..002a  iget-object  v4, v7, LX/F2D;->A0A:LX/1dW;
+    002a..002e  iget-wide  v0, v7, LX/F2D;->A05:J
+    002e..0032  new-instance  v3, LX/7M2;
+    0032..0038  invoke-direct  {v3, v4, v0, v1}, LX/7M2;-><init>(LX/1dW;J)V
+    0038..003c  sget-object  v1, LX/1cO;->A03:LX/1cQ;
+    003c..0040  iget-object  v0, v2, LX/Dg2;->newsletterJid_:Ljava/lang/String;
+    0040..0046  invoke-virtual  {v1, v0}, LX/1cQ;->A02(Ljava/lang/String;)LX/1cO;
+    0046..0048  move-result-object  v0
+    0048..004c  if-eqz  v0, +0x46
+    004c..0050  iput-object  v0, v3, LX/7M2;->A01:LX/1cO;
+    0050..0054  iget-object  v1, v2, LX/Dg2;->newsletterName_:Ljava/lang/String;
+    0054..0058  const/16  v0, #0x64
+    0058..005e  invoke-static  {v1, v0}, Lcom/whatsapp/infra/core/util/string/StringUtils;->A0F(Ljava/lang/String;I)Ljava/lang/String;
+    005e..0060  move-result-object  v0
+    0060..0064  iput-object  v0, v3, LX/7M2;->A03:Ljava/lang/String;
+    0064..0068  iget-wide  v4, v2, LX/Dg2;->inviteExpiration_:J
+    0068..006c  const-wide/16  v0, #0x3e8
+    006c..006e  mul-long/2addr  v4, v0
+    006e..0072  iput-wide  v4, v3, LX/7M2;->A00:J
+    0072..0076  iget  v0, v2, LX/Dg2;->bitField0_:I
+    0076..007a  and-int/lit8  v0, v0, #0x8
+    007a..007e  if-eqz  v0, +0xc
+    007e..0082  iget-object  v1, v2, LX/Dg2;->caption_:Ljava/lang/String;
+    0082..0086  const/high16  v0, #0x10000
+    0086..008c  invoke-static  {v1, v0}, Lcom/whatsapp/infra/core/util/string/StringUtils;->A0F(Ljava/lang/String;I)Ljava/lang/String;
+    008c..008e  move-result-object  v0
+    008e..0092  iput-object  v0, v3, LX/7M2;->A02:Ljava/lang/String;
+    0092..0096  iget-object  v0, v2, LX/Dg2;->jpegThumbnail_:Lcom/google/protobuf/ByteString;
+    0096..009c  invoke-static  {v0}, LX/DBc;->A1Z(Lcom/google/protobuf/ByteString;)[B
+    009c..009e  move-result-object  v2
+    009e..00a0  array-length  v0, v2
+    00a0..00a2  const/4  v1, #0x1
+    00a2..00a6  if-eqz  v0, +0x18
+    00a6..00aa  iget-object  v0, v6, LX/FPc;->A00:Lcom/whatsapp/infra/attachment/E2EThumbnailValidator;
+    00aa..00b0  invoke-virtual  {v0, v2}, Lcom/whatsapp/infra/attachment/E2EThumbnailValidator;->isValidThumbnail([B)Z
+    00b0..00b2  move-result  v0
+    00b2..00b6  if-eqz  v0, +0x10
+    00b6..00bc  invoke-virtual  {v3, v1}, LX/18U;->A0I(I)V
+    00bc..00c2  invoke-virtual  {v3}, LX/18U;->A0D()LX/1fX;
+    00c2..00c4  move-result-object  v0
+    00c4..00c8  if-eqz  v0, +0x7
+    00c8..00cc  iget-boolean  v0, v7, LX/F2D;->A0X:Z
+    00cc..00d2  invoke-virtual  {v3, v2, v0}, LX/18U;->A0U([BZ)V
+    00d2..00d4  return-object  v3
+    00d4..00d8  const-string  v0, "FMessageNewsletterAdminInviteProtobuf/unexpected empty newsletterJid"
+    00d8..00de  invoke-static  {v0, v5}, LX/Dxp;->A06(Ljava/lang/String;I)LX/Dxp;
+    00de..00e0  move-result-object  v0
+    00e0..00e2  throw  v0
+    00e2..00e4  const/4  v3, #0x0
+    00e4..00e6  return-object  v3
+.end method

@@ -110,6 +110,10 @@ pub(super) fn payload(payload: &[u8], chat: &Jid) -> Option<Zeroizing<Vec<u8>>> 
         #[prost(bytes = "vec", optional, tag = "18")]
         live_location: Option<Vec<u8>>,
         // APK 2.26.43.72 DiW requestLocationMessage and requestLocationUpdateMessage.
+        #[prost(bytes = "vec", optional, tag = "78")]
+        channel_admin: Option<Vec<u8>>,
+        #[prost(bytes = "vec", optional, tag = "113")]
+        channel_follower: Option<Vec<u8>>,
         #[prost(bytes = "vec", optional, tag = "69")]
         call_log: Option<Vec<u8>>,
         #[prost(bytes = "vec", optional, tag = "54")]
@@ -280,6 +284,7 @@ pub(super) fn payload(payload: &[u8], chat: &Jid) -> Option<Zeroizing<Vec<u8>>> 
                 | 74
                 | 75
                 | 76
+                | 78
                 | 83
                 | 85
                 | 86
@@ -287,6 +292,7 @@ pub(super) fn payload(payload: &[u8], chat: &Jid) -> Option<Zeroizing<Vec<u8>>> 
                 | 90
                 | 93
                 | 111
+                | 113
                 | 115
                 | 119
                 | 121
@@ -350,6 +356,8 @@ pub(super) fn payload(payload: &[u8], chat: &Jid) -> Option<Zeroizing<Vec<u8>>> 
         || extended_poll
         || text.poll_image.is_some()
         || text.event_cover.is_some()
+        || text.channel_admin.is_some()
+        || text.channel_follower.is_some()
         || text.group_invite.is_some()
         || text.album.is_some()
         || text.calendar.is_some()

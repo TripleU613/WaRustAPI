@@ -1,0 +1,42 @@
+{
+  "1cQ-A01-channel.txt": {
+    "bytes": 720,
+    "sha256": "7646df2bf5d18fd0523ce02cea0549ab68b35167ccb12112bf10624635432a8e"
+  },
+  "1cQ-A02-channel.txt": {
+    "bytes": 852,
+    "sha256": "965eb99bd70d915947927c537478817e1371fdf26dce7c842e2f2e627b833fb0"
+  },
+  "DfQ-dynamicMethod.txt": {
+    "bytes": 3436,
+    "sha256": "548cc264c142ef074447efdc761aeb1f5e47ccb9f9008fd33abddbc312d35129"
+  },
+  "Dg2-dynamicMethod.txt": {
+    "bytes": 3597,
+    "sha256": "a1070ffa79ac16abe313f3ade68118d7f3c8406f4c2d2cad78689a54f88afd5b"
+  },
+  "FPa-CR7.txt": {
+    "bytes": 3348,
+    "sha256": "416713f951c073a4ed41401190458e60581cdc5188445d5015e040954997b539"
+  },
+  "FPc-CR7.txt": {
+    "bytes": 3564,
+    "sha256": "cda162b3017760e4efecb0483a932adf97ce7c9061ad9282dea80e6a2b67f357"
+  },
+  "README.md": {
+    "bytes": 241,
+    "sha256": "ad0acfeeb55ab6de4cc30171e8d4027485e9c40af0d6bef4effe257df119a633"
+  },
+  "StringUtils-A0F-channel.txt": {
+    "bytes": 873,
+    "sha256": "f3adfcf0b392bb216e2327da9e520cb31d0fa3b4e3e2dcda984738b365dbecda"
+  },
+  "manifest.json": {
+    "bytes": 1000,
+    "sha256": "af9eafff8b7060c2d4513d4adb98ec0d35c98c8b86dcf2b4ab47a31ae8fd25ef"
+  },
+  "targets.json": {
+    "bytes": 2087,
+    "sha256": "16ee869690e7ee593790e521d9ea8e1ae457f7ee8da195334d5cfcd7dc4b6edb"
+  }
+}
