@@ -856,5 +856,44 @@ echo '{"input":{"today":100,"day":90,"week":30,"thirty_days":1,"users":[1],"sign
 **Inferred.** For exact ties the [array sort](apk/2.26.43.72-status-frequent/array.txt)
 preserves score-map order. Supply that order in tie_order when available.
 Unlisted groups follow the first cursor position of a contributing type.
-**Unknown.** Native map iteration, population of the frequent table from
-raw history and the recent list remain outside this projection.
+**Unknown.** Native map iteration and automated extraction of
+the recent list remain outside this projection.
+
+### Frequency rebuild from history
+
+**Confirmed, Android 2.26.43.72.** [0xv.A0C](apk/2.26.43.72-status-history/rebuild.txt)
+passes eight days to [0xv.A00](apk/2.26.43.72-status-history/scan.txt).
+The first query at 0030 samples up to 4096 positive received timestamps
+across available_message_view in descending sort ID order. The loop at
+0058–0088 starts with ID zero and saves each ID before testing the time.
+It stops at the first timestamp at or below wall clock minus 691200000 ms,
+or keeps the last sampled ID if every row is newer.
+
+The second query at 00fa includes all rows at or above the saved sort ID
+with from_me equal to 1 and status IS NOT 6. Null status qualifies.
+Incoming and unrelated chats can determine the cutoff. An outgoing row
+with no positive time can contribute in the second pass. Android skips
+unresolved chats and [type 5 JIDs](apk/2.26.43.72-status-history/skip.txt).
+A00 at 015a–01b8 groups by resolved chat and full integer message type.
+A0C [saves](apk/2.26.43.72-status-history/save.txt) the counters then
+installs the map directly at 00d2–00dc. Byte narrowing only applies to
+the subsequent database reload path.
+
+[0xv.A04](apk/2.26.43.72-status-history/flags.txt) gives forward bit 0
+priority over share bit 42. Either cross-app bit 44 or 45 also qualifies
+a non-forward share if property 0x3e44 is active. Property 0x80f3 enables
+a separate cross-app count even on forwards. Only the message count feeds
+the unweighted ranking.
+
+**Local implementation.** In common_groups.frequent pass now and history
+instead of rows. Include all available rows, leaving group absent for
+non-groups and ineligible chats. Supply resolved group keys. The library
+exposes the boundary and auxiliary counts. The CLI previews cache writes.
+
+```sh
+echo '{"input":{"today":100,"day":90,"week":30,"thirty_days":1,"users":[1],"signals":[],"rows":[]},"common_groups":{"frequent":{"now":900000000,"history":[{"sort_id":1,"received_timestamp":208800000,"from_me":1,"group":9,"message_type":1}],"use_fallback":false},"recent":[],"memberships":[[1,[9]]]}}' | whatsapp-cli --json status-window-cache
+```
+
+**Unknown.** Native order among equal sort IDs is unspecified. The
+preview keeps input order for those ties and defaults both auxiliary
+flags to false. No handset database or server properties are read.

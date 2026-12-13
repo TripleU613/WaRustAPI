@@ -1,4 +1,6 @@
-**Frequent groups (2026-12-13, offline).** [Status cache ordering](docs/protocol/status.md#frequent-group-ordering) accepts resolved frequent rows and chat times. Exact ties require Android map order. Raw history aggregation remains open.
+**History frequency rebuild (2026-12-13, offline).** [Two-pass scan](docs/protocol/status.md#frequency-rebuild-from-history) feeds status ranking from supplied numeric message history. Resolved group keys and the recent list are still required.
+
+**Frequent groups (2026-12-13, offline).** [Status cache ordering](docs/protocol/status.md#frequent-group-ordering) accepts resolved frequent rows and chat times. Exact ties require Android map order. A subsequent offline change adds the history scan.
 
 **Status cache values (2026-12-13, offline).** [Cache writer](docs/protocol/status.md#engagement-cache-values) encodes stale daily, group and call inputs into protobuf values and derives shared group counts from ordered lists. Persistence and final ranking remain open.
 

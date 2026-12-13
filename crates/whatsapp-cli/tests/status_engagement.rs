@@ -186,3 +186,19 @@ fn frequent_rows_feed_group_positions_and_keep_ordered_inputs() {
             .success()
     );
 }
+
+#[test]
+fn rebuilt_frequency_cache_uses_both_message_types() {
+    let mut data = serde_json::json!({"input":{"today":100,"day":90,"week":30,"thirty_days":1,"users":[1,2],"signals":[],"rows":[]},
+        "common_groups":{"frequent":{"now":900000000,"use_fallback":false,"tie_order":[8,9],"history":[
+            {"sort_id":1,"received_timestamp":208800000,"from_me":1,"group":9,"message_type":1},
+            {"sort_id":2,"received_timestamp":900000000,"from_me":1,"group":9,"message_type":257},
+            {"sort_id":3,"received_timestamp":900000000,"from_me":1,"group":8,"message_type":1}
+        ]},"recent":[],"memberships":[[1,[9]],[2,[8]]]}});
+    let rebuilt = run(&data.to_string(), "status-window-cache");
+    assert!(rebuilt.status.success());
+    data["common_groups"]["frequent"] = serde_json::json!([9, 8]);
+    let ordered = run(&data.to_string(), "status-window-cache");
+    assert!(ordered.status.success());
+    assert_eq!(rebuilt.stdout, ordered.stdout);
+}

@@ -1,0 +1,39 @@
+# APK-derived structural disassembly: LX/0xv;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A04(VLJZZ) flags=0x19 registers=11
+  # full signature: LX/0xv;->A04(LX/Gl5;JZZ)V
+  0000..000a op=18 const-wide v1, #0x300000000000 (52776558133248)
+  000a..000c op=c0 and-long/2addr v1, v7
+  000c..0010 op=16 const-wide/16 v4, #0x0
+  0010..0014 op=31 cmp-long v0, v1, v4
+  0014..0016 op=12 const/4 v3, #0x0
+  0016..001a op=38 if-eqz v0, +0x3
+  001a..001c op=12 const/4 v3, #0x1
+  001c..0020 op=16 const-wide/16 v1, #0x1
+  0020..0022 op=c0 and-long/2addr v1, v7
+  0022..0026 op=31 cmp-long v0, v1, v4
+  0026..002a op=38 if-eqz v0, +0x13
+  002a..002e op=52 iget v0, v6, LX/Gl5;->A01:I
+  002e..0032 op=d8 add-int/lit8 v0, v0, #0x1
+  0032..0036 op=59 iput v0, v6, LX/Gl5;->A01:I
+  0036..003a op=38 if-eqz v10, +0xa
+  003a..003e op=38 if-eqz v3, +0x8
+  003e..0042 op=52 iget v0, v6, LX/Gl5;->A00:I
+  0042..0046 op=d8 add-int/lit8 v0, v0, #0x1
+  0046..004a op=59 iput v0, v6, LX/Gl5;->A00:I
+  004a..004c op=0e return-void
+  004c..0056 op=18 const-wide v0, #0x40000000000 (4398046511104)
+  0056..0058 op=c0 and-long/2addr v7, v0
+  0058..005c op=31 cmp-long v0, v7, v4
+  005c..0060 op=39 if-nez v0, +0x6
+  0060..0064 op=38 if-eqz v9, -0x15
+  0064..0068 op=38 if-eqz v3, -0x17
+  0068..006c op=52 iget v0, v6, LX/Gl5;->A03:I
+  006c..0070 op=d8 add-int/lit8 v0, v0, #0x1
+  0070..0074 op=59 iput v0, v6, LX/Gl5;->A03:I
+  0074..0076 op=28 goto -0x1f
+  # exception table: 0 try range(s)
+.end method

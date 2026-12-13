@@ -1,0 +1,104 @@
+# APK-derived structural disassembly: LX/0xv;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A03(VLLIIIIIZ) flags=0x19 registers=23
+  # full signature: LX/0xv;->A03(LX/0DY;LX/0xv;IIIIIZ)V
+  0000..0004 op=08 move-object/from16 v6, v16
+  0004..0008 op=54 iget-object v0, v6, LX/0xv;->A01:LX/05a;
+  0008..000c op=54 iget-object v0, v0, LX/05a;->A00:LX/00x;
+  000c..0012 op=72 invoke-interface {v0}, LX/00x;->get()Ljava/lang/Object;
+  0012..0014 op=0c move-result-object v1
+  0014..0018 op=1f check-cast v1, LX/0f5;
+  0018..001c op=08 move-object/from16 v16, v15
+  001c..0022 op=6e invoke-virtual {v1, v15}, LX/0f5;->A02(LX/0DY;)LX/0DY;
+  0022..0024 op=0c move-result-object v1
+  0024..0028 op=38 if-eqz v1, +0xa2
+  0028..002c op=54 iget-object v0, v6, LX/0xv;->A04:LX/05a;
+  002c..0030 op=54 iget-object v0, v0, LX/05a;->A00:LX/00x;
+  0030..0036 op=72 invoke-interface {v0}, LX/00x;->get()Ljava/lang/Object;
+  0036..0038 op=0c move-result-object v0
+  0038..003c op=1f check-cast v0, LX/0Wv;
+  003c..0042 op=6e invoke-virtual {v0, v1}, LX/0Wv;->A07(Lcom/whatsapp/infra/core/jid/Jid;)J
+  0042..0044 op=0b move-result-wide v2
+  0044..0046 op=12 const/4 v9, #0x4
+  0046..0048 op=12 const/4 v8, #0x3
+  0048..004a op=12 const/4 v5, #0x2
+  004a..004c op=12 const/4 v4, #0x1
+  004c..0050 op=02 move/from16 v11, v21
+  0050..0054 op=02 move/from16 v14, v20
+  0054..0058 op=02 move/from16 v13, v19
+  0058..005c op=02 move/from16 v12, v18
+  005c..0060 op=02 move/from16 v10, v17
+  0060..0064 op=39 if-nez v22, +0x33
+  0064..0068 op=54 iget-object v0, v6, LX/0xv;->A07:LX/05a;
+  0068..006c op=54 iget-object v0, v0, LX/05a;->A00:LX/00x;
+  006c..0072 op=72 invoke-interface {v0}, LX/00x;->get()Ljava/lang/Object;
+  0072..0074 op=0c move-result-object v7
+  0074..0078 op=1f check-cast v7, LX/0xa;
+  0078..007c op=1a const-string v1, "\n          UPDATE\n            frequent\n          SET\n            message_count = ?,\n            forward_count = ?,\n            share_count = ?,\n            cross_app_share_count = ?\n          WHERE\n            jid_row_id = ?\n            AND\n            type = ?\n        "
+  007c..0080 op=1a const-string v0, "UPDATE_FREQUENT"
+  0080..0086 op=6e invoke-virtual {v7, v1, v0}, LX/0xa;->A00(Ljava/lang/String;Ljava/lang/String;)LX/0bB;
+  0086..0088 op=0c move-result-object v7
+  0088..008a op=81 int-to-long v0, v12
+  008a..0090 op=6e invoke-virtual {v7, v4, v0, v1}, LX/0bB;->A07(IJ)V
+  0090..0092 op=81 int-to-long v0, v13
+  0092..0098 op=6e invoke-virtual {v7, v5, v0, v1}, LX/0bB;->A07(IJ)V
+  0098..009a op=81 int-to-long v0, v14
+  009a..00a0 op=6e invoke-virtual {v7, v8, v0, v1}, LX/0bB;->A07(IJ)V
+  00a0..00a2 op=81 int-to-long v0, v11
+  00a2..00a8 op=6e invoke-virtual {v7, v9, v0, v1}, LX/0bB;->A07(IJ)V
+  00a8..00aa op=12 const/4 v0, #0x5
+  00aa..00b0 op=6e invoke-virtual {v7, v0, v2, v3}, LX/0bB;->A07(IJ)V
+  00b0..00b2 op=81 int-to-long v0, v10
+  00b2..00b4 op=12 const/4 v15, #0x6
+  00b4..00ba op=6e invoke-virtual {v7, v15, v0, v1}, LX/0bB;->A07(IJ)V
+  00ba..00c0 op=6e invoke-virtual {v7}, LX/0bB;->A01()I
+  00c0..00c2 op=0a move-result v0
+  00c2..00c6 op=32 if-eq v0, v4, +0x52
+  00c6..00ca op=54 iget-object v0, v6, LX/0xv;->A07:LX/05a;
+  00ca..00ce op=54 iget-object v0, v0, LX/05a;->A00:LX/00x;
+  00ce..00d4 op=72 invoke-interface {v0}, LX/00x;->get()Ljava/lang/Object;
+  00d4..00d6 op=0c move-result-object v6
+  00d6..00da op=1f check-cast v6, LX/0xa;
+  00da..00de op=1a const-string v1, "\n          INSERT INTO\n            frequent (\n              jid_row_id,\n              type,\n              message_count,\n              forward_count,\n              share_count,\n              cross_app_share_count\n            )\n            VALUES (?, ?, ?, ?, ?, ?)\n        "
+  00de..00e2 op=1a const-string v0, "INSERT_FREQUENT"
+  00e2..00e8 op=6e invoke-virtual {v6, v1, v0}, LX/0xa;->A00(Ljava/lang/String;Ljava/lang/String;)LX/0bB;
+  00e8..00ea op=0c move-result-object v6
+  00ea..00f0 op=6e invoke-virtual {v6, v4, v2, v3}, LX/0bB;->A07(IJ)V
+  00f0..00f2 op=81 int-to-long v0, v10
+  00f2..00f8 op=6e invoke-virtual {v6, v5, v0, v1}, LX/0bB;->A07(IJ)V
+  00f8..00fa op=81 int-to-long v0, v12
+  00fa..0100 op=6e invoke-virtual {v6, v8, v0, v1}, LX/0bB;->A07(IJ)V
+  0100..0102 op=81 int-to-long v0, v13
+  0102..0108 op=6e invoke-virtual {v6, v9, v0, v1}, LX/0bB;->A07(IJ)V
+  0108..010a op=81 int-to-long v1, v14
+  010a..010c op=12 const/4 v0, #0x5
+  010c..0112 op=6e invoke-virtual {v6, v0, v1, v2}, LX/0bB;->A07(IJ)V
+  0112..0114 op=81 int-to-long v1, v11
+  0114..0116 op=12 const/4 v0, #0x6
+  0116..011c op=6e invoke-virtual {v6, v0, v1, v2}, LX/0bB;->A07(IJ)V
+  011c..0122 op=6e invoke-virtual {v6}, LX/0bB;->A02()J
+  0122..0124 op=0b move-result-wide v3
+  0124..0128 op=16 const-wide/16 v1, #0xffff (-1)
+  0128..012c op=31 cmp-long v0, v3, v1
+  012c..0130 op=39 if-nez v0, +0x1d
+  0130..0134 op=1a const-string v0, "frequentMessageStore/insertOrUpdateFrequent/failed jid="
+  0134..0138 op=22 new-instance v1, Ljava/lang/StringBuilder;
+  0138..013e op=70 invoke-direct {v1, v0}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+  013e..0142 op=08 move-object/from16 v0, v16
+  0142..0148 op=6e invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+  0148..014c op=1a const-string v0, " type="
+  014c..0152 op=6e invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  0152..0158 op=6e invoke-virtual {v1, v10}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+  0158..015e op=6e invoke-virtual {v1}, Ljava/lang/Object;->toString()Ljava/lang/String;
+  015e..0160 op=0c move-result-object v0
+  0160..0166 op=71 invoke-static {v0}, Lcom/whatsapp/infra/logging/Log;->e(Ljava/lang/String;)V
+  0166..0168 op=0e return-void
+  0168..016c op=1a const-string v1, "Required value was null."
+  016c..0170 op=22 new-instance v0, Ljava/lang/IllegalArgumentException;
+  0170..0176 op=70 invoke-direct {v0, v1}, Ljava/lang/IllegalArgumentException;-><init>(Ljava/lang/String;)V
+  0176..0178 op=27 throw v0
+  # exception table: 0 try range(s)
+.end method

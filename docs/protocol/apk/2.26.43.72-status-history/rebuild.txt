@@ -1,0 +1,107 @@
+# APK-derived structural disassembly: LX/0xv;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A0C(V) flags=0x11 registers=16
+  # full signature: LX/0xv;->A0C()V
+  0000..0002 op=12 const/4 v7, #0x0
+  0002..0004 op=12 const/4 v0, #0x0
+  0004..0006 op=12 const/4 v14, #0x1
+  0006..000a op=22 new-instance v4, LX/0ME;
+  000a..0010 op=70 invoke-direct {v4, v0, v14}, LX/0ME;-><init>(ZZ)V
+  0010..0014 op=1a const-string v0, "frequentmsgstore/updateFrequents"
+  0014..001a op=6e invoke-virtual {v4, v0}, LX/0ME;->A06(Ljava/lang/String;)V
+  001a..001c op=07 move-object v8, v15
+  001c..0020 op=54 iget-object v0, v15, LX/0xv;->A05:LX/05a;
+  0020..0024 op=54 iget-object v0, v0, LX/05a;->A00:LX/00x;
+  0024..002a op=72 invoke-interface {v0}, LX/00x;->get()Ljava/lang/Object;
+  002a..002c op=0c move-result-object v0
+  002c..0030 op=1f check-cast v0, LX/0Gs;
+  0030..0036 op=6e invoke-virtual {v0}, LX/0Gs;->A08()LX/0aq;
+  0036..0038 op=0c move-result-object v2
+  0038..003c op=54 iget-object v6, v2, LX/0aq;->A02:LX/0KU;
+  003c..0040 op=13 const/16 v0, #0x8
+  0040..0046 op=70 invoke-direct {v15, v6, v0}, LX/0xv;->A00(LX/0KU;I)Ljava/util/LinkedHashMap;
+  0046..0048 op=0c move-result-object v5
+  0048..004e op=72 invoke-interface {v5}, Ljava/util/Map;->size()I
+  004e..0054 op=6e invoke-virtual {v2}, LX/0aq;->A00()LX/1hk;
+  0054..0056 op=0c move-result-object v3
+  0056..005a op=1a const-string v1, "frequent"
+  005a..0060 op=1b const-string/jumbo v0, "updateFrequents/DELETE_FREQUENT"
+  0060..0066 op=6e invoke-virtual {v6, v1, v7, v0, v7}, LX/0KU;->A04(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;)I
+  0066..006c op=72 invoke-interface {v5}, Ljava/util/Map;->entrySet()Ljava/util/Set;
+  006c..006e op=0c move-result-object v0
+  006e..0074 op=72 invoke-interface {v0}, Ljava/util/Set;->iterator()Ljava/util/Iterator;
+  0074..0076 op=0c move-result-object v6
+  0076..007c op=72 invoke-interface {v6}, Ljava/util/Iterator;->hasNext()Z
+  007c..007e op=0a move-result v0
+  007e..0082 op=38 if-eqz v0, +0x24
+  0082..0088 op=72 invoke-interface {v6}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+  0088..008a op=0c move-result-object v0
+  008a..008e op=1f check-cast v0, Ljava/util/Map$Entry;
+  008e..0094 op=72 invoke-interface {v0}, Ljava/util/Map$Entry;->getKey()Ljava/lang/Object;
+  0094..0096 op=0c move-result-object v1
+  0096..009a op=1f check-cast v1, LX/HFl;
+  009a..00a0 op=72 invoke-interface {v0}, Ljava/util/Map$Entry;->getValue()Ljava/lang/Object;
+  00a0..00a2 op=0c move-result-object v0
+  00a2..00a6 op=1f check-cast v0, LX/Gl5;
+  00a6..00aa op=54 iget-object v7, v1, LX/HFl;->A01:LX/0DY;
+  00aa..00ae op=52 iget v9, v1, LX/HFl;->A00:I
+  00ae..00b2 op=52 iget v10, v0, LX/Gl5;->A02:I
+  00b2..00b6 op=52 iget v11, v0, LX/Gl5;->A01:I
+  00b6..00ba op=52 iget v12, v0, LX/Gl5;->A03:I
+  00ba..00be op=52 iget v13, v0, LX/Gl5;->A00:I
+  00be..00c4 op=77 invoke-static/range {v7..v14}, LX/0xv;->A03(LX/0DY;LX/0xv;IIIIIZ)V
+  00c4..00c6 op=28 goto -0x27
+  00c6..00cc op=6e invoke-virtual {v3}, LX/1hk;->A00()V
+  00cc..00d2 op=6e invoke-virtual {v3}, LX/1hk;->close()V
+  00d2..00d6 op=22 new-instance v0, Ljava/util/concurrent/ConcurrentHashMap;
+  00d6..00dc op=70 invoke-direct {v0, v5}, Ljava/util/concurrent/ConcurrentHashMap;-><init>(Ljava/util/Map;)V
+  00dc..00e0 op=5b iput-object v0, v15, LX/0xv;->A00:Ljava/util/Map;
+  00e0..00e4 op=54 iget-object v0, v15, LX/0xv;->A06:LX/05a;
+  00e4..00e8 op=54 iget-object v0, v0, LX/05a;->A00:LX/00x;
+  00e8..00ee op=72 invoke-interface {v0}, LX/00x;->get()Ljava/lang/Object;
+  00ee..00f0 op=0c move-result-object v5
+  00f0..00f4 op=1f check-cast v5, LX/0Zs;
+  00f4..00f8 op=1a const-string v3, "frequents"
+  00f8..00fc op=54 iget-object v0, v15, LX/0xv;->A08:LX/05a;
+  00fc..0100 op=54 iget-object v0, v0, LX/05a;->A00:LX/00x;
+  0100..0106 op=72 invoke-interface {v0}, LX/00x;->get()Ljava/lang/Object;
+  0106..0108 op=0c move-result-object v0
+  0108..010c op=1f check-cast v0, LX/08q;
+  010c..0112 op=71 invoke-static {v0}, LX/08q;->A00(LX/08q;)J
+  0112..0114 op=0b move-result-wide v0
+  0114..011a op=6e invoke-virtual {v5, v3, v0, v1}, LX/0Zs;->A06(Ljava/lang/String;J)V
+  011a..0120 op=6e invoke-virtual {v2}, LX/0aq;->close()V
+  0120..0126 op=6e invoke-virtual {v4}, LX/0ME;->A02()J
+  0126..012c op=6e invoke-virtual {v4}, LX/0ME;->A01()J
+  012c..012e op=0b move-result-wide v2
+  012e..0132 op=1a const-string v0, "frequentmsgstore/updateFrequents took "
+  0132..0136 op=22 new-instance v1, Ljava/lang/StringBuilder;
+  0136..013c op=70 invoke-direct {v1, v0}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+  013c..0142 op=6e invoke-virtual {v1, v2, v3}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
+  0142..0146 op=1a const-string v0, " ms"
+  0146..014c op=6e invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  014c..0152 op=6e invoke-virtual {v1}, Ljava/lang/Object;->toString()Ljava/lang/String;
+  0152..0154 op=0c move-result-object v0
+  0154..015a op=71 invoke-static {v0}, Lcom/whatsapp/infra/logging/Log;->i(Ljava/lang/String;)V
+  015a..015c op=0e return-void
+  015c..015e op=0d move-exception v1
+  015e..0160 op=27 throw v1
+  0160..0162 op=0d move-exception v0
+  0162..0168 op=71 invoke-static {v3, v1}, LX/08N;->A00(Ljava/io/Closeable;Ljava/lang/Throwable;)V
+  0168..016a op=27 throw v0
+  016a..016c op=0d move-exception v1
+  016c..016e op=27 throw v1
+  016e..0170 op=0d move-exception v0
+  0170..0176 op=71 invoke-static {v2, v1}, LX/08N;->A00(Ljava/io/Closeable;Ljava/lang/Throwable;)V
+  0176..0178 op=27 throw v0
+  # exception table: 6 try range(s)
+  # catch <all> code_units 001c..002b -> 00b5
+  # catch <all> code_units 002b..0066 -> 00ae
+  # catch <all> code_units 0066..008d -> 00b5
+  # catch <all> code_units 00af..00b0 -> 00b0
+  # catch <all> code_units 00b1..00b5 -> 00b5
+  # catch <all> code_units 00b6..00b7 -> 00b7
+.end method

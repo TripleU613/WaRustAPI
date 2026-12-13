@@ -2255,6 +2255,27 @@
       "description": "Resolve missing status expiry and refresh engagement for stale or absent signal rows."
     },
     {
+      "symbol": "whatsapp_api::model::status_ranking::frequent::FrequencyHistory::ordered",
+      "x-cli": "status-window-cache",
+      "x-transport": ["library", "cli"],
+      "x-live": false,
+      "description": "Order group keys from a fresh history scan using full message types."
+    },
+    {
+      "symbol": "whatsapp_api::model::status_ranking::frequent::FrequencyHistory::counts",
+      "x-cli": "status-window-cache",
+      "x-transport": ["library", "cli"],
+      "x-live": false,
+      "description": "Count outgoing messages, forwards, shares and cross-app shares by full type and group."
+    },
+    {
+      "symbol": "whatsapp_api::model::status_ranking::frequent::FrequencyHistory::start_sort_id",
+      "x-cli": "status-window-cache",
+      "x-transport": ["library", "cli"],
+      "x-live": false,
+      "description": "Find the inclusive 4096-row sample boundary for a frequency rebuild."
+    },
+    {
       "symbol": "whatsapp_api::model::status_ranking::frequent::FrequentGroups::ordered",
       "x-cli": "status-window-cache",
       "x-transport": ["library", "cli"],
@@ -23829,13 +23850,16 @@
           "Messages"
         ],
         "summary": "Encode Android status cache writes offline",
-        "description": "Numeric stdin up to 8 MiB. Input follows status-refresh. Optional group and call pairs are keyed by resolved local ID and use the same cutoff. The last pair wins per key. Omitted or null group counters remain absent. JSON output gives lowercase protobuf hex or null at each position. Does not persist data. Use common_groups with resolved frequent and recent lists plus membership pairs in place of precomputed groups. A listed user with no matches gets total zero. For common_groups.frequent use an ordered array or an object with eligible group rows in cursor order. Set use_fallback explicitly. Optional chats supply comparison times. Optional tie_order supplies Android map order for equal scores and times. Remaining ties follow earliest contributing cursor position.",
+        "description": "Numeric stdin up to 8 MiB. Input follows status-refresh. Optional group and call pairs are keyed by resolved local ID and use the same cutoff. The last pair wins per key. Omitted or null group counters remain absent. JSON output gives lowercase protobuf hex or null at each position. Does not persist data. Use common_groups with resolved frequent and recent lists plus membership pairs in place of precomputed groups. A listed user with no matches gets total zero. For common_groups.frequent use an ordered array or an object with eligible group rows in cursor order. Set use_fallback explicitly. Optional chats supply comparison times. Optional tie_order supplies Android map order for equal scores and times. Remaining ties follow earliest contributing cursor position. To rebuild counts, replace rows with history and now (milliseconds). Include all chats for sampling. Group is a resolved eligible group key or null. Optional include_cross and count_cross default to false and affect only auxiliary counts.",
         "operationId": "statusWindowCache",
         "x-library": [
           "whatsapp_cli::status_engagement::cache",
           "whatsapp_api::model::status_ranking::cache::CacheInput::writes",
           "whatsapp_api::model::status_ranking::cache::cache_bytes",
-          "whatsapp_api::model::status_ranking::frequent::FrequentGroups::ordered"
+          "whatsapp_api::model::status_ranking::frequent::FrequentGroups::ordered",
+          "whatsapp_api::model::status_ranking::frequent::FrequencyHistory::start_sort_id",
+          "whatsapp_api::model::status_ranking::frequent::FrequencyHistory::counts",
+          "whatsapp_api::model::status_ranking::frequent::FrequencyHistory::ordered"
         ],
         "x-cli": "whatsapp-cli status-window-cache",
         "x-live": false,
@@ -24065,6 +24089,136 @@
                             },
                             "required": [
                               "rows",
+                              "use_fallback"
+                            ]
+                          },
+                          {
+                            "type": "object",
+                            "additionalProperties": false,
+                            "properties": {
+                              "chats": {
+                                "type": "array",
+                                "items": {
+                                  "type": "array",
+                                  "minItems": 2,
+                                  "maxItems": 2,
+                                  "prefixItems": [
+                                    {
+                                      "type": "integer",
+                                      "format": "int64"
+                                    },
+                                    {
+                                      "type": "object",
+                                      "additionalProperties": false,
+                                      "properties": {
+                                        "primary": {
+                                          "type": "integer",
+                                          "format": "int64"
+                                        },
+                                        "comparison": {
+                                          "type": "integer",
+                                          "format": "int64"
+                                        },
+                                        "fallback": {
+                                          "type": [
+                                            "integer",
+                                            "null"
+                                          ],
+                                          "format": "int64"
+                                        }
+                                      },
+                                      "required": [
+                                        "primary",
+                                        "comparison"
+                                      ]
+                                    }
+                                  ]
+                                }
+                              },
+                              "use_fallback": {
+                                "type": "boolean"
+                              },
+                              "tie_order": {
+                                "type": "array",
+                                "items": {
+                                  "type": "integer",
+                                  "format": "int64"
+                                }
+                              },
+                              "now": {
+                                "type": "integer",
+                                "format": "int64"
+                              },
+                              "history": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "additionalProperties": false,
+                                  "properties": {
+                                    "received_timestamp": {
+                                      "type": [
+                                        "integer",
+                                        "null"
+                                      ],
+                                      "format": "int64"
+                                    },
+                                    "from_me": {
+                                      "type": [
+                                        "integer",
+                                        "null"
+                                      ],
+                                      "format": "int64"
+                                    },
+                                    "status": {
+                                      "type": [
+                                        "integer",
+                                        "null"
+                                      ],
+                                      "format": "int64"
+                                    },
+                                    "group": {
+                                      "type": [
+                                        "integer",
+                                        "null"
+                                      ],
+                                      "format": "int64"
+                                    },
+                                    "origination_flags": {
+                                      "type": [
+                                        "integer",
+                                        "null"
+                                      ],
+                                      "format": "int64"
+                                    },
+                                    "sort_id": {
+                                      "type": "integer",
+                                      "format": "int64"
+                                    },
+                                    "message_type": {
+                                      "type": [
+                                        "integer",
+                                        "null"
+                                      ],
+                                      "format": "int32"
+                                    }
+                                  },
+                                  "required": [
+                                    "sort_id"
+                                  ]
+                                }
+                              },
+                              "include_cross": {
+                                "type": "boolean",
+                                "default": false
+                              },
+                              "count_cross": {
+                                "type": "boolean",
+                                "default": false
+                              }
+                            },
+                            "required": [
+                              "now",
+                              "history",
                               "use_fallback"
                             ]
                           }
