@@ -138,8 +138,17 @@ fn poll_context_for(
                 return Ok(None);
             };
             (secret, poll.options, None)
-        } else if let Some((secret, options, end)) = poll_creation::timed_vote_parent(&plain) {
-            (secret, options, Some(end))
+        } else if let Some(mut parent) = poll_creation::extended_vote_parent(&plain) {
+            if parent.addable {
+                crate::store::poll::PollCheckpoint::extend_vote_options(
+                    tx,
+                    &ChatId::from_jid(&sender)?,
+                    &sender.to_non_ad().to_string(),
+                    &vote.poll_id,
+                    &mut parent.options,
+                )?;
+            }
+            (parent.secret, parent.options, parent.end)
         } else {
             return Ok(None);
         };

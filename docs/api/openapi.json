@@ -1761,7 +1761,7 @@
       "x-cli": null,
       "x-transport": ["library"],
       "x-live": false,
-      "description": "Read locally observed direct poll votes by chat, parent direction and poll ID. None means no resolved ballot was stored. voters counts nonempty ballots and counts maps exact private labels to voter counts. Peer and own-device updates replace prior choices by sender timestamp."
+      "description": "Read locally observed direct poll votes by chat, parent direction and poll ID. None means no resolved ballot was stored. voters counts nonempty ballots and counts maps exact private labels to voter counts. Peer and own-device updates replace prior choices by sender timestamp. Received addable text polls include accepted additions available when each vote arrives. Earlier unresolved votes are not replayed."
     },
     {
       "symbol": "whatsapp_api::store::poll::PollCheckpoint::read_inbox",

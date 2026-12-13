@@ -259,3 +259,22 @@ events. The special adjustment branch is not applied. **Unknown** live
 ordering, pending hash reconciliation, group counts and historical completeness.
 These counts cover observed votes only. Sending a local vote by itself does
 not populate a synchronized ballot.
+
+## Added choices
+
+**Confirmed** in Android 2.26.43.72. [0ft.A04](apk/2.26.43.72-poll-ballots/vote-order.txt)
+0100..011a passes the current poll list and selection limit to
+[Exp.A00](apk/2.26.43.72-poll-choice-lookup/vote-resolve.txt).
+At 0032..0070 it skips rows with F1C.A01 equal to −1, collects F1C.A02
+and checks membership. [16P.A02](apk/2.26.43.72-poll-incoming/insert-option.txt)
+002c..005e stores option_sha256 and option_hash independently.
+
+**Inferred** accepted incoming additions belong in the lookup because they
+join the poll's stored rows. Rust checks original labels in order and uses
+only surviving added rows with a loaded child and matching exact name digest.
+The checkpoint key binds account generation, chat, creator and poll ID.
+
+**Offline tested** a direct text vote after store reopen counts the exact
+label with surrounding spaces. Its trimmed spelling and opaque hash stay
+unresolved. **Unknown** live behavior, late reconciliation of votes received
+before the proposal and correction of existing totals after eviction.

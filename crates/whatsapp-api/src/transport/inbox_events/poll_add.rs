@@ -594,6 +594,81 @@ mod tests {
         assert_eq!(db.journal_head().unwrap(), EventCursor(6));
     }
     #[test]
+    fn addable_vote_uses_saved_exact_label_after_reopen() {
+        use crate::{
+            model::{
+                ids::{ChatId, MessageId},
+                message::{MessageKey, MessageRef},
+            },
+            store::poll::DirectPollTally,
+            transport::polls,
+        };
+        let dir = tempfile::tempdir().unwrap();
+        let db = store(&dir);
+        let peer = Jid::parse(PEER).unwrap();
+        let target = MessageRef {
+            key: MessageKey {
+                chat: ChatId::from_jid(&peer).unwrap(),
+                sender: None,
+                direction: Direction::Outgoing,
+                id: MessageId::new("EVENT").unwrap(),
+            },
+        };
+        let route = Encoder::new(TokenDictionary::comparison_2_26_37_71())
+            .encode(&node().attr("id", "EVENT"))
+            .unwrap();
+        let mut creation = parent();
+        let mut ctx = vec![];
+        prost::encoding::bytes::encode(3, &vec![5u8; 32], &mut ctx);
+        prost::encoding::bytes::encode(35, &ctx, &mut creation);
+        db.write(|tx| {
+            tx.put_json(
+                Table::Checkpoints,
+                format!("received:{PEER}:EVENT").as_bytes(),
+                1,
+                &serde_json::json!({"status":"decrypted","route":route,"protobuf":creation}),
+            )?;
+            assert!(publish(tx, b"fixture", &node(), &response(true, None))?);
+            Ok(())
+        })
+        .unwrap();
+        drop(db);
+        let db = store(&dir);
+        for (i, label) in ["opaque", "C", " C "].into_iter().enumerate() {
+            let encrypted = polls::encrypt_vote(
+                &[5; 32],
+                "EVENT",
+                &peer,
+                &peer,
+                &[label.to_owned()],
+                [i as u8; 12],
+            )
+            .unwrap();
+            let payload = polls::vote_payload(&peer, &target, encrypted, 7);
+            let id = format!("VOTE{i}");
+            db.write(|tx| {
+                publish(
+                    tx,
+                    format!("received:{PEER}:{id}").as_bytes(),
+                    &node().attr("id", id.as_str()),
+                    &payload,
+                )
+            })
+            .unwrap();
+            let tally = db
+                .read(|tx| {
+                    DirectPollTally::read(tx, &target.key.chat, Direction::Incoming, &target.key.id)
+                })
+                .unwrap();
+            if i < 2 {
+                assert!(tally.is_none());
+            } else {
+                assert_eq!(tally.unwrap().counts[" C "], 1);
+            }
+        }
+    }
+
+    #[test]
     fn poll_add_direct_and_group_reopen_once() {
         for (group, creation) in [
             (false, parent()),

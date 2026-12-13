@@ -1,0 +1,98 @@
+# APK-derived structural disassembly: LX/Exp;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A00(LLLI) flags=0x9 registers=12
+  # full signature: LX/Exp;->A00(Ljava/util/List;Ljava/util/List;I)LX/EUJ;
+  0000..0006 op=71 invoke-static {v9, v11}, LX/Exp;->A02(Ljava/util/List;I)Z
+  0006..0008 op=0a move-result v0
+  0008..000a op=12 const/4 v6, #0x0
+  000a..000e op=38 if-eqz v0, +0x6c
+  000e..0014 op=71 invoke-static {}, LX/2L6;->A1F()Ljava/util/HashSet;
+  0014..0016 op=0c move-result-object v8
+  0016..001c op=72 invoke-interface {v10}, Ljava/util/List;->iterator()Ljava/util/Iterator;
+  001c..001e op=0c move-result-object v7
+  001e..0024 op=72 invoke-interface {v7}, Ljava/util/Iterator;->hasNext()Z
+  0024..0026 op=0a move-result v0
+  0026..002a op=38 if-eqz v0, +0x14
+  002a..0030 op=71 invoke-static {v7}, LX/DBc;->A0p(Ljava/util/Iterator;)LX/F1C;
+  0030..0032 op=0c move-result-object v5
+  0032..0036 op=53 iget-wide v3, v5, LX/F1C;->A01:J
+  0036..003a op=16 const-wide/16 v1, #0xffff (-1)
+  003a..003e op=31 cmp-long v0, v3, v1
+  003e..0042 op=38 if-eqz v0, -0x10
+  0042..0046 op=54 iget-object v0, v5, LX/F1C;->A02:Ljava/lang/String;
+  0046..004c op=6e invoke-virtual {v8, v0}, Ljava/util/AbstractCollection;->add(Ljava/lang/Object;)Z
+  004c..004e op=28 goto -0x17
+  004e..0054 op=72 invoke-interface {v9}, Ljava/util/List;->iterator()Ljava/util/Iterator;
+  0054..0056 op=0c move-result-object v2
+  0056..005c op=72 invoke-interface {v2}, Ljava/util/Iterator;->hasNext()Z
+  005c..005e op=0a move-result v0
+  005e..0062 op=38 if-eqz v0, +0x14
+  0062..0068 op=71 invoke-static {v2}, LX/2LB;->A1A(Ljava/util/Iterator;)Ljava/lang/String;
+  0068..006a op=0c move-result-object v1
+  006a..0070 op=6e invoke-virtual {v8, v1}, Ljava/util/AbstractCollection;->contains(Ljava/lang/Object;)Z
+  0070..0072 op=0a move-result v0
+  0072..0076 op=39 if-nez v0, -0xe
+  0076..007a op=62 sget-object v0, LX/02X;->A01:Ljava/lang/Integer;
+  007a..007e op=22 new-instance v2, LX/EUJ;
+  007e..0084 op=70 invoke-direct {v2, v6, v0, v1}, LX/EUJ;-><init>(LX/ESS;Ljava/lang/Integer;Ljava/lang/String;)V
+  0084..0086 op=11 return-object v2
+  0086..008c op=71 invoke-static {v9}, LX/DBb;->A0y(Ljava/util/Collection;)Ljava/util/HashSet;
+  008c..008e op=0c move-result-object v8
+  008e..0094 op=6e invoke-virtual {v8}, Ljava/util/AbstractCollection;->isEmpty()Z
+  0094..0096 op=0a move-result v0
+  0096..009a op=38 if-eqz v0, +0x2e
+  009a..00a0 op=71 invoke-static {}, LX/1Xl;->A18()Ljava/util/ArrayList;
+  00a0..00a2 op=0c move-result-object v3
+  00a2..00a8 op=6e invoke-virtual {v3}, Ljava/util/AbstractCollection;->size()I
+  00a8..00aa op=0a move-result v1
+  00aa..00b0 op=6e invoke-virtual {v8}, Ljava/util/AbstractCollection;->size()I
+  00b0..00b2 op=0a move-result v0
+  00b2..00b6 op=32 if-eq v1, v0, +0x4b
+  00b6..00ba op=1a const-string v0, "MessageAddOnPollVoteUtils/resolvePollVotePayload poll_vote_option_resolution_count_mismatch selectedOptionsSize="
+  00ba..00c0 op=71 invoke-static {v0, v8}, LX/B21;->A0l(Ljava/lang/String;Ljava/util/AbstractCollection;)Ljava/lang/StringBuilder;
+  00c0..00c2 op=0c move-result-object v1
+  00c2..00c6 op=1a const-string v0, " resolvedOptionIdsSize="
+  00c6..00cc op=6e invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  00cc..00d2 op=6e invoke-virtual {v3}, Ljava/util/AbstractCollection;->size()I
+  00d2..00d4 op=0a move-result v0
+  00d4..00da op=71 invoke-static {v1, v0}, LX/B1x;->A10(Ljava/lang/StringBuilder;I)Ljava/lang/String;
+  00da..00dc op=0c move-result-object v0
+  00dc..00e2 op=71 invoke-static {v0}, Lcom/whatsapp/infra/logging/Log;->e(Ljava/lang/String;)V
+  00e2..00e6 op=62 sget-object v0, LX/02X;->A0C:Ljava/lang/Integer;
+  00e6..00ea op=22 new-instance v2, LX/EUJ;
+  00ea..00f0 op=70 invoke-direct {v2, v6, v0, v6}, LX/EUJ;-><init>(LX/ESS;Ljava/lang/Integer;Ljava/lang/String;)V
+  00f0..00f2 op=11 return-object v2
+  00f2..00f8 op=71 invoke-static {}, LX/2L6;->A1F()Ljava/util/HashSet;
+  00f8..00fa op=0c move-result-object v7
+  00fa..0100 op=72 invoke-interface {v10}, Ljava/util/List;->iterator()Ljava/util/Iterator;
+  0100..0102 op=0c move-result-object v5
+  0102..0108 op=72 invoke-interface {v5}, Ljava/util/Iterator;->hasNext()Z
+  0108..010a op=0a move-result v0
+  010a..010e op=38 if-eqz v0, +0x1a
+  010e..0114 op=71 invoke-static {v5}, LX/DBc;->A0p(Ljava/util/Iterator;)LX/F1C;
+  0114..0116 op=0c move-result-object v1
+  0116..011a op=54 iget-object v0, v1, LX/F1C;->A02:Ljava/lang/String;
+  011a..0120 op=6e invoke-virtual {v8, v0}, Ljava/util/AbstractCollection;->contains(Ljava/lang/Object;)Z
+  0120..0122 op=0a move-result v0
+  0122..0126 op=38 if-eqz v0, -0x10
+  0126..012a op=53 iget-wide v3, v1, LX/F1C;->A01:J
+  012a..012e op=16 const-wide/16 v1, #0xffff (-1)
+  012e..0132 op=31 cmp-long v0, v3, v1
+  0132..0136 op=38 if-eqz v0, -0x18
+  0136..013c op=71 invoke-static {v7, v3, v4}, LX/2LB;->A1X(Ljava/util/AbstractCollection;J)V
+  013c..013e op=28 goto -0x1d
+  013e..0144 op=71 invoke-static {v7}, LX/2L6;->A1D(Ljava/util/Collection;)Ljava/util/ArrayList;
+  0144..0146 op=0c move-result-object v3
+  0146..0148 op=28 goto -0x52
+  0148..014c op=62 sget-object v2, LX/02X;->A00:Ljava/lang/Integer;
+  014c..0152 op=71 invoke-static {v9}, LX/2L6;->A1D(Ljava/util/Collection;)Ljava/util/ArrayList;
+  0152..0154 op=0c move-result-object v0
+  0154..0158 op=22 new-instance v1, LX/ESS;
+  0158..015e op=70 invoke-direct {v1, v3, v0}, LX/ESS;-><init>(Ljava/util/List;Ljava/util/List;)V
+  015e..0162 op=22 new-instance v0, LX/EUJ;
+  0162..0168 op=70 invoke-direct {v0, v1, v2, v6}, LX/EUJ;-><init>(LX/ESS;Ljava/lang/Integer;Ljava/lang/String;)V
+  0168..016a op=11 return-object v0
+.end method

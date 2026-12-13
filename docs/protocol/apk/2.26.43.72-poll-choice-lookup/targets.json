@@ -1,0 +1,14 @@
+{
+  "vote-resolve": {
+    "class": "LX/Exp;",
+    "file": "vote-resolve.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A00",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/store/poll/inbox.rs",
+      "crates/whatsapp-api/src/transport/inbox_events/poll_creation.rs"
+    ]
+  }
+}

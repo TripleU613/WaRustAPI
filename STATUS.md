@@ -1,3 +1,5 @@
+**Added poll choices (2026-12-13, offline).** Direct votes on received text polls now resolve against accepted additions saved before the vote. [Evidence](docs/protocol/poll-votes.md#added-choices)
+
 **Direct poll totals (2026-12-13, offline).** Locally observed peer and own-device ballots now retain the latest complete selections and support withdrawals. [Evidence](docs/protocol/poll-votes.md#direct-ballot-totals)
 
 **Automatic inbox poll rows (2026-12-13, offline).** Eligible direct and group proposals now create and update encrypted poll rows in the journal transaction. IDs are local. Own copies, historical reconstruction and ballot totals remain separate. [Evidence](docs/protocol/poll-add.md#automatic-inbox-poll-rows)

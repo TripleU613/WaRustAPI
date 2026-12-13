@@ -134,9 +134,16 @@ fn parse(payload: &[u8]) -> Option<(AndroidPoll, Option<SharedContext>)> {
     ))
 }
 
-/// Only accept timed text parents with an unambiguous message secret.
+pub(super) struct VoteParent {
+    pub secret: [u8; 32],
+    pub options: Vec<String>,
+    pub end: Option<i64>,
+    pub addable: bool,
+}
+
+/// Accept timed or addable text parents with an unambiguous message secret.
 /// FOy.A01 0388..03de keeps explicit zero distinct from absent endTime.
-pub(super) fn timed_vote_parent(payload: &[u8]) -> Option<([u8; 32], Vec<String>, i64)> {
+pub(super) fn extended_vote_parent(payload: &[u8]) -> Option<VoteParent> {
     use super::context::{field, repeated, root};
     let tag = root(payload)?;
     if !matches!(tag, 49 | 60 | 64 | 111 | 119) {
@@ -144,8 +151,11 @@ pub(super) fn timed_vote_parent(payload: &[u8]) -> Option<([u8; 32], Vec<String>
     }
     let raw = field(payload, tag)?;
     let fields = crate::signal::direct::payload_fields(raw).ok()?;
-    if fields.iter().any(|n| !matches!(n, 2..=4 | 9))
-        || [2, 4, 9]
+    if fields.iter().any(|n| !matches!(n, 2..=4 | 9 | 11))
+        || [9, 11]
+            .iter()
+            .any(|n| fields.iter().filter(|f| *f == n).count() > 1)
+        || [2, 4]
             .iter()
             .any(|n| fields.iter().filter(|f| *f == n).count() != 1)
     {
@@ -162,11 +172,16 @@ pub(super) fn timed_vote_parent(payload: &[u8]) -> Option<([u8; 32], Vec<String>
     }
     let (poll, _) = parse(payload)?;
     let secret = field(field(payload, 35)?, 3)?.try_into().ok()?;
-    Some((
+    let addable = poll.allow_add_option == Some(true);
+    if poll.end_time_ms.is_none() && !addable {
+        return None;
+    }
+    Some(VoteParent {
         secret,
-        poll.options.into_iter().map(|o| o.name).collect(),
-        poll.end_time_ms?,
-    ))
+        options: poll.options.into_iter().map(|o| o.name).collect(),
+        end: poll.end_time_ms,
+        addable,
+    })
 }
 
 pub(in crate::transport) fn valid(payload: &[u8]) -> bool {
@@ -211,17 +226,22 @@ mod tests {
         let secret = nested(3, &[5; 32]);
         let build = |tag, p: &[u8], s: &[u8]| [nested(tag, p), nested(35, s)].concat();
         for tag in [49, 60, 64, 111, 119] {
-            let (key, names, end) = timed_vote_parent(&build(tag, &raw, &secret)).unwrap();
+            let VoteParent {
+                secret: key,
+                options: names,
+                end,
+                ..
+            } = extended_vote_parent(&build(tag, &raw, &secret)).unwrap();
             assert_eq!(key, [5; 32]);
             assert_eq!(names, ["A", "B"]);
-            assert_eq!(end, 0);
+            assert_eq!(end, Some(0));
         }
-        assert!(timed_vote_parent(&build(119, &quiz(), &secret)).is_none());
-        assert!(timed_vote_parent(&build(119, &raw, &secret.repeat(2))).is_none());
-        assert!(timed_vote_parent(&build(119, &raw, &nested(3, &[5; 31]))).is_none());
-        for suffix in [[0x48, 1], [0x50, 1], [0x58, 1], [0x30, 2]] {
+        assert!(extended_vote_parent(&build(119, &quiz(), &secret)).is_none());
+        assert!(extended_vote_parent(&build(119, &raw, &secret.repeat(2))).is_none());
+        assert!(extended_vote_parent(&build(119, &raw, &nested(3, &[5; 31]))).is_none());
+        for suffix in [[0x48, 1], [0x50, 1], [0x60, 1], [0x30, 2]] {
             raw.extend(suffix);
-            assert!(timed_vote_parent(&build(64, &raw, &secret)).is_none());
+            assert!(extended_vote_parent(&build(64, &raw, &secret)).is_none());
             raw.truncate(raw.len() - 2);
         }
     }
