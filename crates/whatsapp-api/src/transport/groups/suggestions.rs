@@ -1,4 +1,5 @@
 //! Local correlation and storage for QuerySuggestedGroups. No live dispatch.
+pub(super) mod bulk;
 use super::super::{
     account_authority, messaging,
     mex::{self, SuggestedGroup},

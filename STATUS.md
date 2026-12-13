@@ -1,3 +1,5 @@
+**Bulk suggestion selection (2026-12-13, offline).** `group suggestions <PARENT> --bulk-preview` reads simulated view inputs from stdin and reports selection, role and capacity decisions. No dispatch. [Evidence](docs/protocol/groups.md#bulk-suggestion-selection)
+
 **Community suggestion management (2026-12-13, offline).** `group suggestions <PARENT> --management` shows role-filtered section counts. JSON includes private rows. Inspection preserves view time. [Evidence](docs/protocol/groups.md#suggestion-management-sections)
 
 **Community suggestion view time (2026-12-13, offline).** `group suggestions <PARENT> --mark-viewed` persists the local management view. `--counts` reads it unless overridden. [Clock fallback and evidence](docs/protocol/groups.md#suggestion-view-time)

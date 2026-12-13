@@ -1,0 +1,254 @@
+//! Android 2.26.43.72 management bulk selection and local dispatch decisions.
+use super::{Jid, ProtocolStore, Result, SuggestionManagement, invalid, suggestion_management};
+use serde::{Deserialize, Serialize};
+use std::collections::BTreeMap;
+
+/// 2wQ.<clinit> in ordinal order.
+#[derive(Debug, Copy, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum SuggestionAction {
+    /// Accept selected suggestions.
+    Approve,
+    /// Decline selected suggestions.
+    Reject,
+    /// Withdraw suggestions.
+    Cancel,
+}
+
+/// Offline inputs from the view model. Row-state keys are private group JIDs.
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct SuggestionBulkInput {
+    /// User-selected operation.
+    pub action: SuggestionAction,
+    /// Simulated result of 07p.A0T. No connectivity check is performed.
+    pub available: bool,
+    /// Current and maximum counts from the A0E pair, required for approval.
+    pub capacity: Option<[i32; 2]>,
+    /// Whether the partial-capacity prompt has been accepted.
+    #[serde(default)]
+    pub confirmed: bool,
+    /// A06 state overrides by group. Missing entries start at zero.
+    #[serde(default)]
+    pub row_states: BTreeMap<String, i32>,
+}
+
+/// Local outcome only. No variant establishes server acceptance.
+#[derive(Debug, Copy, Clone, PartialEq, Eq, Serialize)]
+#[serde(rename_all = "snake_case")]
+pub enum SuggestionDecision {
+    /// A0w finds no selectable rows.
+    Empty,
+    /// The availability predicate failed.
+    Unavailable,
+    /// Members can only cancel.
+    MemberRestricted,
+    /// No room for additional groups.
+    Full,
+    /// Approval would exceed the remaining capacity.
+    Confirm,
+    /// Target list constructed locally.
+    Selected,
+}
+
+/// Private target for a simulated action.
+#[derive(Serialize)]
+pub struct SuggestionTarget {
+    /// Suggested group address.
+    pub group: String,
+    /// The 7x4 creator address, omitted for cancellation.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub creator: Option<String>,
+}
+
+impl std::fmt::Debug for SuggestionBulkInput {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.debug_struct("SuggestionBulkInput")
+            .field("action", &self.action)
+            .field("state_count", &self.row_states.len())
+            .finish_non_exhaustive()
+    }
+}
+
+impl std::fmt::Debug for SuggestionTarget {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.debug_struct("SuggestionTarget")
+            .field("has_creator", &self.creator.is_some())
+            .finish_non_exhaustive()
+    }
+}
+
+/// A local decision. JSON targets include private JIDs.
+#[derive(Debug, Serialize)]
+pub struct SuggestionBulkPreview {
+    /// Requested action.
+    pub action: SuggestionAction,
+    /// Result of the Android checks.
+    pub decision: SuggestionDecision,
+    /// Number of eligible rows before availability and role checks.
+    pub eligible: usize,
+    /// Available places in the 2hO confirmation prompt.
+    pub remaining: Option<i32>,
+    /// Ordered selection, empty unless selected.
+    pub targets: Vec<SuggestionTarget>,
+}
+
+/// Evaluate the current management view without changing it or sending anything.
+pub fn preview_suggestion_bulk(
+    store: &ProtocolStore,
+    parent: &Jid,
+    input: &SuggestionBulkInput,
+) -> Result<Option<SuggestionBulkPreview>> {
+    let Some(view) = suggestion_management(store, parent)? else {
+        return Ok(None);
+    };
+    evaluate(view, input).map(Some)
+}
+
+fn evaluate(
+    view: SuggestionManagement,
+    input: &SuggestionBulkInput,
+) -> Result<SuggestionBulkPreview> {
+    use SuggestionDecision::*;
+    let action = input.action;
+    // A06 applies the state map by group JID. A0w ignores headers and
+    // selects only 3Fq.A00 == 0, preserving section order and repetitions.
+    let rows: Vec<_> = view
+        .existing
+        .into_iter()
+        .chain(view.proposed)
+        .filter(|r| input.row_states.get(&r.jid).copied().unwrap_or(0) == 0)
+        .collect();
+    let mut result = SuggestionBulkPreview {
+        action,
+        decision: Empty,
+        eligible: rows.len(),
+        remaining: None,
+        targets: Vec::new(),
+    };
+    if rows.is_empty() {
+        return Ok(result);
+    }
+    // 3jP.invokeSuspend case 1, 019a..0200, before the capacity check.
+    if !input.available {
+        result.decision = Unavailable;
+        return Ok(result);
+    }
+    if !view.admin && action != SuggestionAction::Cancel {
+        result.decision = MemberRestricted;
+        return Ok(result);
+    }
+    if action == SuggestionAction::Approve {
+        let [used, limit] = input
+            .capacity
+            .ok_or_else(|| invalid("approval preview needs capacity"))?;
+        if used < 0 || limit < 0 {
+            return Err(invalid("invalid suggestion capacity"));
+        }
+        let count = i32::try_from(rows.len()).map_err(|_| invalid("too many suggestions"))?;
+        // 3jP 0218..029a uses Java int arithmetic and 2LC.A06/A07 pair order.
+        let excess = used.wrapping_add(count).wrapping_sub(limit);
+        if excess > 0 {
+            if used >= limit {
+                result.decision = Full;
+                return Ok(result);
+            }
+            if !input.confirmed {
+                result.decision = Confirm;
+                result.remaining = Some(count.wrapping_sub(excess));
+                return Ok(result);
+            }
+        }
+    }
+    // 029a..039e builds both lists in full even after confirmation.
+    // Ordinals 0/1 capture 7x4(group,creator), ordinal 2 captures groups.
+    result.decision = Selected;
+    result.targets = rows
+        .into_iter()
+        .map(|row| SuggestionTarget {
+            group: row.jid,
+            creator: (action != SuggestionAction::Cancel).then_some(row.creator),
+        })
+        .collect();
+    Ok(result)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::super::SuggestedGroup;
+    use super::*;
+    use SuggestionAction::*;
+    use SuggestionDecision::*;
+    fn view(admin: bool) -> SuggestionManagement {
+        let row = |id: &str, creator: &str, existing| SuggestedGroup {
+            parent: "901@g.us".into(),
+            jid: id.into(),
+            creator: creator.into(),
+            subject: None,
+            description: None,
+            creation_time: 1,
+            total_participants_count: 0,
+            is_existing_group: existing,
+            hidden_group: false,
+        };
+        SuggestionManagement {
+            admin,
+            existing: vec![row("903@g.us", "100@lid", true)],
+            proposed: vec![
+                row("902@g.us", "101@lid", false),
+                row("902@g.us", "102@lid", false),
+            ],
+        }
+    }
+    #[test]
+    fn suggested_groups_bulk_state_role_and_target_shapes() {
+        let mut i: SuggestionBulkInput =
+            serde_json::from_str(r#"{"action":"reject","available":false}"#).unwrap();
+        assert_eq!(evaluate(view(false), &i).unwrap().decision, Unavailable);
+        i.available = true;
+        assert_eq!(
+            evaluate(view(false), &i).unwrap().decision,
+            MemberRestricted
+        );
+        let result = evaluate(view(true), &i).unwrap();
+        assert!(!format!("{result:?}").contains("@"));
+        assert_eq!(result.targets[0].group, "903@g.us");
+        assert_eq!(result.targets[2].creator.as_deref(), Some("102@lid"));
+        i.row_states.insert("903@g.us".into(), -1);
+        assert!(!format!("{i:?}").contains("@"));
+        i.action = Cancel;
+        let result = evaluate(view(false), &i).unwrap();
+        assert_eq!(result.eligible, 2);
+        assert_eq!(
+            serde_json::to_value(result.targets).unwrap(),
+            serde_json::json!([{"group":"902@g.us"},{"group":"902@g.us"}])
+        );
+        i.row_states.insert("902@g.us".into(), 1);
+        i.available = false;
+        assert_eq!(evaluate(view(false), &i).unwrap().decision, Empty);
+    }
+    #[test]
+    fn suggested_groups_bulk_confirmation_keeps_all_rows() {
+        let mut i = SuggestionBulkInput {
+            action: Approve,
+            available: true,
+            capacity: None,
+            confirmed: false,
+            row_states: BTreeMap::new(),
+        };
+        assert!(evaluate(view(true), &i).is_err());
+        i.capacity = Some([2, 5]);
+        assert_eq!(evaluate(view(true), &i).unwrap().decision, Selected);
+        i.capacity = Some([3, 5]);
+        let prompt = evaluate(view(true), &i).unwrap();
+        assert_eq!(prompt.decision, Confirm);
+        assert_eq!(prompt.remaining, Some(2));
+        assert!(prompt.targets.is_empty());
+        i.confirmed = true;
+        assert_eq!(evaluate(view(true), &i).unwrap().targets.len(), 3);
+        i.capacity = Some([5, 5]);
+        assert_eq!(evaluate(view(true), &i).unwrap().decision, Full);
+        i.capacity = Some([-1, 5]);
+        assert!(evaluate(view(true), &i).is_err());
+    }
+}

@@ -1079,6 +1079,9 @@ enum GroupCmd {
         /// Inspect role-filtered existing and proposed groups without marking viewed.
         #[arg(long, conflicts_with_all=["counts","cache","reloaded","mark_viewed"])]
         management: bool,
+        /// Preview a bulk decision from JSON on stdin, without sending.
+        #[arg(long, conflicts_with_all=["counts","cache","reloaded","mark_viewed","management"])]
+        bulk_preview: bool,
         /// Record a local management view without sending a receipt.
         #[arg(long, conflicts_with_all=["counts","cache","reloaded"])]
         mark_viewed: bool,
@@ -3951,6 +3954,8 @@ mod identity_change_preview_cli_tests {
         };
         assert!(parse(&["--counts", "--view-time-seconds", "-1"]).is_ok());
         assert!(parse(&["--reloaded"]).is_ok());
+        assert!(parse(&["--bulk-preview"]).is_ok());
+        assert!(parse(&["--bulk-preview", "--mark-viewed"]).is_err());
         assert!(parse(&["--management"]).is_ok());
         assert!(parse(&["--management", "--mark-viewed"]).is_err());
         assert!(parse(&["--mark-viewed"]).is_ok());

@@ -15321,6 +15321,190 @@
         }
       }
     },
+    "/v1/groups/{parent}/suggestions/bulk-preview": {
+      "post": {
+        "tags": [
+          "Groups"
+        ],
+        "x-cli": "whatsapp-cli group suggestions",
+        "x-transport": [
+          "cli"
+        ],
+        "x-live": false,
+        "summary": "Preview bulk suggestion selection offline",
+        "operationId": "previewSuggestionBulk",
+        "description": "CLI only. Pipe up to 64 KiB of JSON to --bulk-preview. Exclusive with other modes. No queue, view time change or network operation. JSON output includes private targets.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Profile"
+          },
+          {
+            "$ref": "#/components/parameters/Store"
+          },
+          {
+            "$ref": "#/components/parameters/Account"
+          },
+          {
+            "$ref": "#/components/parameters/KeyEnv"
+          },
+          {
+            "$ref": "#/components/parameters/ProfilesDir"
+          },
+          {
+            "in": "path",
+            "name": "parent",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Parent group JID."
+          },
+          {
+            "name": "bulk_preview",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "boolean",
+              "const": true
+            },
+            "description": "--bulk-preview"
+          }
+        ],
+        "x-library": [
+          "whatsapp_api::transport::groups::preview_suggestion_bulk"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "action",
+                  "available"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "action": {
+                    "type": "string",
+                    "enum": [
+                      "approve",
+                      "reject",
+                      "cancel"
+                    ]
+                  },
+                  "available": {
+                    "type": "boolean",
+                    "description": "Simulated 07p.A0T result."
+                  },
+                  "capacity": {
+                    "type": [
+                      "array",
+                      "null"
+                    ],
+                    "items": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 2147483647
+                    },
+                    "minItems": 2,
+                    "maxItems": 2,
+                    "description": "Current count and limit for approval."
+                  },
+                  "confirmed": {
+                    "type": "boolean",
+                    "default": false
+                  },
+                  "row_states": {
+                    "type": "object",
+                    "additionalProperties": {
+                      "type": "integer",
+                      "format": "int32"
+                    },
+                    "description": "Group JID to local row state. Only zero or absent rows are selectable."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Local decision or null when there is no saved result.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "type": "null"
+                    },
+                    {
+                      "type": "object",
+                      "required": [
+                        "action",
+                        "decision",
+                        "eligible",
+                        "remaining",
+                        "targets"
+                      ],
+                      "properties": {
+                        "action": {
+                          "type": "string",
+                          "enum": [
+                            "approve",
+                            "reject",
+                            "cancel"
+                          ]
+                        },
+                        "decision": {
+                          "type": "string",
+                          "enum": [
+                            "empty",
+                            "unavailable",
+                            "member_restricted",
+                            "full",
+                            "confirm",
+                            "selected"
+                          ]
+                        },
+                        "eligible": {
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        "remaining": {
+                          "type": [
+                            "integer",
+                            "null"
+                          ]
+                        },
+                        "targets": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "required": [
+                              "group"
+                            ],
+                            "properties": {
+                              "group": {
+                                "type": "string"
+                              },
+                              "creator": {
+                                "type": "string",
+                                "description": "Omitted on cancel."
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/v1/groups/communities": {
       "get": {
         "tags": [

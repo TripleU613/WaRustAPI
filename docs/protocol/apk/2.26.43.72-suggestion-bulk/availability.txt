@@ -1,0 +1,56 @@
+# APK-derived structural disassembly: LX/07p;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A0T(Z) flags=0x1 registers=5
+  # full signature: LX/07p;->A0T()Z
+  0000..0004 op=62 sget-object v0, LX/00M;->A03:Ljava/lang/Boolean;
+  0004..000a op=6e invoke-virtual {v4}, LX/07p;->A0Z()Z
+  000a..000c op=0a move-result v0
+  000c..0010 op=38 if-eqz v0, +0xb
+  0010..0016 op=70 invoke-direct {v4}, LX/07p;->A02()LX/G1E;
+  0016..0018 op=0c move-result-object v0
+  0018..001e op=6e invoke-virtual {v0}, LX/G1E;->A09()Z
+  001e..0020 op=0a move-result v0
+  0020..0022 op=0f return v0
+  0022..0026 op=54 iget-object v0, v4, LX/07p;->A09:LX/00x;
+  0026..002c op=72 invoke-interface {v0}, LX/00x;->get()Ljava/lang/Object;
+  002c..002e op=0c move-result-object v2
+  002e..0032 op=1f check-cast v2, LX/0bt;
+  0032..0036 op=13 const/16 v1, #0x4e3
+  0036..003a op=54 iget-object v0, v2, LX/0bt;->A00:LX/05a;
+  003a..003e op=54 iget-object v0, v0, LX/05a;->A00:LX/00x;
+  003e..0044 op=72 invoke-interface {v0}, LX/00x;->get()Ljava/lang/Object;
+  0044..0046 op=0c move-result-object v0
+  0046..004a op=1f check-cast v0, LX/00X;
+  004a..0050 op=6e invoke-virtual {v0}, LX/00X;->A01()LX/00Y;
+  0050..0052 op=0c move-result-object v0
+  0052..0058 op=71 invoke-static {v0, v1}, LX/09H;->A03(LX/00Y;I)Ljava/lang/Object;
+  0058..005a op=0c move-result-object v3
+  005a..005e op=1f check-cast v3, LX/0B0;
+  005e..0062 op=54 iget-object v0, v2, LX/0bt;->A01:LX/0B8;
+  0062..0068 op=6e invoke-virtual {v0}, LX/0B8;->A0E()Landroid/net/ConnectivityManager;
+  0068..006a op=0c move-result-object v0
+  006a..006c op=12 const/4 v2, #0x0
+  006c..0070 op=38 if-eqz v0, +0x1c
+  0070..0076 op=6e invoke-virtual {v0}, Landroid/net/ConnectivityManager;->getActiveNetworkInfo()Landroid/net/NetworkInfo;
+  0076..0078 op=0c move-result-object v0
+  0078..007c op=38 if-eqz v0, +0x16
+  007c..0082 op=6e invoke-virtual {v0}, Landroid/net/NetworkInfo;->isConnected()Z
+  0082..0084 op=0a move-result v0
+  0084..0086 op=0f return v0
+  0086..0088 op=0d move-exception v1
+  0088..008e op=6e invoke-virtual {v1}, Ljava/lang/Throwable;->getCause()Ljava/lang/Throwable;
+  008e..0090 op=0c move-result-object v0
+  0090..0094 op=20 instance-of v0, v0, Landroid/os/DeadObjectException;
+  0094..0098 op=38 if-eqz v0, +0xa
+  0098..009c op=1a const-string v1, "networkstatemanager/deadOS"
+  009c..009e op=12 const/4 v0, #0x0
+  009e..00a4 op=6e invoke-virtual {v3, v1, v0, v2}, LX/0B0;->A0g(Ljava/lang/String;Ljava/lang/String;Z)V
+  00a4..00a6 op=12 const/4 v0, #0x0
+  00a6..00a8 op=0f return v0
+  00a8..00aa op=27 throw v1
+  # exception table: 1 try range(s)
+  # catch Ljava/lang/RuntimeException; code_units 0038..0043 -> 0043
+.end method

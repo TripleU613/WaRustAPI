@@ -4351,3 +4351,41 @@ the same group, repeated proposals, roster fallback, explicit rank changes,
 preserved response and counters, and mutually exclusive CLI modes.
 
 **Unknown.** Live refresh, contact presentation and UI callbacks remain open.
+
+## Bulk suggestion selection
+
+**Confirmed in Android 2.26.43.72.** [Management A06](apk/2.26.43.72-suggestion-bulk/state.txt)
+0048–009e looks up per-group state and preserves unmatched values.
+[3Fq](apk/2.26.43.72-suggestion-bulk/selection.txt) stores the state in A00.
+[Management A0w](apk/2.26.43.72-suggestion-bulk/bulk.txt) 003a–00e6 skips
+headers and nonzero states, preserving visible order. An empty list launches
+no job. [3jP.invokeSuspend](apk/2.26.43.72-suggestion-bulk/job.txt) case 1
+checks [07p.A0T](apk/2.26.43.72-suggestion-bulk/availability.txt) before the
+member restriction at 019a–0200. Members can only cancel.
+
+At 0218–029a approval computes excess as [first](apk/2.26.43.72-suggestion-bulk/first.txt)
+plus selected count minus [second](apk/2.26.43.72-suggestion-bulk/second.txt).
+With positive excess, first at or above second yields 2hP. Otherwise an
+unconfirmed operation yields 2hO with selected count and count minus excess.
+Confirmation proceeds with the whole list. At 029a–039e the
+[action ordinal](apk/2.26.43.72-suggestion-bulk/actions.txt) selects
+[group and creator pairs](apk/2.26.43.72-suggestion-bulk/target.txt) for
+approve or reject, and group IDs for cancel.
+
+**Inferred Rust mapping.** Treat the pair as current count and limit. Supply
+the predicate and view inputs as JSON on stdin (maximum 64 KiB). For example,
+
+```sh
+printf '%s\n' '{"action":"approve","available":true,"capacity":[8,10],"confirmed":false,"row_states":{}}' |
+  whatsapp-cli group suggestions 901@g.us --bulk-preview
+```
+
+`row_states` maps group JIDs to signed integer states, initially zero.
+A missing saved result returns null in JSON. Only `selected` includes private
+targets. Inspection does not queue a job, change view time or contact a server.
+
+**Offline tested.** Empty selection, nonzero state exclusion, repeated group
+IDs, member restriction, unavailable predicate, exact fit, partial capacity,
+confirmation, full capacity and invalid capacity.
+
+**Unknown.** Live capacity inputs, action transport and server results.

@@ -2699,8 +2699,50 @@ pub(super) fn group(cli: &super::Cli, cmd: &super::GroupCmd) -> Result<(), Error
             view_time_seconds,
             mark_viewed,
             management,
+            bulk_preview,
         } => {
             let parent = Jid::parse(parent)?;
+            if *bulk_preview {
+                use std::io::{IsTerminal, Read};
+                let stdin = std::io::stdin();
+                if stdin.is_terminal() {
+                    return Err(Error::invalid(
+                        "group",
+                        "pipe suggestion preview JSON to stdin",
+                    ));
+                }
+                let mut bytes = Vec::new();
+                stdin.lock().take(65537).read_to_end(&mut bytes)?;
+                if bytes.len() > 65536 {
+                    return Err(Error::invalid("group", "suggestion preview exceeds 64 KiB"));
+                }
+                let input = serde_json::from_slice(&bytes)
+                    .map_err(|_| Error::invalid("group", "invalid suggestion preview JSON"))?;
+                let preview = groups::preview_suggestion_bulk(&store, &parent, &input)?;
+                if cli.json {
+                    println!(
+                        "{}",
+                        serde_json::to_string_pretty(&preview).map_err(|_| Error::invalid(
+                            "group",
+                            "cannot encode suggestion preview"
+                        ))?
+                    );
+                } else if let Some(v) = preview {
+                    println!(
+                        "Offline {:?} preview: {:?}, {} eligible, {} selected",
+                        v.action,
+                        v.decision,
+                        v.eligible,
+                        v.targets.len()
+                    );
+                    if let Some(n) = v.remaining {
+                        println!("Remaining capacity: {n}");
+                    }
+                } else {
+                    println!("No saved suggestion result");
+                }
+                return Ok(());
+            }
             if *management {
                 let view = groups::suggestion_management(&store, &parent)?;
                 if cli.json {

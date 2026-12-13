@@ -33,6 +33,10 @@ pub use community::{
 };
 pub use description::GroupDescription;
 pub use settings::{GroupSettings, HistoryShareMode};
+pub use suggestions::bulk::{
+    SuggestionAction, SuggestionBulkInput, SuggestionBulkPreview, SuggestionDecision,
+    SuggestionTarget, preview_suggestion_bulk,
+};
 pub use suggestions::{
     SuggestionCache, SuggestionCounts, SuggestionManagement, apply_suggested_groups,
     mark_suggestions_viewed, prepare_suggested_groups, reloaded_suggested_groups,

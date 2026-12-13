@@ -88,8 +88,8 @@
     },
     {
       "apk_sha256": "887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e",
-      "bundles": 115,
-      "topics": 851,
+      "bundles": 116,
+      "topics": 861,
       "version": "2.26.43.72"
     }
   ],
@@ -184,6 +184,7 @@
       "crates/whatsapp-api/src/transport/groups/modify.rs": 12,
       "crates/whatsapp-api/src/transport/groups/settings.rs": 30,
       "crates/whatsapp-api/src/transport/groups/suggestions.rs": 29,
+      "crates/whatsapp-api/src/transport/groups/suggestions/bulk.rs": 10,
       "crates/whatsapp-api/src/transport/handshake.rs": 2,
       "crates/whatsapp-api/src/transport/identity_conflicts.rs": 152,
       "crates/whatsapp-api/src/transport/identity_notifications.rs": 141,
@@ -267,7 +268,7 @@
     },
     "missing": [],
     "scope": "crates/whatsapp-api/src/**/*.rs excluding generated proto code",
-    "total": 257,
+    "total": 258,
     "uncited": [
       "crates/whatsapp-api/src/binary/mod.rs",
       "crates/whatsapp-api/src/capabilities.rs",
@@ -560,6 +561,6 @@
         "topic": "writer"
       }
     ],
-    "total": 2734
+    "total": 2739
   }
 }
