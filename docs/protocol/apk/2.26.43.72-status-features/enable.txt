@@ -1,0 +1,48 @@
+# APK-derived structural disassembly: LX/Hdu;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method <init>(VLZ) flags=0x10001 registers=9
+  # full signature: LX/Hdu;-><init>(LX/08Y;Z)V
+  0000..0002 op=12 const/4 v0, #0x0
+  0002..0008 op=71 invoke-static {v7, v0}, LX/00l;->A09(Ljava/lang/Object;I)V
+  0008..000e op=70 invoke-direct {v6}, Ljava/lang/Object;-><init>()V
+  000e..0012 op=5b iput-object v7, v6, LX/Hdu;->A0T:LX/08Y;
+  0012..0016 op=5c iput-boolean v8, v6, LX/Hdu;->A0W:Z
+  0016..001a op=62 sget-object v1, LX/Ggz;->A00:LX/06B;
+  001a..0020 op=72 invoke-interface {v1}, Ljava/util/List;->size()I
+  0020..0022 op=0a move-result v0
+  0022..0026 op=23 new-array v0, v0, [Z
+  0026..002a op=5b iput-object v0, v6, LX/Hdu;->A0X:[Z
+  002a..0030 op=72 invoke-interface {v1}, Ljava/util/List;->iterator()Ljava/util/Iterator;
+  0030..0032 op=0c move-result-object v5
+  0032..0038 op=72 invoke-interface {v5}, Ljava/util/Iterator;->hasNext()Z
+  0038..003a op=0a move-result v0
+  003a..003c op=12 const/4 v4, #0x1
+  003c..0040 op=38 if-eqz v0, +0x22
+  0040..0046 op=72 invoke-interface {v5}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+  0046..0048 op=0c move-result-object v0
+  0048..004c op=1f check-cast v0, LX/Ggz;
+  004c..0050 op=54 iget-object v3, v6, LX/Hdu;->A0X:[Z
+  0050..0056 op=6e invoke-virtual {v0}, Ljava/lang/Enum;->ordinal()I
+  0056..0058 op=0a move-result v2
+  0058..005c op=54 iget-object v0, v0, LX/Ggz;->abProp:Ljava/lang/Integer;
+  005c..0060 op=38 if-eqz v0, +0xf
+  0060..0064 op=54 iget-object v1, v6, LX/Hdu;->A0T:LX/08Y;
+  0064..006a op=6e invoke-virtual {v0}, Ljava/lang/Number;->intValue()I
+  006a..006c op=0a move-result v0
+  006c..0072 op=6e invoke-virtual {v1, v0}, LX/00E;->A14(I)Z
+  0072..0074 op=0a move-result v0
+  0074..0078 op=39 if-nez v0, +0x3
+  0078..007a op=12 const/4 v4, #0x0
+  007a..007e op=4e aput-boolean v4, v3, v2
+  007e..0080 op=28 goto -0x26
+  0080..0084 op=5c iput-boolean v4, v6, LX/Hdu;->A0Q:Z
+  0084..008a op=71 invoke-static {}, LX/2L6;->A1E()Ljava/util/HashMap;
+  008a..008c op=0c move-result-object v0
+  008c..0090 op=5b iput-object v0, v6, LX/Hdu;->A0U:Ljava/util/Map;
+  0090..0094 op=5b iput-object v0, v6, LX/Hdu;->A0V:Ljava/util/Map;
+  0094..0096 op=0e return-void
+  # exception table: 0 try range(s)
+.end method

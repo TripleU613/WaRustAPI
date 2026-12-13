@@ -79,7 +79,7 @@ pub fn cache(json: bool) -> Result<(), Error> {
 }
 
 pub fn cache_read(json: bool) -> Result<(), Error> {
-    use whatsapp_api::model::status_ranking::{PostCache, PostRow};
+    use whatsapp_api::model::status_ranking::{PostCache, PostRow, features::FeatureSelection};
     #[derive(serde::Deserialize)]
     #[serde(deny_unknown_fields)]
     struct PostHistory {
@@ -100,6 +100,7 @@ pub fn cache_read(json: bool) -> Result<(), Error> {
         post_history: Option<PostHistory>,
         #[serde(default)]
         include_rates: bool,
+        feature_selection: Option<FeatureSelection>,
     }
     let Request {
         source,
@@ -108,6 +109,7 @@ pub fn cache_read(json: bool) -> Result<(), Error> {
         chat_context,
         post_history,
         include_rates,
+        feature_selection,
     } = read()?;
     let bytes = blobs
         .into_iter()
@@ -137,12 +139,19 @@ pub fn cache_read(json: bool) -> Result<(), Error> {
             input: &'a whatsapp_api::model::status_ranking::cache::RankingInputs,
             #[serde(skip_serializing_if = "Option::is_none")]
             rates: Option<std::collections::BTreeMap<String, f64>>,
+            #[serde(skip_serializing_if = "Option::is_none")]
+            numeric_features: Option<std::collections::BTreeMap<String, serde_json::Number>>,
         }
         // Stream one position at a time, including for duplicate user keys.
         serde_json::Serializer::new(std::io::stdout().lock())
-            .collect_seq(results.iter().map(|input| Preview {
-                input,
-                rates: include_rates.then(|| input.windows.ranking_rates(posts)),
+            .collect_seq(results.iter().map(|input| {
+                Preview {
+                    input,
+                    numeric_features: feature_selection
+                        .as_ref()
+                        .map(|selection| selection.numeric(input)),
+                    rates: include_rates.then(|| input.windows.ranking_rates(posts)),
+                }
             }))
             .map_err(std::io::Error::other)?;
         println!();

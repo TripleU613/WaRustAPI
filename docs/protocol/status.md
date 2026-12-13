@@ -1157,3 +1157,37 @@ reciprocal rates. The preview reports the values before
 [Hdu.A00](apk/2.26.43.72-status-rates/insert.txt) checks the feature mask
 and personalization setting. **Unknown.** Device feature selection,
 model weights and final ordering.
+
+## Numeric feature selection
+
+**Confirmed, Android 2.26.43.72.** [Ggz class initialization](apk/2.26.43.72-status-rates/keys.txt)
+constructs 92 entries. Its [constructor](apk/2.26.43.72-status-features/feature.txt)
+uses arguments one, three and five for the nullable property ID, key and
+personalization bit. [Hdu initialization](apk/2.26.43.72-status-features/enable.txt)
+002a–007e enables keys with no property or a true property value.
+[Hdu.A00](apk/2.26.43.72-status-rates/insert.txt) skips missing numbers,
+disabled keys and personalized keys when A0S is set. The
+[float](apk/2.26.43.72-status-features/float.txt) and
+[boolean](apk/2.26.43.72-status-features/boolean.txt) helpers delegate to it.
+[HYZ.A01](apk/2.26.43.72-status-features/flag.txt) maps true and false to
+one and zero while preserving null.
+
+[Hdu.A05](apk/2.26.43.72-status-rates/assemble.txt) 001c–01fa supplies
+the platform, mentions, close sharing and business indicators. At
+04fe–057c [group inputs](apk/2.26.43.72-status-features/group.txt) retain
+zero positions but only positive totals. At 05ea–09c0 the method adds
+engagement rates, impressions, post totals and call data. A missing audio
+or video pair at 090c or 0956 branches to 0b46 or 0b3a. Those paths
+supply a null numerator and resume at 0918 or 0962, yielding zero via
+[GoI.A00](apk/2.26.43.72-status-rates/ratio.txt). An absent H1H instead
+branches from 08f8 or 0942 to 0b4c or 0b40 and omits the rate.
+
+**Local implementation.** Add `"feature_selection":{"omit_personalised":false,"enabled_properties":[28045]}`
+to a status-cache-read request for the supported `numeric_features`.
+Property 28045 enables the three dwell averages when personalization
+is allowed. The selection applies only to that map. Diagnostic inputs and
+the separately requested rates remain unfiltered. Omit the selection to
+skip the map. The library also checks individual names with `allows`.
+
+**Unknown.** The caller supplies the device settings. The preview has
+no categorical vector, full per-story inputs or model evaluation.

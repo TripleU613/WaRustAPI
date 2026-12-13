@@ -2297,6 +2297,26 @@
       "description": "Rank resolved frequent group rows by summed type counts and effective chat time."
     },
     {
+      "symbol": "whatsapp_api::model::status_ranking::features::FeatureSelection::allows",
+      "x-cli": "status-cache-read",
+      "x-transport": [
+        "library",
+        "cli"
+      ],
+      "x-live": false,
+      "description": "Check a known Android feature against the property and personalization settings."
+    },
+    {
+      "symbol": "whatsapp_api::model::status_ranking::features::FeatureSelection::numeric",
+      "x-cli": "status-cache-read",
+      "x-transport": [
+        "library",
+        "cli"
+      ],
+      "x-live": false,
+      "description": "Project the supported numeric feature subset from resolved reader inputs."
+    },
+    {
       "symbol": "whatsapp_api::model::status_ranking::Windows::ranking_rates",
       "x-cli": "status-cache-read",
       "x-transport": ["library", "cli"],
@@ -23903,6 +23923,8 @@
         "operationId": "statusCacheRead",
         "x-library": [
           "whatsapp_cli::status_engagement::cache_read",
+          "whatsapp_api::model::status_ranking::features::FeatureSelection::numeric",
+          "whatsapp_api::model::status_ranking::features::FeatureSelection::allows",
           "whatsapp_api::model::status_ranking::Windows::ranking_rates",
           "whatsapp_api::model::status_ranking::PostCache::counts",
           "whatsapp_api::model::status_ranking::cache::CacheInput::read",
@@ -23924,6 +23946,27 @@
                 "properties": {
                   "source": {
                     "$ref": "#/paths/~1v1~1diagnostics~1status-window-cache/post/requestBody/content/application~1json/schema"
+                  },
+                  "feature_selection": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "omit_personalised": {
+                        "type": "boolean"
+                      },
+                      "enabled_properties": {
+                        "type": "array",
+                        "items": {
+                          "type": "integer",
+                          "format": "int32"
+                        }
+                      }
+                    },
+                    "required": [
+                      "omit_personalised",
+                      "enabled_properties"
+                    ],
+                    "description": "Apply only to numeric_features. The raw preview and optional rates remain unfiltered."
                   },
                   "include_rates": {
                     "type": "boolean",
@@ -24219,6 +24262,154 @@
                             "type": "null"
                           }
                         ]
+                      },
+                      "numeric_features": {
+                        "type": "object",
+                        "description": "Partial numeric projection when feature_selection is supplied. Unknown values and disabled keys are omitted.",
+                        "properties": {
+                          "ctr_at_1d": {
+                            "type": "number"
+                          },
+                          "view_rate_at_1d": {
+                            "type": "number"
+                          },
+                          "like_rate_at_1d": {
+                            "type": "number"
+                          },
+                          "text_reply_rate_at_1d": {
+                            "type": "number"
+                          },
+                          "quick_reply_rate_at_1d": {
+                            "type": "number"
+                          },
+                          "reshare_at_1d": {
+                            "type": "number"
+                          },
+                          "avg_dwell_time_at_1d": {
+                            "type": "number"
+                          },
+                          "reverse_view_rate_at_1d": {
+                            "type": "number"
+                          },
+                          "reciprocal_view_score_at_1d": {
+                            "type": "number"
+                          },
+                          "ctr_at_7d": {
+                            "type": "number"
+                          },
+                          "view_rate_at_7d": {
+                            "type": "number"
+                          },
+                          "like_rate_at_7d": {
+                            "type": "number"
+                          },
+                          "text_reply_rate_at_7d": {
+                            "type": "number"
+                          },
+                          "quick_reply_rate_at_7d": {
+                            "type": "number"
+                          },
+                          "reshare_at_7d": {
+                            "type": "number"
+                          },
+                          "avg_dwell_time_at_7d": {
+                            "type": "number"
+                          },
+                          "reverse_view_rate_at_7d": {
+                            "type": "number"
+                          },
+                          "reciprocal_view_score_at_7d": {
+                            "type": "number"
+                          },
+                          "ctr_at_30d": {
+                            "type": "number"
+                          },
+                          "view_rate_at_30d": {
+                            "type": "number"
+                          },
+                          "like_rate_at_30d": {
+                            "type": "number"
+                          },
+                          "text_reply_rate_at_30d": {
+                            "type": "number"
+                          },
+                          "quick_reply_rate_at_30d": {
+                            "type": "number"
+                          },
+                          "reshare_at_30d": {
+                            "type": "number"
+                          },
+                          "avg_dwell_time_at_30d": {
+                            "type": "number"
+                          },
+                          "reverse_view_rate_at_30d": {
+                            "type": "number"
+                          },
+                          "reciprocal_view_score_at_30d": {
+                            "type": "number"
+                          },
+                          "platform": {
+                            "type": "integer"
+                          },
+                          "is_user_mentioned": {
+                            "type": "integer"
+                          },
+                          "is_group_mentioned": {
+                            "type": "integer"
+                          },
+                          "is_close_sharing_status": {
+                            "type": "integer"
+                          },
+                          "is_business_account": {
+                            "type": "integer"
+                          },
+                          "common_frequent_groups_no": {
+                            "type": "integer"
+                          },
+                          "most_frequent_groups_pos": {
+                            "type": "integer"
+                          },
+                          "common_recent_groups_no": {
+                            "type": "integer"
+                          },
+                          "most_recent_groups_pos": {
+                            "type": "integer"
+                          },
+                          "total_common_groups": {
+                            "type": "integer"
+                          },
+                          "audio_calls_30d": {
+                            "type": "integer"
+                          },
+                          "video_calls_30d": {
+                            "type": "integer"
+                          },
+                          "impressions_at_1d": {
+                            "type": "integer"
+                          },
+                          "impressions_at_7d": {
+                            "type": "integer"
+                          },
+                          "impressions_at_30d": {
+                            "type": "integer"
+                          },
+                          "posted_statuses_1d": {
+                            "type": "integer"
+                          },
+                          "posted_statuses_7d": {
+                            "type": "integer"
+                          },
+                          "posted_statuses_30d": {
+                            "type": "integer"
+                          },
+                          "audio_call_rate_30d": {
+                            "type": "number"
+                          },
+                          "video_call_rate_30d": {
+                            "type": "number"
+                          }
+                        },
+                        "additionalProperties": false
                       },
                       "rates": {
                         "type": "object",

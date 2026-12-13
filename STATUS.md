@@ -1,3 +1,5 @@
+**Status feature selection (2026-12-13, offline).** [Numeric preview](docs/protocol/status.md#numeric-feature-selection) applies supplied property and personalization settings. The catalog covers 92 keys. Numeric projection covers a subset and model scoring remains open.
+
 **Status engagement rates (2026-12-13, offline).** [Rate preview](docs/protocol/status.md#engagement-rate-preview) computes nine values per window. Feature selection and final ordering remain open.
 
 **Account post totals (2026-12-13, offline).** The status reader [sums account posts](docs/protocol/status.md#account-post-totals) from three calendar cutoffs, including today. Final ranking remains open.

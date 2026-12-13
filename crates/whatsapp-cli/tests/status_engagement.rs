@@ -534,3 +534,54 @@ fn ranking_rates_use_merged_rows_and_float_arithmetic() {
     data["include_rates"] = false.into();
     assert!(preview(&data)[0].get("rates").is_none());
 }
+
+#[test]
+fn numeric_features_respect_personalisation_properties_and_sparse_calls() {
+    let mut data = serde_json::json!({
+        "source":{"input":{"today":100,"day":90,"week":30,"thirty_days":1,"users":[1,2],
+            "signals":[[1,{"user_mentioned_count":1,"group_mentioned_count":-1}]],
+            "rows":[{"user":1,"date_time":100,"counts":{"views":1,"impressions":2,"dwell_time_ms":1500}}]},
+            "call_log":[{"user":1,"duration":1,"timestamp":100,"video":0,"group":0,"link":0}]},
+        "blobs":[], "stored_participants":{"frequent":[[1]],"recent":[]},
+        "feature_selection":{"omit_personalised":false,"enabled_properties":[]}
+    });
+    let preview = |request: &serde_json::Value| {
+        let out = run(&request.to_string(), "status-cache-read");
+        assert!(
+            out.status.success(),
+            "{}",
+            String::from_utf8_lossy(&out.stderr)
+        );
+        serde_json::from_slice::<Vec<serde_json::Value>>(&out.stdout).unwrap()
+    };
+    let result = preview(&data);
+    let first = &result[0]["numeric_features"];
+    let second = &result[1]["numeric_features"];
+    assert_eq!(first["platform"], 2);
+    assert_eq!(first["view_rate_at_1d"], 0.5);
+    assert_eq!(first["most_frequent_groups_pos"], 0);
+    assert_eq!(first["total_common_groups"], 1);
+    assert_eq!(first["audio_call_rate_30d"], 1.0);
+    assert_eq!(second["audio_calls_30d"], 1);
+    assert_eq!(second["audio_call_rate_30d"], 0.0);
+    data["source"].as_object_mut().unwrap().remove("call_log");
+    assert!(
+        preview(&data)[1]["numeric_features"]
+            .get("audio_call_rate_30d")
+            .is_none()
+    );
+    assert!(second.get("total_common_groups").is_none());
+    assert!(first.get("avg_dwell_time_at_1d").is_none());
+    data["feature_selection"]["enabled_properties"] = serde_json::json!([28045]);
+    assert_eq!(
+        preview(&data)[0]["numeric_features"]["avg_dwell_time_at_1d"],
+        1.5
+    );
+    data["feature_selection"]["omit_personalised"] = true.into();
+    let filtered = preview(&data);
+    assert_eq!(
+        filtered[0]["numeric_features"],
+        serde_json::json!({"platform":2,"is_user_mentioned":1,"is_group_mentioned":0,"is_close_sharing_status":0})
+    );
+    assert!(filtered[0].get("rates").is_none());
+}

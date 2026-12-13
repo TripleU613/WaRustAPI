@@ -1,0 +1,22 @@
+# APK-derived structural disassembly: LX/Hdu;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A01(VLLLL) flags=0x19 registers=6
+  # full signature: LX/Hdu;->A01(LX/Ggz;LX/Hdu;Ljava/lang/String;Ljava/util/HashMap;)V
+  0000..0004 op=38 if-eqz v4, +0x19
+  0004..0008 op=54 iget-object v1, v3, LX/Hdu;->A0X:[Z
+  0008..000e op=6e invoke-virtual {v2}, Ljava/lang/Enum;->ordinal()I
+  000e..0010 op=0a move-result v0
+  0010..0014 op=47 aget-boolean v0, v1, v0
+  0014..0018 op=38 if-eqz v0, +0xf
+  0018..001c op=55 iget-boolean v0, v3, LX/Hdu;->A0S:Z
+  001c..0020 op=38 if-eqz v0, +0x6
+  0020..0024 op=55 iget-boolean v0, v2, LX/Ggz;->isPersonalised:Z
+  0024..0028 op=39 if-nez v0, +0x7
+  0028..002c op=54 iget-object v0, v2, LX/Ggz;->key:Ljava/lang/String;
+  002c..0032 op=6e invoke-virtual {v5, v0, v4}, Ljava/util/AbstractMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+  0032..0034 op=0e return-void
+  # exception table: 0 try range(s)
+.end method
