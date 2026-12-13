@@ -1,3 +1,5 @@
+**Reply invalidation (2026-12-13, offline).** [New journal changes](docs/protocol/quoted-media.md#preview-invalidation-after-journal-updates) suppress the original preview after edits, revocations and deletions. Earlier history is not backfilled.
+
 **Direct reply eligibility (2026-12-13, offline).** [Saved incoming previews](docs/protocol/quoted-media.md#direct-preview-checkpoint-eligibility) require a decrypted checkpoint. Consumed and unclassified rows retain only the target reference.
 
 **Saved selection previews (2026-12-13, offline).** [Display-only responses](docs/protocol/selection-replies.md#saved-selection-previews) omit action data. Unknown or mixed roots no longer pass through saved reply reconstruction. Call previews omit participant identities. Native display remains unverified.

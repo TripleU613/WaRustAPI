@@ -970,8 +970,19 @@ fn quote_for(
     let peer_lid = super::inbox::lid_for(store, peer)?;
     let (participant, quoted) = if target.key.direction == Direction::Incoming {
         let key = format!("received:{}:{id}", peer.to_non_ad());
-        let saved: Option<serde_json::Value> =
-            store.read(|tx| tx.get_json(Table::Checkpoints, key.as_bytes(), 1))?;
+        let saved: Option<serde_json::Value> = store.read(|tx| {
+            if tx
+                .get(
+                    Table::Checkpoints,
+                    crate::store::stale_quote_key(tx.generation(), &target.key)?.as_bytes(),
+                    1,
+                )?
+                .is_some()
+            {
+                return Ok(None);
+            }
+            tx.get_json(Table::Checkpoints, key.as_bytes(), 1)
+        })?;
         // Only inbox's decrypted checkpoint publishes a message body.
         // A terminal marker takes precedence over any stale protobuf.
         let quoted = saved
@@ -981,7 +992,17 @@ fn quote_for(
             .unwrap_or_else(|| super::quotes::conversation(""));
         (peer_lid.unwrap_or_else(|| peer.to_non_ad()), quoted)
     } else {
+        let stale = store
+            .read(|tx| {
+                tx.get(
+                    Table::Checkpoints,
+                    crate::store::stale_quote_key(tx.generation(), &target.key)?.as_bytes(),
+                    1,
+                )
+            })?
+            .is_some();
         let quoted = own_entry
+            .filter(|_| !stale)
             .and_then(|entry| match entry.intent.content {
                 MessageContent::Text { body, .. } => Some(super::quotes::conversation(&body)),
                 _ => None,
@@ -5242,6 +5263,71 @@ mod quote_scope_tests {
         },
         store::{MasterKey, OpenOptions, StaticKeySource},
     };
+    #[test]
+    fn journal_deletion_prevents_requoting_the_retained_parent() {
+        let dir = tempfile::tempdir().unwrap();
+        let store = ProtocolStore::open(OpenOptions {
+            path: dir.path().join("media-quote.redb"),
+            account_id: AccountId::new("fixture").unwrap(),
+            key_source: std::sync::Arc::new(StaticKeySource::new(MasterKey::from_bytes([6; 32]))),
+            create: true,
+        })
+        .unwrap();
+        let account = AccountRecord {
+            own_jid: Some(Jid::parse("15555550199@s.whatsapp.net").unwrap()),
+            ..Default::default()
+        };
+        let peer = Jid::parse("15555550101@s.whatsapp.net").unwrap();
+
+        let target = MessageRef {
+            key: MessageKey {
+                chat: ChatId::from_jid(&peer).unwrap(),
+                direction: Direction::Incoming,
+                sender: None,
+                id: MessageId::new("PREVIEW").unwrap(),
+            },
+        };
+
+        let raw = super::super::quotes::conversation("private parent");
+        let checkpoint = format!("received:{peer}:PREVIEW");
+        store
+            .write(|tx| {
+                tx.put_json(
+                    Table::Checkpoints,
+                    checkpoint.as_bytes(),
+                    1,
+                    &serde_json::json!({"status":"decrypted","protobuf":raw}),
+                )
+            })
+            .unwrap();
+        let preview = || {
+            let reply = reply_payload_for(&store, &account, &peer, &target, "ok").unwrap();
+            super::super::quotes::decode(&reply)
+                .unwrap()
+                .quoted
+                .unwrap()
+        };
+        let before = store.journal_head().unwrap();
+        let aborted: Result<()> = store.write(|tx| {
+            tx.append_event(crate::sync::SyncEvent::MessageDeleted(target.key.clone()))?;
+            Err(Error::invalid("fixture", "rollback"))
+        });
+        assert!(aborted.is_err());
+        assert_eq!(store.journal_head().unwrap(), before);
+        assert_eq!(preview(), raw);
+        let mut other = target.key.clone();
+        other.direction = Direction::Outgoing;
+        store
+            .append_event(crate::sync::SyncEvent::MessageDeleted(other))
+            .unwrap();
+        assert_eq!(preview(), raw);
+        let deletion = store
+            .append_event(crate::sync::SyncEvent::MessageDeleted(target.key.clone()))
+            .unwrap();
+        assert_eq!(preview(), super::super::quotes::conversation(""));
+        store.write(|tx| tx.trim_events(deletion.cursor)).unwrap();
+        assert_eq!(preview(), super::super::quotes::conversation(""));
+    }
     #[test]
     fn direct_quote_requires_a_decrypted_parent_even_when_bytes_remain() {
         let dir = tempfile::tempdir().unwrap();

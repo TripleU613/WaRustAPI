@@ -241,3 +241,28 @@ checks the preview and reads back the original record after each case.
 **Unknown.** Android's storage policy. The Android 2.26.43.72 FQr.C9P
 [evidence for constructing a snapshot](messaging-transport.md#saved-audio-quote-snapshots)
 describes message construction. Rust checkpoint statuses are local.
+
+## Preview invalidation after journal updates
+
+**Observed offline.** With an intact decrypted checkpoint, appending
+MessageDeleted previously left a direct reply able to copy the original
+text. The journal and the original checkpoint have separate lifetimes.
+
+**Confirmed static.** Android 2.26.37.71 [Bua.CF4](sender-revoke.md)
+identifies a revoked parent by its message key. Android 2.26.37.71
+[152.A00](message-edit.md) distinguishes terminal parents from editable
+ones. Neither trace establishes how Android rebuilds a quoted preview.
+
+**Inferred local policy.** A newly journaled deletion, revocation or edit
+invalidates the original preview in the same store transaction. The marker
+contains no message text. Its hashed key separates account generations, chats, direction and
+wire ID. Incoming group keys additionally separate authors, ignoring
+device suffixes. A missing group author suppresses every matching author.
+The marker survives journal trimming. Group reservation rechecks it.
+The reply keeps its target with an empty preview, without reconstructing
+an edit from the original message.
+
+**Unknown and limits.** This does not backfill pre-existing history,
+erase original records or retract already prepared messages. Direct
+lookup checks eligibility when constructing the preview. Android rendering
+and live behavior remain unverified.

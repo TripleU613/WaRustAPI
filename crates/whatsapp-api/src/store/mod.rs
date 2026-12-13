@@ -820,6 +820,33 @@ fn bytes_to_u64(b: &[u8]) -> u64 {
     u64::from_be_bytes(a)
 }
 
+// A journal update can invalidate the saved body without replacing its
+// authenticated checkpoint. Keep a content-free marker across journal trims.
+// Direct identifiers use the chat and direction. Incoming group IDs also
+// require the participant, as in group_inbox::select.
+pub(crate) fn stale_quote_key(
+    generation: AccountGeneration,
+    key: &crate::model::message::MessageKey,
+) -> Result<String> {
+    use crate::model::{jid::Server, message::Direction};
+    let chat = key.chat.jid().to_non_ad();
+    let author = if chat.server == Server::Group && key.direction == Direction::Incoming {
+        key.sender
+            .as_ref()
+            .map(|sender| sender.to_jid().to_non_ad().to_string())
+    } else {
+        None
+    };
+    let data = to_json(&(
+        generation.0,
+        chat.to_string(),
+        key.direction == Direction::Incoming,
+        author,
+        key.id.as_str(),
+    ))?;
+    Ok(format!("stale-quote:{}", hex::encode(Sha256::digest(data))))
+}
+
 fn to_json<T: Serialize>(v: &T) -> Result<Vec<u8>> {
     serde_json::to_vec(v).map_err(|e| StoreError::Serialization(e.to_string()).into())
 }
@@ -1457,6 +1484,27 @@ impl WriteTx<'_> {
             .map_err(StoreError::from)?;
         drop(events);
         poll::index_proposal(self, &rec.event, cursor, event_id)?;
+        use crate::model::message::MessageChange;
+        let stale = match &rec.event {
+            SyncEvent::MessageDeleted(key) => Some(key),
+            SyncEvent::MessageUpdated(update)
+                if matches!(
+                    &update.change,
+                    MessageChange::Revoked { .. } | MessageChange::Edited(_)
+                ) =>
+            {
+                Some(&update.key)
+            }
+            _ => None,
+        };
+        if let Some(key) = stale {
+            self.put_json(
+                Table::Checkpoints,
+                stale_quote_key(self.generation, key)?.as_bytes(),
+                1,
+                &true,
+            )?;
+        }
         Ok(EventEnvelope {
             account_id: self.store.account_id.clone(),
             account_generation: self.generation,

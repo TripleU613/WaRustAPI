@@ -50,6 +50,7 @@ fn parent(
 ) -> Result<Parent> {
     store.read(|tx| {
         parent_in(
+            tx.generation(),
             chat,
             target,
             include_text,
@@ -60,6 +61,7 @@ fn parent(
     })
 }
 fn parent_in(
+    generation: crate::model::ids::AccountGeneration,
     chat: &Jid,
     target: &MessageRef,
     include_text: bool,
@@ -69,6 +71,21 @@ fn parent_in(
 ) -> Result<Parent> {
     if chat.server != Server::Group || target.key.chat.jid().to_non_ad() != chat.to_non_ad() {
         return Err(invalid("target belongs to another chat or is not a group"));
+    }
+    let mut include_text = include_text;
+    if include_text {
+        let key = crate::store::stale_quote_key(generation, &target.key)?;
+        include_text = get(key.as_bytes())?.is_none();
+        if include_text
+            && target.key.direction == Direction::Incoming
+            && target.key.sender.is_some()
+        {
+            // A deletion without a participant cannot safely select an author.
+            let mut unknown = target.key.clone();
+            unknown.sender = None;
+            include_text =
+                get(crate::store::stale_quote_key(generation, &unknown)?.as_bytes())?.is_none();
+        }
     }
     if target.key.direction == Direction::Outgoing {
         let entry = outgoing()?;
@@ -191,6 +208,7 @@ pub(crate) struct ReferenceGuard {
 impl ReferenceGuard {
     pub(crate) fn validate_in(&self, tx: &crate::store::WriteTx<'_>) -> Result<()> {
         let current = match parent_in(
+            tx.generation(),
             &self.chat,
             &self.target,
             self.include_text,
@@ -541,6 +559,51 @@ pub(super) mod tests {
                     .unwrap()
             );
         }
+    }
+    #[test]
+    fn group_preview_rechecks_edits_and_scopes_deletions_to_the_author() {
+        let dir = tempfile::tempdir().unwrap();
+        let store = super::super::group_fanout::tests::open(&dir.path().join("preview.redb"));
+        let chat = jid("120363000000000001@g.us");
+        let own = jid("111111111111111@lid");
+        let sender = jid("222222222222222:3@lid");
+        let content = MessageContent::Text {
+            body: "reply".into(),
+            quoted: Some(reference(&chat, &sender, false)),
+            style: Default::default(),
+        };
+
+        use crate::{
+            model::message::{MessageChange, MessageUpdate},
+            sync::SyncEvent,
+        };
+        save_parent(&store, &chat, &sender, &quotes::conversation("old")).unwrap();
+        let other = reference(&chat, &jid("333333333333333@lid"), false);
+        store
+            .append_event(SyncEvent::MessageDeleted(other.key))
+            .unwrap();
+        let (original, _, guard) =
+            guarded_payload(&store, &chat, &own, &content, Timestamp::now()).unwrap();
+        assert_eq!(
+            quotes::decode(&original).unwrap().quoted,
+            Some(quotes::conversation("old"))
+        );
+        let update = SyncEvent::MessageUpdated(MessageUpdate {
+            key: reference(&chat, &sender, false).key,
+            change: MessageChange::Edited(Box::new(MessageContent::Text {
+                body: "new".into(),
+                quoted: None,
+                style: Default::default(),
+            })),
+            server_timestamp: None,
+        });
+        store.append_event(update).unwrap();
+        assert!(store.write(|tx| guard.validate_in(tx)).is_err());
+        let (current, _) = payload(&store, &chat, &own, &content).unwrap();
+        assert_eq!(
+            quotes::decode(&current).unwrap().quoted,
+            Some(quotes::conversation(""))
+        );
     }
     #[test]
     fn group_preview_does_not_flatten_expiring_or_mixed_text() {
