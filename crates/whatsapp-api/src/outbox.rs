@@ -207,6 +207,9 @@ fn validate(req: &SendRequest, limits: &Limits) -> Result<()> {
         MessageContent::KeepInChat { target, .. } => {
             crate::transport::chat_settings::validate_keep(req.chat.jid(), target)
         }
+        MessageContent::TemplateMenu { .. } => {
+            Err(Error::invalid("content", "template menus are receive-only"))
+        }
         MessageContent::ButtonMenu { .. } => {
             Err(Error::invalid("content", "button menus are receive-only"))
         }

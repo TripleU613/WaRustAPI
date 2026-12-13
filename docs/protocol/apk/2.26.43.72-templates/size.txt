@@ -1,0 +1,20 @@
+# class: LX/2A9;
+# extends: Ljava/lang/Enum;
+
+.method public forNumber(LI)  # .registers 2
+    # full signature: LX/2A9;->forNumber(I)LX/2A9;
+    0000..0002  const/4  v0, #0x1
+    0002..0006  if-eq  v1, v0, +0x10
+    0006..0008  const/4  v0, #0x2
+    0008..000c  if-eq  v1, v0, +0xa
+    000c..000e  const/4  v0, #0x3
+    000e..0012  if-eq  v1, v0, +0x4
+    0012..0014  const/4  v0, #0x0
+    0014..0016  return-object  v0
+    0016..001a  sget-object  v0, LX/2A9;->A01:LX/2A9;
+    001a..001c  return-object  v0
+    001c..0020  sget-object  v0, LX/2A9;->A03:LX/2A9;
+    0020..0022  return-object  v0
+    0022..0026  sget-object  v0, LX/2A9;->A02:LX/2A9;
+    0026..0028  return-object  v0
+.end method

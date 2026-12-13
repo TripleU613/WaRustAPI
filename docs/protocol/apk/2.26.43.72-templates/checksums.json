@@ -1,0 +1,86 @@
+{
+  "Dat.fields.txt": {
+    "bytes": 91,
+    "sha256": "ceb5ac9d699d2f63bab01ce66ff6f0c4797d8b4e6600c62846a9ebd5250a11b5"
+  },
+  "Dat.txt": {
+    "bytes": 3045,
+    "sha256": "5345032882c0b9b0698900caa492d57c0fa2c5ee16b62479c338322455437148"
+  },
+  "Dau.fields.txt": {
+    "bytes": 82,
+    "sha256": "a6ad94ec436f046e28b4dbc7fed7d6f9e6840631224acac245dc99b37c3482ec"
+  },
+  "Dau.txt": {
+    "bytes": 3036,
+    "sha256": "2e2dfcb339abfe4151fbcf10e2aa6f820690464828aac5415e41fbf6cdf57439"
+  },
+  "DfO.fields.txt": {
+    "bytes": 191,
+    "sha256": "33941ae79887cc73661c1d332918671b22a676194a4bf1b432c43e4e27473e6f"
+  },
+  "DfO.txt": {
+    "bytes": 3621,
+    "sha256": "44645f26ca5e7c604dfb02b22edaafad09a7d3eff04d3a5f4175dc1babac83d1"
+  },
+  "DgY.txt": {
+    "bytes": 4374,
+    "sha256": "07c082b56153cd3f9aa41593849b926533f0f8451f171fdbd0dea665f3c33995"
+  },
+  "DiG.txt": {
+    "bytes": 3566,
+    "sha256": "1e98cb9289a0f19a44a2a31c9b8a36243edc38381bb4810e742a882b1a94458f"
+  },
+  "DiS.refs.txt": {
+    "bytes": 2720,
+    "sha256": "a03918a0670752b2e0c615af8e6dc2e3d100a897338646c3ff6048fe0ec75848"
+  },
+  "DiS.txt": {
+    "bytes": 3828,
+    "sha256": "755af55386c1096ba1fc2e3fda4212138811550831c00e07d4be7151ac82a895"
+  },
+  "README.md": {
+    "bytes": 319,
+    "sha256": "f72e36be68ae9c008cea96124c7d386d89bb84430e206cd5a272958feb158497"
+  },
+  "buttons.txt": {
+    "bytes": 6882,
+    "sha256": "8fb6659d3f6cb66d648f4b2b5580ce3ac58e2cd6ade99367181f755e22386471"
+  },
+  "fallback.txt": {
+    "bytes": 537,
+    "sha256": "e0ee545ad20cc7a0f367eea4b0115f8b7db0973a60d969974c7c90774882e4b5"
+  },
+  "label.txt": {
+    "bytes": 1273,
+    "sha256": "2e8f26f4437aa15a6ae07e5300e5450b54640d2539c79f67086ba5e193562b59"
+  },
+  "link.txt": {
+    "bytes": 553,
+    "sha256": "b9d8f38b913a4801136ee99410941f3414a974151c735ed3a659aa2aa30601f0"
+  },
+  "manifest.json": {
+    "bytes": 1000,
+    "sha256": "af9eafff8b7060c2d4513d4adb98ec0d35c98c8b86dcf2b4ab47a31ae8fd25ef"
+  },
+  "primary.txt": {
+    "bytes": 356,
+    "sha256": "5ef2e85e71249087e73082cb5b0222fe733db4415eb996b6c1623c752e7f437a"
+  },
+  "reader.txt": {
+    "bytes": 16323,
+    "sha256": "bbb276c1adc8ef0f4df63696fa7fd0d3f0ed0eb0bb4442c0ce7bc1e9f1909b1f"
+  },
+  "size.txt": {
+    "bytes": 697,
+    "sha256": "b5b6e791719287f617dae710fd163955d82781c6caf4ed978adf117dd4bb7326"
+  },
+  "targets.json": {
+    "bytes": 3844,
+    "sha256": "3659a57469901d09cf23df33a8e31579da31c912a4326a944b8745c2f7847cc2"
+  },
+  "values.txt": {
+    "bytes": 1241,
+    "sha256": "0ad93f75d6dbd79abe7858c49274098ebdc21becf41c952a372bb94c74e3c6a3"
+  }
+}

@@ -1,0 +1,8 @@
+# LX/DfO;  (5 fields)
+#   followed helper LX/DBg;->A1a
+#   followed helper LX/8t1;->A1X
+   1  displayText
+   2  url
+   3  consentedUsersUrl
+   4  webviewPresentation
+   5  webviewInteraction

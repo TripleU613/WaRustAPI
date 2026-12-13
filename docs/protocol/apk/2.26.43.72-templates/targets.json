@@ -1,0 +1,142 @@
+{
+  "template-menu-buttons": {
+    "class": "LX/F2S;",
+    "file": "buttons.txt",
+    "method_filter": "A03",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/template.rs",
+      "crates/whatsapp-api/src/model/menu.rs"
+    ]
+  },
+  "template-menu-dat": {
+    "class": "LX/Dat;",
+    "file": "Dat.txt",
+    "method_filter": "dynamicMethod",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/template.rs",
+      "crates/whatsapp-api/src/model/menu.rs"
+    ]
+  },
+  "template-menu-dau": {
+    "class": "LX/Dau;",
+    "file": "Dau.txt",
+    "method_filter": "dynamicMethod",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/template.rs",
+      "crates/whatsapp-api/src/model/menu.rs"
+    ]
+  },
+  "template-menu-dfo": {
+    "class": "LX/DfO;",
+    "file": "DfO.txt",
+    "method_filter": "dynamicMethod",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/template.rs",
+      "crates/whatsapp-api/src/model/menu.rs"
+    ]
+  },
+  "template-menu-dgy": {
+    "class": "LX/DgY;",
+    "file": "DgY.txt",
+    "method_filter": "dynamicMethod",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/template.rs",
+      "crates/whatsapp-api/src/model/menu.rs"
+    ]
+  },
+  "template-menu-dig": {
+    "class": "LX/DiG;",
+    "file": "DiG.txt",
+    "method_filter": "dynamicMethod",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/template.rs",
+      "crates/whatsapp-api/src/model/menu.rs"
+    ]
+  },
+  "template-menu-dis": {
+    "class": "LX/DiS;",
+    "file": "DiS.txt",
+    "method_filter": "dynamicMethod",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/template.rs",
+      "crates/whatsapp-api/src/model/menu.rs"
+    ]
+  },
+  "template-menu-fallback": {
+    "class": "LX/DiS;",
+    "file": "fallback.txt",
+    "method_filter": "A02",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/template.rs",
+      "crates/whatsapp-api/src/model/menu.rs"
+    ]
+  },
+  "template-menu-label": {
+    "class": "Lcom/whatsapp/infra/core/util/string/StringUtils;",
+    "file": "label.txt",
+    "method_filter": "A0G",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/template.rs",
+      "crates/whatsapp-api/src/model/menu.rs"
+    ]
+  },
+  "template-menu-link": {
+    "class": "LX/DiG;",
+    "file": "link.txt",
+    "method_filter": "A00",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/template.rs",
+      "crates/whatsapp-api/src/model/menu.rs"
+    ]
+  },
+  "template-menu-primary": {
+    "class": "LX/DBd;",
+    "file": "primary.txt",
+    "method_filter": "A0y",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/template.rs",
+      "crates/whatsapp-api/src/model/menu.rs"
+    ]
+  },
+  "template-menu-reader": {
+    "class": "LX/FPq;",
+    "file": "reader.txt",
+    "method_filter": "CR7",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/template.rs",
+      "crates/whatsapp-api/src/model/menu.rs"
+    ]
+  },
+  "template-menu-size": {
+    "class": "LX/2A9;",
+    "file": "size.txt",
+    "method_filter": "forNumber",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/template.rs",
+      "crates/whatsapp-api/src/model/menu.rs"
+    ]
+  },
+  "template-menu-values": {
+    "class": "LX/2A9;",
+    "file": "values.txt",
+    "method_filter": "<clinit>",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events/template.rs",
+      "crates/whatsapp-api/src/model/menu.rs"
+    ]
+  }
+}

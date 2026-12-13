@@ -1,0 +1,145 @@
+# class: LX/F2S;
+# extends: Ljava/lang/Object;
+
+.method public A03(LL)  # .registers 14
+    # full signature: LX/F2S;->A03(LX/DgY;)Ljava/util/ArrayList;
+    0000..0006  invoke-static  {}, LX/1Xl;->A18()Ljava/util/ArrayList;
+    0006..0008  move-result-object  v2
+    0008..000c  iget-object  v0, v13, LX/DgY;->hydratedButtons_:Lcom/google/protobuf/Internal$ProtobufList;
+    000c..0012  invoke-interface  {v0}, Ljava/util/List;->size()I
+    0012..0014  move-result  v3
+    0014..0016  const/4  v12, #0x0
+    0016..001a  if-ge  v12, v3, +0xe7
+    001a..001e  iget-object  v0, v13, LX/DgY;->hydratedButtons_:Lcom/google/protobuf/Internal$ProtobufList;
+    001e..0024  invoke-interface  {v0, v12}, Ljava/util/List;->get(I)Ljava/lang/Object;
+    0024..0026  move-result-object  v1
+    0026..002a  check-cast  v1, LX/DiG;
+    002a..0030  invoke-static  {v1}, LX/00l;->A08(Ljava/lang/Object;)V
+    0030..0034  iget  v4, v1, LX/DiG;->hydratedButtonCase_:I
+    0034..0036  const/4  v0, #0x1
+    0036..003a  if-ne  v4, v0, +0xb9
+    003a..003e  iget-object  v0, v1, LX/DiG;->hydratedButton_:Ljava/lang/Object;
+    003e..0042  check-cast  v0, LX/Dau;
+    0042..0046  iget-object  v4, v0, LX/Dau;->displayText_:Ljava/lang/String;
+    0046..004a  const/16  v0, #0x32
+    004a..0050  invoke-static  {v4, v0}, Lcom/whatsapp/infra/core/util/string/StringUtils;->A0G(Ljava/lang/String;I)Ljava/lang/String;
+    0050..0052  move-result-object  v8
+    0052..0058  invoke-static  {v8}, LX/B1x;->A00(Ljava/lang/String;)I
+    0058..005a  move-result  v0
+    005a..005e  if-eqz  v0, +0x7b
+    005e..0062  iget  v4, v1, LX/DiG;->hydratedButtonCase_:I
+    0062..0064  const/4  v0, #0x1
+    0064..0068  if-ne  v4, v0, +0x88
+    0068..006a  const/4  v11, #0x1
+    006a..006e  iget-object  v0, v1, LX/DiG;->hydratedButton_:Ljava/lang/Object;
+    006e..0072  check-cast  v0, LX/Dau;
+    0072..0076  iget-object  v9, v0, LX/Dau;->id_:Ljava/lang/String;
+    0076..007c  invoke-static  {v9}, LX/00l;->A05(Ljava/lang/Object;)V
+    007c..0080  iget  v5, v1, LX/DiG;->hydratedButtonCase_:I
+    0080..0082  const/4  v0, #0x1
+    0082..0086  if-ne  v5, v0, +0x73
+    0086..0088  const/4  v4, #0x1
+    0088..008a  const/4  v0, #0x1
+    008a..008e  const-string  v10, ""
+    008e..0092  if-eq  v4, v0, +0xe
+    0092..0094  const/4  v0, #0x2
+    0094..0098  if-ne  v4, v0, +0xb
+    0098..009e  invoke-virtual  {v1}, LX/DiG;->A00()LX/DfO;
+    009e..00a0  move-result-object  v0
+    00a0..00a4  iget-object  v10, v0, LX/DfO;->consentedUsersUrl_:Ljava/lang/String;
+    00a4..00aa  invoke-static  {v10}, LX/00l;->A05(Ljava/lang/Object;)V
+    00aa..00ae  new-instance  v7, LX/2Eb;
+    00ae..00b4  invoke-direct/range  {v7..v12}, LX/2Eb;-><init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;II)V
+    00b4..00b6  const/4  v6, #0x0
+    00b6..00ba  iget  v5, v1, LX/DiG;->hydratedButtonCase_:I
+    00ba..00bc  const/4  v0, #0x2
+    00bc..00c0  if-ne  v5, v0, +0x30
+    00c0..00c6  invoke-virtual  {v1}, LX/DiG;->A00()LX/DfO;
+    00c6..00c8  move-result-object  v0
+    00c8..00cc  iget  v0, v0, LX/DfO;->bitField0_:I
+    00cc..00d0  and-int/lit8  v0, v0, #0x8
+    00d0..00d4  if-eqz  v0, +0x26
+    00d4..00da  invoke-virtual  {v1}, LX/DiG;->A00()LX/DfO;
+    00da..00dc  move-result-object  v0
+    00dc..00e0  iget  v0, v0, LX/DfO;->webviewPresentation_:I
+    00e0..00e6  invoke-static  {v0}, LX/2A9;->forNumber(I)LX/2A9;
+    00e6..00e8  move-result-object  v0
+    00e8..00ec  if-nez  v0, +0x4
+    00ec..00f0  sget-object  v0, LX/2A9;->A02:LX/2A9;
+    00f0..00f6  invoke-virtual  {v0}, Ljava/lang/Enum;->ordinal()I
+    00f6..00f8  move-result  v4
+    00f8..00fc  if-eq  v4, v6, +0x35
+    00fc..00fe  const/4  v0, #0x1
+    00fe..0102  if-eq  v4, v0, +0x2f
+    0102..0104  const/4  v0, #0x2
+    0104..0108  if-ne  v4, v0, +0x6b
+    0108..010c  const-string  v4, "compact"
+    010c..0112  invoke-virtual  {v4}, Ljava/lang/String;->length()I
+    0112..0114  move-result  v0
+    0114..0118  if-eqz  v0, +0x4
+    0118..011c  iput-object  v4, v7, LX/2Eb;->A03:Ljava/lang/String;
+    011c..011e  const/4  v0, #0x2
+    011e..0122  if-ne  v11, v0, +0x16
+    0122..0126  if-ne  v5, v0, +0x1b
+    0126..012c  invoke-virtual  {v1}, LX/DiG;->A00()LX/DfO;
+    012c..012e  move-result-object  v0
+    012e..0132  iget  v0, v0, LX/DfO;->bitField0_:I
+    0132..0136  and-int/lit8  v0, v0, #0x10
+    0136..013a  if-eqz  v0, +0x11
+    013a..0140  invoke-virtual  {v1}, LX/DiG;->A00()LX/DfO;
+    0140..0142  move-result-object  v0
+    0142..0146  iget-boolean  v0, v0, LX/DfO;->webviewInteraction_:Z
+    0146..014a  iput-boolean  v0, v7, LX/2Eb;->A05:Z
+    014a..0150  invoke-virtual  {v2, v7}, Ljava/util/AbstractCollection;->add(Ljava/lang/Object;)Z
+    0150..0154  add-int/lit8  v12, v12, #0x1
+    0154..0158  goto/16  -0x9f
+    0158..015a  const/4  v0, #0x1
+    015a..015c  goto  -0xa
+    015c..0160  const-string  v4, "tall"
+    0160..0162  goto  -0x2a
+    0162..0166  const-string  v4, "full"
+    0166..0168  goto  -0x2d
+    0168..016a  const/4  v0, #0x2
+    016a..016c  const/4  v4, #0x3
+    016c..0170  if-ne  v5, v0, -0x72
+    0170..0172  const/4  v4, #0x2
+    0172..0174  goto  -0x75
+    0174..0176  const/4  v0, #0x2
+    0176..017a  if-ne  v4, v0, +0xb
+    017a..017c  const/4  v11, #0x2
+    017c..0182  invoke-virtual  {v1}, LX/DiG;->A00()LX/DfO;
+    0182..0184  move-result-object  v0
+    0184..0188  iget-object  v9, v0, LX/DfO;->url_:Ljava/lang/String;
+    0188..018c  goto/16  -0x89
+    018c..018e  const/4  v11, #0x3
+    018e..0192  if-ne  v4, v11, +0xa
+    0192..0196  iget-object  v0, v1, LX/DiG;->hydratedButton_:Ljava/lang/Object;
+    0196..019a  check-cast  v0, LX/Dat;
+    019a..019e  iget-object  v9, v0, LX/Dat;->phoneNumber_:Ljava/lang/String;
+    019e..01a2  goto/16  -0x94
+    01a2..01a6  sget-object  v0, LX/Dat;->DEFAULT_INSTANCE:LX/Dat;
+    01a6..01a8  goto  -0x6
+    01a8..01aa  const/4  v0, #0x2
+    01aa..01ae  if-ne  v4, v0, +0xa
+    01ae..01b4  invoke-virtual  {v1}, LX/DiG;->A00()LX/DfO;
+    01b4..01b6  move-result-object  v0
+    01b6..01ba  iget-object  v4, v0, LX/DfO;->displayText_:Ljava/lang/String;
+    01ba..01be  goto/16  -0xba
+    01be..01c0  const/4  v0, #0x3
+    01c0..01c4  if-ne  v4, v0, +0xa
+    01c4..01c8  iget-object  v0, v1, LX/DiG;->hydratedButton_:Ljava/lang/Object;
+    01c8..01cc  check-cast  v0, LX/Dat;
+    01cc..01d0  iget-object  v4, v0, LX/Dat;->displayText_:Ljava/lang/String;
+    01d0..01d4  goto/16  -0xc5
+    01d4..01d8  sget-object  v0, LX/Dat;->DEFAULT_INSTANCE:LX/Dat;
+    01d8..01da  goto  -0x6
+    01da..01e0  invoke-static  {}, LX/2L6;->A1N()LX/2K2;
+    01e0..01e2  move-result-object  v0
+    01e2..01e4  throw  v0
+    01e4..01ea  invoke-virtual  {v2}, Ljava/util/AbstractCollection;->size()I
+    01ea..01ec  move-result  v0
+    01ec..01f0  if-lez  v0, +0x3
+    01f0..01f2  return-object  v2
+    01f2..01f4  const/4  v0, #0x0
+    01f4..01f6  return-object  v0
+.end method

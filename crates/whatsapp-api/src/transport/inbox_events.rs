@@ -21,6 +21,7 @@ mod location;
 mod location_request;
 mod menu;
 mod selection;
+mod template;
 
 // APK 37.71 CnN.A02 root t -> CaF.A09 -> CgC.A01 00c2..00e0,
 // 01c4..01d0 -> Cih.A0J: Java signed decimal and DEX wrapping ms.
@@ -638,6 +639,12 @@ fn project(
         let Ok(fields) = crate::signal::direct::payload_fields(payload) else {
             return unsupported();
         };
+        if fields.contains(&25) {
+            let Some(content) = template::decode(key, node, payload, &fields, own) else {
+                return unsupported();
+            };
+            return event_with_content(key, node, payload, Some(content), own);
+        }
         if fields.contains(&42) {
             let Some(content) = buttons::decode(key, node, payload, &fields, own) else {
                 return unsupported();

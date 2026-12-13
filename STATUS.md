@@ -1,3 +1,5 @@
+**Hydrated templates (2026-12-12, offline).** Private events retain display text, optional footer, template ID and ordered reply, phone and URL choices. [APK evidence and limits](docs/protocol/template-menus.md).
+
 **Button menus (2026-12-12, offline).** Private events retain ordered response and native flow options, text and pin headers, and ordinary attachment kinds. Flow actions never execute. [Limits and tests](docs/protocol/button-menus.md).
 
 **List menus (2026-12-12, offline).** Private events retain single-select rows and product lists in wire order across direct, group and held own-device messages. [Validation and limits](docs/protocol/list-menus.md).

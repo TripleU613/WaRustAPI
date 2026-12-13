@@ -1,0 +1,14 @@
+# class: LX/DiS;
+# extends: Lcom/google/protobuf/GeneratedMessageLite;
+
+.method public A02(L)  # .registers 3
+    # full signature: LX/DiS;->A02()LX/DgY;
+    0000..0004  iget  v1, v2, LX/DiS;->formatCase_:I
+    0004..0006  const/4  v0, #0x2
+    0006..000a  if-ne  v1, v0, +0x7
+    000a..000e  iget-object  v0, v2, LX/DiS;->format_:Ljava/lang/Object;
+    000e..0012  check-cast  v0, LX/DgY;
+    0012..0014  return-object  v0
+    0014..0018  sget-object  v0, LX/DgY;->DEFAULT_INSTANCE:LX/DgY;
+    0018..001a  return-object  v0
+.end method

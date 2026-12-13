@@ -152,6 +152,13 @@ pub enum MessageContent {
     },
     /// Content the library cannot interpret for this profile.
     Unsupported(UnsupportedMessage),
+    /// Received template display content.
+    TemplateMenu {
+        /// Private template data.
+        menu: Box<super::menu::TemplateMenu>,
+        /// Optional parent reference.
+        quoted: Option<MessageRef>,
+    },
     /// Received button choices.
     ButtonMenu {
         /// Private button metadata.

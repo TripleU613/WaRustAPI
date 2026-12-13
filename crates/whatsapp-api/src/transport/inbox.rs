@@ -6724,6 +6724,11 @@ mod tests {
                 b"\xd2\x02\x11\x32\x01Q\x4a\x0a\x0a\x01A\x12\x03\x0a\x01Y\x18\x01\x50\x01",
                 Some("buttons"),
             ),
+            (
+                "HYDRATED-MENU",
+                b"\xca\x01\x0f\x22\x0d\x32\x01Q\x42\x08\x0a\x06\x0a\x01Y\x12\x01A",
+                Some("hydrated"),
+            ),
             ("ONE-CARD", b"\x22\x06\x82\x01\x03abc", Some("vcard")),
             (
                 "MANY-CARDS",
@@ -6822,6 +6827,13 @@ mod tests {
                     assert_eq!(menu.text, "Q");
                     assert!(
                         matches!(&menu.buttons[0],crate::model::menu::MenuButton::Response{id,text} if id=="A" && text=="Y")
+                    );
+                }
+                MessageContent::TemplateMenu { menu, .. } => {
+                    assert_eq!(kind, "hydrated");
+                    assert_eq!(menu.text, "Q");
+                    assert!(
+                        matches!(&menu.buttons[0].action,crate::model::menu::TemplateAction::Reply(id) if id=="A")
                     );
                 }
                 MessageContent::ListMenu { menu, .. } => {

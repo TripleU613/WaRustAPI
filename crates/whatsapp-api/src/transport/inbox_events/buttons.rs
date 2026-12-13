@@ -28,7 +28,7 @@ struct Menu {
     kind: i32,
 }
 #[derive(prost::Oneof)]
-enum Header {
+pub(super) enum Header {
     #[prost(string, tag = "1")]
     Text(String),
     #[prost(message, tag = "2")]
@@ -42,19 +42,19 @@ enum Header {
 }
 // Di0, DiL, DiM: read context and privacy flags only. No media key projection.
 #[derive(Message)]
-struct Document {
+pub(super) struct Document {
     #[prost(message, optional, tag = "17")]
     context: Option<SharedContext>,
 }
 #[derive(Message)]
-struct Image {
+pub(super) struct Image {
     #[prost(message, optional, tag = "17")]
     context: Option<SharedContext>,
     #[prost(bool, tag = "25")]
     view_once: bool,
 }
 #[derive(Message)]
-struct Video {
+pub(super) struct Video {
     #[prost(message, optional, tag = "17")]
     context: Option<SharedContext>,
     #[prost(bool, tag = "20")]
@@ -134,35 +134,60 @@ pub(super) fn decode(
         .map(Button::project)
         .collect::<Option<Vec<_>>>()?;
     // EC4.forNumber, Cf3.CR7 09c2..0b8c.
-    let (header, nested) = match (m.kind, m.header) {
-        (1, None) => (ButtonHeader::Empty, None),
-        (2, Some(Header::Text(s))) => (ButtonHeader::Text(s), None),
-        (3, Some(Header::Document(d))) => (ButtonHeader::Document, d.context),
-        (4, Some(Header::Image(i))) if !i.view_once => (ButtonHeader::Image, i.context),
-        (5, Some(Header::Video(v))) if !v.view_once => (ButtonHeader::Video, v.context),
-        (6, Some(Header::Location(p))) => {
-            let (pin, ctx) = p.project()?;
-            (ButtonHeader::Location(Box::new(pin)), ctx)
-        }
-        _ => return None,
-    };
-    let (outer, expiry) = m.context.unwrap_or_default().resolve(key, node, own)?;
-    let (inner, inner_expiry) = nested.unwrap_or_default().resolve(key, node, own)?;
-    // Local rule: inconsistent quotes remain opaque and the earliest expiry wins.
-    if outer.is_some() && inner.is_some() && outer != inner {
+    if !matches!(
+        (m.kind, &m.header),
+        (1, None)
+            | (2, Some(Header::Text(_)))
+            | (3, Some(Header::Document(_)))
+            | (4, Some(Header::Image(_)))
+            | (5, Some(Header::Video(_)))
+            | (6, Some(Header::Location(_)))
+    ) {
         return None;
     }
+    let (header, nested) = project_header(m.header)?;
+    let (quoted, expiry) = contexts(key, node, own, m.context, nested)?;
     let menu = Box::new(ButtonMenu {
         header,
         text: m.text,
         footer: m.footer,
         buttons,
     });
+    Some((MessageContent::ButtonMenu { menu, quoted }, expiry))
+}
+
+pub(super) fn project_header(
+    header: Option<Header>,
+) -> Option<(ButtonHeader, Option<SharedContext>)> {
+    Some(match header {
+        None => (ButtonHeader::Empty, None),
+        Some(Header::Text(s)) => (ButtonHeader::Text(s), None),
+        Some(Header::Document(d)) => (ButtonHeader::Document, d.context),
+        Some(Header::Image(i)) if !i.view_once => (ButtonHeader::Image, i.context),
+        Some(Header::Video(v)) if !v.view_once => (ButtonHeader::Video, v.context),
+        Some(Header::Location(p)) => {
+            let (pin, ctx) = p.project()?;
+            (ButtonHeader::Location(Box::new(pin)), ctx)
+        }
+        _ => return None,
+    })
+}
+
+pub(super) fn contexts(
+    key: &[u8],
+    node: &Node,
+    own: &[Jid],
+    outer: Option<SharedContext>,
+    inner: Option<SharedContext>,
+) -> Option<(Option<crate::model::message::MessageRef>, Option<u32>)> {
+    let (outer, expiry) = outer.unwrap_or_default().resolve(key, node, own)?;
+    let (inner, inner_expiry) = inner.unwrap_or_default().resolve(key, node, own)?;
+    // Local rule: inconsistent quotes remain opaque and the earliest expiry wins.
+    if outer.is_some() && inner.is_some() && outer != inner {
+        return None;
+    }
     Some((
-        MessageContent::ButtonMenu {
-            menu,
-            quoted: outer.or(inner),
-        },
+        outer.or(inner),
         expiry.into_iter().chain(inner_expiry).min(),
     ))
 }

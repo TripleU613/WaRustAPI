@@ -140,3 +140,62 @@ pub enum MenuButton {
 private_debug!(ButtonMenu);
 private_debug!(ButtonHeader);
 private_debug!(MenuButton);
+
+/// A received template with sender-supplied display content.
+#[derive(Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct TemplateMenu {
+    /// Display title or attachment kind.
+    pub header: ButtonHeader,
+    /// Body text.
+    pub text: String,
+    /// Footer, distinguishing absent and empty.
+    pub footer: Option<String>,
+    /// Template ID from the selected hydrated content.
+    pub template_id: String,
+    /// Sender's linked-device masking flag.
+    pub mask_linked_devices: bool,
+    /// Visible choices in wire order.
+    pub buttons: Vec<TemplateButton>,
+}
+/// A displayed choice. Position counts skipped entries too.
+#[derive(Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct TemplateButton {
+    /// Zero-based position in the original list.
+    pub position: u32,
+    /// Display label after truncation.
+    pub text: String,
+    /// Inert button data.
+    pub action: TemplateAction,
+}
+/// Sender-provided actions. No URL is opened or number dialed.
+#[derive(Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub enum TemplateAction {
+    /// Quick reply identifier.
+    Reply(String),
+    /// Unverified phone number.
+    Phone(String),
+    /// URL and optional webview preferences.
+    Link {
+        /// Original destination.
+        url: String,
+        /// Alternate destination for consenting users.
+        consented_url: String,
+        /// Requested webview size.
+        presentation: Option<WebviewPresentation>,
+        /// Explicit interaction preference if present.
+        interaction: Option<bool>,
+    },
+}
+/// Android webview presentation preference.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+pub enum WebviewPresentation {
+    /// Full height.
+    Full,
+    /// Tall sheet.
+    Tall,
+    /// Compact sheet.
+    Compact,
+}
+private_debug!(TemplateMenu);
+private_debug!(TemplateButton);
+private_debug!(TemplateAction);

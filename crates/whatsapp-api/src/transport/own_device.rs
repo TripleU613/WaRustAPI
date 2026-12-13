@@ -135,6 +135,9 @@ pub(super) fn payload(payload: &[u8], chat: &Jid) -> Option<Zeroizing<Vec<u8>>> 
         // APK 2.26.43.72 DiW.buttonsMessage, Cf3.CR7.
         #[prost(bytes = "vec", optional, tag = "42")]
         buttons: Option<Vec<u8>>,
+        // DiW.templateMessage, FPq.CR7 in APK 2.26.43.72.
+        #[prost(bytes = "vec", optional, tag = "25")]
+        template: Option<Vec<u8>>,
         #[prost(bytes = "vec", optional, tag = "43")]
         button_reply: Option<Vec<u8>>,
         // DiW.interactiveResponseMessage, Cf2.CR7.
@@ -194,6 +197,7 @@ pub(super) fn payload(payload: &[u8], chat: &Jid) -> Option<Zeroizing<Vec<u8>>> 
                 | 12
                 | 13
                 | 18
+                | 25
                 | 26
                 | 29
                 | 35
@@ -248,6 +252,7 @@ pub(super) fn payload(payload: &[u8], chat: &Jid) -> Option<Zeroizing<Vec<u8>>> 
         || text.list_reply.is_some()
         || text.menu.is_some()
         || text.buttons.is_some()
+        || text.template.is_some()
         || text.button_reply.is_some()
         || text.flow_reply.is_some()
     {

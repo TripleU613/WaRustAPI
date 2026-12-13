@@ -1,0 +1,10 @@
+# class: LX/DBd;
+# extends: Ljava/lang/Object;
+
+.method public A0y(LL)  # .registers 1
+    # full signature: LX/DBd;->A0y(LX/DiS;)LX/DgY;
+    0000..0004  iget-object  v0, v0, LX/DiS;->hydratedTemplate_:LX/DgY;
+    0004..0008  if-nez  v0, +0x4
+    0008..000c  sget-object  v0, LX/DgY;->DEFAULT_INSTANCE:LX/DgY;
+    000c..000e  return-object  v0
+.end method
