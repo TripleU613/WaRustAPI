@@ -3207,10 +3207,10 @@ children read by `A5V.A01`; `subject` (`102c`) carries `subject`, `s_t`, `s_o`
 (and `s_o_pn`). The APK then updates its group store (`0yw`).
 
 `groups::apply_change_notification` (called by `listen` before the ACK) applies
-those five to an existing `group:<jid>` snapshot: members added/removed,
+those five and [selected settings](#group-setting-notifications) to an existing `group:<jid>` snapshot: members added/removed,
 `promote` sets role `admin`, `demote` clears it, subject fields replaced. A
 group never fetched is not created from a notification. Not applied:
-description, settings (announcement, locked, ephemeral, membership modes),
+description, ephemeral and membership modes,
 linked groups, `create`/`delete`, and the APK's role names beyond `admin`.
 Offline-tested only; no live change notification has been applied yet.
 
@@ -3569,8 +3569,8 @@ or subject event.
 children, byte and text modes, historical rows, reopening, truncated refusal
 and clearing previously present flags.
 
-**Unknown.** Settings can go stale between complete replies. Notification
-updates, runtime role checks, administrative changes and live behavior
+**Unknown.** Settings can go stale between complete replies. Beyond the
+[offline notification tests](#group-setting-notifications), runtime role checks and live behavior
 remain unverified.
 
 ## Complete group descriptions
@@ -3687,3 +3687,44 @@ legacy JSON, a transition to unlocked and rollback of a malformed batch.
 
 **Unknown.** No time unit, automatic expiry, current permission or live
 notification behavior is inferred from the stored value.
+
+## Group setting notifications
+
+**Confirmed in Android 2.26.43.72.** The [0w9.A09 disassembly](rea/2.26.43.72-notification-sync-obligations/handler-overrides.txt)
+selects the [first event](#first-group-event-owns-the-supported-change-2026-11-05)
+and reads the outer timestamp at 03f0..041e.
+
+* At 1036..1092 locked reads a signed threshold with default zero.
+  Unlocked clears the flag. At 3e0c the stored boolean comes from the
+  event choice independently of the threshold.
+* At 1092..10c6 announcement and not_announcement select true and false.
+  At 3eb6..3efc a saved version strictly greater than the event v_id skips
+  the update. Equality qualifies. At 402a the boolean changes, and the
+  unchanged branch at 4110 also reaches 3f16 for version storage.
+  [0zS.A00](apk/2.26.43.72-group-setting-events/announcement-version-read.txt)
+  loads announcement_version into [SNS.A00](apk/2.26.43.72-group-setting-events/announcement-version-fields.txt).
+  [0zP.A00](apk/2.26.43.72-group-setting-events/announcement-version-save.txt)
+  writes it by group. [8B4.A0C](apk/2.26.43.72-group-settings/reply.txt)
+  reads a_v_id at 0178..0184 with default zero.
+* At 1a6c..1ac4 and 48ae..48dc growth_locked calls
+  [8B4.A0D](apk/2.26.43.72-group-growth-lock/growth-parse.txt) on the outer
+  notification and ignores null. Growth_unlocked constructs level zero.
+  [0wE.A0p](apk/2.26.43.72-group-setting-events/group-growth-update.txt)
+  checks for an existing group and schedules the update. The optional
+  [system message](apk/2.26.43.72-group-setting-events/group-growth-event.txt)
+  is a separate side effect.
+
+**Inferred Rust mapping.** The existing group snapshot stores announcement_version
+alongside its flag. Legacy settings start at zero. Missing settings stay absent.
+Only complete replies establish the other settings. Malformed event content
+leaves the row intact and follows the existing acknowledgement path for a
+valid envelope. No native system message or threshold UI is synthesized.
+
+**Offline tested.** A simulated receive actor checks all six events before
+releasing each acknowledgement write. Cases include a version-only advance,
+an equal-version change, invalid values, immediate duplicates and an older
+announcement after reopening.
+
+**Unknown.** Live delivery and alternate feature branches remain unverified.
+Lock and invitation updates use arrival order. The announcement version
+comparison does not protect those settings from out-of-order delivery.

@@ -26,6 +26,9 @@ pub struct GroupSettings {
     pub locked: bool,
     /// Presence of the announcement child.
     pub announcement: bool,
+    /// Complete reply a_v_id or latest accepted notification v_id.
+    #[serde(default)]
+    pub announcement_version: i64,
     /// Presence of the incognito child.
     pub incognito: bool,
     /// Presence of the no_frequently_forwarded child.
@@ -78,6 +81,9 @@ impl GroupSettings {
             // 8B4.A0C 0130..019c and 0208..0244 invoke 6ok.A1a.
             locked: node.child("locked").is_some(),
             announcement: node.child("announcement").is_some(),
+            // 8B4.A0C 0178..0184 uses 0Tp.A08 with a zero default.
+            announcement_version: super::changes::version(node, "a_v_id")
+                .ok_or_else(|| super::invalid("invalid group announcement version"))?,
             incognito: node.child("incognito").is_some(),
             no_frequently_forwarded: node.child("no_frequently_forwarded").is_some(),
             suspended: node.child("suspended").is_some(),

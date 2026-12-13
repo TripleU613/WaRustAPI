@@ -1,3 +1,5 @@
+**Group setting notifications (2026-12-13, offline).** Receive now updates lock, announcement and invitation settings on existing snapshots before acknowledgement. Announcement versions survive restart. [Evidence and tests](docs/protocol/groups.md#group-setting-notifications)
+
 **Group invitation restrictions (2026-12-13, offline).** Group and community JSON distinguish an unlocked group, an invite restriction with its raw expiration and an unknown state. [APK trace and tests](docs/protocol/groups.md#group-invitation-restrictions)
 
 **Group reply fields (2026-12-13, offline).** GroupReplyDetails reads members and descriptions independently. Complete snapshots retain reported size and ephemeral expiration. [Evidence and limits](docs/protocol/groups.md#group-reply-field-selection)

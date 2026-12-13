@@ -1,0 +1,67 @@
+{
+  "announcement-version-fields": {
+    "class": "LX/SNS;",
+    "file": "announcement-version-fields.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "<init>",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/groups/changes.rs",
+      "crates/whatsapp-api/src/transport/groups/settings.rs"
+    ]
+  },
+  "announcement-version-read": {
+    "class": "LX/0zS;",
+    "file": "announcement-version-read.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A00",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/groups/changes.rs",
+      "crates/whatsapp-api/src/transport/groups/settings.rs"
+    ]
+  },
+  "announcement-version-save": {
+    "class": "LX/0zP;",
+    "file": "announcement-version-save.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A00",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/groups/changes.rs",
+      "crates/whatsapp-api/src/transport/groups/settings.rs"
+    ]
+  },
+  "group-growth-event": {
+    "class": "LX/0yE;",
+    "file": "group-growth-event.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A00",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/groups/changes.rs",
+      "crates/whatsapp-api/src/transport/groups/settings.rs"
+    ]
+  },
+  "group-growth-update": {
+    "class": "LX/0wE;",
+    "file": "group-growth-update.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0p",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/groups/changes.rs",
+      "crates/whatsapp-api/src/transport/groups/settings.rs"
+    ]
+  }
+}

@@ -4019,9 +4019,10 @@
           "object",
           "null"
         ],
-        "description": "Last complete reply settings from Android 2.26.43.72 8B4.A0C. Null for old records or local stubs. These flags do not determine current member privileges. See docs/protocol/groups.md#complete-group-settings.",
+        "description": "Complete reply settings from Android 2.26.43.72 8B4.A0C with supported first-event notification changes. Null for old records or local stubs. These flags do not determine current member privileges. See docs/protocol/groups.md#complete-group-settings.",
         "required": [
           "growth_lock",
+          "announcement_version",
           "locked",
           "announcement",
           "incognito",
@@ -4043,8 +4044,13 @@
           "history_share"
         ],
         "properties": {
+          "announcement_version": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Complete group a_v_id or last accepted announcement v_id. Missing values default to zero. Equal versions qualify. Older events leave both the flag and version unchanged."
+          },
           "growth_lock": {
-            "description": "Android 2.26.43.72 8B4.A0D. Null for parent groups, unknown types or legacy settings. Only the first growth_locked child is inspected. Type invite requires a signed expiration. No current privilege is inferred. See docs/protocol/groups.md#group-invitation-restrictions.",
+            "description": "Android 2.26.43.72 8B4.A0D. Complete replies return null for parent groups and unknown types. Legacy settings default to null. Only the first growth_locked child is inspected. Type invite requires a signed expiration. No current privilege is inferred. See docs/protocol/groups.md#group-invitation-restrictions.",
             "oneOf": [
               { "type": "null" },
               {
@@ -25542,6 +25548,14 @@
     "x-live": false,
     "description": "Public groups::apply_change_notification validates the existing notification ACK envelope before store access. Invalid recognized id/from/participant envelope returns InvalidInput; unrecognized/dedicated groups_dirty form returns false. No ACK/capture/query is performed by this helper. Regression covers missing/empty ID and unusable participant with exact saved bytes and journal unchanged; existing valid updates and outgoing routing-race assertions remain. No new wire limit or HTTP route.",
     "evidence": "docs/protocol/groups.md#public-group-change-admission-matches-receive-2026-11-05"
+  },
+  "x-group-setting-events": {
+    "x-cli": false,
+    "x-transport": true,
+    "x-live": false,
+    "x-library": ["whatsapp_api::transport::groups::apply_change_notification"],
+    "description": "Saved settings on an existing group accept locked, unlocked, announcement, not_announcement, growth_locked and growth_unlocked as the first w:gp2 event. The receive actor commits before ACK. Stale announcement versions, missing settings and malformed event values leave settings unchanged. Changes are visible in group list and group communities JSON. No new HTTP route.",
+    "evidence": "docs/protocol/groups.md#group-setting-notifications"
   },
   "x-group-notification-first-event-selection": {
     "x-cli": false,

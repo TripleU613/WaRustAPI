@@ -5037,6 +5037,88 @@ pub(super) mod tests {
     }
 
     #[tokio::test]
+    async fn group_setting_events_commit_before_ack_and_ignore_older_versions() {
+        use super::super::groups::{self, GrowthLock};
+        let dir = tempfile::tempdir().unwrap();
+        let path = dir.path().join("group-settings.redb");
+        let store = open(&path);
+        let jid = Jid::parse("123456-789@g.us").unwrap();
+        let group = Node::new("group")
+            .attr("id", jid.clone())
+            .attr("a_v_id", "10")
+            .children(vec![Node::new("support")]);
+        groups::record_info_reply(&store, &Node::new("iq").children(vec![group])).unwrap();
+        let read = |store: &ProtocolStore| groups::get(store, &jid).unwrap().unwrap();
+        let mut expected = read(&store).settings.unwrap();
+        assert_eq!(expected.announcement_version, 10);
+        let event = |id: &str, child: Node| {
+            Node::new("notification")
+                .attr("type", "w:gp2")
+                .attr("from", jid.clone())
+                .attr("id", id)
+                .children(vec![child])
+        };
+        let mut fake = start(&store, false, None);
+        fake.activate().await;
+        (&mut fake.ready).await.unwrap();
+        for (id, child) in [
+            ("OLD", Node::new("announcement").attr("v_id", "9")),
+            ("BAD", Node::new("announcement").attr("v_id", "invalid")),
+            ("ON", Node::new("announcement").attr("v_id", "10")),
+            ("ADVANCE", Node::new("announcement").attr("v_id", "12")),
+            ("STALE", Node::new("not_announcement").attr("v_id", "11")),
+            ("OFF", Node::new("not_announcement").attr("v_id", "12")),
+            (
+                "BAD-LOCK",
+                Node::new("locked").attr("threshold", "2147483648"),
+            ),
+            ("LOCK", Node::new("locked").attr("threshold", "1")),
+            ("UNLOCK", Node::new("unlocked")),
+            (
+                "INVITE",
+                Node::new("growth_locked")
+                    .attr("type", "invite")
+                    .attr("expiration", "456"),
+            ),
+            (
+                "BAD-INVITE",
+                Node::new("growth_locked").attr("type", "invite"),
+            ),
+            ("CLEAR", Node::new("growth_unlocked")),
+        ] {
+            let before = read(&store);
+            match id {
+                "ON" => expected.announcement = true,
+                "ADVANCE" => expected.announcement_version = 12,
+                "OFF" => expected.announcement = false,
+                "LOCK" => expected.locked = true,
+                "UNLOCK" => expected.locked = false,
+                "INVITE" => expected.growth_lock = Some(GrowthLock::Invite { expiration: 456 }),
+                "CLEAR" => expected.growth_lock = Some(GrowthLock::Unlocked),
+                _ => {}
+            }
+            let note = event(id, child);
+            fake.deliver(note.clone()).await;
+            let (ack, written) = fake.written().await;
+            assert_eq!(ack.description, "ack");
+            let after = read(&store);
+            assert_eq!(after.settings, Some(expected), "{id}");
+            if before.settings == after.settings {
+                assert_eq!(before, after);
+            }
+            written.send(Ok(())).unwrap();
+            assert!(!groups::apply_change_notification(&store, &note).unwrap());
+            assert_eq!(read(&store), after);
+        }
+        fake.stop_cleanly().await;
+        drop(store);
+        let reopened = open(&path);
+        let stale = event("LATE", Node::new("announcement").attr("v_id", "11"));
+        assert!(!groups::apply_change_notification(&reopened, &stale).unwrap());
+        assert_eq!(read(&reopened).settings, Some(expected));
+    }
+
+    #[tokio::test]
     async fn corrupt_group_snapshot_is_not_acknowledged_as_applied() {
         let dir = tempfile::tempdir().unwrap();
         let path = dir.path().join("corrupt-group-notification.redb");

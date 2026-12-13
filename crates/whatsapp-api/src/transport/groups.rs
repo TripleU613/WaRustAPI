@@ -14,6 +14,7 @@ use crate::{
     sync::{Group, GroupUpdate, SyncEvent},
 };
 use serde::{Deserialize, Serialize};
+mod changes;
 mod community;
 mod description;
 mod details;
@@ -402,7 +403,7 @@ pub fn notification_ack(node: &Node) -> Result<Option<Node>> {
     super::notifications::base_ack(node, "w:gp2")
 }
 
-/// Apply a `w:gp2` membership or subject change to the saved snapshot.
+/// Apply a `w:gp2` membership, subject or supported settings change.
 ///
 /// **Confirmed static, 2.26.37.71** `0yv.A09` (`GroupNotificationHandler`):
 /// the child name selects the change: `add` (`0406`) and `remove` (`0fb4`)
@@ -412,7 +413,8 @@ pub fn notification_ack(node: &Node) -> Result<Option<Node>> {
 /// Here only an existing `group:<jid>` snapshot is updated; a group never
 /// fetched stays absent (group sends fetch membership fresh either way).
 /// Malformed participants are skipped; `false` means nothing was changed.
-/// Not applied: descriptions, settings, linked groups, `create`/`delete`.
+/// APK 43.72 0w9.A09 also supplies lock, announcement and invitation
+/// changes for known settings. Descriptions and group links remain separate.
 /// Requires the existing notification ACK envelope to be valid before any
 /// store access. This validates locally; it does not send an ACK or capture.
 pub fn apply_change_notification(store: &ProtocolStore, node: &Node) -> Result<bool> {
@@ -475,7 +477,14 @@ pub fn apply_change_notification(store: &ProtocolStore, node: &Node) -> Result<b
                     snapshot.subject_time = attr_u64(change, "s_t");
                     snapshot.subject_owner = attr_string(change, "s_o");
                 }
-                _ => {}
+                _ => {
+                    if snapshot.jid == group.to_string()
+                        && group.require_group_id().is_ok()
+                        && let Some(settings) = snapshot.settings.as_mut()
+                    {
+                        settings.apply_event(node, change);
+                    }
+                }
             }
         }
         if snapshot == before {
