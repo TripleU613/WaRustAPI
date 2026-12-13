@@ -1,0 +1,30 @@
+{
+  "inventory.json": {
+    "bytes": 2741,
+    "sha256": "362fcbfe5a062331bf8c4ee4c0eb6b616ee57b7a34d020c1a8b631aa9740a13a"
+  },
+  "manifest.json": {
+    "bytes": 1000,
+    "sha256": "af9eafff8b7060c2d4513d4adb98ec0d35c98c8b86dcf2b4ab47a31ae8fd25ef"
+  },
+  "past-end.txt": {
+    "bytes": 886,
+    "sha256": "5b499b557deb0607107f27549dc7e799202573fc29aaca9a58023e1e8e4900f8"
+  },
+  "proposal-ack.txt": {
+    "bytes": 2045,
+    "sha256": "3b1636a9e2e2f5fe4ee653f4395f0dbe34401c217b87a7d0d3c8ba6872dc021c"
+  },
+  "proposal-deadline.txt": {
+    "bytes": 2032,
+    "sha256": "c2f2f766e7fcb7ddba133987aae31fc566083459c0cfe0d204f208a0e505a195"
+  },
+  "targets.json": {
+    "bytes": 1064,
+    "sha256": "a3646eee932717443174b72fc80ba55802fb90c3452f0d0b0cf1767158b8f0c3"
+  },
+  "tokens.json": {
+    "bytes": 23020,
+    "sha256": "eb23b56ce46354e68e6c09f38d69e568e8c3a7c012bc02450e15454531cb002a"
+  }
+}

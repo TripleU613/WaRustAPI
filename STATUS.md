@@ -1,3 +1,5 @@
+**Timed poll proposals (2026-12-13, offline).** Direct, group and own-copy option proposals share the inclusive vote deadline check. [Evidence](docs/protocol/poll-add.md#proposal-deadlines)
+
 **Timed direct votes (2026-12-13, offline).** Saved incoming timed text polls support vote projection through the deadline. [Evidence](docs/protocol/poll-votes.md#incoming-timed-text-votes)
 
 **TEE album selection (2026-12-12, offline).** Parent, active and revoked rows participate in the initial lookup and a later peer recheck. [Evidence](docs/protocol/album-links.md#tee-album-member-selection)

@@ -203,6 +203,18 @@ fn poll_context_for(
         creators,
     }))
 }
+// Android 2.26.43.72 FQZ.CxL and Dji.A01 reject strictly later times.
+// Use the outer stanza clock locally. Never wrap an oversized second count.
+fn within_poll_deadline(node: &Node, deadline: Option<i64>) -> bool {
+    deadline.is_none_or(|end| {
+        node.get_attr("t")
+            .and_then(|v| v.as_text())
+            .and_then(super::mex::java_decimal_long)
+            .and_then(|s| s.checked_mul(1000))
+            .is_some_and(|ms| ms >= 0 && ms <= end)
+    })
+}
+
 fn poll_vote_event(
     key: &[u8],
     node: &Node,
@@ -211,12 +223,8 @@ fn poll_vote_event(
 ) -> Option<SyncEvent> {
     // Android 2.26.43.72 Dji.A01 0092, 019c..01bc compares the message
     // time to the parent deadline, independently of Dea.senderTimestampMs.
-    if let Some(end) = context.end_time_ms {
-        // A wrapped time must not turn a late vote into an early one.
-        let seconds = super::mex::java_decimal_long(node.get_attr("t")?.as_text()?)?;
-        if seconds < 0 || seconds.checked_mul(1000)? > end {
-            return None;
-        }
+    if !within_poll_deadline(node, context.end_time_ms) {
+        return None;
     }
     let vote = super::polls::decode_vote(payload)?;
     let sender = super::inbox::sender_for_record(key, node)?;
@@ -1959,7 +1967,7 @@ pub(super) fn own_device_message(
         if !own.iter().any(|j| j.to_non_ad() == actor) {
             return Ok(None);
         }
-        let Some(response) = linked_content(tx, chat, &actor, payload, own)? else {
+        let Some(response) = linked_content(tx, node, chat, &actor, payload, own)? else {
             return Ok(None);
         };
         Some((response, None))
@@ -2100,7 +2108,7 @@ pub(super) fn publish(
         let route = super::inbox::group_sender(node)
             .or_else(|| super::inbox::session_sender(node).map(|j| (j.clone(), j)));
         if let Some((chat, actor)) = route {
-            linked_content(tx, &chat, &actor.to_non_ad(), payload, &own)?
+            linked_content(tx, node, &chat, &actor.to_non_ad(), payload, &own)?
         } else {
             None
         }
@@ -2348,13 +2356,14 @@ impl BackfillProjection<'_> {
 
 fn linked_content(
     tx: &WriteTx<'_>,
+    node: &Node,
     chat: &crate::model::jid::Jid,
     actor: &crate::model::jid::Jid,
     payload: &[u8],
     own: &[crate::model::jid::Jid],
 ) -> Result<Option<MessageContent>> {
     if crate::signal::direct::payload_fields(payload).is_ok_and(|f| f.contains(&121)) {
-        poll_add::resolve(tx, chat, actor, payload, own)
+        poll_add::resolve(tx, node, chat, actor, payload, own)
     } else {
         rsvp::resolve(tx, chat, actor, payload, own)
     }

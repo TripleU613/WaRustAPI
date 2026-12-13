@@ -44,6 +44,7 @@ fn parse(payload: &[u8]) -> Option<(Target, Choice)> {
 }
 pub(super) fn resolve(
     tx: &WriteTx<'_>,
+    node: &Node,
     chat: &Jid,
     actor: &Jid,
     payload: &[u8],
@@ -58,9 +59,15 @@ pub(super) fn resolve(
     let Some(raw) = parent::load(tx, chat, &creator, &target.id, ours)? else {
         return Ok(None);
     };
-    Ok(project(&raw, &creator, target.id, c))
+    Ok(project(&raw, &creator, target.id, c, node))
 }
-fn project(raw: &[u8], creator: &Jid, id: String, c: Choice) -> Option<MessageContent> {
+fn project(
+    raw: &[u8],
+    creator: &Jid,
+    id: String,
+    c: Choice,
+    proposal: &Node,
+) -> Option<MessageContent> {
     let node = Node::new("message")
         .attr("from", creator.clone())
         .attr("id", id.as_str());
@@ -69,12 +76,12 @@ fn project(raw: &[u8], creator: &Jid, id: String, c: Choice) -> Option<MessageCo
     else {
         return None;
     };
-    // Conservative local policy until poll lifetimes and option reconciliation are known.
+    // FQZ.CxL 0004..001c checks the proposal time. Other eligibility rules are local.
     let name = calendar::trimmed(c.name.clone());
     if poll.allow_add_option != Some(true)
         || poll.quiz
         || poll.images
-        || poll.end_time_ms.unwrap_or_default() != 0
+        || !super::within_poll_deadline(proposal, poll.end_time_ms)
         || poll.options.len() >= 12
         || poll
             .options
@@ -149,9 +156,37 @@ mod tests {
         })
         .unwrap()
     }
+    fn timed(end: i64) -> Vec<u8> {
+        let mut fields = vec![0x58, 1];
+        prost::encoding::int64::encode(9, &end, &mut fields);
+        poll(&fields)
+    }
+    #[test]
+    fn explicit_zero_is_a_deadline_and_clock_conversion_is_checked() {
+        let peer = Jid::parse(PEER).unwrap();
+        let accept = |raw: &[u8], node: &Node| {
+            let (t, c) = parse(&response(true, None)).unwrap();
+            project(raw, &peer, t.id, c, node).is_some()
+        };
+        let bare = Node::new("message");
+        assert!(accept(&parent(), &bare));
+        assert!(!accept(&timed(0), &bare));
+        assert!(accept(&timed(0), &bare.clone().attr("t", "0")));
+        for t in ["1", "-1", "bad", "2305843009213693952"] {
+            assert!(!accept(&timed(0), &bare.clone().attr("t", t)));
+        }
+        assert!(!accept(&timed(122999), &node()));
+        assert!(accept(&timed(123000), &node()));
+        assert!(accept(&timed(123001), &node()));
+    }
     #[test]
     fn poll_add_direct_and_group_reopen_once() {
-        for group in [false, true] {
+        for (group, creation) in [
+            (false, parent()),
+            (true, parent()),
+            (false, timed(123000)),
+            (true, timed(123000)),
+        ] {
             let dir = tempfile::tempdir().unwrap();
             let db = store(&dir);
             let (n, raw, key, creator) = if group {
@@ -186,7 +221,7 @@ mod tests {
                     Table::Checkpoints,
                     key.as_bytes(),
                     1,
-                    &serde_json::json!({"status":"decrypted","route":route,"protobuf":parent()}),
+                    &serde_json::json!({"status":"decrypted","route":route,"protobuf":creation}),
                 )?;
                 assert!(publish(tx, b"fixture", &n, &raw)?);
                 Ok(())
@@ -238,7 +273,34 @@ mod tests {
                     &serde_json::json!({"status":"decrypted","protobuf":parent()}),
                 )?;
                 assert!(own_device_message(tx, b"own", &peer, &n, &raw, &[])?.is_none());
-                own_device_message(tx, b"own", &peer, &n, &raw, &[me])
+                assert!(
+                    own_device_message(tx, b"own", &peer, &n, &raw, std::slice::from_ref(&me))?
+                        .is_some()
+                );
+                tx.put_json(
+                    Table::Checkpoints,
+                    format!("received:{PEER}:EVENT").as_bytes(),
+                    1,
+                    &serde_json::json!({"status":"decrypted","protobuf":timed(123000)}),
+                )?;
+                for time in [None, Some("124")] {
+                    let mut late = n.clone();
+                    if let Some(t) = time {
+                        late = late.attr("t", t);
+                    }
+                    assert!(
+                        own_device_message(
+                            tx,
+                            b"own",
+                            &peer,
+                            &late,
+                            &raw,
+                            std::slice::from_ref(&me)
+                        )?
+                        .is_none()
+                    );
+                }
+                own_device_message(tx, b"own", &peer, &n.attr("t", "123"), &raw, &[me])
             })
             .unwrap();
         let Some(SyncEvent::NewMessage(m)) = result else {
@@ -282,12 +344,13 @@ mod tests {
                     Choice {
                         name: c.name.clone(),
                         hash: None
-                    }
+                    },
+                    &node()
                 )
                 .is_none()
             );
         }
         c.name = " A ".into();
-        assert!(project(&parent(), &peer, t.id, c).is_none());
+        assert!(project(&parent(), &peer, t.id, c, &node()).is_none());
     }
 }

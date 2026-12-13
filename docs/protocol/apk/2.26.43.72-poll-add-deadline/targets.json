@@ -1,0 +1,38 @@
+{
+  "past-end": {
+    "class": "LX/F3D;",
+    "file": "past-end.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A05",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events.rs",
+      "crates/whatsapp-api/src/transport/inbox_events/poll_add.rs"
+    ]
+  },
+  "proposal-ack": {
+    "class": "LX/FZp;",
+    "file": "proposal-ack.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "CxR",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events.rs",
+      "crates/whatsapp-api/src/transport/inbox_events/poll_add.rs"
+    ]
+  },
+  "proposal-deadline": {
+    "class": "LX/FQZ;",
+    "file": "proposal-deadline.txt",
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "CxL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/transport/inbox_events.rs",
+      "crates/whatsapp-api/src/transport/inbox_events/poll_add.rs"
+    ]
+  }
+}

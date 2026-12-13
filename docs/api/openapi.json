@@ -4204,7 +4204,7 @@
         "x-cli": "events",
         "x-transport": "Android incoming poll option",
         "x-live": false,
-        "description": "Private proposal for a stored poll. The local digest covers the original label. Ballot totals remain unchanged."
+        "description": "Private proposal for a stored poll. A present deadline, including zero, requires a valid nonnegative stanza time at or before the deadline. The local digest covers the original label. Ballot totals remain unchanged."
       },
       "PollResult": {
         "type": "object",
