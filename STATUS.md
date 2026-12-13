@@ -1,3 +1,5 @@
+**Duplicate poll images (2026-12-13, offline).** [Android image order](docs/protocol/android-polls.md#duplicate-image-order) uses ascending sort IDs for database loads and append order for later callbacks. The library accepts both sources. Journal cursors remain a fallback.
+
 **Image poll counts (2026-12-13, offline).** [`events --poll-images-at`](docs/protocol/android-polls.md#image-poll-inspection) distinguishes matched options from distinct image messages. Both attachment inspectors retain only the latest relevant edit per member.
 
 **Album inspection (2026-12-13, offline).** [`events --album-at`](docs/protocol/album-links.md#local-album-inspection) reports visible image, video and edited-caption counts without revealing message content or moving a consumer cursor.

@@ -1,0 +1,86 @@
+{
+  "append": {
+    "class": "LX/FZn;",
+    "file": "append.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "Cw8",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/poll_results/images.rs"
+    ]
+  },
+  "bind": {
+    "class": "LX/18f;",
+    "file": "bind.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A14",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/poll_results/images.rs"
+    ]
+  },
+  "copy": {
+    "class": "LX/07Z;",
+    "file": "copy.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A18",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/poll_results/images.rs"
+    ]
+  },
+  "load": {
+    "class": "LX/8QM;",
+    "file": "load.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "BbA",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/poll_results/images.rs"
+    ]
+  },
+  "non-null": {
+    "class": "LX/07Z;",
+    "file": "non-null.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A1D",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/poll_results/images.rs"
+    ]
+  },
+  "query": {
+    "class": "LX/0y7;",
+    "file": "query.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "AW6",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/poll_results/images.rs"
+    ]
+  },
+  "values": {
+    "class": "LX/18f;",
+    "file": "values.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A13",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/poll_results/images.rs"
+    ]
+  }
+}

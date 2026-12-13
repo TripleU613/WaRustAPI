@@ -147,7 +147,7 @@ Tests use independent Python vectors, surrounding whitespace and Unicode,
 a collision between two valid associations, and a stored image reopened
 and decrypted from cache. Older events deserialize without the field.
 
-**Unknown** live behavior, late parents and list ordering for duplicate images.
+**Unknown** live behavior and late parents. See [duplicate image order](#duplicate-image-order).
 
 ## Image options from journal history
 
@@ -170,7 +170,7 @@ expiring and view-once messages, nonzero poll deadlines, cleared history,
 deletions, revocations and [superseded attachments](album-links.md#edited-attachment-snapshots). It leaves the original events and download access
 unchanged. Read complete history to include all removals.
 
-**Unknown** Android order for duplicate attachments, live late delivery,
+**Unknown** SQL tie order for duplicate attachments, live late delivery,
 and reconstruction of old unlinked rows without the declaration.
 
 ## Personal quiz feedback
@@ -517,3 +517,38 @@ ambiguous header yields null. Trimmed history gives a cursor error.
 
 **Unknown.** Local association does not establish whether a file can
 be retrieved or whether a handset displayed it.
+
+## Duplicate image order
+
+**Confirmed static, Android 2.26.43.72.** [Recipe](apk/recipes/2.26.43.72-poll-image-order.json)
+and [retained methods](apk/2.26.43.72-poll-image-order/targets.json).
+The APK hash is `887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e`.
+Two direct callers supply the list to [18f.A14](apk/2.26.43.72-poll-image-order/bind.txt).
+
+* **Database load.** [8QM.BbA](apk/2.26.43.72-poll-image-order/load.txt)
+  at 004c..005c passes parent row ID 18U.A0k and association 1wm.A0A to
+  0y6.AW6. In classes.dex, the 0y7 class definition at 0x16ab1c names
+  0y6 in its interface list at 0x183ba4. [0y7.AW6](apk/2.26.43.72-poll-image-order/query.txt)
+  at 003e..004c joins available_message_view by child row ID and filters
+  by parent and association type. Its sole ordering term is
+  `ORDER BY sort_id ASC`. The loader appends 1g4 rows in cursor order at
+  005c..009e and calls A14 at 00ac.
+* **Already loaded.** [FZn.Cw8](apk/2.26.43.72-poll-image-order/append.txt)
+  at 0038..005c checks the loaded flag, copies [18f.A13](apk/2.26.43.72-poll-image-order/values.txt)
+  and appends the new 1g4 before calling A14. A13 takes the map values.
+  [07Z.A1D](apk/2.26.43.72-poll-image-order/non-null.txt) removes nulls
+  in iteration order and [07Z.A18](apk/2.26.43.72-poll-image-order/copy.txt)
+  copies the collection. There is no second sort on this path.
+
+**Inferred Rust mapping, offline.** AndroidPoll::images_from_android_rows
+sorts current linked rows by signed Android sort ID and accepts additions
+in callback order. Each addition rebinds the nonempty matches in option order
+followed by the new image. For example, an earlier single-label image
+can lose its slot when a shared winner from the first option moves ahead
+of it during rebinding. Supply one account's current rows.
+The journal reader continues to use its own unsigned cursors because
+these cannot recover Android sort IDs. It handles pending declarations
+and removals separately.
+
+**Unknown.** Equal sort IDs have no SQL tie breaker. Rust preserves input
+order for ties. Actual live database rows and callback timing remain unverified.

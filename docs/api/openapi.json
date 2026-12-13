@@ -2478,6 +2478,13 @@
       "description": "Apply one eligible Android album insertion with supplied first-list feature value and local row and sort IDs."
     },
     {
+      "symbol": "whatsapp_api::model::poll_results::AndroidPoll::images_from_android_rows",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Supply a current image poll header and same-account linked rows with signed Android sort IDs, followed by additions in callback order. First match per option wins. Ties keep input order. Omits pending and protected children. Use images_from_journal for historical removals."
+    },
+    {
       "symbol": "whatsapp_api::model::poll_results::AndroidPoll::images_from_journal",
       "x-cli": null,
       "x-transport": ["library"],

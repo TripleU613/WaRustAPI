@@ -1,0 +1,44 @@
+# APK-derived structural disassembly: LX/FZn;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method Cw8(ZLL) flags=0x1 registers=7
+  # full signature: LX/FZn;->Cw8(LX/18U;LX/18U;)Z
+  0000..0006 op=71 invoke-static {v5, v6}, LX/1Xl;->A1X(Ljava/lang/Object;Ljava/lang/Object;)Z
+  0006..0008 op=0a move-result v1
+  0008..000c op=20 instance-of v0, v6, LX/18f;
+  000c..000e op=12 const/4 v3, #0x0
+  000e..0012 op=39 if-nez v0, +0x3
+  0012..0014 op=0f return v1
+  0014..0018 op=20 instance-of v0, v5, LX/1g4;
+  0018..001c op=38 if-eqz v0, +0xc
+  001c..0020 op=62 sget-object v2, LX/7el;->A02:LX/7el;
+  0020..0024 op=1f check-cast v6, LX/18f;
+  0024..0028 op=54 iget-object v1, v6, LX/18f;->A00:LX/1eN;
+  0028..002a op=1d monitor-enter
+  002a..002e op=38 if-eqz v5, +0x19
+  002e..0030 op=28 goto +0x5
+  0030..0032 op=12 const/4 v5, #0x0
+  0032..0036 op=62 sget-object v2, LX/7el;->A03:LX/7el;
+  0036..0038 op=28 goto -0xb
+  0038..003c op=55 iget-boolean v0, v1, LX/1eM;->A03:Z
+  003c..0040 op=38 if-eqz v0, +0x10
+  0040..0046 op=6e invoke-virtual {v6}, LX/18f;->A13()Ljava/util/List;
+  0046..0048 op=0c move-result-object v0
+  0048..004e op=71 invoke-static {v0}, LX/07Z;->A18(Ljava/util/Collection;)Ljava/util/ArrayList;
+  004e..0050 op=0c move-result-object v0
+  0050..0056 op=6e invoke-virtual {v0, v5}, Ljava/util/AbstractCollection;->add(Ljava/lang/Object;)Z
+  0056..005c op=6e invoke-virtual {v6, v0}, LX/18f;->A14(Ljava/util/List;)V
+  005c..0060 op=54 iget-object v0, v6, LX/18f;->A01:LX/7el;
+  0060..0064 op=32 if-eq v2, v0, +0x5
+  0064..0068 op=5b iput-object v2, v6, LX/18f;->A01:LX/7el;
+  0068..006a op=12 const/4 v3, #0x1
+  006a..006c op=1e monitor-exit
+  006c..006e op=0f return v3
+  006e..0070 op=0d move-exception v0
+  0070..0072 op=1e monitor-exit
+  0072..0074 op=27 throw v0
+  # exception table: 1 try range(s)
+  # catch <all> code_units 001c..0035 -> 0037
+.end method

@@ -4792,6 +4792,46 @@ mod tests {
         };
         assert!(image.parent_id.is_none() && image.option_name.is_none());
         assert_eq!(image.pending_parent_id.as_ref().unwrap().as_str(), "P");
+        let SyncEvent::NewMessage(root) = &header.event else {
+            panic!()
+        };
+        let mut linked = m.clone();
+        let MessageContent::PollOptionImage { image, .. } = &mut linked.content else {
+            panic!()
+        };
+        image.parent_id = image.pending_parent_id.take();
+        let mut earlier = linked.clone();
+        earlier.key.id = crate::model::MessageId::new("EARLIER").unwrap();
+        let mut protected = linked.clone();
+        protected.ephemerality.view_once = true;
+        // Deliberately reverse input order. The signed SQL order decides
+        // a load, while a later callback cannot displace an existing match.
+        assert_eq!(
+            AndroidPoll::images_from_android_rows(
+                root,
+                [(&linked, i64::MAX), (&earlier, -1), (&protected, i64::MIN)],
+                []
+            )
+            .unwrap(),
+            [None, Some(&earlier)]
+        );
+        assert_eq!(
+            AndroidPoll::images_from_android_rows(root, [(&linked, 7), (&earlier, 7)], []).unwrap(),
+            [None, Some(&linked)]
+        );
+        assert_eq!(
+            AndroidPoll::images_from_android_rows(root, [(&linked, 7)], [&earlier]).unwrap(),
+            [None, Some(&linked)]
+        );
+        assert_eq!(
+            AndroidPoll::images_from_android_rows(root, [], [m, &protected, &earlier, &linked])
+                .unwrap(),
+            [None, Some(&earlier)]
+        );
+        assert_eq!(
+            AndroidPoll::images_from_android_rows(root, [], [m]).unwrap(),
+            [None, None]
+        );
         let view = AndroidPoll::images_from_journal;
         assert_eq!(
             view(header, [header, child, child]).unwrap(),
@@ -4869,6 +4909,26 @@ mod tests {
         };
         poll.options[0].hash =
             Some("13b7fdf5c51d781b63d2ea9c0d4fb010067651cb6b0c48874b9cf89f81d1bef8".into());
+        // Before append the single-label row wins slot two. Rebinding
+        // places the shared winner from slot one first in the input list.
+        let label = poll.options[1].name.clone();
+        let mut single = earlier.clone();
+        let MessageContent::PollOptionImage { image, .. } = &mut single.content else {
+            panic!()
+        };
+        image.file_sha256 = None;
+        image.option_name = Some(label);
+        let mut extra = single.clone();
+        extra.key.id = crate::model::MessageId::new("EXTRA").unwrap();
+        assert_eq!(
+            AndroidPoll::images_from_android_rows(h, [(&single, 1), (&linked, 2)], []).unwrap(),
+            [Some(&linked), Some(&single)]
+        );
+        assert_eq!(
+            AndroidPoll::images_from_android_rows(h, [(&single, 1), (&linked, 2)], [&extra])
+                .unwrap(),
+            [Some(&linked), Some(&linked)]
+        );
         both.cursor = EventCursor(20);
         assert_eq!(
             AndroidPoll::images_from_journal(&both, [child]).unwrap(),

@@ -1,5 +1,5 @@
 //! Android 2.26.43.72 18f.A14. See docs/protocol/android-polls.md.
-use super::{AndroidPoll, AndroidPollOption};
+use super::{AndroidPoll, AndroidPollOption, PollOptionImage};
 use crate::model::{
     album::{AttachmentEdits, same_author},
     message::{Message, MessageChange, MessageContent, MessageUpdate},
@@ -24,7 +24,7 @@ impl AndroidPollOption {
     }
 }
 
-impl super::PollOptionImage {
+impl PollOptionImage {
     pub(crate) fn belongs_to(&self, parent: &crate::model::MessageId, earlier: bool) -> bool {
         match (&self.parent_id, &self.pending_parent_id) {
             (Some(id), None) => id == parent,
@@ -35,6 +35,78 @@ impl super::PollOptionImage {
 }
 
 impl AndroidPoll {
+    fn bind_image<'a>(
+        &self,
+        slots: &mut [Option<&'a Message>],
+        m: &'a Message,
+        image: &PollOptionImage,
+    ) {
+        // 18f.A14 0054..00a2 takes the first equal child for each
+        // label independently. Multiple labels may use one attachment.
+        for (slot, option) in slots.iter_mut().zip(&self.options) {
+            if slot.is_none()
+                && match &image.file_sha256 {
+                    Some(hash) => option.matches_image(hash),
+                    None => {
+                        image.parent_id.is_some()
+                            && image.option_name.as_ref() == Some(&option.name)
+                    }
+                }
+            {
+                *slot = Some(m)
+            }
+        }
+    }
+
+    /// Reproduce an Android image poll load followed by optional additions.
+    /// Supply current linked rows from one account with signed Android sort IDs.
+    /// Ties preserve supplied order. Additions come in callback order.
+    /// For historical events, use images_from_journal to handle removals.
+    pub fn images_from_android_rows<'a>(
+        header: &Message,
+        loaded: impl IntoIterator<Item = (&'a Message, i64)>,
+        additions: impl IntoIterator<Item = &'a Message>,
+    ) -> Option<Vec<Option<&'a Message>>> {
+        let MessageContent::AndroidPoll { poll, .. } = &header.content else {
+            return None;
+        };
+        if !poll.images || poll.end_time_ms.is_some_and(|t| t != 0) || !persistent(header) {
+            return None;
+        }
+        // Android 2.26.43.72 8QM.BbA 004c..00b2 iterates 0y7.AW6's
+        // available_message_view cursor in ascending message.sort_id order.
+        let mut rows: Vec<_> = loaded.into_iter().collect();
+        rows.sort_by_key(|&(_, sort_id)| sort_id);
+        let mut slots = vec![None; poll.options.len()];
+        let eligible = |m: &Message| {
+            matches!(&m.content, MessageContent::PollOptionImage{image,..} if image.belongs_to(&header.key.id,false))
+                && m.key.id != header.key.id
+                && same_author(&header.key, &m.key)
+                && persistent(m)
+        };
+        for (m, _) in rows {
+            if eligible(m)
+                && let MessageContent::PollOptionImage { image, .. } = &m.content
+            {
+                poll.bind_image(&mut slots, m, image);
+            }
+        }
+        // FZn.Cw8 0038..005c copies 18f.A13's non-null winners in option
+        // order before appending. A shared image may now win another slot.
+        for added in additions {
+            if !eligible(added) {
+                continue;
+            }
+            let previous = std::mem::replace(&mut slots, vec![None; poll.options.len()]);
+            for m in previous.into_iter().flatten().chain(std::iter::once(added)) {
+                if let MessageContent::PollOptionImage { image, .. } = &m.content {
+                    poll.bind_image(&mut slots, m, image);
+                }
+            }
+        }
+        Some(slots)
+    }
+
     /// First surviving image per option, in original option order, with gaps.
     /// Supply the complete account journal for edits, deletions and clears.
     /// A pending image must precede its parent. No message is rewritten.
@@ -111,21 +183,7 @@ impl AndroidPoll {
             {
                 continue;
             }
-            // 18f.A14 0054..00a2 takes the first equal child for each
-            // label independently. Multiple labels may use one attachment.
-            for (slot, option) in slots.iter_mut().zip(&poll.options) {
-                if slot.is_none()
-                    && match &image.file_sha256 {
-                        Some(hash) => option.matches_image(hash),
-                        None => {
-                            image.parent_id.is_some()
-                                && image.option_name.as_ref() == Some(&option.name)
-                        }
-                    }
-                {
-                    *slot = Some(m)
-                }
-            }
+            poll.bind_image(&mut slots, m, image);
         }
         Some(slots)
     }
