@@ -79,8 +79,8 @@ pub(super) async fn open(
         MediaKind::Image | MediaKind::Sticker => {
             command.arg("--no-audio");
         }
-        MediaKind::VoiceNote => {
-            command.arg("--no-video");
+        MediaKind::VoiceNote | MediaKind::Audio => {
+            command.args(["--no-video", "--access-references=no", "--demuxer=lavf"]);
         }
         MediaKind::Video | MediaKind::VideoNote => {}
         MediaKind::Document => {

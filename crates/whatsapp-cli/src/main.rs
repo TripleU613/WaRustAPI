@@ -208,7 +208,7 @@ enum Cmd {
     /// redacted (`--json` for an array of id, kind and bytes).
     #[cfg(feature = "experimental-transport")]
     MediaList,
-    /// Download/authenticate an ordinary image, voice note, WebP sticker or MP4 video/video note and open it locally.
+    /// Download/authenticate an ordinary image, audio file, voice note, WebP sticker or MP4 video/video note and open it locally.
     #[cfg(feature = "experimental-transport")]
     MediaOpen {
         #[arg(long)]

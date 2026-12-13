@@ -18,6 +18,8 @@ pub enum MediaKind {
     Image,
     /// Ogg/Opus push-to-talk audio, not view-once.
     VoiceNote,
+    /// Ordinary non-PTT audio, distinct from a recorded voice note.
+    Audio,
     /// Ordinary WebP sticker (including animated WebP); Lottie is unsupported.
     Sticker,
     /// Ordinary MP4 video.
@@ -170,18 +172,23 @@ fn sticker_audio(a: &Audio) -> Option<StickerAudio> {
         return None;
     }
     // 0jZ.A08 uses String.equals and returns these literal suffixes.
-    let format = match a.mime.as_str() {
+    let format = audio_format(&a.mime)?;
+    Some(StickerAudio {
+        bytes: a.length,
+        seconds: a.seconds,
+        format,
+    })
+}
+
+// APK 2.26.43.72 Etl.A00 and FPx.A00 both use 0jZ.A08.
+fn audio_format(mime: &str) -> Option<&'static str> {
+    Some(match mime {
         "audio/aac" => "aac",
         "audio/mp4" => "m4a",
         "audio/amr" => "amr",
         "audio/mpeg" => "mp3",
         "audio/ogg; codecs=opus" => "opus",
         _ => return None,
-    };
-    Some(StickerAudio {
-        bytes: a.length,
-        seconds: a.seconds,
-        format,
     })
 }
 // APK 2.26.37.71 BZE.dynamicMethod 01a4..01b2 plus Ayq.A12:
@@ -392,16 +399,19 @@ fn descriptor(bytes: &[u8]) -> Result<Option<Descriptor>> {
             length: i.length,
         }
     } else if let Some(a) = e.audio {
-        // Pinned43.72 Etl.A00 -> 0jZ.A08 admits the exact Opus MIME.
-        // This receiver only supports Opus PTT; stripping codec parameters
-        // would authorize a GET/cache handoff for metadata native parsing rejects.
-        // See docs/protocol/apk/2.26.43.72-media-audio-ingress.
-        if a.once || !a.ptt || !supported_mime(MediaKind::VoiceNote, &a.mime) {
+        // APK 2.26.43.72 FPQ.CR7 excludes view-once. DDS.A07 0144..0162
+        // classifies Dhn.ptt=false as ordinary audio, including absent PTT.
+        let kind = if a.ptt {
+            MediaKind::VoiceNote
+        } else {
+            MediaKind::Audio
+        };
+        if a.once || !supported_mime(kind, &a.mime) {
             return Ok(None);
         }
         Descriptor {
             sticker: None,
-            kind: MediaKind::VoiceNote,
+            kind,
             url: a.url,
             mime: a.mime,
             hash: a.hash,
@@ -726,7 +736,9 @@ pub(super) fn event_content(
                     .into(),
                 kind: match d.kind {
                     MediaKind::Image => crate::model::message::MediaKind::Image,
-                    MediaKind::VoiceNote => crate::model::message::MediaKind::Audio,
+                    MediaKind::VoiceNote | MediaKind::Audio => {
+                        crate::model::message::MediaKind::Audio
+                    }
                     MediaKind::Sticker => crate::model::message::MediaKind::Sticker,
                     MediaKind::Document => crate::model::message::MediaKind::Document,
                     MediaKind::Video | MediaKind::VideoNote => {
@@ -756,7 +768,7 @@ pub fn references(store: &ProtocolStore) -> Result<Vec<crate::model::message::Me
                 .into(),
             kind: match d.kind {
                 MediaKind::Image => crate::model::message::MediaKind::Image,
-                MediaKind::VoiceNote => crate::model::message::MediaKind::Audio,
+                MediaKind::VoiceNote | MediaKind::Audio => crate::model::message::MediaKind::Audio,
                 MediaKind::Sticker => crate::model::message::MediaKind::Sticker,
                 MediaKind::Document => crate::model::message::MediaKind::Document,
                 MediaKind::Video | MediaKind::VideoNote => crate::model::message::MediaKind::Video,
@@ -782,7 +794,7 @@ pub fn reference_selector(
         selected_candidate(store, id)?.ok_or_else(|| bad("ordinary attachment not found"))?;
     let kind = match d.kind {
         MediaKind::Image => crate::model::message::MediaKind::Image,
-        MediaKind::VoiceNote => crate::model::message::MediaKind::Audio,
+        MediaKind::VoiceNote | MediaKind::Audio => crate::model::message::MediaKind::Audio,
         MediaKind::Sticker => crate::model::message::MediaKind::Sticker,
         MediaKind::Document => crate::model::message::MediaKind::Document,
         MediaKind::Video | MediaKind::VideoNote => crate::model::message::MediaKind::Video,
@@ -842,6 +854,7 @@ pub(super) fn supported_mime(kind: MediaKind, mime: &str) -> bool {
         MediaKind::Image => ["image/jpeg", "image/png", "image/webp"]
             .iter()
             .any(|known| mime.eq_ignore_ascii_case(known)),
+        MediaKind::Audio => audio_format(mime).is_some(),
         MediaKind::VoiceNote => mime == "audio/ogg; codecs=opus",
         MediaKind::Sticker => mime.eq_ignore_ascii_case("image/webp"),
         MediaKind::Video | MediaKind::VideoNote => mime == "video/mp4",
@@ -887,7 +900,7 @@ fn decrypt(d: &Descriptor, body: &[u8]) -> Result<Zeroizing<Vec<u8>>> {
         // APK 1qB.<clinit> 02a0..02be passes the image-key label v7
         // to the sticker type constructor; there is no separate sticker domain.
         MediaKind::Image | MediaKind::Sticker => crate::signal::image::decrypt,
-        MediaKind::VoiceNote => crate::signal::image::decrypt_audio,
+        MediaKind::VoiceNote | MediaKind::Audio => crate::signal::image::decrypt_audio,
         MediaKind::Document => crate::signal::image::decrypt_document,
         MediaKind::Video | MediaKind::VideoNote => crate::signal::image::decrypt_video,
     };
@@ -1382,6 +1395,35 @@ mod tests {
         }
     }
 
+    #[test]
+    fn ordinary_audio_without_ptt_keeps_its_own_format_and_key_domain() {
+        // Dhn field 6 is absent. The fixture exercises authentication,
+        // not playback. Applying the voice-note Opus parser would reject it.
+        let plain = b"non-Opus audio fixture";
+        let enc = crate::signal::image::encrypt_audio(plain).unwrap();
+        let mut body = Vec::new();
+        for (tag, bytes) in [
+            (0x0a, b"https://mmg.whatsapp.net/audio".as_slice()),
+            (0x12, b"audio/mpeg".as_slice()),
+            (0x1a, enc.plaintext_hash.as_slice()),
+            (0x3a, enc.media_key.as_slice()),
+            (0x42, enc.encrypted_hash.as_slice()),
+        ] {
+            body.extend([tag, bytes.len() as u8]);
+            body.extend(bytes);
+        }
+        body.extend([0x20, plain.len() as u8]);
+        let mut payload = vec![0x42]; // Message.audioMessage = 8
+        prost::encoding::encode_varint(body.len() as u64, &mut payload);
+        payload.extend(body);
+        let d = descriptor(&payload).unwrap().unwrap();
+        assert_eq!(serde_json::to_value(d.kind).unwrap(), "audio");
+        assert_eq!(&**decrypt(&d, &enc.body).unwrap(), plain);
+        let mut damaged = enc.body.clone();
+        damaged[0] ^= 1;
+        assert!(decrypt(&d, &damaged).is_err());
+    }
+
     #[tokio::test]
     async fn voice_note_mime_gate_precedes_cache_handoff_and_network_reservation() {
         use super::*;
@@ -1417,7 +1459,15 @@ mod tests {
             ("audio/ogg; codecs=opus ", true, false, false),
             ("audio/ogg; codecs=opus; extra=1", true, false, false),
             ("audio/aac", true, false, false),
-            ("audio/ogg; codecs=opus", false, false, false),
+            ("audio/ogg; codecs=opus", false, false, true),
+            ("audio/amr", false, false, true),
+            ("audio/mp4", false, false, true),
+            ("audio/mpeg", false, false, true),
+            ("audio/aac", false, false, true),
+            ("audio/mp4", false, true, false),
+            ("audio/ogg", false, false, false),
+            ("audio/mpeg ", false, false, false),
+            ("audio/AAC", false, false, false),
             ("audio/ogg; codecs=opus", true, true, false),
         ] {
             let dir = tempfile::tempdir().unwrap();
@@ -1473,7 +1523,17 @@ mod tests {
             );
             if accepted {
                 let (kind, body) = open(&store, &config, &id).await.unwrap();
-                assert_eq!(kind, MediaKind::VoiceNote);
+                let expected = if ptt {
+                    MediaKind::VoiceNote
+                } else {
+                    MediaKind::Audio
+                };
+                assert_eq!(kind, expected);
+                assert_eq!(list(&store).unwrap()[0].kind, expected);
+                let reference = references(&store).unwrap().pop().unwrap();
+                assert_eq!(reference.kind, crate::model::message::MediaKind::Audio);
+                assert_eq!(reference.mime_type, mime);
+                assert_eq!(reference_selector(&store, &reference).unwrap(), id);
                 assert_eq!(&*body, &plain);
             } else {
                 assert!(open(&store, &config, &id).await.is_err(), "{mime}");

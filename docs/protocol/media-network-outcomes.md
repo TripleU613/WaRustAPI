@@ -2114,3 +2114,39 @@ reset branches. The durable sequence numbers and history lookup are Rust
 storage behavior. Both regressions ran offline. Fresh DEX exports matched the retained
 [`CK4` callback](rea/2.26.43.72-media-route-lifetimes/callback-checked.txt) and
 [`Bvj` wait arithmetic](rea/2.26.43.72-media-retry-scheduling/error-callback-arithmetic.txt).
+
+## Ordinary audio files
+
+**Confirmed static, APK 2.26.43.72.** [DDS.A07](apk/2.26.43.72-media-audio-ingress/audio-classifier.txt)
+at 0144..0164 reads Dhn.ptt and returns ptt when true and audio otherwise.
+[Dhn.dynamicMethod](apk/2.26.43.72-media-audio-ingress/audio-descriptor.txt)
+at 00ba identifies PTT as bool 6, default false. [FPQ.CR7](apk/2.26.43.72-media-audio-ingress/ordinary-converter.txt)
+excludes view-once. [Etl.A00](apk/2.26.43.72-media-audio-ingress/audio-projector.txt)
+copies the flag without requiring it. Its fresh MIME check uses
+[0jZ.A08](apk/2.26.43.72-media-audio-ingress/audio-mime-selector.txt)
+at 001e..008a, also used by embedded sticker sound. Exact matches are
+audio/aac, audio/mp4, audio/amr, audio/mpeg and audio/ogg; codecs=opus.
+
+**Implemented offline.** This supersedes the earlier PTT-only receive limit.
+The transport lists non-PTT files as Audio (JSON audio). Sealed references
+and journal events continue to use the model's Audio kind for both classes.
+The MIME filter applies before cached handoff or GET reservation. Existing
+URL, expiry, size and account constraints apply. Only PTT runs the bounded
+Opus voice-note duration parser. Ordinary audio uses audio-only mpv with
+external references disabled or the existing explicit private file export.
+Codec labels are declarations. Authentication alone cannot prove decodability.
+
+**Confirmed static key domain.** In the same build
+[0jS class initializer](rea/2.26.43.72-media-upload-http/media-kind-values.txt)
+at 000e..0028 loads the bytes of `WhatsApp Audio Keys` into v10.
+Both the audio/AUD constructor at 01d6..01ec and the ptt/PTT constructor
+at 01f0..0206 use that same v10 argument. This supports the shared
+decrypt_audio implementation. Non-PTT handset ciphertext is unverified.
+
+**Validation.** The literal field-8 fixture tests absent PTT, audio-key
+decryption and corruption rejection. The encrypted-store MIME matrix uses
+one synthetic Opus body for metadata checks across all five declarations.
+It verifies list kind, sealed reference resolution, cached retrieval and
+refusal without reservations. Separate generated AAC, M4A, AMR, MP3 and
+Opus samples decoded locally through mpv stdin with null audio output.
+No live transfer or audible playback was tested.

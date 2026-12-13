@@ -68,7 +68,7 @@ Usage: whatsapp-cli media-list [OPTIONS]...
 
 ## whatsapp-cli media-open
 
-Download/authenticate an ordinary image, voice note, WebP sticker or MP4 video/video note and open it locally
+Download/authenticate an ordinary image, audio file, voice note, WebP sticker or MP4 video/video note and open it locally
 
 ```
 Usage: whatsapp-cli media-open [OPTIONS]...
