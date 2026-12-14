@@ -1,0 +1,70 @@
+# APK-derived structural disassembly: LX/8zA;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method onDetachedFromWindow(V) flags=0x1 registers=5
+  # full signature: LX/8zA;->onDetachedFromWindow()V
+  0000..0006 op=6f invoke-super {v4}, Landroid/view/ViewGroup;->onDetachedFromWindow()V
+  0006..000a op=54 iget-object v0, v4, LX/8zA;->A04:LX/1No;
+  000a..0010 op=72 invoke-interface {v0}, LX/1No;->stop()V
+  0010..0014 op=54 iget-object v3, v4, LX/8zA;->A07:LX/AvL;
+  0014..0018 op=38 if-eqz v3, +0x3f
+  0018..001c op=1f check-cast v3, LX/AeJ;
+  001c..0020 op=54 iget-object v0, v3, LX/AeJ;->A07:LX/8we;
+  0020..0024 op=38 if-eqz v0, +0x7
+  0024..0028 op=54 iget-object v0, v0, LX/8we;->A08:Ljava/lang/ref/WeakReference;
+  0028..002e op=6e invoke-virtual {v0}, Ljava/lang/ref/Reference;->clear()V
+  002e..0030 op=12 const/4 v0, #0x0
+  0030..0036 op=71 invoke-static {v3, v0}, LX/AeJ;->A04(LX/AeJ;Z)V
+  0036..003a op=54 iget-object v0, v3, LX/AeJ;->A06:LX/9IY;
+  003a..003e op=38 if-eqz v0, +0x7
+  003e..0042 op=54 iget-object v0, v0, LX/9IY;->A00:Ljava/lang/ref/WeakReference;
+  0042..0048 op=6e invoke-virtual {v0}, Ljava/lang/ref/Reference;->clear()V
+  0048..004c op=54 iget-object v0, v3, LX/AeJ;->A06:LX/9IY;
+  004c..004e op=12 const/4 v2, #0x1
+  004e..0052 op=38 if-eqz v0, +0x5
+  0052..0058 op=6e invoke-virtual {v0, v2}, LX/0GW;->A0g(Z)Z
+  0058..005a op=12 const/4 v1, #0x0
+  005a..005e op=5b iput-object v1, v3, LX/AeJ;->A06:LX/9IY;
+  005e..0062 op=54 iget-object v0, v3, LX/AeJ;->A05:LX/9IY;
+  0062..0066 op=38 if-eqz v0, +0x7
+  0066..006a op=54 iget-object v0, v0, LX/9IY;->A00:Ljava/lang/ref/WeakReference;
+  006a..0070 op=6e invoke-virtual {v0}, Ljava/lang/ref/Reference;->clear()V
+  0070..0074 op=54 iget-object v0, v3, LX/AeJ;->A05:LX/9IY;
+  0074..0078 op=38 if-eqz v0, +0x5
+  0078..007e op=6e invoke-virtual {v0, v2}, LX/0GW;->A0g(Z)Z
+  007e..0082 op=5b iput-object v1, v3, LX/AeJ;->A05:LX/9IY;
+  0082..0086 op=54 iget-object v0, v3, LX/AeJ;->A08:LX/AeL;
+  0086..008a op=38 if-eqz v0, +0x4
+  008a..008e op=5b iput-object v1, v0, LX/AeL;->A01:LX/AeJ;
+  008e..0092 op=5b iput-object v1, v3, LX/AeJ;->A0A:Ljava/io/File;
+  0092..0096 op=54 iget-object v2, v4, LX/8zA;->A09:LX/AvM;
+  0096..009a op=38 if-eqz v2, +0x1c
+  009a..009e op=1f check-cast v2, LX/AeL;
+  009e..00a2 op=54 iget-object v1, v2, LX/AeL;->A09:LX/07f;
+  00a2..00a6 op=54 iget-object v0, v2, LX/AeL;->A0A:LX/0Lc;
+  00a6..00ac op=6e invoke-virtual {v1, v0}, LX/07e;->A0B(LX/0Lc;)V
+  00ac..00b0 op=54 iget-object v1, v2, LX/AeL;->A06:LX/07e;
+  00b0..00b4 op=54 iget-object v0, v2, LX/AeL;->A0B:LX/0Lc;
+  00b4..00ba op=6e invoke-virtual {v1, v0}, LX/07e;->A0B(LX/0Lc;)V
+  00ba..00be op=54 iget-object v1, v2, LX/AeL;->A05:Landroid/os/Handler;
+  00be..00c2 op=54 iget-object v0, v2, LX/AeL;->A03:Ljava/lang/Runnable;
+  00c2..00c8 op=6e invoke-virtual {v1, v0}, Landroid/os/Handler;->removeCallbacks(Ljava/lang/Runnable;)V
+  00c8..00ce op=71 invoke-static {v2}, LX/AeL;->A01(LX/AeL;)V
+  00ce..00d2 op=54 iget-object v0, v4, LX/8zA;->A05:Lcom/whatsapp/media/conversation/waveforms/VoiceVisualizer;
+  00d2..00d6 op=39 if-nez v0, +0x9
+  00d6..00da op=1a const-string v0, "previewVoiceVisualizer"
+  00da..00e0 op=71 invoke-static {v0}, LX/00l;->A0H(Ljava/lang/String;)V
+  00e0..00e2 op=12 const/4 v0, #0x0
+  00e2..00e4 op=27 throw v0
+  00e4..00ea op=6e invoke-virtual {v0}, Landroid/view/View;->getViewTreeObserver()Landroid/view/ViewTreeObserver;
+  00ea..00ec op=0c move-result-object v1
+  00ec..00f2 op=6e invoke-virtual {v1}, Landroid/view/ViewTreeObserver;->isAlive()Z
+  00f2..00f4 op=0a move-result v0
+  00f4..00f8 op=38 if-eqz v0, +0x7
+  00f8..00fc op=54 iget-object v0, v4, LX/8zA;->A0E:Landroid/view/ViewTreeObserver$OnGlobalLayoutListener;
+  00fc..0102 op=6e invoke-virtual {v1, v0}, Landroid/view/ViewTreeObserver;->removeOnGlobalLayoutListener(Landroid/view/ViewTreeObserver$OnGlobalLayoutListener;)V
+  0102..0104 op=0e return-void
+  # exception table: 0 try range(s)
+.end method

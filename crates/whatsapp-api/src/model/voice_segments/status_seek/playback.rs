@@ -86,6 +86,16 @@ impl StatusSeek {
         }
         // AeL.A01 resets position. Distinct observers suppress another
         // identical zero write. Avoid recursive dispatch on sub-50ms clips.
+        self.reset(Some(view), attached, emit);
+    }
+
+    // AeL.A01 is also used after the waveform observer is removed.
+    pub(super) fn reset(
+        &mut self,
+        view: Option<&mut StoredVoice>,
+        attached: &mut bool,
+        emit: &mut impl FnMut(Effect),
+    ) {
         if *attached {
             emit(Effect::Stop);
             emit(Effect::Release);
@@ -95,7 +105,9 @@ impl StatusSeek {
         emit(Effect::State(self.state));
         self.position = 0;
         emit(Effect::Position(0));
-        self.sync_waveform(view);
+        if let Some(view) = view {
+            self.sync_waveform(view);
+        }
         emit(Effect::AbandonFocus);
     }
 }

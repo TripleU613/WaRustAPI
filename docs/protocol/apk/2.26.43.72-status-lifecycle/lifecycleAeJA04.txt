@@ -1,0 +1,36 @@
+# APK-derived structural disassembly: LX/AeJ;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A04(VLZ) flags=0x19 registers=6
+  # full signature: LX/AeJ;->A04(LX/AeJ;Z)V
+  0000..0004 op=55 iget-boolean v0, v4, LX/AeJ;->A0C:Z
+  0004..0008 op=38 if-eqz v0, +0x10
+  0008..000c op=54 iget-object v0, v4, LX/AeJ;->A0H:LX/05a;
+  000c..0012 op=71 invoke-static {v0}, LX/2L8;->A0x(LX/05a;)LX/07o;
+  0012..0014 op=0c move-result-object v1
+  0014..0018 op=54 iget-object v0, v4, LX/AeJ;->A0I:LX/0Kz;
+  0018..001e op=6e invoke-virtual {v1, v0}, LX/07o;->A0H(Ljava/lang/Object;)V
+  001e..0020 op=12 const/4 v0, #0x0
+  0020..0024 op=5c iput-boolean v0, v4, LX/AeJ;->A0C:Z
+  0024..0028 op=54 iget-object v3, v4, LX/AeJ;->A07:LX/8we;
+  0028..002c op=38 if-eqz v3, +0x22
+  002c..0030 op=54 iget-object v2, v3, LX/8we;->A03:Landroid/os/Handler;
+  0030..0034 op=38 if-eqz v2, +0xc
+  0034..0038 op=13 const/16 v1, #0x13
+  0038..003c op=22 new-instance v0, LX/Ajo;
+  003c..0042 op=70 invoke-direct {v0, v1, v3, v5}, LX/Ajo;-><init>(ILjava/lang/Object;Z)V
+  0042..0048 op=6e invoke-virtual {v2, v0}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
+  0048..004a op=12 const/4 v0, #0x0
+  004a..004e op=5b iput-object v0, v4, LX/AeJ;->A07:LX/8we;
+  004e..0052 op=54 iget-object v0, v4, LX/AeJ;->A0P:LX/HNg;
+  0052..0058 op=6e invoke-virtual {v0}, LX/HNg;->A00()V
+  0058..005c op=54 iget-object v0, v4, LX/AeJ;->A03:Landroid/os/PowerManager$WakeLock;
+  005c..0060 op=38 if-eqz v0, +0x5
+  0060..0066 op=71 invoke-static {v0}, LX/0a8;->A01(Landroid/os/PowerManager$WakeLock;)V
+  0066..0068 op=12 const/4 v0, #0x0
+  0068..006c op=5c iput-boolean v0, v4, LX/AeJ;->A0F:Z
+  006c..006e op=0e return-void
+  # exception table: 0 try range(s)
+.end method

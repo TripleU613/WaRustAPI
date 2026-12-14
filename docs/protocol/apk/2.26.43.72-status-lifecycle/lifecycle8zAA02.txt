@@ -1,0 +1,21 @@
+# APK-derived structural disassembly: LX/8zA;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A02(VL) flags=0x19 registers=3
+  # full signature: LX/8zA;->A02(LX/8zA;)V
+  0000..0006 op=70 invoke-direct {v2}, LX/8zA;->getVibrationUtils()LX/8uM;
+  0006..0008 op=0c move-result-object v1
+  0008..000c op=54 iget-object v0, v2, LX/8zA;->A0A:Lcom/whatsapp/ui/coreui/base/WaImageButton;
+  000c..0012 op=6e invoke-virtual {v1, v0}, LX/8uM;->A07(Landroid/view/View;)V
+  0012..0016 op=54 iget-object v1, v2, LX/8zA;->A09:LX/AvM;
+  0016..001a op=38 if-eqz v1, +0xe
+  001a..001e op=1f check-cast v1, LX/AeL;
+  001e..0022 op=54 iget-object v0, v1, LX/AeL;->A01:LX/AeJ;
+  0022..0026 op=38 if-eqz v0, +0x5
+  0026..002c op=6e invoke-virtual {v0}, LX/AeJ;->A05()V
+  002c..0032 op=71 invoke-static {v1}, LX/AeL;->A01(LX/AeL;)V
+  0032..0034 op=0e return-void
+  # exception table: 0 try range(s)
+.end method

@@ -142,6 +142,21 @@ impl<T> Draft<T> {
             return;
         };
         host.apply(Action::Dismiss);
+        self.discard(exit, bindings, host);
+    }
+
+    pub(super) fn remove_preview(&mut self, bindings: Bindings, host: &mut impl Host<T>) {
+        if !self.finished && self.has_audio() {
+            self.pending = None;
+            self.discard(Exit::Back, bindings, host);
+        }
+    }
+
+    pub(super) fn unlink_visualization(&mut self) -> Option<T> {
+        self.visualization.take()
+    }
+
+    fn discard(&mut self, exit: Exit, bindings: Bindings, host: &mut impl Host<T>) {
         match exit {
             Exit::Back => {
                 // AeJ.A05 calls A0D then A0A, which posts Ajk case 28.

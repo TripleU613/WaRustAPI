@@ -1,0 +1,24 @@
+# APK-derived structural disassembly: LX/8zA;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method onAttachedToWindow(V) flags=0x1 registers=3
+  # full signature: LX/8zA;->onAttachedToWindow()V
+  0000..0006 op=6f invoke-super {v2}, Landroid/view/ViewGroup;->onAttachedToWindow()V
+  0006..000a op=54 iget-object v0, v2, LX/8zA;->A05:Lcom/whatsapp/media/conversation/waveforms/VoiceVisualizer;
+  000a..000e op=39 if-nez v0, +0x9
+  000e..0012 op=1a const-string v0, "previewVoiceVisualizer"
+  0012..0018 op=71 invoke-static {v0}, LX/00l;->A0H(Ljava/lang/String;)V
+  0018..001a op=12 const/4 v0, #0x0
+  001a..001c op=27 throw v0
+  001c..0022 op=6e invoke-virtual {v0}, Landroid/view/View;->getViewTreeObserver()Landroid/view/ViewTreeObserver;
+  0022..0024 op=0c move-result-object v1
+  0024..002a op=6e invoke-virtual {v1}, Landroid/view/ViewTreeObserver;->isAlive()Z
+  002a..002c op=0a move-result v0
+  002c..0030 op=38 if-eqz v0, +0x7
+  0030..0034 op=54 iget-object v0, v2, LX/8zA;->A0E:Landroid/view/ViewTreeObserver$OnGlobalLayoutListener;
+  0034..003a op=6e invoke-virtual {v1, v0}, Landroid/view/ViewTreeObserver;->addOnGlobalLayoutListener(Landroid/view/ViewTreeObserver$OnGlobalLayoutListener;)V
+  003a..003c op=0e return-void
+  # exception table: 0 try range(s)
+.end method

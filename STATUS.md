@@ -1,5 +1,7 @@
 **Animated WAS timing (2026-12-14, offline).** [Scalar keyframes](docs/protocol/sticker-packs.md#animated-time-remapping) support holds, linear segments, cubic easing and incoming control correction on backwards paths. Expressions and unsupported curves retain the host fallback.
 
+**Voice recorder lifecycle (2026-12-14, offline).** [Window callbacks](docs/protocol/media-display.md#voice-recorder-lifecycle) cancel waveform work and stop preview playback on detach. The explicit delete action queues draft cleanup. Native callback timing remains unverified.
+
 **Voice recorder layout (2026-12-14, offline).** [Composer resources](docs/protocol/media-display.md#voice-recorder-layout) bind portrait and landscape margins, microphone tint and preview geometry. Handset rendering remains unverified.
 
 **Voice draft exit (2026-12-14, offline).** [Discard confirmation](docs/protocol/media-display.md#voice-draft-discard) pauses playback, preserves canceled drafts and hands confirmed files to host cleanup. Device cleanup remains unverified.

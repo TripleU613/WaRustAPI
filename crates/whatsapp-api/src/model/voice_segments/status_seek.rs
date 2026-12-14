@@ -2,6 +2,7 @@
 
 pub mod button;
 pub mod discard;
+pub mod lifecycle;
 pub mod playback;
 use super::super::voice_seek::{Event, Layout, SeekBar, Touch};
 

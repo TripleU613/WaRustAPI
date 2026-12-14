@@ -1,0 +1,58 @@
+{
+  "inventory.json": {
+    "bytes": 2741,
+    "sha256": "362fcbfe5a062331bf8c4ee4c0eb6b616ee57b7a34d020c1a8b631aa9740a13a"
+  },
+  "lifecycle0GWA0g.txt": {
+    "bytes": 605,
+    "sha256": "63a275bbb42113f43f496511fece9b66a26e1f1cecb2892636b6cfd5518fa3b4"
+  },
+  "lifecycle8uMA07.txt": {
+    "bytes": 917,
+    "sha256": "def5a64bdc8d5c478006a9387ae3b286ec095a3bf27b4af37e4b18d99f95a024"
+  },
+  "lifecycle8zAA02.txt": {
+    "bytes": 1094,
+    "sha256": "025838c72c44f944dfa678b6ff0cf9a21c09acdc06cee664ef1c9df26c7c9584"
+  },
+  "lifecycle8zAonAttachedToWindow.txt": {
+    "bytes": 1480,
+    "sha256": "5c9da3cbf6b7cf5d000550618a0a1bb0b11409ae8a5250d957810bc47e194521"
+  },
+  "lifecycle8zAonDetachedFromWindow.txt": {
+    "bytes": 4159,
+    "sha256": "b3d5c4b29830dfee715b3ddca25b6819f5b94f29b3429437678c670a216003be"
+  },
+  "lifecycle8zAsetUICallback.txt": {
+    "bytes": 1003,
+    "sha256": "d1ae3cb0b13f504e65b437f65f55e9cf491eb3f83956d567886c0358625b8f69"
+  },
+  "lifecycle8zAsetUICallbacks.txt": {
+    "bytes": 648,
+    "sha256": "775a9c5bb641854d2254a2b0a03c8857ecb129478af45d377e8c455b693a2ee9"
+  },
+  "lifecycleAHvonClick.txt": {
+    "bytes": 49694,
+    "sha256": "5ab1f8d691e9fb399bf84c3c4f6010ccb1173c85c1366e2eb9813e711b05c2d6"
+  },
+  "lifecycleAeJA04.txt": {
+    "bytes": 1928,
+    "sha256": "8cb4a49b6416240ce17c93576cf3d4acfe320a6e6e2d25646a14d3e4ace1f2f9"
+  },
+  "lifecycleAeLA01.txt": {
+    "bytes": 1381,
+    "sha256": "c930f254606eac74b63977158daa6e451d8f398d6965977103bd5297e697ac02"
+  },
+  "manifest.json": {
+    "bytes": 1000,
+    "sha256": "af9eafff8b7060c2d4513d4adb98ec0d35c98c8b86dcf2b4ab47a31ae8fd25ef"
+  },
+  "targets.json": {
+    "bytes": 3933,
+    "sha256": "f3bf6085b8ecc47bb36ca1805faec5c4765cd0fa5540a938bdfa4f5ffed96611"
+  },
+  "tokens.json": {
+    "bytes": 23020,
+    "sha256": "eb23b56ce46354e68e6c09f38d69e568e8c3a7c012bc02450e15454531cb002a"
+  }
+}

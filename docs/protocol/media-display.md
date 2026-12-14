@@ -722,3 +722,33 @@ fractional density, replacement, reuse, rotation and a stored playback frame.
 
 **Unknown** on device are the final constraint measurements, theme-specific
 drawables and pixel appearance. No avatar or microphone media is embedded.
+
+## Voice recorder lifecycle
+
+**Confirmed** in [Android 2.26.43.72](apk/2.26.43.72-status-lifecycle/).
+8zA.onAttachedToWindow adds the preview layout listener when the observer
+is alive. onDetachedFromWindow stops the avatar loader. The recorder
+callback A07 and player callback A09 have independent null checks.
+
+The recorder branch clears the worker reference, calls AeJ.A04(false)
+and clears each job callback before 0GW.A0g(true) forwards cancellation.
+[AeJ.A07](apk/2.26.43.72-status-preview/statusAeJA07.txt) identifies
+A06 as preview and A05 as saved waveform. The controller link and A0A
+visualization reference are cleared. The audio slot remains. The player
+branch removes both observers and the pending tick before AeL.A01
+resets the player. The live layout observer loses its listener last.
+
+The [8zA constructor](apk/2.26.43.72-status-composer/composer8zAinit.txt)
+binds AHv.onClick case 31 to 0x7f0b4267. SDK 35.0.0 aapt2 dump xmltree
+for res/kjg.xml and dump resources resolve that button to 0x7f12527b
+and delete icon 0x7f0805ae. 8zA.A02 invokes 8uM.A07 for feedback and
+calls [AeJ.A05](apk/2.26.43.72-status-discard/discardAeJA05.txt)
+when linked, then AeL.A01 for the bound player. No exit warning is shown.
+
+**Observed offline** Window rejects stale completions with per-job weak
+tokens. Hosts call complete before publishing results and perform the
+requested cancellation. Detach returns the visualization handle without
+queuing deletion. Tests cover active cadence, reattachment, an absent
+recorder, a dead observer and explicit deletion with a fake player.
+**Unknown** on device are actual worker interruption, observer races and
+host file cleanup. Duplicate attach and detach suppression is a Rust guard.
