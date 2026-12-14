@@ -1,0 +1,72 @@
+{
+  "eglMX4clinit": {
+    "class": "LX/MX4;",
+    "file": "eglMX4clinit.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "<clinit>",
+    "method_shorty": "V",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/egl.rs",
+      "crates/whatsapp-api/src/model/call_orientation/renderer.rs"
+    ]
+  },
+  "eglMX4init": {
+    "class": "LX/MX4;",
+    "file": "eglMX4init.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "<init>",
+    "method_shorty": "VLL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/egl.rs",
+      "crates/whatsapp-api/src/model/call_orientation/renderer.rs"
+    ]
+  },
+  "eglRQQhandleMessage": {
+    "class": "LX/RQQ;",
+    "file": "eglRQQhandleMessage.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "handleMessage",
+    "method_shorty": "VL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/egl.rs",
+      "crates/whatsapp-api/src/model/call_orientation/renderer.rs"
+    ]
+  },
+  "eglT13A05": {
+    "class": "LX/T13;",
+    "file": "eglT13A05.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A05",
+    "method_shorty": "VL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/egl.rs",
+      "crates/whatsapp-api/src/model/call_orientation/renderer.rs"
+    ]
+  },
+  "eglT13init": {
+    "class": "LX/T13;",
+    "file": "eglT13init.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "<init>",
+    "method_shorty": "VLLLLLZZZ",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/egl.rs",
+      "crates/whatsapp-api/src/model/call_orientation/renderer.rs"
+    ]
+  }
+}

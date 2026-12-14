@@ -2931,3 +2931,22 @@ Run xtask apk-call-orientation with
 Expect one T13 allocation at index 0. **Inferred** factory inputs and local
 membership stay fixed within a history. **Unknown** runtime configuration,
 EGL initialization success and displayed frames.
+
+### EGL initialization
+
+**Confirmed** in [Android 2.26.43.72](apk/2.26.43.72-call-egl/).
+T13 requests message 4. RQQ.handleMessage returns when the weak reference
+is gone. Otherwise case 4 constructs MX4(null, MX4.A04). The 13 integers at
+MX4 class initializer offset 0028 select RGBA8, renderable type 4 and
+surface type 1. The constructor initializes display 0, asks for one config
+and uses slot zero without checking the count. It requests context version
+2 without sharing. RQQ stores the result with no surface. The exception
+path at 016a calls T13.A05 and logs -5, a handler diagnostic.
+
+Supply factory.egl keyed by zero-based action index. Run xtask
+apk-call-orientation with
+`{"mode":2,"active":false,"transitions":[{"render":{"factory":{"t12":false,"peer_flag":false,"flag_103e":false,"inject_saf":false,"inject_renderer":false,"constructor_flag":false,"egl":{"0":{"alive":true,"display":true,"initialized":true,"chosen":false,"context":true}}},"actions":[{"screen":7}]}}]}`.
+Expect config failure and cleanup with no context request.
+**Inferred** failed native predicates follow the constructor exception
+path. **Unknown** driver behavior and cleanup completion. T12 allocations
+and reused ports do not dispatch this initialization.

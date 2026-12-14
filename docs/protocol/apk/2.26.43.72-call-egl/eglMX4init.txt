@@ -1,0 +1,83 @@
+# APK-derived structural disassembly: LX/MX4;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method <init>(VLL) flags=0x10001 registers=14
+  # full signature: LX/MX4;-><init>(LX/LWB;[I)V
+  0000..0006 op=70 invoke-direct {v11}, Ljava/lang/Object;-><init>()V
+  0006..000a op=62 sget-object v0, Landroid/opengl/EGL14;->EGL_NO_SURFACE:Landroid/opengl/EGLSurface;
+  000a..000e op=5b iput-object v0, v11, LX/MX4;->A03:Landroid/opengl/EGLSurface;
+  000e..0010 op=12 const/4 v5, #0x0
+  0010..0016 op=71 invoke-static {v5}, Landroid/opengl/EGL14;->eglGetDisplay(I)Landroid/opengl/EGLDisplay;
+  0016..0018 op=0c move-result-object v3
+  0018..001c op=62 sget-object v0, Landroid/opengl/EGL14;->EGL_NO_DISPLAY:Landroid/opengl/EGLDisplay;
+  001c..0020 op=32 if-eq v3, v0, +0x77
+  0020..0022 op=12 const/4 v0, #0x2
+  0022..0026 op=23 new-array v2, v0, [I
+  0026..002a op=1a const-string v0, "EglBase14/getEglDisplay eglInitialize start alreadyInitialized="
+  002a..0030 op=71 invoke-static {v0}, LX/2L6;->A1B(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  0030..0032 op=0c move-result-object v1
+  0032..0038 op=71 invoke-static {v3}, LX/LeK;->A00(Landroid/opengl/EGLDisplay;)Z
+  0038..003a op=0a move-result v0
+  003a..0040 op=71 invoke-static {v1, v0}, LX/DBb;->A1O(Ljava/lang/StringBuilder;Z)V
+  0040..0042 op=12 const/4 v0, #0x1
+  0042..0048 op=71 invoke-static {v3, v2, v5, v2, v0}, Landroid/opengl/EGL14;->eglInitialize(Landroid/opengl/EGLDisplay;[II[II)Z
+  0048..004a op=0a move-result v0
+  004a..004e op=38 if-eqz v0, +0x54
+  004e..0052 op=1a const-string v0, "EglBase14/getEglDisplay eglInitialize done"
+  0052..0058 op=71 invoke-static {v0}, Lcom/whatsapp/infra/logging/Log;->i(Ljava/lang/String;)V
+  0058..005c op=5b iput-object v3, v11, LX/MX4;->A02:Landroid/opengl/EGLDisplay;
+  005c..005e op=12 const/4 v8, #0x1
+  005e..0062 op=23 new-array v6, v8, [Landroid/opengl/EGLConfig;
+  0062..0066 op=23 new-array v9, v8, [I
+  0066..0068 op=01 move v10, v5
+  0068..006a op=07 move-object v4, v13
+  006a..006c op=01 move v7, v5
+  006c..0072 op=77 invoke-static/range {v3..v10}, Landroid/opengl/EGL14;->eglChooseConfig(Landroid/opengl/EGLDisplay;[II[Landroid/opengl/EGLConfig;II[II)Z
+  0072..0074 op=0a move-result v0
+  0074..0078 op=38 if-eqz v0, +0x33
+  0078..007c op=46 aget-object v4, v6, v5
+  007c..0080 op=5b iput-object v4, v11, LX/MX4;->A00:Landroid/opengl/EGLConfig;
+  0080..0084 op=54 iget-object v3, v11, LX/MX4;->A02:Landroid/opengl/EGLDisplay;
+  0084..0088 op=38 if-eqz v12, +0x9
+  0088..008c op=1a const-string v0, "egl14Context"
+  008c..0092 op=71 invoke-static {v0}, LX/2L6;->A18(Ljava/lang/String;)Ljava/lang/NullPointerException;
+  0092..0094 op=0c move-result-object v0
+  0094..0096 op=27 throw v0
+  0096..0098 op=12 const/4 v2, #0x2
+  0098..009c op=13 const/16 v1, #0x3038
+  009c..00a0 op=13 const/16 v0, #0x3098
+  00a0..00a6 op=24 filled-new-array {v0, v2, v1}, [I
+  00a6..00a8 op=0c move-result-object v1
+  00a8..00ac op=62 sget-object v0, Landroid/opengl/EGL14;->EGL_NO_CONTEXT:Landroid/opengl/EGLContext;
+  00ac..00b2 op=71 invoke-static {v3, v4, v0, v1, v5}, Landroid/opengl/EGL14;->eglCreateContext(Landroid/opengl/EGLDisplay;Landroid/opengl/EGLConfig;Landroid/opengl/EGLContext;[II)Landroid/opengl/EGLContext;
+  00b2..00b4 op=0c move-result-object v1
+  00b4..00b8 op=62 sget-object v0, Landroid/opengl/EGL14;->EGL_NO_CONTEXT:Landroid/opengl/EGLContext;
+  00b8..00bc op=32 if-eq v1, v0, +0x5
+  00bc..00c0 op=5b iput-object v1, v11, LX/MX4;->A01:Landroid/opengl/EGLContext;
+  00c0..00c2 op=0e return-void
+  00c2..00c6 op=1a const-string v0, "eglCreateContext"
+  00c6..00cc op=71 invoke-static {v0}, LX/MPV;->A01(Ljava/lang/String;)V
+  00cc..00d0 op=1a const-string v0, "Failed to create EGL context"
+  00d0..00d6 op=71 invoke-static {v0}, LX/3q0;->A0t(Ljava/lang/String;)Ljava/lang/RuntimeException;
+  00d6..00d8 op=0c move-result-object v0
+  00d8..00da op=27 throw v0
+  00da..00de op=1a const-string v0, "eglChooseConfig"
+  00de..00e4 op=71 invoke-static {v0}, LX/MPV;->A01(Ljava/lang/String;)V
+  00e4..00e8 op=1a const-string v0, "Unable to find any matching EGL config"
+  00e8..00ee op=71 invoke-static {v0}, LX/3q0;->A0t(Ljava/lang/String;)Ljava/lang/RuntimeException;
+  00ee..00f0 op=0c move-result-object v0
+  00f0..00f2 op=27 throw v0
+  00f2..00f6 op=1a const-string v0, "eglInitialize"
+  00f6..00fc op=71 invoke-static {v0}, LX/MPV;->A01(Ljava/lang/String;)V
+  00fc..0100 op=1a const-string v0, "Unable to initialize EGL14"
+  0100..0106 op=71 invoke-static {v0}, LX/3q0;->A0t(Ljava/lang/String;)Ljava/lang/RuntimeException;
+  0106..0108 op=0c move-result-object v0
+  0108..010a op=27 throw v0
+  010a..010e op=1a const-string v0, "Unable to get EGL14 display"
+  010e..0114 op=71 invoke-static {v0}, LX/3q0;->A0t(Ljava/lang/String;)Ljava/lang/RuntimeException;
+  0114..0116 op=0c move-result-object v0
+  0116..0118 op=27 throw v0
+  # exception table: 0 try range(s)
+.end method

@@ -1,0 +1,38 @@
+{
+  "eglMX4clinit.txt": {
+    "bytes": 1637,
+    "sha256": "d4d2425354ed6fefcfe2e99b423ec4aee9613c8507e21852d54fb544a30aad05"
+  },
+  "eglMX4init.txt": {
+    "bytes": 5098,
+    "sha256": "cfed20ba966482e494959d94b6e73c8d116bf9e30d0a8127b2b93c91a3dd0b6a"
+  },
+  "eglRQQhandleMessage.txt": {
+    "bytes": 11530,
+    "sha256": "64ca5402be11d531e78b0fca6597ebb45726170e2fdeb2694339cde459a2b40e"
+  },
+  "eglT13A05.txt": {
+    "bytes": 1540,
+    "sha256": "a424743277776242a25afe124382b099a34e99316ac985ed4cc08490b7719903"
+  },
+  "eglT13init.txt": {
+    "bytes": 3738,
+    "sha256": "791a69d270cb6f767fe374df30bc57d136bf3305551d2438d4724da653a3402b"
+  },
+  "inventory.json": {
+    "bytes": 2741,
+    "sha256": "362fcbfe5a062331bf8c4ee4c0eb6b616ee57b7a34d020c1a8b631aa9740a13a"
+  },
+  "manifest.json": {
+    "bytes": 1000,
+    "sha256": "af9eafff8b7060c2d4513d4adb98ec0d35c98c8b86dcf2b4ab47a31ae8fd25ef"
+  },
+  "targets.json": {
+    "bytes": 2141,
+    "sha256": "8e38232281b948938286f65533d1858dc93f1d365f3c77469fdc0588a198ea71"
+  },
+  "tokens.json": {
+    "bytes": 23020,
+    "sha256": "eb23b56ce46354e68e6c09f38d69e568e8c3a7c012bc02450e15454531cb002a"
+  }
+}

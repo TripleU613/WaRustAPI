@@ -4,6 +4,8 @@
 pub mod aspect;
 /// Call screen Back dispatch.
 pub mod back;
+/// EGL initialization on the T13 handler.
+pub mod egl;
 /// Call grid bitmap scheduling.
 pub mod frames;
 /// Call grid placement and inset updates.

@@ -1,0 +1,21 @@
+# APK-derived structural disassembly: LX/MX4;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method <clinit>(V) flags=0x10009 registers=2
+  # full signature: LX/MX4;-><clinit>()V
+  0000..0004 op=13 const/16 v1, #0xb
+  0004..0008 op=13 const/16 v0, #0xd
+  0008..000c op=23 new-array v0, v0, [I
+  000c..0012 op=26 fill-array-data v0, payload@0x28, element_width=4, size=13, data=[24 30 00 00 08 00 00 00 23 30 00 00 08 00 00 00 22 30 00 00 08 00 00 00 21 30 00 00 08 00 00 00 40 30 00 00 04 00 00 00 33 30 00 00 01 00 00 00 38 30 00 00]
+  0012..0016 op=69 sput-object v0, LX/MX4;->A04:[I
+  0016..001a op=23 new-array v0, v1, [I
+  001a..0020 op=26 fill-array-data v0, payload@0x64, element_width=4, size=11, data=[24 30 00 00 08 00 00 00 23 30 00 00 08 00 00 00 22 30 00 00 08 00 00 00 40 30 00 00 04 00 00 00 42 31 00 00 01 00 00 00 38 30 00 00]
+  0020..0024 op=69 sput-object v0, LX/MX4;->A05:[I
+  0024..0026 op=0e return-void
+  0026..0028 op=00 nop
+  0028..0064 op=00 fill-array-data-payload element_width=4, size=13, data=[24 30 00 00 08 00 00 00 23 30 00 00 08 00 00 00 22 30 00 00 08 00 00 00 21 30 00 00 08 00 00 00 40 30 00 00 04 00 00 00 33 30 00 00 01 00 00 00 38 30 00 00]
+  0064..0098 op=00 fill-array-data-payload element_width=4, size=11, data=[24 30 00 00 08 00 00 00 23 30 00 00 08 00 00 00 22 30 00 00 08 00 00 00 40 30 00 00 04 00 00 00 42 31 00 00 01 00 00 00 38 30 00 00]
+  # exception table: 0 try range(s)
+.end method

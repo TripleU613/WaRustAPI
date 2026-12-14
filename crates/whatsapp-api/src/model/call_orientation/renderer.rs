@@ -7,6 +7,9 @@ use std::collections::BTreeSet;
 #[derive(Debug, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct Factory {
+    /// Optional RQQ message 4 observations keyed by render action index.
+    #[serde(default)]
+    pub egl: std::collections::BTreeMap<usize, super::egl::Inputs>,
     /// STF.A01 0x4f0e.
     pub t12: bool,
     /// STF.A00 0lm.A0e.
@@ -24,6 +27,9 @@ pub struct Factory {
 /// A single allocation indexed by its zero-based render action.
 #[derive(Debug, Serialize, PartialEq, Eq)]
 pub struct Allocation {
+    /// Offline trace for a supplied T13 initialization.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub egl: Option<super::egl::Trace>,
     /// Action index.
     pub index: usize,
     /// Participant ordinal.
@@ -87,6 +93,11 @@ impl Factory {
             }
         };
         Some(Allocation {
+            egl: if self.t12 {
+                None
+            } else {
+                self.egl.get(&index).map(super::egl::Inputs::project)
+            },
             index,
             key,
             remote: !local.contains(&key),
@@ -105,6 +116,7 @@ mod tests {
     fn screen_reuse_skips_factory_and_replacement_recomputes_locality() {
         let history = History {
             factory: Some(Factory {
+                egl: Default::default(),
                 t12: false,
                 peer_flag: true,
                 flag_103e: true,
