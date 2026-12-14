@@ -34,7 +34,7 @@ impl PackArchive {
 
 // 9IN.A02 reads the initial entry and up to 20 successors.
 const ANIMATION: &str = "animation/animation.json";
-const OVERRIDE: &str = "animation/animation.json.overridden_metadata";
+pub(super) const OVERRIDE: &str = "animation/animation.json.overridden_metadata";
 const LAST_INDEX: usize = 20;
 
 fn read(zip: &mut ZipArchive<Cursor<&[u8]>>, name: &str, limit: u64) -> Option<String> {
@@ -92,11 +92,9 @@ fn embedded(text: &str) -> Option<String> {
 
 pub(super) fn load(bytes: &[u8], limit: u64) -> Option<PackAnimation> {
     let mut zip = ZipArchive::new(Cursor::new(bytes)).ok()?;
-    if zip.len() > super::MAX_RECORDS
-        || zip.has_duplicate_names()
-        || zip.has_overlapping_entries().ok()?
-        || zip.index_for_name(ANIMATION)? > LAST_INDEX
-    {
+    let order = super::rewrite::stream_order(&mut zip).ok()?;
+    let visible = &order[..order.len().min(LAST_INDEX + 1)];
+    if !visible.contains(&zip.index_for_name(ANIMATION)?) {
         return None;
     }
     let animation_json = read(&mut zip, ANIMATION, limit)?;
@@ -105,7 +103,7 @@ pub(super) fn load(bytes: &[u8], limit: u64) -> Option<PackAnimation> {
     }
     let replacement = if zip
         .index_for_name(OVERRIDE)
-        .is_some_and(|i| i <= LAST_INDEX)
+        .is_some_and(|i| visible.contains(&i))
     {
         read(&mut zip, OVERRIDE, limit)?
     } else {

@@ -3,8 +3,8 @@
 mod archive;
 #[cfg(feature = "sticker-archives")]
 pub use archive::{
-    PackAnimation, PackArchive, PackArchiveError, PackMedia, PackStickerInfo, StickerMetadata,
-    StickerTrait,
+    PackAnimation, PackAnimationRewrite, PackArchive, PackArchiveError, PackMedia, PackStickerInfo,
+    StickerMetadata, StickerTrait,
 };
 use serde::{Deserialize, Serialize};
 

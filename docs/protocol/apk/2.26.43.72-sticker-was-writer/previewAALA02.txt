@@ -1,0 +1,200 @@
+# APK-derived structural disassembly: LX/AAL;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A02(ZLL) flags=0x11 registers=22
+  # full signature: LX/AAL;->A02(Ljava/io/File;[B)Z
+  0000..0004 op=08 move-object/from16 v5, v19
+  0004..0008 op=54 iget-object v0, v5, LX/AAL;->A02:LX/05a;
+  0008..000e op=71 invoke-static {v0}, LX/8t5;->A1R(LX/05a;)Z
+  000e..0010 op=0a move-result v0
+  0010..0014 op=08 move-object/from16 v2, v20
+  0014..0018 op=08 move-object/from16 v8, v21
+  0018..001c op=38 if-eqz v0, +0x1a
+  001c..0020 op=54 iget-object v0, v5, LX/AAL;->A03:LX/05a;
+  0020..0026 op=71 invoke-static {v0}, LX/05a;->A03(LX/05a;)Ljava/lang/Object;
+  0026..0028 op=0c move-result-object v3
+  0028..002c op=1f check-cast v3, LX/9s0;
+  002c..0030 op=13 const/16 v1, #0x10
+  0030..0034 op=22 new-instance v0, LX/AkQ;
+  0034..003a op=70 invoke-direct {v0, v8, v5, v2, v1}, LX/AkQ;-><init>(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;I)V
+  003a..0040 op=6e invoke-virtual {v3, v2, v0}, LX/9s0;->A00(Ljava/io/File;Lkotlin/jvm/functions/Function0;)Ljava/lang/Object;
+  0040..0042 op=0c move-result-object v0
+  0042..0048 op=71 invoke-static {v0}, LX/2L6;->A1b(Ljava/lang/Object;)Z
+  0048..004a op=0a move-result v4
+  004a..004c op=0f return v4
+  004c..0050 op=1a const-string v7, "LottieMetadataWriter/insertMetadata invalid metadata "
+  0050..0054 op=1a const-string v6, "LottieMetadataWriter/insertMetadata direct write failed "
+  0054..0056 op=12 const/4 v4, #0x0
+  0056..005a op=38 if-eqz v21, -0x6
+  005a..0060 op=6e invoke-virtual {v2}, Ljava/io/File;->exists()Z
+  0060..0062 op=0a move-result v0
+  0062..0066 op=38 if-eqz v0, -0xc
+  0066..0068 op=1d monitor-enter
+  0068..006c op=13 const/16 v3, #0x5e51
+  006c..0070 op=13 const/16 v18, #0x0
+  0070..0074 op=62 sget-object v13, LX/08Q;->A05:Ljava/nio/charset/Charset;
+  0074..0078 op=22 new-instance v0, Ljava/lang/String;
+  0078..007e op=70 invoke-direct {v0, v8, v13}, Ljava/lang/String;-><init>([BLjava/nio/charset/Charset;)V
+  007e..0084 op=71 invoke-static {v0}, LX/3q0;->A1B(Ljava/lang/String;)Lorg/json/JSONObject;
+  0084..0086 op=0c move-result-object v17
+  0086..008a op=54 iget-object v0, v5, LX/AAL;->A04:LX/05a;
+  008a..0090 op=71 invoke-static {v0}, LX/05a;->A03(LX/05a;)Ljava/lang/Object;
+  0090..0092 op=0c move-result-object v0
+  0092..0096 op=1f check-cast v0, LX/0ky;
+  0096..009a op=54 iget-object v1, v0, LX/0ky;->A00:LX/0kz;
+  009a..009e op=1a const-string v0, ""
+  009e..00a4 op=6e invoke-virtual {v1, v0}, LX/0kz;->A02(Ljava/lang/String;)Ljava/io/File;
+  00a4..00a6 op=0c move-result-object v18
+  00a6..00ac op=71 invoke-static {v2}, LX/8t1;->A1E(Ljava/io/File;)Ljava/io/FileInputStream;
+  00ac..00ae op=0c move-result-object v8
+  00ae..00b4 op=77 invoke-static/range {v18..v18}, LX/8t1;->A1F(Ljava/io/File;)Ljava/io/FileOutputStream;
+  00b4..00b6 op=0c move-result-object v9
+  00b6..00bc op=71 invoke-static {v8, v9}, LX/0Q4;->A00(Ljava/io/InputStream;Ljava/io/OutputStream;)I
+  00bc..00c2 op=6e invoke-virtual {v9}, Ljava/io/OutputStream;->close()V
+  00c2..00c8 op=6e invoke-virtual {v8}, Ljava/io/InputStream;->close()V
+  00c8..00ce op=71 invoke-static {v2}, LX/8t1;->A1F(Ljava/io/File;)Ljava/io/FileOutputStream;
+  00ce..00d0 op=0c move-result-object v0
+  00d0..00d4 op=22 new-instance v8, Ljava/util/zip/ZipOutputStream;
+  00d4..00da op=70 invoke-direct {v8, v0}, Ljava/util/zip/ZipOutputStream;-><init>(Ljava/io/OutputStream;)V
+  00da..00e0 op=77 invoke-static/range {v18..v18}, LX/8t1;->A1E(Ljava/io/File;)Ljava/io/FileInputStream;
+  00e0..00e2 op=0c move-result-object v0
+  00e2..00e6 op=22 new-instance v12, Ljava/util/zip/ZipInputStream;
+  00e6..00ec op=70 invoke-direct {v12, v0}, Ljava/util/zip/ZipInputStream;-><init>(Ljava/io/InputStream;)V
+  00ec..00f2 op=6e invoke-virtual {v12}, Ljava/util/zip/ZipInputStream;->getNextEntry()Ljava/util/zip/ZipEntry;
+  00f2..00f4 op=0c move-result-object v9
+  00f4..00f6 op=12 const/4 v14, #0x1
+  00f6..00fa op=38 if-eqz v9, +0x41
+  00fa..0100 op=6e invoke-virtual {v9}, Ljava/util/zip/ZipEntry;->getName()Ljava/lang/String;
+  0100..0102 op=0c move-result-object v1
+  0102..0106 op=1a const-string v0, "animation/animation.json.overridden_metadata"
+  0106..010c op=6e invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+  010c..010e op=0a move-result v0
+  010e..0112 op=39 if-nez v0, +0x35
+  0112..0116 op=13 const/16 v0, #0x14
+  0116..011a op=35 if-ge v14, v0, +0x31
+  011a..0120 op=6e invoke-virtual {v9}, Ljava/util/zip/ZipEntry;->getName()Ljava/lang/String;
+  0120..0122 op=0c move-result-object v0
+  0122..0128 op=71 invoke-static {v0, v8}, LX/8t3;->A1U(Ljava/lang/String;Ljava/util/zip/ZipOutputStream;)V
+  0128..012e op=17 const-wide/32 v15, #0x4c4b40
+  012e..0132 op=13 const/16 v0, #0x2000
+  0132..0136 op=23 new-array v11, v0, [B
+  0136..013c op=6e invoke-virtual {v12, v11}, Ljava/io/InputStream;->read([B)I
+  013c..013e op=0a move-result v1
+  013e..0142 op=16 const-wide/16 v9, #0x0
+  0142..0144 op=28 goto +0x5
+  0144..0148 op=31 cmp-long v0, v9, v15
+  0148..014c op=3c if-gtz v0, +0xe
+  014c..0150 op=3a if-ltz v1, +0xc
+  0150..0156 op=6e invoke-virtual {v8, v11, v4, v1}, Ljava/io/OutputStream;->write([BII)V
+  0156..0158 op=81 int-to-long v0, v1
+  0158..015a op=bb add-long/2addr v9, v0
+  015a..0160 op=6e invoke-virtual {v12, v11}, Ljava/io/InputStream;->read([B)I
+  0160..0162 op=0a move-result v1
+  0162..0164 op=28 goto -0xf
+  0164..016a op=6e invoke-virtual {v8}, Ljava/util/zip/ZipOutputStream;->closeEntry()V
+  016a..0170 op=6e invoke-virtual {v12}, Ljava/util/zip/ZipInputStream;->getNextEntry()Ljava/util/zip/ZipEntry;
+  0170..0172 op=0c move-result-object v9
+  0172..0176 op=d8 add-int/lit8 v14, v14, #0x1
+  0176..0178 op=28 goto -0x40
+  0178..017e op=6e invoke-virtual {v12}, Ljava/io/InputStream;->close()V
+  017e..0184 op=77 invoke-static/range {v17..v17}, LX/2L7;->A1L(Ljava/lang/Object;)Ljava/lang/String;
+  0184..0186 op=0c move-result-object v0
+  0186..018c op=71 invoke-static {v0, v13}, LX/6og;->A1a(Ljava/lang/String;Ljava/nio/charset/Charset;)[B
+  018c..018e op=0c move-result-object v0
+  018e..0194 op=71 invoke-static {v8, v0}, LX/AAL;->A00(Ljava/util/zip/ZipOutputStream;[B)V
+  0194..019a op=6e invoke-virtual {v8}, Ljava/io/OutputStream;->close()V
+  019a..019e op=54 iget-object v0, v5, LX/AAL;->A00:LX/05a;
+  019e..01a4 op=71 invoke-static {v0}, LX/2L8;->A0o(LX/05a;)LX/08Y;
+  01a4..01a6 op=0c move-result-object v0
+  01a6..01ac op=6e invoke-virtual {v0, v3}, LX/00E;->A14(I)Z
+  01ac..01ae op=0a move-result v0
+  01ae..01b2 op=38 if-eqz v0, +0x4a
+  01b2..01b8 op=77 invoke-static/range {v18..v18}, LX/KmE;->A0S(Ljava/io/File;)Z
+  01b8..01ba op=28 goto +0x45
+  01ba..01bc op=0d move-exception v0
+  01bc..01be op=27 throw v0
+  01be..01c0 op=0d move-exception v0
+  01c0..01c2 op=27 throw v0
+  01c2..01c4 op=0d move-exception v1
+  01c4..01ca op=71 invoke-static {v9, v0}, LX/08N;->A00(Ljava/io/Closeable;Ljava/lang/Throwable;)V
+  01ca..01cc op=28 goto +0x5
+  01cc..01ce op=0d move-exception v1
+  01ce..01d4 op=71 invoke-static {v12, v0}, LX/08N;->A00(Ljava/io/Closeable;Ljava/lang/Throwable;)V
+  01d4..01d6 op=27 throw v1
+  01d6..01d8 op=0d move-exception v1
+  01d8..01da op=27 throw v1
+  01da..01dc op=0d move-exception v0
+  01dc..01e2 op=71 invoke-static {v8, v1}, LX/08N;->A00(Ljava/io/Closeable;Ljava/lang/Throwable;)V
+  01e2..01e4 op=27 throw v0
+  01e4..01e6 op=0d move-exception v0
+  01e6..01ec op=71 invoke-static {v0}, LX/1Xl;->A0t(Ljava/lang/Object;)Ljava/lang/String;
+  01ec..01ee op=0c move-result-object v0
+  01ee..01f4 op=71 invoke-static {v7, v0}, LX/2LE;->A1B(Ljava/lang/String;Ljava/lang/String;)V
+  01f4..01f8 op=54 iget-object v0, v5, LX/AAL;->A00:LX/05a;
+  01f8..01fe op=71 invoke-static {v0}, LX/2L8;->A0o(LX/05a;)LX/08Y;
+  01fe..0200 op=0c move-result-object v0
+  0200..0206 op=6e invoke-virtual {v0, v3}, LX/00E;->A14(I)Z
+  0206..0208 op=0a move-result v0
+  0208..020c op=38 if-eqz v0, +0x1e
+  020c..020e op=28 goto +0x15
+  020e..0210 op=0d move-exception v0
+  0210..0216 op=71 invoke-static {v0}, LX/1Xl;->A0t(Ljava/lang/Object;)Ljava/lang/String;
+  0216..0218 op=0c move-result-object v0
+  0218..021e op=71 invoke-static {v6, v0}, LX/2LE;->A1B(Ljava/lang/String;Ljava/lang/String;)V
+  021e..0222 op=54 iget-object v0, v5, LX/AAL;->A00:LX/05a;
+  0222..0228 op=71 invoke-static {v0}, LX/2L8;->A0o(LX/05a;)LX/08Y;
+  0228..022a op=0c move-result-object v0
+  022a..0230 op=6e invoke-virtual {v0, v3}, LX/00E;->A14(I)Z
+  0230..0232 op=0a move-result v0
+  0232..0236 op=38 if-eqz v0, +0x9
+  0236..023a op=38 if-eqz v18, +0x7
+  023a..0240 op=77 invoke-static/range {v18..v18}, LX/KmE;->A0S(Ljava/io/File;)Z
+  0240..0242 op=28 goto +0x2
+  0242..0244 op=12 const/4 v4, #0x1
+  0244..0246 op=1e monitor-exit
+  0246..0248 op=0f return v4
+  0248..024a op=0d move-exception v1
+  024a..024e op=54 iget-object v0, v5, LX/AAL;->A00:LX/05a;
+  024e..0254 op=71 invoke-static {v0}, LX/2L8;->A0o(LX/05a;)LX/08Y;
+  0254..0256 op=0c move-result-object v0
+  0256..025c op=6e invoke-virtual {v0, v3}, LX/00E;->A14(I)Z
+  025c..025e op=0a move-result v0
+  025e..0262 op=38 if-eqz v0, +0x7
+  0262..0266 op=38 if-eqz v18, +0x5
+  0266..026c op=77 invoke-static/range {v18..v18}, LX/KmE;->A0S(Ljava/io/File;)Z
+  026c..026e op=27 throw v1
+  026e..0270 op=0d move-exception v0
+  0270..0272 op=1e monitor-exit
+  0272..0274 op=27 throw v0
+  # exception table: 20 try range(s)
+  # catch Ljava/io/IOException; code_units 0038..0057 -> 0107
+  # catch Lorg/json/JSONException; code_units 0038..0057 -> 00f2
+  # catch <all> code_units 0038..0057 -> 0124
+  # catch <all> code_units 0057..005b -> 00eb
+  # catch <all> code_units 005b..005e -> 00df
+  # catch <all> code_units 005e..0061 -> 00eb
+  # catch Ljava/io/IOException; code_units 0061..006d -> 0107
+  # catch Lorg/json/JSONException; code_units 0061..006d -> 00f2
+  # catch <all> code_units 0061..006d -> 0124
+  # catch <all> code_units 006d..0076 -> 00eb
+  # catch <all> code_units 0076..00bc -> 00dd
+  # catch <all> code_units 00bc..00ca -> 00eb
+  # catch Ljava/io/IOException; code_units 00ca..00cd -> 0107
+  # catch Lorg/json/JSONException; code_units 00ca..00cd -> 00f2
+  # catch <all> code_units 00ca..00cd -> 0124
+  # catch <all> code_units 00cd..00dd -> 0137
+  # catch <all> code_units 00de..00df -> 00e6
+  # catch <all> code_units 00e0..00e1 -> 00e1
+  # catch <all> code_units 00e2..00eb -> 00eb
+  # catch <all> code_units 00ec..00ed -> 00ed
+  # catch Ljava/io/IOException; code_units 00ee..00f2 -> 0107
+  # catch Lorg/json/JSONException; code_units 00ee..00f2 -> 00f2
+  # catch <all> code_units 00ee..00f2 -> 0124
+  # catch <all> code_units 00f3..00fa -> 0124
+  # catch <all> code_units 00fa..0107 -> 0137
+  # catch <all> code_units 0108..010f -> 0124
+  # catch <all> code_units 010f..0122 -> 0137
+  # catch <all> code_units 0125..0137 -> 0137
+.end method

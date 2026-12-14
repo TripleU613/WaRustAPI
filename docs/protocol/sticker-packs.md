@@ -132,13 +132,13 @@ dispatches the two formats.
 `PackArchive::content_sha256_base64(index, was_limit_bytes)` on already
 validated media. [9IN.A00](apk/2.26.43.72-sticker-was-budget/preview9INA00.txt)
 reserves another 8192 bytes before each read. Rust requires the whole entry,
-caps expanded animation text at 8 MiB and uses ZIP directory order for the
+caps expanded animation text at 8 MiB and uses physical ZIP order for the
 first 21 entries. An unsupported MIME type or unavailable input yields None.
 The manifest supplies a string, so an empty string follows the unsupported
 branch. Android's separate null MIME fallback is unreachable here.
 
 **Unknown.** Runtime WAS budget, malformed input equivalence, unusual Unicode
-whitespace, differences between ZIP directory and stream order, and handset
+whitespace, malformed ZIP headers, and handset
 results. These digests do not establish media validity.
 
 ### WAS animation properties
@@ -166,7 +166,7 @@ This can include text inside strings. The output is not guaranteed valid JSON.
 and hashing use the same loader. Both streams independently reserve an extra
 8192 bytes and have a local 8 MiB expansion cap. Rust preserves the override
 object spelling inside the wrapper and accepts strict JSON. Android serializes
-a JSONObject. The ZIP directory supplies entry order locally.
+a JSONObject. Local header offsets supply physical entry order.
 
 **Unknown.** Exact compatibility for lenient JSON, malformed UTF-8, mismatched
 ZIP ordering, cached Android entries, runtime limits and rendered output.
@@ -231,3 +231,28 @@ These bytes contain private labels and are returned locally.
 **Unknown.** Native WebP insertion and extraction, handset byte comparison,
 and handling of split surrogate pairs. Rust replaces an unmatched UTF-16
 unit with the replacement character.
+
+### WAS metadata rewriting
+
+**Confirmed in Android 2.26.43.72.** [ABT.A0B](apk/2.26.43.72-sticker-was-writer/previewABTA0B.txt)
+can dispatch to the direct [AAL.A02](apk/2.26.43.72-sticker-was-writer/previewAALA02.txt)
+writer. At 0070..0086 it parses a UTF-8 object. At 00ec..011a the entry
+counter starts at one. An existing override or a counter of 20 exits the
+copy loop. The writer therefore copies at most 19 preceding entries, then
+appends animation/animation.json.overridden_metadata. [8t3.A1U](apk/2.26.43.72-sticker-was-output/preview8t3A1U.txt)
+creates fresh entries by name. The copy loop checks 5,000,000 bytes per
+entry. [AAL.A00](apk/2.26.43.72-sticker-was-writer/previewAALA00.txt)
+checks 1 MiB for the override. Both check accumulated bytes around block reads.
+
+**Inferred mapping.** With sticker-archives, `PackArchive::rewrite_animation_metadata`
+returns a separate WAS file. `PackAnimationRewrite::omitted_entries` counts
+excluded source entries except the old override. The original pack stays
+unchanged. The reader and writer follow local header offsets because Android
+uses ZipInputStream. Rust rejects over-budget files instead of truncating,
+caps aggregate and output bytes at 64 MiB, reads the new animation back and
+requires caller validation before returning bytes. A missing animation
+after the copy cutoff fails the operation. ZIP timestamps and compression
+details are not preserved.
+
+**Unknown.** Handset results, runtime branch selection, alternate writers
+and native validation equivalence. No outer pack installation or transmission.

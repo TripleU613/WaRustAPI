@@ -3127,6 +3127,20 @@
       "description": "Return a recognized maker source number from 1 through 6, preserving the raw field. Requires sticker-archives."
     },
     {
+      "symbol": "whatsapp_api::model::sticker_pack::PackArchive::rewrite_animation_metadata",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Return a new WAS file by manifest index with supplied metadata, was_limit_bytes and a mandatory output validator. Requires sticker-archives."
+    },
+    {
+      "symbol": "whatsapp_api::model::sticker_pack::PackAnimationRewrite",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Private WAS bytes and omitted_entries count excluding the replaced override. Requires sticker-archives."
+    },
+    {
       "symbol": "whatsapp_api::model::sticker_pack::PackAnimation",
       "x-cli": null,
       "x-transport": ["library"],

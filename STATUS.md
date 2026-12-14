@@ -1,3 +1,5 @@
+**Local WAS metadata rewriting (2026-12-13, offline).** [The direct writer](docs/protocol/sticker-packs.md#was-metadata-rewriting) returns a separate validated WAS file and reports omitted entries. Reading and rewriting follow physical ZIP order. Native validation remains caller-supplied.
+
 **Sticker metadata output (2026-12-13, offline).** [Ordered UTF-8 encoding](docs/protocol/sticker-packs.md#sticker-metadata-output) preserves unrecognized maker values and follows Android field omission rules. Native image insertion remains unverified.
 
 **Sticker display metadata (2026-12-13, offline).** [File properties](docs/protocol/sticker-packs.md#sticker-display-metadata) resolve WAS customProps and extracted WebP JSON separately from manifest labels. Native WebP extraction remains caller-supplied.

@@ -4,8 +4,10 @@ pub use animation::PackAnimation;
 mod content;
 mod display;
 mod encode;
+mod rewrite;
 use super::StickerPack;
 pub use display::{StickerMetadata, StickerTrait};
+pub use rewrite::PackAnimationRewrite;
 use std::{
     collections::HashMap,
     io::{Cursor, Read},
