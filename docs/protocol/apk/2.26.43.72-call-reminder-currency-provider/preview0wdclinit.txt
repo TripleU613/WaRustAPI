@@ -1,0 +1,31 @@
+# APK-derived structural disassembly: LX/0wd;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method <clinit>(V) flags=0x10009 registers=4
+  # full signature: LX/0wd;-><clinit>()V
+  0000..0002 op=12 const/4 v3, #0x1
+  0002..0004 op=12 const/4 v1, #0x0
+  0004..0006 op=12 const/4 v0, #0x6
+  0006..000a op=23 new-array v2, v0, [LX/0wf;
+  000a..000e op=62 sget-object v0, LX/0wl;->A0E:LX/0wf;
+  000e..0012 op=4d aput-object v0, v2, v1
+  0012..0016 op=62 sget-object v0, LX/0wl;->A0C:LX/0wf;
+  0016..001a op=4d aput-object v0, v2, v3
+  001a..001c op=12 const/4 v1, #0x2
+  001c..0020 op=62 sget-object v0, LX/0wl;->A0A:LX/0wf;
+  0020..0024 op=4d aput-object v0, v2, v1
+  0024..0026 op=12 const/4 v1, #0x3
+  0026..002a op=62 sget-object v0, LX/0wl;->A0F:LX/0wf;
+  002a..002e op=4d aput-object v0, v2, v1
+  002e..0030 op=12 const/4 v1, #0x4
+  0030..0034 op=62 sget-object v0, LX/0wl;->A0D:LX/0wf;
+  0034..0038 op=4d aput-object v0, v2, v1
+  0038..003a op=12 const/4 v1, #0x5
+  003a..003e op=62 sget-object v0, LX/0wl;->A0B:LX/0wf;
+  003e..0042 op=4d aput-object v0, v2, v1
+  0042..0046 op=69 sput-object v2, LX/0wd;->A01:[LX/0wf;
+  0046..0048 op=0e return-void
+  # exception table: 0 try range(s)
+.end method

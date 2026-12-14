@@ -2707,6 +2707,48 @@
       "description": "Optional private header, body and footer for base COR.A0L. Joins nonempty fields with one space, preserving whitespace."
     },
     {
+      "symbol": "whatsapp_api::model::call_log::ReminderCurrency",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Private code, symbol, offset, scale and source snapshot. Debug output is redacted."
+    },
+    {
+      "symbol": "whatsapp_api::model::call_log::ReminderCurrencySource",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "BuiltIn, Metadata, Table or Unset."
+    },
+    {
+      "symbol": "whatsapp_api::model::call_log::ReminderCurrency::lookup",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Exact optional code and optional local fiat_currencies JSON. Built-ins take priority, then metadata, then the fallback table. A miss returns XXX."
+    },
+    {
+      "symbol": "whatsapp_api::model::call_log::ReminderCurrency::for_country",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "First country currency with PA and SL exceptions. Invalid syntax returns None and unsupported mappings return XXX."
+    },
+    {
+      "symbol": "whatsapp_api::model::call_log::ReminderCurrency::calling_country",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Resolve a calling code and optional country hint for currency selection only. Unknown codes return None."
+    },
+    {
+      "symbol": "whatsapp_api::model::call_log::ReminderCurrency::amount_us",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Construct US English ReminderAmount from profile scale and symbol with supplied message units and divisor."
+    },
+    {
       "symbol": "whatsapp_api::model::call_log::ReminderAmount",
       "x-cli": null,
       "x-transport": ["library"],

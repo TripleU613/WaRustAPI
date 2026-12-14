@@ -1,0 +1,229 @@
+# APK-derived structural disassembly: LX/0wd;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A01(LL) flags=0x11 registers=23
+  # full signature: LX/0wd;->A01(Ljava/lang/String;)LX/0wf;
+  0000..0004 op=08 move-object/from16 v4, v22
+  0004..0008 op=38 if-eqz v22, +0x17b
+  0008..000c op=62 sget-object v5, LX/0wd;->A01:[LX/0wf;
+  000c..000e op=12 const/4 v3, #0x6
+  000e..0010 op=12 const/4 v2, #0x0
+  0010..0014 op=46 aget-object v1, v5, v2
+  0014..0016 op=07 move-object v0, v1
+  0016..001a op=1f check-cast v0, LX/0wl;
+  001a..001e op=54 iget-object v0, v0, LX/0wl;->A05:Ljava/lang/String;
+  001e..0024 op=6e invoke-virtual {v4, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+  0024..0026 op=0a move-result v0
+  0026..002a op=38 if-eqz v0, +0x3
+  002a..002c op=11 return-object v1
+  002c..0030 op=d8 add-int/lit8 v2, v2, #0x1
+  0030..0034 op=34 if-lt v2, v3, -0x10
+  0034..0038 op=08 move-object/from16 v0, v21
+  0038..003c op=54 iget-object v0, v0, LX/0wd;->A00:LX/05a;
+  003c..0040 op=54 iget-object v0, v0, LX/05a;->A00:LX/00x;
+  0040..0046 op=72 invoke-interface {v0}, LX/00x;->get()Ljava/lang/Object;
+  0046..0048 op=0c move-result-object v3
+  0048..004c op=1f check-cast v3, LX/370;
+  004c..0050 op=1a const-string v2, "PAY: PaymentCurrencyProvider/load "
+  0050..0054 op=1a const-string v6, "PAY: PaymentCurrencyProvider/getAssetFileAsByte "
+  0054..0056 op=1d monitor-enter
+  0056..005a op=55 iget-boolean v0, v3, LX/370;->A01:Z
+  005a..005e op=39 if-nez v0, +0x125
+  005e..0062 op=22 new-instance v0, Ljava/util/LinkedHashMap;
+  0062..0068 op=70 invoke-direct {v0}, Ljava/util/LinkedHashMap;-><init>()V
+  0068..006c op=5b iput-object v0, v3, LX/370;->A00:Ljava/util/Map;
+  006c..0070 op=54 iget-object v0, v3, LX/370;->A02:LX/05a;
+  0070..0074 op=54 iget-object v0, v0, LX/05a;->A00:LX/00x;
+  0074..007a op=72 invoke-interface {v0}, LX/00x;->get()Ljava/lang/Object;
+  007a..007c op=0c move-result-object v0
+  007c..0080 op=1f check-cast v0, LX/34Y;
+  0080..0084 op=1a const-string v1, "currency_metadata.json"
+  0084..0088 op=22 new-instance v9, Ljava/io/ByteArrayOutputStream;
+  0088..008e op=70 invoke-direct {v9}, Ljava/io/ByteArrayOutputStream;-><init>()V
+  008e..0092 op=54 iget-object v0, v0, LX/34Y;->A00:Landroid/app/Application;
+  0092..0098 op=6e invoke-virtual {v0}, Landroid/content/Context;->getAssets()Landroid/content/res/AssetManager;
+  0098..009a op=0c move-result-object v0
+  009a..00a0 op=6e invoke-virtual {v0, v1}, Landroid/content/res/AssetManager;->open(Ljava/lang/String;)Ljava/io/InputStream;
+  00a0..00a2 op=0c move-result-object v8
+  00a2..00a8 op=71 invoke-static {v8}, LX/00l;->A08(Ljava/lang/Object;)V
+  00a8..00aa op=12 const/4 v7, #0x0
+  00aa..00b0 op=71 invoke-static {v8, v7}, LX/00l;->A09(Ljava/lang/Object;I)V
+  00b0..00b4 op=13 const/16 v0, #0x1000
+  00b4..00b8 op=23 new-array v5, v0, [B
+  00b8..00be op=6e invoke-virtual {v8, v5}, Ljava/io/InputStream;->read([B)I
+  00be..00c0 op=0a move-result v1
+  00c0..00c2 op=12 const/4 v0, #0xff (-1)
+  00c2..00c6 op=33 if-ne v1, v0, +0x3
+  00c6..00c8 op=28 goto +0x5
+  00c8..00ce op=6e invoke-virtual {v9, v5, v7, v1}, Ljava/io/OutputStream;->write([BII)V
+  00ce..00d0 op=28 goto -0xb
+  00d0..00d6 op=6e invoke-virtual {v8}, Ljava/io/InputStream;->close()V
+  00d6..00dc op=6e invoke-virtual {v9}, Ljava/io/ByteArrayOutputStream;->toByteArray()[B
+  00dc..00de op=0c move-result-object v5
+  00de..00e4 op=6e invoke-virtual {v9}, Ljava/io/OutputStream;->close()V
+  00e4..00ea op=71 invoke-static {v5}, LX/00l;->A05(Ljava/lang/Object;)V
+  00ea..00ee op=62 sget-object v1, LX/08Q;->A05:Ljava/nio/charset/Charset;
+  00ee..00f2 op=22 new-instance v0, Ljava/lang/String;
+  00f2..00f8 op=70 invoke-direct {v0, v5, v1}, Ljava/lang/String;-><init>([BLjava/nio/charset/Charset;)V
+  00f8..00fc op=22 new-instance v1, Lorg/json/JSONObject;
+  00fc..0102 op=70 invoke-direct {v1, v0}, Lorg/json/JSONObject;-><init>(Ljava/lang/String;)V
+  0102..0106 op=1a const-string v0, "fiat_currencies"
+  0106..010c op=6e invoke-virtual {v1, v0}, Lorg/json/JSONObject;->getJSONArray(Ljava/lang/String;)Lorg/json/JSONArray;
+  010c..010e op=0c move-result-object v5
+  010e..0114 op=71 invoke-static {v5}, LX/00l;->A08(Ljava/lang/Object;)V
+  0114..0118 op=1a const-string v9, "@"
+  0118..011e op=6e invoke-virtual {v5}, Lorg/json/JSONArray;->length()I
+  011e..0120 op=0a move-result v1
+  0120..0122 op=12 const/4 v0, #0x0
+  0122..0126 op=35 if-ge v0, v1, +0xbe
+  0126..012c op=6e invoke-virtual {v5, v0}, Lorg/json/JSONArray;->getJSONObject(I)Lorg/json/JSONObject;
+  012c..012e op=0c move-result-object v7
+  012e..0132 op=1a const-string v6, "code"
+  0132..0138 op=6e invoke-virtual {v7, v6}, Lorg/json/JSONObject;->getString(Ljava/lang/String;)Ljava/lang/String;
+  0138..013a op=0c move-result-object v11
+  013a..013e op=1a const-string v6, "icon"
+  013e..0144 op=6e invoke-virtual {v7, v6}, Lorg/json/JSONObject;->getString(Ljava/lang/String;)Ljava/lang/String;
+  0144..0146 op=0c move-result-object v13
+  0146..014c op=71 invoke-static {v13}, LX/00l;->A05(Ljava/lang/Object;)V
+  014c..0150 op=1a const-string v6, "requestIcon"
+  0150..0156 op=6e invoke-virtual {v7, v6}, Lorg/json/JSONObject;->getString(Ljava/lang/String;)Ljava/lang/String;
+  0156..0158 op=0c move-result-object v14
+  0158..015e op=71 invoke-static {v14}, LX/00l;->A05(Ljava/lang/Object;)V
+  015e..0160 op=28 goto +0x19
+  0160..0162 op=07 move-object v13, v9
+  0162..0166 op=1a const-string v6, "PAY: PaymentCurrencyProvider/loadFiatCurrencies: No IconText for "
+  0166..016a op=22 new-instance v8, Ljava/lang/StringBuilder;
+  016a..0170 op=70 invoke-direct {v8, v6}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+  0170..0176 op=6e invoke-virtual {v8, v11}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  0176..017a op=1a const-string v6, " and using default icon"
+  017a..0180 op=6e invoke-virtual {v8, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  0180..0186 op=6e invoke-virtual {v8}, Ljava/lang/Object;->toString()Ljava/lang/String;
+  0186..0188 op=0c move-result-object v6
+  0188..018e op=71 invoke-static {v6}, Lcom/whatsapp/infra/logging/Log;->e(Ljava/lang/String;)V
+  018e..0190 op=07 move-object v14, v9
+  0190..0196 op=71 invoke-static {v11}, LX/00l;->A08(Ljava/lang/Object;)V
+  0196..019c op=1b const-string/jumbo v6, "symbol"
+  019c..01a2 op=6e invoke-virtual {v7, v6}, Lorg/json/JSONObject;->getString(Ljava/lang/String;)Ljava/lang/String;
+  01a2..01a4 op=0c move-result-object v12
+  01a4..01aa op=71 invoke-static {v12}, LX/00l;->A05(Ljava/lang/Object;)V
+  01aa..01ae op=1a const-string v6, "offset"
+  01ae..01b4 op=6e invoke-virtual {v7, v6}, Lorg/json/JSONObject;->getInt(Ljava/lang/String;)I
+  01b4..01b6 op=0a move-result v18
+  01b6..01ba op=1a const-string v6, "displayExponent"
+  01ba..01c0 op=6e invoke-virtual {v7, v6}, Lorg/json/JSONObject;->getInt(Ljava/lang/String;)I
+  01c0..01c2 op=0a move-result v19
+  01c2..01c8 op=1b const-string/jumbo v6, "weight"
+  01c8..01ce op=6e invoke-virtual {v7, v6}, Lorg/json/JSONObject;->getInt(Ljava/lang/String;)I
+  01ce..01d0 op=0a move-result v20
+  01d0..01d6 op=17 const-wide/32 v6, #0x989680
+  01d6..01dc op=71 invoke-static {v6, v7}, Ljava/math/BigDecimal;->valueOf(J)Ljava/math/BigDecimal;
+  01dc..01de op=0c move-result-object v15
+  01de..01e4 op=71 invoke-static {v15}, LX/00l;->A05(Ljava/lang/Object;)V
+  01e4..01e8 op=62 sget-object v16, LX/0wl;->A0G:Ljava/math/BigDecimal;
+  01e8..01ec op=13 const/16 v17, #0x0
+  01ec..01f0 op=22 new-instance v10, LX/0wl;
+  01f0..01f6 op=76 invoke-direct/range {v10..v20}, LX/0wl;-><init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/math/BigDecimal;Ljava/math/BigDecimal;IIII)V
+  01f6..01fa op=54 iget-object v7, v3, LX/370;->A00:Ljava/util/Map;
+  01fa..01fe op=39 if-nez v7, +0x9
+  01fe..0202 op=1a const-string v0, "fiatCurrencies"
+  0202..0208 op=71 invoke-static {v0}, LX/00l;->A0H(Ljava/lang/String;)V
+  0208..020a op=12 const/4 v0, #0x0
+  020a..020c op=27 throw v0
+  020c..0210 op=54 iget-object v6, v10, LX/0wl;->A05:Ljava/lang/String;
+  0210..0216 op=72 invoke-interface {v7, v6, v10}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+  0216..021a op=d8 add-int/lit8 v0, v0, #0x1
+  021a..021c op=28 goto -0x7c
+  021c..021e op=0d move-exception v1
+  021e..0220 op=28 goto +0x31
+  0220..0222 op=0d move-exception v1
+  0222..0224 op=27 throw v1
+  0224..0226 op=0d move-exception v0
+  0226..022c op=71 invoke-static {v8, v1}, LX/08N;->A00(Ljava/io/Closeable;Ljava/lang/Throwable;)V
+  022c..022e op=27 throw v0
+  022e..0230 op=0d move-exception v1
+  0230..0232 op=27 throw v1
+  0232..0234 op=0d move-exception v0
+  0234..023a op=71 invoke-static {v9, v1}, LX/08N;->A00(Ljava/io/Closeable;Ljava/lang/Throwable;)V
+  023a..023c op=27 throw v0
+  023c..023e op=0d move-exception v1
+  023e..0242 op=22 new-instance v0, Ljava/lang/StringBuilder;
+  0242..0248 op=70 invoke-direct {v0, v2}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+  0248..024e op=6e invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+  024e..0254 op=6e invoke-virtual {v0}, Ljava/lang/Object;->toString()Ljava/lang/String;
+  0254..0256 op=0c move-result-object v0
+  0256..025c op=71 invoke-static {v0}, Lcom/whatsapp/infra/logging/Log;->e(Ljava/lang/String;)V
+  025c..025e op=28 goto +0x21
+  025e..0260 op=0d move-exception v1
+  0260..0264 op=22 new-instance v0, Ljava/lang/StringBuilder;
+  0264..026a op=70 invoke-direct {v0, v6}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+  026a..0270 op=6e invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+  0270..0276 op=6e invoke-virtual {v0}, Ljava/lang/Object;->toString()Ljava/lang/String;
+  0276..0278 op=0c move-result-object v0
+  0278..027e op=71 invoke-static {v0}, Lcom/whatsapp/infra/logging/Log;->e(Ljava/lang/String;)V
+  027e..0280 op=28 goto +0x10
+  0280..0284 op=22 new-instance v0, Ljava/lang/StringBuilder;
+  0284..028a op=70 invoke-direct {v0, v2}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+  028a..0290 op=6e invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+  0290..0296 op=6e invoke-virtual {v0}, Ljava/lang/Object;->toString()Ljava/lang/String;
+  0296..0298 op=0c move-result-object v0
+  0298..029e op=71 invoke-static {v0}, Lcom/whatsapp/infra/logging/Log;->e(Ljava/lang/String;)V
+  029e..02a0 op=12 const/4 v0, #0x1
+  02a0..02a4 op=5c iput-boolean v0, v3, LX/370;->A01:Z
+  02a4..02a6 op=1e monitor-exit
+  02a6..02aa op=54 iget-object v0, v3, LX/370;->A00:Ljava/util/Map;
+  02aa..02ae op=39 if-nez v0, +0x9
+  02ae..02b2 op=1a const-string v0, "fiatCurrencies"
+  02b2..02b8 op=71 invoke-static {v0}, LX/00l;->A0H(Ljava/lang/String;)V
+  02b8..02ba op=12 const/4 v0, #0x0
+  02ba..02bc op=27 throw v0
+  02bc..02c2 op=72 invoke-interface {v0, v4}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
+  02c2..02c4 op=0c move-result-object v0
+  02c4..02c8 op=1f check-cast v0, LX/0wf;
+  02c8..02cc op=39 if-nez v0, +0x1b
+  02cc..02d0 op=62 sget-object v1, LX/14M;->A00:Ljava/util/HashMap;
+  02d0..02d6 op=6e invoke-virtual {v1}, Ljava/util/AbstractMap;->isEmpty()Z
+  02d6..02d8 op=0a move-result v0
+  02d8..02dc op=38 if-eqz v0, +0x5
+  02dc..02e2 op=71 invoke-static {}, LX/14M;->A04()V
+  02e2..02e8 op=6e invoke-virtual {v1, v4}, Ljava/util/AbstractMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
+  02e8..02ea op=0c move-result-object v0
+  02ea..02ee op=1f check-cast v0, LX/0wf;
+  02ee..02f2 op=38 if-eqz v0, +0x6
+  02f2..02f4 op=11 return-object v0
+  02f4..02f6 op=0d move-exception v0
+  02f6..02f8 op=1e monitor-exit
+  02f8..02fa op=27 throw v0
+  02fa..02fe op=62 sget-object v0, LX/0wl;->A0E:LX/0wf;
+  02fe..0300 op=11 return-object v0
+  # exception table: 16 try range(s)
+  # catch <all> code_units 002b..0036 -> 017a
+  # catch Ljava/io/IOException; code_units 0036..0047 -> 012f
+  # catch Lorg/json/JSONException; code_units 0036..0047 -> 011e
+  # catch <all> code_units 0036..0047 -> 017a
+  # catch <all> code_units 0047..0051 -> 0117
+  # catch <all> code_units 0051..0068 -> 0110
+  # catch <all> code_units 0068..006f -> 0117
+  # catch Ljava/io/IOException; code_units 006f..0081 -> 012f
+  # catch Lorg/json/JSONException; code_units 006f..0081 -> 011e
+  # catch <all> code_units 006f..0081 -> 017a
+  # catch Lorg/json/JSONException; code_units 0081..009d -> 010e
+  # catch <all> code_units 0081..009d -> 017a
+  # catch Lorg/json/JSONException; code_units 009d..00a6 -> 00b0
+  # catch Lorg/json/JSONException; code_units 009d..00a6 -> 010e
+  # catch <all> code_units 009d..00a6 -> 017a
+  # catch Lorg/json/JSONException; code_units 00a6..00b0 -> 00b1
+  # catch Lorg/json/JSONException; code_units 00a6..00b0 -> 010e
+  # catch <all> code_units 00a6..00b0 -> 017a
+  # catch Lorg/json/JSONException; code_units 00b1..010e -> 010e
+  # catch <all> code_units 00b1..010e -> 017a
+  # catch <all> code_units 0111..0112 -> 0112
+  # catch <all> code_units 0113..0117 -> 0117
+  # catch <all> code_units 0118..0119 -> 0119
+  # catch Ljava/io/IOException; code_units 0119..011e -> 012f
+  # catch Lorg/json/JSONException; code_units 0119..011e -> 011e
+  # catch <all> code_units 0119..011e -> 017a
+  # catch <all> code_units 011f..0152 -> 017a
+  # catch <all> code_units 017b..017c -> 017a
+.end method

@@ -1,0 +1,40 @@
+# APK-derived structural disassembly: LX/14M;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A00(LL) flags=0x19 registers=4
+  # full signature: LX/14M;->A00(Ljava/lang/String;)LX/13S;
+  0000..0004 op=1a const-string v0, "PA"
+  0004..000a op=6e invoke-virtual {v3, v0}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
+  000a..000c op=0a move-result v0
+  000c..0010 op=38 if-eqz v0, +0xb
+  0010..0014 op=1a const-string v0, "USD"
+  0014..0018 op=1a const-string v1, ""
+  0018..001e op=71 invoke-static {v3, v1, v0}, LX/14M;->A01(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)LX/13S;
+  001e..0020 op=0c move-result-object v0
+  0020..0022 op=11 return-object v0
+  0022..0026 op=1a const-string v0, "SL"
+  0026..002c op=6e invoke-virtual {v3, v0}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
+  002c..002e op=0a move-result v0
+  002e..0032 op=38 if-eqz v0, +0x5
+  0032..0036 op=1a const-string v0, "SLE"
+  0036..0038 op=28 goto -0x11
+  0038..003c op=62 sget-object v0, LX/14U;->A00:LX/0PU;
+  003c..0042 op=6e invoke-virtual {v0, v3}, LX/0PU;->A01(Ljava/lang/String;)Ljava/lang/Object;
+  0042..0044 op=0c move-result-object v2
+  0044..0048 op=1f check-cast v2, [Ljava/lang/Object;
+  0048..004c op=38 if-eqz v2, +0xf
+  004c..004e op=12 const/4 v1, #0x0
+  004e..0050 op=21 array-length v0, v2
+  0050..0054 op=39 if-nez v0, +0x8
+  0054..0056 op=12 const/4 v0, #0x0
+  0056..005a op=1f check-cast v0, Ljava/lang/String;
+  005a..005e op=38 if-eqz v0, +0x6
+  005e..0060 op=28 goto -0x25
+  0060..0064 op=46 aget-object v0, v2, v1
+  0064..0066 op=28 goto -0x7
+  0066..006a op=62 sget-object v0, LX/13S;->A0H:LX/13S;
+  006a..006c op=11 return-object v0
+  # exception table: 0 try range(s)
+.end method

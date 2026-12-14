@@ -1,0 +1,33 @@
+# APK-derived structural disassembly: LX/0PU;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A00(IL) flags=0x9 registers=7
+  # full signature: LX/0PU;->A00(Ljava/lang/String;)I
+  0000..0002 op=12 const/4 v5, #0xff (-1)
+  0002..0006 op=38 if-eqz v6, +0x25
+  0006..000c op=6e invoke-virtual {v6}, Ljava/lang/String;->length()I
+  000c..000e op=0a move-result v1
+  000e..0010 op=12 const/4 v0, #0x2
+  0010..0014 op=33 if-ne v1, v0, +0x1e
+  0014..0016 op=12 const/4 v0, #0x0
+  0016..001c op=6e invoke-virtual {v6, v0}, Ljava/lang/String;->charAt(I)C
+  001c..001e op=0a move-result v4
+  001e..0022 op=13 const/16 v3, #0x41
+  0022..0026 op=36 if-gt v3, v4, +0x15
+  0026..002a op=13 const/16 v2, #0x5a
+  002a..002e op=36 if-gt v4, v2, +0x11
+  002e..0030 op=12 const/4 v0, #0x1
+  0030..0036 op=6e invoke-virtual {v6, v0}, Ljava/lang/String;->charAt(I)C
+  0036..0038 op=0a move-result v1
+  0038..003c op=36 if-gt v3, v1, +0xa
+  003c..0040 op=36 if-gt v1, v2, +0x8
+  0040..0042 op=b1 sub-int/2addr v4, v3
+  0042..0046 op=da mul-int/lit8 v0, v4, #0x1a
+  0046..0048 op=b1 sub-int/2addr v1, v3
+  0048..004a op=b0 add-int/2addr v0, v1
+  004a..004c op=0f return v0
+  004c..004e op=0f return v5
+  # exception table: 0 try range(s)
+.end method

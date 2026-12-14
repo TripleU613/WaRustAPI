@@ -1,0 +1,28 @@
+{
+  "preview0PUA00": {
+    "class": "LX/0PU;",
+    "file": "preview0PUA00.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A00",
+    "method_shorty": "IL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log/message_currency_profile.rs"
+    ]
+  },
+  "preview14MA03": {
+    "class": "LX/14M;",
+    "file": "preview14MA03.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A03",
+    "method_shorty": "LLL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log/message_currency_profile.rs"
+    ]
+  }
+}

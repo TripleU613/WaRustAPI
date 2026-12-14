@@ -1,0 +1,26 @@
+# APK-derived structural disassembly: LX/14M;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A02(LLLLLI) flags=0x19 registers=16
+  # full signature: LX/14M;->A02(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;I)LX/0wl;
+  0000..0004 op=62 sget-object v0, LX/0wl;->A0G:Ljava/math/BigDecimal;
+  0004..000a op=17 const-wide/32 v0, #0x989680
+  000a..0010 op=71 invoke-static {v0, v1}, Ljava/math/BigDecimal;->valueOf(J)Ljava/math/BigDecimal;
+  0010..0012 op=0c move-result-object v5
+  0012..0018 op=71 invoke-static {v5}, LX/00l;->A05(Ljava/lang/Object;)V
+  0018..001c op=62 sget-object v6, LX/0wl;->A0G:Ljava/math/BigDecimal;
+  001c..001e op=12 const/4 v7, #0x0
+  001e..0022 op=13 const/16 v8, #0x64
+  0022..0026 op=13 const/16 v10, #0x32
+  0026..002a op=22 new-instance v0, LX/0wl;
+  002a..002c op=07 move-object v1, v11
+  002c..002e op=07 move-object v2, v12
+  002e..0030 op=07 move-object v3, v13
+  0030..0032 op=07 move-object v4, v14
+  0032..0034 op=01 move v9, v15
+  0034..003a op=76 invoke-direct/range {v0..v10}, LX/0wl;-><init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/math/BigDecimal;Ljava/math/BigDecimal;IIII)V
+  003a..003c op=11 return-object v0
+  # exception table: 0 try range(s)
+.end method

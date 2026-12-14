@@ -1,0 +1,47 @@
+# APK-derived structural disassembly: LX/14M;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A01(LLLL) flags=0x19 registers=18
+  # full signature: LX/14M;->A01(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)LX/13S;
+  0000..0002 op=12 const/4 v10, #0x0
+  0002..0004 op=12 const/4 v13, #0x1
+  0004..0006 op=12 const/4 v0, #0x2
+  0006..000a op=08 move-object/from16 v2, v17
+  000a..0010 op=71 invoke-static {v2, v0}, LX/00l;->A09(Ljava/lang/Object;I)V
+  0010..0014 op=62 sget-object v1, LX/14M;->A00:Ljava/util/HashMap;
+  0014..001a op=6e invoke-virtual {v1}, Ljava/util/AbstractMap;->isEmpty()Z
+  001a..001c op=0a move-result v0
+  001c..0020 op=38 if-eqz v0, +0x5
+  0020..0026 op=71 invoke-static {}, LX/14M;->A04()V
+  0026..002c op=6e invoke-virtual {v1, v2}, Ljava/util/AbstractMap;->containsKey(Ljava/lang/Object;)Z
+  002c..002e op=0a move-result v0
+  002e..0032 op=38 if-eqz v0, +0x2a
+  0032..0038 op=6e invoke-virtual {v1, v2}, Ljava/util/AbstractMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
+  0038..003a op=0c move-result-object v1
+  003a..003e op=1f check-cast v1, LX/0wf;
+  003e..0042 op=38 if-eqz v1, +0x22
+  0042..0046 op=62 sget-object v0, LX/13S;->A0E:LX/13S;
+  0046..004c op=71 invoke-static {v1}, Ljava/util/Collections;->singletonList(Ljava/lang/Object;)Ljava/util/List;
+  004c..004e op=0c move-result-object v0
+  004e..0054 op=71 invoke-static {v0}, LX/00l;->A05(Ljava/lang/Object;)V
+  0054..0058 op=22 new-instance v4, Ljava/util/LinkedHashSet;
+  0058..005e op=70 invoke-direct {v4, v0}, Ljava/util/LinkedHashSet;-><init>(Ljava/util/Collection;)V
+  005e..0062 op=23 new-array v9, v10, [LX/11S;
+  0062..0064 op=12 const/4 v5, #0x0
+  0064..0068 op=22 new-instance v0, LX/13S;
+  0068..006a op=07 move-object v7, v5
+  006a..006c op=07 move-object v8, v5
+  006c..006e op=01 move v12, v10
+  006e..0070 op=01 move v14, v10
+  0070..0072 op=07 move-object v2, v15
+  0072..0076 op=08 move-object/from16 v3, v16
+  0076..0078 op=07 move-object v6, v5
+  0078..007a op=01 move v11, v10
+  007a..0080 op=76 invoke-direct/range {v0..v14}, LX/13S;-><init>(LX/0wf;Ljava/lang/String;Ljava/lang/String;Ljava/util/LinkedHashSet;[I[I[LX/11S;[LX/11S;[LX/11S;IIZZZ)V
+  0080..0082 op=11 return-object v0
+  0082..0086 op=62 sget-object v0, LX/13S;->A0H:LX/13S;
+  0086..0088 op=11 return-object v0
+  # exception table: 0 try range(s)
+.end method

@@ -2102,8 +2102,58 @@ checks boundaries. For example US English uses $ and generic English uses US$.
 
 **Inferred.** ReminderAmount::us sets US separators and region. The English
 formatter overlays a regional record on the generic row. Supply the actual
-decimal and grouping separators, currency scale and any GTQ symbol. Raw
+decimal and grouping separators. [Currency profiles](#reminder-currency-profiles) can supply the scale and GTQ symbol. Raw
 amounts are used only after split-payment and upr branches and explicit
 amount text. Invalid codes delegate to the base caption. **Unknown.**
 Device locale selection, font substitution, legacy grouping, non-English
 patterns and handset rendering are unverified.
+
+
+### Reminder currency profiles
+
+**Confirmed in Android 2.26.43.72.** [0wd.A01](apk/2.26.43.72-call-reminder-currency-provider/preview0wdA01.txt)
+0000–0030 tests six codes with exact string equality in
+[0wd's array](apk/2.26.43.72-call-reminder-currency-provider/preview0wdclinit.txt).
+[0wl initialization](apk/2.26.43.72-call-reminder-currency-display/preview0wlclinit.txt)
+uses XXX with offset 10 and scale one. INR, BRL, USD, MXN and IDR use
+offset 100 and scale two. The [constructors](apk/2.26.43.72-call-reminder-currency-profiles/preview0wlinit.txt)
+pass the third integer to [0wi.A01](apk/2.26.43.72-call-reminder-currency-scale/preview0wiinit.txt).
+The message divisor CUG.A00 is independent of the profile offset.
+
+At 0080–021c the provider loads currency_metadata.json and iterates
+fiat_currencies. A row requires code, symbol, offset, displayExponent and
+weight. Missing icons have a separate handler. Each successful put replaces
+a prior entry, so rows before a required-field failure survive. At 02bc–02fe
+a metadata miss falls through to [14M.A04](apk/2.26.43.72-call-reminder-currency-provider/preview14MA04.txt).
+Its 48 entries use [14M.A02](apk/2.26.43.72-call-reminder-currency-provider/preview14MA02.txt)
+with offset 100 even for CLP (zero places) and KWD (three). A null code
+or final miss selects XXX.
+
+[14M.A00](apk/2.26.43.72-call-reminder-currency-provider/preview14MA00.txt)
+handles PA and SL case-insensitively as USD and SLE. Otherwise
+[0PU.A00](apk/2.26.43.72-call-reminder-currency-country/preview0PUA00.txt)
+requires two uppercase ASCII letters. Only the first of the
+[14U currency entries](apk/2.26.43.72-call-reminder-currency-profiles/preview14Uclinit.txt)
+for each of 255 countries or territories reaches
+[14M.A01](apk/2.26.43.72-call-reminder-currency-provider/preview14MA01.txt).
+That branch consults the 48-entry table alone. A miss uses
+[13S.A0H](apk/2.26.43.72-call-reminder-currency-regions/preview13Sclinit.txt)
+with the XXX object. Consequently code lookup for BRL works while country
+lookup for BR returns the unset profile.
+
+[14Q.A00](apk/2.26.43.72-call-reminder-currency-area/preview14QA00.txt)
+uses [13j.A01](apk/2.26.43.72-call-reminder-currency-areas/preview13jclinit.txt)
+for 207 calling codes. Nine ZZ values use the corresponding 13j.A00 default.
+[14M.A03](apk/2.26.43.72-call-reminder-currency-country/preview14MA03.txt)
+considers a non-ZZ hint only for literal calling code 1 and only when
+its first currency is supported and differs from the default country's.
+
+**Observed offline.** The comparison APK has no ZIP entry named
+assets/currency_metadata.json. **Inferred.** ReminderCurrency::lookup
+accepts optional parsed local JSON. Call amount_us with the actual message
+units and divisor, then set ReminderInteractive.raw_amount. The country
+helper does not change the display locale. Invalid country syntax returns
+None instead of raising the Java exception. Rust accepts integer metadata
+or integer strings within i32 range and display exponents from 0 through 255.
+**Unknown.** Runtime asset availability, invalid JSON coercions outside that
+subset, non-ASCII calling digits and handset display remain unverified.

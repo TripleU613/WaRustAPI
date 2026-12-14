@@ -1,0 +1,17 @@
+{
+  "apk_sha256": "887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e",
+  "include_exception_tables": true,
+  "include_register_flow": true,
+  "include_method_signatures": true,
+  "targets": {
+    "preview13jclinit": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_log/message_currency_profile/countries.rs"
+      ],
+      "anchors": [],
+      "method": "<clinit>",
+      "class": "LX/13j;",
+      "method_shorty": "V"
+    }
+  }
+}
