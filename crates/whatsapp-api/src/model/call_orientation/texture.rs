@@ -60,12 +60,38 @@ impl Transform {
 #[derive(Default)]
 pub(super) struct Queue {
     pending: Option<[i32; 2]>,
+    captured: Option<usize>,
+    holders: super::holder::Holders,
     notifications: usize,
 }
 
 impl Queue {
+    pub(super) fn holder(
+        &mut self,
+        action: super::holder::Action,
+        calls: &mut Vec<Request>,
+    ) -> ResultCode {
+        use super::holder::Action;
+        match action {
+            Action::Create(id, d) => self.holders.create(id, d, calls),
+            Action::Release(handle, released, accepted) => {
+                self.holders.release(handle, released, accepted)
+            }
+            Action::Drain => self.holders.drain(calls),
+            Action::Submit(handle, args, accepted) => {
+                if self.holders.name(handle).is_none() {
+                    return ResultCode::UnknownHolder;
+                }
+                let result = self.submit(args, accepted);
+                self.captured = accepted.then_some(handle);
+                result
+            }
+        }
+    }
+
     pub(super) fn submit(&mut self, args: [i32; 2], accepted: bool) -> ResultCode {
         // T13 removes message 6 before attempting sendMessage, even on refusal.
+        self.captured = None;
         self.pending = accepted.then_some(args);
         if accepted {
             ResultCode::Ok
@@ -76,13 +102,17 @@ impl Queue {
 
     pub(super) fn deliver(
         &mut self,
-        input: Delivery,
+        mut input: Delivery,
         surface: bool,
         calls: &mut Vec<Request>,
     ) -> ResultCode {
         let Some(args) = self.pending.take() else {
             return ResultCode::NoTexture;
         };
+        if let Some(handle) = self.captured.take() {
+            // RQQ reads the captured Seu object at delivery, even after A05 changes.
+            input.id = self.holders.name(handle).unwrap_or_default();
+        }
         if !surface || !input.ready {
             return ResultCode::TextureDiagnostic(-6);
         }

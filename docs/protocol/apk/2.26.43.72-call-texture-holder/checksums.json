@@ -1,0 +1,66 @@
+{
+  "holderKluA1F.txt": {
+    "bytes": 755,
+    "sha256": "52c82a715d485aec1c664686f3cfffee5437ea1f07809a2bdc210bcc35b73a11"
+  },
+  "holderMPVA00.txt": {
+    "bytes": 1299,
+    "sha256": "5b8d9333e638af8047e87a017b71e15eee049825bdab45b6e6f3770ffe02e06c"
+  },
+  "holderRQQhandleMessage.txt": {
+    "bytes": 11530,
+    "sha256": "64ca5402be11d531e78b0fca6597ebb45726170e2fdeb2694339cde459a2b40e"
+  },
+  "holderSeuA00.txt": {
+    "bytes": 985,
+    "sha256": "2bffa904d5ff291aad40499d971a79042d2c0c566c6a4de150ec75a02eca2120"
+  },
+  "holderSeuA01.txt": {
+    "bytes": 1348,
+    "sha256": "c571f3b5cf549d9c4ce28cfd376e8b621c63fd16ff7b911b31eb5e47a3cc097b"
+  },
+  "holderSeuA02.txt": {
+    "bytes": 2899,
+    "sha256": "a4ba8329ebb6ccdf61e54aea83852c302f5b8284cabec58c54de197fd6e44cd9"
+  },
+  "holderSeuinit.txt": {
+    "bytes": 1552,
+    "sha256": "09dba8f516b0d7fe2f519b0389df921277a88cf974f2e38f9dc36aeb585ace81"
+  },
+  "holderT13A03.txt": {
+    "bytes": 2656,
+    "sha256": "f3c8113be1aab42c4ed14309abbaf7f4668c5498779318bd28a318a046f6c7a9"
+  },
+  "holderT13createSurfaceTexture.txt": {
+    "bytes": 1492,
+    "sha256": "28b739ff4a560abd87d6d8a273c6ee18b82e7af2b43a8244e5d32777b3a20a16"
+  },
+  "holderT13releaseSurfaceTexture.txt": {
+    "bytes": 1107,
+    "sha256": "196bb3f2561d04aeb36cf7563e0304cd5cafa083e3de306566bc22996ede5d44"
+  },
+  "holderT13renderTexture.txt": {
+    "bytes": 1006,
+    "sha256": "574e10754301b08f0ba6c9938493ce9b75baa9f693bd76fa0780516046d4caa2"
+  },
+  "holderTC2call.txt": {
+    "bytes": 26931,
+    "sha256": "21f9bb290b3cdb1c418a54f7a2420f854919e0aeb5ec42a37809de0166ad6986"
+  },
+  "inventory.json": {
+    "bytes": 2741,
+    "sha256": "362fcbfe5a062331bf8c4ee4c0eb6b616ee57b7a34d020c1a8b631aa9740a13a"
+  },
+  "manifest.json": {
+    "bytes": 1000,
+    "sha256": "af9eafff8b7060c2d4513d4adb98ec0d35c98c8b86dcf2b4ab47a31ae8fd25ef"
+  },
+  "targets.json": {
+    "bytes": 6116,
+    "sha256": "b6ec0ebcc3dd4272d13f3f82c6885ed2b1451cfb46dad978c0ee9b17a4d443a8"
+  },
+  "tokens.json": {
+    "bytes": 23020,
+    "sha256": "eb23b56ce46354e68e6c09f38d69e568e8c3a7c012bc02450e15454531cb002a"
+  }
+}

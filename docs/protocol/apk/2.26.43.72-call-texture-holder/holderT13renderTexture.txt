@@ -1,0 +1,17 @@
+# APK-derived structural disassembly: LX/T13;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method renderTexture(VLII) flags=0x1 registers=6
+  # full signature: LX/T13;->renderTexture(LX/Seu;II)V
+  0000..0004 op=54 iget-object v1, v2, LX/T13;->A09:Landroid/os/Handler;
+  0004..0006 op=12 const/4 v0, #0x6
+  0006..000c op=6e invoke-virtual {v1, v0}, Landroid/os/Handler;->removeMessages(I)V
+  000c..0012 op=6e invoke-virtual {v1, v0, v4, v5, v3}, Landroid/os/Handler;->obtainMessage(IIILjava/lang/Object;)Landroid/os/Message;
+  0012..0014 op=0c move-result-object v1
+  0014..0018 op=1a const-string v0, "renderTexture"
+  0018..001e op=71 invoke-static {v1, v2, v0}, LX/T13;->A00(Landroid/os/Message;LX/T13;Ljava/lang/String;)I
+  001e..0020 op=0e return-void
+  # exception table: 0 try range(s)
+.end method

@@ -1,0 +1,28 @@
+# APK-derived structural disassembly: LX/Seu;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method <init>(V) flags=0x10001 registers=3
+  # full signature: LX/Seu;-><init>()V
+  0000..0006 op=70 invoke-direct {v2}, Ljava/lang/Object;-><init>()V
+  0006..000a op=13 const/16 v0, #0x10
+  000a..000e op=23 new-array v0, v0, [F
+  000e..0012 op=5b iput-object v0, v2, LX/Seu;->A03:[F
+  0012..0016 op=13 const/16 v0, #0x40
+  0016..001c op=71 invoke-static {v0}, LX/Klt;->A0r(I)Ljava/nio/ByteBuffer;
+  001c..001e op=0c move-result-object v0
+  001e..0022 op=5b iput-object v0, v2, LX/Seu;->A02:Ljava/nio/ByteBuffer;
+  0022..0028 op=71 invoke-static {}, LX/MPV;->A00()I
+  0028..002a op=0a move-result v0
+  002a..002e op=59 iput v0, v2, LX/Seu;->A00:I
+  002e..0032 op=22 new-instance v1, Landroid/graphics/SurfaceTexture;
+  0032..0038 op=70 invoke-direct {v1, v0}, Landroid/graphics/SurfaceTexture;-><init>(I)V
+  0038..003c op=5b iput-object v1, v2, LX/Seu;->A01:Landroid/graphics/SurfaceTexture;
+  003c..003e op=12 const/4 v0, #0x0
+  003e..0042 op=59 iput v0, v2, LX/Seu;->A05:I
+  0042..0046 op=1a const-string v0, "voip/video/SurfaceTextureHolder/createSurfaceTexture, surfaceTexture = "
+  0046..004c op=71 invoke-static {v0, v1}, LX/2LA;->A1L(Ljava/lang/String;Ljava/lang/Object;)V
+  004c..004e op=0e return-void
+  # exception table: 0 try range(s)
+.end method

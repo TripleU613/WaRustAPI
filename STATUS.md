@@ -1,5 +1,7 @@
 **Animated WAS timing (2026-12-14, offline).** [Scalar keyframes](docs/protocol/sticker-packs.md#animated-time-remapping) support holds, linear segments, cubic easing and incoming control correction on backwards paths. Expressions and unsupported curves retain the host fallback.
 
+**Texture holders (offline).** [Object lifetime](docs/protocol/call-log.md#texture-holder-lifetime) tracks cached holders, delayed deletion and texture name reuse. Hardware unverified.
+
 **Video textures (offline).** [Message replacement and rotation](docs/protocol/call-log.md#queued-video-textures) share render notifications with native frames. Hardware unverified.
 
 **Build compatibility.** The registration HTTPS feature now compiles the shared account authority helper independently. No change to its checks.

@@ -12,6 +12,8 @@ pub mod egl_surface;
 pub mod frames;
 /// Call grid placement and inset updates.
 pub mod grid;
+/// External texture holder ownership and queued releases.
+pub mod holder;
 /// Picture-in-picture callback sequences.
 pub mod mode;
 /// Native frame dispatch and renderer notifications.

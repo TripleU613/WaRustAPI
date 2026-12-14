@@ -3011,3 +3011,22 @@ Use these operations after successful EGL initialization
 Expect arguments [3,4] and notification only at callback dispatch.
 **Inferred** the trace uses explicit serialized delivery and holder snapshots.
 **Unknown** native pixels, device floating-point rounding and runtime exceptions.
+
+### Texture holder lifetime
+
+**Confirmed** in [Android 2.26.43.72](apk/2.26.43.72-call-texture-holder/).
+T13.createSurfaceTexture checks release before A03. TC2.call case 30
+reuses A05 or creates it through Seu.A00. MPV.A00 and Klu.A1F bind the
+external target with linear filters and clamp-to-edge wrapping. A generated
+zero still constructs and releases SurfaceTexture, then returns null.
+T13.releaseSurfaceTexture ignores released ports and replaces message 7
+independently of message 6. RQQ case 7 ignores null. For a holder it invokes
+Seu.A01, then clears A05 even if the cache has changed. Seu releases the
+Java surface, deletes a nonzero name and sets it to zero.
+
+Use the following EGL operations with a valid window
+`[{"holder":{"create":[9,{"inline":true,"posted":false,"port_released":false}]}},{"holder":{"submit":[0,[3,4],true]}},{"holder":{"release":[0,false,true]}},{"holder":"drain"},{"deliver_texture":{"ready":true,"id":9,"turns":[0,0],"swap":true,"posted":true}}]`.
+The captured holder supplies zero at delivery, giving -7. **Inferred**
+successful allocations receive consecutive ordinals starting at zero.
+Explicit dispatch order can exercise stale handles. **Unknown** native
+timing, GL exceptions and actual allocation outcomes.

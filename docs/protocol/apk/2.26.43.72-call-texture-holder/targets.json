@@ -1,0 +1,182 @@
+{
+  "holderKluA1F": {
+    "class": "LX/Klu;",
+    "file": "holderKluA1F.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A1F",
+    "method_shorty": "VI",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/holder.rs",
+      "crates/whatsapp-api/src/model/call_orientation/texture.rs",
+      "crates/whatsapp-api/src/model/call_orientation/egl_surface.rs"
+    ]
+  },
+  "holderMPVA00": {
+    "class": "LX/MPV;",
+    "file": "holderMPVA00.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A00",
+    "method_shorty": "I",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/holder.rs",
+      "crates/whatsapp-api/src/model/call_orientation/texture.rs",
+      "crates/whatsapp-api/src/model/call_orientation/egl_surface.rs"
+    ]
+  },
+  "holderRQQhandleMessage": {
+    "class": "LX/RQQ;",
+    "file": "holderRQQhandleMessage.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "handleMessage",
+    "method_shorty": "VL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/holder.rs",
+      "crates/whatsapp-api/src/model/call_orientation/texture.rs",
+      "crates/whatsapp-api/src/model/call_orientation/egl_surface.rs"
+    ]
+  },
+  "holderSeuA00": {
+    "class": "LX/Seu;",
+    "file": "holderSeuA00.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A00",
+    "method_shorty": "L",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/holder.rs",
+      "crates/whatsapp-api/src/model/call_orientation/texture.rs",
+      "crates/whatsapp-api/src/model/call_orientation/egl_surface.rs"
+    ]
+  },
+  "holderSeuA01": {
+    "class": "LX/Seu;",
+    "file": "holderSeuA01.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A01",
+    "method_shorty": "V",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/holder.rs",
+      "crates/whatsapp-api/src/model/call_orientation/texture.rs",
+      "crates/whatsapp-api/src/model/call_orientation/egl_surface.rs"
+    ]
+  },
+  "holderSeuA02": {
+    "class": "LX/Seu;",
+    "file": "holderSeuA02.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A02",
+    "method_shorty": "ZLII",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/holder.rs",
+      "crates/whatsapp-api/src/model/call_orientation/texture.rs",
+      "crates/whatsapp-api/src/model/call_orientation/egl_surface.rs"
+    ]
+  },
+  "holderSeuinit": {
+    "class": "LX/Seu;",
+    "file": "holderSeuinit.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "<init>",
+    "method_shorty": "V",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/holder.rs",
+      "crates/whatsapp-api/src/model/call_orientation/texture.rs",
+      "crates/whatsapp-api/src/model/call_orientation/egl_surface.rs"
+    ]
+  },
+  "holderT13A03": {
+    "class": "LX/T13;",
+    "file": "holderT13A03.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A03",
+    "method_shorty": "LLLL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/holder.rs",
+      "crates/whatsapp-api/src/model/call_orientation/texture.rs",
+      "crates/whatsapp-api/src/model/call_orientation/egl_surface.rs"
+    ]
+  },
+  "holderT13createSurfaceTexture": {
+    "class": "LX/T13;",
+    "file": "holderT13createSurfaceTexture.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "createSurfaceTexture",
+    "method_shorty": "L",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/holder.rs",
+      "crates/whatsapp-api/src/model/call_orientation/texture.rs",
+      "crates/whatsapp-api/src/model/call_orientation/egl_surface.rs"
+    ]
+  },
+  "holderT13releaseSurfaceTexture": {
+    "class": "LX/T13;",
+    "file": "holderT13releaseSurfaceTexture.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "releaseSurfaceTexture",
+    "method_shorty": "VL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/holder.rs",
+      "crates/whatsapp-api/src/model/call_orientation/texture.rs",
+      "crates/whatsapp-api/src/model/call_orientation/egl_surface.rs"
+    ]
+  },
+  "holderT13renderTexture": {
+    "class": "LX/T13;",
+    "file": "holderT13renderTexture.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "renderTexture",
+    "method_shorty": "VLII",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/holder.rs",
+      "crates/whatsapp-api/src/model/call_orientation/texture.rs",
+      "crates/whatsapp-api/src/model/call_orientation/egl_surface.rs"
+    ]
+  },
+  "holderTC2call": {
+    "class": "LX/TC2;",
+    "file": "holderTC2call.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "call",
+    "method_shorty": "L",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/holder.rs",
+      "crates/whatsapp-api/src/model/call_orientation/texture.rs",
+      "crates/whatsapp-api/src/model/call_orientation/egl_surface.rs"
+    ]
+  }
+}

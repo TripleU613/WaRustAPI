@@ -17,6 +17,8 @@ pub enum Window {
 #[derive(Debug, Clone, Copy, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum Operation {
+    /// External texture ownership operations.
+    Holder(super::holder::Action),
     /// Replace message 6 with two arguments and a sendMessage result.
     Texture([i32; 2], bool),
     /// Dispatch pending message 6.
@@ -49,6 +51,21 @@ pub enum Operation {
 #[derive(Debug, PartialEq, Eq, Serialize)]
 #[serde(rename_all = "snake_case")]
 pub enum Request {
+    /// MPV.A00 and Klu.A1F parameters.
+    GenerateTexture {
+        /// GL texture target.
+        target: u32,
+        /// Minification and magnification filter.
+        filter: u32,
+        /// S and T wrap mode.
+        wrap: u32,
+    },
+    /// SurfaceTexture constructor argument.
+    NewSurfaceTexture(i32),
+    /// SurfaceTexture.release.
+    ReleaseSurfaceTexture,
+    /// glDeleteTextures with one name.
+    DeleteTexture(i32),
     /// OES texture name, arguments and transform.
     RenderTexture(i32, [i32; 2], super::texture::Transform),
     /// Post the render-start callback.
@@ -85,6 +102,10 @@ pub enum Request {
 #[derive(Debug, PartialEq, Eq, Serialize)]
 #[serde(rename_all = "snake_case")]
 pub enum ResultCode {
+    /// Holder ordinal or null.
+    Holder(Option<usize>),
+    /// Input referenced an unallocated object.
+    UnknownHolder,
     /// Logged texture diagnostic. The Java method returns void.
     TextureDiagnostic(i32),
     /// No pending message 6.
@@ -163,6 +184,7 @@ impl Handles {
     fn apply(&mut self, op: Operation, calls: &mut Vec<Request>) -> ResultCode {
         use ResultCode as R;
         match op {
+            Operation::Holder(action) => return self.textures.holder(action, calls),
             Operation::Texture(args, accepted) => return self.textures.submit(args, accepted),
             Operation::DeliverTexture(input) => {
                 return self.textures.deliver(input, self.surface, calls);
