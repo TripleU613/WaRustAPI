@@ -1,5 +1,7 @@
 //! Stored voice-note segments for Android 2.26.43.72 AudioPlayerView.
 
+pub mod controls;
+
 use super::voice_seek::{Drawing, Layout, SeekBar};
 
 /// Parent width policy for a measured visualizer.
@@ -59,6 +61,8 @@ pub struct StoredVoice {
     source: Vec<f32>,
     display: Vec<f32>,
     fraction: f32,
+    down: f32,
+    dragging: bool,
 }
 
 impl std::fmt::Debug for StoredVoice {
@@ -81,12 +85,43 @@ impl StoredVoice {
             display: source.clone(),
             source,
             fraction: 0.,
+            down: 0.,
+            dragging: false,
         })
     }
 
     /// Measure the waveform and overlay using the same outer bounds. Returns
     /// None for invalid dimensions or more than 100,000 requested segments.
-    pub fn frame(&mut self, bar: &SeekBar, mut l: Layout, mode: Width, s: Style) -> Option<Frame> {
+    pub fn frame(&mut self, bar: &SeekBar, l: Layout, mode: Width, s: Style) -> Option<Frame> {
+        self.render(
+            bar,
+            l,
+            mode,
+            s,
+            Some(bar.progress as f32 / l.maximum as f32),
+        )
+    }
+
+    /// Draw the current waveform position after direct touch or accessibility input.
+    /// The separate seek overlay retains its own player position.
+    pub fn current_frame(
+        &mut self,
+        bar: &SeekBar,
+        l: Layout,
+        mode: Width,
+        s: Style,
+    ) -> Option<Frame> {
+        self.render(bar, l, mode, s, None)
+    }
+
+    fn render(
+        &mut self,
+        bar: &SeekBar,
+        mut l: Layout,
+        mode: Width,
+        s: Style,
+        position: Option<f32>,
+    ) -> Option<Frame> {
         let [left, top, right, bottom] = l.padding;
         if [l.width, l.height, left, top, right, bottom]
             .iter()
@@ -120,10 +155,8 @@ impl StoredVoice {
             Width::Free => want,
         };
         let available = width.checked_sub(left)?.checked_sub(right)?;
-        let fraction = bar.progress as f32 / l.maximum as f32;
-        // setPlaybackPercentage ignores out-of-range values, including NaN.
-        if (0.0..=1.0).contains(&fraction) {
-            self.fraction = fraction;
+        if let Some(fraction) = position {
+            self.set_playback(fraction);
         }
         let p = self.fraction;
         let mut lines = Vec::new();
@@ -241,6 +274,21 @@ mod tests {
         let v = StoredVoice::new(&[0, 100, 127, 128, 255]).unwrap();
         assert_eq!(v.source, [0., 1., 1.27, -1.28, -0.01]);
         assert!(!format!("{v:?}").contains("1.27"));
+    }
+
+    #[test]
+    fn direct_input_survives_redraw_until_player_sync() {
+        let mut v = StoredVoice::new(&[1, 2, 3, 4]).unwrap();
+        let bar = SeekBar::default();
+        v.accessibility(0x1000, Some(1000), |_| {});
+        let drawn = v.current_frame(&bar, VIEW, Width::Exact, STYLE).unwrap();
+        assert_eq!(drawn.played.unwrap()[2], 36. * 0.05 + 2.);
+        assert!(
+            v.frame(&bar, VIEW, Width::Exact, STYLE)
+                .unwrap()
+                .played
+                .is_none()
+        );
     }
 
     #[test]

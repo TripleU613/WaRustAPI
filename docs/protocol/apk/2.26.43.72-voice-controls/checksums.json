@@ -1,0 +1,66 @@
+{
+  "control0FcA0W.txt": {
+    "bytes": 996,
+    "sha256": "8bf3c134c6eefcb8edba6aca219578169828606928d770f6bc10beaba04ebc82"
+  },
+  "control0PRinit.txt": {
+    "bytes": 3354,
+    "sha256": "d0d2cb61445ba7774b6e1d375248a4fa0733d913111976355429236955dbae92"
+  },
+  "control1Wtget.txt": {
+    "bytes": 41139,
+    "sha256": "51dae0221d6148fdd439cf3cd2eecfd4bd3c14dd7acda7d9265fa842b657686c"
+  },
+  "control3q1A01.txt": {
+    "bytes": 574,
+    "sha256": "e2b82ff076833bc600a3c8543413d2352ca51e9532272d7529bcb3ed5ecfab51"
+  },
+  "controlSoZA0Q.txt": {
+    "bytes": 1245,
+    "sha256": "c313ccd4006a06a8b9f5f0169a37cca74ed48cf6ab999de4b7ce136328c2ffc9"
+  },
+  "controlSoZA0R.txt": {
+    "bytes": 1865,
+    "sha256": "9c8b3dc7b5f218a135cd29562952d2ed6c2bf5dfd8b2d2054d44b1541b483009"
+  },
+  "controlSoZA0Z.txt": {
+    "bytes": 1501,
+    "sha256": "5c516e0cfdf255adbc6b7c01c95ca59c4f68a029fce9019d3b38eb58de25859d"
+  },
+  "controlVoiceVisualizerA00.txt": {
+    "bytes": 2095,
+    "sha256": "14028e18e34198b8d736d57f611bfca04c10fe3484cf3c47a558b8315abd3257"
+  },
+  "controlVoiceVisualizeronInitializeAccessibilityNodeInfo.txt": {
+    "bytes": 1577,
+    "sha256": "06a17964da6c58eb46a572fdf093df23b4c5591a9ab6773489fa43fc433aae08"
+  },
+  "controlVoiceVisualizeronTouchEvent.txt": {
+    "bytes": 3936,
+    "sha256": "c9a77a38212b36e0ec655e20eaab8feeed9403cd763366f22878ef6b11302700"
+  },
+  "controlVoiceVisualizerperformAccessibilityAction.txt": {
+    "bytes": 3718,
+    "sha256": "1f0043a047430c081b6b77f1065b1cea45af3a4c505e5f5d1f742ba7296f3154"
+  },
+  "controlVoiceVisualizersetOnVoiceVisualizerChangeListener.txt": {
+    "bytes": 730,
+    "sha256": "637c6fe2071d5625eea04eceeae04fd675d40fff8ce13b9d12914838e9397011"
+  },
+  "inventory.json": {
+    "bytes": 2741,
+    "sha256": "362fcbfe5a062331bf8c4ee4c0eb6b616ee57b7a34d020c1a8b631aa9740a13a"
+  },
+  "manifest.json": {
+    "bytes": 1000,
+    "sha256": "af9eafff8b7060c2d4513d4adb98ec0d35c98c8b86dcf2b4ab47a31ae8fd25ef"
+  },
+  "targets.json": {
+    "bytes": 4980,
+    "sha256": "9ed8e5167f5d2fb1278b3bcdb0d9022955a818714276db92eeaa7879db43c433"
+  },
+  "tokens.json": {
+    "bytes": 23020,
+    "sha256": "eb23b56ce46354e68e6c09f38d69e568e8c3a7c012bc02450e15454531cb002a"
+  }
+}

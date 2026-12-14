@@ -1,0 +1,22 @@
+# APK-derived structural disassembly: Lcom/whatsapp/media/conversation/waveforms/VoiceVisualizer;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method onInitializeAccessibilityNodeInfo(VL) flags=0x1 registers=3
+  # full signature: Lcom/whatsapp/media/conversation/waveforms/VoiceVisualizer;->onInitializeAccessibilityNodeInfo(Landroid/view/accessibility/AccessibilityNodeInfo;)V
+  0000..0006 op=6f invoke-super {v1, v2}, Landroid/view/View;->onInitializeAccessibilityNodeInfo(Landroid/view/accessibility/AccessibilityNodeInfo;)V
+  0006..000c op=6e invoke-virtual {v1}, Landroid/view/View;->isEnabled()Z
+  000c..000e op=0a move-result v0
+  000e..0012 op=38 if-eqz v0, +0x15
+  0012..0016 op=1c const-class v0, Landroid/widget/SeekBar;
+  0016..001c op=6e invoke-virtual {v0}, Ljava/lang/Class;->getName()Ljava/lang/String;
+  001c..001e op=0c move-result-object v0
+  001e..0024 op=6e invoke-virtual {v2, v0}, Landroid/view/accessibility/AccessibilityNodeInfo;->setClassName(Ljava/lang/CharSequence;)V
+  0024..0028 op=13 const/16 v0, #0x1000
+  0028..002e op=6e invoke-virtual {v2, v0}, Landroid/view/accessibility/AccessibilityNodeInfo;->addAction(I)V
+  002e..0032 op=13 const/16 v0, #0x2000
+  0032..0038 op=6e invoke-virtual {v2, v0}, Landroid/view/accessibility/AccessibilityNodeInfo;->addAction(I)V
+  0038..003a op=0e return-void
+  # exception table: 0 try range(s)
+.end method

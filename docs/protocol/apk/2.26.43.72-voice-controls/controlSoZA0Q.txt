@@ -1,0 +1,24 @@
+# APK-derived structural disassembly: LX/SoZ;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A0Q(VL) flags=0x19 registers=6
+  # full signature: LX/SoZ;->A0Q(LX/SoZ;)V
+  0000..0004 op=54 iget-object v4, v5, LX/SoZ;->A0j:LX/K0t;
+  0004..0008 op=53 iget-wide v2, v4, LX/K0t;->A03:J
+  0008..000c op=16 const-wide/16 v0, #0x1
+  000c..000e op=bb add-long/2addr v2, v0
+  000e..0012 op=5a iput-wide v2, v4, LX/K0t;->A03:J
+  0012..0016 op=54 iget-object v0, v5, LX/SoZ;->A0D:LX/SZ8;
+  0016..001a op=38 if-eqz v0, +0x10
+  001a..001e op=54 iget-object v1, v5, LX/SoZ;->A0W:Landroid/os/Handler;
+  001e..0022 op=54 iget-object v0, v5, LX/SoZ;->A0w:Ljava/lang/Runnable;
+  0022..0028 op=6e invoke-virtual {v1, v0}, Landroid/os/Handler;->removeCallbacks(Ljava/lang/Runnable;)V
+  0028..002e op=71 invoke-static {v5}, LX/SoZ;->A0D(LX/SoZ;)LX/RUK;
+  002e..0030 op=0c move-result-object v1
+  0030..0032 op=12 const/4 v0, #0xff (-1)
+  0032..0036 op=59 iput v0, v1, LX/RUK;->A04:I
+  0036..0038 op=0e return-void
+  # exception table: 0 try range(s)
+.end method

@@ -1,0 +1,40 @@
+# APK-derived structural disassembly: Lcom/whatsapp/media/conversation/waveforms/VoiceVisualizer;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A00(FL) flags=0x2 registers=6
+  # full signature: Lcom/whatsapp/media/conversation/waveforms/VoiceVisualizer;->A00(Landroid/view/MotionEvent;)F
+  0000..0004 op=62 sget-object v1, Lcom/whatsapp/media/conversation/waveforms/VoiceVisualizer;->A0M:[I
+  0004..000a op=6e invoke-virtual {v4, v1}, Landroid/view/View;->getLocationInWindow([I)V
+  000a..000c op=12 const/4 v0, #0x0
+  000c..0010 op=44 aget v1, v1, v0
+  0010..0016 op=6e invoke-virtual {v5}, Landroid/view/MotionEvent;->getRawX()F
+  0016..0018 op=0a move-result v3
+  0018..001e op=6e invoke-virtual {v4}, Landroid/view/View;->getPaddingLeft()I
+  001e..0020 op=0a move-result v0
+  0020..0022 op=b0 add-int/2addr v1, v0
+  0022..0024 op=82 int-to-float v0, v1
+  0024..0026 op=c7 ?? v3, v0
+  0026..002c op=6e invoke-virtual {v4}, Landroid/view/View;->getWidth()I
+  002c..002e op=0a move-result v2
+  002e..0034 op=6e invoke-virtual {v4}, Landroid/view/View;->getPaddingRight()I
+  0034..0036 op=0a move-result v1
+  0036..003c op=6e invoke-virtual {v4}, Landroid/view/View;->getPaddingLeft()I
+  003c..003e op=0a move-result v0
+  003e..0040 op=b0 add-int/2addr v1, v0
+  0040..0042 op=b1 sub-int/2addr v2, v1
+  0042..0044 op=82 int-to-float v1, v2
+  0044..004a op=6e invoke-virtual {v4}, Landroid/view/View;->getScaleX()F
+  004a..004c op=0a move-result v0
+  004c..004e op=c8 mul-float/2addr v1, v0
+  004e..0050 op=c9 ?? v3, v1
+  0050..0054 op=15 const/high16 v0, #0x3f800000
+  0054..005a op=71 invoke-static {v3, v0}, Ljava/lang/Math;->min(FF)F
+  005a..005c op=0a move-result v1
+  005c..005e op=12 const/4 v0, #0x0
+  005e..0064 op=71 invoke-static {v1, v0}, Ljava/lang/Math;->max(FF)F
+  0064..0066 op=0a move-result v0
+  0066..0068 op=0f return v0
+  # exception table: 0 try range(s)
+.end method

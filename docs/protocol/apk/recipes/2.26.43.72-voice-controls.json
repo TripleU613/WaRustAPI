@@ -1,0 +1,116 @@
+{
+  "apk_sha256": "887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e",
+  "include_exception_tables": true,
+  "include_register_flow": true,
+  "include_method_signatures": true,
+  "targets": {
+    "controlVoiceVisualizeronTouchEvent": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/voice_segments/controls.rs"
+      ],
+      "anchors": [],
+      "method": "onTouchEvent",
+      "class": "Lcom/whatsapp/media/conversation/waveforms/VoiceVisualizer;",
+      "method_shorty": "ZL"
+    },
+    "controlVoiceVisualizerA00": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/voice_segments/controls.rs"
+      ],
+      "anchors": [],
+      "method": "A00",
+      "class": "Lcom/whatsapp/media/conversation/waveforms/VoiceVisualizer;",
+      "method_shorty": "FL"
+    },
+    "controlVoiceVisualizeronInitializeAccessibilityNodeInfo": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/voice_segments/controls.rs"
+      ],
+      "anchors": [],
+      "method": "onInitializeAccessibilityNodeInfo",
+      "class": "Lcom/whatsapp/media/conversation/waveforms/VoiceVisualizer;",
+      "method_shorty": "VL"
+    },
+    "controlVoiceVisualizerperformAccessibilityAction": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/voice_segments/controls.rs"
+      ],
+      "anchors": [],
+      "method": "performAccessibilityAction",
+      "class": "Lcom/whatsapp/media/conversation/waveforms/VoiceVisualizer;",
+      "method_shorty": "ZIL"
+    },
+    "controlVoiceVisualizersetOnVoiceVisualizerChangeListener": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/voice_segments/controls.rs"
+      ],
+      "anchors": [],
+      "method": "setOnVoiceVisualizerChangeListener",
+      "class": "Lcom/whatsapp/media/conversation/waveforms/VoiceVisualizer;",
+      "method_shorty": "VL"
+    },
+    "control3q1A01": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/voice_segments/controls.rs"
+      ],
+      "anchors": [],
+      "method": "A01",
+      "class": "LX/3q1;",
+      "method_shorty": "FFF"
+    },
+    "controlSoZA0Q": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/voice_segments/controls.rs"
+      ],
+      "anchors": [],
+      "method": "A0Q",
+      "class": "LX/SoZ;",
+      "method_shorty": "VL"
+    },
+    "controlSoZA0R": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/voice_segments/controls.rs"
+      ],
+      "anchors": [],
+      "method": "A0R",
+      "class": "LX/SoZ;",
+      "method_shorty": "VL"
+    },
+    "controlSoZA0Z": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/voice_segments/controls.rs"
+      ],
+      "anchors": [],
+      "method": "A0Z",
+      "class": "LX/SoZ;",
+      "method_shorty": "VLIZ"
+    },
+    "control0FcA0W": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/voice_segments/controls.rs"
+      ],
+      "anchors": [],
+      "method": "A0W",
+      "class": "LX/0Fc;",
+      "method_shorty": "L"
+    },
+    "control0PRinit": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/voice_segments/controls.rs"
+      ],
+      "anchors": [],
+      "method": "<init>",
+      "class": "LX/0PR;",
+      "method_shorty": "VLLZZ"
+    },
+    "control1Wtget": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/voice_segments/controls.rs"
+      ],
+      "anchors": [],
+      "method": "get",
+      "class": "LX/1Wt;",
+      "method_shorty": "L"
+    }
+  }
+}

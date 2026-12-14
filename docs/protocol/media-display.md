@@ -381,3 +381,32 @@ remeasurement, sample signs, clipping, invalid progress and minimum height.
 
 **Inferred.** Shared outer bounds approximate the player layout. **Unknown.**
 Resource colors, device rasterization and live recording animation are unverified.
+
+## Waveform input
+
+**Confirmed, Android 2.26.43.72.** The [retained input methods](apk/2.26.43.72-voice-controls/)
+show VoiceVisualizer.A00 subtracting the window origin and left padding from
+raw x. The denominator is padded width multiplied by scaleX. The fraction
+is clamped to [0,1]. onTouchEvent delegates without a listener. With a
+listener, down records the anchor and movement by at least 0.015 starts a
+drag (0054..0074). Only subsequent moves issue an integer target by
+multiplying player duration converted to float by the fraction. Up and
+cancel both return false and finish an active drag without resampling.
+SoZ.A0Q clears a pending seek, A0Z stages the target and A0R applies it
+if present. A threshold crossing alone therefore changes the display but
+can finish with no target.
+
+**Confirmed.** onInitializeAccessibilityNodeInfo advertises SeekBar scroll
+actions when enabled. performAccessibilityAction consumes 0x1000 and 0x2000
+even without a listener. With one, it moves by ±0.05, clamps, begins,
+targets, finishes and announces. 0Fc.A0W clones the formatter from 0PR.A04,
+whose constructor selects 1Wt.get case 21, NumberFormat.getPercentInstance.
+
+**Observed offline.** StoredVoice::motion and accessibility produce ordered
+callbacks. current_frame uses the visual position until frame synchronizes
+from the player. The caller formats the announcement fraction for the locale.
+Tests cover delay, threshold equality, scaled coordinates, no listener,
+release, cancellation, limits and redraw. **Unknown.** Platform event routing,
+localized speech and actual player timing have no device verification here.
+An independent Java arithmetic comparison matched 5,000 synthetic motion
+and accessibility sequences, including mirrored horizontal scale and signed zero.
