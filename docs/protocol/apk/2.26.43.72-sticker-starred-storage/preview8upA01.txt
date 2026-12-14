@@ -1,0 +1,99 @@
+# APK-derived structural disassembly: LX/8up;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A01(LL) flags=0x12 registers=7
+  # full signature: LX/8up;->A01(LX/AHF;)Ljava/lang/String;
+  0000..0004 op=54 iget-object v3, v6, LX/AHF;->A0I:Ljava/lang/String;
+  0004..0006 op=12 const/4 v2, #0x0
+  0006..000a op=39 if-nez v3, +0x8
+  000a..000e op=1a const-string v0, "RecentStickers/setRecentStickerFilePath/sticker param has null file hash"
+  000e..0014 op=71 invoke-static {v0}, Lcom/whatsapp/infra/logging/Log;->e(Ljava/lang/String;)V
+  0014..0016 op=11 return-object v2
+  0016..001a op=54 iget-object v1, v5, LX/8up;->A04:LX/0ge;
+  001a..001e op=54 iget-object v0, v6, LX/AHF;->A0H:Ljava/lang/String;
+  001e..0024 op=6e invoke-virtual {v1, v3, v0}, LX/0ge;->A05(Ljava/lang/String;Ljava/lang/String;)Ljava/io/File;
+  0024..0026 op=0c move-result-object v4
+  0026..002c op=6e invoke-virtual {v4}, Ljava/io/File;->exists()Z
+  002c..002e op=0a move-result v0
+  002e..0032 op=39 if-nez v0, +0x2e
+  0032..0036 op=54 iget-object v1, v5, LX/8up;->A0D:LX/08Y;
+  0036..003a op=62 sget-object v0, LX/9k7;->A03:LX/00f;
+  003a..0040 op=71 invoke-static {v1, v0}, LX/00E;->A0F(LX/00E;LX/00f;)Z
+  0040..0042 op=0a move-result v0
+  0042..0046 op=38 if-eqz v0, +0x24
+  0046..004a op=54 iget-object v0, v6, LX/AHF;->A0E:Ljava/lang/String;
+  004a..004e op=38 if-eqz v0, +0x9
+  004e..0054 op=71 invoke-static {v0}, LX/8t1;->A1D(Ljava/lang/String;)Ljava/io/File;
+  0054..0056 op=0c move-result-object v0
+  0056..005c op=71 invoke-static {v0, v4, v2}, LX/8uD;->A00(Ljava/io/File;Ljava/io/File;Ljava/lang/String;)Z
+  005c..0062 op=6e invoke-virtual {v4}, Ljava/io/File;->exists()Z
+  0062..0064 op=0a move-result v0
+  0064..0068 op=39 if-nez v0, +0x67
+  0068..006c op=54 iget-object v0, v5, LX/8up;->A00:LX/05a;
+  006c..0072 op=71 invoke-static {v0}, LX/05a;->A03(LX/05a;)Ljava/lang/Object;
+  0072..0074 op=0c move-result-object v1
+  0074..0078 op=1f check-cast v1, LX/9uz;
+  0078..007c op=54 iget-object v0, v6, LX/AHF;->A0H:Ljava/lang/String;
+  007c..0082 op=6e invoke-virtual {v1, v3, v0}, LX/9uz;->A00(Ljava/lang/String;Ljava/lang/String;)Ljava/io/File;
+  0082..0084 op=0c move-result-object v0
+  0084..0088 op=39 if-nez v0, +0x57
+  0088..008a op=11 return-object v2
+  008a..008e op=54 iget-object v0, v6, LX/AHF;->A0E:Ljava/lang/String;
+  008e..0092 op=38 if-eqz v0, +0x52
+  0092..0098 op=71 invoke-static {v0}, LX/8t1;->A1D(Ljava/lang/String;)Ljava/io/File;
+  0098..009a op=0c move-result-object v2
+  009a..00a0 op=6e invoke-virtual {v2}, Ljava/io/File;->getAbsolutePath()Ljava/lang/String;
+  00a0..00a2 op=0c move-result-object v1
+  00a2..00a8 op=6e invoke-virtual {v4}, Ljava/io/File;->getAbsolutePath()Ljava/lang/String;
+  00a8..00aa op=0c move-result-object v0
+  00aa..00b0 op=71 invoke-static {v1, v0}, LX/00l;->areEqual(Ljava/lang/Object;Ljava/lang/Object;)Z
+  00b0..00b2 op=0a move-result v0
+  00b2..00b6 op=39 if-nez v0, +0x40
+  00b6..00bc op=6e invoke-virtual {v2}, Ljava/io/File;->exists()Z
+  00bc..00be op=0a move-result v0
+  00be..00c2 op=38 if-eqz v0, +0x3a
+  00c2..00c8 op=6e invoke-virtual {v4}, Ljava/io/File;->exists()Z
+  00c8..00ca op=0a move-result v0
+  00ca..00ce op=39 if-nez v0, +0x34
+  00ce..00d4 op=6e invoke-virtual {v2}, Ljava/io/File;->getAbsolutePath()Ljava/lang/String;
+  00d4..00da op=6e invoke-virtual {v4}, Ljava/io/File;->getAbsolutePath()Ljava/lang/String;
+  00da..00e0 op=6e invoke-virtual {v4}, Ljava/io/File;->delete()Z
+  00e0..00e6 op=6e invoke-virtual {v4}, Ljava/io/File;->createNewFile()Z
+  00e6..00ec op=71 invoke-static {v2}, LX/8t1;->A1E(Ljava/io/File;)Ljava/io/FileInputStream;
+  00ec..00ee op=0c move-result-object v3
+  00ee..00f4 op=71 invoke-static {v4}, LX/8t1;->A1F(Ljava/io/File;)Ljava/io/FileOutputStream;
+  00f4..00f6 op=0c move-result-object v2
+  00f6..00fc op=71 invoke-static {v3, v2}, LX/0Q4;->A00(Ljava/io/InputStream;Ljava/io/OutputStream;)I
+  00fc..0102 op=6e invoke-virtual {v2}, Ljava/io/OutputStream;->close()V
+  0102..0108 op=6e invoke-virtual {v3}, Ljava/io/InputStream;->close()V
+  0108..010a op=28 goto +0x15
+  010a..010c op=0d move-exception v1
+  010c..010e op=27 throw v1
+  010e..0110 op=0d move-exception v0
+  0110..0116 op=71 invoke-static {v2, v1}, LX/08N;->A00(Ljava/io/Closeable;Ljava/lang/Throwable;)V
+  0116..0118 op=27 throw v0
+  0118..011a op=0d move-exception v1
+  011a..011c op=27 throw v1
+  011c..011e op=0d move-exception v0
+  011e..0124 op=71 invoke-static {v3, v1}, LX/08N;->A00(Ljava/io/Closeable;Ljava/lang/Throwable;)V
+  0124..0126 op=27 throw v0
+  0126..0128 op=0d move-exception v1
+  0128..012c op=1a const-string v0, "StickerFactory/copyStickerFile failed to copy sticker file"
+  012c..0132 op=71 invoke-static {v0, v1}, Lcom/whatsapp/infra/logging/Log;->e(Ljava/lang/String;Ljava/lang/Throwable;)V
+  0132..0138 op=71 invoke-static {v6, v4}, LX/8t5;->A1B(LX/AHF;Ljava/io/File;)V
+  0138..013e op=6e invoke-virtual {v4}, Ljava/io/File;->getAbsolutePath()Ljava/lang/String;
+  013e..0140 op=0c move-result-object v0
+  0140..0142 op=11 return-object v0
+  # exception table: 9 try range(s)
+  # catch Ljava/lang/Exception; code_units 0067..0077 -> 0093
+  # catch <all> code_units 0077..007b -> 008c
+  # catch <all> code_units 007b..007e -> 0085
+  # catch <all> code_units 007e..0081 -> 008c
+  # catch Ljava/lang/Exception; code_units 0081..0085 -> 0093
+  # catch <all> code_units 0086..0087 -> 0087
+  # catch <all> code_units 0088..008c -> 008c
+  # catch <all> code_units 008d..008e -> 008e
+  # catch Ljava/lang/Exception; code_units 008f..0093 -> 0093
+.end method

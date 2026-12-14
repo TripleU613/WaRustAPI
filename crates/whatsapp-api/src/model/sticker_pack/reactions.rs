@@ -63,6 +63,41 @@ impl ReactionSticker<'_> {
     }
 }
 
+/// One row from the recent sticker list, in repository order.
+#[derive(Clone, Copy)]
+pub struct RecentReaction<'a> {
+    /// Resolved record, including any file path recovered locally.
+    pub sticker: ReactionSticker<'a>,
+    /// Recent table hash used only if AHF.A0I is absent.
+    pub stored_hash: Option<&'a str>,
+    /// AHF.A07 after the metadata read, independent of emoji count.
+    pub has_metadata: bool,
+}
+
+impl std::fmt::Debug for RecentReaction<'_> {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str("RecentReaction([redacted])")
+    }
+}
+
+/// One starred row before the SQL limit. Supply the resolved absolute path
+/// in sticker.file only when the first existence check succeeded.
+#[derive(Clone, Copy)]
+pub struct StarredReaction<'a> {
+    /// Local starred record. file_hash represents plaintext_hash.
+    pub sticker: ReactionSticker<'a>,
+    /// Stored timestamp. Equal timestamps retain the supplied row order.
+    pub timestamp: i64,
+    /// Result of the second file existence check after metadata loading.
+    pub still_present: bool,
+}
+
+impl std::fmt::Debug for StarredReaction<'_> {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str("StarredReaction([redacted])")
+    }
+}
+
 /// One installed row in database order, with already resolved local content.
 /// Include only enabled sources. Third-party packs are processed first.
 #[derive(Clone, Copy)]
@@ -144,6 +179,50 @@ impl<'a> ReactionGrid<'a> {
                 self.selected.push(item);
             }
         }
+    }
+
+    /// Start with recent and starred choices before adding installed packs.
+    /// Returns the source indices (ReactionSticker.index) of stale starred
+    /// entries in cleanup order. Does not read files or delete rows.
+    pub fn from_history(
+        capacity: usize,
+        recent_limit: usize,
+        recent: &[RecentReaction<'a>],
+        starred: &[StarredReaction<'a>],
+    ) -> (Self, Vec<usize>) {
+        let mut grid = Self::new(capacity);
+        // 8tK.A05/A06 cap the recent list before 8up.A0E(true) checks
+        // A07. AHF.A00 copies the shared metadata but omits A0J.
+        for row in recent.iter().take(recent_limit).filter(|r| r.has_metadata) {
+            let mut item = row.sticker;
+            item.file_hash = item.file_hash.or(row.stored_hash);
+            item.labels[1] = None;
+            grid.append(&[item]);
+        }
+
+        // A2A.A00 orders and limits before skipping null plaintext_hash.
+        // 9hY.A00 drops missing paths before 9ev.A00 checks existence again.
+        // A02 performs the cleanup pass even when recents filled the grid.
+        let mut stale = Vec::new();
+        if capacity == 0 {
+            return (grid, stale);
+        }
+        let mut rows: Vec<_> = starred.iter().collect();
+        rows.sort_by_key(|row| std::cmp::Reverse(row.timestamp));
+        for row in rows.into_iter().take(capacity) {
+            let mut item = row.sticker;
+            if item.file_hash.is_none() || item.file.is_none() {
+                continue;
+            }
+            if !row.still_present {
+                stale.push(item.index);
+                continue;
+            }
+            // 9hY.A00 starts a fresh record and never assigns AHF.A0J.
+            item.labels[1] = None;
+            grid.append(&[item]);
+        }
+        (grid, stale)
     }
 
     /// Apply enabled, uncached installed sources in Android order. The caller's
@@ -499,5 +578,104 @@ mod tests {
             assert_eq!(orders["a p"], 1);
             assert_eq!(orders["b"], 2);
         }
+    }
+    fn recent(index: usize, hash: &'static str) -> RecentReaction<'static> {
+        RecentReaction {
+            sticker: ReactionSticker {
+                index,
+                labels: [None, Some("discarded"), None, None],
+                ..Default::default()
+            },
+            stored_hash: Some(hash),
+            has_metadata: true,
+        }
+    }
+
+    fn star(index: usize, hash: &'static str, timestamp: i64) -> StarredReaction<'static> {
+        StarredReaction {
+            sticker: ReactionSticker {
+                file: Some(hash),
+                ..item(index, hash)
+            },
+            timestamp,
+            still_present: true,
+        }
+    }
+
+    #[test]
+    fn recent_limit_before_metadata_and_stars_after_recents() {
+        let mut missing = recent(1, "one");
+        missing.has_metadata = false;
+        let mut loaded = recent(2, "fallback");
+        loaded.sticker.file_hash = Some("two");
+        let (grid, stale) = ReactionGrid::from_history(
+            5,
+            3,
+            &[missing, loaded, recent(3, "three"), recent(4, "four")],
+            &[
+                star(5, "fallback", 1),
+                star(6, "two", 4),
+                star(7, "three", 3),
+                star(8, "eight", 2),
+            ],
+        );
+        assert_eq!(ids(&grid), [Some(2), Some(3), Some(8), Some(5), None]);
+        assert!(stale.is_empty());
+        assert_eq!(format!("{loaded:?}"), "RecentReaction([redacted])");
+    }
+
+    #[test]
+    fn sql_limit_precedes_null_hash_and_both_path_checks() {
+        let mut absent = star(1, "a", i64::MAX);
+        assert_eq!(format!("{absent:?}"), "StarredReaction([redacted])");
+        absent.sticker.file = None;
+        let mut stale = star(2, "b", 12);
+        stale.still_present = false;
+        let mut no_hash = star(3, "c", 15);
+        no_hash.sticker.file_hash = None;
+        let (grid, cleanup) = ReactionGrid::from_history(
+            4,
+            0,
+            &[],
+            &[
+                star(4, "d", i64::MIN),
+                stale,
+                no_hash,
+                star(5, "e", 1),
+                absent,
+            ],
+        );
+        assert_eq!(ids(&grid), [Some(5), None, None, None]);
+        assert_eq!(cleanup, [2]);
+    }
+
+    #[test]
+    fn stale_cleanup_runs_with_a_full_grid_in_stable_timestamp_order() {
+        let rows = [star(9, "a", 1), star(6, "b", 2), star(7, "c", 2)].map(|row| StarredReaction {
+            still_present: false,
+            ..row
+        });
+        let (grid, cleanup) =
+            ReactionGrid::from_history(2, 2, &[recent(1, "x"), recent(2, "y")], &rows);
+        assert_eq!(ids(&grid), [Some(1), Some(2)]);
+        assert_eq!(cleanup, [6, 7]);
+        let (empty, cleanup) = ReactionGrid::from_history(0, 0, &[], &rows);
+        assert!(ids(&empty).is_empty() && cleanup.is_empty());
+    }
+
+    #[test]
+    fn history_flows_into_installed_packs_and_discovery() {
+        let (mut grid, _) =
+            ReactionGrid::from_history(4, 1, &[recent(1, "one")], &[star(2, "two", 1)]);
+        grid.append_installed(
+            &[InstalledReactionPack::FirstParty {
+                id: "p",
+                avatar: false,
+                stickers: &[local(3, "third")],
+            }],
+            &mut Default::default(),
+        );
+        grid.discover(&[&[item(4, "four")]], 0);
+        assert_eq!(ids(&grid), [Some(1), Some(2), Some(3), Some(4)]);
     }
 }

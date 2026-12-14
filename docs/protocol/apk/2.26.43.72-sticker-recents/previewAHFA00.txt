@@ -1,0 +1,78 @@
+# APK-derived structural disassembly: LX/AHF;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A00(L) flags=0x11 registers=5
+  # full signature: LX/AHF;->A00()LX/AHF;
+  0000..0006 op=71 invoke-static {}, LX/8t6;->A0H()LX/AHF;
+  0006..0008 op=0c move-result-object v3
+  0008..000c op=54 iget-object v0, v4, LX/AHF;->A0I:Ljava/lang/String;
+  000c..0010 op=5b iput-object v0, v3, LX/AHF;->A0I:Ljava/lang/String;
+  0010..0014 op=54 iget-object v0, v4, LX/AHF;->A0L:Ljava/lang/String;
+  0014..0018 op=5b iput-object v0, v3, LX/AHF;->A0L:Ljava/lang/String;
+  0018..001c op=54 iget-object v0, v4, LX/AHF;->A0B:Ljava/lang/String;
+  001c..0020 op=5b iput-object v0, v3, LX/AHF;->A0B:Ljava/lang/String;
+  0020..0024 op=52 iget v0, v4, LX/AHF;->A00:I
+  0024..0028 op=59 iput v0, v3, LX/AHF;->A00:I
+  0028..002c op=52 iget v0, v4, LX/AHF;->A05:I
+  002c..0030 op=59 iput v0, v3, LX/AHF;->A05:I
+  0030..0034 op=52 iget v0, v4, LX/AHF;->A02:I
+  0034..0038 op=59 iput v0, v3, LX/AHF;->A02:I
+  0038..003c op=54 iget-object v0, v4, LX/AHF;->A07:LX/ABC;
+  003c..0040 op=5b iput-object v0, v3, LX/AHF;->A07:LX/ABC;
+  0040..0044 op=54 iget-object v0, v4, LX/AHF;->A0C:Ljava/lang/String;
+  0044..0048 op=5b iput-object v0, v3, LX/AHF;->A0C:Ljava/lang/String;
+  0048..004c op=55 iget-boolean v0, v4, LX/AHF;->A0S:Z
+  004c..0050 op=5c iput-boolean v0, v3, LX/AHF;->A0S:Z
+  0050..0054 op=54 iget-object v0, v4, LX/AHF;->A0F:Ljava/lang/String;
+  0054..0058 op=5b iput-object v0, v3, LX/AHF;->A0F:Ljava/lang/String;
+  0058..005c op=55 iget-boolean v0, v4, LX/AHF;->A0Q:Z
+  005c..0060 op=5c iput-boolean v0, v3, LX/AHF;->A0Q:Z
+  0060..0064 op=55 iget-boolean v0, v4, LX/AHF;->A0M:Z
+  0064..0068 op=5c iput-boolean v0, v3, LX/AHF;->A0M:Z
+  0068..006c op=52 iget v0, v4, LX/AHF;->A04:I
+  006c..0070 op=59 iput v0, v3, LX/AHF;->A04:I
+  0070..0076 op=6e invoke-virtual {v4}, LX/AHF;->A06()Z
+  0076..0078 op=0a move-result v0
+  0078..007c op=5c iput-boolean v0, v3, LX/AHF;->A0T:Z
+  007c..0080 op=54 iget-object v0, v4, LX/AHF;->A0A:Ljava/lang/String;
+  0080..0084 op=5b iput-object v0, v3, LX/AHF;->A0A:Ljava/lang/String;
+  0084..0088 op=54 iget-object v0, v4, LX/AHF;->A0D:Ljava/lang/String;
+  0088..008c op=5b iput-object v0, v3, LX/AHF;->A0D:Ljava/lang/String;
+  008c..0090 op=54 iget-object v0, v4, LX/AHF;->A0G:Ljava/lang/String;
+  0090..0094 op=5b iput-object v0, v3, LX/AHF;->A0G:Ljava/lang/String;
+  0094..0098 op=54 iget-object v0, v4, LX/AHF;->A0H:Ljava/lang/String;
+  0098..009c op=5b iput-object v0, v3, LX/AHF;->A0H:Ljava/lang/String;
+  009c..00a0 op=55 iget-boolean v0, v4, LX/AHF;->A0N:Z
+  00a0..00a4 op=5c iput-boolean v0, v3, LX/AHF;->A0N:Z
+  00a4..00a8 op=55 iget-boolean v0, v4, LX/AHF;->A0O:Z
+  00a8..00ac op=5c iput-boolean v0, v3, LX/AHF;->A0O:Z
+  00ac..00b0 op=55 iget-boolean v0, v4, LX/AHF;->A0P:Z
+  00b0..00b4 op=5c iput-boolean v0, v3, LX/AHF;->A0P:Z
+  00b4..00b8 op=54 iget-object v0, v4, LX/AHF;->A0V:[Ljava/lang/String;
+  00b8..00bc op=5b iput-object v0, v3, LX/AHF;->A0V:[Ljava/lang/String;
+  00bc..00c0 op=54 iget-object v0, v4, LX/AHF;->A09:Ljava/lang/String;
+  00c0..00c4 op=5b iput-object v0, v3, LX/AHF;->A09:Ljava/lang/String;
+  00c4..00c8 op=54 iget-object v0, v4, LX/AHF;->A06:LX/AGV;
+  00c8..00ce op=71 invoke-static {v0}, LX/2L9;->A1W(Ljava/lang/Object;)Z
+  00ce..00d0 op=0a move-result v0
+  00d0..00d2 op=12 const/4 v2, #0x3
+  00d2..00d6 op=38 if-eqz v0, +0x19
+  00d6..00da op=52 iget v1, v4, LX/AHF;->A01:I
+  00da..00dc op=12 const/4 v0, #0x1
+  00dc..00e0 op=32 if-eq v1, v0, +0x14
+  00e0..00e2 op=12 const/4 v0, #0x2
+  00e2..00e6 op=32 if-eq v1, v0, +0x11
+  00e6..00e8 op=12 const/4 v1, #0x3
+  00e8..00ec op=54 iget-object v0, v4, LX/AHF;->A0E:Ljava/lang/String;
+  00ec..00f0 op=38 if-eqz v0, +0xb
+  00f0..00f6 op=6e invoke-virtual {v3, v0, v1}, LX/AHF;->A03(Ljava/lang/String;I)V
+  00f6..00fa op=33 if-ne v1, v2, +0x6
+  00fa..00fe op=54 iget-object v0, v4, LX/AHF;->A06:LX/AGV;
+  00fe..0102 op=5b iput-object v0, v3, LX/AHF;->A06:LX/AGV;
+  0102..0104 op=11 return-object v3
+  0104..0108 op=52 iget v1, v4, LX/AHF;->A01:I
+  0108..010a op=28 goto -0x10
+  # exception table: 0 try range(s)
+.end method

@@ -1,3 +1,5 @@
+**Recent and starred reaction stickers (2026-12-13, offline).** [History selection](docs/protocol/sticker-packs.md#recent-and-starred-reaction-stickers) fills the grid before installed packs and discovery. It reports stale starred entries by local index. No files or database rows are changed. Handset behavior remains unverified.
+
 **Installed reaction pack order (2026-12-13, offline).** [Installed source selection](docs/protocol/sticker-packs.md#installed-reaction-pack-order) assigns missing ranks in a caller-owned table and prioritizes avatar packs within the first-party source. Database reads, provider access and handset presentation remain unverified.
 
 **Local reaction pack sources (2026-12-13, offline).** [Ordered pack selection](docs/protocol/sticker-packs.md#local-reaction-pack-sources) filters missing stickers, keeps the first record per Java hash in each source and applies the source limit before grid matching. Database reads and handset presentation remain unverified.

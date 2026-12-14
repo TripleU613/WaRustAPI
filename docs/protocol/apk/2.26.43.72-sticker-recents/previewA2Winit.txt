@@ -1,0 +1,36 @@
+# APK-derived structural disassembly: LX/A2W;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method <init>(VLLLLLLLLLLIIIIJZZZZ) flags=0x10001 registers=23
+  # full signature: LX/A2W;-><init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;IIIIJZZZZ)V
+  0000..0006 op=70 invoke-direct {v2}, Ljava/lang/Object;-><init>()V
+  0006..000a op=5b iput-object v3, v2, LX/A2W;->A0D:Ljava/lang/String;
+  000a..000e op=5b iput-object v4, v2, LX/A2W;->A01:Ljava/lang/String;
+  000e..0012 op=05 move-wide/from16 v0, v17
+  0012..0016 op=5a iput-wide v0, v2, LX/A2W;->A08:J
+  0016..001a op=5b iput-object v5, v2, LX/A2W;->A0G:Ljava/lang/String;
+  001a..001e op=5b iput-object v6, v2, LX/A2W;->A0C:Ljava/lang/String;
+  001e..0022 op=5b iput-object v7, v2, LX/A2W;->A0A:Ljava/lang/String;
+  0022..0026 op=5b iput-object v8, v2, LX/A2W;->A0F:Ljava/lang/String;
+  0026..002a op=5b iput-object v9, v2, LX/A2W;->A0E:Ljava/lang/String;
+  002a..002e op=59 iput v13, v2, LX/A2W;->A04:I
+  002e..0032 op=59 iput v14, v2, LX/A2W;->A07:I
+  0032..0036 op=59 iput v15, v2, LX/A2W;->A05:I
+  0036..003a op=5b iput-object v10, v2, LX/A2W;->A0B:Ljava/lang/String;
+  003a..003e op=02 move/from16 v0, v19
+  003e..0042 op=5c iput-boolean v0, v2, LX/A2W;->A0I:Z
+  0042..0046 op=02 move/from16 v0, v20
+  0046..004a op=5c iput-boolean v0, v2, LX/A2W;->A02:Z
+  004a..004e op=5b iput-object v11, v2, LX/A2W;->A00:Ljava/lang/String;
+  004e..0052 op=02 move/from16 v0, v21
+  0052..0056 op=5c iput-boolean v0, v2, LX/A2W;->A0H:Z
+  0056..005a op=02 move/from16 v0, v22
+  005a..005e op=5c iput-boolean v0, v2, LX/A2W;->A03:Z
+  005e..0062 op=5b iput-object v12, v2, LX/A2W;->A09:Ljava/lang/String;
+  0062..0066 op=02 move/from16 v0, v16
+  0066..006a op=59 iput v0, v2, LX/A2W;->A06:I
+  006a..006c op=0e return-void
+  # exception table: 0 try range(s)
+.end method

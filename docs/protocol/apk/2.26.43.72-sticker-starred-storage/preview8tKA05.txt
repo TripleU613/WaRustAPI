@@ -1,0 +1,24 @@
+# APK-derived structural disassembly: LX/8tK;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A05(L) flags=0x11 registers=3
+  # full signature: LX/8tK;->A05()Ljava/util/ArrayList;
+  0000..0002 op=1d monitor-enter
+  0002..0006 op=52 iget v1, v2, LX/8tK;->A00:I
+  0006..000a op=54 iget-object v0, v2, LX/8tK;->A03:LX/00p;
+  000a..0010 op=71 invoke-static {v0}, LX/8t5;->A0F(LX/00p;)I
+  0010..0012 op=0a move-result v0
+  0012..0018 op=71 invoke-static {v1, v0}, Ljava/lang/Math;->min(II)I
+  0018..001a op=0a move-result v0
+  001a..0020 op=6e invoke-virtual {v2, v0}, LX/8tK;->A06(I)Ljava/util/ArrayList;
+  0020..0022 op=0c move-result-object v0
+  0022..0024 op=1e monitor-exit
+  0024..0026 op=11 return-object v0
+  0026..0028 op=0d move-exception v0
+  0028..002a op=1e monitor-exit
+  002a..002c op=27 throw v0
+  # exception table: 1 try range(s)
+  # catch <all> code_units 0001..0011 -> 0013
+.end method

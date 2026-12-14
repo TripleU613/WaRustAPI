@@ -342,3 +342,15 @@ At 027c–02aa and 035c–038a [3q0.A1b](apk/2.26.43.72-status-sticker-sources/p
 **Inferred mapping.** ReactionGrid::append_installed takes enabled rows in source order and a shared map of all ranks. An empty successful aggregate is modeled as zero. Unavailable provider contents are absent, duplicate unhydrated rows contribute no stickers and the second list is untouched if the first fills the grid. Rust orders signed ranks directly to keep comparison transitive if Android subtraction would overflow.
 
 **Unknown.** Actual database values, cache hits, provider reads, storage failures, metadata hydration and handset presentation remain unverified. The caller owns persistence.
+
+### Recent and starred reaction stickers
+
+**Confirmed in Android 2.26.43.72.** [StickerReactionRepository.A02](apk/2.26.43.72-status-sticker-grid/previewReactionA02.txt) at 0078–016c takes recent stickers first. [8tK.A05](apk/2.26.43.72-sticker-starred-storage/preview8tKA05.txt) and [A06](apk/2.26.43.72-sticker-recents/preview8tKA06.txt) take the configured prefix in repository order. [8up.A0E(true)](apk/2.26.43.72-sticker-starred/preview8upA0E.txt) fills an absent AHF.A0I from 9w4.A02, attempts path and metadata resolution, then requires AHF.A07 before copying. [AHF.A00](apk/2.26.43.72-sticker-recents/previewAHFA00.txt) copies the metadata reference and omits A0J.
+
+**Confirmed in Android 2.26.43.72.** [A2A.A00](apk/2.26.43.72-sticker-starred/previewA2AA00.txt) orders starred_stickers by descending timestamp and limits to the full grid size. Only then does the loop skip a null plaintext_hash (v22, v24 at 012c–0144). [9hY.A00](apk/2.26.43.72-sticker-starred-merge/preview9hYA00.txt) returns null if the resolved file is absent. Otherwise it creates a fresh record, sets the [absolute path](apk/2.26.43.72-sticker-history-copy/preview8t2A1S.txt), leaves A0J unset and loads metadata.
+
+[9ev.A00](apk/2.26.43.72-sticker-starred/preview9evA00.txt) rechecks [file existence](apk/2.26.43.72-sticker-starred-merge/preview8t4A1a.txt). A02 passes stale hashes to [ABI.A04](apk/2.26.43.72-sticker-starred/previewABIA04.txt), which calls [A2A.A02](apk/2.26.43.72-sticker-starred-storage/previewA2AA02.txt) to remove by plaintext_hash. [2LC.A1A](apk/2.26.43.72-sticker-starred/preview2LCA1A.txt) and [07Z.A1M](apk/2.26.43.72-sticker-starred-merge/preview07ZA1M.txt) subtract stale records before A01 merges survivors after recents. The first capacity check follows cleanup.
+
+**Inferred mapping.** ReactionGrid::from_history returns the grid and stale ReactionSticker.index values. Supply resolved recent metadata and paths, an absent starred file for a failed initial lookup, and still_present for the recheck. Call append_installed and discover on the returned grid. No local data is deleted.
+
+**Unknown.** Equal timestamps have no SQL tie breaker. Rust preserves supplied order. Runtime limits, file recovery, database effects and handset presentation remain unverified.

@@ -1,0 +1,28 @@
+# APK-derived structural disassembly: LX/A2A;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A02(VL) flags=0x11 registers=8
+  # full signature: LX/A2A;->A02(Ljava/lang/String;)V
+  0000..0004 op=54 iget-object v0, v6, LX/A2A;->A00:LX/05a;
+  0004..000a op=71 invoke-static {v0}, LX/8t6;->A0F(LX/05a;)LX/0aq;
+  000a..000c op=0c move-result-object v5
+  000c..0010 op=1a const-string v4, "plaintext_hash = ?"
+  0010..0016 op=71 invoke-static {v7}, LX/6of;->A1b(Ljava/lang/Object;)[Ljava/lang/String;
+  0016..0018 op=0c move-result-object v3
+  0018..001c op=54 iget-object v2, v5, LX/0aq;->A02:LX/0KU;
+  001c..0020 op=1a const-string v1, "starred_stickers"
+  0020..0024 op=1a const-string v0, "removeStarredStickerHash/DELETE_STARRED_STICKER"
+  0024..002a op=6e invoke-virtual {v2, v1, v4, v0, v3}, LX/0KU;->A04(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;)I
+  002a..0030 op=6e invoke-virtual {v5}, LX/0aq;->close()V
+  0030..0032 op=0e return-void
+  0032..0034 op=0d move-exception v1
+  0034..0036 op=27 throw v1
+  0036..0038 op=0d move-exception v0
+  0038..003e op=71 invoke-static {v5, v1}, LX/08N;->A00(Ljava/io/Closeable;Ljava/lang/Throwable;)V
+  003e..0040 op=27 throw v0
+  # exception table: 2 try range(s)
+  # catch <all> code_units 0006..0015 -> 0019
+  # catch <all> code_units 001a..001b -> 001b
+.end method

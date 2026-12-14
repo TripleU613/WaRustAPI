@@ -1,0 +1,28 @@
+# APK-derived structural disassembly: LX/9ev;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A00(LL) flags=0x19 registers=6
+  # full signature: LX/9ev;->A00(Ljava/util/List;)Ljava/util/ArrayList;
+  0000..0006 op=71 invoke-static {}, LX/1Xl;->A18()Ljava/util/ArrayList;
+  0006..0008 op=0c move-result-object v4
+  0008..000e op=72 invoke-interface {v5}, Ljava/util/List;->iterator()Ljava/util/Iterator;
+  000e..0010 op=0c move-result-object v3
+  0010..0016 op=72 invoke-interface {v3}, Ljava/util/Iterator;->hasNext()Z
+  0016..0018 op=0a move-result v0
+  0018..001c op=38 if-eqz v0, +0x18
+  001c..0022 op=71 invoke-static {v3}, LX/8t1;->A0p(Ljava/util/Iterator;)LX/AHF;
+  0022..0024 op=0c move-result-object v2
+  0024..0028 op=54 iget-object v1, v2, LX/AHF;->A0E:Ljava/lang/String;
+  0028..002c op=54 iget-object v0, v2, LX/AHF;->A0I:Ljava/lang/String;
+  002c..0030 op=38 if-eqz v1, +0xa
+  0030..0034 op=38 if-eqz v0, +0x8
+  0034..003a op=71 invoke-static {v1}, LX/8t4;->A1a(Ljava/lang/String;)Z
+  003a..003c op=0a move-result v0
+  003c..0040 op=39 if-nez v0, -0x16
+  0040..0046 op=6e invoke-virtual {v4, v2}, Ljava/util/AbstractCollection;->add(Ljava/lang/Object;)Z
+  0046..0048 op=28 goto -0x1b
+  0048..004a op=11 return-object v4
+  # exception table: 0 try range(s)
+.end method

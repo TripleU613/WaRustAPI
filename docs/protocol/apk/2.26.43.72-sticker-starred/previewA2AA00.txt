@@ -1,0 +1,154 @@
+# APK-derived structural disassembly: LX/A2A;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A00(LI) flags=0x11 registers=46
+  # full signature: LX/A2A;->A00(I)Ljava/util/ArrayList;
+  0000..0006 op=71 invoke-static {}, LX/1Xl;->A18()Ljava/util/ArrayList;
+  0006..0008 op=0c move-result-object v2
+  0008..000c op=1a const-string v5, "SELECT plaintext_hash, hash_of_image_part, timestamp, url, enc_hash, direct_path, mimetype, media_key, file_size, width, height, emojis, is_first_party, is_avatar, avatar_template_id, is_fun_sticker, is_lottie, accessibility_text, premium FROM starred_stickers ORDER BY timestamp DESC LIMIT ?"
+  000c..0012 op=77 invoke-static/range {v45..v45}, Ljava/lang/String;->valueOf(I)Ljava/lang/String;
+  0012..0014 op=0c move-result-object v0
+  0014..001a op=71 invoke-static {v0}, LX/1Xl;->A1b(Ljava/lang/Object;)[Ljava/lang/String;
+  001a..001c op=0c move-result-object v4
+  001c..0020 op=08 move-object/from16 v0, v44
+  0020..0024 op=54 iget-object v0, v0, LX/A2A;->A00:LX/05a;
+  0024..002a op=71 invoke-static {v0}, LX/8t6;->A0G(LX/05a;)LX/0aq;
+  002a..002c op=0c move-result-object v1
+  002c..0030 op=54 iget-object v3, v1, LX/0aq;->A02:LX/0KU;
+  0030..0034 op=1a const-string v0, "getStarredStickersData/QUERY_RECENT_STARRED_STICKERS"
+  0034..003a op=6e invoke-virtual {v3, v5, v0, v4}, LX/0KU;->A0A(Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;)Landroid/database/Cursor;
+  003a..003c op=0c move-result-object v0
+  003c..0040 op=1a const-string v3, "plaintext_hash"
+  0040..0046 op=72 invoke-interface {v0, v3}, Landroid/database/Cursor;->getColumnIndexOrThrow(Ljava/lang/String;)I
+  0046..0048 op=0a move-result v22
+  0048..004c op=1a const-string v3, "hash_of_image_part"
+  004c..0052 op=72 invoke-interface {v0, v3}, Landroid/database/Cursor;->getColumnIndexOrThrow(Ljava/lang/String;)I
+  0052..0054 op=0a move-result v21
+  0054..0058 op=1a const-string v3, "timestamp"
+  0058..005e op=72 invoke-interface {v0, v3}, Landroid/database/Cursor;->getColumnIndexOrThrow(Ljava/lang/String;)I
+  005e..0060 op=0a move-result v20
+  0060..0064 op=1a const-string v3, "url"
+  0064..006a op=72 invoke-interface {v0, v3}, Landroid/database/Cursor;->getColumnIndexOrThrow(Ljava/lang/String;)I
+  006a..006c op=0a move-result v19
+  006c..0070 op=1a const-string v3, "enc_hash"
+  0070..0076 op=72 invoke-interface {v0, v3}, Landroid/database/Cursor;->getColumnIndexOrThrow(Ljava/lang/String;)I
+  0076..0078 op=0a move-result v18
+  0078..007c op=1a const-string v3, "direct_path"
+  007c..0082 op=72 invoke-interface {v0, v3}, Landroid/database/Cursor;->getColumnIndexOrThrow(Ljava/lang/String;)I
+  0082..0084 op=0a move-result v17
+  0084..0088 op=1a const-string v3, "mimetype"
+  0088..008e op=72 invoke-interface {v0, v3}, Landroid/database/Cursor;->getColumnIndexOrThrow(Ljava/lang/String;)I
+  008e..0090 op=0a move-result v16
+  0090..0094 op=1a const-string v3, "media_key"
+  0094..009a op=72 invoke-interface {v0, v3}, Landroid/database/Cursor;->getColumnIndexOrThrow(Ljava/lang/String;)I
+  009a..009c op=0a move-result v15
+  009c..00a0 op=1a const-string v3, "file_size"
+  00a0..00a6 op=72 invoke-interface {v0, v3}, Landroid/database/Cursor;->getColumnIndexOrThrow(Ljava/lang/String;)I
+  00a6..00a8 op=0a move-result v14
+  00a8..00ac op=1a const-string v3, "width"
+  00ac..00b2 op=72 invoke-interface {v0, v3}, Landroid/database/Cursor;->getColumnIndexOrThrow(Ljava/lang/String;)I
+  00b2..00b4 op=0a move-result v13
+  00b4..00b8 op=1a const-string v3, "height"
+  00b8..00be op=72 invoke-interface {v0, v3}, Landroid/database/Cursor;->getColumnIndexOrThrow(Ljava/lang/String;)I
+  00be..00c0 op=0a move-result v12
+  00c0..00c4 op=1a const-string v3, "emojis"
+  00c4..00ca op=72 invoke-interface {v0, v3}, Landroid/database/Cursor;->getColumnIndexOrThrow(Ljava/lang/String;)I
+  00ca..00cc op=0a move-result v11
+  00cc..00d0 op=1a const-string v3, "is_first_party"
+  00d0..00d6 op=72 invoke-interface {v0, v3}, Landroid/database/Cursor;->getColumnIndexOrThrow(Ljava/lang/String;)I
+  00d6..00d8 op=0a move-result v10
+  00d8..00dc op=1a const-string v3, "is_avatar"
+  00dc..00e2 op=72 invoke-interface {v0, v3}, Landroid/database/Cursor;->getColumnIndexOrThrow(Ljava/lang/String;)I
+  00e2..00e4 op=0a move-result v9
+  00e4..00e8 op=1a const-string v3, "avatar_template_id"
+  00e8..00ee op=72 invoke-interface {v0, v3}, Landroid/database/Cursor;->getColumnIndexOrThrow(Ljava/lang/String;)I
+  00ee..00f0 op=0a move-result v8
+  00f0..00f4 op=1a const-string v3, "is_fun_sticker"
+  00f4..00fa op=72 invoke-interface {v0, v3}, Landroid/database/Cursor;->getColumnIndexOrThrow(Ljava/lang/String;)I
+  00fa..00fc op=0a move-result v7
+  00fc..0100 op=1a const-string v3, "is_lottie"
+  0100..0106 op=72 invoke-interface {v0, v3}, Landroid/database/Cursor;->getColumnIndexOrThrow(Ljava/lang/String;)I
+  0106..0108 op=0a move-result v6
+  0108..010c op=1a const-string v3, "accessibility_text"
+  010c..0112 op=72 invoke-interface {v0, v3}, Landroid/database/Cursor;->getColumnIndexOrThrow(Ljava/lang/String;)I
+  0112..0114 op=0a move-result v5
+  0114..0118 op=1a const-string v3, "premium"
+  0118..011e op=72 invoke-interface {v0, v3}, Landroid/database/Cursor;->getColumnIndexOrThrow(Ljava/lang/String;)I
+  011e..0120 op=0a move-result v4
+  0120..0126 op=72 invoke-interface {v0}, Landroid/database/Cursor;->moveToNext()Z
+  0126..0128 op=0a move-result v3
+  0128..012c op=38 if-eqz v3, +0x69
+  012c..0130 op=02 move/from16 v3, v22
+  0130..0136 op=72 invoke-interface {v0, v3}, Landroid/database/Cursor;->getString(I)Ljava/lang/String;
+  0136..0138 op=0c move-result-object v24
+  0138..013c op=02 move/from16 v3, v17
+  013c..0142 op=72 invoke-interface {v0, v3}, Landroid/database/Cursor;->getString(I)Ljava/lang/String;
+  0142..0144 op=0c move-result-object v28
+  0144..0148 op=38 if-eqz v24, -0x12
+  0148..014c op=02 move/from16 v3, v21
+  014c..0152 op=72 invoke-interface {v0, v3}, Landroid/database/Cursor;->getString(I)Ljava/lang/String;
+  0152..0154 op=0c move-result-object v25
+  0154..0158 op=02 move/from16 v3, v20
+  0158..015e op=72 invoke-interface {v0, v3}, Landroid/database/Cursor;->getLong(I)J
+  015e..0160 op=0b move-result-wide v38
+  0160..0164 op=02 move/from16 v3, v19
+  0164..016a op=72 invoke-interface {v0, v3}, Landroid/database/Cursor;->getString(I)Ljava/lang/String;
+  016a..016c op=0c move-result-object v26
+  016c..0170 op=02 move/from16 v3, v18
+  0170..0176 op=72 invoke-interface {v0, v3}, Landroid/database/Cursor;->getString(I)Ljava/lang/String;
+  0176..0178 op=0c move-result-object v27
+  0178..017c op=02 move/from16 v3, v16
+  017c..0182 op=72 invoke-interface {v0, v3}, Landroid/database/Cursor;->getString(I)Ljava/lang/String;
+  0182..0184 op=0c move-result-object v29
+  0184..018a op=72 invoke-interface {v0, v15}, Landroid/database/Cursor;->getString(I)Ljava/lang/String;
+  018a..018c op=0c move-result-object v30
+  018c..0192 op=72 invoke-interface {v0, v14}, Landroid/database/Cursor;->getInt(I)I
+  0192..0194 op=0a move-result v34
+  0194..019a op=72 invoke-interface {v0, v13}, Landroid/database/Cursor;->getInt(I)I
+  019a..019c op=0a move-result v35
+  019c..01a2 op=72 invoke-interface {v0, v12}, Landroid/database/Cursor;->getInt(I)I
+  01a2..01a4 op=0a move-result v36
+  01a4..01aa op=72 invoke-interface {v0, v11}, Landroid/database/Cursor;->getString(I)Ljava/lang/String;
+  01aa..01ac op=0c move-result-object v31
+  01ac..01b2 op=71 invoke-static {v0, v10}, LX/0MQ;->A06(Landroid/database/Cursor;I)Z
+  01b2..01b4 op=0a move-result v40
+  01b4..01ba op=71 invoke-static {v0, v9}, LX/0MQ;->A06(Landroid/database/Cursor;I)Z
+  01ba..01bc op=0a move-result v41
+  01bc..01c2 op=72 invoke-interface {v0, v8}, Landroid/database/Cursor;->getString(I)Ljava/lang/String;
+  01c2..01c4 op=0c move-result-object v32
+  01c4..01ca op=71 invoke-static {v0, v7}, LX/0MQ;->A06(Landroid/database/Cursor;I)Z
+  01ca..01cc op=0a move-result v42
+  01cc..01d2 op=71 invoke-static {v0, v6}, LX/0MQ;->A06(Landroid/database/Cursor;I)Z
+  01d2..01d4 op=0a move-result v43
+  01d4..01da op=72 invoke-interface {v0, v5}, Landroid/database/Cursor;->getString(I)Ljava/lang/String;
+  01da..01dc op=0c move-result-object v33
+  01dc..01e2 op=72 invoke-interface {v0, v4}, Landroid/database/Cursor;->getInt(I)I
+  01e2..01e4 op=0a move-result v37
+  01e4..01e8 op=22 new-instance v3, LX/A2W;
+  01e8..01ec op=08 move-object/from16 v23, v3
+  01ec..01f2 op=76 invoke-direct/range {v23..v43}, LX/A2W;-><init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;IIIIJZZZZ)V
+  01f2..01f8 op=6e invoke-virtual {v2, v3}, Ljava/util/AbstractCollection;->add(Ljava/lang/Object;)Z
+  01f8..01fa op=28 goto -0x6c
+  01fa..0200 op=72 invoke-interface {v0}, Landroid/database/Cursor;->close()V
+  0200..0206 op=6e invoke-virtual {v1}, LX/0aq;->close()V
+  0206..0208 op=11 return-object v2
+  0208..020a op=0d move-exception v3
+  020a..020c op=27 throw v3
+  020c..020e op=0d move-exception v2
+  020e..0214 op=71 invoke-static {v0, v3}, LX/08N;->A00(Ljava/io/Closeable;Ljava/lang/Throwable;)V
+  0214..0216 op=27 throw v2
+  0216..0218 op=0d move-exception v2
+  0218..021a op=27 throw v2
+  021a..021c op=0d move-exception v0
+  021c..0222 op=71 invoke-static {v1, v2}, LX/08N;->A00(Ljava/io/Closeable;Ljava/lang/Throwable;)V
+  0222..0224 op=27 throw v0
+  # exception table: 6 try range(s)
+  # catch <all> code_units 0016..001e -> 010b
+  # catch <all> code_units 001e..00fd -> 0104
+  # catch <all> code_units 00fd..0100 -> 010b
+  # catch <all> code_units 0105..0106 -> 0106
+  # catch <all> code_units 0107..010b -> 010b
+  # catch <all> code_units 010c..010d -> 010d
+.end method

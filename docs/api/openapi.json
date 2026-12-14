@@ -3225,6 +3225,27 @@
       "description": "Merge ordered candidates with first-match retention."
     },
     {
+      "symbol": "whatsapp_api::model::sticker_pack::RecentReaction",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Recent sticker with stored_hash fallback and has_metadata flag."
+    },
+    {
+      "symbol": "whatsapp_api::model::sticker_pack::StarredReaction",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Starred sticker with timestamp and still_present flag after initial path resolution."
+    },
+    {
+      "symbol": "whatsapp_api::model::sticker_pack::ReactionGrid::from_history",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Apply the recent_limit to repository rows and the capacity to timestamp-ordered starred rows. Return the grid and stale sticker indices without deleting data."
+    },
+    {
       "symbol": "whatsapp_api::model::sticker_pack::InstalledReactionPack",
       "x-cli": null,
       "x-transport": ["library"],
