@@ -2870,3 +2870,24 @@ Expect attach_preview, retry_after 500, attach_preview and preview_ready 2.
 **Inferred** pending counts assume successful handler posts. Supply results
 and due callbacks explicitly in order. **Unknown** native outcomes, timing
 and concurrent camera listener changes.
+
+### Camera restart messages
+
+**Confirmed** in [Android 2.26.43.72](apk/2.26.43.72-call-camera/).
+FDM.CGT and CN5 invoke A01. With 0x4052 enabled it posts message 1 with
+Boolean.TRUE even without A0K. Otherwise it posts an empty message only
+with a preview. FDM's constructor selects Fg6.invoke case 31, creating
+a main looper handler with F4k.handleMessage case 2. At 37ca, 2LC.A1X
+compares the payload with true. Only a match increments A00. The previous
+value controls the branch. At two or above A03 clears the preview binding
+and the handler turns the camera off, even if the port is absent. Otherwise
+a present port triggers A03 then A02. A03 cancels later messages and
+delayed binding retries. A07 resets both counters. BwF emits FDJ.A00 only
+with A0K. A06 selects the provider self port or A0K, unbinds it and
+resets its black screen without the A03 queue cleanup.
+
+Run xtask apk-call-orientation with
+`{"mode":2,"active":false,"transitions":[{"render":{"state":{"progress":{"restarts":2}},"actions":[{"camera_restart":true},{"camera_dispatch":[false,false]}]}}]}`.
+Expect restart_queued true and camera_off.
+**Inferred** the FIFO assumes accepted posts and explicit dispatch order.
+**Unknown** actual scheduling and hardware state after turnCameraOff.

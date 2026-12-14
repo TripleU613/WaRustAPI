@@ -1,0 +1,158 @@
+{
+  "camera2LCA1X": {
+    "class": "LX/2LC;",
+    "file": "camera2LCA1X.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A1X",
+    "method_shorty": "ZLZ",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/render.rs"
+    ]
+  },
+  "cameraF4khandleMessage": {
+    "class": "LX/F4k;",
+    "file": "cameraF4khandleMessage.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "handleMessage",
+    "method_shorty": "ZL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/render.rs"
+    ]
+  },
+  "cameraFDMA01": {
+    "class": "LX/FDM;",
+    "file": "cameraFDMA01.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A01",
+    "method_shorty": "V",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/render.rs"
+    ]
+  },
+  "cameraFDMA02": {
+    "class": "LX/FDM;",
+    "file": "cameraFDMA02.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A02",
+    "method_shorty": "VLL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/render.rs"
+    ]
+  },
+  "cameraFDMA03": {
+    "class": "LX/FDM;",
+    "file": "cameraFDMA03.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A03",
+    "method_shorty": "VL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/render.rs"
+    ]
+  },
+  "cameraFDMA06": {
+    "class": "LX/FDM;",
+    "file": "cameraFDMA06.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A06",
+    "method_shorty": "V",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/render.rs"
+    ]
+  },
+  "cameraFDMA07": {
+    "class": "LX/FDM;",
+    "file": "cameraFDMA07.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A07",
+    "method_shorty": "V",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/render.rs"
+    ]
+  },
+  "cameraFDMBwF": {
+    "class": "LX/FDM;",
+    "file": "cameraFDMBwF.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "BwF",
+    "method_shorty": "VL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/render.rs"
+    ]
+  },
+  "cameraFDMCGT": {
+    "class": "LX/FDM;",
+    "file": "cameraFDMCGT.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "CGT",
+    "method_shorty": "VL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/render.rs"
+    ]
+  },
+  "cameraFDMCN5": {
+    "class": "LX/FDM;",
+    "file": "cameraFDMCN5.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "CN5",
+    "method_shorty": "VL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/render.rs"
+    ]
+  },
+  "cameraFDMinit": {
+    "class": "LX/FDM;",
+    "file": "cameraFDMinit.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "<init>",
+    "method_shorty": "V",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/render.rs"
+    ]
+  },
+  "cameraFg6invoke": {
+    "class": "LX/Fg6;",
+    "file": "cameraFg6invoke.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "invoke",
+    "method_shorty": "L",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/render.rs"
+    ]
+  }
+}

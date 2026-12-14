@@ -1,0 +1,57 @@
+# APK-derived structural disassembly: LX/FDM;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A07(V) flags=0x11 registers=5
+  # full signature: LX/FDM;->A07()V
+  0000..0004 op=54 iget-object v2, v4, LX/FDM;->A0A:Ljava/util/Map;
+  0004..000a op=72 invoke-interface {v2}, Ljava/util/Map;->size()I
+  000a..000c op=0a move-result v1
+  000c..0012 op=1b const-string/jumbo v0, "voip/VideoPortManager/releaseAllVideoPorts releasing "
+  0012..0018 op=71 invoke-static {v1, v0}, LX/1Xl;->A14(ILjava/lang/String;)Ljava/lang/StringBuilder;
+  0018..001a op=0c move-result-object v1
+  001a..001e op=1a const-string v0, " remaining ports"
+  001e..0024 op=71 invoke-static {v1, v0}, LX/2L9;->A1K(Ljava/lang/StringBuilder;Ljava/lang/String;)V
+  0024..002a op=71 invoke-static {v2}, LX/2LC;->A18(Ljava/util/Map;)Ljava/util/Iterator;
+  002a..002c op=0c move-result-object v1
+  002c..0032 op=72 invoke-interface {v1}, Ljava/util/Iterator;->hasNext()Z
+  0032..0034 op=0a move-result v0
+  0034..0038 op=38 if-eqz v0, +0xc
+  0038..003e op=71 invoke-static {v1}, LX/2LD;->A0b(Ljava/util/Iterator;)Ljava/lang/Object;
+  003e..0040 op=0c move-result-object v0
+  0040..0044 op=1f check-cast v0, Lcom/whatsapp/calling/infra/videoport/VideoPort;
+  0044..004a op=72 invoke-interface {v0}, Lcom/whatsapp/calling/infra/videoport/VideoPort;->release()V
+  004a..004c op=28 goto -0xf
+  004c..0052 op=72 invoke-interface {v2}, Ljava/util/Map;->clear()V
+  0052..0056 op=54 iget-object v0, v4, LX/FDM;->A0C:Ljava/util/concurrent/ConcurrentHashMap;
+  0056..005c op=6e invoke-virtual {v0}, Ljava/util/AbstractMap;->clear()V
+  005c..0060 op=54 iget-object v0, v4, LX/FDM;->A0J:Lcom/whatsapp/calling/infra/videoport/VideoPort;
+  0060..0064 op=38 if-eqz v0, +0x5
+  0064..006a op=72 invoke-interface {v0}, Lcom/whatsapp/calling/infra/videoport/VideoPort;->release()V
+  006a..006c op=12 const/4 v1, #0x0
+  006c..0070 op=5b iput-object v1, v4, LX/FDM;->A0J:Lcom/whatsapp/calling/infra/videoport/VideoPort;
+  0070..0074 op=54 iget-object v0, v4, LX/FDM;->A0K:Lcom/whatsapp/calling/infra/videoport/VideoPort;
+  0074..0078 op=38 if-eqz v0, +0x5
+  0078..007e op=72 invoke-interface {v0}, Lcom/whatsapp/calling/infra/videoport/VideoPort;->release()V
+  007e..0080 op=12 const/4 v3, #0x0
+  0080..0084 op=5b iput-object v1, v4, LX/FDM;->A0K:Lcom/whatsapp/calling/infra/videoport/VideoPort;
+  0084..0088 op=54 iget-object v0, v4, LX/FDM;->A07:LX/05a;
+  0088..008c op=54 iget-object v2, v0, LX/05a;->A00:LX/00x;
+  008c..0092 op=71 invoke-static {v2}, LX/DBg;->A1N(LX/00x;)Z
+  0092..0094 op=0a move-result v0
+  0094..0096 op=12 const/4 v1, #0x0
+  0096..009a op=38 if-eqz v0, +0x9
+  009a..00a0 op=71 invoke-static {v2}, LX/DBc;->A0E(LX/00x;)Lcom/whatsapp/calling/camera/VoipCameraManager;
+  00a0..00a2 op=0c move-result-object v0
+  00a2..00a8 op=6e invoke-virtual {v0, v1}, Lcom/whatsapp/calling/camera/VoipCameraManager;->stopCameraPreview(Z)V
+  00a8..00ac op=54 iget-object v0, v4, LX/FDM;->A0F:LX/00p;
+  00ac..00b2 op=71 invoke-static {v0}, LX/DBc;->A07(LX/00p;)Landroid/os/Handler;
+  00b2..00b4 op=0c move-result-object v0
+  00b4..00ba op=6e invoke-virtual {v0, v3}, Landroid/os/Handler;->removeCallbacksAndMessages(Ljava/lang/Object;)V
+  00ba..00be op=54 iget-object v0, v4, LX/FDM;->A0D:Ljava/util/concurrent/atomic/AtomicInteger;
+  00be..00c4 op=6e invoke-virtual {v0, v1}, Ljava/util/concurrent/atomic/AtomicInteger;->set(I)V
+  00c4..00c8 op=59 iput v1, v4, LX/FDM;->A00:I
+  00c8..00ca op=0e return-void
+  # exception table: 0 try range(s)
+.end method

@@ -1,11 +1,17 @@
 //! Android 2.26.43.72 FDM video port operations with caller-supplied surface state.
 use serde::{Deserialize, Serialize};
-use std::collections::{BTreeMap, BTreeSet};
+use std::collections::{BTreeMap, BTreeSet, VecDeque};
 
 /// Local preview callback progress.
 #[derive(Debug, Default, Deserialize, Serialize, PartialEq, Eq)]
 #[serde(default, deny_unknown_fields)]
 pub struct Progress {
+    /// FDM.A00 restart count, separate from binding completions.
+    #[serde(skip_serializing_if = "zero")]
+    pub restarts: i32,
+    /// Main handler message 1 payloads, true for Boolean.TRUE, false for empty.
+    #[serde(skip_serializing_if = "VecDeque::is_empty")]
+    pub messages: VecDeque<bool>,
     /// FDM.A0D count since success or manager reset.
     pub attempts: i32,
     /// Outstanding FeY(44) posts assuming handler acceptance.
@@ -14,7 +20,43 @@ pub struct Progress {
     pub listening: bool,
 }
 
+fn zero(value: &i32) -> bool {
+    *value == 0
+}
+
 impl Progress {
+    fn clear_preview(&mut self) {
+        // A03 cancels all work on A0F but leaves both counters intact.
+        self.listening = false;
+        self.pending = 0;
+        self.messages.clear();
+    }
+
+    fn dispatch(&mut self, preview: bool, suppressed: bool, denied: bool) -> Effect {
+        let Some(flagged) = self.messages.pop_front() else {
+            return Effect::None;
+        };
+        // F4k.handleMessage case 2, 37d6..37e8 compares the pre-increment value.
+        if flagged {
+            let previous = self.restarts;
+            self.restarts = previous.wrapping_add(1);
+            if previous >= 2 {
+                self.clear_preview();
+                return Effect::CameraOff;
+            }
+        }
+        if !preview {
+            return Effect::None;
+        }
+        // 3814..3828: A03 removes any later messages before A02.
+        self.clear_preview();
+        match bind_preview(suppressed, denied) {
+            Effect::Suppressed => Effect::RestartSuppressed,
+            Effect::Denied => Effect::RestartDenied,
+            _ => Effect::RestartAttach,
+        }
+    }
+
     fn idle(&self) -> bool {
         *self == Self::default()
     }
@@ -127,6 +169,14 @@ pub struct Lookup {
 #[derive(Debug, Deserialize)]
 #[serde(rename_all = "snake_case", deny_unknown_fields)]
 pub enum Action {
+    /// CGT or CN5 with configuration 0x4052.
+    CameraRestart(bool),
+    /// Dispatch one queued message with override and permission denial.
+    CameraDispatch(bool, bool),
+    /// BwF notification.
+    CameraNotice,
+    /// A06 provider predicate and provider self-port presence.
+    DetachCamera(bool, bool),
     /// A08 override, readyToNotify and permission denial.
     StartPreview(bool, bool, bool),
     /// FJU.accept native result.
@@ -163,6 +213,20 @@ pub enum Action {
 #[derive(Debug, Serialize, PartialEq, Eq)]
 #[serde(rename_all = "snake_case")]
 pub enum Effect {
+    /// Queued message 1, true for flagged and false for empty.
+    RestartQueued(bool),
+    /// A03 then A02 submitted a new binding.
+    RestartAttach,
+    /// A03 then A02 returned on override.
+    RestartSuppressed,
+    /// A03 then A02 returned on denied permission.
+    RestartDenied,
+    /// A03 followed by turnCameraOff.
+    CameraOff,
+    /// BwF emitted FDJ.A00.
+    CameraNotice,
+    /// A06 unbound the camera and reset the selected black screen.
+    ResetBlack,
     /// A08 requested a readiness notification.
     NotifyWhenReady,
     /// Completed preview attempt count before reset.
@@ -262,6 +326,28 @@ impl State {
 
     fn apply(&mut self, action: Action) -> Effect {
         match action {
+            Action::CameraRestart(flagged) => {
+                // FDM.A01 checks A0K only for the empty message.
+                if !flagged && !self.preview {
+                    return Effect::None;
+                }
+                self.progress.messages.push_back(flagged);
+                Effect::RestartQueued(flagged)
+            }
+            Action::CameraDispatch(suppressed, denied) => {
+                self.progress.dispatch(self.preview, suppressed, denied)
+            }
+            Action::CameraNotice if self.preview => Effect::CameraNotice,
+            Action::CameraNotice => Effect::None,
+            Action::DetachCamera(provider, present) => {
+                // A06 does not fall back to A0K when getSelfVideoPort returns null.
+                let available = if provider { present } else { self.preview };
+                if available {
+                    Effect::ResetBlack
+                } else {
+                    Effect::None
+                }
+            }
             Action::PreviewResult(result) => self.progress.complete(result),
             // FJV.accept 0088..00ce uses the captured key without a cache check.
             Action::PeerResult(key, result) => {
@@ -351,8 +437,7 @@ impl State {
                 if self.local.contains(&key) {
                     if self.preview {
                         // A03 removes the listener and posts but leaves A0D intact.
-                        self.progress.listening = false;
-                        self.progress.pending = 0;
+                        self.progress.clear_preview();
                         Effect::ClearPreview
                     } else {
                         Effect::None
@@ -401,6 +486,8 @@ impl State {
             Action::Reset(camera) => {
                 self.progress.pending = 0;
                 self.progress.attempts = 0;
+                self.progress.messages.clear();
+                self.progress.restarts = 0;
                 self.guarded.clear();
                 Effect::Reset(
                     std::mem::take(&mut self.peers).into_keys().collect(),
@@ -431,6 +518,35 @@ impl History {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn restart_dispatch_cancels_later_messages_and_counts_flagged_only() {
+        let mut state = State {
+            preview: true,
+            ..State::default()
+        };
+        for flagged in [true, false, true] {
+            state.apply(Action::CameraRestart(flagged));
+            state.apply(Action::CameraRestart(true));
+            assert_eq!(
+                state.apply(Action::CameraDispatch(false, false)),
+                Effect::RestartAttach
+            );
+            assert!(state.progress.messages.is_empty());
+            state.apply(Action::PreviewResult(0));
+        }
+        assert_eq!(state.progress.restarts, 2);
+        state.preview = false;
+        assert_eq!(state.apply(Action::CameraRestart(false)), Effect::None);
+        state.apply(Action::CameraRestart(true));
+        assert_eq!(
+            state.apply(Action::CameraDispatch(false, false)),
+            Effect::CameraOff
+        );
+        assert!(!state.progress.listening);
+        state.apply(Action::Reset(false));
+        assert!(state.progress.idle());
+    }
+
     #[test]
     fn reset_leaves_explicit_listener_registration_unchanged() {
         let mut state = State::default();

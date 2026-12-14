@@ -1,0 +1,104 @@
+{
+  "apk_sha256": "887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e",
+  "include_exception_tables": true,
+  "include_register_flow": true,
+  "include_method_signatures": true,
+  "targets": {
+    "cameraFDMinit": {
+      "class": "LX/FDM;",
+      "method": "<init>",
+      "method_shorty": "V",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_orientation/render.rs"
+      ]
+    },
+    "cameraFDMA01": {
+      "class": "LX/FDM;",
+      "method": "A01",
+      "method_shorty": "V",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_orientation/render.rs"
+      ]
+    },
+    "cameraFDMA02": {
+      "class": "LX/FDM;",
+      "method": "A02",
+      "method_shorty": "VLL",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_orientation/render.rs"
+      ]
+    },
+    "cameraFDMA03": {
+      "class": "LX/FDM;",
+      "method": "A03",
+      "method_shorty": "VL",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_orientation/render.rs"
+      ]
+    },
+    "cameraFDMA06": {
+      "class": "LX/FDM;",
+      "method": "A06",
+      "method_shorty": "V",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_orientation/render.rs"
+      ]
+    },
+    "cameraFDMA07": {
+      "class": "LX/FDM;",
+      "method": "A07",
+      "method_shorty": "V",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_orientation/render.rs"
+      ]
+    },
+    "cameraFDMCGT": {
+      "class": "LX/FDM;",
+      "method": "CGT",
+      "method_shorty": "VL",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_orientation/render.rs"
+      ]
+    },
+    "cameraFDMCN5": {
+      "class": "LX/FDM;",
+      "method": "CN5",
+      "method_shorty": "VL",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_orientation/render.rs"
+      ]
+    },
+    "cameraFDMBwF": {
+      "class": "LX/FDM;",
+      "method": "BwF",
+      "method_shorty": "VL",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_orientation/render.rs"
+      ]
+    },
+    "cameraFg6invoke": {
+      "class": "LX/Fg6;",
+      "method": "invoke",
+      "method_shorty": "L",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_orientation/render.rs"
+      ]
+    },
+    "cameraF4khandleMessage": {
+      "class": "LX/F4k;",
+      "method": "handleMessage",
+      "method_shorty": "ZL",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_orientation/render.rs"
+      ]
+    },
+    "camera2LCA1X": {
+      "class": "LX/2LC;",
+      "method": "A1X",
+      "method_shorty": "ZLZ",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_orientation/render.rs"
+      ]
+    }
+  }
+}

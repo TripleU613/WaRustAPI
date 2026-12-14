@@ -1,0 +1,17 @@
+# APK-derived structural disassembly: LX/FDM;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method BwF(VL) flags=0x1 registers=4
+  # full signature: LX/FDM;->BwF(LX/FvW;)V
+  0000..0004 op=54 iget-object v0, v2, LX/FDM;->A0K:Lcom/whatsapp/calling/infra/videoport/VideoPort;
+  0004..0008 op=38 if-eqz v0, +0xd
+  0008..000c op=54 iget-object v0, v2, LX/FDM;->A0E:LX/00p;
+  000c..0012 op=71 invoke-static {v0}, LX/DBc;->A1C(LX/00p;)LX/0J7;
+  0012..0014 op=0c move-result-object v1
+  0014..0018 op=62 sget-object v0, LX/FDJ;->A00:LX/FDJ;
+  0018..001e op=72 invoke-interface {v1, v0}, LX/0J7;->Ctz(Ljava/lang/Object;)Z
+  001e..0020 op=0e return-void
+  # exception table: 0 try range(s)
+.end method
