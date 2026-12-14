@@ -166,6 +166,20 @@ impl ReminderRenderer {
         input: ReminderRenderInputs<'_>,
     ) -> Option<ReminderCandidate> {
         use ReminderCandidate::{Skip, Text};
+        // Cr0.Avq delegates to COR.A0L for these interactive renderers.
+        // Keep an explicitly resolved value (including empty) for overrides.
+        let caption = match (self.owner, input.resolved, input.detail) {
+            (
+                "Cqh" | "Cqr" | "Cql" | "Cqm" | "Cqs",
+                None,
+                Some(super::ReminderDetail::Interactive(parts)),
+            ) => Some(parts.compose()),
+            _ => None,
+        };
+        let input = ReminderRenderInputs {
+            resolved: input.resolved.or(caption.as_deref()),
+            ..input
+        };
         let s = match self.owner {
             "Cqf" => return Some(Skip),
             "Cqg" => input.text.unwrap_or_default(),

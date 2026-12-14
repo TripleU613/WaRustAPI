@@ -1,0 +1,30 @@
+{
+  "inventory.json": {
+    "bytes": 2741,
+    "sha256": "362fcbfe5a062331bf8c4ee4c0eb6b616ee57b7a34d020c1a8b631aa9740a13a"
+  },
+  "manifest.json": {
+    "bytes": 1000,
+    "sha256": "af9eafff8b7060c2d4513d4adb98ec0d35c98c8b86dcf2b4ab47a31ae8fd25ef"
+  },
+  "previewCORA02.txt": {
+    "bytes": 1005,
+    "sha256": "aadefc5874486ec013fe0467acd56f80e3b2017f138e6061427ebbcda6b82c7e"
+  },
+  "previewCORA04.txt": {
+    "bytes": 1096,
+    "sha256": "4de5d79232908d5347eb7a5679c94a0c18a37454d9e7226418a4a0abcbce9f50"
+  },
+  "previewCORA0G.txt": {
+    "bytes": 764,
+    "sha256": "59d5a9f8285c89fa3990ed0b858ea6339195c687c3f2ae687804b61299354d43"
+  },
+  "targets.json": {
+    "bytes": 1087,
+    "sha256": "5963bf11d527458a54be053bb65a09e8c97468ff34554e18ca58afeb06c58bb3"
+  },
+  "tokens.json": {
+    "bytes": 23020,
+    "sha256": "eb23b56ce46354e68e6c09f38d69e568e8c3a7c012bc02450e15454531cb002a"
+  }
+}

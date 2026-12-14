@@ -140,39 +140,38 @@ impl ReminderDetail<'_> {
                     captions,
                 },
             ) => {
-                // 2J1.B0g only loads captions in expanded mode. CAS.A00 independently
-                // selects sent counts in 2J1.A00. Compact counts come from 2AV.A00.
-                let count = match (photos, videos) {
-                    (0, 0) => String::new(),
-                    (0, n) => quantity(n, "video"),
-                    (n, 0) => quantity(n, "photo"),
-                    (p, v) => format!("{}, {}", quantity(p, "photo"), quantity(v, "video")),
-                };
-                let count = if input.sent_media && !count.is_empty() {
-                    format!("Sent {count}")
-                } else {
-                    count
-                };
-                if input.expanded
-                    && let Some(s) = captions
+                let caption = if input.expanded {
+                    captions
                         .iter()
                         .flatten()
+                        .copied()
                         .find(|s| !s.chars().all(android_space))
-                {
-                    caption_value(Some(&format!("{count}: {s}")), "📷", "", false)
                 } else {
-                    format!("📷 {count}")
-                }
+                    None
+                };
+                super::message_caption::album(photos, videos, caption, input.sent_media)
+            }
+            (
+                "2J1",
+                Self::AlbumSource {
+                    photos,
+                    videos,
+                    items,
+                    mask_spoilers,
+                },
+            ) => {
+                let caption = if input.expanded {
+                    items.iter().find_map(|item| item.caption(mask_spoilers))
+                } else {
+                    None
+                };
+                super::message_caption::album(photos, videos, caption.as_deref(), input.sent_media)
             }
             ("Cqy", Self::File(file)) => file.label(input),
             _ => return None,
         })
     }
 }
-fn quantity(n: u64, unit: &str) -> String {
-    format!("{n} {unit}{}", if n == 1 { "" } else { "s" })
-}
-
 impl ReminderPin<'_> {
     fn label(self, icon: bool) -> String {
         // 2J0.B0g generic branch at 00b0. F3O.A05/A06 exclude view-once kinds.

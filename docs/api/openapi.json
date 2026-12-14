@@ -2693,18 +2693,32 @@
       "description": "Private use_display, display, has_name, formatted_name, prefer_name, prefer_push, push, is_self, handle, fallback and final_name inputs."
     },
     {
+      "symbol": "whatsapp_api::model::call_log::ReminderAlbumItem",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Private optional text and mentions, plus child flags. Expanded albums select the first nonblank child and apply its mentions before gated spoiler masking."
+    },
+    {
+      "symbol": "whatsapp_api::model::call_log::ReminderInteractiveCaption",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Optional private header, body and footer for base COR.A0L. Joins nonempty fields with one space, preserving whitespace."
+    },
+    {
       "symbol": "whatsapp_api::model::call_log::ReminderDetail",
       "x-cli": null,
       "x-transport": ["library"],
       "x-live": false,
-      "description": "Private inputs for AudioSource(ReminderAudio), Audio(voice,transcript,limit), File(ReminderFile), Event(created,title,date,time), Album(photos,videos,captions), Pin(ReminderPin), Media(ReminderMedia), Expense(title), Paid(name), History(mode,date), Poll(title,quiz), Product(A0A,A02,A05), Cart(items,note,order_request), Contacts(ordered optional names), Sticker(metadata,single_emoji,enabled) or AlternateText(selected,value). A mismatched detail delegates. Debug is redacted."
+      "description": "Private inputs for AudioSource(ReminderAudio), Audio(voice,transcript,limit), File(ReminderFile), Event(created,title,date,time), Album(photos,videos,captions), AlbumSource(photos,videos,items,mask_spoilers), Interactive(ReminderInteractiveCaption), Pin(ReminderPin), Media(ReminderMedia), Expense(title), Paid(name), History(mode,date), Poll(title,quiz), Product(A0A,A02,A05), Cart(items,note,order_request), Contacts(ordered optional names), Sticker(metadata,single_emoji,enabled) or AlternateText(selected,value). A selected album caption forces sent count wording. Otherwise sent_media controls it. A mismatched detail delegates. Debug is redacted."
     },
     {
       "symbol": "whatsapp_api::model::call_log::ReminderRenderInputs",
       "x-cli": null,
       "x-transport": ["library"],
       "x-live": false,
-      "description": "Optional type-specific detail (ReminderDetail). Private text, alternate, extra, question, missed_kind, channel, group, expanded, sent_media and has_record inputs. Media uses text for source caption, contact, location or event title, resolved for Cr0.A01 or D6w.Avq, duration for explicit formatted length or duration_seconds for raw audio and video length, order_status, round_pin, music_supported and event_level. For kind 126 supply alternate only for 7M1. Missing required gates delegate. Debug hides all values."
+      "description": "Optional type-specific detail (ReminderDetail). Private text, alternate, extra, question, missed_kind, channel, group, expanded, sent_media and has_record inputs. Media uses text for source caption, contact, location or event title, resolved for Cr0.A01 or D6w.Avq (takes precedence over Interactive), duration for explicit formatted length or duration_seconds for raw audio and video length, order_status, round_pin, music_supported and event_level. For kind 126 supply alternate only for 7M1. Missing required gates delegate. Debug hides all values."
     },
     {
       "symbol": "whatsapp_api::model::call_log::ReminderContext::builtin_fallback",

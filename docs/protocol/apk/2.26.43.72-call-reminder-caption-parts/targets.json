@@ -1,0 +1,41 @@
+{
+  "previewCORA02": {
+    "class": "LX/COR;",
+    "file": "previewCORA02.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A02",
+    "method_shorty": "LLLLL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log/message_caption.rs"
+    ]
+  },
+  "previewCORA04": {
+    "class": "LX/COR;",
+    "file": "previewCORA04.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A04",
+    "method_shorty": "VLLL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log/message_caption.rs"
+    ]
+  },
+  "previewCORA0G": {
+    "class": "LX/COR;",
+    "file": "previewCORA0G.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0G",
+    "method_shorty": "L",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log/message_caption.rs"
+    ]
+  }
+}

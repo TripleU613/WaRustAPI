@@ -1,0 +1,22 @@
+{
+  "inventory.json": {
+    "bytes": 2741,
+    "sha256": "362fcbfe5a062331bf8c4ee4c0eb6b616ee57b7a34d020c1a8b631aa9740a13a"
+  },
+  "manifest.json": {
+    "bytes": 1000,
+    "sha256": "af9eafff8b7060c2d4513d4adb98ec0d35c98c8b86dcf2b4ab47a31ae8fd25ef"
+  },
+  "previewCr0Avq.txt": {
+    "bytes": 1424,
+    "sha256": "69c5d02c47ab3847a7e044733b6a0f1120f5319990e84d71c96dd2c72036bc0c"
+  },
+  "targets.json": {
+    "bytes": 363,
+    "sha256": "6d1b768d527d7f29b3c0d3691edcbfa346dea3fbb1362e3a3336bd0d2a8c3b44"
+  },
+  "tokens.json": {
+    "bytes": 23020,
+    "sha256": "eb23b56ce46354e68e6c09f38d69e568e8c3a7c012bc02450e15454531cb002a"
+  }
+}

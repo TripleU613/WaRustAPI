@@ -19,6 +19,19 @@ pub enum ReminderDetail<'a> {
     },
     /// Cqy.A01 for file or contact-card attachments.
     File(super::ReminderFile<'a>),
+    /// COR.A0L base implementation, after 1aj.A00 selects the resolver.
+    Interactive(super::ReminderInteractiveCaption<'a>),
+    /// 2J1.B0g with child message metadata in source order.
+    AlbumSource {
+        /// Resolved photo count.
+        photos: u64,
+        /// Resolved video count.
+        videos: u64,
+        /// Loaded children. Use an empty slice when loading failed.
+        items: &'a [super::ReminderAlbumItem<'a>],
+        /// Local setting 0x56cd.
+        mask_spoilers: bool,
+    },
     /// 2J1.A00 counts and ordered captions after local mention and spoiler formatting.
     Album {
         /// Resolved photo count.

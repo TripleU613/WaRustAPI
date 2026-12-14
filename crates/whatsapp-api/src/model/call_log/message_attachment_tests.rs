@@ -60,7 +60,7 @@ fn transcripts_keep_graphemes_and_only_append_ellipsis_on_overflow() {
 }
 
 #[test]
-fn caption_and_count_flags_are_independent() {
+fn caption_forces_sent_counts() {
     let album = Detail::Album {
         photos: 2,
         videos: 1,
@@ -69,7 +69,7 @@ fn caption_and_count_flags_are_independent() {
     for (expanded, sent_media, expected) in [
         (false, false, "📷 2 photos, 1 video"),
         (false, true, "📷 Sent 2 photos, 1 video"),
-        (true, false, "📷 2 photos, 1 video: first"),
+        (true, false, "📷 Sent 2 photos, 1 video: first"),
         (true, true, "📷 Sent 2 photos, 1 video: first"),
     ] {
         assert_eq!(
@@ -282,4 +282,163 @@ fn missing_inputs_still_delegate() {
             .is_none()
         );
     }
+}
+
+#[test]
+fn interactive_parts_and_explicit_overrides() {
+    use super::ReminderInteractiveCaption as Parts;
+    let parts = Parts {
+        header: Some("H"),
+        body: Some(" "),
+        footer: Some("F"),
+    };
+    assert!(!format!("{parts:?}").contains("Some("));
+    let detail = Detail::Interactive(parts);
+    for (kind, prefix) in [
+        (45, ""),
+        (57, "📷 "),
+        (62, "🎥 "),
+        (97, "🛒 "),
+        (111, "👾 "),
+    ] {
+        assert_eq!(
+            render(kind, detail, Input::default()),
+            format!("{prefix}H   F")
+        );
+        assert_eq!(
+            render(
+                kind,
+                detail,
+                Input {
+                    resolved: Some("override"),
+                    ..Default::default()
+                }
+            ),
+            format!("{prefix}override")
+        );
+    }
+    assert_eq!(
+        render(
+            57,
+            detail,
+            Input {
+                order_status: true,
+                ..Default::default()
+            }
+        ),
+        "H   F"
+    );
+    assert_eq!(
+        render(
+            111,
+            Detail::Interactive(Parts::default()),
+            Input {
+                text: Some("fallback"),
+                ..Default::default()
+            }
+        ),
+        "👾 GIF"
+    );
+    assert_eq!(
+        render(
+            45,
+            Detail::Interactive(Parts {
+                header: Some(""),
+                body: Some("B"),
+                footer: None
+            }),
+            Input::default()
+        ),
+        "B"
+    );
+}
+
+#[test]
+fn album_child_metadata_and_mask_order() {
+    use super::{
+        ReminderAlbumItem as Item, ReminderMention, ReminderMentionName, ReminderMentions,
+    };
+    let entries = [ReminderMention::Named {
+        key: "1",
+        name: ReminderMentionName::Special("Alex ||private||"),
+    }];
+    let mentions = ReminderMentions {
+        entries: &entries,
+        alternate_order: false,
+        isolate_start: false,
+        isolate_end: false,
+        max_code_points: 100,
+    };
+    for (flags, mask_spoilers, expected) in [
+        (0, true, "@Alex ||private||"),
+        (1 << 47, false, "@Alex ||private||"),
+        (1 << 47, true, "@Alex ⠁⠂⠃⠄⠅⠆⠇"),
+    ] {
+        let items = [
+            Item::default(),
+            Item {
+                text: Some("\u{a0}"),
+                ..Default::default()
+            },
+            Item {
+                text: Some("@1"),
+                mentions: Some(mentions),
+                flags,
+            },
+            Item {
+                text: Some("later"),
+                ..Default::default()
+            },
+        ];
+        assert!(!format!("{items:?}").contains("later"));
+        let album = Detail::AlbumSource {
+            photos: 1,
+            videos: 0,
+            items: &items,
+            mask_spoilers,
+        };
+        assert_eq!(render(99, album, Input::default()), "📷 1 photo");
+        assert_eq!(
+            render(
+                99,
+                album,
+                Input {
+                    expanded: true,
+                    ..Default::default()
+                }
+            ),
+            format!("📷 Sent 1 photo: {expected}")
+        );
+    }
+}
+
+#[test]
+fn caption_budget_includes_album_count() {
+    use super::ReminderAlbumItem;
+    let long = "x".repeat(1024);
+    let items = [ReminderAlbumItem {
+        text: Some(&long),
+        ..Default::default()
+    }];
+    let detail = Detail::AlbumSource {
+        photos: 0,
+        videos: 2,
+        items: &items,
+        mask_spoilers: false,
+    };
+    let s = render(
+        99,
+        detail,
+        Input {
+            expanded: true,
+            ..Default::default()
+        },
+    );
+    assert_eq!(
+        s,
+        format!(
+            "📷 Sent 2 videos: {}…",
+            "x".repeat(1020 - "Sent 2 videos: ".len())
+        )
+    );
 }

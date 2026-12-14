@@ -1888,11 +1888,10 @@ table. Default English resource strings and plurals were inspected using
   [date](apk/2.26.43.72-call-reminder-event-date/preview0FeA04.txt) and h:mma
   time. The second zero selects initial capitalization and calendar prefix.
 - Kind 99 uses 2J1.B0g to find a first nonblank caption only with CAS.A01.
-  CAS.A00 independently selects sent wording in
+  A selected caption forces sent wording. Otherwise CAS.A00 controls it in
   [2J1.A00](apk/2.26.43.72-call-reminder-audio-documents/preview2J1A00.txt).
   [2AV.A00](apk/2.26.43.72-call-reminder-album-format/preview2AVA00.txt)
-  supplies the compact counts. The local API accepts resolved counts and
-  eligible captions after mention formatting and spoiler masking.
+  supplies the compact counts. See [album caption sources](#album-and-interactive-caption-sources).
 - Kind 110 uses 6Et.B0g. The warning precedes line handling and typed media.
   [5ZX.A00](apk/2.26.43.72-call-reminder-pin-labels/preview5ZXA00.txt)
   drops blank outer lines. [4Yr](apk/2.26.43.72-call-reminder-pin-labels/preview4Yrclinit.txt)
@@ -1988,3 +1987,35 @@ formatter with ReminderMentions::formatter before passing it to
 message_body_en. Supply numeric ASCII identifiers without the initial @.
 **Unknown.** Non-ASCII digit matching, device Unicode support, live settings,
 contact values, styled spans and handset output remain unverified.
+
+
+### Album and interactive caption sources
+
+**Confirmed in Android 2.26.43.72.** [2J1.B0g](apk/2.26.43.72-call-reminder-renderers/body2J1.txt)
+001c–006e loads children only for CAS.A01. A SQLite load failure takes the
+no-caption path. At 008a–0126 the loop reads 1eQ.Ase in child order, skips
+null and blank values and calls 0Vz.A00 with that child. It applies K3b.A00
+after mention formatting only when the child's 27O.A00 and setting 0x56cd
+both pass. The first result ends the search. At 0112 it passes true to
+[2J1.A00](apk/2.26.43.72-call-reminder-audio-documents/preview2J1A00.txt)
+when a caption survives. Only paths with no caption consult CAS.A00 at
+007a. This corrects the earlier assumption that count wording was independent.
+A00 at 00ec selects the sent branch for true, and 0112–0140 combines
+count and caption with resource 0x7f123016 before the CMU.A02 length cut.
+
+[Cr0.Avq](apk/2.26.43.72-call-reminder-caption-source/previewCr0Avq.txt)
+uses [1aj.A01](apk/2.26.43.72-call-reminder-interactive-caption/preview1ajA01.txt).
+An absent interactive object produces null. When present,
+[1aj.A00](apk/2.26.43.72-call-reminder-caption-types/preview1ajA00.txt)
+dispatches by type. The base [COR.A0L](apk/2.26.43.72-call-reminder-interactive-caption/previewCORA0L.txt)
+uses [A0G](apk/2.26.43.72-call-reminder-caption-parts/previewCORA0G.txt)
+for CUw.A02, then [A02](apk/2.26.43.72-call-reminder-caption-parts/previewCORA02.txt)
+adds CVV.A0I and CVV.A0J. [A04](apk/2.26.43.72-call-reminder-caption-parts/previewCORA04.txt)
+inserts one space between nonempty parts. Whitespace counts. All empty parts
+yield an empty string, which suppresses the Cqs fallback.
+
+**Inferred.** Use ReminderDetail::AlbumSource for locally loaded items
+or Album for previously formatted captions. Use Interactive for the base
+formatter on kinds 45, 52, 54, 55, 57, 62, 97 and 111. An explicit resolved
+string wins for custom formatters. **Unknown.** Subclass overrides, live
+child order, settings, localized output and handset display remain unverified.

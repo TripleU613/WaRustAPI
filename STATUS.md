@@ -1,3 +1,5 @@
+**Album and interactive reminders (2026-12-13, offline).** [Caption selection](docs/protocol/call-log.md#album-and-interactive-caption-sources) now applies child mentions before spoiler masking and uses sent counts for selected captions. Base interactive captions join nonempty fields. Subtype overrides and handset display remain unverified.
+
 **Reminder mentions (2026-12-13, offline).** [English mention replacement](docs/protocol/call-log.md#reminder-mention-rendering) uses supplied metadata and local name sources before SDK space cleanup. Device settings and handset output remain unverified.
 
 **Audio reminder sources (2026-12-13, offline).** [Voice and duration selection](docs/protocol/call-log.md#audio-reminder-sources) uses local message data, raw seconds and a settings snapshot to format English previews. Existing transcripts require automatic mode and display permission. Device settings and handset output are unverified.
