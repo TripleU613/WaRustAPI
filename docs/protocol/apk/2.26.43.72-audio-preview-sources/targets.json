@@ -1,0 +1,67 @@
+{
+  "sourceIX7A03": {
+    "class": "LX/IX7;",
+    "file": "sourceIX7A03.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A03",
+    "method_shorty": "V",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/waveform.rs"
+    ]
+  },
+  "sourceIeFhandleMessage": {
+    "class": "LX/IeF;",
+    "file": "sourceIeFhandleMessage.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "handleMessage",
+    "method_shorty": "VL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/waveform.rs"
+    ]
+  },
+  "sourceJ5JA0J": {
+    "class": "LX/J5J;",
+    "file": "sourceJ5JA0J.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0J",
+    "method_shorty": "VL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/waveform.rs"
+    ]
+  },
+  "sourceJ5JA3h": {
+    "class": "LX/J5J;",
+    "file": "sourceJ5JA3h.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A3h",
+    "method_shorty": "VL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/waveform.rs"
+    ]
+  },
+  "sourceK55onWaveFormDataCapture": {
+    "class": "LX/K55;",
+    "file": "sourceK55onWaveFormDataCapture.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "onWaveFormDataCapture",
+    "method_shorty": "VLLI",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/waveform.rs"
+    ]
+  }
+}

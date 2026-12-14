@@ -1,0 +1,53 @@
+{
+  "apk_sha256": "887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e",
+  "include_exception_tables": true,
+  "include_register_flow": true,
+  "include_method_signatures": true,
+  "targets": {
+    "sourceIX7A03": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/waveform.rs"
+      ],
+      "anchors": [],
+      "method": "A03",
+      "class": "LX/IX7;",
+      "method_shorty": "V"
+    },
+    "sourceIeFhandleMessage": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/waveform.rs"
+      ],
+      "anchors": [],
+      "method": "handleMessage",
+      "class": "LX/IeF;",
+      "method_shorty": "VL"
+    },
+    "sourceK55onWaveFormDataCapture": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/waveform.rs"
+      ],
+      "anchors": [],
+      "method": "onWaveFormDataCapture",
+      "class": "LX/K55;",
+      "method_shorty": "VLLI"
+    },
+    "sourceJ5JA0J": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/waveform.rs"
+      ],
+      "anchors": [],
+      "method": "A0J",
+      "class": "LX/J5J;",
+      "method_shorty": "VL"
+    },
+    "sourceJ5JA3h": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/waveform.rs"
+      ],
+      "anchors": [],
+      "method": "A3h",
+      "class": "LX/J5J;",
+      "method_shorty": "VL"
+    }
+  }
+}

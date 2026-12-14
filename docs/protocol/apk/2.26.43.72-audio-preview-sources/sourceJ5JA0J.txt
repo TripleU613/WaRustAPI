@@ -1,0 +1,78 @@
+# APK-derived structural disassembly: LX/J5J;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A0J(VL) flags=0x19 registers=8
+  # full signature: LX/J5J;->A0J(LX/J5J;)V
+  0000..0002 op=07 move-object v5, v7
+  0002..0008 op=6e invoke-virtual {v7}, LX/J5J;->getFMessage()LX/9JM;
+  0008..000a op=0c move-result-object v4
+  000a..000e op=54 iget-object v1, v7, LX/J5J;->A0C:LX/1HQ;
+  000e..0014 op=6e invoke-virtual {v1, v4}, LX/1HQ;->A0D(LX/18U;)Z
+  0014..0016 op=0a move-result v0
+  0016..001a op=39 if-nez v0, +0x6
+  001a..0020 op=70 invoke-direct {v7, v4}, LX/J5J;->A0M(LX/9JM;)V
+  0020..0022 op=0e return-void
+  0022..0028 op=6e invoke-virtual {v1}, LX/1HQ;->A02()LX/IX7;
+  0028..002a op=0c move-result-object v6
+  002a..002e op=38 if-eqz v6, -0x5
+  002e..0032 op=55 iget-boolean v0, v6, LX/IX7;->A1L:Z
+  0032..0036 op=39 if-nez v0, +0x33
+  0036..003c op=70 invoke-direct {v7, v4}, LX/J5J;->A0M(LX/9JM;)V
+  003c..0042 op=70 invoke-direct {v7}, LX/J5J;->getAudioPlayerView()Lcom/whatsapp/search/audio/views/itemviews/AudioPlayerView;
+  0042..0044 op=0c move-result-object v2
+  0044..004a op=6e invoke-virtual {v6}, LX/IX7;->A0J()I
+  004a..004c op=0a move-result v0
+  004c..004e op=81 int-to-long v0, v0
+  004e..0054 op=6e invoke-virtual {v2, v0, v1}, Lcom/whatsapp/search/audio/views/itemviews/AudioPlayerView;->setSeekbarContentDescription(J)V
+  0054..0056 op=12 const/4 v7, #0x0
+  0056..005a op=22 new-instance v0, LX/KOQ;
+  005a..0060 op=70 invoke-direct {v0, v5, v7}, LX/KOQ;-><init>(Ljava/lang/Object;I)V
+  0060..0064 op=5b iput-object v0, v6, LX/IX7;->A0U:LX/Kgg;
+  0064..0068 op=22 new-instance v2, LX/KIp;
+  0068..006e op=70 invoke-direct {v2, v5, v7}, LX/KIp;-><init>(Ljava/lang/Object;I)V
+  006e..0072 op=22 new-instance v3, LX/KIq;
+  0072..0078 op=70 invoke-direct {v3, v5, v7}, LX/KIq;-><init>(Ljava/lang/Object;I)V
+  0078..007e op=70 invoke-direct {v5}, LX/J5J;->getAudioPlayerView()Lcom/whatsapp/search/audio/views/itemviews/AudioPlayerView;
+  007e..0080 op=0c move-result-object v4
+  0080..0086 op=70 invoke-direct {v5}, LX/J5J;->getConversationRowAudioPreview()Lcom/whatsapp/conversation/ui/conversationrow/ConversationRowAudioPreview;
+  0086..0088 op=0c move-result-object v1
+  0088..008c op=22 new-instance v0, LX/J3l;
+  008c..0092 op=76 invoke-direct/range {v0..v7}, LX/J3l;-><init>(Lcom/whatsapp/conversation/ui/conversationrow/ConversationRowAudioPreview;LX/KgH;LX/KgI;Lcom/whatsapp/search/audio/views/itemviews/AudioPlayerView;Ljava/lang/Object;Ljava/lang/Object;I)V
+  0092..0096 op=5b iput-object v0, v6, LX/IX7;->A0T:LX/KjM;
+  0096..0098 op=0e return-void
+  0098..009e op=70 invoke-direct {v7}, LX/J5J;->getAudioPlayerView()Lcom/whatsapp/search/audio/views/itemviews/AudioPlayerView;
+  009e..00a0 op=0c move-result-object v1
+  00a0..00a2 op=12 const/4 v0, #0x1
+  00a2..00a8 op=6e invoke-virtual {v1, v0}, Lcom/whatsapp/search/audio/views/itemviews/AudioPlayerView;->setPlayButtonState(I)V
+  00a8..00ae op=70 invoke-direct {v7}, LX/J5J;->getAudioPlayerView()Lcom/whatsapp/search/audio/views/itemviews/AudioPlayerView;
+  00ae..00b0 op=0c move-result-object v3
+  00b0..00b4 op=62 sget-object v2, Ljava/util/concurrent/TimeUnit;->SECONDS:Ljava/util/concurrent/TimeUnit;
+  00b4..00ba op=6e invoke-virtual {v4}, LX/1eQ;->Asl()I
+  00ba..00bc op=0a move-result v0
+  00bc..00be op=81 int-to-long v0, v0
+  00be..00c4 op=6e invoke-virtual {v2, v0, v1}, Ljava/util/concurrent/TimeUnit;->toMillis(J)J
+  00c4..00c6 op=0b move-result-wide v1
+  00c6..00c8 op=84 long-to-int v0, v1
+  00c8..00ce op=6e invoke-virtual {v3, v0}, Lcom/whatsapp/search/audio/views/itemviews/AudioPlayerView;->setSeekbarMax(I)V
+  00ce..00d4 op=70 invoke-direct {v7}, LX/J5J;->getAudioPlayerView()Lcom/whatsapp/search/audio/views/itemviews/AudioPlayerView;
+  00d4..00d6 op=0c move-result-object v1
+  00d6..00dc op=6e invoke-virtual {v6}, LX/IX7;->A0J()I
+  00dc..00de op=0a move-result v0
+  00de..00e4 op=6e invoke-virtual {v1, v0}, Lcom/whatsapp/search/audio/views/itemviews/AudioPlayerView;->setSeekbarProgress(I)V
+  00e4..00e8 op=54 iget-object v2, v7, LX/Iax;->A12:LX/0Fc;
+  00e8..00ee op=6e invoke-virtual {v6}, LX/IX7;->A0J()I
+  00ee..00f0 op=0a move-result v0
+  00f0..00f4 op=d3 div-int/lit16 v0, v0, #0x3e8
+  00f4..00f6 op=81 int-to-long v0, v0
+  00f6..00fc op=71 invoke-static {v2, v0, v1}, LX/8t2;->A18(LX/0Fc;J)Ljava/lang/String;
+  00fc..00fe op=0c move-result-object v0
+  00fe..0104 op=6e invoke-virtual {v7, v0}, LX/J5J;->setDuration(Ljava/lang/String;)V
+  0104..010a op=70 invoke-direct {v7}, LX/J5J;->getConversationRowAudioPreview()Lcom/whatsapp/conversation/ui/conversationrow/ConversationRowAudioPreview;
+  010a..010c op=0c move-result-object v0
+  010c..0110 op=38 if-eqz v0, -0x68
+  0110..0116 op=6e invoke-virtual {v0}, Lcom/whatsapp/conversation/ui/conversationrow/ConversationRowAudioPreview;->A02()V
+  0116..0118 op=28 goto -0x6d
+  # exception table: 0 try range(s)
+.end method

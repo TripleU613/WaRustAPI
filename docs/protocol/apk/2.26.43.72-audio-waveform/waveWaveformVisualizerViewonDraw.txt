@@ -1,0 +1,97 @@
+# APK-derived structural disassembly: Lcom/whatsapp/conversation/ui/conversationrow/WaveformVisualizerView;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method onDraw(VL) flags=0x1 registers=15
+  # full signature: Lcom/whatsapp/conversation/ui/conversationrow/WaveformVisualizerView;->onDraw(Landroid/graphics/Canvas;)V
+  0000..0002 op=12 const/4 v2, #0x0
+  0002..0008 op=71 invoke-static {v14, v2}, LX/00l;->A09(Ljava/lang/Object;I)V
+  0008..000e op=6f invoke-super {v13, v14}, Landroid/view/View;->onDraw(Landroid/graphics/Canvas;)V
+  000e..0012 op=54 iget-object v8, v13, Lcom/whatsapp/conversation/ui/conversationrow/WaveformVisualizerView;->A00:[B
+  0012..0016 op=38 if-eqz v8, +0x8d
+  0016..0018 op=21 array-length v0, v8
+  0018..001c op=da mul-int/lit8 v1, v0, #0x4
+  001c..0020 op=54 iget-object v0, v13, Lcom/whatsapp/conversation/ui/conversationrow/WaveformVisualizerView;->A01:[F
+  0020..0024 op=38 if-eqz v0, +0x5
+  0024..0026 op=21 array-length v0, v0
+  0026..002a op=35 if-ge v0, v1, +0x6
+  002a..002e op=23 new-array v0, v1, [F
+  002e..0032 op=5b iput-object v0, v13, Lcom/whatsapp/conversation/ui/conversationrow/WaveformVisualizerView;->A01:[F
+  0032..0036 op=54 iget-object v7, v13, Lcom/whatsapp/conversation/ui/conversationrow/WaveformVisualizerView;->A04:Landroid/graphics/Rect;
+  0036..003c op=6e invoke-virtual {v13}, Landroid/view/View;->getWidth()I
+  003c..003e op=0a move-result v1
+  003e..0044 op=6e invoke-virtual {v13}, Landroid/view/View;->getHeight()I
+  0044..0046 op=0a move-result v0
+  0046..0048 op=12 const/4 v6, #0x0
+  0048..004e op=6e invoke-virtual {v7, v2, v2, v1, v0}, Landroid/graphics/Rect;->set(IIII)V
+  004e..0052 op=52 iget v1, v7, Landroid/graphics/Rect;->top:I
+  0052..0058 op=6e invoke-virtual {v13}, Landroid/view/View;->getPaddingTop()I
+  0058..005a op=0a move-result v0
+  005a..005c op=b0 add-int/2addr v1, v0
+  005c..0060 op=59 iput v1, v7, Landroid/graphics/Rect;->top:I
+  0060..0064 op=52 iget v1, v7, Landroid/graphics/Rect;->bottom:I
+  0064..006a op=6e invoke-virtual {v13}, Landroid/view/View;->getPaddingBottom()I
+  006a..006c op=0a move-result v0
+  006c..006e op=b1 sub-int/2addr v1, v0
+  006e..0072 op=59 iput v1, v7, Landroid/graphics/Rect;->bottom:I
+  0072..0076 op=52 iget v1, v7, Landroid/graphics/Rect;->left:I
+  0076..007c op=6e invoke-virtual {v13}, Landroid/view/View;->getPaddingLeft()I
+  007c..007e op=0a move-result v0
+  007e..0080 op=b0 add-int/2addr v1, v0
+  0080..0084 op=59 iput v1, v7, Landroid/graphics/Rect;->left:I
+  0084..0088 op=52 iget v0, v7, Landroid/graphics/Rect;->right:I
+  0088..008e op=71 invoke-static {v13, v0}, LX/IWS;->A0D(Landroid/view/View;I)I
+  008e..0090 op=0a move-result v0
+  0090..0094 op=59 iput v0, v7, Landroid/graphics/Rect;->right:I
+  0094..0098 op=54 iget-object v5, v13, Lcom/whatsapp/conversation/ui/conversationrow/WaveformVisualizerView;->A03:Landroid/graphics/Path;
+  0098..009e op=6e invoke-virtual {v5}, Landroid/graphics/Path;->reset()V
+  009e..00a4 op=6e invoke-virtual {v7}, Landroid/graphics/Rect;->height()I
+  00a4..00a6 op=0a move-result v0
+  00a6..00ac op=71 invoke-static {v0}, LX/3q0;->A01(I)F
+  00ac..00ae op=0a move-result v12
+  00ae..00b2 op=52 iget v0, v7, Landroid/graphics/Rect;->top:I
+  00b2..00b4 op=82 int-to-float v4, v0
+  00b4..00b6 op=c6 ?? v4, v12
+  00b6..00ba op=52 iget v0, v7, Landroid/graphics/Rect;->left:I
+  00ba..00bc op=82 int-to-float v1, v0
+  00bc..00c0 op=48 aget-byte v0, v8, v2
+  00c0..00c4 op=13 const/16 v11, #0x80
+  00c4..00c6 op=b0 add-int/2addr v0, v11
+  00c6..00c8 op=8d int-to-byte v0, v0
+  00c8..00ca op=82 int-to-float v0, v0
+  00ca..00cc op=c8 mul-float/2addr v0, v12
+  00cc..00d2 op=14 const v10, #0x3f0ccccd
+  00d2..00d4 op=c8 mul-float/2addr v0, v10
+  00d4..00d8 op=15 const/high16 v9, #0x43000000
+  00d8..00da op=c9 ?? v0, v9
+  00da..00dc op=c6 ?? v0, v4
+  00dc..00e2 op=6e invoke-virtual {v5, v1, v0}, Landroid/graphics/Path;->moveTo(FF)V
+  00e2..00e4 op=21 array-length v0, v8
+  00e4..00e8 op=d8 add-int/lit8 v3, v0, #0xff (-1)
+  00e8..00ec op=35 if-ge v6, v3, +0x1d
+  00ec..00f0 op=52 iget v0, v7, Landroid/graphics/Rect;->left:I
+  00f0..00f2 op=82 int-to-float v2, v0
+  00f2..00f8 op=6e invoke-virtual {v7}, Landroid/graphics/Rect;->width()I
+  00f8..00fa op=0a move-result v0
+  00fa..00fc op=b2 mul-int/2addr v0, v6
+  00fc..00fe op=82 int-to-float v1, v0
+  00fe..0100 op=82 int-to-float v0, v3
+  0100..0102 op=c9 ?? v1, v0
+  0102..0104 op=c6 ?? v2, v1
+  0104..0108 op=48 aget-byte v0, v8, v6
+  0108..010a op=b0 add-int/2addr v0, v11
+  010a..010c op=8d int-to-byte v0, v0
+  010c..010e op=82 int-to-float v0, v0
+  010e..0110 op=c8 mul-float/2addr v0, v12
+  0110..0112 op=c8 mul-float/2addr v0, v10
+  0112..0114 op=c9 ?? v0, v9
+  0114..0116 op=c6 ?? v0, v4
+  0116..011c op=6e invoke-virtual {v5, v2, v0}, Landroid/graphics/Path;->lineTo(FF)V
+  011c..0120 op=d8 add-int/lit8 v6, v6, #0x1
+  0120..0122 op=28 goto -0x1c
+  0122..0126 op=54 iget-object v0, v13, Lcom/whatsapp/conversation/ui/conversationrow/WaveformVisualizerView;->A02:Landroid/graphics/Paint;
+  0126..012c op=6e invoke-virtual {v14, v5, v0}, Landroid/graphics/Canvas;->drawPath(Landroid/graphics/Path;Landroid/graphics/Paint;)V
+  012c..012e op=0e return-void
+  # exception table: 0 try range(s)
+.end method

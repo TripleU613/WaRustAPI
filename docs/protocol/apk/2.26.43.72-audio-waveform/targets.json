@@ -1,0 +1,80 @@
+{
+  "wave3q0A01": {
+    "class": "LX/3q0;",
+    "file": "wave3q0A01.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A01",
+    "method_shorty": "FI",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/waveform.rs"
+    ]
+  },
+  "waveIWSA0D": {
+    "class": "LX/IWS;",
+    "file": "waveIWSA0D.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0D",
+    "method_shorty": "ILI",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/waveform.rs"
+    ]
+  },
+  "waveJ5JA0K": {
+    "class": "LX/J5J;",
+    "file": "waveJ5JA0K.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0K",
+    "method_shorty": "VLL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/waveform.rs"
+    ]
+  },
+  "waveJ5JA0L": {
+    "class": "LX/J5J;",
+    "file": "waveJ5JA0L.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0L",
+    "method_shorty": "VLL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/waveform.rs"
+    ]
+  },
+  "waveKOQCPS": {
+    "class": "LX/KOQ;",
+    "file": "waveKOQCPS.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "CPS",
+    "method_shorty": "VL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/waveform.rs"
+    ]
+  },
+  "waveWaveformVisualizerViewonDraw": {
+    "class": "Lcom/whatsapp/conversation/ui/conversationrow/WaveformVisualizerView;",
+    "file": "waveWaveformVisualizerViewonDraw.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "onDraw",
+    "method_shorty": "VL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/waveform.rs"
+    ]
+  }
+}

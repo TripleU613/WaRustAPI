@@ -1,5 +1,7 @@
 **Animated WAS timing (2026-12-14, offline).** [Scalar keyframes](docs/protocol/sticker-packs.md#animated-time-remapping) support holds, linear segments, cubic easing and incoming control correction on backwards paths. Expressions and unsupported curves retain the host fallback.
 
+**Audio preview path (2026-12-14, offline).** [Visualizer geometry](docs/protocol/media-display.md#audio-preview-path) accepts caller-supplied samples. The visualizer callback and synthetic fallback are traced. Handset appearance remains unverified.
+
 **Inline thumbnails (2026-12-14, offline).** [Inline preview rendering](docs/protocol/media-display.md#inline-thumbnail-rendering) adds opt-in JPEG and PNG decoding, scaling and rounded masks to LocationThumbnail.
 
 **Rounded JPEG thumbnails (2026-12-14, offline).** [Thumbnail masks](docs/protocol/media-display.md#rounded-thumbnails) support equal-margin cropping and circular or rounded-square PNG output.

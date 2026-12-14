@@ -27,6 +27,7 @@ pub mod status_ranking;
 pub mod sticker_pack;
 pub mod time;
 pub mod video;
+pub mod waveform;
 
 pub use ids::{
     AccountGeneration, AccountId, ChatId, ClientRequestId, ContactId, DeviceAddress, DeviceIndex,

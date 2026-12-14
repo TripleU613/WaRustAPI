@@ -1,0 +1,23 @@
+# APK-derived structural disassembly: LX/J5J;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A0L(VLL) flags=0x19 registers=3
+  # full signature: LX/J5J;->A0L(LX/J5J;[B)V
+  0000..0002 op=12 const/4 v0, #0x1
+  0002..0008 op=71 invoke-static {v2, v0}, LX/00l;->A09(Ljava/lang/Object;I)V
+  0008..000e op=70 invoke-direct {v1}, LX/J5J;->getConversationRowAudioPreview()Lcom/whatsapp/conversation/ui/conversationrow/ConversationRowAudioPreview;
+  000e..0010 op=0c move-result-object v0
+  0010..0014 op=38 if-eqz v0, +0x12
+  0014..0018 op=54 iget-object v0, v0, Lcom/whatsapp/conversation/ui/conversationrow/ConversationRowAudioPreview;->A00:Lcom/whatsapp/conversation/ui/conversationrow/WaveformVisualizerView;
+  0018..001c op=39 if-nez v0, +0x9
+  001c..0020 op=1a const-string v0, "visualizerView"
+  0020..0026 op=71 invoke-static {v0}, LX/00l;->A0H(Ljava/lang/String;)V
+  0026..0028 op=12 const/4 v0, #0x0
+  0028..002a op=27 throw v0
+  002a..002e op=5b iput-object v2, v0, Lcom/whatsapp/conversation/ui/conversationrow/WaveformVisualizerView;->A00:[B
+  002e..0034 op=6e invoke-virtual {v0}, Landroid/view/View;->invalidate()V
+  0034..0036 op=0e return-void
+  # exception table: 0 try range(s)
+.end method

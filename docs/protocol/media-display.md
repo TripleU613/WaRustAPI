@@ -288,3 +288,34 @@ download behavior and digest validity. Presence alone cannot establish either.
 **Inferred mapping.** With progressive-render, call LocationThumbnail::preview_png with a PreviewScale or rounded_preview_png with an edge and radius on already available inline data. Both use the existing bounded decoder and embedded orientation. The 64 KiB wire ceiling remains unchanged. Rendering happens on demand outside storage. Scaling filters premultiplied color channels. Mirrored corners share mask coverage while retaining each source pixel's own alpha. No scan metadata or download is required.
 
 **Observed offline.** Tests preserve signature-only inputs when decoding fails, exercise asymmetric opacity on an odd-sized circle and check transparent color bleed. A separate public API run used 24 oriented JPEGs and 24 RGBA PNGs. All 48 unscaled images matched reference pixels. The 192 circular outputs differed by at most two alpha levels from Pillow resizing with the same geometric mask. Per-screen Android rendering choices and native filtering remain unverified.
+
+## Audio preview path
+
+**Confirmed, Android 2.26.43.72.** The [retained methods](apk/2.26.43.72-audio-waveform/)
+show KOQ.CPS, J5J.A0K and J5J.A0L writing a callback buffer to
+ConversationRowAudioPreview's WaveformVisualizerView.A00. Its onDraw
+(0032..009e, IWS.A0D and 3q0.A01) insets the rectangle by view padding and
+halves its height in float. At 009e..0122 the signed byte plus 128 narrowed
+back to a byte is equivalent to unsigned sample minus 128. Positive values
+move down by that offset times half-height times 0.55 divided by 128.
+The path moves to sample zero, then draws from index zero through N−2.
+The x increment uses the integer width times index before float division by N−1.
+
+**Observed offline.** Rust `model::waveform::preview_path` takes the inset
+rectangle and borrowed bytes. Tests cover all byte values, fractional center,
+the repeated first point and omitted final sample. Empty input yields no
+commands as a Rust guard against the native first-element access.
+
+**Confirmed, Android 2.26.43.72.** [Preview sources](apk/2.26.43.72-audio-preview-sources/)
+show J5J.A0J and A3h attaching KOQ as IX7.A0U. IX7.A03 registers K55
+with Android Visualizer at half maximum rate. K55.onWaveFormDataCapture
+forwards the captured array directly. When A0U exists and the Visualizer is
+absent, IeF.handleMessage (013c..0210) increments the player counter A08.
+It initializes shared A1N once with 128 samples of a sinusoid modulated by
+two absolute sine envelopes. Every fourth tick negates the existing bytes
+modulo 256 before dispatch. Rust FallbackWaveform::frame lets callers share
+that array while retaining distinct player counters. Only call with None
+on a fallback tick. No Android audio capture or scheduling runs in Rust.
+
+**Unknown.** Handset pixel agreement and any separate use of audio field
+19 remain unverified. The event still records length only.
