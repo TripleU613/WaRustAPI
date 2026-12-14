@@ -318,6 +318,15 @@ impl TrayPlayback {
         self.png_frame(selected)
     }
 
+    /// Authored marker names in source order, including duplicates and terminal CRs.
+    pub fn marker_names(&self) -> impl Iterator<Item = &str> {
+        self.markers().filter_map(|m| m["cm"].as_str())
+    }
+
+    pub(super) fn markers(&self) -> impl Iterator<Item = &Value> {
+        self.raw["markers"].as_array().into_iter().flatten()
+    }
+
     pub(super) fn timing(&self) -> (f32, f32, f32) {
         (
             self.animation.in_point,

@@ -986,3 +986,11 @@ At 0344 the helper chooses [Ak7.compare variant 28](apk/2.26.43.72-sticker-datab
 **Inferred mapping.** Reading c6 as float addition gives an inclusive last frame plus 0.99. TrayScheduler::set_range uses absolute composition coordinates for both limits. Progress always spans the full composition. Rust rejects nonfinite and out-of-unit progress. TrayRange::Full restores composition bounds. Inspect the clamped pair with bounds.
 
 **Observed offline.** Tests exercise a repeat followed by narrowing, terminal state after restoring limits, fractional reverse playback, asymmetric rounding and unchanged timing after rejected or redundant edits. Android UI selection and device rendering remain unverified.
+
+## Named segments
+
+**Confirmed in Android 2.26.43.72.** [Marker keys](apk/2.26.43.72-sticker-was-clock/clockclinit.txt), [PpQ.A03](apk/2.26.43.72-sticker-was-clock/clockA03.txt) at 00dc..0146 and [PEh construction](apk/2.26.43.72-sticker-was-markers/markerPEhinit.txt) map cm to the name, tm to the start and dr to the duration. Both numbers default to zero. [PRg.A01](apk/2.26.43.72-sticker-was-markers/markerPRgA01.txt) returns the first case-insensitive match, also testing the stored name without one trailing carriage return. [Nj9.A0L](apk/2.26.43.72-sticker-was-markers/markerNj9A0L.txt) truncates the start. [A0K](apk/2.26.43.72-sticker-was-markers/markerNj9A0K.txt) truncates start and duration separately before integer addition. [A0J](apk/2.26.43.72-sticker-was-markers/markerNj9A0J.txt) combines floats before truncation.
+
+**Inferred mapping.** With c6 interpreted as addition, start 3.75 and duration 1.5 select frames 3 through 4 for Segment, while End alone selects an upper frame of 5. Both use the inclusive range adjustment above. TrayPlayback::marker_names retains source order and original strings. TrayScheduler::set_marker returns None for an unavailable selection and preserves playback state. Rust uses simple character folding and checked integer addition.
+
+**Observed offline.** Tests cover duplicate names, mixed case, terminal carriage returns, missing duration and failed selection during playback. Exact Java Unicode equivalence, malformed Android input handling and device rendering remain unverified.

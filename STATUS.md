@@ -1,5 +1,7 @@
 **Animated WAS timing (2026-12-14, offline).** [Scalar keyframes](docs/protocol/sticker-packs.md#animated-time-remapping) support holds, linear segments, cubic easing and incoming control correction on backwards paths. Expressions and unsupported curves retain the host fallback.
 
+**WAS named segments (2026-12-14, offline).** [Marker selection](docs/protocol/sticker-packs.md#named-segments) exposes authored names and applies a segment or either edge to a running preview.
+
 **WAS playback ranges (2026-12-14, offline).** [Range selection](docs/protocol/sticker-packs.md#playback-ranges) supports inclusive frame selection and individual progress limits on a running clock.
 
 **WAS display clock (2026-12-14, offline).** [Display callbacks](docs/protocol/sticker-packs.md#display-callbacks) now drive forward and reverse playback, finite or continuous repeats and optional whole-frame sampling.

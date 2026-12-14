@@ -1,0 +1,53 @@
+{
+  "apk_sha256": "887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e",
+  "include_exception_tables": true,
+  "include_register_flow": true,
+  "include_method_signatures": true,
+  "targets": {
+    "markerPEhinit": {
+      "rust_files": [
+        "crates/whatsapp-api/src/store/sticker_pack/was_scheduler.rs"
+      ],
+      "anchors": [],
+      "method": "<init>",
+      "class": "LX/PEh;",
+      "method_shorty": "VLFF"
+    },
+    "markerPRgA01": {
+      "rust_files": [
+        "crates/whatsapp-api/src/store/sticker_pack/was_scheduler.rs"
+      ],
+      "anchors": [],
+      "method": "A01",
+      "class": "LX/PRg;",
+      "method_shorty": "LL"
+    },
+    "markerNj9A0J": {
+      "rust_files": [
+        "crates/whatsapp-api/src/store/sticker_pack/was_scheduler.rs"
+      ],
+      "anchors": [],
+      "method": "A0J",
+      "class": "LX/Nj9;",
+      "method_shorty": "VL"
+    },
+    "markerNj9A0K": {
+      "rust_files": [
+        "crates/whatsapp-api/src/store/sticker_pack/was_scheduler.rs"
+      ],
+      "anchors": [],
+      "method": "A0K",
+      "class": "LX/Nj9;",
+      "method_shorty": "VL"
+    },
+    "markerNj9A0L": {
+      "rust_files": [
+        "crates/whatsapp-api/src/store/sticker_pack/was_scheduler.rs"
+      ],
+      "anchors": [],
+      "method": "A0L",
+      "class": "LX/Nj9;",
+      "method_shorty": "VL"
+    }
+  }
+}

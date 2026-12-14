@@ -41,7 +41,7 @@ mod was_tray;
 #[cfg(feature = "sticker-archives")]
 pub use picker_snapshot::{PickerRequest, PickerSnapshot, PickerSource, PickerTray};
 #[cfg(feature = "sticker-render")]
-pub use was_scheduler::{TrayRange, TrayRepeat, TrayScheduler, TrayTick};
+pub use was_scheduler::{TrayMarker, TrayRange, TrayRepeat, TrayScheduler, TrayTick};
 #[cfg(feature = "sticker-render")]
 pub use was_tray::TrayPlayback;
 mod provider;

@@ -21,6 +21,29 @@ pub struct TrayTick {
     pub finished: bool,
 }
 
+/// Which playback limits a named marker replaces.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum TrayMarker {
+    /// Use the start and duration of the marker.
+    Segment,
+    /// Replace only the lower limit.
+    Start,
+    /// Replace only the upper limit.
+    End,
+}
+
+// PRg.A01 uses Java equalsIgnoreCase, with no multi-character expansions.
+fn marker_matches(stored: &str, query: &str) -> bool {
+    fn fold(c: char) -> char {
+        let mut upper = c.to_uppercase();
+        let first = upper.next().unwrap_or(c);
+        let simple = if upper.next().is_none() { first } else { c };
+        simple.to_lowercase().next().unwrap_or(simple)
+    }
+    let same = |name: &str| name.chars().map(fold).eq(query.chars().map(fold));
+    same(stored) || stored.strip_suffix('\r').is_some_and(same)
+}
+
 /// Playback limits in absolute composition frames or normalized progress.
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum TrayRange {
@@ -85,6 +108,37 @@ impl TrayPlayback {
 }
 
 impl TrayScheduler<'_> {
+    /// Select the first matching name, ignoring case and one optional trailing
+    /// carriage return in the stored name. A missing or invalid marker leaves
+    /// the scheduler unchanged.
+    pub fn set_marker(&mut self, name: &str, selection: TrayMarker) -> Option<()> {
+        let marker = self.player.markers().find(|item| {
+            item["cm"]
+                .as_str()
+                .is_some_and(|stored| marker_matches(stored, name))
+        })?;
+        // PpQ.A03 00dc..0146 initializes both numeric values to zero.
+        let number = |key: &str| -> Option<f32> {
+            let Some(raw) = marker.get(key) else {
+                return Some(0.0);
+            };
+            let n = raw.as_f64()? as f32;
+            n.is_finite().then_some(n)
+        };
+        let start = number("tm")?;
+        let duration = number("dr")?;
+        // Nj9.A0K truncates independently, while A0J adds floats first.
+        let range = match selection {
+            TrayMarker::Segment => {
+                let first = start as i32;
+                TrayRange::Frames(first, first.checked_add(duration as i32)?)
+            }
+            TrayMarker::Start => TrayRange::First(start as i32),
+            TrayMarker::End => TrayRange::Last((start + duration) as i32),
+        };
+        self.set_range(range)
+    }
+
     /// Current absolute playback limits, including the fractional upper edge.
     pub fn bounds(&self) -> (f32, f32) {
         self.bounds
@@ -192,8 +246,11 @@ mod tests {
     use super::*;
     use crate::{model::sticker_pack::PackAnimation, store::sticker_pack::PickerTray};
     fn player() -> TrayPlayback {
+        marked("[]")
+    }
+    fn marked(markers: &str) -> TrayPlayback {
         PickerTray::Animation(PackAnimation{
-            animation_json:r#"{"v":"5.7.6","w":64,"h":64,"fr":10,"ip":2,"op":6.01,"layers":[{"ty":4,"ind":1,"ip":2,"op":3,"ks":{"p":{"k":[0,0]}},"shapes":[{"ty":"rc","p":{"k":[32,32]},"s":{"k":[32,32]},"r":{"k":0}},{"ty":"fl","c":{"k":[1,0,0,1]},"o":{"k":100},"r":1}]}]}"#.into(),
+            animation_json:r#"{"v":"5.7.6","w":64,"h":64,"fr":10,"ip":2,"op":6.01,"markers":MARKERS,"layers":[{"ty":4,"ind":1,"ip":2,"op":3,"ks":{"p":{"k":[0,0]}},"shapes":[{"ty":"rc","p":{"k":[32,32]},"s":{"k":[32,32]},"r":{"k":0}},{"ty":"fl","c":{"k":[1,0,0,1]},"o":{"k":100},"r":1}]}]}"#.replace("MARKERS",markers),
             metadata:None,overridden:false
         }).playback().unwrap()
     }
@@ -307,5 +364,43 @@ mod tests {
         assert_eq!(c.tick(100_000_000).unwrap().frame, 3.);
         c.set_range(TrayRange::Frames(9, 10)).unwrap();
         assert_eq!(c.bounds(), (6., 6.));
+    }
+
+    #[test]
+    fn marker_order_case_and_fractional_endpoints() {
+        let player = marked(r#"[{"cm":"Écho\r","tm":3.75,"dr":1.5},{"cm":"écho","tm":2,"dr":3}]"#);
+        assert_eq!(
+            player.marker_names().collect::<Vec<_>>(),
+            ["Écho\r", "écho"]
+        );
+        let mut clock = player
+            .scheduler(1., None, TrayRepeat::Restart, false)
+            .unwrap();
+        clock.set_marker("ÉCHO", TrayMarker::Segment).unwrap();
+        assert_eq!(clock.bounds(), (3., 4.99));
+        clock.set_marker("éCho\r", TrayMarker::End).unwrap();
+        assert_eq!(clock.bounds(), (3., 5.99));
+        clock.set_marker("écho", TrayMarker::Start).unwrap();
+        assert_eq!(clock.bounds(), (3., 5.));
+        assert!(!marker_matches("a\r\r", "a"));
+        assert!(!marker_matches("ß", "ss"));
+    }
+
+    #[test]
+    fn missing_or_invalid_markers_leave_a_running_clock_intact() {
+        let player = marked(
+            r#"[{"cm":"hold","tm":3},{"cm":"bad","tm":"invalid"},{"cm":"back","tm":4,"dr":-1}]"#,
+        );
+        let mut clock = player
+            .scheduler(1., Some(0), TrayRepeat::Restart, false)
+            .unwrap();
+        clock.tick(1).unwrap();
+        for name in ["absent", "bad", "back", "hold "] {
+            assert!(clock.set_marker(name, TrayMarker::Segment).is_none());
+        }
+        assert_eq!(clock.tick(50_000_001).unwrap().frame, 2.5);
+        clock.set_marker("hold", TrayMarker::Segment).unwrap();
+        assert_eq!(clock.bounds(), (3., 3.99));
+        assert_eq!(clock.tick(100_000_001).unwrap().frame, 3.);
     }
 }
