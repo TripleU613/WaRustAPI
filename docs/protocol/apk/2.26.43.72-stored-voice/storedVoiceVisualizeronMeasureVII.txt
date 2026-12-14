@@ -1,0 +1,81 @@
+# APK-derived structural disassembly: Lcom/whatsapp/media/conversation/waveforms/VoiceVisualizer;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method onMeasure(VII) flags=0x1 registers=11
+  # full signature: Lcom/whatsapp/media/conversation/waveforms/VoiceVisualizer;->onMeasure(II)V
+  0000..0006 op=71 invoke-static {v9}, Landroid/view/View$MeasureSpec;->getMode(I)I
+  0006..0008 op=0a move-result v5
+  0008..000e op=71 invoke-static {v9}, Landroid/view/View$MeasureSpec;->getSize(I)I
+  000e..0010 op=0a move-result v4
+  0010..0014 op=54 iget-object v6, v8, Lcom/whatsapp/media/conversation/waveforms/VoiceVisualizer;->A0F:Ljava/util/List;
+  0014..001a op=72 invoke-interface {v6}, Ljava/util/List;->isEmpty()Z
+  001a..001c op=0a move-result v0
+  001c..0020 op=38 if-eqz v0, +0x2c
+  0020..0022 op=01 move v3, v4
+  0022..0024 op=12 const/4 v2, #0x1
+  0024..0028 op=3d if-lez v4, +0x8
+  0028..002e op=14 const v0, #0x186a0
+  002e..0030 op=12 const/4 v1, #0x1
+  0030..0034 op=34 if-lt v4, v0, +0x3
+  0034..0036 op=12 const/4 v1, #0x0
+  0036..003c op=71 invoke-static {v3, v4}, LX/3q1;->A07(II)I
+  003c..003e op=0a move-result v0
+  003e..0040 op=82 int-to-float v0, v0
+  0040..0044 op=52 iget v7, v8, Lcom/whatsapp/media/conversation/waveforms/VoiceVisualizer;->A0B:F
+  0044..0048 op=2d cmpl-float v0, v0, v7
+  0048..004c op=3c if-gtz v0, +0x3
+  004c..004e op=12 const/4 v2, #0x0
+  004e..0052 op=38 if-eqz v1, +0x41
+  0052..0056 op=38 if-eqz v2, +0x3f
+  0056..005c op=72 invoke-interface {v6}, Ljava/util/List;->isEmpty()Z
+  005c..005e op=0a move-result v0
+  005e..0062 op=39 if-nez v0, +0x39
+  0062..0064 op=82 int-to-float v0, v4
+  0064..0066 op=c9 ?? v0, v7
+  0066..0068 op=89 float-to-double v0, v0
+  0068..006e op=71 invoke-static {v0, v1}, Ljava/lang/Math;->floor(D)D
+  006e..0070 op=0b move-result-wide v2
+  0070..0072 op=8a double-to-int v1, v2
+  0072..0074 op=28 goto +0x6
+  0074..007a op=70 invoke-direct {v8}, Lcom/whatsapp/media/conversation/waveforms/VoiceVisualizer;->getDesiredWidth()I
+  007a..007c op=0a move-result v3
+  007c..007e op=28 goto -0x2d
+  007e..0082 op=54 iget-object v0, v8, Lcom/whatsapp/media/conversation/waveforms/VoiceVisualizer;->A0E:Ljava/util/List;
+  0082..0088 op=71 invoke-static {v6, v0, v1}, LX/9fZ;->A00(Ljava/util/List;Ljava/util/List;I)V
+  0088..008a op=28 goto +0x20
+  008a..008c op=0d move-exception v6
+  008c..0090 op=62 sget-object v5, Ljava/util/Locale;->US:Ljava/util/Locale;
+  0090..0096 op=71 invoke-static {v4}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+  0096..0098 op=0c move-result-object v4
+  0098..009e op=71 invoke-static {v7}, Ljava/lang/Float;->valueOf(F)Ljava/lang/Float;
+  009e..00a0 op=0c move-result-object v3
+  00a0..00a6 op=71 invoke-static {v1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+  00a6..00a8 op=0c move-result-object v2
+  00a8..00aa op=12 const/4 v0, #0x3
+  00aa..00ae op=23 new-array v1, v0, [Ljava/lang/Object;
+  00ae..00b4 op=71 invoke-static {v4, v3, v2, v1}, LX/1Xm;->A0C(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;[Ljava/lang/Object;)V
+  00b4..00b8 op=1a const-string v0, "widthUpperBound %d / segmentSpacing %.2f = maxNumSegments %d"
+  00b8..00be op=71 invoke-static {v5, v0, v1}, Ljava/lang/String;->format(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+  00be..00c0 op=0c move-result-object v0
+  00c0..00c6 op=71 invoke-static {v0, v6}, Lcom/whatsapp/infra/logging/Log;->e(Ljava/lang/String;Ljava/lang/Throwable;)V
+  00c6..00c8 op=27 throw v6
+  00c8..00ce op=70 invoke-direct {v8}, Lcom/whatsapp/media/conversation/waveforms/VoiceVisualizer;->getDesiredWidth()I
+  00ce..00d0 op=0a move-result v3
+  00d0..00d4 op=15 const/high16 v0, #0x40000000
+  00d4..00d8 op=32 if-eq v5, v0, +0xa
+  00d8..00dc op=15 const/high16 v0, #0x80000000
+  00dc..00e0 op=33 if-ne v5, v0, +0xe
+  00e0..00e6 op=71 invoke-static {v3, v4}, Ljava/lang/Math;->min(II)I
+  00e6..00e8 op=0a move-result v4
+  00e8..00ee op=71 invoke-static {v10}, Landroid/view/View$MeasureSpec;->getSize(I)I
+  00ee..00f0 op=0a move-result v0
+  00f0..00f6 op=6e invoke-virtual {v8, v4, v0}, Landroid/view/View;->setMeasuredDimension(II)V
+  00f6..00f8 op=0e return-void
+  00f8..00fa op=01 move v4, v3
+  00fa..00fc op=28 goto -0x9
+  # exception table: 1 try range(s)
+  # catch Ljava/lang/Exception; code_units 003f..0045 -> 0045
+  # catch Ljava/lang/OutOfMemoryError; code_units 003f..0045 -> 0045
+.end method

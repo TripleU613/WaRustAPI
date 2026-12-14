@@ -345,3 +345,39 @@ and input events. Tests cover notification order, cancellation, odd dimensions,
 visibility and degenerate ranges. **Unknown.** Parent measurement, platform
 gesture detector callbacks, resource colors, playback binding and handset
 rendering remain outside this model. The control requires no field 19 samples.
+
+## Stored voice segments
+
+**Confirmed, Android 2.26.43.72.** [Audio ingress](apk/2.26.43.72-media-audio-ingress/audio-projector.txt)
+shows Etl.A00 forwarding 1–192 waveform bytes to AQa. The
+[display chain](apk/2.26.43.72-stored-voice/) starts with AQa constructors
+assigning A09 and installing Akq case 34 as lazy A06. Akq.invoke at 0030..0068
+divides signed bytes by 100 in float. J3w.A08 reads the list via 6oe.A1C.
+AudioPlayerView.A02 sends it with a playback ratio to VoiceVisualizer.A05
+and hides VoiceNoteSeekBar tracks. This resolves the stored sample path
+separately from the audio preview callback.
+
+**Confirmed.** A05 copies into source and display lists. onMeasure uses the
+integer display width and only resamples from source when the width bound
+is positive, below 100000, and differs by more than one spacing. 9fZ.A00
+interpolates up to the original last value when expanding. When shrinking,
+it accumulates the output/input ratio and averages each group crossing one,
+then emits a remaining partial group. setPlaybackPercentage retains its prior
+value for ratios outside [0,1] or NaN.
+
+**Confirmed.** onDraw and A01 walk the stored list backwards from one
+spacing inside the right inset. A02 centers vertical lines within the padded
+height, floors amplitude at 0.006 and skips centers left of padding minus
+stroke width. A clipped second pass colors the played portion, including
+partial strokes. The optional filled and outlined bubble uses full view
+height for its center. The seek thumb uses its own padded center.
+
+**Observed offline.** Rust `model::voice_segments::StoredVoice` keeps both
+lists outside the event journal. Its frame takes resolved pixel dimensions,
+uses shared outer bounds for the waveform and seek overlay and returns draw
+geometry. The 100000-segment allocation guard is local. Java arithmetic
+checks covered all source lengths 1–192 and targets 0–256. Tests cover
+remeasurement, sample signs, clipping, invalid progress and minimum height.
+
+**Inferred.** Shared outer bounds approximate the player layout. **Unknown.**
+Resource colors, device rasterization and live recording animation are unverified.

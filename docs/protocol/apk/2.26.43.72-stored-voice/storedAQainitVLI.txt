@@ -1,0 +1,21 @@
+# APK-derived structural disassembly: LX/AQa;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method <init>(VLI) flags=0x10001 registers=13
+  # full signature: LX/AQa;-><init>([BI)V
+  0000..0002 op=12 const/4 v1, #0x0
+  0002..0004 op=12 const/4 v4, #0x0
+  0004..0006 op=07 move-object v0, v10
+  0006..0008 op=07 move-object v2, v11
+  0008..000a op=01 move v3, v12
+  000a..000c op=01 move v5, v4
+  000c..000e op=01 move v6, v4
+  000e..0010 op=01 move v7, v4
+  0010..0012 op=01 move v8, v4
+  0012..0014 op=01 move v9, v4
+  0014..001a op=76 invoke-direct/range {v0..v9}, LX/AQa;-><init>(Ljava/lang/String;[BIIIIIZZ)V
+  001a..001c op=0e return-void
+  # exception table: 0 try range(s)
+.end method

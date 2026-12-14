@@ -1,0 +1,107 @@
+# APK-derived structural disassembly: Lcom/whatsapp/media/conversation/waveforms/VoiceVisualizer;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method onDraw(VL) flags=0x1 registers=11
+  # full signature: Lcom/whatsapp/media/conversation/waveforms/VoiceVisualizer;->onDraw(Landroid/graphics/Canvas;)V
+  0000..0006 op=6f invoke-super {v9, v10}, Landroid/view/View;->onDraw(Landroid/graphics/Canvas;)V
+  0006..000a op=54 iget-object v2, v9, Lcom/whatsapp/media/conversation/waveforms/VoiceVisualizer;->A0D:Ljava/util/LinkedList;
+  000a..0010 op=6e invoke-virtual {v2}, Ljava/util/AbstractCollection;->isEmpty()Z
+  0010..0012 op=0a move-result v0
+  0012..0016 op=38 if-eqz v0, +0xb
+  0016..001a op=54 iget-object v0, v9, Lcom/whatsapp/media/conversation/waveforms/VoiceVisualizer;->A0E:Ljava/util/List;
+  001a..0020 op=72 invoke-interface {v0}, Ljava/util/List;->isEmpty()Z
+  0020..0022 op=0a move-result v0
+  0022..0026 op=38 if-eqz v0, +0x3
+  0026..0028 op=0e return-void
+  0028..002c op=54 iget-object v1, v9, Lcom/whatsapp/media/conversation/waveforms/VoiceVisualizer;->A0E:Ljava/util/List;
+  002c..0032 op=72 invoke-interface {v1}, Ljava/util/List;->isEmpty()Z
+  0032..0034 op=0a move-result v0
+  0034..0038 op=15 const/high16 v6, #0x3f800000
+  0038..003a op=12 const/4 v5, #0x0
+  003a..003e op=38 if-eqz v0, +0x95
+  003e..0044 op=6e invoke-virtual {v2}, Ljava/util/AbstractCollection;->size()I
+  0044..0046 op=0a move-result v4
+  0046..004a op=53 iget-wide v2, v9, Lcom/whatsapp/media/conversation/waveforms/VoiceVisualizer;->A03:J
+  004a..004e op=16 const-wide/16 v7, #0x0
+  004e..0052 op=31 cmp-long v0, v2, v7
+  0052..0056 op=38 if-eqz v0, +0x87
+  0056..005c op=71 invoke-static {}, Landroid/os/SystemClock;->elapsedRealtime()J
+  005c..005e op=0b move-result-wide v0
+  005e..0060 op=bc sub-long/2addr v0, v2
+  0060..0062 op=85 long-to-float v3, v0
+  0062..0064 op=c8 mul-float/2addr v3, v6
+  0064..0068 op=53 iget-wide v1, v9, Lcom/whatsapp/media/conversation/waveforms/VoiceVisualizer;->A04:J
+  0068..006a op=85 long-to-float v0, v1
+  006a..006c op=c9 ?? v3, v0
+  006c..006e op=01 move v6, v3
+  006e..0072 op=54 iget-object v0, v9, Lcom/whatsapp/media/conversation/waveforms/VoiceVisualizer;->A0L:Landroid/graphics/Paint;
+  0072..0078 op=70 invoke-direct {v9, v10, v0, v6, v4}, Lcom/whatsapp/media/conversation/waveforms/VoiceVisualizer;->A01(Landroid/graphics/Canvas;Landroid/graphics/Paint;FI)V
+  0078..007c op=52 iget v0, v9, Lcom/whatsapp/media/conversation/waveforms/VoiceVisualizer;->A00:F
+  007c..0080 op=2d cmpl-float v0, v0, v5
+  0080..0084 op=3d if-lez v0, +0x2a
+  0084..008a op=6e invoke-virtual {v10}, Landroid/graphics/Canvas;->save()I
+  008a..0090 op=6e invoke-virtual {v9}, Landroid/view/View;->getPaddingLeft()I
+  0090..0092 op=0a move-result v0
+  0092..0094 op=82 int-to-float v2, v0
+  0094..0098 op=52 iget v0, v9, Lcom/whatsapp/media/conversation/waveforms/VoiceVisualizer;->A0B:F
+  0098..009a op=c7 ?? v2, v0
+  009a..00a0 op=71 invoke-static {v9}, LX/3q7;->A08(Landroid/view/View;)I
+  00a0..00a2 op=0a move-result v0
+  00a2..00a4 op=82 int-to-float v1, v0
+  00a4..00a8 op=52 iget v0, v9, Lcom/whatsapp/media/conversation/waveforms/VoiceVisualizer;->A00:F
+  00a8..00aa op=c8 mul-float/2addr v1, v0
+  00aa..00b0 op=6e invoke-virtual {v9}, Landroid/view/View;->getPaddingLeft()I
+  00b0..00b2 op=0a move-result v0
+  00b2..00b4 op=82 int-to-float v0, v0
+  00b4..00b6 op=c6 ?? v1, v0
+  00b6..00bc op=71 invoke-static {v9}, LX/3q0;->A04(Landroid/view/View;)F
+  00bc..00be op=0a move-result v0
+  00be..00c4 op=6e invoke-virtual {v10, v2, v5, v1, v0}, Landroid/graphics/Canvas;->clipRect(FFFF)Z
+  00c4..00c8 op=54 iget-object v0, v9, Lcom/whatsapp/media/conversation/waveforms/VoiceVisualizer;->A0K:Landroid/graphics/Paint;
+  00c8..00ce op=70 invoke-direct {v9, v10, v0, v6, v4}, Lcom/whatsapp/media/conversation/waveforms/VoiceVisualizer;->A01(Landroid/graphics/Canvas;Landroid/graphics/Paint;FI)V
+  00ce..00d4 op=6e invoke-virtual {v10}, Landroid/graphics/Canvas;->restore()V
+  00d4..00d8 op=52 iget v0, v9, Lcom/whatsapp/media/conversation/waveforms/VoiceVisualizer;->A07:F
+  00d8..00dc op=2d cmpl-float v0, v0, v5
+  00dc..00e0 op=38 if-eqz v0, +0x3a
+  00e0..00e6 op=71 invoke-static {v9}, LX/3q7;->A08(Landroid/view/View;)I
+  00e6..00e8 op=0a move-result v0
+  00e8..00ea op=82 int-to-float v4, v0
+  00ea..00ee op=52 iget v1, v9, Lcom/whatsapp/media/conversation/waveforms/VoiceVisualizer;->A0I:F
+  00ee..00f2 op=15 const/high16 v0, #0x40000000
+  00f2..00f4 op=c9 ?? v1, v0
+  00f4..00f6 op=c7 ?? v4, v1
+  00f6..00fa op=52 iget v0, v9, Lcom/whatsapp/media/conversation/waveforms/VoiceVisualizer;->A00:F
+  00fa..00fc op=c8 mul-float/2addr v4, v0
+  00fc..0102 op=6e invoke-virtual {v9}, Landroid/view/View;->getPaddingLeft()I
+  0102..0104 op=0a move-result v0
+  0104..0106 op=82 int-to-float v0, v0
+  0106..0108 op=c7 ?? v0, v1
+  0108..010a op=c6 ?? v4, v0
+  010a..0110 op=71 invoke-static {v9}, LX/8t2;->A01(Landroid/view/View;)F
+  0110..0112 op=0a move-result v3
+  0112..0116 op=54 iget-object v2, v9, Lcom/whatsapp/media/conversation/waveforms/VoiceVisualizer;->A0J:Landroid/graphics/Paint;
+  0116..011c op=71 invoke-static {v2}, LX/3q0;->A1E(Landroid/graphics/Paint;)V
+  011c..0120 op=52 iget v0, v9, Lcom/whatsapp/media/conversation/waveforms/VoiceVisualizer;->A01:I
+  0120..0126 op=6e invoke-virtual {v2, v0}, Landroid/graphics/Paint;->setColor(I)V
+  0126..012a op=52 iget v0, v9, Lcom/whatsapp/media/conversation/waveforms/VoiceVisualizer;->A07:F
+  012a..0130 op=6e invoke-virtual {v10, v4, v3, v0, v2}, Landroid/graphics/Canvas;->drawCircle(FFFLandroid/graphics/Paint;)V
+  0130..0136 op=71 invoke-static {v2}, LX/3q0;->A1D(Landroid/graphics/Paint;)V
+  0136..013a op=52 iget v0, v9, Lcom/whatsapp/media/conversation/waveforms/VoiceVisualizer;->A02:I
+  013a..0140 op=6e invoke-virtual {v2, v0}, Landroid/graphics/Paint;->setColor(I)V
+  0140..0144 op=52 iget v1, v9, Lcom/whatsapp/media/conversation/waveforms/VoiceVisualizer;->A07:F
+  0144..0148 op=52 iget v0, v9, Lcom/whatsapp/media/conversation/waveforms/VoiceVisualizer;->A08:F
+  0148..014a op=c6 ?? v1, v0
+  014a..0150 op=6e invoke-virtual {v10, v4, v3, v1, v2}, Landroid/graphics/Canvas;->drawCircle(FFFLandroid/graphics/Paint;)V
+  0150..0154 op=55 iget-boolean v0, v9, Lcom/whatsapp/media/conversation/waveforms/VoiceVisualizer;->A06:Z
+  0154..0158 op=38 if-eqz v0, -0x97
+  0158..015e op=6e invoke-virtual {v9}, Landroid/view/View;->invalidate()V
+  015e..0160 op=0e return-void
+  0160..0162 op=12 const/4 v6, #0x0
+  0162..0164 op=28 goto -0x7a
+  0164..016a op=72 invoke-interface {v1}, Ljava/util/List;->size()I
+  016a..016c op=0a move-result v4
+  016c..016e op=28 goto -0x7f
+  # exception table: 0 try range(s)
+.end method

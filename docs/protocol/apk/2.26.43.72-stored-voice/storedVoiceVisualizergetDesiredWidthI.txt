@@ -1,0 +1,17 @@
+# APK-derived structural disassembly: Lcom/whatsapp/media/conversation/waveforms/VoiceVisualizer;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method getDesiredWidth(I) flags=0x2 registers=3
+  # full signature: Lcom/whatsapp/media/conversation/waveforms/VoiceVisualizer;->getDesiredWidth()I
+  0000..0004 op=54 iget-object v0, v2, Lcom/whatsapp/media/conversation/waveforms/VoiceVisualizer;->A0E:Ljava/util/List;
+  0004..000a op=72 invoke-interface {v0}, Ljava/util/List;->size()I
+  000a..000c op=0a move-result v0
+  000c..000e op=82 int-to-float v1, v0
+  000e..0012 op=52 iget v0, v2, Lcom/whatsapp/media/conversation/waveforms/VoiceVisualizer;->A0B:F
+  0012..0014 op=c8 mul-float/2addr v1, v0
+  0014..0016 op=87 float-to-int v0, v1
+  0016..0018 op=0f return v0
+  # exception table: 0 try range(s)
+.end method

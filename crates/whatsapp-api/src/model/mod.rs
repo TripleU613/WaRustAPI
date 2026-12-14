@@ -28,6 +28,7 @@ pub mod sticker_pack;
 pub mod time;
 pub mod video;
 pub mod voice_seek;
+pub mod voice_segments;
 pub mod waveform;
 
 pub use ids::{

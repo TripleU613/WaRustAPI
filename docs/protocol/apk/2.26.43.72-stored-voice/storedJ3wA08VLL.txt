@@ -1,0 +1,33 @@
+# APK-derived structural disassembly: LX/J3w;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A08(VLL) flags=0x19 registers=4
+  # full signature: LX/J3w;->A08(LX/J3w;LX/9JM;)V
+  0000..0006 op=70 invoke-direct {v2}, LX/J3w;->getAudioPlayerView()Lcom/whatsapp/search/audio/views/itemviews/AudioPlayerView;
+  0006..0008 op=0c move-result-object v0
+  0008..000e op=6e invoke-virtual {v0}, Landroid/view/View;->getTag()Ljava/lang/Object;
+  000e..0010 op=0c move-result-object v0
+  0010..0014 op=38 if-eqz v0, +0x28
+  0014..0018 op=54 iget-object v1, v3, LX/18U;->A0j:LX/1dW;
+  0018..001e op=70 invoke-direct {v2}, LX/J3w;->getAudioPlayerView()Lcom/whatsapp/search/audio/views/itemviews/AudioPlayerView;
+  001e..0020 op=0c move-result-object v0
+  0020..0026 op=71 invoke-static {v0, v1}, LX/8t4;->A1Y(Landroid/view/View;Ljava/lang/Object;)Z
+  0026..0028 op=0a move-result v0
+  0028..002c op=38 if-eqz v0, +0x1c
+  002c..0030 op=54 iget-object v0, v3, LX/9JQ;->A00:LX/1eN;
+  0030..0034 op=54 iget-object v0, v0, LX/1eM;->A02:LX/1eI;
+  0034..0038 op=1f check-cast v0, LX/AQa;
+  0038..003c op=38 if-eqz v0, +0x11
+  003c..0040 op=54 iget-object v0, v0, LX/AQa;->A06:LX/00p;
+  0040..0046 op=71 invoke-static {v0}, LX/6oe;->A1C(LX/00p;)Ljava/util/List;
+  0046..0048 op=0c move-result-object v1
+  0048..004c op=38 if-eqz v1, +0x9
+  004c..0052 op=70 invoke-direct {v2}, LX/J3w;->getAudioPlayerView()Lcom/whatsapp/search/audio/views/itemviews/AudioPlayerView;
+  0052..0054 op=0c move-result-object v0
+  0054..005a op=6e invoke-virtual {v0, v1}, Lcom/whatsapp/search/audio/views/itemviews/AudioPlayerView;->A02(Ljava/util/List;)V
+  005a..0060 op=71 invoke-static {v2}, LX/J3w;->A04(LX/J3w;)V
+  0060..0062 op=0e return-void
+  # exception table: 0 try range(s)
+.end method
