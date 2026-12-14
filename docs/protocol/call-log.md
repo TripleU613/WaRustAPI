@@ -2831,3 +2831,22 @@ Run xtask apk-call-orientation with
 Expect bind, none, unbind. **Inferred** callback names describe the calls to
 CkZ with port or null. **Unknown** native effects and runtime flag values.
 Surface validity remains an explicit input independent of these callbacks.
+
+### Video port lookup and attachment
+
+**Confirmed** in [Android 2.26.43.72](apk/2.26.43.72-call-attach/).
+FDM.A00 returns the camera provider's self port before checking A0K.
+For local keys without a preview it still checks the peer cache. A miss
+creates a peer via STF.A00 or a preview via STF.A01 with false and
+(0x4f0e or VoipNativeImpl.A0D). Only new previews run A09 automatically.
+A09 tests bit 2 of 0x3b2c. Missing call state uses BRX, RECEIVED_CALL
+forces black and other states use 1Cp.A05. A02 accepts an independently
+supplied port. Its local branch returns on virtual camera override before
+checking permission. Remote binding checks A0C. Successful submissions
+register FJU for local and FJV for remote completion.
+
+Run xtask apk-call-orientation with
+`{"mode":2,"active":false,"transitions":[{"render":{"state":{"local":[1]},"actions":[{"lookup":{"key":1,"camera":false,"valid":false,"gate":false,"a0d":true,"pre_render":{"flags":2,"received":null,"classified":true,"fallback":false}}},{"attach":[1,false,false]}]}}]}`.
+Expect new_preview [true,false] and attach_preview.
+**Unknown** native allocation and completion results. Inputs supply
+predicate values. Binding submission does not imply a successful callback.

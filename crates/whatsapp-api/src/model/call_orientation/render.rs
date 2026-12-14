@@ -35,10 +35,58 @@ pub struct PauseInfo {
     pub keep_sharing: bool,
 }
 
+/// FDM.A09 preview pre-render inputs.
+#[derive(Debug, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct PreRender {
+    /// Configuration 0x3b2c.
+    pub flags: i32,
+    /// None for absent state, otherwise whether RECEIVED_CALL.
+    pub received: Option<bool>,
+    /// 1Cp.A05 result.
+    pub classified: bool,
+    /// FvZ.BRX result.
+    pub fallback: bool,
+}
+
+impl PreRender {
+    fn black(&self) -> Option<bool> {
+        // A09 0020, 0048..007c. Missing state routes to BRX.
+        (self.flags & 2 != 0).then_some(
+            self.received
+                .map_or(self.fallback, |r| r || self.classified),
+        )
+    }
+}
+
+/// A00 lookup inputs. Surface validity applies only to newly allocated peers.
+#[derive(Debug, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Lookup {
+    /// Participant ordinal.
+    pub key: u32,
+    /// DBg.A1N camera predicate.
+    pub camera: bool,
+    /// Newly created peer surface.
+    pub valid: bool,
+    /// 0x4f0e gate.
+    pub gate: bool,
+    /// A0D field read if the gate is false.
+    pub a0d: bool,
+    /// Preview initialization.
+    pub pre_render: PreRender,
+}
+
 /// Operations in invocation order.
 #[derive(Debug, Deserialize)]
 #[serde(rename_all = "snake_case", deny_unknown_fields)]
 pub enum Action {
+    /// A00 port lookup.
+    Lookup(Lookup),
+    /// A02 supplied port key, virtual camera override and permission denial.
+    Attach(u32, bool, bool),
+    /// A09 refresh.
+    PreRender(PreRender),
     /// COI key and optional call info.
     Pause(u32, Option<PauseInfo>),
     /// COJ key.
@@ -61,6 +109,22 @@ pub enum Action {
 #[derive(Debug, Serialize, PartialEq, Eq)]
 #[serde(rename_all = "snake_case")]
 pub enum Effect {
+    /// Returned getSelfVideoPort directly.
+    CameraPort,
+    /// Cached new peer.
+    NewPeer,
+    /// Preview factory final flag and optional black pre-render call.
+    NewPreview(bool, Option<bool>),
+    /// shouldDrawBlackColorPreRender argument.
+    Black(bool),
+    /// Virtual camera override suppressed local binding.
+    Suppressed,
+    /// Camera permission missing.
+    Denied,
+    /// Submitted Ckh and registered FJU.
+    AttachPreview,
+    /// Submitted CkZ and registered FJV.
+    AttachPeer,
     /// No port or stream operation. Request membership can still change.
     None,
     /// Set local preview dimensions.
@@ -112,8 +176,52 @@ pub struct Report {
 }
 
 impl State {
+    fn lookup(&mut self, input: Lookup) -> Effect {
+        let key = input.key;
+        let local = self.local.contains(&key);
+        // A00 0008..0068 consults the camera before either cache.
+        if local && input.camera {
+            return Effect::CameraPort;
+        }
+        if (local && self.preview) || self.peers.contains_key(&key) {
+            return Effect::Reused;
+        }
+        if local {
+            self.preview = true;
+            // A00 009a..00f2 calls STF.A01(false, gate || A0D) then A09.
+            Effect::NewPreview(input.gate || input.a0d, input.pre_render.black())
+        } else {
+            self.peers.insert(key, input.valid);
+            Effect::NewPeer
+        }
+    }
+
     fn apply(&mut self, action: Action) -> Effect {
         match action {
+            Action::Lookup(input) => self.lookup(input),
+            Action::PreRender(info) => {
+                if self.preview {
+                    info.black().map_or(Effect::None, Effect::Black)
+                } else {
+                    Effect::None
+                }
+            }
+            // A02 checks override before permission, then registers a completion listener.
+            Action::Attach(key, suppressed, denied) => {
+                if self.local.contains(&key) {
+                    if suppressed {
+                        Effect::Suppressed
+                    } else if denied {
+                        Effect::Denied
+                    } else {
+                        Effect::AttachPreview
+                    }
+                } else if self.guarded.contains(&key) {
+                    Effect::None
+                } else {
+                    Effect::AttachPeer
+                }
+            }
             // COI 0040..00ba. Missing call info follows the stop branch.
             Action::Pause(key, info) => {
                 if self.requested.contains(&key)
@@ -228,6 +336,44 @@ impl History {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn camera_precedes_cache_and_override_precedes_permission() {
+        let mut state = State {
+            local: [1].into(),
+            ..State::default()
+        };
+        let lookup = |camera| {
+            Action::Lookup(Lookup {
+                key: 1,
+                camera,
+                valid: false,
+                gate: false,
+                a0d: true,
+                pre_render: PreRender {
+                    flags: 2,
+                    received: None,
+                    classified: true,
+                    fallback: false,
+                },
+            })
+        };
+        assert_eq!(
+            state.apply(lookup(false)),
+            Effect::NewPreview(true, Some(false))
+        );
+        assert_eq!(state.apply(lookup(true)), Effect::CameraPort);
+        assert_eq!(state.apply(lookup(false)), Effect::Reused);
+        assert_eq!(
+            state.apply(Action::Attach(1, true, true)),
+            Effect::Suppressed
+        );
+        assert_eq!(state.apply(Action::Attach(1, false, true)), Effect::Denied);
+        assert_eq!(
+            state.apply(Action::Attach(1, false, false)),
+            Effect::AttachPreview
+        );
+    }
+
     #[test]
     fn callback_order_distinguishes_guards_and_requests() {
         let mut state = State {
