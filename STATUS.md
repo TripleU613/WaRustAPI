@@ -1,3 +1,5 @@
+**Initial sticker content (2026-12-14, offline).** [Pack content](docs/protocol/sticker-packs.md#initial-picker-content) separates retained and visible sticker positions and respects the progress snapshot. Android source loading remains unverified.
+
 **Sticker picker publication (2026-12-14, offline).** [Provider rows](docs/protocol/sticker-packs.md#provider-picker-publication) now follow the Android callback order, first-ID selection and signed sort key with UTF-16 ties. Real device publication remains unverified.
 
 **Provider pack observers (2026-12-14, offline).** [Version updates](docs/protocol/sticker-packs.md#provider-pack-observers) now reach the host after commit. Picker rows inherit the prior numeric value when the incoming value is zero. Android dispatch timing remains unverified.

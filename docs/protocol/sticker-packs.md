@@ -790,3 +790,13 @@ In [APH.CJ4](apk/2.26.43.72-sticker-flow-publication/flowAPHCJ4.txt), [07Z.A17](
 **Inferred mapping.** ProviderFlow models provider rows only. Begin and Progress represent 9Tt, Installed represents the replacement and Remove folds both filters together. Updated inherits a zero sort key from the old row. The returned slice stands in for publication. IDs use the provider encoding and Java String ordering over UTF-16 units.
 
 **Unknown.** Progress units, the independent effect of A0F, nonprovider rows, native scheduling and rendering remain unverified.
+
+### Initial picker content
+
+**Confirmed in Android 2.26.43.72.** [StickerPackFlow.A01](apk/2.26.43.72-sticker-flow-content/contentStickerPackFlowA01.txt) copies 8uv.A01 before suspending. At 0126..015e it joins AHF.A0K, ABC.A01, ABC.A03 and AHF.A0I with literal hyphens. Missing ABC supplies two nulls at 0166. The [prefix](apk/2.26.43.72-sticker-flow-content/content1XlA16.txt), [middle](apk/2.26.43.72-sticker-flow-content/content3q4A1J.txt) and [suffix](apk/2.26.43.72-sticker-flow-content/content1XlA0x.txt) use Java append. Thus null collides with literal "null" and field boundaries can collide with embedded hyphens. 2LD.A1B keeps the first record and [ABK.A03](apk/2.26.43.72-sticker-flow-content/contentABKA03.txt) assigns the list before the 0066..0082 resume branch. A present ID selects 9Tt even at zero progress. Otherwise A9U.A00 creates 9Tu.
+
+[A9U.A01](apk/2.26.43.72-sticker-flow-content/contentA9UA01.txt) returns that list unchanged when 0r3 is absent. [A9U.A02](apk/2.26.43.72-sticker-flow-content/contentA9UA02.txt) bypasses filtering when A0G equals one, ABK.A02 returns user_created or BSy is true. Otherwise [AHF.A07](apk/2.26.43.72-sticker-flow-content/contentAHFA07.txt) excludes a record if ABC.A07 or AHF.A04 equals one. Exclusion cannot promote a later duplicate.
+
+**Inferred mapping.** ProviderFlowEntry::initial accepts a host snapshot keyed by encoded ID. PickerContent::project returns original indices for both stages. A provisional row has no ready view. A ready view can be empty. Callers supply the resolved type and BSy result.
+
+**Unknown.** The device source loader, side effects during suspension, feature policy behind BSy and rendered results remain unverified.

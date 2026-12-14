@@ -2184,11 +2184,32 @@
       "description": "new, apply and entries publish the first row per ID sorted by signed a00 then UTF-16 ID. Requires sticker-archives."
     },
     {
+      "symbol": "whatsapp_api::store::sticker_pack::PickerSticker",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Borrowed a0k, labels, file_hash, metadata_flag and record_flag for one sticker. Requires sticker-archives."
+    },
+    {
+      "symbol": "whatsapp_api::store::sticker_pack::PickerContent",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "project returns retained indices and optional visible indices for initial pack content. Requires sticker-archives."
+    },
+    {
+      "symbol": "whatsapp_api::store::sticker_pack::PickerVisibility",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Host pack_flag, resolved pack_type and optional bsy input for ready rows. Requires sticker-archives."
+    },
+    {
       "symbol": "whatsapp_api::store::sticker_pack::ProviderFlowEntry",
       "x-cli": null,
       "x-transport": ["library"],
       "x-live": false,
-      "description": "Provider picker row with optional signed progress. Requires sticker-archives."
+      "description": "Provider picker row with optional signed progress. initial reads the progress snapshot and projects content. Requires sticker-archives."
     },
     {
       "symbol": "whatsapp_api::store::sticker_pack::ProviderFlowEvent",

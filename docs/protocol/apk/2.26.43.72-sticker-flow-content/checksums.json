@@ -1,0 +1,54 @@
+{
+  "content1XlA0x.txt": {
+    "bytes": 906,
+    "sha256": "6ea852b5d991eef872616fee7fcd473bca005c161bf87768ea4664ec457f1174"
+  },
+  "content1XlA16.txt": {
+    "bytes": 753,
+    "sha256": "852ba9a787d7dc5422d433738c59a55a69b4b4d31fa93ab48e4be17ac0378d56"
+  },
+  "content2L9A1O.txt": {
+    "bytes": 556,
+    "sha256": "78c6f34550cfa132774723dd9d7315a339a2df626405189e317bc946fd90029f"
+  },
+  "content3q4A1J.txt": {
+    "bytes": 896,
+    "sha256": "8c5f4457b520e8d64ec1b17919113e0adefa0e46838ba868deefa948f17b1422"
+  },
+  "contentA9UA01.txt": {
+    "bytes": 1731,
+    "sha256": "529a9b83c6179a76556fcf1756c852a6cb862e85a11fe82bfe60b3faa41b3763"
+  },
+  "contentA9UA02.txt": {
+    "bytes": 1205,
+    "sha256": "8be60529d30e461caf8b677c650b16b8a924440baebb070e25642dd87e098f27"
+  },
+  "contentABKA03.txt": {
+    "bytes": 645,
+    "sha256": "2daa4d34f9d0d3b8cf60a45fe59c91ea750435119962a3cb50e5eeca40129371"
+  },
+  "contentAHFA07.txt": {
+    "bytes": 809,
+    "sha256": "a2082e6517c2c116f7c2468f5931c112ee76a0c3d8e037caafb220a981937ce2"
+  },
+  "contentStickerPackFlowA01.txt": {
+    "bytes": 7614,
+    "sha256": "0a2160c93cf9d391d2506c40f7093daca06ccb8f8620e3c8a2bcf04202095d96"
+  },
+  "inventory.json": {
+    "bytes": 2741,
+    "sha256": "362fcbfe5a062331bf8c4ee4c0eb6b616ee57b7a34d020c1a8b631aa9740a13a"
+  },
+  "manifest.json": {
+    "bytes": 1000,
+    "sha256": "af9eafff8b7060c2d4513d4adb98ec0d35c98c8b86dcf2b4ab47a31ae8fd25ef"
+  },
+  "targets.json": {
+    "bytes": 3357,
+    "sha256": "828da06df33a81eb6c9f3526f0ca516cb031ff66ec8cb31b278590c2458c7a1c"
+  },
+  "tokens.json": {
+    "bytes": 23020,
+    "sha256": "eb23b56ce46354e68e6c09f38d69e568e8c3a7c012bc02450e15454531cb002a"
+  }
+}
