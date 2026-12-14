@@ -1,0 +1,34 @@
+# APK-derived structural disassembly: LX/FDM;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method COJ(VL) flags=0x1 registers=5
+  # full signature: LX/FDM;->COJ(Lcom/whatsapp/calling/infra/videoport/VideoPort;)V
+  0000..0006 op=72 invoke-interface {v4}, Lcom/whatsapp/calling/infra/videoport/VideoPort;->getJid()Lcom/whatsapp/infra/core/jid/Jid;
+  0006..0008 op=0c move-result-object v2
+  0008..000c op=54 iget-object v0, v3, LX/FDM;->A0B:Ljava/util/concurrent/ConcurrentHashMap;
+  000c..0012 op=6e invoke-virtual {v0, v2}, Ljava/util/AbstractMap;->containsKey(Ljava/lang/Object;)Z
+  0012..0014 op=0a move-result v0
+  0014..0018 op=39 if-nez v0, +0x27
+  0018..001c op=54 iget-object v0, v3, LX/FDM;->A0C:Ljava/util/concurrent/ConcurrentHashMap;
+  001c..0022 op=6e invoke-virtual {v0, v2}, Ljava/util/AbstractMap;->containsKey(Ljava/lang/Object;)Z
+  0022..0024 op=0a move-result v0
+  0024..0028 op=39 if-nez v0, +0x1f
+  0028..002e op=70 invoke-direct {v3, v2}, LX/FDM;->A04(Lcom/whatsapp/infra/core/jid/Jid;)Z
+  002e..0030 op=0a move-result v0
+  0030..0034 op=39 if-nez v0, +0xe
+  0034..0038 op=54 iget-object v0, v3, LX/FDM;->A08:LX/05a;
+  0038..003e op=71 invoke-static {v0}, LX/05a;->A03(LX/05a;)Ljava/lang/Object;
+  003e..0040 op=0c move-result-object v1
+  0040..0044 op=1f check-cast v1, LX/FvZ;
+  0044..0046 op=12 const/4 v0, #0x0
+  0046..004c op=72 invoke-interface {v1, v4, v0, v2}, LX/FvZ;->CkZ(Lcom/whatsapp/calling/infra/videoport/VideoPort;LX/Mt1;Lcom/whatsapp/infra/core/jid/Jid;)V
+  004c..0050 op=54 iget-object v0, v3, LX/FDM;->A08:LX/05a;
+  0050..0056 op=71 invoke-static {v0}, LX/05a;->A03(LX/05a;)Ljava/lang/Object;
+  0056..0058 op=0c move-result-object v0
+  0058..005c op=1f check-cast v0, LX/FvZ;
+  005c..0062 op=72 invoke-interface {v0, v2}, LX/FvZ;->startVideoRenderStream(Lcom/whatsapp/infra/core/jid/Jid;)V
+  0062..0064 op=0e return-void
+  # exception table: 0 try range(s)
+.end method

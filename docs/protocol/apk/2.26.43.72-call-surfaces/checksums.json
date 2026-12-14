@@ -1,0 +1,46 @@
+{
+  "inventory.json": {
+    "bytes": 2741,
+    "sha256": "362fcbfe5a062331bf8c4ee4c0eb6b616ee57b7a34d020c1a8b631aa9740a13a"
+  },
+  "manifest.json": {
+    "bytes": 1000,
+    "sha256": "af9eafff8b7060c2d4513d4adb98ec0d35c98c8b86dcf2b4ab47a31ae8fd25ef"
+  },
+  "surfaceA03.txt": {
+    "bytes": 1801,
+    "sha256": "405cdf236374a2cfdec0eb238bb30e839e80b1d2bb0768949d6760e405a61205"
+  },
+  "surfaceA04.txt": {
+    "bytes": 909,
+    "sha256": "82dceb78f77ed25207c6f895d806de8f46518bface0f6b8406529a9ea723fe4b"
+  },
+  "surfaceA07.txt": {
+    "bytes": 3708,
+    "sha256": "c183ffb98f2f4ad9f7146281049cb6c3b462b8f7fd908506867c36b553b65dd6"
+  },
+  "surfaceBtJ.txt": {
+    "bytes": 2637,
+    "sha256": "0d8af39197ee97fa379afb3c5c7c55ad5ff0c6f6eb149f7705a74d3c00b448d1"
+  },
+  "surfaceCOI.txt": {
+    "bytes": 3488,
+    "sha256": "cfff041d63fc2aa528fcf4ce9d4275b75eb8281be3e781d277299cd5a30ded96"
+  },
+  "surfaceCOJ.txt": {
+    "bytes": 2111,
+    "sha256": "d0a1c615b8363d51f4330c75358ed9dd9634d3354e776822d18bcb76f12373d5"
+  },
+  "surfaceCPj.txt": {
+    "bytes": 2391,
+    "sha256": "82f74251b716e87dbc4b8370dfacf3effbe2df15e2ed1ccf2fb6769ba8ad64fa"
+  },
+  "targets.json": {
+    "bytes": 2475,
+    "sha256": "3cc6e6d623f2b7a44e820382ac2c4062f63b602ed16b9269a0eb292a0fbaeca0"
+  },
+  "tokens.json": {
+    "bytes": 23020,
+    "sha256": "eb23b56ce46354e68e6c09f38d69e568e8c3a7c012bc02450e15454531cb002a"
+  }
+}

@@ -1,5 +1,7 @@
 **Animated WAS timing (2026-12-14, offline).** [Scalar keyframes](docs/protocol/sticker-packs.md#animated-time-remapping) support holds, linear segments, cubic easing and incoming control correction on backwards paths. Expressions and unsupported curves retain the host fallback.
 
+**Video surface callbacks (offline).** [Pause, resume, size and detach](docs/protocol/call-log.md#video-surface-callbacks) use separate request and guard sets. Native effects unverified.
+
 **Video rendering (offline).** [Stream requests](docs/protocol/call-log.md#render-requests-and-screen-ownership) track valid surfaces, screen reuse and port resets. Hardware unverified.
 
 **Video port cleanup (offline).** [Both grid passes](docs/protocol/call-log.md#grid-video-port-cleanup) distinguish preview and peer releases. Device behavior unverified.

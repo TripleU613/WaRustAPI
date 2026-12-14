@@ -14,14 +14,39 @@ pub struct State {
     pub preview: bool,
     /// A0J owner.
     pub screen: Option<u32>,
+    /// A0C membership suppressing selected callbacks.
+    #[serde(skip_serializing_if = "BTreeSet::is_empty")]
+    pub guarded: BTreeSet<u32>,
     /// A0B membership independent of port ownership.
     pub requested: BTreeSet<u32>,
+}
+
+/// COI call-info snapshot with resolved configuration predicates.
+#[derive(Debug, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct PauseInfo {
+    /// ExU.A00 result for participantsMap.
+    pub count: i32,
+    /// Configuration 0lm.A0f.
+    pub keep: bool,
+    /// Presence of screenSharerInfo.jid.
+    pub sharing: bool,
+    /// Configuration 0lm.A0g.
+    pub keep_sharing: bool,
 }
 
 /// Operations in invocation order.
 #[derive(Debug, Deserialize)]
 #[serde(rename_all = "snake_case", deny_unknown_fields)]
 pub enum Action {
+    /// COI key and optional call info.
+    Pause(u32, Option<PauseInfo>),
+    /// COJ key.
+    Resume(u32),
+    /// CPj key and preview dimensions.
+    Size(u32, i32, i32),
+    /// BtJ key.
+    Detach(u32),
     /// A05 with sharer ordinal.
     Screen(u32),
     /// A0B with participant ordinal and desired state.
@@ -38,6 +63,18 @@ pub enum Action {
 pub enum Effect {
     /// No port or stream operation. Request membership can still change.
     None,
+    /// Set local preview dimensions.
+    PreviewSize(i32, i32),
+    /// A03 camera cleanup including preview size zero.
+    ClearPreview,
+    /// CkZ with the supplied port.
+    Bind,
+    /// CkZ with port followed by stream start.
+    BindStart,
+    /// CkZ with null port.
+    Unbind,
+    /// Stream stop followed by CkZ with null port.
+    StopUnbind,
     /// Returned A0J unchanged.
     Reused,
     /// Created A0J after releasing this previous owner if present.
@@ -77,6 +114,58 @@ pub struct Report {
 impl State {
     fn apply(&mut self, action: Action) -> Effect {
         match action {
+            // COI 0040..00ba. Missing call info follows the stop branch.
+            Action::Pause(key, info) => {
+                if self.requested.contains(&key)
+                    || self.guarded.contains(&key)
+                    || info
+                        .is_some_and(|i| i.count <= 3 && (i.keep || (i.sharing && i.keep_sharing)))
+                {
+                    Effect::None
+                } else {
+                    Effect::Stop
+                }
+            }
+            Action::Resume(key) => {
+                if self.requested.contains(&key) || self.guarded.contains(&key) {
+                    Effect::None
+                } else if self.local.contains(&key) {
+                    // COJ 0030 jumps directly to start, bypassing CkZ.
+                    Effect::Start
+                } else {
+                    Effect::BindStart
+                }
+            }
+            Action::Size(key, w, h) => {
+                // CPj checks A0B after binding, unlike COJ.
+                if self.local.contains(&key) {
+                    Effect::PreviewSize(w, h)
+                } else if self.guarded.contains(&key) {
+                    Effect::None
+                } else if self.requested.contains(&key) {
+                    Effect::Bind
+                } else {
+                    Effect::BindStart
+                }
+            }
+            Action::Detach(key) => {
+                // BtJ 004c jumps to unbind even when A0C also contains this key.
+                if self.local.contains(&key) {
+                    if self.preview {
+                        Effect::ClearPreview
+                    } else {
+                        Effect::None
+                    }
+                } else if !self.peers.contains_key(&key) {
+                    Effect::None
+                } else if self.requested.contains(&key) {
+                    Effect::Unbind
+                } else if self.guarded.contains(&key) {
+                    Effect::None
+                } else {
+                    Effect::StopUnbind
+                }
+            }
             // FDM.A05 0000..007e reuses equal sharers before calling STF.A00.
             Action::Screen(key) if self.screen == Some(key) => Effect::Reused,
             Action::Screen(key) => Effect::Created(self.screen.replace(key)),
@@ -108,12 +197,15 @@ impl State {
                 Effect::None
             }
             // A07 clears A0A and A0C, leaving the distinct A0B map intact.
-            Action::Reset(camera) => Effect::Reset(
-                std::mem::take(&mut self.peers).into_keys().collect(),
-                self.screen.take(),
-                std::mem::take(&mut self.preview),
-                camera,
-            ),
+            Action::Reset(camera) => {
+                self.guarded.clear();
+                Effect::Reset(
+                    std::mem::take(&mut self.peers).into_keys().collect(),
+                    self.screen.take(),
+                    std::mem::take(&mut self.preview),
+                    camera,
+                )
+            }
         }
     }
 }
@@ -136,6 +228,39 @@ impl History {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn callback_order_distinguishes_guards_and_requests() {
+        let mut state = State {
+            guarded: [2].into(),
+            requested: [2].into(),
+            peers: [(2, true)].into(),
+            ..State::default()
+        };
+        assert_eq!(state.apply(Action::Detach(2)), Effect::Unbind);
+        assert_eq!(state.apply(Action::Size(2, 1, 1)), Effect::None);
+        state.guarded.clear();
+        assert_eq!(state.apply(Action::Size(2, 1, 1)), Effect::Bind);
+        assert_eq!(state.apply(Action::Resume(2)), Effect::None);
+        state.requested.clear();
+        assert_eq!(state.apply(Action::Resume(2)), Effect::BindStart);
+        for count in [3, 4] {
+            let info = PauseInfo {
+                count,
+                keep: false,
+                sharing: true,
+                keep_sharing: true,
+            };
+            assert_eq!(
+                state.apply(Action::Pause(2, Some(info))),
+                if count == 3 {
+                    Effect::None
+                } else {
+                    Effect::Stop
+                }
+            );
+        }
+    }
+
     #[test]
     fn requests_survive_surface_suppression_and_reset() {
         let mut state = State {

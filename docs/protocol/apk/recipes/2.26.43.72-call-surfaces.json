@@ -1,0 +1,64 @@
+{
+  "apk_sha256": "887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e",
+  "include_exception_tables": true,
+  "include_register_flow": true,
+  "include_method_signatures": true,
+  "targets": {
+    "surfaceA03": {
+      "class": "LX/FDM;",
+      "method": "A03",
+      "method_shorty": "VL",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_orientation/render.rs"
+      ]
+    },
+    "surfaceA04": {
+      "class": "LX/FDM;",
+      "method": "A04",
+      "method_shorty": "ZL",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_orientation/render.rs"
+      ]
+    },
+    "surfaceA07": {
+      "class": "LX/FDM;",
+      "method": "A07",
+      "method_shorty": "V",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_orientation/render.rs"
+      ]
+    },
+    "surfaceBtJ": {
+      "class": "LX/FDM;",
+      "method": "BtJ",
+      "method_shorty": "VL",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_orientation/render.rs"
+      ]
+    },
+    "surfaceCOI": {
+      "class": "LX/FDM;",
+      "method": "COI",
+      "method_shorty": "VL",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_orientation/render.rs"
+      ]
+    },
+    "surfaceCOJ": {
+      "class": "LX/FDM;",
+      "method": "COJ",
+      "method_shorty": "VL",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_orientation/render.rs"
+      ]
+    },
+    "surfaceCPj": {
+      "class": "LX/FDM;",
+      "method": "CPj",
+      "method_shorty": "VLII",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_orientation/render.rs"
+      ]
+    }
+  }
+}

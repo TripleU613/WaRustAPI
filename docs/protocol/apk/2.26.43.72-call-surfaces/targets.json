@@ -1,0 +1,93 @@
+{
+  "surfaceA03": {
+    "class": "LX/FDM;",
+    "file": "surfaceA03.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A03",
+    "method_shorty": "VL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/render.rs"
+    ]
+  },
+  "surfaceA04": {
+    "class": "LX/FDM;",
+    "file": "surfaceA04.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A04",
+    "method_shorty": "ZL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/render.rs"
+    ]
+  },
+  "surfaceA07": {
+    "class": "LX/FDM;",
+    "file": "surfaceA07.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A07",
+    "method_shorty": "V",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/render.rs"
+    ]
+  },
+  "surfaceBtJ": {
+    "class": "LX/FDM;",
+    "file": "surfaceBtJ.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "BtJ",
+    "method_shorty": "VL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/render.rs"
+    ]
+  },
+  "surfaceCOI": {
+    "class": "LX/FDM;",
+    "file": "surfaceCOI.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "COI",
+    "method_shorty": "VL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/render.rs"
+    ]
+  },
+  "surfaceCOJ": {
+    "class": "LX/FDM;",
+    "file": "surfaceCOJ.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "COJ",
+    "method_shorty": "VL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/render.rs"
+    ]
+  },
+  "surfaceCPj": {
+    "class": "LX/FDM;",
+    "file": "surfaceCPj.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "CPj",
+    "method_shorty": "VLII",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/render.rs"
+    ]
+  }
+}

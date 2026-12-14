@@ -2811,3 +2811,23 @@ The boolean input supplies the camera predicate. Each render history is independ
 **Unknown** on hardware. This projection assumes successful creation and
 synchronous calls. It excludes handler scheduling, counters, A0C contents,
 surface callbacks and actual media rendering.
+
+### Video surface callbacks
+
+**Confirmed** in [Android 2.26.43.72](apk/2.26.43.72-call-surfaces/).
+FDM.COI and COJ skip requested (A0B) and guarded (A0C) keys.
+COI otherwise stops unless call info exists, ExU.A00 returns at most three
+and either 0lm.A0f is enabled or a screen sharer exists with 0lm.A0g enabled.
+COJ binds before starting except for local keys, which jump to start at 004c.
+CPj sets local preview dimensions directly. For peers it checks A0C before
+binding and A0B after. BtJ invokes A03 for a present local preview, clearing
+the binding, size, camera error listener and handler queue without releasing
+the port. For known peers the A0B branch at 004c jumps past both the A0C
+check and stop call to unbind. Otherwise only unguarded peers stop and unbind.
+A07 clears A0C.
+
+Run xtask apk-call-orientation with
+`{"mode":2,"active":false,"transitions":[{"render":{"state":{"requested":[2],"peers":{"2":true}},"actions":[{"size":[2,640,480]},{"resume":2},{"detach":2}]}}]}`.
+Expect bind, none, unbind. **Inferred** callback names describe the calls to
+CkZ with port or null. **Unknown** native effects and runtime flag values.
+Surface validity remains an explicit input independent of these callbacks.
