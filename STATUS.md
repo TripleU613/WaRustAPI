@@ -1,3 +1,5 @@
+**Status sticker reaction grid (2026-12-13, offline).** [Selection from prepared lists](docs/protocol/sticker-packs.md#status-sticker-reaction-grid) preserves the first matching record and fills remaining slots from discovery packs or leaves them empty. Source loading and handset presentation remain unverified.
+
 **Pack display refresh (2026-12-13, offline).** [Ordered display views](docs/protocol/sticker-packs.md#pack-display-refresh) keep successful metadata reads and retry only unresolved local entries on an explicit refresh. Handset behavior remains unverified.
 
 **Sticker property refresh (2026-12-13, offline).** [Display properties](docs/protocol/sticker-packs.md#refreshing-sticker-display-properties) separate original WAS premium from effective file labels and distinguish attached metadata from a fresh read. Handset rendering remains unverified.

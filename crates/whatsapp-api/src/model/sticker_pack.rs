@@ -1,4 +1,6 @@
 //! Private metadata from Android sticker pack messages.
+mod reactions;
+pub use reactions::{ReactionGrid, ReactionSticker};
 #[cfg(feature = "sticker-archives")]
 mod archive;
 #[cfg(feature = "sticker-archives")]

@@ -3197,6 +3197,48 @@
       "description": "Iterate display properties and optional file metadata in manifest order. Requires sticker-archives."
     },
     {
+      "symbol": "whatsapp_api::model::sticker_pack::ReactionGrid",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Ordered local status reaction grid."
+    },
+    {
+      "symbol": "whatsapp_api::model::sticker_pack::ReactionSticker",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Borrowed candidate with index, labels, file, file_hash, content_hash and emojis."
+    },
+    {
+      "symbol": "whatsapp_api::model::sticker_pack::ReactionGrid::new",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Create an empty grid with the requested capacity."
+    },
+    {
+      "symbol": "whatsapp_api::model::sticker_pack::ReactionGrid::append",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Merge ordered candidates with first-match retention."
+    },
+    {
+      "symbol": "whatsapp_api::model::sticker_pack::ReactionGrid::discover",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Try the preferred pack and then the first complete fallback."
+    },
+    {
+      "symbol": "whatsapp_api::model::sticker_pack::ReactionGrid::slots",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Yield selected candidates and empty cells in order."
+    },
+    {
       "symbol": "whatsapp_api::model::sticker_pack::PackAnimation",
       "x-cli": null,
       "x-transport": ["library"],

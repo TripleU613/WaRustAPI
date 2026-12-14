@@ -310,3 +310,13 @@ The view borrows its archive and dropping it discards the attached metadata.
 Only an explicit refresh retries failed reads.
 
 **Unknown.** Android database hydration, cache lifetime and actual rendering.
+
+### Status sticker reaction grid
+
+**Confirmed in Android 2.26.43.72.** StickerReactionRepository.[A01](apk/2.26.43.72-status-sticker-grid/previewReactionA01.txt) combines retained and incoming lists in that order via 07Z.A15, invokes [A00](apk/2.26.43.72-status-sticker-grid/previewReactionA00.txt), then takes the requested prefix via 07Z.A1L. A00 compares each candidate with retained records only. [A8N.equals](apk/2.26.43.72-status-sticker-equality/previewA8Nequals.txt) and [A8N.A00](apk/2.26.43.72-status-sticker-equality/previewA8NA00.txt) accept any corresponding nonblank exact match across AHF fields A0L, A0J, A0E, A0G, A0I, A0D and A0F. The array call at 007a compares emoji array identity. A discarded candidate cannot cause a later rejection through a different field.
+
+**Confirmed in Android 2.26.43.72.** [A02](apk/2.26.43.72-status-sticker-grid/previewReactionA02.txt) at 0470–056c tries the preferred discovery pack (zero-based setting 0x51aa) when space remains. The metadata refresh touches a prefix, but selection receives the full list. If still short, each pack in order gets a trial against the retained prefix. The branch at 0564 jumps back to 04f8 when short, skipping the assignment at 0568. Thus short trials never accumulate. The first full trial fixes the result because later merges preserve the prefix. At 05d6–05fa, 8t2.A05 supplies 9TJ placeholders for missing cells.
+
+**Inferred mapping.** ReactionGrid accepts already ordered local sources through append and discovery packs through discover. ReactionSticker represents shared emoji arrays by shared nonempty slices. slots yields empty cells as None.
+
+**Unknown.** Runtime settings and handset presentation remain unverified. Earlier source loading and metadata refresh side effects are outside this selector.
