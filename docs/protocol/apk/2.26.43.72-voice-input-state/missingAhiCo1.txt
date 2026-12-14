@@ -1,0 +1,78 @@
+# APK-derived structural disassembly: LX/Ahi;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method Co1(V) flags=0x1 registers=11
+  # full signature: LX/Ahi;->Co1()V
+  0000..0004 op=52 iget v1, v10, LX/Ahi;->$t:I
+  0004..0008 op=54 iget-object v0, v10, LX/Ahi;->A00:Ljava/lang/Object;
+  0008..000c op=38 if-eqz v1, +0x38
+  000c..0010 op=1f check-cast v0, LX/SoZ;
+  0010..0014 op=54 iget-object v3, v0, LX/SoZ;->A0l:LX/SlO;
+  0014..0018 op=54 iget-object v0, v3, LX/SlO;->A02:Landroid/view/animation/Animation;
+  0018..001c op=39 if-nez v0, +0x19
+  001c..0022 op=71 invoke-static {}, LX/8t5;->A0U()Landroid/view/animation/AlphaAnimation;
+  0022..0024 op=0c move-result-object v2
+  0024..0028 op=5b iput-object v2, v3, LX/SlO;->A02:Landroid/view/animation/Animation;
+  0028..002c op=16 const-wide/16 v0, #0x3e8
+  002c..0032 op=6e invoke-virtual {v2, v0, v1}, Landroid/view/animation/Animation;->setDuration(J)V
+  0032..0036 op=54 iget-object v1, v3, LX/SlO;->A02:Landroid/view/animation/Animation;
+  0036..0038 op=12 const/4 v0, #0x2
+  0038..003e op=6e invoke-virtual {v1, v0}, Landroid/view/animation/Animation;->setRepeatMode(I)V
+  003e..0042 op=54 iget-object v1, v3, LX/SlO;->A02:Landroid/view/animation/Animation;
+  0042..0044 op=12 const/4 v0, #0xff (-1)
+  0044..004a op=6e invoke-virtual {v1, v0}, Landroid/view/animation/Animation;->setRepeatCount(I)V
+  004a..004e op=54 iget-object v0, v3, LX/SlO;->A03:Lcom/whatsapp/media/conversation/waveforms/VoiceVisualizer;
+  004e..0054 op=71 invoke-static {v0}, LX/6oi;->A02(Landroid/view/View;)I
+  0054..0056 op=0a move-result v1
+  0056..005a op=54 iget-object v0, v3, LX/SlO;->A0N:Lcom/whatsapp/media/conversation/waveforms/VoiceVisualizer;
+  005a..0060 op=6e invoke-virtual {v0, v1}, Landroid/view/View;->setVisibility(I)V
+  0060..0064 op=54 iget-object v1, v3, LX/SlO;->A06:Landroid/view/View;
+  0064..0066 op=12 const/4 v0, #0x0
+  0066..006c op=6e invoke-virtual {v1, v0}, Landroid/view/View;->setVisibility(I)V
+  006c..0070 op=54 iget-object v0, v3, LX/SlO;->A02:Landroid/view/animation/Animation;
+  0070..0076 op=6e invoke-virtual {v1, v0}, Landroid/view/View;->startAnimation(Landroid/view/animation/Animation;)V
+  0076..0078 op=0e return-void
+  0078..007c op=1f check-cast v0, LX/8we;
+  007c..0080 op=54 iget-object v0, v0, LX/8we;->A08:Ljava/lang/ref/WeakReference;
+  0080..0086 op=6e invoke-virtual {v0}, Ljava/lang/ref/Reference;->get()Ljava/lang/Object;
+  0086..0088 op=0c move-result-object v0
+  0088..008c op=1f check-cast v0, LX/AeJ;
+  008c..0090 op=38 if-eqz v0, -0xb
+  0090..0094 op=54 iget-object v2, v0, LX/AeJ;->A0M:LX/Az8;
+  0094..0098 op=1f check-cast v2, LX/8zA;
+  0098..009c op=54 iget-object v1, v2, LX/8zA;->A03:Landroid/widget/TextView;
+  009c..009e op=12 const/4 v0, #0x0
+  009e..00a4 op=6e invoke-virtual {v1, v0}, Landroid/view/View;->setVisibility(I)V
+  00a4..00a8 op=54 iget-object v0, v2, LX/8zA;->A08:Lcom/whatsapp/status/composer/textcomposer/voice/VoiceStatusRecordingVisualizer;
+  00a8..00aa op=12 const/4 v1, #0x4
+  00aa..00b0 op=6e invoke-virtual {v0, v1}, Landroid/view/View;->setVisibility(I)V
+  00b0..00b4 op=54 iget-object v0, v2, LX/8zA;->A05:Lcom/whatsapp/media/conversation/waveforms/VoiceVisualizer;
+  00b4..00b8 op=39 if-nez v0, +0x9
+  00b8..00bc op=1a const-string v0, "previewVoiceVisualizer"
+  00bc..00c2 op=71 invoke-static {v0}, LX/00l;->A0H(Ljava/lang/String;)V
+  00c2..00c4 op=12 const/4 v0, #0x0
+  00c4..00c6 op=27 throw v0
+  00c6..00cc op=6e invoke-virtual {v0, v1}, Landroid/view/View;->setVisibility(I)V
+  00cc..00d0 op=54 iget-object v0, v2, LX/8zA;->A0A:Lcom/whatsapp/ui/coreui/base/WaImageButton;
+  00d0..00d6 op=6e invoke-virtual {v0, v1}, Landroid/view/View;->setVisibility(I)V
+  00d6..00da op=54 iget-object v0, v2, LX/8zA;->A01:Landroid/view/View;
+  00da..00e0 op=6e invoke-virtual {v0, v1}, Landroid/view/View;->setVisibility(I)V
+  00e0..00e4 op=54 iget-object v0, v2, LX/8zA;->A02:Landroid/view/animation/Animation;
+  00e4..00e8 op=39 if-nez v0, +0xf
+  00e8..00ea op=12 const/4 v7, #0x7
+  00ea..00ec op=12 const/4 v4, #0x0
+  00ec..00ee op=12 const/4 v5, #0x0
+  00ee..00f2 op=16 const-wide/16 v8, #0x0
+  00f2..00f6 op=22 new-instance v3, LX/8xT;
+  00f6..00f8 op=01 move v6, v5
+  00f8..00fe op=76 invoke-direct/range {v3..v9}, LX/8xT;-><init>(LX/2yy;FFIJ)V
+  00fe..0102 op=5b iput-object v3, v2, LX/8zA;->A02:Landroid/view/animation/Animation;
+  0102..0106 op=54 iget-object v1, v2, LX/8zA;->A00:Landroid/view/View;
+  0106..0108 op=12 const/4 v0, #0x0
+  0108..010e op=6e invoke-virtual {v1, v0}, Landroid/view/View;->setVisibility(I)V
+  010e..0112 op=54 iget-object v0, v2, LX/8zA;->A02:Landroid/view/animation/Animation;
+  0112..0114 op=28 goto -0x51
+  # exception table: 0 try range(s)
+.end method

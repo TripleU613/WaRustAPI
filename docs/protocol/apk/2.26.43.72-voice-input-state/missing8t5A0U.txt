@@ -1,0 +1,14 @@
+# APK-derived structural disassembly: LX/8t5;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A0U(L) flags=0x9 registers=3
+  # full signature: LX/8t5;->A0U()Landroid/view/animation/AlphaAnimation;
+  0000..0002 op=12 const/4 v2, #0x0
+  0002..0006 op=15 const/high16 v1, #0x3f800000
+  0006..000a op=22 new-instance v0, Landroid/view/animation/AlphaAnimation;
+  000a..0010 op=70 invoke-direct {v0, v2, v1}, Landroid/view/animation/AlphaAnimation;-><init>(FF)V
+  0010..0012 op=11 return-object v0
+  # exception table: 0 try range(s)
+.end method

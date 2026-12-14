@@ -1,0 +1,46 @@
+# APK-derived structural disassembly: LX/Ahi;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method ANg(V) flags=0x1 registers=4
+  # full signature: LX/Ahi;->ANg()V
+  0000..0004 op=52 iget v1, v3, LX/Ahi;->$t:I
+  0004..0008 op=54 iget-object v0, v3, LX/Ahi;->A00:Ljava/lang/Object;
+  0008..000c op=38 if-eqz v1, +0x30
+  000c..0010 op=1f check-cast v0, LX/SoZ;
+  0010..0014 op=54 iget-object v2, v0, LX/SoZ;->A0l:LX/SlO;
+  0014..0018 op=54 iget-object v0, v2, LX/SlO;->A0P:LX/15i;
+  0018..001e op=6e invoke-virtual {v0}, LX/15i;->A02()Landroid/view/View;
+  001e..0022 op=54 iget-object v0, v2, LX/SlO;->A03:Lcom/whatsapp/media/conversation/waveforms/VoiceVisualizer;
+  0022..0028 op=71 invoke-static {v0}, LX/00L;->A03(Landroid/view/View;)V
+  0028..002a op=12 const/4 v1, #0x0
+  002a..0030 op=6e invoke-virtual {v0, v1}, Landroid/view/View;->setVisibility(I)V
+  0030..0034 op=54 iget-object v0, v2, LX/SlO;->A0N:Lcom/whatsapp/media/conversation/waveforms/VoiceVisualizer;
+  0034..003a op=6e invoke-virtual {v0, v1}, Landroid/view/View;->setVisibility(I)V
+  003a..003e op=54 iget-object v0, v2, LX/SlO;->A0I:LX/00x;
+  003e..0044 op=72 invoke-interface {v0}, LX/00x;->get()Ljava/lang/Object;
+  0044..0048 op=54 iget-object v1, v2, LX/SlO;->A06:Landroid/view/View;
+  0048..004c op=13 const/16 v0, #0x8
+  004c..0052 op=6e invoke-virtual {v1, v0}, Landroid/view/View;->setVisibility(I)V
+  0052..0056 op=54 iget-object v0, v2, LX/SlO;->A02:Landroid/view/animation/Animation;
+  0056..005a op=38 if-eqz v0, +0x8
+  005a..0060 op=6e invoke-virtual {v0}, Landroid/view/animation/Animation;->cancel()V
+  0060..0062 op=12 const/4 v0, #0x0
+  0062..0066 op=5b iput-object v0, v2, LX/SlO;->A02:Landroid/view/animation/Animation;
+  0066..0068 op=0e return-void
+  0068..006c op=1f check-cast v0, LX/8we;
+  006c..0070 op=54 iget-object v0, v0, LX/8we;->A08:Ljava/lang/ref/WeakReference;
+  0070..0076 op=6e invoke-virtual {v0}, Ljava/lang/ref/Reference;->get()Ljava/lang/Object;
+  0076..0078 op=0c move-result-object v0
+  0078..007c op=1f check-cast v0, LX/AeJ;
+  007c..0080 op=38 if-eqz v0, -0xb
+  0080..0084 op=55 iget-boolean v1, v0, LX/AeJ;->A0F:Z
+  0084..0088 op=54 iget-object v0, v0, LX/AeJ;->A0M:LX/Az8;
+  0088..008c op=38 if-eqz v1, +0x6
+  008c..0092 op=72 invoke-interface {v0}, LX/Az8;->BKd()V
+  0092..0094 op=0e return-void
+  0094..009a op=72 invoke-interface {v0}, LX/Az8;->BKc()V
+  009a..009c op=0e return-void
+  # exception table: 0 try range(s)
+.end method

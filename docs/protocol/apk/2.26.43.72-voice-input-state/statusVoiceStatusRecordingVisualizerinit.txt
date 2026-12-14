@@ -1,0 +1,44 @@
+# APK-derived structural disassembly: Lcom/whatsapp/status/composer/textcomposer/voice/VoiceStatusRecordingVisualizer;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method <init>(VLLI) flags=0x10001 registers=7
+  # full signature: Lcom/whatsapp/status/composer/textcomposer/voice/VoiceStatusRecordingVisualizer;-><init>(Landroid/content/Context;Landroid/util/AttributeSet;I)V
+  0000..0002 op=12 const/4 v0, #0x0
+  0002..0008 op=71 invoke-static {v4, v0}, LX/00l;->A09(Ljava/lang/Object;I)V
+  0008..000e op=70 invoke-direct {v3, v4, v5, v6}, Landroid/view/View;-><init>(Landroid/content/Context;Landroid/util/AttributeSet;I)V
+  000e..0014 op=71 invoke-static {}, LX/2L9;->A0f()LX/08q;
+  0014..0016 op=0c move-result-object v0
+  0016..001a op=5b iput-object v0, v3, Lcom/whatsapp/status/composer/textcomposer/voice/VoiceStatusRecordingVisualizer;->A09:LX/08q;
+  001a..001c op=12 const/4 v0, #0x5
+  001c..0022 op=71 invoke-static {v0}, LX/3q0;->A0H(I)Landroid/graphics/Paint;
+  0022..0024 op=0c move-result-object v2
+  0024..0028 op=62 sget-object v0, Landroid/graphics/Paint$Cap;->ROUND:Landroid/graphics/Paint$Cap;
+  0028..002e op=6e invoke-virtual {v2, v0}, Landroid/graphics/Paint;->setStrokeCap(Landroid/graphics/Paint$Cap;)V
+  002e..0034 op=14 const v1, #0x7f0409aa
+  0034..003a op=14 const v0, #0x7f06099e
+  003a..0040 op=71 invoke-static {v4, v1, v0}, Lcom/whatsapp/ui/wds/utils/WDSColorsUtils;->A05(Landroid/content/Context;II)I
+  0040..0042 op=0a move-result v0
+  0042..0048 op=71 invoke-static {v4, v2, v0}, LX/3q1;->A1F(Landroid/content/Context;Landroid/graphics/Paint;I)V
+  0048..004c op=5b iput-object v2, v3, Lcom/whatsapp/status/composer/textcomposer/voice/VoiceStatusRecordingVisualizer;->A07:Landroid/graphics/Paint;
+  004c..0050 op=22 new-instance v1, Landroid/graphics/Paint;
+  0050..0056 op=70 invoke-direct {v1, v2}, Landroid/graphics/Paint;-><init>(Landroid/graphics/Paint;)V
+  0056..005c op=14 const v0, #0x7f0608e2
+  005c..0062 op=71 invoke-static {v4, v1, v0}, LX/3q1;->A1F(Landroid/content/Context;Landroid/graphics/Paint;I)V
+  0062..0066 op=5b iput-object v1, v3, Lcom/whatsapp/status/composer/textcomposer/voice/VoiceStatusRecordingVisualizer;->A08:Landroid/graphics/Paint;
+  0066..006c op=14 const v0, #0x4089999a
+  006c..0072 op=71 invoke-static {v4, v0}, LX/1p2;->A01(Landroid/content/Context;F)I
+  0072..0074 op=0a move-result v0
+  0074..0076 op=82 int-to-float v0, v0
+  0076..007a op=59 iput v0, v3, Lcom/whatsapp/status/composer/textcomposer/voice/VoiceStatusRecordingVisualizer;->A05:F
+  007a..007e op=15 const/high16 v0, #0x40200000
+  007e..0084 op=71 invoke-static {v4, v0}, LX/1p2;->A01(Landroid/content/Context;F)I
+  0084..0086 op=0a move-result v0
+  0086..0088 op=82 int-to-float v0, v0
+  0088..008c op=59 iput v0, v3, Lcom/whatsapp/status/composer/textcomposer/voice/VoiceStatusRecordingVisualizer;->A06:F
+  008c..0090 op=16 const-wide/16 v0, #0x2ee
+  0090..0094 op=5a iput-wide v0, v3, Lcom/whatsapp/status/composer/textcomposer/voice/VoiceStatusRecordingVisualizer;->A01:J
+  0094..0096 op=0e return-void
+  # exception table: 0 try range(s)
+.end method

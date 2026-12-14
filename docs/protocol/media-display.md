@@ -477,3 +477,37 @@ A failed seek ends the partial list. No file deletion is performed.
 output and eight preview counts. **Unknown.** Device-specific stream errors,
 microphone readings, handler scheduling and user-facing effects of the
 missing-input callbacks have no handset confirmation.
+
+## Recorder input recovery
+
+**Confirmed, Android 2.26.43.72.** The [callback and drawing methods](apk/2.26.43.72-voice-input-state/)
+show TD1.invoke case 40 retrieving a short from OpusRecorder.getWaveformData.
+T9p.run cases 14 and 13 call Co1 and ANg respectively on the recorder listener.
+Ahh ignores both. Ahi.Co1 hides both chat waveforms as GONE via 6oi.A02 and
+shows SlO.A06. 8t5.A0U creates a zero-to-one alpha animation. Co1 configures
+one second per direction, reverse mode and infinite repetition. ANg restores
+both waveforms and cancels the indicator.
+
+**Confirmed.** Ahi's status branch resolves a weak owner and returns if
+absent. Co1 shows 8zA.A03 and the A00 indicator with the same pulse via 8xT.
+A08, A05, A0A and A01 become INVISIBLE, retaining their layout space. ANg
+checks AeJ.A0F when dispatched. BKd restores the recording waveform and
+replaces its sample list. BKc returns to preview with a 200 ms decelerating
+transition, shows playback controls and resets the seek description to zero.
+Both hide the indicator and cancel the animation.
+
+**Confirmed.** VoiceStatusComposerFragment.CP7 resets the timing interval to
+750 ms before BKd. Ai7.run updates it using elapsed time between nonzero
+timestamps. VoiceStatusRecordingVisualizer.getTotalSegmentsCount uses width
+minus right padding and stroke, divided by spacing, floored and incremented.
+onDraw starts at half a stroke and assigns A07 to the first unfilled slot
+as well as recorded values. A08 paints later slots. Only the newest recorded
+sample uses cubic easing. Redraw stops strictly after the interval.
+
+**Observed offline.** Meter polls drive chat and status changes. Tests cover
+separate recovery paths, retained timing after BKd, fixed slots and the exact
+redraw boundary. Rust rejects more than 100000 slots and uses zero phase for
+coincident timestamps. Host code applies visibility and animation commands.
+
+**Unknown.** Physical microphone behavior, native level extraction, actual
+device colors, animation scheduling and resource-specific layout remain open.

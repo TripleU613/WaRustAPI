@@ -1,0 +1,314 @@
+{
+  "missing6oiA02": {
+    "class": "LX/6oi;",
+    "file": "missing6oiA02.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A02",
+    "method_shorty": "IL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/voice_segments/missing.rs"
+    ]
+  },
+  "missing8t5A0U": {
+    "class": "LX/8t5;",
+    "file": "missing8t5A0U.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0U",
+    "method_shorty": "L",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/voice_segments/missing.rs"
+    ]
+  },
+  "missing8xTinit": {
+    "class": "LX/8xT;",
+    "file": "missing8xTinit.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "<init>",
+    "method_shorty": "VLFFIJ",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/voice_segments/missing.rs"
+    ]
+  },
+  "missing8zABKc": {
+    "class": "LX/8zA;",
+    "file": "missing8zABKc.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "BKc",
+    "method_shorty": "V",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/voice_segments/missing.rs"
+    ]
+  },
+  "missing8zABKd": {
+    "class": "LX/8zA;",
+    "file": "missing8zABKd.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "BKd",
+    "method_shorty": "V",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/voice_segments/missing.rs"
+    ]
+  },
+  "missingAhhANg": {
+    "class": "LX/Ahh;",
+    "file": "missingAhhANg.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "ANg",
+    "method_shorty": "V",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/voice_segments/missing.rs"
+    ]
+  },
+  "missingAhhCo1": {
+    "class": "LX/Ahh;",
+    "file": "missingAhhCo1.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "Co1",
+    "method_shorty": "V",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/voice_segments/missing.rs"
+    ]
+  },
+  "missingAhiANg": {
+    "class": "LX/Ahi;",
+    "file": "missingAhiANg.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "ANg",
+    "method_shorty": "V",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/voice_segments/missing.rs"
+    ]
+  },
+  "missingAhiCo1": {
+    "class": "LX/Ahi;",
+    "file": "missingAhiCo1.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "Co1",
+    "method_shorty": "V",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/voice_segments/missing.rs"
+    ]
+  },
+  "missingSJbinit": {
+    "class": "LX/SJb;",
+    "file": "missingSJbinit.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "<init>",
+    "method_shorty": "VL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/voice_segments/missing.rs"
+    ]
+  },
+  "missingT9prun": {
+    "class": "LX/T9p;",
+    "file": "missingT9prun.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "run",
+    "method_shorty": "V",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/voice_segments/missing.rs"
+    ]
+  },
+  "missingTD1invoke": {
+    "class": "LX/TD1;",
+    "file": "missingTD1invoke.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "invoke",
+    "method_shorty": "L",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/voice_segments/missing.rs"
+    ]
+  },
+  "status3q0A00": {
+    "class": "LX/3q0;",
+    "file": "status3q0A00.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A00",
+    "method_shorty": "FFF",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/voice_segments/missing.rs"
+    ]
+  },
+  "status3q5A0G": {
+    "class": "LX/3q5;",
+    "file": "status3q5A0G.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0G",
+    "method_shorty": "IL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/voice_segments/missing.rs"
+    ]
+  },
+  "status3q6A09": {
+    "class": "LX/3q6;",
+    "file": "status3q6A09.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A09",
+    "method_shorty": "ILI",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/voice_segments/missing.rs"
+    ]
+  },
+  "status8t2A1X": {
+    "class": "LX/8t2;",
+    "file": "status8t2A1X.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A1X",
+    "method_shorty": "VLF",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/voice_segments/missing.rs"
+    ]
+  },
+  "status8zAsetSeekbarContentDescription": {
+    "class": "LX/8zA;",
+    "file": "status8zAsetSeekbarContentDescription.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "setSeekbarContentDescription",
+    "method_shorty": "VJ",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/voice_segments/missing.rs"
+    ]
+  },
+  "statusAi7run": {
+    "class": "LX/Ai7;",
+    "file": "statusAi7run.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "run",
+    "method_shorty": "V",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/voice_segments/missing.rs"
+    ]
+  },
+  "statusVoiceStatusComposerFragmentCP7": {
+    "class": "Lcom/whatsapp/status/composer/VoiceStatusComposerFragment;",
+    "file": "statusVoiceStatusComposerFragmentCP7.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "CP7",
+    "method_shorty": "V",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/voice_segments/missing.rs"
+    ]
+  },
+  "statusVoiceStatusRecordingVisualizergetTotalSegmentsCount": {
+    "class": "Lcom/whatsapp/status/composer/textcomposer/voice/VoiceStatusRecordingVisualizer;",
+    "file": "statusVoiceStatusRecordingVisualizergetTotalSegmentsCount.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "getTotalSegmentsCount",
+    "method_shorty": "I",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/voice_segments/missing.rs"
+    ]
+  },
+  "statusVoiceStatusRecordingVisualizerinit": {
+    "class": "Lcom/whatsapp/status/composer/textcomposer/voice/VoiceStatusRecordingVisualizer;",
+    "file": "statusVoiceStatusRecordingVisualizerinit.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "<init>",
+    "method_shorty": "VLLI",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/voice_segments/missing.rs"
+    ]
+  },
+  "statusVoiceStatusRecordingVisualizeronDraw": {
+    "class": "Lcom/whatsapp/status/composer/textcomposer/voice/VoiceStatusRecordingVisualizer;",
+    "file": "statusVoiceStatusRecordingVisualizeronDraw.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "onDraw",
+    "method_shorty": "VL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/voice_segments/missing.rs"
+    ]
+  },
+  "statusVoiceStatusRecordingVisualizeronSizeChanged": {
+    "class": "Lcom/whatsapp/status/composer/textcomposer/voice/VoiceStatusRecordingVisualizer;",
+    "file": "statusVoiceStatusRecordingVisualizeronSizeChanged.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "onSizeChanged",
+    "method_shorty": "VIIII",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/voice_segments/missing.rs"
+    ]
+  },
+  "statusVoiceStatusRecordingVisualizersetListener": {
+    "class": "Lcom/whatsapp/status/composer/textcomposer/voice/VoiceStatusRecordingVisualizer;",
+    "file": "statusVoiceStatusRecordingVisualizersetListener.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "setListener",
+    "method_shorty": "VL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/voice_segments/missing.rs"
+    ]
+  }
+}

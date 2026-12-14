@@ -1,5 +1,7 @@
 **Animated WAS timing (2026-12-14, offline).** [Scalar keyframes](docs/protocol/sticker-packs.md#animated-time-remapping) support holds, linear segments, cubic easing and incoming control correction on backwards paths. Expressions and unsupported curves retain the host fallback.
 
+**Recorder input recovery (2026-12-14, offline).** [Input transitions](docs/protocol/media-display.md#recorder-input-recovery) map meter events to chat and voice status controls and animate fixed status slots. Microphone and handset behavior remain unverified.
+
 **Recorder levels (2026-12-14, offline).** [Amplitude and visualization files](docs/protocol/media-display.md#recorder-levels) connect polling to the recording view and 64-point stored waveform. Hardware and device file behavior remain unverified.
 
 **Recording waveform (2026-12-14, offline).** [Recording frames](docs/protocol/media-display.md#recording-waveform) use elapsed sample intervals, asymmetric fades and offscreen pruning. Microphone acquisition and handset timing remain unverified.

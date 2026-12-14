@@ -2,6 +2,7 @@
 
 pub mod controls;
 pub mod level;
+pub mod missing;
 pub mod recording;
 
 use super::voice_seek::{Drawing, Layout, SeekBar};

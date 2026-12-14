@@ -1,0 +1,19 @@
+# APK-derived structural disassembly: LX/8xT;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method <init>(VLFFIJ) flags=0x11001 registers=11
+  # full signature: LX/8xT;-><init>(LX/2yy;FFIJ)V
+  0000..0002 op=12 const/4 v3, #0x0
+  0002..0006 op=15 const/high16 v2, #0x3f800000
+  0006..000a op=16 const-wide/16 v0, #0x3e8
+  000a..0010 op=70 invoke-direct {v4, v3, v2}, Landroid/view/animation/AlphaAnimation;-><init>(FF)V
+  0010..0016 op=6e invoke-virtual {v4, v0, v1}, Landroid/view/animation/Animation;->setDuration(J)V
+  0016..0018 op=12 const/4 v0, #0x2
+  0018..001e op=6e invoke-virtual {v4, v0}, Landroid/view/animation/Animation;->setRepeatMode(I)V
+  001e..0020 op=12 const/4 v0, #0xff (-1)
+  0020..0026 op=6e invoke-virtual {v4, v0}, Landroid/view/animation/Animation;->setRepeatCount(I)V
+  0026..0028 op=0e return-void
+  # exception table: 0 try range(s)
+.end method

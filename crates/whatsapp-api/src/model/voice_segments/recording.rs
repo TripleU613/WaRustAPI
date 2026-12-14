@@ -115,7 +115,7 @@ impl Recording {
 }
 
 // A01 computes the lower half in float and the upper power in double.
-fn ease(t: f32) -> f32 {
+pub(super) fn ease(t: f32) -> f32 {
     if t < 0.5 {
         4. * t * t * t
     } else {
