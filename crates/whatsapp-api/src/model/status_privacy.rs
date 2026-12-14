@@ -1,5 +1,8 @@
 //! Offline initial layout selection for the Android status privacy screen.
 
+/// Local status distribution preference decoding and update previews.
+pub mod preferences;
+
 /// Manifest activity used to select the parent theme.
 pub const ACTIVITY: &str = "com.whatsapp.status.audienceselector.StatusPrivacyActivity";
 
@@ -108,6 +111,8 @@ pub enum Flag {
     ModeFour,
     /// LX/0c7.A0D requires 0x7f88.
     ExtraEnabled,
+    /// LX/0bd.A0F also enables the saved mode set with 0x703b.
+    StoredModes,
 }
 
 impl std::str::FromStr for Flag {
@@ -123,6 +128,7 @@ impl std::str::FromStr for Flag {
             "3685" => Self::Extra,
             "5c75=4" => Self::ModeFour,
             "7f88" => Self::ExtraEnabled,
+            "703b" => Self::StoredModes,
             _ => return Err("unknown status privacy predicate"),
         })
     }

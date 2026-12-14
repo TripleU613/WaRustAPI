@@ -1,0 +1,119 @@
+{
+  "privacy0CdA06": {
+    "class": "LX/0Cd;",
+    "file": "privacy0CdA06.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A06",
+    "method_shorty": "LL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/status_privacy/preferences.rs"
+    ]
+  },
+  "privacy0CdA07": {
+    "class": "LX/0Cd;",
+    "file": "privacy0CdA07.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A07",
+    "method_shorty": "LLI",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/status_privacy/preferences.rs"
+    ]
+  },
+  "privacy0CfA0R": {
+    "class": "LX/0Cf;",
+    "file": "privacy0CfA0R.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0R",
+    "method_shorty": "LL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/status_privacy/preferences.rs"
+    ]
+  },
+  "privacy0CfA0q": {
+    "class": "LX/0Cf;",
+    "file": "privacy0CfA0q.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0q",
+    "method_shorty": "ZL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/status_privacy/preferences.rs"
+    ]
+  },
+  "privacy0FvA01": {
+    "class": "LX/0Fv;",
+    "file": "privacy0FvA01.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A01",
+    "method_shorty": "ZC",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/status_privacy/preferences.rs"
+    ]
+  },
+  "privacy0bdA03": {
+    "class": "LX/0bd;",
+    "file": "privacy0bdA03.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A03",
+    "method_shorty": "I",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/status_privacy/preferences.rs"
+    ]
+  },
+  "privacy0bdA0E": {
+    "class": "LX/0bd;",
+    "file": "privacy0bdA0E.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0E",
+    "method_shorty": "L",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/status_privacy/preferences.rs"
+    ]
+  },
+  "privacy0bdA0F": {
+    "class": "LX/0bd;",
+    "file": "privacy0bdA0F.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0F",
+    "method_shorty": "L",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/status_privacy/preferences.rs"
+    ]
+  },
+  "privacy0bdA0K": {
+    "class": "LX/0bd;",
+    "file": "privacy0bdA0K.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0K",
+    "method_shorty": "VI",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/status_privacy/preferences.rs"
+    ]
+  }
+}

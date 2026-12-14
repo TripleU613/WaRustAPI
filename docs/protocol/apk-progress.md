@@ -6,7 +6,7 @@ This measures traceability. A link alone cannot establish implementation, test c
 
 | Directory | Linked | Files linked | Bundle | REA | Unlinked |
 |---|---|---:|---:|---:|---:|
-| **All** | `███████···` 77% | 319/414 | 311 | 17 | 95 |
+| **All** | `███████···` 77% | 320/415 | 312 | 17 | 95 |
 | binary | `████████··` 80% | 4/5 | 4 | 0 | 1 |
 | fingerprint | `··········` 0% | 0/1 | 0 | 0 | 1 |
 | fingerprint/qr | `··········` 0% | 0/2 | 0 | 0 | 2 |
@@ -17,6 +17,7 @@ This measures traceability. A link alone cannot establish implementation, test c
 | model/call_log/message_currency_profile | `█████·····` 50% | 1/2 | 1 | 0 | 1 |
 | model/poll_results | `██████████` 100% | 6/6 | 6 | 0 | 0 |
 | model/poll_results/emoji | `··········` 0% | 0/1 | 0 | 0 | 1 |
+| model/status_privacy | `██████████` 100% | 1/1 | 1 | 0 | 0 |
 | model/status_ranking | `██████████` 100% | 11/11 | 11 | 0 | 0 |
 | model/status_ranking/contact_cache | `██████████` 100% | 1/1 | 1 | 0 | 0 |
 | model/status_ranking/forest | `██████████` 100% | 5/5 | 5 | 0 | 0 |

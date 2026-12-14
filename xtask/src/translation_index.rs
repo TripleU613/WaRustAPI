@@ -97,7 +97,17 @@ struct FormatInput {
 
 #[derive(serde::Deserialize)]
 #[serde(deny_unknown_fields)]
+struct CachedPrivacy {
+    values: whatsapp_api::model::status_privacy::preferences::Preferences,
+    selected: Vec<u32>,
+    counts: whatsapp_api::model::status_privacy::LoadedCounts,
+    record_mode: Option<i32>,
+}
+
+#[derive(serde::Deserialize)]
+#[serde(deny_unknown_fields)]
 struct PrivacyInput {
+    cache: Option<CachedPrivacy>,
     #[serde(default)]
     refresh_counts:
         std::collections::BTreeMap<usize, whatsapp_api::model::status_privacy::RefreshCounts>,
@@ -497,6 +507,40 @@ pub fn run(
                             symbols,
                         )
                     };
+                    if let Some(cache) = data.cache {
+                        use whatsapp_api::model::status_privacy::{
+                            RefreshCounts, SelectionStep, selection_history,
+                        };
+                        let mut values = cache.values;
+                        let modes = values.modes(&flags);
+                        let counts = RefreshCounts {
+                            included: cache.counts.included,
+                            excluded: cache.counts.excluded,
+                            fallback_mode: values.previous_my_contacts_status_distribution,
+                        };
+                        let labels = counts
+                            .labels(&flags, &modes, data.state.suffix, lookup, quantity)
+                            .map_err(|key| format!("cannot bind cached resource {key:#010x}"))?;
+                        let steps = [
+                            SelectionStep::Load {
+                                status_distribution: values.status_distribution,
+                                counts: None,
+                            },
+                            SelectionStep::Refresh {
+                                modes: modes.clone(),
+                                selected: cache.selected,
+                            },
+                        ];
+                        let history =
+                            selection_history(&flags, privacy_lists, data.extra_latched, &steps);
+                        let mut preview = serde_json::json!({"modes":modes,"usage_order":values.usage_order(),"loading":history[0],"refreshed":history[1],"labels":labels});
+                        if let Some(mode) = cache.record_mode {
+                            let changed = values.record_mode(mode);
+                            preview["record"] =
+                                serde_json::json!({"changed":changed,"values":values});
+                        }
+                        output["privacy_rows"]["cache"] = preview;
+                    }
                     for (index, step) in data.steps.iter().enumerate() {
                         use whatsapp_api::model::status_privacy::{
                             Flag, SelectionStep, load_labels,

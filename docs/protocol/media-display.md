@@ -1849,3 +1849,38 @@ cases, including the missing preference default and invalid inputs.
 **Inferred and unknown.** A supplied completion describes the later
 label write, assuming unchanged controls. Actual callback timing,
 interleaving with a newer model and live rendering remain unverified.
+
+### Cached privacy mode restoration
+
+**Confirmed, Android 2.26.43.72.** [LX/0bd.A0F](apk/2.26.43.72-status-privacy-preferences/privacy0bdA0F.txt)
+0014–0058 reads a singleton status_distribution unless LX/0c7.A0G
+(6c7d) or 703b is enabled. Even then a missing or blank
+status_distribution_modes falls back to the singleton. A nonblank string
+splits on commas, trims each part and attempts signed base-ten conversion
+(LX/0Cf.A0R, LX/0Fv.A01 and LX/0Cd.A06/A07). Failed items are skipped.
+LinkedHashSet preserves first occurrence order. An empty parsed result
+takes 00f4 and uses zero. A0E applies the same parsing to
+status_distribution_mode_usage_order with no singleton fallback.
+
+[Preference methods](apk/2.26.43.72-status-privacy-preferences/targets.json)
+A03 and A04 default to zero. In [LX/8bd.run](apk/2.26.43.72-status-privacy-loading/privacy8bdrun.txt)
+0ed0–0f20, A0F and A03 supply LX/8DO.A07 and A00 respectively. A0K
+0000–0078 writes the scalar, updates the previous contacts mode only for
+0 or 2, then removes and appends the mode before joining history with commas.
+The changed check gates the later notification, so recording the current
+mode still affects recency.
+
+**Observed offline.** Add this cache property to the earlier binding JSON
+with flags 6901,703b and mounted handle 1. The preview selects 1, uses
+mode 2 for the title and projects usage order 2,4,1 after recording 1.
+
+```json
+{"cache":{"values":{"status_distribution":4,"status_distribution_modes":"4,2,4","previous_my_contacts_status_distribution":2,"status_distribution_mode_usage_order":"1,2,1,4"},"selected":[1],"counts":{"included":3,"excluded":2},"record_mode":1}}
+```
+
+**Inferred and unknown.** The preview uses synthetic handles in supplied
+model order. Thirty-six CLI cases compared parsing and gate selection with
+a host Java reference, including blank strings, non-ASCII digits, duplicates
+and overflow. Android Unicode version differences remain possible. Recording
+previews A0K alone. It leaves the separate A0L mode-set writer, notification
+delivery and live account state untouched.
