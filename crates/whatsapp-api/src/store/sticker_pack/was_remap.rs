@@ -17,13 +17,18 @@ fn cubic(t: f32, a: f32, b: f32) -> f32 {
 
 // PgR.A00 passes clamped XY controls to 1GA.A00. Approximate Android's
 // path interpolation by solving x(u)=t, then evaluating y(u).
-fn ease(key: &Value, t: f32) -> Option<f32> {
+fn ease(key: &Value, t: f32, axis: Option<usize>) -> Option<f32> {
     let (Some(out), Some(input)) = (key.get("o"), key.get("i")) else {
         return Some(t);
     };
     // A duplicated control across axes still defines one shared curve.
     let control = |v: &Value| {
         if let Some(values) = v.as_array() {
+            if let Some(index) = axis
+                && values.len() > 1
+            {
+                return scalar(values.get(index)?);
+            }
             let first = values.first()?;
             if !values.iter().all(|x| x == first) {
                 return None;
@@ -136,7 +141,7 @@ pub(super) fn freeze(layers: &mut [rasterlottie::Layer], frame: f32, end: f32) {
 }
 
 pub(super) fn interval(payload: &Value, frame: f32, end: f32) -> Option<(&Value, &Value, f32)> {
-    let (_, a, b, t) = segment(payload, frame, end)?;
+    let (_, a, b, t) = segment(payload, frame, end, None)?;
     Some((a, b, t))
 }
 
@@ -144,6 +149,7 @@ pub(super) fn segment(
     payload: &Value,
     frame: f32,
     composition_end: f32,
+    axis: Option<usize>,
 ) -> Option<(&Value, &Value, &Value, f32)> {
     let keys = payload.as_array()?;
     let mut last = None;
@@ -186,7 +192,7 @@ pub(super) fn segment(
         return None;
     }
     let fraction = ((frame - begin) / (end - begin)).clamp(0.0, 1.0);
-    Some((key, start, stop, ease(key, fraction)?))
+    Some((key, start, stop, ease(key, fraction, axis)?))
 }
 
 #[cfg(test)]
@@ -241,7 +247,7 @@ mod tests {
             assert_eq!(seconds(&keys, frame, 64.), Some(1.));
         }
         let invalid = json!({"o":{"x":-0.1,"y":0},"i":{"x":-1,"y":0}});
-        assert_eq!(ease(&invalid, 0.5), None);
+        assert_eq!(ease(&invalid, 0.5, None), None);
     }
     #[test]
     fn cubic_and_malformed_segments() {

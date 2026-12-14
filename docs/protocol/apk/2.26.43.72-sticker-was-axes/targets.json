@@ -1,0 +1,72 @@
+{
+  "axesNq2A0B": {
+    "class": "LX/Nq2;",
+    "file": "axesNq2A0B.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0B",
+    "method_shorty": "LF",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/store/sticker_pack/was_motion.rs",
+      "crates/whatsapp-api/src/store/sticker_pack/was_remap.rs"
+    ]
+  },
+  "axesNq2init": {
+    "class": "LX/Nq2;",
+    "file": "axesNq2init.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "<init>",
+    "method_shorty": "VLL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/store/sticker_pack/was_motion.rs",
+      "crates/whatsapp-api/src/store/sticker_pack/was_remap.rs"
+    ]
+  },
+  "axesNqBA0B": {
+    "class": "LX/NqB;",
+    "file": "axesNqBA0B.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0B",
+    "method_shorty": "LLFFF",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/store/sticker_pack/was_motion.rs",
+      "crates/whatsapp-api/src/store/sticker_pack/was_remap.rs"
+    ]
+  },
+  "axesPjHA05": {
+    "class": "LX/PjH;",
+    "file": "axesPjHA05.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A05",
+    "method_shorty": "L",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/store/sticker_pack/was_motion.rs",
+      "crates/whatsapp-api/src/store/sticker_pack/was_remap.rs"
+    ]
+  },
+  "axesPjHA08": {
+    "class": "LX/PjH;",
+    "file": "axesPjHA08.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A08",
+    "method_shorty": "VF",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/store/sticker_pack/was_motion.rs",
+      "crates/whatsapp-api/src/store/sticker_pack/was_remap.rs"
+    ]
+  }
+}

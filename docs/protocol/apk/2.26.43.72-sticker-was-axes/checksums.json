@@ -1,0 +1,38 @@
+{
+  "axesNq2A0B.txt": {
+    "bytes": 4142,
+    "sha256": "1ec3d3dc88492d206c96fcb8fd234b93b86d951aa7612ac5ba42c606879592e9"
+  },
+  "axesNq2init.txt": {
+    "bytes": 1296,
+    "sha256": "21e4b61b3a2c105f2886334d33c4cd34dd6a87df132cdbd8a4601c42db5d03ef"
+  },
+  "axesNqBA0B.txt": {
+    "bytes": 2475,
+    "sha256": "2afd1f34f48190c52272b41be2369e4bed34ff25bf10d2f712066ec2506ba21c"
+  },
+  "axesPjHA05.txt": {
+    "bytes": 3615,
+    "sha256": "a546b2f73f3993e8817a786974f3635febf39a0304422bbcead85119405c7fe1"
+  },
+  "axesPjHA08.txt": {
+    "bytes": 3686,
+    "sha256": "c6fdc1869df82087efd7b81ee4ff9bf9edcb68150d170eea8f5d47a43e743c27"
+  },
+  "inventory.json": {
+    "bytes": 2741,
+    "sha256": "362fcbfe5a062331bf8c4ee4c0eb6b616ee57b7a34d020c1a8b631aa9740a13a"
+  },
+  "manifest.json": {
+    "bytes": 1000,
+    "sha256": "af9eafff8b7060c2d4513d4adb98ec0d35c98c8b86dcf2b4ab47a31ae8fd25ef"
+  },
+  "targets.json": {
+    "bytes": 2101,
+    "sha256": "b0dbf67d6c510dc19109384b111f7bd47cae5a8ede0a6f3c49fd036f20c90faa"
+  },
+  "tokens.json": {
+    "bytes": 23020,
+    "sha256": "eb23b56ce46354e68e6c09f38d69e568e8c3a7c012bc02450e15454531cb002a"
+  }
+}

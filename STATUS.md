@@ -1,5 +1,7 @@
 **Animated WAS timing (2026-12-14, offline).** [Scalar keyframes](docs/protocol/sticker-packs.md#animated-time-remapping) support holds, linear segments, cubic easing and incoming control correction on backwards paths. Expressions and unsupported curves retain the host fallback.
 
+**WAS position axes (2026-12-14, offline).** [Independent position tracks](docs/protocol/sticker-packs.md#independent-position-axes) support separate keyframe timing and separate easing curves for X and Y.
+
 **WAS spatial motion (2026-12-14, offline).** [Position keyframes](docs/protocol/sticker-packs.md#spatial-position-keyframes) sample curved layer and vector positions by distance at the selected frame. Native subdivision remains unverified.
 
 **WAS stars and polygons (2026-12-14, offline).** [Vector paths](docs/protocol/sticker-packs.md#stars-and-polygons) preserve fractional star points and sample rounded corners before repetition. Native edge pixels remain unverified.

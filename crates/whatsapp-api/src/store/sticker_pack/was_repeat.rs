@@ -16,15 +16,17 @@ impl Frame {
         was_remap::seconds(p.get("k")?, self.time, self.end)
     }
     pub(super) fn position(&self, p: Option<&Value>) -> Option<[f32; 2]> {
-        if let Some(p) = p
-            && super::was_motion::has_path(&p["k"])
-        {
-            if p.get("x").is_some() {
-                return None;
-            }
-            return super::was_motion::sample(&p["k"], self.time, self.end);
+        let Some(p) = p else { return Some([0.; 2]) };
+        let mut position: rasterlottie::PositionValue = serde_json::from_value(p.clone()).ok()?;
+        super::was_motion::resolve(&mut position, self.time, self.end)?;
+        let rasterlottie::PositionValue::Combined(v) = position else {
+            return None;
+        };
+        if v.expression.is_some() {
+            return None;
         }
-        self.pair(p, 0.)
+        let k = v.keyframes?;
+        Some([k.get(0)?.as_f64()? as f32, k.get(1)?.as_f64()? as f32])
     }
     pub(super) fn pair(&self, p: Option<&Value>, default: f32) -> Option<[f32; 2]> {
         let Some(p) = p else {

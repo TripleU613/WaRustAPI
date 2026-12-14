@@ -1,0 +1,45 @@
+# APK-derived structural disassembly: LX/NqB;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A0B(LLFFF) flags=0x1 registers=16
+  # full signature: LX/NqB;->A0B(LX/Pnn;FFF)Landroid/graphics/PointF;
+  0000..0004 op=54 iget-object v4, v12, LX/Pnn;->A0E:Ljava/lang/Object;
+  0004..0008 op=38 if-eqz v4, +0x3c
+  0008..000c op=54 iget-object v5, v12, LX/Pnn;->A08:Ljava/lang/Object;
+  000c..0010 op=38 if-eqz v5, +0x38
+  0010..0014 op=1f check-cast v4, Landroid/graphics/PointF;
+  0014..0018 op=1f check-cast v5, Landroid/graphics/PointF;
+  0018..001c op=54 iget-object v3, v11, LX/PjH;->A03:LX/Pcc;
+  001c..0020 op=38 if-eqz v3, +0x1a
+  0020..0024 op=52 iget v6, v12, LX/Pnn;->A0A:F
+  0024..0028 op=54 iget-object v0, v12, LX/Pnn;->A07:Ljava/lang/Float;
+  0028..002e op=6e invoke-virtual {v0}, Ljava/lang/Number;->floatValue()F
+  002e..0030 op=0a move-result v7
+  0030..0036 op=6e invoke-virtual {v11}, LX/PjH;->A04()F
+  0036..0038 op=0a move-result v9
+  0038..003c op=52 iget v10, v11, LX/PjH;->A02:F
+  003c..003e op=01 move v8, v13
+  003e..0044 op=74 invoke-virtual/range {v3..v10}, LX/Pcc;->A01(Ljava/lang/Object;Ljava/lang/Object;FFFFF)Ljava/lang/Object;
+  0044..0046 op=0c move-result-object v0
+  0046..004a op=1f check-cast v0, Landroid/graphics/PointF;
+  004a..004e op=38 if-eqz v0, +0x3
+  004e..0050 op=11 return-object v0
+  0050..0054 op=54 iget-object v3, v11, LX/NqB;->A00:Landroid/graphics/PointF;
+  0054..0058 op=52 iget v1, v4, Landroid/graphics/PointF;->x:F
+  0058..005c op=52 iget v0, v5, Landroid/graphics/PointF;->x:F
+  005c..0062 op=71 invoke-static {v0, v1, v14}, LX/IWS;->A01(FFF)F
+  0062..0064 op=0a move-result v2
+  0064..0068 op=52 iget v1, v4, Landroid/graphics/PointF;->y:F
+  0068..006c op=52 iget v0, v5, Landroid/graphics/PointF;->y:F
+  006c..0072 op=71 invoke-static {v0, v1, v15}, LX/IWS;->A01(FFF)F
+  0072..0074 op=0a move-result v0
+  0074..007a op=6e invoke-virtual {v3, v2, v0}, Landroid/graphics/PointF;->set(FF)V
+  007a..007c op=11 return-object v3
+  007c..0080 op=1a const-string v0, "Missing values for keyframe."
+  0080..0086 op=71 invoke-static {v0}, LX/1Xl;->A0g(Ljava/lang/String;)Ljava/lang/IllegalStateException;
+  0086..0088 op=0c move-result-object v0
+  0088..008a op=27 throw v0
+  # exception table: 0 try range(s)
+.end method

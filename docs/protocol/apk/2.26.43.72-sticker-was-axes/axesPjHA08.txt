@@ -1,0 +1,80 @@
+# APK-derived structural disassembly: LX/PjH;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A08(VF) flags=0x1 registers=6
+  # full signature: LX/PjH;->A08(F)V
+  0000..0004 op=20 instance-of v0, v4, LX/Nq1;
+  0004..0008 op=38 if-eqz v0, +0x5
+  0008..000c op=59 iput v5, v4, LX/PjH;->A02:F
+  000c..000e op=0e return-void
+  000e..0012 op=20 instance-of v0, v4, LX/Nq2;
+  0012..0016 op=38 if-eqz v0, +0x31
+  0016..0018 op=07 move-object v3, v4
+  0018..001c op=1f check-cast v3, LX/Nq2;
+  001c..0020 op=54 iget-object v1, v3, LX/Nq2;->A03:LX/PjH;
+  0020..0026 op=6e invoke-virtual {v1, v5}, LX/PjH;->A08(F)V
+  0026..002a op=54 iget-object v0, v3, LX/Nq2;->A04:LX/PjH;
+  002a..0030 op=6e invoke-virtual {v0, v5}, LX/PjH;->A08(F)V
+  0030..0034 op=54 iget-object v2, v3, LX/Nq2;->A02:Landroid/graphics/PointF;
+  0034..003a op=71 invoke-static {v1}, LX/PjH;->A01(LX/PjH;)F
+  003a..003c op=0a move-result v1
+  003c..0042 op=71 invoke-static {v0}, LX/PjH;->A01(LX/PjH;)F
+  0042..0044 op=0a move-result v0
+  0044..004a op=6e invoke-virtual {v2, v1, v0}, Landroid/graphics/PointF;->set(FF)V
+  004a..004c op=12 const/4 v2, #0x0
+  004c..0050 op=54 iget-object v1, v3, LX/PjH;->A07:Ljava/util/List;
+  0050..0056 op=72 invoke-interface {v1}, Ljava/util/List;->size()I
+  0056..0058 op=0a move-result v0
+  0058..005c op=35 if-ge v2, v0, -0x26
+  005c..0062 op=72 invoke-interface {v1, v2}, Ljava/util/List;->get(I)Ljava/lang/Object;
+  0062..0064 op=0c move-result-object v0
+  0064..0068 op=1f check-cast v0, LX/RBw;
+  0068..006e op=72 invoke-interface {v0}, LX/RBw;->CNp()V
+  006e..0072 op=d8 add-int/lit8 v2, v2, #0x1
+  0072..0074 op=28 goto -0x13
+  0074..0078 op=54 iget-object v3, v4, LX/PjH;->A06:LX/RHZ;
+  0078..007e op=72 invoke-interface {v3}, LX/RHZ;->isEmpty()Z
+  007e..0080 op=0a move-result v0
+  0080..0084 op=39 if-nez v0, -0x3a
+  0084..0088 op=52 iget v2, v4, LX/PjH;->A01:F
+  0088..008c op=15 const/high16 v1, #0xbf800000
+  008c..0090 op=2d cmpl-float v0, v2, v1
+  0090..0094 op=39 if-nez v0, +0x8
+  0094..009a op=72 invoke-interface {v3}, LX/RHZ;->B8h()F
+  009a..009c op=0a move-result v2
+  009c..00a0 op=59 iput v2, v4, LX/PjH;->A01:F
+  00a0..00a4 op=2e cmpg-float v0, v5, v2
+  00a4..00a8 op=3b if-gez v0, +0x1f
+  00a8..00ac op=2d cmpl-float v0, v2, v1
+  00ac..00b0 op=39 if-nez v0, +0x8
+  00b0..00b6 op=72 invoke-interface {v3}, LX/RHZ;->B8h()F
+  00b6..00b8 op=0a move-result v2
+  00b8..00bc op=59 iput v2, v4, LX/PjH;->A01:F
+  00bc..00be op=01 move v5, v2
+  00be..00c2 op=52 iget v0, v4, LX/PjH;->A02:F
+  00c2..00c6 op=2d cmpl-float v0, v5, v0
+  00c6..00ca op=38 if-eqz v0, -0x5d
+  00ca..00ce op=59 iput v5, v4, LX/PjH;->A02:F
+  00ce..00d4 op=72 invoke-interface {v3, v5}, LX/RHZ;->BZZ(F)Z
+  00d4..00d6 op=0a move-result v0
+  00d6..00da op=38 if-eqz v0, -0x65
+  00da..00e0 op=6e invoke-virtual {v4}, LX/PjH;->A07()V
+  00e0..00e2 op=0e return-void
+  00e2..00e6 op=52 iget v2, v4, LX/PjH;->A00:F
+  00e6..00ea op=2d cmpl-float v0, v2, v1
+  00ea..00ee op=39 if-nez v0, +0x8
+  00ee..00f4 op=72 invoke-interface {v3}, LX/RHZ;->AiN()F
+  00f4..00f6 op=0a move-result v2
+  00f6..00fa op=59 iput v2, v4, LX/PjH;->A00:F
+  00fa..00fe op=2d cmpl-float v0, v5, v2
+  00fe..0102 op=3d if-lez v0, -0x20
+  0102..0106 op=2d cmpl-float v0, v2, v1
+  0106..010a op=39 if-nez v0, -0x25
+  010a..0110 op=72 invoke-interface {v3}, LX/RHZ;->AiN()F
+  0110..0112 op=0a move-result v2
+  0112..0116 op=59 iput v2, v4, LX/PjH;->A00:F
+  0116..0118 op=28 goto -0x2d
+  # exception table: 0 try range(s)
+.end method

@@ -243,11 +243,12 @@ fn render(json: &str) -> Option<Vec<u8>> {
     if json.len() > 512 * 1024 {
         return None;
     }
-    let value: Value = serde_json::from_str(json).ok()?;
+    let mut value: Value = serde_json::from_str(json).ok()?;
     let mut budget = 32768;
     if !bounded(&value, 32, &mut budget) {
         return None;
     }
+    super::was_motion::normalize(&mut value);
     let mut animation = Animation::deserialize(&value).ok()?;
     if !(1..=512).contains(&animation.width)
         || !(1..=512).contains(&animation.height)
@@ -666,6 +667,41 @@ mod tests {
         root["layers"][0]["shapes"][0]["p"] = serde_json::json!({"k":[40,32]});
         root["layers"][0]["shapes"][2]["tr"]["p"] = serde_json::json!({"k":[24,0]});
         assert!(render(&root.to_string()).unwrap() == animated);
+    }
+
+    #[test]
+    fn split_position_tracks_have_independent_intervals() {
+        let mut root: Value = serde_json::from_str(VECTOR).unwrap();
+        let expected = render(VECTOR).unwrap();
+        for flag in [serde_json::json!(true), serde_json::json!(1)] {
+            root["layers"][0]["shapes"][0]["p"] = serde_json::json!({"s":flag,
+                "x":{"a":1,"k":[{"t":3,"s":[48],"e":[80]},{"t":11}]},
+                "y":{"a":1,"k":[{"t":5,"s":[24],"e":[64]},{"t":15}]}});
+            assert!(render(&root.to_string()).unwrap() == expected);
+        }
+    }
+
+    #[test]
+    fn position_eases_coordinates_independently() {
+        let mut root: Value = serde_json::from_str(VECTOR).unwrap();
+        let expected = render(VECTOR).unwrap();
+        root["layers"][0]["shapes"][0]["p"] = serde_json::json!({"k":[0,0]});
+        root["layers"][0]["ks"]["p"] = serde_json::json!({"a":1,"k":[
+            {"t":-8,"s":[20,4],"to":[0,20],"ti":[0,20]},
+            {"t":2,"s":[60,4],"e":[92,36],"o":{"x":[0.5,0.5],"y":[0,1]},"i":{"x":[0.5,0.5],"y":[0,1]}},{"t":12}]});
+        assert!(render(&root.to_string()).unwrap() == expected);
+    }
+
+    #[test]
+    fn split_repeater_offset_and_star_preserve_fixed_reference() {
+        let mut root = repeated();
+        root["layers"][0]["shapes"][0] = serde_json::json!({"ty":"sr","sy":1,"pt":{"k":5},"p":{"k":[40,32]},"or":{"k":10},"ir":{"k":5}});
+        let expected = render(&root.to_string()).unwrap();
+        root["layers"][0]["shapes"][0]["p"] =
+            serde_json::json!({"s":true,"x":{"k":40},"y":{"k":32}});
+        root["layers"][0]["shapes"][2]["tr"]["p"] =
+            serde_json::json!({"s":true,"x":{"k":[{"t":2,"s":[24],"h":1},{"t":12}]},"y":{"k":0}});
+        assert!(render(&root.to_string()).unwrap() == expected);
     }
 
     fn nested() -> Value {

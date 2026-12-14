@@ -1,0 +1,22 @@
+# APK-derived structural disassembly: LX/Nq2;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method <init>(VLL) flags=0x10001 registers=4
+  # full signature: LX/Nq2;-><init>(LX/PjH;LX/PjH;)V
+  0000..0004 op=62 sget-object v0, Ljava/util/Collections;->EMPTY_LIST:Ljava/util/List;
+  0004..000a op=70 invoke-direct {v1, v0}, LX/PjH;-><init>(Ljava/util/List;)V
+  000a..000e op=22 new-instance v0, Landroid/graphics/PointF;
+  000e..0014 op=70 invoke-direct {v0}, Landroid/graphics/PointF;-><init>()V
+  0014..0018 op=5b iput-object v0, v1, LX/Nq2;->A02:Landroid/graphics/PointF;
+  0018..001c op=22 new-instance v0, Landroid/graphics/PointF;
+  001c..0022 op=70 invoke-direct {v0}, Landroid/graphics/PointF;-><init>()V
+  0022..0026 op=5b iput-object v0, v1, LX/Nq2;->A05:Landroid/graphics/PointF;
+  0026..002a op=5b iput-object v2, v1, LX/Nq2;->A03:LX/PjH;
+  002a..002e op=5b iput-object v3, v1, LX/Nq2;->A04:LX/PjH;
+  002e..0032 op=52 iget v0, v1, LX/PjH;->A02:F
+  0032..0038 op=6e invoke-virtual {v1, v0}, LX/PjH;->A08(F)V
+  0038..003a op=0e return-void
+  # exception table: 0 try range(s)
+.end method

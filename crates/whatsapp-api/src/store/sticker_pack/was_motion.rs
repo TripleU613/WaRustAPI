@@ -2,19 +2,12 @@
 use rasterlottie::{Layer, PositionValue, ShapeItem};
 use serde_json::{Value, json};
 
-pub(super) fn has_path(keys: &Value) -> bool {
-    keys.as_array().is_some_and(|keys| {
-        keys.iter()
-            .any(|k| k.get("to").is_some() || k.get("ti").is_some())
-    })
-}
-
 fn point(v: &Value) -> Option<[f64; 2]> {
     Some([v.get(0)?.as_f64()?, v.get(1)?.as_f64()?])
 }
 
 pub(super) fn sample(keys: &Value, frame: f32, end: f32) -> Option<[f32; 2]> {
-    let (key, a, b, t) = super::was_remap::segment(keys, frame, end)?;
+    let (key, a, b, t) = super::was_remap::segment(keys, frame, end, None)?;
     let (a, b) = (point(a)?, point(b)?);
     let t = f64::from(t.clamp(0., 1.));
     // NqR.A04 0000..0044 leaves identical endpoints without a path.
@@ -61,17 +54,78 @@ pub(super) fn sample(keys: &Value, frame: f32, end: f32) -> Option<[f32; 2]> {
         .then(|| result.map(|v| v as f32))
 }
 
-pub(super) fn freeze(layers: &mut [Layer], frame: f32, end: f32) -> Option<()> {
-    let apply = |position: &mut Option<PositionValue>| -> Option<()> {
-        if let Some(PositionValue::Combined(v)) = position
-            && let Some(keys) = &v.keyframes
-            && has_path(keys)
-        {
+// The renderer models the split flag as u8. Preserve JSON boolean
+// position flags without touching unrelated scale or shape fields.
+pub(super) fn normalize(value: &mut Value) {
+    match value {
+        Value::Object(obj) => {
+            if let Some(p) = obj.get_mut("p")
+                && let Some(flag) = p.get("s").and_then(Value::as_bool)
+                && p.get("x").is_some()
+                && p.get("y").is_some()
+            {
+                p["s"] = u8::from(flag).into();
+            }
+            obj.values_mut().for_each(normalize);
+        }
+        Value::Array(values) => values.iter_mut().for_each(normalize),
+        _ => {}
+    }
+}
+
+pub(super) fn resolve(position: &mut PositionValue, frame: f32, end: f32) -> Option<()> {
+    let pair = match position {
+        // PjH.A08 001c..004a advances two independent scalar tracks.
+        PositionValue::Split(v) if v.split == Some(1) => {
+            let axis = |value: &rasterlottie::AnimatedValue| {
+                if value.expression.is_some() {
+                    return None;
+                }
+                super::was_remap::seconds(value.keyframes.as_ref()?, frame, end)
+            };
+            [axis(v.x.as_ref()?)?, axis(v.y.as_ref()?)?]
+        }
+        PositionValue::Combined(v) => {
+            let Some(keys) = &v.keyframes else {
+                return Some(());
+            };
+            if !keys.get(0).is_some_and(Value::is_object) {
+                return Some(());
+            }
             if v.expression.is_some() {
                 return None;
             }
-            v.keyframes = Some(json!(sample(keys, frame, end)?));
-            v.animated = Some(0);
+            let (active, _, _, _) = super::was_remap::segment(keys, frame, end, Some(0))?;
+            if active.get("to").is_some() || active.get("ti").is_some() {
+                sample(keys, frame, end)?
+            } else {
+                // PjH.A05 007a..00ae and NqB.A0B 0054..007a pass
+                // separate eased fractions into the two coordinate lerps.
+                let axis = |i: usize| -> Option<f32> {
+                    let (_, a, b, t) = super::was_remap::segment(keys, frame, end, Some(i))?;
+                    let start = a.get(i)?.as_f64()? as f32;
+                    Some(start + (b.get(i)?.as_f64()? as f32 - start) * t)
+                };
+                [axis(0)?, axis(1)?]
+            }
+        }
+        _ => return Some(()),
+    };
+    if !pair.iter().all(|n| n.abs() <= 1_000_000.) {
+        return None;
+    }
+    *position = PositionValue::Combined(rasterlottie::AnimatedValue {
+        animated: Some(0),
+        keyframes: Some(json!(pair)),
+        expression: None,
+    });
+    Some(())
+}
+
+pub(super) fn freeze(layers: &mut [Layer], frame: f32, end: f32) -> Option<()> {
+    let apply = |position: &mut Option<PositionValue>| -> Option<()> {
+        if let Some(p) = position {
+            resolve(p, frame, end)?;
         }
         Some(())
     };
