@@ -19,6 +19,8 @@ mod database_picker;
 #[cfg(feature = "sticker-archives")]
 mod picker_snapshot;
 #[cfg(feature = "sticker-render")]
+mod was_clip;
+#[cfg(feature = "sticker-render")]
 mod was_remap;
 #[cfg(feature = "sticker-render")]
 mod was_tray;

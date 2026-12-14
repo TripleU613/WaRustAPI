@@ -259,6 +259,7 @@
       "crates/whatsapp-api/src/store/sticker_pack/provider_tray.rs": 6,
       "crates/whatsapp-api/src/store/sticker_pack/seen.rs": 11,
       "crates/whatsapp-api/src/store/sticker_pack/uninstall.rs": 6,
+      "crates/whatsapp-api/src/store/sticker_pack/was_clip.rs": 1,
       "crates/whatsapp-api/src/store/sticker_pack/was_remap.rs": 11,
       "crates/whatsapp-api/src/store/sticker_pack/was_tray.rs": 18,
       "crates/whatsapp-api/src/sync.rs": 13,
@@ -388,7 +389,7 @@
     },
     "missing": [],
     "scope": "crates/whatsapp-api/src/**/*.rs excluding generated proto code",
-    "total": 374,
+    "total": 375,
     "uncited": [
       "crates/whatsapp-api/src/binary/mod.rs",
       "crates/whatsapp-api/src/capabilities.rs",

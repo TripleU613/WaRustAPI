@@ -6,7 +6,8 @@
   "targets": {
     "clipQ5aA0B": {
       "rust_files": [
-        "crates/whatsapp-api/src/store/sticker_pack/was_tray.rs"
+        "crates/whatsapp-api/src/store/sticker_pack/was_tray.rs",
+        "crates/whatsapp-api/src/store/sticker_pack/was_clip.rs"
       ],
       "anchors": [],
       "method": "A0B",

@@ -1,6 +1,6 @@
 **Animated WAS timing (2026-12-14, offline).** [Scalar keyframes](docs/protocol/sticker-packs.md#animated-time-remapping) support holds, linear segments, cubic easing and incoming control correction on backwards paths. Expressions and unsupported curves retain the host fallback.
 
-**WAS tray clipping (2026-12-14, offline).** [Nested composition bounds](docs/protocol/sticker-packs.md#nested-composition-clipping) intersect existing masks on child layers. Rotated and skewed bounds can differ from Android.
+**WAS tray clipping (2026-12-14, offline).** [Nested composition bounds](docs/protocol/sticker-packs.md#nested-composition-clipping) intersect existing masks on child layers. Static rotation and scale use canvas bounds. Animated transforms and skew remain approximate.
 
 **WAS composition timing (2026-12-14, offline).** [Tray frame selection](docs/protocol/sticker-packs.md#nested-frame-selection) applies start before stretch and distinguishes shared child times. Animated time remapping remains with the host.
 

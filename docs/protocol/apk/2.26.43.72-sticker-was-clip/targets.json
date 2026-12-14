@@ -9,7 +9,8 @@
     "method_shorty": "VLLI",
     "methods": 1,
     "rust_files": [
-      "crates/whatsapp-api/src/store/sticker_pack/was_tray.rs"
+      "crates/whatsapp-api/src/store/sticker_pack/was_tray.rs",
+      "crates/whatsapp-api/src/store/sticker_pack/was_clip.rs"
     ]
   }
 }

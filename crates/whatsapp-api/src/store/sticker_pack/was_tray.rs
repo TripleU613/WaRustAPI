@@ -1,10 +1,14 @@
 //! Android 2.26.43.72 ABT.A02 -> A06 -> A00, local vector tray rendering.
-use super::PickerTray;
+use super::{
+    PickerTray,
+    was_clip::{Basis, intersect},
+};
 use image::{
     ImageFormat, RgbaImage,
     imageops::{FilterType, resize},
 };
 use rasterlottie::{Animation, Layer, RenderConfig, Renderer};
+use serde::Deserialize;
 use serde_json::Value;
 use std::{collections::HashMap, io::Cursor};
 
@@ -124,21 +128,33 @@ fn validate_composition(animation: &Animation) -> Option<()> {
 // BEFORE dividing by stretch. rasterlottie 0.3 instead computes frame/sr-st.
 // For this single thumbnail, specialize each child to the selected instant.
 // Two references to the same asset can require different child times.
+type Instance<'a> = (&'a str, u32, Option<[u64; 4]>);
 struct TrayClock<'a> {
     origin: f32,
     rate: f32,
     span: f32,
-    source: HashMap<&'a str, &'a rasterlottie::Asset>,
+    source: HashMap<&'a str, (&'a rasterlottie::Asset, &'a Value)>,
     output: Vec<rasterlottie::Asset>,
-    instances: HashMap<(&'a str, u32), String>,
+    instances: HashMap<Instance<'a>, String>,
 }
 impl TrayClock<'_> {
-    fn children(&mut self, layers: &mut [Layer], frame: f32) -> Option<()> {
-        for layer in layers {
+    fn children(
+        &mut self,
+        layers: &mut [Layer],
+        frame: f32,
+        raw: &Value,
+        parent: Option<Basis>,
+    ) -> Option<()> {
+        let bases: Vec<_> = layers
+            .iter()
+            .map(|layer| parent.and_then(|p| p.resolve(layers, layer)))
+            .collect();
+        for (i, (layer, basis)) in layers.iter_mut().zip(bases).enumerate() {
             let Some(reference) = layer.ref_id.as_deref() else {
                 continue;
             };
-            let asset = *self.source.get(reference)?;
+            let (asset, child_raw) = *self.source.get(reference)?;
+            intersect(layer, raw.get(i)?, basis)?;
             let stretch = if layer.stretch == 0.0 || layer.name == "__container" {
                 1.0
             } else {
@@ -164,12 +180,12 @@ impl TrayClock<'_> {
             layer.start_time = frame - child;
             // Use the frame that survives f32 subtraction in the backend.
             let actual = frame - layer.start_time;
-            let key = (asset.id.as_str(), actual.to_bits());
+            let key = (asset.id.as_str(), actual.to_bits(), basis.map(Basis::bits));
             let id = if let Some(id) = self.instances.get(&key) {
                 id.clone()
             } else {
                 let mut instance = asset.clone();
-                self.children(&mut instance.layers, actual)?;
+                self.children(&mut instance.layers, actual, child_raw, basis)?;
                 let id = format!("tray-{}", self.output.len());
                 instance.id.clone_from(&id);
                 self.output.push(instance);
@@ -183,7 +199,7 @@ impl TrayClock<'_> {
 }
 
 // Call only after validating depth, cycles and total expanded layer count.
-fn select_frame(animation: &mut Animation) -> Option<()> {
+fn select_frame(animation: &mut Animation, raw: &Value) -> Option<()> {
     let mut clock = TrayClock {
         origin: animation.in_point,
         rate: animation.frame_rate,
@@ -191,7 +207,8 @@ fn select_frame(animation: &mut Animation) -> Option<()> {
         source: animation
             .assets
             .iter()
-            .map(|a| (a.id.as_str(), a))
+            .enumerate()
+            .map(|(i, a)| (a.id.as_str(), (a, &raw["assets"][i]["layers"])))
             .collect(),
         output: Vec::new(),
         instances: HashMap::new(),
@@ -199,36 +216,13 @@ fn select_frame(animation: &mut Animation) -> Option<()> {
     if clock.span <= 0.0 {
         return None;
     }
-    clock.children(&mut animation.layers, animation.in_point)?;
+    clock.children(
+        &mut animation.layers,
+        animation.in_point,
+        &raw["layers"],
+        Some(Basis::IDENTITY),
+    )?;
     animation.assets = clock.output;
-    Some(())
-}
-
-// Android 2.26.43.72 Q5a.A0B 045c..047a, 04c4..050a maps a nonempty
-// composition rectangle before drawing children. Rasterlottie omits the
-// layer w/h on deserialization. Preserve them as a final intersect mask.
-fn clip_children(layers: &mut Value) -> Option<()> {
-    for layer in layers.as_array_mut()? {
-        if layer.get("ty").and_then(Value::as_u64) != Some(0) {
-            continue;
-        }
-        let dimension = |key| layer.get(key).and_then(Value::as_f64).unwrap_or_default();
-        let (w, h) = (dimension("w"), dimension("h"));
-        if w <= 0. || h <= 0. {
-            continue;
-        }
-        let masks = layer
-            .as_object_mut()?
-            .entry("masksProperties")
-            .or_insert_with(|| Value::Array(Vec::new()))
-            .as_array_mut()?;
-        let zero = [[0, 0]; 4];
-        masks.push(
-            serde_json::json!({"mode":"i","inv":false,"o":{"a":0,"k":100},"pt":{"a":0,"k":{
-                "c":true,"v":[[0,0],[w,0],[w,h],[0,h]],"i":zero,"o":zero
-            }}}),
-        );
-    }
     Some(())
 }
 
@@ -236,20 +230,12 @@ fn render(json: &str) -> Option<Vec<u8>> {
     if json.len() > 512 * 1024 {
         return None;
     }
-    let mut value: Value = serde_json::from_str(json).ok()?;
+    let value: Value = serde_json::from_str(json).ok()?;
     let mut budget = 32768;
     if !bounded(&value, 32, &mut budget) {
         return None;
     }
-    clip_children(value.get_mut("layers")?)?;
-    if let Some(assets) = value.get_mut("assets") {
-        for asset in assets.as_array_mut()? {
-            if let Some(layers) = asset.get_mut("layers") {
-                clip_children(layers)?;
-            }
-        }
-    }
-    let mut animation: Animation = serde_json::from_value(value).ok()?;
+    let mut animation = Animation::deserialize(&value).ok()?;
     if !(1..=512).contains(&animation.width)
         || !(1..=512).contains(&animation.height)
         || animation.layers.is_empty()
@@ -260,7 +246,7 @@ fn render(json: &str) -> Option<Vec<u8>> {
         return None;
     }
     validate_composition(&animation)?;
-    select_frame(&mut animation)?;
+    select_frame(&mut animation, &value)?;
     // Nj9.A0N initializes a fresh drawable before any playback. Infer the
     // initial visible frame from its composition in-point. ABT.A00 uses
     // independent scale factors, with a transparent background.
@@ -405,6 +391,53 @@ mod tests {
         assert_eq!(pixels.get_pixel(28, 26)[3], 255);
         assert_eq!(pixels.get_pixel(36, 26)[3], 0);
         assert_eq!(pixels.get_pixel(28, 38)[3], 0);
+    }
+
+    #[test]
+    fn rotated_clip_keeps_canvas_box_corners() {
+        let mut root = nested();
+        let layer = &mut root["layers"][0];
+        layer["w"] = 16.into();
+        layer["h"] = 16.into();
+        layer["ks"] =
+            serde_json::json!({"p":{"k":[64,32]},"a":{"k":[8,8]},"r":{"k":45},"o":{"k":100}});
+        let shape = &mut root["assets"][0]["layers"][0]["shapes"][0];
+        shape["p"]["k"] = serde_json::json!([8, 8]);
+        shape["s"]["k"] = serde_json::json!([64, 64]);
+        let pixels = image::load_from_memory(&render(&root.to_string()).unwrap())
+            .unwrap()
+            .to_rgba8();
+        assert_eq!(pixels.get_pixel(36, 40)[3], 255);
+        assert_eq!(pixels.get_pixel(39, 32)[3], 0);
+    }
+
+    #[test]
+    fn same_frame_shared_asset_clips_per_parent_basis() {
+        let mut root = nested();
+        let shape = &mut root["assets"][0]["layers"][0]["shapes"][0];
+        shape["p"]["k"] = serde_json::json!([0, 0]);
+        shape["s"]["k"] = serde_json::json!([96, 96]);
+        let mut inner = root["layers"][0].take();
+        inner["w"] = 16.into();
+        inner["h"] = 16.into();
+        inner["ks"]["p"]["k"] = serde_json::json!([-8, -8]);
+        root["assets"]
+            .as_array_mut()
+            .unwrap()
+            .push(serde_json::json!({"id":"shared","layers":[inner]}));
+        root["layers"] = serde_json::json!([
+            {"ind":1,"ty":0,"refId":"shared","ip":7,"op":30,"ks":{"p":{"k":[32,32]}}},
+            {"ind":2,"ty":0,"refId":"shared","parent":3,"ip":7,"op":30,"ks":{"s":{"k":[150,100]}}},
+            {"ind":3,"ty":3,"ip":7,"op":30,"ks":{"p":{"k":[96,32]},"r":{"k":45}}}
+        ]);
+        let pixels = image::load_from_memory(&render(&root.to_string()).unwrap())
+            .unwrap()
+            .to_rgba8();
+        // Left half-extent 8, right (12 + 8) / sqrt(2).
+        assert_eq!(pixels.get_pixel(16, 32)[3], 255);
+        assert_eq!(pixels.get_pixel(16, 43)[3], 0);
+        assert_eq!(pixels.get_pixel(53, 43)[3], 255);
+        assert_eq!(pixels.get_pixel(48, 48)[3], 0);
     }
 
     fn nested() -> Value {
