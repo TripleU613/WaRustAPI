@@ -1,0 +1,34 @@
+{
+  "departDBbA0y.txt": {
+    "bytes": 642,
+    "sha256": "2f074f864929fa1390d7ceadd39092bf939e24a08e1cad9f64236a0d96cf8576"
+  },
+  "departDmRA08.txt": {
+    "bytes": 122891,
+    "sha256": "2de358ef391f06ad3f4d01a6eeadc549004e5601bccfa4d6aca75d0988362e9b"
+  },
+  "departDmRA12.txt": {
+    "bytes": 3841,
+    "sha256": "08c48bdb231359c7a9de52dae32e7f7cc2f871fd5ac084c8ae9a9f6c15a89ba4"
+  },
+  "departEpDA01.txt": {
+    "bytes": 2053,
+    "sha256": "486e313a62d5275e38d457023080b7acb186484710ca8ac2f2592d3719cf9dc4"
+  },
+  "inventory.json": {
+    "bytes": 2741,
+    "sha256": "362fcbfe5a062331bf8c4ee4c0eb6b616ee57b7a34d020c1a8b631aa9740a13a"
+  },
+  "manifest.json": {
+    "bytes": 1000,
+    "sha256": "af9eafff8b7060c2d4513d4adb98ec0d35c98c8b86dcf2b4ab47a31ae8fd25ef"
+  },
+  "targets.json": {
+    "bytes": 1423,
+    "sha256": "3cb0c4ba0cafcefa57bca74ea3aa5750e32c11edfb0e2fce7540232e204b67c6"
+  },
+  "tokens.json": {
+    "bytes": 23020,
+    "sha256": "eb23b56ce46354e68e6c09f38d69e568e8c3a7c012bc02450e15454531cb002a"
+  }
+}

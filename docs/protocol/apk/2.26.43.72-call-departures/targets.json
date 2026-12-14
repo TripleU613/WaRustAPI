@@ -1,0 +1,54 @@
+{
+  "departDBbA0y": {
+    "class": "LX/DBb;",
+    "file": "departDBbA0y.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0y",
+    "method_shorty": "LL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/pin.rs"
+    ]
+  },
+  "departDmRA08": {
+    "class": "LX/DmR;",
+    "file": "departDmRA08.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A08",
+    "method_shorty": "VLLZ",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/pin.rs"
+    ]
+  },
+  "departDmRA12": {
+    "class": "LX/DmR;",
+    "file": "departDmRA12.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A12",
+    "method_shorty": "VL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/pin.rs"
+    ]
+  },
+  "departEpDA01": {
+    "class": "LX/EpD;",
+    "file": "departEpDA01.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A01",
+    "method_shorty": "ZLLI",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/pin.rs"
+    ]
+  }
+}

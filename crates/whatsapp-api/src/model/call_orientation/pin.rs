@@ -30,6 +30,8 @@ pub struct Step {
     pub auto: bool,
     /// Optional A0D input at 0114. The model resolves focus.
     pub order: Option<Input>,
+    /// Optional A08 snapshot on refresh steps.
+    pub grid: Option<GridUpdate>,
 }
 
 /// Pin state mutation.
@@ -64,6 +66,76 @@ pub struct Observation {
     pub notification: Option<(u8, Option<u32>)>,
     /// A0D ordering and publication when supplied.
     pub lists: Option<Lists>,
+    /// A08 effects when supplied.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub reconciliation: Option<Reconciliation>,
+}
+
+/// A08 input at 05d0, after frame scheduling. Participant ordinals must be stable.
+#[derive(Debug, Default, Deserialize)]
+#[serde(default, deny_unknown_fields)]
+pub struct GridUpdate {
+    /// Filtered map size at 05d0 before any local or floating tile removal.
+    pub candidates: usize,
+    /// Configuration 0x4a62 for F0D.A0a.
+    pub auto_mode: i32,
+    /// F0D.A0d.
+    pub check_pin: bool,
+    /// A1d keys before reconciliation.
+    pub previous: std::collections::BTreeSet<u32>,
+    /// Final map keys at 154a.
+    pub current: std::collections::BTreeSet<u32>,
+    /// El0.A01 and A02 exclusions for FDM.A0A.
+    pub exempt: std::collections::BTreeSet<u32>,
+}
+
+/// A08 result. Early returns skip the later map comparison.
+#[derive(Debug, Serialize, PartialEq, Eq)]
+#[serde(rename_all = "snake_case")]
+pub enum Reconciliation {
+    /// Fem selector 39 scheduled at 0628.
+    AutoReset,
+    /// A12(null) and Fc0 selector 3 at 0664.
+    Ineligible,
+    /// A1d minus the final candidate keys at 1552.
+    Compared {
+        /// Removed tile keys in ascending ordinal order.
+        removed: Vec<u32>,
+        /// First-loop FDM.A0A calls, excluding the floating keys.
+        release: Vec<u32>,
+        /// A12(null) at 1614.
+        cleared: bool,
+    },
+}
+
+impl GridUpdate {
+    fn reconcile(&self, step: &Step, pinned: Option<u32>) -> Reconciliation {
+        // DmR.A08 05d8..063e: mode one restricts automatic layout to 3..=8.
+        if step.auto
+            && (self.auto_mode <= 0
+                || self.candidates < 3
+                || (self.auto_mode == 1 && self.candidates > 8))
+        {
+            return Reconciliation::AutoReset;
+        }
+        // EpD.A01 here receives map size, unlike DmR.A0J's connected count.
+        if self.check_pin && pinned.is_some() && !step.enabled(self.candidates) {
+            return Reconciliation::Ineligible;
+        }
+        let removed: Vec<_> = self.previous.difference(&self.current).copied().collect();
+        // El0 suppresses release in the first loop only. The pin check uses the full difference.
+        let release = removed
+            .iter()
+            .copied()
+            .filter(|key| !self.exempt.contains(key))
+            .collect();
+        let cleared = pinned.is_some_and(|key| removed.contains(&key));
+        Reconciliation::Compared {
+            removed,
+            release,
+            cleared,
+        }
+    }
 }
 
 impl Step {
@@ -101,7 +173,22 @@ impl History {
                 let enabled = step.enabled(connected);
                 let auto = step.states.is_some() && step.auto;
                 let old = pinned;
-                let mutation = !matches!(step.action, Action::Refresh);
+                if step.grid.is_some()
+                    && (!matches!(step.action, Action::Refresh) || step.states.is_none())
+                {
+                    return Err("grid update requires refresh with states");
+                }
+                let reconciliation = step.grid.as_ref().map(|g| g.reconcile(&step, pinned));
+                let clear = matches!(
+                    reconciliation,
+                    Some(
+                        Reconciliation::Ineligible | Reconciliation::Compared { cleared: true, .. }
+                    )
+                );
+                if clear {
+                    pinned = None;
+                }
+                let mutation = clear || !matches!(step.action, Action::Refresh);
                 match step.action {
                     Action::Set(key) => pinned = Some(key),
                     Action::Clear => pinned = None,
@@ -116,7 +203,14 @@ impl History {
                     Some((0, None))
                 };
                 let manual = pinned.filter(|_| enabled);
-                let mut order = step.order;
+                let mut order = if matches!(
+                    reconciliation,
+                    Some(Reconciliation::AutoReset | Reconciliation::Ineligible)
+                ) {
+                    None
+                } else {
+                    step.order
+                };
                 if let Some(input) = order.as_mut() {
                     // A0D 0114..017c bypasses ranking outside the focus branch.
                     if auto || manual.is_some() {
@@ -134,6 +228,7 @@ impl History {
                     })
                     .transpose()?;
                 Ok(Observation {
+                    reconciliation,
                     connected,
                     enabled,
                     pinned,
@@ -204,5 +299,52 @@ mod tests {
                 expected
             );
         }
+    }
+    #[test]
+    fn floating_departure_still_clears_pin() {
+        let grid = GridUpdate {
+            previous: [1, 2, 3].into(),
+            current: [1].into(),
+            exempt: [2].into(),
+            ..GridUpdate::default()
+        };
+        let rows = History {
+            pinned: Some(2),
+            steps: vec![Step {
+                states: Some(vec![1; 3]),
+                grid: Some(grid),
+                ..Step::default()
+            }],
+            ..History::default()
+        }
+        .project()
+        .unwrap();
+        assert_eq!(
+            rows[0].reconciliation,
+            Some(Reconciliation::Compared {
+                removed: vec![2, 3],
+                release: vec![3],
+                cleared: true
+            })
+        );
+        assert_eq!(rows[0].notification, Some((0, None)));
+        assert_eq!(rows[0].pinned, None);
+    }
+    #[test]
+    fn automatic_layout_returns_before_pin_check() {
+        let mut grid = GridUpdate {
+            candidates: 9,
+            auto_mode: 1,
+            check_pin: true,
+            ..GridUpdate::default()
+        };
+        let step = Step {
+            auto: true,
+            legacy: true,
+            ..Step::default()
+        };
+        assert_eq!(grid.reconcile(&step, Some(2)), Reconciliation::AutoReset);
+        grid.auto_mode = 2;
+        assert_eq!(grid.reconcile(&step, Some(2)), Reconciliation::Ineligible);
     }
 }

@@ -2750,3 +2750,27 @@ Use the orientation command with
 Pin 7 becomes eligible on the second step. **Unknown** on hardware.
 Notifications are reported locally. The model does not run the VoIP
 service, asynchronous callbacks or Android rendering.
+
+## Grid departures and automatic pin clearing
+
+**Confirmed** in [Android 2.26.43.72](apk/2.26.43.72-call-departures/).
+Supply grid on refresh steps with states only when DmR.A08 reaches 05d0.
+The candidate count is the size after early filtering. With F0D.A0a,
+configuration 0x4a62 must be positive and count at least three. Mode one
+also caps it at eight. Otherwise 0628 schedules Fem selector 39 and returns.
+Next, A0d with an existing pin checks EpD.A01 against candidate count,
+independent of the connected count used for visible focus. Failure calls
+A12(null), schedules Fc0 selector 3 and returns. Neither early path
+continues through ordinary list placement in this invocation.
+
+At 154a the map may have changed again. Supply final keys as current.
+A08 subtracts them from the old A1d keys. El0.A01 and A02 skip FDM.A0A
+in the first loop only. At 1614 even an exempt removed key clears its pin.
+A key absent from both sets does not count as a departure.
+
+Use the orientation command with
+`{"mode":2,"active":false,"transitions":[{"pin":{"pinned":2,"steps":[{"states":[1],"grid":{"candidates":1,"previous":[1,2],"current":[1],"exempt":[2]}}]}}]}`.
+Expect removed [2], release [] and cleared true. **Unknown** on hardware.
+The release list omits the separate A0N cleanup loop. Nested rebuilds and
+scheduled tasks are reported without execution. Supply subsequent snapshots
+as separate steps.

@@ -1,5 +1,7 @@
 **Animated WAS timing (2026-12-14, offline).** [Scalar keyframes](docs/protocol/sticker-packs.md#animated-time-remapping) support holds, linear segments, cubic easing and incoming control correction on backwards paths. Expressions and unsupported curves retain the host fallback.
 
+**Call grid departures (offline).** [Pin clearing](docs/protocol/call-log.md#grid-departures-and-automatic-pin-clearing) tracks filtered counts and removed tiles. Hardware unverified.
+
 **Participant pinning (offline).** [Pin history](docs/protocol/call-log.md#call-participant-pinning) tracks eligibility, remembered focus and ordinary grid placement. Device behavior unverified.
 
 **Screen sharing (offline).** [Call lists](docs/protocol/call-log.md#screen-sharing-lists) project local and remote screen placement and pause state. Rendering unverified.
