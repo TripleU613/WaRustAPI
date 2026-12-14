@@ -1,5 +1,7 @@
 **Animated WAS timing (2026-12-14, offline).** [Scalar keyframes](docs/protocol/sticker-packs.md#animated-time-remapping) support holds, linear segments, cubic easing and incoming control correction on backwards paths. Expressions and unsupported curves retain the host fallback.
 
+**Formatting recovery (2026-12-14, offline).** [Bundled English retry](docs/protocol/media-display.md#bundled-english-formatting-retry) recovers the Korean 0x7f12097a argument mismatch when enabled. The APK runtime flag is unknown.
+
 **Application template formatting (2026-12-14, offline).** [Single-pass rendering](docs/protocol/media-display.md#application-template-formatting) handles typed arguments and elapsed descriptions. Rust matched OpenJDK on 308,995 pack entries with synthetic values, including 63 shared rejections. Android runtime output remains unverified.
 
 **Decimal plural rules (2026-12-14, offline).** [Decimal selection](docs/protocol/media-display.md#application-decimal-counts) preserves visible fractional digits. All 151,632 comparisons matched the retained APK method. Android framework fallback and final formatting remain unverified.

@@ -92,8 +92,8 @@
     },
     {
       "apk_sha256": "887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e",
-      "bundles": 497,
-      "topics": 3196,
+      "bundles": 498,
+      "topics": 3200,
       "version": "2.26.43.72"
     }
   ],
@@ -215,6 +215,7 @@
       "crates/whatsapp-api/src/model/voice_segments/duration/plural.rs": 6,
       "crates/whatsapp-api/src/model/voice_segments/duration/translations.rs": 17,
       "crates/whatsapp-api/src/model/voice_segments/duration/translations/archive.rs": 7,
+      "crates/whatsapp-api/src/model/voice_segments/duration/translations/format.rs": 4,
       "crates/whatsapp-api/src/model/voice_segments/level.rs": 19,
       "crates/whatsapp-api/src/model/voice_segments/missing.rs": 24,
       "crates/whatsapp-api/src/model/voice_segments/recording.rs": 13,
@@ -413,6 +414,7 @@
       "xtask/src/bundle.rs": 20,
       "xtask/src/mex.rs": 18,
       "xtask/src/retained_descriptor.rs": 2,
+      "xtask/src/translation_index.rs": 4,
       "xtask/src/xref.rs": 137
     },
     "missing": [],
@@ -443,7 +445,6 @@
       "crates/whatsapp-api/src/model/voice_segments/duration/translations/archive/method42/offsets.rs",
       "crates/whatsapp-api/src/model/voice_segments/duration/translations/archive/method42/text.rs",
       "crates/whatsapp-api/src/model/voice_segments/duration/translations/defaults.rs",
-      "crates/whatsapp-api/src/model/voice_segments/duration/translations/format.rs",
       "crates/whatsapp-api/src/profile.rs",
       "crates/whatsapp-api/src/registration/consent.rs",
       "crates/whatsapp-api/src/registration/factory.rs",
@@ -729,6 +730,6 @@
         "topic": "writer"
       }
     ],
-    "total": 4419
+    "total": 4423
   }
 }

@@ -1278,3 +1278,37 @@ fields, one-place fixed decimals, width in UTF-16 units, ordinary and
 indexed arguments, null and escaped percent signs. Unsupported conversions
 fail. Android locale symbols, floating-point extremes, device speech and
 the IllegalFormatException recovery at 0Fc.A0S 00ae remain unverified.
+
+## Bundled English formatting retry
+
+**Confirmed by static inspection.** Android 2.26.43.72
+[0Fc.A0M](apk/2.26.43.72-format-recovery/format0FcA0M.txt)
+catches IllegalFormatException and tests a flag at 0044–004c before
+loading the alternate string. [0Fc.A04](apk/2.26.43.72-format-recovery/format0FcA04.txt)
+compares the templates at 0000–0008. If different it calls String.format
+at 0014 with the original locale and argument array. The log names
+bundled English. An identical template or another formatting exception
+rethrows the first failure at 0140–014a.
+[0Fc.A0U](apk/2.26.43.72-format-recovery/format0FcA0U.txt) uses quantity
+one only for integer 1. [0Fc.A0S](apk/2.26.43.72-format-recovery/format0FcA0S.txt)
+compares the exact spelling to "1", so "1.0" requests quantity two.
+The [pinned recipe](apk/recipes/2.26.43.72-format-recovery.json)
+reproduces the four methods and exception tables.
+
+**Inferred.** The offline CLI uses the default resource table for the
+English candidate and selects one or other independently of the original
+language. It requires an explicit count or decimal for plural recovery.
+The optional english_fallback setting models the enabled branch for
+missing arguments and type mismatches. Unsupported conversions and
+local bounds stay errors. The original selection and template remain
+visible. Only a successful second render sets used_english_fallback.
+
+**Observed offline.** Run
+`cargo run --locked -p xtask -- apk-translation-index WhatsApp.1.apk --id 0x7f12097a --locale ko --decode-text --format-json args.json`.
+With `{"arguments":["abc"]}` the two ordinary Korean string placeholders
+yield MissingArgument. With `{"arguments":["abc"],"english_fallback":true}`
+the single English placeholder rendered successfully. The unassisted
+renderer still matched all 308,995 OpenJDK comparisons described above.
+
+**Unknown.** The runtime flag value, actual arguments at this resource's
+call site, device locale and on-device recovery remain unverified.

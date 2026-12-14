@@ -89,45 +89,104 @@ fn number(s: &mut &str) -> Option<Option<usize>> {
 /// Substitute ordinary and indexed strings, decimal integers, one-place
 /// floats and escaped percent signs. Width counts UTF-16 units. Rejects
 /// invalid syntax, missing or incompatible arguments and output over 1 MiB.
-pub fn render(mut template: &str, args: &[Argument<'_>], symbols: Symbols) -> Option<String> {
+pub fn render(template: &str, args: &[Argument<'_>], symbols: Symbols) -> Option<String> {
+    attempt(template, args, symbols).ok()
+}
+
+/// A successful substitution, with the template source recorded separately.
+#[derive(Debug, PartialEq, Eq)]
+pub struct Formatted {
+    /// Result of a single successful formatting pass.
+    pub text: String,
+    /// True only when the first template failed and the English retry succeeded.
+    pub used_english: bool,
+}
+
+/// The original formatting failure. A failed English retry preserves it.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Failure {
+    /// No value for a requested position.
+    MissingArgument,
+    /// Argument type incompatible with the numeric conversion.
+    WrongType,
+    /// Unsupported syntax, symbol or numeric value.
+    Unsupported,
+    /// Local output or input limit.
+    Size,
+}
+
+/// Apply 0Fc.A04 recovery when the caller supplies a bundled English template.
+/// Pass None to keep recovery disabled. Unsupported syntax and local bounds
+/// are not evidence of an Android format exception.
+pub fn render_with_fallback(
+    template: &str,
+    english: Option<&str>,
+    args: &[Argument<'_>],
+    symbols: Symbols,
+) -> Result<Formatted, Failure> {
+    match attempt(template, args, symbols) {
+        Ok(text) => Ok(Formatted {
+            text,
+            used_english: false,
+        }),
+        Err(original @ (Failure::MissingArgument | Failure::WrongType)) => {
+            // 0Fc.A04 0000–001a skips identical templates and keeps the
+            // original locale and arguments. 0140–014a throws the first error.
+            let alternative = english.filter(|&s| s != template).ok_or(original)?;
+            let text = attempt(alternative, args, symbols).map_err(|_| original)?;
+            Ok(Formatted {
+                text,
+                used_english: true,
+            })
+        }
+        Err(error) => Err(error),
+    }
+}
+
+fn attempt(mut template: &str, args: &[Argument<'_>], symbols: Symbols) -> Result<String, Failure> {
+    use Failure::{MissingArgument, Size, Unsupported, WrongType};
     const MAX: usize = 1024 * 1024;
     if template.len() > MAX {
-        return None;
+        return Err(Size);
     }
     let mut out = String::new();
     let mut next = 0;
     while let Some((literal, rest)) = template.split_once('%') {
         if literal.len() > MAX - out.len() {
-            return None;
+            return Err(Size);
         }
         out.push_str(literal);
         if let Some(rest) = rest.strip_prefix('%') {
             if out.len() == MAX {
-                return None;
+                return Err(Size);
             }
             out.push('%');
             template = rest;
             continue;
         }
         template = rest;
-        let first = number(&mut template)?;
+        let first = number(&mut template).ok_or(Unsupported)?;
         // Explicit positions do not advance the ordinary argument cursor.
         let (index, width) = if let Some(rest) = template.strip_prefix('$') {
             template = rest;
-            (first?.checked_sub(1)?, number(&mut template)?)
+            (
+                first.and_then(|n| n.checked_sub(1)).ok_or(Unsupported)?,
+                number(&mut template).ok_or(Unsupported)?,
+            )
         } else {
             next += 1;
             (next - 1, first)
         };
-        let arg = *args.get(index)?;
+
         let (kind, rest) = if let Some(r) = template.strip_prefix(".1f") {
             ('f', r)
         } else if let Some(r) = template.strip_prefix('s') {
             ('s', r)
         } else {
-            ('d', template.strip_prefix('d')?)
+            ('d', template.strip_prefix('d').ok_or(Unsupported)?)
         };
         template = rest;
+        let arg = *args.get(index).ok_or(MissingArgument)?;
         let owned;
         let value = match (kind, arg) {
             (_, Argument::Null) => "null",
@@ -137,35 +196,67 @@ pub fn render(mut template: &str, args: &[Argument<'_>], symbols: Symbols) -> Op
                 &owned
             }
             ('d', Argument::Integer(n)) => {
-                owned = symbols.localize(&n.to_string())?;
+                owned = symbols.localize(&n.to_string()).ok_or(Unsupported)?;
                 &owned
             }
             ('f', Argument::Float(n)) => {
-                owned = symbols.localize(&tenths(n)?)?;
+                owned = symbols
+                    .localize(&tenths(n).ok_or(Unsupported)?)
+                    .ok_or(Unsupported)?;
                 &owned
             }
-            _ => return None,
+            ('s', Argument::Float(_)) => return Err(Unsupported),
+            _ => return Err(WrongType),
         };
         if value.len() > MAX - out.len() {
-            return None;
+            return Err(Size);
         }
         let pad = width.map_or(0, |w| w.saturating_sub(value.encode_utf16().count()));
         if pad > MAX - out.len() - value.len() {
-            return None;
+            return Err(Size);
         }
         out.extend(std::iter::repeat_n(' ', pad));
         out.push_str(value);
     }
     if template.len() > MAX - out.len() {
-        return None;
+        return Err(Size);
     }
     out.push_str(template);
-    Some(out)
+    Ok(out)
 }
 
 #[cfg(test)]
 mod tests {
     use super::{Argument::*, *};
+    #[test]
+    fn recovery_preserves_locale_and_failure() {
+        let symbols = Symbols {
+            zero: '٠',
+            decimal: '٫',
+        };
+        let args = [Integer(12)];
+        let retry = |s, e| render_with_fallback(s, e, &args, symbols);
+        assert_eq!(
+            retry("%s", Some("%d")).unwrap(),
+            Formatted {
+                text: "12".into(),
+                used_english: false
+            }
+        );
+        assert_eq!(
+            retry("%2$s", Some("%d")).unwrap(),
+            Formatted {
+                text: "١٢".into(),
+                used_english: true
+            }
+        );
+        assert_eq!(retry("%.1f", Some("%d")).unwrap().text, "١٢");
+        assert_eq!(retry("%2$s", None), Err(Failure::MissingArgument));
+        assert_eq!(retry("%2$s", Some("%2$s")), Err(Failure::MissingArgument));
+        assert_eq!(retry("%2$s", Some("%.1f")), Err(Failure::MissingArgument));
+        assert_eq!(retry("%f", Some("%d")), Err(Failure::Unsupported));
+        assert_eq!(retry("%9999999s", Some("%d")), Err(Failure::Size));
+    }
     #[test]
     fn single_pass() {
         let args = [Text("%2$s"), Text("😀")];

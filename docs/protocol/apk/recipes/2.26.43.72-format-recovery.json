@@ -1,0 +1,44 @@
+{
+  "apk_sha256": "887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e",
+  "include_exception_tables": true,
+  "include_register_flow": true,
+  "include_method_signatures": true,
+  "targets": {
+    "format0FcA04": {
+      "class": "LX/0Fc;",
+      "method": "A04",
+      "method_shorty": "LLLLLI",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/voice_segments/duration/translations/format.rs",
+        "xtask/src/translation_index.rs"
+      ]
+    },
+    "format0FcA0M": {
+      "class": "LX/0Fc;",
+      "method": "A0M",
+      "method_shorty": "LIL",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/voice_segments/duration/translations/format.rs",
+        "xtask/src/translation_index.rs"
+      ]
+    },
+    "format0FcA0S": {
+      "class": "LX/0Fc;",
+      "method": "A0S",
+      "method_shorty": "LLLI",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/voice_segments/duration/translations/format.rs",
+        "xtask/src/translation_index.rs"
+      ]
+    },
+    "format0FcA0U": {
+      "class": "LX/0Fc;",
+      "method": "A0U",
+      "method_shorty": "LLIJ",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/voice_segments/duration/translations/format.rs",
+        "xtask/src/translation_index.rs"
+      ]
+    }
+  }
+}

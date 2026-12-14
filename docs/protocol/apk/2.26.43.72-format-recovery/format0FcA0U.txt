@@ -1,0 +1,47 @@
+# APK-derived structural disassembly: LX/0Fc;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A0U(LLIJ) flags=0x81 registers=16
+  # full signature: LX/0Fc;->A0U([Ljava/lang/Object;IJ)Ljava/lang/String;
+  0000..0002 op=07 move-object v5, v11
+  0002..0004 op=01 move v10, v13
+  0004..000a op=6e invoke-virtual {v11, v14, v15, v13}, LX/0Fc;->A0N(JI)Ljava/lang/String;
+  000a..000c op=0c move-result-object v6
+  000c..000e op=07 move-object v9, v12
+  000e..0014 op=6e invoke-virtual {v11}, LX/0Fc;->A0X()Ljava/util/Locale;
+  0014..0016 op=0c move-result-object v0
+  0016..001c op=71 invoke-static {v0, v6, v12}, Ljava/lang/String;->format(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+  001c..001e op=0c move-result-object v0
+  001e..0020 op=11 return-object v0
+  0020..0022 op=0d move-exception v8
+  0022..0026 op=54 iget-object v0, v11, LX/0Fc;->A09:LX/00x;
+  0026..002c op=72 invoke-interface {v0}, LX/00x;->get()Ljava/lang/Object;
+  002c..002e op=0c move-result-object v0
+  002e..0032 op=1f check-cast v0, LX/0Fd;
+  0032..0038 op=71 invoke-static {v0}, LX/0Fd;->A00(LX/0Fd;)LX/08Y;
+  0038..003a op=0c move-result-object v1
+  003a..003e op=62 sget-object v0, LX/0A9;->A0B:LX/00f;
+  003e..0044 op=71 invoke-static {v0}, LX/00l;->A06(Ljava/lang/Object;)V
+  0044..004a op=6e invoke-virtual {v1, v0}, LX/00E;->A17(LX/00f;)Z
+  004a..004c op=0a move-result v0
+  004c..0050 op=38 if-eqz v0, +0x1b
+  0050..0054 op=54 iget-object v0, v11, LX/0Fc;->A07:LX/00x;
+  0054..005a op=72 invoke-interface {v0}, LX/00x;->get()Ljava/lang/Object;
+  005a..005c op=0c move-result-object v4
+  005c..0060 op=1f check-cast v4, Landroid/content/res/Resources;
+  0060..0064 op=16 const-wide/16 v2, #0x1
+  0064..0068 op=31 cmp-long v1, v14, v2
+  0068..006a op=12 const/4 v0, #0x2
+  006a..006e op=39 if-nez v1, +0x3
+  006e..0070 op=12 const/4 v0, #0x1
+  0070..0076 op=6e invoke-virtual {v4, v13, v0}, Landroid/content/res/Resources;->getQuantityString(II)Ljava/lang/String;
+  0076..0078 op=0c move-result-object v7
+  0078..007e op=76 invoke-direct/range {v5..v10}, LX/0Fc;->A04(Ljava/lang/String;Ljava/lang/String;Ljava/util/IllegalFormatException;[Ljava/lang/Object;I)Ljava/lang/String;
+  007e..0080 op=0c move-result-object v0
+  0080..0082 op=11 return-object v0
+  0082..0084 op=27 throw v8
+  # exception table: 1 try range(s)
+  # catch Ljava/util/IllegalFormatException; code_units 0006..0010 -> 0010
+.end method

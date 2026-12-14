@@ -10,7 +10,7 @@ use whatsapp_api::model::voice_segments::duration::{
         Translations,
         archive::{audit, inspect, unpack},
         defaults::Defaults,
-        format::{Argument, Symbols, render},
+        format::{Argument, Formatted, Symbols, render_with_fallback},
     },
 };
 
@@ -76,9 +76,15 @@ struct FormatInput {
     arguments: Vec<serde_json::Value>,
     zero_digit: Option<char>,
     decimal_separator: Option<char>,
+    #[serde(default)]
+    english_fallback: bool,
 }
 
-fn formatted(template: &str, path: &Path) -> Result<String, String> {
+fn formatted(
+    template: &str,
+    path: &Path,
+    english: impl FnOnce() -> Option<String>,
+) -> Result<Formatted, String> {
     let mut bytes = Vec::new();
     std::fs::File::open(path)
         .map_err(|e| e.to_string())?
@@ -105,8 +111,22 @@ fn formatted(template: &str, path: &Path) -> Result<String, String> {
         zero: input.zero_digit.unwrap_or('0'),
         decimal: input.decimal_separator.unwrap_or('.'),
     };
-    render(template, &args, symbols)
-        .ok_or_else(|| "unsupported template, mismatched arguments or oversized result".into())
+    let fallback = if input.english_fallback {
+        english()
+    } else {
+        None
+    };
+    render_with_fallback(template, fallback.as_deref(), &args, symbols)
+        .map_err(|e| format!("template formatting failed: {e:?}"))
+}
+
+// 0Fc.A0U compares the long to one. A0S compares the original
+// spelling against "1", so even "1.0" uses the English other form.
+fn english_form(n: Number<'_>) -> Quantity {
+    match n {
+        Number::Integer(1) | Number::Decimal("1") => Quantity::One,
+        _ => Quantity::Other,
+    }
 }
 
 fn slot(q: Quantity) -> &'static str {
@@ -294,8 +314,15 @@ pub fn run(
             output["selection"] = serde_json::json!({"locale":tag,"night":night,"asset":selected.as_ref().map(Translations::asset),"source":source,
             "qualifier":compiled.as_ref().filter(|_|translated.is_none()).map(|c|&c.qualifier),"text":template});
             if let Some(path) = format_json {
-                output["selection"]["rendered"] =
-                    formatted(template.ok_or("no selected template")?, path)?.into();
+                let result = formatted(template.ok_or("no selected template")?, path, || {
+                    if category.is_some() {
+                        defaults.quantity(id, english_form(count?))
+                    } else {
+                        defaults.get(id)
+                    }
+                })?;
+                output["selection"]["rendered"] = result.text.into();
+                output["selection"]["used_english_fallback"] = result.used_english.into();
             }
         }
         if let Some((n, q)) = count.zip(category) {
@@ -317,6 +344,15 @@ pub fn run(
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn english_retry_form() {
+        assert!(matches!(english_form(Number::Integer(1)), Quantity::One));
+        assert!(matches!(english_form(Number::Integer(21)), Quantity::Other));
+        assert!(matches!(
+            english_form(Number::Decimal("1.0")),
+            Quantity::Other
+        ));
+    }
     #[test]
     fn locale_selection() {
         assert_eq!(selection("en-US").unwrap(), ("en", "US", ""));
