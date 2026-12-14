@@ -22,6 +22,8 @@ pub enum Event {
     Order(super::order::Input),
     /// Participant pin history.
     Pin(super::pin::History),
+    /// Ordered video manager operations.
+    Render(super::render::History),
     /// Screen share ordering branch.
     Share(super::share::Input),
     /// Direct A1t invocation.
@@ -86,6 +88,8 @@ pub enum Outcome {
     Order(super::order::Lists),
     /// Per-step focus and publication.
     Pin(Vec<super::pin::Observation>),
+    /// Video manager effects and final state.
+    Render(super::render::Report),
     /// Screen share publication.
     Share(super::share::Output),
     /// Direct layout result.
@@ -124,6 +128,7 @@ impl Trace {
                 let outcome = match event {
                     Event::Order(input) => Outcome::Order(input.project()?),
                     Event::Pin(input) => Outcome::Pin(input.project()?),
+                    Event::Render(input) => Outcome::Render(input.project()),
                     Event::Share(input) => Outcome::Share(input.project()?),
                     Event::Grid(g) => Outcome::Grid(g.apply(active, &mut previous)),
                     Event::Leave(mut leave) => {

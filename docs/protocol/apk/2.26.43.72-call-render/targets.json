@@ -1,0 +1,67 @@
+{
+  "renderA04": {
+    "class": "LX/FDM;",
+    "file": "renderA04.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A04",
+    "method_shorty": "ZL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/render.rs"
+    ]
+  },
+  "renderA05": {
+    "class": "LX/FDM;",
+    "file": "renderA05.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A05",
+    "method_shorty": "LL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/render.rs"
+    ]
+  },
+  "renderA07": {
+    "class": "LX/FDM;",
+    "file": "renderA07.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A07",
+    "method_shorty": "V",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/render.rs"
+    ]
+  },
+  "renderA0A": {
+    "class": "LX/FDM;",
+    "file": "renderA0A.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0A",
+    "method_shorty": "VL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/render.rs"
+    ]
+  },
+  "renderA0B": {
+    "class": "LX/FDM;",
+    "file": "renderA0B.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0B",
+    "method_shorty": "VLZ",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/render.rs"
+    ]
+  }
+}

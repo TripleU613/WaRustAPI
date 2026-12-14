@@ -20,6 +20,8 @@ pub mod pip;
 pub mod ports;
 /// Call tile publication and wave affordance.
 pub mod publish;
+/// Screen sharing and render stream ownership.
+pub mod render;
 /// Call grid participant filtering.
 pub mod roster;
 /// Screen sharing tile lists.

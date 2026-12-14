@@ -2790,3 +2790,24 @@ For example, run xtask apk-call-orientation with
 `{"mode":2,"active":false,"transitions":[{"pin":{"steps":[{"states":[1],"grid":{"candidates":1,"previous":[2,3],"exempt":[2],"ports":{"previous_aux":[2,3],"peers":[2,3]}}}]}}]}`.
 Expect release [3], auxiliary_calls [2,3] and released [2,3].
 **Unknown** on hardware. Each snapshot supplies ownership independently.
+
+### Render requests and screen ownership
+
+**Confirmed** in [Android 2.26.43.72](apk/2.26.43.72-call-render/).
+FDM.A05 compares the sharer before allocation. A changed owner releases
+A0J before creation. FDM.A0B ignores A04-local keys, then changes A0B
+membership before checking the peer surface. The disable branch at 006c
+returns to 002a, so a valid surface suppresses either stream call. Repeated
+requests with no valid surface still call the stream interface.
+FDM.A0A releases a preview or peer independently. FDM.A07 releases all
+peer ports, screen and preview and clears A0C, leaving A0B untouched.
+
+Run xtask apk-call-orientation with
+`{"mode":2,"active":false,"transitions":[{"render":{"state":{"peers":{"2":true}},"actions":[{"stream":[2,true]},{"screen":2},{"screen":2},{"reset":false},{"stream":[2,false]}]}}]}`.
+Expect none, created, reused, reset and stop. Reset reports sorted peer keys,
+screen owner, preview presence and whether stopCameraPreview(false) was called.
+The boolean input supplies the camera predicate. Each render history is independent.
+
+**Unknown** on hardware. This projection assumes successful creation and
+synchronous calls. It excludes handler scheduling, counters, A0C contents,
+surface callbacks and actual media rendering.
