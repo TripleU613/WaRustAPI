@@ -3316,6 +3316,55 @@
       "description": "Project selected stickers onto current rows."
     },
     {
+      "symbol": "whatsapp_api::model::sticker_pack::CustomPackPicker",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Ordered custom pack selection."
+    },
+    {
+      "symbol": "whatsapp_api::model::sticker_pack::CustomPackToolbar",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Custom pack counts, resources and Add state."
+    },
+    {
+      "symbol": "whatsapp_api::model::sticker_pack::CustomPackToolbar::LIMIT",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Maximum combined count for Add."
+    },
+    {
+      "symbol": "whatsapp_api::model::sticker_pack::CustomPackPicker::selected",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Inspect selected local keys in insertion order."
+    },
+    {
+      "symbol": "whatsapp_api::model::sticker_pack::CustomPackPicker::toggle",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Toggle one key and return the new count."
+    },
+    {
+      "symbol": "whatsapp_api::model::sticker_pack::CustomPackPicker::cell",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Resolve custom sticker playback and membership."
+    },
+    {
+      "symbol": "whatsapp_api::model::sticker_pack::CustomPackPicker::toolbar",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Compute toolbar state for an attached pack."
+    },
+    {
       "symbol": "whatsapp_api::model::sticker_pack::PickerCell",
       "x-cli": null,
       "x-transport": ["library"],

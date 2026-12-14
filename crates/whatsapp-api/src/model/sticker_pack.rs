@@ -1,7 +1,8 @@
 //! Private metadata from Android sticker pack messages.
 mod picker;
 pub use picker::{
-    PickerCell, PickerRow, PickerSection, PickerSelection, PickerTitle, StickerPicker,
+    CustomPackPicker, CustomPackToolbar, PickerCell, PickerRow, PickerSection, PickerSelection,
+    PickerTitle, StickerPicker,
 };
 mod tray;
 pub use tray::{StickerTray, TrayBinding, TrayDraw, TrayFrame};

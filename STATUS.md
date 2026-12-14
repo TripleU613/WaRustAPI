@@ -1,3 +1,5 @@
+**Custom sticker packs (2026-12-13, offline).** [Selection and toolbar](docs/protocol/sticker-packs.md#custom-pack-picker) preserve reselection order, show separate new and total counts and disable Add above 60. Saving a pack remains unverified.
+
 **Sticker selection summary (2026-12-13, offline).** [Picker callbacks](docs/protocol/sticker-packs.md#picker-selection-summary) retain ordered unique row IDs and the independent toolbar count. Device rendering remains unverified.
 
 **Sticker picker (2026-12-13, offline).** [Section selection and playback](docs/protocol/sticker-packs.md#sticker-picker-selection) cover adapter mode changes, duplicate stickers and recycled holders. Handset interaction remains unverified.

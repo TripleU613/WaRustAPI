@@ -450,3 +450,28 @@ The host applies title requests when the toolbar exists.
 
 **Unknown.** Localized rendering, asynchronous A09 effects and refresh timing
 on a handset remain unverified.
+
+### Custom pack picker
+
+**Confirmed in Android 2.26.43.72.** The [91X constructor](apk/2.26.43.72-sticker-custom-selection/preview91Xinit.txt)
+creates A07 through 2L6.A1G, a linked hash set. [Af1.CJA](apk/2.26.43.72-sticker-picker-selection/previewAf1CJA.txt)
+at 0048 toggles membership. A removed sticker returns at the end on reselection.
+[91X.BlZ](apk/2.26.43.72-sticker-picker-bind/preview91XBlZ.txt) passes membership
+and individual playback to the holder.
+
+[EditCustomPackAddStickersBottomSheet.A03](apk/2.26.43.72-sticker-custom-picker/previewSheetA03.txt)
+returns without a pack and treats a missing adapter as an empty selection.
+It adds the selected count to ABK.A0A.size. [2LD.A1K](apk/2.26.43.72-sticker-custom-picker/preview2LDA1K.txt)
+returns true only above 60. The empty title uses 0x7f12175f and the selected
+title uses 0x7f1001cd with the new count via 2LE.A0W. Subtitle 0x7f1001cb
+uses the total for quantity and [2L9.A1b](apk/2.26.43.72-sticker-custom-picker/preview2L9A1b.txt)
+formats total followed by 60. The color changes from 0x7f06085e to 0x7f0601b4
+above 60. Add requires at least one new selection and a total at most 60.
+
+**Inferred mapping.** CustomPackPicker accepts stable local sticker keys and
+an optional existing list length. Its ordered vector retains excess selections
+so the host can display the warning and allow deselection. Counts saturate
+for host inputs beyond the representable range.
+
+**Unknown.** Theme colors, translated text, handset rendering and persistence
+after Add remain unverified.

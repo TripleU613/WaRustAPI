@@ -1,0 +1,18 @@
+# APK-derived structural disassembly: LX/91X;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A0p(VL) flags=0x1041 registers=4
+  # full signature: LX/91X;->A0p(LX/1ZT;)V
+  0000..0004 op=1f check-cast v3, LX/92z;
+  0004..0006 op=12 const/4 v1, #0x0
+  0006..000c op=71 invoke-static {v3, v1}, LX/00l;->A09(Ljava/lang/Object;I)V
+  000c..0010 op=20 instance-of v0, v3, Lcom/whatsapp/expressions/ui/app/tray/stickergrid/viewholder/StickerViewHolder;
+  0010..0014 op=38 if-eqz v0, +0xa
+  0014..0018 op=1f check-cast v3, Lcom/whatsapp/expressions/ui/app/tray/stickergrid/viewholder/StickerViewHolder;
+  0018..001e op=6e invoke-virtual {v3, v1}, Lcom/whatsapp/expressions/ui/app/tray/stickergrid/viewholder/StickerViewHolder;->A0Q(Z)V
+  001e..0024 op=6e invoke-virtual {v3, v1}, Lcom/whatsapp/expressions/ui/app/tray/stickergrid/viewholder/StickerViewHolder;->A0R(Z)V
+  0024..0026 op=0e return-void
+  # exception table: 0 try range(s)
+.end method

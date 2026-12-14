@@ -209,6 +209,89 @@ impl StickerPicker {
     }
 }
 
+/// Android 2.26.43.72 custom pack sheet, with local identities for 91X.A07.
+/// The selection may exceed the pack limit until the user removes items.
+#[derive(Default)]
+pub struct CustomPackPicker {
+    keys: Vec<usize>,
+}
+
+impl std::fmt::Debug for CustomPackPicker {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.debug_struct("CustomPackPicker")
+            .field("count", &self.keys.len())
+            .finish_non_exhaustive()
+    }
+}
+
+/// Resource requests and button state from EditCustomPackAddStickersBottomSheet.A03.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct CustomPackToolbar {
+    /// Title string when selected is zero, otherwise a plural using selected.
+    pub title: u32,
+    /// Number of newly selected stickers.
+    pub selected: usize,
+    /// Subtitle plural using total, formatted with total and LIMIT.
+    pub subtitle: u32,
+    /// Existing list size plus the current selection size.
+    pub total: usize,
+    /// Subtitle color resource before theme resolution.
+    pub color: u32,
+    /// Whether the sheet permits adding the selection.
+    pub add_enabled: bool,
+}
+
+impl CustomPackToolbar {
+    /// A03 at 0040 loads 0x3c before 2LD.A1K compares the total.
+    pub const LIMIT: usize = 60;
+}
+
+impl CustomPackPicker {
+    /// Return selection order. 91X initializes A07 with 2L6.A1G (LinkedHashSet).
+    pub fn selected(&self) -> &[usize] {
+        &self.keys
+    }
+
+    /// Af1.CJA at 0048 removes a member or appends a new one.
+    /// Returns the updated count supplied to the sheet callback.
+    pub fn toggle(&mut self, key: usize) -> usize {
+        if let Some(i) = self.keys.iter().position(|&k| k == key) {
+            self.keys.remove(i);
+        } else {
+            self.keys.push(key);
+        }
+        self.keys.len()
+    }
+
+    /// 91X.BlZ uses independent playback for every sticker in this sheet.
+    pub fn cell(&self, key: usize) -> PickerCell {
+        PickerCell::custom(self.keys.contains(&key))
+    }
+
+    /// A03 leaves the view unchanged until the pack is attached. Use a
+    /// default picker when the adapter is absent (zero selected).
+    pub fn toolbar(&self, existing: Option<usize>) -> Option<CustomPackToolbar> {
+        let selected = self.keys.len();
+        let total = existing?.saturating_add(selected);
+        let over = total > CustomPackToolbar::LIMIT;
+        Some(CustomPackToolbar {
+            // A03 0052 and 00e6 use selection size for the title.
+            title: if selected == 0 {
+                0x7f12_175f
+            } else {
+                0x7f10_01cd
+            },
+            selected,
+            // A03 006e and 2L9.A1b use total and limit in that order.
+            subtitle: 0x7f10_01cb,
+            total,
+            // A03 00a2..00b2 selects the color before resolving the theme.
+            color: if over { 0x7f06_01b4 } else { 0x7f06_085e },
+            add_enabled: !over && selected != 0,
+        })
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -342,5 +425,55 @@ mod tests {
         assert_eq!(empty.title(true).resource(), Some(0x7f12_57b9));
         assert_eq!(empty.title(false), PickerTitle::Clear);
         assert_eq!(empty.title(false).resource(), None);
+    }
+    #[test]
+    fn custom_pack_reselection_moves_to_end_and_redacts_keys() {
+        let mut p = CustomPackPicker::default();
+        assert_eq!(p.toggle(12345), 1);
+        assert_eq!(p.toggle(98), 2);
+        assert_eq!(p.toggle(12345), 1);
+        assert_eq!(p.cell(12345), PickerCell::custom(false));
+        p.toggle(12345);
+        assert_eq!(p.selected(), [98, 12345]);
+        assert_eq!(p.cell(12345), PickerCell::custom(true));
+        assert!(!format!("{p:?}").contains("12345"));
+    }
+    #[test]
+    fn custom_pack_title_counts_new_items_and_subtitle_counts_both() {
+        let mut p = CustomPackPicker::default();
+        assert_eq!(p.toolbar(None), None);
+        assert_eq!(
+            p.toolbar(Some(59)),
+            Some(CustomPackToolbar {
+                title: 0x7f12_175f,
+                selected: 0,
+                subtitle: 0x7f10_01cb,
+                total: 59,
+                color: 0x7f06_085e,
+                add_enabled: false
+            })
+        );
+        p.toggle(7);
+        let full = p.toolbar(Some(59)).unwrap();
+        assert_eq!(
+            (
+                full.title,
+                full.selected,
+                full.total,
+                full.color,
+                full.add_enabled
+            ),
+            (0x7f10_01cd, 1, 60, 0x7f06_085e, true)
+        );
+        p.toggle(8);
+        let over = p.toolbar(Some(59)).unwrap();
+        assert_eq!(
+            (over.selected, over.total, over.color, over.add_enabled),
+            (2, 61, 0x7f06_01b4, false)
+        );
+        assert!(p.cell(8).selected);
+        p.toggle(7);
+        assert_eq!(p.toolbar(Some(59)), Some(full));
+        assert!(!p.toolbar(Some(usize::MAX)).unwrap().add_enabled);
     }
 }
