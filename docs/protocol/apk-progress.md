@@ -6,7 +6,7 @@ This measures traceability. A link alone cannot establish implementation, test c
 
 | Directory | Linked | Files linked | Bundle | REA | Unlinked |
 |---|---|---:|---:|---:|---:|
-| **All** | `███████···` 78% | 316/404 | 308 | 17 | 88 |
+| **All** | `███████···` 78% | 316/405 | 308 | 17 | 89 |
 | binary | `████████··` 80% | 4/5 | 4 | 0 | 1 |
 | fingerprint | `··········` 0% | 0/1 | 0 | 0 | 1 |
 | fingerprint/qr | `··········` 0% | 0/2 | 0 | 0 | 2 |
@@ -26,7 +26,7 @@ This measures traceability. A link alone cannot establish implementation, test c
 | model/voice_segments/duration | `██████████` 100% | 3/3 | 3 | 0 | 0 |
 | model/voice_segments/duration/translations | `██████████` 100% | 1/1 | 1 | 0 | 0 |
 | model/voice_segments/duration/translations/archive | `··········` 0% | 0/1 | 0 | 0 | 1 |
-| model/voice_segments/duration/translations/archive/method42 | `··········` 0% | 0/1 | 0 | 0 | 1 |
+| model/voice_segments/duration/translations/archive/method42 | `··········` 0% | 0/2 | 0 | 0 | 2 |
 | model/voice_segments/status_seek | `██████████` 100% | 4/4 | 4 | 0 | 0 |
 | registration | `███████···` 70% | 7/10 | 7 | 2 | 3 |
 | root | `███·······` 30% | 3/10 | 3 | 0 | 7 |
@@ -106,6 +106,7 @@ Check each file for existing evidence before scheduling research. Infrastructure
 ### model/voice_segments/duration/translations/archive/method42
 
 - [`offsets.rs`](../../crates/whatsapp-api/src/model/voice_segments/duration/translations/archive/method42/offsets.rs)
+- [`text.rs`](../../crates/whatsapp-api/src/model/voice_segments/duration/translations/archive/method42/text.rs)
 
 ### registration
 

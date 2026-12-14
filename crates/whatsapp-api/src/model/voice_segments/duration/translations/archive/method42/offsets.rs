@@ -11,7 +11,7 @@ pub fn offsets(data: &[u8]) -> Option<Vec<u32>> {
 }
 
 // 0x22ce0 expands distance and length using the preset thresholds at 0x2c42d.
-fn expanded(
+pub(super) fn expanded(
     block: &mut Block<'_>,
     lane: usize,
     ctx: &mut Context,

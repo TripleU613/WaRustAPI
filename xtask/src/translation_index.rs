@@ -58,19 +58,17 @@ pub fn run(path: &Path, id: &str, audit_streams: bool, decode_text: bool) -> Res
         if bytes.len() > 1048576 {
             return Err("translation archive exceeds 1 MiB".into());
         }
-        let mut pack = None;
-        if audit_streams || decode_text {
+        let pack = if decode_text {
+            Some(unpack(&bytes, xz).ok_or_else(|| format!("pack verification failed for {name}"))?)
+        } else {
+            None
+        };
+        if audit_streams {
             let checks =
                 audit(&bytes, xz).ok_or_else(|| format!("stream audit failed for {name}"))?;
-            if decode_text && checks[0].method == 1 {
-                pack = Some(
-                    unpack(&bytes, xz)
-                        .ok_or_else(|| format!("pack verification failed for {name}"))?,
-                );
-            }
             for (index, c) in checks.into_iter().enumerate() {
                 let blocks=c.blocks.map(|pair|pair.map(|b|serde_json::json!({"offset":b.offset,"bytes":b.bytes,"profile":b.profile})));
-                streams.push(serde_json::json!({"asset":name,"index":index,"method":c.method,"bytes":c.size,"expected_xxh64":format!("{:016x}",c.checksum),"verified":c.verified,"blocks":blocks}));
+                streams.push(serde_json::json!({"asset":name,"index":index,"method":c.method,"bytes":c.size,"decoded_bytes":c.decoded_bytes,"expected_xxh64":format!("{:016x}",c.checksum),"verified":c.verified,"blocks":blocks}));
             }
         }
         for r in inspect(&bytes, id, xz)

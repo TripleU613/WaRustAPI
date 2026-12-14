@@ -69,10 +69,10 @@ enum Cmd {
     },
     /// Inspect compressed translation metadata for a hexadecimal Android string or plural ID (requires xz).
     ApkTranslationIndex {
-        /// Verify XZ and offset columns and check method 42 text framing.
+        /// Decode and checksum every translation column.
         #[arg(long)]
         audit_streams: bool,
-        /// Verify whole XZ-backed packs and include direct plain or default plural text.
+        /// Verify complete packs and include direct plain or default plural text.
         #[arg(long)]
         decode_text: bool,
         apk: PathBuf,

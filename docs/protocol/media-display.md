@@ -1078,3 +1078,38 @@ through Translations on the returned pack.
 
 **Unknown.** Mode 9 pool reconstruction and the whole-member checksums
 of the remaining 45 assets remain open. No device rendering was tested.
+
+## Mode 9 text pools
+
+**Confirmed by static inspection.** Android 2.26.43.72 x86_64
+libsuperpack.so, identified in [Method 42 blocks](#method-42-blocks).
+0x23d91 dispatches mode 9 to 0x21be0. The two sizes at 0x21d46 and
+0x21ed5 count bytes of 16-bit intermediates. The first phase uses a
+previous-byte model seeded with LF at 0x21f18. 0x22089 switches phases
+after copying a whole match. The Greek dictionary ends one symbol
+before that copy finishes, so keep the excess as the first text symbol.
+The literal decision and distance/length models carry over at 0x22501.
+
+0x2253b classifies the penultimate symbol. A literal can select a
+common byte (0x4cf0), a parity-dependent raw byte, a new dictionary
+entry (0x2292f), or a prior index (0x22778). 0x22377 builds an LF-delimited
+dictionary. 0x22ace expands codes above 255 after subtracting 256,
+using the high bit to subtract 32 from the first byte. 0x22b46 returns
+the actual length. All 45 mode 9 pools are shorter than the descriptor
+bound, so the audit retains both bytes and decoded_bytes.
+
+**Observed offline.** The two commands in [Reconstructed translation
+packs](#reconstructed-translation-packs) now verify all 493 streams and
+all 62 complete members, including 72,047,745 text bytes. Both selected
+IDs returned 63 direct overrides across 67 rows. Flipping the first bit
+of each compressed block separately caused all 90 mode 9 trials to fail.
+No APK code executed.
+
+**Correction to the single-row inference above.** Read offsets in record
+order within each row, then advance to the next row. Using a global
+plain/variant partition passed 59 member checksums and failed cs, es
+and pt. A shared cursor passed all 62. The regression fixture places a
+quantity group between two ordinary records from different locales.
+
+**Unknown.** Other compression presets and builds, runtime locale
+selection on a handset and visual parity remain unverified.
