@@ -11723,7 +11723,7 @@
                 "type": "integer",
                 "minimum": 1,
                 "maximum": 192,
-                "description": "Length of a unique valid audio waveform in bytes. Samples stay outside the event. Rust model::voice_segments::StoredVoice::new accepts caller-supplied samples and frame produces measured segments and the seek overlay. StoredVoice::motion and accessibility emit controls::Callback values. current_frame preserves direct input until the next player update. The independent Rust model::waveform::preview_path helper accepts captured samples or a synthetic frame from model::waveform::FallbackWaveform::frame. Rust model::voice_seek::SeekBar handles recorder touch and draw state independently of the waveform."
+                "description": "Length of a unique valid audio waveform in bytes. Samples stay outside the event. The distinct model::voice_segments::recording::Recording library accepts timestamped levels via push, renders into a reusable buffer via draw and exposes retained and clear. Rust model::voice_segments::StoredVoice::new accepts caller-supplied samples and frame produces measured segments and the seek overlay. StoredVoice::motion and accessibility emit controls::Callback values. current_frame preserves direct input until the next player update. The independent Rust model::waveform::preview_path helper accepts captured samples or a synthetic frame from model::waveform::FallbackWaveform::frame. Rust model::voice_seek::SeekBar handles recorder touch and draw state independently of the waveform."
               },
               "audio_background_argb": {
                 "type": "integer",

@@ -1,5 +1,7 @@
 **Animated WAS timing (2026-12-14, offline).** [Scalar keyframes](docs/protocol/sticker-packs.md#animated-time-remapping) support holds, linear segments, cubic easing and incoming control correction on backwards paths. Expressions and unsupported curves retain the host fallback.
 
+**Recording waveform (2026-12-14, offline).** [Recording frames](docs/protocol/media-display.md#recording-waveform) use elapsed sample intervals, asymmetric fades and offscreen pruning. Microphone acquisition and handset timing remain unverified.
+
 **Direct waveform controls (2026-12-14, offline).** [Waveform input](docs/protocol/media-display.md#waveform-input) covers scaled gestures and accessible scrolling. The host supplies audio playback and localized announcements.
 
 **Stored voice segments (2026-12-14, offline).** [Stored waveform display](docs/protocol/media-display.md#stored-voice-segments) maps signed samples to measured lines, playback clipping, bubble and seek overlay. Handset appearance remains unverified.

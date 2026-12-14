@@ -1,0 +1,16 @@
+# APK-derived structural disassembly: LX/8t6;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A0x(VL) flags=0x9 registers=3
+  # full signature: LX/8t6;->A0x(Lcom/whatsapp/media/conversation/waveforms/VoiceVisualizer;)V
+  0000..0002 op=12 const/4 v0, #0x0
+  0002..0006 op=5c iput-boolean v0, v2, Lcom/whatsapp/media/conversation/waveforms/VoiceVisualizer;->A06:Z
+  0006..000a op=16 const-wide/16 v0, #0x0
+  000a..000e op=5a iput-wide v0, v2, Lcom/whatsapp/media/conversation/waveforms/VoiceVisualizer;->A03:J
+  000e..0012 op=16 const-wide/16 v0, #0xa6
+  0012..0016 op=5a iput-wide v0, v2, Lcom/whatsapp/media/conversation/waveforms/VoiceVisualizer;->A04:J
+  0016..0018 op=0e return-void
+  # exception table: 0 try range(s)
+.end method

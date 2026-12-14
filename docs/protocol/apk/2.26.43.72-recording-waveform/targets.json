@@ -1,0 +1,171 @@
+{
+  "live3q0A00": {
+    "class": "LX/3q0;",
+    "file": "live3q0A00.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A00",
+    "method_shorty": "FFF",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/voice_segments/recording.rs"
+    ]
+  },
+  "live3q6A09": {
+    "class": "LX/3q6;",
+    "file": "live3q6A09.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A09",
+    "method_shorty": "ILI",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/voice_segments/recording.rs"
+    ]
+  },
+  "live8t1A00": {
+    "class": "LX/8t1;",
+    "file": "live8t1A00.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A00",
+    "method_shorty": "FFFF",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/voice_segments/recording.rs"
+    ]
+  },
+  "live8t2A1X": {
+    "class": "LX/8t2;",
+    "file": "live8t2A1X.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A1X",
+    "method_shorty": "VLF",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/voice_segments/recording.rs"
+    ]
+  },
+  "live8t6A0x": {
+    "class": "LX/8t6;",
+    "file": "live8t6A0x.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0x",
+    "method_shorty": "VL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/voice_segments/recording.rs"
+    ]
+  },
+  "liveRQRhandleMessage": {
+    "class": "LX/RQR;",
+    "file": "liveRQRhandleMessage.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "handleMessage",
+    "method_shorty": "VL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/voice_segments/recording.rs"
+    ]
+  },
+  "liveVoiceVisualizerA01": {
+    "class": "Lcom/whatsapp/media/conversation/waveforms/VoiceVisualizer;",
+    "file": "liveVoiceVisualizerA01.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A01",
+    "method_shorty": "VLLFI",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/voice_segments/recording.rs"
+    ]
+  },
+  "liveVoiceVisualizerA02": {
+    "class": "Lcom/whatsapp/media/conversation/waveforms/VoiceVisualizer;",
+    "file": "liveVoiceVisualizerA02.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A02",
+    "method_shorty": "ZLLFFFII",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/voice_segments/recording.rs"
+    ]
+  },
+  "liveVoiceVisualizerA03": {
+    "class": "Lcom/whatsapp/media/conversation/waveforms/VoiceVisualizer;",
+    "file": "liveVoiceVisualizerA03.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A03",
+    "method_shorty": "V",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/voice_segments/recording.rs"
+    ]
+  },
+  "liveVoiceVisualizerA04": {
+    "class": "Lcom/whatsapp/media/conversation/waveforms/VoiceVisualizer;",
+    "file": "liveVoiceVisualizerA04.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A04",
+    "method_shorty": "VF",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/voice_segments/recording.rs"
+    ]
+  },
+  "liveVoiceVisualizerinit": {
+    "class": "Lcom/whatsapp/media/conversation/waveforms/VoiceVisualizer;",
+    "file": "liveVoiceVisualizerinit.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "<init>",
+    "method_shorty": "VLLI",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/voice_segments/recording.rs"
+    ]
+  },
+  "liveVoiceVisualizeronDetachedFromWindow": {
+    "class": "Lcom/whatsapp/media/conversation/waveforms/VoiceVisualizer;",
+    "file": "liveVoiceVisualizeronDetachedFromWindow.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "onDetachedFromWindow",
+    "method_shorty": "V",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/voice_segments/recording.rs"
+    ]
+  },
+  "liveVoiceVisualizeronDraw": {
+    "class": "Lcom/whatsapp/media/conversation/waveforms/VoiceVisualizer;",
+    "file": "liveVoiceVisualizeronDraw.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "onDraw",
+    "method_shorty": "VL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/voice_segments/recording.rs"
+    ]
+  }
+}

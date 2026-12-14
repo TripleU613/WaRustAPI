@@ -1,0 +1,33 @@
+# APK-derived structural disassembly: Lcom/whatsapp/media/conversation/waveforms/VoiceVisualizer;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A04(VF) flags=0x1 registers=10
+  # full signature: Lcom/whatsapp/media/conversation/waveforms/VoiceVisualizer;->A04(F)V
+  0000..0004 op=54 iget-object v0, v8, Lcom/whatsapp/media/conversation/waveforms/VoiceVisualizer;->A0F:Ljava/util/List;
+  0004..000a op=72 invoke-interface {v0}, Ljava/util/List;->isEmpty()Z
+  000a..000c op=0a move-result v0
+  000c..0012 op=71 invoke-static {v0}, LX/00L;->A0A(Z)V
+  0012..0016 op=62 sget-object v0, LX/00M;->A03:Ljava/lang/Boolean;
+  0016..001c op=71 invoke-static {}, Landroid/os/SystemClock;->elapsedRealtime()J
+  001c..001e op=0b move-result-wide v4
+  001e..0022 op=53 iget-wide v6, v8, Lcom/whatsapp/media/conversation/waveforms/VoiceVisualizer;->A03:J
+  0022..0026 op=16 const-wide/16 v2, #0x0
+  0026..002a op=31 cmp-long v0, v6, v2
+  002a..002e op=38 if-eqz v0, +0xa
+  002e..0032 op=9c sub-long v0, v4, v6
+  0032..0038 op=71 invoke-static {v0, v1, v2, v3}, Ljava/lang/Math;->max(JJ)J
+  0038..003a op=0b move-result-wide v0
+  003a..003e op=5a iput-wide v0, v8, Lcom/whatsapp/media/conversation/waveforms/VoiceVisualizer;->A04:J
+  003e..0042 op=5a iput-wide v4, v8, Lcom/whatsapp/media/conversation/waveforms/VoiceVisualizer;->A03:J
+  0042..0046 op=54 iget-object v0, v8, Lcom/whatsapp/media/conversation/waveforms/VoiceVisualizer;->A0D:Ljava/util/LinkedList;
+  0046..004c op=71 invoke-static {v0, v9}, LX/8t2;->A1X(Ljava/util/AbstractCollection;F)V
+  004c..0050 op=55 iget-boolean v0, v8, Lcom/whatsapp/media/conversation/waveforms/VoiceVisualizer;->A06:Z
+  0050..0054 op=39 if-nez v0, +0x8
+  0054..0056 op=12 const/4 v0, #0x1
+  0056..005a op=5c iput-boolean v0, v8, Lcom/whatsapp/media/conversation/waveforms/VoiceVisualizer;->A06:Z
+  005a..0060 op=6e invoke-virtual {v8}, Landroid/view/View;->invalidate()V
+  0060..0062 op=0e return-void
+  # exception table: 0 try range(s)
+.end method

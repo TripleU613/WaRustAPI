@@ -1,0 +1,41 @@
+# APK-derived structural disassembly: Lcom/whatsapp/media/conversation/waveforms/VoiceVisualizer;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A02(ZLLFFFII) flags=0x2 registers=16
+  # full signature: Lcom/whatsapp/media/conversation/waveforms/VoiceVisualizer;->A02(Landroid/graphics/Canvas;Landroid/graphics/Paint;FFFII)Z
+  0000..0004 op=52 iget v1, v8, Lcom/whatsapp/media/conversation/waveforms/VoiceVisualizer;->A0B:F
+  0004..0006 op=82 int-to-float v0, v15
+  0006..0008 op=c8 mul-float/2addr v1, v0
+  0008..000c op=a7 sub-float v3, v13, v1
+  000c..0012 op=6e invoke-virtual {v8}, Landroid/view/View;->getPaddingLeft()I
+  0012..0014 op=0a move-result v0
+  0014..0016 op=82 int-to-float v0, v0
+  0016..001a op=52 iget v2, v8, Lcom/whatsapp/media/conversation/waveforms/VoiceVisualizer;->A0I:F
+  001a..001c op=c7 ?? v0, v2
+  001c..0020 op=2e cmpg-float v1, v3, v0
+  0020..0022 op=12 const/4 v0, #0x0
+  0022..0026 op=3a if-ltz v1, +0x22
+  0026..002c op=14 const v0, #0x3bc49ba6
+  002c..0032 op=71 invoke-static {v0, v12}, Ljava/lang/Math;->max(FF)F
+  0032..0034 op=0a move-result v1
+  0034..0036 op=82 int-to-float v0, v14
+  0036..0038 op=c8 mul-float/2addr v1, v0
+  0038..003a op=c8 mul-float/2addr v1, v11
+  003a..0040 op=71 invoke-static {v0, v1}, LX/3q0;->A00(FF)F
+  0040..0042 op=0a move-result v4
+  0042..0048 op=6e invoke-virtual {v8}, Landroid/view/View;->getPaddingTop()I
+  0048..004a op=0a move-result v0
+  004a..004c op=82 int-to-float v0, v0
+  004c..004e op=c6 ?? v4, v0
+  004e..0050 op=07 move-object v7, v10
+  0050..0056 op=6e invoke-virtual {v10, v2}, Landroid/graphics/Paint;->setStrokeWidth(F)V
+  0056..005a op=a6 add-float v6, v4, v1
+  005a..005c op=07 move-object v2, v9
+  005c..005e op=01 move v5, v3
+  005e..0064 op=74 invoke-virtual/range {v2..v7}, Landroid/graphics/Canvas;->drawLine(FFFFLandroid/graphics/Paint;)V
+  0064..0066 op=12 const/4 v0, #0x1
+  0066..0068 op=0f return v0
+  # exception table: 0 try range(s)
+.end method

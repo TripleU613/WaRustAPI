@@ -1,6 +1,7 @@
 //! Stored voice-note segments for Android 2.26.43.72 AudioPlayerView.
 
 pub mod controls;
+pub mod recording;
 
 use super::voice_seek::{Drawing, Layout, SeekBar};
 
@@ -122,21 +123,8 @@ impl StoredVoice {
         s: Style,
         position: Option<f32>,
     ) -> Option<Frame> {
-        let [left, top, right, bottom] = l.padding;
-        if [l.width, l.height, left, top, right, bottom]
-            .iter()
-            .any(|&v| v < 0)
-            || ![s.spacing, s.stroke, s.bubble, s.outline]
-                .iter()
-                .all(|v| v.is_finite() && *v >= 0.)
-            || s.spacing == 0.
-        {
-            return None;
-        }
-        let h = l.height.checked_sub(top)?.checked_sub(bottom)?;
-        if h < 0 {
-            return None;
-        }
+        let [left, top, right, _] = l.padding;
+        let h = content_height(l, s)?;
         let desired = |n: usize| (n as f32 * s.spacing) as i32;
         // VoiceVisualizer.onMeasure and 3q1.A07 compare integer widths.
         if (1..100_000).contains(&l.width)
@@ -167,10 +155,7 @@ impl StoredVoice {
             if x < left as f32 - s.stroke {
                 break;
             }
-            // A02 uses 0x3bc49ba6 as the minimum normalized height.
-            let length = sample.max(0.006) * h as f32;
-            let y = (h as f32 - length) / 2. + top as f32;
-            lines.push([x, y, y + length]);
+            lines.push(segment(x, top, h, sample, 1.));
         }
         let visible = !self.display.is_empty();
         let played = (visible && p > 0.).then_some([
@@ -197,6 +182,32 @@ impl StoredVoice {
             seek: bar.draw(&l),
         })
     }
+}
+fn content_height(l: Layout, s: Style) -> Option<i32> {
+    let [left, top, right, bottom] = l.padding;
+    if [l.width, l.height, left, top, right, bottom]
+        .iter()
+        .any(|&v| v < 0)
+        || ![s.spacing, s.stroke, s.bubble, s.outline]
+            .iter()
+            .all(|v| v.is_finite() && *v >= 0.)
+        || s.spacing == 0.
+    {
+        return None;
+    }
+    let h = l.height.checked_sub(top)?.checked_sub(bottom)?;
+    if h < 0 {
+        return None;
+    }
+    Some(h)
+}
+
+// VoiceVisualizer.A02 floors the sample at 0x3bc49ba6 before applying
+// the recording edge fade. Stored segments have full gain.
+fn segment(x: f32, top: i32, height: i32, sample: f32, gain: f32) -> Segment {
+    let length = sample.max(0.006) * height as f32 * gain;
+    let y = (height as f32 - length) / 2. + top as f32;
+    [x, y, y + length]
 }
 // Android 2.26.43.72, LX/9fZ.A00. Keep the order of float operations.
 fn resample(source: &[f32], count: usize) -> Vec<f32> {

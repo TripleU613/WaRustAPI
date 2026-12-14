@@ -410,3 +410,31 @@ release, cancellation, limits and redraw. **Unknown.** Platform event routing,
 localized speech and actual player timing have no device verification here.
 An independent Java arithmetic comparison matched 5,000 synthetic motion
 and accessibility sequences, including mirrored horizontal scale and signed zero.
+
+## Recording waveform
+
+**Confirmed, Android 2.26.43.72.** The [recording methods](apk/2.26.43.72-recording-waveform/)
+include RQR.handleMessage forwarding a float to VoiceVisualizer.A04. A04
+appends a sample, measures elapsed milliseconds since the prior nonzero
+timestamp and starts invalidation if inactive. The constructor and 8t6.A0x
+set the initial interval to 166 ms. A03 clears readings and resets timing.
+
+**Confirmed.** onDraw (0046..006e) divides elapsed time by the last interval
+without limiting the quotient to one. A01 walks newest first. Its line centers
+use right padding while the distance calculation subtracts left padding.
+The nearer edge selects the fade ramp before division by 2 spacings at entry
+or 1.8 at exit. A01 applies cubic easing, using double precision for the
+upper power. A02 multiplies the height by this gain after applying a 0.006
+amplitude floor. Once a center falls below left padding minus stroke width,
+A01 removes that sample and all older ones. An empty queue on entry ends
+the redraw loop. Detach alone calls the superclass.
+
+**Observed offline.** Recording::push accepts caller-supplied finite levels
+and monotonic elapsed milliseconds. Recording::draw replaces a reusable
+segment buffer and returns the redraw decision. Tests cover first-frame
+timing, interval changes, edge removal, clearing and coincident readings.
+Nondecreasing input time and finite levels are local guards. When elapsed
+and interval are both zero Rust omits non-finite lines and keeps the queue.
+
+**Unknown.** Device handling of non-finite canvas coordinates, microphone
+level production and platform frame scheduling remain unverified.
