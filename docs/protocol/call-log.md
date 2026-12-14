@@ -2178,4 +2178,25 @@ subtracts width from every endpoint strictly past the deletion origin.
 formatter with ReminderMarkup::formatter and supply ordered content ranges
 and the runtime choice. Rust rejects invalid bounds and arithmetic underflow.
 **Unknown.** Automatic range discovery, runtime flag selection, Android span
-display, special incoming formatting and handset parity remain open.
+display and handset parity remain open.
+
+
+### Special reminder formatting
+
+**Confirmed in Android 2.26.43.72.** [JzD constructor](apk/2.26.43.72-call-reminder-rich-range/previewJzDinit.txt)
+assigns its four integers to start, end, width and kind.
+[Ici.A0C](apk/2.26.43.72-call-reminder-rich-parser/previewIciA0C.txt)
+writes kind 8 at 0770 and kind 9 at 057e.
+[Ici.A09](apk/2.26.43.72-call-reminder-text/special.txt) walks the result
+in order. Kind 8 deletes the content interval and calls K00.A02 with its
+current length. Kind 9 checks Ich.A0L. The [Ich constructor](apk/2.26.43.72-call-reminder-rich-options/previewIchinit.txt)
+writes this field from v16, corresponding to v24 in the v9–v34 call.
+A09 sets v24 only when both 0x30fb and 0x2aea are enabled. This branch
+sets an AbsoluteSizeSpan over two units starting at the current start.
+The other cases use [sequential marker removal](#reminder-rich-text).
+
+**Inferred.** SpecialReminderMarkup retains the underlying units for the size
+span because setSpan leaves the string intact. Supply ranges and both flags
+and wrap the ordinary formatter to handle either branch before mentions.
+**Unknown.** Actual flag values, automatic range recognition, rendered
+appearance and live handset agreement remain unverified.

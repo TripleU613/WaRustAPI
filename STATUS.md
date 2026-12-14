@@ -1,4 +1,6 @@
-**Reminder rich text (2026-12-13, offline).** [Ordinary reminders](docs/protocol/call-log.md#reminder-rich-text) can remove supplied formatting markers before mentions. Automatic detection and special incoming formatting remain open.
+**Special reminders (2026-12-13, offline).** [Incoming text](docs/protocol/call-log.md#special-reminder-formatting) resolves supplied kinds and flags before mentions. Automatic range recognition and handset display remain open.
+
+**Reminder rich text (2026-12-13, offline).** [Ordinary reminders](docs/protocol/call-log.md#reminder-rich-text) can remove supplied formatting markers before mentions. Automatic detection remains open.
 
 **Reminder currency profiles (2026-12-13, offline).** [Currency lookup](docs/protocol/call-log.md#reminder-currency-profiles) resolves built-ins, optional local metadata, the fallback table and country defaults. The APK lacks the named currency metadata asset. Runtime data and handset output remain unverified.
 

@@ -2784,6 +2784,34 @@
       "description": "Apply stripping at Ordinary and forward other steps."
     },
     {
+      "symbol": "whatsapp_api::model::call_log::SpecialReminderRange",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Original ReminderRange and integer kind."
+    },
+    {
+      "symbol": "whatsapp_api::model::call_log::SpecialReminderMarkup",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Ordered ranges and feature_30fb and feature_2aea for incoming special reminders."
+    },
+    {
+      "symbol": "whatsapp_api::model::call_log::SpecialReminderMarkup::strip",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Project special text in UTF-16. Invalid coordinates return None."
+    },
+    {
+      "symbol": "whatsapp_api::model::call_log::SpecialReminderMarkup::formatter",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Handle Special and forward all other steps."
+    },
+    {
       "symbol": "whatsapp_api::model::call_log::ReminderAmount",
       "x-cli": null,
       "x-transport": ["library"],

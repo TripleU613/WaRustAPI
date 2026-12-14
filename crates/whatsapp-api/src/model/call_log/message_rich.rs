@@ -1,4 +1,4 @@
-//! Ordinary reminder text after Ici.A0C has identified formatting ranges.
+//! Ordinary and special reminder text after Ici.A0C has identified formatting ranges.
 use super::ReminderTextStep;
 
 /// Android 2.26.43.72 JzD offsets in original UTF-16 code units.
@@ -72,15 +72,7 @@ impl<'a> ReminderMarkup<'a> {
             ReminderRemoval::Sequential => {
                 let mut ranges = self.ranges.to_vec();
                 for i in 0..ranges.len() {
-                    // K00.A00 reloads the end after deleting the opening marker.
-                    let ReminderRange { start, width, .. } = ranges[i];
-                    if let Some(left) = start.checked_sub(width) {
-                        erase(&mut text, &mut ranges, left, width)?;
-                    }
-                    let end = ranges[i].end;
-                    if width <= text.len().checked_sub(end)? {
-                        erase(&mut text, &mut ranges, end, width)?;
-                    }
+                    strip_pair(&mut text, &mut ranges, i)?;
                 }
             }
         }
@@ -94,6 +86,78 @@ impl<'a> ReminderMarkup<'a> {
     ) -> impl FnMut(ReminderTextStep, Vec<u16>) -> Option<Vec<u16>> + 'a {
         move |step, text| {
             if step == ReminderTextStep::Ordinary {
+                self.strip(text)
+            } else {
+                next(step, text)
+            }
+        }
+    }
+}
+
+fn strip_pair(text: &mut Vec<u16>, ranges: &mut [ReminderRange], i: usize) -> Option<()> {
+    // K00.A00 reloads the end after deleting the opening marker.
+    let ReminderRange { start, width, .. } = ranges[i];
+    if let Some(left) = start.checked_sub(width) {
+        erase(text, ranges, left, width)?;
+    }
+    let end = ranges[i].end;
+    if width <= text.len().checked_sub(end)? {
+        erase(text, ranges, end, width)?;
+    }
+    Some(())
+}
+
+/// One resolved Ici.A0C item. The kind is the final integer in JzD's constructor.
+#[derive(Clone, Copy, Debug)]
+pub struct SpecialReminderRange {
+    /// Original content coordinates and marker width.
+    pub range: ReminderRange,
+    /// JzD.A02, including special kinds 8 and 9.
+    pub kind: i32,
+}
+
+/// Local plain-text inputs for Ici.A09, in parser order.
+#[derive(Clone, Copy, Debug)]
+pub struct SpecialReminderMarkup<'a> {
+    /// Ranges in the original message.
+    pub ranges: &'a [SpecialReminderRange],
+    /// Android 2.26.43.72 Ici.A09 feature 0x30fb.
+    pub feature_30fb: bool,
+    /// Android 2.26.43.72 Ici.A09 feature 0x2aea.
+    pub feature_2aea: bool,
+}
+
+impl<'a> SpecialReminderMarkup<'a> {
+    /// Project the underlying UTF-16 units without Android style spans.
+    /// Invalid input or inconsistent intermediate coordinates return None.
+    pub fn strip(self, mut text: Vec<u16>) -> Option<Vec<u16>> {
+        let mut ranges: Vec<_> = self.ranges.iter().map(|item| item.range).collect();
+        if ranges.iter().any(|r| r.start > r.end || r.end > text.len()) {
+            return None;
+        }
+        for (i, item) in self.ranges.iter().enumerate() {
+            let ReminderRange { start, end, .. } = ranges[i];
+            // Ici.A09 branches on JzD.A02 before consulting K00.A00.
+            match item.kind {
+                8 => erase(&mut text, &mut ranges, start, end - start)?,
+                // Ich constructor v16 receives A09 v24. The size span
+                // affects two units without deleting or rebasing text.
+                9 if self.feature_30fb && self.feature_2aea => {
+                    text.get(start..start.checked_add(2)?)?;
+                }
+                _ => strip_pair(&mut text, &mut ranges, i)?,
+            }
+        }
+        Some(text)
+    }
+
+    /// Handle Special and forward all other steps to the supplied formatter.
+    pub fn formatter(
+        self,
+        mut next: impl FnMut(ReminderTextStep, Vec<u16>) -> Option<Vec<u16>> + 'a,
+    ) -> impl FnMut(ReminderTextStep, Vec<u16>) -> Option<Vec<u16>> + 'a {
+        move |step, text| {
+            if step == ReminderTextStep::Special {
                 self.strip(text)
             } else {
                 next(step, text)
@@ -195,5 +259,70 @@ mod tests {
         for step in [Special, Mentions, Context] {
             assert_eq!(format(step, units("*x*")), Some(units("*x*")));
         }
+    }
+
+    #[test]
+    fn special_rebases_in_both_directions() {
+        let deletion = SpecialReminderRange {
+            range: range(1, 3, 1),
+            kind: 8,
+        };
+        let markers = SpecialReminderRange {
+            range: range(5, 6, 1),
+            kind: 0,
+        };
+        for ranges in [[deletion, markers], [markers, deletion]] {
+            let markup = SpecialReminderMarkup {
+                ranges: &ranges,
+                feature_30fb: false,
+                feature_2aea: false,
+            };
+            let mut format = markup.formatter(|_, text| Some(text));
+            assert_eq!(
+                format(ReminderTextStep::Special, units("[😀]*x*")),
+                Some(units("[]x"))
+            );
+            assert_eq!(
+                format(ReminderTextStep::Ordinary, units("[😀]*x*")),
+                Some(units("[😀]*x*"))
+            );
+        }
+    }
+    #[test]
+    fn special_size_span_requires_both_flags() {
+        for feature_30fb in [false, true] {
+            for feature_2aea in [false, true] {
+                let ranges = &[SpecialReminderRange {
+                    range: range(1, 3, 1),
+                    kind: 9,
+                }];
+                let markup = SpecialReminderMarkup {
+                    ranges,
+                    feature_30fb,
+                    feature_2aea,
+                };
+                let expected = if feature_30fb && feature_2aea {
+                    "*ab*"
+                } else {
+                    "ab"
+                };
+                assert_eq!(markup.strip(units("*ab*")), Some(units(expected)));
+            }
+        }
+    }
+    #[test]
+    fn special_rejects_truncated_span() {
+        let ranges = &[SpecialReminderRange {
+            range: range(0, 1, 0),
+            kind: 9,
+        }];
+        let markup = SpecialReminderMarkup {
+            ranges,
+            feature_30fb: true,
+            feature_2aea: true,
+        };
+        assert_eq!(markup.strip(vec![0xd800]), None);
+        assert_eq!(markup.strip(vec![0xd800, 10]), Some(vec![0xd800, 10]));
+        assert!(!format!("{markup:?}").contains("start"));
     }
 }
