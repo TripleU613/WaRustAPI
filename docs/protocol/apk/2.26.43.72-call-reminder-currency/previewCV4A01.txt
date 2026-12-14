@@ -1,0 +1,23 @@
+# APK-derived structural disassembly: LX/CV4;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A01(LL) flags=0x11 registers=6
+  # full signature: LX/CV4;->A01(LX/CUG;)LX/Coo;
+  0000..0002 op=12 const/4 v0, #0x0
+  0002..0008 op=71 invoke-static {v5, v0}, LX/00l;->A09(Ljava/lang/Object;I)V
+  0008..000c op=53 iget-wide v0, v5, LX/CUG;->A01:J
+  000c..0012 op=71 invoke-static {v0, v1}, Ljava/lang/Math;->abs(J)J
+  0012..0014 op=0b move-result-wide v2
+  0014..0018 op=52 iget v1, v5, LX/CUG;->A00:I
+  0018..001c op=54 iget-object v0, v4, LX/CV4;->A0O:LX/0wf;
+  001c..0020 op=3c if-gtz v1, +0x3
+  0020..0022 op=12 const/4 v1, #0x1
+  0022..0028 op=71 invoke-static {v0}, LX/00L;->A05(Ljava/lang/Object;)V
+  0028..002e op=71 invoke-static {v0}, LX/00l;->A05(Ljava/lang/Object;)V
+  002e..0034 op=71 invoke-static {v0, v1, v2, v3}, LX/CH1;->A00(LX/0wf;IJ)LX/Coo;
+  0034..0036 op=0c move-result-object v0
+  0036..0038 op=11 return-object v0
+  # exception table: 0 try range(s)
+.end method

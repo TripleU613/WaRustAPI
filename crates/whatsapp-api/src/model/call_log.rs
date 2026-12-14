@@ -13,6 +13,8 @@ pub use message_context::{ReminderContext, ReminderLink};
 mod message_attachments;
 mod message_audio;
 mod message_caption;
+mod message_currency;
+pub use message_currency::ReminderAmount;
 mod message_interactive;
 pub use message_audio::{ReminderAudio, ReminderTranscription, TranscriptTrigger};
 pub use message_caption::{ReminderAlbumItem, ReminderInteractiveCaption};

@@ -1,0 +1,28 @@
+{
+  "preview0wlclinit": {
+    "class": "LX/0wl;",
+    "file": "preview0wlclinit.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "<clinit>",
+    "method_shorty": "V",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log/message_currency.rs"
+    ]
+  },
+  "previewCOXA03": {
+    "class": "LX/COX;",
+    "file": "previewCOXA03.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A03",
+    "method_shorty": "LLLLLZ",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log/message_currency.rs"
+    ]
+  }
+}

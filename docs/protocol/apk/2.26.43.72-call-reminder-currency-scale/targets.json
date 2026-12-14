@@ -1,0 +1,80 @@
+{
+  "preview0wiinit": {
+    "class": "LX/0wi;",
+    "file": "preview0wiinit.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "<init>",
+    "method_shorty": "VLLIIII",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log/message_currency.rs"
+    ]
+  },
+  "preview0wqinit": {
+    "class": "LX/0wq;",
+    "file": "preview0wqinit.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "<init>",
+    "method_shorty": "VLI",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log/message_currency.rs"
+    ]
+  },
+  "preview5gcA03": {
+    "class": "LX/5gc;",
+    "file": "preview5gcA03.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A03",
+    "method_shorty": "VI",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log/message_currency.rs"
+    ]
+  },
+  "preview5gcinit": {
+    "class": "LX/5gc;",
+    "file": "preview5gcinit.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "<init>",
+    "method_shorty": "VLL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log/message_currency.rs"
+    ]
+  },
+  "previewJfcinit": {
+    "class": "LX/Jfc;",
+    "file": "previewJfcinit.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "<init>",
+    "method_shorty": "VLZ",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log/message_currency.rs"
+    ]
+  },
+  "previewK0Tclinit": {
+    "class": "LX/K0T;",
+    "file": "previewK0Tclinit.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "<clinit>",
+    "method_shorty": "V",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log/message_currency.rs"
+    ]
+  }
+}

@@ -1,0 +1,22 @@
+# APK-derived structural disassembly: LX/5gc;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A03(VI) flags=0x1 registers=3
+  # full signature: LX/5gc;->A03(I)V
+  0000..0004 op=63 sget-boolean v0, LX/5gc;->A02:Z
+  0004..0008 op=38 if-eqz v0, +0xe
+  0008..000c op=54 iget-object v0, v1, LX/5gc;->A00:Landroid/icu/text/DecimalFormat;
+  000c..0012 op=71 invoke-static {v0}, LX/00L;->A05(Ljava/lang/Object;)V
+  0012..0018 op=6e invoke-virtual {v0, v2}, Landroid/icu/text/DecimalFormat;->setMinimumFractionDigits(I)V
+  0018..001e op=6e invoke-virtual {v0, v2}, Landroid/icu/text/DecimalFormat;->setMaximumFractionDigits(I)V
+  001e..0020 op=0e return-void
+  0020..0024 op=54 iget-object v0, v1, LX/5gc;->A01:LX/5bF;
+  0024..002a op=71 invoke-static {v0}, LX/00L;->A05(Ljava/lang/Object;)V
+  002a..002e op=54 iget-object v0, v0, LX/5bF;->A01:Ljava/text/DecimalFormat;
+  002e..0034 op=6e invoke-virtual {v0, v2}, Ljava/text/NumberFormat;->setMinimumFractionDigits(I)V
+  0034..003a op=6e invoke-virtual {v0, v2}, Ljava/text/NumberFormat;->setMaximumFractionDigits(I)V
+  003a..003c op=0e return-void
+  # exception table: 0 try range(s)
+.end method

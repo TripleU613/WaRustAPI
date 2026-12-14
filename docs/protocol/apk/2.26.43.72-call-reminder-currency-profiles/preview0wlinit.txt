@@ -1,0 +1,56 @@
+# APK-derived structural disassembly: LX/0wl;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method <init>(VLLLLLLIIII) flags=0x10001 registers=18
+  # full signature: LX/0wl;-><init>(LX/0wq;LX/0wq;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;IIII)V
+  0000..0002 op=07 move-object v0, v7
+  0002..0004 op=07 move-object v1, v10
+  0004..0006 op=07 move-object v2, v11
+  0006..0008 op=01 move v3, v14
+  0008..000a op=01 move v4, v15
+  000a..000e op=02 move/from16 v5, v16
+  000e..0012 op=02 move/from16 v6, v17
+  0012..0018 op=76 invoke-direct/range {v0..v6}, LX/0wi;-><init>(Ljava/lang/String;Ljava/lang/String;IIII)V
+  0018..001c op=59 iput v14, v7, LX/0wl;->A01:I
+  001c..0020 op=5b iput-object v10, v7, LX/0wl;->A05:Ljava/lang/String;
+  0020..0024 op=5b iput-object v11, v7, LX/0wl;->A06:Ljava/lang/String;
+  0024..0028 op=59 iput v15, v7, LX/0wl;->A02:I
+  0028..002c op=59 iput v5, v7, LX/0wl;->A07:I
+  002c..0030 op=59 iput v6, v7, LX/0wl;->A03:I
+  0030..0034 op=5b iput-object v12, v7, LX/0wl;->A08:Ljava/lang/String;
+  0034..0038 op=5b iput-object v13, v7, LX/0wl;->A09:Ljava/lang/String;
+  0038..003c op=5b iput-object v8, v7, LX/0wl;->A00:LX/0wq;
+  003c..0040 op=5b iput-object v9, v7, LX/0wl;->A04:LX/0wq;
+  0040..0042 op=0e return-void
+  # exception table: 0 try range(s)
+.end method
+
+.method <init>(VLLLLLLIIII) flags=0x10001 registers=23
+  # full signature: LX/0wl;-><init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/math/BigDecimal;Ljava/math/BigDecimal;IIII)V
+  0000..0002 op=12 const/4 v0, #0x0
+  0002..0004 op=07 move-object v4, v13
+  0004..000a op=71 invoke-static {v13, v0}, LX/00l;->A09(Ljava/lang/Object;I)V
+  000a..000e op=02 move/from16 v9, v20
+  000e..0010 op=83 int-to-double v0, v9
+  0010..0016 op=71 invoke-static {v0, v1}, Ljava/lang/Math;->log10(D)D
+  0016..0018 op=0b move-result-wide v1
+  0018..001a op=8a double-to-int v0, v1
+  001a..001e op=22 new-instance v2, LX/0wq;
+  001e..0022 op=08 move-object/from16 v1, v17
+  0022..0028 op=70 invoke-direct {v2, v1, v0}, LX/0wq;-><init>(Ljava/math/BigDecimal;I)V
+  0028..002c op=22 new-instance v3, LX/0wq;
+  002c..0030 op=08 move-object/from16 v1, v18
+  0030..0036 op=70 invoke-direct {v3, v1, v0}, LX/0wq;-><init>(Ljava/math/BigDecimal;I)V
+  0036..0038 op=07 move-object v1, v12
+  0038..003a op=07 move-object v5, v14
+  003a..003c op=07 move-object v6, v15
+  003c..0040 op=08 move-object/from16 v7, v16
+  0040..0044 op=02 move/from16 v8, v19
+  0044..0048 op=02 move/from16 v10, v21
+  0048..004c op=02 move/from16 v11, v22
+  004c..0052 op=76 invoke-direct/range {v1..v11}, LX/0wl;-><init>(LX/0wq;LX/0wq;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;IIII)V
+  0052..0054 op=0e return-void
+  # exception table: 0 try range(s)
+.end method

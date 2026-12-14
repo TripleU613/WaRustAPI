@@ -1,0 +1,93 @@
+{
+  "preview14TA01": {
+    "class": "LX/14T;",
+    "file": "preview14TA01.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A01",
+    "method_shorty": "LLLIZ",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log/message_currency.rs"
+    ]
+  },
+  "preview14TA02": {
+    "class": "LX/14T;",
+    "file": "preview14TA02.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A02",
+    "method_shorty": "LL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log/message_currency.rs"
+    ]
+  },
+  "preview14Tinit": {
+    "class": "LX/14T;",
+    "file": "preview14Tinit.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "<init>",
+    "method_shorty": "VL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log/message_currency.rs"
+    ]
+  },
+  "preview5gcA02": {
+    "class": "LX/5gc;",
+    "file": "preview5gcA02.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A02",
+    "method_shorty": "LL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log/message_currency.rs"
+    ]
+  },
+  "previewCH1A00": {
+    "class": "LX/CH1;",
+    "file": "previewCH1A00.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A00",
+    "method_shorty": "LLIJ",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log/message_currency.rs"
+    ]
+  },
+  "previewCOXclinit": {
+    "class": "LX/COX;",
+    "file": "previewCOXclinit.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "<clinit>",
+    "method_shorty": "V",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log/message_currency.rs"
+    ]
+  },
+  "previewK0TA00": {
+    "class": "LX/K0T;",
+    "file": "previewK0TA00.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A00",
+    "method_shorty": "LLLL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log/message_currency.rs"
+    ]
+  }
+}

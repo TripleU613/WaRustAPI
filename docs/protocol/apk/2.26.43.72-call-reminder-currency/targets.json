@@ -1,0 +1,80 @@
+{
+  "preview0wiATG": {
+    "class": "LX/0wi;",
+    "file": "preview0wiATG.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "ATG",
+    "method_shorty": "LLL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log/message_currency.rs"
+    ]
+  },
+  "preview14TA04": {
+    "class": "LX/14T;",
+    "file": "preview14TA04.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A04",
+    "method_shorty": "LLLZ",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log/message_currency.rs"
+    ]
+  },
+  "previewB1zA0u": {
+    "class": "LX/B1z;",
+    "file": "previewB1zA0u.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0u",
+    "method_shorty": "LLLL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log/message_currency.rs"
+    ]
+  },
+  "previewCOXA00": {
+    "class": "LX/COX;",
+    "file": "previewCOXA00.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A00",
+    "method_shorty": "LL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log/message_currency.rs"
+    ]
+  },
+  "previewCV4A01": {
+    "class": "LX/CV4;",
+    "file": "previewCV4A01.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A01",
+    "method_shorty": "LL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log/message_currency.rs"
+    ]
+  },
+  "previewCV4A05": {
+    "class": "LX/CV4;",
+    "file": "previewCV4A05.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A05",
+    "method_shorty": "LLL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log/message_currency.rs"
+    ]
+  }
+}

@@ -1,0 +1,31 @@
+# APK-derived structural disassembly: LX/0wi;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method <init>(VLLIIII) flags=0x10001 registers=10
+  # full signature: LX/0wi;-><init>(Ljava/lang/String;Ljava/lang/String;IIII)V
+  0000..0002 op=12 const/4 v0, #0x0
+  0002..0008 op=71 invoke-static {v4, v0}, LX/00l;->A09(Ljava/lang/Object;I)V
+  0008..000a op=12 const/4 v0, #0x1
+  000a..0010 op=71 invoke-static {v5, v0}, LX/00l;->A09(Ljava/lang/Object;I)V
+  0010..0016 op=70 invoke-direct {v3}, Ljava/lang/Object;-><init>()V
+  0016..001a op=5b iput-object v4, v3, LX/0wi;->A05:Ljava/lang/String;
+  001a..001e op=5b iput-object v5, v3, LX/0wi;->A03:Ljava/lang/String;
+  001e..0022 op=59 iput v6, v3, LX/0wi;->A00:I
+  0022..0026 op=59 iput v7, v3, LX/0wi;->A02:I
+  0026..002a op=59 iput v8, v3, LX/0wi;->A01:I
+  002a..002e op=59 iput v9, v3, LX/0wi;->A04:I
+  002e..0030 op=12 const/4 v2, #0x0
+  0030..0032 op=12 const/4 v1, #0x0
+  0032..0036 op=34 if-lt v7, v0, +0x3
+  0036..0038 op=12 const/4 v1, #0x1
+  0038..003c op=1a const-string v0, "BasePaymentCurrency offset should be >= 1"
+  003c..0042 op=71 invoke-static {v1, v0}, LX/00L;->A0C(ZLjava/lang/String;)V
+  0042..0046 op=3a if-ltz v8, +0x3
+  0046..0048 op=12 const/4 v2, #0x1
+  0048..004c op=1a const-string v0, "BasePaymentCurrency display exponent should be >= 0"
+  004c..0052 op=71 invoke-static {v2, v0}, LX/00L;->A0C(ZLjava/lang/String;)V
+  0052..0054 op=0e return-void
+  # exception table: 0 try range(s)
+.end method

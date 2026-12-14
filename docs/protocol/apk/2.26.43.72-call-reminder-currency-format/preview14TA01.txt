@@ -1,0 +1,78 @@
+# APK-derived structural disassembly: LX/14T;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A01(LLLIZ) flags=0x9 registers=10
+  # full signature: LX/14T;->A01(LX/14T;LX/0Fc;IZ)LX/K0T;
+  0000..0004 op=62 sget-object v0, LX/K0T;->A0A:Ljava/lang/String;
+  0004..000a op=6e invoke-virtual {v7}, LX/0Fc;->A0X()Ljava/util/Locale;
+  000a..000c op=0c move-result-object v0
+  000c..0012 op=71 invoke-static {v0}, LX/0P8;->A03(Ljava/util/Locale;)Ljava/lang/String;
+  0012..0014 op=0c move-result-object v1
+  0014..001a op=6e invoke-virtual {v1}, Ljava/lang/String;->hashCode()I
+  001a..001c op=0a move-result v0
+  001c..0022 op=2c sparse-switch v0, payload@0x114, cases=[1632:@0xfc, 1776:@0xea, 2406:@0xd8, 2534:@0xc6], default@0x22
+  0022..0024 op=12 const/4 v1, #0x5
+  0024..002a op=6e invoke-virtual {v7, v1}, LX/0Fc;->A0I(I)Ljava/lang/String;
+  002a..002c op=0c move-result-object v1
+  002c..0032 op=6e invoke-virtual {v1}, Ljava/lang/String;->isEmpty()Z
+  0032..0034 op=0a move-result v0
+  0034..0038 op=38 if-eqz v0, +0x4
+  0038..003c op=62 sget-object v1, LX/K0T;->A0A:Ljava/lang/String;
+  003c..0040 op=22 new-instance v5, LX/Jfc;
+  0040..0046 op=70 invoke-direct {v5, v1, v9}, LX/Jfc;-><init>(Ljava/lang/String;Z)V
+  0046..004c op=6e invoke-virtual {v7}, LX/0Fc;->A0X()Ljava/util/Locale;
+  004c..004e op=0c move-result-object v4
+  004e..0052 op=54 iget-object v0, v5, LX/Jfc;->A01:LX/Jgf;
+  0052..0056 op=54 iget-object v3, v0, LX/Jgf;->A00:Ljava/lang/String;
+  0056..005a op=54 iget-object v0, v5, LX/Jfc;->A00:LX/Jgf;
+  005a..005e op=54 iget-object v2, v0, LX/Jgf;->A00:Ljava/lang/String;
+  005e..0064 op=6e invoke-virtual {v3, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+  0064..0066 op=0a move-result v0
+  0066..006a op=39 if-nez v0, +0x16
+  006a..006e op=22 new-instance v1, Ljava/lang/StringBuilder;
+  006e..0074 op=70 invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
+  0074..007a op=6e invoke-virtual {v1, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  007a..007e op=1a const-string v0, ";"
+  007e..0084 op=6e invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  0084..008a op=6e invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  008a..0090 op=6e invoke-virtual {v1}, Ljava/lang/Object;->toString()Ljava/lang/String;
+  0090..0092 op=0c move-result-object v3
+  0092..0096 op=22 new-instance v0, LX/5gc;
+  0096..009c op=70 invoke-direct {v0, v3, v4}, LX/5gc;-><init>(Ljava/lang/String;Ljava/util/Locale;)V
+  009c..00a0 op=22 new-instance v1, LX/K0T;
+  00a0..00a6 op=70 invoke-direct {v1, v5, v0, v7}, LX/K0T;-><init>(LX/Jfc;LX/5gc;LX/0Fc;)V
+  00a6..00aa op=54 iget-object v0, v6, LX/14T;->A00:Ljava/lang/String;
+  00aa..00ae op=5b iput-object v0, v1, LX/K0T;->A00:Ljava/lang/String;
+  00ae..00b4 op=6e invoke-virtual {v6, v7}, LX/14T;->A02(LX/0Fc;)Ljava/lang/String;
+  00b4..00b6 op=0c move-result-object v0
+  00b6..00ba op=5b iput-object v0, v1, LX/K0T;->A01:Ljava/lang/String;
+  00ba..00be op=54 iget-object v0, v1, LX/K0T;->A07:LX/5gc;
+  00be..00c4 op=6e invoke-virtual {v0, v8}, LX/5gc;->A03(I)V
+  00c4..00c6 op=11 return-object v1
+  00c6..00cc op=1b const-string/jumbo v0, "০"
+  00cc..00d2 op=6e invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+  00d2..00d4 op=0a move-result v0
+  00d4..00d6 op=12 const/4 v1, #0x3
+  00d6..00d8 op=28 goto +0x1b
+  00d8..00de op=1b const-string/jumbo v0, "०"
+  00de..00e4 op=6e invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+  00e4..00e6 op=0a move-result v0
+  00e6..00e8 op=12 const/4 v1, #0x4
+  00e8..00ea op=28 goto +0x12
+  00ea..00f0 op=1b const-string/jumbo v0, "۰"
+  00f0..00f6 op=6e invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+  00f6..00f8 op=0a move-result v0
+  00f8..00fa op=12 const/4 v1, #0x2
+  00fa..00fc op=28 goto +0x9
+  00fc..0102 op=1b const-string/jumbo v0, "٠"
+  0102..0108 op=6e invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+  0108..010a op=0a move-result v0
+  010a..010c op=12 const/4 v1, #0x1
+  010c..0110 op=39 if-nez v0, -0x74
+  0110..0112 op=28 goto -0x77
+  0112..0114 op=00 nop
+  0114..0138 op=00 sparse-switch-payload size=4
+  # exception table: 0 try range(s)
+.end method

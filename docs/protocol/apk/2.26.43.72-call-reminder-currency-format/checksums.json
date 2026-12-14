@@ -1,0 +1,46 @@
+{
+  "inventory.json": {
+    "bytes": 2741,
+    "sha256": "362fcbfe5a062331bf8c4ee4c0eb6b616ee57b7a34d020c1a8b631aa9740a13a"
+  },
+  "manifest.json": {
+    "bytes": 1000,
+    "sha256": "af9eafff8b7060c2d4513d4adb98ec0d35c98c8b86dcf2b4ab47a31ae8fd25ef"
+  },
+  "preview14TA01.txt": {
+    "bytes": 4525,
+    "sha256": "572bda231cac33453ce310d60a93fb2ece6e2ac2a5adcb7b0e90a85605396abc"
+  },
+  "preview14TA02.txt": {
+    "bytes": 3855,
+    "sha256": "3b9d9283fe005ab55324a13e13d2d8e6d1717fd782f9c51721d7a34181de4799"
+  },
+  "preview14Tinit.txt": {
+    "bytes": 1721,
+    "sha256": "da48f259360e85fc4a9643f1ecd6e4b6fd8d6d801c2a78539113a965733fc41a"
+  },
+  "preview5gcA02.txt": {
+    "bytes": 1440,
+    "sha256": "6a2858576ee36f297b391b289baa005c85f9869d0a88fd36d7f7920bbd17085d"
+  },
+  "previewCH1A00.txt": {
+    "bytes": 1371,
+    "sha256": "4543a5ee9adc3d0ce30eebda4c58be9fcb3862da9f0abc2f432b3742f8a09d7c"
+  },
+  "previewCOXclinit.txt": {
+    "bytes": 872,
+    "sha256": "14fcf4c78ac98ff6c8ebbeeedd71b5c6adec772e6b95cd514b4aebc0c61f4b8e"
+  },
+  "previewK0TA00.txt": {
+    "bytes": 4747,
+    "sha256": "d43d8506e938f12e045d0e0c8973ab7003ddffa4c7231002074fc21b93ffe248"
+  },
+  "targets.json": {
+    "bytes": 2552,
+    "sha256": "cd96eaa037685eedd4066c968ead0e422855a1eb6a238e5b31a16b32687ee331"
+  },
+  "tokens.json": {
+    "bytes": 23020,
+    "sha256": "eb23b56ce46354e68e6c09f38d69e568e8c3a7c012bc02450e15454531cb002a"
+  }
+}

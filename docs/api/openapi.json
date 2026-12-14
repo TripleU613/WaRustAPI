@@ -2707,11 +2707,32 @@
       "description": "Optional private header, body and footer for base COR.A0L. Joins nonempty fields with one space, preserving whitespace."
     },
     {
+      "symbol": "whatsapp_api::model::call_log::ReminderAmount",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Private units, offset, code, scale, region, has_details, gtq_symbol, grouping and decimal snapshot. Debug is redacted."
+    },
+    {
+      "symbol": "whatsapp_api::model::call_log::ReminderAmount::us",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Construct a US English amount with supplied units, offset, currency code and decimal places."
+    },
+    {
+      "symbol": "whatsapp_api::model::call_log::ReminderAmount::format_en",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Render a private English amount using binary division and half-even rounding. Zero units, detail suppression or invalid uppercase three-letter code return None."
+    },
+    {
       "symbol": "whatsapp_api::model::call_log::ReminderInteractive",
       "x-cli": null,
       "x-transport": ["library"],
       "x-live": false,
-      "description": "Private kind, subtype, action, parts, enabled IDs, first_key, upr, region, amount, checkout_label, checkout_key, short_labels, updated_labels, order_status, reference, reminder and choices. A missing reminder differs from one with a missing title. Unknown types delegate."
+      "description": "Private kind, subtype, action, parts, enabled IDs, first_key, upr, region, amount, raw_amount (ReminderAmount, explicit amount wins), checkout_label, checkout_key, short_labels, updated_labels, order_status, reference, reminder and choices. A missing reminder differs from one with a missing title. Unknown types delegate."
     },
     {
       "symbol": "whatsapp_api::model::call_log::ReminderChoices",

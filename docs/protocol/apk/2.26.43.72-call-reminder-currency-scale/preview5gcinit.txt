@@ -1,0 +1,22 @@
+# APK-derived structural disassembly: LX/5gc;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method <init>(VLL) flags=0x10001 registers=5
+  # full signature: LX/5gc;-><init>(Ljava/lang/String;Ljava/util/Locale;)V
+  0000..0006 op=70 invoke-direct {v2}, Ljava/lang/Object;-><init>()V
+  0006..000a op=63 sget-boolean v0, LX/5gc;->A02:Z
+  000a..000e op=38 if-eqz v0, +0xe
+  000e..0014 op=71 invoke-static {v4}, Landroid/icu/text/DecimalFormatSymbols;->getInstance(Ljava/util/Locale;)Landroid/icu/text/DecimalFormatSymbols;
+  0014..0016 op=0c move-result-object v1
+  0016..001a op=22 new-instance v0, Landroid/icu/text/DecimalFormat;
+  001a..0020 op=70 invoke-direct {v0, v3, v1}, Landroid/icu/text/DecimalFormat;-><init>(Ljava/lang/String;Landroid/icu/text/DecimalFormatSymbols;)V
+  0020..0024 op=5b iput-object v0, v2, LX/5gc;->A00:Landroid/icu/text/DecimalFormat;
+  0024..0026 op=0e return-void
+  0026..002a op=22 new-instance v0, LX/5bF;
+  002a..0030 op=70 invoke-direct {v0, v3, v4}, LX/5bF;-><init>(Ljava/lang/String;Ljava/util/Locale;)V
+  0030..0034 op=5b iput-object v0, v2, LX/5gc;->A01:LX/5bF;
+  0034..0036 op=0e return-void
+  # exception table: 0 try range(s)
+.end method

@@ -1,0 +1,79 @@
+# APK-derived structural disassembly: LX/K0T;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A00(LLLL) flags=0x9 registers=8
+  # full signature: LX/K0T;->A00(LX/Jgf;LX/K0T;Ljava/lang/String;)Ljava/lang/String;
+  0000..0004 op=55 iget-boolean v0, v5, LX/Jgf;->A03:Z
+  0004..0008 op=38 if-eqz v0, +0x78
+  0008..000c op=54 iget-object v4, v5, LX/Jgf;->A01:Ljava/lang/String;
+  000c..0010 op=62 sget-object v1, LX/K0T;->A0B:Ljava/util/regex/Pattern;
+  0010..0014 op=54 iget-object v0, v5, LX/Jgf;->A02:Ljava/lang/String;
+  0014..001a op=6e invoke-virtual {v1, v0}, Ljava/util/regex/Pattern;->matcher(Ljava/lang/CharSequence;)Ljava/util/regex/Matcher;
+  001a..001c op=0c move-result-object v0
+  001c..0022 op=6e invoke-virtual {v0, v7}, Ljava/util/regex/Matcher;->replaceFirst(Ljava/lang/String;)Ljava/lang/String;
+  0022..0024 op=0c move-result-object v3
+  0024..002a op=6e invoke-virtual {v4}, Ljava/lang/String;->isEmpty()Z
+  002a..002c op=0a move-result v0
+  002c..002e op=12 const/4 v2, #0x0
+  002e..0032 op=39 if-nez v0, +0x2a
+  0032..0036 op=54 iget-object v1, v6, LX/K0T;->A06:LX/JxQ;
+  0036..003c op=6e invoke-virtual {v4}, Ljava/lang/String;->length()I
+  003c..003e op=0a move-result v0
+  003e..0044 op=6e invoke-virtual {v4, v0}, Ljava/lang/String;->codePointBefore(I)I
+  0044..0046 op=0a move-result v0
+  0046..004c op=6e invoke-virtual {v1, v0}, LX/JxQ;->A00(I)Z
+  004c..004e op=0a move-result v0
+  004e..0052 op=38 if-eqz v0, +0x1a
+  0052..0056 op=54 iget-object v1, v6, LX/K0T;->A05:LX/JxQ;
+  0056..005a op=54 iget-object v0, v6, LX/K0T;->A01:Ljava/lang/String;
+  005a..0060 op=6e invoke-virtual {v0, v2}, Ljava/lang/String;->codePointAt(I)I
+  0060..0062 op=0a move-result v0
+  0062..0068 op=6e invoke-virtual {v1, v0}, LX/JxQ;->A00(I)Z
+  0068..006a op=0a move-result v0
+  006a..006e op=38 if-eqz v0, +0xc
+  006e..0074 op=71 invoke-static {v4}, LX/1Xl;->A16(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  0074..0076 op=0c move-result-object v1
+  0076..007a op=54 iget-object v0, v6, LX/K0T;->A09:Ljava/lang/String;
+  007a..0080 op=71 invoke-static {v0, v1}, LX/1Xl;->A0z(Ljava/lang/String;Ljava/lang/StringBuilder;)Ljava/lang/String;
+  0080..0082 op=0c move-result-object v4
+  0082..0088 op=6e invoke-virtual {v3}, Ljava/lang/String;->isEmpty()Z
+  0088..008a op=0a move-result v0
+  008a..008e op=39 if-nez v0, +0x2a
+  008e..0092 op=54 iget-object v1, v6, LX/K0T;->A04:LX/JxQ;
+  0092..0098 op=6e invoke-virtual {v3, v2}, Ljava/lang/String;->codePointAt(I)I
+  0098..009a op=0a move-result v0
+  009a..00a0 op=6e invoke-virtual {v1, v0}, LX/JxQ;->A00(I)Z
+  00a0..00a2 op=0a move-result v0
+  00a2..00a6 op=38 if-eqz v0, +0x1e
+  00a6..00aa op=54 iget-object v2, v6, LX/K0T;->A03:LX/JxQ;
+  00aa..00ae op=54 iget-object v1, v6, LX/K0T;->A01:Ljava/lang/String;
+  00ae..00b4 op=6e invoke-virtual {v1}, Ljava/lang/String;->length()I
+  00b4..00b6 op=0a move-result v0
+  00b6..00bc op=6e invoke-virtual {v1, v0}, Ljava/lang/String;->codePointBefore(I)I
+  00bc..00be op=0a move-result v0
+  00be..00c4 op=6e invoke-virtual {v2, v0}, LX/JxQ;->A00(I)Z
+  00c4..00c6 op=0a move-result v0
+  00c6..00ca op=38 if-eqz v0, +0xc
+  00ca..00d0 op=71 invoke-static {}, LX/1Xl;->A13()Ljava/lang/StringBuilder;
+  00d0..00d2 op=0c move-result-object v1
+  00d2..00d6 op=54 iget-object v0, v6, LX/K0T;->A08:Ljava/lang/String;
+  00d6..00dc op=71 invoke-static {v0, v3, v1}, LX/1Xl;->A0x(Ljava/lang/String;Ljava/lang/String;Ljava/lang/StringBuilder;)Ljava/lang/String;
+  00dc..00de op=0c move-result-object v3
+  00de..00e4 op=71 invoke-static {v4}, LX/1Xl;->A16(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  00e4..00e6 op=0c move-result-object v1
+  00e6..00ea op=54 iget-object v0, v6, LX/K0T;->A01:Ljava/lang/String;
+  00ea..00f0 op=71 invoke-static {v0, v3, v1}, LX/1Xl;->A0x(Ljava/lang/String;Ljava/lang/String;Ljava/lang/StringBuilder;)Ljava/lang/String;
+  00f0..00f2 op=0c move-result-object v0
+  00f2..00f4 op=11 return-object v0
+  00f4..00f8 op=62 sget-object v1, LX/K0T;->A0B:Ljava/util/regex/Pattern;
+  00f8..00fc op=54 iget-object v0, v5, LX/Jgf;->A01:Ljava/lang/String;
+  00fc..0102 op=6e invoke-virtual {v1, v0}, Ljava/util/regex/Pattern;->matcher(Ljava/lang/CharSequence;)Ljava/util/regex/Matcher;
+  0102..0104 op=0c move-result-object v0
+  0104..010a op=6e invoke-virtual {v0, v7}, Ljava/util/regex/Matcher;->replaceFirst(Ljava/lang/String;)Ljava/lang/String;
+  010a..010c op=0c move-result-object v4
+  010c..0110 op=54 iget-object v3, v5, LX/Jgf;->A02:Ljava/lang/String;
+  0110..0112 op=28 goto -0x76
+  # exception table: 0 try range(s)
+.end method

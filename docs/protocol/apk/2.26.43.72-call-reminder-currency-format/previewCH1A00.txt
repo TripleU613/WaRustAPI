@@ -1,0 +1,26 @@
+# APK-derived structural disassembly: LX/CH1;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A00(LLIJ) flags=0x19 registers=10
+  # full signature: LX/CH1;->A00(LX/0wf;IJ)LX/Coo;
+  0000..0006 op=71 invoke-static {v7}, LX/2L9;->A1N(I)Z
+  0006..0008 op=0a move-result v1
+  0008..000c op=1a const-string v0, "offset must be a number greater than zero"
+  000c..0012 op=71 invoke-static {v1, v0}, LX/00L;->A0D(ZLjava/lang/String;)V
+  0012..0014 op=07 move-object v0, v6
+  0014..0018 op=1f check-cast v0, LX/0wi;
+  0018..001c op=52 iget v5, v0, LX/0wi;->A01:I
+  001c..001e op=86 long-to-double v1, v8
+  001e..0020 op=83 int-to-double v3, v7
+  0020..0022 op=ce div-double/2addr v1, v3
+  0022..0026 op=22 new-instance v0, Ljava/math/BigDecimal;
+  0026..002c op=70 invoke-direct {v0, v1, v2}, Ljava/math/BigDecimal;-><init>(D)V
+  002c..0030 op=22 new-instance v1, LX/0wq;
+  0030..0036 op=70 invoke-direct {v1, v0, v5}, LX/0wq;-><init>(Ljava/math/BigDecimal;I)V
+  0036..003a op=22 new-instance v0, LX/Coo;
+  003a..0040 op=70 invoke-direct {v0, v6, v1, v7}, LX/Coo;-><init>(LX/0wf;LX/0wq;I)V
+  0040..0042 op=11 return-object v0
+  # exception table: 0 try range(s)
+.end method

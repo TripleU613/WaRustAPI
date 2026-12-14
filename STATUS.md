@@ -1,3 +1,5 @@
+**Interactive currency previews (2026-12-13, offline).** [English amount formatting](docs/protocol/call-log.md#interactive-currency-formatting) uses raw units, offset, currency scale and local display settings. Explicit text retains priority. Device locale and handset output are unverified.
+
 **Specialized interactive reminders (2026-12-13, offline).** [Caption dispatch](docs/protocol/call-log.md#specialized-interactive-captions) selects the English preview from local fields and settings. Formatted amounts, checkout lookup keys and parsed action data remain local inputs. Handset output is unverified.
 
 **Album and interactive reminders (2026-12-13, offline).** [Caption selection](docs/protocol/call-log.md#album-and-interactive-caption-sources) now applies child mentions before spoiler masking and uses sent counts for selected captions. Base interactive captions join nonempty fields. Subtype overrides and handset display remain unverified.

@@ -1,0 +1,89 @@
+# APK-derived structural disassembly: LX/0wl;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method <clinit>(V) flags=0x10009 registers=23
+  # full signature: LX/0wl;-><clinit>()V
+  0000..0004 op=22 new-instance v0, LX/0wn;
+  0004..000a op=70 invoke-direct {v0}, Ljava/lang/Object;-><init>()V
+  000a..000e op=69 sput-object v0, LX/0wl;->CREATOR:Landroid/os/Parcelable$Creator;
+  000e..0010 op=12 const/4 v1, #0x1
+  0010..0014 op=22 new-instance v0, Ljava/math/BigDecimal;
+  0014..001a op=70 invoke-direct {v0, v1}, Ljava/math/BigDecimal;-><init>(I)V
+  001a..001e op=69 sput-object v0, LX/0wl;->A0G:Ljava/math/BigDecimal;
+  001e..0022 op=62 sget-object v6, Ljava/math/BigDecimal;->ZERO:Ljava/math/BigDecimal;
+  0022..0028 op=71 invoke-static {v6}, LX/00l;->A06(Ljava/lang/Object;)V
+  0028..002c op=1a const-string v2, "XXX"
+  002c..002e op=12 const/4 v8, #0xff (-1)
+  002e..0032 op=1a const-string v4, "#"
+  0032..0036 op=13 const/16 v9, #0xa
+  0036..0038 op=12 const/4 v10, #0x1
+  0038..003a op=12 const/4 v11, #0x0
+  003a..003e op=22 new-instance v1, LX/0wl;
+  003e..0040 op=07 move-object v3, v2
+  0040..0042 op=07 move-object v5, v4
+  0042..0044 op=07 move-object v7, v6
+  0044..004a op=76 invoke-direct/range {v1..v11}, LX/0wl;-><init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/math/BigDecimal;Ljava/math/BigDecimal;IIII)V
+  004a..004e op=69 sput-object v1, LX/0wl;->A0E:LX/0wf;
+  004e..0052 op=16 const-wide/16 v1, #0x1388
+  0052..0058 op=71 invoke-static {v1, v2}, Ljava/math/BigDecimal;->valueOf(J)Ljava/math/BigDecimal;
+  0058..005a op=0c move-result-object v6
+  005a..0060 op=71 invoke-static {v6}, LX/00l;->A05(Ljava/lang/Object;)V
+  0060..0064 op=1a const-string v2, "INR"
+  0064..006a op=1b const-string/jumbo v3, "₹"
+  006a..006e op=1a const-string v4, "R"
+  006e..0072 op=1a const-string v5, "r"
+  0072..0076 op=13 const/16 v9, #0x64
+  0076..0078 op=12 const/4 v10, #0x2
+  0078..007c op=22 new-instance v1, LX/0wl;
+  007c..007e op=07 move-object v7, v0
+  007e..0080 op=01 move v8, v11
+  0080..0086 op=76 invoke-direct/range {v1..v11}, LX/0wl;-><init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/math/BigDecimal;Ljava/math/BigDecimal;IIII)V
+  0086..008a op=69 sput-object v1, LX/0wl;->A0C:LX/0wf;
+  008a..008e op=16 const-wide/16 v1, #0x3e8
+  008e..0094 op=71 invoke-static {v1, v2}, Ljava/math/BigDecimal;->valueOf(J)Ljava/math/BigDecimal;
+  0094..0096 op=0c move-result-object v17
+  0096..009c op=77 invoke-static/range {v17..v17}, LX/00l;->A05(Ljava/lang/Object;)V
+  009c..00a0 op=1a const-string v13, "BRL"
+  00a0..00a4 op=1a const-string v14, "R$"
+  00a4..00a8 op=1a const-string v15, "B"
+  00a8..00ac op=1a const-string v16, "b"
+  00ac..00b0 op=22 new-instance v12, LX/0wl;
+  00b0..00b4 op=02 move/from16 v22, v11
+  00b4..00b8 op=08 move-object/from16 v18, v0
+  00b8..00bc op=02 move/from16 v19, v11
+  00bc..00c0 op=02 move/from16 v20, v9
+  00c0..00c4 op=02 move/from16 v21, v10
+  00c4..00ca op=76 invoke-direct/range {v12..v22}, LX/0wl;-><init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/math/BigDecimal;Ljava/math/BigDecimal;IIII)V
+  00ca..00ce op=69 sput-object v12, LX/0wl;->A0A:LX/0wf;
+  00ce..00d4 op=71 invoke-static {v1, v2}, Ljava/math/BigDecimal;->valueOf(J)Ljava/math/BigDecimal;
+  00d4..00d6 op=0c move-result-object v17
+  00d6..00dc op=77 invoke-static/range {v17..v17}, LX/00l;->A05(Ljava/lang/Object;)V
+  00dc..00e0 op=1a const-string v13, "USD"
+  00e0..00e4 op=1a const-string v14, "$"
+  00e4..00e8 op=1a const-string v15, "D"
+  00e8..00ec op=1a const-string v16, "d"
+  00ec..00f0 op=22 new-instance v12, LX/0wl;
+  00f0..00f6 op=76 invoke-direct/range {v12..v22}, LX/0wl;-><init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/math/BigDecimal;Ljava/math/BigDecimal;IIII)V
+  00f6..00fa op=69 sput-object v12, LX/0wl;->A0F:LX/0wf;
+  00fa..0100 op=71 invoke-static {v1, v2}, Ljava/math/BigDecimal;->valueOf(J)Ljava/math/BigDecimal;
+  0100..0102 op=0c move-result-object v17
+  0102..0108 op=77 invoke-static/range {v17..v17}, LX/00l;->A05(Ljava/lang/Object;)V
+  0108..010c op=1a const-string v13, "MXN"
+  010c..0110 op=22 new-instance v12, LX/0wl;
+  0110..0116 op=76 invoke-direct/range {v12..v22}, LX/0wl;-><init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/math/BigDecimal;Ljava/math/BigDecimal;IIII)V
+  0116..011a op=69 sput-object v12, LX/0wl;->A0D:LX/0wf;
+  011a..0120 op=71 invoke-static {v1, v2}, Ljava/math/BigDecimal;->valueOf(J)Ljava/math/BigDecimal;
+  0120..0122 op=0c move-result-object v6
+  0122..0128 op=71 invoke-static {v6}, LX/00l;->A05(Ljava/lang/Object;)V
+  0128..012c op=1a const-string v2, "IDR"
+  012c..0130 op=1a const-string v3, "Rp"
+  0130..0134 op=22 new-instance v1, LX/0wl;
+  0134..0136 op=07 move-object v5, v3
+  0136..0138 op=07 move-object v4, v3
+  0138..013e op=76 invoke-direct/range {v1..v11}, LX/0wl;-><init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/math/BigDecimal;Ljava/math/BigDecimal;IIII)V
+  013e..0142 op=69 sput-object v1, LX/0wl;->A0B:LX/0wf;
+  0142..0144 op=0e return-void
+  # exception table: 0 try range(s)
+.end method

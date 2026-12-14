@@ -2060,7 +2060,50 @@ eleven English keys.
 
 **Inferred.** ReminderDetail::InteractiveSource accepts a local snapshot.
 An explicit resolved value wins. Unsupported types delegate in Rust where
-Android throws. Supply region, eligible formatted amount, parsed choices,
+Android throws. Supply region, [amount data](#interactive-currency-formatting), parsed choices,
 order data and the checkout lookup key from local sources. An explicit checkout label overrides lookup. No payment is made.
 **Unknown.** Actual settings, upstream data availability, non-English
 resources and handset output remain unverified.
+
+
+### Interactive currency formatting
+
+**Confirmed in Android 2.26.43.72.** [BWd.A01](apk/2.26.43.72-call-reminder-interactive-helpers/previewBWdA01.txt)
+selects [CV4.A04](apk/2.26.43.72-call-reminder-interactive-labels/previewCV4A04.txt)
+after the detail and amount checks. [CV4.A05](apk/2.26.43.72-call-reminder-currency/previewCV4A05.txt)
+requires nonzero CUG.A01. [CV4.A01](apk/2.26.43.72-call-reminder-currency/previewCV4A01.txt)
+takes Java long absolute value and replaces a nonpositive CUG.A00 offset
+with one. [CH1.A00](apk/2.26.43.72-call-reminder-currency-format/previewCH1A00.txt)
+converts both operands to double, divides, then constructs BigDecimal
+directly from the binary result. [0wq constructor](apk/2.26.43.72-call-reminder-currency-scale/preview0wqinit.txt)
+rounds half even at 0wi.A01 places. Thus 2675 divided by 1000 at scale two
+gives 2.67. The scale comes from the currency object. [5gc.A03](apk/2.26.43.72-call-reminder-currency-scale/preview5gcA03.txt)
+sets both fraction digit limits to that scale.
+
+[B1z.A0u](apk/2.26.43.72-call-reminder-currency/previewB1zA0u.txt)
+passes the decimal to [0wi.ATG](apk/2.26.43.72-call-reminder-currency/preview0wiATG.txt).
+The [MXN profile](apk/2.26.43.72-call-reminder-currency-display/preview0wlclinit.txt)
+retains the dollar symbol. At 0094–00ea it prefixes the number and appends
+a nonbreaking space and MXN. [COX.A03](apk/2.26.43.72-call-reminder-currency-display/previewCOXA03.txt)
+and [the GTQ set](apk/2.26.43.72-call-reminder-currency-format/previewCOXclinit.txt)
+remove hard spaces and replace GTQ with the supplied symbol.
+[14T.A02](apk/2.26.43.72-call-reminder-currency-format/preview14TA02.txt)
+falls back to the code for missing symbols.
+
+**Observed offline.** The English rows of assets/cldr_strings.pack (SHA-256
+e731f6ad7a19bdd5fe9a8a94a87c612ef8240bb54615976779f811563d768c9b)
+use key 5 for the Latin currency pattern, keys 6–11 for spacing and
+[14U keys 12–166](apk/2.26.43.72-call-reminder-currency-profiles/preview14Uclinit.txt)
+for symbols. The pack has 91 English rows including the generic row.
+[0Pq.A00](apk/2.26.43.72-call-reminder-currency-lookup/preview0PqA00.txt)
+reads individual strings. [Jgf](apk/2.26.43.72-call-reminder-currency-pattern/previewJgfinit.txt)
+splits the pattern and [K0T.A00](apk/2.26.43.72-call-reminder-currency-format/previewK0TA00.txt)
+checks boundaries. For example US English uses $ and generic English uses US$.
+
+**Inferred.** ReminderAmount::us sets US separators and region. The English
+formatter overlays a regional record on the generic row. Supply the actual
+decimal and grouping separators, currency scale and any GTQ symbol. Raw
+amounts are used only after split-payment and upr branches and explicit
+amount text. Invalid codes delegate to the base caption. **Unknown.**
+Device locale selection, font substitution, legacy grouping, non-English
+patterns and handset rendering are unverified.

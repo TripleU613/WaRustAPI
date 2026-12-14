@@ -34,6 +34,8 @@ pub struct ReminderInteractive<'a> {
     pub region: Option<&'a str>,
     /// CV4.A04 formatted amount only when CV4.A0K is absent and CUG.A01 nonzero.
     pub amount: Option<&'a str>,
+    /// Local CV4 amount when available. Explicit amount text wins.
+    pub raw_amount: Option<super::ReminderAmount<'a>>,
     /// COZ label for the current review_order, payment_status or payment_method.
     pub checkout_label: Option<&'a str>,
     /// COZ map key after parsing. Use pending for an absent payment_status
@@ -88,7 +90,11 @@ impl ReminderInteractive<'_> {
                     "Payment request".into()
                 }
             } // 0x7f124f9d
-            3 => self.amount.map_or_else(base, str::to_owned),
+            3 => self
+                .amount
+                .map(str::to_owned)
+                .or_else(|| self.raw_amount.and_then(super::ReminderAmount::format_en))
+                .unwrap_or_else(base),
             5 | 9 => self.flow(),
             7 => return Some(self.enabled.contains(&0x123c).then(base)), // BWa.A0L
             10 => self.key_label().unwrap_or_else(base),

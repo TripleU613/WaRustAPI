@@ -1,0 +1,74 @@
+# APK-derived structural disassembly: LX/14T;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A02(LL) flags=0x1 registers=14
+  # full signature: LX/14T;->A02(LX/0Fc;)Ljava/lang/String;
+  0000..0004 op=62 sget-object v0, LX/14U;->A02:Ljava/util/HashMap;
+  0004..0008 op=54 iget-object v1, v12, LX/14T;->A00:Ljava/lang/String;
+  0008..000e op=6e invoke-virtual {v0, v1}, Ljava/util/AbstractMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
+  000e..0010 op=0c move-result-object v0
+  0010..0014 op=1f check-cast v0, Ljava/lang/Number;
+  0014..0018 op=39 if-nez v0, +0x3
+  0018..001a op=11 return-object v1
+  001a..0020 op=6e invoke-virtual {v0}, Ljava/lang/Number;->intValue()I
+  0020..0022 op=0a move-result v0
+  0022..0028 op=6e invoke-virtual {v13, v0}, LX/0Fc;->A0I(I)Ljava/lang/String;
+  0028..002a op=0c move-result-object v9
+  002a..0030 op=6e invoke-virtual {v9}, Ljava/lang/String;->isEmpty()Z
+  0030..0032 op=0a move-result v0
+  0032..0036 op=38 if-eqz v0, +0x3
+  0036..0038 op=11 return-object v1
+  0038..003c op=62 sget-object v8, LX/PhB;->A03:LX/PhB;
+  003c..0042 op=71 invoke-static {v8, v9}, LX/PhB;->A00(LX/PhB;Ljava/lang/String;)Z
+  0042..0044 op=0a move-result v0
+  0044..0048 op=39 if-nez v0, +0x53
+  0048..004e op=6e invoke-virtual {v9}, Ljava/lang/String;->length()I
+  004e..0050 op=0a move-result v7
+  0050..0054 op=d8 add-int/lit8 v0, v7, #0x2
+  0054..0058 op=22 new-instance v6, Ljava/lang/StringBuilder;
+  0058..005e op=70 invoke-direct {v6, v0}, Ljava/lang/StringBuilder;-><init>(I)V
+  005e..0060 op=12 const/4 v11, #0x0
+  0060..0062 op=12 const/4 v5, #0x0
+  0062..0066 op=35 if-ge v5, v7, +0x3f
+  0066..006c op=6e invoke-virtual {v9, v5}, Ljava/lang/String;->codePointAt(I)I
+  006c..006e op=0a move-result v10
+  006e..0072 op=62 sget-object v1, LX/MHF;->A00:LX/01B;
+  0072..0078 op=71 invoke-static {v10}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+  0078..007a op=0c move-result-object v0
+  007a..0080 op=6e invoke-virtual {v1, v0}, LX/01B;->get(Ljava/lang/Object;)Ljava/lang/Object;
+  0080..0082 op=0c move-result-object v4
+  0082..0086 op=1f check-cast v4, [Ljava/lang/String;
+  0086..008a op=38 if-eqz v4, +0x29
+  008a..008c op=21 array-length v0, v4
+  008c..0090 op=38 if-eqz v0, +0x26
+  0090..0092 op=21 array-length v1, v4
+  0092..0094 op=12 const/4 v0, #0x1
+  0094..0098 op=33 if-ne v1, v0, +0xd
+  0098..009c op=46 aget-object v0, v4, v11
+  009c..00a2 op=6e invoke-virtual {v6, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  00a2..00a8 op=71 invoke-static {v10}, Ljava/lang/Character;->charCount(I)I
+  00a8..00aa op=0a move-result v0
+  00aa..00ac op=b0 add-int/2addr v5, v0
+  00ac..00ae op=28 goto -0x25
+  00ae..00b0 op=21 array-length v3, v4
+  00b0..00b2 op=12 const/4 v2, #0x0
+  00b2..00b6 op=35 if-ge v2, v3, +0x13
+  00b6..00ba op=46 aget-object v1, v4, v2
+  00ba..00c0 op=71 invoke-static {v8, v1}, LX/PhB;->A00(LX/PhB;Ljava/lang/String;)Z
+  00c0..00c2 op=0a move-result v0
+  00c2..00c6 op=38 if-eqz v0, +0x8
+  00c6..00ca op=38 if-eqz v1, +0x9
+  00ca..00d0 op=6e invoke-virtual {v6, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  00d0..00d2 op=28 goto -0x17
+  00d2..00d6 op=d8 add-int/lit8 v2, v2, #0x1
+  00d6..00d8 op=28 goto -0x12
+  00d8..00de op=6e invoke-virtual {v6, v10}, Ljava/lang/StringBuilder;->appendCodePoint(I)Ljava/lang/StringBuilder;
+  00de..00e0 op=28 goto -0x1e
+  00e0..00e6 op=6e invoke-virtual {v6}, Ljava/lang/Object;->toString()Ljava/lang/String;
+  00e6..00e8 op=0c move-result-object v9
+  00e8..00ea op=11 return-object v9
+  00ea..00ec op=11 return-object v9
+  # exception table: 0 try range(s)
+.end method
