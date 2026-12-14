@@ -1,5 +1,7 @@
 **Animated WAS timing (2026-12-14, offline).** [Scalar keyframes](docs/protocol/sticker-packs.md#animated-time-remapping) support holds, linear segments, cubic easing and incoming control correction on backwards paths. Expressions and unsupported curves retain the host fallback.
 
+**JPEG crop regions (2026-12-14, offline).** [Region cropping](docs/protocol/media-display.md#region-cropping) clips source coordinates and computes the media composer output size from the requested edges.
+
 **Automatic JPEG orientation (2026-12-14, offline).** [Embedded orientation](docs/protocol/media-display.md#embedded-orientation) applies EXIF metadata, host flips and signed rotation before preview sizing.
 
 **Bitmap transforms (2026-12-14, offline).** [Preview sizing](docs/protocol/media-display.md#bitmap-sizing-and-orientation) supports eight orientations, fit and threshold scaling and sampling calculations.

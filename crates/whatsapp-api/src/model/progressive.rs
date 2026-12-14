@@ -125,6 +125,82 @@ impl PreviewEdits {
     }
 }
 
+/// Source rectangle in unrotated bitmap coordinates, with exclusive right and bottom.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct PreviewCrop {
+    /// Left edge.
+    pub left: i32,
+    /// Top edge.
+    pub top: i32,
+    /// Exclusive right edge.
+    pub right: i32,
+    /// Exclusive bottom edge.
+    pub bottom: i32,
+}
+
+/// Android region decode and destination sizing decisions.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct CropPlan {
+    /// Clipped source rectangle.
+    pub source: PreviewCrop,
+    /// Power-of-two decoder sample size.
+    pub sample: u32,
+    /// Output width and height derived from the requested rectangle.
+    pub output: (u32, u32),
+}
+
+impl PreviewCrop {
+    /// Plan a crop against the source dimensions. Zero disables the edge cap.
+    /// Rejects empty, disjoint, overflowing or unsupported output rectangles.
+    pub fn plan(self, source: (u32, u32), max_edge: u32) -> Option<CropPlan> {
+        let (w, h) = (i32::try_from(source.0).ok()?, i32::try_from(source.1).ok()?);
+        // Android 2.26.43.72 1dr.A04 intersects a copy before decodeRegion.
+        let clipped = Self {
+            left: self.left.max(0),
+            top: self.top.max(0),
+            right: self.right.min(w),
+            bottom: self.bottom.min(h),
+        };
+        if clipped.left >= clipped.right || clipped.top >= clipped.bottom {
+            return None;
+        }
+        let mut rect = self;
+        let mut sample = 1u32;
+        // CropBakeManager.A00 0078..00ac halves each original signed edge
+        // independently, so odd offsets affect the destination aspect ratio.
+        let (mut width, mut height) = loop {
+            let x = rect.right.checked_sub(rect.left)? as u32;
+            let y = rect.bottom.checked_sub(rect.top)? as u32;
+            if max_edge == 0 || x.max(y) / 2 <= max_edge {
+                break (x, y);
+            }
+            sample = sample.checked_mul(2)?;
+            rect.left /= 2;
+            rect.top /= 2;
+            rect.right /= 2;
+            rect.bottom /= 2;
+        };
+        // 0114..0132 caps the long edge with integer aspect-ratio arithmetic.
+        if max_edge > 0 && width.max(height) > max_edge {
+            if width > height {
+                height = height.checked_mul(max_edge)? / width;
+                width = max_edge;
+            } else {
+                width = width.checked_mul(max_edge)? / height;
+                height = max_edge;
+            }
+        }
+        if !(1..=4096).contains(&width) || !(1..=4096).contains(&height) {
+            return None;
+        }
+        Some(CropPlan {
+            source: clipped,
+            sample,
+            output: (width, height),
+        })
+    }
+}
+
 /// Sender declarations accepted by the Android scan parser. No bytes are authenticated here.
 #[derive(Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(try_from = "Parts")]
@@ -247,6 +323,7 @@ impl ProgressiveImage {
         self.render_preview(
             bytes,
             Some(image::metadata::Orientation::from_exif(orientation)?),
+            None,
             PreviewEdits::default(),
             scale,
         )
@@ -262,7 +339,26 @@ impl ProgressiveImage {
         edits: PreviewEdits,
         scale: PreviewScale,
     ) -> Option<Vec<u8>> {
-        self.render_preview(bytes, None, edits, scale)
+        self.render_preview(bytes, None, None, edits, scale)
+    }
+
+    /// Crop verified local preview bytes in raw source coordinates, before
+    /// embedded orientation. The host decodes the full bounded source first.
+    /// A zero max_edge keeps the requested size. No metadata edits are applied.
+    #[cfg(feature = "progressive-render")]
+    pub fn cropped_preview_png(
+        &self,
+        bytes: &[u8],
+        crop: PreviewCrop,
+        max_edge: u32,
+    ) -> Option<Vec<u8>> {
+        self.render_preview(
+            bytes,
+            Some(image::metadata::Orientation::NoTransforms),
+            Some((crop, max_edge)),
+            PreviewEdits::default(),
+            PreviewScale::Original,
+        )
     }
 
     #[cfg(feature = "progressive-render")]
@@ -270,6 +366,7 @@ impl ProgressiveImage {
         &self,
         bytes: &[u8],
         orientation: Option<image::metadata::Orientation>,
+        crop: Option<(PreviewCrop, u32)>,
         edits: PreviewEdits,
         scale: PreviewScale,
     ) -> Option<Vec<u8>> {
@@ -293,7 +390,23 @@ impl ProgressiveImage {
             Some(o) => o,
             None => decoder.orientation().ok()?,
         };
+        let plan = match crop {
+            Some((rect, limit)) => Some(rect.plan(decoder.dimensions(), limit)?),
+            None => None,
+        };
         let mut image = image::DynamicImage::from_decoder(decoder).ok()?;
+        if let Some(plan) = plan {
+            let r = plan.source;
+            image = image.crop_imm(
+                r.left as u32,
+                r.top as u32,
+                (r.right - r.left) as u32,
+                (r.bottom - r.top) as u32,
+            );
+            if (image.width(), image.height()) != plan.output {
+                image = image.resize_exact(plan.output.0, plan.output.1, FilterType::Triangle);
+            }
+        }
         // 1dr.A0K applies the matrix before delegating to A02.
         image.apply_orientation(orientation);
         let mut image = edits.apply(image)?;
@@ -492,5 +605,88 @@ mod preview_tests {
         assert_eq!(rotated.dimensions(), (34, 34));
         assert_eq!(rotated.get_pixel(0, 0)[3], 0);
         assert_eq!(rotated.get_pixel(17, 17)[3], 255);
+    }
+
+    #[test]
+    fn crop_plan_keeps_requested_size_separate_from_intersection() {
+        let rect = PreviewCrop {
+            left: -3,
+            top: 2,
+            right: 17,
+            bottom: 12,
+        };
+        let p = rect.plan((16, 10), 0).unwrap();
+        assert_eq!(
+            p.source,
+            PreviewCrop {
+                left: 0,
+                top: 2,
+                right: 16,
+                bottom: 10
+            }
+        );
+        assert_eq!(p.output, (20, 10));
+        assert_eq!(p.sample, 1);
+        let p = rect.plan((16, 10), 4).unwrap();
+        assert_eq!(p.sample, 2);
+        assert_eq!(p.output, (4, 2));
+        for bad in [
+            PreviewCrop { left: 17, ..rect },
+            PreviewCrop { top: 10, ..rect },
+            PreviewCrop { right: 0, ..rect },
+            PreviewCrop {
+                left: i32::MIN,
+                ..rect
+            },
+        ] {
+            assert!(bad.plan((16, 10), 0).is_none());
+        }
+    }
+
+    #[test]
+    fn crop_sampling_uses_strict_half_threshold_and_signed_edges() {
+        let rect = PreviewCrop {
+            left: 1,
+            top: 1,
+            right: 22,
+            bottom: 12,
+        };
+        assert_eq!(rect.plan((30, 20), 10).unwrap().sample, 1);
+        let p = rect.plan((30, 20), 5).unwrap();
+        assert_eq!(p.sample, 2);
+        assert_eq!(p.output, (5, 2));
+        assert!(
+            PreviewCrop { bottom: 2, ..rect }
+                .plan((30, 20), 2)
+                .is_none()
+        );
+    }
+
+    #[cfg(feature = "progressive-render")]
+    #[test]
+    fn cropped_pixels_use_exclusive_source_edges() {
+        use image::{RgbImage, codecs::jpeg::JpegEncoder};
+        let source = RgbImage::from_fn(32, 16, |x, y| image::Rgb([x as u8 * 7, y as u8 * 14, 0]));
+        let mut jpeg = Vec::new();
+        JpegEncoder::new(&mut jpeg).encode_image(&source).unwrap();
+        let meta = declared(&[1, 1, jpeg.len() as u32 - 4, 10]);
+        let rect = PreviewCrop {
+            left: 3,
+            top: 2,
+            right: 21,
+            bottom: 14,
+        };
+        let png = meta.cropped_preview_png(&jpeg, rect, 0).unwrap();
+        let expected = image::load_from_memory(&jpeg)
+            .unwrap()
+            .crop_imm(3, 2, 18, 12);
+        assert_eq!(
+            image::load_from_memory(&png).unwrap().to_rgb8(),
+            expected.to_rgb8()
+        );
+        assert!(
+            meta.cropped_preview_png(&jpeg, PreviewCrop { top: 20, ..rect }, 0)
+                .is_none()
+        );
     }
 }

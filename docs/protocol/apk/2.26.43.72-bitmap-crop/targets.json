@@ -1,0 +1,41 @@
+{
+  "crop1drA04": {
+    "class": "LX/1dr;",
+    "file": "crop1drA04.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A04",
+    "method_shorty": "LLLL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/progressive.rs"
+    ]
+  },
+  "cropCropBakeManagerA00": {
+    "class": "Lcom/whatsapp/mediacomposer/crop/CropBakeManager;",
+    "file": "cropCropBakeManagerA00.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A00",
+    "method_shorty": "LLLJ",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/progressive.rs"
+    ]
+  },
+  "cropCropImageA03": {
+    "class": "Lcom/whatsapp/crop/CropImage;",
+    "file": "cropCropImageA03.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A03",
+    "method_shorty": "LLLI",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/progressive.rs"
+    ]
+  }
+}

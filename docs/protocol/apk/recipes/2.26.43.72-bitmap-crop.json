@@ -1,0 +1,35 @@
+{
+  "apk_sha256": "887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e",
+  "include_exception_tables": true,
+  "include_register_flow": true,
+  "include_method_signatures": true,
+  "targets": {
+    "crop1drA04": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/progressive.rs"
+      ],
+      "anchors": [],
+      "method": "A04",
+      "class": "LX/1dr;",
+      "method_shorty": "LLLL"
+    },
+    "cropCropImageA03": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/progressive.rs"
+      ],
+      "anchors": [],
+      "method": "A03",
+      "class": "Lcom/whatsapp/crop/CropImage;",
+      "method_shorty": "LLLI"
+    },
+    "cropCropBakeManagerA00": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/progressive.rs"
+      ],
+      "anchors": [],
+      "method": "A00",
+      "class": "Lcom/whatsapp/mediacomposer/crop/CropBakeManager;",
+      "method_shorty": "LLLJ"
+    }
+  }
+}

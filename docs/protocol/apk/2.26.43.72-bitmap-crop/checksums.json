@@ -1,0 +1,30 @@
+{
+  "crop1drA04.txt": {
+    "bytes": 4446,
+    "sha256": "7446840608d4cadb6fe36196f486d03f3b77ebc3cef94504b35d598577d9a272"
+  },
+  "cropCropBakeManagerA00.txt": {
+    "bytes": 26713,
+    "sha256": "79e62a42afdc51735b42eec3025b0d3a2d343b7c4d734cd0ec722dcb370290b3"
+  },
+  "cropCropImageA03.txt": {
+    "bytes": 2764,
+    "sha256": "7e90f0b2a185b543dc605b6a07ab0f97f06ddf916920b7e042720ab37d26fbe4"
+  },
+  "inventory.json": {
+    "bytes": 2741,
+    "sha256": "362fcbfe5a062331bf8c4ee4c0eb6b616ee57b7a34d020c1a8b631aa9740a13a"
+  },
+  "manifest.json": {
+    "bytes": 1000,
+    "sha256": "af9eafff8b7060c2d4513d4adb98ec0d35c98c8b86dcf2b4ab47a31ae8fd25ef"
+  },
+  "targets.json": {
+    "bytes": 1132,
+    "sha256": "9aa7b772aea77d95df5699583d67f85d5bc9662def1b0c9930c94ef36c7d7c22"
+  },
+  "tokens.json": {
+    "bytes": 23020,
+    "sha256": "eb23b56ce46354e68e6c09f38d69e568e8c3a7c012bc02450e15454531cb002a"
+  }
+}

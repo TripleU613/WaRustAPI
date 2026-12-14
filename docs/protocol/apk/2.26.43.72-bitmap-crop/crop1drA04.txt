@@ -1,0 +1,78 @@
+# APK-derived structural disassembly: LX/1dr;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A04(LLLL) flags=0x19 registers=9
+  # full signature: LX/1dr;->A04(Ljava/io/InputStream;Landroid/graphics/Rect;Landroid/graphics/BitmapFactory$Options;)Landroid/graphics/Bitmap;
+  0000..0002 op=12 const/4 v5, #0x0
+  0002..0004 op=12 const/4 v4, #0x0
+  0004..000a op=71 invoke-static {v6, v5}, Landroid/graphics/BitmapRegionDecoder;->newInstance(Ljava/io/InputStream;Z)Landroid/graphics/BitmapRegionDecoder;
+  000a..000c op=0c move-result-object v3
+  000c..0010 op=39 if-nez v3, +0x3
+  0010..0012 op=11 return-object v4
+  0012..0016 op=22 new-instance v2, Landroid/graphics/Rect;
+  0016..001c op=70 invoke-direct {v2, v7}, Landroid/graphics/Rect;-><init>(Landroid/graphics/Rect;)V
+  001c..0022 op=6e invoke-virtual {v3}, Landroid/graphics/BitmapRegionDecoder;->getWidth()I
+  0022..0024 op=0a move-result v1
+  0024..002a op=6e invoke-virtual {v3}, Landroid/graphics/BitmapRegionDecoder;->getHeight()I
+  002a..002c op=0a move-result v0
+  002c..0032 op=6e invoke-virtual {v2, v5, v5, v1, v0}, Landroid/graphics/Rect;->intersect(IIII)Z
+  0032..0034 op=0a move-result v0
+  0034..0038 op=39 if-nez v0, +0x6
+  0038..003e op=6e invoke-virtual {v3}, Landroid/graphics/BitmapRegionDecoder;->recycle()V
+  003e..0040 op=11 return-object v4
+  0040..0046 op=6e invoke-virtual {v3, v2, v8}, Landroid/graphics/BitmapRegionDecoder;->decodeRegion(Landroid/graphics/Rect;Landroid/graphics/BitmapFactory$Options;)Landroid/graphics/Bitmap;
+  0046..0048 op=0c move-result-object v0
+  0048..004e op=6e invoke-virtual {v3}, Landroid/graphics/BitmapRegionDecoder;->recycle()V
+  004e..0050 op=11 return-object v0
+  0050..0052 op=0d move-exception v1
+  0052..0054 op=28 goto +0x7
+  0054..0056 op=0d move-exception v1
+  0056..0058 op=28 goto +0xd
+  0058..005a op=0d move-exception v1
+  005a..005c op=28 goto +0x15
+  005c..005e op=0d move-exception v1
+  005e..0060 op=07 move-object v3, v4
+  0060..0064 op=1a const-string v0, "bitmaputils/region-decode/bad-region"
+  0064..006a op=71 invoke-static {v0, v1}, Lcom/whatsapp/infra/logging/Log;->e(Ljava/lang/String;Ljava/lang/Throwable;)V
+  006a..006c op=28 goto +0x15
+  006c..006e op=0d move-exception v1
+  006e..0070 op=07 move-object v3, v4
+  0070..0074 op=1a const-string v0, "bitmaputils/region-decode/oom"
+  0074..007a op=71 invoke-static {v0, v1}, Lcom/whatsapp/infra/logging/Log;->e(Ljava/lang/String;Ljava/lang/Throwable;)V
+  007a..007e op=38 if-eqz v3, +0x12
+  007e..0080 op=28 goto +0xd
+  0080..0082 op=0d move-exception v1
+  0082..0084 op=07 move-object v3, v4
+  0084..0088 op=1a const-string v0, "bitmaputils/region-decode/io"
+  0088..008e op=71 invoke-static {v0, v1}, Lcom/whatsapp/infra/logging/Log;->e(Ljava/lang/String;Ljava/lang/Throwable;)V
+  008e..0092 op=38 if-eqz v3, +0x8
+  0092..0094 op=28 goto +0x3
+  0094..0098 op=38 if-eqz v3, +0x5
+  0098..009e op=6e invoke-virtual {v3}, Landroid/graphics/BitmapRegionDecoder;->recycle()V
+  009e..00a0 op=11 return-object v4
+  00a0..00a2 op=0d move-exception v0
+  00a2..00a4 op=07 move-object v4, v3
+  00a4..00a6 op=28 goto +0x2
+  00a6..00a8 op=0d move-exception v0
+  00a8..00ac op=38 if-eqz v4, +0x5
+  00ac..00b2 op=6e invoke-virtual {v4}, Landroid/graphics/BitmapRegionDecoder;->recycle()V
+  00b2..00b4 op=27 throw v0
+  # exception table: 6 try range(s)
+  # catch Ljava/io/IOException; code_units 0002..0009 -> 0040
+  # catch Ljava/lang/OutOfMemoryError; code_units 0002..0009 -> 0036
+  # catch Ljava/lang/IllegalArgumentException; code_units 0002..0009 -> 002e
+  # catch <all> code_units 0002..0009 -> 0053
+  # catch Ljava/io/IOException; code_units 0009..001c -> 002c
+  # catch Ljava/lang/OutOfMemoryError; code_units 0009..001c -> 002a
+  # catch Ljava/lang/IllegalArgumentException; code_units 0009..001c -> 0028
+  # catch <all> code_units 0009..001c -> 0050
+  # catch Ljava/io/IOException; code_units 0020..0024 -> 002c
+  # catch Ljava/lang/OutOfMemoryError; code_units 0020..0024 -> 002a
+  # catch Ljava/lang/IllegalArgumentException; code_units 0020..0024 -> 0028
+  # catch <all> code_units 0020..0024 -> 0050
+  # catch <all> code_units 0030..0036 -> 0050
+  # catch <all> code_units 0038..0040 -> 0050
+  # catch <all> code_units 0042..004c -> 0050
+.end method

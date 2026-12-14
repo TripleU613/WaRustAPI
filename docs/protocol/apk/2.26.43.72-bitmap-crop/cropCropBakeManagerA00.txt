@@ -1,0 +1,473 @@
+# APK-derived structural disassembly: Lcom/whatsapp/mediacomposer/crop/CropBakeManager;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A00(LLLJ) flags=0x19 registers=34
+  # full signature: Lcom/whatsapp/mediacomposer/crop/CropBakeManager;->A00(LX/A1k;Lcom/whatsapp/mediacomposer/crop/CropBakeManager;J)Ljava/io/File;
+  0000..0004 op=1a const-string v27, "CropBakeManager/bake/io/"
+  0004..0008 op=08 move-object/from16 v4, v30
+  0008..000c op=54 iget-object v5, v4, LX/A1k;->A06:Landroid/net/Uri;
+  000c..0012 op=71 invoke-static {v5}, LX/2L7;->A1L(Ljava/lang/Object;)Ljava/lang/String;
+  0012..0014 op=0c move-result-object v26
+  0014..0018 op=08 move-object/from16 v12, v31
+  0018..001c op=54 iget-object v0, v12, Lcom/whatsapp/mediacomposer/crop/CropBakeManager;->A04:Ljava/util/concurrent/ConcurrentHashMap;
+  001c..0020 op=08 move-object/from16 v31, v0
+  0020..0024 op=08 move-object/from16 v1, v26
+  0024..002a op=71 invoke-static {v1, v0}, LX/8t1;->A1I(Ljava/lang/Object;Ljava/util/AbstractMap;)Ljava/lang/Number;
+  002a..002c op=0c move-result-object v0
+  002c..002e op=12 const/4 v10, #0x0
+  002e..0032 op=38 if-eqz v0, +0x2e4
+  0032..0038 op=6e invoke-virtual {v0}, Ljava/lang/Number;->longValue()J
+  0038..003a op=0b move-result-wide v6
+  003a..003e op=05 move-wide/from16 v2, v32
+  003e..0042 op=31 cmp-long v0, v6, v32
+  0042..0046 op=39 if-nez v0, +0x2da
+  0046..004a op=54 iget-object v11, v4, LX/A1k;->A05:Landroid/graphics/Rect;
+  004a..0050 op=6e invoke-virtual {v11}, Landroid/graphics/Rect;->width()I
+  0050..0052 op=0a move-result v1
+  0052..0058 op=6e invoke-virtual {v11}, Landroid/graphics/Rect;->height()I
+  0058..005a op=0a move-result v0
+  005a..005e op=3d if-lez v1, +0x2c8
+  005e..0062 op=3d if-lez v0, +0x2c6
+  0062..0066 op=52 iget v6, v11, Landroid/graphics/Rect;->left:I
+  0066..006a op=52 iget v1, v11, Landroid/graphics/Rect;->top:I
+  006a..006e op=52 iget v13, v11, Landroid/graphics/Rect;->right:I
+  006e..0072 op=52 iget v7, v11, Landroid/graphics/Rect;->bottom:I
+  0072..0076 op=52 iget v8, v4, LX/A1k;->A01:I
+  0076..0078 op=12 const/4 v14, #0x1
+  0078..007c op=38 if-eqz v8, +0x19
+  007c..0080 op=91 sub-int v0, v13, v6
+  0080..0084 op=db div-int/lit8 v0, v0, #0x2
+  0084..0088 op=36 if-gt v0, v8, +0x8
+  0088..008c op=91 sub-int v0, v7, v1
+  008c..0090 op=db div-int/lit8 v0, v0, #0x2
+  0090..0094 op=37 if-le v0, v8, +0xd
+  0094..0098 op=da mul-int/lit8 v14, v14, #0x2
+  0098..009c op=db div-int/lit8 v6, v6, #0x2
+  009c..00a0 op=db div-int/lit8 v13, v13, #0x2
+  00a0..00a4 op=db div-int/lit8 v1, v1, #0x2
+  00a4..00a8 op=db div-int/lit8 v7, v7, #0x2
+  00a8..00aa op=28 goto -0x16
+  00aa..00ac op=b1 sub-int/2addr v13, v6
+  00ac..00ae op=b1 sub-int/2addr v7, v1
+  00ae..00b2 op=22 new-instance v9, Landroid/graphics/Rect;
+  00b2..00b8 op=70 invoke-direct {v9, v11}, Landroid/graphics/Rect;-><init>(Landroid/graphics/Rect;)V
+  00b8..00be op=71 invoke-static {}, LX/8t1;->A0A()Landroid/graphics/BitmapFactory$Options;
+  00be..00c0 op=0c move-result-object v6
+  00c0..00c2 op=12 const/4 v1, #0x1
+  00c2..00c8 op=71 invoke-static {v1, v14}, Ljava/lang/Math;->max(II)I
+  00c8..00ca op=0a move-result v0
+  00ca..00ce op=59 iput v0, v6, Landroid/graphics/BitmapFactory$Options;->inSampleSize:I
+  00ce..00d0 op=12 const/4 v0, #0x0
+  00d0..00d4 op=5c iput-boolean v0, v6, Landroid/graphics/BitmapFactory$Options;->inScaled:Z
+  00d4..00d8 op=5c iput-boolean v1, v6, Landroid/graphics/BitmapFactory$Options;->inDither:Z
+  00d8..00dc op=5c iput-boolean v1, v6, Landroid/graphics/BitmapFactory$Options;->inPreferQualityOverSpeed:Z
+  00dc..00e0 op=54 iget-object v0, v12, Lcom/whatsapp/mediacomposer/crop/CropBakeManager;->A00:LX/05a;
+  00e0..00e6 op=71 invoke-static {v0}, LX/05a;->A03(LX/05a;)Ljava/lang/Object;
+  00e6..00e8 op=0c move-result-object v1
+  00e8..00ec op=1f check-cast v1, LX/9xS;
+  00ec..00ee op=12 const/4 v0, #0x1
+  00ee..00f4 op=6e invoke-virtual {v1, v5, v0}, LX/9xS;->A02(Landroid/net/Uri;Z)Ljava/io/InputStream;
+  00f4..00f6 op=0c move-result-object v5
+  00f6..00fc op=71 invoke-static {v5, v9, v6}, LX/1dr;->A04(Ljava/io/InputStream;Landroid/graphics/Rect;Landroid/graphics/BitmapFactory$Options;)Landroid/graphics/Bitmap;
+  00fc..00fe op=0c move-result-object v9
+  00fe..0104 op=6e invoke-virtual {v5}, Ljava/io/InputStream;->close()V
+  0104..0108 op=39 if-nez v9, +0x8
+  0108..010c op=1a const-string v0, "CropBakeManager/bake/decode-failed"
+  010c..0112 op=71 invoke-static {v0}, Lcom/whatsapp/infra/logging/Log;->e(Ljava/lang/String;)V
+  0112..0114 op=11 return-object v10
+  0114..0118 op=38 if-eqz v8, +0xf
+  0118..011c op=36 if-gt v13, v8, +0x4
+  011c..0120 op=37 if-le v7, v8, +0xb
+  0120..0124 op=37 if-le v13, v7, +0x6
+  0124..0126 op=b2 mul-int/2addr v7, v8
+  0126..0128 op=b3 ?? v7, v13
+  0128..012a op=01 move v13, v8
+  012a..012c op=28 goto +0x4
+  012c..012e op=b2 mul-int/2addr v13, v8
+  012e..0130 op=b3 ?? v13, v7
+  0130..0132 op=01 move v7, v8
+  0132..0138 op=6e invoke-virtual {v9}, Landroid/graphics/Bitmap;->getConfig()Landroid/graphics/Bitmap$Config;
+  0138..013a op=0c move-result-object v1
+  013a..0140 op=6e invoke-virtual {v9}, Landroid/graphics/Bitmap;->getWidth()I
+  0140..0142 op=0a move-result v0
+  0142..0146 op=33 if-ne v0, v13, +0xd
+  0146..014c op=6e invoke-virtual {v9}, Landroid/graphics/Bitmap;->getHeight()I
+  014c..014e op=0a move-result v0
+  014e..0152 op=33 if-ne v0, v7, +0x7
+  0152..0156 op=38 if-eqz v1, +0x5
+  0156..0158 op=07 move-object v8, v9
+  0158..015a op=07 move-object v9, v10
+  015a..015c op=28 goto +0x1e
+  015c..0162 op=71 invoke-static {}, LX/8t6;->A08()Landroid/graphics/Paint;
+  0162..0164 op=0c move-result-object v6
+  0164..0168 op=39 if-nez v1, +0x4
+  0168..016c op=62 sget-object v1, Landroid/graphics/Bitmap$Config;->ARGB_8888:Landroid/graphics/Bitmap$Config;
+  016c..0172 op=71 invoke-static {v13, v7, v1}, Landroid/graphics/Bitmap;->createBitmap(IILandroid/graphics/Bitmap$Config;)Landroid/graphics/Bitmap;
+  0172..0174 op=0c move-result-object v8
+  0174..017a op=71 invoke-static {v8}, LX/8t1;->A0B(Landroid/graphics/Bitmap;)Landroid/graphics/Canvas;
+  017a..017c op=0c move-result-object v5
+  017c..017e op=12 const/4 v0, #0x0
+  017e..0182 op=22 new-instance v1, Landroid/graphics/Rect;
+  0182..0188 op=70 invoke-direct {v1, v0, v0, v13, v7}, Landroid/graphics/Rect;-><init>(IIII)V
+  0188..018e op=71 invoke-static {v9}, LX/8t6;->A0A(Landroid/graphics/Bitmap;)Landroid/graphics/Rect;
+  018e..0190 op=0c move-result-object v0
+  0190..0196 op=6e invoke-virtual {v5, v9, v0, v1, v6}, Landroid/graphics/Canvas;->drawBitmap(Landroid/graphics/Bitmap;Landroid/graphics/Rect;Landroid/graphics/Rect;Landroid/graphics/Paint;)V
+  0196..019a op=54 iget-object v0, v4, LX/A1k;->A07:Ljava/io/File;
+  019a..019e op=08 move-object/from16 v30, v0
+  019e..01a4 op=74 invoke-virtual/range {v30..v30}, Ljava/io/File;->getParentFile()Ljava/io/File;
+  01a4..01a6 op=0c move-result-object v5
+  01a6..01ac op=74 invoke-virtual/range {v30..v30}, Ljava/io/File;->getName()Ljava/lang/String;
+  01ac..01ae op=0c move-result-object v0
+  01ae..01b4 op=71 invoke-static {v0}, LX/1Xl;->A16(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  01b4..01b6 op=0c move-result-object v1
+  01b6..01ba op=1a const-string v0, ".bake."
+  01ba..01c0 op=71 invoke-static {v0, v1, v2, v3}, LX/2L9;->A10(Ljava/lang/String;Ljava/lang/StringBuilder;J)Ljava/lang/String;
+  01c0..01c2 op=0c move-result-object v0
+  01c2..01c8 op=71 invoke-static {v5, v0}, LX/3q0;->A0n(Ljava/io/File;Ljava/lang/String;)Ljava/io/File;
+  01c8..01ca op=0c move-result-object v7
+  01ca..01ce op=54 iget-object v0, v12, Lcom/whatsapp/mediacomposer/crop/CropBakeManager;->A01:LX/05a;
+  01ce..01d4 op=71 invoke-static {v0}, LX/05a;->A03(LX/05a;)Ljava/lang/Object;
+  01d4..01d6 op=0c move-result-object v13
+  01d6..01da op=1f check-cast v13, LX/A4a;
+  01da..01e0 op=71 invoke-static {v7}, LX/8t2;->A0D(Ljava/io/File;)Landroid/net/Uri;
+  01e0..01e2 op=0c move-result-object v25
+  01e2..01e6 op=52 iget v0, v4, LX/A1k;->A03:I
+  01e6..01ea op=02 move/from16 v29, v0
+  01ea..01ee op=52 iget v6, v4, LX/A1k;->A02:I
+  01ee..01f2 op=52 iget v5, v4, LX/A1k;->A00:I
+  01f2..01f6 op=55 iget-boolean v0, v4, LX/A1k;->A08:Z
+  01f6..01fa op=02 move/from16 v24, v0
+  01fa..01fe op=54 iget-object v0, v4, LX/A1k;->A04:Landroid/graphics/Bitmap$CompressFormat;
+  01fe..0202 op=08 move-object/from16 v28, v0
+  0202..0206 op=1a const-string v23, "no-space"
+  0206..020a op=1a const-string v22, "io-error"
+  020a..020e op=13 const/16 v21, #0x0
+  020e..0210 op=12 const/4 v0, #0x4
+  0210..0216 op=71 invoke-static {v8, v0}, LX/00l;->A09(Ljava/lang/Object;I)V
+  0216..021c op=74 invoke-virtual/range {v25..v25}, Landroid/net/Uri;->getPath()Ljava/lang/String;
+  021c..021e op=0c move-result-object v0
+  021e..0220 op=12 const/4 v4, #0x0
+  0220..0224 op=38 if-eqz v0, +0x136
+  0224..022a op=71 invoke-static {v0}, LX/8t1;->A1D(Ljava/lang/String;)Ljava/io/File;
+  022a..022c op=0c move-result-object v20
+  022c..0232 op=74 invoke-virtual/range {v20..v20}, Ljava/io/File;->getParentFile()Ljava/io/File;
+  0232..0234 op=0c move-result-object v16
+  0234..023a op=74 invoke-virtual/range {v20..v20}, Ljava/io/File;->getName()Ljava/lang/String;
+  023a..023c op=0c move-result-object v14
+  023c..0240 op=62 sget-object v0, LX/A4a;->A02:Ljava/util/concurrent/atomic/AtomicLong;
+  0240..0246 op=6e invoke-virtual {v0}, Ljava/util/concurrent/atomic/AtomicLong;->incrementAndGet()J
+  0246..0248 op=0b move-result-wide v0
+  0248..024e op=71 invoke-static {v14}, LX/1Xl;->A16(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  024e..0250 op=0c move-result-object v14
+  0250..0254 op=1a const-string v15, "."
+  0254..025a op=6e invoke-virtual {v14, v15}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  025a..0260 op=6e invoke-virtual {v14, v0, v1}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
+  0260..0264 op=1a const-string v0, ".tmp"
+  0264..026a op=71 invoke-static {v0, v14}, LX/1Xl;->A0z(Ljava/lang/String;Ljava/lang/StringBuilder;)Ljava/lang/String;
+  026a..026c op=0c move-result-object v1
+  026c..0270 op=08 move-object/from16 v0, v16
+  0270..0276 op=71 invoke-static {v0, v1}, LX/3q0;->A0n(Ljava/io/File;Ljava/lang/String;)Ljava/io/File;
+  0276..0278 op=0c move-result-object v19
+  0278..027c op=13 const/16 v15, #0x4b
+  027c..027e op=12 const/4 v14, #0x1
+  027e..0282 op=54 iget-object v0, v13, LX/A4a;->A01:LX/05a;
+  0282..0288 op=71 invoke-static {v0}, LX/8t5;->A0a(LX/05a;)LX/0B9;
+  0288..028a op=0c move-result-object v1
+  028a..028e op=39 if-nez v1, +0x8
+  028e..0292 op=1a const-string v0, "CropImageUseCase/atomic/save-output cr=null"
+  0292..0298 op=71 invoke-static {v0}, Lcom/whatsapp/infra/logging/Log;->w(Ljava/lang/String;)V
+  0298..029a op=28 goto +0xa
+  029a..02a0 op=77 invoke-static/range {v19..v19}, LX/8t2;->A0D(Ljava/io/File;)Landroid/net/Uri;
+  02a0..02a2 op=0c move-result-object v0
+  02a2..02a8 op=72 invoke-interface {v1, v0}, LX/0B9;->CQW(Landroid/net/Uri;)Ljava/io/OutputStream;
+  02a8..02aa op=0c move-result-object v1
+  02aa..02ac op=28 goto +0x2
+  02ac..02ae op=07 move-object v1, v10
+  02ae..02b2 op=38 if-eqz v1, +0x7
+  02b2..02b6 op=08 move-object/from16 v0, v28
+  02b6..02bc op=6e invoke-virtual {v8, v0, v15, v1}, Landroid/graphics/Bitmap;->compress(Landroid/graphics/Bitmap$CompressFormat;ILjava/io/OutputStream;)Z
+  02bc..02c0 op=d8 add-int/lit8 v15, v15, #0xf6 (-10)
+  02c0..02c6 op=71 invoke-static {v1}, LX/0Q4;->A05(Ljava/io/Closeable;)V
+  02c6..02ca op=38 if-eqz v6, +0x16
+  02ca..02ce op=3d if-lez v15, +0x14
+  02ce..02d4 op=74 invoke-virtual/range {v19..v19}, Ljava/io/File;->exists()Z
+  02d4..02d6 op=0a move-result v0
+  02d6..02da op=38 if-eqz v0, +0xe
+  02da..02e0 op=74 invoke-virtual/range {v19..v19}, Ljava/io/File;->length()J
+  02e0..02e2 op=0b move-result-wide v17
+  02e2..02e4 op=81 int-to-long v0, v6
+  02e4..02e8 op=31 cmp-long v16, v17, v0
+  02e8..02ec op=3c if-gtz v16, -0x36
+  02ec..02ee op=28 goto +0x3
+  02ee..02f0 op=0d move-exception v4
+  02f0..02f2 op=28 goto +0x8
+  02f2..02f4 op=12 const/4 v6, #0x0
+  02f4..02f6 op=28 goto +0x2d
+  02f6..02f8 op=0d move-exception v0
+  02f8..02fc op=29 goto/16 +0xc6
+  02fc..02fe op=0d move-exception v4
+  02fe..0300 op=07 move-object v1, v10
+  0300..0304 op=1a const-string v0, "CropImageUseCase/atomic/cannot save"
+  0304..030a op=71 invoke-static {v0, v4}, Lcom/whatsapp/infra/logging/Log;->e(Ljava/lang/String;Ljava/lang/Throwable;)V
+  030a..0310 op=6e invoke-virtual {v4}, Ljava/lang/Throwable;->getMessage()Ljava/lang/String;
+  0310..0312 op=0c move-result-object v0
+  0312..0316 op=38 if-eqz v0, +0x14
+  0316..031c op=6e invoke-virtual {v4}, Ljava/lang/Throwable;->getMessage()Ljava/lang/String;
+  031c..031e op=0c move-result-object v6
+  031e..0322 op=38 if-eqz v6, +0xe
+  0322..0326 op=1a const-string v4, "No space"
+  0326..032a op=02 move/from16 v0, v21
+  032a..0330 op=71 invoke-static {v6, v4, v0}, LX/0Cf;->A0z(Ljava/lang/CharSequence;Ljava/lang/CharSequence;Z)Z
+  0330..0332 op=0a move-result v0
+  0332..0336 op=08 move-object/from16 v4, v23
+  0336..033a op=32 if-eq v0, v14, +0x4
+  033a..033e op=08 move-object/from16 v4, v22
+  033e..0344 op=71 invoke-static {v4}, LX/8t6;->A0B(Ljava/lang/String;)Landroid/util/Pair;
+  0344..0346 op=0c move-result-object v4
+  0346..034c op=71 invoke-static {v1}, LX/0Q4;->A05(Ljava/io/Closeable;)V
+  034c..034e op=12 const/4 v6, #0x1
+  034e..0354 op=74 invoke-virtual/range {v19..v19}, Ljava/io/File;->length()J
+  0354..0356 op=0b move-result-wide v15
+  0356..035a op=16 const-wide/16 v17, #0x0
+  035a..035e op=31 cmp-long v0, v15, v17
+  035e..0362 op=39 if-nez v0, +0x1c
+  0362..0366 op=54 iget-object v0, v13, LX/A4a;->A00:LX/05a;
+  0366..036c op=71 invoke-static {v0}, LX/05a;->A03(LX/05a;)Ljava/lang/Object;
+  036c..036e op=0c move-result-object v0
+  036e..0372 op=1f check-cast v0, LX/0aa;
+  0372..0378 op=6e invoke-virtual {v0}, LX/0aa;->A03()J
+  0378..037a op=0b move-result-wide v15
+  037a..037e op=31 cmp-long v0, v15, v17
+  037e..0382 op=39 if-nez v0, +0xc
+  0382..0386 op=1a const-string v0, "CropImageUseCase/atomic/nospace"
+  0386..038c op=71 invoke-static {v0}, Lcom/whatsapp/infra/logging/Log;->e(Ljava/lang/String;)V
+  038c..0392 op=77 invoke-static/range {v23..v23}, LX/8t6;->A0B(Ljava/lang/String;)Landroid/util/Pair;
+  0392..0394 op=0c move-result-object v4
+  0394..0396 op=12 const/4 v6, #0x1
+  0396..039a op=39 if-nez v6, +0x5d
+  039a..039e op=39 if-nez v24, +0x24
+  039e..03a2 op=32 if-eq v5, v14, +0x22
+  03a2..03a6 op=38 if-eqz v5, +0x20
+  03a6..03aa op=63 sget-boolean v0, LX/PqS;->A0L:Z
+  03aa..03b0 op=74 invoke-virtual/range {v19..v19}, Ljava/io/File;->getAbsolutePath()Ljava/lang/String;
+  03b0..03b2 op=0c move-result-object v0
+  03b2..03b6 op=22 new-instance v4, LX/PqS;
+  03b6..03bc op=70 invoke-direct {v4, v0}, LX/PqS;-><init>(Ljava/lang/String;)V
+  03bc..03c0 op=1a const-string v1, "Orientation"
+  03c0..03c6 op=71 invoke-static {v5}, Ljava/lang/String;->valueOf(I)Ljava/lang/String;
+  03c6..03c8 op=0c move-result-object v0
+  03c8..03ce op=6e invoke-virtual {v4, v1, v0}, LX/PqS;->A0d(Ljava/lang/String;Ljava/lang/String;)V
+  03ce..03d4 op=6e invoke-virtual {v4}, LX/PqS;->A0c()V
+  03d4..03d6 op=28 goto +0x7
+  03d6..03d8 op=0d move-exception v1
+  03d8..03dc op=1a const-string v0, "CropImageUseCase/atomic/exif/cannot save"
+  03dc..03e2 op=71 invoke-static {v0, v1}, Lcom/whatsapp/infra/logging/Log;->e(Ljava/lang/String;Ljava/lang/Throwable;)V
+  03e2..03e6 op=08 move-object/from16 v1, v20
+  03e6..03ea op=08 move-object/from16 v0, v19
+  03ea..03f0 op=6e invoke-virtual {v0, v1}, Ljava/io/File;->renameTo(Ljava/io/File;)Z
+  03f0..03f2 op=0a move-result v0
+  03f2..03f6 op=38 if-eqz v0, +0x25
+  03f6..03fc op=71 invoke-static {}, LX/2L6;->A00()Landroid/content/Intent;
+  03fc..03fe op=0c move-result-object v4
+  03fe..0402 op=08 move-object/from16 v0, v25
+  0402..0408 op=6e invoke-virtual {v4, v0}, Landroid/content/Intent;->setData(Landroid/net/Uri;)Landroid/content/Intent;
+  0408..040c op=1a const-string v0, "rect"
+  040c..0412 op=6e invoke-virtual {v4, v0, v11}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Landroid/os/Parcelable;)Landroid/content/Intent;
+  0412..0416 op=1a const-string v1, "rotate"
+  0416..041a op=02 move/from16 v0, v29
+  041a..0420 op=6e invoke-virtual {v4, v1, v0}, Landroid/content/Intent;->putExtra(Ljava/lang/String;I)Landroid/content/Intent;
+  0420..0424 op=1a const-string v0, "composerToolToOpenOnComplete"
+  0424..042a op=6e invoke-virtual {v4, v0, v10}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
+  042a..0430 op=71 invoke-static {}, LX/3q1;->A0m()Ljava/lang/Integer;
+  0430..0432 op=0c move-result-object v0
+  0432..0438 op=71 invoke-static {v0, v4}, LX/8t1;->A0E(Ljava/lang/Object;Ljava/lang/Object;)Landroid/util/Pair;
+  0438..043a op=0c move-result-object v4
+  043a..043c op=28 goto +0xb
+  043c..0440 op=1a const-string v0, "CropImageUseCase/atomic/rename failed"
+  0440..0446 op=71 invoke-static {v0}, Lcom/whatsapp/infra/logging/Log;->e(Ljava/lang/String;)V
+  0446..044c op=77 invoke-static/range {v22..v22}, LX/8t6;->A0B(Ljava/lang/String;)Landroid/util/Pair;
+  044c..044e op=0c move-result-object v4
+  044e..0450 op=28 goto +0x2
+  0450..0452 op=01 move v14, v6
+  0452..0456 op=38 if-eqz v14, +0x13
+  0456..045c op=74 invoke-virtual/range {v19..v19}, Ljava/io/File;->exists()Z
+  045c..045e op=0a move-result v0
+  045e..0462 op=38 if-eqz v0, +0xd
+  0462..0468 op=74 invoke-virtual/range {v19..v19}, Ljava/io/File;->delete()Z
+  0468..046a op=0a move-result v0
+  046a..046e op=39 if-nez v0, +0x7
+  046e..0472 op=1a const-string v0, "CropImageUseCase/atomic/failed to delete temp file"
+  0472..0478 op=71 invoke-static {v0}, Lcom/whatsapp/infra/logging/Log;->w(Ljava/lang/String;)V
+  0478..047e op=6e invoke-virtual {v8}, Landroid/graphics/Bitmap;->recycle()V
+  047e..0480 op=28 goto +0x7
+  0480..0482 op=0d move-exception v0
+  0482..0484 op=07 move-object v4, v1
+  0484..048a op=71 invoke-static {v4}, LX/0Q4;->A05(Ljava/io/Closeable;)V
+  048a..048c op=27 throw v0
+  048c..0490 op=38 if-eqz v4, +0x4d
+  0490..0494 op=54 iget-object v0, v4, Landroid/util/Pair;->first:Ljava/lang/Object;
+  0494..0498 op=1f check-cast v0, Ljava/lang/Integer;
+  0498..049c op=38 if-eqz v0, +0x47
+  049c..04a2 op=6e invoke-virtual {v0}, Ljava/lang/Number;->intValue()I
+  04a2..04a4 op=0a move-result v1
+  04a4..04a6 op=12 const/4 v0, #0xff (-1)
+  04a6..04aa op=33 if-ne v1, v0, +0x40
+  04aa..04ae op=54 iget-object v6, v12, Lcom/whatsapp/mediacomposer/crop/CropBakeManager;->A03:Ljava/lang/Object;
+  04ae..04b0 op=1d monitor-enter
+  04b0..04b4 op=08 move-object/from16 v1, v31
+  04b4..04b8 op=08 move-object/from16 v0, v26
+  04b8..04be op=6e invoke-virtual {v1, v0}, Ljava/util/AbstractMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
+  04be..04c0 op=0c move-result-object v0
+  04c0..04c4 op=1f check-cast v0, Ljava/lang/Long;
+  04c4..04c8 op=38 if-eqz v0, +0x24
+  04c8..04ce op=6e invoke-virtual {v0}, Ljava/lang/Number;->longValue()J
+  04ce..04d0 op=0b move-result-wide v4
+  04d0..04d4 op=31 cmp-long v0, v4, v32
+  04d4..04d8 op=39 if-nez v0, +0x1c
+  04d8..04dc op=08 move-object/from16 v0, v30
+  04dc..04e2 op=6e invoke-virtual {v7, v0}, Ljava/io/File;->renameTo(Ljava/io/File;)Z
+  04e2..04e4 op=0a move-result v0
+  04e4..04e8 op=38 if-eqz v0, +0x8
+  04e8..04ec op=1a const-string v0, "CropBakeManager/bake/ok"
+  04ec..04f2 op=71 invoke-static {v0}, Lcom/whatsapp/infra/logging/Log;->i(Ljava/lang/String;)V
+  04f2..04f4 op=28 goto +0xb
+  04f4..04f8 op=1a const-string v0, "CropBakeManager/promote/rename-failed"
+  04f8..04fe op=71 invoke-static {v0}, Lcom/whatsapp/infra/logging/Log;->e(Ljava/lang/String;)V
+  04fe..0504 op=6e invoke-virtual {v7}, Ljava/io/File;->delete()Z
+  0504..0508 op=08 move-object/from16 v30, v10
+  0508..050a op=1e monitor-exit
+  050a..050c op=28 goto +0x55
+  050c..0510 op=1a const-string v0, "CropBakeManager/promote/superseded"
+  0510..0516 op=71 invoke-static {v0}, Lcom/whatsapp/infra/logging/Log;->i(Ljava/lang/String;)V
+  0516..051c op=6e invoke-virtual {v7}, Ljava/io/File;->delete()Z
+  051c..051e op=1e monitor-exit
+  051e..0520 op=28 goto +0x4d
+  0520..0522 op=0d move-exception v0
+  0522..0524 op=1e monitor-exit
+  0524..0526 op=27 throw v0
+  0526..052a op=1a const-string v0, "CropBakeManager/bake/compress-not-ok"
+  052a..0530 op=71 invoke-static {v0}, Lcom/whatsapp/infra/logging/Log;->e(Ljava/lang/String;)V
+  0530..0532 op=28 goto +0x44
+  0532..0534 op=0d move-exception v0
+  0534..0536 op=28 goto +0x1f
+  0536..0538 op=0d move-exception v1
+  0538..053a op=28 goto +0x31
+  053a..053c op=0d move-exception v0
+  053c..053e op=07 move-object v7, v10
+  053e..0540 op=28 goto +0x1a
+  0540..0542 op=0d move-exception v1
+  0542..0544 op=07 move-object v7, v10
+  0544..0546 op=28 goto +0x2b
+  0546..0548 op=0d move-exception v0
+  0548..054a op=07 move-object v7, v10
+  054a..054c op=28 goto +0x44
+  054c..054e op=0d move-exception v0
+  054e..0550 op=07 move-object v7, v10
+  0550..0552 op=28 goto +0x11
+  0552..0554 op=0d move-exception v1
+  0554..0556 op=07 move-object v7, v10
+  0556..0558 op=28 goto +0x22
+  0558..055a op=0d move-exception v1
+  055a..055c op=27 throw v1
+  055c..055e op=0d move-exception v0
+  055e..0564 op=71 invoke-static {v5, v1}, LX/08N;->A00(Ljava/io/Closeable;Ljava/lang/Throwable;)V
+  0564..0566 op=27 throw v0
+  0566..0568 op=0d move-exception v0
+  0568..056a op=07 move-object v7, v10
+  056a..056c op=28 goto +0x35
+  056c..056e op=0d move-exception v0
+  056e..0570 op=07 move-object v7, v10
+  0570..0572 op=07 move-object v9, v10
+  0572..0578 op=71 invoke-static {v0}, LX/1Xl;->A0t(Ljava/lang/Object;)Ljava/lang/String;
+  0578..057a op=0c move-result-object v1
+  057a..057e op=08 move-object/from16 v0, v27
+  057e..0584 op=71 invoke-static {v0, v1}, LX/2LA;->A1M(Ljava/lang/String;Ljava/lang/String;)V
+  0584..0588 op=38 if-eqz v9, +0x5
+  0588..058e op=6e invoke-virtual {v9}, Landroid/graphics/Bitmap;->recycle()V
+  058e..0592 op=38 if-eqz v7, +0x39
+  0592..0594 op=28 goto +0x18
+  0594..0596 op=0d move-exception v1
+  0596..0598 op=07 move-object v7, v10
+  0598..059a op=07 move-object v9, v10
+  059a..059e op=1a const-string v0, "CropBakeManager/bake/oom"
+  059e..05a4 op=71 invoke-static {v0, v1}, Lcom/whatsapp/infra/logging/Log;->e(Ljava/lang/String;Ljava/lang/Throwable;)V
+  05a4..05a8 op=38 if-eqz v9, +0x5
+  05a8..05ae op=6e invoke-virtual {v9}, Landroid/graphics/Bitmap;->recycle()V
+  05ae..05b2 op=38 if-eqz v7, +0x29
+  05b2..05b4 op=28 goto +0x8
+  05b4..05b8 op=08 move-object/from16 v10, v30
+  05b8..05bc op=38 if-eqz v9, +0x5
+  05bc..05c2 op=6e invoke-virtual {v9}, Landroid/graphics/Bitmap;->recycle()V
+  05c2..05c8 op=6e invoke-virtual {v7}, Ljava/io/File;->delete()Z
+  05c8..05ca op=11 return-object v10
+  05ca..05cc op=0d move-exception v0
+  05cc..05ce op=28 goto +0x3
+  05ce..05d0 op=0d move-exception v0
+  05d0..05d2 op=07 move-object v7, v10
+  05d2..05d4 op=07 move-object v10, v9
+  05d4..05d8 op=38 if-eqz v10, +0x5
+  05d8..05de op=6e invoke-virtual {v10}, Landroid/graphics/Bitmap;->recycle()V
+  05de..05e2 op=38 if-eqz v7, +0x5
+  05e2..05e8 op=6e invoke-virtual {v7}, Ljava/io/File;->delete()Z
+  05e8..05ea op=27 throw v0
+  05ea..05ee op=1a const-string v0, "CropBakeManager/bake/empty-rect"
+  05ee..05f4 op=71 invoke-static {v0}, Lcom/whatsapp/infra/logging/Log;->e(Ljava/lang/String;)V
+  05f4..05f6 op=11 return-object v10
+  05f6..05fa op=1a const-string v0, "CropBakeManager/bake/superseded-before-decode"
+  05fa..0600 op=71 invoke-static {v0}, Lcom/whatsapp/infra/logging/Log;->i(Ljava/lang/String;)V
+  0600..0602 op=11 return-object v10
+  # exception table: 22 try range(s)
+  # catch Ljava/lang/OutOfMemoryError; code_units 0057..007b -> 02ca
+  # catch Ljava/io/IOException; code_units 0057..007b -> 02b6
+  # catch <all> code_units 0057..007b -> 02b3
+  # catch <all> code_units 007b..007f -> 02ac
+  # catch Ljava/lang/OutOfMemoryError; code_units 007f..0084 -> 02ca
+  # catch Ljava/io/IOException; code_units 007f..0084 -> 02b6
+  # catch <all> code_units 007f..0084 -> 02b3
+  # catch Ljava/lang/OutOfMemoryError; code_units 0084..00cb -> 02a9
+  # catch Ljava/io/IOException; code_units 0084..00cb -> 02a6
+  # catch <all> code_units 0084..00cb -> 02a3
+  # catch Ljava/lang/OutOfMemoryError; code_units 00cb..00e5 -> 02a0
+  # catch Ljava/io/IOException; code_units 00cb..00e5 -> 029d
+  # catch <all> code_units 00cb..00e5 -> 02e7
+  # catch Ljava/lang/OutOfMemoryError; code_units 00e5..013f -> 029b
+  # catch Ljava/io/IOException; code_units 00e5..013f -> 0299
+  # catch <all> code_units 00e5..013f -> 02e5
+  # catch Ljava/io/IOException; code_units 013f..0159 -> 017e
+  # catch <all> code_units 013f..0159 -> 017b
+  # catch Ljava/io/IOException; code_units 0159..015e -> 0177
+  # catch <all> code_units 0159..015e -> 0240
+  # catch Ljava/lang/OutOfMemoryError; code_units 015e..0177 -> 029b
+  # catch Ljava/io/IOException; code_units 015e..0177 -> 0299
+  # catch <all> code_units 015e..0177 -> 02e5
+  # catch <all> code_units 0180..01a3 -> 0240
+  # catch Ljava/lang/OutOfMemoryError; code_units 01a3..01d3 -> 029b
+  # catch Ljava/io/IOException; code_units 01a3..01d3 -> 0299
+  # catch <all> code_units 01a3..01d3 -> 02e5
+  # catch Ljava/io/IOException; code_units 01d3..01eb -> 01eb
+  # catch Ljava/lang/OutOfMemoryError; code_units 01d3..01eb -> 029b
+  # catch Ljava/io/IOException; code_units 01d3..01eb -> 0299
+  # catch <all> code_units 01d3..01eb -> 02e5
+  # catch Ljava/lang/OutOfMemoryError; code_units 01eb..0240 -> 029b
+  # catch Ljava/io/IOException; code_units 01eb..0240 -> 0299
+  # catch <all> code_units 01eb..0240 -> 02e5
+  # catch Ljava/lang/OutOfMemoryError; code_units 0242..0258 -> 029b
+  # catch Ljava/io/IOException; code_units 0242..0258 -> 0299
+  # catch <all> code_units 0242..0258 -> 02e5
+  # catch <all> code_units 0258..0284 -> 0290
+  # catch Ljava/lang/OutOfMemoryError; code_units 0284..0286 -> 029b
+  # catch Ljava/io/IOException; code_units 0284..0286 -> 0299
+  # catch <all> code_units 0284..0286 -> 02e5
+  # catch <all> code_units 0286..028e -> 0290
+  # catch Ljava/lang/OutOfMemoryError; code_units 028e..0299 -> 029b
+  # catch Ljava/io/IOException; code_units 028e..0299 -> 0299
+  # catch <all> code_units 028e..0299 -> 02e5
+  # catch <all> code_units 02ad..02ae -> 02ae
+  # catch Ljava/lang/OutOfMemoryError; code_units 02ae..02b3 -> 02ca
+  # catch Ljava/io/IOException; code_units 02ae..02b3 -> 02b6
+  # catch <all> code_units 02ae..02b3 -> 02b3
+  # catch <all> code_units 02b9..02c4 -> 02e5
+  # catch <all> code_units 02cd..02d4 -> 02e5
+.end method
