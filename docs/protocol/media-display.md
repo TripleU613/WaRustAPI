@@ -752,3 +752,37 @@ queuing deletion. Tests cover active cadence, reattachment, an absent
 recorder, a dead observer and explicit deletion with a fake player.
 **Unknown** on device are actual worker interruption, observer races and
 host file cleanup. Duplicate attach and detach suppression is a Rust guard.
+
+## Voice duration text
+
+**Confirmed** in [Android 2.26.43.72](apk/2.26.43.72-voice-duration/).
+8zA.setRemainingSeconds passes seconds through 8t2.A18 and 6qC.A07 to
+A0M with no custom pattern and colon replacement disabled. A0M uses
+0xdd when hours are positive and 0xde otherwise. Doubled h, m or s pads
+to two digits. A negative value skips both divisions. The reminder audio
+renderer uses this same English path after its existing visibility checks.
+
+8zA.setSeekbarContentDescription uses 6qC.A0C for nonnegative milliseconds.
+2LB.A06 truncates the remainder to seconds. A02 selects quantity IDs
+0x117, 0x11c and 0x122 for hours, minutes and seconds. A0C includes zero
+lower units. It combines hours and minutes with 0xf3 then seconds with
+0xee, or minutes and seconds with 0xf4. The resulting phrase fills
+0x7f125273. 0Fc.A0I/A0L/A0T access the locale resources through 0Pj.
+0Pq.A00/A01 read string slices and fall back to variant zero for missing
+quantity forms.
+
+**Observed offline** in assets/cldr_strings.pack (SHA-256
+`e731f6ad7a19bdd5fe9a8a94a87c612ef8240bb54615976779f811563d768c9b`).
+The 11-byte header supplies a little-endian row count and index offset,
+encoding byte zero and string pool offset. Each directory entry has a
+seven-byte tag and relative offset. Locale rows have two 16-bit counts,
+eight-byte string records and groups of seven-byte plural variants.
+English clock records at 32889 and 32897 resolve to h:mm:ss and m:ss.
+English quantity records begin at 33291, 33355 and 33443. SDK 35.0.0
+aapt2 dump resources resolves the surrounding English phrase.
+
+**Inferred** caller-selected fallback order. An offline reader check
+loaded all 268 tags over English plus a base-language row where present.
+This checks record decoding only. Host digits, integer plural selection
+and the outer Android string are explicit inputs. **Unknown** are device
+locale negotiation, runtime language changes and speech output.

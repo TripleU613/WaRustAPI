@@ -3,6 +3,7 @@
 pub mod cadence;
 pub mod composer;
 pub mod controls;
+pub mod duration;
 pub mod level;
 pub mod missing;
 pub mod recording;

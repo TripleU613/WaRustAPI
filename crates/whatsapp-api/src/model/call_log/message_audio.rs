@@ -135,20 +135,8 @@ impl<'a> ReminderRenderInputs<'a> {
         if seconds == 0 || (!audio && seconds < 0) {
             return None;
         }
-        // 6qC.A07 passes false for colon substitution. A0M chooses CLDR
-        // keys 0xdd and 0xde. Negative inputs skip both division branches.
-        let value = if seconds >= 3600 {
-            format!(
-                "{}:{:02}:{:02}",
-                seconds / 3600,
-                seconds / 60 % 60,
-                seconds % 60
-            )
-        } else if seconds >= 60 {
-            format!("{}:{:02}", seconds / 60, seconds % 60)
-        } else {
-            format!("0:{seconds:02}")
-        };
+        // 6qC.A07 shares the timer formatter with 8zA.setRemainingSeconds.
+        let value = super::super::voice_segments::duration::Durations::english().clock(seconds);
         Some(Cow::Owned(value))
     }
 }
