@@ -1,0 +1,89 @@
+{
+  "apk_sha256": "887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e",
+  "include_exception_tables": true,
+  "include_register_flow": true,
+  "include_method_signatures": true,
+  "targets": {
+    "paintQ5wCQu": {
+      "rust_files": [
+        "crates/whatsapp-api/src/store/sticker_pack/was_paint.rs"
+      ],
+      "anchors": [],
+      "method": "CQu",
+      "class": "LX/Q5w;",
+      "method_shorty": "LLF"
+    },
+    "paintPfAA00": {
+      "rust_files": [
+        "crates/whatsapp-api/src/store/sticker_pack/was_paint.rs"
+      ],
+      "anchors": [],
+      "method": "A00",
+      "class": "LX/PfA;",
+      "method_shorty": "FF"
+    },
+    "paintPfAA01": {
+      "rust_files": [
+        "crates/whatsapp-api/src/store/sticker_pack/was_paint.rs"
+      ],
+      "anchors": [],
+      "method": "A01",
+      "class": "LX/PfA;",
+      "method_shorty": "FF"
+    },
+    "paintPfAA02": {
+      "rust_files": [
+        "crates/whatsapp-api/src/store/sticker_pack/was_paint.rs"
+      ],
+      "anchors": [],
+      "method": "A02",
+      "class": "LX/PfA;",
+      "method_shorty": "IFII"
+    },
+    "paintNq4A0B": {
+      "rust_files": [
+        "crates/whatsapp-api/src/store/sticker_pack/was_paint.rs"
+      ],
+      "anchors": [],
+      "method": "A0B",
+      "class": "LX/Nq4;",
+      "method_shorty": "ILF"
+    },
+    "paintNpyAOg": {
+      "rust_files": [
+        "crates/whatsapp-api/src/store/sticker_pack/was_paint.rs"
+      ],
+      "anchors": [],
+      "method": "AOg",
+      "class": "LX/Npy;",
+      "method_shorty": "VLLI"
+    },
+    "paintQ5XAOg": {
+      "rust_files": [
+        "crates/whatsapp-api/src/store/sticker_pack/was_paint.rs"
+      ],
+      "anchors": [],
+      "method": "AOg",
+      "class": "LX/Q5X;",
+      "method_shorty": "VLLI"
+    },
+    "paintQ5YAOg": {
+      "rust_files": [
+        "crates/whatsapp-api/src/store/sticker_pack/was_paint.rs"
+      ],
+      "anchors": [],
+      "method": "AOg",
+      "class": "LX/Q5Y;",
+      "method_shorty": "VLLI"
+    },
+    "paintQ5vCQu": {
+      "rust_files": [
+        "crates/whatsapp-api/src/store/sticker_pack/was_paint.rs"
+      ],
+      "anchors": [],
+      "method": "CQu",
+      "class": "LX/Q5v;",
+      "method_shorty": "LLF"
+    }
+  }
+}

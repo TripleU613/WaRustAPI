@@ -154,6 +154,9 @@ impl TrayClock<'_> {
                 &mut self.repeat_budget,
             )?;
         }
+        for layer in layers.iter_mut() {
+            super::was_paint::freeze(&mut layer.shapes, frame, self.origin + self.span)?;
+        }
         super::was_motion::freeze(layers, raw, frame, self.origin, self.span)?;
         super::was_remap::freeze(layers, frame, self.origin + self.span);
         super::was_skew::expand(layers, frame, self.origin + self.span)?;
@@ -744,6 +747,47 @@ mod tests {
         child["ks"]["p"] = serde_json::json!({"k":[64,32]});
         child["ks"]["r"]["k"] = 90.into();
         assert!(render(&root.to_string()).unwrap() == rotated);
+    }
+
+    #[test]
+    fn solid_paints_blend_in_linear_light() {
+        let mut root: Value = serde_json::from_str(VECTOR).unwrap();
+        for (kind, x) in [("fl", 32), ("st", 16)] {
+            root["layers"][0]["shapes"][1] = serde_json::json!({"ty":kind,"w":{"k":12},"o":{"k":100},
+                "c":{"a":1,"k":[{"t":2,"s":[0,0,0,1],"e":[1,1,1,1]},{"t":12,"s":[1,1,1,1]}]}});
+            let pixels = image::load_from_memory(&render(&root.to_string()).unwrap())
+                .unwrap()
+                .to_rgba8();
+            assert_eq!(pixels.get_pixel(x, 32).0, [188, 188, 188, 255], "{kind}");
+        }
+    }
+
+    #[test]
+    fn gradient_midpoint_uses_linear_light_and_trailing_time_marker() {
+        let mut root: Value = serde_json::from_str(VECTOR).unwrap();
+        for (kind, x) in [("gf", 32), ("gs", 16)] {
+            root["layers"][0]["shapes"][1] = serde_json::json!({"ty":kind,"t":1,"w":{"k":12},"s":{"k":[32,32]},"e":{"k":[96,32]},"o":{"k":100},
+                "g":{"p":2,"k":{"a":1,"k":[{"t":2,"s":[0,0,0,0,1,0,0,0],"e":[0,1,1,1,1,1,1,1]},{"t":12}]}}});
+            let pixels = image::load_from_memory(&render(&root.to_string()).unwrap())
+                .unwrap()
+                .to_rgba8();
+            assert_eq!(pixels.get_pixel(x, 32).0, [188, 188, 188, 255], "{kind}");
+        }
+    }
+
+    #[test]
+    fn solid_paint_uses_opacity_and_accepts_byte_channels() {
+        let mut root: Value = serde_json::from_str(VECTOR).unwrap();
+        for c in [
+            serde_json::json!([1, 0.5, 0, 0]),
+            serde_json::json!([255, 127, 0, 0]),
+        ] {
+            root["layers"][0]["shapes"][1]["c"]["k"] = c;
+            let pixels = image::load_from_memory(&render(&root.to_string()).unwrap())
+                .unwrap()
+                .to_rgba8();
+            assert_eq!(pixels.get_pixel(32, 32).0, [255, 127, 0, 255]);
+        }
     }
 
     fn nested() -> Value {

@@ -1,0 +1,90 @@
+# APK-derived structural disassembly: LX/PfA;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A02(IFII) flags=0x9 registers=12
+  # full signature: LX/PfA;->A02(FII)I
+  0000..0004 op=33 if-ne v10, v11, +0x3
+  0004..0006 op=0f return v10
+  0006..000a op=e1 shr-int/lit8 v0, v10, #0x18
+  000a..000e op=d5 and-int/lit16 v0, v0, #0xff
+  000e..0010 op=82 int-to-float v6, v0
+  0010..0014 op=15 const/high16 v8, #0x437f0000
+  0014..0016 op=c9 ?? v6, v8
+  0016..001a op=e1 shr-int/lit8 v0, v10, #0x10
+  001a..001e op=d5 and-int/lit16 v0, v0, #0xff
+  001e..0020 op=82 int-to-float v5, v0
+  0020..0022 op=c9 ?? v5, v8
+  0022..0026 op=e1 shr-int/lit8 v0, v10, #0x8
+  0026..002a op=d5 and-int/lit16 v0, v0, #0xff
+  002a..002c op=82 int-to-float v4, v0
+  002c..002e op=c9 ?? v4, v8
+  002e..0032 op=d5 and-int/lit16 v0, v10, #0xff
+  0032..0034 op=82 int-to-float v3, v0
+  0034..0036 op=c9 ?? v3, v8
+  0036..003a op=e1 shr-int/lit8 v0, v11, #0x18
+  003a..003e op=d5 and-int/lit16 v0, v0, #0xff
+  003e..0040 op=82 int-to-float v7, v0
+  0040..0042 op=c9 ?? v7, v8
+  0042..0046 op=e1 shr-int/lit8 v0, v11, #0x10
+  0046..004a op=d5 and-int/lit16 v0, v0, #0xff
+  004a..004c op=82 int-to-float v2, v0
+  004c..004e op=c9 ?? v2, v8
+  004e..0052 op=e1 shr-int/lit8 v0, v11, #0x8
+  0052..0056 op=d5 and-int/lit16 v0, v0, #0xff
+  0056..0058 op=82 int-to-float v1, v0
+  0058..005a op=c9 ?? v1, v8
+  005a..005e op=d5 and-int/lit16 v0, v11, #0xff
+  005e..0060 op=82 int-to-float v0, v0
+  0060..0062 op=c9 ?? v0, v8
+  0062..0068 op=71 invoke-static {v5}, LX/PfA;->A00(F)F
+  0068..006a op=0a move-result v5
+  006a..0070 op=71 invoke-static {v4}, LX/PfA;->A00(F)F
+  0070..0072 op=0a move-result v4
+  0072..0078 op=71 invoke-static {v3}, LX/PfA;->A00(F)F
+  0078..007a op=0a move-result v3
+  007a..0080 op=71 invoke-static {v2}, LX/PfA;->A00(F)F
+  0080..0082 op=0a move-result v2
+  0082..0088 op=71 invoke-static {v1}, LX/PfA;->A00(F)F
+  0088..008a op=0a move-result v1
+  008a..0090 op=71 invoke-static {v0}, LX/PfA;->A00(F)F
+  0090..0092 op=0a move-result v0
+  0092..0094 op=c7 ?? v7, v6
+  0094..0096 op=c8 mul-float/2addr v7, v9
+  0096..0098 op=c6 ?? v6, v7
+  0098..009a op=c7 ?? v2, v5
+  009a..009c op=c8 mul-float/2addr v2, v9
+  009c..009e op=c6 ?? v5, v2
+  009e..00a0 op=c7 ?? v1, v4
+  00a0..00a2 op=c8 mul-float/2addr v1, v9
+  00a2..00a4 op=c6 ?? v4, v1
+  00a4..00aa op=71 invoke-static {v0, v3, v9}, LX/IWS;->A01(FFF)F
+  00aa..00ac op=0a move-result v0
+  00ac..00ae op=c8 mul-float/2addr v6, v8
+  00ae..00b4 op=71 invoke-static {v5}, LX/PfA;->A01(F)F
+  00b4..00b6 op=0a move-result v1
+  00b6..00b8 op=c8 mul-float/2addr v1, v8
+  00b8..00be op=71 invoke-static {v4}, LX/PfA;->A01(F)F
+  00be..00c0 op=0a move-result v4
+  00c0..00c2 op=c8 mul-float/2addr v4, v8
+  00c2..00c8 op=71 invoke-static {v0}, LX/PfA;->A01(F)F
+  00c8..00ca op=0a move-result v3
+  00ca..00cc op=c8 mul-float/2addr v3, v8
+  00cc..00d2 op=71 invoke-static {v6}, Ljava/lang/Math;->round(F)I
+  00d2..00d4 op=0a move-result v0
+  00d4..00d8 op=e0 shl-int/lit8 v2, v0, #0x18
+  00d8..00de op=71 invoke-static {v1}, Ljava/lang/Math;->round(F)I
+  00de..00e0 op=0a move-result v0
+  00e0..00e4 op=e0 shl-int/lit8 v1, v0, #0x10
+  00e4..00e6 op=b6 or-int/2addr v1, v2
+  00e6..00ec op=71 invoke-static {v4}, Ljava/lang/Math;->round(F)I
+  00ec..00ee op=0a move-result v0
+  00ee..00f2 op=e0 shl-int/lit8 v0, v0, #0x8
+  00f2..00f4 op=b6 or-int/2addr v1, v0
+  00f4..00fa op=71 invoke-static {v3}, Ljava/lang/Math;->round(F)I
+  00fa..00fc op=0a move-result v0
+  00fc..00fe op=b6 or-int/2addr v1, v0
+  00fe..0100 op=0f return v1
+  # exception table: 0 try range(s)
+.end method

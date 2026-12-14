@@ -23,6 +23,8 @@ mod was_clip;
 #[cfg(feature = "sticker-render")]
 mod was_motion;
 #[cfg(feature = "sticker-render")]
+mod was_paint;
+#[cfg(feature = "sticker-render")]
 mod was_remap;
 #[cfg(feature = "sticker-render")]
 mod was_repeat;

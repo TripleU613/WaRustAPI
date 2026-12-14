@@ -1,0 +1,25 @@
+# APK-derived structural disassembly: LX/PfA;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A00(FF) flags=0x9 registers=4
+  # full signature: LX/PfA;->A00(F)F
+  0000..0006 op=14 const v0, #0x3d25aee6
+  0006..000a op=2e cmpg-float v0, v3, v0
+  000a..000e op=3c if-gtz v0, +0x7
+  000e..0014 op=14 const v0, #0x414eb852
+  0014..0016 op=c9 ?? v3, v0
+  0016..0018 op=0f return v3
+  0018..001e op=14 const v0, #0x3d6147ae
+  001e..0020 op=c6 ?? v3, v0
+  0020..0026 op=14 const v0, #0x3f870a3d
+  0026..0028 op=c9 ?? v3, v0
+  0028..002a op=89 float-to-double v2, v3
+  002a..0034 op=18 const-wide v0, #0x4003333340000000 (4612586738567610368)
+  0034..003a op=71 invoke-static {v2, v3, v0, v1}, Ljava/lang/Math;->pow(DD)D
+  003a..003c op=0b move-result-wide v0
+  003c..003e op=8c double-to-float v3, v0
+  003e..0040 op=0f return v3
+  # exception table: 0 try range(s)
+.end method

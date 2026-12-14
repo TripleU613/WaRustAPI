@@ -1,0 +1,119 @@
+{
+  "paintNpyAOg": {
+    "class": "LX/Npy;",
+    "file": "paintNpyAOg.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "AOg",
+    "method_shorty": "VLLI",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/store/sticker_pack/was_paint.rs"
+    ]
+  },
+  "paintNq4A0B": {
+    "class": "LX/Nq4;",
+    "file": "paintNq4A0B.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0B",
+    "method_shorty": "ILF",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/store/sticker_pack/was_paint.rs"
+    ]
+  },
+  "paintPfAA00": {
+    "class": "LX/PfA;",
+    "file": "paintPfAA00.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A00",
+    "method_shorty": "FF",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/store/sticker_pack/was_paint.rs"
+    ]
+  },
+  "paintPfAA01": {
+    "class": "LX/PfA;",
+    "file": "paintPfAA01.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A01",
+    "method_shorty": "FF",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/store/sticker_pack/was_paint.rs"
+    ]
+  },
+  "paintPfAA02": {
+    "class": "LX/PfA;",
+    "file": "paintPfAA02.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A02",
+    "method_shorty": "IFII",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/store/sticker_pack/was_paint.rs"
+    ]
+  },
+  "paintQ5XAOg": {
+    "class": "LX/Q5X;",
+    "file": "paintQ5XAOg.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "AOg",
+    "method_shorty": "VLLI",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/store/sticker_pack/was_paint.rs"
+    ]
+  },
+  "paintQ5YAOg": {
+    "class": "LX/Q5Y;",
+    "file": "paintQ5YAOg.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "AOg",
+    "method_shorty": "VLLI",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/store/sticker_pack/was_paint.rs"
+    ]
+  },
+  "paintQ5vCQu": {
+    "class": "LX/Q5v;",
+    "file": "paintQ5vCQu.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "CQu",
+    "method_shorty": "LLF",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/store/sticker_pack/was_paint.rs"
+    ]
+  },
+  "paintQ5wCQu": {
+    "class": "LX/Q5w;",
+    "file": "paintQ5wCQu.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "CQu",
+    "method_shorty": "LLF",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/store/sticker_pack/was_paint.rs"
+    ]
+  }
+}

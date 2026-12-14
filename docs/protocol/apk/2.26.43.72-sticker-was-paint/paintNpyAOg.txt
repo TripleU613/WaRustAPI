@@ -1,0 +1,26 @@
+# APK-derived structural disassembly: LX/Npy;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method AOg(VLLI) flags=0x1 registers=8
+  # full signature: LX/Npy;->AOg(Landroid/graphics/Canvas;Landroid/graphics/Matrix;I)V
+  0000..0004 op=55 iget-boolean v0, v4, LX/Npy;->A04:Z
+  0004..0008 op=39 if-nez v0, +0x21
+  0008..000c op=54 iget-object v3, v4, LX/Q5X;->A04:Landroid/graphics/Paint;
+  000c..0010 op=54 iget-object v2, v4, LX/Npy;->A01:LX/PjH;
+  0010..0014 op=1f check-cast v2, LX/Nq4;
+  0014..0018 op=54 iget-object v0, v2, LX/PjH;->A06:LX/RHZ;
+  0018..001e op=72 invoke-interface {v0}, LX/RHZ;->Aen()LX/Pnn;
+  001e..0020 op=0c move-result-object v1
+  0020..0026 op=6e invoke-virtual {v2}, LX/PjH;->A03()F
+  0026..0028 op=0a move-result v0
+  0028..002e op=6e invoke-virtual {v2, v1, v0}, LX/Nq4;->A0B(LX/Pnn;F)I
+  002e..0030 op=0a move-result v0
+  0030..0036 op=6e invoke-virtual {v3, v0}, Landroid/graphics/Paint;->setColor(I)V
+  0036..003a op=54 iget-object v0, v4, LX/Npy;->A00:LX/PjH;
+  003a..0040 op=71 invoke-static {v3, v0}, LX/NhE;->A11(Landroid/graphics/Paint;LX/PjH;)V
+  0040..0046 op=6f invoke-super {v4, v5, v6, v7}, LX/Q5X;->AOg(Landroid/graphics/Canvas;Landroid/graphics/Matrix;I)V
+  0046..0048 op=0e return-void
+  # exception table: 0 try range(s)
+.end method

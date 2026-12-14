@@ -1,5 +1,7 @@
 **Animated WAS timing (2026-12-14, offline).** [Scalar keyframes](docs/protocol/sticker-packs.md#animated-time-remapping) support holds, linear segments, cubic easing and incoming control correction on backwards paths. Expressions and unsupported curves retain the host fallback.
 
+**WAS paint (2026-12-14, offline).** [Animated colors](docs/protocol/sticker-packs.md#animated-vector-paint) interpolate solid fills, strokes and matching gradient stops in linear light.
+
 **WAS layer orientation (2026-12-14, offline).** [Automatic heading](docs/protocol/sticker-packs.md#automatic-layer-orientation) follows local motion on layers with ao equal to one, including nested frames.
 
 **WAS position axes (2026-12-14, offline).** [Independent position tracks](docs/protocol/sticker-packs.md#independent-position-axes) support separate keyframe timing and separate easing curves for X and Y.

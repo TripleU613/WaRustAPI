@@ -1,0 +1,55 @@
+# APK-derived structural disassembly: LX/Q5w;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method CQu(LLF) flags=0x1041 registers=17
+  # full signature: LX/Q5w;->CQu(LX/Qfp;F)Ljava/lang/Object;
+  0000..0006 op=6e invoke-virtual {v15}, LX/Qfp;->A0F()Ljava/lang/Integer;
+  0006..0008 op=0c move-result-object v1
+  0008..000c op=62 sget-object v0, LX/02X;->A00:Ljava/lang/Integer;
+  000c..000e op=12 const/4 v3, #0x0
+  000e..0012 op=33 if-ne v1, v0, +0x6
+  0012..0014 op=12 const/4 v3, #0x1
+  0014..001a op=6e invoke-virtual {v15}, LX/Qfp;->A0J()V
+  001a..0020 op=6e invoke-virtual {v15}, LX/Qfp;->A0B()D
+  0020..0022 op=0b move-result-wide v8
+  0022..0028 op=6e invoke-virtual {v15}, LX/Qfp;->A0B()D
+  0028..002a op=0b move-result-wide v6
+  002a..0030 op=6e invoke-virtual {v15}, LX/Qfp;->A0B()D
+  0030..0032 op=0b move-result-wide v4
+  0032..0038 op=6e invoke-virtual {v15}, LX/Qfp;->A0F()Ljava/lang/Integer;
+  0038..003a op=0c move-result-object v1
+  003a..003e op=62 sget-object v0, LX/02X;->A0u:Ljava/lang/Integer;
+  003e..0042 op=19 const-wide/high16 v12, #0x3ff0000000000000
+  0042..0046 op=33 if-ne v1, v0, +0x31
+  0046..004c op=6e invoke-virtual {v15}, LX/Qfp;->A0B()D
+  004c..004e op=0b move-result-wide v1
+  004e..0052 op=38 if-eqz v3, +0x5
+  0052..0058 op=6e invoke-virtual {v15}, LX/Qfp;->A0L()V
+  0058..005c op=30 cmpg-double v0, v8, v12
+  005c..0060 op=3c if-gtz v0, +0x17
+  0060..0064 op=30 cmpg-double v0, v6, v12
+  0064..0068 op=3c if-gtz v0, +0x13
+  0068..006c op=30 cmpg-double v0, v4, v12
+  006c..0070 op=3c if-gtz v0, +0xf
+  0070..007a op=18 const-wide v10, #0x406fe00000000000 (4643176031446892544)
+  007a..007c op=cd mul-double/2addr v8, v10
+  007c..007e op=cd mul-double/2addr v6, v10
+  007e..0080 op=cd mul-double/2addr v4, v10
+  0080..0084 op=30 cmpg-double v0, v1, v12
+  0084..0088 op=3c if-gtz v0, +0x3
+  0088..008a op=cd mul-double/2addr v1, v10
+  008a..008c op=8a double-to-int v3, v1
+  008c..008e op=8a double-to-int v2, v8
+  008e..0090 op=8a double-to-int v1, v6
+  0090..0092 op=8a double-to-int v0, v4
+  0092..0098 op=71 invoke-static {v3, v2, v1, v0}, Landroid/graphics/Color;->argb(IIII)I
+  0098..009a op=0a move-result v0
+  009a..00a0 op=71 invoke-static {v0}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+  00a0..00a2 op=0c move-result-object v0
+  00a2..00a4 op=11 return-object v0
+  00a4..00a8 op=19 const-wide/high16 v1, #0x3ff0000000000000
+  00a8..00aa op=28 goto -0x2d
+  # exception table: 0 try range(s)
+.end method
