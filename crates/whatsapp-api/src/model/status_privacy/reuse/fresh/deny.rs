@@ -82,17 +82,8 @@ impl Scan {
                 business += 1;
                 continue;
             }
-            // LX/0y2.A0X and LX/0Dn.A0d: direct membership always wins.
-            let excluded = if blocked_set.contains(&user) {
-                true
-            } else if pn_lookup && row.kind == Some(0) {
-                match row.phone.as_ref()? {
-                    Phone::Mapped(id) => blocked_set.contains(id),
-                    Phone::Fallback(value) => *value,
-                }
-            } else {
-                false
-            };
+            let excluded =
+                super::blocked(blocked_set, pn_lookup, user, row.kind, row.phone.as_ref())?;
             if !excluded {
                 return Some(Lookup::Found);
             }

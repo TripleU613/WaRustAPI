@@ -1,5 +1,7 @@
 **Animated WAS timing (2026-12-14, offline).** [Scalar keyframes](docs/protocol/sticker-packs.md#animated-time-remapping) support holds, linear segments, cubic easing and incoming control correction on backwards paths. Expressions and unsupported curves retain the host fallback.
 
+**Selected status contacts (2026-12-14, offline).** [Allow and custom list scans](docs/protocol/media-display.md#selected-contact-rows) derive results from ordered synthetic rows. Live resolution remains unverified.
+
 **Deny-list contact rows (2026-12-14, offline).** [Ordered scan](docs/protocol/media-display.md#deny-list-contact-rows) derives audience results from synthetic rows, aliases and supplied predicates. Live database results remain unverified.
 
 **Fresh status audience checks (2026-12-14, offline).** [Per-mode validation](docs/protocol/media-display.md#fresh-status-audience-validation) uses supplied lookup outcomes on cache misses. Live contacts remain unverified.

@@ -2,6 +2,28 @@
 
 /// Mode 2 contact filtering and exclusion checks.
 pub mod deny;
+/// Allow-list and custom-list observations.
+pub mod selected;
+
+// LX/0y2.A0X shared by LX/8dg.invoke cases 31 and 32.
+fn blocked(
+    set: &std::collections::BTreeSet<u32>,
+    pn: bool,
+    user: u32,
+    kind: Option<i32>,
+    phone: Option<&deny::Phone>,
+) -> Option<bool> {
+    if set.contains(&user) {
+        return Some(true);
+    }
+    if !pn || kind != Some(0) {
+        return Some(false);
+    }
+    Some(match phone? {
+        deny::Phone::Mapped(id) => set.contains(id),
+        deny::Phone::Fallback(value) => *value,
+    })
+}
 use super::super::composer::EmptyReason;
 use super::{Flag, Outcome, Probe, Projection, Unit, Validation};
 
@@ -9,6 +31,11 @@ use super::{Flag, Outcome, Probe, Projection, Unit, Validation};
 #[derive(Debug, serde::Deserialize)]
 #[serde(tag = "lookup", rename_all = "snake_case", deny_unknown_fields)]
 pub enum Lookup {
+    /// Mode 1 or 4, in original list order.
+    SelectedRows {
+        /// Supplied local contact observations.
+        rows: Vec<selected::Row>,
+    },
     /// Mode 2 ordered contacts after the database query.
     DenyRows {
         /// Normalized denial inputs and contact observations.
@@ -104,7 +131,10 @@ impl Probe {
         let mut values = Vec::with_capacity(units.len());
         for (unit, lookup) in units.iter().zip(lookups) {
             let value = if enabled {
-                if let (2, Some(Lookup::DenyRows { scan })) = (unit.mode, lookup) {
+                if let (1 | 4, Some(Lookup::SelectedRows { rows })) = (unit.mode, lookup) {
+                    let summary = selected::summarize(rows, unit, &self.initial)?;
+                    validate(unit, summary.as_ref())?
+                } else if let (2, Some(Lookup::DenyRows { scan })) = (unit.mode, lookup) {
                     let summary = scan.summarize(
                         &unit.selected,
                         &self.initial.blocked,

@@ -2192,3 +2192,32 @@ Use distinct alias sources. Supply type and user from the same contact.
 The preview leaves required missing business or phone checks unresolved.
 Actual identity mapping, business lookup and database query results remain
 **unknown**. The scan uses synthetic handles only.
+
+### Selected contact rows
+
+**Confirmed, Android 2.26.43.72** ([selected contacts](apk/2.26.43.72-status-privacy-selected/),
+[scanner](apk/2.26.43.72-status-privacy-fresh/),
+[blocking](apk/2.26.43.72-status-privacy-deny/)).
+LX/0y2.A02 records the original list size before calling A0O in order.
+A0O returns null for type 22, a failed UserJid cast or a missing contact.
+Those rows remain in the denominator. For a present contact, business
+and block checks at 00ec and 0106 precede the unsaved rejection at 012c.
+LX/8dg.invoke case 32 calls the same A0X as the deny path.
+A02 stops on the first returned pair.
+
+At 004a–008c, LX/0wj.A0M checks A02 presence. With A02 absent,
+LX/192.A01 returns LX/11T.A13. Only the 7da7 branch accepts that alternate
+predicate. The legacy branch requires A02 itself. The preview calls these
+states address_book, alternate and unsaved. These labels describe field
+tests. The origin of A13 and live lookup results remain **unknown**.
+
+**Offline example.** For a mode 1 or 4 unit with selected handle 3, use
+this fresh slot with 878b enabled and 3 outside the blocked set:
+
+    {"lookup":"selected_rows","rows":[{"id":3,"kind":1,"user":true,
+      "contact":"alternate","business":false}]}
+
+With 7da7 enabled this yields Valid. Otherwise the list has no eligible
+recipients. Row handles must match the selected set. Keep original order
+and duplicates. A missing contact observation leaves the result unresolved
+when needed. Use the explicit missing value for a known null lookup.
