@@ -10,6 +10,7 @@ use whatsapp_api::model::voice_segments::duration::{
         Translations,
         archive::{audit, inspect, unpack},
         defaults::Defaults,
+        format::{Argument, Symbols, render},
     },
 };
 
@@ -66,6 +67,46 @@ pub struct Choice<'a> {
     pub form: Option<&'a str>,
     pub count: Option<i32>,
     pub decimal: Option<&'a str>,
+    pub format_json: Option<&'a Path>,
+}
+
+#[derive(serde::Deserialize)]
+#[serde(deny_unknown_fields)]
+struct FormatInput {
+    arguments: Vec<serde_json::Value>,
+    zero_digit: Option<char>,
+    decimal_separator: Option<char>,
+}
+
+fn formatted(template: &str, path: &Path) -> Result<String, String> {
+    let mut bytes = Vec::new();
+    std::fs::File::open(path)
+        .map_err(|e| e.to_string())?
+        .take(1048577)
+        .read_to_end(&mut bytes)
+        .map_err(|e| e.to_string())?;
+    if bytes.len() > 1048576 {
+        return Err("format JSON exceeds 1 MiB".into());
+    }
+    let input: FormatInput = serde_json::from_slice(&bytes).map_err(|_| "invalid format JSON")?;
+    let args = input
+        .arguments
+        .iter()
+        .map(|v| match v {
+            serde_json::Value::String(s) => Some(Argument::Text(s)),
+            serde_json::Value::Number(n) if n.is_f64() => n.as_f64().map(Argument::Float),
+            serde_json::Value::Number(n) => n.as_i64().map(Argument::Integer),
+            serde_json::Value::Null => Some(Argument::Null),
+            _ => None,
+        })
+        .collect::<Option<Vec<_>>>()
+        .ok_or("unsupported format argument")?;
+    let symbols = Symbols {
+        zero: input.zero_digit.unwrap_or('0'),
+        decimal: input.decimal_separator.unwrap_or('.'),
+    };
+    render(template, &args, symbols)
+        .ok_or_else(|| "unsupported template, mismatched arguments or oversized result".into())
 }
 
 fn slot(q: Quantity) -> &'static str {
@@ -112,6 +153,7 @@ pub fn run(
         form,
         count,
         decimal,
+        format_json,
     } = choice;
     let count = count
         .map(Number::Integer)
@@ -246,8 +288,15 @@ pub fn run(
                 (_, Some(_)) => "compiled",
                 _ => "missing",
             };
+            let template = translated
+                .as_deref()
+                .or_else(|| compiled.as_ref().map(|c| c.text.as_str()));
             output["selection"] = serde_json::json!({"locale":tag,"night":night,"asset":selected.as_ref().map(Translations::asset),"source":source,
-            "qualifier":compiled.as_ref().filter(|_|translated.is_none()).map(|c|&c.qualifier),"text":translated.as_ref().or_else(||compiled.as_ref().map(|c|&c.text))});
+            "qualifier":compiled.as_ref().filter(|_|translated.is_none()).map(|c|&c.qualifier),"text":template});
+            if let Some(path) = format_json {
+                output["selection"]["rendered"] =
+                    formatted(template.ok_or("no selected template")?, path)?.into();
+            }
         }
         if let Some((n, q)) = count.zip(category) {
             match n {

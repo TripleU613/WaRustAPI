@@ -1,5 +1,7 @@
 **Animated WAS timing (2026-12-14, offline).** [Scalar keyframes](docs/protocol/sticker-packs.md#animated-time-remapping) support holds, linear segments, cubic easing and incoming control correction on backwards paths. Expressions and unsupported curves retain the host fallback.
 
+**Application template formatting (2026-12-14, offline).** [Single-pass rendering](docs/protocol/media-display.md#application-template-formatting) handles typed arguments and elapsed descriptions. Rust matched OpenJDK on 308,995 pack entries with synthetic values, including 63 shared rejections. Android runtime output remains unverified.
+
 **Decimal plural rules (2026-12-14, offline).** [Decimal selection](docs/protocol/media-display.md#application-decimal-counts) preserves visible fractional digits. All 151,632 comparisons matched the retained APK method. Android framework fallback and final formatting remain unverified.
 
 **Count-based template selection (2026-12-14, offline).** [Signed integer rules](docs/protocol/media-display.md#application-integer-counts) select a category per locale and support the full i32 range. All 309,816 bytecode comparisons matched. Decimal input remains open.

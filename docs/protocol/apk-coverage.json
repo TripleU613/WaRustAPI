@@ -417,7 +417,7 @@
     },
     "missing": [],
     "scope": "crates/whatsapp-api/src/**/*.rs excluding generated proto code",
-    "total": 407,
+    "total": 408,
     "uncited": [
       "crates/whatsapp-api/src/binary/mod.rs",
       "crates/whatsapp-api/src/capabilities.rs",
@@ -443,6 +443,7 @@
       "crates/whatsapp-api/src/model/voice_segments/duration/translations/archive/method42/offsets.rs",
       "crates/whatsapp-api/src/model/voice_segments/duration/translations/archive/method42/text.rs",
       "crates/whatsapp-api/src/model/voice_segments/duration/translations/defaults.rs",
+      "crates/whatsapp-api/src/model/voice_segments/duration/translations/format.rs",
       "crates/whatsapp-api/src/profile.rs",
       "crates/whatsapp-api/src/registration/consent.rs",
       "crates/whatsapp-api/src/registration/factory.rs",

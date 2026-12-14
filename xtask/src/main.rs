@@ -95,6 +95,9 @@ enum Cmd {
         /// Preserve visible fractional digits when picking a plural template.
         #[arg(long, requires = "locale", conflicts_with_all = ["category", "count"], allow_negative_numbers = true)]
         decimal: Option<String>,
+        /// Render the selected template using a local JSON argument file.
+        #[arg(long, requires = "locale")]
+        format_json: Option<PathBuf>,
         apk: PathBuf,
         #[arg(long, default_value = "0x7f125273")]
         id: String,
@@ -457,6 +460,7 @@ fn main() -> ExitCode {
             category,
             count,
             decimal,
+            format_json,
         } => translation_index::run(
             &apk,
             &id,
@@ -468,6 +472,7 @@ fn main() -> ExitCode {
                 form: category.as_deref(),
                 count,
                 decimal: decimal.as_deref(),
+                format_json: format_json.as_deref(),
             },
         ),
         Cmd::ApkFileIndex { apk } => apk_files::export(&apk),

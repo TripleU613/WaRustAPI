@@ -1245,3 +1245,36 @@ nonempty unsigned fraction fitting a Java long. Integer strings use
 also has framework and formatting paths. Using the pack category for
 compiled templates is an offline approximation. Runtime framework
 selection, larger operands and placeholder substitution remain open.
+
+## Application template formatting
+
+**Confirmed by static inspection.** Android 2.26.43.72
+[0Fc.A0S](apk/2.26.43.72-translation-quantities/quantity0FcA0S.txt)
+calls String.format with the selected locale, template and argument
+array at 00a4. The pack category and arguments are separate inputs.
+The voice paths [0Pj.A01](apk/2.26.43.72-voice-locale/locale0PjA01.txt)
+at 003a and [0Pj.A03](apk/2.26.43.72-voice-locale/locale0PjA03.txt)
+at 0058 also call the locale overload. A single pass prevents one
+argument's contents from being scanned for the next placeholder.
+
+**Observed offline.** Enumerated 308,995 ordinary and plural records
+containing a percent sign across all 62 reference packs. With synthetic
+text containing a positional marker and supplementary character,
+integer -1234 and floating value 9.95, the Rust output matched
+OpenJDK 27.0.1.1 String.format with Locale.US for 308,932 records.
+Both rejected 63 entries containing a percent sign followed by a comma.
+This comparison exercised the supplied arguments, not all possible values.
+Reading raw text remains available without formatting.
+
+Run `cargo run --locked -p xtask -- apk-translation-index WhatsApp.1.apk --decode-text --locale en-US --format-json args.json`
+with a local file containing `{"arguments":["2 minutes"]}`.
+The selected template remains in selection.text. The rendered value
+is in selection.rendered. For an integer try ID 0x7f100000, --count 123
+and `{"arguments":[123],"zero_digit":"٠","decimal_separator":"٫"}`.
+Number symbols are host inputs. The defaults are ASCII zero and period.
+
+**Inferred and unknown.** The renderer handles common string and integer
+fields, one-place fixed decimals, width in UTF-16 units, ordinary and
+indexed arguments, null and escaped percent signs. Unsupported conversions
+fail. Android locale symbols, floating-point extremes, device speech and
+the IllegalFormatException recovery at 0Fc.A0S 00ae remain unverified.

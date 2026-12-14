@@ -227,22 +227,25 @@ impl<'a> Durations<'a> {
         if ms < 0 {
             return None;
         }
+        use translations::format::{Argument::Text, Symbols, render};
         let unit = |i: usize, n: i32| {
             let forms = &self.units[i];
             let value = forms[(self.locale.quantity)(n) as usize].or(forms[0])?;
-            Some(value.replace("%1$s", &self.digits(n, false)))
+            render(value, &[Text(&self.digits(n, false))], Symbols::default())
         };
-        let join = |i: usize, a: &str, b: &str| self.joins[i].replace("%1$s", a).replace("%2$s", b);
+        let join = |i: usize, a: &str, b: &str| {
+            render(self.joins[i], &[Text(a), Text(b)], Symbols::default())
+        };
         let s = unit(0, ms / 1000 % 60)?;
         let text = if ms >= 3600000 {
-            let hm = join(1, &unit(2, ms / 3600000)?, &unit(1, ms / 60000 % 60)?);
-            join(2, &hm, &s)
+            let hm = join(1, &unit(2, ms / 3600000)?, &unit(1, ms / 60000 % 60)?)?;
+            join(2, &hm, &s)?
         } else if ms >= 60000 {
-            join(0, &unit(1, ms / 60000)?, &s)
+            join(0, &unit(1, ms / 60000)?, &s)?
         } else {
             s
         };
-        Some(self.locale.description.replace("%1$s", &text))
+        render(self.locale.description, &[Text(&text)], Symbols::default())
     }
 }
 
@@ -323,6 +326,18 @@ mod tests {
         }
         assert_eq!(d.clock(-1), "0:-1");
         assert_eq!(d.countdown(&Event::Limit), None);
+    }
+
+    #[test]
+    fn spoken_arguments_are_not_reinterpreted() {
+        let mut d = Durations::english();
+        d.locale.description = "[%s]";
+        d.units[1][Quantity::Other as usize] = Some("%s %%2$s");
+        d.joins[0] = "%2$s, %1$s";
+        assert_eq!(
+            d.description(Effect::Describe(122_000)).as_deref(),
+            Some("[2 seconds, 2 %2$s]")
+        );
     }
 
     #[test]
