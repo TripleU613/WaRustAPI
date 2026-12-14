@@ -1,0 +1,33 @@
+# APK-derived structural disassembly: Lcom/whatsapp/expressions/ui/app/tray/expression/stickers/StickerExpressionsFragment;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A0A(VLI) flags=0x19 registers=6
+  # full signature: Lcom/whatsapp/expressions/ui/app/tray/expression/stickers/StickerExpressionsFragment;->A0A(Lcom/whatsapp/expressions/ui/app/tray/expression/stickers/StickerExpressionsFragment;I)V
+  0000..0004 op=54 iget-object v0, v4, Lcom/whatsapp/expressions/ui/app/tray/expression/stickers/StickerExpressionsFragment;->A0F:LX/15i;
+  0004..0008 op=38 if-eqz v0, +0x1d
+  0008..000e op=6e invoke-virtual {v0}, LX/15i;->A02()Landroid/view/View;
+  000e..0010 op=0c move-result-object v3
+  0010..0014 op=1f check-cast v3, Landroidx/appcompat/widget/Toolbar;
+  0014..0018 op=38 if-eqz v3, +0x15
+  0018..001c op=39 if-nez v5, +0x14
+  001c..0022 op=6e invoke-virtual {v4}, Landroidx/fragment/app/Fragment;->A18()Landroid/content/Context;
+  0022..0024 op=0c move-result-object v1
+  0024..0026 op=12 const/4 v0, #0x0
+  0026..002a op=38 if-eqz v1, +0x9
+  002a..0030 op=14 const v0, #0x7f1257b9
+  0030..0036 op=6e invoke-virtual {v1, v0}, Landroid/content/Context;->getString(I)Ljava/lang/String;
+  0036..0038 op=0c move-result-object v0
+  0038..003e op=6e invoke-virtual {v3, v0}, Landroidx/appcompat/widget/Toolbar;->setTitle(Ljava/lang/CharSequence;)V
+  003e..0040 op=0e return-void
+  0040..0046 op=71 invoke-static {v4}, LX/2LC;->A0D(Landroidx/fragment/app/Fragment;)Landroid/content/res/Resources;
+  0046..0048 op=0c move-result-object v2
+  0048..004e op=14 const v1, #0x7f1001cd
+  004e..0054 op=71 invoke-static {v5}, LX/2LE;->A1Z(I)[Ljava/lang/Object;
+  0054..0056 op=0c move-result-object v0
+  0056..005c op=6e invoke-virtual {v2, v1, v5, v0}, Landroid/content/res/Resources;->getQuantityString(II[Ljava/lang/Object;)Ljava/lang/String;
+  005c..005e op=0c move-result-object v0
+  005e..0060 op=28 goto -0x13
+  # exception table: 0 try range(s)
+.end method

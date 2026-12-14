@@ -3274,6 +3274,48 @@
       "description": "Resolve the adapter section value."
     },
     {
+      "symbol": "whatsapp_api::model::sticker_pack::PickerRow",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Sticker row in adapter order."
+    },
+    {
+      "symbol": "whatsapp_api::model::sticker_pack::PickerSelection",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Ordered row identifiers and original selection count."
+    },
+    {
+      "symbol": "whatsapp_api::model::sticker_pack::PickerTitle",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Toolbar title request."
+    },
+    {
+      "symbol": "whatsapp_api::model::sticker_pack::PickerTitle::resource",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Resolve the Android title resource."
+    },
+    {
+      "symbol": "whatsapp_api::model::sticker_pack::PickerSelection::title",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Choose prompt, clear or quantity."
+    },
+    {
+      "symbol": "whatsapp_api::model::sticker_pack::StickerPicker::selection",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Project selected stickers onto current rows."
+    },
+    {
       "symbol": "whatsapp_api::model::sticker_pack::PickerCell",
       "x-cli": null,
       "x-transport": ["library"],

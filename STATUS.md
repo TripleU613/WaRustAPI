@@ -1,3 +1,5 @@
+**Sticker selection summary (2026-12-13, offline).** [Picker callbacks](docs/protocol/sticker-packs.md#picker-selection-summary) retain ordered unique row IDs and the independent toolbar count. Device rendering remains unverified.
+
 **Sticker picker (2026-12-13, offline).** [Section selection and playback](docs/protocol/sticker-packs.md#sticker-picker-selection) cover adapter mode changes, duplicate stickers and recycled holders. Handset interaction remains unverified.
 
 **Shared sticker tray (2026-12-13, offline).** [Animation scheduling and draw bounds](docs/protocol/sticker-packs.md#shared-sticker-tray) cover holder replacement, one pending redraw per tray and current versus fallback frame placement. Device rendering and decoder timing remain unverified.

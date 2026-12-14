@@ -428,3 +428,25 @@ state. PickerCell models frame rebinding with an available tray.
 
 **Unknown.** Handset timing and rendered selection feedback remain unverified.
 The alternate CJA callback branch, fragment lifecycle and menu actions remain outside this model.
+
+### Picker selection summary
+
+**Confirmed in Android 2.26.43.72.** After a toggle, [Af1.CJA](apk/2.26.43.72-sticker-picker-selection/previewAf1CJA.txt)
+reads the map size at 00a0, then filters the adapter list to [9EN rows](apk/2.26.43.72-sticker-picker-count/preview9ENinit.txt).
+At 0152 it looks up each A01 sticker and compares the saved value with
+9eB.A00 for that row. At 018a it creates a [LinkedHashSet](apk/2.26.43.72-sticker-picker-count/preview2L6A1G.txt)
+and adds matching A02 strings in list order. At 01c2 it stores the result in
+2Wd.A06. The callback passes the original map count to
+[StickerExpressionsFragment.A0A](apk/2.26.43.72-sticker-picker-count/previewPickerA0A.txt).
+Zero uses 0x7f1257b9 or a null title without context. Positive counts select
+0x7f1001cd with the same integer as [format argument](apk/2.26.43.72-sticker-picker-count/preview2LEA1Z.txt).
+[A09](apk/2.26.43.72-sticker-picker-count/previewPickerA09.txt) also requests
+the zero title when its toolbar is already inflated.
+
+**Inferred mapping.** StickerPicker.selection accepts the host's ordered sticker
+rows after a toggle. A membership set plus ordered vector reproduces first-match
+ordering. Filtering can leave a positive toolbar count with no visible IDs.
+The host applies title requests when the toolbar exists.
+
+**Unknown.** Localized rendering, asynchronous A09 effects and refresh timing
+on a handset remain unverified.

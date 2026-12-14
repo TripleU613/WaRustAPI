@@ -1,0 +1,67 @@
+{
+  "preview2L6A1G": {
+    "class": "LX/2L6;",
+    "file": "preview2L6A1G.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A1G",
+    "method_shorty": "L",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/sticker_pack/picker.rs"
+    ]
+  },
+  "preview2LEA1Z": {
+    "class": "LX/2LE;",
+    "file": "preview2LEA1Z.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A1Z",
+    "method_shorty": "LI",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/sticker_pack/picker.rs"
+    ]
+  },
+  "preview9ENinit": {
+    "class": "LX/9EN;",
+    "file": "preview9ENinit.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "<init>",
+    "method_shorty": "VLLLZZ",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/sticker_pack/picker.rs"
+    ]
+  },
+  "previewPickerA09": {
+    "class": "Lcom/whatsapp/expressions/ui/app/tray/expression/stickers/StickerExpressionsFragment;",
+    "file": "previewPickerA09.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A09",
+    "method_shorty": "VL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/sticker_pack/picker.rs"
+    ]
+  },
+  "previewPickerA0A": {
+    "class": "Lcom/whatsapp/expressions/ui/app/tray/expression/stickers/StickerExpressionsFragment;",
+    "file": "previewPickerA0A.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0A",
+    "method_shorty": "VLI",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/sticker_pack/picker.rs"
+    ]
+  }
+}

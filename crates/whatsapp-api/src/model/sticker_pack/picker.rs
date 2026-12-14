@@ -123,6 +123,92 @@ impl StickerPicker {
         }
     }
 }
+/// One 9EN sticker row in current adapter order. Skip non-sticker rows.
+#[derive(Clone, Copy)]
+pub struct PickerRow<'a> {
+    /// Local A01 identity shared with StickerPicker::toggle.
+    pub key: usize,
+    /// Descriptor from A00.
+    pub section: PickerSection<'a>,
+    /// A02 string retained by the tray view model.
+    pub id: &'a str,
+}
+impl std::fmt::Debug for PickerRow<'_> {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.debug_struct("PickerRow").finish_non_exhaustive()
+    }
+}
+
+/// StickerExpressionsFragment.A0A resource request for an attached toolbar.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum PickerTitle {
+    /// Zero selections, with an attached context.
+    Prompt,
+    /// Zero selections, missing fragment context clears the title.
+    Clear,
+    /// The same count selects the plural and fills its sole argument.
+    Quantity(usize),
+}
+impl PickerTitle {
+    /// Android 2.26.43.72 A0A at 002a and 0048.
+    pub fn resource(self) -> Option<u32> {
+        match self {
+            Self::Clear => None,
+            Self::Prompt => Some(0x7f12_57b9),
+            Self::Quantity(_) => Some(0x7f10_01cd),
+        }
+    }
+}
+
+/// Af1.CJA fragment callback result. The toolbar count may differ from the
+/// number of visible identifiers when rows are filtered or duplicated.
+#[derive(PartialEq, Eq)]
+pub struct PickerSelection<'a> {
+    /// First occurrence of each matching row string in adapter order.
+    pub ids: Vec<&'a str>,
+    /// Size of A0L before projection.
+    pub count: usize,
+}
+impl std::fmt::Debug for PickerSelection<'_> {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.debug_struct("PickerSelection")
+            .field("count", &self.count)
+            .field("visible", &self.ids.len())
+            .finish()
+    }
+}
+impl PickerSelection<'_> {
+    /// Resolve the title when a toolbar exists. The plural branch requires
+    /// resources and does not use the nullable prompt context.
+    pub fn title(&self, has_context: bool) -> PickerTitle {
+        match self.count {
+            0 if has_context => PickerTitle::Prompt,
+            0 => PickerTitle::Clear,
+            n => PickerTitle::Quantity(n),
+        }
+    }
+}
+impl StickerPicker {
+    /// Project the current map over the attached grid for the fragment callback.
+    /// The fallback is 91b.A06. Iterating rows preserves 2L6.A1G insertion order.
+    pub fn selection<'a>(
+        &self,
+        rows: impl IntoIterator<Item = PickerRow<'a>>,
+        fallback: i32,
+    ) -> PickerSelection<'a> {
+        let mut seen = std::collections::HashSet::new();
+        let ids = rows
+            .into_iter()
+            .filter(|r| self.cell(r.key, r.section.code(fallback)).selected && seen.insert(r.id))
+            .map(|r| r.id)
+            .collect();
+        PickerSelection {
+            ids,
+            count: self.selections.len(),
+        }
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -208,5 +294,53 @@ mod tests {
             (Some(b), PlaybackChange::Keep)
         );
         assert_eq!(tray.unbind(1), None);
+    }
+    #[test]
+    fn projection_filters_before_deduplication_and_keeps_adapter_order() {
+        let mut p = StickerPicker::default();
+        for (key, code) in [(1, 3), (2, 4), (3, 77), (4, 18)] {
+            p.toggle(key, code);
+        }
+        let rows = [
+            PickerRow {
+                key: 1,
+                section: PickerSection::Named("starred"),
+                id: "private-a",
+            },
+            PickerRow {
+                key: 3,
+                section: PickerSection::Other,
+                id: "private-b",
+            },
+            PickerRow {
+                key: 1,
+                section: PickerSection::Named("recent"),
+                id: "private-a",
+            },
+            PickerRow {
+                key: 2,
+                section: PickerSection::Named("starred"),
+                id: "private-b",
+            },
+        ];
+        let snapshot = p.selection(rows, 77);
+        assert_eq!(snapshot.ids, ["private-b", "private-a"]);
+        assert_eq!(snapshot.title(true), PickerTitle::Quantity(4));
+        assert_eq!(snapshot.title(true).resource(), Some(0x7f10_01cd));
+        assert_eq!(p.selection(rows, 78).ids, ["private-a", "private-b"]);
+        assert!(!format!("{rows:?}{snapshot:?}").contains("private-"));
+    }
+    #[test]
+    fn filtered_grid_and_empty_map_have_different_titles() {
+        let mut p = StickerPicker::default();
+        p.toggle(6, 3);
+        let hidden = p.selection([], 0);
+        assert!(hidden.ids.is_empty());
+        assert_eq!(hidden.title(true), PickerTitle::Quantity(1));
+        p.toggle(6, 4);
+        let empty = p.selection([], 0);
+        assert_eq!(empty.title(true).resource(), Some(0x7f12_57b9));
+        assert_eq!(empty.title(false), PickerTitle::Clear);
+        assert_eq!(empty.title(false).resource(), None);
     }
 }
