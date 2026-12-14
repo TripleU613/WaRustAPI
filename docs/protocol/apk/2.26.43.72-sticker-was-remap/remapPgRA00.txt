@@ -1,0 +1,61 @@
+# APK-derived structural disassembly: LX/PgR;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A00(LLL) flags=0x9 registers=7
+  # full signature: LX/PgR;->A00(Landroid/graphics/PointF;Landroid/graphics/PointF;)Landroid/view/animation/BaseInterpolator;
+  0000..0004 op=52 iget v2, v5, Landroid/graphics/PointF;->x:F
+  0004..0008 op=15 const/high16 v4, #0x3f800000
+  0008..000c op=15 const/high16 v1, #0xbf800000
+  000c..0010 op=62 sget-object v0, LX/Pfk;->A00:Landroid/graphics/PointF;
+  0010..0016 op=71 invoke-static {v4, v2, v1}, LX/NhC;->A00(FFF)F
+  0016..0018 op=0a move-result v0
+  0018..001c op=59 iput v0, v5, Landroid/graphics/PointF;->x:F
+  001c..0020 op=52 iget v2, v5, Landroid/graphics/PointF;->y:F
+  0020..0024 op=15 const/high16 v1, #0xc2c80000
+  0024..0028 op=15 const/high16 v0, #0x42c80000
+  0028..002e op=71 invoke-static {v0, v2, v1}, LX/NhC;->A00(FFF)F
+  002e..0030 op=0a move-result v0
+  0030..0034 op=59 iput v0, v5, Landroid/graphics/PointF;->y:F
+  0034..0038 op=52 iget v1, v6, Landroid/graphics/PointF;->x:F
+  0038..003c op=15 const/high16 v0, #0xbf800000
+  003c..0042 op=71 invoke-static {v4, v1, v0}, LX/NhC;->A00(FFF)F
+  0042..0044 op=0a move-result v3
+  0044..0048 op=59 iput v3, v6, Landroid/graphics/PointF;->x:F
+  0048..004c op=52 iget v2, v6, Landroid/graphics/PointF;->y:F
+  004c..0050 op=15 const/high16 v1, #0xc2c80000
+  0050..0054 op=15 const/high16 v0, #0x42c80000
+  0054..005a op=71 invoke-static {v0, v2, v1}, LX/NhC;->A00(FFF)F
+  005a..005c op=0a move-result v2
+  005c..0060 op=59 iput v2, v6, Landroid/graphics/PointF;->y:F
+  0060..0064 op=52 iget v1, v5, Landroid/graphics/PointF;->x:F
+  0064..0068 op=52 iget v0, v5, Landroid/graphics/PointF;->y:F
+  0068..006e op=71 invoke-static {v1, v0, v3, v2}, LX/1GA;->A00(FFFF)Landroid/view/animation/PathInterpolator;
+  006e..0070 op=0c move-result-object v0
+  0070..0072 op=11 return-object v0
+  0072..0074 op=0d move-exception v0
+  0074..0078 op=1a const-string v1, "The Path cannot loop back on itself."
+  0078..007e op=6e invoke-virtual {v0}, Ljava/lang/Throwable;->getMessage()Ljava/lang/String;
+  007e..0080 op=0c move-result-object v0
+  0080..0086 op=6e invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+  0086..0088 op=0a move-result v0
+  0088..008c op=38 if-eqz v0, +0x18
+  008c..0090 op=52 iget v0, v5, Landroid/graphics/PointF;->x:F
+  0090..0096 op=71 invoke-static {v0, v4}, Ljava/lang/Math;->min(FF)F
+  0096..0098 op=0a move-result v3
+  0098..009c op=52 iget v2, v5, Landroid/graphics/PointF;->y:F
+  009c..00a0 op=52 iget v1, v6, Landroid/graphics/PointF;->x:F
+  00a0..00a2 op=12 const/4 v0, #0x0
+  00a2..00a8 op=71 invoke-static {v1, v0}, Ljava/lang/Math;->max(FF)F
+  00a8..00aa op=0a move-result v1
+  00aa..00ae op=52 iget v0, v6, Landroid/graphics/PointF;->y:F
+  00ae..00b4 op=71 invoke-static {v3, v2, v1, v0}, LX/1GA;->A00(FFFF)Landroid/view/animation/PathInterpolator;
+  00b4..00b6 op=0c move-result-object v0
+  00b6..00b8 op=11 return-object v0
+  00b8..00bc op=22 new-instance v0, Landroid/view/animation/LinearInterpolator;
+  00bc..00c2 op=70 invoke-direct {v0}, Landroid/view/animation/LinearInterpolator;-><init>()V
+  00c2..00c4 op=11 return-object v0
+  # exception table: 1 try range(s)
+  # catch Ljava/lang/IllegalArgumentException; code_units 0030..0039 -> 0039
+.end method

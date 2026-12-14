@@ -147,14 +147,11 @@ impl TrayClock<'_> {
             let offset = if let Some(remap) = layer.time_remap.take() {
                 // 0012..0048 uses seconds and skips st. 0x3c23d70a is
                 // 0.01f, compensating for Android's shortened out-point.
-                if remap.expression.is_some() || remap.animated == Some(1) {
+                if remap.expression.is_some() {
                     return None;
                 }
                 let key = remap.keyframes?;
-                let seconds = key
-                    .as_f64()
-                    .or_else(|| key.as_array().filter(|v| v.len() == 1)?.first()?.as_f64())?
-                    as f32;
+                let seconds = super::was_remap::seconds(&key, frame, self.origin + self.span)?;
                 (seconds * self.rate - self.origin) / (self.span + 0.01) * self.span
             } else {
                 frame - self.origin - layer.start_time
@@ -467,5 +464,17 @@ mod tests {
         root["assets"][0]["layers"][0]["ip"] = 10.into();
         root["assets"][0]["layers"][0]["op"] = 11.into();
         assert_eq!(render(&root.to_string()).unwrap(), render(VECTOR).unwrap());
+    }
+    #[test]
+    fn keyframed_remap_uses_parent_frame_before_child_stretch() {
+        let mut root = nested();
+        root["layers"][0]["tm"] = serde_json::json!({"a":1,"k":[{"t":0,"s":[0]},{"t":14,"s":[1]}]});
+        root["layers"][0]["st"] = 99.into();
+        root["layers"][0]["sr"] = 2.into();
+        root["assets"][0]["layers"][0]["ip"] = 10.into();
+        root["assets"][0]["layers"][0]["op"] = 11.into();
+        assert_eq!(render(&root.to_string()).unwrap(), render(VECTOR).unwrap());
+        root["layers"][0]["tm"]["x"] = "expression".into();
+        assert!(render(&root.to_string()).is_none());
     }
 }

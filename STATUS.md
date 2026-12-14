@@ -1,3 +1,5 @@
+**Animated WAS timing (2026-12-14, offline).** [Scalar keyframes](docs/protocol/sticker-packs.md#animated-time-remapping) support holds, linear segments and cubic easing. Expressions and unsupported curves retain the host fallback.
+
 **WAS composition timing (2026-12-14, offline).** [Tray frame selection](docs/protocol/sticker-packs.md#nested-frame-selection) applies start before stretch and distinguishes shared child times. Animated time remapping remains with the host.
 
 **Nested WAS trays (2026-12-14, offline).** [Child compositions](docs/protocol/sticker-packs.md#nested-vector-compositions) support repeated local vector assets with independent transforms. Android timing and clipping remain unverified.

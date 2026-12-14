@@ -1,0 +1,48 @@
+# APK-derived structural disassembly: LX/PgR;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method <clinit>(V) flags=0x10009 registers=6
+  # full signature: LX/PgR;-><clinit>()V
+  0000..0004 op=22 new-instance v0, Landroid/view/animation/LinearInterpolator;
+  0004..000a op=70 invoke-direct {v0}, Landroid/view/animation/LinearInterpolator;-><init>()V
+  000a..000e op=69 sput-object v0, LX/PgR;->A02:Landroid/view/animation/Interpolator;
+  000e..0012 op=13 const/16 v0, #0x8
+  0012..0016 op=23 new-array v4, v0, [Ljava/lang/String;
+  0016..0018 op=12 const/4 v5, #0x0
+  0018..001c op=1a const-string v0, "t"
+  001c..0020 op=4d aput-object v0, v4, v5
+  0020..0022 op=12 const/4 v2, #0x1
+  0022..0026 op=1a const-string v0, "s"
+  0026..002a op=4d aput-object v0, v4, v2
+  002a..002c op=12 const/4 v3, #0x2
+  002c..0030 op=1a const-string v0, "e"
+  0030..0034 op=4d aput-object v0, v4, v3
+  0034..0038 op=1a const-string v1, "o"
+  0038..003a op=12 const/4 v0, #0x3
+  003a..003e op=4d aput-object v1, v4, v0
+  003e..0042 op=1a const-string v1, "i"
+  0042..0044 op=12 const/4 v0, #0x4
+  0044..0048 op=4d aput-object v1, v4, v0
+  0048..004c op=1a const-string v1, "h"
+  004c..004e op=12 const/4 v0, #0x5
+  004e..0052 op=4d aput-object v1, v4, v0
+  0052..0056 op=1a const-string v1, "to"
+  0056..0058 op=12 const/4 v0, #0x6
+  0058..005c op=4d aput-object v1, v4, v0
+  005c..0060 op=1a const-string v1, "ti"
+  0060..0062 op=12 const/4 v0, #0x7
+  0062..0068 op=71 invoke-static {v1, v4, v0}, LX/Pgr;->A00(Ljava/lang/Object;[Ljava/lang/String;I)LX/Pgr;
+  0068..006a op=0c move-result-object v0
+  006a..006e op=69 sput-object v0, LX/PgR;->A01:LX/Pgr;
+  006e..0072 op=23 new-array v1, v3, [Ljava/lang/String;
+  0072..0076 op=1a const-string v0, "x"
+  0076..007a op=4d aput-object v0, v1, v5
+  007a..007e op=1a const-string v0, "y"
+  007e..0084 op=71 invoke-static {v0, v1, v2}, LX/Pgr;->A00(Ljava/lang/Object;[Ljava/lang/String;I)LX/Pgr;
+  0084..0086 op=0c move-result-object v0
+  0086..008a op=69 sput-object v0, LX/PgR;->A00:LX/Pgr;
+  008a..008c op=0e return-void
+  # exception table: 0 try range(s)
+.end method

@@ -1,0 +1,62 @@
+{
+  "inventory.json": {
+    "bytes": 2741,
+    "sha256": "362fcbfe5a062331bf8c4ee4c0eb6b616ee57b7a34d020c1a8b631aa9740a13a"
+  },
+  "manifest.json": {
+    "bytes": 1000,
+    "sha256": "af9eafff8b7060c2d4513d4adb98ec0d35c98c8b86dcf2b4ab47a31ae8fd25ef"
+  },
+  "remapIWSA01.txt": {
+    "bytes": 548,
+    "sha256": "1a12dd0e592568847fefe36ce892b075831f68e59cbeb3d6048a512fe11b7d41"
+  },
+  "remapNq0A00.txt": {
+    "bytes": 654,
+    "sha256": "65e7367d7fb0a8ba837ad75703ca454fbe8c623b3e20dbdb52c6e4b6a13abf42"
+  },
+  "remapNq7A0C.txt": {
+    "bytes": 2643,
+    "sha256": "a1ba55db4ffc68a567f2f88c25c0ad0eac88a3d96d9284a18458f133fda950b9"
+  },
+  "remapPfjA01.txt": {
+    "bytes": 2541,
+    "sha256": "ed1f8484eb87d73bd6efa4437d4748646f9091a4f5c040500f127881b11f8ac6"
+  },
+  "remapPgRA00.txt": {
+    "bytes": 3513,
+    "sha256": "c7123eaee0ee84bc358acdf844293e8a20485e279ae26a90634f2c1c27f6340f"
+  },
+  "remapPgRA01.txt": {
+    "bytes": 15169,
+    "sha256": "27de753b328e8a2c2e24e02d5db32d2fe9c745365add6d593ab4c9329bc90225"
+  },
+  "remapPgRclinit.txt": {
+    "bytes": 2303,
+    "sha256": "19ae810502c195fd8bb48d9fe76eef35ca8a355ac3a2ec0562dc6bd368fab565"
+  },
+  "remapPjHA03.txt": {
+    "bytes": 1152,
+    "sha256": "83475dee59d80d44b8134c0aa4bb89411535b11036b925ed59d7e4aa2a66226c"
+  },
+  "remapPjHA04.txt": {
+    "bytes": 1264,
+    "sha256": "323d8ca5e93a931ca8297881e80c7871e7d5a063f7dfaf531e15f649e0d0a3cb"
+  },
+  "remapPjHA08.txt": {
+    "bytes": 3686,
+    "sha256": "c6fdc1869df82087efd7b81ee4ff9bf9edcb68150d170eea8f5d47a43e743c27"
+  },
+  "remapPnnA02.txt": {
+    "bytes": 1036,
+    "sha256": "6947275b5f3ec04fa4e433b8767c944f680cbaefc7aff844719784fb8aea2569"
+  },
+  "targets.json": {
+    "bytes": 3913,
+    "sha256": "1149c839e4dc19008041cdbb9a012ffbe954c93bb1148b5ec2a24e8c0bf01f4a"
+  },
+  "tokens.json": {
+    "bytes": 23020,
+    "sha256": "eb23b56ce46354e68e6c09f38d69e568e8c3a7c012bc02450e15454531cb002a"
+  }
+}

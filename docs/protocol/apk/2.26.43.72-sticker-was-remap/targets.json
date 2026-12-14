@@ -1,0 +1,145 @@
+{
+  "remapIWSA01": {
+    "class": "LX/IWS;",
+    "file": "remapIWSA01.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A01",
+    "method_shorty": "FFFF",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/store/sticker_pack/was_remap.rs"
+    ]
+  },
+  "remapNq0A00": {
+    "class": "LX/Nq0;",
+    "file": "remapNq0A00.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A00",
+    "method_shorty": "LL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/store/sticker_pack/was_remap.rs"
+    ]
+  },
+  "remapNq7A0C": {
+    "class": "LX/Nq7;",
+    "file": "remapNq7A0C.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0C",
+    "method_shorty": "FLF",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/store/sticker_pack/was_remap.rs"
+    ]
+  },
+  "remapPfjA01": {
+    "class": "LX/Pfj;",
+    "file": "remapPfjA01.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A01",
+    "method_shorty": "VL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/store/sticker_pack/was_remap.rs"
+    ]
+  },
+  "remapPgRA00": {
+    "class": "LX/PgR;",
+    "file": "remapPgRA00.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A00",
+    "method_shorty": "LLL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/store/sticker_pack/was_remap.rs"
+    ]
+  },
+  "remapPgRA01": {
+    "class": "LX/PgR;",
+    "file": "remapPgRA01.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A01",
+    "method_shorty": "LLLLFZZ",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/store/sticker_pack/was_remap.rs"
+    ]
+  },
+  "remapPgRclinit": {
+    "class": "LX/PgR;",
+    "file": "remapPgRclinit.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "<clinit>",
+    "method_shorty": "V",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/store/sticker_pack/was_remap.rs"
+    ]
+  },
+  "remapPjHA03": {
+    "class": "LX/PjH;",
+    "file": "remapPjHA03.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A03",
+    "method_shorty": "F",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/store/sticker_pack/was_remap.rs"
+    ]
+  },
+  "remapPjHA04": {
+    "class": "LX/PjH;",
+    "file": "remapPjHA04.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A04",
+    "method_shorty": "F",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/store/sticker_pack/was_remap.rs"
+    ]
+  },
+  "remapPjHA08": {
+    "class": "LX/PjH;",
+    "file": "remapPjHA08.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A08",
+    "method_shorty": "VF",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/store/sticker_pack/was_remap.rs"
+    ]
+  },
+  "remapPnnA02": {
+    "class": "LX/Pnn;",
+    "file": "remapPnnA02.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A02",
+    "method_shorty": "F",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/store/sticker_pack/was_remap.rs"
+    ]
+  }
+}

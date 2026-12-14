@@ -1,0 +1,49 @@
+# APK-derived structural disassembly: LX/Pfj;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A01(VL) flags=0x9 registers=6
+  # full signature: LX/Pfj;->A01(Ljava/util/List;)V
+  0000..0006 op=72 invoke-interface {v5}, Ljava/util/List;->size()I
+  0006..0008 op=0a move-result v4
+  0008..000a op=12 const/4 v3, #0x0
+  000a..000c op=12 const/4 v2, #0x1
+  000c..0010 op=d8 add-int/lit8 v0, v4, #0xff (-1)
+  0010..0014 op=35 if-ge v3, v0, +0x2e
+  0014..001a op=72 invoke-interface {v5, v3}, Ljava/util/List;->get(I)Ljava/lang/Object;
+  001a..001c op=0c move-result-object v2
+  001c..0020 op=1f check-cast v2, LX/Pnn;
+  0020..0024 op=d8 add-int/lit8 v3, v3, #0x1
+  0024..002a op=72 invoke-interface {v5, v3}, Ljava/util/List;->get(I)Ljava/lang/Object;
+  002a..002c op=0c move-result-object v1
+  002c..0030 op=1f check-cast v1, LX/Pnn;
+  0030..0034 op=52 iget v0, v1, LX/Pnn;->A0A:F
+  0034..003a op=71 invoke-static {v0}, Ljava/lang/Float;->valueOf(F)Ljava/lang/Float;
+  003a..003c op=0c move-result-object v0
+  003c..0040 op=5b iput-object v0, v2, LX/Pnn;->A07:Ljava/lang/Float;
+  0040..0044 op=54 iget-object v0, v2, LX/Pnn;->A08:Ljava/lang/Object;
+  0044..0048 op=39 if-nez v0, -0x1d
+  0048..004c op=54 iget-object v0, v1, LX/Pnn;->A0E:Ljava/lang/Object;
+  004c..0050 op=38 if-eqz v0, -0x21
+  0050..0054 op=54 iget-object v0, v1, LX/Pnn;->A0E:Ljava/lang/Object;
+  0054..0058 op=5b iput-object v0, v2, LX/Pnn;->A08:Ljava/lang/Object;
+  0058..005c op=20 instance-of v0, v2, LX/NqR;
+  005c..0060 op=38 if-eqz v0, -0x29
+  0060..0064 op=1f check-cast v2, LX/NqR;
+  0064..006a op=6e invoke-virtual {v2}, LX/NqR;->A04()V
+  006a..006c op=28 goto -0x30
+  006c..0072 op=72 invoke-interface {v5, v0}, Ljava/util/List;->get(I)Ljava/lang/Object;
+  0072..0074 op=0c move-result-object v1
+  0074..0078 op=1f check-cast v1, LX/Pnn;
+  0078..007c op=54 iget-object v0, v1, LX/Pnn;->A0E:Ljava/lang/Object;
+  007c..0080 op=38 if-eqz v0, +0x6
+  0080..0084 op=54 iget-object v0, v1, LX/Pnn;->A08:Ljava/lang/Object;
+  0084..0088 op=39 if-nez v0, +0xb
+  0088..008e op=72 invoke-interface {v5}, Ljava/util/List;->size()I
+  008e..0090 op=0a move-result v0
+  0090..0094 op=37 if-le v0, v2, +0x5
+  0094..009a op=72 invoke-interface {v5, v1}, Ljava/util/List;->remove(Ljava/lang/Object;)Z
+  009a..009c op=0e return-void
+  # exception table: 0 try range(s)
+.end method

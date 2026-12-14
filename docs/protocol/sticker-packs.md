@@ -853,6 +853,16 @@ At 0344 the helper chooses [Ak7.compare variant 28](apk/2.26.43.72-sticker-datab
 
 [NqO.A0A](apk/2.26.43.72-sticker-was-timing/timingNqOA0A.txt) subtracts the start offset divided by composition duration at 0068..006a, then divides progress by nonzero stretch unless the name is __container. A time remap replaces the start adjustment with seconds times frame rate, minus the in-point, divided by duration plus 0.01. The retained numeric opcodes c6, c7 and c9 are Dalvik float add, subtract and divide in two-address form.
 
-**Inferred mapping.** For an ordinary layer, the selected child frame is ip + (parent frame − ip − st) / sr. The renderer specializes each local asset at its selected frame before drawing a single tray thumbnail. Repeated references at the same time share a copy. Other times have independent instances. Constant remaps use the shortened duration above. Expressions and animated remaps defer to the host.
+**Inferred mapping.** For an ordinary layer, the selected child frame is ip + (parent frame − ip − st) / sr. The renderer specializes each local asset at its selected frame before drawing a single tray thumbnail. Repeated references at the same time share a copy. Other times have independent instances. Constant remaps use the shortened duration above. Expressions and unsupported remaps defer to the host.
 
 **Observed offline.** With ip 7, st 4 and sr 2, a child visible only on [5, 6) previously produced a transparent center. The regression now produces the expected opaque red center. Native pixel output and fractional boundary rounding remain unknown.
+
+### Animated time remapping
+
+**Confirmed in Android 2.26.43.72.** [PgR keys](apk/2.26.43.72-sticker-was-remap/remapPgRclinit.txt) include time, start, end, outgoing and incoming controls and hold. [PgR.A01](apk/2.26.43.72-sticker-was-remap/remapPgRA01.txt) at 03d6..0410 copies start to end for holds, selects a curve when both controls exist and otherwise uses linear interpolation. [Pfj.A01](apk/2.26.43.72-sticker-was-remap/remapPfjA01.txt) links end times to subsequent starts, fills missing end values from the next start and removes an incomplete trailing key after linking.
+
+[Pnn.A02](apk/2.26.43.72-sticker-was-remap/remapPnnA02.txt) normalizes frame times against composition bounds. [PjH.A04](apk/2.26.43.72-sticker-was-remap/remapPjHA04.txt) computes progress within the current interval. [PjH.A03](apk/2.26.43.72-sticker-was-remap/remapPjHA03.txt) invokes the interpolator. [Nq7.A0C](apk/2.26.43.72-sticker-was-remap/remapNq7A0C.txt) uses [IWS.A01](apk/2.26.43.72-sticker-was-remap/remapIWSA01.txt) to interpolate scalar values. NqO.A0A uses the resulting seconds before applying child stretch.
+
+**Inferred mapping.** Rust selects the interval in parent frame units, clamps to its endpoints and accepts either scalar or single-element values. For cubic easing it solves x(u) by bisection and evaluates y(u), using [PgR.A00](apk/2.26.43.72-sticker-was-remap/remapPgRA00.txt) control limits. Negative horizontal controls, nonincreasing timestamps and expressions leave the animation to the host.
+
+**Unknown.** Platform path sampling, loopback recovery, fractional boundary rounding and Android pixel equivalence remain unverified.
