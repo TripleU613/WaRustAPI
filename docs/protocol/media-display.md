@@ -438,3 +438,42 @@ and interval are both zero Rust omits non-finite lines and keeps the queue.
 
 **Unknown.** Device handling of non-finite canvas coordinates, microphone
 level production and platform frame scheduling remain unverified.
+
+## Recorder levels
+
+**Confirmed, Android 2.26.43.72.** [Recorder evidence](apk/2.26.43.72-recorder-levels/)
+shows T8c.AWR returning -1 when stopped, released or lacking a nonnegative
+short. AWR (0098..00c2) scales the natural log by 0.25, subtracts double
+bits 0x3ff94a8c20000000 and narrows to float before 0HS.A01 clamps to [0,1].
+Zero becomes silence. SPG accumulates count, raw sum, count below 1000 and
+all-zero and all-one flags. For negative samples the timestamp sentinel is
+zero. AWR posts case 14 once after strictly more than 1000 ms of absent
+readings and case 13 on recovery. SdT.A00 prepares the stream. AWR writes
+the truncated level times 100 when possible and returns the float even on
+write failure.
+
+**Confirmed.** RQS.handleMessage publishes a widened float every scheduled
+50 ms tick. SoZ constructs RQR with TCq case 10. Its atomic exchange resets
+the pending value to double bits 1. RQR.handleMessage distinguishes empty,
+-1 and a level forwarded to VoiceVisualizer.A04. Rust Latest uses an unused
+float NaN for empty. Meter::poll returns the optional file byte to its caller.
+The host supplies both clocks and storage. No recording is persisted here.
+
+**Confirmed.** A9K.A01 reads signed bytes to -1, capping positive values at
+0.99. The independent A9K.A02 path reads both endpoints and interpolates
+interior points at index times file length divided by requested count, with
+the division performed first in float. Its A00 reads unsigned values capped
+at 99 and returns zero at EOF. 9In.A0i requires 64 points before building AQa.
+TA9.run defaults to 43 for zero and divides the output by 100 for display.
+
+**Inferred.** 8t1.A1E opens a FileInputStream. The in-memory reader models
+a seekable regular file, including backward skips and the difference between
+expected and actual cursor after EOF. [Android FileInputStream](https://developer.android.com/reference/java/io/FileInputStream)
+describes backward skip support as dependent on the underlying file.
+A failed seek ends the partial list. No file deletion is performed.
+
+**Observed offline.** Rust matched a desktop Java calculation over all
+65536 signed shorts and regular files of lengths 0 through 512 for message
+output and eight preview counts. **Unknown.** Device-specific stream errors,
+microphone readings, handler scheduling and user-facing effects of the
+missing-input callbacks have no handset confirmation.

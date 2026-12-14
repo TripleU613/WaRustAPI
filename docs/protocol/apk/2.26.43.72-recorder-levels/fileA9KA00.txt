@@ -1,0 +1,21 @@
+# APK-derived structural disassembly: LX/A9K;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A00(BLJJ) flags=0x19 registers=5
+  # full signature: LX/A9K;->A00(Ljava/io/FileInputStream;JJ)B
+  0000..0002 op=bc sub-long/2addr v1, v3
+  0002..0008 op=6e invoke-virtual {v0, v1, v2}, Ljava/io/InputStream;->skip(J)J
+  0008..000e op=6e invoke-virtual {v0}, Ljava/io/InputStream;->read()I
+  000e..0010 op=0a move-result v2
+  0010..0012 op=12 const/4 v0, #0xff (-1)
+  0012..0014 op=12 const/4 v1, #0x0
+  0014..0018 op=32 if-eq v2, v0, +0x9
+  0018..001c op=13 const/16 v0, #0x64
+  001c..001e op=8d int-to-byte v1, v2
+  001e..0022 op=34 if-lt v2, v0, +0x4
+  0022..0026 op=13 const/16 v1, #0x63
+  0026..0028 op=0f return v1
+  # exception table: 0 try range(s)
+.end method

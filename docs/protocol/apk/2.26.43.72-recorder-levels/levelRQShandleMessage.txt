@@ -1,0 +1,26 @@
+# APK-derived structural disassembly: LX/RQS;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method handleMessage(VL) flags=0x1 registers=5
+  # full signature: LX/RQS;->handleMessage(Landroid/os/Message;)V
+  0000..0004 op=54 iget-object v0, v3, LX/RQS;->A01:LX/TaD;
+  0004..000a op=72 invoke-interface {v0}, LX/TaD;->AWR()F
+  000a..000c op=0a move-result v0
+  000c..000e op=89 float-to-double v1, v0
+  000e..0012 op=54 iget-object v0, v3, LX/RQS;->A02:LX/SJe;
+  0012..0016 op=54 iget-object v0, v0, LX/SJe;->A00:LX/SoZ;
+  0016..001c op=71 invoke-static {v0}, LX/SoZ;->A0D(LX/SoZ;)LX/RUK;
+  001c..001e op=0c move-result-object v0
+  001e..0022 op=54 iget-object v0, v0, LX/RUK;->A0F:LX/OeP;
+  0022..0028 op=71 invoke-static {v1, v2}, Ljava/lang/Double;->doubleToRawLongBits(D)J
+  0028..002a op=0b move-result-wide v1
+  002a..002e op=54 iget-object v0, v0, LX/OeP;->A00:Ljava/util/concurrent/atomic/AtomicLong;
+  002e..0034 op=6e invoke-virtual {v0, v1, v2}, Ljava/util/concurrent/atomic/AtomicLong;->set(J)V
+  0034..0036 op=12 const/4 v2, #0x0
+  0036..003a op=16 const-wide/16 v0, #0x32
+  003a..0040 op=6e invoke-virtual {v3, v2, v0, v1}, Landroid/os/Handler;->sendEmptyMessageDelayed(IJ)Z
+  0040..0042 op=0e return-void
+  # exception table: 0 try range(s)
+.end method

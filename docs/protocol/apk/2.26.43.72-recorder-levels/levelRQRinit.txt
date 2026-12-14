@@ -1,0 +1,38 @@
+# APK-derived structural disassembly: LX/RQR;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method <init>(VLLLLLLLLLLLLJZ) flags=0x10001 registers=17
+  # full signature: LX/RQR;-><init>(LX/08q;LX/TXt;LX/TXt;LX/TXt;LX/TXt;LX/TXt;LX/RO0;LX/KhT;LX/TXu;LX/TXu;LX/SlO;Lkotlin/jvm/functions/Function0;JZ)V
+  0000..0004 op=13 const/16 v0, #0xd
+  0004..000a op=71 invoke-static {v2, v0}, LX/00l;->A09(Ljava/lang/Object;I)V
+  000a..0010 op=71 invoke-static {}, Landroid/os/Looper;->getMainLooper()Landroid/os/Looper;
+  0010..0012 op=0c move-result-object v0
+  0012..0018 op=70 invoke-direct {v1, v0}, Landroid/os/Handler;-><init>(Landroid/os/Looper;)V
+  0018..001c op=5b iput-object v9, v1, LX/RQR;->A0B:LX/KhT;
+  001c..0020 op=5b iput-object v12, v1, LX/RQR;->A0E:LX/SlO;
+  0020..0024 op=5b iput-object v13, v1, LX/RQR;->A0F:Lkotlin/jvm/functions/Function0;
+  0024..0028 op=5b iput-object v10, v1, LX/RQR;->A0C:LX/TXu;
+  0028..002c op=5b iput-object v11, v1, LX/RQR;->A0D:LX/TXu;
+  002c..0030 op=5b iput-object v3, v1, LX/RQR;->A08:LX/TXt;
+  0030..0034 op=5b iput-object v4, v1, LX/RQR;->A07:LX/TXt;
+  0034..0038 op=5b iput-object v5, v1, LX/RQR;->A09:LX/TXt;
+  0038..003c op=5b iput-object v6, v1, LX/RQR;->A06:LX/TXt;
+  003c..0040 op=5a iput-wide v14, v1, LX/RQR;->A02:J
+  0040..0044 op=02 move/from16 v0, v16
+  0044..0048 op=5c iput-boolean v0, v1, LX/RQR;->A0G:Z
+  0048..004c op=5b iput-object v8, v1, LX/RQR;->A0A:LX/RO0;
+  004c..0050 op=5b iput-object v7, v1, LX/RQR;->A05:LX/TXt;
+  0050..0054 op=5b iput-object v2, v1, LX/RQR;->A0H:LX/08q;
+  0054..005a op=14 const v0, #0x1419a
+  005a..0060 op=71 invoke-static {v0}, LX/05d;->A00(I)LX/05a;
+  0060..0062 op=0c move-result-object v0
+  0062..0066 op=5b iput-object v0, v1, LX/RQR;->A04:LX/05a;
+  0066..006c op=14 const v0, #0x1c300
+  006c..0072 op=71 invoke-static {v0}, LX/05d;->A00(I)LX/05a;
+  0072..0074 op=0c move-result-object v0
+  0074..0078 op=5b iput-object v0, v1, LX/RQR;->A03:LX/05a;
+  0078..007a op=0e return-void
+  # exception table: 0 try range(s)
+.end method

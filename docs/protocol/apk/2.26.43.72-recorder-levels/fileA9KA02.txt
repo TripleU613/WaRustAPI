@@ -1,0 +1,98 @@
+# APK-derived structural disassembly: LX/A9K;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A02(LLI) flags=0x19 registers=18
+  # full signature: LX/A9K;->A02(Ljava/io/File;I)Ljava/util/ArrayList;
+  0000..0004 op=02 move/from16 v15, v17
+  0004..000a op=71 invoke-static {}, LX/1Xl;->A18()Ljava/util/ArrayList;
+  000a..000c op=0c move-result-object v13
+  000c..0010 op=38 if-eqz v16, +0x84
+  0010..0016 op=74 invoke-virtual/range {v16..v16}, Ljava/io/File;->length()J
+  0016..0018 op=0b move-result-wide v3
+  0018..001c op=16 const-wide/16 v1, #0x0
+  001c..0020 op=31 cmp-long v0, v3, v1
+  0020..0024 op=38 if-eqz v0, +0x7a
+  0024..002a op=74 invoke-virtual/range {v16..v16}, Ljava/io/File;->length()J
+  002a..002c op=0b move-result-wide v4
+  002c..002e op=85 long-to-float v14, v4
+  002e..0030 op=82 int-to-float v0, v15
+  0030..0032 op=c9 ?? v14, v0
+  0032..0038 op=77 invoke-static/range {v16..v16}, LX/8t1;->A1E(Ljava/io/File;)Ljava/io/FileInputStream;
+  0038..003a op=0c move-result-object v12
+  003a..003e op=16 const-wide/16 v0, #0x0
+  003e..0044 op=71 invoke-static {v12, v0, v1, v0, v1}, LX/A9K;->A00(Ljava/io/FileInputStream;JJ)B
+  0044..0046 op=0a move-result v0
+  0046..004c op=71 invoke-static {v0}, Ljava/lang/Byte;->valueOf(B)Ljava/lang/Byte;
+  004c..004e op=0c move-result-object v0
+  004e..0054 op=6e invoke-virtual {v13, v0}, Ljava/util/AbstractCollection;->add(Ljava/lang/Object;)Z
+  0054..0056 op=12 const/4 v11, #0x1
+  0056..005a op=91 sub-int v15, v17, v11
+  005a..005e op=16 const-wide/16 v8, #0x1
+  005e..0062 op=35 if-ge v11, v15, +0x3c
+  0062..0064 op=82 int-to-float v10, v11
+  0064..0066 op=c8 mul-float/2addr v10, v14
+  0066..0068 op=89 float-to-double v2, v10
+  0068..006c op=16 const-wide/16 v16, #0x1
+  006c..0072 op=71 invoke-static {v2, v3}, Ljava/lang/Math;->floor(D)D
+  0072..0074 op=0b move-result-wide v0
+  0074..0076 op=8c double-to-float v6, v0
+  0076..0078 op=88 float-to-long v6, v6
+  0078..007e op=71 invoke-static {v2, v3}, Ljava/lang/Math;->ceil(D)D
+  007e..0080 op=0b move-result-wide v0
+  0080..0082 op=8c double-to-float v2, v0
+  0082..0084 op=88 float-to-long v2, v2
+  0084..0086 op=85 long-to-float v0, v6
+  0086..0088 op=c7 ?? v10, v0
+  0088..008e op=71 invoke-static {v12, v6, v7, v8, v9}, LX/A9K;->A00(Ljava/io/FileInputStream;JJ)B
+  008e..0090 op=0a move-result v8
+  0090..0094 op=9b add-long v0, v6, v16
+  0094..0098 op=31 cmp-long v9, v2, v6
+  0098..009c op=38 if-eqz v9, +0x18
+  009c..009e op=01 move v6, v8
+  009e..00a4 op=71 invoke-static {v12, v2, v3, v0, v1}, LX/A9K;->A00(Ljava/io/FileInputStream;JJ)B
+  00a4..00a6 op=0a move-result v8
+  00a6..00aa op=9b add-long v2, v2, v16
+  00aa..00ac op=82 int-to-float v1, v6
+  00ac..00ae op=b1 sub-int/2addr v8, v6
+  00ae..00b0 op=82 int-to-float v0, v8
+  00b0..00b2 op=c8 mul-float/2addr v0, v10
+  00b2..00b4 op=c6 ?? v1, v0
+  00b4..00b6 op=87 float-to-int v0, v1
+  00b6..00b8 op=8d int-to-byte v0, v0
+  00b8..00be op=71 invoke-static {v0}, Ljava/lang/Byte;->valueOf(B)Ljava/lang/Byte;
+  00be..00c0 op=0c move-result-object v0
+  00c0..00c6 op=6e invoke-virtual {v13, v0}, Ljava/util/AbstractCollection;->add(Ljava/lang/Object;)Z
+  00c6..00c8 op=28 goto +0x4
+  00c8..00ca op=01 move v6, v8
+  00ca..00cc op=04 move-wide v2, v0
+  00cc..00ce op=28 goto -0x11
+  00ce..00d2 op=d8 add-int/lit8 v11, v11, #0x1
+  00d2..00d4 op=04 move-wide v8, v2
+  00d4..00d6 op=28 goto -0x3b
+  00d6..00da op=16 const-wide/16 v0, #0x1
+  00da..00dc op=bc sub-long/2addr v4, v0
+  00dc..00e2 op=71 invoke-static {v12, v4, v5, v8, v9}, LX/A9K;->A00(Ljava/io/FileInputStream;JJ)B
+  00e2..00e4 op=0a move-result v0
+  00e4..00ea op=71 invoke-static {v0}, Ljava/lang/Byte;->valueOf(B)Ljava/lang/Byte;
+  00ea..00ec op=0c move-result-object v0
+  00ec..00f2 op=6e invoke-virtual {v13, v0}, Ljava/util/AbstractCollection;->add(Ljava/lang/Object;)Z
+  00f2..00f8 op=6e invoke-virtual {v12}, Ljava/io/InputStream;->close()V
+  00f8..00fa op=11 return-object v13
+  00fa..00fc op=0d move-exception v1
+  00fc..00fe op=27 throw v1
+  00fe..0100 op=0d move-exception v0
+  0100..0106 op=71 invoke-static {v12, v1}, LX/08N;->A00(Ljava/io/Closeable;Ljava/lang/Throwable;)V
+  0106..0108 op=27 throw v0
+  0108..010a op=0d move-exception v1
+  010a..010e op=1a const-string v0, "waveformutil/generateDisplayDataPoints/ error reading visualization file data "
+  010e..0114 op=71 invoke-static {v0, v1}, Lcom/whatsapp/infra/logging/Log;->e(Ljava/lang/String;Ljava/lang/Throwable;)V
+  0114..0116 op=11 return-object v13
+  # exception table: 5 try range(s)
+  # catch Ljava/io/IOException; code_units 0019..001d -> 0084
+  # catch <all> code_units 001d..0079 -> 007d
+  # catch Ljava/io/IOException; code_units 0079..007d -> 0084
+  # catch <all> code_units 007e..007f -> 007f
+  # catch Ljava/io/IOException; code_units 0080..0084 -> 0084
+.end method

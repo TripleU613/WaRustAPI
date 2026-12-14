@@ -1,0 +1,12 @@
+# APK-derived structural disassembly: LX/8t1;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A1E(LL) flags=0x9 registers=2
+  # full signature: LX/8t1;->A1E(Ljava/io/File;)Ljava/io/FileInputStream;
+  0000..0004 op=22 new-instance v0, Ljava/io/FileInputStream;
+  0004..000a op=70 invoke-direct {v0, v1}, Ljava/io/FileInputStream;-><init>(Ljava/io/File;)V
+  000a..000c op=11 return-object v0
+  # exception table: 0 try range(s)
+.end method
