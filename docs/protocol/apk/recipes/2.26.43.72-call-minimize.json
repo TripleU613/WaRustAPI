@@ -1,0 +1,72 @@
+{
+  "apk_sha256": "887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e",
+  "include_exception_tables": true,
+  "include_register_flow": true,
+  "include_method_signatures": true,
+  "targets": {
+    "leaveA2K": {
+      "class": "Lcom/whatsapp/calling/ui/VoipActivityV2;",
+      "method": "A2K",
+      "method_shorty": "ZLL",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_orientation/pip.rs"
+      ]
+    },
+    "leaveA0a": {
+      "class": "Lcom/whatsapp/calling/ui/VoipActivityV2;",
+      "method": "A0a",
+      "method_shorty": "LL",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_orientation/pip.rs"
+      ]
+    },
+    "leaveonUserLeaveHint": {
+      "class": "Lcom/whatsapp/calling/ui/VoipActivityV2;",
+      "method": "onUserLeaveHint",
+      "method_shorty": "V",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_orientation/pip.rs"
+      ]
+    },
+    "leavehasIncomingCall": {
+      "class": "Lcom/whatsapp/calling/infra/ParticipantInfo;",
+      "method": "hasIncomingCall",
+      "method_shorty": "Z",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_orientation/pip.rs"
+      ]
+    },
+    "leaveA1V": {
+      "class": "LX/6oh;",
+      "method": "A1V",
+      "method_shorty": "ZLL",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_orientation/pip.rs"
+      ]
+    },
+    "leavehasOutgoingParticipantInActiveOneToOneCall": {
+      "class": "Lcom/whatsapp/calling/infra/voipcalling/CallInfo;",
+      "method": "hasOutgoingParticipantInActiveOneToOneCall",
+      "method_shorty": "Z",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_orientation/pip.rs"
+      ]
+    },
+    "leaveisInLonelyState": {
+      "class": "Lcom/whatsapp/calling/infra/voipcalling/CallInfo;",
+      "method": "isInLonelyState",
+      "method_shorty": "Z",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_orientation/pip.rs"
+      ]
+    },
+    "leaveisEitherSideRequestingUpgrade": {
+      "class": "Lcom/whatsapp/calling/infra/voipcalling/CallInfo;",
+      "method": "isEitherSideRequestingUpgrade",
+      "method_shorty": "Z",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_orientation/pip.rs"
+      ]
+    }
+  }
+}

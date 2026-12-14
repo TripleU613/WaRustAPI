@@ -1,0 +1,50 @@
+{
+  "inventory.json": {
+    "bytes": 2741,
+    "sha256": "362fcbfe5a062331bf8c4ee4c0eb6b616ee57b7a34d020c1a8b631aa9740a13a"
+  },
+  "leaveA0a.txt": {
+    "bytes": 2383,
+    "sha256": "bb75c84f350b57de0822c97046251048eeb89f73e587e6643831ebfcf4ae52fb"
+  },
+  "leaveA1V.txt": {
+    "bytes": 709,
+    "sha256": "04d1d25cc0811c92a2bd4e9b2edca5e08f8007b08f5b775fd65eb51ed75be360"
+  },
+  "leaveA2K.txt": {
+    "bytes": 4336,
+    "sha256": "291ace461668eddb271cdd7473f5442dbf281b49827d19ccbdf4239a95ac4498"
+  },
+  "leavehasIncomingCall.txt": {
+    "bytes": 847,
+    "sha256": "158d6eeb8361a661fa537c9aaaebc6486bf4de4848864717708f2627b7b81fbf"
+  },
+  "leavehasOutgoingParticipantInActiveOneToOneCall.txt": {
+    "bytes": 1416,
+    "sha256": "8a5a94698d77ee0ef399ff3fc5b671b6681cdc5c26659aaa56bf94ee98b0babf"
+  },
+  "leaveisEitherSideRequestingUpgrade.txt": {
+    "bytes": 1024,
+    "sha256": "6d1bd787cb65bd448714a107aea02d52f7a1802afed48779537dbdb343331ed0"
+  },
+  "leaveisInLonelyState.txt": {
+    "bytes": 1368,
+    "sha256": "d33bfc53bb1b58c7410db2ecacd0ecaa02b2d94f8e73593e8422a6203d685a09"
+  },
+  "leaveonUserLeaveHint.txt": {
+    "bytes": 2514,
+    "sha256": "2bd68d5bf109cb75798e60da80dd55a3c5ed60f0f95091e3c6638d817c43f2cd"
+  },
+  "manifest.json": {
+    "bytes": 1000,
+    "sha256": "af9eafff8b7060c2d4513d4adb98ec0d35c98c8b86dcf2b4ab47a31ae8fd25ef"
+  },
+  "targets.json": {
+    "bytes": 3333,
+    "sha256": "8bb273850dd2240476d96b1b5dd7ac0efd323679cc02bb22c5f4a0c53fc5ba9d"
+  },
+  "tokens.json": {
+    "bytes": 23020,
+    "sha256": "eb23b56ce46354e68e6c09f38d69e568e8c3a7c012bc02450e15454531cb002a"
+  }
+}

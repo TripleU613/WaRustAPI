@@ -53,11 +53,7 @@ impl Trace {
             .map(|row| {
                 let changed = row.old != row.new;
                 // A2L and A2D, then A5p offset 003c.
-                let hint = changed
-                    && row.sdk >= 26
-                    && row.feature
-                    && row.app_op == Some(0)
-                    && row.mode == 3;
+                let hint = changed && allowed(row.sdk, row.feature, row.app_op) && row.mode == 3;
                 if hint && !row.builder {
                     return Err("PiP Params Builder is null");
                 }
@@ -75,6 +71,122 @@ impl Trace {
             })
             .collect()
     }
+}
+
+/// Input to VoipActivityV2.onUserLeaveHint.
+#[derive(Debug, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Leave {
+    /// Current activity mode A00.
+    pub mode: i32,
+    /// Android SDK level.
+    pub sdk: i32,
+    /// System PiP feature.
+    pub feature: bool,
+    /// AppOps result, absent on caught failure.
+    pub app_op: Option<i32>,
+    /// Contact picker present.
+    pub picker: bool,
+    /// Screen share A0G equals TRUE.
+    pub share_flag: bool,
+    /// Separate getCallInfo() lookup returned a waiting room.
+    pub waiting: bool,
+    /// Call passed to A2K, absent if unavailable.
+    pub call: Option<Call>,
+    /// A04 builder exists.
+    pub builder: bool,
+    /// System entry result, absent for caught exception.
+    pub entered: Option<bool>,
+}
+
+/// Snapshot of the call predicates used during minimization.
+#[derive(Debug, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Call {
+    /// Raw call state category.
+    pub state: State,
+    /// Default peer state, absent without that peer.
+    pub peer_state: Option<i32>,
+    /// CallInfo.hasConnectedPeer().
+    pub connected: bool,
+    /// CallInfo.isVideoEnabled.
+    pub video: bool,
+    /// CallInfo.isSelfVideoEnabled().
+    pub self_video: bool,
+    /// Local upgrade requested.
+    pub self_upgrade: bool,
+    /// Remote upgrade requested.
+    pub peer_upgrade: bool,
+}
+
+/// Raw states distinguished by A2K.
+#[derive(Debug, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum State {
+    /// ACTIVE.
+    Active,
+    /// CONNECTED_LONELY.
+    ConnectedLonely,
+    /// All remaining states.
+    Other,
+}
+
+/// Result of the leave callback. Only success calls A1B(0).
+#[derive(Debug, Serialize, PartialEq, Eq)]
+#[serde(rename_all = "snake_case")]
+pub enum Minimize {
+    /// No entry request.
+    Skipped,
+    /// A04 assertion before the system call.
+    MissingBuilder,
+    /// System returned false.
+    Refused,
+    /// System threw a caught exception.
+    Exception,
+    /// System returned true.
+    Entered,
+}
+
+impl Leave {
+    /// Project entry without opening a window.
+    pub fn project(&self) -> Minimize {
+        let Some(call) = &self.call else {
+            return Minimize::Skipped;
+        };
+        if self.picker
+            || self.share_flag
+            || !allowed(self.sdk, self.feature, self.app_op)
+            || self.mode == 0
+        {
+            return Minimize::Skipped;
+        }
+        // A2K 002c jumps directly to 006c, past the upgrade check.
+        if !(self.waiting && call.self_video) {
+            // A0a remaps ACTIVE with ParticipantInfo.hasIncomingCall (2 or 3).
+            // A2K 005c checks the raw CONNECTED_LONELY state independently.
+            let eligible = match call.state {
+                State::Active => call.connected && !matches!(call.peer_state, Some(2 | 3)),
+                State::ConnectedLonely => true,
+                State::Other => false,
+            };
+            if !call.video || !eligible || call.self_upgrade || call.peer_upgrade {
+                return Minimize::Skipped;
+            }
+        }
+        if !self.builder {
+            return Minimize::MissingBuilder;
+        }
+        match self.entered {
+            Some(true) => Minimize::Entered,
+            Some(false) => Minimize::Refused,
+            None => Minimize::Exception,
+        }
+    }
+}
+
+// VoipActivityV2.A2L and A2D.
+fn allowed(sdk: i32, feature: bool, app_op: Option<i32>) -> bool {
+    sdk >= 26 && feature && app_op == Some(0)
 }
 
 #[cfg(test)]
@@ -135,5 +247,44 @@ mod tests {
         assert!(trace.project().is_err());
         trace.pip[0].mode = 2;
         assert_eq!(trace.project().unwrap()[0].landscape, None);
+    }
+    #[test]
+    fn minimize_branches() {
+        let mut leave = Leave {
+            mode: 1,
+            sdk: 26,
+            feature: true,
+            app_op: Some(0),
+            picker: false,
+            share_flag: false,
+            waiting: false,
+            builder: true,
+            entered: Some(true),
+            call: Some(Call {
+                state: State::Active,
+                connected: true,
+                peer_state: Some(2),
+                video: true,
+                self_video: true,
+                self_upgrade: false,
+                peer_upgrade: false,
+            }),
+        };
+        assert_eq!(leave.project(), Minimize::Skipped);
+        leave.call.as_mut().unwrap().peer_state = None;
+        assert_eq!(leave.project(), Minimize::Entered);
+        leave.call.as_mut().unwrap().connected = false;
+        assert_eq!(leave.project(), Minimize::Skipped);
+        leave.call.as_mut().unwrap().state = State::ConnectedLonely;
+        assert_eq!(leave.project(), Minimize::Entered);
+        leave.call.as_mut().unwrap().peer_upgrade = true;
+        assert_eq!(leave.project(), Minimize::Skipped);
+        leave.waiting = true;
+        leave.entered = None;
+        assert_eq!(leave.project(), Minimize::Exception);
+        leave.builder = false;
+        assert_eq!(leave.project(), Minimize::MissingBuilder);
+        leave.picker = true;
+        assert_eq!(leave.project(), Minimize::Skipped);
     }
 }

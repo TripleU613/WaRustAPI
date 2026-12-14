@@ -1,5 +1,7 @@
 **Animated WAS timing (2026-12-14, offline).** [Scalar keyframes](docs/protocol/sticker-packs.md#animated-time-remapping) support holds, linear segments, cubic easing and incoming control correction on backwards paths. Expressions and unsupported curves retain the host fallback.
 
+**Call minimization (offline).** [Leave callback](docs/protocol/call-log.md#leaving-the-call-screen) models PiP eligibility and supplied system outcomes. Hardware unverified.
+
 **Call picture-in-picture (offline).** [Layout callbacks](docs/protocol/call-log.md#picture-in-picture-layout) project source hints and landscape refreshes. Device rendering remains unverified.
 
 **Foldable call screen (offline).** [Layout observations](docs/protocol/call-log.md#foldable-screen-history) now update the orientation preview across activity recreation. Live screen state remains unknown.

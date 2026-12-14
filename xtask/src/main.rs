@@ -511,6 +511,15 @@ fn call_orientation(path: &std::path::Path) -> Result<(), String> {
         return Err("orientation samples exceed 1 MiB".into());
     }
     if bytes.iter().find(|c| !c.is_ascii_whitespace()) == Some(&b'{') {
+        if let Ok(leave) =
+            serde_json::from_slice::<whatsapp_api::model::call_orientation::pip::Leave>(&bytes)
+        {
+            println!(
+                "{}",
+                serde_json::to_string(&leave.project()).map_err(|e| e.to_string())?
+            );
+            return Ok(());
+        }
         if let Ok(trace) =
             serde_json::from_slice::<whatsapp_api::model::call_orientation::pip::Trace>(&bytes)
         {
@@ -521,7 +530,7 @@ fn call_orientation(path: &std::path::Path) -> Result<(), String> {
             return Ok(());
         }
         let trace: whatsapp_api::model::call_orientation::fold::Trace =
-            serde_json::from_slice(&bytes).map_err(|_| "invalid foldable trace")?;
+            serde_json::from_slice(&bytes).map_err(|_| "invalid orientation trace")?;
         println!(
             "{}",
             serde_json::to_string(&trace.project()?).map_err(|e| e.to_string())?

@@ -1,0 +1,37 @@
+# APK-derived structural disassembly: Lcom/whatsapp/calling/ui/VoipActivityV2;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method onUserLeaveHint(V) flags=0x1 registers=3
+  # full signature: Lcom/whatsapp/calling/ui/VoipActivityV2;->onUserLeaveHint()V
+  0000..0006 op=6f invoke-super {v2}, LX/0IV;->onUserLeaveHint()V
+  0006..000c op=1b const-string/jumbo v0, "voip/VoipActivityV2/onUserLeaveHint"
+  000c..0012 op=71 invoke-static {v0}, Lcom/whatsapp/infra/logging/Log;->i(Ljava/lang/String;)V
+  0012..0016 op=54 iget-object v0, v2, Lcom/whatsapp/calling/ui/VoipActivityV2;->A0T:Lcom/whatsapp/contact/ui/picker/ContactPickerFragment;
+  0016..001a op=39 if-nez v0, +0x21
+  001a..001e op=54 iget-object v0, v2, Lcom/whatsapp/calling/ui/VoipActivityV2;->A0Q:Lcom/whatsapp/calling/ui/screenshare/ScreenShareViewModel;
+  001e..0022 op=38 if-eqz v0, +0xc
+  0022..0026 op=62 sget-object v1, Ljava/lang/Boolean;->TRUE:Ljava/lang/Boolean;
+  0026..002a op=54 iget-object v0, v0, Lcom/whatsapp/calling/ui/screenshare/ScreenShareViewModel;->A0G:LX/2PY;
+  002a..0030 op=71 invoke-static {v0, v1}, LX/6oh;->A1V(LX/07e;Ljava/lang/Object;)Z
+  0030..0032 op=0a move-result v0
+  0032..0036 op=39 if-nez v0, +0x13
+  0036..003c op=71 invoke-static {v2}, Lcom/whatsapp/calling/ui/VoipActivityV2;->A2L(Lcom/whatsapp/calling/ui/VoipActivityV2;)Z
+  003c..003e op=0a move-result v0
+  003e..0042 op=38 if-eqz v0, +0xd
+  0042..0048 op=71 invoke-static {v2}, Lcom/whatsapp/calling/ui/VoipActivityV2;->A0Z(Lcom/whatsapp/calling/ui/VoipActivityV2;)Lcom/whatsapp/calling/infra/voipcalling/CallInfo;
+  0048..004a op=0c move-result-object v0
+  004a..0050 op=71 invoke-static {v0, v2}, Lcom/whatsapp/calling/ui/VoipActivityV2;->A2K(Lcom/whatsapp/calling/infra/voipcalling/CallInfo;Lcom/whatsapp/calling/ui/VoipActivityV2;)Z
+  0050..0052 op=0a move-result v0
+  0052..0056 op=38 if-eqz v0, +0x3
+  0056..0058 op=0e return-void
+  0058..005c op=54 iget-object v0, v2, Lcom/whatsapp/calling/ui/VoipActivityV2;->A1u:LX/00x;
+  005c..0062 op=72 invoke-interface {v0}, LX/00x;->get()Ljava/lang/Object;
+  0062..0064 op=0c move-result-object v1
+  0064..0068 op=1f check-cast v1, LX/ENa;
+  0068..006a op=12 const/4 v0, #0x0
+  006a..006e op=5c iput-boolean v0, v1, LX/ENa;->A00:Z
+  006e..0070 op=0e return-void
+  # exception table: 0 try range(s)
+.end method

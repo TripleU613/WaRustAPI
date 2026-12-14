@@ -2470,3 +2470,24 @@ Run `cargo run --locked -p xtask -- apk-call-orientation samples.json` with
 Expect the visible rectangle as source_hint and both booleans true.
 **Unknown** on hardware here. This models the callback only, excluding PiP
 entry, aspect ratio changes and the rendering effects of refresh.
+
+## Leaving the call screen
+
+**Confirmed** from [2.26.43.72](apk/2.26.43.72-call-minimize/).
+VoipActivityV2.onUserLeaveHint skips the attempt with the picker, screen
+share A0G equal to true (6oh.A1V), or failed A2L. A2K needs nonzero mode
+and a call. A separate waiting-room lookup plus self video jumps from
+002c to 006c, bypassing even CallInfo.isEitherSideRequestingUpgrade.
+Otherwise require video, no upgrade on either side, and either raw
+CONNECTED_LONELY or effective ACTIVE with a connected peer
+(CallInfo.isInLonelyState). A0a changes ACTIVE to CALLING or
+PRE_ACCEPT_RECEIVED for peer state 2 or 3 via
+CallInfo.hasOutgoingParticipantInActiveOneToOneCall and
+ParticipantInfo.hasIncomingCall. Its incoming ACCEPT_SENT case cannot
+produce ACTIVE. Builder assertion precedes the entry exception handler.
+
+Use the orientation command above with a single object such as
+`{"mode":1,"sdk":26,"feature":true,"app_op":0,"picker":false,"share_flag":false,"waiting":false,"builder":true,"entered":true,"call":{"state":"active","connected":true,"video":true,"self_video":false,"self_upgrade":false,"peer_upgrade":false}}`
+to get `"entered"`. Null entered models a caught exception.
+**Unknown** on hardware. This projects the entry decision from supplied
+snapshots only. Fragment operations, A1B and fallback ENa writes are omitted.

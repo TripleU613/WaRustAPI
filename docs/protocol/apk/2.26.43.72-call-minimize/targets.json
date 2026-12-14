@@ -1,0 +1,106 @@
+{
+  "leaveA0a": {
+    "class": "Lcom/whatsapp/calling/ui/VoipActivityV2;",
+    "file": "leaveA0a.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0a",
+    "method_shorty": "LL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/pip.rs"
+    ]
+  },
+  "leaveA1V": {
+    "class": "LX/6oh;",
+    "file": "leaveA1V.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A1V",
+    "method_shorty": "ZLL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/pip.rs"
+    ]
+  },
+  "leaveA2K": {
+    "class": "Lcom/whatsapp/calling/ui/VoipActivityV2;",
+    "file": "leaveA2K.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A2K",
+    "method_shorty": "ZLL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/pip.rs"
+    ]
+  },
+  "leavehasIncomingCall": {
+    "class": "Lcom/whatsapp/calling/infra/ParticipantInfo;",
+    "file": "leavehasIncomingCall.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "hasIncomingCall",
+    "method_shorty": "Z",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/pip.rs"
+    ]
+  },
+  "leavehasOutgoingParticipantInActiveOneToOneCall": {
+    "class": "Lcom/whatsapp/calling/infra/voipcalling/CallInfo;",
+    "file": "leavehasOutgoingParticipantInActiveOneToOneCall.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "hasOutgoingParticipantInActiveOneToOneCall",
+    "method_shorty": "Z",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/pip.rs"
+    ]
+  },
+  "leaveisEitherSideRequestingUpgrade": {
+    "class": "Lcom/whatsapp/calling/infra/voipcalling/CallInfo;",
+    "file": "leaveisEitherSideRequestingUpgrade.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "isEitherSideRequestingUpgrade",
+    "method_shorty": "Z",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/pip.rs"
+    ]
+  },
+  "leaveisInLonelyState": {
+    "class": "Lcom/whatsapp/calling/infra/voipcalling/CallInfo;",
+    "file": "leaveisInLonelyState.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "isInLonelyState",
+    "method_shorty": "Z",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/pip.rs"
+    ]
+  },
+  "leaveonUserLeaveHint": {
+    "class": "Lcom/whatsapp/calling/ui/VoipActivityV2;",
+    "file": "leaveonUserLeaveHint.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "onUserLeaveHint",
+    "method_shorty": "V",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/pip.rs"
+    ]
+  }
+}
