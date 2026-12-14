@@ -1,3 +1,5 @@
+**Ordinary reminder styles (2026-12-13, offline).** [Plain reminders](docs/protocol/call-log.md#ordinary-reminder-style-detection) detect nested styles and code under 0x5d63. Alternate parsing and handset agreement remain open.
+
 **Special spoiler detection (2026-12-13, offline).** [Paired bars](docs/protocol/call-log.md#special-spoiler-detection) now produce kind 15 ranges automatically with the Android limit. Mixed styles and handset behavior remain open.
 
 **Special reminders (2026-12-13, offline).** [Incoming text](docs/protocol/call-log.md#special-reminder-formatting) resolves supplied kinds and flags before mentions. Automatic range recognition and handset display remain open.

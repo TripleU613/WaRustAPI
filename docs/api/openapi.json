@@ -2791,6 +2791,34 @@
       "description": "Scan UTF-16 text for standalone paired-bar ranges using feature_56cd and limit_input from 1mz.A00. Returns kind 15 ranges without masking text."
     },
     {
+      "symbol": "whatsapp_api::model::call_log::OrdinaryReminderStyles",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Ordinary plain-string parser for feature 0x5d63 with limit_input and removal strategy."
+    },
+    {
+      "symbol": "whatsapp_api::model::call_log::OrdinaryReminderStyles::detect",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Detect bold, italic, strike, inline and fenced code ranges in completion order using UTF-16 offsets."
+    },
+    {
+      "symbol": "whatsapp_api::model::call_log::OrdinaryReminderStyles::strip",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Scan and remove ordinary style markers, preserving literal markers inside code."
+    },
+    {
+      "symbol": "whatsapp_api::model::call_log::OrdinaryReminderStyles::formatter",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Process Ordinary before mentions and delegate other stages."
+    },
+    {
       "symbol": "whatsapp_api::model::call_log::SpecialReminderRange",
       "x-cli": null,
       "x-transport": ["library"],

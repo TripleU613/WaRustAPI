@@ -32,6 +32,11 @@ pub(super) fn whitespace(unit: u16) -> bool {
     matches!(unit,9..=13|28..=32|0x1680|0x2000..=0x2006|0x2008..=0x200a|0x2028|0x2029|0x205f|0x3000)
 }
 
+// Ici.A00 chooses the same range budget for both parsers.
+pub(super) fn range_limit(input: i32) -> usize {
+    if input >= 0x7db { 0x400 } else { 0x200 }
+}
+
 impl SpecialReminderRange {
     /// Detect spoiler ranges in the special reminder parser's paired-bar branch.
     /// Supply the resolved 0x56cd switch and the 1mz.A00 result. Other styles
@@ -42,7 +47,7 @@ impl SpecialReminderRange {
         let mut result = Vec::new();
         if feature_56cd {
             // Android 2.26.43.72 Ici.A00 compares 1mz.A00 against 0x7db.
-            let limit = if limit_input >= 0x7db { 0x400 } else { 0x200 };
+            let limit = range_limit(limit_input);
             visit_pairs(text, |range| {
                 // Ici.A0C 0a32–0a66 sets JzD.A02 to 15 before checking size.
                 result.push(Self { range, kind: 15 });

@@ -1,0 +1,46 @@
+# APK-derived structural disassembly: LX/Icw;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A00(LL) flags=0x19 registers=9
+  # full signature: LX/Icw;->A00(Ljava/lang/CharSequence;)Ljava/util/List;
+  0000..0002 op=12 const/4 v2, #0x0
+  0002..0006 op=20 instance-of v0, v8, Landroid/text/Spanned;
+  0006..000a op=38 if-eqz v0, +0x3f
+  000a..000c op=07 move-object v7, v8
+  000c..0010 op=1f check-cast v7, Landroid/text/Spanned;
+  0010..0016 op=72 invoke-interface {v8}, Ljava/lang/CharSequence;->length()I
+  0016..0018 op=0a move-result v1
+  0018..001c op=1c const-class v0, LX/Key;
+  001c..001e op=12 const/4 v6, #0x0
+  001e..0024 op=72 invoke-interface {v7, v2, v1, v0}, Landroid/text/Spanned;->getSpans(IILjava/lang/Class;)[Ljava/lang/Object;
+  0024..0026 op=0c move-result-object v5
+  0026..002a op=1f check-cast v5, [LX/Key;
+  002a..002e op=38 if-eqz v5, +0x2d
+  002e..0030 op=21 array-length v4, v5
+  0030..0034 op=38 if-eqz v4, +0x2a
+  0034..003a op=71 invoke-static {}, LX/1Xl;->A18()Ljava/util/ArrayList;
+  003a..003c op=0c move-result-object v3
+  003c..0040 op=46 aget-object v0, v5, v6
+  0040..0046 op=72 invoke-interface {v7, v0}, Landroid/text/Spanned;->getSpanStart(Ljava/lang/Object;)I
+  0046..0048 op=0a move-result v2
+  0048..004e op=72 invoke-interface {v7, v0}, Landroid/text/Spanned;->getSpanEnd(Ljava/lang/Object;)I
+  004e..0050 op=0a move-result v1
+  0050..0052 op=12 const/4 v0, #0xff (-1)
+  0052..0056 op=32 if-eq v2, v0, +0x14
+  0056..005a op=32 if-eq v1, v0, +0x12
+  005a..0060 op=71 invoke-static {v2}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+  0060..0062 op=0c move-result-object v2
+  0062..0068 op=71 invoke-static {v1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+  0068..006a op=0c move-result-object v1
+  006a..006e op=22 new-instance v0, LX/08T;
+  006e..0074 op=70 invoke-direct {v0, v2, v1}, LX/08T;-><init>(Ljava/lang/Object;Ljava/lang/Object;)V
+  0074..007a op=6e invoke-virtual {v3, v0}, Ljava/util/AbstractCollection;->add(Ljava/lang/Object;)Z
+  007a..007e op=d8 add-int/lit8 v6, v6, #0x1
+  007e..0082 op=34 if-lt v6, v4, -0x21
+  0082..0084 op=11 return-object v3
+  0084..0088 op=62 sget-object v0, LX/01k;->A00:LX/01k;
+  0088..008a op=11 return-object v0
+  # exception table: 0 try range(s)
+.end method

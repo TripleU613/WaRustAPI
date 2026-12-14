@@ -1,0 +1,93 @@
+{
+  "preview0FvA01": {
+    "class": "LX/0Fv;",
+    "file": "preview0FvA01.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A01",
+    "method_shorty": "ZC",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log/message_styles.rs"
+    ]
+  },
+  "previewIcnA00": {
+    "class": "LX/Icn;",
+    "file": "previewIcnA00.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A00",
+    "method_shorty": "ZCCC",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log/message_styles.rs"
+    ]
+  },
+  "previewIcnA02": {
+    "class": "LX/Icn;",
+    "file": "previewIcnA02.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A02",
+    "method_shorty": "LLL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log/message_styles.rs"
+    ]
+  },
+  "previewIcnclinit": {
+    "class": "LX/Icn;",
+    "file": "previewIcnclinit.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "<clinit>",
+    "method_shorty": "V",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log/message_styles.rs"
+    ]
+  },
+  "previewIcoinit": {
+    "class": "LX/Ico;",
+    "file": "previewIcoinit.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "<init>",
+    "method_shorty": "VLIZZZ",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log/message_styles.rs"
+    ]
+  },
+  "previewIcwA00": {
+    "class": "LX/Icw;",
+    "file": "previewIcwA00.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A00",
+    "method_shorty": "LL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log/message_styles.rs"
+    ]
+  },
+  "previewJz2init": {
+    "class": "LX/Jz2;",
+    "file": "previewJz2init.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "<init>",
+    "method_shorty": "VLIII",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log/message_styles.rs"
+    ]
+  }
+}

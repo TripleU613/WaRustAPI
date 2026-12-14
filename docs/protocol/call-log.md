@@ -2221,3 +2221,33 @@ Stripping markers first would expose the content. The notification mask keeps
 its own uncapped behavior.
 **Unknown.** Other syntax can compete for the same budget or skip a candidate.
 Mixed styles, device Unicode data and live flag values remain unverified.
+
+
+### Ordinary reminder style detection
+
+**Confirmed in Android 2.26.43.72.** With null Ich and 0x5d63 enabled,
+[Ici.A0C](apk/2.26.43.72-call-reminder-rich-parser/previewIciA0C.txt)
+0084–00ee calls Icn.A02. The [Ico constructor](apk/2.26.43.72-call-reminder-rich-styles/previewIcoinit.txt)
+sets both code switches and leaves the paired-bar switch false.
+[Icw.A00](apk/2.26.43.72-call-reminder-rich-styles/previewIcwA00.txt)
+gets exclusions from Spanned inputs. Plain strings have none.
+
+[Icn.A02](apk/2.26.43.72-call-reminder-rich-styles/previewIcnA02.txt)
+0118–01a8 tracks four openers. Closing a style cancels later openers
+(00e8–0116). Even an empty pair jumps to this cleanup at 019e.
+Inline code first removes completed children (01a8–01ec,
+052c). Triple backticks close only around nonblank content, discard
+contained styles and clear the four slots (025a–0358). LF clears those
+slots without losing the open fence. [Icn.A00](apk/2.26.43.72-call-reminder-rich-styles/previewIcnA00.txt)
+checks UTF-16 character categories and keycap exceptions.
+[0Fv.A01](apk/2.26.43.72-call-reminder-rich-styles/preview0FvA01.txt)
+includes Java space characters. The two [shrug offsets](apk/2.26.43.72-call-reminder-rich-styles/previewIcnclinit.txt)
+protect its underscores. [Jz2](apk/2.26.43.72-call-reminder-rich-styles/previewJz2init.txt)
+stores inclusive marker positions. Ici.A0C adds width to start and
+subtracts width from end before adding one.
+
+**Inferred.** OrdinaryReminderStyles keeps completion order and projects
+plain content through the existing removal strategies. Wrap the mention
+formatter to scan before mention substitution.
+**Unknown.** The alternate parser, Android exclusion spans, device Unicode
+version and handset output remain unverified.

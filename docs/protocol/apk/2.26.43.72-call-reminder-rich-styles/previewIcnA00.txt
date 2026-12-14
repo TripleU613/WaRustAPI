@@ -1,0 +1,53 @@
+# APK-derived structural disassembly: LX/Icn;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A00(ZCCC) flags=0x12 registers=7
+  # full signature: LX/Icn;->A00(CCC)Z
+  0000..0006 op=14 const v0, #0xfe0f
+  0006..000a op=32 if-eq v5, v0, +0x7
+  000a..000e op=13 const/16 v1, #0x20e3
+  000e..0010 op=12 const/4 v0, #0x0
+  0010..0014 op=33 if-ne v5, v1, +0x3
+  0014..0016 op=12 const/4 v0, #0x1
+  0016..0018 op=12 const/4 v2, #0x0
+  0018..001c op=39 if-nez v0, +0x43
+  001c..0022 op=14 const v0, #0xfe0f
+  0022..0026 op=32 if-eq v6, v0, +0x3e
+  0026..002a op=13 const/16 v0, #0x20e3
+  002a..002e op=32 if-eq v6, v0, +0x3a
+  002e..0034 op=71 invoke-static {v5}, Ljava/lang/Character;->getType(C)I
+  0034..0036 op=0a move-result v0
+  0036..0038 op=8d int-to-byte v1, v0
+  0038..003a op=12 const/4 v0, #0x6
+  003a..003e op=32 if-eq v1, v0, +0x30
+  003e..0042 op=13 const/16 v0, #0x8
+  0042..0046 op=32 if-eq v1, v0, +0x2c
+  0046..004c op=14 const v0, #0xd800
+  004c..0050 op=36 if-gt v0, v5, +0x22
+  0050..0056 op=14 const v0, #0xe000
+  0056..005a op=35 if-ge v5, v0, +0x1d
+  005a..0060 op=71 invoke-static {v4}, Ljava/lang/Character;->isHighSurrogate(C)Z
+  0060..0062 op=0a move-result v0
+  0062..0066 op=38 if-eqz v0, +0xa
+  0066..006c op=71 invoke-static {v5}, Ljava/lang/Character;->isLowSurrogate(C)Z
+  006c..006e op=0a move-result v0
+  006e..0072 op=38 if-eqz v0, +0x4
+  0072..0074 op=12 const/4 v0, #0x0
+  0074..0076 op=0f return v0
+  0076..007c op=71 invoke-static {v5}, Ljava/lang/Character;->isHighSurrogate(C)Z
+  007c..007e op=0a move-result v0
+  007e..0082 op=38 if-eqz v0, +0x10
+  0082..0088 op=71 invoke-static {v6}, Ljava/lang/Character;->isLowSurrogate(C)Z
+  0088..008a op=0a move-result v0
+  008a..008e op=38 if-eqz v0, +0xa
+  008e..0090 op=28 goto -0xe
+  0090..0096 op=71 invoke-static {v5}, Ljava/lang/Character;->isLetterOrDigit(C)Z
+  0096..0098 op=0a move-result v0
+  0098..009a op=0f return v0
+  009a..009c op=12 const/4 v0, #0x1
+  009c..009e op=0f return v0
+  009e..00a0 op=0f return v2
+  # exception table: 0 try range(s)
+.end method
