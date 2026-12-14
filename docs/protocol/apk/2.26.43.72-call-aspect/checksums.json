@@ -1,0 +1,38 @@
+{
+  "aspectDmRA01.txt": {
+    "bytes": 3022,
+    "sha256": "3e2f974b79747ba46e088779517e2fd8aba03a5199f9b574c47e7fc91379018d"
+  },
+  "aspectDmRA11.txt": {
+    "bytes": 1776,
+    "sha256": "de350587af4fb2fb969b5ba07098d2bbe16d73ea71d458558fcc6779eaddf394"
+  },
+  "aspectF2KA01.txt": {
+    "bytes": 3591,
+    "sha256": "04144d3f4c3edd5dbad561345def0f30cf8982425819c714070463c80dba81c3"
+  },
+  "aspectVoipActivityV2A1I.txt": {
+    "bytes": 1688,
+    "sha256": "b693269f7d8fd2b894de14529d18d6c786b05f485ebef287f9a08ab32a42c528"
+  },
+  "aspectVoipActivityV2onCreate.txt": {
+    "bytes": 109848,
+    "sha256": "21bbd9e4ee8fd35990155bc6fcc090d2213757488e87282e2b07ca6c508bf856"
+  },
+  "inventory.json": {
+    "bytes": 2741,
+    "sha256": "362fcbfe5a062331bf8c4ee4c0eb6b616ee57b7a34d020c1a8b631aa9740a13a"
+  },
+  "manifest.json": {
+    "bytes": 1000,
+    "sha256": "af9eafff8b7060c2d4513d4adb98ec0d35c98c8b86dcf2b4ab47a31ae8fd25ef"
+  },
+  "targets.json": {
+    "bytes": 1917,
+    "sha256": "21164cce80911e5673ddf638fc09500da2a20028a69a74fc6fef6c2429ebc985"
+  },
+  "tokens.json": {
+    "bytes": 23020,
+    "sha256": "eb23b56ce46354e68e6c09f38d69e568e8c3a7c012bc02450e15454531cb002a"
+  }
+}

@@ -1,5 +1,7 @@
 **Animated WAS timing (2026-12-14, offline).** [Scalar keyframes](docs/protocol/sticker-packs.md#animated-time-remapping) support holds, linear segments, cubic easing and incoming control correction on backwards paths. Expressions and unsupported curves retain the host fallback.
 
+**Call aspect ratio (offline).** [PiP sizing](docs/protocol/call-log.md#picture-in-picture-aspect-ratio) models preview selection, rotation, bounds and submission. Hardware unverified.
+
 **Call Back dispatch (offline).** [Back callback](docs/protocol/call-log.md#back-dispatch) projects overlay priority, PiP and fallback actions. Hardware unverified.
 
 **Call minimization (offline).** [Leave callback](docs/protocol/call-log.md#leaving-the-call-screen) models PiP eligibility and supplied system outcomes. Hardware unverified.

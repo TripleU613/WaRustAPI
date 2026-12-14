@@ -1,0 +1,22 @@
+# APK-derived structural disassembly: Lcom/whatsapp/calling/ui/VoipActivityV2;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A1I(VLL) flags=0x9 registers=3
+  # full signature: Lcom/whatsapp/calling/ui/VoipActivityV2;->A1I(Landroid/util/Rational;Lcom/whatsapp/calling/ui/VoipActivityV2;)V
+  0000..0006 op=71 invoke-static {v2}, Lcom/whatsapp/calling/ui/VoipActivityV2;->A2L(Lcom/whatsapp/calling/ui/VoipActivityV2;)Z
+  0006..0008 op=0a move-result v0
+  0008..000c op=38 if-eqz v0, +0x16
+  000c..0010 op=54 iget-object v0, v2, Lcom/whatsapp/calling/ui/VoipActivityV2;->A04:Landroid/app/PictureInPictureParams$Builder;
+  0010..0014 op=38 if-eqz v0, +0x12
+  0014..001a op=6e invoke-virtual {v0, v1}, Landroid/app/PictureInPictureParams$Builder;->setAspectRatio(Landroid/util/Rational;)Landroid/app/PictureInPictureParams$Builder;
+  001a..001e op=55 iget-boolean v0, v2, Lcom/whatsapp/calling/ui/VoipActivityV2;->A0t:Z
+  001e..0022 op=38 if-eqz v0, +0xb
+  0022..0026 op=54 iget-object v0, v2, Lcom/whatsapp/calling/ui/VoipActivityV2;->A04:Landroid/app/PictureInPictureParams$Builder;
+  0026..002c op=6e invoke-virtual {v0}, Landroid/app/PictureInPictureParams$Builder;->build()Landroid/app/PictureInPictureParams;
+  002c..002e op=0c move-result-object v0
+  002e..0034 op=6e invoke-virtual {v2, v0}, Lcom/whatsapp/calling/ui/VoipActivityV2;->setPictureInPictureParams(Landroid/app/PictureInPictureParams;)V
+  0034..0036 op=0e return-void
+  # exception table: 0 try range(s)
+.end method

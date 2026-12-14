@@ -188,7 +188,7 @@ impl Leave {
 }
 
 // VoipActivityV2.A2L and A2D.
-fn allowed(sdk: i32, feature: bool, app_op: Option<i32>) -> bool {
+pub(super) fn allowed(sdk: i32, feature: bool, app_op: Option<i32>) -> bool {
     sdk >= 26 && feature && app_op == Some(0)
 }
 

@@ -2512,3 +2512,24 @@ Run the orientation command above with
 for `["hide_panel","reset_model"]`. Missing model means absent.
 **Unknown** on hardware. Helper effects are reported as calls, without
 rendering, logging or executing the superclass.
+
+## Picture-in-picture aspect ratio
+
+**Confirmed** from [Android 2.26.43.72](apk/2.26.43.72-call-aspect/).
+VoipActivityV2.onCreate sets v2 to 2 at 08ea and swaps the display
+dimensions only for that orientation at 09ac. DmR.A11 stores this default
+and publishes A01 from SDK 26. Missing participant or point uses the default.
+F2K.A01 receives a null first argument. For self it prefers current then
+cached adjusted preview. For peers, current preview ordered long side first
+overrides the video size. Video quarter turns minus requested nonnegative
+rotation determine the axis swap. DmR.A01 limits the ratio to 100/239
+through 239/100 using exact comparisons. [Android Rational](https://developer.android.com/reference/android/util/Rational)
+orders NaN above finite values, so zero denominators reach the upper limit
+for nonnegative dimensions. A1I needs A2L and a builder to set the ratio,
+then A0t for immediate submission.
+
+Run the orientation command above with
+`{"aspect":[1920,1080],"orientation":2,"participant":{"remote":{"video":[640,480],"turns":1,"rotated":false,"rotation":0}},"sdk":26,"feature":true,"app_op":0,"builder":true,"active":false}`
+to get ratio [3,4] and a builder update without submission.
+**Unknown** on hardware. Application assumes delivery of the published
+ratio to A1I. No observer timing or window rendering is simulated.

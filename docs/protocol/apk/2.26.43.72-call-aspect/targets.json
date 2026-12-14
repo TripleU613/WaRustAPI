@@ -1,0 +1,67 @@
+{
+  "aspectDmRA01": {
+    "class": "LX/DmR;",
+    "file": "aspectDmRA01.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A01",
+    "method_shorty": "LL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/aspect.rs"
+    ]
+  },
+  "aspectDmRA11": {
+    "class": "LX/DmR;",
+    "file": "aspectDmRA11.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A11",
+    "method_shorty": "VL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/aspect.rs"
+    ]
+  },
+  "aspectF2KA01": {
+    "class": "LX/F2K;",
+    "file": "aspectF2KA01.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A01",
+    "method_shorty": "LLLLI",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/aspect.rs"
+    ]
+  },
+  "aspectVoipActivityV2A1I": {
+    "class": "Lcom/whatsapp/calling/ui/VoipActivityV2;",
+    "file": "aspectVoipActivityV2A1I.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A1I",
+    "method_shorty": "VLL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/aspect.rs"
+    ]
+  },
+  "aspectVoipActivityV2onCreate": {
+    "class": "Lcom/whatsapp/calling/ui/VoipActivityV2;",
+    "file": "aspectVoipActivityV2onCreate.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "onCreate",
+    "method_shorty": "VL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/aspect.rs"
+    ]
+  }
+}
