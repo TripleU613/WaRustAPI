@@ -4,7 +4,7 @@ use table::{EDGES, NODES};
 
 // 1cd.A00(reader, false). A failed transition uses only the current
 // node's fallback, even when an earlier prefix had a valid match.
-fn width(input: impl Iterator<Item = char>) -> u8 {
+pub(in crate::model) fn width(input: impl Iterator<Item = char>) -> u8 {
     let mut node = 0;
     for c in input {
         let (start, fallback) = NODES[node];

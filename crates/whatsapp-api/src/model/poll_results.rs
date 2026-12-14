@@ -7,7 +7,7 @@ pub use ack::{
 mod conflicts;
 mod creator_edit;
 pub use creator_edit::PollEditError;
-mod emoji;
+pub(super) mod emoji;
 mod images;
 pub use images::{
     PollImageCache, PollImageCallback, PollImageEffects, PollImageLink, PollImageState,

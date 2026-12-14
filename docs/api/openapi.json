@@ -2840,11 +2840,25 @@
       "description": "Track existing flagged spans through special content and delimiter deletions. Invalid edits leave positions unchanged."
     },
     {
+      "symbol": "whatsapp_api::model::call_log::OrdinaryReminderStyles::detect_android",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Select the ordinary parser with feature_5d63 and detect UTF-16 ranges with LX/Key exclusions."
+    },
+    {
+      "symbol": "whatsapp_api::model::call_log::OrdinaryReminderStyles::android_formatter",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Select the ordinary plain text parser before mentions and forward all other stages."
+    },
+    {
       "symbol": "whatsapp_api::model::call_log::OrdinaryReminderStyles",
       "x-cli": null,
       "x-transport": ["library"],
       "x-live": false,
-      "description": "Ordinary text parser for feature 0x5d63 with limit_input and removal strategy."
+      "description": "Ordinary text parser defaulting to enabled 0x5d63 with limit_input and removal strategy."
     },
     {
       "symbol": "whatsapp_api::model::call_log::OrdinaryReminderStyles::detect",

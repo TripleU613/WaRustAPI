@@ -2249,7 +2249,7 @@ subtracts width from end before adding one.
 **Inferred.** OrdinaryReminderStyles keeps completion order and projects
 plain content through the existing removal strategies. Wrap the mention
 formatter to scan before mention substitution.
-**Unknown.** The alternate parser, device Unicode
+**Unknown.** Device Unicode
 version and handset output remain unverified.
 
 
@@ -2299,3 +2299,32 @@ position API lacks flags and stays limited to batch remapping.
 
 **Unknown.** Device framework differences, watcher effects, newly created
 display spans and handset rendering have no live verification.
+
+
+### Alternate ordinary reminder parser
+
+**Confirmed in Android 2.26.43.72.** With null Ich, 0x5d63 off and
+[Ici.A0B](apk/2.26.43.72-call-reminder-rich-markers/previewIciA0B.txt)
+passing false, [Ici.A0C](apk/2.26.43.72-call-reminder-rich-parser/previewIciA0C.txt)
+branches at 00b0 to 022c. At 027a–02ae it checks
+[1cd.A00](apk/2.26.43.72-call-reminder-rich-legacy/preview1cdA00.txt)
+before span exclusions. [1cc.A03](apk/2.26.43.72-call-reminder-rich-legacy/preview1ccA03.txt)
+calls [1cc.A04](apk/2.26.43.72-call-reminder-rich-legacy/preview1ccA04.txt)
+to consume the matched count in UTF-16 units, skipping internal variation
+selectors and absorbing one trailing U+FE0F. The preceding emoji permits
+a marker to close even though the history register holds a space.
+Excluded units instead set both history registers to U+2060.
+
+The opening test at 04be–051a accepts Java whitespace and the 19 characters
+in [Ici.A09's static set](apk/2.26.43.72-call-reminder-rich-parser/previewIciclinit.txt).
+At 07d0–080c a following letter or decimal digit blocks a close. The test
+reads a full code point. The final boolean disables single backticks at
+0aa6. Triple backticks still delimit nonblank multiline code at 085c–098c.
+Closing the fence drops contained styles and resets openers.
+
+**Inferred.** OrdinaryReminderStyles::detect_android and android_formatter
+use the same compiled emoji trie as poll labels. The default methods
+retain their previous 0x5d63-enabled behavior. Select the alternate branch
+explicitly with false.
+**Unknown.** The actual setting, device-specific Unicode data, mixed
+special incoming markup and handset rendering remain unverified.

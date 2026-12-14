@@ -6,7 +6,8 @@ use icu_properties::{
 };
 use std::ops::Range;
 
-/// Ordinary reminders with the 0x5d63 parser selected.
+/// Ordinary reminder settings. The default methods select 0x5d63.
+/// Use detect_android or android_formatter to supply the switch.
 #[derive(Clone, Copy, Debug)]
 pub struct OrdinaryReminderStyles {
     /// 1mz.A00 input to Ici.A00.
@@ -68,16 +69,7 @@ impl OrdinaryReminderStyles {
     /// half-open UTF-16 intervals suppress marker recognition within them.
     /// Ignore detached spans with either endpoint equal to -1.
     pub fn detect_spanned(self, text: &[u16], key_spans: &[Range<i32>]) -> Vec<ReminderRange> {
-        // Icw.A00 filters detached endpoints. Icn.A02 tests membership
-        // regardless of list order, so a sorted sweep handles overlaps.
-        let mut spans: Vec<_> = key_spans
-            .iter()
-            .filter(|s| s.start != -1 && s.end != -1 && s.start < s.end)
-            .map(|s| s.start.max(0) as usize..s.end.max(0) as usize)
-            .collect();
-        spans.sort_unstable_by_key(|r| r.start);
-        let mut pending = spans.into_iter().peekable();
-        let mut until = 0;
+        let mut excluded = exclusions(key_spans);
         let limit = message_mask::range_limit(self.limit_input);
         let mut out = Vec::new();
         let mut open = [None; 4];
@@ -85,10 +77,7 @@ impl OrdinaryReminderStyles {
         let mut closed = None;
         let mut history = [32, 32];
         for (i, &unit) in text.iter().enumerate() {
-            while let Some(span) = pending.next_if(|r| r.start <= i) {
-                until = until.max(span.end);
-            }
-            if i < until {
+            if excluded(i) {
                 // Icn.A02 0092–00a2 keeps pending styles and fences.
                 history = [0xfffc; 2];
                 continue;
@@ -224,6 +213,26 @@ impl OrdinaryReminderStyles {
                 next(step, text)
             }
         }
+    }
+}
+
+// Both parsers visit offsets in ascending order.
+pub(super) fn exclusions(key_spans: &[Range<i32>]) -> impl FnMut(usize) -> bool {
+    // Icw.A00 filters detached endpoints. Icn.A02 tests membership
+    // regardless of list order, so a sorted sweep handles overlaps.
+    let mut spans: Vec<_> = key_spans
+        .iter()
+        .filter(|s| s.start != -1 && s.end != -1 && s.start < s.end)
+        .map(|s| s.start.max(0) as usize..s.end.max(0) as usize)
+        .collect();
+    spans.sort_unstable_by_key(|r| r.start);
+    let mut pending = spans.into_iter().peekable();
+    let mut until = 0;
+    move |i| {
+        while let Some(span) = pending.next_if(|r| r.start <= i) {
+            until = until.max(span.end);
+        }
+        i < until
     }
 }
 

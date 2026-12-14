@@ -1,3 +1,5 @@
+**Alternate ordinary reminders (2026-12-13, offline).** [Android parser selection](docs/protocol/call-log.md#alternate-ordinary-reminder-parser) supports both values of 0x5d63 with emoji-aware scanning. Mixed special markup and handset output remain open.
+
 **Sequential reminder spans (2026-12-13, offline).** [Flagged span tracking](docs/protocol/call-log.md#sequential-reminder-spans) handles existing Android spans during ordinary and special deletions using Android 15 rules. Watchers and handset behavior remain unverified.
 
 **Reminder spans (2026-12-13, offline).** [Exclusions and batch remapping](docs/protocol/call-log.md#reminder-span-exclusions) now handle supplied Android span positions. Sequential edit affinity and handset behavior remain open.
