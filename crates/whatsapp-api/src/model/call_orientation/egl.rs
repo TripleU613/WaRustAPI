@@ -81,6 +81,16 @@ impl Inputs {
 
     /// A0J gates post-release dispatch and A0F selects safe handler shutdown.
     pub fn with_port_flags(&self, gate: bool, safe: bool) -> Trace {
+        self.with_window_flags(gate, safe, Default::default())
+    }
+
+    /// Apply the allocation's constructor flags to surface setup.
+    pub fn with_window_flags(
+        &self,
+        gate: bool,
+        safe: bool,
+        flags: super::egl_surface::window_setup::Flags,
+    ) -> Trace {
         let mut calls = Vec::new();
         if !self.alive {
             return Trace {
@@ -115,7 +125,7 @@ impl Inputs {
             }
         }
         Trace {
-            steps: super::egl_surface::project(&self.operations, gate, safe),
+            steps: super::egl_surface::project(&self.operations, gate, safe, flags),
             calls,
             outcome: Outcome::Stored,
             diagnostic: None,

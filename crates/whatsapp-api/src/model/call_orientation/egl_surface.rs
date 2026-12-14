@@ -1,6 +1,10 @@
 //! Android 2.26.43.72 MX4 and T13 surface transitions after RQQ message 4.
 use serde::{Deserialize, Serialize};
 
+/// Window availability and renderer initialization.
+#[path = "window_setup.rs"]
+pub mod window_setup;
+
 /// Window argument supplied to MX4.A02.
 #[derive(Debug, Clone, Copy, Deserialize)]
 #[serde(rename_all = "snake_case")]
@@ -17,6 +21,8 @@ pub enum Window {
 #[derive(Debug, Clone, Copy, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum Operation {
+    /// T13.CKg with computed setup result.
+    Setup(window_setup::Setup),
     /// T13 listener and surface callbacks.
     Listener(super::listeners::Event),
     /// T13.release including the handler shutdown decision.
@@ -55,6 +61,12 @@ pub enum Operation {
 #[derive(Debug, PartialEq, Eq, Serialize)]
 #[serde(rename_all = "snake_case")]
 pub enum Request {
+    /// Update a cached SurfaceTexture after deferred delivery.
+    UpdateTexture,
+    /// Tbe.init arguments.
+    InitRenderer(i32, bool),
+    /// Replace background-color message 8.
+    QueueBackground,
     /// Immediate CCg for a newly submitted listener ordinal.
     Immediate(u32),
     /// Count of CCg targets at first notification.
@@ -144,6 +156,8 @@ pub enum Request {
 #[derive(Debug, PartialEq, Eq, Serialize)]
 #[serde(rename_all = "snake_case")]
 pub enum ResultCode {
+    /// TBm.call result.
+    Setup(i32),
     /// A retained frame needs a delivery snapshot before shutdown can be projected.
     MissingDelivery,
     /// Holder ordinal or null.
@@ -191,6 +205,8 @@ pub struct Step {
 
 #[derive(Default)]
 struct Handles {
+    flags: window_setup::Flags,
+    initialized: Option<bool>,
     safe: bool,
     port_released: bool,
     textures: super::texture::Queue,
@@ -240,6 +256,9 @@ impl Handles {
         {
             return ResultCode::MissingDelivery;
         }
+        if let Some(pending) = &mut input.pending {
+            pending.ready = self.initialized.unwrap_or(pending.ready);
+        }
         self.port_released = true;
         input.connected = self.counters.registry.clear(input.connected);
         let mut result = ResultCode::Ok;
@@ -257,6 +276,7 @@ impl Handles {
     fn apply(&mut self, op: Operation, calls: &mut Vec<Request>) -> ResultCode {
         use ResultCode as R;
         match op {
+            Operation::Setup(input) => return self.setup(input, calls),
             Operation::Listener(event) => self.counters.listener(event, self.port_released, calls),
             Operation::PortRelease(input) => return self.shutdown(input, calls),
             Operation::Holder(super::holder::Action::Create(..)) if self.port_released => {
@@ -272,11 +292,13 @@ impl Handles {
             }
             Operation::Holder(action) => return self.textures.holder(action, calls),
             Operation::Texture(args, accepted) => return self.textures.submit(args, accepted),
-            Operation::DeliverTexture(input) => {
+            Operation::DeliverTexture(mut input) => {
+                input.ready = self.initialized.unwrap_or(input.ready);
                 return self.textures.deliver(input, self.surface, calls);
             }
             Operation::TextureStarted => self.textures.notify(&mut self.counters, calls),
             Operation::Frame(mut frame) => {
+                frame.ready = self.initialized.unwrap_or(frame.ready);
                 frame.dispatch.port_released |= self.port_released;
                 frame.dispatch.posted &= !self.port_released;
                 return self.counters.render(frame, self.gate, self.surface, calls);
@@ -329,6 +351,7 @@ impl Handles {
             Operation::Release(ok) => return self.release(calls, ok),
             Operation::Cleanup(first, second) => {
                 // T13.A05 invokes A03 and A06 before A05 repeats both.
+                self.initialized = Some(false);
                 calls.extend([Request::ReleaseRenderer, Request::Detach]);
                 if !first {
                     return R::CurrentFailed;
@@ -341,10 +364,16 @@ impl Handles {
     }
 }
 
-pub(super) fn project(operations: &[Operation], gate: bool, safe: bool) -> Vec<Step> {
+pub(super) fn project(
+    operations: &[Operation],
+    gate: bool,
+    safe: bool,
+    flags: window_setup::Flags,
+) -> Vec<Step> {
     let mut handles = Handles {
         gate,
         safe,
+        flags,
         ..Handles::default()
     };
     operations
@@ -378,6 +407,7 @@ mod tests {
             ],
             false,
             false,
+            Default::default(),
         );
         assert!(steps[1].surface);
         assert!(!steps[2].surface && !steps[2].released);

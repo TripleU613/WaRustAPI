@@ -54,6 +54,17 @@ impl Dispatch {
 }
 
 impl Counters {
+    pub(super) fn finish_window(
+        &mut self,
+        id: u32,
+        code: i32,
+        flags: super::egl_surface::window_setup::Flags,
+        calls: &mut Vec<Request>,
+    ) {
+        self.started = false;
+        self.registry
+            .finish(id, code, flags.remote, flags.preview, calls);
+    }
     pub(super) fn listener(
         &mut self,
         event: super::listeners::Event,

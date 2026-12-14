@@ -35,6 +35,35 @@ pub(super) struct Registry {
 }
 
 impl Registry {
+    pub(super) fn replace(&self, id: u32) -> bool {
+        self.reference && self.window != Some(id) && !self.delegate
+    }
+    pub(super) fn finish(
+        &mut self,
+        id: u32,
+        result: i32,
+        remote: bool,
+        preview: bool,
+        calls: &mut Vec<Request>,
+    ) {
+        if result != 0 {
+            calls.push(Request::WindowFailure(result));
+            return;
+        }
+        if !self.connected.unwrap_or(false) {
+            self.connected = Some(true);
+            calls.push(Request::WindowConnected);
+        } else if remote {
+            calls.push(Request::WindowResumed);
+        }
+        self.window = Some(id);
+        self.reference = true;
+        calls.push(Request::WindowAvailable(true));
+        if preview && !self.delegate {
+            calls.push(Request::PostTextureCreation);
+        }
+    }
+
     pub(super) fn clear(&mut self, initial: bool) -> bool {
         self.members.clear();
         self.connected.replace(false).unwrap_or(initial)
@@ -71,25 +100,10 @@ impl Registry {
             _ if released => {}
             Event::Available(id, result, remote, preview) => {
                 // CKg 0010..0054: only a different existing window without a delegate forces removal.
-                let replace = self.reference && self.window != Some(id) && !self.delegate;
+                let replace = self.replace(id);
                 calls.push(Request::SetupWindow(id, replace));
                 *started = false;
-                if result != 0 {
-                    calls.push(Request::WindowFailure(result));
-                    return;
-                }
-                if !self.connected.unwrap_or(false) {
-                    self.connected = Some(true);
-                    calls.push(Request::WindowConnected);
-                } else if remote {
-                    calls.push(Request::WindowResumed);
-                }
-                self.window = Some(id);
-                self.reference = true;
-                calls.push(Request::WindowAvailable(true));
-                if preview && !self.delegate {
-                    calls.push(Request::PostTextureCreation);
-                }
+                self.finish(id, result, remote, preview, calls);
             }
             Event::Destroy(id, valid, remote) if self.window == Some(id) => {
                 if self.delegate {

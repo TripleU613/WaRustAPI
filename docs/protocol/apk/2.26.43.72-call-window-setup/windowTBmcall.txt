@@ -1,0 +1,89 @@
+# APK-derived structural disassembly: LX/TBm;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method call(L) flags=0x11 registers=6
+  # full signature: LX/TBm;->call()Ljava/lang/Object;
+  0000..0004 op=54 iget-object v4, v5, LX/TBm;->A00:LX/T13;
+  0004..0008 op=55 iget-boolean v0, v5, LX/TBm;->A02:Z
+  0008..000c op=54 iget-object v2, v5, LX/TBm;->A01:Ljava/lang/Object;
+  000c..0010 op=38 if-eqz v0, +0x5
+  0010..0016 op=71 invoke-static {v4}, LX/T13;->A06(LX/T13;)V
+  0016..001c op=71 invoke-static {v4}, LX/T13;->A07(LX/T13;)Z
+  001c..001e op=0a move-result v0
+  001e..0020 op=12 const/4 v3, #0x0
+  0020..0024 op=39 if-nez v0, +0x8b
+  0024..0028 op=54 iget-object v1, v4, LX/T13;->A0A:Landroid/os/HandlerThread;
+  0028..002e op=71 invoke-static {v1}, LX/00L;->A02(Landroid/os/HandlerThread;)V
+  002e..0034 op=71 invoke-static {v4}, LX/T13;->A06(LX/T13;)V
+  0034..0038 op=20 instance-of v0, v2, Landroid/view/Surface;
+  0038..003c op=38 if-eqz v0, +0xf
+  003c..0040 op=54 iget-object v0, v4, LX/T13;->A03:LX/MX4;
+  0040..0044 op=1f check-cast v2, Landroid/view/Surface;
+  0044..004a op=71 invoke-static {v0, v2}, LX/MX4;->A02(LX/MX4;Ljava/lang/Object;)V
+  004a..004e op=54 iget-object v0, v4, LX/T13;->A03:LX/MX4;
+  004e..0054 op=6e invoke-virtual {v0}, LX/MX4;->A04()V
+  0054..0056 op=28 goto +0xd
+  0056..005a op=20 instance-of v0, v2, Landroid/graphics/SurfaceTexture;
+  005a..005e op=38 if-eqz v0, -0x8
+  005e..0062 op=54 iget-object v0, v4, LX/T13;->A03:LX/MX4;
+  0062..0066 op=1f check-cast v2, Landroid/graphics/SurfaceTexture;
+  0066..006c op=71 invoke-static {v0, v2}, LX/MX4;->A02(LX/MX4;Ljava/lang/Object;)V
+  006c..006e op=28 goto -0x11
+  006e..0072 op=55 iget-boolean v0, v4, LX/T13;->A07:Z
+  0072..0076 op=38 if-eqz v0, +0x13
+  0076..007c op=71 invoke-static {v1}, LX/00L;->A02(Landroid/os/HandlerThread;)V
+  007c..0080 op=54 iget-object v0, v4, LX/T13;->A05:LX/Seu;
+  0080..0084 op=38 if-eqz v0, +0xc
+  0084..0088 op=54 iget-object v0, v0, LX/Seu;->A01:Landroid/graphics/SurfaceTexture;
+  0088..008e op=6e invoke-virtual {v0}, Landroid/graphics/SurfaceTexture;->updateTexImage()V
+  008e..0094 op=71 invoke-static {v1}, LX/00L;->A02(Landroid/os/HandlerThread;)V
+  0094..0098 op=5c iput-boolean v3, v4, LX/T13;->A07:Z
+  0098..009c op=54 iget-object v1, v4, LX/T13;->A0E:Ljava/util/concurrent/atomic/AtomicBoolean;
+  009c..009e op=12 const/4 v0, #0x1
+  009e..00a4 op=6e invoke-virtual {v1, v0}, Ljava/util/concurrent/atomic/AtomicBoolean;->getAndSet(Z)Z
+  00a4..00a6 op=0a move-result v0
+  00a6..00aa op=39 if-nez v0, +0x3b
+  00aa..00ae op=55 iget-boolean v0, v4, LX/T13;->A0G:Z
+  00ae..00b2 op=39 if-nez v0, +0x7
+  00b2..00b6 op=55 iget-boolean v0, v4, LX/T13;->A06:Z
+  00b6..00b8 op=12 const/4 v2, #0x0
+  00b8..00bc op=38 if-eqz v0, +0x3
+  00bc..00be op=12 const/4 v2, #0x1
+  00be..00c2 op=54 iget-object v1, v4, LX/T13;->A0B:LX/Tbe;
+  00c2..00c6 op=13 const/16 v0, #0x3d
+  00c6..00cc op=72 invoke-interface {v1, v0, v2}, LX/Tbe;->init(II)Z
+  00cc..00ce op=0a move-result v0
+  00ce..00d2 op=39 if-nez v0, +0x15
+  00d2..00d6 op=1a const-string v0, "voip/CoreVideoPort/VideoRenderer.init() failed for "
+  00d6..00dc op=71 invoke-static {v0}, LX/2L6;->A1B(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  00dc..00de op=0c move-result-object v1
+  00de..00e2 op=54 iget-object v0, v4, LX/T13;->A0D:Lcom/whatsapp/infra/core/jid/Jid;
+  00e2..00e8 op=6e invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+  00e8..00ee op=71 invoke-static {v1}, LX/DBb;->A15(Ljava/lang/Object;)V
+  00ee..00f4 op=71 invoke-static {v4}, LX/T13;->A05(LX/T13;)V
+  00f4..00f6 op=12 const/4 v0, #0x0
+  00f6..00f8 op=28 goto +0x1d
+  00f8..00fc op=62 sget-object v2, LX/T13;->A0S:[F
+  00fc..0100 op=54 iget-object v1, v4, LX/T13;->A09:Landroid/os/Handler;
+  0100..0104 op=13 const/16 v0, #0x8
+  0104..010a op=6e invoke-virtual {v1, v0}, Landroid/os/Handler;->removeMessages(I)V
+  010a..0110 op=6e invoke-virtual {v1, v0, v2}, Landroid/os/Handler;->obtainMessage(ILjava/lang/Object;)Landroid/os/Message;
+  0110..0112 op=0c move-result-object v1
+  0112..0116 op=1a const-string v0, "setBackgroundColor"
+  0116..011c op=71 invoke-static {v1, v4, v0}, LX/T13;->A00(Landroid/os/Message;LX/T13;Ljava/lang/String;)I
+  011c..011e op=12 const/4 v0, #0x1
+  011e..0120 op=28 goto +0x9
+  0120..0122 op=0d move-exception v0
+  0122..0128 op=71 invoke-static {v0}, Lcom/whatsapp/infra/logging/Log;->e(Ljava/lang/Throwable;)V
+  0128..012e op=71 invoke-static {v4}, LX/T13;->A05(LX/T13;)V
+  012e..0130 op=12 const/4 v0, #0x0
+  0130..0134 op=39 if-nez v0, +0x3
+  0134..0136 op=12 const/4 v3, #0xfa (-6)
+  0136..013c op=71 invoke-static {v3}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+  013c..013e op=0c move-result-object v0
+  013e..0140 op=11 return-object v0
+  # exception table: 1 try range(s)
+  # catch Ljava/lang/RuntimeException; code_units 0017..0037 -> 0090
+.end method

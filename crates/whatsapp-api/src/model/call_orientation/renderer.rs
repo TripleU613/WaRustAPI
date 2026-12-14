@@ -96,9 +96,17 @@ impl Factory {
             egl: if self.t12 {
                 None
             } else {
-                self.egl
-                    .get(&index)
-                    .map(|inputs| inputs.with_port_flags(self.constructor_flag, peer_flag))
+                self.egl.get(&index).map(|inputs| {
+                    inputs.with_window_flags(
+                        self.constructor_flag,
+                        peer_flag,
+                        super::egl_surface::window_setup::Flags {
+                            flag_103e: self.flag_103e,
+                            remote: !local.contains(&key),
+                            preview: preview_flag,
+                        },
+                    )
+                })
             },
             index,
             key,

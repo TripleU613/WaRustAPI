@@ -59,6 +59,7 @@ impl Transform {
 
 #[derive(Default)]
 pub(super) struct Queue {
+    update: bool,
     pending: Option<[i32; 2]>,
     captured: Option<usize>,
     holders: super::holder::Holders,
@@ -66,6 +67,9 @@ pub(super) struct Queue {
 }
 
 impl Queue {
+    pub(super) fn take_update(&mut self) -> bool {
+        std::mem::take(&mut self.update) && self.holders.has_cached()
+    }
     pub(super) fn cancel_frame(&mut self) {
         self.pending = None;
         self.captured = None;
@@ -127,6 +131,7 @@ impl Queue {
             // RQQ reads the captured Seu object at delivery, even after A05 changes.
             input.id = self.holders.name(handle).unwrap_or_default();
         }
+        self.update = true;
         if !surface || !input.ready {
             return ResultCode::TextureDiagnostic(-6);
         }
@@ -134,6 +139,7 @@ impl Queue {
         if input.id == 0 {
             return ResultCode::TextureDiagnostic(-7);
         }
+        self.update = false;
         calls.push(Request::RenderTexture(
             input.id,
             args,

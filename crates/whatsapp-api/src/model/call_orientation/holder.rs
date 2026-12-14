@@ -25,6 +25,9 @@ pub(super) struct Holders {
 }
 
 impl Holders {
+    pub(super) fn has_cached(&self) -> bool {
+        self.cached.is_some()
+    }
     pub(super) fn release_cached(&mut self, accepted: bool) {
         self.release = accepted.then_some(self.cached);
     }

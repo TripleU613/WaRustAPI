@@ -3071,3 +3071,23 @@ identities. Broadcast counts represent set visits. Supply setup results
 and validity independently of the low-level EGL actions. Tracked connection
 state takes precedence over the release snapshot. **Unknown** thread races,
 listener side effects and actual window geometry.
+
+### Window setup and renderer readiness
+
+**Confirmed** in [Android 2.26.43.72](apk/2.26.43.72-call-window-setup/).
+T13.CKg submits TBm.call. A replacement removes the old window before
+the A07 readiness check. A ready window skips setup. Otherwise TBm
+removes any remaining window, creates and binds the new surface, then
+updates a cached texture if RQQ left A07 the boolean set. The A0E atomic
+transition gates Tbe.init(61, A0G or A06). A0G comes from 0x103e and
+setScaleTypeForVR sets A06. A successful setup queues background message
+8. Failed initialization calls A05 and returns -6. CKg clears the started
+flag and routes callbacks using this result.
+
+Use this EGL operation twice, changing the second id to 2
+`{"setup":{"id":1,"window":"texture","detach":true,"create":true,"bind":true,"vr":false,"init":true,"cleanup":[true,true]}}`.
+Expect two binds and one renderer initialization. Computed readiness
+supersedes supplied frame and texture readiness after setup.
+**Inferred** serialized execution with a successful handler dispatch and
+a fresh renderer. Driver failures follow the caught exception path.
+**Unknown** concurrent replacement, actual driver results and pixels.
