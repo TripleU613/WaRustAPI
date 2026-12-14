@@ -1,5 +1,6 @@
 //! Offline index of Android 2.26.43.72 single-member translation archives.
 //! Layout inferred from all 62 strings assets. This reads metadata only.
+pub mod method42;
 use super::super::{integer, take, word};
 
 /// One locale in a compressed application text archive.
@@ -101,37 +102,6 @@ impl Stream<'_> {
         // 386 XZ streams, including the 17 XZ text pools.
         (bytes.len() == self.size && xxh64(&bytes, 0) == self.checksum).then_some(bytes)
     }
-
-    // Observed method 42 framing in Android 2.26.43.72. The first integer
-    // describes the full offset column only in the 32-bit profile.
-    fn framed(&self, index: usize) -> bool {
-        let mut body = self.payload;
-        let Some(magic) = take::<8>(&mut body) else {
-            return false;
-        };
-        if !body.ends_with(&[0, 0]) {
-            return false;
-        }
-        let value = match take::<1>(&mut body) {
-            Some([0xfd]) => integer(&mut body),
-            Some([0xfe]) => word(&mut body),
-            _ => None,
-        };
-        match (index, self.width) {
-            (0, 8) => {
-                magic == [0xfd, 0x34, 7, 0x34, 0x77, 2, 9, 4]
-                    && value.is_some()
-                    && body.starts_with(&[16, 2])
-            }
-            (1, 32) => {
-                magic == [0xfd, 0x34, 7, 0x34, 0x77, 2, 2, 3]
-                    && value == Some(self.size)
-                    && self.size.is_multiple_of(4)
-                    && matches!(body, [15 | 20 | 21, 4, 1, 1, 3, ..])
-            }
-            _ => false,
-        }
-    }
 }
 
 /// Results for a single Superpack stream. Checksums detect corruption only.
@@ -145,6 +115,8 @@ pub struct StreamCheck {
     pub checksum: u64,
     /// False for method 42, where only framing is checked.
     pub verified: bool,
+    /// Both compressed blocks for method 42, absent for XZ.
+    pub blocks: Option<[method42::Range; 2]>,
 }
 
 /// Verify every XZ stream, including the text pool if present, and validate
@@ -157,19 +129,20 @@ pub fn audit(
     let (_, streams) = parse(data)?;
     let mut result = Vec::new();
     for (index, stream) in streams.iter().enumerate() {
-        let verified = match stream.method {
+        let blocks = match stream.method {
             1 => {
                 stream.checked_xz(4 * 1024 * 1024, &mut xz)?;
-                true
+                None
             }
-            42 if stream.framed(index) => false,
+            42 => Some(method42::parse(stream, index)?.map(|b| b.range())),
             _ => return None,
         };
         result.push(StreamCheck {
             method: stream.method,
             size: stream.size,
             checksum: stream.checksum,
-            verified,
+            verified: blocks.is_none(),
+            blocks,
         });
     }
     Some(result)
@@ -460,22 +433,5 @@ mod tests {
         wrong[first + 6] ^= 1;
         assert!(inspect(&wrong, 0x7f125273, decode).is_some());
         assert!(audit(&wrong, decode).is_none());
-    }
-
-    #[test]
-    fn method_42_offset_width_and_size() {
-        let mut s = Stream {
-            method: 42,
-            width: 32,
-            checksum: 0,
-            size: 4740,
-            payload: &[
-                0xfd, 0x34, 7, 0x34, 0x77, 2, 2, 3, 0xfe, 0x84, 0x12, 15, 4, 1, 1, 3, 0, 0,
-            ],
-        };
-        assert!(s.framed(1));
-        assert!(!s.framed(0));
-        s.size += 4;
-        assert!(!s.framed(1));
     }
 }

@@ -1,5 +1,7 @@
 **Animated WAS timing (2026-12-14, offline).** [Scalar keyframes](docs/protocol/sticker-packs.md#animated-time-remapping) support holds, linear segments, cubic easing and incoming control correction on backwards paths. Expressions and unsupported curves retain the host fallback.
 
+**Superpack entropy blocks (2026-12-14, offline).** [Method 42](docs/protocol/media-display.md#method-42-blocks) now parses 214 block ranges and supports fixed-width reads. Adaptive symbols and output reconstruction remain open.
+
 **Translation stream checks (2026-12-14, offline).** [Stream audit](docs/protocol/media-display.md#translation-stream-checks) verifies 386 XZ streams. All 107 method 42 streams remain undecoded.
 
 **Application plurals (2026-12-14, offline).** [Quantity lookup](docs/protocol/media-display.md#application-quantity-lookup) indexes 86,114 form lengths and resolves templates from decompressed data. Compressed text offsets remain unknown.

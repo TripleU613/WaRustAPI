@@ -59,7 +59,8 @@ pub fn run(path: &Path, id: &str, audit_streams: bool) -> Result<(), String> {
             let checks =
                 audit(&bytes, xz).ok_or_else(|| format!("stream audit failed for {name}"))?;
             for (index, c) in checks.into_iter().enumerate() {
-                streams.push(serde_json::json!({"asset":name,"index":index,"method":c.method,"bytes":c.size,"expected_xxh64":format!("{:016x}",c.checksum),"verified":c.verified}));
+                let blocks=c.blocks.map(|pair|pair.map(|b|serde_json::json!({"offset":b.offset,"bytes":b.bytes,"profile":b.profile})));
+                streams.push(serde_json::json!({"asset":name,"index":index,"method":c.method,"bytes":c.size,"expected_xxh64":format!("{:016x}",c.checksum),"verified":c.verified,"blocks":blocks}));
             }
         }
         for r in inspect(&bytes, id, xz)

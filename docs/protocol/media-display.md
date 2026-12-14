@@ -950,3 +950,37 @@ outer size, so the reader does not use it to allocate a buffer.
 **Unknown**. The 107 method 42 streams have only framing checks and
 report verified=false. Their decoded bytes and checksums, full member
 reconstruction and rendering from the original archives remain unverified.
+
+## Method 42 blocks
+
+**Confirmed** by static inspection of Android 2.26.43.72,
+`lib/x86_64/libsuperpack.so` SHA-256
+`481c4ce71d1070cab27bc6437c3206bb85af4f91c381bf397afa2ed7a0478a97`.
+[0GL.A00](apk/2.26.43.72-translation-index/) delegates extraction to
+AssetDecompressor. Inspect the native range with
+`objdump -d -Mintel --start-address=0x355d0 --stop-address=0x356c9 libsuperpack.so`.
+The routine at 0x355d0 reads a 32-bit lane at 0x40 + 4 times the lane index.
+For widths through 15 it masks off low bits and shifts the lane right.
+Below 65536, 0x3565d shifts in bytes from a shared cursor at 0x80 using
+the buffer at 0x88. The branch at 0x355f8 handles wider reads by taking
+the high part first, normalizing and then taking 15 low bits. Rust bounds
+width to 30 and leaves the cursor unchanged on exhaustion.
+
+**Observed offline**. The 107 method 42 streams have 214 blocks accounting
+for 9,168,008 payload bytes plus 13,096 bytes of headers and trailers.
+`apk-translation-index --audit-streams` exposes both stream-relative
+payload ranges. The first profile is 21 for pool streams and 14 for offsets.
+The second is 12. Each descriptor has marker 3, a varying integer, profile,
+count 8, eight values in [65536, 16777216), and a payload length. Both
+payloads must fit and exactly two zero bytes must remain.
+
+**Inferred**. Treating the eight values as initial lanes, Rust and a separate
+Python implementation matched on 53,072 synthetic reads. Iterate assets in
+APK order, then streams, blocks, widths 0 through 30 and lanes 0 through 7.
+Reset state per read and append the result as four little-endian bytes
+followed by the one-byte consumption. SHA-256 was
+`e81e3b9c7a99d63f620be9094777ecd9d84a3825cc508d23663821a1a257c55d`.
+
+**Unknown**. The varying integer, adaptive symbol model, actual lane schedule
+and full decoded result remain unverified. Method 42 still reports
+verified=false. No native APK code ran in this comparison.
