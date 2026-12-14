@@ -1,0 +1,36 @@
+# APK-derived structural disassembly: LX/Q5U;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method Ay0(L) flags=0x1 registers=7
+  # full signature: LX/Q5U;->Ay0()Landroid/graphics/Path;
+  0000..0004 op=54 iget-object v5, v6, LX/Q5U;->A02:Landroid/graphics/Matrix;
+  0004..000a op=6e invoke-virtual {v5}, Landroid/graphics/Matrix;->reset()V
+  000a..000e op=54 iget-object v0, v6, LX/Q5U;->A00:LX/PS3;
+  000e..0012 op=38 if-eqz v0, +0x9
+  0012..0018 op=6e invoke-virtual {v0}, LX/PS3;->A00()Landroid/graphics/Matrix;
+  0018..001a op=0c move-result-object v0
+  001a..0020 op=6e invoke-virtual {v5, v0}, Landroid/graphics/Matrix;->set(Landroid/graphics/Matrix;)V
+  0020..0024 op=54 iget-object v4, v6, LX/Q5U;->A06:Landroid/graphics/Path;
+  0024..002a op=6e invoke-virtual {v4}, Landroid/graphics/Path;->reset()V
+  002a..002e op=55 iget-boolean v0, v6, LX/Q5U;->A0A:Z
+  002e..0032 op=39 if-nez v0, +0x20
+  0032..0036 op=54 iget-object v3, v6, LX/Q5U;->A04:Ljava/util/List;
+  0036..003c op=72 invoke-interface {v3}, Ljava/util/List;->size()I
+  003c..003e op=0a move-result v2
+  003e..0042 op=d8 add-int/lit8 v2, v2, #0xff (-1)
+  0042..0046 op=3a if-ltz v2, +0x16
+  0046..004c op=72 invoke-interface {v3, v2}, Ljava/util/List;->get(I)Ljava/lang/Object;
+  004c..004e op=0c move-result-object v1
+  004e..0052 op=1f check-cast v1, LX/RFG;
+  0052..0056 op=20 instance-of v0, v1, LX/RKh;
+  0056..005a op=38 if-eqz v0, -0xc
+  005a..005e op=1f check-cast v1, LX/RKh;
+  005e..0064 op=72 invoke-interface {v1}, LX/RKh;->Ay0()Landroid/graphics/Path;
+  0064..0066 op=0c move-result-object v0
+  0066..006c op=6e invoke-virtual {v4, v0, v5}, Landroid/graphics/Path;->addPath(Landroid/graphics/Path;Landroid/graphics/Matrix;)V
+  006c..006e op=28 goto -0x17
+  006e..0070 op=11 return-object v4
+  # exception table: 0 try range(s)
+.end method

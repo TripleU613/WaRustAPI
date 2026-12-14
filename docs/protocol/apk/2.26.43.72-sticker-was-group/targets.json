@@ -1,0 +1,54 @@
+{
+  "groupQ5UAOg": {
+    "class": "LX/Q5U;",
+    "file": "groupQ5UAOg.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "AOg",
+    "method_shorty": "VLLI",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/store/sticker_pack/was_skew.rs"
+    ]
+  },
+  "groupQ5UAZ8": {
+    "class": "LX/Q5U;",
+    "file": "groupQ5UAZ8.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "AZ8",
+    "method_shorty": "VLLZ",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/store/sticker_pack/was_skew.rs"
+    ]
+  },
+  "groupQ5UAy0": {
+    "class": "LX/Q5U;",
+    "file": "groupQ5UAy0.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "Ay0",
+    "method_shorty": "L",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/store/sticker_pack/was_skew.rs"
+    ]
+  },
+  "groupQ5Uinit": {
+    "class": "LX/Q5U;",
+    "file": "groupQ5Uinit.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "<init>",
+    "method_shorty": "VLLLLLZ",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/store/sticker_pack/was_skew.rs"
+    ]
+  }
+}

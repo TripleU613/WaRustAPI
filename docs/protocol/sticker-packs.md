@@ -897,4 +897,12 @@ At 0344 the helper chooses [Ak7.compare variant 28](apk/2.26.43.72-sticker-datab
 
 **Inferred mapping.** Read the float addition at 0216 and 023a as 90 degrees minus the axis angle. For that angle θ, the product is R(θ) times a vertical shear times R(−θ). With zero axis, positive skew subtracts tan(skew) times y from x. Rust samples skew and axis at the selected composition frame, factors the shear into two rotations surrounding reciprocal scales and appends a temporary null parent. The original layer keeps its index, anchor, masks, opacity and scale. Both the renderer and canvas clip see the same transformed parent chain. The expanded graph must still pass the local layer and depth limits. A generated scale above one million percent leaves the original animation available.
 
-**Observed offline.** The renderer rejected the initial 45 degree skew fixture. The adapter renders it on both principal axes. An animated nested 16 by 16 clip at 45 degrees with zero axis has a 32 by 16 canvas box. Shape-group skew and Android edge pixels remain unverified.
+**Observed offline.** The renderer rejected the initial 45 degree skew fixture. The adapter renders it on both principal axes. An animated nested 16 by 16 clip at 45 degrees with zero axis has a 32 by 16 canvas box. Android edge pixels remain unverified.
+
+### Shape group skew
+
+**Confirmed in Android 2.26.43.72.** [Q5U construction](apk/2.26.43.72-sticker-was-group/groupQ5Uinit.txt) creates PS3 at 005e..006c. [Q5U.AOg](apk/2.26.43.72-sticker-was-group/groupQ5UAOg.txt) concatenates its matrix at 001a..0028, reads opacity and passes the matrix to child draws at 00da. [Q5U.AZ8](apk/2.26.43.72-sticker-was-group/groupQ5UAZ8.txt) uses the same matrix for bounds. [Q5U.Ay0](apk/2.26.43.72-sticker-was-group/groupQ5UAy0.txt) uses it when adding child paths at 0066..006c.
+
+**Inferred mapping.** Rust applies the layer shear factorization recursively inside each group. A temporary inner group retains the original items in order, including anchor, opacity and scale. The outer transform takes position, the outer rotation and reciprocal scale factors. Keyframed angles use the current composition frame. Ambiguous multiple transforms in a skewed group or excessive generated scales leave the animation available to the host.
+
+**Observed offline.** A previously rejected nested fixture renders the selected 45 degree skew at 60 percent opacity with an unchanged sibling. A separate overlap test keeps the center color through a 35 degree skew. Native edge blending, combined paths with external paints and exact device rasterization remain unverified.

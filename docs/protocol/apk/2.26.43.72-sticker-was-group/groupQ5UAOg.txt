@@ -1,0 +1,82 @@
+# APK-derived structural disassembly: LX/Q5U;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method AOg(VLLI) flags=0x1 registers=11
+  # full signature: LX/Q5U;->AOg(Landroid/graphics/Canvas;Landroid/graphics/Matrix;I)V
+  0000..0004 op=55 iget-boolean v0, v7, LX/Q5U;->A0A:Z
+  0004..0008 op=39 if-nez v0, +0x84
+  0008..000c op=54 iget-object v5, v7, LX/Q5U;->A02:Landroid/graphics/Matrix;
+  000c..0012 op=6e invoke-virtual {v5, v9}, Landroid/graphics/Matrix;->set(Landroid/graphics/Matrix;)V
+  0012..0016 op=54 iget-object v1, v7, LX/Q5U;->A00:LX/PS3;
+  0016..001a op=38 if-eqz v1, +0x1a
+  001a..0020 op=6e invoke-virtual {v1}, LX/PS3;->A00()Landroid/graphics/Matrix;
+  0020..0022 op=0c move-result-object v0
+  0022..0028 op=6e invoke-virtual {v5, v0}, Landroid/graphics/Matrix;->preConcat(Landroid/graphics/Matrix;)Z
+  0028..002c op=54 iget-object v0, v1, LX/PS3;->A02:LX/PjH;
+  002c..0030 op=39 if-nez v0, +0x62
+  0030..0034 op=13 const/16 v0, #0x64
+  0034..0036 op=82 int-to-float v1, v0
+  0036..003a op=15 const/high16 v0, #0x42c80000
+  003a..003c op=c9 ?? v1, v0
+  003c..003e op=82 int-to-float v0, v10
+  003e..0040 op=c8 mul-float/2addr v1, v0
+  0040..0044 op=15 const/high16 v0, #0x437f0000
+  0044..0046 op=c9 ?? v1, v0
+  0046..0048 op=c8 mul-float/2addr v1, v0
+  0048..004a op=87 float-to-int v10, v1
+  004a..004e op=54 iget-object v0, v7, LX/Q5U;->A09:LX/Nj9;
+  004e..0052 op=55 iget-boolean v0, v0, LX/Nj9;->A0V:Z
+  0052..0056 op=13 const/16 v4, #0xff
+  0056..0058 op=12 const/4 v6, #0x1
+  0058..005c op=38 if-eqz v0, +0x4a
+  005c..005e op=12 const/4 v3, #0x0
+  005e..0060 op=12 const/4 v2, #0x0
+  0060..0064 op=54 iget-object v1, v7, LX/Q5U;->A04:Ljava/util/List;
+  0064..006a op=72 invoke-interface {v1}, Ljava/util/List;->size()I
+  006a..006c op=0a move-result v0
+  006c..0070 op=35 if-ge v3, v0, +0x40
+  0070..0076 op=72 invoke-interface {v1, v3}, Ljava/util/List;->get(I)Ljava/lang/Object;
+  0076..0078 op=0c move-result-object v0
+  0078..007c op=20 instance-of v0, v0, LX/RKi;
+  007c..0080 op=38 if-eqz v0, +0x35
+  0080..0084 op=d8 add-int/lit8 v2, v2, #0x1
+  0084..0086 op=12 const/4 v0, #0x2
+  0086..008a op=34 if-lt v2, v0, +0x30
+  008a..008e op=32 if-eq v10, v4, +0x31
+  008e..0090 op=12 const/4 v4, #0x1
+  0090..0094 op=54 iget-object v1, v7, LX/Q5U;->A07:Landroid/graphics/RectF;
+  0094..0096 op=12 const/4 v0, #0x0
+  0096..009c op=6e invoke-virtual {v1, v0, v0, v0, v0}, Landroid/graphics/RectF;->set(FFFF)V
+  009c..00a2 op=6e invoke-virtual {v7, v5, v1, v6}, LX/Q5U;->AZ8(Landroid/graphics/Matrix;Landroid/graphics/RectF;Z)V
+  00a2..00a6 op=54 iget-object v0, v7, LX/Q5U;->A05:Landroid/graphics/Paint;
+  00a6..00ac op=6e invoke-virtual {v0, v10}, Landroid/graphics/Paint;->setAlpha(I)V
+  00ac..00b2 op=6e invoke-virtual {v8, v1, v0}, Landroid/graphics/Canvas;->saveLayer(Landroid/graphics/RectF;Landroid/graphics/Paint;)I
+  00b2..00b6 op=13 const/16 v10, #0xff
+  00b6..00ba op=54 iget-object v3, v7, LX/Q5U;->A04:Ljava/util/List;
+  00ba..00c0 op=71 invoke-static {v6, v3}, LX/6of;->A00(ILjava/util/List;)I
+  00c0..00c2 op=0a move-result v2
+  00c2..00c6 op=3a if-ltz v2, +0x20
+  00c6..00cc op=72 invoke-interface {v3, v2}, Ljava/util/List;->get(I)Ljava/lang/Object;
+  00cc..00ce op=0c move-result-object v1
+  00ce..00d2 op=20 instance-of v0, v1, LX/RKi;
+  00d2..00d6 op=38 if-eqz v0, +0x7
+  00d6..00da op=1f check-cast v1, LX/RKi;
+  00da..00e0 op=72 invoke-interface {v1, v8, v5, v10}, LX/RKi;->AOg(Landroid/graphics/Canvas;Landroid/graphics/Matrix;I)V
+  00e0..00e4 op=d8 add-int/lit8 v2, v2, #0xff (-1)
+  00e4..00e6 op=28 goto -0x11
+  00e6..00ea op=d8 add-int/lit8 v3, v3, #0x1
+  00ea..00ec op=28 goto -0x45
+  00ec..00ee op=12 const/4 v4, #0x0
+  00ee..00f0 op=28 goto -0x1c
+  00f0..00f6 op=6e invoke-virtual {v0}, LX/PjH;->A05()Ljava/lang/Object;
+  00f6..00f8 op=0c move-result-object v0
+  00f8..00fe op=71 invoke-static {v0}, LX/000;->A00(Ljava/lang/Object;)I
+  00fe..0100 op=0a move-result v0
+  0100..0102 op=28 goto -0x66
+  0102..0106 op=38 if-eqz v4, +0x5
+  0106..010c op=6e invoke-virtual {v8}, Landroid/graphics/Canvas;->restore()V
+  010c..010e op=0e return-void
+  # exception table: 0 try range(s)
+.end method

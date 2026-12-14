@@ -146,7 +146,7 @@ impl TrayClock<'_> {
         parent: Option<Basis>,
     ) -> Option<()> {
         super::was_remap::freeze(layers, frame, self.origin + self.span);
-        super::was_skew::expand(layers)?;
+        super::was_skew::expand(layers, frame, self.origin + self.span)?;
         let bases: Vec<_> = layers
             .iter()
             .map(|layer| parent.and_then(|p| p.resolve(layers, layer)))
@@ -496,6 +496,52 @@ mod tests {
         assert_eq!(pixels.get_pixel(42, 32)[3], 0);
         assert_eq!(pixels.get_pixel(32, 42)[3], 0);
         root["layers"][0]["ks"]["sk"] = serde_json::json!({"k":90});
+        assert!(render(&root.to_string()).is_none());
+    }
+
+    #[test]
+    fn nested_group_skew_matches_layer_without_moving_sibling() {
+        let mut root: Value = serde_json::from_str(VECTOR).unwrap();
+        let mut items = root["layers"][0]["shapes"].take();
+        items[0]["s"]["k"] = serde_json::json!([32, 32]);
+        let mut sibling = items.clone();
+        sibling[0]["p"]["k"] = serde_json::json!([12, 12]);
+        sibling[0]["s"]["k"] = serde_json::json!([8, 8]);
+        let tr = serde_json::json!({"ty":"tr","a":{"k":[64,32]},"p":{"k":[64,32]},"o":{"k":60},
+            "sk":{"a":1,"k":[{"t":2,"s":[30],"e":[60]},{"t":12}]},"sa":{"k":0}});
+        items.as_array_mut().unwrap().push(tr);
+        root["layers"][0]["shapes"] = serde_json::json!([
+            {"ty":"gr","it":[{"ty":"gr","it":items}]},{"ty":"gr","it":sibling}
+        ]);
+        let pixels = image::load_from_memory(&render(&root.to_string()).unwrap())
+            .unwrap()
+            .to_rgba8();
+        assert!(pixels.get_pixel(24, 42)[3].abs_diff(153) <= 1);
+        assert_eq!(pixels.get_pixel(38, 42)[3], 0);
+        assert_eq!(pixels.get_pixel(6, 12)[3], 255);
+    }
+
+    #[test]
+    fn group_skew_preserves_overlap_order_and_declines_singular_input() {
+        let mut root: Value = serde_json::from_str(VECTOR).unwrap();
+        let front = root["layers"][0]["shapes"].take();
+        let mut back = front.clone();
+        back[1]["c"]["k"] = serde_json::json!([0, 0, 1, 1]);
+        root["layers"][0]["shapes"] = serde_json::json!([
+          {"ty":"gr","it":[front[0],front[1],{"ty":"tr","a":{"k":[64,32]},"p":{"k":[64,32]},"sk":{"k":0}}]},
+          {"ty":"gr","it":back}
+        ]);
+        let center = |root: &Value| {
+            *image::load_from_memory(&render(&root.to_string()).unwrap())
+                .unwrap()
+                .to_rgba8()
+                .get_pixel(32, 32)
+        };
+        let before = center(&root);
+        assert_eq!(before[3], 255);
+        root["layers"][0]["shapes"][0]["it"][2]["sk"]["k"] = 35.into();
+        assert_eq!(center(&root), before);
+        root["layers"][0]["shapes"][0]["it"][2]["sk"]["k"] = 90.into();
         assert!(render(&root.to_string()).is_none());
     }
 

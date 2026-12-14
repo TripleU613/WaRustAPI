@@ -2209,7 +2209,7 @@
       "x-cli": null,
       "x-transport": ["library"],
       "x-live": false,
-      "description": "Missing, Existing bytes, Generated PNG bytes or Animation for host rendering. Requires sticker-archives. The optional sticker-render feature adds render_animation for trusted local vector inputs including bounded nested compositions with canvas-aligned layer clips under static and keyframed rotation, scale and layer skew (shared easing only, no shape-group skew), signed stretch, constant and scalar keyframed time remaps. Negative incoming controls are preserved for monotone curves and corrected for loops. Expressions and unsupported curves retain the host fallback. Success replaces Animation with Generated PNG. Failure leaves the input unchanged."
+      "description": "Missing, Existing bytes, Generated PNG bytes or Animation for host rendering. Requires sticker-archives. The optional sticker-render feature adds render_animation for trusted local vector inputs including bounded nested compositions with canvas-aligned layer clips under static and keyframed rotation, scale and layer or nested shape-group skew (shared easing only), signed stretch, constant and scalar keyframed time remaps. Negative incoming controls are preserved for monotone curves and corrected for loops. Expressions and unsupported curves retain the host fallback. Success replaces Animation with Generated PNG. Failure leaves the input unchanged."
     },
     {
       "symbol": "whatsapp_api::store::sticker_pack::DatabaseSticker",
