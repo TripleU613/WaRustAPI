@@ -286,3 +286,27 @@ No archive or account state changes.
 
 **Unknown.** Handset presentation, Android cache timing, prior edits to an
 existing sticker record and native WebP metadata extraction.
+
+### Pack display refresh
+
+**Confirmed in Android 2.26.43.72.** [ABM.A04](apk/2.26.43.72-sticker-list-loading/previewABMA04.txt)
+loads a list for an existing pack, passes it through
+[8uD.A06](apk/2.26.43.72-sticker-pack-refresh/preview8uDA06.txt), then
+[ABK.A03](apk/2.26.43.72-sticker-list-loading/previewABKA03.txt) assigns
+that list to the pack. [6og.A1Z](apk/2.26.43.72-sticker-pack-refresh/preview6ogA1Z.txt)
+checks for an empty list. At 002a..0046 the loop skips entries with
+attached metadata (AHF.A07) or no usable local path (AHF.A0E).
+[8uD.A05](apk/2.26.43.72-sticker-property-refresh/preview8uDA05.txt)
+stores a successfully parsed object at 0122. A failed read leaves the
+slot eligible on a later pass. There is no removal or sorting in this loop.
+
+**Inferred mapping.** With sticker-archives, create a view with
+`PackArchive::display_batch()`, then call `refresh(was_limit_bytes, extract_webp)`.
+The returned count includes newly attached metadata only. Iterate `entries()`
+for each display and its optional file metadata in manifest order.
+The Rust view starts from manifest labels and uses available archive bytes
+as the local path equivalent. Repeated references retain separate state.
+The view borrows its archive and dropping it discards the attached metadata.
+Only an explicit refresh retries failed reads.
+
+**Unknown.** Android database hydration, cache lifetime and actual rendering.

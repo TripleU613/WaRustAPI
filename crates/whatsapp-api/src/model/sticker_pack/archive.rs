@@ -1,6 +1,8 @@
 //! In-memory sticker pack reader for already decrypted local ZIP bytes.
 mod animation;
+mod batch;
 pub use animation::PackAnimation;
+pub use batch::PackDisplay;
 mod content;
 mod display;
 mod encode;

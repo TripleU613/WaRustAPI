@@ -3169,6 +3169,34 @@
       "description": "Local emoji_label, accessibility_text, premium display flag, traits and avatar_template. Requires sticker-archives."
     },
     {
+      "symbol": "whatsapp_api::model::sticker_pack::PackArchive::display_batch",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Create a view with the original manifest labels and no loaded file metadata. Requires sticker-archives."
+    },
+    {
+      "symbol": "whatsapp_api::model::sticker_pack::PackDisplay",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Borrowed archive view holding display and file metadata per manifest position. Requires sticker-archives."
+    },
+    {
+      "symbol": "whatsapp_api::model::sticker_pack::PackDisplay::refresh",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Read available unresolved slots with was_limit_bytes and the supplied WebP extractor. Return newly populated count. Requires sticker-archives."
+    },
+    {
+      "symbol": "whatsapp_api::model::sticker_pack::PackDisplay::entries",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Iterate display properties and optional file metadata in manifest order. Requires sticker-archives."
+    },
+    {
       "symbol": "whatsapp_api::model::sticker_pack::PackAnimation",
       "x-cli": null,
       "x-transport": ["library"],

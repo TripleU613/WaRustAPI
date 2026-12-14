@@ -45,6 +45,17 @@ impl PackArchive {
         was_limit_bytes: u64,
         extract_webp: impl FnOnce(&[u8]) -> Option<Vec<u8>>,
     ) -> Option<StickerDisplay> {
+        self.resolve_display(index, attached, was_limit_bytes, extract_webp)
+            .map(|(display, _)| display)
+    }
+
+    pub(super) fn resolve_display(
+        &self,
+        index: usize,
+        attached: Option<&StickerMetadata>,
+        was_limit_bytes: u64,
+        extract_webp: impl FnOnce(&[u8]) -> Option<Vec<u8>>,
+    ) -> Option<(StickerDisplay, Option<StickerMetadata>)> {
         let (emoji, accessibility) = self.labels.get(index)?;
         let was = self.lottie[index] || self.handlers[index] == Some(PackMedia::Was);
         let animation = if was {
@@ -98,7 +109,7 @@ impl PackArchive {
                 .collect();
             out.avatar_template.clone_from(&m.avatar_template);
         }
-        Some(out)
+        Some((out, fresh))
     }
 }
 

@@ -6,7 +6,7 @@ This measures traceability. A link alone cannot establish implementation, test c
 
 | Directory | Linked | Files linked | Bundle | REA | Unlinked |
 |---|---|---:|---:|---:|---:|
-| **All** | `███████···` 74% | 260/347 | 252 | 17 | 87 |
+| **All** | `███████···` 75% | 261/348 | 253 | 17 | 87 |
 | binary | `████████··` 80% | 4/5 | 4 | 0 | 1 |
 | fingerprint | `··········` 0% | 0/1 | 0 | 0 | 1 |
 | fingerprint/qr | `··········` 0% | 0/2 | 0 | 0 | 2 |
@@ -21,7 +21,7 @@ This measures traceability. A link alone cannot establish implementation, test c
 | model/status_ranking/contact_cache | `██████████` 100% | 1/1 | 1 | 0 | 0 |
 | model/status_ranking/forest | `██████████` 100% | 5/5 | 5 | 0 | 0 |
 | model/sticker_pack | `██████████` 100% | 1/1 | 1 | 0 | 0 |
-| model/sticker_pack/archive | `██████████` 100% | 6/6 | 6 | 0 | 0 |
+| model/sticker_pack/archive | `██████████` 100% | 7/7 | 7 | 0 | 0 |
 | registration | `███████···` 70% | 7/10 | 7 | 2 | 3 |
 | root | `███·······` 30% | 3/10 | 3 | 0 | 7 |
 | runtime | `███·······` 33% | 1/3 | 1 | 0 | 2 |

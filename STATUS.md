@@ -1,3 +1,5 @@
+**Pack display refresh (2026-12-13, offline).** [Ordered display views](docs/protocol/sticker-packs.md#pack-display-refresh) keep successful metadata reads and retry only unresolved local entries on an explicit refresh. Handset behavior remains unverified.
+
 **Sticker property refresh (2026-12-13, offline).** [Display properties](docs/protocol/sticker-packs.md#refreshing-sticker-display-properties) separate original WAS premium from effective file labels and distinguish attached metadata from a fresh read. Handset rendering remains unverified.
 
 **Local WAS metadata rewriting (2026-12-13, offline).** [The direct writer](docs/protocol/sticker-packs.md#was-metadata-rewriting) returns a separate validated WAS file and reports omitted entries. Reading and rewriting follow physical ZIP order. Native validation remains caller-supplied.
