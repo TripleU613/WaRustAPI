@@ -1,4 +1,5 @@
 //! Android 2.26.43.72 ordinary string resources from decompressed .pack data.
+pub mod archive;
 use super::{Directory, integer, language, word};
 
 /// One application string archive and its ordered locale rows.

@@ -36,6 +36,7 @@ mod registration_token;
 mod retained_descriptor;
 mod token_arrays;
 mod token_material_archive;
+mod translation_index;
 mod vectors;
 mod xref;
 
@@ -65,6 +66,12 @@ enum Cmd {
         /// Hash-pinned JSON topic/class/method/Rust-file mapping for another release.
         #[arg(long)]
         recipe: Option<PathBuf>,
+    },
+    /// Inspect compressed translation metadata for a hexadecimal Android string ID (requires xz).
+    ApkTranslationIndex {
+        apk: PathBuf,
+        #[arg(long, default_value = "0x7f125273")]
+        id: String,
     },
     /// Index SHA-256 of every uncompressed APK file, without extracting contents.
     ApkFileIndex { apk: PathBuf },
@@ -414,6 +421,7 @@ fn main() -> ExitCode {
             check,
             recipe,
         } => bundle::run(&apk, &output, check, recipe.as_deref()),
+        Cmd::ApkTranslationIndex { apk, id } => translation_index::run(&apk, &id),
         Cmd::ApkFileIndex { apk } => apk_files::export(&apk),
         Cmd::ApkFileDiff { old, new } => apk_files::compare(&old, &new),
         Cmd::ApkResearchDiff { old, new } => bundle::compare(&old, &new),

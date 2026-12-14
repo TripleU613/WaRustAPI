@@ -1,0 +1,30 @@
+{
+  "index0GLA00.txt": {
+    "bytes": 22559,
+    "sha256": "40491ba5fc1760fee3509f8405f5f344c16ea1a586db51643ebe272582c8a3bb"
+  },
+  "index0GLA02.txt": {
+    "bytes": 1207,
+    "sha256": "b07a283a83ba8ff4ccfb9695dcf4c6500a42fdedd5b44a55ceec8d2264e5eec4"
+  },
+  "index0Prinit.txt": {
+    "bytes": 7526,
+    "sha256": "b33595bdedbbd27ffa340648901ef271e96da310189fd130c199e0327b25dd40"
+  },
+  "inventory.json": {
+    "bytes": 2741,
+    "sha256": "362fcbfe5a062331bf8c4ee4c0eb6b616ee57b7a34d020c1a8b631aa9740a13a"
+  },
+  "manifest.json": {
+    "bytes": 1000,
+    "sha256": "af9eafff8b7060c2d4513d4adb98ec0d35c98c8b86dcf2b4ab47a31ae8fd25ef"
+  },
+  "targets.json": {
+    "bytes": 1141,
+    "sha256": "196500f28e6e4a902cc5f2aa32a7aa0ee09430cf949cd788a1098813bc7b0960"
+  },
+  "tokens.json": {
+    "bytes": 23020,
+    "sha256": "eb23b56ce46354e68e6c09f38d69e568e8c3a7c012bc02450e15454531cb002a"
+  }
+}

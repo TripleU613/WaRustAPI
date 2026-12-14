@@ -1582,6 +1582,12 @@
       "description": "Independent development fixture generator for the APK 2.26.37.71 JID-map row selector. Executes literal 0Xx.A01/A00 SQL over 36 synthetic SQLite cases, applies 0eU equal-sort replacement and greatest-sort selection, and writes docs/protocol/jid-map-row-selection-fixtures.json. --check compares exact fixture bytes without modifying them and refuses a mismatch. Uses Python standard-library SQLite only; no APK, account, network, private row input or Rust implementation is opened. This corpus verifies a transcribed SQL/collection algorithm, not Android execution, authenticated mapping authority or runtime PN/LID application."
     },
     {
+      "x-cli": "cargo run --locked -p xtask -- apk-translation-index <apk> [--id <hex>]",
+      "x-transport": "cli",
+      "x-live": false,
+      "description": "Offline Android 2.26.43.72 translation metadata via model::voice_segments::duration::translations::archive::inspect and system xz. Defaults to 0x7f125273. Output has resource and rows containing asset, locale, plain and plural counts, and encoded_bytes (null for no direct override). Does not decode text."
+    },
+    {
       "x-cli": "cargo run --locked -p xtask -- apk-file-index <apk>",
       "x-transport": "cli",
       "x-live": false,

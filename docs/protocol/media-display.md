@@ -865,3 +865,32 @@ order, overrides, supplementary characters, absent keys and truncated data.
 .pack bytes to `Translations::elapsed` and passes the result as the description
 in `Durations::localized`. No Superpack decompressor is included. Rust rejects
 malformed encodings. Device speech has not been verified.
+
+## Compressed string index
+
+**Confirmed** in [Android 2.26.43.72](apk/2.26.43.72-translation-index/).
+`0GL.A00` selects a compressed archive and calls AssetDecompressor.
+`0GL.A02` maps ordinary IDs to pack keys. The row widths used by
+`0Pr.<init>` provide a check on the decoded index.
+
+**Observed offline**. Run
+`cargo run --locked -p xtask -- apk-translation-index <apk> --id 0x7f125273`
+with xz on PATH. The 62 archives contain 67 locale rows, 1,219,094 ordinary
+records and 52,652 quantity groups. The elapsed phrase has a direct entry
+in 63 rows. The three English overrides and es-ES lack it. A missing
+override leaves parent and built-in resources available. Independent Python
+lzma and Rust with xz agreed on counts and lengths for all rows at Android
+IDs 0x7f120000, 0x7f125273 and 0x7f12565f (11, 63 and 63 direct entries).
+
+**Inferred** from these assets. The single member starts with its name at
+byte 56. After the two NUL-terminated strings and 20 bytes of metadata,
+streams have 38-byte headers and four intervening bytes. Method 1 is XZ.
+The small directory has the normal pack header and tags followed by big-endian
+count pairs. Ordinary lengths are big-endian words in stream three. Another
+stream contains delta IDs reset per row, followed by that row's quantity IDs.
+Their ordering and range hold across every plain entry. With one offset per
+plain string or quantity variant, all 62 computed table ends match pool starts.
+
+**Unknown**. Method 42 still carries offsets and some text pools. The command
+reads only index metadata and does not verify complete archive integrity,
+resolve a phrase, or prove device speech.

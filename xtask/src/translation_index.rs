@@ -1,0 +1,71 @@
+//! Inspect compressed string metadata without running APK code.
+use std::{
+    io::{Read, Write},
+    path::Path,
+    process::{Command, Stdio},
+};
+use whatsapp_api::model::voice_segments::duration::translations::archive::inspect;
+
+fn xz(input: &[u8], size: usize) -> Option<Vec<u8>> {
+    let mut child = Command::new("xz")
+        .env_remove("XZ_DEFAULTS")
+        .env_remove("XZ_OPT")
+        .args([
+            "--format=xz",
+            "--decompress",
+            "--stdout",
+            "--threads=1",
+            "--memlimit-decompress=128MiB",
+        ])
+        .stdin(Stdio::piped())
+        .stdout(Stdio::piped())
+        .spawn()
+        .ok()?;
+    let mut stdin = child.stdin.take()?;
+    let stdout = child.stdout.take()?;
+    let mut output = Vec::new();
+    let ok = std::thread::scope(|scope| {
+        let writer = scope.spawn(move || stdin.write_all(input));
+        let read = stdout.take(size as u64 + 1).read_to_end(&mut output);
+        read.ok() == Some(size) && matches!(writer.join(), Ok(Ok(())))
+    });
+    (child.wait().ok()?.success() && ok).then_some(output)
+}
+
+pub fn run(path: &Path, id: &str) -> Result<(), String> {
+    let id =
+        u32::from_str_radix(id.strip_prefix("0x").unwrap_or(id), 16).map_err(|e| e.to_string())?;
+    let mut zip = zip::ZipArchive::new(std::fs::File::open(path).map_err(|e| e.to_string())?)
+        .map_err(|e| e.to_string())?;
+    let mut rows = Vec::new();
+    for i in 0..zip.len() {
+        let file = zip.by_index_raw(i).map_err(|e| e.to_string())?;
+        let name = file.name().map_err(|e| e.to_string())?.into_owned();
+        if !name.starts_with("assets/compressed/strings/strings_") || !name.ends_with(".spo") {
+            continue;
+        }
+        drop(file);
+        let mut bytes = Vec::new();
+        zip.by_index(i)
+            .map_err(|e| e.to_string())?
+            .take(1048577)
+            .read_to_end(&mut bytes)
+            .map_err(|e| e.to_string())?;
+        if bytes.len() > 1048576 {
+            return Err("translation archive exceeds 1 MiB".into());
+        }
+        for r in inspect(&bytes, id, xz)
+            .ok_or_else(|| format!("check ID, xz and archive format for {name}"))?
+        {
+            rows.push(serde_json::json!({"asset":name,"locale":r.tag,"plain":r.plain,"plural":r.plural,"encoded_bytes":r.length}));
+        }
+    }
+    if rows.is_empty() {
+        return Err("no translation archives".into());
+    }
+    println!(
+        "{}",
+        serde_json::json!({"resource":format!("{id:#010x}"),"rows":rows})
+    );
+    Ok(())
+}

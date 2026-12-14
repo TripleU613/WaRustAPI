@@ -1,0 +1,355 @@
+# APK-derived structural disassembly: LX/0GL;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A00(LLLLLZ) flags=0x9 registers=24
+  # full signature: LX/0GL;->A00(Landroid/content/Context;Landroid/content/res/Resources;Ljava/lang/String;Ljava/util/Locale;Z)LX/0Pq;
+  0000..0006 op=1b const-string/jumbo v2, "translations/loadData error:"
+  0006..000a op=22 new-instance v0, Ljava/lang/StringBuilder;
+  000a..0010 op=70 invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
+  0010..0014 op=08 move-object/from16 v10, v21
+  0014..001a op=6e invoke-virtual {v0, v10}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  001a..001e op=1a const-string v12, ".pack"
+  001e..0024 op=6e invoke-virtual {v0, v12}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  0024..002a op=6e invoke-virtual {v0}, Ljava/lang/Object;->toString()Ljava/lang/String;
+  002a..002c op=0c move-result-object v8
+  002c..002e op=12 const/4 v15, #0x0
+  002e..0030 op=12 const/4 v5, #0x1
+  0030..0032 op=12 const/4 v14, #0x0
+  0032..0036 op=62 sget-object v0, LX/00M;->A03:Ljava/lang/Boolean;
+  0036..003a op=02 move/from16 v1, v23
+  003a..003e op=39 if-nez v23, +0x163
+  003e..0042 op=13 const/16 v0, #0x3c1
+  0042..0048 op=71 invoke-static {v0}, LX/00T;->A03(I)Ljava/lang/Object;
+  0048..004a op=0c move-result-object v9
+  004a..004e op=1f check-cast v9, LX/Jhh;
+  004e..0052 op=22 new-instance v3, Ljava/lang/StringBuilder;
+  0052..0058 op=70 invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
+  0058..005e op=6e invoke-virtual {v3, v10}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  005e..0062 op=1a const-string v0, ".spo"
+  0062..0068 op=6e invoke-virtual {v3, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  0068..006e op=6e invoke-virtual {v3}, Ljava/lang/Object;->toString()Ljava/lang/String;
+  006e..0070 op=0c move-result-object v7
+  0070..0074 op=54 iget-object v0, v9, LX/Jhh;->A00:LX/00x;
+  0074..007a op=72 invoke-interface {v0}, LX/00x;->get()Ljava/lang/Object;
+  007a..007c op=0c move-result-object v0
+  007c..0080 op=1f check-cast v0, LX/00B;
+  0080..0086 op=6e invoke-virtual {v0}, LX/00B;->A05()Ljava/io/File;
+  0086..0088 op=0c move-result-object v0
+  0088..008c op=1a const-string v11, "decompressed"
+  008c..0090 op=22 new-instance v3, Ljava/io/File;
+  0090..0096 op=70 invoke-direct {v3, v0, v11}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
+  0096..009a op=22 new-instance v0, Ljava/io/File;
+  009a..00a0 op=70 invoke-direct {v0, v3, v7}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
+  00a0..00a4 op=22 new-instance v6, Ljava/io/File;
+  00a4..00aa op=70 invoke-direct {v6, v0, v8}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
+  00aa..00b0 op=6e invoke-virtual {v6}, Ljava/io/File;->exists()Z
+  00b0..00b2 op=0a move-result v0
+  00b2..00b6 op=38 if-eqz v0, +0x13
+  00b6..00ba op=54 iget-object v0, v9, LX/Jhh;->A04:LX/0ET;
+  00ba..00c0 op=6e invoke-virtual {v0, v7}, LX/0ET;->A04(Ljava/lang/String;)Z
+  00c0..00c2 op=0a move-result v0
+  00c2..00c6 op=38 if-eqz v0, +0xb
+  00c6..00ca op=1a const-string v0, "r"
+  00ca..00ce op=22 new-instance v3, Ljava/io/RandomAccessFile;
+  00ce..00d4 op=70 invoke-direct {v3, v6, v0}, Ljava/io/RandomAccessFile;-><init>(Ljava/io/File;Ljava/lang/String;)V
+  00d4..00d8 op=29 goto/16 +0x1a3
+  00d8..00de op=71 invoke-static {}, Landroid/os/SystemClock;->uptimeMillis()J
+  00de..00e0 op=0b move-result-wide v12
+  00e0..00e4 op=54 iget-object v10, v9, LX/Jhh;->A04:LX/0ET;
+  00e4..00e8 op=55 iget-boolean v0, v10, LX/0ET;->A02:Z
+  00e8..00ee op=71 invoke-static {v0}, LX/00L;->A0B(Z)V
+  00ee..00f2 op=54 iget-object v4, v10, LX/0ET;->A03:LX/00x;
+  00f2..00f8 op=72 invoke-interface {v4}, LX/00x;->get()Ljava/lang/Object;
+  00f8..00fa op=0c move-result-object v0
+  00fa..00fe op=1f check-cast v0, LX/00B;
+  00fe..0104 op=6e invoke-virtual {v0}, LX/00B;->A05()Ljava/io/File;
+  0104..0106 op=0c move-result-object v3
+  0106..010a op=22 new-instance v0, Ljava/io/File;
+  010a..0110 op=70 invoke-direct {v0, v3, v11}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
+  0110..0114 op=22 new-instance v8, Ljava/io/File;
+  0114..011a op=70 invoke-direct {v8, v0, v7}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
+  011a..0120 op=72 invoke-interface {v4}, LX/00x;->get()Ljava/lang/Object;
+  0120..0122 op=0c move-result-object v0
+  0122..0126 op=1f check-cast v0, LX/00B;
+  0126..012c op=71 invoke-static {v0}, LX/0ET;->A01(LX/00B;)V
+  012c..0132 op=6e invoke-virtual {v8}, Ljava/io/File;->exists()Z
+  0132..0134 op=0a move-result v0
+  0134..0138 op=39 if-nez v0, +0x5
+  0138..013e op=6e invoke-virtual {v8}, Ljava/io/File;->mkdir()Z
+  013e..0142 op=1a const-string v0, "compressed/"
+  0142..0146 op=22 new-instance v3, Ljava/lang/StringBuilder;
+  0146..014c op=70 invoke-direct {v3, v0}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+  014c..0152 op=1b const-string/jumbo v0, "strings"
+  0152..0158 op=6e invoke-virtual {v3, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  0158..015c op=1a const-string v0, "/"
+  015c..0162 op=6e invoke-virtual {v3, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  0162..0168 op=6e invoke-virtual {v3, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  0168..016e op=6e invoke-virtual {v3}, Ljava/lang/Object;->toString()Ljava/lang/String;
+  016e..0170 op=0c move-result-object v11
+  0170..0174 op=1a const-string v0, "."
+  0174..017a op=6e invoke-virtual {v7, v0}, Ljava/lang/String;->lastIndexOf(Ljava/lang/String;)I
+  017a..017c op=0a move-result v0
+  017c..0180 op=d8 add-int/lit8 v0, v0, #0x1
+  0180..0186 op=6e invoke-virtual {v7, v0}, Ljava/lang/String;->substring(I)Ljava/lang/String;
+  0186..0188 op=0c move-result-object v4
+  0188..018e op=74 invoke-virtual/range {v19..v19}, Landroid/content/Context;->getAssets()Landroid/content/res/AssetManager;
+  018e..0190 op=0c move-result-object v3
+  0190..0196 op=6e invoke-virtual {v8}, Ljava/io/File;->getAbsolutePath()Ljava/lang/String;
+  0196..0198 op=0c move-result-object v0
+  0198..019e op=71 invoke-static {v3, v11, v4, v0}, Lcom/facebook/superpack/AssetDecompressor;->decompress(Landroid/content/res/AssetManager;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)[Ljava/lang/String;
+  019e..01a0 op=0c move-result-object v0
+  01a0..01a6 op=71 invoke-static {v0}, Ljava/util/Arrays;->asList([Ljava/lang/Object;)Ljava/util/List;
+  01a6..01a8 op=0c move-result-object v0
+  01a8..01ac op=22 new-instance v4, Ljava/util/ArrayList;
+  01ac..01b2 op=70 invoke-direct {v4, v0}, Ljava/util/ArrayList;-><init>(Ljava/util/Collection;)V
+  01b2..01b6 op=54 iget-object v3, v10, LX/0ET;->A04:LX/08Z;
+  01b6..01ba op=13 const/16 v21, #0x28
+  01ba..01be op=22 new-instance v0, LX/KVK;
+  01be..01c2 op=08 move-object/from16 v18, v8
+  01c2..01c6 op=08 move-object/from16 v20, v4
+  01c6..01ca op=08 move-object/from16 v17, v10
+  01ca..01ce op=08 move-object/from16 v16, v0
+  01ce..01d4 op=76 invoke-direct/range {v16..v21}, LX/KVK;-><init>(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;I)V
+  01d4..01da op=72 invoke-interface {v3, v0}, LX/08Z;->CbD(Ljava/lang/Runnable;)V
+  01da..01de op=54 iget-object v0, v10, LX/0ET;->A06:Ljava/util/Set;
+  01de..01e4 op=72 invoke-interface {v0, v7}, Ljava/util/Set;->add(Ljava/lang/Object;)Z
+  01e4..01ea op=6e invoke-virtual {v4}, Ljava/util/AbstractCollection;->isEmpty()Z
+  01ea..01ec op=0a move-result v0
+  01ec..01f0 op=df xor-int/lit8 v0, v0, #0x1
+  01f0..01f4 op=38 if-eqz v0, +0x23
+  01f4..01fa op=71 invoke-static {}, Landroid/os/SystemClock;->uptimeMillis()J
+  01fa..01fc op=0b move-result-wide v10
+  01fc..01fe op=bc sub-long/2addr v10, v12
+  01fe..0204 op=71 invoke-static {}, LX/0LG;->A04()Z
+  0204..0206 op=0a move-result v4
+  0206..020a op=22 new-instance v3, LX/J6l;
+  020a..0210 op=70 invoke-direct {v3}, LX/J6l;-><init>()V
+  0210..0214 op=5b iput-object v7, v3, LX/J6l;->A02:Ljava/lang/String;
+  0214..021a op=71 invoke-static {v10, v11}, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
+  021a..021c op=0c move-result-object v0
+  021c..0220 op=5b iput-object v0, v3, LX/J6l;->A01:Ljava/lang/Long;
+  0220..0226 op=71 invoke-static {v4}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
+  0226..0228 op=0c move-result-object v0
+  0228..022c op=5b iput-object v0, v3, LX/J6l;->A00:Ljava/lang/Boolean;
+  022c..0230 op=54 iget-object v0, v9, LX/Jhh;->A02:LX/0NX;
+  0230..0236 op=72 invoke-interface {v0, v3}, LX/0NX;->CSW(LX/0FP;)V
+  0236..023c op=6e invoke-virtual {v6}, Ljava/io/File;->exists()Z
+  023c..023e op=0a move-result v0
+  023e..0242 op=39 if-nez v0, -0xbc
+  0242..0246 op=1a const-string v1, "Decompression failed: File does not exist"
+  0246..024a op=22 new-instance v0, Ljava/io/IOException;
+  024a..0250 op=70 invoke-direct {v0, v1}, Ljava/io/IOException;-><init>(Ljava/lang/String;)V
+  0250..0252 op=27 throw v0
+  0252..0254 op=0d move-exception v1
+  0254..0256 op=28 goto +0x7
+  0256..0258 op=0d move-exception v0
+  0258..025c op=22 new-instance v1, Ljava/lang/RuntimeException;
+  025c..0262 op=70 invoke-direct {v1, v0}, Ljava/lang/RuntimeException;-><init>(Ljava/lang/Throwable;)V
+  0262..0264 op=27 throw v1
+  0264..0266 op=0d move-exception v6
+  0266..026c op=6e invoke-virtual {v6}, Ljava/lang/Object;->toString()Ljava/lang/String;
+  026c..026e op=0c move-result-object v3
+  026e..0272 op=54 iget-object v8, v9, LX/Jhh;->A03:LX/09S;
+  0272..0278 op=17 const-wide/32 v0, #0x5265c00
+  0278..027c op=1a const-string v5, "decompression_failure_reported_timestamp"
+  027c..0282 op=6e invoke-virtual {v8, v0, v1, v5}, LX/09S;->A1K(JLjava/lang/String;)Z
+  0282..0284 op=0a move-result v0
+  0284..0288 op=38 if-eqz v0, +0x26
+  0288..028c op=22 new-instance v10, LX/Dqz;
+  028c..0292 op=70 invoke-direct {v10}, LX/Dqz;-><init>()V
+  0292..0296 op=5b iput-object v7, v10, LX/Dqz;->A01:Ljava/lang/String;
+  0296..029a op=5b iput-object v3, v10, LX/Dqz;->A02:Ljava/lang/String;
+  029a..029e op=54 iget-object v0, v9, LX/Jhh;->A01:LX/00x;
+  029e..02a4 op=72 invoke-interface {v0}, LX/00x;->get()Ljava/lang/Object;
+  02a4..02a6 op=0c move-result-object v0
+  02a6..02aa op=1f check-cast v0, LX/0aa;
+  02aa..02b0 op=6e invoke-virtual {v0}, LX/0aa;->A04()J
+  02b0..02b2 op=0b move-result-wide v3
+  02b2..02b4 op=86 long-to-double v0, v3
+  02b4..02ba op=71 invoke-static {v0, v1}, Ljava/lang/Double;->valueOf(D)Ljava/lang/Double;
+  02ba..02bc op=0c move-result-object v0
+  02bc..02c0 op=5b iput-object v0, v10, LX/Dqz;->A00:Ljava/lang/Double;
+  02c0..02c4 op=54 iget-object v0, v9, LX/Jhh;->A02:LX/0NX;
+  02c4..02ca op=72 invoke-interface {v0, v10}, LX/0NX;->CSW(LX/0FP;)V
+  02ca..02d0 op=6e invoke-virtual {v8, v5}, LX/09S;->A0y(Ljava/lang/String;)V
+  02d0..02d4 op=1a const-string v1, "Error decompressing archive "
+  02d4..02d8 op=22 new-instance v0, Ljava/lang/StringBuilder;
+  02d8..02de op=70 invoke-direct {v0, v1}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+  02de..02e4 op=6e invoke-virtual {v0, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  02e4..02ea op=6e invoke-virtual {v0}, Ljava/lang/Object;->toString()Ljava/lang/String;
+  02ea..02ec op=0c move-result-object v0
+  02ec..02f2 op=71 invoke-static {v0, v6}, Lcom/whatsapp/infra/logging/Log;->w(Ljava/lang/String;Ljava/lang/Throwable;)V
+  02f2..02f6 op=22 new-instance v1, Ljava/io/IOException;
+  02f6..02fc op=70 invoke-direct {v1, v6}, Ljava/io/IOException;-><init>(Ljava/lang/Throwable;)V
+  02fc..0300 op=29 goto/16 +0x8e
+  0300..0306 op=74 invoke-virtual/range {v19..v19}, Landroid/content/Context;->getFilesDir()Ljava/io/File;
+  0306..0308 op=0c move-result-object v11
+  0308..030c op=22 new-instance v9, Ljava/lang/StringBuilder;
+  030c..0312 op=70 invoke-direct {v9}, Ljava/lang/StringBuilder;-><init>()V
+  0312..0318 op=6e invoke-virtual {v9, v10}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  0318..031c op=1a const-string v0, "_"
+  031c..0322 op=6e invoke-virtual {v9, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  0322..0328 op=74 invoke-virtual/range {v19..v19}, Landroid/content/Context;->getPackageCodePath()Ljava/lang/String;
+  0328..032a op=0c move-result-object v3
+  032a..032e op=22 new-instance v0, Ljava/io/File;
+  032e..0334 op=70 invoke-direct {v0, v3}, Ljava/io/File;-><init>(Ljava/lang/String;)V
+  0334..033a op=6e invoke-virtual {v0}, Ljava/io/File;->lastModified()J
+  033a..033c op=0b move-result-wide v3
+  033c..0340 op=16 const-wide/16 v6, #0x3e8
+  0340..0342 op=be div-long/2addr v3, v6
+  0342..0348 op=6e invoke-virtual {v9, v3, v4}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
+  0348..034e op=6e invoke-virtual {v9, v12}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  034e..0354 op=6e invoke-virtual {v9}, Ljava/lang/Object;->toString()Ljava/lang/String;
+  0354..0356 op=0c move-result-object v0
+  0356..035a op=22 new-instance v6, Ljava/io/File;
+  035a..0360 op=70 invoke-direct {v6, v11, v0}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
+  0360..0366 op=6e invoke-virtual {v6}, Ljava/io/File;->exists()Z
+  0366..0368 op=0a move-result v0
+  0368..036c op=39 if-nez v0, -0x151
+  036c..0372 op=74 invoke-virtual/range {v19..v19}, Landroid/content/Context;->getFilesDir()Ljava/io/File;
+  0372..0374 op=0c move-result-object v7
+  0374..0378 op=22 new-instance v3, Ljava/lang/StringBuilder;
+  0378..037e op=70 invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
+  037e..0384 op=6e invoke-virtual {v3, v10}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  0384..0388 op=1a const-string v0, "_extracted_pack_file.pack.tmp"
+  0388..038e op=6e invoke-virtual {v3, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  038e..0394 op=6e invoke-virtual {v3}, Ljava/lang/Object;->toString()Ljava/lang/String;
+  0394..0396 op=0c move-result-object v0
+  0396..039a op=22 new-instance v4, Ljava/io/File;
+  039a..03a0 op=70 invoke-direct {v4, v7, v0}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
+  03a0..03a6 op=74 invoke-virtual/range {v20..v20}, Landroid/content/res/Resources;->getAssets()Landroid/content/res/AssetManager;
+  03a6..03a8 op=0c move-result-object v0
+  03a8..03ae op=6e invoke-virtual {v0, v8}, Landroid/content/res/AssetManager;->open(Ljava/lang/String;)Ljava/io/InputStream;
+  03ae..03b0 op=0c move-result-object v3
+  03b0..03b4 op=22 new-instance v0, Ljava/io/FileOutputStream;
+  03b4..03ba op=70 invoke-direct {v0, v4}, Ljava/io/FileOutputStream;-><init>(Ljava/io/File;)V
+  03ba..03c0 op=71 invoke-static {v3, v0}, LX/0Q4;->A00(Ljava/io/InputStream;Ljava/io/OutputStream;)I
+  03c0..03c6 op=6e invoke-virtual {v0}, Ljava/io/OutputStream;->close()V
+  03c6..03ca op=38 if-eqz v3, +0x1c
+  03ca..03cc op=28 goto +0x17
+  03cc..03ce op=0d move-exception v1
+  03ce..03d4 op=6e invoke-virtual {v0}, Ljava/io/OutputStream;->close()V
+  03d4..03d6 op=28 goto +0x5
+  03d6..03d8 op=0d move-exception v0
+  03d8..03de op=71 invoke-static {v1, v0}, LX/Oy7;->A00(Ljava/lang/Throwable;Ljava/lang/Throwable;)V
+  03de..03e0 op=27 throw v1
+  03e0..03e2 op=0d move-exception v1
+  03e2..03e6 op=38 if-eqz v3, +0x1b
+  03e6..03ec op=6e invoke-virtual {v3}, Ljava/io/InputStream;->close()V
+  03ec..03ee op=28 goto +0x16
+  03ee..03f0 op=0d move-exception v0
+  03f0..03f6 op=71 invoke-static {v1, v0}, LX/Oy7;->A00(Ljava/lang/Throwable;Ljava/lang/Throwable;)V
+  03f6..03f8 op=28 goto +0x11
+  03f8..03fe op=6e invoke-virtual {v3}, Ljava/io/InputStream;->close()V
+  03fe..0404 op=6e invoke-virtual {v4, v6}, Ljava/io/File;->renameTo(Ljava/io/File;)Z
+  0404..0406 op=0a move-result v0
+  0406..040a op=39 if-nez v0, -0x1a0
+  040a..040e op=1a const-string v0, "Renaming temp file failed"
+  040e..0412 op=22 new-instance v1, Ljava/io/IOException;
+  0412..0418 op=70 invoke-direct {v1, v0}, Ljava/io/IOException;-><init>(Ljava/lang/String;)V
+  0418..041a op=27 throw v1
+  041a..0420 op=6e invoke-virtual {v3}, Ljava/io/RandomAccessFile;->getChannel()Ljava/nio/channels/FileChannel;
+  0420..0422 op=0c move-result-object v16
+  0422..0426 op=62 sget-object v17, Ljava/nio/channels/FileChannel$MapMode;->READ_ONLY:Ljava/nio/channels/FileChannel$MapMode;
+  0426..042c op=6e invoke-virtual {v6}, Ljava/io/File;->length()J
+  042c..042e op=0b move-result-wide v20
+  042e..0432 op=16 const-wide/16 v18, #0x0
+  0432..0438 op=74 invoke-virtual/range {v16..v21}, Ljava/nio/channels/FileChannel;->map(Ljava/nio/channels/FileChannel$MapMode;JJ)Ljava/nio/MappedByteBuffer;
+  0438..043a op=0c move-result-object v8
+  043a..043e op=08 move-object/from16 v9, v22
+  043e..0444 op=71 invoke-static {v9, v1}, LX/0GL;->A01(Ljava/util/Locale;Z)Ljava/util/List;
+  0444..0446 op=0c move-result-object v7
+  0446..044c op=72 invoke-interface {v7}, Ljava/util/List;->isEmpty()Z
+  044c..044e op=0a move-result v0
+  044e..0452 op=38 if-eqz v0, +0x18
+  0452..0456 op=62 sget-object v6, Ljava/util/Locale;->US:Ljava/util/Locale;
+  0456..045c op=1b const-string/jumbo v4, "translations/loadData error: locale '%s' not supported"
+  045c..0460 op=62 sget-object v0, LX/0P8;->A04:[Ljava/lang/String;
+  0460..0466 op=6e invoke-virtual {v9}, Ljava/util/Locale;->toLanguageTag()Ljava/lang/String;
+  0466..0468 op=0c move-result-object v1
+  0468..046c op=23 new-array v0, v5, [Ljava/lang/Object;
+  046c..0470 op=4d aput-object v1, v0, v14
+  0470..0476 op=71 invoke-static {v6, v4, v0}, Ljava/lang/String;->format(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+  0476..0478 op=0c move-result-object v0
+  0478..047e op=71 invoke-static {v0}, Lcom/whatsapp/infra/logging/Log;->e(Ljava/lang/String;)V
+  047e..0482 op=22 new-instance v0, LX/0Pq;
+  0482..0488 op=70 invoke-direct {v0, v8, v7}, LX/0Pq;-><init>(Ljava/nio/MappedByteBuffer;Ljava/util/List;)V
+  0488..048e op=71 invoke-static {v3}, LX/0Q4;->A05(Ljava/io/Closeable;)V
+  048e..0494 op=77 invoke-static/range {v16..v16}, LX/0Q4;->A05(Ljava/io/Closeable;)V
+  0494..0496 op=11 return-object v0
+  0496..0498 op=0d move-exception v1
+  0498..049a op=28 goto +0xd
+  049a..049c op=0d move-exception v1
+  049c..04a0 op=08 move-object/from16 v16, v15
+  04a0..04a2 op=28 goto +0x9
+  04a2..04a4 op=0d move-exception v0
+  04a4..04a8 op=08 move-object/from16 v16, v15
+  04a8..04aa op=28 goto +0x21
+  04aa..04ac op=0d move-exception v1
+  04ac..04ae op=07 move-object v3, v15
+  04ae..04b2 op=08 move-object/from16 v16, v15
+  04b2..04b6 op=22 new-instance v0, Ljava/lang/StringBuilder;
+  04b6..04bc op=70 invoke-direct {v0, v2}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+  04bc..04c2 op=6e invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+  04c2..04c8 op=6e invoke-virtual {v0}, Ljava/lang/Object;->toString()Ljava/lang/String;
+  04c8..04ca op=0c move-result-object v0
+  04ca..04d0 op=71 invoke-static {v0}, Lcom/whatsapp/infra/logging/Log;->e(Ljava/lang/String;)V
+  04d0..04d6 op=71 invoke-static {v3}, LX/0Q4;->A05(Ljava/io/Closeable;)V
+  04d6..04dc op=77 invoke-static/range {v16..v16}, LX/0Q4;->A05(Ljava/io/Closeable;)V
+  04dc..04de op=11 return-object v15
+  04de..04e0 op=0d move-exception v0
+  04e0..04e2 op=28 goto +0x4
+  04e2..04e4 op=0d move-exception v0
+  04e4..04e8 op=08 move-object/from16 v16, v15
+  04e8..04ea op=07 move-object v15, v3
+  04ea..04f0 op=71 invoke-static {v15}, LX/0Q4;->A05(Ljava/io/Closeable;)V
+  04f0..04f6 op=77 invoke-static/range {v16..v16}, LX/0Q4;->A05(Ljava/io/Closeable;)V
+  04f6..04f8 op=27 throw v0
+  # exception table: 18 try range(s)
+  # catch Ljava/io/IOException; code_units 0019..006c -> 0255
+  # catch Ljava/lang/IndexOutOfBoundsException; code_units 0019..006c -> 0255
+  # catch <all> code_units 0019..006c -> 0251
+  # catch Ljava/lang/Exception; code_units 006c..00c4 -> 0132
+  # catch Ljava/io/IOException; code_units 006c..00c4 -> 0255
+  # catch Ljava/lang/IndexOutOfBoundsException; code_units 006c..00c4 -> 0255
+  # catch <all> code_units 006c..00c4 -> 0251
+  # catch Lcom/facebook/superpack/AssetDecompressionException; code_units 00c4..00d0 -> 012b
+  # catch Ljava/lang/Exception; code_units 00c4..00d0 -> 0132
+  # catch Ljava/io/IOException; code_units 00c4..00d0 -> 0255
+  # catch Ljava/lang/IndexOutOfBoundsException; code_units 00c4..00d0 -> 0255
+  # catch <all> code_units 00c4..00d0 -> 0251
+  # catch Ljava/lang/Exception; code_units 00d0..00d9 -> 0132
+  # catch Ljava/io/IOException; code_units 00d0..00d9 -> 0255
+  # catch Ljava/lang/IndexOutOfBoundsException; code_units 00d0..00d9 -> 0255
+  # catch <all> code_units 00d0..00d9 -> 0251
+  # catch <all> code_units 00d9..00ed -> 0129
+  # catch Ljava/lang/Exception; code_units 00ed..0129 -> 0132
+  # catch Ljava/io/IOException; code_units 00ed..0129 -> 0255
+  # catch Ljava/lang/IndexOutOfBoundsException; code_units 00ed..0129 -> 0255
+  # catch <all> code_units 00ed..0129 -> 0251
+  # catch Ljava/lang/Exception; code_units 012b..0132 -> 0132
+  # catch Ljava/io/IOException; code_units 012b..0132 -> 0255
+  # catch Ljava/lang/IndexOutOfBoundsException; code_units 012b..0132 -> 0255
+  # catch <all> code_units 012b..0132 -> 0251
+  # catch Ljava/io/IOException; code_units 0132..01d8 -> 0255
+  # catch Ljava/lang/IndexOutOfBoundsException; code_units 0132..01d8 -> 0255
+  # catch <all> code_units 0132..01d8 -> 0251
+  # catch <all> code_units 01d8..01dd -> 01f0
+  # catch <all> code_units 01dd..01e0 -> 01e6
+  # catch <all> code_units 01e0..01e6 -> 01f0
+  # catch <all> code_units 01e7..01eb -> 01eb
+  # catch <all> code_units 01ec..01f0 -> 01f0
+  # catch <all> code_units 01f3..01f7 -> 01f7
+  # catch Ljava/io/IOException; code_units 01f7..020d -> 0255
+  # catch Ljava/lang/IndexOutOfBoundsException; code_units 01f7..020d -> 0255
+  # catch <all> code_units 01f7..020d -> 0251
+  # catch Ljava/io/IOException; code_units 020d..0211 -> 024d
+  # catch Ljava/lang/IndexOutOfBoundsException; code_units 020d..0211 -> 024d
+  # catch <all> code_units 020d..0211 -> 0271
+  # catch Ljava/io/IOException; code_units 0211..0244 -> 024b
+  # catch Ljava/lang/IndexOutOfBoundsException; code_units 0211..0244 -> 024b
+  # catch <all> code_units 0211..0244 -> 026f
+  # catch <all> code_units 0259..0268 -> 026f
+.end method
