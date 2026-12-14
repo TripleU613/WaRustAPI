@@ -1,0 +1,53 @@
+# APK-derived structural disassembly: LX/AHF;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method <init>(VLLLLLLLLLLLLLLLIIIIIZZZZZZZZ) flags=0x10001 registers=30
+  # full signature: LX/AHF;-><init>(LX/AGV;Ljava/lang/Integer;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;IIIIIZZZZZZZZ)V
+  0000..0006 op=70 invoke-direct {v1}, Ljava/lang/Object;-><init>()V
+  0006..000a op=5b iput-object v4, v1, LX/AHF;->A0I:Ljava/lang/String;
+  000a..000e op=5b iput-object v5, v1, LX/AHF;->A0D:Ljava/lang/String;
+  000e..0012 op=5b iput-object v6, v1, LX/AHF;->A0F:Ljava/lang/String;
+  0012..0016 op=5b iput-object v7, v1, LX/AHF;->A0G:Ljava/lang/String;
+  0016..001a op=5b iput-object v8, v1, LX/AHF;->A0H:Ljava/lang/String;
+  001a..001e op=02 move/from16 v0, v17
+  001e..0022 op=59 iput v0, v1, LX/AHF;->A02:I
+  0022..0026 op=02 move/from16 v0, v18
+  0026..002a op=59 iput v0, v1, LX/AHF;->A05:I
+  002a..002e op=5b iput-object v9, v1, LX/AHF;->A0K:Ljava/lang/String;
+  002e..0032 op=5b iput-object v10, v1, LX/AHF;->A0C:Ljava/lang/String;
+  0032..0036 op=02 move/from16 v0, v22
+  0036..003a op=5c iput-boolean v0, v1, LX/AHF;->A0S:Z
+  003a..003e op=02 move/from16 v0, v23
+  003e..0042 op=5c iput-boolean v0, v1, LX/AHF;->A0Q:Z
+  0042..0046 op=02 move/from16 v0, v24
+  0046..004a op=5c iput-boolean v0, v1, LX/AHF;->A0N:Z
+  004a..004e op=02 move/from16 v0, v25
+  004e..0052 op=5c iput-boolean v0, v1, LX/AHF;->A0O:Z
+  0052..0056 op=02 move/from16 v0, v26
+  0056..005a op=5c iput-boolean v0, v1, LX/AHF;->A0P:Z
+  005a..005e op=08 move-object/from16 v0, v16
+  005e..0062 op=5b iput-object v0, v1, LX/AHF;->A0V:[Ljava/lang/String;
+  0062..0066 op=02 move/from16 v0, v27
+  0066..006a op=5c iput-boolean v0, v1, LX/AHF;->A0M:Z
+  006a..006e op=02 move/from16 v0, v19
+  006e..0072 op=59 iput v0, v1, LX/AHF;->A04:I
+  0072..0076 op=02 move/from16 v0, v28
+  0076..007a op=5c iput-boolean v0, v1, LX/AHF;->A0T:Z
+  007a..007e op=5b iput-object v11, v1, LX/AHF;->A0A:Ljava/lang/String;
+  007e..0082 op=02 move/from16 v0, v20
+  0082..0086 op=59 iput v0, v1, LX/AHF;->A00:I
+  0086..008a op=5b iput-object v12, v1, LX/AHF;->A0L:Ljava/lang/String;
+  008a..008e op=5b iput-object v13, v1, LX/AHF;->A0B:Ljava/lang/String;
+  008e..0092 op=5b iput-object v14, v1, LX/AHF;->A0E:Ljava/lang/String;
+  0092..0096 op=5b iput-object v15, v1, LX/AHF;->A09:Ljava/lang/String;
+  0096..009a op=02 move/from16 v0, v29
+  009a..009e op=5c iput-boolean v0, v1, LX/AHF;->A0R:Z
+  009e..00a2 op=02 move/from16 v0, v21
+  00a2..00a6 op=59 iput v0, v1, LX/AHF;->A03:I
+  00a6..00aa op=5b iput-object v3, v1, LX/AHF;->A08:Ljava/lang/Integer;
+  00aa..00ae op=5b iput-object v2, v1, LX/AHF;->A06:LX/AGV;
+  00ae..00b0 op=0e return-void
+  # exception table: 0 try range(s)
+.end method

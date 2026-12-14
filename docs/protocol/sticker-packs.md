@@ -598,3 +598,31 @@ A missing tray or out-of-range sticker returns None.
 
 **Unknown.** Device file lifecycle, native cache eviction and Android database
 interchange remain unverified. The encrypted file layout is local to WaRustAPI.
+
+### Archive installation
+
+**Confirmed in Android 2.26.43.72.** [FgC.invoke](apk/2.26.43.72-sticker-archive-install/previewFgCinvoke.txt)
+at 0190..01d6 joins emojis with comma and space and passes accessibility,
+MIME and Lottie values to [A1K](apk/2.26.43.72-sticker-archive-install/previewA1Kinit.txt).
+[90t.A00](apk/2.26.43.72-sticker-archive-install/preview90tA00.txt) at 017e..0244
+selects a content handler by MIME and sets both nominal dimensions to 512.
+The [AHF constructor](apk/2.26.43.72-sticker-archive-install/previewAHFinit.txt)
+maps the emoji string to A0C, accessibility to A09, MIME to A0H and Lottie
+to A0T. [A8a.A02](apk/2.26.43.72-sticker-archive-install/previewA8aA02.txt)
+writes the resolved sticker columns.
+
+**Inferred mapping.** With sticker-archives enabled, authenticate the source,
+then call StickerPack.read_archive with a media validator. PackArchive.installation
+uses the captured manifest and validated files to prepare a PackInstallation
+without a parallel list of rows. Supply the WAS extraction budget in bytes
+and a WebP frame count callback. Call PackInstallation.save in the account
+write transaction. Missing named tray or sticker slots reject installation.
+The same file may occur in multiple slots with distinct labels and handlers.
+Full-file hashes are shared and content hashes are cached per file and handler.
+Unsupported MIME types retain the original string and have no content digest.
+
+**Observed locally.** An encrypted reopen test verifies repeated slots, two
+different handlers for one file, ordered labels, tray and exact sticker bytes.
+
+**Unknown.** Native media decoding, device cache integration and handset
+display remain unverified. The local fixture uses synthetic file contents.

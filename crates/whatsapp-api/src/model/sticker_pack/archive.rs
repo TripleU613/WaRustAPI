@@ -6,6 +6,7 @@ pub use batch::PackDisplay;
 mod content;
 mod display;
 mod encode;
+mod install;
 mod properties;
 mod rewrite;
 use super::StickerPack;
@@ -86,6 +87,9 @@ impl std::fmt::Debug for PackStickerInfo<'_> {
 
 /// Existing validated entries indexed in manifest order. No paths are opened.
 pub struct PackArchive {
+    pack_id: String,
+    mime_types: Vec<String>,
+    tray_required: bool,
     files: Vec<PackFile>,
     stickers: Vec<Option<usize>>,
     tray: Option<usize>,
@@ -295,6 +299,9 @@ impl StickerPack {
             })
             .collect();
         Ok(PackArchive {
+            pack_id: self.id.clone(),
+            mime_types: self.stickers.iter().map(|s| s.mime_type.clone()).collect(),
+            tray_required: !self.tray_icon_file_name.is_empty(),
             handlers,
             labels: self
                 .stickers
@@ -354,6 +361,98 @@ mod tests {
             zip.write_all(data).unwrap();
         }
         zip.finish().unwrap().into_inner()
+    }
+    #[test]
+    fn manifest_install_reopens_with_ordered_labels_and_files() {
+        use crate::{
+            model::ids::AccountId,
+            store::{
+                MasterKey, OpenOptions, ProtocolStore, StaticKeySource, sticker_pack::InstalledPack,
+            },
+        };
+        let mut p = pack(&["b.webp", "a.webp", "b.webp"]);
+        p.id = "local-fixture".into();
+        p.tray_icon_file_name = "icon.png".into();
+        for s in &mut p.stickers {
+            s.mime_type = "image/webp".into();
+        }
+        p.stickers[0].emojis = vec!["⭐".into(), "☀".into()];
+        p.stickers[1].accessibility_label = "hello".into();
+        p.stickers[2].mime_type = "application/other".into();
+        p.stickers[2].lottie = true;
+        let input = archive(&[
+            ("a.webp", b"first"),
+            ("icon.png", PNG),
+            ("b.webp", b"second"),
+        ]);
+        let resolved = p.read_archive(&input, 16, |_, _| true).unwrap();
+        p.id.clear();
+        p.stickers.clear();
+        let mut probes = vec![];
+        let install = resolved
+            .installation(0, |b| {
+                probes.push(b.to_vec());
+                Some(1)
+            })
+            .unwrap();
+        assert_eq!(probes, vec![b"second".to_vec(), b"first".to_vec()]);
+        let dir = tempfile::tempdir().unwrap();
+        let open = |create| {
+            ProtocolStore::open(OpenOptions {
+                path: dir.path().join("archive.redb"),
+                account_id: AccountId::new("fixture").unwrap(),
+                key_source: std::sync::Arc::new(StaticKeySource::new(MasterKey::from_bytes(
+                    [59; 32],
+                ))),
+                create,
+            })
+            .unwrap()
+        };
+        let store = open(true);
+        assert!(store.write(|tx| install.save(tx, None)).unwrap());
+        drop(store);
+        open(false)
+            .read(|tx| {
+                let saved = InstalledPack::read(tx, "local-fixture")?.unwrap();
+                let rows = saved.rows();
+                assert_eq!(rows.len(), 3);
+                assert_eq!(rows[0].emojis.as_deref(), Some("⭐, ☀"));
+                assert_eq!(rows[1].accessibility_text.as_deref(), Some("hello"));
+                assert_eq!(rows[2].accessibility_text.as_deref(), Some(""));
+                assert_eq!(
+                    (rows[1].width, rows[1].height, rows[1].file_size),
+                    (512, 512, 5)
+                );
+                assert_eq!(rows[0].plain_file_hash, rows[2].plain_file_hash);
+                assert_eq!(
+                    rows[0].hash_of_image_part,
+                    resolved.content_sha256_base64(0, 0)
+                );
+                assert!(rows[0].hash_of_image_part.is_some());
+                assert!(rows[2].hash_of_image_part.is_none());
+                assert_eq!(rows[2].mime_type.as_deref(), Some("application/other"));
+                assert!(rows[2].is_lottie && saved.header().animated);
+                assert_eq!(saved.header().size, 17 + PNG.len() as i64);
+                assert_eq!(saved.tray_bytes(tx)?.as_deref(), Some(PNG));
+                for i in 0..3 {
+                    assert_eq!(saved.sticker_bytes(tx, i)?.as_deref(), resolved.sticker(i));
+                }
+                Ok(())
+            })
+            .unwrap();
+    }
+    #[test]
+    fn manifest_install_rejects_missing_named_tray_and_sticker_before_decode() {
+        let mut p = pack(&["a.webp"]);
+        p.id = "p".into();
+        let input = archive(&[("a.webp", b"x")]);
+        p.tray_icon_file_name = "gone.png".into();
+        let missing = p.preview_archive(&input, 16, |_, _| true).unwrap();
+        assert!(missing.installation(0, |_| unreachable!()).is_err());
+        p.tray_icon_file_name.clear();
+        p.stickers[0].file_name = "gone.webp".into();
+        let missing = p.preview_archive(&input, 16, |_, _| true).unwrap();
+        assert!(missing.installation(0, |_| unreachable!()).is_err());
     }
     #[test]
     fn install_preserves_duplicate_slots_and_rejects_missing_preview_media() {

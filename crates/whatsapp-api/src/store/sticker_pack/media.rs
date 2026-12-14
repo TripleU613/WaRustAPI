@@ -62,13 +62,19 @@ impl<'a> PackInstallation<'a> {
         }
         let mut files = HashMap::new();
         let mut hashes = Vec::with_capacity(rows.len());
+        // Repeated manifest slots may borrow the same large archive entry.
+        // Cache by slice identity for this call only. Distinct slices are
+        // still deduplicated by content in files.
+        let mut digests = HashMap::new();
         let mut stickers = stickers.into_iter();
         for row in &mut rows {
             let data = stickers
                 .next()
                 .filter(|v| !v.is_empty())
                 .ok_or_else(invalid)?;
-            let hash: Hash = Sha256::digest(data).into();
+            let hash: Hash = *digests
+                .entry((data.as_ptr(), data.len()))
+                .or_insert_with(|| Hash::from(Sha256::digest(data)));
             let encoded = crate::registration::token::standard_base64_padded(&hash);
             if row.plain_file_hash.as_ref().is_some_and(|s| s != &encoded) {
                 return Err(invalid());
