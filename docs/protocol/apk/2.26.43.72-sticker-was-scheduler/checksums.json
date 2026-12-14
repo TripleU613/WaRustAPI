@@ -1,0 +1,30 @@
+{
+  "inventory.json": {
+    "bytes": 2741,
+    "sha256": "362fcbfe5a062331bf8c4ee4c0eb6b616ee57b7a34d020c1a8b631aa9740a13a"
+  },
+  "manifest.json": {
+    "bytes": 1000,
+    "sha256": "af9eafff8b7060c2d4513d4adb98ec0d35c98c8b86dcf2b4ab47a31ae8fd25ef"
+  },
+  "scheduleA01.txt": {
+    "bytes": 849,
+    "sha256": "65088d865465c02bc0cb930242c88cfb99fa41ba312796dfd25c6f48bfd79462"
+  },
+  "scheduleA02.txt": {
+    "bytes": 849,
+    "sha256": "991624154ff286271fbf72a6750407ecc263e23db55fa26462a5ffa16f35e33a"
+  },
+  "scheduledoFrame.txt": {
+    "bytes": 7544,
+    "sha256": "65bbf673a6679f6d2812b9959e32af9cdd07fd082d5397ee3d8ddc4321eb8b8e"
+  },
+  "targets.json": {
+    "bytes": 1087,
+    "sha256": "6848d697c224130545e765c8a76188554336e3842e8dc2247304e19e536978a9"
+  },
+  "tokens.json": {
+    "bytes": 23020,
+    "sha256": "eb23b56ce46354e68e6c09f38d69e568e8c3a7c012bc02450e15454531cb002a"
+  }
+}

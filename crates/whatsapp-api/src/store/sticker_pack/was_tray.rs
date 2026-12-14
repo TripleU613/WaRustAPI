@@ -315,6 +315,18 @@ impl TrayPlayback {
         }
         // Nj9.A0D passes IWS.A01's fractional result directly to NiQ.A07.
         let selected = self.animation.in_point + self.span * progress;
+        self.png_frame(selected)
+    }
+
+    pub(super) fn timing(&self) -> (f32, f32, f32) {
+        (
+            self.animation.in_point,
+            self.animation.out_point - 0.01,
+            self.animation.frame_rate,
+        )
+    }
+
+    pub(super) fn png_frame(&self, selected: f32) -> Option<Vec<u8>> {
         let mut animation = self.animation.clone();
         select_frame(&mut animation, &self.raw, selected)?;
         validate_composition(&animation)?;

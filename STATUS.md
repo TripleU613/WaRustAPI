@@ -1,5 +1,7 @@
 **Animated WAS timing (2026-12-14, offline).** [Scalar keyframes](docs/protocol/sticker-packs.md#animated-time-remapping) support holds, linear segments, cubic easing and incoming control correction on backwards paths. Expressions and unsupported curves retain the host fallback.
 
+**WAS display clock (2026-12-14, offline).** [Display callbacks](docs/protocol/sticker-packs.md#display-callbacks) now drive forward and reverse playback, finite or continuous repeats and optional whole-frame sampling.
+
 **WAS playback (2026-12-14, offline).** [Frame seeking](docs/protocol/sticker-packs.md#frame-seeking) supports repeated fractional samples and duration queries without consuming the tray.
 
 **WAS gradient stops (2026-12-14, offline).** [Stop alignment](docs/protocol/sticker-packs.md#gradient-stop-alignment) preserves opacity changes between colors and aligns unequal keyframe counts before blending.

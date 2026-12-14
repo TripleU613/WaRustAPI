@@ -1,0 +1,41 @@
+{
+  "scheduleA01": {
+    "class": "LX/NiQ;",
+    "file": "scheduleA01.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A01",
+    "method_shorty": "F",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/store/sticker_pack/was_scheduler.rs"
+    ]
+  },
+  "scheduleA02": {
+    "class": "LX/NiQ;",
+    "file": "scheduleA02.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A02",
+    "method_shorty": "F",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/store/sticker_pack/was_scheduler.rs"
+    ]
+  },
+  "scheduledoFrame": {
+    "class": "LX/NiQ;",
+    "file": "scheduledoFrame.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "doFrame",
+    "method_shorty": "VJ",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/store/sticker_pack/was_scheduler.rs"
+    ]
+  }
+}

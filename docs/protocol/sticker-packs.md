@@ -970,3 +970,11 @@ At 0344 the helper chooses [Ak7.compare variant 28](apk/2.26.43.72-sticker-datab
 **Inferred mapping.** Reading c7, c6 and c9 as float subtraction, addition and division gives start + progress × span and a duration of span / frame rate in seconds. The composition already shortens the exclusive end by 0.01 frames. Under sticker-render, call PickerTray::playback once on trusted local artwork. Use TrayPlayback::duration_ms for a single pass and png_at for a 64×64 sample. Rust rejects progress outside [0,1] and nonfinite values. Each seek specializes a fresh copy of the parsed graph.
 
 **Observed offline.** A fixture starting at frame seven lasts 766 ms at 30 fps. Progress 0.043 and 0.044 straddle its first visibility boundary. A stretched child changes visibility on its own clock. Native scheduling, loop policy and pixel equivalence remain unverified.
+
+## Display callbacks
+
+**Confirmed in Android 2.26.43.72.** [NiQ.A02](apk/2.26.43.72-sticker-was-scheduler/scheduleA02.txt) and [NiQ.A01](apk/2.26.43.72-sticker-was-scheduler/scheduleA01.txt) supply the default composition limits. [NiQ.doFrame](apk/2.26.43.72-sticker-was-scheduler/scheduledoFrame.txt) uses the timestamp difference, rate and absolute speed at 0010..0060. It checks inclusive limits, clamps the position and optionally floors the display value before A04. The repeat listener runs at 0180. Mode 2 negates speed at 01b2. Restart selects a boundary according to direction.
+
+**Inferred mapping.** Read c9 as float division and 0x4e6e6b28 as one billion. A host drives TrayPlayback::scheduler with monotonic display timestamps in nanoseconds via tick. The first tick establishes the origin. Render with png after a tick. A delayed callback advances at most one pass and discards excess time. The last sample remains available after the internal restart. None for the repeat count maps to Android's unlimited value. Rust accepts zero as a real initial timestamp and ignores stale callbacks.
+
+**Observed offline.** Tests cover an exact boundary followed by a long stall, the final sample after completion, reverse loops at double speed, fractional accumulation under whole-frame display and zero speed. Host callback cadence, listener suppression, custom subranges and the repeat settings selected by each Android screen remain unverified.

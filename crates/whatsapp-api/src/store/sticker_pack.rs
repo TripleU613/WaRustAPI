@@ -31,6 +31,8 @@ mod was_remap;
 #[cfg(feature = "sticker-render")]
 mod was_repeat;
 #[cfg(feature = "sticker-render")]
+mod was_scheduler;
+#[cfg(feature = "sticker-render")]
 mod was_skew;
 #[cfg(feature = "sticker-render")]
 mod was_star;
@@ -38,6 +40,8 @@ mod was_star;
 mod was_tray;
 #[cfg(feature = "sticker-archives")]
 pub use picker_snapshot::{PickerRequest, PickerSnapshot, PickerSource, PickerTray};
+#[cfg(feature = "sticker-render")]
+pub use was_scheduler::{TrayRepeat, TrayScheduler, TrayTick};
 #[cfg(feature = "sticker-render")]
 pub use was_tray::TrayPlayback;
 mod provider;
