@@ -1884,3 +1884,33 @@ a host Java reference, including blank strings, non-ASCII digits, duplicates
 and overflow. Android Unicode version differences remain possible. Recording
 previews A0K alone. It leaves the separate A0L mode-set writer, notification
 delivery and live account state untouched.
+
+### Saving and restoring privacy modes
+
+**Confirmed, Android 2.26.43.72.** [LX/0bd.A0L](apk/2.26.43.72-status-privacy-mode-save/privacy0bdA0L.txt)
+005e–00a6 takes the first LX/8DO.A07 entry via A01 (empty defaults to 3).
+Modes 0, 1 and 2 call A0O, which invokes A0K at 002a. Mode 4 calls A0K
+directly. All other first values skip the scalar update. Later standard
+modes never replace the first entry for this decision.
+
+At 00a6–00da either 6c7d or 703b enables status_distribution_modes.
+The writer collects 0, 1 and 2 in encounter order. With multiple standard
+modes, [LX/07Z.A1K](apk/2.26.43.72-status-privacy-mode-save/privacy07ZA1K.txt)
+drops the first from the removal list. A0L 0194–01f6 then filters the
+original set into a LinkedHashSet. This preserves the first standard mode
+in its original position alongside all nonstandard entries. At 02b8–02d6
+the writer joins with commas. An empty set writes an empty string, so
+the next A0F read falls back to the scalar. When both flags are off the
+stored set stays unchanged.
+
+**Observed offline.** Add `"save_modes":[4,1,4,0,2]` inside cache in
+the preceding example. With 6901,703b the preview stores scalar 4 and
+set "4,1". The radio refresh restores the first selected list and uses
+the previous contacts mode for its title. Forty CLI cases checked four
+flag combinations against an independent ordered-set calculation.
+
+**Inferred and unknown.** Synthetic arrays model set iteration order,
+collapsing duplicates on first occurrence. Both record_mode and save_modes
+project from the original snapshot independently. The restored preview
+reuses supplied selected handles and counts. Contact-list conversion,
+notifications, device persistence and server submission remain unverified.

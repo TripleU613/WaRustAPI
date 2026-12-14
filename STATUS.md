@@ -1,5 +1,7 @@
 **Animated WAS timing (2026-12-14, offline).** [Scalar keyframes](docs/protocol/sticker-packs.md#animated-time-remapping) support holds, linear segments, cubic easing and incoming control correction on backwards paths. Expressions and unsupported curves retain the host fallback.
 
+**Privacy mode saves (2026-12-14, offline).** [Save and restore](docs/protocol/media-display.md#saving-and-restoring-privacy-modes) projects the scalar and ordered mode set, then replays selection and labels. No contact lists or account settings are written.
+
 **Cached privacy modes (2026-12-14, offline).** [Preference restoration](docs/protocol/media-display.md#cached-privacy-mode-restoration) preserves ordered modes, scalar fallback and recency changes. No device preferences are written.
 
 **Privacy loading (2026-12-14, offline).** [Cached mode and deferred counts](docs/protocol/media-display.md#privacy-loading-before-a-model-arrives) now distinguish missing-model loading from an empty audience. Actual event timing remains unverified.
