@@ -2092,5 +2092,43 @@ this equivalent snapshot. The duplicate member does not affect equality.
 
 Each key read may use either representation independently. Supply ordered
 models after A0G expansion and explicit switch values for that read.
-Expansion and sorting from a single raw multi-mode model, actual flag
+For raw models see the selection expansion below. Actual flag
 values and live contact resolution remain **unknown**.
+
+### Status audience selection expansion
+
+**Confirmed, Android 2.26.43.72** ([expansion](apk/2.26.43.72-status-privacy-expansion/),
+[key builder](apk/2.26.43.72-status-privacy-key/)).
+LX/8DO.A03 first checks for 5 (LX/2L7.A17) and returns that mode alone
+with empty lists. Otherwise at most one distinct mode and at most one
+selected row keep the original model. On split, mode 4 contributes one
+unit per selected row (LX/6ol.A1P). Other modes clear custom rows.
+The copy mask 7ff6 replaces the mode set and custom rows while retaining
+allow and deny lists. An empty expansion falls back to the original.
+
+LX/8c3.compare case 28 orders the intermediate models by size and mode.
+LX/0y2.A0G sorts again using LX/Fez.compare case 32. LX/8de.invoke case
+49 ranks modes 0, 2, 1, 4 then others. At 0208 mode 1 jumps to 021a
+with register v0 equal to 2. At 020c mode 2 jumps to 0218 and copies
+v1 equal to 1. LX/8dU.invoke case 0 compares first selected list IDs.
+LX/Fge.invoke case 23 sorts selected raw identity strings (LX/2LE.A1H)
+and joins with NUL. Later 7f0f copies preserve the key fields.
+
+**Inferred projection.** The first sort cannot affect distinct final keys
+for these models. Equal final ranks for other modes share the same initial
+sort value, and equal custom list keys are interchangeable. Rust projects
+only key fields, skipping unrelated model properties. Use synthetic list
+and contact handles assigned in ascending Java UTF-16 order for each
+domain, with distinct handles for distinct strings and no embedded NUL.
+Arbitrary numeric labels can change tie order.
+
+**Offline example.** For any reuse key, replace models with selection:
+
+    {"selection":{"modes":[4,1,2],"allow":[3],"deny":[8],
+      "lists":[{"id":9,"selected":true,"members":[6]},
+               {"id":7,"selected":true,"members":[5]}]},
+     "account":8,"blocked":[],"enabled":[]}
+
+The key contains deny, allow, list 7 and list 9 in that order. Already
+expanded models remain supported. Live list membership and identity
+resolution remain **unknown**.

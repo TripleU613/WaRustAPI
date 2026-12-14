@@ -2,6 +2,8 @@
 //! Numeric handles represent equality classes only. No account data is read.
 
 /// Key construction from ordered, expanded audience models.
+/// Expansion and ordering for a single selection.
+pub mod expansion;
 pub mod key;
 use super::{
     Flag,

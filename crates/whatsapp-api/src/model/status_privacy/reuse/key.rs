@@ -98,6 +98,7 @@ impl From<Snapshot> for Key {
 #[serde(untagged, deny_unknown_fields)]
 pub(super) enum Input {
     Derived(Snapshot),
+    Single(super::expansion::Selection),
     Explicit {
         audiences: Vec<Unit>,
         account: Option<u32>,
@@ -112,6 +113,7 @@ impl From<Input> for Key {
     fn from(input: Input) -> Self {
         match input {
             Input::Derived(snapshot) => snapshot.into(),
+            Input::Single(selection) => selection.expand().into(),
             Input::Explicit {
                 audiences,
                 account,
