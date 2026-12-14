@@ -1,11 +1,13 @@
 //! Android 2.26.43.72 LX/8iv.invokeSuspend case 33, after the posting guard.
 //! Numeric handles represent equality classes only. No account data is read.
 
-/// Key construction from ordered, expanded audience models.
+/// Preparation of evidence before posting.
+pub mod early;
 /// Expansion and ordering for a single selection.
 pub mod expansion;
 /// Offline validation of uncached status audience units.
 pub mod fresh;
+/// Key construction from ordered, expanded audience models.
 pub mod key;
 use super::{
     Flag,
@@ -14,7 +16,7 @@ use super::{
 use std::collections::BTreeSet;
 
 /// LX/7zd.equals compares mode, optional custom list and selected set.
-#[derive(Debug, PartialEq, Eq, serde::Deserialize)]
+#[derive(Debug, Clone, PartialEq, Eq, serde::Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct Unit {
     /// Distribution mode.
@@ -129,6 +131,12 @@ pub struct Projection {
     pub decision: Option<Callback>,
 }
 
+impl Witness {
+    fn contacts_match(&self) -> bool {
+        matches!((&self.resolved,&self.current),(Some(a),Some(b)) if a.saved && a==b)
+    }
+}
+
 impl Probe {
     /// Evaluate supplied lookup observations after the guard entered validation.
     pub fn project(
@@ -146,7 +154,7 @@ impl Probe {
                 e.witnesses.iter().position(|w| {
                     self.initial.audiences.contains(&w.audience)
                         && w.audience.selected.contains(&w.selected)
-                        && matches!((&w.resolved,&w.current),(Some(a),Some(b)) if a.saved && a==b)
+                        && w.contacts_match()
                 })
             });
         if self.results.as_ref().is_some_and(Vec::is_empty) {

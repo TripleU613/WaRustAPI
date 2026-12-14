@@ -39,6 +39,14 @@ pub(super) fn summarize(
     unit: &Unit,
     key: &Key,
 ) -> Result<Option<Lookup>, &'static str> {
+    Ok(scan(rows, unit, key)?.map(|(lookup, _)| lookup))
+}
+
+pub(in crate::model::status_privacy::reuse) fn scan(
+    rows: &[Row],
+    unit: &Unit,
+    key: &Key,
+) -> Result<Option<(Lookup, Option<u32>)>, &'static str> {
     // A0M retains a set in the key, while A02 reads the original list.
     if rows
         .iter()
@@ -90,14 +98,18 @@ pub(super) fn summarize(
         if matches!(contact, Contact::AddressBook)
             || (key.allowlist_fixes_enabled && matches!(contact, Contact::Alternate))
         {
-            return Ok(Some(Lookup::Found));
+            // LX/0y2.A02 returns the original selected handle on the first hit.
+            return Ok(Some((Lookup::Found, Some(row.id))));
         }
     }
-    Ok(Some(Lookup::Exhausted {
-        total,
-        business,
-        blocked,
-    }))
+    Ok(Some((
+        Lookup::Exhausted {
+            total,
+            business,
+            blocked,
+        },
+        None,
+    )))
 }
 
 #[cfg(test)]

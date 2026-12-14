@@ -5,7 +5,7 @@ use std::{
     process::{Command, Stdio},
 };
 use whatsapp_api::model::status_privacy::reuse::{
-    Probe as AudienceProbe, fresh::Lookup as AudienceLookup,
+    Probe as AudienceProbe, early::Early, fresh::Lookup as AudienceLookup,
 };
 use whatsapp_api::model::voice_segments::duration::{
     Quantity, plural,
@@ -101,6 +101,8 @@ struct FormatInput {
 #[derive(serde::Deserialize)]
 #[serde(deny_unknown_fields)]
 struct CachedPrivacy {
+    early: Option<Early>,
+    saved_early: Option<Early>,
     fresh: Option<Vec<Option<AudienceLookup>>>,
     saved_fresh: Option<Vec<Option<AudienceLookup>>>,
     reuse: Option<AudienceProbe>,
@@ -554,6 +556,13 @@ pub fn run(
                         {
                             return Err("fresh lookups require a corresponding reuse probe".into());
                         }
+                        if (cache.early.is_some() && cache.reuse.is_none())
+                            || (cache.saved_early.is_some() && cache.saved_reuse.is_none())
+                        {
+                            return Err(
+                                "early validation requires a corresponding reuse probe".into()
+                            );
+                        }
                         if cache.saved_reuse.is_some() && cache.save_modes.is_none() {
                             return Err("saved_reuse requires save_modes".into());
                         }
@@ -564,7 +573,8 @@ pub fn run(
                                         composer: Option<&Composer>,
                                         guard: Option<&Guard>,
                                         reuse: Option<AudienceProbe>,
-                                        fresh: Option<Vec<Option<AudienceLookup>>>|
+                                        fresh: Option<Vec<Option<AudienceLookup>>>,
+                                        early: Option<Early>|
                          -> Result<_, String> {
                             let modes = values.modes(&flags);
                             let counts = RefreshCounts {
@@ -616,7 +626,11 @@ pub fn run(
                                     input.preview(&flags, checks.legacy_snapshot)?
                                 );
                             }
-                            if let Some(input) = reuse {
+                            if let Some(mut input) = reuse {
+                                if let Some(job) = early {
+                                    projected["early"] =
+                                        serde_json::json!(job.attach(&mut input, &flags)?);
+                                }
                                 if let Some(lookups) = fresh {
                                     let (decision, results) = input.project_fresh(
                                         &flags,
@@ -639,6 +653,7 @@ pub fn run(
                             cache.guard.as_ref(),
                             cache.reuse,
                             cache.fresh,
+                            cache.early,
                         )?;
                         if let Some(requested) = cache.save_modes {
                             let saved = values.preview_save(&flags, &requested);
@@ -648,6 +663,7 @@ pub fn run(
                                 cache.saved_guard.as_ref(),
                                 cache.saved_reuse,
                                 cache.saved_fresh,
+                                cache.saved_early,
                             )?;
                             preview["save"] =
                                 serde_json::json!({"values":saved,"restored":restored});

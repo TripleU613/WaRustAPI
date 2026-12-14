@@ -1,5 +1,7 @@
 **Animated WAS timing (2026-12-14, offline).** [Scalar keyframes](docs/protocol/sticker-packs.md#animated-time-remapping) support holds, linear segments, cubic easing and incoming control correction on backwards paths. Expressions and unsupported curves retain the host fallback.
 
+**Early status validation (2026-12-14, offline).** [Evidence preparation](docs/protocol/media-display.md#early-status-audience-evidence) derives witnesses from ordered contact rows for the posting preview. Live scheduling remains unverified.
+
 **Status cursor outcomes (2026-12-14, offline).** [Database exceptions](docs/protocol/media-display.md#status-cursor-outcomes) distinguish zero, absent cursor rows, partial lists and worker failures. Live occurrence remains unknown.
 
 **Status contact query (2026-12-14, offline).** [Contact filter](docs/protocol/media-display.md#status-contact-query) evaluates synthetic rows for modes 0 and 2. Live database access remains unverified.

@@ -2277,3 +2277,34 @@ and live worker timing remain **unknown**.
 compare {"lookup":"cursor","observation":{"event":"exists","value":0}}
 with {"lookup":"cursor","observation":{"event":"no_row"}}. Only synthetic
 exception text should be used. The preview retains just the marker match.
+
+### Early status audience evidence
+
+**Confirmed, Android 2.26.43.72** ([worker](apk/2.26.43.72-status-privacy-early/),
+[selection scan](apk/2.26.43.72-status-privacy-fresh/),
+[coordinator](apk/2.26.43.72-status-privacy-coordinator/)).
+LX/8iE case 5 invokes LX/8gE case 15, which schedules LX/8ih case 13.
+At 151c–1670 it builds the key, flattens selected sets and requires an
+account, at least one unit and at least one selected identity overall.
+Every mode must be 1 or 4. LX/0Dn.A0Z requires type 18 for each selection.
+
+LX/0y2.A02 returns the original handle of the first qualifying row. A0a
+pairs it with the unit at that index. After validation the worker reads
+the key again, collects non-null witnesses and at 1812–187e requires
+unchanged inputs, every result Valid and one witness per result. With
+878b off A0a returns no witnesses. An individually valid audience can
+allow posting while another empty unit prevents evidence preparation.
+
+**Offline projection.** Add cache.early beside reuse without explicit
+evidence. Use initial and rechecked keys and units in expanded order.
+For a mode 1 unit selecting handle 9, an example units array is
+
+    [{"rows":[{"id":9,"kind":18,"user":true,"contact":"address_book","business":false}],
+      "check":{"selected":9,"resolved":{"jid":9,"saved":true,"enterprise":false},
+               "current":{"jid":9,"saved":true,"enterprise":false}}}]
+
+The check describes posting-time contacts. Checks stop on a match or a
+changed posting key. A miss can use fresh data as usual. saved_early uses
+saved_reuse independently. This preview assumes the job completed and
+the coordinator transferred its result. Scheduling and actual live contact
+state remain **unknown**.
