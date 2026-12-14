@@ -6,11 +6,11 @@ This measures traceability. A link alone cannot establish implementation, test c
 
 | Directory | Linked | Files linked | Bundle | REA | Unlinked |
 |---|---|---:|---:|---:|---:|
-| **All** | `███████···` 77% | 295/382 | 287 | 17 | 87 |
+| **All** | `███████···` 77% | 296/382 | 288 | 17 | 86 |
 | binary | `████████··` 80% | 4/5 | 4 | 0 | 1 |
 | fingerprint | `··········` 0% | 0/1 | 0 | 0 | 1 |
 | fingerprint/qr | `··········` 0% | 0/2 | 0 | 0 | 2 |
-| model | `██████····` 60% | 14/23 | 14 | 0 | 9 |
+| model | `██████····` 65% | 15/23 | 15 | 0 | 8 |
 | model/album | `██████████` 100% | 4/4 | 4 | 0 | 0 |
 | model/calendar | `██████████` 100% | 2/2 | 2 | 0 | 0 |
 | model/call_log | `██████████` 100% | 40/40 | 40 | 0 | 0 |
@@ -81,7 +81,6 @@ Check each file for existing evidence before scheduling research. Infrastructure
 - [`jid.rs`](../../crates/whatsapp-api/src/model/jid.rs)
 - [`mod.rs`](../../crates/whatsapp-api/src/model/mod.rs)
 - [`phone.rs`](../../crates/whatsapp-api/src/model/phone.rs)
-- [`progressive.rs`](../../crates/whatsapp-api/src/model/progressive.rs)
 - [`receipt.rs`](../../crates/whatsapp-api/src/model/receipt.rs)
 - [`send.rs`](../../crates/whatsapp-api/src/model/send.rs)
 - [`time.rs`](../../crates/whatsapp-api/src/model/time.rs)

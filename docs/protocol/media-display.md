@@ -67,7 +67,7 @@ Tests cover signed overflow, malformed packed data, digest lengths,
 old records with no new fields, video notes, explicit zero, offsets above
 32 bits, concealed media and encrypted journal replay.
 
-**Unknown.** Native provider behavior, actual progressive decoding, partial
+**Unknown.** Native provider behavior, Android decoding, partial
 downloads and live timing are unverified. The metadata grants no download
 authority and does not change the existing whole-file verification path.
 
@@ -240,3 +240,11 @@ declaration locally. The library applies the supplied chat and caption
 context. Older events without evidence of a remote preview keep raw
 dimensions but report no document dimension writes. **Unknown.** Live
 download behavior and digest validity. Presence alone cannot establish either.
+
+## Local three-scan previews
+
+**Confirmed in Android 2.26.43.72.** [1fW.Cdn](apk/2.26.43.72-progressive-image-boundary/boundary1fWCdn.txt) delegates to [A00](apk/2.26.43.72-progressive-image-boundary/boundary1fWA00.txt), which stores lengths in A02. [EH1.A00](apk/2.26.43.72-progressive-image-boundary/boundaryEH1A00.txt) checks [BNb](apk/2.26.43.72-progressive-image-boundary/boundary1fWBNb.txt) and reads them via [AbZ](apk/2.26.43.72-progressive-image-boundary/boundary1fWAbZ.txt). At 00ba..0156 it requires four entries, validates the first four as positive and takes the first three. At 0156..01ca it sums these as longs, adds two, checks the exact file length and reads the last two bytes. [1dr initialization](apk/2.26.43.72-progressive-image-boundary/boundary1drclinit.txt) supplies FF D9.
+
+**Inferred mapping.** ProgressiveImage::preview_length and matches_preview implement this local file branch on previously validated declarations. Other Android eligibility flags and the earlier Icy.A01 success path remain outside this predicate. Length and trailer cannot establish authenticity or decodability. With progressive-render, call preview_png on already verified local bytes including the JPEG trailer. It uses the existing image decoder with local limits of 8 MiB input, 4096 pixels per axis and a 64 MiB decoder allocation setting. No new downloads, store reads or verification shortcuts are introduced.
+
+**Observed offline.** Tests cover too few scans, ignored later lengths, a length above signed 32-bit range, malformed trailers, invalid JPEG data and dimension limits. In a separate run, 24 generated progressive gradients were cut after the third entropy stream and terminated with FF D9. Each decoded PNG preserved dimensions and gradient direction. Native display results and partial retrieval remain unverified.

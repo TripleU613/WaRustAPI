@@ -31,6 +31,7 @@ experimental-registration-https = [
 # Token material extraction from APK archives for registration-token derivation.
 token-material = ["dep:zip"]
 # Offline processing of supplied plaintext sticker archives.
+progressive-render = ["dep:image"]
 sticker-archives = ["dep:zip", "dep:image", "dep:image-webp"]
 sticker-render = ["sticker-archives", "dep:rasterlottie"]
 

@@ -198,6 +198,11 @@ pub fn audit(root: &Path, strict: bool) -> Result<(), String> {
         },
         Target {
             package: "whatsapp-api",
+            features: vec!["progressive-render"],
+            no_default: false,
+        },
+        Target {
+            package: "whatsapp-api",
             features: vec!["sticker-render"],
             no_default: false,
         },

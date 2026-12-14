@@ -1,0 +1,42 @@
+{
+  "boundary1drclinit.txt": {
+    "bytes": 1218,
+    "sha256": "977a57182cbded707cf56558e15086e146eb51be00dada390f4378d703d54647"
+  },
+  "boundary1fWA00.txt": {
+    "bytes": 2230,
+    "sha256": "e4fd34caf1ac92f62a2cbea74d184a73394ad2be380b518a555206b09e232a2f"
+  },
+  "boundary1fWAbZ.txt": {
+    "bytes": 763,
+    "sha256": "a3b9e7e3864e14c9182fa7d34c61af423236a91ee50f0226cb5ea1a85f2a3a77"
+  },
+  "boundary1fWBNb.txt": {
+    "bytes": 763,
+    "sha256": "aa459f2414aea9315d8e0ec1ce5374e1befeca8024e5851a0aa885b1445f94b9"
+  },
+  "boundary1fWCdn.txt": {
+    "bytes": 867,
+    "sha256": "5bbf8df06cde6929f112cc112ac8e62d0fd3e627929de2da140ee7b805377c43"
+  },
+  "boundaryEH1A00.txt": {
+    "bytes": 6872,
+    "sha256": "4fc310d726572dbc490f0bd97413fa688ec25696e7756044d19bb14f9b3c0bd5"
+  },
+  "inventory.json": {
+    "bytes": 2741,
+    "sha256": "362fcbfe5a062331bf8c4ee4c0eb6b616ee57b7a34d020c1a8b631aa9740a13a"
+  },
+  "manifest.json": {
+    "bytes": 1000,
+    "sha256": "af9eafff8b7060c2d4513d4adb98ec0d35c98c8b86dcf2b4ab47a31ae8fd25ef"
+  },
+  "targets.json": {
+    "bytes": 2108,
+    "sha256": "13695145c6c5d445fe6a0e2afe7c211efced914ea7805531bee380a5b3813dd9"
+  },
+  "tokens.json": {
+    "bytes": 23020,
+    "sha256": "eb23b56ce46354e68e6c09f38d69e568e8c3a7c012bc02450e15454531cb002a"
+  }
+}

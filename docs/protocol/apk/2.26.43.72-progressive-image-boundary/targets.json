@@ -1,0 +1,80 @@
+{
+  "boundary1drclinit": {
+    "class": "LX/1dr;",
+    "file": "boundary1drclinit.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "<clinit>",
+    "method_shorty": "V",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/progressive.rs"
+    ]
+  },
+  "boundary1fWA00": {
+    "class": "LX/1fW;",
+    "file": "boundary1fWA00.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A00",
+    "method_shorty": "VLL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/progressive.rs"
+    ]
+  },
+  "boundary1fWAbZ": {
+    "class": "LX/1fW;",
+    "file": "boundary1fWAbZ.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "AbZ",
+    "method_shorty": "L",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/progressive.rs"
+    ]
+  },
+  "boundary1fWBNb": {
+    "class": "LX/1fW;",
+    "file": "boundary1fWBNb.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "BNb",
+    "method_shorty": "Z",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/progressive.rs"
+    ]
+  },
+  "boundary1fWCdn": {
+    "class": "LX/1fW;",
+    "file": "boundary1fWCdn.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "Cdn",
+    "method_shorty": "VLL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/progressive.rs"
+    ]
+  },
+  "boundaryEH1A00": {
+    "class": "LX/EH1;",
+    "file": "boundaryEH1A00.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A00",
+    "method_shorty": "ZLL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/progressive.rs"
+    ]
+  }
+}

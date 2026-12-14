@@ -1,0 +1,143 @@
+# APK-derived structural disassembly: LX/EH1;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A00(ZLL) flags=0x19 registers=14
+  # full signature: LX/EH1;->A00(LX/17r;LX/1g4;)Z
+  0000..0002 op=12 const/4 v11, #0x0
+  0002..0004 op=12 const/4 v5, #0x1
+  0004..000a op=71 invoke-static {v12, v5}, LX/00l;->A09(Ljava/lang/Object;I)V
+  000a..000e op=54 iget-object v6, v13, LX/1eQ;->A01:LX/8tC;
+  000e..0012 op=38 if-eqz v6, +0xe7
+  0012..0016 op=55 iget-boolean v0, v6, LX/8tC;->A17:Z
+  0016..001a op=39 if-nez v0, +0xe2
+  001a..001e op=52 iget v0, v6, LX/8tC;->A0C:I
+  001e..0022 op=32 if-eq v0, v5, +0xde
+  0022..0028 op=6e invoke-virtual {v6}, LX/8tC;->A06()Ljava/io/File;
+  0028..002a op=0c move-result-object v10
+  002a..002e op=38 if-eqz v10, +0xd8
+  002e..0034 op=6e invoke-virtual {v10}, Ljava/io/File;->isFile()Z
+  0034..0036 op=0a move-result v0
+  0036..003a op=38 if-eqz v0, +0xd2
+  003a..0040 op=6e invoke-virtual {v10}, Ljava/io/File;->canRead()Z
+  0040..0042 op=0a move-result v0
+  0042..0046 op=38 if-eqz v0, +0xcc
+  0046..004c op=6e invoke-virtual {v10}, Ljava/io/File;->length()J
+  004c..004e op=0b move-result-wide v3
+  004e..0052 op=16 const-wide/16 v1, #0x0
+  0052..0056 op=31 cmp-long v0, v3, v1
+  0056..005a op=3d if-lez v0, +0xc2
+  005a..0060 op=71 invoke-static {v13}, LX/Icy;->A01(LX/1eQ;)Z
+  0060..0062 op=0a move-result v0
+  0062..0066 op=38 if-eqz v0, +0x3
+  0066..0068 op=0f return v5
+  0068..006c op=55 iget-boolean v0, v6, LX/8tC;->A0t:Z
+  006c..0070 op=39 if-nez v0, +0xb7
+  0070..0074 op=54 iget-object v0, v6, LX/8tC;->A0k:Ljava/lang/String;
+  0074..0078 op=38 if-eqz v0, +0xb3
+  0078..007e op=6e invoke-virtual {v0}, Ljava/lang/String;->length()I
+  007e..0080 op=0a move-result v0
+  0080..0084 op=38 if-eqz v0, +0xad
+  0084..0088 op=23 new-array v3, v5, [LX/1eN;
+  0088..008c op=54 iget-object v0, v13, LX/1eQ;->A0F:LX/1eN;
+  008c..0090 op=4d aput-object v0, v3, v11
+  0090..0096 op=6e invoke-virtual {v12, v3}, LX/17r;->A0D([LX/1eN;)V
+  0096..009c op=6e invoke-virtual {v13}, LX/1eQ;->A0v()LX/1fW;
+  009c..009e op=0c move-result-object v3
+  009e..00a2 op=38 if-eqz v3, +0x9e
+  00a2..00a8 op=6e invoke-virtual {v3}, LX/1fW;->BNb()Z
+  00a8..00aa op=0a move-result v0
+  00aa..00ae op=38 if-eqz v0, +0x98
+  00ae..00b4 op=6e invoke-virtual {v3}, LX/1fW;->AbZ()[I
+  00b4..00b6 op=0c move-result-object v8
+  00b6..00ba op=38 if-eqz v8, +0x93
+  00ba..00bc op=21 array-length v7, v8
+  00bc..00be op=12 const/4 v6, #0x4
+  00be..00c2 op=34 if-lt v7, v6, +0x8e
+  00c2..00c6 op=34 if-lt v6, v7, +0x36
+  00c6..00cc op=71 invoke-static {v8}, LX/08w;->A0Z([I)Ljava/util/List;
+  00cc..00ce op=0c move-result-object v5
+  00ce..00d2 op=20 instance-of v0, v5, Ljava/util/Collection;
+  00d2..00d6 op=38 if-eqz v0, +0x1d
+  00d6..00dc op=72 invoke-interface {v5}, Ljava/util/Collection;->isEmpty()Z
+  00dc..00de op=0a move-result v0
+  00de..00e2 op=38 if-eqz v0, +0x17
+  00e2..00e4 op=12 const/4 v6, #0x3
+  00e4..00e6 op=12 const/4 v5, #0x0
+  00e6..00ec op=71 invoke-static {v6}, LX/3q0;->A10(I)Ljava/util/ArrayList;
+  00ec..00ee op=0c move-result-object v4
+  00ee..00f0 op=12 const/4 v3, #0x0
+  00f0..00f4 op=44 aget v0, v8, v5
+  00f4..00fa op=71 invoke-static {v4, v0}, LX/2L8;->A1Z(Ljava/util/AbstractCollection;I)V
+  00fa..00fe op=d8 add-int/lit8 v3, v3, #0x1
+  00fe..0102 op=32 if-eq v3, v6, +0x2c
+  0102..0106 op=d8 add-int/lit8 v5, v5, #0x1
+  0106..010a op=35 if-ge v5, v7, +0x28
+  010a..010c op=28 goto -0xd
+  010c..0112 op=72 invoke-interface {v5}, Ljava/util/List;->iterator()Ljava/util/Iterator;
+  0112..0114 op=0c move-result-object v3
+  0114..011a op=72 invoke-interface {v3}, Ljava/util/Iterator;->hasNext()Z
+  011a..011c op=0a move-result v0
+  011c..0120 op=38 if-eqz v0, -0x1d
+  0120..0126 op=71 invoke-static {v3}, LX/2LD;->A08(Ljava/util/Iterator;)I
+  0126..0128 op=0a move-result v0
+  0128..012c op=3c if-gtz v0, -0xa
+  012c..012e op=0f return v11
+  012e..0130 op=12 const/4 v4, #0x0
+  0130..0136 op=71 invoke-static {v6}, LX/3q0;->A10(I)Ljava/util/ArrayList;
+  0136..0138 op=0c move-result-object v5
+  0138..013a op=12 const/4 v3, #0x0
+  013a..013e op=44 aget v0, v8, v4
+  013e..0144 op=71 invoke-static {v5, v0}, LX/2L8;->A1Z(Ljava/util/AbstractCollection;I)V
+  0144..0148 op=d8 add-int/lit8 v3, v3, #0x1
+  0148..014c op=32 if-eq v3, v6, -0x3d
+  014c..0150 op=d8 add-int/lit8 v4, v4, #0x1
+  0150..0154 op=35 if-ge v4, v7, -0x41
+  0154..0156 op=28 goto -0xd
+  0156..015c op=6e invoke-virtual {v4}, Ljava/util/AbstractCollection;->iterator()Ljava/util/Iterator;
+  015c..015e op=0c move-result-object v5
+  015e..0164 op=72 invoke-interface {v5}, Ljava/util/Iterator;->hasNext()Z
+  0164..0166 op=0a move-result v0
+  0166..016a op=38 if-eqz v0, +0x9
+  016a..0170 op=71 invoke-static {v5}, LX/2LD;->A08(Ljava/util/Iterator;)I
+  0170..0172 op=0a move-result v0
+  0172..0174 op=81 int-to-long v3, v0
+  0174..0176 op=bb add-long/2addr v1, v3
+  0176..0178 op=28 goto -0xc
+  0178..017c op=62 sget-object v9, LX/1dr;->A02:[B
+  017c..017e op=12 const/4 v8, #0x2
+  017e..0182 op=16 const-wide/16 v3, #0x2
+  0182..0186 op=16 const-wide/16 v6, #0x2
+  0186..0188 op=bb add-long/2addr v1, v3
+  0188..018c op=1a const-string v0, "r"
+  018c..0190 op=22 new-instance v5, Ljava/io/RandomAccessFile;
+  0190..0196 op=70 invoke-direct {v5, v10, v0}, Ljava/io/RandomAccessFile;-><init>(Ljava/io/File;Ljava/lang/String;)V
+  0196..019c op=6e invoke-virtual {v5}, Ljava/io/RandomAccessFile;->length()J
+  019c..019e op=0b move-result-wide v3
+  019e..01a2 op=31 cmp-long v0, v3, v1
+  01a2..01a6 op=38 if-eqz v0, +0x4
+  01a6..01a8 op=12 const/4 v0, #0x0
+  01a8..01aa op=28 goto +0xe
+  01aa..01ae op=23 new-array v0, v8, [B
+  01ae..01b0 op=bc sub-long/2addr v1, v6
+  01b0..01b6 op=6e invoke-virtual {v5, v1, v2}, Ljava/io/RandomAccessFile;->seek(J)V
+  01b6..01bc op=6e invoke-virtual {v5, v0}, Ljava/io/RandomAccessFile;->readFully([B)V
+  01bc..01c2 op=71 invoke-static {v0, v9}, Ljava/util/Arrays;->equals([B[B)Z
+  01c2..01c4 op=0a move-result v0
+  01c4..01ca op=6e invoke-virtual {v5}, Ljava/io/RandomAccessFile;->close()V
+  01ca..01cc op=0f return v0
+  01cc..01ce op=0d move-exception v1
+  01ce..01d0 op=27 throw v1
+  01d0..01d2 op=0d move-exception v0
+  01d2..01d8 op=71 invoke-static {v5, v1}, LX/08N;->A00(Ljava/io/Closeable;Ljava/lang/Throwable;)V
+  01d8..01da op=27 throw v0
+  01da..01dc op=0f return v11
+  01dc..01de op=0f return v11
+  # exception table: 5 try range(s)
+  # catch Ljava/io/IOException; code_units 00c4..00cb -> 00ed
+  # catch <all> code_units 00cb..00e2 -> 00e6
+  # catch Ljava/io/IOException; code_units 00e2..00e6 -> 00ed
+  # catch <all> code_units 00e7..00e8 -> 00e8
+  # catch Ljava/io/IOException; code_units 00e9..00ed -> 00ed
+.end method
