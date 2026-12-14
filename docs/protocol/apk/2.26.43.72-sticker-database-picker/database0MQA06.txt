@@ -1,0 +1,21 @@
+# APK-derived structural disassembly: LX/0MQ;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A06(ZLI) flags=0x19 registers=5
+  # full signature: LX/0MQ;->A06(Landroid/database/Cursor;I)Z
+  0000..0002 op=12 const/4 v2, #0x0
+  0002..0004 op=12 const/4 v0, #0xff (-1)
+  0004..0008 op=32 if-eq v4, v0, +0x10
+  0008..000e op=72 invoke-interface {v3, v4}, Landroid/database/Cursor;->isNull(I)Z
+  000e..0010 op=0a move-result v0
+  0010..0014 op=39 if-nez v0, +0xa
+  0014..001a op=72 invoke-interface {v3, v4}, Landroid/database/Cursor;->getInt(I)I
+  001a..001c op=0a move-result v1
+  001c..001e op=12 const/4 v0, #0x1
+  001e..0022 op=33 if-ne v1, v0, +0x3
+  0022..0024 op=0f return v0
+  0024..0026 op=0f return v2
+  # exception table: 0 try range(s)
+.end method

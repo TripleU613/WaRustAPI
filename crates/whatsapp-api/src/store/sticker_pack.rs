@@ -14,9 +14,13 @@ mod provider_tray;
 pub use provider_tray::{ProviderMedia, ProviderTray, TrayReview};
 mod provider_input;
 pub use provider_input::{ProviderImport, ProviderMetadata, ProviderRow, ProviderWebp};
+#[cfg(feature = "sticker-archives")]
+mod database_picker;
 mod provider;
 #[cfg(feature = "sticker-archives")]
 mod provider_content;
+#[cfg(feature = "sticker-archives")]
+pub use database_picker::{DatabasePicker, DatabaseSticker};
 #[cfg(feature = "sticker-archives")]
 pub use provider::{
     ProviderFlow, ProviderFlowEntry, ProviderFlowEvent, ProviderFlowRow, ProviderRefresh,

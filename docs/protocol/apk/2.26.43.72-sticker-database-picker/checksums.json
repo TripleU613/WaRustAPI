@@ -1,0 +1,34 @@
+{
+  "database07VA0J.txt": {
+    "bytes": 967,
+    "sha256": "bcc5e5b39f7d4aa8d398c515f9d712913a45d131110b8fce63aad56cec3d92c7"
+  },
+  "database0MQA06.txt": {
+    "bytes": 962,
+    "sha256": "493a285e155c8a34e01f3b4cb2d5a82953e951e750b1e7c52385a8132c4bdf49"
+  },
+  "databaseA8aA03.txt": {
+    "bytes": 15386,
+    "sha256": "d294536a877814da198fb016b624f036ee85e44226c399dfaaf03df3efa45cfd"
+  },
+  "databaseAk7compare.txt": {
+    "bytes": 26030,
+    "sha256": "2e5a442a2db85765ef0c4255f7e5a92e5ca8e4f4d882a30b2f096feaccb2af76"
+  },
+  "inventory.json": {
+    "bytes": 2741,
+    "sha256": "362fcbfe5a062331bf8c4ee4c0eb6b616ee57b7a34d020c1a8b631aa9740a13a"
+  },
+  "manifest.json": {
+    "bytes": 1000,
+    "sha256": "af9eafff8b7060c2d4513d4adb98ec0d35c98c8b86dcf2b4ab47a31ae8fd25ef"
+  },
+  "targets.json": {
+    "bytes": 1482,
+    "sha256": "5513ea872ffa23a202698fa5cad75106ec3f16b3206e19d27fc6b6d53a2c04b4"
+  },
+  "tokens.json": {
+    "bytes": 23020,
+    "sha256": "eb23b56ce46354e68e6c09f38d69e568e8c3a7c012bc02450e15454531cb002a"
+  }
+}

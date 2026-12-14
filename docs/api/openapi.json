@@ -2184,6 +2184,20 @@
       "description": "new, apply and entries publish the first row per ID sorted by signed a00 then UTF-16 ID. Requires sticker-archives."
     },
     {
+      "symbol": "whatsapp_api::store::sticker_pack::DatabaseSticker",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "from_cursor normalizes nullable order, premium and flags. refresh_media updates the sticker and metadata in memory. source_slot preserves the original index. Requires sticker-archives."
+    },
+    {
+      "symbol": "whatsapp_api::store::sticker_pack::DatabasePicker",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "read loads encrypted pack rows. project sorts typed rows by signed order before deduplication. content indices refer to the sorted rows. Requires sticker-archives."
+    },
+    {
       "symbol": "whatsapp_api::store::sticker_pack::PickerSticker",
       "x-cli": null,
       "x-transport": ["library"],

@@ -64,7 +64,7 @@ fn number(bytes: &[u8]) -> Option<usize> {
 
 // Only decode the bounded, little-endian one-entry TIFF layout produced by
 // provider_metadata::embed. Android's native WebP reader may accept others.
-fn read_metadata(bytes: &[u8]) -> Option<StickerMetadata> {
+pub(in crate::store::sticker_pack) fn read_metadata(bytes: &[u8]) -> Option<StickerMetadata> {
     if !bytes.starts_with(b"RIFF")
         || bytes.get(8..12)? != b"WEBP"
         || number(&bytes[4..])? != bytes.len() - 8

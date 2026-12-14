@@ -1,3 +1,5 @@
+**Database sticker picker (2026-12-14, offline).** [Pack rows](docs/protocol/sticker-packs.md#database-sticker-picker) refresh attached WebP and WAS display fields before sorting and projecting content. Device SQLite results remain unverified.
+
 **Cached provider picker (2026-12-14, offline).** [Installed content](docs/protocol/sticker-packs.md#cached-provider-picker) now reads verified slots in one snapshot and suppresses partial results. Native metadata layout and the database branch remain open.
 
 **Initial sticker content (2026-12-14, offline).** [Pack content](docs/protocol/sticker-packs.md#initial-picker-content) separates retained and visible sticker positions and respects the progress snapshot. Android source loading remains unverified.

@@ -261,6 +261,24 @@ mod tests {
         }
         let store = open(false);
         let snapshot = store.read_snapshot().unwrap();
+        #[cfg(feature = "sticker-archives")]
+        {
+            use super::super::{DatabasePicker, PickerVisibility};
+            let policy = PickerVisibility {
+                pack_flag: 0,
+                pack_type: "first_party",
+                bsy: None,
+            };
+            let view = DatabasePicker::read(&snapshot, "p", policy, None, 1 << 20).unwrap();
+            assert_eq!(view.rows.len(), 2);
+            assert_eq!(view.content.visible, Some(vec![0]));
+            assert!(
+                DatabasePicker::read(&snapshot, "missing", policy, None, 1 << 20)
+                    .unwrap()
+                    .rows
+                    .is_empty()
+            );
+        }
         let pack = InstalledPack::read(&snapshot, "p").unwrap().unwrap();
         assert_eq!(&pack, first.pack());
         assert_eq!(

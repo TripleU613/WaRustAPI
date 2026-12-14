@@ -809,4 +809,14 @@ In [APH.CJ4](apk/2.26.43.72-sticker-flow-publication/flowAPHCJ4.txt), [07Z.A17](
 
 **Inferred mapping.** ProviderFlowRow::load_cached takes an already parsed provider identity. It retains the incoming row, checks every indexed file in one encrypted read transaction and returns original slot positions through ProviderFlowEntry::initial. A missing header, empty file list, missing slot or digest mismatch yields empty content. Local database errors propagate. The reader accepts the one-entry little-endian EXIF layout written by ProviderInstallation and treats unsupported metadata as absent. AHF.A04 defaults to zero on this path.
 
-**Unknown.** Android directory ordering, other native metadata layouts, the A8a.A03 database branch and device results remain unverified.
+**Unknown.** Android directory ordering, other native metadata layouts, device database ordering and rendering remain unverified.
+
+### Database sticker picker
+
+**Confirmed in Android 2.26.43.72.** [A8a.A03](apk/2.26.43.72-sticker-database-picker/databaseA8aA03.txt) selects 20 columns by sticker_pack_id without ORDER BY. [0MQ.A06](apk/2.26.43.72-sticker-database-picker/database0MQA06.txt) tests non-null integer one for avatar, fun and Lottie. Null premium goes through 0332 to zero. Null order_in_pack goes through 032e to minus one. [8uD.A05](apk/2.26.43.72-sticker-property-refresh/preview8uDA05.txt) refreshes each row before insertion at 0324. It can set premium to one without clearing a prior value. [ABC.A02](apk/2.26.43.72-sticker-metadata-writer/previewABCA02.txt) identifies A0F and A0J as AI and avatar flags. WAS premium reads the original wrapper while display labels use effective properties.
+
+At 0344 the helper chooses [Ak7.compare variant 28](apk/2.26.43.72-sticker-database-picker/databaseAk7compare.txt) for [07V.A0J](apk/2.26.43.72-sticker-database-picker/database07VA0J.txt). It compares boxed AHF.A03 integers in ascending order. Sorting precedes StickerPackFlow.A01 deduplication, so the first equal key in the sorted list wins. The query does not discard a record merely because its file path is absent.
+
+**Inferred mapping.** DatabaseSticker::from_cursor accepts typed fields for one already selected pack. DatabasePicker::project preserves input order on ties and returns positions in the sorted vector. source_slot identifies the prior position. DatabasePicker::read uses InstalledPack vector order and verified encrypted media, keeping file paths inert. It refreshes local copies only. Missing packs yield empty content. Rust propagates store errors, including corrupt encrypted storage. The Android method has a separate SQLiteDatabaseCorruptException handler.
+
+**Unknown.** Actual SQLite tie order, native WebP metadata compatibility, external file access and handset display are unverified.

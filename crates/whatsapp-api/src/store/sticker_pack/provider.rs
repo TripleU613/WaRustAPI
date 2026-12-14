@@ -11,7 +11,7 @@ use serde::{Deserialize, Serialize};
 mod flow;
 #[cfg(feature = "sticker-archives")]
 #[path = "provider_loader.rs"]
-mod loader;
+pub(in crate::store::sticker_pack) mod loader;
 #[cfg(feature = "sticker-archives")]
 #[path = "provider_refresh.rs"]
 mod refresh;

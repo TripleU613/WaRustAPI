@@ -20,6 +20,15 @@ impl std::fmt::Debug for PackAnimation {
     }
 }
 
+impl PackAnimation {
+    pub(crate) fn from_installed(bytes: &[u8], limit: u64) -> Option<Self> {
+        load(bytes, limit)
+    }
+    pub(crate) fn blank_label(text: &str) -> bool {
+        text.chars().all(blank)
+    }
+}
+
 impl PackArchive {
     /// Read an already validated WAS sticker at a manifest index. The byte
     /// budget applies independently to the animation and the override.
