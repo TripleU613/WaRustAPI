@@ -2331,3 +2331,21 @@ available. Each history starts empty and ends at the posting take. An
 unlaunched generation or another job occupying the final slot is an input
 error. A populated slot still requires the supplied rows to produce evidence
 and pass posting checks. Actual event timing remains **unknown**.
+
+### Joined status posting
+
+**Confirmed** in Android 2.26.43.72. [StatusEmptyAudienceGuard.A03 and
+LX/8i7.invokeSuspend](apk/2.26.43.72-status-privacy-composer/) handle
+missing models, placeholders and disabled validation before the slot
+take at 0072..009c. On the enabled path A03 passes the slot at 0116 to
+[LX/8iv.invokeSuspend case 33](apk/2.26.43.72-status-privacy-reuse/).
+Its outcome supplies the posting callback. The early scheduling flag
+alone cannot decide that callback.
+
+**Offline projection.** Pair guard without results with reuse in cache,
+or saved_guard with saved_reuse. For example, a present model at created
+with 878b enabled skips early scheduling but still allows a freshly
+validated Valid audience with a stable key. An incomplete probe leaves
+guard.decision null. A placeholder instead shows EMPTY_ALLOW_LIST without
+evaluating early, reuse or fresh. Explicit guard results retain the
+independent comparison preview. Actual lifecycle samples remain **unknown**.

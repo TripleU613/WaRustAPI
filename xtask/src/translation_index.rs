@@ -621,28 +621,22 @@ pub fn run(
                                 projected["composer"] =
                                     serde_json::json!(input.dispatch(checks.legacy_snapshot)?);
                             }
-                            if let Some(input) = guard {
+                            if let Some(input) = reuse {
+                                let post = input.posting(
+                                    &flags,
+                                    checks.legacy_snapshot,
+                                    guard,
+                                    early,
+                                    fresh.as_deref(),
+                                )?;
+                                if let serde_json::Value::Object(fields) = serde_json::json!(post) {
+                                    for (name, value) in fields {
+                                        projected[name] = value;
+                                    }
+                                }
+                            } else if let Some(input) = guard {
                                 projected["guard"] = serde_json::json!(
                                     input.preview(&flags, checks.legacy_snapshot)?
-                                );
-                            }
-                            if let Some(mut input) = reuse {
-                                if let Some(job) = early {
-                                    projected["early"] =
-                                        serde_json::json!(job.attach(&mut input, &flags)?);
-                                }
-                                if let Some(lookups) = fresh {
-                                    let (decision, results) = input.project_fresh(
-                                        &flags,
-                                        checks.legacy_snapshot,
-                                        &lookups,
-                                    )?;
-                                    projected["reuse"] = serde_json::json!(decision);
-                                    projected["fresh"] = serde_json::json!(results);
-                                    return Ok(projected);
-                                }
-                                projected["reuse"] = serde_json::json!(
-                                    input.project(&flags, checks.legacy_snapshot)?
                                 );
                             }
                             Ok(projected)

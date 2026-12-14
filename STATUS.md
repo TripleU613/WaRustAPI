@@ -1,5 +1,7 @@
 **Animated WAS timing (2026-12-14, offline).** [Scalar keyframes](docs/protocol/sticker-packs.md#animated-time-remapping) support holds, linear segments, cubic easing and incoming control correction on backwards paths. Expressions and unsupported curves retain the host fallback.
 
+**Status posting callbacks (offline).** [Guard dispatch](docs/protocol/media-display.md#joined-status-posting) now uses the completed validation callback and skips unused probes. Live timing remains unknown.
+
 **Status audience transfer (offline).** [Job ownership](docs/protocol/media-display.md#status-audience-transfer) gates posting evidence on the final cache take. Live scheduling remains unknown.
 
 **Early status validation (2026-12-14, offline).** [Evidence preparation](docs/protocol/media-display.md#early-status-audience-evidence) derives witnesses from ordered contact rows for the posting preview. Live scheduling remains unverified.

@@ -11,7 +11,7 @@ pub mod fresh;
 pub mod key;
 use super::{
     Flag,
-    composer::{Callback, Composer, Validation},
+    composer::{Callback, Composer, Guard, GuardPreview, Validation},
 };
 use std::collections::BTreeSet;
 
@@ -137,7 +137,60 @@ impl Witness {
     }
 }
 
+/// One offline posting path. Skipped stages are absent.
+#[derive(Debug, serde::Serialize)]
+pub struct Posting {
+    /// Guard callback after any required validation.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub guard: Option<GuardPreview>,
+    /// Worker evidence preparation when reached.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub early: Option<early::Preparation>,
+    /// Posting validation when reached.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub reuse: Option<Projection>,
+    /// Lookup results, including null for an unused supplied lookup set.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub fresh: Option<Option<Vec<Validation>>>,
+}
+
 impl Probe {
+    /// Join StatusEmptyAudienceGuard.A03 to LX/8iv case 33 and LX/8i7.
+    /// An explicit guard result requests a separate comparison preview.
+    pub fn posting(
+        mut self,
+        flags: &[Flag],
+        legacy: Option<bool>,
+        guard: Option<&Guard>,
+        job: Option<early::Early>,
+        lookups: Option<&[Option<fresh::Lookup>]>,
+    ) -> Result<Posting, &'static str> {
+        let mut post = Posting {
+            guard: guard.map(|g| g.preview(flags, legacy)).transpose()?,
+            early: None,
+            reuse: None,
+            fresh: None,
+        };
+        let joined = guard.is_some_and(|g| g.results.is_none());
+        // A03 returns before taking the slot for null, placeholder and disabled paths.
+        if joined && post.guard.as_ref().is_some_and(|g| !g.validation_enabled) {
+            return Ok(post);
+        }
+        post.early = job.map(|j| j.attach(&mut self, flags)).transpose()?;
+        let validation = if let Some(rows) = lookups {
+            let (projection, results) = self.project_fresh(flags, legacy, rows)?;
+            post.fresh = Some(results);
+            projection
+        } else {
+            self.project(flags, legacy)?
+        };
+        if joined && let Some(g) = &mut post.guard {
+            g.decision = validation.decision.clone();
+        }
+        post.reuse = Some(validation);
+        Ok(post)
+    }
+
     /// Evaluate supplied lookup observations after the guard entered validation.
     pub fn project(
         &self,
@@ -204,6 +257,50 @@ mod tests {
             lid_and_orion_inclusion_enabled: false,
         }
     }
+    #[test]
+    fn guard_short_circuits_before_validation_and_forwards_completed_callbacks() {
+        use super::super::composer::{Lifecycle, Model};
+        let mut guard = Guard {
+            requested: false,
+            lifecycle: Lifecycle::Created,
+            model: Model::Placeholder,
+            results: None,
+        };
+        let probe = |results| Probe {
+            initial: key(),
+            rechecked: Some(key()),
+            evidence: None,
+            results,
+        };
+        let flags = &[Flag::AudienceValidation];
+        for (model, enabled) in [
+            (Model::Missing, true),
+            (Model::Placeholder, true),
+            (Model::Present, false),
+        ] {
+            guard.model = model;
+            let path = probe(Some(vec![]))
+                .posting(
+                    if enabled { flags } else { &[] },
+                    None,
+                    Some(&guard),
+                    None,
+                    None,
+                )
+                .unwrap();
+            assert!(path.reuse.is_none() && path.guard.unwrap().decision.is_some());
+        }
+        for results in [None, Some(vec![Validation::Valid])] {
+            let completed = results.is_some();
+            let path = probe(results)
+                .posting(flags, Some(true), Some(&guard), None, None)
+                .unwrap();
+            let decision = path.guard.unwrap().decision;
+            assert_eq!(decision, path.reuse.unwrap().decision);
+            assert_eq!(decision, completed.then_some(Callback::OnAllowed));
+        }
+    }
+
     fn witness(selected: u32) -> Witness {
         let contact = || {
             Some(Contact {

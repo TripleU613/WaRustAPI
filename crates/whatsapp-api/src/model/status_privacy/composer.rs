@@ -64,7 +64,7 @@ pub enum Composer {
 }
 
 /// Predicted callback only. No status is published.
-#[derive(Debug, PartialEq, Eq, serde::Serialize)]
+#[derive(Debug, Clone, PartialEq, Eq, serde::Serialize)]
 #[serde(tag = "callback", rename_all = "snake_case")]
 pub enum Callback {
     /// Invoke onAllowed.
