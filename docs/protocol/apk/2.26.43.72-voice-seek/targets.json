@@ -1,0 +1,145 @@
+{
+  "seek3q0A03": {
+    "class": "LX/3q0;",
+    "file": "seek3q0A03.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A03",
+    "method_shorty": "FL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/voice_seek.rs"
+    ]
+  },
+  "seek3q1A01": {
+    "class": "LX/3q1;",
+    "file": "seek3q1A01.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A01",
+    "method_shorty": "FFF",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/voice_seek.rs"
+    ]
+  },
+  "seek3q5A14": {
+    "class": "LX/3q5;",
+    "file": "seek3q5A14.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A14",
+    "method_shorty": "VLZ",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/voice_seek.rs"
+    ]
+  },
+  "seek3q6A09": {
+    "class": "LX/3q6;",
+    "file": "seek3q6A09.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A09",
+    "method_shorty": "ILI",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/voice_seek.rs"
+    ]
+  },
+  "seekVoiceNoteSeekBarA00": {
+    "class": "Lcom/whatsapp/voicerecorder/VoiceNoteSeekBar;",
+    "file": "seekVoiceNoteSeekBarA00.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A00",
+    "method_shorty": "VLL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/voice_seek.rs"
+    ]
+  },
+  "seekVoiceNoteSeekBarA01": {
+    "class": "Lcom/whatsapp/voicerecorder/VoiceNoteSeekBar;",
+    "file": "seekVoiceNoteSeekBarA01.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A01",
+    "method_shorty": "VL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/voice_seek.rs"
+    ]
+  },
+  "seekVoiceNoteSeekBaronDraw": {
+    "class": "Lcom/whatsapp/voicerecorder/VoiceNoteSeekBar;",
+    "file": "seekVoiceNoteSeekBaronDraw.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "onDraw",
+    "method_shorty": "VL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/voice_seek.rs"
+    ]
+  },
+  "seekVoiceNoteSeekBaronMeasure": {
+    "class": "Lcom/whatsapp/voicerecorder/VoiceNoteSeekBar;",
+    "file": "seekVoiceNoteSeekBaronMeasure.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "onMeasure",
+    "method_shorty": "VII",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/voice_seek.rs"
+    ]
+  },
+  "seekVoiceNoteSeekBaronTouchEvent": {
+    "class": "Lcom/whatsapp/voicerecorder/VoiceNoteSeekBar;",
+    "file": "seekVoiceNoteSeekBaronTouchEvent.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "onTouchEvent",
+    "method_shorty": "ZL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/voice_seek.rs"
+    ]
+  },
+  "seekVoiceNoteSeekBarsetHideProgressBar": {
+    "class": "Lcom/whatsapp/voicerecorder/VoiceNoteSeekBar;",
+    "file": "seekVoiceNoteSeekBarsetHideProgressBar.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "setHideProgressBar",
+    "method_shorty": "VZ",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/voice_seek.rs"
+    ]
+  },
+  "seekVoiceNoteSeekBarsetHideProgressWhenPlaybackPositionAtStart": {
+    "class": "Lcom/whatsapp/voicerecorder/VoiceNoteSeekBar;",
+    "file": "seekVoiceNoteSeekBarsetHideProgressWhenPlaybackPositionAtStart.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "setHideProgressWhenPlaybackPositionAtStart",
+    "method_shorty": "VZ",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/voice_seek.rs"
+    ]
+  }
+}

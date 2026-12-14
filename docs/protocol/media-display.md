@@ -319,3 +319,29 @@ on a fallback tick. No Android audio capture or scheduling runs in Rust.
 
 **Unknown.** Handset pixel agreement and any separate use of audio field
 19 remain unverified. The event still records length only.
+
+## Voice recorder seek bar
+
+**Confirmed, Android 2.26.43.72.** [VoiceNoteSeekBar methods](apk/2.26.43.72-voice-seek/)
+in com.whatsapp.voicerecorder show A00 resolving dimensions and colors.
+onMeasure requests twice the thumb size on both axes before parent constraints.
+onDraw (0026..015a) derives the thumb x from padded width with float scaling
+and integer truncation. 3q6.A09 subtracts both vertical insets. The background
+uses full width via 3q0.A03. The foreground begins at left padding. Integer
+halving drops an odd track pixel. Pressing changes the radius from half to
+three quarters of thumb size. A05 hides rectangles independently of the thumb.
+A06 suppresses the foreground and circle at zero progress.
+
+**Confirmed.** onTouchEvent consults ancestor delay policy on down. For a
+delayed press, 3q1.A01 takes absolute horizontal displacement and the drag
+starts only above touch slop. A01 truncates x before endpoint tests, then
+scales into the configured range. A drag starts tracking, reports progress
+and calls 3q5.A14 to request exclusive handling. Release reports a final
+position before stop. A delayed tap starts and stops on release. Cancellation
+ends active tracking without another selection.
+
+**Observed offline.** Rust `model::voice_seek::SeekBar` accepts resolved layout
+and input events. Tests cover notification order, cancellation, odd dimensions,
+visibility and degenerate ranges. **Unknown.** Parent measurement, platform
+gesture detector callbacks, resource colors, playback binding and handset
+rendering remain outside this model. The control requires no field 19 samples.

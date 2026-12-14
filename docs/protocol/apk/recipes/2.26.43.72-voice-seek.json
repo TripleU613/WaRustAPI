@@ -1,0 +1,107 @@
+{
+  "apk_sha256": "887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e",
+  "include_exception_tables": true,
+  "include_register_flow": true,
+  "include_method_signatures": true,
+  "targets": {
+    "seekVoiceNoteSeekBarA01": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/voice_seek.rs"
+      ],
+      "anchors": [],
+      "method": "A01",
+      "class": "Lcom/whatsapp/voicerecorder/VoiceNoteSeekBar;",
+      "method_shorty": "VL"
+    },
+    "seekVoiceNoteSeekBarA00": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/voice_seek.rs"
+      ],
+      "anchors": [],
+      "method": "A00",
+      "class": "Lcom/whatsapp/voicerecorder/VoiceNoteSeekBar;",
+      "method_shorty": "VLL"
+    },
+    "seekVoiceNoteSeekBaronDraw": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/voice_seek.rs"
+      ],
+      "anchors": [],
+      "method": "onDraw",
+      "class": "Lcom/whatsapp/voicerecorder/VoiceNoteSeekBar;",
+      "method_shorty": "VL"
+    },
+    "seekVoiceNoteSeekBaronMeasure": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/voice_seek.rs"
+      ],
+      "anchors": [],
+      "method": "onMeasure",
+      "class": "Lcom/whatsapp/voicerecorder/VoiceNoteSeekBar;",
+      "method_shorty": "VII"
+    },
+    "seekVoiceNoteSeekBaronTouchEvent": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/voice_seek.rs"
+      ],
+      "anchors": [],
+      "method": "onTouchEvent",
+      "class": "Lcom/whatsapp/voicerecorder/VoiceNoteSeekBar;",
+      "method_shorty": "ZL"
+    },
+    "seekVoiceNoteSeekBarsetHideProgressBar": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/voice_seek.rs"
+      ],
+      "anchors": [],
+      "method": "setHideProgressBar",
+      "class": "Lcom/whatsapp/voicerecorder/VoiceNoteSeekBar;",
+      "method_shorty": "VZ"
+    },
+    "seekVoiceNoteSeekBarsetHideProgressWhenPlaybackPositionAtStart": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/voice_seek.rs"
+      ],
+      "anchors": [],
+      "method": "setHideProgressWhenPlaybackPositionAtStart",
+      "class": "Lcom/whatsapp/voicerecorder/VoiceNoteSeekBar;",
+      "method_shorty": "VZ"
+    },
+    "seek3q0A03": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/voice_seek.rs"
+      ],
+      "anchors": [],
+      "method": "A03",
+      "class": "LX/3q0;",
+      "method_shorty": "FL"
+    },
+    "seek3q6A09": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/voice_seek.rs"
+      ],
+      "anchors": [],
+      "method": "A09",
+      "class": "LX/3q6;",
+      "method_shorty": "ILI"
+    },
+    "seek3q1A01": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/voice_seek.rs"
+      ],
+      "anchors": [],
+      "method": "A01",
+      "class": "LX/3q1;",
+      "method_shorty": "FFF"
+    },
+    "seek3q5A14": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/voice_seek.rs"
+      ],
+      "anchors": [],
+      "method": "A14",
+      "class": "LX/3q5;",
+      "method_shorty": "VLZ"
+    }
+  }
+}

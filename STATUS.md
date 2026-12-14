@@ -1,5 +1,7 @@
 **Animated WAS timing (2026-12-14, offline).** [Scalar keyframes](docs/protocol/sticker-packs.md#animated-time-remapping) support holds, linear segments, cubic easing and incoming control correction on backwards paths. Expressions and unsupported curves retain the host fallback.
 
+**Voice recorder seek bar (2026-12-14, offline).** [Voice seeking](docs/protocol/media-display.md#voice-recorder-seek-bar) models geometry, delayed gestures and tracking callbacks. Audio playback and handset behavior remain unverified.
+
 **Audio preview path (2026-12-14, offline).** [Visualizer geometry](docs/protocol/media-display.md#audio-preview-path) accepts caller-supplied samples. The visualizer callback and synthetic fallback are traced. Handset appearance remains unverified.
 
 **Inline thumbnails (2026-12-14, offline).** [Inline preview rendering](docs/protocol/media-display.md#inline-thumbnail-rendering) adds opt-in JPEG and PNG decoding, scaling and rounded masks to LocationThumbnail.

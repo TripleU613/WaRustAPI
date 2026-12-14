@@ -11723,7 +11723,7 @@
                 "type": "integer",
                 "minimum": 1,
                 "maximum": 192,
-                "description": "Length of a unique valid audio waveform in bytes. Samples stay outside the event. The independent Rust model::waveform::preview_path helper accepts captured samples or a synthetic frame from model::waveform::FallbackWaveform::frame."
+                "description": "Length of a unique valid audio waveform in bytes. Samples stay outside the event. The independent Rust model::waveform::preview_path helper accepts captured samples or a synthetic frame from model::waveform::FallbackWaveform::frame. Rust model::voice_seek::SeekBar handles recorder touch and draw state independently of the waveform."
               },
               "audio_background_argb": {
                 "type": "integer",

@@ -1,0 +1,101 @@
+# APK-derived structural disassembly: Lcom/whatsapp/voicerecorder/VoiceNoteSeekBar;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method onTouchEvent(ZL) flags=0x1 registers=7
+  # full signature: Lcom/whatsapp/voicerecorder/VoiceNoteSeekBar;->onTouchEvent(Landroid/view/MotionEvent;)Z
+  0000..0006 op=6e invoke-virtual {v5}, Landroid/view/View;->isEnabled()Z
+  0006..0008 op=0a move-result v0
+  0008..000a op=12 const/4 v3, #0x0
+  000a..000e op=39 if-nez v0, +0x3
+  000e..0010 op=0f return v3
+  0010..0014 op=54 iget-object v4, v5, Lcom/whatsapp/voicerecorder/VoiceNoteSeekBar;->A04:LX/A4N;
+  0014..0018 op=39 if-nez v4, +0x14
+  0018..001e op=6e invoke-virtual {v5}, Landroid/view/View;->getContext()Landroid/content/Context;
+  001e..0020 op=0c move-result-object v2
+  0020..0022 op=12 const/4 v0, #0x3
+  0022..0026 op=22 new-instance v1, LX/3ti;
+  0026..002c op=70 invoke-direct {v1, v5, v0}, LX/3ti;-><init>(Ljava/lang/Object;I)V
+  002c..002e op=12 const/4 v0, #0x0
+  002e..0032 op=22 new-instance v4, LX/A4N;
+  0032..0038 op=70 invoke-direct {v4, v2, v1, v0}, LX/A4N;-><init>(Landroid/content/Context;Landroid/view/GestureDetector$OnGestureListener;Landroid/os/Handler;)V
+  0038..003c op=5b iput-object v4, v5, Lcom/whatsapp/voicerecorder/VoiceNoteSeekBar;->A04:LX/A4N;
+  003c..0040 op=54 iget-object v0, v4, LX/A4N;->A00:Landroid/view/GestureDetector;
+  0040..0046 op=6e invoke-virtual {v0, v6}, Landroid/view/GestureDetector;->onTouchEvent(Landroid/view/MotionEvent;)Z
+  0046..004c op=6e invoke-virtual {v6}, Landroid/view/MotionEvent;->getAction()I
+  004c..004e op=0a move-result v1
+  004e..0050 op=12 const/4 v2, #0x1
+  0050..0054 op=38 if-eqz v1, +0x47
+  0054..0058 op=32 if-eq v1, v2, +0x25
+  0058..005a op=12 const/4 v0, #0x2
+  005a..005e op=32 if-eq v1, v0, +0x1a
+  005e..0060 op=12 const/4 v0, #0x3
+  0060..0064 op=33 if-ne v1, v0, +0x16
+  0064..0068 op=55 iget-boolean v0, v5, Lcom/whatsapp/voicerecorder/VoiceNoteSeekBar;->A07:Z
+  0068..006c op=38 if-eqz v0, +0xf
+  006c..0070 op=5c iput-boolean v3, v5, Lcom/whatsapp/voicerecorder/VoiceNoteSeekBar;->A07:Z
+  0070..0074 op=54 iget-object v1, v5, Lcom/whatsapp/voicerecorder/VoiceNoteSeekBar;->A03:Landroid/widget/SeekBar$OnSeekBarChangeListener;
+  0074..0078 op=38 if-eqz v1, +0x6
+  0078..007a op=12 const/4 v0, #0x0
+  007a..0080 op=72 invoke-interface {v1, v0}, Landroid/widget/SeekBar$OnSeekBarChangeListener;->onStopTrackingTouch(Landroid/widget/SeekBar;)V
+  0080..0086 op=6e invoke-virtual {v5, v3}, Landroid/view/View;->setPressed(Z)V
+  0086..008c op=6e invoke-virtual {v5}, Landroid/view/View;->invalidate()V
+  008c..008e op=0f return v2
+  008e..0092 op=55 iget-boolean v0, v5, Lcom/whatsapp/voicerecorder/VoiceNoteSeekBar;->A07:Z
+  0092..0096 op=38 if-eqz v0, +0x43
+  0096..009c op=70 invoke-direct {v5, v6}, Lcom/whatsapp/voicerecorder/VoiceNoteSeekBar;->A01(Landroid/view/MotionEvent;)V
+  009c..009e op=0f return v2
+  009e..00a2 op=55 iget-boolean v0, v5, Lcom/whatsapp/voicerecorder/VoiceNoteSeekBar;->A07:Z
+  00a2..00a6 op=38 if-eqz v0, +0x6
+  00a6..00ac op=70 invoke-direct {v5, v6}, Lcom/whatsapp/voicerecorder/VoiceNoteSeekBar;->A01(Landroid/view/MotionEvent;)V
+  00ac..00ae op=28 goto -0x20
+  00ae..00b2 op=5c iput-boolean v2, v5, Lcom/whatsapp/voicerecorder/VoiceNoteSeekBar;->A07:Z
+  00b2..00b6 op=54 iget-object v1, v5, Lcom/whatsapp/voicerecorder/VoiceNoteSeekBar;->A03:Landroid/widget/SeekBar$OnSeekBarChangeListener;
+  00b6..00ba op=38 if-eqz v1, +0x6
+  00ba..00bc op=12 const/4 v0, #0x0
+  00bc..00c2 op=72 invoke-interface {v1, v0}, Landroid/widget/SeekBar$OnSeekBarChangeListener;->onStartTrackingTouch(Landroid/widget/SeekBar;)V
+  00c2..00c8 op=70 invoke-direct {v5, v6}, Lcom/whatsapp/voicerecorder/VoiceNoteSeekBar;->A01(Landroid/view/MotionEvent;)V
+  00c8..00cc op=5c iput-boolean v3, v5, Lcom/whatsapp/voicerecorder/VoiceNoteSeekBar;->A07:Z
+  00cc..00d0 op=54 iget-object v1, v5, Lcom/whatsapp/voicerecorder/VoiceNoteSeekBar;->A03:Landroid/widget/SeekBar$OnSeekBarChangeListener;
+  00d0..00d4 op=38 if-eqz v1, -0x25
+  00d4..00d6 op=12 const/4 v0, #0x0
+  00d6..00dc op=72 invoke-interface {v1, v0}, Landroid/widget/SeekBar$OnSeekBarChangeListener;->onStopTrackingTouch(Landroid/widget/SeekBar;)V
+  00dc..00de op=28 goto -0x2b
+  00de..00e4 op=6e invoke-virtual {v5}, Landroid/view/View;->getParent()Landroid/view/ViewParent;
+  00e4..00e6 op=0c move-result-object v1
+  00e6..00ea op=20 instance-of v0, v1, Landroid/view/ViewGroup;
+  00ea..00ee op=38 if-eqz v0, +0x28
+  00ee..00f0 op=07 move-object v0, v1
+  00f0..00f4 op=1f check-cast v0, Landroid/view/ViewGroup;
+  00f4..00fa op=6e invoke-virtual {v0}, Landroid/view/ViewGroup;->shouldDelayChildPressedState()Z
+  00fa..00fc op=0a move-result v0
+  00fc..0100 op=38 if-eqz v0, +0x9
+  0100..0106 op=6e invoke-virtual {v6}, Landroid/view/MotionEvent;->getX()F
+  0106..0108 op=0a move-result v0
+  0108..010c op=59 iput v0, v5, Lcom/whatsapp/voicerecorder/VoiceNoteSeekBar;->A08:F
+  010c..010e op=0f return v2
+  010e..0114 op=72 invoke-interface {v1}, Landroid/view/ViewParent;->getParent()Landroid/view/ViewParent;
+  0114..0116 op=0c move-result-object v1
+  0116..0118 op=28 goto -0x18
+  0118..011e op=6e invoke-virtual {v6}, Landroid/view/MotionEvent;->getX()F
+  011e..0120 op=0a move-result v1
+  0120..0124 op=52 iget v0, v5, Lcom/whatsapp/voicerecorder/VoiceNoteSeekBar;->A08:F
+  0124..012a op=71 invoke-static {v1, v0}, LX/3q1;->A01(FF)F
+  012a..012c op=0a move-result v1
+  012c..0130 op=52 iget v0, v5, Lcom/whatsapp/voicerecorder/VoiceNoteSeekBar;->A0A:I
+  0130..0132 op=82 int-to-float v0, v0
+  0132..0136 op=2d cmpl-float v0, v1, v0
+  0136..013a op=3d if-lez v0, -0x55
+  013a..0140 op=6e invoke-virtual {v5, v2}, Landroid/view/View;->setPressed(Z)V
+  0140..0146 op=6e invoke-virtual {v5}, Landroid/view/View;->invalidate()V
+  0146..014a op=5c iput-boolean v2, v5, Lcom/whatsapp/voicerecorder/VoiceNoteSeekBar;->A07:Z
+  014a..014e op=54 iget-object v1, v5, Lcom/whatsapp/voicerecorder/VoiceNoteSeekBar;->A03:Landroid/widget/SeekBar$OnSeekBarChangeListener;
+  014e..0152 op=38 if-eqz v1, +0x6
+  0152..0154 op=12 const/4 v0, #0x0
+  0154..015a op=72 invoke-interface {v1, v0}, Landroid/widget/SeekBar$OnSeekBarChangeListener;->onStartTrackingTouch(Landroid/widget/SeekBar;)V
+  015a..0160 op=70 invoke-direct {v5, v6}, Lcom/whatsapp/voicerecorder/VoiceNoteSeekBar;->A01(Landroid/view/MotionEvent;)V
+  0160..0166 op=71 invoke-static {v5, v2}, LX/3q5;->A14(Landroid/view/View;Z)V
+  0166..0168 op=0f return v2
+  # exception table: 0 try range(s)
+.end method

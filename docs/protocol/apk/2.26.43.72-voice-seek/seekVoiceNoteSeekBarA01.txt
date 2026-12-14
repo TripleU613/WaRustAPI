@@ -1,0 +1,44 @@
+# APK-derived structural disassembly: Lcom/whatsapp/voicerecorder/VoiceNoteSeekBar;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A01(VL) flags=0x2 registers=8
+  # full signature: Lcom/whatsapp/voicerecorder/VoiceNoteSeekBar;->A01(Landroid/view/MotionEvent;)V
+  0000..0006 op=6e invoke-virtual {v6}, Landroid/view/View;->getWidth()I
+  0006..0008 op=0a move-result v5
+  0008..000e op=6e invoke-virtual {v6}, Landroid/view/View;->getPaddingLeft()I
+  000e..0010 op=0a move-result v4
+  0010..0016 op=6e invoke-virtual {v6}, Landroid/view/View;->getPaddingRight()I
+  0016..0018 op=0a move-result v1
+  0018..001c op=91 sub-int v3, v5, v4
+  001c..001e op=b1 sub-int/2addr v3, v1
+  001e..0024 op=6e invoke-virtual {v7}, Landroid/view/MotionEvent;->getX()F
+  0024..0026 op=0a move-result v0
+  0026..0028 op=87 float-to-int v0, v0
+  0028..002a op=12 const/4 v2, #0x0
+  002a..002e op=35 if-ge v0, v4, +0x18
+  002e..0030 op=12 const/4 v1, #0x0
+  0030..0036 op=6e invoke-virtual {v6}, Landroid/widget/ProgressBar;->getMax()I
+  0036..0038 op=0a move-result v0
+  0038..003a op=82 int-to-float v0, v0
+  003a..003c op=c8 mul-float/2addr v1, v0
+  003c..003e op=c6 ?? v1, v2
+  003e..0040 op=87 float-to-int v3, v1
+  0040..0046 op=6e invoke-virtual {v6, v3}, Landroid/widget/ProgressBar;->setProgress(I)V
+  0046..004a op=54 iget-object v2, v6, Lcom/whatsapp/voicerecorder/VoiceNoteSeekBar;->A03:Landroid/widget/SeekBar$OnSeekBarChangeListener;
+  004a..004e op=38 if-eqz v2, +0x7
+  004e..0050 op=12 const/4 v1, #0x0
+  0050..0052 op=12 const/4 v0, #0x1
+  0052..0058 op=72 invoke-interface {v2, v1, v3, v0}, Landroid/widget/SeekBar$OnSeekBarChangeListener;->onProgressChanged(Landroid/widget/SeekBar;IZ)V
+  0058..005a op=0e return-void
+  005a..005c op=b1 sub-int/2addr v5, v1
+  005c..0060 op=15 const/high16 v1, #0x3f800000
+  0060..0064 op=36 if-gt v0, v5, -0x18
+  0064..0066 op=b1 sub-int/2addr v0, v4
+  0066..0068 op=82 int-to-float v1, v0
+  0068..006a op=82 int-to-float v0, v3
+  006a..006c op=c9 ?? v1, v0
+  006c..006e op=28 goto -0x1e
+  # exception table: 0 try range(s)
+.end method

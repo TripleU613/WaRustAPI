@@ -1,0 +1,27 @@
+# APK-derived structural disassembly: Lcom/whatsapp/voicerecorder/VoiceNoteSeekBar;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method onMeasure(VII) flags=0x20001 registers=6
+  # full signature: Lcom/whatsapp/voicerecorder/VoiceNoteSeekBar;->onMeasure(II)V
+  0000..0002 op=1d monitor-enter
+  0002..0006 op=52 iget v0, v3, Lcom/whatsapp/voicerecorder/VoiceNoteSeekBar;->A01:I
+  0006..000a op=da mul-int/lit8 v0, v0, #0x2
+  000a..000c op=12 const/4 v2, #0x0
+  000c..0012 op=71 invoke-static {v0, v4, v2}, Landroid/view/View;->resolveSizeAndState(III)I
+  0012..0014 op=0a move-result v1
+  0014..0018 op=52 iget v0, v3, Lcom/whatsapp/voicerecorder/VoiceNoteSeekBar;->A01:I
+  0018..001c op=da mul-int/lit8 v0, v0, #0x2
+  001c..0022 op=71 invoke-static {v0, v5, v2}, Landroid/view/View;->resolveSizeAndState(III)I
+  0022..0024 op=0a move-result v0
+  0024..002a op=6e invoke-virtual {v3, v1, v0}, Landroid/view/View;->setMeasuredDimension(II)V
+  002a..002c op=1e monitor-exit
+  002c..002e op=0e return-void
+  002e..0030 op=0d move-exception v0
+  0030..0032 op=1e monitor-exit
+  0032..0034 op=27 throw v0
+  # exception table: 2 try range(s)
+  # catch <all> code_units 0001..0015 -> 0017
+  # catch <all> code_units 0018..0019 -> 0017
+.end method
