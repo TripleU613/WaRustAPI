@@ -655,3 +655,34 @@ injected failures and both focus paths. AudioPolicy uses one supplied
 timestamp per decision for both clock reads. The host resolves resource
 IDs, executes effects, and supplies the shared audio listener and worker.
 **Unknown** device focus grants, actual audio, vibration and UI timing.
+
+## Voice draft discard
+
+**Confirmed** in [Android 2.26.43.72](apk/2.26.43.72-status-discard/).
+VoiceStatusComposerFragment.Bki passes true to A0I. AHv.onClick and
+8yp.A06 pass false. A0I checks the A09 audio reference before opening
+a warning. Without it Back returns false and Close calls 2LD.A0x to
+finish. With audio it binds mode 2 and back_button_pressed, presents
+DiscardWarningDialogFragment, then pauses any preview through AeL.A00.
+
+DiscardWarningDialogFragment.A2F selects message 0x7f125289 for mode 2.
+AEo.onClick case 8 dismisses without invoking either cleanup callback.
+AEs.onClick dismisses and dispatches CC1 for mode 2 with Back, BwQ
+otherwise. CC1 calls AeJ.A05. States 02X.A0N and A15 transition to 9SP
+with ACS.A04(300). The fragment recreates the recorder view (A0D),
+restores the composer (A0A, Ajk case 28 after 100 ms when bound), hides
+mentions and detaches the preview. BwQ calls AeJ.A04(true), which
+unregisters a listener if present. Only a bound worker triggers recorder
+focus and wake cleanup. Its handler posts Ajo case 19 to 8we.A00.
+
+Both paths clear A0D and pending levels A0B, then queue each available
+file via Ajk case 39 in audio and visualization order and clear their
+slots. KmE.A0S treats absence as success and logs failed deletion.
+BwQ finishes the activity after dispatch.
+
+**Observed offline** Draft transfers owned handles to the host once.
+Tests cover cancellation with an attached playing preview, absent audio,
+worker and handler branches and duplicate callbacks. Ignoring repeated
+requests while a dialog is pending is a Rust guard. **Unknown** on device
+are UI transitions, worker timing and actual deletion. Host operations
+are local and no file paths are recorded.

@@ -1,5 +1,7 @@
 **Animated WAS timing (2026-12-14, offline).** [Scalar keyframes](docs/protocol/sticker-packs.md#animated-time-remapping) support holds, linear segments, cubic easing and incoming control correction on backwards paths. Expressions and unsupported curves retain the host fallback.
 
+**Voice draft exit (2026-12-14, offline).** [Discard confirmation](docs/protocol/media-display.md#voice-draft-discard) pauses playback, preserves canceled drafts and hands confirmed files to host cleanup. Device cleanup remains unverified.
+
 **Voice status play button (2026-12-14, offline).** [Playback actions](docs/protocol/media-display.md#voice-status-play-button) now use a host player for preparation, start, pause and resume, with volume notices and focus dispatch. Hardware remains unverified.
 
 **Voice status playback (2026-12-14, offline).** [Playback polling](docs/protocol/media-display.md#voice-status-playback) now advances preview waveforms, switches button resources and resets near the end. Host scheduling and audio remain unverified.

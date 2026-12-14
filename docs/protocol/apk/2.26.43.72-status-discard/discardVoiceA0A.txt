@@ -1,0 +1,35 @@
+# APK-derived structural disassembly: Lcom/whatsapp/status/composer/VoiceStatusComposerFragment;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A0A(VL) flags=0x19 registers=4
+  # full signature: Lcom/whatsapp/status/composer/VoiceStatusComposerFragment;->A0A(Lcom/whatsapp/status/composer/VoiceStatusComposerFragment;)V
+  0000..0004 op=54 iget-object v1, v3, Lcom/whatsapp/status/composer/VoiceStatusComposerFragment;->A01:LX/8zm;
+  0004..0008 op=39 if-nez v1, +0x9
+  0008..000c op=1a const-string v0, "textStatusComposerViewModel"
+  000c..0012 op=71 invoke-static {v0}, LX/00l;->A0H(Ljava/lang/String;)V
+  0012..0014 op=12 const/4 v0, #0x0
+  0014..0016 op=27 throw v0
+  0016..0018 op=12 const/4 v0, #0x0
+  0018..001e op=6e invoke-virtual {v1, v0}, LX/8zm;->A0z(LX/9Z9;)V
+  001e..0022 op=62 sget-object v2, LX/9aj;->A07:LX/9aj;
+  0022..0026 op=54 iget-object v1, v1, LX/8zm;->A04:LX/1Na;
+  0026..002a op=1a const-string v0, "tool_mode_key"
+  002a..0030 op=6e invoke-virtual {v1, v0, v2}, LX/1Na;->A05(Ljava/lang/String;Ljava/lang/Object;)V
+  0030..0036 op=71 invoke-static {v3}, Lcom/whatsapp/status/composer/VoiceStatusComposerFragment;->A03(Lcom/whatsapp/status/composer/VoiceStatusComposerFragment;)LX/AxW;
+  0036..0038 op=0c move-result-object v2
+  0038..003c op=38 if-eqz v2, +0x16
+  003c..0040 op=1f check-cast v2, Lcom/whatsapp/status/composer/ConsolidatedStatusComposerActivity;
+  0040..0042 op=12 const/4 v1, #0x1
+  0042..0044 op=12 const/4 v0, #0x0
+  0044..004a op=6e invoke-virtual {v2, v1, v0}, Lcom/whatsapp/status/composer/ConsolidatedStatusComposerActivity;->A5f(ZZ)V
+  004a..004e op=54 iget-object v3, v2, Lcom/whatsapp/status/composer/ConsolidatedStatusComposerActivity;->A0C:Landroid/os/Handler;
+  004e..0052 op=13 const/16 v0, #0x1c
+  0052..0058 op=71 invoke-static {v2, v0}, LX/Ajk;->A00(Ljava/lang/Object;I)LX/Ajk;
+  0058..005a op=0c move-result-object v2
+  005a..005e op=16 const-wide/16 v0, #0x64
+  005e..0064 op=6e invoke-virtual {v3, v2, v0, v1}, Landroid/os/Handler;->postDelayed(Ljava/lang/Runnable;J)Z
+  0064..0066 op=0e return-void
+  # exception table: 0 try range(s)
+.end method

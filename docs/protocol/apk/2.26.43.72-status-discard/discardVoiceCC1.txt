@@ -1,0 +1,15 @@
+# APK-derived structural disassembly: Lcom/whatsapp/status/composer/VoiceStatusComposerFragment;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method CC1(V) flags=0x1 registers=2
+  # full signature: Lcom/whatsapp/status/composer/VoiceStatusComposerFragment;->CC1()V
+  0000..0004 op=54 iget-object v0, v1, Lcom/whatsapp/status/composer/VoiceStatusComposerFragment;->A05:LX/AeJ;
+  0004..0008 op=38 if-eqz v0, +0x8
+  0008..000e op=6e invoke-virtual {v0}, LX/AeJ;->A05()V
+  000e..0010 op=12 const/4 v0, #0x1
+  0010..0014 op=5c iput-boolean v0, v1, Lcom/whatsapp/status/composer/VoiceStatusComposerFragment;->A0A:Z
+  0014..0016 op=0e return-void
+  # exception table: 0 try range(s)
+.end method

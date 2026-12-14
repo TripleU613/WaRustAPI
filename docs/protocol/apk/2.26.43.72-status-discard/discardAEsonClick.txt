@@ -1,0 +1,29 @@
+# APK-derived structural disassembly: LX/AEs;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method onClick(VLI) flags=0x11 registers=8
+  # full signature: LX/AEs;->onClick(Landroid/content/DialogInterface;I)V
+  0000..0004 op=54 iget-object v4, v5, LX/AEs;->A01:Lcom/whatsapp/status/composer/textcomposer/DiscardWarningDialogFragment;
+  0004..0008 op=52 iget v3, v5, LX/AEs;->A00:I
+  0008..000c op=55 iget-boolean v2, v5, LX/AEs;->A02:Z
+  000c..0010 op=54 iget-object v1, v4, Lcom/whatsapp/status/composer/textcomposer/DiscardWarningDialogFragment;->A01:LX/1Un;
+  0010..0014 op=13 const/16 v0, #0x4d
+  0014..001a op=6e invoke-virtual {v1, v0}, LX/1Un;->A0L(I)V
+  001a..0020 op=6e invoke-virtual {v4}, Landroidx/fragment/app/DialogFragment;->A2H()V
+  0020..0024 op=13 const/16 v0, #0x9b
+  0024..002a op=6e invoke-virtual {v1, v0}, LX/1Un;->A0L(I)V
+  002a..002c op=12 const/4 v0, #0x2
+  002c..0030 op=33 if-ne v3, v0, +0xc
+  0030..0034 op=38 if-eqz v2, +0xa
+  0034..0038 op=54 iget-object v0, v4, Lcom/whatsapp/status/composer/textcomposer/DiscardWarningDialogFragment;->A00:LX/Ayf;
+  0038..003c op=38 if-eqz v0, +0x5
+  003c..0042 op=72 invoke-interface {v0}, LX/Ayf;->CC1()V
+  0042..0044 op=0e return-void
+  0044..0048 op=54 iget-object v0, v4, Lcom/whatsapp/status/composer/textcomposer/DiscardWarningDialogFragment;->A00:LX/Ayf;
+  0048..004c op=38 if-eqz v0, -0x3
+  004c..0052 op=72 invoke-interface {v0}, LX/Ayf;->BwQ()V
+  0052..0054 op=0e return-void
+  # exception table: 0 try range(s)
+.end method

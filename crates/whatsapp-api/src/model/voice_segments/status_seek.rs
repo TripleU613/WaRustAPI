@@ -1,6 +1,7 @@
 //! Voice status playback listener from Android 2.26.43.72.
 
 pub mod button;
+pub mod discard;
 pub mod playback;
 use super::super::voice_seek::{Event, Layout, SeekBar, Touch};
 

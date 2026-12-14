@@ -1,0 +1,64 @@
+# APK-derived structural disassembly: LX/AeJ;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A05(V) flags=0x1 registers=5
+  # full signature: LX/AeJ;->A05()V
+  0000..0004 op=54 iget-object v3, v4, LX/AeJ;->A04:Lcom/whatsapp/status/composer/VoiceStatusComposerFragment;
+  0004..0008 op=38 if-eqz v3, +0x31
+  0008..000c op=54 iget-object v2, v3, Lcom/whatsapp/status/composer/VoiceStatusComposerFragment;->A03:LX/AZc;
+  000c..0010 op=38 if-eqz v2, +0x1f
+  0010..0014 op=54 iget-object v0, v2, LX/AZc;->A04:LX/9va;
+  0014..0018 op=54 iget-object v1, v0, LX/9va;->A00:Ljava/lang/Integer;
+  0018..001c op=62 sget-object v0, LX/02X;->A0N:Ljava/lang/Integer;
+  001c..0020 op=32 if-eq v1, v0, +0x6
+  0020..0024 op=62 sget-object v0, LX/02X;->A15:Ljava/lang/Integer;
+  0024..0028 op=33 if-ne v1, v0, +0x13
+  0028..002c op=22 new-instance v0, LX/9SP;
+  002c..0032 op=70 invoke-direct {v0, v2}, LX/9SP;-><init>(LX/AZc;)V
+  0032..0036 op=5b iput-object v0, v2, LX/AZc;->A04:LX/9va;
+  0036..0038 op=12 const/4 v0, #0x0
+  0038..003c op=5c iput-boolean v0, v2, LX/AZc;->A07:Z
+  003c..0040 op=54 iget-object v1, v2, LX/AZc;->A06:LX/ACS;
+  0040..0044 op=13 const/16 v0, #0x12c
+  0044..004a op=6e invoke-virtual {v1, v0}, LX/ACS;->A04(I)V
+  004a..0050 op=71 invoke-static {v3}, Lcom/whatsapp/status/composer/VoiceStatusComposerFragment;->A0D(Lcom/whatsapp/status/composer/VoiceStatusComposerFragment;)V
+  0050..0056 op=71 invoke-static {v3}, Lcom/whatsapp/status/composer/VoiceStatusComposerFragment;->A0A(Lcom/whatsapp/status/composer/VoiceStatusComposerFragment;)V
+  0056..005a op=54 iget-object v0, v3, Lcom/whatsapp/status/composer/VoiceStatusComposerFragment;->A06:Lcom/whatsapp/status/ui/mentions/StatusMentionsView;
+  005a..0060 op=71 invoke-static {v0}, LX/2LD;->A0v(Landroid/view/View;)V
+  0060..0062 op=12 const/4 v0, #0x1
+  0062..0066 op=5c iput-boolean v0, v3, Lcom/whatsapp/status/composer/VoiceStatusComposerFragment;->A0A:Z
+  0066..006a op=54 iget-object v0, v4, LX/AeJ;->A08:LX/AeL;
+  006a..006c op=12 const/4 v3, #0x0
+  006c..0070 op=38 if-eqz v0, +0x4
+  0070..0074 op=5b iput-object v3, v0, LX/AeL;->A01:LX/AeJ;
+  0074..0078 op=5b iput-object v3, v4, LX/AeJ;->A08:LX/AeL;
+  0078..007a op=12 const/4 v0, #0x0
+  007a..007e op=5c iput-boolean v0, v4, LX/AeJ;->A0D:Z
+  007e..0082 op=5b iput-object v3, v4, LX/AeJ;->A0B:Ljava/util/List;
+  0082..0086 op=54 iget-object v2, v4, LX/AeJ;->A09:Ljava/io/File;
+  0086..008a op=38 if-eqz v2, +0x9
+  008a..008e op=54 iget-object v1, v4, LX/AeJ;->A0K:LX/08Z;
+  008e..0092 op=13 const/16 v0, #0x27
+  0092..0098 op=71 invoke-static {v1, v2, v0}, LX/Ajk;->A01(LX/08Z;Ljava/lang/Object;I)V
+  0098..009c op=5b iput-object v3, v4, LX/AeJ;->A09:Ljava/io/File;
+  009c..00a0 op=54 iget-object v2, v4, LX/AeJ;->A0A:Ljava/io/File;
+  00a0..00a4 op=38 if-eqz v2, +0x9
+  00a4..00a8 op=54 iget-object v1, v4, LX/AeJ;->A0K:LX/08Z;
+  00a8..00ac op=13 const/16 v0, #0x27
+  00ac..00b2 op=71 invoke-static {v1, v2, v0}, LX/Ajk;->A01(LX/08Z;Ljava/lang/Object;I)V
+  00b2..00b6 op=5b iput-object v3, v4, LX/AeJ;->A0A:Ljava/io/File;
+  00b6..00ba op=54 iget-object v0, v4, LX/AeJ;->A0L:LX/1Un;
+  00ba..00c0 op=71 invoke-static {v0}, LX/1Un;->A07(LX/1Un;)LX/AE3;
+  00c0..00c2 op=0c move-result-object v2
+  00c2..00c8 op=71 invoke-static {v2}, LX/AE3;->A07(LX/AE3;)Z
+  00c8..00ca op=0a move-result v0
+  00ca..00ce op=38 if-eqz v0, +0xb
+  00ce..00d4 op=71 invoke-static {v2}, LX/AE3;->A00(LX/AE3;)LX/9Fc;
+  00d4..00d6 op=0c move-result-object v1
+  00d6..00da op=13 const/16 v0, #0x20
+  00da..00e0 op=71 invoke-static {v1, v2, v0}, LX/AE3;->A05(LX/9Fc;LX/AE3;I)V
+  00e0..00e2 op=0e return-void
+  # exception table: 0 try range(s)
+.end method
