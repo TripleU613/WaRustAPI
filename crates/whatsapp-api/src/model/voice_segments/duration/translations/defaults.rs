@@ -1,6 +1,7 @@
 //! Compiled text in Android 2.26.43.72 resources.arsc. Includes inert inline spans before formatting.
 pub mod screen;
 pub mod selector;
+pub mod theme;
 use super::super::{Quantity, integer, take, word};
 use super::Translations;
 use screen::{Screen, Threshold};
@@ -47,7 +48,7 @@ fn qualifier(ty: &[u8]) -> Option<String> {
     Some(tag)
 }
 
-/// Borrowed compiled configurations for the app package's plain and plural resources.
+/// Borrowed compiled configurations for text, display resources and styles.
 pub struct Defaults<'a> {
     screens: Vec<screen::Table<'a>>,
     display: BTreeMap<(u8, bool), &'a [u8]>,
@@ -84,7 +85,7 @@ fn chunk<'a>(rest: &mut &'a [u8]) -> Option<(usize, usize, &'a [u8])> {
 
 impl<'a> Defaults<'a> {
     /// Parse the uncompressed resources.arsc member. Only dense
-    /// string and plural types from package 0x7f are used.
+    /// text, array, display and style tables from package 0x7f are used.
     pub fn parse(mut data: &'a [u8]) -> Option<Self> {
         let (2, 12, table) = chunk(&mut data)? else {
             return None;
@@ -118,11 +119,11 @@ impl<'a> Defaults<'a> {
             if kind != 513
                 || header != 84
                 || ty[9] != 0
-                || !matches!(ty[8], 3 | 6 | 7 | 0x10 | 0x12)
+                || !matches!(ty[8], 3 | 6 | 7 | 0x10 | 0x12 | 0x15)
             {
                 continue;
             }
-            if matches!(ty[8], 6 | 7)
+            if matches!(ty[8], 6 | 7 | 0x15)
                 && let Some((threshold, night)) = Threshold::read(ty)
             {
                 if screens.len() >= 128 {
@@ -133,6 +134,9 @@ impl<'a> Defaults<'a> {
                     night,
                     data: ty,
                 });
+            }
+            if ty[8] == 0x15 {
+                continue;
             }
             let Some(tag) = qualifier(ty) else {
                 continue;

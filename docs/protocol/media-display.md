@@ -1534,3 +1534,32 @@ checked. Across 2,146 selections, 2,140 matched and 428 resolved to ARGB.
 **Unknown.** Device theme choice, nested XML colors, framework assets and
 actual rendering remain unverified. No default color is invented for an
 unmatched state set.
+
+## Application theme inheritance
+
+**Confirmed, Android 2.26.43.72.** AndroidManifest.xml, application
+attribute android:theme (0x01010000), references 0x7f1504de. The default
+resources.arsc type 21 entry has no local map items and inherits from
+0x7f150535. Following the parent word at entry offset 8 through the
+unqualified tables reaches framework style 0x01030241 after 22 local
+styles. The map count at offset 12 precedes attribute ID and Res_value
+pairs. Night and API changes can select different parents.
+
+**Implemented offline.** Following the [Android style bag merge](https://android.googlesource.com/platform/frameworks/base/+/refs/heads/main/libs/androidfw/AssetManager2.cpp#1266),
+choose each parent using the same display configuration, keep the most
+specific definition and resolve attribute aliases against the merged map.
+Each winning entry retains its source style. Limits are 64 styles, 1,024
+items per style and 32 attribute lookups. Local parent cycles and missing
+local styles fail the lookup. A framework parent terminates local traversal.
+
+**Observed offline.** Add `--selector-theme app` to the preceding
+[selector command](#compiled-color-selectors), or supply an explicit
+hexadecimal style ID. Across the same eight configurations, a separate
+table walk matched every selected style ID, 808–821 effective attributes
+per configuration and all 2,146 selector results. Concrete colors increased
+from 428 to 1,874. The remaining evaluations contained 162 external
+framework color references, 104 unresolved attributes and six unmatched
+state sets. Omitting the option preserves the theme-free preview.
+
+**Unknown.** The manifest theme is a baseline. Activity overrides, runtime
+overlays, framework defaults and actual displayed colors remain unverified.

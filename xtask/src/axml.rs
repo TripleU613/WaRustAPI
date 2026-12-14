@@ -10,6 +10,7 @@ const TYPE_STRING: u8 = 0x03;
 /// Extracted manifest facts.
 #[derive(Debug, Default)]
 pub struct ManifestFacts {
+    pub application_theme: Option<u32>,
     pub package: Option<String>,
     pub version_name: Option<String>,
     pub version_code: Option<u64>,
@@ -121,6 +122,11 @@ pub fn parse_manifest(d: &[u8]) -> Result<ManifestFacts, String> {
                     attrs.get(k).map(|(_, v)| u64::from(*v))
                 };
                 match name.as_str() {
+                    "application" => {
+                        if let Some(&(1, id)) = attrs.get("theme") {
+                            facts.application_theme = Some(id);
+                        }
+                    }
                     "manifest" => {
                         facts.package = text(&attrs, "package");
                         facts.version_name = text(&attrs, "versionName");

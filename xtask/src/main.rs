@@ -87,6 +87,9 @@ enum Cmd {
         /// Match color selectors against comma-separated hex state IDs or none.
         #[arg(long, requires = "display_records")]
         selector_states: Option<String>,
+        /// Resolve selector attributes using app or an explicit hexadecimal style ID.
+        #[arg(long, requires_all=["selector_states","screen_dp"])]
+        selector_theme: Option<String>,
         /// Requested density in dots per inch.
         #[arg(long,requires="screen_dp",value_parser=clap::value_parser!(u16).range(1..=65533))]
         density_dpi: Option<u16>,
@@ -489,6 +492,7 @@ fn main() -> ExitCode {
             display_values,
             display_records,
             selector_states,
+            selector_theme,
             density_dpi,
             sdk,
             screen_dp,
@@ -511,6 +515,7 @@ fn main() -> ExitCode {
                 display_values,
                 display_records,
                 selector_states: selector_states.as_deref(),
+                selector_theme: selector_theme.as_deref(),
                 screen_dp: screen_dp.map(|mut window| {
                     window.density_dpi = density_dpi;
                     window.sdk = sdk;

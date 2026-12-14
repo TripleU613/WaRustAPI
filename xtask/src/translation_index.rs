@@ -64,6 +64,7 @@ fn selection(tag: &str) -> Result<(&str, &str, &str), String> {
 }
 
 pub struct Choice<'a> {
+    pub selector_theme: Option<&'a str>,
     pub selector_states: Option<&'a str>,
     pub display_records: bool,
     pub screen_dp: Option<Screen>,
@@ -177,6 +178,7 @@ pub fn run(
         .filter(|_| in_pack)
         .and_then(|(l, r, s)| Translations::for_locale(l, r, s));
     let Choice {
+        selector_theme,
         selector_states,
         display_records,
         screen_dp,
@@ -323,6 +325,32 @@ pub fn run(
                     .display_records(night, screen_dp)
                     .ok_or("invalid display resource records")?;
                 if let Some(states) = selector_states {
+                    let theme = if let Some(request) = selector_theme {
+                        let id = if request == "app" {
+                            let mut manifest = Vec::new();
+                            zip.by_name("AndroidManifest.xml")
+                                .map_err(|e| e.to_string())?
+                                .take(8_388_609)
+                                .read_to_end(&mut manifest)
+                                .map_err(|e| e.to_string())?;
+                            if manifest.len() > 8_388_608 {
+                                return Err("manifest exceeds 8 MiB".into());
+                            }
+                            crate::axml::parse_manifest(&manifest)?
+                                .application_theme
+                                .ok_or("missing application theme")?
+                        } else {
+                            u32::from_str_radix(request.strip_prefix("0x").unwrap_or(request), 16)
+                                .map_err(|_| "invalid style ID")?
+                        };
+                        let theme = defaults
+                            .theme(id, night, screen_dp.ok_or("missing screen")?)
+                            .ok_or("invalid application style chain")?;
+                        output["selector_theme"] = serde_json::json!(&theme);
+                        Some(theme)
+                    } else {
+                        None
+                    };
                     let mut active = Vec::new();
                     if states != "none" {
                         for raw in states.split(',') {
@@ -357,8 +385,11 @@ pub fn run(
                         let selector = Selector::parse(&xml)
                             .ok_or_else(|| format!("invalid color selector {path}"))?;
                         let index = selector.select(&active);
-                        let argb = index
-                            .and_then(|i| selector.argb(i, &defaults, night, screen_dp, |_| None));
+                        let argb = index.and_then(|i| {
+                            selector.argb(i, &defaults, night, screen_dp, |key| {
+                                theme.as_ref()?.resolve(key)
+                            })
+                        });
                         selectors.insert(record.data,serde_json::json!({"file":path,"items":selector.items,"selected":index,"argb":argb}));
                     }
                     output["color_selectors"] =
