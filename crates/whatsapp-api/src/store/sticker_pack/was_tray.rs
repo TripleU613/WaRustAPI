@@ -140,12 +140,13 @@ struct TrayClock<'a> {
 impl TrayClock<'_> {
     fn children(
         &mut self,
-        layers: &mut [Layer],
+        layers: &mut Vec<Layer>,
         frame: f32,
         raw: &Value,
         parent: Option<Basis>,
     ) -> Option<()> {
         super::was_remap::freeze(layers, frame, self.origin + self.span);
+        super::was_skew::expand(layers)?;
         let bases: Vec<_> = layers
             .iter()
             .map(|layer| parent.and_then(|p| p.resolve(layers, layer)))
@@ -248,6 +249,7 @@ fn render(json: &str) -> Option<Vec<u8>> {
     }
     validate_composition(&animation)?;
     select_frame(&mut animation, &value)?;
+    validate_composition(&animation)?;
     // Nj9.A0N initializes a fresh drawable before any playback. Infer the
     // initial visible frame from its composition in-point. ABT.A00 uses
     // independent scale factors, with a transparent background.
@@ -457,6 +459,44 @@ mod tests {
         root["layers"][0]["ks"]["s"] = serde_json::json!({"a":0,"k":[150,75]});
         root["layers"][1]["ks"]["r"] = serde_json::json!({"a":0,"k":45});
         assert!(animated == render(&root.to_string()).unwrap());
+    }
+
+    #[test]
+    fn skew_about_anchor_selects_the_correct_axis() {
+        for (axis, inside, outside) in [(0, (24, 42), (38, 42)), (90, (37, 46), (37, 22))] {
+            let mut root: Value = serde_json::from_str(VECTOR).unwrap();
+            let layer = &mut root["layers"][0];
+            layer["shapes"][0]["s"]["k"] = serde_json::json!([32, 32]);
+            layer["ks"] = serde_json::json!({"a":{"k":[64,32]},"p":{"k":[64,32]},"sk":{"k":45},"sa":{"k":axis}});
+            let pixels = image::load_from_memory(&render(&root.to_string()).unwrap())
+                .unwrap()
+                .to_rgba8();
+            assert_eq!(pixels.get_pixel(inside.0, inside.1)[3], 255);
+            assert_eq!(pixels.get_pixel(outside.0, outside.1)[3], 0);
+        }
+    }
+
+    #[test]
+    fn animated_skew_and_axis_preserve_parent_clip() {
+        let mut root = nested();
+        let layer = &mut root["layers"][0];
+        layer["w"] = 16.into();
+        layer["h"] = 16.into();
+        layer["ks"] = serde_json::json!({"p":{"k":[64,32]},"a":{"k":[8,8]},
+            "sk":{"a":1,"k":[{"t":2,"s":[0],"e":[90]},{"t":12}]},
+            "sa":{"a":1,"k":[{"t":2,"s":[-30],"e":[30]},{"t":12}]}});
+        let shape = &mut root["assets"][0]["layers"][0]["shapes"][0];
+        shape["p"]["k"] = serde_json::json!([8, 8]);
+        shape["s"]["k"] = serde_json::json!([80, 80]);
+        let pixels = image::load_from_memory(&render(&root.to_string()).unwrap())
+            .unwrap()
+            .to_rgba8();
+        // At frame 7 the horizontal shear doubles the canvas clip width.
+        assert_eq!(pixels.get_pixel(38, 38)[3], 255);
+        assert_eq!(pixels.get_pixel(42, 32)[3], 0);
+        assert_eq!(pixels.get_pixel(32, 42)[3], 0);
+        root["layers"][0]["ks"]["sk"] = serde_json::json!({"k":90});
+        assert!(render(&root.to_string()).is_none());
     }
 
     fn nested() -> Value {

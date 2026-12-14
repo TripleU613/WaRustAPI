@@ -881,7 +881,7 @@ At 0344 the helper chooses [Ak7.compare variant 28](apk/2.26.43.72-sticker-datab
 
 **Observed offline.** A 16 by 16 child rotated 45 degrees has canvas half-extents of about 11.31. The earlier local mask incorrectly removed thumbnail pixel (36,40) in the translated fixture. The corrected mask keeps that corner. A second fixture combines a null parent, nonuniform scale and two same-frame references with different bounds.
 
-**Unknown.** Unsupported keyframes retain the local rectangle approximation. Rasterlottie 0.3.0 does not apply layer skew in its transform decoder. Fractional edges, native antialiasing and Android pixel equivalence remain unverified.
+**Unknown.** Unsupported keyframes retain the local rectangle approximation. The layer skew adapter below supplies the missing transform. Fractional edges, native antialiasing and Android pixel equivalence remain unverified.
 
 ### Animated layer transforms
 
@@ -890,3 +890,11 @@ At 0344 the helper chooses [Ak7.compare variant 28](apk/2.26.43.72-sticker-datab
 **Inferred mapping.** Each thumbnail instance samples its local frame before computing parent bounds. The renderer and clip use the same sampled rotation and scale. Held, linear and cubic intervals reuse the scalar timeline logic. Identical controls repeated across axes express one curve. Distinct component curves and expression evaluation remain unverified.
 
 **Observed offline.** At frame seven halfway between frames two and twelve, parent rotation from zero to 90 degrees and child scale from (100,100) to (200,50) match a fixed 45 degree parent and (150,75) child. The earlier fixture returned no image.
+
+### Layer skew
+
+**Confirmed in Android 2.26.43.72.** [PS3.A00](apk/2.26.43.72-sticker-was-transform/matrixPS3A00.txt) reads skew at 00d2..00ee and takes its tangent in radians. It fills three matrices at 0104..0184. The middle one puts the tangent at index three. The outer two have opposite sine signs. At 0184..0196 it concatenates the product before applying scale. The absent axis gives cosine zero and sine one. An explicit axis uses sine and cosine at 020c..0254.
+
+**Inferred mapping.** Read the float addition at 0216 and 023a as 90 degrees minus the axis angle. For that angle θ, the product is R(θ) times a vertical shear times R(−θ). With zero axis, positive skew subtracts tan(skew) times y from x. Rust samples skew and axis at the selected composition frame, factors the shear into two rotations surrounding reciprocal scales and appends a temporary null parent. The original layer keeps its index, anchor, masks, opacity and scale. Both the renderer and canvas clip see the same transformed parent chain. The expanded graph must still pass the local layer and depth limits. A generated scale above one million percent leaves the original animation available.
+
+**Observed offline.** The renderer rejected the initial 45 degree skew fixture. The adapter renders it on both principal axes. An animated nested 16 by 16 clip at 45 degrees with zero axis has a 32 by 16 canvas box. Shape-group skew and Android edge pixels remain unverified.

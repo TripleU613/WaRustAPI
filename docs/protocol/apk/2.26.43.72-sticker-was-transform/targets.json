@@ -9,6 +9,7 @@
     "method_shorty": "L",
     "methods": 1,
     "rust_files": [
+      "crates/whatsapp-api/src/store/sticker_pack/was_skew.rs",
       "crates/whatsapp-api/src/store/sticker_pack/was_clip.rs",
       "crates/whatsapp-api/src/store/sticker_pack/was_remap.rs"
     ]

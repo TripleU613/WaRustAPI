@@ -6,7 +6,7 @@ This measures traceability. A link alone cannot establish implementation, test c
 
 | Directory | Linked | Files linked | Bundle | REA | Unlinked |
 |---|---|---:|---:|---:|---:|
-| **All** | `███████···` 76% | 288/375 | 280 | 17 | 87 |
+| **All** | `███████···` 76% | 289/376 | 281 | 17 | 87 |
 | binary | `████████··` 80% | 4/5 | 4 | 0 | 1 |
 | fingerprint | `··········` 0% | 0/1 | 0 | 0 | 1 |
 | fingerprint/qr | `··········` 0% | 0/2 | 0 | 0 | 2 |
@@ -37,7 +37,7 @@ This measures traceability. A link alone cannot establish implementation, test c
 | store/poll | `███████···` 76% | 10/13 | 10 | 0 | 3 |
 | store/poll/ballots | `████████··` 80% | 4/5 | 4 | 0 | 1 |
 | store/poll/proposals | `█████·····` 50% | 1/2 | 1 | 0 | 1 |
-| store/sticker_pack | `██████████` 100% | 18/18 | 18 | 0 | 0 |
+| store/sticker_pack | `██████████` 100% | 19/19 | 19 | 0 | 0 |
 | transport | `██████····` 67% | 53/79 | 50 | 10 | 26 |
 | transport/app_state_sync | `██········` 20% | 1/5 | 0 | 1 | 4 |
 | transport/clock | `██████████` 100% | 3/3 | 3 | 0 | 0 |

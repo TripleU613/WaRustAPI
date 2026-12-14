@@ -95,6 +95,8 @@ pub(super) fn freeze(layers: &mut [rasterlottie::Layer], frame: f32, end: f32) {
         };
         for (value, scale) in [
             (&mut transform.rotation, false),
+            (&mut transform.skew, false),
+            (&mut transform.skew_axis, false),
             (&mut transform.scale, true),
         ] {
             let Some(value) = value else { continue };
