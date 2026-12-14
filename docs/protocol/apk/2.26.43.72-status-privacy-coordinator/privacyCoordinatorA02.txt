@@ -1,0 +1,20 @@
+# APK-derived structural disassembly: Lcom/whatsapp/status/privacy/StatusAudienceValidationCoordinator;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A02(V) flags=0x11 registers=5
+  # full signature: Lcom/whatsapp/status/privacy/StatusAudienceValidationCoordinator;->A02()V
+  0000..0004 op=54 iget-object v1, v4, Lcom/whatsapp/status/privacy/StatusAudienceValidationCoordinator;->A02:LX/0Sp;
+  0004..0006 op=12 const/4 v0, #0x0
+  0006..000a op=38 if-eqz v1, +0x5
+  000a..0010 op=72 invoke-interface {v1, v0}, LX/0Sp;->AG3(Ljava/util/concurrent/CancellationException;)V
+  0010..0014 op=5b iput-object v0, v4, Lcom/whatsapp/status/privacy/StatusAudienceValidationCoordinator;->A02:LX/0Sp;
+  0014..0018 op=5b iput-object v0, v4, Lcom/whatsapp/status/privacy/StatusAudienceValidationCoordinator;->A01:LX/7y0;
+  0018..001c op=53 iget-wide v2, v4, Lcom/whatsapp/status/privacy/StatusAudienceValidationCoordinator;->A00:J
+  001c..0020 op=16 const-wide/16 v0, #0x1
+  0020..0022 op=bb add-long/2addr v2, v0
+  0022..0026 op=5a iput-wide v2, v4, Lcom/whatsapp/status/privacy/StatusAudienceValidationCoordinator;->A00:J
+  0026..0028 op=0e return-void
+  # exception table: 0 try range(s)
+.end method

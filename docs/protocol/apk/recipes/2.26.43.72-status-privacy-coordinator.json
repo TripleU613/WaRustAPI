@@ -1,0 +1,56 @@
+{
+  "apk_sha256": "887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e",
+  "include_exception_tables": true,
+  "include_register_flow": true,
+  "include_method_signatures": true,
+  "targets": {
+    "privacyCoordinatorA00": {
+      "class": "Lcom/whatsapp/status/privacy/StatusAudienceValidationCoordinator;",
+      "method": "A00",
+      "method_shorty": "L",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/status_privacy/coordinator.rs"
+      ]
+    },
+    "privacyCoordinatorA01": {
+      "class": "Lcom/whatsapp/status/privacy/StatusAudienceValidationCoordinator;",
+      "method": "A01",
+      "method_shorty": "LLLL",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/status_privacy/coordinator.rs"
+      ]
+    },
+    "privacyCoordinatorA02": {
+      "class": "Lcom/whatsapp/status/privacy/StatusAudienceValidationCoordinator;",
+      "method": "A02",
+      "method_shorty": "V",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/status_privacy/coordinator.rs"
+      ]
+    },
+    "privacy8iEinvokeSuspend": {
+      "class": "LX/8iE;",
+      "method": "invokeSuspend",
+      "method_shorty": "LL",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/status_privacy/coordinator.rs"
+      ]
+    },
+    "privacy2L9A02": {
+      "class": "LX/2L9;",
+      "method": "A02",
+      "method_shorty": "JL",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/status_privacy/coordinator.rs"
+      ]
+    },
+    "privacy0nDA01": {
+      "class": "LX/0nD;",
+      "method": "A01",
+      "method_shorty": "LLJ",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/status_privacy/coordinator.rs"
+      ]
+    }
+  }
+}

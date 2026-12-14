@@ -1997,3 +1997,36 @@ in the composer example to supply a resolved outcome. Use saved_guard for
 the restored projection. These independent previews assume the same model
 for both entry points. The live flags, scheduling and resulting audience
 are **unknown**. No jobs are launched.
+
+### Status audience coordinator
+
+**Confirmed, Android 2.26.43.72** ([coordinator](apk/2.26.43.72-status-privacy-coordinator/),
+[selection](apk/2.26.43.72-status-privacy-guard/),
+[posting](apk/2.26.43.72-status-privacy-composer/)).
+StatusAudienceValidationCoordinator.A02 cancels the previous job, clears
+the job and cached result and increments the generation. StatusEmptyAudienceGuard.A02
+calls it even for ineligible selections and increments again on launch.
+LX/8iE.invokeSuspend case 5 delays 500 ms before obtaining the deadline.
+Coordinator.A00 uses LX/7mX.A03 (8e64), returning null for zero and otherwise
+adding the value clamped to 1000–3000 ms to elapsedRealtime (LX/2L9.A02).
+A01 subtracts a fresh clock sample and floors the budget at zero.
+
+At 009e–00c6 the worker stores a non-null result only for the current
+generation at STARTED or higher. At 07ea–07fe only that generation clears
+the job. Guard.A03 at 0072–009c cancels pending work, advances the generation
+and takes the slot before later processing. Taking a result does not prove
+it will match the posted audience.
+
+**Offline projection.** With 878b,8ef4 enabled, add this cache.coordinator
+array to the privacy bindings. The second selection owns generation 4.
+The late completion for generation 2 leaves that job intact.
+
+    [{"event":"select","requested":true,"lifecycle":"started","model":"present"},
+     {"event":"begin","generation":2,"timeout_ms":1500,"now_ms":500,"check_ms":520},
+     {"event":"select","requested":true,"lifecycle":"resumed","model":"present"},
+     {"event":"finish","generation":2,"lifecycle":"started","has_result":true}]
+
+The preview starts at generation zero. Supply begin after the delay and finish
+with the observed nullable outcome. Use reset for coordinator A02 or take
+only for the enabled posting branch. The trace runs separately from saved
+mode projections. Actual scheduling, timeout races and result reuse are **unknown**.

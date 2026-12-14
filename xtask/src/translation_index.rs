@@ -98,6 +98,7 @@ struct FormatInput {
 #[derive(serde::Deserialize)]
 #[serde(deny_unknown_fields)]
 struct CachedPrivacy {
+    coordinator: Option<Vec<whatsapp_api::model::status_privacy::coordinator::Event>>,
     guard: Option<whatsapp_api::model::status_privacy::composer::Guard>,
     saved_guard: Option<whatsapp_api::model::status_privacy::composer::Guard>,
     composer: Option<whatsapp_api::model::status_privacy::composer::Composer>,
@@ -616,6 +617,15 @@ pub fn run(
                             let changed = values.record_mode(mode);
                             preview["record"] =
                                 serde_json::json!({"changed":changed,"values":values});
+                        }
+                        if let Some(events) = cache.coordinator {
+                            let mut state =
+                                whatsapp_api::model::status_privacy::coordinator::State::default();
+                            let steps = events
+                                .into_iter()
+                                .map(|event| state.apply(event, &flags))
+                                .collect::<Result<Vec<_>, _>>()?;
+                            preview["coordinator"] = serde_json::json!(steps);
                         }
                         output["privacy_rows"]["cache"] = preview;
                     }

@@ -2,6 +2,8 @@
 
 /// Offline status composer audience decisions.
 pub mod composer;
+/// Offline status audience job sequencing.
+pub mod coordinator;
 /// Local status distribution preference decoding and update previews.
 pub mod preferences;
 

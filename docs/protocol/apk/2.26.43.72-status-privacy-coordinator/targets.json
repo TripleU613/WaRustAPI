@@ -1,0 +1,80 @@
+{
+  "privacy0nDA01": {
+    "class": "LX/0nD;",
+    "file": "privacy0nDA01.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A01",
+    "method_shorty": "LLJ",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/status_privacy/coordinator.rs"
+    ]
+  },
+  "privacy2L9A02": {
+    "class": "LX/2L9;",
+    "file": "privacy2L9A02.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A02",
+    "method_shorty": "JL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/status_privacy/coordinator.rs"
+    ]
+  },
+  "privacy8iEinvokeSuspend": {
+    "class": "LX/8iE;",
+    "file": "privacy8iEinvokeSuspend.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "invokeSuspend",
+    "method_shorty": "LL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/status_privacy/coordinator.rs"
+    ]
+  },
+  "privacyCoordinatorA00": {
+    "class": "Lcom/whatsapp/status/privacy/StatusAudienceValidationCoordinator;",
+    "file": "privacyCoordinatorA00.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A00",
+    "method_shorty": "L",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/status_privacy/coordinator.rs"
+    ]
+  },
+  "privacyCoordinatorA01": {
+    "class": "Lcom/whatsapp/status/privacy/StatusAudienceValidationCoordinator;",
+    "file": "privacyCoordinatorA01.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A01",
+    "method_shorty": "LLLL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/status_privacy/coordinator.rs"
+    ]
+  },
+  "privacyCoordinatorA02": {
+    "class": "Lcom/whatsapp/status/privacy/StatusAudienceValidationCoordinator;",
+    "file": "privacyCoordinatorA02.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A02",
+    "method_shorty": "V",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/status_privacy/coordinator.rs"
+    ]
+  }
+}

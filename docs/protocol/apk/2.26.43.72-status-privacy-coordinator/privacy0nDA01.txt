@@ -1,0 +1,33 @@
+# APK-derived structural disassembly: LX/0nD;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A01(LLJ) flags=0x19 registers=6
+  # full signature: LX/0nD;->A01(LX/0cf;J)Ljava/lang/Object;
+  0000..0004 op=16 const-wide/16 v1, #0x0
+  0004..0008 op=31 cmp-long v0, v4, v1
+  0008..000c op=3d if-lez v0, +0x2c
+  000c..0010 op=62 sget-object v0, LX/0eh;->A02:Ljava/util/concurrent/atomic/AtomicIntegerFieldUpdater;
+  0010..0016 op=71 invoke-static {v3}, LX/0dE;->A02(LX/0cf;)LX/0cf;
+  0016..0018 op=0c move-result-object v1
+  0018..001a op=12 const/4 v0, #0x1
+  001a..001e op=22 new-instance v3, LX/0eh;
+  001e..0024 op=70 invoke-direct {v3, v0, v1}, LX/0eh;-><init>(ILX/0cf;)V
+  0024..002a op=6e invoke-virtual {v3}, LX/0eh;->A0H()V
+  002a..0034 op=18 const-wide v1, #0x7fffffffffffffff (9223372036854775807)
+  0034..0038 op=31 cmp-long v0, v4, v1
+  0038..003c op=3b if-gez v0, +0xb
+  003c..0040 op=54 iget-object v0, v3, LX/0eh;->A01:LX/01z;
+  0040..0046 op=71 invoke-static {v0}, LX/0nD;->A04(LX/01z;)LX/0T8;
+  0046..0048 op=0c move-result-object v0
+  0048..004e op=72 invoke-interface {v0, v3, v4, v5}, LX/0T8;->Cc6(LX/0ef;J)V
+  004e..0054 op=6e invoke-virtual {v3}, LX/0eh;->A0E()Ljava/lang/Object;
+  0054..0056 op=0c move-result-object v1
+  0056..005a op=62 sget-object v0, LX/0dd;->A02:LX/0dd;
+  005a..005e op=33 if-ne v1, v0, +0x3
+  005e..0060 op=11 return-object v1
+  0060..0064 op=62 sget-object v1, LX/05u;->A00:LX/05u;
+  0064..0066 op=11 return-object v1
+  # exception table: 0 try range(s)
+.end method

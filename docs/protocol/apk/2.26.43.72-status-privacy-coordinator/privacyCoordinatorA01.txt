@@ -1,0 +1,87 @@
+# APK-derived structural disassembly: Lcom/whatsapp/status/privacy/StatusAudienceValidationCoordinator;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A01(LLLL) flags=0x11 registers=13
+  # full signature: Lcom/whatsapp/status/privacy/StatusAudienceValidationCoordinator;->A01(Ljava/lang/Long;LX/0cf;Lkotlin/jvm/functions/Function1;)Ljava/lang/Object;
+  0000..0002 op=12 const/4 v3, #0x3
+  0002..0006 op=20 instance-of v0, v11, LX/ILB;
+  0006..000a op=38 if-eqz v0, +0xa
+  000a..000c op=07 move-object v0, v11
+  000c..0010 op=1f check-cast v0, LX/ILB;
+  0010..0014 op=52 iget v1, v0, LX/ILB;->$t:I
+  0014..0016 op=12 const/4 v0, #0x1
+  0016..001a op=32 if-eq v1, v3, +0x3
+  001a..001c op=12 const/4 v0, #0x0
+  001c..0020 op=38 if-eqz v0, +0x6e
+  0020..0022 op=07 move-object v6, v11
+  0022..0026 op=1f check-cast v6, LX/ILB;
+  0026..002a op=52 iget v2, v6, LX/ILB;->A00:I
+  002a..002e op=15 const/high16 v1, #0x80000000
+  002e..0032 op=95 and-int v0, v2, v1
+  0032..0036 op=38 if-eqz v0, +0x63
+  0036..0038 op=b1 sub-int/2addr v2, v1
+  0038..003c op=59 iput v2, v6, LX/ILB;->A00:I
+  003c..0040 op=54 iget-object v2, v6, LX/ILB;->A04:Ljava/lang/Object;
+  0040..0044 op=62 sget-object v8, LX/0dd;->A02:LX/0dd;
+  0044..0048 op=52 iget v1, v6, LX/ILB;->A00:I
+  0048..004a op=12 const/4 v5, #0x0
+  004a..004c op=12 const/4 v7, #0x2
+  004c..004e op=12 const/4 v0, #0x1
+  004e..0052 op=38 if-eqz v1, +0xf
+  0052..0056 op=32 if-eq v1, v0, +0x9
+  0056..005a op=32 if-eq v1, v7, +0x7
+  005a..0060 op=71 invoke-static {}, LX/000;->A03()Ljava/lang/IllegalStateException;
+  0060..0062 op=0c move-result-object v1
+  0062..0064 op=27 throw v1
+  0064..006a op=71 invoke-static {v2}, LX/0dg;->A01(Ljava/lang/Object;)V
+  006a..006c op=28 goto +0x4d
+  006c..0072 op=71 invoke-static {v2}, LX/0dg;->A01(Ljava/lang/Object;)V
+  0072..0076 op=39 if-nez v10, +0xf
+  0076..007a op=5b iput-object v5, v6, LX/ILB;->A02:Ljava/lang/Object;
+  007a..007e op=5b iput-object v5, v6, LX/ILB;->A03:Ljava/lang/Object;
+  007e..0082 op=59 iput v0, v6, LX/ILB;->A00:I
+  0082..0088 op=72 invoke-interface {v12, v6}, Lkotlin/jvm/functions/Function1;->invoke(Ljava/lang/Object;)Ljava/lang/Object;
+  0088..008a op=0c move-result-object v0
+  008a..008e op=33 if-ne v0, v8, +0x40
+  008e..0090 op=28 goto +0x3c
+  0090..0096 op=6e invoke-virtual {v10}, Ljava/lang/Number;->longValue()J
+  0096..0098 op=0b move-result-wide v1
+  0098..009c op=54 iget-object v0, v9, Lcom/whatsapp/status/privacy/StatusAudienceValidationCoordinator;->A07:LX/05a;
+  009c..00a2 op=71 invoke-static {v0}, LX/2L9;->A02(LX/05a;)J
+  00a2..00a4 op=0b move-result-wide v3
+  00a4..00a6 op=bc sub-long/2addr v1, v3
+  00a6..00aa op=16 const-wide/16 v3, #0x0
+  00aa..00ae op=31 cmp-long v0, v1, v3
+  00ae..00b2 op=3b if-gez v0, +0x4
+  00b2..00b6 op=16 const-wide/16 v1, #0x0
+  00b6..00ba op=13 const/16 v0, #0xa
+  00ba..00c0 op=71 invoke-static {v12, v5, v0}, LX/8hc;->A00(Ljava/lang/Object;LX/0cf;I)LX/8hc;
+  00c0..00c2 op=0c move-result-object v0
+  00c2..00c6 op=5b iput-object v5, v6, LX/ILB;->A02:Ljava/lang/Object;
+  00c6..00ca op=5b iput-object v5, v6, LX/ILB;->A03:Ljava/lang/Object;
+  00ca..00ce op=5a iput-wide v1, v6, LX/ILB;->A01:J
+  00ce..00d2 op=59 iput v7, v6, LX/ILB;->A00:I
+  00d2..00d8 op=71 invoke-static {v6, v0, v1, v2}, LX/0nA;->A01(LX/0cf;LX/0AW;J)Ljava/lang/Object;
+  00d8..00da op=0c move-result-object v0
+  00da..00de op=33 if-ne v0, v8, +0x18
+  00de..00e0 op=28 goto +0x15
+  00e0..00e2 op=0d move-exception v1
+  00e2..00e8 op=72 invoke-interface {v6}, LX/0cf;->getContext()LX/01z;
+  00e8..00ea op=0c move-result-object v0
+  00ea..00f0 op=71 invoke-static {v0}, LX/0dw;->A06(LX/01z;)Z
+  00f0..00f2 op=0a move-result v0
+  00f2..00f6 op=38 if-eqz v0, -0x48
+  00f6..00f8 op=11 return-object v5
+  00f8..00fc op=22 new-instance v6, LX/ILB;
+  00fc..0102 op=70 invoke-direct {v6, v9, v11, v3}, LX/ILB;-><init>(Ljava/lang/Object;LX/0cf;I)V
+  0102..0104 op=28 goto -0x63
+  0104..0106 op=11 return-object v2
+  0106..0108 op=11 return-object v8
+  0108..010a op=11 return-object v8
+  010a..010c op=11 return-object v0
+  # exception table: 2 try range(s)
+  # catch Ljava/util/concurrent/CancellationException; code_units 0032..0036 -> 0070
+  # catch Ljava/util/concurrent/CancellationException; code_units 003b..0070 -> 0070
+.end method
