@@ -1,0 +1,93 @@
+{
+  "privacy0bdA04": {
+    "class": "LX/0bd;",
+    "file": "privacy0bdA04.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A04",
+    "method_shorty": "I",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/status_privacy.rs"
+    ]
+  },
+  "privacy0bdA07": {
+    "class": "LX/0bd;",
+    "file": "privacy0bdA07.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A07",
+    "method_shorty": "L",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/status_privacy.rs"
+    ]
+  },
+  "privacy0bdA08": {
+    "class": "LX/0bd;",
+    "file": "privacy0bdA08.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A08",
+    "method_shorty": "L",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/status_privacy.rs"
+    ]
+  },
+  "privacy8DOInit": {
+    "class": "LX/8DO;",
+    "file": "privacy8DOInit.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "<init>",
+    "method_shorty": "VLLLLLLIIZZZZZZZ",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/status_privacy.rs"
+    ]
+  },
+  "privacy8ZaA01": {
+    "class": "LX/8Za;",
+    "file": "privacy8ZaA01.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A01",
+    "method_shorty": "LLI",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/status_privacy.rs"
+    ]
+  },
+  "privacy8bPrun": {
+    "class": "LX/8bP;",
+    "file": "privacy8bPrun.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "run",
+    "method_shorty": "V",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/status_privacy.rs"
+    ]
+  },
+  "privacy8bdrun": {
+    "class": "LX/8bd;",
+    "file": "privacy8bdrun.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "run",
+    "method_shorty": "V",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/status_privacy.rs"
+    ]
+  }
+}

@@ -508,6 +508,14 @@ pub enum SelectionStep {
     Restore,
     /// Cci selects A09 when present and sets A0J.
     Extra,
+    /// A0F with a null model reads the cached distribution and clears saved rows.
+    Load {
+        /// LX/0bd.A04 reads status_distribution with default zero.
+        #[serde(default)]
+        status_distribution: i32,
+        /// Optional later A0A result for the three-row layout only.
+        counts: Option<LoadedCounts>,
+    },
     /// A0F projects a fresh model onto the controls.
     Refresh {
         /// A07 set in iteration order.
@@ -576,7 +584,24 @@ pub fn selection_history(
                 SelectionStep::Clear => {}
                 SelectionStep::Restore => next.builtin = Some(main),
                 SelectionStep::Extra => next.extra_latched = true,
-                SelectionStep::Refresh { .. } if latch => next.extra_latched = true,
+                SelectionStep::Refresh { .. } | SelectionStep::Load { .. } if latch => {
+                    next.extra_latched = true
+                }
+                SelectionStep::Load {
+                    status_distribution,
+                    ..
+                } => {
+                    // LX/8Za.A0F 003a..00f6 bypasses the multiple-check
+                    // loop for null. 0162 and 0210 address A08 alone,
+                    // whereas 022a..0246 addresses both A08 and A0F.
+                    next.builtin = match *status_distribution {
+                        1 if !single => Some(A0S),
+                        2 if !single => Some(A0V),
+                        0..=3 => Some(main),
+                        _ if single && check => None,
+                        _ => Some(main),
+                    };
+                }
                 SelectionStep::Refresh { modes, selected } if check => {
                     // A0F 003e..00e6 checks A0F for any non-four mode, then
                     // walks all A08 entries even with an empty mode set.
@@ -868,5 +893,170 @@ mod refresh_tests {
         c.included = u32::MAX;
         assert_eq!(c.labels(&radio, &[1], false, get, qty), Err(0x7f1002d6));
         assert_eq!(c.labels(&radio, &[2], true, |_| None, qty), Err(0x7f1257b9));
+    }
+}
+
+/// Sizes eventually delivered by LX/8bd.run case 42 after a null-model load.
+#[derive(Debug, serde::Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct LoadedCounts {
+    /// LX/8DO.A04.size().
+    pub included: u32,
+    /// LX/8DO.A06.size().
+    pub excluded: u32,
+}
+
+/// Label timing during the initial dynamic load, independent of checkmarks.
+#[derive(Debug, PartialEq, Eq, serde::Serialize)]
+#[serde(tag = "timing", rename_all = "snake_case")]
+pub enum LoadLabels {
+    /// LX/8Za.A0E runs with zero sizes on the single row.
+    Immediate {
+        /// The main title, detail and icon.
+        labels: RefreshLabels,
+    },
+    /// LX/8Za.A07 schedules a separate A0A completion.
+    Deferred {
+        /// Absent until both sizes are supplied.
+        completion: Option<RefreshLabels>,
+    },
+}
+
+/// Project a null-model callback. Single-row layouts always use immediate
+/// zero counts. Other layouts can preview a later result using supplied sizes.
+pub fn load_labels(
+    flags: &[Flag],
+    status_distribution: i32,
+    counts: Option<&LoadedCounts>,
+    suffix: bool,
+    get: impl FnMut(u32) -> Option<String>,
+    quantity: impl FnMut(u32, i32) -> Option<String>,
+) -> Result<LoadLabels, u32> {
+    if flags.contains(&Flag::Single) {
+        // LX/8Za.A0F 0146..015e, 02b6: mode four becomes zero,
+        // all other modes reach A0E unchanged. No model sizes are read.
+        let zero = RefreshCounts {
+            included: 0,
+            excluded: 0,
+            fallback_mode: 0,
+        };
+        return Ok(LoadLabels::Immediate {
+            labels: zero.labels(
+                &[Flag::Single],
+                &[status_distribution],
+                suffix,
+                get,
+                quantity,
+            )?,
+        });
+    }
+    // A07 -> LX/8bP.run case 24 -> LX/8bd.run case 42 -> A0A.
+    // The deferred writer always addresses the pair, regardless of A0B.
+    let completion = counts
+        .map(|c| {
+            RefreshCounts {
+                included: c.included,
+                excluded: c.excluded,
+                fallback_mode: 0,
+            }
+            .labels(&[], &[], suffix, get, quantity)
+        })
+        .transpose()?;
+    Ok(LoadLabels::Deferred { completion })
+}
+
+#[cfg(test)]
+mod load_tests {
+    use super::*;
+    #[test]
+    fn null_model_checks_and_label_timing() {
+        for mode in [-1, 0, 1, 2, 3, 4, 5] {
+            let steps = [SelectionStep::Load {
+                status_distribution: mode,
+                counts: None,
+            }];
+            for mask in 0..4 {
+                let mut flags = Vec::new();
+                if mask & 1 != 0 {
+                    flags.push(Flag::Single);
+                }
+                if mask & 2 != 0 {
+                    flags.push(Flag::AlternateSingle);
+                }
+                let r = selection_history(&flags, &[1], false, &steps);
+                use CheckedControl::*;
+                let expected = match mask {
+                    0 | 2 => Some(match mode {
+                        1 => A0S,
+                        2 => A0V,
+                        _ => A0c,
+                    }),
+                    1 => Some(A08),
+                    _ => (0..=3).contains(&mode).then_some(A0F),
+                };
+                assert_eq!(r[0].builtin, expected);
+                assert!(r[0].saved.is_empty());
+                let labels = load_labels(
+                    &flags,
+                    mode,
+                    None,
+                    false,
+                    |_| Some("text".into()),
+                    |_, n| Some(n.to_string()),
+                )
+                .unwrap();
+                if mask & 1 == 0 {
+                    assert_eq!(labels, LoadLabels::Deferred { completion: None });
+                } else {
+                    let LoadLabels::Immediate {
+                        labels:
+                            RefreshLabels::Main {
+                                mode: m, detail, ..
+                            },
+                    } = labels
+                    else {
+                        panic!()
+                    };
+                    assert_eq!(m, if matches!(mode, 1 | 2) { mode } else { 0 });
+                    assert_eq!(detail, if m == 0 { "text" } else { "0" });
+                }
+            }
+        }
+    }
+    #[test]
+    fn deferred_pair_and_preserved_extra() {
+        let c = LoadedCounts {
+            included: 1,
+            excluded: 12,
+        };
+        let r = load_labels(
+            &[Flag::AlternateSingle],
+            4,
+            Some(&c),
+            true,
+            |_| Some("edit".into()),
+            |_, n| Some(n.to_string()),
+        )
+        .unwrap();
+        assert_eq!(
+            r,
+            LoadLabels::Deferred {
+                completion: Some(RefreshLabels::Pair {
+                    included: "1 • edit".into(),
+                    excluded: "12 • edit".into()
+                })
+            }
+        );
+        let r = selection_history(
+            &[Flag::Extra, Flag::ExtraEnabled, Flag::ModeFour],
+            &[],
+            true,
+            &[SelectionStep::Load {
+                status_distribution: 1,
+                counts: None,
+            }],
+        );
+        assert_eq!(r[0].builtin, Some(CheckedControl::A09));
+        assert!(r[0].extra_latched);
     }
 }

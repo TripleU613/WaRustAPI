@@ -1817,3 +1817,35 @@ res/f8z.xml, four density-specific WebP files and res/f07.xml respectively.
 optional single-row views absent from the fresh three-row layout. The
 preview reports no_views. **Unknown** runtime flag combinations, null
 model loading and actual rendering. Output describes writes per callback.
+
+### Privacy loading before a model arrives
+
+**Confirmed, Android 2.26.43.72.** For a null LX/8DO,
+[LX/8Za.A0F](apk/2.26.43.72-status-privacy-selection/privacy8ZaA0F.txt)
+0000 branches to 00e8. [LX/0bd.A04](apk/2.26.43.72-status-privacy-loading/privacy0bdA04.txt)
+reads status_distribution with default zero. A0F saves that mode in A00.
+In the dynamic path, 003a skips the multiple-selection loop. Modes 0–3
+reach 0216. With a single row, 022a–0246 checks A08 or A0F. Mode 4
+without a list targets A08 alone at 0210, and unknown modes do so at
+0162. A missing A08 therefore leaves the alternate control clear. A0J
+still takes precedence at 02bc. The single row reaches A0E with zero
+sizes at 0152–0156, mapping mode 4 to zero.
+
+**Confirmed.** The three-row path schedules a separate count update via
+[A07](apk/2.26.43.72-status-privacy-refresh/privacy8ZaA07.txt) at 0024.
+The [retained loading methods](apk/2.26.43.72-status-privacy-loading/targets.json)
+show LX/8bP.run case 24 (068e) calling LX/8Za.A01. LX/0bd.A07 and A08
+read the included and excluded lists. LX/8DO's constructor stores them
+as A04 and A06. LX/8bd.run case 42 (0e90) passes their sizes to A0A.
+The preview takes synthetic counts only and never reads preferences.
+
+**Observed offline.** With the earlier binding JSON and flags none, try
+`"steps":[{"action":"load","status_distribution":1,"counts":{"included":1,"excluded":12}}]`.
+The history shows a deferred pair. Omitting counts leaves completion null.
+Single layouts reject counts because the immediate writer uses zero.
+Four CLI configurations covered 32 loading states and four completion
+cases, including the missing preference default and invalid inputs.
+
+**Inferred and unknown.** A supplied completion describes the later
+label write, assuming unchanged controls. Actual callback timing,
+interleaving with a newer model and live rendering remain unverified.

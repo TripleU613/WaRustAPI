@@ -1,0 +1,58 @@
+# APK-derived structural disassembly: LX/8Za;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A01(LLI) flags=0x19 registers=17
+  # full signature: LX/8Za;->A01(LX/8Za;I)LX/8DO;
+  0000..0004 op=02 move/from16 v9, v16
+  0004..0008 op=54 iget-object v3, v15, LX/8Za;->A0Q:LX/0bd;
+  0008..000e op=6e invoke-virtual {v3}, LX/0bd;->A0H()Ljava/util/List;
+  000e..0010 op=0c move-result-object v6
+  0010..0016 op=71 invoke-static {v9}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+  0016..0018 op=0c move-result-object v2
+  0018..001a op=12 const/4 v0, #0x1
+  001a..001e op=23 new-array v1, v0, [Ljava/lang/Integer;
+  001e..0020 op=12 const/4 v0, #0x0
+  0020..0024 op=4d aput-object v2, v1, v0
+  0024..002a op=71 invoke-static {v1}, LX/06d;->A02([Ljava/lang/Object;)Ljava/util/LinkedHashSet;
+  002a..002c op=0c move-result-object v7
+  002c..0032 op=6e invoke-virtual {v3}, LX/0bd;->A07()Lcom/google/common/collect/ImmutableList;
+  0032..0034 op=0c move-result-object v4
+  0034..003a op=6e invoke-virtual {v3}, LX/0bd;->A08()Lcom/google/common/collect/ImmutableList;
+  003a..003c op=0c move-result-object v5
+  003c..003e op=12 const/4 v0, #0x4
+  003e..0042 op=32 if-eq v9, v0, +0x1f
+  0042..0048 op=71 invoke-static {v6}, LX/1Xl;->A19(Ljava/lang/Iterable;)Ljava/util/ArrayList;
+  0048..004a op=0c move-result-object v2
+  004a..0050 op=72 invoke-interface {v6}, Ljava/util/List;->iterator()Ljava/util/Iterator;
+  0050..0052 op=0c move-result-object v1
+  0052..0058 op=72 invoke-interface {v1}, Ljava/util/Iterator;->hasNext()Z
+  0058..005a op=0a move-result v0
+  005a..005e op=38 if-eqz v0, +0xa
+  005e..0064 op=71 invoke-static {v1}, LX/6of;->A0U(Ljava/util/Iterator;)LX/8DN;
+  0064..0066 op=0c move-result-object v0
+  0066..006c op=71 invoke-static {v0, v2}, LX/6ol;->A18(LX/8DN;Ljava/util/AbstractCollection;)V
+  006c..006e op=28 goto -0xd
+  006e..0070 op=07 move-object v6, v2
+  0070..0074 op=38 if-eqz v16, +0xa
+  0074..0076 op=12 const/4 v0, #0x2
+  0076..007a op=33 if-ne v9, v0, +0x3
+  007a..007c op=28 goto +0x5
+  007c..0082 op=6e invoke-virtual {v3}, LX/0bd;->A03()I
+  0082..0084 op=0a move-result v9
+  0084..0086 op=12 const/4 v2, #0x0
+  0086..0088 op=12 const/4 v8, #0x0
+  0088..008c op=22 new-instance v1, LX/8DO;
+  008c..008e op=01 move v11, v8
+  008e..0090 op=01 move v12, v8
+  0090..0092 op=01 move v13, v8
+  0092..0094 op=01 move v14, v8
+  0094..0096 op=01 move v15, v8
+  0096..009a op=02 move/from16 v16, v8
+  009a..009c op=07 move-object v3, v2
+  009c..009e op=01 move v10, v8
+  009e..00a4 op=76 invoke-direct/range {v1..v16}, LX/8DO;-><init>(LX/8D1;Ljava/util/LinkedHashSet;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/Set;IIZZZZZZZ)V
+  00a4..00a6 op=11 return-object v1
+  # exception table: 0 try range(s)
+.end method

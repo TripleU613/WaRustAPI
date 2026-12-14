@@ -497,6 +497,31 @@ pub fn run(
                             symbols,
                         )
                     };
+                    for (index, step) in data.steps.iter().enumerate() {
+                        use whatsapp_api::model::status_privacy::{
+                            Flag, SelectionStep, load_labels,
+                        };
+                        if let SelectionStep::Load {
+                            status_distribution,
+                            counts,
+                        } = step
+                        {
+                            if counts.is_some() && flags.contains(&Flag::Single) {
+                                return Err("load counts require a three-row layout".into());
+                            }
+                            let loading = load_labels(
+                                &flags,
+                                *status_distribution,
+                                counts.as_ref(),
+                                data.state.suffix,
+                                lookup,
+                                quantity,
+                            )
+                            .map_err(|key| format!("cannot bind loading resource {key:#010x}"))?;
+                            output["privacy_rows"]["history"][index]["loading"] =
+                                serde_json::json!(loading);
+                        }
+                    }
                     for (index, counts) in &data.refresh_counts {
                         use whatsapp_api::model::status_privacy::SelectionStep;
                         let Some(SelectionStep::Refresh { modes, .. }) = data.steps.get(*index)
