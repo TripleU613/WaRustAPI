@@ -25,6 +25,10 @@ pub(super) struct Holders {
 }
 
 impl Holders {
+    pub(super) fn release_cached(&mut self, accepted: bool) {
+        self.release = accepted.then_some(self.cached);
+    }
+
     pub(super) fn name(&self, handle: usize) -> Option<i32> {
         self.names.get(handle).copied()
     }

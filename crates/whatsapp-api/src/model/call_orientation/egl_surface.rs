@@ -17,6 +17,8 @@ pub enum Window {
 #[derive(Debug, Clone, Copy, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum Operation {
+    /// T13.release including the handler shutdown decision.
+    PortRelease(super::port_release::Shutdown),
     /// External texture ownership operations.
     Holder(super::holder::Action),
     /// Replace message 6 with two arguments and a sendMessage result.
@@ -51,6 +53,18 @@ pub enum Operation {
 #[derive(Debug, PartialEq, Eq, Serialize)]
 #[serde(rename_all = "snake_case")]
 pub enum Request {
+    /// Clear A0I.
+    ClearListeners,
+    /// Notify BtJ of disconnection.
+    Disconnect,
+    /// Cancel renderer handler callbacks and messages.
+    ClearMessages,
+    /// Replacement message 7 acceptance.
+    QueueRelease(bool),
+    /// Retained message 6 logged a failure.
+    PendingDiagnostic(i32),
+    /// True for quitSafely, false for quit.
+    Quit(bool),
     /// MPV.A00 and Klu.A1F parameters.
     GenerateTexture {
         /// GL texture target.
@@ -102,6 +116,8 @@ pub enum Request {
 #[derive(Debug, PartialEq, Eq, Serialize)]
 #[serde(rename_all = "snake_case")]
 pub enum ResultCode {
+    /// A retained frame needs a delivery snapshot before shutdown can be projected.
+    MissingDelivery,
     /// Holder ordinal or null.
     Holder(Option<usize>),
     /// Input referenced an unallocated object.
@@ -147,6 +163,8 @@ pub struct Step {
 
 #[derive(Default)]
 struct Handles {
+    safe: bool,
+    port_released: bool,
     textures: super::texture::Queue,
     counters: super::native_frame::Counters,
     gate: bool,
@@ -181,19 +199,61 @@ impl Handles {
         ResultCode::Ok
     }
 
+    fn shutdown(
+        &mut self,
+        input: super::port_release::Shutdown,
+        calls: &mut Vec<Request>,
+    ) -> ResultCode {
+        if self.safe
+            && !input.inline
+            && input.cleanup_posted
+            && self.textures.has_frame()
+            && input.pending.is_none()
+        {
+            return ResultCode::MissingDelivery;
+        }
+        self.port_released = true;
+        let mut result = ResultCode::Ok;
+        if input.prepare(self.safe, &mut self.textures, self.surface, calls) {
+            result = self.apply(Operation::Cleanup(input.detach[0], input.detach[1]), calls);
+        }
+        // T13.release 0082..0098 quits even when the callable post failed.
+        calls.push(Request::Quit(self.safe));
+        if !self.safe {
+            self.textures.release_cached(false);
+        }
+        result
+    }
+
     fn apply(&mut self, op: Operation, calls: &mut Vec<Request>) -> ResultCode {
         use ResultCode as R;
         match op {
+            Operation::PortRelease(input) => return self.shutdown(input, calls),
+            Operation::Holder(super::holder::Action::Create(..)) if self.port_released => {
+                return R::Holder(None);
+            }
+            Operation::Holder(super::holder::Action::Release(..)) if self.port_released => {
+                return R::Ok;
+            }
+            Operation::Texture(..) | Operation::Holder(super::holder::Action::Submit(..))
+                if self.port_released =>
+            {
+                return self.textures.submit([0, 0], false);
+            }
             Operation::Holder(action) => return self.textures.holder(action, calls),
             Operation::Texture(args, accepted) => return self.textures.submit(args, accepted),
             Operation::DeliverTexture(input) => {
                 return self.textures.deliver(input, self.surface, calls);
             }
             Operation::TextureStarted => self.textures.notify(&mut self.counters, calls),
-            Operation::Frame(frame) => {
+            Operation::Frame(mut frame) => {
+                frame.dispatch.port_released |= self.port_released;
+                frame.dispatch.posted &= !self.port_released;
                 return self.counters.render(frame, self.gate, self.surface, calls);
             }
-            Operation::ClearStarted(dispatch) => {
+            Operation::ClearStarted(mut dispatch) => {
+                dispatch.port_released |= self.port_released;
+                dispatch.posted &= !self.port_released;
                 return self.counters.clear(dispatch, self.gate, calls);
             }
             // MX4.A02 0000..0052 checks type, object, duplicate and validity in order.
@@ -251,9 +311,10 @@ impl Handles {
     }
 }
 
-pub(super) fn project(operations: &[Operation], gate: bool) -> Vec<Step> {
+pub(super) fn project(operations: &[Operation], gate: bool, safe: bool) -> Vec<Step> {
     let mut handles = Handles {
         gate,
+        safe,
         ..Handles::default()
     };
     operations
@@ -285,6 +346,7 @@ mod tests {
                 Cleanup(true, true),
                 Bind(true),
             ],
+            false,
             false,
         );
         assert!(steps[1].surface);

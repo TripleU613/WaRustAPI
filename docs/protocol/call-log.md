@@ -3030,3 +3030,22 @@ The captured holder supplies zero at delivery, giving -7. **Inferred**
 successful allocations receive consecutive ordinals starting at zero.
 Explicit dispatch order can exercise stale handles. **Unknown** native
 timing, GL exceptions and actual allocation outcomes.
+
+### Renderer shutdown
+
+**Confirmed** in [Android 2.26.43.72](apk/2.26.43.72-call-port-release/).
+T13.release marks A0O and clears listeners before invoking BtJ for an
+A08-connected port. False A0F cancels handler work. Both paths replace
+message 7 with the current cached holder, then call A03 with TC2 case 31
+for A05 cleanup. A03 runs inline or waits for a successfully posted callable.
+A0F selects quitSafely when true and quit otherwise, even on a refused post.
+
+Use this operation in a T13 EGL trace
+`{"port_release":{"connected":true,"holder_posted":true,"inline":false,"cleanup_posted":true,"detach":[true,true]}}`.
+**Inferred** accepted messages on the same renderer queue run in order.
+With peer_flag true provide pending Delivery for an outstanding texture
+before posted cleanup. Missing delivery leaves the trace unchanged.
+For inline cleanup or refused posting, explicitly dispatch remaining safe
+queue work. Immediate quit drops outstanding holder deletion. Port release
+is separate from successful EGL release. **Unknown** concurrent dispatch,
+driver exceptions and thread termination timing.

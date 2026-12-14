@@ -66,6 +66,20 @@ pub(super) struct Queue {
 }
 
 impl Queue {
+    pub(super) fn cancel_frame(&mut self) {
+        self.pending = None;
+        self.captured = None;
+    }
+    pub(super) fn has_frame(&self) -> bool {
+        self.pending.is_some()
+    }
+    pub(super) fn release_cached(&mut self, accepted: bool) {
+        self.holders.release_cached(accepted);
+    }
+    pub(super) fn drain_release(&mut self, calls: &mut Vec<Request>) {
+        self.holders.drain(calls);
+    }
+
     pub(super) fn holder(
         &mut self,
         action: super::holder::Action,

@@ -1,0 +1,54 @@
+{
+  "inventory.json": {
+    "bytes": 2741,
+    "sha256": "362fcbfe5a062331bf8c4ee4c0eb6b616ee57b7a34d020c1a8b631aa9740a13a"
+  },
+  "manifest.json": {
+    "bytes": 1000,
+    "sha256": "af9eafff8b7060c2d4513d4adb98ec0d35c98c8b86dcf2b4ab47a31ae8fd25ef"
+  },
+  "releaseRQQhandleMessage.txt": {
+    "bytes": 11530,
+    "sha256": "64ca5402be11d531e78b0fca6597ebb45726170e2fdeb2694339cde459a2b40e"
+  },
+  "releaseSeuA01.txt": {
+    "bytes": 1348,
+    "sha256": "c571f3b5cf549d9c4ce28cfd376e8b621c63fd16ff7b911b31eb5e47a3cc097b"
+  },
+  "releaseT13A00.txt": {
+    "bytes": 1526,
+    "sha256": "0d0a32e30d3567ed9275d2408138d8d6563002740161e90c39a2bdc0114af6d2"
+  },
+  "releaseT13A02.txt": {
+    "bytes": 1281,
+    "sha256": "9d47d1d986e38d3e5a15941e5bebde08bd0273636756948aee127f8e9ced0034"
+  },
+  "releaseT13A03.txt": {
+    "bytes": 2656,
+    "sha256": "f3c8113be1aab42c4ed14309abbaf7f4668c5498779318bd28a318a046f6c7a9"
+  },
+  "releaseT13A05.txt": {
+    "bytes": 1540,
+    "sha256": "a424743277776242a25afe124382b099a34e99316ac985ed4cc08490b7719903"
+  },
+  "releaseT13init.txt": {
+    "bytes": 3738,
+    "sha256": "791a69d270cb6f767fe374df30bc57d136bf3305551d2438d4724da653a3402b"
+  },
+  "releaseT13release.txt": {
+    "bytes": 2982,
+    "sha256": "47a133dd072d06ddd1077b16d5a4f2af2bee5a449a1e5cd0b5b3ea97c443e3e0"
+  },
+  "releaseTC2call.txt": {
+    "bytes": 26931,
+    "sha256": "21f9bb290b3cdb1c418a54f7a2420f854919e0aeb5ec42a37809de0166ad6986"
+  },
+  "targets.json": {
+    "bytes": 6362,
+    "sha256": "d85445b8637d65f90a15fae22341be7cd132605ca2ad98d5c2df31df0f5a9cda"
+  },
+  "tokens.json": {
+    "bytes": 23020,
+    "sha256": "eb23b56ce46354e68e6c09f38d69e568e8c3a7c012bc02450e15454531cb002a"
+  }
+}

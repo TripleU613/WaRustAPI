@@ -98,7 +98,7 @@ impl Factory {
             } else {
                 self.egl
                     .get(&index)
-                    .map(|inputs| inputs.with_constructor_flag(self.constructor_flag))
+                    .map(|inputs| inputs.with_port_flags(self.constructor_flag, peer_flag))
             },
             index,
             key,

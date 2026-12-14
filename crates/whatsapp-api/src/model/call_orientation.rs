@@ -24,6 +24,8 @@ pub mod order;
 pub mod pin;
 /// Picture-in-picture layout callbacks.
 pub mod pip;
+/// T13 port shutdown ordering.
+pub mod port_release;
 /// Call grid video port ownership.
 pub mod ports;
 /// Call tile publication and wave affordance.

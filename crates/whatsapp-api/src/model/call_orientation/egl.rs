@@ -76,6 +76,11 @@ impl Inputs {
 
     /// Supply T13.A0J to guard calls after port release.
     pub fn with_constructor_flag(&self, gate: bool) -> Trace {
+        self.with_port_flags(gate, false)
+    }
+
+    /// A0J gates post-release dispatch and A0F selects safe handler shutdown.
+    pub fn with_port_flags(&self, gate: bool, safe: bool) -> Trace {
         let mut calls = Vec::new();
         if !self.alive {
             return Trace {
@@ -110,7 +115,7 @@ impl Inputs {
             }
         }
         Trace {
-            steps: super::egl_surface::project(&self.operations, gate),
+            steps: super::egl_surface::project(&self.operations, gate, safe),
             calls,
             outcome: Outcome::Stored,
             diagnostic: None,
