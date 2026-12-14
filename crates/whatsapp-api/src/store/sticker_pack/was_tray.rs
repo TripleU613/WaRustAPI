@@ -4,9 +4,9 @@ use image::{
     ImageFormat, RgbaImage,
     imageops::{FilterType, resize},
 };
-use rasterlottie::{Animation, RenderConfig, Renderer};
+use rasterlottie::{Animation, Layer, RenderConfig, Renderer};
 use serde_json::Value;
-use std::io::Cursor;
+use std::{collections::HashMap, io::Cursor};
 
 impl PickerTray {
     /// Try rendering a trusted local WAS vector animation into a 64x64 PNG.
@@ -25,7 +25,7 @@ impl PickerTray {
 }
 
 // Local workload limits, independent of Android. Reject repeaters, external
-// resources and precompositions rather than expanding an unbounded graph.
+// resources and effects. Layer references are checked after typed parsing.
 fn bounded(value: &Value, depth: u8, remaining: &mut usize) -> bool {
     if depth == 0 || *remaining == 0 {
         return false;
@@ -34,7 +34,6 @@ fn bounded(value: &Value, depth: u8, remaining: &mut usize) -> bool {
     match value {
         Value::Object(obj) => {
             !matches!(obj.get("ty").and_then(Value::as_str), Some("rp" | "sr"))
-                && !obj.contains_key("refId")
                 && !obj.contains_key("ef")
                 && obj
                     .values()
@@ -46,6 +45,79 @@ fn bounded(value: &Value, depth: u8, remaining: &mut usize) -> bool {
         Value::Number(n) => n.as_f64().is_some_and(|v| v.abs() <= 1_000_000.0),
         _ => true,
     }
+}
+
+// Android 2.26.43.72 Nj9.A00 creates the root. NqO.<init> 0136..0150
+// resolves each precomposition through PRg.A0B, then 01bc..01d8 resolves
+// parent indices within the current composition, not across assets.
+fn validate_composition(animation: &Animation) -> Option<()> {
+    let mut assets = HashMap::new();
+    let mut total = animation.layers.len();
+    for asset in &animation.assets {
+        total = total.checked_add(asset.layers.len())?;
+        if asset.id.is_empty()
+            || asset.path.is_some()
+            || asset.base_path.is_some()
+            || asset.embedded.unwrap_or_default() != 0
+            || asset.layers.is_empty()
+            || asset.width.is_some_and(|w| w > 512)
+            || asset.height.is_some_and(|h| h > 512)
+            || assets
+                .insert(asset.id.as_str(), asset.layers.as_slice())
+                .is_some()
+        {
+            return None;
+        }
+    }
+    if total > 128 {
+        return None;
+    }
+    for layers in std::iter::once(animation.layers.as_slice()).chain(assets.values().copied()) {
+        let mut indices = HashMap::new();
+        for layer in layers {
+            match (layer.layer_type.0, layer.ref_id.as_deref()) {
+                (0, Some(id)) if assets.contains_key(id) => {}
+                (1 | 3 | 4, None) => {}
+                _ => return None,
+            }
+            if let Some(index) = layer.index
+                && indices.insert(index, layer.parent).is_some()
+            {
+                return None;
+            }
+        }
+        for layer in layers {
+            let mut parent = layer.parent;
+            for _ in 0..32 {
+                let Some(index) = parent else { break };
+                parent = *indices.get(&index)?;
+            }
+            if parent.is_some() {
+                return None;
+            }
+        }
+    }
+    // Charge repeated references each time. Never recurse past eight child
+    // levels, even for disconnected or cyclic graphs.
+    fn charge(
+        layers: &[Layer],
+        assets: &HashMap<&str, &[Layer]>,
+        depth: u8,
+        left: &mut usize,
+    ) -> Option<()> {
+        *left = left.checked_sub(layers.len())?;
+        for layer in layers {
+            if let Some(id) = layer.ref_id.as_deref() {
+                charge(assets.get(id)?, assets, depth.checked_sub(1)?, left)?;
+            }
+        }
+        Some(())
+    }
+    for layers in std::iter::once(animation.layers.as_slice()).chain(assets.values().copied()) {
+        let mut left = 128;
+        charge(layers, &assets, 8, &mut left)?;
+    }
+    Some(())
 }
 
 fn render(json: &str) -> Option<Vec<u8>> {
@@ -61,35 +133,13 @@ fn render(json: &str) -> Option<Vec<u8>> {
     if !(1..=512).contains(&animation.width)
         || !(1..=512).contains(&animation.height)
         || animation.layers.is_empty()
-        || animation.layers.len() > 128
-        || !animation.assets.is_empty()
+        || animation.assets.len() > 64
         || animation.frame_rate <= 0.0
         || animation.out_point <= animation.in_point
     {
         return None;
     }
-    // Reject ambiguous and cyclic parent chains before renderer preparation.
-    let mut indices = std::collections::HashMap::new();
-    for layer in &animation.layers {
-        if !matches!(layer.layer_type.0, 1 | 3 | 4) {
-            return None;
-        }
-        if let Some(index) = layer.index
-            && indices.insert(index, layer.parent).is_some()
-        {
-            return None;
-        }
-    }
-    for layer in &animation.layers {
-        let mut parent = layer.parent;
-        for _ in 0..32 {
-            let Some(index) = parent else { break };
-            parent = *indices.get(&index)?;
-        }
-        if parent.is_some() {
-            return None;
-        }
-    }
+    validate_composition(&animation)?;
     // Nj9.A0N initializes a fresh drawable before any playback. Infer the
     // initial visible frame from its composition in-point. ABT.A00 uses
     // independent scale factors, with a transparent background.
@@ -201,5 +251,88 @@ mod tests {
         assert!(
             matches!(snapshot.tray,PickerTray::Generated(png) if Some(&png)==render(VECTOR).as_ref())
         );
+    }
+
+    fn nested() -> Value {
+        let mut root: Value = serde_json::from_str(VECTOR).unwrap();
+        let shapes = root["layers"].take();
+        root["assets"] = serde_json::json!([{"id":"part","w":128,"h":64,"layers":shapes}]);
+        root["layers"] = serde_json::json!([{"ind":1,"ty":0,"refId":"part","w":128,"h":64,"ip":7,"op":30,"st":0,"sr":1,"ks":{"p":{"a":0,"k":[0,0]},"o":{"a":0,"k":100}}}]);
+        root
+    }
+
+    #[test]
+    fn nested_vector_uses_local_indices_and_shared_children() {
+        let mut root = nested();
+        let expected = render(VECTOR).unwrap();
+        assert_eq!(render(&root.to_string()).unwrap(), expected);
+        let mut second = root["layers"][0].clone();
+        second["ind"] = 2.into();
+        second["ks"]["p"]["k"] = serde_json::json!([56, 0]);
+        root["layers"].as_array_mut().unwrap().push(second);
+        let png = render(&root.to_string()).unwrap();
+        let image = image::load_from_memory_with_format(&png, ImageFormat::Png)
+            .unwrap()
+            .to_rgba8();
+        assert_eq!(image.get_pixel(60, 32).0, [255, 0, 0, 255]);
+        assert_eq!(image.get_pixel(24, 32).0, [255, 0, 0, 255]);
+        assert_eq!(image.get_pixel(4, 32).0[3], 0);
+    }
+
+    #[test]
+    fn reject_unresolved_cyclic_external_and_overexpanded_graphs() {
+        let mut root = nested();
+        root["assets"][0]["id"] = "other".into();
+        assert!(render(&root.to_string()).is_none());
+        let mut root = nested();
+        root["assets"][0]["p"] = "file.png".into();
+        assert!(render(&root.to_string()).is_none());
+        let mut root = nested();
+        root["assets"][0]["layers"] = root["layers"].clone();
+        assert!(render(&root.to_string()).is_none());
+        let mut root = nested();
+        root["assets"][0]["layers"][0]["parent"] = 2.into();
+        assert!(render(&root.to_string()).is_none());
+        let mut root = nested();
+        let duplicate = root["assets"][0].clone();
+        root["assets"].as_array_mut().unwrap().push(duplicate);
+        assert!(render(&root.to_string()).is_none());
+        let mut root = nested();
+        let layer = root["layers"][0].clone();
+        root["layers"] = Value::Array(
+            (0..65)
+                .map(|i| {
+                    let mut item = layer.clone();
+                    item["ind"] = i.into();
+                    item
+                })
+                .collect(),
+        );
+        assert!(render(&root.to_string()).is_none());
+    }
+    #[test]
+    fn composition_depth_and_start_offset() {
+        let mut root = nested();
+        root["layers"][0]["st"] = 7.into();
+        root["assets"][0]["layers"][0]["ip"] = 0.into();
+        root["assets"][0]["layers"][0]["op"] = 1.into();
+        assert_eq!(render(&root.to_string()).unwrap(), render(VECTOR).unwrap());
+        root["layers"][0]["st"] = 0.into();
+        let png = render(&root.to_string()).unwrap();
+        let frame = image::load_from_memory_with_format(&png, ImageFormat::Png)
+            .unwrap()
+            .to_rgba8();
+        assert!(frame.pixels().all(|p| p.0[3] == 0));
+        let mut root = nested();
+        for level in 2..=9 {
+            let id = format!("level-{level}");
+            let layers = root["layers"].clone();
+            root["assets"]
+                .as_array_mut()
+                .unwrap()
+                .push(serde_json::json!({"id":id,"layers":layers,"w":128,"h":64}));
+            root["layers"][0]["refId"] = id.into();
+            assert_eq!(render(&root.to_string()).is_some(), level <= 8);
+        }
     }
 }

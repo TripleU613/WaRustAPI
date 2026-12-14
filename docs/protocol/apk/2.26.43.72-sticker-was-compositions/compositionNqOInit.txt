@@ -1,0 +1,134 @@
+# APK-derived structural disassembly: LX/NqO;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method <init>(VLLLL) flags=0x10001 registers=15
+  # full signature: LX/NqO;-><init>(LX/PRg;LX/Nj9;LX/PPb;Ljava/util/List;)V
+  0000..0006 op=70 invoke-direct {v10, v12, v13}, LX/Q5a;-><init>(LX/Nj9;LX/PPb;)V
+  0006..000c op=71 invoke-static {}, LX/1Xl;->A18()Ljava/util/ArrayList;
+  000c..000e op=0c move-result-object v0
+  000e..0012 op=5b iput-object v0, v10, LX/NqO;->A05:Ljava/util/List;
+  0012..0016 op=22 new-instance v0, Landroid/graphics/RectF;
+  0016..001c op=70 invoke-direct {v0}, Landroid/graphics/RectF;-><init>()V
+  001c..0020 op=5b iput-object v0, v10, LX/NqO;->A06:Landroid/graphics/RectF;
+  0020..0024 op=22 new-instance v0, Landroid/graphics/RectF;
+  0024..002a op=70 invoke-direct {v0}, Landroid/graphics/RectF;-><init>()V
+  002a..002e op=5b iput-object v0, v10, LX/NqO;->A04:Landroid/graphics/RectF;
+  002e..0032 op=22 new-instance v0, Landroid/graphics/Paint;
+  0032..0038 op=70 invoke-direct {v0}, Landroid/graphics/Paint;-><init>()V
+  0038..003c op=5b iput-object v0, v10, LX/NqO;->A03:Landroid/graphics/Paint;
+  003c..003e op=12 const/4 v7, #0x1
+  003e..0042 op=5c iput-boolean v7, v10, LX/NqO;->A01:Z
+  0042..0046 op=54 iget-object v0, v13, LX/PPb;->A0A:LX/NqD;
+  0046..0048 op=12 const/4 v8, #0x0
+  0048..004c op=38 if-eqz v0, +0xa4
+  004c..0052 op=71 invoke-static {v0}, LX/Nq0;->A00(LX/Q5f;)LX/Nq7;
+  0052..0054 op=0c move-result-object v0
+  0054..0058 op=5b iput-object v0, v10, LX/NqO;->A02:LX/PjH;
+  0058..005e op=6e invoke-virtual {v10, v0}, LX/Q5a;->A0C(LX/PjH;)V
+  005e..0062 op=54 iget-object v0, v10, LX/NqO;->A02:LX/PjH;
+  0062..0068 op=6e invoke-virtual {v0, v10}, LX/PjH;->A09(LX/RBw;)V
+  0068..006c op=54 iget-object v0, v11, LX/PRg;->A07:Ljava/util/List;
+  006c..0072 op=72 invoke-interface {v0}, Ljava/util/List;->size()I
+  0072..0074 op=0a move-result v0
+  0074..0078 op=22 new-instance v3, LX/09z;
+  0078..007e op=70 invoke-direct {v3, v0}, LX/09z;-><init>(I)V
+  007e..0084 op=71 invoke-static {v7, v14}, LX/6of;->A00(ILjava/util/List;)I
+  0084..0086 op=0a move-result v6
+  0086..0088 op=07 move-object v5, v8
+  0088..008a op=12 const/4 v4, #0x0
+  008a..008e op=3a if-ltz v6, +0x87
+  008e..0094 op=72 invoke-interface {v14, v6}, Ljava/util/List;->get(I)Ljava/lang/Object;
+  0094..0096 op=0c move-result-object v9
+  0096..009a op=1f check-cast v9, LX/PPb;
+  009a..009e op=54 iget-object v0, v9, LX/PPb;->A0H:Ljava/lang/Integer;
+  009e..00a4 op=6e invoke-virtual {v0}, Ljava/lang/Number;->intValue()I
+  00a4..00a6 op=0a move-result v2
+  00a6..00ac op=2b packed-switch v2, payload@0x1e0, cases=[0:@0x136, 1:@0x11e, 2:@0x112, 3:@0x106, 4:@0x12a, 5:@0xfa], default@0xac
+  00ac..00b0 op=1a const-string v0, "Unknown layer type "
+  00b0..00b6 op=71 invoke-static {v0}, LX/2L6;->A1B(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  00b6..00b8 op=0c move-result-object v1
+  00b8..00be op=2b packed-switch v2, payload@0x200, cases=[1:@0xf4, 2:@0xee, 3:@0xe8, 4:@0xe2, 5:@0xdc, 6:@0xd6], default@0xbe
+  00be..00c2 op=1a const-string v0, "PRE_COMP"
+  00c2..00c8 op=71 invoke-static {v0, v1}, LX/1Xl;->A0z(Ljava/lang/String;Ljava/lang/StringBuilder;)Ljava/lang/String;
+  00c8..00ca op=0c move-result-object v0
+  00ca..00d0 op=71 invoke-static {v0}, LX/PSy;->A00(Ljava/lang/String;)V
+  00d0..00d4 op=d8 add-int/lit8 v6, v6, #0xff (-1)
+  00d4..00d6 op=28 goto -0x26
+  00d6..00da op=1a const-string v0, "UNKNOWN"
+  00da..00dc op=28 goto -0xc
+  00dc..00e0 op=1a const-string v0, "TEXT"
+  00e0..00e2 op=28 goto -0xf
+  00e2..00e6 op=1a const-string v0, "SHAPE"
+  00e6..00e8 op=28 goto -0x12
+  00e8..00ec op=1a const-string v0, "NULL"
+  00ec..00ee op=28 goto -0x15
+  00ee..00f2 op=1a const-string v0, "IMAGE"
+  00f2..00f4 op=28 goto -0x18
+  00f4..00f8 op=1a const-string v0, "SOLID"
+  00f8..00fa op=28 goto -0x1b
+  00fa..00fe op=22 new-instance v2, LX/NqP;
+  00fe..0104 op=70 invoke-direct {v2, v12, v9}, LX/NqP;-><init>(LX/Nj9;LX/PPb;)V
+  0104..0106 op=28 goto +0x26
+  0106..010a op=22 new-instance v2, LX/NqK;
+  010a..0110 op=70 invoke-direct {v2, v12, v9}, LX/Q5a;-><init>(LX/Nj9;LX/PPb;)V
+  0110..0112 op=28 goto +0x20
+  0112..0116 op=22 new-instance v2, LX/NqM;
+  0116..011c op=70 invoke-direct {v2, v12, v9}, LX/NqM;-><init>(LX/Nj9;LX/PPb;)V
+  011c..011e op=28 goto +0x1a
+  011e..0122 op=22 new-instance v2, LX/NqN;
+  0122..0128 op=70 invoke-direct {v2, v12, v9}, LX/NqN;-><init>(LX/Nj9;LX/PPb;)V
+  0128..012a op=28 goto +0x14
+  012a..012e op=22 new-instance v2, LX/NqL;
+  012e..0134 op=70 invoke-direct {v2, v11, v12, v10, v9}, LX/NqL;-><init>(LX/PRg;LX/Nj9;LX/NqO;LX/PPb;)V
+  0134..0136 op=28 goto +0xe
+  0136..013a op=54 iget-object v1, v9, LX/PPb;->A0K:Ljava/lang/String;
+  013a..013e op=54 iget-object v0, v11, LX/PRg;->A0B:Ljava/util/Map;
+  013e..0144 op=71 invoke-static {v1, v0}, LX/3q1;->A1B(Ljava/lang/Object;Ljava/util/Map;)Ljava/util/List;
+  0144..0146 op=0c move-result-object v0
+  0146..014a op=22 new-instance v2, LX/NqO;
+  014a..0150 op=70 invoke-direct {v2, v11, v12, v9, v0}, LX/NqO;-><init>(LX/PRg;LX/Nj9;LX/PPb;Ljava/util/List;)V
+  0150..0154 op=54 iget-object v0, v2, LX/Q5a;->A0L:LX/PPb;
+  0154..0158 op=53 iget-wide v0, v0, LX/PPb;->A07:J
+  0158..015e op=6e invoke-virtual {v3, v0, v1, v2}, LX/09z;->A0A(JLjava/lang/Object;)V
+  015e..0162 op=38 if-eqz v5, +0x6
+  0162..0166 op=5b iput-object v2, v5, LX/Q5a;->A04:LX/Q5a;
+  0166..0168 op=07 move-object v5, v8
+  0168..016a op=28 goto -0x4c
+  016a..016e op=54 iget-object v0, v10, LX/NqO;->A05:Ljava/util/List;
+  016e..0174 op=72 invoke-interface {v0, v4, v2}, Ljava/util/List;->add(ILjava/lang/Object;)V
+  0174..0178 op=54 iget-object v0, v9, LX/PPb;->A0I:Ljava/lang/Integer;
+  0178..017e op=6e invoke-virtual {v0}, Ljava/lang/Number;->intValue()I
+  017e..0180 op=0a move-result v1
+  0180..0184 op=32 if-eq v1, v7, +0x6
+  0184..0186 op=12 const/4 v0, #0x2
+  0186..018a op=32 if-eq v1, v0, +0x3
+  018a..018c op=28 goto -0x5d
+  018c..018e op=07 move-object v5, v2
+  018e..0190 op=28 goto -0x5f
+  0190..0194 op=5b iput-object v8, v10, LX/NqO;->A02:LX/PjH;
+  0194..0198 op=29 goto/16 -0x96
+  0198..019e op=6e invoke-virtual {v3}, LX/09z;->A00()I
+  019e..01a0 op=0a move-result v0
+  01a0..01a4 op=35 if-ge v4, v0, +0x1f
+  01a4..01aa op=6e invoke-virtual {v3, v4}, LX/09z;->A02(I)J
+  01aa..01ac op=0b move-result-wide v0
+  01ac..01b2 op=6e invoke-virtual {v3, v0, v1}, LX/09z;->A05(J)Ljava/lang/Object;
+  01b2..01b4 op=0c move-result-object v2
+  01b4..01b8 op=1f check-cast v2, LX/Q5a;
+  01b8..01bc op=38 if-eqz v2, +0x10
+  01bc..01c0 op=54 iget-object v0, v2, LX/Q5a;->A0L:LX/PPb;
+  01c0..01c4 op=53 iget-wide v0, v0, LX/PPb;->A08:J
+  01c4..01ca op=6e invoke-virtual {v3, v0, v1}, LX/09z;->A05(J)Ljava/lang/Object;
+  01ca..01cc op=0c move-result-object v0
+  01cc..01d0 op=1f check-cast v0, LX/Q5a;
+  01d0..01d4 op=38 if-eqz v0, +0x4
+  01d4..01d8 op=5b iput-object v0, v2, LX/Q5a;->A05:LX/Q5a;
+  01d8..01dc op=d8 add-int/lit8 v4, v4, #0x1
+  01dc..01de op=28 goto -0x22
+  01de..01e0 op=0e return-void
+  01e0..0200 op=00 packed-switch-payload size=6
+  0200..0220 op=00 packed-switch-payload size=6
+  # exception table: 0 try range(s)
+.end method

@@ -1,0 +1,59 @@
+# APK-derived structural disassembly: LX/Nj9;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A00(V) flags=0x2 registers=32
+  # full signature: LX/Nj9;->A00()V
+  0000..0004 op=08 move-object/from16 v2, v31
+  0004..0008 op=54 iget-object v4, v2, LX/Nj9;->A0H:LX/PRg;
+  0008..000c op=38 if-eqz v4, +0x57
+  000c..0010 op=62 sget-object v0, LX/PWA;->A00:LX/Pgr;
+  0010..0014 op=54 iget-object v3, v4, LX/PRg;->A04:Landroid/graphics/Rect;
+  0014..0018 op=62 sget-object v16, Ljava/util/Collections;->EMPTY_LIST:Ljava/util/List;
+  0018..001c op=62 sget-object v11, LX/02X;->A00:Ljava/lang/Integer;
+  001c..0020 op=22 new-instance v8, LX/Q5u;
+  0020..0026 op=70 invoke-direct {v8}, LX/Q5u;-><init>()V
+  0026..002c op=6e invoke-virtual {v3}, Landroid/graphics/Rect;->width()I
+  002c..002e op=0a move-result v0
+  002e..0030 op=82 int-to-float v1, v0
+  0030..0036 op=6e invoke-virtual {v3}, Landroid/graphics/Rect;->height()I
+  0036..0038 op=0a move-result v0
+  0038..003a op=82 int-to-float v0, v0
+  003a..003c op=12 const/4 v5, #0x0
+  003c..0040 op=1a const-string v14, "__container"
+  0040..0044 op=16 const-wide/16 v26, #0xffff (-1)
+  0044..0048 op=13 const/16 v23, #0x0
+  0048..004c op=13 const/16 v19, #0x0
+  004c..0050 op=22 new-instance v3, LX/PPb;
+  0050..0052 op=07 move-object v7, v5
+  0052..0054 op=07 move-object v9, v5
+  0054..0056 op=07 move-object v10, v5
+  0056..0058 op=07 move-object v13, v11
+  0058..005a op=07 move-object v15, v5
+  005a..005e op=08 move-object/from16 v18, v16
+  005e..0062 op=02 move/from16 v25, v23
+  0062..0066 op=02 move/from16 v30, v23
+  0066..0068 op=07 move-object v6, v5
+  0068..006a op=07 move-object v12, v11
+  006a..006e op=08 move-object/from16 v17, v16
+  006e..0072 op=02 move/from16 v20, v19
+  0072..0076 op=02 move/from16 v21, v1
+  0076..007a op=02 move/from16 v22, v0
+  007a..007e op=02 move/from16 v24, v23
+  007e..0082 op=05 move-wide/from16 v28, v26
+  0082..0088 op=76 invoke-direct/range {v3..v30}, LX/PPb;-><init>(LX/PRg;LX/NqD;LX/NqJ;LX/PGX;LX/Q5u;LX/P8r;LX/PHN;Ljava/lang/Integer;Ljava/lang/Integer;Ljava/lang/Integer;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/List;Ljava/util/List;FFFFIIIJJZ)V
+  0088..008c op=54 iget-object v0, v4, LX/PRg;->A07:Ljava/util/List;
+  008c..0090 op=22 new-instance v1, LX/NqO;
+  0090..0096 op=70 invoke-direct {v1, v4, v2, v3, v0}, LX/NqO;-><init>(LX/PRg;LX/Nj9;LX/PPb;Ljava/util/List;)V
+  0096..009a op=5b iput-object v1, v2, LX/Nj9;->A0M:LX/NqO;
+  009a..009e op=55 iget-boolean v0, v2, LX/Nj9;->A0Y:Z
+  009e..00a2 op=38 if-eqz v0, +0x6
+  00a2..00a4 op=12 const/4 v0, #0x1
+  00a4..00aa op=6e invoke-virtual {v1, v0}, LX/Q5a;->A0E(Z)V
+  00aa..00ae op=54 iget-object v1, v2, LX/Nj9;->A0M:LX/NqO;
+  00ae..00b2 op=55 iget-boolean v0, v2, LX/Nj9;->A0S:Z
+  00b2..00b6 op=5c iput-boolean v0, v1, LX/NqO;->A01:Z
+  00b6..00b8 op=0e return-void
+  # exception table: 0 try range(s)
+.end method
