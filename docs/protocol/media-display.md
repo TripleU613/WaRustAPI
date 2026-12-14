@@ -2305,6 +2305,29 @@ For a mode 1 unit selecting handle 9, an example units array is
 
 The check describes posting-time contacts. Checks stop on a match or a
 changed posting key. A miss can use fresh data as usual. saved_early uses
-saved_reuse independently. This preview assumes the job completed and
+saved_reuse independently. Without a transfer trace the preview assumes the job completed and
 the coordinator transferred its result. Scheduling and actual live contact
 state remain **unknown**.
+
+### Status audience transfer
+
+**Confirmed** in Android 2.26.43.72. StatusEmptyAudienceGuard.A02
+[resets before launch](apk/2.26.43.72-status-privacy-guard).
+[LX/8iE.invokeSuspend case 5](apk/2.26.43.72-status-privacy-coordinator)
+at 009e..00c6 only stores a non-null result for the current generation
+at lifecycle STARTED or higher. [Guard.A03](apk/2.26.43.72-status-privacy-composer)
+at 0072..009c invalidates the generation and clears the slot while taking
+it. Hence a second take cannot reuse a prior result.
+
+**Offline projection.** Supply transfer on early or saved_early. For example,
+a pending check cancelled at posting has this history
+
+    {"generation":2,"events":[
+      {"event":"select","requested":true,"model":"present","lifecycle":"started"},
+      {"event":"take"}]}
+
+With 878b and 8ef4 enabled this yields discarded and leaves fresh validation
+available. Each history starts empty and ends at the posting take. An
+unlaunched generation or another job occupying the final slot is an input
+error. A populated slot still requires the supplied rows to produce evidence
+and pass posting checks. Actual event timing remains **unknown**.

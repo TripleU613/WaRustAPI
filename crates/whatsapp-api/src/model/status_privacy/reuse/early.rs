@@ -1,5 +1,6 @@
 //! Android 2.26.43.72 LX/8ih.invokeSuspend case 13, after the early job starts.
 
+use super::super::coordinator::{Event, State};
 use super::{Contact, Evidence, Flag, Key, Probe, Witness, fresh::selected};
 
 /// One expanded audience with original row order and posting-time observations.
@@ -34,6 +35,43 @@ pub struct Early {
     pub rechecked: Option<Key>,
     /// Positional samples in expanded key order.
     pub units: Vec<Audience>,
+    /// Optional job history through the posting take.
+    pub transfer: Option<Transfer>,
+}
+
+/// Ownership of an early result at the posting boundary.
+#[derive(Debug, serde::Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Transfer {
+    /// Generation assigned at launch.
+    pub generation: i64,
+    /// Coordinator observations from the empty state through Guard.A03.
+    pub events: Vec<Event>,
+}
+
+impl Transfer {
+    fn delivered(mut self, flags: &[Flag]) -> Result<bool, &'static str> {
+        if !matches!(self.events.pop(), Some(Event::Take)) {
+            return Err("transfer must end with a posting take");
+        }
+        let mut state = State::default();
+        let mut launched = false;
+        for event in self.events {
+            let selecting = matches!(event, Event::Select { .. });
+            state.apply(event, flags)?;
+            launched |= selecting && state.pending && state.generation == self.generation;
+        }
+        if !launched {
+            return Err("transfer generation was never launched");
+        }
+        // Guard.A03 increments the generation while taking and clearing the slot.
+        let owner = state.generation;
+        let taken = state.apply(Event::Take, flags)?.took_result;
+        if taken && owner != self.generation {
+            return Err("posting took a different job's result");
+        }
+        Ok(taken)
+    }
 }
 
 /// Result of evidence production, independent of subsequent reuse.
@@ -48,14 +86,21 @@ pub enum Preparation {
     NoEvidence,
     /// The complete evidence is available to the posting probe.
     Prepared,
+    /// Posting found no retained result from this worker.
+    Discarded,
 }
 
 impl Early {
-    /// Derive a single slot for the supplied posting probe. Assumes the coordinator
-    /// retained and transferred the job result. No contact handles are emitted.
+    /// Derive a single slot for the supplied posting probe. Without a trace, assume
+    /// the result was transferred. No contact handles are emitted.
     pub fn attach(self, probe: &mut Probe, flags: &[Flag]) -> Result<Preparation, &'static str> {
         if probe.evidence.is_some() {
             return Err("early and explicit evidence cannot be combined");
+        }
+        if let Some(history) = self.transfer
+            && !history.delivered(flags)?
+        {
+            return Ok(Preparation::Discarded);
         }
         let key = self.initial;
         // LX/8ih 155c..1670 tests the flattened collection, then every mode and JID.
@@ -138,6 +183,32 @@ impl Early {
 mod tests {
     use super::*;
     use serde_json::json;
+    #[test]
+    fn only_the_final_take_can_supply_evidence() -> Result<(), Box<dyn std::error::Error>> {
+        let select =
+            json!({"event":"select","requested":true,"model":"present","lifecycle":"started"});
+        let begin = |generation| json!({"event":"begin","generation":generation,"timeout_ms":0,"now_ms":0,"check_ms":0});
+        let finish = |generation| json!({"event":"finish","generation":generation,"lifecycle":"started","has_result":true});
+        let take = json!({"event":"take"});
+        let run = |events| -> Result<_, Box<dyn std::error::Error>> {
+            let trace: Transfer = serde_json::from_value(json!({"generation":2,"events":events}))?;
+            Ok(trace.delivered(&[Flag::AudienceValidation, Flag::EarlyValidation]))
+        };
+        assert_eq!(run(json!([select, begin(2), finish(2), take]))?, Ok(true));
+        assert_eq!(
+            run(json!([select, begin(2), finish(2), take, take]))?,
+            Ok(false)
+        );
+        assert_eq!(
+            run(json!([select, begin(2), select, finish(2), take]))?,
+            Ok(false)
+        );
+        assert!(run(json!([select, begin(2), select, begin(4), finish(4), take]))?.is_err());
+        assert!(run(json!([select]))?.is_err());
+        assert!(run(json!([take]))?.is_err());
+        Ok(())
+    }
+
     #[test]
     fn first_hit_in_each_unit_is_required() -> Result<(), Box<dyn std::error::Error>> {
         let key = json!({"account":8,"blocked":[],"enabled":[],"selection":{"modes":[4,1],"allow":[9,7],"deny":[],"lists":[{"id":2,"selected":true,"members":[5]}]}});
