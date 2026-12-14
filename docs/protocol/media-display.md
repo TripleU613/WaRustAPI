@@ -1177,3 +1177,36 @@ he selected iw. All four differed from the compiled default.
 
 **Unknown.** Full Android locale ranking, device-specific configuration
 changes, span rendering and runtime quantity rules remain unverified.
+
+## Application integer counts
+
+**Confirmed by static inspection.** Android 2.26.43.72
+[0Fc.A0N](apk/2.26.43.72-translation-quantities/quantity0FcA0N.txt)
+passes a boxed Long into pack lookup at 0046–0082.
+[0Pq.A01](apk/2.26.43.72-voice-plural/plural0PqA01.txt)
+at 0196–01b6 passes the signed integer, its double conversion and zero
+fraction operands to the plural rule. Every i32 converts exactly.
+[1VS.A01](apk/2.26.43.72-voice-plural/plural1VSA01.txt)
+uses signed remainder. The Cornish branch at 024a–02e2 checks thousands
+and decimal suffixes up to a million. Breton checks a nonzero million
+multiple at 0550. The old 596 timer cutoff excluded both cases.
+
+**Observed offline.** A separate bytecode interpreter used all 814
+instruction rows of the retained method, with Java remainder signs.
+For switch IDs 0 through 35 concatenate the selected slot bytes for
+-1000 through 1000, then 1000k minus one, 1000k and 1000k plus one
+for k from -1100 through 1100, then i32 minimum and maximum. Rust
+matched all 309,816 bytes. The reference SHA-256 is
+`73e304d3c32bb1b6596d45b3e745afcb7cd027f4d2999a2112e34ef814c67c14`.
+The regression retains the FNV-1a fingerprint and the earlier timer vectors.
+
+Run `cargo run --locked -p xtask -- apk-translation-index WhatsApp.1.apk --decode-text --locale ru --id 0x7f100000 --count 1001`.
+The requested category was one. The 67 direct rows independently
+selected 57 other, nine one and one many. Arabic 103 on 0x7f100374
+selected few from a compiled table. The reported category precedes
+any fallback to the group's other form.
+
+**Inferred and unknown.** For compiled lookup the CLI applies the same
+category as the pack. Android Resources.getQuantityString has its own
+runtime rules. Device agreement, fractional quantities, counts outside
+i32 and final argument formatting are unverified.

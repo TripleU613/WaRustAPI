@@ -1,9 +1,18 @@
-//! Integer duration quantities from Android 2.26.43.72.
+//! Integer application and duration quantities from Android 2.26.43.72.
 use super::Quantity;
+
+/// Select the application pack slot for a signed integer and canonical locale.
+/// Unknown languages have no rule. Scripts do not displace the region.
+pub fn integer(language: &str, region: &str, count: i32) -> Option<Quantity> {
+    if language == "pt" && super::language::european_portuguese(region) {
+        return Some(select(31, count));
+    }
+    Some(rule(language)?(count))
+}
 
 /// Resolve a canonical language or region tag for [super::Locale::quantity].
 /// Use lowercase languages and uppercase regions. Unknown languages return None.
-/// The supported domain is 0..=596 (whole units from signed millisecond timers).
+/// Accepts signed 32-bit integer counts. Fraction operands are zero.
 pub fn rule(tag: &str) -> Option<fn(i32) -> Quantity> {
     let mut parts = tag.split(['-', '_']);
     let lang = parts.next()?;
@@ -70,11 +79,19 @@ pub fn rule(tag: &str) -> Option<fn(i32) -> Quantity> {
 }
 
 // 1VS.A01 with zero fraction operands. 0Pq.A01 maps returned masks to
-// pack indices. Outside the voice timer domain use the default pattern.
+// pack indices. 0Pq.A01 at 0196–01b6 passes signed long and double
+// operands unchanged. Java remainder keeps the dividend sign.
 fn select(id: u8, n: i32) -> Quantity {
     use Quantity::*;
-    if !(0..=596).contains(&n) {
-        return Other;
+    if n < 0 {
+        return match id {
+            3 => One,
+            4 if n % 10 == 0 => Zero,
+            15 | 17 | 18 | 22 if n % 10 == 0 => Many,
+            23 if n % 1_000_000 == 0 => Many,
+            25 if n % 100 == 0 => Few,
+            _ => Other,
+        };
     }
     let digit = n % 10;
     let pair = n % 100;
@@ -116,12 +133,23 @@ fn select(id: u8, n: i32) -> Quantity {
         23 if digit == 1 && !matches!(pair, 11 | 71 | 91) => One,
         23 if digit == 2 && !matches!(pair, 12 | 72 | 92) => Two,
         23 if matches!(digit, 3 | 4 | 9) && pair < 90 => Few,
+        // 1VS.A01 0550, Breton nonzero multiples of a million.
+        23 if n != 0 && n % 1_000_000 == 0 => Many,
         24 if matches!(n, 3..=6) => Few,
+        // 1VS.A01 0550, Breton nonzero multiples of a million.
+        23 if n != 0 && n % 1_000_000 == 0 => Many,
         24 if matches!(n, 7..=10) => Many,
         25 if digit == 1 => One,
         25 if digit == 2 => Two,
         25 if pair % 20 == 0 => Few,
         26..=28 if n == 0 => Zero,
+        // Cornish 024a–02e2 tests the low five and six decimal digits.
+        26 if n % 1000 == 0
+            && (matches!(n % 100_000, 1000..=20_000 | 40_000 | 60_000 | 80_000)
+                || n % 1_000_000 == 100_000) =>
+        {
+            Two
+        }
         26 => match pair % 20 {
             1 => Many,
             2 => Two,
@@ -187,6 +215,32 @@ mod tests {
             });
             assert_eq!(hash, expected, "{tag}");
         }
+    }
+    #[test]
+    fn signed_bytecode_fingerprint() {
+        // 1VS.A01, rules 0..35. Independent DEX interpreter, APK 2.26.43.72.
+        let mut hash = 0xcbf29ce484222325_u64;
+        for id in 0..36 {
+            let counts = (-1000..=1000)
+                .chain((-1100..=1100).flat_map(|n| [n * 1000 - 1, n * 1000, n * 1000 + 1]))
+                .chain([i32::MIN, i32::MAX]);
+            for n in counts {
+                hash = (hash ^ select(id, n) as u64).wrapping_mul(0x100000001b3);
+            }
+        }
+        assert_eq!(hash, 0x49c1a9c91bf08c4c);
+    }
+    #[test]
+    fn application_counts() {
+        use Quantity::*;
+        assert!(matches!(integer("kw", "", 100_000), Some(Two)));
+        assert!(matches!(integer("kw", "", 200_000), Some(Other)));
+        assert!(matches!(integer("br", "", 1_000_000), Some(Many)));
+        assert!(matches!(integer("ru", "", 1_001), Some(One)));
+        assert!(matches!(integer("pt", "AO", 0), Some(Other)));
+        assert!(matches!(integer("pt", "BR", 0), Some(One)));
+        assert!(matches!(integer("ar", "", 103), Some(Few)));
+        assert!(integer("und", "", 3).is_none());
     }
     #[test]
     fn region_and_language_choices() {

@@ -5,7 +5,7 @@ use std::{
     process::{Command, Stdio},
 };
 use whatsapp_api::model::voice_segments::duration::{
-    Quantity,
+    Quantity, plural,
     translations::{
         Translations,
         archive::{audit, inspect, unpack},
@@ -62,6 +62,20 @@ fn selection(tag: &str) -> Result<(&str, &str, &str), String> {
     Ok((lang, region, script))
 }
 
+pub struct Choice<'a> {
+    pub form: Option<&'a str>,
+    pub count: Option<i32>,
+}
+
+fn slot(q: Quantity) -> &'static str {
+    ["other", "zero", "one", "two", "few", "many"][q as usize]
+}
+
+fn automatic(tag: &str, count: i32) -> Result<Quantity, String> {
+    let (lang, region, _) = selection(tag)?;
+    plural::integer(lang, region, count).ok_or_else(|| format!("no integer plural rule for {tag}"))
+}
+
 pub fn run(
     path: &Path,
     id: &str,
@@ -69,7 +83,7 @@ pub fn run(
     decode_text: bool,
     locale: Option<&str>,
     night: bool,
-    form: Option<&str>,
+    choice: Choice<'_>,
 ) -> Result<(), String> {
     let id =
         u32::from_str_radix(id.strip_prefix("0x").unwrap_or(id), 16).map_err(|e| e.to_string())?;
@@ -83,7 +97,13 @@ pub fn run(
     let selected = parts
         .filter(|_| in_pack)
         .and_then(|(l, r, s)| Translations::for_locale(l, r, s));
-    let category = if id >> 16 == 0x7f10 {
+    let Choice { form, count } = choice;
+    let category = if let Some(n) = count {
+        if id >> 16 != 0x7f10 {
+            return Err("--count requires a plural ID".into());
+        }
+        Some(automatic(locale.ok_or("--count requires --locale")?, n)?)
+    } else if id >> 16 == 0x7f10 {
         Some(match form.unwrap_or("other") {
             "other" => Quantity::Other,
             "zero" => Quantity::Zero,
@@ -158,7 +178,14 @@ pub fn run(
             if decode_text {
                 row["pack_verified"] = pack.is_some().into();
 
-                let text = pack.as_ref().and_then(|p| r.lookup(p, id, category));
+                let direct = if let Some(n) = count {
+                    let q = automatic(&r.tag, n)?;
+                    row["category"] = slot(q).into();
+                    Some(q)
+                } else {
+                    category
+                };
+                let text = pack.as_ref().and_then(|p| r.lookup(p, id, direct));
                 if pack.is_some() && r.length.or(r.forms[0]).is_some() && text.is_none() {
                     return Err(format!("invalid translation in {name}"));
                 }
@@ -200,6 +227,10 @@ pub fn run(
             };
             output["selection"] = serde_json::json!({"locale":tag,"night":night,"asset":selected.as_ref().map(Translations::asset),"source":source,
             "qualifier":compiled.as_ref().filter(|_|translated.is_none()).map(|c|&c.qualifier),"text":translated.as_ref().or_else(||compiled.as_ref().map(|c|&c.text))});
+        }
+        if let Some((n, q)) = count.zip(category) {
+            output["count"] = n.into();
+            output["category"] = slot(q).into();
         }
         if let Some(form) = form {
             output["category"] = form.into();

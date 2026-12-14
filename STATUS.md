@@ -1,5 +1,7 @@
 **Animated WAS timing (2026-12-14, offline).** [Scalar keyframes](docs/protocol/sticker-packs.md#animated-time-remapping) support holds, linear segments, cubic easing and incoming control correction on backwards paths. Expressions and unsupported curves retain the host fallback.
 
+**Count-based template selection (2026-12-14, offline).** [Signed integer rules](docs/protocol/media-display.md#application-integer-counts) select a category per locale and support the full i32 range. All 309,816 bytecode comparisons matched. Decimal input remains open.
+
 **Compiled locale and night text (2026-12-14, offline).** [135 nondefault tables](docs/protocol/media-display.md#compiled-resource-qualifiers) add 50,481 strings and 340 plural groups. The CLI accepts compiled-only IDs, quantity categories and night mode. Selection order is inferred.
 
 **Compiled text fallback (2026-12-14, offline).** [Default resources](docs/protocol/media-display.md#compiled-text-fallback) supply 22,888 strings and 864 plural groups. The locale selector checks pack parents before the default table. Android configuration matching remains open.

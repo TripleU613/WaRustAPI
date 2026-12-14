@@ -84,6 +84,14 @@ enum Cmd {
         /// Select a plural category instead of the default other form.
         #[arg(long, requires = "decode_text", value_parser = ["other","zero","one","two","few","many"])]
         category: Option<String>,
+        /// Pick a plural template by signed integer without formatting its placeholders.
+        #[arg(
+            long,
+            requires = "locale",
+            conflicts_with = "category",
+            allow_negative_numbers = true
+        )]
+        count: Option<i32>,
         apk: PathBuf,
         #[arg(long, default_value = "0x7f125273")]
         id: String,
@@ -444,6 +452,7 @@ fn main() -> ExitCode {
             locale,
             night,
             category,
+            count,
         } => translation_index::run(
             &apk,
             &id,
@@ -451,7 +460,10 @@ fn main() -> ExitCode {
             decode_text,
             locale.as_deref(),
             night,
-            category.as_deref(),
+            translation_index::Choice {
+                form: category.as_deref(),
+                count,
+            },
         ),
         Cmd::ApkFileIndex { apk } => apk_files::export(&apk),
         Cmd::ApkFileDiff { old, new } => apk_files::compare(&old, &new),
