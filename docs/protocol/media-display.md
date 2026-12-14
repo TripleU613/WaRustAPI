@@ -2068,3 +2068,29 @@ The preview reports needs_validation without a match or supplied results,
 and needs_recheck when the second sample is missing after validation.
 These are local diagnostics. Contact lookups, key construction and live
 reuse remain **unknown**. Inputs are independent of the coordinator trace.
+
+### Status audience key construction
+
+**Confirmed, Android 2.26.43.72** ([key methods](apk/2.26.43.72-status-privacy-key/),
+[model](apk/2.26.43.72-status-privacy-composer/),
+[list lookup](apk/2.26.43.72-status-privacy-audience-check/)).
+LX/0y2.A0Z iterates A0G output in order. Per model LX/8DO.A01 takes the
+first iterated mode via LX/07Z.A0n, defaulting to 3. A0Z scans A05 for
+the first LX/8DN.A08 selected row and copies A02 independently of mode.
+A0M jumps to 0040 for mode 1 (A04 allow list), 003a for 2 (A06 deny list)
+and 0024 for 4 (LX/83B.A01 first selected list members, empty if absent).
+Other modes return the empty set. LX/07Z.A1S removes duplicate handles.
+A0Z reads LX/EMy.A00, A01 and A03 in LX/81b constructor order, mapping
+88d7 to blocklist PN lookup, 7da7 to allowlist fixes and 7d9c to LID/Orion inclusion.
+
+**Offline example.** Replace initial in the preceding reuse example with
+this equivalent snapshot. The duplicate member does not affect equality.
+
+    {"models":[{"modes":[4],"allow":[],"deny":[],
+      "lists":[{"id":9,"selected":true,"members":[1,2,1]}]}],
+     "account":8,"blocked":[5],"enabled":["7da7"]}
+
+Each key read may use either representation independently. Supply ordered
+models after A0G expansion and explicit switch values for that read.
+Expansion and sorting from a single raw multi-mode model, actual flag
+values and live contact resolution remain **unknown**.

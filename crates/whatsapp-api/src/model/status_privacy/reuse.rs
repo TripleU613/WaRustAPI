@@ -1,6 +1,8 @@
 //! Android 2.26.43.72 LX/8iv.invokeSuspend case 33, after the posting guard.
 //! Numeric handles represent equality classes only. No account data is read.
 
+/// Key construction from ordered, expanded audience models.
+pub mod key;
 use super::{
     Flag,
     composer::{Callback, Composer, Validation},
@@ -22,6 +24,7 @@ pub struct Unit {
 /// LX/81b.equals compares the list in order and blocked contacts as a set.
 #[derive(Debug, PartialEq, Eq, serde::Deserialize)]
 #[serde(deny_unknown_fields)]
+#[serde(from = "key::Input")]
 pub struct Key {
     /// Ordered audience units.
     pub audiences: Vec<Unit>,
