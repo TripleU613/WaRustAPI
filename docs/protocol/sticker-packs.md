@@ -846,3 +846,13 @@ At 0344 the helper chooses [Ak7.compare variant 28](apk/2.26.43.72-sticker-datab
 **Inferred mapping.** The Rust renderer resolves local vector precompositions by refId. Each occurrence can supply a distinct transform. Parent IDs must resolve in the same list. Local limits allow 64 assets, eight nested references and 128 stored or expanded layers. Reusing an asset consumes expansion budget for each occurrence. Duplicate asset IDs, cycles, unresolved parents, image resources and excessive expansion preserve the input animation for host rendering.
 
 **Unknown.** Native clipping, timing remaps, stretch behavior and Android raster equivalence remain unverified.
+
+### Nested frame selection
+
+**Confirmed in Android 2.26.43.72.** [PWA keys](apk/2.26.43.72-sticker-was-timing/timingPWAclinit.txt) 14 and 15 select sr and st. [PWA.A00](apk/2.26.43.72-sticker-was-timing/timingPWAA00.txt) at 07b6 and 07c2 places the floats in v45 and v46. The range call begins at v29. [PPb constructor](apk/2.26.43.72-sticker-was-timing/timingPPbinit.txt) stores them in A03 and A02 respectively. [P7f keys](apk/2.26.43.72-sticker-was-clock/clockclinit.txt) 2 through 4 select ip, op and fr. [PpQ.A03](apk/2.26.43.72-sticker-was-clock/clockA03.txt) subtracts 0.01 from op at 056a..0572 before storing PRg.A00.
+
+[NqO.A0A](apk/2.26.43.72-sticker-was-timing/timingNqOA0A.txt) subtracts the start offset divided by composition duration at 0068..006a, then divides progress by nonzero stretch unless the name is __container. A time remap replaces the start adjustment with seconds times frame rate, minus the in-point, divided by duration plus 0.01. The retained numeric opcodes c6, c7 and c9 are Dalvik float add, subtract and divide in two-address form.
+
+**Inferred mapping.** For an ordinary layer, the selected child frame is ip + (parent frame − ip − st) / sr. The renderer specializes each local asset at its selected frame before drawing a single tray thumbnail. Repeated references at the same time share a copy. Other times have independent instances. Constant remaps use the shortened duration above. Expressions and animated remaps defer to the host.
+
+**Observed offline.** With ip 7, st 4 and sr 2, a child visible only on [5, 6) previously produced a transparent center. The regression now produces the expected opaque red center. Native pixel output and fractional boundary rounding remain unknown.

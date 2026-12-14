@@ -120,6 +120,93 @@ fn validate_composition(animation: &Animation) -> Option<()> {
     Some(())
 }
 
+// NqO.A0A 0052..0094 subtracts the offset from normalized progress
+// BEFORE dividing by stretch. rasterlottie 0.3 instead computes frame/sr-st.
+// For this single thumbnail, specialize each child to the selected instant.
+// Two references to the same asset can require different child times.
+struct TrayClock<'a> {
+    origin: f32,
+    rate: f32,
+    span: f32,
+    source: HashMap<&'a str, &'a rasterlottie::Asset>,
+    output: Vec<rasterlottie::Asset>,
+    instances: HashMap<(&'a str, u32), String>,
+}
+impl TrayClock<'_> {
+    fn children(&mut self, layers: &mut [Layer], frame: f32) -> Option<()> {
+        for layer in layers {
+            let Some(reference) = layer.ref_id.as_deref() else {
+                continue;
+            };
+            let asset = *self.source.get(reference)?;
+            let stretch = if layer.stretch == 0.0 || layer.name == "__container" {
+                1.0
+            } else {
+                layer.stretch
+            };
+            let offset = if let Some(remap) = layer.time_remap.take() {
+                // 0012..0048 uses seconds and skips st. 0x3c23d70a is
+                // 0.01f, compensating for Android's shortened out-point.
+                if remap.expression.is_some() || remap.animated == Some(1) {
+                    return None;
+                }
+                let key = remap.keyframes?;
+                let seconds = key
+                    .as_f64()
+                    .or_else(|| key.as_array().filter(|v| v.len() == 1)?.first()?.as_f64())?
+                    as f32;
+                (seconds * self.rate - self.origin) / (self.span + 0.01) * self.span
+            } else {
+                frame - self.origin - layer.start_time
+            };
+            let child = self.origin + offset / stretch;
+            if !child.is_finite() || child.abs() > 1_000_000.0 {
+                return None;
+            }
+            layer.stretch = 1.0;
+            layer.start_time = frame - child;
+            // Use the frame that survives f32 subtraction in the backend.
+            let actual = frame - layer.start_time;
+            let key = (asset.id.as_str(), actual.to_bits());
+            let id = if let Some(id) = self.instances.get(&key) {
+                id.clone()
+            } else {
+                let mut instance = asset.clone();
+                self.children(&mut instance.layers, actual)?;
+                let id = format!("tray-{}", self.output.len());
+                instance.id.clone_from(&id);
+                self.output.push(instance);
+                self.instances.insert(key, id.clone());
+                id
+            };
+            layer.ref_id = Some(id);
+        }
+        Some(())
+    }
+}
+
+// Call only after validating depth, cycles and total expanded layer count.
+fn select_frame(animation: &mut Animation) -> Option<()> {
+    let mut clock = TrayClock {
+        origin: animation.in_point,
+        rate: animation.frame_rate,
+        span: (animation.out_point - 0.01) - animation.in_point,
+        source: animation
+            .assets
+            .iter()
+            .map(|a| (a.id.as_str(), a))
+            .collect(),
+        output: Vec::new(),
+        instances: HashMap::new(),
+    };
+    if clock.span <= 0.0 {
+        return None;
+    }
+    clock.children(&mut animation.layers, animation.in_point)?;
+    animation.assets = clock.output;
+    Some(())
+}
+
 fn render(json: &str) -> Option<Vec<u8>> {
     if json.len() > 512 * 1024 {
         return None;
@@ -129,7 +216,7 @@ fn render(json: &str) -> Option<Vec<u8>> {
     if !bounded(&value, 32, &mut budget) {
         return None;
     }
-    let animation: Animation = serde_json::from_value(value).ok()?;
+    let mut animation: Animation = serde_json::from_value(value).ok()?;
     if !(1..=512).contains(&animation.width)
         || !(1..=512).contains(&animation.height)
         || animation.layers.is_empty()
@@ -140,6 +227,7 @@ fn render(json: &str) -> Option<Vec<u8>> {
         return None;
     }
     validate_composition(&animation)?;
+    select_frame(&mut animation)?;
     // Nj9.A0N initializes a fresh drawable before any playback. Infer the
     // initial visible frame from its composition in-point. ABT.A00 uses
     // independent scale factors, with a transparent background.
@@ -334,5 +422,50 @@ mod tests {
             root["layers"][0]["refId"] = id.into();
             assert_eq!(render(&root.to_string()).is_some(), level <= 8);
         }
+    }
+    #[test]
+    fn stretch_applies_after_offset_at_composition_origin() {
+        let mut root = nested();
+        root["layers"][0]["st"] = 4.into();
+        root["layers"][0]["sr"] = 2.into();
+        // At the root in-point of 7, the child sees 7 + (7 - 7 - 4)/2 = 5.
+        root["assets"][0]["layers"][0]["ip"] = 5.into();
+        root["assets"][0]["layers"][0]["op"] = 6.into();
+        let png = render(&root.to_string()).unwrap();
+        let image = image::load_from_memory_with_format(&png, ImageFormat::Png)
+            .unwrap()
+            .to_rgba8();
+        assert_eq!(image.get_pixel(32, 32).0, [255, 0, 0, 255]);
+    }
+    #[test]
+    fn reverse_zero_container_and_shared_child_timing() {
+        for (stretch, name, expected) in [(-2, "layer", 9), (0, "layer", 3), (2, "__container", 3)]
+        {
+            let mut root = nested();
+            root["layers"][0]["nm"] = name.into();
+            root["layers"][0]["sr"] = stretch.into();
+            root["layers"][0]["st"] = 4.into();
+            root["assets"][0]["layers"][0]["ip"] = expected.into();
+            root["assets"][0]["layers"][0]["op"] = (expected + 1).into();
+            assert_eq!(render(&root.to_string()).unwrap(), render(VECTOR).unwrap());
+        }
+        let mut root = nested();
+        let mut later = root["layers"][0].clone();
+        later["ind"] = 2.into();
+        later["st"] = 4.into();
+        later["ks"]["p"]["k"] = serde_json::json!([56, 0]);
+        root["layers"].as_array_mut().unwrap().push(later);
+        assert_eq!(render(&root.to_string()).unwrap(), render(VECTOR).unwrap());
+    }
+
+    #[test]
+    fn constant_remap_ignores_start_and_applies_stretch() {
+        let mut root = nested();
+        root["layers"][0]["tm"] = serde_json::json!({"a":0,"k":0.5});
+        root["layers"][0]["st"] = 99.into();
+        root["layers"][0]["sr"] = 2.into();
+        root["assets"][0]["layers"][0]["ip"] = 10.into();
+        root["assets"][0]["layers"][0]["op"] = 11.into();
+        assert_eq!(render(&root.to_string()).unwrap(), render(VECTOR).unwrap());
     }
 }

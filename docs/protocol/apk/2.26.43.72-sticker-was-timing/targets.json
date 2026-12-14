@@ -1,0 +1,54 @@
+{
+  "timingNqOA0A": {
+    "class": "LX/NqO;",
+    "file": "timingNqOA0A.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0A",
+    "method_shorty": "VF",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/store/sticker_pack/was_tray.rs"
+    ]
+  },
+  "timingPPbinit": {
+    "class": "LX/PPb;",
+    "file": "timingPPbinit.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "<init>",
+    "method_shorty": "VLLLLLLLLLLLLLLLFFFFIIIJJZ",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/store/sticker_pack/was_tray.rs"
+    ]
+  },
+  "timingPWAA00": {
+    "class": "LX/PWA;",
+    "file": "timingPWAA00.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A00",
+    "method_shorty": "LLL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/store/sticker_pack/was_tray.rs"
+    ]
+  },
+  "timingPWAclinit": {
+    "class": "LX/PWA;",
+    "file": "timingPWAclinit.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "<clinit>",
+    "method_shorty": "V",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/store/sticker_pack/was_tray.rs"
+    ]
+  }
+}

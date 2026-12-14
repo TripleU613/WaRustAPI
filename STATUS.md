@@ -1,3 +1,5 @@
+**WAS composition timing (2026-12-14, offline).** [Tray frame selection](docs/protocol/sticker-packs.md#nested-frame-selection) applies start before stretch and distinguishes shared child times. Animated time remapping remains with the host.
+
 **Nested WAS trays (2026-12-14, offline).** [Child compositions](docs/protocol/sticker-packs.md#nested-vector-compositions) support repeated local vector assets with independent transforms. Android timing and clipping remain unverified.
 
 **WAS sticker tray rendering (2026-12-14, offline).** [Local vector thumbnails](docs/protocol/sticker-packs.md#was-vector-trays) can render supported compositions to PNG with sticker-render. Native pixel comparison remains open.

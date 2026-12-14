@@ -1,0 +1,101 @@
+# APK-derived structural disassembly: LX/PWA;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method <clinit>(V) flags=0x10009 registers=8
+  # full signature: LX/PWA;-><clinit>()V
+  0000..0004 op=13 const/16 v0, #0x19
+  0004..0008 op=23 new-array v6, v0, [Ljava/lang/String;
+  0008..000a op=12 const/4 v7, #0x0
+  000a..000e op=1a const-string v5, "nm"
+  000e..0012 op=4d aput-object v5, v6, v7
+  0012..0014 op=12 const/4 v4, #0x1
+  0014..0018 op=1a const-string v0, "ind"
+  0018..001c op=4d aput-object v0, v6, v4
+  001c..001e op=12 const/4 v3, #0x2
+  001e..0022 op=1a const-string v0, "refId"
+  0022..0026 op=4d aput-object v0, v6, v3
+  0026..0028 op=12 const/4 v0, #0x3
+  0028..002c op=1a const-string v2, "ty"
+  002c..0030 op=4d aput-object v2, v6, v0
+  0030..0034 op=1a const-string v1, "parent"
+  0034..0036 op=12 const/4 v0, #0x4
+  0036..003a op=4d aput-object v1, v6, v0
+  003a..003e op=1a const-string v1, "sw"
+  003e..0040 op=12 const/4 v0, #0x5
+  0040..0044 op=4d aput-object v1, v6, v0
+  0044..0048 op=1a const-string v1, "sh"
+  0048..004a op=12 const/4 v0, #0x6
+  004a..004e op=4d aput-object v1, v6, v0
+  004e..0052 op=1a const-string v1, "sc"
+  0052..0054 op=12 const/4 v0, #0x7
+  0054..0058 op=4d aput-object v1, v6, v0
+  0058..005c op=1a const-string v1, "ks"
+  005c..0060 op=13 const/16 v0, #0x8
+  0060..0064 op=4d aput-object v1, v6, v0
+  0064..0068 op=1a const-string v1, "tt"
+  0068..006c op=13 const/16 v0, #0x9
+  006c..0070 op=4d aput-object v1, v6, v0
+  0070..0074 op=1a const-string v1, "masksProperties"
+  0074..0078 op=13 const/16 v0, #0xa
+  0078..007c op=4d aput-object v1, v6, v0
+  007c..0080 op=1a const-string v1, "shapes"
+  0080..0084 op=13 const/16 v0, #0xb
+  0084..0088 op=4d aput-object v1, v6, v0
+  0088..008c op=1a const-string v1, "t"
+  008c..0090 op=13 const/16 v0, #0xc
+  0090..0094 op=4d aput-object v1, v6, v0
+  0094..0098 op=1a const-string v1, "ef"
+  0098..009c op=13 const/16 v0, #0xd
+  009c..00a0 op=4d aput-object v1, v6, v0
+  00a0..00a4 op=1a const-string v1, "sr"
+  00a4..00a8 op=13 const/16 v0, #0xe
+  00a8..00ac op=4d aput-object v1, v6, v0
+  00ac..00b0 op=1a const-string v1, "st"
+  00b0..00b4 op=13 const/16 v0, #0xf
+  00b4..00b8 op=4d aput-object v1, v6, v0
+  00b8..00bc op=1a const-string v1, "w"
+  00bc..00c0 op=13 const/16 v0, #0x10
+  00c0..00c4 op=4d aput-object v1, v6, v0
+  00c4..00c8 op=1a const-string v1, "h"
+  00c8..00cc op=13 const/16 v0, #0x11
+  00cc..00d0 op=4d aput-object v1, v6, v0
+  00d0..00d4 op=1a const-string v1, "ip"
+  00d4..00d8 op=13 const/16 v0, #0x12
+  00d8..00dc op=4d aput-object v1, v6, v0
+  00dc..00e0 op=1a const-string v1, "op"
+  00e0..00e4 op=13 const/16 v0, #0x13
+  00e4..00e8 op=4d aput-object v1, v6, v0
+  00e8..00ec op=1a const-string v1, "tm"
+  00ec..00f0 op=13 const/16 v0, #0x14
+  00f0..00f4 op=4d aput-object v1, v6, v0
+  00f4..00f8 op=1a const-string v1, "cl"
+  00f8..00fc op=13 const/16 v0, #0x15
+  00fc..0100 op=4d aput-object v1, v6, v0
+  0100..0104 op=1a const-string v1, "hd"
+  0104..0108 op=13 const/16 v0, #0x16
+  0108..010c op=4d aput-object v1, v6, v0
+  010c..0110 op=1a const-string v1, "ao"
+  0110..0114 op=13 const/16 v0, #0x17
+  0114..0118 op=4d aput-object v1, v6, v0
+  0118..011c op=1a const-string v1, "bm"
+  011c..0120 op=13 const/16 v0, #0x18
+  0120..0126 op=71 invoke-static {v1, v6, v0}, LX/Pgr;->A00(Ljava/lang/Object;[Ljava/lang/String;I)LX/Pgr;
+  0126..0128 op=0c move-result-object v0
+  0128..012c op=69 sput-object v0, LX/PWA;->A01:LX/Pgr;
+  012c..0130 op=23 new-array v1, v3, [Ljava/lang/String;
+  0130..0134 op=1a const-string v0, "d"
+  0134..0138 op=4d aput-object v0, v1, v7
+  0138..013c op=1a const-string v0, "a"
+  013c..0142 op=71 invoke-static {v0, v1, v4}, LX/Pgr;->A00(Ljava/lang/Object;[Ljava/lang/String;I)LX/Pgr;
+  0142..0144 op=0c move-result-object v0
+  0144..0148 op=69 sput-object v0, LX/PWA;->A02:LX/Pgr;
+  0148..014e op=71 invoke-static {v2, v5, v3, v4}, LX/6oe;->A1b(Ljava/lang/Object;Ljava/lang/Object;II)[Ljava/lang/String;
+  014e..0150 op=0c move-result-object v0
+  0150..0156 op=71 invoke-static {v0}, LX/Pgr;->A01([Ljava/lang/String;)LX/Pgr;
+  0156..0158 op=0c move-result-object v0
+  0158..015c op=69 sput-object v0, LX/PWA;->A00:LX/Pgr;
+  015c..015e op=0e return-void
+  # exception table: 0 try range(s)
+.end method

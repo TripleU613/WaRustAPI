@@ -1,0 +1,26 @@
+{
+  "clockA03.txt": {
+    "bytes": 21021,
+    "sha256": "6523c37dd68183ed1ea7fa992a74a24bf46238ea75d7d66f7527d5ebab06ac99"
+  },
+  "clockclinit.txt": {
+    "bytes": 3416,
+    "sha256": "d2d572a153064d6337b5b51e34b32b7d7fce4028275cb8ab13607cf6e5d6e64c"
+  },
+  "inventory.json": {
+    "bytes": 2741,
+    "sha256": "362fcbfe5a062331bf8c4ee4c0eb6b616ee57b7a34d020c1a8b631aa9740a13a"
+  },
+  "manifest.json": {
+    "bytes": 1000,
+    "sha256": "af9eafff8b7060c2d4513d4adb98ec0d35c98c8b86dcf2b4ab47a31ae8fd25ef"
+  },
+  "targets.json": {
+    "bytes": 709,
+    "sha256": "9b9aea0636b3c2a1ec77ca8f7ce8d847eecf240a54be6ad95a32fc02daf3f397"
+  },
+  "tokens.json": {
+    "bytes": 23020,
+    "sha256": "eb23b56ce46354e68e6c09f38d69e568e8c3a7c012bc02450e15454531cb002a"
+  }
+}
