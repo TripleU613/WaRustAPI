@@ -28,16 +28,16 @@ impl PickerTray {
     }
 }
 
-// Local workload limits, independent of Android. Reject repeaters, external
+// Local workload limits, independent of Android. Reject polystars, external
 // resources and effects. Layer references are checked after typed parsing.
-fn bounded(value: &Value, depth: u8, remaining: &mut usize) -> bool {
+pub(super) fn bounded(value: &Value, depth: u8, remaining: &mut usize) -> bool {
     if depth == 0 || *remaining == 0 {
         return false;
     }
     *remaining -= 1;
     match value {
         Value::Object(obj) => {
-            !matches!(obj.get("ty").and_then(Value::as_str), Some("rp" | "sr"))
+            !matches!(obj.get("ty").and_then(Value::as_str), Some("sr"))
                 && !obj.contains_key("ef")
                 && obj
                     .values()
@@ -135,6 +135,7 @@ struct TrayClock<'a> {
     span: f32,
     source: HashMap<&'a str, (&'a rasterlottie::Asset, &'a Value)>,
     output: Vec<rasterlottie::Asset>,
+    repeat_budget: usize,
     instances: HashMap<Instance<'a>, String>,
 }
 impl TrayClock<'_> {
@@ -145,6 +146,15 @@ impl TrayClock<'_> {
         raw: &Value,
         parent: Option<Basis>,
     ) -> Option<()> {
+        for (i, layer) in layers.iter_mut().enumerate() {
+            super::was_repeat::expand(
+                layer,
+                raw.get(i)?,
+                frame,
+                self.origin + self.span,
+                &mut self.repeat_budget,
+            )?;
+        }
         super::was_remap::freeze(layers, frame, self.origin + self.span);
         super::was_skew::expand(layers, frame, self.origin + self.span)?;
         let bases: Vec<_> = layers
@@ -213,6 +223,7 @@ fn select_frame(animation: &mut Animation, raw: &Value) -> Option<()> {
             .map(|(i, a)| (a.id.as_str(), (a, &raw["assets"][i]["layers"])))
             .collect(),
         output: Vec::new(),
+        repeat_budget: 32768,
         instances: HashMap::new(),
     };
     if clock.span <= 0.0 {
@@ -543,6 +554,74 @@ mod tests {
         assert_eq!(center(&root), before);
         root["layers"][0]["shapes"][0]["it"][2]["sk"]["k"] = 90.into();
         assert!(render(&root.to_string()).is_none());
+    }
+
+    fn repeated() -> Value {
+        let mut root: Value = serde_json::from_str(VECTOR).unwrap();
+        let items = root["layers"][0]["shapes"].as_array_mut().unwrap();
+        items[0]["p"]["k"] = serde_json::json!([40, 32]);
+        items[0]["s"]["k"] = serde_json::json!([12, 12]);
+        items.push(serde_json::json!({"ty":"rp","c":{"k":3.5},"o":{"k":-1},"tr":{"p":{"k":[24,0]},"so":{"k":100},"eo":{"k":30}}}));
+        root
+    }
+
+    #[test]
+    fn repeater_truncates_count_but_interpolates_over_original_range() {
+        let pixels = image::load_from_memory(&render(&repeated().to_string()).unwrap())
+            .unwrap()
+            .to_rgba8();
+        for (x, a) in [(8, 255), (20, 204), (32, 153), (44, 0)] {
+            assert!(
+                pixels.get_pixel(x, 32)[3].abs_diff(a) <= 1,
+                "{x} {:?}",
+                pixels.get_pixel(x, 32)
+            );
+        }
+    }
+
+    #[test]
+    fn repeater_limits_apply_before_nested_cloning() {
+        let mut root = repeated();
+        root["layers"][0]["shapes"][2]["c"]["k"] = 65.into();
+        assert!(render(&root.to_string()).is_none());
+        root["layers"][0]["shapes"][2]["c"]["k"] = 32.into();
+        let items = root["layers"][0]["shapes"].as_array_mut().unwrap();
+        items.push(items[2].clone());
+        assert!(render(&root.to_string()).is_none());
+    }
+
+    #[test]
+    fn animated_repeater_composes_scale_rotation_then_translation() {
+        let mut root = repeated();
+        let items = &mut root["layers"][0]["shapes"];
+        items[0]["p"]["k"] = serde_json::json!([20, 12]);
+        items[2] = serde_json::json!({"ty":"rp","c":{"a":1,"k":[{"t":2,"s":[1],"e":[3]},{"t":12}]},"o":{"k":0},
+            "tr":{"p":{"k":[40,16]},"a":{"k":[12,12]},"s":{"k":[200,100]},"r":{"k":90}}});
+        let pixels = image::load_from_memory(&render(&root.to_string()).unwrap())
+            .unwrap()
+            .to_rgba8();
+        // (20,12) rotates to (12,20), scales to (24,20), then translates.
+        assert_eq!(pixels.get_pixel(10, 12)[3], 255);
+        assert_eq!(pixels.get_pixel(32, 36)[3], 255);
+        assert_eq!(pixels.get_pixel(44, 36)[3], 0);
+    }
+
+    #[test]
+    fn nested_repeaters_form_a_grid() {
+        let mut root = repeated();
+        let items = root["layers"][0]["shapes"].as_array_mut().unwrap();
+        items.push(
+            serde_json::json!({"ty":"rp","c":{"k":2},"o":{"k":-0.5},"tr":{"p":{"k":[0,24]}}}),
+        );
+        let pixels = image::load_from_memory(&render(&root.to_string()).unwrap())
+            .unwrap()
+            .to_rgba8();
+        for y in [20, 44] {
+            for x in [8, 20, 32] {
+                assert!(pixels.get_pixel(x, y)[3] > 140);
+            }
+        }
+        assert_eq!(pixels.get_pixel(20, 32)[3], 0);
     }
 
     fn nested() -> Value {

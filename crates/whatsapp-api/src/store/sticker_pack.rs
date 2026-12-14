@@ -23,6 +23,8 @@ mod was_clip;
 #[cfg(feature = "sticker-render")]
 mod was_remap;
 #[cfg(feature = "sticker-render")]
+mod was_repeat;
+#[cfg(feature = "sticker-render")]
 mod was_skew;
 #[cfg(feature = "sticker-render")]
 mod was_tray;

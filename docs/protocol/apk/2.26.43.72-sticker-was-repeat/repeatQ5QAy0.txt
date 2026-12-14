@@ -1,0 +1,33 @@
+# APK-derived structural disassembly: LX/Q5Q;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method Ay0(L) flags=0x1 registers=8
+  # full signature: LX/Q5Q;->Ay0()Landroid/graphics/Path;
+  0000..0004 op=54 iget-object v0, v7, LX/Q5Q;->A00:LX/Q5U;
+  0004..000a op=6e invoke-virtual {v0}, LX/Q5U;->Ay0()Landroid/graphics/Path;
+  000a..000c op=0c move-result-object v6
+  000c..0010 op=54 iget-object v5, v7, LX/Q5Q;->A02:Landroid/graphics/Path;
+  0010..0016 op=6e invoke-virtual {v5}, Landroid/graphics/Path;->reset()V
+  0016..001a op=54 iget-object v0, v7, LX/Q5Q;->A04:LX/PjH;
+  001a..0020 op=71 invoke-static {v0}, LX/PjH;->A01(LX/PjH;)F
+  0020..0022 op=0a move-result v1
+  0022..0026 op=54 iget-object v0, v7, LX/Q5Q;->A05:LX/PjH;
+  0026..002c op=71 invoke-static {v0}, LX/PjH;->A01(LX/PjH;)F
+  002c..002e op=0a move-result v4
+  002e..0030 op=87 float-to-int v3, v1
+  0030..0034 op=d8 add-int/lit8 v3, v3, #0xff (-1)
+  0034..0038 op=3a if-ltz v3, +0x13
+  0038..003c op=54 iget-object v2, v7, LX/Q5Q;->A01:Landroid/graphics/Matrix;
+  003c..0040 op=54 iget-object v1, v7, LX/Q5Q;->A06:LX/PS3;
+  0040..0042 op=82 int-to-float v0, v3
+  0042..0044 op=c6 ?? v0, v4
+  0044..004a op=6e invoke-virtual {v1, v0}, LX/PS3;->A01(F)Landroid/graphics/Matrix;
+  004a..004c op=0c move-result-object v0
+  004c..0052 op=6e invoke-virtual {v2, v0}, Landroid/graphics/Matrix;->set(Landroid/graphics/Matrix;)V
+  0052..0058 op=6e invoke-virtual {v5, v6, v2}, Landroid/graphics/Path;->addPath(Landroid/graphics/Path;Landroid/graphics/Matrix;)V
+  0058..005a op=28 goto -0x14
+  005a..005c op=11 return-object v5
+  # exception table: 0 try range(s)
+.end method

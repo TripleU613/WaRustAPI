@@ -1,0 +1,44 @@
+{
+  "apk_sha256": "887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e",
+  "include_exception_tables": true,
+  "include_register_flow": true,
+  "include_method_signatures": true,
+  "targets": {
+    "repeatQ5QA7p": {
+      "rust_files": [
+        "crates/whatsapp-api/src/store/sticker_pack/was_repeat.rs"
+      ],
+      "anchors": [],
+      "method": "A7p",
+      "class": "LX/Q5Q;",
+      "method_shorty": "VL"
+    },
+    "repeatQ5QAOg": {
+      "rust_files": [
+        "crates/whatsapp-api/src/store/sticker_pack/was_repeat.rs"
+      ],
+      "anchors": [],
+      "method": "AOg",
+      "class": "LX/Q5Q;",
+      "method_shorty": "VLLI"
+    },
+    "repeatQ5QAy0": {
+      "rust_files": [
+        "crates/whatsapp-api/src/store/sticker_pack/was_repeat.rs"
+      ],
+      "anchors": [],
+      "method": "Ay0",
+      "class": "LX/Q5Q;",
+      "method_shorty": "L"
+    },
+    "repeatPS3A01": {
+      "rust_files": [
+        "crates/whatsapp-api/src/store/sticker_pack/was_repeat.rs"
+      ],
+      "anchors": [],
+      "method": "A01",
+      "class": "LX/PS3;",
+      "method_shorty": "LF"
+    }
+  }
+}

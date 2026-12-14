@@ -135,7 +135,11 @@ pub(super) fn freeze(layers: &mut [rasterlottie::Layer], frame: f32, end: f32) {
     }
 }
 
-fn interval(payload: &Value, frame: f32, composition_end: f32) -> Option<(&Value, &Value, f32)> {
+pub(super) fn interval(
+    payload: &Value,
+    frame: f32,
+    composition_end: f32,
+) -> Option<(&Value, &Value, f32)> {
     let keys = payload.as_array()?;
     let mut last = None;
     let mut selected = 0;
