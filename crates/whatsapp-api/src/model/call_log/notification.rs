@@ -247,6 +247,38 @@ mod preview_tests {
         };
         let mut p = preview();
         p.content = ReminderContent::Message;
+        let pipeline = crate::model::call_log::ReminderNotificationText {
+            settings,
+            special_author: false,
+            flags: 1 << 47,
+            feature_5d63: true,
+            removal: crate::model::call_log::ReminderRemoval::Batch,
+            styles: crate::model::call_log::SpecialReminderStyles {
+                feature_56cd: true,
+                ..Default::default()
+            },
+            mentions: None,
+            context: Default::default(),
+        };
+        assert_eq!(
+            notice
+                .notification_body_en(
+                    p,
+                    pipeline,
+                    |_| Some("A".into()),
+                    Vec::new,
+                    || ReminderCandidate::Text("||private||".into())
+                )
+                .as_deref(),
+            Some("A: ⠁⠂⠃⠄⠅⠆⠇")
+        );
+        p.generic = true;
+        assert_eq!(
+            notice
+                .notification_body_en(p, pipeline, |_| panic!(), || panic!(), || panic!())
+                .as_deref(),
+            Some("Message")
+        );
         p.generic = true;
         assert_eq!(
             notice

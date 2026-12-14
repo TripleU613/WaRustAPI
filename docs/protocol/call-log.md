@@ -2357,3 +2357,36 @@ marker stripping exposes spoiler content. The formatter delegates ordinary
 and context processing.
 **Unknown.** Live switches, malformed crossing ranges, handset display and
 the interaction with notification masking on a device remain unverified.
+
+
+### Notification spoiler masking
+
+**Confirmed in Android 2.26.43.72.** [C9s.A00](apk/2.26.43.72-call-reminder-message/content.txt)
+0104–019a applies the first [CMU.A01](apk/2.26.43.72-call-reminder-text/limit.txt)
+cut and converts to a string before choosing ordinary or special formatting.
+[1xU.A0N](apk/2.26.43.72-call-reminder-message/compose.txt) uses the
+returned 6Ej text. After context and headings it checks bit 47 and
+0x56cd at 00e4–0110, calls [K3b.A00](apk/2.26.43.72-call-reminder-mask/mask.txt)
+and runs the final cut. The mask searches the text it receives.
+[Ici.A09](apk/2.26.43.72-call-reminder-text/special.txt) dispatches kind 15
+to K00.A00, which removes the paired markers.
+
+**Inferred.** With the same switch snapshot, the original closing bars
+can disappear at the first length cut or during special formatting.
+ReminderNotificationText::android_formatter preserves this order for
+comparison via message_body_en. Its output may include spoiler content.
+Use the same preview and settings for both calls.
+
+**Rust display safeguard.** ReminderNotice::notification_body_en additionally
+checks recognized pairs on the full selected source when both mask conditions
+hold. It emits the seven mask cells instead of the covered source, including
+when the pair straddles the original cut. It never copies source beyond
+the original prefix when a replacement is shorter. Expansion still goes
+through the length limit. The final context mask remains active. Generic
+previews skip private callbacks and unselected candidates are never scanned.
+This early step is a local privacy decision.
+
+**Unknown.** Device settings and actual handset notification output have
+not been observed. These checks cover recognized pairs in supplied text.
+Upstream truncation, unmarked content and malformed delimiters can leave
+text outside those pairs.

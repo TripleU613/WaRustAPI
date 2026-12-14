@@ -66,7 +66,7 @@ impl ReminderAlbumItem<'_> {
         if let Some(mentions) = self.mentions {
             units = mentions.apply_en(units);
         }
-        if self.flags & (1 << 47) != 0 && mask_spoilers {
+        if message_mask::enabled(self.flags, mask_spoilers) {
             units = message_mask::conceal(units);
         }
         Some(String::from_utf16_lossy(&units))

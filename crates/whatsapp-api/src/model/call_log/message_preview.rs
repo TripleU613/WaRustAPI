@@ -1,5 +1,8 @@
 //! Android 2.26.43.72 ordinary reminder text from supplied local formatters.
-use super::{ReminderContent, ReminderNotice, ReminderPreview};
+use super::{
+    OrdinaryReminderStyles, ReminderContent, ReminderContext, ReminderMentions, ReminderNotice,
+    ReminderPreview, ReminderRemoval, SpecialReminderStyles, message_mask,
+};
 use crate::model::notification_text::limit;
 
 /// One DBZ.CTo result or the message type formatter's result.
@@ -47,6 +50,114 @@ pub enum ReminderTextStep {
     Context,
 }
 
+/// A single settings snapshot for the Android reminder text stages.
+#[derive(Clone, Copy)]
+pub struct ReminderNotificationText<'a> {
+    /// SDK, chat and B6v sender checks used by C9s.A00.
+    pub settings: ReminderTextSettings,
+    /// Independent B6q author check for 1eC.A0A.
+    pub special_author: bool,
+    /// Message 18U.A0A flags.
+    pub flags: u64,
+    /// Ici.A0C ordinary parser switch.
+    pub feature_5d63: bool,
+    /// Ordinary marker removal strategy from Icg.A01.
+    pub removal: ReminderRemoval,
+    /// Shared 1mz.A00 input and incoming formatting switches.
+    pub styles: SpecialReminderStyles,
+    /// Optional local mention data.
+    pub mentions: Option<ReminderMentions<'a>>,
+    /// Local quote and link context.
+    pub context: ReminderContext<'a>,
+}
+
+impl std::fmt::Debug for ReminderNotificationText<'_> {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str("ReminderNotificationText([redacted])")
+    }
+}
+
+impl<'a> ReminderNotificationText<'a> {
+    /// Compose the traced Android stages for offline comparison with message_body_en.
+    /// The final mask only sees surviving delimiters. Use notification_body_en
+    /// for display so the original text is checked before truncation and styling.
+    pub fn android_formatter(
+        self,
+        preview: ReminderPreview<'a>,
+    ) -> impl FnMut(ReminderTextStep, Vec<u16>) -> Option<Vec<u16>> + 'a {
+        let styles = self.styles;
+        let mut context = preview.android_formatter(
+            self.context,
+            self.settings.special_chat,
+            self.special_author,
+            self.flags,
+            move |id| match id {
+                0x30fb => styles.feature_30fb,
+                0x2aea => styles.feature_2aea,
+                0x34da => styles.feature_34da,
+                0x56cd => styles.feature_56cd,
+                _ => false,
+            },
+        );
+        let mentions = move |step, text| {
+            if step == ReminderTextStep::Mentions
+                && let Some(entries) = self.mentions
+            {
+                return Some(entries.apply_en(text));
+            }
+            context(step, text)
+        };
+        let ordinary = OrdinaryReminderStyles {
+            limit_input: styles.limit_input,
+            removal: self.removal,
+        };
+        styles.formatter(ordinary.android_formatter(self.feature_5d63, mentions))
+    }
+
+    fn display_units(
+        self,
+        preview: ReminderPreview<'a>,
+        candidates: Vec<ReminderCandidate>,
+        fallback: impl FnOnce() -> ReminderCandidate,
+    ) -> Vec<u16> {
+        let picked = select(candidates, fallback);
+        // Rust display safeguard. 1xU.A0N 00e4–0118 only masks late.
+        // Check the selected source while both delimiters still exist.
+        let mask = message_mask::enabled(self.flags, self.styles.feature_56cd);
+        selected_units(
+            preview.from_me,
+            self.settings,
+            picked,
+            mask,
+            self.android_formatter(preview),
+        )
+    }
+}
+
+impl ReminderNotice<'_> {
+    /// Render an English message reminder with original-text spoiler masking
+    /// as well as Android's final mask. Generic previews skip private lookups.
+    pub fn notification_body_en(
+        &self,
+        preview: ReminderPreview<'_>,
+        pipeline: ReminderNotificationText<'_>,
+        resolve_name: impl FnOnce(&str) -> Option<String>,
+        candidates: impl FnOnce() -> Vec<ReminderCandidate>,
+        fallback: impl FnOnce() -> ReminderCandidate,
+    ) -> Option<String> {
+        if preview.content != ReminderContent::Message {
+            return None;
+        }
+        self.body_en(preview, resolve_name, |_| {
+            Some(String::from_utf16_lossy(&pipeline.display_units(
+                preview,
+                candidates(),
+                fallback,
+            )))
+        })
+    }
+}
+
 impl ReminderNotice<'_> {
     /// Compose an ordinary reminder. Generic previews skip every callback.
     /// Supply DBZ results in iteration order and B0g as the fallback.
@@ -76,14 +187,35 @@ fn message_units(
     settings: ReminderTextSettings,
     candidates: Vec<ReminderCandidate>,
     fallback: impl FnOnce() -> ReminderCandidate,
-    mut transform: impl FnMut(ReminderTextStep, Vec<u16>) -> Option<Vec<u16>>,
+    transform: impl FnMut(ReminderTextStep, Vec<u16>) -> Option<Vec<u16>>,
 ) -> Vec<u16> {
+    selected_units(
+        from_me,
+        settings,
+        select(candidates, fallback),
+        false,
+        transform,
+    )
+}
+
+fn select(
+    candidates: Vec<ReminderCandidate>,
+    fallback: impl FnOnce() -> ReminderCandidate,
+) -> ReminderCandidate {
     // C9s.A00 004c..00dc collects every DBZ result before selecting.
     // FmQ.invokeSuspend 1b10 supplies false, selecting B0g at 019c.
-    let picked = candidates
+    candidates
         .into_iter()
         .find(|item| !matches!(item, ReminderCandidate::Skip))
-        .unwrap_or_else(fallback);
+        .unwrap_or_else(fallback)
+}
+fn selected_units(
+    from_me: bool,
+    settings: ReminderTextSettings,
+    picked: ReminderCandidate,
+    mask: bool,
+    mut transform: impl FnMut(ReminderTextStep, Vec<u16>) -> Option<Vec<u16>>,
+) -> Vec<u16> {
     let ReminderCandidate::Text(text) = picked else {
         // 1xU.A0N 001c jumps to 03ac for every non-6Ej result.
         return Vec::new();
@@ -94,7 +226,11 @@ fn message_units(
     } else {
         ReminderTextStep::Ordinary
     };
-    let initial = limit(text.encode_utf16()).0;
+    let initial = if mask && text.contains("||") {
+        message_mask::conceal_preview(text.encode_utf16().collect())
+    } else {
+        limit(text.encode_utf16()).0
+    };
     let formatted = transform(mode, initial).unwrap_or_default();
     let mut units = transform(ReminderTextStep::Mentions, formatted).unwrap_or_default();
     // StringUtils.A02 000c..0096 removes only the listed runs followed
@@ -265,5 +401,127 @@ mod tests {
             mentions.formatter(ReminderContext::default().plain_formatter()),
         );
         assert_eq!(String::from_utf16(&text).unwrap(), "@X Y");
+    }
+
+    fn pipeline() -> ReminderNotificationText<'static> {
+        ReminderNotificationText {
+            settings: ReminderTextSettings {
+                special_sender: true,
+                ..settings(29)
+            },
+            special_author: false,
+            flags: 1 << 47,
+            feature_5d63: true,
+            removal: ReminderRemoval::Batch,
+            styles: SpecialReminderStyles {
+                feature_56cd: true,
+                feature_2466: true,
+                feature_30fb: true,
+                feature_2aea: true,
+                feature_34da: true,
+                ..Default::default()
+            },
+            context: ReminderContext::default(),
+            mentions: None,
+        }
+    }
+    fn message_preview() -> ReminderPreview<'static> {
+        ReminderPreview {
+            generic: false,
+            from_me: false,
+            sender: None,
+            chat: None,
+            content: ReminderContent::Message,
+        }
+    }
+
+    #[test]
+    fn comparison_and_display_keep_distinct_mask_timing() {
+        let p = message_preview();
+        let plan = pipeline();
+        let candidates = || vec![Skip, Text("||private||".into())];
+        let raw = message_units(
+            false,
+            plan.settings,
+            candidates(),
+            || panic!(),
+            plan.android_formatter(p),
+        );
+        assert_eq!(String::from_utf16(&raw).unwrap(), "private");
+        for outgoing in [true, false] {
+            for flag in [0, 1 << 46, 1 << 47] {
+                for enabled in [true, false] {
+                    let mut current = plan;
+                    current.flags = flag;
+                    current.styles.feature_56cd = enabled;
+                    let view = ReminderPreview {
+                        from_me: outgoing,
+                        ..p
+                    };
+                    let shown = current.display_units(view, candidates(), || panic!());
+                    let expected = if flag == 1 << 47 && enabled {
+                        "⠁⠂⠃⠄⠅⠆⠇"
+                    } else if !outgoing && enabled {
+                        "private"
+                    } else {
+                        "||private||"
+                    };
+                    assert_eq!(String::from_utf16(&shown).unwrap(), expected);
+                }
+            }
+        }
+    }
+
+    #[test]
+    fn source_cut_never_imports_later_text_or_splits_a_recognized_spoiler() {
+        let display = |s: String| {
+            String::from_utf16(&pipeline().display_units(message_preview(), vec![], || Text(s)))
+                .unwrap()
+        };
+        assert_eq!(
+            display(format!("||{}|| tail", "a".repeat(1200))),
+            "⠁⠂⠃⠄⠅⠆⠇…"
+        );
+        assert_eq!(
+            display(format!("||{}|| {}", "b".repeat(1016), "tail".repeat(5))),
+            "⠁⠂⠃⠄⠅⠆⠇…"
+        );
+        assert_eq!(
+            display(format!("{} ||hidden||", "x".repeat(1014))),
+            format!("{} ⠁⠂⠃⠄⠅⠆⠇…", "x".repeat(1014))
+        );
+        // Mask expansion exceeds 1024, so the first cut leaves three cells.
+        assert_eq!(
+            display(format!("{} ||hidden||", "x".repeat(1016))),
+            format!("{} ⠁⠂⠃…", "x".repeat(1016))
+        );
+    }
+
+    #[test]
+    fn notification_stages_keep_author_and_sender_independent() {
+        use super::super::{ReminderMention, ReminderMentionName};
+        let entries = [ReminderMention::Named {
+            key: "1",
+            name: ReminderMentionName::Special("X\u{2000} Y"),
+        }];
+        let mut plan = pipeline();
+        plan.mentions = Some(ReminderMentions {
+            entries: &entries,
+            alternate_order: false,
+            isolate_start: false,
+            isolate_end: false,
+            max_code_points: 32,
+        });
+        for (author, prefix) in [(false, "## "), (true, "")] {
+            plan.special_author = author;
+            let rendered = plan.display_units(message_preview(), vec![Skip], || {
+                Text("## [label](target) @1 ||@1||".into())
+            });
+            assert_eq!(
+                String::from_utf16(&rendered).unwrap(),
+                format!("{prefix}label @X Y ⠁⠂⠃⠄⠅⠆⠇")
+            );
+        }
+        assert_eq!(format!("{plan:?}"), "ReminderNotificationText([redacted])");
     }
 }

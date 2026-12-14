@@ -3050,6 +3050,27 @@
       "description": "Decorate UTF-16 text with a status reply, group or community invite, listed host or title prefix. Preserve original text when required boundaries are unavailable. Output may include private URLs."
     },
     {
+      "symbol": "whatsapp_api::model::call_log::ReminderNotificationText",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Local snapshot with settings, special_author, flags, feature_5d63, removal, styles, optional mentions and context. Debug is redacted."
+    },
+    {
+      "symbol": "whatsapp_api::model::call_log::ReminderNotificationText::android_formatter",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Compose the traced Android steps for message_body_en with the same preview and settings. The late mask can miss removed or truncated delimiters."
+    },
+    {
+      "symbol": "whatsapp_api::model::call_log::ReminderNotice::notification_body_en",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "English message display using the local snapshot. With bit 47 and 0x56cd, additionally mask recognized source spoilers before truncation and styling. Generic mode skips private callbacks."
+    },
+    {
       "symbol": "whatsapp_api::model::call_log::ReminderNotice::message_body_en",
       "x-cli": null,
       "x-transport": ["library"],

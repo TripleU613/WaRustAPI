@@ -1,3 +1,5 @@
+**Notification text (2026-12-13, offline).** [Integrated reminder formatting](docs/protocol/call-log.md#notification-spoiler-masking) preserves Android stage order for comparison. The display API additionally masks recognized source spoilers before cuts and style removal. Handset behavior remains unverified.
+
 **Mixed incoming reminders (2026-12-13, offline).** [Special formatting](docs/protocol/call-log.md#mixed-special-reminder-styles) now detects links, headings, spoilers and nested styles together. Runtime switches and handset masking remain unverified.
 
 **Alternate ordinary reminders (2026-12-13, offline).** [Android parser selection](docs/protocol/call-log.md#alternate-ordinary-reminder-parser) supports both values of 0x5d63 with emoji-aware scanning. Mixed special markup and handset output remain open.

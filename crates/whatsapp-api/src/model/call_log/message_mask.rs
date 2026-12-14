@@ -5,6 +5,11 @@ use icu_properties::{
     props::{GeneralCategory, GeneralCategoryGroup},
 };
 
+// 27O.A00 passes bit 47 to 18U.A0h. 1xU.A0N also requires 0x56cd.
+pub(super) fn enabled(flags: u64, feature_56cd: bool) -> bool {
+    flags & (1 << 47) != 0 && feature_56cd
+}
+
 // K3b.A03 tests the complete code point even at a trailing surrogate.
 fn boundary(s: &[u16], i: usize) -> bool {
     if s[i] == 47 {
@@ -116,21 +121,45 @@ impl Spoilers {
     }
 }
 
+// Use the original CMU.A01 source boundary even when masks shorten text.
+// Inspect the complete input so a closing delimiter beyond the cut counts.
+pub(super) fn conceal_preview(s: Vec<u16>) -> Vec<u16> {
+    use crate::model::notification_text::limit;
+    let (cut, shortened, _) = limit(s.iter().copied());
+    let masked = if shortened {
+        let mut out =
+            conceal_prefix(&s, cut.len() - 1).unwrap_or_else(|| s[..cut.len() - 1].to_vec());
+        out.push(0x2026);
+        out
+    } else {
+        conceal(s)
+    };
+    limit(masked).0
+}
+
 // K3b.A00 replaces the inclusive delimiter pair with seven fixed cells.
 pub(super) fn conceal(s: Vec<u16>) -> Vec<u16> {
+    conceal_prefix(&s, s.len()).unwrap_or(s)
+}
+
+fn conceal_prefix(s: &[u16], end: usize) -> Option<Vec<u16>> {
     let mut out = Vec::new();
     let mut copied = 0;
-    visit_pairs(&s, |r| {
-        out.extend_from_slice(&s[copied..r.start - r.width]);
+    visit_pairs(s, |r| {
+        let start = r.start - r.width;
+        if start >= end {
+            return false;
+        }
+        out.extend_from_slice(&s[copied..start]);
         out.extend("⠁⠂⠃⠄⠅⠆⠇".encode_utf16());
-        copied = r.end + r.width;
-        true
+        copied = (r.end + r.width).min(end);
+        copied < end
     });
     if copied == 0 {
-        return s;
+        return None;
     }
-    out.extend_from_slice(&s[copied..]);
-    out
+    out.extend_from_slice(&s[copied..end]);
+    Some(out)
 }
 
 #[cfg(test)]

@@ -47,7 +47,9 @@ pub use message_renderers::{ReminderRenderInputs, ReminderRenderer};
 mod message_providers;
 pub use message_providers::ReminderFormatter;
 mod message_preview;
-pub use message_preview::{ReminderCandidate, ReminderTextSettings, ReminderTextStep};
+pub use message_preview::{
+    ReminderCandidate, ReminderNotificationText, ReminderTextSettings, ReminderTextStep,
+};
 mod notification;
 pub use notification::{
     ReminderContent, ReminderDispatch, ReminderMessage, ReminderNotice, ReminderPreview,
