@@ -1,0 +1,488 @@
+# APK-derived structural disassembly: LX/AB7;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A01(LLL) flags=0x11 registers=59
+  # full signature: LX/AB7;->A01(Ljava/lang/String;Ljava/lang/String;)LX/ABK;
+  0000..0004 op=08 move-object/from16 v6, v57
+  0004..0008 op=08 move-object/from16 v5, v58
+  0008..000e op=71 invoke-static {v6, v5}, LX/2LA;->A1Z(Ljava/lang/Object;Ljava/lang/Object;)Z
+  000e..0010 op=0a move-result v10
+  0010..0014 op=08 move-object/from16 v4, v56
+  0014..001a op=6e invoke-virtual {v4, v6, v5}, LX/AB7;->A02(Ljava/lang/String;Ljava/lang/String;)LX/ABK;
+  001a..001c op=0c move-result-object v3
+  001c..0020 op=1a const-string v1, "sticker count should be between "
+  0020..0024 op=1a const-string v7, "could not find stickers for sticker pack: "
+  0024..0026 op=12 const/4 v2, #0x0
+  0026..0028 op=12 const/4 v9, #0x2
+  0028..002e op=71 invoke-static {}, LX/1Xl;->A18()Ljava/util/ArrayList;
+  002e..0030 op=0c move-result-object v25
+  0030..0036 op=71 invoke-static {v6, v5}, LX/A3b;->A01(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+  0036..0038 op=0c move-result-object v24
+  0038..003c op=22 new-instance v8, Landroid/net/Uri$Builder;
+  003c..0042 op=70 invoke-direct {v8}, Landroid/net/Uri$Builder;-><init>()V
+  0042..0046 op=1a const-string v23, "content"
+  0046..004a op=08 move-object/from16 v0, v23
+  004a..0050 op=6e invoke-virtual {v8, v0}, Landroid/net/Uri$Builder;->scheme(Ljava/lang/String;)Landroid/net/Uri$Builder;
+  0050..0052 op=0c move-result-object v0
+  0052..0058 op=6e invoke-virtual {v0, v6}, Landroid/net/Uri$Builder;->authority(Ljava/lang/String;)Landroid/net/Uri$Builder;
+  0058..005a op=0c move-result-object v8
+  005a..005e op=1a const-string v0, "stickers"
+  005e..0064 op=6e invoke-virtual {v8, v0}, Landroid/net/Uri$Builder;->appendPath(Ljava/lang/String;)Landroid/net/Uri$Builder;
+  0064..0066 op=0c move-result-object v0
+  0066..006c op=6e invoke-virtual {v0, v5}, Landroid/net/Uri$Builder;->appendPath(Ljava/lang/String;)Landroid/net/Uri$Builder;
+  006c..006e op=0c move-result-object v0
+  006e..0074 op=6e invoke-virtual {v0}, Landroid/net/Uri$Builder;->build()Landroid/net/Uri;
+  0074..0076 op=0c move-result-object v11
+  0076..0078 op=12 const/4 v0, #0x3
+  0078..007c op=23 new-array v8, v0, [Ljava/lang/String;
+  007c..0080 op=1a const-string v22, "sticker_file_name"
+  0080..0084 op=4d aput-object v22, v8, v2
+  0084..0088 op=1a const-string v21, "sticker_emoji"
+  0088..008c op=4d aput-object v21, v8, v10
+  008c..0090 op=1a const-string v20, "sticker_accessibility_text"
+  0090..0094 op=4d aput-object v20, v8, v9
+  0094..0098 op=54 iget-object v0, v4, LX/AB7;->A07:LX/0B8;
+  0098..009c op=08 move-object/from16 v55, v0
+  009c..00a2 op=74 invoke-virtual/range {v55..v55}, LX/0B8;->A0O()LX/0B9;
+  00a2..00a4 op=0c move-result-object v10
+  00a4..00aa op=71 invoke-static {v10}, LX/00L;->A05(Ljava/lang/Object;)V
+  00aa..00b0 op=71 invoke-static {v11}, LX/00l;->A08(Ljava/lang/Object;)V
+  00b0..00b2 op=12 const/4 v13, #0x0
+  00b2..00b4 op=07 move-object v15, v13
+  00b4..00b6 op=07 move-object v12, v8
+  00b6..00b8 op=07 move-object v14, v13
+  00b8..00be op=78 invoke-interface/range {v10..v15}, LX/0B9;->CUf(Landroid/net/Uri;[Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;Ljava/lang/String;)Landroid/database/Cursor;
+  00be..00c0 op=0c move-result-object v8
+  00c0..00c4 op=38 if-eqz v8, +0x2dc
+  00c4..00ca op=72 invoke-interface {v8}, Landroid/database/Cursor;->getCount()I
+  00ca..00cc op=0a move-result v7
+  00cc..00d0 op=54 iget-object v11, v4, LX/AB7;->A05:LX/08Y;
+  00d0..00d4 op=13 const/16 v10, #0x42e4
+  00d4..00da op=6e invoke-virtual {v11, v10}, LX/00E;->A0a(I)I
+  00da..00dc op=0a move-result v0
+  00dc..00e0 op=13 const/16 v9, #0x43af
+  00e0..00e4 op=34 if-lt v7, v0, +0x2a2
+  00e4..00ea op=72 invoke-interface {v8}, Landroid/database/Cursor;->getCount()I
+  00ea..00ec op=0a move-result v7
+  00ec..00f2 op=6e invoke-virtual {v11, v9}, LX/00E;->A0a(I)I
+  00f2..00f4 op=0a move-result v0
+  00f4..00f8 op=36 if-gt v7, v0, +0x298
+  00f8..00fe op=72 invoke-interface {v8}, Landroid/database/Cursor;->moveToFirst()Z
+  00fe..0102 op=08 move-object/from16 v0, v22
+  0102..0108 op=71 invoke-static {v8, v0}, LX/2LB;->A13(Landroid/database/Cursor;Ljava/lang/String;)Ljava/lang/String;
+  0108..010a op=0c move-result-object v7
+  010a..010e op=08 move-object/from16 v0, v21
+  010e..0114 op=71 invoke-static {v8, v0}, LX/2LB;->A13(Landroid/database/Cursor;Ljava/lang/String;)Ljava/lang/String;
+  0114..0116 op=0c move-result-object v10
+  0116..011a op=08 move-object/from16 v0, v20
+  011a..0120 op=72 invoke-interface {v8, v0}, Landroid/database/Cursor;->getColumnIndex(Ljava/lang/String;)I
+  0120..0122 op=0a move-result v1
+  0122..0126 op=3a if-ltz v1, +0x237
+  0126..012c op=72 invoke-interface {v8, v1}, Landroid/database/Cursor;->isNull(I)Z
+  012c..012e op=0a move-result v0
+  012e..0132 op=39 if-nez v0, +0x231
+  0132..0138 op=72 invoke-interface {v8, v1}, Landroid/database/Cursor;->getString(I)Ljava/lang/String;
+  0138..013a op=0c move-result-object v35
+  013a..013e op=55 iget-boolean v1, v3, LX/ABK;->A0C:Z
+  013e..0142 op=13 const/16 v9, #0x7d
+  0142..0146 op=38 if-eqz v1, +0x4
+  0146..014a op=13 const/16 v9, #0xfa
+  014a..014e op=38 if-eqz v35, +0xe
+  014e..0154 op=74 invoke-virtual/range {v35..v35}, Ljava/lang/String;->length()I
+  0154..0156 op=0a move-result v0
+  0156..015a op=3d if-lez v0, +0x8
+  015a..015e op=37 if-le v0, v9, +0x6
+  015e..0162 op=38 if-eqz v1, +0x21d
+  0162..0166 op=29 goto/16 +0x292
+  0166..016c op=71 invoke-static {v7}, LX/KmE;->A0Y(Ljava/lang/String;)Z
+  016c..016e op=0a move-result v0
+  016e..0172 op=39 if-nez v0, +0x23d
+  0172..0176 op=38 if-eqz v10, +0x56
+  0176..017c op=6e invoke-virtual {v10}, Ljava/lang/String;->length()I
+  017c..017e op=0a move-result v0
+  017e..0182 op=38 if-eqz v0, +0x50
+  0182..0186 op=1a const-string v1, ","
+  0186..018a op=22 new-instance v0, LX/06K;
+  018a..0190 op=70 invoke-direct {v0, v1}, LX/06K;-><init>(Ljava/lang/String;)V
+  0190..0196 op=6e invoke-virtual {v0, v10, v2}, LX/06K;->A02(Ljava/lang/CharSequence;I)Ljava/util/List;
+  0196..0198 op=0c move-result-object v9
+  0198..019e op=72 invoke-interface {v9}, Ljava/util/List;->isEmpty()Z
+  019e..01a0 op=0a move-result v0
+  01a0..01a4 op=39 if-nez v0, +0x3c
+  01a4..01aa op=71 invoke-static {v9}, LX/3q2;->A19(Ljava/util/List;)Ljava/util/ListIterator;
+  01aa..01ac op=0c move-result-object v1
+  01ac..01b2 op=72 invoke-interface {v1}, Ljava/util/ListIterator;->hasPrevious()Z
+  01b2..01b4 op=0a move-result v0
+  01b4..01b8 op=38 if-eqz v0, +0x32
+  01b8..01be op=72 invoke-interface {v1}, Ljava/util/ListIterator;->previous()Ljava/lang/Object;
+  01be..01c0 op=0c move-result-object v0
+  01c0..01c4 op=1f check-cast v0, Ljava/lang/String;
+  01c4..01ca op=6e invoke-virtual {v0}, Ljava/lang/String;->length()I
+  01ca..01cc op=0a move-result v0
+  01cc..01d0 op=38 if-eqz v0, -0x10
+  01d0..01d6 op=72 invoke-interface {v1}, Ljava/util/ListIterator;->nextIndex()I
+  01d6..01d8 op=0a move-result v0
+  01d8..01dc op=d8 add-int/lit8 v0, v0, #0x1
+  01dc..01e2 op=71 invoke-static {v9, v0}, LX/07Z;->A1L(Ljava/lang/Iterable;I)Ljava/util/List;
+  01e2..01e4 op=0c move-result-object v0
+  01e4..01ea op=71 invoke-static {v0}, LX/1Xl;->A19(Ljava/lang/Iterable;)Ljava/util/ArrayList;
+  01ea..01ec op=0c move-result-object v9
+  01ec..01f2 op=72 invoke-interface {v0}, Ljava/util/List;->iterator()Ljava/util/Iterator;
+  01f2..01f4 op=0c move-result-object v1
+  01f4..01fa op=72 invoke-interface {v1}, Ljava/util/Iterator;->hasNext()Z
+  01fa..01fc op=0a move-result v0
+  01fc..0200 op=38 if-eqz v0, +0x13
+  0200..0206 op=71 invoke-static {v1}, LX/2LB;->A1A(Ljava/util/Iterator;)Ljava/lang/String;
+  0206..0208 op=0c move-result-object v0
+  0208..020e op=71 invoke-static {v0}, LX/A2v;->A00(Ljava/lang/String;)LX/8uA;
+  020e..0210 op=0c move-result-object v0
+  0210..0216 op=6e invoke-virtual {v9, v0}, Ljava/util/AbstractCollection;->add(Ljava/lang/Object;)Z
+  0216..0218 op=28 goto -0x11
+  0218..021c op=62 sget-object v0, LX/01k;->A00:LX/01k;
+  021c..021e op=28 goto -0x1c
+  021e..0220 op=12 const/4 v12, #0x0
+  0220..0222 op=28 goto +0x9
+  0222..0226 op=23 new-array v0, v2, [LX/8uA;
+  0226..022c op=72 invoke-interface {v9, v0}, Ljava/util/List;->toArray([Ljava/lang/Object;)[Ljava/lang/Object;
+  022c..022e op=0c move-result-object v12
+  022e..0232 op=1f check-cast v12, [LX/8uA;
+  0232..0236 op=22 new-instance v1, Landroid/net/Uri$Builder;
+  0236..023c op=70 invoke-direct {v1}, Landroid/net/Uri$Builder;-><init>()V
+  023c..0240 op=08 move-object/from16 v0, v23
+  0240..0246 op=6e invoke-virtual {v1, v0}, Landroid/net/Uri$Builder;->scheme(Ljava/lang/String;)Landroid/net/Uri$Builder;
+  0246..0248 op=0c move-result-object v0
+  0248..024e op=6e invoke-virtual {v0, v6}, Landroid/net/Uri$Builder;->authority(Ljava/lang/String;)Landroid/net/Uri$Builder;
+  024e..0250 op=0c move-result-object v1
+  0250..0254 op=1a const-string v0, "stickers_asset"
+  0254..025a op=6e invoke-virtual {v1, v0}, Landroid/net/Uri$Builder;->appendPath(Ljava/lang/String;)Landroid/net/Uri$Builder;
+  025a..025c op=0c move-result-object v0
+  025c..0262 op=6e invoke-virtual {v0, v5}, Landroid/net/Uri$Builder;->appendPath(Ljava/lang/String;)Landroid/net/Uri$Builder;
+  0262..0264 op=0c move-result-object v0
+  0264..026a op=6e invoke-virtual {v0, v7}, Landroid/net/Uri$Builder;->appendPath(Ljava/lang/String;)Landroid/net/Uri$Builder;
+  026a..026c op=0c move-result-object v0
+  026c..0272 op=6e invoke-virtual {v0}, Landroid/net/Uri$Builder;->build()Landroid/net/Uri;
+  0272..0274 op=0c move-result-object v10
+  0274..0278 op=54 iget-object v13, v3, LX/ABK;->A05:Ljava/lang/String;
+  0278..027c op=54 iget-object v7, v3, LX/ABK;->A0R:Ljava/lang/String;
+  027c..0280 op=54 iget-object v1, v3, LX/ABK;->A0Q:Ljava/lang/String;
+  0280..0284 op=54 iget-object v0, v3, LX/ABK;->A0O:Ljava/lang/String;
+  0284..0288 op=13 const/16 v27, #0x0
+  0288..028a op=12 const/4 v9, #0x0
+  028a..028e op=22 new-instance v11, LX/ABC;
+  028e..0292 op=08 move-object/from16 v36, v9
+  0292..0296 op=08 move-object/from16 v37, v9
+  0296..029a op=08 move-object/from16 v38, v9
+  029a..029e op=02 move/from16 v41, v2
+  029e..02a2 op=02 move/from16 v42, v2
+  02a2..02a6 op=02 move/from16 v43, v2
+  02a6..02aa op=02 move/from16 v44, v2
+  02aa..02ae op=02 move/from16 v45, v2
+  02ae..02b2 op=02 move/from16 v46, v2
+  02b2..02b6 op=02 move/from16 v47, v2
+  02b6..02ba op=02 move/from16 v48, v2
+  02ba..02be op=02 move/from16 v49, v2
+  02be..02c2 op=02 move/from16 v50, v2
+  02c2..02c6 op=08 move-object/from16 v28, v11
+  02c6..02ca op=08 move-object/from16 v29, v24
+  02ca..02ce op=08 move-object/from16 v30, v13
+  02ce..02d2 op=08 move-object/from16 v31, v7
+  02d2..02d6 op=08 move-object/from16 v32, v1
+  02d6..02da op=08 move-object/from16 v33, v0
+  02da..02de op=08 move-object/from16 v34, v9
+  02de..02e2 op=08 move-object/from16 v39, v12
+  02e2..02e6 op=02 move/from16 v40, v2
+  02e6..02ec op=76 invoke-direct/range {v28..v50}, LX/ABC;-><init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;[LX/8uA;IIZZZZZZZZZ)V
+  02ec..02f2 op=71 invoke-static {v10}, LX/00l;->A08(Ljava/lang/Object;)V
+  02f2..02f6 op=55 iget-boolean v13, v3, LX/ABK;->A0V:Z
+  02f6..02fc op=71 invoke-static {v10, v2}, LX/00l;->A09(Ljava/lang/Object;I)V
+  02fc..0302 op=74 invoke-virtual/range {v55..v55}, LX/0B8;->A0O()LX/0B9;
+  0302..0304 op=0c move-result-object v0
+  0304..030a op=71 invoke-static {v0}, LX/00L;->A05(Ljava/lang/Object;)V
+  030a..0310 op=72 invoke-interface {v0, v10}, LX/0B9;->CQO(Landroid/net/Uri;)Ljava/io/InputStream;
+  0310..0312 op=0c move-result-object v12
+  0312..0316 op=39 if-nez v12, +0x4
+  0316..0318 op=07 move-object v7, v9
+  0318..031a op=28 goto +0x60
+  031a..031e op=54 iget-object v0, v4, LX/AB7;->A09:LX/0Hi;
+  031e..0324 op=6e invoke-virtual {v0}, LX/0Hi;->A0J()Ljava/io/File;
+  0324..0326 op=0c move-result-object v7
+  0326..032a op=13 const/16 v1, #0x64
+  032a..032e op=38 if-eqz v13, +0x4
+  032e..0332 op=13 const/16 v1, #0x1f4
+  0332..0336 op=13 const/16 v0, #0x400
+  0336..033c op=71 invoke-static {v1, v0}, Ljava/lang/Math;->min(II)I
+  033c..033e op=0a move-result v0
+  033e..0340 op=81 int-to-long v0, v0
+  0340..0344 op=16 const-wide/16 v18, #0x1
+  0344..0348 op=9b add-long v0, v0, v18
+  0348..034c op=16 const-wide/16 v14, #0x400
+  034c..034e op=bd mul-long/2addr v0, v14
+  034e..0352 op=9c sub-long v16, v0, v18
+  0352..0356 op=22 new-instance v14, LX/LOx;
+  0356..035c op=70 invoke-direct {v14, v12, v0, v1}, LX/LOx;-><init>(Ljava/io/InputStream;J)V
+  035c..0362 op=71 invoke-static {v7, v14}, LX/KmE;->A0W(Ljava/io/File;Ljava/io/InputStream;)Z
+  0362..0364 op=0a move-result v1
+  0364..036a op=6e invoke-virtual {v14}, Ljava/io/InputStream;->close()V
+  036a..036e op=38 if-eqz v1, +0xb
+  036e..0374 op=6e invoke-virtual {v7}, Ljava/io/File;->length()J
+  0374..0376 op=0b move-result-wide v14
+  0376..037a op=31 cmp-long v0, v14, v16
+  037a..037e op=3c if-gtz v0, +0x3
+  037e..0380 op=28 goto +0x7
+  0380..0386 op=71 invoke-static {v7}, LX/KmE;->A0S(Ljava/io/File;)Z
+  0386..038a op=39 if-nez v1, +0x7
+  038a..038c op=07 move-object v7, v9
+  038c..0392 op=6e invoke-virtual {v12}, Ljava/io/InputStream;->close()V
+  0392..0394 op=28 goto +0x23
+  0394..0398 op=1a const-string v0, "ThirdPartyStickerFetcher/saveStickerFileToTempLocation/sticker exceeds size limit"
+  0398..039e op=71 invoke-static {v0}, Lcom/whatsapp/infra/logging/Log;->e(Ljava/lang/String;)V
+  039e..03a2 op=1a const-string v1, "Sticker file exceeds size limit"
+  03a2..03a6 op=22 new-instance v0, LX/06V;
+  03a6..03ac op=70 invoke-direct {v0, v1}, LX/06V;-><init>(Ljava/lang/String;)V
+  03ac..03ae op=27 throw v0
+  03ae..03b0 op=0d move-exception v1
+  03b0..03b2 op=27 throw v1
+  03b2..03b4 op=0d move-exception v0
+  03b4..03ba op=71 invoke-static {v14, v1}, LX/08N;->A00(Ljava/io/Closeable;Ljava/lang/Throwable;)V
+  03ba..03bc op=27 throw v0
+  03bc..03be op=0d move-exception v1
+  03be..03c0 op=27 throw v1
+  03c0..03c2 op=0d move-exception v0
+  03c2..03c8 op=71 invoke-static {v12, v1}, LX/08N;->A00(Ljava/io/Closeable;Ljava/lang/Throwable;)V
+  03c8..03ca op=27 throw v0
+  03ca..03cc op=0d move-exception v1
+  03cc..03d0 op=1a const-string v0, "ThirdPartyStickerFetcher/saveStickerFileToTempLocation/io exception when fetching sticker"
+  03d0..03d6 op=71 invoke-static {v0, v1}, Lcom/whatsapp/infra/logging/Log;->e(Ljava/lang/String;Ljava/lang/Throwable;)V
+  03d6..03d8 op=07 move-object v7, v9
+  03d8..03de op=6e invoke-virtual {v10}, Landroid/net/Uri;->getPath()Ljava/lang/String;
+  03de..03e0 op=0c move-result-object v14
+  03e0..03e4 op=38 if-eqz v7, +0xd1
+  03e4..03e8 op=38 if-eqz v14, +0xcf
+  03e8..03ec op=62 sget-object v15, LX/ABy;->A00:LX/ABy;
+  03ec..03f0 op=54 iget-object v12, v4, LX/AB7;->A08:Lcom/whatsapp/infra/media/WamediaManager;
+  03f0..03f6 op=71 invoke-static {v13}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
+  03f6..03f8 op=0c move-result-object v13
+  03f8..03fe op=71 invoke-static {v12, v2}, LX/00l;->A09(Ljava/lang/Object;I)V
+  03fe..0402 op=54 iget-object v0, v11, LX/ABC;->A0M:[LX/8uA;
+  0402..0406 op=38 if-eqz v0, +0x12
+  0406..0408 op=21 array-length v1, v0
+  0408..040a op=12 const/4 v0, #0x3
+  040a..040e op=37 if-le v1, v0, +0xe
+  040e..0412 op=1a const-string v0, "emoji count exceed limit, sticker name:"
+  0412..0418 op=71 invoke-static {v0, v14}, LX/000;->A04(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+  0418..041a op=0c move-result-object v1
+  041a..041e op=22 new-instance v0, LX/06V;
+  041e..0424 op=70 invoke-direct {v0, v1}, LX/06V;-><init>(Ljava/lang/String;)V
+  0424..0426 op=27 throw v0
+  0426..042c op=6e invoke-virtual {v15, v12, v7, v13, v14}, LX/ABy;->A02(Lcom/whatsapp/infra/media/WamediaManager;Ljava/io/File;Ljava/lang/Boolean;Ljava/lang/String;)V
+  042c..0432 op=71 invoke-static {v7}, LX/8t1;->A1E(Ljava/io/File;)Ljava/io/FileInputStream;
+  0432..0434 op=0c move-result-object v13
+  0434..043a op=71 invoke-static {v13}, LX/MXA;->A05(Ljava/io/InputStream;)Ljava/lang/String;
+  043a..043c op=0c move-result-object v14
+  043c..0442 op=6e invoke-virtual {v13}, Ljava/io/InputStream;->close()V
+  0442..0448 op=6e invoke-virtual {v7}, Ljava/io/File;->length()J
+  0448..044a op=0b move-result-wide v0
+  044a..044e op=22 new-instance v13, LX/AGV;
+  044e..0454 op=70 invoke-direct {v13, v14, v0, v1}, LX/AGV;-><init>(Ljava/lang/String;J)V
+  0454..0458 op=13 const/16 v1, #0x4e3
+  0458..045c op=54 iget-object v0, v4, LX/AB7;->A03:LX/05a;
+  045c..0462 op=71 invoke-static {v0}, LX/1Xl;->A0W(LX/05a;)LX/00Y;
+  0462..0464 op=0c move-result-object v0
+  0464..0468 op=1f check-cast v0, LX/00Z;
+  0468..046e op=71 invoke-static {v0, v1}, LX/09H;->A03(LX/00Y;I)Ljava/lang/Object;
+  046e..0470 op=0c move-result-object v1
+  0470..0474 op=1f check-cast v1, LX/0GO;
+  0474..047a op=6e invoke-virtual {v11}, LX/ABC;->A02()[B
+  047a..047c op=0c move-result-object v0
+  047c..0482 op=6e invoke-virtual {v12, v7, v0}, Lcom/whatsapp/infra/media/WamediaManager;->insertWebpMetadata(Ljava/io/File;[B)Z
+  0482..0484 op=0a move-result v0
+  0484..0488 op=38 if-eqz v0, +0x5c
+  0488..048e op=71 invoke-static {v1, v7}, LX/MXA;->A03(LX/0GO;Ljava/io/File;)Ljava/lang/String;
+  048e..0490 op=0c move-result-object v1
+  0490..0494 op=13 const/16 v46, #0xffff (-1)
+  0494..0498 op=22 new-instance v12, LX/AHF;
+  0498..049c op=08 move-object/from16 v29, v9
+  049c..04a0 op=08 move-object/from16 v30, v9
+  04a0..04a4 op=08 move-object/from16 v31, v9
+  04a4..04a8 op=08 move-object/from16 v32, v9
+  04a8..04ac op=08 move-object/from16 v33, v9
+  04ac..04b0 op=08 move-object/from16 v35, v9
+  04b0..04b4 op=08 move-object/from16 v39, v9
+  04b4..04b8 op=08 move-object/from16 v40, v9
+  04b8..04bc op=08 move-object/from16 v41, v9
+  04bc..04c0 op=02 move/from16 v51, v2
+  04c0..04c4 op=02 move/from16 v52, v2
+  04c4..04c8 op=02 move/from16 v53, v2
+  04c8..04cc op=02 move/from16 v54, v2
+  04cc..04d0 op=08 move-object/from16 v26, v12
+  04d0..04d4 op=08 move-object/from16 v28, v9
+  04d4..04da op=76 invoke-direct/range {v26..v54}, LX/AHF;-><init>(LX/AGV;Ljava/lang/Integer;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;IIIIIZZZZZZZZ)V
+  04da..04de op=08 move-object/from16 v0, v24
+  04de..04e2 op=5b iput-object v0, v12, LX/AHF;->A0K:Ljava/lang/String;
+  04e2..04e8 op=6e invoke-virtual {v10}, Ljava/lang/Object;->toString()Ljava/lang/String;
+  04e8..04ea op=0c move-result-object v10
+  04ea..04ec op=12 const/4 v0, #0x3
+  04ec..04f2 op=6e invoke-virtual {v12, v10, v0}, LX/AHF;->A03(Ljava/lang/String;I)V
+  04f2..04f6 op=5b iput-object v13, v12, LX/AHF;->A06:LX/AGV;
+  04f6..04fa op=5b iput-object v1, v12, LX/AHF;->A0I:Ljava/lang/String;
+  04fa..04fe op=1a const-string v0, "image/webp"
+  04fe..0502 op=5b iput-object v0, v12, LX/AHF;->A0H:Ljava/lang/String;
+  0502..0506 op=54 iget-object v0, v4, LX/AB7;->A02:LX/05a;
+  0506..050c op=71 invoke-static {v0, v12, v7}, LX/8t6;->A0I(LX/05a;LX/AHF;Ljava/io/File;)LX/A2b;
+  050c..050e op=0c move-result-object v0
+  050e..0512 op=38 if-eqz v0, +0x6
+  0512..0518 op=6e invoke-virtual {v0, v7}, LX/A2b;->A03(Ljava/io/File;)Ljava/lang/String;
+  0518..051a op=0c move-result-object v9
+  051a..051e op=5b iput-object v9, v12, LX/AHF;->A0F:Ljava/lang/String;
+  051e..0524 op=6e invoke-virtual {v7}, Ljava/io/File;->length()J
+  0524..0526 op=0b move-result-wide v0
+  0526..0528 op=84 long-to-int v9, v0
+  0528..052c op=59 iput v9, v12, LX/AHF;->A00:I
+  052c..0530 op=5b iput-object v11, v12, LX/AHF;->A07:LX/ABC;
+  0530..0534 op=08 move-object/from16 v0, v25
+  0534..053a op=6e invoke-virtual {v0, v12}, Ljava/util/AbstractCollection;->add(Ljava/lang/Object;)Z
+  053a..053c op=28 goto +0x21
+  053c..0540 op=1a const-string v0, "ThirdPartyStickerFetcher/calculatePlainTextHash/failed to insert metadata"
+  0540..0546 op=71 invoke-static {v0}, Lcom/whatsapp/infra/logging/Log;->e(Ljava/lang/String;)V
+  0546..0548 op=28 goto +0x1b
+  0548..054a op=0d move-exception v1
+  054a..054c op=27 throw v1
+  054c..054e op=0d move-exception v0
+  054e..0554 op=71 invoke-static {v13, v1}, LX/08N;->A00(Ljava/io/Closeable;Ljava/lang/Throwable;)V
+  0554..0556 op=27 throw v0
+  0556..0558 op=0d move-exception v1
+  0558..055c op=1a const-string v0, "ThirdPartyStickerFetcher/calculateRawFileHash/hash algorithm unavailable"
+  055c..0562 op=71 invoke-static {v0, v1}, Lcom/whatsapp/infra/logging/Log;->e(Ljava/lang/String;Ljava/lang/Throwable;)V
+  0562..0564 op=28 goto +0xd
+  0564..0568 op=1a const-string v0, "ThirdPartyStickerFetcher/calculateRawFileHash/io exception"
+  0568..056e op=71 invoke-static {v0}, Lcom/whatsapp/infra/logging/Log;->e(Ljava/lang/String;)V
+  056e..0570 op=28 goto +0x7
+  0570..0572 op=0d move-exception v1
+  0572..0576 op=1a const-string v0, "ThirdPartyStickerFetcher/fetchStickersForStickerPack/exception when operating on sticker file"
+  0576..057c op=71 invoke-static {v0, v1}, Lcom/whatsapp/infra/logging/Log;->e(Ljava/lang/String;Ljava/lang/Throwable;)V
+  057c..0582 op=71 invoke-static {v7}, LX/KmE;->A0S(Ljava/io/File;)Z
+  0582..0588 op=72 invoke-interface {v8}, Landroid/database/Cursor;->moveToNext()Z
+  0588..058a op=0a move-result v0
+  058a..058e op=39 if-nez v0, -0x246
+  058e..0590 op=28 goto +0xe
+  0590..0594 op=13 const/16 v35, #0x0
+  0594..0598 op=29 goto/16 -0x22d
+  0598..059c op=1a const-string v2, "static stickers"
+  059c..059e op=28 goto +0x77
+  059e..05a0 op=0d move-exception v0
+  05a0..05a6 op=71 invoke-static {v7}, LX/KmE;->A0S(Ljava/io/File;)Z
+  05a6..05aa op=29 goto/16 +0x88
+  05aa..05b0 op=72 invoke-interface {v8}, Landroid/database/Cursor;->close()V
+  05b0..05b6 op=74 invoke-virtual/range {v25..v25}, Ljava/util/AbstractCollection;->iterator()Ljava/util/Iterator;
+  05b6..05b8 op=0c move-result-object v2
+  05b8..05bc op=16 const-wide/16 v4, #0x0
+  05bc..05c2 op=72 invoke-interface {v2}, Ljava/util/Iterator;->hasNext()Z
+  05c2..05c4 op=0a move-result v0
+  05c4..05c8 op=38 if-eqz v0, +0xb
+  05c8..05ce op=71 invoke-static {v2}, LX/8t1;->A0p(Ljava/util/Iterator;)LX/AHF;
+  05ce..05d0 op=0c move-result-object v0
+  05d0..05d4 op=52 iget v0, v0, LX/AHF;->A00:I
+  05d4..05d6 op=81 int-to-long v0, v0
+  05d6..05d8 op=bb add-long/2addr v4, v0
+  05d8..05da op=28 goto -0xe
+  05da..05de op=08 move-object/from16 v0, v25
+  05de..05e2 op=5b iput-object v0, v3, LX/ABK;->A0A:Ljava/util/List;
+  05e2..05e6 op=5a iput-wide v4, v3, LX/ABK;->A01:J
+  05e6..05e8 op=11 return-object v3
+  05e8..05ee op=71 invoke-static {}, LX/1Xl;->A13()Ljava/lang/StringBuilder;
+  05ee..05f0 op=0c move-result-object v1
+  05f0..05f4 op=1a const-string v0, "sticker file name: "
+  05f4..05fa op=6e invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  05fa..0600 op=6e invoke-virtual {v1, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  0600..0604 op=1a const-string v0, " is invalid, authority: "
+  0604..060a op=6e invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  060a..0610 op=6e invoke-virtual {v1, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  0610..0614 op=1a const-string v0, ",identifier: "
+  0614..061a op=6e invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  061a..0620 op=71 invoke-static {v5, v1}, LX/3q6;->A0X(Ljava/lang/String;Ljava/lang/StringBuilder;)Ljava/lang/IllegalArgumentException;
+  0620..0622 op=0c move-result-object v0
+  0622..0624 op=28 goto +0x4a
+  0624..062a op=6e invoke-virtual {v11, v10}, LX/00E;->A0a(I)I
+  062a..062c op=0a move-result v0
+  062c..0632 op=6e invoke-virtual {v11, v9}, LX/00E;->A0a(I)I
+  0632..0634 op=0a move-result v3
+  0634..063a op=72 invoke-interface {v8}, Landroid/database/Cursor;->getCount()I
+  063a..063c op=0a move-result v2
+  063c..0642 op=71 invoke-static {v0, v1}, LX/1Xl;->A14(ILjava/lang/String;)Ljava/lang/StringBuilder;
+  0642..0644 op=0c move-result-object v1
+  0644..0648 op=1a const-string v0, " to "
+  0648..064e op=6e invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  064e..0654 op=6e invoke-virtual {v1, v3}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+  0654..0658 op=1a const-string v0, " inclusive, it currently has "
+  0658..065e op=6e invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  065e..0664 op=6e invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+  0664..0668 op=1a const-string v0, ", sticker pack: "
+  0668..066e op=6e invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  066e..0674 op=71 invoke-static {v5, v1}, LX/3q6;->A0X(Ljava/lang/String;Ljava/lang/StringBuilder;)Ljava/lang/IllegalArgumentException;
+  0674..0676 op=0c move-result-object v0
+  0676..0678 op=28 goto +0x20
+  0678..067c op=08 move-object/from16 v0, v24
+  067c..0682 op=71 invoke-static {v7, v0}, LX/2LF;->A0H(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/IllegalArgumentException;
+  0682..0684 op=0c move-result-object v0
+  0684..0686 op=28 goto +0x19
+  0686..068a op=1a const-string v2, "animated stickers"
+  068a..0690 op=71 invoke-static {}, LX/1Xl;->A13()Ljava/lang/StringBuilder;
+  0690..0692 op=0c move-result-object v1
+  0692..0696 op=1a const-string v0, "accessibility text for "
+  0696..069c op=6e invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  069c..06a2 op=6e invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  06a2..06a6 op=1a const-string v0, " cannot be longer than "
+  06a6..06ac op=71 invoke-static {v0, v1, v9}, LX/1Xl;->A11(Ljava/lang/String;Ljava/lang/StringBuilder;I)Ljava/lang/String;
+  06ac..06ae op=0c move-result-object v0
+  06ae..06b4 op=71 invoke-static {v0}, LX/1Xl;->A0f(Ljava/lang/String;)Ljava/lang/IllegalArgumentException;
+  06b4..06b6 op=0c move-result-object v0
+  06b6..06b8 op=27 throw v0
+  06b8..06ba op=0d move-exception v1
+  06ba..06bc op=27 throw v1
+  06bc..06be op=0d move-exception v0
+  06be..06c4 op=71 invoke-static {v8, v1}, LX/08N;->A00(Ljava/io/Closeable;Ljava/lang/Throwable;)V
+  06c4..06c6 op=27 throw v0
+  # exception table: 25 try range(s)
+  # catch <all> code_units 0062..017e -> 035c
+  # catch Ljava/io/IOException; code_units 017e..018d -> 01e5
+  # catch <all> code_units 017e..018d -> 035c
+  # catch <all> code_units 018d..01ae -> 01de
+  # catch <all> code_units 01ae..01b2 -> 01d7
+  # catch <all> code_units 01b2..01c6 -> 01de
+  # catch Ljava/io/IOException; code_units 01c6..01ca -> 01e5
+  # catch <all> code_units 01c6..01ca -> 035c
+  # catch <all> code_units 01ca..01d7 -> 01de
+  # catch <all> code_units 01d8..01d9 -> 01d9
+  # catch <all> code_units 01d9..01de -> 01de
+  # catch <all> code_units 01df..01e0 -> 01e0
+  # catch Ljava/io/IOException; code_units 01e1..01e5 -> 01e5
+  # catch <all> code_units 01e1..01e5 -> 035c
+  # catch <all> code_units 01e5..01f4 -> 035c
+  # catch Ljava/io/IOException; code_units 01f4..0216 -> 02b8
+  # catch <all> code_units 01f4..0216 -> 02cf
+  # catch Ljava/io/IOException; code_units 0216..021a -> 02b2
+  # catch Ljava/security/NoSuchAlgorithmException; code_units 0216..021a -> 02ab
+  # catch Ljava/io/IOException; code_units 0216..021a -> 02b8
+  # catch <all> code_units 0216..021a -> 02cf
+  # catch <all> code_units 021a..021e -> 02a4
+  # catch Ljava/io/IOException; code_units 021e..0221 -> 02b2
+  # catch Ljava/security/NoSuchAlgorithmException; code_units 021e..0221 -> 02ab
+  # catch Ljava/io/IOException; code_units 021e..0221 -> 02b8
+  # catch <all> code_units 021e..0221 -> 02cf
+  # catch Ljava/io/IOException; code_units 0221..02a4 -> 02b8
+  # catch <all> code_units 0221..02a4 -> 02cf
+  # catch <all> code_units 02a5..02a6 -> 02a6
+  # catch Ljava/io/IOException; code_units 02a7..02ab -> 02b2
+  # catch Ljava/security/NoSuchAlgorithmException; code_units 02a7..02ab -> 02ab
+  # catch Ljava/io/IOException; code_units 02a7..02ab -> 02b8
+  # catch <all> code_units 02a7..02ab -> 02cf
+  # catch Ljava/io/IOException; code_units 02ab..02b8 -> 02b8
+  # catch <all> code_units 02ab..02b8 -> 02cf
+  # catch <all> code_units 02b9..02be -> 02cf
+  # catch <all> code_units 02be..02cf -> 035c
+  # catch <all> code_units 02d0..02d5 -> 035c
+  # catch <all> code_units 02f4..035c -> 035c
+  # catch <all> code_units 035d..035e -> 035e
+.end method

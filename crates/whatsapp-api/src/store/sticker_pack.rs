@@ -1,5 +1,7 @@
 //! Encrypted local custom pack snapshots. Android 2.26.43.72 A8a.A02,
 //! ABH.A04 and AEC.A08 supply the fields, order and transaction boundary.
+mod provider_input;
+pub use provider_input::{ProviderImport, ProviderMetadata, ProviderRow, ProviderWebp};
 mod provider;
 pub use provider::{ProviderMapping, ProviderPack, ProviderSticker};
 mod uninstall;

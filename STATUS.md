@@ -1,3 +1,5 @@
+**Provider sticker import (2026-12-14, offline).** [Cursor conversion](docs/protocol/sticker-packs.md#provider-cursor-import) validates labels, versions, emoji lists, WebP facts and configured counts before encrypted installation. The caller supplies decoded media facts and canonical bytes.
+
 **Third-party sticker storage (2026-12-14, offline).** [Provider catalog and cache](docs/protocol/sticker-packs.md#provider-catalog-and-cache) persist metadata, verified files and emoji mappings with transactional replacement and removal. Android provider discovery remains open.
 
 **Sticker uninstall routing (2026-12-13, offline).** [Avatar preservation and provider IDs](docs/protocol/sticker-packs.md#uninstall-routing) distinguish automatic teardown from explicit deletion. Third-party storage cleanup remains open.

@@ -718,3 +718,15 @@ An ASCII space selects the provider path. [A3b.A00](apk/2.26.43.72-sticker-unins
 **Inferred mapping.** ProviderPackId::install takes caller-validated final bytes after metadata insertion. An encrypted index holds the catalog, ordered file digests and global hash mappings. Blinded slot keys separate pack media. A write transaction replaces the cache atomically. ProviderMapping::lookup returns the current hash owner. Uninstalling an earlier owner preserves reassigned mappings. ProviderPackId::reaction_pack passes the decoded pair to reaction ordering. Cached reads recheck the digest.
 
 **Unknown.** Device provider discovery, metadata insertion, Android cache recovery and UI callbacks remain unverified. Local tests use synthetic media.
+
+### Provider cursor import
+
+**Confirmed in Android 2.26.43.72.** [AB7.A02](apk/2.26.43.72-sticker-provider-input/previewAB7A02.txt) reads the first metadata row, matches the requested ID and checks authority, identifier and tray labels with KmE.A0Y. Identifier, tray, name and publisher have a 128 UTF-16 unit ceiling. Optional metadata columns use positive indices. [ABy.A01](apk/2.26.43.72-sticker-provider-version/previewAByA01.txt) requires the literal HTTP or HTTPS prefix, accepted store host and slash. AB7.A02 03ee–0414 joins the A3b key, package versionName and image_data_version with slashes. [00M.A05](apk/2.26.43.72-sticker-provider-version/preview00MA05.txt) and A07 yield lowercase SHA-256 hex. A missing version column contributes an empty suffix. A present empty string fails.
+
+[AB7.A01](apk/2.26.43.72-sticker-provider-input/previewAB7A01.txt) checks inclusive settings 0x42e4 and 0x43af. The animated column sets 9vQ.A0S and A0U, copied by ABK into A0C and A0V. Present accessibility text must contain 1–125 UTF-16 units for static stickers or 1–250 for animated ones. Comma splitting discards trailing empty fields, retains internal empty fields and accepts up to three entries. A2v.A00 converts each string to code points.
+
+[ABy.A02](apk/2.26.43.72-sticker-provider-input/previewAByA02.txt) checks a verified 512 by 512 image, classifies more than one frame as animated and requires the matching pack type. Frame minimum 8 ms and total duration 10,000 ms pass at equality. Integer KiB division and the AB7.A01 byte guard allow 103,423 static or 513,023 animated source bytes.
+
+**Inferred mapping.** ProviderImport::prepare accepts resolved cursor fields and verifier results. ProviderImport::install writes through the existing encrypted cache transaction. The caller supplies the configured count range, source facts and canonical bytes. Empty row sets are rejected locally. The label predicate approximates the Android word and whitespace classes with Rust Unicode predicates.
+
+**Unknown.** Exact Unicode class parity, Android content resolver discovery, native WebP decoding, metadata insertion and device behavior remain unverified.

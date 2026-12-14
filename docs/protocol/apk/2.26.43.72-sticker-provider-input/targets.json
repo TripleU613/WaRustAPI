@@ -1,0 +1,80 @@
+{
+  "previewA2vA00": {
+    "class": "LX/A2v;",
+    "file": "previewA2vA00.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A00",
+    "method_shorty": "LL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/store/sticker_pack/provider_input.rs"
+    ]
+  },
+  "previewAB7A01": {
+    "class": "LX/AB7;",
+    "file": "previewAB7A01.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A01",
+    "method_shorty": "LLL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/store/sticker_pack/provider_input.rs"
+    ]
+  },
+  "previewAB7A02": {
+    "class": "LX/AB7;",
+    "file": "previewAB7A02.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A02",
+    "method_shorty": "LLL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/store/sticker_pack/provider_input.rs"
+    ]
+  },
+  "previewABKinit": {
+    "class": "LX/ABK;",
+    "file": "previewABKinit.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "<init>",
+    "method_shorty": "VL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/store/sticker_pack/provider_input.rs"
+    ]
+  },
+  "previewAByA02": {
+    "class": "LX/ABy;",
+    "file": "previewAByA02.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A02",
+    "method_shorty": "VLLLL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/store/sticker_pack/provider_input.rs"
+    ]
+  },
+  "previewKmEA0Y": {
+    "class": "LX/KmE;",
+    "file": "previewKmEA0Y.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0Y",
+    "method_shorty": "ZL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/store/sticker_pack/provider_input.rs"
+    ]
+  }
+}

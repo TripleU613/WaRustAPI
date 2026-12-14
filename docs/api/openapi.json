@@ -2107,6 +2107,34 @@
       "description": "Lookup by plaintext hash across packs with canonical owner, joined emojis and optional image part hash."
     },
     {
+      "symbol": "whatsapp_api::store::sticker_pack::ProviderMetadata",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Resolve a provider header from identifier, package and image versions, labels, store links and cache and animation flags."
+    },
+    {
+      "symbol": "whatsapp_api::store::sticker_pack::ProviderRow",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Sticker file label, emoji field, accessibility text, WebP facts, canonical bytes and digests."
+    },
+    {
+      "symbol": "whatsapp_api::store::sticker_pack::ProviderWebp",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Source length, size, frame count, minimum frame and total duration from a caller verifier."
+    },
+    {
+      "symbol": "whatsapp_api::store::sticker_pack::ProviderImport",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Prepare ordered provider rows within supplied inclusive count limits, inspect pack and row values and install with the cache override."
+    },
+    {
       "symbol": "whatsapp_api::store::sticker_pack::InstalledSticker",
       "x-cli": null,
       "x-transport": ["library"],
