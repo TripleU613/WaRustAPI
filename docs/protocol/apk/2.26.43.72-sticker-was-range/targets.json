@@ -1,0 +1,80 @@
+{
+  "rangeNiQA08": {
+    "class": "LX/NiQ;",
+    "file": "rangeNiQA08.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A08",
+    "method_shorty": "VFF",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/store/sticker_pack/was_scheduler.rs"
+    ]
+  },
+  "rangeNj9A0B": {
+    "class": "LX/Nj9;",
+    "file": "rangeNj9A0B.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0B",
+    "method_shorty": "VF",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/store/sticker_pack/was_scheduler.rs"
+    ]
+  },
+  "rangeNj9A0C": {
+    "class": "LX/Nj9;",
+    "file": "rangeNj9A0C.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0C",
+    "method_shorty": "VF",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/store/sticker_pack/was_scheduler.rs"
+    ]
+  },
+  "rangeNj9A0F": {
+    "class": "LX/Nj9;",
+    "file": "rangeNj9A0F.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0F",
+    "method_shorty": "VI",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/store/sticker_pack/was_scheduler.rs"
+    ]
+  },
+  "rangeNj9A0G": {
+    "class": "LX/Nj9;",
+    "file": "rangeNj9A0G.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0G",
+    "method_shorty": "VI",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/store/sticker_pack/was_scheduler.rs"
+    ]
+  },
+  "rangeNj9A0H": {
+    "class": "LX/Nj9;",
+    "file": "rangeNj9A0H.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0H",
+    "method_shorty": "VII",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/store/sticker_pack/was_scheduler.rs"
+    ]
+  }
+}

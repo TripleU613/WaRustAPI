@@ -1,0 +1,23 @@
+# APK-derived structural disassembly: LX/Nj9;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A0H(VII) flags=0x1 registers=7
+  # full signature: LX/Nj9;->A0H(II)V
+  0000..0004 op=54 iget-object v0, v4, LX/Nj9;->A0H:LX/PRg;
+  0004..0008 op=39 if-nez v0, +0xd
+  0008..000c op=54 iget-object v1, v4, LX/Nj9;->A0e:Ljava/util/ArrayList;
+  000c..0010 op=22 new-instance v0, LX/Q5C;
+  0010..0016 op=70 invoke-direct {v0, v4, v5, v6}, LX/Q5C;-><init>(LX/Nj9;II)V
+  0016..001c op=6e invoke-virtual {v1, v0}, Ljava/util/AbstractCollection;->add(Ljava/lang/Object;)Z
+  001c..001e op=0e return-void
+  001e..0022 op=54 iget-object v3, v4, LX/Nj9;->A0d:LX/NiQ;
+  0022..0024 op=82 int-to-float v2, v5
+  0024..0026 op=82 int-to-float v1, v6
+  0026..002c op=14 const v0, #0x3f7d70a4
+  002c..002e op=c6 ?? v1, v0
+  002e..0034 op=6e invoke-virtual {v3, v2, v1}, LX/NiQ;->A08(FF)V
+  0034..0036 op=0e return-void
+  # exception table: 0 try range(s)
+.end method

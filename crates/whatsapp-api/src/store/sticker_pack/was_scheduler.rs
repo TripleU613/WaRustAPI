@@ -21,11 +21,29 @@ pub struct TrayTick {
     pub finished: bool,
 }
 
+/// Playback limits in absolute composition frames or normalized progress.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub enum TrayRange {
+    /// Restore the entire composition.
+    Full,
+    /// First and last frame, inclusive.
+    Frames(i32, i32),
+    /// Replace only the lower frame limit.
+    First(i32),
+    /// Replace only the inclusive upper frame limit.
+    Last(i32),
+    /// Set the lower limit by progress in 0..=1.
+    MinProgress(f32),
+    /// Set the upper limit by progress in 0..=1.
+    MaxProgress(f32),
+}
+
 /// Independent display clock over a borrowed vector composition.
 #[derive(Debug)]
 pub struct TrayScheduler<'a> {
     player: &'a TrayPlayback,
     position: f32,
+    bounds: (f32, f32),
     speed: f32,
     previous: Option<u64>,
     remaining: Option<u32>,
@@ -54,6 +72,7 @@ impl TrayPlayback {
         }
         Some(TrayScheduler {
             player: self,
+            bounds: (start, end),
             position: if speed < 0.0 { end } else { start },
             speed,
             previous: None,
@@ -66,6 +85,66 @@ impl TrayPlayback {
 }
 
 impl TrayScheduler<'_> {
+    /// Current absolute playback limits, including the fractional upper edge.
+    pub fn bounds(&self) -> (f32, f32) {
+        self.bounds
+    }
+
+    /// Apply Android drawable range selection. Invalid requests leave the clock intact.
+    /// A changed selection may seek to an integer frame and reset elapsed time.
+    /// The repeat budget, direction and terminal state are retained.
+    pub fn set_range(&mut self, range: TrayRange) -> Option<()> {
+        let (origin, limit, _) = self.player.timing();
+        let progress = |p: f32| {
+            (0.0..=1.0)
+                .contains(&p)
+                .then_some(origin + (limit - origin) * p)
+        };
+        let (first, last) = self.bounds;
+        // Nj9.A0G converts the existing maximum through an integer. A0C delegates
+        // to A0G, whereas A0B sends the interpolated maximum directly to A08.
+        let lower = |n: i32| (n as f32, last as i32 as f32);
+        let (lo, hi) = match range {
+            TrayRange::Full => (origin, limit),
+            // Nj9.A0H and A0F add 0x3f7d70a4 before NiQ clamps the limits.
+            TrayRange::Frames(a, b) if a <= b => (a as f32, b as f32 + 0.99),
+            TrayRange::Frames(..) => return None,
+            TrayRange::First(n) => lower(n),
+            TrayRange::Last(n) => (first, n as f32 + 0.99),
+            TrayRange::MinProgress(p) => lower(progress(p)? as i32),
+            TrayRange::MaxProgress(p) => (first, progress(p)?),
+        };
+        if lo > hi {
+            return None;
+        }
+        let bounds = (lo.clamp(origin, limit), hi.clamp(origin, limit));
+        if self.bounds == bounds {
+            return Some(());
+        }
+        self.bounds = bounds;
+        // NiQ.A08 0050..0066 clamps the display value and truncates toward zero.
+        // A07 compares before clamping again, resetting the timestamp on a seek.
+        let target = self.display().clamp(bounds.0, bounds.1) as i32 as f32;
+        if target != self.position {
+            self.position = target.clamp(bounds.0, bounds.1);
+            self.previous = None;
+            self.sample = Some(TrayTick {
+                frame: self.display(),
+                repeated: false,
+                finished: self.sample.is_some_and(|s| s.finished),
+            });
+        }
+        Some(())
+    }
+
+    fn display(&self) -> f32 {
+        if self.whole_frames {
+            self.position.floor()
+        } else {
+            self.position
+        }
+    }
+
     /// Advance once per display callback. The first timestamp establishes the origin.
     /// Stale timestamps and callbacks after completion return None without mutation.
     pub fn tick(&mut self, timestamp_ns: u64) -> Option<TrayTick> {
@@ -73,7 +152,8 @@ impl TrayScheduler<'_> {
             return None;
         }
         let elapsed = timestamp_ns.checked_sub(self.previous.unwrap_or(timestamp_ns))?;
-        let (start, end, rate) = self.player.timing();
+        let (start, end) = self.bounds;
+        let rate = self.player.timing().2;
         // NiQ.doFrame 002a..0060 uses float nanoseconds per frame (0x4e6e6b28).
         let delta = elapsed as f32 / (1e9_f32 / rate / self.speed.abs());
         let next = self.position + delta.copysign(self.speed);
@@ -81,11 +161,7 @@ impl TrayScheduler<'_> {
         self.previous = Some(timestamp_ns);
         self.position = next.clamp(start, end);
         // A04 dispatches the clamped frame before the repeat branch at 00c0.
-        let frame = if self.whole_frames {
-            self.position.floor()
-        } else {
-            self.position
-        };
+        let frame = self.display();
         let repeated = crossed && self.remaining != Some(0);
         if repeated {
             if let Some(left) = &mut self.remaining {
@@ -176,5 +252,60 @@ mod tests {
             .scheduler(0., Some(0), TrayRepeat::Restart, false)
             .unwrap();
         assert_eq!(clock.tick(1), clock.tick(u64::MAX));
+    }
+
+    #[test]
+    fn range_edits_seek_and_preserve_repeat_budget() {
+        let player = player();
+        let mut c = player
+            .scheduler(1., Some(1), TrayRepeat::Restart, false)
+            .unwrap();
+        c.tick(0).unwrap();
+        c.set_range(TrayRange::Frames(3, 4)).unwrap();
+        assert_eq!(c.bounds(), (3., 4.99));
+        assert_eq!(c.tick(500_000_000).unwrap().frame, 3.);
+        assert!(c.tick(700_000_000).unwrap().repeated);
+        c.set_range(TrayRange::Last(3)).unwrap();
+        assert!(c.tick(800_000_000).unwrap().finished);
+        c.set_range(TrayRange::Full).unwrap();
+        assert!(c.tick(900_000_000).is_none());
+    }
+
+    #[test]
+    fn normalized_limits_have_different_rounding() {
+        let player = player();
+        let mut c = player
+            .scheduler(-1., None, TrayRepeat::Reverse, false)
+            .unwrap();
+        c.set_range(TrayRange::MaxProgress(0.875)).unwrap();
+        assert_eq!(c.bounds(), (2., 5.5));
+        assert_eq!(c.tick(1).unwrap().frame, 5.);
+        c.set_range(TrayRange::MinProgress(0.49)).unwrap();
+        assert_eq!(c.bounds(), (3., 5.));
+        c.set_range(TrayRange::First(4)).unwrap();
+        assert!(c.tick(110_000_001).unwrap().repeated);
+        assert_eq!(c.tick(160_000_001).unwrap().frame, 4.5);
+    }
+
+    #[test]
+    fn invalid_and_unchanged_limits_preserve_elapsed_time() {
+        let player = player();
+        let mut c = player
+            .scheduler(1., None, TrayRepeat::Restart, false)
+            .unwrap();
+        c.tick(0).unwrap();
+        c.tick(50_000_000).unwrap();
+        for bad in [
+            TrayRange::Frames(4, 3),
+            TrayRange::MaxProgress(f32::NAN),
+            TrayRange::First(9),
+            TrayRange::Last(0),
+        ] {
+            assert!(c.set_range(bad).is_none());
+        }
+        c.set_range(TrayRange::Frames(-20, 40)).unwrap();
+        assert_eq!(c.tick(100_000_000).unwrap().frame, 3.);
+        c.set_range(TrayRange::Frames(9, 10)).unwrap();
+        assert_eq!(c.bounds(), (6., 6.));
     }
 }
