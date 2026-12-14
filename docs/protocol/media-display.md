@@ -1047,3 +1047,34 @@ earlier framing-only status for offsets.
 **Unknown.** Other profiles and predictor behavior outside the corpus
 remain unverified. The remaining 45 mode 9 text pools have framing checks
 only. A checked word alone does not establish its mapping to a resource.
+
+## Reconstructed translation packs
+
+**Confirmed.** Android 2.26.43.72, 0Pr.<init>, 0Pq.A00 and 0Pq.A01
+consume a little-endian record directory and byte ranges as described
+under [application plurals](#application-quantity-lookup). The last
+eight bytes immediately before the four-byte member type in each
+Superpack member header match the seed-zero XXH64 of the complete pack
+for every XZ-backed asset. This check includes the directory, counts,
+interleaved pointer records and original text bytes.
+
+**Inferred and tested offline.** Retain the directory, convert each
+row's two counts from big to little endian, accumulate the key deltas,
+and pair the first offsets with ordinary lengths and the remainder with
+variant lengths. Emit key, offset and length for plain records. For
+groups emit key and count followed by selector, offset and length per
+variant. Append the pool unchanged. Some pools have odd total lengths,
+so decode UTF-16BE only after slicing the requested byte range.
+The 17 matching whole-member checksums support this layout independently
+of the individual column checksums.
+
+**Observed offline.** Run `cargo run --locked -p xtask -- apk-translation-index
+WhatsApp.1.apk --decode-text --audit-streams` and repeat with
+`--id 0x7f100000`. Each returned 17 verified packs across 67 rows.
+The 17 plain results for 0x7f125273 and 17 default plural templates
+matched their recorded byte lengths when re-encoded. The library can
+select a specific quantity with Row::lookup or apply locale precedence
+through Translations on the returned pack.
+
+**Unknown.** Mode 9 pool reconstruction and the whole-member checksums
+of the remaining 45 assets remain open. No device rendering was tested.

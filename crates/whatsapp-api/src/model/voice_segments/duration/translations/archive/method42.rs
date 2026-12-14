@@ -247,7 +247,7 @@ pub(super) fn parse<'a>(stream: &Stream<'a>, index: usize) -> Option<[Block<'a>;
 /// Index zero selects a compressed text pool, index one the offset column.
 /// XZ pools and unsupported frames return None.
 pub fn blocks(data: &[u8], index: usize) -> Option<[Block<'_>; 2]> {
-    let (_, streams) = super::parse(data)?;
+    let (_, _, streams) = super::parse(data)?;
     let stream = streams.get(index)?;
     if stream.method != 42 {
         return None;

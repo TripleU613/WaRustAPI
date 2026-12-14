@@ -72,6 +72,9 @@ enum Cmd {
         /// Verify XZ and offset columns and check method 42 text framing.
         #[arg(long)]
         audit_streams: bool,
+        /// Verify whole XZ-backed packs and include direct plain or default plural text.
+        #[arg(long)]
+        decode_text: bool,
         apk: PathBuf,
         #[arg(long, default_value = "0x7f125273")]
         id: String,
@@ -428,7 +431,8 @@ fn main() -> ExitCode {
             apk,
             id,
             audit_streams,
-        } => translation_index::run(&apk, &id, audit_streams),
+            decode_text,
+        } => translation_index::run(&apk, &id, audit_streams, decode_text),
         Cmd::ApkFileIndex { apk } => apk_files::export(&apk),
         Cmd::ApkFileDiff { old, new } => apk_files::compare(&old, &new),
         Cmd::ApkResearchDiff { old, new } => bundle::compare(&old, &new),

@@ -1,5 +1,5 @@
 //! Offline index of Android 2.26.43.72 single-member translation archives.
-//! Layout inferred from all 62 strings assets. This reads metadata only.
+//! Layout inferred from all 62 strings assets. Full reconstruction supports XZ pools.
 pub mod method42;
 use super::super::{integer, take, word};
 
@@ -19,6 +19,25 @@ pub struct Row {
     pub forms: [Option<u16>; 6],
 }
 
+impl Row {
+    /// Look up one ID in this row only, using the unpacked member from the
+    /// same archive. Quantity lookup falls back to the group's other form.
+    pub fn lookup(
+        &self,
+        pack: &[u8],
+        id: u32,
+        category: Option<super::super::Quantity>,
+    ) -> Option<String> {
+        let selected = super::Translations {
+            asset: String::new(),
+            parents: vec![self.tag.clone()],
+        };
+        match category {
+            None => selected.get(pack, id),
+            Some(q) => selected.quantity(pack, id, q),
+        }
+    }
+}
 fn number(data: &mut &[u8]) -> Option<usize> {
     usize::try_from(u64::from_le_bytes(take(data)?)).ok()
 }
@@ -33,7 +52,7 @@ struct Stream<'a> {
     payload: &'a [u8],
 }
 
-fn parse(data: &[u8]) -> Option<(usize, Vec<Stream<'_>>)> {
+fn parse(data: &[u8]) -> Option<(usize, u64, Vec<Stream<'_>>)> {
     // Single file, common version, declared archive length, and two C strings.
     if data.get(..8)? != [0, 1, 0xc0, 0x50, 1, 0xaf, 0xab, 5]
         || integer(&mut data.get(12..)?)? != 1
@@ -52,7 +71,7 @@ fn parse(data: &[u8]) -> Option<(usize, Vec<Stream<'_>>)> {
     }
     rest = rest.get(end..)?.strip_prefix(b"\0pack\0")?;
     let total = number(&mut rest)?;
-    rest = rest.get(8..)?;
+    let checksum = u64::from_le_bytes(take(&mut rest)?);
     if !matches!(integer(&mut rest)?, 2 | 3) {
         return None;
     }
@@ -85,7 +104,7 @@ fn parse(data: &[u8]) -> Option<(usize, Vec<Stream<'_>>)> {
     if !matches!(streams.len(), 5 | 8) {
         return None;
     }
-    Some((total, streams))
+    Some((total, checksum, streams))
 }
 
 impl Stream<'_> {
@@ -126,7 +145,7 @@ pub fn audit(
     data: &[u8],
     mut xz: impl FnMut(&[u8], usize) -> Option<Vec<u8>>,
 ) -> Option<Vec<StreamCheck>> {
-    let (_, streams) = parse(data)?;
+    let (_, _, streams) = parse(data)?;
     let mut result = Vec::new();
     for (index, stream) in streams.iter().enumerate() {
         let blocks = match stream.method {
@@ -168,10 +187,75 @@ pub fn inspect(
         0x7f12_0000..=0x7f12_565f => (id - 0x7f12_0000 + 0x374) as u16,
         _ => return None,
     };
-    let (total, streams) = parse(data)?;
+    let (total, _, streams) = parse(data)?;
+    walk(total, &streams, key, &mut xz, None)
+}
+
+/// Reassemble a translation .pack for Translations::get and quantity.
+/// Supports XZ text pools with mode 2 offsets. Returns None for unsupported
+/// archives or any column or whole-member checksum failure. The callback
+/// must bound XZ output to the requested number of bytes.
+pub fn unpack(data: &[u8], mut xz: impl FnMut(&[u8], usize) -> Option<Vec<u8>>) -> Option<Vec<u8>> {
+    let (total, checksum, streams) = parse(data)?;
+    let text = streams[0].checked_xz(4 * 1024 * 1024, &mut xz)?;
+    let offsets = method42::decode(&streams[1])?;
+    let mut pack = Pack {
+        bytes: Vec::new(),
+        offsets: &offsets,
+        variant: streams[2].size / 2,
+        plain: 0,
+        text: &text,
+    };
+    // A quantity key forces the same traversal to include every form.
+    walk(total, &streams, 0, &mut xz, Some(&mut pack))?;
+    pack.finish(total, checksum)
+}
+
+struct Pack<'a> {
+    bytes: Vec<u8>,
+    offsets: &'a [u32],
+    variant: usize,
+    plain: usize,
+    text: &'a [u8],
+}
+
+impl Pack<'_> {
+    // 0Pr.<init> and 0Pq.A00: little-endian offset and byte length.
+    // The second column puts all plain entries before any variants.
+    fn pointer(&mut self, form: bool, length: u16) -> Option<()> {
+        let index = if form {
+            &mut self.variant
+        } else {
+            &mut self.plain
+        };
+        let offset = *self.offsets.get(*index)?;
+        self.text
+            .get(offset as usize..)?
+            .get(..usize::from(length))?;
+        *index += 1;
+        self.bytes.extend(offset.to_le_bytes());
+        self.bytes.extend(length.to_le_bytes());
+        Some(())
+    }
+    fn finish(mut self, total: usize, checksum: u64) -> Option<Vec<u8>> {
+        self.bytes.extend(self.text);
+        (self.variant == self.offsets.len()
+            && self.bytes.len() == total
+            && xxh64(&self.bytes, 0) == checksum)
+            .then_some(self.bytes)
+    }
+}
+
+fn walk(
+    total: usize,
+    streams: &[Stream<'_>],
+    key: u16,
+    xz: &mut impl FnMut(&[u8], usize) -> Option<Vec<u8>>,
+    mut pack: Option<&mut Pack<'_>>,
+) -> Option<Vec<Row>> {
     // Only the row directory, lengths and delta-coded IDs need XZ. Never
     // allocate according to the declared text pool or offset stream sizes.
-    let mut decode = |s: &Stream| s.checked_xz(128 * 1024, &mut xz);
+    let mut decode = |s: &Stream| s.checked_xz(128 * 1024, xz);
     let meta = decode(
         streams[3..]
             .iter()
@@ -263,7 +347,14 @@ pub fn inspect(
     let mut sizes = form_lengths.as_slice();
     let mut ids = ids.as_slice();
     let mut lengths = lengths.as_slice();
+    if let Some(p) = pack.as_mut() {
+        p.bytes.extend(&meta[..11 + 11 * count]);
+    }
     for row in &mut rows {
+        if let Some(p) = pack.as_mut() {
+            p.bytes.extend((row.plain as u16).to_le_bytes());
+            p.bytes.extend((row.plural as u16).to_le_bytes());
+        }
         let mut current = 0u16;
         for _ in 0..row.plain {
             let delta = u16::from_be_bytes(take(&mut ids)?);
@@ -275,6 +366,10 @@ pub fn inspect(
                 return None;
             }
             let length = u16::from_be_bytes(take(&mut lengths)?);
+            if let Some(p) = pack.as_mut() {
+                p.bytes.extend(current.to_le_bytes());
+                p.pointer(false, length)?;
+            }
             if current == key {
                 row.length = Some(length);
             }
@@ -296,6 +391,10 @@ pub fn inspect(
             if !(1..=6).contains(&count) {
                 return None;
             }
+            if let Some(p) = pack.as_mut() {
+                p.bytes.extend(current.to_le_bytes());
+                p.bytes.push(count);
+            }
             let mut previous = 0;
             for i in 0..count {
                 let slot = slots.next()?;
@@ -304,6 +403,10 @@ pub fn inspect(
                 }
                 previous = slot;
                 let length = u16::from_be_bytes(take(&mut sizes)?);
+                if let Some(p) = pack.as_mut() {
+                    p.bytes.push(slot);
+                    p.pointer(true, length)?;
+                }
                 if current == key {
                     row.forms[usize::from(slot)] = Some(length);
                 }
@@ -320,6 +423,27 @@ pub fn inspect(
 mod tests {
     use super::*;
 
+    #[test]
+    fn member_checksum_covers_reordered_pointers_and_text() {
+        let make = || Pack {
+            bytes: vec![],
+            offsets: &[2, 0],
+            plain: 0,
+            variant: 1,
+            text: b"abc",
+        };
+        let mut p = make();
+        assert_eq!(p.pointer(false, 2), None);
+        p.pointer(false, 1).unwrap();
+        p.pointer(true, 2).unwrap();
+        let expected = b"\x02\0\0\0\x01\0\0\0\0\0\x02\0abc";
+        let hash = xxh64(expected, 0);
+        assert_eq!(p.finish(expected.len(), hash).unwrap(), expected);
+        let mut p = make();
+        p.pointer(false, 1).unwrap();
+        p.pointer(true, 2).unwrap();
+        assert!(p.finish(expected.len(), hash ^ 1).is_none());
+    }
     // Identity decoder behind the XZ signature isolates the column layout.
     fn fixture() -> Vec<u8> {
         archive(None)
@@ -368,6 +492,44 @@ mod tests {
         let size = b.len() as u64;
         b[16..24].copy_from_slice(&size.to_le_bytes());
         b
+    }
+
+    #[test]
+    fn reconstructed_row_uses_plain_and_form_offsets() {
+        use super::super::super::Quantity;
+        let data = archive(Some(vec![0, 2]));
+        let (total, _, streams) = parse(&data).unwrap();
+        let mut p = Pack {
+            bytes: vec![],
+            offsets: &[0, 5, 14, 15],
+            plain: 0,
+            variant: 2,
+            text: b"hello123456789xyz",
+        };
+        let rows = walk(
+            total,
+            &streams,
+            0,
+            &mut |x, _| Some(x[6..].to_vec()),
+            Some(&mut p),
+        )
+        .unwrap();
+        p.bytes.extend(p.text);
+        let row = &rows[0];
+        assert_eq!(
+            row.lookup(&p.bytes, 0x7f120000, None).as_deref(),
+            Some("hello")
+        );
+        assert_eq!(
+            row.lookup(&p.bytes, 0x7f100000, Some(Quantity::One))
+                .as_deref(),
+            Some("yz")
+        );
+        assert_eq!(
+            row.lookup(&p.bytes, 0x7f100000, Some(Quantity::Few))
+                .as_deref(),
+            Some("x")
+        );
     }
 
     #[test]

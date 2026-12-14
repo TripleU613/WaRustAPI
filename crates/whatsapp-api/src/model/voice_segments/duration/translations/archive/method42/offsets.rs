@@ -6,7 +6,7 @@ use std::collections::HashMap;
 /// Reconstruct the second translation column as big-endian words in archive
 /// order. Returns None for unsupported profiles, excessive work or bad checksums.
 pub fn offsets(data: &[u8]) -> Option<Vec<u32>> {
-    let (_, streams) = super::super::parse(data)?;
+    let (_, _, streams) = super::super::parse(data)?;
     decode(streams.get(1)?)
 }
 

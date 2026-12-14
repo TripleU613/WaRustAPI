@@ -1,5 +1,7 @@
 **Animated WAS timing (2026-12-14, offline).** [Scalar keyframes](docs/protocol/sticker-packs.md#animated-time-remapping) support holds, linear segments, cubic easing and incoming control correction on backwards paths. Expressions and unsupported curves retain the host fallback.
 
+**Application text reconstruction (2026-12-14, offline).** [Complete packs](docs/protocol/media-display.md#reconstructed-translation-packs) verify for all 17 XZ-backed assets. The other 45 still require mode 9.
+
 **Superpack offset decoding (2026-12-14, offline).** [All 62 offset streams](docs/protocol/media-display.md#method-42-offsets) match their checksums. The remaining 45 compressed text pools still need decoding.
 
 **Superpack adaptive reads (2026-12-14, offline).** [Method 42 models](docs/protocol/media-display.md#method-42-adaptive-reads) support decisions and tree symbols. The application schedule and reconstructed bytes remain unverified.
