@@ -3225,6 +3225,62 @@
       "description": "Merge ordered candidates with first-match retention."
     },
     {
+      "symbol": "whatsapp_api::model::sticker_pack::ReactionCache",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Six cached status reply slots, initially loading. Keep local sticker indices stable."
+    },
+    {
+      "symbol": "whatsapp_api::model::sticker_pack::ReactionCell",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Loading, Sticker(index) or Failed."
+    },
+    {
+      "symbol": "whatsapp_api::model::sticker_pack::ReactionView",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Local observer snapshot with a0y, a0g, enabled, direct_children, adapter, pager and page_children."
+    },
+    {
+      "symbol": "whatsapp_api::model::sticker_pack::ReactionUpdate",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Bind (paged, cells) or Fallback (paged, select_emoji, notify_stickers) display operation."
+    },
+    {
+      "symbol": "whatsapp_api::model::sticker_pack::ReactionCache::VIEW_IDS",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Android 2.26.43.72 image resource identifiers in sticker list order."
+    },
+    {
+      "symbol": "whatsapp_api::model::sticker_pack::ReactionCache::has_sticker_page",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Whether the current adapter includes recent stickers after emoji."
+    },
+    {
+      "symbol": "whatsapp_api::model::sticker_pack::ReactionCache::open",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Emit eligible cached display operations and return whether a refresh is requested."
+    },
+    {
+      "symbol": "whatsapp_api::model::sticker_pack::ReactionCache::complete",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Emit eligible updates using the previous page list and store the six-slot result even if detached. Returns false on a size mismatch."
+    },
+    {
       "symbol": "whatsapp_api::model::sticker_pack::RecentReaction",
       "x-cli": null,
       "x-transport": ["library"],

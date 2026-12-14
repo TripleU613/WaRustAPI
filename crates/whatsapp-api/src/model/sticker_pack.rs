@@ -1,4 +1,6 @@
 //! Private metadata from Android sticker pack messages.
+mod reaction_cache;
+pub use reaction_cache::{ReactionCache, ReactionCell, ReactionUpdate, ReactionView};
 mod reactions;
 pub use reactions::{
     InstalledReactionPack, ReactionGrid, ReactionSticker, RecentReaction, StarredReaction,

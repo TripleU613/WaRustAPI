@@ -1,0 +1,19 @@
+# APK-derived structural disassembly: LX/92L;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method <clinit>(V) flags=0x10009 registers=4
+  # full signature: LX/92L;-><clinit>()V
+  0000..0002 op=12 const/4 v3, #0x0
+  0002..0004 op=12 const/4 v2, #0x1
+  0004..0006 op=12 const/4 v0, #0x2
+  0006..000a op=23 new-array v1, v0, [LX/9an;
+  000a..000e op=62 sget-object v0, LX/9an;->A02:LX/9an;
+  000e..0012 op=4d aput-object v0, v1, v3
+  0012..0016 op=62 sget-object v0, LX/9an;->A03:LX/9an;
+  0016..001a op=4d aput-object v0, v1, v2
+  001a..001e op=69 sput-object v1, LX/92L;->A0D:[LX/9an;
+  001e..0020 op=0e return-void
+  # exception table: 0 try range(s)
+.end method

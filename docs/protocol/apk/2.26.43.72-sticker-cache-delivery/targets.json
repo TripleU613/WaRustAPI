@@ -1,0 +1,41 @@
+{
+  "previewArhinvokeSuspend": {
+    "class": "LX/Arh;",
+    "file": "previewArhinvokeSuspend.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "invokeSuspend",
+    "method_shorty": "LL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/sticker_pack/reaction_cache.rs"
+    ]
+  },
+  "previewAriA00": {
+    "class": "LX/Ari;",
+    "file": "previewAriA00.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A00",
+    "method_shorty": "LLLLLI",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/sticker_pack/reaction_cache.rs"
+    ]
+  },
+  "previewAriinvokeSuspend": {
+    "class": "LX/Ari;",
+    "file": "previewAriinvokeSuspend.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "invokeSuspend",
+    "method_shorty": "LL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/sticker_pack/reaction_cache.rs"
+    ]
+  }
+}

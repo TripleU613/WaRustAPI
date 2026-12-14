@@ -1,0 +1,54 @@
+{
+  "preview08wA0G": {
+    "class": "LX/08w;",
+    "file": "preview08wA0G.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0G",
+    "method_shorty": "ILL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/sticker_pack/reaction_cache.rs"
+    ]
+  },
+  "preview92LA01": {
+    "class": "LX/92L;",
+    "file": "preview92LA01.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A01",
+    "method_shorty": "LL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/sticker_pack/reaction_cache.rs"
+    ]
+  },
+  "preview9anclinit": {
+    "class": "LX/9an;",
+    "file": "preview9anclinit.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "<clinit>",
+    "method_shorty": "V",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/sticker_pack/reaction_cache.rs"
+    ]
+  },
+  "previewReplyA5i": {
+    "class": "Lcom/whatsapp/status/playback/reply/StatusReplyActivity;",
+    "file": "previewReplyA5i.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A5i",
+    "method_shorty": "VLLL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/sticker_pack/reaction_cache.rs"
+    ]
+  }
+}

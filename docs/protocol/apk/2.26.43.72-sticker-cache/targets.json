@@ -1,0 +1,67 @@
+{
+  "previewAPDA00": {
+    "class": "LX/APD;",
+    "file": "previewAPDA00.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A00",
+    "method_shorty": "VLL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/sticker_pack/reaction_cache.rs"
+    ]
+  },
+  "previewArhinit": {
+    "class": "LX/Arh;",
+    "file": "previewArhinit.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "<init>",
+    "method_shorty": "VLLLII",
+    "methods": 2,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/sticker_pack/reaction_cache.rs"
+    ]
+  },
+  "previewReactionA03": {
+    "class": "Lcom/whatsapp/status/playback/app/StickerReactionRepository;",
+    "file": "previewReactionA03.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A03",
+    "method_shorty": "VL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/sticker_pack/reaction_cache.rs"
+    ]
+  },
+  "previewReactionclinit": {
+    "class": "Lcom/whatsapp/status/playback/app/StickerReactionRepository;",
+    "file": "previewReactionclinit.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "<clinit>",
+    "method_shorty": "V",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/sticker_pack/reaction_cache.rs"
+    ]
+  },
+  "previewReactioninit": {
+    "class": "Lcom/whatsapp/status/playback/app/StickerReactionRepository;",
+    "file": "previewReactioninit.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "<init>",
+    "method_shorty": "V",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/sticker_pack/reaction_cache.rs"
+    ]
+  }
+}

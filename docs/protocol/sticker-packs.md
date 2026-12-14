@@ -354,3 +354,15 @@ At 027c–02aa and 035c–038a [3q0.A1b](apk/2.26.43.72-status-sticker-sources/p
 **Inferred mapping.** ReactionGrid::from_history returns the grid and stale ReactionSticker.index values. Supply resolved recent metadata and paths, an absent starred file for a failed initial lookup, and still_present for the recheck. Call append_installed and discover on the returned grid. No local data is deleted.
 
 **Unknown.** Equal timestamps have no SQL tie breaker. Rust preserves supplied order. Runtime limits, file recovery, database effects and handset presentation remain unverified.
+
+### Status reaction cache
+
+**Confirmed in Android 2.26.43.72.** StickerReactionRepository [static initialization](apk/2.26.43.72-sticker-cache/previewReactionclinit.txt) builds six 9TK loading entries. The [constructor](apk/2.26.43.72-sticker-cache/previewReactioninit.txt) assigns that list to A00. [A03](apk/2.26.43.72-sticker-cache/previewReactionA03.txt) presents A00 to a reachable observer, then schedules a six-slot refresh on the first entry outside 9TI. The scan still runs if the weak reference is gone. [Arh case 11](apk/2.26.43.72-sticker-cache-delivery/previewArhinvokeSuspend.txt) passes the count to [A02](apk/2.26.43.72-status-sticker-grid/previewReactionA02.txt), which wraps selected records in 9TI and pads with 9TJ failures. At 0600 it selects [Ari case 27](apk/2.26.43.72-sticker-cache-delivery/previewAriinvokeSuspend.txt). The callback at 1426 precedes the write to A00 at 142c. A cleared reference skips the callback and still reaches the write.
+
+**Confirmed in Android 2.26.43.72.** [APD.A00](apk/2.26.43.72-sticker-cache/previewAPDA00.txt) requires setting 0x3ecd and either A0Y false or A0g true. It checks the direct grid before the mounted pager grid. [92L.A01](apk/2.26.43.72-sticker-cache-view/preview92LA01.txt) reads the previous cache. All failures give only EMOJI. Otherwise the [adapter order](apk/2.26.43.72-sticker-cache-pages/preview92Lclinit.txt) is EMOJI then RECENT_STICKERS per [9an](apk/2.26.43.72-sticker-cache-view/preview9anclinit.txt). A restored sticker page can therefore be absent during the completion callback and available at the next open.
+
+[StatusReplyActivity.A5i](apk/2.26.43.72-sticker-cache-view/previewReplyA5i.txt) requires six entries and six children. Six errors with an adapter hide the grid and type controls and select emoji when a pager exists. Other results bind via [A4J.A01](apk/2.26.43.72-sticker-cache-layout/previewA4Jclinit.txt) at 0120–01c8. With 0x3ecd enabled individual errors hide their image, loading cells use drawable 0x7f080c78 and 9TI supplies the sticker.
+
+**Inferred mapping.** ReactionCache::open reports refresh demand. The caller passes a completed ReactionGrid to complete. The cache retains stable caller indices and emits display operations synchronously. It rejects a grid with a capacity other than six at the Rust boundary. Use None for an expired observer.
+
+**Unknown.** Runtime activity flag meanings, callback timing, widget mutations between callbacks and handset rendering remain unverified. A ReactionView snapshots both targets for one delivery.

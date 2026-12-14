@@ -1,3 +1,5 @@
+**Status reaction cache (2026-12-13, offline).** [Six-slot presentation](docs/protocol/sticker-packs.md#status-reaction-cache) shows cached selections before requesting refresh and models the emoji fallback when all slots fail. The caller supplies screen state and completed grids. Handset rendering remains unverified.
+
 **Recent and starred reaction stickers (2026-12-13, offline).** [History selection](docs/protocol/sticker-packs.md#recent-and-starred-reaction-stickers) fills the grid before installed packs and discovery. It reports stale starred entries by local index. No files or database rows are changed. Handset behavior remains unverified.
 
 **Installed reaction pack order (2026-12-13, offline).** [Installed source selection](docs/protocol/sticker-packs.md#installed-reaction-pack-order) assigns missing ranks in a caller-owned table and prioritizes avatar packs within the first-party source. Database reads, provider access and handset presentation remain unverified.

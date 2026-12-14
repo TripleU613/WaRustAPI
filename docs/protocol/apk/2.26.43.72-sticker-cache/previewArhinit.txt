@@ -1,0 +1,34 @@
+# APK-derived structural disassembly: LX/Arh;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method <init>(VLLLII) flags=0x10001 registers=7
+  # full signature: LX/Arh;-><init>(LX/90i;LX/0cf;[III)V
+  0000..0004 op=59 iput v6, v1, LX/Arh;->$t:I
+  0004..0008 op=5b iput-object v2, v1, LX/Arh;->A03:Ljava/lang/Object;
+  0008..000e op=2b packed-switch v6, payload@0x2c, cases=[2:@0x20, 3:@0x20], default@0xe
+  000e..0012 op=59 iput v5, v1, LX/Arh;->A00:I
+  0012..0016 op=5b iput-object v4, v1, LX/Arh;->A02:Ljava/lang/Object;
+  0016..0018 op=12 const/4 v0, #0x2
+  0018..001e op=70 invoke-direct {v1, v0, v3}, LX/0cj;-><init>(ILX/0cf;)V
+  001e..0020 op=0e return-void
+  0020..0024 op=5b iput-object v4, v1, LX/Arh;->A02:Ljava/lang/Object;
+  0024..0028 op=59 iput v5, v1, LX/Arh;->A00:I
+  0028..002a op=28 goto -0x9
+  002a..002c op=00 nop
+  002c..003c op=00 packed-switch-payload size=2
+  # exception table: 0 try range(s)
+.end method
+
+.method <init>(VLLLII) flags=0x10001 registers=7
+  # full signature: LX/Arh;-><init>(Ljava/lang/Object;Ljava/lang/Object;LX/0cf;II)V
+  0000..0004 op=59 iput v6, v1, LX/Arh;->$t:I
+  0004..0008 op=5b iput-object v3, v1, LX/Arh;->A03:Ljava/lang/Object;
+  0008..000c op=5b iput-object v2, v1, LX/Arh;->A02:Ljava/lang/Object;
+  000c..0010 op=59 iput v5, v1, LX/Arh;->A00:I
+  0010..0012 op=12 const/4 v0, #0x2
+  0012..0018 op=70 invoke-direct {v1, v0, v4}, LX/0cj;-><init>(ILX/0cf;)V
+  0018..001a op=0e return-void
+  # exception table: 0 try range(s)
+.end method
