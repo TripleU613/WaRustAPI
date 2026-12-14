@@ -125,7 +125,7 @@ impl std::fmt::Debug for InstalledReactionPack<'_, '_> {
 
 // A3b.A01, 08u.<clinit> and 3q7.A0O. Java URLEncoder uses UTF-8,
 // leaves '*' literal, escapes '~' and turns a space into '+'.
-fn provider_key(first: &str, second: &str) -> String {
+pub(crate) fn provider_key(first: &str, second: &str) -> String {
     const HEX: &[u8; 16] = b"0123456789ABCDEF";
     let mut key = String::new();
     for b in first.bytes() {

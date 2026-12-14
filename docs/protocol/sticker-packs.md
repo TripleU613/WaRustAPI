@@ -696,3 +696,13 @@ of equal positions from imported Android databases remain unverified.
 **Inferred mapping.** PackInstallation::from_archive marks successful saves and replacements unseen in the encrypted catalog. Ordinary edits preserve the marker. TraySection::scroll_position and select_ready take separate adapter and ready-list inputs. Rust checks the stored snapshot before clearing a marker. A stale selection leaves the replacement untouched.
 
 **Unknown.** Handset timing and selection during other view-model states remain unverified.
+
+### Uninstall routing
+
+**Confirmed in Android 2.26.43.72.** [0gb.A0O](apk/2.26.43.72-sticker-uninstall/preview0gbA0O.txt) compares the exact ID meta-avatar and cause 02X.A01 at 000a–0028. The diagnostic names automatic avatar 360 teardown. It returns true before lookup even when the one-time log is suppressed. Ordinary local removal clears the unseen marker and calls ABM.A01 with keep-order false.
+
+An ASCII space selects the provider path. [A3b.A00](apk/2.26.43.72-sticker-uninstall/previewA3bA00.txt) splits at the first space and decodes only the prefix. [A3b.A01](apk/2.26.43.72-sticker-uninstall/previewA3bA01.txt) encodes that prefix with Java form encoding and 08u.A0C (UTF-8). [A8k.A05](apk/2.26.43.72-sticker-uninstall/previewA8kA05.txt) binds the two arguments to authority and sticker_pack_id in that order. [A8w.A07](apk/2.26.43.72-sticker-uninstall/previewA8wA07.txt) cleans provider files and emoji mappings and reports whether a whitelist row was removed.
+
+**Inferred mapping.** InstalledPack::uninstall returns PreservedAvatar before any write. Local removal uses the encrypted snapshot check. ProviderPackId reuses reaction ordering's encoder. A decoded pair is returned for separate provider handling. Malformed escapes and invalid UTF-8 leave local records intact. Rust rejects invalid UTF-8 even if a platform decoder might replace it.
+
+**Unknown.** Android provider storage, callbacks, and device-level deletion outcomes remain unverified. The Rust dispatcher does not delete third-party data.

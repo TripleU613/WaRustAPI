@@ -2065,6 +2065,27 @@
       "description": "Marker outcome for unchanged, seen or stale pack selections."
     },
     {
+      "symbol": "whatsapp_api::store::sticker_pack::UninstallCause",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Explicit user removal or automatic avatar teardown for InstalledPack::uninstall."
+    },
+    {
+      "symbol": "whatsapp_api::store::sticker_pack::PackUninstall",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Protected avatar, provider handoff, malformed provider key or local snapshot removal."
+    },
+    {
+      "symbol": "whatsapp_api::store::sticker_pack::ProviderPackId",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Decoded provider authority and literal pack identifier with canonical Android form encoding."
+    },
+    {
       "symbol": "whatsapp_api::store::sticker_pack::InstalledSticker",
       "x-cli": null,
       "x-transport": ["library"],

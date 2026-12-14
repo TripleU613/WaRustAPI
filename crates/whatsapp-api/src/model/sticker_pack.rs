@@ -17,6 +17,7 @@ pub use reaction_image::{
 mod reaction_cache;
 pub use reaction_cache::{ReactionCache, ReactionCell, ReactionUpdate, ReactionView};
 mod reactions;
+pub(crate) use reactions::provider_key;
 pub use reactions::{
     InstalledReactionPack, ReactionGrid, ReactionSticker, RecentReaction, StarredReaction,
 };

@@ -1,5 +1,7 @@
 //! Encrypted local custom pack snapshots. Android 2.26.43.72 A8a.A02,
 //! ABH.A04 and AEC.A08 supply the fields, order and transaction boundary.
+mod uninstall;
+pub use uninstall::{PackUninstall, ProviderPackId, UninstallCause};
 mod seen;
 pub use seen::{SectionSource, SeenChange, TraySection};
 mod catalog;

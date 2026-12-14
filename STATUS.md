@@ -1,3 +1,5 @@
+**Sticker uninstall routing (2026-12-13, offline).** [Avatar preservation and provider IDs](docs/protocol/sticker-packs.md#uninstall-routing) distinguish automatic teardown from explicit deletion. Third-party storage cleanup remains open.
+
 **Sticker pack visibility (2026-12-13, offline).** [Archive installs and picker taps](docs/protocol/sticker-packs.md#sticker-section-visibility) update encrypted unseen markers. Deferred jumps preserve them. Device timing remains unverified.
 
 **Sticker pack reordering (2026-12-13, offline).** [Display order and drag persistence](docs/protocol/sticker-packs.md#reordering-installed-packs) cover avatar priority, position changes, stale edits and unseen markers. Device gestures remain unverified.

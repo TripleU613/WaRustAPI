@@ -389,6 +389,79 @@ mod tests {
         assert!(s.read(InstalledPack::catalog).unwrap()[0].1);
     }
     #[test]
+    fn uninstall_isolates_provider_keys_and_preserves_avatar_only_on_teardown() {
+        use super::super::{PackUninstall::*, UninstallCause::*};
+        let dir = tempfile::tempdir().unwrap();
+        let path = dir.path().join("packs.redb");
+        let open = |create| {
+            ProtocolStore::open(OpenOptions {
+                path: path.clone(),
+                account_id: AccountId::new("fixture").unwrap(),
+                key_source: Arc::new(StaticKeySource::new(MasterKey::from_bytes([43; 32]))),
+                create,
+            })
+            .unwrap()
+        };
+        let s = open(true);
+
+        let avatar = plan("meta-avatar", "avatar");
+        let provider = plan("test+authority id 1", "third-party");
+        let malformed = plan("%zz id", "malformed");
+        let other = plan("meta-avatar-2", "ordinary");
+        s.write(|tx| {
+            for pack in [&avatar, &provider, &malformed, &other] {
+                assert!(pack.save(tx, None)?);
+                assert!(pack.pack().set_unseen(tx, true)?);
+            }
+            assert_eq!(
+                avatar.pack().uninstall(tx, AutomaticAvatarTeardown)?,
+                PreservedAvatar
+            );
+            let Provider(id) = provider.pack().uninstall(tx, User)? else {
+                panic!("wrong route")
+            };
+            assert_eq!(id.authority, "test authority");
+            assert_eq!(id.identifier, "id 1");
+            assert_eq!(malformed.pack().uninstall(tx, User)?, InvalidProviderId);
+            assert_eq!(
+                other.pack().uninstall(tx, AutomaticAvatarTeardown)?,
+                Local(PackRemoval::Removed {
+                    stickers: 1,
+                    android_success: true
+                })
+            );
+            Ok(())
+        })
+        .unwrap();
+        drop(s);
+        let s = open(false);
+        let catalog = s.read(InstalledPack::catalog).unwrap();
+        assert_eq!(catalog.len(), 3);
+        assert!(catalog.iter().all(|(_, unseen)| *unseen));
+        s.read(|tx| {
+            assert_eq!(avatar.pack().sticker_bytes(tx, 0)?.unwrap(), b"shared");
+            assert_eq!(avatar.pack().tray_bytes(tx)?.unwrap(), b"tray");
+            Ok(())
+        })
+        .unwrap();
+        s.write(|tx| {
+            assert_eq!(
+                avatar.pack().uninstall(tx, User)?,
+                Local(PackRemoval::Removed {
+                    stickers: 1,
+                    android_success: true
+                })
+            );
+            assert_eq!(
+                avatar.pack().uninstall(tx, User)?,
+                Local(PackRemoval::Stale)
+            );
+            Ok(())
+        })
+        .unwrap();
+        assert_eq!(s.read(InstalledPack::catalog).unwrap().len(), 2);
+    }
+    #[test]
     fn deletion_checks_snapshot_and_keeps_or_discards_order() {
         let dir = tempfile::tempdir().unwrap();
         let path = dir.path().join("packs.redb");

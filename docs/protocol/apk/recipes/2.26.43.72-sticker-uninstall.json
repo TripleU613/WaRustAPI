@@ -1,0 +1,62 @@
+{
+  "apk_sha256": "887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e",
+  "include_exception_tables": true,
+  "include_register_flow": true,
+  "include_method_signatures": true,
+  "targets": {
+    "preview0gbA0O": {
+      "rust_files": [
+        "crates/whatsapp-api/src/store/sticker_pack/uninstall.rs"
+      ],
+      "anchors": [],
+      "method": "A0O",
+      "class": "LX/0gb;",
+      "method_shorty": "ZLLZ"
+    },
+    "previewA3bA00": {
+      "rust_files": [
+        "crates/whatsapp-api/src/store/sticker_pack/uninstall.rs"
+      ],
+      "anchors": [],
+      "method": "A00",
+      "class": "LX/A3b;",
+      "method_shorty": "LL"
+    },
+    "previewA3bA01": {
+      "rust_files": [
+        "crates/whatsapp-api/src/store/sticker_pack/uninstall.rs"
+      ],
+      "anchors": [],
+      "method": "A01",
+      "class": "LX/A3b;",
+      "method_shorty": "LLL"
+    },
+    "preview08uclinit": {
+      "rust_files": [
+        "crates/whatsapp-api/src/store/sticker_pack/uninstall.rs"
+      ],
+      "anchors": [],
+      "method": "<clinit>",
+      "class": "LX/08u;",
+      "method_shorty": "V"
+    },
+    "previewA8wA07": {
+      "rust_files": [
+        "crates/whatsapp-api/src/store/sticker_pack/uninstall.rs"
+      ],
+      "anchors": [],
+      "method": "A07",
+      "class": "LX/A8w;",
+      "method_shorty": "ZLL"
+    },
+    "previewA8kA05": {
+      "rust_files": [
+        "crates/whatsapp-api/src/store/sticker_pack/uninstall.rs"
+      ],
+      "anchors": [],
+      "method": "A05",
+      "class": "LX/A8k;",
+      "method_shorty": "ZLL"
+    }
+  }
+}

@@ -1,0 +1,137 @@
+# APK-derived structural disassembly: LX/08u;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method <clinit>(V) flags=0x10009 registers=6
+  # full signature: LX/08u;-><clinit>()V
+  0000..0006 op=71 invoke-static {}, LX/010;->A00()Ljava/lang/String;
+  0006..0008 op=0c move-result-object v2
+  0008..000c op=69 sput-object v2, LX/08u;->A04:Ljava/lang/String;
+  000c..0010 op=69 sput-object v2, LX/08u;->A06:Ljava/lang/String;
+  0010..0014 op=22 new-instance v1, Ljava/lang/StringBuilder;
+  0014..001a op=70 invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
+  001a..0020 op=6e invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  0020..0024 op=1a const-string v0, ".fileprovider"
+  0024..002a op=6e invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  002a..0030 op=6e invoke-virtual {v1}, Ljava/lang/Object;->toString()Ljava/lang/String;
+  0030..0032 op=0c move-result-object v0
+  0032..0036 op=69 sput-object v0, LX/08u;->A07:Ljava/lang/String;
+  0036..003a op=1a const-string v0, "android.resource://"
+  003a..003e op=22 new-instance v1, Ljava/lang/StringBuilder;
+  003e..0044 op=70 invoke-direct {v1, v0}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+  0044..004a op=6e invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  004a..004e op=1a const-string v0, "/"
+  004e..0054 op=6e invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  0054..005a op=6e invoke-virtual {v1}, Ljava/lang/Object;->toString()Ljava/lang/String;
+  005a..005c op=0c move-result-object v0
+  005c..0060 op=69 sput-object v0, LX/08u;->A05:Ljava/lang/String;
+  0060..0064 op=22 new-instance v1, Ljava/lang/StringBuilder;
+  0064..006a op=70 invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
+  006a..0070 op=6e invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  0070..0074 op=1a const-string v0, ".permission.BROADCAST"
+  0074..007a op=6e invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  007a..0080 op=6e invoke-virtual {v1}, Ljava/lang/Object;->toString()Ljava/lang/String;
+  0080..0082 op=0c move-result-object v0
+  0082..0086 op=69 sput-object v0, LX/08u;->A0D:Ljava/lang/String;
+  0086..008a op=1a const-string v0, "com.whatsapp"
+  008a..008e op=22 new-instance v1, Ljava/lang/StringBuilder;
+  008e..0094 op=70 invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
+  0094..009a op=6e invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  009a..009e op=1a const-string v0, "_preferences"
+  009e..00a4 op=6e invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  00a4..00aa op=6e invoke-virtual {v1}, Ljava/lang/Object;->toString()Ljava/lang/String;
+  00aa..00ac op=0c move-result-object v0
+  00ac..00b0 op=69 sput-object v0, LX/08u;->A0B:Ljava/lang/String;
+  00b0..00b4 op=22 new-instance v1, Ljava/lang/StringBuilder;
+  00b4..00ba op=70 invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
+  00ba..00c0 op=6e invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  00c0..00c4 op=1a const-string v0, "_light"
+  00c4..00ca op=6e invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  00ca..00d0 op=6e invoke-virtual {v1}, Ljava/lang/Object;->toString()Ljava/lang/String;
+  00d0..00d2 op=0c move-result-object v0
+  00d2..00d6 op=69 sput-object v0, LX/08u;->A0A:Ljava/lang/String;
+  00d6..00da op=22 new-instance v0, LX/08v;
+  00da..00e0 op=70 invoke-direct {v0}, LX/08v;-><init>()V
+  00e0..00e4 op=69 sput-object v0, LX/08u;->A0F:Ljava/util/Map;
+  00e4..00ea op=14 const v2, #0x93a80
+  00ea..00ec op=12 const/4 v5, #0x0
+  00ec..00f2 op=14 const v1, #0x15180
+  00f2..00f8 op=14 const v0, #0x76a700
+  00f8..00fe op=24 filled-new-array {v1, v2, v0, v5}, [I
+  00fe..0100 op=0c move-result-object v0
+  0100..0104 op=69 sput-object v0, LX/08u;->A0M:[I
+  0104..0106 op=12 const/4 v0, #0x6
+  0106..010a op=23 new-array v0, v0, [I
+  010a..0110 op=26 fill-array-data v0, payload@0x204, element_width=4, size=6, data=[10 0e 00 00 c0 a8 00 00 80 51 01 00 80 3a 09 00 00 a7 76 00 00 00 00 00]
+  0110..0114 op=69 sput-object v0, LX/08u;->A0N:[I
+  0114..0116 op=12 const/4 v1, #0x2
+  0116..011a op=23 new-array v0, v1, [B
+  011a..0120 op=26 fill-array-data v0, payload@0x224, element_width=1, size=2, data=[06 00]
+  0120..0124 op=69 sput-object v0, LX/08u;->A0G:[B
+  0124..0128 op=23 new-array v0, v1, [B
+  0128..012e op=26 fill-array-data v0, payload@0x230, element_width=1, size=2, data=[06 05]
+  012e..0132 op=69 sput-object v0, LX/08u;->A0H:[B
+  0132..0136 op=23 new-array v0, v1, [B
+  0136..013c op=26 fill-array-data v0, payload@0x23c, element_width=1, size=2, data=[06 01]
+  013c..0140 op=69 sput-object v0, LX/08u;->A0I:[B
+  0140..0144 op=23 new-array v0, v1, [B
+  0144..014a op=26 fill-array-data v0, payload@0x248, element_width=1, size=2, data=[06 06]
+  014a..014e op=69 sput-object v0, LX/08u;->A0J:[B
+  014e..0152 op=23 new-array v0, v1, [B
+  0152..0158 op=26 fill-array-data v0, payload@0x254, element_width=1, size=2, data=[06 02]
+  0158..015c op=69 sput-object v0, LX/08u;->A0K:[B
+  015c..0160 op=23 new-array v0, v1, [B
+  0160..0166 op=26 fill-array-data v0, payload@0x260, element_width=1, size=2, data=[06 07]
+  0166..016a op=69 sput-object v0, LX/08u;->A0L:[B
+  016a..016e op=13 const/16 v0, #0xa0
+  016e..0174 op=71 invoke-static {v0}, Ljava/lang/Character;->toString(C)Ljava/lang/String;
+  0174..0176 op=0c move-result-object v0
+  0176..017a op=69 sput-object v0, LX/08u;->A09:Ljava/lang/String;
+  017a..017e op=13 const/16 v0, #0x202f
+  017e..0184 op=71 invoke-static {v0}, Ljava/lang/Character;->toString(C)Ljava/lang/String;
+  0184..0186 op=0c move-result-object v0
+  0186..018a op=69 sput-object v0, LX/08u;->A08:Ljava/lang/String;
+  018a..018e op=23 new-array v0, v5, [Ljava/lang/String;
+  018e..0192 op=69 sput-object v0, LX/08u;->A0P:[Ljava/lang/String;
+  0192..0196 op=23 new-array v0, v5, [Ljava/lang/Long;
+  0196..019a op=69 sput-object v0, LX/08u;->A0O:[Ljava/lang/Long;
+  019a..019e op=13 const/16 v1, #0x64
+  019e..01a2 op=13 const/16 v4, #0xa
+  01a2..01a6 op=13 const/16 v3, #0x3e8
+  01a6..01aa op=22 new-instance v0, LX/011;
+  01aa..01b0 op=70 invoke-direct {v0, v4, v1, v3, v5}, LX/011;-><init>(IIIZ)V
+  01b0..01b4 op=69 sput-object v0, LX/08u;->A03:LX/011;
+  01b4..01ba op=14 const v2, #0x186a0
+  01ba..01be op=13 const/16 v1, #0x2710
+  01be..01c2 op=22 new-instance v0, LX/011;
+  01c2..01c8 op=70 invoke-direct {v0, v4, v1, v2, v5}, LX/011;-><init>(IIIZ)V
+  01c8..01cc op=69 sput-object v0, LX/08u;->A01:LX/011;
+  01cc..01d0 op=22 new-instance v0, LX/011;
+  01d0..01d6 op=70 invoke-direct {v0, v4, v3, v1, v5}, LX/011;-><init>(IIIZ)V
+  01d6..01da op=69 sput-object v0, LX/08u;->A02:LX/011;
+  01da..01de op=62 sget-object v0, Ljava/nio/charset/StandardCharsets;->UTF_8:Ljava/nio/charset/Charset;
+  01de..01e2 op=69 sput-object v0, LX/08u;->A0E:Ljava/nio/charset/Charset;
+  01e2..01e8 op=6e invoke-virtual {v0}, Ljava/nio/charset/Charset;->name()Ljava/lang/String;
+  01e8..01ea op=0c move-result-object v0
+  01ea..01ee op=69 sput-object v0, LX/08u;->A0C:Ljava/lang/String;
+  01ee..01f4 op=71 invoke-static {}, Ljava/lang/Runtime;->getRuntime()Ljava/lang/Runtime;
+  01f4..01f6 op=0c move-result-object v0
+  01f6..01fc op=6e invoke-virtual {v0}, Ljava/lang/Runtime;->maxMemory()J
+  01fc..01fe op=0b move-result-wide v0
+  01fe..0202 op=68 sput-wide v0, LX/08u;->A00:J
+  0202..0204 op=0e return-void
+  0204..0224 op=00 fill-array-data-payload element_width=4, size=6, data=[10 0e 00 00 c0 a8 00 00 80 51 01 00 80 3a 09 00 00 a7 76 00 00 00 00 00]
+  0224..022e op=00 fill-array-data-payload element_width=1, size=2, data=[06 00]
+  022e..0230 op=00 nop
+  0230..023a op=00 fill-array-data-payload element_width=1, size=2, data=[06 05]
+  023a..023c op=00 nop
+  023c..0246 op=00 fill-array-data-payload element_width=1, size=2, data=[06 01]
+  0246..0248 op=00 nop
+  0248..0252 op=00 fill-array-data-payload element_width=1, size=2, data=[06 06]
+  0252..0254 op=00 nop
+  0254..025e op=00 fill-array-data-payload element_width=1, size=2, data=[06 02]
+  025e..0260 op=00 nop
+  0260..026a op=00 fill-array-data-payload element_width=1, size=2, data=[06 07]
+  # exception table: 0 try range(s)
+.end method
