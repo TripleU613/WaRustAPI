@@ -2269,7 +2269,7 @@ as a deny_rows scan. A missing prefix leaves validation unresolved.
 LX/8iv.invokeSuspend case 33 catches SQLException as Failed before the
 second key read. Corruption and cancellation are caught first and rethrown.
 The outer handler signals LX/8ZZ for corruption or an unrecognized illegal
-state and cancels for cancellation. The preview reports these terminal
+state and cancels for cancellation. By default the preview reports these terminal
 conditions without predicting a composer decision. Actual failure frequency
 and live worker timing remain **unknown**.
 
@@ -2349,3 +2349,23 @@ validated Valid audience with a stable key. An incomplete probe leaves
 guard.decision null. A placeholder instead shows EMPTY_ALLOW_LIST without
 evaluating early, reuse or fresh. Explicit guard results retain the
 independent comparison preview. Actual lifecycle samples remain **unknown**.
+
+### Status legacy task
+
+**Confirmed**, Android 2.26.43.72. [LX/8iv.invokeSuspend case 33](apk/2.26.43.72-status-privacy-reuse/)
+at 1f24..1f38 attempts completion with LX/8ZZ and rethrows, ignoring the
+boolean return. Cancellation uses AG3 at 1f44 instead.
+[StatusEmptyAudienceGuard.A00](apk/2.26.43.72-status-privacy-composer/)
+at 0182..0246 routes Failed and nonblocking Empty to the legacy task
+(01ee..022a for direct await, 0250..029a for the bounded path).
+KnownNonEmpty, Valid, blocking Empty and LX/8ZZ branch to AG3 at 03a0.
+LX/8i7.invokeSuspend at 0274..0284 routes LX/8ZZ to cleanup.
+
+**Offline projection.** For joined guard and reuse previews, legacy_action
+reports await or cancel when determined. A cursor slot can supply
+{"lookup":"cursor","observation":{"event":"database_corrupt"},"received_no_result":true}
+to model delivery to the guard. This yields no_callback and cancel while
+preserving database_corrupt. An unrecognized illegal_state also permits
+this observation. Actual delivery and the ordering of competing tasks
+remain **unknown**. Without a receipt both predictions remain unspecified
+for these two faults.

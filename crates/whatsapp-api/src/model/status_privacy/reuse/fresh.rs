@@ -39,6 +39,9 @@ pub enum Lookup {
     Cursor {
         /// Synthetic observation from the query.
         observation: cursor::Observation,
+        /// The guard actually received the worker's LX/8ZZ signal.
+        #[serde(default)]
+        received_no_result: bool,
     },
     /// Mode 0 or mode 2 before database filtering.
     ContactQuery {
@@ -145,8 +148,12 @@ impl Probe {
         let mut values = Vec::with_capacity(units.len());
         for (unit, lookup) in units.iter().zip(lookups) {
             let value = if enabled {
-                if let Some(Lookup::Cursor { observation }) = lookup {
-                    match observation.evaluate(unit, &self.initial, legacy)? {
+                if let Some(Lookup::Cursor {
+                    observation,
+                    received_no_result,
+                }) = lookup
+                {
+                    match observation.evaluate(unit, &self.initial, legacy, *received_no_result)? {
                         cursor::ResultPath::Value(value) => value,
                         cursor::ResultPath::Stop(projection) => return Ok((projection, None)),
                     }

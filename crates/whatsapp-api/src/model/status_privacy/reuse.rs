@@ -137,12 +137,43 @@ impl Witness {
     }
 }
 
+/// StatusEmptyAudienceGuard.A00 disposition of the legacy deferred.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, serde::Serialize)]
+#[serde(rename_all = "snake_case")]
+pub enum LegacyAction {
+    /// Read the deferred directly if completed, otherwise use the remaining budget.
+    Await,
+    /// Cancel the deferred without consulting its result.
+    Cancel,
+}
+
+impl Projection {
+    fn legacy_action(&self, valid: bool, flags: &[Flag]) -> Option<LegacyAction> {
+        use LegacyAction::{Await, Cancel};
+        // A00 01c4..0246 and 03a0: Failed and non-blocking Empty need legacy.
+        match self.outcome {
+            Outcome::KnownNonEmpty => Some(Cancel),
+            Outcome::Resolved if valid || flags.contains(&Flag::BlockEmpty) => Some(Cancel),
+            Outcome::Resolved | Outcome::InputsChanged | Outcome::SqlFailure => Some(Await),
+            Outcome::IllegalState | Outcome::DatabaseCorrupt
+                if self.decision == Some(Callback::NoCallback) =>
+            {
+                Some(Cancel)
+            }
+            _ => None,
+        }
+    }
+}
+
 /// One offline posting path. Skipped stages are absent.
 #[derive(Debug, serde::Serialize)]
 pub struct Posting {
     /// Guard callback after any required validation.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub guard: Option<GuardPreview>,
+    /// Legacy task disposition for a delivered joined outcome.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub legacy_action: Option<LegacyAction>,
     /// Worker evidence preparation when reached.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub early: Option<early::Preparation>,
@@ -167,6 +198,7 @@ impl Probe {
     ) -> Result<Posting, &'static str> {
         let mut post = Posting {
             guard: guard.map(|g| g.preview(flags, legacy)).transpose()?,
+            legacy_action: None,
             early: None,
             reuse: None,
             fresh: None,
@@ -177,14 +209,22 @@ impl Probe {
             return Ok(post);
         }
         post.early = job.map(|j| j.attach(&mut self, flags)).transpose()?;
+        let has_valid = |values: &Option<Vec<Validation>>| {
+            values
+                .as_ref()
+                .is_some_and(|v| v.contains(&Validation::Valid))
+        };
+        let mut valid = has_valid(&self.results);
         let validation = if let Some(rows) = lookups {
             let (projection, results) = self.project_fresh(flags, legacy, rows)?;
+            valid = has_valid(&results);
             post.fresh = Some(results);
             projection
         } else {
             self.project(flags, legacy)?
         };
         if joined && let Some(g) = &mut post.guard {
+            post.legacy_action = validation.legacy_action(valid, flags);
             g.decision = validation.decision.clone();
         }
         post.reuse = Some(validation);
@@ -299,6 +339,55 @@ mod tests {
             assert_eq!(decision, path.reuse.unwrap().decision);
             assert_eq!(decision, completed.then_some(Callback::OnAllowed));
         }
+    }
+
+    #[test]
+    fn worker_signal_requires_receipt_before_legacy_cancellation()
+    -> Result<(), Box<dyn std::error::Error>> {
+        let guard: Guard =
+            serde_json::from_str(r#"{"requested":false,"model":"present","lifecycle":"started"}"#)?;
+        for event in [
+            "illegal_state",
+            "database_corrupt",
+            "sql_failure",
+            "cancelled",
+        ] {
+            for received in [true, false] {
+                let mut initial = key();
+                initial.audiences[0].mode = 0;
+                initial.audiences[0].selected.clear();
+                let probe = Probe {
+                    initial,
+                    rechecked: None,
+                    evidence: None,
+                    results: None,
+                };
+                let lookup = serde_json::from_value(
+                    serde_json::json!({"lookup":"cursor","observation":{"event":event},"received_no_result":received}),
+                )?;
+                let post = probe.posting(
+                    &[Flag::AudienceValidation],
+                    Some(false),
+                    Some(&guard),
+                    None,
+                    Some(&[Some(lookup)]),
+                );
+                if received && matches!(event, "sql_failure" | "cancelled") {
+                    assert!(post.is_err());
+                    continue;
+                }
+                let post = post?;
+                let expected = if received {
+                    (Some(LegacyAction::Cancel), Some(Callback::NoCallback))
+                } else if event == "sql_failure" {
+                    (Some(LegacyAction::Await), Some(Callback::OnAllowed))
+                } else {
+                    (None, None)
+                };
+                assert_eq!((post.legacy_action, post.guard.unwrap().decision), expected);
+            }
+        }
+        Ok(())
     }
 
     fn witness(selected: u32) -> Witness {

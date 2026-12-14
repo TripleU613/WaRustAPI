@@ -67,6 +67,7 @@ impl Observation {
         unit: &Unit,
         key: &Key,
         legacy: Option<bool>,
+        received_no_result: bool,
     ) -> Result<ResultPath, &'static str> {
         if !matches!(unit.mode, 0 | 2) {
             return Err("cursor observations require mode 0 or 2");
@@ -79,6 +80,23 @@ impl Observation {
                 decision,
             }))
         };
+        // LX/8iv 1f2e..1f38 attempts completion, then rethrows. Only an
+        // observed delivery reaches Guard.A00 0242 and LX/8i7 0274.
+        let signal = if received_no_result {
+            if !matches!(
+                self,
+                Self::DatabaseCorrupt
+                    | Self::IllegalState {
+                        message: CursorMessage(false),
+                        ..
+                    }
+            ) {
+                return Err("no-result receipt requires corruption or unhandled illegal state");
+            }
+            Some(Composer::NoResult.dispatch(legacy)?)
+        } else {
+            None
+        };
         let summary = match self {
             Self::Exists { value } if unit.mode == 0 => {
                 Some(super::Lookup::Contacts { exists: *value > 0 })
@@ -89,7 +107,7 @@ impl Observation {
             Self::IllegalState {
                 message: CursorMessage(false),
                 ..
-            } => return terminal(Outcome::IllegalState, None),
+            } => return terminal(Outcome::IllegalState, signal),
             Self::IllegalState { partial, .. } if unit.mode == 0 => {
                 if partial.is_some() {
                     return Err("mode 0 cannot have partial contact rows");
@@ -113,7 +131,7 @@ impl Observation {
                     Some(Composer::Failed.dispatch(legacy)?),
                 );
             }
-            Self::DatabaseCorrupt => return terminal(Outcome::DatabaseCorrupt, None),
+            Self::DatabaseCorrupt => return terminal(Outcome::DatabaseCorrupt, signal),
             Self::Cancelled => return terminal(Outcome::Cancelled, None),
         };
         Ok(ResultPath::Value(super::validate(unit, summary.as_ref())?))
