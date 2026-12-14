@@ -113,13 +113,13 @@ pub struct StreamCheck {
     pub size: usize,
     /// Expected seed-zero XXH64 of the uncompressed column.
     pub checksum: u64,
-    /// False for method 42, where only framing is checked.
+    /// False for method 42 text pools, where only framing is checked.
     pub verified: bool,
     /// Both compressed blocks for method 42, absent for XZ.
     pub blocks: Option<[method42::Range; 2]>,
 }
 
-/// Verify every XZ stream, including the text pool if present, and validate
+/// Verify the offset column and every XZ stream, including the text pool if present, and validate
 /// method 42 framing. The caller must bound decoder output by the given size.
 /// Returns None on unsupported layouts, decode errors or checksum mismatch.
 pub fn audit(
@@ -134,14 +134,19 @@ pub fn audit(
                 stream.checked_xz(4 * 1024 * 1024, &mut xz)?;
                 None
             }
-            42 => Some(method42::parse(stream, index)?.map(|b| b.range())),
+            42 => {
+                if index == 1 {
+                    method42::decode(stream)?;
+                }
+                Some(method42::parse(stream, index)?.map(|b| b.range()))
+            }
             _ => return None,
         };
         result.push(StreamCheck {
             method: stream.method,
             size: stream.size,
             checksum: stream.checksum,
-            verified: blocks.is_none(),
+            verified: blocks.is_none() || index == 1,
             blocks,
         });
     }

@@ -69,7 +69,7 @@ enum Cmd {
     },
     /// Inspect compressed translation metadata for a hexadecimal Android string or plural ID (requires xz).
     ApkTranslationIndex {
-        /// Verify all XZ columns and check method 42 framing.
+        /// Verify XZ and offset columns and check method 42 text framing.
         #[arg(long)]
         audit_streams: bool,
         apk: PathBuf,

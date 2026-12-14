@@ -1,5 +1,8 @@
 //! Android 2.26.43.72 Superpack method 42 block framing, fixed and adaptive reads.
+mod offsets;
 use super::{Stream, integer, take, word};
+pub(super) use offsets::decode;
+pub use offsets::offsets;
 
 /// A bounded payload range within the compressed stream, after its block header.
 #[derive(Debug, Clone, Copy, PartialEq)]

@@ -1017,3 +1017,33 @@ Concatenating little-endian u16 values and u32 consumed counts gives SHA-256
 **Unknown**. This synthetic schedule tests the arithmetic. It does not
 establish the native context and lane sequence or decode a complete
 method 42 stream. No APK code ran in this comparison.
+
+## Method 42 offsets
+
+**Confirmed by static inspection.** Android 2.26.43.72, x86_64
+libsuperpack.so identified under [Method 42 blocks](#method-42-blocks).
+The mode 2 branch at 0x23dde reaches 0x22f60. Preset 1 at 0x2c42d
+selects four-byte words. At 0x237a6 lane 1 uses the previous literal
+decision. Lane 5 selects between direct bytes (0x235fa, previous byte
+context) and a lane 4 residual added to the last byte of a prior word.
+The scan at 0x23880 can skip the entire current three-byte prefix run.
+0x22ce0 expands distance and length on lanes 2 and 3 respectively,
+adding the prediction from 0x24230 before copying overlapping words.
+
+**Inferred.** Searching closer occurrences of the source word for the
+longest common prefix reproduces the predictor on these assets. Rust
+indexes positions directly and caps comparisons at 64 per word averaged
+over a column, with a 1 MiB output ceiling. This avoids relying on native
+hash bucket layout. Both blocks must end with no input and all lanes at
+65536. The seed-zero XXH64 covers the big-endian word bytes.
+
+**Observed offline.** Run `cargo run --locked -p xtask -- apk-translation-index
+WhatsApp.1.apk --audit-streams`. All 62 second columns passed, totaling
+1,305,208 words (5,220,832 bytes). Flipping bit zero in the first byte
+of each first entropy payload separately caused all 62 decodes to fail.
+Including XZ gives 448 verified columns of 493. This supersedes the
+earlier framing-only status for offsets.
+
+**Unknown.** Other profiles and predictor behavior outside the corpus
+remain unverified. The remaining 45 mode 9 text pools have framing checks
+only. A checked word alone does not establish its mapping to a resource.
