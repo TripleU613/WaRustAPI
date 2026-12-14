@@ -93,6 +93,12 @@ enum Cmd {
         /// Inspect activity theme assignments and selected style chains.
         #[arg(long, requires = "screen_dp")]
         activity_themes: bool,
+        /// Inspect explicit android:theme scopes across compiled layouts.
+        #[arg(long, requires = "decode_text")]
+        layout_themes: bool,
+        /// Apply view overrides by hex layout ID and zero-based start tag index.
+        #[arg(long, requires = "selector_theme")]
+        view_theme: Option<String>,
         /// Requested density in dots per inch.
         #[arg(long,requires="screen_dp",value_parser=clap::value_parser!(u16).range(1..=65533))]
         density_dpi: Option<u16>,
@@ -497,6 +503,8 @@ fn main() -> ExitCode {
             selector_states,
             selector_theme,
             activity_themes,
+            layout_themes,
+            view_theme,
             density_dpi,
             sdk,
             screen_dp,
@@ -521,6 +529,8 @@ fn main() -> ExitCode {
                 selector_states: selector_states.as_deref(),
                 selector_theme: selector_theme.as_deref(),
                 activity_themes,
+                layout_themes,
+                view_theme: view_theme.as_deref(),
                 screen_dp: screen_dp.map(|mut window| {
                     window.density_dpi = density_dpi;
                     window.sdk = sdk;

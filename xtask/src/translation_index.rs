@@ -9,7 +9,7 @@ use whatsapp_api::model::voice_segments::duration::{
     translations::{
         Translations,
         archive::{audit, inspect, unpack},
-        defaults::{Defaults, screen::Screen, selector::Selector},
+        defaults::{Defaults, layout::Layout, screen::Screen, selector::Selector},
         format::{Argument, Formatted, Symbols, render_with_fallback},
     },
 };
@@ -64,6 +64,8 @@ fn selection(tag: &str) -> Result<(&str, &str, &str), String> {
 }
 
 pub struct Choice<'a> {
+    pub layout_themes: bool,
+    pub view_theme: Option<&'a str>,
     pub activity_themes: bool,
     pub selector_theme: Option<&'a str>,
     pub selector_states: Option<&'a str>,
@@ -179,6 +181,8 @@ pub fn run(
         .filter(|_| in_pack)
         .and_then(|(l, r, s)| Translations::for_locale(l, r, s));
     let Choice {
+        layout_themes,
+        view_theme,
         activity_themes,
         selector_theme,
         selector_states,
@@ -321,6 +325,48 @@ pub fn run(
             return Err("resources.arsc exceeds 32 MiB".into());
         }
         let defaults = Defaults::parse(&bytes).ok_or("unsupported resources.arsc")?;
+        let mut budget = 64 * 1024 * 1024usize;
+        let mut layout_xml = |path: &str| -> Result<Layout, String> {
+            let mut xml = Vec::new();
+            zip.by_name(path)
+                .map_err(|e| e.to_string())?
+                .take(1_048_577)
+                .read_to_end(&mut xml)
+                .map_err(|e| e.to_string())?;
+            budget = budget
+                .checked_sub(xml.len())
+                .ok_or("layout inventory exceeds 64 MiB")?;
+            Layout::parse(&xml).ok_or_else(|| format!("invalid layout {path}"))
+        };
+        if layout_themes {
+            let files = defaults.layout_files().ok_or("invalid layout tables")?;
+            let mut nodes = 0;
+            let mut scopes = std::collections::BTreeMap::new();
+            for path in &files {
+                let layout = layout_xml(path)?;
+                nodes += layout.nodes;
+                if !layout.scopes.is_empty() {
+                    scopes.insert(path, layout);
+                }
+            }
+            output["layout_themes"] =
+                serde_json::json!({"files":files.len(),"nodes":nodes,"layouts":scopes});
+        }
+        let view = if let Some(spec) = view_theme {
+            let (id, node) = spec.split_once(':').ok_or("expected layout ID:index")?;
+            let id = u32::from_str_radix(id.strip_prefix("0x").unwrap_or(id), 16)
+                .map_err(|_| "invalid layout ID")?;
+            let node = node.parse::<usize>().map_err(|_| "invalid node index")?;
+            let path = defaults
+                .layout_path(id, night, screen_dp.ok_or("missing screen")?)
+                .ok_or("missing layout")?;
+            let layout = layout_xml(&path)?;
+            output["view_theme"] =
+                serde_json::json!({"id":id,"file":path,"node":node,"layout":&layout});
+            Some((layout, node))
+        } else {
+            None
+        };
         let facts = if activity_themes
             || selector_theme.is_some_and(|s| s == "app" || s.starts_with("activity:"))
         {
@@ -383,12 +429,28 @@ pub fn run(
                                 .map_err(|_| "invalid style ID")?
                         };
                         if id >> 16 == 0x0103 && request.starts_with("activity:") {
+                            if view.is_some() {
+                                return Err("framework base theme unavailable".into());
+                            }
                             output["selector_theme"] = serde_json::Value::Null;
                             None
                         } else {
                             let theme = defaults
                                 .theme(id, night, screen_dp.ok_or("missing screen")?)
                                 .ok_or("invalid application style chain")?;
+                            let theme = if let Some((layout, node)) = &view {
+                                layout
+                                    .apply(
+                                        *node,
+                                        theme,
+                                        &defaults,
+                                        night,
+                                        screen_dp.ok_or("missing screen")?,
+                                    )
+                                    .ok_or("invalid node or unresolved view theme")?
+                            } else {
+                                theme
+                            };
                             output["selector_theme"] = serde_json::json!(&theme);
                             Some(theme)
                         }

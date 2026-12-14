@@ -1,4 +1,5 @@
 //! Compiled text in Android 2.26.43.72 resources.arsc. Includes inert inline spans before formatting.
+pub mod layout;
 pub mod screen;
 pub mod selector;
 pub mod theme;
@@ -50,6 +51,7 @@ fn qualifier(ty: &[u8]) -> Option<String> {
 
 /// Borrowed compiled configurations for text, display resources and styles.
 pub struct Defaults<'a> {
+    layouts: Vec<&'a [u8]>,
     screens: Vec<screen::Table<'a>>,
     display: BTreeMap<(u8, bool), &'a [u8]>,
     arrays: BTreeMap<String, &'a [u8]>,
@@ -108,6 +110,7 @@ impl<'a> Defaults<'a> {
         }
         let mut types = package.get(288..)?;
         let mut screens = Vec::new();
+        let mut layouts = Vec::new();
         let mut display = BTreeMap::new();
         let mut arrays = BTreeMap::new();
         let mut configs = BTreeMap::new();
@@ -119,11 +122,17 @@ impl<'a> Defaults<'a> {
             if kind != 513
                 || header != 84
                 || ty[9] != 0
-                || !matches!(ty[8], 3 | 6 | 7 | 0x10 | 0x12 | 0x15)
+                || !matches!(ty[8], 3 | 6 | 7 | 14 | 0x10 | 0x12 | 0x15)
             {
                 continue;
             }
-            if matches!(ty[8], 6 | 7 | 0x15)
+            if ty[8] == 14 {
+                if layouts.len() >= 128 {
+                    return None;
+                }
+                layouts.push(ty);
+            }
+            if matches!(ty[8], 6 | 7 | 14 | 0x15)
                 && let Some((threshold, night)) = Threshold::read(ty)
             {
                 if screens.len() >= 128 {
@@ -135,7 +144,7 @@ impl<'a> Defaults<'a> {
                     data: ty,
                 });
             }
-            if ty[8] == 0x15 {
+            if matches!(ty[8], 14 | 0x15) {
                 continue;
             }
             let Some(tag) = qualifier(ty) else {
@@ -173,6 +182,7 @@ impl<'a> Defaults<'a> {
         }
         Some(Self {
             screens,
+            layouts,
             display,
             arrays,
             configs,
@@ -942,6 +952,7 @@ mod tests {
         local.extend([8, 0, 0, 0, 0, 0, 0, 0, 8, 0, 0, 3, 1, 0, 0, 0]);
         let mut d = Defaults {
             screens: Vec::new(),
+            layouts: Vec::new(),
             display: BTreeMap::new(),
             arrays: BTreeMap::new(),
             configs: BTreeMap::new(),

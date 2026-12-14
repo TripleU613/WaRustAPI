@@ -1593,3 +1593,32 @@ matched the application, and a framework-only activity retained its ID.
 **Unknown.** These comparisons evaluate the selector inventory under a
 chosen theme. They do not establish which selectors the gallery displays
 or whether an activity replaces its theme at runtime.
+
+## Layout theme scopes
+
+**Confirmed, Android 2.26.43.72.** The resources.arsc type 14 tables
+name 6,211 distinct XML members containing 34,009 start tags. Matching
+the attribute name index against the binary XML resource map for
+android:theme (0x01010000) finds 101 declarations across 76 members.
+62 are direct references and 39 are theme attributes. Matching by local
+name alone missed these declarations.
+
+**Implemented offline.** Following [Android ContextThemeWrapper](https://android.googlesource.com/platform/frameworks/base/+/refs/heads/main/core/java/android/view/ContextThemeWrapper.java#208),
+apply the local style over the inherited theme. Node indices count XML
+start tags from zero. Each scope runs from the declaring tag through its
+descendants, ending before the next sibling. Apply outer scopes first.
+Limits are 8,192 files, 64 MiB total XML, 1 MiB per file, 128 levels and
+256 explicit overrides per file.
+
+**Observed offline.** Add `--layout-themes --selector-theme app --view-theme 0x7f0e0082:4`
+to the [selector command](#compiled-color-selectors). The WDSToolbar in
+res/gj3.xml applies 0x7f1505b6 at index 4. One color result changed and
+node 5 reproduced the base theme. Index 13 was rejected. An independent
+walk matched all declaration offsets, elements, types and values. Using
+the application theme at API 31 and 360x700 dp, with API 23 and 600x900
+dp for the alternate layouts, all 62 direct styles and three attribute
+references resolved. The other 36 had no usable local style binding.
+
+**Unknown.** The XML tree excludes runtime inflation changes, expanded
+includes, custom factories and overlays added by code. The caller chooses
+the base theme. A missing binding returns an error for the selected node.

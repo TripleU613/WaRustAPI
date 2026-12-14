@@ -102,6 +102,7 @@ mod tests {
     use super::*;
     fn load(table: &[u8]) -> Option<Theme> {
         let d = Defaults {
+            layouts: Vec::new(),
             screens: vec![screen::Table {
                 threshold: Threshold::default(),
                 night: false,
