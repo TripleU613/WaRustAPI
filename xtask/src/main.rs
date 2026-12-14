@@ -119,6 +119,9 @@ enum Cmd {
         /// Preview the channel status introduction and its local primary result.
         #[arg(long, requires = "locale")]
         channel_intro: bool,
+        /// Preview status privacy options from dynamic or a signed configuration value.
+        #[arg(long,requires_all=["locale","screen_dp"],allow_negative_numbers=true)]
+        status_privacy: Option<String>,
         /// Include night-mode resources in compiled selection.
         #[arg(long, requires = "locale")]
         night: bool,
@@ -511,6 +514,7 @@ fn main() -> ExitCode {
             styled_pool,
             night,
             channel_intro,
+            status_privacy,
             category,
             count,
             decimal,
@@ -538,6 +542,7 @@ fn main() -> ExitCode {
                 }),
                 styled_pool,
                 channel_intro,
+                status_privacy: status_privacy.as_deref(),
                 form: category.as_deref(),
                 count,
                 decimal: decimal.as_deref(),

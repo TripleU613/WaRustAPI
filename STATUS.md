@@ -1,5 +1,7 @@
 **Animated WAS timing (2026-12-14, offline).** [Scalar keyframes](docs/protocol/sticker-packs.md#animated-time-remapping) support holds, linear segments, cubic easing and incoming control correction on backwards paths. Expressions and unsupported curves retain the host fallback.
 
+**Status privacy layout (2026-12-14, offline).** [Initial options](docs/protocol/media-display.md#status-privacy-layout) select three static layouts from explicit branch inputs and resolve the radio controls against the activity theme. No privacy changes are sent.
+
 **Layout theme overrides (2026-12-14, offline).** [Scoped styles](docs/protocol/media-display.md#layout-theme-scopes) identify 101 explicit theme declarations in 76 files and apply enclosing overrides to a selected XML node.
 
 **Activity themes (2026-12-14, offline).** [Manifest selection](docs/protocol/media-display.md#activity-theme-selection) checks 846 activities and 37 aliases. Gallery-specific styles changed 128 selector results across eight configurations.

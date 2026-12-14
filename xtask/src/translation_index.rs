@@ -74,6 +74,7 @@ pub struct Choice<'a> {
     pub display_values: bool,
     pub arrays: bool,
     pub styled_pool: Option<u32>,
+    pub status_privacy: Option<&'a str>,
     pub channel_intro: bool,
     pub form: Option<&'a str>,
     pub count: Option<i32>,
@@ -191,6 +192,7 @@ pub fn run(
         display_values,
         arrays,
         styled_pool,
+        status_privacy,
         channel_intro,
         form,
         count,
@@ -226,7 +228,7 @@ pub fn run(
     let mut translated = None;
     let mut list_pack = None;
     let list_locale = parts
-        .filter(|_| channel_intro || arrays)
+        .filter(|_| channel_intro || arrays || status_privacy.is_some())
         .and_then(|(l, r, s)| Translations::for_locale(l, r, s));
     let mut matched = false;
     let mut rows = Vec::new();
@@ -338,6 +340,7 @@ pub fn run(
                 .ok_or("layout inventory exceeds 64 MiB")?;
             Layout::parse(&xml).ok_or_else(|| format!("invalid layout {path}"))
         };
+        let mut scope_keys = std::collections::BTreeSet::new();
         if layout_themes {
             let files = defaults.layout_files().ok_or("invalid layout tables")?;
             let mut nodes = 0;
@@ -346,6 +349,7 @@ pub fn run(
                 let layout = layout_xml(path)?;
                 nodes += layout.nodes;
                 if !layout.scopes.is_empty() {
+                    scope_keys.extend(layout.scopes.iter().filter(|s| s.kind == 2).map(|s| s.data));
                     scopes.insert(path, layout);
                 }
             }
@@ -367,7 +371,44 @@ pub fn run(
         } else {
             None
         };
+        let privacy = if let Some(input) = status_privacy {
+            use whatsapp_api::model::status_privacy::Branch;
+            let branch = if input == "dynamic" {
+                Branch::Dynamic
+            } else {
+                Branch::Configured(
+                    input
+                        .parse()
+                        .map_err(|_| "expected dynamic or signed configuration")?,
+                )
+            };
+            let window = screen_dp.ok_or("missing screen")?;
+            let locale = parts.ok_or("missing locale")?;
+            if list_locale.is_some() && list_pack.is_none() {
+                return Err("missing selected pack".into());
+            }
+            let preview = branch
+                .preview(|key| {
+                    list_locale
+                        .as_ref()
+                        .zip(list_pack.as_ref())
+                        .and_then(|(s, p)| s.get(p, key))
+                        .or_else(|| {
+                            defaults
+                                .configured(locale, night, key, None)
+                                .map(|c| c.text)
+                        })
+                })
+                .ok_or("missing status privacy title")?;
+            let file = defaults
+                .layout_path(preview.layout, night, window)
+                .ok_or("missing options layout")?;
+            Some((preview, layout_xml(&file)?, file, window))
+        } else {
+            None
+        };
         let facts = if activity_themes
+            || privacy.is_some()
             || selector_theme.is_some_and(|s| s == "app" || s.starts_with("activity:"))
         {
             let mut manifest = Vec::new();
@@ -383,6 +424,27 @@ pub fn run(
         } else {
             None
         };
+        if let Some((preview, layout, file, window)) = privacy {
+            let f = facts.as_ref().ok_or("missing manifest")?;
+            let activity = f
+                .activity_themes
+                .lookup(
+                    whatsapp_api::model::status_privacy::ACTIVITY,
+                    f.application_theme,
+                )
+                .ok_or("missing privacy activity")?;
+            let mut overlays = Vec::new();
+            for scope in &layout.scopes {
+                let base = defaults
+                    .theme(activity.id, night, window)
+                    .ok_or("missing activity style")?;
+                let applied = layout
+                    .apply(scope.start, base, &defaults, night, window)
+                    .ok_or("missing radio style")?;
+                overlays.push(serde_json::json!({"node":scope.start,"style":applied.styles[0].id}));
+            }
+            output["status_privacy"] = serde_json::json!({"preview":preview,"activity":activity,"file":file,"overlays":overlays});
+        }
         if activity_themes {
             let f = facts.as_ref().ok_or("missing manifest")?;
             let entries = f
@@ -400,7 +462,19 @@ pub fn run(
                 let theme = defaults
                     .theme(item.id, night, screen_dp.ok_or("missing screen")?)
                     .ok_or_else(|| format!("invalid activity style {:#010x}", item.id))?;
-                chains.insert(item.id,serde_json::json!({"styles":theme.styles,"attribute_count":theme.attributes.len()}));
+                let mut chain = serde_json::json!({"styles":theme.styles,"attribute_count":theme.attributes.len()});
+                if layout_themes {
+                    let mut bindings = std::collections::BTreeMap::new();
+                    for &key in &scope_keys {
+                        if let Some((1, id)) = theme.resolve(key)
+                            && id >> 16 == 0x7f15
+                        {
+                            bindings.insert(key, id);
+                        }
+                    }
+                    chain["layout_styles"] = serde_json::json!(bindings);
+                }
+                chains.insert(item.id, chain);
             }
             output["activity_themes"] = serde_json::json!({"entries":entries,"chains":chains});
         }

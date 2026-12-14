@@ -1622,3 +1622,36 @@ references resolved. The other 36 had no usable local style binding.
 **Unknown.** The XML tree excludes runtime inflation changes, expanded
 includes, custom factories and overlays added by code. The caller chooses
 the base theme. A missing binding returns an error for the selected node.
+
+## Status privacy layout
+
+**Confirmed, Android 2.26.43.72.** The retained
+[StatusPrivacyActivity.onCreate](apk/2.26.43.72-status-privacy-layout/statusPrivacyCreate.txt)
+sets content 0x7f0e149d and title 0x7f12479c at 002e–0054. It obtains
+ViewStub 0x7f0b350b at 013a. At 0154–016c, LX/0c7.A0I returning true
+selects 0x7f0e14a3. Otherwise 01f6–021c reads LX/00E.A0a(0x5c75) and
+branches on the signed result. Both branches return to the same
+setLayoutResource and inflate calls. The selected XML identifies the
+initial controls before the activity populates them.
+
+| CLI input | Layout | Compiled controls |
+|---|---|---|
+| dynamic | 0x7f0e14a3, res/j4a.xml | RadioGroup 0x7f0b0c57 |
+| zero or negative | 0x7f0e14a4, res/j4b.xml | RadioButton nodes 2, 4 and 7 |
+| positive | 0x7f0e14a5, res/j4c.xml | Three ViewStubs |
+
+**Observed offline.** Run
+`cargo run --locked -p xtask -- apk-translation-index <apk> --decode-text --locale en-US --display-values --screen-dp 360x700 --status-privacy 0 --activity-themes --layout-themes`.
+The dynamic, −1, 0 and 1 previews matched the three layouts and standalone
+title lookup. The manifest selects 0x7f150510. Its parent 0x7f150513 binds
+0x7f040739 to style 0x7f1503de for all three radio buttons.
+
+Combining both theme inventories exposes local style bindings for the
+four layout theme attributes. A separate table walk matched all 95 local
+chains. Counting activities without aliases, 116 bind 0x7f040739, one
+binds 0x7f04092f and 821 bind 0x7f040027. None supply a local style for
+0x7f040605. Its application binding points to a color. These are potential
+contexts and do not establish which activity inflates a given layout.
+
+**Unknown.** The caller supplies the branch inputs. Runtime values, later
+inflation, audience state, submission and device rendering remain unverified.

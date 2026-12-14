@@ -24,6 +24,7 @@ pub mod progressive;
 pub mod receipt;
 pub mod send;
 pub mod status_notification;
+pub mod status_privacy;
 pub mod status_ranking;
 pub mod sticker_pack;
 pub mod time;
