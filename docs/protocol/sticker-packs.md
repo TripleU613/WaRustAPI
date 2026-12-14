@@ -390,3 +390,15 @@ Only 9TI constructs [A8T](apk/2.26.43.72-sticker-reaction-size/previewA8Tinit.tx
 **Inferred mapping.** ReactionUpdate::images expands enabled grid bindings. ReactionSizing::from_dpi assumes default resources and normal display metrics. Use resources for resolved device overrides. StickerPlayback reports operations for standalone views, with caller-supplied drawable and running state.
 
 **Unknown.** Device settings, decoding, actual playback timing, shared animation hosts and handset presentation remain unverified.
+
+### Shared sticker tray
+
+**Confirmed in Android 2.26.43.72.** [StickerView.A04](apk/2.26.43.72-sticker-view-playback/previewViewA04.txt) at 0072–00aa registers a shared 8wP drawable when the holder has A06 false and an animation host. It removes the old holder registration via [9ur.A00](apk/2.26.43.72-sticker-tray-schedule/preview9urA00.txt), installs the shared callback and appends a [9on entry](apk/2.26.43.72-sticker-tray-schedule/preview9oninit.txt). [StickerView.onDraw](apk/2.26.43.72-sticker-tray-holder/previewViewonDraw.txt) suppresses individual drawing while shared. [StickerViewHolder.A0P](apk/2.26.43.72-sticker-tray-rebind/previewHolderA0P.txt) calls [Cr0](apk/2.26.43.72-sticker-tray-holder/previewHolderCr0.txt) on rebind to unregister, stop a running drawable and clear shared flags.
+
+[8wP.Byb](apk/2.26.43.72-sticker-tray-draw/preview8wPByb.txt) records frame time and index before invoking the shared callback. [9ur initialization](apk/2.26.43.72-sticker-tray-schedule/preview9urinit.txt) assigns [Ajn.run](apk/2.26.43.72-sticker-tray-schedule/previewAjnrun.txt) cases 32 and 33. Case 32 posts only on a [false to true transition](apk/2.26.43.72-sticker-tray-schedule/preview2L9A1Z.txt). Case 33 clears the flag before checking the current registration list and invalidates the RecyclerView only if it still has entries.
+
+[92b.A03](apk/2.26.43.72-sticker-tray-draw/preview92bA03.txt) visits entries in registration order, skipping other parents and zero dimensions. It transforms child bounds into tray coordinates. [8wP.draw](apk/2.26.43.72-sticker-tray-draw/preview8wPdraw.txt) selects a decoded bitmap only when running and available. [8wP.A00](apk/2.26.43.72-sticker-tray-rebind/preview8wPA00.txt) checks the fallback shape even when drawing a decoded frame. A square fallback with A09 false uses the whole rectangle. Otherwise it centers the selected bitmap using the smaller scale ratio, switching to the larger ratio when A09 and A0A are both true.
+
+**Inferred mapping.** StickerTray serializes registration, frame notification and callback events. Supply stable local object identities, call unbind when recycling, post one tick when frame_ready returns true and use draw on host redraws. The caller supplies current parent membership and transformed coordinates. A tick can redraw a replacement holder even when the original requester has left.
+
+**Unknown.** Decoder timing, actual canvas clipping, device frame pacing and the runtime source of the holder selection flag remain unverified.

@@ -1,4 +1,6 @@
 //! Private metadata from Android sticker pack messages.
+mod tray;
+pub use tray::{StickerTray, TrayBinding, TrayDraw, TrayFrame};
 mod accessibility;
 pub use accessibility::StickerDescription;
 mod reaction_image;

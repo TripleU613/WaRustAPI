@@ -1,0 +1,32 @@
+# APK-derived structural disassembly: LX/8wP;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method <init>(VLLLZZ) flags=0x10001 registers=8
+  # full signature: LX/8wP;-><init>(LX/08Y;LX/08q;LX/A28;ZZ)V
+  0000..0006 op=71 invoke-static {v5, v4}, LX/2LA;->A1Z(Ljava/lang/Object;Ljava/lang/Object;)Z
+  0006..0008 op=0a move-result v1
+  0008..000a op=12 const/4 v0, #0x2
+  000a..0010 op=71 invoke-static {v3, v0}, LX/00l;->A09(Ljava/lang/Object;I)V
+  0010..0016 op=70 invoke-direct {v2}, Landroid/graphics/drawable/Drawable;-><init>()V
+  0016..001a op=5b iput-object v5, v2, LX/8wP;->A07:LX/A28;
+  001a..001e op=5b iput-object v4, v2, LX/8wP;->A0C:LX/08q;
+  001e..0022 op=5b iput-object v3, v2, LX/8wP;->A06:LX/08Y;
+  0022..0026 op=5c iput-boolean v6, v2, LX/8wP;->A09:Z
+  0026..002a op=5c iput-boolean v7, v2, LX/8wP;->A0A:Z
+  002a..002c op=12 const/4 v0, #0xff (-1)
+  002c..0030 op=59 iput v0, v2, LX/8wP;->A0E:I
+  0030..0036 op=71 invoke-static {v1}, LX/3q0;->A0H(I)Landroid/graphics/Paint;
+  0036..0038 op=0c move-result-object v0
+  0038..003c op=5b iput-object v0, v2, LX/8wP;->A0B:Landroid/graphics/Paint;
+  003c..0040 op=13 const/16 v0, #0xa
+  0040..0046 op=71 invoke-static {v2, v0}, LX/Akr;->A01(Ljava/lang/Object;I)LX/00q;
+  0046..0048 op=0c move-result-object v0
+  0048..004c op=5b iput-object v0, v2, LX/8wP;->A0D:LX/00p;
+  004c..0052 op=71 invoke-static {}, LX/1Xl;->A18()Ljava/util/ArrayList;
+  0052..0054 op=0c move-result-object v0
+  0054..0058 op=5b iput-object v0, v2, LX/8wP;->A08:Ljava/util/List;
+  0058..005a op=0e return-void
+  # exception table: 0 try range(s)
+.end method

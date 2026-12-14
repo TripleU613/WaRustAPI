@@ -1,0 +1,14 @@
+# APK-derived structural disassembly: Lcom/whatsapp/stickers/StickerView;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method setCoalescedAnimating(VZ) flags=0x11 registers=3
+  # full signature: Lcom/whatsapp/stickers/StickerView;->setCoalescedAnimating(Z)V
+  0000..0004 op=55 iget-boolean v0, v1, Lcom/whatsapp/stickers/StickerView;->A06:Z
+  0004..0008 op=32 if-eq v0, v2, +0x7
+  0008..000c op=5c iput-boolean v2, v1, Lcom/whatsapp/stickers/StickerView;->A06:Z
+  000c..0012 op=6e invoke-virtual {v1}, Landroid/view/View;->invalidate()V
+  0012..0014 op=0e return-void
+  # exception table: 0 try range(s)
+.end method

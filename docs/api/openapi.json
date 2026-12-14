@@ -3260,6 +3260,69 @@
       "description": "Merge ordered candidates with first-match retention."
     },
     {
+      "symbol": "whatsapp_api::model::sticker_pack::StickerTray",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Shared local sticker animation host with ordered registrations and a single pending redraw."
+    },
+    {
+      "symbol": "whatsapp_api::model::sticker_pack::TrayBinding",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Local holder and drawable identities."
+    },
+    {
+      "symbol": "whatsapp_api::model::sticker_pack::TrayFrame",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Per-draw snapshot of origin, size, fallback and current dimensions, running, scale_square and crop."
+    },
+    {
+      "symbol": "whatsapp_api::model::sticker_pack::TrayDraw",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Draw operation with binding, current bitmap selection and destination rectangle."
+    },
+    {
+      "symbol": "whatsapp_api::model::sticker_pack::StickerTray::bind",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Return the displaced registration and frame playback change for an eligible shared holder."
+    },
+    {
+      "symbol": "whatsapp_api::model::sticker_pack::StickerTray::unbind",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Remove by holder and return the detached binding, preserving a posted callback."
+    },
+    {
+      "symbol": "whatsapp_api::model::sticker_pack::StickerTray::frame_ready",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "True requests a single animation callback for a registered drawable."
+    },
+    {
+      "symbol": "whatsapp_api::model::sticker_pack::StickerTray::tick",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Consume a posted callback and return whether to invalidate the tray."
+    },
+    {
+      "symbol": "whatsapp_api::model::sticker_pack::StickerTray::draw",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Produce ordered draw rectangles using current layout and frame data, skipping missing or unmeasured views."
+    },
+    {
       "symbol": "whatsapp_api::model::sticker_pack::ReactionSizing",
       "x-cli": null,
       "x-transport": ["library"],

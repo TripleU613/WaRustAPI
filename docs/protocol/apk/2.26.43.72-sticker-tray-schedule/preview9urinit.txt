@@ -1,0 +1,31 @@
+# APK-derived structural disassembly: LX/9ur;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method <init>(VL) flags=0x10001 registers=4
+  # full signature: LX/9ur;-><init>(Landroidx/recyclerview/widget/RecyclerView;)V
+  0000..0002 op=12 const/4 v1, #0x0
+  0002..0008 op=70 invoke-direct {v2}, Ljava/lang/Object;-><init>()V
+  0008..000c op=5b iput-object v3, v2, LX/9ur;->A00:Landroidx/recyclerview/widget/RecyclerView;
+  000c..0012 op=71 invoke-static {}, LX/1Xl;->A18()Ljava/util/ArrayList;
+  0012..0014 op=0c move-result-object v0
+  0014..0018 op=5b iput-object v0, v2, LX/9ur;->A03:Ljava/util/ArrayList;
+  0018..001e op=71 invoke-static {v0}, Ljava/util/Collections;->unmodifiableList(Ljava/util/List;)Ljava/util/List;
+  001e..0020 op=0c move-result-object v0
+  0020..0026 op=71 invoke-static {v0}, LX/00l;->A05(Ljava/lang/Object;)V
+  0026..002a op=5b iput-object v0, v2, LX/9ur;->A04:Ljava/util/List;
+  002a..002e op=22 new-instance v0, Ljava/util/concurrent/atomic/AtomicBoolean;
+  002e..0034 op=70 invoke-direct {v0, v1}, Ljava/util/concurrent/atomic/AtomicBoolean;-><init>(Z)V
+  0034..0038 op=5b iput-object v0, v2, LX/9ur;->A05:Ljava/util/concurrent/atomic/AtomicBoolean;
+  0038..003c op=13 const/16 v0, #0x20
+  003c..0042 op=71 invoke-static {v2, v0}, LX/Ajn;->A00(Ljava/lang/Object;I)LX/Ajn;
+  0042..0044 op=0c move-result-object v0
+  0044..0048 op=5b iput-object v0, v2, LX/9ur;->A01:Ljava/lang/Runnable;
+  0048..004c op=13 const/16 v0, #0x21
+  004c..0052 op=71 invoke-static {v2, v0}, LX/Ajn;->A00(Ljava/lang/Object;I)LX/Ajn;
+  0052..0054 op=0c move-result-object v0
+  0054..0058 op=5b iput-object v0, v2, LX/9ur;->A02:Ljava/lang/Runnable;
+  0058..005a op=0e return-void
+  # exception table: 0 try range(s)
+.end method

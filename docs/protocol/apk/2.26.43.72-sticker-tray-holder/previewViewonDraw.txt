@@ -1,0 +1,15 @@
+# APK-derived structural disassembly: Lcom/whatsapp/stickers/StickerView;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method onDraw(VL) flags=0x1 registers=3
+  # full signature: Lcom/whatsapp/stickers/StickerView;->onDraw(Landroid/graphics/Canvas;)V
+  0000..0002 op=12 const/4 v0, #0x0
+  0002..0008 op=71 invoke-static {v2, v0}, LX/00l;->A09(Ljava/lang/Object;I)V
+  0008..000c op=55 iget-boolean v0, v1, Lcom/whatsapp/stickers/StickerView;->A06:Z
+  000c..0010 op=39 if-nez v0, +0x5
+  0010..0016 op=6f invoke-super {v1, v2}, Lcom/whatsapp/ui/coreui/base/WaImageView;->onDraw(Landroid/graphics/Canvas;)V
+  0016..0018 op=0e return-void
+  # exception table: 0 try range(s)
+.end method

@@ -1,0 +1,67 @@
+{
+  "preview1XlA1X": {
+    "class": "LX/1Xl;",
+    "file": "preview1XlA1X.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A1X",
+    "method_shorty": "ZLL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/sticker_pack/tray.rs"
+    ]
+  },
+  "previewHolderCr0": {
+    "class": "Lcom/whatsapp/expressions/ui/app/tray/stickergrid/viewholder/StickerViewHolder;",
+    "file": "previewHolderCr0.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "Cr0",
+    "method_shorty": "VLL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/sticker_pack/tray.rs"
+    ]
+  },
+  "previewViewinvalidateDrawable": {
+    "class": "Lcom/whatsapp/stickers/StickerView;",
+    "file": "previewViewinvalidateDrawable.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "invalidateDrawable",
+    "method_shorty": "VL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/sticker_pack/tray.rs"
+    ]
+  },
+  "previewViewonDraw": {
+    "class": "Lcom/whatsapp/stickers/StickerView;",
+    "file": "previewViewonDraw.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "onDraw",
+    "method_shorty": "VL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/sticker_pack/tray.rs"
+    ]
+  },
+  "previewViewsetCoalescedAnimating": {
+    "class": "Lcom/whatsapp/stickers/StickerView;",
+    "file": "previewViewsetCoalescedAnimating.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "setCoalescedAnimating",
+    "method_shorty": "VZ",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/sticker_pack/tray.rs"
+    ]
+  }
+}

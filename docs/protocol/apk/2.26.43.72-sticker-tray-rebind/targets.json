@@ -1,0 +1,54 @@
+{
+  "preview6ogA1C": {
+    "class": "LX/6og;",
+    "file": "preview6ogA1C.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A1C",
+    "method_shorty": "LL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/sticker_pack/tray.rs"
+    ]
+  },
+  "preview6ogA1H": {
+    "class": "LX/6og;",
+    "file": "preview6ogA1H.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A1H",
+    "method_shorty": "LL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/sticker_pack/tray.rs"
+    ]
+  },
+  "preview8wPA00": {
+    "class": "LX/8wP;",
+    "file": "preview8wPA00.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A00",
+    "method_shorty": "VLLL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/sticker_pack/tray.rs"
+    ]
+  },
+  "previewHolderA0P": {
+    "class": "Lcom/whatsapp/expressions/ui/app/tray/stickergrid/viewholder/StickerViewHolder;",
+    "file": "previewHolderA0P.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0P",
+    "method_shorty": "VLIIIZZZZ",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/sticker_pack/tray.rs"
+    ]
+  }
+}

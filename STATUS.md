@@ -1,3 +1,5 @@
+**Shared sticker tray (2026-12-13, offline).** [Animation scheduling and draw bounds](docs/protocol/sticker-packs.md#shared-sticker-tray) cover holder replacement, one pending redraw per tray and current versus fallback frame placement. Device rendering and decoder timing remain unverified.
+
 **Status reaction images (2026-12-13, offline).** [Image sizing and playback](docs/protocol/sticker-packs.md#reaction-image-sizing-and-playback) cover per-cell layout and loader dimensions, scaling, repeat limits and standalone view visibility. Rendering and shared tray playback remain unverified.
 
 **Sticker screen-reader labels (2026-12-13, offline).** [Content descriptions](docs/protocol/sticker-packs.md#sticker-screen-reader-labels) select text, emoji or attribution and follow pack refreshes. Default English resources were checked. TalkBack output and localized wording remain unverified.

@@ -1,0 +1,48 @@
+# APK-derived structural disassembly: LX/8wP;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method start(V) flags=0x1 registers=6
+  # full signature: LX/8wP;->start()V
+  0000..0006 op=71 invoke-static {}, Landroid/os/SystemClock;->uptimeMillis()J
+  0006..0008 op=0b move-result-wide v0
+  0008..000c op=5a iput-wide v0, v5, LX/8wP;->A04:J
+  000c..000e op=12 const/4 v0, #0x0
+  000e..0012 op=59 iput v0, v5, LX/8wP;->A00:I
+  0012..0014 op=12 const/4 v0, #0xff (-1)
+  0014..0018 op=59 iput v0, v5, LX/8wP;->A0E:I
+  0018..001a op=12 const/4 v4, #0x1
+  001a..001e op=5c iput-boolean v4, v5, LX/8wP;->A03:Z
+  001e..0022 op=54 iget-object v3, v5, LX/8wP;->A07:LX/A28;
+  0022..0026 op=52 iget v2, v3, LX/A28;->A00:I
+  0026..002a op=54 iget-object v0, v3, LX/A28;->A0E:LX/9yd;
+  002a..002e op=52 iget v1, v0, LX/9yd;->A00:I
+  002e..0032 op=db div-int/lit8 v0, v1, #0x5
+  0032..0038 op=71 invoke-static {v0, v4}, Ljava/lang/Math;->max(II)I
+  0038..003a op=0a move-result v0
+  003a..003e op=36 if-gt v2, v0, +0x3
+  003e..0040 op=12 const/4 v4, #0x0
+  0040..0044 op=5c iput-boolean v4, v5, LX/8wP;->A05:Z
+  0044..0048 op=54 iget-object v0, v3, LX/A28;->A0J:Ljava/util/Set;
+  0048..004e op=72 invoke-interface {v0, v5}, Ljava/util/Set;->add(Ljava/lang/Object;)Z
+  004e..0052 op=55 iget-boolean v0, v3, LX/A28;->A0N:Z
+  0052..0056 op=39 if-nez v0, +0xa
+  0056..0058 op=12 const/4 v0, #0x1
+  0058..005c op=37 if-le v1, v0, +0x7
+  005c..0060 op=5c iput-boolean v0, v3, LX/A28;->A0N:Z
+  0060..0066 op=6e invoke-virtual {v3}, LX/A28;->A00()V
+  0066..006a op=54 iget-object v0, v5, LX/8wP;->A08:Ljava/util/List;
+  006a..0070 op=72 invoke-interface {v0}, Ljava/util/List;->iterator()Ljava/util/Iterator;
+  0070..0072 op=0c move-result-object v1
+  0072..0078 op=72 invoke-interface {v1}, Ljava/util/Iterator;->hasNext()Z
+  0078..007a op=0a move-result v0
+  007a..007e op=38 if-eqz v0, +0xc
+  007e..0084 op=72 invoke-interface {v1}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+  0084..0086 op=0c move-result-object v0
+  0086..008a op=1f check-cast v0, LX/JTz;
+  008a..0090 op=6e invoke-virtual {v0, v5}, LX/JTz;->A01(Landroid/graphics/drawable/Drawable;)V
+  0090..0092 op=28 goto -0xf
+  0092..0094 op=0e return-void
+  # exception table: 0 try range(s)
+.end method

@@ -1,0 +1,23 @@
+# APK-derived structural disassembly: Lcom/whatsapp/expressions/ui/app/tray/stickergrid/viewholder/StickerViewHolder;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method Cr0(VLL) flags=0x1 registers=5
+  # full signature: Lcom/whatsapp/expressions/ui/app/tray/stickergrid/viewholder/StickerViewHolder;->Cr0(Lcom/whatsapp/stickers/StickerView;LX/8wP;)V
+  0000..0006 op=71 invoke-static {v3, v4}, LX/1Xl;->A1X(Ljava/lang/Object;Ljava/lang/Object;)Z
+  0006..0008 op=0a move-result v1
+  0008..000c op=54 iget-object v0, v2, Lcom/whatsapp/expressions/ui/app/tray/stickergrid/viewholder/StickerViewHolder;->A02:LX/9ur;
+  000c..0010 op=38 if-eqz v0, +0x5
+  0010..0016 op=6e invoke-virtual {v0, v2}, LX/9ur;->A00(LX/1ZT;)V
+  0016..001c op=6e invoke-virtual {v4}, LX/8wP;->isRunning()Z
+  001c..001e op=0a move-result v0
+  001e..0022 op=38 if-eqz v0, +0x5
+  0022..0028 op=6e invoke-virtual {v4}, LX/8wP;->stop()V
+  0028..002c op=5c iput-boolean v1, v4, LX/8wP;->A0H:Z
+  002c..0032 op=6e invoke-virtual {v3, v1}, Lcom/whatsapp/stickers/StickerView;->setCoalescedAnimating(Z)V
+  0032..0034 op=12 const/4 v0, #0x0
+  0034..0038 op=5b iput-object v0, v2, Lcom/whatsapp/expressions/ui/app/tray/stickergrid/viewholder/StickerViewHolder;->A01:LX/8wP;
+  0038..003a op=0e return-void
+  # exception table: 0 try range(s)
+.end method

@@ -1,0 +1,38 @@
+{
+  "inventory.json": {
+    "bytes": 2741,
+    "sha256": "362fcbfe5a062331bf8c4ee4c0eb6b616ee57b7a34d020c1a8b631aa9740a13a"
+  },
+  "manifest.json": {
+    "bytes": 1000,
+    "sha256": "af9eafff8b7060c2d4513d4adb98ec0d35c98c8b86dcf2b4ab47a31ae8fd25ef"
+  },
+  "preview1XlA1X.txt": {
+    "bytes": 708,
+    "sha256": "fb07e7c553ebefe26ca3a2e9da81311c22af370f62560a8631339db9a2fd882b"
+  },
+  "previewHolderCr0.txt": {
+    "bytes": 1513,
+    "sha256": "532c8da507e3b9d846143c70f75bbb611e167b9cb4109b26d0b12cfe4115fecc"
+  },
+  "previewViewinvalidateDrawable.txt": {
+    "bytes": 1346,
+    "sha256": "9fcd67c4b284e9b0f9e447dee0b0bdee640fe83c6049663ffc808abcbda741dd"
+  },
+  "previewViewonDraw.txt": {
+    "bytes": 884,
+    "sha256": "877270c1a6ce5e879dc919cf93877f2c16b59d467d54965b1f97eee20b7fa5e7"
+  },
+  "previewViewsetCoalescedAnimating.txt": {
+    "bytes": 818,
+    "sha256": "e59130275f72189a9879a9281e0f8a03dd49436db75cef19d93a3034abea559e"
+  },
+  "targets.json": {
+    "bytes": 2046,
+    "sha256": "b70c1b442573b3774c11ad428ccf4ace5c4b2ed59f38210442bd117652aa4f93"
+  },
+  "tokens.json": {
+    "bytes": 23020,
+    "sha256": "eb23b56ce46354e68e6c09f38d69e568e8c3a7c012bc02450e15454531cb002a"
+  }
+}
