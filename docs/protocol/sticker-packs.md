@@ -800,3 +800,13 @@ In [APH.CJ4](apk/2.26.43.72-sticker-flow-publication/flowAPHCJ4.txt), [07Z.A17](
 **Inferred mapping.** ProviderFlowEntry::initial accepts a host snapshot keyed by encoded ID. PickerContent::project returns original indices for both stages. A provisional row has no ready view. A ready view can be empty. Callers supply the resolved type and BSy result.
 
 **Unknown.** The device source loader, side effects during suspension, feature policy behind BSy and rendered results remain unverified.
+
+### Cached provider picker
+
+**Confirmed in Android 2.26.43.72.** [Ari.invokeSuspend selector 36](apk/2.26.43.72-sticker-provider-loader/loadAriinvokeSuspend.txt) at 1876..18cc selects A8w.A06 for ABK.A0a with A0X clear and A8a.A03 otherwise. [A8w.A06](apk/2.26.43.72-sticker-provider-loader/loadA8wA06.txt) splits ABK.A0P, returns the fetched sticker list and falls back to an empty list on a missing pair or caught fetch exception. [A8w.A03](apk/2.26.43.72-sticker-provider-loader/loadA8wA03.txt) reads A8k.A01 and ADu.A06. It requires a header and nonempty files. This path never calls the refresh probe.
+
+[ADu.A02](apk/2.26.43.72-sticker-provider-refresh/previewADuA02.txt) validates each file, writes the digest to AHF.A0I and the [encoded identity](apk/2.26.43.72-sticker-provider-loader/loadA3bA01.txt) to AHF.A0K, then optionally attaches ABC at 017a. [ABC.A02](apk/2.26.43.72-sticker-metadata-writer/previewABCA02.txt) names A01, A03 and A07 as pack ID, publisher and premium.
+
+**Inferred mapping.** ProviderFlowRow::load_cached takes an already parsed provider identity. It retains the incoming row, checks every indexed file in one encrypted read transaction and returns original slot positions through ProviderFlowEntry::initial. A missing header, empty file list, missing slot or digest mismatch yields empty content. Local database errors propagate. The reader accepts the one-entry little-endian EXIF layout written by ProviderInstallation and treats unsupported metadata as absent. AHF.A04 defaults to zero on this path.
+
+**Unknown.** Android directory ordering, other native metadata layouts, the A8a.A03 database branch and device results remain unverified.

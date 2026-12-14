@@ -2223,7 +2223,7 @@
       "x-cli": null,
       "x-transport": ["library"],
       "x-live": false,
-      "description": "apply_update replaces matching provider headers in list order and inherits the prior a00 value when incoming a00 is zero. Requires sticker-archives."
+      "description": "load_cached reads verified provider slots and projects picker content in one read transaction. apply_update replaces matching provider headers in list order and inherits the prior a00 value when incoming a00 is zero. Requires sticker-archives."
     },
     {
       "symbol": "whatsapp_api::store::sticker_pack::ProviderResolver",

@@ -672,4 +672,70 @@ mod tests {
         assert_eq!(rows.each_ref().map(|r| r.a00), [42, 23, 42, 42]);
         assert_eq!(Row::apply_update(&mut [], &id(), &fresh, 0), 0);
     }
+    #[test]
+    fn picker_reopens_verified_files_and_rejects_a_partial_list() {
+        use super::super::{PickerVisibility, ProviderFlowRow, provider::file_key};
+        use crate::store::Table;
+        let dir = tempfile::tempdir().unwrap();
+        let plan = ProviderInstallation::fetch(&mut Fixture::new(), &id(), 2..=2).unwrap();
+        let row = ProviderFlowRow {
+            id: id(),
+            pack: plan.pack().clone(),
+            a00: 4,
+        };
+        let policy = PickerVisibility {
+            pack_flag: 0,
+            pack_type: "third_party",
+            bsy: Some(false),
+        };
+        let load = |store: &ProtocolStore| {
+            store
+                .read(|tx| row.clone().load_cached(tx, &Default::default(), policy))
+                .unwrap()
+                .1
+        };
+        let store = local(&dir, true);
+        assert!(load(&store).retained.is_empty());
+        store.write(|tx| plan.install(tx, false)).unwrap();
+        drop(store);
+        let store = local(&dir, false);
+        let content = load(&store);
+        assert_eq!(content.retained, [0, 1]);
+        assert_eq!(content.visible, Some(vec![0, 1]));
+        let pending = store
+            .read(|tx| {
+                row.clone().load_cached(
+                    tx,
+                    &std::collections::HashMap::from([(id().encoded(), 0)]),
+                    policy,
+                )
+            })
+            .unwrap();
+        assert_eq!(pending.0.progress, Some(0));
+        assert_eq!(pending.1.visible, None);
+        store
+            .write(|tx| {
+                tx.put(
+                    Table::Checkpoints,
+                    &file_key(tx.store, &id().encoded(), 1),
+                    1,
+                    b"broken",
+                )
+            })
+            .unwrap();
+        assert_eq!(load(&store).visible, Some(vec![]));
+        assert!(
+            store
+                .read(|tx| id().cached_sticker(tx, 0))
+                .unwrap()
+                .is_some()
+        );
+        store
+            .write(|tx| {
+                tx.delete(Table::Checkpoints, &file_key(tx.store, &id().encoded(), 1))?;
+                Ok(())
+            })
+            .unwrap();
+        assert!(load(&store).retained.is_empty());
+    }
 }

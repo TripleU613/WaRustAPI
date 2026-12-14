@@ -1,3 +1,5 @@
+**Cached provider picker (2026-12-14, offline).** [Installed content](docs/protocol/sticker-packs.md#cached-provider-picker) now reads verified slots in one snapshot and suppresses partial results. Native metadata layout and the database branch remain open.
+
 **Initial sticker content (2026-12-14, offline).** [Pack content](docs/protocol/sticker-packs.md#initial-picker-content) separates retained and visible sticker positions and respects the progress snapshot. Android source loading remains unverified.
 
 **Sticker picker publication (2026-12-14, offline).** [Provider rows](docs/protocol/sticker-packs.md#provider-picker-publication) now follow the Android callback order, first-ID selection and signed sort key with UTF-16 ties. Real device publication remains unverified.

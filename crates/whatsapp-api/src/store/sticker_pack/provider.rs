@@ -10,6 +10,9 @@ use serde::{Deserialize, Serialize};
 #[path = "provider_flow.rs"]
 mod flow;
 #[cfg(feature = "sticker-archives")]
+#[path = "provider_loader.rs"]
+mod loader;
+#[cfg(feature = "sticker-archives")]
 #[path = "provider_refresh.rs"]
 mod refresh;
 #[cfg(feature = "sticker-archives")]

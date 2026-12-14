@@ -1,0 +1,33 @@
+# APK-derived structural disassembly: LX/A8w;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A03(LLL) flags=0x11 registers=5
+  # full signature: LX/A8w;->A03(Ljava/lang/String;Ljava/lang/String;)LX/ABK;
+  0000..0006 op=71 invoke-static {v3, v4}, LX/00l;->A0A(Ljava/lang/Object;Ljava/lang/Object;)V
+  0006..000a op=54 iget-object v0, v2, LX/A8w;->A05:LX/05a;
+  000a..0010 op=71 invoke-static {v0}, LX/05a;->A03(LX/05a;)Ljava/lang/Object;
+  0010..0012 op=0c move-result-object v0
+  0012..0016 op=1f check-cast v0, LX/A8k;
+  0016..001c op=6e invoke-virtual {v0, v3, v4}, LX/A8k;->A01(Ljava/lang/String;Ljava/lang/String;)LX/ABK;
+  001c..001e op=0c move-result-object v1
+  001e..0022 op=54 iget-object v0, v2, LX/A8w;->A03:LX/05a;
+  0022..0028 op=71 invoke-static {v0}, LX/05a;->A03(LX/05a;)Ljava/lang/Object;
+  0028..002a op=0c move-result-object v0
+  002a..002e op=1f check-cast v0, LX/ADu;
+  002e..0034 op=6e invoke-virtual {v0, v3, v4}, LX/ADu;->A06(Ljava/lang/String;Ljava/lang/String;)Ljava/util/List;
+  0034..0036 op=0c move-result-object v0
+  0036..003a op=38 if-eqz v1, +0xe
+  003a..0040 op=6e invoke-virtual {v1, v0}, LX/ABK;->A03(Ljava/util/List;)V
+  0040..0044 op=54 iget-object v0, v1, LX/ABK;->A0A:Ljava/util/List;
+  0044..004a op=72 invoke-interface {v0}, Ljava/util/List;->isEmpty()Z
+  004a..004c op=0a move-result v0
+  004c..0050 op=39 if-nez v0, +0x3
+  0050..0052 op=11 return-object v1
+  0052..0056 op=1a const-string v0, "ThirdPartyStickerManager/fetchPack/failed to get pack from internal storage"
+  0056..005c op=71 invoke-static {v0}, LX/8t1;->A1G(Ljava/lang/String;)Ljava/io/IOException;
+  005c..005e op=0c move-result-object v0
+  005e..0060 op=27 throw v0
+  # exception table: 0 try range(s)
+.end method

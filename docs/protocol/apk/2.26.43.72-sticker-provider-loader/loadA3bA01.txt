@@ -1,0 +1,26 @@
+# APK-derived structural disassembly: LX/A3b;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A01(LLL) flags=0x19 registers=5
+  # full signature: LX/A3b;->A01(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+  0000..0004 op=1a const-string v2, " "
+  0004..0008 op=62 sget-object v0, LX/08u;->A0C:Ljava/lang/String;
+  0008..000e op=71 invoke-static {v3, v0}, Ljava/net/URLEncoder;->encode(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+  000e..0010 op=0c move-result-object v0
+  0010..0016 op=71 invoke-static {v0, v2, v4}, LX/3q7;->A0O(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+  0016..0018 op=0c move-result-object v0
+  0018..001a op=11 return-object v0
+  001a..001c op=0d move-exception v1
+  001c..0020 op=1a const-string v0, "StickerContentProviderFetcher/constructId/e"
+  0020..0026 op=71 invoke-static {v0, v1}, Lcom/whatsapp/infra/logging/Log;->e(Ljava/lang/String;Ljava/lang/Throwable;)V
+  0026..002c op=71 invoke-static {}, LX/1Xl;->A13()Ljava/lang/StringBuilder;
+  002c..002e op=0c move-result-object v0
+  002e..0034 op=71 invoke-static {v3, v2, v4, v0}, LX/3q4;->A1J(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/StringBuilder;)V
+  0034..003a op=71 invoke-static {v4, v0}, LX/1Xl;->A0z(Ljava/lang/String;Ljava/lang/StringBuilder;)Ljava/lang/String;
+  003a..003c op=0c move-result-object v0
+  003c..003e op=11 return-object v0
+  # exception table: 1 try range(s)
+  # catch Ljava/io/UnsupportedEncodingException; code_units 0002..000d -> 000d
+.end method
