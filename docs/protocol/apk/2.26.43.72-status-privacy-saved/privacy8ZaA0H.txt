@@ -1,0 +1,30 @@
+# APK-derived structural disassembly: LX/8Za;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A0H(VLL) flags=0x11 registers=6
+  # full signature: LX/8Za;->A0H(LX/7wr;Ljava/util/List;)V
+  0000..0002 op=12 const/4 v0, #0x1
+  0002..0008 op=71 invoke-static {v4, v0}, LX/00l;->A09(Ljava/lang/Object;I)V
+  0008..000e op=71 invoke-static {v3}, LX/8Za;->A02(LX/8Za;)LX/0c7;
+  000e..0010 op=0c move-result-object v0
+  0010..0016 op=6e invoke-virtual {v0}, LX/0c7;->A0I()Z
+  0016..0018 op=0a move-result v0
+  0018..001c op=38 if-eqz v0, +0x1e
+  001c..0020 op=54 iget-object v2, v3, LX/8Za;->A0U:LX/00p;
+  0020..0026 op=72 invoke-interface {v2}, LX/00p;->getValue()Ljava/lang/Object;
+  0026..0028 op=0c move-result-object v1
+  0028..002c op=1f check-cast v1, LX/82M;
+  002c..0030 op=54 iget-object v0, v3, LX/8Za;->A0H:Lkotlin/jvm/functions/Function1;
+  0030..0034 op=5b iput-object v0, v1, LX/82M;->A00:Lkotlin/jvm/functions/Function1;
+  0034..003a op=72 invoke-interface {v2}, LX/00p;->getValue()Ljava/lang/Object;
+  003a..003c op=0c move-result-object v2
+  003c..0040 op=1f check-cast v2, LX/82M;
+  0040..0044 op=13 const/16 v1, #0x17
+  0044..0048 op=22 new-instance v0, LX/8dA;
+  0048..004e op=70 invoke-direct {v0, v4, v3, v1}, LX/8dA;-><init>(Ljava/lang/Object;Ljava/lang/Object;I)V
+  004e..0054 op=6e invoke-virtual {v2, v5, v0}, LX/82M;->A02(Ljava/util/List;Lkotlin/jvm/functions/Function1;)V
+  0054..0056 op=0e return-void
+  # exception table: 0 try range(s)
+.end method

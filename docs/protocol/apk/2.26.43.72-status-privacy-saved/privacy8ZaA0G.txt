@@ -1,0 +1,99 @@
+# APK-derived structural disassembly: LX/8Za;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A0G(VLL) flags=0x11 registers=12
+  # full signature: LX/8Za;->A0G(LX/8DN;LX/7wr;)V
+  0000..0002 op=12 const/4 v8, #0x0
+  0002..0008 op=71 invoke-static {v10, v11, v8}, LX/1Xl;->A1Y(Ljava/lang/Object;Ljava/lang/Object;I)Z
+  0008..000a op=0a move-result v1
+  000a..000e op=54 iget-object v0, v9, LX/8Za;->A0T:LX/00p;
+  000e..0014 op=71 invoke-static {v0}, LX/2L6;->A04(LX/00p;)Landroid/view/ViewGroup;
+  0014..0016 op=0c move-result-object v5
+  0016..001a op=38 if-eqz v5, +0x8d
+  001a..001e op=54 iget-object v4, v9, LX/8Za;->A0R:Ljava/util/Map;
+  001e..0022 op=54 iget-object v3, v10, LX/8DN;->A02:Ljava/lang/String;
+  0022..0028 op=72 invoke-interface {v4, v3}, Ljava/util/Map;->remove(Ljava/lang/Object;)Ljava/lang/Object;
+  0028..002a op=0c move-result-object v0
+  002a..002e op=1f check-cast v0, Landroid/view/View;
+  002e..0032 op=38 if-eqz v0, +0x5
+  0032..0038 op=6e invoke-virtual {v5, v0}, Landroid/view/ViewGroup;->removeView(Landroid/view/View;)V
+  0038..003e op=6e invoke-virtual {v10}, LX/8DN;->A01()Ljava/util/List;
+  003e..0040 op=0c move-result-object v0
+  0040..0046 op=72 invoke-interface {v0}, Ljava/util/List;->size()I
+  0046..0048 op=0a move-result v2
+  0048..004e op=71 invoke-static {v9}, LX/8Za;->A03(LX/8Za;)LX/82M;
+  004e..0050 op=0c move-result-object v0
+  0050..0056 op=6e invoke-virtual {v0, v2}, LX/82M;->A00(I)Ljava/lang/String;
+  0056..0058 op=0c move-result-object v6
+  0058..005e op=71 invoke-static {v9}, LX/8Za;->A0B(LX/8Za;)Z
+  005e..0060 op=0a move-result v0
+  0060..0066 op=14 const v2, #0x7f0e11bb
+  0066..006a op=38 if-eqz v0, +0x5
+  006a..0070 op=14 const v2, #0x7f0e11ba
+  0070..0074 op=54 iget-object v0, v9, LX/8Za;->A0L:Landroid/view/View;
+  0074..007a op=71 invoke-static {v0}, LX/2LC;->A0F(Landroid/view/View;)Landroid/view/LayoutInflater;
+  007a..007c op=0c move-result-object v0
+  007c..0082 op=6e invoke-virtual {v0, v2, v5, v8}, Landroid/view/LayoutInflater;->inflate(ILandroid/view/ViewGroup;Z)Landroid/view/View;
+  0082..0084 op=0c move-result-object v2
+  0084..0088 op=55 iget-boolean v0, v10, LX/8DN;->A08:Z
+  0088..008c op=38 if-eqz v0, +0xd
+  008c..0090 op=54 iget-object v0, v9, LX/8Za;->A09:Landroid/widget/RadioButton;
+  0090..0092 op=12 const/4 v7, #0x1
+  0092..0096 op=38 if-eqz v0, +0x65
+  0096..009c op=6e invoke-virtual {v0}, Landroid/widget/CompoundButton;->isChecked()Z
+  009c..009e op=0a move-result v0
+  009e..00a2 op=33 if-ne v0, v1, +0x5f
+  00a2..00a4 op=12 const/4 v7, #0x0
+  00a4..00aa op=71 invoke-static {v9}, LX/8Za;->A0B(LX/8Za;)Z
+  00aa..00ac op=0a move-result v0
+  00ac..00b0 op=38 if-eqz v0, +0x4a
+  00b0..00b6 op=14 const v0, #0x7f0b2e2a
+  00b6..00bc op=71 invoke-static {v2, v0}, LX/0RN;->A06(Landroid/view/View;I)Landroid/view/View;
+  00bc..00be op=0c move-result-object v1
+  00be..00c0 op=07 move-object v0, v1
+  00c0..00c4 op=1f check-cast v0, Lcom/whatsapp/ui/coreui/components/SelectionCheckView;
+  00c4..00ca op=6e invoke-virtual {v0, v7, v8}, Lcom/whatsapp/ui/coreui/components/SelectionCheckView;->A06(ZZ)V
+  00ca..00d0 op=6e invoke-virtual {v0, v8}, Landroid/view/View;->setClickable(Z)V
+  00d0..00d6 op=71 invoke-static {v1}, LX/00l;->A08(Ljava/lang/Object;)V
+  00d6..00dc op=14 const v0, #0x7f0b2e2c
+  00dc..00e2 op=71 invoke-static {v2, v0}, LX/3q0;->A0U(Landroid/view/View;I)Landroid/widget/TextView;
+  00e2..00e4 op=0c move-result-object v0
+  00e4..00ea op=71 invoke-static {v0}, LX/1d1;->A0B(Landroid/widget/TextView;)V
+  00ea..00f0 op=71 invoke-static {v2}, LX/00l;->A08(Ljava/lang/Object;)V
+  00f0..00f6 op=71 invoke-static {v2, v10, v11, v9, v6}, LX/8Za;->A05(Landroid/view/View;LX/8DN;LX/7wr;LX/8Za;Ljava/lang/String;)V
+  00f6..00fc op=71 invoke-static {v9}, LX/8Za;->A02(LX/8Za;)LX/0c7;
+  00fc..00fe op=0c move-result-object v0
+  00fe..0104 op=6e invoke-virtual {v0}, LX/0c7;->A0C()Z
+  0104..0106 op=0a move-result v0
+  0106..010a op=38 if-eqz v0, +0x1a
+  010a..010e op=54 iget-object v0, v9, LX/8Za;->A06:Landroid/view/View;
+  010e..0112 op=38 if-eqz v0, +0x12
+  0112..0118 op=6e invoke-virtual {v5, v0}, Landroid/view/ViewGroup;->indexOfChild(Landroid/view/View;)I
+  0118..011a op=0a move-result v0
+  011a..011e op=3a if-ltz v0, +0xc
+  011e..0124 op=6e invoke-virtual {v5, v2, v0}, Landroid/view/ViewGroup;->addView(Landroid/view/View;I)V
+  0124..012a op=72 invoke-interface {v4, v3, v2}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+  012a..0130 op=71 invoke-static {v4}, LX/88G;->A01(Ljava/util/Map;)V
+  0130..0132 op=0e return-void
+  0132..0138 op=6e invoke-virtual {v5, v2}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
+  0138..013a op=28 goto -0xa
+  013a..013e op=54 iget-object v0, v9, LX/8Za;->A07:Landroid/view/View;
+  013e..0140 op=28 goto -0x18
+  0140..0146 op=14 const v0, #0x7f0b2e31
+  0146..014c op=71 invoke-static {v2, v0}, LX/0RN;->A06(Landroid/view/View;I)Landroid/view/View;
+  014c..014e op=0c move-result-object v1
+  014e..0150 op=07 move-object v0, v1
+  0150..0154 op=1f check-cast v0, Landroid/widget/CompoundButton;
+  0154..015a op=6e invoke-virtual {v0, v7}, Landroid/widget/CompoundButton;->setChecked(Z)V
+  015a..015c op=28 goto -0x48
+  015c..0162 op=71 invoke-static {v9}, LX/8Za;->A0B(LX/8Za;)Z
+  0162..0164 op=0a move-result v0
+  0164..0168 op=39 if-nez v0, -0x60
+  0168..016c op=52 iget v1, v9, LX/8Za;->A00:I
+  016c..016e op=12 const/4 v0, #0x4
+  016e..0172 op=33 if-ne v1, v0, -0x66
+  0172..0174 op=28 goto -0x67
+  # exception table: 0 try range(s)
+.end method

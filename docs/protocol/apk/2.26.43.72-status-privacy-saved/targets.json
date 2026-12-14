@@ -1,0 +1,28 @@
+{
+  "privacy8ZaA0G": {
+    "class": "LX/8Za;",
+    "file": "privacy8ZaA0G.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0G",
+    "method_shorty": "VLL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/status_privacy.rs"
+    ]
+  },
+  "privacy8ZaA0H": {
+    "class": "LX/8Za;",
+    "file": "privacy8ZaA0H.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0H",
+    "method_shorty": "VLL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/status_privacy.rs"
+    ]
+  }
+}

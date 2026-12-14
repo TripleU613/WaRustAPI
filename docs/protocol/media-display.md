@@ -1690,3 +1690,26 @@ Omitting --privacy-flags retains the initial layout preview.
 **Inferred and unknown.** The preview assumes a fresh, present group with
 stable predicate reads and no saved audience list. Runtime configuration,
 asynchronous updates, selected states and submission remain unverified.
+
+### Saved privacy list rows
+
+**Confirmed, Android 2.26.43.72.** StatusPrivacyActivity.onCreate 08aa calls
+[LX/8Za.A0H](apk/2.26.43.72-status-privacy-saved/privacy8ZaA0H.txt), which
+checks LX/0c7.A0I before setting a callback. For an explicit sequence of
+[LX/8Za.A0G](apk/2.26.43.72-status-privacy-saved/privacy8ZaA0G.txt) calls
+with a group present, 001a–0038 removes the previous view by LX/8DN.A02.
+0058–0082 chooses 0x7f0e11ba (res/jkv.xml, SelectionCheckView 0x7f0b2e2a)
+when A0B is true, otherwise 0x7f0e11bb (res/jkw.xml, WDSRadioButton
+0x7f0b2e31). At 00fe–013e, LX/0c7.A0C true selects A06 (onCreate 064c,
+11c0), false selects A07 (05b4, 11c7). A missing or detached anchor
+means append. The replacement is entered in the map after insertion.
+
+**Inferred.** With stable predicates and only these updates, keeping the
+last occurrence of each key in arrival order reproduces removal and insertion
+without repeated view searches. Numeric handles model equality only.
+
+**Observed offline.** Add `--privacy-lists 1,2,1` to the dynamic flags
+example. The preview showed 2 then 1 before jk8.xml. With flags
+`A0D,6c7d,3685,5c75=4,7f88` they preceded jk1.xml. With `none` both
+were appended. **Unknown** callback timing, live selection and submission.
+The preview omits bound list names, counts and checked states.

@@ -110,6 +110,9 @@ struct TranslationArgs {
     /// True dynamic privacy predicates, comma-separated, or none.
     #[arg(long, requires = "status_privacy")]
     privacy_flags: Option<String>,
+    /// Synthetic saved-list handles in callback order, e.g. 1,2,1.
+    #[arg(long, requires = "privacy_flags", value_delimiter = ',')]
+    privacy_lists: Vec<u32>,
     /// Include night-mode resources in compiled selection.
     #[arg(long, requires = "locale")]
     night: bool,
@@ -523,6 +526,7 @@ fn main() -> ExitCode {
                 channel_intro,
                 status_privacy,
                 privacy_flags,
+                privacy_lists,
                 category,
                 count,
                 decimal,
@@ -553,6 +557,7 @@ fn main() -> ExitCode {
                     channel_intro,
                     status_privacy: status_privacy.as_deref(),
                     privacy_flags: privacy_flags.as_deref(),
+                    privacy_lists: &privacy_lists,
                     form: category.as_deref(),
                     count,
                     decimal: decimal.as_deref(),

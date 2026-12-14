@@ -74,6 +74,7 @@ pub struct Choice<'a> {
     pub display_values: bool,
     pub arrays: bool,
     pub styled_pool: Option<u32>,
+    pub privacy_lists: &'a [u32],
     pub privacy_flags: Option<&'a str>,
     pub status_privacy: Option<&'a str>,
     pub channel_intro: bool,
@@ -194,6 +195,7 @@ pub fn run(
         arrays,
         styled_pool,
         privacy_flags,
+        privacy_lists,
         status_privacy,
         channel_intro,
         form,
@@ -412,8 +414,15 @@ pub fn run(
                         .map(str::parse)
                         .collect::<Result<Vec<_>, _>>()?
                 };
-                let rows = whatsapp_api::model::status_privacy::dynamic_rows(&flags, lookup)
-                    .map_err(|key| format!("missing row label {key:#010x}"))?;
+                let (handles, rows): (Vec<_>, Vec<_>) =
+                    whatsapp_api::model::status_privacy::audience_rows(
+                        &flags,
+                        privacy_lists,
+                        lookup,
+                    )
+                    .map_err(|key| format!("missing row label {key:#010x}"))?
+                    .into_iter()
+                    .unzip();
                 let mut files = Vec::new();
                 for row in &rows {
                     let path = defaults
@@ -423,6 +432,9 @@ pub fn run(
                     files.push(path);
                 }
                 output["privacy_rows"] = serde_json::json!({"rows":rows,"files":files});
+                if !privacy_lists.is_empty() {
+                    output["privacy_rows"]["handles"] = serde_json::json!(handles);
+                }
             }
             let preview = branch
                 .preview(lookup)

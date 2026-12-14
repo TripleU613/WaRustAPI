@@ -128,7 +128,7 @@ impl std::str::FromStr for Flag {
     }
 }
 
-/// One inflation in final visual order, before saved audience data arrives.
+/// One inflation in final visual order, with static labels only.
 #[derive(Debug, PartialEq, Eq, serde::Serialize)]
 pub struct Row {
     /// Compiled layout ID.
@@ -196,9 +196,115 @@ pub fn dynamic_rows(
     Ok(rows)
 }
 
+/// Apply saved-list callbacks in arrival order to a fresh dynamic group.
+/// Numeric handles stand in for opaque list keys. None denotes a built-in row.
+/// Only layout and position are modeled. No audience content is read.
+pub fn audience_rows(
+    flags: &[Flag],
+    updates: &[u32],
+    get: impl FnMut(u32) -> Option<String>,
+) -> Result<Vec<(Option<u32>, Row)>, u32> {
+    let mut rows: Vec<_> = dynamic_rows(flags, get)?
+        .into_iter()
+        .map(|row| (None, row))
+        .collect();
+    // Android 2.26.43.72 LX/8Za.A0G 00fe..013e: A0C selects A06
+    // (11c0) or A07 (11c7). A missing anchor means append.
+    let anchor = if flags.contains(&Flag::SuppressFooter) {
+        0x7f0e11c0
+    } else {
+        0x7f0e11c7
+    };
+    let at = rows
+        .iter()
+        .position(|(_, row)| row.layout == anchor)
+        .unwrap_or(rows.len());
+    // A0G 0058..0082 uses A0B for the check-view vs radio layout.
+    let layout = if flags.contains(&Flag::AlternateSingle) {
+        0x7f0e11ba
+    } else {
+        0x7f0e11bb
+    };
+    // A0G 001a..0038 removes the old child by A02 before insertion.
+    // Last occurrences in forward order give exactly that final order.
+    let mut seen = std::collections::HashSet::new();
+    let mut saved: Vec<_> = updates
+        .iter()
+        .rev()
+        .copied()
+        .filter(|id| seen.insert(*id))
+        .map(|id| {
+            (
+                Some(id),
+                Row {
+                    layout,
+                    labels: vec![],
+                    text: vec![],
+                },
+            )
+        })
+        .collect();
+    saved.reverse();
+    rows.splice(at..at, saved);
+    Ok(rows)
+}
+
 #[cfg(test)]
 mod row_tests {
     use super::*;
+    #[test]
+    fn saved_list_replacements_follow_the_selected_anchor() {
+        use Flag::*;
+        for mask in 0..16 {
+            let mut flags = vec![Single];
+            for (bit, options) in [
+                (1, &[Footer][..]),
+                (2, &[SuppressFooter]),
+                (4, &[Extra, ModeFour, ExtraEnabled]),
+                (8, &[AlternateSingle]),
+            ] {
+                if mask & bit != 0 {
+                    flags.extend_from_slice(options);
+                }
+            }
+            let mut expected = vec![(
+                None,
+                if mask & 8 != 0 {
+                    0x7f0e11b1
+                } else {
+                    0x7f0e11b2
+                },
+            )];
+            let extra = (None, 0x7f0e11c0);
+            if mask & 4 != 0 && mask & 2 == 0 {
+                expected.push(extra);
+            }
+            for id in [2, 1] {
+                expected.push((
+                    Some(id),
+                    if mask & 8 != 0 {
+                        0x7f0e11ba
+                    } else {
+                        0x7f0e11bb
+                    },
+                ));
+            }
+            if mask & 4 != 0 && mask & 2 != 0 {
+                expected.push(extra);
+            }
+            if mask & 3 == 1 {
+                expected.push((None, 0x7f0e11c7));
+            }
+            let rows = audience_rows(&flags, &[1, 2, 1], |_| Some(String::new())).unwrap();
+            assert_eq!(
+                rows.into_iter()
+                    .map(|(id, row)| (id, row.layout))
+                    .collect::<Vec<_>>(),
+                expected
+            );
+        }
+        assert_eq!(audience_rows(&[], &[1], |_| None), Err(0x7f1241a0));
+    }
     #[test]
     fn complete_predicate_matrix() {
         let keys = [
