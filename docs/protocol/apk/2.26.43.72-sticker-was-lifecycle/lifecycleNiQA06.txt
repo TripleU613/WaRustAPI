@@ -1,0 +1,18 @@
+# APK-derived structural disassembly: LX/NiQ;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A06(V) flags=0x1 registers=2
+  # full signature: LX/NiQ;->A06()V
+  0000..0004 op=55 iget-boolean v0, v1, LX/NiQ;->A07:Z
+  0004..0008 op=38 if-eqz v0, +0x10
+  0008..000e op=71 invoke-static {}, Landroid/view/Choreographer;->getInstance()Landroid/view/Choreographer;
+  000e..0010 op=0c move-result-object v0
+  0010..0016 op=6e invoke-virtual {v0, v1}, Landroid/view/Choreographer;->removeFrameCallback(Landroid/view/Choreographer$FrameCallback;)V
+  0016..001c op=71 invoke-static {}, Landroid/view/Choreographer;->getInstance()Landroid/view/Choreographer;
+  001c..001e op=0c move-result-object v0
+  001e..0024 op=6e invoke-virtual {v0, v1}, Landroid/view/Choreographer;->postFrameCallback(Landroid/view/Choreographer$FrameCallback;)V
+  0024..0026 op=0e return-void
+  # exception table: 0 try range(s)
+.end method

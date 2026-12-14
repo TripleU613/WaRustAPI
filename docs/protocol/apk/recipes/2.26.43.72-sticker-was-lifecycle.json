@@ -1,0 +1,98 @@
+{
+  "apk_sha256": "887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e",
+  "include_exception_tables": true,
+  "include_register_flow": true,
+  "include_method_signatures": true,
+  "targets": {
+    "lifecycleNiQA03": {
+      "rust_files": [
+        "crates/whatsapp-api/src/store/sticker_pack/was_scheduler.rs"
+      ],
+      "anchors": [],
+      "method": "A03",
+      "class": "LX/NiQ;",
+      "method_shorty": "V"
+    },
+    "lifecycleNiQA05": {
+      "rust_files": [
+        "crates/whatsapp-api/src/store/sticker_pack/was_scheduler.rs"
+      ],
+      "anchors": [],
+      "method": "A05",
+      "class": "LX/NiQ;",
+      "method_shorty": "V"
+    },
+    "lifecycleNiQA06": {
+      "rust_files": [
+        "crates/whatsapp-api/src/store/sticker_pack/was_scheduler.rs"
+      ],
+      "anchors": [],
+      "method": "A06",
+      "class": "LX/NiQ;",
+      "method_shorty": "V"
+    },
+    "lifecycleNiQcancel": {
+      "rust_files": [
+        "crates/whatsapp-api/src/store/sticker_pack/was_scheduler.rs"
+      ],
+      "anchors": [],
+      "method": "cancel",
+      "class": "LX/NiQ;",
+      "method_shorty": "V"
+    },
+    "lifecycleNj9A08": {
+      "rust_files": [
+        "crates/whatsapp-api/src/store/sticker_pack/was_scheduler.rs"
+      ],
+      "anchors": [],
+      "method": "A08",
+      "class": "LX/Nj9;",
+      "method_shorty": "V"
+    },
+    "lifecycleNj9A09": {
+      "rust_files": [
+        "crates/whatsapp-api/src/store/sticker_pack/was_scheduler.rs"
+      ],
+      "anchors": [],
+      "method": "A09",
+      "class": "LX/Nj9;",
+      "method_shorty": "V"
+    },
+    "lifecycleNj9A0A": {
+      "rust_files": [
+        "crates/whatsapp-api/src/store/sticker_pack/was_scheduler.rs"
+      ],
+      "anchors": [],
+      "method": "A0A",
+      "class": "LX/Nj9;",
+      "method_shorty": "V"
+    },
+    "lifecycleNj9start": {
+      "rust_files": [
+        "crates/whatsapp-api/src/store/sticker_pack/was_scheduler.rs"
+      ],
+      "anchors": [],
+      "method": "start",
+      "class": "LX/Nj9;",
+      "method_shorty": "V"
+    },
+    "lifecycleNj9stop": {
+      "rust_files": [
+        "crates/whatsapp-api/src/store/sticker_pack/was_scheduler.rs"
+      ],
+      "anchors": [],
+      "method": "stop",
+      "class": "LX/Nj9;",
+      "method_shorty": "V"
+    },
+    "lifecycleNj9isRunning": {
+      "rust_files": [
+        "crates/whatsapp-api/src/store/sticker_pack/was_scheduler.rs"
+      ],
+      "anchors": [],
+      "method": "isRunning",
+      "class": "LX/Nj9;",
+      "method_shorty": "Z"
+    }
+  }
+}

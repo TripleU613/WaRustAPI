@@ -61,6 +61,19 @@ pub enum TrayRange {
     MaxProgress(f32),
 }
 
+/// Host-visible state of a display clock.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum TrayState {
+    /// Ready for callbacks.
+    Running,
+    /// Suspended by the host.
+    Paused,
+    /// Explicitly stopped by the host.
+    Stopped,
+    /// Exhausted the configured passes.
+    Finished,
+}
+
 /// Independent display clock over a borrowed vector composition.
 #[derive(Debug)]
 pub struct TrayScheduler<'a> {
@@ -69,10 +82,12 @@ pub struct TrayScheduler<'a> {
     bounds: (f32, f32),
     speed: f32,
     previous: Option<u64>,
+    state: TrayState,
+    repeats: Option<u32>,
     remaining: Option<u32>,
     mode: TrayRepeat,
     whole_frames: bool,
-    sample: Option<TrayTick>,
+    sample: Option<f32>,
 }
 
 impl TrayPlayback {
@@ -99,6 +114,8 @@ impl TrayPlayback {
             position: if speed < 0.0 { end } else { start },
             speed,
             previous: None,
+            state: TrayState::Running,
+            repeats,
             remaining: repeats,
             mode,
             whole_frames,
@@ -108,6 +125,51 @@ impl TrayPlayback {
 }
 
 impl TrayScheduler<'_> {
+    /// Current playback state, including the reason callbacks ended.
+    pub fn state(&self) -> TrayState {
+        self.state
+    }
+
+    /// Whether the host should schedule another display callback.
+    pub fn is_running(&self) -> bool {
+        self.state == TrayState::Running
+    }
+
+    /// Start a new run in the current direction and restore the repeat budget.
+    /// Android NiQ.A05 truncates the selected boundary before A07 clamps it.
+    pub fn start(&mut self) {
+        let (lo, hi) = self.bounds;
+        let edge = if self.speed < 0.0 { hi } else { lo };
+        self.position = (edge as i32 as f32).clamp(lo, hi);
+        self.remaining = self.repeats;
+        self.state = TrayState::Running;
+        self.previous = None;
+        self.sample = Some(self.display());
+    }
+
+    /// Suspend callbacks while retaining position, direction and repeat count.
+    pub fn pause(&mut self) {
+        self.state = TrayState::Paused;
+    }
+
+    /// Resume with a fresh time origin. At the outgoing edge, wrap to the
+    /// opposite edge as Nj9.A0A does, without consuming a repeat.
+    pub fn resume(&mut self) {
+        let (lo, hi) = self.bounds;
+        let (outgoing, incoming) = if self.speed < 0.0 { (lo, hi) } else { (hi, lo) };
+        if self.display() == outgoing {
+            self.position = incoming;
+            self.sample = Some(self.display());
+        }
+        self.previous = None;
+        self.state = TrayState::Running;
+    }
+
+    /// End callback delivery without seeking. The last image remains available.
+    pub fn stop(&mut self) {
+        self.state = TrayState::Stopped;
+    }
+
     /// Select the first matching name, ignoring case and one optional trailing
     /// carriage return in the stored name. A missing or invalid marker leaves
     /// the scheduler unchanged.
@@ -182,11 +244,7 @@ impl TrayScheduler<'_> {
         if target != self.position {
             self.position = target.clamp(bounds.0, bounds.1);
             self.previous = None;
-            self.sample = Some(TrayTick {
-                frame: self.display(),
-                repeated: false,
-                finished: self.sample.is_some_and(|s| s.finished),
-            });
+            self.sample = Some(self.display());
         }
         Some(())
     }
@@ -202,7 +260,7 @@ impl TrayScheduler<'_> {
     /// Advance once per display callback. The first timestamp establishes the origin.
     /// Stale timestamps and callbacks after completion return None without mutation.
     pub fn tick(&mut self, timestamp_ns: u64) -> Option<TrayTick> {
-        if self.sample.is_some_and(|s| s.finished) {
+        if !self.is_running() {
             return None;
         }
         let elapsed = timestamp_ns.checked_sub(self.previous.unwrap_or(timestamp_ns))?;
@@ -227,17 +285,21 @@ impl TrayScheduler<'_> {
                 TrayRepeat::Restart => self.position = if self.speed < 0.0 { end } else { start },
             }
         }
-        self.sample = Some(TrayTick {
+        let finished = crossed && !repeated;
+        if finished {
+            self.state = TrayState::Finished;
+        }
+        self.sample = Some(frame);
+        Some(TrayTick {
             frame,
             repeated,
-            finished: crossed && !repeated,
-        });
-        self.sample
+            finished,
+        })
     }
 
     /// Rasterize the last emitted sample, even after a restart or stop.
     pub fn png(&self) -> Option<Vec<u8>> {
-        self.player.png_frame(self.sample?.frame)
+        self.player.png_frame(self.sample?)
     }
 }
 
@@ -402,5 +464,70 @@ mod tests {
         clock.set_marker("hold", TrayMarker::Segment).unwrap();
         assert_eq!(clock.bounds(), (3., 3.99));
         assert_eq!(clock.tick(100_000_001).unwrap().frame, 3.);
+    }
+
+    #[test]
+    fn pause_excludes_wall_time_and_stop_retains_artwork() {
+        let player = player();
+        let mut c = player
+            .scheduler(1., Some(0), TrayRepeat::Restart, false)
+            .unwrap();
+        assert!(c.is_running());
+        c.tick(0).unwrap();
+        assert_eq!(c.tick(50_000_000).unwrap().frame, 2.5);
+        c.pause();
+        assert_eq!(c.state(), TrayState::Paused);
+        assert!(!c.is_running());
+        assert!(c.tick(10_000_000_000).is_none());
+        c.resume();
+        assert_eq!(c.tick(20_000_000_000).unwrap().frame, 2.5);
+        let image = c.png().unwrap();
+        c.stop();
+        assert_eq!(c.state(), TrayState::Stopped);
+        assert!(!c.is_running());
+        assert!(c.tick(21_000_000_000).is_none());
+        assert_eq!(c.png().unwrap(), image);
+        c.start();
+        assert_eq!(c.tick(22_000_000_000).unwrap().frame, 2.);
+    }
+
+    #[test]
+    fn resume_wraps_exact_edges_and_only_start_resets_repeats() {
+        let player = player();
+        for speed in [-1., 1.] {
+            let mut c = player
+                .scheduler(speed, Some(1), TrayRepeat::Reverse, false)
+                .unwrap();
+            let initial = c.tick(0).unwrap().frame;
+            let edge = c.tick(500_000_000).unwrap();
+            assert!(edge.repeated);
+            c.pause();
+            c.resume();
+            assert_eq!(c.tick(600_000_000).unwrap().frame, edge.frame);
+            assert!(c.tick(1_100_000_000).unwrap().finished);
+            assert_eq!(c.state(), TrayState::Finished);
+            c.resume();
+            assert_eq!(c.tick(2_000_000_000).unwrap().frame, edge.frame);
+            assert!(c.tick(2_500_000_000).unwrap().finished);
+            c.start();
+            assert_eq!(c.tick(3_000_000_000).unwrap().frame, edge.frame);
+            let tick = c.tick(3_500_000_000).unwrap();
+            assert!(tick.repeated);
+            assert_eq!(tick.frame, initial);
+        }
+    }
+
+    #[test]
+    fn reverse_start_truncates_but_resume_keeps_fractional_limit() {
+        let player = player();
+        let mut c = player
+            .scheduler(-1., Some(0), TrayRepeat::Restart, false)
+            .unwrap();
+        c.set_range(TrayRange::Frames(3, 4)).unwrap();
+        c.start();
+        assert_eq!(c.tick(1).unwrap().frame, 4.);
+        assert!(c.tick(200_000_001).unwrap().finished);
+        c.resume();
+        assert_eq!(c.tick(300_000_001).unwrap().frame, 4.99);
     }
 }

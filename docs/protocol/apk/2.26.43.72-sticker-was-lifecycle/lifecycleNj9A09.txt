@@ -1,0 +1,54 @@
+# APK-derived structural disassembly: LX/Nj9;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A09(V) flags=0x1 registers=4
+  # full signature: LX/Nj9;->A09()V
+  0000..0004 op=54 iget-object v0, v3, LX/Nj9;->A0M:LX/NqO;
+  0004..0008 op=39 if-nez v0, +0xe
+  0008..000c op=54 iget-object v2, v3, LX/Nj9;->A0e:Ljava/util/ArrayList;
+  000c..000e op=12 const/4 v1, #0x1
+  000e..0012 op=22 new-instance v0, LX/Q5B;
+  0012..0018 op=70 invoke-direct {v0, v3, v1}, LX/Q5B;-><init>(LX/Nj9;I)V
+  0018..001e op=6e invoke-virtual {v2, v0}, Ljava/util/AbstractCollection;->add(Ljava/lang/Object;)Z
+  001e..0020 op=0e return-void
+  0020..0026 op=71 invoke-static {v3}, LX/Nj9;->A05(LX/Nj9;)V
+  0026..002a op=55 iget-boolean v0, v3, LX/Nj9;->A0b:Z
+  002a..002e op=39 if-nez v0, +0xe
+  002e..0032 op=55 iget-boolean v0, v3, LX/Nj9;->A0U:Z
+  0032..0036 op=39 if-nez v0, +0xa
+  0036..003a op=54 iget-object v0, v3, LX/Nj9;->A0d:LX/NiQ;
+  003a..0040 op=6e invoke-virtual {v0}, Landroid/animation/ValueAnimator;->getRepeatCount()I
+  0040..0042 op=0a move-result v0
+  0042..0046 op=39 if-nez v0, +0x11
+  0046..004c op=6e invoke-virtual {v3}, Landroid/graphics/drawable/Drawable;->isVisible()Z
+  004c..004e op=0a move-result v0
+  004e..0052 op=38 if-eqz v0, +0x30
+  0052..0056 op=54 iget-object v0, v3, LX/Nj9;->A0d:LX/NiQ;
+  0056..005c op=6e invoke-virtual {v0}, LX/NiQ;->A05()V
+  005c..0060 op=62 sget-object v0, LX/02X;->A00:Ljava/lang/Integer;
+  0060..0064 op=5b iput-object v0, v3, LX/Nj9;->A0N:Ljava/lang/Integer;
+  0064..0068 op=55 iget-boolean v0, v3, LX/Nj9;->A0b:Z
+  0068..006c op=39 if-nez v0, -0x25
+  006c..0070 op=55 iget-boolean v0, v3, LX/Nj9;->A0U:Z
+  0070..0074 op=39 if-nez v0, -0x29
+  0074..0078 op=54 iget-object v2, v3, LX/Nj9;->A0d:LX/NiQ;
+  0078..007c op=52 iget v1, v2, LX/NiQ;->A04:F
+  007c..007e op=12 const/4 v0, #0x0
+  007e..0082 op=2e cmpg-float v0, v1, v0
+  0082..0086 op=3b if-gez v0, +0x11
+  0086..008c op=6e invoke-virtual {v2}, LX/NiQ;->A02()F
+  008c..008e op=0a move-result v0
+  008e..0090 op=87 float-to-int v0, v0
+  0090..0096 op=6e invoke-virtual {v3, v0}, LX/Nj9;->A0E(I)V
+  0096..009c op=6e invoke-virtual {v2}, LX/NiQ;->A03()V
+  009c..00a2 op=71 invoke-static {v3}, LX/Nj9;->A04(LX/Nj9;)V
+  00a2..00a4 op=0e return-void
+  00a4..00aa op=6e invoke-virtual {v2}, LX/NiQ;->A01()F
+  00aa..00ac op=0a move-result v0
+  00ac..00ae op=28 goto -0xf
+  00ae..00b2 op=62 sget-object v0, LX/02X;->A01:Ljava/lang/Integer;
+  00b2..00b4 op=28 goto -0x29
+  # exception table: 0 try range(s)
+.end method

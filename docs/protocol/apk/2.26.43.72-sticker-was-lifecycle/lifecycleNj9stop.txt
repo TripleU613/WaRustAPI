@@ -1,0 +1,15 @@
+# APK-derived structural disassembly: LX/Nj9;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method stop(V) flags=0x1 registers=2
+  # full signature: LX/Nj9;->stop()V
+  0000..0004 op=54 iget-object v0, v1, LX/Nj9;->A0e:Ljava/util/ArrayList;
+  0004..000a op=6e invoke-virtual {v0}, Ljava/util/AbstractCollection;->clear()V
+  000a..000e op=54 iget-object v0, v1, LX/Nj9;->A0d:LX/NiQ;
+  000e..0014 op=6e invoke-virtual {v0}, LX/NiQ;->A03()V
+  0014..001a op=71 invoke-static {v1}, LX/Nj9;->A04(LX/Nj9;)V
+  001a..001c op=0e return-void
+  # exception table: 0 try range(s)
+.end method
