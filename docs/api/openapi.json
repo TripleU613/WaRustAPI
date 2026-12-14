@@ -1883,6 +1883,62 @@
       "description": "Reconcile a validated acknowledgement against the stored poll, applying child cleanup and preview updates in the same write transaction. Inputs include ack, limit, displacement_property, prior preview, query and replacement lookup. Returns the decision and visibility effect. Propagate errors to abort."
     },
     {
+      "symbol": "whatsapp_api::store::sticker_pack::InstalledSticker",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Private A8a sticker columns in pack order."
+    },
+    {
+      "symbol": "whatsapp_api::store::sticker_pack::InstalledPack",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Encrypted account pack snapshot."
+    },
+    {
+      "symbol": "whatsapp_api::store::sticker_pack::InstalledPack::prepare",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Import ordered metadata and compute header from host facts."
+    },
+    {
+      "symbol": "whatsapp_api::store::sticker_pack::InstalledPack::append",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Merge prepared additions before opening the transaction."
+    },
+    {
+      "symbol": "whatsapp_api::store::sticker_pack::InstalledPack::header",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Read computed size, digest and animation."
+    },
+    {
+      "symbol": "whatsapp_api::store::sticker_pack::InstalledPack::rows",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Inspect stored metadata in pack order."
+    },
+    {
+      "symbol": "whatsapp_api::store::sticker_pack::InstalledPack::read",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Read a snapshot by blinded pack ID."
+    },
+    {
+      "symbol": "whatsapp_api::store::sticker_pack::InstalledPack::save",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Compare with the expected prior snapshot and stage a single atomic replacement."
+    },
+    {
       "symbol": "whatsapp_api::store::preview::PreviewKey::read",
       "x-cli": null,
       "x-transport": ["library"],

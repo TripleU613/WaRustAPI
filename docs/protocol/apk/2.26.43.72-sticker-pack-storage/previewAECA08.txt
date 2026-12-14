@@ -1,0 +1,47 @@
+# APK-derived structural disassembly: LX/AEC;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A08(ZLLZZ) flags=0x19 registers=13
+  # full signature: LX/AEC;->A08(LX/0KU;LX/ABK;ZZ)Z
+  0000..0006 op=71 invoke-static {}, LX/2LA;->A06()Landroid/content/ContentValues;
+  0006..0008 op=0c move-result-object v4
+  0008..000c op=1a const-string v1, "installed_image_data_hash"
+  000c..0010 op=54 iget-object v0, v10, LX/ABK;->A04:Ljava/lang/String;
+  0010..0016 op=6e invoke-virtual {v4, v1, v0}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/String;)V
+  0016..001a op=39 if-nez v11, +0x4
+  001a..001e op=38 if-eqz v12, +0x28
+  001e..0022 op=53 iget-wide v0, v10, LX/ABK;->A02:J
+  0022..0028 op=71 invoke-static {v0, v1}, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
+  0028..002a op=0c move-result-object v1
+  002a..002e op=1a const-string v0, "installed_size"
+  002e..0034 op=6e invoke-virtual {v4, v0, v1}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/Long;)V
+  0034..0038 op=38 if-eqz v11, +0x12
+  0038..003c op=54 iget-object v0, v10, LX/ABK;->A07:Ljava/lang/String;
+  003c..0040 op=1a const-string v1, "installed_tray_image_id"
+  0040..0044 op=38 if-eqz v0, +0x5
+  0044..004a op=6e invoke-virtual {v4, v1, v0}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/String;)V
+  004a..004e op=54 iget-object v0, v10, LX/ABK;->A06:Ljava/lang/String;
+  004e..0052 op=38 if-eqz v0, +0x5
+  0052..0058 op=6e invoke-virtual {v4, v1, v0}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/String;)V
+  0058..005c op=38 if-eqz v12, +0x9
+  005c..0060 op=1a const-string v1, "installed_animated_pack"
+  0060..0064 op=55 iget-boolean v0, v10, LX/ABK;->A0C:Z
+  0064..006a op=71 invoke-static {v4, v1, v0}, LX/7jv;->A00(Landroid/content/ContentValues;Ljava/lang/String;Z)V
+  006a..006e op=54 iget-object v0, v10, LX/ABK;->A0P:Ljava/lang/String;
+  006e..0070 op=12 const/4 v2, #0x1
+  0070..0074 op=23 new-array v8, v2, [Ljava/lang/String;
+  0074..0076 op=12 const/4 v1, #0x0
+  0076..007a op=4d aput-object v0, v8, v1
+  007a..007e op=1a const-string v7, "updateStickerPackStickersContent/UPDATE_STICKER_PACK_STICKERS_CONTENT"
+  007e..0082 op=1a const-string v5, "installed_sticker_packs"
+  0082..0086 op=1a const-string v6, "installed_id = ?"
+  0086..0088 op=07 move-object v3, v9
+  0088..008e op=74 invoke-virtual/range {v3..v8}, LX/0KU;->A02(Landroid/content/ContentValues;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;)I
+  008e..0090 op=0a move-result v0
+  0090..0094 op=33 if-ne v0, v2, +0x3
+  0094..0096 op=0f return v2
+  0096..0098 op=0f return v1
+  # exception table: 0 try range(s)
+.end method

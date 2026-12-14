@@ -1,3 +1,5 @@
+**Encrypted custom sticker storage (2026-12-13, offline).** [Account snapshots](docs/protocol/sticker-packs.md#encrypted-custom-pack-storage) save header and ordered sticker metadata atomically. Reopen, rollback and stale edits have local tests. Android database interchange and media persistence remain open.
+
 **Custom pack headers (2026-12-13, offline).** [Size, ordered image hash and animation](docs/protocol/sticker-packs.md#custom-pack-header) now feed an update count check before row writes. Durable storage remains unverified.
 
 **Custom pack additions (2026-12-13, offline).** [Editor callback and prepared merge](docs/protocol/sticker-packs.md#custom-pack-additions) cover selection snapshots, content deduplication, row order, write decisions and follow-up matching. Media preparation and durable storage remain open.

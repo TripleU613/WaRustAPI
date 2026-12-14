@@ -126,7 +126,7 @@ pub struct PackRowFacts {
 }
 
 /// Columns updated by AEC.A08 for the add operation, before row insertion.
-#[derive(Clone, PartialEq, Eq)]
+#[derive(Clone, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
 pub struct PackHeader {
     /// Ordered file digest summary, installed_image_data_hash.
     pub image_data_hash: String,

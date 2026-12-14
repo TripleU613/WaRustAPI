@@ -540,3 +540,33 @@ as the inserts.
 
 **Unknown.** On-device storage and decoder behavior remain unverified. The
 host still owns transaction commit, rollback and reopening the database.
+
+### Encrypted custom pack storage
+
+**Confirmed in Android 2.26.43.72.** [A8a.A02](apk/2.26.43.72-sticker-pack-storage/previewA8aA02.txt)
+builds sticker values from AHF. The first fields describe hashes, media
+metadata, dimensions and the owning pack. At 0080..00dc it stores file and
+image details, then flags, avatar and accessibility fields. At 0154 it writes
+A03 into order_in_pack. [AHF.A06](apk/2.26.43.72-sticker-pack-storage/previewAHFA06.txt)
+determines is_lottie from A0T or the exact MIME type application/was.
+[ABH.A04](apk/2.26.43.72-sticker-pack-storage/previewABHA04.txt) opens a transaction
+at 01c8, requires [AEC.A08](apk/2.26.43.72-sticker-pack-storage/previewAECA08.txt)
+to update one header and calls A8a.A02 for every merged row. Failure bypasses
+the transaction success call at 0230.
+
+**Inferred mapping.** InstalledPack uses one encrypted account checkpoint per
+blinded pack ID. The parent holds the ID and the ordered vector supplies dense
+row positions. Prepare imports existing rows in order. Append reuses the
+[prepared merge](#custom-pack-additions) and [header](#custom-pack-header).
+Compute media facts outside the write transaction. Save with no prior snapshot
+only on first installation. For an edit, supply the snapshot read before
+preparation. A mismatch returns false without writing. Propagate errors to
+abort the transaction. Reopen with the same account and key and read by ID.
+
+**Observed locally.** The redb fixture checks rollback across reopen, committed
+header and row recovery, stale saves, missing IDs and absence of two fixture
+strings from raw database bytes and debug formatting.
+
+**Unknown.** Android SQLite conflict resolution, sparse imported positions,
+device database interchange, media preparation and cross-device synchronization
+remain unverified. Snapshots contain metadata only. The host owns media files.

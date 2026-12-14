@@ -21,6 +21,7 @@ pub mod revision;
     feature = "experimental-transport"
 ))]
 mod status_index;
+pub mod sticker_pack;
 
 use std::fmt;
 use std::fs::{File, OpenOptions as FsOpenOptions, TryLockError};
