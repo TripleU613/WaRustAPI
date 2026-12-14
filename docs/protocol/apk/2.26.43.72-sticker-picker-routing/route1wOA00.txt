@@ -1,0 +1,68 @@
+# APK-derived structural disassembly: LX/1wO;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A00(LLL) flags=0x11 registers=8
+  # full signature: LX/1wO;->A00(Ljava/io/File;Ljava/lang/String;)LX/A2b;
+  0000..0004 op=1a const-string v3, "StickerHandlerFactory/getHandler Unable to create handler for "
+  0004..0006 op=12 const/4 v4, #0x0
+  0006..000a op=38 if-eqz v6, +0x6b
+  000a..000e op=1a const-string v0, "application/was"
+  000e..0014 op=71 invoke-static {v7, v0}, LX/00l;->areEqual(Ljava/lang/Object;Ljava/lang/Object;)Z
+  0014..0016 op=0a move-result v0
+  0016..001a op=38 if-eqz v0, +0xd
+  001a..001e op=54 iget-object v0, v5, LX/1wO;->A00:LX/1wP;
+  001e..0024 op=71 invoke-static {v0}, LX/00T;->A07(LX/06h;)V
+  0024..0028 op=22 new-instance v0, LX/9KD;
+  0028..002e op=70 invoke-direct {v0, v6}, LX/9KD;-><init>(Ljava/io/File;)V
+  002e..0030 op=28 goto +0x25
+  0030..0034 op=1a const-string v0, "image/webp"
+  0034..003a op=71 invoke-static {v7, v0}, LX/00l;->areEqual(Ljava/lang/Object;Ljava/lang/Object;)Z
+  003a..003c op=0a move-result v0
+  003c..0040 op=38 if-eqz v0, +0xd
+  0040..0044 op=54 iget-object v0, v5, LX/1wO;->A01:LX/1wQ;
+  0044..004a op=71 invoke-static {v0}, LX/00T;->A07(LX/06h;)V
+  004a..004e op=22 new-instance v0, LX/9KC;
+  004e..0054 op=70 invoke-direct {v0, v6}, LX/9KC;-><init>(Ljava/io/File;)V
+  0054..0056 op=28 goto +0x12
+  0056..005a op=39 if-nez v7, +0x1a
+  005a..005e op=1a const-string v0, "StickerHandlerFactory/getHandler null mimetype, defaulting to webp handler"
+  005e..0064 op=71 invoke-static {v0}, Lcom/whatsapp/infra/logging/Log;->w(Ljava/lang/String;)V
+  0064..0068 op=54 iget-object v0, v5, LX/1wO;->A01:LX/1wQ;
+  0068..006e op=71 invoke-static {v0}, LX/00T;->A07(LX/06h;)V
+  006e..0072 op=22 new-instance v0, LX/9KC;
+  0072..0078 op=70 invoke-direct {v0, v6}, LX/9KC;-><init>(Ljava/io/File;)V
+  0078..007e op=71 invoke-static {}, LX/00T;->A06()V
+  007e..0080 op=11 return-object v0
+  0080..0082 op=0d move-exception v0
+  0082..0088 op=71 invoke-static {}, LX/00T;->A06()V
+  0088..008a op=27 throw v0
+  008a..008e op=22 new-instance v0, Ljava/lang/StringBuilder;
+  008e..0094 op=70 invoke-direct {v0, v3}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+  0094..009a op=6e invoke-virtual {v0, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  009a..00a0 op=6e invoke-virtual {v0}, Ljava/lang/Object;->toString()Ljava/lang/String;
+  00a0..00a2 op=0c move-result-object v0
+  00a2..00a8 op=71 invoke-static {v0}, Lcom/whatsapp/infra/logging/Log;->w(Ljava/lang/String;)V
+  00a8..00aa op=11 return-object v4
+  00aa..00ac op=0d move-exception v2
+  00ac..00b0 op=22 new-instance v1, Ljava/lang/StringBuilder;
+  00b0..00b6 op=70 invoke-direct {v1, v3}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+  00b6..00bc op=6e invoke-virtual {v1, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  00bc..00c0 op=1a const-string v0, "/"
+  00c0..00c6 op=6e invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  00c6..00cc op=6e invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+  00cc..00d2 op=6e invoke-virtual {v1}, Ljava/lang/Object;->toString()Ljava/lang/String;
+  00d2..00d4 op=0c move-result-object v0
+  00d4..00da op=71 invoke-static {v0}, Lcom/whatsapp/infra/logging/Log;->w(Ljava/lang/String;)V
+  00da..00dc op=11 return-object v4
+  00dc..00de op=11 return-object v4
+  # exception table: 7 try range(s)
+  # catch Ljava/io/IOException; code_units 0005..0012 -> 0055
+  # catch <all> code_units 0012..0018 -> 0040
+  # catch Ljava/io/IOException; code_units 0018..0025 -> 0055
+  # catch <all> code_units 0025..002d -> 0040
+  # catch Ljava/io/IOException; code_units 002d..0037 -> 0055
+  # catch <all> code_units 0037..003c -> 0040
+  # catch Ljava/io/IOException; code_units 003c..0055 -> 0055
+.end method

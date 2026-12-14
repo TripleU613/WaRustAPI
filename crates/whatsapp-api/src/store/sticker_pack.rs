@@ -16,6 +16,10 @@ mod provider_input;
 pub use provider_input::{ProviderImport, ProviderMetadata, ProviderRow, ProviderWebp};
 #[cfg(feature = "sticker-archives")]
 mod database_picker;
+#[cfg(feature = "sticker-archives")]
+mod picker_snapshot;
+#[cfg(feature = "sticker-archives")]
+pub use picker_snapshot::{PickerRequest, PickerSnapshot, PickerSource, PickerTray};
 mod provider;
 #[cfg(feature = "sticker-archives")]
 mod provider_content;

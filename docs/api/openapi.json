@@ -2184,6 +2184,34 @@
       "description": "new, apply and entries publish the first row per ID sorted by signed a00 then UTF-16 ID. Requires sticker-archives."
     },
     {
+      "symbol": "whatsapp_api::store::sticker_pack::PickerRequest",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "source selects the branch from third_party and a0x. read uses id, visibility, tray_target, was_limit_bytes and the progress snapshot. Requires sticker-archives."
+    },
+    {
+      "symbol": "whatsapp_api::store::sticker_pack::PickerSource",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Provider or Database loader. Requires sticker-archives."
+    },
+    {
+      "symbol": "whatsapp_api::store::sticker_pack::PickerSnapshot",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Resolved source, progress, content and tray for one pack. Requires sticker-archives."
+    },
+    {
+      "symbol": "whatsapp_api::store::sticker_pack::PickerTray",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Missing, Existing bytes, Generated PNG bytes or Animation for host rendering. Requires sticker-archives."
+    },
+    {
       "symbol": "whatsapp_api::store::sticker_pack::DatabaseSticker",
       "x-cli": null,
       "x-transport": ["library"],

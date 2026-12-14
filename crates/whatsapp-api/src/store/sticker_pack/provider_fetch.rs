@@ -738,4 +738,77 @@ mod tests {
             .unwrap();
         assert!(load(&store).retained.is_empty());
     }
+    #[test]
+    fn snapshot_routes_by_flags_and_generates_from_hidden_first_slot() {
+        use super::super::{
+            InstalledSticker, PackInstallation, PickerRequest, PickerSource, PickerTray,
+            PickerVisibility,
+        };
+        let dir = tempfile::tempdir().unwrap();
+        let store = local(&dir, true);
+        let key = id().encoded();
+        let mut req = PickerRequest {
+            id: &key,
+            third_party: true,
+            a0x: false,
+            visibility: PickerVisibility {
+                pack_flag: 0,
+                pack_type: "third_party",
+                bsy: Some(false),
+            },
+            tray_target: true,
+            was_limit_bytes: 1 << 20,
+        };
+        let bytes = bitmap(512, ImageFormat::WebP);
+        let media = PackInstallation::prepare(
+            key.clone(),
+            vec![
+                InstalledSticker {
+                    premium: 1,
+                    ..Default::default()
+                },
+                InstalledSticker::default(),
+            ],
+            [bytes.as_slice(), b"bad"],
+            None,
+            |_| None,
+        )
+        .unwrap();
+        store
+            .write(|tx| {
+                assert!(media.save(tx, None)?);
+                Ok(())
+            })
+            .unwrap();
+        let load =
+            |req: &PickerRequest<'_>| store.read(|tx| req.read(tx, &Default::default())).unwrap();
+        assert!(load(&req).content.retained.is_empty());
+        let plan = ProviderInstallation::fetch(&mut Fixture::new(), &id(), 2..=2).unwrap();
+        store.write(|tx| plan.install(tx, false)).unwrap();
+        let result = load(&req);
+        assert_eq!(result.source, PickerSource::Provider);
+        assert!(matches!(result.tray,PickerTray::Existing(t) if t==plan.tray()));
+        for (third_party, a0x) in [(true, true), (false, true), (false, false)] {
+            req.third_party = third_party;
+            req.a0x = a0x;
+            let result = load(&req);
+            assert_eq!(result.source, PickerSource::Database);
+            assert_eq!(result.content.visible, Some(vec![1]));
+            let PickerTray::Generated(png) = result.tray else {
+                panic!("missing png")
+            };
+            let image = image::load_from_memory_with_format(&png, ImageFormat::Png).unwrap();
+            assert_eq!((image.width(), image.height()), (64, 64));
+        }
+        req.tray_target = false;
+        let pending = store
+            .read(|tx| req.read(tx, &std::collections::HashMap::from([(key.clone(), 0)])))
+            .unwrap();
+        assert_eq!(pending.progress, Some(0));
+        assert_eq!(pending.content.visible, None);
+        assert!(matches!(pending.tray, PickerTray::Missing));
+        req.id = "invalid";
+        req.third_party = true;
+        assert!(load(&req).content.retained.is_empty());
+    }
 }

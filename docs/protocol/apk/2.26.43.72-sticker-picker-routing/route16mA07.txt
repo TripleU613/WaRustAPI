@@ -1,0 +1,102 @@
+# APK-derived structural disassembly: LX/16m;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A07(LLLII) flags=0x11 registers=17
+  # full signature: LX/16m;->A07(Ljava/io/File;Ljava/lang/String;II)Landroid/graphics/Bitmap;
+  0000..0002 op=01 move v9, v15
+  0002..0006 op=02 move/from16 v10, v16
+  0006..000c op=71 invoke-static {v15, v10, v14}, LX/16m;->A04(IILjava/lang/String;)Ljava/lang/String;
+  000c..000e op=0c move-result-object v3
+  000e..0014 op=70 invoke-direct {v12, v3}, LX/16m;->A01(Ljava/lang/String;)Landroid/graphics/Bitmap;
+  0014..0016 op=0c move-result-object v0
+  0016..001a op=39 if-nez v0, +0x8f
+  001a..001e op=54 iget-object v0, v12, LX/16m;->A01:LX/05a;
+  001e..0022 op=54 iget-object v0, v0, LX/05a;->A00:LX/00x;
+  0022..0028 op=72 invoke-interface {v0}, LX/00x;->get()Ljava/lang/Object;
+  0028..002a op=0c move-result-object v1
+  002a..002e op=1f check-cast v1, Lcom/whatsapp/infra/media/WamediaManager;
+  002e..0034 op=6e invoke-virtual {v13}, Ljava/io/File;->getAbsolutePath()Ljava/lang/String;
+  0034..0036 op=0c move-result-object v0
+  0036..003c op=71 invoke-static {v0}, LX/00l;->A05(Ljava/lang/Object;)V
+  003c..0042 op=6e invoke-virtual {v1, v0}, Lcom/whatsapp/infra/media/WamediaManager;->verifyWebpFile(Ljava/lang/String;)LX/9ps;
+  0042..0044 op=0c move-result-object v5
+  0044..0046 op=28 goto +0x8
+  0046..0048 op=0d move-exception v1
+  0048..004c op=1a const-string v0, "WebPImageLoader/verifyWebpFile/unsatisfiedLinkError"
+  004c..0052 op=71 invoke-static {v0, v1}, Lcom/whatsapp/infra/logging/Log;->e(Ljava/lang/String;Ljava/lang/Throwable;)V
+  0052..0054 op=12 const/4 v5, #0x0
+  0054..0056 op=12 const/4 v4, #0x0
+  0056..005a op=39 if-nez v5, +0x3
+  005a..005c op=11 return-object v4
+  005c..0060 op=52 iget v1, v5, LX/9ps;->A02:I
+  0060..0064 op=3a if-ltz v1, +0x2f
+  0064..0066 op=12 const/4 v0, #0x2
+  0066..006a op=35 if-ge v1, v0, +0x2c
+  006a..006e op=22 new-instance v2, Landroid/graphics/BitmapFactory$Options;
+  006e..0074 op=70 invoke-direct {v2}, Landroid/graphics/BitmapFactory$Options;-><init>()V
+  0074..0078 op=59 iput v10, v2, Landroid/graphics/BitmapFactory$Options;->outHeight:I
+  0078..007c op=59 iput v15, v2, Landroid/graphics/BitmapFactory$Options;->outWidth:I
+  007c..0080 op=62 sget-object v6, LX/1dr;->A01:LX/1dr;
+  0080..0084 op=52 iget v7, v5, LX/9ps;->A03:I
+  0084..0088 op=52 iget v8, v5, LX/9ps;->A00:I
+  0088..008a op=12 const/4 v11, #0x1
+  008a..0090 op=74 invoke-virtual/range {v6..v11}, LX/1dr;->A0H(IIIII)I
+  0090..0092 op=0a move-result v0
+  0092..0096 op=59 iput v0, v2, Landroid/graphics/BitmapFactory$Options;->inSampleSize:I
+  0096..009a op=62 sget-object v1, Lcom/facebook/webpsupport/WebpBitmapFactoryImpl;->Companion:LX/SoU;
+  009a..00a0 op=6e invoke-virtual {v13}, Ljava/io/File;->getAbsolutePath()Ljava/lang/String;
+  00a0..00a2 op=0c move-result-object v0
+  00a2..00a8 op=71 invoke-static {v0}, LX/00l;->A05(Ljava/lang/Object;)V
+  00a8..00ae op=6e invoke-virtual {v1, v0, v2}, LX/SoU;->hookDecodeFile(Ljava/lang/String;Landroid/graphics/BitmapFactory$Options;)Landroid/graphics/Bitmap;
+  00ae..00b0 op=0c move-result-object v0
+  00b0..00b2 op=28 goto +0x8
+  00b2..00b4 op=0d move-exception v1
+  00b4..00b8 op=1a const-string v0, "WebPImageLoader/createDownsizedBitmapFromFile/unsatisfiedLinkError"
+  00b8..00be op=71 invoke-static {v0, v1}, Lcom/whatsapp/infra/logging/Log;->e(Ljava/lang/String;Ljava/lang/Throwable;)V
+  00be..00c0 op=07 move-object v0, v4
+  00c0..00c4 op=38 if-eqz v0, +0x6
+  00c4..00ca op=70 invoke-direct {v12, v0, v3}, LX/16m;->A05(Landroid/graphics/Bitmap;Ljava/lang/String;)V
+  00ca..00cc op=11 return-object v0
+  00cc..00d0 op=22 new-instance v3, Ljava/io/FileInputStream;
+  00d0..00d6 op=70 invoke-direct {v3, v13}, Ljava/io/FileInputStream;-><init>(Ljava/io/File;)V
+  00d6..00da op=22 new-instance v2, Ljava/io/ByteArrayOutputStream;
+  00da..00e0 op=70 invoke-direct {v2}, Ljava/io/ByteArrayOutputStream;-><init>()V
+  00e0..00e6 op=71 invoke-static {v3, v2}, LX/0Q4;->A00(Ljava/io/InputStream;Ljava/io/OutputStream;)I
+  00e6..00ec op=6e invoke-virtual {v2}, Ljava/io/ByteArrayOutputStream;->toByteArray()[B
+  00ec..00ee op=0c move-result-object v0
+  00ee..00f4 op=71 invoke-static {v0}, LX/00l;->A05(Ljava/lang/Object;)V
+  00f4..00fa op=6e invoke-virtual {v12, v14, v0, v15, v10}, LX/16m;->A08(Ljava/lang/String;[BII)Landroid/graphics/Bitmap;
+  00fa..00fc op=0c move-result-object v0
+  00fc..0102 op=6e invoke-virtual {v2}, Ljava/io/OutputStream;->close()V
+  0102..0108 op=6e invoke-virtual {v3}, Ljava/io/InputStream;->close()V
+  0108..010a op=11 return-object v0
+  010a..010c op=0d move-exception v1
+  010c..010e op=27 throw v1
+  010e..0110 op=0d move-exception v0
+  0110..0116 op=71 invoke-static {v2, v1}, LX/08N;->A00(Ljava/io/Closeable;Ljava/lang/Throwable;)V
+  0116..0118 op=27 throw v0
+  0118..011a op=0d move-exception v1
+  011a..011c op=27 throw v1
+  011c..011e op=0d move-exception v0
+  011e..0124 op=71 invoke-static {v3, v1}, LX/08N;->A00(Ljava/io/Closeable;Ljava/lang/Throwable;)V
+  0124..0126 op=27 throw v0
+  0126..0128 op=0d move-exception v1
+  0128..012c op=1a const-string v0, "WebpImageLoader/loadStaticImageAsBitmapFromFile/getting sticker bitmap failed"
+  012c..0132 op=71 invoke-static {v0, v1}, Lcom/whatsapp/infra/logging/Log;->e(Ljava/lang/String;Ljava/lang/Throwable;)V
+  0132..0134 op=11 return-object v4
+  0134..0136 op=11 return-object v0
+  # exception table: 11 try range(s)
+  # catch Ljava/lang/UnsatisfiedLinkError; code_units 000d..0023 -> 0023
+  # catch Ljava/lang/UnsatisfiedLinkError; code_units 003e..0059 -> 0059
+  # catch Ljava/io/IOException; code_units 0066..006b -> 0093
+  # catch <all> code_units 006b..0070 -> 008c
+  # catch <all> code_units 0070..007e -> 0085
+  # catch <all> code_units 007e..0081 -> 008c
+  # catch Ljava/io/IOException; code_units 0081..0085 -> 0093
+  # catch <all> code_units 0086..0087 -> 0087
+  # catch <all> code_units 0088..008c -> 008c
+  # catch <all> code_units 008d..008e -> 008e
+  # catch Ljava/io/IOException; code_units 008f..0093 -> 0093
+.end method

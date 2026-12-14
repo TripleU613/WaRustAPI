@@ -1,0 +1,29 @@
+# APK-derived structural disassembly: LX/KmE;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A09(VLL) flags=0x9 registers=6
+  # full signature: LX/KmE;->A09(Landroid/graphics/Bitmap;Ljava/io/File;)V
+  0000..0006 op=71 invoke-static {}, LX/8t1;->A1C()Ljava/io/ByteArrayOutputStream;
+  0006..0008 op=0c move-result-object v3
+  0008..000c op=62 sget-object v1, Landroid/graphics/Bitmap$CompressFormat;->PNG:Landroid/graphics/Bitmap$CompressFormat;
+  000c..0010 op=13 const/16 v0, #0x64
+  0010..0016 op=6e invoke-virtual {v4, v1, v0, v3}, Landroid/graphics/Bitmap;->compress(Landroid/graphics/Bitmap$CompressFormat;ILjava/io/OutputStream;)Z
+  0016..001c op=71 invoke-static {v5}, LX/Klq;->A0b(Ljava/io/File;)Ljava/io/BufferedOutputStream;
+  001c..001e op=0c move-result-object v2
+  001e..0024 op=6e invoke-virtual {v3}, Ljava/io/ByteArrayOutputStream;->toByteArray()[B
+  0024..0026 op=0c move-result-object v0
+  0026..002c op=6e invoke-virtual {v2, v0}, Ljava/io/OutputStream;->write([B)V
+  002c..0032 op=6e invoke-virtual {v2}, Ljava/io/OutputStream;->close()V
+  0032..0034 op=0e return-void
+  0034..0036 op=0d move-exception v1
+  0036..003c op=6e invoke-virtual {v2}, Ljava/io/OutputStream;->close()V
+  003c..003e op=27 throw v1
+  003e..0040 op=0d move-exception v0
+  0040..0046 op=71 invoke-static {v1, v0}, LX/Oy7;->A00(Ljava/lang/Throwable;Ljava/lang/Throwable;)V
+  0046..0048 op=27 throw v1
+  # exception table: 2 try range(s)
+  # catch <all> code_units 000f..0016 -> 001a
+  # catch <all> code_units 001b..001e -> 001f
+.end method

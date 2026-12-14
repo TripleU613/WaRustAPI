@@ -1,0 +1,80 @@
+{
+  "route07ZA0v": {
+    "class": "LX/07Z;",
+    "file": "route07ZA0v.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0v",
+    "method_shorty": "LL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/store/sticker_pack/picker_snapshot.rs"
+    ]
+  },
+  "route16mA07": {
+    "class": "LX/16m;",
+    "file": "route16mA07.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A07",
+    "method_shorty": "LLLII",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/store/sticker_pack/picker_snapshot.rs"
+    ]
+  },
+  "route1wOA00": {
+    "class": "LX/1wO;",
+    "file": "route1wOA00.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A00",
+    "method_shorty": "LLL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/store/sticker_pack/picker_snapshot.rs"
+    ]
+  },
+  "route8uDA06": {
+    "class": "LX/8uD;",
+    "file": "route8uDA06.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A06",
+    "method_shorty": "VL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/store/sticker_pack/picker_snapshot.rs"
+    ]
+  },
+  "routeA2bA01": {
+    "class": "LX/A2b;",
+    "file": "routeA2bA01.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A01",
+    "method_shorty": "L",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/store/sticker_pack/picker_snapshot.rs"
+    ]
+  },
+  "routeKmEA09": {
+    "class": "LX/KmE;",
+    "file": "routeKmEA09.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A09",
+    "method_shorty": "VLL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/store/sticker_pack/picker_snapshot.rs"
+    ]
+  }
+}

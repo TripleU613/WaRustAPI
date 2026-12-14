@@ -15,7 +15,25 @@ impl ProviderFlowRow {
         progress: &HashMap<String, i32>,
         visibility: PickerVisibility<'_>,
     ) -> Result<(ProviderFlowEntry, PickerContent)> {
-        let key = self.id.encoded();
+        let current = progress.get(&self.id.encoded()).copied();
+        let content = self.id.cached_content(tx, current, visibility)?;
+        Ok((
+            ProviderFlowEntry {
+                row: self,
+                progress: current,
+            },
+            content,
+        ))
+    }
+}
+impl super::ProviderPackId {
+    pub(in crate::store::sticker_pack) fn cached_content(
+        &self,
+        tx: &ReadTx<'_>,
+        progress: Option<i32>,
+        visibility: PickerVisibility<'_>,
+    ) -> Result<PickerContent> {
+        let key = self.encoded();
         let index = Index::read(tx)?;
         // A8w.A03 requires a header and a nonempty ADu.A06 result. A8w.A06
         // folds the failed pack lookup into an empty sticker list.
@@ -29,10 +47,10 @@ impl ProviderFlowRow {
         for (slot, hash) in hashes.iter().enumerate() {
             let Some(bytes) = tx.get(Table::Checkpoints, &file_key(tx.store, &key, slot), 1)?
             else {
-                return Ok(ProviderFlowEntry::initial(self, progress, &[], visibility));
+                return Ok(PickerContent::project(&[], visibility, progress));
             };
             if verify(&bytes, hash).is_err() {
-                return Ok(ProviderFlowEntry::initial(self, progress, &[], visibility));
+                return Ok(PickerContent::project(&[], visibility, progress));
             }
             metadata.push(read_metadata(&bytes));
         }
@@ -52,9 +70,7 @@ impl ProviderFlowRow {
                 ..Default::default()
             })
             .collect::<Vec<_>>();
-        Ok(ProviderFlowEntry::initial(
-            self, progress, &stickers, visibility,
-        ))
+        Ok(PickerContent::project(&stickers, visibility, progress))
     }
 }
 

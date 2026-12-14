@@ -820,3 +820,13 @@ At 0344 the helper chooses [Ak7.compare variant 28](apk/2.26.43.72-sticker-datab
 **Inferred mapping.** DatabaseSticker::from_cursor accepts typed fields for one already selected pack. DatabasePicker::project preserves input order on ties and returns positions in the sorted vector. source_slot identifies the prior position. DatabasePicker::read uses InstalledPack vector order and verified encrypted media, keeping file paths inert. It refreshes local copies only. Missing packs yield empty content. Rust propagates store errors, including corrupt encrypted storage. The Android method has a separate SQLiteDatabaseCorruptException handler.
 
 **Unknown.** Actual SQLite tie order, native WebP metadata compatibility, external file access and handset display are unverified.
+
+### Picker source and tray
+
+**Confirmed in Android 2.26.43.72.** [Ari.invokeSuspend](apk/2.26.43.72-sticker-provider-loader/loadAriinvokeSuspend.txt) routes selectors 36 and 37 identically at 1876..18cc and 1962..19da. Only ABK.A0a true with A0X false selects A8w.A06. All other combinations use A8a.A03. [8uD.A06](apk/2.26.43.72-sticker-picker-routing/route8uDA06.txt) revisits rows missing metadata with nonempty paths. Selector 37 deduplicates, then at 1a9e..1b0c checks the tray target, nonempty result and missing file before inspecting the [first sticker](apk/2.26.43.72-sticker-picker-routing/route07ZA0v.txt). This precedes progress lookup and ready-row filtering.
+
+[1wO.A00](apk/2.26.43.72-sticker-picker-routing/route1wOA00.txt) accepts image/webp, null MIME as WebP and application/was. [A2b.A01](apk/2.26.43.72-sticker-picker-routing/routeA2bA01.txt) requests 64 by 64 from [16m.A07](apk/2.26.43.72-sticker-picker-routing/route16mA07.txt) or ABT.A02. [KmE.A09](apk/2.26.43.72-sticker-picker-routing/routeKmEA09.txt) compresses the bitmap as PNG at quality 100.
+
+**Inferred mapping.** PickerRequest::read uses one encrypted snapshot. It reads progress under the original pack ID, selects a single source without fallback and uses verified media slots in place of paths. Existing tray bytes pass through. Given a tray target and no stored tray, Rust scales a bounded WebP decode with a triangle filter and returns PNG bytes in memory. WAS returns a bounded animation for host rendering. No file is written and local store errors propagate.
+
+**Unknown.** The meaning of A0X beyond routing, Android bitmap sampling, WAS rendering, native file caching and device display remain unverified.

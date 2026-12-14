@@ -1,0 +1,30 @@
+# APK-derived structural disassembly: LX/A2b;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A01(L) flags=0x1 registers=5
+  # full signature: LX/A2b;->A01()Landroid/graphics/Bitmap;
+  0000..0004 op=20 instance-of v0, v4, LX/9KC;
+  0004..0008 op=38 if-eqz v0, +0x14
+  0008..000a op=07 move-object v0, v4
+  000a..000e op=1f check-cast v0, LX/9KC;
+  000e..0012 op=54 iget-object v3, v0, LX/9KC;->A01:LX/16m;
+  0012..0016 op=54 iget-object v2, v0, LX/9KC;->A03:Ljava/io/File;
+  0016..001c op=6e invoke-virtual {v2}, Ljava/io/File;->getName()Ljava/lang/String;
+  001c..001e op=0c move-result-object v1
+  001e..0022 op=13 const/16 v0, #0x40
+  0022..0028 op=6e invoke-virtual {v3, v2, v1, v0, v0}, LX/16m;->A07(Ljava/io/File;Ljava/lang/String;II)Landroid/graphics/Bitmap;
+  0028..002a op=0c move-result-object v0
+  002a..002c op=11 return-object v0
+  002c..002e op=07 move-object v0, v4
+  002e..0032 op=1f check-cast v0, LX/9KD;
+  0032..0036 op=54 iget-object v3, v0, LX/9KD;->A01:LX/ABT;
+  0036..003a op=54 iget-object v2, v0, LX/9KD;->A03:Ljava/io/File;
+  003a..003e op=13 const/16 v1, #0x40
+  003e..0040 op=12 const/4 v0, #0x0
+  0040..0046 op=6e invoke-virtual {v3, v2, v0, v1, v1}, LX/ABT;->A02(Ljava/io/File;Ljava/lang/String;II)Landroid/graphics/Bitmap;
+  0046..0048 op=0c move-result-object v0
+  0048..004a op=11 return-object v0
+  # exception table: 0 try range(s)
+.end method
