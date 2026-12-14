@@ -1,0 +1,61 @@
+# APK-derived structural disassembly: LX/ABT;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A0A(LL) flags=0x11 registers=7
+  # full signature: LX/ABT;->A0A(Ljava/io/File;)Ljava/lang/String;
+  0000..0004 op=54 iget-object v3, v5, LX/ABT;->A07:LX/9Hy;
+  0004..000a op=71 invoke-static {v3, v6}, LX/9Hy;->A04(LX/9Hy;Ljava/io/File;)Ljava/lang/String;
+  000a..000c op=0c move-result-object v1
+  000c..0010 op=54 iget-object v0, v3, LX/9Hy;->A01:LX/0Df;
+  0010..0016 op=6e invoke-virtual {v0, v1}, LX/0Df;->get(Ljava/lang/Object;)Ljava/lang/Object;
+  0016..0018 op=0c move-result-object v2
+  0018..001c op=1f check-cast v2, Ljava/lang/String;
+  001c..0020 op=39 if-nez v2, +0xa
+  0020..0026 op=71 invoke-static {v3, v6, v1}, LX/9Hy;->A02(LX/9Hy;Ljava/io/File;Ljava/lang/String;)LX/9zN;
+  0026..0028 op=0c move-result-object v0
+  0028..002c op=38 if-eqz v0, +0x8
+  002c..0030 op=54 iget-object v2, v0, LX/9zN;->A00:Ljava/lang/String;
+  0030..0034 op=39 if-nez v2, +0x6
+  0034..0036 op=12 const/4 v0, #0x0
+  0036..0038 op=11 return-object v0
+  0038..003a op=12 const/4 v2, #0x0
+  003a..003c op=28 goto -0x5
+  003c..0040 op=1a const-string v0, "metadata"
+  0040..0044 op=1a const-string v4, "([{,])?(\\s*\""
+  0044..004a op=71 invoke-static {v4, v0}, LX/000;->A05(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/StringBuilder;
+  004a..004c op=0c move-result-object v0
+  004c..0050 op=1a const-string v3, "\"\\s*:\\s*\\{)"
+  0050..0056 op=71 invoke-static {v3, v0}, LX/1Xl;->A0z(Ljava/lang/String;Ljava/lang/StringBuilder;)Ljava/lang/String;
+  0056..0058 op=0c move-result-object v1
+  0058..005c op=22 new-instance v0, LX/06K;
+  005c..0062 op=70 invoke-direct {v0, v1}, LX/06K;-><init>(Ljava/lang/String;)V
+  0062..0068 op=71 invoke-static {v2, v0}, LX/ABT;->A01(Ljava/lang/String;LX/06K;)Ljava/lang/String;
+  0068..006a op=0c move-result-object v2
+  006a..006e op=1a const-string v1, "userMetadata"
+  006e..0074 op=71 invoke-static {v4}, LX/2L6;->A1B(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  0074..0076 op=0c move-result-object v0
+  0076..007c op=71 invoke-static {v1, v3, v0}, LX/1Xl;->A0x(Ljava/lang/String;Ljava/lang/String;Ljava/lang/StringBuilder;)Ljava/lang/String;
+  007c..007e op=0c move-result-object v1
+  007e..0082 op=22 new-instance v0, LX/06K;
+  0082..0088 op=70 invoke-direct {v0, v1}, LX/06K;-><init>(Ljava/lang/String;)V
+  0088..008e op=71 invoke-static {v2, v0}, LX/ABT;->A01(Ljava/lang/String;LX/06K;)Ljava/lang/String;
+  008e..0090 op=0c move-result-object v0
+  0090..0096 op=71 invoke-static {v0}, LX/2LD;->A1X(Ljava/lang/String;)[B
+  0096..0098 op=0c move-result-object v0
+  0098..009c op=22 new-instance v2, Ljava/io/ByteArrayInputStream;
+  009c..00a2 op=70 invoke-direct {v2, v0}, Ljava/io/ByteArrayInputStream;-><init>([B)V
+  00a2..00a8 op=71 invoke-static {v2}, LX/MXA;->A05(Ljava/io/InputStream;)Ljava/lang/String;
+  00a8..00aa op=0c move-result-object v0
+  00aa..00b0 op=6e invoke-virtual {v2}, Ljava/io/InputStream;->close()V
+  00b0..00b2 op=11 return-object v0
+  00b2..00b4 op=0d move-exception v1
+  00b4..00b6 op=27 throw v1
+  00b6..00b8 op=0d move-exception v0
+  00b8..00be op=71 invoke-static {v2, v1}, LX/08N;->A00(Ljava/io/Closeable;Ljava/lang/Throwable;)V
+  00be..00c0 op=27 throw v0
+  # exception table: 2 try range(s)
+  # catch <all> code_units 0051..0055 -> 0059
+  # catch <all> code_units 005a..005b -> 005b
+.end method

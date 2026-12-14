@@ -1,0 +1,42 @@
+# APK-derived structural disassembly: LX/9IN;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A00(JLLL) flags=0x19 registers=11
+  # full signature: LX/9IN;->A00(LX/9IN;Ljava/io/OutputStream;Ljava/util/zip/ZipInputStream;)J
+  0000..0004 op=13 const/16 v0, #0x2000
+  0004..0008 op=23 new-array v7, v0, [B
+  0008..000c op=16 const-wide/16 v5, #0x0
+  000c..0010 op=16 const-wide/16 v3, #0x2000
+  0010..0012 op=bb add-long/2addr v3, v5
+  0012..0016 op=53 iget-wide v1, v8, LX/9IN;->A00:J
+  0016..001a op=31 cmp-long v0, v3, v1
+  001a..001e op=3c if-gtz v0, +0x10
+  001e..0024 op=6e invoke-virtual {v10, v7}, Ljava/io/InputStream;->read([B)I
+  0024..0026 op=0a move-result v1
+  0026..0028 op=12 const/4 v0, #0xff (-1)
+  0028..002c op=32 if-eq v1, v0, +0x9
+  002c..002e op=12 const/4 v0, #0x0
+  002e..0034 op=6e invoke-virtual {v9, v7, v0, v1}, Ljava/io/OutputStream;->write([BII)V
+  0034..0036 op=81 int-to-long v0, v1
+  0036..0038 op=bb add-long/2addr v5, v0
+  0038..003a op=28 goto -0x16
+  003a..0040 op=6e invoke-virtual {v9}, Ljava/io/OutputStream;->close()V
+  0040..0042 op=10 return-wide v5
+  0042..0044 op=0d move-exception v1
+  0044..0046 op=27 throw v1
+  0046..0048 op=0d move-exception v0
+  0048..004e op=71 invoke-static {v9, v1}, LX/08N;->A00(Ljava/io/Closeable;Ljava/lang/Throwable;)V
+  004e..0050 op=27 throw v0
+  0050..0052 op=0d move-exception v1
+  0052..0056 op=1a const-string v0, "LottieStickerZipEntrySaver/saveToOutputStream "
+  0056..005c op=71 invoke-static {v0, v1}, Lcom/whatsapp/infra/logging/Log;->e(Ljava/lang/String;Ljava/lang/Throwable;)V
+  005c..0060 op=16 const-wide/16 v0, #0xffff (-1)
+  0060..0062 op=10 return-wide v0
+  # exception table: 4 try range(s)
+  # catch <all> code_units 0006..001d -> 0021
+  # catch Ljava/io/IOException; code_units 001d..0021 -> 0028
+  # catch <all> code_units 0022..0023 -> 0023
+  # catch Ljava/io/IOException; code_units 0024..0028 -> 0028
+.end method

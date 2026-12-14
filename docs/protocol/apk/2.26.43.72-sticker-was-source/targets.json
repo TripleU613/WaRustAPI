@@ -1,0 +1,15 @@
+{
+  "preview9HyA02": {
+    "class": "LX/9Hy;",
+    "file": "preview9HyA02.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A02",
+    "method_shorty": "LLLL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/sticker_pack/archive.rs"
+    ]
+  }
+}

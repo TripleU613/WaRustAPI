@@ -1,0 +1,22 @@
+{
+  "inventory.json": {
+    "bytes": 2741,
+    "sha256": "362fcbfe5a062331bf8c4ee4c0eb6b616ee57b7a34d020c1a8b631aa9740a13a"
+  },
+  "manifest.json": {
+    "bytes": 1000,
+    "sha256": "af9eafff8b7060c2d4513d4adb98ec0d35c98c8b86dcf2b4ab47a31ae8fd25ef"
+  },
+  "preview9INA00.txt": {
+    "bytes": 2117,
+    "sha256": "7ef88509dc3fcb6c5e7ce0edaf4fab0c009363fd026d4ac339b1cb64a549b94a"
+  },
+  "targets.json": {
+    "bytes": 369,
+    "sha256": "661525970be2e358e4eda8d2c533cbd254639f24d901cbed3325914e6e7b330f"
+  },
+  "tokens.json": {
+    "bytes": 23020,
+    "sha256": "eb23b56ce46354e68e6c09f38d69e568e8c3a7c012bc02450e15454531cb002a"
+  }
+}

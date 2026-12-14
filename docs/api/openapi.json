@@ -3078,6 +3078,13 @@
       "description": "Return cached file metadata by manifest position, preserving unavailable preview slots. Requires sticker-archives."
     },
     {
+      "symbol": "whatsapp_api::model::sticker_pack::PackArchive::content_sha256_base64",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Return an optional WebP or WAS content digest by manifest index. was_limit_bytes bounds nested animation reads. Requires sticker-archives and prior validation."
+    },
+    {
       "symbol": "whatsapp_api::model::sticker_pack::StickerPack::read_archive",
       "x-cli": null,
       "x-transport": ["library"],

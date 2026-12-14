@@ -1,4 +1,5 @@
 //! In-memory sticker pack reader for already decrypted local ZIP bytes.
+mod content;
 use super::StickerPack;
 use std::{
     collections::HashMap,
@@ -77,6 +78,7 @@ pub struct PackArchive {
     files: Vec<PackFile>,
     stickers: Vec<Option<usize>>,
     tray: Option<usize>,
+    handlers: Vec<Option<PackMedia>>,
 }
 impl std::fmt::Debug for PackArchive {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
@@ -103,6 +105,18 @@ impl PackArchive {
             byte_length: file.map_or(0, |f| f.bytes.len()),
             sha256_base64: file.map(PackFile::digest),
         })
+    }
+    /// Hash the sticker content using its manifest MIME type. Pass the
+    /// Android WAS extraction budget in bytes, ignored for WebP. Unavailable
+    /// files, unsupported types or unreadable animations yield None.
+    /// The caller must have validated the media before requesting this hash.
+    pub fn content_sha256_base64(&self, index: usize, was_limit_bytes: u64) -> Option<String> {
+        let bytes = self.sticker(index)?;
+        match self.handlers.get(index)? {
+            Some(PackMedia::WebP) => Some(content::webp(bytes)),
+            Some(PackMedia::Was) => content::was(bytes, was_limit_bytes),
+            None => None,
+        }
     }
     /// Iterate in manifest order, retaining unavailable preview slots.
     pub fn sticker_slots(&self) -> impl ExactSizeIterator<Item = Option<&[u8]>> {
@@ -257,7 +271,18 @@ impl StickerPack {
             .iter()
             .map(|s| lookup(&s.file_name))
             .collect::<Result<_, _>>()?;
+        // 90t.A00 uses A1K.A05 for 1wO.A00 independently of extension.
+        let handlers = self
+            .stickers
+            .iter()
+            .map(|s| match s.mime_type.as_str() {
+                "image/webp" => Some(PackMedia::WebP),
+                "application/was" => Some(PackMedia::Was),
+                _ => None,
+            })
+            .collect();
         Ok(PackArchive {
+            handlers,
             files,
             stickers,
             tray,
@@ -416,6 +441,33 @@ mod tests {
             info.sha256_base64,
             Some("ODQsI9A/OEHovRl40YOxOg3HnRmC9OhslPtzwJK+t7k=")
         );
+    }
+    #[test]
+    fn content_uses_manifest_type_and_inner_animation_only() {
+        let mut p = pack(&["a.was", "a.was", "b.webp", "missing.webp"]);
+        p.stickers[0].mime_type = "application/was".into();
+        p.stickers[2].mime_type = "image/webp".into();
+        p.stickers[3].mime_type = "image/webp".into();
+        let animation = br#"{"metadata":{"x":{}},"v":"a b", "userMetadata":{"y":1}}"#;
+        let inner = archive(&[
+            ("animation/animation.json.overridden_metadata", b"{}"),
+            ("animation/animation.json", animation),
+        ]);
+        let input = archive(&[("a.was", &inner), ("b.webp", b"RIFF1234WEBPEXIFstuff")]);
+        let result = p.preview_archive(&input, 32, |_, _| true).unwrap();
+        let limit = 8192 + animation.len() as u64;
+        assert_eq!(
+            result.content_sha256_base64(0, limit).as_deref(),
+            Some("ur/WUJvjtES16rdZAru0wiMOATjEZ3Lw9EXzrr7qe9Q=")
+        );
+        assert_eq!(result.content_sha256_base64(0, limit - 1), None);
+        assert_eq!(result.content_sha256_base64(1, limit), None);
+        assert_eq!(
+            result.content_sha256_base64(2, 0).as_deref(),
+            Some("lRTfEcTu7ebAzdop4LKPl7qUR0snp6iGTMXxwO4MRw4=")
+        );
+        assert_eq!(result.content_sha256_base64(3, 0), None);
+        assert_eq!(result.content_sha256_base64(4, 0), None);
     }
     #[test]
     fn references_require_direct_children() {

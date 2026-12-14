@@ -1,0 +1,15 @@
+{
+  "preview9INA00": {
+    "class": "LX/9IN;",
+    "file": "preview9INA00.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A00",
+    "method_shorty": "JLLL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/sticker_pack/archive/content.rs"
+    ]
+  }
+}

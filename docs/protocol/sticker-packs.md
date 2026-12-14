@@ -97,4 +97,46 @@ Rust caches the digest on first access per file and returns no record for
 an out-of-range index. An unavailable preview slot retains its record.
 
 **Unknown.** The separate A0F value from [A2b.A03](apk/2.26.43.72-sticker-file-info/previewA2bA03.txt)
-depends on WebP or WAS handling and is omitted. Handset display remains unverified.
+depends on the handler described below. Handset display remains unverified.
+
+### Sticker content hashes
+
+**Confirmed in Android 2.26.43.72.** [90t.A00](apk/2.26.43.72-sticker-archive/preview90tA00.txt)
+passes A1K.A05 to [1wO.A00](apk/2.26.43.72-sticker-archive/preview1wOA00.txt).
+The MIME type selects the handler for AHF.A0F independently of the archive
+extension. [A2b.A03](apk/2.26.43.72-sticker-file-info/previewA2bA03.txt)
+dispatches the two formats.
+
+* [WebpUtils.A01](apk/2.26.43.72-sticker-content-hash/previewWebpUtilsA01.txt)
+  skips eight bytes and delays digest updates by one four-byte block to
+  recognize EXIF across boundaries. It returns SHA-256 in padded Base64.
+  [A00](apk/2.26.43.72-sticker-handler-info/previewWebpUtilsA00.txt) searches
+  the last 4096 Latin-1 bytes for the last quoted sound-sha256 key preceded by
+  EXIF. It removes backslashes and limits the value to 64 characters.
+  [9ey.A00](apk/2.26.43.72-sticker-content-hash/preview9eyA00.txt) hashes
+  the decoded visual digest followed by decoded audio bytes. Decode failure
+  retains the visual digest. [8t2.A1D](apk/2.26.43.72-sticker-hash-encoding/preview8t2A1D.txt)
+  uses flag 2.
+* [9Hy.A02](apk/2.26.43.72-sticker-was-source/preview9HyA02.txt) delegates
+  to [9Hy.A03](apk/2.26.43.72-sticker-was-input/preview9HyA03.txt).
+  [9IN.A02](apk/2.26.43.72-sticker-was-entries/preview9INA02.txt) sends
+  animation/animation.json to the first stream and overrides to a separate
+  stream. The first string becomes 9zN.A00. [ABT.A0A](apk/2.26.43.72-sticker-handler-info/previewABTA0A.txt)
+  runs [ABT.A01](apk/2.26.43.72-sticker-content-hash/previewABTA01.txt)
+  for metadata then userMetadata. It strips whitespace even inside strings
+  and counts literal braces to remove the first matching object each time.
+  2LD.A1X encodes UTF-8. MXA.A05 uses DBb.A0x and DBg.A0f for SHA-256 and
+  unwrapped padded Base64.
+
+**Inferred mapping.** Enable sticker-archives and call
+`PackArchive::content_sha256_base64(index, was_limit_bytes)` on already
+validated media. [9IN.A00](apk/2.26.43.72-sticker-was-budget/preview9INA00.txt)
+reserves another 8192 bytes before each read. Rust requires the whole entry,
+caps expanded animation text at 8 MiB and uses ZIP directory order for the
+first 21 entries. An unsupported MIME type or unavailable input yields None.
+The manifest supplies a string, so an empty string follows the unsupported
+branch. Android's separate null MIME fallback is unreachable here.
+
+**Unknown.** Runtime WAS budget, malformed input equivalence, unusual Unicode
+whitespace, differences between ZIP directory and stream order, and handset
+results. These digests do not establish media validity.

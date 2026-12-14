@@ -1,3 +1,5 @@
+**Sticker content hashes (2026-12-13, offline).** [WebP and WAS handlers](docs/protocol/sticker-packs.md#sticker-content-hashes) now compute separate content digests from validated local files. Native validation and handset comparison remain open.
+
 **Sticker file metadata (2026-12-13, offline).** [Archive records](docs/protocol/sticker-packs.md#sticker-file-metadata) expose nominal size, file length and cached SHA-256. Format-specific metadata and handset display remain unverified.
 
 **Sticker previews (2026-12-13, offline).** [Partial pack mapping](docs/protocol/sticker-packs.md#partial-sticker-pack-previews) retains manifest positions when files are unavailable. The tray resolves independently. Handset rendering remains unverified.
