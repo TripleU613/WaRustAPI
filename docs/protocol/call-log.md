@@ -2726,3 +2726,27 @@ Primary contains key 2 and secondary contains 1 then 2. Supply unique
 keys and the local participant when available. **Unknown** on hardware.
 Ordinary fallback assumes the existing 0138 ordering branch. Other tile
 styling, video port operations and rendering are outside this projection.
+
+## Call participant pinning
+
+**Confirmed** in [Android 2.26.43.72](apk/2.26.43.72-call-pin/).
+DmR.A0J counts state 1 via ExU.A00, or zero if A09 is absent.
+EpD.A01 uses integer 0x52cb. Zero requires 0x4aec and 3 through 8
+participants. One requires 1 through 8 (008c returns to 007a).
+Larger positive values are lower bounds without that ceiling. Negative
+values fail. These rules assume stable configuration during the call.
+
+DmR.A12 stores the pin before testing eligibility. It requests A08 for
+an available snapshot even when clearing an already empty pin. That case
+skips handleUIViewChange. Otherwise the projected notification is [2,key]
+for an eligible pin or [0,null]. Refresh alone produces no notification.
+At A0D 0114, A0a or an eligible pin triggers ranking. If neither stored key
+exists, the first ranked tile becomes A0G. A0w prefers an eligible A0J,
+then A0G under A0a. Use the same ordinal for a participant across steps.
+Supply order only for actual ordinary A0D callbacks. Its focus is derived.
+
+Use the orientation command with
+`{"mode":2,"active":false,"transitions":[{"pin":{"steps":[{"action":{"set":7},"legacy":true,"states":[1,1]},{"legacy":true,"states":[1,1,1]}]}}]}`.
+Pin 7 becomes eligible on the second step. **Unknown** on hardware.
+Notifications are reported locally. The model does not run the VoIP
+service, asynchronous callbacks or Android rendering.

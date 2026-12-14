@@ -1,0 +1,21 @@
+# APK-derived structural disassembly: LX/DmR;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A0J(ZL) flags=0x9 registers=4
+  # full signature: LX/DmR;->A0J(LX/DmR;)Z
+  0000..0004 op=54 iget-object v2, v3, LX/DmR;->A18:LX/08Y;
+  0004..0008 op=54 iget-object v1, v3, LX/DmR;->A1X:LX/0Kf;
+  0008..000c op=54 iget-object v0, v3, LX/DmR;->A09:LX/F0D;
+  000c..0010 op=38 if-eqz v0, +0xd
+  0010..0014 op=54 iget-object v0, v0, LX/F0D;->A0C:Lcom/google/common/collect/ImmutableMap;
+  0014..001a op=71 invoke-static {v0}, LX/ExU;->A00(Ljava/util/Map;)I
+  001a..001c op=0a move-result v0
+  001c..0022 op=71 invoke-static {v2, v1, v0}, LX/EpD;->A01(LX/08Y;LX/0Kf;I)Z
+  0022..0024 op=0a move-result v0
+  0024..0026 op=0f return v0
+  0026..0028 op=12 const/4 v0, #0x0
+  0028..002a op=28 goto -0x6
+  # exception table: 0 try range(s)
+.end method

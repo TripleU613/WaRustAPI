@@ -12,6 +12,8 @@ pub mod grid;
 pub mod mode;
 /// Call tile ordering and list partition.
 pub mod order;
+/// Participant pin state and ordinary grid focus.
+pub mod pin;
 /// Picture-in-picture layout callbacks.
 pub mod pip;
 /// Call tile publication and wave affordance.

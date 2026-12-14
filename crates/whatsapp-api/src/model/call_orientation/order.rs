@@ -99,6 +99,10 @@ impl Input {
     /// Apply A0I with preservation enabled, then the focused or overflow branch.
     pub fn project(mut self) -> Result<Lists, &'static str> {
         self.rank(true)?;
+        self.partition()
+    }
+
+    pub(super) fn partition(mut self) -> Result<Lists, &'static str> {
         let tiles = &mut self.tiles;
         let mut primary = Vec::new();
         let mut deferred = false;
