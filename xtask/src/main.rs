@@ -158,7 +158,7 @@ enum Cmd {
     },
     /// Inspect compressed translation metadata for a hexadecimal Android string or plural ID (requires xz).
     ApkTranslationIndex(Box<TranslationArgs>),
-    /// Preview Android call screen orientation requests from a JSON sample array.
+    /// Preview Android call screen orientation requests from a JSON sample array or foldable trace.
     ApkCallOrientation { samples: PathBuf },
     /// Index SHA-256 of every uncompressed APK file, without extracting contents.
     ApkFileIndex { apk: PathBuf },
@@ -509,6 +509,15 @@ fn call_orientation(path: &std::path::Path) -> Result<(), String> {
         .map_err(|e| e.to_string())?;
     if bytes.len() > 1048576 {
         return Err("orientation samples exceed 1 MiB".into());
+    }
+    if bytes.iter().find(|c| !c.is_ascii_whitespace()) == Some(&b'{') {
+        let trace: whatsapp_api::model::call_orientation::fold::Trace =
+            serde_json::from_slice(&bytes).map_err(|_| "invalid foldable trace")?;
+        println!(
+            "{}",
+            serde_json::to_string(&trace.project()?).map_err(|e| e.to_string())?
+        );
+        return Ok(());
     }
     let input: Vec<Sample> =
         serde_json::from_slice(&bytes).map_err(|_| "invalid orientation sample array")?;

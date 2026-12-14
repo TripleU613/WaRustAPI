@@ -1,6 +1,9 @@
 //! Offline Android 2.26.43.72 VoipActivityV2 orientation requests.
 //! See docs/protocol/call-log.md and the call-orientation evidence bundle.
 
+/// Foldable preference and screen history.
+pub mod fold;
+
 /// Screen point returned by LX/16x.A01 and resource density.
 #[derive(Debug, Clone, Copy, serde::Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -90,6 +93,13 @@ pub struct Orientation {
 }
 
 impl Sample {
+    fn detected(self) -> bool {
+        self.sdk >= 30 && (self.hinge || self.foldable)
+    }
+    fn eligible(self, width: i32) -> bool {
+        width >= 600 || (width >= 500 && self.book_mode)
+    }
+
     fn width(self) -> Result<i32, &'static str> {
         if self.smallest_dp < 0 {
             return Err("negative configuration width");
@@ -115,9 +125,9 @@ impl Orientation {
     pub fn apply(&mut self, s: Sample) -> Result<Step, &'static str> {
         let width = s.width()?;
         // LX/00c.A06 and LX/0ri.A06 0000..0060.
-        let foldable = s.sdk >= 30 && (s.hinge || s.foldable);
+        let foldable = s.detected();
         // LX/0ri.A00 and LX/EoL.A02: at least 600dp, or book mode at 500dp.
-        let eligible = width >= 600 || (width >= 500 && s.book_mode);
+        let eligible = s.eligible(width);
         // LX/6oe.A00 maps false to 1 and true to 2.
         let target = if eligible && (s.flag_644 || (foldable && s.flag_6fa)) {
             2

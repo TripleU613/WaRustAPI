@@ -2423,3 +2423,33 @@ for direct entry or use -1 for a first configuration. Inputs represent
 one stable screen sample per step. The preview assumes the same width
 for the two context reads. **Unknown** actual device metrics, preference
 updates, live flags and framework behavior. No call is placed.
+
+## Foldable screen history
+
+**Confirmed**, Android 2.26.43.72. [LX/F62 constructor and accept](apk/2.26.43.72-call-foldable/)
+read detect_device_foldable and detect_device_foldable_bookmode with false
+defaults. LX/EHx.A00 002e..003e picks the first LX/Fvq in feature order.
+LX/F62.accept 0014..0082 sets the first preference for any such feature,
+and the second for LX/EtQ.A02 (VERTICAL in its class initializer).
+LX/2L7.A1S applies true only on the transition. Neither flag is cleared here.
+
+[VoipActivityV2.A0k and LX/EoL.A02](apk/2.26.43.72-call-orientation/)
+reach LX/0ri.A06(true) after width qualification and before duplicate
+suppression. A06 0092..01f2 requires detected foldability and an available
+point. It sorts the axes by pixel length, updating minimum and maximum
+independently. The two preference writes happen even for unchanged bounds.
+The configuration gate uses A06(false) and does not itself write dimensions.
+
+**Offline projection.** Supply this object to apk-call-orientation in place
+of the sample array. Omit foldable and book_mode inside sample. To resume,
+use a previous profile as initial. Recreate resets only activity state.
+
+    {"events":[{"event":"layout","features":["other","vertical"]},
+      {"event":"apply","sample":{"sdk":34,"smallest_dp":500,"flag_6fa":true,
+        "display":{"width":1000,"height":1800,"density":2}}},
+      {"event":"recreate"}]}
+
+**Inferred** the supplied observations share a preference store and each
+step reads a stable point. Only complete valid starting bounds are modeled.
+Live event timing, actual preference persistence and device behavior remain
+**unknown**. The trace makes no device changes.

@@ -1,0 +1,18 @@
+# APK-derived structural disassembly: LX/EtQ;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method <clinit>(V) flags=0x10009 registers=2
+  # full signature: LX/EtQ;-><clinit>()V
+  0000..0004 op=1a const-string v1, "VERTICAL"
+  0004..0008 op=22 new-instance v0, LX/EtQ;
+  0008..000e op=70 invoke-direct {v0, v1}, LX/EtQ;-><init>(Ljava/lang/String;)V
+  000e..0012 op=69 sput-object v0, LX/EtQ;->A02:LX/EtQ;
+  0012..0016 op=1a const-string v1, "HORIZONTAL"
+  0016..001a op=22 new-instance v0, LX/EtQ;
+  001a..0020 op=70 invoke-direct {v0, v1}, LX/EtQ;-><init>(Ljava/lang/String;)V
+  0020..0024 op=69 sput-object v0, LX/EtQ;->A01:LX/EtQ;
+  0024..0026 op=0e return-void
+  # exception table: 0 try range(s)
+.end method

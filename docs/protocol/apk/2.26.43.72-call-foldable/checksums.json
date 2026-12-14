@@ -1,0 +1,42 @@
+{
+  "fold2L7A1S.txt": {
+    "bytes": 812,
+    "sha256": "b4bef784ce29315a0a74ce6e53bf0783a3244fe00358788bcd4968896e49ff9d"
+  },
+  "fold2L7A1X.txt": {
+    "bytes": 687,
+    "sha256": "97a33d4085c846f134a3d623067d2f979ff1a696120f81ba184945767dfdc9a1"
+  },
+  "foldEHxA00.txt": {
+    "bytes": 1292,
+    "sha256": "832e25c12966487bd3b0813d29e273649ff5487e552563decb14d6e891f641fd"
+  },
+  "foldEtQInit.txt": {
+    "bytes": 914,
+    "sha256": "6a5910ed49114de10cbec97fbb89230adc8e93356c9597f73e88d404128994f7"
+  },
+  "foldF62Init.txt": {
+    "bytes": 1602,
+    "sha256": "06f6fccb9ce72d39977f7bfd83610c4d617d6965a29d9997fb5b9834baf939d4"
+  },
+  "foldF62accept.txt": {
+    "bytes": 2441,
+    "sha256": "81de774df91db6a33be127324e6369c49ec192ee980b0813bb48ff4f375ae207"
+  },
+  "inventory.json": {
+    "bytes": 2741,
+    "sha256": "362fcbfe5a062331bf8c4ee4c0eb6b616ee57b7a34d020c1a8b631aa9740a13a"
+  },
+  "manifest.json": {
+    "bytes": 1000,
+    "sha256": "af9eafff8b7060c2d4513d4adb98ec0d35c98c8b86dcf2b4ab47a31ae8fd25ef"
+  },
+  "targets.json": {
+    "bytes": 2131,
+    "sha256": "b65fa93be3be03ee35d8e9a6b59c5e6b8cfbb43b4a03a8b8f4c59d63604d53f1"
+  },
+  "tokens.json": {
+    "bytes": 23020,
+    "sha256": "eb23b56ce46354e68e6c09f38d69e568e8c3a7c012bc02450e15454531cb002a"
+  }
+}

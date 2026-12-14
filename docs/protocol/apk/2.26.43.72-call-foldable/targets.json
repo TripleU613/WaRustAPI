@@ -1,0 +1,80 @@
+{
+  "fold2L7A1S": {
+    "class": "LX/2L7;",
+    "file": "fold2L7A1S.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A1S",
+    "method_shorty": "VLLZ",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/fold.rs"
+    ]
+  },
+  "fold2L7A1X": {
+    "class": "LX/2L7;",
+    "file": "fold2L7A1X.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A1X",
+    "method_shorty": "ZLL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/fold.rs"
+    ]
+  },
+  "foldEHxA00": {
+    "class": "LX/EHx;",
+    "file": "foldEHxA00.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A00",
+    "method_shorty": "LL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/fold.rs"
+    ]
+  },
+  "foldEtQInit": {
+    "class": "LX/EtQ;",
+    "file": "foldEtQInit.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "<clinit>",
+    "method_shorty": "V",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/fold.rs"
+    ]
+  },
+  "foldF62Init": {
+    "class": "LX/F62;",
+    "file": "foldF62Init.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "<init>",
+    "method_shorty": "V",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/fold.rs"
+    ]
+  },
+  "foldF62accept": {
+    "class": "LX/F62;",
+    "file": "foldF62accept.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "accept",
+    "method_shorty": "VL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/fold.rs"
+    ]
+  }
+}
