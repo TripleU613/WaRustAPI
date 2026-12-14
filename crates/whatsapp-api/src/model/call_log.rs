@@ -27,6 +27,7 @@ pub use message_attachments::{ReminderFile, ReminderMedia, ReminderPin};
 #[cfg(test)]
 mod message_attachment_tests;
 mod message_legacy;
+pub use message_legacy::SpecialReminderStyles;
 mod message_mentions;
 mod message_rich;
 mod message_styles;

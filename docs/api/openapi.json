@@ -2882,6 +2882,34 @@
       "description": "Process Ordinary before mentions and delegate other stages."
     },
     {
+      "symbol": "whatsapp_api::model::call_log::SpecialReminderStyles",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Incoming reminder limit_input and feature_30fb, feature_2aea, feature_34da, feature_2466 and feature_56cd. Default sets all switches false."
+    },
+    {
+      "symbol": "whatsapp_api::model::call_log::SpecialReminderStyles::detect",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Scan mixed incoming text with UTF-16 LX/Key exclusions. Returns ordered ranges with Android kinds."
+    },
+    {
+      "symbol": "whatsapp_api::model::call_log::SpecialReminderStyles::strip",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Apply detected ranges to the underlying UTF-16 text. Spoiler content remains visible. Invalid edits return None."
+    },
+    {
+      "symbol": "whatsapp_api::model::call_log::SpecialReminderStyles::formatter",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Handle Special before mentions and delegate all other steps."
+    },
+    {
       "symbol": "whatsapp_api::model::call_log::SpecialReminderRange",
       "x-cli": null,
       "x-transport": ["library"],

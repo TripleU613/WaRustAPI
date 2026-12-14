@@ -61,37 +61,58 @@ impl SpecialReminderRange {
 // Ici.A0C 0990–0a88 and K3b.A05 track the open content index and
 // last completed pair. A06 permits reopening after a bad closing boundary.
 fn visit_pairs(s: &[u16], mut visit: impl FnMut(ReminderRange) -> bool) {
-    let mut copied = 0;
-    let mut open = None;
+    let mut pairs = Spoilers::default();
     for i in 1..s.len() {
-        if s[i] != 124 || s[i - 1] != 124 || i - 1 < copied {
-            continue;
+        let older = i.checked_sub(2).map_or(32, |p| s[p]);
+        if let Some(range) = pairs.feed(s, i, older, s[i - 1])
+            && !visit(range)
+        {
+            break;
         }
-        if let Some(start) = open {
+    }
+}
+
+#[derive(Default)]
+pub(super) struct Spoilers {
+    copied: usize,
+    open: Option<usize>,
+}
+
+impl Spoilers {
+    // Ici.A0C uses parser history for the pair and raw text for K3b checks.
+    pub(super) fn feed(
+        &mut self,
+        s: &[u16],
+        i: usize,
+        older: u16,
+        prev: u16,
+    ) -> Option<ReminderRange> {
+        if i == 0 || s[i] != 124 || prev != 124 || i - 1 < self.copied {
+            return None;
+        }
+        if let Some(start) = self.open {
             if s.get(i + 1) == Some(&124) || start >= i - 1 {
-                continue;
+                return None;
             }
             if !whitespace(s[start])
                 && !whitespace(s[i - 2])
                 && (i + 1 == s.len() || boundary(s, i + 1))
             {
-                if !visit(ReminderRange {
+                self.copied = i + 1;
+                self.open = None;
+                return Some(ReminderRange {
                     start,
                     end: i - 1,
                     width: 2,
-                }) {
-                    break;
-                }
-                copied = i + 1;
-                open = None;
-                continue;
+                });
             }
-        } else if i >= 2 && s[i - 2] == 124 {
-            continue;
+        } else if older == 124 {
+            return None;
         }
         if i + 1 < s.len() && !whitespace(s[i + 1]) && (i == 1 || boundary(s, i - 2)) {
-            open = Some(i + 1);
+            self.open = Some(i + 1);
         }
+        None
     }
 }
 

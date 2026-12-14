@@ -2326,5 +2326,34 @@ Closing the fence drops contained styles and resets openers.
 use the same compiled emoji trie as poll labels. The default methods
 retain their previous 0x5d63-enabled behavior. Select the alternate branch
 explicitly with false.
-**Unknown.** The actual setting, device-specific Unicode data, mixed
-special incoming markup and handset rendering remain unverified.
+**Unknown.** The actual setting, device-specific Unicode data and handset rendering remain unverified.
+
+
+### Mixed special reminder styles
+
+**Confirmed in Android 2.26.43.72.** [Ici.A09](apk/2.26.43.72-call-reminder-text/special.txt)
+supplies true in v23, false in v31 and null in v18. [Ich](apk/2.26.43.72-call-reminder-rich-options/previewIchinit.txt)
+stores these as A0H, A0J and A0C. Consequently [Ici.A0C](apk/2.26.43.72-call-reminder-rich-parser/previewIciA0C.txt)
+001c–0030 and 0094 select the shared scanner. A0H enables the link
+state machine at 0520. With A0J false and no callback, 06b0–071c
+requires 0x2466. It appends kind 7 for the label excluding brackets
+and kind 8 for the destination including parentheses. A09 removes
+the brackets and then the entire destination. Only a fresh opening
+bracket resets the emitted flag. No URL lookup occurs.
+
+0540–05de uses [Ick.A02](apk/2.26.43.72-call-reminder-headings/match.txt)
+with the current hash index. The [prefix length](apk/2.26.43.72-call-reminder-headings/styles.txt)
+plus one is subtracted from that index for kind 9. At the beginning of
+the string 0560 skips this range. A double LF with 0x34da adds another
+zero-width-marker style. Visible prefix removal stays in the context step.
+With 0x56cd enabled, bars allow style openers and the same scanner handles
+kind 15. Fenced code removes contained ranges. The size checks at 035c,
+0966 and 0a66 follow style, fence and spoiler completion. Link pairs and
+heading records can take the count past the threshold first.
+
+**Inferred.** SpecialReminderStyles projects the underlying string using
+these ordered ranges. Use the original text for masked notifications because
+marker stripping exposes spoiler content. The formatter delegates ordinary
+and context processing.
+**Unknown.** Live switches, malformed crossing ranges, handset display and
+the interaction with notification masking on a device remain unverified.
