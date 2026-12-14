@@ -98,63 +98,76 @@ impl ProviderInstallation {
                 "provider count outside configured range",
             ));
         }
-        let mut files = Vec::with_capacity(sources.len());
+        let mut staged = Self::empty(id, pack);
         for source in sources {
-            let facts = ProviderWebp::decode(source.bytes, pack.animated)?;
-            let raw = hash(source.bytes);
-            let row = ProviderRow {
-                file_name: source.file_name,
-                accessibility: source.accessibility,
-                emoji: source.emoji,
-                webp: Some(facts),
-                canonical: source.bytes,
-                plaintext_hash: &raw,
-                image_part_hash: None,
-            };
-            let labels = super::provider_input::validate_row(&row, pack.animated)?;
-            // AB7.A01 0274..02ec supplies A3b.A01 as the pack ID,
-            // ABK.A0Q/A0O as store links, and no maker or avatar flags.
-            let values = StickerMetadata {
-                pack_id: Some(id.encoded()),
-                pack_name: Some(pack.name.clone()),
-                publisher: Some(pack.publisher.clone()),
-                android_link: metadata
-                    .play_link
-                    .filter(|s| !s.is_empty())
-                    .map(str::to_owned),
-                ios_link: metadata
-                    .ios_link
-                    .filter(|s| !s.is_empty())
-                    .map(str::to_owned),
-                avatar_template: None,
-                avatar_style: None,
-                avatar_revision: None,
-                origin_pack_id: None,
-                emojis: labels.clone().unwrap_or_default(),
-                accessibility_text: source.accessibility.unwrap_or_default().to_owned(),
-                traits: vec![],
-                maker_source: 0,
-                premium: 0,
-                sound_sha256: None,
-            };
-            let json = values.metadata_bytes().map_err(|_| invalid())?;
-            let bytes = embed(source.bytes, &json)?;
-            // AB7.A01 0488..051a computes both hashes after the write.
-            let full = hash(&bytes);
-            let visual = webp_content_hash(&bytes);
-            files.push(ProviderFile {
-                bytes,
-                raw,
-                full,
-                visual,
-                labels,
-            });
+            staged.append(metadata, *source)?;
         }
-        Ok(Self {
+        Ok(staged)
+    }
+    pub(super) fn empty(id: &ProviderPackId, pack: ProviderPack) -> Self {
+        Self {
             id: id.clone(),
             pack,
-            files,
-        })
+            files: Vec::new(),
+        }
+    }
+    pub(super) fn append(
+        &mut self,
+        metadata: ProviderMetadata<'_>,
+        source: ProviderSource<'_>,
+    ) -> Result<()> {
+        let id = &self.id;
+        let pack = &self.pack;
+        let facts = ProviderWebp::decode(source.bytes, pack.animated)?;
+        let raw = hash(source.bytes);
+        let row = ProviderRow {
+            file_name: source.file_name,
+            accessibility: source.accessibility,
+            emoji: source.emoji,
+            webp: Some(facts),
+            canonical: source.bytes,
+            plaintext_hash: &raw,
+            image_part_hash: None,
+        };
+        let labels = super::provider_input::validate_row(&row, pack.animated)?;
+        // AB7.A01 0274..02ec supplies A3b.A01 as the pack ID,
+        // ABK.A0Q/A0O as store links, and no maker or avatar flags.
+        let values = StickerMetadata {
+            pack_id: Some(id.encoded()),
+            pack_name: Some(pack.name.clone()),
+            publisher: Some(pack.publisher.clone()),
+            android_link: metadata
+                .play_link
+                .filter(|s| !s.is_empty())
+                .map(str::to_owned),
+            ios_link: metadata
+                .ios_link
+                .filter(|s| !s.is_empty())
+                .map(str::to_owned),
+            avatar_template: None,
+            avatar_style: None,
+            avatar_revision: None,
+            origin_pack_id: None,
+            emojis: labels.clone().unwrap_or_default(),
+            accessibility_text: source.accessibility.unwrap_or_default().to_owned(),
+            traits: vec![],
+            maker_source: 0,
+            premium: 0,
+            sound_sha256: None,
+        };
+        let json = values.metadata_bytes().map_err(|_| invalid())?;
+        let bytes = embed(source.bytes, &json)?;
+        // AB7.A01 0488..051a computes both hashes after the write.
+        let full = hash(&bytes);
+        let visual = webp_content_hash(&bytes);
+        self.files.push(ProviderFile {
+            bytes,
+            raw,
+            full,
+            visual,
+            labels,
+        });
+        Ok(())
     }
     /// Inspect one private local file in cursor order.
     pub fn file(&self, index: usize) -> Option<&ProviderFile> {

@@ -2167,7 +2167,7 @@
       "x-cli": null,
       "x-transport": ["library"],
       "x-live": false,
-      "description": "Prepare and inspect ordered WebP files using inferred EXIF framing and install through the encrypted provider cache. Requires sticker-archives."
+      "description": "Fetch from a host resolver or prepare and inspect ordered WebP files using inferred EXIF framing and install through the encrypted provider cache. Requires sticker-archives."
     },
     {
       "symbol": "whatsapp_api::store::sticker_pack::ProviderFile",
@@ -2175,6 +2175,27 @@
       "x-transport": ["library"],
       "x-live": false,
       "description": "Read rewritten bytes and separate source, plaintext and image-part hashes. Requires sticker-archives."
+    },
+    {
+      "symbol": "whatsapp_api::store::sticker_pack::ProviderResolver",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Local host interface for requested authority lookup, ordered cursor queries, asset streams and tray review. Requires sticker-archives."
+    },
+    {
+      "symbol": "whatsapp_api::store::sticker_pack::ProviderPackage",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Resolved read permission and application version name. Requires sticker-archives."
+    },
+    {
+      "symbol": "whatsapp_api::store::sticker_pack::ProviderCursor",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Actual returned column names and ordered nullable text cells for provider metadata and stickers. Requires sticker-archives."
     },
     {
       "symbol": "whatsapp_api::store::sticker_pack::InstalledSticker",

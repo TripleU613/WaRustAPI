@@ -90,7 +90,7 @@ fn invalid(reason: &'static str) -> Error {
 }
 
 // KmE.A0Y uses a word/whitespace character class and rejects two dots.
-fn label(s: &str) -> bool {
+pub(super) fn label(s: &str) -> bool {
     !s.is_empty()
         && !s.contains("..")
         && s.chars().all(|c| {
@@ -172,15 +172,17 @@ impl ProviderWebp {
     }
 }
 
-pub(super) fn validate_row(row: &ProviderRow<'_>, animated: bool) -> Result<Option<Vec<String>>> {
+pub(super) fn check_accessibility(text: Option<&str>, animated: bool) -> Result<()> {
     // AB7.A02 populates both ABK.A0C and A0V from the same column.
     let max = if animated { 250 } else { 125 };
-    if row
-        .accessibility
-        .is_some_and(|s| !(1..=max).contains(&s.encode_utf16().count()))
-    {
+    if text.is_some_and(|s| !(1..=max).contains(&s.encode_utf16().count())) {
         return Err(invalid("invalid provider accessibility label"));
     }
+    Ok(())
+}
+
+pub(super) fn validate_row(row: &ProviderRow<'_>, animated: bool) -> Result<Option<Vec<String>>> {
+    check_accessibility(row.accessibility, animated)?;
     if !label(row.file_name) {
         return Err(invalid("invalid provider file label"));
     }

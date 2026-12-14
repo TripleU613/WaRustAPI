@@ -1,3 +1,5 @@
+**Sticker provider resolution (2026-12-14, offline).** [Provider lookup and streams](docs/protocol/sticker-packs.md#provider-resolution-and-streams) join package checks, cursor queries and bounded file reads to encrypted installation. A device resolver adapter remains open.
+
 **Provider metadata insertion (2026-12-14, offline).** [Original WebP to encrypted pack](docs/protocol/sticker-packs.md#provider-metadata-insertion) derives ordered metadata, rewrites EXIF and computes three hashes. The TIFF layout is inferred pending native comparison.
 
 **Provider media decoding (2026-12-14, offline).** [Tray and WebP checks](docs/protocol/sticker-packs.md#provider-tray-and-source-media) decode supplied icons and sticker frames with sticker-archives. The host still supplies canonical bytes and any native review result.

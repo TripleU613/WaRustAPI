@@ -748,3 +748,13 @@ An ASCII space selects the provider path. [A3b.A00](apk/2.26.43.72-sticker-unins
 **Observed locally.** With identical EXIF payloads libwebpmux produced byte-identical output for static lossy, lossless with alpha and animated fixtures. Pillow recovered labels, pixels and frame times. These checks exercise the container and JSON. They do not establish which TIFF layout Android writes.
 
 **Unknown.** Exact native EXIF framing and byte parity with Android remain unverified. The reference APK's 4,508 WebP assets yielded no EXIF sample. Device provider discovery remains open.
+
+### Provider resolution and streams
+
+**Confirmed in Android 2.26.43.72.** [AB7.A02](apk/2.26.43.72-sticker-provider-fetch/previewAB7A02.txt) resolves the requested authority with flag 0x80. It checks the declared com.whatsapp.sticker.READ permission, obtains the application package versionName and queries metadata for the requested identifier. The first row supplies the header. [2LB.A13](apk/2.26.43.72-sticker-provider-fetch/preview2LBA13.txt) requires a named column and then reads its string. Optional metadata indices must be positive. [6of.A0y](apk/2.26.43.72-sticker-provider-fetch/preview6ofA0y.txt) rejects null when the version column is read.
+
+[AB7.A03](apk/2.26.43.72-sticker-provider-fetch/previewAB7A03.txt) opens the tray before [AB7.A01](apk/2.26.43.72-sticker-provider-fetch/previewAB7A01.txt) queries stickers. The two queries use nine and three columns respectively, with no selection or sort. Asset URIs append stickers_asset, identifier and filename as individual path segments. Accessibility can be at column zero. Invalid accessibility text and filenames fail before opening that file.
+
+**Inferred mapping.** ProviderInstallation::fetch accepts a host ProviderResolver with package lookup, cursor query, stream open and tray review. It processes the requested pair in cursor order. A bounded read stops one byte beyond each asset limit, including when the stream yields short reads. The importer releases the source stream before staging the next row. The caller receives a complete installation or an error before opening a write transaction. The separate install method applies the encrypted cache policy.
+
+**Unknown.** Package discovery on a real Android device, provider-specific numeric conversions and OS-specific availability failures remain unverified. Tests supply local package facts, cursors and streams.
