@@ -289,10 +289,33 @@ impl<'a> Defaults<'a> {
     /// Resolve screen size and orientation at every alias hop when provided.
     pub fn display_for_screen(
         &self,
-        mut id: u32,
+        id: u32,
         night: bool,
         screen: Option<Screen>,
     ) -> Option<DisplayValue> {
+        let record = self.display_record(id, night, screen)?;
+        let ty = record.path.last()?.id >> 16;
+        let raw = record.data;
+        let scalar = match (ty, record.kind) {
+            // AAPT expands even RGB4 and RGB8 to packed ARGB.
+            (0x7f06, 28..=31) => DisplayScalar::Color { argb: raw },
+            (0x7f07, 5) => dimension(raw)?,
+            _ => return None,
+        };
+        Some(DisplayValue {
+            path: record.path,
+            scalar,
+        })
+    }
+
+    /// Follow package-local aliases and preserve the terminal Res_value,
+    /// including unresolved framework IDs and global string pool indices.
+    pub fn display_record(
+        &self,
+        mut id: u32,
+        night: bool,
+        screen: Option<Screen>,
+    ) -> Option<DisplayRecord> {
         let mut path = Vec::new();
         // Android 2.26.43.72 resources.arsc has up to five entries per path.
         for _ in 0..8 {
@@ -322,17 +345,15 @@ impl<'a> Defaults<'a> {
                 night: override_used,
                 threshold,
             });
-            let scalar = match (ty, kind) {
-                (_, 1) => {
-                    id = raw;
-                    continue;
-                }
-                // AAPT stores expanded ARGB even for RGB4 and RGB8.
-                (6, 28..=31) => DisplayScalar::Color { argb: raw },
-                (7, 5) => dimension(raw)?,
-                _ => return None,
-            };
-            return Some(DisplayValue { path, scalar });
+            if kind == 1 && matches!(raw >> 16, 0x7f06 | 0x7f07) {
+                id = raw;
+                continue;
+            }
+            return Some(DisplayRecord {
+                path,
+                kind,
+                data: raw,
+            });
         }
         None
     }
@@ -349,6 +370,19 @@ impl<'a> Defaults<'a> {
         night: bool,
         screen: Option<Screen>,
     ) -> Option<Vec<DisplayValue>> {
+        self.collect_display(|id| self.display_for_screen(id, night, screen))
+    }
+
+    /// Inspect all selected records including non-scalar values.
+    pub fn display_records(
+        &self,
+        night: bool,
+        screen: Option<Screen>,
+    ) -> Option<Vec<DisplayRecord>> {
+        self.collect_display(|id| self.display_record(id, night, screen))
+    }
+
+    fn collect_display<T>(&self, lookup: impl Fn(u32) -> Option<T>) -> Option<Vec<T>> {
         let mut result = Vec::new();
         for ty in [6u8, 7] {
             let table = self.display.get(&(ty, false))?;
@@ -358,7 +392,7 @@ impl<'a> Defaults<'a> {
             }
             for i in 0..count {
                 let id = 0x7f00_0000 | (u32::from(ty) << 16) | i as u32;
-                if let Some(v) = self.display_for_screen(id, night, screen) {
+                if let Some(v) = lookup(id) {
                     result.push(v);
                 }
             }
@@ -541,6 +575,17 @@ pub struct DisplayValue {
     pub path: Vec<DisplayHop>,
     /// Device-independent value before any pixel conversion.
     pub scalar: DisplayScalar,
+}
+
+/// Raw terminal display value from a selected simple resource entry.
+#[derive(Debug, PartialEq, Eq, serde::Serialize)]
+pub struct DisplayRecord {
+    /// Selected configuration for every in-package hop.
+    pub path: Vec<DisplayHop>,
+    /// Android Res_value dataType.
+    pub kind: u8,
+    /// Raw 32-bit data, preserving float bits and external references.
+    pub data: u32,
 }
 
 /// One configuration choice in an alias path.
@@ -919,6 +964,15 @@ mod tests {
         let v = d.display_value(0x7f060000, true).unwrap();
         assert_eq!(v.scalar, DisplayScalar::Color { argb: 0xffabcdef });
         assert!(!v.path[0].night && v.path[1].night);
+        // Framework color references in the 2.26.43.72 API 31 table
+        // terminate local resolution and remain inspectable.
+        let mut external = colors.clone();
+        external[payload - 1] = 1;
+        external[payload..].copy_from_slice(&0x01060001u32.to_le_bytes());
+        d.display.insert((6, true), &external);
+        let raw = d.display_record(0x7f060000, true, None).unwrap();
+        assert_eq!((raw.kind, raw.data, raw.path.len()), (1, 0x01060001, 2));
+        assert!(d.display_value(0x7f060000, true).is_none());
         d.display.insert((6, true), &cycle);
         assert!(d.display_value(0x7f060000, true).is_none());
         let mut array = ty(1);

@@ -81,6 +81,15 @@ enum Cmd {
         /// Inspect default or night colors and dimensions with their alias paths.
         #[arg(long, requires = "decode_text")]
         display_values: bool,
+        /// Include terminal Android value types and raw 32-bit data.
+        #[arg(long, requires = "display_values")]
+        display_records: bool,
+        /// Requested density in dots per inch.
+        #[arg(long,requires="screen_dp",value_parser=clap::value_parser!(u16).range(1..=65533))]
+        density_dpi: Option<u16>,
+        /// Android API level for version-specific resources.
+        #[arg(long,requires="screen_dp",value_parser=clap::value_parser!(u16).range(1..))]
+        sdk: Option<u16>,
         /// Select display resources by WIDTHxHEIGHT or WIDTHxHEIGHTxSMALLEST in dp.
         #[arg(long, requires = "display_values")]
         screen_dp: Option<
@@ -475,6 +484,9 @@ fn main() -> ExitCode {
             locale,
             arrays,
             display_values,
+            display_records,
+            density_dpi,
+            sdk,
             screen_dp,
             styled_pool,
             night,
@@ -493,7 +505,12 @@ fn main() -> ExitCode {
             translation_index::Choice {
                 arrays,
                 display_values,
-                screen_dp,
+                display_records,
+                screen_dp: screen_dp.map(|mut window| {
+                    window.density_dpi = density_dpi;
+                    window.sdk = sdk;
+                    window
+                }),
                 styled_pool,
                 channel_intro,
                 form: category.as_deref(),

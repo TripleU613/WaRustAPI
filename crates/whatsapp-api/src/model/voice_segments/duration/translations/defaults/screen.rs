@@ -4,6 +4,12 @@ use super::entry;
 /// Window dimensions and smallest width, in density-independent pixels.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, serde::Serialize)]
 pub struct Screen {
+    /// Requested density in dpi. Omission excludes density-specific tables.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub density_dpi: Option<u16>,
+    /// Android API level. Omission excludes version-specific tables.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub sdk: Option<u16>,
     /// Current available width in dp.
     pub width: u16,
     /// Current available height in dp.
@@ -25,6 +31,8 @@ impl std::str::FromStr for Screen {
             return Err(ERROR);
         }
         Ok(Self {
+            density_dpi: None,
+            sdk: None,
             width,
             height,
             smallest,
@@ -35,6 +43,12 @@ impl std::str::FromStr for Screen {
 /// Nonzero minimums indicate qualifiers stored on the selected Android table.
 #[derive(Debug, Default, Clone, Copy, PartialEq, Eq, serde::Serialize)]
 pub struct Threshold {
+    /// Explicit density bucket in dpi, if present.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub density_dpi: Option<u16>,
+    /// Minimum Android API level, if present.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub sdk: Option<u16>,
     /// Minimum width in dp.
     pub width: u16,
     /// Minimum height in dp.
@@ -45,14 +59,26 @@ pub struct Threshold {
     pub orientation: Option<&'static str>,
 }
 
+#[derive(PartialEq, Eq, PartialOrd, Ord)]
+struct Rank {
+    smallest: u16,
+    size: u32,
+    oriented: bool,
+    night: bool,
+    density: (bool, u16),
+    sdk: u16,
+}
+
 impl Threshold {
     pub(super) fn read(table: &[u8]) -> Option<(Self, bool)> {
         // 2.26.43.72 ResTable_config starts after the 20-byte type header.
-        // Reject unrelated qualifiers, including SDK and density requirements.
+        // Reject unrelated qualifiers, including minor SDK versions.
         let c = table.get(20..84)?;
         if c[..4] != 64u32.to_le_bytes()
             || c[4..12] != [0; 8]
-            || c[13..29] != [0; 16]
+            || c[13] != 0
+            || c[16..24] != [0; 8]
+            || c[26..29] != [0; 3]
             || c[36..] != [0; 28]
         {
             return None;
@@ -71,6 +97,9 @@ impl Threshold {
         let dp = |i: usize| u16::from_le_bytes([c[i], c[i + 1]]);
         Some((
             Self {
+                // ResTable_config density and sdkVersion in Android 2.26.43.72.
+                density_dpi: std::num::NonZeroU16::new(dp(14)).map(u16::from),
+                sdk: std::num::NonZeroU16::new(dp(24)).map(u16::from),
                 smallest: dp(30),
                 width: dp(32),
                 height: dp(34),
@@ -80,13 +109,15 @@ impl Threshold {
         ))
     }
 
-    fn rank(self, screen: Screen, night: bool) -> Option<(u16, u32, bool, bool)> {
+    fn rank(self, screen: Screen, night: bool) -> Option<Rank> {
         let direction = if screen.width > screen.height {
             "landscape"
         } else {
             "portrait"
         };
-        if self.width > screen.width
+        if self.sdk > screen.sdk
+            || (self.density_dpi.is_some() && screen.density_dpi.is_none())
+            || self.width > screen.width
             || self.height > screen.height
             || self.smallest > screen.smallest
             || self.orientation.is_some_and(|o| o != direction)
@@ -95,12 +126,22 @@ impl Threshold {
         }
         // AOSP ResTable_config::isBetterThan: minimizing the sum of dp
         // differences for eligible candidates maximizes the sum of minima.
-        Some((
-            self.smallest,
-            u32::from(self.width) + u32::from(self.height),
-            self.orientation.is_some(),
+        // AOSP ResourceTypes.cpp isBetterThan: choose the smallest bucket
+        // at or above the target, else the largest below it. Default is mdpi.
+        let bucket = self.density_dpi.unwrap_or(160);
+        let density = if bucket >= screen.density_dpi.unwrap_or(160) {
+            (true, u16::MAX - bucket)
+        } else {
+            (false, bucket)
+        };
+        Some(Rank {
+            smallest: self.smallest,
+            size: u32::from(self.width) + u32::from(self.height),
+            oriented: self.orientation.is_some(),
             night,
-        ))
+            density,
+            sdk: self.sdk.unwrap_or(0),
+        })
     }
 }
 
@@ -126,7 +167,7 @@ pub(super) fn select<'a>(
         let Some(rank) = t.threshold.rank(screen, t.night) else {
             continue;
         };
-        if best.is_some_and(|old| old >= rank) {
+        if best.as_ref().is_some_and(|old| old >= &rank) {
             continue;
         }
         if let Some(record) = entry(t.data, id) {
@@ -141,6 +182,42 @@ pub(super) fn select<'a>(
 mod tests {
     use super::*;
     #[test]
+    fn density_edges_and_version_cutoffs() {
+        let mut s = "360x700".parse::<Screen>().unwrap();
+        let buckets = [160, 240, 320, 480].map(|d| Threshold {
+            density_dpi: Some(d),
+            ..Default::default()
+        });
+        assert!(buckets[0].rank(s, false).is_none());
+        for (target, expected) in [
+            (120, 160),
+            (160, 160),
+            (161, 240),
+            (240, 240),
+            (241, 320),
+            (320, 320),
+            (321, 480),
+            (480, 480),
+            (640, 480),
+        ] {
+            s.density_dpi = Some(target);
+            let choice = buckets.iter().max_by_key(|b| b.rank(s, false)).unwrap();
+            assert_eq!(choice.density_dpi, Some(expected));
+        }
+        let version = Threshold {
+            sdk: Some(24),
+            ..Default::default()
+        };
+        for sdk in [None, Some(23), Some(24), Some(31)] {
+            s.sdk = sdk;
+            assert_eq!(
+                version.rank(s, false) > Threshold::default().rank(s, false),
+                sdk >= Some(24)
+            );
+        }
+    }
+
+    #[test]
     fn compiled_thresholds_and_unrelated_fields() {
         // Android 2.26.43.72 0x7f07034b night-w360dp-h700dp table.
         let mut table = [0u8; 84];
@@ -154,6 +231,11 @@ mod tests {
         assert_eq!(limit.height, 700);
         assert!(limit.rank("360x700".parse().unwrap(), night).is_some());
         table[44] = 28;
+        table[34..36].copy_from_slice(&320u16.to_le_bytes());
+        let qualified = Threshold::read(&table).unwrap().0;
+        assert_eq!(qualified.sdk, Some(28));
+        assert_eq!(qualified.density_dpi, Some(320));
+        table[46] = 1;
         assert!(Threshold::read(&table).is_none());
         assert!(Threshold::read(&table[..83]).is_none());
     }

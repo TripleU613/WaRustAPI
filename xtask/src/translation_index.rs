@@ -64,6 +64,7 @@ fn selection(tag: &str) -> Result<(&str, &str, &str), String> {
 }
 
 pub struct Choice<'a> {
+    pub display_records: bool,
     pub screen_dp: Option<Screen>,
     pub display_values: bool,
     pub arrays: bool,
@@ -175,6 +176,7 @@ pub fn run(
         .filter(|_| in_pack)
         .and_then(|(l, r, s)| Translations::for_locale(l, r, s));
     let Choice {
+        display_records,
         screen_dp,
         display_values,
         arrays,
@@ -314,6 +316,13 @@ pub fn run(
         }
         let defaults = Defaults::parse(&bytes).ok_or("unsupported resources.arsc")?;
         if display_values {
+            if display_records {
+                output["display_records"] = serde_json::json!(
+                    defaults
+                        .display_records(night, screen_dp)
+                        .ok_or("invalid display resource records")?
+                );
+            }
             if let Some(window) = screen_dp {
                 output["screen_dp"] = serde_json::json!(window);
             }

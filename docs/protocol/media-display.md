@@ -1474,3 +1474,34 @@ matched its scalar. Example results for 0x7f07034b in dp follow.
 **Unknown.** Results have not been checked on a device. Density, SDK,
 screen class, layout direction and other unrelated qualifiers are excluded.
 The 128-table bound is a local parser limit.
+
+## Density and SDK selection
+
+**Confirmed, Android 2.26.43.72.** The resources.arsc type 6 and 7
+ResTable_config words at offsets 14 and 24 hold density and minimum API
+level. IDs 0x7f070503 through 0x7f070505 have 160, 240, 320 and 480 dpi
+entries without defaults. The first stores 4, 6, 7 and 7 px respectively.
+0x7f07042f changes from 0 to −8 dp at API 24. API 26 changes 0x7f0600e1
+from an RGB color to a string pool reference. API 28 overrides twelve
+floating-point entries. API 31 adds 87 color entries including framework
+references. A terminal reference outside the two local types remains raw.
+
+**Implemented offline.** Following [Android ResTable_config::isBetterThan](https://android.googlesource.com/platform/frameworks/base/+/refs/heads/main/libs/androidfw/ResourceTypes.cpp#2784),
+exclude newer SDKs and rank density after the size, orientation and night
+criteria. Prefer the smallest available density at or above the requested
+dpi, otherwise the largest available. An unqualified density compares as
+160 dpi. Higher eligible SDK breaks remaining ties. Omitting either option
+excludes that qualifier, preserving the earlier limited preview.
+
+**Observed offline.** Run
+`cargo run --locked -p xtask -- apk-translation-index <apk> --id 0x7f125c09 --locale en-US --decode-text --display-values --display-records --screen-dp 360x700 --density-dpi 320 --sdk 28 --arrays`.
+An independent table walk checked 130,704 terminal records including
+123,018 scalar results, with every selected path and array reference.
+The dpi/API pairs were 120/23, 160/24, 161/25, 240/26, 241/27, 320/28,
+321/30, 480/31 and 640/35 in both day and night mode. Without the new
+options, the previous 360x700 night output was byte-identical.
+
+**Unknown.** This follows current framework selection rules across the
+requested resource levels. Historical platform differences, XML selector
+evaluation, framework theme values, device rendering and pixel scaling
+remain outside the comparison.
