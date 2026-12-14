@@ -1,5 +1,7 @@
 **Animated WAS timing (2026-12-14, offline).** [Scalar keyframes](docs/protocol/sticker-packs.md#animated-time-remapping) support holds, linear segments, cubic easing and incoming control correction on backwards paths. Expressions and unsupported curves retain the host fallback.
 
+**Saved list binding (2026-12-14, offline).** [Initial saved rows](docs/protocol/media-display.md#saved-privacy-list-binding) include checked state, title, emoji and localized member counts. Live transitions remain unverified.
+
 **Saved privacy lists (2026-12-14, offline).** [Row updates](docs/protocol/media-display.md#saved-privacy-list-rows) replace duplicate synthetic keys and follow the APK anchor order. Bound content and checked state remain unverified.
 
 **Dynamic privacy rows (2026-12-14, offline).** [Status options](docs/protocol/media-display.md#dynamic-status-privacy-rows) reproduce fresh group layout selection, insertion order and initial localized labels from explicit configuration inputs.

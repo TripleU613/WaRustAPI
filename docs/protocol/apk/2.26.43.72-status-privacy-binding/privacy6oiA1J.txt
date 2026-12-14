@@ -1,0 +1,13 @@
+# APK-derived structural disassembly: LX/6oi;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A1J(VLL) flags=0x9 registers=4
+  # full signature: LX/6oi;->A1J(Lcom/whatsapp/ui/coreui/base/TextEmojiLabel;Ljava/lang/CharSequence;)V
+  0000..0002 op=12 const/4 v1, #0x0
+  0002..0004 op=12 const/4 v0, #0x0
+  0004..000a op=6e invoke-virtual {v2, v3, v1, v0, v0}, Lcom/whatsapp/ui/coreui/base/TextEmojiLabel;->A0N(Ljava/lang/CharSequence;Ljava/util/List;IZ)V
+  000a..000c op=0e return-void
+  # exception table: 0 try range(s)
+.end method

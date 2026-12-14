@@ -74,6 +74,7 @@ pub struct Choice<'a> {
     pub display_values: bool,
     pub arrays: bool,
     pub styled_pool: Option<u32>,
+    pub privacy_bindings: Option<&'a Path>,
     pub privacy_lists: &'a [u32],
     pub privacy_flags: Option<&'a str>,
     pub status_privacy: Option<&'a str>,
@@ -92,6 +93,29 @@ struct FormatInput {
     decimal_separator: Option<char>,
     #[serde(default)]
     english_fallback: bool,
+}
+
+#[derive(serde::Deserialize)]
+#[serde(deny_unknown_fields)]
+struct PrivacyInput {
+    state: whatsapp_api::model::status_privacy::BindingState,
+    lists: std::collections::BTreeMap<u32, whatsapp_api::model::status_privacy::SavedList>,
+    zero_digit: Option<char>,
+}
+
+impl PrivacyInput {
+    fn read(path: &Path) -> Result<Self, String> {
+        let mut bytes = Vec::new();
+        std::fs::File::open(path)
+            .map_err(|e| e.to_string())?
+            .take(1048577)
+            .read_to_end(&mut bytes)
+            .map_err(|e| e.to_string())?;
+        if bytes.len() > 1048576 {
+            return Err("privacy JSON exceeds 1 MiB".into());
+        }
+        serde_json::from_slice(&bytes).map_err(|_| "invalid privacy JSON".into())
+    }
 }
 
 fn formatted(
@@ -196,6 +220,7 @@ pub fn run(
         styled_pool,
         privacy_flags,
         privacy_lists,
+        privacy_bindings,
         status_privacy,
         channel_intro,
         form,
@@ -432,6 +457,43 @@ pub fn run(
                     files.push(path);
                 }
                 output["privacy_rows"] = serde_json::json!({"rows":rows,"files":files});
+                if let Some(path) = privacy_bindings {
+                    let data = PrivacyInput::read(path)?;
+                    let symbols = Symbols {
+                        zero: data.zero_digit.unwrap_or('0'),
+                        ..Default::default()
+                    };
+                    let quantity = |key, n| {
+                        let q = plural::integer(locale.0, locale.1, n)?;
+                        let template = list_locale
+                            .as_ref()
+                            .zip(list_pack.as_ref())
+                            .and_then(|(s, p)| s.quantity(p, key, q))
+                            .or_else(|| {
+                                defaults
+                                    .configured(locale, night, key, Some(q))
+                                    .map(|c| c.text)
+                            })?;
+                        whatsapp_api::model::voice_segments::duration::translations::format::render(
+                            &template,
+                            &[Argument::Integer(n.into())],
+                            symbols,
+                        )
+                    };
+                    let mut bindings = Vec::new();
+                    for id in &handles {
+                        let binding = if let Some(id) = id {
+                            let list = data.lists.get(id).ok_or("missing privacy list handle")?;
+                            Some(list.bind(&data.state, &flags, lookup, quantity).map_err(
+                                |key| format!("cannot bind privacy resource {key:#010x}"),
+                            )?)
+                        } else {
+                            None
+                        };
+                        bindings.push(binding);
+                    }
+                    output["privacy_rows"]["bindings"] = serde_json::json!(bindings);
+                }
                 if !privacy_lists.is_empty() {
                     output["privacy_rows"]["handles"] = serde_json::json!(handles);
                 }

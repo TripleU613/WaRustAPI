@@ -1,0 +1,93 @@
+{
+  "privacy1XlA0x": {
+    "class": "LX/1Xl;",
+    "file": "privacy1XlA0x.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0x",
+    "method_shorty": "LLLL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/status_privacy.rs"
+    ]
+  },
+  "privacy1XlA1Y": {
+    "class": "LX/1Xl;",
+    "file": "privacy1XlA1Y.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A1Y",
+    "method_shorty": "ZLLI",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/status_privacy.rs"
+    ]
+  },
+  "privacy6oeA1Z": {
+    "class": "LX/6oe;",
+    "file": "privacy6oeA1Z.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A1Z",
+    "method_shorty": "ZL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/status_privacy.rs"
+    ]
+  },
+  "privacy6oiA1J": {
+    "class": "LX/6oi;",
+    "file": "privacy6oiA1J.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A1J",
+    "method_shorty": "VLL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/status_privacy.rs"
+    ]
+  },
+  "privacy82MA00": {
+    "class": "LX/82M;",
+    "file": "privacy82MA00.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A00",
+    "method_shorty": "LI",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/status_privacy.rs"
+    ]
+  },
+  "privacy88FA01": {
+    "class": "LX/88F;",
+    "file": "privacy88FA01.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A01",
+    "method_shorty": "LLL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/status_privacy.rs"
+    ]
+  },
+  "privacy8ZaA05": {
+    "class": "LX/8Za;",
+    "file": "privacy8ZaA05.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A05",
+    "method_shorty": "VLLLLL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/status_privacy.rs"
+    ]
+  }
+}

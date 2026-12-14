@@ -113,6 +113,9 @@ struct TranslationArgs {
     /// Synthetic saved-list handles in callback order, e.g. 1,2,1.
     #[arg(long, requires = "privacy_flags", value_delimiter = ',')]
     privacy_lists: Vec<u32>,
+    /// JSON with state and synthetic list fields keyed by handle.
+    #[arg(long, requires = "privacy_lists")]
+    privacy_bindings: Option<PathBuf>,
     /// Include night-mode resources in compiled selection.
     #[arg(long, requires = "locale")]
     night: bool,
@@ -527,6 +530,7 @@ fn main() -> ExitCode {
                 status_privacy,
                 privacy_flags,
                 privacy_lists,
+                privacy_bindings,
                 category,
                 count,
                 decimal,
@@ -558,6 +562,7 @@ fn main() -> ExitCode {
                     status_privacy: status_privacy.as_deref(),
                     privacy_flags: privacy_flags.as_deref(),
                     privacy_lists: &privacy_lists,
+                    privacy_bindings: privacy_bindings.as_deref(),
                     form: category.as_deref(),
                     count,
                     decimal: decimal.as_deref(),

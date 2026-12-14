@@ -1,0 +1,13 @@
+# APK-derived structural disassembly: LX/6oe;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A1Z(ZL) flags=0x9 registers=2
+  # full signature: LX/6oe;->A1Z(Ljava/lang/Object;)Z
+  0000..0004 op=1a const-string v0, "close_friends"
+  0004..000a op=71 invoke-static {v1, v0}, LX/00l;->areEqual(Ljava/lang/Object;Ljava/lang/Object;)Z
+  000a..000c op=0a move-result v0
+  000c..000e op=0f return v0
+  # exception table: 0 try range(s)
+.end method

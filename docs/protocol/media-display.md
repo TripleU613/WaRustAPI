@@ -1713,3 +1713,38 @@ example. The preview showed 2 then 1 before jk8.xml. With flags
 `A0D,6c7d,3685,5c75=4,7f88` they preceded jk1.xml. With `none` both
 were appended. **Unknown** callback timing, live selection and submission.
 The preview omits bound list names, counts and checked states.
+
+### Saved privacy list binding
+
+**Confirmed, Android 2.26.43.72.** The [A0G callback](apk/2.26.43.72-status-privacy-saved/privacy8ZaA0G.txt)
+compares A09.isChecked() to the true returned by LX/1Xl.A1Y. At 0084–00a4
+a false LX/8DN.A08 or a checked A09 clears v7. Otherwise 015c–0172
+preserves true when A0B is true or LX/8Za.A00 equals four. The branch
+at 016e targets 00a2, which clears v7. The alternate SelectionCheckView
+receives v7 with animation disabled, and the radio branch calls setChecked.
+The activity mode input is independent of the 5c75 configuration predicate.
+
+[Retained binding methods](apk/2.26.43.72-status-privacy-binding/targets.json)
+show LX/8Za.A05 assigning the title (2e33) via LX/88F.A01. LX/6oe.A1Z
+compares A02 to close_friends. That key with A06 false selects 0x7f1246da,
+otherwise A04 supplies the title. A01 fills the emoji label and accessibility
+description (2e2d). LX/82M.A00 uses the size of LX/8DN.A01() for 2e2c.
+Zero returns 0x7f124735 immediately. Positive sizes select plural 0x7f1002d5.
+A0C adds a spaced bullet and 0x7f1257b9 via LX/1Xl.A0x.
+
+**Observed offline.** With dynamic privacy flags add
+`--privacy-lists 1 --privacy-bindings sample.json`. Use synthetic data.
+The JSON is limited to 1 MiB. Each handle needs a final snapshot.
+Optional top-level zero_digit defaults to ASCII 0.
+
+```json
+{"state":{"mode":4,"other_checked":false,"suffix":true},
+ "lists":{"1":{"title":"Sample","emoji":"🌿","close_friends":false,
+ "use_stored_title":false,"selected":true,"members":2}}}
+```
+
+The CLI returned 2 people • Edit in en-US and localized zero, one and
+two for es-ES and de-DE. Tests cover 128 input combinations.
+**Inferred** stable flags and final field values per handle. **Unknown**
+live state transitions, platform emoji rendering and submission. The
+preview binds initial values only and leaves built-in rows unbound.

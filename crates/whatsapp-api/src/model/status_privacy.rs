@@ -349,3 +349,150 @@ mod row_tests {
         assert!("unknown".parse::<Flag>().is_err());
     }
 }
+
+/// Synthetic list fields read by Android 2.26.43.72 LX/8Za.A0G and A05.
+#[derive(Debug, serde::Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct SavedList {
+    /// LX/8DN.A04, the stored title.
+    pub title: String,
+    /// LX/8DN.A01, the emoji label and its accessibility description.
+    pub emoji: String,
+    /// Whether LX/8DN.A02 equals close_friends.
+    pub close_friends: bool,
+    /// LX/8DN.A06, which bypasses the default title.
+    pub use_stored_title: bool,
+    /// LX/8DN.A08 before the screen's selection checks.
+    pub selected: bool,
+    /// Size of LX/8DN.A01() in the Java signed integer range.
+    pub members: u32,
+}
+
+/// Snapshot at the point the row is bound.
+#[derive(Debug, serde::Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct BindingState {
+    /// LX/8Za.A00, separate from the configuration predicate 5c75.
+    pub mode: i32,
+    /// LX/8Za.A09.isChecked(), false for an absent control.
+    pub other_checked: bool,
+    /// LX/82M.A0C, controls the nonempty count suffix.
+    pub suffix: bool,
+}
+
+/// Initial values supplied to the saved list controls.
+#[derive(Debug, PartialEq, Eq, serde::Serialize)]
+pub struct Binding {
+    /// Checked state of the radio button or selection check view.
+    pub checked: bool,
+    /// Display name.
+    pub title: String,
+    /// Emoji text also used as the content description.
+    pub emoji: String,
+    /// Localized count or empty prompt.
+    pub detail: String,
+}
+
+impl SavedList {
+    /// Bind one row. The quantity callback returns a formatted plural.
+    /// Errors identify the unavailable resource, including invalid count inputs.
+    pub fn bind(
+        &self,
+        state: &BindingState,
+        flags: &[Flag],
+        mut get: impl FnMut(u32) -> Option<String>,
+        mut quantity: impl FnMut(u32, i32) -> Option<String>,
+    ) -> Result<Binding, u32> {
+        // LX/8Za.A0G 0084..00a4,015c..0174 and LX/1Xl.A1Y (returns true).
+        let checked = self.selected
+            && !state.other_checked
+            && (flags.contains(&Flag::AlternateSingle) || state.mode == 4);
+        // LX/8Za.A05 delegates title selection to LX/88F.A01 and LX/6oe.A1Z.
+        let title = if self.close_friends && !self.use_stored_title {
+            get(0x7f1246da).ok_or(0x7f1246da_u32)?
+        } else {
+            self.title.clone()
+        };
+        // LX/82M.A00 returns early for zero. LX/1Xl.A0x appends separator then suffix.
+        let detail = if self.members == 0 {
+            get(0x7f124735).ok_or(0x7f124735_u32)?
+        } else {
+            let id = 0x7f1002d5;
+            let n = i32::try_from(self.members).map_err(|_| id)?;
+            let mut text = quantity(id, n).ok_or(id)?;
+            if state.suffix {
+                text.push_str(" • ");
+                text.push_str(&get(0x7f1257b9).ok_or(0x7f1257b9_u32)?);
+            }
+            text
+        };
+        Ok(Binding {
+            checked,
+            title,
+            emoji: self.emoji.clone(),
+            detail,
+        })
+    }
+}
+
+#[cfg(test)]
+mod binding_tests {
+    use super::*;
+    #[test]
+    fn saved_selection_and_labels() {
+        for mask in 0..128 {
+            let bit = |n: i32| mask & n != 0;
+            let state = BindingState {
+                mode: if bit(1) { 4 } else { 3 },
+                other_checked: bit(2),
+                suffix: bit(4),
+            };
+            let mut list = SavedList {
+                title: "Friends".into(),
+                emoji: "🫶".into(),
+                close_friends: bit(8),
+                use_stored_title: bit(16),
+                selected: bit(32),
+                members: 2,
+            };
+            let flags = if bit(64) {
+                &[Flag::AlternateSingle][..]
+            } else {
+                &[]
+            };
+            let get = |key| {
+                Some(
+                    match key {
+                        0x7f1246da => "default",
+                        0x7f124735 => "empty",
+                        0x7f1257b9 => "extra",
+                        _ => panic!(),
+                    }
+                    .to_owned(),
+                )
+            };
+            let b = list
+                .bind(&state, flags, get, |key, n| {
+                    assert_eq!((key, n), (0x7f1002d5, 2));
+                    Some("two".into())
+                })
+                .unwrap();
+            assert_eq!(b.checked, matches!(mask & 99, 33 | 96 | 97));
+            assert_eq!(b.title, if mask & 24 == 8 { "default" } else { "Friends" });
+            assert_eq!(b.detail, if bit(4) { "two • extra" } else { "two" });
+            assert_eq!(b.emoji, "🫶");
+            list.members = 0;
+            assert_eq!(
+                list.bind(&state, flags, get, |_, _| panic!())
+                    .unwrap()
+                    .detail,
+                "empty"
+            );
+            list.members = u32::MAX;
+            assert_eq!(
+                list.bind(&state, flags, get, |_, _| panic!()),
+                Err(0x7f1002d5)
+            );
+        }
+    }
+}

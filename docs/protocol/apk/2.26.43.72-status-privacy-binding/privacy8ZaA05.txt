@@ -1,0 +1,80 @@
+# APK-derived structural disassembly: LX/8Za;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A05(VLLLLL) flags=0x19 registers=18
+  # full signature: LX/8Za;->A05(Landroid/view/View;LX/8DN;LX/7wr;LX/8Za;Ljava/lang/String;)V
+  0000..0006 op=14 const v0, #0x7f0b2e33
+  0006..000c op=71 invoke-static {v13, v0}, LX/2LA;->A0A(Landroid/view/View;I)Landroid/widget/TextView;
+  000c..000e op=0c move-result-object v1
+  000e..0010 op=07 move-object v6, v14
+  0010..0014 op=38 if-eqz v1, +0xd
+  0014..001a op=71 invoke-static {v1}, LX/2L8;->A05(Landroid/view/View;)Landroid/content/Context;
+  001a..001c op=0c move-result-object v0
+  001c..0022 op=71 invoke-static {v0, v14}, LX/88F;->A01(Landroid/content/Context;LX/8DN;)Ljava/lang/String;
+  0022..0024 op=0c move-result-object v0
+  0024..002a op=6e invoke-virtual {v1, v0}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+  002a..0030 op=14 const v0, #0x7f0b2e2d
+  0030..0036 op=71 invoke-static {v13, v0}, LX/6of;->A0t(Landroid/view/View;I)Lcom/whatsapp/ui/coreui/base/TextEmojiLabel;
+  0036..0038 op=0c move-result-object v1
+  0038..003c op=38 if-eqz v1, +0xa
+  003c..0040 op=54 iget-object v0, v14, LX/8DN;->A01:Ljava/lang/String;
+  0040..0046 op=6e invoke-virtual {v1, v0}, Landroid/view/View;->setContentDescription(Ljava/lang/CharSequence;)V
+  0046..004c op=71 invoke-static {v1, v0}, LX/6oi;->A1J(Lcom/whatsapp/ui/coreui/base/TextEmojiLabel;Ljava/lang/CharSequence;)V
+  004c..0052 op=14 const v0, #0x7f0b2e2c
+  0052..0058 op=71 invoke-static {v13, v0}, LX/2LA;->A0A(Landroid/view/View;I)Landroid/widget/TextView;
+  0058..005a op=0c move-result-object v0
+  005a..005e op=38 if-eqz v0, +0x7
+  005e..0062 op=08 move-object/from16 v1, v17
+  0062..0068 op=6e invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+  0068..006e op=14 const v0, #0x7f0b2e29
+  006e..0074 op=6e invoke-virtual {v13, v0}, Landroid/view/View;->findViewById(I)Landroid/view/View;
+  0074..0076 op=0c move-result-object v2
+  0076..0078 op=07 move-object v5, v15
+  0078..007c op=38 if-eqz v2, +0xf
+  007c..0080 op=13 const/16 v0, #0x1e
+  0080..0084 op=22 new-instance v1, LX/7ZD;
+  0084..008a op=70 invoke-direct {v1, v15, v14, v0}, LX/7ZD;-><init>(Ljava/lang/Object;Ljava/lang/Object;I)V
+  008a..0090 op=14 const v0, #0x72d41eee
+  0090..0096 op=71 invoke-static {v2, v1, v0}, Lcom/whatsapp/infra/logging/UXLog;->setOnClickListener(Ljava/lang/Object;Landroid/view/View$OnClickListener;I)V
+  0096..009a op=08 move-object/from16 v3, v16
+  009a..00a0 op=71 invoke-static {v3}, LX/8Za;->A00(LX/8Za;)LX/08Y;
+  00a0..00a2 op=0c move-result-object v1
+  00a2..00a8 op=14 const v0, #0x8ca4
+  00a8..00ae op=6e invoke-virtual {v1, v0}, LX/00E;->A14(I)Z
+  00ae..00b0 op=0a move-result v2
+  00b0..00b4 op=54 iget-object v1, v3, LX/8Za;->A0R:Ljava/util/Map;
+  00b4..00b8 op=54 iget-object v0, v14, LX/8DN;->A02:Ljava/lang/String;
+  00b8..00be op=71 invoke-static {v0, v1}, LX/88G;->A02(Ljava/lang/String;Ljava/util/Map;)Z
+  00be..00c0 op=0a move-result v1
+  00c0..00c4 op=13 const/16 v0, #0x1b
+  00c4..00ca op=71 invoke-static {v14, v15, v0}, LX/8cb;->A00(Ljava/lang/Object;Ljava/lang/Object;I)LX/8cb;
+  00ca..00cc op=0c move-result-object v0
+  00cc..00d2 op=71 invoke-static {v13, v14, v0, v2, v1}, LX/88G;->A00(Landroid/view/View;LX/8DN;Lkotlin/jvm/functions/Function0;ZZ)V
+  00d2..00d8 op=71 invoke-static {v3}, LX/8Za;->A0B(LX/8Za;)Z
+  00d8..00da op=0a move-result v0
+  00da..00de op=38 if-eqz v0, +0x17
+  00de..00e4 op=14 const v0, #0x7f0b2e2a
+  00e4..00ea op=6e invoke-virtual {v13, v0}, Landroid/view/View;->findViewById(I)Landroid/view/View;
+  00ea..00ec op=0c move-result-object v4
+  00ec..00f0 op=13 const/16 v7, #0x9
+  00f0..00f4 op=22 new-instance v2, LX/8Du;
+  00f4..00fa op=76 invoke-direct/range {v2..v7}, LX/8Du;-><init>(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;I)V
+  00fa..0100 op=14 const v0, #0x64f96b5d
+  0100..0106 op=71 invoke-static {v13, v2, v0}, Lcom/whatsapp/infra/logging/UXLog;->setOnClickListener(Ljava/lang/Object;Landroid/view/View$OnClickListener;I)V
+  0106..0108 op=0e return-void
+  0108..010e op=14 const v0, #0x7f0b2e31
+  010e..0114 op=6e invoke-virtual {v13, v0}, Landroid/view/View;->findViewById(I)Landroid/view/View;
+  0114..0116 op=0c move-result-object v9
+  0116..011a op=13 const/16 v12, #0xa
+  011a..011e op=22 new-instance v2, LX/8Du;
+  011e..0120 op=07 move-object v7, v2
+  0120..0122 op=07 move-object v8, v3
+  0122..0124 op=07 move-object v10, v14
+  0124..0126 op=07 move-object v11, v15
+  0126..012c op=76 invoke-direct/range {v7..v12}, LX/8Du;-><init>(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;I)V
+  012c..0132 op=14 const v0, #0xd7906fcb
+  0132..0134 op=28 goto -0x19
+  # exception table: 0 try range(s)
+.end method
