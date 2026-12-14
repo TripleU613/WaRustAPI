@@ -1,5 +1,5 @@
 //! Android 2.26.43.72 VoipActivityV2 picture-in-picture callback sequences.
-use super::{aspect, pip};
+use super::{aspect, grid, pip};
 use serde::{Deserialize, Serialize};
 
 /// Activity state and ordered events. Nested mode and active fields are overridden.
@@ -18,6 +18,8 @@ pub struct Trace {
 #[derive(Debug, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum Event {
+    /// Direct A1t invocation.
+    Grid(grid::Grid),
     /// User leaves the activity.
     Leave(pip::Leave),
     /// System reports a mode change.
@@ -48,6 +50,8 @@ pub struct Change {
     pub running: bool,
     /// Video enabled at the final lookup.
     pub final_video: bool,
+    /// Optional snapshot for the A1t invocation.
+    pub grid: Option<grid::Grid>,
 }
 
 /// Callback-specific outputs.
@@ -63,12 +67,17 @@ pub struct Effects {
     pub rotation_call: Option<&'static str>,
     /// Whether A1t runs.
     pub relayout: bool,
+    /// Layout when the callback has an A1t snapshot.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub placement: Option<grid::Placement>,
 }
 
 /// Result for each event.
 #[derive(Debug, Serialize)]
 #[serde(rename_all = "snake_case")]
 pub enum Outcome {
+    /// Direct layout result.
+    Grid(grid::Placement),
     /// Request result.
     Leave(pip::Minimize),
     /// Mode callback effects.
@@ -96,10 +105,12 @@ impl Trace {
             mut active,
             transitions,
         } = self;
+        let mut previous = None;
         transitions
             .into_iter()
             .map(|event| {
                 let outcome = match event {
+                    Event::Grid(g) => Outcome::Grid(g.apply(active, &mut previous)),
                     Event::Leave(mut leave) => {
                         leave.mode = mode;
                         let result = leave.project();
@@ -140,6 +151,10 @@ impl Trace {
                             service_code: c.service.then_some(if active { 7 } else { 29 }),
                             rotation_call,
                             relayout: c.final_video,
+                            placement: c
+                                .grid
+                                .filter(|_| c.final_video)
+                                .map(|g| g.apply(active, &mut previous)),
                         })
                     }
                 };
@@ -170,6 +185,7 @@ mod tests {
                 display: Some(0),
                 running: false,
                 final_video: false,
+                grid: None,
             }));
             transitions.push(Event::Aspect(aspect::Input {
                 aspect: [3, 4],

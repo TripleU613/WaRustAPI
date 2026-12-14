@@ -1,0 +1,20 @@
+# APK-derived structural disassembly: LX/DmR;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A0z(VII) flags=0x1 registers=5
+  # full signature: LX/DmR;->A0z(II)V
+  0000..0002 op=12 const/4 v0, #0x0
+  0002..0006 op=22 new-instance v1, Landroid/graphics/Rect;
+  0006..000c op=70 invoke-direct {v1, v0, v3, v0, v4}, Landroid/graphics/Rect;-><init>(IIII)V
+  000c..0010 op=54 iget-object v0, v2, LX/DmR;->A02:Landroid/graphics/Rect;
+  0010..0016 op=71 invoke-static {v0, v1}, LX/09W;->A00(Ljava/lang/Object;Ljava/lang/Object;)Z
+  0016..0018 op=0a move-result v0
+  0018..001c op=39 if-nez v0, +0x9
+  001c..0020 op=5b iput-object v1, v2, LX/DmR;->A02:Landroid/graphics/Rect;
+  0020..0024 op=54 iget-object v0, v2, LX/DmR;->A1L:LX/2PY;
+  0024..002a op=6e invoke-virtual {v0, v1}, LX/07e;->A0D(Ljava/lang/Object;)V
+  002a..002c op=0e return-void
+  # exception table: 0 try range(s)
+.end method

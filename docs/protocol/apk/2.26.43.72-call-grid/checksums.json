@@ -1,0 +1,42 @@
+{
+  "gridA00.txt": {
+    "bytes": 1853,
+    "sha256": "fa67192a59af3b8dd58afba4f3f65811c5063b63b187385401ff1dcc556033d0"
+  },
+  "gridA0O.txt": {
+    "bytes": 884,
+    "sha256": "2fa733d585017900c80601bb0c2f1acef346e69c620857e8b7788bb5e2561f6e"
+  },
+  "gridA0z.txt": {
+    "bytes": 1092,
+    "sha256": "a2011776386e26a996183d0d7d4c0a536f64a04e9d4ba0864037b3f24666c8a0"
+  },
+  "gridA11.txt": {
+    "bytes": 1028,
+    "sha256": "d521818268fff7478322e61cbcc81df6d74a5c033b85b1480b63295fb0d0301b"
+  },
+  "gridA1I.txt": {
+    "bytes": 551,
+    "sha256": "4d639d8c3303c0e85a6678b50efd7194ca3bd674a30953537196c3cfb0dd4a5d"
+  },
+  "gridA1t.txt": {
+    "bytes": 5463,
+    "sha256": "0d9ccf4930d32b9448d91fadd5ddf14ec3b562f920858293dcf40d2281e34fb9"
+  },
+  "inventory.json": {
+    "bytes": 2741,
+    "sha256": "362fcbfe5a062331bf8c4ee4c0eb6b616ee57b7a34d020c1a8b631aa9740a13a"
+  },
+  "manifest.json": {
+    "bytes": 1000,
+    "sha256": "af9eafff8b7060c2d4513d4adb98ec0d35c98c8b86dcf2b4ab47a31ae8fd25ef"
+  },
+  "targets.json": {
+    "bytes": 2139,
+    "sha256": "95151d7d8c03922babbd569975f1e34fdeed1907b92ee0343f214012cd28f6d9"
+  },
+  "tokens.json": {
+    "bytes": 23020,
+    "sha256": "eb23b56ce46354e68e6c09f38d69e568e8c3a7c012bc02450e15454531cb002a"
+  }
+}

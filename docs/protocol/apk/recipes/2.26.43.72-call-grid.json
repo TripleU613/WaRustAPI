@@ -1,0 +1,56 @@
+{
+  "apk_sha256": "887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e",
+  "include_exception_tables": true,
+  "include_register_flow": true,
+  "include_method_signatures": true,
+  "targets": {
+    "gridA1t": {
+      "class": "Lcom/whatsapp/calling/ui/VoipActivityV2;",
+      "method": "A1t",
+      "method_shorty": "VL",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_orientation/grid.rs"
+      ]
+    },
+    "gridA11": {
+      "class": "Lcom/whatsapp/calling/ui/VoipActivityV2;",
+      "method": "A11",
+      "method_shorty": "V",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_orientation/grid.rs"
+      ]
+    },
+    "gridA1I": {
+      "class": "LX/2LD;",
+      "method": "A1I",
+      "method_shorty": "ZI",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_orientation/grid.rs"
+      ]
+    },
+    "gridA00": {
+      "class": "LX/ExU;",
+      "method": "A00",
+      "method_shorty": "IL",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_orientation/grid.rs"
+      ]
+    },
+    "gridA0O": {
+      "class": "LX/0Nv;",
+      "method": "A0O",
+      "method_shorty": "ZL",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_orientation/grid.rs"
+      ]
+    },
+    "gridA0z": {
+      "class": "LX/DmR;",
+      "method": "A0z",
+      "method_shorty": "VII",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_orientation/grid.rs"
+      ]
+    }
+  }
+}

@@ -1,5 +1,7 @@
 **Animated WAS timing (2026-12-14, offline).** [Scalar keyframes](docs/protocol/sticker-packs.md#animated-time-remapping) support holds, linear segments, cubic easing and incoming control correction on backwards paths. Expressions and unsupported curves retain the host fallback.
 
+**Call grid (offline).** [Layout placement](docs/protocol/call-log.md#call-grid-placement) tracks participant counts, insets and repeated rectangles across PiP changes. Hardware unverified.
+
 **Call PiP transitions (offline).** [Callback sequences](docs/protocol/call-log.md#picture-in-picture-transitions) connect entry requests, mode changes and ratio delivery. Device timing unverified.
 
 **Call aspect ratio (offline).** [PiP sizing](docs/protocol/call-log.md#picture-in-picture-aspect-ratio) models preview selection, rotation, bounds and submission. Hardware unverified.

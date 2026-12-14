@@ -4,6 +4,8 @@
 pub mod aspect;
 /// Call screen Back dispatch.
 pub mod back;
+/// Call grid placement and inset updates.
+pub mod grid;
 /// Picture-in-picture callback sequences.
 pub mod mode;
 /// Picture-in-picture layout callbacks.

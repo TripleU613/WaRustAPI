@@ -1,0 +1,80 @@
+{
+  "gridA00": {
+    "class": "LX/ExU;",
+    "file": "gridA00.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A00",
+    "method_shorty": "IL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/grid.rs"
+    ]
+  },
+  "gridA0O": {
+    "class": "LX/0Nv;",
+    "file": "gridA0O.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0O",
+    "method_shorty": "ZL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/grid.rs"
+    ]
+  },
+  "gridA0z": {
+    "class": "LX/DmR;",
+    "file": "gridA0z.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0z",
+    "method_shorty": "VII",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/grid.rs"
+    ]
+  },
+  "gridA11": {
+    "class": "Lcom/whatsapp/calling/ui/VoipActivityV2;",
+    "file": "gridA11.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A11",
+    "method_shorty": "V",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/grid.rs"
+    ]
+  },
+  "gridA1I": {
+    "class": "LX/2LD;",
+    "file": "gridA1I.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A1I",
+    "method_shorty": "ZI",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/grid.rs"
+    ]
+  },
+  "gridA1t": {
+    "class": "Lcom/whatsapp/calling/ui/VoipActivityV2;",
+    "file": "gridA1t.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A1t",
+    "method_shorty": "VL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/grid.rs"
+    ]
+  }
+}

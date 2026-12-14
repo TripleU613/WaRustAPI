@@ -2555,3 +2555,22 @@ for mode 1, A05 and no relayout.
 **Unknown** on device. This projects selected effects and stops on builder
 assertion without returning partial results. It omits control animations,
 service execution, A1u side effects and A1t layout internals.
+
+## Call grid placement
+
+**Confirmed** in [Android 2.26.43.72](apk/2.26.43.72-call-grid/).
+VoipActivityV2.A1t requires grid, model and call. Supply a grid snapshot
+only when all three are present. It removes rule 3 and clears insets in
+PiP or when A0s is false and video has at most two state-1 participants
+(ExU.A00). Otherwise bottom uses A02 if A0r, zero if A0s, else A01.
+0Nv.A0O accepts flag 0x6257 or DC4.A06. With either flag the top uses
+A15 except for lightweight audio or audio group calls without a group JID.
+The fallback restores rule 3 targeting 0x7f0b09cc and uses the supplied
+pixel dimension for 0x7f070f22. DmR.A0z publishes only changed rectangles.
+A11 still updates A0P from visibility zero (2LD.A1I).
+
+Use the orientation command with
+`{"mode":2,"active":false,"transitions":[{"grid":{"video":true,"states":[1,1,2]}},{"grid":{"video":true,"states":[1,1,1],"dimension":12}}]}`.
+The second top inset is 12. A change event also accepts grid for final_video
+relayout. **Unknown** on hardware. The first rectangle assumes an empty
+cache. Resource resolution and DmR.A0B rendering remain outside this model.
