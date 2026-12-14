@@ -2749,6 +2749,41 @@
       "description": "Construct US English ReminderAmount from profile scale and symbol with supplied message units and divisor."
     },
     {
+      "symbol": "whatsapp_api::model::call_log::ReminderRange",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Original UTF-16 start, exclusive end and marker width per side."
+    },
+    {
+      "symbol": "whatsapp_api::model::call_log::ReminderRemoval",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Batch or Sequential marker removal."
+    },
+    {
+      "symbol": "whatsapp_api::model::call_log::ReminderMarkup",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Ordered ranges and removal choice for ordinary reminders."
+    },
+    {
+      "symbol": "whatsapp_api::model::call_log::ReminderMarkup::strip",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Remove available marker sides. Invalid offsets return None."
+    },
+    {
+      "symbol": "whatsapp_api::model::call_log::ReminderMarkup::formatter",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Apply stripping at Ordinary and forward other steps."
+    },
+    {
       "symbol": "whatsapp_api::model::call_log::ReminderAmount",
       "x-cli": null,
       "x-transport": ["library"],

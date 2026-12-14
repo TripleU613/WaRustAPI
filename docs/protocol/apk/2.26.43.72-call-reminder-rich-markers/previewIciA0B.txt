@@ -1,0 +1,28 @@
+# APK-derived structural disassembly: LX/Ici;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A0B(LLIZ) flags=0x1 registers=7
+  # full signature: LX/Ici;->A0B(Ljava/lang/CharSequence;IZ)Ljava/lang/CharSequence;
+  0000..0004 op=39 if-nez v4, +0x4
+  0004..0006 op=12 const/4 v4, #0x0
+  0006..0008 op=11 return-object v4
+  0008..000c op=54 iget-object v1, v3, LX/Ici;->A01:LX/00S;
+  000c..0010 op=54 iget-object v0, v3, LX/Ici;->A02:LX/0B8;
+  0010..0016 op=71 invoke-static {v1, v0}, LX/Ici;->A00(LX/00S;LX/0B8;)I
+  0016..0018 op=0a move-result v2
+  0018..001a op=12 const/4 v1, #0x0
+  001a..001c op=12 const/4 v0, #0x0
+  001c..0022 op=6e invoke-virtual {v3, v0, v4, v2, v1}, LX/Ici;->A0C(LX/Ich;Ljava/lang/CharSequence;IZ)Ljava/util/List;
+  0022..0024 op=0c move-result-object v1
+  0024..002a op=72 invoke-interface {v1}, Ljava/util/List;->isEmpty()Z
+  002a..002c op=0a move-result v0
+  002c..0030 op=39 if-nez v0, -0x13
+  0030..0036 op=71 invoke-static {v4}, Landroid/text/SpannableStringBuilder;->valueOf(Ljava/lang/CharSequence;)Landroid/text/SpannableStringBuilder;
+  0036..0038 op=0c move-result-object v4
+  0038..003c op=54 iget-object v0, v3, LX/Ici;->A05:LX/Icg;
+  003c..0042 op=6e invoke-virtual {v0, v4, v1, v5, v6}, LX/Icg;->A05(Landroid/text/Editable;Ljava/util/List;IZ)V
+  0042..0044 op=11 return-object v4
+  # exception table: 0 try range(s)
+.end method

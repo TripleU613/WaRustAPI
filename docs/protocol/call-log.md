@@ -2157,3 +2157,25 @@ None instead of raising the Java exception. Rust accepts integer metadata
 or integer strings within i32 range and display exponents from 0 through 255.
 **Unknown.** Runtime asset availability, invalid JSON coercions outside that
 subset, non-ASCII calling digits and handset display remain unverified.
+
+
+### Reminder rich text
+
+**Confirmed in Android 2.26.43.72.** [Ici.A0A](apk/2.26.43.72-call-reminder-text/normal.txt)
+passes false to [Ici.A0B](apk/2.26.43.72-call-reminder-rich-markers/previewIciA0B.txt).
+An empty [Ici.A0C](apk/2.26.43.72-call-reminder-rich-parser/previewIciA0C.txt)
+result leaves text alone. Otherwise the same false argument selects offset 004a in
+[Icg.A05](apk/2.26.43.72-call-reminder-rich-markers/previewIcgA05.txt).
+When Icg.A01 resolves true, 0076–0120 marks both sides of each JzD in a boolean
+array before copying surviving UTF-16 units. Each side must fit independently.
+Shared positions disappear once. The alternate branch at 022e calls
+[K00.A00](apk/2.26.43.72-call-reminder-rich-markers/previewK00A00.txt)
+in list order. It reads the end again after opening removal because
+[K00.A02](apk/2.26.43.72-call-reminder-rich-markers/previewK00A02.txt)
+subtracts width from every endpoint strictly past the deletion origin.
+
+**Inferred.** For plain previews the surviving units suffice. Wrap the mention
+formatter with ReminderMarkup::formatter and supply ordered content ranges
+and the runtime choice. Rust rejects invalid bounds and arithmetic underflow.
+**Unknown.** Automatic range discovery, runtime flag selection, Android span
+display, special incoming formatting and handset parity remain open.

@@ -27,6 +27,8 @@ pub use message_attachments::{ReminderFile, ReminderMedia, ReminderPin};
 #[cfg(test)]
 mod message_attachment_tests;
 mod message_mentions;
+mod message_rich;
+pub use message_rich::{ReminderMarkup, ReminderRange, ReminderRemoval};
 #[cfg(test)]
 mod message_renderer_tests;
 pub use message_mentions::{
