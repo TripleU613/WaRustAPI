@@ -356,6 +356,38 @@ mod tests {
         zip.finish().unwrap().into_inner()
     }
     #[test]
+    fn install_preserves_duplicate_slots_and_rejects_missing_preview_media() {
+        use crate::store::sticker_pack::{InstalledSticker, PackInstallation};
+        let mut p = pack(&["a.webp", "a.webp"]);
+        p.tray_icon_file_name = "icon.png".into();
+        let input = archive(&[("a.webp", b"sample"), ("icon.png", PNG)]);
+        let loaded = p.read_archive(&input, 16, |_, _| true).unwrap();
+        let install = PackInstallation::from_archive(
+            "p".into(),
+            vec![InstalledSticker::default(); 2],
+            &loaded,
+            |_| None,
+        )
+        .unwrap();
+        assert_eq!(install.pack().header().size, 12 + PNG.len() as i64);
+        assert_eq!(
+            install.pack().rows()[1].plain_file_hash.as_deref(),
+            loaded.sticker_info(1).unwrap().sha256_base64
+        );
+        p.stickers[0].file_name = "missing.webp".into();
+        let partial = p.preview_archive(&input, 16, |_, _| true).unwrap();
+        assert!(
+            PackInstallation::from_archive(
+                "p".into(),
+                vec![InstalledSticker::default(); 2],
+                &partial,
+                |_| None
+            )
+            .is_err()
+        );
+    }
+
+    #[test]
     fn manifest_order_references_and_tray() {
         let mut p = pack(&["b.was", "a.webp", "b.was"]);
         p.tray_icon_file_name = "icon.png".into();

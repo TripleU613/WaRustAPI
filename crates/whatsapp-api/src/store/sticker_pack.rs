@@ -1,10 +1,12 @@
 //! Encrypted local custom pack snapshots. Android 2.26.43.72 A8a.A02,
 //! ABH.A04 and AEC.A08 supply the fields, order and transaction boundary.
+mod media;
 use super::{ProtocolStore, ReadTx, Table, WriteTx};
 use crate::{
     Error, Result,
     model::sticker_pack::{CustomPackMerge, PackHeader, PackRowFacts, ReactionSticker},
 };
+pub use media::PackInstallation;
 use serde::{Deserialize, Serialize};
 
 /// Private A8a.A02 sticker columns. The parent supplies sticker_pack_id and
@@ -73,6 +75,8 @@ pub struct InstalledPack {
     tray: Option<String>,
     header: PackHeader,
     rows: Vec<InstalledSticker>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    media: Option<media::MediaIndex>,
 }
 impl std::fmt::Debug for InstalledPack {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
@@ -138,6 +142,7 @@ impl InstalledPack {
             tray,
             header,
             rows,
+            media: None,
         }
     }
     /// ABH.A04 appends new content in selection order. Recompute the header
@@ -183,7 +188,14 @@ impl InstalledPack {
     /// Pass None for a new installation or the exact prior snapshot for an
     /// update. False means a stale or missing record. Propagate transaction
     /// failures to roll back. Only the enclosing store commit makes this durable.
+    /// Use PackInstallation::save for packs with attached media.
     pub fn save(&self, tx: &mut WriteTx<'_>, expected: Option<&Self>) -> Result<bool> {
+        if self.media.is_some() || expected.is_some_and(|p| p.media.is_some()) {
+            return Err(Error::invalid(
+                "sticker_pack",
+                "attached media requires a complete installation",
+            ));
+        }
         let k = key(tx.store, &self.id)?;
         let current = tx.get_json::<Self>(Table::Checkpoints, &k, 1)?;
         if current.as_ref() != expected {

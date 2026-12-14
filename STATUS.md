@@ -1,3 +1,5 @@
+**Stored sticker media (2026-12-13, offline).** [Encrypted sticker and tray bytes](docs/protocol/sticker-packs.md#stored-sticker-media) share the pack transaction, preserve repeated slots and verify file digests on read. Native cache behavior remains open.
+
 **Encrypted custom sticker storage (2026-12-13, offline).** [Account snapshots](docs/protocol/sticker-packs.md#encrypted-custom-pack-storage) save header and ordered sticker metadata atomically. Reopen, rollback and stale edits have local tests. Android database interchange and media persistence remain open.
 
 **Custom pack headers (2026-12-13, offline).** [Size, ordered image hash and animation](docs/protocol/sticker-packs.md#custom-pack-header) now feed an update count check before row writes. Durable storage remains unverified.

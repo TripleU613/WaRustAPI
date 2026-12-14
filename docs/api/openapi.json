@@ -1883,6 +1883,55 @@
       "description": "Reconcile a validated acknowledgement against the stored poll, applying child cleanup and preview updates in the same write transaction. Inputs include ack, limit, displacement_property, prior preview, query and replacement lookup. Returns the decision and visibility effect. Propagate errors to abort."
     },
     {
+      "symbol": "whatsapp_api::store::sticker_pack::PackInstallation",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Staged ordered sticker files and optional tray."
+    },
+    {
+      "symbol": "whatsapp_api::store::sticker_pack::PackInstallation::prepare",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Check file hashes and derive the installed header."
+    },
+    {
+      "symbol": "whatsapp_api::store::sticker_pack::PackInstallation::from_archive",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Bind validated sticker-archives slots to ordered rows."
+    },
+    {
+      "symbol": "whatsapp_api::store::sticker_pack::PackInstallation::pack",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Inspect the prepared snapshot."
+    },
+    {
+      "symbol": "whatsapp_api::store::sticker_pack::PackInstallation::save",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Compare the previous snapshot and replace metadata and files atomically."
+    },
+    {
+      "symbol": "whatsapp_api::store::sticker_pack::InstalledPack::sticker_bytes",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Verify and read an indexed sticker in the same read snapshot."
+    },
+    {
+      "symbol": "whatsapp_api::store::sticker_pack::InstalledPack::tray_bytes",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Verify and read the optional tray in the same read snapshot."
+    },
+    {
       "symbol": "whatsapp_api::store::sticker_pack::InstalledSticker",
       "x-cli": null,
       "x-transport": ["library"],
@@ -1936,7 +1985,7 @@
       "x-cli": null,
       "x-transport": ["library"],
       "x-live": false,
-      "description": "Compare with the expected prior snapshot and stage a single atomic replacement."
+      "description": "Compare and replace metadata-only snapshots. Attached media requires PackInstallation.save."
     },
     {
       "symbol": "whatsapp_api::store::preview::PreviewKey::read",

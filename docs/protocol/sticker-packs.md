@@ -569,4 +569,32 @@ strings from raw database bytes and debug formatting.
 
 **Unknown.** Android SQLite conflict resolution, sparse imported positions,
 device database interchange, media preparation and cross-device synchronization
-remain unverified. Snapshots contain metadata only. The host owns media files.
+remain unverified. Metadata-only snapshots remain supported. See [stored media](#stored-sticker-media) for attached files.
+
+### Stored sticker media
+
+**Confirmed in Android 2.26.43.72.** [90t.A00](apk/2.26.43.72-sticker-stored-media/preview90tA00.txt)
+resolves archive labels for stickers and tray. [9eU.A00](apk/2.26.43.72-sticker-stored-media/preview9eUA00.txt)
+checks file containment. [A8a.A02](apk/2.26.43.72-sticker-stored-media/previewA8aA02.txt)
+records the full file hash, pack ID, file path, size and order.
+[AEC.A00](apk/2.26.43.72-sticker-stored-media/previewAECA00.txt) sums per-row
+lengths and adds the tray length once.
+
+**Inferred mapping.** The Rust store uses encrypted files addressed by a blinded
+pack ID and SHA-256 digest. The optional index in InstalledPack preserves repeated
+positions. PackInstallation.prepare receives validated bytes in row order,
+checks any supplied plain file digest and computes exact lengths. With
+sticker-archives, from_archive accepts a validated PackArchive and rejects
+missing sticker slots. Hosts supply matching ordered metadata, including
+content hashes. Labels never become local paths.
+
+Prepare outside the transaction. Pass the prior snapshot to PackInstallation.save
+or None for a new pack. Propagate errors out of ProtocolStore.write to roll back
+all changes. Success stages the index, files and header and removes unreferenced
+files within that pack. InstalledPack.save rejects attached media to prevent
+accidental detachment. Use one read snapshot for metadata and byte lookups.
+An indexed file that is missing or fails digest verification raises an error.
+A missing tray or out-of-range sticker returns None.
+
+**Unknown.** Device file lifecycle, native cache eviction and Android database
+interchange remain unverified. The encrypted file layout is local to WaRustAPI.
