@@ -1,0 +1,34 @@
+{
+  "clockIWSA01.txt": {
+    "bytes": 548,
+    "sha256": "1a12dd0e592568847fefe36ce892b075831f68e59cbeb3d6048a512fe11b7d41"
+  },
+  "clockNiQA07.txt": {
+    "bytes": 1452,
+    "sha256": "31f318dfa47a4aef2dd57f1cc39c52615e46d4f96f3bc1d69e3078b1c1ac8b83"
+  },
+  "clockNj9A0D.txt": {
+    "bytes": 1295,
+    "sha256": "4ae0df6dcb03d84490fb94daa0920200451907e9d5ac0a40ef19fb6b0cff87cf"
+  },
+  "clockPRgA00.txt": {
+    "bytes": 811,
+    "sha256": "751cb654b038a53f97d7d519d1bf761284bf3846bbe0624b909974a2b71279c3"
+  },
+  "inventory.json": {
+    "bytes": 2741,
+    "sha256": "362fcbfe5a062331bf8c4ee4c0eb6b616ee57b7a34d020c1a8b631aa9740a13a"
+  },
+  "manifest.json": {
+    "bytes": 1000,
+    "sha256": "af9eafff8b7060c2d4513d4adb98ec0d35c98c8b86dcf2b4ab47a31ae8fd25ef"
+  },
+  "targets.json": {
+    "bytes": 1416,
+    "sha256": "107236a50459c89de2bcb96a8ce353328eac79c986a340b79acaefc1747bc63d"
+  },
+  "tokens.json": {
+    "bytes": 23020,
+    "sha256": "eb23b56ce46354e68e6c09f38d69e568e8c3a7c012bc02450e15454531cb002a"
+  }
+}

@@ -1,0 +1,13 @@
+# APK-derived structural disassembly: LX/IWS;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A01(FFFF) flags=0x9 registers=3
+  # full signature: LX/IWS;->A01(FFF)F
+  0000..0002 op=c7 ?? v0, v1
+  0002..0004 op=c8 mul-float/2addr v2, v0
+  0004..0006 op=c6 ?? v1, v2
+  0006..0008 op=0f return v1
+  # exception table: 0 try range(s)
+.end method

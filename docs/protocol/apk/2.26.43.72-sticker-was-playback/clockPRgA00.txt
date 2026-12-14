@@ -1,0 +1,19 @@
+# APK-derived structural disassembly: LX/PRg;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A00(F) flags=0x1 registers=4
+  # full signature: LX/PRg;->A00()F
+  0000..0004 op=52 iget v1, v3, LX/PRg;->A00:F
+  0004..0008 op=52 iget v0, v3, LX/PRg;->A02:F
+  0008..000a op=c7 ?? v1, v0
+  000a..000e op=52 iget v0, v3, LX/PRg;->A01:F
+  000e..0010 op=c9 ?? v1, v0
+  0010..0014 op=15 const/high16 v0, #0x447a0000
+  0014..0016 op=c8 mul-float/2addr v1, v0
+  0016..0018 op=88 float-to-long v1, v1
+  0018..001a op=85 long-to-float v0, v1
+  001a..001c op=0f return v0
+  # exception table: 0 try range(s)
+.end method

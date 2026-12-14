@@ -962,3 +962,11 @@ At 0344 the helper chooses [Ak7.compare variant 28](apk/2.26.43.72-sticker-datab
 **Inferred mapping.** Rust combines the color and opacity positions within each keyframe before aligning the two frames. Equal counts retain index correspondence so a stop can move. Unequal counts use a shared position list. The renderer receives explicit RGB and opacity at every resulting position. Incomplete opacity pairs, unordered opacity stops and unresolved color order retain the host fallback.
 
 **Observed offline.** A red fill with full opacity at the ends and zero at the center used to produce center alpha 255. The static fixture now gives near-zero center alpha after resizing. Halfway from opaque to that gradient, the center is near 128. Separate tests check linear-light reconstruction and a moving opacity stop. Android rounding for duplicate stops and native raster equality remain unverified.
+
+## Frame seeking
+
+**Confirmed in Android 2.26.43.72.** [Nj9.A0D](apk/2.26.43.72-sticker-was-playback/clockNj9A0D.txt) at 0020..003e passes composition endpoints and progress to [IWS.A01](apk/2.26.43.72-sticker-was-playback/clockIWSA01.txt) and forwards the float directly to [NiQ.A07](apk/2.26.43.72-sticker-was-playback/clockNiQA07.txt). [PRg.A00](apk/2.26.43.72-sticker-was-playback/clockPRgA00.txt) at 0000..001a converts through a long after scaling by 1000.
+
+**Inferred mapping.** Reading c7, c6 and c9 as float subtraction, addition and division gives start + progress × span and a duration of span / frame rate in seconds. The composition already shortens the exclusive end by 0.01 frames. Under sticker-render, call PickerTray::playback once on trusted local artwork. Use TrayPlayback::duration_ms for a single pass and png_at for a 64×64 sample. Rust rejects progress outside [0,1] and nonfinite values. Each seek specializes a fresh copy of the parsed graph.
+
+**Observed offline.** A fixture starting at frame seven lasts 766 ms at 30 fps. Progress 0.043 and 0.044 straddle its first visibility boundary. A stretched child changes visibility on its own clock. Native scheduling, loop policy and pixel equivalence remain unverified.

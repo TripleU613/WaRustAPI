@@ -1,0 +1,54 @@
+{
+  "clockIWSA01": {
+    "class": "LX/IWS;",
+    "file": "clockIWSA01.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A01",
+    "method_shorty": "FFFF",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/store/sticker_pack/was_tray.rs"
+    ]
+  },
+  "clockNiQA07": {
+    "class": "LX/NiQ;",
+    "file": "clockNiQA07.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A07",
+    "method_shorty": "VF",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/store/sticker_pack/was_tray.rs"
+    ]
+  },
+  "clockNj9A0D": {
+    "class": "LX/Nj9;",
+    "file": "clockNj9A0D.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0D",
+    "method_shorty": "VF",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/store/sticker_pack/was_tray.rs"
+    ]
+  },
+  "clockPRgA00": {
+    "class": "LX/PRg;",
+    "file": "clockPRgA00.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A00",
+    "method_shorty": "F",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/store/sticker_pack/was_tray.rs"
+    ]
+  }
+}

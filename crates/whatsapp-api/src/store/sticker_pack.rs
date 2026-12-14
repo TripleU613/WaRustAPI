@@ -38,6 +38,8 @@ mod was_star;
 mod was_tray;
 #[cfg(feature = "sticker-archives")]
 pub use picker_snapshot::{PickerRequest, PickerSnapshot, PickerSource, PickerTray};
+#[cfg(feature = "sticker-render")]
+pub use was_tray::TrayPlayback;
 mod provider;
 #[cfg(feature = "sticker-archives")]
 mod provider_content;

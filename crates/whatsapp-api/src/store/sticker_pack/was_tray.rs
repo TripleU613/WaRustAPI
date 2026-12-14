@@ -13,6 +13,14 @@ use serde_json::Value;
 use std::{collections::HashMap, io::Cursor};
 
 impl PickerTray {
+    /// Prepare trusted local vector artwork for repeated seeking outside a store transaction.
+    pub fn playback(&self) -> Option<TrayPlayback> {
+        let Self::Animation(source) = self else {
+            return None;
+        };
+        TrayPlayback::parse(&source.animation_json)
+    }
+
     /// Try rendering a trusted local WAS vector animation into a 64x64 PNG.
     /// Call outside the store transaction. Returns true only on conversion.
     /// Unsupported input remains available to the host, without asset I/O.
@@ -214,7 +222,7 @@ impl TrayClock<'_> {
 }
 
 // Call only after validating depth, cycles and total expanded layer count.
-fn select_frame(animation: &mut Animation, raw: &Value) -> Option<()> {
+fn select_frame(animation: &mut Animation, raw: &Value, frame: f32) -> Option<()> {
     let mut clock = TrayClock {
         origin: animation.in_point,
         rate: animation.frame_rate,
@@ -234,7 +242,7 @@ fn select_frame(animation: &mut Animation, raw: &Value) -> Option<()> {
     }
     clock.children(
         &mut animation.layers,
-        animation.in_point,
+        frame,
         &raw["layers"],
         Some(Basis::IDENTITY),
     )?;
@@ -243,40 +251,84 @@ fn select_frame(animation: &mut Animation, raw: &Value) -> Option<()> {
 }
 
 fn render(json: &str) -> Option<Vec<u8>> {
-    if json.len() > 512 * 1024 {
-        return None;
+    TrayPlayback::parse(json)?.png_at(0.0)
+}
+
+/// Parsed local WAS composition. Each sample starts from the original layer graph.
+pub struct TrayPlayback {
+    animation: Animation,
+    raw: Value,
+    span: f32,
+}
+
+impl std::fmt::Debug for TrayPlayback {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.debug_struct("TrayPlayback")
+            .field("duration_ms", &self.duration_ms())
+            .finish_non_exhaustive()
     }
-    let mut value: Value = serde_json::from_str(json).ok()?;
-    let mut budget = 32768;
-    if !bounded(&value, 32, &mut budget) {
-        return None;
+}
+
+impl TrayPlayback {
+    fn parse(json: &str) -> Option<Self> {
+        if json.len() > 512 * 1024 {
+            return None;
+        }
+        let mut value: Value = serde_json::from_str(json).ok()?;
+        let mut budget = 32768;
+        if !bounded(&value, 32, &mut budget) {
+            return None;
+        }
+        super::was_motion::normalize(&mut value);
+        let animation = Animation::deserialize(&value).ok()?;
+        if !(1..=512).contains(&animation.width)
+            || !(1..=512).contains(&animation.height)
+            || animation.layers.is_empty()
+            || animation.assets.len() > 64
+            || animation.frame_rate <= 0.0
+            || animation.out_point <= animation.in_point
+        {
+            return None;
+        }
+        validate_composition(&animation)?;
+        let span = (animation.out_point - 0.01) - animation.in_point;
+        if !span.is_finite() || span <= 0.0 || !animation.frame_rate.is_finite() {
+            return None;
+        }
+        Some(Self {
+            animation,
+            raw: value,
+            span,
+        })
     }
-    super::was_motion::normalize(&mut value);
-    let mut animation = Animation::deserialize(&value).ok()?;
-    if !(1..=512).contains(&animation.width)
-        || !(1..=512).contains(&animation.height)
-        || animation.layers.is_empty()
-        || animation.assets.len() > 64
-        || animation.frame_rate <= 0.0
-        || animation.out_point <= animation.in_point
-    {
-        return None;
+
+    /// One pass in whole milliseconds, truncated as in Android 2.26.43.72 PRg.A00.
+    pub fn duration_ms(&self) -> u64 {
+        (self.span / self.animation.frame_rate * 1000.0) as i64 as u64
     }
-    validate_composition(&animation)?;
-    select_frame(&mut animation, &value)?;
-    validate_composition(&animation)?;
-    // Nj9.A0N initializes a fresh drawable before any playback. Infer the
-    // initial visible frame from its composition in-point. ABT.A00 uses
-    // independent scale factors, with a transparent background.
-    let frame = Renderer::default()
-        .render_frame(&animation, animation.in_point, RenderConfig::default())
-        .ok()?;
-    let image = RgbaImage::from_raw(frame.width, frame.height, frame.pixels)?;
-    let mut png = Cursor::new(Vec::new());
-    resize(&image, 64, 64, FilterType::Triangle)
-        .write_to(&mut png, ImageFormat::Png)
-        .ok()?;
-    Some(png.into_inner())
+
+    /// Sample a 64x64 transparent PNG at normalized progress in 0..=1.
+    /// Returns None for invalid progress or unsupported artwork.
+    pub fn png_at(&self, progress: f32) -> Option<Vec<u8>> {
+        if !(0.0..=1.0).contains(&progress) {
+            return None;
+        }
+        // Nj9.A0D passes IWS.A01's fractional result directly to NiQ.A07.
+        let selected = self.animation.in_point + self.span * progress;
+        let mut animation = self.animation.clone();
+        select_frame(&mut animation, &self.raw, selected)?;
+        validate_composition(&animation)?;
+        // ABT.A00 uses independent scale factors on a transparent background.
+        let frame = Renderer::default()
+            .render_frame(&animation, selected, RenderConfig::default())
+            .ok()?;
+        let image = RgbaImage::from_raw(frame.width, frame.height, frame.pixels)?;
+        let mut png = Cursor::new(Vec::new());
+        resize(&image, 64, 64, FilterType::Triangle)
+            .write_to(&mut png, ImageFormat::Png)
+            .ok()?;
+        Some(png.into_inner())
+    }
 }
 
 #[cfg(test)]
@@ -291,6 +343,22 @@ mod tests {
             overridden: false,
         })
     }
+    #[test]
+    fn seeking_preserves_source_and_fractional_boundaries() {
+        let source = tray(VECTOR);
+        let player = source.playback().unwrap();
+        assert_eq!(player.duration_ms(), 766);
+        let first = player.png_at(0.0).unwrap();
+        let last = player.png_at(1.0).unwrap();
+        assert_ne!(first, last);
+        assert_eq!(player.png_at(0.044).unwrap(), last);
+        assert_eq!(player.png_at(0.043).unwrap(), first);
+        assert_eq!(source.playback().unwrap().png_at(0.0).unwrap(), first);
+        for invalid in [f32::NAN, f32::INFINITY, -0.01, 1.01] {
+            assert!(player.png_at(invalid).is_none());
+        }
+    }
+
     #[test]
     fn first_visible_frame_on_transparent_non_square_canvas() {
         let mut value = tray(VECTOR);
@@ -903,10 +971,14 @@ mod tests {
         let mut root = nested();
         root["layers"][0]["st"] = 4.into();
         root["layers"][0]["sr"] = 2.into();
+        root["layers"][0]["op"] = 30.into();
         // At the root in-point of 7, the child sees 7 + (7 - 7 - 4)/2 = 5.
         root["assets"][0]["layers"][0]["ip"] = 5.into();
         root["assets"][0]["layers"][0]["op"] = 6.into();
         let png = render(&root.to_string()).unwrap();
+        let player = tray(&root.to_string()).playback().unwrap();
+        assert_ne!(player.png_at(0.10).unwrap(), png);
+        assert_eq!(player.png_at(0.08).unwrap(), png);
         let image = image::load_from_memory_with_format(&png, ImageFormat::Png)
             .unwrap()
             .to_rgba8();
