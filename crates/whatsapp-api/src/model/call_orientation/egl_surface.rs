@@ -17,6 +17,8 @@ pub enum Window {
 #[derive(Debug, Clone, Copy, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum Operation {
+    /// T13 listener and surface callbacks.
+    Listener(super::listeners::Event),
     /// T13.release including the handler shutdown decision.
     PortRelease(super::port_release::Shutdown),
     /// External texture ownership operations.
@@ -53,6 +55,32 @@ pub enum Operation {
 #[derive(Debug, PartialEq, Eq, Serialize)]
 #[serde(rename_all = "snake_case")]
 pub enum Request {
+    /// Immediate CCg for a newly submitted listener ordinal.
+    Immediate(u32),
+    /// Count of CCg targets at first notification.
+    Broadcast(usize),
+    /// Surface ordinal and forced replacement flag.
+    SetupWindow(u32, bool),
+    /// Nonzero A02 result.
+    WindowFailure(i32),
+    /// BqG.
+    WindowConnected,
+    /// COJ.
+    WindowResumed,
+    /// COI.
+    WindowPaused,
+    /// CKf.
+    WindowAvailable(bool),
+    /// Post TB2 case 8.
+    PostTextureCreation,
+    /// Invoke TC2 case 28.
+    RemoveWindow,
+    /// Notify the delegate of destruction.
+    DelegateDestroy(u32),
+    /// Notify delegate of new dimensions.
+    DelegateSize(u32, i32, i32),
+    /// Replace pending message 1.
+    QueueSize(i32, i32),
     /// Clear A0I.
     ClearListeners,
     /// Notify BtJ of disconnection.
@@ -201,7 +229,7 @@ impl Handles {
 
     fn shutdown(
         &mut self,
-        input: super::port_release::Shutdown,
+        mut input: super::port_release::Shutdown,
         calls: &mut Vec<Request>,
     ) -> ResultCode {
         if self.safe
@@ -213,6 +241,7 @@ impl Handles {
             return ResultCode::MissingDelivery;
         }
         self.port_released = true;
+        input.connected = self.counters.registry.clear(input.connected);
         let mut result = ResultCode::Ok;
         if input.prepare(self.safe, &mut self.textures, self.surface, calls) {
             result = self.apply(Operation::Cleanup(input.detach[0], input.detach[1]), calls);
@@ -228,6 +257,7 @@ impl Handles {
     fn apply(&mut self, op: Operation, calls: &mut Vec<Request>) -> ResultCode {
         use ResultCode as R;
         match op {
+            Operation::Listener(event) => self.counters.listener(event, self.port_released, calls),
             Operation::PortRelease(input) => return self.shutdown(input, calls),
             Operation::Holder(super::holder::Action::Create(..)) if self.port_released => {
                 return R::Holder(None);

@@ -1,0 +1,153 @@
+//! Android 2.26.43.72 T13 render listeners and window callback routing.
+use super::egl_surface::Request;
+use serde::Deserialize;
+use std::collections::BTreeSet;
+
+/// Callback identities are stable ordinals within the trace.
+#[derive(Debug, Clone, Copy, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum Event {
+    /// T13.notifyWhenReady clears A08.
+    NotifyWhenReady,
+    /// addRenderListener.
+    Add(u32),
+    /// removeRenderListener.
+    Remove(u32),
+    /// A04 delegate presence.
+    Delegate(bool),
+    /// CKg surface ordinal, A02 result, A0L remote flag and A0K preview flag.
+    Available(u32, i32, bool, bool),
+    /// onSurfaceDestroyed ordinal, hasValidSurface result and A0L.
+    Destroy(u32, bool, bool),
+    /// onSurfaceSizeChanged ordinal, width and height.
+    Size(u32, i32, i32),
+    /// Weak referent collected while A0M remains non-null.
+    Collected,
+}
+
+#[derive(Default)]
+pub(super) struct Registry {
+    members: BTreeSet<u32>,
+    delegate: bool,
+    reference: bool,
+    window: Option<u32>,
+    connected: Option<bool>,
+}
+
+impl Registry {
+    pub(super) fn clear(&mut self, initial: bool) -> bool {
+        self.members.clear();
+        self.connected.replace(false).unwrap_or(initial)
+    }
+
+    pub(super) fn broadcast(&self, calls: &mut Vec<Request>) {
+        if !self.members.is_empty() {
+            // A04 visits every set member. Report cardinality without assuming iteration order.
+            calls.push(Request::Broadcast(self.members.len()));
+        }
+    }
+
+    pub(super) fn event(
+        &mut self,
+        event: Event,
+        started: &mut bool,
+        released: bool,
+        calls: &mut Vec<Request>,
+    ) {
+        match event {
+            Event::NotifyWhenReady => self.connected = Some(false),
+            Event::Add(id) => {
+                // T13 ignores Set.add's return and checks the weak wrapper, not get().
+                self.members.insert(id);
+                if *started && (self.reference || self.delegate) {
+                    calls.push(Request::Immediate(id));
+                }
+            }
+            Event::Remove(id) => {
+                self.members.remove(&id);
+            }
+            Event::Delegate(value) => self.delegate = value,
+            Event::Collected => self.window = None,
+            _ if released => {}
+            Event::Available(id, result, remote, preview) => {
+                // CKg 0010..0054: only a different existing window without a delegate forces removal.
+                let replace = self.reference && self.window != Some(id) && !self.delegate;
+                calls.push(Request::SetupWindow(id, replace));
+                *started = false;
+                if result != 0 {
+                    calls.push(Request::WindowFailure(result));
+                    return;
+                }
+                if !self.connected.unwrap_or(false) {
+                    self.connected = Some(true);
+                    calls.push(Request::WindowConnected);
+                } else if remote {
+                    calls.push(Request::WindowResumed);
+                }
+                self.window = Some(id);
+                self.reference = true;
+                calls.push(Request::WindowAvailable(true));
+                if preview && !self.delegate {
+                    calls.push(Request::PostTextureCreation);
+                }
+            }
+            Event::Destroy(id, valid, remote) if self.window == Some(id) => {
+                if self.delegate {
+                    calls.push(Request::DelegateDestroy(id));
+                } else if valid {
+                    calls.push(Request::RemoveWindow);
+                }
+                self.window = None;
+                self.reference = false;
+                calls.push(Request::WindowAvailable(false));
+                if remote {
+                    calls.push(Request::WindowPaused);
+                }
+            }
+            Event::Size(id, w, h) if self.window == Some(id) => {
+                if self.delegate {
+                    calls.push(Request::DelegateSize(id, w, h));
+                }
+                // onSurfaceSizeChanged removes message 1 then submits replacement dimensions.
+                calls.push(Request::QueueSize(w, h));
+            }
+            _ => {}
+        }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn duplicate_add_and_collected_reference_still_notify() {
+        let mut registry = Registry::default();
+        let mut started = false;
+        let mut calls = Vec::new();
+        registry.event(
+            Event::Available(1, 0, true, false),
+            &mut started,
+            false,
+            &mut calls,
+        );
+        started = true;
+        calls.clear();
+        for event in [
+            Event::Add(2),
+            Event::Collected,
+            Event::Add(2),
+            Event::Destroy(1, true, true),
+        ] {
+            registry.event(event, &mut started, false, &mut calls);
+        }
+        registry.broadcast(&mut calls);
+        assert_eq!(
+            calls,
+            [
+                Request::Immediate(2),
+                Request::Immediate(2),
+                Request::Broadcast(1)
+            ]
+        );
+    }
+}

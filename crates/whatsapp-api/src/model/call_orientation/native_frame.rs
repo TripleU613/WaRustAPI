@@ -34,6 +34,7 @@ pub struct Frame {
 pub(super) struct Counters {
     misses: i32,
     started: bool,
+    pub(super) registry: super::listeners::Registry,
 }
 
 impl Dispatch {
@@ -53,6 +54,16 @@ impl Dispatch {
 }
 
 impl Counters {
+    pub(super) fn listener(
+        &mut self,
+        event: super::listeners::Event,
+        released: bool,
+        calls: &mut Vec<Request>,
+    ) {
+        self.registry
+            .event(event, &mut self.started, released, calls);
+    }
+
     pub(super) fn clear(
         &mut self,
         dispatch: Dispatch,
@@ -99,6 +110,7 @@ impl Counters {
         if !self.started {
             self.started = true;
             calls.push(Request::NotifyStarted);
+            self.registry.broadcast(calls);
         }
     }
 }

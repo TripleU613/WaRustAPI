@@ -3049,3 +3049,25 @@ For inline cleanup or refused posting, explicitly dispatch remaining safe
 queue work. Immediate quit drops outstanding holder deletion. Port release
 is separate from successful EGL release. **Unknown** concurrent dispatch,
 driver exceptions and thread termination timing.
+
+### Render listener callbacks
+
+**Confirmed** in [Android 2.26.43.72](apk/2.26.43.72-call-render-listeners/).
+T13.addRenderListener ignores the set insertion result. With A0P set,
+either an A0M wrapper or A04 delegate triggers immediate CCg. A04 the
+method visits the set once on transition to started. removeRenderListener
+removes one member and release clears the set. CKg clears A0P even on
+failed setup. Success emits BqG for a first connection or COJ for an
+already connected remote, then CKf(true). notifyWhenReady clears A08.
+onSurfaceDestroyed and onSurfaceSizeChanged compare the dereferenced
+window. A collected referent can therefore still permit immediate CCg.
+A matching destroy clears A0M and emits CKf(false), then COI for a remote.
+
+Use successful EGL operations
+`[{"listener":{"available":[1,0,true,false]}},{"listener":{"add":3}},{"listener":{"size":[1,320,240]}},{"listener":{"destroy":[1,true,true]}}]`.
+Expect connection, availability, size replacement, removal, unavailability
+and pause. **Inferred** window and listener ordinals stand for object
+identities. Broadcast counts represent set visits. Supply setup results
+and validity independently of the low-level EGL actions. Tracked connection
+state takes precedence over the release snapshot. **Unknown** thread races,
+listener side effects and actual window geometry.

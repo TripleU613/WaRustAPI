@@ -14,6 +14,8 @@ pub mod frames;
 pub mod grid;
 /// External texture holder ownership and queued releases.
 pub mod holder;
+/// Renderer listener registration and surface callbacks.
+pub mod listeners;
 /// Picture-in-picture callback sequences.
 pub mod mode;
 /// Native frame dispatch and renderer notifications.
