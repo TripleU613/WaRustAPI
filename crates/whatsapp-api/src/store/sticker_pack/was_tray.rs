@@ -145,6 +145,7 @@ impl TrayClock<'_> {
         raw: &Value,
         parent: Option<Basis>,
     ) -> Option<()> {
+        super::was_remap::freeze(layers, frame, self.origin + self.span);
         let bases: Vec<_> = layers
             .iter()
             .map(|layer| parent.and_then(|p| p.resolve(layers, layer)))
@@ -438,6 +439,24 @@ mod tests {
         assert_eq!(pixels.get_pixel(16, 43)[3], 0);
         assert_eq!(pixels.get_pixel(53, 43)[3], 255);
         assert_eq!(pixels.get_pixel(48, 48)[3], 0);
+    }
+
+    #[test]
+    fn animated_parent_and_child_match_frozen_frame() {
+        let mut root = nested();
+        let inner = &mut root["layers"][0];
+        inner["parent"] = 2.into();
+        inner["w"] = 16.into();
+        inner["h"] = 12.into();
+        inner["ks"] = serde_json::json!({"a":{"k":[8,6]},"s":{"a":1,"k":[{"t":2,"s":[100,100,100],"e":[200,50,100]},{"t":12}]}});
+        root["layers"].as_array_mut().unwrap().push(serde_json::json!({"ty":3,"ind":2,"ip":7,"op":30,"ks":{"p":{"k":[64,32]},"r":{"a":1,"k":[{"t":2,"s":[0],"e":[90]},{"t":12}]}}}));
+        let shape = &mut root["assets"][0]["layers"][0]["shapes"][0];
+        shape["p"]["k"] = serde_json::json!([8, 6]);
+        shape["s"]["k"] = serde_json::json!([80, 80]);
+        let animated = render(&root.to_string()).unwrap();
+        root["layers"][0]["ks"]["s"] = serde_json::json!({"a":0,"k":[150,75]});
+        root["layers"][1]["ks"]["r"] = serde_json::json!({"a":0,"k":45});
+        assert!(animated == render(&root.to_string()).unwrap());
     }
 
     fn nested() -> Value {

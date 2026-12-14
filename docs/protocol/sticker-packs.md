@@ -881,4 +881,12 @@ At 0344 the helper chooses [Ak7.compare variant 28](apk/2.26.43.72-sticker-datab
 
 **Observed offline.** A 16 by 16 child rotated 45 degrees has canvas half-extents of about 11.31. The earlier local mask incorrectly removed thumbnail pixel (36,40) in the translated fixture. The corrected mask keeps that corner. A second fixture combines a null parent, nonuniform scale and two same-frame references with different bounds.
 
-**Unknown.** Animated rotation or scale retains the local rectangle approximation. Rasterlottie 0.3.0 does not apply layer skew in its transform decoder. Fractional edges, native antialiasing and Android pixel equivalence remain unverified.
+**Unknown.** Unsupported keyframes retain the local rectangle approximation. Rasterlottie 0.3.0 does not apply layer skew in its transform decoder. Fractional edges, native antialiasing and Android pixel equivalence remain unverified.
+
+### Animated layer transforms
+
+**Confirmed in Android 2.26.43.72.** [Q5a.AOg](apk/2.26.43.72-sticker-was-transform/matrixQ5aAOg.txt) concatenates parent and current matrices at 005e..006c and 011e..012c or 055a..0568. [PS3.A00](apk/2.26.43.72-sticker-was-transform/matrixPS3A00.txt) rotates at 0274 and reads a PLf scale pair at 0196..01d0. [PjH.A05](apk/2.26.43.72-sticker-was-transform/matrixPjHA05.txt) passes eased progress to [PjH.A06](apk/2.26.43.72-sticker-was-transform/matrixPjHA06.txt). At 00ee..011e both scale axes interpolate with the same fraction.
+
+**Inferred mapping.** Each thumbnail instance samples its local frame before computing parent bounds. The renderer and clip use the same sampled rotation and scale. Held, linear and cubic intervals reuse the scalar timeline logic. Identical controls repeated across axes express one curve. Distinct component curves and expression evaluation remain unverified.
+
+**Observed offline.** At frame seven halfway between frames two and twelve, parent rotation from zero to 90 degrees and child scale from (100,100) to (200,50) match a fixed 45 degree parent and (150,75) child. The earlier fixture returned no image.

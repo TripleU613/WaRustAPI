@@ -1,0 +1,56 @@
+{
+  "matrixPS3A00": {
+    "class": "LX/PS3;",
+    "file": "matrixPS3A00.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A00",
+    "method_shorty": "L",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/store/sticker_pack/was_clip.rs",
+      "crates/whatsapp-api/src/store/sticker_pack/was_remap.rs"
+    ]
+  },
+  "matrixPjHA05": {
+    "class": "LX/PjH;",
+    "file": "matrixPjHA05.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A05",
+    "method_shorty": "L",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/store/sticker_pack/was_remap.rs"
+    ]
+  },
+  "matrixPjHA06": {
+    "class": "LX/PjH;",
+    "file": "matrixPjHA06.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A06",
+    "method_shorty": "LLF",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/store/sticker_pack/was_remap.rs"
+    ]
+  },
+  "matrixQ5aAOg": {
+    "class": "LX/Q5a;",
+    "file": "matrixQ5aAOg.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "AOg",
+    "method_shorty": "VLLI",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/store/sticker_pack/was_clip.rs",
+      "crates/whatsapp-api/src/store/sticker_pack/was_tray.rs"
+    ]
+  }
+}

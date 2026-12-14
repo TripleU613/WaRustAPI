@@ -21,10 +21,21 @@ fn ease(key: &Value, t: f32) -> Option<f32> {
     let (Some(out), Some(input)) = (key.get("o"), key.get("i")) else {
         return Some(t);
     };
+    // A duplicated control across axes still defines one shared curve.
+    let control = |v: &Value| {
+        if let Some(values) = v.as_array() {
+            let first = values.first()?;
+            if !values.iter().all(|x| x == first) {
+                return None;
+            }
+            return scalar(first);
+        }
+        scalar(v)
+    };
     let point = |p: &Value| {
         Some((
-            scalar(p.get("x")?)?.clamp(-1.0, 1.0),
-            scalar(p.get("y")?)?.clamp(-100.0, 100.0),
+            control(p.get("x")?)?.clamp(-1.0, 1.0),
+            control(p.get("y")?)?.clamp(-100.0, 100.0),
         ))
     };
     let (x1, y1) = point(out)?;
@@ -69,6 +80,60 @@ pub(super) fn seconds(payload: &Value, frame: f32, composition_end: f32) -> Opti
     if let Some(value) = scalar(payload) {
         return Some(value);
     }
+    let (a, b, t) = interval(payload, frame, composition_end)?;
+    let start = scalar(a)?;
+    Some(start + (scalar(b)? - start) * t)
+}
+
+// Android 2.26.43.72 PS3.A00 reads both rotation and scale before
+// concatenating the layer matrix. PjH.A06 00ee..011e uses the same eased
+// fraction for both PLf axes. Freeze the renderer and clip together.
+pub(super) fn freeze(layers: &mut [rasterlottie::Layer], frame: f32, end: f32) {
+    for layer in layers {
+        let Some(transform) = layer.transform.as_mut() else {
+            continue;
+        };
+        for (value, scale) in [
+            (&mut transform.rotation, false),
+            (&mut transform.scale, true),
+        ] {
+            let Some(value) = value else { continue };
+            if value.expression.is_some() {
+                continue;
+            }
+            let Some(payload) = value.keyframes.as_ref() else {
+                continue;
+            };
+            if !payload.get(0).is_some_and(Value::is_object) {
+                continue;
+            }
+            let Some((a, b, t)) = interval(payload, frame, end) else {
+                continue;
+            };
+            let mix = |a: f32, b: f32| {
+                let n = a + (b - a) * t;
+                (n.abs() <= 1_000_000.).then_some(n)
+            };
+            let component = |index: usize| mix(scalar(a.get(index)?)?, scalar(b.get(index)?)?);
+            let sample = if scale {
+                let (Some(x), Some(y)) = (component(0), component(1)) else {
+                    continue;
+                };
+                serde_json::json!([x, y])
+            } else {
+                let (Some(a), Some(b)) = (scalar(a), scalar(b)) else {
+                    continue;
+                };
+                let Some(angle) = mix(a, b) else { continue };
+                serde_json::json!(angle)
+            };
+            value.keyframes = Some(sample);
+            value.animated = Some(0);
+        }
+    }
+}
+
+fn interval(payload: &Value, frame: f32, composition_end: f32) -> Option<(&Value, &Value, f32)> {
     let keys = payload.as_array()?;
     let mut last = None;
     let mut selected = 0;
@@ -95,12 +160,12 @@ pub(super) fn seconds(payload: &Value, frame: f32, composition_end: f32) -> Opti
         selected -= 1;
     }
     let key = keys.get(selected)?;
-    let start = scalar(key.get("s")?)?;
+    let start = key.get("s")?;
     if key.get("h").and_then(Value::as_i64) == Some(1) {
-        return Some(start);
+        return Some((start, start, 0.));
     }
     let next = keys.get(selected + 1);
-    let stop = scalar(key.get("e").or_else(|| next?.get("s"))?)?;
+    let stop = key.get("e").or_else(|| next?.get("s"))?;
     let begin = scalar(key.get("t")?)?;
     let end = match next {
         Some(n) => scalar(n.get("t")?)?,
@@ -110,13 +175,27 @@ pub(super) fn seconds(payload: &Value, frame: f32, composition_end: f32) -> Opti
         return None;
     }
     let fraction = ((frame - begin) / (end - begin)).clamp(0.0, 1.0);
-    Some(start + (stop - start) * ease(key, fraction)?)
+    Some((start, stop, ease(key, fraction)?))
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
     use serde_json::json;
+    #[test]
+    fn cubic_scale_and_held_rotation_use_the_selected_frame() {
+        let mut layers:Vec<rasterlottie::Layer>=serde_json::from_value(json!([{"ty":3,"ks":{
+          "s":{"a":1,"k":[{"t":0,"s":[100,100],"o":{"x":[0.5,0.5],"y":[0,0]},"i":{"x":[0.5,0.5],"y":[0,0]}},{"t":10,"s":[180,20]}]},
+          "r":{"a":1,"k":[{"t":0,"s":[-35],"h":1},{"t":10,"s":[35]}]}
+        }}])).unwrap();
+        freeze(&mut layers, 5., 25.);
+        let t = layers[0].transform.as_ref().unwrap();
+        assert_eq!(
+            t.scale.as_ref().unwrap().keyframes,
+            Some(json!([110., 90.]))
+        );
+        assert_eq!(t.rotation.as_ref().unwrap().keyframes, Some(json!(-35.)));
+    }
     #[test]
     fn links_holds_and_terminal_marker() {
         let keys = json!([{"t":0,"s":[0]},{"t":10,"s":[2],"h":1},{"t":15,"s":5,"e":7},{"t":20}]);
