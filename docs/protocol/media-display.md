@@ -786,3 +786,25 @@ loaded all 268 tags over English plus a base-language row where present.
 This checks record decoding only. Host digits, integer plural selection
 and the outer Android string are explicit inputs. **Unknown** are device
 locale negotiation, runtime language changes and speech output.
+
+## Voice duration plurals
+
+**Confirmed** in [Android 2.26.43.72](apk/2.26.43.72-voice-plural/).
+`0Q6.<clinit>` assigns language groups to 36 `1VS` instances.
+`0Q6.A00` expands pt_PT using the twelve regions in `0Pt.<clinit>`.
+For integer units, `0Pq.A01` passes zero fractional operands to
+`1VS.A01` and maps masks 0, 1, 2, 4, 8 and 16 to pattern slots 0 through 5.
+The default slot supplies missing variants. A nonnegative signed 32-bit
+millisecond timer reaches at most 596 hours and 59 minutes or seconds per field.
+
+**Observed offline** with a local interpreter of the retained switch, comparisons,
+remainders and jumps. For each switch ID 0 through 35, including default 35,
+write one slot byte per integer 0 through 596 in ascending order. Both the
+interpreter and Rust produced 21,492 bytes with SHA-256
+`0cf70d2bce92122c1180ac9dcb07d871e641338c8a35845c7189e6043a9582b9`.
+Tests retain a fingerprint per rule. Romanian 101 selects other and Breton 73
+selects few. Use `duration::plural::rule("pt-PT")` for `Locale.quantity`.
+Unknown languages return None. This helper covers only whole timer units.
+
+**Unknown** on a device. The host still chooses the language fallback chain,
+digit characters and surrounding accessibility phrase. TalkBack output is untested.

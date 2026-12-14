@@ -1,0 +1,80 @@
+{
+  "plural0PqA01": {
+    "class": "LX/0Pq;",
+    "file": "plural0PqA01.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A01",
+    "method_shorty": "LLLI",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/voice_segments/duration/plural.rs"
+    ]
+  },
+  "plural0Ptclinit": {
+    "class": "LX/0Pt;",
+    "file": "plural0Ptclinit.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "<clinit>",
+    "method_shorty": "V",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/voice_segments/duration/plural.rs"
+    ]
+  },
+  "plural0Q6A00": {
+    "class": "LX/0Q6;",
+    "file": "plural0Q6A00.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A00",
+    "method_shorty": "VLL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/voice_segments/duration/plural.rs"
+    ]
+  },
+  "plural0Q6clinit": {
+    "class": "LX/0Q6;",
+    "file": "plural0Q6clinit.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "<clinit>",
+    "method_shorty": "V",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/voice_segments/duration/plural.rs"
+    ]
+  },
+  "plural1VSA01": {
+    "class": "LX/1VS;",
+    "file": "plural1VSA01.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A01",
+    "method_shorty": "IDIJJJ",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/voice_segments/duration/plural.rs"
+    ]
+  },
+  "plural1VSinit": {
+    "class": "LX/1VS;",
+    "file": "plural1VSinit.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "<init>",
+    "method_shorty": "VI",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/voice_segments/duration/plural.rs"
+    ]
+  }
+}

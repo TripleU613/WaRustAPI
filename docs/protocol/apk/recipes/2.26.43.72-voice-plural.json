@@ -1,0 +1,62 @@
+{
+  "apk_sha256": "887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e",
+  "include_exception_tables": true,
+  "include_register_flow": true,
+  "include_method_signatures": true,
+  "targets": {
+    "plural0Q6clinit": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/voice_segments/duration/plural.rs"
+      ],
+      "anchors": [],
+      "method": "<clinit>",
+      "method_shorty": "V",
+      "class": "LX/0Q6;"
+    },
+    "plural0Q6A00": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/voice_segments/duration/plural.rs"
+      ],
+      "anchors": [],
+      "method": "A00",
+      "method_shorty": "VLL",
+      "class": "LX/0Q6;"
+    },
+    "plural1VSinit": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/voice_segments/duration/plural.rs"
+      ],
+      "anchors": [],
+      "method": "<init>",
+      "method_shorty": "VI",
+      "class": "LX/1VS;"
+    },
+    "plural1VSA01": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/voice_segments/duration/plural.rs"
+      ],
+      "anchors": [],
+      "method": "A01",
+      "method_shorty": "IDIJJJ",
+      "class": "LX/1VS;"
+    },
+    "plural0PqA01": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/voice_segments/duration/plural.rs"
+      ],
+      "anchors": [],
+      "method": "A01",
+      "method_shorty": "LLLI",
+      "class": "LX/0Pq;"
+    },
+    "plural0Ptclinit": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/voice_segments/duration/plural.rs"
+      ],
+      "anchors": [],
+      "method": "<clinit>",
+      "method_shorty": "V",
+      "class": "LX/0Pt;"
+    }
+  }
+}

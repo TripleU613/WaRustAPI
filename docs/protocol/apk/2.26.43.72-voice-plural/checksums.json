@@ -1,0 +1,42 @@
+{
+  "inventory.json": {
+    "bytes": 2741,
+    "sha256": "362fcbfe5a062331bf8c4ee4c0eb6b616ee57b7a34d020c1a8b631aa9740a13a"
+  },
+  "manifest.json": {
+    "bytes": 1000,
+    "sha256": "af9eafff8b7060c2d4513d4adb98ec0d35c98c8b86dcf2b4ab47a31ae8fd25ef"
+  },
+  "plural0PqA01.txt": {
+    "bytes": 7737,
+    "sha256": "9e1758d859e9c1a1834243d1fed2a1a25c0adfba9f4fb88d2fb81ccb9e097295"
+  },
+  "plural0Ptclinit.txt": {
+    "bytes": 3335,
+    "sha256": "aa49393c06fe34a714452f6e3b12fa96bf3bb5b875dbd348265716751942587c"
+  },
+  "plural0Q6A00.txt": {
+    "bytes": 2407,
+    "sha256": "9cd12e0e150a30297a34540c0bd0796204ff24a495bd519346d6ef985e37366a"
+  },
+  "plural0Q6clinit.txt": {
+    "bytes": 13103,
+    "sha256": "fea4cf41ee9fdd4f8894a8d21f0e7d7b590269d6abe4a42f05b1a786b6b1f55d"
+  },
+  "plural1VSA01.txt": {
+    "bytes": 35361,
+    "sha256": "009ca01790aeaf0b3d8d1718a9c45271d38618d63dcdfd2576014e6170070580"
+  },
+  "plural1VSinit.txt": {
+    "bytes": 571,
+    "sha256": "17c69c10d72f248725b77385a4014d7e865652b33f8d7f6f60b0364aa56ce8df"
+  },
+  "targets.json": {
+    "bytes": 2219,
+    "sha256": "b37951400917eec6d9c65471c072fe80cd1657a91f85499ab3362a67fccc406b"
+  },
+  "tokens.json": {
+    "bytes": 23020,
+    "sha256": "eb23b56ce46354e68e6c09f38d69e568e8c3a7c012bc02450e15454531cb002a"
+  }
+}

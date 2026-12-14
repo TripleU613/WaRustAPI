@@ -1,5 +1,7 @@
 **Animated WAS timing (2026-12-14, offline).** [Scalar keyframes](docs/protocol/sticker-packs.md#animated-time-remapping) support holds, linear segments, cubic easing and incoming control correction on backwards paths. Expressions and unsupported curves retain the host fallback.
 
+**Voice duration plurals (2026-12-14, offline).** [All 36 integer rules](docs/protocol/media-display.md#voice-duration-plurals) match the APK trace for 0 through 596. Device speech and locale selection remain unverified.
+
 **Voice timer localization (2026-12-14, offline).** [Voice duration text](docs/protocol/media-display.md#voice-duration-text) resolves countdown patterns and elapsed descriptions from caller-provided CLDR data. Host speech remains unverified.
 
 **Voice recorder lifecycle (2026-12-14, offline).** [Window callbacks](docs/protocol/media-display.md#voice-recorder-lifecycle) cancel waveform work and stop preview playback on detach. The explicit delete action queues draft cleanup. Native callback timing remains unverified.
