@@ -1,0 +1,80 @@
+{
+  "apk_sha256": "887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e",
+  "include_exception_tables": true,
+  "include_register_flow": true,
+  "include_method_signatures": true,
+  "targets": {
+    "previewBWbA00": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_log/message_interactive.rs"
+      ],
+      "anchors": [],
+      "method": "A00",
+      "class": "LX/BWb;",
+      "method_shorty": "LL"
+    },
+    "previewBWcA00": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_log/message_interactive.rs"
+      ],
+      "anchors": [],
+      "method": "A00",
+      "class": "LX/BWc;",
+      "method_shorty": "L"
+    },
+    "previewBWdA00": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_log/message_interactive.rs"
+      ],
+      "anchors": [],
+      "method": "A00",
+      "class": "LX/BWd;",
+      "method_shorty": "I"
+    },
+    "previewBWdA01": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_log/message_interactive.rs"
+      ],
+      "anchors": [],
+      "method": "A01",
+      "class": "LX/BWd;",
+      "method_shorty": "L"
+    },
+    "previewBWjA0R": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_log/message_interactive.rs"
+      ],
+      "anchors": [],
+      "method": "A0R",
+      "class": "LX/BWj;",
+      "method_shorty": "LL"
+    },
+    "previewCORA0J": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_log/message_interactive.rs"
+      ],
+      "anchors": [],
+      "method": "A0J",
+      "class": "LX/COR;",
+      "method_shorty": "LL"
+    },
+    "previewCPTA03": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_log/message_interactive.rs"
+      ],
+      "anchors": [],
+      "method": "A03",
+      "class": "LX/CPT;",
+      "method_shorty": "LLL"
+    },
+    "previewStringUtilsA06": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_log/message_interactive.rs"
+      ],
+      "anchors": [],
+      "method": "A06",
+      "class": "Lcom/whatsapp/infra/core/util/string/StringUtils;",
+      "method_shorty": "LLL"
+    }
+  }
+}

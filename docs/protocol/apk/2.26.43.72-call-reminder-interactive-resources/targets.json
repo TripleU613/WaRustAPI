@@ -1,0 +1,93 @@
+{
+  "preview3q1A13": {
+    "class": "LX/3q1;",
+    "file": "preview3q1A13.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A13",
+    "method_shorty": "LLL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log/message_interactive.rs"
+    ]
+  },
+  "preview3q6A1Y": {
+    "class": "LX/3q6;",
+    "file": "preview3q6A1Y.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A1Y",
+    "method_shorty": "LLLI",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log/message_interactive.rs"
+    ]
+  },
+  "previewC01clinit": {
+    "class": "LX/C01;",
+    "file": "previewC01clinit.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "<clinit>",
+    "method_shorty": "V",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log/message_interactive.rs"
+    ]
+  },
+  "previewCOZA00": {
+    "class": "LX/COZ;",
+    "file": "previewCOZA00.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A00",
+    "method_shorty": "LLL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log/message_interactive.rs"
+    ]
+  },
+  "previewCOZA01": {
+    "class": "LX/COZ;",
+    "file": "previewCOZA01.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A01",
+    "method_shorty": "LLL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log/message_interactive.rs"
+    ]
+  },
+  "previewCOZA03": {
+    "class": "LX/COZ;",
+    "file": "previewCOZA03.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A03",
+    "method_shorty": "ZL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log/message_interactive.rs"
+    ]
+  },
+  "previewCOZclinit": {
+    "class": "LX/COZ;",
+    "file": "previewCOZclinit.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "<clinit>",
+    "method_shorty": "V",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log/message_interactive.rs"
+    ]
+  }
+}

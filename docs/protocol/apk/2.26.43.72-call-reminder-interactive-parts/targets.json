@@ -1,0 +1,80 @@
+{
+  "preview08wA0b": {
+    "class": "LX/08w;",
+    "file": "preview08wA0b.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0b",
+    "method_shorty": "LL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log/message_interactive.rs"
+    ]
+  },
+  "preview3q6A0i": {
+    "class": "LX/3q6;",
+    "file": "preview3q6A0i.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0i",
+    "method_shorty": "LLL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log/message_interactive.rs"
+    ]
+  },
+  "previewCP3A01": {
+    "class": "LX/CP3;",
+    "file": "previewCP3A01.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A01",
+    "method_shorty": "IL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log/message_interactive.rs"
+    ]
+  },
+  "previewCP3A05": {
+    "class": "LX/CP3;",
+    "file": "previewCP3A05.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A05",
+    "method_shorty": "LLL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log/message_interactive.rs"
+    ]
+  },
+  "previewCP3A06": {
+    "class": "LX/CP3;",
+    "file": "previewCP3A06.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A06",
+    "method_shorty": "ZL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log/message_interactive.rs"
+    ]
+  },
+  "previewCVVA08": {
+    "class": "LX/CVV;",
+    "file": "previewCVVA08.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A08",
+    "method_shorty": "Z",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log/message_interactive.rs"
+    ]
+  }
+}

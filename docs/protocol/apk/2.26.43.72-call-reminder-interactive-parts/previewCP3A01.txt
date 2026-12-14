@@ -1,0 +1,46 @@
+# APK-derived structural disassembly: LX/CP3;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A01(IL) flags=0x9 registers=3
+  # full signature: LX/CP3;->A01(Ljava/lang/String;)I
+  0000..0006 op=6e invoke-virtual {v2}, Ljava/lang/String;->hashCode()I
+  0006..0008 op=0a move-result v0
+  0008..000a op=12 const/4 v1, #0x0
+  000a..0010 op=2c sparse-switch v0, payload@0x8c, cases=[66937:@0x72, 69055:@0x5a, 2073509:@0x42, 66081660:@0x2a, 76105038:@0x12], default@0x10
+  0010..0012 op=0f return v1
+  0012..0016 op=1a const-string v0, "PHONE"
+  0016..001c op=6e invoke-virtual {v2, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+  001c..001e op=0a move-result v0
+  001e..0022 op=38 if-eqz v0, -0x7
+  0022..0028 op=14 const v0, #0x7f12345d
+  0028..002a op=0f return v0
+  002a..002e op=1a const-string v0, "EMAIL"
+  002e..0034 op=6e invoke-virtual {v2, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+  0034..0036 op=0a move-result v0
+  0036..003a op=38 if-eqz v0, -0x13
+  003a..0040 op=14 const v0, #0x7f12345b
+  0040..0042 op=0f return v0
+  0042..0046 op=1a const-string v0, "CNPJ"
+  0046..004c op=6e invoke-virtual {v2, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+  004c..004e op=0a move-result v0
+  004e..0052 op=38 if-eqz v0, -0x1f
+  0052..0058 op=14 const v0, #0x7f123459
+  0058..005a op=0f return v0
+  005a..005e op=1a const-string v0, "EVP"
+  005e..0064 op=6e invoke-virtual {v2, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+  0064..0066 op=0a move-result v0
+  0066..006a op=38 if-eqz v0, -0x2b
+  006a..0070 op=14 const v0, #0x7f12345c
+  0070..0072 op=0f return v0
+  0072..0076 op=1a const-string v0, "CPF"
+  0076..007c op=6e invoke-virtual {v2, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+  007c..007e op=0a move-result v0
+  007e..0082 op=38 if-eqz v0, -0x37
+  0082..0088 op=14 const v0, #0x7f12345a
+  0088..008a op=0f return v0
+  008a..008c op=00 nop
+  008c..00b8 op=00 sparse-switch-payload size=5
+  # exception table: 0 try range(s)
+.end method

@@ -1,0 +1,34 @@
+# APK-derived structural disassembly: LX/CVV;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A08(Z) flags=0x11 registers=3
+  # full signature: LX/CVV;->A08()Z
+  0000..0004 op=54 iget-object v0, v2, LX/CVV;->A03:LX/CV4;
+  0004..0008 op=38 if-eqz v0, +0x29
+  0008..000c op=52 iget v1, v2, LX/CVV;->A00:I
+  000c..000e op=12 const/4 v0, #0x3
+  000e..0012 op=33 if-ne v1, v0, +0x24
+  0012..0016 op=1a const-string v0, "review_and_pay"
+  0016..001c op=71 invoke-static {v2, v0}, LX/B1y;->A1T(LX/CVV;Ljava/lang/String;)Z
+  001c..001e op=0a move-result v0
+  001e..0022 op=39 if-nez v0, +0x1a
+  0022..0026 op=1a const-string v0, "review_order"
+  0026..002c op=71 invoke-static {v2, v0}, LX/B1y;->A1T(LX/CVV;Ljava/lang/String;)Z
+  002c..002e op=0a move-result v0
+  002e..0032 op=38 if-eqz v0, +0x12
+  0032..0036 op=1a const-string v0, "payment_method"
+  0036..003c op=71 invoke-static {v2, v0}, LX/B1y;->A1T(LX/CVV;Ljava/lang/String;)Z
+  003c..003e op=0a move-result v0
+  003e..0042 op=38 if-eqz v0, +0xa
+  0042..0046 op=1a const-string v0, "payment_status"
+  0046..004c op=71 invoke-static {v2, v0}, LX/B1y;->A1T(LX/CVV;Ljava/lang/String;)Z
+  004c..004e op=0a move-result v0
+  004e..0052 op=39 if-nez v0, +0x4
+  0052..0054 op=12 const/4 v0, #0x1
+  0054..0056 op=0f return v0
+  0056..0058 op=12 const/4 v0, #0x0
+  0058..005a op=0f return v0
+  # exception table: 0 try range(s)
+.end method

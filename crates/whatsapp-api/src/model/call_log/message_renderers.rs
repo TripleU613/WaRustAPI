@@ -174,6 +174,11 @@ impl ReminderRenderer {
                 None,
                 Some(super::ReminderDetail::Interactive(parts)),
             ) => Some(parts.compose()),
+            (
+                "Cqh" | "Cqr" | "Cql" | "Cqm" | "Cqs",
+                None,
+                Some(super::ReminderDetail::InteractiveSource(source)),
+            ) => source.resolve()?,
             _ => None,
         };
         let input = ReminderRenderInputs {

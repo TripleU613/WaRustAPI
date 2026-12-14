@@ -1,0 +1,22 @@
+# APK-derived structural disassembly: LX/08w;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A0b(LL) flags=0x19 registers=5
+  # full signature: LX/08w;->A0b([Ljava/lang/Object;)Ljava/util/List;
+  0000..0002 op=12 const/4 v0, #0x0
+  0002..0008 op=71 invoke-static {v4, v0}, LX/00l;->A09(Ljava/lang/Object;I)V
+  0008..000c op=22 new-instance v3, Ljava/util/ArrayList;
+  000c..0012 op=70 invoke-direct {v3}, Ljava/util/ArrayList;-><init>()V
+  0012..0014 op=21 array-length v2, v4
+  0014..0016 op=12 const/4 v1, #0x0
+  0016..001a op=35 if-ge v1, v2, +0xc
+  001a..001e op=46 aget-object v0, v4, v1
+  001e..0022 op=38 if-eqz v0, +0x5
+  0022..0028 op=6e invoke-virtual {v3, v0}, Ljava/util/AbstractCollection;->add(Ljava/lang/Object;)Z
+  0028..002c op=d8 add-int/lit8 v1, v1, #0x1
+  002c..002e op=28 goto -0xb
+  002e..0030 op=11 return-object v3
+  # exception table: 0 try range(s)
+.end method

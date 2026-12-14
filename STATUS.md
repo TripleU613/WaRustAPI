@@ -1,3 +1,5 @@
+**Specialized interactive reminders (2026-12-13, offline).** [Caption dispatch](docs/protocol/call-log.md#specialized-interactive-captions) selects the English preview from local fields and settings. Formatted amounts, checkout lookup keys and parsed action data remain local inputs. Handset output is unverified.
+
 **Album and interactive reminders (2026-12-13, offline).** [Caption selection](docs/protocol/call-log.md#album-and-interactive-caption-sources) now applies child mentions before spoiler masking and uses sent counts for selected captions. Base interactive captions join nonempty fields. Subtype overrides and handset display remain unverified.
 
 **Reminder mentions (2026-12-13, offline).** [English mention replacement](docs/protocol/call-log.md#reminder-mention-rendering) uses supplied metadata and local name sources before SDK space cleanup. Device settings and handset output remain unverified.

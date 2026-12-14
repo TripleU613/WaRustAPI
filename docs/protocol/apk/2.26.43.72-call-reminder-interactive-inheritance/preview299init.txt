@@ -1,0 +1,23 @@
+# APK-derived structural disassembly: LX/299;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method <init>(VL) flags=0x10001 registers=5
+  # full signature: LX/299;-><init>(LX/CVV;)V
+  0000..0004 op=13 const/16 v0, #0x18be
+  0004..000a op=71 invoke-static {v0}, LX/00T;->A03(I)Ljava/lang/Object;
+  000a..000c op=0c move-result-object v2
+  000c..0010 op=1f check-cast v2, LX/C3C;
+  0010..0014 op=13 const/16 v0, #0x42
+  0014..001a op=71 invoke-static {v0}, LX/00D;->A02(I)Ljava/lang/Object;
+  001a..001c op=0c move-result-object v1
+  001c..0020 op=1f check-cast v1, LX/08Y;
+  0020..0022 op=12 const/4 v0, #0x0
+  0022..0028 op=70 invoke-direct {v3, v1, v0, v4, v2}, LX/BWc;-><init>(LX/08Y;LX/18U;LX/CVV;LX/C3C;)V
+  0028..002e op=71 invoke-static {}, LX/00J;->A00()Landroid/app/Application;
+  002e..0030 op=0c move-result-object v0
+  0030..0034 op=5b iput-object v0, v3, LX/299;->A00:Landroid/app/Application;
+  0034..0036 op=0e return-void
+  # exception table: 0 try range(s)
+.end method

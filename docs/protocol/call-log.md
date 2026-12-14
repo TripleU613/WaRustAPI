@@ -2017,5 +2017,50 @@ yield an empty string, which suppresses the Cqs fallback.
 **Inferred.** Use ReminderDetail::AlbumSource for locally loaded items
 or Album for previously formatted captions. Use Interactive for the base
 formatter on kinds 45, 52, 54, 55, 57, 62, 97 and 111. An explicit resolved
-string wins for custom formatters. **Unknown.** Subclass overrides, live
-child order, settings, localized output and handset display remain unverified.
+string wins for custom formatters. **Unknown.** Live child order, settings, localized output and handset display remain unverified. See [specialized captions](#specialized-interactive-captions).
+
+
+### Specialized interactive captions
+
+**Confirmed in Android 2.26.43.72.** [1aj.A00](apk/2.26.43.72-call-reminder-caption-types/preview1ajA00.txt)
+switches on CVV.A00, distinct from the outer message kind.
+[CVV.A00()](apk/2.26.43.72-call-reminder-interactive-selector/previewCVVA00.txt)
+reads the [first action](apk/2.26.43.72-call-reminder-interactive-body/preview07ZA0v.txt).
+The constructor calls and [subclass constructors](apk/2.26.43.72-call-reminder-interactive-inheritance/)
+show which classes reuse BWc or COR. The [A0L overrides](apk/2.26.43.72-call-reminder-interactive-overrides/)
+and [helper methods](apk/2.26.43.72-call-reminder-interactive-helpers/) supply the following English previews.
+
+| CVV type | Selection and visible result |
+|---|---|
+| 1, 2, 6 | Base COR composition. |
+| 3 | BWZ uses “Asked to split a payment” for split_payment. BWd uses “Account details” for upr in region ID, “Payment request” for other upr, otherwise the eligible formatted amount or base text. |
+| 5, 9 | Call permission wins first (298, “Call request”). CVU.A04 values 2, 3 and 5 then select BWc behavior ahead of order, reminder and passkey labels. |
+| 7 | BWa returns null unless setting 0x123c enables the base caption. This permits Cqs to use its fallback even though an empty base string would suppress it. |
+| 10 | BWb uses the first supported nonempty key or falls back to the base. [CP3.A05](apk/2.26.43.72-call-reminder-interactive-parts/previewCP3A05.txt) removes one leading +55 for PHONE only. |
+
+With the ordinary flow subtype, 296 replaces the header with “Verify it’s
+you with a passkey”. BWj joins a payment reminder title and body with one
+space and replaces LF with spaces. Only a present reminder with a missing
+title uses “Payment due”. [08w.A0b](apk/2.26.43.72-call-reminder-interactive-parts/preview08wA0b.txt)
+filters nulls while retaining empty parts. BWk joins the [order status](apk/2.26.43.72-call-reminder-interactive-labels/previewCPTclinit.txt)
+and [order body](apk/2.26.43.72-call-reminder-interactive-body/previewBWkA0J.txt)
+on LF. Setting 0x401c suppresses the reference. [BWc.A00](apk/2.26.43.72-call-reminder-interactive-helpers/previewBWcA00.txt)
+selects choices text only for an empty base caption with both 0x61ef and
+0x8bde enabled. Message state and 0x8614 decide which text has priority.
+[B3u.A0I](apk/2.26.43.72-call-reminder-interactive-body/previewB3uA0I.txt)
+handles checkout labels separately from the ordinary header and footer.
+
+**Confirmed in the same build.** [COZ tables](apk/2.26.43.72-call-reminder-interactive-resources/previewCOZclinit.txt)
+use CJC.A00 for shorter review labels and a separate payment method table.
+[B3u.A0I](apk/2.26.43.72-call-reminder-interactive-body/previewB3uA0I.txt)
+uses the 0x109c content update setting for payment status. Unknown keys
+leave the body alone. [CPT.A06](apk/2.26.43.72-call-reminder-interactive-inheritance/previewCPTA06.txt)
+matches order status names case-insensitively. Rust folds ASCII for the
+eleven English keys.
+
+**Inferred.** ReminderDetail::InteractiveSource accepts a local snapshot.
+An explicit resolved value wins. Unsupported types delegate in Rust where
+Android throws. Supply region, eligible formatted amount, parsed choices,
+order data and the checkout lookup key from local sources. An explicit checkout label overrides lookup. No payment is made.
+**Unknown.** Actual settings, upstream data availability, non-English
+resources and handset output remain unverified.

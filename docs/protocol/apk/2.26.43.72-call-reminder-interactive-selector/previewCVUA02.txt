@@ -1,0 +1,22 @@
+# APK-derived structural disassembly: LX/CVU;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A02(ZZ) flags=0x11 registers=4
+  # full signature: LX/CVU;->A02(Z)Z
+  0000..0004 op=52 iget v1, v2, LX/CVU;->A04:I
+  0004..0006 op=12 const/4 v0, #0x2
+  0006..000a op=33 if-ne v1, v0, +0x10
+  000a..000c op=12 const/4 v1, #0x1
+  000c..0010 op=38 if-eqz v3, +0xc
+  0010..0014 op=54 iget-object v0, v2, LX/CVU;->A0H:Ljava/util/List;
+  0014..0018 op=38 if-eqz v0, +0x9
+  0018..001e op=71 invoke-static {v0}, LX/3q1;->A1Z(Ljava/util/List;)Z
+  001e..0020 op=0a move-result v0
+  0020..0024 op=33 if-ne v0, v1, +0x3
+  0024..0026 op=0f return v1
+  0026..0028 op=12 const/4 v0, #0x0
+  0028..002a op=0f return v0
+  # exception table: 0 try range(s)
+.end method

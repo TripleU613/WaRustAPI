@@ -21,6 +21,8 @@ pub enum ReminderDetail<'a> {
     File(super::ReminderFile<'a>),
     /// COR.A0L base implementation, after 1aj.A00 selects the resolver.
     Interactive(super::ReminderInteractiveCaption<'a>),
+    /// 1aj.A00 dispatch from local interactive data and settings.
+    InteractiveSource(&'a super::ReminderInteractive<'a>),
     /// 2J1.B0g with child message metadata in source order.
     AlbumSource {
         /// Resolved photo count.
