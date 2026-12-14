@@ -1,9 +1,52 @@
-//! Default text in Android 2.26.43.72 resources.arsc. No spans or formatting.
+//! Compiled text in Android 2.26.43.72 resources.arsc. No spans or formatting.
 use super::super::{Quantity, integer, take, word};
 use super::Translations;
+use std::collections::BTreeMap;
 
-/// Borrowed default configuration for the app package's plain and plural resources.
+/// Text selected from a compiled configuration, including the default.
+#[derive(Debug, PartialEq)]
+pub struct Compiled {
+    /// Locale tag, "night", or "default".
+    pub qualifier: String,
+    /// Raw template before argument substitution.
+    pub text: String,
+}
+
+// Android 2.26.43.72 ResTable_config at type +20. Ignore unsupported
+// qualifiers instead of treating them as generic language overrides.
+fn qualifier(ty: &[u8]) -> Option<String> {
+    let config = ty.get(20..84)?;
+    if config[..4] != 64u32.to_le_bytes() || config[4..8] != [0; 4] {
+        return None;
+    }
+    let mut extra = [0; 52];
+    if config[29] == 0x20 && config[8..12] == [0; 4] {
+        extra[17] = 0x20;
+        return (config[12..] == extra).then(|| "night".to_owned());
+    }
+    if config[12..] != extra {
+        return None;
+    }
+    if config[8..12] == [0; 4] {
+        return Some(String::new());
+    }
+    if !config[8..10].iter().all(u8::is_ascii_lowercase) {
+        return None;
+    }
+    let mut tag = std::str::from_utf8(&config[8..10]).ok()?.to_owned();
+    if config[10..12] != [0; 2] {
+        if !config[10..12].iter().all(u8::is_ascii_uppercase) {
+            return None;
+        }
+        tag.push('-');
+        tag.push_str(std::str::from_utf8(&config[10..12]).ok()?);
+    }
+    Some(tag)
+}
+
+/// Borrowed compiled configurations for the app package's plain and plural resources.
 pub struct Defaults<'a> {
+    configs: BTreeMap<String, [Option<&'a [u8]>; 2]>,
     pool: &'a [u8],
     plain: &'a [u8],
     plural: &'a [u8],
@@ -34,7 +77,7 @@ fn chunk<'a>(rest: &mut &'a [u8]) -> Option<(usize, usize, &'a [u8])> {
 }
 
 impl<'a> Defaults<'a> {
-    /// Parse the uncompressed resources.arsc member. Only dense default
+    /// Parse the uncompressed resources.arsc member. Only dense
     /// string and plural types from package 0x7f are used.
     pub fn parse(mut data: &'a [u8]) -> Option<Self> {
         let (2, 12, table) = chunk(&mut data)? else {
@@ -57,12 +100,26 @@ impl<'a> Defaults<'a> {
             return None;
         }
         let mut types = package.get(288..)?;
+        let mut configs = BTreeMap::new();
         let mut plain = None;
         let mut plural = None;
         while !types.is_empty() {
             let (kind, header, ty) = chunk(&mut types)?;
             // ResTable_type: 20 fixed bytes then 64-byte ResTable_config.
-            if kind != 513 || header != 84 || ty[9] != 0 || ty[24..84].iter().any(|&v| v != 0) {
+            if kind != 513 || header != 84 || ty[9] != 0 || !matches!(ty[8], 0x10 | 0x12) {
+                continue;
+            }
+            let Some(tag) = qualifier(ty) else {
+                continue;
+            };
+            if !tag.is_empty() {
+                let index = usize::from(ty[8] == 0x10);
+                if configs.entry(tag).or_insert([None; 2])[index]
+                    .replace(ty)
+                    .is_some()
+                {
+                    return None;
+                }
                 continue;
             }
             match ty[8] {
@@ -72,6 +129,7 @@ impl<'a> Defaults<'a> {
             }
         }
         Some(Self {
+            configs,
             pool,
             plain: plain?,
             plural: plural?,
@@ -79,12 +137,15 @@ impl<'a> Defaults<'a> {
     }
 
     /// Read one default string, following bounded in-package aliases.
-    pub fn get(&self, mut id: u32) -> Option<String> {
+    pub fn get(&self, id: u32) -> Option<String> {
+        self.plain_from(self.plain, id)
+    }
+    fn plain_from(&self, ty: &[u8], mut id: u32) -> Option<String> {
         for _ in 0..8 {
             if id >> 16 != 0x7f12 {
                 return None;
             }
-            let mut record = entry(self.plain, id)?;
+            let mut record = entry(ty, id)?;
             if word(&mut record)? != 8 || word(&mut record)? & 1 != 0 {
                 return None;
             }
@@ -102,10 +163,13 @@ impl<'a> Defaults<'a> {
     /// Read the selected default plural template, falling back to other.
     /// The caller supplies the category, as for Translations::quantity.
     pub fn quantity(&self, id: u32, category: Quantity) -> Option<String> {
+        self.plural_from(self.plural, id, category)
+    }
+    fn plural_from(&self, ty: &[u8], id: u32, category: Quantity) -> Option<String> {
         if id >> 16 != 0x7f10 {
             return None;
         }
-        let mut record = entry(self.plural, id)?;
+        let mut record = entry(ty, id)?;
         if word(&mut record)? != 16 || word(&mut record)? & 1 == 0 {
             return None;
         }
@@ -124,6 +188,58 @@ impl<'a> Defaults<'a> {
             }
         }
         string(self.pool, forms[category as usize].or(forms[0])?)
+    }
+
+    /// Look up a compiled override only, using a literal table qualifier
+    /// such as "es-ES", "es" or "night". No parent lookup is performed.
+    pub fn direct(&self, tag: &str, id: u32, category: Option<Quantity>) -> Option<String> {
+        let tables = self.configs.get(tag)?;
+        match category {
+            Some(q) => self.plural_from(tables[1]?, id, q),
+            None => self.plain_from(tables[0]?, id),
+        }
+    }
+
+    /// Resolve compiled text after an absent pack result. Uses exact locale,
+    /// APK language parents, night and default in that order. This is a
+    /// bounded lookup for the observed configurations. Pass language, region
+    /// and script in that order, with empty strings for absent components.
+    pub fn configured(
+        &self,
+        locale: (&str, &str, &str),
+        night: bool,
+        id: u32,
+        category: Option<Quantity>,
+    ) -> Option<Compiled> {
+        let (lang, region, script) = locale;
+        let mut tags = super::super::language::parents(lang, region, script);
+        if !tags.is_empty() {
+            let base = match lang {
+                "he" => "iw",
+                "id" => "in",
+                "fil" => "tl",
+                other => other,
+            };
+            if !tags.iter().any(|t| t == base) {
+                tags.insert(0, base.to_owned());
+            }
+        }
+        for tag in tags
+            .into_iter()
+            .rev()
+            .chain(night.then(|| "night".to_owned()))
+        {
+            if let Some(text) = self.direct(&tag, id, category) {
+                return Some(Compiled {
+                    qualifier: tag,
+                    text,
+                });
+            }
+        }
+        Some(Compiled {
+            qualifier: "default".into(),
+            text: self.resolve(None, id, category)?,
+        })
     }
 
     /// Try the locale's ordered pack rows first, then the default configuration.
@@ -239,6 +355,20 @@ mod tests {
     }
 
     #[test]
+    fn supported_qualifiers_only() {
+        let mut ty = [0; 84];
+        ty[20] = 64;
+        assert_eq!(qualifier(&ty).as_deref(), Some(""));
+        ty[49] = 32;
+        assert_eq!(qualifier(&ty).as_deref(), Some("night"));
+        ty[28..32].copy_from_slice(b"frCA");
+        assert_eq!(qualifier(&ty), None);
+        ty[49] = 0;
+        assert_eq!(qualifier(&ty).as_deref(), Some("fr-CA"));
+        ty[32] = 1;
+        assert_eq!(qualifier(&ty), None);
+    }
+    #[test]
     fn aliases_plural_slots_and_default_selection() {
         let mut pool = vec![0; 28];
         pool[8] = 2;
@@ -260,11 +390,30 @@ mod tests {
         for (attr, index) in [(6, 1), (4, 0)] {
             plural.extend([attr, 0, 0, 1, 8, 0, 0, 3, index, 0, 0, 0]);
         }
-        let d = Defaults {
+        let mut local = ty(1);
+        local.extend(0u32.to_le_bytes());
+        local.extend([8, 0, 0, 0, 0, 0, 0, 0, 8, 0, 0, 3, 1, 0, 0, 0]);
+        let mut d = Defaults {
+            configs: BTreeMap::new(),
             pool: &pool,
             plain: &plain,
             plural: &plural,
         };
+        for tag in ["night", "fr", "fr-CA", "zh-CN", "zh-TW", "iw"] {
+            d.configs.insert(tag.into(), [Some(&local), None]);
+        }
+        for (locale, night, expected) in [
+            (("fr", "CA", ""), true, "fr-CA"),
+            (("fr", "BE", ""), true, "fr"),
+            (("he", "IL", ""), false, "iw"),
+            (("zh", "TW", "Hans"), false, "zh-CN"),
+            (("en", "US", ""), true, "night"),
+            (("en", "US", ""), false, "default"),
+        ] {
+            let result = d.configured(locale, night, 0x7f120000, None).unwrap();
+            assert_eq!(result.qualifier, expected);
+            assert_eq!(result.text, if expected == "default" { "a" } else { "b" });
+        }
         assert_eq!(d.resolve(None, 0x7f120000, None).as_deref(), Some("a"));
         assert_eq!(d.get(0x7f120002), None);
         assert_eq!(d.get(0x7f120003), None);

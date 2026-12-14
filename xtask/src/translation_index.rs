@@ -39,7 +39,7 @@ fn xz(input: &[u8], size: usize) -> Option<Vec<u8>> {
     (child.wait().ok()?.success() && ok).then_some(output)
 }
 
-fn selection(tag: &str) -> Result<Option<Translations>, String> {
+fn selection(tag: &str) -> Result<(&str, &str, &str), String> {
     let parts: Vec<_> = tag.split('-').collect();
     let (lang, script, region) = match parts.as_slice() {
         [l] => (*l, "", ""),
@@ -59,7 +59,7 @@ fn selection(tag: &str) -> Result<Option<Translations>, String> {
     {
         return Err(format!("invalid locale {tag}"));
     }
-    Ok(Translations::for_locale(lang, region, script))
+    Ok((lang, region, script))
 }
 
 pub fn run(
@@ -68,18 +68,44 @@ pub fn run(
     audit_streams: bool,
     decode_text: bool,
     locale: Option<&str>,
+    night: bool,
+    form: Option<&str>,
 ) -> Result<(), String> {
     let id =
         u32::from_str_radix(id.strip_prefix("0x").unwrap_or(id), 16).map_err(|e| e.to_string())?;
     let mut zip = zip::ZipArchive::new(std::fs::File::open(path).map_err(|e| e.to_string())?)
         .map_err(|e| e.to_string())?;
-    let selected = locale.map(selection).transpose()?.flatten();
-    let category = (id < 0x7f12_0000).then_some(Quantity::Other);
+    let in_pack = matches!(id,0x7f120000..=0x7f12565f|0x7f100000..=0x7f100373);
+    if !in_pack && (!decode_text || !matches!(id,0x7f120000..=0x7f125c09|0x7f100000..=0x7f10037c)) {
+        return Err("unsupported resource ID or compiled-only ID without --decode-text".into());
+    }
+    let parts = locale.map(selection).transpose()?;
+    let selected = parts
+        .filter(|_| in_pack)
+        .and_then(|(l, r, s)| Translations::for_locale(l, r, s));
+    let category = if id >> 16 == 0x7f10 {
+        Some(match form.unwrap_or("other") {
+            "other" => Quantity::Other,
+            "zero" => Quantity::Zero,
+            "one" => Quantity::One,
+            "two" => Quantity::Two,
+            "few" => Quantity::Few,
+            "many" => Quantity::Many,
+            _ => return Err("invalid category".into()),
+        })
+    } else if form.is_some() {
+        return Err("--category requires a plural ID".into());
+    } else {
+        None
+    };
     let mut translated = None;
     let mut matched = false;
     let mut rows = Vec::new();
     let mut streams = Vec::new();
     for i in 0..zip.len() {
+        if !in_pack && !audit_streams {
+            break;
+        }
         let file = zip.by_index_raw(i).map_err(|e| e.to_string())?;
         let name = file.name().map_err(|e| e.to_string())?.into_owned();
         if !name.starts_with("assets/compressed/strings/strings_") || !name.ends_with(".spo") {
@@ -119,6 +145,9 @@ pub fn run(
                 streams.push(serde_json::json!({"asset":name,"index":index,"method":c.method,"bytes":c.size,"decoded_bytes":c.decoded_bytes,"expected_xxh64":format!("{:016x}",c.checksum),"verified":c.verified,"blocks":blocks}));
             }
         }
+        if !in_pack {
+            continue;
+        }
         for r in inspect(&bytes, id, xz)
             .ok_or_else(|| format!("check ID, xz and archive format for {name}"))?
         {
@@ -138,7 +167,7 @@ pub fn run(
             rows.push(row);
         }
     }
-    if rows.is_empty() {
+    if in_pack && rows.is_empty() {
         return Err("no translation archives".into());
     }
     let mut output = serde_json::json!({"resource":format!("{id:#010x}"),"rows":rows});
@@ -158,18 +187,22 @@ pub fn run(
         }
         let defaults = Defaults::parse(&bytes).ok_or("unsupported resources.arsc")?;
         let fallback = defaults.resolve(None, id, category);
-        if let Some(tag) = locale {
+        if let Some((tag, parts)) = locale.zip(parts) {
             if selected.is_some() && !matched {
                 return Err(format!("missing selected pack for {tag}"));
             }
-            let source = if translated.is_some() {
-                "pack"
-            } else if fallback.is_some() {
-                "default"
-            } else {
-                "missing"
+            let compiled = defaults.configured(parts, night, id, category);
+            let source = match (&translated, &compiled) {
+                (Some(_), _) => "pack",
+                (_, Some(c)) if c.qualifier == "default" => "default",
+                (_, Some(_)) => "compiled",
+                _ => "missing",
             };
-            output["selection"] = serde_json::json!({"locale":tag,"asset":selected.as_ref().map(Translations::asset),"source":source,"text":translated.as_ref().or(fallback.as_ref())});
+            output["selection"] = serde_json::json!({"locale":tag,"night":night,"asset":selected.as_ref().map(Translations::asset),"source":source,
+            "qualifier":compiled.as_ref().filter(|_|translated.is_none()).map(|c|&c.qualifier),"text":translated.as_ref().or_else(||compiled.as_ref().map(|c|&c.text))});
+        }
+        if let Some(form) = form {
+            output["category"] = form.into();
         }
         output["default_text"] = fallback.into();
     }
@@ -182,14 +215,8 @@ mod tests {
     use super::*;
     #[test]
     fn locale_selection() {
-        assert!(selection("en-US").unwrap().is_none());
-        assert!(
-            selection("zh-Hans-CN")
-                .unwrap()
-                .unwrap()
-                .asset()
-                .ends_with("zh-rCN.spo")
-        );
+        assert_eq!(selection("en-US").unwrap(), ("en", "US", ""));
+        assert_eq!(selection("zh-Hans-CN").unwrap(), ("zh", "CN", "Hans"));
         for bad in ["en-", "EN", "es-es", "zh-hans", "en--GB", "en-US-x"] {
             assert!(selection(bad).is_err());
         }

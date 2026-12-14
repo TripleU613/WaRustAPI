@@ -1,5 +1,7 @@
 **Animated WAS timing (2026-12-14, offline).** [Scalar keyframes](docs/protocol/sticker-packs.md#animated-time-remapping) support holds, linear segments, cubic easing and incoming control correction on backwards paths. Expressions and unsupported curves retain the host fallback.
 
+**Compiled locale and night text (2026-12-14, offline).** [135 nondefault tables](docs/protocol/media-display.md#compiled-resource-qualifiers) add 50,481 strings and 340 plural groups. The CLI accepts compiled-only IDs, quantity categories and night mode. Selection order is inferred.
+
 **Compiled text fallback (2026-12-14, offline).** [Default resources](docs/protocol/media-display.md#compiled-text-fallback) supply 22,888 strings and 864 plural groups. The locale selector checks pack parents before the default table. Android configuration matching remains open.
 
 **All reference translation packs (2026-12-14, offline).** [Mode 9 text decoding](docs/protocol/media-display.md#mode-9-text-pools) completes all 493 column and 62 member checksums on Android 2.26.43.72. Device rendering remains untested.

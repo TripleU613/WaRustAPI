@@ -1144,3 +1144,36 @@ rows. The source field identifies where the lookup succeeded.
 **Unknown.** Android configuration ranking beyond the default table,
 spans, device rendering and quantity selection at runtime are outside
 this lookup. The caller chooses a quantity category in Rust.
+
+## Compiled resource qualifiers
+
+**Confirmed by static inspection.** Android 2.26.43.72,
+[0GL.A02](apk/2.26.43.72-translation-index/index0GLA02.txt) and
+[0Fc.A0N](apk/2.26.43.72-translation-quantities/quantity0FcA0N.txt)
+limit pack keys. The app's resources.arsc package 0x7f has larger
+dense string and plural arrays with 23,562 and 893 slots. In each
+84-byte type header the configuration starts at byte 20. Language
+and country occupy bytes 28–31. The only non-locale override has
+UI mode 0x20 at byte 49 and no other selectors. Combined or unknown
+configurations are skipped. This extends the earlier default lookup.
+
+**Observed offline.** Enumerating populated offsets independently and
+then reading each through Defaults::direct yielded 50,481 string
+overrides (70 locale tables plus 43 entries in one night table)
+and 340 groups across 64 plural tables. All six category lookups
+succeeded per group including fallback to other. The compiled forms
+include 340 other, 226 one, 40 few, 11 many, 10 two and 4 zero.
+No handset was used.
+
+**Inferred.** The CLI checks the selected pack first within its ID
+range. After a miss it tries compiled entries in reverse APK parent
+order, then optional night and the unqualified default. A compiled-only
+ID has no pack rows. Direct row output and default_text remain separate
+from selection. Verify with
+`cargo run --locked -p xtask -- apk-translation-index WhatsApp.1.apk --decode-text --locale es-ES --category one --id 0x7f100374`.
+The selected qualifier was es-ES. Using en-US with --night and
+0x7f12570a selected night. For 0x7f125c09, fr-CA selected fr-CA and
+he selected iw. All four differed from the compiled default.
+
+**Unknown.** Full Android locale ranking, device-specific configuration
+changes, span rendering and runtime quantity rules remain unverified.
