@@ -1,0 +1,42 @@
+{
+  "inventory.json": {
+    "bytes": 2741,
+    "sha256": "362fcbfe5a062331bf8c4ee4c0eb6b616ee57b7a34d020c1a8b631aa9740a13a"
+  },
+  "manifest.json": {
+    "bytes": 1000,
+    "sha256": "af9eafff8b7060c2d4513d4adb98ec0d35c98c8b86dcf2b4ab47a31ae8fd25ef"
+  },
+  "previewViewonAttachedToWindow.txt": {
+    "bytes": 938,
+    "sha256": "73892258875855324b1e4278124b41196b0954cf9964e1d7b5a91082ca4da760"
+  },
+  "previewViewonDetachedFromWindow.txt": {
+    "bytes": 708,
+    "sha256": "430141ab327ad7f655401786fd7b0c1202d14795f6c799156dbe714ad9f2dddb"
+  },
+  "previewViewonWindowVisibilityChanged.txt": {
+    "bytes": 1109,
+    "sha256": "8e8f641e836defaaa3cacd3a352ca28373b3b0861bae9f6a92d2eaf63f5ba069"
+  },
+  "previewViewsetLoopIndefinitely.txt": {
+    "bytes": 618,
+    "sha256": "cf46287ef0cb453a6ed631f63600c60401c1b2605d08ddbb05bf612a5322ab18"
+  },
+  "previewViewsetMaxLoops.txt": {
+    "bytes": 594,
+    "sha256": "ac9eea9b20c73249ab68424913968513a55b21518ddd99a7784557ca5e5eb0e3"
+  },
+  "previewViewsetRepeatCount.txt": {
+    "bytes": 2098,
+    "sha256": "62e12fa681e2afdbf7af6e02c6ffd781aa7158a0a22a2968452994c489f1b132"
+  },
+  "targets.json": {
+    "bytes": 2626,
+    "sha256": "c8374afa07a8d80ef7cc18e0788dc392ff15baf37dbf0dbcdd9989509298bbc7"
+  },
+  "tokens.json": {
+    "bytes": 23020,
+    "sha256": "eb23b56ce46354e68e6c09f38d69e568e8c3a7c012bc02450e15454531cb002a"
+  }
+}

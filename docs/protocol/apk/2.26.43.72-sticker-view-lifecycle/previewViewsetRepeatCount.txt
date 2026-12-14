@@ -1,0 +1,40 @@
+# APK-derived structural disassembly: Lcom/whatsapp/stickers/StickerView;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method setRepeatCount(VL) flags=0x12 registers=4
+  # full signature: Lcom/whatsapp/stickers/StickerView;->setRepeatCount(Landroid/graphics/drawable/Drawable;)V
+  0000..0006 op=70 invoke-direct {v2}, Lcom/whatsapp/stickers/StickerView;->getMediaSettingsStore()LX/CKB;
+  0006..0008 op=0c move-result-object v0
+  0008..000c op=55 iget-boolean v0, v0, LX/CKB;->A03:Z
+  000c..0010 op=38 if-eqz v0, +0x1b
+  0010..0014 op=20 instance-of v0, v3, LX/8wP;
+  0014..0018 op=38 if-eqz v0, +0x18
+  0018..001c op=1f check-cast v3, LX/8wP;
+  001c..0020 op=55 iget-boolean v0, v2, Lcom/whatsapp/stickers/StickerView;->A03:Z
+  0020..0024 op=5c iput-boolean v0, v3, LX/8wP;->A02:Z
+  0024..0028 op=52 iget v1, v2, Lcom/whatsapp/stickers/StickerView;->A00:I
+  0028..002c op=55 iget-boolean v0, v3, LX/8wP;->A03:Z
+  002c..0030 op=38 if-eqz v0, +0x20
+  0030..0034 op=52 iget v0, v3, LX/8wP;->A01:I
+  0034..0038 op=35 if-ge v0, v1, +0x7
+  0038..003c op=59 iput v1, v3, LX/8wP;->A01:I
+  003c..003e op=12 const/4 v0, #0x0
+  003e..0042 op=59 iput v0, v3, LX/8wP;->A00:I
+  0042..0044 op=0e return-void
+  0044..0048 op=20 instance-of v0, v3, LX/Nj9;
+  0048..004c op=38 if-eqz v0, -0x3
+  004c..0050 op=1f check-cast v3, LX/Nj9;
+  0050..0054 op=55 iget-boolean v0, v2, Lcom/whatsapp/stickers/StickerView;->A03:Z
+  0054..0058 op=38 if-eqz v0, +0x9
+  0058..005a op=12 const/4 v1, #0xff (-1)
+  005a..005e op=54 iget-object v0, v3, LX/Nj9;->A0d:LX/NiQ;
+  005e..0064 op=6e invoke-virtual {v0, v1}, Landroid/animation/ValueAnimator;->setRepeatCount(I)V
+  0064..0066 op=0e return-void
+  0066..006a op=52 iget v1, v2, Lcom/whatsapp/stickers/StickerView;->A00:I
+  006a..006c op=28 goto -0x8
+  006c..0070 op=59 iput v1, v3, LX/8wP;->A01:I
+  0070..0072 op=0e return-void
+  # exception table: 0 try range(s)
+.end method

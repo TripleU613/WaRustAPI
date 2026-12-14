@@ -1,0 +1,53 @@
+{
+  "apk_sha256": "887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e",
+  "include_exception_tables": true,
+  "include_register_flow": true,
+  "include_method_signatures": true,
+  "targets": {
+    "preview8wPisRunning": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/sticker_pack/reaction_image.rs"
+      ],
+      "anchors": [],
+      "method": "isRunning",
+      "class": "LX/8wP;",
+      "method_shorty": "Z"
+    },
+    "previewViewgetLoopIndefinitely": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/sticker_pack/reaction_image.rs"
+      ],
+      "anchors": [],
+      "method": "getLoopIndefinitely",
+      "class": "Lcom/whatsapp/stickers/StickerView;",
+      "method_shorty": "Z"
+    },
+    "previewViewsetDisabled": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/sticker_pack/reaction_image.rs"
+      ],
+      "anchors": [],
+      "method": "setDisabled",
+      "class": "Lcom/whatsapp/stickers/StickerView;",
+      "method_shorty": "VZ"
+    },
+    "previewViewsetUseCenterCrop": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/sticker_pack/reaction_image.rs"
+      ],
+      "anchors": [],
+      "method": "setUseCenterCrop",
+      "class": "Lcom/whatsapp/stickers/StickerView;",
+      "method_shorty": "VZ"
+    },
+    "previewViewgetUseCenterCrop": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/sticker_pack/reaction_image.rs"
+      ],
+      "anchors": [],
+      "method": "getUseCenterCrop",
+      "class": "Lcom/whatsapp/stickers/StickerView;",
+      "method_shorty": "Z"
+    }
+  }
+}

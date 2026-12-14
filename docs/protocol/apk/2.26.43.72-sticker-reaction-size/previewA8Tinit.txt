@@ -1,0 +1,30 @@
+# APK-derived structural disassembly: LX/A8T;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method <init>(VLLLLLLIIIIZZZZZZ) flags=0x10001 registers=18
+  # full signature: LX/A8T;-><init>(Landroid/widget/ImageView;LX/AHF;LX/3nb;Ljava/lang/Integer;Ljava/lang/Integer;Ljava/lang/String;IIIIZZZZZZ)V
+  0000..0006 op=71 invoke-static {v3, v2}, LX/00l;->A0A(Ljava/lang/Object;Ljava/lang/Object;)V
+  0006..000c op=70 invoke-direct {v1}, Ljava/lang/Object;-><init>()V
+  000c..0010 op=5b iput-object v3, v1, LX/A8T;->A05:LX/AHF;
+  0010..0014 op=5b iput-object v2, v1, LX/A8T;->A04:Landroid/widget/ImageView;
+  0014..0018 op=59 iput v8, v1, LX/A8T;->A03:I
+  0018..001c op=59 iput v9, v1, LX/A8T;->A00:I
+  001c..0020 op=5c iput-boolean v12, v1, LX/A8T;->A0A:Z
+  0020..0024 op=5c iput-boolean v13, v1, LX/A8T;->A0E:Z
+  0024..0028 op=5b iput-object v4, v1, LX/A8T;->A06:LX/3nb;
+  0028..002c op=59 iput v10, v1, LX/A8T;->A02:I
+  002c..0030 op=59 iput v11, v1, LX/A8T;->A01:I
+  0030..0034 op=5c iput-boolean v14, v1, LX/A8T;->A0D:Z
+  0034..0038 op=5c iput-boolean v15, v1, LX/A8T;->A0C:Z
+  0038..003c op=02 move/from16 v0, v16
+  003c..0040 op=5c iput-boolean v0, v1, LX/A8T;->A0F:Z
+  0040..0044 op=5b iput-object v5, v1, LX/A8T;->A08:Ljava/lang/Integer;
+  0044..0048 op=5b iput-object v6, v1, LX/A8T;->A07:Ljava/lang/Integer;
+  0048..004c op=5b iput-object v7, v1, LX/A8T;->A09:Ljava/lang/String;
+  004c..0050 op=02 move/from16 v0, v17
+  0050..0054 op=5c iput-boolean v0, v1, LX/A8T;->A0B:Z
+  0054..0056 op=0e return-void
+  # exception table: 0 try range(s)
+.end method

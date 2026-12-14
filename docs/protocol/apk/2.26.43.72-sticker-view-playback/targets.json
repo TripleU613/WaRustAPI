@@ -1,0 +1,54 @@
+{
+  "previewViewA04": {
+    "class": "Lcom/whatsapp/stickers/StickerView;",
+    "file": "previewViewA04.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A04",
+    "method_shorty": "V",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/sticker_pack/reaction_image.rs"
+    ]
+  },
+  "previewViewA05": {
+    "class": "Lcom/whatsapp/stickers/StickerView;",
+    "file": "previewViewA05.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A05",
+    "method_shorty": "V",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/sticker_pack/reaction_image.rs"
+    ]
+  },
+  "previewViewinit": {
+    "class": "Lcom/whatsapp/stickers/StickerView;",
+    "file": "previewViewinit.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "<init>",
+    "method_shorty": "VLLI",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/sticker_pack/reaction_image.rs"
+    ]
+  },
+  "previewViewsetImageDrawable": {
+    "class": "Lcom/whatsapp/stickers/StickerView;",
+    "file": "previewViewsetImageDrawable.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "setImageDrawable",
+    "method_shorty": "VL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/sticker_pack/reaction_image.rs"
+    ]
+  }
+}

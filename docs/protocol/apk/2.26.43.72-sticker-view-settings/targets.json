@@ -1,0 +1,67 @@
+{
+  "preview8wPisRunning": {
+    "class": "LX/8wP;",
+    "file": "preview8wPisRunning.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "isRunning",
+    "method_shorty": "Z",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/sticker_pack/reaction_image.rs"
+    ]
+  },
+  "previewViewgetLoopIndefinitely": {
+    "class": "Lcom/whatsapp/stickers/StickerView;",
+    "file": "previewViewgetLoopIndefinitely.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "getLoopIndefinitely",
+    "method_shorty": "Z",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/sticker_pack/reaction_image.rs"
+    ]
+  },
+  "previewViewgetUseCenterCrop": {
+    "class": "Lcom/whatsapp/stickers/StickerView;",
+    "file": "previewViewgetUseCenterCrop.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "getUseCenterCrop",
+    "method_shorty": "Z",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/sticker_pack/reaction_image.rs"
+    ]
+  },
+  "previewViewsetDisabled": {
+    "class": "Lcom/whatsapp/stickers/StickerView;",
+    "file": "previewViewsetDisabled.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "setDisabled",
+    "method_shorty": "VZ",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/sticker_pack/reaction_image.rs"
+    ]
+  },
+  "previewViewsetUseCenterCrop": {
+    "class": "Lcom/whatsapp/stickers/StickerView;",
+    "file": "previewViewsetUseCenterCrop.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "setUseCenterCrop",
+    "method_shorty": "VZ",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/sticker_pack/reaction_image.rs"
+    ]
+  }
+}

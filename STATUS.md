@@ -1,3 +1,5 @@
+**Status reaction images (2026-12-13, offline).** [Image sizing and playback](docs/protocol/sticker-packs.md#reaction-image-sizing-and-playback) cover per-cell layout and loader dimensions, scaling, repeat limits and standalone view visibility. Rendering and shared tray playback remain unverified.
+
 **Sticker screen-reader labels (2026-12-13, offline).** [Content descriptions](docs/protocol/sticker-packs.md#sticker-screen-reader-labels) select text, emoji or attribution and follow pack refreshes. Default English resources were checked. TalkBack output and localized wording remain unverified.
 
 **Status reaction cache (2026-12-13, offline).** [Six-slot presentation](docs/protocol/sticker-packs.md#status-reaction-cache) shows cached selections before requesting refresh and models the emoji fallback when all slots fail. The caller supplies screen state and completed grids. Handset rendering remains unverified.

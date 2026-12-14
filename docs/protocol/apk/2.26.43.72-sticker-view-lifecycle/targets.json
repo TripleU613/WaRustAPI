@@ -1,0 +1,80 @@
+{
+  "previewViewonAttachedToWindow": {
+    "class": "Lcom/whatsapp/stickers/StickerView;",
+    "file": "previewViewonAttachedToWindow.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "onAttachedToWindow",
+    "method_shorty": "V",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/sticker_pack/reaction_image.rs"
+    ]
+  },
+  "previewViewonDetachedFromWindow": {
+    "class": "Lcom/whatsapp/stickers/StickerView;",
+    "file": "previewViewonDetachedFromWindow.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "onDetachedFromWindow",
+    "method_shorty": "V",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/sticker_pack/reaction_image.rs"
+    ]
+  },
+  "previewViewonWindowVisibilityChanged": {
+    "class": "Lcom/whatsapp/stickers/StickerView;",
+    "file": "previewViewonWindowVisibilityChanged.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "onWindowVisibilityChanged",
+    "method_shorty": "VI",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/sticker_pack/reaction_image.rs"
+    ]
+  },
+  "previewViewsetLoopIndefinitely": {
+    "class": "Lcom/whatsapp/stickers/StickerView;",
+    "file": "previewViewsetLoopIndefinitely.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "setLoopIndefinitely",
+    "method_shorty": "VZ",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/sticker_pack/reaction_image.rs"
+    ]
+  },
+  "previewViewsetMaxLoops": {
+    "class": "Lcom/whatsapp/stickers/StickerView;",
+    "file": "previewViewsetMaxLoops.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "setMaxLoops",
+    "method_shorty": "VI",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/sticker_pack/reaction_image.rs"
+    ]
+  },
+  "previewViewsetRepeatCount": {
+    "class": "Lcom/whatsapp/stickers/StickerView;",
+    "file": "previewViewsetRepeatCount.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "setRepeatCount",
+    "method_shorty": "VL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/sticker_pack/reaction_image.rs"
+    ]
+  }
+}

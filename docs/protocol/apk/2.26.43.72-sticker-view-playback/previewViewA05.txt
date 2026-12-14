@@ -1,0 +1,41 @@
+# APK-derived structural disassembly: Lcom/whatsapp/stickers/StickerView;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A05(V) flags=0x11 registers=5
+  # full signature: Lcom/whatsapp/stickers/StickerView;->A05()V
+  0000..0006 op=70 invoke-direct {v4}, Lcom/whatsapp/stickers/StickerView;->getMediaSettingsStore()LX/CKB;
+  0006..0008 op=0c move-result-object v0
+  0008..000c op=55 iget-boolean v0, v0, LX/CKB;->A03:Z
+  000c..0010 op=38 if-eqz v0, +0x13
+  0010..0016 op=6e invoke-virtual {v4}, Landroid/widget/ImageView;->getDrawable()Landroid/graphics/drawable/Drawable;
+  0016..0018 op=0c move-result-object v3
+  0018..001c op=54 iget-object v1, v4, Lcom/whatsapp/stickers/StickerView;->A02:LX/Axh;
+  001c..0020 op=38 if-eqz v1, +0xc
+  0020..0024 op=20 instance-of v0, v3, LX/8wP;
+  0024..0028 op=38 if-eqz v0, +0x8
+  0028..002c op=1f check-cast v3, LX/8wP;
+  002c..0032 op=72 invoke-interface {v1, v4, v3}, LX/Axh;->Cr0(Lcom/whatsapp/stickers/StickerView;LX/8wP;)V
+  0032..0034 op=0e return-void
+  0034..0038 op=20 instance-of v0, v3, LX/Nj9;
+  0038..003c op=38 if-eqz v0, +0x12
+  003c..003e op=07 move-object v2, v3
+  003e..0042 op=1f check-cast v2, LX/Nj9;
+  0042..0048 op=6e invoke-virtual {v2}, LX/Nj9;->isRunning()Z
+  0048..004a op=0a move-result v0
+  004a..004e op=38 if-eqz v0, +0x9
+  004e..0050 op=12 const/4 v1, #0x0
+  0050..0054 op=54 iget-object v0, v2, LX/Nj9;->A0d:LX/NiQ;
+  0054..005a op=6e invoke-virtual {v0, v1}, Landroid/animation/ValueAnimator;->setRepeatCount(I)V
+  005a..005c op=0e return-void
+  005c..0060 op=20 instance-of v0, v3, Landroid/graphics/drawable/Animatable;
+  0060..0064 op=38 if-eqz v0, -0x17
+  0064..0068 op=1f check-cast v3, Landroid/graphics/drawable/Animatable;
+  0068..006e op=72 invoke-interface {v3}, Landroid/graphics/drawable/Animatable;->isRunning()Z
+  006e..0070 op=0a move-result v0
+  0070..0074 op=38 if-eqz v0, -0x1f
+  0074..007a op=72 invoke-interface {v3}, Landroid/graphics/drawable/Animatable;->stop()V
+  007a..007c op=0e return-void
+  # exception table: 0 try range(s)
+.end method

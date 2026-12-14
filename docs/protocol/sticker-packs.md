@@ -378,3 +378,15 @@ At 0072–00b8 [ABj.A00](apk/2.26.43.72-sticker-accessibility/previewABjA00.txt)
 **Inferred mapping.** StickerDescription preserves the wording choice separately from English rendering. PackDisplay::descriptions reads resolved labels and attached metadata in manifest order. An empty parsed emoji vector represents an absent array.
 
 **Unknown.** Localized resource variants, TalkBack pronunciation and handset rendering remain unverified.
+
+### Reaction image sizing and playback
+
+**Confirmed in Android 2.26.43.72.** [StatusReplyActivity.A5i](apk/2.26.43.72-sticker-cache-view/previewReplyA5i.txt) at 01c8–01ea checks 0x6ca0 before the cell type. With the setting enabled, [1p2.A01](apk/2.26.43.72-sticker-reaction-size/preview1p2A01.txt) rounds 72 times densityDpi divided by 160. [6ok.A0n](apk/2.26.43.72-sticker-reaction-size/preview6okA0n.txt) updates both layout dimensions. At 024c the same size goes into both image request dimensions. Otherwise 02b4–02e4 uses getDimensionPixelSize separately for 0x7f070f91 and 0x7f070f8f, [adds the results](apk/2.26.43.72-sticker-reaction-size/preview8t1A04.txt) and doubles the sum. Android build-tools 35.0.0 aapt2 dump resources on this APK gives defaults of 64 dp and 24 dp respectively.
+
+Only 9TI constructs [A8T](apk/2.26.43.72-sticker-reaction-size/previewA8Tinit.txt). [16y.A0G](apk/2.26.43.72-sticker-reaction-loader/preview16yA0G.txt) reads the two dimensions from A03 and A00. Its same-tag drawable hit calls CIz(true) while an absent identity calls CIz(false). [Aes.CIz case 3](apk/2.26.43.72-sticker-reaction-loader/previewAesCIz.txt) sets the [indefinite loop flag](apk/2.26.43.72-sticker-view-settings/previewViewgetLoopIndefinitely.txt) only on success.
+
+**Confirmed in Android 2.26.43.72.** [StickerView.setImageDrawable](apk/2.26.43.72-sticker-view-playback/previewViewsetImageDrawable.txt) uses matrix scaling for 8wP. Only Nj9 and BitmapDrawable can select center crop. [Attachment](apk/2.26.43.72-sticker-view-lifecycle/previewViewonAttachedToWindow.txt) and [window visibility](apk/2.26.43.72-sticker-view-lifecycle/previewViewonWindowVisibilityChanged.txt) require A05 and A03 for automatic start. [A04](apk/2.26.43.72-sticker-view-playback/previewViewA04.txt) checks media settings and the disabled flag before [setRepeatCount](apk/2.26.43.72-sticker-view-lifecycle/previewViewsetRepeatCount.txt). A running 8wP only increases its limit, resetting the counter on that increase. Nj9 receives -1 for indefinite repeat. On hide or detach [A05](apk/2.26.43.72-sticker-view-playback/previewViewA05.txt) sets a running Nj9 repeat count to zero and stops other running standalone animations when media animation is enabled.
+
+**Inferred mapping.** ReactionUpdate::images expands enabled grid bindings. ReactionSizing::from_dpi assumes default resources and normal display metrics. Use resources for resolved device overrides. StickerPlayback reports operations for standalone views, with caller-supplied drawable and running state.
+
+**Unknown.** Device settings, decoding, actual playback timing, shared animation hosts and handset presentation remain unverified.

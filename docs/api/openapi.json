@@ -3260,6 +3260,104 @@
       "description": "Merge ordered candidates with first-match retention."
     },
     {
+      "symbol": "whatsapp_api::model::sticker_pack::ReactionSizing",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Optional square layout_px and square request_px."
+    },
+    {
+      "symbol": "whatsapp_api::model::sticker_pack::ReactionSizing::from_dpi",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Resolve default dimensions from positive DPI and the fixed size setting."
+    },
+    {
+      "symbol": "whatsapp_api::model::sticker_pack::ReactionSizing::resources",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Double the sum of the two caller-resolved resource pixel sizes."
+    },
+    {
+      "symbol": "whatsapp_api::model::sticker_pack::ReactionImage",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Image operation with view_id, cell, layout_px and optional request_px."
+    },
+    {
+      "symbol": "whatsapp_api::model::sticker_pack::ReactionImage::LOADING_DRAWABLE",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Loading image resource ID in Android 2.26.43.72."
+    },
+    {
+      "symbol": "whatsapp_api::model::sticker_pack::ReactionUpdate::images",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Expand Bind into six image operations. Fallback returns None."
+    },
+    {
+      "symbol": "whatsapp_api::model::sticker_pack::StickerDrawable",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Bitmap, Static, Frames with a previous repeat limit, Animator or OtherAnimation."
+    },
+    {
+      "symbol": "whatsapp_api::model::sticker_pack::StickerDrawable::scale",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Choose image scale mode from drawable type and crop preference."
+    },
+    {
+      "symbol": "whatsapp_api::model::sticker_pack::StickerScale",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Matrix, CenterCrop or FitCenter."
+    },
+    {
+      "symbol": "whatsapp_api::model::sticker_pack::StickerPlayback",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Standalone view settings enabled, disabled, auto_start, indefinite and max_loops."
+    },
+    {
+      "symbol": "whatsapp_api::model::sticker_pack::StickerPlayback::loaded",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Set indefinite looping on successful reaction load."
+    },
+    {
+      "symbol": "whatsapp_api::model::sticker_pack::StickerPlayback::play",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Compute standalone start and repeat changes for the current drawable."
+    },
+    {
+      "symbol": "whatsapp_api::model::sticker_pack::StickerPlayback::visibility",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Compute playback changes on attachment, detachment or window visibility changes."
+    },
+    {
+      "symbol": "whatsapp_api::model::sticker_pack::PlaybackChange",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Keep, Stop, Start, Animator (repeats, start) or Frames (indefinite, limit, reset, start)."
+    },
+    {
       "symbol": "whatsapp_api::model::sticker_pack::ReactionCache",
       "x-cli": null,
       "x-transport": ["library"],

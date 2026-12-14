@@ -1,0 +1,47 @@
+# APK-derived structural disassembly: LX/Aes;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method CIz(VZ) flags=0x11 registers=4
+  # full signature: LX/Aes;->CIz(Z)V
+  0000..0004 op=52 iget v0, v2, LX/Aes;->$t:I
+  0004..000a op=2b packed-switch v0, payload@0x8c, cases=[0:@0x7a, 1:@0x34, 2:@0x4e, 3:@0x66], default@0xa
+  000a..000e op=54 iget-object v1, v2, LX/Aes;->A00:Ljava/lang/Object;
+  000e..0012 op=1f check-cast v1, LX/94N;
+  0012..0016 op=55 iget-boolean v0, v1, LX/94N;->A03:Z
+  0016..001a op=38 if-eqz v0, +0xe
+  001a..001e op=55 iget-boolean v0, v1, LX/94N;->A02:Z
+  001e..0022 op=38 if-eqz v0, +0xa
+  0022..0026 op=54 iget-object v1, v1, LX/94N;->A0B:Lcom/whatsapp/stickers/StickerView;
+  0026..0028 op=12 const/4 v0, #0x1
+  0028..002c op=5c iput-boolean v0, v1, Lcom/whatsapp/stickers/StickerView;->A05:Z
+  002c..0032 op=6e invoke-virtual {v1}, Lcom/whatsapp/stickers/StickerView;->A04()V
+  0032..0034 op=0e return-void
+  0034..0038 op=54 iget-object v0, v2, LX/Aes;->A00:Ljava/lang/Object;
+  0038..003c op=1f check-cast v0, LX/94j;
+  003c..0040 op=38 if-eqz v3, -0x5
+  0040..0044 op=54 iget-object v1, v0, LX/94j;->A0A:Lcom/whatsapp/stickers/StickerView;
+  0044..0046 op=12 const/4 v0, #0x0
+  0046..004c op=6e invoke-virtual {v1, v0}, Landroid/view/View;->setVisibility(I)V
+  004c..004e op=28 goto -0x10
+  004e..0052 op=54 iget-object v0, v2, LX/Aes;->A00:Ljava/lang/Object;
+  0052..0056 op=1f check-cast v0, LX/JJY;
+  0056..005a op=38 if-eqz v3, -0x12
+  005a..005e op=54 iget-object v0, v0, LX/JJY;->A00:Lcom/whatsapp/stickers/StickerView;
+  005e..0064 op=6e invoke-virtual {v0}, Lcom/whatsapp/stickers/StickerView;->A04()V
+  0064..0066 op=0e return-void
+  0066..006a op=54 iget-object v1, v2, LX/Aes;->A00:Ljava/lang/Object;
+  006a..006e op=1f check-cast v1, Lcom/whatsapp/stickers/StickerView;
+  006e..0072 op=38 if-eqz v3, -0x1e
+  0072..0074 op=12 const/4 v0, #0x1
+  0074..0078 op=5c iput-boolean v0, v1, Lcom/whatsapp/stickers/StickerView;->A03:Z
+  0078..007a op=28 goto -0x26
+  007a..007e op=54 iget-object v0, v2, LX/Aes;->A00:Ljava/lang/Object;
+  007e..0082 op=1f check-cast v0, LX/9CU;
+  0082..0088 op=71 invoke-static {v0, v3}, LX/9CU;->A04(LX/9CU;Z)V
+  0088..008a op=0e return-void
+  008a..008c op=00 nop
+  008c..00a4 op=00 packed-switch-payload size=4
+  # exception table: 0 try range(s)
+.end method

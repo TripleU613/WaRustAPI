@@ -1,0 +1,38 @@
+{
+  "inventory.json": {
+    "bytes": 2741,
+    "sha256": "362fcbfe5a062331bf8c4ee4c0eb6b616ee57b7a34d020c1a8b631aa9740a13a"
+  },
+  "manifest.json": {
+    "bytes": 1000,
+    "sha256": "af9eafff8b7060c2d4513d4adb98ec0d35c98c8b86dcf2b4ab47a31ae8fd25ef"
+  },
+  "preview8wPisRunning.txt": {
+    "bytes": 509,
+    "sha256": "a485daa00177ad101e02f53bdca3ae428d676324dd24bd0f1ef371e84512ef66"
+  },
+  "previewViewgetLoopIndefinitely.txt": {
+    "bytes": 614,
+    "sha256": "f79cf0a13813e4b0db0a4bf721f316413f116534939fcba4233e8052df630229"
+  },
+  "previewViewgetUseCenterCrop.txt": {
+    "bytes": 608,
+    "sha256": "ea0ecd9be8809cb12bda8cb5a090fba341cb7b78f2762fbf4a6012d3df870f91"
+  },
+  "previewViewsetDisabled.txt": {
+    "bytes": 809,
+    "sha256": "4ed47209afc3fba1441890747459b8568049001ca1846c29efbd016876cc4f3d"
+  },
+  "previewViewsetUseCenterCrop.txt": {
+    "bytes": 612,
+    "sha256": "e454d68878645d9cc9b51bb115cbf3ef6fbc901c32c2c4342b842e80a5a679fd"
+  },
+  "targets.json": {
+    "bytes": 2103,
+    "sha256": "59121223ec14f4ffb0fc7ca855adba6e9f220413d9e43b50b4bc74ffff1b245a"
+  },
+  "tokens.json": {
+    "bytes": 23020,
+    "sha256": "eb23b56ce46354e68e6c09f38d69e568e8c3a7c012bc02450e15454531cb002a"
+  }
+}
