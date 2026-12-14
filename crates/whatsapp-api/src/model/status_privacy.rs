@@ -694,3 +694,179 @@ mod selection_tests {
         assert_eq!(r[5].builtin, Some(A0c));
     }
 }
+
+/// LX/8DO list sizes and secondary mode for a non-null refresh.
+#[derive(Debug, serde::Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct RefreshCounts {
+    /// A04.size(), consumed by mode one.
+    pub included: u32,
+    /// A06.size(), consumed by mode two.
+    pub excluded: u32,
+    /// A00, used when no ordinary mode is available.
+    pub fallback_mode: i32,
+}
+
+/// Text and image assignments made during a dynamic privacy refresh.
+#[derive(Debug, serde::Serialize, PartialEq, Eq)]
+#[serde(tag = "target", rename_all = "snake_case")]
+pub enum RefreshLabels {
+    /// The ordinary three-row layout receives two count labels.
+    Pair {
+        /// A0a, Only share with.
+        included: String,
+        /// A0W, My contacts except.
+        excluded: String,
+    },
+    /// A0E updates the single main option.
+    Main {
+        /// Normalized LX/8Za.A01.
+        mode: i32,
+        /// A0E title text.
+        title: String,
+        /// A0D subtitle text.
+        detail: String,
+        /// A0C compiled drawable resource.
+        icon: u32,
+    },
+    /// A0E's optional views are absent in the three-row layout.
+    NoViews,
+}
+
+impl RefreshCounts {
+    /// Project Android 2.26.43.72 LX/8Za.A0F text and image writes.
+    /// The quantity callback formats a plural. Errors identify a resource
+    /// that could not be bound, including counts beyond Java List.size().
+    pub fn labels(
+        &self,
+        flags: &[Flag],
+        modes: &[i32],
+        suffix: bool,
+        mut get: impl FnMut(u32) -> Option<String>,
+        mut quantity: impl FnMut(u32, i32) -> Option<String>,
+    ) -> Result<RefreshLabels, u32> {
+        let single = flags.contains(&Flag::Single);
+        let alternate = flags.contains(&Flag::AlternateSingle);
+        if alternate && !single {
+            return Ok(RefreshLabels::NoViews);
+        }
+        let mut text = |key| get(key).ok_or(key);
+        // LX/8Za.A0A and A0E pass A04 then A06 to LX/82M.A01.
+        // Unlike A00 this always formats zero as a plural.
+        let mut count = |include: bool| {
+            let (id, n) = if include {
+                (0x7f1002d6_u32, self.included)
+            } else {
+                (0x7f1002d7, self.excluded)
+            };
+            let mut value = quantity(id, i32::try_from(n).map_err(|_| id)?).ok_or(id)?;
+            if suffix {
+                value.push_str(" • ");
+                value.push_str(&text(0x7f1257b9)?);
+            }
+            Ok::<_, u32>(value)
+        };
+        if !single {
+            return Ok(RefreshLabels::Pair {
+                included: count(true)?,
+                excluded: count(false)?,
+            });
+        }
+        // A0F 0266..02ce skips mode 4 for SelectionCheckView. Radio
+        // uses A01() (empty -> 3), substituting A00 for mode 4 only.
+        let chosen = if alternate {
+            modes
+                .iter()
+                .copied()
+                .find(|m| *m != 4)
+                .unwrap_or(self.fallback_mode)
+        } else {
+            match modes.first().copied().unwrap_or(3) {
+                4 => self.fallback_mode,
+                m => m,
+            }
+        };
+        // LX/8Za.A0E 0000..00cc normalizes all other values to zero.
+        let (mode, title, icon, detail) = match chosen {
+            1 => (1, 0x7f124199, 0x7f080f40, count(true)?),
+            2 => (2, 0x7f12419b, 0x7f080732, count(false)?),
+            _ => (0, 0x7f1241a0, 0x7f080e08, text(0x7f1257b9)?),
+        };
+        Ok(RefreshLabels::Main {
+            mode,
+            title: text(title)?,
+            detail,
+            icon,
+        })
+    }
+}
+
+#[cfg(test)]
+mod refresh_tests {
+    use super::*;
+    #[test]
+    fn refresh_uses_the_visible_mode_and_preserves_zero() {
+        let mut c = RefreshCounts {
+            included: 0,
+            excluded: 2,
+            fallback_mode: 2,
+        };
+        let get = |k| {
+            Some(
+                match k {
+                    0x7f1257b9 => "Edit",
+                    0x7f124199 => "Only",
+                    0x7f12419b => "Except",
+                    0x7f1241a0 => "All",
+                    _ => panic!(),
+                }
+                .to_owned(),
+            )
+        };
+        let qty = |k, n| match (k, n) {
+            (0x7f1002d6, 0) => Some("zero".into()),
+            (0x7f1002d7, 2) => Some("two".into()),
+            _ => panic!(),
+        };
+        let radio = [Flag::Single];
+        let check = [Flag::Single, Flag::AlternateSingle];
+        assert_eq!(
+            c.labels(&[], &[], true, get, qty),
+            Ok(RefreshLabels::Pair {
+                included: "zero • Edit".into(),
+                excluded: "two • Edit".into()
+            })
+        );
+        assert_eq!(
+            c.labels(&check[1..], &[1], true, |_| panic!(), |_, _| panic!()),
+            Ok(RefreshLabels::NoViews)
+        );
+        for (flags, modes, expected) in [
+            (&radio[..], &[4, 1][..], 2),
+            (&check, &[4, 1], 1),
+            (&check, &[4], 2),
+            (&radio, &[], 0),
+            (&check, &[], 2),
+            (&radio, &[1, 2], 1),
+            (&check, &[99, 2], 0),
+        ] {
+            let (title, detail, icon) = match expected {
+                1 => ("Only", "zero", 0x7f080f40),
+                2 => ("Except", "two", 0x7f080732),
+                _ => ("All", "Edit", 0x7f080e08),
+            };
+            assert_eq!(
+                c.labels(flags, modes, false, get, qty),
+                Ok(RefreshLabels::Main {
+                    mode: expected,
+                    title: title.into(),
+                    detail: detail.into(),
+                    icon
+                })
+            );
+        }
+        c.included = u32::MAX;
+        assert_eq!(c.labels(&radio, &[1], false, get, qty), Err(0x7f1002d6));
+        assert_eq!(c.labels(&radio, &[2], true, |_| None, qty), Err(0x7f1257b9));
+    }
+}

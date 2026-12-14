@@ -1,5 +1,7 @@
 **Animated WAS timing (2026-12-14, offline).** [Scalar keyframes](docs/protocol/sticker-packs.md#animated-time-remapping) support holds, linear segments, cubic easing and incoming control correction on backwards paths. Expressions and unsupported curves retain the host fallback.
 
+**Privacy refresh labels (2026-12-14, offline).** [Title, detail and drawable updates](docs/protocol/media-display.md#privacy-labels-on-refresh) now follow model order, fallback mode and supplied list sizes. Runtime rendering remains unverified.
+
 **Dynamic privacy selection (2026-12-14, offline).** [Callback history](docs/protocol/media-display.md#dynamic-privacy-selection-callbacks) projects radio and multiple-check refreshes, extra selection, clear and restore. Runtime ordering remains unverified.
 
 **Saved list binding (2026-12-14, offline).** [Initial saved rows](docs/protocol/media-display.md#saved-privacy-list-binding) include checked state, title, emoji and localized member counts. Live transitions remain unverified.

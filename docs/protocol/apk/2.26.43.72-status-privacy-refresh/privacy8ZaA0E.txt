@@ -1,0 +1,60 @@
+# APK-derived structural disassembly: LX/8Za;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A0E(VIII) flags=0x11 registers=8
+  # full signature: LX/8Za;->A0E(III)V
+  0000..0002 op=12 const/4 v2, #0x2
+  0002..0004 op=12 const/4 v3, #0x1
+  0004..0008 op=32 if-eq v5, v3, +0x63
+  0008..000a op=12 const/4 v0, #0x2
+  000a..000e op=32 if-eq v5, v2, +0x3
+  000e..0010 op=12 const/4 v0, #0x0
+  0010..0014 op=59 iput v0, v4, LX/8Za;->A01:I
+  0014..0018 op=32 if-eq v5, v3, +0x57
+  0018..001e op=14 const v1, #0x7f12419b
+  001e..0022 op=32 if-eq v5, v2, +0x5
+  0022..0028 op=14 const v1, #0x7f1241a0
+  0028..002c op=54 iget-object v0, v4, LX/8Za;->A0E:Lcom/whatsapp/ui/coreui/base/WaTextView;
+  002c..0030 op=38 if-eqz v0, +0x5
+  0030..0036 op=6e invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(I)V
+  0036..003a op=32 if-eq v5, v3, +0x3a
+  003a..003e op=32 if-eq v5, v2, +0x2c
+  003e..0042 op=54 iget-object v0, v4, LX/8Za;->A0L:Landroid/view/View;
+  0042..0048 op=6e invoke-virtual {v0}, Landroid/view/View;->getContext()Landroid/content/Context;
+  0048..004a op=0c move-result-object v1
+  004a..0050 op=14 const v0, #0x7f1257b9
+  0050..0056 op=71 invoke-static {v1, v0}, LX/1Xl;->A0r(Landroid/content/Context;I)Ljava/lang/String;
+  0056..0058 op=0c move-result-object v1
+  0058..005c op=54 iget-object v0, v4, LX/8Za;->A0D:Lcom/whatsapp/ui/coreui/base/WaTextView;
+  005c..0060 op=38 if-eqz v0, +0x5
+  0060..0066 op=6e invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+  0066..006a op=32 if-eq v5, v3, +0x12
+  006a..0070 op=14 const v1, #0x7f080732
+  0070..0074 op=32 if-eq v5, v2, +0x5
+  0074..007a op=14 const v1, #0x7f080e08
+  007a..007e op=54 iget-object v0, v4, LX/8Za;->A0C:Lcom/whatsapp/ui/coreui/base/WaImageView;
+  007e..0082 op=38 if-eqz v0, +0x5
+  0082..0088 op=6e invoke-virtual {v0, v1}, Landroid/widget/ImageView;->setImageResource(I)V
+  0088..008a op=0e return-void
+  008a..0090 op=14 const v1, #0x7f080f40
+  0090..0092 op=28 goto -0xb
+  0092..0098 op=71 invoke-static {v4}, LX/8Za;->A03(LX/8Za;)LX/82M;
+  0098..009a op=0c move-result-object v1
+  009a..00a0 op=14 const v0, #0x7f1002d7
+  00a0..00a6 op=6e invoke-virtual {v1, v0, v7}, LX/82M;->A01(II)Ljava/lang/String;
+  00a6..00a8 op=0c move-result-object v1
+  00a8..00aa op=28 goto -0x28
+  00aa..00b0 op=71 invoke-static {v4}, LX/8Za;->A03(LX/8Za;)LX/82M;
+  00b0..00b2 op=0c move-result-object v1
+  00b2..00b8 op=14 const v0, #0x7f1002d6
+  00b8..00be op=6e invoke-virtual {v1, v0, v6}, LX/82M;->A01(II)Ljava/lang/String;
+  00be..00c0 op=0c move-result-object v1
+  00c0..00c2 op=28 goto -0x34
+  00c2..00c8 op=14 const v1, #0x7f124199
+  00c8..00ca op=28 goto -0x50
+  00ca..00cc op=12 const/4 v0, #0x1
+  00cc..00ce op=28 goto -0x5e
+  # exception table: 0 try range(s)
+.end method

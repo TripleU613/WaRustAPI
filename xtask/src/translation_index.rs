@@ -99,6 +99,9 @@ struct FormatInput {
 #[serde(deny_unknown_fields)]
 struct PrivacyInput {
     #[serde(default)]
+    refresh_counts:
+        std::collections::BTreeMap<usize, whatsapp_api::model::status_privacy::RefreshCounts>,
+    #[serde(default)]
     extra_latched: bool,
     #[serde(default)]
     steps: Vec<whatsapp_api::model::status_privacy::SelectionStep>,
@@ -494,6 +497,20 @@ pub fn run(
                             symbols,
                         )
                     };
+                    for (index, counts) in &data.refresh_counts {
+                        use whatsapp_api::model::status_privacy::SelectionStep;
+                        let Some(SelectionStep::Refresh { modes, .. }) = data.steps.get(*index)
+                        else {
+                            return Err(
+                                "refresh_counts requires a refresh step at the given index".into(),
+                            );
+                        };
+                        let labels = counts
+                            .labels(&flags, modes, data.state.suffix, lookup, quantity)
+                            .map_err(|key| format!("cannot bind refresh resource {key:#010x}"))?;
+                        output["privacy_rows"]["history"][*index]["labels"] =
+                            serde_json::json!(labels);
+                    }
                     let mut bindings = Vec::new();
                     for id in &handles {
                         let binding = if let Some(id) = id {

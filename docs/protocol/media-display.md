@@ -1780,3 +1780,40 @@ with 49 steps each matched expected field and handle sequences.
 this preview. It models final checkmarks after each callback. Actual event
 ordering, null-model loading, title changes during refresh, animations,
 and submission are outside this projection.
+
+### Privacy labels on refresh
+
+**Confirmed, Android 2.26.43.72.** For a non-null model the dynamic
+[A0F callback](apk/2.26.43.72-status-privacy-selection/privacy8ZaA0F.txt)
+uses LX/8DO.A04.size() and A06.size() at 029e–02b6 and through A07.
+[Retained label writers](apk/2.26.43.72-status-privacy-refresh/targets.json)
+show LX/8Za.A0A binding both counts in the ordinary three-row group.
+LX/82M.A01 always formats the plural, including zero. A0C appends
+the spaced bullet and 0x7f1257b9. The saved-list zero prompt does not apply.
+
+The single radio uses the first mode (default 3) and substitutes LX/8DO.A00
+for 4 at 02c8. The check-view path scans for the first mode other than 4
+at 0266–029e and uses A00 if none exists. LX/8Za.A0E sets A01 and
+writes the following resources to A0E, A0D and A0C when those views exist.
+
+| A01 | Title | Detail | Drawable |
+|---|---|---|---|
+| 1 | 0x7f124199 | 0x7f1002d6, included | 0x7f080f40 |
+| 2 | 0x7f12419b | 0x7f1002d7, excluded | 0x7f080732 |
+| 0 (other) | 0x7f1241a0 | 0x7f1257b9 | 0x7f080e08 |
+
+**Observed offline.** Add the following property to the binding JSON with
+the preceding steps. Each key is a zero-based refresh step index. With
+flags 6901, mode 4 and suffix enabled this yields My contacts except…
+and 2 excluded • Edit. The CLI checked 360 refresh cases across eight
+configurations. A separate compiled table walk mapped the icons to
+res/f8z.xml, four density-specific WebP files and res/f07.xml respectively.
+
+```json
+{"refresh_counts":{"0":{"included":0,"excluded":2,"fallback_mode":2}}}
+```
+
+**Inferred.** With 6c7d but without 6901 the alternate branch targets
+optional single-row views absent from the fresh three-row layout. The
+preview reports no_views. **Unknown** runtime flag combinations, null
+model loading and actual rendering. Output describes writes per callback.
