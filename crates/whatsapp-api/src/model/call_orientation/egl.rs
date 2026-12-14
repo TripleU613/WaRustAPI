@@ -71,6 +71,11 @@ pub struct Trace {
 impl Inputs {
     /// Reproduce the short-circuit order of MX4(null, MX4.A04).
     pub fn project(&self) -> Trace {
+        self.with_constructor_flag(false)
+    }
+
+    /// Supply T13.A0J to guard calls after port release.
+    pub fn with_constructor_flag(&self, gate: bool) -> Trace {
         let mut calls = Vec::new();
         if !self.alive {
             return Trace {
@@ -105,7 +110,7 @@ impl Inputs {
             }
         }
         Trace {
-            steps: super::egl_surface::project(&self.operations),
+            steps: super::egl_surface::project(&self.operations, gate),
             calls,
             outcome: Outcome::Stored,
             diagnostic: None,

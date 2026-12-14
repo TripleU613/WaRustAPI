@@ -14,6 +14,8 @@ pub mod frames;
 pub mod grid;
 /// Picture-in-picture callback sequences.
 pub mod mode;
+/// Native frame dispatch and renderer notifications.
+pub mod native_frame;
 /// Call tile ordering and list partition.
 pub mod order;
 /// Participant pin state and ordinary grid focus.

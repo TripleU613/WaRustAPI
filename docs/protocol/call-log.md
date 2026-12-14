@@ -2971,3 +2971,24 @@ failed removal, then release. Each operation is a separate invocation.
 **Inferred** calls run serially with a valid stored config. **Unknown**
 driver state, concurrent changes and exceptions outside the modeled
 driver results. Steps track handles and the first failure within a call.
+
+### Native frame dispatch
+
+**Confirmed** in [Android 2.26.43.72](apk/2.26.43.72-call-native-frame/).
+T13.A02 returns -8 when both A0J and A0O are set. A03 calls inline
+on the handler thread or posts and exchanges the result. Post refusal
+returns -100. TBy.call checks A07 (surface and A0E). If unavailable it
+increments A01, returning zero until the eighth consecutive miss and -6
+thereafter. Otherwise it forwards the original long and five integers,
+resets A01 before swapping, and returns 0 or -3. T13.renderNativeFrame
+invokes A04 on any zero. A04 sets A0P and visits listeners once, even
+when the zero came from the miss branch. clearRendererStarted dispatches
+TC2 case 27 through the same gate to clear A0P.
+
+In the successful EGL example supply operations
+`[{"frame":{"value":7,"args":[1,2,3,4,5],"ready":true,"swap":true,"dispatch":{"inline":true,"posted":false,"port_released":false}}}]`.
+Without a surface expect notify_started and frame 0 with no render request.
+**Inferred** successful posts complete synchronously from the caller's
+perspective. The trace starts with fresh counters, uses caller-supplied
+port release and readiness, and treats values as opaque. **Unknown** native
+pixels, thread races, thrown exceptions and actual listener delivery.

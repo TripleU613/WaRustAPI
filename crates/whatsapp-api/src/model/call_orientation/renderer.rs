@@ -96,7 +96,9 @@ impl Factory {
             egl: if self.t12 {
                 None
             } else {
-                self.egl.get(&index).map(super::egl::Inputs::project)
+                self.egl
+                    .get(&index)
+                    .map(|inputs| inputs.with_constructor_flag(self.constructor_flag))
             },
             index,
             key,

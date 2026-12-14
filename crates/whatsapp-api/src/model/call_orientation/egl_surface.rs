@@ -17,6 +17,10 @@ pub enum Window {
 #[derive(Debug, Clone, Copy, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum Operation {
+    /// T13.renderNativeFrame.
+    Frame(super::native_frame::Frame),
+    /// T13.clearRendererStarted.
+    ClearStarted(super::native_frame::Dispatch),
     /// Window and whether eglCreateWindowSurface returned a surface.
     Create(Window, bool),
     /// MX4.A04 with eglMakeCurrent result.
@@ -39,6 +43,14 @@ pub enum Operation {
 #[derive(Debug, PartialEq, Eq, Serialize)]
 #[serde(rename_all = "snake_case")]
 pub enum Request {
+    /// Attempt to post the callable.
+    Post,
+    /// Forwarded long and five integers.
+    Render(i64, [i32; 5]),
+    /// A04 entered the listener notification branch.
+    NotifyStarted,
+    /// TC2 cleared A0P.
+    ClearStarted,
     /// eglCreateWindowSurface with EGL_NONE.
     Create,
     /// Make the window current.
@@ -63,6 +75,8 @@ pub enum Request {
 #[derive(Debug, PartialEq, Eq, Serialize)]
 #[serde(rename_all = "snake_case")]
 pub enum ResultCode {
+    /// T13.renderNativeFrame return value.
+    Frame(i32),
     /// Returned normally.
     Ok,
     /// Window argument type rejected.
@@ -98,6 +112,8 @@ pub struct Step {
 
 #[derive(Default)]
 struct Handles {
+    counters: super::native_frame::Counters,
+    gate: bool,
     surface: bool,
     released: bool,
 }
@@ -132,6 +148,12 @@ impl Handles {
     fn apply(&mut self, op: Operation, calls: &mut Vec<Request>) -> ResultCode {
         use ResultCode as R;
         match op {
+            Operation::Frame(frame) => {
+                return self.counters.render(frame, self.gate, self.surface, calls);
+            }
+            Operation::ClearStarted(dispatch) => {
+                return self.counters.clear(dispatch, self.gate, calls);
+            }
             // MX4.A02 0000..0052 checks type, object, duplicate and validity in order.
             Operation::Create(Window::Other, _) => return R::Unsupported,
             Operation::Create(..) | Operation::Bind(_) | Operation::Swap(_) if self.released => {
@@ -187,8 +209,11 @@ impl Handles {
     }
 }
 
-pub(super) fn project(operations: &[Operation]) -> Vec<Step> {
-    let mut handles = Handles::default();
+pub(super) fn project(operations: &[Operation], gate: bool) -> Vec<Step> {
+    let mut handles = Handles {
+        gate,
+        ..Handles::default()
+    };
     operations
         .iter()
         .map(|&op| {
@@ -210,13 +235,16 @@ mod tests {
     #[test]
     fn failed_detach_preserves_only_the_window_removed_after_detaching() {
         use Operation::*;
-        let steps = project(&[
-            Create(Window::Texture, true),
-            Remove(false),
-            Release(false),
-            Cleanup(true, true),
-            Bind(true),
-        ]);
+        let steps = project(
+            &[
+                Create(Window::Texture, true),
+                Remove(false),
+                Release(false),
+                Cleanup(true, true),
+                Bind(true),
+            ],
+            false,
+        );
         assert!(steps[1].surface);
         assert!(!steps[2].surface && !steps[2].released);
         assert_eq!(
