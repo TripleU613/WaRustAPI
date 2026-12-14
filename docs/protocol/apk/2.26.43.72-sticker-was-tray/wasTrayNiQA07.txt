@@ -1,0 +1,31 @@
+# APK-derived structural disassembly: LX/NiQ;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A07(VF) flags=0x1 registers=5
+  # full signature: LX/NiQ;->A07(F)V
+  0000..0004 op=52 iget v0, v3, LX/NiQ;->A01:F
+  0004..0008 op=2d cmpl-float v0, v0, v4
+  0008..000c op=38 if-eqz v0, +0x25
+  000c..0012 op=6e invoke-virtual {v3}, LX/NiQ;->A02()F
+  0012..0014 op=0a move-result v2
+  0014..001a op=6e invoke-virtual {v3}, LX/NiQ;->A01()F
+  001a..001c op=0a move-result v1
+  001c..0020 op=62 sget-object v0, LX/Pfk;->A00:Landroid/graphics/PointF;
+  0020..0026 op=71 invoke-static {v1, v4, v2}, LX/NhC;->A00(FFF)F
+  0026..0028 op=0a move-result v2
+  0028..002c op=59 iput v2, v3, LX/NiQ;->A01:F
+  002c..0030 op=55 iget-boolean v0, v3, LX/NiQ;->A08:Z
+  0030..0034 op=38 if-eqz v0, +0x8
+  0034..0036 op=89 float-to-double v0, v2
+  0036..003c op=71 invoke-static {v0, v1}, Ljava/lang/Math;->floor(D)D
+  003c..003e op=0b move-result-wide v0
+  003e..0040 op=8c double-to-float v2, v0
+  0040..0044 op=59 iput v2, v3, LX/NiQ;->A00:F
+  0044..0048 op=16 const-wide/16 v0, #0x0
+  0048..004c op=5a iput-wide v0, v3, LX/NiQ;->A05:J
+  004c..0052 op=6e invoke-virtual {v3}, LX/NiQ;->A04()V
+  0052..0054 op=0e return-void
+  # exception table: 0 try range(s)
+.end method

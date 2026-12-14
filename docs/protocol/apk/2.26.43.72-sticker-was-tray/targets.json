@@ -1,0 +1,80 @@
+{
+  "wasTray3q1A0H": {
+    "class": "LX/3q1;",
+    "file": "wasTray3q1A0H.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0H",
+    "method_shorty": "LII",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/store/sticker_pack/was_tray.rs"
+    ]
+  },
+  "wasTrayABTA00": {
+    "class": "LX/ABT;",
+    "file": "wasTrayABTA00.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A00",
+    "method_shorty": "LLII",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/store/sticker_pack/was_tray.rs"
+    ]
+  },
+  "wasTrayABTA02": {
+    "class": "LX/ABT;",
+    "file": "wasTrayABTA02.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A02",
+    "method_shorty": "LLLII",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/store/sticker_pack/was_tray.rs"
+    ]
+  },
+  "wasTrayABTA06": {
+    "class": "LX/ABT;",
+    "file": "wasTrayABTA06.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A06",
+    "method_shorty": "LL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/store/sticker_pack/was_tray.rs"
+    ]
+  },
+  "wasTrayNiQA07": {
+    "class": "LX/NiQ;",
+    "file": "wasTrayNiQA07.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A07",
+    "method_shorty": "VF",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/store/sticker_pack/was_tray.rs"
+    ]
+  },
+  "wasTrayNj9A0N": {
+    "class": "LX/Nj9;",
+    "file": "wasTrayNj9A0N.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0N",
+    "method_shorty": "ZL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/store/sticker_pack/was_tray.rs"
+    ]
+  }
+}

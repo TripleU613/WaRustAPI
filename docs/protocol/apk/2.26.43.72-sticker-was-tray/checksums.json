@@ -1,0 +1,42 @@
+{
+  "inventory.json": {
+    "bytes": 2741,
+    "sha256": "362fcbfe5a062331bf8c4ee4c0eb6b616ee57b7a34d020c1a8b631aa9740a13a"
+  },
+  "manifest.json": {
+    "bytes": 1000,
+    "sha256": "af9eafff8b7060c2d4513d4adb98ec0d35c98c8b86dcf2b4ab47a31ae8fd25ef"
+  },
+  "targets.json": {
+    "bytes": 2151,
+    "sha256": "788fbc7c510b1769022e684794743c4aaeb9e9087c2c4bbf5183123edacad021"
+  },
+  "tokens.json": {
+    "bytes": 23020,
+    "sha256": "eb23b56ce46354e68e6c09f38d69e568e8c3a7c012bc02450e15454531cb002a"
+  },
+  "wasTray3q1A0H.txt": {
+    "bytes": 778,
+    "sha256": "cbb876e248c1e4c3ab8c3dbe47aed1a843969738165e7dcf68eb1d46ef94e781"
+  },
+  "wasTrayABTA00.txt": {
+    "bytes": 2746,
+    "sha256": "24aa406a22fa334c84f85257a4ce41e470df6643e656eb2f2d1f770f4a494fc9"
+  },
+  "wasTrayABTA02.txt": {
+    "bytes": 1724,
+    "sha256": "d27ba55520c48bcb25d2d2bdd6b99f51087c0e3fbfe8b0991d59737b3dfbe09d"
+  },
+  "wasTrayABTA06.txt": {
+    "bytes": 1510,
+    "sha256": "cadd5ae4983a291a3b5d69066b43a1fb02d0f9b18297c2a3da67b6854d3ed0fe"
+  },
+  "wasTrayNiQA07.txt": {
+    "bytes": 1452,
+    "sha256": "31f318dfa47a4aef2dd57f1cc39c52615e46d4f96f3bc1d69e3078b1c1ac8b83"
+  },
+  "wasTrayNj9A0N.txt": {
+    "bytes": 4175,
+    "sha256": "6e74e36eed7470482030186380e99e0c7dc5f687d6f4405b9758fe058a199282"
+  }
+}

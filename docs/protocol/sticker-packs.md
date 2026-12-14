@@ -829,4 +829,12 @@ At 0344 the helper chooses [Ak7.compare variant 28](apk/2.26.43.72-sticker-datab
 
 **Inferred mapping.** PickerRequest::read uses one encrypted snapshot. It reads progress under the original pack ID, selects a single source without fallback and uses verified media slots in place of paths. Existing tray bytes pass through. Given a tray target and no stored tray, Rust scales a bounded WebP decode with a triangle filter and returns PNG bytes in memory. WAS returns a bounded animation for host rendering. No file is written and local store errors propagate.
 
-**Unknown.** The meaning of A0X beyond routing, Android bitmap sampling, WAS rendering, native file caching and device display remain unverified.
+**Unknown.** The meaning of A0X beyond routing, Android bitmap sampling, native WAS rendering, native file caching and device display remain unverified.
+
+### WAS vector trays
+
+**Confirmed in Android 2.26.43.72.** [A2b.A01](apk/2.26.43.72-sticker-picker-routing/routeA2bA01.txt) requests a 64 by 64 bitmap. [ABT.A02](apk/2.26.43.72-sticker-was-tray/wasTrayABTA02.txt) loads a composition and [ABT.A06](apk/2.26.43.72-sticker-was-tray/wasTrayABTA06.txt) creates a fresh Nj9 drawable. [Nj9.A0N](apk/2.26.43.72-sticker-was-tray/wasTrayNj9A0N.txt) initializes its animator and [NiQ.A07](apk/2.26.43.72-sticker-was-tray/wasTrayNiQA07.txt) clamps the frame. [ABT.A00](apk/2.26.43.72-sticker-was-tray/wasTrayABTA00.txt) sets composition bounds, allocates [ARGB_8888](apk/2.26.43.72-sticker-was-tray/wasTray3q1A0H.txt), draws transparent color and scales both axes independently before drawing. KmE.A09 encodes PNG.
+
+**Inferred mapping.** After closing the read transaction, a host can call PickerTray::render_animation on a trusted local animation with the optional sticker-render feature. Rust uses the composition in-point, rasterlottie with default features disabled, and a triangle resize to 64 by 64. Only a successful PNG replaces the animation. Local limits include a 512 KiB JSON document, a 512 by 512 canvas, 128 layers and a 32-level nesting budget. Asset references, precompositions, effects, repeaters and cyclic parents retain the host fallback. No external media is resolved.
+
+**Unknown.** Android sampling, frame selection for unusual timelines, unsupported layer types, pixel equality and device display remain unverified.

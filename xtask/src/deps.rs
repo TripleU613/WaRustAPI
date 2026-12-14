@@ -196,6 +196,11 @@ pub fn audit(root: &Path, strict: bool) -> Result<(), String> {
             features: vec![],
             no_default: false,
         },
+        Target {
+            package: "whatsapp-api",
+            features: vec!["sticker-render"],
+            no_default: false,
+        },
     ];
     let mut report = String::new();
     report.push_str("# Dependency audit report\n\n");

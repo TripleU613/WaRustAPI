@@ -887,6 +887,143 @@ Resolved normal-edge packages: 127
 | zlib-rs | 0.6.8 | `rust-allocator` | no | - | - |
 | zmij | 1.0.23 | - | yes | - | - |
 
+## `whatsapp-api +sticker-render`
+
+Resolved normal-edge packages: 130
+
+| Crate | Version | Enabled features | Build script | `links` | Flags |
+|---|---|---|---|---|---|
+| adler2 | 2.0.1 | - | no | - | - |
+| aead | 0.5.2 | `alloc` | no | - | - |
+| aead | 0.6.1 | `alloc` | no | - | - |
+| aes | 0.8.4 | - | no | - | - |
+| aes-gcm | 0.10.3 | `aes, alloc` | no | - | - |
+| anyhow | 1.0.104 | `default, std` | yes | - | - |
+| arrayref | 0.3.9 | - | no | - | - |
+| arrayvec | 0.7.9 | - | no | - | - |
+| bitflags | 2.13.2 | `std` | no | - | - |
+| block-buffer | 0.12.1 | - | no | - | - |
+| bytemuck | 1.25.2 | `aarch64_simd, extern_crate_alloc` | no | - | - |
+| byteorder-lite | 0.1.0 | `default, std` | no | - | - |
+| bytes | 1.12.1 | `default, serde, std` | no | - | - |
+| cfg-if | 1.0.5 | - | no | - | - |
+| chacha20 | 0.10.2 | `cipher, rng, xchacha` | no | - | - |
+| chacha20poly1305 | 0.11.0 | `alloc` | no | - | - |
+| cipher | 0.4.4 | - | no | - | - |
+| cipher | 0.5.2 | `block-buffer, stream-wrapper` | no | - | - |
+| cmov | 0.5.4 | - | no | - | - |
+| color_quant | 1.1.0 | - | no | - | - |
+| cpufeatures | 0.3.1 | - | no | - | - |
+| crc32fast | 1.5.2 | `default, std` | yes | - | build script needs review |
+| crypto-common | 0.1.7 | - | no | - | - |
+| crypto-common | 0.2.2 | - | no | - | - |
+| ctr | 0.9.2 | - | no | - | - |
+| ctutils | 0.4.7 | - | no | - | - |
+| digest | 0.11.3 | `block-api, default, mac` | no | - | - |
+| displaydoc | 0.2.7 | - | no | - | - |
+| either | 1.18.0 | `std, use_std` | no | - | - |
+| equivalent | 1.0.2 | - | no | - | - |
+| errno | 0.3.14 | `default, std` | no | - | - |
+| fdeflate | 0.3.7 | - | no | - | - |
+| flate2 | 1.1.10 | `any_impl, any_zlib, default, miniz_oxide, runtime_detection, rust_backend, zlib-rs` | no | - | - |
+| generic-array | 0.14.7 | `more_lengths` | yes | - | - |
+| getrandom | 0.4.3 | `std, sys_rng, wasm_js` | yes | - | - |
+| ghash | 0.5.1 | - | no | - | - |
+| gif | 0.14.2 | `color_quant, default, raii_no_panic, std` | no | - | - |
+| hashbrown | 0.17.1 | - | no | - | - |
+| hex | 0.4.3 | `alloc, std` | no | - | - |
+| hkdf | 0.13.0 | - | no | - | - |
+| hmac | 0.13.0 | - | no | - | - |
+| hybrid-array | 0.4.15 | - | no | - | - |
+| icu_collections | 2.3.0 | - | no | - | - |
+| icu_locale_core | 2.3.0 | `zerovec` | no | - | - |
+| icu_properties | 2.3.0 | `compiled_data` | no | - | - |
+| icu_properties_data | 2.3.0 | - | yes | - | - |
+| icu_provider | 2.3.1 | `baked` | no | - | - |
+| image | 0.25.10 | `gif, jpeg, png, webp` | no | - | - |
+| image-webp | 0.2.5 | - | no | - | - |
+| indexmap | 2.14.2 | `default, std` | no | - | - |
+| inout | 0.1.4 | - | no | - | - |
+| inout | 0.2.2 | - | no | - | - |
+| itertools | 0.14.0 | `default, use_alloc, use_std` | no | - | - |
+| itoa | 1.0.18 | - | no | - | - |
+| libc | 0.2.189 | `default, extra_traits, std` | yes | - | - |
+| litemap | 0.8.3 | - | no | - | - |
+| log | 0.4.34 | - | no | - | - |
+| memchr | 2.8.3 | `alloc, default, std` | no | - | - |
+| miniz_oxide | 0.8.9 | `default, simd, simd-adler32, with-alloc` | no | - | - |
+| miniz_oxide | 0.9.1 | `default, simd, simd-adler32, std, with-alloc` | no | - | - |
+| mio | 1.2.3 | `net, os-ext, os-poll` | no | - | - |
+| moxcms | 0.8.2 | `avx, avx_luts, avx_shaper_fixed_point_paths, avx_shaper_paths, default, lut, neon, neon_luts, neon_shaper_fixed_point_paths, neon_shaper_paths, sse, sse_luts, sse_shaper_fixed_point_paths, sse_shaper_paths` | no | - | - |
+| num-traits | 0.2.19 | `default, std` | yes | - | - |
+| once_cell | 1.21.4 | `alloc, default, race, std` | no | - | - |
+| opaque-debug | 0.3.1 | - | no | - | - |
+| pbkdf2 | 0.13.0 | `hmac` | no | - | - |
+| pin-project-lite | 0.2.19 | - | no | - | - |
+| png | 0.18.1 | - | no | - | - |
+| poly1305 | 0.9.1 | - | no | - | - |
+| polyval | 0.6.2 | - | no | - | - |
+| potential_utf | 0.1.6 | `zerovec` | no | - | - |
+| proc-macro2 | 1.0.107 | `default, proc-macro` | yes | - | - |
+| prost | 0.14.4 | `default, derive, std` | no | - | - |
+| prost-derive | 0.14.4 | - | no | - | - |
+| pxfm | 0.2.1 | `default` | no | - | - |
+| quick-error | 2.0.1 | - | no | - | - |
+| quote | 1.0.47 | `default, proc-macro` | yes | - | - |
+| r-efi | 6.0.0 | - | no | - | - |
+| rand_core | 0.10.1 | - | no | - | - |
+| rasterlottie | 0.3.0 | - | no | - | - |
+| redb | 4.4.0 | `default, std` | yes | - | - |
+| rustc-hash | 2.1.4 | `default, std` | no | - | - |
+| serde | 1.0.230 | `alloc, default, derive, serde_derive, std` | yes | - | - |
+| serde_core | 1.0.230 | `alloc, default, result, std` | yes | - | - |
+| serde_derive | 1.0.230 | `default` | no | - | - |
+| serde_json | 1.0.157 | `default, float_roundtrip, std, unbounded_depth` | yes | - | - |
+| sha1 | 0.11.0 | - | no | - | - |
+| sha2 | 0.11.1 | - | no | - | - |
+| signal-hook-registry | 1.4.8 | - | no | - | - |
+| simd-adler32 | 0.3.10 | `const-generics, default, std` | no | - | - |
+| stable_deref_trait | 1.2.1 | - | no | - | - |
+| strict-num | 0.1.1 | - | no | - | - |
+| subtle | 2.6.1 | - | no | - | - |
+| syn | 2.0.119 | `clone-impls, default, derive, extra-traits, full, parsing, printing, proc-macro, visit, visit-mut` | no | - | - |
+| syn | 3.0.6 | `clone-impls, default, derive, extra-traits, fold, full, parsing, printing, proc-macro, visit, visit-mut` | no | - | - |
+| synstructure | 0.14.0 | `default, proc-macro` | no | - | - |
+| thiserror | 2.0.21 | `default, std` | yes | - | - |
+| thiserror-impl | 2.0.21 | - | no | - | - |
+| tiny-skia | 0.12.0 | `default, png-format, simd, std` | no | - | - |
+| tiny-skia-path | 0.12.0 | `std` | no | - | - |
+| tinystr | 0.8.4 | `zerovec` | no | - | - |
+| tokio | 1.54.1 | `bytes, io-util, libc, macros, mio, net, process, rt, rt-multi-thread, signal, signal-hook-registry, socket2, sync, test-util, time, tokio-macros, windows-sys` | no | - | - |
+| tokio-macros | 2.7.2 | - | no | - | - |
+| tracing | 0.1.44 | `attributes, std, tracing-attributes` | no | - | - |
+| tracing-attributes | 0.1.31 | - | no | - | - |
+| tracing-core | 0.1.36 | `once_cell, std` | no | - | - |
+| typed-path | 0.13.0 | - | no | - | - |
+| typenum | 1.20.1 | `const-generics` | no | - | - |
+| unicode-ident | 1.0.26 | - | no | - | - |
+| unicode-segmentation | 1.14.0 | - | no | - | - |
+| universal-hash | 0.5.1 | - | no | - | - |
+| universal-hash | 0.6.1 | - | no | - | - |
+| utf8_iter | 1.0.4 | - | no | - | - |
+| weezl | 0.1.12 | `alloc, default, std` | no | - | - |
+| whatsapp-api | 0.0.1 | `default, sticker-archives, sticker-render, token-material` | no | - | - |
+| writeable | 0.6.4 | - | no | - | - |
+| yoke | 0.8.3 | `derive, zerofrom` | no | - | - |
+| yoke-derive | 0.8.4 | - | no | - | - |
+| zerofrom | 0.1.8 | `derive` | no | - | - |
+| zerofrom-derive | 0.1.8 | - | no | - | - |
+| zeroize | 1.9.1 | `alloc, derive, serde, zeroize_derive` | no | - | - |
+| zeroize_derive | 1.5.0 | - | no | - | - |
+| zerotrie | 0.2.5 | `yoke, zerofrom` | no | - | - |
+| zerovec | 0.11.8 | `derive, yoke` | no | - | - |
+| zerovec-derive | 0.11.6 | - | no | - | - |
+| zip | 9.2.1 | `_deflate-any, deflate-flate2, deflate-flate2-zlib-rs` | no | - | - |
+| zlib-rs | 0.6.8 | `rust-allocator, std` | no | - | - |
+| zmij | 1.0.23 | - | yes | - | - |
+| zune-core | 0.5.4 | `std` | no | - | - |
+| zune-jpeg | 0.5.15 | `default, neon, std, x86` | no | - | - |
+
 ## Denied crate list
 
 `ring` is excepted only in the experimental registration HTTPS and CLI signup graphs (owner-approved ADR 0003); its native build/link remains visible above.

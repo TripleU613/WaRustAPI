@@ -1,3 +1,5 @@
+**WAS sticker tray rendering (2026-12-14, offline).** [Local vector thumbnails](docs/protocol/sticker-packs.md#was-vector-trays) can render supported compositions to PNG with sticker-render. Native pixel comparison remains open.
+
 **Sticker picker routing (2026-12-14, offline).** [Picker snapshots](docs/protocol/sticker-packs.md#picker-source-and-tray) select provider or database content and preserve existing trays. Missing WebP trays can be generated in memory. WAS rendering remains open.
 
 **Database sticker picker (2026-12-14, offline).** [Pack rows](docs/protocol/sticker-packs.md#database-sticker-picker) refresh attached WebP and WAS display fields before sorting and projecting content. Device SQLite results remain unverified.
