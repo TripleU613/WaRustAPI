@@ -46,6 +46,7 @@ fn qualifier(ty: &[u8]) -> Option<String> {
 
 /// Borrowed compiled configurations for the app package's plain and plural resources.
 pub struct Defaults<'a> {
+    display: BTreeMap<(u8, bool), &'a [u8]>,
     arrays: BTreeMap<String, &'a [u8]>,
     configs: BTreeMap<String, [Option<&'a [u8]>; 2]>,
     pool: &'a [u8],
@@ -101,6 +102,7 @@ impl<'a> Defaults<'a> {
             return None;
         }
         let mut types = package.get(288..)?;
+        let mut display = BTreeMap::new();
         let mut arrays = BTreeMap::new();
         let mut configs = BTreeMap::new();
         let mut plain = None;
@@ -108,12 +110,24 @@ impl<'a> Defaults<'a> {
         while !types.is_empty() {
             let (kind, header, ty) = chunk(&mut types)?;
             // ResTable_type: 20 fixed bytes then 64-byte ResTable_config.
-            if kind != 513 || header != 84 || ty[9] != 0 || !matches!(ty[8], 3 | 0x10 | 0x12) {
+            if kind != 513
+                || header != 84
+                || ty[9] != 0
+                || !matches!(ty[8], 3 | 6 | 7 | 0x10 | 0x12)
+            {
                 continue;
             }
             let Some(tag) = qualifier(ty) else {
                 continue;
             };
+            if matches!(ty[8], 6 | 7) {
+                if (tag.is_empty() || tag == "night")
+                    && display.insert((ty[8], tag == "night"), ty).is_some()
+                {
+                    return None;
+                }
+                continue;
+            }
             if ty[8] == 3 {
                 if arrays.insert(tag, ty).is_some() {
                     return None;
@@ -137,6 +151,7 @@ impl<'a> Defaults<'a> {
             }
         }
         Some(Self {
+            display,
             arrays,
             configs,
             pool,
@@ -248,6 +263,67 @@ impl<'a> Defaults<'a> {
         })
     }
 
+    /// Resolve the default or night value at each alias hop. Unsupported
+    /// selectors, theme attributes and references outside this package return None.
+    pub fn display_value(&self, mut id: u32, night: bool) -> Option<DisplayValue> {
+        let mut path = Vec::new();
+        // Android 2.26.43.72 resources.arsc has up to five entries per path.
+        for _ in 0..8 {
+            if !matches!(id >> 16, 0x7f06 | 0x7f07)
+                || path.iter().any(|hop: &DisplayHop| hop.id == id)
+            {
+                return None;
+            }
+            let ty = (id >> 16) as u8;
+            let lookup = |dark| entry(self.display.get(&(ty, dark))?, id);
+            let (mut record, override_used) = match night.then(|| lookup(true)).flatten() {
+                Some(r) => (r, true),
+                None => (lookup(false)?, false),
+            };
+            if word(&mut record)? != 8 || word(&mut record)? & 1 != 0 {
+                return None;
+            }
+            integer(&mut record)?;
+            let (kind, raw) = value(&mut record)?;
+            path.push(DisplayHop {
+                id,
+                night: override_used,
+            });
+            let scalar = match (ty, kind) {
+                (_, 1) => {
+                    id = raw;
+                    continue;
+                }
+                // AAPT stores expanded ARGB even for RGB4 and RGB8.
+                (6, 28..=31) => DisplayScalar::Color { argb: raw },
+                (7, 5) => dimension(raw)?,
+                _ => return None,
+            };
+            return Some(DisplayValue { path, scalar });
+        }
+        None
+    }
+
+    /// Collect scalar values from the reference package's default color
+    /// and dimension IDs. Night overrides are applied on request.
+    pub fn display_values(&self, night: bool) -> Option<Vec<DisplayValue>> {
+        let mut result = Vec::new();
+        for ty in [6u8, 7] {
+            let table = self.display.get(&(ty, false))?;
+            let count = integer(&mut table.get(12..)?)?;
+            if count > 8192 {
+                return None;
+            }
+            for i in 0..count {
+                let id = 0x7f00_0000 | (u32::from(ty) << 16) | i as u32;
+                if let Some(v) = self.display_value(id, night) {
+                    result.push(v);
+                }
+            }
+        }
+        Some(result)
+    }
+
     /// Resolve a type-3 array, retaining references and their optional text.
     /// Use the matching decompressed locale pack if available.
     pub fn array(
@@ -264,11 +340,17 @@ impl<'a> Defaults<'a> {
             let Some(record) = entry(table, id) else {
                 continue;
             };
-            return self.array_record(id, tag, record, |key| {
+            let mut array = self.array_record(id, tag, record, |key| {
                 local
                     .and_then(|(s, p)| s.get(p, key))
                     .or_else(|| self.configured(locale, night, key, None).map(|c| c.text))
-            });
+            })?;
+            for item in &mut array.items {
+                item.display = item
+                    .reference
+                    .and_then(|key| self.display_value(key, night));
+            }
+            return Some(array);
         }
         None
     }
@@ -323,10 +405,12 @@ impl<'a> Defaults<'a> {
             }
             let item = match value(&mut record)? {
                 (3, index) => ArrayItem {
+                    display: None,
                     reference: None,
                     text: Some(string(self.pool, index)?),
                 },
                 (1, key) => ArrayItem {
+                    display: None,
                     reference: Some(key),
                     text: if key >> 16 == 0x7f12 {
                         resolve(key)
@@ -389,8 +473,69 @@ pub struct ResourceArray {
 pub struct ArrayItem {
     /// Original resource ID, absent for literal strings.
     pub reference: Option<u32>,
-    /// Literal or resolved string. Other references stay opaque.
+    /// Resolved color or dimension in a selected list, absent in the raw inventory.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub display: Option<DisplayValue>,
+    /// Literal or resolved string.
     pub text: Option<String>,
+}
+
+/// A resource lookup with its selected alias path.
+#[derive(Debug, PartialEq, Eq, serde::Serialize)]
+pub struct DisplayValue {
+    /// Starts with the requested ID and ends at the scalar entry.
+    pub path: Vec<DisplayHop>,
+    /// Device-independent value before any pixel conversion.
+    pub scalar: DisplayScalar,
+}
+
+/// One configuration choice in an alias path.
+#[derive(Debug, PartialEq, Eq, serde::Serialize)]
+pub struct DisplayHop {
+    /// Resource ID selected at this hop.
+    pub id: u32,
+    /// Whether the night table supplied the value.
+    pub night: bool,
+}
+
+/// Scalar types used by the reference arrays.
+#[derive(Debug, PartialEq, Eq, serde::Serialize)]
+#[serde(tag = "kind", rename_all = "snake_case")]
+pub enum DisplayScalar {
+    /// Expanded Android color.
+    Color {
+        /// Packed alpha, red, green, blue in descending significance.
+        argb: u32,
+    },
+    /// Exact signed dimension as numerator divided by denominator.
+    Dimension {
+        /// Signed mantissa.
+        numerator: i32,
+        /// Positive radix scale.
+        denominator: u32,
+        /// Original Android unit.
+        unit: &'static str,
+    },
+}
+
+fn dimension(raw: u32) -> Option<DisplayScalar> {
+    // Res_value TYPE_DIMENSION: signed 24-bit mantissa, radix at bits
+    // 4..5 and unit in the low nibble. 2.26.43.72 uses px, dp and sp.
+    let unit = match raw & 15 {
+        0 => "px",
+        1 => "dp",
+        2 => "sp",
+        _ => return None,
+    };
+    if raw & 0xc0 != 0 {
+        return None;
+    }
+    let denominator = 1 << [0, 7, 15, 23][((raw >> 4) & 3) as usize];
+    Some(DisplayScalar::Dimension {
+        numerator: (raw as i32) >> 8,
+        denominator,
+        unit,
+    })
 }
 
 fn candidates(locale: (&str, &str, &str), night: bool) -> impl Iterator<Item = String> {
@@ -622,6 +767,26 @@ mod tests {
         assert!(styled(&pool, 0).unwrap().spans.is_empty());
     }
 
+    #[test]
+    fn signed_dimensions_and_array_alias_targets() {
+        for (raw, numerator, denominator, unit) in [
+            (0xe02, 14, 1, "sp"),
+            (0xc02, 12, 1, "sp"),
+            (0xffffc011, -64, 128, "dp"),
+            (0x400030, 16384, 8388608, "px"),
+        ] {
+            assert_eq!(
+                dimension(raw),
+                Some(DisplayScalar::Dimension {
+                    numerator,
+                    denominator,
+                    unit
+                })
+            );
+        }
+        assert!(dimension(0x0f).is_none());
+    }
+
     fn ty(count: u32) -> Vec<u8> {
         let mut bytes = vec![0; 84];
         bytes[12..16].copy_from_slice(&count.to_le_bytes());
@@ -669,12 +834,35 @@ mod tests {
         local.extend(0u32.to_le_bytes());
         local.extend([8, 0, 0, 0, 0, 0, 0, 0, 8, 0, 0, 3, 1, 0, 0, 0]);
         let mut d = Defaults {
+            display: BTreeMap::new(),
             arrays: BTreeMap::new(),
             configs: BTreeMap::new(),
             pool: &pool,
             plain: &plain,
             plural: &plural,
         };
+        let mut colors = ty(2);
+        for off in [0u32, 16] {
+            colors.extend(off.to_le_bytes());
+        }
+        for (kind, v) in [(1, 0x7f060001u32), (28, 0x80123456)] {
+            colors.extend([8, 0, 0, 0, 0, 0, 0, 0, 8, 0, 0, kind]);
+            colors.extend(v.to_le_bytes());
+        }
+        let payload = colors.len() - 4;
+        let mut dark = colors.clone();
+        dark[84..88].fill(255);
+        dark[payload..].copy_from_slice(&0xffabcdefu32.to_le_bytes());
+        let mut cycle = colors.clone();
+        cycle[payload - 1] = 1;
+        cycle[payload..].copy_from_slice(&0x7f060000u32.to_le_bytes());
+        d.display.insert((6, false), &colors);
+        d.display.insert((6, true), &dark);
+        let v = d.display_value(0x7f060000, true).unwrap();
+        assert_eq!(v.scalar, DisplayScalar::Color { argb: 0xffabcdef });
+        assert!(!v.path[0].night && v.path[1].night);
+        d.display.insert((6, true), &cycle);
+        assert!(d.display_value(0x7f060000, true).is_none());
         let mut array = ty(1);
         array.extend(0u32.to_le_bytes());
         array.extend([16, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 0, 0, 0]);
@@ -695,6 +883,10 @@ mod tests {
         assert_eq!(result.items[1].text.as_deref(), Some("a"));
         assert_eq!(result.items[2].reference, Some(0x7f060001));
         assert!(result.items[2].text.is_none());
+        assert_eq!(
+            result.items[2].display.as_ref().unwrap().scalar,
+            DisplayScalar::Color { argb: 0x80123456 }
+        );
         assert!(d.array(0x7f030000, ("en", "US", ""), true, None).is_none());
         assert!(d.array(0x7f120000, ("en", "US", ""), false, None).is_none());
         assert_eq!(d.styled(0x7f120000).unwrap().text, "a");

@@ -1405,3 +1405,36 @@ inventory items, 128 items per array and 1,024 UTF-8 bytes per text item.
 tries the selected pack before compiled text for string references.
 **Unknown.** Android runtime overrides and per-screen consumers have not
 been verified on a device.
+
+## Display resource aliases
+
+**Confirmed, Android 2.26.43.72.** In resources.arsc package 0x7f, types
+6 and 7 supply the remaining 179 distinct array references. The first
+177 colors end in expanded ARGB values. The two dimension aliases
+0x7f070bf9 and 0x7f070bfa reach type 5 data 0xe02 and 0xc02 (14 and 12 sp).
+The 8-byte simple entry precedes an 8-byte Res_value. A reference
+(kind 1) restarts lookup with its target ID. The Rust reader retains
+each selected ID and whether its table used the night qualifier.
+Dimensions expose the signed high 24 bits over the radix denominator
+(1, 128, 32768 or 8388608) with the original px, dp or sp unit.
+
+**Observed offline.** Run
+`cargo run --locked -p xtask -- apk-translation-index <apk> --decode-text --locale en-US --arrays --display-values`
+and repeat with `--night`. An independent resource walk checked each path,
+color and exact dimension against the same default and night tables.
+
+| Mode | Colors | Dimensions | Selected array display entries |
+|---|---:|---:|---:|
+| Default | 2088 | 4743 | 196 |
+| Night | 2090 | 4743 | 196 |
+
+The two selections each reference 149 distinct display IDs. Across the
+union of array IDs, 74 color lookups change with night mode. Inventory
+rows retain their original references. Selected rows add display values.
+
+**Inferred and unknown.** This models only default and night-only tables.
+For example 0x7f07034b resolves to 16 dp in night-only lookup. A separate
+night configuration with minimum width 360 dp and height 700 dp stores
+32 dp. Device configuration ranking, theme attributes, XML selectors and
+pixel conversion remain unverified. Unsupported values, cycles and paths
+longer than eight entries are omitted from the scalar listing.

@@ -1,5 +1,7 @@
 **Animated WAS timing (2026-12-14, offline).** [Scalar keyframes](docs/protocol/sticker-packs.md#animated-time-remapping) support holds, linear segments, cubic easing and incoming control correction on backwards paths. Expressions and unsupported curves retain the host fallback.
 
+**Day and night display values (2026-12-14, offline).** [Compiled colors and dimensions](docs/protocol/media-display.md#display-resource-aliases) resolve at each alias hop, including all selected array color and dimension references.
+
 **Compiled resource arrays (2026-12-14, offline).** [57 localized lists](docs/protocol/media-display.md#compiled-resource-arrays) preserve literal text, empty lists, order and resource references across 58 configurations.
 
 **Android inline spans (2026-12-14, offline).** [Styled resources](docs/protocol/media-display.md#compiled-inline-spans) preserve annotation descriptors and UTF-16 and UTF-8 offsets in the original text.

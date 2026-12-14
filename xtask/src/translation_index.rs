@@ -64,6 +64,7 @@ fn selection(tag: &str) -> Result<(&str, &str, &str), String> {
 }
 
 pub struct Choice<'a> {
+    pub display_values: bool,
     pub arrays: bool,
     pub styled_pool: Option<u32>,
     pub channel_intro: bool,
@@ -173,6 +174,7 @@ pub fn run(
         .filter(|_| in_pack)
         .and_then(|(l, r, s)| Translations::for_locale(l, r, s));
     let Choice {
+        display_values,
         arrays,
         styled_pool,
         channel_intro,
@@ -309,6 +311,13 @@ pub fn run(
             return Err("resources.arsc exceeds 32 MiB".into());
         }
         let defaults = Defaults::parse(&bytes).ok_or("unsupported resources.arsc")?;
+        if display_values {
+            output["display_values"] = serde_json::json!(
+                defaults
+                    .display_values(night)
+                    .ok_or("invalid display resource tables")?
+            );
+        }
         let fallback = defaults.resolve(None, id, category);
         if let Some((tag, parts)) = locale.zip(parts) {
             if selected.is_some() && !matched {

@@ -78,6 +78,9 @@ enum Cmd {
         /// Include compiled array inventory and selected localized lists.
         #[arg(long, requires = "locale")]
         arrays: bool,
+        /// Inspect default or night colors and dimensions with their alias paths.
+        #[arg(long, requires = "decode_text")]
+        display_values: bool,
         /// Inspect a global string pool index with its inline spans.
         #[arg(long, requires = "decode_text")]
         styled_pool: Option<u32>,
@@ -466,6 +469,7 @@ fn main() -> ExitCode {
             decode_text,
             locale,
             arrays,
+            display_values,
             styled_pool,
             night,
             channel_intro,
@@ -482,6 +486,7 @@ fn main() -> ExitCode {
             night,
             translation_index::Choice {
                 arrays,
+                display_values,
                 styled_pool,
                 channel_intro,
                 form: category.as_deref(),
