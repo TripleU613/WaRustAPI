@@ -1,4 +1,4 @@
-//! Android 2.26.43.72 ordinary string resources from decompressed .pack data.
+//! Android 2.26.43.72 plain and plural resources from decompressed .pack data.
 pub mod archive;
 use super::{Directory, integer, language, word};
 
@@ -78,25 +78,47 @@ impl Translations {
                 .rev()
                 .find(|r| usize::from(u16::from_le_bytes([r[0], r[1]])) == key)
             {
-                let mut data = &record[2..];
-                let start = integer(&mut data)?;
-                let length = word(&mut data)?;
-                let bytes = dir.pool.get(start..)?.get(..length)?;
-                // 0Pq.A00 uses a byte length for both 0Pt charsets.
-                return match dir.encoding {
-                    0 => std::str::from_utf8(bytes).ok().map(str::to_owned),
-                    1 if length % 2 == 0 => char::decode_utf16(
-                        bytes
-                            .as_chunks::<2>()
-                            .0
-                            .iter()
-                            .copied()
-                            .map(u16::from_be_bytes),
-                    )
-                    .collect::<Result<String, _>>()
-                    .ok(),
-                    _ => None,
-                };
+                return decode(&dir, &record[2..]);
+            }
+        }
+        None
+    }
+
+    /// Read a decompressed plural template using an already selected category.
+    /// 0Fc.A0N maps the Android resource to a zero-based group. 0Pq.A01
+    /// falls back to the same group's default before any host fallback.
+    pub fn quantity(&self, pack: &[u8], id: u32, category: super::Quantity) -> Option<String> {
+        if !(0x7f10_0000..=0x7f10_0373).contains(&id) {
+            return None;
+        }
+        let dir = Directory::parse(pack)?;
+        for tag in self.parents.iter().rev() {
+            let Some(offset) = dir.offset(tag) else {
+                continue;
+            };
+            let mut row = dir.rows.get(offset..)?;
+            let plain = word(&mut row)?;
+            let groups = word(&mut row)?;
+            row = row.get(plain * 8..)?;
+            for _ in 0..groups {
+                let key = word(&mut row)?;
+                let [count] = super::take(&mut row)?;
+                if !(1..=6).contains(&count) {
+                    return None;
+                }
+                let (forms, rest) = row.split_at_checked(usize::from(count) * 7)?;
+                row = rest;
+                if key != (id - 0x7f10_0000) as usize {
+                    continue;
+                }
+                let mut choices = [None; 6];
+                for form in forms.as_chunks::<7>().0 {
+                    let target = choices.get_mut(usize::from(form[0]))?;
+                    if target.replace(&form[1..]).is_some() {
+                        return None;
+                    }
+                }
+                return decode(&dir, choices[category as usize].or(choices[0])?);
             }
         }
         None
@@ -105,6 +127,27 @@ impl Translations {
     /// Fetch the format string for 8zA.setSeekbarContentDescription.
     pub fn elapsed(&self, pack: &[u8]) -> Option<String> {
         self.get(pack, 0x7f12_5273)
+    }
+}
+
+fn decode(dir: &Directory<'_>, mut data: &[u8]) -> Option<String> {
+    let start = integer(&mut data)?;
+    let length = word(&mut data)?;
+    let bytes = dir.pool.get(start..)?.get(..length)?;
+    // 0Pq.A00 uses a byte length for both 0Pt charsets.
+    match dir.encoding {
+        0 => std::str::from_utf8(bytes).ok().map(str::to_owned),
+        1 if length % 2 == 0 => char::decode_utf16(
+            bytes
+                .as_chunks::<2>()
+                .0
+                .iter()
+                .copied()
+                .map(u16::from_be_bytes),
+        )
+        .collect::<Result<String, _>>()
+        .ok(),
+        _ => None,
     }
 }
 
@@ -197,6 +240,43 @@ mod tests {
         }
         for id in [0x7f11_ffff, 0x7f12_5660, 0x7f12_5274] {
             assert!(t.get(&p, id).is_none());
+        }
+    }
+
+    #[test]
+    fn plural_fallback_stays_in_the_selected_group() {
+        use super::super::Quantity::*;
+        let mut b = vec![2, 0, 33, 0, 0, 0, 0, 75, 0, 0, 0];
+        for (tag, offset) in [("es", 0u32), ("es-CL", 28)] {
+            b.extend(tag.bytes());
+            b.resize(b.len() + 7 - tag.len(), 0);
+            b.extend(offset.to_le_bytes());
+        }
+        let mut pool = Vec::new();
+        for forms in [
+            vec![(0, "base"), (2, "uno"), (4, "few")],
+            vec![(0, "local")],
+        ] {
+            // One quantity group at the top of 0Fc.A0N's range.
+            b.extend([0, 0, 1, 0, 0x73, 3, forms.len() as u8]);
+            for (slot, text) in forms {
+                b.push(slot);
+                b.extend((pool.len() as u32).to_le_bytes());
+                b.extend((text.len() as u16).to_le_bytes());
+                pool.extend_from_slice(text.as_bytes());
+            }
+        }
+
+        b.extend(pool);
+        let base = Translations::for_locale("es", "AR", "").unwrap();
+        let region = Translations::for_locale("es", "CL", "").unwrap();
+        let id = 0x7f100373;
+        assert_eq!(base.quantity(&b, id, One).as_deref(), Some("uno"));
+        assert_eq!(base.quantity(&b, id, Many).as_deref(), Some("base"));
+        assert_eq!(region.quantity(&b, id, One).as_deref(), Some("local"));
+        assert!(region.quantity(&b, id + 1, One).is_none());
+        for end in 0..b.len() {
+            assert!(region.quantity(&b[..end], id, One).is_none());
         }
     }
 }

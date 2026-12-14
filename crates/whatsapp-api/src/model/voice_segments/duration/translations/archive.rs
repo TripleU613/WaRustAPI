@@ -13,6 +13,9 @@ pub struct Row {
     pub plural: usize,
     /// Encoded length for the selected plain ID, absent for a missing override.
     pub length: Option<u16>,
+    /// Direct encoded lengths for other, zero, one, two, few, many.
+    /// Missing variants stay absent even when the renderer would use other.
+    pub forms: [Option<u16>; 6],
 }
 
 fn number(data: &mut &[u8]) -> Option<usize> {
@@ -25,7 +28,7 @@ struct Stream<'a> {
     payload: &'a [u8],
 }
 
-/// Inspect an unzipped .spo member for one ordinary Android resource.
+/// Inspect an unzipped .spo member for one plain or plural Android resource.
 /// The decoder must limit XZ output to the supplied byte count. None means
 /// unsupported structure, invalid ID, or failure reading selected streams.
 /// This neither decodes the text pool nor authenticates the complete archive.
@@ -34,10 +37,12 @@ pub fn inspect(
     id: u32,
     mut xz: impl FnMut(&[u8], usize) -> Option<Vec<u8>>,
 ) -> Option<Vec<Row>> {
-    if !(0x7f12_0000..=0x7f12_565f).contains(&id) {
-        return None;
-    }
-    let key = (id - 0x7f12_0000 + 0x374) as u16;
+    // 0Fc.A0N and 0GL.A02 occupy adjacent pack key ranges.
+    let key = match id {
+        0x7f10_0000..=0x7f10_0373 => (id - 0x7f10_0000) as u16,
+        0x7f12_0000..=0x7f12_565f => (id - 0x7f12_0000 + 0x374) as u16,
+        _ => return None,
+    };
     // Single file, common version, declared archive length, and two C strings.
     if data.get(..8)? != [0, 1, 0xc0, 0x50, 1, 0xaf, 0xab, 5]
         || integer(&mut data.get(12..)?)? != 1
@@ -131,6 +136,7 @@ pub fn inspect(
             plain: n,
             plural: p,
             length: None,
+            forms: [None; 6],
         });
     }
     // 0Pr.<init> row widths and one 32-bit offset per ordinary/variant string.
@@ -151,6 +157,37 @@ pub fn inspect(
     if lengths.len() != 2 * plain {
         return None;
     }
+    // The count and selector columns can have equal widths for locales
+    // with only "other". Counts are nonzero, selectors start at zero.
+    let mut group_sizes = Vec::new();
+    let mut selectors = Vec::new();
+    let mut form_lengths = Vec::new();
+    if key < 0x374 && plural != 0 {
+        if variants < plural {
+            return None;
+        }
+        for stream in &streams[3..] {
+            if stream.size == plural || stream.size == variants {
+                let bytes = decode(stream)?;
+                if bytes.first() == Some(&0) {
+                    selectors = bytes;
+                } else {
+                    group_sizes = bytes;
+                }
+            } else if stream.size == 2 * variants {
+                form_lengths = decode(stream)?;
+            }
+        }
+        if group_sizes.len() != plural
+            || selectors.len() != variants
+            || form_lengths.len() != 2 * variants
+        {
+            return None;
+        }
+    }
+    let mut groups = group_sizes.into_iter();
+    let mut slots = selectors.into_iter();
+    let mut sizes = form_lengths.as_slice();
     let mut ids = ids.as_slice();
     let mut lengths = lengths.as_slice();
     for row in &mut rows {
@@ -169,7 +206,39 @@ pub fn inspect(
                 row.length = Some(length);
             }
         }
-        ids = ids.get(2 * row.plural..)?;
+        if key >= 0x374 {
+            ids = ids.get(2 * row.plural..)?;
+            continue;
+        }
+        // First quantity delta wraps from the final ordinary key. The
+        // delta accumulator resets only at the next locale boundary.
+        for index in 0..row.plural {
+            let delta = u16::from_be_bytes(take(&mut ids)?);
+            let next = current.wrapping_add(delta);
+            if next >= 0x374 || (index > 0 && next <= current) {
+                return None;
+            }
+            current = next;
+            let count = groups.next()?;
+            if !(1..=6).contains(&count) {
+                return None;
+            }
+            let mut previous = 0;
+            for i in 0..count {
+                let slot = slots.next()?;
+                if slot >= 6 || (i == 0 && slot != 0) || (i > 0 && slot <= previous) {
+                    return None;
+                }
+                previous = slot;
+                let length = u16::from_be_bytes(take(&mut sizes)?);
+                if current == key {
+                    row.forms[usize::from(slot)] = Some(length);
+                }
+            }
+        }
+    }
+    if !sizes.is_empty() {
+        return None;
     }
     Some(rows)
 }
@@ -180,6 +249,9 @@ mod tests {
 
     // Identity decoder behind the XZ signature isolates the column layout.
     fn fixture() -> Vec<u8> {
+        archive(None)
+    }
+    fn archive(slots: Option<Vec<u8>>) -> Vec<u8> {
         let mut b = vec![0, 1, 0xc0, 0x50, 1, 0xaf, 0xab, 5, 129, 0, 0, 0, 1];
         b.resize(56, 0);
         b.extend(b"strings_en.pack\0pack\0");
@@ -189,16 +261,24 @@ mod tests {
         let mut meta = vec![1, 0, 22, 0, 0, 0, 0, 42, 0, 0, 0];
         meta.extend(b"en-GB\0\0");
         meta.extend([0, 0, 0, 0, 0, 2, 0, 0]);
-        for (i, column) in [
+        let mut columns = vec![
             vec![0; 58],
             vec![0; 8],
             vec![0, 5, 0, 9],
             vec![3, 0x74, 0x52, 0x73],
-            meta,
-        ]
-        .into_iter()
-        .enumerate()
-        {
+        ];
+        if let Some(forms) = slots {
+            let n = forms.len();
+            meta[7] += 3 + 7 * n as u8;
+            meta[25] = 1;
+            columns[1].resize(8 + 4 * n, 0);
+            columns[3].extend(0u16.wrapping_sub(0x55e7).to_be_bytes());
+            columns.push((1..=n as u16).flat_map(u16::to_be_bytes).collect());
+            columns.push(forms);
+            columns.push(vec![n as u8]);
+        }
+        columns.push(meta);
+        for (i, column) in columns.into_iter().enumerate() {
             if i > 0 {
                 b.extend([0; 4]);
             }
@@ -216,6 +296,26 @@ mod tests {
     }
 
     #[test]
+    fn wrapped_group_key_and_equal_width_columns() {
+        let forms = |slots| {
+            inspect(&archive(Some(slots)), 0x7f100000, |x, _| {
+                Some(x[6..].to_vec())
+            })
+            .map(|v| v[0].forms)
+        };
+        assert_eq!(
+            forms(vec![0]),
+            Some([Some(1), None, None, None, None, None])
+        );
+        assert_eq!(
+            forms(vec![0, 2, 5]),
+            Some([Some(1), None, Some(2), None, None, Some(3)])
+        );
+        for invalid in [vec![0, 0], vec![1], vec![0, 6], vec![0, 3, 2]] {
+            assert_eq!(forms(invalid), None);
+        }
+    }
+    #[test]
     fn delta_ids_and_missing_overrides() {
         let b = fixture();
         let read = |id| {
@@ -229,7 +329,8 @@ mod tests {
                 tag: "en-GB".into(),
                 plain: 2,
                 plural: 0,
-                length: Some(5)
+                length: Some(5),
+                forms: [None; 6]
             }
         );
         assert_eq!(read(0x7f125273).length, Some(9));

@@ -1,5 +1,7 @@
 **Animated WAS timing (2026-12-14, offline).** [Scalar keyframes](docs/protocol/sticker-packs.md#animated-time-remapping) support holds, linear segments, cubic easing and incoming control correction on backwards paths. Expressions and unsupported curves retain the host fallback.
 
+**Application plurals (2026-12-14, offline).** [Quantity lookup](docs/protocol/media-display.md#application-quantity-lookup) indexes 86,114 form lengths and resolves templates from decompressed data. Compressed text offsets remain unknown.
+
 **Translation metadata (2026-12-14, offline).** [Compressed string index](docs/protocol/media-display.md#compressed-string-index) reads IDs and lengths across 67 rows. Actual text and string offsets remain unresolved.
 
 **Application text packs (2026-12-14, offline).** [Translated strings](docs/protocol/media-display.md#application-translation-packs) select all 62 reference archives and read plain IDs from decompressed data. Superpack decompression and live speech are unverified.

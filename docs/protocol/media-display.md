@@ -894,3 +894,32 @@ plain string or quantity variant, all 62 computed table ends match pool starts.
 **Unknown**. Method 42 still carries offsets and some text pools. The command
 reads only index metadata and does not verify complete archive integrity,
 resolve a phrase, or prove device speech.
+
+## Application quantity lookup
+
+**Confirmed** in [Android 2.26.43.72](apk/2.26.43.72-translation-quantities/).
+`0Fc.A0N` at 0056–007c accepts 0x7f100000 through 0x7f100373 and
+subtracts 0x7f100000 before `0Pq.A01`. `0Fc.A0S` uses the same base.
+`0Pr.<init>` indexes groups by key in parent order. The selected group's
+default supplies absent variants in `0Pq.A01`. Pass the selected
+`Quantity` to `Translations::quantity` for an unformatted template.
+
+**Inferred** from the compressed columns. Within each locale the first
+quantity delta wraps from the last ordinary ID modulo 65536. Subsequent
+group keys strictly increase. One byte per group gives the number of selector
+bytes. Those selectors start at zero and increase through at most five.
+When each group has only a default, the two equal-sized streams are
+distinguished by their first byte. Parallel big-endian words give lengths.
+Run `cargo run --locked -p xtask -- apk-translation-index <apk> --id 0x7f100000`
+to inspect the six direct lengths. Null entries preserve absent overrides.
+
+**Observed offline**. Across 64 rows with quantities, 52,652 groups have
+86,114 forms. Three English override rows have no groups. Rust and Python
+agreed for all 884 candidate keys per populated row using the same inflated
+columns. In sorted asset order then directory order, ascending key and
+selector, big-endian lengths with 0xffff for absence produced SHA-256
+`be5aaf262df51a9710d2cae6d005a579636953eacefd1ba8f8924a37a429f29a`.
+Tests use synthetic packs for actual text selection and missing categories.
+
+**Unknown**. The column comparison leaves the text pool and offsets
+unverified. It does not establish handset rendering or decimal plural rules.

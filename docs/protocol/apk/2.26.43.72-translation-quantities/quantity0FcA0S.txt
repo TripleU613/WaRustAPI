@@ -1,0 +1,87 @@
+# APK-derived structural disassembly: LX/0Fc;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A0S(LLLI) flags=0x81 registers=15
+  # full signature: LX/0Fc;->A0S(Ljava/lang/String;[Ljava/lang/Object;I)Ljava/lang/String;
+  0000..0002 op=07 move-object v5, v11
+  0002..0008 op=71 invoke-static {v11}, LX/0Fc;->A01(LX/0Fc;)LX/0PR;
+  0008..000a op=0c move-result-object v1
+  000a..000e op=55 iget-boolean v0, v1, LX/0PR;->A08:Z
+  000e..0010 op=12 const/4 v4, #0x1
+  0010..0012 op=01 move v10, v14
+  0012..0016 op=38 if-eqz v0, +0x16
+  0016..001a op=1a const-string v0, "1"
+  001a..0020 op=6e invoke-virtual {v12, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+  0020..0022 op=0a move-result v0
+  0022..0026 op=39 if-nez v0, +0x3
+  0026..0028 op=12 const/4 v4, #0x2
+  0028..002c op=54 iget-object v0, v11, LX/0Fc;->A00:Landroid/content/Context;
+  002c..0032 op=6e invoke-virtual {v0}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
+  0032..0034 op=0c move-result-object v0
+  0034..003a op=6e invoke-virtual {v0, v14, v4}, Landroid/content/res/Resources;->getQuantityString(II)Ljava/lang/String;
+  003a..003c op=0c move-result-object v6
+  003c..003e op=28 goto +0x2f
+  003e..0042 op=54 iget-object v0, v1, LX/0PR;->A05:LX/00x;
+  0042..0048 op=72 invoke-interface {v0}, LX/00x;->get()Ljava/lang/Object;
+  0048..004a op=0c move-result-object v3
+  004a..004e op=1f check-cast v3, LX/0GL;
+  004e..0052 op=54 iget-object v2, v3, LX/0GL;->A00:LX/0Pq;
+  0052..0054 op=12 const/4 v6, #0x0
+  0054..0058 op=38 if-eqz v2, +0x12
+  0058..005c op=15 const/high16 v0, #0x7f100000
+  005c..0060 op=91 sub-int v1, v14, v0
+  0060..0066 op=71 invoke-static {v1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+  0066..0068 op=0c move-result-object v0
+  0068..006c op=38 if-eqz v0, +0x8
+  006c..0070 op=54 iget-object v0, v3, LX/0GL;->A01:LX/0Q6;
+  0070..0076 op=6e invoke-virtual {v2, v0, v12, v1}, LX/0Pq;->A01(LX/0Q6;Ljava/lang/Object;I)Ljava/lang/String;
+  0076..0078 op=0c move-result-object v6
+  0078..007c op=39 if-nez v6, +0x11
+  007c..0082 op=71 invoke-static {v12}, Ljava/lang/Double;->parseDouble(Ljava/lang/String;)D
+  0082..0084 op=0b move-result-wide v0
+  0084..0086 op=8a double-to-int v4, v0
+  0086..008a op=54 iget-object v0, v11, LX/0Fc;->A00:Landroid/content/Context;
+  008a..0090 op=6e invoke-virtual {v0}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
+  0090..0092 op=0c move-result-object v0
+  0092..0098 op=6e invoke-virtual {v0, v14, v4}, Landroid/content/res/Resources;->getQuantityString(II)Ljava/lang/String;
+  0098..009a op=0c move-result-object v6
+  009a..009c op=07 move-object v9, v13
+  009c..00a2 op=6e invoke-virtual {v11}, LX/0Fc;->A0X()Ljava/util/Locale;
+  00a2..00a4 op=0c move-result-object v0
+  00a4..00aa op=71 invoke-static {v0, v6, v13}, Ljava/lang/String;->format(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+  00aa..00ac op=0c move-result-object v0
+  00ac..00ae op=11 return-object v0
+  00ae..00b0 op=0d move-exception v8
+  00b0..00b4 op=54 iget-object v0, v11, LX/0Fc;->A09:LX/00x;
+  00b4..00ba op=72 invoke-interface {v0}, LX/00x;->get()Ljava/lang/Object;
+  00ba..00bc op=0c move-result-object v0
+  00bc..00c0 op=1f check-cast v0, LX/0Fd;
+  00c0..00c6 op=71 invoke-static {v0}, LX/0Fd;->A00(LX/0Fd;)LX/08Y;
+  00c6..00c8 op=0c move-result-object v1
+  00c8..00cc op=62 sget-object v0, LX/0A9;->A0B:LX/00f;
+  00cc..00d2 op=71 invoke-static {v0}, LX/00l;->A06(Ljava/lang/Object;)V
+  00d2..00d8 op=6e invoke-virtual {v1, v0}, LX/00E;->A17(LX/00f;)Z
+  00d8..00da op=0a move-result v0
+  00da..00de op=38 if-eqz v0, +0x1d
+  00de..00e2 op=54 iget-object v0, v11, LX/0Fc;->A07:LX/00x;
+  00e2..00e8 op=72 invoke-interface {v0}, LX/00x;->get()Ljava/lang/Object;
+  00e8..00ea op=0c move-result-object v2
+  00ea..00ee op=1f check-cast v2, Landroid/content/res/Resources;
+  00ee..00f2 op=1a const-string v0, "1"
+  00f2..00f8 op=6e invoke-virtual {v12, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+  00f8..00fa op=0a move-result v1
+  00fa..00fc op=12 const/4 v0, #0x2
+  00fc..0100 op=38 if-eqz v1, +0x3
+  0100..0102 op=12 const/4 v0, #0x1
+  0102..0108 op=6e invoke-virtual {v2, v14, v0}, Landroid/content/res/Resources;->getQuantityString(II)Ljava/lang/String;
+  0108..010a op=0c move-result-object v7
+  010a..0110 op=76 invoke-direct/range {v5..v10}, LX/0Fc;->A04(Ljava/lang/String;Ljava/lang/String;Ljava/util/IllegalFormatException;[Ljava/lang/Object;I)Ljava/lang/String;
+  0110..0112 op=0c move-result-object v0
+  0112..0114 op=11 return-object v0
+  0114..0116 op=27 throw v8
+  # exception table: 2 try range(s)
+  # catch Ljava/lang/NumberFormatException; code_units 003e..0043 -> 0043
+  # catch Ljava/util/IllegalFormatException; code_units 004d..0057 -> 0057
+.end method

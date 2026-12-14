@@ -57,7 +57,11 @@ pub fn run(path: &Path, id: &str) -> Result<(), String> {
         for r in inspect(&bytes, id, xz)
             .ok_or_else(|| format!("check ID, xz and archive format for {name}"))?
         {
-            rows.push(serde_json::json!({"asset":name,"locale":r.tag,"plain":r.plain,"plural":r.plural,"encoded_bytes":r.length}));
+            let mut row = serde_json::json!({"asset":name,"locale":r.tag,"plain":r.plain,"plural":r.plural,"encoded_bytes":r.length});
+            if id < 0x7f12_0000 {
+                row["forms"] = serde_json::json!({"other":r.forms[0],"zero":r.forms[1],"one":r.forms[2],"two":r.forms[3],"few":r.forms[4],"many":r.forms[5]});
+            }
+            rows.push(row);
         }
     }
     if rows.is_empty() {

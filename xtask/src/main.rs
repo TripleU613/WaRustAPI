@@ -67,7 +67,7 @@ enum Cmd {
         #[arg(long)]
         recipe: Option<PathBuf>,
     },
-    /// Inspect compressed translation metadata for a hexadecimal Android string ID (requires xz).
+    /// Inspect compressed translation metadata for a hexadecimal Android string or plural ID (requires xz).
     ApkTranslationIndex {
         apk: PathBuf,
         #[arg(long, default_value = "0x7f125273")]
