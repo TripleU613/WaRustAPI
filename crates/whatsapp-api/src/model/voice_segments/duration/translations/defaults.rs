@@ -1,5 +1,6 @@
 //! Compiled text in Android 2.26.43.72 resources.arsc. Includes inert inline spans before formatting.
 pub mod screen;
+pub mod selector;
 use super::super::{Quantity, integer, take, word};
 use super::Translations;
 use screen::{Screen, Threshold};

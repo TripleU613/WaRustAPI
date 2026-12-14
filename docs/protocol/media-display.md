@@ -1505,3 +1505,32 @@ options, the previous 360x700 night output was byte-identical.
 requested resource levels. Historical platform differences, XML selector
 evaluation, framework theme values, device rendering and pixel scaling
 remain outside the comparison.
+
+## Compiled color selectors
+
+**Confirmed, Android 2.26.43.72.** The type 6 Res_value string entries
+in resources.arsc identify 283 distinct binary XML selectors. Their
+resource maps bind 0x010101a5 to color and 0x0101031f to alpha. Among 782
+item nodes, 603 colors use theme attributes, 175 use references and four
+carry literal ARGB. Boolean states use zero or all ones. The parser
+retains application state IDs as well as framework IDs. Limits are 64 KiB
+per file, 128 items per selector and 32 attributes per item.
+
+**Implemented offline.** Following [Android ColorStateList](https://android.googlesource.com/platform/frameworks/base/+/refs/heads/main/core/java/android/content/res/ColorStateList.java),
+choose the first item satisfying every positive and negative state.
+Multiply the existing alpha channel by its modifier, round and clamp.
+The library accepts a typed theme lookup callback. The CLI leaves missing
+theme or framework values unresolved. A null selected index means no
+matching rule. A selected index with null argb means unresolved input.
+
+**Observed offline.** Run
+`cargo run --locked -p xtask -- apk-translation-index <apk> --id 0x7f125c09 --locale en-US --decode-text --display-values --display-records --screen-dp 360x700 --density-dpi 320 --sdk 31 --selector-states 0101009e,010100a7`.
+The display record data indexes color_selectors.by_pool_index.
+An independent XML walk compared all ordered attributes, selected indices
+and available colors. Day and night runs used API 23 with no active states,
+26 with enabled, 31 with enabled and pressed, and 35 with enabled and
+checked. Across 2,146 selections, 2,140 matched and 428 resolved to ARGB.
+
+**Unknown.** Device theme choice, nested XML colors, framework assets and
+actual rendering remain unverified. No default color is invented for an
+unmatched state set.

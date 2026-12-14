@@ -9,7 +9,7 @@ use whatsapp_api::model::voice_segments::duration::{
     translations::{
         Translations,
         archive::{audit, inspect, unpack},
-        defaults::{Defaults, screen::Screen},
+        defaults::{Defaults, screen::Screen, selector::Selector},
         format::{Argument, Formatted, Symbols, render_with_fallback},
     },
 };
@@ -64,6 +64,7 @@ fn selection(tag: &str) -> Result<(&str, &str, &str), String> {
 }
 
 pub struct Choice<'a> {
+    pub selector_states: Option<&'a str>,
     pub display_records: bool,
     pub screen_dp: Option<Screen>,
     pub display_values: bool,
@@ -176,6 +177,7 @@ pub fn run(
         .filter(|_| in_pack)
         .and_then(|(l, r, s)| Translations::for_locale(l, r, s));
     let Choice {
+        selector_states,
         display_records,
         screen_dp,
         display_values,
@@ -317,11 +319,52 @@ pub fn run(
         let defaults = Defaults::parse(&bytes).ok_or("unsupported resources.arsc")?;
         if display_values {
             if display_records {
-                output["display_records"] = serde_json::json!(
-                    defaults
-                        .display_records(night, screen_dp)
-                        .ok_or("invalid display resource records")?
-                );
+                let records = defaults
+                    .display_records(night, screen_dp)
+                    .ok_or("invalid display resource records")?;
+                if let Some(states) = selector_states {
+                    let mut active = Vec::new();
+                    if states != "none" {
+                        for raw in states.split(',') {
+                            let id = u32::from_str_radix(raw.strip_prefix("0x").unwrap_or(raw), 16)
+                                .map_err(|_| "invalid selector state ID")?;
+                            if id == 0 || active.len() >= 64 {
+                                return Err("expected up to 64 nonzero selector state IDs".into());
+                            }
+                            active.push(id);
+                        }
+                    }
+                    let mut selectors = std::collections::BTreeMap::new();
+                    for record in &records {
+                        if record.kind != 3
+                            || record.path[0].id >> 16 != 0x7f06
+                            || selectors.contains_key(&record.data)
+                        {
+                            continue;
+                        }
+                        if selectors.len() >= 512 {
+                            return Err("too many color selectors".into());
+                        }
+                        let path = defaults
+                            .selector_path(record.data)
+                            .ok_or("invalid color selector path")?;
+                        let mut xml = Vec::new();
+                        zip.by_name(&path)
+                            .map_err(|e| e.to_string())?
+                            .take(65537)
+                            .read_to_end(&mut xml)
+                            .map_err(|e| e.to_string())?;
+                        let selector = Selector::parse(&xml)
+                            .ok_or_else(|| format!("invalid color selector {path}"))?;
+                        let index = selector.select(&active);
+                        let argb = index
+                            .and_then(|i| selector.argb(i, &defaults, night, screen_dp, |_| None));
+                        selectors.insert(record.data,serde_json::json!({"file":path,"items":selector.items,"selected":index,"argb":argb}));
+                    }
+                    output["color_selectors"] =
+                        serde_json::json!({"active":active,"by_pool_index":selectors});
+                }
+                output["display_records"] = serde_json::json!(records);
             }
             if let Some(window) = screen_dp {
                 output["screen_dp"] = serde_json::json!(window);

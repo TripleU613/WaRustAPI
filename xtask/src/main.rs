@@ -84,6 +84,9 @@ enum Cmd {
         /// Include terminal Android value types and raw 32-bit data.
         #[arg(long, requires = "display_values")]
         display_records: bool,
+        /// Match color selectors against comma-separated hex state IDs or none.
+        #[arg(long, requires = "display_records")]
+        selector_states: Option<String>,
         /// Requested density in dots per inch.
         #[arg(long,requires="screen_dp",value_parser=clap::value_parser!(u16).range(1..=65533))]
         density_dpi: Option<u16>,
@@ -485,6 +488,7 @@ fn main() -> ExitCode {
             arrays,
             display_values,
             display_records,
+            selector_states,
             density_dpi,
             sdk,
             screen_dp,
@@ -506,6 +510,7 @@ fn main() -> ExitCode {
                 arrays,
                 display_values,
                 display_records,
+                selector_states: selector_states.as_deref(),
                 screen_dp: screen_dp.map(|mut window| {
                     window.density_dpi = density_dpi;
                     window.sdk = sdk;
