@@ -6,7 +6,11 @@ use std::{
 };
 use whatsapp_api::model::voice_segments::duration::{
     Quantity,
-    translations::archive::{audit, inspect, unpack},
+    translations::{
+        Translations,
+        archive::{audit, inspect, unpack},
+        defaults::Defaults,
+    },
 };
 
 fn xz(input: &[u8], size: usize) -> Option<Vec<u8>> {
@@ -35,11 +39,44 @@ fn xz(input: &[u8], size: usize) -> Option<Vec<u8>> {
     (child.wait().ok()?.success() && ok).then_some(output)
 }
 
-pub fn run(path: &Path, id: &str, audit_streams: bool, decode_text: bool) -> Result<(), String> {
+fn selection(tag: &str) -> Result<Option<Translations>, String> {
+    let parts: Vec<_> = tag.split('-').collect();
+    let (lang, script, region) = match parts.as_slice() {
+        [l] => (*l, "", ""),
+        [l, s] if s.len() == 4 => (*l, *s, ""),
+        [l, r] => (*l, "", *r),
+        [l, s, r] if s.len() == 4 && r.len() == 2 => (*l, *s, *r),
+        _ => return Err(format!("invalid locale {tag}")),
+    };
+    if !(2..=3).contains(&lang.len())
+        || !lang.bytes().all(|c| c.is_ascii_lowercase())
+        || (!script.is_empty()
+            && (!script.as_bytes()[0].is_ascii_uppercase()
+                || !script.as_bytes()[1..].iter().all(u8::is_ascii_lowercase)))
+        || (parts.len() > 1 && script.is_empty() && region.is_empty())
+        || (!region.is_empty()
+            && (region.len() != 2 || !region.bytes().all(|c| c.is_ascii_uppercase())))
+    {
+        return Err(format!("invalid locale {tag}"));
+    }
+    Ok(Translations::for_locale(lang, region, script))
+}
+
+pub fn run(
+    path: &Path,
+    id: &str,
+    audit_streams: bool,
+    decode_text: bool,
+    locale: Option<&str>,
+) -> Result<(), String> {
     let id =
         u32::from_str_radix(id.strip_prefix("0x").unwrap_or(id), 16).map_err(|e| e.to_string())?;
     let mut zip = zip::ZipArchive::new(std::fs::File::open(path).map_err(|e| e.to_string())?)
         .map_err(|e| e.to_string())?;
+    let selected = locale.map(selection).transpose()?.flatten();
+    let category = (id < 0x7f12_0000).then_some(Quantity::Other);
+    let mut translated = None;
+    let mut matched = false;
     let mut rows = Vec::new();
     let mut streams = Vec::new();
     for i in 0..zip.len() {
@@ -63,6 +100,17 @@ pub fn run(path: &Path, id: &str, audit_streams: bool, decode_text: bool) -> Res
         } else {
             None
         };
+        if let Some((selection, bytes)) = selected
+            .as_ref()
+            .filter(|s| s.asset() == name)
+            .zip(pack.as_ref())
+        {
+            matched = true;
+            translated = match category {
+                Some(q) => selection.quantity(bytes, id, q),
+                None => selection.get(bytes, id),
+            };
+        }
         if audit_streams {
             let checks =
                 audit(&bytes, xz).ok_or_else(|| format!("stream audit failed for {name}"))?;
@@ -80,7 +128,7 @@ pub fn run(path: &Path, id: &str, audit_streams: bool, decode_text: bool) -> Res
             }
             if decode_text {
                 row["pack_verified"] = pack.is_some().into();
-                let category = (id < 0x7f12_0000).then_some(Quantity::Other);
+
                 let text = pack.as_ref().and_then(|p| r.lookup(p, id, category));
                 if pack.is_some() && r.length.or(r.forms[0]).is_some() && text.is_none() {
                     return Err(format!("invalid translation in {name}"));
@@ -97,6 +145,53 @@ pub fn run(path: &Path, id: &str, audit_streams: bool, decode_text: bool) -> Res
     if audit_streams {
         output["streams"] = streams.into();
     }
+    if decode_text {
+        let mut bytes = Vec::new();
+        const LIMIT: u64 = 32 * 1024 * 1024;
+        zip.by_name("resources.arsc")
+            .map_err(|e| e.to_string())?
+            .take(LIMIT + 1)
+            .read_to_end(&mut bytes)
+            .map_err(|e| e.to_string())?;
+        if bytes.len() as u64 > LIMIT {
+            return Err("resources.arsc exceeds 32 MiB".into());
+        }
+        let defaults = Defaults::parse(&bytes).ok_or("unsupported resources.arsc")?;
+        let fallback = defaults.resolve(None, id, category);
+        if let Some(tag) = locale {
+            if selected.is_some() && !matched {
+                return Err(format!("missing selected pack for {tag}"));
+            }
+            let source = if translated.is_some() {
+                "pack"
+            } else if fallback.is_some() {
+                "default"
+            } else {
+                "missing"
+            };
+            output["selection"] = serde_json::json!({"locale":tag,"asset":selected.as_ref().map(Translations::asset),"source":source,"text":translated.as_ref().or(fallback.as_ref())});
+        }
+        output["default_text"] = fallback.into();
+    }
     println!("{output}");
     Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn locale_selection() {
+        assert!(selection("en-US").unwrap().is_none());
+        assert!(
+            selection("zh-Hans-CN")
+                .unwrap()
+                .unwrap()
+                .asset()
+                .ends_with("zh-rCN.spo")
+        );
+        for bad in ["en-", "EN", "es-es", "zh-hans", "en--GB", "en-US-x"] {
+            assert!(selection(bad).is_err());
+        }
+    }
 }

@@ -75,6 +75,9 @@ enum Cmd {
         /// Verify complete packs and include direct plain or default plural text.
         #[arg(long)]
         decode_text: bool,
+        /// Resolve `language[-Script][-REGION]` against pack parents and the compiled default.
+        #[arg(long, requires = "decode_text")]
+        locale: Option<String>,
         apk: PathBuf,
         #[arg(long, default_value = "0x7f125273")]
         id: String,
@@ -432,7 +435,8 @@ fn main() -> ExitCode {
             id,
             audit_streams,
             decode_text,
-        } => translation_index::run(&apk, &id, audit_streams, decode_text),
+            locale,
+        } => translation_index::run(&apk, &id, audit_streams, decode_text, locale.as_deref()),
         Cmd::ApkFileIndex { apk } => apk_files::export(&apk),
         Cmd::ApkFileDiff { old, new } => apk_files::compare(&old, &new),
         Cmd::ApkResearchDiff { old, new } => bundle::compare(&old, &new),

@@ -1,5 +1,6 @@
 //! Android 2.26.43.72 plain and plural resources from decompressed .pack data.
 pub mod archive;
+pub mod defaults;
 use super::{Directory, integer, language, word};
 
 /// One application string archive and its ordered locale rows.

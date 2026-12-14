@@ -1113,3 +1113,34 @@ quantity group between two ordinary records from different locales.
 
 **Unknown.** Other compression presets and builds, runtime locale
 selection on a handset and visual parity remain unverified.
+
+## Compiled text fallback
+
+**Confirmed by static inspection.** Android 2.26.43.72,
+[0GL.A02](apk/2.26.43.72-translation-index/index0GLA02.txt)
+returns a nullable pack result. [0Fc.A0S](apk/2.26.43.72-translation-quantities/quantity0FcA0S.txt)
+calls 0Pq.A01 at 0070 and Android Resources.getQuantityString at
+0092 on the fallback path. The US English bypass and parent order are
+documented above. The uncompressed resources.arsc member has a global
+UTF-8 string pool at byte 12 and app package 0x7f at 3,059,972. Dense
+default types 0x10 and 0x12 start at 6,208,372 and 6,589,508. Their
+64-byte configuration records contain only the size and zeroes.
+
+**Observed offline.** Reading every default slot yielded 22,888 strings
+of 23,562 slots, including 0x7f124829 and 0x7f12482a referencing
+0x7f1216c9. All 864 populated groups out of 893 returned templates for
+all six categories with other fallback. Supplementary characters such
+as the first character of 0x7f1207bb require paired surrogate decoding.
+Validate both the encoded byte and decoded UTF-16 counts.
+
+**Inferred offline fallback.** Use the selected pack and its parents
+first. On absence, try the compiled default. Run
+`cargo run --locked -p xtask -- apk-translation-index WhatsApp.1.apk --decode-text --locale en-AU`
+to see the elapsed label use the default, or select
+`--locale es-ES --id 0x7f100000` to see the Spanish parent supply the
+default plural form. Direct row text stays absent in both requested
+rows. The source field identifies where the lookup succeeded.
+
+**Unknown.** Android configuration ranking beyond the default table,
+spans, device rendering and quantity selection at runtime are outside
+this lookup. The caller chooses a quantity category in Rust.
