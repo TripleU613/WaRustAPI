@@ -2200,3 +2200,24 @@ span because setSpan leaves the string intact. Supply ranges and both flags
 and wrap the ordinary formatter to handle either branch before mentions.
 **Unknown.** Actual flag values, automatic range recognition, rendered
 appearance and live handset agreement remain unverified.
+
+
+### Special spoiler detection
+
+**Confirmed in Android 2.26.43.72.** [Ici.A09](apk/2.26.43.72-call-reminder-text/special.txt)
+passes false in v27 and null in v10. [Ich](apk/2.26.43.72-call-reminder-rich-options/previewIchinit.txt)
+stores these as A0E and A04. [Ici.A0C](apk/2.26.43.72-call-reminder-rich-parser/previewIciA0C.txt)
+at 01ca–021a consequently consults 0x56cd for the paired-bar branch.
+At 0990–0a88 the scanner rejects a third preceding bar when opening, checks
+the previous completed pair and calls the same K3b boundary helpers as
+[K3b.A05](apk/2.26.43.72-call-reminder-mask/ranges.txt). A failed close
+may become an opener. It records content offsets, width 2 and kind 15.
+[Ici.A00](apk/2.26.43.72-call-reminder-rich-parser/previewIciA00.txt)
+returns 512 below 2011 and 1024 otherwise. The parser checks after appending.
+
+**Inferred.** SpecialReminderRange::detect_spoilers shares the scanner with
+concealment for standalone paired bars. Feed original text to concealment.
+Stripping markers first would expose the content. The notification mask keeps
+its own uncapped behavior.
+**Unknown.** Other syntax can compete for the same budget or skip a candidate.
+Mixed styles, device Unicode data and live flag values remain unverified.

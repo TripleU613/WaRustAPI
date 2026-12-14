@@ -2784,6 +2784,13 @@
       "description": "Apply stripping at Ordinary and forward other steps."
     },
     {
+      "symbol": "whatsapp_api::model::call_log::SpecialReminderRange::detect_spoilers",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Scan UTF-16 text for standalone paired-bar ranges using feature_56cd and limit_input from 1mz.A00. Returns kind 15 ranges without masking text."
+    },
+    {
       "symbol": "whatsapp_api::model::call_log::SpecialReminderRange",
       "x-cli": null,
       "x-transport": ["library"],
