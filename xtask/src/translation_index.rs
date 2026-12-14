@@ -64,6 +64,7 @@ fn selection(tag: &str) -> Result<(&str, &str, &str), String> {
 }
 
 pub struct Choice<'a> {
+    pub activity_themes: bool,
     pub selector_theme: Option<&'a str>,
     pub selector_states: Option<&'a str>,
     pub display_records: bool,
@@ -178,6 +179,7 @@ pub fn run(
         .filter(|_| in_pack)
         .and_then(|(l, r, s)| Translations::for_locale(l, r, s));
     let Choice {
+        activity_themes,
         selector_theme,
         selector_states,
         display_records,
@@ -319,6 +321,43 @@ pub fn run(
             return Err("resources.arsc exceeds 32 MiB".into());
         }
         let defaults = Defaults::parse(&bytes).ok_or("unsupported resources.arsc")?;
+        let facts = if activity_themes
+            || selector_theme.is_some_and(|s| s == "app" || s.starts_with("activity:"))
+        {
+            let mut manifest = Vec::new();
+            zip.by_name("AndroidManifest.xml")
+                .map_err(|e| e.to_string())?
+                .take(8_388_609)
+                .read_to_end(&mut manifest)
+                .map_err(|e| e.to_string())?;
+            if manifest.len() > 8_388_608 {
+                return Err("manifest exceeds 8 MiB".into());
+            }
+            Some(crate::axml::parse_manifest(&manifest)?)
+        } else {
+            None
+        };
+        if activity_themes {
+            let f = facts.as_ref().ok_or("missing manifest")?;
+            let entries = f
+                .activity_themes
+                .inventory(f.application_theme)
+                .ok_or("invalid activity themes")?;
+            let mut chains = std::collections::BTreeMap::new();
+            for item in &entries {
+                if item.framework || chains.contains_key(&item.id) {
+                    continue;
+                }
+                if chains.len() >= 512 {
+                    return Err("too many activity styles".into());
+                }
+                let theme = defaults
+                    .theme(item.id, night, screen_dp.ok_or("missing screen")?)
+                    .ok_or_else(|| format!("invalid activity style {:#010x}", item.id))?;
+                chains.insert(item.id,serde_json::json!({"styles":theme.styles,"attribute_count":theme.attributes.len()}));
+            }
+            output["activity_themes"] = serde_json::json!({"entries":entries,"chains":chains});
+        }
         if display_values {
             if display_records {
                 let records = defaults
@@ -327,27 +366,32 @@ pub fn run(
                 if let Some(states) = selector_states {
                     let theme = if let Some(request) = selector_theme {
                         let id = if request == "app" {
-                            let mut manifest = Vec::new();
-                            zip.by_name("AndroidManifest.xml")
-                                .map_err(|e| e.to_string())?
-                                .take(8_388_609)
-                                .read_to_end(&mut manifest)
-                                .map_err(|e| e.to_string())?;
-                            if manifest.len() > 8_388_608 {
-                                return Err("manifest exceeds 8 MiB".into());
-                            }
-                            crate::axml::parse_manifest(&manifest)?
-                                .application_theme
+                            facts
+                                .as_ref()
+                                .and_then(|f| f.application_theme)
                                 .ok_or("missing application theme")?
+                        } else if let Some(name) = request.strip_prefix("activity:") {
+                            let f = facts.as_ref().ok_or("missing manifest")?;
+                            let selected = f
+                                .activity_themes
+                                .lookup(name, f.application_theme)
+                                .ok_or("unknown activity or theme")?;
+                            output["selector_activity"] = serde_json::json!(&selected);
+                            selected.id
                         } else {
                             u32::from_str_radix(request.strip_prefix("0x").unwrap_or(request), 16)
                                 .map_err(|_| "invalid style ID")?
                         };
-                        let theme = defaults
-                            .theme(id, night, screen_dp.ok_or("missing screen")?)
-                            .ok_or("invalid application style chain")?;
-                        output["selector_theme"] = serde_json::json!(&theme);
-                        Some(theme)
+                        if id >> 16 == 0x0103 && request.starts_with("activity:") {
+                            output["selector_theme"] = serde_json::Value::Null;
+                            None
+                        } else {
+                            let theme = defaults
+                                .theme(id, night, screen_dp.ok_or("missing screen")?)
+                                .ok_or("invalid application style chain")?;
+                            output["selector_theme"] = serde_json::json!(&theme);
+                            Some(theme)
+                        }
                     } else {
                         None
                     };

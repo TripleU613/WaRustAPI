@@ -1563,3 +1563,33 @@ state sets. Omitting the option preserves the theme-free preview.
 
 **Unknown.** The manifest theme is a baseline. Activity overrides, runtime
 overlays, framework defaults and actual displayed colors remain unverified.
+
+## Activity theme selection
+
+**Confirmed, Android 2.26.43.72.** AndroidManifest.xml declares 846
+activities and 37 aliases. Of the activities, 784 specify application-local
+styles, 49 omit android:theme and 13 specify framework styles. Every
+targetActivity names a declared activity. MediaGalleryActivity specifies
+0x7f1504f0 while the application specifies 0x7f1504de.
+
+**Implemented offline.** Follow the [alias target](https://developer.android.com/guide/topics/manifest/activity-alias-element)
+and use the [activity theme or application fallback](https://developer.android.com/guide/topics/manifest/activity-element#theme).
+Unknown names and dangling aliases fail. Framework styles remain explicit
+with null selector_theme. Their selectors can still use literal colors.
+The inventory groups local style paths by effective ID with a limit of
+512 distinct local themes.
+
+**Observed offline.** Add `--activity-themes` to the preceding
+[selector command](#compiled-color-selectors) and use
+`--selector-theme activity:com.whatsapp.gallery.ui.MediaGalleryActivity`.
+An independent manifest and table walk matched all 883 assignments and
+95 local style chains with their effective attribute counts in each of the
+eight configurations described above. The gallery preview resolved
+1,874 of 2,146 selector evaluations. Comparing the same state sets with
+the application theme changed 128 ARGB results. An alias and its target
+produced identical selectors. An activity without an explicit theme
+matched the application, and a framework-only activity retained its ID.
+
+**Unknown.** These comparisons evaluate the selector inventory under a
+chosen theme. They do not establish which selectors the gallery displays
+or whether an activity replaces its theme at runtime.

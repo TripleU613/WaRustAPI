@@ -1,5 +1,7 @@
 **Animated WAS timing (2026-12-14, offline).** [Scalar keyframes](docs/protocol/sticker-packs.md#animated-time-remapping) support holds, linear segments, cubic easing and incoming control correction on backwards paths. Expressions and unsupported curves retain the host fallback.
 
+**Activity themes (2026-12-14, offline).** [Manifest selection](docs/protocol/media-display.md#activity-theme-selection) checks 846 activities and 37 aliases. Gallery-specific styles changed 128 selector results across eight configurations.
+
 **Application theme (2026-12-14, offline).** [Style inheritance](docs/protocol/media-display.md#application-theme-inheritance) resolved 1,874 of 2,146 color evaluations using the manifest style, up from 428 without a theme.
 
 **Color state lists (2026-12-14, offline).** [Selector evaluation](docs/protocol/media-display.md#compiled-color-selectors) preserves 782 rules across 283 files and reports unresolved theme dependencies.

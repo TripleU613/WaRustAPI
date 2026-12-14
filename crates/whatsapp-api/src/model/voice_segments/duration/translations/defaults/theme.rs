@@ -173,3 +173,84 @@ mod tests {
         assert_eq!(t.resolve(5), None);
     }
 }
+
+/// Activity and alias declarations from a single manifest.
+#[derive(Debug, Default)]
+pub struct ActivityThemes {
+    /// Fully qualified activity names with optional explicit theme IDs.
+    pub activities: BTreeMap<String, Option<u32>>,
+    /// Fully qualified alias names mapped to their target activity names.
+    pub aliases: BTreeMap<String, String>,
+}
+
+/// Selected theme with provenance, before runtime overlays.
+#[derive(Debug, PartialEq, Eq, serde::Serialize)]
+pub struct ActivityTheme<'a> {
+    /// Name requested by the caller.
+    pub name: &'a str,
+    /// Declared activity after resolving an alias.
+    pub target: &'a str,
+    /// Effective manifest theme ID.
+    pub id: u32,
+    /// True when the target activity omitted its theme.
+    pub inherited: bool,
+    /// True when the style belongs to the Android framework.
+    pub framework: bool,
+}
+
+impl ActivityThemes {
+    /// Look up a declared activity or its alias. An unknown name or dangling
+    /// alias never silently receives the application theme.
+    pub fn lookup<'a>(
+        &'a self,
+        name: &'a str,
+        application: Option<u32>,
+    ) -> Option<ActivityTheme<'a>> {
+        let target = self.aliases.get(name).map_or(name, String::as_str);
+        let explicit = *self.activities.get(target)?;
+        let id = explicit.or(application)?;
+        if !matches!(id >> 16, 0x0103 | 0x7f15) {
+            return None;
+        }
+        Some(ActivityTheme {
+            name,
+            target,
+            id,
+            inherited: explicit.is_none(),
+            framework: id >> 16 == 0x0103,
+        })
+    }
+
+    /// Enumerate activity and alias mappings, rejecting incomplete manifests.
+    pub fn inventory(&self, application: Option<u32>) -> Option<Vec<ActivityTheme<'_>>> {
+        self.activities
+            .keys()
+            .chain(self.aliases.keys())
+            .map(|name| self.lookup(name, application))
+            .collect()
+    }
+}
+
+#[cfg(test)]
+mod activity_tests {
+    use super::*;
+    #[test]
+    fn target_theme_precedes_application_fallback() {
+        let mut a = ActivityThemes::default();
+        let app = Some(0x7f1504de);
+        a.activities.insert("Gallery".into(), Some(0x7f1504f0));
+        a.aliases.insert("Shortcut".into(), "Gallery".into());
+        a.activities.insert("Inherited".into(), None);
+        a.activities.insert("System".into(), Some(0x01030010));
+        let alias = a.lookup("Shortcut", app).unwrap();
+        assert_eq!(alias.id, 0x7f1504f0);
+        assert!(!alias.inherited);
+        assert!(a.lookup("Inherited", app).unwrap().inherited);
+        assert!(a.lookup("System", app).unwrap().framework);
+        assert!(a.lookup("Missing", app).is_none());
+        assert!(a.lookup("Inherited", None).is_none());
+        assert_eq!(a.inventory(app).unwrap().len(), 4);
+        a.aliases.insert("Dangling".into(), "Missing".into());
+        assert!(a.inventory(app).is_none());
+    }
+}

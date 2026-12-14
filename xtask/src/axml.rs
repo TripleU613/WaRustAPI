@@ -10,6 +10,7 @@ const TYPE_STRING: u8 = 0x03;
 /// Extracted manifest facts.
 #[derive(Debug, Default)]
 pub struct ManifestFacts {
+    pub activity_themes: whatsapp_api::model::voice_segments::duration::translations::defaults::theme::ActivityThemes,
     pub application_theme: Option<u32>,
     pub package: Option<String>,
     pub version_name: Option<String>,
@@ -122,6 +123,35 @@ pub fn parse_manifest(d: &[u8]) -> Result<ManifestFacts, String> {
                     attrs.get(k).map(|(_, v)| u64::from(*v))
                 };
                 match name.as_str() {
+                    "activity" | "activity-alias" => {
+                        // 2.26.43.72 AndroidManifest.xml uses full class names.
+                        let class = |key: &str| -> Option<String> {
+                            let &(TYPE_STRING, index) = attrs.get(key)? else {
+                                return None;
+                            };
+                            let raw = strings.get(index as usize)?;
+                            if raw.is_empty() || raw.len() > 1024 {
+                                return None;
+                            }
+                            Some(if raw.starts_with('.') {
+                                format!("{}{raw}", facts.package.as_ref()?)
+                            } else if !raw.contains('.') {
+                                format!("{}.{raw}", facts.package.as_ref()?)
+                            } else {
+                                raw.clone()
+                            })
+                        };
+                        if let Some(component) = class("name") {
+                            if name == "activity" {
+                                let theme = attrs
+                                    .get("theme")
+                                    .and_then(|&(kind, id)| (kind == 1 && id != 0).then_some(id));
+                                facts.activity_themes.activities.insert(component, theme);
+                            } else if let Some(target) = class("targetActivity") {
+                                facts.activity_themes.aliases.insert(component, target);
+                            }
+                        }
+                    }
                     "application" => {
                         if let Some(&(1, id)) = attrs.get("theme") {
                             facts.application_theme = Some(id);
