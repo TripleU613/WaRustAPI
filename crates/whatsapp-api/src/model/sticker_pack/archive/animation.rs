@@ -54,10 +54,7 @@ fn read(zip: &mut ZipArchive<Cursor<&[u8]>>, name: &str, limit: u64) -> Option<S
     (text.len() as u64 == size).then_some(text)
 }
 
-// 0Cf.A0q -> 0Fv.A01 checks Java whitespace or space characters.
-pub(super) fn blank(c: char) -> bool {
-    (c.is_whitespace() && c != '\u{85}') || matches!(c, '\u{1c}'..='\u{1f}')
-}
+pub(super) use super::super::accessibility::blank;
 
 // 9f1.A00 scans the first matching object anywhere in the input and
 // counts literal braces, including those in quoted strings, to depth zero.

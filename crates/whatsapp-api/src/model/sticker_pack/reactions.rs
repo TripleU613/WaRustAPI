@@ -45,12 +45,7 @@ impl ReactionSticker<'_> {
     // A8N.equals 007a calls Object.equals on arrays, not Arrays.equals.
     fn overlaps(&self, other: &Self) -> bool {
         let same = |a: Option<&str>, b: Option<&str>| {
-            a.is_some_and(|s| {
-                Some(s) == b
-                    && !s.chars().all(|c| {
-                        (c.is_whitespace() && c != '\u{85}') || matches!(c, '\u{1c}'..='\u{1f}')
-                    })
-            })
+            a.is_some_and(|s| Some(s) == b && !s.chars().all(super::accessibility::blank))
         };
         self.labels
             .iter()

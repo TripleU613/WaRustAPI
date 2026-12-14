@@ -3162,6 +3162,41 @@
       "description": "Resolve one manifest index with optional attached metadata, a WAS byte limit and an extractor for fresh WebP reads. Requires sticker-archives."
     },
     {
+      "symbol": "whatsapp_api::model::sticker_pack::StickerDescription",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Localizable status reply image label. Variants are Generic, Text, WithEmoji and FromPack."
+    },
+    {
+      "symbol": "whatsapp_api::model::sticker_pack::StickerDescription::resolve",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Resolve record_text, record_emoji, file_text, file_emojis, pack_name and publisher in Android order."
+    },
+    {
+      "symbol": "whatsapp_api::model::sticker_pack::StickerDescription::english",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Render default English resource wording."
+    },
+    {
+      "symbol": "whatsapp_api::model::sticker_pack::StickerDisplay::description",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Resolve one display record with optional attached metadata. Requires sticker-archives."
+    },
+    {
+      "symbol": "whatsapp_api::model::sticker_pack::PackDisplay::descriptions",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Iterate screen-reader labels in manifest order after any refresh. Requires sticker-archives."
+    },
+    {
       "symbol": "whatsapp_api::model::sticker_pack::StickerDisplay",
       "x-cli": null,
       "x-transport": ["library"],

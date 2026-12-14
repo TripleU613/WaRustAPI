@@ -366,3 +366,15 @@ At 027c–02aa and 035c–038a [3q0.A1b](apk/2.26.43.72-status-sticker-sources/p
 **Inferred mapping.** ReactionCache::open reports refresh demand. The caller passes a completed ReactionGrid to complete. The cache retains stable caller indices and emits display operations synchronously. It rejects a grid with a capacity other than six at the Rust boundary. Use None for an expired observer.
 
 **Unknown.** Runtime activity flag meanings, callback timing, widget mutations between callbacks and handset rendering remain unverified. A ReactionView snapshots both targets for one delivery.
+
+### Sticker screen-reader labels
+
+**Confirmed in Android 2.26.43.72.** [StatusReplyActivity.A5i](apk/2.26.43.72-sticker-cache-view/previewReplyA5i.txt) calls [A3c.A00](apk/2.26.43.72-sticker-accessibility/previewA3cA00.txt) at 02ee and sets the image content description at 02f6. At 000a–0072 the selector uses nonempty AHF.A09 first. Only an absent or empty value allows ABC.A09. It then requires more than five Java UTF-16 units. A short record value therefore prevents a longer file description from winning. Whitespace is counted.
+
+At 0072–00b8 [ABj.A00](apk/2.26.43.72-sticker-accessibility/previewABjA00.txt) joins the metadata emoji array with spaces via [2LD.A0g](apk/2.26.43.72-sticker-accessibility/preview2LDA0g.txt). An absent array permits AHF.A0C. A present array joining to an empty string proceeds to attribution. At 00b8–010a [ABC.A02 and A03](apk/2.26.43.72-sticker-metadata-writer/previewABCA02.txt) supply pack name then publisher. [0Cf.A0q](apk/2.26.43.72-sticker-accessibility/preview0CfA0q.txt) rejects blank strings using [0Fv.A01](apk/2.26.43.72-sticker-spoken-helpers/preview0FvA01.txt). Accepted labels retain their spacing.
+
+**Confirmed default resources.** Android build-tools 35.0.0 aapt2 dump resources on the same APK gives 0x7f124866 “Sticker”, 0x7f124867 “Sticker with %1$s” and 0x7f124868 “Sticker from %1$s”. The text branch appends a literal space, hyphen and space before the description via [1Xl.A0x](apk/2.26.43.72-sticker-spoken-format/preview1XlA0x.txt). The other two substitutions use [2L8.A1I](apk/2.26.43.72-sticker-spoken-format/preview2L8A1I.txt).
+
+**Inferred mapping.** StickerDescription preserves the wording choice separately from English rendering. PackDisplay::descriptions reads resolved labels and attached metadata in manifest order. An empty parsed emoji vector represents an absent array.
+
+**Unknown.** Localized resource variants, TalkBack pronunciation and handset rendering remain unverified.

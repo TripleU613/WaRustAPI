@@ -84,6 +84,34 @@ mod tests {
     };
 
     #[test]
+    fn descriptions_follow_metadata_refresh_without_losing_missing_entries() {
+        let mut p = pack(&["a.webp", "missing.webp"]);
+        p.stickers[0].accessibility_label = "short".into();
+        p.stickers[0].emojis = vec!["a".into(), "b".into()];
+        p.stickers[1].accessibility_label = "unavailable".into();
+        let archive = p
+            .preview_archive(&archive(&[("a.webp", b"a")]), 32, |_, _| true)
+            .unwrap();
+        let mut list = archive.display_batch();
+        let labels =
+            |l: &super::PackDisplay<'_>| l.descriptions().map(|d| d.english()).collect::<Vec<_>>();
+        assert_eq!(
+            labels(&list),
+            ["Sticker with a, b", "Sticker - unavailable"]
+        );
+        assert_eq!(
+            list.refresh(0, |_| Some(
+                br#"{"accessibility-text":"a green pear"}"#.to_vec()
+            )),
+            1
+        );
+        assert_eq!(
+            labels(&list),
+            ["Sticker - a green pear", "Sticker - unavailable"]
+        );
+    }
+
+    #[test]
     fn retries_only_unresolved_files_and_keeps_manifest_positions() {
         let mut p = pack(&["a.webp", "missing.webp", "a.webp", "b.webp"]);
         p.stickers[1].accessibility_label = "unavailable".into();
