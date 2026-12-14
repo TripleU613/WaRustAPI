@@ -75,6 +75,9 @@ enum Cmd {
         /// Verify complete packs and include direct plain or default plural text.
         #[arg(long)]
         decode_text: bool,
+        /// Inspect a global string pool index with its inline spans.
+        #[arg(long, requires = "decode_text")]
+        styled_pool: Option<u32>,
         /// Resolve `language[-Script][-REGION]` against pack parents and compiled resources.
         #[arg(long, requires = "decode_text")]
         locale: Option<String>,
@@ -459,6 +462,7 @@ fn main() -> ExitCode {
             audit_streams,
             decode_text,
             locale,
+            styled_pool,
             night,
             channel_intro,
             category,
@@ -473,6 +477,7 @@ fn main() -> ExitCode {
             locale.as_deref(),
             night,
             translation_index::Choice {
+                styled_pool,
                 channel_intro,
                 form: category.as_deref(),
                 count,

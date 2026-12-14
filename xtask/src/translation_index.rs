@@ -64,6 +64,7 @@ fn selection(tag: &str) -> Result<(&str, &str, &str), String> {
 }
 
 pub struct Choice<'a> {
+    pub styled_pool: Option<u32>,
     pub channel_intro: bool,
     pub form: Option<&'a str>,
     pub count: Option<i32>,
@@ -171,6 +172,7 @@ pub fn run(
         .filter(|_| in_pack)
         .and_then(|(l, r, s)| Translations::for_locale(l, r, s));
     let Choice {
+        styled_pool,
         channel_intro,
         form,
         count,
@@ -358,6 +360,17 @@ pub fn run(
         }
         if let Some(form) = form {
             output["category"] = form.into();
+        }
+        if category.is_none() && fallback.is_some() {
+            let raw = defaults.styled(id).ok_or("invalid default string spans")?;
+            output["default_spans"] = serde_json::json!(raw.spans);
+        }
+        if let Some(index) = styled_pool {
+            let raw = defaults
+                .styled_pool(index)
+                .ok_or("invalid styled pool entry")?;
+            output["styled_pool"] =
+                serde_json::json!({"index":index,"text":raw.text,"spans":raw.spans});
         }
         output["default_text"] = fallback.into();
     }

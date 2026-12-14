@@ -1344,3 +1344,33 @@ the model and returns the local result for inspection.
 
 **Unknown.** Device appearance, accessibility behavior, and the caller's
 reaction to the result remain unverified. Drawable IDs identify assets only.
+
+## Compiled inline spans
+
+**Confirmed, Android 2.26.43.72.** The global ResStringPool in resources.arsc
+starts at byte 12. Its 28-byte header reports 77,499 strings, three style
+offsets and style data at relative byte 3,059,892. The offsets follow the
+string offsets. Reading each descriptor index and inclusive UTF-16 bounds
+until the all-ones name sentinel yields these records in storage order.
+
+| Pool index | Referencing resource | Descriptor | Inclusive units |
+|---|---|---|---|
+| 0 | 0x7f120e22 | annotation;type=learn_more | 29–38 |
+| 1 | 0x7f123339 | a;href=privacy_policy | 9–22 |
+| 1 | 0x7f123339 | a;href=terms_of_service | 64–79 |
+| 2 | type 21, entry 1333, map item 7 (zero-based) | span | 0–9 |
+
+**Offline reproduction.** Run
+`cargo run --locked -p xtask -- apk-translation-index <apk> --decode-text --id 0x7f123339 --styled-pool 1`.
+Compare default_spans with styled_pool.spans. Defaults::styled follows the
+default alias chain. Defaults::styled_pool also reaches the map-only entry.
+Rust returns exclusive ends for both UTF-16 units and UTF-8 bytes and
+rejects split surrogate pairs, reversed bounds, missing terminators and
+out-of-range descriptors. Local limits are 4,096 spans per entry and 1,024
+bytes per descriptor.
+
+**Unknown.** The descriptors alone do not establish click behavior.
+ChannelStatusIntroBottomSheet.A2A uses Fragment.A1N and Resources.getString
+for the second description. Its plain presentation remains unchanged.
+Offsets stay attached to the original string and never transfer to selected
+translations or formatted output.

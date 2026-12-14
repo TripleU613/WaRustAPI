@@ -1,4 +1,4 @@
-//! Compiled text in Android 2.26.43.72 resources.arsc. No spans or formatting.
+//! Compiled text in Android 2.26.43.72 resources.arsc. Includes inert inline spans before formatting.
 use super::super::{Quantity, integer, take, word};
 use super::Translations;
 use std::collections::BTreeMap;
@@ -140,7 +140,21 @@ impl<'a> Defaults<'a> {
     pub fn get(&self, id: u32) -> Option<String> {
         self.plain_from(self.plain, id)
     }
-    fn plain_from(&self, ty: &[u8], mut id: u32) -> Option<String> {
+    /// Read the default string and the spans of its final alias target.
+    pub fn styled(&self, id: u32) -> Option<Styled> {
+        self.styled_pool(Self::plain_index(self.plain, id)?)
+    }
+
+    /// Inspect a global pool entry, including entries used only in style maps.
+    pub fn styled_pool(&self, index: u32) -> Option<Styled> {
+        styled(self.pool, index)
+    }
+
+    fn plain_from(&self, ty: &[u8], id: u32) -> Option<String> {
+        string(self.pool, Self::plain_index(ty, id)?)
+    }
+
+    fn plain_index(ty: &[u8], mut id: u32) -> Option<u32> {
         for _ in 0..8 {
             if id >> 16 != 0x7f12 {
                 return None;
@@ -152,7 +166,7 @@ impl<'a> Defaults<'a> {
             integer(&mut record)?;
             let (kind, value) = value(&mut record)?;
             match kind {
-                3 => return string(self.pool, value),
+                3 => return Some(value),
                 1 => id = value,
                 _ => return None,
             }
@@ -282,6 +296,91 @@ fn value(data: &mut &[u8]) -> Option<(u8, u32)> {
     Some((kind, u32::from_le_bytes(take(data)?)))
 }
 
+/// One Android inline annotation with half-open ranges in both encodings.
+#[derive(Debug, PartialEq, Eq, serde::Serialize)]
+pub struct Span {
+    /// Uninterpreted name and attributes from the same global pool.
+    pub descriptor: String,
+    /// Android code units, with the inclusive last unit converted to exclusive.
+    pub utf16: std::ops::Range<usize>,
+    /// Safe slice of the original decoded UTF-8 text.
+    pub bytes: std::ops::Range<usize>,
+}
+
+/// A raw resource and its spans in stored order, before any substitutions.
+#[derive(Debug, PartialEq, Eq, serde::Serialize)]
+pub struct Styled {
+    /// Plain text, without inserted markup.
+    pub text: String,
+    /// Offsets apply only to this text.
+    pub spans: Vec<Span>,
+}
+
+fn styled(pool: &[u8], index: u32) -> Option<Styled> {
+    let text = string(pool, index)?;
+    let mut result = Styled {
+        text,
+        spans: Vec::new(),
+    };
+    // 2.26.43.72 resources.arsc global ResStringPool. Style offsets
+    // immediately follow the string offsets in the 28-byte header layout.
+    let mut fields = pool.get(8..)?;
+    let count = integer(&mut fields)?;
+    let styles = integer(&mut fields)?;
+    let mut starts = pool.get(20..)?;
+    let strings_start = integer(&mut starts)?;
+    let styles_start = integer(&mut starts)?;
+    if styles > count || count.checked_add(styles)? > strings_start.checked_sub(28)? / 4 {
+        return None;
+    }
+    if index as usize >= styles {
+        return Some(result);
+    }
+    let offset = integer(&mut pool.get(28 + 4 * (count + index as usize)..)?)?;
+    if offset == u32::MAX as usize {
+        return Some(result);
+    }
+    if styles_start <= strings_start || offset % 4 != 0 {
+        return None;
+    }
+    let mut records = pool.get(styles_start..)?.get(offset..)?;
+    // Mark the interior of surrogate pairs as an invalid slice boundary.
+    let mut boundaries = vec![Some(0)];
+    for (pos, ch) in result.text.char_indices() {
+        if ch.len_utf16() == 2 {
+            boundaries.push(None);
+        }
+        boundaries.push(Some(pos + ch.len_utf8()));
+    }
+    loop {
+        // ResStringPool_span triples: descriptor index, inclusive first and last.
+        let name = integer(&mut records)?;
+        if name == u32::MAX as usize {
+            return Some(result);
+        }
+        if result.spans.len() >= 4096 {
+            return None;
+        }
+        let start = integer(&mut records)?;
+        let end = integer(&mut records)?.checked_add(1)?;
+        if start >= end {
+            return None;
+        }
+        let first = boundaries.get(start).copied().flatten()?;
+        let last = boundaries.get(end).copied().flatten()?;
+        let bytes = first..last;
+        let descriptor = string(pool, name as u32)?;
+        if descriptor.len() > 1024 {
+            return None;
+        }
+        result.spans.push(Span {
+            descriptor,
+            utf16: start..end,
+            bytes,
+        });
+    }
+}
+
 fn string(pool: &[u8], index: u32) -> Option<String> {
     let mut fields = pool.get(8..)?;
     let count = integer(&mut fields)?;
@@ -347,6 +446,47 @@ fn decode(mut data: &[u8]) -> Option<String> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn inclusive_styles_preserve_supplementary_characters() {
+        let mut pool = vec![0; 28];
+        pool[8] = 2;
+        pool[12] = 1;
+        pool[20] = 40;
+        pool[24] = 56;
+        for v in [0u32, 9, 0] {
+            pool.extend(v.to_le_bytes());
+        }
+        pool.extend([4, 6]);
+        pool.extend("a😀b".as_bytes());
+        pool.extend([0, 4, 4, b's', b'p', b'a', b'n', 0]);
+        for v in [1u32, 1, 2, 1, 0, 3, u32::MAX] {
+            pool.extend(v.to_le_bytes());
+        }
+        let entry = styled(&pool, 0).unwrap();
+        assert_eq!(entry.spans.len(), 2);
+        assert_eq!(entry.spans[0].utf16, 1..3);
+        assert_eq!(&entry.text[entry.spans[0].bytes.clone()], "😀");
+        assert_eq!(entry.spans[1].bytes, 0..6);
+        assert!(styled(&pool, 1).unwrap().spans.is_empty());
+        assert!(styled(&pool[..80], 0).is_none());
+        for (pos, v) in [
+            (60, 2),
+            (64, 1),
+            (64, 4),
+            (60, 3),
+            (56, 2),
+            (36, 1),
+            (12, 3),
+            (24, 40),
+        ] {
+            let mut invalid = pool.clone();
+            invalid[pos] = v;
+            assert!(styled(&invalid, 0).is_none());
+        }
+        pool[36..40].fill(255);
+        assert!(styled(&pool, 0).unwrap().spans.is_empty());
+    }
+
     fn ty(count: u32) -> Vec<u8> {
         let mut bytes = vec![0; 84];
         bytes[12..16].copy_from_slice(&count.to_le_bytes());
@@ -399,6 +539,8 @@ mod tests {
             plain: &plain,
             plural: &plural,
         };
+        assert_eq!(d.styled(0x7f120000).unwrap().text, "a");
+        assert!(d.styled(0x7f120002).is_none());
         for tag in ["night", "fr", "fr-CA", "zh-CN", "zh-TW", "iw"] {
             d.configs.insert(tag.into(), [Some(&local), None]);
         }

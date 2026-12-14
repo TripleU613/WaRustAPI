@@ -1,5 +1,7 @@
 **Animated WAS timing (2026-12-14, offline).** [Scalar keyframes](docs/protocol/sticker-packs.md#animated-time-remapping) support holds, linear segments, cubic easing and incoming control correction on backwards paths. Expressions and unsupported curves retain the host fallback.
 
+**Android inline spans (2026-12-14, offline).** [Styled resources](docs/protocol/media-display.md#compiled-inline-spans) preserve annotation descriptors and UTF-16 and UTF-8 offsets in the original text.
+
 **Channel status introduction (2026-12-14, offline).** [Localized sheet](docs/protocol/media-display.md#channel-status-introduction) resolves the ordered rows and primary button and previews the fragment result. No publishing or device rendering.
 
 **Formatting recovery (2026-12-14, offline).** [Bundled English retry](docs/protocol/media-display.md#bundled-english-formatting-retry) recovers the Korean 0x7f12097a argument mismatch when enabled. The APK runtime flag is unknown.
