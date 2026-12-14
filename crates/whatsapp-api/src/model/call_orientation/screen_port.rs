@@ -67,6 +67,7 @@ mod tests {
         use Action::{Screen, ScreenCallback as Event};
         use Callback::{Connect, Disconnect, Resume, Size};
         let result = History {
+            factory: None,
             state: State::default(),
             actions: vec![
                 Screen(7),

@@ -2912,3 +2912,22 @@ Run xtask apk-call-orientation with
 `{"mode":2,"active":false,"transitions":[{"render":{"actions":[{"screen":7},{"screen_callback":{"connect":1}},{"screen":8},{"screen_callback":{"size":2}},{"screen_callback":{"resume":1}},{"screen_callback":{"disconnect":1}}]}}]}`.
 Expect generation 2, bound 2 and target 1. **Unknown** native rendering
 and whether a late resume occurs on hardware.
+
+### Video renderer selection
+
+**Confirmed** in [Android 2.26.43.72](apk/2.26.43.72-call-renderer/).
+FDM.A00 sends preview flags directly to STF.A01. Peer and FDM.A05 screen
+allocations use STF.A00, passing 0lm.A0e and false. STF.A01 inverts BVC
+for the remote flag and reads 0x4f0e independently of preview lookup.
+When enabled it constructs T12, forwarding the final flag to T11.A0M.
+Otherwise it reads 1vA.A06 (0x7f31) twice. The first selects provider
+0xb22 or new SAF. The second selects provider 0x12e9 or new GlVideoRenderer.
+T13 stores both flags, reads 0lm.A0e again through A17 and starts a
+HandlerThread for RQQ. Its constructor requests initEgl with message 4.
+Both constructors read 0x103e.
+
+Run xtask apk-call-orientation with
+`{"mode":2,"active":false,"transitions":[{"render":{"factory":{"t12":false,"peer_flag":true,"flag_103e":false,"inject_saf":false,"inject_renderer":false,"constructor_flag":true},"actions":[{"screen":7},{"screen":7}]}}]}`.
+Expect one T13 allocation at index 0. **Inferred** factory inputs and local
+membership stay fixed within a history. **Unknown** runtime configuration,
+EGL initialization success and displayed frames.

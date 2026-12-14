@@ -22,6 +22,8 @@ pub mod ports;
 pub mod publish;
 /// Screen sharing and render stream ownership.
 pub mod render;
+/// Video port factory selection and constructor inputs.
+pub mod renderer;
 /// Call grid participant filtering.
 pub mod roster;
 /// Screen share callback identity and binding.

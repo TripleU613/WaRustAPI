@@ -1,5 +1,7 @@
 **Animated WAS timing (2026-12-14, offline).** [Scalar keyframes](docs/protocol/sticker-packs.md#animated-time-remapping) support holds, linear segments, cubic easing and incoming control correction on backwards paths. Expressions and unsupported curves retain the host fallback.
 
+**Renderer selection (offline).** [Port construction](docs/protocol/call-log.md#video-renderer-selection) reports T12 and T13 decisions on new allocations. EGL unverified.
+
 **Screen port binding (offline).** [Callback identity](docs/protocol/call-log.md#screen-port-binding) separates selection, binding and render target across sharer changes. Hardware unverified.
 
 **Camera restart messages (offline).** [Handler dispatch](docs/protocol/call-log.md#camera-restart-messages) tracks restart limits separately from preview binding retries. Hardware unverified.

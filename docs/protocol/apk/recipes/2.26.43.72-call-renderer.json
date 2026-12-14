@@ -1,0 +1,71 @@
+{
+  "apk_sha256": "887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e",
+  "include_exception_tables": true,
+  "include_register_flow": true,
+  "include_method_signatures": true,
+  "targets": {
+    "rendererFDMA00": {
+      "class": "LX/FDM;",
+      "method": "A00",
+      "method_shorty": "LLL",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_orientation/renderer.rs",
+        "crates/whatsapp-api/src/model/call_orientation/render.rs"
+      ]
+    },
+    "rendererFDMA05": {
+      "class": "LX/FDM;",
+      "method": "A05",
+      "method_shorty": "LL",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_orientation/renderer.rs",
+        "crates/whatsapp-api/src/model/call_orientation/render.rs"
+      ]
+    },
+    "rendererSTFA00": {
+      "class": "LX/STF;",
+      "method": "A00",
+      "method_shorty": "LLL",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_orientation/renderer.rs",
+        "crates/whatsapp-api/src/model/call_orientation/render.rs"
+      ]
+    },
+    "rendererSTFA01": {
+      "class": "LX/STF;",
+      "method": "A01",
+      "method_shorty": "LLLZZ",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_orientation/renderer.rs",
+        "crates/whatsapp-api/src/model/call_orientation/render.rs"
+      ]
+    },
+    "renderer1vAA06": {
+      "class": "LX/1vA;",
+      "method": "A06",
+      "method_shorty": "ZL",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_orientation/renderer.rs",
+        "crates/whatsapp-api/src/model/call_orientation/render.rs"
+      ]
+    },
+    "rendererT12init": {
+      "class": "LX/T12;",
+      "method": "<init>",
+      "method_shorty": "VLLZZ",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_orientation/renderer.rs",
+        "crates/whatsapp-api/src/model/call_orientation/render.rs"
+      ]
+    },
+    "rendererT13init": {
+      "class": "LX/T13;",
+      "method": "<init>",
+      "method_shorty": "VLLLLLZZZ",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_orientation/renderer.rs",
+        "crates/whatsapp-api/src/model/call_orientation/render.rs"
+      ]
+    }
+  }
+}

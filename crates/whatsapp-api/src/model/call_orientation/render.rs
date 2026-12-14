@@ -298,6 +298,8 @@ pub enum Effect {
 #[derive(Debug, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct History {
+    /// Supply constructor predicates to trace allocations.
+    pub factory: Option<super::renderer::Factory>,
     /// Initial ownership and surface validity.
     #[serde(default)]
     pub state: State,
@@ -308,6 +310,9 @@ pub struct History {
 /// Final manager state and ordered effects.
 #[derive(Debug, Serialize)]
 pub struct Report {
+    /// New ports only, omitted when no factory snapshot was supplied.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub allocations: Option<Vec<super::renderer::Allocation>>,
     /// Remaining ownership and requested streams.
     pub state: State,
     /// One result per input action.
@@ -531,12 +536,22 @@ impl History {
         {
             self.state.binding.get_or_insert_default();
         }
-        let effects = self
-            .actions
-            .into_iter()
-            .map(|a| self.state.apply(a))
-            .collect();
+        let mut allocations = self.factory.as_ref().map(|_| Vec::new());
+        let mut effects = Vec::with_capacity(self.actions.len());
+        for (index, action) in self.actions.into_iter().enumerate() {
+            let key = match &action {
+                Action::Lookup(input) => Some(input.key),
+                Action::Screen(key) => Some(*key),
+                _ => None,
+            };
+            let effect = self.state.apply(action);
+            if let (Some(factory), Some(rows), Some(key)) = (&self.factory, &mut allocations, key) {
+                rows.extend(factory.allocation(index, key, &effect, &self.state.local));
+            }
+            effects.push(effect);
+        }
         Report {
+            allocations,
             state: self.state,
             effects,
         }
