@@ -22,27 +22,17 @@ fn number(data: &mut &[u8]) -> Option<usize> {
     usize::try_from(u64::from_le_bytes(take(data)?)).ok()
 }
 
+use xxhash_rust::xxh64::xxh64;
+
 struct Stream<'a> {
     method: u8,
+    width: u8,
+    checksum: u64,
     size: usize,
     payload: &'a [u8],
 }
 
-/// Inspect an unzipped .spo member for one plain or plural Android resource.
-/// The decoder must limit XZ output to the supplied byte count. None means
-/// unsupported structure, invalid ID, or failure reading selected streams.
-/// This neither decodes the text pool nor authenticates the complete archive.
-pub fn inspect(
-    data: &[u8],
-    id: u32,
-    mut xz: impl FnMut(&[u8], usize) -> Option<Vec<u8>>,
-) -> Option<Vec<Row>> {
-    // 0Fc.A0N and 0GL.A02 occupy adjacent pack key ranges.
-    let key = match id {
-        0x7f10_0000..=0x7f10_0373 => (id - 0x7f10_0000) as u16,
-        0x7f12_0000..=0x7f12_565f => (id - 0x7f12_0000 + 0x374) as u16,
-        _ => return None,
-    };
+fn parse(data: &[u8]) -> Option<(usize, Vec<Stream<'_>>)> {
     // Single file, common version, declared archive length, and two C strings.
     if data.get(..8)? != [0, 1, 0xc0, 0x50, 1, 0xaf, 0xab, 5]
         || integer(&mut data.get(12..)?)? != 1
@@ -74,10 +64,14 @@ pub fn inspect(
         let size = number(&mut rest)?;
         let compressed = number(&mut rest)?;
         let [method] = take(&mut rest)?;
-        rest = rest.get(13..)?;
+        let [width] = take(&mut rest)?;
+        let checksum = u64::from_le_bytes(take(&mut rest)?);
+        rest = rest.get(4..)?;
         let (payload, next) = rest.split_at_checked(compressed)?;
         streams.push(Stream {
             method,
+            width,
+            checksum,
             size,
             payload,
         });
@@ -90,15 +84,116 @@ pub fn inspect(
     if !matches!(streams.len(), 5 | 8) {
         return None;
     }
-    // Only the row directory, lengths and delta-coded IDs need XZ. Never
-    // allocate according to the declared text pool or offset stream sizes.
-    let mut decode = |s: &Stream| {
-        if s.method != 1 || s.size > 128 * 1024 || !s.payload.starts_with(b"\xfd7zXZ\0") {
+    Some((total, streams))
+}
+
+impl Stream<'_> {
+    fn checked_xz(
+        &self,
+        limit: usize,
+        xz: &mut impl FnMut(&[u8], usize) -> Option<Vec<u8>>,
+    ) -> Option<Vec<u8>> {
+        if self.method != 1 || self.size > limit || !self.payload.starts_with(b"\xfd7zXZ\0") {
             return None;
         }
-        let bytes = xz(s.payload, s.size)?;
-        (bytes.len() == s.size).then_some(bytes)
+        let bytes = xz(self.payload, self.size)?;
+        // libsuperpack stream header +26, seed zero. Checked against all
+        // 386 XZ streams, including the 17 XZ text pools.
+        (bytes.len() == self.size && xxh64(&bytes, 0) == self.checksum).then_some(bytes)
+    }
+
+    // Observed method 42 framing in Android 2.26.43.72. The first integer
+    // describes the full offset column only in the 32-bit profile.
+    fn framed(&self, index: usize) -> bool {
+        let mut body = self.payload;
+        let Some(magic) = take::<8>(&mut body) else {
+            return false;
+        };
+        if !body.ends_with(&[0, 0]) {
+            return false;
+        }
+        let value = match take::<1>(&mut body) {
+            Some([0xfd]) => integer(&mut body),
+            Some([0xfe]) => word(&mut body),
+            _ => None,
+        };
+        match (index, self.width) {
+            (0, 8) => {
+                magic == [0xfd, 0x34, 7, 0x34, 0x77, 2, 9, 4]
+                    && value.is_some()
+                    && body.starts_with(&[16, 2])
+            }
+            (1, 32) => {
+                magic == [0xfd, 0x34, 7, 0x34, 0x77, 2, 2, 3]
+                    && value == Some(self.size)
+                    && self.size.is_multiple_of(4)
+                    && matches!(body, [15 | 20 | 21, 4, 1, 1, 3, ..])
+            }
+            _ => false,
+        }
+    }
+}
+
+/// Results for a single Superpack stream. Checksums detect corruption only.
+#[derive(Debug, PartialEq)]
+pub struct StreamCheck {
+    /// Method from the outer descriptor.
+    pub method: u8,
+    /// Declared uncompressed byte count.
+    pub size: usize,
+    /// Expected seed-zero XXH64 of the uncompressed column.
+    pub checksum: u64,
+    /// False for method 42, where only framing is checked.
+    pub verified: bool,
+}
+
+/// Verify every XZ stream, including the text pool if present, and validate
+/// method 42 framing. The caller must bound decoder output by the given size.
+/// Returns None on unsupported layouts, decode errors or checksum mismatch.
+pub fn audit(
+    data: &[u8],
+    mut xz: impl FnMut(&[u8], usize) -> Option<Vec<u8>>,
+) -> Option<Vec<StreamCheck>> {
+    let (_, streams) = parse(data)?;
+    let mut result = Vec::new();
+    for (index, stream) in streams.iter().enumerate() {
+        let verified = match stream.method {
+            1 => {
+                stream.checked_xz(4 * 1024 * 1024, &mut xz)?;
+                true
+            }
+            42 if stream.framed(index) => false,
+            _ => return None,
+        };
+        result.push(StreamCheck {
+            method: stream.method,
+            size: stream.size,
+            checksum: stream.checksum,
+            verified,
+        });
+    }
+    Some(result)
+}
+
+/// Inspect an unzipped .spo member for one plain or plural Android resource.
+/// The decoder must limit XZ output to the supplied byte count. None means
+/// unsupported structure, invalid ID, or failure reading selected streams.
+/// This neither decodes the text pool nor authenticates the complete archive.
+pub fn inspect(
+    data: &[u8],
+    id: u32,
+    mut xz: impl FnMut(&[u8], usize) -> Option<Vec<u8>>,
+) -> Option<Vec<Row>> {
+    // 0Fc.A0N and 0GL.A02 occupy adjacent pack key ranges.
+    let key = match id {
+        0x7f10_0000..=0x7f10_0373 => (id - 0x7f10_0000) as u16,
+        0x7f12_0000..=0x7f12_565f => (id - 0x7f12_0000 + 0x374) as u16,
+        _ => return None,
     };
+    let (total, streams) = parse(data)?;
+    // Only the row directory, lengths and delta-coded IDs need XZ. Never
+    // allocate according to the declared text pool or offset stream sizes.
+    let mut decode = |s: &Stream| s.checked_xz(128 * 1024, &mut xz);
     let meta = decode(
         streams[3..]
             .iter()
@@ -286,7 +381,9 @@ mod tests {
             b.extend((column.len() as u64).to_le_bytes());
             b.extend((6 + column.len() as u64).to_le_bytes());
             b.push(1);
-            b.extend([0; 13]);
+            b.push(8);
+            b.extend(xxh64(&column, 0).to_le_bytes());
+            b.extend([0; 4]);
             b.extend(b"\xfd7zXZ\0");
             b.extend(column);
         }
@@ -347,5 +444,38 @@ mod tests {
         }
         assert!(inspect(&b, 0x7f125273, |_, _| Some(vec![])).is_none());
         assert!(inspect(&b, 0x7f125660, |_, _| panic!()).is_none());
+    }
+
+    #[test]
+    fn rejects_same_size_corruption() {
+        let data = fixture();
+        let decode = |x: &[u8], _: usize| Some(x[6..].to_vec());
+        assert_eq!(audit(&data, decode).unwrap().len(), 5);
+        let mut wrong = data.clone();
+        *wrong.last_mut().unwrap() ^= 1;
+        assert!(inspect(&wrong, 0x7f125273, decode).is_none());
+        assert!(audit(&wrong, decode).is_none());
+        let first = data.windows(6).position(|v| v == b"\xfd7zXZ\0").unwrap();
+        wrong = data;
+        wrong[first + 6] ^= 1;
+        assert!(inspect(&wrong, 0x7f125273, decode).is_some());
+        assert!(audit(&wrong, decode).is_none());
+    }
+
+    #[test]
+    fn method_42_offset_width_and_size() {
+        let mut s = Stream {
+            method: 42,
+            width: 32,
+            checksum: 0,
+            size: 4740,
+            payload: &[
+                0xfd, 0x34, 7, 0x34, 0x77, 2, 2, 3, 0xfe, 0x84, 0x12, 15, 4, 1, 1, 3, 0, 0,
+            ],
+        };
+        assert!(s.framed(1));
+        assert!(!s.framed(0));
+        s.size += 4;
+        assert!(!s.framed(1));
     }
 }

@@ -923,3 +923,30 @@ Tests use synthetic packs for actual text selection and missing categories.
 
 **Unknown**. The column comparison leaves the text pool and offsets
 unverified. It does not establish handset rendering or decimal plural rules.
+
+## Translation stream checks
+
+**Confirmed** in [Android 2.26.43.72](apk/2.26.43.72-translation-index/).
+`0GL.A00` delegates archive extraction to AssetDecompressor. The x86_64
+libsuperpack.so in this build contains diagnostics for stream checksum
+mismatches and XXH64. Those strings alone do not establish a layout.
+
+**Observed offline**. Run
+`cargo run --locked -p xtask -- apk-translation-index <apk> --audit-streams`.
+The eight bytes at stream descriptor offset 26, interpreted little-endian,
+match seed-zero XXH64 over the decoded bytes of every method 1 stream.
+The independent Python lzma and libxxhash check matched Rust with system
+xz for all 369 metadata streams and 17 XZ text pools. Ordinary lookup
+checks only the columns it reads. The optional audit checks all XZ columns.
+A successful checksum detects accidental corruption and provides no provenance.
+
+**Inferred** for method 42. All 62 offset columns use width 32 and prefix
+`fd34073477020203`. At byte 8, fe introduces a little-endian 16-bit
+size and fd a 32-bit size. Each equals the outer uncompressed size and
+is divisible by four. All 45 remaining text pools use width 8 and prefix
+`fd34073477020904`. Their corresponding integer can differ from the
+outer size, so the reader does not use it to allocate a buffer.
+
+**Unknown**. The 107 method 42 streams have only framing checks and
+report verified=false. Their decoded bytes and checksums, full member
+reconstruction and rendering from the original archives remain unverified.

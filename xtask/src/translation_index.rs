@@ -4,7 +4,7 @@ use std::{
     path::Path,
     process::{Command, Stdio},
 };
-use whatsapp_api::model::voice_segments::duration::translations::archive::inspect;
+use whatsapp_api::model::voice_segments::duration::translations::archive::{audit, inspect};
 
 fn xz(input: &[u8], size: usize) -> Option<Vec<u8>> {
     let mut child = Command::new("xz")
@@ -32,12 +32,13 @@ fn xz(input: &[u8], size: usize) -> Option<Vec<u8>> {
     (child.wait().ok()?.success() && ok).then_some(output)
 }
 
-pub fn run(path: &Path, id: &str) -> Result<(), String> {
+pub fn run(path: &Path, id: &str, audit_streams: bool) -> Result<(), String> {
     let id =
         u32::from_str_radix(id.strip_prefix("0x").unwrap_or(id), 16).map_err(|e| e.to_string())?;
     let mut zip = zip::ZipArchive::new(std::fs::File::open(path).map_err(|e| e.to_string())?)
         .map_err(|e| e.to_string())?;
     let mut rows = Vec::new();
+    let mut streams = Vec::new();
     for i in 0..zip.len() {
         let file = zip.by_index_raw(i).map_err(|e| e.to_string())?;
         let name = file.name().map_err(|e| e.to_string())?.into_owned();
@@ -54,6 +55,13 @@ pub fn run(path: &Path, id: &str) -> Result<(), String> {
         if bytes.len() > 1048576 {
             return Err("translation archive exceeds 1 MiB".into());
         }
+        if audit_streams {
+            let checks =
+                audit(&bytes, xz).ok_or_else(|| format!("stream audit failed for {name}"))?;
+            for (index, c) in checks.into_iter().enumerate() {
+                streams.push(serde_json::json!({"asset":name,"index":index,"method":c.method,"bytes":c.size,"expected_xxh64":format!("{:016x}",c.checksum),"verified":c.verified}));
+            }
+        }
         for r in inspect(&bytes, id, xz)
             .ok_or_else(|| format!("check ID, xz and archive format for {name}"))?
         {
@@ -67,9 +75,10 @@ pub fn run(path: &Path, id: &str) -> Result<(), String> {
     if rows.is_empty() {
         return Err("no translation archives".into());
     }
-    println!(
-        "{}",
-        serde_json::json!({"resource":format!("{id:#010x}"),"rows":rows})
-    );
+    let mut output = serde_json::json!({"resource":format!("{id:#010x}"),"rows":rows});
+    if audit_streams {
+        output["streams"] = streams.into();
+    }
+    println!("{output}");
     Ok(())
 }

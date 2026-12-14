@@ -43,6 +43,7 @@ icu_properties = { version = "2.3.0", default-features = false, features = ["com
 chrono = { version = "0.4.45", default-features = false, features = ["clock"], optional = true }
 tokio = { workspace = true, features = ["rt", "sync", "time", "macros", "io-util"] }
 bytes.workspace = true
+xxhash-rust.workspace = true
 thiserror.workspace = true
 tracing.workspace = true
 unicode-segmentation.workspace = true

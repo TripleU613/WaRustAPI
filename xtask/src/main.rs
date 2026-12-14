@@ -69,6 +69,9 @@ enum Cmd {
     },
     /// Inspect compressed translation metadata for a hexadecimal Android string or plural ID (requires xz).
     ApkTranslationIndex {
+        /// Verify all XZ columns and check method 42 framing.
+        #[arg(long)]
+        audit_streams: bool,
         apk: PathBuf,
         #[arg(long, default_value = "0x7f125273")]
         id: String,
@@ -421,7 +424,11 @@ fn main() -> ExitCode {
             check,
             recipe,
         } => bundle::run(&apk, &output, check, recipe.as_deref()),
-        Cmd::ApkTranslationIndex { apk, id } => translation_index::run(&apk, &id),
+        Cmd::ApkTranslationIndex {
+            apk,
+            id,
+            audit_streams,
+        } => translation_index::run(&apk, &id, audit_streams),
         Cmd::ApkFileIndex { apk } => apk_files::export(&apk),
         Cmd::ApkFileDiff { old, new } => apk_files::compare(&old, &new),
         Cmd::ApkResearchDiff { old, new } => bundle::compare(&old, &new),

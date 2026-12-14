@@ -6,7 +6,7 @@ Scope: normal dependency edges only (no dev/build dependencies), Linux x86_64 ap
 
 ## `whatsapp-cli +experimental-signup`
 
-Resolved normal-edge packages: 206
+Resolved normal-edge packages: 207
 
 | Crate | Version | Enabled features | Build script | `links` | Flags |
 |---|---|---|---|---|---|
@@ -204,6 +204,7 @@ Resolved normal-edge packages: 206
 | whatsapp-cli | 0.0.1 | `default, experimental-signup` | no | - | - |
 | writeable | 0.6.4 | - | no | - | - |
 | x25519-dalek | 3.0.0 | `default, precomputed-tables, static_secrets, zeroize` | no | - | - |
+| xxhash-rust | 0.8.18 | `xxh64` | no | - | - |
 | yoke | 0.8.3 | `derive, zerofrom` | no | - | - |
 | yoke-derive | 0.8.4 | - | no | - | - |
 | zerofrom | 0.1.8 | `derive` | no | - | - |
@@ -219,7 +220,7 @@ Resolved normal-edge packages: 206
 
 ## `whatsapp-api`
 
-Resolved normal-edge packages: 104
+Resolved normal-edge packages: 105
 
 | Crate | Version | Enabled features | Build script | `links` | Flags |
 |---|---|---|---|---|---|
@@ -315,6 +316,7 @@ Resolved normal-edge packages: 104
 | utf8_iter | 1.0.4 | - | no | - | - |
 | whatsapp-api | 0.0.1 | `default, token-material` | no | - | - |
 | writeable | 0.6.4 | - | no | - | - |
+| xxhash-rust | 0.8.18 | `xxh64` | no | - | - |
 | yoke | 0.8.3 | `derive, zerofrom` | no | - | - |
 | yoke-derive | 0.8.4 | - | no | - | - |
 | zerofrom | 0.1.8 | `derive` | no | - | - |
@@ -330,7 +332,7 @@ Resolved normal-edge packages: 104
 
 ## `whatsapp-api +experimental-noise`
 
-Resolved normal-edge packages: 115
+Resolved normal-edge packages: 116
 
 | Crate | Version | Enabled features | Build script | `links` | Flags |
 |---|---|---|---|---|---|
@@ -437,6 +439,7 @@ Resolved normal-edge packages: 115
 | utf8_iter | 1.0.4 | - | no | - | - |
 | whatsapp-api | 0.0.1 | `default, experimental-noise, token-material` | no | - | - |
 | writeable | 0.6.4 | - | no | - | - |
+| xxhash-rust | 0.8.18 | `xxh64` | no | - | - |
 | yoke | 0.8.3 | `derive, zerofrom` | no | - | - |
 | yoke-derive | 0.8.4 | - | no | - | - |
 | zerofrom | 0.1.8 | `derive` | no | - | - |
@@ -452,7 +455,7 @@ Resolved normal-edge packages: 115
 
 ## `whatsapp-api +experimental-registration-https`
 
-Resolved normal-edge packages: 148
+Resolved normal-edge packages: 149
 
 | Crate | Version | Enabled features | Build script | `links` | Flags |
 |---|---|---|---|---|---|
@@ -592,6 +595,7 @@ Resolved normal-edge packages: 148
 | webpki-roots | 1.0.11 | - | no | - | - |
 | whatsapp-api | 0.0.1 | `default, experimental-registration-https, token-material` | no | - | - |
 | writeable | 0.6.4 | - | no | - | - |
+| xxhash-rust | 0.8.18 | `xxh64` | no | - | - |
 | yoke | 0.8.3 | `derive, zerofrom` | no | - | - |
 | yoke-derive | 0.8.4 | - | no | - | - |
 | zerofrom | 0.1.8 | `derive` | no | - | - |
@@ -607,7 +611,7 @@ Resolved normal-edge packages: 148
 
 ## `whatsapp-api +experimental-signal-crypto`
 
-Resolved normal-edge packages: 141
+Resolved normal-edge packages: 142
 
 | Crate | Version | Enabled features | Build script | `links` | Flags |
 |---|---|---|---|---|---|
@@ -740,6 +744,7 @@ Resolved normal-edge packages: 141
 | whatsapp-api | 0.0.1 | `default, experimental-signal-crypto, token-material` | no | - | - |
 | writeable | 0.6.4 | - | no | - | - |
 | x25519-dalek | 3.0.0 | `default, precomputed-tables, static_secrets, zeroize` | no | - | - |
+| xxhash-rust | 0.8.18 | `xxh64` | no | - | - |
 | yoke | 0.8.3 | `derive, zerofrom` | no | - | - |
 | yoke-derive | 0.8.4 | - | no | - | - |
 | zerofrom | 0.1.8 | `derive` | no | - | - |
@@ -755,7 +760,7 @@ Resolved normal-edge packages: 141
 
 ## `whatsapp-cli`
 
-Resolved normal-edge packages: 127
+Resolved normal-edge packages: 128
 
 | Crate | Version | Enabled features | Build script | `links` | Flags |
 |---|---|---|---|---|---|
@@ -874,6 +879,7 @@ Resolved normal-edge packages: 127
 | whatsapp-api | 0.0.1 | `default, token-material` | no | - | - |
 | whatsapp-cli | 0.0.1 | `default` | no | - | - |
 | writeable | 0.6.4 | - | no | - | - |
+| xxhash-rust | 0.8.18 | `xxh64` | no | - | - |
 | yoke | 0.8.3 | `derive, zerofrom` | no | - | - |
 | yoke-derive | 0.8.4 | - | no | - | - |
 | zerofrom | 0.1.8 | `derive` | no | - | - |
@@ -889,7 +895,7 @@ Resolved normal-edge packages: 127
 
 ## `whatsapp-api +progressive-render`
 
-Resolved normal-edge packages: 122
+Resolved normal-edge packages: 123
 
 | Crate | Version | Enabled features | Build script | `links` | Flags |
 |---|---|---|---|---|---|
@@ -1001,6 +1007,7 @@ Resolved normal-edge packages: 122
 | weezl | 0.1.12 | `alloc, default, std` | no | - | - |
 | whatsapp-api | 0.0.1 | `default, progressive-render, token-material` | no | - | - |
 | writeable | 0.6.4 | - | no | - | - |
+| xxhash-rust | 0.8.18 | `xxh64` | no | - | - |
 | yoke | 0.8.3 | `derive, zerofrom` | no | - | - |
 | yoke-derive | 0.8.4 | - | no | - | - |
 | zerofrom | 0.1.8 | `derive` | no | - | - |
@@ -1018,7 +1025,7 @@ Resolved normal-edge packages: 122
 
 ## `whatsapp-api +sticker-render`
 
-Resolved normal-edge packages: 130
+Resolved normal-edge packages: 131
 
 | Crate | Version | Enabled features | Build script | `links` | Flags |
 |---|---|---|---|---|---|
@@ -1138,6 +1145,7 @@ Resolved normal-edge packages: 130
 | weezl | 0.1.12 | `alloc, default, std` | no | - | - |
 | whatsapp-api | 0.0.1 | `default, sticker-archives, sticker-render, token-material` | no | - | - |
 | writeable | 0.6.4 | - | no | - | - |
+| xxhash-rust | 0.8.18 | `xxh64` | no | - | - |
 | yoke | 0.8.3 | `derive, zerofrom` | no | - | - |
 | yoke-derive | 0.8.4 | - | no | - | - |
 | zerofrom | 0.1.8 | `derive` | no | - | - |
