@@ -122,7 +122,39 @@ pub(super) fn resolve(position: &mut PositionValue, frame: f32, end: f32) -> Opt
     Some(())
 }
 
-pub(super) fn freeze(layers: &mut [Layer], frame: f32, end: f32) -> Option<()> {
+// PWA.A00 case 23 and 2L9.A1O enable PS3.A0E only for numeric one.
+// PS3.A00 0054..00ac samples at progress + 0x38d1b717 and restores
+// progress before applying atan2(dy,dx) in place of authored rotation.
+fn heading(position: &PositionValue, frame: f32, origin: f32, span: f32) -> Option<f32> {
+    let at = |time: f32| {
+        let mut p = position.clone();
+        resolve(&mut p, time, origin + span)?;
+        let PositionValue::Combined(v) = p else {
+            return None;
+        };
+        if v.expression.is_some() {
+            return None;
+        }
+        Some(point(v.keyframes.as_ref()?)?.map(|n| n as f32))
+    };
+    let [x, y] = at(frame)?;
+    let progress = (frame - origin) / span;
+    let ahead = origin + (progress + 0.0001) * span;
+    let [u, v] = at(ahead)?;
+    if x == u && y == v {
+        return Some(0.);
+    }
+    Some((v - y).atan2(u - x).to_degrees())
+}
+
+pub(super) fn freeze(
+    layers: &mut [Layer],
+    raw: &Value,
+    frame: f32,
+    origin: f32,
+    span: f32,
+) -> Option<()> {
+    let end = origin + span;
     let apply = |position: &mut Option<PositionValue>| -> Option<()> {
         if let Some(p) = position {
             resolve(p, frame, end)?;
@@ -141,8 +173,19 @@ pub(super) fn freeze(layers: &mut [Layer], frame: f32, end: f32) -> Option<()> {
         }
         Some(())
     }
-    for layer in layers {
+    for (index, layer) in layers.iter_mut().enumerate() {
         if let Some(t) = &mut layer.transform {
+            if raw[index]["ao"].as_f64() == Some(1.) {
+                let angle = match &t.position {
+                    Some(position) => heading(position, frame, origin, span)?,
+                    None => 0.,
+                };
+                t.rotation = Some(rasterlottie::AnimatedValue {
+                    animated: Some(0),
+                    keyframes: Some(json!(angle)),
+                    expression: None,
+                });
+            }
             apply(&mut t.position)?;
         }
         visit(&mut layer.shapes, &apply)?;
@@ -153,6 +196,23 @@ pub(super) fn freeze(layers: &mut [Layer], frame: f32, end: f32) -> Option<()> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn heading_follows_curve_and_independent_axes() {
+        let track: PositionValue = serde_json::from_value(json!({"a":1,"k":[
+           {"t":0,"s":[0,0],"e":[40,0],"to":[0,40],"ti":[0,40]},{"t":10}
+        ]}))
+        .unwrap();
+        for (t, expected) in [(0., 90.), (5., 0.), (10., 0.)] {
+            assert!((heading(&track, t, 0., 10.).unwrap() - expected).abs() < 0.1);
+        }
+        let split: PositionValue = serde_json::from_value(json!({"s":1,
+            "x":{"a":1,"k":[{"t":0,"s":[10],"e":[20]},{"t":10}]},
+            "y":{"a":1,"k":[{"t":0,"s":[20],"e":[0]},{"t":20}]}
+        }))
+        .unwrap();
+        assert!((heading(&split, 5., 0., 20.).unwrap() + 45.).abs() < 0.1);
+    }
+
     #[test]
     fn distance_is_not_the_cubic_parameter() {
         let keys = json!([{"t":0,"s":[0,0],"e":[80,0],"to":[0,0],"ti":[-80,0]},{"t":10}]);

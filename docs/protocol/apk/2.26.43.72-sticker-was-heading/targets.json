@@ -1,0 +1,41 @@
+{
+  "heading2L9A1O": {
+    "class": "LX/2L9;",
+    "file": "heading2L9A1O.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A1O",
+    "method_shorty": "ZII",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/store/sticker_pack/was_motion.rs"
+    ]
+  },
+  "headingPS3A00": {
+    "class": "LX/PS3;",
+    "file": "headingPS3A00.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A00",
+    "method_shorty": "L",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/store/sticker_pack/was_motion.rs"
+    ]
+  },
+  "headingPS3init": {
+    "class": "LX/PS3;",
+    "file": "headingPS3init.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "<init>",
+    "method_shorty": "VL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/store/sticker_pack/was_motion.rs"
+    ]
+  }
+}

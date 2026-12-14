@@ -154,7 +154,7 @@ impl TrayClock<'_> {
                 &mut self.repeat_budget,
             )?;
         }
-        super::was_motion::freeze(layers, frame, self.origin + self.span)?;
+        super::was_motion::freeze(layers, raw, frame, self.origin, self.span)?;
         super::was_remap::freeze(layers, frame, self.origin + self.span);
         super::was_skew::expand(layers, frame, self.origin + self.span)?;
         let bases: Vec<_> = layers
@@ -702,6 +702,48 @@ mod tests {
         root["layers"][0]["shapes"][2]["tr"]["p"] =
             serde_json::json!({"s":true,"x":{"k":[{"t":2,"s":[24],"h":1},{"t":12}]},"y":{"k":0}});
         assert!(render(&root.to_string()).unwrap() == expected);
+    }
+
+    #[test]
+    fn auto_orientation_replaces_rotation_only_for_flag_one() {
+        let mut root: Value = serde_json::from_str(VECTOR).unwrap();
+        let layer = &mut root["layers"][0];
+        layer["ks"]["a"]["k"] = serde_json::json!([64, 32]);
+        layer["ks"]["p"] =
+            serde_json::json!({"a":1,"k":[{"t":2,"s":[64,12],"e":[64,52]},{"t":12}]});
+        let horizontal = render(&root.to_string()).unwrap();
+        root["layers"][0]["ks"]["r"]["k"] = 90.into();
+        let vertical = render(&root.to_string()).unwrap();
+        assert!(horizontal != vertical);
+        root["layers"][0]["ks"]["r"]["k"] = 0.into();
+        for (flag, expected) in [(0, &horizontal), (2, &horizontal), (1, &vertical)] {
+            root["layers"][0]["ao"] = flag.into();
+            assert!(
+                render(&root.to_string()).unwrap() == *expected,
+                "flag {flag}"
+            );
+        }
+        root["layers"][0]["ks"]["p"] = serde_json::json!({"k":[64,32]});
+        root["layers"][0]["ks"]["r"]["k"] = 90.into();
+        assert!(render(&root.to_string()).unwrap() == horizontal);
+    }
+
+    #[test]
+    fn child_heading_uses_local_frame_and_outgoing_segment() {
+        let mut root = nested();
+        root["layers"][0]["st"] = 3.into();
+        let child = &mut root["assets"][0]["layers"][0];
+        child["ip"] = 0.into();
+        child["ao"] = 1.into();
+        child["ks"]["a"]["k"] = serde_json::json!([64, 32]);
+        child["ks"]["p"] = serde_json::json!({"a":1,"k":[
+            {"t":0,"s":[44,32]},{"t":4,"s":[64,32]},{"t":6,"s":[64,52]},{"t":10,"s":[84,52]}]});
+        let rotated = render(&root.to_string()).unwrap();
+        let child = &mut root["assets"][0]["layers"][0];
+        child["ao"] = 0.into();
+        child["ks"]["p"] = serde_json::json!({"k":[64,32]});
+        child["ks"]["r"]["k"] = 90.into();
+        assert!(render(&root.to_string()).unwrap() == rotated);
     }
 
     fn nested() -> Value {

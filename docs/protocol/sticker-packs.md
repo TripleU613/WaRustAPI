@@ -938,3 +938,11 @@ At 0344 the helper chooses [Ak7.compare variant 28](apk/2.26.43.72-sticker-datab
 **Inferred mapping.** Rust accepts both boolean true and numeric one on split position properties. Each axis resolves its own active keyframe at the selected composition frame. Combined point tracks can use different horizontal and vertical easing controls on an interval without spatial handles. The current interval determines which calculation applies. Scale retains a shared fraction.
 
 **Observed offline.** Tracks spanning frames 3–11 and 5–15 yielded (64,32) at frame seven. A combined point following a curved interval used fractions 0.125 and 0.875 at the same frame. Both thumbnails matched the fixed-position PNG. Split star and repeater positions also matched their fixed references. Callback overrides and Android pixel equality remain unverified.
+
+### Automatic layer orientation
+
+**Confirmed in Android 2.26.43.72.** [PWA keys](apk/2.26.43.72-sticker-was-timing/timingPWAclinit.txt) put ao at index 23. [PWA.A00](apk/2.26.43.72-sticker-was-timing/timingPWAA00.txt) sets v0 to one at 00a8. Case 23 reads an integer and calls [2L9.A1O](apk/2.26.43.72-sticker-was-heading/heading2L9A1O.txt) for equality at 0846..0856. A match sets Q5u.A00 at 0972..098a. [PS3 construction](apk/2.26.43.72-sticker-was-heading/headingPS3init.txt) copies this flag into A0E. [PS3.A00](apk/2.26.43.72-sticker-was-heading/headingPS3A00.txt) at 0048..00ac saves the current point, samples ahead, restores progress and uses atan2 of the coordinate changes in degrees. The ordinary authored rotation branch at 0254 is skipped.
+
+**Inferred mapping.** Read opcode 0xc6 with constant 0x38d1b717 as addition of 0.0001 to normalized progress. Rust samples a copy of the position track at that increment using the composition span. The selected local frame determines the heading before skew and nested clipping. Stationary points give zero degrees.
+
+**Observed offline.** Vertical movement with ao equal to one now matches a fixed 90 degree reference. Zero and two retain authored rotation. A child at a corner follows its outgoing segment after a start offset. Tests also exercise the top and endpoints of an arch and split tracks. Native progress clamping, mutable point reuse on split tracks and subpixel orientation remain unverified.
