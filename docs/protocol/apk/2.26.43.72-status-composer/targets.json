@@ -1,0 +1,158 @@
+{
+  "composer0RNA0L": {
+    "class": "LX/0RN;",
+    "file": "composer0RNA0L.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0L",
+    "method_shorty": "VLL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/voice_segments/composer.rs"
+    ]
+  },
+  "composer0RNA0M": {
+    "class": "LX/0RN;",
+    "file": "composer0RNA0M.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0M",
+    "method_shorty": "VLL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/voice_segments/composer.rs"
+    ]
+  },
+  "composer1AOA03": {
+    "class": "LX/1AO;",
+    "file": "composer1AOA03.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A03",
+    "method_shorty": "IFII",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/voice_segments/composer.rs"
+    ]
+  },
+  "composer8zAinit": {
+    "class": "LX/8zA;",
+    "file": "composer8zAinit.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "<init>",
+    "method_shorty": "VL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/voice_segments/composer.rs"
+    ]
+  },
+  "composer8zAsetBackgroundTint": {
+    "class": "LX/8zA;",
+    "file": "composer8zAsetBackgroundTint.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "setBackgroundTint",
+    "method_shorty": "VI",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/voice_segments/composer.rs"
+    ]
+  },
+  "composer8zAsetupPreviewProgressIndicatorSizes": {
+    "class": "LX/8zA;",
+    "file": "composer8zAsetupPreviewProgressIndicatorSizes.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "setupPreviewProgressIndicatorSizes",
+    "method_shorty": "VZ",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/voice_segments/composer.rs"
+    ]
+  },
+  "composerAvatarA00": {
+    "class": "Lcom/whatsapp/status/composer/infra/VoiceStatusProfileAvatarView;",
+    "file": "composerAvatarA00.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A00",
+    "method_shorty": "VL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/voice_segments/composer.rs"
+    ]
+  },
+  "composerAvatargetProfileAvatarImageView": {
+    "class": "Lcom/whatsapp/status/composer/infra/VoiceStatusProfileAvatarView;",
+    "file": "composerAvatargetProfileAvatarImageView.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "getProfileAvatarImageView",
+    "method_shorty": "L",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/voice_segments/composer.rs"
+    ]
+  },
+  "composerAvatarsetMicrophoneStrokeColor": {
+    "class": "Lcom/whatsapp/status/composer/infra/VoiceStatusProfileAvatarView;",
+    "file": "composerAvatarsetMicrophoneStrokeColor.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "setMicrophoneStrokeColor",
+    "method_shorty": "VI",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/voice_segments/composer.rs"
+    ]
+  },
+  "composerVoiceA07": {
+    "class": "Lcom/whatsapp/status/composer/VoiceStatusComposerFragment;",
+    "file": "composerVoiceA07.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A07",
+    "method_shorty": "V",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/voice_segments/composer.rs"
+    ]
+  },
+  "composerVoiceA0D": {
+    "class": "Lcom/whatsapp/status/composer/VoiceStatusComposerFragment;",
+    "file": "composerVoiceA0D.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0D",
+    "method_shorty": "VL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/voice_segments/composer.rs"
+    ]
+  },
+  "composerVoiceonConfigurationChanged": {
+    "class": "Lcom/whatsapp/status/composer/VoiceStatusComposerFragment;",
+    "file": "composerVoiceonConfigurationChanged.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "onConfigurationChanged",
+    "method_shorty": "VL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/voice_segments/composer.rs"
+    ]
+  }
+}

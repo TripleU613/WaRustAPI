@@ -686,3 +686,39 @@ worker and handler branches and duplicate callbacks. Ignoring repeated
 requests while a dialog is pending is a Rust guard. **Unknown** on device
 are UI transitions, worker timing and actual deletion. Host operations
 are local and no file paths are recorded.
+
+## Voice recorder layout
+
+**Confirmed** in [Android 2.26.43.72](apk/2.26.43.72-status-composer/).
+VoiceStatusComposerFragment.A0D replaces the voice view under 0x7f0b3d76
+when present, assigns ID 0x7f0b4261 and centers a match-parent child
+(rule 13). Both missing-container jumps reach A07, then tint updates.
+A07 preserves top and bottom while writing both physical and relative
+horizontal margins. onConfigurationChanged calls A07 without rebuilding.
+1AO.A03 truncates the four float channels after blending the selected
+color 20% toward opaque black. 8zA.setBackgroundTint also invokes
+VoiceStatusProfileAvatarView.setMicrophoneStrokeColor, which mutates
+drawable 0x7f0809fe before applying the same background tint.
+
+**Observed offline** with Android SDK build-tools 35.0.0. Reproduce with
+`aapt2 dump resources "$apk"` and `aapt2 dump xmltree "$apk" --file res/kjg.xml`
+(repeat for kjf.xml and f68.xml). The APK SHA-256 is in the linked manifest.
+
+| Resource | Value | Use |
+| --- | --- | --- |
+| 0x7f070fc6, fc7 | 68 dp, 36 dp (land 140 dp) | Height and side margins |
+| 0x7f070fc8, 0x7f080ef9 | 10 dp, f68.xml with 12 dp corners | 8zA constructor padding and background |
+| 0x7f0e1730 | kjf.xml, fca 48 dp and fc9 38 dp | Profile square and bottom microphone left inset |
+| 0x7f0e1731 | kjg.xml, fcb/fcc 9 dp, f1f 8 dp | Horizontal and vertical waveform padding |
+| 0x7f070fcd through fd0 | 6, 9, 1, 1.5 dp | Normal and tracking bubble radii then outlines |
+| 0x7f070fd1, fd2 | 4.299988 and 2.5 dp | Spacing and stroke |
+
+**Inferred** from kjg.xml attribute order and the [VoiceVisualizer constructor](apk/2.26.43.72-stored-voice/storedVoiceVisualizerinitVLLI.txt).
+The first radius, spacing and stroke use pixel offsets. The outline and
+both later indicator dimensions use pixel sizes. The seek overlay uses
+un-padded touch bounds, maximum 1000 and a hidden track. Recorder::preview
+uses the measured waveform bounds supplied by the host. Tests cover
+fractional density, replacement, reuse, rotation and a stored playback frame.
+
+**Unknown** on device are the final constraint measurements, theme-specific
+drawables and pixel appearance. No avatar or microphone media is embedded.

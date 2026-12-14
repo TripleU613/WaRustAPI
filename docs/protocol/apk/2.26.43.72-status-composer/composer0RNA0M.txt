@@ -1,0 +1,11 @@
+# APK-derived structural disassembly: LX/0RN;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A0M(VLL) flags=0x9 registers=2
+  # full signature: LX/0RN;->A0M(Landroid/content/res/ColorStateList;Landroid/view/View;)V
+  0000..0006 op=6e invoke-virtual {v1, v0}, Landroid/view/View;->setBackgroundTintList(Landroid/content/res/ColorStateList;)V
+  0006..0008 op=0e return-void
+  # exception table: 0 try range(s)
+.end method

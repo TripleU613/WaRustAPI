@@ -1,0 +1,22 @@
+# APK-derived structural disassembly: Lcom/whatsapp/status/composer/infra/VoiceStatusProfileAvatarView;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A00(VL) flags=0x12 registers=3
+  # full signature: Lcom/whatsapp/status/composer/infra/VoiceStatusProfileAvatarView;->A00(Landroid/content/Context;)V
+  0000..0006 op=14 const v0, #0x7f0e1730
+  0006..000c op=71 invoke-static {v2, v0, v1}, Landroid/view/View;->inflate(Landroid/content/Context;ILandroid/view/ViewGroup;)Landroid/view/View;
+  000c..0012 op=14 const v0, #0x7f0b2e78
+  0012..0018 op=71 invoke-static {v1, v0}, LX/2L7;->A02(Landroid/view/View;I)Landroid/view/View;
+  0018..001a op=0c move-result-object v0
+  001a..001e op=1f check-cast v0, Lcom/whatsapp/ui/coreui/base/WaImageView;
+  001e..0022 op=5b iput-object v0, v1, Lcom/whatsapp/status/composer/infra/VoiceStatusProfileAvatarView;->A01:Lcom/whatsapp/ui/coreui/base/WaImageView;
+  0022..0028 op=14 const v0, #0x7f0b24e9
+  0028..002e op=71 invoke-static {v1, v0}, LX/2L7;->A02(Landroid/view/View;I)Landroid/view/View;
+  002e..0030 op=0c move-result-object v0
+  0030..0034 op=1f check-cast v0, Lcom/whatsapp/ui/coreui/base/WaImageView;
+  0034..0038 op=5b iput-object v0, v1, Lcom/whatsapp/status/composer/infra/VoiceStatusProfileAvatarView;->A00:Lcom/whatsapp/ui/coreui/base/WaImageView;
+  0038..003a op=0e return-void
+  # exception table: 0 try range(s)
+.end method

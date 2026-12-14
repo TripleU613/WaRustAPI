@@ -1,0 +1,66 @@
+{
+  "composer0RNA0L.txt": {
+    "bytes": 615,
+    "sha256": "cba63e08c44c5be4677ef2405ea4f12d9f7a981dc1655cdcd6122be0518f7f17"
+  },
+  "composer0RNA0M.txt": {
+    "bytes": 627,
+    "sha256": "31c6dd16499c50f33129dc164e4a015f056d0be03a29ac5278642db668daf4d8"
+  },
+  "composer1AOA03.txt": {
+    "bytes": 2434,
+    "sha256": "060ebc84a31387ca83395646e4b8d0ed0b1cd196f868854689e07e79762bca5f"
+  },
+  "composer8zAinit.txt": {
+    "bytes": 9897,
+    "sha256": "4374aedff76ce6a2a7807b2db2dec7c88e65ad7556d4f7f8c18b6c29df0cc8bf"
+  },
+  "composer8zAsetBackgroundTint.txt": {
+    "bytes": 1012,
+    "sha256": "14cdbbae93abe3b1d0c90a313738c90eb899e96cb4f55a6ddcae6bd237da456c"
+  },
+  "composer8zAsetupPreviewProgressIndicatorSizes.txt": {
+    "bytes": 2000,
+    "sha256": "d327f3ed486dff5cd0389b8190e72926bf8f364ae043e16088a3951faab49877"
+  },
+  "composerAvatarA00.txt": {
+    "bytes": 1589,
+    "sha256": "2ad8b97bcfdb6a5cf2de1b2cdd9268f780691e0e4f035adbbc932c16e780afe5"
+  },
+  "composerAvatargetProfileAvatarImageView.txt": {
+    "bytes": 1035,
+    "sha256": "0fb51827300e00aff8a6b5d9cb68e01a31bb916527c7268d628eb3af3fdef24a"
+  },
+  "composerAvatarsetMicrophoneStrokeColor.txt": {
+    "bytes": 2344,
+    "sha256": "4bdb91d57ac27a862cdfc77079299e540cac464efd9d75f0eb2ee01515f30cc9"
+  },
+  "composerVoiceA07.txt": {
+    "bytes": 2343,
+    "sha256": "2bc094bea8942cc1bda07650abafcc42591b98eb19cc914265b60227e38498cd"
+  },
+  "composerVoiceA0D.txt": {
+    "bytes": 5954,
+    "sha256": "150a0dd56b8f3de18694d612328de05c496599304d4f08a0a1555db8ec9f7b56"
+  },
+  "composerVoiceonConfigurationChanged.txt": {
+    "bytes": 977,
+    "sha256": "3b0deef17504b1667f973069ab841d73fe00d743208fed13ff9f60a1146b206a"
+  },
+  "inventory.json": {
+    "bytes": 2741,
+    "sha256": "362fcbfe5a062331bf8c4ee4c0eb6b616ee57b7a34d020c1a8b631aa9740a13a"
+  },
+  "manifest.json": {
+    "bytes": 1000,
+    "sha256": "af9eafff8b7060c2d4513d4adb98ec0d35c98c8b86dcf2b4ab47a31ae8fd25ef"
+  },
+  "targets.json": {
+    "bytes": 5020,
+    "sha256": "b065729f59b4b5114681eb15ec19dbad9f4502abca2b948f0048442088ea5433"
+  },
+  "tokens.json": {
+    "bytes": 23020,
+    "sha256": "eb23b56ce46354e68e6c09f38d69e568e8c3a7c012bc02450e15454531cb002a"
+  }
+}

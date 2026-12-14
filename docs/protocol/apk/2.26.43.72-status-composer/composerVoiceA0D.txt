@@ -1,0 +1,86 @@
+# APK-derived structural disassembly: Lcom/whatsapp/status/composer/VoiceStatusComposerFragment;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A0D(VL) flags=0x19 registers=6
+  # full signature: Lcom/whatsapp/status/composer/VoiceStatusComposerFragment;->A0D(Lcom/whatsapp/status/composer/VoiceStatusComposerFragment;)V
+  0000..0004 op=54 iget-object v1, v5, Landroidx/fragment/app/Fragment;->A0B:Landroid/view/View;
+  0004..0006 op=12 const/4 v3, #0x0
+  0006..000a op=38 if-eqz v1, +0x80
+  000a..0010 op=14 const v0, #0x7f0b3d76
+  0010..0016 op=71 invoke-static {v1, v0}, LX/2L6;->A03(Landroid/view/View;I)Landroid/view/ViewGroup;
+  0016..0018 op=0c move-result-object v1
+  0018..001c op=38 if-eqz v1, +0x77
+  001c..0020 op=54 iget-object v0, v5, Lcom/whatsapp/status/composer/VoiceStatusComposerFragment;->A04:LX/8zA;
+  0020..0024 op=38 if-eqz v0, +0x5
+  0024..002a op=6e invoke-virtual {v1, v0}, Landroid/view/ViewGroup;->removeView(Landroid/view/View;)V
+  002a..0030 op=6e invoke-virtual {v5}, Landroidx/fragment/app/Fragment;->A19()Landroid/content/Context;
+  0030..0032 op=0c move-result-object v0
+  0032..0036 op=22 new-instance v4, LX/8zA;
+  0036..003c op=70 invoke-direct {v4, v0}, LX/8zA;-><init>(Landroid/content/Context;)V
+  003c..0042 op=14 const v0, #0x7f0b4261
+  0042..0048 op=6e invoke-virtual {v4, v0}, Landroid/view/View;->setId(I)V
+  0048..004c op=5b iput-object v4, v5, Lcom/whatsapp/status/composer/VoiceStatusComposerFragment;->A04:LX/8zA;
+  004c..0052 op=6e invoke-virtual {v1, v4}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
+  0052..0058 op=71 invoke-static {v5}, LX/2LC;->A0D(Landroidx/fragment/app/Fragment;)Landroid/content/res/Resources;
+  0058..005a op=0c move-result-object v1
+  005a..0060 op=14 const v0, #0x7f070fc6
+  0060..0066 op=6e invoke-virtual {v1, v0}, Landroid/content/res/Resources;->getDimensionPixelSize(I)I
+  0066..0068 op=0a move-result v2
+  0068..006a op=12 const/4 v1, #0xff (-1)
+  006a..006e op=22 new-instance v0, Landroid/widget/RelativeLayout$LayoutParams;
+  006e..0074 op=70 invoke-direct {v0, v1, v2}, Landroid/widget/RelativeLayout$LayoutParams;-><init>(II)V
+  0074..007a op=6e invoke-virtual {v4, v0}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
+  007a..0080 op=6e invoke-virtual {v4}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
+  0080..0082 op=0c move-result-object v2
+  0082..0086 op=1a const-string v0, "null cannot be cast to non-null type android.widget.RelativeLayout.LayoutParams"
+  0086..008c op=71 invoke-static {v2, v0}, LX/00l;->A0C(Ljava/lang/Object;Ljava/lang/String;)V
+  008c..0090 op=1f check-cast v2, Landroid/widget/RelativeLayout$LayoutParams;
+  0090..0094 op=13 const/16 v0, #0xd
+  0094..009a op=6e invoke-virtual {v2, v0, v1}, Landroid/widget/RelativeLayout$LayoutParams;->addRule(II)V
+  009a..00a0 op=71 invoke-static {v5}, LX/2LC;->A0D(Landroidx/fragment/app/Fragment;)Landroid/content/res/Resources;
+  00a0..00a2 op=0c move-result-object v1
+  00a2..00a8 op=14 const v0, #0x7f070fc7
+  00a8..00ae op=6e invoke-virtual {v1, v0}, Landroid/content/res/Resources;->getDimensionPixelSize(I)I
+  00ae..00b0 op=0a move-result v0
+  00b0..00b6 op=6e invoke-virtual {v2, v0}, Landroid/view/ViewGroup$MarginLayoutParams;->setMarginStart(I)V
+  00b6..00bc op=6e invoke-virtual {v2}, Landroid/view/ViewGroup$MarginLayoutParams;->getMarginStart()I
+  00bc..00be op=0a move-result v0
+  00be..00c4 op=6e invoke-virtual {v2, v0}, Landroid/view/ViewGroup$MarginLayoutParams;->setMarginEnd(I)V
+  00c4..00c8 op=54 iget-object v0, v5, Lcom/whatsapp/status/composer/VoiceStatusComposerFragment;->A05:LX/AeJ;
+  00c8..00cc op=38 if-eqz v0, +0x4
+  00cc..00d0 op=5b iput-object v3, v0, LX/AeJ;->A04:Lcom/whatsapp/status/composer/VoiceStatusComposerFragment;
+  00d0..00d4 op=54 iget-object v0, v5, Lcom/whatsapp/status/composer/VoiceStatusComposerFragment;->A0g:LX/95a;
+  00d4..00da op=71 invoke-static {v5}, LX/8t5;->A0i(Landroidx/fragment/app/Fragment;)LX/0Ij;
+  00da..00dc op=0c move-result-object v1
+  00dc..00e2 op=71 invoke-static {v0}, LX/00T;->A07(LX/06h;)V
+  00e2..00e6 op=22 new-instance v0, LX/AeJ;
+  00e6..00ec op=70 invoke-direct {v0, v4, v1}, LX/AeJ;-><init>(LX/8zA;LX/0If;)V
+  00ec..00ee op=28 goto +0x6
+  00ee..00f0 op=0d move-exception v0
+  00f0..00f6 op=71 invoke-static {}, LX/00T;->A06()V
+  00f6..00f8 op=27 throw v0
+  00f8..00fe op=71 invoke-static {}, LX/00T;->A06()V
+  00fe..0102 op=5b iput-object v5, v0, LX/AeJ;->A04:Lcom/whatsapp/status/composer/VoiceStatusComposerFragment;
+  0102..0106 op=5b iput-object v0, v5, Lcom/whatsapp/status/composer/VoiceStatusComposerFragment;->A05:LX/AeJ;
+  0106..010c op=70 invoke-direct {v5}, Lcom/whatsapp/status/composer/VoiceStatusComposerFragment;->A07()V
+  010c..0110 op=54 iget-object v0, v5, Lcom/whatsapp/status/composer/VoiceStatusComposerFragment;->A01:LX/8zm;
+  0110..0114 op=39 if-nez v0, +0x8
+  0114..0118 op=1a const-string v0, "textStatusComposerViewModel"
+  0118..011e op=71 invoke-static {v0}, LX/00l;->A0H(Ljava/lang/String;)V
+  011e..0120 op=27 throw v3
+  0120..0124 op=54 iget-object v0, v0, LX/8zm;->A0G:LX/0J5;
+  0124..012a op=71 invoke-static {v0}, LX/8t4;->A06(LX/0J5;)I
+  012a..012c op=0a move-result v3
+  012c..0130 op=54 iget-object v2, v5, Lcom/whatsapp/status/composer/VoiceStatusComposerFragment;->A04:LX/8zA;
+  0130..0134 op=38 if-eqz v2, +0xe
+  0134..0138 op=15 const/high16 v1, #0xff000000
+  0138..013e op=14 const v0, #0x3e4ccccd
+  013e..0144 op=71 invoke-static {v0, v3, v1}, LX/1AO;->A03(FII)I
+  0144..0146 op=0a move-result v0
+  0146..014c op=6e invoke-virtual {v2, v0}, LX/8zA;->setBackgroundTint(I)V
+  014c..014e op=0e return-void
+  # exception table: 1 try range(s)
+  # catch <all> code_units 0071..0077 -> 0077
+.end method
