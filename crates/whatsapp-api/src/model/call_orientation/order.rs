@@ -54,8 +54,7 @@ pub struct Lists {
 }
 
 impl Input {
-    /// Apply A0I with preservation enabled, then the focused or overflow branch.
-    pub fn project(mut self) -> Result<Lists, &'static str> {
+    pub(super) fn rank(&mut self, preserve: bool) -> Result<(), &'static str> {
         let tiles = &mut self.tiles;
         if !self.previous.is_empty() {
             if tiles.iter().skip(1).any(|t| t.score == i32::MAX) {
@@ -72,7 +71,11 @@ impl Input {
             }
             // Few.compare selector 7 and DBb.A01 use descending pair.second then ascending JID.
             tiles.sort_by_key(|tile| (std::cmp::Reverse(tile.rank), tile.key));
-            let limit = 4.min(tiles.len()).min(self.previous.len());
+            let limit = if preserve {
+                4.min(tiles.len()).min(self.previous.len())
+            } else {
+                0
+            };
             for slot in 1..limit {
                 let Some(old) = &self.previous[slot] else {
                     continue;
@@ -91,6 +94,12 @@ impl Input {
                 tiles[found].rank = old.rank;
             }
         }
+        Ok(())
+    }
+    /// Apply A0I with preservation enabled, then the focused or overflow branch.
+    pub fn project(mut self) -> Result<Lists, &'static str> {
+        self.rank(true)?;
+        let tiles = &mut self.tiles;
         let mut primary = Vec::new();
         let mut deferred = false;
         let mut secondary = false;

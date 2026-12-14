@@ -18,6 +18,8 @@ pub mod pip;
 pub mod publish;
 /// Call grid participant filtering.
 pub mod roster;
+/// Screen sharing tile lists.
+pub mod share;
 /// Call tile updates after bitmap work.
 pub mod tiles;
 

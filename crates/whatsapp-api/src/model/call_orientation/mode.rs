@@ -20,6 +20,8 @@ pub struct Trace {
 pub enum Event {
     /// DmR.A0D ordering branch at 0138.
     Order(super::order::Input),
+    /// Screen share ordering branch.
+    Share(super::share::Input),
     /// Direct A1t invocation.
     Grid(grid::Grid),
     /// User leaves the activity.
@@ -80,6 +82,8 @@ pub struct Effects {
 pub enum Outcome {
     /// Ordered candidate lists before A0G.
     Order(super::order::Lists),
+    /// Screen share publication.
+    Share(super::share::Output),
     /// Direct layout result.
     Grid(grid::Placement),
     /// Request result.
@@ -115,6 +119,7 @@ impl Trace {
             .map(|event| {
                 let outcome = match event {
                     Event::Order(input) => Outcome::Order(input.project()?),
+                    Event::Share(input) => Outcome::Share(input.project()?),
                     Event::Grid(g) => Outcome::Grid(g.apply(active, &mut previous)),
                     Event::Leave(mut leave) => {
                         leave.mode = mode;

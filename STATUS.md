@@ -1,5 +1,7 @@
 **Animated WAS timing (2026-12-14, offline).** [Scalar keyframes](docs/protocol/sticker-packs.md#animated-time-remapping) support holds, linear segments, cubic easing and incoming control correction on backwards paths. Expressions and unsupported curves retain the host fallback.
 
+**Screen sharing (offline).** [Call lists](docs/protocol/call-log.md#screen-sharing-lists) project local and remote screen placement and pause state. Rendering unverified.
+
 **Localized Wave tiles (offline).** [Wave preview](docs/protocol/call-log.md#localized-wave-tiles) resolves the call grid button from APK language packs. Rendering unverified.
 
 **Call tile publication (offline).** [Published lists](docs/protocol/call-log.md#publishing-call-tiles) resolve the unsplit branch, Wave button and secondary flags. Hardware unverified.

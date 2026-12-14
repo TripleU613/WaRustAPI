@@ -2705,3 +2705,24 @@ Each input is an order object, with the same ranking and publication rules
 as above. Hidden items yield null. The reader prefers the selected string
 pack and falls back to compiled resources. **Unknown** on hardware.
 This previews text without executing the button action.
+
+## Screen sharing lists
+
+**Confirmed** in [Android 2.26.43.72](apk/2.26.43.72-call-share/).
+DmR.A0D uses A00 to extract A0K. Missing matches or exclusive self
+continue through ordinary routing. Exclusive remote keeps the screen
+and the first Eob.A0a companion. Otherwise local sharing inserts the
+participant at zero. Remote sharing restores the original index and
+calls A0H to promote self. A0I at 0572 sorts without previous-slot
+restoration, then A0F promotes the first marked key. With A0X, offsets
+05c6 and 05d2 both reach the sharer comparison at 0628. Moving a remote
+from before self decrements the self index at 05fc before insertion.
+A0X also maps decode start and pause predicates through Ez9.A0y/A0z
+to Eob.A0x/A0y on the primary remote screen.
+
+Use the orientation command with
+`{"mode":2,"active":false,"transitions":[{"share":{"sharer":2,"adjacent":true,"order":{"local":1,"tiles":[{"key":2,"score":1,"rank":1},{"key":1,"score":1,"rank":1}]}}}]}`.
+Primary contains key 2 and secondary contains 1 then 2. Supply unique
+keys and the local participant when available. **Unknown** on hardware.
+Ordinary fallback assumes the existing 0138 ordering branch. Other tile
+styling, video port operations and rendering are outside this projection.
