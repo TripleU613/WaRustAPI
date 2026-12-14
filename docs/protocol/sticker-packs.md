@@ -758,3 +758,13 @@ An ASCII space selects the provider path. [A3b.A00](apk/2.26.43.72-sticker-unins
 **Inferred mapping.** ProviderInstallation::fetch accepts a host ProviderResolver with package lookup, cursor query, stream open and tray review. It processes the requested pair in cursor order. A bounded read stops one byte beyond each asset limit, including when the stream yields short reads. The importer releases the source stream before staging the next row. The caller receives a complete installation or an error before opening a write transaction. The separate install method applies the encrypted cache policy.
 
 **Unknown.** Package discovery on a real Android device, provider-specific numeric conversions and OS-specific availability failures remain unverified. Tests supply local package facts, cursors and streams.
+
+### Provider cache refresh
+
+**Confirmed in Android 2.26.43.72.** [A8w.A04](apk/2.26.43.72-sticker-provider-refresh/previewA8wA04.txt) returns AB7.A01 directly for an absent whitelist entry. For an installed pack it probes AB7.A02, catching Exception only around that probe. A fresh avoid-cache flag without override 0x3319 also selects direct retrieval. Missing probe data or equal stored A03 and incoming A04 values clear the refresh flag at 0224. [ADu.A06](apk/2.26.43.72-sticker-provider-refresh/previewADuA06.txt) reads under a monitor and [ADu.A02](apk/2.26.43.72-sticker-provider-refresh/previewADuA02.txt) returns an empty list on a digest mismatch.
+
+An empty list or a changed version triggers AB7.A01 and ADu.A07. A changed version also updates the tray via [A8w.A00](apk/2.26.43.72-sticker-provider-refresh/previewA8wA00.txt) and the stored header via A8k.A04. A8w.A04 looks up existing emoji mappings by hash. The changed branch schedules [Ajp.run variant 28](apk/2.26.43.72-sticker-provider-refresh/previewAjprun.txt), which delegates to 8tD.A0L.
+
+**Inferred mapping.** ProviderPackId::refresh returns Transient for direct retrieval without installing. Cached and Offline require nonempty verified files. Repaired replaces only the files. Updated also replaces the header and encrypted tray. The existing hash mapping lookup stays independent. ProviderInstallation saves the validated tray with its files, while older installations may have no tray. Rust compares the pack, ordered digests and tray before committing, and reports Stale on conflicting changes. All host calls happen outside the store transaction. Storage read failures propagate.
+
+**Unknown.** Native filesystem migration, observer notifications, exact tray read timing and device refresh behavior remain unverified.

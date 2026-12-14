@@ -58,6 +58,7 @@ pub struct ProviderInstallation {
     id: ProviderPackId,
     pack: ProviderPack,
     files: Vec<ProviderFile>,
+    tray: Vec<u8>,
 }
 macro_rules! redacted {
     ($t:ty) => {
@@ -98,17 +99,18 @@ impl ProviderInstallation {
                 "provider count outside configured range",
             ));
         }
-        let mut staged = Self::empty(id, pack);
+        let mut staged = Self::empty(id, pack, tray.to_vec());
         for source in sources {
             staged.append(metadata, *source)?;
         }
         Ok(staged)
     }
-    pub(super) fn empty(id: &ProviderPackId, pack: ProviderPack) -> Self {
+    pub(super) fn empty(id: &ProviderPackId, pack: ProviderPack, tray: Vec<u8>) -> Self {
         Self {
             id: id.clone(),
             pack,
             files: Vec::new(),
+            tray,
         }
     }
     pub(super) fn append(
@@ -169,6 +171,14 @@ impl ProviderInstallation {
         });
         Ok(())
     }
+    /// Validated header from the completed provider read.
+    pub fn pack(&self) -> &ProviderPack {
+        &self.pack
+    }
+    /// Validated icon from the metadata query.
+    pub fn tray(&self) -> &[u8] {
+        &self.tray
+    }
     /// Inspect one private local file in cursor order.
     pub fn file(&self, index: usize) -> Option<&ProviderFile> {
         self.files.get(index)
@@ -187,7 +197,8 @@ impl ProviderInstallation {
             })
             .collect::<Vec<_>>();
         self.id
-            .install(tx, &self.pack, &stickers, override_avoid_cache)
+            .install(tx, &self.pack, &stickers, override_avoid_cache)?;
+        self.id.save_tray(tx, &self.tray)
     }
 }
 

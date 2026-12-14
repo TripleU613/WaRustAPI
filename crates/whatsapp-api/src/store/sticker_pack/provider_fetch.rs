@@ -33,6 +33,7 @@ pub struct ProviderPackage {
 }
 
 /// Text cells in the actual returned column order. None represents SQL NULL.
+#[derive(Clone)]
 pub struct ProviderCursor {
     /// Cursor column names.
     pub columns: Vec<String>,
@@ -156,6 +157,61 @@ fn asset(host: &mut dyn ProviderResolver, base: &str, name: &str, limit: u64) ->
     Ok(bytes)
 }
 
+struct Header {
+    root: String,
+    key: String,
+    base: String,
+    version: String,
+    header: ProviderCursor,
+    pack: super::ProviderPack,
+    tray: Vec<u8>,
+}
+fn probe(host: &mut dyn ProviderResolver, id: &ProviderPackId) -> Result<Header> {
+    if !label(&id.authority) || !label(&id.identifier) || id.identifier.encode_utf16().count() > 128
+    {
+        return Err(invalid("invalid provider identity"));
+    }
+    // AB7.A02 005c..00ac resolves with GET_META_DATA and compares
+    // ProviderInfo.readPermission before querying either cursor.
+    let app = host
+        .resolve(&id.authority, 0x80)?
+        .ok_or_else(|| invalid("provider unavailable"))?;
+    if app.read_permission.as_deref() != Some("com.whatsapp.sticker.READ") {
+        return Err(invalid("wrong provider read permission"));
+    }
+    let version = app
+        .version_name
+        .as_deref()
+        .filter(|s| !s.is_empty())
+        .ok_or_else(|| invalid("missing provider version"))?;
+    let root = format!("content://{}", segment(&id.authority));
+    let key = segment(&id.identifier);
+    let base = format!("{root}/stickers_asset/{key}");
+    let header = host
+        .query(&format!("{root}/metadata/{key}"), &METADATA)?
+        .ok_or_else(|| invalid("provider metadata unavailable"))?;
+    let metadata = header.metadata(version)?;
+    let pack = metadata.resolve(id)?;
+    // AB7.A03 requests 0xc801 bytes. AB7.A01 uses the first byte
+    // past the integer KiB ceiling to detect oversized source files.
+    let tray = asset(host, &base, metadata.icon, 51200)?;
+    ProviderTray::decode(&tray, host.review(&tray)?)?;
+    Ok(Header {
+        root,
+        key,
+        base,
+        version: version.to_owned(),
+        header,
+        pack,
+        tray,
+    })
+}
+pub(super) fn inspect(
+    host: &mut dyn ProviderResolver,
+    id: &ProviderPackId,
+) -> Result<super::ProviderPack> {
+    Ok(probe(host, id)?.pack)
+}
 impl ProviderInstallation {
     /// Resolve a requested pair, validate the tray and fetch stickers in
     /// cursor order. No pack is returned on any failed row or stream.
@@ -164,37 +220,16 @@ impl ProviderInstallation {
         id: &ProviderPackId,
         counts: RangeInclusive<usize>,
     ) -> Result<Self> {
-        if !label(&id.authority)
-            || !label(&id.identifier)
-            || id.identifier.encode_utf16().count() > 128
-        {
-            return Err(invalid("invalid provider identity"));
-        }
-        // AB7.A02 005c..00ac resolves with GET_META_DATA and compares
-        // ProviderInfo.readPermission before querying either cursor.
-        let app = host
-            .resolve(&id.authority, 0x80)?
-            .ok_or_else(|| invalid("provider unavailable"))?;
-        if app.read_permission.as_deref() != Some("com.whatsapp.sticker.READ") {
-            return Err(invalid("wrong provider read permission"));
-        }
-        let version = app
-            .version_name
-            .as_deref()
-            .filter(|s| !s.is_empty())
-            .ok_or_else(|| invalid("missing provider version"))?;
-        let root = format!("content://{}", segment(&id.authority));
-        let key = segment(&id.identifier);
-        let base = format!("{root}/stickers_asset/{key}");
-        let header = host
-            .query(&format!("{root}/metadata/{key}"), &METADATA)?
-            .ok_or_else(|| invalid("provider metadata unavailable"))?;
-        let metadata = header.metadata(version)?;
-        let pack = metadata.resolve(id)?;
-        // AB7.A03 requests 0xc801 bytes. AB7.A01 uses the first byte
-        // past the integer KiB ceiling to detect oversized source files.
-        let tray = asset(host, &base, metadata.icon, 51200)?;
-        ProviderTray::decode(&tray, host.review(&tray)?)?;
+        let Header {
+            root,
+            key,
+            base,
+            version,
+            header,
+            pack,
+            tray,
+        } = probe(host, id)?;
+        let metadata = header.metadata(&version)?;
         let rows = host
             .query(&format!("{root}/stickers/{key}"), &STICKERS)?
             .ok_or_else(|| invalid("provider stickers unavailable"))?;
@@ -203,7 +238,7 @@ impl ProviderInstallation {
         }
         let animated = pack.animated;
         let limit = if animated { 513023 } else { 103423 };
-        let mut staged = Self::empty(id, pack);
+        let mut staged = Self::empty(id, pack, tray);
         for i in 0..rows.rows.len() {
             let file_name = rows
                 .required(i, STICKERS[0])?
@@ -262,6 +297,8 @@ mod tests {
         }
     }
     struct Fixture {
+        remove_during_query: Option<std::sync::Arc<ProtocolStore>>,
+        versions: Vec<String>,
         permit: bool,
         header: Option<ProviderCursor>,
         rows: Option<ProviderCursor>,
@@ -282,6 +319,8 @@ mod tests {
             rows.rows.push(vec![None, None, Some("next.webp".into())]);
             Self {
                 permit: true,
+                versions: Vec::new(),
+                remove_during_query: None,
                 header: Some(cursor(
                     &METADATA[..4],
                     &["my pack", "Private label", "Author", "tray.png"],
@@ -299,17 +338,20 @@ mod tests {
             self.calls.push(authority.into());
             Ok(Some(ProviderPackage {
                 read_permission: self.permit.then(|| "com.whatsapp.sticker.READ".into()),
-                version_name: Some("1".into()),
+                version_name: Some(self.versions.pop().unwrap_or_else(|| "1".into())),
             }))
         }
         fn query(&mut self, uri: &str, projection: &[&str]) -> Result<Option<ProviderCursor>> {
             self.calls.push(uri.into());
             if uri.contains("/metadata/") {
                 assert_eq!(projection, METADATA);
-                Ok(self.header.take())
+                Ok(self.header.clone())
             } else {
                 assert_eq!(projection, STICKERS);
-                Ok(self.rows.take())
+                if let Some(store) = self.remove_during_query.take() {
+                    store.write(|tx| id().uninstall(tx))?;
+                }
+                Ok(self.rows.clone())
             }
         }
         fn open(&mut self, uri: &str) -> Result<Box<dyn Read + '_>> {
@@ -427,5 +469,144 @@ mod tests {
         c.columns.pop();
         assert!(c.metadata("1").is_err());
         assert_eq!(segment("a ב,'"), "a%20%D7%91%2C'");
+    }
+
+    fn local(dir: &tempfile::TempDir, create: bool) -> ProtocolStore {
+        ProtocolStore::open(OpenOptions {
+            path: dir.path().join("refresh.redb"),
+            account_id: AccountId::new("fixture").unwrap(),
+            key_source: std::sync::Arc::new(StaticKeySource::new(MasterKey::from_bytes([63; 32]))),
+            create,
+        })
+        .unwrap()
+    }
+    #[test]
+    fn version_probe_hit_fallback_and_replacement() {
+        use super::super::ProviderRefresh::*;
+        let dir = tempfile::tempdir().unwrap();
+        let store = local(&dir, true);
+        let mut host = Fixture::new();
+        let Transient(plan) = id().refresh(&store, &mut host, 1..=5, false).unwrap() else {
+            panic!("unexpected write")
+        };
+        assert!(store.read(|tx| id().lookup(tx)).unwrap().is_none());
+        store.write(|tx| plan.install(tx, false)).unwrap();
+        let old = store.read(|tx| id().lookup(tx)).unwrap().unwrap();
+        host.calls.clear();
+        assert!(matches!(
+            id().refresh(&store, &mut host, 1..=5, false).unwrap(),
+            Cached
+        ));
+        assert_eq!(host.calls.len(), 4);
+        host.header = None;
+        assert!(matches!(
+            id().refresh(&store, &mut host, 1..=5, false).unwrap(),
+            Offline
+        ));
+        let mut changed = Fixture::new();
+        changed.versions = vec!["3".into(), "2".into()];
+        changed.tray = bitmap(32, ImageFormat::Png);
+        assert!(matches!(
+            id().refresh(&store, &mut changed, 1..=5, false).unwrap(),
+            Stale
+        ));
+        assert_eq!(
+            store.read(|tx| id().cached_tray(tx)).unwrap().unwrap(),
+            host.tray
+        );
+        changed.versions = vec!["2".into(); 4];
+        changed.sticker.clear();
+        assert!(id().refresh(&store, &mut changed, 1..=5, false).is_err());
+        assert_eq!(store.read(|tx| id().lookup(tx)).unwrap().unwrap(), old);
+        changed.sticker = host.sticker;
+        assert!(matches!(
+            id().refresh(&store, &mut changed, 1..=5, false).unwrap(),
+            Updated
+        ));
+        drop(store);
+        let store = local(&dir, false);
+        assert_ne!(store.read(|tx| id().lookup(tx)).unwrap().unwrap(), old);
+        assert_eq!(
+            store.read(|tx| id().cached_tray(tx)).unwrap().unwrap(),
+            changed.tray
+        );
+        assert!(store.write(|tx| id().uninstall(tx)).unwrap());
+        assert!(store.read(|tx| id().cached_tray(tx)).unwrap().is_none());
+    }
+    #[test]
+    fn avoid_cache_override_and_missing_media() {
+        use super::super::ProviderRefresh::*;
+        let dir = tempfile::tempdir().unwrap();
+        let store = local(&dir, true);
+        let mut host = Fixture::new();
+        host.header = Some(cursor(
+            &METADATA[..8],
+            &["my pack", "Test", "Author", "tray.png", "", "", "v1", "1"],
+        ));
+        let plan = ProviderInstallation::fetch(&mut host, &id(), 1..=4).unwrap();
+        store.write(|tx| plan.install(tx, false)).unwrap();
+        assert!(matches!(
+            id().refresh(&store, &mut host, 1..=4, false).unwrap(),
+            Transient(_)
+        ));
+        assert!(
+            store
+                .read(|tx| id().cached_sticker(tx, 0))
+                .unwrap()
+                .is_none()
+        );
+        assert!(matches!(
+            id().refresh(&store, &mut host, 1..=4, true).unwrap(),
+            Repaired
+        ));
+        assert_eq!(
+            store
+                .read(|tx| id().cached_sticker(tx, 0))
+                .unwrap()
+                .unwrap(),
+            plan.file(0).unwrap().bytes()
+        );
+        assert!(matches!(
+            id().refresh(&store, &mut host, 1..=4, true).unwrap(),
+            Cached
+        ));
+    }
+    #[test]
+    fn repair_bad_digest_and_preserve_concurrent_removal() {
+        use super::super::{ProviderRefresh::*, Table, provider::file_key};
+        let dir = tempfile::tempdir().unwrap();
+        let store = std::sync::Arc::new(local(&dir, true));
+        let mut host = Fixture::new();
+        let plan = ProviderInstallation::fetch(&mut host, &id(), 1..=4).unwrap();
+        store.write(|tx| plan.install(tx, false)).unwrap();
+        store
+            .write(|tx| {
+                tx.put(
+                    Table::Checkpoints,
+                    &file_key(tx.store, &id().encoded(), 1),
+                    1,
+                    b"broken",
+                )
+            })
+            .unwrap();
+        assert!(matches!(
+            id().refresh(&store, &mut host, 1..=4, false).unwrap(),
+            Repaired
+        ));
+        assert_eq!(
+            store
+                .read(|tx| id().cached_sticker(tx, 1))
+                .unwrap()
+                .unwrap(),
+            plan.file(1).unwrap().bytes()
+        );
+        host.versions = vec!["2".into(); 2];
+        host.remove_during_query = Some(store.clone());
+        assert!(matches!(
+            id().refresh(&store, &mut host, 1..=4, false).unwrap(),
+            Stale
+        ));
+        assert!(store.read(|tx| id().lookup(tx)).unwrap().is_none());
+        assert!(store.read(|tx| id().cached_tray(tx)).unwrap().is_none());
     }
 }

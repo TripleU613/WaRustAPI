@@ -15,6 +15,8 @@ pub use provider_tray::{ProviderMedia, ProviderTray, TrayReview};
 mod provider_input;
 pub use provider_input::{ProviderImport, ProviderMetadata, ProviderRow, ProviderWebp};
 mod provider;
+#[cfg(feature = "sticker-archives")]
+pub use provider::ProviderRefresh;
 pub use provider::{ProviderMapping, ProviderPack, ProviderSticker};
 mod uninstall;
 pub use uninstall::{PackUninstall, ProviderPackId, UninstallCause};

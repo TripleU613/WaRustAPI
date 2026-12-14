@@ -6,6 +6,12 @@ use crate::{
     registration::token::standard_base64_padded,
 };
 use serde::{Deserialize, Serialize};
+#[cfg(feature = "sticker-archives")]
+#[path = "provider_refresh.rs"]
+mod refresh;
+#[cfg(feature = "sticker-archives")]
+pub use refresh::ProviderRefresh;
+
 use sha2::{Digest, Sha256};
 use std::collections::BTreeMap;
 
@@ -94,11 +100,15 @@ impl Index {
         Ok(())
     }
 }
-fn file_key(store: &ProtocolStore, key: &str, slot: usize) -> Vec<u8> {
+pub(super) fn file_key(store: &ProtocolStore, key: &str, slot: usize) -> Vec<u8> {
     let mut input = b"provider-sticker-file:v1".to_vec();
     input.extend((slot as u64).to_be_bytes());
     input.extend(key.as_bytes());
     store.blinded_index(Table::Checkpoints, &input)
+}
+// Slot indices stop below 100 (ADu.A07). Reserve a separate local key for the tray.
+fn tray_key(store: &ProtocolStore, key: &str) -> Vec<u8> {
+    file_key(store, key, 100)
 }
 fn invalid() -> Error {
     Error::invalid("sticker_pack", "invalid provider cache record")
@@ -183,6 +193,7 @@ impl ProviderPackId {
             }
             index.files.insert(key.clone(), hashes);
         }
+        tx.delete(Table::Checkpoints, &tray_key(tx.store, &key))?;
         index.packs.insert(key, pack.clone());
         index.save(tx)
     }
@@ -205,6 +216,7 @@ impl ProviderPackId {
     pub fn uninstall(&self, tx: &mut WriteTx<'_>) -> Result<bool> {
         let key = self.encoded();
         let mut index = Index::load(tx)?;
+        tx.delete(Table::Checkpoints, &tray_key(tx.store, &key))?;
         let found = index.packs.remove(&key).is_some();
         index.clear_files(tx, &key)?;
         index.mappings.retain(|_, mapping| mapping.owner != key);
