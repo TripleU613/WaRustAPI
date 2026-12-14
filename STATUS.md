@@ -1,3 +1,5 @@
+**Provider metadata insertion (2026-12-14, offline).** [Original WebP to encrypted pack](docs/protocol/sticker-packs.md#provider-metadata-insertion) derives ordered metadata, rewrites EXIF and computes three hashes. The TIFF layout is inferred pending native comparison.
+
 **Provider media decoding (2026-12-14, offline).** [Tray and WebP checks](docs/protocol/sticker-packs.md#provider-tray-and-source-media) decode supplied icons and sticker frames with sticker-archives. The host still supplies canonical bytes and any native review result.
 
 **Provider sticker import (2026-12-14, offline).** [Cursor conversion](docs/protocol/sticker-packs.md#provider-cursor-import) validates labels, versions, emoji lists, WebP facts and configured counts before encrypted installation. The caller supplies decoded media facts and canonical bytes.

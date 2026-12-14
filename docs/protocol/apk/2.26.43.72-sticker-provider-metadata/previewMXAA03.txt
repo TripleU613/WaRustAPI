@@ -1,0 +1,20 @@
+# APK-derived structural disassembly: LX/MXA;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A03(LLL) flags=0x19 registers=3
+  # full signature: LX/MXA;->A03(LX/0GO;Ljava/io/File;)Ljava/lang/String;
+  0000..0006 op=71 invoke-static {v1, v2}, LX/00l;->A0A(Ljava/lang/Object;Ljava/lang/Object;)V
+  0006..000c op=71 invoke-static {}, LX/Kls;->A14()Ljava/security/MessageDigest;
+  000c..000e op=0c move-result-object v0
+  000e..0014 op=71 invoke-static {v1, v2, v0}, LX/MXA;->A04(LX/0GO;Ljava/io/File;Ljava/security/MessageDigest;)Ljava/lang/String;
+  0014..0016 op=0c move-result-object v0
+  0016..0018 op=11 return-object v0
+  0018..001a op=0d move-exception v1
+  001a..001e op=22 new-instance v0, Ljava/io/IOException;
+  001e..0024 op=70 invoke-direct {v0, v1}, Ljava/io/IOException;-><init>(Ljava/lang/Throwable;)V
+  0024..0026 op=27 throw v0
+  # exception table: 1 try range(s)
+  # catch Ljava/security/NoSuchAlgorithmException; code_units 0003..000c -> 000c
+.end method

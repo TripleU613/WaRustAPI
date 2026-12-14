@@ -86,7 +86,7 @@ fn sound(bytes: &[u8]) -> Option<Vec<u8>> {
     None
 }
 
-pub(super) fn webp(bytes: &[u8]) -> String {
+pub(crate) fn webp(bytes: &[u8]) -> String {
     let hash = Sha256::digest(visual(bytes));
     match sound(bytes) {
         Some(audio) => encode(

@@ -1,0 +1,31 @@
+# APK-derived structural disassembly: LX/MXA;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A04(LLLL) flags=0x19 registers=5
+  # full signature: LX/MXA;->A04(LX/0GO;Ljava/io/File;Ljava/security/MessageDigest;)Ljava/lang/String;
+  0000..0002 op=12 const/4 v0, #0x0
+  0002..0008 op=71 invoke-static {v2, v0}, LX/00l;->A09(Ljava/lang/Object;I)V
+  0008..000a op=12 const/4 v1, #0x2
+  000a..0010 op=71 invoke-static {v2, v3}, LX/ABb;->A02(LX/0GO;Ljava/io/File;)Ljava/io/FileInputStream;
+  0010..0012 op=0c move-result-object v0
+  0012..0016 op=22 new-instance v2, Ljava/io/BufferedInputStream;
+  0016..001c op=70 invoke-direct {v2, v0}, Ljava/io/BufferedInputStream;-><init>(Ljava/io/InputStream;)V
+  001c..0022 op=71 invoke-static {v2, v4}, LX/MXA;->A06(Ljava/io/InputStream;Ljava/security/MessageDigest;)V
+  0022..0028 op=6e invoke-virtual {v4}, Ljava/security/MessageDigest;->digest()[B
+  0028..002a op=0c move-result-object v0
+  002a..0030 op=71 invoke-static {v0, v1}, Landroid/util/Base64;->encodeToString([BI)Ljava/lang/String;
+  0030..0032 op=0c move-result-object v0
+  0032..0038 op=6e invoke-virtual {v2}, Ljava/io/InputStream;->close()V
+  0038..003e op=71 invoke-static {v0}, LX/00l;->A05(Ljava/lang/Object;)V
+  003e..0040 op=11 return-object v0
+  0040..0042 op=0d move-exception v1
+  0042..0044 op=27 throw v1
+  0044..0046 op=0d move-exception v0
+  0046..004c op=71 invoke-static {v2, v1}, LX/08N;->A00(Ljava/io/Closeable;Ljava/lang/Throwable;)V
+  004c..004e op=27 throw v0
+  # exception table: 2 try range(s)
+  # catch <all> code_units 000e..0019 -> 0020
+  # catch <all> code_units 0021..0022 -> 0022
+.end method

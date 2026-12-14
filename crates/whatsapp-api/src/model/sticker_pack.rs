@@ -24,6 +24,8 @@ pub use reactions::{
 #[cfg(feature = "sticker-archives")]
 mod archive;
 #[cfg(feature = "sticker-archives")]
+pub(crate) use archive::webp_content_hash;
+#[cfg(feature = "sticker-archives")]
 pub use archive::{
     PackAnimation, PackAnimationRewrite, PackArchive, PackArchiveError, PackDisplay, PackMedia,
     PackStickerInfo, StickerDisplay, StickerMetadata, StickerTrait,

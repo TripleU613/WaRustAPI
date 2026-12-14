@@ -1,0 +1,106 @@
+{
+  "previewA2bA03": {
+    "class": "LX/A2b;",
+    "file": "previewA2bA03.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A03",
+    "method_shorty": "LL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/store/sticker_pack/provider_metadata.rs"
+    ]
+  },
+  "previewAB7A01": {
+    "class": "LX/AB7;",
+    "file": "previewAB7A01.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A01",
+    "method_shorty": "LLL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/store/sticker_pack/provider_metadata.rs"
+    ]
+  },
+  "previewABCA02": {
+    "class": "LX/ABC;",
+    "file": "previewABCA02.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A02",
+    "method_shorty": "L",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/store/sticker_pack/provider_metadata.rs"
+    ]
+  },
+  "previewABCinit": {
+    "class": "LX/ABC;",
+    "file": "previewABCinit.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "<init>",
+    "method_shorty": "VLLLLLLLLLLLIIZZZZZZZZZ",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/store/sticker_pack/provider_metadata.rs"
+    ]
+  },
+  "previewMXAA03": {
+    "class": "LX/MXA;",
+    "file": "previewMXAA03.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A03",
+    "method_shorty": "LLL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/store/sticker_pack/provider_metadata.rs"
+    ]
+  },
+  "previewManagerinsertWebpMetadata": {
+    "class": "Lcom/whatsapp/infra/media/WamediaManager;",
+    "file": "previewManagerinsertWebpMetadata.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "insertWebpMetadata",
+    "method_shorty": "ZLL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/store/sticker_pack/provider_metadata.rs"
+    ]
+  },
+  "previewWebpinsertWebpMetadata": {
+    "class": "Lcom/whatsapp/infra/media/stickers/WebpUtils;",
+    "file": "previewWebpinsertWebpMetadata.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "insertWebpMetadata",
+    "method_shorty": "ILLL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/store/sticker_pack/provider_metadata.rs"
+    ]
+  },
+  "previewWebpinsertWebpMetadataToTempFile": {
+    "class": "Lcom/whatsapp/infra/media/stickers/WebpUtils;",
+    "file": "previewWebpinsertWebpMetadataToTempFile.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "insertWebpMetadataToTempFile",
+    "method_shorty": "LLL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/store/sticker_pack/provider_metadata.rs"
+    ]
+  }
+}

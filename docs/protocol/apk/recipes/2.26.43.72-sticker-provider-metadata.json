@@ -1,0 +1,80 @@
+{
+  "apk_sha256": "887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e",
+  "include_exception_tables": true,
+  "include_register_flow": true,
+  "include_method_signatures": true,
+  "targets": {
+    "previewAB7A01": {
+      "rust_files": [
+        "crates/whatsapp-api/src/store/sticker_pack/provider_metadata.rs"
+      ],
+      "anchors": [],
+      "method": "A01",
+      "class": "LX/AB7;",
+      "method_shorty": "LLL"
+    },
+    "previewABCinit": {
+      "rust_files": [
+        "crates/whatsapp-api/src/store/sticker_pack/provider_metadata.rs"
+      ],
+      "anchors": [],
+      "method": "<init>",
+      "class": "LX/ABC;",
+      "method_shorty": "VLLLLLLLLLLLIIZZZZZZZZZ"
+    },
+    "previewABCA02": {
+      "rust_files": [
+        "crates/whatsapp-api/src/store/sticker_pack/provider_metadata.rs"
+      ],
+      "anchors": [],
+      "method": "A02",
+      "class": "LX/ABC;",
+      "method_shorty": "L"
+    },
+    "previewManagerinsertWebpMetadata": {
+      "rust_files": [
+        "crates/whatsapp-api/src/store/sticker_pack/provider_metadata.rs"
+      ],
+      "anchors": [],
+      "method": "insertWebpMetadata",
+      "class": "Lcom/whatsapp/infra/media/WamediaManager;",
+      "method_shorty": "ZLL"
+    },
+    "previewWebpinsertWebpMetadata": {
+      "rust_files": [
+        "crates/whatsapp-api/src/store/sticker_pack/provider_metadata.rs"
+      ],
+      "anchors": [],
+      "method": "insertWebpMetadata",
+      "class": "Lcom/whatsapp/infra/media/stickers/WebpUtils;",
+      "method_shorty": "ILLL"
+    },
+    "previewWebpinsertWebpMetadataToTempFile": {
+      "rust_files": [
+        "crates/whatsapp-api/src/store/sticker_pack/provider_metadata.rs"
+      ],
+      "anchors": [],
+      "method": "insertWebpMetadataToTempFile",
+      "class": "Lcom/whatsapp/infra/media/stickers/WebpUtils;",
+      "method_shorty": "LLL"
+    },
+    "previewA2bA03": {
+      "rust_files": [
+        "crates/whatsapp-api/src/store/sticker_pack/provider_metadata.rs"
+      ],
+      "anchors": [],
+      "method": "A03",
+      "class": "LX/A2b;",
+      "method_shorty": "LL"
+    },
+    "previewMXAA03": {
+      "rust_files": [
+        "crates/whatsapp-api/src/store/sticker_pack/provider_metadata.rs"
+      ],
+      "anchors": [],
+      "method": "A03",
+      "class": "LX/MXA;",
+      "method_shorty": "LLL"
+    }
+  }
+}

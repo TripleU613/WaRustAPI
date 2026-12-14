@@ -1,0 +1,9 @@
+# APK-derived structural disassembly: Lcom/whatsapp/infra/media/stickers/WebpUtils;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method insertWebpMetadata(ILLL) flags=0x119 registers=0
+  # full signature: Lcom/whatsapp/infra/media/stickers/WebpUtils;->insertWebpMetadata(Ljava/lang/String;Ljava/lang/String;[B)I
+  # exception table: 0 try range(s)
+.end method

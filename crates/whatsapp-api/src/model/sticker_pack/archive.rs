@@ -4,6 +4,7 @@ mod batch;
 pub use animation::PackAnimation;
 pub use batch::PackDisplay;
 mod content;
+pub(crate) use content::webp as webp_content_hash;
 mod display;
 mod encode;
 mod install;

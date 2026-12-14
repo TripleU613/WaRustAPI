@@ -1,6 +1,10 @@
 //! Encrypted local custom pack snapshots. Android 2.26.43.72 A8a.A02,
 //! ABH.A04 and AEC.A08 supply the fields, order and transaction boundary.
 #[cfg(feature = "sticker-archives")]
+mod provider_metadata;
+#[cfg(feature = "sticker-archives")]
+pub use provider_metadata::{ProviderFile, ProviderInstallation, ProviderSource};
+#[cfg(feature = "sticker-archives")]
 mod provider_tray;
 #[cfg(feature = "sticker-archives")]
 pub use provider_tray::{ProviderMedia, ProviderTray, TrayReview};

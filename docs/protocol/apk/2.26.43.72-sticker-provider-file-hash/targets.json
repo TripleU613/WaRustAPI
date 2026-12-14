@@ -1,0 +1,41 @@
+{
+  "previewKlsA14": {
+    "class": "LX/Kls;",
+    "file": "previewKlsA14.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A14",
+    "method_shorty": "L",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/store/sticker_pack/provider_metadata.rs"
+    ]
+  },
+  "previewMXAA04": {
+    "class": "LX/MXA;",
+    "file": "previewMXAA04.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A04",
+    "method_shorty": "LLLL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/store/sticker_pack/provider_metadata.rs"
+    ]
+  },
+  "previewWebpinsertWebpMetadata": {
+    "class": "Lcom/whatsapp/infra/media/stickers/WebpUtils;",
+    "file": "previewWebpinsertWebpMetadata.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "insertWebpMetadata",
+    "method_shorty": "ZLL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/store/sticker_pack/provider_metadata.rs"
+    ]
+  }
+}

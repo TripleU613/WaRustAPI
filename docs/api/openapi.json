@@ -2156,6 +2156,27 @@
       "description": "Source WebP and provider row with distinct canonical cache bytes. Requires sticker-archives."
     },
     {
+      "symbol": "whatsapp_api::store::sticker_pack::ProviderSource",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Original WebP, file label, emoji column and optional accessibility text. Requires sticker-archives."
+    },
+    {
+      "symbol": "whatsapp_api::store::sticker_pack::ProviderInstallation",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Prepare and inspect ordered WebP files using inferred EXIF framing and install through the encrypted provider cache. Requires sticker-archives."
+    },
+    {
+      "symbol": "whatsapp_api::store::sticker_pack::ProviderFile",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Read rewritten bytes and separate source, plaintext and image-part hashes. Requires sticker-archives."
+    },
+    {
       "symbol": "whatsapp_api::store::sticker_pack::InstalledSticker",
       "x-cli": null,
       "x-transport": ["library"],
@@ -5292,18 +5313,12 @@
             "type": "boolean"
           },
           "title": {
-            "type": [
-              "string",
-              "null"
-            ]
+            "type": ["string", "null"]
           },
           "body": {
             "oneOf": [
               {
-                "type": [
-                  "string",
-                  "null"
-                ]
+                "type": ["string", "null"]
               },
               {
                 "type": "object",
@@ -5641,10 +5656,7 @@
             "$ref": "#/components/schemas/CalendarReminderEvent"
           },
           "end_ms": {
-            "type": [
-              "integer",
-              "null"
-            ],
+            "type": ["integer", "null"],
             "format": "int64"
           },
           "canceled": {
@@ -5671,10 +5683,7 @@
         ],
         "properties": {
           "attendance": {
-            "type": [
-              "string",
-              "null"
-            ],
+            "type": ["string", "null"],
             "enum": [
               "Unknown",
               "Going",
@@ -5707,10 +5716,7 @@
         ],
         "properties": {
           "code": {
-            "type": [
-              "integer",
-              "null"
-            ],
+            "type": ["integer", "null"],
             "minimum": -2147483648,
             "maximum": 2147483647,
             "description": "Signed Java integer; absent attribute uses0 for outer usync_refusal, -1 for contact_protocol_refusal; malformed present is null."
@@ -5719,10 +5725,7 @@
             "type": "boolean"
           },
           "backoff_millis": {
-            "type": [
-              "integer",
-              "null"
-            ],
+            "type": ["integer", "null"],
             "minimum": -9223372036854775808,
             "maximum": 3600000,
             "description": "Signed wrapping seconds*1000 capped above. Absent=-1 for outer usync_refusal, 3600000 for contact_protocol_refusal; invalid present=null. A relative parsed value, not an enforced wait."
@@ -5731,10 +5734,7 @@
             "type": "boolean"
           },
           "failure": {
-            "type": [
-              "string",
-              "null"
-            ],
+            "type": ["string", "null"],
             "enum": [
               "code",
               "backoff",
@@ -5799,10 +5799,7 @@
             "minimum": 1
           },
           "oldest_bundle_timestamp": {
-            "type": [
-              "integer",
-              "null"
-            ],
+            "type": ["integer", "null"],
             "description": "Optional raw signed int64 bundle timestamp, BX5 field 5; unit and validity policy untraced."
           },
           "receiver_count": {
@@ -5907,16 +5904,10 @@
             "type": "string"
           },
           "subject": {
-            "type": [
-              "string",
-              "null"
-            ]
+            "type": ["string", "null"]
           },
           "description": {
-            "type": [
-              "string",
-              "null"
-            ]
+            "type": ["string", "null"]
           },
           "creation_time": {
             "type": "integer",
@@ -6049,10 +6040,7 @@
             "description": "Kind of saved observation; does not grant native receipt_user membership."
           },
           "device": {
-            "type": [
-              "object",
-              "null"
-            ],
+            "type": ["object", "null"],
             "required": [
               "contact",
               "device"
@@ -6144,18 +6132,12 @@
             "description": "Local observation time, Unix milliseconds."
           },
           "server_timestamp": {
-            "type": [
-              "integer",
-              "null"
-            ],
+            "type": ["integer", "null"],
             "format": "int64",
             "description": "Parsed server ACK or supported receipt time in milliseconds, separate from local observed_at. APK 37.71 signed BMP-decimal parsing and wrapping multiplication apply. Success ACK missing/invalid t defaults to zero (1Qy.A02); direct/group receipt facts retain valid supplied root t, including signed zero/negative/wrapped values, and omit missing/nontext/invalid time (Cmk.A03/0Gv.A01). Receipt facts preserve the first observation per kind/device; later earliest-positive device-row times can differ. Historical facts remain unmodified. This is evidence, not clock authority, native receipt_user admission or completed delivery. Offline tested; qualifying live receipt projection unverified. Offline aggregated message_id receipt facts instead require each entry t via strict Java-decimal parsing; missing/invalid input refuses the entire batch. Valid signed/wrapped values remain supplied evidence; no wall-clock fallback is used for this branch. Participants-key multi-target receipts instead apply root status and each target time; absent entry t uses one confirmed/local receipt-parser clock default. Present malformed/overflow time refuses the entire batch, and missing/invalid optional JIDs skip before time parsing. Native NTP preference is unported; this fallback can differ from the APK when NTP is active. It is not new clock authority."
           },
           "code": {
-            "type": [
-              "integer",
-              "null"
-            ],
+            "type": ["integer", "null"],
             "format": "int64",
             "description": "Signed ACK error code where present. New ACK facts preserve the admitted Java i32 value including Unicode digits; historical unsigned-u32 values remain readable in this wider storage type. A code alone grants no retry or account-policy authority."
           }
@@ -6214,10 +6196,7 @@
             "description": "Original caller idempotency key."
           },
           "wire_id": {
-            "type": [
-              "string",
-              "null"
-            ],
+            "type": ["string", "null"],
             "description": "Client-generated wire ID when persisted; null while profile format is unknown."
           },
           "accepted_at": {
@@ -6343,10 +6322,7 @@
         ],
         "properties": {
           "settlement_sequence": {
-            "type": [
-              "integer",
-              "null"
-            ],
+            "type": ["integer", "null"],
             "minimum": 1,
             "description": "Local durable monotonic receive order, assigned atomically with a newly correlated terminal IQ reply. Null for unsettled or legacy unknown-order rows; never derived from random IDs or timestamps. Sequenced contact/group/blocklist projection replay uses oldest-first order across relevant kinds. Legacy unsequenced replies remain inspectable and are excluded from that automatic projection path without changing markers or send reservations. This local order does not prove server snapshot freshness or native generation admission."
           },
@@ -6366,17 +6342,11 @@
             "$ref": "#/components/schemas/ActionStatus"
           },
           "error_code": {
-            "type": [
-              "integer",
-              "null"
-            ],
+            "type": ["integer", "null"],
             "description": "Server error code if action failed"
           },
           "error_text": {
-            "type": [
-              "string",
-              "null"
-            ],
+            "type": ["string", "null"],
             "description": "Server error message if action failed"
           },
           "deferred_reason": {
@@ -6551,24 +6521,15 @@
             "description": "Saved attempt state name exactly as RegistrationState::name() prints it"
           },
           "action": {
-            "type": [
-              "string",
-              "null"
-            ],
+            "type": ["string", "null"],
             "description": "Next action to take"
           },
           "blocked_reason": {
-            "type": [
-              "string",
-              "null"
-            ],
+            "type": ["string", "null"],
             "description": "Reason for account block if state is blocked. Since 2026-10-13 a saved ServerRefused may carry not_before: the earliest time another request of the refused kind may be sent, the longest sms_wait, voice_wait or email_otp_wait of a refusal without retry_after. The one-shot diagnostics and corrections, resume-email-challenge and the exist probe enforce it. Absent in older records and when the refusal carried no wait."
           },
           "retry_after_seconds": {
-            "type": [
-              "integer",
-              "null"
-            ],
+            "type": ["integer", "null"],
             "description": "Seconds to wait before retrying if in cooling_down state"
           },
           "answer_not_before_unix_ms": {
@@ -6697,10 +6658,7 @@
                 "description": "APK version profile identifier"
               },
               "user_agent": {
-                "type": [
-                  "string",
-                  "null"
-                ],
+                "type": ["string", "null"],
                 "description": "User-Agent header value for compatibility",
                 "default": "WhatsApp/2.26.37.70 Android/unknown Device/unknown-unknown"
               },
@@ -6715,10 +6673,7 @@
                 "description": "Truthful network class → ClientPayload.connectType (12). The APK reads the live Android radio; a non-Android process has no portable equivalent, so this stays off the wire unless the operator states it."
               },
               "device": {
-                "type": [
-                  "object",
-                  "null"
-                ],
+                "type": ["object", "null"],
                 "description": "Android hardware facts for the login ClientPayload user agent (APK 2.26.43.72 X.1m5). Absent keeps the historical minimal payload; no value is invented.",
                 "properties": {
                   "os_version": {
@@ -6787,38 +6742,23 @@
             "type": "object",
             "properties": {
               "facebook_device_id": {
-                "type": [
-                  "string",
-                  "null"
-                ],
+                "type": ["string", "null"],
                 "description": "Facebook device identifier; null means generate once and persist"
               },
               "experiment_id": {
-                "type": [
-                  "string",
-                  "null"
-                ],
+                "type": ["string", "null"],
                 "description": "Experiment identifier; null means generate once and persist"
               },
               "access_session_id": {
-                "type": [
-                  "string",
-                  "null"
-                ],
+                "type": ["string", "null"],
                 "description": "Access session identifier; null means generate once and persist"
               },
               "recovery_token": {
-                "type": [
-                  "string",
-                  "null"
-                ],
+                "type": ["string", "null"],
                 "description": "Account recovery token; null means generate once and persist"
               },
               "backup_token": {
-                "type": [
-                  "string",
-                  "null"
-                ],
+                "type": ["string", "null"],
                 "description": "Backup recovery token; null means generate once and persist"
               }
             },
@@ -6937,16 +6877,10 @@
             "description": "Optional profile queued when registration completes (2026-11-01), the way the official setup flow asks for a name right after verification: push_name queues the pushNameSetting app-state record and the display-name presence (0y0 case 3), about queues the About text. The next session (listen) transmits them; nothing is sent during registration. The name is validated before any request.",
             "properties": {
               "push_name": {
-                "type": [
-                  "string",
-                  "null"
-                ]
+                "type": ["string", "null"]
               },
               "about": {
-                "type": [
-                  "string",
-                  "null"
-                ]
+                "type": ["string", "null"]
               }
             }
           }
@@ -6974,24 +6908,15 @@
             "description": "Server-recognized status"
           },
           "reason": {
-            "type": [
-              "string",
-              "null"
-            ],
+            "type": ["string", "null"],
             "description": "Server failure reason (e.g., BadParam, BadToken, TooManyAllMethods, Incorrect, Blocked, Challenge)"
           },
           "invalid_parameter": {
-            "type": [
-              "string",
-              "null"
-            ],
+            "type": ["string", "null"],
             "description": "Name of invalid parameter if reason is BadParam"
           },
           "retry_after_seconds": {
-            "type": [
-              "integer",
-              "null"
-            ],
+            "type": ["integer", "null"],
             "description": "Seconds to wait before retrying if rate-limited"
           },
           "guess_wait_seconds": {
@@ -7000,24 +6925,15 @@
             "description": "Separate server security-code guessing delay in seconds (APK 2.26.43.72 KotlinRegistrationBridge.A07/A0B, VerifyPhoneNumber.A11, IBz.run). Parsed by the library and included in response diagnostics. Saved refused responses retain the longest applicable wait; this does not enable unsupported PIN retries or replace the ordinary OTP mismatch retry_after timer."
           },
           "sms_wait_seconds": {
-            "type": [
-              "integer",
-              "null"
-            ],
+            "type": ["integer", "null"],
             "description": "Seconds to wait for SMS code delivery"
           },
           "voice_wait_seconds": {
-            "type": [
-              "integer",
-              "null"
-            ],
+            "type": ["integer", "null"],
             "description": "Seconds to wait for voice call code delivery"
           },
           "recommended_method": {
-            "type": [
-              "string",
-              "null"
-            ],
+            "type": ["string", "null"],
             "description": "Recommended delivery method (sms or voice)"
           },
           "fallback_methods": {
@@ -7028,17 +6944,11 @@
             "description": "Available fallback delivery methods"
           },
           "consent_id": {
-            "type": [
-              "string",
-              "null"
-            ],
+            "type": ["string", "null"],
             "description": "Consent requirement identifier if applicable"
           },
           "consent_version": {
-            "type": [
-              "string",
-              "null"
-            ],
+            "type": ["string", "null"],
             "description": "Consent document version"
           },
           "body_bytes": {
@@ -7083,24 +6993,15 @@
             "description": "Server-recognized status"
           },
           "reason": {
-            "type": [
-              "string",
-              "null"
-            ],
+            "type": ["string", "null"],
             "description": "Server failure reason"
           },
           "invalid_parameter": {
-            "type": [
-              "string",
-              "null"
-            ],
+            "type": ["string", "null"],
             "description": "Name of invalid parameter if applicable"
           },
           "retry_after_seconds": {
-            "type": [
-              "integer",
-              "null"
-            ],
+            "type": ["integer", "null"],
             "description": "Seconds to wait before retrying"
           },
           "guess_wait_seconds": {
@@ -7109,24 +7010,15 @@
             "description": "Optional security-code guessing wait, in seconds, reported independently of retry_after_seconds; no additional request is authorized."
           },
           "sms_wait_seconds": {
-            "type": [
-              "integer",
-              "null"
-            ],
+            "type": ["integer", "null"],
             "description": "Seconds to wait for SMS"
           },
           "voice_wait_seconds": {
-            "type": [
-              "integer",
-              "null"
-            ],
+            "type": ["integer", "null"],
             "description": "Seconds to wait for voice call"
           },
           "recommended_method": {
-            "type": [
-              "string",
-              "null"
-            ],
+            "type": ["string", "null"],
             "description": "Recommended delivery method"
           },
           "fallback_methods": {
@@ -7137,17 +7029,11 @@
             "description": "Available fallback methods"
           },
           "consent_id": {
-            "type": [
-              "string",
-              "null"
-            ],
+            "type": ["string", "null"],
             "description": "Consent requirement identifier"
           },
           "consent_version": {
-            "type": [
-              "string",
-              "null"
-            ],
+            "type": ["string", "null"],
             "description": "Consent document version"
           },
           "body_bytes": {
@@ -7155,24 +7041,15 @@
             "description": "Response body size in bytes"
           },
           "email_otp_eligible": {
-            "type": [
-              "boolean",
-              "null"
-            ],
+            "type": ["boolean", "null"],
             "description": "Whether account is eligible for email OTP"
           },
           "wa_old_eligible": {
-            "type": [
-              "boolean",
-              "null"
-            ],
+            "type": ["boolean", "null"],
             "description": "Whether account is eligible for old WhatsApp recovery"
           },
           "masked_email": {
-            "type": [
-              "string",
-              "null"
-            ],
+            "type": ["string", "null"],
             "description": "Masked email address associated with account"
           }
         },
@@ -7263,10 +7140,7 @@
             "description": "Account identifier within the store"
           },
           "config": {
-            "type": [
-              "string",
-              "null"
-            ],
+            "type": ["string", "null"],
             "description": "Path to private request configuration file"
           },
           "key_env": {
@@ -7337,10 +7211,7 @@
             "description": "Contact display name"
           },
           "first_name": {
-            "type": [
-              "string",
-              "null"
-            ],
+            "type": ["string", "null"],
             "description": "Contact given name"
           },
           "exists": {
@@ -7356,10 +7227,7 @@
         "description": "Address book contact with WhatsApp verification status"
       },
       "GroupSettings": {
-        "type": [
-          "object",
-          "null"
-        ],
+        "type": ["object", "null"],
         "description": "Complete reply settings from Android 2.26.43.72 8B4.A0C with supported first-event notification changes. Null for old records or local stubs. These flags do not determine current member privileges. See docs/protocol/groups.md#complete-group-settings.",
         "required": [
           "growth_lock",
@@ -7506,10 +7374,7 @@
         }
       },
       "GroupDescription": {
-        "type": [
-          "object",
-          "null"
-        ],
+        "type": ["object", "null"],
         "description": "Android 2.26.43.72 8B4.A04 description record. Notifications update existing records when both text and ID differ, using outer timestamp and author. Null on legacy snapshots and invite stubs. Body and delete together, body without data or an invalid timestamp prevent replacement. See docs/protocol/groups.md#complete-group-descriptions.",
         "required": [
           "body",
@@ -7520,17 +7385,11 @@
         ],
         "properties": {
           "body": {
-            "type": [
-              "string",
-              "null"
-            ],
+            "type": ["string", "null"],
             "description": "UTF-8 body with whitespace preserved. Null for the empty Android record and empty string for explicit empty text or a bodyless description carrying attributes."
           },
           "id": {
-            "type": [
-              "string",
-              "null"
-            ],
+            "type": ["string", "null"],
             "description": "Description ID, read only for nonempty text."
           },
           "timestamp": {
@@ -7539,17 +7398,11 @@
             "format": "int64"
           },
           "participant": {
-            "type": [
-              "string",
-              "null"
-            ],
+            "type": ["string", "null"],
             "description": "Supported user address from the description."
           },
           "participant_pn": {
-            "type": [
-              "string",
-              "null"
-            ],
+            "type": ["string", "null"],
             "description": "Optional phone address. Does not establish a contact alias."
           }
         }
@@ -7600,10 +7453,7 @@
             "description": "Local deletion evidence. Null when unknown."
           },
           "group_type": {
-            "type": [
-              "string",
-              "null"
-            ],
+            "type": ["string", "null"],
             "enum": [
               "ordinary",
               "parent",
@@ -7631,43 +7481,25 @@
             "$ref": "#/components/schemas/GroupSettings"
           },
           "linked_parent": {
-            "type": [
-              "string",
-              "null"
-            ],
+            "type": ["string", "null"],
             "description": "Parent group JID from the first linked_parent child or a supported parent_group link event. A supported unlink clears the address."
           },
           "subject": {
-            "type": [
-              "string",
-              "null"
-            ]
+            "type": ["string", "null"]
           },
           "subject_time": {
-            "type": [
-              "integer",
-              "null"
-            ],
+            "type": ["integer", "null"],
             "minimum": 0,
             "description": "Stored s_t wire value; separate notification version cache is not inferred."
           },
           "subject_owner": {
-            "type": [
-              "string",
-              "null"
-            ]
+            "type": ["string", "null"]
           },
           "creator": {
-            "type": [
-              "string",
-              "null"
-            ]
+            "type": ["string", "null"]
           },
           "creation": {
-            "type": [
-              "integer",
-              "null"
-            ],
+            "type": ["integer", "null"],
             "minimum": 0
           },
           "members": {
@@ -7683,19 +7515,13 @@
                   "$ref": "#/components/schemas/Jid"
                 },
                 "role": {
-                  "type": [
-                    "string",
-                    "null"
-                  ]
+                  "type": ["string", "null"]
                 }
               }
             }
           },
           "invite_code": {
-            "type": [
-              "string",
-              "null"
-            ]
+            "type": ["string", "null"]
           },
           "updated_at": {
             "type": "integer",
@@ -7708,10 +7534,7 @@
         "type": "object",
         "properties": {
           "code": {
-            "type": [
-              "string",
-              "null"
-            ],
+            "type": ["string", "null"],
             "description": "Invite link code"
           },
           "revoked": {
@@ -7762,24 +7585,15 @@
             }
           },
           "raw_id": {
-            "type": [
-              "integer",
-              "null"
-            ],
+            "type": ["integer", "null"],
             "minimum": 0
           },
           "list_timestamp": {
-            "type": [
-              "integer",
-              "null"
-            ],
+            "type": ["integer", "null"],
             "minimum": 0
           },
           "expected_timestamp": {
-            "type": [
-              "integer",
-              "null"
-            ],
+            "type": ["integer", "null"],
             "minimum": 0,
             "description": "Server expected_ts or a newer authenticated known-companion ADV expectation; never the verified list timestamp. A signed normal response below it retains pending sync; reaching it clears the old expectation. APK 37.71 0bN.A05 / Lcr.A00."
           },
@@ -7788,22 +7602,13 @@
             "description": "Signed account baseline authority; individually ADV-added entries are separately identified by adv_added_devices. Current primary-key binding remains a separate check."
           },
           "unverified_reason": {
-            "type": [
-              "string",
-              "null"
-            ]
+            "type": ["string", "null"]
           },
           "notified_hash": {
-            "type": [
-              "string",
-              "null"
-            ]
+            "type": ["string", "null"]
           },
           "hash_matches": {
-            "type": [
-              "boolean",
-              "null"
-            ]
+            "type": ["boolean", "null"]
           },
           "hosted_skipped": {
             "type": "integer",
@@ -7821,10 +7626,7 @@
             "description": "Local provenance: actual devices added by authenticated individually signed ADV, awaiting signed-list address/index confirmation. Historical rows default empty. Not a server wire field."
           },
           "pending_removed_devices": {
-            "type": [
-              "array",
-              "null"
-            ],
+            "type": ["array", "null"],
             "items": {
               "$ref": "#/components/schemas/StoredDeviceJid"
             },
@@ -7853,10 +7655,7 @@
             "type": "string"
           },
           "description": {
-            "type": [
-              "string",
-              "null"
-            ]
+            "type": ["string", "null"]
           },
           "canceled": {
             "type": "boolean"
@@ -7866,10 +7665,7 @@
             "format": "int64"
           },
           "end_ms": {
-            "type": [
-              "integer",
-              "null"
-            ],
+            "type": ["integer", "null"],
             "format": "int64"
           },
           "location": {
@@ -7883,34 +7679,19 @@
             ]
           },
           "join_link": {
-            "type": [
-              "string",
-              "null"
-            ]
+            "type": ["string", "null"]
           },
           "extra_guests_allowed": {
-            "type": [
-              "boolean",
-              "null"
-            ]
+            "type": ["boolean", "null"]
           },
           "scheduled_call": {
-            "type": [
-              "boolean",
-              "null"
-            ]
+            "type": ["boolean", "null"]
           },
           "has_reminder": {
-            "type": [
-              "boolean",
-              "null"
-            ]
+            "type": ["boolean", "null"]
           },
           "reminder_offset_sec": {
-            "type": [
-              "integer",
-              "null"
-            ],
+            "type": ["integer", "null"],
             "format": "int64"
           }
         },
@@ -7978,10 +7759,7 @@
             "description": "At most 2500 UTF-16 units."
           },
           "hash": {
-            "type": [
-              "string",
-              "null"
-            ]
+            "type": ["string", "null"]
           },
           "correct": {
             "type": "boolean"
@@ -8034,23 +7812,14 @@
             "type": "boolean"
           },
           "end_time_ms": {
-            "type": [
-              "integer",
-              "null"
-            ],
+            "type": ["integer", "null"],
             "format": "int64"
           },
           "hide_participant_name": {
-            "type": [
-              "boolean",
-              "null"
-            ]
+            "type": ["boolean", "null"]
           },
           "allow_add_option": {
-            "type": [
-              "boolean",
-              "null"
-            ]
+            "type": ["boolean", "null"]
           }
         },
         "additionalProperties": false
@@ -8072,10 +7841,7 @@
                 "$ref": "#/components/schemas/AndroidPoll"
               },
               "quoted": {
-                "type": [
-                  "object",
-                  "null"
-                ]
+                "type": ["object", "null"]
               }
             },
             "additionalProperties": false
@@ -8115,10 +7881,7 @@
                 "description": "Nonblank, up to 2500 UTF-16 units."
               },
               "hash": {
-                "type": [
-                  "string",
-                  "null"
-                ]
+                "type": ["string", "null"]
               },
               "digest": {
                 "type": "array",
@@ -8192,10 +7955,7 @@
             "type": "boolean"
           },
           "type_code": {
-            "type": [
-              "integer",
-              "null"
-            ],
+            "type": ["integer", "null"],
             "format": "int32"
           }
         },
@@ -8218,10 +7978,7 @@
                 "$ref": "#/components/schemas/PollSnapshot"
               },
               "quoted": {
-                "type": [
-                  "object",
-                  "null"
-                ]
+                "type": ["object", "null"]
               }
             },
             "additionalProperties": false
@@ -8303,19 +8060,13 @@
                     "additionalProperties": false
                   },
                   "caption": {
-                    "type": [
-                      "string",
-                      "null"
-                    ]
+                    "type": ["string", "null"]
                   }
                 },
                 "additionalProperties": false
               },
               "quoted": {
-                "type": [
-                  "object",
-                  "null"
-                ]
+                "type": ["object", "null"]
               }
             },
             "additionalProperties": false
@@ -8378,19 +8129,13 @@
                     "additionalProperties": false
                   },
                   "caption": {
-                    "type": [
-                      "string",
-                      "null"
-                    ]
+                    "type": ["string", "null"]
                   }
                 },
                 "additionalProperties": false
               },
               "quoted": {
-                "type": [
-                  "object",
-                  "null"
-                ]
+                "type": ["object", "null"]
               }
             },
             "additionalProperties": false
@@ -8416,10 +8161,7 @@
                 "$ref": "#/components/schemas/CalendarEvent"
               },
               "quoted": {
-                "type": [
-                  "object",
-                  "null"
-                ]
+                "type": ["object", "null"]
               }
             },
             "additionalProperties": false
@@ -8437,32 +8179,20 @@
         ],
         "properties": {
           "latitude": {
-            "type": [
-              "number",
-              "null"
-            ],
+            "type": ["number", "null"],
             "minimum": -90,
             "maximum": 90
           },
           "longitude": {
-            "type": [
-              "number",
-              "null"
-            ],
+            "type": ["number", "null"],
             "minimum": -180,
             "maximum": 180
           },
           "name": {
-            "type": [
-              "string",
-              "null"
-            ]
+            "type": ["string", "null"]
           },
           "address": {
-            "type": [
-              "string",
-              "null"
-            ]
+            "type": ["string", "null"]
           }
         },
         "additionalProperties": false
@@ -8506,30 +8236,18 @@
             ]
           },
           "status_code": {
-            "type": [
-              "integer",
-              "null"
-            ],
+            "type": ["integer", "null"],
             "format": "int32"
           },
           "canceled": {
-            "type": [
-              "boolean",
-              "null"
-            ]
+            "type": ["boolean", "null"]
           },
           "start": {
-            "type": [
-              "integer",
-              "null"
-            ],
+            "type": ["integer", "null"],
             "format": "int64"
           },
           "end": {
-            "type": [
-              "integer",
-              "null"
-            ],
+            "type": ["integer", "null"],
             "format": "int64"
           },
           "last_updated_usec": {
@@ -8537,28 +8255,16 @@
             "format": "int64"
           },
           "call_link": {
-            "type": [
-              "string",
-              "null"
-            ]
+            "type": ["string", "null"]
           },
           "cover_image_handle": {
-            "type": [
-              "string",
-              "null"
-            ]
+            "type": ["string", "null"]
           },
           "location_name": {
-            "type": [
-              "string",
-              "null"
-            ]
+            "type": ["string", "null"]
           },
           "thumbnail": {
-            "type": [
-              "array",
-              "null"
-            ],
+            "type": ["array", "null"],
             "minItems": 3,
             "maxItems": 65536,
             "items": {
@@ -8588,10 +8294,7 @@
                 "$ref": "#/components/schemas/EventInvitation"
               },
               "quoted": {
-                "type": [
-                  "object",
-                  "null"
-                ]
+                "type": ["object", "null"]
               }
             },
             "additionalProperties": false
@@ -8632,10 +8335,7 @@
             "type": "boolean"
           },
           "thumbnail": {
-            "type": [
-              "array",
-              "null"
-            ],
+            "type": ["array", "null"],
             "minItems": 3,
             "maxItems": 65536,
             "items": {
@@ -8656,24 +8356,15 @@
         ],
         "properties": {
           "caption": {
-            "type": [
-              "string",
-              "null"
-            ]
+            "type": ["string", "null"]
           },
           "expected_images": {
-            "type": [
-              "integer",
-              "null"
-            ],
+            "type": ["integer", "null"],
             "minimum": 0,
             "maximum": 4294967295
           },
           "expected_videos": {
-            "type": [
-              "integer",
-              "null"
-            ],
+            "type": ["integer", "null"],
             "minimum": 0,
             "maximum": 4294967295
           }
@@ -8697,10 +8388,7 @@
                 "$ref": "#/components/schemas/GroupInvitation"
               },
               "quoted": {
-                "type": [
-                  "object",
-                  "null"
-                ]
+                "type": ["object", "null"]
               }
             },
             "additionalProperties": false
@@ -8731,10 +8419,7 @@
             "maxLength": 128
           },
           "message_index": {
-            "type": [
-              "integer",
-              "null"
-            ],
+            "type": ["integer", "null"],
             "format": "int32"
           }
         },
@@ -8831,27 +8516,18 @@
             }
           },
           "file_length": {
-            "type": [
-              "integer",
-              "null"
-            ],
+            "type": ["integer", "null"],
             "minimum": 0,
             "maximum": 9223372036854775807
           },
           "caption": {
-            "type": [
-              "string",
-              "null"
-            ]
+            "type": ["string", "null"]
           },
           "description": {
             "type": "string"
           },
           "key_timestamp_ms": {
-            "type": [
-              "integer",
-              "null"
-            ],
+            "type": ["integer", "null"],
             "format": "int64"
           },
           "tray_icon_file_name": {
@@ -8884,10 +8560,7 @@
             ]
           },
           "origin_code": {
-            "type": [
-              "integer",
-              "null"
-            ],
+            "type": ["integer", "null"],
             "format": "int32"
           }
         },
@@ -8910,10 +8583,7 @@
                 "$ref": "#/components/schemas/StickerPack"
               },
               "quoted": {
-                "type": [
-                  "object",
-                  "null"
-                ]
+                "type": ["object", "null"]
               }
             },
             "additionalProperties": false
@@ -8942,10 +8612,7 @@
                 "$ref": "#/components/schemas/Album"
               },
               "quoted": {
-                "type": [
-                  "object",
-                  "null"
-                ]
+                "type": ["object", "null"]
               }
             },
             "additionalProperties": false
@@ -9011,30 +8678,18 @@
                     ]
                   },
                   "status_code": {
-                    "type": [
-                      "integer",
-                      "null"
-                    ],
+                    "type": ["integer", "null"],
                     "format": "int32"
                   },
                   "surface_code": {
-                    "type": [
-                      "integer",
-                      "null"
-                    ],
+                    "type": ["integer", "null"],
                     "format": "int32"
                   },
                   "seller": {
-                    "type": [
-                      "string",
-                      "null"
-                    ]
+                    "type": ["string", "null"]
                   },
                   "total": {
-                    "type": [
-                      "object",
-                      "null"
-                    ],
+                    "type": ["object", "null"],
                     "required": [
                       "currency",
                       "amount_1000",
@@ -9066,10 +8721,7 @@
                     "description": "Exact Android decimal value is unscaled divided by 10 to the power scale. Original integer thousandths are retained."
                   },
                   "thumbnail": {
-                    "type": [
-                      "array",
-                      "null"
-                    ],
+                    "type": ["array", "null"],
                     "minItems": 3,
                     "maxItems": 65536,
                     "items": {
@@ -9082,10 +8734,7 @@
                 "additionalProperties": false
               },
               "quoted": {
-                "type": [
-                  "object",
-                  "null"
-                ]
+                "type": ["object", "null"]
               }
             },
             "additionalProperties": false
@@ -9121,22 +8770,13 @@
                     "description": "Claimed user JID, ownership unverified."
                   },
                   "title": {
-                    "type": [
-                      "string",
-                      "null"
-                    ]
+                    "type": ["string", "null"]
                   },
                   "description": {
-                    "type": [
-                      "string",
-                      "null"
-                    ]
+                    "type": ["string", "null"]
                   },
                   "image": {
-                    "type": [
-                      "object",
-                      "null"
-                    ],
+                    "type": ["object", "null"],
                     "required": [
                       "mime_type",
                       "caption",
@@ -9146,38 +8786,23 @@
                     ],
                     "properties": {
                       "mime_type": {
-                        "type": [
-                          "string",
-                          "null"
-                        ]
+                        "type": ["string", "null"]
                       },
                       "caption": {
-                        "type": [
-                          "string",
-                          "null"
-                        ]
+                        "type": ["string", "null"]
                       },
                       "height": {
-                        "type": [
-                          "integer",
-                          "null"
-                        ],
+                        "type": ["integer", "null"],
                         "minimum": 0,
                         "maximum": 4294967295
                       },
                       "width": {
-                        "type": [
-                          "integer",
-                          "null"
-                        ],
+                        "type": ["integer", "null"],
                         "minimum": 0,
                         "maximum": 4294967295
                       },
                       "accessibility_label": {
-                        "type": [
-                          "string",
-                          "null"
-                        ]
+                        "type": ["string", "null"]
                       }
                     },
                     "additionalProperties": false
@@ -9186,10 +8811,7 @@
                 "additionalProperties": false
               },
               "quoted": {
-                "type": [
-                  "object",
-                  "null"
-                ]
+                "type": ["object", "null"]
               }
             },
             "additionalProperties": false
@@ -9219,97 +8841,55 @@
         ],
         "properties": {
           "owner": {
-            "type": [
-              "string",
-              "null"
-            ]
+            "type": ["string", "null"]
           },
           "body": {
-            "type": [
-              "string",
-              "null"
-            ]
+            "type": ["string", "null"]
           },
           "footer": {
-            "type": [
-              "string",
-              "null"
-            ]
+            "type": ["string", "null"]
           },
           "has_image": {
             "type": "boolean"
           },
           "id": {
-            "type": [
-              "string",
-              "null"
-            ]
+            "type": ["string", "null"]
           },
           "title": {
-            "type": [
-              "string",
-              "null"
-            ]
+            "type": ["string", "null"]
           },
           "description": {
-            "type": [
-              "string",
-              "null"
-            ]
+            "type": ["string", "null"]
           },
           "currency": {
-            "type": [
-              "string",
-              "null"
-            ]
+            "type": ["string", "null"]
           },
           "price_amount_1000": {
-            "type": [
-              "integer",
-              "null"
-            ],
+            "type": ["integer", "null"],
             "format": "int64",
             "description": "Price in thousandths"
           },
           "retailer_id": {
-            "type": [
-              "string",
-              "null"
-            ]
+            "type": ["string", "null"]
           },
           "url": {
-            "type": [
-              "string",
-              "null"
-            ]
+            "type": ["string", "null"]
           },
           "image_count": {
-            "type": [
-              "integer",
-              "null"
-            ],
+            "type": ["integer", "null"],
             "minimum": 0,
             "maximum": 4294967295
           },
           "first_image_id": {
-            "type": [
-              "string",
-              "null"
-            ]
+            "type": ["string", "null"]
           },
           "sale_price_amount_1000": {
-            "type": [
-              "integer",
-              "null"
-            ],
+            "type": ["integer", "null"],
             "format": "int64",
             "description": "Sale price in thousandths"
           },
           "signed_url": {
-            "type": [
-              "string",
-              "null"
-            ]
+            "type": ["string", "null"]
           }
         },
         "additionalProperties": false
@@ -9331,10 +8911,7 @@
                 "$ref": "#/components/schemas/ProductCard"
               },
               "quoted": {
-                "type": [
-                  "object",
-                  "null"
-                ]
+                "type": ["object", "null"]
               }
             },
             "additionalProperties": false
@@ -9366,29 +8943,17 @@
                 ],
                 "properties": {
                   "text": {
-                    "type": [
-                      "string",
-                      "null"
-                    ]
+                    "type": ["string", "null"]
                   },
                   "footer": {
-                    "type": [
-                      "string",
-                      "null"
-                    ]
+                    "type": ["string", "null"]
                   },
                   "version": {
-                    "type": [
-                      "integer",
-                      "null"
-                    ],
+                    "type": ["integer", "null"],
                     "format": "int32"
                   },
                   "card_type": {
-                    "type": [
-                      "integer",
-                      "null"
-                    ],
+                    "type": ["integer", "null"],
                     "format": "int32"
                   },
                   "cards": {
@@ -9402,10 +8967,7 @@
                 "additionalProperties": false
               },
               "quoted": {
-                "type": [
-                  "object",
-                  "null"
-                ]
+                "type": ["object", "null"]
               }
             },
             "additionalProperties": false
@@ -9428,22 +8990,13 @@
         ],
         "properties": {
           "title": {
-            "type": [
-              "string",
-              "null"
-            ]
+            "type": ["string", "null"]
           },
           "subtitle": {
-            "type": [
-              "string",
-              "null"
-            ]
+            "type": ["string", "null"]
           },
           "has_media_attachment": {
-            "type": [
-              "boolean",
-              "null"
-            ]
+            "type": ["boolean", "null"]
           },
           "header": {
             "oneOf": [
@@ -9508,24 +9061,15 @@
                         "default": 0
                       },
                       "name": {
-                        "type": [
-                          "string",
-                          "null"
-                        ],
+                        "type": ["string", "null"],
                         "maxLength": 256
                       },
                       "address": {
-                        "type": [
-                          "string",
-                          "null"
-                        ],
+                        "type": ["string", "null"],
                         "maxLength": 1024
                       },
                       "url": {
-                        "type": [
-                          "string",
-                          "null"
-                        ],
+                        "type": ["string", "null"],
                         "maxLength": 8192
                       }
                     },
@@ -9537,28 +9081,16 @@
             ]
           },
           "text": {
-            "type": [
-              "string",
-              "null"
-            ]
+            "type": ["string", "null"]
           },
           "footer": {
-            "type": [
-              "string",
-              "null"
-            ]
+            "type": ["string", "null"]
           },
           "params_json": {
-            "type": [
-              "string",
-              "null"
-            ]
+            "type": ["string", "null"]
           },
           "version": {
-            "type": [
-              "integer",
-              "null"
-            ],
+            "type": ["integer", "null"],
             "format": "int32"
           },
           "buttons": {
@@ -9604,10 +9136,7 @@
                 "$ref": "#/components/schemas/InteractiveCard"
               },
               "quoted": {
-                "type": [
-                  "object",
-                  "null"
-                ]
+                "type": ["object", "null"]
               }
             },
             "additionalProperties": false
@@ -9703,24 +9232,15 @@
                                 "default": 0
                               },
                               "name": {
-                                "type": [
-                                  "string",
-                                  "null"
-                                ],
+                                "type": ["string", "null"],
                                 "maxLength": 256
                               },
                               "address": {
-                                "type": [
-                                  "string",
-                                  "null"
-                                ],
+                                "type": ["string", "null"],
                                 "maxLength": 1024
                               },
                               "url": {
-                                "type": [
-                                  "string",
-                                  "null"
-                                ],
+                                "type": ["string", "null"],
                                 "maxLength": 8192
                               }
                             },
@@ -9735,10 +9255,7 @@
                     "type": "string"
                   },
                   "footer": {
-                    "type": [
-                      "string",
-                      "null"
-                    ]
+                    "type": ["string", "null"]
                   },
                   "template_id": {
                     "type": "string"
@@ -9822,10 +9339,7 @@
                                       ]
                                     },
                                     "interaction": {
-                                      "type": [
-                                        "boolean",
-                                        "null"
-                                      ]
+                                      "type": ["boolean", "null"]
                                     }
                                   },
                                   "additionalProperties": false
@@ -9843,10 +9357,7 @@
                 "additionalProperties": false
               },
               "quoted": {
-                "type": [
-                  "object",
-                  "null"
-                ]
+                "type": ["object", "null"]
               }
             },
             "additionalProperties": false
@@ -9940,24 +9451,15 @@
                                 "default": 0
                               },
                               "name": {
-                                "type": [
-                                  "string",
-                                  "null"
-                                ],
+                                "type": ["string", "null"],
                                 "maxLength": 256
                               },
                               "address": {
-                                "type": [
-                                  "string",
-                                  "null"
-                                ],
+                                "type": ["string", "null"],
                                 "maxLength": 1024
                               },
                               "url": {
-                                "type": [
-                                  "string",
-                                  "null"
-                                ],
+                                "type": ["string", "null"],
                                 "maxLength": 8192
                               }
                             },
@@ -10048,10 +9550,7 @@
                 "additionalProperties": false
               },
               "quoted": {
-                "type": [
-                  "object",
-                  "null"
-                ]
+                "type": ["object", "null"]
               }
             },
             "additionalProperties": false
@@ -10143,10 +9642,7 @@
                     }
                   },
                   "catalog": {
-                    "type": [
-                      "object",
-                      "null"
-                    ],
+                    "type": ["object", "null"],
                     "required": [
                       "owner",
                       "header_id",
@@ -10161,10 +9657,7 @@
                         "type": "string"
                       },
                       "thumbnail": {
-                        "type": [
-                          "array",
-                          "null"
-                        ],
+                        "type": ["array", "null"],
                         "items": {
                           "type": "integer",
                           "minimum": 0,
@@ -10201,10 +9694,7 @@
                 "additionalProperties": false
               },
               "quoted": {
-                "type": [
-                  "object",
-                  "null"
-                ]
+                "type": ["object", "null"]
               }
             },
             "additionalProperties": false
@@ -10299,10 +9789,7 @@
                             "maximum": 4294967295
                           },
                           "carousel": {
-                            "type": [
-                              "integer",
-                              "null"
-                            ],
+                            "type": ["integer", "null"],
                             "minimum": 0,
                             "maximum": 4294967295
                           }
@@ -10377,10 +9864,7 @@
                 ]
               },
               "quoted": {
-                "type": [
-                  "object",
-                  "null"
-                ]
+                "type": ["object", "null"]
               }
             },
             "additionalProperties": false
@@ -10402,10 +9886,7 @@
             ],
             "properties": {
               "quoted": {
-                "type": [
-                  "object",
-                  "null"
-                ]
+                "type": ["object", "null"]
               }
             },
             "additionalProperties": false
@@ -10458,10 +9939,7 @@
                 ]
               },
               "duration_secs": {
-                "type": [
-                  "integer",
-                  "null"
-                ],
+                "type": ["integer", "null"],
                 "format": "int64"
               },
               "participants": {
@@ -10534,25 +10012,16 @@
                     "maxLength": 100
                   },
                   "caption": {
-                    "type": [
-                      "string",
-                      "null"
-                    ],
+                    "type": ["string", "null"],
                     "maxLength": 65536
                   },
                   "admin_expiration_ms": {
-                    "type": [
-                      "integer",
-                      "null"
-                    ],
+                    "type": ["integer", "null"],
                     "format": "int64",
                     "description": "Admin expiration in milliseconds, including zero. Null for follower invitations."
                   },
                   "thumbnail": {
-                    "type": [
-                      "array",
-                      "null"
-                    ],
+                    "type": ["array", "null"],
                     "maxItems": 65536,
                     "items": {
                       "type": "integer",
@@ -10564,10 +10033,7 @@
                 "additionalProperties": false
               },
               "quoted": {
-                "type": [
-                  "object",
-                  "null"
-                ]
+                "type": ["object", "null"]
               }
             },
             "additionalProperties": false
@@ -10597,10 +10063,7 @@
                 "type": "string"
               },
               "quoted": {
-                "type": [
-                  "object",
-                  "null"
-                ]
+                "type": ["object", "null"]
               },
               "style": {
                 "type": "object",
@@ -10611,26 +10074,17 @@
                 ],
                 "properties": {
                   "text_argb": {
-                    "type": [
-                      "integer",
-                      "null"
-                    ],
+                    "type": ["integer", "null"],
                     "minimum": 0,
                     "maximum": 4294967295
                   },
                   "background_argb": {
-                    "type": [
-                      "integer",
-                      "null"
-                    ],
+                    "type": ["integer", "null"],
                     "minimum": 0,
                     "maximum": 4294967295
                   },
                   "font": {
-                    "type": [
-                      "string",
-                      "null"
-                    ],
+                    "type": ["string", "null"],
                     "enum": [
                       "SansSerif",
                       "Serif",
@@ -10677,10 +10131,7 @@
                     "type": "string"
                   },
                   "quoted": {
-                    "type": [
-                      "object",
-                      "null"
-                    ]
+                    "type": ["object", "null"]
                   },
                   "style": {
                     "type": "object",
@@ -10691,26 +10142,17 @@
                     ],
                     "properties": {
                       "text_argb": {
-                        "type": [
-                          "integer",
-                          "null"
-                        ],
+                        "type": ["integer", "null"],
                         "minimum": 0,
                         "maximum": 4294967295
                       },
                       "background_argb": {
-                        "type": [
-                          "integer",
-                          "null"
-                        ],
+                        "type": ["integer", "null"],
                         "minimum": 0,
                         "maximum": 4294967295
                       },
                       "font": {
-                        "type": [
-                          "string",
-                          "null"
-                        ],
+                        "type": ["string", "null"],
                         "enum": [
                           "SansSerif",
                           "Serif",
@@ -10781,10 +10223,7 @@
                     "additionalProperties": false
                   },
                   "participant": {
-                    "type": [
-                      "string",
-                      "null"
-                    ]
+                    "type": ["string", "null"]
                   }
                 },
                 "additionalProperties": false
@@ -10840,10 +10279,7 @@
                     "additionalProperties": false
                   },
                   "participant": {
-                    "type": [
-                      "string",
-                      "null"
-                    ]
+                    "type": ["string", "null"]
                   }
                 },
                 "additionalProperties": false
@@ -10883,10 +10319,7 @@
                         "type": "string"
                       },
                       "quoted": {
-                        "type": [
-                          "object",
-                          "null"
-                        ]
+                        "type": ["object", "null"]
                       },
                       "style": {
                         "type": "object",
@@ -10897,26 +10330,17 @@
                         ],
                         "properties": {
                           "text_argb": {
-                            "type": [
-                              "integer",
-                              "null"
-                            ],
+                            "type": ["integer", "null"],
                             "minimum": 0,
                             "maximum": 4294967295
                           },
                           "background_argb": {
-                            "type": [
-                              "integer",
-                              "null"
-                            ],
+                            "type": ["integer", "null"],
                             "minimum": 0,
                             "maximum": 4294967295
                           },
                           "font": {
-                            "type": [
-                              "string",
-                              "null"
-                            ],
+                            "type": ["string", "null"],
                             "enum": [
                               "SansSerif",
                               "Serif",
@@ -10992,16 +10416,10 @@
                         "additionalProperties": false
                       },
                       "caption": {
-                        "type": [
-                          "string",
-                          "null"
-                        ]
+                        "type": ["string", "null"]
                       },
                       "quoted": {
-                        "type": [
-                          "object",
-                          "null"
-                        ]
+                        "type": ["object", "null"]
                       }
                     },
                     "additionalProperties": false
@@ -11069,16 +10487,10 @@
                     "additionalProperties": false
                   },
                   "caption": {
-                    "type": [
-                      "string",
-                      "null"
-                    ]
+                    "type": ["string", "null"]
                   },
                   "quoted": {
-                    "type": [
-                      "object",
-                      "null"
-                    ]
+                    "type": ["object", "null"]
                   }
                 },
                 "additionalProperties": false
@@ -11135,16 +10547,10 @@
                     "additionalProperties": false
                   },
                   "caption": {
-                    "type": [
-                      "string",
-                      "null"
-                    ]
+                    "type": ["string", "null"]
                   },
                   "quoted": {
-                    "type": [
-                      "object",
-                      "null"
-                    ]
+                    "type": ["object", "null"]
                   }
                 },
                 "additionalProperties": false
@@ -11205,17 +10611,11 @@
                     "minLength": 1
                   },
                   "from_account": {
-                    "type": [
-                      "boolean",
-                      "null"
-                    ],
+                    "type": ["boolean", "null"],
                     "description": "Null when authorship is unresolved."
                   },
                   "participant": {
-                    "type": [
-                      "string",
-                      "null"
-                    ]
+                    "type": ["string", "null"]
                   }
                 },
                 "additionalProperties": false
@@ -11233,17 +10633,11 @@
                     "minLength": 1
                   },
                   "from_account": {
-                    "type": [
-                      "boolean",
-                      "null"
-                    ],
+                    "type": ["boolean", "null"],
                     "description": "Null when authorship is unresolved."
                   },
                   "participant": {
-                    "type": [
-                      "string",
-                      "null"
-                    ]
+                    "type": ["string", "null"]
                   }
                 },
                 "additionalProperties": false
@@ -11303,10 +10697,7 @@
                 "additionalProperties": false
               },
               "participant": {
-                "type": [
-                  "string",
-                  "null"
-                ]
+                "type": ["string", "null"]
               },
               "sticker_key": {
                 "type": "string",
@@ -11369,10 +10760,7 @@
                     "type": "boolean"
                   },
                   "participant": {
-                    "type": [
-                      "string",
-                      "null"
-                    ]
+                    "type": ["string", "null"]
                   }
                 },
                 "additionalProperties": false
@@ -11381,10 +10769,7 @@
                 "type": "string"
               },
               "thumbnail": {
-                "type": [
-                  "array",
-                  "null"
-                ],
+                "type": ["array", "null"],
                 "items": {
                   "type": "integer",
                   "minimum": 0,
@@ -11440,10 +10825,7 @@
                 ]
               },
               "link": {
-                "type": [
-                  "object",
-                  "null"
-                ],
+                "type": ["object", "null"],
                 "required": [
                   "matched_text",
                   "title",
@@ -11459,17 +10841,11 @@
                     "maxLength": 4097
                   },
                   "title": {
-                    "type": [
-                      "string",
-                      "null"
-                    ],
+                    "type": ["string", "null"],
                     "maxLength": 65536
                   },
                   "description": {
-                    "type": [
-                      "string",
-                      "null"
-                    ],
+                    "type": ["string", "null"],
                     "maxLength": 65536
                   },
                   "kind": {
@@ -11489,10 +10865,7 @@
                     "description": "Optional V2 group invite category on accepted status links. Omitted for absent field 29 and older records. Explicit zero or an unrecognized integer maps to Default. Legacy field 26 is ignored. A sender claim only."
                   },
                   "thumbnail": {
-                    "type": [
-                      "array",
-                      "null"
-                    ],
+                    "type": ["array", "null"],
                     "items": {
                       "type": "integer",
                       "minimum": 0,
@@ -11529,17 +10902,11 @@
             ],
             "properties": {
               "server_id": {
-                "type": [
-                  "integer",
-                  "null"
-                ],
+                "type": ["integer", "null"],
                 "format": "int32"
               },
               "prompt": {
-                "type": [
-                  "string",
-                  "null"
-                ]
+                "type": ["string", "null"]
               },
               "media": {
                 "enum": [
@@ -11595,10 +10962,7 @@
                 ]
               },
               "channel": {
-                "type": [
-                  "object",
-                  "null"
-                ],
+                "type": ["object", "null"],
                 "required": [
                   "jid",
                   "server_message_id",
@@ -11619,16 +10983,10 @@
                     "type": "string"
                   },
                   "profile_name": {
-                    "type": [
-                      "string",
-                      "null"
-                    ]
+                    "type": ["string", "null"]
                   },
                   "accessibility_text": {
-                    "type": [
-                      "string",
-                      "null"
-                    ]
+                    "type": ["string", "null"]
                   },
                   "kind": {
                     "enum": [
@@ -11642,16 +11000,10 @@
                 "additionalProperties": false
               },
               "business_owner": {
-                "type": [
-                  "string",
-                  "null"
-                ]
+                "type": ["string", "null"]
               },
               "bot": {
-                "type": [
-                  "string",
-                  "null"
-                ]
+                "type": ["string", "null"]
               }
             },
             "additionalProperties": false
@@ -11680,34 +11032,19 @@
             ],
             "properties": {
               "cannot_be_reacted_to": {
-                "type": [
-                  "boolean",
-                  "null"
-                ]
+                "type": ["boolean", "null"]
               },
               "cannot_be_ranked": {
-                "type": [
-                  "boolean",
-                  "null"
-                ]
+                "type": ["boolean", "null"]
               },
               "can_be_reshared": {
-                "type": [
-                  "boolean",
-                  "null"
-                ]
+                "type": ["boolean", "null"]
               },
               "can_receive_multi_react": {
-                "type": [
-                  "boolean",
-                  "null"
-                ]
+                "type": ["boolean", "null"]
               },
               "reshare_score": {
-                "type": [
-                  "integer",
-                  "null"
-                ],
+                "type": ["integer", "null"],
                 "minimum": 0,
                 "maximum": 2147483647
               }
@@ -11791,10 +11128,7 @@
                     ]
                   },
                   "group": {
-                    "type": [
-                      "boolean",
-                      "null"
-                    ]
+                    "type": ["boolean", "null"]
                   },
                   "credits": {
                     "type": "array",
@@ -11997,23 +11331,14 @@
                 "additionalProperties": false
               },
               "ranking_version": {
-                "type": [
-                  "integer",
-                  "null"
-                ],
+                "type": ["integer", "null"],
                 "format": "int32"
               },
               "poster_status_id": {
-                "type": [
-                  "string",
-                  "null"
-                ]
+                "type": ["string", "null"]
               },
               "audience": {
-                "type": [
-                  "object",
-                  "null"
-                ],
+                "type": ["object", "null"],
                 "required": [
                   "kind",
                   "list_name",
@@ -12034,22 +11359,13 @@
                     ]
                   },
                   "list_name": {
-                    "type": [
-                      "string",
-                      "null"
-                    ]
+                    "type": ["string", "null"]
                   },
                   "list_emoji": {
-                    "type": [
-                      "string",
-                      "null"
-                    ]
+                    "type": ["string", "null"]
                   },
                   "org_id": {
-                    "type": [
-                      "string",
-                      "null"
-                    ]
+                    "type": ["string", "null"]
                   }
                 },
                 "additionalProperties": false
@@ -12098,44 +11414,26 @@
                 "description": "Optional sticker key timestamp in milliseconds with signed Android long overflow. Separate from sent_timestamp."
               },
               "accessibility_label": {
-                "type": [
-                  "string",
-                  "null"
-                ]
+                "type": ["string", "null"]
               },
               "emojis": {
-                "type": [
-                  "string",
-                  "null"
-                ]
+                "type": ["string", "null"]
               },
               "premium": {
-                "type": [
-                  "integer",
-                  "null"
-                ],
+                "type": ["integer", "null"],
                 "format": "int32"
               },
               "sent_timestamp": {
-                "type": [
-                  "integer",
-                  "null"
-                ],
+                "type": ["integer", "null"],
                 "format": "int64"
               },
               "first_frame_length": {
-                "type": [
-                  "integer",
-                  "null"
-                ],
+                "type": ["integer", "null"],
                 "minimum": 1,
                 "maximum": 2147483647
               },
               "first_frame_sidecar": {
-                "type": [
-                  "array",
-                  "null"
-                ],
+                "type": ["array", "null"],
                 "items": {
                   "type": "integer",
                   "minimum": 0,
@@ -12144,10 +11442,7 @@
                 "maxItems": 10240
               },
               "thumbnail": {
-                "type": [
-                  "array",
-                  "null"
-                ],
+                "type": ["array", "null"],
                 "items": {
                   "type": "integer",
                   "minimum": 0,
@@ -12248,42 +11543,27 @@
                   ],
                   "properties": {
                     "height": {
-                      "type": [
-                        "integer",
-                        "null"
-                      ],
+                      "type": ["integer", "null"],
                       "minimum": 0,
                       "maximum": 4294967295
                     },
                     "width": {
-                      "type": [
-                        "integer",
-                        "null"
-                      ],
+                      "type": ["integer", "null"],
                       "minimum": 0,
                       "maximum": 4294967295
                     },
                     "file_length": {
-                      "type": [
-                        "integer",
-                        "null"
-                      ],
+                      "type": ["integer", "null"],
                       "minimum": 0,
                       "maximum": 18446744073709551615
                     },
                     "bitrate": {
-                      "type": [
-                        "integer",
-                        "null"
-                      ],
+                      "type": ["integer", "null"],
                       "minimum": 0,
                       "maximum": 4294967295
                     },
                     "quality": {
-                      "type": [
-                        "string",
-                        "null"
-                      ],
+                      "type": ["string", "null"],
                       "enum": [
                         "undefined",
                         "low",
@@ -12361,10 +11641,7 @@
                     }
                   },
                   "mid_quality_sha256": {
-                    "type": [
-                      "array",
-                      "null"
-                    ],
+                    "type": ["array", "null"],
                     "minItems": 32,
                     "maxItems": 32,
                     "items": {
@@ -12374,10 +11651,7 @@
                     }
                   },
                   "mid_quality_encrypted_sha256": {
-                    "type": [
-                      "array",
-                      "null"
-                    ],
+                    "type": ["array", "null"],
                     "minItems": 32,
                     "maxItems": 32,
                     "items": {
@@ -12491,16 +11765,10 @@
                                   "type": "string"
                                 },
                                 "profile_name": {
-                                  "type": [
-                                    "string",
-                                    "null"
-                                  ]
+                                  "type": ["string", "null"]
                                 },
                                 "accessibility_text": {
-                                  "type": [
-                                    "string",
-                                    "null"
-                                  ]
+                                  "type": ["string", "null"]
                                 },
                                 "kind": {
                                   "enum": [
@@ -12530,10 +11798,7 @@
                               ],
                               "properties": {
                                 "stanza_id": {
-                                  "type": [
-                                    "string",
-                                    "null"
-                                  ]
+                                  "type": ["string", "null"]
                                 },
                                 "style": {
                                   "enum": [
@@ -12640,72 +11905,45 @@
                 }
               },
               "accessibility_label": {
-                "type": [
-                  "string",
-                  "null"
-                ]
+                "type": ["string", "null"]
               },
               "width": {
                 "description": "Raw declared width. Android assignment depends on projector mode, F2D.A06 and chat JID type.",
                 "x-library": ["whatsapp_api::model::message::MediaDisplay::dimension_writes"],
-                "type": [
-                  "integer",
-                  "null"
-                ],
+                "type": ["integer", "null"],
                 "minimum": 0,
                 "maximum": 4294967295
               },
               "height": {
                 "description": "Raw declared height. Android assignment depends on projector mode, F2D.A06 and chat JID type.",
                 "x-library": ["whatsapp_api::model::message::MediaDisplay::dimension_writes"],
-                "type": [
-                  "integer",
-                  "null"
-                ],
+                "type": ["integer", "null"],
                 "minimum": 0,
                 "maximum": 4294967295
               },
               "seconds": {
-                "type": [
-                  "integer",
-                  "null"
-                ],
+                "type": ["integer", "null"],
                 "minimum": 0,
                 "maximum": 4294967295
               },
               "gif_playback": {
-                "type": [
-                  "boolean",
-                  "null"
-                ]
+                "type": ["boolean", "null"]
               },
               "voice_note": {
-                "type": [
-                  "boolean",
-                  "null"
-                ]
+                "type": ["boolean", "null"]
               },
               "title": {
                 "description": "Document title. New ordinary events omit empty titles, captions and filenames and cap each at 65536 Unicode code points. The same caption rule applies to images and videos.",
                 "maxLength": 65536,
-                "type": [
-                  "string",
-                  "null"
-                ]
+                "type": ["string", "null"]
               },
               "page_count": {
-                "type": [
-                  "integer",
-                  "null"
-                ],
+                "type": ["integer", "null"],
                 "minimum": 0,
                 "maximum": 4294967295
               },
               "contact_vcard": {
-                "type": [
-                  "boolean",
-                  "null"
-                ]
+                "type": ["boolean", "null"]
               },
               "remote_thumbnail": {
                 "type": "object",
@@ -12733,26 +11971,17 @@
                 ]
               },
               "thumbnail_width": {
-                "type": [
-                  "integer",
-                  "null"
-                ],
+                "type": ["integer", "null"],
                 "minimum": 0,
                 "maximum": 4294967295
               },
               "thumbnail_height": {
-                "type": [
-                  "integer",
-                  "null"
-                ],
+                "type": ["integer", "null"],
                 "minimum": 0,
                 "maximum": 4294967295
               },
               "thumbnail": {
-                "type": [
-                  "array",
-                  "null"
-                ],
+                "type": ["array", "null"],
                 "items": {
                   "type": "integer",
                   "minimum": 0,
@@ -12785,10 +12014,7 @@
                 ],
                 "properties": {
                   "quoted": {
-                    "type": [
-                      "object",
-                      "null"
-                    ]
+                    "type": ["object", "null"]
                   }
                 },
                 "additionalProperties": false
@@ -12925,22 +12151,13 @@
                     "pattern": "^[A-Za-z0-9_.:-]{1,128}$"
                   },
                   "from_me": {
-                    "type": [
-                      "boolean",
-                      "null"
-                    ]
+                    "type": ["boolean", "null"]
                   },
                   "remote_jid": {
-                    "type": [
-                      "string",
-                      "null"
-                    ]
+                    "type": ["string", "null"]
                   },
                   "participant": {
-                    "type": [
-                      "string",
-                      "null"
-                    ]
+                    "type": ["string", "null"]
                   },
                   "sender_timestamp_ms": {
                     "type": "integer",
@@ -12969,10 +12186,7 @@
             ],
             "properties": {
               "quoted": {
-                "type": [
-                  "object",
-                  "null"
-                ]
+                "type": ["object", "null"]
               },
               "snapshot": {
                 "type": "object",
@@ -13007,10 +12221,7 @@
                     "default": 0
                   },
                   "caption": {
-                    "type": [
-                      "string",
-                      "null"
-                    ]
+                    "type": ["string", "null"]
                   },
                   "sequence": {
                     "type": "integer",
@@ -13074,34 +12285,22 @@
                     "default": 0
                   },
                   "name": {
-                    "type": [
-                      "string",
-                      "null"
-                    ],
+                    "type": ["string", "null"],
                     "maxLength": 256
                   },
                   "address": {
-                    "type": [
-                      "string",
-                      "null"
-                    ],
+                    "type": ["string", "null"],
                     "maxLength": 1024
                   },
                   "url": {
-                    "type": [
-                      "string",
-                      "null"
-                    ],
+                    "type": ["string", "null"],
                     "maxLength": 8192
                   }
                 },
                 "additionalProperties": false
               },
               "quoted": {
-                "type": [
-                  "object",
-                  "null"
-                ]
+                "type": ["object", "null"]
               }
             },
             "additionalProperties": false
@@ -13140,22 +12339,13 @@
                         ],
                         "properties": {
                           "display_name": {
-                            "type": [
-                              "string",
-                              "null"
-                            ]
+                            "type": ["string", "null"]
                           },
                           "vcard": {
-                            "type": [
-                              "string",
-                              "null"
-                            ]
+                            "type": ["string", "null"]
                           },
                           "is_self_contact": {
-                            "type": [
-                              "boolean",
-                              "null"
-                            ]
+                            "type": ["boolean", "null"]
                           }
                         },
                         "additionalProperties": false
@@ -13177,10 +12367,7 @@
                         ],
                         "properties": {
                           "display_name": {
-                            "type": [
-                              "string",
-                              "null"
-                            ]
+                            "type": ["string", "null"]
                           },
                           "vcards": {
                             "type": "array",
@@ -13199,10 +12386,7 @@
                 ]
               },
               "quoted": {
-                "type": [
-                  "object",
-                  "null"
-                ],
+                "type": ["object", "null"],
                 "description": "Optional resolved MessageRef in the same chat."
               }
             },
@@ -13363,10 +12547,7 @@
             "type": "boolean"
           },
           "sender_timestamp": {
-            "type": [
-              "integer",
-              "null"
-            ],
+            "type": ["integer", "null"],
             "format": "int64",
             "description": "BV3.timestampMs field 3 in milliseconds. Signed wire value; absent differs from explicit zero. Not stanza time or local observation time."
           },
@@ -13399,17 +12580,11 @@
             "description": "Event type (message, receipt, action, etc.). group_history_notice is a typed received control notice; it is not counted as a human reply or completed history transfer."
           },
           "chat": {
-            "type": [
-              "string",
-              "null"
-            ],
+            "type": ["string", "null"],
             "description": "Chat/contact JID if applicable"
           },
           "id": {
-            "type": [
-              "string",
-              "null"
-            ],
+            "type": ["string", "null"],
             "description": "Event-specific identifier"
           },
           "payload": {
@@ -13527,17 +12702,11 @@
             "description": "A newly inspected matched=false block/unblock result left the cache unresolved. Cleared only by a later admitted full snapshot, not no-list/unchanged replies. False is not proof of global native freshness or repair of historical already-inspected results."
           },
           "fetch_queued_id": {
-            "type": [
-              "string",
-              "null"
-            ],
+            "type": ["string", "null"],
             "description": "ID of an explicitly queued refresh; queueing is not transmission."
           },
           "fetch_note": {
-            "type": [
-              "string",
-              "null"
-            ],
+            "type": ["string", "null"],
             "description": "Existing queued-operation note, absent when no refresh was requested."
           },
           "blocked": {
@@ -13555,16 +12724,10 @@
                   "description": "Masked cached contact JID."
                 },
                 "display_name": {
-                  "type": [
-                    "string",
-                    "null"
-                  ]
+                  "type": ["string", "null"]
                 },
                 "username": {
-                  "type": [
-                    "string",
-                    "null"
-                  ]
+                  "type": ["string", "null"]
                 }
               }
             },
@@ -13724,10 +12887,7 @@
             "description": "Number of reconnection attempts"
           },
           "ended_by": {
-            "type": [
-              "string",
-              "null"
-            ],
+            "type": ["string", "null"],
             "enum": [
               "timeout",
               "signal",
@@ -13889,10 +13049,7 @@
             "description": "Phone number in masked format (e.g., +1 (555) ***-1234)"
           },
           "registration_state": {
-            "type": [
-              "string",
-              "null"
-            ],
+            "type": ["string", "null"],
             "description": "Saved registration attempt state (unregistered, preparing, challenge_pending, needs_user_action, email_challenge_required, email_code_pending, verifying, outcome_unknown, registered, cooling_down, blocked) or none when no attempt exists"
           },
           "registered": {
@@ -13900,24 +13057,15 @@
             "description": "True if the account is registered with WhatsApp"
           },
           "last_authenticated_at": {
-            "type": [
-              "string",
-              "null"
-            ],
+            "type": ["string", "null"],
             "description": "ISO 8601 timestamp of last successful authentication"
           },
           "login_checkpoint": {
-            "type": [
-              "string",
-              "null"
-            ],
+            "type": ["string", "null"],
             "description": "Last primary-login checkpoint: success, refused, outcome_unknown, or none"
           },
           "login_failure_code": {
-            "type": [
-              "integer",
-              "null"
-            ],
+            "type": ["integer", "null"],
             "description": "Numeric server reason retained with a refused login, when present"
           },
           "account_access": {
@@ -14296,10 +13444,7 @@
             "description": "Hash of local session lookup key; not a contact address."
           },
           "pinned_fingerprint": {
-            "type": [
-              "string",
-              "null"
-            ],
+            "type": ["string", "null"],
             "pattern": "^[a-f0-9]{64}$",
             "description": "SHA-256 of serialized public identity, not a WhatsApp safety number."
           },
@@ -14308,18 +13453,12 @@
             "description": "Serialized session exists; not proof it is usable."
           },
           "session_fingerprint": {
-            "type": [
-              "string",
-              "null"
-            ],
+            "type": ["string", "null"],
             "pattern": "^[a-f0-9]{64}$",
             "description": "SHA-256 of serialized public identity, not a WhatsApp safety number."
           },
           "session_pin_matches": {
-            "type": [
-              "boolean",
-              "null"
-            ],
+            "type": ["boolean", "null"],
             "description": "Null when pin or current-session identity is absent."
           },
           "device_key_coverage": {
@@ -14345,10 +13484,7 @@
             "description": "Null before any local decision. Missing field in old inspection output defaults to null."
           },
           "primary_device_version": {
-            "type": [
-              "integer",
-              "null"
-            ],
+            "type": ["integer", "null"],
             "format": "int64",
             "description": "APK 37.71 0Z7.A02-style exact-user primary-change counter. Null before a change tracked by this client; first tracked change is 1, later changes use Java signed-long wrapping addition. Changes commit atomically with authenticated primary replacement/archive and refresh intent. PN and LID namespaces stay separate; own/companion/agent follow-up exclusions remain. Not server state, historical completeness, a signed device-list version or a timestamp. Legacy serialized inspection defaults to null. See docs/protocol/primary-device-version.md."
           }
@@ -14366,10 +13502,7 @@
             "$ref": "#/components/schemas/PeerPinState"
           },
           "pins_agree": {
-            "type": [
-              "boolean",
-              "null"
-            ],
+            "type": ["boolean", "null"],
             "description": "PN and LID pins are byte-identical; null when either pin is missing."
           },
           "authenticated_transition_from_phone_pin": {
@@ -14410,10 +13543,7 @@
             "description": "Hash of saved primary LID session address."
           },
           "pin_matches": {
-            "type": [
-              "boolean",
-              "null"
-            ],
+            "type": ["boolean", "null"],
             "description": "Null when no saved pin exists for this mapped alias."
           }
         }
@@ -14447,34 +13577,22 @@
             "description": "Verified bundle means a saved authenticated directory response has a valid signed device key; it does not mean human verification."
           },
           "server_error_code": {
-            "type": [
-              "integer",
-              "null"
-            ],
+            "type": ["integer", "null"],
             "minimum": -2147483648,
             "maximum": 2147483647,
             "description": "Signed Java Integer code from a unique root refusal or the unique matching primary user error. Null for ambiguous/unmatched replies, even if generic action history stores another user's first error code. Raw text is never exposed; codes do not establish server internals or override waits."
           },
           "fingerprint": {
-            "type": [
-              "string",
-              "null"
-            ],
+            "type": ["string", "null"],
             "pattern": "^[a-f0-9]{64}$",
             "description": "SHA-256 of serialized public directory identity; not a safety number."
           },
           "signature_valid": {
-            "type": [
-              "boolean",
-              "null"
-            ],
+            "type": ["boolean", "null"],
             "description": "Null when the bundle cannot be checked."
           },
           "phone_pin_matches": {
-            "type": [
-              "boolean",
-              "null"
-            ],
+            "type": ["boolean", "null"],
             "description": "Directory identity equals the saved PN pin; null when either is missing."
           },
           "linked_pin_matches": {
@@ -14484,10 +13602,7 @@
             }
           },
           "failure": {
-            "type": [
-              "string",
-              "null"
-            ],
+            "type": ["string", "null"],
             "enum": [
               "envelope",
               "user_set",
@@ -14524,31 +13639,19 @@
             "description": "Complete caller-selected raw 32-byte public identity-key inventory. Serialized prefix is added internally; duplicates retained. 128 is a local resource limit, not an APK limit."
           },
           "lid_jid": {
-            "type": [
-              "string",
-              "null"
-            ],
+            "type": ["string", "null"],
             "description": "Optional for display-only/V3 export/comparison; required for V4 QR export/comparison. V4 requires plain primary @lid with user equal to display_identifier. V3 supports the traced numeric primary subset including zero-device suffixes and retains supplied text on export. Comparison normalizes zero suffixes. Native QR carries full JID text, not the display user."
           },
           "pn_identifier": {
-            "type": [
-              "string",
-              "null"
-            ],
+            "type": ["string", "null"],
             "description": "Caller-selected stable PN for native V3/V4. ASCII without NUL, <=256 bytes; no automatic normalization. V4 local export omits PN with present username; V3 retains it on both sides. V3 CLI display/export requires equality to display_identifier; library export and comparison permit LID-only inputs."
           },
           "username_identifier": {
-            "type": [
-              "string",
-              "null"
-            ],
+            "type": ["string", "null"],
             "description": "Caller-selected ASCII native V3/V4 QR username, without NUL and <=256 bytes. Present even when empty; field presence differs from absence."
           },
           "hosted_state": {
-            "type": [
-              "string",
-              "null"
-            ],
+            "type": ["string", "null"],
             "enum": [
               "e2ee",
               "hosted",
@@ -14674,10 +13777,7 @@
             "minimum": 0
           },
           "notified_hash_matches": {
-            "type": [
-              "boolean",
-              "null"
-            ],
+            "type": ["boolean", "null"],
             "description": "Agreement with saved notification hash; null when untested."
           },
           "device_authority": {
@@ -14808,17 +13908,11 @@
             "description": "status == 0 only; no active scheme/inventory, human or server verification claim."
           },
           "payload_version": {
-            "type": [
-              "integer",
-              "null"
-            ],
+            "type": ["integer", "null"],
             "description": "Decoded version or null before it is available. Unsupported decoded versions return -10."
           },
           "orientation": {
-            "type": [
-              "string",
-              "null"
-            ],
+            "type": ["string", "null"],
             "enum": [
               "local_first",
               "remote_first",
@@ -14904,17 +13998,11 @@
             "description": "status == 0 only; no active scheme/inventory, human or server verification claim."
           },
           "payload_version": {
-            "type": [
-              "integer",
-              "null"
-            ],
+            "type": ["integer", "null"],
             "description": "Decoded version or null before it is available. Unsupported decoded versions return -10."
           },
           "orientation": {
-            "type": [
-              "string",
-              "null"
-            ],
+            "type": ["string", "null"],
             "enum": [
               "local_first",
               "remote_first",
@@ -15007,10 +14095,7 @@
             "type": "boolean"
           },
           "primary_pin_matches": {
-            "type": [
-              "boolean",
-              "null"
-            ],
+            "type": ["boolean", "null"],
             "description": "Unknown when binding/pin absent; false if changed."
           },
           "companions_current": {
@@ -15048,10 +14133,7 @@
             "description": "Identity-only read lifecycle; received does not mean adopted or human verified."
           },
           "failure": {
-            "type": [
-              "string",
-              "null"
-            ],
+            "type": ["string", "null"],
             "enum": [
               "envelope",
               "user_set",
@@ -15062,33 +14144,21 @@
             "description": "Fixed local parser failure; null otherwise. No raw private input."
           },
           "server_error_code": {
-            "type": [
-              "integer",
-              "null"
-            ],
+            "type": ["integer", "null"],
             "minimum": -2147483648,
             "maximum": 2147483647,
             "description": "Signed Java integer from the correlated outer or selected-user refusal; malformed or overflowing code is null. Root errors cannot override an outer result. No guessed wait or raw text."
           },
           "fingerprint": {
-            "type": [
-              "string",
-              "null"
-            ],
+            "type": ["string", "null"],
             "description": "SHA-256 of type 5 plus first 32 public bytes; diagnostic, not safety number."
           },
           "pin_matches": {
-            "type": [
-              "boolean",
-              "null"
-            ],
+            "type": ["boolean", "null"],
             "description": "Exact queried namespace pin comparison; null if absent. No PN/LID alias guess."
           },
           "device_identity_present": {
-            "type": [
-              "boolean",
-              "null"
-            ],
+            "type": ["boolean", "null"],
             "description": "Optional ADV node presence; no signature validity claim."
           }
         },
@@ -15110,10 +14180,7 @@
             "description": "Positive for newly ingested in only. False for out/invalid/malformed/refused, not proof of absence without checking type/error. Historical rows preserve their original value."
           },
           "contact_type": {
-            "type": [
-              "string",
-              "null"
-            ],
+            "type": ["string", "null"],
             "enum": [
               "in",
               "out",
@@ -15123,17 +14190,11 @@
             "description": "Exact recognized server contact type; null for historical rows, top-level refusals and missing/unsupported type."
           },
           "jid": {
-            "type": [
-              "object",
-              "null"
-            ],
+            "type": ["object", "null"],
             "description": "Optional private Jid model returned by server; presence does not determine contact type."
           },
           "lid": {
-            "type": [
-              "object",
-              "null"
-            ],
+            "type": ["object", "null"],
             "description": "Optional private plain LID Jid model from val after successful LID protocol metadata."
           },
           "checked_at": {
@@ -15141,10 +14202,7 @@
             "description": "Saved local ingestion time, milliseconds since Unix epoch."
           },
           "error": {
-            "type": [
-              "string",
-              "null"
-            ],
+            "type": ["string", "null"],
             "description": "Sanitized server refusal or fixed local missing_contact_type/unsupported_contact_type; not a definitive account-absence result."
           }
         }
@@ -15171,10 +14229,7 @@
             ]
           },
           "addressed_devices": {
-            "type": [
-              "integer",
-              "null"
-            ],
+            "type": ["integer", "null"],
             "minimum": 0,
             "description": "Frozen original device count; null when unestablished."
           },
@@ -15255,10 +14310,7 @@
             "description": "All saved statuses are Answered; not current cryptographic admission, send permission or peer trust."
           },
           "blocking_reason": {
-            "type": [
-              "string",
-              "null"
-            ],
+            "type": ["string", "null"],
             "enum": [
               null,
               "query_refused",
@@ -15307,10 +14359,7 @@
             "description": "Last saved preparation stage. An interrupted stage remains reserved and is not automatically resumed."
           },
           "blocking_reason": {
-            "type": [
-              "string",
-              "null"
-            ],
+            "type": ["string", "null"],
             "enum": [
               null,
               "unsupported_content",
@@ -15335,18 +14384,12 @@
             "description": "Fixed local diagnostic; null when no explicit refusal/timeout was recorded. No raw server text."
           },
           "recipients": {
-            "type": [
-              "integer",
-              "null"
-            ],
+            "type": ["integer", "null"],
             "minimum": 0,
             "description": "Frozen other-member count after routing, null before resolution."
           },
           "devices": {
-            "type": [
-              "integer",
-              "null"
-            ],
+            "type": ["integer", "null"],
             "minimum": 0,
             "description": "Frozen addressed-device count after complete device planning, null before resolution."
           },
@@ -15404,10 +14447,7 @@
             "description": "Actual send target user namespaces, redacted; empty only without a snapshot."
           },
           "device_receipts": {
-            "type": [
-              "array",
-              "null"
-            ],
+            "type": ["array", "null"],
             "items": {
               "$ref": "#/components/schemas/OriginalDeviceReceipt"
             },
@@ -15437,18 +14477,12 @@
             "description": "Unique actual planned target devices for this exact user at reservation."
           },
           "at_send": {
-            "type": [
-              "integer",
-              "null"
-            ],
+            "type": ["integer", "null"],
             "format": "int64",
             "description": "Captured counter at original reservation; null is a known missing counter."
           },
           "current": {
-            "type": [
-              "integer",
-              "null"
-            ],
+            "type": ["integer", "null"],
             "format": "int64",
             "description": "Current tracked exact-namespace primary counter, not server inventory."
           },
@@ -15457,10 +14491,7 @@
             "description": "Nullable equality only."
           },
           "device_targets": {
-            "type": [
-              "array",
-              "null"
-            ],
+            "type": ["array", "null"],
             "items": {
               "$ref": "#/components/schemas/DeviceTarget"
             },
@@ -15511,18 +14542,12 @@
             "description": "Original device component; zero is primary."
           },
           "at_send": {
-            "type": [
-              "integer",
-              "null"
-            ],
+            "type": ["integer", "null"],
             "format": "int64",
             "description": "Nullable immutable original primary version, independent of current mutable row membership/version."
           },
           "timestamp": {
-            "type": [
-              "integer",
-              "null"
-            ],
+            "type": ["integer", "null"],
             "format": "int64",
             "minimum": 1,
             "description": "Earliest positive server milliseconds from an authenticated attributed supported root receipt or a message_id aggregate entry with required t, or null while pending. Independent of local fact observation time and read/played status."
@@ -15532,10 +14557,7 @@
             "description": "Whether this exact original device currently has a mutable row. False retains immutable target provenance after authenticated companion cleanup."
           },
           "version": {
-            "type": [
-              "integer",
-              "null"
-            ],
+            "type": ["integer", "null"],
             "format": "int64",
             "description": "Nullable version of the current row, or null if present=false. Initial rows capture at_send; a later positive receipt after companion cleanup inserts the then-current exact-namespace user version. Existing-row timestamp updates preserve this value."
           }
@@ -15659,26 +14681,17 @@
             "description": "Actual queried device index, not participant routing or phone number."
           },
           "server_error_code": {
-            "type": [
-              "integer",
-              "null"
-            ],
+            "type": ["integer", "null"],
             "minimum": -2147483648,
             "maximum": 2147483647,
             "description": "Signed Java i32 from a unique outer-error root or selected-device result refusal. Root errors in result and foreign-device errors are ignored. Null for malformed, overflowing or ambiguous code; no inferred wait."
           },
           "signature_valid": {
-            "type": [
-              "boolean",
-              "null"
-            ],
+            "type": ["boolean", "null"],
             "description": "Identity signature over fetched signed device key; null without a complete supported bundle."
           },
           "pin_matches": {
-            "type": [
-              "boolean",
-              "null"
-            ],
+            "type": ["boolean", "null"],
             "description": "Fetched identity compared with the current exact-device pin; null without bundle/pin, and not an adoption or trust decision."
           },
           "refresh_guard": {
@@ -15709,17 +14722,11 @@
             "description": "Durable historical application of this original read to a changed-primary classic pin/session. False for old/untracked, unsupported, refused or not applied reads. True is once-only application history, not current key agreement, a human safety-number verification or notification ACK."
           },
           "force_override_e2ee_state": {
-            "type": [
-              "boolean",
-              "null"
-            ],
+            "type": ["boolean", "null"],
             "description": "Presence of force_override_e2ee_state child on the correlated selected-user parsed bundle, not root metadata or an attribute. Null until a parsed bundle, including signature-invalid bundles. This is server input inspected offline, not a local switch or complete native admission."
           },
           "companion_same_key_authority": {
-            "type": [
-              "string",
-              "null"
-            ],
+            "type": ["string", "null"],
             "description": "Local known-companion same-key directory authority diagnostic. Null for primary, incomplete or invalid-signature replies. ready for a listed companion requires a unique nonnull device-identity byte body, exact held companion key, current saved membership bound to its primary pin, protected own namespace and no explicit pending teardown. ADV bytes are not parsed on that listed same-key fast return. This diagnostic does not authorize application: pinned policy, metadata, original guards and atomic reply/session/account checks still apply. Changed companion ADV authority is reported separately in companion_changed_key_authority. ready_addition_pending means an already pinned companion is absent from retained membership and its full signed ADV passes independent-primary/E2EE/raw-ID/index/newer signed-time admission. If application policy/metadata/original guards and exact transaction state still permit it, membership plus ADV provenance, pending sync and session are committed together. A same key does not bypass ADV parsing while absent. Index collision, 1024-device overflow or explicit pending teardown refuse.",
             "enum": [
               null,
@@ -15750,10 +14757,7 @@
             ]
           },
           "companion_changed_key_authority": {
-            "type": [
-              "string",
-              "null"
-            ],
+            "type": ["string", "null"],
             "enum": [
               null,
               "ready",
@@ -15854,10 +14858,7 @@
             "description": "A serialized session was present in the single read snapshot; presence alone does not prove validity."
           },
           "archived_states": {
-            "type": [
-              "integer",
-              "null"
-            ],
+            "type": ["integer", "null"],
             "minimum": 0,
             "description": "Number of archived states in the discarded candidate; null when derivation is skipped. Supported changed-key candidates are fresh with zero old archives; same-key candidates archive the held receiving state."
           },
@@ -15899,10 +14900,7 @@
             "description": "Fixed redacted local verification status. Ambiguous nodes and the 64 KiB payload bound are local guards; no server refusal is inferred."
           },
           "declared_account_type": {
-            "type": [
-              "string",
-              "null"
-            ],
+            "type": ["string", "null"],
             "enum": [
               "hybrid_e2ee",
               "non_e2ee",
@@ -15911,10 +14909,7 @@
             "description": "Recognized stanza account_type, never arbitrary returned text; null if absent, unsupported or not evaluated."
           },
           "payload_account_type": {
-            "type": [
-              "string",
-              "null"
-            ],
+            "type": ["string", "null"],
             "enum": [
               "e2ee",
               "hybrid_e2ee",
@@ -15924,10 +14919,7 @@
             "description": "BP2 closed protobuf enum projection: default E2EE=0, hybrid=1, non-E2EE=2. These differ from C0F stored-state values. null if parsing was not reached or failed."
           },
           "signature_valid": {
-            "type": [
-              "boolean",
-              "null"
-            ],
+            "type": ["boolean", "null"],
             "description": "Verification of 06 07 plus original body under the fetched type-5 identity, only after recognized types agree; null before verification. Signature alone is not native admission, directory authentication or human verification."
           }
         }
@@ -16026,18 +15018,12 @@
             "description": "First local observation, Unix milliseconds."
           },
           "epoch": {
-            "type": [
-              "integer",
-              "null"
-            ],
+            "type": ["integer", "null"],
             "minimum": 0,
             "description": "Actor-local connection epoch that captured the frame; null when a lab-transport window captured it."
           },
           "current_class": {
-            "type": [
-              "string",
-              "null"
-            ],
+            "type": ["string", "null"],
             "enum": [
               "header_only_frame",
               "fragmented_frame",
@@ -16273,24 +15259,15 @@
                 "type": "object",
                 "properties": {
                   "message": {
-                    "type": [
-                      "string",
-                      "null"
-                    ],
+                    "type": ["string", "null"],
                     "description": "Optional appeal reason text included in the request"
                   },
                   "doc_id": {
-                    "type": [
-                      "integer",
-                      "null"
-                    ],
+                    "type": ["integer", "null"],
                     "description": "Persistent query doc_id for SubmitAnAppealForIP (APK-derived candidate)"
                   },
                   "appeal_token": {
-                    "type": [
-                      "string",
-                      "null"
-                    ],
+                    "type": ["string", "null"],
                     "description": "Use this appeal token instead of the one saved from the failure node"
                   },
                   "recover_token": {
@@ -16952,39 +15929,24 @@
                       "minimum": 0
                     },
                     "omitted_users": {
-                      "type": [
-                        "integer",
-                        "null"
-                      ],
+                      "type": ["integer", "null"],
                       "minimum": 0
                     },
                     "code": {
-                      "type": [
-                        "string",
-                        "null"
-                      ]
+                      "type": ["string", "null"]
                     },
                     "superseded_users": {
-                      "type": [
-                        "integer",
-                        "null"
-                      ],
+                      "type": ["integer", "null"],
                       "minimum": 0,
                       "description": "Parsed users whose local pending revision changed before settlement; null for historical or unsettled rows."
                     },
                     "verification_errors": {
-                      "type": [
-                        "integer",
-                        "null"
-                      ],
+                      "type": ["integer", "null"],
                       "minimum": 0,
                       "description": "Distinct locally rejected users, independent of server partial_errors; null for historical/unsettled query records."
                     },
                     "verification_failures": {
-                      "type": [
-                        "object",
-                        "null"
-                      ],
+                      "type": ["object", "null"],
                       "additionalProperties": false,
                       "properties": {
                         "unsigned_companions": {
@@ -17206,10 +16168,7 @@
                     "description": "Legacy per-chat timer seconds, 0..2147483647 (0 = off; UI: 86400, 604800, 7776000)"
                   },
                   "request_id": {
-                    "type": [
-                      "string",
-                      "null"
-                    ],
+                    "type": ["string", "null"],
                     "description": "Caller idempotency key; defaults to a chat/timer digest"
                   }
                 },
@@ -17363,10 +16322,7 @@
                     "description": "Enable or disable limit sharing"
                   },
                   "request_id": {
-                    "type": [
-                      "string",
-                      "null"
-                    ],
+                    "type": ["string", "null"],
                     "description": "Caller idempotency key; defaults to a chat/state digest"
                   }
                 },
@@ -17453,10 +16409,7 @@
                     "description": "Entry-point vocabulary string"
                   },
                   "known_chat": {
-                    "type": [
-                      "boolean",
-                      "null"
-                    ],
+                    "type": ["boolean", "null"],
                     "description": "Whether this was a known chat before reporting"
                   }
                 }
@@ -17711,10 +16664,7 @@
                     "description": "Display name"
                   },
                   "first_name": {
-                    "type": [
-                      "string",
-                      "null"
-                    ],
+                    "type": ["string", "null"],
                     "description": "Optional given name"
                   }
                 },
@@ -17799,10 +16749,7 @@
                     "description": "Display name"
                   },
                   "first_name": {
-                    "type": [
-                      "string",
-                      "null"
-                    ],
+                    "type": ["string", "null"],
                     "description": "Given name"
                   }
                 },
@@ -18286,16 +17233,10 @@
                 }
               },
               "group": {
-                "type": [
-                  "string",
-                  "null"
-                ]
+                "type": ["string", "null"]
               },
               "timestamp_ms": {
-                "type": [
-                  "integer",
-                  "null"
-                ],
+                "type": ["integer", "null"],
                 "format": "int64"
               },
               "video": {
@@ -18612,16 +17553,10 @@
                 "type": "integer"
               },
               "joinable_video_call": {
-                "type": [
-                  "boolean",
-                  "null"
-                ]
+                "type": ["boolean", "null"]
               },
               "self_other_device_connected": {
-                "type": [
-                  "boolean",
-                  "null"
-                ]
+                "type": ["boolean", "null"]
               },
               "notification_mode": {
                 "enum": [
@@ -18979,16 +17914,10 @@
                           }
                         },
                         "changed": {
-                          "type": [
-                            "boolean",
-                            "null"
-                          ]
+                          "type": ["boolean", "null"]
                         },
                         "banner_acknowledged": {
-                          "type": [
-                            "boolean",
-                            "null"
-                          ]
+                          "type": ["boolean", "null"]
                         }
                       }
                     },
@@ -19192,10 +18121,7 @@
                     "description": "Simulated 07p.A0T result."
                   },
                   "capacity": {
-                    "type": [
-                      "array",
-                      "null"
-                    ],
+                    "type": ["array", "null"],
                     "items": {
                       "type": "integer",
                       "minimum": 0,
@@ -19281,18 +18207,12 @@
                     ]
                   },
                   "row_index": {
-                    "type": [
-                      "integer",
-                      "null"
-                    ],
+                    "type": ["integer", "null"],
                     "minimum": 0,
                     "description": "Simulate an individual callback by zero-based management position, existing then proposed, excluding headers. Only an idle row is selectable. A nonzero state yields an empty selection without advancing the index. Out-of-range indices fail. Omit or use null for bulk idle-row selection."
                   },
                   "request_id": {
-                    "type": [
-                      "string",
-                      "null"
-                    ],
+                    "type": ["string", "null"],
                     "minLength": 1,
                     "description": "Optional caller-supplied fixture ID."
                   }
@@ -19354,10 +18274,7 @@
                           "minimum": 0
                         },
                         "remaining": {
-                          "type": [
-                            "integer",
-                            "null"
-                          ]
+                          "type": ["integer", "null"]
                         },
                         "targets": {
                           "type": "array",
@@ -19378,10 +18295,7 @@
                           }
                         },
                         "capacity": {
-                          "type": [
-                            "array",
-                            "null"
-                          ],
+                          "type": ["array", "null"],
                           "items": {
                             "type": "integer",
                             "minimum": 0,
@@ -19392,10 +18306,7 @@
                           "description": "Evaluated [current, maximum], null if the capacity check was skipped."
                         },
                         "capacity_source": {
-                          "type": [
-                            "string",
-                            "null"
-                          ],
+                          "type": ["string", "null"],
                           "enum": [
                             "override",
                             "saved_property",
@@ -19405,10 +18316,7 @@
                           "description": "Limit source or null if the capacity check was skipped."
                         },
                         "updates": {
-                          "type": [
-                            "object",
-                            "null"
-                          ],
+                          "type": ["object", "null"],
                           "description": "Simulated changes for distinct selected groups. Null without a selection or simulated result. Keys are private group JIDs.",
                           "required": [
                             "pending",
@@ -19497,10 +18405,7 @@
                           }
                         },
                         "request": {
-                          "type": [
-                            "object",
-                            "null"
-                          ],
+                          "type": ["object", "null"],
                           "description": "Null without request_id or when selection is blocked.",
                           "required": [
                             "bytes",
@@ -19559,10 +18464,7 @@
                           ]
                         },
                         "prompt": {
-                          "type": [
-                            "object",
-                            "null"
-                          ],
+                          "type": ["object", "null"],
                           "description": "Present for confirm, otherwise null. Counts describe the initial selection before dispatch.",
                           "required": [
                             "action",
@@ -19721,10 +18623,7 @@
                             }
                           },
                           "linked_parent": {
-                            "type": [
-                              "string",
-                              "null"
-                            ]
+                            "type": ["string", "null"]
                           },
                           "reason": {
                             "type": "string",
@@ -19819,18 +18718,12 @@
                   "type": "object",
                   "properties": {
                     "key_bundle_devices": {
-                      "type": [
-                        "integer",
-                        "null"
-                      ],
+                      "type": ["integer", "null"],
                       "minimum": 0,
                       "description": "Bundle-required devices in the existing-session policy; null for incomplete device plans."
                     },
                     "cached_session_devices": {
-                      "type": [
-                        "integer",
-                        "null"
-                      ],
+                      "type": ["integer", "null"],
                       "minimum": 0,
                       "description": "Devices holding saved session rows; not crypto/send readiness, null for incomplete device plans."
                     }
@@ -20206,10 +19099,7 @@
                     "description": "Description text (empty string to delete)"
                   },
                   "prev": {
-                    "type": [
-                      "string",
-                      "null"
-                    ],
+                    "type": ["string", "null"],
                     "description": "The current description id when replacing one"
                   }
                 }
@@ -22271,10 +21161,7 @@
                   "type": "object",
                   "properties": {
                     "queued": {
-                      "type": [
-                        "object",
-                        "null"
-                      ],
+                      "type": ["object", "null"],
                       "properties": {
                         "action_id": {
                           "type": "string"
@@ -22286,10 +21173,7 @@
                       }
                     },
                     "delete": {
-                      "type": [
-                        "object",
-                        "null"
-                      ],
+                      "type": ["object", "null"],
                       "properties": {
                         "status": {
                           "type": "string",
@@ -22306,10 +21190,7 @@
                           "minimum": 0
                         },
                         "deleted": {
-                          "type": [
-                            "integer",
-                            "null"
-                          ]
+                          "type": ["integer", "null"]
                         }
                       }
                     },
@@ -23168,10 +22049,7 @@
                   "type": "object",
                   "properties": {
                     "server_read_receipts": {
-                      "type": [
-                        "string",
-                        "null"
-                      ],
+                      "type": ["string", "null"],
                       "enum": [
                         "all",
                         "contacts",
@@ -23183,10 +22061,7 @@
                       ]
                     },
                     "server_read_receipts_enabled": {
-                      "type": [
-                        "boolean",
-                        "null"
-                      ]
+                      "type": ["boolean", "null"]
                     },
                     "fetch_mode": {
                       "type": "string",
@@ -23197,10 +22072,7 @@
                       ]
                     },
                     "fetch_action_id": {
-                      "type": [
-                        "string",
-                        "null"
-                      ]
+                      "type": ["string", "null"]
                     },
                     "fetch": {
                       "type": ["object", "null"]
@@ -23303,10 +22175,7 @@
                       ]
                     },
                     "set": {
-                      "type": [
-                        "object",
-                        "null"
-                      ],
+                      "type": ["object", "null"],
                       "properties": {
                         "status": {
                           "type": "string",
@@ -24219,10 +23088,7 @@
                 "type": "object",
                 "properties": {
                   "email": {
-                    "type": [
-                      "string",
-                      "null"
-                    ],
+                    "type": ["string", "null"],
                     "description": "Email address (not sent by the comparison client; rejected when given)"
                   }
                 }
@@ -26439,45 +25305,27 @@
                       "additionalProperties": false,
                       "properties": {
                         "user": {
-                          "type": [
-                            "integer",
-                            "null"
-                          ],
+                          "type": ["integer", "null"],
                           "format": "int64"
                         },
                         "timestamp": {
-                          "type": [
-                            "integer",
-                            "null"
-                          ],
+                          "type": ["integer", "null"],
                           "format": "int64"
                         },
                         "duration": {
-                          "type": [
-                            "integer",
-                            "null"
-                          ],
+                          "type": ["integer", "null"],
                           "format": "int64"
                         },
                         "video": {
-                          "type": [
-                            "integer",
-                            "null"
-                          ],
+                          "type": ["integer", "null"],
                           "format": "int64"
                         },
                         "group": {
-                          "type": [
-                            "integer",
-                            "null"
-                          ],
+                          "type": ["integer", "null"],
                           "format": "int64"
                         },
                         "link": {
-                          "type": [
-                            "integer",
-                            "null"
-                          ],
+                          "type": ["integer", "null"],
                           "format": "int64"
                         }
                       }
@@ -26685,10 +25533,7 @@
                         }
                       },
                       "subscriptions": {
-                        "type": [
-                          "null",
-                          "array"
-                        ],
+                        "type": ["null", "array"],
                         "items": {
                           "type": "integer",
                           "format": "int64"
@@ -27216,17 +26061,11 @@
                           "additionalProperties": false,
                           "properties": {
                             "date_time": {
-                              "type": [
-                                "integer",
-                                "null"
-                              ],
+                              "type": ["integer", "null"],
                               "format": "int64"
                             },
                             "my_posts_count_per_day": {
-                              "type": [
-                                "integer",
-                                "null"
-                              ],
+                              "type": ["integer", "null"],
                               "format": "int64"
                             }
                           }
@@ -27350,10 +26189,7 @@
                                   "format": "int64"
                                 },
                                 "fallback": {
-                                  "type": [
-                                    "integer",
-                                    "null"
-                                  ],
+                                  "type": ["integer", "null"],
                                   "format": "int64"
                                 }
                               },
@@ -28029,38 +26865,23 @@
                           "additionalProperties": false,
                           "properties": {
                             "common_frequent_groups_number": {
-                              "type": [
-                                "integer",
-                                "null"
-                              ],
+                              "type": ["integer", "null"],
                               "format": "int32"
                             },
                             "common_recent_groups_number": {
-                              "type": [
-                                "integer",
-                                "null"
-                              ],
+                              "type": ["integer", "null"],
                               "format": "int32"
                             },
                             "frequents_most_common_group_position": {
-                              "type": [
-                                "integer",
-                                "null"
-                              ],
+                              "type": ["integer", "null"],
                               "format": "int32"
                             },
                             "recents_most_common_group_position": {
-                              "type": [
-                                "integer",
-                                "null"
-                              ],
+                              "type": ["integer", "null"],
                               "format": "int32"
                             },
                             "total_common_groups": {
-                              "type": [
-                                "integer",
-                                "null"
-                              ],
+                              "type": ["integer", "null"],
                               "format": "int32"
                             }
                           }
@@ -28132,10 +26953,7 @@
                     }
                   },
                   "common_groups": {
-                    "type": [
-                      "object",
-                      "null"
-                    ],
+                    "type": ["object", "null"],
                     "properties": {
                       "frequent": {
                         "oneOf": [
@@ -28200,10 +27018,7 @@
                                           "format": "int64"
                                         },
                                         "fallback": {
-                                          "type": [
-                                            "integer",
-                                            "null"
-                                          ],
+                                          "type": ["integer", "null"],
                                           "format": "int64"
                                         }
                                       },
@@ -28259,10 +27074,7 @@
                                           "format": "int64"
                                         },
                                         "fallback": {
-                                          "type": [
-                                            "integer",
-                                            "null"
-                                          ],
+                                          "type": ["integer", "null"],
                                           "format": "int64"
                                         }
                                       },
@@ -28295,38 +27107,23 @@
                                   "additionalProperties": false,
                                   "properties": {
                                     "received_timestamp": {
-                                      "type": [
-                                        "integer",
-                                        "null"
-                                      ],
+                                      "type": ["integer", "null"],
                                       "format": "int64"
                                     },
                                     "from_me": {
-                                      "type": [
-                                        "integer",
-                                        "null"
-                                      ],
+                                      "type": ["integer", "null"],
                                       "format": "int64"
                                     },
                                     "status": {
-                                      "type": [
-                                        "integer",
-                                        "null"
-                                      ],
+                                      "type": ["integer", "null"],
                                       "format": "int64"
                                     },
                                     "group": {
-                                      "type": [
-                                        "integer",
-                                        "null"
-                                      ],
+                                      "type": ["integer", "null"],
                                       "format": "int64"
                                     },
                                     "origination_flags": {
-                                      "type": [
-                                        "integer",
-                                        "null"
-                                      ],
+                                      "type": ["integer", "null"],
                                       "format": "int64"
                                     },
                                     "sort_id": {
@@ -28334,10 +27131,7 @@
                                       "format": "int64"
                                     },
                                     "message_type": {
-                                      "type": [
-                                        "integer",
-                                        "null"
-                                      ],
+                                      "type": ["integer", "null"],
                                       "format": "int32"
                                     }
                                   },
@@ -28402,10 +27196,7 @@
                                           "format": "int64"
                                         },
                                         "fallback": {
-                                          "type": [
-                                            "integer",
-                                            "null"
-                                          ],
+                                          "type": ["integer", "null"],
                                           "format": "int64"
                                         }
                                       },
@@ -28446,10 +27237,7 @@
                                       "format": "int32"
                                     },
                                     "visibility": {
-                                      "type": [
-                                        "boolean",
-                                        "null"
-                                      ]
+                                      "type": ["boolean", "null"]
                                     },
                                     "marked": {
                                       "type": "boolean"
@@ -28552,10 +27340,7 @@
                                       "format": "int64"
                                     },
                                     {
-                                      "type": [
-                                        "integer",
-                                        "null"
-                                      ],
+                                      "type": ["integer", "null"],
                                       "format": "int64"
                                     }
                                   ]
@@ -28673,10 +27458,7 @@
                 "schema": {
                   "type": "array",
                   "items": {
-                    "type": [
-                      "string",
-                      "null"
-                    ],
+                    "type": ["string", "null"],
                     "pattern": "^([0-9a-f]{2})+$"
                   }
                 }
@@ -28859,10 +27641,7 @@
                     }
                   },
                   "cached_minimum": {
-                    "type": [
-                      "integer",
-                      "null"
-                    ],
+                    "type": ["integer", "null"],
                     "format": "int64",
                     "minimum": 0
                   }
@@ -28892,10 +27671,7 @@
                     "additionalProperties": false,
                     "properties": {
                       "signals": {
-                        "type": [
-                          "object",
-                          "null"
-                        ],
+                        "type": ["object", "null"],
                         "additionalProperties": false,
                         "properties": {
                           "first_status_timestamp": {
@@ -29183,28 +27959,16 @@
                         "const": "event_text"
                       },
                       "name": {
-                        "type": [
-                          "string",
-                          "null"
-                        ]
+                        "type": ["string", "null"]
                       },
                       "description": {
-                        "type": [
-                          "string",
-                          "null"
-                        ]
+                        "type": ["string", "null"]
                       },
                       "location_name": {
-                        "type": [
-                          "string",
-                          "null"
-                        ]
+                        "type": ["string", "null"]
                       },
                       "address": {
-                        "type": [
-                          "string",
-                          "null"
-                        ]
+                        "type": ["string", "null"]
                       },
                       "name_limit": {
                         "type": "integer",
@@ -29241,10 +28005,7 @@
                         "type": "boolean"
                       },
                       "status_code": {
-                        "type": [
-                          "integer",
-                          "null"
-                        ],
+                        "type": ["integer", "null"],
                         "format": "int32"
                       }
                     }
@@ -29655,10 +28416,7 @@
                           "const": "event_text"
                         },
                         "failed_check": {
-                          "type": [
-                            "integer",
-                            "null"
-                          ],
+                          "type": ["integer", "null"],
                           "enum": [
                             28,
                             22,
@@ -29695,10 +28453,7 @@
                           ]
                         },
                         "displayed": {
-                          "type": [
-                            "string",
-                            "null"
-                          ],
+                          "type": ["string", "null"],
                           "enum": [
                             "Unknown",
                             "Active",
@@ -29782,10 +28537,7 @@
                           "type": "boolean"
                         },
                         "decision": {
-                          "type": [
-                            "string",
-                            "null"
-                          ],
+                          "type": ["string", "null"],
                           "enum": [
                             "disabled",
                             "elapsed",
@@ -29818,10 +28570,7 @@
                           "type": "boolean"
                         },
                         "decision": {
-                          "type": [
-                            "string",
-                            "null"
-                          ],
+                          "type": ["string", "null"],
                           "enum": [
                             "elapsed",
                             "schedule",
@@ -29896,10 +28645,7 @@
                           "const": "event_summary"
                         },
                         "resource_id": {
-                          "type": [
-                            "string",
-                            "null"
-                          ],
+                          "type": ["string", "null"],
                           "enum": [
                             "0x7f1219b7",
                             "0x7f1219b8",
@@ -30394,19 +29140,13 @@
                         "type": "integer"
                       },
                       "votes": {
-                        "type": [
-                          "integer",
-                          "null"
-                        ]
+                        "type": ["integer", "null"]
                       },
                       "progress": {
                         "type": "integer"
                       },
                       "checked": {
-                        "type": [
-                          "boolean",
-                          "null"
-                        ]
+                        "type": ["boolean", "null"]
                       },
                       "enabled": {
                         "type": "boolean"
@@ -30927,10 +29667,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "type": [
-                    "object",
-                    "null"
-                  ],
+                  "type": ["object", "null"],
                   "properties": {
                     "complete": {
                       "type": "integer",
@@ -30959,10 +29696,7 @@
                       "description": "Initial round zero; up to two further rounds."
                     },
                     "next_action": {
-                      "type": [
-                        "string",
-                        "null"
-                      ],
+                      "type": ["string", "null"],
                       "description": "Distinct durably queued next action ID, not proof it was transmitted or completed."
                     },
                     "pending": {
@@ -31237,10 +29971,7 @@
                           ]
                         },
                         "failure": {
-                          "type": [
-                            "string",
-                            "null"
-                          ],
+                          "type": ["string", "null"],
                           "enum": [
                             "envelope",
                             "props",
@@ -31252,54 +29983,33 @@
                           ]
                         },
                         "server_error_code": {
-                          "type": [
-                            "integer",
-                            "null"
-                          ],
+                          "type": ["integer", "null"],
                           "minimum": 0,
                           "maximum": 65535
                         },
                         "configuration_rows": {
-                          "type": [
-                            "integer",
-                            "null"
-                          ],
+                          "type": ["integer", "null"],
                           "minimum": 0
                         },
                         "sampling_rows": {
-                          "type": [
-                            "integer",
-                            "null"
-                          ],
+                          "type": ["integer", "null"],
                           "minimum": 0
                         },
                         "delta_update": {
-                          "type": [
-                            "boolean",
-                            "null"
-                          ]
+                          "type": ["boolean", "null"]
                         },
                         "hash_present": {
-                          "type": [
-                            "boolean",
-                            "null"
-                          ]
+                          "type": ["boolean", "null"]
                         },
                         "removal_value": {
-                          "type": [
-                            "boolean",
-                            "null"
-                          ],
+                          "type": ["boolean", "null"],
                           "description": "Explicit returned AB-property 35661 signed int != 0; not effective APK gate or inferred default."
                         },
                         "removal_value_invalid": {
                           "type": "boolean"
                         },
                         "token_counterpart_value": {
-                          "type": [
-                            "boolean",
-                            "null"
-                          ],
+                          "type": ["boolean", "null"],
                           "description": "Explicit last returned AB-property 15491, signed Java int != 0; null when absent/inapplicable/invalid. Not effective runtime value or APK default."
                         },
                         "token_counterpart_value_invalid": {
@@ -31307,10 +30017,7 @@
                           "description": "Last returned 15491 failed signed integer conversion; earlier duplicates and defaults are not substituted."
                         },
                         "token_pending_namespace_value": {
-                          "type": [
-                            "boolean",
-                            "null"
-                          ],
+                          "type": ["boolean", "null"],
                           "description": "Explicit last returned AB-property 14303, signed Java int != 0; null when absent/inapplicable/invalid. Not effective runtime value or APK default."
                         },
                         "token_pending_namespace_value_invalid": {
@@ -31329,10 +30036,7 @@
                             ]
                           },
                           "additionalProperties": {
-                            "type": [
-                              "integer",
-                              "null"
-                            ],
+                            "type": ["integer", "null"],
                             "minimum": -2147483648,
                             "maximum": 2147483647
                           }
@@ -32203,10 +30907,7 @@
                   ],
                   "properties": {
                     "confirmed_source": {
-                      "type": [
-                        "string",
-                        "null"
-                      ],
+                      "type": ["string", "null"],
                       "enum": [
                         "login_success",
                         "server_ping",

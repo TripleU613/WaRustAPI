@@ -172,6 +172,35 @@ impl ProviderWebp {
     }
 }
 
+pub(super) fn validate_row(row: &ProviderRow<'_>, animated: bool) -> Result<Option<Vec<String>>> {
+    // AB7.A02 populates both ABK.A0C and A0V from the same column.
+    let max = if animated { 250 } else { 125 };
+    if row
+        .accessibility
+        .is_some_and(|s| !(1..=max).contains(&s.encode_utf16().count()))
+    {
+        return Err(invalid("invalid provider accessibility label"));
+    }
+    if !label(row.file_name) {
+        return Err(invalid("invalid provider file label"));
+    }
+    // AB7.A01 0172..0232 removes trailing empty fields only.
+    let emojis = row.emoji.filter(|s| !s.is_empty()).map(|s| {
+        let trimmed = s.trim_end_matches(',');
+        if trimmed.is_empty() {
+            Vec::new()
+        } else {
+            trimmed.split(',').take(4).map(str::to_owned).collect()
+        }
+    });
+    if emojis.as_ref().is_some_and(|e| e.len() > 3) {
+        return Err(invalid("too many provider emoji labels"));
+    }
+    row.webp
+        .ok_or_else(|| invalid("provider WebP verification failed"))?
+        .check(animated)?;
+    Ok(emojis)
+}
 impl<'a> ProviderImport<'a> {
     /// Supply the inclusive range from AB7.A01 settings 0x42e4 and 0x43af.
     /// Media verification and canonical metadata insertion belong to the caller.
@@ -187,32 +216,7 @@ impl<'a> ProviderImport<'a> {
         }
         let mut prepared = Vec::with_capacity(rows.len());
         for row in rows {
-            // AB7.A02 populates both ABK.A0C and A0V from the same column.
-            let max = if pack.animated { 250 } else { 125 };
-            if row
-                .accessibility
-                .is_some_and(|s| !(1..=max).contains(&s.encode_utf16().count()))
-            {
-                return Err(invalid("invalid provider accessibility label"));
-            }
-            if !label(row.file_name) {
-                return Err(invalid("invalid provider file label"));
-            }
-            // AB7.A01 0172..0232 removes trailing empty fields only.
-            let emojis = row.emoji.filter(|s| !s.is_empty()).map(|s| {
-                let trimmed = s.trim_end_matches(',');
-                if trimmed.is_empty() {
-                    Vec::new()
-                } else {
-                    trimmed.split(',').take(4).map(str::to_owned).collect()
-                }
-            });
-            if emojis.as_ref().is_some_and(|e| e.len() > 3) {
-                return Err(invalid("too many provider emoji labels"));
-            }
-            row.webp
-                .ok_or_else(|| invalid("provider WebP verification failed"))?
-                .check(pack.animated)?;
+            let emojis = validate_row(row, pack.animated)?;
             prepared.push((*row, emojis));
         }
         Ok(Self {
