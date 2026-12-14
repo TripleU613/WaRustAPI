@@ -24,6 +24,13 @@ pub enum Entry {
         /// Equality class for all other LX/8DO.equals inputs.
         other: u32,
     },
+    /// Guard.A03 with structural LX/8DO inputs instead of a single equality handle.
+    Snapshot {
+        /// A07 in iteration order.
+        modes: Vec<i32>,
+        /// Non-mode model fields.
+        fields: Box<Fields>,
+    },
     /// Guard.A03 with no model.
     Missing,
     /// Guard.A03 with the fail-closed placeholder.
@@ -63,11 +70,97 @@ pub struct Effect {
     pub coordinator: Option<Step>,
 }
 
+/// LX/8D1.equals compares A00. A missing target differs from a present one.
+#[derive(Debug, PartialEq, serde::Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct OrgTarget {
+    /// Synthetic organization ID.
+    pub org_id: Option<String>,
+}
+
+/// LX/8DN.equals 0014..0098 in Android 2.26.43.72, with synthetic strings.
+#[derive(Debug, PartialEq, serde::Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct CustomList {
+    /// A00.
+    pub row_id: i64,
+    /// A02.
+    pub list_id: Option<String>,
+    /// A04.
+    pub title: Option<String>,
+    /// A01.
+    pub emoji: Option<String>,
+    /// A08.
+    pub selected: bool,
+    /// A03 is compared as stored, before member conversion.
+    pub member_jids: Option<String>,
+    /// A07.
+    pub deleted: bool,
+    /// A06.
+    pub close_friends_renamed: bool,
+}
+
+/// Non-mode fields of a present LX/8DO. A0D uses the placeholder event.
+/// LX/8DO.equals and toString give the field order and names.
+#[derive(Debug, PartialEq, serde::Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Fields {
+    /// A0B.
+    pub crosspost_fb: bool,
+    /// A0C.
+    pub crosspost_ig: bool,
+    /// A09 in this session.
+    pub auto_fb: bool,
+    /// A0A in this session.
+    pub auto_ig: bool,
+    /// A04, ordered synthetic identities.
+    pub allow: Vec<u32>,
+    /// A06, ordered synthetic identities.
+    pub deny: Vec<u32>,
+    /// A08.
+    pub can_have_mentions: bool,
+    /// A01.
+    pub mention_count: i32,
+    /// A00.
+    pub previous_mode: i32,
+    /// A05, including unselected rows.
+    pub custom_lists: Vec<CustomList>,
+    /// A02.
+    pub org_target: Option<OrgTarget>,
+    /// A0E.
+    pub org_default_suppressed: bool,
+}
+
 #[derive(PartialEq)]
+enum Details {
+    Handle(u32),
+    Snapshot(Box<Fields>),
+}
+
 struct Identity {
-    other: u32,
+    other: Details,
     modes: BTreeSet<i32>,
     first: i32,
+}
+
+impl Identity {
+    fn new(modes: Vec<i32>, other: Details) -> Self {
+        // LX/8DO.A01 uses LX/07Z.A0n and defaults to 3.
+        Self {
+            first: modes.first().copied().unwrap_or(3),
+            modes: modes.into_iter().collect(),
+            other,
+        }
+    }
+    fn matches(&self, next: &Self) -> Result<bool, &'static str> {
+        if self.first != next.first || self.modes != next.modes {
+            return Ok(false);
+        }
+        if std::mem::discriminant(&self.other) != std::mem::discriminant(&next.other) {
+            return Err("cannot compare an active post handle to a structural snapshot");
+        }
+        Ok(self.other == next.other)
+    }
 }
 
 /// Evaluate an ordered trace from an empty guard and coordinator.
@@ -127,18 +220,20 @@ pub fn project(entries: Vec<Entry>, flags: &[Flag]) -> Result<Vec<Effect>, &'sta
                     flags,
                 )?);
                 let candidate = match post {
-                    Entry::Post { modes, other } if guard.validation_enabled => Some(Identity {
-                        // LX/8DO.A01 uses LX/07Z.A0n and defaults to 3.
-                        first: modes.first().copied().unwrap_or(3),
-                        modes: modes.into_iter().collect(),
-                        other,
-                    }),
+                    Entry::Post { modes, other } if guard.validation_enabled => {
+                        Some(Identity::new(modes, Details::Handle(other)))
+                    }
+                    Entry::Snapshot { modes, fields } if guard.validation_enabled => {
+                        Some(Identity::new(modes, Details::Snapshot(fields)))
+                    }
                     _ => None,
                 };
                 // A03 009c..00d8 requires activity, structural equality and first mode.
-                effect.duplicate = current.as_ref().is_some_and(|(id, identity)| {
-                    matches!(jobs.get(id), Some(None)) && candidate.as_ref() == Some(identity)
-                });
+                if let (Some((id, identity)), Some(next)) = (&current, &candidate)
+                    && matches!(jobs.get(id), Some(None))
+                {
+                    effect.duplicate = identity.matches(next)?;
+                }
                 if !effect.duplicate {
                     // A01 cancels both references, then clears the model.
                     effect.cancelled = current.take().map(|(id, _)| id);
@@ -201,6 +296,37 @@ mod tests {
         assert!(steps[9].cancel_validation && steps[9].current.is_none());
         Ok(())
     }
+    #[test]
+    fn structural_snapshot_keeps_order_and_nullable_target()
+    -> Result<(), Box<dyn std::error::Error>> {
+        use serde_json::json;
+        let entry = json!({"event":"snapshot","modes":[1,2,4],"fields":{
+            "crosspost_fb":false,"crosspost_ig":false,"auto_fb":false,"auto_ig":false,
+            "allow":[2,3],"deny":[],"can_have_mentions":true,"mention_count":0,
+            "previous_mode":2,"custom_lists":[{"row_id":1,"member_jids":"a,b",
+            "selected":false,"deleted":false,"close_friends_renamed":false}],"org_default_suppressed":false}});
+        for (pointer, value, duplicate) in [
+            ("/modes", json!([1, 4, 2]), true),
+            ("/fields/allow", json!([3, 2]), false),
+            ("/fields/custom_lists/0/member_jids", json!("b,a"), false),
+            ("/fields/mention_count", json!(1), false),
+            ("/fields/custom_lists/0/selected", json!(true), false),
+        ] {
+            let mut next = entry.clone();
+            *next.pointer_mut(pointer).unwrap() = value;
+            let events = serde_json::from_value(json!([entry, next]))?;
+            assert_eq!(
+                project(events, &[Flag::AudienceValidation])?[1].duplicate,
+                duplicate
+            );
+        }
+        let mut next = entry.clone();
+        next["fields"]["org_target"] = json!({"org_id":null});
+        let events = serde_json::from_value(json!([entry, next]))?;
+        assert!(!project(events, &[Flag::AudienceValidation])?[1].duplicate);
+        Ok(())
+    }
+
     #[test]
     fn cleanup_needs_completion() {
         assert!(

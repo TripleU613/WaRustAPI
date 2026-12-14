@@ -2468,3 +2468,34 @@ owns take. Missing and placeholder reset the coordinator. **Inferred**
 the stored job stays active until completion or replacement in this
 projection. Live queue ordering and intermediate cancelling states are
 **unknown**. No posts are sent.
+
+### Status model equality
+
+**Confirmed** in Android 2.26.43.72. [LX/8DO.equals](apk/2.26.43.72-status-privacy-cleanup/privacy8DOequals.txt)
+001c..00e8 compares the A07 mode set, four crossposting flags, ordered
+allow and deny lists, mention permission and count, previous mode, ordered
+custom lists, organization target, default suppression and placeholder.
+[LX/8DO.toString](apk/2.26.43.72-status-privacy-composer/privacy8DOtoString.txt)
+identifies the fields. A placeholder still takes the earlier guard branch.
+
+[LX/8DN.equals](apk/2.26.43.72-status-privacy-model/privacy8DNequals.txt)
+0014..0098 compares each row including the raw A03 member string.
+It does not consult the derived member list. Changes to an unselected row
+therefore also affect equality. [LX/8D1.equals](apk/2.26.43.72-status-privacy-model/privacy8D1equals.txt)
+0014..0028 compares A00 inside a present target. A missing target differs
+from a present target with a null field.
+
+**Offline example.** In cache.posting_history repeat the following entry
+with synthetic values, then change the order of allow to launch a new job.
+
+    {"event":"snapshot","modes":[1,4],"fields":{
+      "crosspost_fb":false,"crosspost_ig":false,"auto_fb":false,"auto_ig":false,
+      "allow":[2,3],"deny":[],"can_have_mentions":true,"mention_count":0,
+      "previous_mode":2,"org_default_suppressed":false,
+      "custom_lists":[{"row_id":1,"selected":false,"deleted":false,
+        "close_friends_renamed":false,"member_jids":"a,b"}]}}
+
+The existing post event keeps its other handle. If an active comparison
+needs to relate that opaque handle to a snapshot, the preview reports
+insufficient information. Real model values and live job activity are
+**unknown**. The output contains effects only.
