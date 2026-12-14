@@ -16,7 +16,9 @@ mod provider_input;
 pub use provider_input::{ProviderImport, ProviderMetadata, ProviderRow, ProviderWebp};
 mod provider;
 #[cfg(feature = "sticker-archives")]
-pub use provider::{ProviderFlowRow, ProviderRefresh};
+pub use provider::{
+    ProviderFlow, ProviderFlowEntry, ProviderFlowEvent, ProviderFlowRow, ProviderRefresh,
+};
 pub use provider::{ProviderMapping, ProviderPack, ProviderSticker};
 mod uninstall;
 pub use uninstall::{PackUninstall, ProviderPackId, UninstallCause};

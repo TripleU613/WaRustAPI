@@ -1,0 +1,74 @@
+# APK-derived structural disassembly: LX/AlA;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method invoke(LL) flags=0x11 registers=12
+  # full signature: LX/AlA;->invoke(Ljava/lang/Object;)Ljava/lang/Object;
+  0000..0004 op=52 iget v0, v10, LX/AlA;->$t:I
+  0004..000a op=2b packed-switch v0, payload@0xf0, cases=[1:@0xd8, 2:@0xce, 3:@0xac, 4:@0xa, 5:@0x8e, 6:@0x74, 7:@0x5a, 8:@0x20], default@0xa
+  000a..000e op=1f check-cast v11, LX/9vb;
+  000e..0010 op=12 const/4 v0, #0x0
+  0010..0016 op=71 invoke-static {v11, v0}, LX/00l;->A09(Ljava/lang/Object;I)V
+  0016..001c op=6e invoke-virtual {v11}, LX/9vb;->A01()Ljava/lang/String;
+  001c..001e op=0c move-result-object v0
+  001e..0020 op=11 return-object v0
+  0020..0024 op=1f check-cast v11, LX/AQa;
+  0024..0026 op=12 const/4 v0, #0x0
+  0026..002c op=71 invoke-static {v11, v0}, LX/00l;->A09(Ljava/lang/Object;I)V
+  002c..002e op=12 const/4 v9, #0x1
+  002e..0032 op=54 iget-object v2, v11, LX/AQa;->A09:[B
+  0032..0036 op=52 iget v3, v11, LX/AQa;->A00:I
+  0036..003a op=55 iget-boolean v8, v11, LX/AQa;->A07:Z
+  003a..003e op=52 iget v4, v11, LX/AQa;->A04:I
+  003e..0042 op=52 iget v5, v11, LX/AQa;->A02:I
+  0042..0046 op=52 iget v6, v11, LX/AQa;->A03:I
+  0046..004a op=52 iget v7, v11, LX/AQa;->A01:I
+  004a..004e op=54 iget-object v1, v11, LX/AQa;->A05:Ljava/lang/String;
+  004e..0052 op=22 new-instance v0, LX/AQa;
+  0052..0058 op=76 invoke-direct/range {v0..v9}, LX/AQa;-><init>(Ljava/lang/String;[BIIIIIZZ)V
+  0058..005a op=11 return-object v0
+  005a..0060 op=71 invoke-static {v11}, LX/3q3;->A0F(Ljava/lang/Object;)Landroid/view/View;
+  0060..0062 op=0c move-result-object v0
+  0062..0068 op=6e invoke-virtual {v0}, Landroid/view/View;->getMeasuredHeight()I
+  0068..006a op=0a move-result v0
+  006a..0070 op=71 invoke-static {v0}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+  0070..0072 op=0c move-result-object v0
+  0072..0074 op=11 return-object v0
+  0074..0078 op=1f check-cast v11, LX/9zy;
+  0078..007a op=12 const/4 v0, #0x0
+  007a..0080 op=71 invoke-static {v11, v0}, LX/00l;->A09(Ljava/lang/Object;I)V
+  0080..0084 op=53 iget-wide v0, v11, LX/9zy;->A00:J
+  0084..008a op=71 invoke-static {v0, v1}, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
+  008a..008c op=0c move-result-object v0
+  008c..008e op=11 return-object v0
+  008e..0094 op=71 invoke-static {v11}, LX/000;->A00(Ljava/lang/Object;)I
+  0094..0096 op=0a move-result v0
+  0096..009a op=1a const-string v1, "\""
+  009a..00a0 op=71 invoke-static {v0, v1}, LX/1Xl;->A14(ILjava/lang/String;)Ljava/lang/StringBuilder;
+  00a0..00a2 op=0c move-result-object v0
+  00a2..00a8 op=71 invoke-static {v1, v0}, LX/1Xl;->A0z(Ljava/lang/String;Ljava/lang/StringBuilder;)Ljava/lang/String;
+  00a8..00aa op=0c move-result-object v0
+  00aa..00ac op=11 return-object v0
+  00ac..00b0 op=1f check-cast v11, LX/9vb;
+  00b0..00b2 op=12 const/4 v0, #0x0
+  00b2..00b8 op=71 invoke-static {v11, v0}, LX/00l;->A09(Ljava/lang/Object;I)V
+  00b8..00be op=6e invoke-virtual {v11}, LX/9vb;->A00()LX/ABK;
+  00be..00c0 op=0c move-result-object v0
+  00c0..00c4 op=52 iget v0, v0, LX/ABK;->A00:I
+  00c4..00ca op=71 invoke-static {v0}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+  00ca..00cc op=0c move-result-object v0
+  00cc..00ce op=11 return-object v0
+  00ce..00d2 op=1f check-cast v11, LX/9Tr;
+  00d2..00d6 op=54 iget-object v0, v11, LX/9Tr;->A01:Ljava/lang/String;
+  00d6..00d8 op=11 return-object v0
+  00d8..00dc op=1f check-cast v11, LX/9Tr;
+  00dc..00e0 op=54 iget-object v0, v11, LX/9Tr;->A00:LX/ABK;
+  00e0..00e4 op=52 iget v0, v0, LX/ABK;->A00:I
+  00e4..00ea op=71 invoke-static {v0}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+  00ea..00ec op=0c move-result-object v0
+  00ec..00ee op=11 return-object v0
+  00ee..00f0 op=00 nop
+  00f0..0118 op=00 packed-switch-payload size=8
+  # exception table: 0 try range(s)
+.end method

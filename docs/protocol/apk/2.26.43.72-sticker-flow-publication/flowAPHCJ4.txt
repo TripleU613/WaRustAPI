@@ -1,0 +1,24 @@
+# APK-derived structural disassembly: LX/APH;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method CJ4(VL) flags=0x1 registers=7
+  # full signature: LX/APH;->CJ4(LX/ABK;)V
+  0000..0004 op=52 iget v0, v5, LX/APH;->$t:I
+  0004..0008 op=39 if-nez v0, +0x1c
+  0008..000a op=12 const/4 v4, #0x0
+  000a..0010 op=71 invoke-static {v6, v4}, LX/00l;->A09(Ljava/lang/Object;I)V
+  0010..0014 op=54 iget-object v3, v5, LX/APH;->A01:Ljava/lang/Object;
+  0014..0018 op=1f check-cast v3, Lcom/whatsapp/stickers/flow/StickerPackFlow;
+  0018..001c op=54 iget-object v0, v3, Lcom/whatsapp/stickers/flow/StickerPackFlow;->A00:LX/9Tq;
+  001c..0020 op=54 iget-object v2, v0, LX/9Tq;->A00:Ljava/util/List;
+  0020..0024 op=54 iget-object v1, v6, LX/ABK;->A0P:Ljava/lang/String;
+  0024..0028 op=22 new-instance v0, LX/9Tt;
+  0028..002e op=70 invoke-direct {v0, v6, v1, v4}, LX/9Tt;-><init>(LX/ABK;Ljava/lang/String;I)V
+  002e..0034 op=71 invoke-static {v0, v2}, LX/07Z;->A17(Ljava/lang/Object;Ljava/util/Collection;)Ljava/util/ArrayList;
+  0034..0036 op=0c move-result-object v0
+  0036..003c op=71 invoke-static {v5, v3, v0}, LX/APH;->A00(LX/APH;Lcom/whatsapp/stickers/flow/StickerPackFlow;Ljava/util/List;)V
+  003c..003e op=0e return-void
+  # exception table: 0 try range(s)
+.end method

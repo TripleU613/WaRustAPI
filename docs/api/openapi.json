@@ -2177,6 +2177,27 @@
       "description": "Read rewritten bytes and separate source, plaintext and image-part hashes. Requires sticker-archives."
     },
     {
+      "symbol": "whatsapp_api::store::sticker_pack::ProviderFlow",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "new, apply and entries publish the first row per ID sorted by signed a00 then UTF-16 ID. Requires sticker-archives."
+    },
+    {
+      "symbol": "whatsapp_api::store::sticker_pack::ProviderFlowEntry",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Provider picker row with optional signed progress. Requires sticker-archives."
+    },
+    {
+      "symbol": "whatsapp_api::store::sticker_pack::ProviderFlowEvent",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Begin, Progress, Installed, Remove and Updated events for provider rows. Requires sticker-archives."
+    },
+    {
       "symbol": "whatsapp_api::store::sticker_pack::ProviderFlowRow",
       "x-cli": null,
       "x-transport": ["library"],

@@ -777,4 +777,16 @@ An empty list or a changed version triggers AB7.A01 and ADu.A07. A changed versi
 
 **Inferred mapping.** ProviderResolver::pack_updated borrows the committed installation once after Updated, outside the transaction. A host may dispatch to multiple listeners. ProviderFlowRow::apply_update projects headers using the full provider ID and the numeric value supplied by the host. It preserves row order and models the value at each conversion, including duplicate matches. The host owns display conversion and publication.
 
-**Unknown.** The meaning of A00, later aliasing of converted rows, concrete Android observer registration, UI scheduling and device rendering are unverified.
+**Unknown.** Later aliasing of converted rows, concrete Android observer registration, UI scheduling and device rendering are unverified.
+
+### Provider picker publication
+
+**Confirmed in Android 2.26.43.72.** [APH.A00](apk/2.26.43.72-sticker-flow-publication/flowAPHA00.txt) passes a 9Tq list to [StickerPackFlow.A00](apk/2.26.43.72-sticker-flow-publication/flowStickerPackFlowA00.txt). [2L6.A1F](apk/2.26.43.72-sticker-flow-publication/flow2L6A1F.txt) creates a HashSet. [2LD.A1B](apk/2.26.43.72-sticker-flow-publication/flow2LDA1B.txt) appends only when adding 9vb.A01() to the set succeeds. Thus a later duplicate loses even if its sort key would have placed it first.
+
+[Fez.compare selector 32](apk/2.26.43.72-sticker-flow-publication/flowFezcompare.txt) evaluates selectors in order until [1lN.A00](apk/2.26.43.72-sticker-flow-publication/flow1lNA00.txt) returns nonzero. [Alq.invoke selector 49](apk/2.26.43.72-sticker-flow-publication/flowAlqinvoke.txt) boxes ABK.A00 as Integer. [AlA.invoke selector zero](apk/2.26.43.72-sticker-flow-publication/flowAlAinvoke.txt) reads the ID. The flow stores the sorted view before invoking Cu9.
+
+In [APH.CJ4](apk/2.26.43.72-sticker-flow-publication/flowAPHCJ4.txt), [07Z.A17](apk/2.26.43.72-sticker-flow-rows/row07ZA17.txt) appends a 9Tt with value zero. [CJ3](apk/2.26.43.72-sticker-flow-publication/flowAPHCJ3.txt) replaces only matching 9Tt rows. [CJ1](apk/2.26.43.72-sticker-flow-publication/flowAPHCJ1.txt) sets A0F, filters matching IDs via [2LD.A1A](apk/2.26.43.72-sticker-flow-rows/row2LDA1A.txt) and appends a converted row. CJ2 and CJ5 filter without appending. CJ7 updates in place before publication as described above.
+
+**Inferred mapping.** ProviderFlow models provider rows only. Begin and Progress represent 9Tt, Installed represents the replacement and Remove folds both filters together. Updated inherits a zero sort key from the old row. The returned slice stands in for publication. IDs use the provider encoding and Java String ordering over UTF-16 units.
+
+**Unknown.** Progress units, the independent effect of A0F, nonprovider rows, native scheduling and rendering remain unverified.

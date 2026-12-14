@@ -1,0 +1,50 @@
+# APK-derived structural disassembly: Lcom/whatsapp/stickers/flow/StickerPackFlow;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A00(VLLL) flags=0x19 registers=7
+  # full signature: Lcom/whatsapp/stickers/flow/StickerPackFlow;->A00(LX/9Tq;Lcom/whatsapp/stickers/flow/StickerPackFlow;LX/189;)V
+  0000..0004 op=54 iget-object v0, v4, LX/9Tq;->A00:Ljava/util/List;
+  0004..000a op=71 invoke-static {}, LX/2L6;->A1F()Ljava/util/HashSet;
+  000a..000c op=0c move-result-object v4
+  000c..0012 op=71 invoke-static {}, LX/1Xl;->A18()Ljava/util/ArrayList;
+  0012..0014 op=0c move-result-object v3
+  0014..001a op=72 invoke-interface {v0}, Ljava/util/List;->iterator()Ljava/util/Iterator;
+  001a..001c op=0c move-result-object v2
+  001c..0022 op=72 invoke-interface {v2}, Ljava/util/Iterator;->hasNext()Z
+  0022..0024 op=0a move-result v0
+  0024..0028 op=38 if-eqz v0, +0x11
+  0028..002e op=72 invoke-interface {v2}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+  002e..0030 op=0c move-result-object v1
+  0030..0032 op=07 move-object v0, v1
+  0032..0036 op=1f check-cast v0, LX/9vb;
+  0036..003c op=6e invoke-virtual {v0}, LX/9vb;->A01()Ljava/lang/String;
+  003c..003e op=0c move-result-object v0
+  003e..0044 op=71 invoke-static {v0, v1, v4, v3}, LX/2LD;->A1B(Ljava/lang/Object;Ljava/lang/Object;Ljava/util/AbstractCollection;Ljava/util/AbstractCollection;)V
+  0044..0046 op=28 goto -0x14
+  0046..0048 op=12 const/4 v0, #0x2
+  0048..004c op=23 new-array v2, v0, [Lkotlin/jvm/functions/Function1;
+  004c..0050 op=13 const/16 v0, #0x31
+  0050..0056 op=71 invoke-static {v0}, LX/Alq;->A00(I)LX/Alq;
+  0056..0058 op=0c move-result-object v1
+  0058..005a op=12 const/4 v0, #0x0
+  005a..005e op=4d aput-object v1, v2, v0
+  005e..0062 op=22 new-instance v1, LX/AlA;
+  0062..0068 op=70 invoke-direct {v1, v0}, LX/AlA;-><init>(I)V
+  0068..006a op=12 const/4 v0, #0x1
+  006a..006e op=4d aput-object v1, v2, v0
+  006e..0072 op=13 const/16 v1, #0x20
+  0072..0076 op=22 new-instance v0, LX/Fez;
+  0076..007c op=70 invoke-direct {v0, v2, v1}, LX/Fez;-><init>(Ljava/lang/Object;I)V
+  007c..0082 op=71 invoke-static {v3, v0}, LX/07Z;->A1O(Ljava/lang/Iterable;Ljava/util/Comparator;)Ljava/util/List;
+  0082..0084 op=0c move-result-object v0
+  0084..008a op=71 invoke-static {v0}, LX/07Z;->A1E(Ljava/lang/Iterable;)Ljava/util/List;
+  008a..008c op=0c move-result-object v0
+  008c..0092 op=71 invoke-static {v0}, LX/9Tq;->A00(Ljava/util/List;)LX/9Tq;
+  0092..0094 op=0c move-result-object v0
+  0094..0098 op=5b iput-object v0, v5, Lcom/whatsapp/stickers/flow/StickerPackFlow;->A00:LX/9Tq;
+  0098..009e op=72 invoke-interface {v6, v0}, LX/179;->Cu9(Ljava/lang/Object;)Ljava/lang/Object;
+  009e..00a0 op=0e return-void
+  # exception table: 0 try range(s)
+.end method

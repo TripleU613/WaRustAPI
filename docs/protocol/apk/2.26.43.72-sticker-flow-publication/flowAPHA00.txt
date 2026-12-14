@@ -1,0 +1,17 @@
+# APK-derived structural disassembly: LX/APH;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A00(VLLL) flags=0x9 registers=5
+  # full signature: LX/APH;->A00(LX/APH;Lcom/whatsapp/stickers/flow/StickerPackFlow;Ljava/util/List;)V
+  0000..0002 op=12 const/4 v0, #0x0
+  0002..0008 op=71 invoke-static {v4, v0}, LX/00l;->A09(Ljava/lang/Object;I)V
+  0008..000c op=22 new-instance v1, LX/9Tq;
+  000c..0012 op=70 invoke-direct {v1, v4}, LX/9Tq;-><init>(Ljava/util/List;)V
+  0012..0016 op=54 iget-object v0, v2, LX/APH;->A00:Ljava/lang/Object;
+  0016..001a op=1f check-cast v0, LX/189;
+  001a..0020 op=71 invoke-static {v1, v3, v0}, Lcom/whatsapp/stickers/flow/StickerPackFlow;->A00(LX/9Tq;Lcom/whatsapp/stickers/flow/StickerPackFlow;LX/189;)V
+  0020..0022 op=0e return-void
+  # exception table: 0 try range(s)
+.end method

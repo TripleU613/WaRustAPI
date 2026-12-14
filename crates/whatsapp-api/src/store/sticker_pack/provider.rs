@@ -7,8 +7,13 @@ use crate::{
 };
 use serde::{Deserialize, Serialize};
 #[cfg(feature = "sticker-archives")]
+#[path = "provider_flow.rs"]
+mod flow;
+#[cfg(feature = "sticker-archives")]
 #[path = "provider_refresh.rs"]
 mod refresh;
+#[cfg(feature = "sticker-archives")]
+pub use flow::{ProviderFlow, ProviderFlowEntry, ProviderFlowEvent};
 #[cfg(feature = "sticker-archives")]
 pub use refresh::{ProviderFlowRow, ProviderRefresh};
 

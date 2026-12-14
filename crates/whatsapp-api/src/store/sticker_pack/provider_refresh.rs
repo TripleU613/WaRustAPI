@@ -169,14 +169,14 @@ impl ProviderPackId {
     }
 }
 
-/// Provider header in a StickerPackFlow list. The meaning of ABK.A00 is unknown.
+/// Provider header in a StickerPackFlow list. ABK.A00 is the primary sort key.
 #[derive(Clone, PartialEq, Eq)]
 pub struct ProviderFlowRow {
     /// Full provider identity, including authority.
     pub id: ProviderPackId,
     /// Currently displayed metadata.
     pub pack: ProviderPack,
-    /// Raw signed ABK.A00 value supplied by the host.
+    /// Signed ABK.A00 sort key supplied by the host.
     pub a00: i32,
 }
 

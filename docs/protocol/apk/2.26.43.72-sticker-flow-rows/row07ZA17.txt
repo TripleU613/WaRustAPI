@@ -1,0 +1,19 @@
+# APK-derived structural disassembly: LX/07Z;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A17(LLL) flags=0x19 registers=4
+  # full signature: LX/07Z;->A17(Ljava/lang/Object;Ljava/util/Collection;)Ljava/util/ArrayList;
+  0000..0002 op=12 const/4 v0, #0x0
+  0002..0008 op=71 invoke-static {v3, v0}, LX/00l;->A09(Ljava/lang/Object;I)V
+  0008..000e op=72 invoke-interface {v3}, Ljava/util/Collection;->size()I
+  000e..0010 op=0a move-result v0
+  0010..0014 op=d8 add-int/lit8 v1, v0, #0x1
+  0014..0018 op=22 new-instance v0, Ljava/util/ArrayList;
+  0018..001e op=70 invoke-direct {v0, v1}, Ljava/util/ArrayList;-><init>(I)V
+  001e..0024 op=6e invoke-virtual {v0, v3}, Ljava/util/AbstractCollection;->addAll(Ljava/util/Collection;)Z
+  0024..002a op=6e invoke-virtual {v0, v2}, Ljava/util/AbstractCollection;->add(Ljava/lang/Object;)Z
+  002a..002c op=11 return-object v0
+  # exception table: 0 try range(s)
+.end method
