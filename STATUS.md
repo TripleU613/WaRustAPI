@@ -1,5 +1,7 @@
 **Animated WAS timing (2026-12-14, offline).** [Scalar keyframes](docs/protocol/sticker-packs.md#animated-time-remapping) support holds, linear segments, cubic easing and incoming control correction on backwards paths. Expressions and unsupported curves retain the host fallback.
 
+**Voice status preview (2026-12-14, offline).** [Draft waveforms](docs/protocol/media-display.md#voice-status-preview) use separate view and storage samples and restore after layout. Hardware playback remains unverified.
+
 **Voice status sampling (2026-12-14, offline).** [Status recorder timing](docs/protocol/media-display.md#voice-status-sampling) models sampling, bar averages, countdown and time limits. Android handler latency and microphone behavior remain unverified.
 
 **Recorder input recovery (2026-12-14, offline).** [Input transitions](docs/protocol/media-display.md#recorder-input-recovery) map meter events to chat and voice status controls and animate fixed status slots. Microphone and handset behavior remain unverified.

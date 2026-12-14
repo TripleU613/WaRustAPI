@@ -5,6 +5,7 @@ pub mod controls;
 pub mod level;
 pub mod missing;
 pub mod recording;
+pub mod status_preview;
 
 use super::voice_seek::{Drawing, Layout, SeekBar};
 
@@ -85,13 +86,17 @@ impl StoredVoice {
             return None;
         }
         let source: Vec<_> = bytes.iter().map(|&b| f32::from(b as i8) / 100.).collect();
-        Some(Self {
+        Some(Self::from_levels(source))
+    }
+
+    fn from_levels(source: Vec<f32>) -> Self {
+        Self {
             display: source.clone(),
             source,
             fraction: 0.,
             down: 0.,
             dragging: false,
-        })
+        }
     }
 
     /// Measure the waveform and overlay using the same outer bounds. Returns

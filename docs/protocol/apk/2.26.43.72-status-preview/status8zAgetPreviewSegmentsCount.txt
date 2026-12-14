@@ -1,0 +1,24 @@
+# APK-derived structural disassembly: LX/8zA;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method getPreviewSegmentsCount(I) flags=0x12 registers=4
+  # full signature: LX/8zA;->getPreviewSegmentsCount()I
+  0000..0004 op=54 iget-object v2, v3, LX/8zA;->A05:Lcom/whatsapp/media/conversation/waveforms/VoiceVisualizer;
+  0004..0008 op=1a const-string v0, "previewVoiceVisualizer"
+  0008..000c op=39 if-nez v2, +0x7
+  000c..0012 op=71 invoke-static {v0}, LX/00l;->A0H(Ljava/lang/String;)V
+  0012..0014 op=12 const/4 v0, #0x0
+  0014..0016 op=27 throw v0
+  0016..001c op=71 invoke-static {v2}, LX/3q0;->A03(Landroid/view/View;)F
+  001c..001e op=0a move-result v1
+  001e..0022 op=52 iget v0, v2, Lcom/whatsapp/media/conversation/waveforms/VoiceVisualizer;->A0B:F
+  0022..0024 op=c9 ?? v1, v0
+  0024..0026 op=89 float-to-double v0, v1
+  0026..002c op=71 invoke-static {v0, v1}, Ljava/lang/Math;->floor(D)D
+  002c..002e op=0b move-result-wide v1
+  002e..0030 op=8a double-to-int v0, v1
+  0030..0032 op=0f return v0
+  # exception table: 0 try range(s)
+.end method

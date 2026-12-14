@@ -1,0 +1,179 @@
+{
+  "apk_sha256": "887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e",
+  "include_exception_tables": true,
+  "include_register_flow": true,
+  "include_method_signatures": true,
+  "targets": {
+    "statusAjrrun": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/voice_segments/status_preview.rs"
+      ],
+      "anchors": [],
+      "method": "run",
+      "class": "LX/Ajr;",
+      "method_shorty": "V"
+    },
+    "statusAeJA07": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/voice_segments/status_preview.rs"
+      ],
+      "anchors": [],
+      "method": "A07",
+      "class": "LX/AeJ;",
+      "method_shorty": "VLL"
+    },
+    "statusAeJA03": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/voice_segments/status_preview.rs"
+      ],
+      "anchors": [],
+      "method": "A03",
+      "class": "LX/AeJ;",
+      "method_shorty": "VLL"
+    },
+    "statusAeJA01": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/voice_segments/status_preview.rs"
+      ],
+      "anchors": [],
+      "method": "A01",
+      "class": "LX/AeJ;",
+      "method_shorty": "V"
+    },
+    "status9IYA0i": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/voice_segments/status_preview.rs"
+      ],
+      "anchors": [],
+      "method": "A0i",
+      "class": "LX/9IY;",
+      "method_shorty": "LL"
+    },
+    "status9IYA0k": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/voice_segments/status_preview.rs"
+      ],
+      "anchors": [],
+      "method": "A0k",
+      "class": "LX/9IY;",
+      "method_shorty": "VL"
+    },
+    "status9nVinit": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/voice_segments/status_preview.rs"
+      ],
+      "anchors": [],
+      "method": "<init>",
+      "class": "LX/9nV;",
+      "method_shorty": "VLI"
+    },
+    "statusAJKaccept": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/voice_segments/status_preview.rs"
+      ],
+      "anchors": [],
+      "method": "accept",
+      "class": "LX/AJK;",
+      "method_shorty": "VL"
+    },
+    "statusA9KA01": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/voice_segments/status_preview.rs"
+      ],
+      "anchors": [],
+      "method": "A01",
+      "class": "LX/A9K;",
+      "method_shorty": "LL"
+    },
+    "status9fZA00": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/voice_segments/status_preview.rs"
+      ],
+      "anchors": [],
+      "method": "A00",
+      "class": "LX/9fZ;",
+      "method_shorty": "VLLI"
+    },
+    "status07ZA1X": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/voice_segments/status_preview.rs"
+      ],
+      "anchors": [],
+      "method": "A1X",
+      "class": "LX/07Z;",
+      "method_shorty": "LL"
+    },
+    "status3q1A02": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/voice_segments/status_preview.rs"
+      ],
+      "anchors": [],
+      "method": "A02",
+      "class": "LX/3q1;",
+      "method_shorty": "FL"
+    },
+    "statusAeJA08": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/voice_segments/status_preview.rs"
+      ],
+      "anchors": [],
+      "method": "A08",
+      "class": "LX/AeJ;",
+      "method_shorty": "VLLJ"
+    },
+    "statusAIponGlobalLayout": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/voice_segments/status_preview.rs"
+      ],
+      "anchors": [],
+      "method": "onGlobalLayout",
+      "class": "LX/AIp;",
+      "method_shorty": "V"
+    },
+    "status8zAA00": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/voice_segments/status_preview.rs"
+      ],
+      "anchors": [],
+      "method": "A00",
+      "class": "LX/8zA;",
+      "method_shorty": "IL"
+    },
+    "status8zAgetPreviewSegmentsCount": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/voice_segments/status_preview.rs"
+      ],
+      "anchors": [],
+      "method": "getPreviewSegmentsCount",
+      "class": "LX/8zA;",
+      "method_shorty": "I"
+    },
+    "status3q0A03": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/voice_segments/status_preview.rs"
+      ],
+      "anchors": [],
+      "method": "A03",
+      "class": "LX/3q0;",
+      "method_shorty": "FL"
+    },
+    "status8t2A1X": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/voice_segments/status_preview.rs"
+      ],
+      "anchors": [],
+      "method": "A1X",
+      "class": "LX/8t2;",
+      "method_shorty": "VLF"
+    },
+    "statusAeJinit": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/voice_segments/status_preview.rs"
+      ],
+      "anchors": [],
+      "method": "<init>",
+      "class": "LX/AeJ;",
+      "method_shorty": "VLL"
+    }
+  }
+}

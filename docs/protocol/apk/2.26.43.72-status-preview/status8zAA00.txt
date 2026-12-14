@@ -1,0 +1,12 @@
+# APK-derived structural disassembly: LX/8zA;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A00(IL) flags=0x1019 registers=1
+  # full signature: LX/8zA;->A00(LX/8zA;)I
+  0000..0006 op=70 invoke-direct {v0}, LX/8zA;->getPreviewSegmentsCount()I
+  0006..0008 op=0a move-result v0
+  0008..000a op=0f return v0
+  # exception table: 0 try range(s)
+.end method

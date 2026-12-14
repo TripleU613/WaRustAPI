@@ -543,3 +543,29 @@ handles storage, localization and the actual recording lifecycle.
 successful recorder startup at worker creation. Rust waits for a positive
 period instead of dispatching zero or sentinel delays. **Unknown.** Device
 scheduling latency, native microphone values and shutdown timing are unverified.
+
+## Voice status preview
+
+**Confirmed** in [Android 2.26.43.72](apk/2.26.43.72-status-preview/).
+AeJ.A07 submits separate 9nV inputs for the display count and 0xc0
+saved points. 9IY.A0i returns an empty list for a null file argument.
+Otherwise it reads A9K.A01 levels and calls 9fZ.A00 unless the count
+is -1. A supplied empty file therefore goes through the zero-fill path.
+AJK.accept case 2 passes the display list to AeJ.A03 at zero progress.
+Case 3 multiplies each storage level by 100, truncates and narrows it to
+a byte (00ca–00d4). This loses precision, so the initial preview uses
+the original levels. The storage count is independent of chat audio.
+
+**Confirmed** AeJ.A08 reads saved signed bytes divided by 100, including
+-1. A null array becomes an empty list before resampling. If the count is
+not positive it retains the list in A0B. AIp.onGlobalLayout consumes it
+after measurement. 8zA.getPreviewSegmentsCount floors the full width
+divided by spacing, with no recording stroke or padding adjustment.
+
+**Observed offline** in StatusPreview tests. The caller can repeat layout
+after measurement. Rust returns no view for a missing file, invalid geometry
+or more than 100,000 bars. A restored null array yields silence at positive
+width. The model retains private samples in memory only.
+
+**Unknown** on device. Async completion order, recorder file changes
+between reads, audio preparation and playback timing remain unverified.

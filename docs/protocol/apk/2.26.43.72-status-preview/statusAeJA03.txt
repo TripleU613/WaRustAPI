@@ -1,0 +1,44 @@
+# APK-derived structural disassembly: LX/AeJ;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A03(VLL) flags=0x19 registers=7
+  # full signature: LX/AeJ;->A03(LX/AeJ;Ljava/util/List;)V
+  0000..0002 op=12 const/4 v0, #0x0
+  0002..0006 op=5b iput-object v0, v5, LX/AeJ;->A06:LX/9IY;
+  0006..000a op=54 iget-object v0, v5, LX/AeJ;->A0M:LX/Az8;
+  000a..000e op=1f check-cast v0, LX/8zA;
+  000e..0012 op=54 iget-object v1, v0, LX/8zA;->A05:Lcom/whatsapp/media/conversation/waveforms/VoiceVisualizer;
+  0012..0016 op=39 if-nez v1, +0x9
+  0016..001a op=1a const-string v0, "previewVoiceVisualizer"
+  001a..0020 op=71 invoke-static {v0}, LX/00l;->A0H(Ljava/lang/String;)V
+  0020..0022 op=12 const/4 v0, #0x0
+  0022..0024 op=27 throw v0
+  0024..0026 op=12 const/4 v0, #0x0
+  0026..002c op=6e invoke-virtual {v1, v6, v0}, Lcom/whatsapp/media/conversation/waveforms/VoiceVisualizer;->A05(Ljava/util/List;F)V
+  002c..0032 op=70 invoke-direct {v5}, LX/AeJ;->A01()V
+  0032..0036 op=54 iget-object v4, v5, LX/AeJ;->A09:Ljava/io/File;
+  0036..003a op=38 if-eqz v4, +0x25
+  003a..003e op=55 iget-boolean v0, v5, LX/AeJ;->A0D:Z
+  003e..0042 op=38 if-eqz v0, +0xc
+  0042..0046 op=53 iget-wide v2, v5, LX/AeJ;->A01:J
+  0046..004a op=54 iget-object v0, v5, LX/AeJ;->A0S:LX/95c;
+  004a..004e op=54 iget-object v1, v5, LX/AeJ;->A0R:LX/AxY;
+  004e..0054 op=71 invoke-static {v0}, LX/00T;->A07(LX/06h;)V
+  0054..0056 op=28 goto +0x4
+  0056..005a op=16 const-wide/16 v2, #0x0
+  005a..005c op=28 goto -0xa
+  005c..0060 op=22 new-instance v0, LX/AeL;
+  0060..0066 op=70 invoke-direct {v0, v1, v4, v2, v3}, LX/AeL;-><init>(LX/AxY;Ljava/io/File;J)V
+  0066..0068 op=28 goto +0x6
+  0068..006a op=0d move-exception v0
+  006a..0070 op=71 invoke-static {}, LX/00T;->A06()V
+  0070..0072 op=27 throw v0
+  0072..0078 op=71 invoke-static {}, LX/00T;->A06()V
+  0078..007c op=5b iput-object v0, v5, LX/AeJ;->A08:LX/AeL;
+  007c..0080 op=5b iput-object v5, v0, LX/AeL;->A01:LX/AeJ;
+  0080..0082 op=0e return-void
+  # exception table: 1 try range(s)
+  # catch <all> code_units 002e..0034 -> 0034
+.end method

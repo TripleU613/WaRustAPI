@@ -1,0 +1,40 @@
+# APK-derived structural disassembly: LX/AeJ;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A08(VLLJ) flags=0x11 registers=10
+  # full signature: LX/AeJ;->A08(Ljava/io/File;[BJ)V
+  0000..0002 op=12 const/4 v0, #0x1
+  0002..0006 op=5c iput-boolean v0, v5, LX/AeJ;->A0D:Z
+  0006..000a op=5b iput-object v6, v5, LX/AeJ;->A09:Ljava/io/File;
+  000a..000e op=5b iput-object v7, v5, LX/AeJ;->A0G:[B
+  000e..0012 op=5a iput-wide v8, v5, LX/AeJ;->A01:J
+  0012..0016 op=38 if-eqz v7, +0x16
+  0016..0018 op=21 array-length v4, v7
+  0018..001e op=71 invoke-static {v4}, LX/3q0;->A10(I)Ljava/util/ArrayList;
+  001e..0020 op=0c move-result-object v3
+  0020..0022 op=12 const/4 v2, #0x0
+  0022..0026 op=35 if-ge v2, v4, +0x10
+  0026..002a op=48 aget-byte v0, v7, v2
+  002a..002c op=82 int-to-float v1, v0
+  002c..0030 op=15 const/high16 v0, #0x42c80000
+  0030..0032 op=c9 ?? v1, v0
+  0032..0038 op=71 invoke-static {v3, v1}, LX/8t2;->A1X(Ljava/util/AbstractCollection;F)V
+  0038..003c op=d8 add-int/lit8 v2, v2, #0x1
+  003c..003e op=28 goto -0xd
+  003e..0042 op=62 sget-object v3, LX/01k;->A00:LX/01k;
+  0042..0046 op=52 iget v1, v5, LX/AeJ;->A00:I
+  0046..004a op=3d if-lez v1, +0x14
+  004a..0050 op=71 invoke-static {v1}, LX/3q0;->A10(I)Ljava/util/ArrayList;
+  0050..0052 op=0c move-result-object v0
+  0052..0058 op=71 invoke-static {v3, v0, v1}, LX/9fZ;->A00(Ljava/util/List;Ljava/util/List;I)V
+  0058..005e op=71 invoke-static {v5, v0}, LX/AeJ;->A03(LX/AeJ;Ljava/util/List;)V
+  005e..0062 op=54 iget-object v0, v5, LX/AeJ;->A04:Lcom/whatsapp/status/composer/VoiceStatusComposerFragment;
+  0062..0066 op=38 if-eqz v0, +0x5
+  0066..006c op=6e invoke-virtual {v0}, Lcom/whatsapp/status/composer/VoiceStatusComposerFragment;->A2E()V
+  006c..006e op=0e return-void
+  006e..0072 op=5b iput-object v3, v5, LX/AeJ;->A0B:Ljava/util/List;
+  0072..0074 op=28 goto -0xa
+  # exception table: 0 try range(s)
+.end method
