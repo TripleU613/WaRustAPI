@@ -475,3 +475,37 @@ for host inputs beyond the representable range.
 
 **Unknown.** Theme colors, translated text, handset rendering and persistence
 after Add remain unverified.
+
+### Custom pack additions
+
+**Confirmed in Android 2.26.43.72.** [Aks.invoke](apk/2.26.43.72-sticker-pack-callback/previewAksinvoke.txt)
+installs Alx case 10 at 03d6. [EditCustomPackAddStickersBottomSheet.A2b](apk/2.26.43.72-sticker-pack-callback/previewSheetA2b.txt)
+copies the selected set through 07Z.A1H and calls the editor with the list and
+optional updated pack before dismissal. [Alx.invoke](apk/2.26.43.72-sticker-pack-callback/previewAlxinvoke.txt)
+at 0572 replaces the current pack and calls EditCustomStickerPackBottomSheet.A06
+when supplied. Otherwise it schedules [Ajs.run case 31](apk/2.26.43.72-sticker-custom-worker/previewAjsrun.txt)
+which checks for a null ABH.A04 result and then reads the added count.
+
+[ABH.A04](apk/2.26.43.72-sticker-custom-add/previewABHA04.txt) returns null if
+[ABH.A00](apk/2.26.43.72-sticker-custom-worker/previewABHA00.txt) fails preparation.
+At 005e [2LD.A1B](apk/2.26.43.72-sticker-custom-add/preview2LDA1B.txt) adds only
+the first candidate for each AHF.A0F to a list using a HashSet. At 0094..00e4
+nullable equality against existing A0F excludes already present content.
+Positions start at the old size and [07Z.A15](apk/2.26.43.72-sticker-custom-add/preview07ZA15.txt)
+appends accepted rows after the old ones. ABK.A03 updates the in-memory list.
+
+At 01d4 AEC.A08 gates insertion of the entire merged list. A nonpositive
+A8a.A02 result exits the loop without the 0230 transaction success call.
+Both paths notify AEC.A07 with different flags and continue to 0260.
+Non-null A0I values of accepted additions select matching 9zw.A00 records
+via 2LD.A1C for ABH.A01. The returned pair carries the number of additions
+even on the failed write branch. This count cannot establish persistence.
+
+**Inferred mapping.** CustomPackPicker.add_callback dispatches a local snapshot
+or supplied pack. CustomPackMerge borrows the AHF fields already represented by
+ReactionSticker. The caller supplies successfully prepared rows and manages the
+database transaction. PackWrite distinguishes rejection from a commit request.
+The returned follow-up indices preserve input order and multiplicity.
+
+**Unknown.** Media preparation, derived pack metadata, the host database schema,
+post-write work and actual device persistence remain outside this offline port.

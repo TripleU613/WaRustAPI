@@ -1,0 +1,80 @@
+{
+  "apk_sha256": "887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e",
+  "include_exception_tables": true,
+  "include_register_flow": true,
+  "include_method_signatures": true,
+  "targets": {
+    "previewABHA04": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/sticker_pack/custom_add.rs"
+      ],
+      "anchors": [],
+      "method": "A04",
+      "class": "LX/ABH;",
+      "method_shorty": "LLLL"
+    },
+    "preview2LDA1B": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/sticker_pack/custom_add.rs"
+      ],
+      "anchors": [],
+      "method": "A1B",
+      "class": "LX/2LD;",
+      "method_shorty": "VLLLL"
+    },
+    "preview2LDA1C": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/sticker_pack/custom_add.rs"
+      ],
+      "anchors": [],
+      "method": "A1C",
+      "class": "LX/2LD;",
+      "method_shorty": "VLLLL"
+    },
+    "preview07ZA15": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/sticker_pack/custom_add.rs"
+      ],
+      "anchors": [],
+      "method": "A15",
+      "class": "LX/07Z;",
+      "method_shorty": "LLL"
+    },
+    "previewABKA03": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/sticker_pack/custom_add.rs"
+      ],
+      "anchors": [],
+      "method": "A03",
+      "class": "LX/ABK;",
+      "method_shorty": "VL"
+    },
+    "previewABHA01": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/sticker_pack/custom_add.rs"
+      ],
+      "anchors": [],
+      "method": "A01",
+      "class": "LX/ABH;",
+      "method_shorty": "VL"
+    },
+    "preview2L6A1F": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/sticker_pack/custom_add.rs"
+      ],
+      "anchors": [],
+      "method": "A1F",
+      "class": "LX/2L6;",
+      "method_shorty": "L"
+    },
+    "preview07ZA1S": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/sticker_pack/custom_add.rs"
+      ],
+      "anchors": [],
+      "method": "A1S",
+      "class": "LX/07Z;",
+      "method_shorty": "LL"
+    }
+  }
+}

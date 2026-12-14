@@ -1,0 +1,32 @@
+# APK-derived structural disassembly: Lcom/whatsapp/expressions/ui/app/tray/expression/stickers/custom/EditCustomStickerPackBottomSheet;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A06(VLZ) flags=0x19 registers=5
+  # full signature: Lcom/whatsapp/expressions/ui/app/tray/expression/stickers/custom/EditCustomStickerPackBottomSheet;->A06(Lcom/whatsapp/expressions/ui/app/tray/expression/stickers/custom/EditCustomStickerPackBottomSheet;Z)V
+  0000..0004 op=38 if-eqz v4, +0x11
+  0004..0008 op=54 iget-object v0, v3, Lcom/whatsapp/expressions/ui/app/tray/expression/stickers/custom/EditCustomStickerPackBottomSheet;->A0R:Ljava/util/Set;
+  0008..000e op=72 invoke-interface {v0}, Ljava/util/Set;->clear()V
+  000e..0014 op=71 invoke-static {v3}, Lcom/whatsapp/expressions/ui/app/tray/expression/stickers/custom/EditCustomStickerPackBottomSheet;->A05(Lcom/whatsapp/expressions/ui/app/tray/expression/stickers/custom/EditCustomStickerPackBottomSheet;)V
+  0014..0018 op=54 iget-object v1, v3, Lcom/whatsapp/expressions/ui/app/tray/expression/stickers/custom/EditCustomStickerPackBottomSheet;->A0B:LX/IpA;
+  0018..001c op=54 iget-object v0, v3, Lcom/whatsapp/expressions/ui/app/tray/expression/stickers/custom/EditCustomStickerPackBottomSheet;->A02:Lcom/whatsapp/stickers/ui/BottomFadeRecyclerView;
+  001c..0022 op=6e invoke-virtual {v1, v0}, LX/IpA;->A0D(Landroidx/recyclerview/widget/RecyclerView;)V
+  0022..0026 op=54 iget-object v0, v3, Lcom/whatsapp/expressions/ui/app/tray/expression/stickers/custom/EditCustomStickerPackBottomSheet;->A0E:LX/00x;
+  0026..002c op=72 invoke-interface {v0}, LX/00x;->get()Ljava/lang/Object;
+  002c..0030 op=54 iget-object v1, v3, Lcom/whatsapp/expressions/ui/app/tray/expression/stickers/custom/EditCustomStickerPackBottomSheet;->A01:LX/ABK;
+  0030..0034 op=1a const-string v0, "stickerPack"
+  0034..0038 op=38 if-eqz v1, +0x13
+  0038..003e op=71 invoke-static {v1}, LX/AEC;->A06(LX/ABK;)V
+  003e..0042 op=54 iget-object v2, v3, Lcom/whatsapp/expressions/ui/app/tray/expression/stickers/custom/EditCustomStickerPackBottomSheet;->A00:LX/91V;
+  0042..0046 op=38 if-eqz v2, +0xb
+  0046..004a op=54 iget-object v1, v3, Lcom/whatsapp/expressions/ui/app/tray/expression/stickers/custom/EditCustomStickerPackBottomSheet;->A01:LX/ABK;
+  004a..004e op=38 if-eqz v1, +0x8
+  004e..0052 op=54 iget-object v0, v3, Lcom/whatsapp/expressions/ui/app/tray/expression/stickers/custom/EditCustomStickerPackBottomSheet;->A0R:Ljava/util/Set;
+  0052..0058 op=6e invoke-virtual {v2, v1, v0}, LX/91V;->A0w(LX/ABK;Ljava/util/Set;)V
+  0058..005a op=0e return-void
+  005a..0060 op=71 invoke-static {v0}, LX/00l;->A0H(Ljava/lang/String;)V
+  0060..0062 op=12 const/4 v0, #0x0
+  0062..0064 op=27 throw v0
+  # exception table: 0 try range(s)
+.end method

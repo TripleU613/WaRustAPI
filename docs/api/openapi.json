@@ -3365,6 +3365,69 @@
       "description": "Compute toolbar state for an attached pack."
     },
     {
+      "symbol": "whatsapp_api::model::sticker_pack::CustomPackAdd",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Editor dispatch result."
+    },
+    {
+      "symbol": "whatsapp_api::model::sticker_pack::CustomPackPicker::add_callback",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Snapshot selected keys or accept a supplied pack."
+    },
+    {
+      "symbol": "whatsapp_api::model::sticker_pack::CustomPackMerge",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Local merge of prepared sticker records."
+    },
+    {
+      "symbol": "whatsapp_api::model::sticker_pack::PackWrite",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Host transaction decision."
+    },
+    {
+      "symbol": "whatsapp_api::model::sticker_pack::CustomPackMerge::from_prepared",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Filter by content hash and append in order."
+    },
+    {
+      "symbol": "whatsapp_api::model::sticker_pack::CustomPackMerge::rows",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Inspect the merged list."
+    },
+    {
+      "symbol": "whatsapp_api::model::sticker_pack::CustomPackMerge::additions",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Inspect newly assigned positions."
+    },
+    {
+      "symbol": "whatsapp_api::model::sticker_pack::CustomPackMerge::write_rows",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Evaluate caller supplied inserts inside a host transaction."
+    },
+    {
+      "symbol": "whatsapp_api::model::sticker_pack::CustomPackMerge::follow_up_indices",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Match retained additions by full file digest."
+    },
+    {
       "symbol": "whatsapp_api::model::sticker_pack::PickerCell",
       "x-cli": null,
       "x-transport": ["library"],

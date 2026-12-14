@@ -1,3 +1,5 @@
+**Custom pack additions (2026-12-13, offline).** [Editor callback and prepared merge](docs/protocol/sticker-packs.md#custom-pack-additions) cover selection snapshots, content deduplication, row order, write decisions and follow-up matching. Media preparation and durable storage remain open.
+
 **Custom sticker packs (2026-12-13, offline).** [Selection and toolbar](docs/protocol/sticker-packs.md#custom-pack-picker) preserve reselection order, show separate new and total counts and disable Add above 60. Saving a pack remains unverified.
 
 **Sticker selection summary (2026-12-13, offline).** [Picker callbacks](docs/protocol/sticker-packs.md#picker-selection-summary) retain ordered unique row IDs and the independent toolbar count. Device rendering remains unverified.

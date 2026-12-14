@@ -1,4 +1,6 @@
 //! Private metadata from Android sticker pack messages.
+mod custom_add;
+pub use custom_add::{CustomPackAdd, CustomPackMerge, PackWrite};
 mod picker;
 pub use picker::{
     CustomPackPicker, CustomPackToolbar, PickerCell, PickerRow, PickerSection, PickerSelection,
