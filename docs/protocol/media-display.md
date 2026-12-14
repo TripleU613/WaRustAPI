@@ -1748,3 +1748,35 @@ two for es-ES and de-DE. Tests cover 128 input combinations.
 **Inferred** stable flags and final field values per handle. **Unknown**
 live state transitions, platform emoji rendering and submission. The
 preview binds initial values only and leaves built-in rows unbound.
+
+### Dynamic privacy selection callbacks
+
+**Confirmed, Android 2.26.43.72.** [LX/8Za.A0F](apk/2.26.43.72-status-privacy-selection/privacy8ZaA0F.txt)
+reads a non-null LX/8DO and, with A0I enabled, saves A0J before clearing
+the controls through A09. [Related methods](apk/2.26.43.72-status-privacy-selection/targets.json)
+include A08 (three ordinary controls), A0D (reset to main), Cci (clear,
+check the extra radio if present and set A0J), LX/8DO.A01 and LX/07Z.A0n
+(first A07 mode, default 3). At 02bc a previously true A0J invokes Cci
+again, overriding the projected controls even if the extra radio is absent.
+
+* With A0B, 003e–00e6 checks A0F if present for any mode other than 4.
+  The A05 loop visits every A08-selected list and checks its mapped view.
+* Otherwise 00f6–0246 delegates ordinary modes in the three-control layout
+  to A04 (0 and 3 use A0c, 1 uses A0S, 2 uses A0V). Single radio uses
+  A08. Unknown modes fall back to the main radio. Mode 4 searches A05 in
+  model order. No selection falls back to main at 01f2. A selected item
+  without a mounted view jumps from 01c4 to 01e4 without trying another.
+* Field names identify checked controls. A09 as a **field** denotes the
+  extra radio. The **method** A09 clears the controls and A0J.
+
+**Observed offline.** In the preceding synthetic JSON add a top-level
+`"steps":[{"action":"refresh","modes":[4],"selected":[1]},{"action":"extra"},{"action":"clear"},{"action":"restore"}]`.
+Optional extra_latched supplies initial A0J (default false). Each refresh
+supplies ordered modes and selected handles, independently of initial
+bindings. The history has one result per step. Eight CLI configurations
+with 49 steps each matched expected field and handle sequences.
+
+**Inferred and unknown.** Predicates and mounted controls stay stable in
+this preview. It models final checkmarks after each callback. Actual event
+ordering, null-model loading, title changes during refresh, animations,
+and submission are outside this projection.

@@ -496,3 +496,201 @@ mod binding_tests {
         }
     }
 }
+
+/// Ordered callbacks for a present dynamic group, Android 2.26.43.72 LX/8Za.
+/// Refresh supplies a non-null LX/8DO, independent of the initial row values.
+#[derive(Debug, serde::Deserialize)]
+#[serde(tag = "action", rename_all = "snake_case", deny_unknown_fields)]
+pub enum SelectionStep {
+    /// A09 clears all controls and the A0J latch.
+    Clear,
+    /// A0D restores the main option after clearing.
+    Restore,
+    /// Cci selects A09 when present and sets A0J.
+    Extra,
+    /// A0F projects a fresh model onto the controls.
+    Refresh {
+        /// A07 set in iteration order.
+        modes: Vec<i32>,
+        /// A05 list keys with A08 true in model order, including unmounted keys.
+        selected: Vec<u32>,
+    },
+}
+
+/// Checked built-in control, named by its LX/8Za field to avoid guessing labels.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, serde::Serialize)]
+pub enum CheckedControl {
+    /// Main radio in the three-row group.
+    A0c,
+    /// Mode one in the three-row group.
+    A0S,
+    /// Mode two in the three-row group.
+    A0V,
+    /// Single radio.
+    A08,
+    /// Single selection check view.
+    A0F,
+    /// Extra radio.
+    A09,
+}
+
+/// Checked controls after one callback. A0J and the visible radio can differ.
+#[derive(Debug, Default, PartialEq, Eq, serde::Serialize)]
+pub struct Selection {
+    /// Checked built-in if present.
+    pub builtin: Option<CheckedControl>,
+    /// Checked mounted list handles in selection order.
+    pub saved: Vec<u32>,
+    /// LX/8Za.A0J, preserved across A0F refreshes.
+    pub extra_latched: bool,
+}
+
+/// Replay dynamic callbacks after inflation. Initial A09 checked state does
+/// not imply A0J. Supply the latch explicitly. The result excludes submissions.
+pub fn selection_history(
+    flags: &[Flag],
+    mounted: &[u32],
+    initial_latch: bool,
+    steps: &[SelectionStep],
+) -> Vec<Selection> {
+    use CheckedControl::*;
+    use std::collections::HashSet;
+    let mounted: HashSet<_> = mounted.iter().copied().collect();
+    let single = flags.contains(&Flag::Single);
+    let check = flags.contains(&Flag::AlternateSingle);
+    let main = match (single, check) {
+        (false, _) => A0c,
+        (true, true) => A0F,
+        (true, false) => A08,
+    };
+    let extra = [Flag::Extra, Flag::ModeFour, Flag::ExtraEnabled]
+        .iter()
+        .all(|f| flags.contains(f));
+    let mut latch = initial_latch;
+    steps
+        .iter()
+        .map(|step| {
+            // LX/8Za.A09 clears saved and built-in controls before each operation.
+            let mut next = Selection::default();
+            match step {
+                SelectionStep::Clear => {}
+                SelectionStep::Restore => next.builtin = Some(main),
+                SelectionStep::Extra => next.extra_latched = true,
+                SelectionStep::Refresh { .. } if latch => next.extra_latched = true,
+                SelectionStep::Refresh { modes, selected } if check => {
+                    // A0F 003e..00e6 checks A0F for any non-four mode, then
+                    // walks all A08 entries even with an empty mode set.
+                    if single && modes.iter().any(|m| *m != 4) {
+                        next.builtin = Some(A0F);
+                    }
+                    let mut seen = HashSet::new();
+                    next.saved.extend(
+                        selected
+                            .iter()
+                            .copied()
+                            .filter(|id| mounted.contains(id) && seen.insert(*id)),
+                    );
+                }
+                SelectionStep::Refresh { modes, selected } => {
+                    // LX/8DO.A01 via LX/07Z.A0n takes the first mode or three.
+                    // A0F 0172..0214 stops at the first selected entry even if
+                    // its view is missing. A04 maps modes one and two separately.
+                    match modes.first().copied().unwrap_or(3) {
+                        4 if !selected.is_empty() => {
+                            if mounted.contains(&selected[0]) {
+                                next.saved.push(selected[0]);
+                            }
+                        }
+                        1 if !single => next.builtin = Some(A0S),
+                        2 if !single => next.builtin = Some(A0V),
+                        _ => next.builtin = Some(main),
+                    }
+                }
+            }
+            // A0F 02bc invokes Cci again if A0J was true before clearing.
+            if next.extra_latched && extra {
+                next.builtin = Some(A09);
+            }
+            latch = next.extra_latched;
+            next
+        })
+        .collect()
+}
+
+#[cfg(test)]
+mod selection_tests {
+    use super::{
+        CheckedControl::*,
+        Flag::*,
+        SelectionStep::{Clear, Refresh, Restore},
+        *,
+    };
+    fn update(modes: &[i32], selected: &[u32]) -> SelectionStep {
+        Refresh {
+            modes: modes.to_vec(),
+            selected: selected.to_vec(),
+        }
+    }
+    #[test]
+    fn refresh_distinguishes_missing_and_unselected() {
+        let steps = [
+            update(&[4, 1], &[9, 2]),
+            update(&[4], &[]),
+            update(&[4], &[2, 1]),
+            update(&[1, 4], &[2]),
+            update(&[2], &[]),
+            update(&[], &[]),
+            update(&[0], &[]),
+            update(&[99], &[]),
+        ];
+        let r = selection_history(&[], &[1, 2], false, &steps);
+        assert_eq!(
+            r.iter().map(|s| s.builtin).collect::<Vec<_>>(),
+            [
+                None,
+                Some(A0c),
+                None,
+                Some(A0S),
+                Some(A0V),
+                Some(A0c),
+                Some(A0c),
+                Some(A0c)
+            ]
+        );
+        assert!(r[0].saved.is_empty());
+        assert_eq!(r[2].saved, [2]);
+        let r = selection_history(&[Single], &[1, 2], false, &steps);
+        assert_eq!(r[1].builtin, Some(A08));
+        assert_eq!(r[3].builtin, Some(A08));
+    }
+    #[test]
+    fn multiple_checks_and_latch() {
+        let steps = [
+            update(&[4, 2], &[2, 9, 1, 2]),
+            SelectionStep::Extra,
+            update(&[4], &[1]),
+            Clear,
+            update(&[], &[2]),
+            Restore,
+        ];
+        let r = selection_history(
+            &[Single, AlternateSingle, Extra, ModeFour, ExtraEnabled],
+            &[1, 2],
+            false,
+            &steps,
+        );
+        assert_eq!(r[0].builtin, Some(A0F));
+        assert_eq!(r[0].saved, [2, 1]);
+        assert_eq!(r[1], r[2]);
+        assert_eq!(r[2].builtin, Some(A09));
+        assert!(r[2].saved.is_empty());
+        assert_eq!(r[3], Selection::default());
+        assert_eq!(r[4].builtin, None);
+        assert_eq!(r[4].saved, [2]);
+        assert_eq!(r[5].builtin, Some(A0F));
+        let r = selection_history(&[], &[1], true, &steps);
+        assert!(r[0].extra_latched);
+        assert_eq!(r[0].builtin, None);
+        assert_eq!(r[5].builtin, Some(A0c));
+    }
+}

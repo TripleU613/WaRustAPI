@@ -1,0 +1,51 @@
+# APK-derived structural disassembly: LX/8Za;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A09(VL) flags=0x19 registers=6
+  # full signature: LX/8Za;->A09(LX/8Za;)V
+  0000..0004 op=54 iget-object v0, v5, LX/8Za;->A09:Landroid/widget/RadioButton;
+  0004..0006 op=12 const/4 v4, #0x0
+  0006..000a op=38 if-eqz v0, +0x5
+  000a..0010 op=6e invoke-virtual {v0, v4}, Landroid/widget/CompoundButton;->setChecked(Z)V
+  0010..0014 op=5c iput-boolean v4, v5, LX/8Za;->A0J:Z
+  0014..0018 op=54 iget-object v0, v5, LX/8Za;->A08:Landroid/widget/RadioButton;
+  0018..001c op=38 if-eqz v0, +0x5
+  001c..0022 op=6e invoke-virtual {v0, v4}, Landroid/widget/CompoundButton;->setChecked(Z)V
+  0022..0026 op=54 iget-object v0, v5, LX/8Za;->A0F:Lcom/whatsapp/ui/coreui/components/SelectionCheckView;
+  0026..0028 op=12 const/4 v3, #0x1
+  0028..002c op=38 if-eqz v0, +0x5
+  002c..0032 op=6e invoke-virtual {v0, v4, v3}, Lcom/whatsapp/ui/coreui/components/SelectionCheckView;->A06(ZZ)V
+  0032..0038 op=71 invoke-static {v5}, LX/8Za;->A0C(LX/8Za;)Z
+  0038..003a op=0a move-result v0
+  003a..003e op=38 if-eqz v0, +0x5
+  003e..0044 op=71 invoke-static {v5}, LX/8Za;->A08(LX/8Za;)V
+  0044..0048 op=54 iget-object v0, v5, LX/8Za;->A0R:Ljava/util/Map;
+  0048..004e op=71 invoke-static {v0}, LX/2LC;->A19(Ljava/util/Map;)Ljava/util/Iterator;
+  004e..0050 op=0c move-result-object v2
+  0050..0056 op=72 invoke-interface {v2}, Ljava/util/Iterator;->hasNext()Z
+  0056..0058 op=0a move-result v0
+  0058..005c op=38 if-eqz v0, +0x2a
+  005c..0062 op=71 invoke-static {v2}, LX/3q1;->A0K(Ljava/util/Iterator;)Landroid/view/View;
+  0062..0064 op=0c move-result-object v1
+  0064..006a op=71 invoke-static {v5}, LX/8Za;->A0B(LX/8Za;)Z
+  006a..006c op=0a move-result v0
+  006c..0070 op=38 if-eqz v0, +0x11
+  0070..0076 op=14 const v0, #0x7f0b2e2a
+  0076..007c op=6e invoke-virtual {v1, v0}, Landroid/view/View;->findViewById(I)Landroid/view/View;
+  007c..007e op=0c move-result-object v0
+  007e..0082 op=1f check-cast v0, Lcom/whatsapp/ui/coreui/components/SelectionCheckView;
+  0082..0086 op=38 if-eqz v0, -0x19
+  0086..008c op=6e invoke-virtual {v0, v4, v3}, Lcom/whatsapp/ui/coreui/components/SelectionCheckView;->A06(ZZ)V
+  008c..008e op=28 goto -0x1e
+  008e..0094 op=14 const v0, #0x7f0b2e31
+  0094..009a op=6e invoke-virtual {v1, v0}, Landroid/view/View;->findViewById(I)Landroid/view/View;
+  009a..009c op=0c move-result-object v0
+  009c..00a0 op=1f check-cast v0, Landroid/widget/CompoundButton;
+  00a0..00a4 op=38 if-eqz v0, -0x28
+  00a4..00aa op=6e invoke-virtual {v0, v4}, Landroid/widget/CompoundButton;->setChecked(Z)V
+  00aa..00ac op=28 goto -0x2d
+  00ac..00ae op=0e return-void
+  # exception table: 0 try range(s)
+.end method

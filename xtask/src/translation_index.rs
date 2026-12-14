@@ -98,6 +98,10 @@ struct FormatInput {
 #[derive(serde::Deserialize)]
 #[serde(deny_unknown_fields)]
 struct PrivacyInput {
+    #[serde(default)]
+    extra_latched: bool,
+    #[serde(default)]
+    steps: Vec<whatsapp_api::model::status_privacy::SelectionStep>,
     state: whatsapp_api::model::status_privacy::BindingState,
     lists: std::collections::BTreeMap<u32, whatsapp_api::model::status_privacy::SavedList>,
     zero_digit: Option<char>,
@@ -459,6 +463,16 @@ pub fn run(
                 output["privacy_rows"] = serde_json::json!({"rows":rows,"files":files});
                 if let Some(path) = privacy_bindings {
                     let data = PrivacyInput::read(path)?;
+                    if !data.steps.is_empty() {
+                        output["privacy_rows"]["history"] = serde_json::json!(
+                            whatsapp_api::model::status_privacy::selection_history(
+                                &flags,
+                                privacy_lists,
+                                data.extra_latched,
+                                &data.steps
+                            )
+                        );
+                    }
                     let symbols = Symbols {
                         zero: data.zero_digit.unwrap_or('0'),
                         ..Default::default()
