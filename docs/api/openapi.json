@@ -3428,6 +3428,34 @@
       "description": "Match retained additions by full file digest."
     },
     {
+      "symbol": "whatsapp_api::model::sticker_pack::PackHeader",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Installed pack size, digest and animation flag."
+    },
+    {
+      "symbol": "whatsapp_api::model::sticker_pack::PackRowFacts",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Cached size and animation facts for one sticker."
+    },
+    {
+      "symbol": "whatsapp_api::model::sticker_pack::CustomPackMerge::header",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Derive header values from merged rows and host file lengths."
+    },
+    {
+      "symbol": "whatsapp_api::model::sticker_pack::CustomPackMerge::write_pack",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Require one affected header row before inserting stickers."
+    },
+    {
       "symbol": "whatsapp_api::model::sticker_pack::PickerCell",
       "x-cli": null,
       "x-transport": ["library"],

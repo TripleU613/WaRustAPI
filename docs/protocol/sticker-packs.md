@@ -509,3 +509,34 @@ The returned follow-up indices preserve input order and multiplicity.
 
 **Unknown.** Media preparation, derived pack metadata, the host database schema,
 post-write work and actual device persistence remain outside this offline port.
+
+### Custom pack header
+
+**Confirmed in Android 2.26.43.72.** [ABH.A04](apk/2.26.43.72-sticker-custom-add/previewABHA04.txt)
+recomputes the header after merging. [AEC.A00](apk/2.26.43.72-sticker-custom-metadata/previewAECA00.txt)
+uses each nonzero AHF.A00, otherwise the file length at A0E when present.
+It adds the optional ABK.A06 tray length. File lengths narrow to signed
+32-bit integers before wrapping addition. IOException returns zero for the
+whole size. ABH.A04 at 017c sign-extends the result into ABK.A02.
+
+[AEC.A04](apk/2.26.43.72-sticker-custom-metadata/previewAECA04.txt) concatenates
+AHF.A0I in merged order using 3q6.A0i and no delimiter. [00M.A05](apk/2.26.43.72-sticker-custom-metadata/preview00MA05.txt)
+hashes default-charset bytes with SHA-256. 00M.A07 converts each nibble to
+lowercase hex. 2LD.A1X uses 08Q.A05 (UTF-8), then 8t2.A1D applies Android
+Base64 flag 2 to that text. [AEC.A09](apk/2.26.43.72-sticker-custom-header/previewAECA09.txt)
+accepts AHF.A06 (A0T or exact application/was) or more than one WebP frame.
+The first animated sticker sets the pack flag. An empty list clears it.
+
+[AEC.A08](apk/2.26.43.72-sticker-custom-header/previewAECA08.txt) receives false
+and true at 01d4 in ABH.A04. This updates installed_image_data_hash,
+installed_size and installed_animated_pack in installed_sticker_packs by
+installed_id. Exactly one affected row permits sticker insertion.
+
+**Inferred mapping.** CustomPackMerge.header uses UTF-8 for Android's default
+charset and literal null for a missing string appended by StringBuilder.
+The host supplies sizes, file lengths and decoder facts. CustomPackMerge.write_pack
+accepts a host update callback bound to the target pack in the same transaction
+as the inserts.
+
+**Unknown.** On-device storage and decoder behavior remain unverified. The
+host still owns transaction commit, rollback and reopening the database.

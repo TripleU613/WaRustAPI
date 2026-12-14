@@ -1,0 +1,54 @@
+{
+  "preview7jvA00": {
+    "class": "LX/7jv;",
+    "file": "preview7jvA00.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A00",
+    "method_shorty": "VLLZ",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/sticker_pack/custom_add.rs"
+    ]
+  },
+  "previewAECA08": {
+    "class": "LX/AEC;",
+    "file": "previewAECA08.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A08",
+    "method_shorty": "ZLLZZ",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/sticker_pack/custom_add.rs"
+    ]
+  },
+  "previewAECA09": {
+    "class": "LX/AEC;",
+    "file": "previewAECA09.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A09",
+    "method_shorty": "ZLL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/sticker_pack/custom_add.rs"
+    ]
+  },
+  "previewAHFA06": {
+    "class": "LX/AHF;",
+    "file": "previewAHFA06.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A06",
+    "method_shorty": "Z",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/sticker_pack/custom_add.rs"
+    ]
+  }
+}

@@ -112,6 +112,90 @@ impl<'a> CustomPackMerge<'a> {
     }
 }
 
+/// Host-supplied facts for a prepared sticker in ABH.A04.
+#[derive(Clone, Copy, Debug, Default)]
+pub struct PackRowFacts {
+    /// AHF.A00. Zero requests a file length lookup when a path exists.
+    pub size: i32,
+    /// AHF.A0T.
+    pub animated: bool,
+    /// Whether AHF.A0H is exactly application/was.
+    pub was: bool,
+    /// AEC.A09 decoded WebP frame count. Absent on decode or I/O failure.
+    pub frames: Option<u32>,
+}
+
+/// Columns updated by AEC.A08 for the add operation, before row insertion.
+#[derive(Clone, PartialEq, Eq)]
+pub struct PackHeader {
+    /// Ordered file digest summary, installed_image_data_hash.
+    pub image_data_hash: String,
+    /// Signed Android int widened to installed_size.
+    pub size: i64,
+    /// installed_animated_pack.
+    pub animated: bool,
+}
+impl std::fmt::Debug for PackHeader {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.debug_struct("PackHeader")
+            .field("size", &self.size)
+            .field("animated", &self.animated)
+            .finish_non_exhaustive()
+    }
+}
+
+impl<'a> CustomPackMerge<'a> {
+    /// Derive the three columns for the add branch using the merged row order.
+    /// Supply ABK.A06 as tray and a host length lookup. Missing files have
+    /// length zero. An I/O exception discards the partial size (AEC.A00).
+    pub fn header(
+        &self,
+        tray: Option<&str>,
+        mut facts: impl FnMut(&ReactionSticker<'a>) -> PackRowFacts,
+        mut length: impl FnMut(&str) -> std::io::Result<u64>,
+    ) -> PackHeader {
+        use sha2::{Digest, Sha256};
+        let mut hash = Sha256::new();
+        let mut animated = false;
+        let mut size = Ok(0i32);
+        for row in self.rows() {
+            let info = facts(row);
+            // AHF.A06 and AEC.A09. Decoder failure leaves the initial flag intact.
+            animated |= info.animated || info.was || info.frames.is_some_and(|n| n > 1);
+            // 3q6.A0i uses StringBuilder.append(String), including literal null.
+            hash.update(row.file_hash.unwrap_or("null").as_bytes());
+            size = size.and_then(|sum| {
+                let n = match (info.size, row.file) {
+                    (0, Some(path)) => length(path)? as i32,
+                    (n, _) => n,
+                };
+                Ok(sum.wrapping_add(n))
+            });
+        }
+        if let Some(path) = tray {
+            size = size.and_then(|sum| length(path).map(|n| sum.wrapping_add(n as i32)));
+        }
+        // AEC.A04 via 00M.A05/A07 and 8t2.A1D encodes the lowercase hex text.
+        let hex = hex::encode(hash.finalize());
+        PackHeader {
+            image_data_hash: crate::registration::token::standard_base64_padded(hex.as_bytes()),
+            size: i64::from(size.unwrap_or(0)),
+            animated,
+        }
+    }
+    /// Run AEC.A08's exact affected-row check inside a host transaction.
+    /// Bind the target installed_id in update. Commit only after RequestCommit.
+    #[must_use]
+    pub fn write_pack(
+        &self,
+        header: &PackHeader,
+        update: impl FnOnce(&PackHeader) -> i32,
+        insert: impl FnMut(&ReactionSticker<'a>) -> i64,
+    ) -> PackWrite {
+        self.write_rows(update(header) == 1, insert)
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -191,5 +275,102 @@ mod tests {
         );
         assert_eq!(m.additions().len(), 1);
         assert_eq!(m.write_rows(true, |_| 1), PackWrite::RequestCommit);
+    }
+    #[test]
+    fn header_uses_merged_order_and_caches_nonzero_sizes() {
+        let a = ReactionSticker {
+            file: Some("cached"),
+            ..row(1, Some("a"), Some("a"))
+        };
+        let b = ReactionSticker {
+            file: Some("lookup"),
+            ..row(2, None, None)
+        };
+        let c = row(3, Some("c"), Some("ß"));
+        let m = CustomPackMerge::from_prepared(&[a], &[b, b, c]);
+        let h = m.header(
+            Some("tray"),
+            |r| PackRowFacts {
+                size: if r.index == 1 { 7 } else { 0 },
+                frames: Some(if r.index == 3 { 2 } else { 1 }),
+                ..Default::default()
+            },
+            |path| match path {
+                "lookup" => Ok(10),
+                "tray" => Ok(3),
+                _ => panic!(),
+            },
+        );
+        assert_eq!(
+            h.image_data_hash,
+            "OGQ0MTNhMjg0NDc1NjUyMTg1YTQ3MTQxOWJiODViZDYzZWZmNGQ5NzhhNTQzZWMwMjcxYmEyNWRiODVjZGY2OQ=="
+        );
+        assert_eq!((h.size, h.animated), (20, true));
+        assert!(!format!("{h:?}").contains(&h.image_data_hash));
+        let reversed = CustomPackMerge::from_prepared(&[], &[c, b, a]).header(
+            None,
+            |_| Default::default(),
+            |_| Ok(0),
+        );
+        assert_eq!(
+            reversed.image_data_hash,
+            "NzdmMzE0YmZjYjNjNTE3ZDJhOWY4YTJmMTQ3OTIwZDcxOGQ1Y2FlZGQ4ZjhhNzYwZTBiMGQxOTlmMzhmOTQ0Ng=="
+        );
+    }
+    #[test]
+    fn size_wraps_and_io_failure_resets_only_size() {
+        let a = ReactionSticker {
+            file: Some("row"),
+            ..row(0, None, None)
+        };
+        let m = CustomPackMerge::from_prepared(&[a], &[]);
+        let h = m.header(
+            Some("tray"),
+            |_| PackRowFacts {
+                frames: Some(1),
+                ..Default::default()
+            },
+            |path| {
+                Ok(if path == "row" {
+                    (1u64 << 32) + i32::MAX as u64
+                } else {
+                    1
+                })
+            },
+        );
+        assert_eq!(h.size, i64::from(i32::MIN));
+        assert!(!h.animated);
+        for was in [true, false] {
+            let h = m.header(
+                Some("tray"),
+                |_| PackRowFacts {
+                    was,
+                    animated: !was,
+                    ..Default::default()
+                },
+                |path| {
+                    if path == "row" {
+                        Ok(42)
+                    } else {
+                        Err(std::io::Error::other("failed"))
+                    }
+                },
+            );
+            assert_eq!(h.size, 0);
+            assert!(h.animated);
+        }
+    }
+    #[test]
+    fn exactly_one_header_update_allows_inserts() {
+        let m = CustomPackMerge::from_prepared(&[], &[row(0, None, None)]);
+        let h = m.header(None, |_| Default::default(), |_| unreachable!());
+        for n in [-1, 0, 2] {
+            assert_eq!(
+                m.write_pack(&h, |_| n, |_| unreachable!()),
+                PackWrite::PackRejected
+            );
+        }
+        assert_eq!(m.write_pack(&h, |_| 1, |_| 0), PackWrite::RowRejected(0));
+        assert_eq!(m.write_pack(&h, |_| 1, |_| 9), PackWrite::RequestCommit);
     }
 }

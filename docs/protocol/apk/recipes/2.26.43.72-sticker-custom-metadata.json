@@ -1,0 +1,89 @@
+{
+  "apk_sha256": "887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e",
+  "include_exception_tables": true,
+  "include_register_flow": true,
+  "include_method_signatures": true,
+  "targets": {
+    "previewAECA00": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/sticker_pack/custom_add.rs"
+      ],
+      "anchors": [],
+      "method": "A00",
+      "class": "LX/AEC;",
+      "method_shorty": "IL"
+    },
+    "previewAECA04": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/sticker_pack/custom_add.rs"
+      ],
+      "anchors": [],
+      "method": "A04",
+      "class": "LX/AEC;",
+      "method_shorty": "LL"
+    },
+    "preview3q6A0i": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/sticker_pack/custom_add.rs"
+      ],
+      "anchors": [],
+      "method": "A0i",
+      "class": "LX/3q6;",
+      "method_shorty": "LLL"
+    },
+    "preview3q1A10": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/sticker_pack/custom_add.rs"
+      ],
+      "anchors": [],
+      "method": "A10",
+      "class": "LX/3q1;",
+      "method_shorty": "LL"
+    },
+    "preview00MA05": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/sticker_pack/custom_add.rs"
+      ],
+      "anchors": [],
+      "method": "A05",
+      "class": "LX/00M;",
+      "method_shorty": "LL"
+    },
+    "preview00MA07": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/sticker_pack/custom_add.rs"
+      ],
+      "anchors": [],
+      "method": "A07",
+      "class": "LX/00M;",
+      "method_shorty": "LL"
+    },
+    "preview2LDA1X": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/sticker_pack/custom_add.rs"
+      ],
+      "anchors": [],
+      "method": "A1X",
+      "class": "LX/2LD;",
+      "method_shorty": "LL"
+    },
+    "preview8t2A1D": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/sticker_pack/custom_add.rs"
+      ],
+      "anchors": [],
+      "method": "A1D",
+      "class": "LX/8t2;",
+      "method_shorty": "LL"
+    },
+    "preview08Qclinit": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/sticker_pack/custom_add.rs"
+      ],
+      "anchors": [],
+      "method": "<clinit>",
+      "class": "LX/08Q;",
+      "method_shorty": "V"
+    }
+  }
+}

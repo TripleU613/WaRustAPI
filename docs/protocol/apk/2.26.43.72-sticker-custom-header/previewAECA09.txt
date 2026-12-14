@@ -1,0 +1,45 @@
+# APK-derived structural disassembly: LX/AEC;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A09(ZLL) flags=0x19 registers=7
+  # full signature: LX/AEC;->A09(LX/AHF;LX/AEC;)Z
+  0000..0006 op=6e invoke-virtual {v5}, LX/AHF;->A06()Z
+  0006..0008 op=0a move-result v3
+  0008..000c op=39 if-nez v3, +0x3c
+  000c..0010 op=54 iget-object v0, v6, LX/AEC;->A00:LX/05a;
+  0010..0016 op=71 invoke-static {v0}, LX/2L8;->A0o(LX/05a;)LX/08Y;
+  0016..0018 op=0c move-result-object v4
+  0018..001c op=54 iget-object v0, v6, LX/AEC;->A08:LX/05a;
+  001c..0022 op=71 invoke-static {v0}, LX/2L8;->A0z(LX/05a;)LX/0B8;
+  0022..0024 op=0c move-result-object v2
+  0024..0028 op=54 iget-object v0, v6, LX/AEC;->A0B:LX/05a;
+  0028..002e op=71 invoke-static {v0}, LX/8t3;->A0S(LX/05a;)Lcom/whatsapp/infra/media/WamediaManager;
+  002e..0030 op=0c move-result-object v1
+  0030..0034 op=54 iget-object v0, v6, LX/AEC;->A03:LX/05a;
+  0034..003a op=71 invoke-static {v0}, LX/3q3;->A0T(LX/05a;)LX/0Hi;
+  003a..003c op=0c move-result-object v0
+  003c..0042 op=6e invoke-virtual {v5, v4, v2, v1, v0}, LX/AHF;->A09(LX/08Y;LX/0B8;Lcom/whatsapp/infra/media/WamediaManager;LX/0Hi;)[B
+  0042..0044 op=0c move-result-object v1
+  0044..0048 op=54 iget-object v0, v6, LX/AEC;->A0C:LX/05a;
+  0048..004e op=71 invoke-static {v0}, LX/05a;->A03(LX/05a;)Ljava/lang/Object;
+  004e..0050 op=0c move-result-object v0
+  0050..0054 op=1f check-cast v0, LX/16m;
+  0054..005a op=6e invoke-virtual {v0, v1}, LX/16m;->A09([B)Lcom/facebook/animated/webp/WebPImage;
+  005a..005c op=0c move-result-object v0
+  005c..0060 op=38 if-eqz v0, +0xa
+  0060..0066 op=6e invoke-virtual {v0}, Lcom/facebook/animated/webp/WebPImage;->getFrameCount()I
+  0066..0068 op=0a move-result v0
+  0068..006a op=12 const/4 v3, #0x1
+  006a..006e op=37 if-le v0, v3, +0x3
+  006e..0070 op=0f return v3
+  0070..0072 op=12 const/4 v0, #0x0
+  0072..0074 op=0f return v0
+  0074..0076 op=0d move-exception v1
+  0076..007a op=1a const-string v0, "CustomStickerPackStore/stickerIsAnimated/failed to get image data"
+  007a..0080 op=71 invoke-static {v0, v1}, Lcom/whatsapp/infra/logging/Log;->e(Ljava/lang/String;Ljava/lang/Throwable;)V
+  0080..0082 op=0f return v3
+  # exception table: 1 try range(s)
+  # catch Ljava/io/IOException; code_units 0006..003a -> 003a
+.end method
