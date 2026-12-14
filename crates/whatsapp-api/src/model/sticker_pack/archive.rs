@@ -1,0 +1,317 @@
+//! In-memory sticker pack reader for already decrypted local ZIP bytes.
+use super::StickerPack;
+use std::{
+    collections::HashMap,
+    io::{Cursor, Read},
+};
+use zip::ZipArchive;
+
+// Android 2.26.43.72 9IM.<init> and A00 001a, 00e2, 01fc.
+const MAX_FILES: usize = 65;
+const BLOCK: u64 = 8192;
+// Local allocation limits in addition to the supplied Android setting.
+const MAX_BYTES: u64 = 64 * 1024 * 1024;
+const MAX_RECORDS: usize = 256;
+const PNG: &[u8] = b"\x89PNG\r\n\x1a\n"; // 9iw.<clinit>
+
+/// Format routed to an external validator by Android 1wO.A00.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum PackMedia {
+    /// image/webp, validated by 9KC in Android.
+    WebP,
+    /// application/was, validated by 9KD in Android.
+    Was,
+}
+
+/// Local archive errors exclude private labels and contents.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, thiserror::Error)]
+pub enum PackArchiveError {
+    /// Unreadable, overlapping or inconsistent archive.
+    #[error("invalid sticker archive")]
+    Invalid,
+    /// Non-relative, ambiguous or non-regular entry.
+    #[error("invalid sticker archive label")]
+    Label,
+    /// Count or byte budget exceeded.
+    #[error("sticker archive limit exceeded")]
+    Limit,
+    /// PNG signature or caller-supplied validation failed.
+    #[error("sticker archive media rejected")]
+    Media,
+    /// A manifest label does not resolve to a supported file.
+    #[error("missing sticker archive entry")]
+    Missing,
+}
+
+/// Existing validated entries indexed in manifest order. No paths are opened.
+pub struct PackArchive {
+    files: Vec<Vec<u8>>,
+    stickers: Vec<usize>,
+    tray: Option<usize>,
+}
+impl std::fmt::Debug for PackArchive {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str("PackArchive([redacted])")
+    }
+}
+impl PackArchive {
+    /// Look up an item by zero-based manifest position.
+    pub fn sticker(&self, index: usize) -> Option<&[u8]> {
+        self.stickers.get(index).map(|&i| self.files[i].as_slice())
+    }
+    /// Tray bytes if the manifest specifies a tray label.
+    pub fn tray(&self) -> Option<&[u8]> {
+        self.tray.map(|i| self.files[i].as_slice())
+    }
+}
+
+fn relative(label: &str) -> bool {
+    !label.contains(['\\', ':', '\0']) && label.split('/').all(|s| !matches!(s, "" | "." | ".."))
+}
+
+impl StickerPack {
+    /// Read a supplied plaintext ZIP, using setting 0x76c in KiB.
+    /// Supply a local validator for WebP and WAS. A false result rejects
+    /// the whole pack. The validator can run before a later entry fails.
+    /// Callers are responsible for authenticating the archive first.
+    pub fn read_archive(
+        &self,
+        bytes: &[u8],
+        limit_kib: u32,
+        mut validate: impl FnMut(PackMedia, &[u8]) -> bool,
+    ) -> Result<PackArchive, PackArchiveError> {
+        use PackArchiveError::*;
+        if bytes.len() as u64 > MAX_BYTES {
+            return Err(Limit);
+        }
+        let per = u64::from(limit_kib) * 1024;
+        let total = (per * MAX_FILES as u64).min(MAX_BYTES);
+        let mut zip = ZipArchive::new(Cursor::new(bytes)).map_err(|_| Invalid)?;
+        if zip.len() > MAX_RECORDS {
+            return Err(Limit);
+        }
+        if zip.has_duplicate_names() {
+            return Err(Label);
+        }
+        if zip.has_overlapping_entries().map_err(|_| Invalid)? {
+            return Err(Invalid);
+        }
+        let mut files = Vec::new();
+        let mut names = HashMap::new();
+        let mut used = 0u64;
+        for index in 0..zip.len() {
+            let mut entry = zip.by_index(index).map_err(|_| Invalid)?;
+            let name = std::str::from_utf8(entry.name_raw())
+                .map_err(|_| Label)?
+                .to_owned();
+            if entry.is_symlink() || !relative(name.strip_suffix('/').unwrap_or(&name)) {
+                return Err(Label);
+            }
+            if entry.is_dir() {
+                continue;
+            }
+            if !entry.is_file()
+                || entry
+                    .unix_mode()
+                    .is_some_and(|mode| !matches!(mode & 0o170000, 0 | 0o100000))
+            {
+                return Err(Label);
+            }
+            // KbG.A08 / 0Cf.A0a take the final extension without case folding.
+            let Some((_, ext)) = name.rsplit_once('.') else {
+                continue;
+            };
+            let media = match ext {
+                "png" => None,
+                "webp" => Some(PackMedia::WebP),
+                "was" => Some(PackMedia::Was),
+                _ => continue,
+            };
+            // 9IM.A00 checks the next block before each read. Refuse
+            // partial files rather than accepting a truncated prefix.
+            let size = entry.size();
+            let available = per.min(total.saturating_sub(used)).saturating_sub(BLOCK);
+            if files.len() >= MAX_FILES || per < BLOCK || total < used + BLOCK || size > available {
+                return Err(Limit);
+            }
+            let mut data = Vec::new();
+            entry
+                .by_ref()
+                .take(size + 1)
+                .read_to_end(&mut data)
+                .map_err(|_| Invalid)?;
+            if data.len() as u64 != size {
+                return Err(Invalid);
+            }
+            // 9IM.A00 017c–01f8 checks PNG directly, else A2b.A05.
+            let valid = match media {
+                None => data.starts_with(PNG),
+                Some(kind) => validate(kind, &data),
+            };
+            if !valid {
+                return Err(Media);
+            }
+            names.insert(name, files.len());
+            files.push(data);
+            used += size;
+        }
+        // 90t.A00 resolves the tray and each A1K.A04 relative to the pack.
+        let lookup = |label: &str| {
+            // 9eU.A00 requires the canonical parent to be the pack directory.
+            if !relative(label) || label.contains('/') {
+                return Err(Label);
+            }
+            names.get(label).copied().ok_or(Missing)
+        };
+        let tray = (!self.tray_icon_file_name.is_empty())
+            .then(|| lookup(&self.tray_icon_file_name))
+            .transpose()?;
+        let stickers = self
+            .stickers
+            .iter()
+            .map(|s| lookup(&s.file_name))
+            .collect::<Result<_, _>>()?;
+        Ok(PackArchive {
+            files,
+            stickers,
+            tray,
+        })
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::super::{PackOrigin, PackSticker};
+    use super::*;
+    use std::io::Write;
+    use zip::write::SimpleFileOptions;
+    fn pack(labels: &[&str]) -> StickerPack {
+        StickerPack {
+            id: String::new(),
+            name: String::new(),
+            publisher: String::new(),
+            stickers: labels
+                .iter()
+                .map(|&label| PackSticker {
+                    file_name: label.into(),
+                    animated: false,
+                    emojis: Vec::new(),
+                    accessibility_label: String::new(),
+                    lottie: false,
+                    mime_type: String::new(),
+                })
+                .collect(),
+            file_length: None,
+            caption: None,
+            description: String::new(),
+            key_timestamp_ms: None,
+            tray_icon_file_name: String::new(),
+            thumbnail: None,
+            image_data_hash: String::new(),
+            pack_size: 1,
+            origin: PackOrigin::FirstParty,
+            origin_code: None,
+        }
+    }
+    fn archive(entries: &[(&str, &[u8])]) -> Vec<u8> {
+        let mut zip = zip::ZipWriter::new(Cursor::new(Vec::new()));
+        for &(name, data) in entries {
+            zip.start_file(
+                name,
+                SimpleFileOptions::default().compression_method(zip::CompressionMethod::Deflated),
+            )
+            .unwrap();
+            zip.write_all(data).unwrap();
+        }
+        zip.finish().unwrap().into_inner()
+    }
+    #[test]
+    fn manifest_order_references_and_tray() {
+        let mut p = pack(&["b.was", "a.webp", "b.was"]);
+        p.tray_icon_file_name = "icon.png".into();
+        let input = archive(&[
+            ("ignored.txt", b"x"),
+            ("a.webp", b"first"),
+            ("icon.png", PNG),
+            ("b.was", b"second"),
+        ]);
+        let mut calls = vec![];
+        let result = p
+            .read_archive(&input, 16, |kind, bytes| {
+                calls.push(kind);
+                matches!(
+                    (kind, bytes),
+                    (PackMedia::WebP, b"first") | (PackMedia::Was, b"second")
+                )
+            })
+            .unwrap();
+        assert_eq!(calls, [PackMedia::WebP, PackMedia::Was]);
+        assert_eq!(result.sticker(0), Some(b"second".as_slice()));
+        assert_eq!(result.sticker(1), Some(b"first".as_slice()));
+        assert_eq!(result.sticker(2), result.sticker(0));
+        assert_eq!(result.sticker(3), None);
+        assert_eq!(result.tray(), Some(PNG));
+        assert_eq!(format!("{result:?}"), "PackArchive([redacted])");
+    }
+    #[test]
+    fn references_require_direct_children() {
+        let name = "sub/icon.png";
+        let input = archive(&[(name, PNG)]);
+        assert!(matches!(
+            pack(&[name]).read_archive(&input, 16, |_, _| false),
+            Err(PackArchiveError::Label)
+        ));
+    }
+    #[test]
+    fn malformed_entries_never_yield_partial_packs() {
+        use PackArchiveError::*;
+        let p = pack(&["icon.png"]);
+        for (name, data, reason) in [
+            ("ICON.PNG", PNG, Missing),
+            ("icon.png", &PNG[..7], Media),
+            ("icon.png", b"bad data", Media),
+            ("../icon.png", PNG, Label),
+        ] {
+            assert_eq!(
+                p.read_archive(&archive(&[(name, data)]), 16, |_, _| panic!())
+                    .unwrap_err(),
+                reason
+            );
+        }
+        let input = archive(&[("icon.png", PNG), ("a.webp", b"bad")]);
+        assert_eq!(p.read_archive(&input, 16, |_, _| false).unwrap_err(), Media);
+        assert_eq!(
+            p.read_archive(b"not a zip", 16, |_, _| true).unwrap_err(),
+            Invalid
+        );
+    }
+    #[test]
+    fn file_budget_reserves_a_block() {
+        let p = pack(&["a.webp"]);
+        for n in [1023, 1024, 1025] {
+            let data = vec![0; n];
+            let input = archive(&[("a.webp", &data)]);
+            let result = p.read_archive(&input, 9, |_, _| true);
+            if n > 1024 {
+                assert_eq!(result.unwrap_err(), PackArchiveError::Limit);
+            } else {
+                assert_eq!(result.unwrap().sticker(0), Some(data.as_slice()));
+            }
+        }
+    }
+    #[test]
+    fn count_applies_to_accepted_files() {
+        let names: Vec<_> = (0..66).map(|i| format!("a{i}.png")).collect();
+        let files: Vec<_> = names.iter().map(|s| (s.as_str(), PNG)).collect();
+        let p = pack(&["a0.png"]);
+        assert!(
+            p.read_archive(&archive(&files[..65]), 16, |_, _| panic!())
+                .is_ok()
+        );
+        assert_eq!(
+            p.read_archive(&archive(&files), 16, |_, _| panic!())
+                .unwrap_err(),
+            PackArchiveError::Limit
+        );
+    }
+}

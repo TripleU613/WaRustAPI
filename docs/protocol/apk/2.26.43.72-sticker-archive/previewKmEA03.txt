@@ -1,0 +1,20 @@
+# APK-derived structural disassembly: LX/KmE;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A03(LLL) flags=0x9 registers=5
+  # full signature: LX/KmE;->A03(Ljava/lang/String;Ljava/lang/String;)Ljava/io/File;
+  0000..0002 op=12 const/4 v2, #0x0
+  0002..0006 op=22 new-instance v1, Ljava/io/File;
+  0006..000c op=70 invoke-direct {v1, v3, v4}, Ljava/io/File;-><init>(Ljava/lang/String;Ljava/lang/String;)V
+  000c..0012 op=6e invoke-virtual {v1}, Ljava/io/File;->getCanonicalPath()Ljava/lang/String;
+  0012..0014 op=0c move-result-object v0
+  0014..001a op=6e invoke-virtual {v0, v3}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
+  001a..001c op=0a move-result v0
+  001c..0020 op=38 if-eqz v0, +0x3
+  0020..0022 op=11 return-object v1
+  0022..0024 op=11 return-object v2
+  # exception table: 1 try range(s)
+  # catch Ljava/io/IOException; code_units 0001..0011 -> 0011
+.end method

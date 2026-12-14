@@ -3050,6 +3050,48 @@
       "description": "Decorate UTF-16 text with a status reply, group or community invite, listed host or title prefix. Preserve original text when required boundaries are unavailable. Output may include private URLs."
     },
     {
+      "symbol": "whatsapp_api::model::sticker_pack::StickerPack::read_archive",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Read a plaintext ZIP with a KiB limit and supplied WebP and WAS validation. Requires sticker-archives."
+    },
+    {
+      "symbol": "whatsapp_api::model::sticker_pack::PackArchive",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Hold resolved pack bytes in memory. Requires sticker-archives."
+    },
+    {
+      "symbol": "whatsapp_api::model::sticker_pack::PackArchive::sticker",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Look up sticker bytes by zero-based manifest index. Requires sticker-archives."
+    },
+    {
+      "symbol": "whatsapp_api::model::sticker_pack::PackArchive::tray",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Return optional tray bytes. Requires sticker-archives."
+    },
+    {
+      "symbol": "whatsapp_api::model::sticker_pack::PackMedia",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Identify WebP or WAS for caller validation. Requires sticker-archives."
+    },
+    {
+      "symbol": "whatsapp_api::model::sticker_pack::PackArchiveError",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Classify invalid archives, labels, limits, media and missing references. Requires sticker-archives."
+    },
+    {
       "symbol": "whatsapp_api::model::call_log::ReminderNotificationText",
       "x-cli": null,
       "x-transport": ["library"],

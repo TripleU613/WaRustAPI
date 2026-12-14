@@ -1,0 +1,44 @@
+# APK-derived structural disassembly: LX/9IM;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method <init>(V) flags=0x10001 registers=13
+  # full signature: LX/9IM;-><init>()V
+  0000..0006 op=71 invoke-static {}, LX/2L9;->A0K()LX/08Y;
+  0006..0008 op=0c move-result-object v10
+  0008..000e op=71 invoke-static {}, LX/8t1;->A0v()LX/0Hi;
+  000e..0010 op=0c move-result-object v11
+  0010..0016 op=71 invoke-static {}, LX/2L9;->A0f()LX/08q;
+  0016..0018 op=0c move-result-object v9
+  0018..001e op=71 invoke-static {}, LX/2L9;->A0R()LX/0NX;
+  001e..0020 op=0c move-result-object v8
+  0020..0024 op=13 const/16 v0, #0x996
+  0024..002a op=71 invoke-static {v0}, LX/00T;->A03(I)Ljava/lang/Object;
+  002a..002c op=0c move-result-object v7
+  002c..0030 op=1f check-cast v7, LX/1wO;
+  0030..0036 op=71 invoke-static {v10, v11, v9, v8}, LX/3q0;->A1R(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)V
+  0036..0038 op=12 const/4 v0, #0x4
+  0038..003e op=71 invoke-static {v7, v0}, LX/00l;->A09(Ljava/lang/Object;I)V
+  003e..0042 op=13 const/16 v6, #0x76c
+  0042..0048 op=71 invoke-static {v10, v6}, LX/6oe;->A02(LX/00E;I)J
+  0048..004a op=0b move-result-wide v2
+  004a..004e op=16 const-wide/16 v4, #0x400
+  004e..0050 op=bd mul-long/2addr v2, v4
+  0050..0054 op=16 const-wide/16 v0, #0x41
+  0054..0056 op=bd mul-long/2addr v2, v0
+  0056..005a op=13 const/16 v1, #0x41
+  005a..0060 op=6e invoke-virtual {v11}, LX/0Hi;->A0L()Ljava/io/File;
+  0060..0062 op=0c move-result-object v0
+  0062..0068 op=70 invoke-direct {v12, v0, v1, v2, v3}, LX/9o8;-><init>(Ljava/io/File;IJ)V
+  0068..006c op=5b iput-object v10, v12, LX/9IM;->A01:LX/08Y;
+  006c..0070 op=5b iput-object v9, v12, LX/9IM;->A03:LX/08q;
+  0070..0074 op=5b iput-object v8, v12, LX/9IM;->A02:LX/0NX;
+  0074..0078 op=5b iput-object v7, v12, LX/9IM;->A04:LX/1wO;
+  0078..007e op=71 invoke-static {v10, v6}, LX/6oe;->A02(LX/00E;I)J
+  007e..0080 op=0b move-result-wide v0
+  0080..0082 op=bd mul-long/2addr v0, v4
+  0082..0086 op=5a iput-wide v0, v12, LX/9IM;->A00:J
+  0086..0088 op=0e return-void
+  # exception table: 0 try range(s)
+.end method

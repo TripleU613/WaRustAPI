@@ -1,0 +1,222 @@
+# APK-derived structural disassembly: LX/9IM;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A00(LL) flags=0x11 registers=20
+  # full signature: LX/9IM;->A00(Ljava/io/File;)Ljava/io/File;
+  0000..0006 op=71 invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
+  0006..0008 op=0b move-result-wide v2
+  0008..000e op=77 invoke-static/range {v19..v19}, LX/8t1;->A1E(Ljava/io/File;)Ljava/io/FileInputStream;
+  000e..0010 op=0c move-result-object v0
+  0010..0014 op=22 new-instance v11, Ljava/util/zip/ZipInputStream;
+  0014..001a op=70 invoke-direct {v11, v0}, Ljava/util/zip/ZipInputStream;-><init>(Ljava/io/InputStream;)V
+  001a..001e op=13 const/16 v0, #0x2000
+  001e..0022 op=23 new-array v10, v0, [B
+  0022..0026 op=16 const-wide/16 v16, #0x0
+  0026..0028 op=12 const/4 v9, #0x0
+  0028..002e op=6e invoke-virtual {v11}, Ljava/util/zip/ZipInputStream;->getNextEntry()Ljava/util/zip/ZipEntry;
+  002e..0030 op=0c move-result-object v7
+  0030..0034 op=08 move-object/from16 v6, v18
+  0034..0038 op=38 if-eqz v7, +0x130
+  0038..003c op=54 iget-object v0, v6, LX/9o8;->A02:Ljava/io/File;
+  003c..0042 op=6e invoke-virtual {v0}, Ljava/io/File;->getCanonicalPath()Ljava/lang/String;
+  0042..0044 op=0c move-result-object v1
+  0044..004a op=6e invoke-virtual {v7}, Ljava/util/zip/ZipEntry;->getName()Ljava/lang/String;
+  004a..004c op=0c move-result-object v0
+  004c..0052 op=71 invoke-static {v1, v0}, LX/KmE;->A03(Ljava/lang/String;Ljava/lang/String;)Ljava/io/File;
+  0052..0054 op=0c move-result-object v4
+  0054..0058 op=38 if-eqz v4, +0x25
+  0058..005e op=71 invoke-static {v4}, LX/KbG;->A08(Ljava/io/File;)Ljava/lang/String;
+  005e..0060 op=0c move-result-object v5
+  0060..0066 op=6e invoke-virtual {v5}, Ljava/lang/String;->hashCode()I
+  0066..0068 op=0a move-result v1
+  0068..006e op=14 const v0, #0x1b229
+  006e..0072 op=32 if-eq v1, v0, +0xd
+  0072..0078 op=14 const v0, #0x1cae9
+  0078..007c op=32 if-eq v1, v0, +0xb
+  007c..0082 op=14 const v0, #0x379f9c
+  0082..0086 op=33 if-ne v1, v0, +0xe
+  0086..0088 op=28 goto +0x10
+  0088..008c op=1a const-string v0, "png"
+  008c..008e op=28 goto +0x3
+  008e..0092 op=1a const-string v0, "was"
+  0092..0098 op=6e invoke-virtual {v5, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+  0098..009a op=0a move-result v0
+  009a..009e op=39 if-nez v0, +0xe
+  009e..00a4 op=6e invoke-virtual {v7}, Ljava/util/zip/ZipEntry;->getName()Ljava/lang/String;
+  00a4..00a6 op=28 goto -0x3e
+  00a6..00aa op=1a const-string v0, "webp"
+  00aa..00b0 op=6e invoke-virtual {v5, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+  00b0..00b2 op=0a move-result v0
+  00b2..00b6 op=38 if-eqz v0, -0xa
+  00b6..00b8 op=12 const/4 v8, #0x0
+  00b8..00be op=6e invoke-virtual {v4}, Ljava/io/File;->getParentFile()Ljava/io/File;
+  00be..00c0 op=0c move-result-object v1
+  00c0..00c4 op=38 if-eqz v1, +0xb
+  00c4..00ca op=6e invoke-virtual {v1}, Ljava/io/File;->exists()Z
+  00ca..00cc op=0a move-result v0
+  00cc..00d0 op=39 if-nez v0, +0x5
+  00d0..00d6 op=6e invoke-virtual {v1}, Ljava/io/File;->mkdirs()Z
+  00d6..00da op=16 const-wide/16 v14, #0x0
+  00da..00e0 op=71 invoke-static {v4}, LX/8t1;->A1F(Ljava/io/File;)Ljava/io/FileOutputStream;
+  00e0..00e2 op=0c move-result-object v5
+  00e2..00e6 op=16 const-wide/16 v12, #0x2000
+  00e6..00e8 op=bb add-long/2addr v12, v14
+  00e8..00ec op=53 iget-wide v0, v6, LX/9IM;->A00:J
+  00ec..00f0 op=31 cmp-long v7, v12, v0
+  00f0..00f4 op=3c if-gtz v7, +0xf
+  00f4..00fa op=6e invoke-virtual {v11, v10}, Ljava/io/InputStream;->read([B)I
+  00fa..00fc op=0a move-result v1
+  00fc..00fe op=12 const/4 v0, #0xff (-1)
+  00fe..0102 op=32 if-eq v1, v0, +0x8
+  0102..0108 op=6e invoke-virtual {v5, v10, v8, v1}, Ljava/io/OutputStream;->write([BII)V
+  0108..010a op=81 int-to-long v0, v1
+  010a..010c op=bb add-long/2addr v14, v0
+  010c..010e op=28 goto -0x15
+  010e..0114 op=6e invoke-virtual {v5}, Ljava/io/OutputStream;->close()V
+  0114..0116 op=28 goto +0xe
+  0116..0118 op=0d move-exception v1
+  0118..011a op=27 throw v1
+  011a..011c op=0d move-exception v0
+  011c..0122 op=71 invoke-static {v5, v1}, LX/08N;->A00(Ljava/io/Closeable;Ljava/lang/Throwable;)V
+  0122..0124 op=27 throw v0
+  0124..0126 op=0d move-exception v1
+  0126..012a op=1a const-string v0, "StickerPackZipEntrySaver/saveFile"
+  012a..0130 op=71 invoke-static {v0, v1}, Lcom/whatsapp/infra/logging/Log;->e(Ljava/lang/String;Ljava/lang/Throwable;)V
+  0130..0136 op=71 invoke-static {v4}, LX/KbG;->A08(Ljava/io/File;)Ljava/lang/String;
+  0136..0138 op=0c move-result-object v7
+  0138..013e op=6e invoke-virtual {v7}, Ljava/lang/String;->hashCode()I
+  013e..0140 op=0a move-result v1
+  0140..0146 op=14 const v0, #0x1b229
+  0146..014a op=32 if-eq v1, v0, +0x1b
+  014a..0150 op=14 const v0, #0x1cae9
+  0150..0152 op=12 const/4 v5, #0x1
+  0152..0156 op=32 if-eq v1, v0, +0x8
+  0156..015c op=14 const v0, #0x379f9c
+  015c..0160 op=33 if-ne v1, v0, +0x7a
+  0160..0162 op=28 goto +0x32
+  0162..0166 op=1a const-string v0, "was"
+  0166..016c op=6e invoke-virtual {v7, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+  016c..016e op=0a move-result v0
+  016e..0172 op=38 if-eqz v0, +0x71
+  0172..0176 op=54 iget-object v1, v6, LX/9IM;->A04:LX/1wO;
+  0176..017a op=1a const-string v0, "application/was"
+  017a..017c op=28 goto +0x31
+  017c..0180 op=1a const-string v0, "png"
+  0180..0186 op=6e invoke-virtual {v7, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+  0186..0188 op=0a move-result v0
+  0188..018c op=38 if-eqz v0, +0x64
+  018c..0192 op=71 invoke-static {v4}, LX/8t1;->A1E(Ljava/io/File;)Ljava/io/FileInputStream;
+  0192..0194 op=0c move-result-object v0
+  0194..0198 op=22 new-instance v5, Ljava/io/DataInputStream;
+  0198..019e op=70 invoke-direct {v5, v0}, Ljava/io/DataInputStream;-><init>(Ljava/io/InputStream;)V
+  019e..01a2 op=62 sget-object v1, LX/9iw;->A00:[B
+  01a2..01a6 op=13 const/16 v0, #0x8
+  01a6..01aa op=23 new-array v0, v0, [B
+  01aa..01b0 op=6e invoke-virtual {v5, v0}, Ljava/io/DataInputStream;->readFully([B)V
+  01b0..01b6 op=71 invoke-static {v0, v1}, Ljava/util/Arrays;->equals([B[B)Z
+  01b6..01b8 op=0a move-result v0
+  01b8..01be op=72 invoke-interface {v5}, Ljava/io/Closeable;->close()V
+  01be..01c2 op=39 if-nez v0, +0x1d
+  01c2..01c4 op=28 goto +0x47
+  01c4..01c8 op=1a const-string v0, "webp"
+  01c8..01ce op=6e invoke-virtual {v7, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+  01ce..01d0 op=0a move-result v0
+  01d0..01d4 op=38 if-eqz v0, +0x40
+  01d4..01d8 op=54 iget-object v1, v6, LX/9IM;->A04:LX/1wO;
+  01d8..01dc op=1a const-string v0, "image/webp"
+  01dc..01e2 op=6e invoke-virtual {v1, v4, v0}, LX/1wO;->A00(Ljava/io/File;Ljava/lang/String;)LX/A2b;
+  01e2..01e4 op=0c move-result-object v1
+  01e4..01e8 op=38 if-eqz v1, +0x36
+  01e8..01ec op=62 sget-object v0, LX/02X;->A01:Ljava/lang/Integer;
+  01ec..01f2 op=6e invoke-virtual {v1, v0}, LX/A2b;->A05(Ljava/lang/Integer;)Z
+  01f2..01f4 op=0a move-result v0
+  01f4..01f8 op=33 if-ne v0, v5, +0x2e
+  01f8..01fc op=9b add-long v16, v16, v14
+  01fc..0200 op=16 const-wide/16 v7, #0x2000
+  0200..0204 op=9b add-long v7, v7, v16
+  0204..0208 op=53 iget-wide v4, v6, LX/9o8;->A01:J
+  0208..020c op=31 cmp-long v0, v7, v4
+  020c..0210 op=3d if-lez v0, +0x8
+  0210..0214 op=1a const-string v0, "SafeZipEntrySaver: File being unzipped is too big."
+  0214..021a op=71 invoke-static {v0}, Lcom/whatsapp/infra/logging/Log;->e(Ljava/lang/String;)V
+  021a..021c op=28 goto +0x3d
+  021c..0220 op=d8 add-int/lit8 v9, v9, #0x1
+  0220..0224 op=52 iget v0, v6, LX/9o8;->A00:I
+  0224..0228 op=37 if-le v9, v0, -0xfe
+  0228..022c op=1a const-string v0, "SafeZipEntrySaver: Too many files to unzip."
+  022c..022e op=28 goto -0xc
+  022e..0230 op=0d move-exception v1
+  0230..0232 op=27 throw v1
+  0232..0234 op=0d move-exception v0
+  0234..023a op=71 invoke-static {v5, v1}, LX/08N;->A00(Ljava/io/Closeable;Ljava/lang/Throwable;)V
+  023a..023c op=27 throw v0
+  023c..023e op=0d move-exception v0
+  023e..0244 op=71 invoke-static {v0}, LX/1Xl;->A0t(Ljava/lang/Object;)Ljava/lang/String;
+  0244..0246 op=0c move-result-object v1
+  0246..024a op=1a const-string v0, "StickerPackZipEntrySaver/isPng rejecting unreadable entry: "
+  024a..0250 op=71 invoke-static {v0, v1}, LX/2LE;->A1B(Ljava/lang/String;Ljava/lang/String;)V
+  0250..0254 op=54 iget-object v1, v6, LX/9IM;->A01:LX/08Y;
+  0254..0258 op=62 sget-object v0, LX/9iv;->A00:LX/00f;
+  0258..025e op=71 invoke-static {v1, v0}, LX/00E;->A0F(LX/00E;LX/00f;)Z
+  025e..0260 op=0a move-result v0
+  0260..0264 op=38 if-eqz v0, +0x13
+  0264..026a op=6e invoke-virtual {v4}, Ljava/io/File;->delete()Z
+  026a..026c op=0a move-result v0
+  026c..0270 op=39 if-nez v0, +0xd
+  0270..0276 op=6e invoke-virtual {v4}, Ljava/io/File;->exists()Z
+  0276..0278 op=0a move-result v0
+  0278..027c op=38 if-eqz v0, +0x7
+  027c..0280 op=1a const-string v0, "StickerPackZipEntrySaver/saveFile failed to delete rejected entry"
+  0280..0286 op=71 invoke-static {v0}, Lcom/whatsapp/infra/logging/Log;->w(Ljava/lang/String;)V
+  0286..028a op=1a const-string v0, "StickerPackZipEntrySaver/file in zip is not valid"
+  028a..0290 op=71 invoke-static {v0}, LX/8t1;->A1G(Ljava/lang/String;)Ljava/io/IOException;
+  0290..0292 op=0c move-result-object v0
+  0292..0294 op=27 throw v0
+  0294..0298 op=54 iget-object v5, v6, LX/9IM;->A02:LX/0NX;
+  0298..029c op=22 new-instance v4, LX/9F7;
+  029c..02a2 op=70 invoke-direct {v4}, LX/9F7;-><init>()V
+  02a2..02a8 op=74 invoke-virtual/range {v19..v19}, Ljava/io/File;->length()J
+  02a8..02aa op=0b move-result-wide v0
+  02aa..02b0 op=71 invoke-static {v0, v1}, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
+  02b0..02b2 op=0c move-result-object v0
+  02b2..02b6 op=5b iput-object v0, v4, LX/9F7;->A02:Ljava/lang/Long;
+  02b6..02bc op=71 invoke-static {}, LX/2L7;->A14()Ljava/lang/Integer;
+  02bc..02be op=0c move-result-object v0
+  02be..02c2 op=5b iput-object v0, v4, LX/9F7;->A00:Ljava/lang/Integer;
+  02c2..02c8 op=71 invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
+  02c8..02ca op=0b move-result-wide v0
+  02ca..02d0 op=71 invoke-static {v0, v1, v2, v3}, LX/8t2;->A14(JJ)Ljava/lang/Long;
+  02d0..02d2 op=0c move-result-object v0
+  02d2..02d6 op=5b iput-object v0, v4, LX/9F7;->A01:Ljava/lang/Long;
+  02d6..02dc op=72 invoke-interface {v5, v4}, LX/0NX;->CSW(LX/0FP;)V
+  02dc..02e0 op=54 iget-object v0, v6, LX/9o8;->A02:Ljava/io/File;
+  02e0..02e2 op=11 return-object v0
+  02e2..02e4 op=0d move-exception v1
+  02e4..02e8 op=1a const-string v0, "StickerPackZipEntrySaver/saveStickerPackZipFiles failed "
+  02e8..02ee op=71 invoke-static {v0, v1}, Lcom/whatsapp/infra/logging/Log;->e(Ljava/lang/String;Ljava/lang/Throwable;)V
+  02ee..02f0 op=12 const/4 v0, #0x0
+  02f0..02f2 op=11 return-object v0
+  # exception table: 14 try range(s)
+  # catch Ljava/io/IOException; code_units 0004..006d -> 0171
+  # catch Ljava/io/FileNotFoundException; code_units 006d..0071 -> 0092
+  # catch Ljava/io/IOException; code_units 006d..0071 -> 0171
+  # catch <all> code_units 0071..0087 -> 008b
+  # catch Ljava/io/FileNotFoundException; code_units 0087..008b -> 0092
+  # catch Ljava/io/IOException; code_units 0087..008b -> 0171
+  # catch <all> code_units 008c..008d -> 008d
+  # catch Ljava/io/FileNotFoundException; code_units 008e..0092 -> 0092
+  # catch Ljava/io/IOException; code_units 008e..0092 -> 0171
+  # catch Ljava/io/IOException; code_units 0092..00c6 -> 0171
+  # catch Ljava/io/IOException; code_units 00c6..00cf -> 011e
+  # catch Ljava/io/IOException; code_units 00c6..00cf -> 0171
+  # catch <all> code_units 00cf..00dc -> 0117
+  # catch Ljava/io/IOException; code_units 00dc..00e2 -> 011e
+  # catch Ljava/io/IOException; code_units 00dc..00e2 -> 0171
+  # catch Ljava/io/IOException; code_units 00e2..0117 -> 0171
+  # catch <all> code_units 0118..0119 -> 0119
+  # catch Ljava/io/IOException; code_units 011a..011e -> 011e
+  # catch Ljava/io/IOException; code_units 011a..011e -> 0171
+  # catch Ljava/io/IOException; code_units 011e..014a -> 0171
+.end method

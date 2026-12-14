@@ -30,6 +30,8 @@ experimental-registration-https = [
 ]
 # Token material extraction from APK archives for registration-token derivation.
 token-material = ["dep:zip"]
+# Offline processing of supplied plaintext sticker archives.
+sticker-archives = ["dep:zip"]
 
 [dependencies]
 icu_properties = { version = "2.3.0", default-features = false, features = ["compiled_data"] }

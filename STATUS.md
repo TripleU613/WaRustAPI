@@ -1,3 +1,5 @@
+**Sticker archives (2026-12-13, offline).** The optional [local reader](docs/protocol/sticker-packs.md#local-sticker-archives) resolves tray and sticker bytes in memory. Callers supply WebP and WAS validation. Handset behavior remains unverified.
+
 **Notification text (2026-12-13, offline).** [Integrated reminder formatting](docs/protocol/call-log.md#notification-spoiler-masking) preserves Android stage order for comparison. The display API additionally masks recognized source spoilers before cuts and style removal. Handset behavior remains unverified.
 
 **Mixed incoming reminders (2026-12-13, offline).** [Special formatting](docs/protocol/call-log.md#mixed-special-reminder-styles) now detects links, headings, spoilers and nested styles together. Runtime switches and handset masking remain unverified.

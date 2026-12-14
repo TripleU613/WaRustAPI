@@ -34,3 +34,29 @@ events. Sender file labels are inert. No media selector is issued.
 **Unknown.** Live flag and limit values, alternate keyless contexts,
 delivery and handset rendering. Archive retrieval, pack installation and
 sending are separate work.
+
+### Local sticker archives
+
+**Confirmed in Android 2.26.43.72.** [9IM constructor](apk/2.26.43.72-sticker-archive/preview9IMinit.txt)
+converts setting 0x76c from KiB to bytes and multiplies by 65 for the pack.
+[9IM.A00](apk/2.26.43.72-sticker-archive/preview9IMA00.txt) checks room for
+another 8192 bytes before reads and counts accepted files. KbG.A08, 8t2.A19
+and 0Cf.A0a select the final extension without case folding. PNG is checked
+against the signature in 9iw's static initializer. A2b.A05 delegates WebP
+through [9KC](apk/2.26.43.72-sticker-validation/preview9KCinit.txt) and
+2L9.A1W to verifyWebpFile. WAS uses 9KD.A00 and ACs.A03.
+[90t.A00](apk/2.26.43.72-sticker-archive/preview90tA00.txt) resolves the tray
+and sticker filenames. [9eU.A00](apk/2.26.43.72-sticker-archive/preview9eUA00.txt)
+requires existence and compares the canonical parent with the pack directory.
+
+**Inferred mapping.** Enable the sticker-archives feature and pass authenticated
+plaintext ZIP bytes, the KiB limit and a WebP/WAS validator to
+`StickerPack::read_archive`. The result holds bytes in memory in manifest
+order, sharing repeated references. No path is written. Rust rejects the
+whole pack on an unresolved reference, failed validation or incomplete file.
+Android can leave individual entries unavailable. Local limits include
+256 ZIP records and 64 MiB each for input and accepted output. A PNG signature
+alone does not establish that the image decodes.
+
+**Unknown.** Runtime setting, native validator equivalence and handset behavior.
+Retrieval and installation remain outside this reader.
