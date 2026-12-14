@@ -2248,3 +2248,32 @@ together or both null. Use synthetic handles consistently, including
 the same handle for raw and parsed user equality. A missing parsed
 observation leaves a matching mode 2 row unresolved. Actual database
 contents, parser behavior and live owner and flag values are **unknown**.
+
+### Status cursor outcomes
+
+**Confirmed, Android 2.26.43.72** ([exception classifier](apk/2.26.43.72-status-privacy-cursor/),
+[existence query](apk/2.26.43.72-status-privacy-fresh/),
+[contact cursor](apk/2.26.43.72-status-privacy-query/),
+[worker](apk/2.26.43.72-status-privacy-reuse/)).
+LX/0y2.A01 021a branches on a failed moveToFirst to 0248. After closing,
+0254 jumps to 028e (Valid). A returned row instead goes via 0246 to
+0294 and only a positive getInt is Valid. A normal EXISTS query returning
+zero therefore yields NO_CONTACTS. Missing input is distinct from no_row.
+
+In the covered query ranges, LX/2qg.A06 returns only for an
+IllegalStateException message containing the exact case-sensitive marker
+at 0014. LX/0y2.A01 then falls through to Valid, while LX/0wc.A0V returns
+its accumulated rows, including an empty list. Supply the accepted prefix
+as a deny_rows scan. A missing prefix leaves validation unresolved.
+
+LX/8iv.invokeSuspend case 33 catches SQLException as Failed before the
+second key read. Corruption and cancellation are caught first and rethrown.
+The outer handler signals LX/8ZZ for corruption or an unrecognized illegal
+state and cancels for cancellation. The preview reports these terminal
+conditions without predicting a composer decision. Actual failure frequency
+and live worker timing remain **unknown**.
+
+**Offline example.** In a mode 0 fresh slot on a cache miss with 878b enabled,
+compare {"lookup":"cursor","observation":{"event":"exists","value":0}}
+with {"lookup":"cursor","observation":{"event":"no_row"}}. Only synthetic
+exception text should be used. The preview retains just the marker match.

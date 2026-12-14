@@ -1,0 +1,22 @@
+{
+  "inventory.json": {
+    "bytes": 2741,
+    "sha256": "362fcbfe5a062331bf8c4ee4c0eb6b616ee57b7a34d020c1a8b631aa9740a13a"
+  },
+  "manifest.json": {
+    "bytes": 1000,
+    "sha256": "af9eafff8b7060c2d4513d4adb98ec0d35c98c8b86dcf2b4ab47a31ae8fd25ef"
+  },
+  "privacy2qgA06.txt": {
+    "bytes": 1884,
+    "sha256": "ddeb6128cb825cf3fef21c97d2ec16b2dec16f39b84339510ba35ad97a81a813"
+  },
+  "targets.json": {
+    "bytes": 375,
+    "sha256": "7119707a67911fe6ba34a26ec8d47a67d23fd2404b318f20a8d9aa1fda59f100"
+  },
+  "tokens.json": {
+    "bytes": 23020,
+    "sha256": "eb23b56ce46354e68e6c09f38d69e568e8c3a7c012bc02450e15454531cb002a"
+  }
+}

@@ -108,6 +108,14 @@ pub enum Outcome {
     KnownNonEmpty,
     /// LX/8ZY, from fresh validation.
     Resolved,
+    /// LX/8ZW after a non-corruption SQL exception.
+    SqlFailure,
+    /// Unrecognized IllegalStateException rethrown after LX/8ZZ.
+    IllegalState,
+    /// SQLiteDatabaseCorruptException rethrown after LX/8ZZ.
+    DatabaseCorrupt,
+    /// Cancellation propagates without a validation result.
+    Cancelled,
 }
 
 /// Redacted projection. Input handles never appear in the result.

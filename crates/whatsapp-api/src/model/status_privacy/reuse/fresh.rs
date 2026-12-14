@@ -1,5 +1,7 @@
 //! Android 2.26.43.72 LX/0y2.A0a, A01 and A02, using synthetic lookup observations.
 
+/// Status cursor results and database exceptions.
+pub mod cursor;
 /// Mode 2 contact filtering and exclusion checks.
 pub mod deny;
 /// Database row predicates for My contacts and deny lists.
@@ -33,6 +35,11 @@ use super::{Flag, Outcome, Probe, Projection, Unit, Validation};
 #[derive(Debug, serde::Deserialize)]
 #[serde(tag = "lookup", rename_all = "snake_case", deny_unknown_fields)]
 pub enum Lookup {
+    /// Mode 0 or 2 cursor return or exception.
+    Cursor {
+        /// Synthetic observation from the query.
+        observation: cursor::Observation,
+    },
     /// Mode 0 or mode 2 before database filtering.
     ContactQuery {
         /// Synthetic contact rows and lookup settings.
@@ -138,7 +145,12 @@ impl Probe {
         let mut values = Vec::with_capacity(units.len());
         for (unit, lookup) in units.iter().zip(lookups) {
             let value = if enabled {
-                if let (0 | 2, Some(Lookup::ContactQuery { query })) = (unit.mode, lookup) {
+                if let Some(Lookup::Cursor { observation }) = lookup {
+                    match observation.evaluate(unit, &self.initial, legacy)? {
+                        cursor::ResultPath::Value(value) => value,
+                        cursor::ResultPath::Stop(projection) => return Ok((projection, None)),
+                    }
+                } else if let (0 | 2, Some(Lookup::ContactQuery { query })) = (unit.mode, lookup) {
                     let summary = query.summarize(unit, &self.initial)?;
                     validate(unit, summary.as_ref())?
                 } else if let (1 | 4, Some(Lookup::SelectedRows { rows })) = (unit.mode, lookup) {

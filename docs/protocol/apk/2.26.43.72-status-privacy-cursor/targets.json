@@ -1,0 +1,15 @@
+{
+  "privacy2qgA06": {
+    "class": "LX/2qg;",
+    "file": "privacy2qgA06.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A06",
+    "method_shorty": "VLLII",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/status_privacy/reuse/fresh/cursor.rs"
+    ]
+  }
+}
