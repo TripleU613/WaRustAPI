@@ -1,5 +1,7 @@
 **Animated WAS timing (2026-12-14, offline).** [Scalar keyframes](docs/protocol/sticker-packs.md#animated-time-remapping) support holds, linear segments, cubic easing and incoming control correction on backwards paths. Expressions and unsupported curves retain the host fallback.
 
+**Call grid frames (offline).** [Frame scheduling](docs/protocol/call-log.md#grid-frame-scheduling) projects cache resets, queued participants and lookup results. Rendering unverified.
+
 **Call grid participants (offline).** [Initial selection](docs/protocol/call-log.md#grid-participant-selection) models candidate membership through DmR.A08 offset 02fc. Final rendering unverified.
 
 **Call grid (offline).** [Layout placement](docs/protocol/call-log.md#call-grid-placement) tracks participant counts, insets and repeated rectangles across PiP changes. Hardware unverified.

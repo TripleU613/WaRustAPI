@@ -1,0 +1,80 @@
+{
+  "framesA04": {
+    "class": "LX/F2K;",
+    "file": "framesA04.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A04",
+    "method_shorty": "ZLLZZ",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/frames.rs"
+    ]
+  },
+  "framesA08": {
+    "class": "LX/DmR;",
+    "file": "framesA08.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A08",
+    "method_shorty": "VLLZ",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/frames.rs"
+    ]
+  },
+  "framesA0i": {
+    "class": "LX/DvR;",
+    "file": "framesA0i.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0i",
+    "method_shorty": "LL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/frames.rs"
+    ]
+  },
+  "framesA0k": {
+    "class": "LX/DvR;",
+    "file": "framesA0k.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0k",
+    "method_shorty": "VL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/frames.rs"
+    ]
+  },
+  "framesA1W": {
+    "class": "LX/2L9;",
+    "file": "framesA1W.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A1W",
+    "method_shorty": "ZL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/frames.rs"
+    ]
+  },
+  "framesA1Y": {
+    "class": "LX/1Xl;",
+    "file": "framesA1Y.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A1Y",
+    "method_shorty": "ZLLI",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/frames.rs"
+    ]
+  }
+}

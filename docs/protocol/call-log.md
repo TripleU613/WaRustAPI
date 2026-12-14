@@ -2598,3 +2598,25 @@ Use the orientation command with
 Remaining index 2 denotes the connected remote. Indices assume one self
 and matching participant map keys. **Unknown** on hardware. This covers
 membership up to 02fc only. Later tile ordering and rendering remain open.
+
+## Grid frame scheduling
+
+**Confirmed** from [Android 2.26.43.72](apk/2.26.43.72-call-frames/).
+DmR.A08 compares F0D.A0r with A1H at 0368. A change clears ETD's map
+and both sets. Only A0r runs the frame loop for remaining participants.
+F2K.A04 needs a started renderer for peers. Self instead requires a cached
+camera frame, no EgR (2L9.A1W), and DmR.A0T false (filter.t). The true
+return comes from 1Xl.A1Y on stopped, paused, decode-paused or auto-paused
+video, or for self on interruption or before first render.
+
+A08 evicts failures and queues tracked candidates lacking both bitmap and
+empty markers. DvR.A0i checks A02 membership before and after fetching.
+Supply results by original index to project completed cache writes or
+removal. Pending keeps membership alone. Reuse the returned cache only
+with the same index mapping. The model assumes consistent ETD collections.
+
+Use the orientation command with
+`{"mode":2,"active":false,"transitions":[{"grid":{"roster":{"states":[1],"local":0,"r":true,"frames":{"cached":true,"results":["empty"]}}}}]}`.
+Index 0 queues and becomes empty. **Unknown** on hardware. The plan
+reports batch membership in input order. It omits bitmap contents, worker
+timing, DvR.A0k tile updates and final display order.

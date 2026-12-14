@@ -1585,7 +1585,7 @@
       "x-cli": "cargo run --locked -p xtask -- apk-call-orientation <samples>",
       "x-transport": "cli",
       "x-live": false,
-      "description": "Offline Android 2.26.43.72 model::call_orientation::Orientation::apply. JSON array up to 1 MiB of Sample objects with sdk, smallest_dp, optional Display as display (width, height, density), optional config_diff (-1 first configuration, omitted direct), Boolean hinge, foldable, book_mode, flag_8e60, flag_6fa, flag_644, finishing, destroyed and rejected default false. Returns Step array with effective_dp, action (Action ignored, inactive, unchanged, requested or rejected), nullable requested and cached orientation integers. Alternatively fold::Trace::project accepts optional initial Profile (foldable, book_mode, bounds with min/max short and long pixel pairs) and events (Event layout with ordered Feature values other, horizontal, vertical in features, apply with sample using profile preferences, recreate). Observation rows include profile, wrote_foldable, wrote_book_mode, wrote_bounds and nullable orientation. Alternatively pip::Trace::project takes nullable landscape and pip Layout rows (old, new, visible LTRB arrays, sdk, feature, nullable app_op, mode, builder). Update returns source_hint, landscape and refresh. pip::Leave::project takes mode, sdk, feature, app_op, picker, share_flag, waiting, builder, nullable entered and nullable call (State state active, connected_lonely or other, peer_state, connected, video, self_video, self_upgrade, peer_upgrade). Minimize returns skipped, missing_builder, refused, exception or entered. back::Back::project takes back (Leave) and optional ui (Ui overlay, picker_consumed, panel, nullable model, handled, lock_action, pending, notify, optional Surface surface with u, h, incoming, stage). Ordered Action values are overlay, picker_consumed, close_picker, hide_panel, reset_model, handled, {pip: Minimize}, log_back, write_zero, surface_back, background_pending, super_back. aspect::Input::project takes aspect (display pair), orientation, participant (null, local, or remote object with video pair, turns, rotated, rotation), nullable preview and last pairs, sdk, feature, app_op, builder, active. ResultSize includes default_size, nullable selected and ratio pairs, set_builder and submit. mode::Trace::project takes mode, active and transitions (Event leave, aspect or change with entering, sdk, builder, service, rotated_video, cached, display, running, final_video). Step returns mode, active and outcome (leave result, aspect size or change Effects notify, controls, service_code, rotation_call, relayout). A grid event or optional change.grid uses grid::Grid::apply (states, video, lightweight, group, group_id, r, s, bottom, alternate, top, dimension, flag_6257, dc4, visibility). Placement (below, rect, publish, controls_visible) appears in outcome.grid or change.placement on relayout. Optional grid.roster uses roster::Roster::select (states, local index, State state none, active, received_call, rejoining, accept_sent or other, dl4, accept_flag, kind, t, c, e, r, a, async_capture, en2, optional VideoFilter filter with w, t, v, inactive, exempt). Placement.selection returns Selection skipped, initial and remaining indices. No device or call access."
+      "description": "Offline Android 2.26.43.72 model::call_orientation::Orientation::apply. JSON array up to 1 MiB of Sample objects with sdk, smallest_dp, optional Display as display (width, height, density), optional config_diff (-1 first configuration, omitted direct), Boolean hinge, foldable, book_mode, flag_8e60, flag_6fa, flag_644, finishing, destroyed and rejected default false. Returns Step array with effective_dp, action (Action ignored, inactive, unchanged, requested or rejected), nullable requested and cached orientation integers. Alternatively fold::Trace::project accepts optional initial Profile (foldable, book_mode, bounds with min/max short and long pixel pairs) and events (Event layout with ordered Feature values other, horizontal, vertical in features, apply with sample using profile preferences, recreate). Observation rows include profile, wrote_foldable, wrote_book_mode, wrote_bounds and nullable orientation. Alternatively pip::Trace::project takes nullable landscape and pip Layout rows (old, new, visible LTRB arrays, sdk, feature, nullable app_op, mode, builder). Update returns source_hint, landscape and refresh. pip::Leave::project takes mode, sdk, feature, app_op, picker, share_flag, waiting, builder, nullable entered and nullable call (State state active, connected_lonely or other, peer_state, connected, video, self_video, self_upgrade, peer_upgrade). Minimize returns skipped, missing_builder, refused, exception or entered. back::Back::project takes back (Leave) and optional ui (Ui overlay, picker_consumed, panel, nullable model, handled, lock_action, pending, notify, optional Surface surface with u, h, incoming, stage). Ordered Action values are overlay, picker_consumed, close_picker, hide_panel, reset_model, handled, {pip: Minimize}, log_back, write_zero, surface_back, background_pending, super_back. aspect::Input::project takes aspect (display pair), orientation, participant (null, local, or remote object with video pair, turns, rotated, rotation), nullable preview and last pairs, sdk, feature, app_op, builder, active. ResultSize includes default_size, nullable selected and ratio pairs, set_builder and submit. mode::Trace::project takes mode, active and transitions (Event leave, aspect or change with entering, sdk, builder, service, rotated_video, cached, display, running, final_video). Step returns mode, active and outcome (leave result, aspect size or change Effects notify, controls, service_code, rotation_call, relayout). A grid event or optional change.grid uses grid::Grid::apply (states, video, lightweight, group, group_id, r, s, bottom, alternate, top, dimension, flag_6257, dc4, visibility). Placement (below, rect, publish, controls_visible) appears in outcome.grid or change.placement on relayout. Optional grid.roster uses roster::Roster::select (states, local index, State state none, active, received_call, rejoining, accept_sent or other, dl4, accept_flag, kind, t, c, e, r, a, async_capture, en2, optional VideoFilter filter with w, t, v, inactive, exempt). Placement.selection returns Selection skipped, initial and remaining indices. Optional roster.frames Snapshot takes previous_r, cached, first, overlay, cache Slot array (absent, tracked, bitmap, empty), video Video array (stopped, paused, interrupted, started, decode_paused, auto_paused) and results ResultKind array (pending, bitmap, empty, removed). selection.frames Plan returns reset, queued and cache. No device or call access."
     },
     {
       "x-cli": "cargo run --locked -p xtask -- apk-translation-index <apk> [--id <hex>] [--audit-streams] [--decode-text [--layout-themes] [--display-values [--display-records [--selector-states <ids-or-none> [--selector-theme <app-or-activity:CLASS-or-hex> [--view-theme <layout:index>]]]] [--screen-dp <WIDTHxHEIGHT[xSMALLEST]> [--activity-themes] [--density-dpi <dpi>] [--sdk <level>]]] [--styled-pool <index>] [--locale <tag> [--night] [--channel-intro] [--status-privacy <dynamic-or-i32> [--privacy-flags <keys-or-none>]] [--arrays] [--format-json <file>]] [--category <form> | --count <i32> | --decimal <spelling>]]",
@@ -7469,19 +7469,7 @@
       },
       "CalendarEvent": {
         "type": "object",
-        "required": [
-          "name",
-          "description",
-          "canceled",
-          "start_ms",
-          "end_ms",
-          "location",
-          "join_link",
-          "extra_guests_allowed",
-          "scheduled_call",
-          "has_reminder",
-          "reminder_offset_sec"
-        ],
+        "required": ["name", "description", "canceled", "start_ms", "end_ms", "location", "join_link", "extra_guests_allowed", "scheduled_call", "has_reminder", "reminder_offset_sec"],
         "properties": {
           "name": {
             "type": "string"
@@ -7538,13 +7526,7 @@
         "properties": {
           "EventResponse": {
             "type": "object",
-            "required": [
-              "event_id",
-              "creator",
-              "attendance",
-              "timestamp_ms",
-              "extra_guests"
-            ],
+            "required": ["event_id", "creator", "attendance", "timestamp_ms", "extra_guests"],
             "properties": {
               "event_id": {
                 "type": "string"
@@ -7573,11 +7555,7 @@
       },
       "AndroidPollOption": {
         "type": "object",
-        "required": [
-          "name",
-          "hash",
-          "correct"
-        ],
+        "required": ["name", "hash", "correct"],
         "properties": {
           "name": {
             "type": "string",
@@ -7596,17 +7574,7 @@
       },
       "AndroidPoll": {
         "type": "object",
-        "required": [
-          "version",
-          "name",
-          "options",
-          "selectable_count",
-          "images",
-          "quiz",
-          "end_time_ms",
-          "hide_participant_name",
-          "allow_add_option"
-        ],
+        "required": ["version", "name", "options", "selectable_count", "images", "quiz", "end_time_ms", "hide_participant_name", "allow_add_option"],
         "properties": {
           "version": {
             "type": "integer",
@@ -7688,13 +7656,7 @@
         "properties": {
           "PollOptionAdded": {
             "type": "object",
-            "required": [
-              "poll_id",
-              "creator",
-              "name",
-              "hash",
-              "digest"
-            ],
+            "required": ["poll_id", "creator", "name", "hash", "digest"],
             "properties": {
               "poll_id": {
                 "type": "string",
@@ -7753,13 +7715,7 @@
       },
       "PollSnapshot": {
         "type": "object",
-        "required": [
-          "name",
-          "options",
-          "v3",
-          "quiz",
-          "type_code"
-        ],
+        "required": ["name", "options", "v3", "quiz", "type_code"],
         "properties": {
           "name": {
             "type": "string",
@@ -7858,12 +7814,7 @@
                   },
                   "reference": {
                     "type": "object",
-                    "required": [
-                      "sealed",
-                      "kind",
-                      "mime_type",
-                      "length"
-                    ],
+                    "required": ["sealed", "kind", "mime_type", "length"],
                     "properties": {
                       "sealed": {
                         "type": "array",
@@ -7927,12 +7878,7 @@
                 "properties": {
                   "reference": {
                     "type": "object",
-                    "required": [
-                      "sealed",
-                      "kind",
-                      "mime_type",
-                      "length"
-                    ],
+                    "required": ["sealed", "kind", "mime_type", "length"],
                     "properties": {
                       "sealed": {
                         "type": "array",
@@ -7998,12 +7944,7 @@
       },
       "EventLocation": {
         "type": "object",
-        "required": [
-          "latitude",
-          "longitude",
-          "name",
-          "address"
-        ],
+        "required": ["latitude", "longitude", "name", "address"],
         "properties": {
           "latitude": {
             "type": ["number", "null"],
@@ -8026,21 +7967,7 @@
       },
       "EventInvitation": {
         "type": "object",
-        "required": [
-          "id",
-          "title",
-          "caption",
-          "status",
-          "status_code",
-          "canceled",
-          "start",
-          "end",
-          "last_updated_usec",
-          "call_link",
-          "cover_image_handle",
-          "location_name",
-          "thumbnail"
-        ],
+        "required": ["id", "title", "caption", "status", "status_code", "canceled", "start", "end", "last_updated_usec", "call_link", "cover_image_handle", "location_name", "thumbnail"],
         "properties": {
           "id": {
             "type": "string"
@@ -8123,15 +8050,7 @@
       },
       "GroupInvitation": {
         "type": "object",
-        "required": [
-          "group",
-          "code",
-          "expiration",
-          "name",
-          "caption",
-          "parent",
-          "thumbnail"
-        ],
+        "required": ["group", "code", "expiration", "name", "caption", "parent", "thumbnail"],
         "properties": {
           "group": {
             "type": "string"
@@ -8168,11 +8087,7 @@
       },
       "Album": {
         "type": "object",
-        "required": [
-          "caption",
-          "expected_images",
-          "expected_videos"
-        ],
+        "required": ["caption", "expected_images", "expected_videos"],
         "properties": {
           "caption": {
             "type": ["string", "null"]
@@ -8247,14 +8162,7 @@
       },
       "PackSticker": {
         "type": "object",
-        "required": [
-          "file_name",
-          "animated",
-          "emojis",
-          "accessibility_label",
-          "lottie",
-          "mime_type"
-        ],
+        "required": ["file_name", "animated", "emojis", "accessibility_label", "lottie", "mime_type"],
         "properties": {
           "file_name": {
             "type": "string"
@@ -8302,22 +8210,7 @@
       },
       "StickerPack": {
         "type": "object",
-        "required": [
-          "id",
-          "name",
-          "publisher",
-          "stickers",
-          "file_length",
-          "caption",
-          "description",
-          "key_timestamp_ms",
-          "tray_icon_file_name",
-          "thumbnail",
-          "image_data_hash",
-          "pack_size",
-          "origin",
-          "origin_code"
-        ],
+        "required": ["id", "name", "publisher", "stickers", "file_length", "caption", "description", "key_timestamp_ms", "tray_icon_file_name", "thumbnail", "image_data_hash", "pack_size", "origin", "origin_code"],
         "properties": {
           "id": {
             "type": "string"
@@ -8450,20 +8343,7 @@
             "properties": {
               "order": {
                 "type": "object",
-                "required": [
-                  "id",
-                  "item_count",
-                  "message",
-                  "title",
-                  "version",
-                  "catalog_type",
-                  "status",
-                  "status_code",
-                  "surface_code",
-                  "seller",
-                  "total",
-                  "thumbnail"
-                ],
+                "required": ["id", "item_count", "message", "title", "version", "catalog_type", "status", "status_code", "surface_code", "seller", "total", "thumbnail"],
                 "properties": {
                   "id": {
                     "type": "string"

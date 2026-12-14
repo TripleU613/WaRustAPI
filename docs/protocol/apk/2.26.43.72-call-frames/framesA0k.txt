@@ -1,0 +1,58 @@
+# APK-derived structural disassembly: LX/DvR;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A0k(VL) flags=0x1041 registers=10
+  # full signature: LX/DvR;->A0k(Ljava/lang/Object;)V
+  0000..0004 op=1f check-cast v9, Ljava/lang/Boolean;
+  0004..0008 op=54 iget-object v0, v8, LX/0GW;->A02:LX/1sk;
+  0008..000e op=72 invoke-interface {v0}, LX/1sk;->isCancelled()Z
+  000e..0010 op=0a move-result v0
+  0010..0014 op=39 if-nez v0, +0x58
+  0014..001a op=6e invoke-virtual {v9}, Ljava/lang/Boolean;->booleanValue()Z
+  001a..001c op=0a move-result v0
+  001c..0020 op=38 if-eqz v0, +0x52
+  0020..0024 op=54 iget-object v6, v8, LX/DvR;->A00:LX/DmR;
+  0024..0028 op=54 iget-object v5, v6, LX/DmR;->A1d:Ljava/util/LinkedHashMap;
+  0028..002e op=71 invoke-static {v5}, LX/2L8;->A1N(Ljava/util/AbstractMap;)Ljava/util/Iterator;
+  002e..0030 op=0c move-result-object v7
+  0030..0036 op=72 invoke-interface {v7}, Ljava/util/Iterator;->hasNext()Z
+  0036..0038 op=0a move-result v0
+  0038..003c op=38 if-eqz v0, +0x41
+  003c..0042 op=71 invoke-static {v7}, LX/1Xl;->A1E(Ljava/util/Iterator;)Ljava/util/Map$Entry;
+  0042..0044 op=0c move-result-object v4
+  0044..004a op=72 invoke-interface {v4}, Ljava/util/Map$Entry;->getValue()Ljava/lang/Object;
+  004a..004c op=0c move-result-object v0
+  004c..0050 op=1f check-cast v0, LX/Eob;
+  0050..0054 op=22 new-instance v3, LX/Ez9;
+  0054..005a op=70 invoke-direct {v3, v0}, LX/Ez9;-><init>(LX/Eob;)V
+  005a..0060 op=72 invoke-interface {v4}, Ljava/util/Map$Entry;->getKey()Ljava/lang/Object;
+  0060..0062 op=0c move-result-object v2
+  0062..0066 op=54 iget-object v1, v6, LX/DmR;->A10:LX/ETD;
+  0066..0068 op=12 const/4 v0, #0x0
+  0068..006e op=71 invoke-static {v2, v0}, LX/00l;->A09(Ljava/lang/Object;I)V
+  006e..0072 op=54 iget-object v0, v1, LX/ETD;->A02:LX/00p;
+  0072..0078 op=71 invoke-static {v0}, LX/2L7;->A1J(LX/00p;)Ljava/lang/Object;
+  0078..007a op=0c move-result-object v0
+  007a..007e op=1f check-cast v0, Ljava/util/Set;
+  007e..0084 op=72 invoke-interface {v0, v2}, Ljava/util/Set;->contains(Ljava/lang/Object;)Z
+  0084..0086 op=0a move-result v0
+  0086..008a op=38 if-eqz v0, +0x18
+  008a..008e op=54 iget-object v0, v1, LX/ETD;->A00:Ljava/util/Map;
+  008e..0094 op=72 invoke-interface {v0, v2}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
+  0094..0096 op=0c move-result-object v0
+  0096..009a op=1f check-cast v0, Landroid/graphics/Bitmap;
+  009a..009e op=5b iput-object v0, v3, LX/Ez9;->A09:Landroid/graphics/Bitmap;
+  009e..00a4 op=6e invoke-virtual {v3}, LX/Ez9;->A01()LX/Eob;
+  00a4..00a6 op=0c move-result-object v1
+  00a6..00ac op=72 invoke-interface {v4}, Ljava/util/Map$Entry;->getKey()Ljava/lang/Object;
+  00ac..00ae op=0c move-result-object v0
+  00ae..00b4 op=6e invoke-virtual {v5, v0, v1}, Ljava/util/AbstractMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+  00b4..00b6 op=28 goto -0x42
+  00b6..00b8 op=12 const/4 v0, #0x0
+  00b8..00ba op=28 goto -0xf
+  00ba..00c0 op=71 invoke-static {v6}, LX/DmR;->A0D(LX/DmR;)V
+  00c0..00c2 op=0e return-void
+  # exception table: 0 try range(s)
+.end method

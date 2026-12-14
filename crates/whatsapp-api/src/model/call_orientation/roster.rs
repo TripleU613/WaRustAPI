@@ -33,6 +33,8 @@ pub struct Roster {
     pub en2: bool,
     /// Optional DmR video predicates.
     pub filter: Option<VideoFilter>,
+    /// Optional bitmap cache and video observations.
+    pub frames: Option<super::frames::Snapshot>,
 }
 
 /// F0D raw state categories.
@@ -79,6 +81,9 @@ pub struct Selection {
     pub initial: Vec<usize>,
     /// Original positions remaining at offset 02fc.
     pub remaining: Vec<usize>,
+    /// Bitmap scheduling when the model reached the cache stage.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub frames: Option<super::frames::Plan>,
 }
 
 impl Roster {
@@ -89,6 +94,7 @@ impl Roster {
                 skipped: true,
                 initial: vec![],
                 remaining: vec![],
+                frames: None,
             };
         }
         let local = |i: usize| self.local == Some(i);
@@ -138,6 +144,7 @@ impl Roster {
         Selection {
             skipped: false,
             initial,
+            frames: self.frames.as_ref().map(|f| f.plan(self, &remaining)),
             remaining,
         }
     }
