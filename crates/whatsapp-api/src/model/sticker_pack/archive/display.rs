@@ -110,7 +110,7 @@ fn string(v: &Value) -> String {
 }
 
 // A6o.A00 and StringUtils.A0D use Java substring with UTF-16 offsets.
-fn cut(text: &str, limit: usize) -> String {
+pub(super) fn cut(text: &str, limit: usize) -> String {
     String::from_utf16_lossy(&text.encode_utf16().take(limit).collect::<Vec<_>>())
 }
 

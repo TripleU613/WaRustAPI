@@ -3113,6 +3113,20 @@
       "description": "Parse up to 2048 extracted UTF-8 JSON bytes with container depth at most four. Requires sticker-archives."
     },
     {
+      "symbol": "whatsapp_api::model::sticker_pack::StickerMetadata::metadata_bytes",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Encode private sticker metadata into ordered UTF-8 JSON without writing an image. Requires sticker-archives."
+    },
+    {
+      "symbol": "whatsapp_api::model::sticker_pack::StickerMetadata::recognized_maker_source",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Return a recognized maker source number from 1 through 6, preserving the raw field. Requires sticker-archives."
+    },
+    {
       "symbol": "whatsapp_api::model::sticker_pack::PackAnimation",
       "x-cli": null,
       "x-transport": ["library"],

@@ -1,0 +1,15 @@
+# APK-derived structural disassembly: LX/ABC;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A00(VLLL) flags=0x19 registers=4
+  # full signature: LX/ABC;->A00(Ljava/lang/String;Ljava/lang/String;Lorg/json/JSONObject;)V
+  0000..0004 op=38 if-eqz v2, +0xb
+  0004..000a op=6e invoke-virtual {v2}, Ljava/lang/String;->length()I
+  000a..000c op=0a move-result v0
+  000c..0010 op=38 if-eqz v0, +0x5
+  0010..0016 op=6e invoke-virtual {v3, v1, v2}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
+  0016..0018 op=0e return-void
+  # exception table: 0 try range(s)
+.end method

@@ -1,3 +1,5 @@
+**Sticker metadata output (2026-12-13, offline).** [Ordered UTF-8 encoding](docs/protocol/sticker-packs.md#sticker-metadata-output) preserves unrecognized maker values and follows Android field omission rules. Native image insertion remains unverified.
+
 **Sticker display metadata (2026-12-13, offline).** [File properties](docs/protocol/sticker-packs.md#sticker-display-metadata) resolve WAS customProps and extracted WebP JSON separately from manifest labels. Native WebP extraction remains caller-supplied.
 
 **WAS animations (2026-12-13, offline).** [Animation loading](docs/protocol/sticker-packs.md#was-animation-properties) resolves embedded and overridden custom properties. Invalid nonblank overrides now prevent local content hashing. Handset rendering remains unverified.

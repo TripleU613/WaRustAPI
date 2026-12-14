@@ -206,3 +206,28 @@ replacement character for a split surrogate.
 
 **Unknown.** Native WebP extraction, unusual JSON coercions, lenient
 Android syntax and handset rendering have not been verified.
+
+### Sticker metadata output
+
+**Confirmed in Android 2.26.43.72.** [ABC.A02](apk/2.26.43.72-sticker-metadata-writer/previewABCA02.txt)
+adds pack fields, accessibility text, links, emoji and integer claims to
+a JSONObject in a fixed sequence. [ABC.A00](apk/2.26.43.72-sticker-metadata-strings/previewABCA00.txt)
+omits empty accessibility text, avatar style and revision, origin ID and
+sound label. The pack strings, links and avatar template can remain empty.
+[ABC's constructor](apk/2.26.43.72-sticker-metadata-writer/previewABCinit.txt)
+limits accessibility text to 255 UTF-16 units. [8uA.toString](apk/2.26.43.72-sticker-metadata-strings/preview8uAtoString.txt)
+delegates to [A2v.A01](apk/2.26.43.72-sticker-emoji-output/previewA2vA01.txt),
+which appends code points in order. True flags become integer ones. Nonzero
+premium and maker-source values pass through even when [ABC.A01](apk/2.26.43.72-sticker-metadata-writer/previewABCA01.txt)
+returns null for a maker source outside 1 through 6. 2L7.A1L calls toString,
+then 2LD.A1X encodes UTF-8.
+
+**Inferred mapping.** Under sticker-archives, `StickerMetadata::metadata_bytes`
+uses [Android JSONStringer conventions](mex.md) including escaped slashes.
+An empty emoji vector represents an absent array. The writer has no 2048-byte
+reader limit. `recognized_maker_source` reports only the six known numbers.
+These bytes contain private labels and are returned locally.
+
+**Unknown.** Native WebP insertion and extraction, handset byte comparison,
+and handling of split surrogate pairs. Rust replaces an unmatched UTF-16
+unit with the replacement character.

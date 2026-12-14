@@ -3,6 +3,7 @@ mod animation;
 pub use animation::PackAnimation;
 mod content;
 mod display;
+mod encode;
 use super::StickerPack;
 pub use display::{StickerMetadata, StickerTrait};
 use std::{
