@@ -4,6 +4,7 @@ use std::{
     path::Path,
     process::{Command, Stdio},
 };
+use whatsapp_api::model::status_privacy::coordinator::PostingTime;
 use whatsapp_api::model::status_privacy::reuse::{
     LegacyReturn, Probe as AudienceProbe, early::Early, fresh::Lookup as AudienceLookup,
 };
@@ -105,6 +106,8 @@ struct CachedPrivacy {
     saved_early: Option<Early>,
     legacy_return: Option<LegacyReturn>,
     saved_legacy_return: Option<LegacyReturn>,
+    posting_time: Option<PostingTime>,
+    saved_posting_time: Option<PostingTime>,
     fresh: Option<Vec<Option<AudienceLookup>>>,
     saved_fresh: Option<Vec<Option<AudienceLookup>>>,
     reuse: Option<AudienceProbe>,
@@ -558,6 +561,11 @@ pub fn run(
                         {
                             return Err("fresh lookups require a corresponding reuse probe".into());
                         }
+                        if (cache.posting_time.is_some() && cache.reuse.is_none())
+                            || (cache.saved_posting_time.is_some() && cache.saved_reuse.is_none())
+                        {
+                            return Err("posting time requires a corresponding reuse probe".into());
+                        }
                         if (cache.legacy_return.is_some() && cache.reuse.is_none())
                             || (cache.saved_legacy_return.is_some() && cache.saved_reuse.is_none())
                         {
@@ -582,7 +590,10 @@ pub fn run(
                                         reuse: Option<AudienceProbe>,
                                         fresh: Option<Vec<Option<AudienceLookup>>>,
                                         early: Option<Early>,
-                                        legacy_return: Option<LegacyReturn>|
+                                        (legacy_return, timing): (
+                            Option<LegacyReturn>,
+                            Option<PostingTime>,
+                        )|
                          -> Result<_, String> {
                             let modes = values.modes(&flags);
                             let counts = RefreshCounts {
@@ -630,16 +641,36 @@ pub fn run(
                                     serde_json::json!(input.dispatch(checks.legacy_snapshot)?);
                             }
                             if let Some(input) = reuse {
-                                let mut post = input.posting(
-                                    &flags,
-                                    checks.legacy_snapshot,
-                                    guard,
-                                    early,
-                                    fresh.as_deref(),
-                                )?;
-                                if let Some(result) = legacy_return {
-                                    post.finish_legacy(result, &modes, cache.counts.included)?;
-                                }
+                                let validate = || {
+                                    input.posting(
+                                        &flags,
+                                        checks.legacy_snapshot,
+                                        guard,
+                                        early,
+                                        fresh.as_deref(),
+                                    )
+                                };
+                                let post = if let Some(clock) = timing {
+                                    let entry = guard
+                                        .ok_or("posting time requires guard")?
+                                        .preview(&flags, checks.legacy_snapshot)?;
+                                    let (post, budgets) = clock.project(
+                                        entry,
+                                        checks.legacy_snapshot,
+                                        legacy_return,
+                                        &modes,
+                                        cache.counts.included,
+                                        validate,
+                                    )?;
+                                    projected["budgets"] = serde_json::json!(budgets);
+                                    post
+                                } else {
+                                    let mut post = validate()?;
+                                    if let Some(result) = legacy_return {
+                                        post.finish_legacy(result, &modes, cache.counts.included)?;
+                                    }
+                                    post
+                                };
                                 if let serde_json::Value::Object(fields) = serde_json::json!(post) {
                                     for (name, value) in fields {
                                         projected[name] = value;
@@ -659,7 +690,7 @@ pub fn run(
                             cache.reuse,
                             cache.fresh,
                             cache.early,
-                            cache.legacy_return,
+                            (cache.legacy_return, cache.posting_time),
                         )?;
                         if let Some(requested) = cache.save_modes {
                             let saved = values.preview_save(&flags, &requested);
@@ -670,7 +701,7 @@ pub fn run(
                                 cache.saved_reuse,
                                 cache.saved_fresh,
                                 cache.saved_early,
-                                cache.saved_legacy_return,
+                                (cache.saved_legacy_return, cache.saved_posting_time),
                             )?;
                             preview["save"] =
                                 serde_json::json!({"values":saved,"restored":restored});

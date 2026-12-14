@@ -126,12 +126,8 @@ impl State {
                     return Err("invalid validation start or elapsed realtime samples");
                 }
                 self.delay_ms = None;
-                // A00 skips zero, clamps nonzero to 0x3e8..0xbb8. A01 floors at zero.
-                if timeout_ms != 0 {
-                    let deadline = now_ms.wrapping_add(i64::from(timeout_ms.clamp(1000, 3000)));
-                    self.deadline_ms = Some(deadline);
-                    self.remaining_ms = Some(deadline.wrapping_sub(check_ms).max(0));
-                }
+                self.deadline_ms = deadline(timeout_ms, now_ms);
+                self.remaining_ms = remaining(self.deadline_ms, check_ms);
             }
             Event::Finish {
                 lifecycle,
@@ -155,6 +151,115 @@ impl State {
             took_result,
             ignored,
         })
+    }
+}
+
+// A00 skips zero and clamps nonzero to 0x3e8..0xbb8. A01 floors at zero.
+fn deadline(timeout_ms: i32, now_ms: i64) -> Option<i64> {
+    (timeout_ms != 0).then(|| now_ms.wrapping_add(i64::from(timeout_ms.clamp(1000, 3000))))
+}
+
+fn remaining(end: Option<i64>, at: i64) -> Option<i64> {
+    end.map(|t| t.wrapping_sub(at).max(0))
+}
+
+/// Elapsed realtime observations at the two Guard.A00 await points.
+#[derive(Debug, serde::Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct PostingTime {
+    /// Effective 8e64 value.
+    pub timeout_ms: i32,
+    /// Time sampled by Coordinator.A00.
+    pub now_ms: i64,
+    /// Start of validation await.
+    pub validation_ms: i64,
+    /// Time of second await if legacy was still pending.
+    pub legacy_ms: Option<i64>,
+    /// Guard.A00 checks the already completed deferred before the second timeout.
+    #[serde(default)]
+    pub legacy_ready: bool,
+}
+
+/// Remaining milliseconds at each bounded wait. Null denotes no bounded wait.
+#[derive(Debug, serde::Serialize)]
+pub struct Budgets {
+    /// Absolute elapsed realtime deadline.
+    pub deadline_ms: Option<i64>,
+    /// First wait.
+    pub validation_ms: Option<i64>,
+    /// Second wait, only when pending and needed.
+    pub legacy_ms: Option<i64>,
+}
+
+use super::{
+    composer::{Composer, GuardPreview},
+    reuse::{LegacyAction, LegacyReturn, Posting},
+};
+
+impl PostingTime {
+    /// Evaluate only reachable waits. Supplied results describe completion within
+    /// a positive budget. This does not run tasks or read a clock.
+    pub fn project(
+        self,
+        preview: GuardPreview,
+        snapshot: Option<bool>,
+        result: Option<LegacyReturn>,
+        modes: &[i32],
+        included: u32,
+        validate: impl FnOnce() -> Result<Posting, &'static str>,
+    ) -> Result<(Posting, Budgets), &'static str> {
+        if !preview.validation_enabled || preview.decision.is_some() {
+            return Err("posting time requires an enabled joined guard");
+        }
+        if self.now_ms < 0
+            || self.validation_ms < self.now_ms
+            || self
+                .legacy_ms
+                .is_some_and(|t| t < self.validation_ms || self.legacy_ready)
+        {
+            return Err("invalid posting clock or redundant legacy sample");
+        }
+        let end = deadline(self.timeout_ms, self.now_ms);
+        let mut budgets = Budgets {
+            deadline_ms: end,
+            validation_ms: remaining(end, self.validation_ms),
+            legacy_ms: None,
+        };
+        // LX/0nA.A01 0078 jumps to 00c4 without invoking the block.
+        let mut post = if budgets.validation_ms == Some(0) {
+            Posting {
+                guard: Some(GuardPreview {
+                    decision: Some(Composer::Unavailable.dispatch(snapshot)?),
+                    ..preview
+                }),
+                legacy_action: Some(LegacyAction::Await),
+                early: None,
+                reuse: None,
+                fresh: None,
+            }
+        } else {
+            validate()?
+        };
+        // Guard.A00 014c and 01ee use the direct await for a completed legacy job.
+        let waiting = post.legacy_action == Some(LegacyAction::Await);
+        if waiting && !self.legacy_ready && end.is_some() {
+            budgets.legacy_ms =
+                remaining(end, self.legacy_ms.ok_or("missing pending legacy clock")?);
+        } else if self.legacy_ms.is_some() || (!waiting && self.legacy_ready) {
+            return Err("legacy sample supplied for an unused wait");
+        }
+        if budgets.legacy_ms == Some(0) {
+            if matches!(
+                result,
+                Some(LegacyReturn::Value { .. } | LegacyReturn::NoResult)
+            ) {
+                return Err("expired legacy wait cannot supply a result");
+            }
+            post.finish_legacy(LegacyReturn::Unavailable, modes, included)?;
+        } else if let Some(value) = result {
+            post.finish_legacy(value, modes, included)?;
+        }
+        Ok((post, budgets))
     }
 }
 
@@ -213,6 +318,43 @@ mod tests {
         s.apply(select(), FLAGS)?;
         assert!(s.apply(select(), &[])?.cancelled);
         assert_eq!(s.generation, 5);
+        Ok(())
+    }
+}
+
+#[cfg(test)]
+mod budget_tests {
+    use super::super::composer::Callback;
+    use super::*;
+    #[test]
+    fn ready_legacy_bypasses_expired_budget() -> Result<(), &'static str> {
+        for ready in [true, false] {
+            let clock = PostingTime {
+                timeout_ms: 1,
+                now_ms: 50,
+                validation_ms: 1050,
+                legacy_ms: (!ready).then_some(1050),
+                legacy_ready: ready,
+            };
+            let guard = GuardPreview {
+                early_check: false,
+                validation_enabled: true,
+                decision: None,
+            };
+            let (post, b) = clock.project(guard, Some(false), None, &[1], 0, || {
+                Err("expired validation must be skipped")
+            })?;
+            assert_eq!(b.validation_ms, Some(0));
+            assert_eq!(b.legacy_ms, (!ready).then_some(0));
+            assert_eq!(
+                post.guard.unwrap().decision,
+                Some(if ready {
+                    Callback::OnAllowed
+                } else {
+                    Callback::ShowLegacyConfirmation
+                })
+            );
+        }
         Ok(())
     }
 }

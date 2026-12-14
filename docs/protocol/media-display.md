@@ -2389,3 +2389,26 @@ supply cache.legacy_return or saved_legacy_return. For example,
 guard, while reuse retains the original validation preview. Omission
 keeps the existing snapshot projection. Actual timing and whether the
 worker completes before its deadline remain **unknown**.
+
+### Status posting deadline
+
+**Confirmed**, Android 2.26.43.72.
+[StatusEmptyAudienceGuard.A03 and A00](apk/2.26.43.72-status-privacy-composer/)
+compute a single deadline at A03 0176 and reuse it at A00 010c and 028e.
+[Coordinator.A00 and A01](apk/2.26.43.72-status-privacy-coordinator/)
+disable the limit for zero, clamp other durations to 1000 through 3000 ms
+and subtract elapsed realtime at each bounded wait.
+[LX/0nA.A01](apk/2.26.43.72-status-privacy-deadline/privacy0nAA01.txt)
+0070..007c jumps to 00c4 for a nonpositive budget, returning null before
+the block runs. Guard.A00 014c and 01ee check the legacy deferred first.
+A completed one takes the direct path even after expiry.
+
+**Offline projection.** With enabled joined guard and reuse, supply
+cache.posting_time or saved_posting_time. For example,
+{"timeout_ms":1000,"now_ms":50,"validation_ms":1050,"legacy_ms":1050}
+skips validation and keeps the initial composer check. Replace legacy_ms
+with "legacy_ready":true to use the completed snapshot or legacy_return.
+Only supply legacy_ms when a bounded second await is reached and pending.
+Output budgets reports the absolute deadline and remaining times. Null
+means no bounded wait at that point. Positive budgets assume the supplied
+observations fit the interval. Actual completion order is **unknown**.
