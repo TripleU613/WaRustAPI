@@ -1,0 +1,109 @@
+# APK-derived structural disassembly: LX/9sb;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A00(IL) flags=0x20011 registers=10
+  # full signature: LX/9sb;->A00(Ljava/lang/String;)I
+  0000..0004 op=1a const-string v7, "StickerPackOderDBTableHelper/getOrAddStickerPackOrder/max order is not available for sticker pack: "
+  0004..0006 op=1d monitor-enter
+  0006..0008 op=12 const/4 v0, #0x0
+  0008..000e op=71 invoke-static {v9, v0}, LX/00l;->A09(Ljava/lang/Object;I)V
+  000e..0012 op=54 iget-object v0, v8, LX/9sb;->A00:LX/05a;
+  0012..0018 op=71 invoke-static {v0}, LX/8t6;->A0F(LX/05a;)LX/0aq;
+  0018..001a op=0c move-result-object v4
+  001a..0020 op=6e invoke-virtual {v4}, LX/0aq;->A00()LX/1hk;
+  0020..0022 op=0c move-result-object v5
+  0022..0026 op=54 iget-object v6, v4, LX/0aq;->A02:LX/0KU;
+  0026..002a op=1a const-string v2, "SELECT pack_order FROM sticker_pack_order WHERE sticker_pack_id = ?"
+  002a..0030 op=71 invoke-static {v9}, LX/6of;->A1b(Ljava/lang/Object;)[Ljava/lang/String;
+  0030..0032 op=0c move-result-object v1
+  0032..0036 op=1a const-string v0, "getOrAddStickerPackOrder/QUERY_STICKER_PACK_ORDER"
+  0036..003c op=6e invoke-virtual {v6, v2, v0, v1}, LX/0KU;->A0A(Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;)Landroid/database/Cursor;
+  003c..003e op=0c move-result-object v3
+  003e..0044 op=72 invoke-interface {v3}, Landroid/database/Cursor;->getCount()I
+  0044..0046 op=0a move-result v0
+  0046..0048 op=12 const/4 v2, #0x0
+  0048..004c op=3d if-lez v0, +0x19
+  004c..0052 op=72 invoke-interface {v3}, Landroid/database/Cursor;->moveToFirst()Z
+  0052..0054 op=0a move-result v0
+  0054..0058 op=38 if-eqz v0, +0x13
+  0058..005c op=1a const-string v0, "pack_order"
+  005c..0062 op=71 invoke-static {v3, v0}, LX/1Xl;->A02(Landroid/database/Cursor;Ljava/lang/String;)I
+  0062..0064 op=0a move-result v0
+  0064..006a op=72 invoke-interface {v3}, Landroid/database/Cursor;->close()V
+  006a..0070 op=6e invoke-virtual {v5}, LX/1hk;->close()V
+  0070..0076 op=6e invoke-virtual {v4}, LX/0aq;->close()V
+  0076..0078 op=1e monitor-exit
+  0078..007a op=0f return v0
+  007a..0080 op=72 invoke-interface {v3}, Landroid/database/Cursor;->close()V
+  0080..0084 op=1a const-string v1, "SELECT MAX(pack_order) as max_order FROM sticker_pack_order"
+  0084..0088 op=1a const-string v0, "GET_MAX_ORDER_STICKER_PACK"
+  0088..008e op=6e invoke-virtual {v6, v1, v0, v2}, LX/0KU;->A0A(Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;)Landroid/database/Cursor;
+  008e..0090 op=0c move-result-object v3
+  0090..0096 op=72 invoke-interface {v3}, Landroid/database/Cursor;->getCount()I
+  0096..0098 op=0a move-result v0
+  0098..009c op=3d if-lez v0, +0xf
+  009c..00a2 op=72 invoke-interface {v3}, Landroid/database/Cursor;->moveToFirst()Z
+  00a2..00a4 op=0a move-result v0
+  00a4..00a8 op=38 if-eqz v0, +0x9
+  00a8..00ac op=1a const-string v0, "max_order"
+  00ac..00b2 op=71 invoke-static {v3, v0}, LX/1Xl;->A02(Landroid/database/Cursor;Ljava/lang/String;)I
+  00b2..00b4 op=0a move-result v0
+  00b4..00b6 op=28 goto +0x6
+  00b6..00bc op=71 invoke-static {v7, v9}, LX/2LA;->A1M(Ljava/lang/String;Ljava/lang/String;)V
+  00bc..00c0 op=13 const/16 v0, #0x3e8
+  00c0..00c6 op=72 invoke-interface {v3}, Landroid/database/Cursor;->close()V
+  00c6..00ca op=d8 add-int/lit8 v3, v0, #0x1
+  00ca..00d0 op=71 invoke-static {}, LX/2LA;->A06()Landroid/content/ContentValues;
+  00d0..00d2 op=0c move-result-object v2
+  00d2..00d6 op=1a const-string v0, "sticker_pack_id"
+  00d6..00dc op=6e invoke-virtual {v2, v0, v9}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/String;)V
+  00dc..00e0 op=1a const-string v0, "pack_order"
+  00e0..00e6 op=71 invoke-static {v2, v0, v3}, LX/2LB;->A1H(Landroid/content/ContentValues;Ljava/lang/String;I)V
+  00e6..00ea op=1a const-string v1, "sticker_pack_order"
+  00ea..00ee op=1a const-string v0, "getOrAddStickerPackOrder/INSERT_STICKER_PACK_ORDER"
+  00ee..00f4 op=6e invoke-virtual {v6, v1, v0, v2}, LX/0KU;->A06(Ljava/lang/String;Ljava/lang/String;Landroid/content/ContentValues;)J
+  00f4..00fa op=6e invoke-virtual {v5}, LX/1hk;->A00()V
+  00fa..0100 op=6e invoke-virtual {v5}, LX/1hk;->close()V
+  0100..0106 op=6e invoke-virtual {v4}, LX/0aq;->close()V
+  0106..0108 op=1e monitor-exit
+  0108..010a op=0f return v3
+  010a..010c op=0d move-exception v1
+  010c..010e op=27 throw v1
+  010e..0110 op=0d move-exception v0
+  0110..0116 op=71 invoke-static {v3, v1}, LX/08N;->A00(Ljava/io/Closeable;Ljava/lang/Throwable;)V
+  0116..0118 op=27 throw v0
+  0118..011a op=0d move-exception v1
+  011a..011c op=27 throw v1
+  011c..011e op=0d move-exception v0
+  011e..0124 op=71 invoke-static {v5, v1}, LX/08N;->A00(Ljava/io/Closeable;Ljava/lang/Throwable;)V
+  0124..0126 op=27 throw v0
+  0126..0128 op=0d move-exception v1
+  0128..012a op=27 throw v1
+  012a..012c op=0d move-exception v0
+  012c..0132 op=71 invoke-static {v4, v1}, LX/08N;->A00(Ljava/io/Closeable;Ljava/lang/Throwable;)V
+  0132..0134 op=27 throw v0
+  0134..0136 op=0d move-exception v0
+  0136..0138 op=1e monitor-exit
+  0138..013a op=27 throw v0
+  # exception table: 18 try range(s)
+  # catch <all> code_units 0003..000d -> 009a
+  # catch <all> code_units 000d..0011 -> 0093
+  # catch <all> code_units 0011..001f -> 008c
+  # catch <all> code_units 001f..0032 -> 0085
+  # catch <all> code_units 0032..0035 -> 008c
+  # catch <all> code_units 0035..0038 -> 0093
+  # catch <all> code_units 0038..003b -> 009a
+  # catch <all> code_units 003d..0048 -> 008c
+  # catch <all> code_units 0048..0060 -> 0085
+  # catch <all> code_units 0060..007d -> 008c
+  # catch <all> code_units 007d..0080 -> 0093
+  # catch <all> code_units 0080..0083 -> 009a
+  # catch <all> code_units 0086..0087 -> 0087
+  # catch <all> code_units 0088..008c -> 008c
+  # catch <all> code_units 008d..008e -> 008e
+  # catch <all> code_units 008f..0093 -> 0093
+  # catch <all> code_units 0094..0095 -> 0095
+  # catch <all> code_units 0096..009c -> 009a
+.end method

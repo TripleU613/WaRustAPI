@@ -1,0 +1,28 @@
+{
+  "previewAk6compare": {
+    "class": "LX/Ak6;",
+    "file": "previewAk6compare.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "compare",
+    "method_shorty": "ILL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/sticker_pack/reactions.rs"
+    ]
+  },
+  "previewAlxinvoke": {
+    "class": "LX/Alx;",
+    "file": "previewAlxinvoke.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "invoke",
+    "method_shorty": "LLL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/sticker_pack/reactions.rs"
+    ]
+  }
+}

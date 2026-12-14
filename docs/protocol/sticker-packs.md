@@ -330,3 +330,15 @@ At 027c–02aa and 035c–038a [3q0.A1b](apk/2.26.43.72-status-sticker-sources/p
 **Inferred mapping.** ReactionGrid::append_local_packs accepts borrowed pack lists. Skip the call for the bypass setting and omit the first list when disabled. Java hashes use UTF-16 units and wrapping 32-bit arithmetic. Discovery can follow on the same grid.
 
 **Unknown.** The caller supplies settings and database order. Actual device selections and the database queries behind 0gb.A0E and A0G remain unverified.
+
+### Installed reaction pack order
+
+**Confirmed in Android 2.26.43.72.** [0gb.A0E](apk/2.26.43.72-sticker-installed/preview0gbA0E.txt) assigns order values before fetching third-party packs. [A3b.A01](apk/2.26.43.72-sticker-installed/previewA3bA01.txt) applies Java URLEncoder to the first pair member with [08u.A0C](apk/2.26.43.72-sticker-pack-fields/preview08uclinit.txt) (UTF-8 at 01da–01ee). [3q7.A0O](apk/2.26.43.72-sticker-positions/preview3q7A0O.txt) concatenates that result, a space and the unchanged second member. [Ak6.compare](apk/2.26.43.72-sticker-rank/previewAk6compare.txt) case 10 calls [Alx.invoke](apk/2.26.43.72-sticker-rank/previewAlxinvoke.txt) case 43, which subtracts the left rank from the right at 132c. Failed provider reads leave ranks in place.
+
+**Confirmed in Android 2.26.43.72.** On a cache miss [0gb.A0G](apk/2.26.43.72-sticker-installed/preview0gbA0G.txt) loads installed first-party rows, skips duplicate ID hydration and assigns ABK.A00 by installed ID. [Ak5.compare](apk/2.26.43.72-sticker-installed/previewAk5compare.txt) puts ABK.A0T true first, then sorts by descending rank. [AEC.A05](apk/2.26.43.72-sticker-pack-fields/previewAECA05.txt) stores installed_is_avatar_pack in column register v25 at 0148–0154 and reads it into 9vQ.A0V at 03e2–03f2. [ABK construction](apk/2.26.43.72-sticker-pack-fields/previewABKinit.txt) copies this into A0T at 00f2. Both Collections.sort calls preserve ties.
+
+**Confirmed in Android 2.26.43.72.** [ABM.A02](apk/2.26.43.72-sticker-installed/previewABMA02.txt) delegates to [9sb.A00](apk/2.26.43.72-sticker-positions/preview9sbA00.txt). Existing IDs retain pack_order. A missing ID gets MAX(pack_order) plus one. The fallback base 1000 at 00bc applies when the aggregate cursor has no readable row. A returned row goes through [1Xl.A02](apk/2.26.43.72-sticker-pack-fields/preview1XlA02.txt) and Cursor.getInt.
+
+**Inferred mapping.** ReactionGrid::append_installed takes enabled rows in source order and a shared map of all ranks. An empty successful aggregate is modeled as zero. Unavailable provider contents are absent, duplicate unhydrated rows contribute no stickers and the second list is untouched if the first fills the grid. Rust orders signed ranks directly to keep comparison transitive if Android subtraction would overflow.
+
+**Unknown.** Actual database values, cache hits, provider reads, storage failures, metadata hydration and handset presentation remain unverified. The caller owns persistence.

@@ -3225,6 +3225,20 @@
       "description": "Merge ordered candidates with first-match retention."
     },
     {
+      "symbol": "whatsapp_api::model::sticker_pack::InstalledReactionPack",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Borrowed ThirdParty provider pair (first, second, optional stickers) or FirstParty installed row (id, avatar, stickers)."
+    },
+    {
+      "symbol": "whatsapp_api::model::sticker_pack::ReactionGrid::append_installed",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Rank enabled packs in a caller-owned local order map, then filter third-party and first-party sources until full."
+    },
+    {
       "symbol": "whatsapp_api::model::sticker_pack::ReactionGrid::append_local_packs",
       "x-cli": null,
       "x-transport": ["library"],

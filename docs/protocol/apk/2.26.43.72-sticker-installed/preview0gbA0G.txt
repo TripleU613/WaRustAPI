@@ -1,0 +1,127 @@
+# APK-derived structural disassembly: LX/0gb;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A0G(L) flags=0x11 registers=13
+  # full signature: LX/0gb;->A0G()Ljava/util/List;
+  0000..0004 op=54 iget-object v4, v12, LX/0gb;->A0Z:LX/0hI;
+  0004..0006 op=1d monitor-enter
+  0006..000a op=54 iget-object v0, v4, LX/0hI;->A00:Ljava/lang/ref/WeakReference;
+  000a..000e op=38 if-eqz v0, +0x9
+  000e..0014 op=6e invoke-virtual {v0}, Ljava/lang/ref/Reference;->get()Ljava/lang/Object;
+  0014..0016 op=0c move-result-object v5
+  0016..001a op=1f check-cast v5, Ljava/util/List;
+  001a..001c op=28 goto +0x2
+  001c..001e op=12 const/4 v5, #0x0
+  001e..0020 op=1e monitor-exit
+  0020..0024 op=39 if-nez v5, +0xc8
+  0024..002a op=71 invoke-static {v12}, LX/0gb;->A01(LX/0gb;)LX/ABM;
+  002a..002c op=0c move-result-object v0
+  002c..002e op=12 const/4 v8, #0x0
+  002e..0034 op=71 invoke-static {v8}, LX/00L;->A07(Ljava/lang/String;)V
+  0034..003a op=71 invoke-static {v0}, LX/ABM;->A00(LX/ABM;)LX/AEC;
+  003a..003c op=0c move-result-object v2
+  003c..0040 op=1a const-string v1, "getInstalledStickerPacks/QUERY"
+  0040..0044 op=1a const-string v0, "SELECT installed_id, installed_name, installed_size, installed_image_data_hash, installed_publisher, installed_description, installed_tray_image_id, installed_tray_image_preview_id, installed_animated_pack, installed_is_avatar_pack, installed_lottie_pack, installed_pack_type, is_created_by_me, installed_empty_favorites_avatar_template_id, installed_empty_recents_avatar_template_id, installed_premium_pack, id, name, publisher, description, size, tray_image_id, preview_image_id_array, image_data_hash, tray_image_preview_id, animated_pack, lottie_pack, premium_pack, premium_sticker_count FROM installed_sticker_packs LEFT JOIN downloadable_sticker_packs ON (installed_id = id)"
+  0044..004a op=71 invoke-static {v2, v0, v1, v8}, LX/AEC;->A05(LX/AEC;Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;)Ljava/util/ArrayList;
+  004a..004c op=0c move-result-object v5
+  004c..0050 op=22 new-instance v7, Ljava/util/HashSet;
+  0050..0056 op=70 invoke-direct {v7}, Ljava/util/HashSet;-><init>()V
+  0056..005a op=54 iget-object v0, v12, LX/0gb;->A0L:LX/05a;
+  005a..005e op=54 iget-object v0, v0, LX/05a;->A00:LX/00x;
+  005e..0064 op=72 invoke-interface {v0}, LX/00x;->get()Ljava/lang/Object;
+  0064..0066 op=0c move-result-object v0
+  0066..006a op=1f check-cast v0, LX/9ww;
+  006a..0070 op=6e invoke-virtual {v0}, LX/9ww;->A00()Ljava/util/LinkedHashSet;
+  0070..0072 op=0c move-result-object v6
+  0072..0078 op=6e invoke-virtual {v5}, Ljava/util/AbstractCollection;->iterator()Ljava/util/Iterator;
+  0078..007a op=0c move-result-object v11
+  007a..0080 op=72 invoke-interface {v11}, Ljava/util/Iterator;->hasNext()Z
+  0080..0082 op=0a move-result v0
+  0082..0086 op=38 if-eqz v0, +0x62
+  0086..008c op=72 invoke-interface {v11}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+  008c..008e op=0c move-result-object v3
+  008e..0092 op=1f check-cast v3, LX/ABK;
+  0092..0096 op=54 iget-object v9, v3, LX/ABK;->A0P:Ljava/lang/String;
+  0096..009c op=6e invoke-virtual {v7, v9}, Ljava/util/AbstractCollection;->contains(Ljava/lang/Object;)Z
+  009c..009e op=0a move-result v0
+  009e..00a2 op=38 if-eqz v0, +0x8
+  00a2..00a6 op=1a const-string v0, "StickerRepository/getInstalledFirstPartyStickerPacksSync duplicate sticker pack"
+  00a6..00ac op=71 invoke-static {v0}, Lcom/whatsapp/infra/logging/Log;->e(Ljava/lang/String;)V
+  00ac..00ae op=28 goto -0x19
+  00ae..00b4 op=6e invoke-virtual {v7, v9}, Ljava/util/AbstractCollection;->add(Ljava/lang/Object;)Z
+  00b4..00ba op=71 invoke-static {v12}, LX/0gb;->A01(LX/0gb;)LX/ABM;
+  00ba..00bc op=0c move-result-object v0
+  00bc..00c2 op=71 invoke-static {v8}, LX/00L;->A07(Ljava/lang/String;)V
+  00c2..00c6 op=54 iget-object v0, v0, LX/ABM;->A05:LX/05a;
+  00c6..00ca op=54 iget-object v0, v0, LX/05a;->A00:LX/00x;
+  00ca..00d0 op=72 invoke-interface {v0}, LX/00x;->get()Ljava/lang/Object;
+  00d0..00d2 op=0c move-result-object v0
+  00d2..00d6 op=1f check-cast v0, LX/A8a;
+  00d6..00dc op=6e invoke-virtual {v0, v9}, LX/A8a;->A03(Ljava/lang/String;)Ljava/util/ArrayList;
+  00dc..00de op=0c move-result-object v2
+  00de..00e4 op=6e invoke-virtual {v2}, Ljava/util/AbstractCollection;->iterator()Ljava/util/Iterator;
+  00e4..00e6 op=0c move-result-object v10
+  00e6..00ec op=72 invoke-interface {v10}, Ljava/util/Iterator;->hasNext()Z
+  00ec..00ee op=0a move-result v0
+  00ee..00f2 op=38 if-eqz v0, +0x20
+  00f2..00f8 op=72 invoke-interface {v10}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+  00f8..00fa op=0c move-result-object v1
+  00fa..00fe op=1f check-cast v1, LX/AHF;
+  00fe..0102 op=54 iget-object v0, v1, LX/AHF;->A0E:Ljava/lang/String;
+  0102..0106 op=38 if-eqz v0, -0xe
+  0106..010c op=6e invoke-virtual {v0}, Ljava/lang/String;->length()I
+  010c..010e op=0a move-result v0
+  010e..0112 op=38 if-eqz v0, -0x14
+  0112..0116 op=54 iget-object v0, v12, LX/0gb;->A08:LX/05a;
+  0116..011a op=54 iget-object v0, v0, LX/05a;->A00:LX/00x;
+  011a..0120 op=72 invoke-interface {v0}, LX/00x;->get()Ljava/lang/Object;
+  0120..0122 op=0c move-result-object v0
+  0122..0126 op=1f check-cast v0, LX/8uD;
+  0126..012c op=6e invoke-virtual {v0, v1}, LX/8uD;->A05(LX/AHF;)V
+  012c..012e op=28 goto -0x23
+  012e..0132 op=5b iput-object v2, v3, LX/ABK;->A0A:Ljava/util/List;
+  0132..0138 op=72 invoke-interface {v6, v9}, Ljava/util/Collection;->contains(Ljava/lang/Object;)Z
+  0138..013a op=0a move-result v0
+  013a..013e op=5c iput-boolean v0, v3, LX/ABK;->A0F:Z
+  013e..0144 op=71 invoke-static {v3, v12}, LX/0gb;->A05(LX/ABK;LX/0gb;)V
+  0144..0146 op=28 goto -0x65
+  0146..014c op=6e invoke-virtual {v5}, Ljava/util/AbstractCollection;->iterator()Ljava/util/Iterator;
+  014c..014e op=0c move-result-object v3
+  014e..0154 op=72 invoke-interface {v3}, Ljava/util/Iterator;->hasNext()Z
+  0154..0156 op=0a move-result v0
+  0156..015a op=38 if-eqz v0, +0x15
+  015a..0160 op=72 invoke-interface {v3}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+  0160..0162 op=0c move-result-object v2
+  0162..0166 op=1f check-cast v2, LX/ABK;
+  0166..016c op=71 invoke-static {v12}, LX/0gb;->A01(LX/0gb;)LX/ABM;
+  016c..016e op=0c move-result-object v1
+  016e..0172 op=54 iget-object v0, v2, LX/ABK;->A0P:Ljava/lang/String;
+  0172..0178 op=6e invoke-virtual {v1, v0}, LX/ABM;->A02(Ljava/lang/String;)I
+  0178..017a op=0a move-result v0
+  017a..017e op=59 iput v0, v2, LX/ABK;->A00:I
+  017e..0180 op=28 goto -0x18
+  0180..0184 op=22 new-instance v0, LX/Ak5;
+  0184..018a op=70 invoke-direct {v0}, Ljava/lang/Object;-><init>()V
+  018a..0190 op=71 invoke-static {v5, v0}, Ljava/util/Collections;->sort(Ljava/util/List;Ljava/util/Comparator;)V
+  0190..0196 op=6e invoke-virtual {v5}, Ljava/util/AbstractCollection;->size()I
+  0196..0198 op=1d monitor-enter
+  0198..019c op=22 new-instance v0, Ljava/lang/ref/WeakReference;
+  019c..01a2 op=70 invoke-direct {v0, v5}, Ljava/lang/ref/WeakReference;-><init>(Ljava/lang/Object;)V
+  01a2..01a6 op=5b iput-object v0, v4, LX/0hI;->A00:Ljava/lang/ref/WeakReference;
+  01a6..01a8 op=1e monitor-exit
+  01a8..01aa op=11 return-object v5
+  01aa..01ac op=0d move-exception v0
+  01ac..01ae op=1e monitor-exit
+  01ae..01b0 op=27 throw v0
+  01b0..01b2 op=11 return-object v5
+  01b2..01b4 op=0d move-exception v0
+  01b4..01b6 op=1e monitor-exit
+  01b6..01b8 op=27 throw v0
+  # exception table: 4 try range(s)
+  # catch <all> code_units 0003..000f -> 00d9
+  # catch <all> code_units 00cc..00d3 -> 00d5
+  # catch <all> code_units 00d6..00d7 -> 00d5
+  # catch <all> code_units 00da..00db -> 00d9
+.end method

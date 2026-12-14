@@ -1,3 +1,5 @@
+**Installed reaction pack order (2026-12-13, offline).** [Installed source selection](docs/protocol/sticker-packs.md#installed-reaction-pack-order) assigns missing ranks in a caller-owned table and prioritizes avatar packs within the first-party source. Database reads, provider access and handset presentation remain unverified.
+
 **Local reaction pack sources (2026-12-13, offline).** [Ordered pack selection](docs/protocol/sticker-packs.md#local-reaction-pack-sources) filters missing stickers, keeps the first record per Java hash in each source and applies the source limit before grid matching. Database reads and handset presentation remain unverified.
 
 **Status sticker reaction grid (2026-12-13, offline).** [Selection from prepared lists](docs/protocol/sticker-packs.md#status-sticker-reaction-grid) preserves the first matching record and fills remaining slots from discovery packs or leaves them empty. Source loading and handset presentation remain unverified.

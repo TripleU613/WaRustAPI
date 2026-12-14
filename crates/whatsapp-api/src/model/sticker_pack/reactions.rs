@@ -63,6 +63,59 @@ impl ReactionSticker<'_> {
     }
 }
 
+/// One installed row in database order, with already resolved local content.
+/// Include only enabled sources. Third-party packs are processed first.
+#[derive(Clone, Copy)]
+pub enum InstalledReactionPack<'rows, 'a> {
+    /// Provider pair from 0gb.A0E. An unavailable pack still gets a rank.
+    ThirdParty {
+        /// First element of the Android pair, encoded for the order table.
+        first: &'a str,
+        /// Second element of the pair, appended unchanged.
+        second: &'a str,
+        /// None for an unsuccessful provider lookup.
+        stickers: Option<&'rows [Option<ReactionSticker<'a>>]>,
+    },
+    /// Installed pack from 0gb.A0G before weak-cache population.
+    FirstParty {
+        /// Installed identifier used directly in the order table.
+        id: &'a str,
+        /// AEC.A05 installed_is_avatar_pack via 9vQ.A0V and ABK.A0T.
+        avatar: bool,
+        /// Locally resolved contents of the installed row.
+        stickers: &'rows [Option<ReactionSticker<'a>>],
+    },
+}
+
+impl std::fmt::Debug for InstalledReactionPack<'_, '_> {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str("InstalledReactionPack([redacted])")
+    }
+}
+
+// A3b.A01, 08u.<clinit> and 3q7.A0O. Java URLEncoder uses UTF-8,
+// leaves '*' literal, escapes '~' and turns a space into '+'.
+fn provider_key(first: &str, second: &str) -> String {
+    const HEX: &[u8; 16] = b"0123456789ABCDEF";
+    let mut key = String::new();
+    for b in first.bytes() {
+        match b {
+            b' ' => key.push('+'),
+            b'*' | b'-' | b'.' | b'_' | b'0'..=b'9' | b'A'..=b'Z' | b'a'..=b'z' => {
+                key.push(char::from(b))
+            }
+            _ => {
+                key.push('%');
+                key.push(char::from(HEX[usize::from(b >> 4)]));
+                key.push(char::from(HEX[usize::from(b & 15)]));
+            }
+        }
+    }
+    key.push(' ');
+    key.push_str(second);
+    key
+}
+
 /// Ordered status sticker choices. Source lists are supplied locally.
 #[derive(Debug)]
 pub struct ReactionGrid<'a> {
@@ -89,6 +142,68 @@ impl<'a> ReactionGrid<'a> {
             }
             if !self.selected.iter().any(|prior| item.overlaps(prior)) {
                 self.selected.push(item);
+            }
+        }
+    }
+
+    /// Apply enabled, uncached installed sources in Android order. The caller's
+    /// local order table receives missing ranks even for unavailable providers.
+    /// Pass all known ranks, including packs outside this selection.
+    pub fn append_installed(
+        &mut self,
+        packs: &[InstalledReactionPack<'_, 'a>],
+        orders: &mut std::collections::BTreeMap<String, i32>,
+    ) {
+        if self.selected.len() == self.capacity {
+            return;
+        }
+        // ABM.A02 -> 9sb.A00 reads MAX(pack_order) for each new ID.
+        // Model a successful empty aggregate as Cursor.getInt(NULL) == 0.
+        let mut max = orders.values().copied().max().unwrap_or_default();
+        let mut rank = |key: String| {
+            *orders.entry(key).or_insert_with(|| {
+                let next = max.wrapping_add(1);
+                max = max.max(next);
+                next
+            })
+        };
+        let mut seen = std::collections::HashSet::new();
+        for third in [true, false] {
+            let mut rows = Vec::new();
+            for &pack in packs {
+                match pack {
+                    InstalledReactionPack::ThirdParty {
+                        first,
+                        second,
+                        stickers,
+                    } if third => {
+                        // 0gb.A0E ranks pairs before attempting to load each pack.
+                        let position = rank(provider_key(first, second));
+                        if let Some(items) = stickers {
+                            rows.push((false, position, items));
+                        }
+                    }
+                    InstalledReactionPack::FirstParty {
+                        id,
+                        avatar,
+                        stickers,
+                    } if !third => {
+                        // 0gb.A0G skips sticker hydration for repeated pack IDs.
+                        let position = rank(id.to_owned());
+                        if seen.insert(id) {
+                            rows.push((avatar, position, stickers));
+                        }
+                    }
+                    _ => {}
+                }
+            }
+            // Ak5.compare and Ak6.compare case 10 -> Alx.invoke case 43.
+            // Preserve source order on ties. Use a total order at i32 extremes.
+            rows.sort_by_key(|&(avatar, position, _)| std::cmp::Reverse((avatar, position)));
+            let ordered: Vec<_> = rows.into_iter().map(|(_, _, items)| items).collect();
+            self.append_local_packs(None, &ordered);
+            if self.selected.len() == self.capacity {
+                break;
             }
         }
     }
@@ -286,5 +401,103 @@ mod tests {
         sticker.labels[1] = Some("🙂pack");
         // OpenJDK Arrays.hashCode(new Object[]{"🎉abcde", "🙂pack"})
         assert_eq!(sticker.source_hash(), 430_289_417);
+    }
+    #[test]
+    fn installed_avatar_priority_stable_ties_and_duplicate_ids() {
+        use InstalledReactionPack::FirstParty;
+        let mut orders = [("a".into(), 5), ("b".into(), 5), ("c".into(), 1)].into();
+        let mut grid = ReactionGrid::new(4);
+        grid.append_installed(
+            &[
+                FirstParty {
+                    id: "b",
+                    avatar: false,
+                    stickers: &[local(1, "one")],
+                },
+                FirstParty {
+                    id: "a",
+                    avatar: false,
+                    stickers: &[local(2, "two")],
+                },
+                FirstParty {
+                    id: "c",
+                    avatar: true,
+                    stickers: &[local(3, "three")],
+                },
+                FirstParty {
+                    id: "a",
+                    avatar: false,
+                    stickers: &[local(4, "four")],
+                },
+            ],
+            &mut orders,
+        );
+        assert_eq!(ids(&grid), [Some(3), Some(1), Some(2), None]);
+    }
+
+    #[test]
+    fn provider_order_allocates_before_fetch_and_stops_when_full() {
+        use InstalledReactionPack::{FirstParty, ThirdParty};
+        let mut orders = [("unrelated".into(), 51)].into();
+        let mut grid = ReactionGrid::new(2);
+        let packs = [
+            FirstParty {
+                id: "later",
+                avatar: true,
+                stickers: &[local(3, "three")],
+            },
+            ThirdParty {
+                first: "a +~*é",
+                second: "x /",
+                stickers: Some(&[local(1, "one")]),
+            },
+            ThirdParty {
+                first: "missing",
+                second: "p",
+                stickers: None,
+            },
+            ThirdParty {
+                first: "last",
+                second: "p",
+                stickers: Some(&[local(2, "two")]),
+            },
+        ];
+        grid.append_installed(&packs, &mut orders);
+        assert_eq!(ids(&grid), [Some(2), Some(1)]);
+        assert_eq!(orders["a+%2B%7E*%C3%A9 x /"], 52);
+        assert_eq!(orders["missing p"], 53);
+        assert_eq!(orders["last p"], 54);
+        assert!(!orders.contains_key("later"));
+        assert_eq!(
+            format!("{:?}", packs[1]),
+            "InstalledReactionPack([redacted])"
+        );
+    }
+
+    #[test]
+    fn shared_order_persists_and_sources_keep_separate_hash_sets() {
+        use InstalledReactionPack::{FirstParty, ThirdParty};
+        let mut orders = std::collections::BTreeMap::new();
+        for _ in 0..2 {
+            let mut grid = ReactionGrid::new(3);
+            grid.append_installed(
+                &[
+                    ThirdParty {
+                        first: "a",
+                        second: "p",
+                        stickers: Some(&[local(1, "Aa")]),
+                    },
+                    FirstParty {
+                        id: "b",
+                        avatar: false,
+                        stickers: &[local(2, "BB")],
+                    },
+                ],
+                &mut orders,
+            );
+            assert_eq!(ids(&grid), [Some(1), Some(2), None]);
+            assert_eq!(orders["a p"], 1);
+            assert_eq!(orders["b"], 2);
+        }
     }
 }
