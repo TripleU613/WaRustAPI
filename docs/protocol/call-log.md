@@ -2453,3 +2453,20 @@ use a previous profile as initial. Recreate resets only activity state.
 step reads a stable point. Only complete valid starting bounds are modeled.
 Live event timing, actual preference persistence and device behavior remain
 **unknown**. The trace makes no device changes.
+
+## Picture-in-picture layout
+
+**Confirmed** in [Android 2.26.43.72](apk/2.26.43.72-call-pip/).
+VoipActivityV2.A5p skips equal local bounds. Otherwise it reads the global
+visible rectangle, ignoring the boolean return. A2L requires SDK 26+, the
+PiP feature and A2D's zero AppOps result (caught failure denies). Only then
+and with A00 equal to 3 does A5p require the builder and submit this rectangle.
+The branch at 0032 jumps to 0062, so even denied callbacks can update DmR.A1D.
+LX/2LD.A1K compares width strictly above height. Only a changed flag triggers
+DmR.A0C and A08. The model reports those calls as refresh.
+
+Run `cargo run --locked -p xtask -- apk-call-orientation samples.json` with
+`{"landscape":false,"pip":[{"old":[0,0,0,0],"new":[0,0,2,4],"visible":[1,2,7,4],"sdk":26,"feature":true,"app_op":0,"mode":3,"builder":true}]}`.
+Expect the visible rectangle as source_hint and both booleans true.
+**Unknown** on hardware here. This models the callback only, excluding PiP
+entry, aspect ratio changes and the rendering effects of refresh.

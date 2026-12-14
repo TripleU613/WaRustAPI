@@ -1,0 +1,34 @@
+{
+  "inventory.json": {
+    "bytes": 2741,
+    "sha256": "362fcbfe5a062331bf8c4ee4c0eb6b616ee57b7a34d020c1a8b631aa9740a13a"
+  },
+  "manifest.json": {
+    "bytes": 1000,
+    "sha256": "af9eafff8b7060c2d4513d4adb98ec0d35c98c8b86dcf2b4ab47a31ae8fd25ef"
+  },
+  "pip2LDA1K.txt": {
+    "bytes": 556,
+    "sha256": "e007cb991b0cbb9ace4f4c37b7b4aa28e9901659566fe999a095bb30aba21172"
+  },
+  "pipVoipActivityV2A2D.txt": {
+    "bytes": 2156,
+    "sha256": "2d8954d66afc8eb2772578f29a17624cc3ca687a67ecd00a274fce20694666ec"
+  },
+  "pipVoipActivityV2A2L.txt": {
+    "bytes": 1137,
+    "sha256": "2c1aea045f6dc864dddb9daba6b7e002b049a760d7ad55ea52a600bb9e008371"
+  },
+  "pipVoipActivityV2A5p.txt": {
+    "bytes": 3306,
+    "sha256": "631e66d984e365d66936dace7f660384a4490afe535382fe9e5fefa940ff00e7"
+  },
+  "targets.json": {
+    "bytes": 1567,
+    "sha256": "54adae84790cbb90eda4463d9056d5a966522c12e750cab450806c3e2e867e7c"
+  },
+  "tokens.json": {
+    "bytes": 23020,
+    "sha256": "eb23b56ce46354e68e6c09f38d69e568e8c3a7c012bc02450e15454531cb002a"
+  }
+}

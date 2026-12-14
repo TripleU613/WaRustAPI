@@ -1,0 +1,22 @@
+# APK-derived structural disassembly: Lcom/whatsapp/calling/ui/VoipActivityV2;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A2L(ZL) flags=0x9 registers=3
+  # full signature: Lcom/whatsapp/calling/ui/VoipActivityV2;->A2L(Lcom/whatsapp/calling/ui/VoipActivityV2;)Z
+  0000..0004 op=60 sget v1, Landroid/os/Build$VERSION;->SDK_INT:I
+  0004..0008 op=13 const/16 v0, #0x1a
+  0008..000c op=34 if-lt v1, v0, +0x11
+  000c..0010 op=1a const-string v0, "android.software.picture_in_picture"
+  0010..0016 op=71 invoke-static {v0}, LX/0B8;->A02(Ljava/lang/String;)Z
+  0016..0018 op=0a move-result v0
+  0018..001c op=38 if-eqz v0, +0x9
+  001c..0022 op=70 invoke-direct {v2}, Lcom/whatsapp/calling/ui/VoipActivityV2;->A2D()Z
+  0022..0024 op=0a move-result v1
+  0024..0026 op=12 const/4 v0, #0x1
+  0026..002a op=39 if-nez v1, +0x3
+  002a..002c op=12 const/4 v0, #0x0
+  002c..002e op=0f return v0
+  # exception table: 0 try range(s)
+.end method
