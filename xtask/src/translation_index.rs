@@ -138,6 +138,13 @@ struct PrivacyInput {
     #[serde(default)]
     steps: Vec<whatsapp_api::model::status_privacy::SelectionStep>,
     state: whatsapp_api::model::status_privacy::BindingState,
+    #[serde(default)]
+    list_models: std::collections::BTreeMap<
+        u32,
+        whatsapp_api::model::status_privacy::composer::history::CustomList,
+    >,
+    member_contacts: Option<std::collections::BTreeMap<String, Option<u32>>>,
+    #[serde(default)]
     lists: std::collections::BTreeMap<u32, whatsapp_api::model::status_privacy::SavedList>,
     zero_digit: Option<char>,
 }
@@ -153,7 +160,23 @@ impl PrivacyInput {
         if bytes.len() > 1048576 {
             return Err("privacy JSON exceeds 1 MiB".into());
         }
-        serde_json::from_slice(&bytes).map_err(|_| "invalid privacy JSON".into())
+        let mut data: Self = serde_json::from_slice(&bytes).map_err(|_| "invalid privacy JSON")?;
+        if data.member_contacts.is_some() && data.list_models.is_empty() {
+            return Err("member_contacts requires list_models".into());
+        }
+        for (id, row) in std::mem::take(&mut data.list_models) {
+            let (list, converted) = row.into_saved_list(data.member_contacts.as_ref())?;
+            if data.lists.insert(id, list).is_some() {
+                return Err("duplicate privacy list source".into());
+            }
+            if let (Some(cache), Some(n)) = (&mut data.cache, converted) {
+                let counts = cache.valid_members.get_or_insert_with(Default::default);
+                if counts.insert(id, n).is_some_and(|old| old != n) {
+                    return Err("conflicting filtered privacy member count".into());
+                }
+            }
+        }
+        Ok(data)
     }
 }
 

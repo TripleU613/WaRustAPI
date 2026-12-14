@@ -1,6 +1,6 @@
 //! LX/0y2.A0Z for Android 2.26.43.72 after A0G expands and orders the models.
 
-use super::super::{composer::history::Fields, preferences::space};
+use super::super::composer::history::Fields;
 use super::{Key, Unit};
 use std::collections::{BTreeMap, BTreeSet};
 
@@ -151,12 +151,11 @@ impl Structural {
                 if custom {
                     // LX/8DN.A01 -> LX/2LF.A0T and A0y split on commas
                     // and skip blanks. LX/8cl case 45 -> A0x skips null conversions.
-                    for raw in row.member_jids.iter().flat_map(|s| s.split(',')) {
-                        if !raw.chars().all(space)
-                            && let Some(handle) = self
-                                .contacts
-                                .get(raw)
-                                .ok_or("missing custom member conversion")?
+                    for raw in row.member_tokens() {
+                        if let Some(handle) = self
+                            .contacts
+                            .get(raw)
+                            .ok_or("missing custom member conversion")?
                         {
                             members.insert(*handle);
                         }

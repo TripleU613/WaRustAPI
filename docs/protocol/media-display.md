@@ -2519,3 +2519,27 @@ member_jids "a,, b,a,bad" supply {"x":5} for list_ids and
 1 and 2. A missing required observation is an error. Use stable handles
 across reads in ascending Java UTF-16 order for list and canonical contact
 names. Only synthetic observations are used. Live conversion is **unknown**.
+
+### Status custom-list counts
+
+**Confirmed**, Android 2.26.43.72. [LX/82M.A00](apk/2.26.43.72-status-privacy-binding/privacy82MA00.txt)
+counts the list returned by [LX/8DN.A01](apk/2.26.43.72-status-privacy-members/privacy8DNA01.txt)
+before contact conversion. [LX/8cl.invoke case 45 and LX/2LF.A0x](apk/2.26.43.72-status-privacy-audience-check/)
+append every successful conversion to an ArrayList. A repeated member
+therefore counts twice at both stages. [LX/0y2.A0Z](apk/2.26.43.72-status-privacy-key/)
+uses set membership for validation keys. LX/6oe.A1Z and LX/88F.A01
+select the localized title only for an unrenamed close_friends ID.
+
+**Offline example.** In privacy bindings replace lists handle 1 with the
+following top-level fields. Other handles can still use lists.
+
+    "list_models":{"1":{"row_id":1,"list_id":"close_friends","title":"Test",
+      "emoji":"🌿","selected":true,"close_friends_renamed":false,
+      "deleted":false,"member_jids":"a,,a,miss,"}},
+    "member_contacts":{"a":7,"miss":null}
+
+This displays three members, yields two conversions and represents one
+distinct contact in a key. A supplied conversion map must cover every
+nonblank token. Without it a nonempty row retains an unknown conversion
+count unless cache.valid_members supplies one. Null title and emoji use
+empty strings in the preview. Live resolution and rendering are **unknown**.

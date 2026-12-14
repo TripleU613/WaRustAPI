@@ -100,6 +100,55 @@ pub struct CustomList {
     pub close_friends_renamed: bool,
 }
 
+impl CustomList {
+    /// LX/8DN.A01 calls LX/2LF.A0T and A0y. Retain order, duplicates and
+    /// surrounding spaces on nonblank entries for both display and conversion.
+    pub fn member_tokens(&self) -> impl Iterator<Item = &str> {
+        self.member_jids
+            .iter()
+            .flat_map(|s| s.split(','))
+            .filter(|token| !token.chars().all(super::super::preferences::space))
+    }
+
+    /// Bind an LX/8DN model to the existing list preview and optional
+    /// converted count. The synthetic map records LX/0Di.A02 observations.
+    pub fn into_saved_list(
+        self,
+        contacts: Option<&BTreeMap<String, Option<u32>>>,
+    ) -> Result<(super::super::SavedList, Option<u32>), &'static str> {
+        let mut displayed = 0u32;
+        let mut converted = 0;
+        for token in self.member_tokens() {
+            // LX/82M.A00 reads the size before LX/8cl case 45 converts it.
+            if displayed == i32::MAX as u32 {
+                return Err("privacy member count exceeds Java integer range");
+            }
+            displayed += 1;
+            if let Some(map) = contacts
+                && map
+                    .get(token)
+                    .ok_or("missing custom member conversion")?
+                    .is_some()
+            {
+                converted += 1;
+            }
+        }
+        let valid = (contacts.is_some() || displayed == 0).then_some(converted);
+        Ok((
+            super::super::SavedList {
+                // LX/6oe.A1Z and LX/88F.A01 check A02 and A06 separately.
+                close_friends: self.list_id.as_deref() == Some("close_friends"),
+                use_stored_title: self.close_friends_renamed,
+                title: self.title.unwrap_or_default(),
+                emoji: self.emoji.unwrap_or_default(),
+                selected: self.selected,
+                members: displayed,
+            },
+            valid,
+        ))
+    }
+}
+
 /// Non-mode fields of a present LX/8DO. A0D uses the placeholder event.
 /// LX/8DO.equals and toString give the field order and names.
 #[derive(Debug, PartialEq, serde::Deserialize)]
@@ -324,6 +373,28 @@ mod tests {
         next["fields"]["org_target"] = json!({"org_id":null});
         let events = serde_json::from_value(json!([entry, next]))?;
         assert!(!project(events, &[Flag::AudienceValidation])?[1].duplicate);
+        Ok(())
+    }
+
+    #[test]
+    fn display_and_conversion_retain_duplicate_members() -> Result<(), Box<dyn std::error::Error>> {
+        let row = |members: &str| {
+            serde_json::from_value::<CustomList>(serde_json::json!({
+            "row_id":1,"list_id":"close_friends","member_jids":members,
+            "selected":true,"deleted":false,"close_friends_renamed":false}))
+        };
+        let raw = "a,,a, , b,miss,";
+        let contacts = BTreeMap::from([
+            ("a".into(), Some(1)),
+            (" b".into(), Some(1)),
+            ("miss".into(), None),
+        ]);
+        let (list, count) = row(raw)?.into_saved_list(Some(&contacts))?;
+        assert_eq!((list.members, count), (4, Some(3)));
+        assert!(list.close_friends && list.selected && !list.use_stored_title);
+        assert_eq!(row(raw)?.into_saved_list(None)?.1, None);
+        assert_eq!(row(" , ,")?.into_saved_list(None)?.1, Some(0));
+        assert!(row("b")?.into_saved_list(Some(&contacts)).is_err());
         Ok(())
     }
 
