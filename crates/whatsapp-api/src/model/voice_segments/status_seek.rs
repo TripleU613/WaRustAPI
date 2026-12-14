@@ -1,5 +1,6 @@
 //! Voice status playback listener from Android 2.26.43.72.
 
+pub mod playback;
 use super::super::voice_seek::{Event, Layout, SeekBar, Touch};
 
 /// Preview state published by the player.
@@ -18,6 +19,16 @@ pub enum Playback {
 /// Host operations in listener order. Times are milliseconds.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Effect {
+    /// Publish the duration read from the attached player.
+    Duration(i32),
+    /// Post another poll after this many milliseconds.
+    PostDelayed(u64),
+    /// Stop audio before releasing the player.
+    Stop,
+    /// Reset, release and detach the player.
+    Release,
+    /// Request audio focus cleanup.
+    AbandonFocus,
     /// Publish the new playback state.
     State(Playback),
     /// Pause the attached player.

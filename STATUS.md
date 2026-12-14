@@ -1,5 +1,7 @@
 **Animated WAS timing (2026-12-14, offline).** [Scalar keyframes](docs/protocol/sticker-packs.md#animated-time-remapping) support holds, linear segments, cubic easing and incoming control correction on backwards paths. Expressions and unsupported curves retain the host fallback.
 
+**Voice status playback (2026-12-14, offline).** [Playback polling](docs/protocol/media-display.md#voice-status-playback) now advances preview waveforms, switches button resources and resets near the end. Host scheduling and audio remain unverified.
+
 **Voice status seeking (2026-12-14, offline).** [Preview listener](docs/protocol/media-display.md#voice-status-seeking) handles playback transitions, position limits and accessibility updates. Audio and localized output remain host responsibilities.
 
 **Voice status preview (2026-12-14, offline).** [Draft waveforms](docs/protocol/media-display.md#voice-status-preview) use separate view and storage samples and restore after layout. Hardware playback remains unverified.

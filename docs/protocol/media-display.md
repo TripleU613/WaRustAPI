@@ -597,3 +597,31 @@ ordered host effects for delayed taps, cancellation, short clips and
 detached players. Use one controller per bound bar and pass enabled touches.
 **Unknown** on device. Player latency, asynchronous observers, resource
 resolution and spoken output have not been tested.
+
+## Voice status playback
+
+**Confirmed** in [Android 2.26.43.72](apk/2.26.43.72-status-playback/).
+The AeL constructor binds Ajk.run case 49 to the preview. At 054e–059e
+it reads SZ8.A02 (duration), then SZ8.A01 (position, default zero if
+detached). Positive duration publishes position first, then duration.
+All branches post the runnable again with a 16 ms delay. This is a
+relative delay and does not guarantee a frame rate.
+
+JW8.A00 wraps the inputs through 2QU.A00. KBB.Bnu forwards to R4O.invoke
+case zero, which filters equal values. KB5.Bnu reads the opposite input
+before 3We.apply case three constructs the pair. AJh.Bnu case 28 reads
+first and second via 2LC.A06/A07, sets the waveform fraction, then calls
+AeL.A01 only if fewer than 50 ms remain. SZ8.A09 stops playback and
+SZ8.A06 releases the attached player. AeL clears the player, publishes
+idle then zero position and calls HNg.A00 for focus cleanup. AJh.Bnu
+case 27 uses 0x7f08071a for playing and 0x7f08075d otherwise.
+
+**Observed offline** StatusSeek::tick updates StoredVoice and emits ordered
+host operations. Tests cover the 49/50 ms boundary, stale and changed
+samples, duration changes and player detachment. Call sync_waveform when
+binding a view or after a seek, and render through current_frame.
+
+**Inferred** the model processes active observers synchronously with a
+single reset per changed pair. A reset writes zero directly to avoid
+recursive dispatch on very short clips. **Unknown** on device are observer
+reentrancy, actual callback latency, audio release and focus timing.

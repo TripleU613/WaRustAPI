@@ -1,0 +1,30 @@
+# APK-derived structural disassembly: LX/JW8;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A00(LLLLZ) flags=0x9 registers=13
+  # full signature: LX/JW8;->A00(LX/07e;LX/07e;LX/KgT;Z)LX/1Os;
+  0000..0006 op=71 invoke-static {}, LX/IWS;->A0Y()LX/1Os;
+  0006..0008 op=0c move-result-object v3
+  0008..000a op=07 move-object v8, v9
+  000a..0010 op=71 invoke-static {v9}, LX/2QU;->A00(LX/07e;)LX/1Os;
+  0010..0012 op=0c move-result-object v0
+  0012..0014 op=12 const/4 v5, #0x0
+  0014..0018 op=22 new-instance v1, LX/KB5;
+  0018..001a op=07 move-object v2, v10
+  001a..001c op=07 move-object v4, v11
+  001c..001e op=01 move v6, v12
+  001e..0024 op=76 invoke-direct/range {v1..v6}, LX/KB5;-><init>(LX/07e;LX/1Os;LX/KgT;IZ)V
+  0024..002a op=6e invoke-virtual {v3, v0, v1}, LX/1Os;->A0F(LX/07e;LX/0Lc;)V
+  002a..0030 op=71 invoke-static {v10}, LX/2QU;->A00(LX/07e;)LX/1Os;
+  0030..0032 op=0c move-result-object v0
+  0032..0034 op=12 const/4 v11, #0x1
+  0034..0038 op=22 new-instance v7, LX/KB5;
+  0038..003a op=07 move-object v9, v3
+  003a..003c op=07 move-object v10, v4
+  003c..0042 op=76 invoke-direct/range {v7..v12}, LX/KB5;-><init>(LX/07e;LX/1Os;LX/KgT;IZ)V
+  0042..0048 op=6e invoke-virtual {v3, v0, v7}, LX/1Os;->A0F(LX/07e;LX/0Lc;)V
+  0048..004a op=11 return-object v3
+  # exception table: 0 try range(s)
+.end method

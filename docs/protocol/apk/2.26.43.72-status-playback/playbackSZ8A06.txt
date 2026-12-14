@@ -1,0 +1,30 @@
+# APK-derived structural disassembly: LX/SZ8;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A06(V) flags=0x1 registers=5
+  # full signature: LX/SZ8;->A06()V
+  0000..0004 op=20 instance-of v0, v4, LX/RuY;
+  0004..0008 op=38 if-eqz v0, +0x17
+  0008..000a op=07 move-object v3, v4
+  000a..000e op=1f check-cast v3, LX/RuY;
+  000e..0012 op=1a const-string v0, "AudioPlayer/resetAndRelease"
+  0012..0018 op=71 invoke-static {v0}, Lcom/whatsapp/infra/logging/Log;->i(Ljava/lang/String;)V
+  0018..001c op=54 iget-object v2, v3, LX/RuY;->A02:Lcom/whatsapp/infra/media/util/OpusPlayer;
+  001c..0020 op=13 const/16 v1, #0x2f
+  0020..0024 op=22 new-instance v0, LX/TD5;
+  0024..002a op=70 invoke-direct {v0, v2, v1}, LX/TD5;-><init>(Ljava/lang/Object;I)V
+  002a..0030 op=71 invoke-static {v3, v0}, LX/RuY;->A00(LX/RuY;Lkotlin/jvm/functions/Function0;)Ljava/lang/Object;
+  0030..0032 op=0e return-void
+  0032..0034 op=07 move-object v1, v4
+  0034..0038 op=1f check-cast v1, LX/RuX;
+  0038..003c op=54 iget-object v3, v1, LX/RuX;->A02:Landroid/os/Handler;
+  003c..003e op=12 const/4 v0, #0x7
+  003e..0042 op=22 new-instance v2, LX/TB4;
+  0042..0048 op=70 invoke-direct {v2, v1, v0}, LX/TB4;-><init>(Ljava/lang/Object;I)V
+  0048..004c op=16 const-wide/16 v0, #0x64
+  004c..0052 op=6e invoke-virtual {v3, v2, v0, v1}, Landroid/os/Handler;->postDelayed(Ljava/lang/Runnable;J)Z
+  0052..0054 op=0e return-void
+  # exception table: 0 try range(s)
+.end method
