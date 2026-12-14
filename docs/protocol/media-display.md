@@ -2221,3 +2221,30 @@ With 7da7 enabled this yields Valid. Otherwise the list has no eligible
 recipients. Row handles must match the selected set. Keep original order
 and duplicates. A missing contact observation leaves the result unresolved
 when needed. Use the explicit missing value for a known null lookup.
+
+### Status contact query
+
+**Confirmed, Android 2.26.43.72** ([query](apk/2.26.43.72-status-privacy-query/),
+[mode dispatch](apk/2.26.43.72-status-privacy-fresh/)).
+LX/0y2.A01 mode 0 and LX/0wc.A0V mode 2 pass owner presence, inverted
+LX/0f5.A0H and the key's 7d9c switch to LX/10w.A01. The owner is
+LX/09F.Aum, supplied separately from the key's Auj. Both require
+is_whatsapp_user = 1, exclude the owner when supplied, always reject
+@interop and reject @lid when A0H is false. SQL NOT LIKE also rejects
+null identities. Positive raw_contact_id values and -2, -3, -5 qualify.
+7d9c additionally permits -4 and -7 independently of the suffix check.
+
+Mode 0 uses EXISTS. Mode 2 parses the matching rows. A0V skips failed
+parses, types 5, 2, 11 (LX/0Dn.A0h, A0j, A0i), LX/0x9.A03 matches and
+failed UserJid casts. The remaining rows feed the deny scan in cursor order.
+**Offline example** for a fresh slot with 878b and 7d9c enabled:
+
+    {"lookup":"contact_query","query":{"owner":1,"include_lid":true,
+      "rows":[{"id":2,"domain":"lid","registered":1,"raw_contact_id":-7,
+      "parsed":{"result":"skip"}}]}}
+
+Mode 0 finds a row. Mode 2 returns NO_CONTACTS. Supply id and domain
+together or both null. Use synthetic handles consistently, including
+the same handle for raw and parsed user equality. A missing parsed
+observation leaves a matching mode 2 row unresolved. Actual database
+contents, parser behavior and live owner and flag values are **unknown**.

@@ -2,6 +2,8 @@
 
 /// Mode 2 contact filtering and exclusion checks.
 pub mod deny;
+/// Database row predicates for My contacts and deny lists.
+pub mod query;
 /// Allow-list and custom-list observations.
 pub mod selected;
 
@@ -31,6 +33,11 @@ use super::{Flag, Outcome, Probe, Projection, Unit, Validation};
 #[derive(Debug, serde::Deserialize)]
 #[serde(tag = "lookup", rename_all = "snake_case", deny_unknown_fields)]
 pub enum Lookup {
+    /// Mode 0 or mode 2 before database filtering.
+    ContactQuery {
+        /// Synthetic contact rows and lookup settings.
+        query: query::Query,
+    },
     /// Mode 1 or 4, in original list order.
     SelectedRows {
         /// Supplied local contact observations.
@@ -131,7 +138,10 @@ impl Probe {
         let mut values = Vec::with_capacity(units.len());
         for (unit, lookup) in units.iter().zip(lookups) {
             let value = if enabled {
-                if let (1 | 4, Some(Lookup::SelectedRows { rows })) = (unit.mode, lookup) {
+                if let (0 | 2, Some(Lookup::ContactQuery { query })) = (unit.mode, lookup) {
+                    let summary = query.summarize(unit, &self.initial)?;
+                    validate(unit, summary.as_ref())?
+                } else if let (1 | 4, Some(Lookup::SelectedRows { rows })) = (unit.mode, lookup) {
                     let summary = selected::summarize(rows, unit, &self.initial)?;
                     validate(unit, summary.as_ref())?
                 } else if let (2, Some(Lookup::DenyRows { scan })) = (unit.mode, lookup) {

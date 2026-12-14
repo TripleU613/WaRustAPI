@@ -1,0 +1,43 @@
+# APK-derived structural disassembly: LX/10w;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A01(LZZZ) flags=0x19 registers=3
+  # full signature: LX/10w;->A01(ZZZ)Ljava/lang/String;
+  0000..0004 op=38 if-eqz v0, +0x49
+  0004..0008 op=1a const-string v0, "is_whatsapp_user = 1 AND wa_contacts.jid != ?"
+  0008..000c op=38 if-eqz v1, +0x13
+  000c..0010 op=22 new-instance v1, Ljava/lang/StringBuilder;
+  0010..0016 op=70 invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
+  0016..001c op=6e invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  001c..0020 op=1a const-string v0, " AND wa_contacts.jid NOT LIKE '%@lid'"
+  0020..0026 op=6e invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  0026..002c op=6e invoke-virtual {v1}, Ljava/lang/Object;->toString()Ljava/lang/String;
+  002c..002e op=0c move-result-object v0
+  002e..0032 op=22 new-instance v1, Ljava/lang/StringBuilder;
+  0032..0038 op=70 invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
+  0038..003e op=6e invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  003e..0042 op=1a const-string v0, " AND wa_contacts.jid NOT LIKE '%@interop'"
+  0042..0048 op=6e invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  0048..004e op=6e invoke-virtual {v1}, Ljava/lang/Object;->toString()Ljava/lang/String;
+  004e..0050 op=0c move-result-object v0
+  0050..0054 op=38 if-eqz v2, +0x1e
+  0054..0058 op=1a const-string v2, "raw_contact_id > 0 OR raw_contact_id = -2 OR raw_contact_id = -3 OR raw_contact_id = -5 OR raw_contact_id = -4 OR raw_contact_id = -7"
+  0058..005c op=22 new-instance v1, Ljava/lang/StringBuilder;
+  005c..0062 op=70 invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
+  0062..0068 op=6e invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  0068..006c op=1a const-string v0, " AND ("
+  006c..0072 op=6e invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  0072..0078 op=6e invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  0078..007c op=1a const-string v0, ")"
+  007c..0082 op=6e invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  0082..0088 op=6e invoke-virtual {v1}, Ljava/lang/Object;->toString()Ljava/lang/String;
+  0088..008a op=0c move-result-object v0
+  008a..008c op=11 return-object v0
+  008c..0090 op=1a const-string v2, "raw_contact_id > 0 OR raw_contact_id = -2 OR raw_contact_id = -3 OR raw_contact_id = -5"
+  0090..0092 op=28 goto -0x1c
+  0092..0096 op=1a const-string v0, "is_whatsapp_user = 1"
+  0096..0098 op=28 goto -0x47
+  # exception table: 0 try range(s)
+.end method

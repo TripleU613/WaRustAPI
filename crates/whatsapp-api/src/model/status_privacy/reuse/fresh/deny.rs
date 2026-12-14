@@ -3,7 +3,9 @@
 
 use super::Lookup;
 use std::collections::{BTreeMap, BTreeSet};
-fn aliases<'de, D: serde::Deserializer<'de>>(input: D) -> Result<BTreeMap<u32, u32>, D::Error> {
+pub(super) fn aliases<'de, D: serde::Deserializer<'de>>(
+    input: D,
+) -> Result<BTreeMap<u32, u32>, D::Error> {
     use serde::Deserialize;
     let mut map = BTreeMap::new();
     for (source, target) in Vec::<(u32, u32)>::deserialize(input)? {
@@ -15,7 +17,7 @@ fn aliases<'de, D: serde::Deserializer<'de>>(input: D) -> Result<BTreeMap<u32, u
 }
 
 /// LX/0Ws.A0E identity mapping or LX/1dH.A0T fallback.
-#[derive(Debug, serde::Deserialize)]
+#[derive(Debug, Clone, serde::Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum Phone {
     /// The mapped identity is checked against the key's blocked set.
