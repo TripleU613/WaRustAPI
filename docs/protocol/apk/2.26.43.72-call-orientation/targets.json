@@ -1,0 +1,132 @@
+{
+  "orientation00cA06": {
+    "class": "LX/00c;",
+    "file": "orientation00cA06.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A06",
+    "method_shorty": "Z",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation.rs"
+    ]
+  },
+  "orientation0riA00": {
+    "class": "LX/0ri;",
+    "file": "orientation0riA00.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A00",
+    "method_shorty": "Z",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation.rs"
+    ]
+  },
+  "orientation0riA06": {
+    "class": "LX/0ri;",
+    "file": "orientation0riA06.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A06",
+    "method_shorty": "ZZ",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation.rs"
+    ]
+  },
+  "orientation16xA00": {
+    "class": "LX/16x;",
+    "file": "orientation16xA00.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A00",
+    "method_shorty": "IL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation.rs"
+    ]
+  },
+  "orientation6oeA00": {
+    "class": "LX/6oe;",
+    "file": "orientation6oeA00.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A00",
+    "method_shorty": "II",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation.rs"
+    ]
+  },
+  "orientationEN5Init": {
+    "class": "LX/EN5;",
+    "file": "orientationEN5Init.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "<clinit>",
+    "method_shorty": "V",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation.rs"
+    ]
+  },
+  "orientationEoLA02": {
+    "class": "LX/EoL;",
+    "file": "orientationEoLA02.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A02",
+    "method_shorty": "Z",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation.rs"
+    ]
+  },
+  "orientationVoipActivityV2A0k": {
+    "class": "Lcom/whatsapp/calling/ui/VoipActivityV2;",
+    "file": "orientationVoipActivityV2A0k.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0k",
+    "method_shorty": "V",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation.rs"
+    ]
+  },
+  "orientationVoipActivityV2A18": {
+    "class": "Lcom/whatsapp/calling/ui/VoipActivityV2;",
+    "file": "orientationVoipActivityV2A18.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A18",
+    "method_shorty": "V",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation.rs"
+    ]
+  },
+  "orientationVoipActivityV2onConfigurationChanged": {
+    "class": "Lcom/whatsapp/calling/ui/VoipActivityV2;",
+    "file": "orientationVoipActivityV2onConfigurationChanged.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "onConfigurationChanged",
+    "method_shorty": "VL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation.rs"
+    ]
+  }
+}

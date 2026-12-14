@@ -2390,3 +2390,36 @@ This early step is a local privacy decision.
 not been observed. These checks cover recognized pairs in supplied text.
 Upstream truncation, unmarked content and malformed delimiters can leave
 text outside those pairs.
+
+## Call screen orientation
+
+**Confirmed**, Android 2.26.43.72. [VoipActivityV2.A18](apk/2.26.43.72-call-orientation/orientationVoipActivityV2A18.txt)
+011e invokes A0k. [onConfigurationChanged](apk/2.26.43.72-call-orientation/orientationVoipActivityV2onConfigurationChanged.txt)
+000c..006a also invokes it when EN5.A0u (8e60) and foldable detection
+are true and the prior configuration is absent or the diff intersects
+0xd00. [A0k](apk/2.26.43.72-call-orientation/orientationVoipActivityV2A0k.txt)
+skips finishing or destroyed activities. It updates A1S before requesting
+orientation, skipping repeats only under 8e60. IllegalArgumentException
+clears A1S, allowing another attempt.
+
+[Retained helpers](apk/2.26.43.72-call-orientation/targets.json).
+LX/16x.A00 uses the smaller point dimension divided by density (DEX c9)
+when its float difference from smallestScreenWidthDp is at most 15% of
+that configuration value, then truncates. Otherwise it uses the configuration.
+LX/0ri.A00 compares against 600 dp. LX/EoL.A02 also accepts at least
+500 dp with detect_device_foldable_bookmode. Eligible screens use 644
+or the combination of foldable detection and 6fa. LX/00c.A06 and
+LX/0ri.A06 require SDK 30 or higher and either a hinge feature or saved
+foldable detection. LX/6oe.A00 maps true to request 2 and false to 1.
+
+**Offline example.** Save an array for one activity lifetime in samples.json
+and run `cargo run --locked -p xtask -- apk-call-orientation samples.json`.
+
+    [{"sdk":34,"smallest_dp":600,"flag_644":true,"flag_8e60":true},
+     {"sdk":34,"smallest_dp":600,"flag_644":true,"flag_8e60":true,"hinge":true,"config_diff":256}]
+
+The first step requests 2. The second keeps it cached. Omit config_diff
+for direct entry or use -1 for a first configuration. Inputs represent
+one stable screen sample per step. The preview assumes the same width
+for the two context reads. **Unknown** actual device metrics, preference
+updates, live flags and framework behavior. No call is placed.

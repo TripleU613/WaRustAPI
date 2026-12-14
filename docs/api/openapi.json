@@ -1582,6 +1582,12 @@
       "description": "Independent development fixture generator for the APK 2.26.37.71 JID-map row selector. Executes literal 0Xx.A01/A00 SQL over 36 synthetic SQLite cases, applies 0eU equal-sort replacement and greatest-sort selection, and writes docs/protocol/jid-map-row-selection-fixtures.json. --check compares exact fixture bytes without modifying them and refuses a mismatch. Uses Python standard-library SQLite only; no APK, account, network, private row input or Rust implementation is opened. This corpus verifies a transcribed SQL/collection algorithm, not Android execution, authenticated mapping authority or runtime PN/LID application."
     },
     {
+      "x-cli": "cargo run --locked -p xtask -- apk-call-orientation <samples>",
+      "x-transport": "cli",
+      "x-live": false,
+      "description": "Offline Android 2.26.43.72 model::call_orientation::Orientation::apply. JSON array up to 1 MiB of Sample objects with sdk, smallest_dp, optional Display as display (width, height, density), optional config_diff (-1 first configuration, omitted direct), Boolean hinge, foldable, book_mode, flag_8e60, flag_6fa, flag_644, finishing, destroyed and rejected default false. Returns Step array with effective_dp, action (Action ignored, inactive, unchanged, requested or rejected), nullable requested and cached orientation integers. No device or call access."
+    },
+    {
       "x-cli": "cargo run --locked -p xtask -- apk-translation-index <apk> [--id <hex>] [--audit-streams] [--decode-text [--layout-themes] [--display-values [--display-records [--selector-states <ids-or-none> [--selector-theme <app-or-activity:CLASS-or-hex> [--view-theme <layout:index>]]]] [--screen-dp <WIDTHxHEIGHT[xSMALLEST]> [--activity-themes] [--density-dpi <dpi>] [--sdk <level>]]] [--styled-pool <index>] [--locale <tag> [--night] [--channel-intro] [--status-privacy <dynamic-or-i32> [--privacy-flags <keys-or-none>]] [--arrays] [--format-json <file>]] [--category <form> | --count <i32> | --decimal <spelling>]]",
       "x-transport": "cli",
       "x-live": false,
@@ -10453,11 +10459,7 @@
                         }
                       },
                       "kind": {
-                        "enum": [
-                          "Image",
-                          "Video",
-                          "Audio"
-                        ]
+                        "enum": ["Image", "Video", "Audio"]
                       },
                       "mime_type": {
                         "type": "string"
@@ -10513,13 +10515,7 @@
               },
               "kind": {
                 "type": "string",
-                "enum": [
-                  "Unknown",
-                  "AddYours",
-                  "Reshare",
-                  "QuestionAnswerReshare",
-                  "GroupStatusReply"
-                ]
+                "enum": ["Unknown", "AddYours", "Reshare", "QuestionAnswerReshare", "GroupStatusReply"]
               },
               "original": {
                 "type": "object",
@@ -10876,14 +10872,7 @@
                 "maximum": 2147483647
               },
               "origin": {
-                "enum": [
-                  "Unknown",
-                  "Chat",
-                  "Status",
-                  "Channels",
-                  "MetaAi",
-                  "Ugc"
-                ]
+                "enum": ["Unknown", "Chat", "Status", "Channels", "MetaAi", "Ugc"]
               },
               "channel": {
                 "type": ["object", "null"],
@@ -11060,12 +11049,7 @@
                     "items": {
                       "oneOf": [
                         {
-                          "enum": [
-                            "Layouts",
-                            "NewsletterStatus",
-                            "CloseSharing",
-                            "UsernameStatus"
-                          ]
+                          "enum": ["Layouts", "NewsletterStatus", "CloseSharing", "UsernameStatus"]
                         },
                         {
                           "type": "object",
@@ -11275,12 +11259,7 @@
                     "description": "Local projection of Android list metadata handling at publication. True only for Close Friends or Custom List with settled property 18020 equal to one. Older events may omit it. No membership or access is implied."
                   },
                   "kind": {
-                    "enum": [
-                      "Unknown",
-                      "CloseFriends",
-                      "CustomList",
-                      "Organization"
-                    ]
+                    "enum": ["Unknown", "CloseFriends", "CustomList", "Organization"]
                   },
                   "list_name": {
                     "type": ["string", "null"]
@@ -11409,12 +11388,7 @@
             "properties": {
               "image_source": {
                 "type": "string",
-                "enum": [
-                  "user_image",
-                  "ai_generated",
-                  "ai_modified",
-                  "rasterized_text_status"
-                ],
+                "enum": ["user_image", "ai_generated", "ai_modified", "rasterized_text_status"],
                 "description": "Sender-declared image source. Omitted for absent or unknown values."
               },
               "video_source": {
@@ -11427,12 +11401,7 @@
               },
               "gif_attribution": {
                 "type": "string",
-                "enum": [
-                  "none",
-                  "giphy",
-                  "tenor",
-                  "klipy"
-                ],
+                "enum": ["none", "giphy", "tenor", "klipy"],
                 "description": "Sender-declared gif attribution. Omitted for absent or unknown values."
               },
               "video_links": {
@@ -12334,16 +12303,7 @@
           },
           "kind": {
             "type": "string",
-            "enum": [
-              "image",
-              "audio",
-              "voice_note",
-              "sticker",
-              "lottie_sticker",
-              "video",
-              "video_note",
-              "document"
-            ],
+            "enum": ["image", "audio", "voice_note", "sticker", "lottie_sticker", "video", "video_note", "document"],
             "description": "Attachment kind. Audio covers ordinary non-PTT AAC, MP4, AMR, MPEG and Ogg Opus. Voice notes are Opus PTT only. Sticker is URL-bearing WebP. LottieSticker is URL-bearing application/was and uses media-save. Videos and video notes use URL-bearing MP4. CLI text output prints the variant names Image, Audio, VoiceNote, Sticker, LottieSticker, Video, VideoNote and Document. Documents use their distinct Document Keys domain and explicit media-save output; live incoming documents remain unverified. View-once content never appears here."
           },
           "spoiler": {
@@ -12400,13 +12360,7 @@
                   },
                   "format": {
                     "type": "string",
-                    "enum": [
-                      "aac",
-                      "m4a",
-                      "amr",
-                      "mp3",
-                      "opus"
-                    ]
+                    "enum": ["aac", "m4a", "amr", "mp3", "opus"]
                   }
                 }
               },
@@ -12679,15 +12633,7 @@
             "type": "array",
             "items": {
               "type": "string",
-              "enum": [
-                "data",
-                "errors",
-                "status",
-                "error",
-                "error_code",
-                "error_message",
-                "error_type"
-              ]
+              "enum": ["data", "errors", "status", "error", "error_code", "error_message", "error_type"]
             },
             "description": "Fixed recognized structural field names only; arbitrary server keys and all values omitted"
           },
@@ -12790,12 +12736,7 @@
           },
           "login": {
             "type": "string",
-            "enum": [
-              "success",
-              "refused",
-              "uncertain",
-              "none"
-            ],
+            "enum": ["success", "refused", "uncertain", "none"],
             "description": "Authentication outcome"
           },
           "received": {
@@ -12812,12 +12753,7 @@
           },
           "ended_by": {
             "type": ["string", "null"],
-            "enum": [
-              "timeout",
-              "signal",
-              "server",
-              "error"
-            ],
+            "enum": ["timeout", "signal", "server", "error"],
             "description": "Reason the session ended"
           }
         },
@@ -12994,12 +12930,7 @@
           },
           "account_access": {
             "type": "string",
-            "enum": [
-              "unknown",
-              "restricted",
-              "client_version_retired",
-              "refused_unknown"
-            ],
+            "enum": ["unknown", "restricted", "client_version_retired", "refused_unknown"],
             "description": "Local diagnostic projection of the login checkpoint. refused + 403 is restricted: the exact 2.26.43.72 APK independently showed its 'This account can't use WhatsApp' review UI for this class. refused + 405 is client_version_retired. This grants no retry or appeal authority; refused_unknown means the saved code is absent or not one of those values."
           },
           "appeal_token_saved": {
@@ -13062,13 +12993,7 @@
         "properties": {
           "collection": {
             "type": "string",
-            "enum": [
-              "regular",
-              "regular_low",
-              "regular_high",
-              "critical_block",
-              "critical_unblock_low"
-            ],
+            "enum": ["regular", "regular_low", "regular_high", "critical_block", "critical_unblock_low"],
             "description": "Collection name (LX/0oP.A03, confirmed). This low-level builder takes the collection from its caller; supported contact/name publication selects its evidence-backed action collection."
           },
           "order": {
@@ -13112,17 +13037,7 @@
           },
           "font": {
             "type": "string",
-            "enum": [
-              "SansSerif",
-              "Serif",
-              "FacebookScriptRegular",
-              "BebasNeueRegular",
-              "SystemBold",
-              "MorningBreezeRegular",
-              "CalistogaRegular",
-              "Exo2ExtraBold",
-              "CourierPrimeBold"
-            ],
+            "enum": ["SansSerif", "Serif", "FacebookScriptRegular", "BebasNeueRegular", "SystemBold", "MorningBreezeRegular", "CalistogaRegular", "Exo2ExtraBold", "CourierPrimeBold"],
             "description": "Field 9. Values 0 through 8 map to known fonts. An unknown integer on a status broadcast or marked group status yields SansSerif. Missing font stays absent. Generic quote decoding and ordinary chats drop unknown values."
           }
         }

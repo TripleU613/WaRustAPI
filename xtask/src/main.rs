@@ -158,6 +158,8 @@ enum Cmd {
     },
     /// Inspect compressed translation metadata for a hexadecimal Android string or plural ID (requires xz).
     ApkTranslationIndex(Box<TranslationArgs>),
+    /// Preview Android call screen orientation requests from a JSON sample array.
+    ApkCallOrientation { samples: PathBuf },
     /// Index SHA-256 of every uncompressed APK file, without extracting contents.
     ApkFileIndex { apk: PathBuf },
     /// Quickly compare cached whole-APK file indexes; report changed paths and hashes.
@@ -496,6 +498,32 @@ fn workspace_root() -> PathBuf {
         .to_path_buf()
 }
 
+fn call_orientation(path: &std::path::Path) -> Result<(), String> {
+    use std::io::Read;
+    use whatsapp_api::model::call_orientation::{Orientation, Sample};
+    let mut bytes = Vec::new();
+    std::fs::File::open(path)
+        .map_err(|e| e.to_string())?
+        .take(1048577)
+        .read_to_end(&mut bytes)
+        .map_err(|e| e.to_string())?;
+    if bytes.len() > 1048576 {
+        return Err("orientation samples exceed 1 MiB".into());
+    }
+    let input: Vec<Sample> =
+        serde_json::from_slice(&bytes).map_err(|_| "invalid orientation sample array")?;
+    let mut state = Orientation::default();
+    let steps = input
+        .into_iter()
+        .map(|sample| state.apply(sample))
+        .collect::<Result<Vec<_>, _>>()?;
+    println!(
+        "{}",
+        serde_json::to_string(&steps).map_err(|e| e.to_string())?
+    );
+    Ok(())
+}
+
 fn main() -> ExitCode {
     let cli = Cli::parse();
     let root = workspace_root();
@@ -570,6 +598,7 @@ fn main() -> ExitCode {
                 },
             )
         }
+        Cmd::ApkCallOrientation { samples } => call_orientation(&samples),
         Cmd::ApkFileIndex { apk } => apk_files::export(&apk),
         Cmd::ApkFileDiff { old, new } => apk_files::compare(&old, &new),
         Cmd::ApkResearchDiff { old, new } => bundle::compare(&old, &new),

@@ -1,0 +1,88 @@
+{
+  "apk_sha256": "887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e",
+  "include_exception_tables": true,
+  "include_register_flow": true,
+  "include_method_signatures": true,
+  "targets": {
+    "orientationVoipActivityV2A0k": {
+      "class": "Lcom/whatsapp/calling/ui/VoipActivityV2;",
+      "method": "A0k",
+      "method_shorty": "V",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_orientation.rs"
+      ]
+    },
+    "orientationVoipActivityV2onConfigurationChanged": {
+      "class": "Lcom/whatsapp/calling/ui/VoipActivityV2;",
+      "method": "onConfigurationChanged",
+      "method_shorty": "VL",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_orientation.rs"
+      ]
+    },
+    "orientationVoipActivityV2A18": {
+      "class": "Lcom/whatsapp/calling/ui/VoipActivityV2;",
+      "method": "A18",
+      "method_shorty": "V",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_orientation.rs"
+      ]
+    },
+    "orientation6oeA00": {
+      "class": "LX/6oe;",
+      "method": "A00",
+      "method_shorty": "II",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_orientation.rs"
+      ]
+    },
+    "orientationEN5Init": {
+      "class": "LX/EN5;",
+      "method": "<clinit>",
+      "method_shorty": "V",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_orientation.rs"
+      ]
+    },
+    "orientation0riA00": {
+      "class": "LX/0ri;",
+      "method": "A00",
+      "method_shorty": "Z",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_orientation.rs"
+      ]
+    },
+    "orientation0riA06": {
+      "class": "LX/0ri;",
+      "method": "A06",
+      "method_shorty": "ZZ",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_orientation.rs"
+      ]
+    },
+    "orientation00cA06": {
+      "class": "LX/00c;",
+      "method": "A06",
+      "method_shorty": "Z",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_orientation.rs"
+      ]
+    },
+    "orientation16xA00": {
+      "class": "LX/16x;",
+      "method": "A00",
+      "method_shorty": "IL",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_orientation.rs"
+      ]
+    },
+    "orientationEoLA02": {
+      "class": "LX/EoL;",
+      "method": "A02",
+      "method_shorty": "Z",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_orientation.rs"
+      ]
+    }
+  }
+}

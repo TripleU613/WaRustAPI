@@ -1,0 +1,45 @@
+# APK-derived structural disassembly: LX/EoL;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A02(Z) flags=0x11 registers=4
+  # full signature: LX/EoL;->A02()Z
+  0000..0004 op=54 iget-object v2, v3, LX/EoL;->A04:LX/0ri;
+  0004..000a op=6e invoke-virtual {v2}, LX/0ri;->A00()Z
+  000a..000c op=0a move-result v0
+  000c..0010 op=39 if-nez v0, +0x1c
+  0010..0014 op=54 iget-object v0, v3, LX/EoL;->A00:Landroid/app/Application;
+  0014..001a op=71 invoke-static {v0}, LX/16x;->A00(Landroid/content/Context;)I
+  001a..001c op=0a move-result v1
+  001c..0020 op=13 const/16 v0, #0x1f4
+  0020..0024 op=34 if-lt v1, v0, +0x31
+  0024..0028 op=54 iget-object v0, v3, LX/EoL;->A03:LX/09S;
+  0028..002c op=54 iget-object v0, v0, LX/09S;->A0P:LX/00x;
+  002c..0032 op=71 invoke-static {v0}, LX/2L9;->A06(LX/00x;)Landroid/content/SharedPreferences;
+  0032..0034 op=0c move-result-object v1
+  0034..0038 op=1a const-string v0, "detect_device_foldable_bookmode"
+  0038..003e op=71 invoke-static {v1, v0}, LX/2L7;->A1X(Landroid/content/SharedPreferences;Ljava/lang/String;)Z
+  003e..0040 op=0a move-result v0
+  0040..0044 op=38 if-eqz v0, +0x21
+  0044..0048 op=54 iget-object v0, v3, LX/EoL;->A01:LX/05a;
+  0048..004e op=71 invoke-static {v0}, LX/05a;->A00(LX/05a;)LX/00E;
+  004e..0050 op=0c move-result-object v1
+  0050..0052 op=12 const/4 v0, #0x1
+  0052..0058 op=6e invoke-virtual {v2, v0}, LX/0ri;->A06(Z)Z
+  0058..005a op=0a move-result v0
+  005a..005e op=38 if-eqz v0, +0xa
+  005e..0062 op=13 const/16 v0, #0x6fa
+  0062..0068 op=6e invoke-virtual {v1, v0}, LX/00E;->A14(I)Z
+  0068..006a op=0a move-result v0
+  006a..006e op=39 if-nez v0, +0xa
+  006e..0072 op=13 const/16 v0, #0x644
+  0072..0078 op=6e invoke-virtual {v1, v0}, LX/00E;->A14(I)Z
+  0078..007a op=0a move-result v0
+  007a..007e op=38 if-eqz v0, +0x4
+  007e..0080 op=12 const/4 v0, #0x1
+  0080..0082 op=0f return v0
+  0082..0084 op=12 const/4 v0, #0x0
+  0084..0086 op=0f return v0
+  # exception table: 0 try range(s)
+.end method

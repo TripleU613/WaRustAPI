@@ -1,5 +1,7 @@
 **Animated WAS timing (2026-12-14, offline).** [Scalar keyframes](docs/protocol/sticker-packs.md#animated-time-remapping) support holds, linear segments, cubic easing and incoming control correction on backwards paths. Expressions and unsupported curves retain the host fallback.
 
+**Call screen orientation (offline).** [Activity requests](docs/protocol/call-log.md#call-screen-orientation) cover foldable layouts, size correction, configuration changes and rejected requests. Calling and handset behavior remain unverified.
+
 **Status custom-list rows (offline).** [Display and conversion counts](docs/protocol/media-display.md#status-custom-list-counts) now derive from one model string. Real contact resolution remains unknown.
 
 **Status validation keys (offline).** [Posting snapshot conversion](docs/protocol/media-display.md#status-snapshot-conversion) derives validation units from ordered model data and supplied member conversions. Live contact resolution remains unknown.

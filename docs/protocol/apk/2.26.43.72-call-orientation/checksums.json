@@ -1,0 +1,58 @@
+{
+  "inventory.json": {
+    "bytes": 2741,
+    "sha256": "362fcbfe5a062331bf8c4ee4c0eb6b616ee57b7a34d020c1a8b631aa9740a13a"
+  },
+  "manifest.json": {
+    "bytes": 1000,
+    "sha256": "af9eafff8b7060c2d4513d4adb98ec0d35c98c8b86dcf2b4ab47a31ae8fd25ef"
+  },
+  "orientation00cA06.txt": {
+    "bytes": 657,
+    "sha256": "9a8dbcb914368e6e8ddfe47d0e1365b9befa7b7bca9258d39847256c4e77e97a"
+  },
+  "orientation0riA00.txt": {
+    "bytes": 784,
+    "sha256": "7d06d84d331986520386c9b3580467d8e6d54f2c95fd2246a4c79174cca0b215"
+  },
+  "orientation0riA06.txt": {
+    "bytes": 8160,
+    "sha256": "b3263886695c86cd434b5a77fa9e9542b41f4acc3ab6a3274b73b06de46f39f6"
+  },
+  "orientation16xA00.txt": {
+    "bytes": 2419,
+    "sha256": "95687a6e0e032befe178437f4f99f72ab306d676ca710742e633ea3c209de540"
+  },
+  "orientation6oeA00.txt": {
+    "bytes": 551,
+    "sha256": "34490f38d133289a59cd5c060a625b8f5dcbbdc5580a52b0af080325bea4c2f4"
+  },
+  "orientationEN5Init.txt": {
+    "bytes": 17428,
+    "sha256": "5fd6703a24634d60a0600b32f91fbce7a6049c56fb207da429fcddc7ef11dc23"
+  },
+  "orientationEoLA02.txt": {
+    "bytes": 2182,
+    "sha256": "7a5ba8c9d1e77a2a3a39f5054323d2054b0a84320bfbdaee69953ef176c89259"
+  },
+  "orientationVoipActivityV2A0k.txt": {
+    "bytes": 2611,
+    "sha256": "38bbb57dafa565b18957c055991cfe29bd11a27dbb50b444ae5a0b814af691ee"
+  },
+  "orientationVoipActivityV2A18.txt": {
+    "bytes": 7760,
+    "sha256": "714d21013928d71b2d10b1bfa3302d3ed6a64a6b5e8fafc406d0ea7f6ba261e7"
+  },
+  "orientationVoipActivityV2onConfigurationChanged.txt": {
+    "bytes": 6825,
+    "sha256": "5914bfa63117d3f82a3b3fd1307ca827d0ace5a8e0a2fd3f0aa2c3b03d237268"
+  },
+  "targets.json": {
+    "bytes": 3826,
+    "sha256": "3a6748f265881594fc8b7db5c63b38637b3f04ac69f4e7f95fe5cb2528025231"
+  },
+  "tokens.json": {
+    "bytes": 23020,
+    "sha256": "eb23b56ce46354e68e6c09f38d69e568e8c3a7c012bc02450e15454531cb002a"
+  }
+}

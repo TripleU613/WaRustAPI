@@ -1,0 +1,17 @@
+# APK-derived structural disassembly: LX/0ri;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A00(Z) flags=0x11 registers=4
+  # full signature: LX/0ri;->A00()Z
+  0000..0004 op=54 iget-object v0, v3, LX/0ri;->A00:Landroid/content/Context;
+  0004..000a op=71 invoke-static {v0}, LX/16x;->A00(Landroid/content/Context;)I
+  000a..000c op=0a move-result v2
+  000c..0010 op=13 const/16 v1, #0x258
+  0010..0012 op=12 const/4 v0, #0x0
+  0012..0016 op=34 if-lt v2, v1, +0x3
+  0016..0018 op=12 const/4 v0, #0x1
+  0018..001a op=0f return v0
+  # exception table: 0 try range(s)
+.end method

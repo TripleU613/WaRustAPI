@@ -1,0 +1,45 @@
+# APK-derived structural disassembly: Lcom/whatsapp/calling/ui/VoipActivityV2;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A0k(V) flags=0x2 registers=4
+  # full signature: Lcom/whatsapp/calling/ui/VoipActivityV2;->A0k()V
+  0000..0006 op=6e invoke-virtual {v3}, Landroid/app/Activity;->isFinishing()Z
+  0006..0008 op=0a move-result v0
+  0008..000c op=39 if-nez v0, +0x29
+  000c..0012 op=6e invoke-virtual {v3}, Landroid/app/Activity;->isDestroyed()Z
+  0012..0014 op=0a move-result v0
+  0014..0018 op=39 if-nez v0, +0x23
+  0018..001c op=54 iget-object v1, v3, LX/0Ij;->A04:LX/08Y;
+  001c..0022 op=71 invoke-static {v1}, LX/6oe;->A1N(Ljava/lang/Object;)V
+  0022..0026 op=62 sget-object v0, LX/EN5;->A0u:LX/00f;
+  0026..002c op=71 invoke-static {v1, v0}, LX/00E;->A0F(LX/00E;LX/00f;)Z
+  002c..002e op=0a move-result v2
+  002e..0032 op=54 iget-object v0, v3, Lcom/whatsapp/calling/ui/VoipActivityV2;->A2P:LX/EoL;
+  0032..0038 op=6e invoke-virtual {v0}, LX/EoL;->A02()Z
+  0038..003a op=0a move-result v1
+  003a..003e op=54 iget-object v0, v3, Lcom/whatsapp/calling/ui/VoipActivityV2;->A1S:Ljava/lang/Integer;
+  003e..0044 op=71 invoke-static {v1}, LX/6oe;->A00(I)I
+  0044..0046 op=0a move-result v1
+  0046..004a op=38 if-eqz v2, +0xb
+  004a..004e op=38 if-eqz v0, +0x9
+  004e..0054 op=6e invoke-virtual {v0}, Ljava/lang/Number;->intValue()I
+  0054..0056 op=0a move-result v0
+  0056..005a op=33 if-ne v0, v1, +0x3
+  005a..005c op=0e return-void
+  005c..0062 op=71 invoke-static {v1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+  0062..0064 op=0c move-result-object v0
+  0064..0068 op=38 if-eqz v0, -0x5
+  0068..006c op=5b iput-object v0, v3, Lcom/whatsapp/calling/ui/VoipActivityV2;->A1S:Ljava/lang/Integer;
+  006c..0072 op=6e invoke-virtual {v3, v1}, Landroid/app/Activity;->setRequestedOrientation(I)V
+  0072..0074 op=0e return-void
+  0074..0076 op=0d move-exception v1
+  0076..0078 op=12 const/4 v0, #0x0
+  0078..007c op=5b iput-object v0, v3, Lcom/whatsapp/calling/ui/VoipActivityV2;->A1S:Ljava/lang/Integer;
+  007c..0080 op=1a const-string v0, "VoipActivityV2/applyRequestedOrientation setRequestedOrientation failed"
+  0080..0086 op=71 invoke-static {v0, v1}, Lcom/whatsapp/infra/logging/Log;->e(Ljava/lang/String;Ljava/lang/Throwable;)V
+  0086..0088 op=0e return-void
+  # exception table: 1 try range(s)
+  # catch Ljava/lang/IllegalArgumentException; code_units 0036..003a -> 003a
+.end method

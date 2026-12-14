@@ -1,0 +1,103 @@
+# APK-derived structural disassembly: Lcom/whatsapp/calling/ui/VoipActivityV2;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method onConfigurationChanged(VL) flags=0x1 registers=6
+  # full signature: Lcom/whatsapp/calling/ui/VoipActivityV2;->onConfigurationChanged(Landroid/content/res/Configuration;)V
+  0000..0006 op=6f invoke-super {v4, v5}, LX/0Ir;->onConfigurationChanged(Landroid/content/res/Configuration;)V
+  0006..000a op=54 iget-object v0, v4, Lcom/whatsapp/calling/ui/VoipActivityV2;->A1D:Landroid/content/res/Configuration;
+  000a..000c op=12 const/4 v3, #0x0
+  000c..0010 op=38 if-eqz v0, +0xb
+  0010..0016 op=6e invoke-virtual {v0, v5}, Landroid/content/res/Configuration;->diff(Landroid/content/res/Configuration;)I
+  0016..0018 op=0a move-result v0
+  0018..001c op=d5 and-int/lit16 v0, v0, #0xd00
+  001c..001e op=12 const/4 v2, #0x0
+  001e..0022 op=38 if-eqz v0, +0x3
+  0022..0024 op=12 const/4 v2, #0x1
+  0024..0028 op=22 new-instance v0, Landroid/content/res/Configuration;
+  0028..002e op=70 invoke-direct {v0, v5}, Landroid/content/res/Configuration;-><init>(Landroid/content/res/Configuration;)V
+  002e..0032 op=5b iput-object v0, v4, Lcom/whatsapp/calling/ui/VoipActivityV2;->A1D:Landroid/content/res/Configuration;
+  0032..0036 op=54 iget-object v1, v4, LX/0Ij;->A04:LX/08Y;
+  0036..003a op=62 sget-object v0, LX/1vA;->A01:Ljava/util/List;
+  003a..0040 op=71 invoke-static {v1, v3}, LX/00l;->A09(Ljava/lang/Object;I)V
+  0040..0044 op=62 sget-object v0, LX/EN5;->A0u:LX/00f;
+  0044..004a op=71 invoke-static {v1, v0}, LX/00E;->A0F(LX/00E;LX/00f;)Z
+  004a..004c op=0a move-result v0
+  004c..0050 op=38 if-eqz v0, +0xf
+  0050..0054 op=38 if-eqz v2, +0xd
+  0054..0058 op=54 iget-object v0, v4, Lcom/whatsapp/calling/ui/VoipActivityV2;->A2d:LX/0ri;
+  0058..005e op=6e invoke-virtual {v0, v3}, LX/0ri;->A06(Z)Z
+  005e..0060 op=0a move-result v0
+  0060..0064 op=38 if-eqz v0, +0x5
+  0064..006a op=70 invoke-direct {v4}, Lcom/whatsapp/calling/ui/VoipActivityV2;->A0k()V
+  006a..006e op=54 iget-object v3, v4, Lcom/whatsapp/calling/ui/VoipActivityV2;->A0I:LX/DmR;
+  006e..0072 op=38 if-eqz v3, +0x28
+  0072..0076 op=54 iget-object v0, v3, LX/DmR;->A0p:LX/00x;
+  0076..007c op=72 invoke-interface {v0}, LX/00x;->get()Ljava/lang/Object;
+  007c..007e op=0c move-result-object v1
+  007e..0082 op=1f check-cast v1, LX/EoL;
+  0082..0088 op=6e invoke-virtual {v1}, LX/EoL;->A02()Z
+  0088..008a op=0a move-result v0
+  008a..008e op=39 if-nez v0, +0x8
+  008e..0094 op=6e invoke-virtual {v1}, LX/EoL;->A03()Z
+  0094..0096 op=0a move-result v0
+  0096..009a op=38 if-eqz v0, +0x14
+  009a..009e op=52 iget v1, v5, Landroid/content/res/Configuration;->orientation:I
+  009e..00a0 op=12 const/4 v0, #0x2
+  00a0..00a6 op=71 invoke-static {v1, v0}, LX/2L9;->A1O(II)Z
+  00a6..00a8 op=0a move-result v2
+  00a8..00ac op=54 iget-object v1, v3, LX/DmR;->A1E:LX/2PY;
+  00ac..00b2 op=71 invoke-static {v1}, LX/DBg;->A1M(LX/07e;)Z
+  00b2..00b4 op=0a move-result v0
+  00b4..00b8 op=32 if-eq v0, v2, +0x5
+  00b8..00be op=71 invoke-static {v1, v2}, LX/2L8;->A1X(LX/07e;Z)V
+  00be..00c2 op=54 iget-object v1, v4, LX/0Ij;->A0B:LX/0Js;
+  00c2..00c4 op=12 const/4 v0, #0x7
+  00c4..00ca op=71 invoke-static {v4, v0}, LX/FeY;->A00(Ljava/lang/Object;I)LX/FeY;
+  00ca..00cc op=0c move-result-object v0
+  00cc..00d2 op=6e invoke-virtual {v1, v0}, LX/0Js;->CbP(Ljava/lang/Runnable;)V
+  00d2..00d6 op=52 iget v0, v5, Landroid/content/res/Configuration;->uiMode:I
+  00d6..00da op=dd and-int/lit8 v1, v0, #0x30
+  00da..00de op=52 iget v0, v4, Lcom/whatsapp/calling/ui/VoipActivityV2;->A18:I
+  00de..00e2 op=32 if-eq v1, v0, +0x10
+  00e2..00e6 op=59 iput v1, v4, Lcom/whatsapp/calling/ui/VoipActivityV2;->A18:I
+  00e6..00ec op=71 invoke-static {v4}, Lcom/whatsapp/calling/ui/VoipActivityV2;->A0Z(Lcom/whatsapp/calling/ui/VoipActivityV2;)Lcom/whatsapp/calling/infra/voipcalling/CallInfo;
+  00ec..00ee op=0c move-result-object v0
+  00ee..00f2 op=38 if-eqz v0, +0x33
+  00f2..00f6 op=54 iget-object v1, v0, Lcom/whatsapp/calling/infra/voipcalling/CallInfo;->callState:Lcom/whatsapp/calling/infra/voipcalling/CallState;
+  00f6..00fa op=62 sget-object v0, Lcom/whatsapp/calling/infra/voipcalling/CallState;->NONE:Lcom/whatsapp/calling/infra/voipcalling/CallState;
+  00fa..00fe op=32 if-eq v1, v0, +0x2d
+  00fe..0102 op=52 iget v1, v5, Landroid/content/res/Configuration;->orientation:I
+  0102..0106 op=52 iget v0, v4, Lcom/whatsapp/calling/ui/VoipActivityV2;->A17:I
+  0106..010a op=32 if-eq v1, v0, +0x26
+  010a..010e op=59 iput v1, v4, Lcom/whatsapp/calling/ui/VoipActivityV2;->A17:I
+  010e..0114 op=6e invoke-virtual {v4}, LX/0IW;->getSupportFragmentManager()LX/0Jb;
+  0114..0116 op=0c move-result-object v1
+  0116..011a op=1a const-string v0, "permission_request"
+  011a..0120 op=6e invoke-virtual {v1, v0}, LX/0Jb;->A0R(Ljava/lang/String;)Landroidx/fragment/app/Fragment;
+  0120..0122 op=0c move-result-object v0
+  0122..0126 op=38 if-eqz v0, +0x18
+  0126..012c op=71 invoke-static {v4}, Lcom/whatsapp/calling/ui/VoipActivityV2;->A0Z(Lcom/whatsapp/calling/ui/VoipActivityV2;)Lcom/whatsapp/calling/infra/voipcalling/CallInfo;
+  012c..012e op=0c move-result-object v1
+  012e..0132 op=38 if-eqz v1, +0x12
+  0132..0138 op=6e invoke-virtual {v1}, Lcom/whatsapp/calling/infra/voipcalling/CallInfo;->getPeerJid()Lcom/whatsapp/infra/core/jid/UserJid;
+  0138..013a op=0c move-result-object v0
+  013a..013e op=38 if-eqz v0, +0xc
+  013e..0144 op=71 invoke-static {v1}, LX/DBd;->A0i(Lcom/whatsapp/calling/infra/voipcalling/CallInfo;)Lcom/whatsapp/infra/core/jid/UserJid;
+  0144..0146 op=0c move-result-object v2
+  0146..014a op=55 iget-boolean v1, v1, Lcom/whatsapp/calling/infra/voipcalling/CallInfo;->isVideoEnabled:Z
+  014a..014c op=12 const/4 v0, #0xff (-1)
+  014c..0152 op=71 invoke-static {v4, v2, v0, v1}, Lcom/whatsapp/calling/ui/VoipActivityV2;->A2R(Lcom/whatsapp/calling/ui/VoipActivityV2;Lcom/whatsapp/infra/core/jid/UserJid;IZ)Z
+  0152..0154 op=0e return-void
+  0154..0158 op=54 iget-object v0, v4, Lcom/whatsapp/calling/ui/VoipActivityV2;->A09:Landroid/view/ViewGroup;
+  0158..015c op=38 if-eqz v0, -0x2d
+  015c..0162 op=6e invoke-virtual {v0}, Landroid/view/View;->getVisibility()I
+  0162..0164 op=0a move-result v0
+  0164..0168 op=39 if-nez v0, -0x33
+  0168..016e op=1b const-string/jumbo v0, "voip/VoipActivityV2/onConfigurationChanged finishing terminal call screen on theme change"
+  016e..0174 op=71 invoke-static {v0}, Lcom/whatsapp/infra/logging/Log;->i(Ljava/lang/String;)V
+  0174..017a op=6e invoke-virtual {v4}, Lcom/whatsapp/calling/ui/VoipActivityV2;->finish()V
+  017a..017c op=28 goto -0x3e
+  # exception table: 0 try range(s)
+.end method

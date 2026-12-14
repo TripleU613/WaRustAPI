@@ -1,0 +1,43 @@
+# APK-derived structural disassembly: LX/16x;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A00(IL) flags=0x19 registers=8
+  # full signature: LX/16x;->A00(Landroid/content/Context;)I
+  0000..0006 op=71 invoke-static {v7}, LX/0rj;->A00(Landroid/content/Context;)Landroid/content/Context;
+  0006..0008 op=0c move-result-object v2
+  0008..000e op=6e invoke-virtual {v2}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
+  000e..0010 op=0c move-result-object v0
+  0010..0016 op=6e invoke-virtual {v0}, Landroid/content/res/Resources;->getConfiguration()Landroid/content/res/Configuration;
+  0016..0018 op=0c move-result-object v0
+  0018..001c op=52 iget v7, v0, Landroid/content/res/Configuration;->smallestScreenWidthDp:I
+  001c..0022 op=71 invoke-static {v2}, LX/16x;->A01(Landroid/content/Context;)Landroid/graphics/Point;
+  0022..0024 op=0c move-result-object v0
+  0024..0028 op=38 if-eqz v0, +0x2b
+  0028..002c op=52 iget v1, v0, Landroid/graphics/Point;->x:I
+  002c..0030 op=52 iget v0, v0, Landroid/graphics/Point;->y:I
+  0030..0036 op=71 invoke-static {v1, v0}, Ljava/lang/Math;->min(II)I
+  0036..0038 op=0a move-result v0
+  0038..003a op=82 int-to-float v6, v0
+  003a..0040 op=6e invoke-virtual {v2}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
+  0040..0042 op=0c move-result-object v0
+  0042..0048 op=6e invoke-virtual {v0}, Landroid/content/res/Resources;->getDisplayMetrics()Landroid/util/DisplayMetrics;
+  0048..004a op=0c move-result-object v0
+  004a..004e op=52 iget v0, v0, Landroid/util/DisplayMetrics;->density:F
+  004e..0050 op=c9 ?? v6, v0
+  0050..0052 op=82 int-to-float v0, v7
+  0052..0056 op=a7 sub-float v0, v6, v0
+  0056..005c op=71 invoke-static {v0}, Ljava/lang/Math;->abs(F)F
+  005c..005e op=0a move-result v0
+  005e..0060 op=89 float-to-double v4, v0
+  0060..0062 op=83 int-to-double v2, v7
+  0062..006c op=18 const-wide v0, #0x3fc3333333333333 (4594572339843380019)
+  006c..006e op=cd mul-double/2addr v2, v0
+  006e..0072 op=2f cmpl-double v0, v4, v2
+  0072..0076 op=3c if-gtz v0, +0x4
+  0076..0078 op=87 float-to-int v0, v6
+  0078..007a op=0f return v0
+  007a..007c op=0f return v7
+  # exception table: 0 try range(s)
+.end method
