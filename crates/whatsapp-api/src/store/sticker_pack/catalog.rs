@@ -187,6 +187,124 @@ impl PackInstallation<'_> {
     }
 }
 
+/// A drag session over the installed packs. The original ordering inputs
+/// protect against concurrent reordering, removal or reclassification.
+pub struct PackOrder {
+    original: OrderInputs,
+    ids: Vec<String>,
+    dirty: bool,
+}
+
+impl std::fmt::Debug for PackOrder {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.debug_struct("PackOrder")
+            .field("count", &self.ids.len())
+            .field("dirty", &self.dirty)
+            .finish_non_exhaustive()
+    }
+}
+
+/// Transaction outcome for an Android My Stickers reorder.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum PackOrderSave {
+    /// No valid drag has occurred.
+    Unchanged,
+    /// The catalog changed since the drag session started.
+    Stale,
+    /// Replacement is staged in the caller's write transaction.
+    Staged,
+}
+
+// None represents a reserved position for an uninstalled pack. Unseen
+// markers are independent and must survive edits made during a drag.
+type OrderInputs = BTreeMap<String, (i32, Option<bool>)>;
+fn order_inputs(
+    items: &Catalog,
+    mut read: impl FnMut(&str) -> Result<Option<InstalledPack>>,
+) -> Result<OrderInputs> {
+    let mut result = BTreeMap::new();
+    for (id, item) in items {
+        let avatar = if item.installed {
+            let pack = read(id)?.filter(|p| p.id == *id).ok_or_else(|| {
+                crate::Error::invalid("sticker_pack", "inconsistent catalog entry")
+            })?;
+            Some(pack.details.avatar.unwrap_or(false))
+        } else {
+            None
+        };
+        result.insert(id.clone(), (item.order, avatar));
+    }
+    Ok(result)
+}
+
+impl PackOrder {
+    /// Load the display order. Android 2.26.43.72 Ak5.compare puts avatars
+    /// first, then sorts by decreasing ABK.A00 within each group.
+    pub fn read(tx: &ReadTx<'_>) -> Result<Self> {
+        let items: Catalog = tx
+            .get_json(Table::Checkpoints, CATALOG, 1)?
+            .unwrap_or_default();
+        let original = order_inputs(&items, |id| InstalledPack::read(tx, id))?;
+        let mut visible: Vec<_> = original
+            .iter()
+            .filter_map(|(id, (position, avatar))| avatar.map(|a| (id, a, *position)))
+            .collect();
+        visible.sort_by_key(|(_, a, n)| std::cmp::Reverse((*a, *n)));
+        let ids = visible.into_iter().map(|(id, _, _)| id.clone()).collect();
+        Ok(Self {
+            original,
+            ids,
+            dirty: false,
+        })
+    }
+    /// Current visible IDs, including any pending drag operations.
+    pub fn ids(&self) -> &[String] {
+        &self.ids
+    }
+    /// 91L.A09 validates both adapter positions before any adjacent swaps.
+    /// A valid same-position drop still sets the fragment's dirty flag.
+    pub fn drag(&mut self, from: i32, to: i32) -> bool {
+        let (Ok(from), Ok(to)) = (usize::try_from(from), usize::try_from(to)) else {
+            return false;
+        };
+        if from >= self.ids.len() || to >= self.ids.len() {
+            return false;
+        }
+        if from < to {
+            self.ids[from..=to].rotate_left(1);
+        } else if from > to {
+            self.ids[to..=from].rotate_right(1);
+        }
+        self.dirty = true;
+        true
+    }
+    /// StickerStoreMyTabFragment.A26 assigns size minus index. Ajp.run case
+    /// 23 replaces all order rows, dropping hidden reservations. Reread after
+    /// commit to apply avatar priority. Propagate errors to abort the write.
+    pub fn save(&self, tx: &mut WriteTx<'_>) -> Result<PackOrderSave> {
+        if !self.dirty {
+            return Ok(PackOrderSave::Unchanged);
+        }
+        let mut items = load(tx)?;
+        let current = order_inputs(&items, |id| {
+            tx.get_json(Table::Checkpoints, &key(tx.store, id)?, 1)
+        })?;
+        if current != self.original {
+            return Ok(PackOrderSave::Stale);
+        }
+        items.retain(|_, e| e.installed);
+        for (index, id) in self.ids.iter().enumerate() {
+            let entry = items
+                .get_mut(id)
+                .ok_or_else(|| crate::Error::invalid("sticker_pack", "missing order entry"))?;
+            entry.order = i32::try_from(self.ids.len() - index)
+                .map_err(|_| crate::Error::invalid("sticker_pack", "too many pack positions"))?;
+        }
+        save(tx, &items)?;
+        Ok(PackOrderSave::Staged)
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -313,5 +431,98 @@ mod tests {
         assert_eq!(d.resolved_type(true), "user_created");
         d.pack_type = Some(String::new());
         assert_eq!(d.resolved_type(false), "");
+    }
+    #[test]
+    fn drag_validates_positions_and_preserves_relative_order() {
+        let mut order = PackOrder {
+            original: Default::default(),
+            ids: ["secret", "b", "c", "d"].map(String::from).to_vec(),
+            dirty: false,
+        };
+        for (from, to) in [(-1, 0), (0, -1), (0, 4), (4, 1)] {
+            assert!(!order.drag(from, to));
+        }
+        assert!(!order.dirty);
+        assert!(order.drag(2, 2));
+        assert!(order.dirty);
+        assert!(order.drag(0, 3));
+        assert_eq!(order.ids(), ["b", "c", "d", "secret"]);
+        assert!(order.drag(3, 1));
+        assert_eq!(order.ids(), ["b", "secret", "c", "d"]);
+        assert!(!format!("{order:?}").contains("secret"));
+    }
+
+    #[test]
+    fn reorder_replaces_hidden_positions_and_keeps_new_unseen_values() {
+        let dir = tempfile::tempdir().unwrap();
+        let path = dir.path().join("order.redb");
+        let open = |create| {
+            ProtocolStore::open(OpenOptions {
+                path: path.clone(),
+                account_id: AccountId::new("fixture").unwrap(),
+                key_source: Arc::new(StaticKeySource::new(MasterKey::from_bytes([44; 32]))),
+                create,
+            })
+            .unwrap()
+        };
+        let store = open(true);
+        let avatar = plan("a", "avatar").with_details(PackDetails {
+            avatar: Some(true),
+            ..Default::default()
+        });
+        let hidden = plan("hidden", "hidden");
+        let b = plan("b", "B");
+        let c = plan("c", "C");
+        store
+            .write(|tx| {
+                for p in [&avatar, &hidden, &b, &c] {
+                    assert!(p.save(tx, None)?);
+                }
+                hidden.pack().remove(tx, true)?;
+                Ok(())
+            })
+            .unwrap();
+        let mut order = store.read(PackOrder::read).unwrap();
+        let mut stale = store.read(PackOrder::read).unwrap();
+        assert_eq!(order.ids(), ["a", "c", "b"]);
+        assert_eq!(
+            store.write(|tx| order.save(tx)).unwrap(),
+            PackOrderSave::Unchanged
+        );
+        assert!(order.drag(2, 1));
+        assert!(stale.drag(0, 2));
+        let rollback: Result<()> = store.write(|tx| {
+            assert_eq!(order.save(tx)?, PackOrderSave::Staged);
+            Err(Error::invalid("pack", "rollback"))
+        });
+        assert!(rollback.is_err());
+        assert_eq!(store.read(PackOrder::read).unwrap().ids(), ["a", "c", "b"]);
+        store
+            .write(|tx| {
+                assert!(b.pack().set_unseen(tx, true)?);
+                assert_eq!(order.save(tx)?, PackOrderSave::Staged);
+                assert_eq!(stale.save(tx)?, PackOrderSave::Stale);
+                Ok(())
+            })
+            .unwrap();
+        drop(store);
+        let store = open(false);
+        assert_eq!(store.read(PackOrder::read).unwrap().ids(), ["a", "b", "c"]);
+        assert_eq!(
+            store.read(InstalledPack::catalog).unwrap(),
+            [("c".into(), false), ("b".into(), true), ("a".into(), false)]
+        );
+        assert!(store.write(|tx| hidden.save(tx, None)).unwrap());
+        assert_eq!(
+            store.read(PackOrder::read).unwrap().ids(),
+            ["a", "hidden", "b", "c"]
+        );
+        assert_eq!(
+            store
+                .read(|tx| b.pack().sticker_bytes(tx, 0))
+                .unwrap()
+                .as_deref(),
+            Some(b"shared".as_slice())
+        );
     }
 }

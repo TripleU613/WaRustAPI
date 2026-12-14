@@ -1,0 +1,50 @@
+# APK-derived structural disassembly: LX/91L;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A09(ZLLL) flags=0x1 registers=13
+  # full signature: LX/91L;->A09(LX/1ZT;LX/1ZT;Landroidx/recyclerview/widget/RecyclerView;)Z
+  0000..0002 op=12 const/4 v8, #0x1
+  0002..0008 op=71 invoke-static {v10, v8, v11}, LX/1Xl;->A1P(Ljava/lang/Object;ILjava/lang/Object;)V
+  0008..000c op=54 iget-object v7, v9, LX/91L;->A00:Lcom/whatsapp/stickers/ui/store/StickerStoreMyTabFragment;
+  000c..0010 op=54 iget-object v6, v7, Lcom/whatsapp/stickers/ui/store/StickerStoreTabFragment;->A05:Ljava/util/List;
+  0010..0012 op=12 const/4 v1, #0x0
+  0012..0016 op=38 if-eqz v6, +0x40
+  0016..001c op=6e invoke-virtual {v10}, LX/1ZT;->A0D()I
+  001c..001e op=0a move-result v5
+  001e..0024 op=6e invoke-virtual {v11}, LX/1ZT;->A0D()I
+  0024..0026 op=0a move-result v4
+  0026..002c op=72 invoke-interface {v6}, Ljava/util/List;->size()I
+  002c..002e op=0a move-result v0
+  002e..0032 op=35 if-ge v4, v0, +0x32
+  0032..0036 op=3a if-ltz v4, +0x30
+  0036..003c op=72 invoke-interface {v6}, Ljava/util/List;->size()I
+  003c..003e op=0a move-result v0
+  003e..0042 op=35 if-ge v5, v0, +0x2a
+  0042..0046 op=3a if-ltz v5, +0x28
+  0046..004a op=35 if-ge v5, v4, +0xc
+  004a..004c op=01 move v1, v5
+  004c..0050 op=35 if-ge v1, v4, +0xe
+  0050..0054 op=d8 add-int/lit8 v0, v1, #0x1
+  0054..005a op=71 invoke-static {v6, v1, v0}, Ljava/util/Collections;->swap(Ljava/util/List;II)V
+  005a..005c op=01 move v1, v0
+  005c..005e op=28 goto -0x8
+  005e..0062 op=d8 add-int/lit8 v3, v4, #0x1
+  0062..0064 op=01 move v2, v5
+  0064..0068 op=37 if-le v3, v5, +0xd
+  0068..006a op=12 const/4 v1, #0x1
+  006a..006e op=5c iput-boolean v8, v7, Lcom/whatsapp/stickers/ui/store/StickerStoreMyTabFragment;->A03:Z
+  006e..0072 op=54 iget-object v0, v7, Lcom/whatsapp/stickers/ui/store/StickerStoreTabFragment;->A03:LX/92D;
+  0072..0076 op=38 if-eqz v0, +0x10
+  0076..007c op=6e invoke-virtual {v0, v5, v4}, LX/1RA;->A0a(II)V
+  007c..007e op=0f return v1
+  007e..0082 op=d8 add-int/lit8 v1, v2, #0xff (-1)
+  0082..0088 op=71 invoke-static {v6, v2, v1}, Ljava/util/Collections;->swap(Ljava/util/List;II)V
+  0088..008a op=01 move v0, v2
+  008a..008c op=01 move v2, v1
+  008c..0090 op=33 if-ne v0, v3, -0x7
+  0090..0092 op=28 goto -0x14
+  0092..0094 op=0f return v1
+  # exception table: 0 try range(s)
+.end method

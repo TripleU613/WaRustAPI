@@ -1,3 +1,5 @@
+**Sticker pack reordering (2026-12-13, offline).** [Display order and drag persistence](docs/protocol/sticker-packs.md#reordering-installed-packs) cover avatar priority, position changes, stale edits and unseen markers. Device gestures remain unverified.
+
 **Installed pack catalog (2026-12-13, offline).** [Details, order and removal](docs/protocol/sticker-packs.md#installed-pack-catalog-and-removal) preserve archive labels and support transactional deletion with optional order retention. Earlier snapshots join the catalog on their next save.
 
 **Archive installation (2026-12-13, offline).** [Manifest to encrypted pack](docs/protocol/sticker-packs.md#archive-installation) derives rows directly from validated archive slots. Native decoder behavior remains unverified.

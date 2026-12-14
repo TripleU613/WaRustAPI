@@ -1,0 +1,27 @@
+# APK-derived structural disassembly: LX/Ak5;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method compare(ILL) flags=0x1041 registers=6
+  # full signature: LX/Ak5;->compare(Ljava/lang/Object;Ljava/lang/Object;)I
+  0000..0004 op=1f check-cast v4, LX/ABK;
+  0004..0008 op=1f check-cast v5, LX/ABK;
+  0008..000c op=38 if-eqz v4, +0x16
+  000c..0010 op=38 if-eqz v5, +0x14
+  0010..0014 op=55 iget-boolean v2, v4, LX/ABK;->A0T:Z
+  0014..0018 op=55 iget-boolean v0, v5, LX/ABK;->A0T:Z
+  0018..001a op=b7 xor-int/2addr v0, v2
+  001a..001e op=38 if-eqz v0, +0x7
+  001e..0020 op=12 const/4 v1, #0x1
+  0020..0024 op=38 if-eqz v2, +0x3
+  0024..0026 op=12 const/4 v1, #0xff (-1)
+  0026..0028 op=0f return v1
+  0028..002c op=52 iget v1, v5, LX/ABK;->A00:I
+  002c..0030 op=52 iget v0, v4, LX/ABK;->A00:I
+  0030..0032 op=b1 sub-int/2addr v1, v0
+  0032..0034 op=0f return v1
+  0034..0036 op=12 const/4 v1, #0x0
+  0036..0038 op=0f return v1
+  # exception table: 0 try range(s)
+.end method

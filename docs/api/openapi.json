@@ -2002,6 +2002,48 @@
       "description": "Remove the exact snapshot and files, optionally retaining order."
     },
     {
+      "symbol": "whatsapp_api::store::sticker_pack::PackOrder",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Local drag session over installed packs."
+    },
+    {
+      "symbol": "whatsapp_api::store::sticker_pack::PackOrderSave",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Unchanged, stale or staged order write."
+    },
+    {
+      "symbol": "whatsapp_api::store::sticker_pack::PackOrder::read",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Read avatar-first descending display order."
+    },
+    {
+      "symbol": "whatsapp_api::store::sticker_pack::PackOrder::ids",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Inspect current visible IDs."
+    },
+    {
+      "symbol": "whatsapp_api::store::sticker_pack::PackOrder::drag",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Shift a pack between two valid positions."
+    },
+    {
+      "symbol": "whatsapp_api::store::sticker_pack::PackOrder::save",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Replace all order rows while preserving unseen flags and rejecting stale ordering inputs."
+    },
+    {
       "symbol": "whatsapp_api::store::sticker_pack::InstalledSticker",
       "x-cli": null,
       "x-transport": ["library"],

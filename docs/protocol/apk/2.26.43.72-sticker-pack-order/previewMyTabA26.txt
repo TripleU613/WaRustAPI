@@ -1,0 +1,32 @@
+# APK-derived structural disassembly: Lcom/whatsapp/stickers/ui/store/StickerStoreMyTabFragment;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A26(V) flags=0x1 registers=6
+  # full signature: Lcom/whatsapp/stickers/ui/store/StickerStoreMyTabFragment;->A26()V
+  0000..0002 op=12 const/4 v0, #0x1
+  0002..0006 op=5c iput-boolean v0, v5, Landroidx/fragment/app/Fragment;->A0X:Z
+  0006..000a op=54 iget-object v4, v5, Lcom/whatsapp/stickers/ui/store/StickerStoreTabFragment;->A05:Ljava/util/List;
+  000a..000e op=38 if-eqz v4, +0x25
+  000e..0012 op=55 iget-boolean v0, v5, Lcom/whatsapp/stickers/ui/store/StickerStoreMyTabFragment;->A03:Z
+  0012..0016 op=38 if-eqz v0, +0x21
+  0016..001c op=72 invoke-interface {v4}, Ljava/util/List;->size()I
+  001c..001e op=0a move-result v3
+  001e..0020 op=12 const/4 v2, #0x0
+  0020..0024 op=35 if-ge v2, v3, +0xd
+  0024..002a op=71 invoke-static {v4, v2}, LX/8t1;->A0q(Ljava/util/List;I)LX/ABK;
+  002a..002c op=0c move-result-object v1
+  002c..0030 op=91 sub-int v0, v3, v2
+  0030..0034 op=59 iput v0, v1, LX/ABK;->A00:I
+  0034..0038 op=d8 add-int/lit8 v2, v2, #0x1
+  0038..003a op=28 goto -0xc
+  003a..003e op=54 iget-object v0, v5, Lcom/whatsapp/stickers/ui/store/StickerStoreTabFragment;->A0D:LX/05a;
+  003e..0044 op=71 invoke-static {v0}, LX/8t3;->A12(LX/05a;)LX/0gb;
+  0044..0046 op=0c move-result-object v2
+  0046..004a op=54 iget-object v1, v2, LX/0gb;->A0U:LX/08Z;
+  004a..004e op=13 const/16 v0, #0x17
+  004e..0054 op=71 invoke-static {v1, v2, v4, v0}, LX/Ajp;->A00(LX/08Z;Ljava/lang/Object;Ljava/lang/Object;I)V
+  0054..0056 op=0e return-void
+  # exception table: 0 try range(s)
+.end method

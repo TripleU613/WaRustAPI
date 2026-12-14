@@ -660,3 +660,29 @@ errors to abort the enclosing write transaction.
 
 **Unknown.** Native fallback labels, migration of order from Android SQLite,
 device filesystem cleanup and automatic unseen notifications remain unverified.
+
+### Reordering installed packs
+
+**Confirmed in Android 2.26.43.72.** [Ak5.compare](apk/2.26.43.72-sticker-pack-order/previewAk5compare.txt)
+puts an avatar pack before a non-avatar pack and otherwise subtracts the
+first ABK.A00 from the second. [91L.A09](apk/2.26.43.72-sticker-pack-order/preview91LA09.txt)
+rejects negative and out-of-range positions. Adjacent swaps shift intervening
+rows without changing their relative order. Both valid directions, including
+equal positions, reach the A03 dirty flag and adapter notification.
+
+[StickerStoreMyTabFragment.A26](apk/2.26.43.72-sticker-pack-order/previewMyTabA26.txt)
+requires a list and the dirty flag. It assigns list size minus zero-based index
+to ABK.A00 and dispatches case 23. [Ajp.run](apk/2.26.43.72-sticker-pack-order/previewAjprun.txt)
+at 0c02..0c76 clears the order table, writes each ID and assigned position
+and marks the transaction successful. Omitted order rows disappear.
+
+**Inferred mapping.** PackOrder.read projects the encrypted catalog into
+display order. InstalledPack.catalog retains its ascending storage order.
+Unknown avatar flags are treated as false. Drag changes only the local list.
+Save replaces positions in one write transaction and drops hidden reservations.
+It rejects changed membership, order or avatar grouping while preserving current
+unseen markers. Propagate transaction errors and reread after commit to apply
+avatar priority. The caller can distinguish unchanged, stale and staged writes.
+
+**Unknown.** Device gesture handling, refresh notifications and the ordering
+of equal positions from imported Android databases remain unverified.
