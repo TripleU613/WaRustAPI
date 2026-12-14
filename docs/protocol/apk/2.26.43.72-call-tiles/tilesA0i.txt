@@ -1,0 +1,65 @@
+# APK-derived structural disassembly: LX/DvR;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A0i(LL) flags=0x1041 registers=13
+  # full signature: LX/DvR;->A0i([Ljava/lang/Object;)Ljava/lang/Object;
+  0000..0004 op=1f check-cast v12, [[Lcom/whatsapp/calling/infra/ParticipantInfo;
+  0004..0006 op=12 const/4 v0, #0x0
+  0006..000a op=46 aget-object v5, v12, v0
+  000a..000c op=21 array-length v4, v5
+  000c..000e op=12 const/4 v3, #0x0
+  000e..0010 op=12 const/4 v10, #0x0
+  0010..0014 op=35 if-ge v3, v4, +0x5e
+  0014..0018 op=46 aget-object v9, v5, v3
+  0018..001c op=54 iget-object v0, v11, LX/0GW;->A02:LX/1sk;
+  001c..0022 op=72 invoke-interface {v0}, LX/1sk;->isCancelled()Z
+  0022..0024 op=0a move-result v0
+  0024..0028 op=39 if-nez v0, +0x54
+  0028..002c op=54 iget-object v8, v11, LX/DvR;->A00:LX/DmR;
+  002c..0030 op=54 iget-object v7, v8, LX/DmR;->A10:LX/ETD;
+  0030..0034 op=54 iget-object v1, v9, Lcom/whatsapp/calling/infra/ParticipantInfo;->jid:Lcom/whatsapp/infra/core/jid/UserJid;
+  0034..0036 op=12 const/4 v0, #0x0
+  0036..003c op=71 invoke-static {v1, v0}, LX/00l;->A09(Ljava/lang/Object;I)V
+  003c..0040 op=54 iget-object v6, v7, LX/ETD;->A02:LX/00p;
+  0040..0046 op=71 invoke-static {v6}, LX/2L7;->A1J(LX/00p;)Ljava/lang/Object;
+  0046..0048 op=0c move-result-object v0
+  0048..004c op=1f check-cast v0, Ljava/util/Set;
+  004c..0052 op=72 invoke-interface {v0, v1}, Ljava/util/Set;->contains(Ljava/lang/Object;)Z
+  0052..0054 op=0a move-result v0
+  0054..0058 op=38 if-eqz v0, +0x2a
+  0058..005c op=54 iget-object v0, v8, LX/DmR;->A0v:LX/DvL;
+  005c..0062 op=6e invoke-virtual {v0, v9}, LX/DvL;->A0L(Lcom/whatsapp/calling/infra/ParticipantInfo;)Landroid/graphics/Bitmap;
+  0062..0064 op=0c move-result-object v2
+  0064..006a op=71 invoke-static {v2, v8}, LX/DmR;->A06(Landroid/graphics/Bitmap;LX/DmR;)V
+  006a..006e op=54 iget-object v1, v9, Lcom/whatsapp/calling/infra/ParticipantInfo;->jid:Lcom/whatsapp/infra/core/jid/UserJid;
+  006e..0070 op=12 const/4 v0, #0x0
+  0070..0076 op=71 invoke-static {v1, v0}, LX/00l;->A09(Ljava/lang/Object;I)V
+  0076..007c op=71 invoke-static {v6}, LX/2L7;->A1J(LX/00p;)Ljava/lang/Object;
+  007c..007e op=0c move-result-object v0
+  007e..0082 op=1f check-cast v0, Ljava/util/Set;
+  0082..0088 op=72 invoke-interface {v0, v1}, Ljava/util/Set;->contains(Ljava/lang/Object;)Z
+  0088..008a op=0a move-result v0
+  008a..008e op=38 if-eqz v0, +0x1c
+  008e..0092 op=38 if-eqz v2, +0x10
+  0092..0096 op=54 iget-object v0, v7, LX/ETD;->A00:Ljava/util/Map;
+  0096..009c op=72 invoke-interface {v0, v1, v2}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+  009c..00a0 op=54 iget-object v0, v7, LX/ETD;->A01:Ljava/util/Set;
+  00a0..00a6 op=72 invoke-interface {v0, v1}, Ljava/util/Set;->remove(Ljava/lang/Object;)Z
+  00a6..00a8 op=12 const/4 v10, #0x1
+  00a8..00ac op=d8 add-int/lit8 v3, v3, #0x1
+  00ac..00ae op=28 goto -0x4e
+  00ae..00b2 op=54 iget-object v0, v7, LX/ETD;->A01:Ljava/util/Set;
+  00b2..00b8 op=72 invoke-interface {v0, v1}, Ljava/util/Set;->add(Ljava/lang/Object;)Z
+  00b8..00bc op=54 iget-object v0, v7, LX/ETD;->A00:Ljava/util/Map;
+  00bc..00c2 op=72 invoke-interface {v0, v1}, Ljava/util/Map;->remove(Ljava/lang/Object;)Ljava/lang/Object;
+  00c2..00c4 op=01 move v0, v10
+  00c4..00c6 op=12 const/4 v10, #0x0
+  00c6..00ca op=38 if-eqz v0, -0xf
+  00ca..00cc op=28 goto -0x12
+  00cc..00d2 op=71 invoke-static {v10}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
+  00d2..00d4 op=0c move-result-object v0
+  00d4..00d6 op=11 return-object v0
+  # exception table: 0 try range(s)
+.end method

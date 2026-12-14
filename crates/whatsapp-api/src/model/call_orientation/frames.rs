@@ -20,6 +20,8 @@ pub struct Snapshot {
     pub overlay: bool,
     /// Optional DvR worker observations by original index.
     pub results: Vec<ResultKind>,
+    /// Optional current tile map at worker completion.
+    pub tiles: Option<super::tiles::Snapshot>,
 }
 
 /// Stable ETD cache states, including the tracked set A02.
@@ -79,6 +81,9 @@ pub struct Plan {
     pub queued: Vec<usize>,
     /// Cache after supplied completions.
     pub cache: Vec<Slot>,
+    /// Optional tile callback result.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub tiles: Option<super::tiles::Update>,
 }
 
 impl Snapshot {
@@ -129,7 +134,12 @@ impl Snapshot {
                 };
             }
         }
+        let tiles = self
+            .tiles
+            .as_ref()
+            .map(|t| t.apply(&queued, &self.results, &cache));
         Plan {
+            tiles,
             reset,
             queued,
             cache,

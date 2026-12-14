@@ -2620,3 +2620,23 @@ Use the orientation command with
 Index 0 queues and becomes empty. **Unknown** on hardware. The plan
 reports batch membership in input order. It omits bitmap contents, worker
 timing, DvR.A0k tile updates and final display order.
+
+## Frame completion and tile refresh
+
+**Confirmed** in [Android 2.26.43.72](apk/2.26.43.72-call-tiles/).
+DvR.A0i initializes its result false and sets it at 00a6 after a bitmap
+write. The empty path preserves the previous result at 00c2..00ca.
+A0k skips cancelled or false batches. Otherwise it iterates the current
+DmR.A1d in insertion order. Ez9 copies Eob.A09 but A0k overwrites it
+at 009a with the current tracked bitmap or null, even for tiles outside
+the batch. Ez9.A01 writes this back to the rebuilt tile. DmR.A0D copies
+the values, then A00 extracts the first A0K match with its zero-based
+position. The original map keeps that entry.
+
+Use the orientation command with
+`{"mode":2,"active":false,"transitions":[{"grid":{"roster":{"states":[1],"local":0,"r":true,"frames":{"cached":true,"results":["bitmap"],"tiles":{"order":[1,0],"existing":[1],"focus":0}}}}}]}`.
+Expect bitmaps [false,true], position 1 and rest [1]. Use stable indices
+and supply current to override the post-worker cache if membership changed.
+**Inferred** pending entries defer the callback until all results arrive.
+**Unknown** on hardware. Only bitmap presence and the initial working list
+are projected. Subsequent tile reinsertion, rendering and timing remain open.

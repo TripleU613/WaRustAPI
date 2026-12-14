@@ -1,0 +1,80 @@
+{
+  "tilesA00": {
+    "class": "LX/DmR;",
+    "file": "tilesA00.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A00",
+    "method_shorty": "LLL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/tiles.rs"
+    ]
+  },
+  "tilesA01": {
+    "class": "LX/Ez9;",
+    "file": "tilesA01.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A01",
+    "method_shorty": "L",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/tiles.rs"
+    ]
+  },
+  "tilesA0D": {
+    "class": "LX/DmR;",
+    "file": "tilesA0D.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0D",
+    "method_shorty": "VL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/tiles.rs"
+    ]
+  },
+  "tilesA0i": {
+    "class": "LX/DvR;",
+    "file": "tilesA0i.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0i",
+    "method_shorty": "LL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/tiles.rs"
+    ]
+  },
+  "tilesA0k": {
+    "class": "LX/DvR;",
+    "file": "tilesA0k.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0k",
+    "method_shorty": "VL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/tiles.rs"
+    ]
+  },
+  "tilesinit": {
+    "class": "LX/Ez9;",
+    "file": "tilesinit.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "<init>",
+    "method_shorty": "VL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/tiles.rs"
+    ]
+  }
+}

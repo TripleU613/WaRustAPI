@@ -14,6 +14,8 @@ pub mod mode;
 pub mod pip;
 /// Call grid participant filtering.
 pub mod roster;
+/// Call tile updates after bitmap work.
+pub mod tiles;
 
 /// Foldable preference and screen history.
 pub mod fold;
