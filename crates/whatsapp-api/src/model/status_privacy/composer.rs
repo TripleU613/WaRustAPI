@@ -24,7 +24,7 @@ pub enum EmptyReason {
 }
 
 /// A single result in LX/82V.
-#[derive(Debug, serde::Deserialize)]
+#[derive(Debug, Clone, serde::Deserialize)]
 #[serde(tag = "result", rename_all = "snake_case", deny_unknown_fields)]
 pub enum Validation {
     /// LX/8TZ.
@@ -173,5 +173,149 @@ mod tests {
             })
         );
         assert_eq!(NoResult.dispatch(Some(true)), Ok(NoCallback));
+    }
+}
+
+/// Lifecycle states in Android 2.26.43.72 LX/0Iz class initialization order.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, serde::Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum Lifecycle {
+    /// Destroyed.
+    Destroyed,
+    /// Initialized.
+    Initialized,
+    /// Created.
+    Created,
+    /// Started.
+    Started,
+    /// Resumed.
+    Resumed,
+}
+
+/// StatusEmptyAudienceGuard.A03 model state.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, serde::Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum Model {
+    /// Null model.
+    Missing,
+    /// LX/8DO.A0D true.
+    Placeholder,
+    /// LX/8DO.A0D false.
+    Present,
+}
+
+/// Shared snapshot for independent early and posting guard previews.
+#[derive(Debug, serde::Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Guard {
+    /// Whether the caller requested early validation (A02 final argument).
+    pub requested: bool,
+    /// Lifecycle at the early check.
+    pub lifecycle: Lifecycle,
+    /// Model at both entry points.
+    pub model: Model,
+    /// Optional resolved audience validations for the posting path.
+    pub results: Option<Vec<Validation>>,
+}
+
+/// Predictions without running coordinator jobs.
+#[derive(Debug, serde::Serialize)]
+pub struct GuardPreview {
+    /// Whether A02 would start its validation job after reset.
+    pub early_check: bool,
+    /// Whether A03 reaches the coordinator path.
+    pub validation_enabled: bool,
+    /// Absent when the posting path still needs an outcome.
+    pub decision: Option<Callback>,
+}
+
+impl Guard {
+    /// Evaluate the two entry points with the same model and true-predicate set.
+    /// Reject an empty resolved collection, even if the guard would skip it.
+    pub fn preview(
+        &self,
+        flags: &[super::Flag],
+        legacy: Option<bool>,
+    ) -> Result<GuardPreview, &'static str> {
+        use super::Flag;
+        if self.results.as_ref().is_some_and(Vec::is_empty) {
+            return Err("resolved audience requires at least one validation");
+        }
+        let validation = flags.contains(&Flag::AudienceValidation);
+        // A02 uses LX/2LD.A1L -> LX/0Iz.A00(STARTED), without testing A0D.
+        let early_check = self.requested
+            && self.model != Model::Missing
+            && self.lifecycle >= Lifecycle::Started
+            && validation
+            && flags.contains(&Flag::EarlyValidation);
+        // A03 checks A0D before LX/7mX.A00. A00 reads 0xa33 for Empty only.
+        let path = match self.model {
+            Model::Missing => Some(Composer::NoModel),
+            Model::Placeholder => Some(Composer::EmptyAllowList),
+            Model::Present if !validation => Some(Composer::Disabled),
+            Model::Present => self.results.as_ref().map(|results| Composer::Resolved {
+                results: results.clone(),
+                block_enabled: flags.contains(&Flag::BlockEmpty),
+            }),
+        };
+        Ok(GuardPreview {
+            early_check,
+            validation_enabled: validation && self.model == Model::Present,
+            decision: path.map(|p| p.dispatch(legacy)).transpose()?,
+        })
+    }
+}
+
+#[cfg(test)]
+mod guard_tests {
+    use super::super::Flag::{AudienceValidation, BlockEmpty, EarlyValidation};
+    use super::{Callback, EmptyReason, Guard, Lifecycle, Model, Validation};
+
+    #[test]
+    fn early_and_posting_conditions_are_independent() {
+        let mut guard = Guard {
+            requested: true,
+            lifecycle: Lifecycle::Created,
+            model: Model::Present,
+            results: None,
+        };
+        let flags = [AudienceValidation, EarlyValidation, BlockEmpty];
+        let p = guard.preview(&flags, None).unwrap();
+        assert!(!p.early_check && p.validation_enabled && p.decision.is_none());
+        guard.lifecycle = Lifecycle::Started;
+        assert!(guard.preview(&flags, None).unwrap().early_check);
+        assert!(
+            !guard
+                .preview(&[AudienceValidation], None)
+                .unwrap()
+                .early_check
+        );
+        guard.results = Some(vec![Validation::Empty {
+            reason: EmptyReason::NoContacts,
+        }]);
+        assert_eq!(
+            guard.preview(&flags, None).unwrap().decision,
+            Some(Callback::ShowEmptyAudienceDialog {
+                reason: EmptyReason::NoContacts
+            })
+        );
+        assert_eq!(
+            guard
+                .preview(&[AudienceValidation], Some(true))
+                .unwrap()
+                .decision,
+            Some(Callback::ShowLegacyConfirmation)
+        );
+        guard.model = Model::Placeholder;
+        assert_eq!(
+            guard.preview(&[], None).unwrap().decision,
+            Some(Callback::ShowEmptyAudienceDialog {
+                reason: EmptyReason::EmptyAllowList
+            })
+        );
+        guard.model = Model::Missing;
+        let p = guard.preview(&flags, None).unwrap();
+        assert!(!p.early_check && !p.validation_enabled);
+        assert_eq!(p.decision, Some(Callback::OnAllowed));
     }
 }

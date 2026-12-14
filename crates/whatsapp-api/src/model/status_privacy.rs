@@ -115,6 +115,12 @@ pub enum Flag {
     ExtraEnabled,
     /// LX/0bd.A0F also enables the saved mode set with 0x703b.
     StoredModes,
+    /// LX/7mX.A00 in StatusEmptyAudienceGuard.A02 and A03.
+    AudienceValidation,
+    /// LX/7mX.A01 in StatusEmptyAudienceGuard.A02.
+    EarlyValidation,
+    /// StatusEmptyAudienceGuard.A00 tests 0xa33 for resolved empty results.
+    BlockEmpty,
 }
 
 impl std::str::FromStr for Flag {
@@ -131,6 +137,9 @@ impl std::str::FromStr for Flag {
             "5c75=4" => Self::ModeFour,
             "7f88" => Self::ExtraEnabled,
             "703b" => Self::StoredModes,
+            "878b" => Self::AudienceValidation,
+            "8ef4" => Self::EarlyValidation,
+            "a33" => Self::BlockEmpty,
             _ => return Err("unknown status privacy predicate"),
         })
     }

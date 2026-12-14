@@ -1,0 +1,72 @@
+{
+  "privacy0IzA00": {
+    "class": "LX/0Iz;",
+    "file": "privacy0IzA00.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A00",
+    "method_shorty": "ZL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/status_privacy/composer.rs",
+      "crates/whatsapp-api/src/model/status_privacy.rs"
+    ]
+  },
+  "privacy0IzInit": {
+    "class": "LX/0Iz;",
+    "file": "privacy0IzInit.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "<clinit>",
+    "method_shorty": "V",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/status_privacy/composer.rs",
+      "crates/whatsapp-api/src/model/status_privacy.rs"
+    ]
+  },
+  "privacy2LDA1L": {
+    "class": "LX/2LD;",
+    "file": "privacy2LDA1L.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A1L",
+    "method_shorty": "ZL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/status_privacy/composer.rs",
+      "crates/whatsapp-api/src/model/status_privacy.rs"
+    ]
+  },
+  "privacy7mXInit": {
+    "class": "LX/7mX;",
+    "file": "privacy7mXInit.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "<clinit>",
+    "method_shorty": "V",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/status_privacy/composer.rs",
+      "crates/whatsapp-api/src/model/status_privacy.rs"
+    ]
+  },
+  "privacyGuardA02": {
+    "class": "Lcom/whatsapp/status/privacy/StatusEmptyAudienceGuard;",
+    "file": "privacyGuardA02.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A02",
+    "method_shorty": "VLLLZ",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/status_privacy/composer.rs",
+      "crates/whatsapp-api/src/model/status_privacy.rs"
+    ]
+  }
+}

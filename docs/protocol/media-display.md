@@ -1973,3 +1973,27 @@ The inputs represent already selected paths. No outcome is reused across saves.
 `unknown_legacy_snapshot` is a local diagnostic when the fallback needs missing
 counts. The live recipient set, validation timing and actual dialog presentation
 remain **unknown**. No callbacks execute and no status is sent.
+
+### Status audience guard entry
+
+**Confirmed, Android 2.26.43.72** ([guard](apk/2.26.43.72-status-privacy-guard/),
+[posting branches](apk/2.26.43.72-status-privacy-composer/)).
+StatusEmptyAudienceGuard.A02 resets the coordinator first. It schedules
+LX/8iE case 5 only when the caller requests it, a model exists, lifecycle
+is at least STARTED and both 878b and 8ef4 are true. LX/2LD.A1L calls
+LX/0Iz.A00, whose ordinal comparison includes STARTED and RESUMED.
+LX/7mX class initialization maps A00 and A01 to those respective flags.
+
+A03 has independent entry conditions. Missing model allows. A placeholder
+shows EMPTY_ALLOW_LIST before checking 878b. A normal model reaches validation
+only with 878b. A00 tests a33 only for a resolved Empty. Thus turning off
+8ef4 skips the early job without changing this posting decision.
+
+**Offline example.** Add `"guard":{"requested":true,"lifecycle":"created","model":"present"}`
+to cache in --privacy-bindings with --privacy-flags 878b,8ef4,a33.
+The guard projection reports early_check false, validation_enabled true
+and decision null (outcome still needed). Add a nonempty results array as
+in the composer example to supply a resolved outcome. Use saved_guard for
+the restored projection. These independent previews assume the same model
+for both entry points. The live flags, scheduling and resulting audience
+are **unknown**. No jobs are launched.
