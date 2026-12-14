@@ -4,9 +4,11 @@ pub use animation::PackAnimation;
 mod content;
 mod display;
 mod encode;
+mod properties;
 mod rewrite;
 use super::StickerPack;
 pub use display::{StickerMetadata, StickerTrait};
+pub use properties::StickerDisplay;
 pub use rewrite::PackAnimationRewrite;
 use std::{
     collections::HashMap,
@@ -87,6 +89,7 @@ pub struct PackArchive {
     tray: Option<usize>,
     handlers: Vec<Option<PackMedia>>,
     lottie: Vec<bool>,
+    labels: Vec<(String, String)>,
 }
 impl std::fmt::Debug for PackArchive {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
@@ -291,6 +294,11 @@ impl StickerPack {
             .collect();
         Ok(PackArchive {
             handlers,
+            labels: self
+                .stickers
+                .iter()
+                .map(|s| (s.emoji_label(), s.accessibility_label.clone()))
+                .collect(),
             lottie: self.stickers.iter().map(|s| s.lottie).collect(),
             files,
             stickers,

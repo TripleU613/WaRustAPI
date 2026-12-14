@@ -3141,6 +3141,34 @@
       "description": "Private WAS bytes and omitted_entries count excluding the replaced override. Requires sticker-archives."
     },
     {
+      "symbol": "whatsapp_api::model::sticker_pack::PackAnimation::original_metadata",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Parse embedded customProps independently of the override. Requires sticker-archives."
+    },
+    {
+      "symbol": "whatsapp_api::model::sticker_pack::PackAnimation::effective_metadata",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Parse the selected WAS properties after override handling. Requires sticker-archives."
+    },
+    {
+      "symbol": "whatsapp_api::model::sticker_pack::PackArchive::display_properties",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Resolve one manifest index with optional attached metadata, a WAS byte limit and an extractor for fresh WebP reads. Requires sticker-archives."
+    },
+    {
+      "symbol": "whatsapp_api::model::sticker_pack::StickerDisplay",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Local emoji_label, accessibility_text, premium display flag, traits and avatar_template. Requires sticker-archives."
+    },
+    {
       "symbol": "whatsapp_api::model::sticker_pack::PackAnimation",
       "x-cli": null,
       "x-transport": ["library"],

@@ -1,3 +1,5 @@
+**Sticker property refresh (2026-12-13, offline).** [Display properties](docs/protocol/sticker-packs.md#refreshing-sticker-display-properties) separate original WAS premium from effective file labels and distinguish attached metadata from a fresh read. Handset rendering remains unverified.
+
 **Local WAS metadata rewriting (2026-12-13, offline).** [The direct writer](docs/protocol/sticker-packs.md#was-metadata-rewriting) returns a separate validated WAS file and reports omitted entries. Reading and rewriting follow physical ZIP order. Native validation remains caller-supplied.
 
 **Sticker metadata output (2026-12-13, offline).** [Ordered UTF-8 encoding](docs/protocol/sticker-packs.md#sticker-metadata-output) preserves unrecognized maker values and follows Android field omission rules. Native image insertion remains unverified.

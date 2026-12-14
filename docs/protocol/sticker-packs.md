@@ -256,3 +256,33 @@ details are not preserved.
 
 **Unknown.** Handset results, runtime branch selection, alternate writers
 and native validation equivalence. No outer pack installation or transmission.
+
+### Refreshing sticker display properties
+
+**Confirmed in Android 2.26.43.72.** [ABT.A08](apk/2.26.43.72-sticker-original-properties/previewABTA08.txt)
+passes original animation text from 9zN.A00 through 9f1.A00 to find customProps.
+[ABT.A09](apk/2.26.43.72-sticker-pack-properties/previewABTA09.txt) instead
+reads the effective wrapper from 9zN.A01. Both parse the inner object with
+A6o.A01. [8uD.A05](apk/2.26.43.72-sticker-property-refresh/preview8uDA05.txt)
+uses A08 for WAS premium at 0056 and 018e. For WebP it reads ABC.A07
+from display metadata. Only integer one sets AHF.A04. The received pack
+mapper initializes this field to zero.
+
+At 0000..0034 and 006e..009a, attached metadata fills empty accessibility
+and emoji fields. At 0122..01ba, newly extracted metadata replaces the
+accessibility field only with nonblank text and replaces emoji when the
+array exists. [ABj.A00](apk/2.26.43.72-sticker-property-refresh/previewABjA00.txt)
+joins emoji with one space via 2LD.A0g. Manifest labels use comma and space.
+The refresh copies the avatar template and five flags for avatar, AI,
+country, instant and social variants.
+
+**Inferred mapping.** With sticker-archives enabled, use
+`PackAnimation::original_metadata` and `effective_metadata` to compare the
+two sources. `PackArchive::display_properties` applies one refresh to a
+snapshot of each manifest label. Supply attached metadata for the same slot
+or pass None to read it from the validated file. A missing file with no
+attached data keeps the manifest labels. Premium is a local display flag.
+No archive or account state changes.
+
+**Unknown.** Handset presentation, Android cache timing, prior edits to an
+existing sticker record and native WebP metadata extraction.

@@ -61,7 +61,7 @@ pub(super) fn blank(c: char) -> bool {
 
 // 9f1.A00 scans the first matching object anywhere in the input and
 // counts literal braces, including those in quoted strings, to depth zero.
-fn embedded(text: &str) -> Option<String> {
+pub(super) fn embedded(text: &str) -> Option<String> {
     const KEY: &str = r#""customProps""#;
     for (start, _) in text.match_indices(KEY) {
         let suffix = text[start + KEY.len()..].trim_start();

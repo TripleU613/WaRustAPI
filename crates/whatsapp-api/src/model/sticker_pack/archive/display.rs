@@ -80,13 +80,7 @@ impl PackArchive {
         // 90t.A00 -> AHF.A01/A06 -> 8uD.A03. Unlike content hashing,
         // the Lottie flag suffices even with a missing WAS MIME type.
         if *self.lottie.get(index)? || *self.handlers.get(index)? == Some(PackMedia::Was) {
-            let wrapper = animation::load(bytes, was_limit_bytes)?.metadata?;
-            // Local limit before building the property tree.
-            if wrapper.len() > 64 * 1024 {
-                return None;
-            }
-            let parsed: Value = serde_json::from_str(&wrapper).ok()?;
-            StickerMetadata::parse(parsed.get("customProps")?)
+            animation::load(bytes, was_limit_bytes)?.effective_metadata()
         } else {
             StickerMetadata::from_webp_metadata(&extract_webp(bytes)?)
         }
@@ -152,6 +146,15 @@ impl StickerMetadata {
             return None;
         }
         Self::parse(&value)
+    }
+
+    pub(super) fn from_wrapper(wrapper: &str) -> Option<Self> {
+        // Local limit before building the property tree.
+        if wrapper.len() > 64 * 1024 {
+            return None;
+        }
+        let parsed: Value = serde_json::from_str(wrapper).ok()?;
+        Self::parse(parsed.get("customProps")?)
     }
 
     fn parse(v: &Value) -> Option<Self> {

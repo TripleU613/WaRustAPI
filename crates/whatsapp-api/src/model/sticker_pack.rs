@@ -4,7 +4,7 @@ mod archive;
 #[cfg(feature = "sticker-archives")]
 pub use archive::{
     PackAnimation, PackAnimationRewrite, PackArchive, PackArchiveError, PackMedia, PackStickerInfo,
-    StickerMetadata, StickerTrait,
+    StickerDisplay, StickerMetadata, StickerTrait,
 };
 use serde::{Deserialize, Serialize};
 
