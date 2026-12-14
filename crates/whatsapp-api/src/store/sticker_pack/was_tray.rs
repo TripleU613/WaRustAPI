@@ -204,14 +204,50 @@ fn select_frame(animation: &mut Animation) -> Option<()> {
     Some(())
 }
 
+// Android 2.26.43.72 Q5a.A0B 045c..047a, 04c4..050a maps a nonempty
+// composition rectangle before drawing children. Rasterlottie omits the
+// layer w/h on deserialization. Preserve them as a final intersect mask.
+fn clip_children(layers: &mut Value) -> Option<()> {
+    for layer in layers.as_array_mut()? {
+        if layer.get("ty").and_then(Value::as_u64) != Some(0) {
+            continue;
+        }
+        let dimension = |key| layer.get(key).and_then(Value::as_f64).unwrap_or_default();
+        let (w, h) = (dimension("w"), dimension("h"));
+        if w <= 0. || h <= 0. {
+            continue;
+        }
+        let masks = layer
+            .as_object_mut()?
+            .entry("masksProperties")
+            .or_insert_with(|| Value::Array(Vec::new()))
+            .as_array_mut()?;
+        let zero = [[0, 0]; 4];
+        masks.push(
+            serde_json::json!({"mode":"i","inv":false,"o":{"a":0,"k":100},"pt":{"a":0,"k":{
+                "c":true,"v":[[0,0],[w,0],[w,h],[0,h]],"i":zero,"o":zero
+            }}}),
+        );
+    }
+    Some(())
+}
+
 fn render(json: &str) -> Option<Vec<u8>> {
     if json.len() > 512 * 1024 {
         return None;
     }
-    let value: Value = serde_json::from_str(json).ok()?;
+    let mut value: Value = serde_json::from_str(json).ok()?;
     let mut budget = 32768;
     if !bounded(&value, 32, &mut budget) {
         return None;
+    }
+    clip_children(value.get_mut("layers")?)?;
+    if let Some(assets) = value.get_mut("assets") {
+        for asset in assets.as_array_mut()? {
+            if let Some(layers) = asset.get_mut("layers") {
+                clip_children(layers)?;
+            }
+        }
     }
     let mut animation: Animation = serde_json::from_value(value).ok()?;
     if !(1..=512).contains(&animation.width)
@@ -336,6 +372,39 @@ mod tests {
         assert!(
             matches!(snapshot.tray,PickerTray::Generated(png) if Some(&png)==render(VECTOR).as_ref())
         );
+    }
+
+    #[test]
+    fn translated_child_is_clipped_to_layer_dimensions() {
+        let mut root = nested();
+        let layer = &mut root["layers"][0];
+        layer["w"] = 64.into();
+        layer["h"] = 32.into();
+        layer["ks"]["p"]["k"] = serde_json::json!([16, 8]);
+        let png = render(&root.to_string()).unwrap();
+        let pixels = image::load_from_memory(&png).unwrap().to_rgba8();
+        assert_eq!(pixels.get_pixel(36, 34)[3], 255);
+        assert_eq!(pixels.get_pixel(44, 34)[3], 0);
+        assert_eq!(pixels.get_pixel(36, 44)[3], 0);
+    }
+
+    #[test]
+    fn empty_rect_skips_clip_and_existing_mask_intersects() {
+        let mut root = nested();
+        root["layers"][0]["w"] = 0.into();
+        assert_eq!(render(&root.to_string()), render(VECTOR));
+        let layer = &mut root["layers"][0];
+        layer["w"] = 64.into();
+        let zero = [[0, 0]; 4];
+        layer["masksProperties"] = serde_json::json!([{"mode":"a","inv":false,"o":{"a":0,"k":100},"pt":{"a":0,"k":{
+            "c":true,"v":[[0,0],[128,0],[128,32],[0,32]],"i":zero,"o":zero
+        }}}]);
+        let pixels = image::load_from_memory(&render(&root.to_string()).unwrap())
+            .unwrap()
+            .to_rgba8();
+        assert_eq!(pixels.get_pixel(28, 26)[3], 255);
+        assert_eq!(pixels.get_pixel(36, 26)[3], 0);
+        assert_eq!(pixels.get_pixel(28, 38)[3], 0);
     }
 
     fn nested() -> Value {

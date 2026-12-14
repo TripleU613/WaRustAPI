@@ -1,0 +1,15 @@
+{
+  "clipQ5aA0B": {
+    "class": "LX/Q5a;",
+    "file": "clipQ5aA0B.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0B",
+    "method_shorty": "VLLI",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/store/sticker_pack/was_tray.rs"
+    ]
+  }
+}

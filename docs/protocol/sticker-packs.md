@@ -870,3 +870,11 @@ At 0344 the helper chooses [Ak7.compare variant 28](apk/2.26.43.72-sticker-datab
 **Confirmed in Android 2.26.43.72.** [PgR.A00](apk/2.26.43.72-sticker-was-remap/remapPgRA00.txt) at 0074..00b8 checks the exception message for a path that loops back on itself. It retries with the first horizontal control capped at one and the second floored at zero. Both vertical controls survive. A different initial illegal argument selects linear interpolation.
 
 **Inferred mapping.** Rust tests the continuous cubic for backwards motion before correcting a negative incoming control. With horizontal controls a and b, the horizontal derivative divided by three is a(1−u)² + 2(b−a)u(1−u) + (1−b)u². For a ≥ 0 and b < 0 this goes negative exactly when (a−b)² > a(1−b). With a = 0.5, b = −0.25 stays intact while b = −0.3125 becomes zero. A negative first control would still run backwards on retry. That case stays with the host.
+
+### Nested composition clipping
+
+**Confirmed in Android 2.26.43.72.** [Q5a.A0B](apk/2.26.43.72-sticker-was-clip/clipQ5aA0B.txt) at 045c..047a maps the rectangle from (0,0) to PPb.A01 and PPb.A00 through the drawing matrix. At 04c4..050a each child passes through a canvas clip unless the rectangle is empty or the flag is clear on the named container. [NqO construction](apk/2.26.43.72-sticker-was-compositions/compositionNqOInit.txt) sets that flag at 003c..0042. [Nj9.A00](apk/2.26.43.72-sticker-was-compositions/compositionNj9A00.txt) overwrites it on the synthetic root.
+
+**Inferred mapping.** The layer dimensions w and h supply the child bounds. Rust appends a rectangular intersect mask before deserialization because rasterlottie 0.3.0 otherwise loses those dimensions. Each reference retains its own bounds even when sharing the asset. A translated 64 by 32 layer on a 128 by 64 canvas previously yielded alpha 255 at thumbnail pixel (44,34). The regression expects zero there and 255 at (36,34). A separate fixture combines an existing horizontal mask with the vertical clip.
+
+**Unknown.** Android maps the axis-aligned bounding box before clipping. The local mask follows the layer transform, so rotation or skew can cut off additional pixels. Fractional edges, native antialiasing and pixel equivalence remain unverified.
