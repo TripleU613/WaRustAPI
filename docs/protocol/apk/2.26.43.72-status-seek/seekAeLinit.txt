@@ -1,0 +1,94 @@
+# APK-derived structural disassembly: LX/AeL;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method <init>(VLLJ) flags=0x10001 registers=11
+  # full signature: LX/AeL;-><init>(LX/AxY;Ljava/io/File;J)V
+  0000..0002 op=12 const/4 v1, #0x0
+  0002..0008 op=71 invoke-static {v7, v1}, LX/00l;->A09(Ljava/lang/Object;I)V
+  0008..000e op=70 invoke-direct {v6}, Ljava/lang/Object;-><init>()V
+  000e..0012 op=5b iput-object v7, v6, LX/AeL;->A0H:LX/AxY;
+  0012..0016 op=5b iput-object v8, v6, LX/AeL;->A0K:Ljava/io/File;
+  0016..001c op=14 const v0, #0x14191
+  001c..0022 op=71 invoke-static {v0}, LX/00T;->A03(I)Ljava/lang/Object;
+  0022..0024 op=0c move-result-object v0
+  0024..0028 op=1f check-cast v0, LX/9hD;
+  0028..002c op=5b iput-object v0, v6, LX/AeL;->A0G:LX/9hD;
+  002c..0032 op=71 invoke-static {}, LX/8t4;->A0l()LX/1Un;
+  0032..0034 op=0c move-result-object v0
+  0034..0038 op=5b iput-object v0, v6, LX/AeL;->A0F:LX/1Un;
+  0038..003c op=13 const/16 v0, #0x4d5
+  003c..0042 op=71 invoke-static {v0}, LX/00D;->A02(I)Ljava/lang/Object;
+  0042..0044 op=0c move-result-object v0
+  0044..0048 op=1f check-cast v0, LX/HNg;
+  0048..004c op=5b iput-object v0, v6, LX/AeL;->A0J:LX/HNg;
+  004c..0052 op=71 invoke-static {}, LX/00J;->A00()Landroid/app/Application;
+  0052..0054 op=0c move-result-object v0
+  0054..0058 op=5b iput-object v0, v6, LX/AeL;->A04:Landroid/app/Application;
+  0058..005e op=71 invoke-static {}, LX/2L9;->A0k()LX/0Js;
+  005e..0060 op=0c move-result-object v0
+  0060..0064 op=5b iput-object v0, v6, LX/AeL;->A0I:LX/0Js;
+  0064..006a op=71 invoke-static {}, LX/2L9;->A0K()LX/08Y;
+  006a..006c op=0c move-result-object v0
+  006c..0070 op=5b iput-object v0, v6, LX/AeL;->A0E:LX/08Y;
+  0070..0076 op=14 const v0, #0x2c001
+  0076..007c op=71 invoke-static {v0}, LX/05d;->A00(I)LX/05a;
+  007c..007e op=0c move-result-object v0
+  007e..0082 op=5b iput-object v0, v6, LX/AeL;->A0C:LX/00x;
+  0082..0088 op=71 invoke-static {}, LX/1Xl;->A0N()LX/05a;
+  0088..008a op=0c move-result-object v0
+  008a..008e op=5b iput-object v0, v6, LX/AeL;->A0D:LX/05a;
+  008e..0094 op=71 invoke-static {v1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+  0094..0096 op=0c move-result-object v0
+  0096..009c op=71 invoke-static {v0}, LX/6oe;->A0A(Ljava/lang/Object;)LX/07f;
+  009c..009e op=0c move-result-object v2
+  009e..00a2 op=5b iput-object v2, v6, LX/AeL;->A08:LX/07f;
+  00a2..00a6 op=16 const-wide/16 v3, #0x0
+  00a6..00aa op=31 cmp-long v0, v9, v3
+  00aa..00ae op=3d if-lez v0, +0x50
+  00ae..00b0 op=84 long-to-int v3, v9
+  00b0..00b6 op=71 invoke-static {v3}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+  00b6..00b8 op=0c move-result-object v0
+  00b8..00be op=71 invoke-static {v0}, LX/6oe;->A0A(Ljava/lang/Object;)LX/07f;
+  00be..00c0 op=0c move-result-object v5
+  00c0..00c4 op=5b iput-object v5, v6, LX/AeL;->A07:LX/07f;
+  00c4..00c8 op=22 new-instance v0, LX/9Sa;
+  00c8..00ce op=70 invoke-direct {v0, v6}, LX/9Sa;-><init>(LX/AeL;)V
+  00ce..00d4 op=71 invoke-static {v0}, LX/6oe;->A0A(Ljava/lang/Object;)LX/07f;
+  00d4..00d6 op=0c move-result-object v4
+  00d6..00da op=5b iput-object v4, v6, LX/AeL;->A09:LX/07f;
+  00da..00de op=13 const/16 v0, #0x1b
+  00de..00e2 op=22 new-instance v3, LX/AJh;
+  00e2..00e8 op=70 invoke-direct {v3, v6, v0}, LX/AJh;-><init>(Ljava/lang/Object;I)V
+  00e8..00ec op=5b iput-object v3, v6, LX/AeL;->A0A:LX/0Lc;
+  00ec..00ee op=12 const/4 v0, #0x3
+  00ee..00f2 op=22 new-instance v1, LX/3We;
+  00f2..00f8 op=70 invoke-direct {v1, v0}, LX/3We;-><init>(I)V
+  00f8..00fa op=12 const/4 v0, #0x0
+  00fa..0100 op=71 invoke-static {v2, v5, v1, v0}, LX/JW8;->A00(LX/07e;LX/07e;LX/KgT;Z)LX/1Os;
+  0100..0102 op=0c move-result-object v2
+  0102..0106 op=5b iput-object v2, v6, LX/AeL;->A06:LX/07e;
+  0106..010a op=13 const/16 v0, #0x1c
+  010a..010e op=22 new-instance v1, LX/AJh;
+  010e..0114 op=70 invoke-direct {v1, v6, v0}, LX/AJh;-><init>(Ljava/lang/Object;I)V
+  0114..0118 op=5b iput-object v1, v6, LX/AeL;->A0B:LX/0Lc;
+  0118..011e op=71 invoke-static {}, LX/2L9;->A07()Landroid/os/Handler;
+  011e..0120 op=0c move-result-object v0
+  0120..0124 op=5b iput-object v0, v6, LX/AeL;->A05:Landroid/os/Handler;
+  0124..0128 op=13 const/16 v0, #0x31
+  0128..012e op=71 invoke-static {v6, v0}, LX/Ajk;->A00(Ljava/lang/Object;I)LX/Ajk;
+  012e..0130 op=0c move-result-object v0
+  0130..0134 op=5b iput-object v0, v6, LX/AeL;->A03:Ljava/lang/Runnable;
+  0134..0138 op=1f check-cast v7, LX/8zA;
+  0138..013c op=5b iput-object v6, v7, LX/8zA;->A09:LX/AvM;
+  013c..0142 op=6e invoke-virtual {v4, v3}, LX/07e;->A0A(LX/0Lc;)V
+  0142..0148 op=6e invoke-virtual {v2, v1}, LX/07e;->A0A(LX/0Lc;)V
+  0148..014a op=0e return-void
+  014a..014c op=12 const/4 v0, #0x1
+  014c..0152 op=71 invoke-static {v8, v0}, LX/ShV;->A01(Ljava/io/File;Z)J
+  0152..0154 op=0b move-result-wide v0
+  0154..0156 op=84 long-to-int v3, v0
+  0156..0158 op=28 goto -0x53
+  # exception table: 0 try range(s)
+.end method

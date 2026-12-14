@@ -6,6 +6,7 @@ pub mod level;
 pub mod missing;
 pub mod recording;
 pub mod status_preview;
+pub mod status_seek;
 
 use super::voice_seek::{Drawing, Layout, SeekBar};
 

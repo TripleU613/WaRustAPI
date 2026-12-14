@@ -1,0 +1,24 @@
+# APK-derived structural disassembly: LX/AJ6;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method onProgressChanged(VLIZ) flags=0x1 registers=6
+  # full signature: LX/AJ6;->onProgressChanged(Landroid/widget/SeekBar;IZ)V
+  0000..0004 op=52 iget v1, v2, LX/AJ6;->$t:I
+  0004..0008 op=54 iget-object v0, v2, LX/AJ6;->A00:Ljava/lang/Object;
+  0008..000c op=38 if-eqz v1, +0x8
+  000c..0010 op=1f check-cast v0, LX/SoZ;
+  0010..0016 op=71 invoke-static {v0, v4, v5}, LX/SoZ;->A0Z(LX/SoZ;IZ)V
+  0016..0018 op=0e return-void
+  0018..001c op=1f check-cast v0, LX/8zA;
+  001c..0020 op=54 iget-object v1, v0, LX/8zA;->A09:LX/AvM;
+  0020..0024 op=38 if-eqz v1, -0x5
+  0024..0028 op=54 iget-object v0, v0, LX/8zA;->A0B:Lcom/whatsapp/voicerecorder/VoiceNoteSeekBar;
+  0028..002e op=6e invoke-virtual {v0}, Landroid/widget/ProgressBar;->getProgress()I
+  002e..0030 op=0a move-result v0
+  0030..0034 op=1f check-cast v1, LX/AeL;
+  0034..003a op=71 invoke-static {v1, v0, v5}, LX/AeL;->A02(LX/AeL;IZ)V
+  003a..003c op=0e return-void
+  # exception table: 0 try range(s)
+.end method

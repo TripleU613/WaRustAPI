@@ -1,0 +1,40 @@
+# APK-derived structural disassembly: LX/AeL;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A02(VLIZ) flags=0x19 registers=6
+  # full signature: LX/AeL;->A02(LX/AeL;IZ)V
+  0000..0004 op=54 iget-object v0, v3, LX/AeL;->A07:LX/07f;
+  0004..000a op=6e invoke-virtual {v0}, LX/07e;->A04()Ljava/lang/Object;
+  000a..000c op=0c move-result-object v2
+  000c..0010 op=1f check-cast v2, Ljava/lang/Number;
+  0010..0014 op=38 if-eqz v2, +0x31
+  0014..0016 op=82 int-to-float v1, v4
+  0016..001a op=15 const/high16 v0, #0x447a0000
+  001a..001c op=c9 ?? v1, v0
+  001c..0022 op=6e invoke-virtual {v2}, Ljava/lang/Number;->intValue()I
+  0022..0024 op=0a move-result v2
+  0024..0026 op=82 int-to-float v0, v2
+  0026..002c op=71 invoke-static {v1, v0}, LX/3q1;->A05(FF)I
+  002c..002e op=0a move-result v1
+  002e..0032 op=d8 add-int/lit8 v0, v2, #0xcd (-51)
+  0032..0036 op=37 if-le v1, v0, +0x3
+  0036..0038 op=01 move v1, v0
+  0038..003e op=71 invoke-static {v1}, LX/8t4;->A00(I)I
+  003e..0040 op=0a move-result v1
+  0040..0044 op=54 iget-object v0, v3, LX/AeL;->A08:LX/07f;
+  0044..004a op=71 invoke-static {v0, v1}, LX/6of;->A1C(LX/07e;I)V
+  004a..004e op=38 if-eqz v5, +0x14
+  004e..0054 op=6e invoke-virtual {v0}, LX/07e;->A04()Ljava/lang/Object;
+  0054..0056 op=0c move-result-object v0
+  0056..005a op=1f check-cast v0, Ljava/lang/Number;
+  005a..005e op=38 if-eqz v0, +0xc
+  005e..0062 op=54 iget-object v2, v3, LX/AeL;->A0H:LX/AxY;
+  0062..0068 op=6e invoke-virtual {v0}, Ljava/lang/Number;->intValue()I
+  0068..006a op=0a move-result v0
+  006a..006c op=81 int-to-long v0, v0
+  006c..0072 op=72 invoke-interface {v2, v0, v1}, LX/AxY;->setSeekbarContentDescription(J)V
+  0072..0074 op=0e return-void
+  # exception table: 0 try range(s)
+.end method

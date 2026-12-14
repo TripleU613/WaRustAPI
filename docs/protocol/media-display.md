@@ -569,3 +569,31 @@ width. The model retains private samples in memory only.
 
 **Unknown** on device. Async completion order, recorder file changes
 between reads, audio preparation and playback timing remain unverified.
+
+## Voice status seeking
+
+**Confirmed** in [Android 2.26.43.72](apk/2.26.43.72-status-seek/).
+AeL constructor takes the supplied positive duration or the ShV.A01 file
+duration. AJ6.onProgressChanged case zero samples the bound bar and forwards
+the user flag. AeL.A02 divides progress by 1000 before multiplying by
+duration in float (3q1.A05), rounds via Math.round (1U5.A02), limits to
+duration minus 51 ms and floors at zero (8t4.A00). It publishes position
+even for a programmatic change. Only the true flag requests a localized
+description through 8zA.setSeekbarContentDescription.
+
+**Confirmed** AJ6.onStartTrackingTouch saves state, publishes 9SZ, pauses
+an attached SZ8, removes callbacks and samples without a description.
+AJ6.onStopTrackingTouch first samples with a description. For 9Sa it
+skips player operations. For 9Sb or a previous 9SZ it seeks if attached
+and posts the tick. For 9Sc it posts first, seeks and resumes if attached,
+then calls HNg.A04. It publishes the resulting state before resetting the
+bubble dimensions through 8zA.A03 and setupPreviewProgressIndicatorSizes.
+SZ8.A03, A0A and A07 identify the player operations by their MediaPlayer
+calls and Opus failure strings.
+
+**Inferred** the names idle, paused and playing follow the actions above.
+**Observed offline** StatusSeek drives the existing SeekBar and returns
+ordered host effects for delayed taps, cancellation, short clips and
+detached players. Use one controller per bound bar and pass enabled touches.
+**Unknown** on device. Player latency, asynchronous observers, resource
+resolution and spoken output have not been tested.
