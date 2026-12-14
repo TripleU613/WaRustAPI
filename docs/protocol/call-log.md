@@ -2992,3 +2992,22 @@ Without a surface expect notify_started and frame 0 with no render request.
 perspective. The trace starts with fresh counters, uses caller-supplied
 port release and readiness, and treats values as opaque. **Unknown** native
 pixels, thread races, thrown exceptions and actual listener delivery.
+
+### Queued video textures
+
+**Confirmed** in [Android 2.26.43.72](apk/2.26.43.72-call-texture/).
+T13.renderTexture removes pending message 6 before submitting its replacement
+through A00. A rejected submission therefore loses the earlier work. RQQ
+case 6 checks A07 before Seu.A02. An unavailable renderer logs -6 and
+a released texture (name zero) yields -7 without swapping. Seu reads the
+SurfaceTexture matrix and applies 90 times the signed Java remainder
+(A05 + A04) % 4 about Z. Only positive turns 1, 2 and 3 translate by
+(0,-1), (-1,-1) and (-1,0) respectively. RQQ swaps after rendering.
+A failed swap logs -3. Success posts TB2 case 9, which calls the same
+T13.A04 notification method as native frames.
+
+Use these operations after successful EGL initialization
+`[{"create":["texture",true]},{"texture":[[1,2],true]},{"texture":[[3,4],true]},{"deliver_texture":{"ready":true,"id":7,"turns":[1,0],"swap":true,"posted":true}},"texture_started"]`.
+Expect arguments [3,4] and notification only at callback dispatch.
+**Inferred** the trace uses explicit serialized delivery and holder snapshots.
+**Unknown** native pixels, device floating-point rounding and runtime exceptions.

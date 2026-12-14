@@ -17,6 +17,12 @@ pub enum Window {
 #[derive(Debug, Clone, Copy, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum Operation {
+    /// Replace message 6 with two arguments and a sendMessage result.
+    Texture([i32; 2], bool),
+    /// Dispatch pending message 6.
+    DeliverTexture(super::texture::Delivery),
+    /// Run one accepted TB2(9) callback.
+    TextureStarted,
     /// T13.renderNativeFrame.
     Frame(super::native_frame::Frame),
     /// T13.clearRendererStarted.
@@ -43,6 +49,10 @@ pub enum Operation {
 #[derive(Debug, PartialEq, Eq, Serialize)]
 #[serde(rename_all = "snake_case")]
 pub enum Request {
+    /// OES texture name, arguments and transform.
+    RenderTexture(i32, [i32; 2], super::texture::Transform),
+    /// Post the render-start callback.
+    PostStarted,
     /// Attempt to post the callable.
     Post,
     /// Forwarded long and five integers.
@@ -75,6 +85,10 @@ pub enum Request {
 #[derive(Debug, PartialEq, Eq, Serialize)]
 #[serde(rename_all = "snake_case")]
 pub enum ResultCode {
+    /// Logged texture diagnostic. The Java method returns void.
+    TextureDiagnostic(i32),
+    /// No pending message 6.
+    NoTexture,
     /// T13.renderNativeFrame return value.
     Frame(i32),
     /// Returned normally.
@@ -112,6 +126,7 @@ pub struct Step {
 
 #[derive(Default)]
 struct Handles {
+    textures: super::texture::Queue,
     counters: super::native_frame::Counters,
     gate: bool,
     surface: bool,
@@ -148,6 +163,11 @@ impl Handles {
     fn apply(&mut self, op: Operation, calls: &mut Vec<Request>) -> ResultCode {
         use ResultCode as R;
         match op {
+            Operation::Texture(args, accepted) => return self.textures.submit(args, accepted),
+            Operation::DeliverTexture(input) => {
+                return self.textures.deliver(input, self.surface, calls);
+            }
+            Operation::TextureStarted => self.textures.notify(&mut self.counters, calls),
             Operation::Frame(frame) => {
                 return self.counters.render(frame, self.gate, self.surface, calls);
             }

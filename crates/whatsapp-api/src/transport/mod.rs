@@ -13,10 +13,13 @@
     feature = "experimental-transport"
 ))]
 pub mod abprops;
-#[cfg(all(
-    feature = "experimental-signal-crypto",
-    feature = "experimental-noise",
-    feature = "experimental-transport"
+#[cfg(any(
+    feature = "experimental-registration-https",
+    all(
+        feature = "experimental-signal-crypto",
+        feature = "experimental-noise",
+        feature = "experimental-transport"
+    )
 ))]
 mod account_authority;
 #[cfg(all(

@@ -36,6 +36,8 @@ pub mod roster;
 pub mod screen_port;
 /// Screen sharing tile lists.
 pub mod share;
+/// Queued external texture rendering.
+pub mod texture;
 /// Call tile updates after bitmap work.
 pub mod tiles;
 

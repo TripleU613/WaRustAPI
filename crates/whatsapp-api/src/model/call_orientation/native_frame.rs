@@ -89,11 +89,17 @@ impl Counters {
             if self.misses >= 8 { -6 } else { 0 }
         };
         // T13.renderNativeFrame 0022 tests only the return value.
-        if code == 0 && !self.started {
+        if code == 0 {
+            self.notify(calls);
+        }
+        ResultCode::Frame(code)
+    }
+
+    pub(super) fn notify(&mut self, calls: &mut Vec<Request>) {
+        if !self.started {
             self.started = true;
             calls.push(Request::NotifyStarted);
         }
-        ResultCode::Frame(code)
     }
 }
 

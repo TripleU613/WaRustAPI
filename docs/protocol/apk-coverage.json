@@ -92,8 +92,8 @@
     },
     {
       "apk_sha256": "887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e",
-      "bundles": 554,
-      "topics": 3559,
+      "bundles": 555,
+      "topics": 3567,
       "version": "2.26.43.72"
     }
   ],
@@ -159,12 +159,12 @@
       "crates/whatsapp-api/src/model/call_orientation/aspect.rs": 5,
       "crates/whatsapp-api/src/model/call_orientation/back.rs": 5,
       "crates/whatsapp-api/src/model/call_orientation/egl.rs": 25,
-      "crates/whatsapp-api/src/model/call_orientation/egl_surface.rs": 20,
+      "crates/whatsapp-api/src/model/call_orientation/egl_surface.rs": 28,
       "crates/whatsapp-api/src/model/call_orientation/fold.rs": 6,
       "crates/whatsapp-api/src/model/call_orientation/frames.rs": 6,
       "crates/whatsapp-api/src/model/call_orientation/grid.rs": 6,
       "crates/whatsapp-api/src/model/call_orientation/mode.rs": 6,
-      "crates/whatsapp-api/src/model/call_orientation/native_frame.rs": 11,
+      "crates/whatsapp-api/src/model/call_orientation/native_frame.rs": 19,
       "crates/whatsapp-api/src/model/call_orientation/order.rs": 16,
       "crates/whatsapp-api/src/model/call_orientation/pin.rs": 12,
       "crates/whatsapp-api/src/model/call_orientation/pip.rs": 12,
@@ -175,6 +175,7 @@
       "crates/whatsapp-api/src/model/call_orientation/roster.rs": 6,
       "crates/whatsapp-api/src/model/call_orientation/screen_port.rs": 7,
       "crates/whatsapp-api/src/model/call_orientation/share.rs": 7,
+      "crates/whatsapp-api/src/model/call_orientation/texture.rs": 8,
       "crates/whatsapp-api/src/model/call_orientation/tiles.rs": 6,
       "crates/whatsapp-api/src/model/channel_status.rs": 7,
       "crates/whatsapp-api/src/model/dimensions.rs": 3,
@@ -455,7 +456,7 @@
     },
     "missing": [],
     "scope": "crates/whatsapp-api/src/**/*.rs excluding generated proto code",
-    "total": 448,
+    "total": 449,
     "uncited": [
       "crates/whatsapp-api/src/binary/mod.rs",
       "crates/whatsapp-api/src/capabilities.rs",
@@ -770,6 +771,6 @@
         "topic": "writer"
       }
     ],
-    "total": 4777
+    "total": 4785
   }
 }
