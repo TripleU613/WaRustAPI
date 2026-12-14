@@ -1,0 +1,66 @@
+# APK-derived structural disassembly: LX/Pm4;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A00(LLLI) flags=0x9 registers=12
+  # full signature: LX/Pm4;->A00(LX/PRg;LX/Qfp;I)LX/NqE;
+  0000..0004 op=22 new-instance v2, LX/Q5v;
+  0004..000a op=70 invoke-direct {v2}, Ljava/lang/Object;-><init>()V
+  000a..000e op=59 iput v11, v2, LX/Q5v;->A00:I
+  000e..0012 op=15 const/high16 v1, #0x3f800000
+  0012..0014 op=12 const/4 v0, #0x0
+  0014..001a op=71 invoke-static {v9, v2, v10, v1, v0}, LX/Pfj;->A00(LX/PRg;LX/RBy;LX/Qfp;FZ)Ljava/util/ArrayList;
+  001a..001c op=0c move-result-object v8
+  001c..001e op=12 const/4 v9, #0x0
+  001e..0024 op=6e invoke-virtual {v8}, Ljava/util/AbstractCollection;->size()I
+  0024..0026 op=0a move-result v0
+  0026..002a op=35 if-ge v9, v0, +0x56
+  002a..0030 op=6e invoke-virtual {v8, v9}, Ljava/util/AbstractList;->get(I)Ljava/lang/Object;
+  0030..0032 op=0c move-result-object v4
+  0032..0036 op=1f check-cast v4, LX/Pnn;
+  0036..003a op=54 iget-object v11, v4, LX/Pnn;->A0E:Ljava/lang/Object;
+  003a..003e op=1f check-cast v11, LX/PLe;
+  003e..0042 op=54 iget-object v10, v4, LX/Pnn;->A08:Ljava/lang/Object;
+  0042..0046 op=1f check-cast v10, LX/PLe;
+  0046..004a op=38 if-eqz v11, +0x40
+  004a..004e op=38 if-eqz v10, +0x3e
+  004e..0052 op=54 iget-object v3, v11, LX/PLe;->A00:[F
+  0052..0054 op=21 array-length v2, v3
+  0054..0058 op=54 iget-object v1, v10, LX/PLe;->A00:[F
+  0058..005a op=21 array-length v0, v1
+  005a..005e op=32 if-eq v2, v0, +0x36
+  005e..0062 op=90 add-int v7, v2, v0
+  0062..0066 op=23 new-array v6, v7, [F
+  0066..0068 op=12 const/4 v5, #0x0
+  0068..006e op=71 invoke-static {v3, v5, v6, v5, v2}, Ljava/lang/System;->arraycopy(Ljava/lang/Object;ILjava/lang/Object;II)V
+  006e..0074 op=71 invoke-static {v1, v5, v6, v2, v0}, Ljava/lang/System;->arraycopy(Ljava/lang/Object;ILjava/lang/Object;II)V
+  0074..007a op=71 invoke-static {v6}, Ljava/util/Arrays;->sort([F)V
+  007a..007e op=15 const/high16 v4, #0x7fc00000
+  007e..0080 op=12 const/4 v3, #0x0
+  0080..0082 op=12 const/4 v2, #0x0
+  0082..0086 op=35 if-ge v3, v7, +0x11
+  0086..008a op=44 aget v1, v6, v3
+  008a..008e op=2d cmpl-float v0, v1, v4
+  008e..0092 op=38 if-eqz v0, +0x8
+  0092..0096 op=4b aput v1, v6, v2
+  0096..009a op=d8 add-int/lit8 v2, v2, #0x1
+  009a..009e op=44 aget v4, v6, v3
+  009e..00a2 op=d8 add-int/lit8 v3, v3, #0x1
+  00a2..00a4 op=28 goto -0x10
+  00a4..00aa op=71 invoke-static {v6, v5, v2}, Ljava/util/Arrays;->copyOfRange([FII)[F
+  00aa..00ac op=0c move-result-object v0
+  00ac..00b2 op=6e invoke-virtual {v11, v0}, LX/PLe;->A00([F)LX/PLe;
+  00b2..00b4 op=0c move-result-object v1
+  00b4..00ba op=6e invoke-virtual {v10, v0}, LX/PLe;->A00([F)LX/PLe;
+  00ba..00bc op=0c move-result-object v0
+  00bc..00c0 op=22 new-instance v4, LX/Pnn;
+  00c0..00c6 op=70 invoke-direct {v4, v1, v0}, LX/Pnn;-><init>(Ljava/lang/Object;Ljava/lang/Object;)V
+  00c6..00cc op=6e invoke-virtual {v8, v9, v4}, Ljava/util/AbstractList;->set(ILjava/lang/Object;)Ljava/lang/Object;
+  00cc..00d0 op=d8 add-int/lit8 v9, v9, #0x1
+  00d0..00d2 op=28 goto -0x59
+  00d2..00d6 op=22 new-instance v0, LX/NqE;
+  00d6..00dc op=70 invoke-direct {v0, v8}, LX/Q5f;-><init>(Ljava/util/List;)V
+  00dc..00de op=11 return-object v0
+  # exception table: 0 try range(s)
+.end method

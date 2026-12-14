@@ -1,0 +1,50 @@
+# APK-derived structural disassembly: LX/PLe;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A00(LL) flags=0x1 registers=12
+  # full signature: LX/PLe;->A00([F)LX/PLe;
+  0000..0002 op=21 array-length v8, v11
+  0002..0006 op=23 new-array v7, v8, [I
+  0006..0008 op=12 const/4 v6, #0x0
+  0008..000c op=35 if-ge v6, v8, +0x3c
+  000c..0010 op=44 aget v9, v11, v6
+  0010..0014 op=54 iget-object v2, v10, LX/PLe;->A00:[F
+  0014..001a op=71 invoke-static {v2, v9}, Ljava/util/Arrays;->binarySearch([FF)I
+  001a..001c op=0a move-result v1
+  001c..0020 op=3a if-ltz v1, +0xb
+  0020..0024 op=54 iget-object v0, v10, LX/PLe;->A01:[I
+  0024..0028 op=44 aget v0, v0, v1
+  0028..002c op=4b aput v0, v7, v6
+  002c..0030 op=d8 add-int/lit8 v6, v6, #0x1
+  0030..0032 op=28 goto -0x14
+  0032..0036 op=d8 add-int/lit8 v0, v1, #0x1
+  0036..0038 op=7b neg-int v5, v0
+  0038..003c op=39 if-nez v5, +0x8
+  003c..0040 op=54 iget-object v1, v10, LX/PLe;->A01:[I
+  0040..0042 op=12 const/4 v0, #0x0
+  0042..0046 op=44 aget v0, v1, v0
+  0046..0048 op=28 goto -0xf
+  0048..004c op=54 iget-object v4, v10, LX/PLe;->A01:[I
+  004c..004e op=21 array-length v0, v4
+  004e..0052 op=d8 add-int/lit8 v0, v0, #0xff (-1)
+  0052..0056 op=33 if-ne v5, v0, +0x5
+  0056..005a op=44 aget v0, v4, v0
+  005a..005c op=28 goto -0x19
+  005c..0060 op=d8 add-int/lit8 v0, v5, #0xff (-1)
+  0060..0064 op=44 aget v3, v2, v0
+  0064..0068 op=44 aget v2, v2, v5
+  0068..006c op=44 aget v1, v4, v0
+  006c..0070 op=44 aget v0, v4, v5
+  0070..0072 op=c7 ?? v9, v3
+  0072..0074 op=c7 ?? v2, v3
+  0074..0076 op=c9 ?? v9, v2
+  0076..007c op=71 invoke-static {v9, v1, v0}, LX/PfA;->A02(FII)I
+  007c..007e op=0a move-result v0
+  007e..0080 op=28 goto -0x2b
+  0080..0084 op=22 new-instance v0, LX/PLe;
+  0084..008a op=70 invoke-direct {v0, v11, v7}, LX/PLe;-><init>([F[I)V
+  008a..008c op=11 return-object v0
+  # exception table: 0 try range(s)
+.end method

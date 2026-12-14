@@ -19,7 +19,7 @@ fn encoded(v: f32) -> f32 {
     }
 }
 
-fn channel(a: f32, b: f32, t: f32) -> f32 {
+pub(super) fn channel(a: f32, b: f32, t: f32) -> f32 {
     // PfA.A02 linearizes RGB before mixing, then rounds back to bytes.
     if a == b {
         return a;
@@ -62,29 +62,10 @@ fn rgb(src: &Value) -> Option<[f32; 3]> {
 fn gradient(item: &mut ShapeItem, frame: f32, end: f32) -> Option<()> {
     let data = item.gradient_data()?;
     let (a, b, t) = endpoints(&data.colors, frame, end)?;
-    let (a, b) = (a.as_array()?, b.as_array()?);
-    let stop_end = data.point_count.checked_mul(4)?;
-    if stop_end == 0
-        || stop_end > a.len()
-        || a.len() != b.len()
-        || !(a.len() - stop_end).is_multiple_of(2)
-    {
-        return None;
-    }
-    let mut values = Vec::with_capacity(a.len());
-    for (i, (a, b)) in a.iter().zip(b).enumerate() {
-        let (x, y) = (a.as_f64()? as f32, b.as_f64()? as f32);
-        // Q5v.CQu packs RGB bytes. PjH.A06 0244..0272 interpolates
-        // stop positions separately from PfA.A02 colors.
-        let v = if i < stop_end && i % 4 != 0 {
-            let byte = |n: f32| (n.clamp(0., 1.) * 255.).trunc() / 255.;
-            channel(byte(x), byte(y), t)
-        } else {
-            x + (y - x) * t
-        };
-        values.push(v);
-    }
-    item.extra.get_mut("g")?["k"] = json!({"a":0,"k":values});
+    let (count, values) = super::was_gradient::sample(a, b, data.point_count, t)?;
+    let g = item.extra.get_mut("g")?;
+    g["p"] = count.into();
+    g["k"] = json!({"a":0,"k":values});
     Some(())
 }
 

@@ -1,0 +1,41 @@
+{
+  "gradientPLeA00": {
+    "class": "LX/PLe;",
+    "file": "gradientPLeA00.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A00",
+    "method_shorty": "LL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/store/sticker_pack/was_gradient.rs"
+    ]
+  },
+  "gradientPm4A00": {
+    "class": "LX/Pm4;",
+    "file": "gradientPm4A00.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A00",
+    "method_shorty": "LLLI",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/store/sticker_pack/was_gradient.rs"
+    ]
+  },
+  "gradientQ5vCQu": {
+    "class": "LX/Q5v;",
+    "file": "gradientQ5vCQu.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "CQu",
+    "method_shorty": "LLF",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/store/sticker_pack/was_gradient.rs"
+    ]
+  }
+}

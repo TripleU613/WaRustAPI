@@ -790,6 +790,32 @@ mod tests {
         }
     }
 
+    #[test]
+    fn opacity_only_stops_survive_static_and_unequal_gradient_frames() {
+        let mut root: Value = serde_json::from_str(VECTOR).unwrap();
+        let base = serde_json::json!([0, 1, 0, 0, 1, 1, 0, 0]);
+        let notch = serde_json::json!([0, 1, 0, 0, 1, 1, 0, 0, 0, 1, 0.5, 0, 1, 1]);
+        for (colors, expected) in [
+            (serde_json::json!({"a":0,"k":notch}), 0),
+            (
+                serde_json::json!({"a":1,"k":[{"t":2,"s":base,"e":notch},{"t":12}]}),
+                128,
+            ),
+        ] {
+            root["layers"][0]["shapes"][1] = serde_json::json!({"ty":"gf","t":1,"o":{"k":100},
+               "s":{"k":[32,32]},"e":{"k":[96,32]},"g":{"p":2,"k":colors}});
+            let pixels = image::load_from_memory(&render(&root.to_string()).unwrap())
+                .unwrap()
+                .to_rgba8();
+            let alpha = pixels.get_pixel(32, 32)[3];
+            assert!(
+                alpha.abs_diff(expected) < 12,
+                "got {alpha}, expected near {expected}"
+            );
+            assert!(pixels.get_pixel(18, 32)[3] > 200);
+        }
+    }
+
     fn nested() -> Value {
         let mut root: Value = serde_json::from_str(VECTOR).unwrap();
         let shapes = root["layers"].take();
