@@ -2791,11 +2791,32 @@
       "description": "Scan UTF-16 text for standalone paired-bar ranges using feature_56cd and limit_input from 1mz.A00. Returns kind 15 ranges without masking text."
     },
     {
+      "symbol": "whatsapp_api::model::call_log::OrdinaryReminderStyles::detect_spanned",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Detect formatting with half-open LX/Key exclusions in original signed UTF-16 coordinates. Detached endpoints are ignored."
+    },
+    {
+      "symbol": "whatsapp_api::model::call_log::OrdinaryReminderStyles::strip_spanned",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Scan with LX/Key exclusions and strip markers. Batch mode updates all supplied positions in place, retaining order."
+    },
+    {
+      "symbol": "whatsapp_api::model::call_log::ReminderMarkup::strip_with_spans",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Apply resolved ranges and remap existing positions through batch removal. Returns None for sequential edits with positions."
+    },
+    {
       "symbol": "whatsapp_api::model::call_log::OrdinaryReminderStyles",
       "x-cli": null,
       "x-transport": ["library"],
       "x-live": false,
-      "description": "Ordinary plain-string parser for feature 0x5d63 with limit_input and removal strategy."
+      "description": "Ordinary text parser for feature 0x5d63 with limit_input and removal strategy."
     },
     {
       "symbol": "whatsapp_api::model::call_log::OrdinaryReminderStyles::detect",

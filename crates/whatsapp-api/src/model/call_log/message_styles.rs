@@ -1,12 +1,12 @@
-//! Android 2.26.43.72 Ici.A0C ordinary plain-string branch through Icn.A02.
+//! Android 2.26.43.72 Ici.A0C ordinary formatting branch through Icn.A02.
 use super::{ReminderMarkup, ReminderRange, ReminderRemoval, ReminderTextStep, message_mask};
 use icu_properties::{
     CodePointMapData,
     props::{GeneralCategory, GeneralCategoryGroup},
 };
+use std::ops::Range;
 
-/// Plain ordinary reminders with the 0x5d63 parser selected. Android
-/// Spanned inputs carrying pre-existing exclusion spans are outside this API.
+/// Ordinary reminders with the 0x5d63 parser selected.
 #[derive(Clone, Copy, Debug)]
 pub struct OrdinaryReminderStyles {
     /// 1mz.A00 input to Ici.A00.
@@ -61,19 +61,46 @@ impl OrdinaryReminderStyles {
     /// Return content ranges in Android completion order for bold, italic,
     /// strikethrough, inline code and fenced code. Keep all offsets in UTF-16.
     pub fn detect(self, text: &[u16]) -> Vec<ReminderRange> {
+        self.detect_spanned(text, &[])
+    }
+
+    /// Detect styles with original Android LX/Key span coordinates. These
+    /// half-open UTF-16 intervals suppress marker recognition within them.
+    /// Ignore detached spans with either endpoint equal to -1.
+    pub fn detect_spanned(self, text: &[u16], key_spans: &[Range<i32>]) -> Vec<ReminderRange> {
+        // Icw.A00 filters detached endpoints. Icn.A02 tests membership
+        // regardless of list order, so a sorted sweep handles overlaps.
+        let mut spans: Vec<_> = key_spans
+            .iter()
+            .filter(|s| s.start != -1 && s.end != -1 && s.start < s.end)
+            .map(|s| s.start.max(0) as usize..s.end.max(0) as usize)
+            .collect();
+        spans.sort_unstable_by_key(|r| r.start);
+        let mut pending = spans.into_iter().peekable();
+        let mut until = 0;
         let limit = message_mask::range_limit(self.limit_input);
         let mut out = Vec::new();
         let mut open = [None; 4];
         let mut fence = None;
         let mut closed = None;
-        let mut prev = 32;
+        let mut history = [32, 32];
         for (i, &unit) in text.iter().enumerate() {
+            while let Some(span) = pending.next_if(|r| r.start <= i) {
+                until = until.max(span.end);
+            }
+            if i < until {
+                // Icn.A02 0092–00a2 keeps pending styles and fences.
+                history = [0xfffc; 2];
+                continue;
+            }
+            let [older, prev] = history;
+            history = [prev, unit];
             let next = text.get(i + 1).copied().unwrap_or(32);
             let after = text.get(i + 2).copied().unwrap_or(32);
             // Icn.A02 021e–0256 and 04d6–0528.
             let slot = match unit {
                 42 if matches!(next, 0xfe0f | 0x20e3) => {
-                    prev = 32;
+                    history[1] = 32;
                     continue;
                 }
                 42 => Some(0),
@@ -114,7 +141,7 @@ impl OrdinaryReminderStyles {
                 }
             } else if unit == 96
                 && i >= 2
-                && text[i - 2..i] == [96, 96]
+                && [older, prev] == [96, 96]
                 && closed.is_none_or(|end| end < i - 2)
             {
                 // Icn.A02 025a–0358. The fence survives LF and empty candidates.
@@ -140,7 +167,6 @@ impl OrdinaryReminderStyles {
             } else if unit == 10 {
                 open.fill(None);
             }
-            prev = unit;
         }
         out
     }
@@ -152,6 +178,23 @@ impl OrdinaryReminderStyles {
             removal: self.removal,
         }
         .strip(text)
+    }
+
+    /// Scan with LX/Key exclusions and remove markers. Pass all existing
+    /// span positions separately for batch remapping. Preserve their flags
+    /// and identities in the same order outside this plain-text model.
+    /// Sequential removal supports only an empty positions slice.
+    pub fn strip_spanned(
+        self,
+        text: Vec<u16>,
+        key_spans: &[Range<i32>],
+        positions: &mut [Range<i32>],
+    ) -> Option<Vec<u16>> {
+        ReminderMarkup {
+            ranges: &self.detect_spanned(&text, key_spans),
+            removal: self.removal,
+        }
+        .strip_with_spans(text, positions)
     }
 
     /// Handle only the Ordinary stage. Forward other stages unchanged to next.
@@ -253,6 +296,58 @@ mod tests {
         assert_eq!(
             format(ReminderTextStep::Ordinary, units("*a*")),
             Some(units("a"))
+        );
+    }
+
+    #[test]
+    fn exclusions_keep_open_styles_and_original_lookahead() {
+        let text = units("*a _b_ c*");
+        let mut spans = [3..6, 0..9, 1..1, 9..9];
+        assert_eq!(
+            STYLE.strip_spanned(text, &[4..6, 3..5], &mut spans),
+            Some(units("a _b_ c"))
+        );
+        assert_eq!(spans, [2..5, 0..7, 0..0, 7..7]);
+        for (raw, span, want) in [
+            ("*a*", -1..3, "a"),
+            ("*a*", Range { start: 0, end: -1 }, "a"),
+            ("*a*", 0..1, "*a*"),
+            ("*a*", 2..3, "*a*"),
+            ("*a*", 1..1, "a"),
+            ("a*x*", 0..1, "ax"),
+            ("*x*a", 3..4, "*x*a"),
+            ("*a\nb*", 2..3, "a\nb"),
+            ("```x```", 1..2, "```x```"),
+        ] {
+            assert_eq!(
+                STYLE.strip_spanned(units(raw), &[span], &mut []),
+                Some(units(want)),
+                "{raw}"
+            );
+        }
+    }
+
+    #[test]
+    fn span_positions_clamp_and_preserve_duplicate_order() {
+        let mut spans = [-4..100, 2..4, 2..4, 4..6, 0..2];
+        assert_eq!(
+            STYLE.strip_spanned(units("*_😀_*"), &[], &mut spans),
+            Some(units("😀"))
+        );
+        assert_eq!(spans, [0..2, 0..2, 0..2, 2..2, 0..0]);
+        let sequential = OrdinaryReminderStyles {
+            removal: ReminderRemoval::Sequential,
+            ..STYLE
+        };
+        let old = spans.clone();
+        assert_eq!(
+            sequential.strip_spanned(units("*x*"), &[], &mut spans),
+            None
+        );
+        assert_eq!(spans, old);
+        assert_eq!(
+            sequential.strip_spanned(units("*x*"), std::slice::from_ref(&(0..1)), &mut []),
+            Some(units("*x*"))
         );
     }
 }

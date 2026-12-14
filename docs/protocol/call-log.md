@@ -2249,5 +2249,28 @@ subtracts width from end before adding one.
 **Inferred.** OrdinaryReminderStyles keeps completion order and projects
 plain content through the existing removal strategies. Wrap the mention
 formatter to scan before mention substitution.
-**Unknown.** The alternate parser, Android exclusion spans, device Unicode
+**Unknown.** The alternate parser, device Unicode
 version and handset output remain unverified.
+
+
+### Reminder span exclusions
+
+**Confirmed in Android 2.26.43.72.** [Icw.A00](apk/2.26.43.72-call-reminder-rich-styles/previewIcwA00.txt)
+requests LX/Key spans and skips a pair when either endpoint is -1.
+[Icn.A02](apk/2.26.43.72-call-reminder-rich-styles/previewIcnA02.txt)
+0042–00a2 skips a unit if any interval contains it, including the start
+and excluding the end. It sets both history registers to U+FFFC without
+clearing pending openers. Forward lookups still use the underlying text.
+[Icg.A05](apk/2.26.43.72-call-reminder-rich-markers/previewIcgA05.txt)
+00e2–01d8 snapshots all existing spans, counts retained units before each
+original boundary including the final one, and reinstalls the spans with
+original flags. [0HS.A02](apk/2.26.43.72-call-reminder-rich-bounds/preview0HSA02.txt)
+clamps each endpoint to the original text bounds before mapping.
+
+**Inferred.** Sorting the LX/Key ranges and tracking the furthest end
+preserves the membership test for overlapping ranges. Supply all existing
+positions separately to OrdinaryReminderStyles::strip_spanned. Their
+order is stable so callers can retain flags and object identities.
+**Unknown.** Android span callbacks, automatic selection of LX/Key objects
+from a handset and sequential edit affinity remain unverified. Rust
+declines sequential endpoint remapping when there are edits.

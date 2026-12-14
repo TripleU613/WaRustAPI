@@ -1,0 +1,15 @@
+{
+  "preview0HSA02": {
+    "class": "LX/0HS;",
+    "file": "preview0HSA02.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A02",
+    "method_shorty": "IIII",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log/message_rich.rs"
+    ]
+  }
+}

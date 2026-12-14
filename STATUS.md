@@ -1,3 +1,5 @@
+**Reminder spans (2026-12-13, offline).** [Exclusions and batch remapping](docs/protocol/call-log.md#reminder-span-exclusions) now handle supplied Android span positions. Sequential edit affinity and handset behavior remain open.
+
 **Ordinary reminder styles (2026-12-13, offline).** [Plain reminders](docs/protocol/call-log.md#ordinary-reminder-style-detection) detect nested styles and code under 0x5d63. Alternate parsing and handset agreement remain open.
 
 **Special spoiler detection (2026-12-13, offline).** [Paired bars](docs/protocol/call-log.md#special-spoiler-detection) now produce kind 15 ranges automatically with the Android limit. Mixed styles and handset behavior remain open.

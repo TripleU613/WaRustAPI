@@ -43,7 +43,18 @@ impl std::fmt::Debug for ReminderMarkup<'_> {
 impl<'a> ReminderMarkup<'a> {
     /// Remove complete marker sides independently. Invalid content offsets or
     /// inconsistent intermediate edits return None without exposing partial text.
-    pub fn strip(self, mut text: Vec<u16>) -> Option<Vec<u16>> {
+    pub fn strip(self, text: Vec<u16>) -> Option<Vec<u16>> {
+        self.strip_with_spans(text, &mut [])
+    }
+
+    /// Remap UTF-16 span endpoints through the batch deletion table.
+    /// With no ranges the input and positions remain unchanged. Sequential
+    /// edits with supplied positions require Android span behavior and return None.
+    pub fn strip_with_spans(
+        self,
+        mut text: Vec<u16>,
+        positions: &mut [std::ops::Range<i32>],
+    ) -> Option<Vec<u16>> {
         if self.ranges.is_empty() {
             return Some(text);
         }
@@ -66,9 +77,26 @@ impl<'a> ReminderMarkup<'a> {
                         removed[r.end..r.end + r.width].fill(true);
                     }
                 }
+                if !positions.is_empty() {
+                    // Icg.A05 00e2–0120 maps every input boundary including
+                    // length. 01aa–01ce clamps with 0HS.A02 before lookup.
+                    let len = i32::try_from(text.len()).ok()?;
+                    let mut map = Vec::with_capacity(text.len() + 1);
+                    let mut kept = 0;
+                    for &drop_unit in &removed {
+                        map.push(kept);
+                        kept += i32::from(!drop_unit);
+                    }
+                    map.push(kept);
+                    for span in positions {
+                        span.start = map[span.start.clamp(0, len) as usize];
+                        span.end = map[span.end.clamp(0, len) as usize];
+                    }
+                }
                 let mut flags = removed.into_iter();
                 text.retain(|_| flags.next() == Some(false));
             }
+            ReminderRemoval::Sequential if !positions.is_empty() => return None,
             ReminderRemoval::Sequential => {
                 let mut ranges = self.ranges.to_vec();
                 for i in 0..ranges.len() {
