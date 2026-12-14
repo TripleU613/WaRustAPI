@@ -1,4 +1,6 @@
 //! In-memory sticker pack reader for already decrypted local ZIP bytes.
+mod animation;
+pub use animation::PackAnimation;
 mod content;
 use super::StickerPack;
 use std::{
@@ -296,7 +298,7 @@ mod tests {
     use super::*;
     use std::io::Write;
     use zip::write::SimpleFileOptions;
-    fn pack(labels: &[&str]) -> StickerPack {
+    pub(super) fn pack(labels: &[&str]) -> StickerPack {
         StickerPack {
             id: String::new(),
             name: String::new(),
@@ -324,7 +326,7 @@ mod tests {
             origin_code: None,
         }
     }
-    fn archive(entries: &[(&str, &[u8])]) -> Vec<u8> {
+    pub(super) fn archive(entries: &[(&str, &[u8])]) -> Vec<u8> {
         let mut zip = zip::ZipWriter::new(Cursor::new(Vec::new()));
         for &(name, data) in entries {
             zip.start_file(

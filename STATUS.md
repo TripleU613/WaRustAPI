@@ -1,3 +1,5 @@
+**WAS animations (2026-12-13, offline).** [Animation loading](docs/protocol/sticker-packs.md#was-animation-properties) resolves embedded and overridden custom properties. Invalid nonblank overrides now prevent local content hashing. Handset rendering remains unverified.
+
 **Sticker content hashes (2026-12-13, offline).** [WebP and WAS handlers](docs/protocol/sticker-packs.md#sticker-content-hashes) now compute separate content digests from validated local files. Native validation and handset comparison remain open.
 
 **Sticker file metadata (2026-12-13, offline).** [Archive records](docs/protocol/sticker-packs.md#sticker-file-metadata) expose nominal size, file length and cached SHA-256. Format-specific metadata and handset display remain unverified.

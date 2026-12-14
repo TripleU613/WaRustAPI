@@ -3082,7 +3082,21 @@
       "x-cli": null,
       "x-transport": ["library"],
       "x-live": false,
-      "description": "Return an optional WebP or WAS content digest by manifest index. was_limit_bytes bounds nested animation reads. Requires sticker-archives and prior validation."
+      "description": "Return an optional WebP or WAS content digest by manifest index. was_limit_bytes bounds each nested read. A rejected WAS metadata override prevents hashing. Requires sticker-archives and prior validation."
+    },
+    {
+      "symbol": "whatsapp_api::model::sticker_pack::PackAnimation",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Private animation_json, optional metadata wrapper and overridden flag for a local WAS sticker. Requires sticker-archives."
+    },
+    {
+      "symbol": "whatsapp_api::model::sticker_pack::PackArchive::animation",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Read validated WAS animation text and effective properties by manifest index. was_limit_bytes applies separately to each inner stream. Requires sticker-archives."
     },
     {
       "symbol": "whatsapp_api::model::sticker_pack::StickerPack::read_archive",

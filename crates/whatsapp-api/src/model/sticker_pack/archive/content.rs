@@ -131,37 +131,7 @@ fn strip(text: &mut String, key: &str) -> Option<()> {
 }
 
 pub(super) fn was(bytes: &[u8], limit: u64) -> Option<String> {
-    use std::io::{Cursor, Read};
-    // 9IN.A02 searches the initial entry and up to 20 successors.
-    // The override entry never contributes to 9zN.A00 (9Hy.A03).
-    let mut zip = zip::ZipArchive::new(Cursor::new(bytes)).ok()?;
-    if zip.len() > super::MAX_RECORDS
-        || zip.has_duplicate_names()
-        || zip.has_overlapping_entries().ok()?
-    {
-        return None;
-    }
-    let name = "animation/animation.json";
-    if zip.index_for_name(name)? > 20 {
-        return None;
-    }
-    let entry = zip.by_name(name).ok()?;
-    let size = entry.size();
-    // 9IN.A00 budgets one more 8192-byte read. Local expansion cap
-    // and complete-entry requirement avoid hashing truncated animations.
-    if !entry.is_file()
-        || entry.is_symlink()
-        || size == 0
-        || size > 8 * 1024 * 1024
-        || size + super::BLOCK > limit
-    {
-        return None;
-    }
-    let mut text = String::new();
-    entry.take(size + 1).read_to_string(&mut text).ok()?;
-    if text.len() as u64 != size {
-        return None;
-    }
+    let mut text = super::animation::load(bytes, limit)?.animation_json;
     // ABT.A0A runs A01 in order. It strips whitespace even in strings.
     text.retain(|c| !c.is_whitespace());
     strip(&mut text, r#""metadata":{"#)?;

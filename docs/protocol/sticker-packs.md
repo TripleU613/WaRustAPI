@@ -140,3 +140,33 @@ branch. Android's separate null MIME fallback is unreachable here.
 **Unknown.** Runtime WAS budget, malformed input equivalence, unusual Unicode
 whitespace, differences between ZIP directory and stream order, and handset
 results. These digests do not establish media validity.
+
+### WAS animation properties
+
+**Confirmed in Android 2.26.43.72.** [9IN.A02](apk/2.26.43.72-sticker-was-entries/preview9INA02.txt)
+checks the initial ZIP entry and up to 20 successors. [9Hy.A03](apk/2.26.43.72-sticker-was-input/preview9HyA03.txt)
+decodes animation/animation.json and its .overridden_metadata sibling as UTF-8.
+[0Cf.A0q](apk/2.26.43.72-sticker-animation-metadata/preview0CfA0q.txt)
+and [0Fv.A01](apk/2.26.43.72-sticker-animation-text/preview0FvA01.txt)
+test the override for blank text. Nonblank text passes through
+[3q0.A1B](apk/2.26.43.72-sticker-animation-metadata/preview3q0A1B.txt)
+as a JSONObject. The object becomes the sole customProps value in a new wrapper.
+The JSONException handler returns null, so a rejected override can prevent
+loading even though valid overrides are excluded from the content digest.
+
+For absent or blank overrides, [9f1.A00](apk/2.26.43.72-sticker-animation-metadata/preview9f1A00.txt)
+finds the first quoted customProps key followed by a colon and opening brace.
+It counts literal braces until depth zero or end of text, then wraps the
+[substring](apk/2.26.43.72-sticker-animation-text/preview2LBA11.txt) in braces.
+This can include text inside strings. The output is not guaranteed valid JSON.
+
+**Inferred mapping.** With sticker-archives enabled, call
+`PackArchive::animation(index, was_limit_bytes)` on validated WAS media.
+`PackAnimation` keeps animation_json, metadata and overridden separate. Reading
+and hashing use the same loader. Both streams independently reserve an extra
+8192 bytes and have a local 8 MiB expansion cap. Rust preserves the override
+object spelling inside the wrapper and accepts strict JSON. Android serializes
+a JSONObject. The ZIP directory supplies entry order locally.
+
+**Unknown.** Exact compatibility for lenient JSON, malformed UTF-8, mismatched
+ZIP ordering, cached Android entries, runtime limits and rendered output.
