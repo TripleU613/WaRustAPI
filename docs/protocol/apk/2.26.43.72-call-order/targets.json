@@ -1,0 +1,119 @@
+{
+  "order8t3A01": {
+    "class": "LX/8t3;",
+    "file": "order8t3A01.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A01",
+    "method_shorty": "IIL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/order.rs"
+    ]
+  },
+  "orderDBbA01": {
+    "class": "LX/DBb;",
+    "file": "orderDBbA01.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A01",
+    "method_shorty": "IL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/order.rs"
+    ]
+  },
+  "orderDmRA00": {
+    "class": "LX/DmR;",
+    "file": "orderDmRA00.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A00",
+    "method_shorty": "LLL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/order.rs"
+    ]
+  },
+  "orderDmRA0D": {
+    "class": "LX/DmR;",
+    "file": "orderDmRA0D.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0D",
+    "method_shorty": "VL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/order.rs"
+    ]
+  },
+  "orderDmRA0F": {
+    "class": "LX/DmR;",
+    "file": "orderDmRA0F.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0F",
+    "method_shorty": "VL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/order.rs"
+    ]
+  },
+  "orderDmRA0H": {
+    "class": "LX/DmR;",
+    "file": "orderDmRA0H.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0H",
+    "method_shorty": "VLL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/order.rs"
+    ]
+  },
+  "orderDmRA0I": {
+    "class": "LX/DmR;",
+    "file": "orderDmRA0I.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0I",
+    "method_shorty": "VLLZ",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/order.rs"
+    ]
+  },
+  "orderDmRA0w": {
+    "class": "LX/DmR;",
+    "file": "orderDmRA0w.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0w",
+    "method_shorty": "L",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/order.rs"
+    ]
+  },
+  "orderFewcompare": {
+    "class": "LX/Few;",
+    "file": "orderFewcompare.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "compare",
+    "method_shorty": "ILL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/order.rs"
+    ]
+  }
+}

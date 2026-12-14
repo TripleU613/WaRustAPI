@@ -1,5 +1,7 @@
 **Animated WAS timing (2026-12-14, offline).** [Scalar keyframes](docs/protocol/sticker-packs.md#animated-time-remapping) support holds, linear segments, cubic easing and incoming control correction on backwards paths. Expressions and unsupported curves retain the host fallback.
 
+**Call tile ordering (offline).** [Rank and partition](docs/protocol/call-log.md#call-tile-ordering) covers the 0138 branch. Later placement remains open.
+
 **Call tile refresh (offline).** [Frame completion](docs/protocol/call-log.md#frame-completion-and-tile-refresh) models cancellation, bitmap replacement and initial focus extraction. Rendering unverified.
 
 **Call grid frames (offline).** [Frame scheduling](docs/protocol/call-log.md#grid-frame-scheduling) projects cache resets, queued participants and lookup results. Rendering unverified.

@@ -1,0 +1,80 @@
+{
+  "apk_sha256": "887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e",
+  "include_exception_tables": true,
+  "include_register_flow": true,
+  "include_method_signatures": true,
+  "targets": {
+    "orderDmRA00": {
+      "class": "LX/DmR;",
+      "method": "A00",
+      "method_shorty": "LLL",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_orientation/order.rs"
+      ]
+    },
+    "orderDmRA0D": {
+      "class": "LX/DmR;",
+      "method": "A0D",
+      "method_shorty": "VL",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_orientation/order.rs"
+      ]
+    },
+    "orderDmRA0I": {
+      "class": "LX/DmR;",
+      "method": "A0I",
+      "method_shorty": "VLLZ",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_orientation/order.rs"
+      ]
+    },
+    "orderDmRA0F": {
+      "class": "LX/DmR;",
+      "method": "A0F",
+      "method_shorty": "VL",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_orientation/order.rs"
+      ]
+    },
+    "orderDmRA0H": {
+      "class": "LX/DmR;",
+      "method": "A0H",
+      "method_shorty": "VLL",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_orientation/order.rs"
+      ]
+    },
+    "orderDmRA0w": {
+      "class": "LX/DmR;",
+      "method": "A0w",
+      "method_shorty": "L",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_orientation/order.rs"
+      ]
+    },
+    "orderFewcompare": {
+      "class": "LX/Few;",
+      "method": "compare",
+      "method_shorty": "ILL",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_orientation/order.rs"
+      ]
+    },
+    "order8t3A01": {
+      "class": "LX/8t3;",
+      "method": "A01",
+      "method_shorty": "IIL",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_orientation/order.rs"
+      ]
+    },
+    "orderDBbA01": {
+      "class": "LX/DBb;",
+      "method": "A01",
+      "method_shorty": "IL",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_orientation/order.rs"
+      ]
+    }
+  }
+}

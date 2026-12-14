@@ -2640,3 +2640,26 @@ and supply current to override the post-worker cache if membership changed.
 **Inferred** pending entries defer the callback until all results arrive.
 **Unknown** on hardware. Only bitmap presence and the initial working list
 are projected. Subsequent tile reinsertion, rendering and timing remain open.
+
+## Call tile ordering
+
+**Confirmed** from [Android 2.26.43.72](apk/2.26.43.72-call-order/).
+This event starts at DmR.A0D 0138 with the working list after any
+reinsertion. With prior entries, A0I sets the first A06 and rank to
+2147483646, maps other nonpositive scores to rank -1, then sorts by
+descending rank and ascending JID (Few.compare 7, DBb.A01). Use unique
+anonymous keys in JID comparison order. Non-first INT_MAX scores are
+rejected when sorting because Java comparator subtraction can overflow.
+A0I restores prior slots 1 through 3 only for positive scores still in the
+first four. At 016e and 0172 the second write wins for an unchanged slot.
+
+Supply focus from A0w. A00 extracts its match. A0T publishes that tile alone.
+Otherwise A0H moves self to the front and retains a separate primary copy
+when A0V holds. A0F promotes the first marked tile when A0r holds. Without a
+match, A1H plus more than eight map entries splits off six. Input assumes
+one tile per map entry. Deferred marks the remaining 0262 path.
+
+Use the orientation command with
+`{"mode":2,"active":false,"transitions":[{"order":{"tiles":[{"key":2,"score":0,"rank":0},{"key":1,"score":4,"rank":4}],"previous":[null],"focus":2}}]}`.
+Primary contains key 2. **Unknown** on hardware. This models list membership
+and ranks, excluding tile styling, A0G processing and final rendering.

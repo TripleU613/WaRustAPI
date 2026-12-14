@@ -10,6 +10,8 @@ pub mod frames;
 pub mod grid;
 /// Picture-in-picture callback sequences.
 pub mod mode;
+/// Call tile ordering and list partition.
+pub mod order;
 /// Picture-in-picture layout callbacks.
 pub mod pip;
 /// Call grid participant filtering.

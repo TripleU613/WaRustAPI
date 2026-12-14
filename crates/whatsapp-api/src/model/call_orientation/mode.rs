@@ -18,6 +18,8 @@ pub struct Trace {
 #[derive(Debug, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum Event {
+    /// DmR.A0D ordering branch at 0138.
+    Order(super::order::Input),
     /// Direct A1t invocation.
     Grid(grid::Grid),
     /// User leaves the activity.
@@ -76,6 +78,8 @@ pub struct Effects {
 #[derive(Debug, Serialize)]
 #[serde(rename_all = "snake_case")]
 pub enum Outcome {
+    /// Ordered candidate lists before A0G.
+    Order(super::order::Lists),
     /// Direct layout result.
     Grid(grid::Placement),
     /// Request result.
@@ -110,6 +114,7 @@ impl Trace {
             .into_iter()
             .map(|event| {
                 let outcome = match event {
+                    Event::Order(input) => Outcome::Order(input.project()?),
                     Event::Grid(g) => Outcome::Grid(g.apply(active, &mut previous)),
                     Event::Leave(mut leave) => {
                         leave.mode = mode;
