@@ -863,6 +863,10 @@ At 0344 the helper chooses [Ak7.compare variant 28](apk/2.26.43.72-sticker-datab
 
 [Pnn.A02](apk/2.26.43.72-sticker-was-remap/remapPnnA02.txt) normalizes frame times against composition bounds. [PjH.A04](apk/2.26.43.72-sticker-was-remap/remapPjHA04.txt) computes progress within the current interval. [PjH.A03](apk/2.26.43.72-sticker-was-remap/remapPjHA03.txt) invokes the interpolator. [Nq7.A0C](apk/2.26.43.72-sticker-was-remap/remapNq7A0C.txt) uses [IWS.A01](apk/2.26.43.72-sticker-was-remap/remapIWSA01.txt) to interpolate scalar values. NqO.A0A uses the resulting seconds before applying child stretch.
 
-**Inferred mapping.** Rust selects the interval in parent frame units, clamps to its endpoints and accepts either scalar or single-element values. For cubic easing it solves x(u) by bisection and evaluates y(u), using [PgR.A00](apk/2.26.43.72-sticker-was-remap/remapPgRA00.txt) control limits. Negative horizontal controls, nonincreasing timestamps and expressions leave the animation to the host.
+**Inferred mapping.** Rust selects the interval in parent frame units, clamps to its endpoints and accepts either scalar or single-element values. For cubic easing it solves x(u) by bisection and evaluates y(u), using [PgR.A00](apk/2.26.43.72-sticker-was-remap/remapPgRA00.txt) control limits. Negative outgoing horizontal controls, nonincreasing timestamps and expressions leave the animation to the host.
 
-**Unknown.** Platform path sampling, loopback recovery, fractional boundary rounding and Android pixel equivalence remain unverified.
+**Unknown.** Platform path sampling, the exact threshold for detecting a loop, fractional boundary rounding and Android pixel equivalence remain unverified.
+
+**Confirmed in Android 2.26.43.72.** [PgR.A00](apk/2.26.43.72-sticker-was-remap/remapPgRA00.txt) at 0074..00b8 checks the exception message for a path that loops back on itself. It retries with the first horizontal control capped at one and the second floored at zero. Both vertical controls survive. A different initial illegal argument selects linear interpolation.
+
+**Inferred mapping.** Rust tests the continuous cubic for backwards motion before correcting a negative incoming control. With horizontal controls a and b, the horizontal derivative divided by three is a(1−u)² + 2(b−a)u(1−u) + (1−b)u². For a ≥ 0 and b < 0 this goes negative exactly when (a−b)² > a(1−b). With a = 0.5, b = −0.25 stays intact while b = −0.3125 becomes zero. A negative first control would still run backwards on retry. That case stays with the host.

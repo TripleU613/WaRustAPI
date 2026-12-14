@@ -28,9 +28,20 @@ fn ease(key: &Value, t: f32) -> Option<f32> {
         ))
     };
     let (x1, y1) = point(out)?;
-    let (x2, y2) = point(input)?;
-    if x1 < 0.0 || x2 < 0.0 {
+    let (mut x2, y2) = point(input)?;
+    // PgR.A00, 0074..00b8 retries a loop with min(x1,1), max(x2,0).
+    // A negative first control still runs backwards after that retry.
+    if x1 < 0.0 {
         return None;
+    }
+    if x2 < 0.0 {
+        // x'(u)/3 has Bernstein coefficients x1, x2-x1, 1-x2.
+        // It dips below zero iff the negative middle coefficient exceeds
+        // the geometric mean of the endpoints in magnitude.
+        let (a, b) = (f64::from(x1), f64::from(x2));
+        if (a - b).powi(2) > a * (1.0 - b) {
+            x2 = 0.0;
+        }
     }
     if t == 0.0 || t == 1.0 || (x1 == y1 && x2 == y2) {
         return Some(t);
@@ -125,6 +136,22 @@ mod tests {
             seconds(&json!([{"t":1,"s":1},{"t":3,"s":3}]), 5., 6.),
             Some(3.)
         );
+    }
+    #[test]
+    fn incoming_control_is_repaired_only_for_backwards_motion() {
+        // At u=1/2, y=1/8. Pick the parent frame from x(1/2).
+        for (outgoing, incoming, frame) in [
+            (0.25, -0.125, 11.), // monotone despite negative control
+            (0.5, -0.25, 14.),   // near the turning threshold
+            (0.5, -0.3125, 20.), // just beyond the threshold
+            (0.75, -1., 26.),    // loop repaired to x2=0
+            (0.0, -0.01, 8.),
+        ] {
+            let keys = json!([{"t":0,"s":0,"e":8,"o":{"x":outgoing,"y":0},"i":{"x":incoming,"y":0}},{"t":64}]);
+            assert_eq!(seconds(&keys, frame, 64.), Some(1.));
+        }
+        let invalid = json!({"o":{"x":-0.1,"y":0},"i":{"x":-1,"y":0}});
+        assert_eq!(ease(&invalid, 0.5), None);
     }
     #[test]
     fn cubic_and_malformed_segments() {
