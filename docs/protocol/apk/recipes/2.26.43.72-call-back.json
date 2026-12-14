@@ -1,0 +1,48 @@
+{
+  "apk_sha256": "887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e",
+  "include_exception_tables": true,
+  "include_register_flow": true,
+  "include_method_signatures": true,
+  "targets": {
+    "backonBackPressed": {
+      "class": "Lcom/whatsapp/calling/ui/VoipActivityV2;",
+      "method": "onBackPressed",
+      "method_shorty": "V",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_orientation/back.rs"
+      ]
+    },
+    "backA2N": {
+      "class": "Lcom/whatsapp/calling/ui/VoipActivityV2;",
+      "method": "A2N",
+      "method_shorty": "ZL",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_orientation/back.rs"
+      ]
+    },
+    "backclinit": {
+      "class": "LX/0Xe;",
+      "method": "<clinit>",
+      "method_shorty": "V",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_orientation/back.rs"
+      ]
+    },
+    "backA04": {
+      "class": "LX/1Cp;",
+      "method": "A04",
+      "method_shorty": "ZL",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_orientation/back.rs"
+      ]
+    },
+    "backA0v": {
+      "class": "LX/2LB;",
+      "method": "A0v",
+      "method_shorty": "L",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_orientation/back.rs"
+      ]
+    }
+  }
+}

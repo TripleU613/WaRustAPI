@@ -1585,7 +1585,7 @@
       "x-cli": "cargo run --locked -p xtask -- apk-call-orientation <samples>",
       "x-transport": "cli",
       "x-live": false,
-      "description": "Offline Android 2.26.43.72 model::call_orientation::Orientation::apply. JSON array up to 1 MiB of Sample objects with sdk, smallest_dp, optional Display as display (width, height, density), optional config_diff (-1 first configuration, omitted direct), Boolean hinge, foldable, book_mode, flag_8e60, flag_6fa, flag_644, finishing, destroyed and rejected default false. Returns Step array with effective_dp, action (Action ignored, inactive, unchanged, requested or rejected), nullable requested and cached orientation integers. Alternatively fold::Trace::project accepts optional initial Profile (foldable, book_mode, bounds with min/max short and long pixel pairs) and events (Event layout with ordered Feature values other, horizontal, vertical in features, apply with sample using profile preferences, recreate). Observation rows include profile, wrote_foldable, wrote_book_mode, wrote_bounds and nullable orientation. Alternatively pip::Trace::project takes nullable landscape and pip Layout rows (old, new, visible LTRB arrays, sdk, feature, nullable app_op, mode, builder). Update returns source_hint, landscape and refresh. pip::Leave::project takes mode, sdk, feature, app_op, picker, share_flag, waiting, builder, nullable entered and nullable call (State state active, connected_lonely or other, peer_state, connected, video, self_video, self_upgrade, peer_upgrade). Minimize returns skipped, missing_builder, refused, exception or entered. No device or call access."
+      "description": "Offline Android 2.26.43.72 model::call_orientation::Orientation::apply. JSON array up to 1 MiB of Sample objects with sdk, smallest_dp, optional Display as display (width, height, density), optional config_diff (-1 first configuration, omitted direct), Boolean hinge, foldable, book_mode, flag_8e60, flag_6fa, flag_644, finishing, destroyed and rejected default false. Returns Step array with effective_dp, action (Action ignored, inactive, unchanged, requested or rejected), nullable requested and cached orientation integers. Alternatively fold::Trace::project accepts optional initial Profile (foldable, book_mode, bounds with min/max short and long pixel pairs) and events (Event layout with ordered Feature values other, horizontal, vertical in features, apply with sample using profile preferences, recreate). Observation rows include profile, wrote_foldable, wrote_book_mode, wrote_bounds and nullable orientation. Alternatively pip::Trace::project takes nullable landscape and pip Layout rows (old, new, visible LTRB arrays, sdk, feature, nullable app_op, mode, builder). Update returns source_hint, landscape and refresh. pip::Leave::project takes mode, sdk, feature, app_op, picker, share_flag, waiting, builder, nullable entered and nullable call (State state active, connected_lonely or other, peer_state, connected, video, self_video, self_upgrade, peer_upgrade). Minimize returns skipped, missing_builder, refused, exception or entered. back::Back::project takes back (Leave) and optional ui (Ui overlay, picker_consumed, panel, nullable model, handled, lock_action, pending, notify, optional Surface surface with u, h, incoming, stage). Ordered Action values are overlay, picker_consumed, close_picker, hide_panel, reset_model, handled, {pip: Minimize}, log_back, write_zero, surface_back, background_pending, super_back. No device or call access."
     },
     {
       "x-cli": "cargo run --locked -p xtask -- apk-translation-index <apk> [--id <hex>] [--audit-streams] [--decode-text [--layout-themes] [--display-values [--display-records [--selector-states <ids-or-none> [--selector-theme <app-or-activity:CLASS-or-hex> [--view-theme <layout:index>]]]] [--screen-dp <WIDTHxHEIGHT[xSMALLEST]> [--activity-themes] [--density-dpi <dpi>] [--sdk <level>]]] [--styled-pool <index>] [--locale <tag> [--night] [--channel-intro] [--status-privacy <dynamic-or-i32> [--privacy-flags <keys-or-none>]] [--arrays] [--format-json <file>]] [--category <form> | --count <i32> | --decimal <spelling>]]",
@@ -5475,11 +5475,7 @@
       "CalendarTextLimit": {
         "type": "object",
         "additionalProperties": false,
-        "required": [
-          "kept_utf16",
-          "truncated",
-          "split_surrogate"
-        ],
+        "required": ["kept_utf16", "truncated", "split_surrogate"],
         "properties": {
           "kept_utf16": {
             "type": "integer",
@@ -5525,13 +5521,7 @@
           {
             "type": "object",
             "additionalProperties": false,
-            "required": [
-              "status",
-              "category",
-              "notification_id",
-              "title",
-              "body"
-            ],
+            "required": ["status", "category", "notification_id", "title", "body"],
             "properties": {
               "status": {
                 "type": "string",
@@ -5561,11 +5551,7 @@
               "label": {
                 "type": "object",
                 "additionalProperties": false,
-                "required": [
-                  "resource_id",
-                  "shortened",
-                  "split_surrogate"
-                ],
+                "required": ["resource_id", "shortened", "split_surrogate"],
                 "properties": {
                   "resource_id": {
                     "type": "string",
@@ -5584,13 +5570,7 @@
           {
             "type": "object",
             "additionalProperties": false,
-            "required": [
-              "status",
-              "category",
-              "notification_id",
-              "title",
-              "body"
-            ],
+            "required": ["status", "category", "notification_id", "title", "body"],
             "properties": {
               "status": {
                 "type": "string",
@@ -5620,11 +5600,7 @@
               "label": {
                 "type": "object",
                 "additionalProperties": false,
-                "required": [
-                  "resource_id",
-                  "shortened",
-                  "split_surrogate"
-                ],
+                "required": ["resource_id", "shortened", "split_surrogate"],
                 "properties": {
                   "resource_id": {
                     "type": "string",
@@ -5664,11 +5640,7 @@
           {
             "type": "object",
             "additionalProperties": false,
-            "required": [
-              "action",
-              "previous",
-              "current"
-            ],
+            "required": ["action", "previous", "current"],
             "properties": {
               "action": {
                 "type": "string",
@@ -5722,11 +5694,7 @@
           {
             "type": "object",
             "additionalProperties": false,
-            "required": [
-              "action",
-              "current",
-              "response"
-            ],
+            "required": ["action", "current", "response"],
             "properties": {
               "action": {
                 "type": "string",
@@ -5745,11 +5713,7 @@
       "CalendarReminderEvent": {
         "type": "object",
         "additionalProperties": false,
-        "required": [
-          "start_ms",
-          "has_reminder",
-          "offset_sec"
-        ],
+        "required": ["start_ms", "has_reminder", "offset_sec"],
         "properties": {
           "start_ms": {
             "type": "integer",
@@ -5767,13 +5731,7 @@
       "CalendarReminderCandidate": {
         "type": "object",
         "additionalProperties": false,
-        "required": [
-          "event",
-          "canceled",
-          "eligible_state",
-          "eligibility_ms",
-          "schedule_ms"
-        ],
+        "required": ["event", "canceled", "eligible_state", "eligibility_ms", "schedule_ms"],
         "properties": {
           "event": {
             "$ref": "#/components/schemas/CalendarReminderEvent"
@@ -5830,13 +5788,7 @@
       },
       "UsyncRefusal": {
         "type": "object",
-        "required": [
-          "code",
-          "code_present",
-          "backoff_millis",
-          "backoff_present",
-          "failure"
-        ],
+        "required": ["code", "code_present", "backoff_millis", "backoff_present", "failure"],
         "properties": {
           "code": {
             "type": ["integer", "null"],
@@ -5884,15 +5836,7 @@
       "HistoryNoticeMetadata": {
         "type": "object",
         "description": "History-notice metadata model returned by the pure decoder and carried on the received GroupHistoryNotice event. It is not a standalone HTTP response. Returns null for another message type, a metadata model for a supported notice, or a fixed redacted local error. No receiver addresses or opaque context/bot contents are retained. Positive count/window timestamp mirror APK 2.26.37.71 DA8.CF4. Timestamp units remain unknown. This helper does not authenticate or dispatch a notice.",
-        "required": [
-          "message_count",
-          "oldest_window_timestamp",
-          "oldest_bundle_timestamp",
-          "receiver_count",
-          "non_receiver_count",
-          "context_present",
-          "bot_metadata_present"
-        ],
+        "required": ["message_count", "oldest_window_timestamp", "oldest_bundle_timestamp", "receiver_count", "non_receiver_count", "context_present", "bot_metadata_present"],
         "properties": {
           "message_count": {
             "type": "integer",
@@ -5988,17 +5932,7 @@
       },
       "SuggestedGroup": {
         "type": "object",
-        "required": [
-          "parent",
-          "jid",
-          "creator",
-          "subject",
-          "description",
-          "creation_time",
-          "total_participants_count",
-          "is_existing_group",
-          "hidden_group"
-        ],
+        "required": ["parent", "jid", "creator", "subject", "description", "creation_time", "total_participants_count", "is_existing_group", "hidden_group"],
         "properties": {
           "parent": {
             "type": "string"

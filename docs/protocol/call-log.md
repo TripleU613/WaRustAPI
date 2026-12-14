@@ -2491,3 +2491,24 @@ Use the orientation command above with a single object such as
 to get `"entered"`. Null entered models a caught exception.
 **Unknown** on hardware. This projects the entry decision from supplied
 snapshots only. Fragment operations, A1B and fallback ENa writes are omitted.
+
+## Back dispatch
+
+**Confirmed** from [Android 2.26.43.72](apk/2.26.43.72-call-back/).
+VoipActivityV2.onBackPressed returns first for A0O, then the picker,
+F3H panel, DmR non-null content, or A0D consuming the press. The panel
+path calls A0x whenever DmR exists, even with empty content.
+At 00a4 it checks A2L and calls A2K without onUserLeaveHint's A0G check.
+Success logs Back. Failure or ineligibility writes zero to CIU.A02
+(2LB.A0v) before checking the surface. A visible surface with a snapshot
+can consume Back through F3K.A08 if either A0u or A0h is false and
+the state is incoming or A01 is 1 through 4. Otherwise, before super,
+the pending event requires A2N (0Xe initializer's
+SHOW_INCOMING_PENDING_CALL_ON_LOCK_SCREEN action), a fresh call in
+RECEIVED_CALL or REJOINING (1Cp.A04), and flag 0x3cea.
+
+Run the orientation command above with
+`{"back":{"mode":0,"sdk":26,"feature":true,"picker":false,"share_flag":false,"waiting":false,"builder":false},"ui":{"panel":true,"model":false}}`
+for `["hide_panel","reset_model"]`. Missing model means absent.
+**Unknown** on hardware. Helper effects are reported as calls, without
+rendering, logging or executing the superclass.

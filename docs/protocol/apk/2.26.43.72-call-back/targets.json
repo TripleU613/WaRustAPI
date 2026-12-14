@@ -1,0 +1,67 @@
+{
+  "backA04": {
+    "class": "LX/1Cp;",
+    "file": "backA04.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A04",
+    "method_shorty": "ZL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/back.rs"
+    ]
+  },
+  "backA0v": {
+    "class": "LX/2LB;",
+    "file": "backA0v.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0v",
+    "method_shorty": "L",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/back.rs"
+    ]
+  },
+  "backA2N": {
+    "class": "Lcom/whatsapp/calling/ui/VoipActivityV2;",
+    "file": "backA2N.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A2N",
+    "method_shorty": "ZL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/back.rs"
+    ]
+  },
+  "backclinit": {
+    "class": "LX/0Xe;",
+    "file": "backclinit.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "<clinit>",
+    "method_shorty": "V",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/back.rs"
+    ]
+  },
+  "backonBackPressed": {
+    "class": "Lcom/whatsapp/calling/ui/VoipActivityV2;",
+    "file": "backonBackPressed.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "onBackPressed",
+    "method_shorty": "V",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/back.rs"
+    ]
+  }
+}

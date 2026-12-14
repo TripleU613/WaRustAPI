@@ -150,14 +150,17 @@ pub enum Minimize {
 impl Leave {
     /// Project entry without opening a window.
     pub fn project(&self) -> Minimize {
+        if self.picker || self.share_flag {
+            return Minimize::Skipped;
+        }
+        self.minimize()
+    }
+
+    pub(super) fn minimize(&self) -> Minimize {
         let Some(call) = &self.call else {
             return Minimize::Skipped;
         };
-        if self.picker
-            || self.share_flag
-            || !allowed(self.sdk, self.feature, self.app_op)
-            || self.mode == 0
-        {
+        if !allowed(self.sdk, self.feature, self.app_op) || self.mode == 0 {
             return Minimize::Skipped;
         }
         // A2K 002c jumps directly to 006c, past the upgrade check.
