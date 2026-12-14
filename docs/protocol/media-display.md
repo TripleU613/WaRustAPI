@@ -2499,3 +2499,23 @@ The existing post event keeps its other handle. If an active comparison
 needs to relate that opaque handle to a snapshot, the preview reports
 insufficient information. Real model values and live job activity are
 **unknown**. The output contains effects only.
+
+### Status snapshot conversion
+
+**Confirmed**, Android 2.26.43.72. [LX/8DN.A01 and LX/2LF.A0T, A0y](apk/2.26.43.72-status-privacy-members/)
+split the stored A03 string on comma with limit zero via LX/0Cf.A0o and
+A0m. Null produces an empty list. A0y skips [blank strings](apk/2.26.43.72-status-privacy-preferences/privacy0CfA0q.txt)
+and appends the original token, including any surrounding spaces.
+[LX/8cl.invoke case 45 and LX/2LF.A0x](apk/2.26.43.72-status-privacy-audience-check/)
+then skip null LX/0Di.A02 results. [LX/0y2.A0Z](apk/2.26.43.72-status-privacy-key/)
+ultimately compares selected contacts as a set. This can yield equal
+validation keys even if the original member strings compare differently.
+
+**Offline projection.** At any key read use modes and fields from a
+posting snapshot, omitting the event tag. Add account, blocked, enabled,
+list_ids and contacts. For a selected mode 4 row with list_id "x" and
+member_jids "a,, b,a,bad" supply {"x":5} for list_ids and
+{"a":1," b":2,"bad":null} for contacts. This yields selected handles
+1 and 2. A missing required observation is an error. Use stable handles
+across reads in ascending Java UTF-16 order for list and canonical contact
+names. Only synthetic observations are used. Live conversion is **unknown**.

@@ -18,7 +18,7 @@ pub struct Preferences {
 
 // LX/0Fv.A01 combines Java isWhitespace and isSpaceChar. Compared with
 // Unicode White_Space this adds the four separators and excludes NEL.
-fn space(c: char) -> bool {
+pub(super) fn space(c: char) -> bool {
     (c.is_whitespace() && c != '\u{85}') || matches!(c, '\u{1c}'..='\u{1f}')
 }
 

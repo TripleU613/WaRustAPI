@@ -1,0 +1,38 @@
+{
+  "inventory.json": {
+    "bytes": 2741,
+    "sha256": "362fcbfe5a062331bf8c4ee4c0eb6b616ee57b7a34d020c1a8b631aa9740a13a"
+  },
+  "manifest.json": {
+    "bytes": 1000,
+    "sha256": "af9eafff8b7060c2d4513d4adb98ec0d35c98c8b86dcf2b4ab47a31ae8fd25ef"
+  },
+  "privacy0CfA0m.txt": {
+    "bytes": 3043,
+    "sha256": "fcc059677effddb21b09a07e81e0019735db3d5adc6240888a161ef177b7758a"
+  },
+  "privacy0CfA0o.txt": {
+    "bytes": 2982,
+    "sha256": "51c39631d7a26abc4590f30d4763f1ddd6f0f244801564dc8c73b87d20d10d7e"
+  },
+  "privacy2LFA0T.txt": {
+    "bytes": 863,
+    "sha256": "bae72779134c466a25f2fcbe02ae6f5b8fdcab1238290b171fb25d3044eab4e6"
+  },
+  "privacy2LFA0y.txt": {
+    "bytes": 966,
+    "sha256": "b0708fb00a233514af67d20882b9cffe79a145ceffe385ea44d8f1778e473bb7"
+  },
+  "privacy8DNA01.txt": {
+    "bytes": 1363,
+    "sha256": "d2a5f4f436ce90801049740b8328cb57dbf9761160d7a988686810f6ea21ad8f"
+  },
+  "targets.json": {
+    "bytes": 1807,
+    "sha256": "03d731952ffa610ebd73eb16918005b7735228c79b5288d128cb8e42337bbc24"
+  },
+  "tokens.json": {
+    "bytes": 23020,
+    "sha256": "eb23b56ce46354e68e6c09f38d69e568e8c3a7c012bc02450e15454531cb002a"
+  }
+}

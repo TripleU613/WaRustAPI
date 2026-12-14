@@ -1,5 +1,7 @@
 **Animated WAS timing (2026-12-14, offline).** [Scalar keyframes](docs/protocol/sticker-packs.md#animated-time-remapping) support holds, linear segments, cubic easing and incoming control correction on backwards paths. Expressions and unsupported curves retain the host fallback.
 
+**Status validation keys (offline).** [Posting snapshot conversion](docs/protocol/media-display.md#status-snapshot-conversion) derives validation units from ordered model data and supplied member conversions. Live contact resolution remains unknown.
+
 **Status model equality (offline).** [Structural posting snapshots](docs/protocol/media-display.md#status-model-equality) compare ordered custom lists, mention settings and organization targets. Live models remain unverified.
 
 **Overlapping status posts (offline).** [Posting history](docs/protocol/media-display.md#overlapping-status-posts) tracks duplicate submissions, replacement and delayed cleanup. Live queue order remains unknown.

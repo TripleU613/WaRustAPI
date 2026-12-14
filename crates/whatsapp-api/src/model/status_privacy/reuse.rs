@@ -30,7 +30,7 @@ pub struct Unit {
 /// LX/81b.equals compares the list in order and blocked contacts as a set.
 #[derive(Debug, PartialEq, Eq, serde::Deserialize)]
 #[serde(deny_unknown_fields)]
-#[serde(from = "key::Input")]
+#[serde(try_from = "key::Input")]
 pub struct Key {
     /// Ordered audience units.
     pub audiences: Vec<Unit>,
