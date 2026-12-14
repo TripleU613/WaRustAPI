@@ -1,0 +1,94 @@
+{
+  "button00cA06.txt": {
+    "bytes": 657,
+    "sha256": "9a8dbcb914368e6e8ddfe47d0e1365b9befa7b7bca9258d39847256c4e77e97a"
+  },
+  "button8uMA04.txt": {
+    "bytes": 602,
+    "sha256": "805cfd90ae6bb6069f49d0a300ebe9acfd9525a992d38189c4e87fb7264ed842"
+  },
+  "button8uMA06.txt": {
+    "bytes": 917,
+    "sha256": "21114ffbacae04e71ec19e768c2bbe4476d375ada4a17ec87e1eb1444a345018"
+  },
+  "button8zAA01.txt": {
+    "bytes": 7576,
+    "sha256": "94672ce495c237046b4e65614bf56eac38bc04c24bcc493d2db2e57b320c6825"
+  },
+  "buttonAeLA00.txt": {
+    "bytes": 2332,
+    "sha256": "c6287ebab1b9c0d2f11173d2d847365c69290263fc4cc66bd34d3215add36e1f"
+  },
+  "buttonHNgA00.txt": {
+    "bytes": 1717,
+    "sha256": "eb75c7755d8b14afb3930825b80b177f596363185c62a1d67e690be8b15be220"
+  },
+  "buttonHNgA01.txt": {
+    "bytes": 1066,
+    "sha256": "cd2df9634c856c8ba4bbdb24002a21ac555808c268ad36f1104334f9ce3c9eca"
+  },
+  "buttonHNgA02.txt": {
+    "bytes": 1233,
+    "sha256": "834ac39e5242a3e364884364248fbf509d457f667cd8828e91cd1b50a1b25214"
+  },
+  "buttonHNgA03.txt": {
+    "bytes": 1106,
+    "sha256": "c98e2b015730c7479b37239363cab4cb80e7e9f23c3f1da406bb693e3cb37f32"
+  },
+  "buttonHNgA04.txt": {
+    "bytes": 633,
+    "sha256": "77b8d29d01e792402ec741b2becbf14bc68b104294388c0edd7d888fa143185b"
+  },
+  "buttonHNgA05.txt": {
+    "bytes": 1028,
+    "sha256": "8f08a49fe11c2e149c4648163f46806b6beeb5565c455f16731648b8e448933c"
+  },
+  "buttonIBSrun.txt": {
+    "bytes": 70528,
+    "sha256": "1aecf95c785c8a51ef167e2987ed573405e350223274fb7eee4f1648498de294"
+  },
+  "buttonSZ8A01.txt": {
+    "bytes": 1813,
+    "sha256": "ffb6ae9b7b6681abbf3f00648942ea44f0e19803714ff69124785abdcb930ed6"
+  },
+  "buttonSZ8A03.txt": {
+    "bytes": 1532,
+    "sha256": "d14e2f9fd587868be26b83fd578d841451f8a798ccb3becc7becf0be178aefe8"
+  },
+  "buttonSZ8A04.txt": {
+    "bytes": 1272,
+    "sha256": "6dcf906e3f7deeb1b21400c800286d517165d282a74ccd54e9b450797350f8ba"
+  },
+  "buttonSZ8A07.txt": {
+    "bytes": 1533,
+    "sha256": "5cf5461571128561ab8f79f2d4802da20e3ec3230e00c705bb4cac697eaa570d"
+  },
+  "buttonSZ8A08.txt": {
+    "bytes": 1251,
+    "sha256": "02a6e1b2b699fa1c2af6b526aa875b8b104e91a0410d47485ca5561bb861223e"
+  },
+  "buttonSZ8A0A.txt": {
+    "bytes": 1545,
+    "sha256": "5230736735a9d68d1abc3c5bef75426e61e128f84bddcb27bac8db623a4db5a3"
+  },
+  "buttonSiPA02.txt": {
+    "bytes": 6830,
+    "sha256": "6e8a330a7411d2fb7538cbde32ef57ae3f80c2ae4e8b92f1eb6d8d8e443e5ca8"
+  },
+  "inventory.json": {
+    "bytes": 2741,
+    "sha256": "362fcbfe5a062331bf8c4ee4c0eb6b616ee57b7a34d020c1a8b631aa9740a13a"
+  },
+  "manifest.json": {
+    "bytes": 1000,
+    "sha256": "af9eafff8b7060c2d4513d4adb98ec0d35c98c8b86dcf2b4ab47a31ae8fd25ef"
+  },
+  "targets.json": {
+    "bytes": 8279,
+    "sha256": "d60027e6b9f19d5214dffd6d994ccb3b71ca3ceb1ee95df730da815d130a9b6f"
+  },
+  "tokens.json": {
+    "bytes": 23020,
+    "sha256": "eb23b56ce46354e68e6c09f38d69e568e8c3a7c012bc02450e15454531cb002a"
+  }
+}

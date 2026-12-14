@@ -1,0 +1,198 @@
+{
+  "apk_sha256": "887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e",
+  "include_exception_tables": true,
+  "include_register_flow": true,
+  "include_method_signatures": true,
+  "targets": {
+    "button8zAA01": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/voice_segments/status_seek.rs",
+        "crates/whatsapp-api/src/model/voice_segments/status_seek/button.rs"
+      ],
+      "anchors": [],
+      "method": "A01",
+      "method_shorty": "VL",
+      "class": "LX/8zA;"
+    },
+    "buttonAeLA00": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/voice_segments/status_seek.rs",
+        "crates/whatsapp-api/src/model/voice_segments/status_seek/button.rs"
+      ],
+      "anchors": [],
+      "method": "A00",
+      "method_shorty": "VL",
+      "class": "LX/AeL;"
+    },
+    "buttonSZ8A01": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/voice_segments/status_seek.rs",
+        "crates/whatsapp-api/src/model/voice_segments/status_seek/button.rs"
+      ],
+      "anchors": [],
+      "method": "A01",
+      "method_shorty": "I",
+      "class": "LX/SZ8;"
+    },
+    "buttonSZ8A03": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/voice_segments/status_seek.rs",
+        "crates/whatsapp-api/src/model/voice_segments/status_seek/button.rs"
+      ],
+      "anchors": [],
+      "method": "A03",
+      "method_shorty": "V",
+      "class": "LX/SZ8;"
+    },
+    "buttonSZ8A04": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/voice_segments/status_seek.rs",
+        "crates/whatsapp-api/src/model/voice_segments/status_seek/button.rs"
+      ],
+      "anchors": [],
+      "method": "A04",
+      "method_shorty": "V",
+      "class": "LX/SZ8;"
+    },
+    "buttonSZ8A07": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/voice_segments/status_seek.rs",
+        "crates/whatsapp-api/src/model/voice_segments/status_seek/button.rs"
+      ],
+      "anchors": [],
+      "method": "A07",
+      "method_shorty": "V",
+      "class": "LX/SZ8;"
+    },
+    "buttonSZ8A08": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/voice_segments/status_seek.rs",
+        "crates/whatsapp-api/src/model/voice_segments/status_seek/button.rs"
+      ],
+      "anchors": [],
+      "method": "A08",
+      "method_shorty": "V",
+      "class": "LX/SZ8;"
+    },
+    "buttonSZ8A0A": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/voice_segments/status_seek.rs",
+        "crates/whatsapp-api/src/model/voice_segments/status_seek/button.rs"
+      ],
+      "anchors": [],
+      "method": "A0A",
+      "method_shorty": "VI",
+      "class": "LX/SZ8;"
+    },
+    "buttonHNgA00": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/voice_segments/status_seek.rs",
+        "crates/whatsapp-api/src/model/voice_segments/status_seek/button.rs"
+      ],
+      "anchors": [],
+      "method": "A00",
+      "method_shorty": "V",
+      "class": "LX/HNg;"
+    },
+    "buttonHNgA01": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/voice_segments/status_seek.rs",
+        "crates/whatsapp-api/src/model/voice_segments/status_seek/button.rs"
+      ],
+      "anchors": [],
+      "method": "A01",
+      "method_shorty": "V",
+      "class": "LX/HNg;"
+    },
+    "buttonHNgA04": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/voice_segments/status_seek.rs",
+        "crates/whatsapp-api/src/model/voice_segments/status_seek/button.rs"
+      ],
+      "anchors": [],
+      "method": "A04",
+      "method_shorty": "VI",
+      "class": "LX/HNg;"
+    },
+    "button8uMA06": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/voice_segments/status_seek.rs",
+        "crates/whatsapp-api/src/model/voice_segments/status_seek/button.rs"
+      ],
+      "anchors": [],
+      "method": "A06",
+      "method_shorty": "VL",
+      "class": "LX/8uM;"
+    },
+    "buttonSiPA02": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/voice_segments/status_seek.rs",
+        "crates/whatsapp-api/src/model/voice_segments/status_seek/button.rs"
+      ],
+      "anchors": [],
+      "method": "A02",
+      "method_shorty": "LLLLLI",
+      "class": "LX/SiP;"
+    },
+    "buttonHNgA02": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/voice_segments/status_seek.rs",
+        "crates/whatsapp-api/src/model/voice_segments/status_seek/button.rs"
+      ],
+      "anchors": [],
+      "method": "A02",
+      "method_shorty": "V",
+      "class": "LX/HNg;"
+    },
+    "buttonHNgA03": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/voice_segments/status_seek.rs",
+        "crates/whatsapp-api/src/model/voice_segments/status_seek/button.rs"
+      ],
+      "anchors": [],
+      "method": "A03",
+      "method_shorty": "VI",
+      "class": "LX/HNg;"
+    },
+    "buttonHNgA05": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/voice_segments/status_seek.rs",
+        "crates/whatsapp-api/src/model/voice_segments/status_seek/button.rs"
+      ],
+      "anchors": [],
+      "method": "A05",
+      "method_shorty": "Z",
+      "class": "LX/HNg;"
+    },
+    "buttonIBSrun": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/voice_segments/status_seek.rs",
+        "crates/whatsapp-api/src/model/voice_segments/status_seek/button.rs"
+      ],
+      "anchors": [],
+      "method": "run",
+      "method_shorty": "V",
+      "class": "LX/IBS;"
+    },
+    "button00cA06": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/voice_segments/status_seek.rs",
+        "crates/whatsapp-api/src/model/voice_segments/status_seek/button.rs"
+      ],
+      "anchors": [],
+      "method": "A06",
+      "method_shorty": "Z",
+      "class": "LX/00c;"
+    },
+    "button8uMA04": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/voice_segments/status_seek.rs",
+        "crates/whatsapp-api/src/model/voice_segments/status_seek/button.rs"
+      ],
+      "anchors": [],
+      "method": "A04",
+      "method_shorty": "V",
+      "class": "LX/8uM;"
+    }
+  }
+}

@@ -1,0 +1,268 @@
+{
+  "button00cA06": {
+    "class": "LX/00c;",
+    "file": "button00cA06.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A06",
+    "method_shorty": "Z",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/voice_segments/status_seek.rs",
+      "crates/whatsapp-api/src/model/voice_segments/status_seek/button.rs"
+    ]
+  },
+  "button8uMA04": {
+    "class": "LX/8uM;",
+    "file": "button8uMA04.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A04",
+    "method_shorty": "V",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/voice_segments/status_seek.rs",
+      "crates/whatsapp-api/src/model/voice_segments/status_seek/button.rs"
+    ]
+  },
+  "button8uMA06": {
+    "class": "LX/8uM;",
+    "file": "button8uMA06.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A06",
+    "method_shorty": "VL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/voice_segments/status_seek.rs",
+      "crates/whatsapp-api/src/model/voice_segments/status_seek/button.rs"
+    ]
+  },
+  "button8zAA01": {
+    "class": "LX/8zA;",
+    "file": "button8zAA01.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A01",
+    "method_shorty": "VL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/voice_segments/status_seek.rs",
+      "crates/whatsapp-api/src/model/voice_segments/status_seek/button.rs"
+    ]
+  },
+  "buttonAeLA00": {
+    "class": "LX/AeL;",
+    "file": "buttonAeLA00.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A00",
+    "method_shorty": "VL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/voice_segments/status_seek.rs",
+      "crates/whatsapp-api/src/model/voice_segments/status_seek/button.rs"
+    ]
+  },
+  "buttonHNgA00": {
+    "class": "LX/HNg;",
+    "file": "buttonHNgA00.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A00",
+    "method_shorty": "V",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/voice_segments/status_seek.rs",
+      "crates/whatsapp-api/src/model/voice_segments/status_seek/button.rs"
+    ]
+  },
+  "buttonHNgA01": {
+    "class": "LX/HNg;",
+    "file": "buttonHNgA01.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A01",
+    "method_shorty": "V",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/voice_segments/status_seek.rs",
+      "crates/whatsapp-api/src/model/voice_segments/status_seek/button.rs"
+    ]
+  },
+  "buttonHNgA02": {
+    "class": "LX/HNg;",
+    "file": "buttonHNgA02.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A02",
+    "method_shorty": "V",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/voice_segments/status_seek.rs",
+      "crates/whatsapp-api/src/model/voice_segments/status_seek/button.rs"
+    ]
+  },
+  "buttonHNgA03": {
+    "class": "LX/HNg;",
+    "file": "buttonHNgA03.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A03",
+    "method_shorty": "VI",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/voice_segments/status_seek.rs",
+      "crates/whatsapp-api/src/model/voice_segments/status_seek/button.rs"
+    ]
+  },
+  "buttonHNgA04": {
+    "class": "LX/HNg;",
+    "file": "buttonHNgA04.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A04",
+    "method_shorty": "VI",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/voice_segments/status_seek.rs",
+      "crates/whatsapp-api/src/model/voice_segments/status_seek/button.rs"
+    ]
+  },
+  "buttonHNgA05": {
+    "class": "LX/HNg;",
+    "file": "buttonHNgA05.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A05",
+    "method_shorty": "Z",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/voice_segments/status_seek.rs",
+      "crates/whatsapp-api/src/model/voice_segments/status_seek/button.rs"
+    ]
+  },
+  "buttonIBSrun": {
+    "class": "LX/IBS;",
+    "file": "buttonIBSrun.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "run",
+    "method_shorty": "V",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/voice_segments/status_seek.rs",
+      "crates/whatsapp-api/src/model/voice_segments/status_seek/button.rs"
+    ]
+  },
+  "buttonSZ8A01": {
+    "class": "LX/SZ8;",
+    "file": "buttonSZ8A01.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A01",
+    "method_shorty": "I",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/voice_segments/status_seek.rs",
+      "crates/whatsapp-api/src/model/voice_segments/status_seek/button.rs"
+    ]
+  },
+  "buttonSZ8A03": {
+    "class": "LX/SZ8;",
+    "file": "buttonSZ8A03.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A03",
+    "method_shorty": "V",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/voice_segments/status_seek.rs",
+      "crates/whatsapp-api/src/model/voice_segments/status_seek/button.rs"
+    ]
+  },
+  "buttonSZ8A04": {
+    "class": "LX/SZ8;",
+    "file": "buttonSZ8A04.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A04",
+    "method_shorty": "V",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/voice_segments/status_seek.rs",
+      "crates/whatsapp-api/src/model/voice_segments/status_seek/button.rs"
+    ]
+  },
+  "buttonSZ8A07": {
+    "class": "LX/SZ8;",
+    "file": "buttonSZ8A07.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A07",
+    "method_shorty": "V",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/voice_segments/status_seek.rs",
+      "crates/whatsapp-api/src/model/voice_segments/status_seek/button.rs"
+    ]
+  },
+  "buttonSZ8A08": {
+    "class": "LX/SZ8;",
+    "file": "buttonSZ8A08.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A08",
+    "method_shorty": "V",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/voice_segments/status_seek.rs",
+      "crates/whatsapp-api/src/model/voice_segments/status_seek/button.rs"
+    ]
+  },
+  "buttonSZ8A0A": {
+    "class": "LX/SZ8;",
+    "file": "buttonSZ8A0A.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0A",
+    "method_shorty": "VI",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/voice_segments/status_seek.rs",
+      "crates/whatsapp-api/src/model/voice_segments/status_seek/button.rs"
+    ]
+  },
+  "buttonSiPA02": {
+    "class": "LX/SiP;",
+    "file": "buttonSiPA02.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A02",
+    "method_shorty": "LLLLLI",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/voice_segments/status_seek.rs",
+      "crates/whatsapp-api/src/model/voice_segments/status_seek/button.rs"
+    ]
+  }
+}

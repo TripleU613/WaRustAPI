@@ -625,3 +625,33 @@ binding a view or after a seek, and render through current_frame.
 single reset per changed pair. A reset writes zero directly to avoid
 recursive dispatch on very short clips. **Unknown** on device are observer
 reentrancy, actual callback latency, audio release and focus timing.
+
+## Voice status play button
+
+**Confirmed** in [Android 2.26.43.72](apk/2.26.43.72-status-button/).
+8zA.A01 begins with feedback. 8uM.A06 and 00c.A06 select view feedback
+16 on SDK 30 and up. Older systems use 8uM.A04 with arguments 48 and
+30 ms. A drag has no player action. Idle constructs a stream 3 player,
+prepares it, seeks and starts. Only this branch posts the progress runnable.
+The paused branch seeks and resumes if attached. Both successful paths
+call HNg.A04 before HNg.A01 and publish 9Sc.
+
+8zA.A01 exception ranges are in code units. Preparation at byte 011e
+reports IOException or IllegalStateException then rethrows. The enclosing
+IOException handler clears the player. A later IOException during seek
+or start displays 0x7f121d55 instead. AeL.A00 pauses a playing preview,
+publishes the first SZ8.A01 position, discards the second read and uses
+the published value for accessibility before setting 9Sb and abandoning
+focus. No progress callback is removed there.
+
+HNg.A04 checks stream 3 through A05. Only zero volume reaches A03,
+which requires more than 2000 wall-clock milliseconds since the last
+notice. HNg.A01/A00 use flag 0x359e to dispatch IBS.run cases 15/16
+or perform focus operations directly. HNg.A02 requests stream 3 with
+gain hint 2 when a manager exists and ignores the result.
+
+**Observed offline** Rust tests use a fake Player with changing position,
+injected failures and both focus paths. AudioPolicy uses one supplied
+timestamp per decision for both clock reads. The host resolves resource
+IDs, executes effects, and supplies the shared audio listener and worker.
+**Unknown** device focus grants, actual audio, vibration and UI timing.

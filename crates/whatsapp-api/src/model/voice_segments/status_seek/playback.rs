@@ -73,7 +73,7 @@ impl StatusSeek {
         emit(Effect::PostDelayed(16));
     }
 
-    fn observe(
+    pub(super) fn observe(
         &mut self,
         view: &mut StoredVoice,
         attached: &mut bool,

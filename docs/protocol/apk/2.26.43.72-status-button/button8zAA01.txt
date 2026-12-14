@@ -1,0 +1,139 @@
+# APK-derived structural disassembly: LX/8zA;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A01(VL) flags=0x19 registers=11
+  # full signature: LX/8zA;->A01(LX/8zA;)V
+  0000..0006 op=70 invoke-direct {v10}, LX/8zA;->getVibrationUtils()LX/8uM;
+  0006..0008 op=0c move-result-object v1
+  0008..000c op=54 iget-object v0, v10, LX/8zA;->A0A:Lcom/whatsapp/ui/coreui/base/WaImageButton;
+  000c..0012 op=6e invoke-virtual {v1, v0}, LX/8uM;->A06(Landroid/view/View;)V
+  0012..0016 op=54 iget-object v3, v10, LX/8zA;->A09:LX/AvM;
+  0016..001a op=38 if-eqz v3, +0x2e
+  001a..001e op=1f check-cast v3, LX/AeL;
+  001e..0022 op=54 iget-object v0, v3, LX/AeL;->A09:LX/07f;
+  0022..0028 op=6e invoke-virtual {v0}, LX/07e;->A04()Ljava/lang/Object;
+  0028..002a op=0c move-result-object v1
+  002a..002e op=38 if-eqz v1, +0xe6
+  002e..0032 op=1f check-cast v1, LX/9ci;
+  0032..0036 op=20 instance-of v0, v1, LX/9Sc;
+  0036..003a op=38 if-eqz v0, +0x1f
+  003a..003e op=1f check-cast v1, LX/9Sc;
+  003e..0042 op=54 iget-object v0, v1, LX/9Sc;->A00:LX/AeL;
+  0042..0048 op=71 invoke-static {v0}, LX/AeL;->A00(LX/AeL;)V
+  0048..004c op=54 iget-object v0, v3, LX/AeL;->A0F:LX/1Un;
+  004c..0052 op=71 invoke-static {v0}, LX/1Un;->A07(LX/1Un;)LX/AE3;
+  0052..0054 op=0c move-result-object v2
+  0054..005a op=71 invoke-static {v2}, LX/AE3;->A07(LX/AE3;)Z
+  005a..005c op=0a move-result v0
+  005c..0060 op=38 if-eqz v0, +0xb
+  0060..0066 op=71 invoke-static {v2}, LX/AE3;->A00(LX/AE3;)LX/9Fc;
+  0066..0068 op=0c move-result-object v1
+  0068..006c op=13 const/16 v0, #0x1f
+  006c..0072 op=71 invoke-static {v1, v2, v0}, LX/AE3;->A05(LX/9Fc;LX/AE3;I)V
+  0072..0074 op=0e return-void
+  0074..0078 op=20 instance-of v0, v1, LX/9Sb;
+  0078..007c op=38 if-eqz v0, +0x36
+  007c..0080 op=1f check-cast v1, LX/9Sb;
+  0080..0084 op=54 iget-object v2, v1, LX/9Sb;->A00:LX/AeL;
+  0084..0088 op=54 iget-object v1, v2, LX/AeL;->A00:LX/SZ8;
+  0088..008c op=38 if-eqz v1, +0x11
+  008c..0090 op=54 iget-object v0, v2, LX/AeL;->A08:LX/07f;
+  0090..0096 op=6e invoke-virtual {v0}, LX/07e;->A04()Ljava/lang/Object;
+  0096..0098 op=0c move-result-object v0
+  0098..009c op=38 if-eqz v0, +0xaa
+  009c..00a2 op=71 invoke-static {v0}, LX/000;->A00(Ljava/lang/Object;)I
+  00a2..00a4 op=0a move-result v0
+  00a4..00aa op=6e invoke-virtual {v1, v0}, LX/SZ8;->A0A(I)V
+  00aa..00ae op=54 iget-object v0, v2, LX/AeL;->A00:LX/SZ8;
+  00ae..00b2 op=38 if-eqz v0, +0x5
+  00b2..00b8 op=6e invoke-virtual {v0}, LX/SZ8;->A07()V
+  00b8..00bc op=54 iget-object v1, v2, LX/AeL;->A0J:LX/HNg;
+  00bc..00c2 op=14 const v0, #0x7f1239ac
+  00c2..00c8 op=6e invoke-virtual {v1, v0}, LX/HNg;->A04(I)V
+  00c8..00ce op=6e invoke-virtual {v1}, LX/HNg;->A01()V
+  00ce..00d2 op=54 iget-object v1, v2, LX/AeL;->A09:LX/07f;
+  00d2..00d6 op=22 new-instance v0, LX/9Sc;
+  00d6..00dc op=70 invoke-direct {v0, v2}, LX/9Sc;-><init>(LX/AeL;)V
+  00dc..00e2 op=6e invoke-virtual {v1, v0}, LX/07e;->A0D(Ljava/lang/Object;)V
+  00e2..00e4 op=28 goto -0x4d
+  00e4..00e8 op=20 instance-of v0, v1, LX/9Sa;
+  00e8..00ec op=38 if-eqz v0, -0x50
+  00ec..00f0 op=1f check-cast v1, LX/9Sa;
+  00f0..00f4 op=54 iget-object v4, v1, LX/9Sa;->A00:LX/AeL;
+  00f4..00f8 op=62 sget-object v5, LX/SZ8;->A00:LX/SiP;
+  00f8..00fc op=54 iget-object v6, v4, LX/AeL;->A04:Landroid/app/Application;
+  00fc..0100 op=54 iget-object v9, v4, LX/AeL;->A0K:Ljava/io/File;
+  0100..0104 op=54 iget-object v7, v4, LX/AeL;->A0E:LX/08Y;
+  0104..0108 op=54 iget-object v0, v4, LX/AeL;->A0C:LX/00x;
+  0108..010e op=72 invoke-interface {v0}, LX/00x;->get()Ljava/lang/Object;
+  010e..0110 op=0c move-result-object v8
+  0110..0114 op=1f check-cast v8, LX/PRE;
+  0114..0116 op=12 const/4 v10, #0x3
+  0116..011c op=74 invoke-virtual/range {v5..v10}, LX/SiP;->A02(Landroid/content/Context;LX/08Y;LX/PRE;Ljava/io/File;I)LX/SZ8;
+  011c..011e op=0c move-result-object v1
+  011e..0124 op=6e invoke-virtual {v1}, LX/SZ8;->A04()V
+  0124..0126 op=28 goto +0x20
+  0126..0128 op=0d move-exception v6
+  0128..012c op=13 const/16 v1, #0x4e3
+  012c..0130 op=54 iget-object v0, v4, LX/AeL;->A0D:LX/05a;
+  0130..0136 op=71 invoke-static {v0}, LX/1Xl;->A0W(LX/05a;)LX/00Y;
+  0136..0138 op=0c move-result-object v0
+  0138..013e op=71 invoke-static {v0, v1}, LX/09H;->A03(LX/00Y;I)Ljava/lang/Object;
+  013e..0140 op=0c move-result-object v5
+  0140..0144 op=1f check-cast v5, LX/0B0;
+  0144..014a op=6e invoke-virtual {v6}, Ljava/lang/Object;->toString()Ljava/lang/String;
+  014a..014c op=0c move-result-object v2
+  014c..014e op=12 const/4 v1, #0x1
+  014e..0152 op=1a const-string v0, "VoiceRecordingPreviewController/failed to prepare audio player"
+  0152..0158 op=6e invoke-virtual {v5, v0, v2, v1}, LX/0B0;->A0g(Ljava/lang/String;Ljava/lang/String;Z)V
+  0158..015a op=27 throw v6
+  015a..015c op=0d move-exception v0
+  015c..0162 op=71 invoke-static {v0}, Lcom/whatsapp/infra/logging/Log;->e(Ljava/lang/Throwable;)V
+  0162..0164 op=12 const/4 v1, #0x0
+  0164..0168 op=5b iput-object v1, v4, LX/AeL;->A00:LX/SZ8;
+  0168..016a op=12 const/4 v5, #0x0
+  016a..016e op=38 if-eqz v1, +0x37
+  016e..0172 op=54 iget-object v0, v4, LX/AeL;->A08:LX/07f;
+  0172..0178 op=6e invoke-virtual {v0}, LX/07e;->A04()Ljava/lang/Object;
+  0178..017a op=0c move-result-object v0
+  017a..017e op=38 if-eqz v0, +0x26
+  017e..0184 op=71 invoke-static {v0}, LX/000;->A00(Ljava/lang/Object;)I
+  0184..0186 op=0a move-result v0
+  0186..018c op=6e invoke-virtual {v1, v0}, LX/SZ8;->A0A(I)V
+  018c..0192 op=6e invoke-virtual {v1}, LX/SZ8;->A08()V
+  0192..0196 op=54 iget-object v2, v4, LX/AeL;->A0J:LX/HNg;
+  0196..019c op=14 const v0, #0x7f1239ac
+  019c..01a2 op=6e invoke-virtual {v2, v0}, LX/HNg;->A04(I)V
+  01a2..01a6 op=54 iget-object v1, v4, LX/AeL;->A05:Landroid/os/Handler;
+  01a6..01aa op=54 iget-object v0, v4, LX/AeL;->A03:Ljava/lang/Runnable;
+  01aa..01b0 op=6e invoke-virtual {v1, v0}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
+  01b0..01b6 op=6e invoke-virtual {v2}, LX/HNg;->A01()V
+  01b6..01ba op=54 iget-object v1, v4, LX/AeL;->A09:LX/07f;
+  01ba..01be op=22 new-instance v0, LX/9Sc;
+  01be..01c4 op=70 invoke-direct {v0, v4}, LX/9Sc;-><init>(LX/AeL;)V
+  01c4..01c6 op=28 goto -0x74
+  01c6..01cc op=71 invoke-static {}, LX/3q2;->A0l()Ljava/lang/IllegalArgumentException;
+  01cc..01ce op=0c move-result-object v0
+  01ce..01d0 op=27 throw v0
+  01d0..01d2 op=0d move-exception v0
+  01d2..01d8 op=71 invoke-static {v0}, Lcom/whatsapp/infra/logging/Log;->e(Ljava/lang/Throwable;)V
+  01d8..01dc op=54 iget-object v1, v4, LX/AeL;->A0I:LX/0Js;
+  01dc..01e2 op=14 const v0, #0x7f121d55
+  01e2..01e8 op=6e invoke-virtual {v1, v0, v5}, LX/0Js;->A0A(II)V
+  01e8..01ec op=29 goto/16 -0xd0
+  01ec..01f2 op=71 invoke-static {}, LX/3q2;->A0l()Ljava/lang/IllegalArgumentException;
+  01f2..01f4 op=0c move-result-object v0
+  01f4..01f6 op=27 throw v0
+  01f6..01fc op=71 invoke-static {}, LX/3q2;->A0l()Ljava/lang/IllegalArgumentException;
+  01fc..01fe op=0c move-result-object v0
+  01fe..0200 op=27 throw v0
+  # exception table: 5 try range(s)
+  # catch Ljava/io/IOException; code_units 007a..008f -> 00ad
+  # catch Ljava/lang/IllegalStateException; code_units 008f..0093 -> 0093
+  # catch Ljava/io/IOException; code_units 008f..0093 -> 0093
+  # catch Ljava/io/IOException; code_units 0096..00ad -> 00ad
+  # catch Ljava/io/IOException; code_units 00b7..00d8 -> 00e8
+  # catch Ljava/io/IOException; code_units 00e3..00e8 -> 00e8
+.end method

@@ -1,5 +1,6 @@
 //! Voice status playback listener from Android 2.26.43.72.
 
+pub mod button;
 pub mod playback;
 use super::super::voice_seek::{Event, Layout, SeekBar, Touch};
 
@@ -19,6 +20,16 @@ pub enum Playback {
 /// Host operations in listener order. Times are milliseconds.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Effect {
+    /// Use View.performHapticFeedback.
+    Haptic(i32),
+    /// Pass the legacy feedback arguments to the vibration helper.
+    Vibration(i32, i64),
+    /// Request transient media focus through the host.
+    RequestFocus,
+    /// Display an Android short notice by resource ID.
+    Notice(u32),
+    /// Record preparation failure without recording exception text.
+    PreparationFailed,
     /// Publish the duration read from the attached player.
     Duration(i32),
     /// Post another poll after this many milliseconds.

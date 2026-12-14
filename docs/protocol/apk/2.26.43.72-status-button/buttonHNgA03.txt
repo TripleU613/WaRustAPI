@@ -1,0 +1,23 @@
+# APK-derived structural disassembly: LX/HNg;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A03(VI) flags=0x11 registers=7
+  # full signature: LX/HNg;->A03(I)V
+  0000..0006 op=71 invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
+  0006..0008 op=0b move-result-wide v3
+  0008..000c op=53 iget-wide v0, v5, LX/HNg;->A00:J
+  000c..000e op=bc sub-long/2addr v3, v0
+  000e..0012 op=16 const-wide/16 v1, #0x7d0
+  0012..0016 op=31 cmp-long v0, v3, v1
+  0016..001a op=3d if-lez v0, +0xe
+  001a..0020 op=71 invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
+  0020..0022 op=0b move-result-wide v0
+  0022..0026 op=5a iput-wide v0, v5, LX/HNg;->A00:J
+  0026..002a op=54 iget-object v1, v5, LX/HNg;->A06:LX/0Js;
+  002a..002c op=12 const/4 v0, #0x0
+  002c..0032 op=6e invoke-virtual {v1, v6, v0}, LX/0Js;->A0A(II)V
+  0032..0034 op=0e return-void
+  # exception table: 0 try range(s)
+.end method
