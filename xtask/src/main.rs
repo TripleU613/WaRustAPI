@@ -78,6 +78,9 @@ enum Cmd {
         /// Resolve `language[-Script][-REGION]` against pack parents and compiled resources.
         #[arg(long, requires = "decode_text")]
         locale: Option<String>,
+        /// Preview the channel status introduction and its local primary result.
+        #[arg(long, requires = "locale")]
+        channel_intro: bool,
         /// Include night-mode resources in compiled selection.
         #[arg(long, requires = "locale")]
         night: bool,
@@ -457,6 +460,7 @@ fn main() -> ExitCode {
             decode_text,
             locale,
             night,
+            channel_intro,
             category,
             count,
             decimal,
@@ -469,6 +473,7 @@ fn main() -> ExitCode {
             locale.as_deref(),
             night,
             translation_index::Choice {
+                channel_intro,
                 form: category.as_deref(),
                 count,
                 decimal: decimal.as_deref(),

@@ -1,0 +1,46 @@
+{
+  "channelClick.txt": {
+    "bytes": 37777,
+    "sha256": "19a42656d01bf48e22f16ac463c914a792132544b8ea388b871f5de10058a063"
+  },
+  "channelLayout.txt": {
+    "bytes": 597,
+    "sha256": "42419d51d4fd30186c83c9eb989576147e9eae33ddcf4d14c485f0fce34c42a0"
+  },
+  "channelRow.txt": {
+    "bytes": 1071,
+    "sha256": "2e378e330be65d0b7f212df57ae3468081d103d36b81b5046fa8c9a2d585cf47"
+  },
+  "channelSet.txt": {
+    "bytes": 1272,
+    "sha256": "ad75e0a0dc0898b26dba5ad56e47ac3c1e9d3874061700d916e9e9cd1aec8580"
+  },
+  "channelSheet.txt": {
+    "bytes": 4279,
+    "sha256": "87505c5b82c6cc040bef029d2ac3e1026c1e348d35cc0c2d0e1cd398e13dabfa"
+  },
+  "channelString.txt": {
+    "bytes": 968,
+    "sha256": "33ccbe5318ccc24bc6b525f3e789fdaae3f7d05fd07cb01560207da74a78d0db"
+  },
+  "channelTitle.txt": {
+    "bytes": 718,
+    "sha256": "d79fadb6e3673c1de11dd7b36bb0a324aa8dc57cade1674f20562f102beb4d73"
+  },
+  "inventory.json": {
+    "bytes": 2741,
+    "sha256": "362fcbfe5a062331bf8c4ee4c0eb6b616ee57b7a34d020c1a8b631aa9740a13a"
+  },
+  "manifest.json": {
+    "bytes": 1000,
+    "sha256": "af9eafff8b7060c2d4513d4adb98ec0d35c98c8b86dcf2b4ab47a31ae8fd25ef"
+  },
+  "targets.json": {
+    "bytes": 2585,
+    "sha256": "d5f0f3d5b0333e3e46f13f7ddbceca41416a04b9e7386c3ee3fc29738e05624c"
+  },
+  "tokens.json": {
+    "bytes": 23020,
+    "sha256": "eb23b56ce46354e68e6c09f38d69e568e8c3a7c012bc02450e15454531cb002a"
+  }
+}

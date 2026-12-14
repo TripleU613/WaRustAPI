@@ -1,0 +1,93 @@
+{
+  "channelClick": {
+    "class": "LX/4Ul;",
+    "file": "channelClick.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A02",
+    "method_shorty": "VL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/channel_status.rs"
+    ]
+  },
+  "channelLayout": {
+    "class": "Lcom/whatsapp/status/galleryfirst/ChannelStatusIntroBottomSheet;",
+    "file": "channelLayout.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A2O",
+    "method_shorty": "I",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/channel_status.rs"
+    ]
+  },
+  "channelRow": {
+    "class": "LX/81S;",
+    "file": "channelRow.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "<init>",
+    "method_shorty": "VLLLIZ",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/channel_status.rs"
+    ]
+  },
+  "channelSet": {
+    "class": "LX/3q7;",
+    "file": "channelSet.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0i",
+    "method_shorty": "VLLLI",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/channel_status.rs"
+    ]
+  },
+  "channelSheet": {
+    "class": "Lcom/whatsapp/status/galleryfirst/ChannelStatusIntroBottomSheet;",
+    "file": "channelSheet.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A2A",
+    "method_shorty": "VLL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/channel_status.rs"
+    ]
+  },
+  "channelString": {
+    "class": "Landroidx/fragment/app/Fragment;",
+    "file": "channelString.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A1N",
+    "method_shorty": "LI",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/channel_status.rs"
+    ]
+  },
+  "channelTitle": {
+    "class": "LX/2LB;",
+    "file": "channelTitle.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A14",
+    "method_shorty": "LLI",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/channel_status.rs"
+    ]
+  }
+}

@@ -64,6 +64,7 @@ fn selection(tag: &str) -> Result<(&str, &str, &str), String> {
 }
 
 pub struct Choice<'a> {
+    pub channel_intro: bool,
     pub form: Option<&'a str>,
     pub count: Option<i32>,
     pub decimal: Option<&'a str>,
@@ -170,6 +171,7 @@ pub fn run(
         .filter(|_| in_pack)
         .and_then(|(l, r, s)| Translations::for_locale(l, r, s));
     let Choice {
+        channel_intro,
         form,
         count,
         decimal,
@@ -202,11 +204,15 @@ pub fn run(
         None
     };
     let mut translated = None;
+    let mut intro_pack = None;
+    let intro_locale = parts
+        .filter(|_| channel_intro)
+        .and_then(|(l, r, s)| Translations::for_locale(l, r, s));
     let mut matched = false;
     let mut rows = Vec::new();
     let mut streams = Vec::new();
     for i in 0..zip.len() {
-        if !in_pack && !audit_streams {
+        if !in_pack && !audit_streams && intro_locale.is_none() {
             break;
         }
         let file = zip.by_index_raw(i).map_err(|e| e.to_string())?;
@@ -229,6 +235,9 @@ pub fn run(
         } else {
             None
         };
+        if intro_locale.as_ref().is_some_and(|s| s.asset() == name) {
+            intro_pack = pack.clone();
+        }
         if let Some((selection, bytes)) = selected
             .as_ref()
             .filter(|s| s.asset() == name)
@@ -300,6 +309,21 @@ pub fn run(
         if let Some((tag, parts)) = locale.zip(parts) {
             if selected.is_some() && !matched {
                 return Err(format!("missing selected pack for {tag}"));
+            }
+            if channel_intro {
+                if intro_locale.is_some() && intro_pack.is_none() {
+                    return Err(format!("missing introduction pack for {tag}"));
+                }
+                let sheet = whatsapp_api::model::channel_status::Intro::resolve(|key| {
+                    intro_locale
+                        .as_ref()
+                        .zip(intro_pack.as_ref())
+                        .and_then(|(s, p)| s.get(p, key))
+                        .or_else(|| defaults.configured(parts, night, key, None).map(|c| c.text))
+                })
+                .map_err(|key| format!("missing introduction resource {key:#010x}"))?;
+                output["channel_intro"] = serde_json::json!({"content":&sheet});
+                output["channel_intro"]["on_primary"] = serde_json::json!(sheet.activate());
             }
             let compiled = defaults.configured(parts, night, id, category);
             let source = match (&translated, &compiled) {

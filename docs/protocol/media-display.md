@@ -1312,3 +1312,35 @@ renderer still matched all 308,995 OpenJDK comparisons described above.
 
 **Unknown.** The runtime flag value, actual arguments at this resource's
 call site, device locale and on-device recovery remain unverified.
+
+## Channel status introduction
+
+**Confirmed, Android 2.26.43.72.** The [retained methods](apk/2.26.43.72-channel-status-intro/targets.json)
+cover ChannelStatusIntroBottomSheet.A2O (layout 0x7f0e03cd) and A2A.
+A2A creates three LX/81S entries in order. Each uses a null listener and
+a true final flag. The following hexadecimal IDs come from its constructor
+registers, with the title obtained via LX/2LB.A14 and body via Fragment.A1N.
+
+| Title | Description | Drawable |
+|---|---|---|
+| 7f120e25 | 7f120e24 | 7f080f06 |
+| 7f120e23 | 7f120e22 | 7f080e18 |
+| 7f120e21 | 7f120e20 | 7f080e83 |
+
+Fragment.A1N calls Resources.getString. The preview therefore requests plain
+text even for the annotated second description. A2A sets headline 7f120e27,
+then LX/3q7.A0i binds primary label 7f120e26, content and size LX/Gdt.A02.
+A2A installs LX/4Ul with discriminator 18. Its A02 branch at 063c packages
+a true ChannelStatusIntroBottomSheet.continue entry for
+ChannelStatusIntroBottomSheet.request via LX/3GV.A00 and jumps to
+DialogFragment.A2G at 06ba.
+
+**Offline implementation.** Run
+`cargo run --locked -p xtask -- apk-translation-index <apk> --id 0x7f120e22 --decode-text --locale es --channel-intro`.
+Each label independently checks the selected translation pack, then compiled
+resources. The requested index ID only controls the accompanying lookup.
+Missing text aborts the preview with the resource ID. Intro::activate consumes
+the model and returns the local result for inspection.
+
+**Unknown.** Device appearance, accessibility behavior, and the caller's
+reaction to the result remain unverified. Drawable IDs identify assets only.

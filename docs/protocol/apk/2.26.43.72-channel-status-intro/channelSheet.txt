@@ -1,0 +1,62 @@
+# APK-derived structural disassembly: Lcom/whatsapp/status/galleryfirst/ChannelStatusIntroBottomSheet;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A2A(VLL) flags=0x1 registers=13
+  # full signature: Lcom/whatsapp/status/galleryfirst/ChannelStatusIntroBottomSheet;->A2A(Landroid/os/Bundle;Landroid/view/View;)V
+  0000..0002 op=12 const/4 v3, #0x0
+  0002..0008 op=71 invoke-static {v12, v3}, LX/00l;->A09(Ljava/lang/Object;I)V
+  0008..000e op=6f invoke-super {v10, v11, v12}, Lcom/whatsapp/ui/wds/components/bottomsheet/WDSBottomSheetDialogFragment;->A2A(Landroid/os/Bundle;Landroid/view/View;)V
+  000e..0014 op=14 const v0, #0x7f0b0b6a
+  0014..001a op=71 invoke-static {v12, v0}, LX/2LB;->A0D(Landroid/view/View;I)Landroid/view/View;
+  001a..001c op=0c move-result-object v0
+  001c..0020 op=1f check-cast v0, Lcom/whatsapp/ui/wds/components/textlayout/WDSTextLayout;
+  0020..0022 op=12 const/4 v1, #0x3
+  0022..0026 op=23 new-array v1, v1, [LX/81S;
+  0026..002c op=14 const v2, #0x7f120e25
+  002c..0032 op=71 invoke-static {v10, v2}, LX/2LB;->A14(Landroidx/fragment/app/Fragment;I)Ljava/lang/String;
+  0032..0034 op=0c move-result-object v6
+  0034..003a op=14 const v2, #0x7f120e24
+  003a..0040 op=6e invoke-virtual {v10, v2}, Landroidx/fragment/app/Fragment;->A1N(I)Ljava/lang/String;
+  0040..0042 op=0c move-result-object v7
+  0042..0044 op=12 const/4 v5, #0x0
+  0044..0046 op=12 const/4 v9, #0x1
+  0046..004c op=14 const v8, #0x7f080f06
+  004c..0050 op=22 new-instance v4, LX/81S;
+  0050..0056 op=76 invoke-direct/range {v4..v9}, LX/81S;-><init>(Landroid/view/View$OnClickListener;Ljava/lang/CharSequence;Ljava/lang/CharSequence;IZ)V
+  0056..005a op=4d aput-object v4, v1, v3
+  005a..0060 op=14 const v2, #0x7f120e23
+  0060..0066 op=71 invoke-static {v10, v2}, LX/2LB;->A14(Landroidx/fragment/app/Fragment;I)Ljava/lang/String;
+  0066..0068 op=0c move-result-object v6
+  0068..006e op=14 const v2, #0x7f120e22
+  006e..0074 op=6e invoke-virtual {v10, v2}, Landroidx/fragment/app/Fragment;->A1N(I)Ljava/lang/String;
+  0074..0076 op=0c move-result-object v7
+  0076..007c op=14 const v8, #0x7f080e18
+  007c..0080 op=22 new-instance v4, LX/81S;
+  0080..0086 op=76 invoke-direct/range {v4..v9}, LX/81S;-><init>(Landroid/view/View$OnClickListener;Ljava/lang/CharSequence;Ljava/lang/CharSequence;IZ)V
+  0086..008a op=4d aput-object v4, v1, v9
+  008a..0090 op=14 const v2, #0x7f120e21
+  0090..0096 op=71 invoke-static {v10, v2}, LX/2LB;->A14(Landroidx/fragment/app/Fragment;I)Ljava/lang/String;
+  0096..0098 op=0c move-result-object v6
+  0098..009e op=14 const v2, #0x7f120e20
+  009e..00a4 op=6e invoke-virtual {v10, v2}, Landroidx/fragment/app/Fragment;->A1N(I)Ljava/lang/String;
+  00a4..00a6 op=0c move-result-object v7
+  00a6..00ac op=14 const v8, #0x7f080e83
+  00ac..00b0 op=22 new-instance v4, LX/81S;
+  00b0..00b6 op=76 invoke-direct/range {v4..v9}, LX/81S;-><init>(Landroid/view/View$OnClickListener;Ljava/lang/CharSequence;Ljava/lang/CharSequence;IZ)V
+  00b6..00bc op=71 invoke-static {v4, v1}, LX/2LC;->A1B(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/util/List;
+  00bc..00be op=0c move-result-object v2
+  00be..00c4 op=14 const v1, #0x7f120e27
+  00c4..00ca op=6e invoke-virtual {v10, v1}, Landroidx/fragment/app/Fragment;->A1N(I)Ljava/lang/String;
+  00ca..00cc op=0c move-result-object v1
+  00cc..00d2 op=6e invoke-virtual {v0, v1}, Lcom/whatsapp/ui/wds/components/textlayout/WDSTextLayout;->setHeadlineText(Ljava/lang/CharSequence;)V
+  00d2..00d8 op=14 const v1, #0x7f120e26
+  00d8..00de op=71 invoke-static {v10, v0, v2, v1}, LX/3q7;->A0i(Landroidx/fragment/app/Fragment;Lcom/whatsapp/ui/wds/components/textlayout/WDSTextLayout;Ljava/util/List;I)V
+  00de..00e2 op=13 const/16 v2, #0x12
+  00e2..00e6 op=22 new-instance v1, LX/4Ul;
+  00e6..00ec op=70 invoke-direct {v1, v10, v2}, LX/4Ul;-><init>(Ljava/lang/Object;I)V
+  00ec..00f2 op=6e invoke-virtual {v0, v1}, Lcom/whatsapp/ui/wds/components/textlayout/WDSTextLayout;->setPrimaryButtonClickListener(Landroid/view/View$OnClickListener;)V
+  00f2..00f4 op=0e return-void
+  # exception table: 0 try range(s)
+.end method

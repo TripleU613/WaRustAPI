@@ -1,0 +1,64 @@
+{
+  "apk_sha256": "887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e",
+  "include_exception_tables": true,
+  "include_register_flow": true,
+  "include_method_signatures": true,
+  "targets": {
+    "channelSheet": {
+      "class": "Lcom/whatsapp/status/galleryfirst/ChannelStatusIntroBottomSheet;",
+      "method": "A2A",
+      "method_shorty": "VLL",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/channel_status.rs"
+      ]
+    },
+    "channelLayout": {
+      "class": "Lcom/whatsapp/status/galleryfirst/ChannelStatusIntroBottomSheet;",
+      "method": "A2O",
+      "method_shorty": "I",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/channel_status.rs"
+      ]
+    },
+    "channelRow": {
+      "class": "LX/81S;",
+      "method": "<init>",
+      "method_shorty": "VLLLIZ",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/channel_status.rs"
+      ]
+    },
+    "channelString": {
+      "class": "Landroidx/fragment/app/Fragment;",
+      "method": "A1N",
+      "method_shorty": "LI",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/channel_status.rs"
+      ]
+    },
+    "channelSet": {
+      "class": "LX/3q7;",
+      "method": "A0i",
+      "method_shorty": "VLLLI",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/channel_status.rs"
+      ]
+    },
+    "channelTitle": {
+      "class": "LX/2LB;",
+      "method": "A14",
+      "method_shorty": "LLI",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/channel_status.rs"
+      ]
+    },
+    "channelClick": {
+      "class": "LX/4Ul;",
+      "method": "A02",
+      "method_shorty": "VL",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/channel_status.rs"
+      ]
+    }
+  }
+}

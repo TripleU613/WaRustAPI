@@ -8,6 +8,7 @@ pub mod album;
 pub mod annotation;
 pub mod calendar;
 pub mod call_log;
+pub mod channel_status;
 pub mod dimensions;
 pub mod ids;
 pub mod image_qr;
