@@ -18,8 +18,12 @@ mod message_files;
 pub use message_attachments::{ReminderFile, ReminderMedia, ReminderPin};
 #[cfg(test)]
 mod message_attachment_tests;
+mod message_mentions;
 #[cfg(test)]
 mod message_renderer_tests;
+pub use message_mentions::{
+    ReminderMention, ReminderMentionContact, ReminderMentionName, ReminderMentions,
+};
 mod message_renderers;
 pub use message_details::ReminderDetail;
 pub use message_renderers::{ReminderRenderInputs, ReminderRenderer};

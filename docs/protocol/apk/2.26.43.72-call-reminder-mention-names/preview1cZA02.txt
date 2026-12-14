@@ -1,0 +1,25 @@
+# APK-derived structural disassembly: LX/1cZ;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A02(LLLL) flags=0x9 registers=6
+  # full signature: LX/1cZ;->A02(Landroid/content/Context;LX/16d;Ljava/lang/CharSequence;)Landroid/text/SpannableStringBuilder;
+  0000..0006 op=6e invoke-virtual {v3}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
+  0006..0008 op=0c move-result-object v1
+  0008..000e op=14 const v0, #0x7f071254
+  000e..0014 op=6e invoke-virtual {v1, v0}, Landroid/content/res/Resources;->getDimensionPixelSize(I)I
+  0014..0016 op=0a move-result v0
+  0016..001a op=22 new-instance v2, Landroid/graphics/Paint;
+  001a..0020 op=70 invoke-direct {v2}, Landroid/graphics/Paint;-><init>()V
+  0020..0022 op=82 int-to-float v0, v0
+  0022..0028 op=6e invoke-virtual {v2, v0}, Landroid/graphics/Paint;->setTextSize(F)V
+  0028..002c op=15 const/high16 v0, #0x3f800000
+  002c..0030 op=22 new-instance v1, LX/1ca;
+  0030..0036 op=70 invoke-direct {v1, v2, v0}, LX/1ca;-><init>(Landroid/graphics/Paint;F)V
+  0036..0038 op=12 const/4 v0, #0x0
+  0038..003e op=71 invoke-static {v3, v0, v1, v4, v5}, LX/1cZ;->A01(Landroid/content/Context;LX/2Kr;LX/1ca;LX/16d;Ljava/lang/CharSequence;)Landroid/text/SpannableStringBuilder;
+  003e..0040 op=0c move-result-object v0
+  0040..0042 op=11 return-object v0
+  # exception table: 0 try range(s)
+.end method

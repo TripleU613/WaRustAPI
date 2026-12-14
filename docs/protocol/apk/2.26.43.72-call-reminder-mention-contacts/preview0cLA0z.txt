@@ -1,0 +1,44 @@
+# APK-derived structural disassembly: LX/0cL;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A0z(ZL) flags=0x1 registers=8
+  # full signature: LX/0cL;->A0z(LX/0wj;)Z
+  0000..0004 op=54 iget-object v0, v6, LX/0cL;->A0J:LX/00x;
+  0004..000a op=72 invoke-interface {v0}, LX/00x;->get()Ljava/lang/Object;
+  000a..000c op=0c move-result-object v0
+  000c..0010 op=1f check-cast v0, LX/0bF;
+  0010..0014 op=54 iget-object v0, v0, LX/0bF;->A01:LX/0bM;
+  0014..001a op=6e invoke-virtual {v0}, LX/0bM;->A00()Z
+  001a..001c op=0a move-result v0
+  001c..001e op=12 const/4 v5, #0x0
+  001e..0022 op=38 if-eqz v0, +0xf
+  0022..0026 op=54 iget-object v0, v7, LX/0wj;->A02:LX/EhW;
+  0026..002a op=38 if-eqz v0, +0xb
+  002a..002e op=53 iget-wide v3, v0, LX/EhW;->A00:J
+  002e..0032 op=16 const-wide/16 v1, #0xfffa (-6)
+  0032..0036 op=31 cmp-long v0, v3, v1
+  0036..003a op=39 if-nez v0, +0x3
+  003a..003c op=0f return v5
+  003c..0042 op=71 invoke-static {v7}, LX/12W;->A0H(LX/0wj;)Z
+  0042..0044 op=0a move-result v0
+  0044..0048 op=39 if-nez v0, -0x5
+  0048..004e op=71 invoke-static {v7}, LX/12W;->A0E(LX/0wj;)Z
+  004e..0050 op=0a move-result v0
+  0050..0054 op=39 if-nez v0, -0xb
+  0054..005a op=6e invoke-virtual {v7}, LX/0wj;->A0A()LX/0DY;
+  005a..005c op=0c move-result-object v0
+  005c..0062 op=71 invoke-static {v0}, LX/0Dn;->A0Z(Lcom/whatsapp/infra/core/jid/Jid;)Z
+  0062..0064 op=0a move-result v0
+  0064..0068 op=38 if-eqz v0, -0x15
+  0068..006e op=71 invoke-static {v7}, LX/192;->A00(LX/0wj;)Z
+  006e..0070 op=0a move-result v0
+  0070..0074 op=39 if-nez v0, -0x1b
+  0074..007a op=71 invoke-static {v7}, LX/192;->A01(LX/0wj;)Z
+  007a..007c op=0a move-result v0
+  007c..0080 op=39 if-nez v0, -0x21
+  0080..0082 op=12 const/4 v0, #0x1
+  0082..0084 op=0f return v0
+  # exception table: 0 try range(s)
+.end method

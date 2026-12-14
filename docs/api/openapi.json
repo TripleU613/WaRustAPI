@@ -2651,6 +2651,48 @@
       "description": "None, Manual or Automatic. Only Automatic can include an eligible saved transcript."
     },
     {
+      "symbol": "whatsapp_api::model::call_log::ReminderMentions",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Private entries, alternate_order (0x128a), isolate_start, isolate_end and max_code_points (0x39d1)."
+    },
+    {
+      "symbol": "whatsapp_api::model::call_log::ReminderMentions::apply_en",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Replace listed tokens once in local UTF-16 text. Returns private text."
+    },
+    {
+      "symbol": "whatsapp_api::model::call_log::ReminderMentions::formatter",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Provide the Mentions step before SDK cleanup and delegate remaining steps."
+    },
+    {
+      "symbol": "whatsapp_api::model::call_log::ReminderMention",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "All or Named with a user or full group key excluding the leading @ and a name source."
+    },
+    {
+      "symbol": "whatsapp_api::model::call_log::ReminderMentionName",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "InlineSubject, Special, Group or Contact, selected locally in that order."
+    },
+    {
+      "symbol": "whatsapp_api::model::call_log::ReminderMentionContact",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Private use_display, display, has_name, formatted_name, prefer_name, prefer_push, push, is_self, handle, fallback and final_name inputs."
+    },
+    {
       "symbol": "whatsapp_api::model::call_log::ReminderDetail",
       "x-cli": null,
       "x-transport": ["library"],

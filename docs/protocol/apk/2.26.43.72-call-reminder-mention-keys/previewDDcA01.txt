@@ -1,0 +1,25 @@
+# APK-derived structural disassembly: LX/DDc;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A01(LL) flags=0x19 registers=2
+  # full signature: LX/DDc;->A01(LX/Fbn;)Ljava/lang/String;
+  0000..0002 op=12 const/4 v0, #0x0
+  0002..0008 op=71 invoke-static {v1, v0}, LX/00l;->A09(Ljava/lang/Object;I)V
+  0008..000c op=54 iget-object v1, v1, LX/Fbn;->A00:LX/0DY;
+  000c..0012 op=71 invoke-static {v1}, LX/0Dn;->A0l(Lcom/whatsapp/infra/core/jid/Jid;)Z
+  0012..0014 op=0a move-result v0
+  0014..0018 op=38 if-eqz v0, +0xd
+  0018..001e op=6e invoke-virtual {v1}, Lcom/whatsapp/infra/core/jid/Jid;->getRawString()Ljava/lang/String;
+  001e..0020 op=0c move-result-object v1
+  0020..0024 op=1a const-string v0, "@"
+  0024..002a op=71 invoke-static {v0, v1}, LX/000;->A04(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+  002a..002c op=0c move-result-object v0
+  002c..002e op=11 return-object v0
+  002e..0032 op=54 iget-object v1, v1, Lcom/whatsapp/infra/core/jid/Jid;->user:Ljava/lang/String;
+  0032..0038 op=71 invoke-static {v1}, LX/00L;->A05(Ljava/lang/Object;)V
+  0038..003e op=71 invoke-static {v1}, LX/00l;->A08(Ljava/lang/Object;)V
+  003e..0040 op=28 goto -0xf
+  # exception table: 0 try range(s)
+.end method

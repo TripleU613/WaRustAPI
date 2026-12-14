@@ -237,4 +237,33 @@ mod tests {
         assert_eq!(exact.len(), 1024);
         assert_eq!(exact.last(), Some(&0xde00));
     }
+    #[test]
+    fn mentions_precede_sdk_space_cleanup() {
+        use super::super::{
+            ReminderContext, ReminderMention, ReminderMentionName, ReminderMentions,
+        };
+        let entries = [ReminderMention::Named {
+            key: "1",
+            name: ReminderMentionName::Special("X\u{2000} Y"),
+        }];
+        let mentions = ReminderMentions {
+            entries: &entries,
+            alternate_order: false,
+            isolate_start: false,
+            isolate_end: false,
+            max_code_points: 32,
+        };
+        let text = message_units(
+            false,
+            ReminderTextSettings {
+                sdk: 29,
+                special_chat: false,
+                special_sender: false,
+            },
+            vec![],
+            || Text("@1".into()),
+            mentions.formatter(ReminderContext::default().plain_formatter()),
+        );
+        assert_eq!(String::from_utf16(&text).unwrap(), "@X Y");
+    }
 }

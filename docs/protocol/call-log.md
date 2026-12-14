@@ -1956,3 +1956,35 @@ Adl omits zero. C8j and Cqx require a positive duration.
 text takes precedence over raw seconds. **Unknown** actual device settings,
 changes between consecutive reads, non-English patterns and live rendering.
 These paths neither start transcription nor persist any text.
+
+### Reminder mention rendering
+
+**Confirmed in Android 2.26.43.72.** [1aZ.A03](apk/2.26.43.72-call-reminder-mentions/preview1aZA03.txt)
+skips absent or empty lists. [1aZ.A02](apk/2.26.43.72-call-reminder-mention-map/preview1aZA02.txt)
+inserts entries in order, so the last entry wins for duplicate keys.
+[DDc.A01](apk/2.26.43.72-call-reminder-mention-keys/previewDDcA01.txt)
+uses a raw group address or the user part. [DDc's pattern](apk/2.26.43.72-call-reminder-mention-map/previewDDcclinit.txt)
+matches @ followed by digits, an optional group suffix, or the all token.
+[1aZ.A05](apk/2.26.43.72-call-reminder-mention-text/preview1aZA05.txt)
+uses original match offsets adjusted for earlier substitutions. Consequently
+an unlisted full group token stays intact even when its numeric prefix is
+listed. Inserted text cannot produce new matches.
+
+[1aZ.A00](apk/2.26.43.72-call-reminder-mention-map/preview1aZA00.txt)
+uses @all (0x7f121ae8) or @ plus the isolated name.
+[1aZ.A01](apk/2.26.43.72-call-reminder-mention-names/preview1aZA01.txt)
+checks an eligible trimmed subject, a special identity, then a local contact.
+A missing group name uses “unknown subject” (0x7f122107). Setting 0x128a
+changes display, formatted name, push name and handle priority. Other users'
+push names get a tilde (0x7f1257ad). Supply contact predicate results and
+helper output such as [GnB.A00](apk/2.26.43.72-call-reminder-mention-contacts/previewGnBA00.txt)
+locally. [StringUtils.A0G](apk/2.26.43.72-call-reminder-mention-map/previewStringUtilsA0G.txt)
+cuts each replacement at setting 0x39d1 in code points, appending an
+ellipsis on overflow. The later whole-preview limit counts UTF-16 units.
+
+**Inferred.** With stable inputs, caching replacements and copying original
+UTF-16 slices yields the same visible text. Wrap the plain or Android
+formatter with ReminderMentions::formatter before passing it to
+message_body_en. Supply numeric ASCII identifiers without the initial @.
+**Unknown.** Non-ASCII digit matching, device Unicode support, live settings,
+contact values, styled spans and handset output remain unverified.

@@ -1,0 +1,15 @@
+{
+  "preview1aZA05": {
+    "class": "LX/1aZ;",
+    "file": "preview1aZA05.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A05",
+    "method_shorty": "VLLLLIZZ",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log/message_mentions.rs"
+    ]
+  }
+}

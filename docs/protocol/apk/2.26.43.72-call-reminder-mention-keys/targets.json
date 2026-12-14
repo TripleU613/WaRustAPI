@@ -1,0 +1,54 @@
+{
+  "preview0DnA0m": {
+    "class": "LX/0Dn;",
+    "file": "preview0DnA0m.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0m",
+    "method_shorty": "ZL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log/message_mentions.rs"
+    ]
+  },
+  "preview0x9A03": {
+    "class": "LX/0x9;",
+    "file": "preview0x9A03.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A03",
+    "method_shorty": "ZL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log/message_mentions.rs"
+    ]
+  },
+  "preview1cZA01": {
+    "class": "LX/1cZ;",
+    "file": "preview1cZA01.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A01",
+    "method_shorty": "LLLLLL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log/message_mentions.rs"
+    ]
+  },
+  "previewDDcA01": {
+    "class": "LX/DDc;",
+    "file": "previewDDcA01.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A01",
+    "method_shorty": "LL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_log/message_mentions.rs"
+    ]
+  }
+}
