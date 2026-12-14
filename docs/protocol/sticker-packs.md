@@ -1002,3 +1002,11 @@ At 0344 the helper chooses [Ak7.compare variant 28](apk/2.26.43.72-sticker-datab
 **Inferred mapping.** TrayScheduler starts running for existing callers. Explicit start resets available repeats in the current direction. Resume preserves repeats and excludes paused time. The host supplies timestamps only while is_running is true. TrayState distinguishes host pause, explicit stop and natural completion for callers. Android exposes a [running flag](apk/2.26.43.72-sticker-was-lifecycle/lifecycleNj9isRunning.txt).
 
 **Observed offline.** Tests cover retained PNG output, a long pause, repeat exhaustion in both directions and reverse start at frame 4 versus resume at 4.99. Device animation settings, deferred drawable visibility and platform listener order are outside these checks.
+
+## Drawable visibility
+
+**Confirmed in Android 2.26.43.72.** [Nj9.setVisible](apk/2.26.43.72-sticker-was-visibility/visibilityNj9setVisible.txt) at 0014..0038 calls [A09](apk/2.26.43.72-sticker-was-lifecycle/lifecycleNj9A09.txt) or [A0A](apk/2.26.43.72-sticker-was-lifecycle/lifecycleNj9A0A.txt) according to A0N. At 0038..0052 it pauses a running animator and records the resume action. At 0054 it checks the previous visibility before clearing a pending command on an inactive drawable. [A04](apk/2.26.43.72-sticker-was-visibility/visibilityNj9A04.txt) clears hidden commands when called by [pause](apk/2.26.43.72-sticker-was-lifecycle/lifecycleNj9A08.txt) or [stop](apk/2.26.43.72-sticker-was-lifecycle/lifecycleNj9stop.txt).
+
+**Inferred mapping.** TrayScheduler starts visible. Call set_visible on display changes. Hiding a running preview preserves its last PNG and queues resume. While hidden, the last start or resume replaces that command. Explicit pause and stop cancel the pending action. is_visible reports the host flag separately from playback state.
+
+**Observed offline.** Tests cover repeated hide and show, retained artwork, elapsed time after a long hide, command replacement, cancellation and completed animations. Android view attachment, motion preferences and actual callback cadence remain unverified.

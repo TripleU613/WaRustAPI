@@ -1,0 +1,28 @@
+{
+  "visibilityNj9A04": {
+    "class": "LX/Nj9;",
+    "file": "visibilityNj9A04.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A04",
+    "method_shorty": "VL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/store/sticker_pack/was_scheduler.rs"
+    ]
+  },
+  "visibilityNj9setVisible": {
+    "class": "LX/Nj9;",
+    "file": "visibilityNj9setVisible.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "setVisible",
+    "method_shorty": "ZZZ",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/store/sticker_pack/was_scheduler.rs"
+    ]
+  }
+}

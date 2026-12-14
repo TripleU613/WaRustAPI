@@ -74,6 +74,15 @@ pub enum TrayState {
     Finished,
 }
 
+// Nj9.A0N stores one pending action while the drawable is hidden.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+enum Visibility {
+    Visible,
+    Hidden,
+    StartOnShow,
+    ResumeOnShow,
+}
+
 /// Independent display clock over a borrowed vector composition.
 #[derive(Debug)]
 pub struct TrayScheduler<'a> {
@@ -82,6 +91,7 @@ pub struct TrayScheduler<'a> {
     bounds: (f32, f32),
     speed: f32,
     previous: Option<u64>,
+    visibility: Visibility,
     state: TrayState,
     repeats: Option<u32>,
     remaining: Option<u32>,
@@ -114,6 +124,7 @@ impl TrayPlayback {
             position: if speed < 0.0 { end } else { start },
             speed,
             previous: None,
+            visibility: Visibility::Visible,
             state: TrayState::Running,
             repeats,
             remaining: repeats,
@@ -135,9 +146,48 @@ impl TrayScheduler<'_> {
         self.state == TrayState::Running
     }
 
+    /// Whether the host currently displays this drawable. Initially true.
+    pub fn is_visible(&self) -> bool {
+        self.visibility == Visibility::Visible
+    }
+
+    /// Hide or show the drawable. Returns true for a visibility change.
+    /// Hiding running playback suspends it until shown. While hidden, the
+    /// latest start or resume wins, and an explicit pause or stop cancels it.
+    pub fn set_visible(&mut self, visible: bool) -> bool {
+        // Nj9.setVisible 0054 preserves the pending command on a second hide.
+        if self.is_visible() == visible {
+            return false;
+        }
+        if visible {
+            match std::mem::replace(&mut self.visibility, Visibility::Visible) {
+                Visibility::StartOnShow => self.start(),
+                Visibility::ResumeOnShow => self.resume(),
+                Visibility::Hidden | Visibility::Visible => {}
+            }
+        } else if self.is_running() {
+            self.pause();
+            self.visibility = Visibility::ResumeOnShow;
+        } else {
+            self.visibility = Visibility::Hidden;
+        }
+        true
+    }
+
+    fn clear_pending(&mut self) {
+        // Nj9.A04 clears hidden commands after explicit pause and stop.
+        if !self.is_visible() {
+            self.visibility = Visibility::Hidden;
+        }
+    }
+
     /// Start a new run in the current direction and restore the repeat budget.
     /// Android NiQ.A05 truncates the selected boundary before A07 clamps it.
     pub fn start(&mut self) {
+        if !self.is_visible() {
+            self.visibility = Visibility::StartOnShow;
+            return;
+        }
         let (lo, hi) = self.bounds;
         let edge = if self.speed < 0.0 { hi } else { lo };
         self.position = (edge as i32 as f32).clamp(lo, hi);
@@ -149,12 +199,17 @@ impl TrayScheduler<'_> {
 
     /// Suspend callbacks while retaining position, direction and repeat count.
     pub fn pause(&mut self) {
+        self.clear_pending();
         self.state = TrayState::Paused;
     }
 
     /// Resume with a fresh time origin. At the outgoing edge, wrap to the
     /// opposite edge as Nj9.A0A does, without consuming a repeat.
     pub fn resume(&mut self) {
+        if !self.is_visible() {
+            self.visibility = Visibility::ResumeOnShow;
+            return;
+        }
         let (lo, hi) = self.bounds;
         let (outgoing, incoming) = if self.speed < 0.0 { (lo, hi) } else { (hi, lo) };
         if self.display() == outgoing {
@@ -167,6 +222,7 @@ impl TrayScheduler<'_> {
 
     /// End callback delivery without seeking. The last image remains available.
     pub fn stop(&mut self) {
+        self.clear_pending();
         self.state = TrayState::Stopped;
     }
 
@@ -529,5 +585,61 @@ mod tests {
         assert!(c.tick(200_000_001).unwrap().finished);
         c.resume();
         assert_eq!(c.tick(300_000_001).unwrap().frame, 4.99);
+    }
+
+    #[test]
+    fn hiding_retains_time_and_only_active_clocks_resume() {
+        let player = player();
+        let mut c = player
+            .scheduler(1., Some(0), TrayRepeat::Restart, false)
+            .unwrap();
+        assert!(c.is_visible());
+        c.tick(0).unwrap();
+        let before = c.tick(50_000_000).unwrap();
+        let png = c.png().unwrap();
+        assert!(c.set_visible(false));
+        assert!(!c.set_visible(false));
+        assert!(!c.is_visible());
+        assert_eq!(c.state(), TrayState::Paused);
+        assert!(c.tick(9_000_000_000).is_none());
+        assert_eq!(c.png().unwrap(), png);
+        assert!(c.set_visible(true));
+        assert_eq!(c.tick(10_000_000_000).unwrap(), before);
+        assert!(!c.set_visible(true));
+        assert_eq!(c.tick(10_050_000_000).unwrap().frame, 3.);
+        assert!(c.tick(11_000_000_000).unwrap().finished);
+        c.set_visible(false);
+        c.set_visible(true);
+        assert_eq!(c.state(), TrayState::Finished);
+    }
+
+    #[test]
+    fn hidden_commands_replace_each_other_until_cancelled() {
+        let player = player();
+        let mut c = player
+            .scheduler(1., None, TrayRepeat::Restart, false)
+            .unwrap();
+        c.tick(0).unwrap();
+        c.tick(150_000_000).unwrap();
+        c.set_visible(false);
+        c.start();
+        c.resume();
+        assert!(!c.is_running());
+        c.set_visible(true);
+        assert_eq!(c.tick(1_000_000_000).unwrap().frame, 3.5);
+        c.set_visible(false);
+        c.start();
+        c.set_visible(false);
+        c.set_visible(true);
+        assert_eq!(c.tick(2_000_000_000).unwrap().frame, 2.);
+        c.set_visible(false);
+        c.pause();
+        c.set_visible(true);
+        assert_eq!(c.state(), TrayState::Paused);
+        c.set_visible(false);
+        c.start();
+        c.stop();
+        c.set_visible(true);
+        assert_eq!(c.state(), TrayState::Stopped);
     }
 }

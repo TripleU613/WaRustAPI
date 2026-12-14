@@ -1,0 +1,15 @@
+# APK-derived structural disassembly: LX/Nj9;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A04(VL) flags=0x9 registers=2
+  # full signature: LX/Nj9;->A04(LX/Nj9;)V
+  0000..0006 op=6e invoke-virtual {v1}, Landroid/graphics/drawable/Drawable;->isVisible()Z
+  0006..0008 op=0a move-result v0
+  0008..000c op=39 if-nez v0, +0x6
+  000c..0010 op=62 sget-object v0, LX/02X;->A00:Ljava/lang/Integer;
+  0010..0014 op=5b iput-object v0, v1, LX/Nj9;->A0N:Ljava/lang/Integer;
+  0014..0016 op=0e return-void
+  # exception table: 0 try range(s)
+.end method
