@@ -1,0 +1,30 @@
+{
+  "inlineA02": {
+    "class": "Lcom/whatsapp/infra/attachment/E2EThumbnailValidator;",
+    "file": "inlineA02.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A02",
+    "method_shorty": "ZLI",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/message.rs",
+      "crates/whatsapp-api/src/model/progressive.rs"
+    ]
+  },
+  "inlineclinit": {
+    "class": "Lcom/whatsapp/infra/attachment/E2EThumbnailValidator;",
+    "file": "inlineclinit.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "<clinit>",
+    "method_shorty": "V",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/message.rs",
+      "crates/whatsapp-api/src/model/progressive.rs"
+    ]
+  }
+}

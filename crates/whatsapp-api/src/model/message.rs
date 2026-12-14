@@ -530,7 +530,7 @@ impl<const LIMIT: u8> Degrees<LIMIT> {
     }
 }
 
-/// Untrusted static map preview with a recognized signature. Never decoded here.
+/// Untrusted inline preview with a recognized signature. Decoding is explicit and optional.
 #[derive(Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(try_from = "Bytes")]
 pub struct LocationThumbnail(Bytes);

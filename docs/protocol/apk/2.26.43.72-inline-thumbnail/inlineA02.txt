@@ -1,0 +1,37 @@
+# APK-derived structural disassembly: Lcom/whatsapp/infra/attachment/E2EThumbnailValidator;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A02(ZLI) flags=0x19 registers=9
+  # full signature: Lcom/whatsapp/infra/attachment/E2EThumbnailValidator;->A02([BI)Z
+  0000..0002 op=12 const/4 v6, #0x0
+  0002..0006 op=62 sget-object v2, Lcom/whatsapp/infra/attachment/E2EThumbnailValidator;->A03:[B
+  0006..0008 op=12 const/4 v0, #0x3
+  0008..000c op=34 if-lt v8, v0, +0x2b
+  000c..0010 op=48 aget-byte v1, v7, v6
+  0010..0014 op=48 aget-byte v0, v2, v6
+  0014..0016 op=12 const/4 v5, #0x1
+  0016..001a op=33 if-ne v1, v0, +0x10
+  001a..001e op=48 aget-byte v1, v7, v5
+  001e..0022 op=48 aget-byte v0, v2, v5
+  0022..0026 op=33 if-ne v1, v0, +0xa
+  0026..0028 op=12 const/4 v0, #0x2
+  0028..002c op=48 aget-byte v1, v7, v0
+  002c..0030 op=48 aget-byte v0, v2, v0
+  0030..0034 op=33 if-ne v1, v0, +0x3
+  0034..0036 op=0f return v5
+  0036..003a op=62 sget-object v4, Lcom/whatsapp/infra/attachment/E2EThumbnailValidator;->A04:[B
+  003a..003e op=13 const/16 v0, #0x8
+  003e..0042 op=13 const/16 v3, #0x8
+  0042..0046 op=34 if-lt v8, v0, +0xe
+  0046..0048 op=12 const/4 v2, #0x0
+  0048..004c op=48 aget-byte v1, v7, v2
+  004c..0050 op=48 aget-byte v0, v4, v2
+  0050..0054 op=33 if-ne v1, v0, +0x7
+  0054..0058 op=d8 add-int/lit8 v2, v2, #0x1
+  0058..005c op=35 if-ge v2, v3, -0x12
+  005c..005e op=28 goto -0xa
+  005e..0060 op=0f return v6
+  # exception table: 0 try range(s)
+.end method

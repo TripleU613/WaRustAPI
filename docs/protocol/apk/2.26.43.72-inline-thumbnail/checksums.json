@@ -1,0 +1,26 @@
+{
+  "inlineA02.txt": {
+    "bytes": 1680,
+    "sha256": "704f8cb76758a91ebfc2c5f2abc84786688897723fae3a2c7b24e9ab7317aaaa"
+  },
+  "inlineclinit.txt": {
+    "bytes": 2336,
+    "sha256": "7351bb066a8be523997f8aec1a5300e318da31ac8ce6ff48d2657320918c0aa0"
+  },
+  "inventory.json": {
+    "bytes": 2741,
+    "sha256": "362fcbfe5a062331bf8c4ee4c0eb6b616ee57b7a34d020c1a8b631aa9740a13a"
+  },
+  "manifest.json": {
+    "bytes": 1000,
+    "sha256": "af9eafff8b7060c2d4513d4adb98ec0d35c98c8b86dcf2b4ab47a31ae8fd25ef"
+  },
+  "targets.json": {
+    "bytes": 884,
+    "sha256": "a43461ed33817add9f5c3216756fba7811d6d4c4e470c0040ec57b677815959c"
+  },
+  "tokens.json": {
+    "bytes": 23020,
+    "sha256": "eb23b56ce46354e68e6c09f38d69e568e8c3a7c012bc02450e15454531cb002a"
+  }
+}

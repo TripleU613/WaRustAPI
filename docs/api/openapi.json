@@ -10888,6 +10888,7 @@
                 "type": "string"
               },
               "thumbnail": {
+                "description": "LocationThumbnail stores signature-checked inline JPEG or PNG bytes. The optional progressive-render feature adds preview_png(PreviewScale) and rounded_preview_png(edge, radius) with explicit bounded local decoding. Invalid images return None and original bytes remain unchanged.",
                 "type": ["array", "null"],
                 "items": {
                   "type": "integer",

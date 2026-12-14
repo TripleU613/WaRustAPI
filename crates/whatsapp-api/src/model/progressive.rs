@@ -402,17 +402,30 @@ impl ProgressiveImage {
         edits: PreviewEdits,
         scale: PreviewScale,
     ) -> Option<image::DynamicImage> {
-        use image::{ImageDecoder, ImageFormat, ImageReader, Limits, imageops::FilterType};
-        use std::io::Cursor;
+        use image::ImageFormat;
         // Local resource limits, independent of the Android file predicate.
         if bytes.len() > 8 * 1024 * 1024 || !self.matches_preview(bytes) {
             return None;
         }
+        Self::decode_bitmap(bytes, ImageFormat::Jpeg, orientation, crop, edits, scale)
+    }
+
+    #[cfg(feature = "progressive-render")]
+    fn decode_bitmap(
+        bytes: &[u8],
+        format: image::ImageFormat,
+        orientation: Option<image::metadata::Orientation>,
+        crop: Option<(PreviewCrop, u32)>,
+        edits: PreviewEdits,
+        scale: PreviewScale,
+    ) -> Option<image::DynamicImage> {
+        use image::{ImageDecoder, ImageReader, Limits, imageops::FilterType};
+        use std::io::Cursor;
         let mut limits = Limits::default();
         limits.max_image_width = Some(4096);
         limits.max_image_height = Some(4096);
         limits.max_alloc = Some(64 * 1024 * 1024);
-        let mut reader = ImageReader::with_format(Cursor::new(bytes), ImageFormat::Jpeg);
+        let mut reader = ImageReader::with_format(Cursor::new(bytes), format);
         reader.limits(limits.clone());
         let mut decoder = reader.into_decoder().ok()?;
         limits.reserve(decoder.total_bytes()).ok()?;
@@ -444,7 +457,7 @@ impl ProgressiveImage {
         let mut image = edits.apply(image)?;
         let (w, h) = scale.dimensions(image.width(), image.height())?;
         if (w, h) != (image.width(), image.height()) {
-            image = image.resize_exact(w, h, FilterType::Triangle);
+            image = resize_preview(image, w, h);
         }
         Some(image)
     }
@@ -460,8 +473,69 @@ impl ProgressiveImage {
 }
 
 #[cfg(feature = "progressive-render")]
-fn rounded_thumbnail(source: image::DynamicImage, edge: u32, radius: f32) -> image::DynamicImage {
+impl super::message::LocationThumbnail {
+    fn bitmap(&self, scale: PreviewScale) -> Option<image::DynamicImage> {
+        // Android 2.26.43.72 E2EThumbnailValidator.A02 admits JPEG and PNG
+        // signatures. Keep the original 64 KiB input limit and decode on demand.
+        let bytes = self.as_bytes();
+        let format = if bytes.starts_with(b"\xff\xd8\xff") {
+            image::ImageFormat::Jpeg
+        } else {
+            image::ImageFormat::Png
+        };
+        ProgressiveImage::decode_bitmap(bytes, format, None, None, PreviewEdits::default(), scale)
+    }
+
+    /// Decode an inline JPEG or PNG outside the store, honoring orientation
+    /// and sizing limits. Invalid data returns None and leaves the bytes intact.
+    pub fn preview_png(&self, scale: PreviewScale) -> Option<Vec<u8>> {
+        ProgressiveImage::encode_png(&self.bitmap(scale)?)
+    }
+
+    /// Center and mask an inline preview. A negative radius selects a circle.
+    pub fn rounded_preview_png(&self, edge: u32, radius: f32) -> Option<Vec<u8>> {
+        if !(1..=4096).contains(&edge) || !radius.is_finite() {
+            return None;
+        }
+        let source = self.bitmap(PreviewScale::Original)?;
+        ProgressiveImage::encode_png(&rounded_thumbnail(source, edge, radius))
+    }
+}
+
+#[cfg(feature = "progressive-render")]
+fn resize_preview(image: image::DynamicImage, w: u32, h: u32) -> image::DynamicImage {
     use image::{DynamicImage, imageops::FilterType};
+    if (image.width(), image.height()) == (w, h) {
+        return image;
+    }
+    if !image.color().has_alpha() {
+        return image.resize_exact(w, h, FilterType::Triangle);
+    }
+    // Filter premultiplied channels to avoid hidden RGB bleeding into edges.
+    let mut pixels = image.into_rgba8();
+    for p in pixels.pixels_mut() {
+        let a = u16::from(p[3]);
+        for v in &mut p.0[..3] {
+            *v = ((u16::from(*v) * a + 127) / 255) as u8;
+        }
+    }
+    let mut resized = image::imageops::resize(&pixels, w, h, FilterType::Triangle);
+    for p in resized.pixels_mut() {
+        let a = u16::from(p[3]);
+        if a == 0 {
+            p.0 = [0; 4];
+            continue;
+        }
+        for v in &mut p.0[..3] {
+            *v = ((u16::from(*v) * 255 + a / 2) / a).min(255) as u8;
+        }
+    }
+    DynamicImage::ImageRgba8(resized)
+}
+
+#[cfg(feature = "progressive-render")]
+fn rounded_thumbnail(source: image::DynamicImage, edge: u32, radius: f32) -> image::DynamicImage {
+    use image::DynamicImage;
     // Android 2.26.43.72 1dr.A00 0036..006e and 00da..00f8 remove
     // equal integer margins. An odd difference leaves one extra source pixel.
     let (w, h) = (source.width(), source.height());
@@ -469,9 +543,7 @@ fn rounded_thumbnail(source: image::DynamicImage, edge: u32, radius: f32) -> ima
     let y = h.saturating_sub(w) / 2;
     let cropped = source.crop_imm(x, y, w - 2 * x, h - 2 * y);
     drop(source);
-    let mut pixels = cropped
-        .resize_exact(edge, edge, FilterType::Triangle)
-        .into_rgba8();
+    let mut pixels = resize_preview(cropped, edge, edge).into_rgba8();
     // 1dr.A00 00a4..00d8 draws a round rect or a 360 degree arc, then SRC_IN.
     let half = edge as f64 / 2.;
     let r = if radius < 0. {
@@ -504,10 +576,18 @@ fn rounded_thumbnail(source: image::DynamicImage, edge: u32, radius: f32) -> ima
             };
             let right = edge - 1 - col;
             let bottom = edge - 1 - row;
-            let alpha = (pixels.get_pixel(col, row)[3] as f64 * coverage).round() as u8;
-            for (x, y) in [(col, row), (right, row), (col, bottom), (right, bottom)] {
+            // Mirror coverage only. Each PNG pixel has its own source alpha.
+            for (x, y, unique) in [
+                (col, row, true),
+                (right, row, right != col),
+                (col, bottom, row != bottom),
+                (right, bottom, right != col && row != bottom),
+            ] {
+                if !unique {
+                    continue;
+                }
                 let p = pixels.get_pixel_mut(x, y);
-                p[3] = alpha;
+                p[3] = (p[3] as f64 * coverage).round() as u8;
                 if p[3] == 0 {
                     *p = image::Rgba([0; 4]);
                 }
@@ -832,5 +912,47 @@ mod preview_tests {
         assert_eq!(rounded.get_pixel(0, 0)[3], 0);
         assert_eq!(rounded.get_pixel(5, 0)[3], 255);
         assert_eq!(rounded.get_pixel(10, 10)[3], 255);
+    }
+
+    #[cfg(feature = "progressive-render")]
+    #[test]
+    fn inline_validation_stays_separate_from_decoding() {
+        use crate::model::message::LocationThumbnail;
+        use bytes::Bytes;
+        for input in [b"\xff\xd8\xff".as_slice(), b"\x89PNG\r\n\x1a\n"] {
+            let thumb = LocationThumbnail::try_from(Bytes::copy_from_slice(input)).unwrap();
+            assert!(thumb.preview_png(PreviewScale::Original).is_none());
+            assert!(thumb.rounded_preview_png(12, -1.).is_none());
+            assert_eq!(thumb.as_bytes(), input);
+        }
+    }
+
+    #[cfg(feature = "progressive-render")]
+    #[test]
+    fn inline_mask_uses_each_pixels_alpha_once() {
+        use crate::model::message::LocationThumbnail;
+        use bytes::Bytes;
+        let pixels = image::RgbaImage::from_fn(3, 3, |x, y| {
+            image::Rgba([90, 0, 0, (20 + x * 30 + y * 60) as u8])
+        });
+        let raw =
+            ProgressiveImage::encode_png(&image::DynamicImage::ImageRgba8(pixels.clone())).unwrap();
+        let thumb = LocationThumbnail::try_from(Bytes::from(raw)).unwrap();
+        let result = image::load_from_memory(&thumb.rounded_preview_png(3, -1.).unwrap())
+            .unwrap()
+            .to_rgba8();
+        let mask = rounded_thumbnail(image::DynamicImage::new_rgb8(3, 3), 3, -1.).to_rgba8();
+        for (x, y, pixel) in pixels.enumerate_pixels() {
+            let expected = (pixel[3] as f32 * mask.get_pixel(x, y)[3] as f32 / 255.).round() as u8;
+            assert!(result.get_pixel(x, y)[3].abs_diff(expected) <= 1);
+        }
+    }
+
+    #[cfg(feature = "progressive-render")]
+    #[test]
+    fn transparent_colors_do_not_bleed_into_resized_inline_previews() {
+        let pixels = image::RgbaImage::from_raw(2, 1, vec![255, 0, 0, 255, 0, 0, 255, 0]).unwrap();
+        let image = resize_preview(image::DynamicImage::ImageRgba8(pixels), 1, 1).to_rgba8();
+        assert_eq!(image.get_pixel(0, 0).0, [255, 0, 0, 128]);
     }
 }

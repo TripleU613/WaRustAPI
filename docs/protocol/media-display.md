@@ -280,3 +280,11 @@ download behavior and digest validity. Presence alone cannot establish either.
 **Inferred mapping.** Under progressive-render, rounded_preview_png supplies an oriented bitmap from verified local JPEG bytes. An odd dimension difference leaves one extra source pixel before square resizing. Rust accepts an edge of 1 through 4096 and a finite radius in output pixels. It filters with a triangle kernel and approximates mask coverage with 32 subpixel rows at the curved edge.
 
 **Observed offline.** Tests cover portrait and landscape margins, fractional coverage, symmetry and very small circles. Across 24 images, four sizes and five radii, all 480 masks were symmetric and their integrated alpha areas were within 0.35 square pixels of the analytic area. Alpha-weighted color differences from Pillow bilinear crops were at most one level. Android edge coverage and filtering remain unverified.
+
+## Inline thumbnail rendering
+
+**Confirmed in Android 2.26.43.72.** [E2EThumbnailValidator initialization](apk/2.26.43.72-inline-thumbnail/inlineclinit.txt) defines the JPEG and PNG prefixes. [A02](apk/2.26.43.72-inline-thumbnail/inlineA02.txt) checks those signatures. This establishes format admission only. The separate [rounded bitmap helper](apk/2.26.43.72-bitmap-rounded/rounded1drA00.txt) composites source pixels through the shape with SRC_IN.
+
+**Inferred mapping.** With progressive-render, call LocationThumbnail::preview_png with a PreviewScale or rounded_preview_png with an edge and radius on already available inline data. Both use the existing bounded decoder and embedded orientation. The 64 KiB wire ceiling remains unchanged. Rendering happens on demand outside storage. Scaling filters premultiplied color channels. Mirrored corners share mask coverage while retaining each source pixel's own alpha. No scan metadata or download is required.
+
+**Observed offline.** Tests preserve signature-only inputs when decoding fails, exercise asymmetric opacity on an odd-sized circle and check transparent color bleed. A separate public API run used 24 oriented JPEGs and 24 RGBA PNGs. All 48 unscaled images matched reference pixels. The 192 circular outputs differed by at most two alpha levels from Pillow resizing with the same geometric mask. Per-screen Android rendering choices and native filtering remain unverified.
