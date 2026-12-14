@@ -135,11 +135,16 @@ pub(super) fn freeze(layers: &mut [rasterlottie::Layer], frame: f32, end: f32) {
     }
 }
 
-pub(super) fn interval(
+pub(super) fn interval(payload: &Value, frame: f32, end: f32) -> Option<(&Value, &Value, f32)> {
+    let (_, a, b, t) = segment(payload, frame, end)?;
+    Some((a, b, t))
+}
+
+pub(super) fn segment(
     payload: &Value,
     frame: f32,
     composition_end: f32,
-) -> Option<(&Value, &Value, f32)> {
+) -> Option<(&Value, &Value, &Value, f32)> {
     let keys = payload.as_array()?;
     let mut last = None;
     let mut selected = 0;
@@ -168,7 +173,7 @@ pub(super) fn interval(
     let key = keys.get(selected)?;
     let start = key.get("s")?;
     if key.get("h").and_then(Value::as_i64) == Some(1) {
-        return Some((start, start, 0.));
+        return Some((key, start, start, 0.));
     }
     let next = keys.get(selected + 1);
     let stop = key.get("e").or_else(|| next?.get("s"))?;
@@ -181,7 +186,7 @@ pub(super) fn interval(
         return None;
     }
     let fraction = ((frame - begin) / (end - begin)).clamp(0.0, 1.0);
-    Some((start, stop, ease(key, fraction)?))
+    Some((key, start, stop, ease(key, fraction)?))
 }
 
 #[cfg(test)]

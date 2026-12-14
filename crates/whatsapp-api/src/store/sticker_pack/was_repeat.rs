@@ -15,6 +15,17 @@ impl Frame {
         }
         was_remap::seconds(p.get("k")?, self.time, self.end)
     }
+    pub(super) fn position(&self, p: Option<&Value>) -> Option<[f32; 2]> {
+        if let Some(p) = p
+            && super::was_motion::has_path(&p["k"])
+        {
+            if p.get("x").is_some() {
+                return None;
+            }
+            return super::was_motion::sample(&p["k"], self.time, self.end);
+        }
+        self.pair(p, 0.)
+    }
     pub(super) fn pair(&self, p: Option<&Value>, default: f32) -> Option<[f32; 2]> {
         let Some(p) = p else {
             return Some([default; 2]);
@@ -53,7 +64,7 @@ impl Frame {
         }
         let offset = self.scalar(rp.get("o"), 0.)?;
         let tr = rp.get("tr")?.as_object()?;
-        let [x, y] = self.pair(tr.get("p"), 0.)?;
+        let [x, y] = self.position(tr.get("p"))?;
         let [sx, sy] = self.pair(tr.get("s"), 100.)?;
         let anchor = self.pair(tr.get("a"), 0.)?;
         let rotation = self.scalar(tr.get("r"), 0.)?;

@@ -154,6 +154,7 @@ impl TrayClock<'_> {
                 &mut self.repeat_budget,
             )?;
         }
+        super::was_motion::freeze(layers, frame, self.origin + self.span)?;
         super::was_remap::freeze(layers, frame, self.origin + self.span);
         super::was_skew::expand(layers, frame, self.origin + self.span)?;
         let bases: Vec<_> = layers
@@ -641,6 +642,30 @@ mod tests {
         }
         root["layers"][0]["shapes"][0]["pt"] = serde_json::json!({"k":100000});
         assert!(render(&root.to_string()).is_none());
+    }
+
+    #[test]
+    fn spatial_shape_and_layer_freeze_at_same_arch_midpoint() {
+        let mut root: Value = serde_json::from_str(VECTOR).unwrap();
+        let motion = serde_json::json!({"a":1,"k":[{"t":2,"s":[44,8],"e":[84,8],"to":[0,32],"ti":[0,32]},{"t":12}]});
+        let expected = render(VECTOR).unwrap();
+        root["layers"][0]["shapes"][0]["p"] = motion.clone();
+        assert!(render(&root.to_string()).unwrap() == expected);
+        root["layers"][0]["shapes"][0]["p"] = serde_json::json!({"k":[0,0]});
+        root["layers"][0]["ks"]["p"] = motion;
+        assert!(render(&root.to_string()).unwrap() == expected);
+    }
+
+    #[test]
+    fn spatial_repeater_and_star_share_current_frame() {
+        let mut root = repeated();
+        let items = &mut root["layers"][0]["shapes"];
+        items[0] = serde_json::json!({"ty":"sr","sy":2,"pt":{"k":4},"p":{"a":1,"k":[{"t":2,"s":[20,8],"e":[60,8],"to":[0,32],"ti":[0,32]},{"t":12}]},"or":{"k":10}});
+        items[2]["tr"]["p"] = serde_json::json!({"a":1,"k":[{"t":2,"s":[12,-6],"e":[36,-6],"to":[0,8],"ti":[0,8]},{"t":12}]});
+        let animated = render(&root.to_string()).unwrap();
+        root["layers"][0]["shapes"][0]["p"] = serde_json::json!({"k":[40,32]});
+        root["layers"][0]["shapes"][2]["tr"]["p"] = serde_json::json!({"k":[24,0]});
+        assert!(render(&root.to_string()).unwrap() == animated);
     }
 
     fn nested() -> Value {

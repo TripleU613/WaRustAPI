@@ -13,7 +13,7 @@ pub(super) fn path(frame: &Frame, item: &Value, left: &mut usize) -> Option<Valu
     let points = scalar("pt")?;
     let outer = scalar("or")?;
     let inner = if star { scalar("ir")? } else { outer };
-    let [x, y] = frame.pair(item.get("p"), 0.)?;
+    let [x, y] = frame.position(item.get("p"))?;
     let start = (scalar("r")? - 90.).to_radians();
     let outer_round = scalar("os")? / 100.;
     let inner_round = scalar("is")? / 100.;

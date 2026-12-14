@@ -21,6 +21,8 @@ mod picker_snapshot;
 #[cfg(feature = "sticker-render")]
 mod was_clip;
 #[cfg(feature = "sticker-render")]
+mod was_motion;
+#[cfg(feature = "sticker-render")]
 mod was_remap;
 #[cfg(feature = "sticker-render")]
 mod was_repeat;
