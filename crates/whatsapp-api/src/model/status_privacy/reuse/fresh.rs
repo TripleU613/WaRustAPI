@@ -1,5 +1,7 @@
 //! Android 2.26.43.72 LX/0y2.A0a, A01 and A02, using synthetic lookup observations.
 
+/// Mode 2 contact filtering and exclusion checks.
+pub mod deny;
 use super::super::composer::EmptyReason;
 use super::{Flag, Outcome, Probe, Projection, Unit, Validation};
 
@@ -7,6 +9,11 @@ use super::{Flag, Outcome, Probe, Projection, Unit, Validation};
 #[derive(Debug, serde::Deserialize)]
 #[serde(tag = "lookup", rename_all = "snake_case", deny_unknown_fields)]
 pub enum Lookup {
+    /// Mode 2 ordered contacts after the database query.
+    DenyRows {
+        /// Normalized denial inputs and contact observations.
+        scan: deny::Scan,
+    },
     /// Mode 0 database existence result.
     Contacts {
         /// The EXISTS query returned a positive value.
@@ -97,7 +104,16 @@ impl Probe {
         let mut values = Vec::with_capacity(units.len());
         for (unit, lookup) in units.iter().zip(lookups) {
             let value = if enabled {
-                validate(unit, lookup.as_ref())?
+                if let (2, Some(Lookup::DenyRows { scan })) = (unit.mode, lookup) {
+                    let summary = scan.summarize(
+                        &unit.selected,
+                        &self.initial.blocked,
+                        self.initial.blocklist_pn_lookup_enabled,
+                    );
+                    validate(unit, summary.as_ref())?
+                } else {
+                    validate(unit, lookup.as_ref())?
+                }
             } else {
                 Some(Validation::Valid)
             };

@@ -2164,3 +2164,31 @@ Replace both nulls with {"lookup":"exhausted","total":1,"business":0,"blocked":1
 to complete the scan. The valid allow unit wins. A changed second key still
 produces inputs_changed. A matching witness skips fresh lookups. No device
 contacts are queried or published.
+
+### Deny-list contact rows
+
+**Confirmed, Android 2.26.43.72** ([predicates](apk/2.26.43.72-status-privacy-deny/),
+[scan](apk/2.26.43.72-status-privacy-fresh/)). LX/0y2.A01 mode 2 takes
+LX/0wc.A0V output for the key's inclusion setting. LX/0Dn.A0W removes
+type 22 before the empty check and the A01 counter assignment. Rows with
+no UserJid still count but skip A0W. LX/0y2.A0N keeps only UserJid values
+(LX/0Dj.A00), adding each direct LX/0bF.A03 mapping once.
+
+LX/0y2.A0W returns on the first exclusion. Denied users increment A06.
+LX/CxE.invoke case 1 supplies the business check (A07), then LX/8dg.invoke
+case 31 supplies blocking (A05). LX/0y2.A0X first checks the key's blocked
+set. Only a miss with 88d7 enabled and type 0 (LX/0Dn.A0d) consults the
+phone mapping. A mapped handle is tested against the set. Without a
+mapping the local LX/1dH.A0T predicate is used. The first eligible user
+ends the scan.
+
+**Offline example.** In a mode 2 fresh slot with 878b enabled and selected
+handle 1, this row is denied via its alias before business classification.
+
+    {"lookup":"deny_rows","scan":{"non_users":[],"aliases":[[1,2]],
+     "rows":[{"kind":0,"user":2,"business":true}]}}
+
+Use distinct alias sources. Supply type and user from the same contact.
+The preview leaves required missing business or phone checks unresolved.
+Actual identity mapping, business lookup and database query results remain
+**unknown**. The scan uses synthetic handles only.
