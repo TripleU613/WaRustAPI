@@ -1,5 +1,7 @@
 //! Offline initial layout selection for the Android status privacy screen.
 
+/// Offline status composer audience decisions.
+pub mod composer;
 /// Local status distribution preference decoding and update previews.
 pub mod preferences;
 

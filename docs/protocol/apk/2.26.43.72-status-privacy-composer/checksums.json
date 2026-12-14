@@ -1,0 +1,74 @@
+{
+  "inventory.json": {
+    "bytes": 2741,
+    "sha256": "362fcbfe5a062331bf8c4ee4c0eb6b616ee57b7a34d020c1a8b631aa9740a13a"
+  },
+  "manifest.json": {
+    "bytes": 1000,
+    "sha256": "af9eafff8b7060c2d4513d4adb98ec0d35c98c8b86dcf2b4ab47a31ae8fd25ef"
+  },
+  "privacy07ZA0u.txt": {
+    "bytes": 1127,
+    "sha256": "4465da424ee7eae31b94471eddeba1c89bdd6cc1b79a354a2dd2d2b921490c10"
+  },
+  "privacy7eVInit.txt": {
+    "bytes": 3370,
+    "sha256": "894ca56f57177d6776769f70e5a23eccd291a55e209680966a555813a57b3bb6"
+  },
+  "privacy80DtoString.txt": {
+    "bytes": 1395,
+    "sha256": "d1912e7ea1c7ee318570f5f29f4b035cac8b1376e953998b257c2f20d7a5047c"
+  },
+  "privacy80EInit.txt": {
+    "bytes": 877,
+    "sha256": "bb53f52e3bc50794726dabb7b3f844c06a0db6ae3c08830d37ac938654a60821"
+  },
+  "privacy80EtoString.txt": {
+    "bytes": 1511,
+    "sha256": "7ab96e3ad81c449c6ca976fc2147779e43736f159c8c796c7cd6c56fe4532864"
+  },
+  "privacy82VA00.txt": {
+    "bytes": 1684,
+    "sha256": "09dca1870fc6e58ec97de7b56774ab73d5dff6809461479050bae31390673a97"
+  },
+  "privacy82VInit.txt": {
+    "bytes": 984,
+    "sha256": "eb98f9ae75cd1ffb978682396b683d3eda62fa295d16b165cbeab0f163c9412d"
+  },
+  "privacy8DOtoString.txt": {
+    "bytes": 5906,
+    "sha256": "2ae5f68bcfd81416d924bf6f06a473cad3cdc0ad9b03ca154e6fdaef564b1980"
+  },
+  "privacy8ZWtoString.txt": {
+    "bytes": 751,
+    "sha256": "69975e5b37d1b70742101c2c24610e825c74e8552fb01c67a2c112fd0290786f"
+  },
+  "privacy8ZXtoString.txt": {
+    "bytes": 732,
+    "sha256": "10da3a280e90852f96c20dc6efa465ce8f76a085c79bdf60bb2f5d5bddcee600"
+  },
+  "privacy8ZYtoString.txt": {
+    "bytes": 1028,
+    "sha256": "a2b55dc9e9a6789890eb072e32125122f4c73e7fd93fd14800672bc5ced9c56e"
+  },
+  "privacy8i7invokeSuspend.txt": {
+    "bytes": 15342,
+    "sha256": "5af10e0e2f49e5c2eb21c9c43c1f4e45663f7118896fc8826972ab7b761ac0b1"
+  },
+  "privacyGuardA00.txt": {
+    "bytes": 13940,
+    "sha256": "cbb3e04e973151dc2c16e07eabfa2aadd34651e79808b55e4c3a1fd43d697ab7"
+  },
+  "privacyGuardA03.txt": {
+    "bytes": 10177,
+    "sha256": "798fe8c120f05db5948bf764275e2c00fdcfe04d61a541cf06a1ff3932262b18"
+  },
+  "targets.json": {
+    "bytes": 5272,
+    "sha256": "e75eaf061576eef354af196821804da058496f2def545ced835a2d5a5b9684e7"
+  },
+  "tokens.json": {
+    "bytes": 23020,
+    "sha256": "eb23b56ce46354e68e6c09f38d69e568e8c3a7c012bc02450e15454531cb002a"
+  }
+}

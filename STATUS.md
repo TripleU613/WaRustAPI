@@ -1,5 +1,7 @@
 **Animated WAS timing (2026-12-14, offline).** [Scalar keyframes](docs/protocol/sticker-packs.md#animated-time-remapping) support holds, linear segments, cubic easing and incoming control correction on backwards paths. Expressions and unsupported curves retain the host fallback.
 
+**Status composer (2026-12-14, offline).** [Callback preview](docs/protocol/media-display.md#status-composer-callbacks) selects a warning or allowed path from supplied checks. Live audience validation remains unverified.
+
 **Empty audience checks (2026-12-14, offline).** [Cached and legacy predicates](docs/protocol/media-display.md#empty-audience-checks) now expose selection conflicts and unknown filtered counts before and after a simulated save. Actual recipients remain unverified.
 
 **Privacy mode saves (2026-12-14, offline).** [Save and restore](docs/protocol/media-display.md#saving-and-restoring-privacy-modes) projects the scalar and ordered mode set, then replays selection and labels. No contact lists or account settings are written.

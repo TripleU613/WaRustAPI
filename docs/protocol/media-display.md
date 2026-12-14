@@ -1948,3 +1948,28 @@ A zero display count implies zero converted members. Missing filtered
 counts otherwise produce null when the result depends on them. These
 predicates alone cannot predict delivery, actual recipients or the
 composers' subsequent behavior. No contact data is needed.
+
+### Status composer callbacks
+
+**Confirmed, Android 2.26.43.72** ([method evidence](apk/2.26.43.72-status-privacy-composer/)).
+StatusEmptyAudienceGuard.A03 takes the allowed path for a missing model.
+With a model, LX/8DO.A0D (isFailClosedPrivacyPlaceholder in toString) triggers EMPTY_ALLOW_LIST before the disabled-guard
+shortcut. LX/80E.<init> and toString identify the three callback slots.
+LX/80D.toString identifies the outcome, legacy invalid snapshot and block flag.
+
+LX/8i7.invokeSuspend (011e–0278) allows KnownNonEmpty and delegates Resolved
+to LX/82V.A00. The constructor requires a nonempty collection. A00 returns
+Valid if present, otherwise the first item (LX/07Z.A0u). Thus a later Valid
+overrides an earlier Empty. Valid allows immediately. Empty shows its reason
+(LX/7eV.<clinit>) if blocking is enabled. Otherwise, like Failed and a null
+outcome, it prompts for legacy confirmation only for a true legacy snapshot.
+The LX/8ZZ singleton goes to cleanup without these callbacks. Its meaning is unknown.
+
+**Offline preview.** In xtask apk-translation-index --privacy-bindings, set
+`cache.composer` to e.g. `{"outcome":"resolved","block_enabled":true,"results":[{"result":"empty","reason":"NO_CONTACTS"},{"result":"valid"}]}`.
+Read `privacy_rows.cache.composer.callback` (here `on_allowed`).
+Supply `cache.saved_composer` separately with save_modes for the restored preview.
+The inputs represent already selected paths. No outcome is reused across saves.
+`unknown_legacy_snapshot` is a local diagnostic when the fallback needs missing
+counts. The live recipient set, validation timing and actual dialog presentation
+remain **unknown**. No callbacks execute and no status is sent.

@@ -1,0 +1,19 @@
+# APK-derived structural disassembly: LX/82V;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method <init>(VL) flags=0x10001 registers=3
+  # full signature: LX/82V;-><init>(Ljava/util/List;)V
+  0000..0006 op=70 invoke-direct {v1}, Ljava/lang/Object;-><init>()V
+  0006..000a op=5b iput-object v2, v1, LX/82V;->A00:Ljava/util/List;
+  000a..0010 op=72 invoke-interface {v2}, Ljava/util/List;->isEmpty()Z
+  0010..0012 op=0a move-result v0
+  0012..0016 op=39 if-nez v0, +0x3
+  0016..0018 op=0e return-void
+  0018..001c op=1a const-string v0, "Failed requirement."
+  001c..0022 op=71 invoke-static {v0}, LX/1Xl;->A0f(Ljava/lang/String;)Ljava/lang/IllegalArgumentException;
+  0022..0024 op=0c move-result-object v0
+  0024..0026 op=27 throw v0
+  # exception table: 0 try range(s)
+.end method

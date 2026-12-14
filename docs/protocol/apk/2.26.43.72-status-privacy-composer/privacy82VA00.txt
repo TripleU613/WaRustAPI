@@ -1,0 +1,33 @@
+# APK-derived structural disassembly: LX/82V;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A00(L) flags=0x11 registers=4
+  # full signature: LX/82V;->A00()LX/8n3;
+  0000..0004 op=54 iget-object v2, v3, LX/82V;->A00:Ljava/util/List;
+  0004..0008 op=20 instance-of v0, v2, Ljava/util/Collection;
+  0008..000c op=38 if-eqz v0, +0x11
+  000c..0012 op=72 invoke-interface {v2}, Ljava/util/Collection;->isEmpty()Z
+  0012..0014 op=0a move-result v0
+  0014..0018 op=38 if-eqz v0, +0xb
+  0018..001e op=71 invoke-static {v2}, LX/07Z;->A0u(Ljava/util/List;)Ljava/lang/Object;
+  001e..0020 op=0c move-result-object v0
+  0020..0024 op=1f check-cast v0, LX/7zc;
+  0024..0028 op=54 iget-object v0, v0, LX/7zc;->A00:LX/8n3;
+  0028..002a op=11 return-object v0
+  002a..0030 op=72 invoke-interface {v2}, Ljava/util/List;->iterator()Ljava/util/Iterator;
+  0030..0032 op=0c move-result-object v1
+  0032..0038 op=72 invoke-interface {v1}, Ljava/util/Iterator;->hasNext()Z
+  0038..003a op=0a move-result v0
+  003a..003e op=38 if-eqz v0, -0x11
+  003e..0044 op=72 invoke-interface {v1}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+  0044..0046 op=0c move-result-object v0
+  0046..004a op=1f check-cast v0, LX/7zc;
+  004a..004e op=54 iget-object v0, v0, LX/7zc;->A00:LX/8n3;
+  004e..0052 op=20 instance-of v0, v0, LX/8TZ;
+  0052..0056 op=38 if-eqz v0, -0x10
+  0056..005a op=62 sget-object v0, LX/8TZ;->A00:LX/8TZ;
+  005a..005c op=11 return-object v0
+  # exception table: 0 try range(s)
+.end method

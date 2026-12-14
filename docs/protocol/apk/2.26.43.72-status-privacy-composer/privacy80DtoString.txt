@@ -1,0 +1,22 @@
+# APK-derived structural disassembly: LX/80D;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method toString(L) flags=0x1 registers=5
+  # full signature: LX/80D;->toString()Ljava/lang/String;
+  0000..0004 op=54 iget-object v1, v4, LX/80D;->A00:LX/8o2;
+  0004..0008 op=55 iget-boolean v3, v4, LX/80D;->A02:Z
+  0008..000c op=55 iget-boolean v2, v4, LX/80D;->A01:Z
+  000c..0010 op=1a const-string v0, "AwaitedSendResult(outcome="
+  0010..0016 op=71 invoke-static {v1, v0}, LX/1Xl;->A15(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/StringBuilder;
+  0016..0018 op=0c move-result-object v1
+  0018..001c op=1a const-string v0, ", legacyInvalidSnapshot="
+  001c..0022 op=6e invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  0022..0028 op=6e invoke-virtual {v1, v3}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
+  0028..002c op=1a const-string v0, ", emptyAudienceBlockEnabled="
+  002c..0032 op=71 invoke-static {v0, v1, v2}, LX/1Xl;->A12(Ljava/lang/String;Ljava/lang/StringBuilder;Z)Ljava/lang/String;
+  0032..0034 op=0c move-result-object v0
+  0034..0036 op=11 return-object v0
+  # exception table: 0 try range(s)
+.end method

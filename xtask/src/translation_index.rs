@@ -98,6 +98,8 @@ struct FormatInput {
 #[derive(serde::Deserialize)]
 #[serde(deny_unknown_fields)]
 struct CachedPrivacy {
+    composer: Option<whatsapp_api::model::status_privacy::composer::Composer>,
+    saved_composer: Option<whatsapp_api::model::status_privacy::composer::Composer>,
     values: whatsapp_api::model::status_privacy::preferences::Preferences,
     selected: Vec<u32>,
     counts: whatsapp_api::model::status_privacy::LoadedCounts,
@@ -533,7 +535,13 @@ pub fn run(
                                 }
                             }
                         }
-                        let readback = |values: &Preferences| -> Result<_, String> {
+                        use whatsapp_api::model::status_privacy::composer::Composer;
+                        if cache.saved_composer.is_some() && cache.save_modes.is_none() {
+                            return Err("saved_composer requires save_modes".into());
+                        }
+                        let readback = |values: &Preferences,
+                                        composer: Option<&Composer>|
+                         -> Result<_, String> {
                             let modes = values.modes(&flags);
                             let counts = RefreshCounts {
                                 included: cache.counts.included,
@@ -567,19 +575,24 @@ pub fn run(
                                 cache.selected.len(),
                                 first_valid_members,
                             );
-                            Ok(serde_json::json!({
+                            let mut projected = serde_json::json!({
                                 "modes":modes,
                                 "usage_order":values.usage_order(),
                                 "loading":history[0],
                                 "refreshed":history[1],
                                 "labels":labels,
                                 "audience_checks":checks
-                            }))
+                            });
+                            if let Some(input) = composer {
+                                projected["composer"] =
+                                    serde_json::json!(input.dispatch(checks.legacy_snapshot)?);
+                            }
+                            Ok(projected)
                         };
-                        let mut preview = readback(&values)?;
+                        let mut preview = readback(&values, cache.composer.as_ref())?;
                         if let Some(requested) = cache.save_modes {
                             let saved = values.preview_save(&flags, &requested);
-                            let restored = readback(&saved)?;
+                            let restored = readback(&saved, cache.saved_composer.as_ref())?;
                             preview["save"] =
                                 serde_json::json!({"values":saved,"restored":restored});
                         }

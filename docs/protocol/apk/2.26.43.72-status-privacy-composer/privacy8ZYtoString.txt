@@ -1,0 +1,18 @@
+# APK-derived structural disassembly: LX/8ZY;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method toString(L) flags=0x1 registers=5
+  # full signature: LX/8ZY;->toString()Ljava/lang/String;
+  0000..0004 op=54 iget-object v1, v4, LX/8ZY;->A01:LX/82V;
+  0004..0008 op=53 iget-wide v2, v4, LX/8ZY;->A00:J
+  0008..000c op=1a const-string v0, "Resolved(validation="
+  000c..0012 op=71 invoke-static {v1, v0}, LX/1Xl;->A15(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/StringBuilder;
+  0012..0014 op=0c move-result-object v1
+  0014..0018 op=1a const-string v0, ", durationMs="
+  0018..001e op=71 invoke-static {v0, v1, v2, v3}, LX/1Xm;->A07(Ljava/lang/String;Ljava/lang/StringBuilder;J)Ljava/lang/String;
+  001e..0020 op=0c move-result-object v0
+  0020..0022 op=11 return-object v0
+  # exception table: 0 try range(s)
+.end method

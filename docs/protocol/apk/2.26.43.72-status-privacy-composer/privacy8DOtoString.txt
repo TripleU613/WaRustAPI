@@ -1,0 +1,77 @@
+# APK-derived structural disassembly: LX/8DO;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method toString(L) flags=0x1 registers=16
+  # full signature: LX/8DO;->toString()Ljava/lang/String;
+  0000..0004 op=54 iget-object v1, v15, LX/8DO;->A07:Ljava/util/Set;
+  0004..0008 op=54 iget-object v0, v15, LX/8DO;->A04:Ljava/util/List;
+  0008..000e op=72 invoke-interface {v0}, Ljava/util/List;->size()I
+  000e..0010 op=0a move-result v14
+  0010..0014 op=54 iget-object v0, v15, LX/8DO;->A06:Ljava/util/List;
+  0014..001a op=72 invoke-interface {v0}, Ljava/util/List;->size()I
+  001a..001c op=0a move-result v13
+  001c..0020 op=55 iget-boolean v12, v15, LX/8DO;->A0B:Z
+  0020..0024 op=55 iget-boolean v11, v15, LX/8DO;->A0C:Z
+  0024..0028 op=55 iget-boolean v10, v15, LX/8DO;->A09:Z
+  0028..002c op=55 iget-boolean v9, v15, LX/8DO;->A0A:Z
+  002c..0030 op=55 iget-boolean v8, v15, LX/8DO;->A08:Z
+  0030..0034 op=52 iget v7, v15, LX/8DO;->A01:I
+  0034..0038 op=52 iget v6, v15, LX/8DO;->A00:I
+  0038..003c op=54 iget-object v0, v15, LX/8DO;->A05:Ljava/util/List;
+  003c..0042 op=72 invoke-interface {v0}, Ljava/util/List;->size()I
+  0042..0044 op=0a move-result v5
+  0044..0048 op=54 iget-object v0, v15, LX/8DO;->A02:LX/8D1;
+  0048..004c op=38 if-eqz v0, +0x8
+  004c..0052 op=6e invoke-virtual {v0}, Ljava/lang/Object;->toString()Ljava/lang/String;
+  0052..0054 op=0c move-result-object v4
+  0054..0058 op=39 if-nez v4, +0x4
+  0058..005c op=1a const-string v4, "null"
+  005c..0060 op=55 iget-boolean v3, v15, LX/8DO;->A0E:Z
+  0060..0064 op=55 iget-boolean v2, v15, LX/8DO;->A0D:Z
+  0064..0068 op=1a const-string v0, "statusDistributionModes: "
+  0068..006e op=71 invoke-static {v1, v0}, LX/1Xl;->A15(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/StringBuilder;
+  006e..0070 op=0c move-result-object v1
+  0070..0074 op=1a const-string v0, ", allowList size: "
+  0074..007a op=6e invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  007a..0080 op=6e invoke-virtual {v1, v14}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+  0080..0084 op=1a const-string v0, ", denyList size: "
+  0084..008a op=6e invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  008a..0090 op=6e invoke-virtual {v1, v13}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+  0090..0094 op=1a const-string v0, ", isCrosspostingToFbEnabled: "
+  0094..009a op=6e invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  009a..00a0 op=6e invoke-virtual {v1, v12}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
+  00a0..00a4 op=1a const-string v0, ", isCrosspostingToIgEnabled: "
+  00a4..00aa op=6e invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  00aa..00b0 op=6e invoke-virtual {v1, v11}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
+  00b0..00b4 op=1a const-string v0, ", isAutoCrosspostingToFbEnabledInThisSession: "
+  00b4..00ba op=6e invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  00ba..00c0 op=6e invoke-virtual {v1, v10}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
+  00c0..00c4 op=1a const-string v0, ", isAutoCrosspostingToIgEnabledInThisSession: "
+  00c4..00ca op=6e invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  00ca..00d0 op=6e invoke-virtual {v1, v9}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
+  00d0..00d4 op=1a const-string v0, ", canHaveMentions: "
+  00d4..00da op=6e invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  00da..00e0 op=6e invoke-virtual {v1, v8}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
+  00e0..00e4 op=1a const-string v0, ", statusMentionCount: "
+  00e4..00ea op=6e invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  00ea..00f0 op=6e invoke-virtual {v1, v7}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+  00f0..00f4 op=1a const-string v0, ", previousMyContactsStatusDistributionMode: "
+  00f4..00fa op=6e invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  00fa..0100 op=6e invoke-virtual {v1, v6}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+  0100..0104 op=1a const-string v0, ", customList size: "
+  0104..010a op=6e invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  010a..0110 op=6e invoke-virtual {v1, v5}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+  0110..0114 op=1a const-string v0, ", orgStatusTarget: "
+  0114..011a op=6e invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  011a..0120 op=6e invoke-virtual {v1, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  0120..0124 op=1a const-string v0, ", orgStatusDefaultSelectionSuppressed: "
+  0124..012a op=6e invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  012a..0130 op=6e invoke-virtual {v1, v3}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
+  0130..0134 op=1a const-string v0, ", isFailClosedPrivacyPlaceholder: "
+  0134..013a op=71 invoke-static {v0, v1, v2}, LX/2LA;->A0q(Ljava/lang/String;Ljava/lang/StringBuilder;Z)Ljava/lang/String;
+  013a..013c op=0c move-result-object v0
+  013c..013e op=11 return-object v0
+  # exception table: 0 try range(s)
+.end method
