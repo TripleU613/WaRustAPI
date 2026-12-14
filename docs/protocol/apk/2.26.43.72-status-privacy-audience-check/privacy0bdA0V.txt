@@ -1,0 +1,51 @@
+# APK-derived structural disassembly: LX/0bd;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A0V(ZLL) flags=0x11 registers=8
+  # full signature: LX/0bd;->A0V(Ljava/util/List;Ljava/util/Set;)Z
+  0000..0002 op=12 const/4 v4, #0x0
+  0002..0004 op=12 const/4 v3, #0x1
+  0004..000a op=71 invoke-static {v5}, LX/0bd;->A00(LX/0bd;)LX/0c7;
+  000a..000c op=0c move-result-object v0
+  000c..0012 op=6e invoke-virtual {v0}, LX/0c7;->A02()LX/08Y;
+  0012..0014 op=0c move-result-object v1
+  0014..0018 op=13 const/16 v0, #0x703b
+  0018..001e op=6e invoke-virtual {v1, v0}, LX/00E;->A14(I)Z
+  001e..0020 op=0a move-result v0
+  0020..0024 op=38 if-eqz v0, +0x1c
+  0024..002a op=71 invoke-static {v5}, LX/0bd;->A00(LX/0bd;)LX/0c7;
+  002a..002c op=0c move-result-object v0
+  002c..0032 op=6e invoke-virtual {v0}, LX/0c7;->A0G()Z
+  0032..0034 op=0a move-result v0
+  0034..0038 op=39 if-nez v0, +0x12
+  0038..003e op=72 invoke-interface {v7}, Ljava/util/Set;->size()I
+  003e..0040 op=0a move-result v0
+  0040..0044 op=36 if-gt v0, v3, +0x2d
+  0044..0048 op=20 instance-of v0, v6, Ljava/util/Collection;
+  0048..004c op=38 if-eqz v0, +0x9
+  004c..0052 op=72 invoke-interface {v6}, Ljava/util/Collection;->isEmpty()Z
+  0052..0054 op=0a move-result v0
+  0054..0058 op=38 if-eqz v0, +0x3
+  0058..005a op=0f return v4
+  005a..0060 op=72 invoke-interface {v6}, Ljava/util/List;->iterator()Ljava/util/Iterator;
+  0060..0062 op=0c move-result-object v2
+  0062..0064 op=12 const/4 v1, #0x0
+  0064..006a op=72 invoke-interface {v2}, Ljava/util/Iterator;->hasNext()Z
+  006a..006c op=0a move-result v0
+  006c..0070 op=38 if-eqz v0, +0x15
+  0070..0076 op=72 invoke-interface {v2}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+  0076..0078 op=0c move-result-object v0
+  0078..007c op=1f check-cast v0, LX/8DN;
+  007c..0080 op=55 iget-boolean v0, v0, LX/8DN;->A08:Z
+  0080..0084 op=38 if-eqz v0, -0xe
+  0084..0088 op=d8 add-int/lit8 v1, v1, #0x1
+  0088..008c op=3b if-gez v1, -0x12
+  008c..0092 op=71 invoke-static {}, LX/01i;->A0D()V
+  0092..0094 op=12 const/4 v0, #0x0
+  0094..0096 op=27 throw v0
+  0096..009a op=37 if-le v1, v3, -0x1f
+  009a..009c op=0f return v3
+  # exception table: 0 try range(s)
+.end method

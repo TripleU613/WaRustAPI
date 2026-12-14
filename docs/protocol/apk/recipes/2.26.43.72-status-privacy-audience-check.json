@@ -1,0 +1,80 @@
+{
+  "apk_sha256": "887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e",
+  "include_exception_tables": true,
+  "include_register_flow": true,
+  "include_method_signatures": true,
+  "targets": {
+    "privacy0bdA0P": {
+      "class": "LX/0bd;",
+      "method": "A0P",
+      "method_shorty": "Z",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/status_privacy/preferences.rs"
+      ]
+    },
+    "privacy0bdA0T": {
+      "class": "LX/0bd;",
+      "method": "A0T",
+      "method_shorty": "ZL",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/status_privacy/preferences.rs"
+      ]
+    },
+    "privacy0bdA0U": {
+      "class": "LX/0bd;",
+      "method": "A0U",
+      "method_shorty": "ZLLLI",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/status_privacy/preferences.rs"
+      ]
+    },
+    "privacy0bdA0V": {
+      "class": "LX/0bd;",
+      "method": "A0V",
+      "method_shorty": "ZLL",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/status_privacy/preferences.rs"
+      ]
+    },
+    "privacy83BA01": {
+      "class": "LX/83B;",
+      "method": "A01",
+      "method_shorty": "LL",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/status_privacy/preferences.rs"
+      ]
+    },
+    "privacy8DNInit": {
+      "class": "LX/8DN;",
+      "method": "<init>",
+      "method_shorty": "VLLLLJZZZ",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/status_privacy/preferences.rs"
+      ]
+    },
+    "privacy8clinvoke": {
+      "class": "LX/8cl;",
+      "method": "invoke",
+      "method_shorty": "L",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/status_privacy/preferences.rs"
+      ]
+    },
+    "privacy2LFA0x": {
+      "class": "LX/2LF;",
+      "method": "A0x",
+      "method_shorty": "VLL",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/status_privacy/preferences.rs"
+      ]
+    },
+    "privacy8iWinvokeSuspend": {
+      "class": "LX/8iW;",
+      "method": "invokeSuspend",
+      "method_shorty": "LL",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/status_privacy/preferences.rs"
+      ]
+    }
+  }
+}

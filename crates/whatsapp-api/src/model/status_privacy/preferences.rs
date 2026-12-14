@@ -233,3 +233,111 @@ mod save_tests {
         assert_eq!(set.previous_my_contacts_status_distribution, 0);
     }
 }
+
+/// Android 2.26.43.72 empty-audience predicates for a dynamic layout.
+/// A true result is a local guard signal. Neither result establishes delivery.
+#[derive(Debug, PartialEq, Eq, serde::Serialize)]
+pub struct AudienceChecks {
+    /// LX/0bd.A0P uses the persisted scalar separately from the mode set.
+    /// None means the first selected list's filtered size is unknown.
+    pub cached: Option<bool>,
+    /// LX/8iW.invokeSuspend case 19 uses the sole snapshot mode if present.
+    /// This excludes the composer's other checks and exception path.
+    pub legacy_snapshot: Option<bool>,
+}
+
+impl Preferences {
+    /// Evaluate the two callers with the same synthetic list snapshot.
+    /// selected_rows counts A08-true model entries, including unmounted rows.
+    /// first_valid_members counts entries after LX/2LF.A0x conversion.
+    pub fn audience_checks(
+        &self,
+        flags: &[Flag],
+        included: u32,
+        selected_rows: usize,
+        first_valid_members: Option<u32>,
+    ) -> AudienceChecks {
+        let modes = self.modes(flags);
+        // LX/0bd.A0U 0088..00a2 delegates to A0V or A0T. A0T 0012
+        // jumps directly to false in the dynamic A0I branch. A0V checks
+        // multiplicity only for 703b without 6c7d (0020..0040,0096).
+        let conflict = flags.contains(&Flag::StoredModes)
+            && !flags.contains(&Flag::AlternateSingle)
+            && (modes.len() > 1 || selected_rows > 1);
+        let check = |mode| match mode {
+            _ if conflict => Some(true),
+            // A0U 0012..003a checks A04 for mode one and LX/83B.A01
+            // for mode four. The latter returns empty if none is selected.
+            1 => Some(included == 0),
+            4 if selected_rows == 0 => Some(true),
+            4 => first_valid_members.map(|n| n == 0),
+            _ => Some(false),
+        };
+        // LX/8iW.invokeSuspend 0a68..0aa6 takes the false branch if
+        // the set size differs from one, before calling A0U.
+        AudienceChecks {
+            cached: check(self.status_distribution),
+            legacy_snapshot: match modes.as_slice() {
+                [mode] => check(*mode),
+                _ => Some(false),
+            },
+        }
+    }
+}
+
+#[cfg(test)]
+mod audience_tests {
+    use super::*;
+    #[test]
+    fn guard_distinguishes_scalar_set_and_filtered_members() {
+        let p = Preferences {
+            status_distribution: 4,
+            status_distribution_modes: Some("1".into()),
+            ..Default::default()
+        };
+        let flags = [Flag::StoredModes];
+        for (included, selected, valid, cached, legacy) in [
+            (0, 0, None, Some(true), true),
+            (1, 1, None, None, false),
+            (1, 1, Some(0), Some(true), false),
+            (0, 1, Some(2), Some(false), true),
+            (1, 2, Some(2), Some(true), true),
+        ] {
+            assert_eq!(
+                p.audience_checks(&flags, included, selected, valid),
+                AudienceChecks {
+                    cached,
+                    legacy_snapshot: Some(legacy)
+                }
+            );
+        }
+        assert_eq!(
+            p.audience_checks(&[], 0, 1, None),
+            AudienceChecks {
+                cached: None,
+                legacy_snapshot: None
+            }
+        );
+    }
+    #[test]
+    fn multiple_modes_skip_legacy_check() {
+        let p = Preferences {
+            status_distribution: 2,
+            status_distribution_modes: Some("2,4".into()),
+            ..Default::default()
+        };
+        for (flags, expected) in [
+            (&[Flag::StoredModes][..], true),
+            (&[Flag::AlternateSingle], false),
+            (&[Flag::StoredModes, Flag::AlternateSingle], false),
+        ] {
+            assert_eq!(
+                p.audience_checks(flags, 0, 2, None),
+                AudienceChecks {
+                    cached: Some(expected),
+                    legacy_snapshot: Some(false)
+                }
+            );
+        }
+    }
+}

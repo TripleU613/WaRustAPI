@@ -1914,3 +1914,37 @@ collapsing duplicates on first occurrence. Both record_mode and save_modes
 project from the original snapshot independently. The restored preview
 reuses supplied selected handles and counts. Contact-list conversion,
 notifications, device persistence and server submission remain unverified.
+
+### Empty audience checks
+
+**Confirmed, Android 2.26.43.72.** The [retained checks](apk/2.26.43.72-status-privacy-audience-check/targets.json)
+have two callers. LX/0bd.A0P reads A04 (scalar), A0F (ordered mode set),
+A07 (included list) and LX/8UH.A08 (saved lists). It passes the scalar
+to [A0U](apk/2.26.43.72-status-privacy-audience-check/privacy0bdA0U.txt)
+even if it differs from the first set entry. In LX/8iW.invokeSuspend
+case 19, the legacy StatusEmptyAudienceGuard snapshot at 0a68–0aa6 uses
+LX/8DO.A01 only for a singleton set and otherwise returns false.
+
+* At 0012–003a, mode 1 signals an empty included list. Mode 4 tests
+  LX/83B.A01, which takes the first A08-selected list in model order,
+  or an empty list if absent. LX/8DN constructs A05 via LX/8cl case 45.
+  Its loop calls LX/2LF.A0x, which skips failed member conversions.
+  A positive display count therefore cannot establish nonempty membership.
+* A0U 003c–00a2 also checks combinations. With the dynamic layout A0I
+  true, A0T at 0012 jumps to the false return at 004a. A0V returns true
+  for more than one mode or more than one selected list only when 703b
+  is enabled and 6c7d is disabled. A guard signal can thus indicate a
+  combination conflict even when a list has members.
+
+**Observed offline.** Supply `"valid_members":{"1":2}` inside the preceding
+cache example with 6901,703b. The cached check signals the two modes and
+the legacy check returns false. A separate local interpreter followed
+the A0U, A0T and A0V branches for 128 synthetic inputs before and after
+a mode save. Both CLI checks matched all 256 projections. The comparison
+supplied list conversion outcomes and feature values as inputs.
+
+**Inferred and unknown.** Both paths use the same synthetic list snapshot.
+A zero display count implies zero converted members. Missing filtered
+counts otherwise produce null when the result depends on them. These
+predicates alone cannot predict delivery, actual recipients or the
+composers' subsequent behavior. No contact data is needed.

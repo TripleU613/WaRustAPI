@@ -103,6 +103,7 @@ struct CachedPrivacy {
     counts: whatsapp_api::model::status_privacy::LoadedCounts,
     record_mode: Option<i32>,
     save_modes: Option<Vec<i32>>,
+    valid_members: Option<std::collections::BTreeMap<u32, u32>>,
 }
 
 #[derive(serde::Deserialize)]
@@ -514,6 +515,24 @@ pub fn run(
                             selection_history,
                         };
                         let mut values = cache.values;
+                        let first_valid_members = cache.selected.first().and_then(|id| {
+                            // LX/8cl.invoke case 45 only filters LX/8DN.A01 entries.
+                            // A zero displayed count guarantees an empty converted list.
+                            if data.lists.get(id).is_some_and(|list| list.members == 0) {
+                                Some(0)
+                            } else {
+                                cache.valid_members.as_ref()?.get(id).copied()
+                            }
+                        });
+                        if let Some(valid) = &cache.valid_members {
+                            for (id, n) in valid {
+                                if *n > i32::MAX as u32
+                                    || data.lists.get(id).is_some_and(|list| *n > list.members)
+                                {
+                                    return Err("invalid filtered privacy member count".into());
+                                }
+                            }
+                        }
                         let readback = |values: &Preferences| -> Result<_, String> {
                             let modes = values.modes(&flags);
                             let counts = RefreshCounts {
@@ -542,9 +561,20 @@ pub fn run(
                                 data.extra_latched,
                                 &steps,
                             );
-                            Ok(
-                                serde_json::json!({"modes":modes,"usage_order":values.usage_order(),"loading":history[0],"refreshed":history[1],"labels":labels}),
-                            )
+                            let checks = values.audience_checks(
+                                &flags,
+                                cache.counts.included,
+                                cache.selected.len(),
+                                first_valid_members,
+                            );
+                            Ok(serde_json::json!({
+                                "modes":modes,
+                                "usage_order":values.usage_order(),
+                                "loading":history[0],
+                                "refreshed":history[1],
+                                "labels":labels,
+                                "audience_checks":checks
+                            }))
                         };
                         let mut preview = readback(&values)?;
                         if let Some(requested) = cache.save_modes {
