@@ -30,7 +30,8 @@ mod message_mentions;
 mod message_rich;
 mod message_styles;
 pub use message_rich::{
-    ReminderMarkup, ReminderRange, ReminderRemoval, SpecialReminderMarkup, SpecialReminderRange,
+    ReminderMarkup, ReminderRange, ReminderRemoval, ReminderSpan, SpecialReminderMarkup,
+    SpecialReminderRange,
 };
 pub use message_styles::OrdinaryReminderStyles;
 #[cfg(test)]

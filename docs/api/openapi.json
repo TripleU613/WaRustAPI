@@ -2812,6 +2812,34 @@
       "description": "Apply resolved ranges and remap existing positions through batch removal. Returns None for sequential edits with positions."
     },
     {
+      "symbol": "whatsapp_api::model::call_log::ReminderSpan",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Existing Android span with flags and optional UTF-16 position. None means detached. Debug output is redacted."
+    },
+    {
+      "symbol": "whatsapp_api::model::call_log::ReminderMarkup::strip_sequential",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Apply resolved sequential deletions and update existing flagged spans atomically. Batch mode returns None."
+    },
+    {
+      "symbol": "whatsapp_api::model::call_log::OrdinaryReminderStyles::strip_sequential",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Scan with LX/Key exclusions and track existing flagged spans through sequential removal."
+    },
+    {
+      "symbol": "whatsapp_api::model::call_log::SpecialReminderMarkup::strip_with_spans",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Track existing flagged spans through special content and delimiter deletions. Invalid edits leave positions unchanged."
+    },
+    {
       "symbol": "whatsapp_api::model::call_log::OrdinaryReminderStyles",
       "x-cli": null,
       "x-transport": ["library"],

@@ -1,3 +1,5 @@
+**Sequential reminder spans (2026-12-13, offline).** [Flagged span tracking](docs/protocol/call-log.md#sequential-reminder-spans) handles existing Android spans during ordinary and special deletions using Android 15 rules. Watchers and handset behavior remain unverified.
+
 **Reminder spans (2026-12-13, offline).** [Exclusions and batch remapping](docs/protocol/call-log.md#reminder-span-exclusions) now handle supplied Android span positions. Sequential edit affinity and handset behavior remain open.
 
 **Ordinary reminder styles (2026-12-13, offline).** [Plain reminders](docs/protocol/call-log.md#ordinary-reminder-style-detection) detect nested styles and code under 0x5d63. Alternate parsing and handset agreement remain open.

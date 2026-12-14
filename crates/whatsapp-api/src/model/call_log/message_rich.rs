@@ -40,6 +40,83 @@ impl std::fmt::Debug for ReminderMarkup<'_> {
     }
 }
 
+/// An existing Android span in the original UTF-16 text. The caller keeps
+/// object identities in this order, including entries detached by an edit.
+#[derive(Clone, PartialEq, Eq)]
+pub struct ReminderSpan {
+    /// Half-open positions, or None for a detached span.
+    pub position: Option<std::ops::Range<usize>>,
+    /// Spanned endpoint flags and any caller-owned metadata bits.
+    pub flags: u32,
+}
+
+impl std::fmt::Debug for ReminderSpan {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str("ReminderSpan([redacted])")
+    }
+}
+
+impl ReminderSpan {
+    // Android 15 Spanned endpoint modes. High bits are unrelated metadata.
+    fn valid(&self, text: &[u16]) -> bool {
+        let Some(r) = &self.position else {
+            return true;
+        };
+        if r.start > r.end || r.end > text.len() {
+            return false;
+        }
+        match self.flags & 0xff {
+            0x11 | 0x12 | 0x22 => true,
+            0x21 => !r.is_empty(),
+            0x33 => [r.start, r.end]
+                .into_iter()
+                .all(|p| p == 0 || p == text.len() || text[p - 1] == 10),
+            _ => false,
+        }
+    }
+
+    // SpannableStringBuilder.change, removeSpansForChange and
+    // updatedIntervalBound for a pure deletion (Android 15).
+    fn delete(&mut self, text: &[u16], at: usize, end: usize, paragraph: &mut Option<usize>) {
+        let Some(r) = &mut self.position else {
+            return;
+        };
+        let mode = self.flags & 0xff;
+        if mode == 0x21 && r.start >= at && r.end <= end {
+            self.position = None;
+            return;
+        }
+        for offset in [&mut r.start, &mut r.end] {
+            if *offset <= at {
+                continue;
+            }
+            if mode == 0x33 && *offset <= end {
+                *offset = *paragraph.get_or_insert_with(|| {
+                    text[end..]
+                        .iter()
+                        .position(|&u| u == 10)
+                        .map_or(text.len(), |n| end + n + 1)
+                });
+            }
+            *offset = (*offset).max(end) - (end - at);
+        }
+    }
+}
+
+fn with_spans(
+    text: Vec<u16>,
+    spans: &mut [ReminderSpan],
+    edit: impl FnOnce(Vec<u16>, &mut [ReminderSpan]) -> Option<Vec<u16>>,
+) -> Option<Vec<u16>> {
+    if !spans.iter().all(|s| s.valid(&text)) {
+        return None;
+    }
+    let mut working = spans.to_vec();
+    let result = edit(text, &mut working)?;
+    spans.clone_from_slice(&working);
+    Some(result)
+}
+
 impl<'a> ReminderMarkup<'a> {
     /// Remove complete marker sides independently. Invalid content offsets or
     /// inconsistent intermediate edits return None without exposing partial text.
@@ -97,14 +174,29 @@ impl<'a> ReminderMarkup<'a> {
                 text.retain(|_| flags.next() == Some(false));
             }
             ReminderRemoval::Sequential if !positions.is_empty() => return None,
-            ReminderRemoval::Sequential => {
-                let mut ranges = self.ranges.to_vec();
-                for i in 0..ranges.len() {
-                    strip_pair(&mut text, &mut ranges, i)?;
-                }
-            }
+            ReminderRemoval::Sequential => return self.strip_sequential(text, &mut []),
         }
         Some(text)
+    }
+
+    /// Apply sequential marker removal to existing spans with Android flags.
+    /// Returns None for batch mode or invalid edits, leaving spans unchanged.
+    pub fn strip_sequential(self, text: Vec<u16>, spans: &mut [ReminderSpan]) -> Option<Vec<u16>> {
+        if !matches!(self.removal, ReminderRemoval::Sequential)
+            || self
+                .ranges
+                .iter()
+                .any(|r| r.start > r.end || r.end > text.len())
+        {
+            return None;
+        }
+        with_spans(text, spans, |mut text, spans| {
+            let mut ranges = self.ranges.to_vec();
+            for i in 0..ranges.len() {
+                strip_pair(&mut text, &mut ranges, i, spans)?;
+            }
+            Some(text)
+        })
     }
 
     /// Handle Ordinary before mentions. Special, Mentions and Context pass through.
@@ -122,15 +214,20 @@ impl<'a> ReminderMarkup<'a> {
     }
 }
 
-fn strip_pair(text: &mut Vec<u16>, ranges: &mut [ReminderRange], i: usize) -> Option<()> {
+fn strip_pair(
+    text: &mut Vec<u16>,
+    ranges: &mut [ReminderRange],
+    i: usize,
+    spans: &mut [ReminderSpan],
+) -> Option<()> {
     // K00.A00 reloads the end after deleting the opening marker.
     let ReminderRange { start, width, .. } = ranges[i];
     if let Some(left) = start.checked_sub(width) {
-        erase(text, ranges, left, width)?;
+        erase(text, ranges, left, width, spans)?;
     }
     let end = ranges[i].end;
     if width <= text.len().checked_sub(end)? {
-        erase(text, ranges, end, width)?;
+        erase(text, ranges, end, width, spans)?;
     }
     Some(())
 }
@@ -158,25 +255,33 @@ pub struct SpecialReminderMarkup<'a> {
 impl<'a> SpecialReminderMarkup<'a> {
     /// Project the underlying UTF-16 units without Android style spans.
     /// Invalid input or inconsistent intermediate coordinates return None.
-    pub fn strip(self, mut text: Vec<u16>) -> Option<Vec<u16>> {
-        let mut ranges: Vec<_> = self.ranges.iter().map(|item| item.range).collect();
-        if ranges.iter().any(|r| r.start > r.end || r.end > text.len()) {
-            return None;
-        }
-        for (i, item) in self.ranges.iter().enumerate() {
-            let ReminderRange { start, end, .. } = ranges[i];
-            // Ici.A09 branches on JzD.A02 before consulting K00.A00.
-            match item.kind {
-                8 => erase(&mut text, &mut ranges, start, end - start)?,
-                // Ich constructor v16 receives A09 v24. The size span
-                // affects two units without deleting or rebasing text.
-                9 if self.feature_30fb && self.feature_2aea => {
-                    text.get(start..start.checked_add(2)?)?;
-                }
-                _ => strip_pair(&mut text, &mut ranges, i)?,
+    pub fn strip(self, text: Vec<u16>) -> Option<Vec<u16>> {
+        self.strip_with_spans(text, &mut [])
+    }
+
+    /// Track existing spans through special deletions. Newly created
+    /// display styles are outside this projection. Failure leaves spans intact.
+    pub fn strip_with_spans(self, text: Vec<u16>, spans: &mut [ReminderSpan]) -> Option<Vec<u16>> {
+        with_spans(text, spans, |mut text, spans| {
+            let mut ranges: Vec<_> = self.ranges.iter().map(|item| item.range).collect();
+            if ranges.iter().any(|r| r.start > r.end || r.end > text.len()) {
+                return None;
             }
-        }
-        Some(text)
+            for (i, item) in self.ranges.iter().enumerate() {
+                let ReminderRange { start, end, .. } = ranges[i];
+                // Ici.A09 branches on JzD.A02 before consulting K00.A00.
+                match item.kind {
+                    8 => erase(&mut text, &mut ranges, start, end - start, spans)?,
+                    // Ich constructor v16 receives A09 v24. The size span
+                    // affects two units without deleting or rebasing text.
+                    9 if self.feature_30fb && self.feature_2aea => {
+                        text.get(start..start.checked_add(2)?)?;
+                    }
+                    _ => strip_pair(&mut text, &mut ranges, i, spans)?,
+                }
+            }
+            Some(text)
+        })
     }
 
     /// Handle Special and forward all other steps to the supplied formatter.
@@ -194,10 +299,22 @@ impl<'a> SpecialReminderMarkup<'a> {
     }
 }
 
-fn erase(text: &mut Vec<u16>, ranges: &mut [ReminderRange], at: usize, width: usize) -> Option<()> {
+fn erase(
+    text: &mut Vec<u16>,
+    ranges: &mut [ReminderRange],
+    at: usize,
+    width: usize,
+    spans: &mut [ReminderSpan],
+) -> Option<()> {
     let limit = at.checked_add(width)?;
     if limit > text.len() {
         return None;
+    }
+    if width > 0 {
+        let mut paragraph = None;
+        for span in spans {
+            span.delete(text, at, limit, &mut paragraph);
+        }
     }
     text.drain(at..limit);
     for r in ranges {
@@ -352,5 +469,81 @@ mod tests {
         assert_eq!(markup.strip(vec![0xd800]), None);
         assert_eq!(markup.strip(vec![0xd800, 10]), Some(vec![0xd800, 10]));
         assert!(!format!("{markup:?}").contains("start"));
+    }
+
+    fn span(start: usize, end: usize, flags: u32) -> ReminderSpan {
+        ReminderSpan {
+            position: Some(start..end),
+            flags,
+        }
+    }
+
+    #[test]
+    fn sequential_deletes_and_detaches_by_flags() {
+        let markup = ReminderMarkup {
+            ranges: &[range(1, 3, 1)],
+            removal: Sequential,
+        };
+        let mut spans = [
+            span(0, 1, 0x10021),
+            span(3, 4, 0x21),
+            span(0, 1, 0x11),
+            span(1, 3, 0x21),
+            span(3, 4, 0x22),
+            span(0, 4, 0x12),
+        ];
+        assert_eq!(
+            markup.strip_sequential(units("*😀*"), &mut spans),
+            Some(units("😀"))
+        );
+        assert_eq!(spans[0].flags, 0x10021);
+        assert_eq!(
+            spans.map(|s| s.position),
+            [None, None, Some(0..0), Some(0..2), Some(2..2), Some(0..2)]
+        );
+    }
+
+    #[test]
+    fn special_paragraph_follows_deleted_line_break() {
+        let ranges = [SpecialReminderRange {
+            kind: 8,
+            range: range(1, 2, 0),
+        }];
+        let markup = SpecialReminderMarkup {
+            ranges: &ranges,
+            feature_30fb: false,
+            feature_2aea: false,
+        };
+        let mut spans = [
+            span(0, 2, 0x33),
+            span(2, 4, 0x33),
+            span(1, 2, 0x21),
+            span(2, 4, 0x11),
+        ];
+        assert_eq!(
+            markup.strip_with_spans(units("a\nb\nc"), &mut spans),
+            Some(units("ab\nc"))
+        );
+        assert_eq!(
+            spans.map(|s| s.position),
+            [Some(0..3), Some(3..3), None, Some(1..3)]
+        );
+    }
+
+    #[test]
+    fn invalid_late_edit_keeps_original_positions() {
+        let ranges = [range(1, 3, 1), range(5, 6, 3), range(2, 3, 0)];
+        let markup = ReminderMarkup {
+            ranges: &ranges,
+            removal: Sequential,
+        };
+        let mut spans = [span(0, 1, 0x21)];
+        assert_eq!(markup.strip_sequential(units("*ab*cd"), &mut spans), None);
+        assert_eq!(spans, [span(0, 1, 0x21)]);
+        assert_eq!(
+            markup.strip_sequential(units("*ab*cd"), &mut [span(1, 2, 0x33)]),
+            None
+        );
+        assert_eq!(format!("{spans:?}"), "[ReminderSpan([redacted])]");
     }
 }

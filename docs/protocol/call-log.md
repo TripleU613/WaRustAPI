@@ -2271,6 +2271,31 @@ clamps each endpoint to the original text bounds before mapping.
 preserves the membership test for overlapping ranges. Supply all existing
 positions separately to OrdinaryReminderStyles::strip_spanned. Their
 order is stable so callers can retain flags and object identities.
-**Unknown.** Android span callbacks, automatic selection of LX/Key objects
-from a handset and sequential edit affinity remain unverified. Rust
-declines sequential endpoint remapping when there are edits.
+**Unknown.** Android span callbacks and automatic selection of LX/Key objects
+from a handset remain unverified. Sequential edits require [span flags](#sequential-reminder-spans).
+
+
+### Sequential reminder spans
+
+**Confirmed in Android 2.26.43.72.** [Icg.A05](apk/2.26.43.72-call-reminder-rich-markers/previewIcgA05.txt)
+022e calls [K00.A00](apk/2.26.43.72-call-reminder-rich-markers/previewK00A00.txt)
+for successive replacements with an empty string. [Ici.A09](apk/2.26.43.72-call-reminder-text/special.txt)
+also deletes kind 8 content. These edits operate on the current builder.
+K00.A02 updates JzD offsets separately from existing Android spans.
+
+**Confirmed in Android 15 framework source.** In
+[SpannableStringBuilder](https://android.googlesource.com/platform/frameworks/base/+/android-15.0.0_r1/core/java/android/text/SpannableStringBuilder.java)
+change adjusts paragraph endpoints inside the deletion through the next LF
+or end of text. removeSpansForChange detaches fully covered exclusive-exclusive
+spans. updatedIntervalBound moves surviving ordinary endpoints to the deletion
+origin when covered, and later endpoints shift by the deleted length.
+
+**Inferred.** ReminderSpan tracks existing ordinary and paragraph spans
+using these deletion rules. Its position becomes None on detachment.
+Caller order and flag metadata survive. Invalid edits commit no span updates.
+Use strip_sequential for ordinary styles or resolved ordinary ranges and
+SpecialReminderMarkup::strip_with_spans for special text. The older signed
+position API lacks flags and stays limited to batch remapping.
+
+**Unknown.** Device framework differences, watcher effects, newly created
+display spans and handset rendering have no live verification.

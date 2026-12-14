@@ -197,6 +197,21 @@ impl OrdinaryReminderStyles {
         .strip_with_spans(text, positions)
     }
 
+    /// Detect styles with LX/Key exclusions and perform sequential edits
+    /// with flag-aware span tracking. Batch callers use strip_spanned.
+    pub fn strip_sequential(
+        self,
+        text: Vec<u16>,
+        key_spans: &[Range<i32>],
+        spans: &mut [super::ReminderSpan],
+    ) -> Option<Vec<u16>> {
+        ReminderMarkup {
+            ranges: &self.detect_spanned(&text, key_spans),
+            removal: self.removal,
+        }
+        .strip_sequential(text, spans)
+    }
+
     /// Handle only the Ordinary stage. Forward other stages unchanged to next.
     pub fn formatter(
         self,
