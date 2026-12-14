@@ -27,6 +27,8 @@ mod was_repeat;
 #[cfg(feature = "sticker-render")]
 mod was_skew;
 #[cfg(feature = "sticker-render")]
+mod was_star;
+#[cfg(feature = "sticker-render")]
 mod was_tray;
 #[cfg(feature = "sticker-archives")]
 pub use picker_snapshot::{PickerRequest, PickerSnapshot, PickerSource, PickerTray};

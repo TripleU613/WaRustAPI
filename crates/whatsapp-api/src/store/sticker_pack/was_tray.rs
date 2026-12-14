@@ -28,7 +28,7 @@ impl PickerTray {
     }
 }
 
-// Local workload limits, independent of Android. Reject polystars, external
+// Local workload limits, independent of Android. Reject external
 // resources and effects. Layer references are checked after typed parsing.
 pub(super) fn bounded(value: &Value, depth: u8, remaining: &mut usize) -> bool {
     if depth == 0 || *remaining == 0 {
@@ -37,8 +37,7 @@ pub(super) fn bounded(value: &Value, depth: u8, remaining: &mut usize) -> bool {
     *remaining -= 1;
     match value {
         Value::Object(obj) => {
-            !matches!(obj.get("ty").and_then(Value::as_str), Some("sr"))
-                && !obj.contains_key("ef")
+            !obj.contains_key("ef")
                 && obj
                     .values()
                     .all(|child| bounded(child, depth - 1, remaining))
@@ -622,6 +621,26 @@ mod tests {
             }
         }
         assert_eq!(pixels.get_pixel(20, 32)[3], 0);
+    }
+
+    #[test]
+    fn animated_polygons_and_stars_expand_before_repeating() {
+        let mut root = repeated();
+        let items = &mut root["layers"][0]["shapes"];
+        items[0] = serde_json::json!({"ty":"sr","sy":2,"pt":{"a":1,"k":[{"t":2,"s":[3],"e":[5]},{"t":12}]},"p":{"k":[40,32]},"or":{"k":10}});
+        for kind in [2, 1] {
+            root["layers"][0]["shapes"][0]["sy"] = kind.into();
+            root["layers"][0]["shapes"][0]["ir"] = serde_json::json!({"k":5});
+            let pixels = image::load_from_memory(&render(&root.to_string()).unwrap())
+                .unwrap()
+                .to_rgba8();
+            for x in [8, 20, 32] {
+                assert!(pixels.get_pixel(x, 32)[3] > 140);
+            }
+            assert_eq!(pixels.get_pixel(8, 20)[3], 0);
+        }
+        root["layers"][0]["shapes"][0]["pt"] = serde_json::json!({"k":100000});
+        assert!(render(&root.to_string()).is_none());
     }
 
     fn nested() -> Value {

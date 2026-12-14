@@ -1,0 +1,79 @@
+# APK-derived structural disassembly: LX/Q5T;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method <init>(VLLL) flags=0x10001 registers=12
+  # full signature: LX/Q5T;-><init>(LX/Nj9;LX/Q5m;LX/Q5a;)V
+  0000..0006 op=70 invoke-direct {v8}, Ljava/lang/Object;-><init>()V
+  0006..000c op=71 invoke-static {}, LX/3q0;->A0I()Landroid/graphics/Path;
+  000c..000e op=0c move-result-object v0
+  000e..0012 op=5b iput-object v0, v8, LX/Q5T;->A01:Landroid/graphics/Path;
+  0012..0016 op=22 new-instance v0, LX/PKz;
+  0016..001c op=70 invoke-direct {v0}, LX/PKz;-><init>()V
+  001c..0020 op=5b iput-object v0, v8, LX/Q5T;->A0B:LX/PKz;
+  0020..0024 op=5b iput-object v9, v8, LX/Q5T;->A02:LX/Nj9;
+  0024..0028 op=54 iget-object v0, v10, LX/Q5m;->A08:Ljava/lang/String;
+  0028..002c op=5b iput-object v0, v8, LX/Q5T;->A0D:Ljava/lang/String;
+  002c..0030 op=54 iget-object v7, v10, LX/Q5m;->A07:Ljava/lang/Integer;
+  0030..0034 op=5b iput-object v7, v8, LX/Q5T;->A0C:Ljava/lang/Integer;
+  0034..0038 op=55 iget-boolean v0, v10, LX/Q5m;->A09:Z
+  0038..003c op=5c iput-boolean v0, v8, LX/Q5T;->A0E:Z
+  003c..0040 op=55 iget-boolean v0, v10, LX/Q5m;->A0A:Z
+  0040..0044 op=5c iput-boolean v0, v8, LX/Q5T;->A0A:Z
+  0044..0048 op=54 iget-object v0, v10, LX/Q5m;->A04:LX/NqD;
+  0048..004e op=71 invoke-static {v0}, LX/Nq0;->A00(LX/Q5f;)LX/Nq7;
+  004e..0050 op=0c move-result-object v6
+  0050..0054 op=5b iput-object v6, v8, LX/Q5T;->A07:LX/PjH;
+  0054..0058 op=54 iget-object v0, v10, LX/Q5m;->A06:LX/RGL;
+  0058..005e op=72 invoke-interface {v0}, LX/RGL;->AJi()LX/PjH;
+  005e..0060 op=0c move-result-object v5
+  0060..0064 op=5b iput-object v5, v8, LX/Q5T;->A08:LX/PjH;
+  0064..0068 op=54 iget-object v0, v10, LX/Q5m;->A05:LX/NqD;
+  0068..006e op=71 invoke-static {v0}, LX/Nq0;->A00(LX/Q5f;)LX/Nq7;
+  006e..0070 op=0c move-result-object v4
+  0070..0074 op=5b iput-object v4, v8, LX/Q5T;->A09:LX/PjH;
+  0074..0078 op=54 iget-object v0, v10, LX/Q5m;->A02:LX/NqD;
+  0078..007e op=71 invoke-static {v0}, LX/Nq0;->A00(LX/Q5f;)LX/Nq7;
+  007e..0080 op=0c move-result-object v3
+  0080..0084 op=5b iput-object v3, v8, LX/Q5T;->A05:LX/PjH;
+  0084..0088 op=54 iget-object v0, v10, LX/Q5m;->A03:LX/NqD;
+  0088..008e op=71 invoke-static {v0}, LX/Nq0;->A00(LX/Q5f;)LX/Nq7;
+  008e..0090 op=0c move-result-object v2
+  0090..0094 op=5b iput-object v2, v8, LX/Q5T;->A06:LX/PjH;
+  0094..0098 op=62 sget-object v1, LX/02X;->A00:Ljava/lang/Integer;
+  0098..009c op=33 if-ne v7, v1, +0x49
+  009c..00a0 op=54 iget-object v0, v10, LX/Q5m;->A00:LX/NqD;
+  00a0..00a6 op=71 invoke-static {v0}, LX/Nq0;->A00(LX/Q5f;)LX/Nq7;
+  00a6..00a8 op=0c move-result-object v0
+  00a8..00ac op=5b iput-object v0, v8, LX/Q5T;->A03:LX/PjH;
+  00ac..00b0 op=54 iget-object v0, v10, LX/Q5m;->A01:LX/NqD;
+  00b0..00b6 op=71 invoke-static {v0}, LX/Nq0;->A00(LX/Q5f;)LX/Nq7;
+  00b6..00b8 op=0c move-result-object v0
+  00b8..00bc op=5b iput-object v0, v8, LX/Q5T;->A04:LX/PjH;
+  00bc..00c2 op=6e invoke-virtual {v11, v6}, LX/Q5a;->A0C(LX/PjH;)V
+  00c2..00c8 op=6e invoke-virtual {v11, v5}, LX/Q5a;->A0C(LX/PjH;)V
+  00c8..00ce op=6e invoke-virtual {v11, v4}, LX/Q5a;->A0C(LX/PjH;)V
+  00ce..00d4 op=6e invoke-virtual {v11, v3}, LX/Q5a;->A0C(LX/PjH;)V
+  00d4..00da op=6e invoke-virtual {v11, v2}, LX/Q5a;->A0C(LX/PjH;)V
+  00da..00de op=33 if-ne v7, v1, +0xc
+  00de..00e2 op=54 iget-object v0, v8, LX/Q5T;->A03:LX/PjH;
+  00e2..00e8 op=6e invoke-virtual {v11, v0}, LX/Q5a;->A0C(LX/PjH;)V
+  00e8..00ec op=54 iget-object v0, v8, LX/Q5T;->A04:LX/PjH;
+  00ec..00f2 op=6e invoke-virtual {v11, v0}, LX/Q5a;->A0C(LX/PjH;)V
+  00f2..00f8 op=6e invoke-virtual {v6, v8}, LX/PjH;->A09(LX/RBw;)V
+  00f8..00fe op=6e invoke-virtual {v5, v8}, LX/PjH;->A09(LX/RBw;)V
+  00fe..0104 op=6e invoke-virtual {v4, v8}, LX/PjH;->A09(LX/RBw;)V
+  0104..010a op=6e invoke-virtual {v3, v8}, LX/PjH;->A09(LX/RBw;)V
+  010a..0110 op=6e invoke-virtual {v2, v8}, LX/PjH;->A09(LX/RBw;)V
+  0110..0114 op=33 if-ne v7, v1, +0xc
+  0114..0118 op=54 iget-object v0, v8, LX/Q5T;->A03:LX/PjH;
+  0118..011e op=6e invoke-virtual {v0, v8}, LX/PjH;->A09(LX/RBw;)V
+  011e..0122 op=54 iget-object v0, v8, LX/Q5T;->A04:LX/PjH;
+  0122..0128 op=6e invoke-virtual {v0, v8}, LX/PjH;->A09(LX/RBw;)V
+  0128..012a op=0e return-void
+  012a..012c op=12 const/4 v0, #0x0
+  012c..0130 op=5b iput-object v0, v8, LX/Q5T;->A03:LX/PjH;
+  0130..0132 op=28 goto -0x3c
+  # exception table: 0 try range(s)
+.end method

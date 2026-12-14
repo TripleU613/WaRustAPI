@@ -1,0 +1,34 @@
+{
+  "inventory.json": {
+    "bytes": 2741,
+    "sha256": "362fcbfe5a062331bf8c4ee4c0eb6b616ee57b7a34d020c1a8b631aa9740a13a"
+  },
+  "manifest.json": {
+    "bytes": 1000,
+    "sha256": "af9eafff8b7060c2d4513d4adb98ec0d35c98c8b86dcf2b4ab47a31ae8fd25ef"
+  },
+  "starP47clinit.txt": {
+    "bytes": 1962,
+    "sha256": "92574f962a42cdab5d171fd1b52fa5066cbcb998de96abdb4d4951fa3a2f273c"
+  },
+  "starPm4A03.txt": {
+    "bytes": 45276,
+    "sha256": "5893d5ecc6402c6f383f24a7385ca93afbdea64de03fdf0ae2ca57633d56df24"
+  },
+  "starQ5TAy0.txt": {
+    "bytes": 17256,
+    "sha256": "708f64d3f63445c933290b48c5224c85862aa3be10d600aa75aa9b93a8a73777"
+  },
+  "starQ5Tinit.txt": {
+    "bytes": 4572,
+    "sha256": "635c7c4542f965cdd82118f796058a265d6b9fb0330604147f57d7f240173aea"
+  },
+  "targets.json": {
+    "bytes": 1424,
+    "sha256": "2c6c2ecfe2c1cf663b06f681d98f838249105cebd9b92554dd43322ec97224f6"
+  },
+  "tokens.json": {
+    "bytes": 23020,
+    "sha256": "eb23b56ce46354e68e6c09f38d69e568e8c3a7c012bc02450e15454531cb002a"
+  }
+}

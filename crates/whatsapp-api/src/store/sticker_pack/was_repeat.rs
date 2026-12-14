@@ -3,19 +3,19 @@ use super::{was_remap, was_tray::bounded};
 use rasterlottie::Layer;
 use serde_json::{Value, json};
 
-struct Frame {
+pub(super) struct Frame {
     time: f32,
     end: f32,
 }
 impl Frame {
-    fn scalar(&self, p: Option<&Value>, default: f32) -> Option<f32> {
+    pub(super) fn scalar(&self, p: Option<&Value>, default: f32) -> Option<f32> {
         let Some(p) = p else { return Some(default) };
         if p.get("x").is_some() {
             return None;
         }
         was_remap::seconds(p.get("k")?, self.time, self.end)
     }
-    fn pair(&self, p: Option<&Value>, default: f32) -> Option<[f32; 2]> {
+    pub(super) fn pair(&self, p: Option<&Value>, default: f32) -> Option<[f32; 2]> {
         let Some(p) = p else {
             return Some([default; 2]);
         };
@@ -97,6 +97,12 @@ impl Frame {
     }
     fn walk(&self, items: &mut Vec<Value>, left: &mut usize) -> Option<()> {
         for mut item in std::mem::take(items) {
+            if item["ty"] == "sr" {
+                if item["hd"] == true {
+                    continue;
+                }
+                item = super::was_star::path(self, &item, left)?;
+            }
             if item["ty"] == "rp" {
                 self.repeat(items, &item, left)?;
                 continue;
@@ -113,7 +119,7 @@ impl Frame {
 fn contains(items: &[rasterlottie::ShapeItem]) -> bool {
     items
         .iter()
-        .any(|s| s.item_type == "rp" || contains(&s.items))
+        .any(|s| matches!(s.item_type.as_str(), "rp" | "sr") || contains(&s.items))
 }
 
 pub(super) fn expand(
@@ -133,4 +139,28 @@ pub(super) fn expand(
     }
     layer.shapes = serde_json::from_value(shapes).ok()?;
     (!contains(&layer.shapes)).then_some(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn fractional_tip_and_polygon_handle() {
+        let frame = Frame { time: 7., end: 30. };
+        let mut src =
+            json!({"sy":1,"pt":{"k":4.5},"or":{"k":20},"ir":{"k":10},"os":{"k":50},"r":{"k":90}});
+        let shape = super::super::was_star::path(&frame, &src, &mut 1024).unwrap();
+        let k = &shape["ks"]["k"];
+        assert_eq!(k["v"].as_array().unwrap().len(), 10);
+        let pair = |v: &Value| [v[0].as_f64().unwrap(), v[1].as_f64().unwrap()];
+        let [x, y] = pair(&k["v"][0]);
+        assert!((x.hypot(y) - 15.).abs() < 0.001);
+        assert!((y.atan2(x).to_degrees() - 20.).abs() < 0.001);
+        let [x, y] = pair(&k["o"][0]);
+        assert!((x.hypot(y) - 2.39145).abs() < 0.001);
+        src["sy"] = 2.into();
+        let poly = super::super::was_star::path(&frame, &src, &mut 1024).unwrap();
+        assert_eq!(poly["ks"]["k"]["v"].as_array().unwrap().len(), 4);
+        assert_eq!(pair(&poly["ks"]["k"]["o"][0]), [0., 2.5]);
+    }
 }

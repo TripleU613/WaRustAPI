@@ -1,0 +1,54 @@
+{
+  "starP47clinit": {
+    "class": "LX/P47;",
+    "file": "starP47clinit.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "<clinit>",
+    "method_shorty": "V",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/store/sticker_pack/was_star.rs"
+    ]
+  },
+  "starPm4A03": {
+    "class": "LX/Pm4;",
+    "file": "starPm4A03.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A03",
+    "method_shorty": "LLL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/store/sticker_pack/was_star.rs"
+    ]
+  },
+  "starQ5TAy0": {
+    "class": "LX/Q5T;",
+    "file": "starQ5TAy0.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "Ay0",
+    "method_shorty": "L",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/store/sticker_pack/was_star.rs"
+    ]
+  },
+  "starQ5Tinit": {
+    "class": "LX/Q5T;",
+    "file": "starQ5Tinit.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "<init>",
+    "method_shorty": "VLLL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/store/sticker_pack/was_star.rs"
+    ]
+  }
+}
