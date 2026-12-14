@@ -2891,3 +2891,24 @@ Run xtask apk-call-orientation with
 Expect restart_queued true and camera_off.
 **Inferred** the FIFO assumes accepted posts and explicit dispatch order.
 **Unknown** actual scheduling and hardware state after turnCameraOff.
+
+### Screen port binding
+
+**Confirmed** in [Android 2.26.43.72](apk/2.26.43.72-call-screen-binding/).
+FDM.A05 reuses A0J for the same owner and replaces it on change.
+FDK.BqG and CPj compare the callback port with A0J by reference before
+calling CjD and assigning A0I. BtJ compares with A0I instead, then calls
+CjD(null) and clears A0I. COI returns immediately. COJ calls CjD even
+for an older port and leaves A0I alone. A07 clears A0J without an
+explicit A0I write. Supply any release-triggered callbacks separately.
+
+**Inferred** allocation numbers represent object identities within the trace.
+An initial screen uses generation zero by default. New allocations increment
+the generation, including after reset. Reuse preserves it. A binding snapshot
+or any screen_callback enables tracking from the beginning of the history.
+Supply the previous binding snapshot when continuing an existing trace.
+
+Run xtask apk-call-orientation with
+`{"mode":2,"active":false,"transitions":[{"render":{"actions":[{"screen":7},{"screen_callback":{"connect":1}},{"screen":8},{"screen_callback":{"size":2}},{"screen_callback":{"resume":1}},{"screen_callback":{"disconnect":1}}]}}]}`.
+Expect generation 2, bound 2 and target 1. **Unknown** native rendering
+and whether a late resume occurs on hardware.

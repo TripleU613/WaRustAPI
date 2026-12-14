@@ -1,0 +1,71 @@
+{
+  "apk_sha256": "887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e",
+  "include_exception_tables": true,
+  "include_register_flow": true,
+  "include_method_signatures": true,
+  "targets": {
+    "screenFDMA05": {
+      "class": "LX/FDM;",
+      "method": "A05",
+      "method_shorty": "LL",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_orientation/screen_port.rs",
+        "crates/whatsapp-api/src/model/call_orientation/render.rs"
+      ]
+    },
+    "screenFDMA07": {
+      "class": "LX/FDM;",
+      "method": "A07",
+      "method_shorty": "V",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_orientation/screen_port.rs",
+        "crates/whatsapp-api/src/model/call_orientation/render.rs"
+      ]
+    },
+    "screenFDKBqG": {
+      "class": "LX/FDK;",
+      "method": "BqG",
+      "method_shorty": "VL",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_orientation/screen_port.rs",
+        "crates/whatsapp-api/src/model/call_orientation/render.rs"
+      ]
+    },
+    "screenFDKBtJ": {
+      "class": "LX/FDK;",
+      "method": "BtJ",
+      "method_shorty": "VL",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_orientation/screen_port.rs",
+        "crates/whatsapp-api/src/model/call_orientation/render.rs"
+      ]
+    },
+    "screenFDKCPj": {
+      "class": "LX/FDK;",
+      "method": "CPj",
+      "method_shorty": "VLII",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_orientation/screen_port.rs",
+        "crates/whatsapp-api/src/model/call_orientation/render.rs"
+      ]
+    },
+    "screenFDKCOI": {
+      "class": "LX/FDK;",
+      "method": "COI",
+      "method_shorty": "VL",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_orientation/screen_port.rs",
+        "crates/whatsapp-api/src/model/call_orientation/render.rs"
+      ]
+    },
+    "screenFDKCOJ": {
+      "class": "LX/FDK;",
+      "method": "COJ",
+      "method_shorty": "VL",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_orientation/screen_port.rs",
+        "crates/whatsapp-api/src/model/call_orientation/render.rs"
+      ]
+    }
+  }
+}

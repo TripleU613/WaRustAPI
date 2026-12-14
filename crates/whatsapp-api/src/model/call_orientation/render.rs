@@ -91,6 +91,9 @@ fn bind_preview(suppressed: bool, denied: bool) -> Effect {
 #[derive(Debug, Default, Deserialize, Serialize, PartialEq, Eq)]
 #[serde(default, deny_unknown_fields)]
 pub struct State {
+    /// Screen object tracking, enabled by a callback or an explicit snapshot.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub binding: Option<super::screen_port::Binding>,
     /// Callback progress omitted when idle.
     #[serde(skip_serializing_if = "Progress::idle")]
     pub progress: Progress,
@@ -199,6 +202,8 @@ pub enum Action {
     Size(u32, i32, i32),
     /// BtJ key.
     Detach(u32),
+    /// FDK callback using an allocation number.
+    ScreenCallback(super::screen_port::Callback),
     /// A05 with sharer ordinal.
     Screen(u32),
     /// A0B with participant ordinal and desired state.
@@ -213,6 +218,12 @@ pub enum Action {
 #[derive(Debug, Serialize, PartialEq, Eq)]
 #[serde(rename_all = "snake_case")]
 pub enum Effect {
+    /// CjD and A0I assignment.
+    ScreenBind(u64),
+    /// CjD(null) and A0I clear.
+    ScreenUnbind,
+    /// CjD without A0I assignment.
+    ScreenPoint(u64),
     /// Queued message 1, true for flagged and false for empty.
     RestartQueued(bool),
     /// A03 then A02 submitted a new binding.
@@ -454,7 +465,16 @@ impl State {
             }
             // FDM.A05 0000..007e reuses equal sharers before calling STF.A00.
             Action::Screen(key) if self.screen == Some(key) => Effect::Reused,
-            Action::Screen(key) => Effect::Created(self.screen.replace(key)),
+            Action::Screen(key) => {
+                if let Some(binding) = &mut self.binding {
+                    binding.generation = binding.generation.wrapping_add(1);
+                }
+                Effect::Created(self.screen.replace(key))
+            }
+            Action::ScreenCallback(event) => self
+                .binding
+                .get_or_insert_default()
+                .callback(self.screen.is_some(), event),
             Action::Stream(key, enabled) => {
                 if self.local.contains(&key) {
                     return Effect::None;
@@ -503,6 +523,14 @@ impl State {
 impl History {
     /// Project successful calls without allocating native ports.
     pub fn project(mut self) -> Report {
+        // Begin tracking before the first allocation, even if the callback is late.
+        if self
+            .actions
+            .iter()
+            .any(|a| matches!(a, Action::ScreenCallback(_)))
+        {
+            self.state.binding.get_or_insert_default();
+        }
         let effects = self
             .actions
             .into_iter()

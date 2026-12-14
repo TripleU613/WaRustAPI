@@ -1,0 +1,27 @@
+# APK-derived structural disassembly: LX/FDK;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method BtJ(VL) flags=0x1 registers=5
+  # full signature: LX/FDK;->BtJ(Lcom/whatsapp/calling/infra/videoport/VideoPort;)V
+  0000..0004 op=54 iget-object v2, v3, LX/FDK;->A00:LX/FDM;
+  0004..0008 op=54 iget-object v0, v2, LX/FDM;->A0I:Lcom/whatsapp/calling/infra/videoport/VideoPort;
+  0008..000e op=72 invoke-interface {v4}, Lcom/whatsapp/calling/infra/videoport/VideoPort;->getJid()Lcom/whatsapp/infra/core/jid/Jid;
+  000e..0010 op=0c move-result-object v1
+  0010..0014 op=32 if-eq v4, v0, +0x9
+  0014..001a op=1b const-string/jumbo v0, "voip/VideoPortManager/screenSharePort onDisconnecting ignored non-bound port for "
+  001a..0020 op=71 invoke-static {v0, v1}, LX/2LA;->A1L(Ljava/lang/String;Ljava/lang/Object;)V
+  0020..0022 op=0e return-void
+  0022..0028 op=1b const-string/jumbo v0, "voip/VideoPortManager/screenSharePort onDisconnecting for "
+  0028..002e op=71 invoke-static {v0, v1}, LX/2LA;->A1L(Ljava/lang/String;Ljava/lang/Object;)V
+  002e..0032 op=54 iget-object v0, v2, LX/FDM;->A08:LX/05a;
+  0032..0038 op=71 invoke-static {v0}, LX/05a;->A03(LX/05a;)Ljava/lang/Object;
+  0038..003a op=0c move-result-object v1
+  003a..003e op=1f check-cast v1, LX/FvZ;
+  003e..0040 op=12 const/4 v0, #0x0
+  0040..0046 op=72 invoke-interface {v1, v0}, LX/FvZ;->CjD(Lcom/whatsapp/calling/infra/videoport/VideoPort;)V
+  0046..004a op=5b iput-object v0, v2, LX/FDM;->A0I:Lcom/whatsapp/calling/infra/videoport/VideoPort;
+  004a..004c op=0e return-void
+  # exception table: 0 try range(s)
+.end method

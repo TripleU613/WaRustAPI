@@ -24,6 +24,8 @@ pub mod publish;
 pub mod render;
 /// Call grid participant filtering.
 pub mod roster;
+/// Screen share callback identity and binding.
+pub mod screen_port;
 /// Screen sharing tile lists.
 pub mod share;
 /// Call tile updates after bitmap work.

@@ -1,0 +1,18 @@
+# APK-derived structural disassembly: LX/FDK;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method COJ(VL) flags=0x1 registers=3
+  # full signature: LX/FDK;->COJ(Lcom/whatsapp/calling/infra/videoport/VideoPort;)V
+  0000..0006 op=1b const-string/jumbo v0, "voip/VideoPortManager/screenSharePort onVideoPortStreamResumed re-pointing render hwnd"
+  0006..000c op=71 invoke-static {v0}, Lcom/whatsapp/infra/logging/Log;->i(Ljava/lang/String;)V
+  000c..0010 op=54 iget-object v0, v1, LX/FDK;->A00:LX/FDM;
+  0010..0014 op=54 iget-object v0, v0, LX/FDM;->A08:LX/05a;
+  0014..001a op=71 invoke-static {v0}, LX/05a;->A03(LX/05a;)Ljava/lang/Object;
+  001a..001c op=0c move-result-object v0
+  001c..0020 op=1f check-cast v0, LX/FvZ;
+  0020..0026 op=72 invoke-interface {v0, v2}, LX/FvZ;->CjD(Lcom/whatsapp/calling/infra/videoport/VideoPort;)V
+  0026..0028 op=0e return-void
+  # exception table: 0 try range(s)
+.end method

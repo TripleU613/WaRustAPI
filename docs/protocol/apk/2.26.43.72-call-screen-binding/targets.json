@@ -1,0 +1,100 @@
+{
+  "screenFDKBqG": {
+    "class": "LX/FDK;",
+    "file": "screenFDKBqG.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "BqG",
+    "method_shorty": "VL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/screen_port.rs",
+      "crates/whatsapp-api/src/model/call_orientation/render.rs"
+    ]
+  },
+  "screenFDKBtJ": {
+    "class": "LX/FDK;",
+    "file": "screenFDKBtJ.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "BtJ",
+    "method_shorty": "VL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/screen_port.rs",
+      "crates/whatsapp-api/src/model/call_orientation/render.rs"
+    ]
+  },
+  "screenFDKCOI": {
+    "class": "LX/FDK;",
+    "file": "screenFDKCOI.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "COI",
+    "method_shorty": "VL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/screen_port.rs",
+      "crates/whatsapp-api/src/model/call_orientation/render.rs"
+    ]
+  },
+  "screenFDKCOJ": {
+    "class": "LX/FDK;",
+    "file": "screenFDKCOJ.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "COJ",
+    "method_shorty": "VL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/screen_port.rs",
+      "crates/whatsapp-api/src/model/call_orientation/render.rs"
+    ]
+  },
+  "screenFDKCPj": {
+    "class": "LX/FDK;",
+    "file": "screenFDKCPj.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "CPj",
+    "method_shorty": "VLII",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/screen_port.rs",
+      "crates/whatsapp-api/src/model/call_orientation/render.rs"
+    ]
+  },
+  "screenFDMA05": {
+    "class": "LX/FDM;",
+    "file": "screenFDMA05.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A05",
+    "method_shorty": "LL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/screen_port.rs",
+      "crates/whatsapp-api/src/model/call_orientation/render.rs"
+    ]
+  },
+  "screenFDMA07": {
+    "class": "LX/FDM;",
+    "file": "screenFDMA07.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A07",
+    "method_shorty": "V",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/screen_port.rs",
+      "crates/whatsapp-api/src/model/call_orientation/render.rs"
+    ]
+  }
+}
