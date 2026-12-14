@@ -1,0 +1,176 @@
+# APK-derived structural disassembly: LX/A8w;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A04(LLL) flags=0x11 registers=13
+  # full signature: LX/A8w;->A04(Ljava/lang/String;Ljava/lang/String;)LX/ABK;
+  0000..0006 op=71 invoke-static {v11, v12}, LX/2LA;->A1Z(Ljava/lang/Object;Ljava/lang/Object;)Z
+  0006..0008 op=0a move-result v2
+  0008..000e op=6e invoke-virtual {v11}, Ljava/lang/String;->hashCode()I
+  000e..0010 op=0a move-result v1
+  0010..0014 op=1a const-string v0, "ThirdPartyStickerManager/fetchPack/ "
+  0014..001a op=71 invoke-static {v1, v0}, LX/1Xl;->A14(ILjava/lang/String;)Ljava/lang/StringBuilder;
+  001a..001c op=0c move-result-object v1
+  001c..0020 op=1a const-string v0, "/"
+  0020..0026 op=6e invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  0026..002c op=71 invoke-static {v1, v12}, LX/2L9;->A1K(Ljava/lang/StringBuilder;Ljava/lang/String;)V
+  002c..0030 op=54 iget-object v0, v10, LX/A8w;->A05:LX/05a;
+  0030..0034 op=54 iget-object v4, v0, LX/05a;->A00:LX/00x;
+  0034..003a op=72 invoke-interface {v4}, LX/00x;->get()Ljava/lang/Object;
+  003a..003c op=0c move-result-object v0
+  003c..0040 op=1f check-cast v0, LX/A8k;
+  0040..0046 op=6e invoke-virtual {v0, v11, v12}, LX/A8k;->A05(Ljava/lang/String;Ljava/lang/String;)Z
+  0046..0048 op=0a move-result v0
+  0048..004c op=39 if-nez v0, +0xe
+  004c..0050 op=1a const-string v0, "ThirdPartyStickerManager/fetchPack/not using sticker cache"
+  0050..0056 op=71 invoke-static {v0}, Lcom/whatsapp/infra/logging/Log;->i(Ljava/lang/String;)V
+  0056..005a op=54 iget-object v0, v10, LX/A8w;->A07:LX/AB7;
+  005a..0060 op=6e invoke-virtual {v0, v11, v12}, LX/AB7;->A01(Ljava/lang/String;Ljava/lang/String;)LX/ABK;
+  0060..0062 op=0c move-result-object v5
+  0062..0064 op=11 return-object v5
+  0064..0068 op=54 iget-object v0, v10, LX/A8w;->A07:LX/AB7;
+  0068..006e op=6e invoke-virtual {v0, v11, v12}, LX/AB7;->A02(Ljava/lang/String;Ljava/lang/String;)LX/ABK;
+  006e..0070 op=0c move-result-object v3
+  0070..0072 op=28 goto +0x2
+  0072..0074 op=12 const/4 v3, #0x0
+  0074..0076 op=12 const/4 v9, #0x1
+  0076..007a op=38 if-eqz v3, +0x13
+  007a..007e op=55 iget-boolean v0, v3, LX/ABK;->A0b:Z
+  007e..0082 op=33 if-ne v0, v2, +0xf
+  0082..0086 op=54 iget-object v1, v10, LX/A8w;->A08:LX/08Y;
+  0086..008a op=13 const/16 v0, #0x3319
+  008a..0090 op=6e invoke-virtual {v1, v0}, LX/00E;->A14(I)Z
+  0090..0092 op=0a move-result v0
+  0092..0096 op=39 if-nez v0, +0x5
+  0096..009a op=1a const-string v0, "ThirdPartyStickerManager/fetchPack/avoid caching is true"
+  009a..009c op=28 goto -0x25
+  009c..00a2 op=72 invoke-interface {v4}, LX/00x;->get()Ljava/lang/Object;
+  00a2..00a4 op=0c move-result-object v0
+  00a4..00a8 op=1f check-cast v0, LX/A8k;
+  00a8..00ae op=6e invoke-virtual {v0, v11, v12}, LX/A8k;->A01(Ljava/lang/String;Ljava/lang/String;)LX/ABK;
+  00ae..00b0 op=0c move-result-object v5
+  00b0..00b4 op=38 if-eqz v3, +0xba
+  00b4..00b8 op=38 if-eqz v5, +0xe
+  00b8..00bc op=54 iget-object v1, v5, LX/ABK;->A03:Ljava/lang/String;
+  00bc..00c0 op=38 if-eqz v1, +0xa
+  00c0..00c4 op=54 iget-object v0, v3, LX/ABK;->A04:Ljava/lang/String;
+  00c4..00ca op=6e invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+  00ca..00cc op=0a move-result v0
+  00cc..00d0 op=39 if-nez v0, +0xac
+  00d0..00d4 op=54 iget-object v0, v10, LX/A8w;->A03:LX/05a;
+  00d4..00d8 op=54 iget-object v2, v0, LX/05a;->A00:LX/00x;
+  00d8..00de op=72 invoke-interface {v2}, LX/00x;->get()Ljava/lang/Object;
+  00de..00e0 op=0c move-result-object v0
+  00e0..00e4 op=1f check-cast v0, LX/ADu;
+  00e4..00ea op=6e invoke-virtual {v0, v11, v12}, LX/ADu;->A06(Ljava/lang/String;Ljava/lang/String;)Ljava/util/List;
+  00ea..00ec op=0c move-result-object v6
+  00ec..00f2 op=72 invoke-interface {v6}, Ljava/util/List;->isEmpty()Z
+  00f2..00f4 op=0a move-result v0
+  00f4..00f8 op=39 if-nez v0, +0x4
+  00f8..00fc op=38 if-eqz v9, +0x52
+  00fc..0100 op=54 iget-object v0, v10, LX/A8w;->A07:LX/AB7;
+  0100..0106 op=6e invoke-virtual {v0, v11, v12}, LX/AB7;->A01(Ljava/lang/String;Ljava/lang/String;)LX/ABK;
+  0106..0108 op=0c move-result-object v0
+  0108..010c op=54 iget-object v1, v0, LX/ABK;->A0A:Ljava/util/List;
+  010c..0112 op=72 invoke-interface {v2}, LX/00x;->get()Ljava/lang/Object;
+  0112..0114 op=0c move-result-object v0
+  0114..0118 op=1f check-cast v0, LX/ADu;
+  0118..011e op=6e invoke-virtual {v0, v11, v12, v1}, LX/ADu;->A07(Ljava/lang/String;Ljava/lang/String;Ljava/util/List;)Z
+  011e..0120 op=0a move-result v0
+  0120..0124 op=38 if-eqz v0, +0xa5
+  0124..012a op=72 invoke-interface {v2}, LX/00x;->get()Ljava/lang/Object;
+  012a..012c op=0c move-result-object v0
+  012c..0130 op=1f check-cast v0, LX/ADu;
+  0130..0136 op=6e invoke-virtual {v0, v11, v12}, LX/ADu;->A06(Ljava/lang/String;Ljava/lang/String;)Ljava/util/List;
+  0136..0138 op=0c move-result-object v6
+  0138..013c op=1a const-string v0, "ThirdPartyStickerManager/fetchPack/repopulating sticker cache"
+  013c..0142 op=71 invoke-static {v0}, Lcom/whatsapp/infra/logging/Log;->i(Ljava/lang/String;)V
+  0142..0146 op=38 if-eqz v9, +0x2d
+  0146..014a op=38 if-eqz v3, +0x2b
+  014a..014e op=54 iget-object v0, v10, LX/A8w;->A04:LX/05a;
+  014e..0154 op=71 invoke-static {v0}, LX/05a;->A03(LX/05a;)Ljava/lang/Object;
+  0154..0156 op=0c move-result-object v2
+  0156..015a op=1f check-cast v2, LX/9sd;
+  015a..015e op=54 iget-object v1, v3, LX/ABK;->A0P:Ljava/lang/String;
+  015e..0160 op=12 const/4 v0, #0x0
+  0160..0166 op=71 invoke-static {v1, v0}, LX/00l;->A09(Ljava/lang/Object;I)V
+  0166..016c op=6e invoke-virtual {v2, v1}, LX/9sd;->A00(Ljava/lang/String;)Ljava/io/File;
+  016c..016e op=0c move-result-object v0
+  016e..0172 op=38 if-eqz v0, +0x5
+  0172..0178 op=71 invoke-static {v0}, LX/KmE;->A0S(Ljava/io/File;)Z
+  0178..017e op=70 invoke-direct {v10, v3}, LX/A8w;->A00(LX/ABK;)Ljava/io/File;
+  017e..0184 op=72 invoke-interface {v4}, LX/00x;->get()Ljava/lang/Object;
+  0184..0186 op=0c move-result-object v0
+  0186..018a op=1f check-cast v0, LX/A8k;
+  018a..0190 op=6e invoke-virtual {v0, v3, v11, v12}, LX/A8k;->A04(LX/ABK;Ljava/lang/String;Ljava/lang/String;)V
+  0190..0192 op=07 move-object v5, v3
+  0192..0196 op=1a const-string v0, "ThirdPartyStickerManager/fetchPack/repopulate sticker pack db"
+  0196..019c op=71 invoke-static {v0}, Lcom/whatsapp/infra/logging/Log;->i(Ljava/lang/String;)V
+  019c..01a2 op=72 invoke-interface {v6}, Ljava/util/List;->iterator()Ljava/util/Iterator;
+  01a2..01a4 op=0c move-result-object v8
+  01a4..01aa op=72 invoke-interface {v8}, Ljava/util/Iterator;->hasNext()Z
+  01aa..01ac op=0a move-result v0
+  01ac..01b0 op=38 if-eqz v0, +0x3f
+  01b0..01b6 op=71 invoke-static {v8}, LX/8t1;->A0p(Ljava/util/Iterator;)LX/AHF;
+  01b6..01b8 op=0c move-result-object v7
+  01b8..01bc op=54 iget-object v1, v7, LX/AHF;->A0I:Ljava/lang/String;
+  01bc..01c0 op=38 if-eqz v1, -0xc
+  01c0..01c4 op=54 iget-object v0, v10, LX/A8w;->A02:LX/05a;
+  01c4..01ca op=71 invoke-static {v0}, LX/05a;->A03(LX/05a;)Ljava/lang/Object;
+  01ca..01cc op=0c move-result-object v0
+  01cc..01d0 op=1f check-cast v0, LX/9m9;
+  01d0..01d4 op=54 iget-object v0, v0, LX/9m9;->A00:LX/05a;
+  01d4..01da op=71 invoke-static {v0}, LX/8t6;->A0G(LX/05a;)LX/0aq;
+  01da..01dc op=0c move-result-object v4
+  01dc..01e0 op=54 iget-object v3, v4, LX/0aq;->A02:LX/0KU;
+  01e0..01e4 op=1a const-string v2, "SELECT emojis FROM third_party_sticker_emoji_mapping WHERE plaintext_hash = ?"
+  01e4..01ea op=71 invoke-static {v1}, LX/6of;->A1b(Ljava/lang/Object;)[Ljava/lang/String;
+  01ea..01ec op=0c move-result-object v1
+  01ec..01f0 op=1a const-string v0, "getEmoji/QUERY_EMOJI"
+  01f0..01f6 op=6e invoke-virtual {v3, v2, v0, v1}, LX/0KU;->A0A(Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;)Landroid/database/Cursor;
+  01f6..01f8 op=0c move-result-object v2
+  01f8..01fe op=72 invoke-interface {v2}, Landroid/database/Cursor;->moveToNext()Z
+  01fe..0200 op=0a move-result v1
+  0200..0202 op=12 const/4 v0, #0x0
+  0202..0206 op=38 if-eqz v1, +0x8
+  0206..020a op=1a const-string v0, "emojis"
+  020a..0210 op=71 invoke-static {v2, v0}, LX/2LB;->A13(Landroid/database/Cursor;Ljava/lang/String;)Ljava/lang/String;
+  0210..0212 op=0c move-result-object v0
+  0212..0218 op=72 invoke-interface {v2}, Landroid/database/Cursor;->close()V
+  0218..021e op=6e invoke-virtual {v4}, LX/0aq;->close()V
+  021e..0222 op=5b iput-object v0, v7, LX/AHF;->A0C:Ljava/lang/String;
+  0222..0224 op=28 goto -0x3f
+  0224..0226 op=12 const/4 v9, #0x0
+  0226..022a op=29 goto/16 -0xab
+  022a..0230 op=71 invoke-static {v5}, LX/00L;->A05(Ljava/lang/Object;)V
+  0230..0236 op=71 invoke-static {v5}, LX/00l;->A05(Ljava/lang/Object;)V
+  0236..023a op=5b iput-object v6, v5, LX/ABK;->A0A:Ljava/util/List;
+  023a..023e op=38 if-eqz v9, -0xec
+  023e..0242 op=54 iget-object v1, v10, LX/A8w;->A09:LX/0Js;
+  0242..0246 op=13 const/16 v0, #0x1c
+  0246..024c op=71 invoke-static {v1, v10, v5, v0}, LX/Ajp;->A01(LX/0Js;Ljava/lang/Object;Ljava/lang/Object;I)V
+  024c..024e op=11 return-object v5
+  024e..0250 op=0d move-exception v1
+  0250..0252 op=27 throw v1
+  0252..0254 op=0d move-exception v0
+  0254..025a op=71 invoke-static {v2, v1}, LX/08N;->A00(Ljava/io/Closeable;Ljava/lang/Throwable;)V
+  025a..025c op=27 throw v0
+  025c..025e op=0d move-exception v1
+  025e..0260 op=27 throw v1
+  0260..0262 op=0d move-exception v0
+  0262..0268 op=71 invoke-static {v4, v1}, LX/08N;->A00(Ljava/io/Closeable;Ljava/lang/Throwable;)V
+  0268..026a op=27 throw v0
+  026a..026e op=1a const-string v0, "ThirdPartyStickerManager/fetchPack/failed to store verified third party stickers"
+  026e..0274 op=71 invoke-static {v0}, LX/8t1;->A1G(Ljava/lang/String;)Ljava/io/IOException;
+  0274..0276 op=0c move-result-object v0
+  0276..0278 op=27 throw v0
+  # exception table: 7 try range(s)
+  # catch Ljava/lang/Exception; code_units 0032..0039 -> 0039
+  # catch <all> code_units 00ee..00fc -> 012e
+  # catch <all> code_units 00fc..0109 -> 0127
+  # catch <all> code_units 0109..010c -> 012e
+  # catch <all> code_units 0128..0129 -> 0129
+  # catch <all> code_units 012a..012e -> 012e
+  # catch <all> code_units 012f..0130 -> 0130
+.end method

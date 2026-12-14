@@ -1,0 +1,107 @@
+# APK-derived structural disassembly: LX/A8w;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A07(ZLL) flags=0x11 registers=10
+  # full signature: LX/A8w;->A07(Ljava/lang/String;Ljava/lang/String;)Z
+  0000..0006 op=71 invoke-static {v8, v9}, LX/00l;->A0A(Ljava/lang/Object;Ljava/lang/Object;)V
+  0006..000a op=54 iget-object v0, v7, LX/A8w;->A04:LX/05a;
+  000a..0010 op=71 invoke-static {v0}, LX/05a;->A03(LX/05a;)Ljava/lang/Object;
+  0010..0012 op=0c move-result-object v2
+  0012..0016 op=1f check-cast v2, LX/9sd;
+  0016..001c op=71 invoke-static {v8, v9}, LX/A3b;->A01(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+  001c..001e op=0c move-result-object v1
+  001e..0020 op=12 const/4 v0, #0x0
+  0020..0026 op=71 invoke-static {v1, v0}, LX/00l;->A09(Ljava/lang/Object;I)V
+  0026..002c op=6e invoke-virtual {v2, v1}, LX/9sd;->A00(Ljava/lang/String;)Ljava/io/File;
+  002c..002e op=0c move-result-object v0
+  002e..0032 op=38 if-eqz v0, +0x5
+  0032..0038 op=71 invoke-static {v0}, LX/KmE;->A0S(Ljava/io/File;)Z
+  0038..003c op=54 iget-object v0, v7, LX/A8w;->A03:LX/05a;
+  003c..0042 op=71 invoke-static {v0}, LX/05a;->A03(LX/05a;)Ljava/lang/Object;
+  0042..0044 op=0c move-result-object v4
+  0044..0048 op=1f check-cast v4, LX/ADu;
+  0048..004a op=1d monitor-enter
+  004a..0050 op=71 invoke-static {v4, v8, v9}, LX/ADu;->A00(LX/ADu;Ljava/lang/String;Ljava/lang/String;)Ljava/io/File;
+  0050..0052 op=0c move-result-object v3
+  0052..0058 op=71 invoke-static {v3}, LX/ADu;->A03(Ljava/io/File;)V
+  0058..005e op=6e invoke-virtual {v3}, Ljava/io/File;->exists()Z
+  005e..0060 op=0a move-result v0
+  0060..0064 op=38 if-eqz v0, +0x1f
+  0064..006a op=6e invoke-virtual {v3}, Ljava/io/File;->getParentFile()Ljava/io/File;
+  006a..006c op=0c move-result-object v2
+  006c..006e op=12 const/4 v1, #0x0
+  006e..0070 op=12 const/4 v0, #0x0
+  0070..0076 op=71 invoke-static {v3, v0, v1}, LX/KmE;->A0J(Ljava/io/File;Ljava/util/Set;Z)V
+  0076..007a op=38 if-eqz v2, +0x14
+  007a..0080 op=6e invoke-virtual {v2}, Ljava/io/File;->isDirectory()Z
+  0080..0082 op=0a move-result v0
+  0082..0086 op=38 if-eqz v0, +0xe
+  0086..008c op=6e invoke-virtual {v2}, Ljava/io/File;->listFiles()[Ljava/io/File;
+  008c..008e op=0c move-result-object v0
+  008e..0092 op=38 if-eqz v0, +0x8
+  0092..0094 op=21 array-length v0, v0
+  0094..0098 op=39 if-nez v0, +0x5
+  0098..009e op=71 invoke-static {v2}, LX/KmE;->A0S(Ljava/io/File;)Z
+  009e..00a0 op=1e monitor-exit
+  00a0..00a4 op=54 iget-object v0, v7, LX/A8w;->A02:LX/05a;
+  00a4..00aa op=71 invoke-static {v0}, LX/05a;->A03(LX/05a;)Ljava/lang/Object;
+  00aa..00ac op=0c move-result-object v1
+  00ac..00b0 op=1f check-cast v1, LX/9m9;
+  00b0..00b2 op=12 const/4 v0, #0x1
+  00b2..00b6 op=1a const-string v6, "authority = ? AND sticker_pack_id = ?"
+  00b6..00bc op=71 invoke-static {v8, v9, v0}, LX/8t4;->A1b(Ljava/lang/Object;Ljava/lang/Object;I)[Ljava/lang/String;
+  00bc..00be op=0c move-result-object v4
+  00be..00c2 op=54 iget-object v0, v1, LX/9m9;->A00:LX/05a;
+  00c2..00c8 op=71 invoke-static {v0}, LX/8t6;->A0F(LX/05a;)LX/0aq;
+  00c8..00ca op=0c move-result-object v3
+  00ca..00ce op=54 iget-object v2, v3, LX/0aq;->A02:LX/0KU;
+  00ce..00d2 op=1a const-string v1, "third_party_sticker_emoji_mapping"
+  00d2..00d6 op=1a const-string v0, "deleteMappingForWholePack/DELETE_MAPPING_FOR_WHOLE_PACK"
+  00d6..00dc op=6e invoke-virtual {v2, v1, v6, v0, v4}, LX/0KU;->A04(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;)I
+  00dc..00e2 op=6e invoke-virtual {v3}, LX/0aq;->close()V
+  00e2..00e6 op=54 iget-object v0, v7, LX/A8w;->A05:LX/05a;
+  00e6..00ec op=71 invoke-static {v0}, LX/05a;->A03(LX/05a;)Ljava/lang/Object;
+  00ec..00ee op=0c move-result-object v0
+  00ee..00f2 op=1f check-cast v0, LX/A8k;
+  00f2..00f4 op=12 const/4 v2, #0x0
+  00f4..00f6 op=12 const/4 v1, #0x1
+  00f6..00fa op=54 iget-object v0, v0, LX/A8k;->A00:LX/05a;
+  00fa..0100 op=71 invoke-static {v0}, LX/8t6;->A0F(LX/05a;)LX/0aq;
+  0100..0102 op=0c move-result-object v5
+  0102..0108 op=71 invoke-static {}, LX/2LA;->A1b()[Ljava/lang/String;
+  0108..010a op=0c move-result-object v4
+  010a..010c op=12 const/4 v3, #0x0
+  010c..0110 op=4d aput-object v8, v4, v2
+  0110..0114 op=4d aput-object v9, v4, v1
+  0114..0118 op=54 iget-object v2, v5, LX/0aq;->A02:LX/0KU;
+  0118..011c op=1a const-string v1, "third_party_whitelist_packs"
+  011c..0120 op=1a const-string v0, "deleteWhitelistedPack/DELETE_THIRD_PARTY_WHITELIST_PACKS"
+  0120..0126 op=6e invoke-virtual {v2, v1, v6, v0, v4}, LX/0KU;->A04(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;)I
+  0126..0128 op=0a move-result v0
+  0128..012c op=3d if-lez v0, +0x3
+  012c..012e op=12 const/4 v3, #0x1
+  012e..0134 op=6e invoke-virtual {v5}, LX/0aq;->close()V
+  0134..0136 op=0f return v3
+  0136..0138 op=0d move-exception v0
+  0138..013a op=27 throw v0
+  013a..013c op=0d move-exception v1
+  013c..0142 op=71 invoke-static {v5, v0}, LX/08N;->A00(Ljava/io/Closeable;Ljava/lang/Throwable;)V
+  0142..0144 op=27 throw v1
+  0144..0146 op=0d move-exception v0
+  0146..0148 op=27 throw v0
+  0148..014a op=0d move-exception v1
+  014a..0150 op=71 invoke-static {v3, v0}, LX/08N;->A00(Ljava/io/Closeable;Ljava/lang/Throwable;)V
+  0150..0152 op=27 throw v1
+  0152..0154 op=0d move-exception v1
+  0154..0156 op=1e monitor-exit
+  0156..0158 op=27 throw v1
+  # exception table: 6 try range(s)
+  # catch <all> code_units 0025..004f -> 00a9
+  # catch <all> code_units 0065..006e -> 00a2
+  # catch <all> code_units 0081..0097 -> 009b
+  # catch <all> code_units 009c..009d -> 009d
+  # catch <all> code_units 00a3..00a4 -> 00a4
+  # catch <all> code_units 00aa..00ab -> 00a9
+.end method

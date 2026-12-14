@@ -60,7 +60,7 @@ impl ProviderPackId {
 pub enum PackUninstall {
     /// Successful no-op for the protected avatar pack.
     PreservedAvatar,
-    /// Caller must resolve this pair in the separate provider store.
+    /// Apply the separate provider removal with [ProviderPackId::uninstall].
     Provider(ProviderPackId),
     /// A compound key could not be decoded. Leave the snapshot untouched.
     InvalidProviderId,
@@ -70,7 +70,7 @@ pub enum PackUninstall {
 
 impl InstalledPack {
     /// Dispatch an uninstall in a write transaction. Propagate errors to
-    /// roll back. Provider files and Android callbacks are outside this store.
+    /// roll back. The provider branch returns its key for explicit removal.
     pub fn uninstall(&self, tx: &mut WriteTx<'_>, cause: UninstallCause) -> Result<PackUninstall> {
         // 0gb.A0O 000a..006e tests the exact ID before any repository lookup.
         if cause == UninstallCause::AutomaticAvatarTeardown && self.id == "meta-avatar" {

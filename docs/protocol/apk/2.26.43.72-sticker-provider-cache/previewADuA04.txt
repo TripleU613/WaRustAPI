@@ -1,0 +1,81 @@
+# APK-derived structural disassembly: LX/ADu;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A04(ZLLL) flags=0x19 registers=9
+  # full signature: LX/ADu;->A04(LX/AHF;LX/ADu;Ljava/io/File;)Z
+  0000..0002 op=12 const/4 v5, #0x0
+  0002..0004 op=12 const/4 v3, #0x0
+  0004..0008 op=54 iget-object v4, v7, LX/ADu;->A08:LX/0Hi;
+  0008..000e op=6e invoke-virtual {v4}, LX/0Hi;->A0J()Ljava/io/File;
+  000e..0010 op=0c move-result-object v3
+  0010..0014 op=54 iget-object v0, v7, LX/ADu;->A09:LX/9m4;
+  0014..0018 op=54 iget-object v2, v7, LX/ADu;->A06:LX/08Y;
+  0018..001c op=54 iget-object v1, v7, LX/ADu;->A07:Lcom/whatsapp/infra/media/WamediaManager;
+  001c..0020 op=54 iget-object v0, v0, LX/9m4;->A00:LX/0B8;
+  0020..0026 op=6e invoke-virtual {v6, v2, v0, v1, v4}, LX/AHF;->A09(LX/08Y;LX/0B8;Lcom/whatsapp/infra/media/WamediaManager;LX/0Hi;)[B
+  0026..0028 op=0c move-result-object v0
+  0028..002c op=38 if-eqz v0, +0x53
+  002c..0030 op=22 new-instance v2, Ljava/io/ByteArrayInputStream;
+  0030..0036 op=70 invoke-direct {v2, v0}, Ljava/io/ByteArrayInputStream;-><init>([B)V
+  0036..003c op=71 invoke-static {v3, v2}, LX/KmE;->A0W(Ljava/io/File;Ljava/io/InputStream;)Z
+  003c..003e op=0a move-result v0
+  003e..0044 op=6e invoke-virtual {v2}, Ljava/io/InputStream;->close()V
+  0044..0048 op=38 if-eqz v0, +0x45
+  0048..004c op=54 iget-object v0, v6, LX/AHF;->A07:LX/ABC;
+  004c..0050 op=38 if-eqz v0, +0x12
+  0050..0056 op=6e invoke-virtual {v0}, LX/ABC;->A02()[B
+  0056..0058 op=0c move-result-object v0
+  0058..005e op=6e invoke-virtual {v1, v3, v0}, Lcom/whatsapp/infra/media/WamediaManager;->insertWebpMetadata(Ljava/io/File;[B)Z
+  005e..0060 op=0a move-result v0
+  0060..0064 op=39 if-nez v0, +0x8
+  0064..0068 op=1a const-string v0, "ThirdPartyStickerStorage/writeVerifiedStickerToFile/failed to insert metadata"
+  0068..006e op=71 invoke-static {v0}, Lcom/whatsapp/infra/logging/Log;->e(Ljava/lang/String;)V
+  006e..0070 op=28 goto +0x30
+  0070..0074 op=54 iget-object v2, v6, LX/AHF;->A0I:Ljava/lang/String;
+  0074..0078 op=38 if-eqz v2, +0x17
+  0078..007e op=17 const-wide/32 v0, #0x100000
+  007e..0084 op=71 invoke-static {v0, v1}, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
+  0084..0086 op=0c move-result-object v0
+  0086..008c op=71 invoke-static {v3, v0, v2}, LX/9ex;->A00(Ljava/io/File;Ljava/lang/Long;Ljava/lang/String;)Z
+  008c..008e op=0a move-result v0
+  008e..0092 op=38 if-eqz v0, +0xa
+  0092..0098 op=6e invoke-virtual {v4, v3, v8}, LX/0Hi;->A14(Ljava/io/File;Ljava/io/File;)V
+  0098..009e op=71 invoke-static {v3}, LX/KmE;->A0S(Ljava/io/File;)Z
+  009e..00a0 op=12 const/4 v0, #0x1
+  00a0..00a2 op=0f return v0
+  00a2..00a6 op=1a const-string v0, "ThirdPartyStickerStorage/writeVerifiedStickerToFile/canonical sticker verification failed"
+  00a6..00ac op=71 invoke-static {v0}, Lcom/whatsapp/infra/logging/Log;->e(Ljava/lang/String;)V
+  00ac..00ae op=28 goto +0x11
+  00ae..00b0 op=0d move-exception v1
+  00b0..00b2 op=27 throw v1
+  00b2..00b4 op=0d move-exception v0
+  00b4..00ba op=71 invoke-static {v2, v1}, LX/08N;->A00(Ljava/io/Closeable;Ljava/lang/Throwable;)V
+  00ba..00bc op=27 throw v0
+  00bc..00be op=0d move-exception v0
+  00be..00c0 op=28 goto +0xf
+  00c0..00c4 op=1a const-string v0, "ThirdPartyStickerStorage/writeVerifiedStickerToFile/io exception"
+  00c4..00ca op=71 invoke-static {v0}, Lcom/whatsapp/infra/logging/Log;->e(Ljava/lang/String;)V
+  00ca..00ce op=38 if-eqz v3, +0x5
+  00ce..00d4 op=71 invoke-static {v3}, LX/KmE;->A0S(Ljava/io/File;)Z
+  00d4..00d6 op=0f return v5
+  00d6..00d8 op=0d move-exception v0
+  00d8..00dc op=38 if-eqz v3, +0x5
+  00dc..00e2 op=71 invoke-static {v3}, LX/KmE;->A0S(Ljava/io/File;)Z
+  00e2..00e4 op=27 throw v0
+  # exception table: 8 try range(s)
+  # catch Ljava/io/IOException; code_units 0002..0008 -> 0060
+  # catch <all> code_units 0002..0008 -> 006b
+  # catch Ljava/io/IOException; code_units 0008..001b -> 0060
+  # catch <all> code_units 0008..001b -> 005e
+  # catch <all> code_units 001b..001f -> 0057
+  # catch Ljava/io/IOException; code_units 001f..004c -> 0060
+  # catch <all> code_units 001f..004c -> 005e
+  # catch Ljava/io/IOException; code_units 0051..0057 -> 0060
+  # catch <all> code_units 0051..0057 -> 005e
+  # catch <all> code_units 0058..0059 -> 0059
+  # catch Ljava/io/IOException; code_units 005a..005e -> 0060
+  # catch <all> code_units 005a..005e -> 005e
+  # catch <all> code_units 0060..0067 -> 006b
+.end method

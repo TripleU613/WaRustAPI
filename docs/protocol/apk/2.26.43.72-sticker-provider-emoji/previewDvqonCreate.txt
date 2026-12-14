@@ -1,0 +1,93 @@
+# APK-derived structural disassembly: LX/Dvq;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method onCreate(VL) flags=0x1 registers=4
+  # full signature: LX/Dvq;->onCreate(Landroid/database/sqlite/SQLiteDatabase;)V
+  0000..0004 op=1a const-string v0, "CREATE TABLE stickers (plain_file_hash TEXT NOT NULL, encrypted_file_hash TEXT, media_key TEXT, mime_type TEXT, height INTEGER NOT NULL DEFAULT 0, width INTEGER NOT NULL DEFAULT 0, sticker_pack_id TEXT, file_path TEXT, url TEXT, file_size INTEGER, direct_path TEXT, emojis TEXT, hash_of_image_part TEXT, is_avatar INTEGER NOT NULL DEFAULT 0, avatar_template_id TEXT, is_fun_sticker INTEGER, is_lottie INTEGER, accessibility_text TEXT, order_in_pack INTEGER, premium INTEGER DEFAULT 0, PRIMARY KEY(plain_file_hash))"
+  0004..000a op=6e invoke-virtual {v3, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
+  000a..000e op=1a const-string v0, "\n        CREATE TABLE downloadable_sticker_packs (\n          id TEXT NOT NULL,\n          name TEXT,\n          publisher TEXT,\n          description TEXT,\n          size INTEGER NOT NULL DEFAULT 0,\n          tray_image_id TEXT,\n          tray_image_preview_id TEXT,\n          preview_image_id_array TEXT,\n          image_data_hash TEXT NOT NULL DEFAULT '',\n          animated_pack INTEGER NOT NULL DEFAULT 0,\n          lottie_pack INTEGER,\n          premium_pack INTEGER,\n          premium_sticker_count INTEGER,\n          PRIMARY KEY(id)\n        )\n      "
+  000e..0014 op=6e invoke-virtual {v3, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
+  0014..0018 op=1a const-string v0, "CREATE TABLE installed_sticker_packs (installed_id TEXT NOT NULL, installed_name TEXT, installed_publisher TEXT, installed_description TEXT, installed_size INTEGER NOT NULL DEFAULT 0, installed_image_data_hash TEXT NOT NULL DEFAULT '', installed_tray_image_id TEXT NOT NULL DEFAULT '', installed_tray_image_preview_id TEXT, installed_animated_pack INTEGER NOT NULL DEFAULT 0, installed_is_avatar_pack INTEGER NOT NULL DEFAULT 0, installed_empty_favorites_avatar_template_id TEXT, installed_empty_recents_avatar_template_id TEXT, installed_lottie_pack INTEGER, installed_pack_type TEXT, is_created_by_me INTEGER, installed_premium_pack INTEGER, PRIMARY KEY(installed_id))"
+  0018..001e op=6e invoke-virtual {v3, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
+  001e..0022 op=1a const-string v0, "CREATE TABLE starred_stickers (plaintext_hash TEXT  NOT NULL , timestamp INTEGER , hash_of_image_part TEXT , url TEXT , enc_hash TEXT , direct_path TEXT , mimetype TEXT , media_key TEXT , file_size INTEGER , width INTEGER , height INTEGER , emojis TEXT , is_first_party INTEGER , is_avatar INTEGER  NOT NULL  DEFAULT 0 , avatar_template_id TEXT , is_fun_sticker INTEGER  , is_lottie INTEGER  , accessibility_text TEXT , premium INTEGER  DEFAULT 0 , PRIMARY KEY(plaintext_hash))"
+  0022..0028 op=6e invoke-virtual {v3, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
+  0028..002c op=1a const-string v0, "CREATE TABLE sticker_pack_order (sticker_pack_id TEXT PRIMARY KEY NOT NULL, pack_order INTEGER NOT NULL DEFAULT 0)"
+  002c..0032 op=6e invoke-virtual {v3, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
+  0032..0036 op=1a const-string v0, "CREATE TABLE recent_stickers (plaintext_hash TEXT  NOT NULL , entry_weight REAL NOT NULL  DEFAULT 0, hash_of_image_part TEXT , url TEXT , enc_hash TEXT , direct_path TEXT , mimetype TEXT , media_key TEXT , file_size INTEGER , width INTEGER , height INTEGER , emojis TEXT , is_first_party INTEGER , is_avocado INTEGER  NOT NULL  DEFAULT 0 , last_sticker_sent_ts INTEGER  NOT NULL  DEFAULT 0 , avatar_template_id TEXT , is_fun_sticker INTEGER  , is_lottie INTEGER  , accessibility_text TEXT , premium INTEGER  DEFAULT 0 , PRIMARY KEY(plaintext_hash))"
+  0036..003c op=6e invoke-virtual {v3, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
+  003c..0040 op=1a const-string v0, "\n        CREATE TABLE unseen_sticker_packs (\n          pack_id TEXT PRIMARY KEY NOT NULL\n        )\n      "
+  0040..0046 op=6e invoke-virtual {v3, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
+  0046..004a op=1a const-string v0, "CREATE TABLE third_party_whitelist_packs (authority TEXT NOT NULL, sticker_pack_id TEXT NOT NULL, sticker_pack_name TEXT, sticker_pack_publisher TEXT, sticker_pack_image_data_hash TEXT, avoid_cache INTEGER, is_animated_pack INTEGER, PRIMARY KEY (authority,sticker_pack_id))"
+  004a..0050 op=6e invoke-virtual {v3, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
+  0050..0054 op=1a const-string v0, "CREATE TABLE new_sticker_packs (pack_id TEXT PRIMARY KEY NOT NULL)"
+  0054..005a op=6e invoke-virtual {v3, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
+  005a..005e op=1a const-string v0, "CREATE TABLE third_party_sticker_emoji_mapping (plaintext_hash TEXT  NOT NULL , authority TEXT  NOT NULL  DEFAULT '', sticker_pack_id TEXT  NOT NULL  DEFAULT '', emojis TEXT , hash_of_image_part TEXT , PRIMARY KEY(plaintext_hash))"
+  005e..0064 op=6e invoke-virtual {v3, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
+  0064..0068 op=1a const-string v0, "CREATE TABLE avatar_sticker_search_dictionary (_id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, sticker_id TEXT NOT NULL DEFAULT '', tag TEXT NOT NULL DEFAULT '', weight INTEGER NOT NULL DEFAULT 0)"
+  0068..006e op=6e invoke-virtual {v3, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
+  006e..0072 op=1a const-string v0, "\n          CREATE TABLE IF NOT EXISTS sticker_audio (\n            plaintext_hash TEXT NOT NULL,\n            file_sha256 BLOB NOT NULL,\n            file_path TEXT NOT NULL,\n            mimetype TEXT NOT NULL,\n            duration_seconds INTEGER NOT NULL,\n            file_length INTEGER NOT NULL,\n            waveform BLOB,\n            PRIMARY KEY(plaintext_hash)\n          )\n        "
+  0072..0078 op=6e invoke-virtual {v3, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
+  0078..007c op=1a const-string v0, "CREATE INDEX IF NOT EXISTS sticker_audio_file_path_index ON sticker_audio (file_path)"
+  007c..0082 op=6e invoke-virtual {v3, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
+  0082..0086 op=1a const-string v0, "CREATE INDEX IF NOT EXISTS sticker_avatar_template_id_index ON stickers (avatar_template_id)"
+  0086..008c op=6e invoke-virtual {v3, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
+  008c..008e op=28 goto +0x7
+  008e..0090 op=0d move-exception v1
+  0090..0094 op=1a const-string v0, "addStickerAvatarTemplateIdColumnIndex"
+  0094..009a op=70 invoke-direct {v2, v0, v1}, LX/Dvq;->A03(Ljava/lang/String;Ljava/lang/Exception;)V
+  009a..009e op=1a const-string v0, "CREATE INDEX IF NOT EXISTS recent_sticker_is_avocado_index ON recent_stickers (is_avocado)"
+  009e..00a4 op=6e invoke-virtual {v3, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
+  00a4..00a6 op=28 goto +0x7
+  00a6..00a8 op=0d move-exception v1
+  00a8..00ac op=1a const-string v0, "addRecentStickerAvocadoColumnIndex"
+  00ac..00b2 op=70 invoke-direct {v2, v0, v1}, LX/Dvq;->A03(Ljava/lang/String;Ljava/lang/Exception;)V
+  00b2..00b6 op=1a const-string v0, "CREATE INDEX IF NOT EXISTS recent_sticker_avatar_template_index ON recent_stickers (avatar_template_id)"
+  00b6..00bc op=6e invoke-virtual {v3, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
+  00bc..00be op=28 goto +0x7
+  00be..00c0 op=0d move-exception v1
+  00c0..00c4 op=1a const-string v0, "addRecentStickerAvatarTemplateColumnIndex"
+  00c4..00ca op=70 invoke-direct {v2, v0, v1}, LX/Dvq;->A03(Ljava/lang/String;Ljava/lang/Exception;)V
+  00ca..00ce op=1a const-string v0, "CREATE INDEX IF NOT EXISTS starred_sticker_is_avatar_index ON starred_stickers (is_avatar)"
+  00ce..00d4 op=6e invoke-virtual {v3, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
+  00d4..00d6 op=28 goto +0x7
+  00d6..00d8 op=0d move-exception v1
+  00d8..00dc op=1a const-string v0, "addStarredStickerAvatarColumnIndex"
+  00dc..00e2 op=70 invoke-direct {v2, v0, v1}, LX/Dvq;->A03(Ljava/lang/String;Ljava/lang/Exception;)V
+  00e2..00e6 op=1a const-string v0, "CREATE INDEX IF NOT EXISTS starred_sticker_avatar_template_id_index ON starred_stickers (avatar_template_id)"
+  00e6..00ec op=6e invoke-virtual {v3, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
+  00ec..00ee op=28 goto +0x7
+  00ee..00f0 op=0d move-exception v1
+  00f0..00f4 op=1a const-string v0, "addStarredStickerAvatarTemplateIdColumnIndex"
+  00f4..00fa op=70 invoke-direct {v2, v0, v1}, LX/Dvq;->A03(Ljava/lang/String;Ljava/lang/Exception;)V
+  00fa..00fe op=1a const-string v0, "CREATE INDEX IF NOT EXISTS installed_sticker_packs_avatar_pack_index ON installed_sticker_packs (installed_is_avatar_pack)"
+  00fe..0104 op=6e invoke-virtual {v3, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
+  0104..0106 op=28 goto +0x7
+  0106..0108 op=0d move-exception v1
+  0108..010c op=1a const-string v0, "addInstalledIsAvatarStickerPackColumnIndex"
+  010c..0112 op=70 invoke-direct {v2, v0, v1}, LX/Dvq;->A03(Ljava/lang/String;Ljava/lang/Exception;)V
+  0112..0116 op=1a const-string v0, "CREATE INDEX IF NOT EXISTS sticker_pack_id_index ON stickers (sticker_pack_id)"
+  0116..011c op=6e invoke-virtual {v3, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
+  011c..011e op=28 goto +0x7
+  011e..0120 op=0d move-exception v1
+  0120..0124 op=1a const-string v0, "addStickerPackIdIndex"
+  0124..012a op=70 invoke-direct {v2, v0, v1}, LX/Dvq;->A03(Ljava/lang/String;Ljava/lang/Exception;)V
+  012a..0130 op=70 invoke-direct {v2, v3}, LX/Dvq;->A01(Landroid/database/sqlite/SQLiteDatabase;)V
+  0130..0134 op=1a const-string v0, "CREATE UNIQUE INDEX IF NOT EXISTS avatar_sticker_search_index ON avatar_sticker_search_dictionary (tag, sticker_id)"
+  0134..013a op=6e invoke-virtual {v3, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
+  013a..013c op=0e return-void
+  013c..013e op=0d move-exception v1
+  013e..0142 op=1a const-string v0, "addAvatarStickerSearchIndex"
+  0142..0148 op=70 invoke-direct {v2, v0, v1}, LX/Dvq;->A03(Ljava/lang/String;Ljava/lang/Exception;)V
+  0148..014a op=0e return-void
+  # exception table: 8 try range(s)
+  # catch Landroid/database/sqlite/SQLiteException; code_units 0041..0047 -> 0047
+  # catch Landroid/database/sqlite/SQLiteException; code_units 004d..0053 -> 0053
+  # catch Landroid/database/sqlite/SQLiteException; code_units 0059..005f -> 005f
+  # catch Landroid/database/sqlite/SQLiteException; code_units 0065..006b -> 006b
+  # catch Landroid/database/sqlite/SQLiteException; code_units 0071..0077 -> 0077
+  # catch Landroid/database/sqlite/SQLiteException; code_units 007d..0083 -> 0083
+  # catch Landroid/database/sqlite/SQLiteException; code_units 0089..008f -> 008f
+  # catch Landroid/database/sqlite/SQLiteException; code_units 0098..009e -> 009e
+.end method

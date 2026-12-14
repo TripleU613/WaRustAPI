@@ -1,0 +1,48 @@
+# APK-derived structural disassembly: LX/9ex;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A00(ZLLL) flags=0x19 registers=9
+  # full signature: LX/9ex;->A00(Ljava/io/File;Ljava/lang/Long;Ljava/lang/String;)Z
+  0000..0002 op=12 const/4 v5, #0x0
+  0002..0008 op=71 invoke-static {v6, v5}, LX/00l;->A09(Ljava/lang/Object;I)V
+  0008..000e op=6e invoke-virtual {v6}, Ljava/io/File;->exists()Z
+  000e..0010 op=0a move-result v0
+  0010..0014 op=38 if-eqz v0, +0x1a
+  0014..001a op=6e invoke-virtual {v6}, Ljava/io/File;->length()J
+  001a..001c op=0b move-result-wide v3
+  001c..0020 op=16 const-wide/16 v1, #0x0
+  0020..0024 op=31 cmp-long v0, v3, v1
+  0024..0028 op=3d if-lez v0, +0x10
+  0028..002c op=38 if-eqz v7, +0xf
+  002c..0032 op=6e invoke-virtual {v6}, Ljava/io/File;->length()J
+  0032..0034 op=0b move-result-wide v3
+  0034..003a op=6e invoke-virtual {v7}, Ljava/lang/Number;->longValue()J
+  003a..003c op=0b move-result-wide v1
+  003c..0040 op=31 cmp-long v0, v3, v1
+  0040..0044 op=3d if-lez v0, +0x3
+  0044..0046 op=0f return v5
+  0046..004c op=71 invoke-static {v6}, LX/8t1;->A1E(Ljava/io/File;)Ljava/io/FileInputStream;
+  004c..004e op=0c move-result-object v2
+  004e..0054 op=71 invoke-static {v2}, LX/MXA;->A05(Ljava/io/InputStream;)Ljava/lang/String;
+  0054..0056 op=0c move-result-object v0
+  0056..005c op=6e invoke-virtual {v2}, Ljava/io/InputStream;->close()V
+  005c..0062 op=71 invoke-static {v0, v8}, LX/00l;->areEqual(Ljava/lang/Object;Ljava/lang/Object;)Z
+  0062..0064 op=0a move-result v0
+  0064..0066 op=0f return v0
+  0066..0068 op=0d move-exception v1
+  0068..006a op=27 throw v1
+  006a..006c op=0d move-exception v0
+  006c..0072 op=71 invoke-static {v2, v1}, LX/08N;->A00(Ljava/io/Closeable;Ljava/lang/Throwable;)V
+  0072..0074 op=27 throw v0
+  # exception table: 5 try range(s)
+  # catch Ljava/io/IOException; code_units 0023..0027 -> 0022
+  # catch Ljava/security/NoSuchAlgorithmException; code_units 0023..0027 -> 0022
+  # catch <all> code_units 0027..002b -> 0033
+  # catch Ljava/io/IOException; code_units 002b..0033 -> 0022
+  # catch Ljava/security/NoSuchAlgorithmException; code_units 002b..0033 -> 0022
+  # catch <all> code_units 0034..0035 -> 0035
+  # catch Ljava/io/IOException; code_units 0036..003a -> 0022
+  # catch Ljava/security/NoSuchAlgorithmException; code_units 0036..003a -> 0022
+.end method

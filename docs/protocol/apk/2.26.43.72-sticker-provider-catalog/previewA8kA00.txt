@@ -1,0 +1,54 @@
+# APK-derived structural disassembly: LX/A8k;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A00(LLIIIIIII) flags=0x19 registers=13
+  # full signature: LX/A8k;->A00(Landroid/database/Cursor;IIIIIII)LX/ABK;
+  0000..0006 op=72 invoke-interface {v5, v8}, Landroid/database/Cursor;->getString(I)Ljava/lang/String;
+  0006..0008 op=0c move-result-object v4
+  0008..000c op=1a const-string v3, ""
+  000c..0010 op=39 if-nez v4, +0x3
+  0010..0012 op=07 move-object v4, v3
+  0012..0018 op=72 invoke-interface {v5, v9}, Landroid/database/Cursor;->getString(I)Ljava/lang/String;
+  0018..001a op=0c move-result-object v0
+  001a..001e op=38 if-eqz v0, +0x3
+  001e..0020 op=07 move-object v3, v0
+  0020..0024 op=22 new-instance v1, LX/9vQ;
+  0024..002a op=70 invoke-direct {v1}, Ljava/lang/Object;-><init>()V
+  002a..0030 op=72 invoke-interface {v5, v6}, Landroid/database/Cursor;->getString(I)Ljava/lang/String;
+  0030..0032 op=0c move-result-object v2
+  0032..0038 op=72 invoke-interface {v5, v7}, Landroid/database/Cursor;->getString(I)Ljava/lang/String;
+  0038..003a op=0c move-result-object v0
+  003a..0040 op=71 invoke-static {v2, v0}, LX/A3b;->A01(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+  0040..0042 op=0c move-result-object v0
+  0042..0046 op=5b iput-object v0, v1, LX/9vQ;->A0G:Ljava/lang/String;
+  0046..004a op=5b iput-object v4, v1, LX/9vQ;->A0I:Ljava/lang/String;
+  004a..004e op=5b iput-object v3, v1, LX/9vQ;->A0L:Ljava/lang/String;
+  004e..0052 op=22 new-instance v0, Ljava/util/LinkedList;
+  0052..0058 op=70 invoke-direct {v0}, Ljava/util/LinkedList;-><init>()V
+  0058..005c op=5b iput-object v0, v1, LX/9vQ;->A0R:Ljava/util/List;
+  005c..0060 op=22 new-instance v0, Ljava/util/LinkedList;
+  0060..0066 op=70 invoke-direct {v0}, Ljava/util/LinkedList;-><init>()V
+  0066..006a op=5b iput-object v0, v1, LX/9vQ;->A0Q:Ljava/util/List;
+  006a..006c op=12 const/4 v0, #0x1
+  006c..0070 op=5c iput-boolean v0, v1, LX/9vQ;->A0c:Z
+  0070..0074 op=3d if-lez v10, +0xa
+  0074..007a op=72 invoke-interface {v5, v10}, Landroid/database/Cursor;->getString(I)Ljava/lang/String;
+  007a..007c op=0c move-result-object v0
+  007c..0080 op=5b iput-object v0, v1, LX/9vQ;->A08:Ljava/lang/String;
+  0080..0084 op=5b iput-object v0, v1, LX/9vQ;->A0H:Ljava/lang/String;
+  0084..0088 op=3d if-lez v11, +0x8
+  0088..008e op=71 invoke-static {v5, v11}, LX/0MQ;->A06(Landroid/database/Cursor;I)Z
+  008e..0090 op=0a move-result v0
+  0090..0094 op=5c iput-boolean v0, v1, LX/9vQ;->A0T:Z
+  0094..0098 op=3d if-lez v12, +0xa
+  0098..009e op=71 invoke-static {v5, v12}, LX/0MQ;->A06(Landroid/database/Cursor;I)Z
+  009e..00a0 op=0a move-result v0
+  00a0..00a4 op=5c iput-boolean v0, v1, LX/9vQ;->A0U:Z
+  00a4..00a8 op=5c iput-boolean v0, v1, LX/9vQ;->A0S:Z
+  00a8..00ac op=22 new-instance v0, LX/ABK;
+  00ac..00b2 op=70 invoke-direct {v0, v1}, LX/ABK;-><init>(LX/9vQ;)V
+  00b2..00b4 op=11 return-object v0
+  # exception table: 0 try range(s)
+.end method

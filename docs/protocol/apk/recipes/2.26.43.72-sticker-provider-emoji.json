@@ -1,0 +1,44 @@
+{
+  "apk_sha256": "887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e",
+  "include_exception_tables": true,
+  "include_register_flow": true,
+  "include_method_signatures": true,
+  "targets": {
+    "previewDvqonCreate": {
+      "rust_files": [
+        "crates/whatsapp-api/src/store/sticker_pack/provider.rs"
+      ],
+      "anchors": [],
+      "method": "onCreate",
+      "class": "LX/Dvq;",
+      "method_shorty": "VL"
+    },
+    "previewA8wA01": {
+      "rust_files": [
+        "crates/whatsapp-api/src/store/sticker_pack/provider.rs"
+      ],
+      "anchors": [],
+      "method": "A01",
+      "class": "LX/A8w;",
+      "method_shorty": "LLL"
+    },
+    "previewA8wA04": {
+      "rust_files": [
+        "crates/whatsapp-api/src/store/sticker_pack/provider.rs"
+      ],
+      "anchors": [],
+      "method": "A04",
+      "class": "LX/A8w;",
+      "method_shorty": "LLL"
+    },
+    "previewABjA00": {
+      "rust_files": [
+        "crates/whatsapp-api/src/store/sticker_pack/provider.rs"
+      ],
+      "anchors": [],
+      "method": "A00",
+      "class": "LX/ABj;",
+      "method_shorty": "LL"
+    }
+  }
+}

@@ -705,4 +705,16 @@ An ASCII space selects the provider path. [A3b.A00](apk/2.26.43.72-sticker-unins
 
 **Inferred mapping.** InstalledPack::uninstall returns PreservedAvatar before any write. Local removal uses the encrypted snapshot check. ProviderPackId reuses reaction ordering's encoder. A decoded pair is returned for separate provider handling. Malformed escapes and invalid UTF-8 leave local records intact. Rust rejects invalid UTF-8 even if a platform decoder might replace it.
 
-**Unknown.** Android provider storage, callbacks, and device-level deletion outcomes remain unverified. The Rust dispatcher does not delete third-party data.
+**Unknown.** Android provider storage, callbacks, and device-level deletion outcomes remain unverified. Apply the returned key with ProviderPackId::uninstall to delete the local provider records.
+
+### Provider catalog and cache
+
+**Confirmed in Android 2.26.43.72.** [Dvq.onCreate](apk/2.26.43.72-sticker-provider-emoji/previewDvqonCreate.txt) keys packs by authority and identifier. Emoji mappings use plaintext_hash alone. [A8k.A04](apk/2.26.43.72-sticker-provider-catalog/previewA8kA04.txt) writes the pair, name, publisher, image data hash, avoid-cache and animated flags with conflict mode 5. A8k.A00 normalizes null name and publisher to empty. A8k.A01–A03 read one pack, all packs and pairs.
+
+[A8w.A01](apk/2.26.43.72-sticker-provider-emoji/previewA8wA01.txt) skips media and mapping writes for avoid-cache unless flag 0x3319 is enabled. After caching, rows with a hash and metadata emoji array supply mappings. ABj.A00 joins labels with spaces. A8w.A04 reads by plaintext hash. [A8w.A07](apk/2.26.43.72-sticker-provider-catalog/previewA8wA07.txt) removes cache files and mappings for the pair and returns whether its whitelist deletion affected any rows.
+
+[ADu.A07](apk/2.26.43.72-sticker-provider-cache/previewADuA07.txt) branches at size >= 100 (001a–0022) despite a diagnostic saying more than 100. ADu.A04 passes a 1 MiB limit to [9ex.A00](apk/2.26.43.72-sticker-provider-cache/preview9exA00.txt), which rejects empty or oversized files. MXA.A05 uses DBb.A0x and DBg.A0f to compare SHA-256 with standard Base64 without line wrapping.
+
+**Inferred mapping.** ProviderPackId::install takes caller-validated final bytes after metadata insertion. An encrypted index holds the catalog, ordered file digests and global hash mappings. Blinded slot keys separate pack media. A write transaction replaces the cache atomically. ProviderMapping::lookup returns the current hash owner. Uninstalling an earlier owner preserves reassigned mappings. ProviderPackId::reaction_pack passes the decoded pair to reaction ordering. Cached reads recheck the digest.
+
+**Unknown.** Device provider discovery, metadata insertion, Android cache recovery and UI callbacks remain unverified. Local tests use synthetic media.

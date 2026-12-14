@@ -1,0 +1,92 @@
+# APK-derived structural disassembly: LX/A8w;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A01(LLL) flags=0x11 registers=13
+  # full signature: LX/A8w;->A01(Ljava/lang/String;Ljava/lang/String;)LX/ABK;
+  0000..0004 op=54 iget-object v0, v10, LX/A8w;->A07:LX/AB7;
+  0004..000a op=6e invoke-virtual {v0, v11, v12}, LX/AB7;->A01(Ljava/lang/String;Ljava/lang/String;)LX/ABK;
+  000a..000c op=0c move-result-object v6
+  000c..0012 op=70 invoke-direct {v10, v6}, LX/A8w;->A00(LX/ABK;)Ljava/io/File;
+  0012..0016 op=55 iget-boolean v0, v6, LX/ABK;->A0b:Z
+  0016..001a op=38 if-eqz v0, +0xc
+  001a..001e op=54 iget-object v1, v10, LX/A8w;->A08:LX/08Y;
+  001e..0022 op=13 const/16 v0, #0x3319
+  0022..0028 op=6e invoke-virtual {v1, v0}, LX/00E;->A14(I)Z
+  0028..002a op=0a move-result v0
+  002a..002e op=38 if-eqz v0, +0x81
+  002e..0032 op=54 iget-object v0, v10, LX/A8w;->A03:LX/05a;
+  0032..0038 op=71 invoke-static {v0}, LX/05a;->A03(LX/05a;)Ljava/lang/Object;
+  0038..003a op=0c move-result-object v1
+  003a..003e op=1f check-cast v1, LX/ADu;
+  003e..0042 op=54 iget-object v0, v6, LX/ABK;->A0A:Ljava/util/List;
+  0042..0048 op=6e invoke-virtual {v1, v11, v12, v0}, LX/ADu;->A07(Ljava/lang/String;Ljava/lang/String;Ljava/util/List;)Z
+  0048..004a op=0a move-result v0
+  004a..004e op=38 if-eqz v0, +0x6a
+  004e..0052 op=54 iget-object v0, v6, LX/ABK;->A0A:Ljava/util/List;
+  0052..0058 op=72 invoke-interface {v0}, Ljava/util/List;->iterator()Ljava/util/Iterator;
+  0058..005a op=0c move-result-object v9
+  005a..0060 op=72 invoke-interface {v9}, Ljava/util/Iterator;->hasNext()Z
+  0060..0062 op=0a move-result v0
+  0062..0066 op=38 if-eqz v0, +0x65
+  0066..006c op=71 invoke-static {v9}, LX/8t1;->A0p(Ljava/util/Iterator;)LX/AHF;
+  006c..006e op=0c move-result-object v2
+  006e..0072 op=54 iget-object v8, v2, LX/AHF;->A0I:Ljava/lang/String;
+  0072..0076 op=54 iget-object v0, v2, LX/AHF;->A07:LX/ABC;
+  0076..007a op=38 if-eqz v0, +0x4b
+  007a..007e op=54 iget-object v1, v0, LX/ABC;->A0M:[LX/8uA;
+  007e..0082 op=38 if-eqz v8, -0x12
+  0082..0086 op=38 if-eqz v1, -0x14
+  0086..008a op=54 iget-object v0, v10, LX/A8w;->A02:LX/05a;
+  008a..0090 op=71 invoke-static {v0}, LX/05a;->A03(LX/05a;)Ljava/lang/Object;
+  0090..0092 op=0c move-result-object v7
+  0092..0096 op=1f check-cast v7, LX/9m9;
+  0096..009c op=71 invoke-static {v1}, LX/ABj;->A00([LX/8uA;)Ljava/lang/String;
+  009c..009e op=0c move-result-object v4
+  009e..00a2 op=54 iget-object v3, v2, LX/AHF;->A0F:Ljava/lang/String;
+  00a2..00a6 op=1a const-string v2, "authority"
+  00a6..00aa op=1a const-string v1, "emojis"
+  00aa..00ac op=12 const/4 v0, #0x3
+  00ac..00b2 op=71 invoke-static {v4, v0}, LX/00l;->A09(Ljava/lang/Object;I)V
+  00b2..00b8 op=71 invoke-static {}, LX/2LA;->A06()Landroid/content/ContentValues;
+  00b8..00ba op=0c move-result-object v5
+  00ba..00be op=1a const-string v0, "plaintext_hash"
+  00be..00c4 op=6e invoke-virtual {v5, v0, v8}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/String;)V
+  00c4..00ca op=6e invoke-virtual {v5, v2, v11}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/String;)V
+  00ca..00ce op=1a const-string v0, "sticker_pack_id"
+  00ce..00d4 op=6e invoke-virtual {v5, v0, v12}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/String;)V
+  00d4..00da op=6e invoke-virtual {v5, v1, v4}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/String;)V
+  00da..00de op=1a const-string v0, "hash_of_image_part"
+  00de..00e4 op=6e invoke-virtual {v5, v0, v3}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/String;)V
+  00e4..00e8 op=54 iget-object v0, v7, LX/9m9;->A00:LX/05a;
+  00e8..00ee op=71 invoke-static {v0}, LX/8t6;->A0F(LX/05a;)LX/0aq;
+  00ee..00f0 op=0c move-result-object v4
+  00f0..00f4 op=54 iget-object v3, v4, LX/0aq;->A02:LX/0KU;
+  00f4..00f8 op=1a const-string v2, "third_party_sticker_emoji_mapping"
+  00f8..00fc op=1a const-string v1, "addMapping/INSERT_MAPPING"
+  00fc..00fe op=12 const/4 v0, #0x5
+  00fe..0104 op=6e invoke-virtual {v3, v2, v1, v5, v0}, LX/0KU;->A09(Ljava/lang/String;Ljava/lang/String;Landroid/content/ContentValues;I)J
+  0104..010a op=6e invoke-virtual {v4}, LX/0aq;->close()V
+  010a..010c op=28 goto -0x58
+  010c..010e op=12 const/4 v1, #0x0
+  010e..0110 op=28 goto -0x48
+  0110..0112 op=0d move-exception v1
+  0112..0114 op=27 throw v1
+  0114..0116 op=0d move-exception v0
+  0116..011c op=71 invoke-static {v4, v1}, LX/08N;->A00(Ljava/io/Closeable;Ljava/lang/Throwable;)V
+  011c..011e op=27 throw v0
+  011e..0122 op=1a const-string v0, "ThirdPartyStickerManager/addPack/failed to store verified third party stickers"
+  0122..0128 op=71 invoke-static {v0}, LX/8t1;->A1G(Ljava/lang/String;)Ljava/io/IOException;
+  0128..012a op=0c move-result-object v0
+  012a..012c op=27 throw v0
+  012c..0130 op=54 iget-object v0, v10, LX/A8w;->A05:LX/05a;
+  0130..0136 op=71 invoke-static {v0}, LX/05a;->A03(LX/05a;)Ljava/lang/Object;
+  0136..0138 op=0c move-result-object v0
+  0138..013c op=1f check-cast v0, LX/A8k;
+  013c..0142 op=6e invoke-virtual {v0, v6, v11, v12}, LX/A8k;->A04(LX/ABK;Ljava/lang/String;Ljava/lang/String;)V
+  0142..0144 op=11 return-object v6
+  # exception table: 2 try range(s)
+  # catch <all> code_units 0078..0082 -> 0088
+  # catch <all> code_units 0089..008a -> 008a
+.end method

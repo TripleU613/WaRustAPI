@@ -2083,7 +2083,28 @@
       "x-cli": null,
       "x-transport": ["library"],
       "x-live": false,
-      "description": "Decoded provider authority and literal pack identifier with canonical Android form encoding."
+      "description": "Provider authority and literal identifier. Supports local install, lookup, catalog, cached_sticker, reaction_pack and uninstall. The cache override follows flag 0x3319."
+    },
+    {
+      "symbol": "whatsapp_api::store::sticker_pack::ProviderPack",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Encrypted provider name, publisher, image data hash, avoid-cache and animated flags."
+    },
+    {
+      "symbol": "whatsapp_api::store::sticker_pack::ProviderSticker",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Canonical provider bytes with required plaintext digest, optional image part hash and emoji labels."
+    },
+    {
+      "symbol": "whatsapp_api::store::sticker_pack::ProviderMapping",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Lookup by plaintext hash across packs with canonical owner, joined emojis and optional image part hash."
     },
     {
       "symbol": "whatsapp_api::store::sticker_pack::InstalledSticker",
