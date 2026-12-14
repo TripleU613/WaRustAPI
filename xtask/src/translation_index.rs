@@ -4,6 +4,9 @@ use std::{
     path::Path,
     process::{Command, Stdio},
 };
+use whatsapp_api::model::status_privacy::reuse::{
+    Probe as AudienceProbe, fresh::Lookup as AudienceLookup,
+};
 use whatsapp_api::model::voice_segments::duration::{
     Quantity, plural,
     translations::{
@@ -98,8 +101,10 @@ struct FormatInput {
 #[derive(serde::Deserialize)]
 #[serde(deny_unknown_fields)]
 struct CachedPrivacy {
-    reuse: Option<whatsapp_api::model::status_privacy::reuse::Probe>,
-    saved_reuse: Option<whatsapp_api::model::status_privacy::reuse::Probe>,
+    fresh: Option<Vec<Option<AudienceLookup>>>,
+    saved_fresh: Option<Vec<Option<AudienceLookup>>>,
+    reuse: Option<AudienceProbe>,
+    saved_reuse: Option<AudienceProbe>,
     coordinator: Option<Vec<whatsapp_api::model::status_privacy::coordinator::Event>>,
     guard: Option<whatsapp_api::model::status_privacy::composer::Guard>,
     saved_guard: Option<whatsapp_api::model::status_privacy::composer::Guard>,
@@ -544,80 +549,96 @@ pub fn run(
                         if cache.saved_guard.is_some() && cache.save_modes.is_none() {
                             return Err("saved_guard requires save_modes".into());
                         }
+                        if (cache.fresh.is_some() && cache.reuse.is_none())
+                            || (cache.saved_fresh.is_some() && cache.saved_reuse.is_none())
+                        {
+                            return Err("fresh lookups require a corresponding reuse probe".into());
+                        }
                         if cache.saved_reuse.is_some() && cache.save_modes.is_none() {
                             return Err("saved_reuse requires save_modes".into());
                         }
                         if cache.saved_composer.is_some() && cache.save_modes.is_none() {
                             return Err("saved_composer requires save_modes".into());
                         }
-                        let readback =
-                            |values: &Preferences,
-                             composer: Option<&Composer>,
-                             guard: Option<&Guard>,
-                             reuse: Option<&whatsapp_api::model::status_privacy::reuse::Probe>|
-                             -> Result<_, String> {
-                                let modes = values.modes(&flags);
-                                let counts = RefreshCounts {
-                                    included: cache.counts.included,
-                                    excluded: cache.counts.excluded,
-                                    fallback_mode: values.previous_my_contacts_status_distribution,
-                                };
-                                let labels = counts
-                                    .labels(&flags, &modes, data.state.suffix, lookup, quantity)
-                                    .map_err(|key| {
-                                        format!("cannot bind cached resource {key:#010x}")
-                                    })?;
-                                let steps = [
-                                    SelectionStep::Load {
-                                        status_distribution: values.status_distribution,
-                                        counts: None,
-                                    },
-                                    SelectionStep::Refresh {
-                                        modes: modes.clone(),
-                                        selected: cache.selected.clone(),
-                                    },
-                                ];
-                                let history = selection_history(
-                                    &flags,
-                                    privacy_lists,
-                                    data.extra_latched,
-                                    &steps,
-                                );
-                                let checks = values.audience_checks(
-                                    &flags,
-                                    cache.counts.included,
-                                    cache.selected.len(),
-                                    first_valid_members,
-                                );
-                                let mut projected = serde_json::json!({
-                                    "modes":modes,
-                                    "usage_order":values.usage_order(),
-                                    "loading":history[0],
-                                    "refreshed":history[1],
-                                    "labels":labels,
-                                    "audience_checks":checks
-                                });
-                                if let Some(input) = composer {
-                                    projected["composer"] =
-                                        serde_json::json!(input.dispatch(checks.legacy_snapshot)?);
-                                }
-                                if let Some(input) = guard {
-                                    projected["guard"] = serde_json::json!(
-                                        input.preview(&flags, checks.legacy_snapshot)?
-                                    );
-                                }
-                                if let Some(input) = reuse {
-                                    projected["reuse"] = serde_json::json!(
-                                        input.project(&flags, checks.legacy_snapshot)?
-                                    );
-                                }
-                                Ok(projected)
+                        let readback = |values: &Preferences,
+                                        composer: Option<&Composer>,
+                                        guard: Option<&Guard>,
+                                        reuse: Option<AudienceProbe>,
+                                        fresh: Option<Vec<Option<AudienceLookup>>>|
+                         -> Result<_, String> {
+                            let modes = values.modes(&flags);
+                            let counts = RefreshCounts {
+                                included: cache.counts.included,
+                                excluded: cache.counts.excluded,
+                                fallback_mode: values.previous_my_contacts_status_distribution,
                             };
+                            let labels = counts
+                                .labels(&flags, &modes, data.state.suffix, lookup, quantity)
+                                .map_err(|key| {
+                                    format!("cannot bind cached resource {key:#010x}")
+                                })?;
+                            let steps = [
+                                SelectionStep::Load {
+                                    status_distribution: values.status_distribution,
+                                    counts: None,
+                                },
+                                SelectionStep::Refresh {
+                                    modes: modes.clone(),
+                                    selected: cache.selected.clone(),
+                                },
+                            ];
+                            let history = selection_history(
+                                &flags,
+                                privacy_lists,
+                                data.extra_latched,
+                                &steps,
+                            );
+                            let checks = values.audience_checks(
+                                &flags,
+                                cache.counts.included,
+                                cache.selected.len(),
+                                first_valid_members,
+                            );
+                            let mut projected = serde_json::json!({
+                                "modes":modes,
+                                "usage_order":values.usage_order(),
+                                "loading":history[0],
+                                "refreshed":history[1],
+                                "labels":labels,
+                                "audience_checks":checks
+                            });
+                            if let Some(input) = composer {
+                                projected["composer"] =
+                                    serde_json::json!(input.dispatch(checks.legacy_snapshot)?);
+                            }
+                            if let Some(input) = guard {
+                                projected["guard"] = serde_json::json!(
+                                    input.preview(&flags, checks.legacy_snapshot)?
+                                );
+                            }
+                            if let Some(input) = reuse {
+                                if let Some(lookups) = fresh {
+                                    let (decision, results) = input.project_fresh(
+                                        &flags,
+                                        checks.legacy_snapshot,
+                                        &lookups,
+                                    )?;
+                                    projected["reuse"] = serde_json::json!(decision);
+                                    projected["fresh"] = serde_json::json!(results);
+                                    return Ok(projected);
+                                }
+                                projected["reuse"] = serde_json::json!(
+                                    input.project(&flags, checks.legacy_snapshot)?
+                                );
+                            }
+                            Ok(projected)
+                        };
                         let mut preview = readback(
                             &values,
                             cache.composer.as_ref(),
                             cache.guard.as_ref(),
-                            cache.reuse.as_ref(),
+                            cache.reuse,
+                            cache.fresh,
                         )?;
                         if let Some(requested) = cache.save_modes {
                             let saved = values.preview_save(&flags, &requested);
@@ -625,7 +646,8 @@ pub fn run(
                                 &saved,
                                 cache.saved_composer.as_ref(),
                                 cache.saved_guard.as_ref(),
-                                cache.saved_reuse.as_ref(),
+                                cache.saved_reuse,
+                                cache.saved_fresh,
                             )?;
                             preview["save"] =
                                 serde_json::json!({"values":saved,"restored":restored});

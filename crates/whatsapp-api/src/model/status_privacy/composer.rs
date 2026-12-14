@@ -24,7 +24,7 @@ pub enum EmptyReason {
 }
 
 /// A single result in LX/82V.
-#[derive(Debug, Clone, serde::Deserialize)]
+#[derive(Debug, Clone, PartialEq, Eq, serde::Deserialize, serde::Serialize)]
 #[serde(tag = "result", rename_all = "snake_case", deny_unknown_fields)]
 pub enum Validation {
     /// LX/8TZ.

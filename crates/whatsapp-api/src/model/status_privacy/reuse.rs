@@ -4,6 +4,8 @@
 /// Key construction from ordered, expanded audience models.
 /// Expansion and ordering for a single selection.
 pub mod expansion;
+/// Offline validation of uncached status audience units.
+pub mod fresh;
 pub mod key;
 use super::{
     Flag,

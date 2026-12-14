@@ -1,0 +1,80 @@
+{
+  "privacy0y2A01": {
+    "class": "LX/0y2;",
+    "file": "privacy0y2A01.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A01",
+    "method_shorty": "LLL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/status_privacy/reuse/fresh.rs"
+    ]
+  },
+  "privacy0y2A02": {
+    "class": "LX/0y2;",
+    "file": "privacy0y2A02.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A02",
+    "method_shorty": "LLLZ",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/status_privacy/reuse/fresh.rs"
+    ]
+  },
+  "privacy0y2A0a": {
+    "class": "LX/0y2;",
+    "file": "privacy0y2A0a.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0a",
+    "method_shorty": "LLL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/status_privacy/reuse/fresh.rs"
+    ]
+  },
+  "privacy7xAInit": {
+    "class": "LX/7xA;",
+    "file": "privacy7xAInit.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "<init>",
+    "method_shorty": "VLL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/status_privacy/reuse/fresh.rs"
+    ]
+  },
+  "privacy7zcInit": {
+    "class": "LX/7zc;",
+    "file": "privacy7zcInit.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "<init>",
+    "method_shorty": "VLLL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/status_privacy/reuse/fresh.rs"
+    ]
+  },
+  "privacyEdXA00": {
+    "class": "LX/EdX;",
+    "file": "privacyEdXA00.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A00",
+    "method_shorty": "L",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/status_privacy/reuse/fresh.rs"
+    ]
+  }
+}

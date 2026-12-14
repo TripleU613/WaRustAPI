@@ -1,0 +1,79 @@
+# APK-derived structural disassembly: LX/0y2;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A0a(LLL) flags=0x1 registers=12
+  # full signature: LX/0y2;->A0a(LX/8DO;LX/81b;)LX/82V;
+  0000..0002 op=12 const/4 v0, #0x0
+  0002..0008 op=71 invoke-static {v10, v0}, LX/00l;->A09(Ljava/lang/Object;I)V
+  0008..000e op=70 invoke-direct {v9, v10}, LX/0y2;->A0G(LX/8DO;)Ljava/util/List;
+  000e..0010 op=0c move-result-object v2
+  0010..0016 op=71 invoke-static {v9}, LX/0y2;->A05(LX/0y2;)LX/08Y;
+  0016..0018 op=0c move-result-object v1
+  0018..001c op=62 sget-object v0, LX/EMy;->A05:LX/00f;
+  001c..0022 op=71 invoke-static {v0}, LX/00l;->A06(Ljava/lang/Object;)V
+  0022..0028 op=6e invoke-virtual {v1, v0}, LX/00E;->A17(LX/00f;)Z
+  0028..002a op=0a move-result v1
+  002a..002e op=13 const/16 v0, #0xa
+  002e..0034 op=71 invoke-static {v2, v0}, LX/07S;->A0F(Ljava/lang/Iterable;I)I
+  0034..0036 op=0a move-result v0
+  0036..003a op=39 if-nez v1, +0x29
+  003a..003e op=22 new-instance v5, Ljava/util/ArrayList;
+  003e..0044 op=70 invoke-direct {v5, v0}, Ljava/util/ArrayList;-><init>(I)V
+  0044..004a op=72 invoke-interface {v2}, Ljava/util/List;->iterator()Ljava/util/Iterator;
+  004a..004c op=0c move-result-object v4
+  004c..0052 op=72 invoke-interface {v4}, Ljava/util/Iterator;->hasNext()Z
+  0052..0054 op=0a move-result v0
+  0054..0058 op=38 if-eqz v0, +0x14
+  0058..005e op=72 invoke-interface {v4}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+  005e..0060 op=0c move-result-object v3
+  0060..0064 op=1f check-cast v3, LX/8DO;
+  0064..0068 op=62 sget-object v2, LX/8TZ;->A00:LX/8TZ;
+  0068..006a op=12 const/4 v1, #0x0
+  006a..006e op=22 new-instance v0, LX/7zc;
+  006e..0074 op=70 invoke-direct {v0, v3, v2, v1}, LX/7zc;-><init>(LX/8DO;LX/8n3;LX/7xz;)V
+  0074..007a op=6e invoke-virtual {v5, v0}, Ljava/util/AbstractCollection;->add(Ljava/lang/Object;)Z
+  007a..007c op=28 goto -0x17
+  007c..0080 op=22 new-instance v0, LX/82V;
+  0080..0086 op=70 invoke-direct {v0, v5}, LX/82V;-><init>(Ljava/util/List;)V
+  0086..0088 op=11 return-object v0
+  0088..008c op=22 new-instance v8, Ljava/util/ArrayList;
+  008c..0092 op=70 invoke-direct {v8, v0}, Ljava/util/ArrayList;-><init>(I)V
+  0092..0098 op=72 invoke-interface {v2}, Ljava/util/List;->iterator()Ljava/util/Iterator;
+  0098..009a op=0c move-result-object v7
+  009a..009c op=12 const/4 v6, #0x0
+  009c..00a2 op=72 invoke-interface {v7}, Ljava/util/Iterator;->hasNext()Z
+  00a2..00a4 op=0a move-result v0
+  00a4..00a8 op=38 if-eqz v0, +0x35
+  00a8..00ae op=72 invoke-interface {v7}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+  00ae..00b0 op=0c move-result-object v5
+  00b0..00b4 op=d8 add-int/lit8 v4, v6, #0x1
+  00b4..00b8 op=3b if-gez v6, +0x7
+  00b8..00be op=71 invoke-static {}, LX/01i;->A0E()V
+  00be..00c0 op=12 const/4 v0, #0x0
+  00c0..00c2 op=27 throw v0
+  00c2..00c6 op=1f check-cast v5, LX/8DO;
+  00c6..00cc op=70 invoke-direct {v9, v5, v11}, LX/0y2;->A01(LX/8DO;LX/81b;)LX/7xA;
+  00cc..00ce op=0c move-result-object v3
+  00ce..00d2 op=54 iget-object v1, v3, LX/7xA;->A00:LX/0DY;
+  00d2..00d4 op=12 const/4 v2, #0x0
+  00d4..00d8 op=38 if-eqz v1, +0x11
+  00d8..00dc op=54 iget-object v0, v11, LX/81b;->A01:Ljava/util/List;
+  00dc..00e2 op=71 invoke-static {v0, v6}, LX/07Z;->A10(Ljava/util/List;I)Ljava/lang/Object;
+  00e2..00e4 op=0c move-result-object v0
+  00e4..00e8 op=1f check-cast v0, LX/7zd;
+  00e8..00ec op=38 if-eqz v0, +0x7
+  00ec..00f0 op=22 new-instance v2, LX/7xz;
+  00f0..00f6 op=70 invoke-direct {v2, v1, v0}, LX/7xz;-><init>(LX/0DY;LX/7zd;)V
+  00f6..00fa op=54 iget-object v1, v3, LX/7xA;->A01:LX/8n3;
+  00fa..00fe op=22 new-instance v0, LX/7zc;
+  00fe..0104 op=70 invoke-direct {v0, v5, v1, v2}, LX/7zc;-><init>(LX/8DO;LX/8n3;LX/7xz;)V
+  0104..010a op=6e invoke-virtual {v8, v0}, Ljava/util/AbstractCollection;->add(Ljava/lang/Object;)Z
+  010a..010c op=01 move v6, v4
+  010c..010e op=28 goto -0x38
+  010e..0112 op=22 new-instance v0, LX/82V;
+  0112..0118 op=70 invoke-direct {v0, v8}, LX/82V;-><init>(Ljava/util/List;)V
+  0118..011a op=11 return-object v0
+  # exception table: 0 try range(s)
+.end method

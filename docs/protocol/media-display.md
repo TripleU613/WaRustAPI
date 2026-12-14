@@ -2132,3 +2132,35 @@ Arbitrary numeric labels can change tie order.
 The key contains deny, allow, list 7 and list 9 in that order. Already
 expanded models remain supported. Live list membership and identity
 resolution remain **unknown**.
+
+### Fresh status audience validation
+
+**Confirmed, Android 2.26.43.72** ([validation](apk/2.26.43.72-status-privacy-fresh/),
+[reason names](apk/2.26.43.72-status-privacy-composer/),
+[flag](apk/2.26.43.72-status-privacy-key/)).
+LX/0y2.A0a iterates A0G order. With LX/EMy.A05 (878b) off it emits Valid
+for every unit. With it on, A01 uses the status audience existence query
+for mode 0. A positive result is Valid and zero is NO_CONTACTS. Mode 2
+checks the filtered contact list before exclusions. An empty list is
+NO_CONTACTS. Modes 1 and 4 pass the allow list or first selected custom
+list to A02. Empty inputs give EMPTY_ALLOW_LIST or EMPTY_CUSTOM_LIST
+before lookup. Other modes return Valid.
+
+A successful scan returns Valid. On exhaustion A01 at 0366 and A02 at
+00c2 compare nonzero LX/EdX.A01 to A07 first (ALL_RECIPIENTS_BUSINESS)
+then A05 (ALL_RECIPIENTS_BLOCKED). Otherwise modes 1, 2 and 4 respectively
+give ALLOW_LIST_NO_VALID_RECIPIENTS, DENY_EXCLUDES_EVERYONE and
+CUSTOM_LIST_NO_VALID_RECIPIENTS. These are observed counter inputs to
+the preview. Their production and the live database contents are **unknown**.
+
+**Offline example.** For the preceding expansion example, use the same key
+as reuse.initial and reuse.rechecked, omit reuse.results and set cache.fresh to
+
+    [{"lookup":"no_contacts"},{"lookup":"found"},null,null]
+
+With 878b true the last two nonempty custom units need observations.
+The preview reports needs_validation until all required slots are supplied.
+Replace both nulls with {"lookup":"exhausted","total":1,"business":0,"blocked":1}
+to complete the scan. The valid allow unit wins. A changed second key still
+produces inputs_changed. A matching witness skips fresh lookups. No device
+contacts are queried or published.
