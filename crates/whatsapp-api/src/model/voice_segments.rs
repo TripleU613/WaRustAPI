@@ -1,5 +1,6 @@
 //! Stored voice-note segments for Android 2.26.43.72 AudioPlayerView.
 
+pub mod cadence;
 pub mod controls;
 pub mod level;
 pub mod missing;

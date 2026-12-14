@@ -1,0 +1,40 @@
+# APK-derived structural disassembly: LX/8we;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A00(VLZ) flags=0x19 registers=4
+  # full signature: LX/8we;->A00(LX/8we;Z)V
+  0000..0004 op=54 iget-object v1, v2, LX/8we;->A04:LX/TaD;
+  0004..0008 op=38 if-eqz v1, +0x3e
+  0008..000e op=72 invoke-interface {v1}, LX/TaD;->stop()V
+  000e..0014 op=72 invoke-interface {v1}, LX/TaD;->Cqz()V
+  0014..001a op=72 invoke-interface {v1}, LX/TaD;->AHX()V
+  001a..001e op=38 if-eqz v3, +0x22
+  001e..0022 op=54 iget-object v0, v2, LX/8we;->A04:LX/TaD;
+  0022..0026 op=38 if-eqz v0, +0xb
+  0026..002c op=72 invoke-interface {v0}, LX/TaD;->B0Y()Ljava/io/File;
+  002c..002e op=0c move-result-object v0
+  002e..0032 op=38 if-eqz v0, +0x5
+  0032..0038 op=6e invoke-virtual {v0}, Ljava/io/File;->delete()Z
+  0038..003c op=54 iget-object v0, v2, LX/8we;->A04:LX/TaD;
+  003c..0040 op=38 if-eqz v0, +0x11
+  0040..0044 op=1f check-cast v0, LX/T8c;
+  0044..0048 op=54 iget-object v0, v0, LX/T8c;->A0A:LX/00p;
+  0048..004e op=72 invoke-interface {v0}, LX/00p;->getValue()Ljava/lang/Object;
+  004e..0050 op=0c move-result-object v0
+  0050..0054 op=1f check-cast v0, Ljava/io/File;
+  0054..0058 op=38 if-eqz v0, +0x5
+  0058..005e op=6e invoke-virtual {v0}, Ljava/io/File;->delete()Z
+  005e..0064 op=72 invoke-interface {v1}, LX/TaD;->release()V
+  0064..0066 op=28 goto +0x5
+  0066..0068 op=0d move-exception v0
+  0068..006e op=71 invoke-static {v0}, LX/0dg;->A00(Ljava/lang/Throwable;)LX/0Dt;
+  006e..0070 op=12 const/4 v0, #0x0
+  0070..0074 op=5b iput-object v0, v2, LX/8we;->A04:LX/TaD;
+  0074..007a op=6e invoke-virtual {v2}, Landroid/os/HandlerThread;->quit()Z
+  007a..0080 op=6e invoke-virtual {v2}, Ljava/lang/Thread;->interrupt()V
+  0080..0082 op=0e return-void
+  # exception table: 1 try range(s)
+  # catch <all> code_units 0004..0033 -> 0033
+.end method

@@ -1,0 +1,223 @@
+{
+  "cadence8t2A18": {
+    "class": "LX/8t2;",
+    "file": "cadence8t2A18.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A18",
+    "method_shorty": "LLJ",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/voice_segments/cadence.rs"
+    ]
+  },
+  "cadence8t4A09": {
+    "class": "LX/8t4;",
+    "file": "cadence8t4A09.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A09",
+    "method_shorty": "JL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/voice_segments/cadence.rs"
+    ]
+  },
+  "cadence8weA00": {
+    "class": "LX/8we;",
+    "file": "cadence8weA00.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A00",
+    "method_shorty": "VLZ",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/voice_segments/cadence.rs"
+    ]
+  },
+  "cadence8weA01": {
+    "class": "LX/8we;",
+    "file": "cadence8weA01.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A01",
+    "method_shorty": "V",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/voice_segments/cadence.rs"
+    ]
+  },
+  "cadence8weinit": {
+    "class": "LX/8we;",
+    "file": "cadence8weinit.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "<init>",
+    "method_shorty": "VLJ",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/voice_segments/cadence.rs"
+    ]
+  },
+  "cadence8zAsetRemainingSeconds": {
+    "class": "LX/8zA;",
+    "file": "cadence8zAsetRemainingSeconds.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "setRemainingSeconds",
+    "method_shorty": "VI",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/voice_segments/cadence.rs"
+    ]
+  },
+  "cadenceAeJA00": {
+    "class": "LX/AeJ;",
+    "file": "cadenceAeJA00.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A00",
+    "method_shorty": "JL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/voice_segments/cadence.rs"
+    ]
+  },
+  "cadenceAeJA04": {
+    "class": "LX/AeJ;",
+    "file": "cadenceAeJA04.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A04",
+    "method_shorty": "VLZ",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/voice_segments/cadence.rs"
+    ]
+  },
+  "cadenceAeJA06": {
+    "class": "LX/AeJ;",
+    "file": "cadenceAeJA06.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A06",
+    "method_shorty": "VJ",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/voice_segments/cadence.rs"
+    ]
+  },
+  "cadenceAeJclinit": {
+    "class": "LX/AeJ;",
+    "file": "cadenceAeJclinit.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "<clinit>",
+    "method_shorty": "V",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/voice_segments/cadence.rs"
+    ]
+  },
+  "cadenceAeJinit": {
+    "class": "LX/AeJ;",
+    "file": "cadenceAeJinit.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "<init>",
+    "method_shorty": "VLL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/voice_segments/cadence.rs"
+    ]
+  },
+  "cadenceAeKCFp": {
+    "class": "LX/AeK;",
+    "file": "cadenceAeKCFp.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "CFp",
+    "method_shorty": "VI",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/voice_segments/cadence.rs"
+    ]
+  },
+  "cadenceAi7run": {
+    "class": "LX/Ai7;",
+    "file": "cadenceAi7run.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "run",
+    "method_shorty": "V",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/voice_segments/cadence.rs"
+    ]
+  },
+  "cadenceAi8run": {
+    "class": "LX/Ai8;",
+    "file": "cadenceAi8run.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "run",
+    "method_shorty": "V",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/voice_segments/cadence.rs"
+    ]
+  },
+  "cadenceAjkA00": {
+    "class": "LX/Ajk;",
+    "file": "cadenceAjkA00.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A00",
+    "method_shorty": "LLI",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/voice_segments/cadence.rs"
+    ]
+  },
+  "cadenceAjkrun": {
+    "class": "LX/Ajk;",
+    "file": "cadenceAjkrun.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "run",
+    "method_shorty": "V",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/voice_segments/cadence.rs"
+    ]
+  },
+  "cadenceVoiceStatusComposerFragmentCP7": {
+    "class": "Lcom/whatsapp/status/composer/VoiceStatusComposerFragment;",
+    "file": "cadenceVoiceStatusComposerFragmentCP7.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "CP7",
+    "method_shorty": "V",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/voice_segments/cadence.rs"
+    ]
+  }
+}

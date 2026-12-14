@@ -511,3 +511,35 @@ coincident timestamps. Host code applies visibility and animation commands.
 
 **Unknown.** Physical microphone behavior, native level extraction, actual
 device colors, animation scheduling and resource-specific layout remain open.
+
+## Voice status sampling
+
+**Confirmed, Android 2.26.43.72.** [Recorder timing methods](apk/2.26.43.72-status-cadence/)
+show AeJ.A00 reading positive seconds from 0x1abd or defaulting to 30
+(AeJ class initializer and 8t4.A09). AeK.CFp divides the duration in
+milliseconds by the measured segment count. A worker takes this period in
+its constructor. A later measurement updates the controller value while an
+existing worker keeps its original period. VoiceStatusComposerFragment.CP7
+checks for the unmeasured sentinel and initializes the view.
+
+**Confirmed.** 8we.A01 posts Ajk cases 46, 47, 48 and 41. Case 46 starts
+the recorder. Cases 47/42 sample every 16 ms, ignoring -1 and accumulating
+the other normalized levels in float. Cases 41/43 average and reset the
+nonempty accumulator on the worker interval. An empty window generates
+no bar. Ai7.run case 4 delivers the average when the owner still exists.
+Cases 48/45 report elapsed time immediately and every 150 ms. Ai8.run
+case 4 calls AeJ.A06, which rounds remaining seconds up and hides the text
+after 500 ms within each of the final three seconds for limits above three
+seconds. Reaching the limit starts recorder shutdown.
+
+**Observed offline.** Rust Cadence shares Meter conversion with chat. Pass
+the next_due task's short to dispatch for Sample, apply Reading through
+Status::update, and deliver Bar(Some(value)) through Status::push at UI time.
+Tests cover valid silence, missing levels, delayed execution, ties, resize,
+countdown thresholds and completion. The host supplies monotonic time and
+handles storage, localization and the actual recording lifecycle.
+
+**Inferred.** The model orders equal deadlines by insertion and assumes
+successful recorder startup at worker creation. Rust waits for a positive
+period instead of dispatching zero or sentinel delays. **Unknown.** Device
+scheduling latency, native microphone values and shutdown timing are unverified.

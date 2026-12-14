@@ -67,16 +67,20 @@ impl Meter {
     /// Poll an active recorder. Pass None when stopped or released. Publish
     /// before returning the byte so failed storage cannot suppress display.
     pub fn poll(&mut self, now_ms: u64, raw: Option<i16>, slot: &Latest) -> Poll {
+        let (result, level) = self.read(now_ms, raw);
+        slot.publish(level);
+        result
+    }
+
+    pub(super) fn read(&mut self, now_ms: u64, raw: Option<i16>) -> (Poll, Option<f32>) {
         let mut result = Poll {
             byte: None,
             missing: None,
         };
         let Some(raw) = raw else {
-            slot.publish(None);
-            return result;
+            return (result, None);
         };
         let value = convert(raw);
-        slot.publish(value.map(|v| v.0));
         if let Some((level, byte)) = value {
             self.missing_since = 0;
             if self.warned {
@@ -99,7 +103,7 @@ impl Meter {
                 result.missing = Some(true);
             }
         }
-        result
+        (result, value.map(|v| v.0))
     }
 }
 

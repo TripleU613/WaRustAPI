@@ -1,0 +1,86 @@
+{
+  "cadence8t2A18.txt": {
+    "bytes": 678,
+    "sha256": "cab911a005c962b6de74abb47fc1dd86541ae23a011c8b6b6dd413365ca2f0aa"
+  },
+  "cadence8t4A09.txt": {
+    "bytes": 654,
+    "sha256": "4a1794f240a9f8aaf5bfa6538188c22064887e9b03d819ac6d7c823481910b35"
+  },
+  "cadence8weA00.txt": {
+    "bytes": 2040,
+    "sha256": "6b364ae9ab01829d212a51dc2699cc673010b846b93fce6bc87aa6919cd598a5"
+  },
+  "cadence8weA01.txt": {
+    "bytes": 2142,
+    "sha256": "963173e4eb93cbfabd205595049d4eaed86876c59a99c8590fb8ead88232a84d"
+  },
+  "cadence8weinit.txt": {
+    "bytes": 1503,
+    "sha256": "df820f0b2ccaeda3d3ca1c0d5aa17a7e88f65f8c857df26fc45b7dc19c6c3dc6"
+  },
+  "cadence8zAsetRemainingSeconds.txt": {
+    "bytes": 949,
+    "sha256": "65d55109e1ce052c16025b432c5b317947a792cb8c65316c6bfba0233b061f98"
+  },
+  "cadenceAeJA00.txt": {
+    "bytes": 895,
+    "sha256": "6337ce28231dc8cb4ed335e1acc1bb9fffed37309e859de025b238e94b8c81ee"
+  },
+  "cadenceAeJA04.txt": {
+    "bytes": 1928,
+    "sha256": "8cb4a49b6416240ce17c93576cf3d4acfe320a6e6e2d25646a14d3e4ace1f2f9"
+  },
+  "cadenceAeJA06.txt": {
+    "bytes": 4151,
+    "sha256": "e922af6d048c891cd7cacb79d729bbfe967f62881f9a2d318b306854f88703c7"
+  },
+  "cadenceAeJclinit.txt": {
+    "bytes": 1517,
+    "sha256": "2ce88aba210c435367f3fc9dfe16b28c8f47a549117a43d7bfca3e178fb26dd0"
+  },
+  "cadenceAeJinit.txt": {
+    "bytes": 3436,
+    "sha256": "8e085814440004763c1db6ea2facc22afc22db0260493ad1f700a97cf547be6c"
+  },
+  "cadenceAeKCFp.txt": {
+    "bytes": 1814,
+    "sha256": "c69f60af5baf18e4ebfde4d3485826ac405f64f951f6f75afb571cf95bfd0078"
+  },
+  "cadenceAi7run.txt": {
+    "bytes": 8180,
+    "sha256": "2704d597ec990e42727c3011ecabdb090fa65839712c0747edb7675293c59a89"
+  },
+  "cadenceAi8run.txt": {
+    "bytes": 27555,
+    "sha256": "6cdc197267141fdca7f50e07eda405ae6743b212c7a5d99f96432d4dd5634a8e"
+  },
+  "cadenceAjkA00.txt": {
+    "bytes": 605,
+    "sha256": "ebffee34de101b489de2428727f2ea1c824f105361590c627f88219b45334d99"
+  },
+  "cadenceAjkrun.txt": {
+    "bytes": 77338,
+    "sha256": "f5c5c9915a165f9e8a786efe667a89cb20e1edbec79fc47dc3d9e3d71f957513"
+  },
+  "cadenceVoiceStatusComposerFragmentCP7.txt": {
+    "bytes": 4878,
+    "sha256": "9b37526cfe6839397ca0876856fe4569bdb19abc32bbcb26827a1eebbabc8f4a"
+  },
+  "inventory.json": {
+    "bytes": 2741,
+    "sha256": "362fcbfe5a062331bf8c4ee4c0eb6b616ee57b7a34d020c1a8b631aa9740a13a"
+  },
+  "manifest.json": {
+    "bytes": 1000,
+    "sha256": "af9eafff8b7060c2d4513d4adb98ec0d35c98c8b86dcf2b4ab47a31ae8fd25ef"
+  },
+  "targets.json": {
+    "bytes": 6257,
+    "sha256": "2ee680d0e0351ec68db75f7c8f89ba9f07558b34f67cb9e0bd160006c4bbda5c"
+  },
+  "tokens.json": {
+    "bytes": 23020,
+    "sha256": "eb23b56ce46354e68e6c09f38d69e568e8c3a7c012bc02450e15454531cb002a"
+  }
+}

@@ -1,0 +1,36 @@
+# APK-derived structural disassembly: LX/8we;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A01(V) flags=0x11 registers=5
+  # full signature: LX/8we;->A01()V
+  0000..0004 op=54 iget-object v0, v4, LX/8we;->A03:Landroid/os/Handler;
+  0004..0008 op=39 if-nez v0, +0x38
+  0008..000e op=6e invoke-virtual {v4}, Ljava/lang/Thread;->start()V
+  000e..0014 op=6e invoke-virtual {v4}, Landroid/os/HandlerThread;->getLooper()Landroid/os/Looper;
+  0014..0016 op=0c move-result-object v0
+  0016..001a op=22 new-instance v3, Landroid/os/Handler;
+  001a..0020 op=70 invoke-direct {v3, v0}, Landroid/os/Handler;-><init>(Landroid/os/Looper;)V
+  0020..0024 op=5b iput-object v3, v4, LX/8we;->A03:Landroid/os/Handler;
+  0024..0028 op=13 const/16 v0, #0x2e
+  0028..002e op=71 invoke-static {v4, v0}, LX/Ajk;->A00(Ljava/lang/Object;I)LX/Ajk;
+  002e..0030 op=0c move-result-object v0
+  0030..0036 op=6e invoke-virtual {v3, v0}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
+  0036..003a op=13 const/16 v0, #0x2f
+  003a..0040 op=71 invoke-static {v4, v0}, LX/Ajk;->A00(Ljava/lang/Object;I)LX/Ajk;
+  0040..0042 op=0c move-result-object v2
+  0042..0046 op=16 const-wide/16 v0, #0x10
+  0046..004c op=6e invoke-virtual {v3, v2, v0, v1}, Landroid/os/Handler;->postDelayed(Ljava/lang/Runnable;J)Z
+  004c..0050 op=13 const/16 v0, #0x30
+  0050..0056 op=71 invoke-static {v4, v0}, LX/Ajk;->A00(Ljava/lang/Object;I)LX/Ajk;
+  0056..0058 op=0c move-result-object v0
+  0058..005e op=6e invoke-virtual {v3, v0}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
+  005e..0062 op=13 const/16 v0, #0x29
+  0062..0068 op=71 invoke-static {v4, v0}, LX/Ajk;->A00(Ljava/lang/Object;I)LX/Ajk;
+  0068..006a op=0c move-result-object v2
+  006a..006e op=53 iget-wide v0, v4, LX/8we;->A05:J
+  006e..0074 op=6e invoke-virtual {v3, v2, v0, v1}, Landroid/os/Handler;->postDelayed(Ljava/lang/Runnable;J)Z
+  0074..0076 op=0e return-void
+  # exception table: 0 try range(s)
+.end method

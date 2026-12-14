@@ -1,0 +1,161 @@
+{
+  "apk_sha256": "887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e",
+  "include_exception_tables": true,
+  "include_register_flow": true,
+  "include_method_signatures": true,
+  "targets": {
+    "cadenceAjkrun": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/voice_segments/cadence.rs"
+      ],
+      "anchors": [],
+      "method": "run",
+      "class": "LX/Ajk;",
+      "method_shorty": "V"
+    },
+    "cadence8weinit": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/voice_segments/cadence.rs"
+      ],
+      "anchors": [],
+      "method": "<init>",
+      "class": "LX/8we;",
+      "method_shorty": "VLJ"
+    },
+    "cadence8weA00": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/voice_segments/cadence.rs"
+      ],
+      "anchors": [],
+      "method": "A00",
+      "class": "LX/8we;",
+      "method_shorty": "VLZ"
+    },
+    "cadence8weA01": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/voice_segments/cadence.rs"
+      ],
+      "anchors": [],
+      "method": "A01",
+      "class": "LX/8we;",
+      "method_shorty": "V"
+    },
+    "cadenceAeKCFp": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/voice_segments/cadence.rs"
+      ],
+      "anchors": [],
+      "method": "CFp",
+      "class": "LX/AeK;",
+      "method_shorty": "VI"
+    },
+    "cadenceAeJclinit": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/voice_segments/cadence.rs"
+      ],
+      "anchors": [],
+      "method": "<clinit>",
+      "class": "LX/AeJ;",
+      "method_shorty": "V"
+    },
+    "cadenceAeJA00": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/voice_segments/cadence.rs"
+      ],
+      "anchors": [],
+      "method": "A00",
+      "class": "LX/AeJ;",
+      "method_shorty": "JL"
+    },
+    "cadenceAeJinit": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/voice_segments/cadence.rs"
+      ],
+      "anchors": [],
+      "method": "<init>",
+      "class": "LX/AeJ;",
+      "method_shorty": "VLL"
+    },
+    "cadenceAi7run": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/voice_segments/cadence.rs"
+      ],
+      "anchors": [],
+      "method": "run",
+      "class": "LX/Ai7;",
+      "method_shorty": "V"
+    },
+    "cadence8t4A09": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/voice_segments/cadence.rs"
+      ],
+      "anchors": [],
+      "method": "A09",
+      "class": "LX/8t4;",
+      "method_shorty": "JL"
+    },
+    "cadenceAjkA00": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/voice_segments/cadence.rs"
+      ],
+      "anchors": [],
+      "method": "A00",
+      "class": "LX/Ajk;",
+      "method_shorty": "LLI"
+    },
+    "cadenceAi8run": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/voice_segments/cadence.rs"
+      ],
+      "anchors": [],
+      "method": "run",
+      "class": "LX/Ai8;",
+      "method_shorty": "V"
+    },
+    "cadenceAeJA06": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/voice_segments/cadence.rs"
+      ],
+      "anchors": [],
+      "method": "A06",
+      "class": "LX/AeJ;",
+      "method_shorty": "VJ"
+    },
+    "cadenceAeJA04": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/voice_segments/cadence.rs"
+      ],
+      "anchors": [],
+      "method": "A04",
+      "class": "LX/AeJ;",
+      "method_shorty": "VLZ"
+    },
+    "cadence8zAsetRemainingSeconds": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/voice_segments/cadence.rs"
+      ],
+      "anchors": [],
+      "method": "setRemainingSeconds",
+      "class": "LX/8zA;",
+      "method_shorty": "VI"
+    },
+    "cadence8t2A18": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/voice_segments/cadence.rs"
+      ],
+      "anchors": [],
+      "method": "A18",
+      "class": "LX/8t2;",
+      "method_shorty": "LLJ"
+    },
+    "cadenceVoiceStatusComposerFragmentCP7": {
+      "rust_files": [
+        "crates/whatsapp-api/src/model/voice_segments/cadence.rs"
+      ],
+      "anchors": [],
+      "method": "CP7",
+      "class": "Lcom/whatsapp/status/composer/VoiceStatusComposerFragment;",
+      "method_shorty": "V"
+    }
+  }
+}
