@@ -2663,3 +2663,28 @@ Use the orientation command with
 `{"mode":2,"active":false,"transitions":[{"order":{"tiles":[{"key":2,"score":0,"rank":0},{"key":1,"score":4,"rank":4}],"previous":[null],"focus":2}}]}`.
 Primary contains key 2. **Unknown** on hardware. This models list membership
 and ranks, excluding tile styling, A0G processing and final rendering.
+
+## Publishing call tiles
+
+**Confirmed** from [Android 2.26.43.72](apk/2.26.43.72-call-publish/).
+Supply order.publish to finish the 0138 branch described above. Without
+it the earlier intermediate result remains available. At DmR.A0D 0262
+the unsplit list becomes primary and 0426 clears the secondary list.
+Only Dl4 with A09 checks Wave. F0D.A0Y and nonzero A05 suppress it,
+as does zero A08. 1Cp.A03 requires ACTIVE or CONNECTED_LONELY.
+At most two tiles qualify, reduced to one when F0D.A02 holds (no A0G
+and either A0T or A0e). Offsets 030c..036c choose the resource by A08,
+A0S and A0G in that order. 07Z.A17 appends it after the participants.
+Dl4.A1M receives true only when visibility changes.
+
+A0G handles secondary tiles on non-exclusive focus or a six-tile split.
+A0H can flag a local duplicate through Ez9.A0R, copied to Eob.A0Q by
+Ez9.A01. A0G clears flags with no target. With a target it sets the first
+eligible match and preserves existing flags. Its A0L signature compares
+ordered identity and score pairs. Equality skips only the signature write.
+
+Use the orientation command with
+`{"mode":2,"active":false,"transitions":[{"order":{"tiles":[{"key":2,"score":1,"rank":1}],"publish":{"wave":{"button":1,"active_or_lonely":true}}}}]}`.
+Expect primary key 2, wave_changed true and resource 0x7f125585.
+**Unknown** on hardware. Keys are anonymous ordinals. Resource text,
+drawing and other A0D branches remain outside this projection.

@@ -35,6 +35,8 @@ pub struct Input {
     pub marked: std::collections::BTreeSet<u32>,
     /// A1H enables the unfocused split.
     pub split: bool,
+    /// Resolve the publication stage when supplied.
+    pub publish: Option<super::publish::Snapshot>,
 }
 
 /// Intermediate membership at the A0j/A0G boundary.
@@ -46,6 +48,9 @@ pub struct Lists {
     pub remaining: Vec<Tile>,
     /// Whether the later 0262 branch must still determine placement.
     pub deferred: bool,
+    /// Optional publication effects.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub publication: Option<super::publish::Effects>,
 }
 
 impl Input {
@@ -88,15 +93,20 @@ impl Input {
         }
         let mut primary = Vec::new();
         let mut deferred = false;
+        let mut secondary = false;
+        let mut promoted_local = None;
         if let Some(pos) = tiles.iter().position(|t| Some(t.key) == self.focus) {
             primary.push(tiles.remove(pos));
             if self.exclusive {
                 tiles.clear();
             } else {
+                secondary = true;
                 // A0H promotes self and optionally retains a second representation in A0j.
                 if let Some(i) = tiles.iter().position(|t| Some(t.key) == self.local) {
                     let tile = tiles.remove(i);
+
                     if self.duplicate {
+                        promoted_local = Some(tile.key);
                         primary.push(tile.clone());
                     }
                     tiles.insert(0, tile);
@@ -110,14 +120,24 @@ impl Input {
             }
         } else if self.split && tiles.len() > 8 {
             // A0D 021c..025a sends the first six to A0j.
+            secondary = true;
             primary.extend(tiles.drain(..6));
         } else {
             deferred = true;
         }
+        let publication = self.publish.map(|snapshot| {
+            if deferred {
+                primary.append(tiles);
+                deferred = false;
+                return snapshot.unsplit(primary.len());
+            }
+            snapshot.finish(tiles, secondary, promoted_local)
+        });
         Ok(Lists {
             primary,
             remaining: self.tiles,
             deferred,
+            publication,
         })
     }
 }

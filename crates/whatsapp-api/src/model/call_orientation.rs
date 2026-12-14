@@ -14,6 +14,8 @@ pub mod mode;
 pub mod order;
 /// Picture-in-picture layout callbacks.
 pub mod pip;
+/// Call tile publication and wave affordance.
+pub mod publish;
 /// Call grid participant filtering.
 pub mod roster;
 /// Call tile updates after bitmap work.

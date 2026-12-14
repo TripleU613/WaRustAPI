@@ -1,0 +1,18 @@
+# APK-derived structural disassembly: LX/1Cp;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A03(ZL) flags=0x19 registers=3
+  # full signature: LX/1Cp;->A03(Lcom/whatsapp/calling/infra/voipcalling/CallState;)Z
+  0000..0002 op=12 const/4 v1, #0x0
+  0002..0008 op=71 invoke-static {v2, v1}, LX/00l;->A09(Ljava/lang/Object;I)V
+  0008..000c op=62 sget-object v0, Lcom/whatsapp/calling/infra/voipcalling/CallState;->ACTIVE:Lcom/whatsapp/calling/infra/voipcalling/CallState;
+  000c..0010 op=32 if-eq v2, v0, +0x7
+  0010..0014 op=62 sget-object v0, Lcom/whatsapp/calling/infra/voipcalling/CallState;->CONNECTED_LONELY:Lcom/whatsapp/calling/infra/voipcalling/CallState;
+  0014..0018 op=32 if-eq v2, v0, +0x3
+  0018..001a op=0f return v1
+  001a..001c op=12 const/4 v0, #0x1
+  001c..001e op=0f return v0
+  # exception table: 0 try range(s)
+.end method
