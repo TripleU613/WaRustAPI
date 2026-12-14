@@ -64,6 +64,7 @@ fn selection(tag: &str) -> Result<(&str, &str, &str), String> {
 }
 
 pub struct Choice<'a> {
+    pub arrays: bool,
     pub styled_pool: Option<u32>,
     pub channel_intro: bool,
     pub form: Option<&'a str>,
@@ -172,6 +173,7 @@ pub fn run(
         .filter(|_| in_pack)
         .and_then(|(l, r, s)| Translations::for_locale(l, r, s));
     let Choice {
+        arrays,
         styled_pool,
         channel_intro,
         form,
@@ -206,15 +208,15 @@ pub fn run(
         None
     };
     let mut translated = None;
-    let mut intro_pack = None;
-    let intro_locale = parts
-        .filter(|_| channel_intro)
+    let mut list_pack = None;
+    let list_locale = parts
+        .filter(|_| channel_intro || arrays)
         .and_then(|(l, r, s)| Translations::for_locale(l, r, s));
     let mut matched = false;
     let mut rows = Vec::new();
     let mut streams = Vec::new();
     for i in 0..zip.len() {
-        if !in_pack && !audit_streams && intro_locale.is_none() {
+        if !in_pack && !audit_streams && list_locale.is_none() {
             break;
         }
         let file = zip.by_index_raw(i).map_err(|e| e.to_string())?;
@@ -237,8 +239,8 @@ pub fn run(
         } else {
             None
         };
-        if intro_locale.as_ref().is_some_and(|s| s.asset() == name) {
-            intro_pack = pack.clone();
+        if list_locale.as_ref().is_some_and(|s| s.asset() == name) {
+            list_pack = pack.clone();
         }
         if let Some((selection, bytes)) = selected
             .as_ref()
@@ -312,14 +314,31 @@ pub fn run(
             if selected.is_some() && !matched {
                 return Err(format!("missing selected pack for {tag}"));
             }
+            if arrays {
+                if list_locale.is_some() && list_pack.is_none() {
+                    return Err(format!("missing array pack for {tag}"));
+                }
+                let local = list_locale.as_ref().zip(list_pack.as_deref());
+                let inventory = defaults
+                    .array_inventory()
+                    .ok_or("invalid array inventory")?;
+                let selected = (0x7f03_0000..=0x7f03_0038)
+                    .map(|key| {
+                        defaults
+                            .array(key, parts, night, local)
+                            .ok_or_else(|| format!("invalid array {key:#010x}"))
+                    })
+                    .collect::<Result<Vec<_>, _>>()?;
+                output["arrays"] = serde_json::json!({"inventory":inventory,"selected":selected});
+            }
             if channel_intro {
-                if intro_locale.is_some() && intro_pack.is_none() {
+                if list_locale.is_some() && list_pack.is_none() {
                     return Err(format!("missing introduction pack for {tag}"));
                 }
                 let sheet = whatsapp_api::model::channel_status::Intro::resolve(|key| {
-                    intro_locale
+                    list_locale
                         .as_ref()
-                        .zip(intro_pack.as_ref())
+                        .zip(list_pack.as_ref())
                         .and_then(|(s, p)| s.get(p, key))
                         .or_else(|| defaults.configured(parts, night, key, None).map(|c| c.text))
                 })

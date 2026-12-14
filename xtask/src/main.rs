@@ -75,6 +75,9 @@ enum Cmd {
         /// Verify complete packs and include direct plain or default plural text.
         #[arg(long)]
         decode_text: bool,
+        /// Include compiled array inventory and selected localized lists.
+        #[arg(long, requires = "locale")]
+        arrays: bool,
         /// Inspect a global string pool index with its inline spans.
         #[arg(long, requires = "decode_text")]
         styled_pool: Option<u32>,
@@ -462,6 +465,7 @@ fn main() -> ExitCode {
             audit_streams,
             decode_text,
             locale,
+            arrays,
             styled_pool,
             night,
             channel_intro,
@@ -477,6 +481,7 @@ fn main() -> ExitCode {
             locale.as_deref(),
             night,
             translation_index::Choice {
+                arrays,
                 styled_pool,
                 channel_intro,
                 form: category.as_deref(),

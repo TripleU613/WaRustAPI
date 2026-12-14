@@ -46,6 +46,7 @@ fn qualifier(ty: &[u8]) -> Option<String> {
 
 /// Borrowed compiled configurations for the app package's plain and plural resources.
 pub struct Defaults<'a> {
+    arrays: BTreeMap<String, &'a [u8]>,
     configs: BTreeMap<String, [Option<&'a [u8]>; 2]>,
     pool: &'a [u8],
     plain: &'a [u8],
@@ -100,18 +101,25 @@ impl<'a> Defaults<'a> {
             return None;
         }
         let mut types = package.get(288..)?;
+        let mut arrays = BTreeMap::new();
         let mut configs = BTreeMap::new();
         let mut plain = None;
         let mut plural = None;
         while !types.is_empty() {
             let (kind, header, ty) = chunk(&mut types)?;
             // ResTable_type: 20 fixed bytes then 64-byte ResTable_config.
-            if kind != 513 || header != 84 || ty[9] != 0 || !matches!(ty[8], 0x10 | 0x12) {
+            if kind != 513 || header != 84 || ty[9] != 0 || !matches!(ty[8], 3 | 0x10 | 0x12) {
                 continue;
             }
             let Some(tag) = qualifier(ty) else {
                 continue;
             };
+            if ty[8] == 3 {
+                if arrays.insert(tag, ty).is_some() {
+                    return None;
+                }
+                continue;
+            }
             if !tag.is_empty() {
                 let index = usize::from(ty[8] == 0x10);
                 if configs.entry(tag).or_insert([None; 2])[index]
@@ -129,6 +137,7 @@ impl<'a> Defaults<'a> {
             }
         }
         Some(Self {
+            arrays,
             configs,
             pool,
             plain: plain?,
@@ -225,24 +234,7 @@ impl<'a> Defaults<'a> {
         id: u32,
         category: Option<Quantity>,
     ) -> Option<Compiled> {
-        let (lang, region, script) = locale;
-        let mut tags = super::super::language::parents(lang, region, script);
-        if !tags.is_empty() {
-            let base = match lang {
-                "he" => "iw",
-                "id" => "in",
-                "fil" => "tl",
-                other => other,
-            };
-            if !tags.iter().any(|t| t == base) {
-                tags.insert(0, base.to_owned());
-            }
-        }
-        for tag in tags
-            .into_iter()
-            .rev()
-            .chain(night.then(|| "night".to_owned()))
-        {
+        for tag in candidates(locale, night) {
             if let Some(text) = self.direct(&tag, id, category) {
                 return Some(Compiled {
                     qualifier: tag,
@@ -253,6 +245,110 @@ impl<'a> Defaults<'a> {
         Some(Compiled {
             qualifier: "default".into(),
             text: self.resolve(None, id, category)?,
+        })
+    }
+
+    /// Resolve a type-3 array, retaining references and their optional text.
+    /// Use the matching decompressed locale pack if available.
+    pub fn array(
+        &self,
+        id: u32,
+        locale: (&str, &str, &str),
+        night: bool,
+        local: Option<(&Translations, &[u8])>,
+    ) -> Option<ResourceArray> {
+        for tag in candidates(locale, night).chain(std::iter::once(String::new())) {
+            let Some(table) = self.arrays.get(&tag) else {
+                continue;
+            };
+            let Some(record) = entry(table, id) else {
+                continue;
+            };
+            return self.array_record(id, tag, record, |key| {
+                local
+                    .and_then(|(s, p)| s.get(p, key))
+                    .or_else(|| self.configured(locale, night, key, None).map(|c| c.text))
+            });
+        }
+        None
+    }
+
+    /// Enumerate the reference build's 57 array slots across all configurations.
+    /// References remain unresolved to allow independent table inspection.
+    pub fn array_inventory(&self) -> Option<Vec<ResourceArray>> {
+        let mut result = Vec::new();
+        if self.arrays.len() > 128 {
+            return None;
+        }
+        let mut remaining = 1024usize;
+        for (tag, table) in &self.arrays {
+            if integer(&mut table.get(12..)?)? != 57 {
+                return None;
+            }
+            for id in 0x7f03_0000..=0x7f03_0038 {
+                if let Some(record) = entry(table, id) {
+                    let array = self.array_record(id, tag.clone(), record, |_| None)?;
+                    remaining = remaining.checked_sub(array.items.len())?;
+                    result.push(array);
+                }
+            }
+        }
+        Some(result)
+    }
+
+    fn array_record(
+        &self,
+        id: u32,
+        tag: String,
+        mut record: &[u8],
+        mut resolve: impl FnMut(u32) -> Option<String>,
+    ) -> Option<ResourceArray> {
+        // Android 2.26.43.72 resources.arsc type 3: parentless
+        // ResTable_map_entry followed by one-based internal array keys.
+        if id >> 16 != 0x7f03 || word(&mut record)? != 16 || word(&mut record)? & 1 == 0 {
+            return None;
+        }
+        integer(&mut record)?;
+        if integer(&mut record)? != 0 {
+            return None;
+        }
+        let count = integer(&mut record)?;
+        if count > 128 {
+            return None;
+        }
+        let mut items = Vec::with_capacity(count);
+        for i in 0..count {
+            if integer(&mut record)? != 0x01000001 + i {
+                return None;
+            }
+            let item = match value(&mut record)? {
+                (3, index) => ArrayItem {
+                    reference: None,
+                    text: Some(string(self.pool, index)?),
+                },
+                (1, key) => ArrayItem {
+                    reference: Some(key),
+                    text: if key >> 16 == 0x7f12 {
+                        resolve(key)
+                    } else {
+                        None
+                    },
+                },
+                _ => return None,
+            };
+            if item.text.as_ref().is_some_and(|s| s.len() > 1024) {
+                return None;
+            }
+            items.push(item);
+        }
+        Some(ResourceArray {
+            id,
+            qualifier: if tag.is_empty() {
+                "default".into()
+            } else {
+                tag
+            },
+            items,
         })
     }
 
@@ -275,6 +371,45 @@ impl<'a> Defaults<'a> {
                 None => self.get(id),
             })
     }
+}
+
+/// A compiled array in source order, including empty arrays.
+#[derive(Debug, PartialEq, Eq, serde::Serialize)]
+pub struct ResourceArray {
+    /// Android array resource ID.
+    pub id: u32,
+    /// Selected configuration or default.
+    pub qualifier: String,
+    /// Literal strings and references.
+    pub items: Vec<ArrayItem>,
+}
+
+/// One compiled array value.
+#[derive(Debug, PartialEq, Eq, serde::Serialize)]
+pub struct ArrayItem {
+    /// Original resource ID, absent for literal strings.
+    pub reference: Option<u32>,
+    /// Literal or resolved string. Other references stay opaque.
+    pub text: Option<String>,
+}
+
+fn candidates(locale: (&str, &str, &str), night: bool) -> impl Iterator<Item = String> {
+    let (lang, region, script) = locale;
+    let mut tags = super::super::language::parents(lang, region, script);
+    if !tags.is_empty() {
+        let base = match lang {
+            "he" => "iw",
+            "id" => "in",
+            "fil" => "tl",
+            other => other,
+        };
+        if !tags.iter().any(|t| t == base) {
+            tags.insert(0, base.to_owned());
+        }
+    }
+    tags.into_iter()
+        .rev()
+        .chain(night.then(|| "night".to_owned()))
 }
 
 fn entry(ty: &[u8], id: u32) -> Option<&[u8]> {
@@ -534,11 +669,34 @@ mod tests {
         local.extend(0u32.to_le_bytes());
         local.extend([8, 0, 0, 0, 0, 0, 0, 0, 8, 0, 0, 3, 1, 0, 0, 0]);
         let mut d = Defaults {
+            arrays: BTreeMap::new(),
             configs: BTreeMap::new(),
             pool: &pool,
             plain: &plain,
             plural: &plural,
         };
+        let mut array = ty(1);
+        array.extend(0u32.to_le_bytes());
+        array.extend([16, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 0, 0, 0]);
+        for (i, (kind, v)) in [(3, 1u32), (1, 0x7f120000), (1, 0x7f060001)]
+            .into_iter()
+            .enumerate()
+        {
+            array.extend((0x01000001 + i as u32).to_le_bytes());
+            array.extend([8, 0, 0, kind]);
+            array.extend(v.to_le_bytes());
+        }
+        let mut broken = array.clone();
+        broken[104] = 0;
+        d.arrays.insert(String::new(), &array);
+        d.arrays.insert("night".into(), &broken);
+        let result = d.array(0x7f030000, ("en", "US", ""), false, None).unwrap();
+        assert_eq!(result.items[0].text.as_deref(), Some("b"));
+        assert_eq!(result.items[1].text.as_deref(), Some("a"));
+        assert_eq!(result.items[2].reference, Some(0x7f060001));
+        assert!(result.items[2].text.is_none());
+        assert!(d.array(0x7f030000, ("en", "US", ""), true, None).is_none());
+        assert!(d.array(0x7f120000, ("en", "US", ""), false, None).is_none());
         assert_eq!(d.styled(0x7f120000).unwrap().text, "a");
         assert!(d.styled(0x7f120002).is_none());
         for tag in ["night", "fr", "fr-CA", "zh-CN", "zh-TW", "iw"] {

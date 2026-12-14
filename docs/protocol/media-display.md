@@ -1374,3 +1374,34 @@ ChannelStatusIntroBottomSheet.A2A uses Fragment.A1N and Resources.getString
 for the second description. Its plain presentation remains unchanged.
 Offsets stay attached to the original string and never transfer to selected
 translations or formatted output.
+
+## Compiled resource arrays
+
+**Confirmed, Android 2.26.43.72.** In resources.arsc, package 0x7f
+type 3 has 57 default slots and 57 additional configuration tables.
+The 84-byte type headers point to dense offsets. Each populated slot
+has a 16-byte complex entry with zero parent. Its map keys start at
+0x01000001 and increment by one. This differs from plural category keys.
+There are 172 populated arrays with 679 items across the tables.
+
+| Value encoding | Count | Interpretation |
+|---|---:|---|
+| 3 | 376 | Literal strings in the global pool |
+| 1, 0x7f12 | 77 | String references |
+| 1, 0x7f06 | 224 | Preserved resource IDs |
+| 1, 0x7f07 | 2 | Preserved resource IDs |
+
+**Observed offline.** Run
+`cargo run --locked -p xtask -- apk-translation-index <apk> --decode-text --locale es-ES --night --arrays`.
+An independent binary walk matched every inventory item, including the empty
+0x7f030015. Selection checks covered all 57 slots for en-US, es-ES and ko
+with night enabled. Slots 39–41 (decimal) select night. Slots 36 and 37
+select es-ES and ko for those locales. String references were checked for
+resolution. Other references remain numeric. The inventory retains every
+reference without expansion. Local bounds are 128 configurations, 1,024
+inventory items, 128 items per array and 1,024 UTF-8 bytes per text item.
+
+**Inferred.** The selector reuses the compiled string qualifier order and
+tries the selected pack before compiled text for string references.
+**Unknown.** Android runtime overrides and per-screen consumers have not
+been verified on a device.
