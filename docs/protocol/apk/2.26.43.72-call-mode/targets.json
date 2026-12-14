@@ -1,0 +1,80 @@
+{
+  "modeA06": {
+    "class": "LX/00c;",
+    "file": "modeA06.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A06",
+    "method_shorty": "Z",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/mode.rs"
+    ]
+  },
+  "modeA0Y": {
+    "class": "Lcom/whatsapp/calling/ui/VoipActivityV2;",
+    "file": "modeA0Y.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0Y",
+    "method_shorty": "I",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/mode.rs"
+    ]
+  },
+  "modeA1B": {
+    "class": "Lcom/whatsapp/calling/ui/VoipActivityV2;",
+    "file": "modeA1B.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A1B",
+    "method_shorty": "VI",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/mode.rs"
+    ]
+  },
+  "modeA1t": {
+    "class": "Lcom/whatsapp/calling/ui/VoipActivityV2;",
+    "file": "modeA1t.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A1t",
+    "method_shorty": "VL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/mode.rs"
+    ]
+  },
+  "modeA1u": {
+    "class": "Lcom/whatsapp/calling/ui/VoipActivityV2;",
+    "file": "modeA1u.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A1u",
+    "method_shorty": "VL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/mode.rs"
+    ]
+  },
+  "modeonPictureInPictureModeChanged": {
+    "class": "Lcom/whatsapp/calling/ui/VoipActivityV2;",
+    "file": "modeonPictureInPictureModeChanged.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "onPictureInPictureModeChanged",
+    "method_shorty": "VZL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/mode.rs"
+    ]
+  }
+}

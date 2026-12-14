@@ -1,0 +1,42 @@
+{
+  "inventory.json": {
+    "bytes": 2741,
+    "sha256": "362fcbfe5a062331bf8c4ee4c0eb6b616ee57b7a34d020c1a8b631aa9740a13a"
+  },
+  "manifest.json": {
+    "bytes": 1000,
+    "sha256": "af9eafff8b7060c2d4513d4adb98ec0d35c98c8b86dcf2b4ab47a31ae8fd25ef"
+  },
+  "modeA06.txt": {
+    "bytes": 657,
+    "sha256": "9a8dbcb914368e6e8ddfe47d0e1365b9befa7b7bca9258d39847256c4e77e97a"
+  },
+  "modeA0Y.txt": {
+    "bytes": 1588,
+    "sha256": "d13a215f386eb7bdfbd69cf2d68df72dae179583ab96576ac3ded87d1d693eba"
+  },
+  "modeA1B.txt": {
+    "bytes": 10465,
+    "sha256": "216b208d326d5e1a9c7c90e4d2a9feeb30d55b03c7fc8c4577ef23881be0d9cb"
+  },
+  "modeA1t.txt": {
+    "bytes": 5463,
+    "sha256": "0d9ccf4930d32b9448d91fadd5ddf14ec3b562f920858293dcf40d2281e34fb9"
+  },
+  "modeA1u.txt": {
+    "bytes": 2371,
+    "sha256": "84faa0f255ae70c13818ccd17499b07471dcd2c4e6347b645a7e687e1d1703de"
+  },
+  "modeonPictureInPictureModeChanged.txt": {
+    "bytes": 7554,
+    "sha256": "9a15d9edf94e72664521d193a48f8ef47aaf3b03d68e82ab5226939eb561a26d"
+  },
+  "targets.json": {
+    "bytes": 2315,
+    "sha256": "ce06e238932414c81b1cff946537f6fc618f159eba33149f7120ca9a15ac0b84"
+  },
+  "tokens.json": {
+    "bytes": 23020,
+    "sha256": "eb23b56ce46354e68e6c09f38d69e568e8c3a7c012bc02450e15454531cb002a"
+  }
+}

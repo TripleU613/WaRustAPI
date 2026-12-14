@@ -1,0 +1,37 @@
+# APK-derived structural disassembly: Lcom/whatsapp/calling/ui/VoipActivityV2;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A1u(VL) flags=0x9 registers=4
+  # full signature: Lcom/whatsapp/calling/ui/VoipActivityV2;->A1u(Lcom/whatsapp/calling/ui/VoipActivityV2;)V
+  0000..0006 op=71 invoke-static {v3}, Lcom/whatsapp/calling/ui/VoipActivityV2;->A0Z(Lcom/whatsapp/calling/ui/VoipActivityV2;)Lcom/whatsapp/calling/infra/voipcalling/CallInfo;
+  0006..0008 op=0c move-result-object v2
+  0008..000c op=38 if-eqz v2, +0x27
+  000c..0010 op=54 iget-object v1, v2, Lcom/whatsapp/calling/infra/voipcalling/CallInfo;->callState:Lcom/whatsapp/calling/infra/voipcalling/CallState;
+  0010..0014 op=62 sget-object v0, Lcom/whatsapp/calling/infra/voipcalling/CallState;->NONE:Lcom/whatsapp/calling/infra/voipcalling/CallState;
+  0014..0018 op=32 if-eq v1, v0, +0x21
+  0018..001c op=55 iget-boolean v0, v2, Lcom/whatsapp/calling/infra/voipcalling/CallInfo;->isAudioOnlyLightweight:Z
+  001c..0020 op=39 if-nez v0, +0x1d
+  0020..0024 op=55 iget-boolean v0, v3, Lcom/whatsapp/calling/ui/VoipActivityV2;->A0w:Z
+  0024..0028 op=39 if-nez v0, +0x1a
+  0028..002c op=54 iget-object v0, v3, LX/0Ir;->A0G:LX/0KC;
+  002c..0032 op=6e invoke-virtual {v0}, LX/0KC;->A0M()Z
+  0032..0034 op=0a move-result v0
+  0034..0038 op=39 if-nez v0, +0x19
+  0038..003c op=62 sget-object v1, LX/02X;->A0C:Ljava/lang/Integer;
+  003c..0040 op=54 iget-object v0, v3, Lcom/whatsapp/calling/ui/VoipActivityV2;->A2l:LX/00x;
+  0040..0046 op=72 invoke-interface {v0}, LX/00x;->get()Ljava/lang/Object;
+  0046..0048 op=0c move-result-object v0
+  0048..004c op=1f check-cast v0, LX/Eyl;
+  004c..0050 op=5b iput-object v1, v0, LX/Eyl;->A01:Ljava/lang/Integer;
+  0050..0056 op=71 invoke-static {v0}, LX/Eyl;->A01(LX/Eyl;)V
+  0056..0058 op=0e return-void
+  0058..005c op=55 iget-boolean v0, v3, Lcom/whatsapp/calling/ui/VoipActivityV2;->A0t:Z
+  005c..0060 op=38 if-eqz v0, +0x5
+  0060..0064 op=62 sget-object v1, LX/02X;->A01:Ljava/lang/Integer;
+  0064..0066 op=28 goto -0x14
+  0066..006a op=62 sget-object v1, LX/02X;->A00:Ljava/lang/Integer;
+  006a..006c op=28 goto -0x17
+  # exception table: 0 try range(s)
+.end method

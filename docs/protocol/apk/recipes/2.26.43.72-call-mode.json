@@ -1,0 +1,56 @@
+{
+  "apk_sha256": "887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e",
+  "include_exception_tables": true,
+  "include_register_flow": true,
+  "include_method_signatures": true,
+  "targets": {
+    "modeonPictureInPictureModeChanged": {
+      "class": "Lcom/whatsapp/calling/ui/VoipActivityV2;",
+      "method": "onPictureInPictureModeChanged",
+      "method_shorty": "VZL",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_orientation/mode.rs"
+      ]
+    },
+    "modeA0Y": {
+      "class": "Lcom/whatsapp/calling/ui/VoipActivityV2;",
+      "method": "A0Y",
+      "method_shorty": "I",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_orientation/mode.rs"
+      ]
+    },
+    "modeA1B": {
+      "class": "Lcom/whatsapp/calling/ui/VoipActivityV2;",
+      "method": "A1B",
+      "method_shorty": "VI",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_orientation/mode.rs"
+      ]
+    },
+    "modeA1u": {
+      "class": "Lcom/whatsapp/calling/ui/VoipActivityV2;",
+      "method": "A1u",
+      "method_shorty": "VL",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_orientation/mode.rs"
+      ]
+    },
+    "modeA1t": {
+      "class": "Lcom/whatsapp/calling/ui/VoipActivityV2;",
+      "method": "A1t",
+      "method_shorty": "VL",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_orientation/mode.rs"
+      ]
+    },
+    "modeA06": {
+      "class": "LX/00c;",
+      "method": "A06",
+      "method_shorty": "Z",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_orientation/mode.rs"
+      ]
+    }
+  }
+}

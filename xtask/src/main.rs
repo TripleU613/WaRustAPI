@@ -511,6 +511,15 @@ fn call_orientation(path: &std::path::Path) -> Result<(), String> {
         return Err("orientation samples exceed 1 MiB".into());
     }
     if bytes.iter().find(|c| !c.is_ascii_whitespace()) == Some(&b'{') {
+        if let Ok(trace) =
+            serde_json::from_slice::<whatsapp_api::model::call_orientation::mode::Trace>(&bytes)
+        {
+            println!(
+                "{}",
+                serde_json::to_string(&trace.project()?).map_err(|e| e.to_string())?
+            );
+            return Ok(());
+        }
         if let Ok(input) =
             serde_json::from_slice::<whatsapp_api::model::call_orientation::aspect::Input>(&bytes)
         {

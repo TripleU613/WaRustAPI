@@ -2533,3 +2533,25 @@ Run the orientation command above with
 to get ratio [3,4] and a builder update without submission.
 **Unknown** on hardware. Application assumes delivery of the published
 ratio to A1I. No observer timing or window rendering is simulated.
+
+## Picture-in-picture transitions
+
+**Confirmed** from [Android 2.26.43.72](apk/2.26.43.72-call-mode/).
+VoipActivityV2.onPictureInPictureModeChanged calls 0Ui.A05 on SDK 30+
+(00c.A06) before asserting the builder exists. Entry sets A0t and clears
+A10, exit reverses both. A0C receives service operation 7 or 29 if present.
+A1B sets A00 to 1 on entry and 2 on exit. The earlier successful
+[A2K request](#leaving-the-call-screen) calls A1B(0) without setting A0t.
+A1I uses that flag when a ratio arrives, so trace state overrides nested
+Leave.mode and Input.active. Other inputs are supplied per event.
+
+After A1u, video with self requesting rotated video uses A0Y (cached
+rotation, display zero's rotation, then zero). Exit or rotation zero calls
+DDg.A03. Nonzero rotation on entry calls A05 only if A01 is false.
+A fresh video lookup controls A1t independently before processPipModeChange.
+Try the orientation command with
+`{"mode":0,"active":false,"transitions":[{"change":{"entering":true,"sdk":30,"builder":true,"service":true,"rotated_video":true,"display":1,"running":false,"final_video":false}}]}`
+for mode 1, A05 and no relayout.
+**Unknown** on device. This projects selected effects and stops on builder
+assertion without returning partial results. It omits control animations,
+service execution, A1u side effects and A1t layout internals.
