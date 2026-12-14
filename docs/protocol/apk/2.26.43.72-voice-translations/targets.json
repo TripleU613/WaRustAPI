@@ -1,0 +1,171 @@
+{
+  "translation0GLA00": {
+    "class": "LX/0GL;",
+    "file": "translation0GLA00.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A00",
+    "method_shorty": "LLLLLZ",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/voice_segments/duration/translations.rs"
+    ]
+  },
+  "translation0GLA01": {
+    "class": "LX/0GL;",
+    "file": "translation0GLA01.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A01",
+    "method_shorty": "LLZ",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/voice_segments/duration/translations.rs"
+    ]
+  },
+  "translation0GLA02": {
+    "class": "LX/0GL;",
+    "file": "translation0GLA02.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A02",
+    "method_shorty": "LI",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/voice_segments/duration/translations.rs"
+    ]
+  },
+  "translation0GLinit": {
+    "class": "LX/0GL;",
+    "file": "translation0GLinit.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "<init>",
+    "method_shorty": "VLLLL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/voice_segments/duration/translations.rs"
+    ]
+  },
+  "translation0P8A05": {
+    "class": "LX/0P8;",
+    "file": "translation0P8A05.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A05",
+    "method_shorty": "LL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/voice_segments/duration/translations.rs"
+    ]
+  },
+  "translation0P8A09": {
+    "class": "LX/0P8;",
+    "file": "translation0P8A09.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A09",
+    "method_shorty": "ZL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/voice_segments/duration/translations.rs"
+    ]
+  },
+  "translation0PTclinit": {
+    "class": "LX/0PT;",
+    "file": "translation0PTclinit.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "<clinit>",
+    "method_shorty": "V",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/voice_segments/duration/translations.rs"
+    ]
+  },
+  "translation0PUA00": {
+    "class": "LX/0PU;",
+    "file": "translation0PUA00.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A00",
+    "method_shorty": "IL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/voice_segments/duration/translations.rs"
+    ]
+  },
+  "translation0PUA01": {
+    "class": "LX/0PU;",
+    "file": "translation0PUA01.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A01",
+    "method_shorty": "LL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/voice_segments/duration/translations.rs"
+    ]
+  },
+  "translation0PUA03": {
+    "class": "LX/0PU;",
+    "file": "translation0PUA03.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A03",
+    "method_shorty": "VLL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/voice_segments/duration/translations.rs"
+    ]
+  },
+  "translation0PqA00": {
+    "class": "LX/0Pq;",
+    "file": "translation0PqA00.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A00",
+    "method_shorty": "LI",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/voice_segments/duration/translations.rs"
+    ]
+  },
+  "translation0Prinit": {
+    "class": "LX/0Pr;",
+    "file": "translation0Prinit.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "<init>",
+    "method_shorty": "VLL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/voice_segments/duration/translations.rs"
+    ]
+  },
+  "translation0Ptclinit": {
+    "class": "LX/0Pt;",
+    "file": "translation0Ptclinit.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "<clinit>",
+    "method_shorty": "V",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/voice_segments/duration/translations.rs"
+    ]
+  }
+}

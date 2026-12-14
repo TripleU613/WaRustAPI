@@ -1,0 +1,111 @@
+# APK-derived structural disassembly: LX/0P8;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A05(LL) flags=0x9 registers=6
+  # full signature: LX/0P8;->A05(Ljava/util/Locale;)Ljava/lang/String;
+  0000..0006 op=6e invoke-virtual {v5}, Ljava/util/Locale;->getLanguage()Ljava/lang/String;
+  0006..0008 op=0c move-result-object v1
+  0008..000e op=6e invoke-virtual {v1}, Ljava/lang/String;->hashCode()I
+  000e..0010 op=0a move-result v0
+  0010..0012 op=12 const/4 v4, #0xff (-1)
+  0012..0018 op=2c sparse-switch v0, payload@0x168, cases=[3129:@0x46, 3325:@0x5a, 3355:@0x6e, 3569:@0x82, 3672:@0x96, 3679:@0xac, 3749:@0xc2, 3886:@0xd8, 101385:@0xee], default@0x18
+  0018..001c op=1a const-string v3, "Latn"
+  001c..001e op=12 const/4 v2, #0x0
+  001e..0024 op=2b packed-switch v4, payload@0x1b4, cases=[0:@0x30, 1:@0x104, 2:@0x10a, 3:@0x26, 4:@0x110, 5:@0x2c, 6:@0x30, 7:@0x11e, 8:@0x116], default@0x24
+  0024..0026 op=11 return-object v1
+  0026..002a op=1a const-string v3, "Guru"
+  002a..002c op=28 goto +0x3
+  002c..0030 op=1a const-string v3, "Cyrl"
+  0030..0036 op=71 invoke-static {v5}, LX/0P8;->A02(Ljava/util/Locale;)Ljava/lang/String;
+  0036..0038 op=0c move-result-object v0
+  0038..003e op=6e invoke-virtual {v3, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+  003e..0040 op=0a move-result v0
+  0040..0044 op=39 if-nez v0, -0xe
+  0044..0046 op=11 return-object v2
+  0046..004a op=1a const-string v0, "az"
+  004a..0050 op=6e invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+  0050..0052 op=0a move-result v0
+  0052..0056 op=38 if-eqz v0, -0x1d
+  0056..0058 op=12 const/4 v4, #0x0
+  0058..005a op=28 goto -0x20
+  005a..005e op=1a const-string v0, "he"
+  005e..0064 op=6e invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+  0064..0066 op=0a move-result v0
+  0066..006a op=38 if-eqz v0, -0x27
+  006a..006c op=12 const/4 v4, #0x1
+  006c..006e op=28 goto -0x2a
+  006e..0072 op=1a const-string v0, "id"
+  0072..0078 op=6e invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+  0078..007a op=0a move-result v0
+  007a..007e op=38 if-eqz v0, -0x31
+  007e..0080 op=12 const/4 v4, #0x2
+  0080..0082 op=28 goto -0x34
+  0082..0086 op=1a const-string v0, "pa"
+  0086..008c op=6e invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+  008c..008e op=0a move-result v0
+  008e..0092 op=38 if-eqz v0, -0x3b
+  0092..0094 op=12 const/4 v4, #0x3
+  0094..0096 op=28 goto -0x3e
+  0096..009c op=1b const-string/jumbo v0, "sk"
+  009c..00a2 op=6e invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+  00a2..00a4 op=0a move-result v0
+  00a4..00a8 op=38 if-eqz v0, -0x46
+  00a8..00aa op=12 const/4 v4, #0x4
+  00aa..00ac op=28 goto -0x49
+  00ac..00b2 op=1b const-string/jumbo v0, "sr"
+  00b2..00b8 op=6e invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+  00b8..00ba op=0a move-result v0
+  00ba..00be op=38 if-eqz v0, -0x51
+  00be..00c0 op=12 const/4 v4, #0x5
+  00c0..00c2 op=28 goto -0x54
+  00c2..00c8 op=1b const-string/jumbo v0, "uz"
+  00c8..00ce op=6e invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+  00ce..00d0 op=0a move-result v0
+  00d0..00d4 op=38 if-eqz v0, -0x5c
+  00d4..00d6 op=12 const/4 v4, #0x6
+  00d6..00d8 op=28 goto -0x5f
+  00d8..00de op=1b const-string/jumbo v0, "zh"
+  00de..00e4 op=6e invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+  00e4..00e6 op=0a move-result v0
+  00e6..00ea op=38 if-eqz v0, -0x67
+  00ea..00ec op=12 const/4 v4, #0x7
+  00ec..00ee op=28 goto -0x6a
+  00ee..00f2 op=1a const-string v0, "fil"
+  00f2..00f8 op=6e invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+  00f8..00fa op=0a move-result v0
+  00fa..00fe op=38 if-eqz v0, -0x71
+  00fe..0102 op=13 const/16 v4, #0x8
+  0102..0104 op=28 goto -0x75
+  0104..0108 op=1a const-string v0, "iw"
+  0108..010a op=11 return-object v0
+  010a..010e op=1a const-string v0, "in"
+  010e..0110 op=11 return-object v0
+  0110..0114 op=1a const-string v0, "cs"
+  0114..0116 op=11 return-object v0
+  0116..011c op=1b const-string/jumbo v0, "tl"
+  011c..011e op=11 return-object v0
+  011e..0122 op=1a const-string v1, "HK"
+  0122..0128 op=6e invoke-virtual {v5}, Ljava/util/Locale;->getCountry()Ljava/lang/String;
+  0128..012a op=0c move-result-object v0
+  012a..0130 op=6e invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+  0130..0132 op=0a move-result v0
+  0132..0136 op=38 if-eqz v0, +0x6
+  0136..013c op=1b const-string/jumbo v0, "zh-rHK"
+  013c..013e op=11 return-object v0
+  013e..0142 op=1a const-string v1, "Hans"
+  0142..0148 op=71 invoke-static {v5}, LX/0P8;->A02(Ljava/util/Locale;)Ljava/lang/String;
+  0148..014a op=0c move-result-object v0
+  014a..0150 op=6e invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+  0150..0152 op=0a move-result v0
+  0152..0156 op=38 if-eqz v0, +0x6
+  0156..015c op=1b const-string/jumbo v0, "zh-rCN"
+  015c..015e op=11 return-object v0
+  015e..0164 op=1b const-string/jumbo v0, "zh-rTW"
+  0164..0166 op=11 return-object v0
+  0166..0168 op=00 nop
+  0168..01b4 op=00 sparse-switch-payload size=9
+  01b4..01e0 op=00 packed-switch-payload size=9
+  # exception table: 0 try range(s)
+.end method

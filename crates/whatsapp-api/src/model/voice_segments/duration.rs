@@ -2,6 +2,7 @@
 
 mod language;
 pub mod plural;
+pub mod translations;
 use super::{cadence::Event, status_seek::Effect};
 
 /// Quantity variant indexes in 0Pq.A01.
@@ -80,19 +81,11 @@ impl<'a> Durations<'a> {
     }
 
     fn read(pack: &'a [u8], tags: &[&str], locale: Locale<'a>, automatic: bool) -> Option<Self> {
-        let mut header = pack;
-        let count = word(&mut header)?;
-        let index = integer(&mut header)?;
-        if take::<1>(&mut header)? != [0] {
+        let directory = Directory::parse(pack)?;
+        if directory.encoding != 0 {
             return None;
         }
-        let strings = integer(&mut header)?;
-        let rows = pack.get(index..strings)?;
-        let pool = pack.get(strings..)?;
-        let table = pack.get(11..index)?;
-        if table.len() != count * 11 {
-            return None;
-        }
+        let pool = directory.pool;
         let mut result = Self {
             locale,
             patterns: [""; 2],
@@ -106,19 +99,13 @@ impl<'a> Durations<'a> {
             if tag.is_empty() {
                 return None;
             }
-            let Some(entry) = table
-                .as_chunks::<11>()
-                .0
-                .iter()
-                .find(|e| e[..7].split(|c| *c == 0).next() == Some(tag.as_bytes()))
-            else {
+            let Some(offset) = directory.offset(tag) else {
                 if automatic {
                     continue;
                 }
                 return None;
             };
-            let offset = integer(&mut &entry[7..])?;
-            let mut row = rows.get(offset..)?;
+            let mut row = directory.rows.get(offset..)?;
             let plain = word(&mut row)?;
             let plural = word(&mut row)?;
             loaded |= plain > 0;
@@ -256,6 +243,41 @@ impl<'a> Durations<'a> {
             s
         };
         Some(self.locale.description.replace("%1$s", &text))
+    }
+}
+
+// 0Pr.<init> shares the directory layout between CLDR and app text.
+struct Directory<'a> {
+    table: &'a [[u8; 11]],
+    rows: &'a [u8],
+    pool: &'a [u8],
+    encoding: u8,
+}
+impl<'a> Directory<'a> {
+    fn parse(pack: &'a [u8]) -> Option<Self> {
+        let mut header = pack;
+        let count = word(&mut header)?;
+        let index = integer(&mut header)?;
+        let [encoding] = take(&mut header)?;
+        let strings = integer(&mut header)?;
+        let (table, tail) = pack.get(11..index)?.as_chunks::<11>();
+        if !tail.is_empty() || table.len() != count {
+            return None;
+        }
+        Some(Self {
+            table,
+            rows: pack.get(index..strings)?,
+            pool: pack.get(strings..)?,
+            encoding,
+        })
+    }
+
+    fn offset(&self, tag: &str) -> Option<usize> {
+        let entry = self
+            .table
+            .iter()
+            .find(|e| e[..7].split(|c| *c == 0).next() == Some(tag.as_bytes()))?;
+        integer(&mut &entry[7..])
     }
 }
 

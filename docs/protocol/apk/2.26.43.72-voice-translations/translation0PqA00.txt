@@ -1,0 +1,56 @@
+# APK-derived structural disassembly: LX/0Pq;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A00(LI) flags=0x1 registers=10
+  # full signature: LX/0Pq;->A00(I)Ljava/lang/String;
+  0000..0004 op=54 iget-object v7, v8, LX/0Pq;->A02:Ljava/util/concurrent/ConcurrentHashMap;
+  0004..000a op=71 invoke-static {v9}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+  000a..000c op=0c move-result-object v6
+  000c..0012 op=6e invoke-virtual {v7, v6}, Ljava/util/AbstractMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
+  0012..0014 op=0c move-result-object v2
+  0014..0018 op=1f check-cast v2, Ljava/lang/String;
+  0018..001c op=39 if-nez v2, +0x43
+  001c..0020 op=54 iget-object v5, v8, LX/0Pq;->A00:LX/0Pr;
+  0020..0024 op=38 if-eqz v5, +0x3e
+  0024..0026 op=1d monitor-enter
+  0026..002a op=54 iget-object v0, v5, LX/0Pr;->A02:Landroid/util/SparseIntArray;
+  002a..0030 op=6e invoke-virtual {v0, v9}, Landroid/util/SparseIntArray;->get(I)I
+  0030..0032 op=0a move-result v0
+  0032..0036 op=39 if-nez v0, +0x5
+  0036..0038 op=1e monitor-exit
+  0038..003a op=12 const/4 v2, #0x0
+  003a..003c op=28 goto +0x28
+  003c..0040 op=54 iget-object v4, v5, LX/0Pr;->A03:Ljava/nio/MappedByteBuffer;
+  0040..0046 op=6e invoke-virtual {v4, v0}, Ljava/nio/Buffer;->position(I)Ljava/nio/Buffer;
+  0046..004c op=6e invoke-virtual {v4}, Ljava/nio/Buffer;->position()I
+  004c..004e op=0a move-result v0
+  004e..0054 op=71 invoke-static {v5, v0}, LX/0Pr;->A01(LX/0Pr;I)I
+  0054..0056 op=0a move-result v3
+  0056..005a op=d8 add-int/lit8 v0, v0, #0x4
+  005a..0060 op=71 invoke-static {v5, v0}, LX/0Pr;->A00(LX/0Pr;I)I
+  0060..0062 op=0a move-result v2
+  0062..0066 op=23 new-array v1, v2, [B
+  0066..006a op=52 iget v0, v5, LX/0Pr;->A00:I
+  006a..006c op=b0 add-int/2addr v0, v3
+  006c..0072 op=6e invoke-virtual {v4, v0}, Ljava/nio/Buffer;->position(I)Ljava/nio/Buffer;
+  0072..0074 op=12 const/4 v0, #0x0
+  0074..007a op=6e invoke-virtual {v4, v1, v0, v2}, Ljava/nio/ByteBuffer;->get([BII)Ljava/nio/ByteBuffer;
+  007a..007e op=54 iget-object v0, v5, LX/0Pr;->A04:Ljava/nio/charset/Charset;
+  007e..0082 op=22 new-instance v2, Ljava/lang/String;
+  0082..0088 op=70 invoke-direct {v2, v1, v0}, Ljava/lang/String;-><init>([BLjava/nio/charset/Charset;)V
+  0088..008a op=1e monitor-exit
+  008a..008e op=38 if-eqz v2, +0xa
+  008e..0094 op=6e invoke-virtual {v7, v6, v2}, Ljava/util/AbstractMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+  0094..0096 op=11 return-object v2
+  0096..0098 op=0d move-exception v0
+  0098..009a op=1e monitor-exit
+  009a..009c op=27 throw v0
+  009c..009e op=12 const/4 v2, #0x0
+  009e..00a0 op=11 return-object v2
+  # exception table: 3 try range(s)
+  # catch <all> code_units 0013..001b -> 004b
+  # catch <all> code_units 001e..0044 -> 004b
+  # catch <all> code_units 004c..004d -> 004b
+.end method

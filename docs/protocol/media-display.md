@@ -837,3 +837,31 @@ order, seconds 0, 1, 2, 3, 7, 59, 60, 61, 62, 3599, 3600, 3601, 3661, 7202,
 
 **Unknown** on a device. The host supplies the current locale components,
 digits and surrounding phrase. Rust rejects incomplete timer resources.
+
+## Application translation packs
+
+**Confirmed** in [Android 2.26.43.72](apk/2.26.43.72-voice-translations/).
+`0GL.<init>` bypasses translated app strings when `0P8.A09` selects US
+English. `0PT.<clinit>` populates 102 country entries with `0PU.A03`.
+`0PU.A00/A01` index uppercase country pairs. Unlisted English countries
+use US resources. With the CLDR flag clear, `0GL.A01` uses one English
+parent. For example NZ reads en-AU. `0P8.A05` chooses the asset suffix
+separately from the parent list. Slovak reads sk rows from strings_cs.
+`0GL.A00` calls AssetDecompressor on the compressed strings archive.
+
+`0GL.A02` accepts IDs 0x7f120000 through 0x7f12565f and adds 0x374 to
+their zero-based index. The elapsed resource 0x7f125273 therefore maps
+to 0x55e7. `0Pr.<init>` builds the plain string index in parent order.
+`0Pq.A00` reads a pool offset and byte length. Encoding indices 0 and 1
+are UTF-8 and UTF-16BE in `0Pt.<clinit>`.
+
+**Observed offline**. Selected paths matched all 62 APK strings archives.
+Across AA through ZZ the English selector returned 83 GB, nine AU, one CA
+and 583 built-in paths. Refactoring the shared directory reader preserved
+all 4,556 CLDR timer lines. Synthetic two-row packs exercise reverse directory
+order, overrides, supplementary characters, absent keys and truncated data.
+
+**Unknown** for actual translated app strings. The caller supplies decompressed
+.pack bytes to `Translations::elapsed` and passes the result as the description
+in `Durations::localized`. No Superpack decompressor is included. Rust rejects
+malformed encodings. Device speech has not been verified.

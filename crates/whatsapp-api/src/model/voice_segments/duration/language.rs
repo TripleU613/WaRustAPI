@@ -10,7 +10,7 @@ pub(super) fn european_portuguese(region: &str) -> bool {
 }
 
 // 0P8.A02 only infers scripts for five languages.
-fn inferred(language: &str, region: &str) -> &'static str {
+pub(super) fn inferred(language: &str, region: &str) -> &'static str {
     match (language, region) {
         ("az", "IQ" | "IR") | ("pa", "PK") | ("uz", "AF" | "CN") => "Arab",
         ("az" | "uz", "RU") => "Cyrl",
@@ -25,7 +25,7 @@ fn inferred(language: &str, region: &str) -> &'static str {
 
 // 0P8.A05 gates resource loading. 0GL.A01 uses the original language
 // for CLDR, with its own legacy aliases and the CLDR flag set by 0Pj.A00.
-fn parents(lang: &str, region: &str, script: &str) -> Vec<String> {
+pub(super) fn parents(lang: &str, region: &str, script: &str) -> Vec<String> {
     let script = if script.is_empty() {
         inferred(lang, region)
     } else {

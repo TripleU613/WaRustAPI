@@ -1,0 +1,70 @@
+{
+  "inventory.json": {
+    "bytes": 2741,
+    "sha256": "362fcbfe5a062331bf8c4ee4c0eb6b616ee57b7a34d020c1a8b631aa9740a13a"
+  },
+  "manifest.json": {
+    "bytes": 1000,
+    "sha256": "af9eafff8b7060c2d4513d4adb98ec0d35c98c8b86dcf2b4ab47a31ae8fd25ef"
+  },
+  "targets.json": {
+    "bytes": 4983,
+    "sha256": "619981ae27e4c9e23621e67ccfdd48ad0e02415dbfd3569322f00a9a2103a7b2"
+  },
+  "tokens.json": {
+    "bytes": 23020,
+    "sha256": "eb23b56ce46354e68e6c09f38d69e568e8c3a7c012bc02450e15454531cb002a"
+  },
+  "translation0GLA00.txt": {
+    "bytes": 22559,
+    "sha256": "40491ba5fc1760fee3509f8405f5f344c16ea1a586db51643ebe272582c8a3bb"
+  },
+  "translation0GLA01.txt": {
+    "bytes": 7167,
+    "sha256": "4fc14e283e0f02571d927bb657684962eaa0807b6c62dfaa472d63b3ba2671b4"
+  },
+  "translation0GLA02.txt": {
+    "bytes": 1207,
+    "sha256": "b07a283a83ba8ff4ccfb9695dcf4c6500a42fdedd5b44a55ceec8d2264e5eec4"
+  },
+  "translation0GLinit.txt": {
+    "bytes": 1855,
+    "sha256": "096f82262b25703a48d2aee658190b318af15c7c2b59b3374dc4fc700af41f98"
+  },
+  "translation0P8A05.txt": {
+    "bytes": 5440,
+    "sha256": "7cd6bf45aac3873f6448321bb5fbcd6f53aefeccd253a5488db6ec521fea8e1e"
+  },
+  "translation0P8A09.txt": {
+    "bytes": 1577,
+    "sha256": "c81f30671eb51a78e37c3d4ed97ace97a4291f93a2437f040c1ce49bd6981f68"
+  },
+  "translation0PTclinit.txt": {
+    "bytes": 15217,
+    "sha256": "8721350f136e7ec53bd24d9fac4e0c2c4c561f8d9941e4ee7d950dff9725d1c8"
+  },
+  "translation0PUA00.txt": {
+    "bytes": 1433,
+    "sha256": "4e4963006d5d7873a6ca234db684ae8a41777fc7e1ff0b6d50ec4ca0c3ec94ea"
+  },
+  "translation0PUA01.txt": {
+    "bytes": 1739,
+    "sha256": "3fcdb254bd14412a8258a2685e86de4128fc12dfb2709103287227f245a4854d"
+  },
+  "translation0PUA03.txt": {
+    "bytes": 1700,
+    "sha256": "44531faeca83132e63118378378a1d7844efda126c2a25296a57335b28004fb0"
+  },
+  "translation0PqA00.txt": {
+    "bytes": 3026,
+    "sha256": "4ad0436301b13d1df86065a42aaed5a5473fbe26b9131910d3f5ffc865fe608a"
+  },
+  "translation0Prinit.txt": {
+    "bytes": 7526,
+    "sha256": "b33595bdedbbd27ffa340648901ef271e96da310189fd130c199e0327b25dd40"
+  },
+  "translation0Ptclinit.txt": {
+    "bytes": 3335,
+    "sha256": "aa49393c06fe34a714452f6e3b12fa96bf3bb5b875dbd348265716751942587c"
+  }
+}
