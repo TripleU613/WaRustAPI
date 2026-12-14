@@ -370,6 +370,38 @@ impl ProgressiveImage {
         edits: PreviewEdits,
         scale: PreviewScale,
     ) -> Option<Vec<u8>> {
+        let bitmap = self.preview_bitmap(bytes, orientation, crop, edits, scale)?;
+        Self::encode_png(&bitmap)
+    }
+
+    /// Render a square PNG from verified local JPEG bytes after embedded
+    /// orientation. Radius is in output pixels. Negative values select a circle.
+    /// The edge must be in 1..=4096.
+    #[cfg(feature = "progressive-render")]
+    pub fn rounded_preview_png(&self, bytes: &[u8], edge: u32, radius: f32) -> Option<Vec<u8>> {
+        if !(1..=4096).contains(&edge) || !radius.is_finite() {
+            return None;
+        }
+        let source = self.preview_bitmap(
+            bytes,
+            None,
+            None,
+            PreviewEdits::default(),
+            PreviewScale::Original,
+        )?;
+        let result = rounded_thumbnail(source, edge, radius);
+        Self::encode_png(&result)
+    }
+
+    #[cfg(feature = "progressive-render")]
+    fn preview_bitmap(
+        &self,
+        bytes: &[u8],
+        orientation: Option<image::metadata::Orientation>,
+        crop: Option<(PreviewCrop, u32)>,
+        edits: PreviewEdits,
+        scale: PreviewScale,
+    ) -> Option<image::DynamicImage> {
         use image::{ImageDecoder, ImageFormat, ImageReader, Limits, imageops::FilterType};
         use std::io::Cursor;
         // Local resource limits, independent of the Android file predicate.
@@ -414,10 +446,75 @@ impl ProgressiveImage {
         if (w, h) != (image.width(), image.height()) {
             image = image.resize_exact(w, h, FilterType::Triangle);
         }
+        Some(image)
+    }
+
+    #[cfg(feature = "progressive-render")]
+    fn encode_png(image: &image::DynamicImage) -> Option<Vec<u8>> {
+        use image::ImageFormat;
+        use std::io::Cursor;
         let mut output = Cursor::new(Vec::new());
         image.write_to(&mut output, ImageFormat::Png).ok()?;
         Some(output.into_inner())
     }
+}
+
+#[cfg(feature = "progressive-render")]
+fn rounded_thumbnail(source: image::DynamicImage, edge: u32, radius: f32) -> image::DynamicImage {
+    use image::{DynamicImage, imageops::FilterType};
+    // Android 2.26.43.72 1dr.A00 0036..006e and 00da..00f8 remove
+    // equal integer margins. An odd difference leaves one extra source pixel.
+    let (w, h) = (source.width(), source.height());
+    let x = w.saturating_sub(h) / 2;
+    let y = h.saturating_sub(w) / 2;
+    let cropped = source.crop_imm(x, y, w - 2 * x, h - 2 * y);
+    drop(source);
+    let mut pixels = cropped
+        .resize_exact(edge, edge, FilterType::Triangle)
+        .into_rgba8();
+    // 1dr.A00 00a4..00d8 draws a round rect or a 360 degree arc, then SRC_IN.
+    let half = edge as f64 / 2.;
+    let r = if radius < 0. {
+        half
+    } else {
+        (radius as f64).min(half)
+    };
+    // Integrate horizontal coverage over subpixel rows in the top-left
+    // corner, mirroring the mask onto the other corners.
+    const ROWS: u32 = 32;
+    for row in 0..r.ceil() as u32 {
+        let mut cut = [0.; ROWS as usize];
+        for (i, inset) in cut.iter_mut().enumerate() {
+            let y = row as f64 + (i as f64 + 0.5) / ROWS as f64;
+            let dy = (r - y.min(edge as f64 - y)).max(0.);
+            *inset = r - (r * r - dy * dy).max(0.).sqrt();
+        }
+        for col in 0..cut[0].ceil() as u32 {
+            let coverage = if col as f64 + 1. <= cut[ROWS as usize - 1] {
+                0.
+            } else {
+                cut.iter()
+                    .map(|inset| {
+                        let left = (*inset).max(col as f64);
+                        let right = (edge as f64 - inset).min(col as f64 + 1.);
+                        (right - left).max(0.)
+                    })
+                    .sum::<f64>()
+                    / ROWS as f64
+            };
+            let right = edge - 1 - col;
+            let bottom = edge - 1 - row;
+            let alpha = (pixels.get_pixel(col, row)[3] as f64 * coverage).round() as u8;
+            for (x, y) in [(col, row), (right, row), (col, bottom), (right, bottom)] {
+                let p = pixels.get_pixel_mut(x, y);
+                p[3] = alpha;
+                if p[3] == 0 {
+                    *p = image::Rgba([0; 4]);
+                }
+            }
+        }
+    }
+    DynamicImage::ImageRgba8(pixels)
 }
 
 #[cfg(test)]
@@ -688,5 +785,52 @@ mod preview_tests {
             meta.cropped_preview_png(&jpeg, PreviewCrop { top: 20, ..rect }, 0)
                 .is_none()
         );
+    }
+
+    #[cfg(feature = "progressive-render")]
+    #[test]
+    fn odd_crop_margins_keep_the_extra_pixel() {
+        use image::{DynamicImage, RgbImage, imageops::FilterType};
+        for (w, h, x, y, cw, ch) in [
+            (9, 4, 2, 0, 5, 4),
+            (4, 9, 0, 2, 4, 5),
+            (5, 4, 0, 0, 5, 4),
+            (4, 5, 0, 0, 4, 5),
+            (5, 5, 0, 0, 5, 5),
+        ] {
+            let source = DynamicImage::ImageRgb8(RgbImage::from_fn(w, h, |x, y| {
+                image::Rgb([x as u8 * 25, y as u8 * 25, 0])
+            }));
+            let expected = source
+                .crop_imm(x, y, cw, ch)
+                .resize_exact(7, 7, FilterType::Triangle);
+            assert_eq!(
+                rounded_thumbnail(source, 7, 0.).to_rgba8(),
+                expected.to_rgba8()
+            );
+        }
+    }
+
+    #[cfg(feature = "progressive-render")]
+    #[test]
+    fn circle_and_rounded_masks_preserve_center_and_symmetry() {
+        use image::{DynamicImage, RgbImage};
+        let source = DynamicImage::ImageRgb8(RgbImage::new(20, 20));
+        for edge in [1, 2, 7, 16, 33] {
+            let circle = rounded_thumbnail(source.clone(), edge, -1.).to_rgba8();
+            assert_eq!(
+                circle,
+                rounded_thumbnail(source.clone(), edge, 100.).to_rgba8()
+            );
+            let area = circle.pixels().map(|p| p[3] as f64 / 255.).sum::<f64>();
+            assert!((area - std::f64::consts::PI * (edge as f64 / 2.).powi(2)).abs() < 0.2);
+            for (x, y, p) in circle.enumerate_pixels() {
+                assert_eq!(p, circle.get_pixel(edge - 1 - x, edge - 1 - y));
+            }
+        }
+        let rounded = rounded_thumbnail(source, 20, 5.).to_rgba8();
+        assert_eq!(rounded.get_pixel(0, 0)[3], 0);
+        assert_eq!(rounded.get_pixel(5, 0)[3], 255);
+        assert_eq!(rounded.get_pixel(10, 10)[3], 255);
     }
 }

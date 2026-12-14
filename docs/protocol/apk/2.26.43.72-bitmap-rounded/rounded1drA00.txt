@@ -1,0 +1,78 @@
+# APK-derived structural disassembly: LX/1dr;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A00(LLFI) flags=0x19 registers=15
+  # full signature: LX/1dr;->A00(Landroid/graphics/Bitmap;FI)Landroid/graphics/Bitmap;
+  0000..0004 op=38 if-eqz v12, +0x84
+  0004..000a op=6e invoke-virtual {v12}, Landroid/graphics/Bitmap;->isRecycled()Z
+  000a..000c op=0a move-result v0
+  000c..0010 op=39 if-nez v0, +0x7e
+  0010..0016 op=6e invoke-virtual {v12}, Landroid/graphics/Bitmap;->getWidth()I
+  0016..001c op=6e invoke-virtual {v12}, Landroid/graphics/Bitmap;->getHeight()I
+  001c..0020 op=62 sget-object v0, Landroid/graphics/Bitmap$Config;->ARGB_8888:Landroid/graphics/Bitmap$Config;
+  0020..0026 op=71 invoke-static {v14, v14, v0}, Landroid/graphics/Bitmap;->createBitmap(IILandroid/graphics/Bitmap$Config;)Landroid/graphics/Bitmap;
+  0026..0028 op=0c move-result-object v3
+  0028..002a op=82 int-to-float v1, v14
+  002a..002c op=12 const/4 v0, #0x0
+  002c..0030 op=22 new-instance v7, Landroid/graphics/RectF;
+  0030..0036 op=70 invoke-direct {v7, v0, v0, v1, v1}, Landroid/graphics/RectF;-><init>(FFFF)V
+  0036..003c op=6e invoke-virtual {v12}, Landroid/graphics/Bitmap;->getWidth()I
+  003c..003e op=0a move-result v1
+  003e..0044 op=6e invoke-virtual {v12}, Landroid/graphics/Bitmap;->getHeight()I
+  0044..0046 op=0a move-result v0
+  0046..0048 op=b1 sub-int/2addr v1, v0
+  0048..004c op=db div-int/lit8 v6, v1, #0x2
+  004c..004e op=12 const/4 v5, #0x0
+  004e..0052 op=3d if-lez v6, +0x46
+  0052..0058 op=6e invoke-virtual {v12}, Landroid/graphics/Bitmap;->getWidth()I
+  0058..005a op=0a move-result v1
+  005a..005c op=b1 sub-int/2addr v1, v6
+  005c..0062 op=6e invoke-virtual {v12}, Landroid/graphics/Bitmap;->getHeight()I
+  0062..0064 op=0a move-result v0
+  0064..0068 op=22 new-instance v4, Landroid/graphics/Rect;
+  0068..006e op=70 invoke-direct {v4, v6, v5, v1, v0}, Landroid/graphics/Rect;-><init>(IIII)V
+  006e..0072 op=22 new-instance v11, Landroid/graphics/Paint;
+  0072..0078 op=70 invoke-direct {v11}, Landroid/graphics/Paint;-><init>()V
+  0078..007a op=12 const/4 v0, #0x1
+  007a..0080 op=6e invoke-virtual {v11, v0}, Landroid/graphics/Paint;->setAntiAlias(Z)V
+  0080..0086 op=6e invoke-virtual {v11, v0}, Landroid/graphics/Paint;->setDither(Z)V
+  0086..008c op=6e invoke-virtual {v11, v0}, Landroid/graphics/Paint;->setFilterBitmap(Z)V
+  008c..008e op=12 const/4 v0, #0xff (-1)
+  008e..0094 op=6e invoke-virtual {v11, v0}, Landroid/graphics/Paint;->setColor(I)V
+  0094..0096 op=12 const/4 v0, #0x0
+  0096..009a op=22 new-instance v6, Landroid/graphics/Canvas;
+  009a..00a0 op=70 invoke-direct {v6, v3}, Landroid/graphics/Canvas;-><init>(Landroid/graphics/Bitmap;)V
+  00a0..00a4 op=2d cmpl-float v0, v13, v0
+  00a4..00a8 op=3a if-ltz v0, +0x13
+  00a8..00ae op=6e invoke-virtual {v6, v7, v13, v13, v11}, Landroid/graphics/Canvas;->drawRoundRect(Landroid/graphics/RectF;FFLandroid/graphics/Paint;)V
+  00ae..00b2 op=62 sget-object v1, Landroid/graphics/PorterDuff$Mode;->SRC_IN:Landroid/graphics/PorterDuff$Mode;
+  00b2..00b6 op=22 new-instance v0, Landroid/graphics/PorterDuffXfermode;
+  00b6..00bc op=70 invoke-direct {v0, v1}, Landroid/graphics/PorterDuffXfermode;-><init>(Landroid/graphics/PorterDuff$Mode;)V
+  00bc..00c2 op=6e invoke-virtual {v11, v0}, Landroid/graphics/Paint;->setXfermode(Landroid/graphics/Xfermode;)Landroid/graphics/Xfermode;
+  00c2..00c8 op=6e invoke-virtual {v6, v12, v4, v7, v11}, Landroid/graphics/Canvas;->drawBitmap(Landroid/graphics/Bitmap;Landroid/graphics/Rect;Landroid/graphics/RectF;Landroid/graphics/Paint;)V
+  00c8..00ca op=11 return-object v3
+  00ca..00ce op=15 const/high16 v9, #0x43b40000
+  00ce..00d0 op=12 const/4 v10, #0x1
+  00d0..00d2 op=12 const/4 v8, #0x0
+  00d2..00d8 op=74 invoke-virtual/range {v6..v11}, Landroid/graphics/Canvas;->drawArc(Landroid/graphics/RectF;FFZLandroid/graphics/Paint;)V
+  00d8..00da op=28 goto -0x15
+  00da..00dc op=7b neg-int v2, v6
+  00dc..00e2 op=6e invoke-virtual {v12}, Landroid/graphics/Bitmap;->getWidth()I
+  00e2..00e4 op=0a move-result v1
+  00e4..00ea op=6e invoke-virtual {v12}, Landroid/graphics/Bitmap;->getHeight()I
+  00ea..00ec op=0a move-result v0
+  00ec..00ee op=b0 add-int/2addr v0, v6
+  00ee..00f2 op=22 new-instance v4, Landroid/graphics/Rect;
+  00f2..00f8 op=70 invoke-direct {v4, v5, v2, v1, v0}, Landroid/graphics/Rect;-><init>(IIII)V
+  00f8..00fa op=28 goto -0x45
+  00fa..00fc op=0d move-exception v1
+  00fc..0100 op=1a const-string v0, "bitmaputils/getRoundedCornerBitmap"
+  0100..0106 op=71 invoke-static {v0, v1}, Lcom/whatsapp/infra/logging/Log;->e(Ljava/lang/String;Ljava/lang/Throwable;)V
+  0106..0108 op=11 return-object v12
+  0108..010a op=12 const/4 v0, #0x0
+  010a..010c op=11 return-object v0
+  # exception table: 1 try range(s)
+  # catch Ljava/lang/OutOfMemoryError; code_units 000e..0014 -> 007d
+.end method

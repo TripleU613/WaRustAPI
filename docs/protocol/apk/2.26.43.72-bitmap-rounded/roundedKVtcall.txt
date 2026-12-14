@@ -1,0 +1,233 @@
+# APK-derived structural disassembly: LX/KVt;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method call(L) flags=0x11 registers=15
+  # full signature: LX/KVt;->call()Ljava/lang/Object;
+  0000..0004 op=52 iget v0, v14, LX/KVt;->$t:I
+  0004..0008 op=38 if-eqz v0, +0xae
+  0008..000c op=54 iget-object v6, v14, LX/KVt;->A01:Ljava/lang/Object;
+  000c..0010 op=1f check-cast v6, LX/4Q5;
+  0010..0014 op=54 iget-object v4, v14, LX/KVt;->A02:Ljava/lang/String;
+  0014..0018 op=52 iget v11, v14, LX/KVt;->A00:I
+  0018..001a op=12 const/4 v9, #0x0
+  001a..001e op=1a const-string v3, "ConnectionRequestsPhoto/download/http "
+  001e..0022 op=54 iget-object v0, v6, LX/4Q5;->A07:LX/05a;
+  0022..0028 op=71 invoke-static {v0}, LX/8t4;->A0Z(LX/05a;)LX/12E;
+  0028..002a op=0c move-result-object v2
+  002a..002e op=13 const/16 v0, #0x7d0
+  002e..0034 op=71 invoke-static {v0}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+  0034..0036 op=0c move-result-object v1
+  0036..003a op=1a const-string v0, "ConnectionRequestsPhoto"
+  003a..0040 op=6e invoke-virtual {v2, v1, v1, v4, v0}, LX/12E;->A0A(Ljava/lang/Integer;Ljava/lang/Integer;Ljava/lang/String;Ljava/lang/String;)LX/1gY;
+  0040..0042 op=0c move-result-object v5
+  0042..0048 op=72 invoke-interface {v5}, LX/1gY;->AHa()I
+  0048..004a op=0a move-result v1
+  004a..004e op=13 const/16 v0, #0xc8
+  004e..0052 op=32 if-eq v1, v0, +0xd
+  0052..0058 op=72 invoke-interface {v5}, LX/1gY;->AHa()I
+  0058..005a op=0a move-result v0
+  005a..0060 op=71 invoke-static {v3, v0}, LX/2LE;->A19(Ljava/lang/String;I)V
+  0060..0066 op=72 invoke-interface {v5}, Ljava/io/Closeable;->close()V
+  0066..0068 op=28 goto +0x55
+  0068..006c op=54 iget-object v0, v6, LX/4Q5;->A06:LX/05a;
+  006c..0072 op=71 invoke-static {v0}, LX/8t3;->A0O(LX/05a;)LX/0Ze;
+  0072..0074 op=0c move-result-object v1
+  0074..0078 op=13 const/16 v0, #0x22
+  0078..007e op=72 invoke-interface {v5, v1, v9, v0}, LX/1gY;->AUq(LX/0Ze;Ljava/lang/Integer;I)LX/1ga;
+  007e..0080 op=0c move-result-object v6
+  0080..0084 op=22 new-instance v8, Ljava/io/ByteArrayOutputStream;
+  0084..008a op=70 invoke-direct {v8}, Ljava/io/ByteArrayOutputStream;-><init>()V
+  008a..008e op=13 const/16 v0, #0x2000
+  008e..0092 op=23 new-array v7, v0, [B
+  0092..0098 op=6e invoke-virtual {v6, v7}, Ljava/io/InputStream;->read([B)I
+  0098..009a op=0a move-result v1
+  009a..009e op=3b if-gez v1, +0x7
+  009e..00a4 op=6e invoke-virtual {v8}, Ljava/io/ByteArrayOutputStream;->toByteArray()[B
+  00a4..00a6 op=0c move-result-object v0
+  00a6..00a8 op=28 goto +0x1e
+  00a8..00aa op=12 const/4 v0, #0x0
+  00aa..00b0 op=6e invoke-virtual {v8, v7, v0, v1}, Ljava/io/OutputStream;->write([BII)V
+  00b0..00b6 op=6e invoke-virtual {v8}, Ljava/io/ByteArrayOutputStream;->size()I
+  00b6..00b8 op=0a move-result v0
+  00b8..00ba op=81 int-to-long v3, v0
+  00ba..00c0 op=17 const-wide/32 v1, #0x80000
+  00c0..00c4 op=31 cmp-long v0, v3, v1
+  00c4..00c8 op=3d if-lez v0, +0x8
+  00c8..00cc op=1a const-string v0, "ConnectionRequestsPhoto/download/too-large"
+  00cc..00d2 op=71 invoke-static {v0}, Lcom/whatsapp/infra/logging/Log;->w(Ljava/lang/String;)V
+  00d2..00d4 op=28 goto +0xf
+  00d4..00da op=71 invoke-static {}, Ljava/lang/Thread;->interrupted()Z
+  00da..00dc op=0a move-result v0
+  00dc..00e0 op=38 if-eqz v0, -0x25
+  00e0..00e2 op=28 goto +0x10
+  00e2..00e8 op=6e invoke-virtual {v6}, Ljava/io/InputStream;->close()V
+  00e8..00ee op=72 invoke-interface {v5}, Ljava/io/Closeable;->close()V
+  00ee..00f0 op=28 goto +0x12
+  00f0..00f6 op=6e invoke-virtual {v6}, Ljava/io/InputStream;->close()V
+  00f6..00fc op=72 invoke-interface {v5}, Ljava/io/Closeable;->close()V
+  00fc..00fe op=07 move-object v0, v9
+  00fe..0100 op=28 goto +0xa
+  0100..0106 op=6e invoke-virtual {v6}, Ljava/io/InputStream;->close()V
+  0106..010c op=72 invoke-interface {v5}, Ljava/io/Closeable;->close()V
+  010c..010e op=07 move-object v0, v9
+  010e..0110 op=28 goto +0x2
+  0110..0112 op=07 move-object v0, v9
+  0112..0116 op=38 if-eqz v0, +0x26
+  0116..0118 op=12 const/4 v13, #0x0
+  0118..011c op=22 new-instance v8, LX/2FH;
+  011c..011e op=07 move-object v10, v9
+  011e..0120 op=01 move v12, v11
+  0120..0126 op=76 invoke-direct/range {v8..v13}, LX/2FH;-><init>(Landroid/graphics/BitmapFactory$Options;Ljava/lang/Long;IIZ)V
+  0126..012c op=71 invoke-static {v8, v0}, LX/1dr;->A0E(LX/2FH;[B)LX/1ds;
+  012c..012e op=0c move-result-object v0
+  012e..0132 op=54 iget-object v2, v0, LX/1ds;->A02:Landroid/graphics/Bitmap;
+  0132..0136 op=39 if-nez v2, +0xbb
+  0136..013a op=1a const-string v0, "ConnectionRequestsPhoto/fetch/undecodable"
+  013a..0140 op=71 invoke-static {v0}, Lcom/whatsapp/infra/logging/Log;->w(Ljava/lang/String;)V
+  0140..0142 op=11 return-object v2
+  0142..0144 op=0d move-exception v1
+  0144..0146 op=27 throw v1
+  0146..0148 op=0d move-exception v0
+  0148..014e op=71 invoke-static {v6, v1}, LX/08N;->A00(Ljava/io/Closeable;Ljava/lang/Throwable;)V
+  014e..0150 op=27 throw v0
+  0150..0152 op=0d move-exception v1
+  0152..0154 op=27 throw v1
+  0154..0156 op=0d move-exception v0
+  0156..015c op=71 invoke-static {v5, v1}, LX/08N;->A00(Ljava/io/Closeable;Ljava/lang/Throwable;)V
+  015c..015e op=27 throw v0
+  015e..0160 op=11 return-object v9
+  0160..0164 op=54 iget-object v7, v14, LX/KVt;->A01:Ljava/lang/Object;
+  0164..0168 op=1f check-cast v7, LX/JfJ;
+  0168..016c op=54 iget-object v5, v14, LX/KVt;->A02:Ljava/lang/String;
+  016c..0170 op=52 iget v4, v14, LX/KVt;->A00:I
+  0170..0172 op=12 const/4 v2, #0x0
+  0172..0176 op=1a const-string v6, "ContactRequestAvatarFetcher/download/http "
+  0176..017a op=54 iget-object v0, v7, LX/JfJ;->A01:LX/05a;
+  017a..0180 op=71 invoke-static {v0}, LX/8t4;->A0Z(LX/05a;)LX/12E;
+  0180..0182 op=0c move-result-object v3
+  0182..0186 op=13 const/16 v0, #0x7d0
+  0186..018c op=71 invoke-static {v0}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+  018c..018e op=0c move-result-object v1
+  018e..0192 op=1a const-string v0, "ContactRequestAvatarFetcher"
+  0192..0198 op=6e invoke-virtual {v3, v1, v1, v5, v0}, LX/12E;->A0A(Ljava/lang/Integer;Ljava/lang/Integer;Ljava/lang/String;Ljava/lang/String;)LX/1gY;
+  0198..019a op=0c move-result-object v5
+  019a..01a0 op=72 invoke-interface {v5}, LX/1gY;->AHa()I
+  01a0..01a2 op=0a move-result v1
+  01a2..01a6 op=13 const/16 v0, #0xc8
+  01a6..01aa op=32 if-eq v1, v0, +0x9
+  01aa..01b0 op=71 invoke-static {v6, v1}, LX/2LE;->A19(Ljava/lang/String;I)V
+  01b0..01b6 op=72 invoke-interface {v5}, Ljava/io/Closeable;->close()V
+  01b6..01b8 op=28 goto +0x51
+  01b8..01bc op=54 iget-object v0, v7, LX/JfJ;->A00:LX/05a;
+  01bc..01c2 op=71 invoke-static {v0}, LX/8t3;->A0O(LX/05a;)LX/0Ze;
+  01c2..01c4 op=0c move-result-object v1
+  01c4..01c8 op=13 const/16 v0, #0x22
+  01c8..01ce op=72 invoke-interface {v5, v1, v2, v0}, LX/1gY;->AUq(LX/0Ze;Ljava/lang/Integer;I)LX/1ga;
+  01ce..01d0 op=0c move-result-object v7
+  01d0..01d4 op=22 new-instance v6, Ljava/io/ByteArrayOutputStream;
+  01d4..01da op=70 invoke-direct {v6}, Ljava/io/ByteArrayOutputStream;-><init>()V
+  01da..01de op=13 const/16 v0, #0x2000
+  01de..01e2 op=23 new-array v3, v0, [B
+  01e2..01e8 op=6e invoke-virtual {v7, v3}, Ljava/io/InputStream;->read([B)I
+  01e8..01ea op=0a move-result v1
+  01ea..01ee op=3b if-gez v1, +0x7
+  01ee..01f4 op=6e invoke-virtual {v6}, Ljava/io/ByteArrayOutputStream;->toByteArray()[B
+  01f4..01f6 op=0c move-result-object v1
+  01f6..01f8 op=28 goto +0x1a
+  01f8..01fa op=12 const/4 v0, #0x0
+  01fa..0200 op=6e invoke-virtual {v6, v3, v0, v1}, Ljava/io/OutputStream;->write([BII)V
+  0200..0206 op=6e invoke-virtual {v6}, Ljava/io/ByteArrayOutputStream;->size()I
+  0206..0208 op=0a move-result v1
+  0208..020c op=15 const/high16 v0, #0x80000
+  020c..0210 op=37 if-le v1, v0, +0x8
+  0210..0214 op=1a const-string v0, "ContactRequestAvatarFetcher/download/too-large"
+  0214..021a op=71 invoke-static {v0}, Lcom/whatsapp/infra/logging/Log;->w(Ljava/lang/String;)V
+  021a..021c op=28 goto +0xf
+  021c..0222 op=71 invoke-static {}, Ljava/lang/Thread;->interrupted()Z
+  0222..0224 op=0a move-result v0
+  0224..0228 op=38 if-eqz v0, -0x21
+  0228..022a op=28 goto +0x10
+  022a..0230 op=6e invoke-virtual {v7}, Ljava/io/InputStream;->close()V
+  0230..0236 op=72 invoke-interface {v5}, Ljava/io/Closeable;->close()V
+  0236..0238 op=28 goto +0x12
+  0238..023e op=6e invoke-virtual {v7}, Ljava/io/InputStream;->close()V
+  023e..0244 op=72 invoke-interface {v5}, Ljava/io/Closeable;->close()V
+  0244..0246 op=07 move-object v1, v2
+  0246..0248 op=28 goto +0xa
+  0248..024e op=6e invoke-virtual {v7}, Ljava/io/InputStream;->close()V
+  024e..0254 op=72 invoke-interface {v5}, Ljava/io/Closeable;->close()V
+  0254..0256 op=07 move-object v1, v2
+  0256..0258 op=28 goto +0x2
+  0258..025a op=07 move-object v1, v2
+  025a..025e op=38 if-eqz v1, +0x27
+  025e..0262 op=62 sget-object v0, LX/2FH;->A05:LX/9wV;
+  0262..0268 op=6e invoke-virtual {v0}, LX/9wV;->A02()LX/2FH;
+  0268..026a op=0c move-result-object v0
+  026a..0270 op=71 invoke-static {v0, v1}, LX/1dr;->A0E(LX/2FH;[B)LX/1ds;
+  0270..0272 op=0c move-result-object v0
+  0272..0276 op=54 iget-object v1, v0, LX/1ds;->A02:Landroid/graphics/Bitmap;
+  0276..027a op=39 if-nez v1, +0x8
+  027a..027e op=1a const-string v0, "ContactRequestAvatarFetcher/fetch/undecodable"
+  027e..0284 op=71 invoke-static {v0}, Lcom/whatsapp/infra/logging/Log;->w(Ljava/lang/String;)V
+  0284..0286 op=11 return-object v2
+  0286..028a op=15 const/high16 v0, #0xbf800000
+  028a..0290 op=71 invoke-static {v1, v0, v4}, LX/1dr;->A00(Landroid/graphics/Bitmap;FI)Landroid/graphics/Bitmap;
+  0290..0292 op=0c move-result-object v2
+  0292..0296 op=32 if-eq v2, v1, +0xb
+  0296..029c op=6e invoke-virtual {v1}, Landroid/graphics/Bitmap;->recycle()V
+  029c..029e op=11 return-object v2
+  029e..02a0 op=0d move-exception v0
+  02a0..02a6 op=6e invoke-virtual {v1}, Landroid/graphics/Bitmap;->recycle()V
+  02a6..02a8 op=27 throw v0
+  02a8..02aa op=11 return-object v2
+  02aa..02ac op=0d move-exception v1
+  02ac..02ae op=27 throw v1
+  02ae..02b0 op=0d move-exception v0
+  02b0..02b6 op=71 invoke-static {v7, v1}, LX/08N;->A00(Ljava/io/Closeable;Ljava/lang/Throwable;)V
+  02b6..02b8 op=27 throw v0
+  02b8..02ba op=0d move-exception v1
+  02ba..02bc op=27 throw v1
+  02bc..02be op=0d move-exception v0
+  02be..02c4 op=71 invoke-static {v5, v1}, LX/08N;->A00(Ljava/io/Closeable;Ljava/lang/Throwable;)V
+  02c4..02c6 op=27 throw v0
+  02c6..02c8 op=0d move-exception v0
+  02c8..02ce op=71 invoke-static {v0}, LX/1Xl;->A0t(Ljava/lang/Object;)Ljava/lang/String;
+  02ce..02d0 op=0c move-result-object v1
+  02d0..02d4 op=1a const-string v0, "ContactRequestAvatarFetcher/fetch/failed "
+  02d4..02da op=71 invoke-static {v0, v1}, LX/2LE;->A1B(Ljava/lang/String;Ljava/lang/String;)V
+  02da..02dc op=11 return-object v2
+  # exception table: 31 try range(s)
+  # catch Ljava/io/IOException; code_units 000d..0021 -> 00af
+  # catch <all> code_units 0021..0030 -> 00a8
+  # catch Ljava/io/IOException; code_units 0030..0034 -> 00af
+  # catch <all> code_units 0034..0040 -> 00a8
+  # catch <all> code_units 0040..0071 -> 00a1
+  # catch <all> code_units 0071..0074 -> 00a8
+  # catch Ljava/io/IOException; code_units 0074..0078 -> 00af
+  # catch <all> code_units 0078..007b -> 00a8
+  # catch Ljava/io/IOException; code_units 007b..0080 -> 00af
+  # catch <all> code_units 0080..0083 -> 00a8
+  # catch Ljava/io/IOException; code_units 0083..00a1 -> 00af
+  # catch <all> code_units 00a2..00a3 -> 00a3
+  # catch <all> code_units 00a4..00a8 -> 00a8
+  # catch <all> code_units 00a9..00aa -> 00aa
+  # catch Ljava/io/IOException; code_units 00aa..00af -> 00af
+  # catch Ljava/io/IOException; code_units 00b9..00cd -> 0163
+  # catch <all> code_units 00cd..00d8 -> 015c
+  # catch Ljava/io/IOException; code_units 00d8..00dc -> 0163
+  # catch <all> code_units 00dc..00e8 -> 015c
+  # catch <all> code_units 00e8..0115 -> 0155
+  # catch <all> code_units 0115..0118 -> 015c
+  # catch Ljava/io/IOException; code_units 0118..011c -> 0163
+  # catch <all> code_units 011c..011f -> 015c
+  # catch Ljava/io/IOException; code_units 011f..0124 -> 0163
+  # catch <all> code_units 0124..0127 -> 015c
+  # catch Ljava/io/IOException; code_units 0127..012f -> 0163
+  # catch <all> code_units 0145..014b -> 014f
+  # catch <all> code_units 0156..0157 -> 0157
+  # catch <all> code_units 0158..015c -> 015c
+  # catch <all> code_units 015d..015e -> 015e
+  # catch Ljava/io/IOException; code_units 015e..0163 -> 0163
+.end method
