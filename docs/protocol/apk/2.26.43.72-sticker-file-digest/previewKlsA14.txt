@@ -1,0 +1,14 @@
+# APK-derived structural disassembly: LX/Kls;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A14(L) flags=0x9 registers=1
+  # full signature: LX/Kls;->A14()Ljava/security/MessageDigest;
+  0000..0004 op=1a const-string v0, "SHA-256"
+  0004..000a op=71 invoke-static {v0}, Ljava/security/MessageDigest;->getInstance(Ljava/lang/String;)Ljava/security/MessageDigest;
+  000a..000c op=0c move-result-object v0
+  000c..0012 op=71 invoke-static {v0}, LX/00l;->A05(Ljava/lang/Object;)V
+  0012..0014 op=11 return-object v0
+  # exception table: 0 try range(s)
+.end method

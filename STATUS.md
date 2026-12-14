@@ -1,3 +1,5 @@
+**Sticker file metadata (2026-12-13, offline).** [Archive records](docs/protocol/sticker-packs.md#sticker-file-metadata) expose nominal size, file length and cached SHA-256. Format-specific metadata and handset display remain unverified.
+
 **Sticker previews (2026-12-13, offline).** [Partial pack mapping](docs/protocol/sticker-packs.md#partial-sticker-pack-previews) retains manifest positions when files are unavailable. The tray resolves independently. Handset rendering remains unverified.
 
 **Sticker archives (2026-12-13, offline).** The optional [local reader](docs/protocol/sticker-packs.md#local-sticker-archives) resolves tray and sticker bytes in memory. Callers supply WebP and WAS validation. Handset behavior remains unverified.

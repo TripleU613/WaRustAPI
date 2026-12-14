@@ -3064,6 +3064,20 @@
       "description": "Iterate manifest slots in order including unavailable entries. Requires sticker-archives."
     },
     {
+      "symbol": "whatsapp_api::model::sticker_pack::PackStickerInfo",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Contains nominal_size, byte_length and optional sha256_base64 for a manifest slot. Requires sticker-archives."
+    },
+    {
+      "symbol": "whatsapp_api::model::sticker_pack::PackArchive::sticker_info",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Return cached file metadata by manifest position, preserving unavailable preview slots. Requires sticker-archives."
+    },
+    {
       "symbol": "whatsapp_api::model::sticker_pack::StickerPack::read_archive",
       "x-cli": null,
       "x-transport": ["library"],

@@ -77,3 +77,24 @@ references yield `None`. Archive and media validation errors still stop the
 reader. `read_archive` continues to require all named files.
 
 **Unknown.** Handset rendering of unavailable slots and native decoder results.
+
+### Sticker file metadata
+
+**Confirmed in Android 2.26.43.72.** [90t.A00](apk/2.26.43.72-sticker-archive/preview90tA00.txt)
+passes registers v18 through v46 to [AHF's constructor](apk/2.26.43.72-sticker-file-digest/previewAHFinit.txt).
+The receiver becomes v1. The two 0x200 inputs become A02 and A05.
+File length goes to A00 and the v21 digest to A0I. At 0288 a missing file
+sets length to zero and digest to null. [MXA.A03](apk/2.26.43.72-sticker-file-info/previewMXAA03.txt)
+gets SHA-256 from [Kls.A14](apk/2.26.43.72-sticker-file-digest/previewKlsA14.txt).
+[MXA.A04](apk/2.26.43.72-sticker-file-digest/previewMXAA04.txt) calls
+[MXA.A06](apk/2.26.43.72-sticker-digest-stream/previewMXAA06.txt) to hash the
+file in 8192-byte reads to EOF, then encodes the digest with Android Base64
+flag 2 (no wrapping, standard alphabet and padding).
+
+**Inferred mapping.** Under `sticker-archives`, `PackArchive::sticker_info`
+reports 512 by 512 as nominal dimensions. It does not measure image pixels.
+Rust caches the digest on first access per file and returns no record for
+an out-of-range index. An unavailable preview slot retains its record.
+
+**Unknown.** The separate A0F value from [A2b.A03](apk/2.26.43.72-sticker-file-info/previewA2bA03.txt)
+depends on WebP or WAS handling and is omitted. Handset display remains unverified.

@@ -43,9 +43,38 @@ pub enum PackArchiveError {
     Missing,
 }
 
+struct PackFile {
+    bytes: Vec<u8>,
+    hash: std::sync::OnceLock<String>,
+}
+impl PackFile {
+    fn digest(&self) -> &str {
+        use sha2::{Digest, Sha256};
+        // MXA.A03 -> Kls.A14, MXA.A04/A06, Base64 flag 2 (NO_WRAP).
+        self.hash.get_or_init(|| {
+            crate::registration::token::standard_base64_padded(&Sha256::digest(&self.bytes))
+        })
+    }
+}
+
+/// Android 2.26.43.72 90t.A00 constructor inputs for one manifest position.
+pub struct PackStickerInfo<'a> {
+    /// AHF.A02 and A05 defaults, independent of the decoded image size.
+    pub nominal_size: [u16; 2],
+    /// AHF.A00, zero when unavailable.
+    pub byte_length: usize,
+    /// AHF.A0I, padded Base64 of the file digest when available.
+    pub sha256_base64: Option<&'a str>,
+}
+impl std::fmt::Debug for PackStickerInfo<'_> {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str("PackStickerInfo([redacted])")
+    }
+}
+
 /// Existing validated entries indexed in manifest order. No paths are opened.
 pub struct PackArchive {
-    files: Vec<Vec<u8>>,
+    files: Vec<PackFile>,
     stickers: Vec<Option<usize>>,
     tray: Option<usize>,
 }
@@ -61,17 +90,29 @@ impl PackArchive {
             .get(index)
             .copied()
             .flatten()
-            .map(|i| self.files[i].as_slice())
+            .map(|i| self.files[i].bytes.as_slice())
+    }
+    /// Return metadata even for missing preview files. Only out-of-range
+    /// indices return None. Repeated references share a cached digest.
+    pub fn sticker_info(&self, index: usize) -> Option<PackStickerInfo<'_>> {
+        let file = self.stickers.get(index)?.map(|i| &self.files[i]);
+        Some(PackStickerInfo {
+            // 90t.A00 sets v34 and v35 to 0x200, v37 to file length
+            // or zero via 0288, and v21 to the digest or null.
+            nominal_size: [512; 2],
+            byte_length: file.map_or(0, |f| f.bytes.len()),
+            sha256_base64: file.map(PackFile::digest),
+        })
     }
     /// Iterate in manifest order, retaining unavailable preview slots.
     pub fn sticker_slots(&self) -> impl ExactSizeIterator<Item = Option<&[u8]>> {
         self.stickers
             .iter()
-            .map(|index| index.map(|i| self.files[i].as_slice()))
+            .map(|index| index.map(|i| self.files[i].bytes.as_slice()))
     }
     /// Tray bytes if the manifest specifies a tray label.
     pub fn tray(&self) -> Option<&[u8]> {
-        self.tray.map(|i| self.files[i].as_slice())
+        self.tray.map(|i| self.files[i].bytes.as_slice())
     }
 }
 
@@ -184,7 +225,10 @@ impl StickerPack {
                 return Err(Media);
             }
             names.insert(name, files.len());
-            files.push(data);
+            files.push(PackFile {
+                bytes: data,
+                hash: std::sync::OnceLock::new(),
+            });
             used += size;
         }
         // 90t.A00 resolves the tray and each A1K.A04 relative to the pack.
@@ -332,6 +376,46 @@ mod tests {
                 expected
             );
         }
+    }
+    #[test]
+    fn sticker_info_distinguishes_unavailable_empty_and_out_of_range() {
+        let p = pack(&["missing.png", "empty.was", "ok.png", "ok.png"]);
+        let input = archive(&[("ok.png", PNG), ("empty.was", b"")]);
+        let result = p.preview_archive(&input, 16, |_, _| true).unwrap();
+        let missing = result.sticker_info(0).unwrap();
+        assert_eq!(missing.nominal_size, [512, 512]);
+        assert_eq!((missing.byte_length, missing.sha256_base64), (0, None));
+        let empty = result.sticker_info(1).unwrap();
+        assert_eq!(empty.byte_length, 0);
+        assert_eq!(
+            empty.sha256_base64,
+            Some("47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=")
+        );
+        let info = result.sticker_info(2).unwrap();
+        assert_eq!(info.byte_length, 8);
+        assert_eq!(
+            info.sha256_base64,
+            Some("TEtqO+ExSrhhOL70MU3eAi5gCWDYaJosj4YxgC0g2rY=")
+        );
+        assert!(std::ptr::eq(
+            info.sha256_base64.unwrap(),
+            result.sticker_info(3).unwrap().sha256_base64.unwrap()
+        ));
+        assert!(result.sticker_info(4).is_none());
+        assert_eq!(format!("{info:?}"), "PackStickerInfo([redacted])");
+    }
+    #[test]
+    fn digest_includes_trailing_bytes_after_android_read_block() {
+        let input = archive(&[("a.webp", &[42; 8193])]);
+        let result = pack(&["a.webp"])
+            .read_archive(&input, 32, |_, _| true)
+            .unwrap();
+        let info = result.sticker_info(0).unwrap();
+        assert_eq!(info.byte_length, 8193);
+        assert_eq!(
+            info.sha256_base64,
+            Some("ODQsI9A/OEHovRl40YOxOg3HnRmC9OhslPtzwJK+t7k=")
+        );
     }
     #[test]
     fn references_require_direct_children() {

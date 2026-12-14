@@ -1,0 +1,19 @@
+# APK-derived structural disassembly: LX/MXA;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A06(VLL) flags=0x19 registers=5
+  # full signature: LX/MXA;->A06(Ljava/io/InputStream;Ljava/security/MessageDigest;)V
+  0000..0006 op=71 invoke-static {v4}, LX/3q3;->A1S(Ljava/lang/Object;)Z
+  0006..0008 op=0a move-result v2
+  0008..000c op=13 const/16 v0, #0x2000
+  000c..0010 op=23 new-array v1, v0, [B
+  0010..0016 op=6e invoke-virtual {v3, v1}, Ljava/io/InputStream;->read([B)I
+  0016..0018 op=0a move-result v0
+  0018..001c op=3a if-ltz v0, +0x6
+  001c..0022 op=6e invoke-virtual {v4, v1, v2, v0}, Ljava/security/MessageDigest;->update([BII)V
+  0022..0024 op=28 goto -0x9
+  0024..0026 op=0e return-void
+  # exception table: 0 try range(s)
+.end method
