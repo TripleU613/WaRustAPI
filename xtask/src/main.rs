@@ -92,6 +92,9 @@ enum Cmd {
             allow_negative_numbers = true
         )]
         count: Option<i32>,
+        /// Preserve visible fractional digits when picking a plural template.
+        #[arg(long, requires = "locale", conflicts_with_all = ["category", "count"], allow_negative_numbers = true)]
+        decimal: Option<String>,
         apk: PathBuf,
         #[arg(long, default_value = "0x7f125273")]
         id: String,
@@ -453,6 +456,7 @@ fn main() -> ExitCode {
             night,
             category,
             count,
+            decimal,
         } => translation_index::run(
             &apk,
             &id,
@@ -463,6 +467,7 @@ fn main() -> ExitCode {
             translation_index::Choice {
                 form: category.as_deref(),
                 count,
+                decimal: decimal.as_deref(),
             },
         ),
         Cmd::ApkFileIndex { apk } => apk_files::export(&apk),

@@ -1210,3 +1210,38 @@ any fallback to the group's other form.
 category as the pack. Android Resources.getQuantityString has its own
 runtime rules. Device agreement, fractional quantities, counts outside
 i32 and final argument formatting are unverified.
+
+## Application decimal counts
+
+**Confirmed by static inspection.** Android 2.26.43.72
+[0Pq.A01](apk/2.26.43.72-voice-plural/plural0PqA01.txt) at 00d4–0194
+separates numeric strings at the point. The decimal branch passes a
+double, visible fractional digit count, whole component, fraction and
+fraction stripped of trailing zeros to
+[1VS.A01](apk/2.26.43.72-voice-plural/plural1VSA01.txt).
+The latter two operands are integers. Keep the visible length separately.
+For example, the Serbian branch uses the untrimmed fractional remainder
+at 0a02. Gaelic at 0958–097c compares the double against 1, 11, 2 and 12
+before the whole-component comparison. Thus a rounded input such as
+0.999999999999999999 can select one even with a zero whole component.
+
+**Observed offline.** The independent DEX interpreter used the retained
+method with signed remainders and decimal operands. For each switch ID
+0 through 35 the 156 whole values and 27 fractional spellings listed
+in the decimal bytecode_fingerprint test yielded 151,632 category bytes
+in loop order. Rust matched every byte. Reference SHA-256
+`1465d30ebc2566e99a2898e436d6e0ea24db3f2c6a6c8ad2f532c123ad16d553`.
+The integer regression remains separate.
+
+Run `cargo run --locked -p xtask -- apk-translation-index WhatsApp.1.apk --decode-text --locale sr --id 0x7f100374 --decimal 1.10`.
+This selected other. Replacing 1.10 with 1.1 selected one.
+At 0x7f100000 the 1.10 query selected a pack template and classified
+all 67 direct rows independently. JSON retains the decimal as a string.
+
+**Inferred and unknown.** This models pack category selection for ASCII
+decimal spellings with an optional signed i32 whole component and a
+nonempty unsigned fraction fitting a Java long. Integer strings use
+--count. [0Fc.A0S](apk/2.26.43.72-translation-quantities/quantity0FcA0S.txt)
+also has framework and formatting paths. Using the pack category for
+compiled templates is an offline approximation. Runtime framework
+selection, larger operands and placeholder substitution remain open.

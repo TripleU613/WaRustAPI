@@ -65,15 +65,26 @@ fn selection(tag: &str) -> Result<(&str, &str, &str), String> {
 pub struct Choice<'a> {
     pub form: Option<&'a str>,
     pub count: Option<i32>,
+    pub decimal: Option<&'a str>,
 }
 
 fn slot(q: Quantity) -> &'static str {
     ["other", "zero", "one", "two", "few", "many"][q as usize]
 }
 
-fn automatic(tag: &str, count: i32) -> Result<Quantity, String> {
+#[derive(Clone, Copy)]
+enum Number<'a> {
+    Integer(i32),
+    Decimal(&'a str),
+}
+fn automatic(tag: &str, count: Number<'_>) -> Result<Quantity, String> {
     let (lang, region, _) = selection(tag)?;
-    plural::integer(lang, region, count).ok_or_else(|| format!("no integer plural rule for {tag}"))
+    match count {
+        Number::Integer(n) => plural::integer(lang, region, n)
+            .ok_or_else(|| format!("no integer plural rule for {tag}")),
+        Number::Decimal(s) => plural::decimal(lang, region, s)
+            .ok_or_else(|| format!("invalid decimal or unknown plural rule for {tag}")),
+    }
 }
 
 pub fn run(
@@ -97,12 +108,22 @@ pub fn run(
     let selected = parts
         .filter(|_| in_pack)
         .and_then(|(l, r, s)| Translations::for_locale(l, r, s));
-    let Choice { form, count } = choice;
+    let Choice {
+        form,
+        count,
+        decimal,
+    } = choice;
+    let count = count
+        .map(Number::Integer)
+        .or_else(|| decimal.map(Number::Decimal));
     let category = if let Some(n) = count {
         if id >> 16 != 0x7f10 {
-            return Err("--count requires a plural ID".into());
+            return Err("numeric selection requires a plural ID".into());
         }
-        Some(automatic(locale.ok_or("--count requires --locale")?, n)?)
+        Some(automatic(
+            locale.ok_or("numeric selection requires --locale")?,
+            n,
+        )?)
     } else if id >> 16 == 0x7f10 {
         Some(match form.unwrap_or("other") {
             "other" => Quantity::Other,
@@ -229,7 +250,10 @@ pub fn run(
             "qualifier":compiled.as_ref().filter(|_|translated.is_none()).map(|c|&c.qualifier),"text":translated.as_ref().or_else(||compiled.as_ref().map(|c|&c.text))});
         }
         if let Some((n, q)) = count.zip(category) {
-            output["count"] = n.into();
+            match n {
+                Number::Integer(i) => output["count"] = i.into(),
+                Number::Decimal(s) => output["decimal"] = s.into(),
+            }
             output["category"] = slot(q).into();
         }
         if let Some(form) = form {

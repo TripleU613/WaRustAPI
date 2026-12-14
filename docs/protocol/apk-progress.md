@@ -6,7 +6,7 @@ This measures traceability. A link alone cannot establish implementation, test c
 
 | Directory | Linked | Files linked | Bundle | REA | Unlinked |
 |---|---|---:|---:|---:|---:|
-| **All** | `███████···` 77% | 316/406 | 308 | 17 | 90 |
+| **All** | `███████···` 77% | 316/407 | 308 | 17 | 91 |
 | binary | `████████··` 80% | 4/5 | 4 | 0 | 1 |
 | fingerprint | `··········` 0% | 0/1 | 0 | 0 | 1 |
 | fingerprint/qr | `··········` 0% | 0/2 | 0 | 0 | 2 |
@@ -24,6 +24,7 @@ This measures traceability. A link alone cannot establish implementation, test c
 | model/sticker_pack/archive | `██████████` 100% | 8/8 | 8 | 0 | 0 |
 | model/voice_segments | `██████████` 100% | 9/9 | 9 | 0 | 0 |
 | model/voice_segments/duration | `██████████` 100% | 3/3 | 3 | 0 | 0 |
+| model/voice_segments/duration/plural | `··········` 0% | 0/1 | 0 | 0 | 1 |
 | model/voice_segments/duration/translations | `█████·····` 50% | 1/2 | 1 | 0 | 1 |
 | model/voice_segments/duration/translations/archive | `··········` 0% | 0/1 | 0 | 0 | 1 |
 | model/voice_segments/duration/translations/archive/method42 | `··········` 0% | 0/2 | 0 | 0 | 2 |
@@ -98,6 +99,10 @@ Check each file for existing evidence before scheduling research. Infrastructure
 ### model/poll_results/emoji
 
 - [`table.rs`](../../crates/whatsapp-api/src/model/poll_results/emoji/table.rs)
+
+### model/voice_segments/duration/plural
+
+- [`decimal.rs`](../../crates/whatsapp-api/src/model/voice_segments/duration/plural/decimal.rs)
 
 ### model/voice_segments/duration/translations
 

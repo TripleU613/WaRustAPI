@@ -1,5 +1,7 @@
 **Animated WAS timing (2026-12-14, offline).** [Scalar keyframes](docs/protocol/sticker-packs.md#animated-time-remapping) support holds, linear segments, cubic easing and incoming control correction on backwards paths. Expressions and unsupported curves retain the host fallback.
 
+**Decimal plural rules (2026-12-14, offline).** [Decimal selection](docs/protocol/media-display.md#application-decimal-counts) preserves visible fractional digits. All 151,632 comparisons matched the retained APK method. Android framework fallback and final formatting remain unverified.
+
 **Count-based template selection (2026-12-14, offline).** [Signed integer rules](docs/protocol/media-display.md#application-integer-counts) select a category per locale and support the full i32 range. All 309,816 bytecode comparisons matched. Decimal input remains open.
 
 **Compiled locale and night text (2026-12-14, offline).** [135 nondefault tables](docs/protocol/media-display.md#compiled-resource-qualifiers) add 50,481 strings and 340 plural groups. The CLI accepts compiled-only IDs, quantity categories and night mode. Selection order is inferred.

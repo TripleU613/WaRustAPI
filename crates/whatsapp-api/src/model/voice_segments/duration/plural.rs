@@ -1,13 +1,23 @@
-//! Integer application and duration quantities from Android 2.26.43.72.
+//! Application and duration quantities from Android 2.26.43.72.
 use super::Quantity;
+mod decimal;
+pub use decimal::decimal;
+
+struct Rule {
+    id: u8,
+    integer: fn(i32) -> Quantity,
+}
+fn bind<const ID: u8>() -> Rule {
+    Rule {
+        id: ID,
+        integer: |n| select(ID, n),
+    }
+}
 
 /// Select the application pack slot for a signed integer and canonical locale.
 /// Unknown languages have no rule. Scripts do not displace the region.
 pub fn integer(language: &str, region: &str, count: i32) -> Option<Quantity> {
-    if language == "pt" && super::language::european_portuguese(region) {
-        return Some(select(31, count));
-    }
-    Some(rule(language)?(count))
+    Some((mapped(language, region)?.integer)(count))
 }
 
 /// Resolve a canonical language or region tag for [super::Locale::quantity].
@@ -16,29 +26,27 @@ pub fn integer(language: &str, region: &str, count: i32) -> Option<Quantity> {
 pub fn rule(tag: &str) -> Option<fn(i32) -> Quantity> {
     let mut parts = tag.split(['-', '_']);
     let lang = parts.next()?;
+    Some(mapped(lang, parts.next().unwrap_or(""))?.integer)
+}
+
+fn mapped(lang: &str, region: &str) -> Option<Rule> {
     // 0Q6.A00 expands pt_PT via 0Pt.<clinit>.
-    if lang == "pt"
-        && parts
-            .next()
-            .is_some_and(super::language::european_portuguese)
-    {
-        return Some(|n| select(31, n));
+    if lang == "pt" && super::language::european_portuguese(region) {
+        return Some(bind::<31>());
     }
     // 0Q6.<clinit> stores these language groups with the 1VS switch IDs.
     Some(match lang {
         "bm" | "bo" | "dz" | "id" | "ig" | "ii" | "in" | "ja" | "jbo" | "jv" | "jw" | "kde"
         | "kea" | "km" | "ko" | "lkt" | "lo" | "ms" | "my" | "nqo" | "osa" | "root" | "sah"
-        | "ses" | "sg" | "su" | "th" | "to" | "vi" | "wo" | "yo" | "yue" | "zh" => {
-            |n| select(10, n)
-        }
-        "am" | "as" | "bn" | "fa" | "gu" | "hi" | "kn" | "zu" => |n| select(21, n),
-        "ff" | "fr" | "hy" | "kab" => |n| select(29, n),
-        "pt" => |n| select(30, n),
+        | "ses" | "sg" | "su" | "th" | "to" | "vi" | "wo" | "yo" | "yue" | "zh" => bind::<10>(),
+        "am" | "as" | "bn" | "fa" | "gu" | "hi" | "kn" | "zu" => bind::<21>(),
+        "ff" | "fr" | "hy" | "kab" => bind::<29>(),
+        "pt" => bind::<30>(),
         "ast" | "ca" | "de" | "en" | "et" | "fi" | "fy" | "gl" | "ia" | "io" | "it" | "ji"
-        | "nl" | "sc" | "scn" | "sv" | "sw" | "ur" | "yi" => |n| select(31, n),
-        "si" => |n| select(32, n),
-        "ak" | "bho" | "guw" | "ln" | "mg" | "nso" | "pa" | "ti" | "wa" => |n| select(33, n),
-        "tzm" => |n| select(34, n),
+        | "nl" | "sc" | "scn" | "sv" | "sw" | "ur" | "yi" => bind::<31>(),
+        "si" => bind::<32>(),
+        "ak" | "bho" | "guw" | "ln" | "mg" | "nso" | "pa" | "ti" | "wa" => bind::<33>(),
+        "tzm" => bind::<34>(),
         "af" | "an" | "asa" | "az" | "bem" | "bez" | "bg" | "brx" | "ce" | "cgg" | "chr"
         | "ckb" | "dv" | "ee" | "el" | "eo" | "es" | "eu" | "fo" | "fur" | "gsw" | "ha" | "haw"
         | "hu" | "jgo" | "jmc" | "ka" | "kaj" | "kcg" | "kk" | "kkj" | "kl" | "ks" | "ksb"
@@ -46,34 +54,34 @@ pub fn rule(tag: &str) -> Option<fn(i32) -> Quantity> {
         | "ne" | "nn" | "nnh" | "no" | "nr" | "ny" | "nyn" | "om" | "or" | "os" | "pap" | "ps"
         | "rm" | "rof" | "rwk" | "saq" | "sd" | "sdh" | "seh" | "sn" | "so" | "sq" | "ss"
         | "ssy" | "st" | "syr" | "ta" | "te" | "teo" | "tig" | "tk" | "tn" | "tr" | "ts" | "ug"
-        | "uz" | "ve" | "vo" | "vun" | "wae" | "xh" | "xog" => |n| select(35, n),
-        "da" => |n| select(0, n),
-        "is" => |n| select(1, n),
-        "mk" => |n| select(2, n),
-        "ceb" | "fil" | "tl" => |n| select(3, n),
-        "lv" | "prg" => |n| select(4, n),
-        "lag" => |n| select(5, n),
-        "ksh" => |n| select(6, n),
-        "iu" | "naq" | "se" | "sma" | "smi" | "smj" | "smn" | "sms" => |n| select(7, n),
-        "shi" => |n| select(8, n),
-        "mo" | "ro" => |n| select(9, n),
-        "bs" | "hr" | "sh" | "sr" => |n| select(11, n),
-        "gd" => |n| select(12, n),
-        "sl" => |n| select(13, n),
-        "dsb" | "hsb" => |n| select(14, n),
-        "he" | "iw" => |n| select(15, n),
-        "cs" | "sk" => |n| select(16, n),
-        "pl" => |n| select(17, n),
-        "be" => |n| select(18, n),
-        "lt" => |n| select(19, n),
-        "mt" => |n| select(20, n),
-        "ru" | "uk" => |n| select(22, n),
-        "br" => |n| select(23, n),
-        "ga" => |n| select(24, n),
-        "gv" => |n| select(25, n),
-        "kw" => |n| select(26, n),
-        "ar" | "ars" => |n| select(27, n),
-        "cy" => |n| select(28, n),
+        | "uz" | "ve" | "vo" | "vun" | "wae" | "xh" | "xog" => bind::<35>(),
+        "da" => bind::<0>(),
+        "is" => bind::<1>(),
+        "mk" => bind::<2>(),
+        "ceb" | "fil" | "tl" => bind::<3>(),
+        "lv" | "prg" => bind::<4>(),
+        "lag" => bind::<5>(),
+        "ksh" => bind::<6>(),
+        "iu" | "naq" | "se" | "sma" | "smi" | "smj" | "smn" | "sms" => bind::<7>(),
+        "shi" => bind::<8>(),
+        "mo" | "ro" => bind::<9>(),
+        "bs" | "hr" | "sh" | "sr" => bind::<11>(),
+        "gd" => bind::<12>(),
+        "sl" => bind::<13>(),
+        "dsb" | "hsb" => bind::<14>(),
+        "he" | "iw" => bind::<15>(),
+        "cs" | "sk" => bind::<16>(),
+        "pl" => bind::<17>(),
+        "be" => bind::<18>(),
+        "lt" => bind::<19>(),
+        "mt" => bind::<20>(),
+        "ru" | "uk" => bind::<22>(),
+        "br" => bind::<23>(),
+        "ga" => bind::<24>(),
+        "gv" => bind::<25>(),
+        "kw" => bind::<26>(),
+        "ar" | "ars" => bind::<27>(),
+        "cy" => bind::<28>(),
         _ => return None,
     })
 }
