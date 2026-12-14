@@ -3050,6 +3050,20 @@
       "description": "Decorate UTF-16 text with a status reply, group or community invite, listed host or title prefix. Preserve original text when required boundaries are unavailable. Output may include private URLs."
     },
     {
+      "symbol": "whatsapp_api::model::sticker_pack::StickerPack::preview_archive",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Resolve a validated local ZIP while preserving missing sticker positions and an optional tray. Requires sticker-archives."
+    },
+    {
+      "symbol": "whatsapp_api::model::sticker_pack::PackArchive::sticker_slots",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Iterate manifest slots in order including unavailable entries. Requires sticker-archives."
+    },
+    {
       "symbol": "whatsapp_api::model::sticker_pack::StickerPack::read_archive",
       "x-cli": null,
       "x-transport": ["library"],

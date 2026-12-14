@@ -46,7 +46,7 @@ pub enum PackArchiveError {
 /// Existing validated entries indexed in manifest order. No paths are opened.
 pub struct PackArchive {
     files: Vec<Vec<u8>>,
-    stickers: Vec<usize>,
+    stickers: Vec<Option<usize>>,
     tray: Option<usize>,
 }
 impl std::fmt::Debug for PackArchive {
@@ -57,7 +57,17 @@ impl std::fmt::Debug for PackArchive {
 impl PackArchive {
     /// Look up an item by zero-based manifest position.
     pub fn sticker(&self, index: usize) -> Option<&[u8]> {
-        self.stickers.get(index).map(|&i| self.files[i].as_slice())
+        self.stickers
+            .get(index)
+            .copied()
+            .flatten()
+            .map(|i| self.files[i].as_slice())
+    }
+    /// Iterate in manifest order, retaining unavailable preview slots.
+    pub fn sticker_slots(&self) -> impl ExactSizeIterator<Item = Option<&[u8]>> {
+        self.stickers
+            .iter()
+            .map(|index| index.map(|i| self.files[i].as_slice()))
     }
     /// Tray bytes if the manifest specifies a tray label.
     pub fn tray(&self) -> Option<&[u8]> {
@@ -78,7 +88,29 @@ impl StickerPack {
         &self,
         bytes: &[u8],
         limit_kib: u32,
+        validate: impl FnMut(PackMedia, &[u8]) -> bool,
+    ) -> Result<PackArchive, PackArchiveError> {
+        self.resolve_archive(bytes, limit_kib, validate, false)
+    }
+
+    /// Map a previously authenticated plaintext ZIP for display. Missing or
+    /// non-child manifest references have no bytes. Entry validation, KiB
+    /// limits and the supplied WebP/WAS checks are identical to read_archive.
+    pub fn preview_archive(
+        &self,
+        bytes: &[u8],
+        limit_kib: u32,
+        validate: impl FnMut(PackMedia, &[u8]) -> bool,
+    ) -> Result<PackArchive, PackArchiveError> {
+        self.resolve_archive(bytes, limit_kib, validate, true)
+    }
+
+    fn resolve_archive(
+        &self,
+        bytes: &[u8],
+        limit_kib: u32,
         mut validate: impl FnMut(PackMedia, &[u8]) -> bool,
+        preview: bool,
     ) -> Result<PackArchive, PackArchiveError> {
         use PackArchiveError::*;
         if bytes.len() as u64 > MAX_BYTES {
@@ -158,14 +190,24 @@ impl StickerPack {
         // 90t.A00 resolves the tray and each A1K.A04 relative to the pack.
         let lookup = |label: &str| {
             // 9eU.A00 requires the canonical parent to be the pack directory.
-            if !relative(label) || label.contains('/') {
-                return Err(Label);
+            let resolved = if !relative(label) || label.contains('/') {
+                Err(Label)
+            } else {
+                names.get(label).copied().ok_or(Missing)
+            };
+            // 90t.A00 016e clears the file, 0278 still appends the item.
+            // At 02a2 a failed tray lookup resumes mapping without a path.
+            if preview {
+                Ok(resolved.ok())
+            } else {
+                resolved.map(Some)
             }
-            names.get(label).copied().ok_or(Missing)
         };
-        let tray = (!self.tray_icon_file_name.is_empty())
-            .then(|| lookup(&self.tray_icon_file_name))
-            .transpose()?;
+        let tray = if self.tray_icon_file_name.is_empty() {
+            None
+        } else {
+            lookup(&self.tray_icon_file_name)?
+        };
         let stickers = self
             .stickers
             .iter()
@@ -252,6 +294,44 @@ mod tests {
         assert_eq!(result.sticker(3), None);
         assert_eq!(result.tray(), Some(PNG));
         assert_eq!(format!("{result:?}"), "PackArchive([redacted])");
+    }
+    #[test]
+    fn preview_preserves_unresolved_positions_and_repeated_references() {
+        let mut p = pack(&["missing.png", "ok.png", "sub/i.png", "", "ok.png"]);
+        p.tray_icon_file_name = "absent.png".into();
+        let input = archive(&[("ok.png", PNG), ("sub/i.png", PNG)]);
+        let result = p.preview_archive(&input, 16, |_, _| false).unwrap();
+        assert_eq!(result.tray(), None);
+        assert_eq!(result.sticker_slots().len(), 5);
+        assert_eq!(
+            result.sticker_slots().collect::<Vec<_>>(),
+            [None, Some(PNG), None, None, Some(PNG)]
+        );
+        assert_eq!(result.sticker(4), Some(PNG));
+        assert!(matches!(
+            p.read_archive(&input, 16, |_, _| false),
+            Err(PackArchiveError::Missing)
+        ));
+        p.tray_icon_file_name = "ok.png".into();
+        assert_eq!(
+            p.preview_archive(&input, 16, |_, _| false).unwrap().tray(),
+            Some(PNG)
+        );
+    }
+    #[test]
+    fn preview_still_checks_unreferenced_entries() {
+        let p = pack(&["missing.png"]);
+        for (name, expected) in [
+            ("../bad.png", PackArchiveError::Label),
+            ("bad.webp", PackArchiveError::Media),
+            ("bad.png", PackArchiveError::Media),
+        ] {
+            assert_eq!(
+                p.preview_archive(&archive(&[(name, b"bad")]), 16, |_, _| false)
+                    .unwrap_err(),
+                expected
+            );
+        }
     }
     #[test]
     fn references_require_direct_children() {
