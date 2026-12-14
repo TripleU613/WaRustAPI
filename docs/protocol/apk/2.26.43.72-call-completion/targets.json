@@ -1,0 +1,93 @@
+{
+  "completionFDMA02": {
+    "class": "LX/FDM;",
+    "file": "completionFDMA02.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A02",
+    "method_shorty": "VLL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/render.rs"
+    ]
+  },
+  "completionFDMA03": {
+    "class": "LX/FDM;",
+    "file": "completionFDMA03.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A03",
+    "method_shorty": "VL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/render.rs"
+    ]
+  },
+  "completionFDMA07": {
+    "class": "LX/FDM;",
+    "file": "completionFDMA07.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A07",
+    "method_shorty": "V",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/render.rs"
+    ]
+  },
+  "completionFDMA08": {
+    "class": "LX/FDM;",
+    "file": "completionFDMA08.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A08",
+    "method_shorty": "V",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/render.rs"
+    ]
+  },
+  "completionFJUaccept": {
+    "class": "LX/FJU;",
+    "file": "completionFJUaccept.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "accept",
+    "method_shorty": "VL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/render.rs"
+    ]
+  },
+  "completionFJVaccept": {
+    "class": "LX/FJV;",
+    "file": "completionFJVaccept.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "accept",
+    "method_shorty": "VL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/render.rs"
+    ]
+  },
+  "completionFeYrun": {
+    "class": "LX/FeY;",
+    "file": "completionFeYrun.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "run",
+    "method_shorty": "V",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/render.rs"
+    ]
+  }
+}

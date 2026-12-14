@@ -2850,3 +2850,23 @@ Run xtask apk-call-orientation with
 Expect new_preview [true,false] and attach_preview.
 **Unknown** native allocation and completion results. Inputs supply
 predicate values. Binding submission does not imply a successful callback.
+
+### Video port completion
+
+**Confirmed** in [Android 2.26.43.72](apk/2.26.43.72-call-completion/).
+FDM.A08 checks the camera override and preview before readyToNotify.
+It calls notifyWhenReady or enters A02. FJU.accept case 0 increments
+A0D on every result. Zero registers the camera error listener, reports
+the count and resets it. A nonzero result below attempt ten posts FeY(44)
+after 500 ms. At ten or above it emits FDI(true) without resetting.
+FeY.run case 44 uses the current A0K and enters A02 without a readiness
+check. A03 removes listener and callbacks but preserves A0D. A07 has no explicit listener removal. It clears the
+queue and counter. FJV.accept case 1 starts the captured peer on zero
+and emits FDI(false) otherwise.
+
+Run xtask apk-call-orientation with
+`{"mode":2,"active":false,"transitions":[{"render":{"state":{"preview":true},"actions":[{"start_preview":[false,true,false]},{"preview_result":1},{"retry_preview":[false,false]},{"preview_result":0}]}}]}`.
+Expect attach_preview, retry_after 500, attach_preview and preview_ready 2.
+**Inferred** pending counts assume successful handler posts. Supply results
+and due callbacks explicitly in order. **Unknown** native outcomes, timing
+and concurrent camera listener changes.

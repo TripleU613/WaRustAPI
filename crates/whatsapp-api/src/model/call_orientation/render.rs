@@ -2,10 +2,56 @@
 use serde::{Deserialize, Serialize};
 use std::collections::{BTreeMap, BTreeSet};
 
+/// Local preview callback progress.
+#[derive(Debug, Default, Deserialize, Serialize, PartialEq, Eq)]
+#[serde(default, deny_unknown_fields)]
+pub struct Progress {
+    /// FDM.A0D count since success or manager reset.
+    pub attempts: i32,
+    /// Outstanding FeY(44) posts assuming handler acceptance.
+    pub pending: u32,
+    /// Camera error listener registration.
+    pub listening: bool,
+}
+
+impl Progress {
+    fn idle(&self) -> bool {
+        *self == Self::default()
+    }
+
+    fn complete(&mut self, result: i32) -> Effect {
+        // FJU.accept 04fc increments even on success, matching AtomicInteger.
+        self.attempts = self.attempts.wrapping_add(1);
+        if result == 0 {
+            self.listening = true;
+            Effect::PreviewReady(std::mem::take(&mut self.attempts))
+        } else if self.attempts < 10 {
+            // 057a..05f8 posts FeY(44) after 0x1f4 ms.
+            self.pending = self.pending.saturating_add(1);
+            Effect::RetryAfter(500)
+        } else {
+            Effect::PortError(true)
+        }
+    }
+}
+
+fn bind_preview(suppressed: bool, denied: bool) -> Effect {
+    if suppressed {
+        Effect::Suppressed
+    } else if denied {
+        Effect::Denied
+    } else {
+        Effect::AttachPreview
+    }
+}
+
 /// A single manager instance. Keys are participant ordinals.
 #[derive(Debug, Default, Deserialize, Serialize, PartialEq, Eq)]
 #[serde(default, deny_unknown_fields)]
 pub struct State {
+    /// Callback progress omitted when idle.
+    #[serde(skip_serializing_if = "Progress::idle")]
+    pub progress: Progress,
     /// FDM.A04 predicate.
     pub local: BTreeSet<u32>,
     /// A0A peer ports mapped to hasValidSurface().
@@ -81,6 +127,14 @@ pub struct Lookup {
 #[derive(Debug, Deserialize)]
 #[serde(rename_all = "snake_case", deny_unknown_fields)]
 pub enum Action {
+    /// A08 override, readyToNotify and permission denial.
+    StartPreview(bool, bool, bool),
+    /// FJU.accept native result.
+    PreviewResult(i32),
+    /// FJV.accept captured participant and result.
+    PeerResult(u32, i32),
+    /// Dispatch one due FeY(44) with current override and permission denial.
+    RetryPreview(bool, bool),
     /// A00 port lookup.
     Lookup(Lookup),
     /// A02 supplied port key, virtual camera override and permission denial.
@@ -109,6 +163,16 @@ pub enum Action {
 #[derive(Debug, Serialize, PartialEq, Eq)]
 #[serde(rename_all = "snake_case")]
 pub enum Effect {
+    /// A08 requested a readiness notification.
+    NotifyWhenReady,
+    /// Completed preview attempt count before reset.
+    PreviewReady(i32),
+    /// Handler delay in milliseconds.
+    RetryAfter(u32),
+    /// FDI event flag, true for local.
+    PortError(bool),
+    /// Started the captured participant's stream.
+    PeerStarted(u32),
     /// Returned getSelfVideoPort directly.
     CameraPort,
     /// Cached new peer.
@@ -198,6 +262,38 @@ impl State {
 
     fn apply(&mut self, action: Action) -> Effect {
         match action {
+            Action::PreviewResult(result) => self.progress.complete(result),
+            // FJV.accept 0088..00ce uses the captured key without a cache check.
+            Action::PeerResult(key, result) => {
+                if result == 0 {
+                    Effect::PeerStarted(key)
+                } else {
+                    Effect::PortError(false)
+                }
+            }
+            Action::StartPreview(suppressed, ready, denied) => {
+                if suppressed {
+                    Effect::Suppressed
+                } else if !self.preview {
+                    Effect::None
+                } else if ready {
+                    bind_preview(false, denied)
+                } else {
+                    Effect::NotifyWhenReady
+                }
+            }
+            Action::RetryPreview(suppressed, denied) => {
+                // FeY.run 001a..0030 reads the current A0K and calls A02 directly.
+                if self.progress.pending == 0 {
+                    return Effect::None;
+                }
+                self.progress.pending -= 1;
+                if self.preview {
+                    bind_preview(suppressed, denied)
+                } else {
+                    Effect::None
+                }
+            }
             Action::Lookup(input) => self.lookup(input),
             Action::PreRender(info) => {
                 if self.preview {
@@ -209,13 +305,7 @@ impl State {
             // A02 checks override before permission, then registers a completion listener.
             Action::Attach(key, suppressed, denied) => {
                 if self.local.contains(&key) {
-                    if suppressed {
-                        Effect::Suppressed
-                    } else if denied {
-                        Effect::Denied
-                    } else {
-                        Effect::AttachPreview
-                    }
+                    bind_preview(suppressed, denied)
                 } else if self.guarded.contains(&key) {
                     Effect::None
                 } else {
@@ -260,6 +350,9 @@ impl State {
                 // BtJ 004c jumps to unbind even when A0C also contains this key.
                 if self.local.contains(&key) {
                     if self.preview {
+                        // A03 removes the listener and posts but leaves A0D intact.
+                        self.progress.listening = false;
+                        self.progress.pending = 0;
                         Effect::ClearPreview
                     } else {
                         Effect::None
@@ -306,6 +399,8 @@ impl State {
             }
             // A07 clears A0A and A0C, leaving the distinct A0B map intact.
             Action::Reset(camera) => {
+                self.progress.pending = 0;
+                self.progress.attempts = 0;
                 self.guarded.clear();
                 Effect::Reset(
                     std::mem::take(&mut self.peers).into_keys().collect(),
@@ -336,6 +431,58 @@ impl History {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn reset_leaves_explicit_listener_registration_unchanged() {
+        let mut state = State::default();
+        state.apply(Action::PreviewResult(0));
+        state.apply(Action::PreviewResult(1));
+        state.apply(Action::Reset(false));
+        assert_eq!(
+            state.progress,
+            Progress {
+                listening: true,
+                ..Progress::default()
+            }
+        );
+    }
+
+    #[test]
+    fn preview_failure_threshold_and_delayed_dispatch() {
+        let mut state = State {
+            local: [1].into(),
+            preview: true,
+            ..State::default()
+        };
+        for _ in 1..10 {
+            assert_eq!(
+                state.apply(Action::PreviewResult(-1)),
+                Effect::RetryAfter(500)
+            );
+            assert_eq!(
+                state.apply(Action::RetryPreview(false, false)),
+                Effect::AttachPreview
+            );
+        }
+        assert_eq!(
+            state.apply(Action::PreviewResult(1)),
+            Effect::PortError(true)
+        );
+        assert_eq!(
+            state.apply(Action::RetryPreview(false, false)),
+            Effect::None
+        );
+        assert_eq!(
+            state.apply(Action::PreviewResult(0)),
+            Effect::PreviewReady(11)
+        );
+        assert!(state.progress.listening);
+        state.apply(Action::PreviewResult(1));
+        state.apply(Action::Detach(1));
+        assert_eq!(state.progress.pending, 0);
+        assert!(!state.progress.listening);
+        assert_eq!(state.progress.attempts, 1);
+    }
+
     #[test]
     fn camera_precedes_cache_and_override_precedes_permission() {
         let mut state = State {

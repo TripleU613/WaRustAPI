@@ -1,0 +1,46 @@
+{
+  "completionFDMA02.txt": {
+    "bytes": 4337,
+    "sha256": "e73fa6d5010c1f86f995d73a785b406613861e0438a10b858c6c504ed1fcb1f2"
+  },
+  "completionFDMA03.txt": {
+    "bytes": 1801,
+    "sha256": "405cdf236374a2cfdec0eb238bb30e839e80b1d2bb0768949d6760e405a61205"
+  },
+  "completionFDMA07.txt": {
+    "bytes": 3708,
+    "sha256": "c183ffb98f2f4ad9f7146281049cb6c3b462b8f7fd908506867c36b553b65dd6"
+  },
+  "completionFDMA08.txt": {
+    "bytes": 1836,
+    "sha256": "0cfbf1f256df1e8e5cfe65de9ca4a3a80a84b0051ecbb0d5d3cb680bbc43163d"
+  },
+  "completionFJUaccept.txt": {
+    "bytes": 36614,
+    "sha256": "b772cce844399b2182ef180143cc2ff1715f5beff0559d1406a10218ac0e584f"
+  },
+  "completionFJVaccept.txt": {
+    "bytes": 3573,
+    "sha256": "28561f1583b2c87334a7e6f57ff3de915fa2fbb6c8c09688ffc584f3307b6e11"
+  },
+  "completionFeYrun.txt": {
+    "bytes": 44106,
+    "sha256": "40768382665244c7f2231ad2e8a3d7c48aa9fcdb060614a9bc1c2d5efadf7aaa"
+  },
+  "inventory.json": {
+    "bytes": 2741,
+    "sha256": "362fcbfe5a062331bf8c4ee4c0eb6b616ee57b7a34d020c1a8b631aa9740a13a"
+  },
+  "manifest.json": {
+    "bytes": 1000,
+    "sha256": "af9eafff8b7060c2d4513d4adb98ec0d35c98c8b86dcf2b4ab47a31ae8fd25ef"
+  },
+  "targets.json": {
+    "bytes": 2574,
+    "sha256": "ffc51065e1315282d88d7f8dd80dc90a9161e6260a5852939bb07c2884e9dc0c"
+  },
+  "tokens.json": {
+    "bytes": 23020,
+    "sha256": "eb23b56ce46354e68e6c09f38d69e568e8c3a7c012bc02450e15454531cb002a"
+  }
+}

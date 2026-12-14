@@ -1,0 +1,29 @@
+# APK-derived structural disassembly: LX/FDM;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A08(V) flags=0x11 registers=3
+  # full signature: LX/FDM;->A08()V
+  0000..0004 op=54 iget-object v0, v2, LX/FDM;->A07:LX/05a;
+  0004..000a op=71 invoke-static {v0}, LX/05a;->A03(LX/05a;)Ljava/lang/Object;
+  000a..000c op=0c move-result-object v0
+  000c..0010 op=1f check-cast v0, Lcom/whatsapp/calling/camera/VoipCameraManager;
+  0010..0014 op=54 iget-object v0, v0, Lcom/whatsapp/calling/camera/VoipCameraManager;->isCodecAvatarVirtualCameraOverride:Ljava/util/concurrent/atomic/AtomicBoolean;
+  0014..001a op=6e invoke-virtual {v0}, Ljava/util/concurrent/atomic/AtomicBoolean;->get()Z
+  001a..001c op=0a move-result v0
+  001c..0020 op=39 if-nez v0, +0xc
+  0020..0024 op=54 iget-object v1, v2, LX/FDM;->A0K:Lcom/whatsapp/calling/infra/videoport/VideoPort;
+  0024..0028 op=39 if-nez v1, +0x9
+  0028..002e op=1b const-string/jumbo v0, "voip/VideoPortManager/startCameraPreview no self video port"
+  002e..0034 op=71 invoke-static {v0}, Lcom/whatsapp/infra/logging/Log;->w(Ljava/lang/String;)V
+  0034..0036 op=0e return-void
+  0036..003c op=72 invoke-interface {v1}, Lcom/whatsapp/calling/infra/videoport/VideoPort;->readyToNotify()Z
+  003c..003e op=0a move-result v0
+  003e..0042 op=38 if-eqz v0, +0x6
+  0042..0048 op=71 invoke-static {v1, v2}, LX/FDM;->A02(Lcom/whatsapp/calling/infra/videoport/VideoPort;LX/FDM;)V
+  0048..004a op=0e return-void
+  004a..0050 op=72 invoke-interface {v1}, Lcom/whatsapp/calling/infra/videoport/VideoPort;->notifyWhenReady()V
+  0050..0052 op=0e return-void
+  # exception table: 0 try range(s)
+.end method
