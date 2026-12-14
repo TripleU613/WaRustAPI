@@ -1,0 +1,34 @@
+# APK-derived structural disassembly: LX/As4;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method <init>(VLLLIZ) flags=0x10001 registers=7
+  # full signature: LX/As4;-><init>(Lcom/whatsapp/calling/ui/incallbanner/viewmodel/InCallBannerViewModelV2;Lcom/whatsapp/infra/core/jid/UserJid;LX/0cf;IZ)V
+  0000..0004 op=59 iput v5, v1, LX/As4;->$t:I
+  0004..0008 op=d9 rsub-int/lit8 v5, v5, #0x1
+  0008..000c op=38 if-eqz v5, +0xd
+  000c..0010 op=5c iput-boolean v6, v1, LX/As4;->A03:Z
+  0010..0014 op=5b iput-object v2, v1, LX/As4;->A04:Ljava/lang/Object;
+  0014..0018 op=5b iput-object v3, v1, LX/As4;->A01:Ljava/lang/Object;
+  0018..001a op=12 const/4 v0, #0x2
+  001a..0020 op=70 invoke-direct {v1, v0, v4}, LX/0cj;-><init>(ILX/0cf;)V
+  0020..0022 op=0e return-void
+  0022..0026 op=5b iput-object v2, v1, LX/As4;->A04:Ljava/lang/Object;
+  0026..002a op=5b iput-object v3, v1, LX/As4;->A01:Ljava/lang/Object;
+  002a..002e op=5c iput-boolean v6, v1, LX/As4;->A03:Z
+  002e..0030 op=28 goto -0xb
+  # exception table: 0 try range(s)
+.end method
+
+.method <init>(VLLLIZ) flags=0x10001 registers=7
+  # full signature: LX/As4;-><init>(Ljava/lang/Object;Ljava/lang/Object;LX/0cf;IZ)V
+  0000..0004 op=59 iput v5, v1, LX/As4;->$t:I
+  0004..0008 op=5b iput-object v2, v1, LX/As4;->A04:Ljava/lang/Object;
+  0008..000c op=5b iput-object v3, v1, LX/As4;->A01:Ljava/lang/Object;
+  000c..0010 op=5c iput-boolean v6, v1, LX/As4;->A03:Z
+  0010..0012 op=12 const/4 v0, #0x2
+  0012..0018 op=70 invoke-direct {v1, v0, v4}, LX/0cj;-><init>(ILX/0cf;)V
+  0018..001a op=0e return-void
+  # exception table: 0 try range(s)
+.end method

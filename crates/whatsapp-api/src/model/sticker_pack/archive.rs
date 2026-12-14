@@ -430,6 +430,25 @@ mod tests {
         };
         let store = open(true);
         assert!(store.write(|tx| install.save(tx, None)).unwrap());
+        let marker = || {
+            store
+                .read(|tx| Ok(InstalledPack::catalog(tx)?[0].1))
+                .unwrap()
+        };
+        assert!(marker());
+        assert!(
+            store
+                .write(|tx| install.pack().set_unseen(tx, false))
+                .unwrap()
+        );
+        assert!(!store.write(|tx| install.save(tx, None)).unwrap());
+        assert!(!marker());
+        assert!(
+            store
+                .write(|tx| install.save(tx, Some(install.pack())))
+                .unwrap()
+        );
+        assert!(marker());
         drop(store);
         open(false)
             .read(|tx| {

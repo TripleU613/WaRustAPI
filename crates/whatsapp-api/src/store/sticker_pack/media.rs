@@ -36,6 +36,7 @@ fn invalid() -> Error {
 /// are never interpreted as paths. Equal bytes share a pack-local record.
 pub struct PackInstallation<'a> {
     pub(super) pack: InstalledPack,
+    mark_unseen: bool,
     files: HashMap<Hash, &'a [u8]>,
 }
 impl std::fmt::Debug for PackInstallation<'_> {
@@ -105,7 +106,11 @@ impl<'a> PackInstallation<'a> {
             stickers: hashes,
             tray: tray_hash,
         });
-        Ok(Self { pack, files })
+        Ok(Self {
+            pack,
+            files,
+            mark_unseen: false,
+        })
     }
 
     /// Bind host-provided rows to a validated archive in 90t.A00 manifest order.
@@ -121,7 +126,10 @@ impl<'a> PackInstallation<'a> {
             .sticker_slots()
             .collect::<Option<Vec<_>>>()
             .ok_or_else(invalid)?;
-        Self::prepare(id, rows, slots, archive.tray(), frames)
+        // Android 2.26.43.72 Aje.run calls 9ww.A02 after the archive copy succeeds.
+        let mut install = Self::prepare(id, rows, slots, archive.tray(), frames)?;
+        install.mark_unseen = true;
+        Ok(install)
     }
 
     /// Prepared metadata, including the media index used for stale-write checks.
@@ -152,7 +160,7 @@ impl<'a> PackInstallation<'a> {
                 }
             }
         }
-        super::catalog::register(tx, &self.pack.id)?;
+        super::catalog::register(tx, &self.pack.id, self.mark_unseen)?;
         tx.put_json(Table::Checkpoints, &k, 1, &self.pack)?;
         Ok(true)
     }

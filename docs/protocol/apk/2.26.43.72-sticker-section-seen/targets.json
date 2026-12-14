@@ -1,0 +1,93 @@
+{
+  "preview9EXinit": {
+    "class": "LX/9EX;",
+    "file": "preview9EXinit.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "<init>",
+    "method_shorty": "VLL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/store/sticker_pack/seen.rs"
+    ]
+  },
+  "preview9d9A00": {
+    "class": "LX/9d9;",
+    "file": "preview9d9A00.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A00",
+    "method_shorty": "L",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/store/sticker_pack/seen.rs"
+    ]
+  },
+  "previewAI1onClick": {
+    "class": "LX/AI1;",
+    "file": "previewAI1onClick.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "onClick",
+    "method_shorty": "VL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/store/sticker_pack/seen.rs"
+    ]
+  },
+  "previewAjsrun": {
+    "class": "LX/Ajs;",
+    "file": "previewAjsrun.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "run",
+    "method_shorty": "V",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/store/sticker_pack/seen.rs"
+    ]
+  },
+  "previewAs4init": {
+    "class": "LX/As4;",
+    "file": "previewAs4init.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "<init>",
+    "method_shorty": "VLLLIZ",
+    "methods": 2,
+    "rust_files": [
+      "crates/whatsapp-api/src/store/sticker_pack/seen.rs"
+    ]
+  },
+  "previewAs4invokeSuspend": {
+    "class": "LX/As4;",
+    "file": "previewAs4invokeSuspend.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "invokeSuspend",
+    "method_shorty": "LL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/store/sticker_pack/seen.rs"
+    ]
+  },
+  "previewPickerA0B": {
+    "class": "Lcom/whatsapp/expressions/ui/app/tray/expression/stickers/StickerExpressionsFragment;",
+    "file": "previewPickerA0B.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0B",
+    "method_shorty": "VLLZ",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/store/sticker_pack/seen.rs"
+    ]
+  }
+}

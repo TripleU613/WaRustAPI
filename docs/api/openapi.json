@@ -2044,6 +2044,27 @@
       "description": "Replace all order rows while preserving unseen flags and rejecting stale ordering inputs."
     },
     {
+      "symbol": "whatsapp_api::store::sticker_pack::TraySection",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Section keys, first header position and ready picker selection against an installed snapshot. Successful archive saves mark a pack unseen."
+    },
+    {
+      "symbol": "whatsapp_api::store::sticker_pack::SectionSource",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Direct tap or deferred picker navigation."
+    },
+    {
+      "symbol": "whatsapp_api::store::sticker_pack::SeenChange",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Marker outcome for unchanged, seen or stale pack selections."
+    },
+    {
       "symbol": "whatsapp_api::store::sticker_pack::InstalledSticker",
       "x-cli": null,
       "x-transport": ["library"],

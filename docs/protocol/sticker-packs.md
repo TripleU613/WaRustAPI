@@ -686,3 +686,13 @@ avatar priority. The caller can distinguish unchanged, stale and staged writes.
 
 **Unknown.** Device gesture handling, refresh notifications and the ordering
 of equal positions from imported Android databases remain unverified.
+
+### Sticker section visibility
+
+**Confirmed in Android 2.26.43.72.** [Aje.run](apk/2.26.43.72-sticker-unseen-storage/previewAjerun.txt) exits on copy failure. After storing the header and any rows it calls [9ww.A02](apk/2.26.43.72-sticker-unseen-storage/preview9wwA02.txt) to insert the pack ID before assigning order. 9ww.A00 queries the unseen set and 9ww.A01 removes an ID.
+
+[StickerExpressionsFragment.A0B](apk/2.26.43.72-sticker-section-seen/previewPickerA0B.txt) counts all adapter rows until the first 9EM header matching [9d9.A00](apk/2.26.43.72-sticker-section-seen/preview9d9A00.txt). A miss falls back to position zero and still schedules selection. AI1.onClick passes true and Ajs.run passes false. In the 9Di branch of [As4.invokeSuspend](apk/2.26.43.72-sticker-section-seen/previewAs4invokeSuspend.txt), an empty 9vq.A01 list returns early. At 0658–069a only a 9EX section with the flag set calls 9ww.A01. The argument comes from the pack (A00.A0P). Scrolling uses the separate A01 key.
+
+**Inferred mapping.** PackInstallation::from_archive marks successful saves and replacements unseen in the encrypted catalog. Ordinary edits preserve the marker. TraySection::scroll_position and select_ready take separate adapter and ready-list inputs. Rust checks the stored snapshot before clearing a marker. A stale selection leaves the replacement untouched.
+
+**Unknown.** Handset timing and selection during other view-model states remain unverified.

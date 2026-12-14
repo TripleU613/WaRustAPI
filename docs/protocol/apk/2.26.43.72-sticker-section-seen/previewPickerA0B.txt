@@ -1,0 +1,52 @@
+# APK-derived structural disassembly: Lcom/whatsapp/expressions/ui/app/tray/expression/stickers/StickerExpressionsFragment;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A0B(VLLZ) flags=0x19 registers=10
+  # full signature: Lcom/whatsapp/expressions/ui/app/tray/expression/stickers/StickerExpressionsFragment;->A0B(Lcom/whatsapp/expressions/ui/app/tray/expression/stickers/StickerExpressionsFragment;LX/9d9;Z)V
+  0000..0004 op=54 iget-object v0, v7, Lcom/whatsapp/expressions/ui/app/tray/expression/stickers/StickerExpressionsFragment;->A0A:LX/91b;
+  0004..0006 op=12 const/4 v5, #0x0
+  0006..0008 op=07 move-object v6, v8
+  0008..000c op=38 if-eqz v0, +0x4b
+  000c..0010 op=54 iget-object v0, v0, LX/Iod;->A00:LX/K2G;
+  0010..0014 op=54 iget-object v4, v0, LX/K2G;->A02:Ljava/util/List;
+  0014..001a op=71 invoke-static {v4}, LX/00l;->A05(Ljava/lang/Object;)V
+  001a..0020 op=72 invoke-interface {v4}, Ljava/util/List;->size()I
+  0020..0022 op=0a move-result v3
+  0022..0024 op=12 const/4 v2, #0x0
+  0024..0028 op=35 if-ge v2, v3, +0x3d
+  0028..002e op=72 invoke-interface {v4, v2}, Ljava/util/List;->get(I)Ljava/lang/Object;
+  002e..0030 op=0c move-result-object v1
+  0030..0034 op=20 instance-of v0, v1, LX/9EM;
+  0034..0038 op=38 if-eqz v0, +0x32
+  0038..003c op=1f check-cast v1, LX/9EM;
+  003c..0040 op=38 if-eqz v1, +0x2e
+  0040..0044 op=54 iget-object v0, v1, LX/9EM;->A00:LX/9d9;
+  0044..004a op=6e invoke-virtual {v0}, LX/9d9;->A00()Ljava/lang/String;
+  004a..004c op=0c move-result-object v1
+  004c..0052 op=6e invoke-virtual {v8}, LX/9d9;->A00()Ljava/lang/String;
+  0052..0054 op=0c move-result-object v0
+  0054..005a op=71 invoke-static {v1, v0}, LX/00l;->areEqual(Ljava/lang/Object;Ljava/lang/Object;)Z
+  005a..005c op=0a move-result v0
+  005c..0060 op=38 if-eqz v0, +0x1e
+  0060..0064 op=54 iget-object v0, v7, Lcom/whatsapp/expressions/ui/app/tray/expression/stickers/StickerExpressionsFragment;->A05:Landroidx/recyclerview/widget/GridLayoutManager;
+  0064..0068 op=38 if-eqz v0, +0x5
+  0068..006e op=6e invoke-virtual {v0, v2, v5}, Landroidx/recyclerview/widget/LinearLayoutManager;->A1w(II)V
+  006e..0074 op=71 invoke-static {v7}, Lcom/whatsapp/expressions/ui/app/tray/expression/stickers/StickerExpressionsFragment;->A04(Lcom/whatsapp/expressions/ui/app/tray/expression/stickers/StickerExpressionsFragment;)Lcom/whatsapp/expressions/ui/app/tray/expression/stickers/StickerExpressionsViewModel;
+  0074..0076 op=0c move-result-object v5
+  0076..007c op=71 invoke-static {v5}, LX/1Yc;->A00(LX/0LW;)LX/1Yd;
+  007c..007e op=0c move-result-object v1
+  007e..0082 op=54 iget-object v0, v5, Lcom/whatsapp/expressions/ui/app/tray/expression/stickers/StickerExpressionsViewModel;->A12:LX/023;
+  0082..0084 op=12 const/4 v7, #0x0
+  0084..0086 op=12 const/4 v8, #0x3
+  0086..008a op=22 new-instance v4, LX/As4;
+  008a..0090 op=76 invoke-direct/range {v4..v9}, LX/As4;-><init>(Ljava/lang/Object;Ljava/lang/Object;LX/0cf;IZ)V
+  0090..0096 op=71 invoke-static {v0, v4, v1}, LX/2L6;->A1Y(LX/01z;LX/0AW;LX/0TR;)V
+  0096..0098 op=0e return-void
+  0098..009c op=d8 add-int/lit8 v2, v2, #0x1
+  009c..009e op=28 goto -0x3c
+  009e..00a0 op=12 const/4 v2, #0x0
+  00a0..00a2 op=28 goto -0x20
+  # exception table: 0 try range(s)
+.end method

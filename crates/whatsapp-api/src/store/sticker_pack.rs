@@ -1,5 +1,7 @@
 //! Encrypted local custom pack snapshots. Android 2.26.43.72 A8a.A02,
 //! ABH.A04 and AEC.A08 supply the fields, order and transaction boundary.
+mod seen;
+pub use seen::{SectionSource, SeenChange, TraySection};
 mod catalog;
 pub use catalog::{PackDetails, PackOrder, PackOrderSave, PackRemoval};
 mod media;
@@ -207,7 +209,7 @@ impl InstalledPack {
         if current.as_ref() != expected {
             return Ok(false);
         }
-        catalog::register(tx, &self.id)?;
+        catalog::register(tx, &self.id, false)?;
         tx.put_json(Table::Checkpoints, &k, 1, self)?;
         Ok(true)
     }

@@ -1,0 +1,32 @@
+# APK-derived structural disassembly: LX/9ww;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A02(VL) flags=0x11 registers=8
+  # full signature: LX/9ww;->A02(Ljava/lang/String;)V
+  0000..0002 op=12 const/4 v0, #0x0
+  0002..0008 op=71 invoke-static {v7, v0}, LX/00l;->A09(Ljava/lang/Object;I)V
+  0008..000c op=54 iget-object v0, v6, LX/9ww;->A00:LX/05a;
+  000c..0012 op=71 invoke-static {v0}, LX/8t6;->A0F(LX/05a;)LX/0aq;
+  0012..0014 op=0c move-result-object v5
+  0014..001a op=71 invoke-static {}, LX/2LA;->A06()Landroid/content/ContentValues;
+  001a..001c op=0c move-result-object v4
+  001c..0020 op=1a const-string v0, "pack_id"
+  0020..0026 op=6e invoke-virtual {v4, v0, v7}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/String;)V
+  0026..002a op=54 iget-object v3, v5, LX/0aq;->A02:LX/0KU;
+  002a..002e op=1a const-string v2, "unseen_sticker_packs"
+  002e..0032 op=1a const-string v1, "markPackAsUnseen/INSERT_UNSEEN_STICKER_PACK"
+  0032..0034 op=12 const/4 v0, #0x5
+  0034..003a op=6e invoke-virtual {v3, v2, v1, v4, v0}, LX/0KU;->A09(Ljava/lang/String;Ljava/lang/String;Landroid/content/ContentValues;I)J
+  003a..0040 op=6e invoke-virtual {v5}, LX/0aq;->close()V
+  0040..0042 op=0e return-void
+  0042..0044 op=0d move-exception v1
+  0044..0046 op=27 throw v1
+  0046..0048 op=0d move-exception v0
+  0048..004e op=71 invoke-static {v5, v1}, LX/08N;->A00(Ljava/io/Closeable;Ljava/lang/Throwable;)V
+  004e..0050 op=27 throw v0
+  # exception table: 2 try range(s)
+  # catch <all> code_units 000a..001d -> 0021
+  # catch <all> code_units 0022..0023 -> 0023
+.end method

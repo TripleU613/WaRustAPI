@@ -1,0 +1,71 @@
+{
+  "apk_sha256": "887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e",
+  "include_exception_tables": true,
+  "include_register_flow": true,
+  "include_method_signatures": true,
+  "targets": {
+    "previewPickerA0B": {
+      "rust_files": [
+        "crates/whatsapp-api/src/store/sticker_pack/seen.rs"
+      ],
+      "anchors": [],
+      "method": "A0B",
+      "class": "Lcom/whatsapp/expressions/ui/app/tray/expression/stickers/StickerExpressionsFragment;",
+      "method_shorty": "VLLZ"
+    },
+    "preview9d9A00": {
+      "rust_files": [
+        "crates/whatsapp-api/src/store/sticker_pack/seen.rs"
+      ],
+      "anchors": [],
+      "method": "A00",
+      "class": "LX/9d9;",
+      "method_shorty": "L"
+    },
+    "preview9EXinit": {
+      "rust_files": [
+        "crates/whatsapp-api/src/store/sticker_pack/seen.rs"
+      ],
+      "anchors": [],
+      "method": "<init>",
+      "class": "LX/9EX;",
+      "method_shorty": "VLL"
+    },
+    "previewAs4init": {
+      "rust_files": [
+        "crates/whatsapp-api/src/store/sticker_pack/seen.rs"
+      ],
+      "anchors": [],
+      "method": "<init>",
+      "class": "LX/As4;",
+      "method_shorty": "VLLLIZ"
+    },
+    "previewAs4invokeSuspend": {
+      "rust_files": [
+        "crates/whatsapp-api/src/store/sticker_pack/seen.rs"
+      ],
+      "anchors": [],
+      "method": "invokeSuspend",
+      "class": "LX/As4;",
+      "method_shorty": "LL"
+    },
+    "previewAI1onClick": {
+      "rust_files": [
+        "crates/whatsapp-api/src/store/sticker_pack/seen.rs"
+      ],
+      "anchors": [],
+      "method": "onClick",
+      "class": "LX/AI1;",
+      "method_shorty": "VL"
+    },
+    "previewAjsrun": {
+      "rust_files": [
+        "crates/whatsapp-api/src/store/sticker_pack/seen.rs"
+      ],
+      "anchors": [],
+      "method": "run",
+      "class": "LX/Ajs;",
+      "method_shorty": "V"
+    }
+  }
+}

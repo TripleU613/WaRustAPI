@@ -71,13 +71,14 @@ fn load(tx: &WriteTx<'_>) -> Result<Catalog> {
 fn save(tx: &mut WriteTx<'_>, items: &Catalog) -> Result<()> {
     tx.put_json(Table::Checkpoints, CATALOG, 1, items)
 }
-pub(super) fn register(tx: &mut WriteTx<'_>, id: &str) -> Result<()> {
+pub(super) fn register(tx: &mut WriteTx<'_>, id: &str, mark_unseen: bool) -> Result<()> {
     let mut items = load(tx)?;
     if let Some(entry) = items.get_mut(id) {
-        if entry.installed {
+        if entry.installed && (!mark_unseen || entry.unseen) {
             return Ok(());
         }
         entry.installed = true;
+        entry.unseen |= mark_unseen;
     } else {
         // 9sb.A00 reuses existing order, otherwise appends after MAX(pack_order).
         let order = items
@@ -91,7 +92,7 @@ pub(super) fn register(tx: &mut WriteTx<'_>, id: &str) -> Result<()> {
             Entry {
                 order,
                 installed: true,
-                unseen: false,
+                unseen: mark_unseen,
             },
         );
     }
@@ -145,7 +146,7 @@ impl InstalledPack {
         {
             return Ok(false);
         }
-        register(tx, &self.id)?;
+        register(tx, &self.id, false)?;
         let mut items = load(tx)?;
         if let Some(e) = items.get_mut(&self.id) {
             e.unseen = unseen;
@@ -329,6 +330,63 @@ mod tests {
             name: Some(name.into()),
             ..Default::default()
         })
+    }
+    #[test]
+    fn tap_checks_source_ready_list_and_selected_snapshot() {
+        use super::super::{SectionSource::*, SeenChange::*, TraySection};
+        let dir = tempfile::tempdir().unwrap();
+        let path = dir.path().join("packs.redb");
+        let open = |create| {
+            ProtocolStore::open(OpenOptions {
+                path: path.clone(),
+                account_id: AccountId::new("fixture").unwrap(),
+                key_source: Arc::new(StaticKeySource::new(MasterKey::from_bytes([43; 32]))),
+                create,
+            })
+            .unwrap()
+        };
+        let s = open(true);
+        let a = plan("p_%", "private-first-pack");
+
+        let b = plan("p_%", "updated");
+        let target = TraySection::Pack {
+            key: "alias",
+            pack: a.pack(),
+        };
+        assert_eq!(
+            target.scroll_position(&[None, Some("p_%"), Some("alias")]),
+            2
+        );
+        s.write(|tx| {
+            assert!(a.save(tx, None)?);
+            assert!(a.pack().set_unseen(tx, true)?);
+            assert_eq!(target.select_ready(tx, Deferred, 1)?, Unchanged);
+            assert_eq!(target.select_ready(tx, Tap, 0)?, Unchanged);
+            assert_eq!(
+                TraySection::Named("p_%").select_ready(tx, Tap, 1)?,
+                Unchanged
+            );
+            Ok(())
+        })
+        .unwrap();
+        assert!(s.read(InstalledPack::catalog).unwrap()[0].1);
+        s.write(|tx| {
+            assert_eq!(target.select_ready(tx, Tap, 1)?, Seen);
+            assert_eq!(target.select_ready(tx, Tap, 1)?, Seen);
+            Ok(())
+        })
+        .unwrap();
+        drop(s);
+        let s = open(false);
+        assert!(!s.read(InstalledPack::catalog).unwrap()[0].1);
+        s.write(|tx| {
+            assert!(a.pack().set_unseen(tx, true)?);
+            assert!(b.save(tx, Some(a.pack()))?);
+            assert_eq!(target.select_ready(tx, Tap, 1)?, Stale);
+            Ok(())
+        })
+        .unwrap();
+        assert!(s.read(InstalledPack::catalog).unwrap()[0].1);
     }
     #[test]
     fn deletion_checks_snapshot_and_keeps_or_discards_order() {
