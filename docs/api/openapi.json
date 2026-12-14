@@ -3260,6 +3260,83 @@
       "description": "Merge ordered candidates with first-match retention."
     },
     {
+      "symbol": "whatsapp_api::model::sticker_pack::PickerSection",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Sticker section descriptor."
+    },
+    {
+      "symbol": "whatsapp_api::model::sticker_pack::PickerSection::code",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Resolve the adapter section value."
+    },
+    {
+      "symbol": "whatsapp_api::model::sticker_pack::PickerCell",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Selection and playback flags."
+    },
+    {
+      "symbol": "whatsapp_api::model::sticker_pack::PickerCell::custom",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Custom pack membership flags."
+    },
+    {
+      "symbol": "whatsapp_api::model::sticker_pack::PickerCell::plain",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Shared unselected cell."
+    },
+    {
+      "symbol": "whatsapp_api::model::sticker_pack::PickerCell::rebind",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Detach the previous holder and route frame playback."
+    },
+    {
+      "symbol": "whatsapp_api::model::sticker_pack::StickerPicker",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Attached sticker picker state."
+    },
+    {
+      "symbol": "whatsapp_api::model::sticker_pack::StickerPicker::set_mode",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Apply mode after toolbar visibility changes."
+    },
+    {
+      "symbol": "whatsapp_api::model::sticker_pack::StickerPicker::toggle",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Toggle a sticker by key and return selection count."
+    },
+    {
+      "symbol": "whatsapp_api::model::sticker_pack::StickerPicker::actions_enabled",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Check toolbar action availability."
+    },
+    {
+      "symbol": "whatsapp_api::model::sticker_pack::StickerPicker::cell",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Check selection in one section."
+    },
+    {
       "symbol": "whatsapp_api::model::sticker_pack::StickerTray",
       "x-cli": null,
       "x-transport": ["library"],

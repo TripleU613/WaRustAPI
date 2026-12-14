@@ -1,0 +1,15 @@
+{
+  "preview1XlA1T": {
+    "class": "LX/1Xl;",
+    "file": "preview1XlA1T.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A1T",
+    "method_shorty": "VLLI",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/sticker_pack/picker.rs"
+    ]
+  }
+}

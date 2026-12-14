@@ -1,0 +1,41 @@
+{
+  "previewAf1CJA": {
+    "class": "LX/Af1;",
+    "file": "previewAf1CJA.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "CJA",
+    "method_shorty": "VLIZ",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/sticker_pack/picker.rs"
+    ]
+  },
+  "previewHolderA0Q": {
+    "class": "Lcom/whatsapp/expressions/ui/app/tray/stickergrid/viewholder/StickerViewHolder;",
+    "file": "previewHolderA0Q.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0Q",
+    "method_shorty": "VZ",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/sticker_pack/picker.rs"
+    ]
+  },
+  "previewHolderA0R": {
+    "class": "Lcom/whatsapp/expressions/ui/app/tray/stickergrid/viewholder/StickerViewHolder;",
+    "file": "previewHolderA0R.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0R",
+    "method_shorty": "VZ",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/sticker_pack/picker.rs"
+    ]
+  }
+}

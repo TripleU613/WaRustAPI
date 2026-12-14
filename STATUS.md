@@ -1,3 +1,5 @@
+**Sticker picker (2026-12-13, offline).** [Section selection and playback](docs/protocol/sticker-packs.md#sticker-picker-selection) cover adapter mode changes, duplicate stickers and recycled holders. Handset interaction remains unverified.
+
 **Shared sticker tray (2026-12-13, offline).** [Animation scheduling and draw bounds](docs/protocol/sticker-packs.md#shared-sticker-tray) cover holder replacement, one pending redraw per tray and current versus fallback frame placement. Device rendering and decoder timing remain unverified.
 
 **Status reaction images (2026-12-13, offline).** [Image sizing and playback](docs/protocol/sticker-packs.md#reaction-image-sizing-and-playback) cover per-cell layout and loader dimensions, scaling, repeat limits and standalone view visibility. Rendering and shared tray playback remain unverified.

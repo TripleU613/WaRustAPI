@@ -402,3 +402,29 @@ Only 9TI constructs [A8T](apk/2.26.43.72-sticker-reaction-size/previewA8Tinit.tx
 **Inferred mapping.** StickerTray serializes registration, frame notification and callback events. Supply stable local object identities, call unbind when recycling, post one tick when frame_ready returns true and use draw on host redraws. The caller supplies current parent membership and transformed coordinates. A tick can redraw a replacement holder even when the original requester has left.
 
 **Unknown.** Decoder timing, actual canvas clipping, device frame pacing and the runtime source of the holder selection flag remain unverified.
+
+### Sticker picker selection
+
+**Confirmed in Android 2.26.43.72.** ExpressionsTrayView.A0O and A0Q request
+selection mode on entry and exit. [StickerExpressionsFragment.A0G](apk/2.26.43.72-sticker-picker-mode/previewPickerA0G.txt)
+skips a missing adapter or unchanged mode. After requesting toolbar visibility
+it tests inflation. Only the inflated branch updates 91b.A05 and clears A0L
+on exit. Both changed branches notify the grid. 91b.A0x enables toolbar
+items when the map has entries.
+
+[Af1.CJA](apk/2.26.43.72-sticker-picker-selection/previewAf1CJA.txt) at 007c
+removes an existing sticker by key alone or calls [1Xl.A1T](apk/2.26.43.72-sticker-picker-map/preview1XlA1T.txt)
+to store its integer section. [91b.BlZ](apk/2.26.43.72-sticker-picker-bind/preview91bBlZ.txt)
+at 063c checks the value against [9eB.A00](apk/2.26.43.72-sticker-picker-entry/preview9eBA00.txt).
+Recent and starred resolve to 3 and 4, 9EW and 9ER to 14 and 18, others to
+91b.A06. Thus the same sticker in another section can appear unselected.
+91X.BlZ uses individual playback and set membership. 91a.BlZ passes two false flags.
+StickerViewHolder.A0P releases the previous shared binding before StickerView.A04
+routes eligible frames directly or through the [shared tray](#shared-sticker-tray).
+
+**Inferred mapping.** StickerPicker represents one attached adapter. The host
+supplies stable sticker keys, resolved section codes and post-visibility toolbar
+state. PickerCell models frame rebinding with an available tray.
+
+**Unknown.** Handset timing and rendered selection feedback remain unverified.
+The alternate CJA callback branch, fragment lifecycle and menu actions remain outside this model.

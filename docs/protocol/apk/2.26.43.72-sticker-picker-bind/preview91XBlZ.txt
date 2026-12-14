@@ -1,0 +1,59 @@
+# APK-derived structural disassembly: LX/91X;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method BlZ(VLI) flags=0x1041 registers=14
+  # full signature: LX/91X;->BlZ(LX/1ZT;I)V
+  0000..0002 op=07 move-object v2, v12
+  0002..0006 op=1f check-cast v2, LX/92z;
+  0006..0008 op=12 const/4 v9, #0x0
+  0008..000e op=71 invoke-static {v2, v9}, LX/00l;->A09(Ljava/lang/Object;I)V
+  000e..0012 op=20 instance-of v0, v2, LX/9Ek;
+  0012..0014 op=01 move v4, v13
+  0014..0018 op=38 if-eqz v0, +0x16
+  0018..001e op=6e invoke-virtual {v11, v13}, LX/Iod;->A0s(I)Ljava/lang/Object;
+  001e..0020 op=0c move-result-object v1
+  0020..0024 op=1a const-string v0, "null cannot be cast to non-null type com.whatsapp.expressions.ui.app.tray.stickergrid.StickerGridViewItem.Title"
+  0024..002a op=71 invoke-static {v1, v0}, LX/00l;->A0C(Ljava/lang/Object;Ljava/lang/String;)V
+  002a..002e op=1f check-cast v1, LX/9EM;
+  002e..0032 op=1f check-cast v2, LX/9Ek;
+  0032..0038 op=6e invoke-virtual {v2, v1, v9}, LX/9Ek;->A0O(LX/9EM;Z)V
+  0038..003e op=6e invoke-virtual {v2, v9}, LX/9Ek;->A0P(Z)V
+  003e..0040 op=0e return-void
+  0040..0044 op=20 instance-of v0, v2, Lcom/whatsapp/expressions/ui/app/tray/stickergrid/viewholder/StickerViewHolder;
+  0044..0046 op=12 const/4 v7, #0x1
+  0046..004a op=38 if-eqz v0, +0x24
+  004a..0050 op=6e invoke-virtual {v11, v13}, LX/Iod;->A0s(I)Ljava/lang/Object;
+  0050..0052 op=0c move-result-object v3
+  0052..0056 op=1a const-string v0, "null cannot be cast to non-null type com.whatsapp.expressions.ui.app.tray.stickergrid.StickerGridViewItem.StickerLocal"
+  0056..005c op=71 invoke-static {v3, v0}, LX/00l;->A0C(Ljava/lang/Object;Ljava/lang/String;)V
+  005c..0060 op=1f check-cast v3, LX/9EN;
+  0060..0064 op=1f check-cast v2, Lcom/whatsapp/expressions/ui/app/tray/stickergrid/viewholder/StickerViewHolder;
+  0064..0068 op=54 iget-object v1, v11, LX/91X;->A07:Ljava/util/Set;
+  0068..006c op=54 iget-object v0, v3, LX/9EN;->A01:LX/AHF;
+  006c..0072 op=72 invoke-interface {v1, v0}, Ljava/util/Set;->contains(Ljava/lang/Object;)Z
+  0072..0074 op=0a move-result v8
+  0074..0076 op=12 const/4 v5, #0xff (-1)
+  0076..0078 op=12 const/4 v6, #0x2
+  0078..007a op=01 move v10, v7
+  007a..0080 op=74 invoke-virtual/range {v2..v10}, Lcom/whatsapp/expressions/ui/app/tray/stickergrid/viewholder/StickerViewHolder;->A0P(LX/9EN;IIIZZZZ)V
+  0080..0086 op=6e invoke-virtual {v2, v7}, Lcom/whatsapp/expressions/ui/app/tray/stickergrid/viewholder/StickerViewHolder;->A0R(Z)V
+  0086..008c op=6e invoke-virtual {v2, v7}, Lcom/whatsapp/expressions/ui/app/tray/stickergrid/viewholder/StickerViewHolder;->A0Q(Z)V
+  008c..008e op=0e return-void
+  008e..0092 op=20 instance-of v0, v2, LX/9Ei;
+  0092..0096 op=38 if-eqz v0, +0x8
+  0096..009a op=1f check-cast v2, LX/9Ei;
+  009a..00a0 op=6e invoke-virtual {v2}, LX/9Ei;->A0O()V
+  00a0..00a2 op=0e return-void
+  00a2..00a6 op=20 instance-of v0, v2, LX/9Ej;
+  00a6..00aa op=38 if-eqz v0, +0x8
+  00aa..00ae op=1f check-cast v2, LX/9Ej;
+  00ae..00b4 op=6e invoke-virtual {v2, v7}, LX/9Ej;->A0O(Z)V
+  00b4..00b6 op=0e return-void
+  00b6..00ba op=1a const-string v0, "Unsupported view type for EditCustomPackAddStickersAdapter"
+  00ba..00c0 op=71 invoke-static {v0}, LX/1Xl;->A0f(Ljava/lang/String;)Ljava/lang/IllegalArgumentException;
+  00c0..00c2 op=0c move-result-object v0
+  00c2..00c4 op=27 throw v0
+  # exception table: 0 try range(s)
+.end method

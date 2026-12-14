@@ -1,0 +1,38 @@
+# APK-derived structural disassembly: Lcom/whatsapp/expressions/ui/app/tray/expression/stickers/StickerExpressionsFragment;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A0G(VLZ) flags=0x19 registers=6
+  # full signature: Lcom/whatsapp/expressions/ui/app/tray/expression/stickers/StickerExpressionsFragment;->A0G(Lcom/whatsapp/expressions/ui/app/tray/expression/stickers/StickerExpressionsFragment;Z)V
+  0000..0004 op=54 iget-object v3, v4, Lcom/whatsapp/expressions/ui/app/tray/expression/stickers/StickerExpressionsFragment;->A0A:LX/91b;
+  0004..0008 op=38 if-eqz v3, +0x3a
+  0008..000c op=55 iget-boolean v0, v3, LX/91b;->A05:Z
+  000c..0010 op=32 if-eq v0, v5, +0x36
+  0010..0014 op=54 iget-object v1, v4, Lcom/whatsapp/expressions/ui/app/tray/expression/stickers/StickerExpressionsFragment;->A0F:LX/15i;
+  0014..0016 op=12 const/4 v2, #0x0
+  0016..001a op=38 if-eqz v1, +0x9
+  001a..0020 op=71 invoke-static {v5}, LX/2L9;->A00(I)I
+  0020..0022 op=0a move-result v0
+  0022..0028 op=6e invoke-virtual {v1, v0}, LX/15i;->A06(I)V
+  0028..002c op=54 iget-object v0, v4, Lcom/whatsapp/expressions/ui/app/tray/expression/stickers/StickerExpressionsFragment;->A0F:LX/15i;
+  002c..0030 op=38 if-eqz v0, +0x18
+  0030..0036 op=6e invoke-virtual {v0}, LX/15i;->A0D()Z
+  0036..0038 op=0a move-result v1
+  0038..003a op=12 const/4 v0, #0x1
+  003a..003e op=33 if-ne v1, v0, +0x11
+  003e..0042 op=39 if-nez v5, +0xa
+  0042..0046 op=54 iget-object v0, v3, LX/91b;->A0L:Ljava/util/Map;
+  0046..004c op=72 invoke-interface {v0}, Ljava/util/Map;->clear()V
+  004c..0052 op=6e invoke-virtual {v3}, LX/91b;->A0x()V
+  0052..0056 op=5c iput-boolean v5, v3, LX/91b;->A05:Z
+  0056..005c op=6e invoke-virtual {v3}, LX/91b;->A0x()V
+  005c..0060 op=54 iget-object v0, v4, Lcom/whatsapp/expressions/ui/app/tray/expression/stickers/StickerExpressionsFragment;->A03:Landroid/view/View;
+  0060..0064 op=38 if-eqz v0, +0x9
+  0064..0068 op=38 if-eqz v5, +0x4
+  0068..006c op=13 const/16 v2, #0x8
+  006c..0072 op=6e invoke-virtual {v0, v2}, Landroid/view/View;->setVisibility(I)V
+  0072..0078 op=6e invoke-virtual {v3}, LX/1RA;->notifyDataSetChanged()V
+  0078..007a op=0e return-void
+  # exception table: 0 try range(s)
+.end method
