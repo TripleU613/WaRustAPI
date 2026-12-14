@@ -2412,3 +2412,26 @@ Only supply legacy_ms when a bounded second await is reached and pending.
 Output budgets reports the absolute deadline and remaining times. Null
 means no bounded wait at that point. Positive budgets assume the supplied
 observations fit the interval. Actual completion order is **unknown**.
+
+### Status wait interruption
+
+**Confirmed**, Android 2.26.43.72. [LX/0nA.A02](apk/2.26.43.72-status-privacy-timeout/privacy0nAA02.txt)
+schedules the LX/0nC runnable with its duration at 0014..0026.
+[LX/0nC.run](apk/2.26.43.72-status-privacy-timeout/privacy0nCrun.txt)
+00cc..00dc constructs LX/1hj with the runnable itself.
+[LX/0nA.A01](apk/2.26.43.72-status-privacy-deadline/privacy0nAA01.txt)
+00b4..00c4 compares that owner by identity, returning null for its own
+timeout and rethrowing a mismatch. For CancellationException reaching
+[Coordinator.A01](apk/2.26.43.72-status-privacy-coordinator/privacyCoordinatorA01.txt)
+00e0..00f8, [LX/0dw.A06](apk/2.26.43.72-status-privacy-timeout/privacy0dwA06.txt)
+returns true without a job or delegates to BQk. True returns null,
+false rethrows. The guard's direct legacy await bypasses this wrapper.
+
+**Offline projection.** In posting_time or saved_posting_time set
+validation_exit or legacy_exit to timeout, cancelled_active (A06 true)
+or cancelled_inactive (A06 false). For example, a validation wait starting
+at 10 with now_ms 0 and timeout_ms 1000 can report timeout and legacy_ms
+1000. The first budget remains 990 and the pending second budget is zero.
+A completed legacy task can instead use legacy_ready. A propagated
+cancellation leaves the guard decision unset. Omit exits for ordinary
+returns. These are supplied observations. Live races remain **unknown**.

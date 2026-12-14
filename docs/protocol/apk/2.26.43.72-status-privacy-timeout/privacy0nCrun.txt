@@ -1,0 +1,61 @@
+# APK-derived structural disassembly: LX/0nC;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method run(V) flags=0x1 registers=6
+  # full signature: LX/0nC;->run()V
+  0000..0006 op=6e invoke-virtual {v5}, LX/0dA;->getContext()LX/01z;
+  0006..0008 op=0c move-result-object v1
+  0008..000e op=71 invoke-static {v1}, LX/0nD;->A04(LX/01z;)LX/0T8;
+  000e..0012 op=62 sget-object v0, LX/Kmc;->A01:LX/Kmd;
+  0012..0018 op=72 invoke-interface {v1, v0}, LX/01z;->get(LX/0TB;)LX/020;
+  0018..001a op=0c move-result-object v0
+  001a..001e op=1f check-cast v0, LX/Kmc;
+  001e..0022 op=38 if-eqz v0, +0x60
+  0022..0026 op=54 iget-object v4, v0, LX/Kmc;->A00:Ljava/lang/String;
+  0026..002a op=53 iget-wide v2, v5, LX/0nC;->A00:J
+  002a..002e op=1a const-string v0, "Timed out waiting for "
+  002e..0032 op=22 new-instance v1, Ljava/lang/StringBuilder;
+  0032..0038 op=70 invoke-direct {v1, v0}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+  0038..003e op=6e invoke-virtual {v1, v2, v3}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
+  003e..0042 op=1a const-string v0, " ms"
+  0042..0048 op=6e invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  0048..004e op=6e invoke-virtual {v1}, Ljava/lang/Object;->toString()Ljava/lang/String;
+  004e..0050 op=0c move-result-object v1
+  0050..0054 op=38 if-eqz v4, +0x3e
+  0054..0058 op=1a const-string v0, "Coroutine \""
+  0058..005c op=22 new-instance v3, Ljava/lang/StringBuilder;
+  005c..0062 op=70 invoke-direct {v3, v0}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+  0062..0068 op=6e invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  0068..006c op=1a const-string v0, "\" "
+  006c..0072 op=6e invoke-virtual {v3, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  0072..0078 op=6e invoke-virtual {v1}, Ljava/lang/String;->length()I
+  0078..007a op=0a move-result v0
+  007a..007e op=3d if-lez v0, +0x22
+  007e..0080 op=12 const/4 v0, #0x0
+  0080..0086 op=6e invoke-virtual {v1, v0}, Ljava/lang/String;->charAt(I)C
+  0086..0088 op=0a move-result v0
+  0088..008e op=71 invoke-static {v0}, Ljava/lang/Character;->toLowerCase(C)C
+  008e..0090 op=0a move-result v2
+  0090..0092 op=12 const/4 v0, #0x1
+  0092..0098 op=6e invoke-virtual {v1, v0}, Ljava/lang/String;->substring(I)Ljava/lang/String;
+  0098..009a op=0c move-result-object v1
+  009a..00a0 op=71 invoke-static {v1}, LX/00l;->A05(Ljava/lang/Object;)V
+  00a0..00a4 op=22 new-instance v0, Ljava/lang/StringBuilder;
+  00a4..00aa op=70 invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
+  00aa..00b0 op=6e invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
+  00b0..00b6 op=6e invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  00b6..00bc op=6e invoke-virtual {v0}, Ljava/lang/Object;->toString()Ljava/lang/String;
+  00bc..00be op=0c move-result-object v1
+  00be..00c4 op=6e invoke-virtual {v3, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  00c4..00ca op=6e invoke-virtual {v3}, Ljava/lang/Object;->toString()Ljava/lang/String;
+  00ca..00cc op=0c move-result-object v1
+  00cc..00d0 op=22 new-instance v0, LX/1hj;
+  00d0..00d6 op=70 invoke-direct {v0, v1, v5}, LX/1hj;-><init>(Ljava/lang/String;LX/0Sp;)V
+  00d6..00dc op=6e invoke-virtual {v5, v0}, LX/0Sq;->A0r(Ljava/lang/Throwable;)V
+  00dc..00de op=0e return-void
+  00de..00e0 op=12 const/4 v4, #0x0
+  00e0..00e2 op=28 goto -0x5d
+  # exception table: 0 try range(s)
+.end method

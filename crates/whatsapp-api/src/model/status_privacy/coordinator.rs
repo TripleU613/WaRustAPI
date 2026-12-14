@@ -163,6 +163,28 @@ fn remaining(end: Option<i64>, at: i64) -> Option<i64> {
     end.map(|t| t.wrapping_sub(at).max(0))
 }
 
+/// Observed termination inside Coordinator.A01, after entering a wait.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, serde::Deserialize, serde::Serialize)]
+#[serde(rename_all = "snake_case")]
+pub enum WaitExit {
+    /// LX/0nA.A01 caught its own LX/1hj.
+    Timeout,
+    /// LX/0dw.A06 returned true after cancellation.
+    CancelledActive,
+    /// LX/0dw.A06 returned false and the cancellation escaped.
+    CancelledInactive,
+}
+
+fn check_exit(exit: Option<WaitExit>, budget: Option<i64>) -> Result<(), &'static str> {
+    if exit.is_some() && budget == Some(0) {
+        return Err("an expired budget never enters the wait");
+    }
+    if exit == Some(WaitExit::Timeout) && budget.is_none() {
+        return Err("a local timeout requires a bounded wait");
+    }
+    Ok(())
+}
+
 /// Elapsed realtime observations at the two Guard.A00 await points.
 #[derive(Debug, serde::Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -178,11 +200,21 @@ pub struct PostingTime {
     /// Guard.A00 checks the already completed deferred before the second timeout.
     #[serde(default)]
     pub legacy_ready: bool,
+    /// Omit for an ordinary validation return.
+    pub validation_exit: Option<WaitExit>,
+    /// Omit for an ordinary legacy return.
+    pub legacy_exit: Option<WaitExit>,
 }
 
 /// Remaining milliseconds at each bounded wait. Null denotes no bounded wait.
 #[derive(Debug, serde::Serialize)]
 pub struct Budgets {
+    /// Observed validation interruption.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub validation_exit: Option<WaitExit>,
+    /// Observed legacy interruption.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub legacy_exit: Option<WaitExit>,
     /// Absolute elapsed realtime deadline.
     pub deadline_ms: Option<i64>,
     /// First wait.
@@ -221,18 +253,28 @@ impl PostingTime {
         }
         let end = deadline(self.timeout_ms, self.now_ms);
         let mut budgets = Budgets {
+            validation_exit: self.validation_exit,
+            legacy_exit: self.legacy_exit,
             deadline_ms: end,
             validation_ms: remaining(end, self.validation_ms),
             legacy_ms: None,
         };
+        check_exit(self.validation_exit, budgets.validation_ms)?;
+        // Coordinator.A01 00e0..00f8 rethrows when A06 is false. No
+        // fallback or second await is reached on that path.
+        let propagated = self.validation_exit == Some(WaitExit::CancelledInactive);
         // LX/0nA.A01 0078 jumps to 00c4 without invoking the block.
-        let mut post = if budgets.validation_ms == Some(0) {
+        let mut post = if budgets.validation_ms == Some(0) || self.validation_exit.is_some() {
             Posting {
                 guard: Some(GuardPreview {
-                    decision: Some(Composer::Unavailable.dispatch(snapshot)?),
+                    decision: if propagated {
+                        None
+                    } else {
+                        Some(Composer::Unavailable.dispatch(snapshot)?)
+                    },
                     ..preview
                 }),
-                legacy_action: Some(LegacyAction::Await),
+                legacy_action: (!propagated).then_some(LegacyAction::Await),
                 early: None,
                 reuse: None,
                 fresh: None,
@@ -248,7 +290,22 @@ impl PostingTime {
         } else if self.legacy_ms.is_some() || (!waiting && self.legacy_ready) {
             return Err("legacy sample supplied for an unused wait");
         }
-        if budgets.legacy_ms == Some(0) {
+        if self.validation_exit == Some(WaitExit::Timeout)
+            && budgets.legacy_ms.is_some_and(|n| n > 0)
+        {
+            return Err("pending legacy check cannot regain time after validation timeout");
+        }
+        if let Some(exit) = self.legacy_exit {
+            if !waiting || self.legacy_ready || result.is_some() {
+                return Err("legacy interruption requires a pending wait without a result");
+            }
+            check_exit(Some(exit), budgets.legacy_ms)?;
+            if exit == WaitExit::CancelledInactive {
+                post.guard.as_mut().ok_or("missing posting guard")?.decision = None;
+                return Ok((post, budgets));
+            }
+        }
+        if budgets.legacy_ms == Some(0) || self.legacy_exit.is_some() {
             if matches!(
                 result,
                 Some(LegacyReturn::Value { .. } | LegacyReturn::NoResult)
@@ -327,9 +384,46 @@ mod budget_tests {
     use super::super::composer::Callback;
     use super::*;
     #[test]
+    fn wait_exit_ownership_and_context() -> Result<(), &'static str> {
+        use WaitExit::*;
+        for exit in [Timeout, CancelledActive, CancelledInactive] {
+            assert!(check_exit(Some(exit), Some(0)).is_err());
+            assert_eq!(check_exit(Some(exit), None).is_err(), exit == Timeout);
+            let clock = PostingTime {
+                timeout_ms: 1000,
+                now_ms: 0,
+                validation_ms: 5,
+                validation_exit: Some(exit),
+                legacy_ms: None,
+                legacy_ready: exit != CancelledInactive,
+                legacy_exit: None,
+            };
+            let guard = GuardPreview {
+                early_check: false,
+                validation_enabled: true,
+                decision: None,
+            };
+            let (post, b) = clock.project(guard, Some(true), None, &[4], 0, || {
+                Err("interrupted result was used")
+            })?;
+            assert_eq!(b.validation_ms, Some(995));
+            assert_eq!(
+                post.guard.unwrap().decision,
+                (exit != CancelledInactive).then_some(Callback::ShowLegacyConfirmation)
+            );
+            assert_eq!(
+                post.legacy_action,
+                (exit != CancelledInactive).then_some(LegacyAction::Await)
+            );
+        }
+        Ok(())
+    }
+    #[test]
     fn ready_legacy_bypasses_expired_budget() -> Result<(), &'static str> {
         for ready in [true, false] {
             let clock = PostingTime {
+                validation_exit: None,
+                legacy_exit: None,
                 timeout_ms: 1,
                 now_ms: 50,
                 validation_ms: 1050,

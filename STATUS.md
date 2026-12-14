@@ -1,5 +1,7 @@
 **Animated WAS timing (2026-12-14, offline).** [Scalar keyframes](docs/protocol/sticker-packs.md#animated-time-remapping) support holds, linear segments, cubic easing and incoming control correction on backwards paths. Expressions and unsupported curves retain the host fallback.
 
+**Status wait interruption (offline).** [Timeout ownership](docs/protocol/media-display.md#status-wait-interruption) distinguishes a local timeout from cancellation that propagates. Live timing remains unknown.
+
 **Status posting deadline (offline).** [Shared timeout](docs/protocol/media-display.md#status-posting-deadline) now skips expired waits and retains the direct path for completed legacy tasks. Live scheduling remains unknown.
 
 **Status legacy return (offline).** [Composer fallback](docs/protocol/media-display.md#status-legacy-return) now distinguishes a nullable Boolean from cleanup. Live completion order remains unknown.
