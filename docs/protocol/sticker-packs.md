@@ -1010,3 +1010,11 @@ At 0344 the helper chooses [Ak7.compare variant 28](apk/2.26.43.72-sticker-datab
 **Inferred mapping.** TrayScheduler starts visible. Call set_visible on display changes. Hiding a running preview preserves its last PNG and queues resume. While hidden, the last start or resume replaces that command. Explicit pause and stop cancel the pending action. is_visible reports the host flag separately from playback state.
 
 **Observed offline.** Tests cover repeated hide and show, retained artwork, elapsed time after a long hide, command replacement, cancellation and completed animations. Android view attachment, motion preferences and actual callback cadence remain unverified.
+
+## Disabled motion
+
+**Confirmed in Android 2.26.43.72.** [Nj9 construction](apk/2.26.43.72-sticker-was-motion-policy/policyNj9init.txt) at 0014..0020 initializes A0b true and A0U false. When both flags are false, [A09](apk/2.26.43.72-sticker-was-lifecycle/lifecycleNj9A09.txt) at 0064..00ae and [A0A](apk/2.26.43.72-sticker-was-lifecycle/lifecycleNj9A0A.txt) at 00ee..0138 choose the lower limit for negative speed and upper limit otherwise. They truncate to an integer before calling [A0E](apk/2.26.43.72-sticker-was-motion-policy/policyNj9A0E.txt), stop the animator and clear any hidden action. A zero repeat count can enter the ordinary start or resume branch before this final selection.
+
+**Inferred mapping.** TrayScheduler::set_motion_enabled takes the effective value of the two flags combined with logical OR. The host supplies it before start or resume. The setter alone leaves the active clock untouched. Rust exposes the final image through png and reports Finished without requiring a callback. It omits transient Android listener notifications.
+
+**Observed offline.** Tests exercise forward, reverse and stationary playback, finite and unlimited repeats, fractional limits, hidden command cancellation and a direction change before automatic resume. The source of the flags on individual Android screens and device rendering remain unverified.

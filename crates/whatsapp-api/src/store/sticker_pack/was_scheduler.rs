@@ -91,6 +91,7 @@ pub struct TrayScheduler<'a> {
     bounds: (f32, f32),
     speed: f32,
     previous: Option<u64>,
+    motion_enabled: bool,
     visibility: Visibility,
     state: TrayState,
     repeats: Option<u32>,
@@ -124,6 +125,8 @@ impl TrayPlayback {
             position: if speed < 0.0 { end } else { start },
             speed,
             previous: None,
+            // Nj9.<init> sets A0b true and A0U false.
+            motion_enabled: true,
             visibility: Visibility::Visible,
             state: TrayState::Running,
             repeats,
@@ -181,9 +184,31 @@ impl TrayScheduler<'_> {
         }
     }
 
+    /// Set the effective motion preference for subsequent start and resume calls.
+    /// Defaults to enabled. Changing the preference alone does not seek.
+    pub fn set_motion_enabled(&mut self, enabled: bool) {
+        self.motion_enabled = enabled;
+    }
+
+    // Nj9.A09 0064..00ae and A0A 00ee..0138 seek through A0E and then
+    // stop even when hidden. The final frame depends on the current direction.
+    fn finish_without_motion(&mut self) {
+        let (lo, hi) = self.bounds;
+        let edge = if self.speed < 0.0 { lo } else { hi };
+        self.position = (edge as i32 as f32).clamp(lo, hi);
+        self.previous = None;
+        self.sample = Some(self.display());
+        self.clear_pending();
+        self.state = TrayState::Finished;
+    }
+
     /// Start a new run in the current direction and restore the repeat budget.
     /// Android NiQ.A05 truncates the selected boundary before A07 clamps it.
     pub fn start(&mut self) {
+        if !self.motion_enabled {
+            self.finish_without_motion();
+            return;
+        }
         if !self.is_visible() {
             self.visibility = Visibility::StartOnShow;
             return;
@@ -206,6 +231,10 @@ impl TrayScheduler<'_> {
     /// Resume with a fresh time origin. At the outgoing edge, wrap to the
     /// opposite edge as Nj9.A0A does, without consuming a repeat.
     pub fn resume(&mut self) {
+        if !self.motion_enabled {
+            self.finish_without_motion();
+            return;
+        }
         if !self.is_visible() {
             self.visibility = Visibility::ResumeOnShow;
             return;
@@ -641,5 +670,67 @@ mod tests {
         c.stop();
         c.set_visible(true);
         assert_eq!(c.state(), TrayState::Stopped);
+    }
+
+    #[test]
+    fn disabled_motion_uses_integer_directional_edge_for_all_repeat_counts() {
+        let player = player();
+        for repeats in [Some(0), Some(2), None] {
+            for (speed, edge) in [(-1., 3.), (0., 4.), (1., 4.)] {
+                let mut c = player
+                    .scheduler(speed, repeats, TrayRepeat::Reverse, false)
+                    .unwrap();
+                c.set_range(TrayRange::Frames(3, 4)).unwrap();
+                c.set_motion_enabled(false);
+                c.start();
+                assert_eq!(c.state(), TrayState::Finished);
+                assert_eq!(c.sample, Some(edge));
+                assert_eq!(c.png().unwrap(), player.png_frame(edge).unwrap());
+                assert!(c.tick(100).is_none());
+                c.set_motion_enabled(true);
+                c.start();
+                assert!(c.tick(200).is_some());
+            }
+        }
+    }
+
+    #[test]
+    fn disabled_hidden_commands_clear_pending_actions() {
+        let player = player();
+        for start in [true, false] {
+            let mut c = player
+                .scheduler(1., None, TrayRepeat::Restart, false)
+                .unwrap();
+            c.tick(0).unwrap();
+            c.set_visible(false);
+            c.start();
+            c.set_motion_enabled(false);
+            if start {
+                c.start()
+            } else {
+                c.resume()
+            }
+            assert_eq!(c.state(), TrayState::Finished);
+            assert_eq!(c.png().unwrap(), player.png_at(1.).unwrap());
+            c.set_motion_enabled(true);
+            c.set_visible(true);
+            assert!(!c.is_running());
+        }
+    }
+
+    #[test]
+    fn visibility_resume_observes_motion_change_after_direction_flip() {
+        let player = player();
+        let mut c = player
+            .scheduler(1., None, TrayRepeat::Reverse, false)
+            .unwrap();
+        c.tick(0).unwrap();
+        assert!(c.tick(500_000_000).unwrap().repeated);
+        c.set_motion_enabled(false);
+        assert!(c.is_running());
+        c.set_visible(false);
+        c.set_visible(true);
+        assert_eq!(c.state(), TrayState::Finished);
+        assert_eq!(c.png().unwrap(), player.png_at(0.).unwrap());
     }
 }
