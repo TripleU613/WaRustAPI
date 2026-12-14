@@ -1,0 +1,33 @@
+# APK-derived structural disassembly: LX/1dr;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A0H(IIIIII) flags=0x11 registers=10
+  # full signature: LX/1dr;->A0H(IIIII)I
+  0000..0004 op=d8 add-int/lit8 v0, v5, #0xff (-1)
+  0004..0006 op=b3 ?? v0, v9
+  0006..000a op=d8 add-int/lit8 v3, v0, #0x1
+  000a..000e op=d8 add-int/lit8 v0, v6, #0xff (-1)
+  000e..0010 op=b3 ?? v0, v9
+  0010..0014 op=d8 add-int/lit8 v2, v0, #0x1
+  0014..0016 op=12 const/4 v1, #0x2
+  0016..001a op=d8 add-int/lit8 v0, v3, #0xff (-1)
+  001a..001c op=b3 ?? v0, v1
+  001c..0020 op=d8 add-int/lit8 v0, v0, #0x1
+  0020..0024 op=34 if-lt v0, v7, +0x16
+  0024..0028 op=d8 add-int/lit8 v0, v2, #0xff (-1)
+  0028..002a op=b3 ?? v0, v1
+  002a..002e op=d8 add-int/lit8 v0, v0, #0x1
+  002e..0032 op=34 if-lt v0, v8, +0xf
+  0032..0036 op=d8 add-int/lit8 v0, v3, #0xff (-1)
+  0036..0038 op=b3 ?? v0, v1
+  0038..003c op=d8 add-int/lit8 v3, v0, #0x1
+  003c..0040 op=d8 add-int/lit8 v0, v2, #0xff (-1)
+  0040..0042 op=b3 ?? v0, v1
+  0042..0046 op=d8 add-int/lit8 v2, v0, #0x1
+  0046..004a op=da mul-int/lit8 v9, v9, #0x2
+  004a..004c op=28 goto -0x1b
+  004c..004e op=0f return v9
+  # exception table: 0 try range(s)
+.end method

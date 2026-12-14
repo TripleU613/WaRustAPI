@@ -1,0 +1,34 @@
+{
+  "bitmap1drA01.txt": {
+    "bytes": 1608,
+    "sha256": "0ca979b5247e56367ba804f26b7f6f9fe8b17dfe208654cd2635dcc1cd1088e6"
+  },
+  "bitmap1drA02.txt": {
+    "bytes": 5584,
+    "sha256": "fc621929530965392913eaaa474c475cba3376144c8aeae6d4e68a161048e04c"
+  },
+  "bitmap1drA0H.txt": {
+    "bytes": 1392,
+    "sha256": "5ef01f071f4f3466b15b3d8454e21262c83b77e331eb49699986d2628d160231"
+  },
+  "bitmap1drA0K.txt": {
+    "bytes": 2717,
+    "sha256": "104a590a0070a7f6ac859d468e77f69197d2d66885ee1dfaac4be13e9e8d192c"
+  },
+  "inventory.json": {
+    "bytes": 2741,
+    "sha256": "362fcbfe5a062331bf8c4ee4c0eb6b616ee57b7a34d020c1a8b631aa9740a13a"
+  },
+  "manifest.json": {
+    "bytes": 1000,
+    "sha256": "af9eafff8b7060c2d4513d4adb98ec0d35c98c8b86dcf2b4ab47a31ae8fd25ef"
+  },
+  "targets.json": {
+    "bytes": 1393,
+    "sha256": "38de502680c2f8ed65c2a2b2950ec6d5113109ee5cc206086ca11219d1e4f845"
+  },
+  "tokens.json": {
+    "bytes": 23020,
+    "sha256": "eb23b56ce46354e68e6c09f38d69e568e8c3a7c012bc02450e15454531cb002a"
+  }
+}

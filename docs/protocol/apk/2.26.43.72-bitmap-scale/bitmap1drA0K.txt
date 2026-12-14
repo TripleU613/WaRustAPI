@@ -1,0 +1,45 @@
+# APK-derived structural disassembly: LX/1dr;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A0K(LLLII) flags=0x11 registers=14
+  # full signature: LX/1dr;->A0K(Landroid/graphics/Bitmap;Landroid/graphics/Matrix;II)Landroid/graphics/Bitmap;
+  0000..0002 op=07 move-object v7, v11
+  0002..0004 op=07 move-object v2, v10
+  0004..0008 op=38 if-eqz v11, +0x39
+  0008..000c op=1a const-string v0, "BitmapUtils/rotateAndScaleImage/rotate"
+  000c..0012 op=71 invoke-static {v0}, Lcom/whatsapp/infra/logging/Log;->i(Ljava/lang/String;)V
+  0012..0018 op=6e invoke-virtual {v10}, Landroid/graphics/Bitmap;->getWidth()I
+  0018..001a op=0a move-result v5
+  001a..0020 op=6e invoke-virtual {v10}, Landroid/graphics/Bitmap;->getHeight()I
+  0020..0022 op=0a move-result v6
+  0022..0024 op=12 const/4 v8, #0x1
+  0024..0026 op=12 const/4 v3, #0x0
+  0026..0028 op=01 move v4, v3
+  0028..002e op=77 invoke-static/range {v2..v8}, Landroid/graphics/Bitmap;->createBitmap(Landroid/graphics/Bitmap;IIIILandroid/graphics/Matrix;Z)Landroid/graphics/Bitmap;
+  002e..0030 op=0c move-result-object v0
+  0030..0032 op=28 goto +0x1a
+  0032..0034 op=0d move-exception v1
+  0034..0038 op=1a const-string v0, "BitmapUtils/rotateAndScaleImage/unable to create bitmap"
+  0038..003e op=71 invoke-static {v0, v1}, Lcom/whatsapp/infra/logging/Log;->e(Ljava/lang/String;Ljava/lang/Throwable;)V
+  003e..0044 op=6e invoke-virtual {v10}, Landroid/graphics/Bitmap;->recycle()V
+  0044..0048 op=22 new-instance v0, LX/LIR;
+  0048..004e op=70 invoke-direct {v0}, LX/LIR;-><init>()V
+  004e..0050 op=27 throw v0
+  0050..0052 op=0d move-exception v1
+  0052..0056 op=1a const-string v0, "BitmapUtils/rotateAndScaleImage/rotate/out-of-memory"
+  0056..005c op=71 invoke-static {v0}, Lcom/whatsapp/infra/logging/Log;->e(Ljava/lang/String;)V
+  005c..0062 op=6e invoke-virtual {v10}, Landroid/graphics/Bitmap;->recycle()V
+  0062..0064 op=27 throw v1
+  0064..006a op=71 invoke-static {v0}, LX/00l;->A08(Ljava/lang/Object;)V
+  006a..006e op=32 if-eq v10, v0, +0x5
+  006e..0074 op=6e invoke-virtual {v10}, Landroid/graphics/Bitmap;->recycle()V
+  0074..0076 op=07 move-object v2, v0
+  0076..007c op=71 invoke-static {v2, v12, v13}, LX/1dr;->A02(Landroid/graphics/Bitmap;II)Landroid/graphics/Bitmap;
+  007c..007e op=0c move-result-object v0
+  007e..0080 op=11 return-object v0
+  # exception table: 1 try range(s)
+  # catch Ljava/lang/OutOfMemoryError; code_units 0009..0019 -> 0028
+  # catch Ljava/lang/IllegalArgumentException; code_units 0009..0019 -> 0019
+.end method

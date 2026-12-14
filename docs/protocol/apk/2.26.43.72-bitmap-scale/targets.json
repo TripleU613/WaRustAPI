@@ -1,0 +1,54 @@
+{
+  "bitmap1drA01": {
+    "class": "LX/1dr;",
+    "file": "bitmap1drA01.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A01",
+    "method_shorty": "LLI",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/progressive.rs"
+    ]
+  },
+  "bitmap1drA02": {
+    "class": "LX/1dr;",
+    "file": "bitmap1drA02.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A02",
+    "method_shorty": "LLII",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/progressive.rs"
+    ]
+  },
+  "bitmap1drA0H": {
+    "class": "LX/1dr;",
+    "file": "bitmap1drA0H.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0H",
+    "method_shorty": "IIIIII",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/progressive.rs"
+    ]
+  },
+  "bitmap1drA0K": {
+    "class": "LX/1dr;",
+    "file": "bitmap1drA0K.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0K",
+    "method_shorty": "LLLII",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/progressive.rs"
+    ]
+  }
+}
