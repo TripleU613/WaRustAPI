@@ -1,5 +1,7 @@
 //! Encrypted local custom pack snapshots. Android 2.26.43.72 A8a.A02,
 //! ABH.A04 and AEC.A08 supply the fields, order and transaction boundary.
+mod catalog;
+pub use catalog::{PackDetails, PackRemoval};
 mod media;
 use super::{ProtocolStore, ReadTx, Table, WriteTx};
 use crate::{
@@ -72,6 +74,8 @@ impl InstalledSticker {
 #[derive(Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct InstalledPack {
     id: String,
+    #[serde(default)]
+    details: PackDetails,
     tray: Option<String>,
     header: PackHeader,
     rows: Vec<InstalledSticker>,
@@ -143,6 +147,7 @@ impl InstalledPack {
             header,
             rows,
             media: None,
+            details: PackDetails::default(),
         }
     }
     /// ABH.A04 appends new content in selection order. Recompute the header
@@ -168,6 +173,7 @@ impl InstalledPack {
         let mut rows = self.rows.clone();
         rows.extend(plan.additions().map(|(_, r)| prepared[r.index].clone()));
         Self::prepare(self.id.clone(), self.tray.clone(), rows, length, frames)
+            .with_details(self.details.clone())
     }
     /// AEC.A08 header columns.
     pub fn header(&self) -> &PackHeader {
@@ -201,6 +207,7 @@ impl InstalledPack {
         if current.as_ref() != expected {
             return Ok(false);
         }
+        catalog::register(tx, &self.id)?;
         tx.put_json(Table::Checkpoints, &k, 1, self)?;
         Ok(true)
     }

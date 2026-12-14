@@ -64,5 +64,6 @@ impl PackArchive {
             let bytes = by_hash.get(row.plain_file_hash.as_deref()?)?;
             frames(bytes)
         })
+        .map(|plan| plan.with_details(self.details.clone()))
     }
 }

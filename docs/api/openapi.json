@@ -1932,6 +1932,76 @@
       "description": "Verify and read the optional tray in the same read snapshot."
     },
     {
+      "symbol": "whatsapp_api::store::sticker_pack::PackDetails",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Installed name, description, publisher, type, ownership, preview and avatar fields."
+    },
+    {
+      "symbol": "whatsapp_api::store::sticker_pack::PackDetails::resolved_type",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Resolve explicit type or creation and publisher flags."
+    },
+    {
+      "symbol": "whatsapp_api::store::sticker_pack::PackRemoval",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Stale or removed with slot count and native success predicate."
+    },
+    {
+      "symbol": "whatsapp_api::store::sticker_pack::InstalledPack::id",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Inspect exact pack identifier."
+    },
+    {
+      "symbol": "whatsapp_api::store::sticker_pack::InstalledPack::details",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Inspect installed pack details."
+    },
+    {
+      "symbol": "whatsapp_api::store::sticker_pack::InstalledPack::with_details",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Attach details to a metadata snapshot."
+    },
+    {
+      "symbol": "whatsapp_api::store::sticker_pack::PackInstallation::with_details",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Include details in a media installation."
+    },
+    {
+      "symbol": "whatsapp_api::store::sticker_pack::InstalledPack::catalog",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Read installed IDs and unseen flags in pack order."
+    },
+    {
+      "symbol": "whatsapp_api::store::sticker_pack::InstalledPack::set_unseen",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Update an exact snapshot unseen marker."
+    },
+    {
+      "symbol": "whatsapp_api::store::sticker_pack::InstalledPack::remove",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Remove the exact snapshot and files, optionally retaining order."
+    },
+    {
       "symbol": "whatsapp_api::store::sticker_pack::InstalledSticker",
       "x-cli": null,
       "x-transport": ["library"],

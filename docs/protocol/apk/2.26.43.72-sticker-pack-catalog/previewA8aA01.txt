@@ -1,0 +1,31 @@
+# APK-derived structural disassembly: LX/A8a;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A01(IL) flags=0x11 registers=8
+  # full signature: LX/A8a;->A01(Ljava/lang/String;)I
+  0000..0002 op=12 const/4 v0, #0x0
+  0002..0008 op=71 invoke-static {v7, v0}, LX/00l;->A09(Ljava/lang/Object;I)V
+  0008..000c op=54 iget-object v0, v6, LX/A8a;->A02:LX/05a;
+  000c..0012 op=71 invoke-static {v0}, LX/8t6;->A0F(LX/05a;)LX/0aq;
+  0012..0014 op=0c move-result-object v5
+  0014..0018 op=1a const-string v4, "sticker_pack_id LIKE ?"
+  0018..001e op=71 invoke-static {v7}, LX/6of;->A1b(Ljava/lang/Object;)[Ljava/lang/String;
+  001e..0020 op=0c move-result-object v3
+  0020..0024 op=54 iget-object v2, v5, LX/0aq;->A02:LX/0KU;
+  0024..0028 op=1a const-string v1, "stickers"
+  0028..002c op=1a const-string v0, "deleteAllStickersOfStickerPack/DELETE_STICKER"
+  002c..0032 op=6e invoke-virtual {v2, v1, v4, v0, v3}, LX/0KU;->A04(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;)I
+  0032..0034 op=0a move-result v0
+  0034..003a op=6e invoke-virtual {v5}, LX/0aq;->close()V
+  003a..003c op=0f return v0
+  003c..003e op=0d move-exception v1
+  003e..0040 op=27 throw v1
+  0040..0042 op=0d move-exception v0
+  0042..0048 op=71 invoke-static {v5, v1}, LX/08N;->A00(Ljava/io/Closeable;Ljava/lang/Throwable;)V
+  0048..004a op=27 throw v0
+  # exception table: 2 try range(s)
+  # catch <all> code_units 000a..001a -> 001e
+  # catch <all> code_units 001f..0020 -> 0020
+.end method

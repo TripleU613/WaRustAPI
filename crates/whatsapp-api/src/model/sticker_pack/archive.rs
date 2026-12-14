@@ -88,6 +88,7 @@ impl std::fmt::Debug for PackStickerInfo<'_> {
 /// Existing validated entries indexed in manifest order. No paths are opened.
 pub struct PackArchive {
     pack_id: String,
+    details: crate::store::sticker_pack::PackDetails,
     mime_types: Vec<String>,
     tray_required: bool,
     files: Vec<PackFile>,
@@ -300,6 +301,21 @@ impl StickerPack {
             .collect();
         Ok(PackArchive {
             pack_id: self.id.clone(),
+            // 90t.A00 0068..00bc and 02b0..02ca set the explicit type.
+            details: crate::store::sticker_pack::PackDetails {
+                name: Some(self.name.clone()),
+                publisher: Some(self.publisher.clone()),
+                description: Some(self.description.clone()),
+                pack_type: Some(
+                    match self.origin {
+                        super::PackOrigin::FirstParty => "first_party",
+                        super::PackOrigin::ThirdParty => "third_party",
+                        super::PackOrigin::UserCreated => "user_created",
+                    }
+                    .into(),
+                ),
+                ..Default::default()
+            },
             mime_types: self.stickers.iter().map(|s| s.mime_type.clone()).collect(),
             tray_required: !self.tray_icon_file_name.is_empty(),
             handlers,
@@ -372,6 +388,10 @@ mod tests {
         };
         let mut p = pack(&["b.webp", "a.webp", "b.webp"]);
         p.id = "local-fixture".into();
+        p.name = "Sample".into();
+        p.publisher = "Creator".into();
+        p.description = "Private description".into();
+        p.origin = PackOrigin::UserCreated;
         p.tray_icon_file_name = "icon.png".into();
         for s in &mut p.stickers {
             s.mime_type = "image/webp".into();
@@ -414,6 +434,15 @@ mod tests {
         open(false)
             .read(|tx| {
                 let saved = InstalledPack::read(tx, "local-fixture")?.unwrap();
+                assert_eq!(saved.id(), "local-fixture");
+                assert_eq!(saved.details().name.as_deref(), Some("Sample"));
+                assert_eq!(saved.details().publisher.as_deref(), Some("Creator"));
+                assert_eq!(
+                    saved.details().description.as_deref(),
+                    Some("Private description")
+                );
+                assert_eq!(saved.details().resolved_type(false), "user_created");
+                assert_eq!(saved.details().created_by_me, None);
                 let rows = saved.rows();
                 assert_eq!(rows.len(), 3);
                 assert_eq!(rows[0].emojis.as_deref(), Some("⭐, ☀"));

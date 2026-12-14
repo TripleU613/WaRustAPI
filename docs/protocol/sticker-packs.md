@@ -626,3 +626,37 @@ different handlers for one file, ordered labels, tray and exact sticker bytes.
 
 **Unknown.** Native media decoding, device cache integration and handset
 display remain unverified. The local fixture uses synthetic file contents.
+
+### Installed pack catalog and removal
+
+**Confirmed in Android 2.26.43.72.** [90t.A00](apk/2.26.43.72-sticker-pack-details/preview90tA00.txt)
+maps origins 0, 1 and 2 to first_party, third_party and user_created. The
+[ABK constructor](apk/2.26.43.72-sticker-pack-details/previewABKinit.txt)
+transfers builder fields into the ID, name, publisher, description and type.
+[AEC.A0B](apk/2.26.43.72-sticker-pack-catalog/previewAECA0B.txt) records those
+columns alongside flags, preview and avatar template IDs. [ABK.A02](apk/2.26.43.72-sticker-pack-catalog/previewABKA02.txt)
+keeps a non-null explicit type. Otherwise local creation takes precedence
+over the third-party flag, then first_party is the fallback.
+
+[9sb.A00](apk/2.26.43.72-sticker-pack-catalog/preview9sbA00.txt) reuses an
+existing position or adds one to the maximum. If the maximum query has no
+usable cursor row it uses 1000 before incrementing. [ABM.A01](apk/2.26.43.72-sticker-pack-catalog/previewABMA01.txt)
+deletes the installed header, calls [A8a.A01](apk/2.26.43.72-sticker-pack-catalog/previewA8aA01.txt)
+for rows and [9ww.A01](apk/2.26.43.72-sticker-pack-catalog/preview9wwA01.txt)
+for the unseen marker. A true final argument keeps the order. Success needs
+positive header and sticker counts and, if deleting order, a positive order
+count per 2L9.A1N. A false native result can accompany actual deletion.
+
+**Inferred mapping.** Archive installation copies manifest name, publisher,
+description and resolved origin. Ownership stays unknown unless supplied.
+Rust uses one encrypted order checkpoint with initial position one and exact
+IDs. Native LIKE wildcard matching is deliberately excluded. Each save registers
+the pack, including older snapshots on their next save. Earlier packs remain
+readable by ID before registration. Set unseen explicitly. Removal compares the
+current snapshot, clears its indexed files and metadata and optionally retains
+a hidden order entry for reinstallation. PackRemoval distinguishes stale input
+from local deletion and reports the native count predicate separately. Propagate
+errors to abort the enclosing write transaction.
+
+**Unknown.** Native fallback labels, migration of order from Android SQLite,
+device filesystem cleanup and automatic unseen notifications remain unverified.

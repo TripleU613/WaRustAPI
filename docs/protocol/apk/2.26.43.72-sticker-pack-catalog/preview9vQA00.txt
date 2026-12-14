@@ -1,0 +1,65 @@
+# APK-derived structural disassembly: LX/9vQ;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A00(L) flags=0x11 registers=5
+  # full signature: LX/9vQ;->A00()LX/ABK;
+  0000..0004 op=54 iget-object v3, v4, LX/9vQ;->A0G:Ljava/lang/String;
+  0004..0008 op=38 if-eqz v3, +0x8
+  0008..000e op=6e invoke-virtual {v3}, Ljava/lang/String;->length()I
+  000e..0010 op=0a move-result v0
+  0010..0014 op=39 if-nez v0, +0x6
+  0014..0018 op=54 iget-object v3, v4, LX/9vQ;->A07:Ljava/lang/String;
+  0018..001c op=5b iput-object v3, v4, LX/9vQ;->A0G:Ljava/lang/String;
+  001c..0020 op=54 iget-object v2, v4, LX/9vQ;->A0I:Ljava/lang/String;
+  0020..0024 op=38 if-eqz v2, +0x8
+  0024..002a op=6e invoke-virtual {v2}, Ljava/lang/String;->length()I
+  002a..002c op=0a move-result v0
+  002c..0030 op=39 if-nez v0, +0x6
+  0030..0034 op=54 iget-object v2, v4, LX/9vQ;->A09:Ljava/lang/String;
+  0034..0038 op=5b iput-object v2, v4, LX/9vQ;->A0I:Ljava/lang/String;
+  0038..003c op=54 iget-object v1, v4, LX/9vQ;->A0L:Ljava/lang/String;
+  003c..0040 op=38 if-eqz v1, +0x8
+  0040..0046 op=6e invoke-virtual {v1}, Ljava/lang/String;->length()I
+  0046..0048 op=0a move-result v0
+  0048..004c op=39 if-nez v0, +0x6
+  004c..0050 op=54 iget-object v1, v4, LX/9vQ;->A0A:Ljava/lang/String;
+  0050..0054 op=5b iput-object v1, v4, LX/9vQ;->A0L:Ljava/lang/String;
+  0054..0058 op=54 iget-object v0, v4, LX/9vQ;->A05:Ljava/lang/String;
+  0058..005c op=38 if-eqz v0, +0x8
+  005c..0062 op=6e invoke-virtual {v0}, Ljava/lang/String;->length()I
+  0062..0064 op=0a move-result v0
+  0064..0068 op=39 if-nez v0, +0x6
+  0068..006c op=54 iget-object v0, v4, LX/9vQ;->A06:Ljava/lang/String;
+  006c..0070 op=5b iput-object v0, v4, LX/9vQ;->A05:Ljava/lang/String;
+  0070..0074 op=55 iget-boolean v0, v4, LX/9vQ;->A0c:Z
+  0074..0078 op=39 if-nez v0, +0xd
+  0078..007c op=38 if-eqz v3, +0x2c
+  007c..0080 op=38 if-eqz v2, +0x23
+  0080..0084 op=39 if-nez v1, +0x7
+  0084..0088 op=1a const-string v0, "StickerPack/build/sticker pack is not 3p but publisher is null"
+  0088..008e op=71 invoke-static {v0}, Lcom/whatsapp/infra/logging/Log;->w(Ljava/lang/String;)V
+  008e..0092 op=54 iget-object v0, v4, LX/9vQ;->A0Q:Ljava/util/List;
+  0092..0096 op=39 if-nez v0, +0x8
+  0096..009c op=71 invoke-static {}, LX/1Xl;->A18()Ljava/util/ArrayList;
+  009c..009e op=0c move-result-object v0
+  009e..00a2 op=5b iput-object v0, v4, LX/9vQ;->A0Q:Ljava/util/List;
+  00a2..00a6 op=54 iget-object v0, v4, LX/9vQ;->A0R:Ljava/util/List;
+  00a6..00aa op=39 if-nez v0, +0x8
+  00aa..00b0 op=71 invoke-static {}, LX/1Xl;->A18()Ljava/util/ArrayList;
+  00b0..00b2 op=0c move-result-object v0
+  00b2..00b6 op=5b iput-object v0, v4, LX/9vQ;->A0R:Ljava/util/List;
+  00b6..00ba op=22 new-instance v0, LX/ABK;
+  00ba..00c0 op=70 invoke-direct {v0, v4}, LX/ABK;-><init>(LX/9vQ;)V
+  00c0..00c2 op=11 return-object v0
+  00c2..00c6 op=1a const-string v0, "sticker pack name cannot be null"
+  00c6..00cc op=71 invoke-static {v0}, LX/1Xl;->A0f(Ljava/lang/String;)Ljava/lang/IllegalArgumentException;
+  00cc..00ce op=0c move-result-object v0
+  00ce..00d0 op=27 throw v0
+  00d0..00d4 op=1a const-string v0, "sticker pack id cannot be null"
+  00d4..00da op=71 invoke-static {v0}, LX/1Xl;->A0f(Ljava/lang/String;)Ljava/lang/IllegalArgumentException;
+  00da..00dc op=0c move-result-object v0
+  00dc..00de op=27 throw v0
+  # exception table: 0 try range(s)
+.end method

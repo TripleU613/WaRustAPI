@@ -35,7 +35,7 @@ fn invalid() -> Error {
 /// Complete installation staged outside the store transaction. File labels
 /// are never interpreted as paths. Equal bytes share a pack-local record.
 pub struct PackInstallation<'a> {
-    pack: InstalledPack,
+    pub(super) pack: InstalledPack,
     files: HashMap<Hash, &'a [u8]>,
 }
 impl std::fmt::Debug for PackInstallation<'_> {
@@ -152,11 +152,21 @@ impl<'a> PackInstallation<'a> {
                 }
             }
         }
+        super::catalog::register(tx, &self.pack.id)?;
         tx.put_json(Table::Checkpoints, &k, 1, &self.pack)?;
         Ok(true)
     }
 }
 impl InstalledPack {
+    pub(super) fn remove_files(&self, tx: &mut WriteTx<'_>) -> Result<()> {
+        if let Some(index) = &self.media {
+            for hash in index.hashes().collect::<HashSet<_>>() {
+                tx.delete(Table::Checkpoints, &blob_key(tx.store, &self.id, hash))?;
+            }
+        }
+        Ok(())
+    }
+
     fn load_file(&self, tx: &ReadTx<'_>, hash: Option<&Hash>) -> Result<Option<Vec<u8>>> {
         let Some(hash) = hash else { return Ok(None) };
         let data = tx

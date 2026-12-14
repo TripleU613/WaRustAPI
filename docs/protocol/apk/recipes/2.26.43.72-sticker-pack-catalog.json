@@ -1,0 +1,80 @@
+{
+  "apk_sha256": "887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e",
+  "include_exception_tables": true,
+  "include_register_flow": true,
+  "include_method_signatures": true,
+  "targets": {
+    "previewAECA0B": {
+      "rust_files": [
+        "crates/whatsapp-api/src/store/sticker_pack/catalog.rs"
+      ],
+      "anchors": [],
+      "method": "A0B",
+      "class": "LX/AEC;",
+      "method_shorty": "VL"
+    },
+    "previewABKA02": {
+      "rust_files": [
+        "crates/whatsapp-api/src/store/sticker_pack/catalog.rs"
+      ],
+      "anchors": [],
+      "method": "A02",
+      "class": "LX/ABK;",
+      "method_shorty": "L"
+    },
+    "previewABMA01": {
+      "rust_files": [
+        "crates/whatsapp-api/src/store/sticker_pack/catalog.rs"
+      ],
+      "anchors": [],
+      "method": "A01",
+      "class": "LX/ABM;",
+      "method_shorty": "ZLLZ"
+    },
+    "previewA8aA01": {
+      "rust_files": [
+        "crates/whatsapp-api/src/store/sticker_pack/catalog.rs"
+      ],
+      "anchors": [],
+      "method": "A01",
+      "class": "LX/A8a;",
+      "method_shorty": "IL"
+    },
+    "preview9wwA01": {
+      "rust_files": [
+        "crates/whatsapp-api/src/store/sticker_pack/catalog.rs"
+      ],
+      "anchors": [],
+      "method": "A01",
+      "class": "LX/9ww;",
+      "method_shorty": "VL"
+    },
+    "preview9sbA00": {
+      "rust_files": [
+        "crates/whatsapp-api/src/store/sticker_pack/catalog.rs"
+      ],
+      "anchors": [],
+      "method": "A00",
+      "class": "LX/9sb;",
+      "method_shorty": "IL"
+    },
+    "preview2L9A1N": {
+      "rust_files": [
+        "crates/whatsapp-api/src/store/sticker_pack/catalog.rs"
+      ],
+      "anchors": [],
+      "method": "A1N",
+      "class": "LX/2L9;",
+      "method_shorty": "ZI"
+    },
+    "preview9vQA00": {
+      "rust_files": [
+        "crates/whatsapp-api/src/store/sticker_pack/catalog.rs"
+      ],
+      "anchors": [],
+      "method": "A00",
+      "class": "LX/9vQ;",
+      "method_shorty": "L"
+    }
+  }
+}

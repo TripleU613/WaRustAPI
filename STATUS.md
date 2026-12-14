@@ -1,3 +1,5 @@
+**Installed pack catalog (2026-12-13, offline).** [Details, order and removal](docs/protocol/sticker-packs.md#installed-pack-catalog-and-removal) preserve archive labels and support transactional deletion with optional order retention. Earlier snapshots join the catalog on their next save.
+
 **Archive installation (2026-12-13, offline).** [Manifest to encrypted pack](docs/protocol/sticker-packs.md#archive-installation) derives rows directly from validated archive slots. Native decoder behavior remains unverified.
 
 **Stored sticker media (2026-12-13, offline).** [Encrypted sticker and tray bytes](docs/protocol/sticker-packs.md#stored-sticker-media) share the pack transaction, preserve repeated slots and verify file digests on read. Native cache behavior remains open.
