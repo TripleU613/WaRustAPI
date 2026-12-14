@@ -1,0 +1,38 @@
+{
+  "inventory.json": {
+    "bytes": 2741,
+    "sha256": "362fcbfe5a062331bf8c4ee4c0eb6b616ee57b7a34d020c1a8b631aa9740a13a"
+  },
+  "manifest.json": {
+    "bytes": 1000,
+    "sha256": "af9eafff8b7060c2d4513d4adb98ec0d35c98c8b86dcf2b4ab47a31ae8fd25ef"
+  },
+  "targets.json": {
+    "bytes": 1780,
+    "sha256": "c84ac1817ffadd9dd592d8a293cc1967e6f9de15c5416d7f0fc10fc9bd0c0d4e"
+  },
+  "tokens.json": {
+    "bytes": 23020,
+    "sha256": "eb23b56ce46354e68e6c09f38d69e568e8c3a7c012bc02450e15454531cb002a"
+  },
+  "wave6ofA0f.txt": {
+    "bytes": 642,
+    "sha256": "b250a3b3df3f4739e23b4553594e8df9966a9d54427fd9bc2576b331317ac143"
+  },
+  "waveDDnA04.txt": {
+    "bytes": 913,
+    "sha256": "db41c97ceed6f35ccbb5144bad2b15df0d12af88762611bec9cea6e7e339e77c"
+  },
+  "waveDmRA0D.txt": {
+    "bytes": 23876,
+    "sha256": "593bf30699c3293be32c3075e8416e1d214d5f66b60cdb142f874b21a3ec093e"
+  },
+  "waveFCTBGT.txt": {
+    "bytes": 491,
+    "sha256": "38b54e3609bd3200b344cb09e71988bb65cdee96f9c5ec0468555e7b08837b20"
+  },
+  "waveFCTinit.txt": {
+    "bytes": 640,
+    "sha256": "5b74194cbc8e0fc5a029f8fad3e01bb835a24fff32934753383b8ba5cf535fc8"
+  }
+}

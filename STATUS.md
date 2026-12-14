@@ -1,5 +1,7 @@
 **Animated WAS timing (2026-12-14, offline).** [Scalar keyframes](docs/protocol/sticker-packs.md#animated-time-remapping) support holds, linear segments, cubic easing and incoming control correction on backwards paths. Expressions and unsupported curves retain the host fallback.
 
+**Localized Wave tiles (offline).** [Wave preview](docs/protocol/call-log.md#localized-wave-tiles) resolves the call grid button from APK language packs. Rendering unverified.
+
 **Call tile publication (offline).** [Published lists](docs/protocol/call-log.md#publishing-call-tiles) resolve the unsplit branch, Wave button and secondary flags. Hardware unverified.
 
 **Call tile ordering (offline).** [Rank and partition](docs/protocol/call-log.md#call-tile-ordering) covers the 0138 branch. Later placement remains open.

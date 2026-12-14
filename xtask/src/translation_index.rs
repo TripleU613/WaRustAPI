@@ -83,6 +83,7 @@ pub struct Choice<'a> {
     pub privacy_flags: Option<&'a str>,
     pub status_privacy: Option<&'a str>,
     pub channel_intro: bool,
+    pub call_wave: Option<&'a Path>,
     pub form: Option<&'a str>,
     pub count: Option<i32>,
     pub decimal: Option<&'a str>,
@@ -285,6 +286,7 @@ pub fn run(
         privacy_bindings,
         status_privacy,
         channel_intro,
+        call_wave,
         form,
         count,
         decimal,
@@ -319,7 +321,7 @@ pub fn run(
     let mut translated = None;
     let mut list_pack = None;
     let list_locale = parts
-        .filter(|_| channel_intro || arrays || status_privacy.is_some())
+        .filter(|_| channel_intro || call_wave.is_some() || arrays || status_privacy.is_some())
         .and_then(|(l, r, s)| Translations::for_locale(l, r, s));
     let mut matched = false;
     let mut rows = Vec::new();
@@ -1020,6 +1022,41 @@ pub fn run(
                     })
                     .collect::<Result<Vec<_>, _>>()?;
                 output["arrays"] = serde_json::json!({"inventory":inventory,"selected":selected});
+            }
+            if let Some(path) = call_wave {
+                use whatsapp_api::model::call_orientation::{order::Input, publish::wave_tile};
+                if list_locale.is_some() && list_pack.is_none() {
+                    return Err(format!("missing wave pack for {tag}"));
+                }
+                let mut data = Vec::new();
+                std::fs::File::open(path)
+                    .map_err(|e| e.to_string())?
+                    .take(1048577)
+                    .read_to_end(&mut data)
+                    .map_err(|e| e.to_string())?;
+                if data.len() > 1048576 {
+                    return Err("wave JSON exceeds 1 MiB".into());
+                }
+                let inputs: Vec<Input> =
+                    serde_json::from_slice(&data).map_err(|_| "invalid wave order array")?;
+                if inputs.len() > 1024 {
+                    return Err("wave preview exceeds 1024 inputs".into());
+                }
+                let items = inputs
+                    .into_iter()
+                    .map(|input| {
+                        wave_tile(input, |key| {
+                            list_locale
+                                .as_ref()
+                                .zip(list_pack.as_ref())
+                                .and_then(|(s, p)| s.get(p, key))
+                                .or_else(|| {
+                                    defaults.configured(parts, night, key, None).map(|c| c.text)
+                                })
+                        })
+                    })
+                    .collect::<Result<Vec<_>, _>>()?;
+                output["call_wave"] = serde_json::json!(items);
             }
             if channel_intro {
                 if list_locale.is_some() && list_pack.is_none() {

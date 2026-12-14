@@ -104,6 +104,9 @@ struct TranslationArgs {
     /// Preview the channel status introduction and its local primary result.
     #[arg(long, requires = "locale")]
     channel_intro: bool,
+    /// Resolve a JSON array of call-grid order inputs to localized Wave items.
+    #[arg(long, requires = "locale")]
+    call_wave: Option<PathBuf>,
     /// Preview status privacy options from dynamic or a signed configuration value.
     #[arg(long,requires_all=["locale","screen_dp"],allow_negative_numbers=true)]
     status_privacy: Option<String>,
@@ -609,6 +612,7 @@ fn main() -> ExitCode {
                 styled_pool,
                 night,
                 channel_intro,
+                call_wave,
                 status_privacy,
                 privacy_flags,
                 privacy_lists,
@@ -641,6 +645,7 @@ fn main() -> ExitCode {
                     }),
                     styled_pool,
                     channel_intro,
+                    call_wave: call_wave.as_deref(),
                     status_privacy: status_privacy.as_deref(),
                     privacy_flags: privacy_flags.as_deref(),
                     privacy_lists: &privacy_lists,

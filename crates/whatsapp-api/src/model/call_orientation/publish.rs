@@ -119,6 +119,51 @@ impl Snapshot {
     }
 }
 
+/// Localized Dl4 wave tile, appended after the participant entries.
+#[derive(Debug, Serialize, PartialEq, Eq)]
+pub struct WaveTile {
+    /// Zero-based position in the primary list.
+    pub position: usize,
+    /// FCT.A00 from F0D.A08.
+    pub button: i32,
+    /// Resource wrapped by 6of.A0f with no format arguments.
+    pub resource: u32,
+    /// String resolved from the selected pack or compiled resources.
+    pub text: String,
+    /// Whether Dl4.A01 changed from hidden to visible.
+    pub appeared: bool,
+}
+
+/// Resolve the visible wave item after ranking and partitioning the supplied call.
+/// A hidden item requires no string lookup.
+pub fn wave_tile(
+    input: super::order::Input,
+    lookup: impl FnOnce(u32) -> Option<String>,
+) -> Result<Option<WaveTile>, &'static str> {
+    let Some(snapshot) = input.publish.as_ref() else {
+        return Err("wave preview requires publish");
+    };
+    let Some(wave) = snapshot.wave.as_ref() else {
+        return Err("wave preview requires publish.wave");
+    };
+    let button = wave.button;
+    let lists = input.project()?;
+    let Some(effects) = lists.publication else {
+        return Ok(None);
+    };
+    let Some(resource) = effects.wave_resource else {
+        return Ok(None);
+    };
+    let text = lookup(resource).ok_or("missing wave resource")?;
+    Ok(Some(WaveTile {
+        position: lists.primary.len(),
+        button,
+        resource,
+        text,
+        appeared: effects.wave_changed,
+    }))
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -162,5 +207,32 @@ mod tests {
                 .flagged
                 .is_empty()
         );
+    }
+    #[test]
+    fn wave_tile_follows_primary_and_skips_hidden_lookups() {
+        let input = |button| super::super::order::Input {
+            tiles: vec![Tile {
+                key: 1,
+                score: 0,
+                rank: 0,
+            }],
+            publish: Some(Snapshot {
+                wave: Some(Wave {
+                    button,
+                    active_or_lonely: true,
+                    ..Wave::default()
+                }),
+                ..Snapshot::default()
+            }),
+            ..Default::default()
+        };
+        assert_eq!(wave_tile(input(0), |_| panic!()).unwrap(), None);
+        assert!(wave_tile(input(1), |_| None).is_err());
+        let tile = wave_tile(input(2), |key| (key == 0x7f12558b).then(|| "Notify".into()))
+            .unwrap()
+            .unwrap();
+        assert_eq!(tile.position, 1);
+        assert_eq!(tile.text, "Notify");
+        assert!(tile.appeared);
     }
 }

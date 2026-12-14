@@ -1,0 +1,67 @@
+{
+  "wave6ofA0f": {
+    "class": "LX/6of;",
+    "file": "wave6ofA0f.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0f",
+    "method_shorty": "LII",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/publish.rs"
+    ]
+  },
+  "waveDDnA04": {
+    "class": "LX/DDn;",
+    "file": "waveDDnA04.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A04",
+    "method_shorty": "LLI",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/publish.rs"
+    ]
+  },
+  "waveDmRA0D": {
+    "class": "LX/DmR;",
+    "file": "waveDmRA0D.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0D",
+    "method_shorty": "VL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/publish.rs"
+    ]
+  },
+  "waveFCTBGT": {
+    "class": "LX/FCT;",
+    "file": "waveFCTBGT.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "BGT",
+    "method_shorty": "L",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/publish.rs"
+    ]
+  },
+  "waveFCTinit": {
+    "class": "LX/FCT;",
+    "file": "waveFCTinit.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "<init>",
+    "method_shorty": "VLI",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/publish.rs"
+    ]
+  }
+}

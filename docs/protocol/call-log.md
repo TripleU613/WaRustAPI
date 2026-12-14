@@ -2688,3 +2688,20 @@ Use the orientation command with
 Expect primary key 2, wave_changed true and resource 0x7f125585.
 **Unknown** on hardware. Keys are anonymous ordinals. Resource text,
 drawing and other A0D branches remain outside this projection.
+
+## Localized Wave tiles
+
+**Confirmed** from [Android 2.26.43.72](apk/2.26.43.72-call-wave/).
+DmR.A0D passes zero arguments and the selected label ID to 6of.A0f,
+which constructs a DvO through DDn.A04. FCT stores the button value and
+label. FCT.BGT returns null, so the appended item has no participant.
+The APK string defaults for 0x7f125585, 5587, 558a and 558b respectively
+are Wave sent, Send again, Notify group and Notify.
+
+Run `cargo run --locked -p xtask -- apk-translation-index APK --decode-text --locale de --call-wave orders.json`
+with `[{"publish":{"wave":{"button":1,"active_or_lonely":true}}}]`.
+The call_wave array contains one item at position zero with text Gewunken.
+Each input is an order object, with the same ranking and publication rules
+as above. Hidden items yield null. The reader prefers the selected string
+pack and falls back to compiled resources. **Unknown** on hardware.
+This previews text without executing the button action.
