@@ -55,7 +55,7 @@ fn read(zip: &mut ZipArchive<Cursor<&[u8]>>, name: &str, limit: u64) -> Option<S
 }
 
 // 0Cf.A0q -> 0Fv.A01 checks Java whitespace or space characters.
-fn blank(c: char) -> bool {
+pub(super) fn blank(c: char) -> bool {
     (c.is_whitespace() && c != '\u{85}') || matches!(c, '\u{1c}'..='\u{1f}')
 }
 

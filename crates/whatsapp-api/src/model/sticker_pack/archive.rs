@@ -2,7 +2,9 @@
 mod animation;
 pub use animation::PackAnimation;
 mod content;
+mod display;
 use super::StickerPack;
+pub use display::{StickerMetadata, StickerTrait};
 use std::{
     collections::HashMap,
     io::{Cursor, Read},
@@ -81,6 +83,7 @@ pub struct PackArchive {
     stickers: Vec<Option<usize>>,
     tray: Option<usize>,
     handlers: Vec<Option<PackMedia>>,
+    lottie: Vec<bool>,
 }
 impl std::fmt::Debug for PackArchive {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
@@ -285,6 +288,7 @@ impl StickerPack {
             .collect();
         Ok(PackArchive {
             handlers,
+            lottie: self.stickers.iter().map(|s| s.lottie).collect(),
             files,
             stickers,
             tray,

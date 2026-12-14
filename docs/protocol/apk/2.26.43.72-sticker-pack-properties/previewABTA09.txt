@@ -1,0 +1,49 @@
+# APK-derived structural disassembly: LX/ABT;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A09(LL) flags=0x11 registers=7
+  # full signature: LX/ABT;->A09(Ljava/lang/String;)LX/ABC;
+  0000..0002 op=12 const/4 v4, #0x0
+  0002..0008 op=71 invoke-static {v6}, LX/8t1;->A1D(Ljava/lang/String;)Ljava/io/File;
+  0008..000a op=0c move-result-object v3
+  000a..000e op=54 iget-object v2, v5, LX/ABT;->A07:LX/9Hy;
+  000e..0014 op=71 invoke-static {v2, v3}, LX/9Hy;->A04(LX/9Hy;Ljava/io/File;)Ljava/lang/String;
+  0014..0016 op=0c move-result-object v1
+  0016..001a op=54 iget-object v0, v2, LX/9Hy;->A02:LX/0Df;
+  001a..0020 op=6e invoke-virtual {v0, v1}, LX/0Df;->get(Ljava/lang/Object;)Ljava/lang/Object;
+  0020..0022 op=0c move-result-object v0
+  0022..0026 op=1f check-cast v0, Ljava/lang/String;
+  0026..002a op=39 if-nez v0, +0xd
+  002a..0030 op=71 invoke-static {v2, v3, v1}, LX/9Hy;->A02(LX/9Hy;Ljava/io/File;Ljava/lang/String;)LX/9zN;
+  0030..0032 op=0c move-result-object v0
+  0032..0036 op=38 if-eqz v0, +0x2d
+  0036..003a op=54 iget-object v0, v0, LX/9zN;->A01:Ljava/lang/String;
+  003a..003e op=39 if-nez v0, +0x3
+  003e..0040 op=11 return-object v4
+  0040..0046 op=71 invoke-static {v0}, LX/3q0;->A1B(Ljava/lang/String;)Lorg/json/JSONObject;
+  0046..0048 op=0c move-result-object v1
+  0048..004c op=1a const-string v0, "customProps"
+  004c..0052 op=6e invoke-virtual {v1, v0}, Lorg/json/JSONObject;->getJSONObject(Ljava/lang/String;)Lorg/json/JSONObject;
+  0052..0054 op=0c move-result-object v1
+  0054..0058 op=62 sget-object v0, LX/ABC;->A0N:LX/A6o;
+  0058..005e op=71 invoke-static {v1}, LX/00l;->A08(Ljava/lang/Object;)V
+  005e..0064 op=6e invoke-virtual {v0, v1}, LX/A6o;->A01(Lorg/json/JSONObject;)LX/ABC;
+  0064..0066 op=0c move-result-object v0
+  0066..0068 op=11 return-object v0
+  0068..006a op=0d move-exception v0
+  006a..0070 op=71 invoke-static {v0}, LX/1Xl;->A0t(Ljava/lang/Object;)Ljava/lang/String;
+  0070..0072 op=0c move-result-object v1
+  0072..0076 op=1a const-string v0, "LottieUtils/getMetadataFromPath error getting metadata json "
+  0076..0078 op=28 goto +0x8
+  0078..007a op=0d move-exception v0
+  007a..0080 op=71 invoke-static {v0}, LX/1Xl;->A0t(Ljava/lang/Object;)Ljava/lang/String;
+  0080..0082 op=0c move-result-object v1
+  0082..0086 op=1a const-string v0, "LottieUtils/getMetadataFromPath exception retrieving lottie file "
+  0086..008c op=71 invoke-static {v0, v1}, LX/2LE;->A1B(Ljava/lang/String;Ljava/lang/String;)V
+  008c..008e op=11 return-object v4
+  # exception table: 1 try range(s)
+  # catch Lorg/json/JSONException; code_units 0001..0034 -> 0034
+  # catch Ljava/io/IOException; code_units 0001..0034 -> 003c
+.end method

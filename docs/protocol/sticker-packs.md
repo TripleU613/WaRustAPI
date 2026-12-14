@@ -170,3 +170,39 @@ a JSONObject. The ZIP directory supplies entry order locally.
 
 **Unknown.** Exact compatibility for lenient JSON, malformed UTF-8, mismatched
 ZIP ordering, cached Android entries, runtime limits and rendered output.
+
+### Sticker display metadata
+
+**Confirmed in Android 2.26.43.72.** FgC.invoke sends isLottie as the
+second Boolean of [A1K](apk/2.26.43.72-sticker-property-inputs/previewA1Kinit.txt).
+[90t.A00](apk/2.26.43.72-sticker-archive/preview90tA00.txt) carries A1K.A01
+through v45 to AHF.A0T. [AHF.A06](apk/2.26.43.72-sticker-pack-properties/previewAHFA06.txt)
+accepts that flag or application/was. AHF.A01 then directs
+[8uD.A03](apk/2.26.43.72-sticker-pack-display/preview8uDA03.txt) to
+[ABT.A09](apk/2.26.43.72-sticker-pack-properties/previewABTA09.txt)
+for customProps or to native WebP metadata extraction. This selection is
+independent of the MIME-only content hash path.
+
+[A6o.A02](apk/2.26.43.72-sticker-pack-properties/previewA6oA02.txt) rejects
+WebP metadata over 2048 bytes. 08u.A0E is UTF-8. [1sp.A08](apk/2.26.43.72-sticker-property-parser/preview1spA08.txt)
+requires an object and [1UO.nextValue](apk/2.26.43.72-sticker-property-depth/preview1UOnextValue.txt)
+counts nested arrays and objects up to depth four including the root.
+
+[A6o.A01](apk/2.26.43.72-sticker-property-parser/previewA6oA01.txt)
+reads both formats. Emoji arrays skip nulls and empty strings. The string
+form drops the outer UTF-16 units and splits on commas, omitting blank
+elements. A2v.A00 converts labels to code points. A6o.A00 delegates to
+[StringUtils.A0D](apk/2.26.43.72-sticker-property-values/previewStringUtilsA0D.txt)
+for UTF-16 prefixes. Pack strings and IDs allow 256 units, links 512,
+avatar style 64 and accessibility text 255. A sound label over 64 units
+is discarded. Integer flags use equality with one via 2L9.A1O.
+
+**Inferred mapping.** With sticker-archives enabled, use
+`PackArchive::sticker_metadata` with validated media and a supplied WebP
+metadata extractor, or `StickerMetadata::from_webp_metadata` on extracted
+bytes. File claims stay separate from manifest fields and convey no trust.
+Rust uses a local 64 KiB WAS property wrapper limit, strict JSON, and a
+replacement character for a split surrogate.
+
+**Unknown.** Native WebP extraction, unusual JSON coercions, lenient
+Android syntax and handset rendering have not been verified.

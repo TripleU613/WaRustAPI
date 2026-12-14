@@ -2,7 +2,10 @@
 #[cfg(feature = "sticker-archives")]
 mod archive;
 #[cfg(feature = "sticker-archives")]
-pub use archive::{PackAnimation, PackArchive, PackArchiveError, PackMedia, PackStickerInfo};
+pub use archive::{
+    PackAnimation, PackArchive, PackArchiveError, PackMedia, PackStickerInfo, StickerMetadata,
+    StickerTrait,
+};
 use serde::{Deserialize, Serialize};
 
 /// Android EAR origin after fallback for an unknown code.

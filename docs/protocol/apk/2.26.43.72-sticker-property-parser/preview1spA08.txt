@@ -1,0 +1,32 @@
+# APK-derived structural disassembly: LX/1sp;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A08(LLI) flags=0x19 registers=3
+  # full signature: LX/1sp;->A08(Ljava/lang/String;I)Lorg/json/JSONObject;
+  0000..0002 op=12 const/4 v0, #0x0
+  0002..0008 op=71 invoke-static {v1, v0}, LX/00l;->A09(Ljava/lang/Object;I)V
+  0008..000c op=22 new-instance v0, LX/1UO;
+  000c..0012 op=70 invoke-direct {v0, v1, v2}, LX/1UO;-><init>(Ljava/lang/String;I)V
+  0012..0018 op=6e invoke-virtual {v0}, Lorg/json/JSONTokener;->nextValue()Ljava/lang/Object;
+  0018..001a op=0c move-result-object v1
+  001a..001e op=20 instance-of v0, v1, Lorg/json/JSONObject;
+  001e..0022 op=38 if-eqz v0, +0x5
+  0022..0026 op=1f check-cast v1, Lorg/json/JSONObject;
+  0026..0028 op=11 return-object v1
+  0028..002e op=6e invoke-virtual {v1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+  002e..0030 op=0c move-result-object v0
+  0030..0036 op=6e invoke-virtual {v0}, Ljava/lang/Class;->getSimpleName()Ljava/lang/String;
+  0036..0038 op=0c move-result-object v2
+  0038..003c op=1a const-string v1, "Expected a JSON object, got "
+  003c..0040 op=22 new-instance v0, Ljava/lang/StringBuilder;
+  0040..0046 op=70 invoke-direct {v0, v1}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+  0046..004c op=6e invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  004c..0052 op=6e invoke-virtual {v0}, Ljava/lang/Object;->toString()Ljava/lang/String;
+  0052..0054 op=0c move-result-object v1
+  0054..0058 op=22 new-instance v0, Lorg/json/JSONException;
+  0058..005e op=70 invoke-direct {v0, v1}, Lorg/json/JSONException;-><init>(Ljava/lang/String;)V
+  005e..0060 op=27 throw v0
+  # exception table: 0 try range(s)
+.end method

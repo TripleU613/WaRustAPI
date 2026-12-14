@@ -1,0 +1,28 @@
+{
+  "preview1spA08": {
+    "class": "LX/1sp;",
+    "file": "preview1spA08.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A08",
+    "method_shorty": "LLI",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/sticker_pack/archive/display.rs"
+    ]
+  },
+  "previewA6oA01": {
+    "class": "LX/A6o;",
+    "file": "previewA6oA01.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A01",
+    "method_shorty": "LL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/sticker_pack/archive/display.rs"
+    ]
+  }
+}

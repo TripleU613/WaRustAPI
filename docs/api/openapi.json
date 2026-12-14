@@ -3085,6 +3085,34 @@
       "description": "Return an optional WebP or WAS content digest by manifest index. was_limit_bytes bounds each nested read. A rejected WAS metadata override prevents hashing. Requires sticker-archives and prior validation."
     },
     {
+      "symbol": "whatsapp_api::model::sticker_pack::StickerMetadata",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Untrusted display fields include pack_id, pack_name, publisher, android_link, ios_link, avatar_template, avatar_style, avatar_revision, origin_pack_id, emojis, accessibility_text, traits, maker_source, premium, sound_sha256. Requires sticker-archives."
+    },
+    {
+      "symbol": "whatsapp_api::model::sticker_pack::StickerTrait",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Reported first-party, maker, avatar, AI, country, instant, social, user-created pack and text flags. Requires sticker-archives."
+    },
+    {
+      "symbol": "whatsapp_api::model::sticker_pack::PackArchive::sticker_metadata",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Resolve a manifest slot using the WAS byte budget or a caller-supplied WebP metadata extractor. Requires sticker-archives."
+    },
+    {
+      "symbol": "whatsapp_api::model::sticker_pack::StickerMetadata::from_webp_metadata",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Parse up to 2048 extracted UTF-8 JSON bytes with container depth at most four. Requires sticker-archives."
+    },
+    {
       "symbol": "whatsapp_api::model::sticker_pack::PackAnimation",
       "x-cli": null,
       "x-transport": ["library"],

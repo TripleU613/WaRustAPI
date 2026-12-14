@@ -1,0 +1,15 @@
+{
+  "preview1UOnextValue": {
+    "class": "LX/1UO;",
+    "file": "preview1UOnextValue.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "nextValue",
+    "method_shorty": "L",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/sticker_pack/archive/display.rs"
+    ]
+  }
+}

@@ -1,0 +1,13 @@
+# APK-derived structural disassembly: LX/2L9;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A1O(ZII) flags=0x9 registers=3
+  # full signature: LX/2L9;->A1O(II)Z
+  0000..0002 op=12 const/4 v0, #0x0
+  0002..0006 op=33 if-ne v1, v2, +0x3
+  0006..0008 op=12 const/4 v0, #0x1
+  0008..000a op=0f return v0
+  # exception table: 0 try range(s)
+.end method
