@@ -52,6 +52,89 @@ struct Cli {
     cmd: Cmd,
 }
 
+#[derive(clap::Args)]
+struct TranslationArgs {
+    /// Decode and checksum every translation column.
+    #[arg(long)]
+    audit_streams: bool,
+    /// Verify complete packs and include direct plain or default plural text.
+    #[arg(long)]
+    decode_text: bool,
+    /// Include compiled array inventory and selected localized lists.
+    #[arg(long, requires = "locale")]
+    arrays: bool,
+    /// Inspect default or night colors and dimensions with their alias paths.
+    #[arg(long, requires = "decode_text")]
+    display_values: bool,
+    /// Include terminal Android value types and raw 32-bit data.
+    #[arg(long, requires = "display_values")]
+    display_records: bool,
+    /// Match color selectors against comma-separated hex state IDs or none.
+    #[arg(long, requires = "display_records")]
+    selector_states: Option<String>,
+    /// Resolve via app, activity:CLASS or a hexadecimal style ID.
+    #[arg(long, requires_all=["selector_states","screen_dp"])]
+    selector_theme: Option<String>,
+    /// Inspect activity theme assignments and selected style chains.
+    #[arg(long, requires = "screen_dp")]
+    activity_themes: bool,
+    /// Inspect explicit android:theme scopes across compiled layouts.
+    #[arg(long, requires = "decode_text")]
+    layout_themes: bool,
+    /// Apply view overrides by hex layout ID and zero-based start tag index.
+    #[arg(long, requires = "selector_theme")]
+    view_theme: Option<String>,
+    /// Requested density in dots per inch.
+    #[arg(long,requires="screen_dp",value_parser=clap::value_parser!(u16).range(1..=65533))]
+    density_dpi: Option<u16>,
+    /// Android API level for version-specific resources.
+    #[arg(long,requires="screen_dp",value_parser=clap::value_parser!(u16).range(1..))]
+    sdk: Option<u16>,
+    /// Select display resources by WIDTHxHEIGHT or WIDTHxHEIGHTxSMALLEST in dp.
+    #[arg(long, requires = "display_values")]
+    screen_dp: Option<
+        whatsapp_api::model::voice_segments::duration::translations::defaults::screen::Screen,
+    >,
+    /// Inspect a global string pool index with its inline spans.
+    #[arg(long, requires = "decode_text")]
+    styled_pool: Option<u32>,
+    /// Resolve `language[-Script][-REGION]` against pack parents and compiled resources.
+    #[arg(long, requires = "decode_text")]
+    locale: Option<String>,
+    /// Preview the channel status introduction and its local primary result.
+    #[arg(long, requires = "locale")]
+    channel_intro: bool,
+    /// Preview status privacy options from dynamic or a signed configuration value.
+    #[arg(long,requires_all=["locale","screen_dp"],allow_negative_numbers=true)]
+    status_privacy: Option<String>,
+    /// True dynamic privacy predicates, comma-separated, or none.
+    #[arg(long, requires = "status_privacy")]
+    privacy_flags: Option<String>,
+    /// Include night-mode resources in compiled selection.
+    #[arg(long, requires = "locale")]
+    night: bool,
+    /// Select a plural category instead of the default other form.
+    #[arg(long, requires = "decode_text", value_parser = ["other","zero","one","two","few","many"])]
+    category: Option<String>,
+    /// Pick a plural template by signed integer without formatting its placeholders.
+    #[arg(
+        long,
+        requires = "locale",
+        conflicts_with = "category",
+        allow_negative_numbers = true
+    )]
+    count: Option<i32>,
+    /// Preserve visible fractional digits when picking a plural template.
+    #[arg(long, requires = "locale", conflicts_with_all = ["category", "count"], allow_negative_numbers = true)]
+    decimal: Option<String>,
+    /// Render the selected template using a local JSON argument file.
+    #[arg(long, requires = "locale")]
+    format_json: Option<PathBuf>,
+    apk: PathBuf,
+    #[arg(long, default_value = "0x7f125273")]
+    id: String,
+}
+
 #[derive(Subcommand)]
 enum Cmd {
     /// Export a bounded, media-free research snapshot of the pinned comparison APK.
@@ -68,84 +151,7 @@ enum Cmd {
         recipe: Option<PathBuf>,
     },
     /// Inspect compressed translation metadata for a hexadecimal Android string or plural ID (requires xz).
-    ApkTranslationIndex {
-        /// Decode and checksum every translation column.
-        #[arg(long)]
-        audit_streams: bool,
-        /// Verify complete packs and include direct plain or default plural text.
-        #[arg(long)]
-        decode_text: bool,
-        /// Include compiled array inventory and selected localized lists.
-        #[arg(long, requires = "locale")]
-        arrays: bool,
-        /// Inspect default or night colors and dimensions with their alias paths.
-        #[arg(long, requires = "decode_text")]
-        display_values: bool,
-        /// Include terminal Android value types and raw 32-bit data.
-        #[arg(long, requires = "display_values")]
-        display_records: bool,
-        /// Match color selectors against comma-separated hex state IDs or none.
-        #[arg(long, requires = "display_records")]
-        selector_states: Option<String>,
-        /// Resolve via app, activity:CLASS or a hexadecimal style ID.
-        #[arg(long, requires_all=["selector_states","screen_dp"])]
-        selector_theme: Option<String>,
-        /// Inspect activity theme assignments and selected style chains.
-        #[arg(long, requires = "screen_dp")]
-        activity_themes: bool,
-        /// Inspect explicit android:theme scopes across compiled layouts.
-        #[arg(long, requires = "decode_text")]
-        layout_themes: bool,
-        /// Apply view overrides by hex layout ID and zero-based start tag index.
-        #[arg(long, requires = "selector_theme")]
-        view_theme: Option<String>,
-        /// Requested density in dots per inch.
-        #[arg(long,requires="screen_dp",value_parser=clap::value_parser!(u16).range(1..=65533))]
-        density_dpi: Option<u16>,
-        /// Android API level for version-specific resources.
-        #[arg(long,requires="screen_dp",value_parser=clap::value_parser!(u16).range(1..))]
-        sdk: Option<u16>,
-        /// Select display resources by WIDTHxHEIGHT or WIDTHxHEIGHTxSMALLEST in dp.
-        #[arg(long, requires = "display_values")]
-        screen_dp: Option<
-            whatsapp_api::model::voice_segments::duration::translations::defaults::screen::Screen,
-        >,
-        /// Inspect a global string pool index with its inline spans.
-        #[arg(long, requires = "decode_text")]
-        styled_pool: Option<u32>,
-        /// Resolve `language[-Script][-REGION]` against pack parents and compiled resources.
-        #[arg(long, requires = "decode_text")]
-        locale: Option<String>,
-        /// Preview the channel status introduction and its local primary result.
-        #[arg(long, requires = "locale")]
-        channel_intro: bool,
-        /// Preview status privacy options from dynamic or a signed configuration value.
-        #[arg(long,requires_all=["locale","screen_dp"],allow_negative_numbers=true)]
-        status_privacy: Option<String>,
-        /// Include night-mode resources in compiled selection.
-        #[arg(long, requires = "locale")]
-        night: bool,
-        /// Select a plural category instead of the default other form.
-        #[arg(long, requires = "decode_text", value_parser = ["other","zero","one","two","few","many"])]
-        category: Option<String>,
-        /// Pick a plural template by signed integer without formatting its placeholders.
-        #[arg(
-            long,
-            requires = "locale",
-            conflicts_with = "category",
-            allow_negative_numbers = true
-        )]
-        count: Option<i32>,
-        /// Preserve visible fractional digits when picking a plural template.
-        #[arg(long, requires = "locale", conflicts_with_all = ["category", "count"], allow_negative_numbers = true)]
-        decimal: Option<String>,
-        /// Render the selected template using a local JSON argument file.
-        #[arg(long, requires = "locale")]
-        format_json: Option<PathBuf>,
-        apk: PathBuf,
-        #[arg(long, default_value = "0x7f125273")]
-        id: String,
-    },
+    ApkTranslationIndex(Box<TranslationArgs>),
     /// Index SHA-256 of every uncompressed APK file, without extracting contents.
     ApkFileIndex { apk: PathBuf },
     /// Quickly compare cached whole-APK file indexes; report changed paths and hashes.
@@ -494,61 +500,66 @@ fn main() -> ExitCode {
             check,
             recipe,
         } => bundle::run(&apk, &output, check, recipe.as_deref()),
-        Cmd::ApkTranslationIndex {
-            apk,
-            id,
-            audit_streams,
-            decode_text,
-            locale,
-            arrays,
-            display_values,
-            display_records,
-            selector_states,
-            selector_theme,
-            activity_themes,
-            layout_themes,
-            view_theme,
-            density_dpi,
-            sdk,
-            screen_dp,
-            styled_pool,
-            night,
-            channel_intro,
-            status_privacy,
-            category,
-            count,
-            decimal,
-            format_json,
-        } => translation_index::run(
-            &apk,
-            &id,
-            audit_streams,
-            decode_text,
-            locale.as_deref(),
-            night,
-            translation_index::Choice {
+        Cmd::ApkTranslationIndex(args) => {
+            let TranslationArgs {
+                apk,
+                id,
+                audit_streams,
+                decode_text,
+                locale,
                 arrays,
                 display_values,
                 display_records,
-                selector_states: selector_states.as_deref(),
-                selector_theme: selector_theme.as_deref(),
+                selector_states,
+                selector_theme,
                 activity_themes,
                 layout_themes,
-                view_theme: view_theme.as_deref(),
-                screen_dp: screen_dp.map(|mut window| {
-                    window.density_dpi = density_dpi;
-                    window.sdk = sdk;
-                    window
-                }),
+                view_theme,
+                density_dpi,
+                sdk,
+                screen_dp,
                 styled_pool,
+                night,
                 channel_intro,
-                status_privacy: status_privacy.as_deref(),
-                form: category.as_deref(),
+                status_privacy,
+                privacy_flags,
+                category,
                 count,
-                decimal: decimal.as_deref(),
-                format_json: format_json.as_deref(),
-            },
-        ),
+                decimal,
+                format_json,
+            } = *args;
+            translation_index::run(
+                &apk,
+                &id,
+                audit_streams,
+                decode_text,
+                locale.as_deref(),
+                night,
+                translation_index::Choice {
+                    arrays,
+                    display_values,
+                    display_records,
+                    selector_states: selector_states.as_deref(),
+                    selector_theme: selector_theme.as_deref(),
+                    activity_themes,
+                    layout_themes,
+                    view_theme: view_theme.as_deref(),
+                    screen_dp: screen_dp.map(|mut window| {
+                        window.density_dpi = density_dpi;
+                        window.sdk = sdk;
+                        window
+                    }),
+                    styled_pool,
+                    channel_intro,
+                    status_privacy: status_privacy.as_deref(),
+                    privacy_flags: privacy_flags.as_deref(),
+                    form: category.as_deref(),
+                    count,
+                    decimal: decimal.as_deref(),
+                    format_json: format_json.as_deref(),
+                },
+            )
+        }
         Cmd::ApkFileIndex { apk } => apk_files::export(&apk),
         Cmd::ApkFileDiff { old, new } => apk_files::compare(&old, &new),
         Cmd::ApkResearchDiff { old, new } => bundle::compare(&old, &new),

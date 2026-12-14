@@ -1655,3 +1655,38 @@ contexts and do not establish which activity inflates a given layout.
 
 **Unknown.** The caller supplies the branch inputs. Runtime values, later
 inflation, audience state, submission and device rendering remain unverified.
+
+## Dynamic status privacy rows
+
+**Confirmed, Android 2.26.43.72.** In
+[StatusPrivacyActivity.onCreate](apk/2.26.43.72-status-privacy-layout/statusPrivacyCreate.txt)
+02c2–035c, the dynamic group uses LX/8Za.A0C. The
+[helper methods](apk/2.26.43.72-status-privacy-rows/targets.json)
+show that LX/0c7.A0I reads 0x4a82. With that predicate true, LX/8Za.A0C
+inverts 0x6901. The alternate branch starts at 08b4. The following inputs
+are true when explicitly listed. Unlisted inputs are false in the preview.
+
+| Input | Initial effect |
+|---|---|
+| none | Inflate 11c6, 11be and 11c2 under layout prefix 0x7f0e |
+| 62f2 | Substitute 11bf and 11c3 for the final pair |
+| 6901 | Use only 11b2 as the initial group |
+| 6c7d | LX/8Za.A0B delegates to LX/0c7.A0G, selecting 11b1 instead of 11b2 |
+| 8956 | Append 11c7 at 04f8–05b8 if LX/0c7.A0C is false |
+| A0D | LX/1Z5.A0D through LX/0c7.A0C suppresses 11c7 |
+| A0E | LX/1Z5.A0E replaces 11c7 text 0x7f1247a7 with 0x7f1247a8 |
+| 3685,5c75=4,7f88 | LX/0c7.A0D requires all three to add 11c0 |
+
+At 06f8–0712 the activity inserts 11c0 at the index of the earlier
+11c7 view. Without that child, 0896 appends 11c0. Row labels come from
+android:text in res/jk7, jkz, jk3, jk0, jk4, jkm, jkn, jk1 and jk8 XML.
+
+**Observed offline.** Add `--status-privacy dynamic --privacy-flags 8956,3685,5c75=4,7f88`
+in place of `--status-privacy 0` in the preceding example. Seven CLI cases
+covered all nine files and matched all seven label IDs against an independent
+default string table walk. Unit tests enumerate 512 predicate combinations.
+Omitting --privacy-flags retains the initial layout preview.
+
+**Inferred and unknown.** The preview assumes a fresh, present group with
+stable predicate reads and no saved audience list. Runtime configuration,
+asynchronous updates, selected states and submission remain unverified.

@@ -74,6 +74,7 @@ pub struct Choice<'a> {
     pub display_values: bool,
     pub arrays: bool,
     pub styled_pool: Option<u32>,
+    pub privacy_flags: Option<&'a str>,
     pub status_privacy: Option<&'a str>,
     pub channel_intro: bool,
     pub form: Option<&'a str>,
@@ -192,6 +193,7 @@ pub fn run(
         display_values,
         arrays,
         styled_pool,
+        privacy_flags,
         status_privacy,
         channel_intro,
         form,
@@ -387,18 +389,43 @@ pub fn run(
             if list_locale.is_some() && list_pack.is_none() {
                 return Err("missing selected pack".into());
             }
+            let lookup = |key| {
+                list_locale
+                    .as_ref()
+                    .zip(list_pack.as_ref())
+                    .and_then(|(s, p)| s.get(p, key))
+                    .or_else(|| {
+                        defaults
+                            .configured(locale, night, key, None)
+                            .map(|c| c.text)
+                    })
+            };
+            if let Some(input) = privacy_flags {
+                if branch != Branch::Dynamic {
+                    return Err("--privacy-flags requires --status-privacy dynamic".into());
+                }
+                let flags = if input == "none" {
+                    Vec::new()
+                } else {
+                    input
+                        .split(',')
+                        .map(str::parse)
+                        .collect::<Result<Vec<_>, _>>()?
+                };
+                let rows = whatsapp_api::model::status_privacy::dynamic_rows(&flags, lookup)
+                    .map_err(|key| format!("missing row label {key:#010x}"))?;
+                let mut files = Vec::new();
+                for row in &rows {
+                    let path = defaults
+                        .layout_path(row.layout, night, window)
+                        .ok_or("missing privacy row layout")?;
+                    layout_xml(&path)?;
+                    files.push(path);
+                }
+                output["privacy_rows"] = serde_json::json!({"rows":rows,"files":files});
+            }
             let preview = branch
-                .preview(|key| {
-                    list_locale
-                        .as_ref()
-                        .zip(list_pack.as_ref())
-                        .and_then(|(s, p)| s.get(p, key))
-                        .or_else(|| {
-                            defaults
-                                .configured(locale, night, key, None)
-                                .map(|c| c.text)
-                        })
-                })
+                .preview(lookup)
                 .ok_or("missing status privacy title")?;
             let file = defaults
                 .layout_path(preview.layout, night, window)

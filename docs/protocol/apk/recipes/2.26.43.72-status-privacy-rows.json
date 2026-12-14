@@ -1,0 +1,56 @@
+{
+  "apk_sha256": "887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e",
+  "include_exception_tables": true,
+  "include_register_flow": true,
+  "include_method_signatures": true,
+  "targets": {
+    "privacy8ZaA0B": {
+      "class": "LX/8Za;",
+      "method": "A0B",
+      "method_shorty": "ZL",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/status_privacy.rs"
+      ]
+    },
+    "privacy8ZaA0C": {
+      "class": "LX/8Za;",
+      "method": "A0C",
+      "method_shorty": "ZL",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/status_privacy.rs"
+      ]
+    },
+    "privacy0c7A0C": {
+      "class": "LX/0c7;",
+      "method": "A0C",
+      "method_shorty": "Z",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/status_privacy.rs"
+      ]
+    },
+    "privacy0c7A0D": {
+      "class": "LX/0c7;",
+      "method": "A0D",
+      "method_shorty": "Z",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/status_privacy.rs"
+      ]
+    },
+    "privacy0c7A0G": {
+      "class": "LX/0c7;",
+      "method": "A0G",
+      "method_shorty": "Z",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/status_privacy.rs"
+      ]
+    },
+    "privacy0c7A0I": {
+      "class": "LX/0c7;",
+      "method": "A0I",
+      "method_shorty": "Z",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/status_privacy.rs"
+      ]
+    }
+  }
+}

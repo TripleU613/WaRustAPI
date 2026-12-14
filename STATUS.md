@@ -1,5 +1,7 @@
 **Animated WAS timing (2026-12-14, offline).** [Scalar keyframes](docs/protocol/sticker-packs.md#animated-time-remapping) support holds, linear segments, cubic easing and incoming control correction on backwards paths. Expressions and unsupported curves retain the host fallback.
 
+**Dynamic privacy rows (2026-12-14, offline).** [Status options](docs/protocol/media-display.md#dynamic-status-privacy-rows) reproduce fresh group layout selection, insertion order and initial localized labels from explicit configuration inputs.
+
 **Status privacy layout (2026-12-14, offline).** [Initial options](docs/protocol/media-display.md#status-privacy-layout) select three static layouts from explicit branch inputs and resolve the radio controls against the activity theme. No privacy changes are sent.
 
 **Layout theme overrides (2026-12-14, offline).** [Scoped styles](docs/protocol/media-display.md#layout-theme-scopes) identify 101 explicit theme declarations in 76 files and apply enclosing overrides to a selected XML node.

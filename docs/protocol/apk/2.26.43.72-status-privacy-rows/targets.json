@@ -1,0 +1,80 @@
+{
+  "privacy0c7A0C": {
+    "class": "LX/0c7;",
+    "file": "privacy0c7A0C.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0C",
+    "method_shorty": "Z",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/status_privacy.rs"
+    ]
+  },
+  "privacy0c7A0D": {
+    "class": "LX/0c7;",
+    "file": "privacy0c7A0D.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0D",
+    "method_shorty": "Z",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/status_privacy.rs"
+    ]
+  },
+  "privacy0c7A0G": {
+    "class": "LX/0c7;",
+    "file": "privacy0c7A0G.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0G",
+    "method_shorty": "Z",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/status_privacy.rs"
+    ]
+  },
+  "privacy0c7A0I": {
+    "class": "LX/0c7;",
+    "file": "privacy0c7A0I.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0I",
+    "method_shorty": "Z",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/status_privacy.rs"
+    ]
+  },
+  "privacy8ZaA0B": {
+    "class": "LX/8Za;",
+    "file": "privacy8ZaA0B.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0B",
+    "method_shorty": "ZL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/status_privacy.rs"
+    ]
+  },
+  "privacy8ZaA0C": {
+    "class": "LX/8Za;",
+    "file": "privacy8ZaA0C.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0C",
+    "method_shorty": "ZL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/status_privacy.rs"
+    ]
+  }
+}

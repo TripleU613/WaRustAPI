@@ -85,3 +85,161 @@ mod tests {
         }
     }
 }
+
+/// Explicit true predicates for a fresh dynamic group. The numeric keys
+/// identify Android 2.26.43.72 configuration reads, not default settings.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Flag {
+    /// LX/8Za.A0C inverts 0x6901 when LX/0c7.A0I is true.
+    Single,
+    /// StatusPrivacyActivity.onCreate reads 0x62f2 for both secondary rows.
+    AlternatePair,
+    /// LX/8Za.A0B delegates to LX/0c7.A0G (0x6c7d).
+    AlternateSingle,
+    /// StatusPrivacyActivity.onCreate 050c reads 0x8956.
+    Footer,
+    /// LX/0c7.A0C reads LX/1Z5.A0D and suppresses the footer.
+    SuppressFooter,
+    /// LX/1Z5.A0E selects the replacement label at 0560.
+    AlternateFooter,
+    /// LX/0c7.A0D requires 0x3685.
+    Extra,
+    /// LX/0c7.A0D requires 0x5c75 equal to four.
+    ModeFour,
+    /// LX/0c7.A0D requires 0x7f88.
+    ExtraEnabled,
+}
+
+impl std::str::FromStr for Flag {
+    type Err = &'static str;
+    fn from_str(key: &str) -> Result<Self, Self::Err> {
+        Ok(match key {
+            "6901" => Self::Single,
+            "62f2" => Self::AlternatePair,
+            "6c7d" => Self::AlternateSingle,
+            "8956" => Self::Footer,
+            "A0D" => Self::SuppressFooter,
+            "A0E" => Self::AlternateFooter,
+            "3685" => Self::Extra,
+            "5c75=4" => Self::ModeFour,
+            "7f88" => Self::ExtraEnabled,
+            _ => return Err("unknown status privacy predicate"),
+        })
+    }
+}
+
+/// One inflation in final visual order, before saved audience data arrives.
+#[derive(Debug, PartialEq, Eq, serde::Serialize)]
+pub struct Row {
+    /// Compiled layout ID.
+    pub layout: u32,
+    /// Initial text resource IDs in XML order after explicit replacements.
+    pub labels: Vec<u32>,
+    /// Resolved strings in the same order.
+    pub text: Vec<String>,
+}
+
+/// Preview a newly created dynamic group using a stable configuration snapshot.
+/// Missing translations fail the entire preview with the first missing ID.
+pub fn dynamic_rows(
+    flags: &[Flag],
+    mut get: impl FnMut(u32) -> Option<String>,
+) -> Result<Vec<Row>, u32> {
+    let mut rows = Vec::new();
+    let mut add = |layout, labels: &[u32]| -> Result<(), u32> {
+        let text = labels
+            .iter()
+            .map(|&key| get(key).ok_or(key))
+            .collect::<Result<_, _>>()?;
+        rows.push(Row {
+            layout,
+            labels: labels.to_vec(),
+            text,
+        });
+        Ok(())
+    };
+    // 2.26.43.72 StatusPrivacyActivity.onCreate 02e6..035c and
+    // 08b4..08e6. android:text from res/jkm,jkn,jk7,jkz,jk0,jk3,jk4.xml.
+    if flags.contains(&Flag::Single) {
+        add(
+            if flags.contains(&Flag::AlternateSingle) {
+                0x7f0e11b1
+            } else {
+                0x7f0e11b2
+            },
+            &[0x7f1241a0],
+        )?;
+    } else {
+        let alt = flags.contains(&Flag::AlternatePair);
+        add(0x7f0e11c6, &[0x7f1241a0])?;
+        add(if alt { 0x7f0e11bf } else { 0x7f0e11be }, &[0x7f12419b])?;
+        add(if alt { 0x7f0e11c3 } else { 0x7f0e11c2 }, &[0x7f124199])?;
+    }
+    // 05d2..0712 and 0896: insert res/jk1.xml before A07 when present.
+    if [Flag::Extra, Flag::ModeFour, Flag::ExtraEnabled]
+        .iter()
+        .all(|f| flags.contains(f))
+    {
+        add(0x7f0e11c0, &[0x7f12419e, 0x7f12419f])?;
+    }
+    // 04f8..05b8: res/jk8.xml, with a possible replacement at view 0x7f0b2e36.
+    if flags.contains(&Flag::Footer) && !flags.contains(&Flag::SuppressFooter) {
+        add(
+            0x7f0e11c7,
+            &[if flags.contains(&Flag::AlternateFooter) {
+                0x7f1247a8
+            } else {
+                0x7f1247a7
+            }],
+        )?;
+    }
+    Ok(rows)
+}
+
+#[cfg(test)]
+mod row_tests {
+    use super::*;
+    #[test]
+    fn complete_predicate_matrix() {
+        let keys = [
+            "6901", "62f2", "6c7d", "8956", "A0D", "A0E", "3685", "5c75=4", "7f88",
+        ];
+        for mask in 0..512 {
+            let flags = keys
+                .iter()
+                .enumerate()
+                .filter(|(i, _)| mask & (1 << i) != 0)
+                .map(|(_, k)| k.parse().unwrap())
+                .collect::<Vec<_>>();
+            let rows = dynamic_rows(&flags, |k| Some(k.to_string())).unwrap();
+            let extra = mask & 448 == 448;
+            let footer = mask & 24 == 8;
+            let count = if mask & 1 == 1 { 1 } else { 3 };
+            assert_eq!(rows.len(), count + usize::from(extra) + usize::from(footer));
+            if count == 1 {
+                assert_eq!(
+                    rows[0].layout,
+                    if mask & 4 == 0 {
+                        0x7f0e11b2
+                    } else {
+                        0x7f0e11b1
+                    }
+                );
+            } else {
+                assert_eq!(rows[1].layout, 0x7f0e11be + ((mask >> 1) & 1));
+                assert_eq!(rows[2].layout, 0x7f0e11c2 + ((mask >> 1) & 1));
+            }
+            if extra {
+                assert_eq!(rows[count].layout, 0x7f0e11c0);
+            }
+            if footer {
+                assert_eq!(
+                    rows.last().unwrap().labels,
+                    [0x7f1247a7 + ((mask >> 5) & 1)]
+                );
+            }
+        }
+        assert_eq!(dynamic_rows(&[], |_| None), Err(0x7f1241a0));
+        assert!("unknown".parse::<Flag>().is_err());
+    }
+}
