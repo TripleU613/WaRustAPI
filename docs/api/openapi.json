@@ -3225,6 +3225,13 @@
       "description": "Merge ordered candidates with first-match retention."
     },
     {
+      "symbol": "whatsapp_api::model::sticker_pack::ReactionGrid::append_local_packs",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Merge optional first and required second local pack lists in order. Ignore missing records and limit each source by distinct Java pair hashes before grid matching."
+    },
+    {
       "symbol": "whatsapp_api::model::sticker_pack::ReactionGrid::discover",
       "x-cli": null,
       "x-transport": ["library"],

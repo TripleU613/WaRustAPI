@@ -1,3 +1,5 @@
+**Local reaction pack sources (2026-12-13, offline).** [Ordered pack selection](docs/protocol/sticker-packs.md#local-reaction-pack-sources) filters missing stickers, keeps the first record per Java hash in each source and applies the source limit before grid matching. Database reads and handset presentation remain unverified.
+
 **Status sticker reaction grid (2026-12-13, offline).** [Selection from prepared lists](docs/protocol/sticker-packs.md#status-sticker-reaction-grid) preserves the first matching record and fills remaining slots from discovery packs or leaves them empty. Source loading and handset presentation remain unverified.
 
 **Pack display refresh (2026-12-13, offline).** [Ordered display views](docs/protocol/sticker-packs.md#pack-display-refresh) keep successful metadata reads and retry only unresolved local entries on an explicit refresh. Handset behavior remains unverified.

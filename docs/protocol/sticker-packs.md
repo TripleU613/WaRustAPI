@@ -320,3 +320,13 @@ Only an explicit refresh retries failed reads.
 **Inferred mapping.** ReactionGrid accepts already ordered local sources through append and discovery packs through discover. ReactionSticker represents shared emoji arrays by shared nonempty slices. slots yields empty cells as None.
 
 **Unknown.** Runtime settings and handset presentation remain unverified. Earlier source loading and metadata refresh side effects are outside this selector.
+
+### Local reaction pack sources
+
+**Confirmed in Android 2.26.43.72.** [StickerReactionRepository.A02](apk/2.26.43.72-status-sticker-grid/previewReactionA02.txt) at 01ca–03bc bypasses both local lists when setting 0x52e7 is true. Otherwise 0x52e5 enables the first list (0gb.A0E). The second (0gb.A0G) runs if space remains. Each pass concatenates ABK.A0A lists in pack order via [07W.A0M](apk/2.26.43.72-status-sticker-sources/preview07WA0M.txt) and removes nulls via [07Z.A1D](apk/2.26.43.72-status-sticker-sources/preview07ZA1D.txt).
+
+At 027c–02aa and 035c–038a [3q0.A1b](apk/2.26.43.72-status-sticker-sources/preview3q0A1b.txt) puts AHF.A0L first and AHF.A0J (empty when absent) second. [2LD.A1B](apk/2.26.43.72-status-sticker-sources/preview2LDA1B.txt) appends only when the new integer from Arrays.hashCode enters the set. Distinct strings such as Aa and BB can therefore collide. Each pass creates its own set. 07Z.A1L takes up to the full grid capacity before A01 matches the retained prefix. A rejected record still uses a source slot.
+
+**Inferred mapping.** ReactionGrid::append_local_packs accepts borrowed pack lists. Skip the call for the bypass setting and omit the first list when disabled. Java hashes use UTF-16 units and wrapping 32-bit arithmetic. Discovery can follow on the same grid.
+
+**Unknown.** The caller supplies settings and database order. Actual device selections and the database queries behind 0gb.A0E and A0G remain unverified.
