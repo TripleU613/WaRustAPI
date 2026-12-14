@@ -808,3 +808,32 @@ Unknown languages return None. This helper covers only whole timer units.
 
 **Unknown** on a device. The host still chooses the language fallback chain,
 digit characters and surrounding accessibility phrase. TalkBack output is untested.
+
+## Voice locale resolution
+
+**Confirmed** in [Android 2.26.43.72](apk/2.26.43.72-voice-locale/).
+This supersedes the inferred row order in [voice duration text](#voice-duration-text).
+`0Pj.<init>` gates loading on `0P8.A05`. `0Pj.A00` calls `0GL.A00` with
+the CLDR flag set, so `0GL.A01` skips its special non-CLDR English branch.
+`0P8.A02` honors explicit scripts and infers defaults for az, pa, sr, uz and zh.
+For example zh-HK selects zh-TW then zh-HK, while an explicit Hans script
+with HK selects only zh-CN. Portuguese uses pt for the twelve regions in
+`0Pt.<clinit>` and pt-BR elsewhere before applying a matching region.
+
+`0Pq.<init>` delegates to `0Pr.<init>`, which indexes rows by parent
+position and skips unmatched entries. `0Pj.<init>` retries with US English
+when no plain strings loaded. It chooses the plural rule by region, language
+and finally root. `0Pj.A01/A03` consult the sparse map in `0Pj.<clinit>`
+after normal lookup fails. The three joins can follow two alternate IDs each.
+Oromo uses 0x119, 0x11e and 0x124 instead of the preferred unit IDs.
+
+**Observed offline** using the pack identified above. A separate Python reader
+and Rust agreed on 4,556 lines across 268 directory tags, interpreting sr-Latn
+as an explicit script. With ASCII digits and the English outer phrase, each
+line is tag, clock and description separated by pipes, UTF-8 with LF. In pack
+order, seconds 0, 1, 2, 3, 7, 59, 60, 61, 62, 3599, 3600, 3601, 3661, 7202,
+86399, 86400 and 2147483 yielded SHA-256
+`675b6e25dba6b30918af5b07c4ae8d69273e65c686202137ec6209d8a5499a21`.
+
+**Unknown** on a device. The host supplies the current locale components,
+digits and surrounding phrase. Rust rejects incomplete timer resources.

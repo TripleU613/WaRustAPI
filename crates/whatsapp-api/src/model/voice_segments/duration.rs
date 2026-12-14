@@ -1,5 +1,6 @@
 //! Android 2.26.43.72 voice timers and elapsed-time descriptions.
 
+mod language;
 pub mod plural;
 use super::{cadence::Event, status_seek::Effect};
 
@@ -75,6 +76,10 @@ impl<'a> Durations<'a> {
     /// Read assets/cldr_strings.pack in caller-specified fallback order,
     /// least to most specific (for example es, es-CL). No implicit language fallback.
     pub fn from_pack(pack: &'a [u8], tags: &[&str], locale: Locale<'a>) -> Option<Self> {
+        Self::read(pack, tags, locale, false)
+    }
+
+    fn read(pack: &'a [u8], tags: &[&str], locale: Locale<'a>, automatic: bool) -> Option<Self> {
         let mut header = pack;
         let count = word(&mut header)?;
         let index = integer(&mut header)?;
@@ -94,19 +99,29 @@ impl<'a> Durations<'a> {
             joins: [""; 3],
             units: [[None; 6]; 3],
         };
+        let mut loaded = false;
+        let mut joins = [[None; 3]; 3];
+        let mut units = [[None; 2]; 3];
         for tag in tags {
             if tag.is_empty() {
                 return None;
             }
-            let entry = table
+            let Some(entry) = table
                 .as_chunks::<11>()
                 .0
                 .iter()
-                .find(|e| e[..7].split(|c| *c == 0).next() == Some(tag.as_bytes()))?;
+                .find(|e| e[..7].split(|c| *c == 0).next() == Some(tag.as_bytes()))
+            else {
+                if automatic {
+                    continue;
+                }
+                return None;
+            };
             let offset = integer(&mut &entry[7..])?;
             let mut row = rows.get(offset..)?;
             let plain = word(&mut row)?;
             let plural = word(&mut row)?;
+            loaded |= plain > 0;
             // 0Pq.A00 uses key + offset + length. A01 quantity rows add
             // a one-byte count and a one-byte selector for each string.
             for _ in 0..plain {
@@ -115,9 +130,17 @@ impl<'a> Durations<'a> {
                 match key {
                     0xde => result.patterns[0] = value,
                     0xdd => result.patterns[1] = value,
-                    0xf4 => result.joins[0] = value,
-                    0xf3 => result.joins[1] = value,
-                    0xee => result.joins[2] = value,
+                    // 0Pj.<clinit> and A01 follow ID aliases only after all
+                    // locale overrides are applied.
+                    0xf4 => joins[0][0] = Some(value),
+                    0xf2 => joins[0][1] = Some(value),
+                    0xed => joins[0][2] = Some(value),
+                    0xf3 => joins[1][0] = Some(value),
+                    0xf1 => joins[1][1] = Some(value),
+                    0xec => joins[1][2] = Some(value),
+                    0xee => joins[2][0] = Some(value),
+                    0xf0 => joins[2][1] = Some(value),
+                    0xea => joins[2][2] = Some(value),
                     _ => {}
                 }
             }
@@ -129,12 +152,34 @@ impl<'a> Durations<'a> {
                     *forms.get_mut(variant)? = Some(string(&mut row, pool)?);
                 }
                 match key {
-                    0x122 => result.units[0] = forms,
-                    0x11c => result.units[1] = forms,
-                    0x117 => result.units[2] = forms,
+                    // 0Pj.A03 also falls back by ID for missing unit records.
+                    0x122 => units[0][0] = Some(forms),
+                    0x124 => units[0][1] = Some(forms),
+                    0x11c => units[1][0] = Some(forms),
+                    0x11e => units[1][1] = Some(forms),
+                    0x117 => units[2][0] = Some(forms),
+                    0x119 => units[2][1] = Some(forms),
                     _ => {}
                 }
             }
+        }
+        if automatic && !loaded && tags != ["en", "en-US"] {
+            // 0Pj.<init> reloads US resources and changes the plural rule once.
+            return Self::read(
+                pack,
+                &["en", "en-US"],
+                Locale {
+                    quantity: ENGLISH.quantity,
+                    ..locale
+                },
+                true,
+            );
+        }
+        for (out, choices) in result.joins.iter_mut().zip(joins) {
+            *out = choices.into_iter().flatten().next()?;
+        }
+        for (out, choices) in result.units.iter_mut().zip(units) {
+            *out = choices.into_iter().flatten().next()?;
         }
         if result.patterns.contains(&"")
             || result.joins.contains(&"")
@@ -325,6 +370,39 @@ mod tests {
             d.description(Effect::Describe(3601000)).as_deref(),
             Some("[١h / ٠m + ١s]")
         );
+    }
+
+    #[test]
+    fn missing_region_and_recursive_resource_aliases() {
+        let mut pack = fixture();
+        pack[11..13].copy_from_slice(b"en");
+        for (offset, id) in [
+            (42, 0xea_u16),
+            (50, 0xec),
+            (58, 0xed),
+            (66, 0x119),
+            (76, 0x11e),
+            (86, 0x124),
+        ] {
+            pack[offset..offset + 2].copy_from_slice(&id.to_le_bytes());
+        }
+        for (language, country) in [("en", "NZ"), ("unknown", ""), ("pa", "PK")] {
+            let loaded =
+                Durations::localized(&pack, language, country, "", ENGLISH.digits, "[%1$s]")
+                    .unwrap();
+            assert_eq!(
+                loaded.description(Effect::Describe(3_661_000)).unwrap(),
+                "[1h / 1m + 1s]"
+            );
+            assert_eq!(
+                loaded.description(Effect::Describe(61_000)).unwrap(),
+                "[1m & 1s]"
+            );
+            assert!(matches!((loaded.locale.quantity)(1), Quantity::One));
+        }
+        assert!(Durations::from_pack(&pack, &["en", "en-NZ"], ENGLISH).is_none());
+        pack[11..13].copy_from_slice(b"xx");
+        assert!(Durations::localized(&pack, "en", "US", "", ENGLISH.digits, "%1$s").is_none());
     }
 
     #[test]

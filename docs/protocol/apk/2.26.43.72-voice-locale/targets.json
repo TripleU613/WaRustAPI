@@ -1,0 +1,158 @@
+{
+  "locale0GLA00": {
+    "class": "LX/0GL;",
+    "file": "locale0GLA00.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A00",
+    "method_shorty": "LLLLLZ",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/voice_segments/duration/language.rs"
+    ]
+  },
+  "locale0GLA01": {
+    "class": "LX/0GL;",
+    "file": "locale0GLA01.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A01",
+    "method_shorty": "LLZ",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/voice_segments/duration/language.rs"
+    ]
+  },
+  "locale0P8A02": {
+    "class": "LX/0P8;",
+    "file": "locale0P8A02.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A02",
+    "method_shorty": "LL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/voice_segments/duration/language.rs"
+    ]
+  },
+  "locale0P8A05": {
+    "class": "LX/0P8;",
+    "file": "locale0P8A05.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A05",
+    "method_shorty": "LL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/voice_segments/duration/language.rs"
+    ]
+  },
+  "locale0PjA00": {
+    "class": "LX/0Pj;",
+    "file": "locale0PjA00.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A00",
+    "method_shorty": "LLLL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/voice_segments/duration/language.rs"
+    ]
+  },
+  "locale0PjA01": {
+    "class": "LX/0Pj;",
+    "file": "locale0PjA01.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A01",
+    "method_shorty": "LLI",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/voice_segments/duration.rs"
+    ]
+  },
+  "locale0PjA03": {
+    "class": "LX/0Pj;",
+    "file": "locale0PjA03.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A03",
+    "method_shorty": "LLI",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/voice_segments/duration.rs"
+    ]
+  },
+  "locale0Pjclinit": {
+    "class": "LX/0Pj;",
+    "file": "locale0Pjclinit.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "<clinit>",
+    "method_shorty": "V",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/voice_segments/duration.rs"
+    ]
+  },
+  "locale0Pjinit": {
+    "class": "LX/0Pj;",
+    "file": "locale0Pjinit.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "<init>",
+    "method_shorty": "VLLL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/voice_segments/duration/language.rs"
+    ]
+  },
+  "locale0Pqinit": {
+    "class": "LX/0Pq;",
+    "file": "locale0Pqinit.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "<init>",
+    "method_shorty": "VLL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/voice_segments/duration/language.rs"
+    ]
+  },
+  "locale0Prinit": {
+    "class": "LX/0Pr;",
+    "file": "locale0Prinit.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "<init>",
+    "method_shorty": "VLL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/voice_segments/duration/language.rs"
+    ]
+  },
+  "locale0Ptclinit": {
+    "class": "LX/0Pt;",
+    "file": "locale0Ptclinit.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "<clinit>",
+    "method_shorty": "V",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/voice_segments/duration/language.rs"
+    ]
+  }
+}

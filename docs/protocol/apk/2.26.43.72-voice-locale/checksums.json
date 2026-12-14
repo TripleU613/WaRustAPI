@@ -1,0 +1,66 @@
+{
+  "inventory.json": {
+    "bytes": 2741,
+    "sha256": "362fcbfe5a062331bf8c4ee4c0eb6b616ee57b7a34d020c1a8b631aa9740a13a"
+  },
+  "locale0GLA00.txt": {
+    "bytes": 22559,
+    "sha256": "40491ba5fc1760fee3509f8405f5f344c16ea1a586db51643ebe272582c8a3bb"
+  },
+  "locale0GLA01.txt": {
+    "bytes": 7167,
+    "sha256": "4fc14e283e0f02571d927bb657684962eaa0807b6c62dfaa472d63b3ba2671b4"
+  },
+  "locale0P8A02.txt": {
+    "bytes": 5603,
+    "sha256": "ea1e3459b6c3557e33bc01b714864586279b3fdfbc695f46c66bcca235a10934"
+  },
+  "locale0P8A05.txt": {
+    "bytes": 5440,
+    "sha256": "7cd6bf45aac3873f6448321bb5fbcd6f53aefeccd253a5488db6ec521fea8e1e"
+  },
+  "locale0PjA00.txt": {
+    "bytes": 2222,
+    "sha256": "a0bb26cfd48c135e802bde2142495b2533a115ae287146cb22cc0912c242285d"
+  },
+  "locale0PjA01.txt": {
+    "bytes": 1883,
+    "sha256": "fc5537971597244e152b17b98c336d689f0d6b04222dce4c11b3edc4fdf2467d"
+  },
+  "locale0PjA03.txt": {
+    "bytes": 2233,
+    "sha256": "0a3f70f4cf4a1862c5eaa06836ec4ef6526f0dc50f3359f8088fc52d55961e7a"
+  },
+  "locale0Pjclinit.txt": {
+    "bytes": 8466,
+    "sha256": "25e5055e21dcc75bb65f64ad77a6932c5dd6f8ac263f33dfcade07c8df0b0d8f"
+  },
+  "locale0Pjinit.txt": {
+    "bytes": 4031,
+    "sha256": "51bfc9501500a1e9b3ffe0631b3cc2e08947672477ead5bf28b7a9ddd0bced07"
+  },
+  "locale0Pqinit.txt": {
+    "bytes": 1338,
+    "sha256": "373250abd99ce99831a97530c41641229e101eed2d4bf650fe2fb90f50f7ec6b"
+  },
+  "locale0Prinit.txt": {
+    "bytes": 7526,
+    "sha256": "b33595bdedbbd27ffa340648901ef271e96da310189fd130c199e0327b25dd40"
+  },
+  "locale0Ptclinit.txt": {
+    "bytes": 3335,
+    "sha256": "aa49393c06fe34a714452f6e3b12fa96bf3bb5b875dbd348265716751942587c"
+  },
+  "manifest.json": {
+    "bytes": 1000,
+    "sha256": "af9eafff8b7060c2d4513d4adb98ec0d35c98c8b86dcf2b4ab47a31ae8fd25ef"
+  },
+  "targets.json": {
+    "bytes": 4416,
+    "sha256": "f7d7856629b2ecf12be6914ad770295d3471660724cf829592a51aec25f0468e"
+  },
+  "tokens.json": {
+    "bytes": 23020,
+    "sha256": "eb23b56ce46354e68e6c09f38d69e568e8c3a7c012bc02450e15454531cb002a"
+  }
+}

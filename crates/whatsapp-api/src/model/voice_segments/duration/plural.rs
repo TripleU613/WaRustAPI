@@ -9,10 +9,9 @@ pub fn rule(tag: &str) -> Option<fn(i32) -> Quantity> {
     let lang = parts.next()?;
     // 0Q6.A00 expands pt_PT via 0Pt.<clinit>.
     if lang == "pt"
-        && matches!(
-            parts.next(),
-            Some("AO" | "CV" | "GQ" | "FR" | "GW" | "LU" | "MO" | "MZ" | "PT" | "ST" | "CH" | "TL")
-        )
+        && parts
+            .next()
+            .is_some_and(super::language::european_portuguese)
     {
         return Some(|n| select(31, n));
     }

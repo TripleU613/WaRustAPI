@@ -1,5 +1,7 @@
 **Animated WAS timing (2026-12-14, offline).** [Scalar keyframes](docs/protocol/sticker-packs.md#animated-time-remapping) support holds, linear segments, cubic easing and incoming control correction on backwards paths. Expressions and unsupported curves retain the host fallback.
 
+**Voice locale resolution (2026-12-14, offline).** [Android locale selection](docs/protocol/media-display.md#voice-locale-resolution) and resource aliases resolve all 268 bundled tags. Device speech remains untested.
+
 **Voice duration plurals (2026-12-14, offline).** [All 36 integer rules](docs/protocol/media-display.md#voice-duration-plurals) match the APK trace for 0 through 596. Device speech and locale selection remain unverified.
 
 **Voice timer localization (2026-12-14, offline).** [Voice duration text](docs/protocol/media-display.md#voice-duration-text) resolves countdown patterns and elapsed descriptions from caller-provided CLDR data. Host speech remains unverified.
