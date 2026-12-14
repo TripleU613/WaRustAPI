@@ -1,0 +1,15 @@
+{
+  "preview8t6A1V": {
+    "class": "LX/8t6;",
+    "file": "preview8t6A1V.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A1V",
+    "method_shorty": "ZLL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/store/sticker_pack/provider_tray.rs"
+    ]
+  }
+}

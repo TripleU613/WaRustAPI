@@ -152,7 +152,7 @@ impl ProviderMetadata<'_> {
 }
 
 impl ProviderWebp {
-    fn check(self, animated: bool) -> Result<()> {
+    pub(super) fn check(self, animated: bool) -> Result<()> {
         // AB7.A01 0326..037e reads up to (limit + 1) KiB. ABy.A02
         // compares the truncated KiB count for the verified frame class.
         let kib = if animated { 500 } else { 100 };

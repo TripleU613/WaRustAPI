@@ -31,9 +31,11 @@ experimental-registration-https = [
 # Token material extraction from APK archives for registration-token derivation.
 token-material = ["dep:zip"]
 # Offline processing of supplied plaintext sticker archives.
-sticker-archives = ["dep:zip"]
+sticker-archives = ["dep:zip", "dep:image", "dep:image-webp"]
 
 [dependencies]
+image = { version = "0.25.10", default-features = false, features = ["png", "gif", "jpeg", "webp"], optional = true }
+image-webp = { version = "0.2.5", optional = true }
 icu_properties = { version = "2.3.0", default-features = false, features = ["compiled_data"] }
 chrono = { version = "0.4.45", default-features = false, features = ["clock"], optional = true }
 tokio = { workspace = true, features = ["rt", "sync", "time", "macros", "io-util"] }

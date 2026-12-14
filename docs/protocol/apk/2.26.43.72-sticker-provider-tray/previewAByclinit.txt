@@ -1,0 +1,51 @@
+# APK-derived structural disassembly: LX/ABy;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method <clinit>(V) flags=0x10009 registers=2
+  # full signature: LX/ABy;-><clinit>()V
+  0000..0004 op=22 new-instance v0, LX/ABy;
+  0004..000a op=70 invoke-direct {v0}, Ljava/lang/Object;-><init>()V
+  000a..000e op=69 sput-object v0, LX/ABy;->A00:LX/ABy;
+  000e..0012 op=13 const/16 v0, #0x8
+  0012..0016 op=23 new-array v0, v0, [B
+  0016..001c op=26 fill-array-data v0, payload@0x8c, element_width=1, size=8, data=[89 50 4e 47 0d 0a 1a 0a]
+  001c..0020 op=69 sput-object v0, LX/ABy;->A06:[B
+  0020..0022 op=12 const/4 v0, #0x3
+  0022..0026 op=23 new-array v0, v0, [B
+  0026..002c op=26 fill-array-data v0, payload@0x9c, element_width=1, size=3, data=[ff d8 ff]
+  002c..0030 op=69 sput-object v0, LX/ABy;->A05:[B
+  0030..0032 op=12 const/4 v1, #0x4
+  0032..0036 op=23 new-array v0, v1, [B
+  0036..003c op=26 fill-array-data v0, payload@0xa8, element_width=1, size=4, data=[47 49 46 38]
+  003c..0040 op=69 sput-object v0, LX/ABy;->A03:[B
+  0040..0042 op=12 const/4 v0, #0x2
+  0042..0046 op=23 new-array v0, v0, [B
+  0046..004c op=26 fill-array-data v0, payload@0xb4, element_width=1, size=2, data=[42 4d]
+  004c..0050 op=69 sput-object v0, LX/ABy;->A01:[B
+  0050..0054 op=23 new-array v0, v1, [B
+  0054..005a op=26 fill-array-data v0, payload@0xc0, element_width=1, size=4, data=[00 00 01 00]
+  005a..005e op=69 sput-object v0, LX/ABy;->A04:[B
+  005e..0062 op=23 new-array v0, v1, [B
+  0062..0068 op=26 fill-array-data v0, payload@0xcc, element_width=1, size=4, data=[52 49 46 46]
+  0068..006c op=69 sput-object v0, LX/ABy;->A07:[B
+  006c..0070 op=23 new-array v0, v1, [B
+  0070..0076 op=26 fill-array-data v0, payload@0xd8, element_width=1, size=4, data=[57 45 42 50]
+  0076..007a op=69 sput-object v0, LX/ABy;->A08:[B
+  007a..007e op=23 new-array v0, v1, [B
+  007e..0084 op=26 fill-array-data v0, payload@0xe4, element_width=1, size=4, data=[66 74 79 70]
+  0084..0088 op=69 sput-object v0, LX/ABy;->A02:[B
+  0088..008a op=0e return-void
+  008a..008c op=00 nop
+  008c..009c op=00 fill-array-data-payload element_width=1, size=8, data=[89 50 4e 47 0d 0a 1a 0a]
+  009c..00a8 op=00 fill-array-data-payload element_width=1, size=3, data=[ff d8 ff]
+  00a8..00b4 op=00 fill-array-data-payload element_width=1, size=4, data=[47 49 46 38]
+  00b4..00be op=00 fill-array-data-payload element_width=1, size=2, data=[42 4d]
+  00be..00c0 op=00 nop
+  00c0..00cc op=00 fill-array-data-payload element_width=1, size=4, data=[00 00 01 00]
+  00cc..00d8 op=00 fill-array-data-payload element_width=1, size=4, data=[52 49 46 46]
+  00d8..00e4 op=00 fill-array-data-payload element_width=1, size=4, data=[57 45 42 50]
+  00e4..00f0 op=00 fill-array-data-payload element_width=1, size=4, data=[66 74 79 70]
+  # exception table: 0 try range(s)
+.end method

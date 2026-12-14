@@ -1,3 +1,5 @@
+**Provider media decoding (2026-12-14, offline).** [Tray and WebP checks](docs/protocol/sticker-packs.md#provider-tray-and-source-media) decode supplied icons and sticker frames with sticker-archives. The host still supplies canonical bytes and any native review result.
+
 **Provider sticker import (2026-12-14, offline).** [Cursor conversion](docs/protocol/sticker-packs.md#provider-cursor-import) validates labels, versions, emoji lists, WebP facts and configured counts before encrypted installation. The caller supplies decoded media facts and canonical bytes.
 
 **Third-party sticker storage (2026-12-14, offline).** [Provider catalog and cache](docs/protocol/sticker-packs.md#provider-catalog-and-cache) persist metadata, verified files and emoji mappings with transactional replacement and removal. Android provider discovery remains open.

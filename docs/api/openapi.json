@@ -2125,14 +2125,35 @@
       "x-cli": null,
       "x-transport": ["library"],
       "x-live": false,
-      "description": "Source length, size, frame count, minimum frame and total duration from a caller verifier."
+      "description": "Source length, size, frame count, minimum frame and total duration. With sticker-archives, decode verifies static and animated WebP source bytes."
     },
     {
       "symbol": "whatsapp_api::store::sticker_pack::ProviderImport",
       "x-cli": null,
       "x-transport": ["library"],
       "x-live": false,
-      "description": "Prepare ordered provider rows within supplied inclusive count limits, inspect pack and row values and install with the cache override."
+      "description": "Prepare ordered provider rows within supplied count limits and install with the cache override. With sticker-archives, prepare_media validates the tray and decodes sources."
+    },
+    {
+      "symbol": "whatsapp_api::store::sticker_pack::ProviderTray",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Decode a supplied provider icon and return its validated width and height. Requires sticker-archives."
+    },
+    {
+      "symbol": "whatsapp_api::store::sticker_pack::TrayReview",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Host review state for the supplied tray, including failure or a classifier result with MIME, score and error state. Requires sticker-archives."
+    },
+    {
+      "symbol": "whatsapp_api::store::sticker_pack::ProviderMedia",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "Source WebP and provider row with distinct canonical cache bytes. Requires sticker-archives."
     },
     {
       "symbol": "whatsapp_api::store::sticker_pack::InstalledSticker",
