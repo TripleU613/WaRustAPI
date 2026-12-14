@@ -1,5 +1,7 @@
 **Animated WAS timing (2026-12-14, offline).** [Scalar keyframes](docs/protocol/sticker-packs.md#animated-time-remapping) support holds, linear segments, cubic easing and incoming control correction on backwards paths. Expressions and unsupported curves retain the host fallback.
 
+**EGL windows (offline).** [Surface operations](docs/protocol/call-log.md#egl-window-lifecycle) cover window creation, binding, swaps and ordered teardown. Driver behavior unverified.
+
 **EGL setup (offline).** [T13 initialization](docs/protocol/call-log.md#egl-initialization) reports short-circuit failures and cleanup requests. No hardware test.
 
 **Renderer selection (offline).** [Port construction](docs/protocol/call-log.md#video-renderer-selection) reports T12 and T13 decisions on new allocations. EGL unverified.

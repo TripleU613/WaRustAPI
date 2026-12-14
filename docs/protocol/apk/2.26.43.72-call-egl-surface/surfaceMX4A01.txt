@@ -1,0 +1,22 @@
+# APK-derived structural disassembly: LX/MX4;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A01(VL) flags=0x9 registers=3
+  # full signature: LX/MX4;->A01(LX/MX4;)V
+  0000..0004 op=54 iget-object v1, v2, LX/MX4;->A02:Landroid/opengl/EGLDisplay;
+  0004..0008 op=62 sget-object v0, Landroid/opengl/EGL14;->EGL_NO_DISPLAY:Landroid/opengl/EGLDisplay;
+  0008..000c op=32 if-eq v1, v0, +0xd
+  000c..0010 op=54 iget-object v1, v2, LX/MX4;->A01:Landroid/opengl/EGLContext;
+  0010..0014 op=62 sget-object v0, Landroid/opengl/EGL14;->EGL_NO_CONTEXT:Landroid/opengl/EGLContext;
+  0014..0018 op=32 if-eq v1, v0, +0x7
+  0018..001c op=54 iget-object v0, v2, LX/MX4;->A00:Landroid/opengl/EGLConfig;
+  001c..0020 op=38 if-eqz v0, +0x3
+  0020..0022 op=0e return-void
+  0022..0026 op=1a const-string v0, "This object has been released"
+  0026..002c op=71 invoke-static {v0}, LX/3q0;->A0t(Ljava/lang/String;)Ljava/lang/RuntimeException;
+  002c..002e op=0c move-result-object v0
+  002e..0030 op=27 throw v0
+  # exception table: 0 try range(s)
+.end method

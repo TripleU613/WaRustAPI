@@ -5,6 +5,9 @@ use serde::{Deserialize, Serialize};
 #[derive(Debug, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct Inputs {
+    /// Ordered operations after successful construction.
+    #[serde(default)]
+    pub operations: Vec<super::egl_surface::Operation>,
     /// RQQ.A01 weak reference still resolves.
     pub alive: bool,
     /// eglGetDisplay did not return EGL_NO_DISPLAY.
@@ -54,6 +57,9 @@ pub enum Outcome {
 /// Projection for one T13 allocation. No graphics resources are opened.
 #[derive(Debug, Serialize, PartialEq, Eq)]
 pub struct Trace {
+    /// Per-operation outcomes on a stored context.
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub steps: Vec<super::egl_surface::Step>,
     /// Ordered requests.
     pub calls: Vec<Call>,
     /// First failing operation, collection or successful storage.
@@ -68,6 +74,7 @@ impl Inputs {
         let mut calls = Vec::new();
         if !self.alive {
             return Trace {
+                steps: Vec::new(),
                 calls,
                 outcome: Outcome::Collected,
                 diagnostic: None,
@@ -90,6 +97,7 @@ impl Inputs {
                 // RQQ.handleMessage 016a..0186 invokes A05 and logs -5.
                 calls.push(Call::Cleanup);
                 return Trace {
+                    steps: Vec::new(),
                     calls,
                     outcome,
                     diagnostic: Some(-5),
@@ -97,6 +105,7 @@ impl Inputs {
             }
         }
         Trace {
+            steps: super::egl_surface::project(&self.operations),
             calls,
             outcome: Outcome::Stored,
             diagnostic: None,
@@ -112,6 +121,7 @@ mod tests {
     fn constructor_stops_at_first_failure() {
         for mask in 0u8..32 {
             let trace = Inputs {
+                operations: Vec::new(),
                 alive: mask & 1 != 0,
                 display: mask & 2 != 0,
                 initialized: mask & 4 != 0,

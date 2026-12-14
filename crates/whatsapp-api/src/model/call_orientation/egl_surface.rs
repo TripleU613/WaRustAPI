@@ -1,0 +1,235 @@
+//! Android 2.26.43.72 MX4 and T13 surface transitions after RQQ message 4.
+use serde::{Deserialize, Serialize};
+
+/// Window argument supplied to MX4.A02.
+#[derive(Debug, Clone, Copy, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum Window {
+    /// Surface.isValid() result.
+    Surface(bool),
+    /// SurfaceTexture bypasses the Surface validity check.
+    Texture,
+    /// Unsupported Java object.
+    Other,
+}
+
+/// Each entry represents one separate invocation. Booleans supply driver results.
+#[derive(Debug, Clone, Copy, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum Operation {
+    /// Window and whether eglCreateWindowSurface returned a surface.
+    Create(Window, bool),
+    /// MX4.A04 with eglMakeCurrent result.
+    Bind(bool),
+    /// MX4.A03 with eglMakeCurrent result.
+    Detach(bool),
+    /// T13.A01 with eglSwapBuffers result.
+    Swap(bool),
+    /// MX4.A06.
+    Destroy,
+    /// T13.A06 with detach result.
+    Remove(bool),
+    /// MX4.A05 with detach result.
+    Release(bool),
+    /// T13.A05 with first and second detach results.
+    Cleanup(bool, bool),
+}
+
+/// Ordered native requests.
+#[derive(Debug, PartialEq, Eq, Serialize)]
+#[serde(rename_all = "snake_case")]
+pub enum Request {
+    /// eglCreateWindowSurface with EGL_NONE.
+    Create,
+    /// Make the window current.
+    Bind,
+    /// Clear current surfaces and context.
+    Detach,
+    /// eglSwapBuffers.
+    Swap,
+    /// eglDestroySurface.
+    Destroy,
+    /// Renderer release and A0E clear.
+    ReleaseRenderer,
+    /// eglDestroyContext.
+    DestroyContext,
+    /// eglReleaseThread.
+    ReleaseThread,
+    /// eglTerminate.
+    Terminate,
+}
+
+/// Result of one invocation.
+#[derive(Debug, PartialEq, Eq, Serialize)]
+#[serde(rename_all = "snake_case")]
+pub enum ResultCode {
+    /// Returned normally.
+    Ok,
+    /// Window argument type rejected.
+    Unsupported,
+    /// MX4.A01 rejected released object.
+    Released,
+    /// Duplicate window.
+    Exists,
+    /// Surface.isValid returned false.
+    Invalid,
+    /// EGL_NO_SURFACE on creation.
+    CreateFailed,
+    /// No window for bind or swap.
+    Missing,
+    /// eglMakeCurrent returned false.
+    CurrentFailed,
+    /// T13.A01 integer result.
+    Swap(i32),
+}
+
+/// Effects and stored handles after one call.
+#[derive(Debug, PartialEq, Eq, Serialize)]
+pub struct Step {
+    /// Requests attempted before returning or throwing.
+    pub requests: Vec<Request>,
+    /// First failure or result.
+    pub result: ResultCode,
+    /// MX4.A03 differs from EGL_NO_SURFACE.
+    pub surface: bool,
+    /// MX4.A05 cleared context, display and config.
+    pub released: bool,
+}
+
+#[derive(Default)]
+struct Handles {
+    surface: bool,
+    released: bool,
+}
+
+impl Handles {
+    fn destroy(&mut self, calls: &mut Vec<Request>) {
+        // MX4.A06 ignores the driver's boolean before clearing the field.
+        if std::mem::take(&mut self.surface) {
+            calls.push(Request::Destroy);
+        }
+    }
+
+    fn release(&mut self, calls: &mut Vec<Request>, ok: bool) -> ResultCode {
+        if self.released {
+            return ResultCode::Released;
+        }
+        // MX4.A05 calls A06 and A03 in that order.
+        self.destroy(calls);
+        calls.push(Request::Detach);
+        if !ok {
+            return ResultCode::CurrentFailed;
+        }
+        calls.extend([
+            Request::DestroyContext,
+            Request::ReleaseThread,
+            Request::Terminate,
+        ]);
+        self.released = true;
+        ResultCode::Ok
+    }
+
+    fn apply(&mut self, op: Operation, calls: &mut Vec<Request>) -> ResultCode {
+        use ResultCode as R;
+        match op {
+            // MX4.A02 0000..0052 checks type, object, duplicate and validity in order.
+            Operation::Create(Window::Other, _) => return R::Unsupported,
+            Operation::Create(..) | Operation::Bind(_) | Operation::Swap(_) if self.released => {
+                return R::Released;
+            }
+            Operation::Create(_, _) if self.surface => return R::Exists,
+            Operation::Create(Window::Surface(false), _) => return R::Invalid,
+            Operation::Create(_, ok) => {
+                calls.push(Request::Create);
+                self.surface = ok;
+                if !ok {
+                    return R::CreateFailed;
+                }
+            }
+            Operation::Bind(_) | Operation::Swap(_) if !self.surface => return R::Missing,
+            Operation::Swap(ok) => {
+                calls.push(Request::Swap);
+                // T13.A01 002c..0034 maps false to -3.
+                return R::Swap(if ok { 0 } else { -3 });
+            }
+            Operation::Bind(ok) | Operation::Detach(ok) => {
+                calls.push(if matches!(op, Operation::Bind(_)) {
+                    Request::Bind
+                } else {
+                    Request::Detach
+                });
+                if !ok {
+                    return R::CurrentFailed;
+                }
+            }
+            Operation::Destroy => self.destroy(calls),
+            Operation::Remove(ok) => {
+                if self.surface {
+                    calls.push(Request::Detach);
+                    if !ok {
+                        return R::CurrentFailed;
+                    }
+                    self.destroy(calls);
+                }
+            }
+            Operation::Release(ok) => return self.release(calls, ok),
+            Operation::Cleanup(first, second) => {
+                // T13.A05 invokes A03 and A06 before A05 repeats both.
+                calls.extend([Request::ReleaseRenderer, Request::Detach]);
+                if !first {
+                    return R::CurrentFailed;
+                }
+                self.destroy(calls);
+                return self.release(calls, second);
+            }
+        }
+        R::Ok
+    }
+}
+
+pub(super) fn project(operations: &[Operation]) -> Vec<Step> {
+    let mut handles = Handles::default();
+    operations
+        .iter()
+        .map(|&op| {
+            let mut requests = Vec::new();
+            let result = handles.apply(op, &mut requests);
+            Step {
+                requests,
+                result,
+                surface: handles.surface,
+                released: handles.released,
+            }
+        })
+        .collect()
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn failed_detach_preserves_only_the_window_removed_after_detaching() {
+        use Operation::*;
+        let steps = project(&[
+            Create(Window::Texture, true),
+            Remove(false),
+            Release(false),
+            Cleanup(true, true),
+            Bind(true),
+        ]);
+        assert!(steps[1].surface);
+        assert!(!steps[2].surface && !steps[2].released);
+        assert_eq!(
+            steps[3].requests,
+            [
+                Request::ReleaseRenderer,
+                Request::Detach,
+                Request::Detach,
+                Request::DestroyContext,
+                Request::ReleaseThread,
+                Request::Terminate
+            ]
+        );
+        assert_eq!(steps[4].result, ResultCode::Released);
+    }
+}

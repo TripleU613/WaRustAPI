@@ -2950,3 +2950,24 @@ Expect config failure and cleanup with no context request.
 **Inferred** failed native predicates follow the constructor exception
 path. **Unknown** driver behavior and cleanup completion. T12 allocations
 and reused ports do not dispatch this initialization.
+
+### EGL window lifecycle
+
+**Confirmed** in [Android 2.26.43.72](apk/2.26.43.72-call-egl-surface/).
+MX4.A02 rejects unsupported types before checking A01, then rejects an
+existing surface before testing Surface.isValid. SurfaceTexture bypasses
+that test. The sole window attribute is EGL_NONE. A04 requires a window
+to bind. T13.A01 returns 0 or -3 from swap. MX4.A03 detaches without the
+A01 guard. A06 destroys a present window and clears the stored handle
+regardless of the returned boolean. T13.A06 detaches before destruction.
+MX4.A05 destroys first, then detaches, destroys the context, releases the
+thread and terminates the display. T13.A05 releases the renderer and calls
+A03, A06 and A05, resulting in two detaches on the successful path.
+
+In the EGL initialization example set chosen true and add
+`"operations":[{"create":["texture",true]},{"bind":true},{"swap":false},{"remove":false},{"release":true}]`
+inside the entry for action 0. Expect swap -3, a retained surface after
+failed removal, then release. Each operation is a separate invocation.
+**Inferred** calls run serially with a valid stored config. **Unknown**
+driver state, concurrent changes and exceptions outside the modeled
+driver results. Steps track handles and the first failure within a call.

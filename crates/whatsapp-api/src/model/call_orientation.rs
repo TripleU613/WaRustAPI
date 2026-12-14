@@ -6,6 +6,8 @@ pub mod aspect;
 pub mod back;
 /// EGL initialization on the T13 handler.
 pub mod egl;
+/// EGL window surface operations.
+pub mod egl_surface;
 /// Call grid bitmap scheduling.
 pub mod frames;
 /// Call grid placement and inset updates.
