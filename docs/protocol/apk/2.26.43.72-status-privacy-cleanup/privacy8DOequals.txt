@@ -1,0 +1,71 @@
+# APK-derived structural disassembly: LX/8DO;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method equals(ZL) flags=0x1 registers=6
+  # full signature: LX/8DO;->equals(Ljava/lang/Object;)Z
+  0000..0002 op=12 const/4 v3, #0x1
+  0002..0006 op=32 if-eq v4, v5, +0x75
+  0006..0008 op=12 const/4 v2, #0x0
+  0008..000c op=38 if-eqz v5, +0x73
+  000c..0012 op=71 invoke-static {v4, v5}, LX/3q5;->A1Y(Ljava/lang/Object;Ljava/lang/Object;)Z
+  0012..0014 op=0a move-result v0
+  0014..0018 op=38 if-eqz v0, +0x6d
+  0018..001c op=1f check-cast v5, LX/8DO;
+  001c..0020 op=54 iget-object v1, v4, LX/8DO;->A07:Ljava/util/Set;
+  0020..0024 op=54 iget-object v0, v5, LX/8DO;->A07:Ljava/util/Set;
+  0024..002a op=71 invoke-static {v1, v0}, LX/00l;->areEqual(Ljava/lang/Object;Ljava/lang/Object;)Z
+  002a..002c op=0a move-result v0
+  002c..0030 op=38 if-eqz v0, +0x61
+  0030..0034 op=55 iget-boolean v1, v4, LX/8DO;->A0B:Z
+  0034..0038 op=55 iget-boolean v0, v5, LX/8DO;->A0B:Z
+  0038..003c op=33 if-ne v1, v0, +0x5b
+  003c..0040 op=55 iget-boolean v1, v4, LX/8DO;->A0C:Z
+  0040..0044 op=55 iget-boolean v0, v5, LX/8DO;->A0C:Z
+  0044..0048 op=33 if-ne v1, v0, +0x55
+  0048..004c op=55 iget-boolean v1, v4, LX/8DO;->A09:Z
+  004c..0050 op=55 iget-boolean v0, v5, LX/8DO;->A09:Z
+  0050..0054 op=33 if-ne v1, v0, +0x4f
+  0054..0058 op=55 iget-boolean v1, v4, LX/8DO;->A0A:Z
+  0058..005c op=55 iget-boolean v0, v5, LX/8DO;->A0A:Z
+  005c..0060 op=33 if-ne v1, v0, +0x49
+  0060..0064 op=54 iget-object v1, v4, LX/8DO;->A04:Ljava/util/List;
+  0064..0068 op=54 iget-object v0, v5, LX/8DO;->A04:Ljava/util/List;
+  0068..006e op=71 invoke-static {v1, v0}, LX/00l;->areEqual(Ljava/lang/Object;Ljava/lang/Object;)Z
+  006e..0070 op=0a move-result v0
+  0070..0074 op=38 if-eqz v0, +0x3f
+  0074..0078 op=54 iget-object v1, v4, LX/8DO;->A06:Ljava/util/List;
+  0078..007c op=54 iget-object v0, v5, LX/8DO;->A06:Ljava/util/List;
+  007c..0082 op=71 invoke-static {v1, v0}, LX/00l;->areEqual(Ljava/lang/Object;Ljava/lang/Object;)Z
+  0082..0084 op=0a move-result v0
+  0084..0088 op=38 if-eqz v0, +0x35
+  0088..008c op=55 iget-boolean v1, v4, LX/8DO;->A08:Z
+  008c..0090 op=55 iget-boolean v0, v5, LX/8DO;->A08:Z
+  0090..0094 op=33 if-ne v1, v0, +0x2f
+  0094..0098 op=52 iget v1, v4, LX/8DO;->A01:I
+  0098..009c op=52 iget v0, v5, LX/8DO;->A01:I
+  009c..00a0 op=33 if-ne v1, v0, +0x29
+  00a0..00a4 op=52 iget v1, v4, LX/8DO;->A00:I
+  00a4..00a8 op=52 iget v0, v5, LX/8DO;->A00:I
+  00a8..00ac op=33 if-ne v1, v0, +0x23
+  00ac..00b0 op=54 iget-object v1, v4, LX/8DO;->A05:Ljava/util/List;
+  00b0..00b4 op=54 iget-object v0, v5, LX/8DO;->A05:Ljava/util/List;
+  00b4..00ba op=71 invoke-static {v1, v0}, LX/00l;->areEqual(Ljava/lang/Object;Ljava/lang/Object;)Z
+  00ba..00bc op=0a move-result v0
+  00bc..00c0 op=38 if-eqz v0, +0x19
+  00c0..00c4 op=54 iget-object v1, v4, LX/8DO;->A02:LX/8D1;
+  00c4..00c8 op=54 iget-object v0, v5, LX/8DO;->A02:LX/8D1;
+  00c8..00ce op=71 invoke-static {v1, v0}, LX/00l;->areEqual(Ljava/lang/Object;Ljava/lang/Object;)Z
+  00ce..00d0 op=0a move-result v0
+  00d0..00d4 op=38 if-eqz v0, +0xf
+  00d4..00d8 op=55 iget-boolean v1, v4, LX/8DO;->A0E:Z
+  00d8..00dc op=55 iget-boolean v0, v5, LX/8DO;->A0E:Z
+  00dc..00e0 op=33 if-ne v1, v0, +0x9
+  00e0..00e4 op=55 iget-boolean v1, v4, LX/8DO;->A0D:Z
+  00e4..00e8 op=55 iget-boolean v0, v5, LX/8DO;->A0D:Z
+  00e8..00ec op=33 if-ne v1, v0, +0x3
+  00ec..00ee op=0f return v3
+  00ee..00f0 op=0f return v2
+  # exception table: 0 try range(s)
+.end method

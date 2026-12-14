@@ -2435,3 +2435,36 @@ at 10 with now_ms 0 and timeout_ms 1000 can report timeout and legacy_ms
 A completed legacy task can instead use legacy_ready. A propagated
 cancellation leaves the guard decision unset. Omit exits for ordinary
 returns. These are supplied observations. Live races remain **unknown**.
+
+### Overlapping status posts
+
+**Confirmed**, Android 2.26.43.72. [StatusEmptyAudienceGuard.A03](apk/2.26.43.72-status-privacy-composer/privacyGuardA03.txt)
+0072..009c takes the cached slot before testing the stored posting job.
+009c..00d8 returns early only when BQk is true, the models compare equal
+and their A01 modes match. [LX/8DO.equals and A01](apk/2.26.43.72-status-privacy-cleanup/)
+compare A07 as a set but retrieve its first iterated mode separately via
+LX/07Z.A0n, defaulting to 3. Reordering later modes alone preserves a match.
+
+[Guard.A01](apk/2.26.43.72-status-privacy-cleanup/privacyStatusEmptyAudienceGuardA01.txt)
+cancels the stored job and validation deferred and clears both and the model.
+A03 0208..0220 registers LX/8di case 25. The constructors and
+[LX/8di.invoke](apk/2.26.43.72-status-privacy-cleanup/privacy8diinvoke.txt)
+23ba..23f6 show the guard, posting job and completion cause passed to
+[LX/8bR.run](apk/2.26.43.72-status-privacy-cleanup/privacy8bRrun.txt)
+case 47. At 05d6..05fa only the current identity clears the references.
+A non-null cause also invokes LX/3q3.A1N to cancel the deferred.
+
+**Offline projection.** Set cache.posting_history to an ordered array, for example
+
+    [{"event":"post","modes":[1,4],"other":7},
+     {"event":"complete","job":1,"failed":false},
+     {"event":"post","modes":[1,4],"other":7},
+     {"event":"cleanup","job":1}]
+
+Job 2 survives the stale cleanup. The other handle represents equality of
+all compared fields except A07. Job numbers count launches from one.
+Use worker with a nested coordinator step for early observations. Post
+owns take. Missing and placeholder reset the coordinator. **Inferred**
+the stored job stays active until completion or replacement in this
+projection. Live queue ordering and intermediate cancelling states are
+**unknown**. No posts are sent.

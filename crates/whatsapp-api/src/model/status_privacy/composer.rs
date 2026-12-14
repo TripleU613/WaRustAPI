@@ -1,6 +1,8 @@
 //! Offline callback selection from supplied Android 2.26.43.72 guard outcomes.
 //! See docs/protocol/media-display.md and the status-privacy-composer bundle.
 
+/// Overlapping posting jobs and asynchronous cleanup.
+pub mod history;
 /// `LX/7eV.<clinit>` reason names.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, serde::Deserialize, serde::Serialize)]
 #[serde(rename_all = "SCREAMING_SNAKE_CASE")]

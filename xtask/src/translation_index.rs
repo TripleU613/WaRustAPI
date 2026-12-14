@@ -112,6 +112,7 @@ struct CachedPrivacy {
     saved_fresh: Option<Vec<Option<AudienceLookup>>>,
     reuse: Option<AudienceProbe>,
     saved_reuse: Option<AudienceProbe>,
+    posting_history: Option<Vec<whatsapp_api::model::status_privacy::composer::history::Entry>>,
     coordinator: Option<Vec<whatsapp_api::model::status_privacy::coordinator::Event>>,
     guard: Option<whatsapp_api::model::status_privacy::composer::Guard>,
     saved_guard: Option<whatsapp_api::model::status_privacy::composer::Guard>,
@@ -710,6 +711,13 @@ pub fn run(
                             let changed = values.record_mode(mode);
                             preview["record"] =
                                 serde_json::json!({"changed":changed,"values":values});
+                        }
+                        if let Some(entries) = cache.posting_history {
+                            preview["posting_history"] = serde_json::json!(
+                                whatsapp_api::model::status_privacy::composer::history::project(
+                                    entries, &flags
+                                )?
+                            );
                         }
                         if let Some(events) = cache.coordinator {
                             let mut state =

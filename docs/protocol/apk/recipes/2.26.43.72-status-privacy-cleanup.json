@@ -1,0 +1,80 @@
+{
+  "apk_sha256": "887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e",
+  "include_exception_tables": true,
+  "include_register_flow": true,
+  "include_method_signatures": true,
+  "targets": {
+    "privacyStatusEmptyAudienceGuardA01": {
+      "class": "Lcom/whatsapp/status/privacy/StatusEmptyAudienceGuard;",
+      "method": "A01",
+      "method_shorty": "V",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/status_privacy/composer/history.rs"
+      ]
+    },
+    "privacy8diinvoke": {
+      "class": "LX/8di;",
+      "method": "invoke",
+      "method_shorty": "LL",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/status_privacy/composer/history.rs"
+      ]
+    },
+    "privacy8DOequals": {
+      "class": "LX/8DO;",
+      "method": "equals",
+      "method_shorty": "ZL",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/status_privacy/composer/history.rs"
+      ]
+    },
+    "privacy8DOA01": {
+      "class": "LX/8DO;",
+      "method": "A01",
+      "method_shorty": "I",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/status_privacy/composer/history.rs"
+      ]
+    },
+    "privacy8bRrun": {
+      "class": "LX/8bR;",
+      "method": "run",
+      "method_shorty": "V",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/status_privacy/composer/history.rs"
+      ]
+    },
+    "privacy07ZA0n": {
+      "class": "LX/07Z;",
+      "method": "A0n",
+      "method_shorty": "LL",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/status_privacy/composer/history.rs"
+      ]
+    },
+    "privacy3q3A1N": {
+      "class": "LX/3q3;",
+      "method": "A1N",
+      "method_shorty": "VL",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/status_privacy/composer/history.rs"
+      ]
+    },
+    "privacy8bRInit": {
+      "class": "LX/8bR;",
+      "method": "<init>",
+      "method_shorty": "VLLLI",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/status_privacy/composer/history.rs"
+      ]
+    },
+    "privacy8diInit": {
+      "class": "LX/8di;",
+      "method": "<init>",
+      "method_shorty": "VLLLI",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/status_privacy/composer/history.rs"
+      ]
+    }
+  }
+}
