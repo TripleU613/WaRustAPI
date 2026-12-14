@@ -2369,3 +2369,23 @@ preserving database_corrupt. An unrecognized illegal_state also permits
 this observation. Actual delivery and the ordering of competing tasks
 remain **unknown**. Without a receipt both predictions remain unspecified
 for these two faults.
+
+### Status legacy return
+
+**Confirmed**, Android 2.26.43.72. [LX/8i7.invokeSuspend](apk/2.26.43.72-status-privacy-composer/privacy8i7invokeSuspend.txt)
+009e..00da passes true only for a singleton mode 1 with an empty A04 list.
+[StatusEmptyAudienceGuard.A00](apk/2.26.43.72-status-privacy-composer/privacyGuardA00.txt)
+00ca..00d8 stores that initial value. At 008e..00c2 a null bounded return
+cancels the legacy task and retains the initial Boolean. LX/8Ze selects
+LX/8ZZ for cleanup. At 034c..0380 only a non-null LX/8Zd.A00 overwrites
+the Boolean. This differs from assuming the broader LX/8iW worker check
+always supplied its answer.
+
+**Offline projection.** For joined posting with legacy_action await,
+supply cache.legacy_return or saved_legacy_return. For example,
+{"result":"value","value":null} retains the initial check, as does
+{"result":"unavailable"}. A true or false value replaces it.
+{"result":"no_result"} selects no_callback. The final decision is under
+guard, while reuse retains the original validation preview. Omission
+keeps the existing snapshot projection. Actual timing and whether the
+worker completes before its deadline remain **unknown**.

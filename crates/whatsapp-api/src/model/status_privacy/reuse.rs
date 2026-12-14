@@ -165,6 +165,34 @@ impl Projection {
     }
 }
 
+/// Observed second await in StatusEmptyAudienceGuard.A00.
+#[derive(Debug, Clone, Copy, serde::Deserialize)]
+#[serde(tag = "result", rename_all = "snake_case", deny_unknown_fields)]
+pub enum LegacyReturn {
+    /// LX/8Zd contains a nullable Boolean.
+    Value {
+        /// A missing Boolean retains the initial composer check.
+        value: Option<bool>,
+    },
+    /// Null return from the bounded await.
+    Unavailable,
+    /// LX/8Ze replaces the outcome with LX/8ZZ.
+    NoResult,
+}
+
+impl LegacyReturn {
+    fn callback(self, modes: &[i32], included: u32) -> Result<Callback, &'static str> {
+        // LX/8i7 009e..00da seeds A00 before the broader worker check.
+        let initial = modes == [1] && included == 0;
+        // A00 008e..00c2 and 034c..0380: only a non-null Boolean overwrites it.
+        match self {
+            Self::NoResult => Composer::NoResult.dispatch(None),
+            Self::Unavailable => Composer::Unavailable.dispatch(Some(initial)),
+            Self::Value { value } => Composer::Failed.dispatch(Some(value.unwrap_or(initial))),
+        }
+    }
+}
+
 /// One offline posting path. Skipped stages are absent.
 #[derive(Debug, serde::Serialize)]
 pub struct Posting {
@@ -183,6 +211,24 @@ pub struct Posting {
     /// Lookup results, including null for an unused supplied lookup set.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub fresh: Option<Option<Vec<Validation>>>,
+}
+
+impl Posting {
+    /// Apply a supplied legacy return after joined validation reached the wait.
+    /// The worker projection remains available alongside the final guard decision.
+    pub fn finish_legacy(
+        &mut self,
+        result: LegacyReturn,
+        modes: &[i32],
+        included: u32,
+    ) -> Result<(), &'static str> {
+        if self.legacy_action != Some(LegacyAction::Await) {
+            return Err("legacy return requires a joined posting path awaiting legacy");
+        }
+        let guard = self.guard.as_mut().ok_or("missing posting guard")?;
+        guard.decision = Some(result.callback(modes, included)?);
+        Ok(())
+    }
 }
 
 impl Probe {
@@ -385,6 +431,36 @@ mod tests {
                     (None, None)
                 };
                 assert_eq!((post.legacy_action, post.guard.unwrap().decision), expected);
+            }
+        }
+        Ok(())
+    }
+
+    #[test]
+    fn only_a_single_empty_allow_list_seeds_confirmation() -> Result<(), &'static str> {
+        use Callback::{NoCallback, OnAllowed, ShowLegacyConfirmation};
+        for (modes, included, initial) in [
+            (vec![1], 0, ShowLegacyConfirmation),
+            (vec![1], 1, OnAllowed),
+            (vec![1, 4], 0, OnAllowed),
+            (vec![4], 0, OnAllowed),
+            (vec![], 0, OnAllowed),
+        ] {
+            for result in [
+                LegacyReturn::Unavailable,
+                LegacyReturn::Value { value: None },
+            ] {
+                assert_eq!(result.callback(&modes, included)?, initial);
+            }
+            for (result, expected) in [
+                (LegacyReturn::NoResult, NoCallback),
+                (LegacyReturn::Value { value: Some(false) }, OnAllowed),
+                (
+                    LegacyReturn::Value { value: Some(true) },
+                    ShowLegacyConfirmation,
+                ),
+            ] {
+                assert_eq!(result.callback(&modes, included)?, expected);
             }
         }
         Ok(())
