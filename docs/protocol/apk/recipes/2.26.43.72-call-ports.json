@@ -1,0 +1,48 @@
+{
+  "apk_sha256": "887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e",
+  "include_exception_tables": true,
+  "include_register_flow": true,
+  "include_method_signatures": true,
+  "targets": {
+    "portsDmRA08": {
+      "class": "LX/DmR;",
+      "method": "A08",
+      "method_shorty": "VLLZ",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_orientation/ports.rs"
+      ]
+    },
+    "portsFDMA0A": {
+      "class": "LX/FDM;",
+      "method": "A0A",
+      "method_shorty": "VL",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_orientation/ports.rs"
+      ]
+    },
+    "portsFDMA04": {
+      "class": "LX/FDM;",
+      "method": "A04",
+      "method_shorty": "ZL",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_orientation/ports.rs"
+      ]
+    },
+    "ports2L6A0n": {
+      "class": "LX/2L6;",
+      "method": "A0n",
+      "method_shorty": "LL",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_orientation/ports.rs"
+      ]
+    },
+    "ports2LAA1Y": {
+      "class": "LX/2LA;",
+      "method": "A1Y",
+      "method_shorty": "ZLL",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_orientation/ports.rs"
+      ]
+    }
+  }
+}

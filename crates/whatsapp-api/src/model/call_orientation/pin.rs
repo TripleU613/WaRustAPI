@@ -87,6 +87,8 @@ pub struct GridUpdate {
     pub current: std::collections::BTreeSet<u32>,
     /// El0.A01 and A02 exclusions for FDM.A0A.
     pub exempt: std::collections::BTreeSet<u32>,
+    /// Port ownership immediately before the first cleanup pass.
+    pub ports: Option<super::ports::Snapshot>,
 }
 
 /// A08 result. Early returns skip the later map comparison.
@@ -103,6 +105,9 @@ pub enum Reconciliation {
         removed: Vec<u32>,
         /// First-loop FDM.A0A calls, excluding the floating keys.
         release: Vec<u32>,
+        /// Both passes when ownership was supplied.
+        #[serde(skip_serializing_if = "Option::is_none")]
+        ports: Option<super::ports::Cleanup>,
         /// A12(null) at 1614.
         cleared: bool,
     },
@@ -124,7 +129,7 @@ impl GridUpdate {
         }
         let removed: Vec<_> = self.previous.difference(&self.current).copied().collect();
         // El0 suppresses release in the first loop only. The pin check uses the full difference.
-        let release = removed
+        let release: Vec<_> = removed
             .iter()
             .copied()
             .filter(|key| !self.exempt.contains(key))
@@ -132,6 +137,7 @@ impl GridUpdate {
         let cleared = pinned.is_some_and(|key| removed.contains(&key));
         Reconciliation::Compared {
             removed,
+            ports: self.ports.as_ref().map(|ports| ports.cleanup(&release)),
             release,
             cleared,
         }
@@ -324,6 +330,7 @@ mod tests {
             Some(Reconciliation::Compared {
                 removed: vec![2, 3],
                 release: vec![3],
+                ports: None,
                 cleared: true
             })
         );

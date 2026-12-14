@@ -1,0 +1,38 @@
+{
+  "inventory.json": {
+    "bytes": 2741,
+    "sha256": "362fcbfe5a062331bf8c4ee4c0eb6b616ee57b7a34d020c1a8b631aa9740a13a"
+  },
+  "manifest.json": {
+    "bytes": 1000,
+    "sha256": "af9eafff8b7060c2d4513d4adb98ec0d35c98c8b86dcf2b4ab47a31ae8fd25ef"
+  },
+  "ports2L6A0n.txt": {
+    "bytes": 776,
+    "sha256": "f2503f054583f1a4e64744595b819c249f3b64ebcc72353d0bf04fe8fbef6a65"
+  },
+  "ports2LAA1Y.txt": {
+    "bytes": 779,
+    "sha256": "45c8893ec5d37027fddd4f9636a970a992a01287d1afa8465b618ddfb86a7aee"
+  },
+  "portsDmRA08.txt": {
+    "bytes": 122891,
+    "sha256": "2de358ef391f06ad3f4d01a6eeadc549004e5601bccfa4d6aca75d0988362e9b"
+  },
+  "portsFDMA04.txt": {
+    "bytes": 909,
+    "sha256": "82dceb78f77ed25207c6f895d806de8f46518bface0f6b8406529a9ea723fe4b"
+  },
+  "portsFDMA0A.txt": {
+    "bytes": 2178,
+    "sha256": "a29c793538dc0f761d4ccd0058638c8d702fc5033c012d81563a25d6596c8869"
+  },
+  "targets.json": {
+    "bytes": 1776,
+    "sha256": "70a54d61e3af78446c15649bc922d13eec43c51b4f2ace64bdac48e37c4e08cb"
+  },
+  "tokens.json": {
+    "bytes": 23020,
+    "sha256": "eb23b56ce46354e68e6c09f38d69e568e8c3a7c012bc02450e15454531cb002a"
+  }
+}

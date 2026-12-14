@@ -1,0 +1,67 @@
+{
+  "ports2L6A0n": {
+    "class": "LX/2L6;",
+    "file": "ports2L6A0n.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0n",
+    "method_shorty": "LL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/ports.rs"
+    ]
+  },
+  "ports2LAA1Y": {
+    "class": "LX/2LA;",
+    "file": "ports2LAA1Y.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A1Y",
+    "method_shorty": "ZLL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/ports.rs"
+    ]
+  },
+  "portsDmRA08": {
+    "class": "LX/DmR;",
+    "file": "portsDmRA08.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A08",
+    "method_shorty": "VLLZ",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/ports.rs"
+    ]
+  },
+  "portsFDMA04": {
+    "class": "LX/FDM;",
+    "file": "portsFDMA04.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A04",
+    "method_shorty": "ZL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/ports.rs"
+    ]
+  },
+  "portsFDMA0A": {
+    "class": "LX/FDM;",
+    "file": "portsFDMA0A.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0A",
+    "method_shorty": "VL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/ports.rs"
+    ]
+  }
+}

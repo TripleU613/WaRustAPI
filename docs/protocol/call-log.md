@@ -2774,3 +2774,19 @@ Expect removed [2], release [] and cleared true. **Unknown** on hardware.
 The release list omits the separate A0N cleanup loop. Nested rebuilds and
 scheduled tasks are reported without execution. Supply subsequent snapshots
 as separate steps.
+
+### Grid video port cleanup
+
+**Confirmed** in [Android 2.26.43.72](apk/2.26.43.72-call-ports/).
+DmR.A08 at 15ae..15ee visits old A0N members missing from v23, then
+replaces A0N. This loop calls FDM.A0A even for first-pass exemptions and
+duplicates. FDM.A0A at 0010..0028 clears the local preview and returns.
+The other branch checks membership before releasing and removing a peer
+port, so repeated calls cannot release the same entry twice.
+
+Supply grid.ports on a compared step to model both passes. The local set
+supplies the result of FDM.A04 for ordinal keys. Sets are sorted for reporting.
+For example, run xtask apk-call-orientation with
+`{"mode":2,"active":false,"transitions":[{"pin":{"steps":[{"states":[1],"grid":{"candidates":1,"previous":[2,3],"exempt":[2],"ports":{"previous_aux":[2,3],"peers":[2,3]}}}]}}]}`.
+Expect release [3], auxiliary_calls [2,3] and released [2,3].
+**Unknown** on hardware. Each snapshot supplies ownership independently.
