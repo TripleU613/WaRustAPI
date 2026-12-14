@@ -984,3 +984,36 @@ followed by the one-byte consumption. SHA-256 was
 **Unknown**. The varying integer, adaptive symbol model, actual lane schedule
 and full decoded result remain unverified. Method 42 still reports
 verified=false. No native APK code ran in this comparison.
+
+## Method 42 adaptive reads
+
+**Confirmed** by static inspection of Android 2.26.43.72, the x86_64
+libsuperpack.so identified in [Method 42 blocks](#method-42-blocks).
+The 0x351d0 initializer switches via 0x65b0. Mode three calls 0x358b0,
+whose table at 0x3bc48 has a relocation to 0x34f80. That allocator
+fills nodes with 0xfc. The low nibble stored at 0x35540 determines the
+power-of-two allocation at 0x354b0. Mode three is the observed block marker.
+
+At 0x34fa0 the state byte indexes a probability at 0x64b0. Multiply it by
+the lane. A decision is one when the low product byte plus the probability
+reaches 256. For one, take the product shifted right eight. For zero,
+subtract that quotient from the lane. The state plus decision selects
+the next state at 0x63b0. All transitions are even, so Rust retains only
+even probability entries. SHA-256 for file bytes 0x63b0 through 0x65af is
+`2fb2db81ec87f9b84803f61f9605b2047728a0cbd6eec76d7318f7e7b1deec86`.
+Below 65536 the lane takes one byte from the block cursor. The symbol
+routine at 0x35070 starts at the leaf boundary shifted right by the
+requested width, then doubles the index and adds each decision until
+it reaches a leaf. Rust stages updates so a truncated read commits nothing.
+
+**Observed offline**. Rust and Python using the original tables agreed on
+334,185 results and byte counts. In APK order, start each block with a fresh
+depth-eight tree. For i from 0 through 2047 use lane i modulo eight.
+Every third operation starting at zero reads node one directly. Others
+read a symbol of width lane plus one. Stop each block at exhaustion.
+Concatenating little-endian u16 values and u32 consumed counts gives SHA-256
+`d6a0b335231a1d499fa0fe1d2dcb4db2f6613b9089844df973875f4b141384f1`.
+
+**Unknown**. This synthetic schedule tests the arithmetic. It does not
+establish the native context and lane sequence or decode a complete
+method 42 stream. No APK code ran in this comparison.

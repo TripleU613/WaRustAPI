@@ -1,5 +1,7 @@
 **Animated WAS timing (2026-12-14, offline).** [Scalar keyframes](docs/protocol/sticker-packs.md#animated-time-remapping) support holds, linear segments, cubic easing and incoming control correction on backwards paths. Expressions and unsupported curves retain the host fallback.
 
+**Superpack adaptive reads (2026-12-14, offline).** [Method 42 models](docs/protocol/media-display.md#method-42-adaptive-reads) support decisions and tree symbols. The application schedule and reconstructed bytes remain unverified.
+
 **Superpack entropy blocks (2026-12-14, offline).** [Method 42](docs/protocol/media-display.md#method-42-blocks) now parses 214 block ranges and supports fixed-width reads. Adaptive symbols and output reconstruction remain open.
 
 **Translation stream checks (2026-12-14, offline).** [Stream audit](docs/protocol/media-display.md#translation-stream-checks) verifies 386 XZ streams. All 107 method 42 streams remain undecoded.
