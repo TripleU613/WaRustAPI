@@ -1,5 +1,7 @@
 **Animated WAS timing (2026-12-14, offline).** [Scalar keyframes](docs/protocol/sticker-packs.md#animated-time-remapping) support holds, linear segments, cubic easing and incoming control correction on backwards paths. Expressions and unsupported curves retain the host fallback.
 
+**Automatic JPEG orientation (2026-12-14, offline).** [Embedded orientation](docs/protocol/media-display.md#embedded-orientation) applies EXIF metadata, host flips and signed rotation before preview sizing.
+
 **Bitmap transforms (2026-12-14, offline).** [Preview sizing](docs/protocol/media-display.md#bitmap-sizing-and-orientation) supports eight orientations, fit and threshold scaling and sampling calculations.
 
 **Progressive JPEG previews (2026-12-14, offline).** [Local scan boundary](docs/protocol/media-display.md#local-three-scan-previews) checks a three-scan file and optionally renders supplied JPEG bytes to PNG.

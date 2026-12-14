@@ -1,0 +1,46 @@
+# APK-derived structural disassembly: LX/ADt;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A04(LLL) flags=0x19 registers=4
+  # full signature: LX/ADt;->A04(Landroid/graphics/Matrix;Landroid/net/Uri;)Landroid/graphics/Matrix;
+  0000..0004 op=1a const-string v0, "flip-h"
+  0004..000a op=6e invoke-virtual {v3, v0}, Landroid/net/Uri;->getQueryParameter(Ljava/lang/String;)Ljava/lang/String;
+  000a..000c op=0c move-result-object v0
+  000c..0010 op=38 if-eqz v0, +0xe
+  0010..0016 op=71 invoke-static {}, LX/3q0;->A0F()Landroid/graphics/Matrix;
+  0016..0018 op=0c move-result-object v1
+  0018..001c op=62 sget-object v0, LX/ADt;->A00:[F
+  001c..0022 op=6e invoke-virtual {v1, v0}, Landroid/graphics/Matrix;->setValues([F)V
+  0022..0026 op=39 if-nez v2, +0x34
+  0026..0028 op=07 move-object v2, v1
+  0028..002c op=1a const-string v0, "flip-v"
+  002c..0032 op=6e invoke-virtual {v3, v0}, Landroid/net/Uri;->getQueryParameter(Ljava/lang/String;)Ljava/lang/String;
+  0032..0034 op=0c move-result-object v0
+  0034..0038 op=38 if-eqz v0, +0xe
+  0038..003e op=71 invoke-static {}, LX/3q0;->A0F()Landroid/graphics/Matrix;
+  003e..0040 op=0c move-result-object v1
+  0040..0044 op=62 sget-object v0, LX/ADt;->A01:[F
+  0044..004a op=6e invoke-virtual {v1, v0}, Landroid/graphics/Matrix;->setValues([F)V
+  004a..004e op=39 if-nez v2, +0x1c
+  004e..0050 op=07 move-object v2, v1
+  0050..0054 op=1a const-string v0, "rotation"
+  0054..005a op=6e invoke-virtual {v3, v0}, Landroid/net/Uri;->getQueryParameter(Ljava/lang/String;)Ljava/lang/String;
+  005a..005c op=0c move-result-object v0
+  005c..0060 op=38 if-eqz v0, +0x12
+  0060..0066 op=71 invoke-static {v0}, Ljava/lang/Integer;->parseInt(Ljava/lang/String;)I
+  0066..0068 op=0a move-result v0
+  0068..006c op=38 if-eqz v0, +0xc
+  006c..0070 op=39 if-nez v2, +0x6
+  0070..0076 op=71 invoke-static {}, LX/3q0;->A0F()Landroid/graphics/Matrix;
+  0076..0078 op=0c move-result-object v2
+  0078..007a op=82 int-to-float v0, v0
+  007a..0080 op=6e invoke-virtual {v2, v0}, Landroid/graphics/Matrix;->postRotate(F)Z
+  0080..0082 op=11 return-object v2
+  0082..0088 op=6e invoke-virtual {v2, v1}, Landroid/graphics/Matrix;->postConcat(Landroid/graphics/Matrix;)Z
+  0088..008a op=28 goto -0x1c
+  008a..0090 op=6e invoke-virtual {v2, v1}, Landroid/graphics/Matrix;->postConcat(Landroid/graphics/Matrix;)Z
+  0090..0092 op=28 goto -0x34
+  # exception table: 0 try range(s)
+.end method

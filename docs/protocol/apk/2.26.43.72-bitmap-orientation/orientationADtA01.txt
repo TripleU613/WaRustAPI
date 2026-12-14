@@ -1,0 +1,37 @@
+# APK-derived structural disassembly: LX/ADt;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A01(ILL) flags=0x19 registers=3
+  # full signature: LX/ADt;->A01(Landroid/net/Uri;LX/0B9;)I
+  0000..0004 op=1a const-string v0, "r"
+  0004..000a op=72 invoke-interface {v2, v1, v0}, LX/0B9;->CQL(Landroid/net/Uri;Ljava/lang/String;)Landroid/os/ParcelFileDescriptor;
+  000a..000c op=0c move-result-object v2
+  000c..0010 op=38 if-eqz v2, +0x27
+  0010..0016 op=6e invoke-virtual {v2}, Landroid/os/ParcelFileDescriptor;->getFileDescriptor()Ljava/io/FileDescriptor;
+  0016..0018 op=0c move-result-object v0
+  0018..001c op=39 if-nez v0, +0x3
+  001c..001e op=28 goto +0x1c
+  001e..0022 op=63 sget-boolean v0, LX/PqS;->A0L:Z
+  0022..0028 op=6e invoke-virtual {v2}, Landroid/os/ParcelFileDescriptor;->getFileDescriptor()Ljava/io/FileDescriptor;
+  0028..002a op=0c move-result-object v0
+  002a..002e op=22 new-instance v1, LX/PqS;
+  002e..0034 op=70 invoke-direct {v1, v0}, LX/PqS;-><init>(Ljava/io/FileDescriptor;)V
+  0034..0036 op=12 const/4 v0, #0x1
+  0036..003c op=6e invoke-virtual {v1, v0}, LX/PqS;->A0a(I)I
+  003c..003e op=0a move-result v0
+  003e..0044 op=6e invoke-virtual {v2}, Landroid/os/ParcelFileDescriptor;->close()V
+  0044..0046 op=0f return v0
+  0046..0048 op=0d move-exception v1
+  0048..004a op=27 throw v1
+  004a..004c op=0d move-exception v0
+  004c..0052 op=71 invoke-static {v2, v1}, LX/08N;->A00(Ljava/io/Closeable;Ljava/lang/Throwable;)V
+  0052..0054 op=27 throw v0
+  0054..005a op=6e invoke-virtual {v2}, Landroid/os/ParcelFileDescriptor;->close()V
+  005a..005c op=12 const/4 v0, #0x0
+  005c..005e op=0f return v0
+  # exception table: 2 try range(s)
+  # catch <all> code_units 0008..001f -> 0023
+  # catch <all> code_units 0024..0025 -> 0025
+.end method

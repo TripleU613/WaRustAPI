@@ -1,0 +1,28 @@
+# APK-derived structural disassembly: LX/ADt;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method <clinit>(V) flags=0x10009 registers=2
+  # full signature: LX/ADt;-><clinit>()V
+  0000..0004 op=13 const/16 v1, #0x9
+  0004..0008 op=23 new-array v0, v1, [F
+  0008..000e op=26 fill-array-data v0, payload@0x40, element_width=4, size=9, data=[00 00 80 bf 00 00 00 00 00 00 00 00 00 00 00 00 00 00 80 3f 00 00 00 00 00 00 00 00 00 00 00 00 00 00 80 3f]
+  000e..0012 op=69 sput-object v0, LX/ADt;->A00:[F
+  0012..0016 op=23 new-array v0, v1, [F
+  0016..001c op=26 fill-array-data v0, payload@0x6c, element_width=4, size=9, data=[00 00 80 3f 00 00 00 00 00 00 00 00 00 00 00 00 00 00 80 bf 00 00 00 00 00 00 00 00 00 00 00 00 00 00 80 3f]
+  001c..0020 op=69 sput-object v0, LX/ADt;->A01:[F
+  0020..0024 op=23 new-array v0, v1, [F
+  0024..002a op=26 fill-array-data v0, payload@0x98, element_width=4, size=9, data=[00 00 00 00 00 00 80 3f 00 00 00 00 00 00 80 3f 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 80 3f]
+  002a..002e op=69 sput-object v0, LX/ADt;->A02:[F
+  002e..0032 op=23 new-array v0, v1, [F
+  0032..0038 op=26 fill-array-data v0, payload@0xc4, element_width=4, size=9, data=[00 00 00 00 00 00 80 bf 00 00 00 00 00 00 80 bf 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 80 3f]
+  0038..003c op=69 sput-object v0, LX/ADt;->A03:[F
+  003c..003e op=0e return-void
+  003e..0040 op=00 nop
+  0040..006c op=00 fill-array-data-payload element_width=4, size=9, data=[00 00 80 bf 00 00 00 00 00 00 00 00 00 00 00 00 00 00 80 3f 00 00 00 00 00 00 00 00 00 00 00 00 00 00 80 3f]
+  006c..0098 op=00 fill-array-data-payload element_width=4, size=9, data=[00 00 80 3f 00 00 00 00 00 00 00 00 00 00 00 00 00 00 80 bf 00 00 00 00 00 00 00 00 00 00 00 00 00 00 80 3f]
+  0098..00c4 op=00 fill-array-data-payload element_width=4, size=9, data=[00 00 00 00 00 00 80 3f 00 00 00 00 00 00 80 3f 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 80 3f]
+  00c4..00f0 op=00 fill-array-data-payload element_width=4, size=9, data=[00 00 00 00 00 00 80 bf 00 00 00 00 00 00 80 bf 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 80 3f]
+  # exception table: 0 try range(s)
+.end method

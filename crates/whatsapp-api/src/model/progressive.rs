@@ -65,6 +65,66 @@ pub fn preview_sample_size(source: (u32, u32), minimum: (u32, u32), initial: u32
     Some(sample)
 }
 
+/// Host-provided edits applied after JPEG orientation and before sizing.
+#[cfg(feature = "progressive-render")]
+#[derive(Debug, Default, Clone, Copy, PartialEq, Eq)]
+pub struct PreviewEdits {
+    /// Presence of Android's flip-h parameter.
+    pub horizontal: bool,
+    /// Presence of Android's flip-v parameter.
+    pub vertical: bool,
+    /// Clockwise rotation in degrees.
+    pub rotation: i32,
+}
+
+#[cfg(feature = "progressive-render")]
+impl PreviewEdits {
+    fn apply(self, mut bitmap: image::DynamicImage) -> Option<image::DynamicImage> {
+        use image::{
+            DynamicImage, RgbaImage, imageops::interpolate_bilinear, metadata::Orientation,
+        };
+        // ADt.A04 composes horizontal, vertical, then postRotate.
+        if self.horizontal {
+            bitmap.apply_orientation(Orientation::FlipHorizontal);
+        }
+        if self.vertical {
+            bitmap.apply_orientation(Orientation::FlipVertical);
+        }
+        let rotation = self.rotation.rem_euclid(360);
+        match rotation {
+            0 => return Some(bitmap),
+            90 => return Some(bitmap.rotate90()),
+            180 => return Some(bitmap.rotate180()),
+            270 => return Some(bitmap.rotate270()),
+            _ => {}
+        }
+        // Host approximation of 1dr.A0K's filtered createBitmap matrix.
+        let (sin, cos) = (rotation as f64).to_radians().sin_cos();
+        let (w, h) = (bitmap.width() as f64, bitmap.height() as f64);
+        let width = (cos.abs() * w + sin.abs() * h).round() as u32;
+        let height = (sin.abs() * w + cos.abs() * h).round() as u32;
+        if width > 4096 || height > 4096 {
+            return None;
+        }
+        let rotated = RgbaImage::from_fn(width, height, |x, y| {
+            let dx = x as f64 + 0.5 - width as f64 / 2.;
+            let dy = y as f64 + 0.5 - height as f64 / 2.;
+            let sx = cos * dx + sin * dy + w / 2.;
+            let sy = cos * dy - sin * dx + h / 2.;
+            if !(0.0..w).contains(&sx) || !(0.0..h).contains(&sy) {
+                return image::Rgba([0; 4]);
+            }
+            interpolate_bilinear(
+                &bitmap,
+                (sx - 0.5).clamp(0., w - 1.) as f32,
+                (sy - 0.5).clamp(0., h - 1.) as f32,
+            )
+            .unwrap_or(image::Rgba([0; 4]))
+        });
+        Some(DynamicImage::ImageRgba8(rotated))
+    }
+}
+
 /// Sender declarations accepted by the Android scan parser. No bytes are authenticated here.
 #[derive(Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(try_from = "Parts")]
@@ -184,10 +244,36 @@ impl ProgressiveImage {
         orientation: u8,
         scale: PreviewScale,
     ) -> Option<Vec<u8>> {
-        use image::{
-            ImageFormat, ImageReader, Limits, imageops::FilterType, metadata::Orientation,
-        };
-        let orientation = Orientation::from_exif(orientation)?;
+        self.render_preview(
+            bytes,
+            Some(image::metadata::Orientation::from_exif(orientation)?),
+            PreviewEdits::default(),
+            scale,
+        )
+    }
+
+    /// Read embedded JPEG orientation, apply host edits, then scale.
+    /// Accepts verified local preview bytes under the same limits as preview_png.
+    /// Absent orientation uses the original axes. No URI or file is opened.
+    #[cfg(feature = "progressive-render")]
+    pub fn oriented_preview_png(
+        &self,
+        bytes: &[u8],
+        edits: PreviewEdits,
+        scale: PreviewScale,
+    ) -> Option<Vec<u8>> {
+        self.render_preview(bytes, None, edits, scale)
+    }
+
+    #[cfg(feature = "progressive-render")]
+    fn render_preview(
+        &self,
+        bytes: &[u8],
+        orientation: Option<image::metadata::Orientation>,
+        edits: PreviewEdits,
+        scale: PreviewScale,
+    ) -> Option<Vec<u8>> {
+        use image::{ImageDecoder, ImageFormat, ImageReader, Limits, imageops::FilterType};
         use std::io::Cursor;
         // Local resource limits, independent of the Android file predicate.
         if bytes.len() > 8 * 1024 * 1024 || !self.matches_preview(bytes) {
@@ -198,10 +284,19 @@ impl ProgressiveImage {
         limits.max_image_height = Some(4096);
         limits.max_alloc = Some(64 * 1024 * 1024);
         let mut reader = ImageReader::with_format(Cursor::new(bytes), ImageFormat::Jpeg);
-        reader.limits(limits);
-        let mut image = reader.decode().ok()?;
+        reader.limits(limits.clone());
+        let mut decoder = reader.into_decoder().ok()?;
+        limits.reserve(decoder.total_bytes()).ok()?;
+        decoder.set_limits(limits).ok()?;
+        // 0jQ.A06 obtains the base transform through ADt.A05 and A03.
+        let orientation = match orientation {
+            Some(o) => o,
+            None => decoder.orientation().ok()?,
+        };
+        let mut image = image::DynamicImage::from_decoder(decoder).ok()?;
         // 1dr.A0K applies the matrix before delegating to A02.
         image.apply_orientation(orientation);
+        let mut image = edits.apply(image)?;
         let (w, h) = scale.dimensions(image.width(), image.height())?;
         if (w, h) != (image.width(), image.height()) {
             image = image.resize_exact(w, h, FilterType::Triangle);
@@ -346,5 +441,56 @@ mod preview_tests {
             assert_eq!(pixel[0] > 100, matches!(o, 2 | 3 | 7 | 8));
             assert_eq!(pixel[1] > 100, matches!(o, 3 | 4 | 6 | 7));
         }
+    }
+
+    #[cfg(feature = "progressive-render")]
+    #[test]
+    fn embedded_orientation_precedes_edits_and_manual_override() {
+        use image::{RgbImage, codecs::jpeg::JpegEncoder};
+        let source = RgbImage::from_fn(32, 16, |x, y| image::Rgb([x as u8 * 7, y as u8 * 14, 0]));
+        let mut jpeg = Vec::new();
+        JpegEncoder::new(&mut jpeg).encode_image(&source).unwrap();
+        let meta = |len: usize| declared(&[1, 1, len as u32 - 4, 10]);
+        let scale = PreviewScale::Original;
+        let plain = meta(jpeg.len());
+        let original = plain.preview_png(&jpeg).unwrap();
+        assert_eq!(
+            plain
+                .oriented_preview_png(&jpeg, PreviewEdits::default(), scale)
+                .unwrap(),
+            original
+        );
+        for code in 1..=8 {
+            let mut tagged = jpeg.clone();
+            let mut app=b"\xff\xe1\x00\x22Exif\0\0II\x2a\0\x08\0\0\0\x01\0\x12\x01\x03\0\x01\0\0\0\0\0\0\0\0\0\0\0".to_vec();
+            app[28] = code;
+            tagged.splice(2..2, app);
+            let m = meta(tagged.len());
+            assert_eq!(
+                m.oriented_preview_png(&tagged, PreviewEdits::default(), scale),
+                plain.transformed_preview_png(&jpeg, code, scale)
+            );
+            assert_eq!(m.preview_png(&tagged).unwrap(), original);
+            if code == 6 {
+                let edits = PreviewEdits {
+                    horizontal: true,
+                    vertical: false,
+                    rotation: -90,
+                };
+                assert_eq!(
+                    m.oriented_preview_png(&tagged, edits, scale),
+                    plain.transformed_preview_png(&jpeg, 4, scale)
+                );
+            }
+        }
+        let edits = PreviewEdits {
+            rotation: 45,
+            ..Default::default()
+        };
+        let png = plain.oriented_preview_png(&jpeg, edits, scale).unwrap();
+        let rotated = image::load_from_memory(&png).unwrap().to_rgba8();
+        assert_eq!(rotated.dimensions(), (34, 34));
+        assert_eq!(rotated.get_pixel(0, 0)[3], 0);
+        assert_eq!(rotated.get_pixel(17, 17)[3], 255);
     }
 }

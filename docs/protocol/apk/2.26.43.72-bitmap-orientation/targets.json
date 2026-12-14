@@ -1,0 +1,106 @@
+{
+  "orientation0jQA06": {
+    "class": "LX/0jQ;",
+    "file": "orientation0jQA06.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A06",
+    "method_shorty": "LLIIZZ",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/progressive.rs"
+    ]
+  },
+  "orientationADtA00": {
+    "class": "LX/ADt;",
+    "file": "orientationADtA00.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A00",
+    "method_shorty": "ILL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/progressive.rs"
+    ]
+  },
+  "orientationADtA01": {
+    "class": "LX/ADt;",
+    "file": "orientationADtA01.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A01",
+    "method_shorty": "ILL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/progressive.rs"
+    ]
+  },
+  "orientationADtA02": {
+    "class": "LX/ADt;",
+    "file": "orientationADtA02.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A02",
+    "method_shorty": "IL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/progressive.rs"
+    ]
+  },
+  "orientationADtA03": {
+    "class": "LX/ADt;",
+    "file": "orientationADtA03.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A03",
+    "method_shorty": "LI",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/progressive.rs"
+    ]
+  },
+  "orientationADtA04": {
+    "class": "LX/ADt;",
+    "file": "orientationADtA04.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A04",
+    "method_shorty": "LLL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/progressive.rs"
+    ]
+  },
+  "orientationADtA05": {
+    "class": "LX/ADt;",
+    "file": "orientationADtA05.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A05",
+    "method_shorty": "LLL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/progressive.rs"
+    ]
+  },
+  "orientationADtclinit": {
+    "class": "LX/ADt;",
+    "file": "orientationADtclinit.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "<clinit>",
+    "method_shorty": "V",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/progressive.rs"
+    ]
+  }
+}
