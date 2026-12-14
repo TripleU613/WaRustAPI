@@ -1,0 +1,14 @@
+# APK-derived structural disassembly: Lcom/whatsapp/calling/infra/ParticipantInfo;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method isConnected(Z) flags=0x11 registers=3
+  # full signature: Lcom/whatsapp/calling/infra/ParticipantInfo;->isConnected()Z
+  0000..0004 op=52 iget v1, v2, Lcom/whatsapp/calling/infra/ParticipantInfo;->state:I
+  0004..0006 op=12 const/4 v0, #0x1
+  0006..000a op=32 if-eq v1, v0, +0x3
+  000a..000c op=12 const/4 v0, #0x0
+  000c..000e op=0f return v0
+  # exception table: 0 try range(s)
+.end method

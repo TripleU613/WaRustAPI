@@ -1,0 +1,80 @@
+{
+  "rosterA00": {
+    "class": "LX/F0D;",
+    "file": "rosterA00.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A00",
+    "method_shorty": "LL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/roster.rs"
+    ]
+  },
+  "rosterA05": {
+    "class": "LX/DmR;",
+    "file": "rosterA05.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A05",
+    "method_shorty": "LLL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/roster.rs"
+    ]
+  },
+  "rosterA08": {
+    "class": "LX/DmR;",
+    "file": "rosterA08.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A08",
+    "method_shorty": "VLLZ",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/roster.rs"
+    ]
+  },
+  "rosterA0B": {
+    "class": "LX/DmR;",
+    "file": "rosterA0B.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0B",
+    "method_shorty": "VL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/roster.rs"
+    ]
+  },
+  "rosterA1Q": {
+    "class": "LX/DBc;",
+    "file": "rosterA1Q.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A1Q",
+    "method_shorty": "ZL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/roster.rs"
+    ]
+  },
+  "rosterisConnected": {
+    "class": "Lcom/whatsapp/calling/infra/ParticipantInfo;",
+    "file": "rosterisConnected.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "isConnected",
+    "method_shorty": "Z",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/roster.rs"
+    ]
+  }
+}

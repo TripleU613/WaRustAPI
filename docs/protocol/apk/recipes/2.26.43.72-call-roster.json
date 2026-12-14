@@ -1,0 +1,56 @@
+{
+  "apk_sha256": "887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e",
+  "include_exception_tables": true,
+  "include_register_flow": true,
+  "include_method_signatures": true,
+  "targets": {
+    "rosterA0B": {
+      "class": "LX/DmR;",
+      "method": "A0B",
+      "method_shorty": "VL",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_orientation/roster.rs"
+      ]
+    },
+    "rosterA08": {
+      "class": "LX/DmR;",
+      "method": "A08",
+      "method_shorty": "VLLZ",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_orientation/roster.rs"
+      ]
+    },
+    "rosterA05": {
+      "class": "LX/DmR;",
+      "method": "A05",
+      "method_shorty": "LLL",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_orientation/roster.rs"
+      ]
+    },
+    "rosterA1Q": {
+      "class": "LX/DBc;",
+      "method": "A1Q",
+      "method_shorty": "ZL",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_orientation/roster.rs"
+      ]
+    },
+    "rosterA00": {
+      "class": "LX/F0D;",
+      "method": "A00",
+      "method_shorty": "LL",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_orientation/roster.rs"
+      ]
+    },
+    "rosterisConnected": {
+      "class": "Lcom/whatsapp/calling/infra/ParticipantInfo;",
+      "method": "isConnected",
+      "method_shorty": "Z",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_orientation/roster.rs"
+      ]
+    }
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "inventory.json": {
+    "bytes": 2741,
+    "sha256": "362fcbfe5a062331bf8c4ee4c0eb6b616ee57b7a34d020c1a8b631aa9740a13a"
+  },
+  "manifest.json": {
+    "bytes": 1000,
+    "sha256": "af9eafff8b7060c2d4513d4adb98ec0d35c98c8b86dcf2b4ab47a31ae8fd25ef"
+  },
+  "rosterA00.txt": {
+    "bytes": 682,
+    "sha256": "0f773c95d254b798435742ad81b9a483eac3766e75bc1ad0b9932c71971a382d"
+  },
+  "rosterA05.txt": {
+    "bytes": 3439,
+    "sha256": "26185af24d0a527fc0ced256afc1a8ea94a8d9876c93b58dc3ac68df2681e62c"
+  },
+  "rosterA08.txt": {
+    "bytes": 122891,
+    "sha256": "2de358ef391f06ad3f4d01a6eeadc549004e5601bccfa4d6aca75d0988362e9b"
+  },
+  "rosterA0B.txt": {
+    "bytes": 729,
+    "sha256": "eff24c50da31329425fd8e748ae6cf31df08a255f00c0b44e25ad2a89c525438"
+  },
+  "rosterA1Q.txt": {
+    "bytes": 776,
+    "sha256": "e52526c951959f4225365d5e5188e6958d73d037a0b8e8603cec155de9876620"
+  },
+  "rosterisConnected.txt": {
+    "bytes": 729,
+    "sha256": "cd0a5264b14cd4773a4d42a66fc5a759ae349cac62dac210229cceb207a068cb"
+  },
+  "targets.json": {
+    "bytes": 2172,
+    "sha256": "f70e197122218f0ae1b6d84f47c24599f2b6ccfd7bd9ea91b6f2bc5d6f18b0b2"
+  },
+  "tokens.json": {
+    "bytes": 23020,
+    "sha256": "eb23b56ce46354e68e6c09f38d69e568e8c3a7c012bc02450e15454531cb002a"
+  }
+}

@@ -7,6 +7,8 @@ use serde::{Deserialize, Serialize};
 pub struct Grid {
     /// ParticipantInfo.state values.
     pub states: Vec<i32>,
+    /// Optional DmR.A08 participant snapshot.
+    pub roster: Option<super::roster::Roster>,
     /// Current call video flag.
     pub video: bool,
     /// isAudioOnlyLightweight.
@@ -46,6 +48,9 @@ pub struct Placement {
     pub publish: bool,
     /// DmR.A0P after A11.
     pub controls_visible: bool,
+    /// Early grid selection, before tile layout.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub selection: Option<super::roster::Selection>,
 }
 
 impl Grid {
@@ -89,6 +94,7 @@ impl Grid {
             rect,
             publish,
             controls_visible: self.visibility == 0,
+            selection: self.roster.as_ref().map(super::roster::Roster::select),
         }
     }
 }

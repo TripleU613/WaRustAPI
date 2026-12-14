@@ -10,6 +10,8 @@ pub mod grid;
 pub mod mode;
 /// Picture-in-picture layout callbacks.
 pub mod pip;
+/// Call grid participant filtering.
+pub mod roster;
 
 /// Foldable preference and screen history.
 pub mod fold;

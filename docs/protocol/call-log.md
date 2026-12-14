@@ -2574,3 +2574,27 @@ Use the orientation command with
 The second top inset is 12. A change event also accepts grid for final_video
 relayout. **Unknown** on hardware. The first rectangle assumes an empty
 cache. Resource resolution and DmR.A0B rendering remain outside this model.
+
+## Grid participant selection
+
+**Confirmed** in [Android 2.26.43.72](apk/2.26.43.72-call-roster/).
+After A11, DmR.A0B passes a fresh F0D snapshot to A08. The ordinary
+model returns early on A0T. Dl4 checks F0D.A00 first. RECEIVED_CALL
+and REJOINING exclude self and prefer connected peers if any exist.
+ACCEPT_SENT with selector 22 includes self and connected peers, otherwise
+A05 field value 4 selects self alone. These last two branches jump to
+020a, bypassing the connected fallback. ParticipantInfo.isConnected
+checks state 1.
+
+The default DmR.A05 helper admits self when A0T or A0e holds, or A0r
+with non-NONE state, async capture (DBc.A1Q) or disabled EN2.A04.
+Connected peers additionally require ACTIVE without A0c. At 0216..0268
+maps of at most two lose self unless A0a, A0r or A0T holds. At 026c..02fc
+DmR.A0W with neither DmR.A0T nor A0V and F0D.A0r without A0e clears
+the map for any non-exempt remote with neither enabled nor paused video.
+
+Use the orientation command with
+`{"mode":2,"active":false,"transitions":[{"grid":{"roster":{"states":[1,2,1],"local":0,"dl4":true,"state":"rejoining"}}}]}`.
+Remaining index 2 denotes the connected remote. Indices assume one self
+and matching participant map keys. **Unknown** on hardware. This covers
+membership up to 02fc only. Later tile ordering and rendering remain open.

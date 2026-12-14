@@ -1,0 +1,58 @@
+# APK-derived structural disassembly: LX/DmR;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A05(LLL) flags=0x9 registers=7
+  # full signature: LX/DmR;->A05(LX/F0D;LX/DmR;)Ljava/util/LinkedHashMap;
+  0000..0006 op=71 invoke-static {}, LX/1Xl;->A1D()Ljava/util/LinkedHashMap;
+  0006..0008 op=0c move-result-object v3
+  0008..000c op=54 iget-object v1, v5, LX/F0D;->A0F:Lcom/whatsapp/calling/infra/voipcalling/CallState;
+  000c..0010 op=62 sget-object v0, Lcom/whatsapp/calling/infra/voipcalling/CallState;->ACTIVE:Lcom/whatsapp/calling/infra/voipcalling/CallState;
+  0010..0014 op=33 if-ne v1, v0, +0x7
+  0014..0018 op=55 iget-boolean v0, v5, LX/F0D;->A0c:Z
+  0018..001a op=12 const/4 v4, #0x1
+  001a..001e op=38 if-eqz v0, +0x3
+  001e..0020 op=12 const/4 v4, #0x0
+  0020..0024 op=55 iget-boolean v0, v5, LX/F0D;->A0T:Z
+  0024..0028 op=39 if-nez v0, +0x21
+  0028..002c op=55 iget-boolean v0, v5, LX/F0D;->A0r:Z
+  002c..0030 op=38 if-eqz v0, +0x18
+  0030..0034 op=62 sget-object v0, Lcom/whatsapp/calling/infra/voipcalling/CallState;->NONE:Lcom/whatsapp/calling/infra/voipcalling/CallState;
+  0034..0038 op=33 if-ne v1, v0, +0x19
+  0038..003c op=54 iget-object v0, v6, LX/DmR;->A0w:Lcom/whatsapp/calling/camera/VoipCameraManager;
+  003c..0042 op=71 invoke-static {v0}, LX/DBc;->A1Q(Lcom/whatsapp/calling/camera/VoipCameraManager;)Z
+  0042..0044 op=0a move-result v0
+  0044..0048 op=39 if-nez v0, +0x11
+  0048..004c op=54 iget-object v1, v6, LX/DmR;->A18:LX/08Y;
+  004c..0050 op=62 sget-object v0, LX/EN2;->A04:LX/00f;
+  0050..0056 op=6e invoke-virtual {v1, v0}, LX/00E;->A17(LX/00f;)Z
+  0056..0058 op=0a move-result v0
+  0058..005c op=38 if-eqz v0, +0x7
+  005c..0060 op=55 iget-boolean v0, v5, LX/F0D;->A0e:Z
+  0060..0064 op=39 if-nez v0, +0x3
+  0064..0066 op=11 return-object v3
+  0066..006a op=54 iget-object v0, v5, LX/F0D;->A0C:Lcom/google/common/collect/ImmutableMap;
+  006a..0070 op=71 invoke-static {v0}, LX/DBe;->A08(Lcom/google/common/collect/ImmutableMap;)LX/0LD;
+  0070..0072 op=0c move-result-object v2
+  0072..0078 op=72 invoke-interface {v2}, Ljava/util/Iterator;->hasNext()Z
+  0078..007a op=0a move-result v0
+  007a..007e op=38 if-eqz v0, -0xb
+  007e..0084 op=71 invoke-static {v2}, LX/1Xl;->A1E(Ljava/util/Iterator;)Ljava/util/Map$Entry;
+  0084..0086 op=0c move-result-object v1
+  0086..008c op=72 invoke-interface {v1}, Ljava/util/Map$Entry;->getValue()Ljava/lang/Object;
+  008c..008e op=0c move-result-object v0
+  008e..0092 op=1f check-cast v0, Lcom/whatsapp/calling/infra/ParticipantInfo;
+  0092..0096 op=55 iget-boolean v0, v0, Lcom/whatsapp/calling/infra/ParticipantInfo;->isSelf:Z
+  0096..009a op=39 if-nez v0, +0x10
+  009a..00a0 op=72 invoke-interface {v1}, Ljava/util/Map$Entry;->getValue()Ljava/lang/Object;
+  00a0..00a2 op=0c move-result-object v0
+  00a2..00a6 op=1f check-cast v0, Lcom/whatsapp/calling/infra/ParticipantInfo;
+  00a6..00ac op=6e invoke-virtual {v0}, Lcom/whatsapp/calling/infra/ParticipantInfo;->isConnected()Z
+  00ac..00ae op=0a move-result v0
+  00ae..00b2 op=38 if-eqz v0, -0x1e
+  00b2..00b6 op=38 if-eqz v4, -0x20
+  00b6..00bc op=71 invoke-static {v1, v3}, LX/2LD;->A1E(Ljava/util/Map$Entry;Ljava/util/Map;)V
+  00bc..00be op=28 goto -0x25
+  # exception table: 0 try range(s)
+.end method
