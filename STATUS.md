@@ -1,5 +1,7 @@
 **Animated WAS timing (2026-12-14, offline).** [Scalar keyframes](docs/protocol/sticker-packs.md#animated-time-remapping) support holds, linear segments, cubic easing and incoming control correction on backwards paths. Expressions and unsupported curves retain the host fallback.
 
+**Screen-qualified values (2026-12-14, offline).** [Window size and orientation](docs/protocol/media-display.md#screen-qualified-display-values) select display resources at each alias hop. Compared 109,324 results across 16 configurations.
+
 **Day and night display values (2026-12-14, offline).** [Compiled colors and dimensions](docs/protocol/media-display.md#display-resource-aliases) resolve at each alias hop, including all selected array color and dimension references.
 
 **Compiled resource arrays (2026-12-14, offline).** [57 localized lists](docs/protocol/media-display.md#compiled-resource-arrays) preserve literal text, empty lists, order and resource references across 58 configurations.

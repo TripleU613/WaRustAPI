@@ -81,6 +81,11 @@ enum Cmd {
         /// Inspect default or night colors and dimensions with their alias paths.
         #[arg(long, requires = "decode_text")]
         display_values: bool,
+        /// Select display resources by WIDTHxHEIGHT or WIDTHxHEIGHTxSMALLEST in dp.
+        #[arg(long, requires = "display_values")]
+        screen_dp: Option<
+            whatsapp_api::model::voice_segments::duration::translations::defaults::screen::Screen,
+        >,
         /// Inspect a global string pool index with its inline spans.
         #[arg(long, requires = "decode_text")]
         styled_pool: Option<u32>,
@@ -470,6 +475,7 @@ fn main() -> ExitCode {
             locale,
             arrays,
             display_values,
+            screen_dp,
             styled_pool,
             night,
             channel_intro,
@@ -487,6 +493,7 @@ fn main() -> ExitCode {
             translation_index::Choice {
                 arrays,
                 display_values,
+                screen_dp,
                 styled_pool,
                 channel_intro,
                 form: category.as_deref(),

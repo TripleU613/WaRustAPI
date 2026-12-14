@@ -1,6 +1,8 @@
 //! Compiled text in Android 2.26.43.72 resources.arsc. Includes inert inline spans before formatting.
+pub mod screen;
 use super::super::{Quantity, integer, take, word};
 use super::Translations;
+use screen::{Screen, Threshold};
 use std::collections::BTreeMap;
 
 /// Text selected from a compiled configuration, including the default.
@@ -46,6 +48,7 @@ fn qualifier(ty: &[u8]) -> Option<String> {
 
 /// Borrowed compiled configurations for the app package's plain and plural resources.
 pub struct Defaults<'a> {
+    screens: Vec<screen::Table<'a>>,
     display: BTreeMap<(u8, bool), &'a [u8]>,
     arrays: BTreeMap<String, &'a [u8]>,
     configs: BTreeMap<String, [Option<&'a [u8]>; 2]>,
@@ -102,6 +105,7 @@ impl<'a> Defaults<'a> {
             return None;
         }
         let mut types = package.get(288..)?;
+        let mut screens = Vec::new();
         let mut display = BTreeMap::new();
         let mut arrays = BTreeMap::new();
         let mut configs = BTreeMap::new();
@@ -116,6 +120,18 @@ impl<'a> Defaults<'a> {
                 || !matches!(ty[8], 3 | 6 | 7 | 0x10 | 0x12)
             {
                 continue;
+            }
+            if matches!(ty[8], 6 | 7)
+                && let Some((threshold, night)) = Threshold::read(ty)
+            {
+                if screens.len() >= 128 {
+                    return None;
+                }
+                screens.push(screen::Table {
+                    threshold,
+                    night,
+                    data: ty,
+                });
             }
             let Some(tag) = qualifier(ty) else {
                 continue;
@@ -151,6 +167,7 @@ impl<'a> Defaults<'a> {
             }
         }
         Some(Self {
+            screens,
             display,
             arrays,
             configs,
@@ -265,7 +282,17 @@ impl<'a> Defaults<'a> {
 
     /// Resolve the default or night value at each alias hop. Unsupported
     /// selectors, theme attributes and references outside this package return None.
-    pub fn display_value(&self, mut id: u32, night: bool) -> Option<DisplayValue> {
+    pub fn display_value(&self, id: u32, night: bool) -> Option<DisplayValue> {
+        self.display_for_screen(id, night, None)
+    }
+
+    /// Resolve screen size and orientation at every alias hop when provided.
+    pub fn display_for_screen(
+        &self,
+        mut id: u32,
+        night: bool,
+        screen: Option<Screen>,
+    ) -> Option<DisplayValue> {
         let mut path = Vec::new();
         // Android 2.26.43.72 resources.arsc has up to five entries per path.
         for _ in 0..8 {
@@ -276,9 +303,14 @@ impl<'a> Defaults<'a> {
             }
             let ty = (id >> 16) as u8;
             let lookup = |dark| entry(self.display.get(&(ty, dark))?, id);
-            let (mut record, override_used) = match night.then(|| lookup(true)).flatten() {
-                Some(r) => (r, true),
-                None => (lookup(false)?, false),
+            let (mut record, override_used, threshold) = if let Some(window) = screen {
+                let (record, dark, limits) = screen::select(&self.screens, id, night, window)?;
+                (record, dark, Some(limits))
+            } else {
+                match night.then(|| lookup(true)).flatten() {
+                    Some(r) => (r, true, None),
+                    None => (lookup(false)?, false, None),
+                }
             };
             if word(&mut record)? != 8 || word(&mut record)? & 1 != 0 {
                 return None;
@@ -288,6 +320,7 @@ impl<'a> Defaults<'a> {
             path.push(DisplayHop {
                 id,
                 night: override_used,
+                threshold,
             });
             let scalar = match (ty, kind) {
                 (_, 1) => {
@@ -307,6 +340,15 @@ impl<'a> Defaults<'a> {
     /// Collect scalar values from the reference package's default color
     /// and dimension IDs. Night overrides are applied on request.
     pub fn display_values(&self, night: bool) -> Option<Vec<DisplayValue>> {
+        self.display_values_for_screen(night, None)
+    }
+
+    /// Collect the supported scalars selected for the supplied window.
+    pub fn display_values_for_screen(
+        &self,
+        night: bool,
+        screen: Option<Screen>,
+    ) -> Option<Vec<DisplayValue>> {
         let mut result = Vec::new();
         for ty in [6u8, 7] {
             let table = self.display.get(&(ty, false))?;
@@ -316,7 +358,7 @@ impl<'a> Defaults<'a> {
             }
             for i in 0..count {
                 let id = 0x7f00_0000 | (u32::from(ty) << 16) | i as u32;
-                if let Some(v) = self.display_value(id, night) {
+                if let Some(v) = self.display_for_screen(id, night, screen) {
                     result.push(v);
                 }
             }
@@ -333,6 +375,18 @@ impl<'a> Defaults<'a> {
         night: bool,
         local: Option<(&Translations, &[u8])>,
     ) -> Option<ResourceArray> {
+        self.array_for_screen(id, locale, night, local, None)
+    }
+
+    /// Resolve array references using the same window as the scalar preview.
+    pub fn array_for_screen(
+        &self,
+        id: u32,
+        locale: (&str, &str, &str),
+        night: bool,
+        local: Option<(&Translations, &[u8])>,
+        screen: Option<Screen>,
+    ) -> Option<ResourceArray> {
         for tag in candidates(locale, night).chain(std::iter::once(String::new())) {
             let Some(table) = self.arrays.get(&tag) else {
                 continue;
@@ -348,7 +402,7 @@ impl<'a> Defaults<'a> {
             for item in &mut array.items {
                 item.display = item
                     .reference
-                    .and_then(|key| self.display_value(key, night));
+                    .and_then(|key| self.display_for_screen(key, night, screen));
             }
             return Some(array);
         }
@@ -496,6 +550,9 @@ pub struct DisplayHop {
     pub id: u32,
     /// Whether the night table supplied the value.
     pub night: bool,
+    /// Chosen size and orientation qualifiers when a screen was supplied.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub threshold: Option<Threshold>,
 }
 
 /// Scalar types used by the reference arrays.
@@ -834,6 +891,7 @@ mod tests {
         local.extend(0u32.to_le_bytes());
         local.extend([8, 0, 0, 0, 0, 0, 0, 0, 8, 0, 0, 3, 1, 0, 0, 0]);
         let mut d = Defaults {
+            screens: Vec::new(),
             display: BTreeMap::new(),
             arrays: BTreeMap::new(),
             configs: BTreeMap::new(),

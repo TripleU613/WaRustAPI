@@ -1438,3 +1438,39 @@ night configuration with minimum width 360 dp and height 700 dp stores
 32 dp. Device configuration ranking, theme attributes, XML selectors and
 pixel conversion remain unverified. Unsupported values, cycles and paths
 longer than eight entries are omitted from the scalar listing.
+
+## Screen-qualified display values
+
+**Confirmed, Android 2.26.43.72.** In the resources.arsc type 6 and 7
+tables, the 64-byte ResTable_config starts at type offset 20. Relative
+offsets 12 and 29 carry orientation and UI mode. Little-endian words at
+30, 32 and 34 carry smallest width, width and height in dp. The dimension
+0x7f070ea4 has a 260 dp value at minimum width 840 dp and no default entry.
+Enumerating only populated default entries would lose it.
+
+**Implemented offline.** Following [Android ResTable_config::isBetterThan](https://android.googlesource.com/platform/frameworks/base/+/refs/heads/main/libs/androidfw/ResourceTypes.cpp#2680),
+filter incompatible tables per entry. Prefer greatest eligible smallest
+width, then minimum combined width and height shortfall, then orientation
+and night matches. Equal ranks keep the earlier table. Repeat for each
+reference. The CLI assumes portrait for square windows. Smallest width
+defaults to the shorter side. An optional third positive dp value specifies
+a smaller minimum across orientations. Omit the screen to retain the
+default and night-only lookup.
+
+**Observed offline.** Run
+`cargo run --locked -p xtask -- apk-translation-index <apk> --decode-text --locale en-US --arrays --display-values --screen-dp 360x700 --night`.
+An independent walk compared all 109,324 scalar results and their paths for
+359x700, 360x699, 360x700, 700x360, 840x700x340, 840x700, 600x900 and
+1440x1800 with night off and on. Each selected array display reference
+matched its scalar. Example results for 0x7f07034b in dp follow.
+
+| Window | Day | Night |
+|---|---:|---:|
+| 359x700 | 32 | 16 |
+| 360x699 | 32 | 32 |
+| 360x700 | 64 | 32 |
+| 840x700 | 32 | 32 |
+
+**Unknown.** Results have not been checked on a device. Density, SDK,
+screen class, layout direction and other unrelated qualifiers are excluded.
+The 128-table bound is a local parser limit.

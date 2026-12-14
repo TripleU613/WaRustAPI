@@ -9,7 +9,7 @@ use whatsapp_api::model::voice_segments::duration::{
     translations::{
         Translations,
         archive::{audit, inspect, unpack},
-        defaults::Defaults,
+        defaults::{Defaults, screen::Screen},
         format::{Argument, Formatted, Symbols, render_with_fallback},
     },
 };
@@ -64,6 +64,7 @@ fn selection(tag: &str) -> Result<(&str, &str, &str), String> {
 }
 
 pub struct Choice<'a> {
+    pub screen_dp: Option<Screen>,
     pub display_values: bool,
     pub arrays: bool,
     pub styled_pool: Option<u32>,
@@ -174,6 +175,7 @@ pub fn run(
         .filter(|_| in_pack)
         .and_then(|(l, r, s)| Translations::for_locale(l, r, s));
     let Choice {
+        screen_dp,
         display_values,
         arrays,
         styled_pool,
@@ -312,9 +314,12 @@ pub fn run(
         }
         let defaults = Defaults::parse(&bytes).ok_or("unsupported resources.arsc")?;
         if display_values {
+            if let Some(window) = screen_dp {
+                output["screen_dp"] = serde_json::json!(window);
+            }
             output["display_values"] = serde_json::json!(
                 defaults
-                    .display_values(night)
+                    .display_values_for_screen(night, screen_dp)
                     .ok_or("invalid display resource tables")?
             );
         }
@@ -334,7 +339,7 @@ pub fn run(
                 let selected = (0x7f03_0000..=0x7f03_0038)
                     .map(|key| {
                         defaults
-                            .array(key, parts, night, local)
+                            .array_for_screen(key, parts, night, local, screen_dp)
                             .ok_or_else(|| format!("invalid array {key:#010x}"))
                     })
                     .collect::<Result<Vec<_>, _>>()?;
