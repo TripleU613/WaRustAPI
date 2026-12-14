@@ -1,0 +1,119 @@
+{
+  "privacy7xztoString": {
+    "class": "LX/7xz;",
+    "file": "privacy7xztoString.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "toString",
+    "method_shorty": "L",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/status_privacy/reuse.rs"
+    ]
+  },
+  "privacy7y0toString": {
+    "class": "LX/7y0;",
+    "file": "privacy7y0toString.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "toString",
+    "method_shorty": "L",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/status_privacy/reuse.rs"
+    ]
+  },
+  "privacy7zdequals": {
+    "class": "LX/7zd;",
+    "file": "privacy7zdequals.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "equals",
+    "method_shorty": "ZL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/status_privacy/reuse.rs"
+    ]
+  },
+  "privacy7zdtoString": {
+    "class": "LX/7zd;",
+    "file": "privacy7zdtoString.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "toString",
+    "method_shorty": "L",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/status_privacy/reuse.rs"
+    ]
+  },
+  "privacy7zeInit": {
+    "class": "LX/7ze;",
+    "file": "privacy7zeInit.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "<init>",
+    "method_shorty": "VLZZ",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/status_privacy/reuse.rs"
+    ]
+  },
+  "privacy7zetoString": {
+    "class": "LX/7ze;",
+    "file": "privacy7zetoString.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "toString",
+    "method_shorty": "L",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/status_privacy/reuse.rs"
+    ]
+  },
+  "privacy81bequals": {
+    "class": "LX/81b;",
+    "file": "privacy81bequals.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "equals",
+    "method_shorty": "ZL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/status_privacy/reuse.rs"
+    ]
+  },
+  "privacy81btoString": {
+    "class": "LX/81b;",
+    "file": "privacy81btoString.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "toString",
+    "method_shorty": "L",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/status_privacy/reuse.rs"
+    ]
+  },
+  "privacy8ivinvokeSuspend": {
+    "class": "LX/8iv;",
+    "file": "privacy8ivinvokeSuspend.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "invokeSuspend",
+    "method_shorty": "LL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/status_privacy/reuse.rs"
+    ]
+  }
+}

@@ -2030,3 +2030,41 @@ The preview starts at generation zero. Supply begin after the delay and finish
 with the observed nullable outcome. Use reset for coordinator A02 or take
 only for the enabled posting branch. The trace runs separately from saved
 mode projections. Actual scheduling, timeout races and result reuse are **unknown**.
+
+### Status audience result reuse
+
+**Confirmed, Android 2.26.43.72** ([reuse evidence](apk/2.26.43.72-status-privacy-reuse/)).
+StatusEmptyAudienceGuard.A03 passes the slot to LX/8iv.invokeSuspend case
+33. At 0090–00d6 it compares the first LX/0y2.A0Z key to LX/7y0.A00.
+LX/81b.equals compares ordered audiences, account, blocked set and the
+blocklist PN lookup, allowlist fixes and LID/Orion inclusion switches.
+LX/7zd.equals compares mode, custom list ID and selected set.
+
+At 0122–02c4 a witness must belong to a current unit and name a member
+of that unit. Both contact lookups must produce an identity. LX/7ze
+names the fields used at 02a0–02c4. Both contacts must be saved, with
+equal resolved identities and enterprise flags. The first qualifying
+witness leads to KnownNonEmpty. No qualifying witness leads to A0a
+full validation instead. Both branches read A0Z again (00fc and 02d6).
+A changed key yields Failed(InputsChanged), including after a witness
+match. The composer then uses its legacy fallback.
+
+**Offline projection.** Supply cache.reuse or saved_reuse (with save_modes)
+inside --privacy-bindings. Both represent entry after the guard. Use stable
+numeric handles for equal values across samples. For example, assign this
+key to initial, rechecked and evidence.key:
+
+    {"audiences":[{"mode":4,"custom_list":9,"selected":[1,2]}],"account":8,
+     "blocked":[5],"blocklist_pn_lookup_enabled":false,
+     "allowlist_fixes_enabled":true,"lid_and_orion_inclusion_enabled":false}
+
+Set evidence.witnesses to the following array for a match at index zero:
+
+    [{"audience":{"mode":4,"custom_list":9,"selected":[2,1]},"selected":2,
+      "resolved":{"jid":3,"saved":true,"enterprise":false},
+      "current":{"jid":3,"saved":true,"enterprise":false}}]
+
+The preview reports needs_validation without a match or supplied results,
+and needs_recheck when the second sample is missing after validation.
+These are local diagnostics. Contact lookups, key construction and live
+reuse remain **unknown**. Inputs are independent of the coordinator trace.

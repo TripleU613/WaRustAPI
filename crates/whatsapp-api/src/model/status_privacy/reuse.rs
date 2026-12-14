@@ -1,0 +1,228 @@
+//! Android 2.26.43.72 LX/8iv.invokeSuspend case 33, after the posting guard.
+//! Numeric handles represent equality classes only. No account data is read.
+
+use super::{
+    Flag,
+    composer::{Callback, Composer, Validation},
+};
+use std::collections::BTreeSet;
+
+/// LX/7zd.equals compares mode, optional custom list and selected set.
+#[derive(Debug, PartialEq, Eq, serde::Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Unit {
+    /// Distribution mode.
+    pub mode: i32,
+    /// Local handle for the custom list ID.
+    pub custom_list: Option<u32>,
+    /// Selected contact handles.
+    pub selected: BTreeSet<u32>,
+}
+
+/// LX/81b.equals compares the list in order and blocked contacts as a set.
+#[derive(Debug, PartialEq, Eq, serde::Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Key {
+    /// Ordered audience units.
+    pub audiences: Vec<Unit>,
+    /// Local handle for the account.
+    pub account: Option<u32>,
+    /// Blocked contact handles.
+    pub blocked: BTreeSet<u32>,
+    /// LX/81b.A04.
+    pub blocklist_pn_lookup_enabled: bool,
+    /// LX/81b.A03.
+    pub allowlist_fixes_enabled: bool,
+    /// LX/81b.A05.
+    pub lid_and_orion_inclusion_enabled: bool,
+}
+
+/// LX/7ze contact state after resolution.
+#[derive(Debug, PartialEq, Eq, serde::Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Contact {
+    /// Resolved identity handle, potentially different from the selected handle.
+    pub jid: u32,
+    /// Saved contact predicate.
+    pub saved: bool,
+    /// Enterprise predicate.
+    pub enterprise: bool,
+}
+
+/// LX/7xz with supplied results of the two posting-time lookups.
+#[derive(Debug, serde::Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Witness {
+    /// Unit claimed by the evidence.
+    pub audience: Unit,
+    /// Originally selected handle.
+    pub selected: u32,
+    /// LX/0y2.A0O contact state.
+    pub resolved: Option<Contact>,
+    /// LX/0bD.A0D contact state.
+    pub current: Option<Contact>,
+}
+
+/// LX/7y0 from the coordinator slot.
+#[derive(Debug, serde::Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Evidence {
+    /// Original validation inputs.
+    pub key: Key,
+    /// Candidate witnesses, in iteration order.
+    pub witnesses: Vec<Witness>,
+}
+
+/// Samples at posting entry and after the chosen validation path.
+#[derive(Debug, serde::Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Probe {
+    /// Absent when no cached evidence was taken.
+    pub evidence: Option<Evidence>,
+    /// First LX/0y2.A0Z read.
+    pub initial: Key,
+    /// Second LX/0y2.A0Z read, if reached.
+    pub rechecked: Option<Key>,
+    /// Supplied LX/0y2.A0a results when a full validation was required.
+    pub results: Option<Vec<Validation>>,
+}
+
+/// Includes explicit pending states for incomplete offline inputs.
+#[derive(Debug, PartialEq, Eq, serde::Serialize)]
+#[serde(rename_all = "snake_case")]
+pub enum Outcome {
+    /// No usable witness and no full validation supplied.
+    NeedsValidation,
+    /// Second key sample is missing.
+    NeedsRecheck,
+    /// LX/8ZW with InputsChanged.
+    InputsChanged,
+    /// LX/8ZX, with a revalidated witness.
+    KnownNonEmpty,
+    /// LX/8ZY, from fresh validation.
+    Resolved,
+}
+
+/// Redacted projection. Input handles never appear in the result.
+#[derive(Debug, serde::Serialize)]
+pub struct Projection {
+    /// Zero-based position of the first qualifying witness.
+    pub witness: Option<usize>,
+    /// Result of the key checks and validation.
+    pub outcome: Outcome,
+    /// Predicted callback for a completed path.
+    pub decision: Option<Callback>,
+}
+
+impl Probe {
+    /// Evaluate supplied lookup observations after the guard entered validation.
+    pub fn project(
+        &self,
+        flags: &[Flag],
+        legacy: Option<bool>,
+    ) -> Result<Projection, &'static str> {
+        let witness = self
+            .evidence
+            .as_ref()
+            .filter(|e| e.key == self.initial)
+            .and_then(|e| {
+                // LX/8iv 0158..017c requires both membership checks. At 02a0..02c4
+                // both saved flags must be true and identity and enterprise must agree.
+                e.witnesses.iter().position(|w| {
+                    self.initial.audiences.contains(&w.audience)
+                        && w.audience.selected.contains(&w.selected)
+                        && matches!((&w.resolved,&w.current),(Some(a),Some(b)) if a.saved && a==b)
+                })
+            });
+        if self.results.as_ref().is_some_and(Vec::is_empty) {
+            return Err("resolved audience requires at least one validation");
+        }
+        // LX/8iv 00fc and 02d6 re-read the key on both completed paths.
+        let (outcome, path) = match (&self.rechecked, witness, &self.results) {
+            (_, None, None) => (Outcome::NeedsValidation, None),
+            (None, _, _) => (Outcome::NeedsRecheck, None),
+            (Some(key), _, _) if key != &self.initial => {
+                (Outcome::InputsChanged, Some(Composer::Failed))
+            }
+            (_, Some(_), _) => (Outcome::KnownNonEmpty, Some(Composer::KnownNonEmpty)),
+            (_, None, Some(results)) => (
+                Outcome::Resolved,
+                Some(Composer::Resolved {
+                    results: results.clone(),
+                    block_enabled: flags.contains(&Flag::BlockEmpty),
+                }),
+            ),
+        };
+        Ok(Projection {
+            witness,
+            outcome,
+            decision: path.map(|p| p.dispatch(legacy)).transpose()?,
+        })
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    fn unit() -> Unit {
+        Unit {
+            mode: 4,
+            custom_list: Some(9),
+            selected: [1, 2].into(),
+        }
+    }
+    fn key() -> Key {
+        Key {
+            audiences: vec![unit()],
+            account: Some(8),
+            blocked: [5].into(),
+            blocklist_pn_lookup_enabled: false,
+            allowlist_fixes_enabled: true,
+            lid_and_orion_inclusion_enabled: false,
+        }
+    }
+    fn witness(selected: u32) -> Witness {
+        let contact = || {
+            Some(Contact {
+                jid: 3,
+                saved: true,
+                enterprise: false,
+            })
+        };
+        Witness {
+            audience: unit(),
+            selected,
+            resolved: contact(),
+            current: contact(),
+        }
+    }
+    #[test]
+    fn recheck_overrides_a_matching_witness() -> Result<(), &'static str> {
+        let mut p = Probe {
+            initial: key(),
+            rechecked: None,
+            evidence: Some(Evidence {
+                key: key(),
+                witnesses: vec![witness(7), witness(2)],
+            }),
+            results: None,
+        };
+        assert_eq!(p.project(&[], None)?.outcome, Outcome::NeedsRecheck);
+        p.rechecked = Some(key());
+        let hit = p.project(&[], Some(true))?;
+        assert_eq!(hit.witness, Some(1));
+        assert_eq!(hit.decision, Some(Callback::OnAllowed));
+        p.rechecked = Some(Key {
+            account: None,
+            ..key()
+        });
+        let changed = p.project(&[], Some(true))?;
+        assert_eq!(changed.outcome, Outcome::InputsChanged);
+        assert_eq!(changed.decision, Some(Callback::ShowLegacyConfirmation));
+        p.initial.blocked.insert(7);
+        assert_eq!(p.project(&[], None)?.outcome, Outcome::NeedsValidation);
+        p.results = Some(vec![Validation::Valid]);
+        assert_eq!(p.project(&[], None)?.outcome, Outcome::InputsChanged);
+        Ok(())
+    }
+}

@@ -6,6 +6,8 @@ pub mod composer;
 pub mod coordinator;
 /// Local status distribution preference decoding and update previews.
 pub mod preferences;
+/// Offline validation of cached audience evidence.
+pub mod reuse;
 
 /// Manifest activity used to select the parent theme.
 pub const ACTIVITY: &str = "com.whatsapp.status.audienceselector.StatusPrivacyActivity";

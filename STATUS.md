@@ -1,5 +1,7 @@
 **Animated WAS timing (2026-12-14, offline).** [Scalar keyframes](docs/protocol/sticker-packs.md#animated-time-remapping) support holds, linear segments, cubic easing and incoming control correction on backwards paths. Expressions and unsupported curves retain the host fallback.
 
+**Status audience reuse (2026-12-14, offline).** [Witness matching](docs/protocol/media-display.md#status-audience-result-reuse) rechecks keys on cached and fresh paths. Contact lookups remain supplied inputs.
+
 **Status audience jobs (2026-12-14, offline).** [Coordinator preview](docs/protocol/media-display.md#status-audience-coordinator) tracks cancellation, timing and stale completions. Actual scheduling and result reuse remain unverified.
 
 **Audience guard (2026-12-14, offline).** [Early and posting checks](docs/protocol/media-display.md#status-audience-guard-entry) now distinguish lifecycle and flag conditions. Missing validation outcomes stay unresolved.
