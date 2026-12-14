@@ -1,3 +1,5 @@
+**Provider pack observers (2026-12-14, offline).** [Version updates](docs/protocol/sticker-packs.md#provider-pack-observers) now reach the host after commit. Picker rows inherit the prior numeric value when the incoming value is zero. Android dispatch timing remains unverified.
+
 **Provider pack refresh (2026-12-14, offline).** [Cache selection, repair and replacement](docs/protocol/sticker-packs.md#provider-cache-refresh) use version probes and verified media. Provider installations now persist the tray. Android notifications remain open.
 
 **Sticker provider resolution (2026-12-14, offline).** [Provider lookup and streams](docs/protocol/sticker-packs.md#provider-resolution-and-streams) join package checks, cursor queries and bounded file reads to encrypted installation. A device resolver adapter remains open.

@@ -1,0 +1,13 @@
+# APK-derived structural disassembly: LX/APN;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A00(VLLLI) flags=0x9 registers=5
+  # full signature: LX/APN;->A00(LX/07o;LX/0Kl;Ljava/lang/Object;I)V
+  0000..0004 op=22 new-instance v0, LX/APN;
+  0004..000a op=70 invoke-direct {v0, v3, v4}, LX/APN;-><init>(Ljava/lang/Object;I)V
+  000a..0010 op=71 invoke-static {v1, v2, v0}, LX/07o;->A00(LX/07o;LX/0Kl;LX/0Km;)V
+  0010..0012 op=0e return-void
+  # exception table: 0 try range(s)
+.end method

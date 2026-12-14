@@ -767,4 +767,14 @@ An empty list or a changed version triggers AB7.A01 and ADu.A07. A changed versi
 
 **Inferred mapping.** ProviderPackId::refresh returns Transient for direct retrieval without installing. Cached and Offline require nonempty verified files. Repaired replaces only the files. Updated also replaces the header and encrypted tray. The existing hash mapping lookup stays independent. ProviderInstallation saves the validated tray with its files, while older installations may have no tray. Rust compares the pack, ordered digests and tray before committing, and reports Stale on conflicting changes. All host calls happen outside the store transaction. Storage read failures propagate.
 
-**Unknown.** Native filesystem migration, observer notifications, exact tray read timing and device refresh behavior remain unverified.
+**Unknown.** Native filesystem migration, device observer timing, exact tray read timing and device refresh behavior remain unverified.
+
+### Provider pack observers
+
+**Confirmed in Android 2.26.43.72.** The version change in [A8w.A04](apk/2.26.43.72-sticker-provider-refresh/previewA8wA04.txt) schedules Ajp.run variant 28. [8tD.A0L](apk/2.26.43.72-sticker-provider-observers/observer8tDA0L.txt) passes selector 6 to [APN.A00](apk/2.26.43.72-sticker-provider-observers/observerAPNA00.txt). [APN.CbC](apk/2.26.43.72-sticker-provider-observers/observerAPNCbC.txt) only lists cases 0 through 5, so 6 takes the default B18.CJ7(ABK) branch.
+
+[APH.CJ7](apk/2.26.43.72-sticker-provider-observers/observerAPHCJ7.txt) variant zero maps StickerPackFlow rows in order. It compares 9vb.A01() with ABK.A0P. On a match, if the incoming ABK.A00 is zero it copies the old row's value into the shared incoming object before calling A9U.A00. Nonmatching entries pass through. [APG.CJ7](apk/2.26.43.72-sticker-provider-observers/observerAPGCJ7.txt) includes separate editor, list and preview paths. [3c7.CJ7](apk/2.26.43.72-sticker-provider-observers/observer3c7CJ7.txt) returns immediately.
+
+**Inferred mapping.** ProviderResolver::pack_updated borrows the committed installation once after Updated, outside the transaction. A host may dispatch to multiple listeners. ProviderFlowRow::apply_update projects headers using the full provider ID and the numeric value supplied by the host. It preserves row order and models the value at each conversion, including duplicate matches. The host owns display conversion and publication.
+
+**Unknown.** The meaning of A00, later aliasing of converted rows, concrete Android observer registration, UI scheduling and device rendering are unverified.

@@ -129,7 +129,7 @@ impl ProviderPackId {
         if fresh.pack().avoid_cache && !override_avoid_cache {
             return Ok(Transient(fresh));
         }
-        store.write(|tx| {
+        let outcome = store.write(|tx| {
             let mut index = Index::load(tx)?;
             let tray = tx.get(Table::Checkpoints, &tray_key(tx.store, &key), 1)?;
             if Snapshot::read(&index, &key, tray).as_ref() != Some(&old) {
@@ -159,6 +159,52 @@ impl ProviderPackId {
             }
             index.save(tx)?;
             Ok(if changed { Updated } else { Repaired })
-        })
+        })?;
+        // A8w.A04 -> Ajp.run(28) -> 8tD.A0L -> APN.CbC(6) -> B18.CJ7.
+        // An observer may read the newly committed pack or start another write.
+        if matches!(outcome, Updated) {
+            host.pack_updated(self, &fresh);
+        }
+        Ok(outcome)
+    }
+}
+
+/// Provider header in a StickerPackFlow list. The meaning of ABK.A00 is unknown.
+#[derive(Clone, PartialEq, Eq)]
+pub struct ProviderFlowRow {
+    /// Full provider identity, including authority.
+    pub id: ProviderPackId,
+    /// Currently displayed metadata.
+    pub pack: ProviderPack,
+    /// Raw signed ABK.A00 value supplied by the host.
+    pub a00: i32,
+}
+
+impl std::fmt::Debug for ProviderFlowRow {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.debug_struct("ProviderFlowRow").finish_non_exhaustive()
+    }
+}
+impl ProviderFlowRow {
+    /// Apply APH.CJ7 variant zero in list order. Returns the number of matching
+    /// rows. A shared incoming ABK inherits the first nonzero value encountered.
+    pub fn apply_update(
+        rows: &mut [Self],
+        id: &ProviderPackId,
+        pack: &ProviderPack,
+        mut a00: i32,
+    ) -> usize {
+        let mut count = 0;
+        for row in rows {
+            if &row.id == id {
+                if a00 == 0 {
+                    a00 = row.a00;
+                }
+                row.a00 = a00;
+                row.pack.clone_from(pack);
+                count += 1;
+            }
+        }
+        count
     }
 }

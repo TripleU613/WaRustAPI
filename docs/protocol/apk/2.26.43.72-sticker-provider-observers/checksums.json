@@ -1,0 +1,42 @@
+{
+  "inventory.json": {
+    "bytes": 2741,
+    "sha256": "362fcbfe5a062331bf8c4ee4c0eb6b616ee57b7a34d020c1a8b631aa9740a13a"
+  },
+  "manifest.json": {
+    "bytes": 1000,
+    "sha256": "af9eafff8b7060c2d4513d4adb98ec0d35c98c8b86dcf2b4ab47a31ae8fd25ef"
+  },
+  "observer3c7CJ7.txt": {
+    "bytes": 455,
+    "sha256": "3f43a8f62b7f550060a6fd3766a3c9ee2a0be0d8fa2c57b2440e4bb8a07dbaa0"
+  },
+  "observer8tDA0L.txt": {
+    "bytes": 645,
+    "sha256": "4c03945dba12fe8af26d7cbc4197ab8aaf038449cad907508eb607f7073d257a"
+  },
+  "observerAPGCJ7.txt": {
+    "bytes": 6119,
+    "sha256": "4f1310a089330d8197d45197adc601a251dcf85223dbba4f2f5d43a8cdfe8d76"
+  },
+  "observerAPHCJ7.txt": {
+    "bytes": 2683,
+    "sha256": "e81b2e79d968251b32937df93d2cdcf3d2763c87c14782bff2d8331b425fb0af"
+  },
+  "observerAPNA00.txt": {
+    "bytes": 694,
+    "sha256": "ca611a453d947aacf16aea19a681abdf6b7859dedac7791bba347101d03076b8"
+  },
+  "observerAPNCbC.txt": {
+    "bytes": 18603,
+    "sha256": "077ea55439fe9b38671ca389140d4a6bcf3064aeef353ff9365dfba16f72ecb6"
+  },
+  "targets.json": {
+    "bytes": 2208,
+    "sha256": "3dc268157f1a3bcfd1cd951463b89ed980bdbef86fd2a8033559598ba3f5b8f8"
+  },
+  "tokens.json": {
+    "bytes": 23020,
+    "sha256": "eb23b56ce46354e68e6c09f38d69e568e8c3a7c012bc02450e15454531cb002a"
+  }
+}

@@ -1,0 +1,10 @@
+# APK-derived structural disassembly: LX/3c7;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method CJ7(VL) flags=0x1001 registers=2
+  # full signature: LX/3c7;->CJ7(LX/ABK;)V
+  0000..0002 op=0e return-void
+  # exception table: 0 try range(s)
+.end method

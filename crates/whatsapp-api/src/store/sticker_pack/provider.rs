@@ -10,7 +10,7 @@ use serde::{Deserialize, Serialize};
 #[path = "provider_refresh.rs"]
 mod refresh;
 #[cfg(feature = "sticker-archives")]
-pub use refresh::ProviderRefresh;
+pub use refresh::{ProviderFlowRow, ProviderRefresh};
 
 use sha2::{Digest, Sha256};
 use std::collections::BTreeMap;

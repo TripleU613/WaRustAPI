@@ -2177,11 +2177,18 @@
       "description": "Read rewritten bytes and separate source, plaintext and image-part hashes. Requires sticker-archives."
     },
     {
+      "symbol": "whatsapp_api::store::sticker_pack::ProviderFlowRow",
+      "x-cli": null,
+      "x-transport": ["library"],
+      "x-live": false,
+      "description": "apply_update replaces matching provider headers in list order and inherits the prior a00 value when incoming a00 is zero. Requires sticker-archives."
+    },
+    {
       "symbol": "whatsapp_api::store::sticker_pack::ProviderResolver",
       "x-cli": null,
       "x-transport": ["library"],
       "x-live": false,
-      "description": "Local host interface for requested authority lookup, ordered cursor queries, asset streams and tray review. Requires sticker-archives."
+      "description": "Local host interface for requested authority lookup, ordered cursor queries, asset streams and tray review. The optional pack_updated callback receives the provider ID and installation after a version change commits. Requires sticker-archives."
     },
     {
       "symbol": "whatsapp_api::store::sticker_pack::ProviderPackage",

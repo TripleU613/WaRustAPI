@@ -62,6 +62,10 @@ pub trait ProviderResolver {
     fn query(&mut self, uri: &str, projection: &[&str]) -> Result<Option<ProviderCursor>>;
     /// Open one provider stream. The importer reads a bounded prefix.
     fn open(&mut self, uri: &str) -> Result<Box<dyn Read + '_>>;
+    /// Android 2.26.43.72 B18.CJ7. Called once after a committed version
+    /// change with the installed files and tray. The default ignores the event
+    /// like 3c7.CJ7. A callback cannot roll back the committed installation.
+    fn pack_updated(&mut self, _id: &ProviderPackId, _installation: &ProviderInstallation) {}
     /// Supply the platform's review result for this exact tray.
     fn review(&mut self, bytes: &[u8]) -> Result<TrayReview<'_>>;
 }
@@ -297,6 +301,8 @@ mod tests {
         }
     }
     struct Fixture {
+        updates: Vec<ProviderPackId>,
+        inspect: Option<std::sync::Arc<ProtocolStore>>,
         remove_during_query: Option<std::sync::Arc<ProtocolStore>>,
         versions: Vec<String>,
         permit: bool,
@@ -320,6 +326,8 @@ mod tests {
             Self {
                 permit: true,
                 versions: Vec::new(),
+                updates: Vec::new(),
+                inspect: None,
                 remove_during_query: None,
                 header: Some(cursor(
                     &METADATA[..4],
@@ -333,6 +341,22 @@ mod tests {
         }
     }
     impl ProviderResolver for Fixture {
+        fn pack_updated(&mut self, key: &ProviderPackId, plan: &ProviderInstallation) {
+            self.updates.push(key.clone());
+            if let Some(store) = &self.inspect {
+                store
+                    .read(|tx| {
+                        assert_eq!(key.lookup(tx)?.as_ref(), Some(plan.pack()));
+                        assert_eq!(key.cached_tray(tx)?.as_deref(), Some(plan.tray()));
+                        assert_eq!(
+                            key.cached_sticker(tx, 0)?.as_deref(),
+                            Some(plan.file(0).unwrap().bytes())
+                        );
+                        Ok(())
+                    })
+                    .unwrap();
+            }
+        }
         fn resolve(&mut self, authority: &str, flags: u32) -> Result<Option<ProviderPackage>> {
             assert_eq!(flags, 128);
             self.calls.push(authority.into());
@@ -484,7 +508,7 @@ mod tests {
     fn version_probe_hit_fallback_and_replacement() {
         use super::super::ProviderRefresh::*;
         let dir = tempfile::tempdir().unwrap();
-        let store = local(&dir, true);
+        let store = std::sync::Arc::new(local(&dir, true));
         let mut host = Fixture::new();
         let Transient(plan) = id().refresh(&store, &mut host, 1..=5, false).unwrap() else {
             panic!("unexpected write")
@@ -503,7 +527,9 @@ mod tests {
             id().refresh(&store, &mut host, 1..=5, false).unwrap(),
             Offline
         ));
+        assert!(host.updates.is_empty());
         let mut changed = Fixture::new();
+        changed.inspect = Some(store.clone());
         changed.versions = vec!["3".into(), "2".into()];
         changed.tray = bitmap(32, ImageFormat::Png);
         assert!(matches!(
@@ -518,11 +544,14 @@ mod tests {
         changed.sticker.clear();
         assert!(id().refresh(&store, &mut changed, 1..=5, false).is_err());
         assert_eq!(store.read(|tx| id().lookup(tx)).unwrap().unwrap(), old);
+        assert!(changed.updates.is_empty());
         changed.sticker = host.sticker;
         assert!(matches!(
             id().refresh(&store, &mut changed, 1..=5, false).unwrap(),
             Updated
         ));
+        assert_eq!(changed.updates, vec![id()]);
+        changed.inspect = None;
         drop(store);
         let store = local(&dir, false);
         assert_ne!(store.read(|tx| id().lookup(tx)).unwrap().unwrap(), old);
@@ -532,6 +561,7 @@ mod tests {
         );
         assert!(store.write(|tx| id().uninstall(tx)).unwrap());
         assert!(store.read(|tx| id().cached_tray(tx)).unwrap().is_none());
+        assert!(host.updates.is_empty());
     }
     #[test]
     fn avoid_cache_override_and_missing_media() {
@@ -608,5 +638,38 @@ mod tests {
         ));
         assert!(store.read(|tx| id().lookup(tx)).unwrap().is_none());
         assert!(store.read(|tx| id().cached_tray(tx)).unwrap().is_none());
+        assert!(host.updates.is_empty());
+    }
+    #[test]
+    fn flow_preserves_order_and_inherits_only_when_zero() {
+        use super::super::{ProviderFlowRow as Row, ProviderPack};
+        let row = |id, a00| Row {
+            id,
+            a00,
+            pack: ProviderPack::default(),
+        };
+        let other = ProviderPackId {
+            authority: "other".into(),
+            ..id()
+        };
+        let mut rows = [
+            row(id(), 0),
+            row(other.clone(), 23),
+            row(id(), -7),
+            row(id(), 8),
+        ];
+        let fresh = ProviderPack {
+            name: "updated".into(),
+            ..Default::default()
+        };
+        assert_eq!(Row::apply_update(&mut rows, &id(), &fresh, 0), 3);
+        assert_eq!(rows.each_ref().map(|r| r.a00), [0, 23, -7, -7]);
+        assert!(rows[1] == row(other, 23));
+        for i in [0, 2, 3] {
+            assert_eq!(rows[i].pack, fresh);
+        }
+        assert_eq!(Row::apply_update(&mut rows, &id(), &fresh, 42), 3);
+        assert_eq!(rows.each_ref().map(|r| r.a00), [42, 23, 42, 42]);
+        assert_eq!(Row::apply_update(&mut [], &id(), &fresh, 0), 0);
     }
 }
