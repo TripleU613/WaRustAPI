@@ -17,6 +17,10 @@ pub use render::Photo;
 #[path = "photo_capture.rs"]
 /// Captured JPEG processing.
 pub mod capture;
+#[cfg(feature = "photo-render")]
+#[path = "photo_exif.rs"]
+/// Camera1 EXIF observations.
+pub mod exif;
 
 #[cfg(feature = "photo-render")]
 mod render {

@@ -162,6 +162,9 @@ enum Cmd {
     /// Inspect compressed translation metadata for a hexadecimal Android string or plural ID (requires xz).
     ApkTranslationIndex(Box<TranslationArgs>),
     #[cfg(feature = "photo-render")]
+    /// Inspect Camera1 exposure and lens tags as JSON without reading pixels.
+    ApkPhotoExif { jpeg: PathBuf },
+    #[cfg(feature = "photo-render")]
     /// Process a camera JPEG with EXIF rotation and emit JPEG on stdout.
     ApkCaptureJpeg {
         jpeg: PathBuf,
@@ -531,18 +534,36 @@ fn workspace_root() -> PathBuf {
 }
 
 #[cfg(feature = "photo-render")]
+fn read_capture(path: &std::path::Path) -> Result<Vec<u8>, String> {
+    use std::io::Read;
+    let mut data = Vec::new();
+    std::fs::File::open(path)
+        .and_then(|file| file.take(32 * 1024 * 1024 + 1).read_to_end(&mut data))
+        .map_err(|e| e.to_string())?;
+    Ok(data)
+}
+
+#[cfg(feature = "photo-render")]
+fn photo_exif(path: &std::path::Path) -> Result<(), String> {
+    use whatsapp_api::model::call_orientation::photo_pixels::exif::Camera1;
+    let tags = Camera1::from_jpeg(&read_capture(path)?)?;
+    println!(
+        "{}",
+        serde_json::to_string(&tags).map_err(|e| e.to_string())?
+    );
+    Ok(())
+}
+
+#[cfg(feature = "photo-render")]
 fn capture_jpeg(
     path: &std::path::Path,
     target: Option<&[u16]>,
     sample: bool,
     mirror: bool,
 ) -> Result<(), String> {
-    use std::io::{Read, Write};
+    use std::io::Write;
     use whatsapp_api::model::call_orientation::photo_pixels::capture::Capture;
-    let mut data = Vec::new();
-    std::fs::File::open(path)
-        .and_then(|file| file.take(32 * 1024 * 1024 + 1).read_to_end(&mut data))
-        .map_err(|e| e.to_string())?;
+    let data = read_capture(path)?;
     let capture = Capture {
         target: target
             .map(|t| t.try_into().map_err(|_| "expected two target dimensions"))
@@ -736,6 +757,8 @@ fn main() -> ExitCode {
                 },
             )
         }
+        #[cfg(feature = "photo-render")]
+        Cmd::ApkPhotoExif { jpeg } => photo_exif(&jpeg),
         #[cfg(feature = "photo-render")]
         Cmd::ApkCaptureJpeg {
             jpeg,

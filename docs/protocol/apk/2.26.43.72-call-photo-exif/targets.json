@@ -1,0 +1,106 @@
+{
+  "photoExifPl6A00VLI": {
+    "class": "LX/Pl6;",
+    "file": "photoExifPl6A00VLI.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A00",
+    "method_shorty": "VLI",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/photo_exif.rs"
+    ]
+  },
+  "photoExifPl6A01VLLIII": {
+    "class": "LX/Pl6;",
+    "file": "photoExifPl6A01VLLIII.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A01",
+    "method_shorty": "VLLIII",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/photo_exif.rs"
+    ]
+  },
+  "photoExifPl6A02DL": {
+    "class": "LX/Pl6;",
+    "file": "photoExifPl6A02DL.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A02",
+    "method_shorty": "DL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/photo_exif.rs"
+    ]
+  },
+  "photoExifPl6A03IL": {
+    "class": "LX/Pl6;",
+    "file": "photoExifPl6A03IL.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A03",
+    "method_shorty": "IL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/photo_exif.rs"
+    ]
+  },
+  "photoExifPl6clinitV": {
+    "class": "LX/Pl6;",
+    "file": "photoExifPl6clinitV.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "<clinit>",
+    "method_shorty": "V",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/photo_exif.rs"
+    ]
+  },
+  "photoExifPl6initVL": {
+    "class": "LX/Pl6;",
+    "file": "photoExifPl6initVL.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "<init>",
+    "method_shorty": "VL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/photo_exif.rs"
+    ]
+  },
+  "photoExifSf4A01VLL": {
+    "class": "LX/Sf4;",
+    "file": "photoExifSf4A01VLL.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A01",
+    "method_shorty": "VLL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/photo_exif.rs"
+    ]
+  },
+  "photoExifSp9onPictureTakenVLL": {
+    "class": "LX/Sp9;",
+    "file": "photoExifSp9onPictureTakenVLL.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "onPictureTaken",
+    "method_shorty": "VLL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/photo_exif.rs"
+    ]
+  }
+}

@@ -1,5 +1,7 @@
 **Animated WAS timing (2026-12-14, offline).** [Scalar keyframes](docs/protocol/sticker-packs.md#animated-time-remapping) support holds, linear segments, cubic easing and incoming control correction on backwards paths. Expressions and unsupported curves retain the host fallback.
 
+**Camera1 EXIF (offline).** [Capture fields](docs/protocol/call-log.md#camera1-exif-fields) identifies five values written after initial callback scheduling. Later visibility remains unknown.
+
 **Photo metadata (offline).** [Capture metadata](docs/protocol/call-log.md#native-photo-metadata) tracks field conversion and queued JPEG metadata. Runtime values remain unverified.
 
 **Native capture callbacks (offline).** [Capture routing](docs/protocol/call-log.md#native-capture-callbacks) separates direct JPEG delivery from bitmap processing. Preview visibility remains unverified.

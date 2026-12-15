@@ -3820,3 +3820,22 @@ The model preserves float bits and reports invalid facing at the throw
 boundary. Missing required fields fail input validation. Legacy taken
 leaves conversion unobserved. **Unknown** units of unresolved keys,
 runtime values and exception recovery outside these methods.
+
+### Camera1 EXIF fields
+
+**Confirmed** in [Android 2.26.43.72](apk/2.26.43.72-call-photo-exif/).
+Sp9.onPictureTaken constructs an Sf5 at 00da and schedules TB6 before
+the optional EXIF branch. That branch writes Sp9.A06, a separate Sf4.
+Pl6 supplies missing sentinels of -1. Sp9 converts ExposureTime seconds
+to truncated nanoseconds (A0a), PhotographicSensitivity to A0i,
+ApertureValue to A0V, FocalLength to A0c and WhiteBalance to A0W.
+Aperture and focal length narrow to float. ShN.A00 reads A0c without
+passing it to 9rB. These meanings are specific to this Camera1 producer.
+
+**Inferred** inspect a local JPEG using
+`cargo run --locked -p xtask --features photo-render -- apk-photo-exif input.jpg`.
+The reader accepts scalar SHORT and unsigned RATIONAL values in the root
+or Exif directory. Absent tags and unusable rationals yield null.
+It rejects malformed directory bounds and limits input to 32 MiB.
+**Unknown** runtime gate selection, nonstandard formats and which later
+callbacks see the updated builder.

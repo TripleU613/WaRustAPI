@@ -1,0 +1,50 @@
+{
+  "inventory.json": {
+    "bytes": 2741,
+    "sha256": "362fcbfe5a062331bf8c4ee4c0eb6b616ee57b7a34d020c1a8b631aa9740a13a"
+  },
+  "manifest.json": {
+    "bytes": 1000,
+    "sha256": "af9eafff8b7060c2d4513d4adb98ec0d35c98c8b86dcf2b4ab47a31ae8fd25ef"
+  },
+  "photoExifPl6A00VLI.txt": {
+    "bytes": 7433,
+    "sha256": "4fc44b4f4a14d4cb4db1d079637d63eb06bbfd326f11d7a148658a5e44a698cc"
+  },
+  "photoExifPl6A01VLLIII.txt": {
+    "bytes": 665,
+    "sha256": "5692f6b6f9d366667aa89659575e243d973db12112068d74092acec0014f3524"
+  },
+  "photoExifPl6A02DL.txt": {
+    "bytes": 4450,
+    "sha256": "3e60b0846125d3f884488523ba636f156dc7ac5a9d57d5f77a4b51a1480b6732"
+  },
+  "photoExifPl6A03IL.txt": {
+    "bytes": 3235,
+    "sha256": "f6df088810321cc59b49fe3b0c0f750c646a9d4545510583c253d52d4562667d"
+  },
+  "photoExifPl6clinitV.txt": {
+    "bytes": 9395,
+    "sha256": "9df2d96389d2c130857980209c261afde2913109d08d59fafce6ade51ed62e33"
+  },
+  "photoExifPl6initVL.txt": {
+    "bytes": 10311,
+    "sha256": "4503a721eb97230013a3aae8acea8ca8c49f71bc8127dfbda1aeac3febe60841"
+  },
+  "photoExifSf4A01VLL.txt": {
+    "bytes": 4399,
+    "sha256": "7fce09e42086183ec5ed8b422420bea072670113a36a651181fd95e101779109"
+  },
+  "photoExifSp9onPictureTakenVLL.txt": {
+    "bytes": 11039,
+    "sha256": "b7b9a2f167b82ed68afa127b9b3844273e4b50b5aef87170b13f5f2447e30d50"
+  },
+  "targets.json": {
+    "bytes": 3038,
+    "sha256": "ecf1ad890c6b3a6ea754f8871a9422c4f6c019060031eae9dbbc6d084795e6c0"
+  },
+  "tokens.json": {
+    "bytes": 23020,
+    "sha256": "eb23b56ce46354e68e6c09f38d69e568e8c3a7c012bc02450e15454531cb002a"
+  }
+}

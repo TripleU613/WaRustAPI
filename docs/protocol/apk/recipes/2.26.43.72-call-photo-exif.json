@@ -1,0 +1,72 @@
+{
+  "apk_sha256": "887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e",
+  "include_exception_tables": true,
+  "include_register_flow": true,
+  "include_method_signatures": true,
+  "targets": {
+    "photoExifSp9onPictureTakenVLL": {
+      "class": "LX/Sp9;",
+      "method": "onPictureTaken",
+      "method_shorty": "VLL",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_orientation/photo_exif.rs"
+      ]
+    },
+    "photoExifPl6clinitV": {
+      "class": "LX/Pl6;",
+      "method": "<clinit>",
+      "method_shorty": "V",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_orientation/photo_exif.rs"
+      ]
+    },
+    "photoExifPl6initVL": {
+      "class": "LX/Pl6;",
+      "method": "<init>",
+      "method_shorty": "VL",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_orientation/photo_exif.rs"
+      ]
+    },
+    "photoExifPl6A00VLI": {
+      "class": "LX/Pl6;",
+      "method": "A00",
+      "method_shorty": "VLI",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_orientation/photo_exif.rs"
+      ]
+    },
+    "photoExifPl6A01VLLIII": {
+      "class": "LX/Pl6;",
+      "method": "A01",
+      "method_shorty": "VLLIII",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_orientation/photo_exif.rs"
+      ]
+    },
+    "photoExifPl6A02DL": {
+      "class": "LX/Pl6;",
+      "method": "A02",
+      "method_shorty": "DL",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_orientation/photo_exif.rs"
+      ]
+    },
+    "photoExifPl6A03IL": {
+      "class": "LX/Pl6;",
+      "method": "A03",
+      "method_shorty": "IL",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_orientation/photo_exif.rs"
+      ]
+    },
+    "photoExifSf4A01VLL": {
+      "class": "LX/Sf4;",
+      "method": "A01",
+      "method_shorty": "VLL",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_orientation/photo_exif.rs"
+      ]
+    }
+  }
+}
