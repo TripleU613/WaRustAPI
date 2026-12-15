@@ -1,5 +1,7 @@
 **Animated WAS timing (2026-12-14, offline).** [Scalar keyframes](docs/protocol/sticker-packs.md#animated-time-remapping) support holds, linear segments, cubic easing and incoming control correction on backwards paths. Expressions and unsupported curves retain the host fallback.
 
+**Native capture callbacks (offline).** [Capture routing](docs/protocol/call-log.md#native-capture-callbacks) separates direct JPEG delivery from bitmap processing. Preview visibility remains unverified.
+
 **Captured JPEGs (offline).** [Capture processing](docs/protocol/call-log.md#captured-jpeg-processing) supports EXIF rotation, target cropping and mirroring. Sampled decode is approximate.
 
 **Preview crop (offline).** [Center crop](docs/protocol/call-log.md#preview-center-crop) supports optional target dimensions before rotation. Live target selection remains unknown.

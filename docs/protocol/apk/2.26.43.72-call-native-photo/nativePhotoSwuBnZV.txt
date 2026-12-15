@@ -1,0 +1,22 @@
+# APK-derived structural disassembly: LX/Swu;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method BnZ(V) flags=0x1 registers=3
+  # full signature: LX/Swu;->BnZ()V
+  0000..0004 op=54 iget-object v0, v2, LX/Swu;->A01:LX/RXK;
+  0004..0008 op=54 iget-object v1, v0, LX/RXK;->A03:LX/Tga;
+  0008..000c op=38 if-eqz v1, +0xa
+  000c..0010 op=55 iget-boolean v0, v2, LX/Swu;->A03:Z
+  0010..0014 op=38 if-eqz v0, +0x6
+  0014..0016 op=12 const/4 v0, #0x0
+  0016..001c op=72 invoke-interface {v1, v0}, LX/Tga;->CiU(Z)V
+  001c..0020 op=54 iget-object v1, v2, LX/Swu;->A00:LX/TYE;
+  0020..0024 op=20 instance-of v0, v1, LX/Tc3;
+  0024..0028 op=38 if-eqz v0, +0x7
+  0028..002c op=1f check-cast v1, LX/Tc3;
+  002c..0032 op=71 invoke-static {v1}, LX/Spd;->A04(LX/Tc3;)V
+  0032..0034 op=0e return-void
+  # exception table: 0 try range(s)
+.end method

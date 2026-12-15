@@ -1,0 +1,24 @@
+# APK-derived structural disassembly: LX/Swu;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method CLs(VL) flags=0x1 registers=10
+  # full signature: LX/Swu;->CLs(LX/Sf5;)V
+  0000..0002 op=12 const/4 v0, #0x0
+  0002..0008 op=71 invoke-static {v9, v0}, LX/00l;->A09(Ljava/lang/Object;I)V
+  0008..000c op=54 iget-object v0, v8, LX/Swu;->A01:LX/RXK;
+  000c..0010 op=54 iget-object v2, v0, LX/RXK;->A04:LX/Tgf;
+  0010..0014 op=38 if-eqz v2, +0x14
+  0014..0018 op=1a const-string v4, "PhotoCaptureControllerImpl"
+  0018..001e op=6e invoke-virtual {v0}, Ljava/lang/Object;->hashCode()I
+  001e..0020 op=0a move-result v1
+  0020..0022 op=12 const/4 v5, #0x0
+  0022..0026 op=1a const-string v0, "logTakePhotoFinished QPL CAPTURE_PHOTO"
+  0026..002c op=71 invoke-static {v4, v0}, LX/070;->A0F(Ljava/lang/String;Ljava/lang/String;)V
+  002c..002e op=81 int-to-long v6, v1
+  002e..0032 op=1a const-string v3, "photo_capture_finished"
+  0032..0038 op=78 invoke-interface/range {v2..v7}, LX/Tgf;->Bc1(Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;J)V
+  0038..003a op=0e return-void
+  # exception table: 0 try range(s)
+.end method

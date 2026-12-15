@@ -1,0 +1,227 @@
+{
+  "nativePhotoRjjCiUVZ": {
+    "class": "LX/Rjj;",
+    "file": "nativePhotoRjjCiUVZ.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "CiU",
+    "method_shorty": "VZ",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/photo_controller.rs",
+      "crates/whatsapp-api/src/model/call_orientation/photo_delivery.rs",
+      "crates/whatsapp-api/src/model/call_orientation/native_photo.rs"
+    ]
+  },
+  "nativePhotoRjkCiUVZ": {
+    "class": "LX/Rjk;",
+    "file": "nativePhotoRjkCiUVZ.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "CiU",
+    "method_shorty": "VZ",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/photo_controller.rs",
+      "crates/whatsapp-api/src/model/call_orientation/photo_delivery.rs",
+      "crates/whatsapp-api/src/model/call_orientation/native_photo.rs"
+    ]
+  },
+  "nativePhotoRjlCiUVZ": {
+    "class": "LX/Rjl;",
+    "file": "nativePhotoRjlCiUVZ.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "CiU",
+    "method_shorty": "VZ",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/photo_controller.rs",
+      "crates/whatsapp-api/src/model/call_orientation/photo_delivery.rs",
+      "crates/whatsapp-api/src/model/call_orientation/native_photo.rs"
+    ]
+  },
+  "nativePhotoRjmCiUVZ": {
+    "class": "LX/Rjm;",
+    "file": "nativePhotoRjmCiUVZ.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "CiU",
+    "method_shorty": "VZ",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/photo_controller.rs",
+      "crates/whatsapp-api/src/model/call_orientation/photo_delivery.rs",
+      "crates/whatsapp-api/src/model/call_orientation/native_photo.rs"
+    ]
+  },
+  "nativePhotoSpdA02VLLL": {
+    "class": "LX/Spd;",
+    "file": "nativePhotoSpdA02VLLL.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A02",
+    "method_shorty": "VLLL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/photo_controller.rs",
+      "crates/whatsapp-api/src/model/call_orientation/photo_delivery.rs",
+      "crates/whatsapp-api/src/model/call_orientation/native_photo.rs"
+    ]
+  },
+  "nativePhotoSpdA04VL": {
+    "class": "LX/Spd;",
+    "file": "nativePhotoSpdA04VL.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A04",
+    "method_shorty": "VL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/photo_controller.rs",
+      "crates/whatsapp-api/src/model/call_orientation/photo_delivery.rs",
+      "crates/whatsapp-api/src/model/call_orientation/native_photo.rs"
+    ]
+  },
+  "nativePhotoSpdhandleMessageZL": {
+    "class": "LX/Spd;",
+    "file": "nativePhotoSpdhandleMessageZL.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "handleMessage",
+    "method_shorty": "ZL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/photo_controller.rs",
+      "crates/whatsapp-api/src/model/call_orientation/photo_delivery.rs",
+      "crates/whatsapp-api/src/model/call_orientation/native_photo.rs"
+    ]
+  },
+  "nativePhotoSwuBnZV": {
+    "class": "LX/Swu;",
+    "file": "nativePhotoSwuBnZV.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "BnZ",
+    "method_shorty": "V",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/photo_controller.rs",
+      "crates/whatsapp-api/src/model/call_orientation/photo_delivery.rs",
+      "crates/whatsapp-api/src/model/call_orientation/native_photo.rs"
+    ]
+  },
+  "nativePhotoSwuBvTVL": {
+    "class": "LX/Swu;",
+    "file": "nativePhotoSwuBvTVL.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "BvT",
+    "method_shorty": "VL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/photo_controller.rs",
+      "crates/whatsapp-api/src/model/call_orientation/photo_delivery.rs",
+      "crates/whatsapp-api/src/model/call_orientation/native_photo.rs"
+    ]
+  },
+  "nativePhotoSwuC86VL": {
+    "class": "LX/Swu;",
+    "file": "nativePhotoSwuC86VL.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "C86",
+    "method_shorty": "VL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/photo_controller.rs",
+      "crates/whatsapp-api/src/model/call_orientation/photo_delivery.rs",
+      "crates/whatsapp-api/src/model/call_orientation/native_photo.rs"
+    ]
+  },
+  "nativePhotoSwuCAhVF": {
+    "class": "LX/Swu;",
+    "file": "nativePhotoSwuCAhVF.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "CAh",
+    "method_shorty": "VF",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/photo_controller.rs",
+      "crates/whatsapp-api/src/model/call_orientation/photo_delivery.rs",
+      "crates/whatsapp-api/src/model/call_orientation/native_photo.rs"
+    ]
+  },
+  "nativePhotoSwuCLsVL": {
+    "class": "LX/Swu;",
+    "file": "nativePhotoSwuCLsVL.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "CLs",
+    "method_shorty": "VL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/photo_controller.rs",
+      "crates/whatsapp-api/src/model/call_orientation/photo_delivery.rs",
+      "crates/whatsapp-api/src/model/call_orientation/native_photo.rs"
+    ]
+  },
+  "nativePhotoSwuinitVLLLZZZZ": {
+    "class": "LX/Swu;",
+    "file": "nativePhotoSwuinitVLLLZZZZ.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "<init>",
+    "method_shorty": "VLLLZZZZ",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/photo_controller.rs",
+      "crates/whatsapp-api/src/model/call_orientation/photo_delivery.rs",
+      "crates/whatsapp-api/src/model/call_orientation/native_photo.rs"
+    ]
+  },
+  "nativePhotoTAhinitVLLLLIZZZZ": {
+    "class": "LX/TAh;",
+    "file": "nativePhotoTAhinitVLLLLIZZZZ.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "<init>",
+    "method_shorty": "VLLLLIZZZZ",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/photo_controller.rs",
+      "crates/whatsapp-api/src/model/call_orientation/photo_delivery.rs",
+      "crates/whatsapp-api/src/model/call_orientation/native_photo.rs"
+    ]
+  },
+  "nativePhotoTAhrunV": {
+    "class": "LX/TAh;",
+    "file": "nativePhotoTAhrunV.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "run",
+    "method_shorty": "V",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/photo_controller.rs",
+      "crates/whatsapp-api/src/model/call_orientation/photo_delivery.rs",
+      "crates/whatsapp-api/src/model/call_orientation/native_photo.rs"
+    ]
+  }
+}

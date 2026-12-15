@@ -5,6 +5,9 @@ use std::collections::VecDeque;
 /// Main-thread LiteCameraView delivery.
 #[path = "photo_delivery.rs"]
 pub mod delivery;
+/// Native capture callbacks.
+#[path = "native_photo.rs"]
+pub mod native;
 
 /// Observations at SuL callback time.
 #[derive(Debug, Clone, Copy, Deserialize, PartialEq, Eq, Serialize)]
@@ -35,6 +38,8 @@ pub enum Output {
 #[derive(Debug, Clone, Copy, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum Input {
+    /// Drive Swu capture callbacks after Configure.
+    Native(native::Action),
     /// Select SuK and drive its callback queues.
     Delivery(delivery::Action),
     /// Select observations for subsequent callbacks.
@@ -59,6 +64,7 @@ pub enum Input {
 #[derive(Debug, PartialEq, Eq, Serialize)]
 #[serde(rename_all = "snake_case")]
 pub(super) enum Event {
+    PreviewFlag(bool),
     Delivery(delivery::Event),
     Post(bool),
     Finished,
@@ -82,6 +88,8 @@ struct Task {
 
 #[derive(Default, Debug, PartialEq, Eq, Serialize)]
 pub(super) struct Controller {
+    #[serde(skip_serializing_if = "native::State::unused")]
+    native: native::State,
     #[serde(skip_serializing_if = "Option::is_none")]
     delivery: Option<delivery::State>,
     config: Option<Config>,
@@ -128,6 +136,16 @@ impl Controller {
     pub(super) fn apply(&mut self, input: Input, calls: &mut Vec<Call>) {
         let mut emit = |e| calls.push(Call::Photo(e));
         match input {
+            Input::Native(action) => {
+                if let Some(config) = self.config {
+                    self.native.apply(
+                        action,
+                        config,
+                        self.delivery.get_or_insert_default(),
+                        &mut emit,
+                    );
+                }
+            }
             Input::Delivery(action) => self
                 .delivery
                 .get_or_insert_default()

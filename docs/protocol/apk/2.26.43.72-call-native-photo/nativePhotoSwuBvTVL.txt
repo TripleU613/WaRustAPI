@@ -1,0 +1,37 @@
+# APK-derived structural disassembly: LX/Swu;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method BvT(VL) flags=0x1 registers=7
+  # full signature: LX/Swu;->BvT(Ljava/lang/Exception;)V
+  0000..0002 op=12 const/4 v0, #0x0
+  0002..0008 op=71 invoke-static {v6, v0}, LX/00l;->A09(Ljava/lang/Object;I)V
+  0008..000c op=54 iget-object v4, v5, LX/Swu;->A01:LX/RXK;
+  000c..0012 op=71 invoke-static {v4}, LX/RXK;->A00(LX/RXK;)V
+  0012..0016 op=54 iget-object v0, v5, LX/Swu;->A00:LX/TYE;
+  0016..001c op=71 invoke-static {v0, v6}, LX/Spd;->A03(LX/TYE;Ljava/lang/Exception;)V
+  001c..0020 op=54 iget-object v1, v4, LX/RXK;->A03:LX/Tga;
+  0020..0024 op=38 if-eqz v1, +0xe
+  0024..0028 op=55 iget-boolean v0, v5, LX/Swu;->A03:Z
+  0028..002c op=38 if-eqz v0, +0xa
+  002c..0030 op=55 iget-boolean v0, v5, LX/Swu;->A05:Z
+  0030..0034 op=38 if-eqz v0, +0x6
+  0034..0036 op=12 const/4 v0, #0x1
+  0036..003c op=72 invoke-interface {v1, v0}, LX/Tga;->CiU(Z)V
+  003c..0040 op=54 iget-object v3, v4, LX/RXK;->A04:LX/Tgf;
+  0040..0044 op=38 if-eqz v3, +0x19
+  0044..0048 op=1a const-string v2, "PhotoCaptureControllerImpl"
+  0048..004e op=6e invoke-virtual {v4}, Ljava/lang/Object;->hashCode()I
+  004e..0050 op=0a move-result v1
+  0050..0054 op=20 instance-of v0, v6, LX/S4N;
+  0054..0058 op=39 if-nez v0, +0x8
+  0058..005c op=22 new-instance v0, LX/Rjr;
+  005c..0062 op=70 invoke-direct {v0, v6}, LX/Rjr;-><init>(Ljava/lang/Throwable;)V
+  0062..0064 op=07 move-object v6, v0
+  0064..0068 op=1f check-cast v6, LX/S4N;
+  0068..006c op=1a const-string v0, "medium"
+  006c..0072 op=71 invoke-static {v6, v3, v2, v0, v1}, LX/SZP;->A00(LX/S4N;LX/Tgf;Ljava/lang/String;Ljava/lang/String;I)V
+  0072..0074 op=0e return-void
+  # exception table: 0 try range(s)
+.end method

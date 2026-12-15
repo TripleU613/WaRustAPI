@@ -30,6 +30,8 @@ pub enum Action {
 #[derive(Debug, PartialEq, Eq, Serialize)]
 #[serde(rename_all = "snake_case")]
 enum Message {
+    Start,
+    Original(u32),
     Ready(Option<usize>),
     Failure,
     Bytes(Option<usize>, u32),
@@ -38,6 +40,8 @@ enum Message {
 #[derive(Debug, PartialEq, Eq, Serialize)]
 #[serde(rename_all = "snake_case")]
 pub(in super::super) enum Event {
+    Start,
+    Original(u32),
     Send(u8),
     Schedule(Option<usize>),
     Jpeg(Option<usize>, u8),
@@ -56,6 +60,20 @@ pub(super) struct State {
 }
 
 impl State {
+    pub(super) fn direct(&mut self, bytes: Option<u32>, main: bool, emit: &mut impl FnMut(Photo)) {
+        if main {
+            emit(Photo::Delivery(bytes.map_or(Event::Start, Event::Original)));
+        } else {
+            // Spd.A02 sends message 6 for JPEG, A04 sends 7 for BnZ.
+            emit(Photo::Delivery(Event::Send(if bytes.is_some() {
+                6
+            } else {
+                7
+            })));
+            self.main
+                .push_back(bytes.map_or(Message::Start, Message::Original));
+        }
+    }
     pub(super) fn success(&mut self, id: Option<usize>, emit: &mut impl FnMut(Photo)) {
         // Spd.A01 schedules handleMessage case 5 from TAV's background thread.
         emit(Photo::Delivery(Event::Send(5)));
@@ -76,6 +94,8 @@ impl State {
         match action {
             Action::Select => {}
             Action::Main(background, result) => match self.main.pop_front() {
+                Some(Message::Start) => record(Event::Start),
+                Some(Message::Original(n)) => record(Event::Original(n)),
                 Some(Message::Ready(id)) if background => {
                     self.worker.push_back(id);
                     record(Event::Schedule(id));

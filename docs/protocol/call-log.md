@@ -3774,3 +3774,27 @@ The local path limits encoded input to 32 MiB and source pixels to
 triangle resize to rounded-up dimensions. It uses the existing JPEG
 output path. **Unknown** Android decoder rounding, malformed EXIF behavior,
 runtime flag selection and byte equivalence.
+
+### Native capture callbacks
+
+**Confirmed** in [Android 2.26.43.72](apk/2.26.43.72-call-native-photo/).
+Swu.BnZ calls CiU(false) when RXK.A03 exists and Swu.A03 is set.
+Only Tc3 receives the Spd.A04 start callback. Swu.C86 clears RXK and
+passes the original JPEG with ShN metadata through Spd.A02 for Tc3.
+Off main, start and JPEG use messages 7 and 6. Other callbacks run TAh
+case zero immediately off main or post it to Lite-Controller-Thread
+from main. TAh clears on either decode outcome before routing through
+Spd.A01 or A03. Swu.BvT clears and forwards the error. All three
+completion paths require Swu.A05 as well as the initial gates for
+CiU(true). Rjj ignores this call. Rjk, Rjl and Rjm update MSu.A0D
+when their wrapper exists. CLs logs separately.
+
+**Inferred** after photo configure, send photo inputs
+`{"native":{"start":{"direct":true,"toggle":true,"restore":true}}}`
+and `{"native":{"taken":[512,true]}}`. Toggle combines the delegate
+and A03 gates. Taken reports byte length and observed bitmap success.
+Direct ignores bitmap success. Use native run for accepted TAh work and
+delivery main for queued callbacks. The model pairs one start with one
+terminal event. Successful processed captures use the SuK delivery route.
+**Unknown** runtime delegate selection, actual metadata values, callback
+timing and whether the preview is visible after the flag write.
