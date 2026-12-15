@@ -1,0 +1,30 @@
+# APK-derived structural disassembly: LX/Spd;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A02(VLLL) flags=0x9 registers=7
+  # full signature: LX/Spd;->A02(LX/TYE;LX/9rB;[B)V
+  0000..0002 op=12 const/4 v3, #0x0
+  0002..0008 op=71 invoke-static {}, LX/Spd;->A0A()Z
+  0008..000a op=0a move-result v0
+  000a..000e op=38 if-eqz v0, +0x13
+  000e..0012 op=20 instance-of v0, v4, LX/Tc3;
+  0012..0016 op=38 if-eqz v0, +0x8
+  0016..001a op=1f check-cast v4, LX/Tc3;
+  001a..0020 op=72 invoke-interface {v4, v5, v6}, LX/Tc3;->C87(LX/9rB;[B)V
+  0020..0022 op=0e return-void
+  0022..0026 op=1a const-string v0, "Callback instance must be either PhotoJpegCallback or PhotoJpegInfoCallback"
+  0026..002c op=71 invoke-static {v0}, LX/3q0;->A0t(Ljava/lang/String;)Ljava/lang/RuntimeException;
+  002c..002e op=0c move-result-object v0
+  002e..0030 op=27 throw v0
+  0030..0036 op=71 invoke-static {}, LX/Spd;->A00()Landroid/os/Handler;
+  0036..0038 op=0c move-result-object v2
+  0038..003a op=12 const/4 v0, #0x4
+  003a..003e op=23 new-array v1, v0, [Ljava/lang/Object;
+  003e..0044 op=71 invoke-static {v4, v6, v5, v3, v1}, LX/2LA;->A18(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;[Ljava/lang/Object;)V
+  0044..0046 op=12 const/4 v0, #0x6
+  0046..004c op=71 invoke-static {v2, v1, v0}, LX/NhB;->A14(Landroid/os/Handler;Ljava/lang/Object;I)V
+  004c..004e op=0e return-void
+  # exception table: 0 try range(s)
+.end method

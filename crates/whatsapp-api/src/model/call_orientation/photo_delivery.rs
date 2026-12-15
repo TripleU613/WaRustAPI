@@ -1,5 +1,5 @@
 //! Android 2.26.43.72 Spd, SuK and LiteCameraView.A04.
-use super::Event as Photo;
+use super::{Event as Photo, native::info::Info};
 use serde::{Deserialize, Serialize};
 use std::collections::VecDeque;
 
@@ -32,6 +32,7 @@ pub enum Action {
 enum Message {
     Start,
     Original(u32),
+    OriginalInfo(u32, Info),
     Ready(Option<usize>),
     Failure,
     Bytes(Option<usize>, u32),
@@ -42,6 +43,7 @@ enum Message {
 pub(in super::super) enum Event {
     Start,
     Original(u32),
+    OriginalInfo(u32, Info),
     Send(u8),
     Schedule(Option<usize>),
     Jpeg(Option<usize>, u8),
@@ -60,6 +62,21 @@ pub(super) struct State {
 }
 
 impl State {
+    pub(super) fn original(
+        &mut self,
+        n: u32,
+        info: Info,
+        main: bool,
+        emit: &mut impl FnMut(Photo),
+    ) {
+        if main {
+            emit(Photo::Delivery(Event::OriginalInfo(n, info)));
+        } else {
+            // Spd.handleMessage case 6 carries both the byte array and 9rB.
+            emit(Photo::Delivery(Event::Send(6)));
+            self.main.push_back(Message::OriginalInfo(n, info));
+        }
+    }
     pub(super) fn direct(&mut self, bytes: Option<u32>, main: bool, emit: &mut impl FnMut(Photo)) {
         if main {
             emit(Photo::Delivery(bytes.map_or(Event::Start, Event::Original)));
@@ -94,6 +111,7 @@ impl State {
         match action {
             Action::Select => {}
             Action::Main(background, result) => match self.main.pop_front() {
+                Some(Message::OriginalInfo(n, info)) => record(Event::OriginalInfo(n, info)),
                 Some(Message::Start) => record(Event::Start),
                 Some(Message::Original(n)) => record(Event::Original(n)),
                 Some(Message::Ready(id)) if background => {

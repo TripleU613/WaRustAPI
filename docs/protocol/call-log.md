@@ -3798,3 +3798,25 @@ delivery main for queued callbacks. The model pairs one start with one
 terminal event. Successful processed captures use the SuK delivery route.
 **Unknown** runtime delegate selection, actual metadata values, callback
 timing and whether the preview is visible after the flag write.
+
+### Native photo metadata
+
+**Confirmed** in [Android 2.26.43.72](apk/2.26.43.72-call-photo-info/).
+ShN.A00 reads Sf5.A00 keys A0R, A0S, A0Q and A0P. The first two
+are rectangles. The facing conversion accepts only 0 and 1.
+Sf5.A01 and RND.A0f supply nullable boxed values. The 9rB constructor
+assigns A00 through A09 from A0V, A0T, A0U, A0W, A0i, A0a, A0P, A0Q,
+A0R and A0S respectively. ShN also reads A0c and A0Y without using
+their results in that constructor.
+
+Swu.C86 clears RXK before conversion for direct delivery. Spd.A02 and
+handleMessage case 6 carry the metadata with the JPEG. TAh.run converts
+only after successful processing, before clearing RXK. Spd.A01's SuK
+branch does not pass metadata to LiteCameraView.A04.
+
+**Inferred** replace native taken with
+`{"with_info":[512,true,{"a0r":[0,0,640,480],"a0s":[0,0,320,240],"a0q":90,"a0p":1}]}`.
+The model preserves float bits and reports invalid facing at the throw
+boundary. Missing required fields fail input validation. Legacy taken
+leaves conversion unobserved. **Unknown** units of unresolved keys,
+runtime values and exception recovery outside these methods.

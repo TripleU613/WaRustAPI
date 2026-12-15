@@ -65,6 +65,8 @@ pub enum Input {
 #[serde(rename_all = "snake_case")]
 pub(super) enum Event {
     PreviewFlag(bool),
+    BitmapInfo(native::info::Info),
+    InvalidFacing(i32),
     Delivery(delivery::Event),
     Post(bool),
     Finished,

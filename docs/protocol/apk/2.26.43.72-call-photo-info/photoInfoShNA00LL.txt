@@ -1,0 +1,69 @@
+# APK-derived structural disassembly: LX/ShN;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A00(LL) flags=0x19 registers=13
+  # full signature: LX/ShN;->A00(LX/Sf5;)LX/9rB;
+  0000..0004 op=39 if-nez v12, +0x4
+  0004..0006 op=12 const/4 v0, #0x0
+  0006..0008 op=11 return-object v0
+  0008..000c op=62 sget-object v0, LX/Sf5;->A0R:LX/SHq;
+  000c..0012 op=6e invoke-virtual {v12, v0}, LX/Sf5;->A00(LX/SHq;)Ljava/lang/Object;
+  0012..0014 op=0c move-result-object v2
+  0014..001a op=71 invoke-static {v2}, LX/00l;->A05(Ljava/lang/Object;)V
+  001a..001e op=1f check-cast v2, Landroid/graphics/Rect;
+  001e..0022 op=62 sget-object v0, LX/Sf5;->A0S:LX/SHq;
+  0022..0028 op=6e invoke-virtual {v12, v0}, LX/Sf5;->A00(LX/SHq;)Ljava/lang/Object;
+  0028..002a op=0c move-result-object v3
+  002a..0030 op=71 invoke-static {v3}, LX/00l;->A05(Ljava/lang/Object;)V
+  0030..0034 op=1f check-cast v3, Landroid/graphics/Rect;
+  0034..0038 op=62 sget-object v0, LX/Sf5;->A0Q:LX/SHq;
+  0038..003e op=6e invoke-virtual {v12, v0}, LX/Sf5;->A00(LX/SHq;)Ljava/lang/Object;
+  003e..0040 op=0c move-result-object v0
+  0040..0046 op=71 invoke-static {v0}, LX/00l;->A05(Ljava/lang/Object;)V
+  0046..004c op=71 invoke-static {v0}, LX/000;->A00(Ljava/lang/Object;)I
+  004c..004e op=0a move-result v10
+  004e..0052 op=62 sget-object v0, LX/Sf5;->A0P:LX/SHq;
+  0052..0058 op=6e invoke-virtual {v12, v0}, LX/Sf5;->A00(LX/SHq;)Ljava/lang/Object;
+  0058..005a op=0c move-result-object v0
+  005a..0060 op=71 invoke-static {v0}, LX/00l;->A05(Ljava/lang/Object;)V
+  0060..0066 op=71 invoke-static {v0}, LX/000;->A00(Ljava/lang/Object;)I
+  0066..0068 op=0a move-result v1
+  0068..006a op=12 const/4 v11, #0x0
+  006a..006e op=38 if-eqz v1, +0xc
+  006e..0070 op=12 const/4 v11, #0x1
+  0070..0074 op=32 if-eq v11, v1, +0x9
+  0074..0078 op=1a const-string v0, "Could not convert camera facing from optic: "
+  0078..007e op=71 invoke-static {v0, v1}, LX/RNF;->A0Q(Ljava/lang/String;I)Ljava/lang/RuntimeException;
+  007e..0080 op=0c move-result-object v0
+  0080..0082 op=27 throw v0
+  0082..0086 op=62 sget-object v0, LX/Sf5;->A0a:LX/SHr;
+  0086..008c op=6e invoke-virtual {v12, v0}, LX/Sf5;->A01(LX/SHr;)Ljava/lang/Object;
+  008c..008e op=0c move-result-object v9
+  008e..0092 op=1f check-cast v9, Ljava/lang/Long;
+  0092..0096 op=62 sget-object v0, LX/Sf5;->A0i:LX/SHr;
+  0096..009c op=71 invoke-static {v0, v12}, LX/RND;->A0f(LX/SHr;LX/Sf5;)Ljava/lang/Integer;
+  009c..009e op=0c move-result-object v5
+  009e..00a2 op=62 sget-object v0, LX/Sf5;->A0V:LX/SHr;
+  00a2..00a8 op=6e invoke-virtual {v12, v0}, LX/Sf5;->A01(LX/SHr;)Ljava/lang/Object;
+  00a8..00aa op=0c move-result-object v4
+  00aa..00ae op=1f check-cast v4, Ljava/lang/Float;
+  00ae..00b2 op=62 sget-object v0, LX/Sf5;->A0c:LX/SHr;
+  00b2..00b8 op=6e invoke-virtual {v12, v0}, LX/Sf5;->A01(LX/SHr;)Ljava/lang/Object;
+  00b8..00bc op=62 sget-object v0, LX/Sf5;->A0W:LX/SHr;
+  00bc..00c2 op=71 invoke-static {v0, v12}, LX/RND;->A0f(LX/SHr;LX/Sf5;)Ljava/lang/Integer;
+  00c2..00c4 op=0c move-result-object v6
+  00c4..00c8 op=62 sget-object v0, LX/Sf5;->A0T:LX/SHr;
+  00c8..00ce op=71 invoke-static {v0, v12}, LX/RND;->A0f(LX/SHr;LX/Sf5;)Ljava/lang/Integer;
+  00ce..00d0 op=0c move-result-object v7
+  00d0..00d4 op=62 sget-object v0, LX/Sf5;->A0U:LX/SHr;
+  00d4..00da op=71 invoke-static {v0, v12}, LX/RND;->A0f(LX/SHr;LX/Sf5;)Ljava/lang/Integer;
+  00da..00dc op=0c move-result-object v8
+  00dc..00e0 op=22 new-instance v1, LX/9rB;
+  00e0..00e6 op=76 invoke-direct/range {v1..v11}, LX/9rB;-><init>(Landroid/graphics/Rect;Landroid/graphics/Rect;Ljava/lang/Float;Ljava/lang/Integer;Ljava/lang/Integer;Ljava/lang/Integer;Ljava/lang/Integer;Ljava/lang/Long;II)V
+  00e6..00ea op=62 sget-object v0, LX/Sf5;->A0Y:LX/SHr;
+  00ea..00f0 op=6e invoke-virtual {v12, v0}, LX/Sf5;->A01(LX/SHr;)Ljava/lang/Object;
+  00f0..00f2 op=11 return-object v1
+  # exception table: 0 try range(s)
+.end method

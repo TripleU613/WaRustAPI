@@ -1,0 +1,70 @@
+# APK-derived structural disassembly: LX/Sf5;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A01(LL) flags=0x1 registers=4
+  # full signature: LX/Sf5;->A01(LX/SHr;)Ljava/lang/Object;
+  0000..0004 op=52 iget v1, v3, LX/SHr;->A00:I
+  0004..0008 op=38 if-eqz v1, +0x56
+  0008..000a op=12 const/4 v0, #0x1
+  000a..000e op=32 if-eq v1, v0, +0x50
+  000e..0010 op=12 const/4 v0, #0x2
+  0010..0014 op=32 if-eq v1, v0, +0x4a
+  0014..0016 op=12 const/4 v0, #0x3
+  0016..001a op=32 if-eq v1, v0, +0x44
+  001a..0020 op=2b packed-switch v1, payload@0xb8, cases=[7:@0x2e, 8:@0x34, 9:@0x3a, 10:@0x40, 11:@0x46, 12:@0x4c, 13:@0x52, 14:@0x56, 15:@0x5c, 16:@0x62, 17:@0x68, 18:@0x6e, 19:@0x74, 20:@0x7a, 21:@0x80, 22:@0x86, 23:@0x8c, 24:@0x92, 25:@0x98], default@0x20
+  0020..0024 op=1a const-string v0, "Invalid photo capture result key: "
+  0024..002a op=71 invoke-static {v0, v1}, LX/RNF;->A0Q(Ljava/lang/String;I)Ljava/lang/RuntimeException;
+  002a..002c op=0c move-result-object v0
+  002c..002e op=27 throw v0
+  002e..0032 op=54 iget-object v0, v2, LX/Sf5;->A0K:Ljava/lang/Long;
+  0032..0034 op=11 return-object v0
+  0034..0038 op=54 iget-object v0, v2, LX/Sf5;->A0G:Ljava/lang/Integer;
+  0038..003a op=11 return-object v0
+  003a..003e op=54 iget-object v0, v2, LX/Sf5;->A09:Ljava/lang/Float;
+  003e..0040 op=11 return-object v0
+  0040..0044 op=54 iget-object v0, v2, LX/Sf5;->A0D:Ljava/lang/Integer;
+  0044..0046 op=11 return-object v0
+  0046..004a op=54 iget-object v0, v2, LX/Sf5;->A0A:Ljava/lang/Float;
+  004a..004c op=11 return-object v0
+  004c..0050 op=54 iget-object v0, v2, LX/Sf5;->A0L:Ljava/lang/Long;
+  0050..0052 op=11 return-object v0
+  0052..0054 op=12 const/4 v0, #0x0
+  0054..0056 op=11 return-object v0
+  0056..005a op=54 iget-object v0, v2, LX/Sf5;->A07:LX/Sf5;
+  005a..005c op=11 return-object v0
+  005c..0060 op=54 iget-object v0, v2, LX/Sf5;->A0H:Ljava/lang/Integer;
+  0060..0062 op=11 return-object v0
+  0062..0066 op=54 iget-object v0, v2, LX/Sf5;->A0J:Ljava/lang/Integer;
+  0066..0068 op=11 return-object v0
+  0068..006c op=54 iget-object v0, v2, LX/Sf5;->A08:Ljava/lang/Boolean;
+  006c..006e op=11 return-object v0
+  006e..0072 op=54 iget-object v0, v2, LX/Sf5;->A0I:Ljava/lang/Integer;
+  0072..0074 op=11 return-object v0
+  0074..0078 op=54 iget-object v0, v2, LX/Sf5;->A0N:[B
+  0078..007a op=11 return-object v0
+  007a..007e op=54 iget-object v0, v2, LX/Sf5;->A0E:Ljava/lang/Integer;
+  007e..0080 op=11 return-object v0
+  0080..0084 op=54 iget-object v0, v2, LX/Sf5;->A02:Landroid/graphics/Bitmap;
+  0084..0086 op=11 return-object v0
+  0086..008a op=54 iget-object v0, v2, LX/Sf5;->A0O:[F
+  008a..008c op=11 return-object v0
+  008c..0090 op=54 iget-object v0, v2, LX/Sf5;->A0F:Ljava/lang/Integer;
+  0090..0092 op=11 return-object v0
+  0092..0096 op=54 iget-object v0, v2, LX/Sf5;->A0C:Ljava/lang/Integer;
+  0096..0098 op=11 return-object v0
+  0098..009c op=54 iget-object v0, v2, LX/Sf5;->A0B:Ljava/lang/Integer;
+  009c..009e op=11 return-object v0
+  009e..00a2 op=54 iget-object v0, v2, LX/Sf5;->A04:Landroid/graphics/Rect;
+  00a2..00a4 op=11 return-object v0
+  00a4..00a8 op=54 iget-object v0, v2, LX/Sf5;->A05:Landroid/graphics/Rect;
+  00a8..00aa op=11 return-object v0
+  00aa..00ae op=54 iget-object v0, v2, LX/Sf5;->A06:LX/SSn;
+  00ae..00b0 op=11 return-object v0
+  00b0..00b4 op=54 iget-object v0, v2, LX/Sf5;->A0M:[B
+  00b4..00b6 op=11 return-object v0
+  00b6..00b8 op=00 nop
+  00b8..010c op=00 packed-switch-payload size=19
+  # exception table: 0 try range(s)
+.end method

@@ -1,0 +1,22 @@
+# APK-derived structural disassembly: LX/9rB;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method <init>(VLLLLLLLLII) flags=0x10001 registers=11
+  # full signature: LX/9rB;-><init>(Landroid/graphics/Rect;Landroid/graphics/Rect;Ljava/lang/Float;Ljava/lang/Integer;Ljava/lang/Integer;Ljava/lang/Integer;Ljava/lang/Integer;Ljava/lang/Long;II)V
+  0000..0006 op=71 invoke-static {v1, v2}, LX/00l;->A0A(Ljava/lang/Object;Ljava/lang/Object;)V
+  0006..000c op=70 invoke-direct {v0}, Ljava/lang/Object;-><init>()V
+  000c..0010 op=5b iput-object v1, v0, LX/9rB;->A08:Landroid/graphics/Rect;
+  0010..0014 op=5b iput-object v2, v0, LX/9rB;->A09:Landroid/graphics/Rect;
+  0014..0018 op=59 iput v9, v0, LX/9rB;->A07:I
+  0018..001c op=59 iput v10, v0, LX/9rB;->A06:I
+  001c..0020 op=5b iput-object v8, v0, LX/9rB;->A05:Ljava/lang/Long;
+  0020..0024 op=5b iput-object v4, v0, LX/9rB;->A04:Ljava/lang/Integer;
+  0024..0028 op=5b iput-object v3, v0, LX/9rB;->A00:Ljava/lang/Float;
+  0028..002c op=5b iput-object v5, v0, LX/9rB;->A03:Ljava/lang/Integer;
+  002c..0030 op=5b iput-object v6, v0, LX/9rB;->A01:Ljava/lang/Integer;
+  0030..0034 op=5b iput-object v7, v0, LX/9rB;->A02:Ljava/lang/Integer;
+  0034..0036 op=0e return-void
+  # exception table: 0 try range(s)
+.end method
