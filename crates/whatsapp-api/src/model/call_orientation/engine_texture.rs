@@ -2,11 +2,16 @@
 use super::super::{egl_surface::Request, holder::Holders};
 use serde::{Deserialize, Serialize};
 use std::collections::VecDeque;
+/// Worker-side black-screen reset conditions.
+#[path = "engine_reset.rs"]
+pub mod reset;
 
 /// Observations at submission or at the GL worker.
 #[derive(Debug, Clone, Copy, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum Action {
+    /// T12.resetBlackScreen with a worker-time snapshot.
+    Reset(Submission, reset::Frame),
     /// Synchronous call with observed executor outcome.
     Create(Completion),
     /// Zero-based holder ordinal and submission result.
@@ -48,6 +53,7 @@ pub enum Completion {
 }
 
 enum Task {
+    Reset(reset::Frame),
     Release(usize),
     Acquire(i32),
 }
@@ -61,6 +67,8 @@ pub(super) struct Worker {
 /// Observable effects. A null returned handle also covers void operations.
 #[derive(Debug, PartialEq, Eq, Serialize)]
 pub struct Outcome {
+    #[serde(skip_serializing_if = "Option::is_none")]
+    reset_code: Option<i32>,
     wait_limit_ms: Option<u32>,
     returned: Option<usize>,
     cached: Option<usize>,
@@ -71,6 +79,7 @@ pub struct Outcome {
 impl Worker {
     fn run_one(&mut self, closed: bool, calls: &mut Vec<Request>) {
         match self.tasks.pop_front() {
+            Some(Task::Reset(frame)) if !closed => frame.draw(calls),
             // TC2.call case 32 invokes TCz directly, without TAx's second check.
             Some(Task::Acquire(id)) => {
                 self.cache.acquire(id, calls);
@@ -89,6 +98,8 @@ impl Worker {
         match action {
             Action::Drain(shutdown) => self.run_one(released || shutdown, &mut calls),
             _ if released => {}
+            Action::Reset(Submission::Accepted, frame) => self.tasks.push_back(Task::Reset(frame)),
+            Action::Reset(..) => {}
             Action::Release(h, Submission::Accepted) => {
                 if self.cache.name(h).is_some() {
                     self.tasks.push_back(Task::Release(h));
@@ -115,6 +126,8 @@ impl Worker {
             }
         }
         Outcome {
+            // T12.resetBlackScreen returns zero even when A07 skips submission.
+            reset_code: matches!(action, Action::Reset(..)).then_some(0),
             wait_limit_ms,
             returned,
             cached: self.cache.cached_handle(),

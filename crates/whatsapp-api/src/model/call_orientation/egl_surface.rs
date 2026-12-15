@@ -85,6 +85,14 @@ pub enum Operation {
 #[derive(Debug, PartialEq, Eq, Serialize)]
 #[serde(rename_all = "snake_case")]
 pub enum Request {
+    /// T11.A09 skipped the queued reset before drawing.
+    ResetNotReady,
+    /// T11.A08 rejected the current window.
+    ResetInvalidated,
+    /// MX4.A01 failed after clearing, before swap.
+    ResetEglReleased,
+    /// T11.A00 result discarded by A08.
+    ResetSwapResult(i32),
     /// T13 attempts to enqueue message 10.
     QueueManager(Option<u32>),
     /// RQQ posts TAx case 19.

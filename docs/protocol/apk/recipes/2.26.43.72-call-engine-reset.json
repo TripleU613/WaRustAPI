@@ -1,0 +1,158 @@
+{
+  "apk_sha256": "887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e",
+  "include_exception_tables": true,
+  "include_register_flow": true,
+  "include_method_signatures": true,
+  "targets": {
+    "resetEngineT12resetBlackScreen": {
+      "class": "LX/T12;",
+      "method": "resetBlackScreen",
+      "method_shorty": "I",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_orientation/engine_texture.rs",
+        "crates/whatsapp-api/src/model/call_orientation/engine_reset.rs",
+        "crates/whatsapp-api/src/model/call_orientation/egl_surface.rs"
+      ]
+    },
+    "resetEngineT11clinit": {
+      "class": "LX/T11;",
+      "method": "<clinit>",
+      "method_shorty": "V",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_orientation/engine_texture.rs",
+        "crates/whatsapp-api/src/model/call_orientation/engine_reset.rs",
+        "crates/whatsapp-api/src/model/call_orientation/egl_surface.rs"
+      ]
+    },
+    "resetEngineT11A00": {
+      "class": "LX/T11;",
+      "method": "A00",
+      "method_shorty": "IL",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_orientation/engine_texture.rs",
+        "crates/whatsapp-api/src/model/call_orientation/engine_reset.rs",
+        "crates/whatsapp-api/src/model/call_orientation/egl_surface.rs"
+      ]
+    },
+    "resetEngineT11A02": {
+      "class": "LX/T11;",
+      "method": "A02",
+      "method_shorty": "V",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_orientation/engine_texture.rs",
+        "crates/whatsapp-api/src/model/call_orientation/engine_reset.rs",
+        "crates/whatsapp-api/src/model/call_orientation/egl_surface.rs"
+      ]
+    },
+    "resetEngineT11A07": {
+      "class": "LX/T11;",
+      "method": "A07",
+      "method_shorty": "VLL",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_orientation/engine_texture.rs",
+        "crates/whatsapp-api/src/model/call_orientation/engine_reset.rs",
+        "crates/whatsapp-api/src/model/call_orientation/egl_surface.rs"
+      ]
+    },
+    "resetEngineT11A08": {
+      "class": "LX/T11;",
+      "method": "A08",
+      "method_shorty": "VLL",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_orientation/engine_texture.rs",
+        "crates/whatsapp-api/src/model/call_orientation/engine_reset.rs",
+        "crates/whatsapp-api/src/model/call_orientation/egl_surface.rs"
+      ]
+    },
+    "resetEngineT11A09": {
+      "class": "LX/T11;",
+      "method": "A09",
+      "method_shorty": "ZL",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_orientation/engine_texture.rs",
+        "crates/whatsapp-api/src/model/call_orientation/engine_reset.rs",
+        "crates/whatsapp-api/src/model/call_orientation/egl_surface.rs"
+      ]
+    },
+    "resetEngineT11A0A": {
+      "class": "LX/T11;",
+      "method": "A0A",
+      "method_shorty": "ZL",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_orientation/engine_texture.rs",
+        "crates/whatsapp-api/src/model/call_orientation/engine_reset.rs",
+        "crates/whatsapp-api/src/model/call_orientation/egl_surface.rs"
+      ]
+    },
+    "resetEngineT11A0B": {
+      "class": "LX/T11;",
+      "method": "A0B",
+      "method_shorty": "ZL",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_orientation/engine_texture.rs",
+        "crates/whatsapp-api/src/model/call_orientation/engine_reset.rs",
+        "crates/whatsapp-api/src/model/call_orientation/egl_surface.rs"
+      ]
+    },
+    "resetEngineTCzinvoke": {
+      "class": "LX/TCz;",
+      "method": "invoke",
+      "method_shorty": "L",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_orientation/engine_texture.rs",
+        "crates/whatsapp-api/src/model/call_orientation/engine_reset.rs",
+        "crates/whatsapp-api/src/model/call_orientation/egl_surface.rs"
+      ]
+    },
+    "resetEngineTAxrun": {
+      "class": "LX/TAx;",
+      "method": "run",
+      "method_shorty": "V",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_orientation/engine_texture.rs",
+        "crates/whatsapp-api/src/model/call_orientation/engine_reset.rs",
+        "crates/whatsapp-api/src/model/call_orientation/egl_surface.rs"
+      ]
+    },
+    "resetEngineSAGA00": {
+      "class": "LX/SAG;",
+      "method": "A00",
+      "method_shorty": "ZL",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_orientation/engine_texture.rs",
+        "crates/whatsapp-api/src/model/call_orientation/engine_reset.rs",
+        "crates/whatsapp-api/src/model/call_orientation/egl_surface.rs"
+      ]
+    },
+    "resetEngine00cA02": {
+      "class": "LX/00c;",
+      "method": "A02",
+      "method_shorty": "Z",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_orientation/engine_texture.rs",
+        "crates/whatsapp-api/src/model/call_orientation/engine_reset.rs",
+        "crates/whatsapp-api/src/model/call_orientation/egl_surface.rs"
+      ]
+    },
+    "resetEngineRNGA1E": {
+      "class": "LX/RNG;",
+      "method": "A1E",
+      "method_shorty": "VL",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_orientation/engine_texture.rs",
+        "crates/whatsapp-api/src/model/call_orientation/engine_reset.rs",
+        "crates/whatsapp-api/src/model/call_orientation/egl_surface.rs"
+      ]
+    },
+    "resetEngineMX4A01": {
+      "class": "LX/MX4;",
+      "method": "A01",
+      "method_shorty": "VL",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_orientation/engine_texture.rs",
+        "crates/whatsapp-api/src/model/call_orientation/engine_reset.rs",
+        "crates/whatsapp-api/src/model/call_orientation/egl_surface.rs"
+      ]
+    }
+  }
+}

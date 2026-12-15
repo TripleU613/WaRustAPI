@@ -1,5 +1,7 @@
 **Animated WAS timing (2026-12-14, offline).** [Scalar keyframes](docs/protocol/sticker-packs.md#animated-time-remapping) support holds, linear segments, cubic easing and incoming control correction on backwards paths. Expressions and unsupported curves retain the host fallback.
 
+**T12 black screen reset (offline).** [Worker checks](docs/protocol/call-log.md#t12-black-screen-reset) distinguish immediate success from a skipped draw or failed swap.
+
 **T12 surface textures (offline).** [Texture ownership](docs/protocol/call-log.md#t12-surface-textures) tracks delayed creation and stale releases. Driver results remain supplied.
 
 **T12 brightness (offline).** [Brightness readings](docs/protocol/call-log.md#t12-brightness) cover primary scalar and queued stats results. Native measurements remain external inputs.

@@ -3313,3 +3313,29 @@ cache and assumes normal completion of A04.
 
 **Unknown** actual driver names, timing, partial writes on exceptions and
 interleaving with frame-driven allocation and final engine cleanup.
+
+### T12 black screen reset
+
+**Confirmed** in [Android 2.26.43.72](apk/2.26.43.72-call-engine-reset/).
+T12.resetBlackScreen selects A05 and returns zero after T11.A07, including
+when A0A prevents posting or execute rejects the job. TAx.run case 20 checks
+A0A again before A04. TCz.invoke case 11 calls T11.A09, requiring MX4, a
+surface distinct from EGL_NO_SURFACE and A0I. T11.A08 then rejects A0K or
+an invalid A07. T11.A0B rejects null, queries Surface.isValid and accepts
+other non-null objects except released SurfaceTextures on SDK 26 or later
+(00c.A02 checks 0x1a and SAG.A00 inverts isReleased).
+
+T11's static initializer sets A0P to opaque black. RNG.A1E sets the clear
+color and clears mask 0x4000. T11.A00 calls MX4.A01 after clearing. A missing
+display, context or config throws before swap. Otherwise a failed swap
+returns -3 internally, which A08 discards.
+
+**Inferred** offline use in an apk-call-orientation T12 engine sequence
+`{"texture":{"reset":["accepted",{"initialized":true,"egl":{"surface":false},"invalidated":false,"window":{"texture":[26,false]}}]}}`
+then `{"texture":{"drain":false}}`. The submission reports reset_code 0.
+The worker records clear_window true, swap and reset_swap_result -3.
+Observations describe the worker after preparation. A released EGL object
+ends that draw with a diagnostic. The projection assumes stable state
+during the draw and does not simulate worker replacement after exceptions.
+
+**Unknown** physical display output and actual scheduling.
