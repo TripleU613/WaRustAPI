@@ -34,7 +34,8 @@ pub(super) struct Messages {
 }
 
 #[derive(Clone, Copy)]
-pub(super) enum Callback {
+pub(in crate::model::call_orientation) enum Callback {
+    Started,
     Size(i32, i32),
     Manager(Option<u32>),
 }
@@ -97,7 +98,9 @@ impl Handles {
             }
             Event::Handoff(input) => return self.handoff(input, calls),
             Event::Callback => match self.messages.callbacks.front().copied() {
-                Some(Callback::Manager(_)) => return ResultCode::MissingDelivery,
+                Some(Callback::Manager(_) | Callback::Started) => {
+                    return ResultCode::MissingDelivery;
+                }
                 Some(Callback::Size(w, h)) => {
                     self.messages.callbacks.pop_front();
                     calls.push(Request::WindowSizeCallback(w, h));
@@ -266,5 +269,73 @@ mod tests {
             state.window_message(dispatch, &mut calls),
             ResultCode::WindowNotReady
         );
+    }
+
+    #[test]
+    fn size_start_and_manager_share_one_fifo_even_during_safe_cleanup() {
+        use crate::model::call_orientation::{port_release::Shutdown, texture::Delivery};
+        for shutdown in [false, true] {
+            let mut state = Handles {
+                surface: true,
+                safe: true,
+                ..Default::default()
+            };
+            let mut calls = Vec::new();
+            state.messages.callbacks.push_back(Callback::Size(80, 90));
+            state.apply(Operation::Texture([1, 2], true), &mut calls);
+            let frame = Delivery {
+                ready: true,
+                id: 7,
+                turns: [0, 0],
+                swap: true,
+                posted: true,
+            };
+            let op = if shutdown {
+                Operation::PortRelease(Shutdown {
+                    connected: false,
+                    holder_posted: false,
+                    inline: false,
+                    cleanup_posted: true,
+                    detach: [true, true],
+                    pending: Some(frame),
+                })
+            } else {
+                Operation::DeliverTexture(frame)
+            };
+            state.apply(op, &mut calls);
+            state
+                .messages
+                .callbacks
+                .push_back(Callback::Manager(Some(3)));
+            calls.clear();
+            assert_eq!(
+                state.apply(Operation::TextureStarted, &mut calls),
+                ResultCode::MissingDelivery
+            );
+            assert!(!state.counters.started());
+            state.window_message(Event::Callback, &mut calls);
+            assert_eq!(
+                state.window_message(Event::Callback, &mut calls),
+                ResultCode::MissingDelivery
+            );
+            assert_eq!(
+                state.window_message(Event::Handoff(Default::default()), &mut calls),
+                ResultCode::MissingDelivery
+            );
+            state.apply(Operation::TextureStarted, &mut calls);
+            assert_eq!(
+                calls,
+                [Request::WindowSizeCallback(80, 90), Request::NotifyStarted]
+            );
+            assert_eq!(
+                state.apply(Operation::TextureStarted, &mut calls),
+                ResultCode::MissingDelivery
+            );
+            assert_eq!(
+                state.window_message(Event::Handoff(Default::default()), &mut calls),
+                ResultCode::Ok
+            );
+            assert!(state.messages.callbacks.is_empty());
+        }
     }
 }

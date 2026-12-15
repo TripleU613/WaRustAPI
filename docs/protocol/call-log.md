@@ -3189,3 +3189,11 @@ For removal use null instead of 7 and provide restore with the current window id
 **Inferred** setup_posted defaults to inline. Set it to true or false for accepted or refused cross-thread dispatch. preview_posted defaults to true. For an eligible preview, dispatch the background then run `{"window_message":{"preview_texture":42}}`. The supplied GL name matters only on allocation. A mismatched turn returns missing_delivery with the queue unchanged. The listener-only available event records the post attempt without projecting EGL work.
 
 **Unknown** driver-generated texture names and scheduling across threads.
+
+### Main callback order
+
+**Confirmed** in Android 2.26.43.72 [retained methods](apk/2.26.43.72-call-main-callbacks/). RQQ.<init> stores one handler in A00. RQQ.handleMessage reads that same field for TAx case 19 (00be), TA1 case 1 (020a) and TB2 case 9 (0236). They converge on Handler.post at 0246. Failed swaps skip the texture post. TB2.run (0dd6–0de4) calls T13.A04 on delivery. Its started check happens then, so even repeated successful frames can have separate queued callbacks.
+
+**Inferred** accepted posts from one render handler run in posting order. Use texture_started for TB2, window_message callback for TA1 and window_message handoff for TAx. A mismatched turn returns missing_delivery and preserves the head. A retained frame delivered before posted safe cleanup can append a start behind an earlier size callback. Render shutdown leaves these main-handler posts intact.
+
+**Unknown** device scheduling and interleaving with unrelated main-thread tasks.

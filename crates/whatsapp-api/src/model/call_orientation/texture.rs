@@ -1,7 +1,8 @@
 //! Android 2.26.43.72 T13.renderTexture, RQQ case 6, Seu.A02 and TB2 case 9.
+use super::egl_surface::window_messages::Callback;
 use super::egl_surface::{Request, ResultCode};
-use super::native_frame::Counters;
 use serde::{Deserialize, Serialize};
+use std::collections::VecDeque;
 
 /// Holder state at delivery, after any earlier pending message was replaced.
 #[derive(Debug, Clone, Copy, Deserialize)]
@@ -63,7 +64,6 @@ pub(super) struct Queue {
     pending: Option<[i32; 2]>,
     captured: Option<usize>,
     holders: super::holder::Holders,
-    notifications: usize,
 }
 
 impl Queue {
@@ -122,6 +122,7 @@ impl Queue {
         &mut self,
         mut input: Delivery,
         surface: bool,
+        callbacks: &mut VecDeque<Callback>,
         calls: &mut Vec<Request>,
     ) -> ResultCode {
         let Some(args) = self.pending.take() else {
@@ -151,16 +152,10 @@ impl Queue {
         }
         calls.push(Request::PostStarted);
         if input.posted {
-            self.notifications += 1;
+            // RQQ 0236..024c uses A00, shared with TA1(1) and TAx(19).
+            callbacks.push_back(Callback::Started);
         }
         ResultCode::Ok
-    }
-
-    pub(super) fn notify(&mut self, counters: &mut Counters, calls: &mut Vec<Request>) {
-        if self.notifications > 0 {
-            self.notifications -= 1;
-            counters.notify(calls);
-        }
     }
 }
 

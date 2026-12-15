@@ -1,0 +1,46 @@
+{
+  "inventory.json": {
+    "bytes": 2741,
+    "sha256": "362fcbfe5a062331bf8c4ee4c0eb6b616ee57b7a34d020c1a8b631aa9740a13a"
+  },
+  "mainRQQhandleMessage.txt": {
+    "bytes": 11530,
+    "sha256": "64ca5402be11d531e78b0fca6597ebb45726170e2fdeb2694339cde459a2b40e"
+  },
+  "mainRQQinit.txt": {
+    "bytes": 986,
+    "sha256": "ed3bee9a65965af42dbdfc368d02f05b8b818243a74b298f070667f371e32e17"
+  },
+  "mainT13A04.txt": {
+    "bytes": 1953,
+    "sha256": "a4ea88cdc9a76e30b8984c5bd279c79b03673fccc24591bb20be2a59e3b2f44e"
+  },
+  "mainT13release.txt": {
+    "bytes": 2982,
+    "sha256": "47a133dd072d06ddd1077b16d5a4f2af2bee5a449a1e5cd0b5b3ea97c443e3e0"
+  },
+  "mainTA1run.txt": {
+    "bytes": 14793,
+    "sha256": "05b35e8fcf5079f148b5ea6bc4b9625ec73993a2d2b8a17ea601028af385b3f5"
+  },
+  "mainTAxrun.txt": {
+    "bytes": 98190,
+    "sha256": "2945c1db1dea2b43518f2c794e2e66dfc84adb2f79c66485e066bf41e79e982e"
+  },
+  "mainTB2run.txt": {
+    "bytes": 58148,
+    "sha256": "b7dcceafac77110fdf7993157dfcb4fb0e3676bf3e98fac1fdbf3d5d64e47799"
+  },
+  "manifest.json": {
+    "bytes": 1000,
+    "sha256": "af9eafff8b7060c2d4513d4adb98ec0d35c98c8b86dcf2b4ab47a31ae8fd25ef"
+  },
+  "targets.json": {
+    "bytes": 4548,
+    "sha256": "a8c6c2780c5786c947346a4f344df02b3691aecbc5a9521cad4a9d25897a03c4"
+  },
+  "tokens.json": {
+    "bytes": 23020,
+    "sha256": "eb23b56ce46354e68e6c09f38d69e568e8c3a7c012bc02450e15454531cb002a"
+  }
+}

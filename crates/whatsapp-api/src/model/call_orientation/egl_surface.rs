@@ -333,7 +333,13 @@ impl Handles {
         self.port_released = true;
         input.connected = self.counters.registry.clear(input.connected);
         let mut result = ResultCode::Ok;
-        if input.prepare(self.safe, &mut self.textures, self.surface, calls) {
+        if input.prepare(
+            self.safe,
+            &mut self.textures,
+            self.surface,
+            &mut self.messages.callbacks,
+            calls,
+        ) {
             result = self.apply(Operation::Cleanup(input.detach[0], input.detach[1]), calls);
         }
         // T13.release 0082..0098 quits even when the callable post failed.
@@ -375,9 +381,22 @@ impl Handles {
             Operation::Texture(args, accepted) => return self.textures.submit(args, accepted),
             Operation::DeliverTexture(mut input) => {
                 input.ready = self.initialized.unwrap_or(input.ready);
-                return self.textures.deliver(input, self.surface, calls);
+                return self.textures.deliver(
+                    input,
+                    self.surface,
+                    &mut self.messages.callbacks,
+                    calls,
+                );
             }
-            Operation::TextureStarted => self.textures.notify(&mut self.counters, calls),
+            Operation::TextureStarted => match self.messages.callbacks.front() {
+                Some(window_messages::Callback::Started) => {
+                    // TB2.run 0dd6..0de4 invokes A04 only on the main turn.
+                    self.messages.callbacks.pop_front();
+                    self.counters.notify(calls);
+                }
+                Some(_) => return R::MissingDelivery,
+                None => {}
+            },
             Operation::Frame(mut frame) => {
                 frame.ready = self.initialized.unwrap_or(frame.ready);
                 frame.dispatch.port_released |= self.port_released;

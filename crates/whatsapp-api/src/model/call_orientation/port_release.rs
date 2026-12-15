@@ -29,6 +29,7 @@ impl Shutdown {
         safe: bool,
         queue: &mut Queue,
         surface: bool,
+        callbacks: &mut std::collections::VecDeque<super::egl_surface::window_messages::Callback>,
         calls: &mut Vec<Request>,
     ) -> bool {
         calls.push(Request::ClearListeners);
@@ -51,7 +52,7 @@ impl Shutdown {
         }
         // A03 waits for TC2. Earlier accepted work on the same handler runs first.
         if let Some(input) = self.pending {
-            let result = queue.deliver(input, surface, calls);
+            let result = queue.deliver(input, surface, callbacks, calls);
             if let ResultCode::TextureDiagnostic(code) = result {
                 calls.push(Request::PendingDiagnostic(code));
             }
