@@ -3688,3 +3688,27 @@ with `{"preview":[7,{"photo":{"run":{"main":false,"degrees":90,"mode":1,"rotated
 The trace records recycle calls, including repeated calls.
 **Unknown** actual allocation outcomes, pixel content, preference mutations
 before execution and final UI delivery.
+
+### Preview photo delivery
+
+**Confirmed** in [Android 2.26.43.72](apk/2.26.43.72-call-photo-delivery/).
+Spd.A00 uses the main looper. Spd.A01 and A03 send messages 5 and 9
+through NhB.A14 from background threads. Spd.handleMessage re-enters
+those methods. On main, SuK.BnR forwards errors after reporting them.
+For SuK success, flag 0x31e1 schedules TB9.run case 27 when enabled.
+Both routes call LiteCameraView.A04, which requests JPEG quality 100
+and reads the byte array without branching on the compression boolean.
+SkA.A00 runs TAx case 24 inline on main or posts it. That case calls
+Tc3.C87 with null metadata and the byte array. The out-of-memory and
+generic handlers call BnR directly.
+
+**Inferred** select SuK with
+`{"preview":[7,{"photo":{"delivery":"select"}}]}` before controller
+handoff. After the controller runs, use delivery
+`{"main":[true,"failed"]}`, `{"worker":{"bytes":[true,512]}}`,
+then `{"main":[false,"failed"]}` to model background compression.
+Only the action executing A04 consumes the compression observation.
+The model assumes accepted posts and FIFO workers per engine. The copy
+ordinal is a trace label. Null denotes the TextureView path.
+**Unknown** actual JPEG bytes, handler rejection, executor ordering
+and behavior beyond Tc3.C87 or BnR.

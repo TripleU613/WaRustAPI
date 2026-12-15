@@ -1,0 +1,45 @@
+# APK-derived structural disassembly: Lcom/whatsapp/camera/litecamera/LiteCameraView;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A04(VLLL) flags=0x9 registers=6
+  # full signature: Lcom/whatsapp/camera/litecamera/LiteCameraView;->A04(Landroid/graphics/Bitmap;LX/Tc3;Lcom/whatsapp/camera/litecamera/LiteCameraView;)V
+  0000..0006 op=71 invoke-static {}, LX/8t1;->A1C()Ljava/io/ByteArrayOutputStream;
+  0006..0008 op=0c move-result-object v2
+  0008..000c op=62 sget-object v1, Landroid/graphics/Bitmap$CompressFormat;->JPEG:Landroid/graphics/Bitmap$CompressFormat;
+  000c..0010 op=13 const/16 v0, #0x64
+  0010..0016 op=6e invoke-virtual {v3, v1, v0, v2}, Landroid/graphics/Bitmap;->compress(Landroid/graphics/Bitmap$CompressFormat;ILjava/io/OutputStream;)Z
+  0016..001c op=6e invoke-virtual {v2}, Ljava/io/ByteArrayOutputStream;->toByteArray()[B
+  001c..001e op=0c move-result-object v1
+  001e..0022 op=13 const/16 v0, #0x18
+  0022..0028 op=71 invoke-static {v1, v4, v0}, LX/TAx;->A00(Ljava/lang/Object;Ljava/lang/Object;I)LX/TAx;
+  0028..002a op=0c move-result-object v0
+  002a..0030 op=71 invoke-static {v0}, LX/SkA;->A00(Ljava/lang/Runnable;)V
+  0030..0032 op=0e return-void
+  0032..0034 op=0d move-exception v2
+  0034..0038 op=54 iget-object v1, v5, Lcom/whatsapp/camera/litecamera/LiteCameraView;->A03:LX/9wN;
+  0038..003c op=38 if-eqz v1, +0x7
+  003c..0040 op=1a const-string v0, "PhotoCapture OutOfMemoryError"
+  0040..0046 op=6e invoke-virtual {v1, v0}, LX/9wN;->A01(Ljava/lang/String;)V
+  0046..004a op=1a const-string v0, "LiteCameraView/onBitmapReady: Out of memory - "
+  004a..0050 op=71 invoke-static {v0, v2}, LX/2LE;->A1A(Ljava/lang/String;Ljava/lang/Object;)V
+  0050..0054 op=1a const-string v0, "Out of memory"
+  0054..005a op=71 invoke-static {v0, v2}, LX/NhA;->A0k(Ljava/lang/String;Ljava/lang/Throwable;)Ljava/lang/RuntimeException;
+  005a..005c op=0c move-result-object v0
+  005c..0062 op=72 invoke-interface {v4, v0}, LX/TYE;->BnR(Ljava/lang/Exception;)V
+  0062..0064 op=0e return-void
+  0064..0066 op=0d move-exception v2
+  0066..006a op=54 iget-object v1, v5, Lcom/whatsapp/camera/litecamera/LiteCameraView;->A03:LX/9wN;
+  006a..006e op=38 if-eqz v1, +0x9
+  006e..0074 op=71 invoke-static {v5, v2}, Lcom/whatsapp/camera/litecamera/LiteCameraView;->A03(Lcom/whatsapp/camera/litecamera/LiteCameraView;Ljava/lang/Exception;)Ljava/lang/String;
+  0074..0076 op=0c move-result-object v0
+  0076..007c op=6e invoke-virtual {v1, v0}, LX/9wN;->A01(Ljava/lang/String;)V
+  007c..0080 op=1a const-string v0, "LiteCameraView/onBitmapReady: Failed to process bitmap - "
+  0080..0086 op=71 invoke-static {v0, v2}, LX/2LE;->A1A(Ljava/lang/String;Ljava/lang/Object;)V
+  0086..008c op=72 invoke-interface {v4, v2}, LX/TYE;->BnR(Ljava/lang/Exception;)V
+  008c..008e op=0e return-void
+  # exception table: 1 try range(s)
+  # catch Ljava/lang/Exception; code_units 0000..0019 -> 0032
+  # catch Ljava/lang/OutOfMemoryError; code_units 0000..0019 -> 0019
+.end method

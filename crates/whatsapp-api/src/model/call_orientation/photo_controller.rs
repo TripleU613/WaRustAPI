@@ -2,6 +2,9 @@
 use super::{Call, bitmap};
 use serde::{Deserialize, Serialize};
 use std::collections::VecDeque;
+/// Main-thread LiteCameraView delivery.
+#[path = "photo_delivery.rs"]
+pub mod delivery;
 
 /// Observations at SuL callback time.
 #[derive(Debug, Clone, Copy, Deserialize, PartialEq, Eq, Serialize)]
@@ -32,6 +35,8 @@ pub enum Output {
 #[derive(Debug, Clone, Copy, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum Input {
+    /// Select SuK and drive its callback queues.
+    Delivery(delivery::Action),
     /// Select observations for subsequent callbacks.
     Configure(Config),
     /// SuL.BnP.
@@ -54,6 +59,7 @@ pub enum Input {
 #[derive(Debug, PartialEq, Eq, Serialize)]
 #[serde(rename_all = "snake_case")]
 pub(super) enum Event {
+    Delivery(delivery::Event),
     Post(bool),
     Finished,
     CancelledLow,
@@ -76,13 +82,15 @@ struct Task {
 
 #[derive(Default, Debug, PartialEq, Eq, Serialize)]
 pub(super) struct Controller {
+    #[serde(skip_serializing_if = "Option::is_none")]
+    delivery: Option<delivery::State>,
     config: Option<Config>,
     queue: VecDeque<Task>,
 }
 
 impl Controller {
     pub(super) fn unused(&self) -> bool {
-        self.config.is_none()
+        self.config.is_none() && self.delivery.is_none()
     }
 
     pub(super) fn receive(&mut self, event: bitmap::Event, calls: &mut Vec<Call>) {
@@ -106,6 +114,9 @@ impl Controller {
             bitmap::Event::Failed | bitmap::Event::Missing => {
                 emit(Event::Clear);
                 emit(Event::Error(c.main));
+                if let Some(d) = &mut self.delivery {
+                    d.error(c.main, &mut emit);
+                }
                 if c.logging {
                     emit(Event::FailureMedium);
                 }
@@ -117,6 +128,10 @@ impl Controller {
     pub(super) fn apply(&mut self, input: Input, calls: &mut Vec<Call>) {
         let mut emit = |e| calls.push(Call::Photo(e));
         match input {
+            Input::Delivery(action) => self
+                .delivery
+                .get_or_insert_default()
+                .apply(action, &mut emit),
             Input::Configure(c) => self.config = Some(c),
             Input::Cancel => {
                 if self.config.is_some_and(|c| c.logging) {
@@ -165,6 +180,13 @@ impl Controller {
                 } else {
                     Event::Success(task.copy, task.size)
                 });
+                if let Some(d) = &mut self.delivery {
+                    if failed {
+                        d.error(false, &mut emit);
+                    } else {
+                        d.success(task.copy, &mut emit);
+                    }
+                }
             }
         }
     }

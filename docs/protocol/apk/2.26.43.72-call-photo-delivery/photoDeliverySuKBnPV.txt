@@ -1,0 +1,23 @@
+# APK-derived structural disassembly: LX/SuK;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method BnP(V) flags=0x1 registers=5
+  # full signature: LX/SuK;->BnP()V
+  0000..0004 op=54 iget-object v3, v4, LX/SuK;->A01:Lcom/whatsapp/camera/litecamera/LiteCameraView;
+  0004..0008 op=54 iget-object v2, v3, Lcom/whatsapp/camera/litecamera/LiteCameraView;->A03:LX/9wN;
+  0008..000c op=38 if-eqz v2, +0x13
+  000c..0010 op=1a const-string v0, "PhotoCapture bitmap cancelled | "
+  0010..0016 op=71 invoke-static {v0}, LX/2L6;->A1B(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  0016..0018 op=0c move-result-object v1
+  0018..001e op=71 invoke-static {v3}, Lcom/whatsapp/camera/litecamera/LiteCameraView;->A02(Lcom/whatsapp/camera/litecamera/LiteCameraView;)Ljava/lang/String;
+  001e..0020 op=0c move-result-object v0
+  0020..0026 op=71 invoke-static {v0, v1}, LX/1Xl;->A0z(Ljava/lang/String;Ljava/lang/StringBuilder;)Ljava/lang/String;
+  0026..0028 op=0c move-result-object v0
+  0028..002e op=6e invoke-virtual {v2, v0}, LX/9wN;->A01(Ljava/lang/String;)V
+  002e..0032 op=54 iget-object v0, v4, LX/SuK;->A00:LX/Tc3;
+  0032..0038 op=72 invoke-interface {v0}, LX/TYE;->BnP()V
+  0038..003a op=0e return-void
+  # exception table: 0 try range(s)
+.end method

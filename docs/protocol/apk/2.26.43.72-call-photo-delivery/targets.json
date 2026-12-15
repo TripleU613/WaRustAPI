@@ -1,0 +1,184 @@
+{
+  "photoDeliveryLiteCameraViewA04VLLL": {
+    "class": "Lcom/whatsapp/camera/litecamera/LiteCameraView;",
+    "file": "photoDeliveryLiteCameraViewA04VLLL.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A04",
+    "method_shorty": "VLLL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/photo_controller.rs",
+      "crates/whatsapp-api/src/model/call_orientation/photo_delivery.rs"
+    ]
+  },
+  "photoDeliveryNhBA14VLLI": {
+    "class": "LX/NhB;",
+    "file": "photoDeliveryNhBA14VLLI.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A14",
+    "method_shorty": "VLLI",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/photo_controller.rs",
+      "crates/whatsapp-api/src/model/call_orientation/photo_delivery.rs"
+    ]
+  },
+  "photoDeliverySkAA00VL": {
+    "class": "LX/SkA;",
+    "file": "photoDeliverySkAA00VL.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A00",
+    "method_shorty": "VL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/photo_controller.rs",
+      "crates/whatsapp-api/src/model/call_orientation/photo_delivery.rs"
+    ]
+  },
+  "photoDeliverySpdA00L": {
+    "class": "LX/Spd;",
+    "file": "photoDeliverySpdA00L.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A00",
+    "method_shorty": "L",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/photo_controller.rs",
+      "crates/whatsapp-api/src/model/call_orientation/photo_delivery.rs"
+    ]
+  },
+  "photoDeliverySpdA01VLLL": {
+    "class": "LX/Spd;",
+    "file": "photoDeliverySpdA01VLLL.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A01",
+    "method_shorty": "VLLL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/photo_controller.rs",
+      "crates/whatsapp-api/src/model/call_orientation/photo_delivery.rs"
+    ]
+  },
+  "photoDeliverySpdA03VLL": {
+    "class": "LX/Spd;",
+    "file": "photoDeliverySpdA03VLL.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A03",
+    "method_shorty": "VLL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/photo_controller.rs",
+      "crates/whatsapp-api/src/model/call_orientation/photo_delivery.rs"
+    ]
+  },
+  "photoDeliverySpdhandleMessageZL": {
+    "class": "LX/Spd;",
+    "file": "photoDeliverySpdhandleMessageZL.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "handleMessage",
+    "method_shorty": "ZL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/photo_controller.rs",
+      "crates/whatsapp-api/src/model/call_orientation/photo_delivery.rs"
+    ]
+  },
+  "photoDeliverySuKBnPV": {
+    "class": "LX/SuK;",
+    "file": "photoDeliverySuKBnPV.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "BnP",
+    "method_shorty": "V",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/photo_controller.rs",
+      "crates/whatsapp-api/src/model/call_orientation/photo_delivery.rs"
+    ]
+  },
+  "photoDeliverySuKBnRVL": {
+    "class": "LX/SuK;",
+    "file": "photoDeliverySuKBnRVL.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "BnR",
+    "method_shorty": "VL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/photo_controller.rs",
+      "crates/whatsapp-api/src/model/call_orientation/photo_delivery.rs"
+    ]
+  },
+  "photoDeliveryTAxA00LLLI": {
+    "class": "LX/TAx;",
+    "file": "photoDeliveryTAxA00LLLI.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A00",
+    "method_shorty": "LLLI",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/photo_controller.rs",
+      "crates/whatsapp-api/src/model/call_orientation/photo_delivery.rs"
+    ]
+  },
+  "photoDeliveryTAxinitVLLI": {
+    "class": "LX/TAx;",
+    "file": "photoDeliveryTAxinitVLLI.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "<init>",
+    "method_shorty": "VLLI",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/photo_controller.rs",
+      "crates/whatsapp-api/src/model/call_orientation/photo_delivery.rs"
+    ]
+  },
+  "photoDeliveryTAxrunV": {
+    "class": "LX/TAx;",
+    "file": "photoDeliveryTAxrunV.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "run",
+    "method_shorty": "V",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/photo_controller.rs",
+      "crates/whatsapp-api/src/model/call_orientation/photo_delivery.rs"
+    ]
+  },
+  "photoDeliveryTB9runV": {
+    "class": "LX/TB9;",
+    "file": "photoDeliveryTB9runV.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "run",
+    "method_shorty": "V",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/photo_controller.rs",
+      "crates/whatsapp-api/src/model/call_orientation/photo_delivery.rs"
+    ]
+  }
+}
