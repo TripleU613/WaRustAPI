@@ -17,7 +17,7 @@ pub enum Window {
 }
 
 impl Window {
-    fn valid(self) -> bool {
+    pub(super) fn valid(self) -> bool {
         match self {
             Self::Missing => false,
             Self::Other => true,
@@ -43,10 +43,10 @@ pub enum Egl {
 /// Worker observations after TAx.run calls T11.A04.
 #[derive(Debug, Clone, Copy, Deserialize)]
 pub struct Frame {
-    initialized: bool,
-    egl: Egl,
-    invalidated: bool,
-    window: Window,
+    pub(super) initialized: bool,
+    pub(super) egl: Egl,
+    pub(super) invalidated: bool,
+    pub(super) window: Window,
 }
 
 impl Frame {

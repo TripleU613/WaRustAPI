@@ -3339,3 +3339,33 @@ ends that draw with a diagnostic. The projection assumes stable state
 during the draw and does not simulate worker replacement after exceptions.
 
 **Unknown** physical display output and actual scheduling.
+
+### T12 native frames
+
+**Confirmed** in [Android 2.26.43.72](apk/2.26.43.72-call-engine-native/).
+T12.renderNativeFrame writes the long and five integers to the reusable
+T11.A0F object even before TAr.A00 checks A0A. RoO.A06 defaults to -8.
+A00 resets it before execute and parks against a five-second nanoTime
+deadline. Shutdown, rejection, interruption and timeout yield -8. TAr.run
+rechecks A0A, prepares the worker via A04 and unparks the caller on exit.
+
+TAr.run offsets 0110–0126 increment T11.A01 on failed A09 readiness.
+Counts below eight yield zero, then -6. A0K or invalid A07 yields -6
+immediately without incrementing. A successful Tbe.renderNativeFrame
+invocation resets A01 before T11.A00 swaps, even if swap returns -3.
+The first successful swap sets A09 and invokes A0L with T0x when present.
+T12.clearRendererStarted queues TCz.invoke case 13 to reset that latch.
+
+**Inferred** offline apk-call-orientation engine example
+`{"texture":{"native":[1,[2,3,4,5,6],"ready",{"initialized":true,"egl":{"surface":true},"invalidated":false,"window":"other"}]}}`.
+The long is opaque. No memory is accessed. Supply worker observations as
+for [reset](#t12-black-screen-reset). A timeout or interruption here precedes
+execution. Drain before the next accepted native submission to isolate late
+results. Pending jobs read the most recently written RoO arguments. A ready
+call models the schedule where earlier jobs finish and the caller sees its
+own completion. EngineStarted assumes a callback is installed. Port clear
+assumes accepted submission. Deliver port started separately on the UI
+thread. A released EGL object models an exception before the A06 assignment.
+
+**Unknown** actual worker races, callback delivery timing, native pixels
+and graphics driver results.

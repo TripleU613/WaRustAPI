@@ -1,0 +1,29 @@
+# APK-derived structural disassembly: LX/T11;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method <clinit>(V) flags=0x10009 registers=4
+  # full signature: LX/T11;-><clinit>()V
+  0000..0002 op=12 const/4 v3, #0x4
+  0002..0006 op=62 sget-object v2, Ljava/util/concurrent/TimeUnit;->MILLISECONDS:Ljava/util/concurrent/TimeUnit;
+  0006..000a op=16 const-wide/16 v0, #0x1388
+  000a..0010 op=6e invoke-virtual {v2, v0, v1}, Ljava/util/concurrent/TimeUnit;->toNanos(J)J
+  0010..0012 op=0b move-result-wide v0
+  0012..0016 op=68 sput-wide v0, LX/T11;->A0O:J
+  0016..001a op=23 new-array v0, v3, [F
+  001a..0020 op=26 fill-array-data v0, payload@0x44, element_width=4, size=4, data=[00 00 00 00 00 00 00 00 00 00 00 00 00 00 80 3f]
+  0020..0024 op=69 sput-object v0, LX/T11;->A0P:[F
+  0024..0028 op=23 new-array v0, v3, [F
+  0028..002e op=26 fill-array-data v0, payload@0x5c, element_width=4, size=4, data=[00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00]
+  002e..0032 op=69 sput-object v0, LX/T11;->A0Q:[F
+  0032..0036 op=23 new-array v0, v3, [F
+  0036..003c op=26 fill-array-data v0, payload@0x74, element_width=4, size=4, data=[a1 a0 20 3d 81 80 80 3d a1 a0 a0 3d 00 00 80 3f]
+  003c..0040 op=69 sput-object v0, LX/T11;->A0R:[F
+  0040..0042 op=0e return-void
+  0042..0044 op=00 nop
+  0044..005c op=00 fill-array-data-payload element_width=4, size=4, data=[00 00 00 00 00 00 00 00 00 00 00 00 00 00 80 3f]
+  005c..0074 op=00 fill-array-data-payload element_width=4, size=4, data=[00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00]
+  0074..008c op=00 fill-array-data-payload element_width=4, size=4, data=[a1 a0 20 3d 81 80 80 3d a1 a0 a0 3d 00 00 80 3f]
+  # exception table: 0 try range(s)
+.end method

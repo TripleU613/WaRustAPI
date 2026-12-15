@@ -2,6 +2,9 @@
 use super::super::{egl_surface::Request, holder::Holders};
 use serde::{Deserialize, Serialize};
 use std::collections::VecDeque;
+/// Native frame submissions on the same primary worker.
+#[path = "engine_native.rs"]
+pub mod native;
 /// Worker-side black-screen reset conditions.
 #[path = "engine_reset.rs"]
 pub mod reset;
@@ -10,6 +13,8 @@ pub mod reset;
 #[derive(Debug, Clone, Copy, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum Action {
+    /// T12.renderNativeFrame arguments, wait outcome and worker state.
+    Native(i64, [i32; 5], native::Wait, reset::Frame),
     /// T12.resetBlackScreen with a worker-time snapshot.
     Reset(Submission, reset::Frame),
     /// Synchronous call with observed executor outcome.
@@ -53,6 +58,8 @@ pub enum Completion {
 }
 
 enum Task {
+    Native(reset::Frame),
+    Clear,
     Reset(reset::Frame),
     Release(usize),
     Acquire(i32),
@@ -60,6 +67,7 @@ enum Task {
 
 #[derive(Default)]
 pub(super) struct Worker {
+    native: native::State,
     cache: Holders,
     tasks: VecDeque<Task>,
 }
@@ -67,6 +75,8 @@ pub(super) struct Worker {
 /// Observable effects. A null returned handle also covers void operations.
 #[derive(Debug, PartialEq, Eq, Serialize)]
 pub struct Outcome {
+    #[serde(skip_serializing_if = "Option::is_none")]
+    native_code: Option<i32>,
     #[serde(skip_serializing_if = "Option::is_none")]
     reset_code: Option<i32>,
     wait_limit_ms: Option<u32>,
@@ -77,8 +87,15 @@ pub struct Outcome {
 }
 
 impl Worker {
+    pub(super) fn clear_started(&mut self) {
+        self.tasks.push_back(Task::Clear);
+    }
     fn run_one(&mut self, closed: bool, calls: &mut Vec<Request>) {
         match self.tasks.pop_front() {
+            Some(Task::Clear) if !closed => self.native.started = false,
+            Some(Task::Native(frame)) if !closed => {
+                self.native.draw(frame, calls);
+            }
             Some(Task::Reset(frame)) if !closed => frame.draw(calls),
             // TC2.call case 32 invokes TCz directly, without TAx's second check.
             Some(Task::Acquire(id)) => {
@@ -95,7 +112,25 @@ impl Worker {
         let mut calls = Vec::new();
         let mut wait_limit_ms = None;
         let mut returned = None;
+        let mut native_code = None;
         match action {
+            Action::Native(pointer, args, wait, frame) => {
+                self.native.arguments = (pointer, args);
+                native_code = Some(-8);
+                if !released && !matches!(wait, native::Wait::Rejected | native::Wait::Shutdown) {
+                    wait_limit_ms = Some(5000);
+                    if matches!(wait, native::Wait::Timeout | native::Wait::Interrupted) {
+                        self.tasks.push_back(Task::Native(frame));
+                    } else {
+                        while !self.tasks.is_empty() {
+                            self.run_one(false, &mut calls);
+                        }
+                        if matches!(wait, native::Wait::Ready) {
+                            native_code = Some(self.native.draw(frame, &mut calls));
+                        }
+                    }
+                }
+            }
             Action::Drain(shutdown) => self.run_one(released || shutdown, &mut calls),
             _ if released => {}
             Action::Reset(Submission::Accepted, frame) => self.tasks.push_back(Task::Reset(frame)),
@@ -126,6 +161,7 @@ impl Worker {
             }
         }
         Outcome {
+            native_code,
             // T12.resetBlackScreen returns zero even when A07 skips submission.
             reset_code: matches!(action, Action::Reset(..)).then_some(0),
             wait_limit_ms,

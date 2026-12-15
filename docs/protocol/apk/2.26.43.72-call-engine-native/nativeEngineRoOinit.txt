@@ -1,0 +1,14 @@
+# APK-derived structural disassembly: LX/RoO;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method <init>(VL) flags=0x10001 registers=3
+  # full signature: LX/RoO;-><init>(LX/T11;)V
+  0000..0004 op=5b iput-object v2, v1, LX/RoO;->A07:LX/T11;
+  0004..000a op=70 invoke-direct {v1, v2}, LX/TAr;-><init>(LX/T11;)V
+  000a..000c op=12 const/4 v0, #0xf8 (-8)
+  000c..0010 op=59 iput v0, v1, LX/RoO;->A06:I
+  0010..0012 op=0e return-void
+  # exception table: 0 try range(s)
+.end method

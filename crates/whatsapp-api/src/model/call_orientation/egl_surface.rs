@@ -85,6 +85,12 @@ pub enum Operation {
 #[derive(Debug, PartialEq, Eq, Serialize)]
 #[serde(rename_all = "snake_case")]
 pub enum Request {
+    /// RoO.A06 after a TAr worker invocation.
+    NativeResult(i32),
+    /// T11.A0L receives T0x on the first successful swap.
+    EngineStarted,
+    /// MX4.A01 rejected the swap after rendering.
+    NativeEglReleased,
     /// T11.A09 skipped the queued reset before drawing.
     ResetNotReady,
     /// T11.A08 rejected the current window.

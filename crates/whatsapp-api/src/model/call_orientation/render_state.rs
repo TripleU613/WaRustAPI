@@ -110,6 +110,11 @@ impl Trace {
                 );
             }
             Operation::Port(event) => {
+                if matches!(event, engine_callbacks::Event::Clear)
+                    && !self.port.as_ref().is_some_and(|p| p.released)
+                {
+                    textures.clear_started();
+                }
                 return self
                     .port
                     .get_or_insert_default()
