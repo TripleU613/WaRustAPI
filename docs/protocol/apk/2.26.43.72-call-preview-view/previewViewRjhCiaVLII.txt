@@ -1,0 +1,41 @@
+# APK-derived structural disassembly: LX/Rjh;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method Cia(VLII) flags=0x20001 registers=7
+  # full signature: LX/Rjh;->Cia(Landroid/graphics/SurfaceTexture;II)V
+  0000..0002 op=1d monitor-enter
+  0002..0006 op=54 iget-object v2, v3, LX/Rjh;->A08:LX/MSu;
+  0006..0008 op=12 const/4 v1, #0x0
+  0008..000c op=38 if-eqz v2, +0x15
+  000c..0010 op=54 iget-object v0, v2, LX/MSu;->A0C:Landroid/graphics/SurfaceTexture;
+  0010..0014 op=32 if-eq v0, v4, +0x25
+  0014..0016 op=12 const/4 v0, #0x0
+  0016..001a op=5b iput-object v0, v3, LX/Rjh;->A07:Landroid/view/View;
+  001a..001e op=5b iput-object v0, v3, LX/Rjh;->A08:LX/MSu;
+  001e..0022 op=59 iput v1, v3, LX/Rjh;->A06:I
+  0022..0026 op=59 iput v1, v3, LX/Rjh;->A05:I
+  0026..002c op=71 invoke-static {v3, v2}, LX/Rjh;->A02(LX/Rjh;LX/MSu;)V
+  002c..0032 op=6e invoke-virtual {v2}, LX/MSu;->A01()V
+  0032..0036 op=38 if-eqz v4, +0x1b
+  0036..003a op=22 new-instance v2, LX/MSu;
+  003a..0040 op=70 invoke-direct {v2, v4, v1}, LX/MSu;-><init>(Landroid/graphics/SurfaceTexture;Z)V
+  0040..0044 op=52 iget v0, v3, LX/Rjh;->A01:I
+  0044..0048 op=59 iput v0, v2, LX/MSu;->A09:I
+  0048..004c op=52 iget v0, v3, LX/Rjh;->A00:I
+  004c..0050 op=59 iput v0, v2, LX/MSu;->A07:I
+  0050..0054 op=5b iput-object v2, v3, LX/Rjh;->A08:LX/MSu;
+  0054..005a op=71 invoke-static {v3, v2}, LX/Rjh;->A01(LX/Rjh;LX/MSu;)V
+  005a..005e op=59 iput v5, v3, LX/Rjh;->A06:I
+  005e..0062 op=59 iput v6, v3, LX/Rjh;->A05:I
+  0062..0068 op=71 invoke-static {v3, v2, v5, v6}, LX/Rjh;->A03(LX/Rjh;LX/MSu;II)V
+  0068..006a op=1e monitor-exit
+  006a..006c op=0e return-void
+  006c..006e op=0d move-exception v0
+  006e..0070 op=1e monitor-exit
+  0070..0072 op=27 throw v0
+  # exception table: 2 try range(s)
+  # catch <all> code_units 0001..0034 -> 0036
+  # catch <all> code_units 0037..0038 -> 0036
+.end method

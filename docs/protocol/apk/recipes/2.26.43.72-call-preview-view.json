@@ -1,0 +1,112 @@
+{
+  "apk_sha256": "887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e",
+  "include_exception_tables": true,
+  "include_register_flow": true,
+  "include_method_signatures": true,
+  "targets": {
+    "previewViewRjhinitVL": {
+      "class": "LX/Rjh;",
+      "method": "<init>",
+      "method_shorty": "VL",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_orientation/camera_preview.rs"
+      ]
+    },
+    "previewViewRjhA00VL": {
+      "class": "LX/Rjh;",
+      "method": "A00",
+      "method_shorty": "VL",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_orientation/camera_preview.rs"
+      ]
+    },
+    "previewViewRjhAA1VL": {
+      "class": "LX/Rjh;",
+      "method": "AA1",
+      "method_shorty": "VL",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_orientation/camera_preview.rs"
+      ]
+    },
+    "previewViewRjhCXAV": {
+      "class": "LX/Rjh;",
+      "method": "CXA",
+      "method_shorty": "V",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_orientation/camera_preview.rs"
+      ]
+    },
+    "previewViewRjhCiaVLII": {
+      "class": "LX/Rjh;",
+      "method": "Cia",
+      "method_shorty": "VLII",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_orientation/camera_preview.rs"
+      ]
+    },
+    "previewViewRjhCibVLII": {
+      "class": "LX/Rjh;",
+      "method": "Cib",
+      "method_shorty": "VLII",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_orientation/camera_preview.rs"
+      ]
+    },
+    "previewViewRjhCicVL": {
+      "class": "LX/Rjh;",
+      "method": "Cic",
+      "method_shorty": "VL",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_orientation/camera_preview.rs"
+      ]
+    },
+    "previewViewSr2surfaceChangedVLIII": {
+      "class": "LX/Sr2;",
+      "method": "surfaceChanged",
+      "method_shorty": "VLIII",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_orientation/camera_preview.rs"
+      ]
+    },
+    "previewViewSr2surfaceCreatedVL": {
+      "class": "LX/Sr2;",
+      "method": "surfaceCreated",
+      "method_shorty": "VL",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_orientation/camera_preview.rs"
+      ]
+    },
+    "previewViewSr2surfaceDestroyedVL": {
+      "class": "LX/Sr2;",
+      "method": "surfaceDestroyed",
+      "method_shorty": "VL",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_orientation/camera_preview.rs"
+      ]
+    },
+    "previewViewSr5onSurfaceTextureAvailableVLII": {
+      "class": "LX/Sr5;",
+      "method": "onSurfaceTextureAvailable",
+      "method_shorty": "VLII",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_orientation/camera_preview.rs"
+      ]
+    },
+    "previewViewSr5onSurfaceTextureDestroyedZL": {
+      "class": "LX/Sr5;",
+      "method": "onSurfaceTextureDestroyed",
+      "method_shorty": "ZL",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_orientation/camera_preview.rs"
+      ]
+    },
+    "previewViewSr5onSurfaceTextureSizeChangedVLII": {
+      "class": "LX/Sr5;",
+      "method": "onSurfaceTextureSizeChanged",
+      "method_shorty": "VLII",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_orientation/camera_preview.rs"
+      ]
+    }
+  }
+}

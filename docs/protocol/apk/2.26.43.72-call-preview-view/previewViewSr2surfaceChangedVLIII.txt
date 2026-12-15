@@ -1,0 +1,102 @@
+# APK-derived structural disassembly: LX/Sr2;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method surfaceChanged(VLIII) flags=0x1 registers=13
+  # full signature: LX/Sr2;->surfaceChanged(Landroid/view/SurfaceHolder;III)V
+  0000..0004 op=52 iget v0, v8, LX/Sr2;->$t:I
+  0004..0006 op=07 move-object v2, v9
+  0006..0008 op=01 move v4, v11
+  0008..000a op=01 move v5, v12
+  000a..0010 op=2b packed-switch v0, payload@0x16c, cases=[0:@0x14e, 1:@0x76, 2:@0xac, 3:@0xd0], default@0x10
+  0010..0014 op=1a const-string v0, "VideoView/surfaceChanged: "
+  0014..001a op=71 invoke-static {v11, v0}, LX/1Xl;->A14(ILjava/lang/String;)Ljava/lang/StringBuilder;
+  001a..001c op=0c move-result-object v1
+  001c..0020 op=1a const-string v0, "x"
+  0020..0026 op=71 invoke-static {v0, v1, v12}, LX/1Xl;->A1U(Ljava/lang/String;Ljava/lang/StringBuilder;I)V
+  0026..002a op=54 iget-object v2, v8, LX/Sr2;->A00:Ljava/lang/Object;
+  002a..002e op=1f check-cast v2, Lcom/whatsapp/videoplayback/VideoSurfaceView;
+  002e..0032 op=59 iput v11, v2, Lcom/whatsapp/videoplayback/VideoSurfaceView;->A04:I
+  0032..0036 op=59 iput v12, v2, Lcom/whatsapp/videoplayback/VideoSurfaceView;->A03:I
+  0036..003a op=52 iget v0, v2, Lcom/whatsapp/videoplayback/VideoSurfaceView;->A07:I
+  003a..003e op=33 if-ne v0, v11, +0x7
+  003e..0042 op=52 iget v0, v2, Lcom/whatsapp/videoplayback/VideoSurfaceView;->A06:I
+  0042..0044 op=12 const/4 v1, #0x1
+  0044..0048 op=32 if-eq v0, v12, +0x3
+  0048..004a op=12 const/4 v1, #0x0
+  004a..004e op=54 iget-object v0, v2, Lcom/whatsapp/videoplayback/VideoSurfaceView;->A0C:Landroid/media/MediaPlayer;
+  004e..0052 op=38 if-eqz v0, +0x13
+  0052..0056 op=38 if-eqz v1, +0x11
+  0056..005a op=52 iget v0, v2, Lcom/whatsapp/videoplayback/VideoSurfaceView;->A02:I
+  005a..005e op=3a if-ltz v0, +0x5
+  005e..0064 op=6e invoke-virtual {v2, v0}, Lcom/whatsapp/videoplayback/VideoSurfaceView;->seekTo(I)V
+  0064..0068 op=52 iget v1, v2, Lcom/whatsapp/videoplayback/VideoSurfaceView;->A05:I
+  0068..006a op=12 const/4 v0, #0x3
+  006a..006e op=33 if-ne v1, v0, +0x5
+  006e..0074 op=6e invoke-virtual {v2}, Lcom/whatsapp/videoplayback/VideoSurfaceView;->start()V
+  0074..0076 op=0e return-void
+  0076..007a op=54 iget-object v2, v8, LX/Sr2;->A00:Ljava/lang/Object;
+  007a..007e op=1f check-cast v2, LX/SxJ;
+  007e..0082 op=54 iget-object v1, v2, LX/SxJ;->A01:LX/SmT;
+  0082..0086 op=55 iget-boolean v0, v1, LX/SmT;->A0J:Z
+  0086..008a op=39 if-nez v0, -0x9
+  008a..008e op=55 iget-boolean v0, v2, LX/SxJ;->A03:Z
+  008e..0092 op=38 if-eqz v0, -0xd
+  0092..0098 op=71 invoke-static {v1}, LX/SmT;->A01(LX/SmT;)LX/TaR;
+  0098..009a op=0c move-result-object v0
+  009a..00a0 op=72 invoke-interface {v0, v11, v12}, LX/TaR;->CF2(II)V
+  00a0..00a4 op=54 iget-object v0, v2, LX/SxJ;->A01:LX/SmT;
+  00a4..00aa op=6e invoke-virtual {v0}, LX/SmT;->A09()V
+  00aa..00ac op=0e return-void
+  00ac..00b2 op=72 invoke-interface {v9}, Landroid/view/SurfaceHolder;->getSurface()Landroid/view/Surface;
+  00b2..00b4 op=0c move-result-object v1
+  00b4..00b8 op=54 iget-object v0, v8, LX/Sr2;->A00:Ljava/lang/Object;
+  00b8..00bc op=1f check-cast v0, LX/SUF;
+  00bc..00c0 op=54 iget-object v0, v0, LX/SUF;->A01:LX/TZI;
+  00c0..00c4 op=38 if-eqz v0, -0x26
+  00c4..00c8 op=38 if-eqz v1, -0x28
+  00c8..00ce op=72 invoke-interface {v0, v1, v11, v12}, LX/TZI;->onSurfaceSizeChanged(Ljava/lang/Object;II)V
+  00ce..00d0 op=0e return-void
+  00d0..00d2 op=12 const/4 v0, #0x0
+  00d2..00d8 op=71 invoke-static {v9, v0}, LX/00l;->A09(Ljava/lang/Object;I)V
+  00d8..00dc op=54 iget-object v3, v8, LX/Sr2;->A00:Ljava/lang/Object;
+  00dc..00e0 op=1f check-cast v3, Lcom/whatsapp/qrcode/QrScannerView;
+  00e0..00e4 op=54 iget-object v0, v3, Lcom/whatsapp/qrcode/QrScannerView;->A03:Landroid/hardware/Camera;
+  00e4..00e8 op=39 if-nez v0, +0x16
+  00e8..00ec op=54 iget-object v0, v3, Lcom/whatsapp/qrcode/QrScannerView;->A04:Landroid/os/Handler;
+  00ec..00f0 op=39 if-nez v0, -0x3c
+  00f0..00f4 op=1a const-string v0, "qrview/surfacechanged: no camera"
+  00f4..00fa op=71 invoke-static {v0}, Lcom/whatsapp/infra/logging/Log;->e(Ljava/lang/String;)V
+  00fa..00fe op=54 iget-object v0, v3, Lcom/whatsapp/qrcode/QrScannerView;->A0X:Ljava/util/concurrent/atomic/AtomicInteger;
+  00fe..0104 op=6e invoke-virtual {v0}, Ljava/util/concurrent/atomic/AtomicInteger;->get()I
+  0104..0106 op=0a move-result v1
+  0106..0108 op=12 const/4 v0, #0x1
+  0108..010e op=71 invoke-static {v3, v1, v0}, Lcom/whatsapp/qrcode/QrScannerView;->A06(Lcom/whatsapp/qrcode/QrScannerView;II)V
+  010e..0110 op=0e return-void
+  0110..0114 op=54 iget-object v0, v3, Lcom/whatsapp/qrcode/QrScannerView;->A0O:Landroid/view/SurfaceHolder;
+  0114..011a op=72 invoke-interface {v0}, Landroid/view/SurfaceHolder;->getSurface()Landroid/view/Surface;
+  011a..011c op=0c move-result-object v0
+  011c..0120 op=39 if-nez v0, +0x5
+  0120..0124 op=1a const-string v0, "qrview/surfacechanged: no surface"
+  0124..0126 op=28 goto -0x18
+  0126..012a op=54 iget-object v0, v3, Lcom/whatsapp/qrcode/QrScannerView;->A0X:Ljava/util/concurrent/atomic/AtomicInteger;
+  012a..0130 op=6e invoke-virtual {v0}, Ljava/util/concurrent/atomic/AtomicInteger;->get()I
+  0130..0132 op=0a move-result v6
+  0132..0136 op=54 iget-object v0, v3, Lcom/whatsapp/qrcode/QrScannerView;->A04:Landroid/os/Handler;
+  0136..013a op=38 if-eqz v0, -0x61
+  013a..013c op=12 const/4 v7, #0x1
+  013c..0140 op=22 new-instance v1, LX/TAO;
+  0140..0146 op=76 invoke-direct/range {v1..v7}, LX/TAO;-><init>(Ljava/lang/Object;Ljava/lang/Object;IIII)V
+  0146..014c op=6e invoke-virtual {v0, v1}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
+  014c..014e op=0e return-void
+  014e..0152 op=54 iget-object v1, v8, LX/Sr2;->A00:Ljava/lang/Object;
+  0152..0156 op=1f check-cast v1, LX/Rjh;
+  0156..015c op=72 invoke-interface {v9}, Landroid/view/SurfaceHolder;->getSurface()Landroid/view/Surface;
+  015c..015e op=0c move-result-object v0
+  015e..0164 op=6e invoke-virtual {v0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+  0164..016a op=6e invoke-virtual {v1, v0, v11, v12}, LX/Rjh;->Cib(Landroid/view/Surface;II)V
+  016a..016c op=0e return-void
+  016c..0184 op=00 packed-switch-payload size=4
+  # exception table: 0 try range(s)
+.end method

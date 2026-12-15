@@ -1,4 +1,4 @@
-//! Android 2.26.43.72 Rjh without an attached view. See call-log.md.
+//! Android 2.26.43.72 Rjh view and wrapper lifecycle. See call-log.md.
 use serde::{Deserialize, Serialize};
 
 /// Each action selects Rjh for subsequent camera delegate calls.
@@ -13,18 +13,44 @@ pub enum Action {
     Remove(u32),
     /// Request the current wrapper's Surface through MSu.A00.
     Resolve,
+    /// Cic with view, ready window ordinal (if any), and measured dimensions.
+    View(Option<View>, Option<u32>, [i32; 2]),
+    /// Sr5.onSurfaceTextureAvailable, including repeated arrivals.
+    Available(u32, [i32; 2]),
+    /// Sr5 size or Sr2 holder change with window and dimensions.
+    Changed(Source, [i32; 2]),
+    /// Sr5 or Sr2 destruction, checked against the active wrapper.
+    Destroyed(Source),
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
+/// Stable Android view identity.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
-pub(super) enum Source {
+pub enum View {
+    /// TextureView.
     Texture(u32),
+    /// SurfaceView.
+    Surface(u32),
+    /// View with no rendering callback.
+    Other(u32),
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+/// Borrowed native window identity.
+pub enum Source {
+    /// SurfaceTexture ordinal.
+    Texture(u32),
+    /// Surface ordinal.
     Surface(u32),
 }
 
 #[derive(Debug, PartialEq, Eq, Serialize)]
 #[serde(rename_all = "snake_case")]
 enum Call {
+    View(u32, Option<View>),
+    Bind(View),
+    Unbind(View),
     Attached(u32, Source),
     Detached(u32, Source),
     Size(u32, Source, [i32; 2]),
@@ -35,6 +61,8 @@ enum Call {
 
 #[derive(Debug, Default, PartialEq, Eq, Serialize)]
 pub(super) struct State {
+    #[serde(skip_serializing_if = "Option::is_none")]
+    view: Option<View>,
     listeners: Vec<u32>,
     source: Option<Source>,
     size: [i32; 2],
@@ -48,6 +76,9 @@ impl State {
             Action::Add(id) if !self.listeners.contains(&id) => {
                 // SfL.A02 appends once. AA1 gates only the replay of CA8.
                 self.listeners.push(id);
+                if self.view.is_some() {
+                    self.calls.push(Call::View(id, self.view));
+                }
                 if let Some(src) = self.source {
                     self.calls.push(Call::Attached(id, src));
                     if self.size.iter().all(|n| *n > 0) {
@@ -57,7 +88,58 @@ impl State {
             }
             Action::Remove(id) => self.listeners.retain(|i| *i != id),
             Action::Resolve => self.resolve(),
+            Action::View(view, window, size) => self.set_view(view, window, size),
+            Action::Available(id, size) => {
+                // Sr5 case zero replaces even an identical texture without CA7.
+                self.dispose(false);
+                self.resize(Source::Texture(id), size);
+            }
+            Action::Changed(src, size)
+                if matches!(src, Source::Surface(_)) || self.source == Some(src) =>
+            {
+                self.resize(src, size)
+            }
+            Action::Destroyed(src) => {
+                if matches!(src, Source::Surface(_)) {
+                    self.resolve();
+                }
+                if self.source == Some(src) {
+                    self.dispose(true);
+                }
+            }
             _ => {}
+        }
+    }
+
+    fn set_view(&mut self, view: Option<View>, window: Option<u32>, size: [i32; 2]) {
+        if view == self.view {
+            return;
+        }
+        // Rjh.A00 disconnects the old listener and drops A08, retaining A06/A05.
+        if let Some(old @ (View::Surface(_) | View::Texture(_))) = self.view.take() {
+            self.calls.push(Call::Unbind(old));
+        }
+        let previous = self.size;
+        self.dispose(true);
+        self.size = previous;
+        self.view = view;
+        self.calls
+            .extend(self.listeners.iter().map(|&id| Call::View(id, view)));
+        let Some(new @ (View::Texture(_) | View::Surface(_))) = view else {
+            return;
+        };
+        self.calls.push(Call::Bind(new));
+        // Cic invokes the initial callback only for a ready, positive frame.
+        // Sr2.surfaceCreated case zero immediately returns.
+        if let Some(id) = window
+            && size.iter().all(|&n| n > 0)
+        {
+            let src = if matches!(new, View::Texture(_)) {
+                Source::Texture(id)
+            } else {
+                Source::Surface(id)
+            };
+            self.resize(src, size);
         }
     }
 
@@ -88,7 +170,10 @@ impl State {
     pub(super) fn clear(&mut self) {
         // CXA evaluates A00 even when no listener has used the wrapper.
         self.resolve();
-        self.dispose(true);
+        if self.source.is_some() {
+            self.view = None;
+            self.dispose(true);
+        }
     }
 
     pub(super) fn resize(&mut self, src: Source, size: [i32; 2]) {
@@ -98,6 +183,9 @@ impl State {
             self.resolve();
         }
         if self.source != Some(src) {
+            if texture && self.source.is_some() {
+                self.view = None;
+            }
             self.dispose(texture);
             self.source = Some(src);
             self.calls
@@ -111,7 +199,12 @@ impl State {
 
 #[cfg(test)]
 mod tests {
-    use super::{Action::*, Call::*, Source::*, State};
+    use super::{
+        Action::{Add, Changed, Destroyed, Remove, View},
+        Call::{Attached, Bind, Detached, Dispose, Materialize, ReleaseSurface, Size, Unbind},
+        Source::*,
+        State,
+    };
 
     #[test]
     fn surface_replacement_resolves_texture_without_detach() {
@@ -171,5 +264,47 @@ mod tests {
                 Dispose(u)
             ]
         );
+    }
+
+    #[test]
+    fn view_replay_and_replacement_order() {
+        let mut p = State::default();
+        let view = super::View::Texture(3);
+        let t = Texture(9);
+        p.apply(View(Some(view), Some(9), [4, 5]));
+        p.apply(Add(2));
+        p.apply(View(Some(view), Some(8), [5, 6]));
+        p.apply(Changed(Texture(8), [5, 6]));
+        p.apply(Destroyed(Texture(8)));
+        p.apply(View(None, None, [0, 0]));
+        assert_eq!(
+            p.calls,
+            [
+                Bind(view),
+                super::Call::View(2, Some(view)),
+                Attached(2, t),
+                Size(2, t, [4, 5]),
+                Unbind(view),
+                Detached(2, t),
+                Dispose(t),
+                super::Call::View(2, None)
+            ]
+        );
+        assert_eq!(p.size, [4, 5]);
+    }
+
+    #[test]
+    fn holder_waits_for_positive_frame_and_survives_destruction() {
+        let mut p = State::default();
+        let view = super::View::Surface(4);
+        p.apply(View(Some(view), Some(8), [0, 5]));
+        assert_eq!(p.calls, [Bind(view)]);
+        p.apply(Changed(Surface(8), [3, 5]));
+        p.apply(Destroyed(Surface(7)));
+        assert_eq!(p.source, Some(Surface(8)));
+        p.apply(Destroyed(Surface(8)));
+        assert_eq!(p.source, None);
+        assert_eq!(p.view, Some(view));
+        assert_eq!(p.size, [0, 0]);
     }
 }

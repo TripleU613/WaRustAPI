@@ -1,5 +1,7 @@
 **Animated WAS timing (2026-12-14, offline).** [Scalar keyframes](docs/protocol/sticker-packs.md#animated-time-remapping) support holds, linear segments, cubic easing and incoming control correction on backwards paths. Expressions and unsupported curves retain the host fallback.
 
+**Preview views (offline).** [View lifecycle](docs/protocol/call-log.md#preview-view-lifecycle) tracks view changes, callback replay and window destruction. Android timing remains unknown.
+
 **Rjh preview (offline).** [Camera preview](docs/protocol/call-log.md#rjh-camera-preview) tracks listener replay and wrapper ownership. Runtime selection remains unknown.
 
 **T10 camera engine (offline).** [Secondary camera routing](docs/protocol/call-log.md#t10-camera-engine) handles surface and texture delegation, removal and first-frame callbacks. Camera output remains unverified.

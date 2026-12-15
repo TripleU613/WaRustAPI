@@ -3619,3 +3619,24 @@ Surfaces are assumed distinct from supplied ones.
 
 **Unknown** runtime delegate selection (RXN.Cia/Cib/CXA throw),
 native allocation failures and unreported access from listener code.
+
+### Preview view lifecycle
+
+**Confirmed** in [Android 2.26.43.72](apk/2.26.43.72-call-preview-view/).
+Rjh.Cic skips identical views. A00 unbinds the previous view before CA7
+and disposal, leaving cached dimensions intact. Cic publishes CAD even
+for null, then binds the new callback. AA1 replays a non-null view before
+the current wrapper. Rjh constructs Sr2 and Sr5 with discriminator zero.
+Sr2.surfaceCreated returns immediately. A valid holder and positive frame
+cause an initial surfaceChanged, which calls Cib. A present texture with
+positive dimensions triggers Sr5.onSurfaceTextureAvailable. That callback
+disposes a prior wrapper without CA7 even for the same texture. Sr5 size
+changes require matching texture identity. Both destruction callbacks
+check identity before detaching and resetting dimensions, keeping the view.
+
+**Inferred** example for the offline preview operation
+`{"preview":[7,{"view":[{"texture":3},9,[320,240]]}]}`.
+The second argument represents a ready window, or null for a missing
+texture or invalid holder. Subsequent events represent callbacks already
+dispatched by Android. Supply frame width and height after subtraction.
+**Unknown** actual callback timing, native validity and reentrant listeners.

@@ -1,0 +1,171 @@
+{
+  "previewViewRjhA00VL": {
+    "class": "LX/Rjh;",
+    "file": "previewViewRjhA00VL.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A00",
+    "method_shorty": "VL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/camera_preview.rs"
+    ]
+  },
+  "previewViewRjhAA1VL": {
+    "class": "LX/Rjh;",
+    "file": "previewViewRjhAA1VL.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "AA1",
+    "method_shorty": "VL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/camera_preview.rs"
+    ]
+  },
+  "previewViewRjhCXAV": {
+    "class": "LX/Rjh;",
+    "file": "previewViewRjhCXAV.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "CXA",
+    "method_shorty": "V",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/camera_preview.rs"
+    ]
+  },
+  "previewViewRjhCiaVLII": {
+    "class": "LX/Rjh;",
+    "file": "previewViewRjhCiaVLII.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "Cia",
+    "method_shorty": "VLII",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/camera_preview.rs"
+    ]
+  },
+  "previewViewRjhCibVLII": {
+    "class": "LX/Rjh;",
+    "file": "previewViewRjhCibVLII.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "Cib",
+    "method_shorty": "VLII",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/camera_preview.rs"
+    ]
+  },
+  "previewViewRjhCicVL": {
+    "class": "LX/Rjh;",
+    "file": "previewViewRjhCicVL.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "Cic",
+    "method_shorty": "VL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/camera_preview.rs"
+    ]
+  },
+  "previewViewRjhinitVL": {
+    "class": "LX/Rjh;",
+    "file": "previewViewRjhinitVL.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "<init>",
+    "method_shorty": "VL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/camera_preview.rs"
+    ]
+  },
+  "previewViewSr2surfaceChangedVLIII": {
+    "class": "LX/Sr2;",
+    "file": "previewViewSr2surfaceChangedVLIII.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "surfaceChanged",
+    "method_shorty": "VLIII",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/camera_preview.rs"
+    ]
+  },
+  "previewViewSr2surfaceCreatedVL": {
+    "class": "LX/Sr2;",
+    "file": "previewViewSr2surfaceCreatedVL.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "surfaceCreated",
+    "method_shorty": "VL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/camera_preview.rs"
+    ]
+  },
+  "previewViewSr2surfaceDestroyedVL": {
+    "class": "LX/Sr2;",
+    "file": "previewViewSr2surfaceDestroyedVL.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "surfaceDestroyed",
+    "method_shorty": "VL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/camera_preview.rs"
+    ]
+  },
+  "previewViewSr5onSurfaceTextureAvailableVLII": {
+    "class": "LX/Sr5;",
+    "file": "previewViewSr5onSurfaceTextureAvailableVLII.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "onSurfaceTextureAvailable",
+    "method_shorty": "VLII",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/camera_preview.rs"
+    ]
+  },
+  "previewViewSr5onSurfaceTextureDestroyedZL": {
+    "class": "LX/Sr5;",
+    "file": "previewViewSr5onSurfaceTextureDestroyedZL.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "onSurfaceTextureDestroyed",
+    "method_shorty": "ZL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/camera_preview.rs"
+    ]
+  },
+  "previewViewSr5onSurfaceTextureSizeChangedVLII": {
+    "class": "LX/Sr5;",
+    "file": "previewViewSr5onSurfaceTextureSizeChangedVLII.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "onSurfaceTextureSizeChanged",
+    "method_shorty": "VLII",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/camera_preview.rs"
+    ]
+  }
+}

@@ -1,0 +1,81 @@
+# APK-derived structural disassembly: LX/Rjh;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method Cic(VL) flags=0x20001 registers=8
+  # full signature: LX/Rjh;->Cic(Landroid/view/View;)V
+  0000..0002 op=1d monitor-enter
+  0002..0006 op=54 iget-object v0, v6, LX/Rjh;->A07:Landroid/view/View;
+  0006..000a op=32 if-eq v0, v7, +0x81
+  000a..0010 op=71 invoke-static {v6}, LX/Rjh;->A00(LX/Rjh;)V
+  0010..0014 op=5b iput-object v7, v6, LX/Rjh;->A07:Landroid/view/View;
+  0014..0018 op=54 iget-object v0, v6, LX/Rjh;->A04:LX/SfL;
+  0018..001c op=54 iget-object v0, v0, LX/SfL;->A00:Ljava/util/List;
+  001c..0022 op=72 invoke-interface {v0}, Ljava/util/List;->iterator()Ljava/util/Iterator;
+  0022..0024 op=0c move-result-object v2
+  0024..002a op=72 invoke-interface {v2}, Ljava/util/Iterator;->hasNext()Z
+  002a..002c op=0a move-result v0
+  002c..0030 op=38 if-eqz v0, +0xe
+  0030..0036 op=72 invoke-interface {v2}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+  0036..0038 op=0c move-result-object v1
+  0038..003c op=1f check-cast v1, LX/TZC;
+  003c..0040 op=54 iget-object v0, v6, LX/Rjh;->A07:Landroid/view/View;
+  0040..0046 op=72 invoke-interface {v1, v0}, LX/TZC;->CAD(Landroid/view/View;)V
+  0046..0048 op=28 goto -0x11
+  0048..004c op=20 instance-of v0, v7, Landroid/view/SurfaceView;
+  004c..0050 op=38 if-eqz v0, +0x3e
+  0050..0054 op=1f check-cast v7, Landroid/view/SurfaceView;
+  0054..005a op=6e invoke-virtual {v7}, Landroid/view/SurfaceView;->getHolder()Landroid/view/SurfaceHolder;
+  005a..005c op=0c move-result-object v0
+  005c..0060 op=54 iget-object v5, v6, LX/Rjh;->A02:Landroid/view/SurfaceHolder$Callback;
+  0060..0066 op=72 invoke-interface {v0, v5}, Landroid/view/SurfaceHolder;->addCallback(Landroid/view/SurfaceHolder$Callback;)V
+  0066..006c op=6e invoke-virtual {v7}, Landroid/view/SurfaceView;->getHolder()Landroid/view/SurfaceHolder;
+  006c..006e op=0c move-result-object v4
+  006e..0074 op=72 invoke-interface {v4}, Landroid/view/SurfaceHolder;->getSurface()Landroid/view/Surface;
+  0074..0076 op=0c move-result-object v0
+  0076..007a op=38 if-eqz v0, +0x49
+  007a..0080 op=72 invoke-interface {v4}, Landroid/view/SurfaceHolder;->getSurface()Landroid/view/Surface;
+  0080..0082 op=0c move-result-object v0
+  0082..0088 op=6e invoke-virtual {v0}, Landroid/view/Surface;->isValid()Z
+  0088..008a op=0a move-result v0
+  008a..008e op=38 if-eqz v0, +0x3f
+  008e..0094 op=72 invoke-interface {v5, v4}, Landroid/view/SurfaceHolder$Callback;->surfaceCreated(Landroid/view/SurfaceHolder;)V
+  0094..009a op=72 invoke-interface {v4}, Landroid/view/SurfaceHolder;->getSurfaceFrame()Landroid/graphics/Rect;
+  009a..009c op=0c move-result-object v3
+  009c..00a2 op=6e invoke-virtual {v3}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+  00a2..00a6 op=52 iget v2, v3, Landroid/graphics/Rect;->right:I
+  00a6..00aa op=52 iget v0, v3, Landroid/graphics/Rect;->left:I
+  00aa..00ac op=b1 sub-int/2addr v2, v0
+  00ac..00b0 op=52 iget v1, v3, Landroid/graphics/Rect;->bottom:I
+  00b0..00b4 op=52 iget v0, v3, Landroid/graphics/Rect;->top:I
+  00b4..00b6 op=b1 sub-int/2addr v1, v0
+  00b6..00ba op=3d if-lez v2, +0x29
+  00ba..00be op=3d if-lez v1, +0x27
+  00be..00c0 op=12 const/4 v0, #0xff (-1)
+  00c0..00c6 op=72 invoke-interface {v5, v4, v0, v2, v1}, Landroid/view/SurfaceHolder$Callback;->surfaceChanged(Landroid/view/SurfaceHolder;III)V
+  00c6..00c8 op=28 goto +0x21
+  00c8..00cc op=20 instance-of v0, v7, Landroid/view/TextureView;
+  00cc..00d0 op=38 if-eqz v0, +0x1e
+  00d0..00d4 op=1f check-cast v7, Landroid/view/TextureView;
+  00d4..00d8 op=54 iget-object v3, v6, LX/Rjh;->A03:Landroid/view/TextureView$SurfaceTextureListener;
+  00d8..00de op=6e invoke-virtual {v7, v3}, Landroid/view/TextureView;->setSurfaceTextureListener(Landroid/view/TextureView$SurfaceTextureListener;)V
+  00de..00e4 op=6e invoke-virtual {v7}, Landroid/view/TextureView;->getSurfaceTexture()Landroid/graphics/SurfaceTexture;
+  00e4..00e6 op=0c move-result-object v2
+  00e6..00ec op=6e invoke-virtual {v7}, Landroid/view/View;->getWidth()I
+  00ec..00ee op=0a move-result v1
+  00ee..00f4 op=6e invoke-virtual {v7}, Landroid/view/View;->getHeight()I
+  00f4..00f6 op=0a move-result v0
+  00f6..00fa op=38 if-eqz v2, +0x9
+  00fa..00fe op=3d if-lez v1, +0x7
+  00fe..0102 op=3d if-lez v0, +0x5
+  0102..0108 op=72 invoke-interface {v3, v2, v1, v0}, Landroid/view/TextureView$SurfaceTextureListener;->onSurfaceTextureAvailable(Landroid/graphics/SurfaceTexture;II)V
+  0108..010a op=1e monitor-exit
+  010a..010c op=0e return-void
+  010c..010e op=0d move-exception v0
+  010e..0110 op=1e monitor-exit
+  0110..0112 op=27 throw v0
+  # exception table: 2 try range(s)
+  # catch <all> code_units 0001..0084 -> 0086
+  # catch <all> code_units 0087..0088 -> 0086
+.end method
