@@ -10,6 +10,9 @@ pub mod engine_callbacks;
 /// T12 engine routing and surface transfers.
 #[path = "engine_switch.rs"]
 pub mod engine_switch;
+/// T12 primary surface texture lifecycle.
+#[path = "engine_texture.rs"]
+pub mod engine_texture;
 
 /// SjQ.A07 initializes numeric fields to zero and nested settings to null.
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize)]
@@ -34,6 +37,8 @@ pub struct State {
 #[derive(Debug, Clone, Copy, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum Operation {
+    /// Submit or run a primary texture task.
+    Texture(engine_texture::Action),
     /// Direct or queued primary measurement.
     Brightness(engine_brightness::Query),
     /// Delivered engine callback or public listener operation.
@@ -54,6 +59,8 @@ pub enum Operation {
 #[derive(Debug, PartialEq, Eq, Serialize)]
 #[serde(rename_all = "snake_case")]
 pub enum Effect {
+    /// Texture cache, pending work and GL effects.
+    Texture(engine_texture::Outcome),
     /// Primary measurement result.
     Brightness(engine_brightness::Outcome),
     /// Ordered port responses.
@@ -85,8 +92,18 @@ pub struct Trace {
     pub effects: Vec<Effect>,
 }
 impl Trace {
-    fn step(&mut self, op: Operation, remote: bool) -> Effect {
+    fn step(
+        &mut self,
+        op: Operation,
+        remote: bool,
+        textures: &mut engine_texture::Worker,
+    ) -> Effect {
         match op {
+            Operation::Texture(action) => {
+                return Effect::Texture(
+                    textures.step(action, self.port.as_ref().is_some_and(|p| p.released)),
+                );
+            }
             Operation::Brightness(query) => {
                 return Effect::Brightness(
                     query.read(self.port.as_ref().is_some_and(|p| p.released)),
@@ -156,6 +173,7 @@ pub fn project_for_port(
     preview: Option<bool>,
     operations: &[Operation],
 ) -> Trace {
+    let mut textures = engine_texture::Worker::default();
     let mut trace = Trace {
         port: None,
         route: None,
@@ -168,7 +186,7 @@ pub fn project_for_port(
         .into_iter()
         .chain(operations.iter().copied())
     {
-        let effect = trace.step(op, remote);
+        let effect = trace.step(op, remote, &mut textures);
         trace.effects.push(effect);
     }
     trace

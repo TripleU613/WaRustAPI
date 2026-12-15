@@ -1,0 +1,166 @@
+//! Android 2.26.43.72 T12.A05 primary engine and T11.A06 texture cache.
+use super::super::{egl_surface::Request, holder::Holders};
+use serde::{Deserialize, Serialize};
+use std::collections::VecDeque;
+
+/// Observations at submission or at the GL worker.
+#[derive(Debug, Clone, Copy, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum Action {
+    /// Synchronous call with observed executor outcome.
+    Create(Completion),
+    /// Zero-based holder ordinal and submission result.
+    Release(usize, Submission),
+    /// Deliver one outstanding task, with observed executor shutdown flag.
+    Drain(bool),
+}
+
+/// T11.A07 executor status.
+#[derive(Debug, Clone, Copy, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum Submission {
+    /// Executor already shut down.
+    Shutdown,
+    /// Rejected by execute.
+    Rejected,
+    /// Accepted for later execution.
+    Accepted,
+}
+
+/// T11.A01 outcome. GL names are used only on cache misses.
+#[derive(Debug, Clone, Copy, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum Completion {
+    /// Executor already shut down.
+    Shutdown,
+    /// Rejected by submit.
+    Rejected,
+    /// Future completed.
+    Ready(i32),
+    /// Timeout before the worker ran.
+    Timeout(i32),
+    /// Interrupted before the worker ran.
+    Interrupted(i32),
+    /// No successful worker result observed.
+    ExecutionFailure,
+    /// Cancelled before execution.
+    Cancelled,
+}
+
+enum Task {
+    Release(usize),
+    Acquire(i32),
+}
+
+#[derive(Default)]
+pub(super) struct Worker {
+    cache: Holders,
+    tasks: VecDeque<Task>,
+}
+
+/// Observable effects. A null returned handle also covers void operations.
+#[derive(Debug, PartialEq, Eq, Serialize)]
+pub struct Outcome {
+    wait_limit_ms: Option<u32>,
+    returned: Option<usize>,
+    cached: Option<usize>,
+    pending: usize,
+    calls: Vec<Request>,
+}
+
+impl Worker {
+    fn run_one(&mut self, closed: bool, calls: &mut Vec<Request>) {
+        match self.tasks.pop_front() {
+            // TC2.call case 32 invokes TCz directly, without TAx's second check.
+            Some(Task::Acquire(id)) => {
+                self.cache.acquire(id, calls);
+            }
+            // TAx.run case 20 rechecks A0A. TD3.invoke case 20 compares objects.
+            Some(Task::Release(h)) if !closed && self.cache.cached_handle() == Some(h) => {
+                self.cache.dispose(h, calls);
+            }
+            _ => {}
+        }
+    }
+    pub(super) fn step(&mut self, action: Action, released: bool) -> Outcome {
+        let mut calls = Vec::new();
+        let mut wait_limit_ms = None;
+        let mut returned = None;
+        match action {
+            Action::Drain(shutdown) => self.run_one(released || shutdown, &mut calls),
+            _ if released => {}
+            Action::Release(h, Submission::Accepted) => {
+                if self.cache.name(h).is_some() {
+                    self.tasks.push_back(Task::Release(h));
+                }
+            }
+            Action::Release(..) | Action::Create(Completion::Rejected | Completion::Shutdown) => {}
+            Action::Create(completion) => {
+                // T11.A01 Future.get(0x1388, MILLISECONDS) does not cancel on timeout.
+                wait_limit_ms = Some(5000);
+                match completion {
+                    Completion::Ready(id) => {
+                        // A completed synchronous submission follows earlier worker jobs.
+                        while !self.tasks.is_empty() {
+                            self.run_one(false, &mut calls);
+                        }
+                        // TCz.invoke case 12 reuses A06, otherwise stores Seu.A00.
+                        returned = self.cache.acquire(id, &mut calls);
+                    }
+                    Completion::Timeout(id) | Completion::Interrupted(id) => {
+                        self.tasks.push_back(Task::Acquire(id))
+                    }
+                    _ => {}
+                }
+            }
+        }
+        Outcome {
+            wait_limit_ms,
+            returned,
+            cached: self.cache.cached_handle(),
+            pending: self.tasks.len(),
+            calls,
+        }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn stale_release_cannot_delete_recycled_gl_name() {
+        let mut w = Worker::default();
+        let create = Action::Create(Completion::Ready(7));
+        let release = Action::Release(0, Submission::Accepted);
+        assert_eq!(w.step(create, false).returned, Some(0));
+        assert_eq!(w.step(release, false).pending, 1);
+        let replacement = w.step(create, false);
+        assert_eq!(replacement.returned, Some(1));
+        assert!(
+            replacement
+                .calls
+                .starts_with(&[Request::ReleaseSurfaceTexture, Request::DeleteTexture(7)])
+        );
+        w.step(release, false);
+        let stale = w.step(Action::Drain(false), false);
+        assert_eq!(stale.cached, Some(1));
+        assert!(stale.calls.is_empty());
+    }
+    #[test]
+    fn late_create_survives_timeout_but_release_rechecks_shutdown() {
+        let mut w = Worker::default();
+        let late = w.step(Action::Create(Completion::Timeout(9)), false);
+        assert_eq!(
+            (late.wait_limit_ms, late.returned, late.pending),
+            (Some(5000), None, 1)
+        );
+        assert_eq!(w.step(Action::Drain(false), false).cached, Some(0));
+        assert!(
+            w.step(Action::Create(Completion::Ready(5)), false)
+                .calls
+                .is_empty()
+        );
+        w.step(Action::Release(0, Submission::Accepted), false);
+        assert_eq!(w.step(Action::Drain(false), true).cached, Some(0));
+    }
+}

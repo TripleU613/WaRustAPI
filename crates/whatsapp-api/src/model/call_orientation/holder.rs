@@ -47,6 +47,14 @@ impl Holders {
                 return ResultCode::Holder(None);
             }
         }
+        ResultCode::Holder(self.acquire(id, calls))
+    }
+
+    pub(super) fn cached_handle(&self) -> Option<usize> {
+        self.cached
+    }
+
+    pub(super) fn acquire(&mut self, id: i32, calls: &mut Vec<Request>) -> Option<usize> {
         // TC2.call 003c..0050 reuses A05 before invoking Seu.A00.
         if self.cached.is_none() {
             // MPV.A00 target 0x8d65, Klu.A1F linear min/mag and clamp-to-edge S/T.
@@ -64,7 +72,7 @@ impl Holders {
                 self.names.push(id);
             }
         }
-        ResultCode::Holder(self.cached)
+        self.cached
     }
 
     pub(super) fn release(
@@ -93,13 +101,17 @@ impl Holders {
             return ResultCode::Ok;
         };
         // RQQ 00a2..00b8 clears A05 without comparing it to the delivered object.
+        self.dispose(handle, calls);
+        ResultCode::Ok
+    }
+
+    pub(super) fn dispose(&mut self, handle: usize, calls: &mut Vec<Request>) {
         calls.push(Request::ReleaseSurfaceTexture);
         let name = std::mem::take(&mut self.names[handle]);
         if name != 0 {
             calls.push(Request::DeleteTexture(name));
         }
         self.cached = None;
-        ResultCode::Ok
     }
 }
 

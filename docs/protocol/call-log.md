@@ -3284,3 +3284,32 @@ reports the configured budget, independent of actual elapsed time.
 
 **Unknown** native measurement algorithms and worker timing. Inputs represent
 observations, and the model does not process camera frames.
+
+### T12 surface textures
+
+**Confirmed** in [Android 2.26.43.72](apk/2.26.43.72-call-engine-texture/).
+T12.createSurfaceTexture and releaseSurfaceTexture both select A05. T11's
+constructor passes a LinkedBlockingQueue and two pool sizes of one to AKf.
+T11.A01 submits TC2.call case 32, waits up to 5000 ms and returns null on
+the same failures as [brightness](#t12-brightness). TCz.invoke case 12
+reads A06 first. A miss stores Seu.A00, including null after cleanup of a
+zero GL name. A timeout does not call cancel.
+
+T11.A07 checks A0A before execute. TAx.run case 20 checks again and runs
+A04 before invoking TD3.invoke case 20. TD3 compares the captured object
+to A06 before calling Seu.A01 and clearing A06. A stale release therefore
+leaves the replacement intact even if GL reused a numeric name. Compare
+T13's unconditional cache clear in RQQ case 7.
+
+**Inferred** offline model for apk-call-orientation engine operations.
+Use `{"texture":{"create":{"ready":7}}}`, then
+`{"texture":{"release":[0,"accepted"]}}`, then
+`{"texture":{"drain":false}}`. Handles count successful allocations from
+zero. Supply a generated name on cache misses. The single worker runs
+earlier texture jobs before a ready result. Timeout and interruption model
+a worker that has yet to start. Drain supplies the observed shutdown flag.
+Calls contain texture operations only. Each scenario starts with an empty
+cache and assumes normal completion of A04.
+
+**Unknown** actual driver names, timing, partial writes on exceptions and
+interleaving with frame-driven allocation and final engine cleanup.
