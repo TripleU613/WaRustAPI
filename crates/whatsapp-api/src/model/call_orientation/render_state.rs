@@ -1,6 +1,9 @@
 //! Android 2.26.43.72 T12.A01 render-state transitions.
 use super::egl_surface::enhancement::Setting;
 use serde::{Deserialize, Serialize};
+/// T12 primary brightness measurements.
+#[path = "engine_brightness.rs"]
+pub mod engine_brightness;
 /// T12 callbacks, listeners and release.
 #[path = "engine_callbacks.rs"]
 pub mod engine_callbacks;
@@ -31,6 +34,8 @@ pub struct State {
 #[derive(Debug, Clone, Copy, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum Operation {
+    /// Direct or queued primary measurement.
+    Brightness(engine_brightness::Query),
     /// Delivered engine callback or public listener operation.
     Port(engine_callbacks::Event),
     /// T12 engine selection and surface callbacks.
@@ -49,6 +54,8 @@ pub enum Operation {
 #[derive(Debug, PartialEq, Eq, Serialize)]
 #[serde(rename_all = "snake_case")]
 pub enum Effect {
+    /// Primary measurement result.
+    Brightness(engine_brightness::Outcome),
     /// Ordered port responses.
     Port(Vec<engine_callbacks::Call>),
     /// Ordered T12 engine calls.
@@ -80,6 +87,11 @@ pub struct Trace {
 impl Trace {
     fn step(&mut self, op: Operation, remote: bool) -> Effect {
         match op {
+            Operation::Brightness(query) => {
+                return Effect::Brightness(
+                    query.read(self.port.as_ref().is_some_and(|p| p.released)),
+                );
+            }
             Operation::Port(event) => {
                 return self
                     .port

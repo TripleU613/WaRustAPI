@@ -1,0 +1,198 @@
+{
+  "brightnessStatsinit": {
+    "class": "Lcom/whatsapp/calling/infra/videoport/data/BrightnessStats;",
+    "file": "brightnessStatsinit.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "<init>",
+    "method_shorty": "VFFFFIIII",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/render_state.rs",
+      "crates/whatsapp-api/src/model/call_orientation/engine_brightness.rs"
+    ]
+  },
+  "brightnessT11A01": {
+    "class": "LX/T11;",
+    "file": "brightnessT11A01.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A01",
+    "method_shorty": "LLLL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/render_state.rs",
+      "crates/whatsapp-api/src/model/call_orientation/engine_brightness.rs"
+    ]
+  },
+  "brightnessT11A0A": {
+    "class": "LX/T11;",
+    "file": "brightnessT11A0A.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0A",
+    "method_shorty": "ZL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/render_state.rs",
+      "crates/whatsapp-api/src/model/call_orientation/engine_brightness.rs"
+    ]
+  },
+  "brightnessT12getAverageBrightness": {
+    "class": "LX/T12;",
+    "file": "brightnessT12getAverageBrightness.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "getAverageBrightness",
+    "method_shorty": "F",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/render_state.rs",
+      "crates/whatsapp-api/src/model/call_orientation/engine_brightness.rs"
+    ]
+  },
+  "brightnessT12getBrightnessStats": {
+    "class": "LX/T12;",
+    "file": "brightnessT12getBrightnessStats.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "getBrightnessStats",
+    "method_shorty": "L",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/render_state.rs",
+      "crates/whatsapp-api/src/model/call_orientation/engine_brightness.rs"
+    ]
+  },
+  "brightnessT12getBrightnessToggleCount": {
+    "class": "LX/T12;",
+    "file": "brightnessT12getBrightnessToggleCount.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "getBrightnessToggleCount",
+    "method_shorty": "I",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/render_state.rs",
+      "crates/whatsapp-api/src/model/call_orientation/engine_brightness.rs"
+    ]
+  },
+  "brightnessT12getCompositeBrightnessAvg": {
+    "class": "LX/T12;",
+    "file": "brightnessT12getCompositeBrightnessAvg.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "getCompositeBrightnessAvg",
+    "method_shorty": "F",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/render_state.rs",
+      "crates/whatsapp-api/src/model/call_orientation/engine_brightness.rs"
+    ]
+  },
+  "brightnessT12getEnhancedBrightnessAvg": {
+    "class": "LX/T12;",
+    "file": "brightnessT12getEnhancedBrightnessAvg.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "getEnhancedBrightnessAvg",
+    "method_shorty": "F",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/render_state.rs",
+      "crates/whatsapp-api/src/model/call_orientation/engine_brightness.rs"
+    ]
+  },
+  "brightnessT12getEnhancedFrameCount": {
+    "class": "LX/T12;",
+    "file": "brightnessT12getEnhancedFrameCount.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "getEnhancedFrameCount",
+    "method_shorty": "I",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/render_state.rs",
+      "crates/whatsapp-api/src/model/call_orientation/engine_brightness.rs"
+    ]
+  },
+  "brightnessT12getOverexposureAvg": {
+    "class": "LX/T12;",
+    "file": "brightnessT12getOverexposureAvg.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "getOverexposureAvg",
+    "method_shorty": "F",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/render_state.rs",
+      "crates/whatsapp-api/src/model/call_orientation/engine_brightness.rs"
+    ]
+  },
+  "brightnessT12getTotalFrameCount": {
+    "class": "LX/T12;",
+    "file": "brightnessT12getTotalFrameCount.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "getTotalFrameCount",
+    "method_shorty": "I",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/render_state.rs",
+      "crates/whatsapp-api/src/model/call_orientation/engine_brightness.rs"
+    ]
+  },
+  "brightnessT12release": {
+    "class": "LX/T12;",
+    "file": "brightnessT12release.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "release",
+    "method_shorty": "V",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/render_state.rs",
+      "crates/whatsapp-api/src/model/call_orientation/engine_brightness.rs"
+    ]
+  },
+  "brightnessTC2call": {
+    "class": "LX/TC2;",
+    "file": "brightnessTC2call.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "call",
+    "method_shorty": "L",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/render_state.rs",
+      "crates/whatsapp-api/src/model/call_orientation/engine_brightness.rs"
+    ]
+  },
+  "brightnessTCzinvoke": {
+    "class": "LX/TCz;",
+    "file": "brightnessTCzinvoke.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "invoke",
+    "method_shorty": "L",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/render_state.rs",
+      "crates/whatsapp-api/src/model/call_orientation/engine_brightness.rs"
+    ]
+  }
+}

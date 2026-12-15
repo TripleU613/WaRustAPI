@@ -1,0 +1,134 @@
+{
+  "apk_sha256": "887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e",
+  "include_exception_tables": true,
+  "include_register_flow": true,
+  "include_method_signatures": true,
+  "targets": {
+    "brightnessT12getAverageBrightness": {
+      "class": "LX/T12;",
+      "method": "getAverageBrightness",
+      "method_shorty": "F",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_orientation/render_state.rs",
+        "crates/whatsapp-api/src/model/call_orientation/engine_brightness.rs"
+      ]
+    },
+    "brightnessT12getBrightnessStats": {
+      "class": "LX/T12;",
+      "method": "getBrightnessStats",
+      "method_shorty": "L",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_orientation/render_state.rs",
+        "crates/whatsapp-api/src/model/call_orientation/engine_brightness.rs"
+      ]
+    },
+    "brightnessT12getBrightnessToggleCount": {
+      "class": "LX/T12;",
+      "method": "getBrightnessToggleCount",
+      "method_shorty": "I",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_orientation/render_state.rs",
+        "crates/whatsapp-api/src/model/call_orientation/engine_brightness.rs"
+      ]
+    },
+    "brightnessT12getCompositeBrightnessAvg": {
+      "class": "LX/T12;",
+      "method": "getCompositeBrightnessAvg",
+      "method_shorty": "F",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_orientation/render_state.rs",
+        "crates/whatsapp-api/src/model/call_orientation/engine_brightness.rs"
+      ]
+    },
+    "brightnessT12getEnhancedBrightnessAvg": {
+      "class": "LX/T12;",
+      "method": "getEnhancedBrightnessAvg",
+      "method_shorty": "F",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_orientation/render_state.rs",
+        "crates/whatsapp-api/src/model/call_orientation/engine_brightness.rs"
+      ]
+    },
+    "brightnessT12getEnhancedFrameCount": {
+      "class": "LX/T12;",
+      "method": "getEnhancedFrameCount",
+      "method_shorty": "I",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_orientation/render_state.rs",
+        "crates/whatsapp-api/src/model/call_orientation/engine_brightness.rs"
+      ]
+    },
+    "brightnessT12getOverexposureAvg": {
+      "class": "LX/T12;",
+      "method": "getOverexposureAvg",
+      "method_shorty": "F",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_orientation/render_state.rs",
+        "crates/whatsapp-api/src/model/call_orientation/engine_brightness.rs"
+      ]
+    },
+    "brightnessT12getTotalFrameCount": {
+      "class": "LX/T12;",
+      "method": "getTotalFrameCount",
+      "method_shorty": "I",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_orientation/render_state.rs",
+        "crates/whatsapp-api/src/model/call_orientation/engine_brightness.rs"
+      ]
+    },
+    "brightnessT12release": {
+      "class": "LX/T12;",
+      "method": "release",
+      "method_shorty": "V",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_orientation/render_state.rs",
+        "crates/whatsapp-api/src/model/call_orientation/engine_brightness.rs"
+      ]
+    },
+    "brightnessT11A01": {
+      "class": "LX/T11;",
+      "method": "A01",
+      "method_shorty": "LLLL",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_orientation/render_state.rs",
+        "crates/whatsapp-api/src/model/call_orientation/engine_brightness.rs"
+      ]
+    },
+    "brightnessT11A0A": {
+      "class": "LX/T11;",
+      "method": "A0A",
+      "method_shorty": "ZL",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_orientation/render_state.rs",
+        "crates/whatsapp-api/src/model/call_orientation/engine_brightness.rs"
+      ]
+    },
+    "brightnessTCzinvoke": {
+      "class": "LX/TCz;",
+      "method": "invoke",
+      "method_shorty": "L",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_orientation/render_state.rs",
+        "crates/whatsapp-api/src/model/call_orientation/engine_brightness.rs"
+      ]
+    },
+    "brightnessTC2call": {
+      "class": "LX/TC2;",
+      "method": "call",
+      "method_shorty": "L",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_orientation/render_state.rs",
+        "crates/whatsapp-api/src/model/call_orientation/engine_brightness.rs"
+      ]
+    },
+    "brightnessStatsinit": {
+      "class": "Lcom/whatsapp/calling/infra/videoport/data/BrightnessStats;",
+      "method": "<init>",
+      "method_shorty": "VFFFFIIII",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_orientation/render_state.rs",
+        "crates/whatsapp-api/src/model/call_orientation/engine_brightness.rs"
+      ]
+    }
+  }
+}

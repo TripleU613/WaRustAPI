@@ -3257,3 +3257,30 @@ T12.release clears listeners, sets A0C, detaches the active callback and resets 
 ```
 
 **Unknown** executor races, cleanup completion and actual device output.
+
+### T12 brightness
+
+**Confirmed** in [Android 2.26.43.72](apk/2.26.43.72-call-engine-brightness/).
+T12.getAverageBrightness, getEnhancedBrightnessAvg, getCompositeBrightnessAvg,
+getOverexposureAvg, getTotalFrameCount, getEnhancedFrameCount and
+getBrightnessToggleCount dereference A05 even with a secondary engine selected.
+They check T11.A0I and return positive zero or integer zero before initialization.
+Otherwise each forwards its matching Tbe getter.
+
+T12.getBrightnessStats passes null to T11.A01 as fallback. T11.A0A checks
+the release flag written by T12.release and executor shutdown. Either skips
+submission. TC2.call case 32 invokes TCz.invoke case 14, which checks A0I
+on the worker and returns null if uninitialized. Registers v2 through v9
+feed BrightnessStats.<init> in order. The first four are the averages above,
+followed by composite brightness frame count, total frames, enhanced frames
+and toggle count. Rejection, interruption, timeout, execution failure and
+cancellation return null. The 5000 ms Future.get limit does not imply cancellation.
+
+**Inferred** offline model for an apk-call-orientation T12 engine operation
+`{"brightness":{"initialized":true,"reading":{"stats":{"ready":[[1,2,3,4],[5,6,7,8]]}}}}`.
+Supply binary32 bit patterns then signed counters. Use `{"average_brightness":0}`
+as reading for a single value. Rejection models failed submission. A wait limit
+reports the configured budget, independent of actual elapsed time.
+
+**Unknown** native measurement algorithms and worker timing. Inputs represent
+observations, and the model does not process camera frames.

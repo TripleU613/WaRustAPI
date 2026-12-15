@@ -1,0 +1,74 @@
+{
+  "brightnessStatsinit.txt": {
+    "bytes": 1569,
+    "sha256": "83e22899cc6bd2a57a88653d41a4e42b59b5b80f7e028d86c6b2d51552955845"
+  },
+  "brightnessT11A01.txt": {
+    "bytes": 3194,
+    "sha256": "9dbd380ba7d12c0115b2853c0b006018d8d001a8c0746293cf309923cdfcfe7c"
+  },
+  "brightnessT11A0A.txt": {
+    "bytes": 1040,
+    "sha256": "6c766474b8bc5a1cd2095709ad2beb610615a8acd7484e966b9b027ad98126a8"
+  },
+  "brightnessT12getAverageBrightness.txt": {
+    "bytes": 1537,
+    "sha256": "c285d31baf16fc742d673db33e6f646e750bbf4f2d0c83758b5e881e6d24a993"
+  },
+  "brightnessT12getBrightnessStats.txt": {
+    "bytes": 1229,
+    "sha256": "1c5caedc54dd5b49c30be98515b1a7b5197171f0f71f46bf9a846cea9fa9f320"
+  },
+  "brightnessT12getBrightnessToggleCount.txt": {
+    "bytes": 1553,
+    "sha256": "0f87f5b565fc3485b0a8bed616572d83ba9ef7b1e5626296b922cc5134bb7b94"
+  },
+  "brightnessT12getCompositeBrightnessAvg.txt": {
+    "bytes": 1557,
+    "sha256": "1ad94ea6eb9544b185cbdfed25857adbc1ddc920f10f12b53b98ded8f0deb2fe"
+  },
+  "brightnessT12getEnhancedBrightnessAvg.txt": {
+    "bytes": 1553,
+    "sha256": "ef720fef5a48adf38b408be6f73f647c938df57e1ee0c113db15e59fb6660f01"
+  },
+  "brightnessT12getEnhancedFrameCount.txt": {
+    "bytes": 1541,
+    "sha256": "fa937ad9caa6da134b59793a4bf56429a15fdf21456620495cc482f7ebc5d789"
+  },
+  "brightnessT12getOverexposureAvg.txt": {
+    "bytes": 1529,
+    "sha256": "65dc2fc1d1d6ecc5a874a62dba2a47ac76706634a5619767be2474ae356d64c3"
+  },
+  "brightnessT12getTotalFrameCount.txt": {
+    "bytes": 1529,
+    "sha256": "ac9b28e278832133834bab31cf114256ae4e50e63620eac8e629b162fd859415"
+  },
+  "brightnessT12release.txt": {
+    "bytes": 4800,
+    "sha256": "2e7809079c6e30cb3c3a6a7dae380699291f3946e5eaa440046d37bcf0780c57"
+  },
+  "brightnessTC2call.txt": {
+    "bytes": 26931,
+    "sha256": "21f9bb290b3cdb1c418a54f7a2420f854919e0aeb5ec42a37809de0166ad6986"
+  },
+  "brightnessTCzinvoke.txt": {
+    "bytes": 28933,
+    "sha256": "9cf786d22e4edc51d54a9e8ddcbd97af89045c0da6bf8def9173bdd16822b0aa"
+  },
+  "inventory.json": {
+    "bytes": 2741,
+    "sha256": "362fcbfe5a062331bf8c4ee4c0eb6b616ee57b7a34d020c1a8b631aa9740a13a"
+  },
+  "manifest.json": {
+    "bytes": 1000,
+    "sha256": "af9eafff8b7060c2d4513d4adb98ec0d35c98c8b86dcf2b4ab47a31ae8fd25ef"
+  },
+  "targets.json": {
+    "bytes": 6790,
+    "sha256": "765a668daa723b2a72080eb370d741ec518828f2c1090b6578ef27402c66f1c1"
+  },
+  "tokens.json": {
+    "bytes": 23020,
+    "sha256": "eb23b56ce46354e68e6c09f38d69e568e8c3a7c012bc02450e15454531cb002a"
+  }
+}

@@ -1,5 +1,7 @@
 **Animated WAS timing (2026-12-14, offline).** [Scalar keyframes](docs/protocol/sticker-packs.md#animated-time-remapping) support holds, linear segments, cubic easing and incoming control correction on backwards paths. Expressions and unsupported curves retain the host fallback.
 
+**T12 brightness (offline).** [Brightness readings](docs/protocol/call-log.md#t12-brightness) cover primary scalar and queued stats results. Native measurements remain external inputs.
+
 **T12 callbacks (offline).** [Port events and release](docs/protocol/call-log.md#t12-port-events) now track validity, render start, connection, listeners and primary cleanup.
 
 **T12 engine switching (offline).** [Secondary engine routing](docs/protocol/call-log.md#t12-engine-switching) transfers the active window, dimensions and render settings in APK order.
