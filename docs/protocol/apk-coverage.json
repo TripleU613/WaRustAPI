@@ -92,8 +92,8 @@
     },
     {
       "apk_sha256": "887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e",
-      "bundles": 581,
-      "topics": 3895,
+      "bundles": 582,
+      "topics": 3908,
       "version": "2.26.43.72"
     }
   ],
@@ -163,12 +163,13 @@
       "crates/whatsapp-api/src/model/call_orientation/engine_bind.rs": 45,
       "crates/whatsapp-api/src/model/call_orientation/engine_brightness.rs": 14,
       "crates/whatsapp-api/src/model/call_orientation/engine_callbacks.rs": 12,
+      "crates/whatsapp-api/src/model/call_orientation/engine_cleanup.rs": 13,
       "crates/whatsapp-api/src/model/call_orientation/engine_native.rs": 13,
       "crates/whatsapp-api/src/model/call_orientation/engine_render.rs": 15,
       "crates/whatsapp-api/src/model/call_orientation/engine_reset.rs": 15,
       "crates/whatsapp-api/src/model/call_orientation/engine_settings.rs": 14,
       "crates/whatsapp-api/src/model/call_orientation/engine_switch.rs": 10,
-      "crates/whatsapp-api/src/model/call_orientation/engine_texture.rs": 102,
+      "crates/whatsapp-api/src/model/call_orientation/engine_texture.rs": 115,
       "crates/whatsapp-api/src/model/call_orientation/engine_unbind.rs": 15,
       "crates/whatsapp-api/src/model/call_orientation/enhancement.rs": 24,
       "crates/whatsapp-api/src/model/call_orientation/fold.rs": 6,
@@ -186,7 +187,7 @@
       "crates/whatsapp-api/src/model/call_orientation/ports.rs": 5,
       "crates/whatsapp-api/src/model/call_orientation/publish.rs": 13,
       "crates/whatsapp-api/src/model/call_orientation/render.rs": 49,
-      "crates/whatsapp-api/src/model/call_orientation/render_state.rs": 107,
+      "crates/whatsapp-api/src/model/call_orientation/render_state.rs": 120,
       "crates/whatsapp-api/src/model/call_orientation/renderer.rs": 96,
       "crates/whatsapp-api/src/model/call_orientation/roster.rs": 6,
       "crates/whatsapp-api/src/model/call_orientation/screen_port.rs": 7,
@@ -475,7 +476,7 @@
     },
     "missing": [],
     "scope": "crates/whatsapp-api/src/**/*.rs excluding generated proto code",
-    "total": 468,
+    "total": 469,
     "uncited": [
       "crates/whatsapp-api/src/binary/mod.rs",
       "crates/whatsapp-api/src/capabilities.rs",
@@ -790,6 +791,6 @@
         "topic": "writer"
       }
     ],
-    "total": 5113
+    "total": 5126
   }
 }

@@ -1,0 +1,17 @@
+# APK-derived structural disassembly: LX/MX4;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A06(V) flags=0x1 registers=3
+  # full signature: LX/MX4;->A06()V
+  0000..0004 op=54 iget-object v1, v2, LX/MX4;->A03:Landroid/opengl/EGLSurface;
+  0004..0008 op=62 sget-object v0, Landroid/opengl/EGL14;->EGL_NO_SURFACE:Landroid/opengl/EGLSurface;
+  0008..000c op=32 if-eq v1, v0, +0xb
+  000c..0010 op=54 iget-object v0, v2, LX/MX4;->A02:Landroid/opengl/EGLDisplay;
+  0010..0016 op=71 invoke-static {v0, v1}, Landroid/opengl/EGL14;->eglDestroySurface(Landroid/opengl/EGLDisplay;Landroid/opengl/EGLSurface;)Z
+  0016..001a op=62 sget-object v0, Landroid/opengl/EGL14;->EGL_NO_SURFACE:Landroid/opengl/EGLSurface;
+  001a..001e op=5b iput-object v0, v2, LX/MX4;->A03:Landroid/opengl/EGLSurface;
+  001e..0020 op=0e return-void
+  # exception table: 0 try range(s)
+.end method

@@ -5,6 +5,8 @@ use std::collections::VecDeque;
 /// T11.A06 worker-side surface binding.
 #[path = "engine_bind.rs"]
 pub mod bind;
+#[path = "engine_cleanup.rs"]
+mod cleanup;
 /// Native frame submissions on the same primary worker.
 #[path = "engine_native.rs"]
 pub mod native;
@@ -77,6 +79,7 @@ pub enum Completion {
 mod render;
 
 enum Task {
+    Cleanup,
     Settings(super::State),
     Resize(u32, [i32; 2], unbind::Draw),
     Unbind(u32, bool),
@@ -91,6 +94,8 @@ enum Task {
 
 #[derive(Default)]
 pub(super) struct Worker {
+    context: bool,
+    cleanup: Option<cleanup::Status>,
     settings: Option<super::State>,
     binding: bind::State,
     render: render::State,
@@ -102,6 +107,8 @@ pub(super) struct Worker {
 /// Observable effects. A null returned handle also covers void operations.
 #[derive(Debug, PartialEq, Eq, Serialize)]
 pub struct Outcome {
+    #[serde(skip_serializing_if = "Option::is_none")]
+    cleanup: Option<cleanup::Status>,
     #[serde(skip_serializing_if = "Option::is_none")]
     texture_progress: Option<(i32, bool)>,
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -120,7 +127,18 @@ impl Worker {
         self.tasks.push_back(Task::Clear);
     }
     fn run_one(&mut self, closed: bool, calls: &mut Vec<Request>) -> Option<i32> {
-        match self.tasks.pop_front() {
+        let next = self.tasks.pop_front();
+        // TAx case 20 and TAr.run prepare MX4 via T11.A04. TC2.call does not.
+        if !closed
+            && !matches!(
+                next,
+                None | Some(Task::Acquire(_) | Task::Unbind(_, true) | Task::Cleanup)
+            )
+        {
+            self.context = true;
+        }
+        match next {
+            Some(Task::Cleanup) => self.cleanup(calls),
             Some(Task::Settings(state)) if !closed => self.apply_settings(state, calls),
             Some(Task::Resize(id, size, draw)) if !closed => self.resize(id, size, draw, calls),
             Some(Task::Unbind(id, sync)) if sync || !closed => self.unbind(id, calls),
@@ -245,6 +263,7 @@ impl Worker {
             }
         }
         Outcome {
+            cleanup: self.cleanup,
             texture_progress: self.render.progress,
             native_code,
             // T12.resetBlackScreen returns zero even when A07 skips submission.

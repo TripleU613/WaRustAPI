@@ -58,6 +58,10 @@ enum Value {
 }
 
 impl Query {
+    pub(super) fn after_cleanup(mut self) -> Self {
+        self.initialized = false;
+        self
+    }
     pub(super) fn read(self, released: bool) -> Outcome {
         let mut wait_limit_ms = None;
         // T12 scalar getters check only A0I. Preserve binary32 payloads verbatim.

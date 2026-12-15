@@ -105,11 +105,19 @@ impl Trace {
                 );
             }
             Operation::Brightness(query) => {
+                let query = if textures.cleaned() {
+                    query.after_cleanup()
+                } else {
+                    query
+                };
                 return Effect::Brightness(
                     query.read(self.port.as_ref().is_some_and(|p| p.released)),
                 );
             }
             Operation::Port(event) => {
+                if let engine_callbacks::Event::Release(_, accepted) = event {
+                    textures.schedule_cleanup(accepted);
+                }
                 if matches!(event, engine_callbacks::Event::Clear)
                     && !self.port.as_ref().is_some_and(|p| p.released)
                 {
@@ -151,7 +159,7 @@ impl Trace {
                 Setting::Edges(args, a, b) => self.state.edges = Some((args, a, b)),
                 // These three methods check T11.A0I and bypass T12.A01.
                 Setting::Interval(_) | Setting::PixelStep(_) | Setting::Overexposure(_) => {
-                    return if ready {
+                    return if ready && !textures.cleaned() {
                         Effect::Direct(setting)
                     } else {
                         Effect::Skipped

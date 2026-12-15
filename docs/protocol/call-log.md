@@ -3475,3 +3475,26 @@ engine queues the transferred snapshot. Explicit bind scale and resize black
 observations remain fallbacks when no full settings snapshot has run.
 
 **Unknown** actual worker timing, rejection races and driver rendering.
+
+### T11 worker cleanup
+
+**Confirmed** in [Android 2.26.43.72](apk/2.26.43.72-call-engine-cleanup/).
+T12.release sets A0J once, invalidates A0K and submits TB2 case 10 before
+executor shutdown. Rejection does not undo A0J. Unlike TAx.run case 20 and
+TAr.run, TB2.run at 0d76 does not recheck A0A. It disposes A06 via Seu.A01,
+clears the reference and releases Tbe only if A0I changes from true to false.
+T11.A05 detaches and destroys an existing surface. If A04 holds an MX4,
+MX4.A05 checks for a remaining surface, detaches again, destroys the context,
+releases the thread and terminates the display. TB2 then clears A04.
+
+**Inferred** offline apk-call-orientation engine operations
+`{"port":{"release":[false,true]}}` and `{"texture":{"drain":true}}`.
+Drain older jobs first. Texture outcomes report queued, complete or rejected.
+A rejected submission leaves the resources in the model. Successful cleanup
+forces subsequent brightness reads and direct enhancement guards to use
+uninitialized state. Resource presence follows prior worker history, assuming
+successful T11.A04 context creation and normal teardown. The first release
+argument controls callback shutdown independently of renderer initialization.
+
+**Unknown** actual driver failures, native resource lifetimes, concurrent
+worker execution at the instant of release and physical display output.
