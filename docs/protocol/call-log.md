@@ -3546,3 +3546,28 @@ and no concurrent callback between explicit delivery steps.
 
 **Unknown** actual scheduling latency, rejected executor work and races
 with already-running callbacks.
+
+### T12 integrated surface routing
+
+**Confirmed** in [Android 2.26.43.72](apk/2.26.43.72-call-engine-routing/).
+T12.CKg forwards ADm to the active engine. onSurfaceSizeChanged forwards
+Ca9 only for the current window. onSurfaceDestroyed clears the snapshot
+before choosing CuL or CuK. During transfer A00 removes the old Cfb callback
+before CuL. With a window present it calls ADm and Ca9 on the replacement
+before ABh and callback installation. Thus old primary work completed by
+CuL cannot submit a new notification through the disconnected callback.
+
+**Inferred** integrated apk-call-orientation sequence
+`{"surface":{"available":[1,{"window":{"surface":true},"driver":"ready"},null]}}`,
+`{"texture":{"drain":false}}`, `{"surface":{"connect":7}}`, `"deliver"`.
+The earlier ready event survives. Synchronous detach destroys the primary
+surface without adding an unbound event. Surface effects contain ordered
+engine calls and primary worker outcomes. Returning to primary queues bind,
+resize and settings in order. Inputs assume accepted submissions, successful
+synchronous waits and no concurrent worker execution during a transfer
+except jobs drained by CuL. The route operation retains its call-only view
+of surface changes. Use surface throughout an integrated lifecycle to avoid
+submitting texture operations twice.
+
+**Unknown** secondary worker implementation, actual scheduling and
+driver outcomes. Secondary calls remain visible in the engine list.

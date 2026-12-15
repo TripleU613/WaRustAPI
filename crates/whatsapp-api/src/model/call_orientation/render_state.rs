@@ -15,6 +15,9 @@ pub mod engine_switch;
 /// T12 primary surface texture lifecycle.
 #[path = "engine_texture.rs"]
 pub mod engine_texture;
+/// Route surface changes into the primary worker.
+#[path = "engine_routing.rs"]
+pub mod routing;
 
 /// SjQ.A07 initializes numeric fields to zero and nested settings to null.
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize)]
@@ -39,6 +42,8 @@ pub struct State {
 #[derive(Debug, Clone, Copy, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum Operation {
+    /// Surface routing with worker observations.
+    Surface(routing::Event),
     /// Deliver the next callback scheduled by the primary GL worker.
     Deliver,
     /// Submit or run a primary texture task.
@@ -63,6 +68,8 @@ pub enum Operation {
 #[derive(Debug, PartialEq, Eq, Serialize)]
 #[serde(rename_all = "snake_case")]
 pub enum Effect {
+    /// Engine calls and primary worker outcomes in their respective orders.
+    Surface(Vec<engine_switch::Call>, Vec<engine_texture::Outcome>),
     /// Texture cache, pending work and GL effects.
     Texture(engine_texture::Outcome),
     /// Primary measurement result.
@@ -99,6 +106,18 @@ pub struct Trace {
     pub effects: Vec<Effect>,
 }
 impl Trace {
+    fn route_event(&mut self, event: engine_switch::Event) -> Effect {
+        let result = self.route.get_or_insert_default().step(event, self.state);
+        // A00 resets A0A on an actual engine transfer only.
+        if let Effect::Engine(calls) = &result
+            && calls.contains(&engine_switch::Call::ClearStarted)
+            && let Some(port) = &mut self.port
+        {
+            port.started = false;
+        }
+        result
+    }
+
     fn step(
         &mut self,
         op: Operation,
@@ -152,17 +171,8 @@ impl Trace {
                     .get_or_insert_default()
                     .step(event, remote, &mut self.route);
             }
-            Operation::Route(event) => {
-                let result = self.route.get_or_insert_default().step(event, self.state);
-                // A00 resets A0A on an actual engine transfer only.
-                if let Effect::Engine(calls) = &result
-                    && calls.contains(&engine_switch::Call::ClearStarted)
-                    && let Some(port) = &mut self.port
-                {
-                    port.started = false;
-                }
-                return result;
-            }
+            Operation::Route(event) => return self.route_event(event),
+            Operation::Surface(event) => return self.surface(event, textures, callbacks),
             Operation::Scale(value, guard) => {
                 // setScaleTypeForVR writes A03 first. The jump at 004e
                 // re-enters the update path for any nonzero scale.
