@@ -4,6 +4,9 @@ use serde::{Deserialize, Serialize};
 /// Video enhancement setters and brightness measurements.
 #[path = "enhancement.rs"]
 pub mod enhancement;
+/// Passthrough callback delivery.
+#[path = "passthrough.rs"]
+pub mod passthrough;
 /// Synchronous surface checks and black-screen reset.
 #[path = "surface_queries.rs"]
 pub mod surface_queries;
@@ -78,6 +81,12 @@ pub enum Operation {
 #[derive(Debug, PartialEq, Eq, Serialize)]
 #[serde(rename_all = "snake_case")]
 pub enum Request {
+    /// T13 attempts to enqueue message 10.
+    QueueManager(Option<u32>),
+    /// RQQ posts TAx case 19.
+    PostManager(Option<u32>),
+    /// TAx writes A04.
+    SetManager(Option<u32>),
     /// Forwarded renderer setting.
     Enhance(enhancement::Setting),
     /// Direct renderer getter.
@@ -213,7 +222,7 @@ pub enum ResultCode {
     WindowNotReady,
     /// Renderer declined the background.
     BackgroundRejected,
-    /// No pending message 1, 2, 3 or 8.
+    /// No pending message 1, 2, 3, 8 or 10.
     NoWindowMessage,
     /// TBm.call result.
     Setup(i32),

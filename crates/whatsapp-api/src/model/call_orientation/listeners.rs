@@ -33,7 +33,9 @@ pub(super) struct Registry {
     members: BTreeSet<u32>,
     pub(super) delegate: bool,
     reference: bool,
-    window: Option<u32>,
+    pub(super) window: Option<u32>,
+    pub(super) dimensions: (i32, i32),
+    pub(super) manager: Option<u32>,
     connected: Option<bool>,
 }
 
@@ -106,7 +108,10 @@ impl Registry {
             Event::Remove(id) => {
                 self.members.remove(&id);
             }
-            Event::Delegate(value) => self.delegate = value,
+            Event::Delegate(value) => {
+                self.delegate = value;
+                self.manager = None;
+            }
             Event::Collected => self.window = None,
             _ if released => {}
             Event::Available(id, result, remote, preview) => {
@@ -117,6 +122,7 @@ impl Registry {
                 self.finish(id, result, remote, preview, calls);
             }
             Event::Destroy(id, valid, remote) if self.window == Some(id) => {
+                self.dimensions = (0, 0);
                 if self.delegate {
                     calls.push(Request::DelegateDestroy(id));
                 } else if valid {
@@ -133,6 +139,8 @@ impl Registry {
                 if self.delegate {
                     calls.push(Request::DelegateSize(id, w, h));
                 }
+                // T13 writes A02 and A00 before attempting the post.
+                self.dimensions = (w, h);
                 // onSurfaceSizeChanged removes message 1 then submits replacement dimensions.
                 self.enqueue(
                     Pending::Size(w, h),

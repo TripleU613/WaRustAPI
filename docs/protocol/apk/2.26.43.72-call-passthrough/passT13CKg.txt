@@ -1,0 +1,71 @@
+# APK-derived structural disassembly: LX/T13;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method CKg(VL) flags=0x1 registers=6
+  # full signature: LX/T13;->CKg(Ljava/lang/Object;)V
+  0000..0004 op=55 iget-boolean v0, v4, LX/T13;->A0O:Z
+  0004..0008 op=39 if-nez v0, +0x53
+  0008..000c op=54 iget-object v0, v4, LX/T13;->A0M:Ljava/lang/ref/WeakReference;
+  000c..000e op=12 const/4 v2, #0x1
+  000e..0010 op=12 const/4 v3, #0x0
+  0010..0014 op=38 if-eqz v0, +0x5a
+  0014..0018 op=54 iget-object v0, v4, LX/T13;->A0M:Ljava/lang/ref/WeakReference;
+  0018..001c op=38 if-eqz v0, +0xe
+  001c..0020 op=54 iget-object v0, v4, LX/T13;->A0M:Ljava/lang/ref/WeakReference;
+  0020..0026 op=6e invoke-virtual {v0}, Ljava/lang/ref/Reference;->get()Ljava/lang/Object;
+  0026..0028 op=0c move-result-object v0
+  0028..002e op=71 invoke-static {v0, v5}, LX/09W;->A00(Ljava/lang/Object;Ljava/lang/Object;)Z
+  002e..0030 op=0a move-result v0
+  0030..0034 op=39 if-nez v0, +0x4a
+  0034..0036 op=12 const/4 v1, #0x1
+  0036..003a op=54 iget-object v0, v4, LX/T13;->A04:LX/TYU;
+  003a..003e op=39 if-nez v0, +0x43
+  003e..0042 op=22 new-instance v0, LX/TBm;
+  0042..0048 op=70 invoke-direct {v0, v4, v5, v1}, LX/TBm;-><init>(LX/T13;Ljava/lang/Object;Z)V
+  0048..004e op=71 invoke-static {v4, v0}, LX/T13;->A02(LX/T13;Ljava/util/concurrent/Callable;)I
+  004e..0050 op=0a move-result v1
+  0050..0054 op=5c iput-boolean v3, v4, LX/T13;->A0P:Z
+  0054..0058 op=39 if-nez v1, +0x3a
+  0058..005c op=55 iget-boolean v0, v4, LX/T13;->A08:Z
+  005c..0060 op=39 if-nez v0, +0x28
+  0060..0064 op=5c iput-boolean v2, v4, LX/T13;->A08:Z
+  0064..0068 op=54 iget-object v0, v4, LX/T13;->A0C:LX/TZl;
+  0068..006e op=72 invoke-interface {v0, v4}, LX/TZl;->BqG(Lcom/whatsapp/calling/infra/videoport/VideoPort;)V
+  006e..0074 op=71 invoke-static {v5}, LX/3q0;->A0y(Ljava/lang/Object;)Ljava/lang/ref/WeakReference;
+  0074..0076 op=0c move-result-object v0
+  0076..007a op=5b iput-object v0, v4, LX/T13;->A0M:Ljava/lang/ref/WeakReference;
+  007a..007e op=54 iget-object v0, v4, LX/T13;->A0C:LX/TZl;
+  007e..0084 op=72 invoke-interface {v0, v2}, LX/TZl;->CKf(Z)V
+  0084..0088 op=55 iget-boolean v0, v4, LX/T13;->A0K:Z
+  0088..008c op=38 if-eqz v0, +0x11
+  008c..0090 op=54 iget-object v0, v4, LX/T13;->A04:LX/TYU;
+  0090..0094 op=39 if-nez v0, +0xd
+  0094..0098 op=54 iget-object v1, v4, LX/T13;->A09:Landroid/os/Handler;
+  0098..009c op=13 const/16 v0, #0x8
+  009c..00a2 op=71 invoke-static {v4, v0}, LX/TB2;->A00(Ljava/lang/Object;I)LX/TB2;
+  00a2..00a4 op=0c move-result-object v0
+  00a4..00aa op=6e invoke-virtual {v1, v0}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
+  00aa..00ac op=0e return-void
+  00ac..00b0 op=55 iget-boolean v0, v4, LX/T13;->A0L:Z
+  00b0..00b4 op=38 if-eqz v0, -0x21
+  00b4..00b8 op=54 iget-object v0, v4, LX/T13;->A0C:LX/TZl;
+  00b8..00be op=72 invoke-interface {v0, v4}, LX/TZl;->COJ(Lcom/whatsapp/calling/infra/videoport/VideoPort;)V
+  00be..00c0 op=28 goto -0x28
+  00c0..00c2 op=12 const/4 v1, #0x0
+  00c2..00c4 op=28 goto -0x39
+  00c4..00c6 op=12 const/4 v1, #0x0
+  00c6..00c8 op=28 goto -0x48
+  00c8..00cc op=1a const-string v0, "voip/CoreVideoPort/onSurfaceAvailable failed to create surface ("
+  00cc..00d2 op=71 invoke-static {v1, v0}, LX/1Xl;->A14(ILjava/lang/String;)Ljava/lang/StringBuilder;
+  00d2..00d4 op=0c move-result-object v1
+  00d4..00d8 op=1a const-string v0, ") for "
+  00d8..00de op=6e invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  00de..00e2 op=54 iget-object v0, v4, LX/T13;->A0D:Lcom/whatsapp/infra/core/jid/Jid;
+  00e2..00e8 op=71 invoke-static {v0, v1}, LX/DBb;->A0v(Ljava/lang/Object;Ljava/lang/StringBuilder;)Ljava/lang/String;
+  00e8..00ea op=0c move-result-object v0
+  00ea..00f0 op=71 invoke-static {v0}, Lcom/whatsapp/infra/logging/Log;->w(Ljava/lang/String;)V
+  00f0..00f2 op=0e return-void
+  # exception table: 0 try range(s)
+.end method

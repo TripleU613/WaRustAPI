@@ -1,4 +1,4 @@
-//! Android 2.26.43.72 RQQ messages 1, 2, 3 and 8 plus TA1 case 1.
+//! Android 2.26.43.72 RQQ messages 1, 2, 3, 8 and 10 plus TA1 case 1.
 use super::{Handles, Request, ResultCode};
 use serde::Deserialize;
 use std::collections::VecDeque;
@@ -7,6 +7,10 @@ use std::collections::VecDeque;
 #[derive(Debug, Clone, Copy, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum Event {
+    /// Nullable manager ordinal and message 10 acceptance.
+    Manager(Option<u32>, bool),
+    /// Run the next TAx callback with explicit handler outcomes.
+    Handoff(super::passthrough::Delivery),
     /// Scale type, optional setScaleTypeForVR write, fallback initialization and post acceptance.
     Scale(i32, Option<bool>, bool, bool),
     /// T13.BrE delegates to setCornerRadius. Raw float bits and handler acceptance.
@@ -24,10 +28,16 @@ pub enum Event {
 pub(super) struct Messages {
     pub(super) black: bool,
     pub(super) vr: Option<bool>,
-    pub(super) callbacks: VecDeque<(i32, i32)>,
+    pub(super) callbacks: VecDeque<Callback>,
 }
 
+#[derive(Clone, Copy)]
+pub(super) enum Callback {
+    Size(i32, i32),
+    Manager(Option<u32>),
+}
 pub(in crate::model::call_orientation) enum Pending {
+    Manager(Option<u32>),
     Size(i32, i32),
     Scale(i32),
     Radius(u32),
@@ -63,15 +73,29 @@ impl Handles {
                     .enqueue(Pending::Radius(bits), posted);
             }
             Event::Black(value) => self.messages.black = value,
-            Event::Callback => {
-                if let Some((w, h)) = self.messages.callbacks.pop_front() {
-                    // TA1.run 03d8..03f2 retains both posted arguments.
+            Event::Manager(id, posted) => {
+                calls.push(Request::QueueManager(id));
+                self.counters.registry.enqueue(Pending::Manager(id), posted);
+            }
+            Event::Handoff(input) => return self.handoff(input, calls),
+            Event::Callback => match self.messages.callbacks.front().copied() {
+                Some(Callback::Manager(_)) => return ResultCode::MissingDelivery,
+                Some(Callback::Size(w, h)) => {
+                    self.messages.callbacks.pop_front();
                     calls.push(Request::WindowSizeCallback(w, h));
                 }
-            }
+                None => {}
+            },
             Event::Dispatch(ready, accepted, posted) => {
                 let ready = self.initialized.unwrap_or(ready);
                 match self.counters.registry.pending.pop_front() {
+                    Some(Pending::Manager(id)) => {
+                        // RQQ 00ba..00d2 posts case 19 even for a null manager.
+                        calls.push(Request::PostManager(id));
+                        if posted {
+                            self.messages.callbacks.push_back(Callback::Manager(id));
+                        }
+                    }
                     Some(Pending::Scale(value)) => {
                         // RQQ 027c..02c8 checks A07, without repeating the VR gate.
                         if !ready || !self.surface {
@@ -111,7 +135,7 @@ impl Handles {
                         calls.push(Request::SetWindow(0, 0, w, h));
                         calls.push(Request::PostWindowSize(w, h));
                         if posted {
-                            self.messages.callbacks.push_back((w, h));
+                            self.messages.callbacks.push_back(Callback::Size(w, h));
                         }
                     }
                     None => return ResultCode::NoWindowMessage,

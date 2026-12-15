@@ -3104,7 +3104,7 @@ T13.onSurfaceSizeChanged replaces message 1 for the current unreleased window. R
 [{"window_message":{"black":true}},{"listener":{"size":[1,320,240]}},{"window_message":{"dispatch":[true,true,true]}},{"window_message":{"dispatch":[true,true,true]}},{"window_message":"callback"}]
 ```
 
-Dispatch inputs supply fallback readiness, background acceptance and callback post acceptance. Each dispatch consumes the oldest surviving message of types 1, 2, 3 and 8. Run these turns before a queued safe cleanup or the model returns missing_delivery. Accepted callbacks run independently in posting order.
+Dispatch inputs supply fallback readiness, background acceptance and callback post acceptance. Each dispatch consumes the oldest surviving message of types 1, 2, 3, 8 and 10. Run these turns before a queued safe cleanup or the model returns missing_delivery. Accepted callbacks run independently in posting order.
 
 **Unknown** device scheduling relative to other handler work and actual GPU output. This trace records calls offline.
 
@@ -3153,3 +3153,19 @@ T13 directly forwards getAverageBrightness, getCompositeBrightnessAvg, getEnhanc
 ```
 
 **Unknown** native pixel transformations, device measurements and filter quality.
+
+### Passthrough video
+
+**Confirmed** in Android 2.26.43.72 [retained methods](apk/2.26.43.72-call-passthrough/). T13.setPassthroughVideoPortCallback replaces message 10, including a null payload. RQQ.handleMessage posts TAx case 19 to the main handler. TAx.run (08f8–099a) ignores released ports and identical references. A new manager becomes A04 before hasValidSurface. When valid, TC2.call case 25 invokes A06 to remove the EGL surface. A surviving weak window then receives the latest dimensions through the delegate. The branch at 0928 reaches A04 even for an invalid surface, so render-start notification can still occur.
+
+Clearing a manager with a surviving window calls CKg and then onSurfaceSizeChanged. T13 caches dimensions before posting size changes and zeros them on matching destruction.
+
+**Inferred** stable ordinals represent manager identity. Separate render and main queues preserve accepted posts. A size callback uses callback, a manager callback uses handoff. A mismatched turn or missing restore setup for a surviving window returns missing_delivery without consuming the callback. The following operations attach after draining pending setup work.
+
+```json
+[{"window_message":{"manager":[7,true]}},{"window_message":{"dispatch":[false,false,true]}},{"window_message":{"handoff":{"checked":true,"removed":true,"detach":true}}}]
+```
+
+For removal use null instead of 7 and provide restore with the current window id and resized for the size post. Omitted observations default to false.
+
+**Unknown** actual thread interleaving, native surface behavior and delegate output.
