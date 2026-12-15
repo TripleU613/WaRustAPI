@@ -1,0 +1,32 @@
+# APK-derived structural disassembly: LX/T11;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A0B(ZL) flags=0x19 registers=2
+  # full signature: LX/T11;->A0B(Ljava/lang/Object;)Z
+  0000..0004 op=20 instance-of v0, v1, Landroid/view/Surface;
+  0004..0008 op=38 if-eqz v0, +0x9
+  0008..000c op=1f check-cast v1, Landroid/view/Surface;
+  000c..0012 op=6e invoke-virtual {v1}, Landroid/view/Surface;->isValid()Z
+  0012..0014 op=0a move-result v0
+  0014..0016 op=0f return v0
+  0016..001a op=20 instance-of v0, v1, Landroid/graphics/SurfaceTexture;
+  001a..001e op=38 if-eqz v0, +0x16
+  001e..0022 op=1f check-cast v1, Landroid/graphics/SurfaceTexture;
+  0022..0024 op=12 const/4 v0, #0x0
+  0024..002a op=71 invoke-static {v1, v0}, LX/00l;->A09(Ljava/lang/Object;I)V
+  002a..0030 op=71 invoke-static {}, LX/00c;->A02()Z
+  0030..0032 op=0a move-result v0
+  0032..0036 op=38 if-eqz v0, +0x8
+  0036..003c op=71 invoke-static {v1}, LX/SAG;->A00(Landroid/graphics/SurfaceTexture;)Z
+  003c..003e op=0a move-result v0
+  003e..0042 op=38 if-eqz v0, +0x7
+  0042..0044 op=12 const/4 v0, #0x1
+  0044..0046 op=0f return v0
+  0046..004a op=38 if-eqz v1, +0x3
+  004a..004c op=28 goto -0x4
+  004c..004e op=12 const/4 v0, #0x0
+  004e..0050 op=0f return v0
+  # exception table: 0 try range(s)
+.end method

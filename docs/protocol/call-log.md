@@ -3369,3 +3369,28 @@ thread. A released EGL object models an exception before the A06 assignment.
 
 **Unknown** actual worker races, callback delivery timing, native pixels
 and graphics driver results.
+
+### T12 texture frames
+
+**Confirmed** in [Android 2.26.43.72](apk/2.26.43.72-call-engine-render/).
+T12.renderTexture writes the holder and two arguments to the reusable
+T11.A0G (RoN) before TAr.A00. It discards the wait result. TAr.run
+increments T11.A02 and sets A08 before checking A09 readiness and window
+validity. Seu.A02 rejects name zero, otherwise updates the texture image,
+adjusts its matrix with A05 and A04 and calls Tbe.renderOesTexture.
+Only after that succeeds does TAr clear A08, before swapping. The first
+successful swap sets the same A09 flag as native frames and invokes A0L
+when present. A failed swap leaves the start flag unchanged.
+
+**Inferred** offline apk-call-orientation engine operations
+`{"texture":{"create":{"ready":7}}}` then
+`{"texture":{"render":[0,[640,480],"ready",{"initialized":true,"egl":{"surface":true},"invalidated":false,"window":"other"},[1,0]]}}`.
+Use previously allocated holder ordinals, including released ones. The final
+pair supplies holder turns at execution. texture_progress reports the
+attempt count and deferred update flag after the first worker attempt.
+The model assumes a callback is installed and the same serialized timing
+as [native frames](#t12-native-frames). Counts cover one stable surface
+interval without a T11.A06 rebind.
+
+**Unknown** driver exceptions, physical texture contents and actual worker
+timing. The diagnostic models the transform operations on an external image.

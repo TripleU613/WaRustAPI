@@ -85,6 +85,16 @@ pub enum Operation {
 #[derive(Debug, PartialEq, Eq, Serialize)]
 #[serde(rename_all = "snake_case")]
 pub enum Request {
+    /// TAr.run skipped a texture frame before Seu.A02.
+    TextureNotReady,
+    /// A0K or A0B rejected the current texture window.
+    TextureInvalidated,
+    /// Seu.A02 found a released texture name.
+    TextureStale,
+    /// MX4.A01 failed after the OES draw.
+    TextureEglReleased,
+    /// TAr.run logged an unsuccessful texture swap.
+    TextureSwapFailed,
     /// RoO.A06 after a TAr worker invocation.
     NativeResult(i32),
     /// T11.A0L receives T0x on the first successful swap.

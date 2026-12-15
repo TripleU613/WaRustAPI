@@ -13,6 +13,8 @@ pub mod reset;
 #[derive(Debug, Clone, Copy, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum Action {
+    /// T12.renderTexture holder, arguments, wait, worker snapshot and Seu turns.
+    Render(usize, [i32; 2], native::Wait, reset::Frame, [i32; 2]),
     /// T12.renderNativeFrame arguments, wait outcome and worker state.
     Native(i64, [i32; 5], native::Wait, reset::Frame),
     /// T12.resetBlackScreen with a worker-time snapshot.
@@ -57,7 +59,11 @@ pub enum Completion {
     Cancelled,
 }
 
+#[path = "engine_render.rs"]
+mod render;
+
 enum Task {
+    Render(reset::Frame, [i32; 2]),
     Native(reset::Frame),
     Clear,
     Reset(reset::Frame),
@@ -67,6 +73,7 @@ enum Task {
 
 #[derive(Default)]
 pub(super) struct Worker {
+    render: render::State,
     native: native::State,
     cache: Holders,
     tasks: VecDeque<Task>,
@@ -75,6 +82,8 @@ pub(super) struct Worker {
 /// Observable effects. A null returned handle also covers void operations.
 #[derive(Debug, PartialEq, Eq, Serialize)]
 pub struct Outcome {
+    #[serde(skip_serializing_if = "Option::is_none")]
+    texture_progress: Option<(i32, bool)>,
     #[serde(skip_serializing_if = "Option::is_none")]
     native_code: Option<i32>,
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -90,11 +99,12 @@ impl Worker {
     pub(super) fn clear_started(&mut self) {
         self.tasks.push_back(Task::Clear);
     }
-    fn run_one(&mut self, closed: bool, calls: &mut Vec<Request>) {
+    fn run_one(&mut self, closed: bool, calls: &mut Vec<Request>) -> Option<i32> {
         match self.tasks.pop_front() {
+            Some(Task::Render(frame, turns)) if !closed => self.draw_texture(frame, turns, calls),
             Some(Task::Clear) if !closed => self.native.started = false,
             Some(Task::Native(frame)) if !closed => {
-                self.native.draw(frame, calls);
+                return Some(self.native.draw(frame, calls));
             }
             Some(Task::Reset(frame)) if !closed => frame.draw(calls),
             // TC2.call case 32 invokes TCz directly, without TAx's second check.
@@ -107,6 +117,33 @@ impl Worker {
             }
             _ => {}
         }
+        None
+    }
+    // TAr.A00 uses the same deadline and completion flag for both reusable tasks.
+    fn dispatch(
+        &mut self,
+        task: Task,
+        wait: native::Wait,
+        released: bool,
+        calls: &mut Vec<Request>,
+        code: &mut Option<i32>,
+    ) -> Option<u32> {
+        use native::Wait;
+        if released || matches!(wait, Wait::Rejected | Wait::Shutdown) {
+            return None;
+        }
+        if matches!(wait, Wait::Timeout | Wait::Interrupted) {
+            self.tasks.push_back(task);
+        } else {
+            while !self.tasks.is_empty() {
+                self.run_one(false, calls);
+            }
+            if matches!(wait, Wait::Ready) {
+                self.tasks.push_back(task);
+                *code = self.run_one(false, calls);
+            }
+        }
+        Some(5000)
     }
     pub(super) fn step(&mut self, action: Action, released: bool) -> Outcome {
         let mut calls = Vec::new();
@@ -117,21 +154,27 @@ impl Worker {
             Action::Native(pointer, args, wait, frame) => {
                 self.native.arguments = (pointer, args);
                 native_code = Some(-8);
-                if !released && !matches!(wait, native::Wait::Rejected | native::Wait::Shutdown) {
-                    wait_limit_ms = Some(5000);
-                    if matches!(wait, native::Wait::Timeout | native::Wait::Interrupted) {
-                        self.tasks.push_back(Task::Native(frame));
-                    } else {
-                        while !self.tasks.is_empty() {
-                            self.run_one(false, &mut calls);
-                        }
-                        if matches!(wait, native::Wait::Ready) {
-                            native_code = Some(self.native.draw(frame, &mut calls));
-                        }
-                    }
-                }
+                wait_limit_ms = self.dispatch(
+                    Task::Native(frame),
+                    wait,
+                    released,
+                    &mut calls,
+                    &mut native_code,
+                );
             }
-            Action::Drain(shutdown) => self.run_one(released || shutdown, &mut calls),
+            Action::Render(handle, args, wait, frame, turns) => {
+                self.render.arguments = (handle, args);
+                wait_limit_ms = self.dispatch(
+                    Task::Render(frame, turns),
+                    wait,
+                    released,
+                    &mut calls,
+                    &mut native_code,
+                );
+            }
+            Action::Drain(shutdown) => {
+                self.run_one(released || shutdown, &mut calls);
+            }
             _ if released => {}
             Action::Reset(Submission::Accepted, frame) => self.tasks.push_back(Task::Reset(frame)),
             Action::Reset(..) => {}
@@ -161,6 +204,7 @@ impl Worker {
             }
         }
         Outcome {
+            texture_progress: self.render.progress,
             native_code,
             // T12.resetBlackScreen returns zero even when A07 skips submission.
             reset_code: matches!(action, Action::Reset(..)).then_some(0),
