@@ -1,0 +1,25 @@
+# APK-derived structural disassembly: LX/MSu;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A00(L) flags=0x20001 registers=3
+  # full signature: LX/MSu;->A00()Landroid/view/Surface;
+  0000..0002 op=1d monitor-enter
+  0002..0006 op=54 iget-object v1, v2, LX/MSu;->A0C:Landroid/graphics/SurfaceTexture;
+  0006..000a op=54 iget-object v0, v2, LX/MSu;->A0H:Landroid/view/Surface;
+  000a..000e op=39 if-nez v0, +0xb
+  000e..0012 op=38 if-eqz v1, +0x9
+  0012..0016 op=22 new-instance v0, Landroid/view/Surface;
+  0016..001c op=70 invoke-direct {v0, v1}, Landroid/view/Surface;-><init>(Landroid/graphics/SurfaceTexture;)V
+  001c..0020 op=5b iput-object v0, v2, LX/MSu;->A0H:Landroid/view/Surface;
+  0020..0024 op=54 iget-object v0, v2, LX/MSu;->A0H:Landroid/view/Surface;
+  0024..0026 op=1e monitor-exit
+  0026..0028 op=11 return-object v0
+  0028..002a op=0d move-exception v0
+  002a..002c op=1e monitor-exit
+  002c..002e op=27 throw v0
+  # exception table: 2 try range(s)
+  # catch <all> code_units 0001..0012 -> 0014
+  # catch <all> code_units 0015..0016 -> 0014
+.end method

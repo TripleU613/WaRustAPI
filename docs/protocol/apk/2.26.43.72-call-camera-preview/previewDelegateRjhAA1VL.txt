@@ -1,0 +1,26 @@
+# APK-derived structural disassembly: LX/Rjh;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method AA1(VL) flags=0x1 registers=5
+  # full signature: LX/Rjh;->AA1(LX/TZC;)V
+  0000..0004 op=54 iget-object v0, v3, LX/Rjh;->A04:LX/SfL;
+  0004..000a op=6e invoke-virtual {v0, v4}, LX/SfL;->A02(Ljava/lang/Object;)Z
+  000a..000c op=0a move-result v0
+  000c..0010 op=38 if-eqz v0, +0x1d
+  0010..0014 op=54 iget-object v0, v3, LX/Rjh;->A07:Landroid/view/View;
+  0014..0018 op=38 if-eqz v0, +0x7
+  0018..001c op=54 iget-object v0, v3, LX/Rjh;->A07:Landroid/view/View;
+  001c..0022 op=72 invoke-interface {v4, v0}, LX/TZC;->CAD(Landroid/view/View;)V
+  0022..0026 op=54 iget-object v2, v3, LX/Rjh;->A08:LX/MSu;
+  0026..002a op=38 if-eqz v2, +0x10
+  002a..0030 op=72 invoke-interface {v4, v2}, LX/TZC;->CA6(LX/MSu;)V
+  0030..0034 op=52 iget v1, v3, LX/Rjh;->A06:I
+  0034..0038 op=52 iget v0, v3, LX/Rjh;->A05:I
+  0038..003c op=3d if-lez v1, +0x7
+  003c..0040 op=3d if-lez v0, +0x5
+  0040..0046 op=72 invoke-interface {v4, v2, v1, v0}, LX/TZC;->CA8(LX/MSu;II)V
+  0046..0048 op=0e return-void
+  # exception table: 0 try range(s)
+.end method

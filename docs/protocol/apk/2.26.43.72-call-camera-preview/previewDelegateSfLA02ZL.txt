@@ -1,0 +1,38 @@
+# APK-derived structural disassembly: LX/SfL;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A02(ZL) flags=0x20001 registers=5
+  # full signature: LX/SfL;->A02(Ljava/lang/Object;)Z
+  0000..0002 op=1d monitor-enter
+  0002..0006 op=54 iget-object v0, v3, LX/SfL;->A00:Ljava/util/List;
+  0006..000c op=72 invoke-interface {v0, v4}, Ljava/util/List;->contains(Ljava/lang/Object;)Z
+  000c..000e op=0a move-result v0
+  000e..0012 op=38 if-eqz v0, +0x5
+  0012..0014 op=1e monitor-exit
+  0014..0016 op=12 const/4 v0, #0x0
+  0016..0018 op=0f return v0
+  0018..001c op=54 iget-object v0, v3, LX/SfL;->A00:Ljava/util/List;
+  001c..0022 op=72 invoke-interface {v0}, Ljava/util/List;->size()I
+  0022..0024 op=0a move-result v0
+  0024..0026 op=12 const/4 v2, #0x1
+  0026..002a op=d8 add-int/lit8 v0, v0, #0x1
+  002a..0030 op=71 invoke-static {v0}, LX/3q0;->A10(I)Ljava/util/ArrayList;
+  0030..0032 op=0c move-result-object v1
+  0032..0036 op=54 iget-object v0, v3, LX/SfL;->A00:Ljava/util/List;
+  0036..003c op=6e invoke-virtual {v1, v0}, Ljava/util/AbstractCollection;->addAll(Ljava/util/Collection;)Z
+  003c..0042 op=6e invoke-virtual {v1, v4}, Ljava/util/AbstractCollection;->add(Ljava/lang/Object;)Z
+  0042..0048 op=71 invoke-static {v1}, Ljava/util/Collections;->unmodifiableList(Ljava/util/List;)Ljava/util/List;
+  0048..004a op=0c move-result-object v0
+  004a..004e op=5b iput-object v0, v3, LX/SfL;->A00:Ljava/util/List;
+  004e..0050 op=1e monitor-exit
+  0050..0052 op=0f return v2
+  0052..0054 op=0d move-exception v0
+  0054..0056 op=1e monitor-exit
+  0056..0058 op=27 throw v0
+  # exception table: 3 try range(s)
+  # catch <all> code_units 0001..0009 -> 0029
+  # catch <all> code_units 000c..0027 -> 0029
+  # catch <all> code_units 002a..002b -> 0029
+.end method

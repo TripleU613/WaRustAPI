@@ -3,6 +3,9 @@ use super::{
     Effect, delivery::Queue, engine_callbacks::Event, engine_switch::Call,
     engine_texture::reset::Window,
 };
+/// Rjh preview lifecycle.
+#[path = "camera_preview.rs"]
+pub mod preview;
 use serde::Serialize;
 use std::collections::BTreeMap;
 
@@ -28,11 +31,20 @@ pub struct Camera {
     pub(super) window: Option<Window>,
     engines: BTreeMap<u32, Engine>,
     calls: Vec<Delegate>,
+    #[serde(skip_serializing_if = "BTreeMap::is_empty")]
+    previews: BTreeMap<u32, preview::State>,
 }
 
 impl Camera {
+    pub(super) fn preview(&mut self, id: u32, action: preview::Action) -> Effect {
+        if id == 0 {
+            return Effect::Skipped;
+        }
+        self.previews.entry(id).or_default().apply(action);
+        Effect::Preview
+    }
     pub(super) fn unused(&self) -> bool {
-        self.engines.is_empty()
+        self.engines.is_empty() && self.previews.is_empty()
     }
     pub(super) fn unsubscribe(&mut self) {
         for engine in self.engines.values_mut() {
@@ -70,9 +82,15 @@ impl Camera {
                 // Ca9 dispatches Cia for SurfaceTexture and Cib for Surface.
                 match self.window {
                     Some(Window::Texture(..)) => {
+                        if let Some(p) = self.previews.get_mut(&id) {
+                            p.resize(preview::Source::Texture(window), size);
+                        }
                         self.calls.push(Delegate::Texture(id, window, size))
                     }
                     Some(Window::Surface(_)) => {
+                        if let Some(p) = self.previews.get_mut(&id) {
+                            p.resize(preview::Source::Surface(window), size);
+                        }
                         self.calls.push(Delegate::Surface(id, window, size))
                     }
                     _ => {}
@@ -83,6 +101,9 @@ impl Camera {
             }
             Call::Detach(id, _) | Call::Destroy(id, _) if id != 0 => {
                 // CuL delegates to CuK. CXA runs before A00 is checked.
+                if let Some(p) = self.previews.get_mut(&id) {
+                    p.clear();
+                }
                 self.calls.push(Delegate::Remove(id));
                 let engine = self.engines.entry(id).or_default();
                 if std::mem::take(&mut engine.attached) && engine.subscribed {

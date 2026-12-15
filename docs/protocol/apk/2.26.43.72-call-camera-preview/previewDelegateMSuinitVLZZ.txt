@@ -1,0 +1,21 @@
+# APK-derived structural disassembly: LX/MSu;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method <init>(VLZZ) flags=0x10001 registers=6
+  # full signature: LX/MSu;-><init>(Landroid/view/Surface;ZZ)V
+  0000..0006 op=70 invoke-direct {v2}, Ljava/lang/Object;-><init>()V
+  0006..0008 op=12 const/4 v1, #0x0
+  0008..000c op=59 iput v1, v2, LX/MSu;->A08:I
+  000c..0010 op=5b iput-object v3, v2, LX/MSu;->A0H:Landroid/view/Surface;
+  0010..0014 op=5c iput-boolean v1, v2, LX/MSu;->A02:Z
+  0014..0018 op=5c iput-boolean v4, v2, LX/MSu;->A01:Z
+  0018..001a op=12 const/4 v0, #0x1
+  001a..001e op=5c iput-boolean v0, v2, LX/MSu;->A0D:Z
+  001e..0022 op=5c iput-boolean v1, v2, LX/MSu;->A0E:Z
+  0022..0026 op=5c iput-boolean v1, v2, LX/MSu;->A0F:Z
+  0026..002a op=5c iput-boolean v5, v2, LX/MSu;->A00:Z
+  002a..002c op=0e return-void
+  # exception table: 0 try range(s)
+.end method

@@ -1,5 +1,7 @@
 **Animated WAS timing (2026-12-14, offline).** [Scalar keyframes](docs/protocol/sticker-packs.md#animated-time-remapping) support holds, linear segments, cubic easing and incoming control correction on backwards paths. Expressions and unsupported curves retain the host fallback.
 
+**Rjh preview (offline).** [Camera preview](docs/protocol/call-log.md#rjh-camera-preview) tracks listener replay and wrapper ownership. Runtime selection remains unknown.
+
 **T10 camera engine (offline).** [Secondary camera routing](docs/protocol/call-log.md#t10-camera-engine) handles surface and texture delegation, removal and first-frame callbacks. Camera output remains unverified.
 
 **T12 surface routing (offline).** [Integrated routing](docs/protocol/call-log.md#t12-integrated-surface-routing) connects primary surface events to the worker and callback queue. Secondary execution remains unverified.

@@ -3596,3 +3596,26 @@ the primary worker, queued callbacks require explicit delivery. The
 standalone route projection continues to record interface calls only.
 
 **Unknown** native camera output, actual frame arrivals and delegate errors.
+
+### Rjh camera preview
+
+**Confirmed** in [2.26.43.72](apk/2.26.43.72-call-camera-preview/).
+T10.Ca9 delegates to Cia or Cib. Rjh.Cia compares the texture directly
+and calls A02 (CA7) before disposing a replaced wrapper. Cib instead
+compares the result of MSu.A00 and disposes a mismatch without A02.
+Both attach a new wrapper via A01 (CA6) and publish dimensions via
+A03 (CA8), even on reuse. CXA resolves before detaching and disposing.
+MSu.A00 lazily constructs a Surface for a texture. MSu.A01 releases
+that owned Surface while leaving borrowed inputs alone. Rjh.AA1 and
+CYI use SfL.A02/A03 for ordered membership. Only a newly added listener
+gets attachment replay, with size replay requiring two positive dimensions.
+
+**Inferred** offline input for a viewless delegate. Insert
+`{"preview":[7,{"add":12}]}` before connecting engine 7 in the T10
+example. Listener 12 receives subsequent events in camera.previews.
+Use `{"preview":[7,"resolve"]}` for an explicit wrapper lookup.
+Window ordinals represent stable references within a kind. Generated
+Surfaces are assumed distinct from supplied ones.
+
+**Unknown** runtime delegate selection (RXN.Cia/Cib/CXA throw),
+native allocation failures and unreported access from listener code.

@@ -45,6 +45,8 @@ pub struct State {
 #[derive(Debug, Clone, Copy, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum Operation {
+    /// Select Rjh for a secondary engine and optionally act on its wrapper.
+    Preview(u32, camera::preview::Action),
     /// VoipLiteCamera reached its T10 first-frame check for this engine.
     CameraFrame(u32),
     /// Surface routing with worker observations.
@@ -73,6 +75,8 @@ pub enum Operation {
 #[derive(Debug, PartialEq, Eq, Serialize)]
 #[serde(rename_all = "snake_case")]
 pub enum Effect {
+    /// Applied an explicit Rjh input.
+    Preview,
     /// T10 emitted T0x for the camera ordinal.
     CameraStarted(u32),
     /// Engine calls and primary worker outcomes in their respective orders.
@@ -136,6 +140,7 @@ impl Trace {
         callbacks: &mut delivery::Queue,
     ) -> Effect {
         match op {
+            Operation::Preview(id, action) => return self.camera.preview(id, action),
             Operation::CameraFrame(id) => return self.camera.frame(id, callbacks),
             Operation::Deliver => {
                 let Some(event) = callbacks.pop() else {

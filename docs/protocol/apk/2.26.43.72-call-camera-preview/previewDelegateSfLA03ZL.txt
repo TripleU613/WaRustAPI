@@ -1,0 +1,46 @@
+# APK-derived structural disassembly: LX/SfL;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A03(ZL) flags=0x20001 registers=8
+  # full signature: LX/SfL;->A03(Ljava/lang/Object;)Z
+  0000..0002 op=1d monitor-enter
+  0002..0006 op=54 iget-object v0, v6, LX/SfL;->A00:Ljava/util/List;
+  0006..000c op=72 invoke-interface {v0, v7}, Ljava/util/List;->contains(Ljava/lang/Object;)Z
+  000c..000e op=0a move-result v0
+  000e..0010 op=12 const/4 v5, #0x0
+  0010..0014 op=38 if-eqz v0, +0x33
+  0014..0018 op=54 iget-object v0, v6, LX/SfL;->A00:Ljava/util/List;
+  0018..001e op=72 invoke-interface {v0}, Ljava/util/List;->size()I
+  001e..0020 op=0a move-result v4
+  0020..0024 op=d8 add-int/lit8 v1, v4, #0xff (-1)
+  0024..002a op=71 invoke-static {v1}, LX/3q0;->A10(I)Ljava/util/ArrayList;
+  002a..002c op=0c move-result-object v3
+  002c..0030 op=54 iget-object v0, v6, LX/SfL;->A00:Ljava/util/List;
+  0030..0036 op=72 invoke-interface {v0, v7}, Ljava/util/List;->indexOf(Ljava/lang/Object;)I
+  0036..0038 op=0a move-result v2
+  0038..003c op=3d if-lez v2, +0xb
+  003c..0040 op=54 iget-object v0, v6, LX/SfL;->A00:Ljava/util/List;
+  0040..0046 op=72 invoke-interface {v0, v5, v2}, Ljava/util/List;->subList(II)Ljava/util/List;
+  0046..0048 op=0c move-result-object v0
+  0048..004e op=6e invoke-virtual {v3, v0}, Ljava/util/AbstractCollection;->addAll(Ljava/util/Collection;)Z
+  004e..0050 op=12 const/4 v5, #0x1
+  0050..0054 op=35 if-ge v2, v1, +0xd
+  0054..0058 op=54 iget-object v1, v6, LX/SfL;->A00:Ljava/util/List;
+  0058..005c op=d8 add-int/lit8 v0, v2, #0x1
+  005c..0062 op=72 invoke-interface {v1, v0, v4}, Ljava/util/List;->subList(II)Ljava/util/List;
+  0062..0064 op=0c move-result-object v0
+  0064..006a op=6e invoke-virtual {v3, v0}, Ljava/util/AbstractCollection;->addAll(Ljava/util/Collection;)Z
+  006a..0070 op=71 invoke-static {v3}, Ljava/util/Collections;->unmodifiableList(Ljava/util/List;)Ljava/util/List;
+  0070..0072 op=0c move-result-object v0
+  0072..0076 op=5b iput-object v0, v6, LX/SfL;->A00:Ljava/util/List;
+  0076..0078 op=1e monitor-exit
+  0078..007a op=0f return v5
+  007a..007c op=0d move-exception v0
+  007c..007e op=1e monitor-exit
+  007e..0080 op=27 throw v0
+  # exception table: 2 try range(s)
+  # catch <all> code_units 0001..003b -> 003d
+  # catch <all> code_units 003e..003f -> 003d
+.end method
