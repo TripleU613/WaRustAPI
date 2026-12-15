@@ -1,5 +1,7 @@
 **Animated WAS timing (2026-12-14, offline).** [Scalar keyframes](docs/protocol/sticker-packs.md#animated-time-remapping) support holds, linear segments, cubic easing and incoming control correction on backwards paths. Expressions and unsupported curves retain the host fallback.
 
+**Preview dispatch (offline).** [Window setup and texture creation](docs/protocol/call-log.md#preview-dispatch) now distinguish refused setup from failed EGL work and preserve queued preview callbacks.
+
 **Surface destruction (offline).** [Window teardown](docs/protocol/call-log.md#surface-destruction) now updates EGL state and propagates detach failures.
 
 **Passthrough video (offline).** [Manager changes](docs/protocol/call-log.md#passthrough-video) now share the render and main callback queues with window updates.

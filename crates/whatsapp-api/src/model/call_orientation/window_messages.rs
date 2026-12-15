@@ -7,6 +7,8 @@ use std::collections::VecDeque;
 #[derive(Debug, Clone, Copy, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum Event {
+    /// Run TB2 case 8 with the generated GL texture name if allocation is needed.
+    PreviewTexture(i32),
     /// Nullable manager ordinal and message 10 acceptance.
     Manager(Option<u32>, bool),
     /// Run the next TAx callback with explicit handler outcomes.
@@ -37,6 +39,7 @@ pub(super) enum Callback {
     Manager(Option<u32>),
 }
 pub(in crate::model::call_orientation) enum Pending {
+    Preview,
     Manager(Option<u32>),
     Size(i32, i32),
     Scale(i32),
@@ -46,6 +49,21 @@ pub(in crate::model::call_orientation) enum Pending {
 impl Handles {
     pub(super) fn window_message(&mut self, event: Event, calls: &mut Vec<Request>) -> ResultCode {
         match event {
+            Event::PreviewTexture(name) => {
+                use super::super::{holder::Action, native_frame::Dispatch};
+                let pending = &mut self.counters.registry.pending;
+                if !matches!(pending.front(), Some(Pending::Preview)) {
+                    return ResultCode::MissingDelivery;
+                }
+                pending.pop_front();
+                // TB2.run 0de6..0df4 is already on the render thread. It discards the holder.
+                let dispatch = Dispatch {
+                    port_released: self.port_released,
+                    inline: true,
+                    posted: false,
+                };
+                self.textures.holder(Action::Create(name, dispatch), calls);
+            }
             Event::Scale(value, vr, ready, posted) => {
                 // T13.setScaleTypeForVR writes A06 before entering setScaleType.
                 if vr.is_some() {
@@ -89,6 +107,10 @@ impl Handles {
             Event::Dispatch(ready, accepted, posted) => {
                 let ready = self.initialized.unwrap_or(ready);
                 match self.counters.registry.pending.pop_front() {
+                    Some(Pending::Preview) => {
+                        self.counters.registry.pending.push_front(Pending::Preview);
+                        return ResultCode::MissingDelivery;
+                    }
                     Some(Pending::Manager(id)) => {
                         // RQQ 00ba..00d2 posts case 19 even for a null manager.
                         calls.push(Request::PostManager(id));

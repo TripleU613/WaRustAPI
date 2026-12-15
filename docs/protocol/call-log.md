@@ -3181,3 +3181,11 @@ For removal use null instead of 7 and provide restore with the current window id
 ```
 
 **Unknown** runtime thread interleaving and device driver behavior after exceptions.
+
+### Preview dispatch
+
+**Confirmed** in Android 2.26.43.72 [retained methods](apk/2.26.43.72-call-preview-dispatch/). T13.CKg clears A0P immediately after A02 returns, including A03 post refusal (-100). Failure skips weak window replacement and preview posting. On success A0K with no delegate posts TB2 case 8 without cancelling earlier tasks. TB2.run at 0de6 calls T13.createSurfaceTexture on the render thread and ignores the result. TC2.call case 30 reuses A05 when present.
+
+**Inferred** setup_posted defaults to inline. Set it to true or false for accepted or refused cross-thread dispatch. preview_posted defaults to true. For an eligible preview, dispatch the background then run `{"window_message":{"preview_texture":42}}`. The supplied GL name matters only on allocation. A mismatched turn returns missing_delivery with the queue unchanged. The listener-only available event records the post attempt without projecting EGL work.
+
+**Unknown** driver-generated texture names and scheduling across threads.

@@ -34,6 +34,12 @@ pub struct Setup {
     /// TBm.call message 8 acceptance. Omission assumes success.
     #[serde(default)]
     pub background_posted: Option<bool>,
+    /// None runs inline. Some supplies the A03 handler post result.
+    #[serde(default)]
+    pub setup_posted: Option<bool>,
+    /// CKg post of TB2 case 8. Omission assumes acceptance.
+    #[serde(default)]
+    pub preview_posted: Option<bool>,
     /// Tbe.init result.
     pub init: bool,
     /// Both detach results for T13.A05 on failure.
@@ -48,7 +54,13 @@ impl Handles {
         self.messages.vr.get_or_insert(input.vr);
         let replace = self.counters.registry.replace(input.id);
         calls.push(Request::SetupWindow(input.id, replace));
-        let code = if self.configure(input, replace, calls) {
+        // T13.CKg 0048..0058 resets A0P even if A03 refuses the post.
+        if input.setup_posted.is_some() {
+            calls.push(Request::Post);
+        }
+        let code = if input.setup_posted == Some(false) {
+            -100
+        } else if self.configure(input, replace, calls) {
             0
         } else {
             // TBm.call 00ee and 0128 clean up before returning -6.
@@ -60,6 +72,17 @@ impl Handles {
         };
         self.counters
             .finish_window(input.id, code, self.flags, calls);
+        // CKg 0084..00aa posts a runnable, without removing older callbacks.
+        if code == 0
+            && self.flags.preview
+            && !self.counters.registry.delegate
+            && input.preview_posted.unwrap_or(true)
+        {
+            self.counters
+                .registry
+                .pending
+                .push_back(super::window_messages::Pending::Preview);
+        }
         ResultCode::Setup(code)
     }
 
@@ -109,17 +132,7 @@ mod tests {
     #[test]
     fn replacement_rebinds_without_reinitializing() {
         let mut state = Handles::default();
-        let mut setup = Setup {
-            id: 1,
-            window: Window::Texture,
-            detach: true,
-            create: true,
-            bind: true,
-            vr: true,
-            background_posted: None,
-            init: true,
-            cleanup: [true, true],
-        };
+        let mut setup = fixture();
         let mut calls = Vec::new();
         assert_eq!(state.setup(setup, &mut calls), ResultCode::Setup(0));
         assert!(calls.contains(&Request::InitRenderer(61, true)));
@@ -146,5 +159,76 @@ mod tests {
         setup.bind = false;
         assert_eq!(state.setup(setup, &mut calls), ResultCode::Setup(-6));
         assert!(state.released);
+    }
+
+    fn fixture() -> Setup {
+        Setup {
+            id: 1,
+            window: Window::Texture,
+            detach: true,
+            create: true,
+            bind: true,
+            vr: true,
+            background_posted: None,
+            setup_posted: None,
+            preview_posted: None,
+            init: true,
+            cleanup: [true, true],
+        }
+    }
+    #[test]
+    fn refused_setup_preserves_window_and_clears_started() {
+        let mut state = Handles::default();
+        let mut calls = Vec::new();
+        state.setup(fixture(), &mut calls);
+        state.counters.notify(&mut calls);
+        calls.clear();
+        let refused = Setup {
+            id: 2,
+            setup_posted: Some(false),
+            ..fixture()
+        };
+        assert_eq!(state.setup(refused, &mut calls), ResultCode::Setup(-100));
+        assert_eq!(
+            calls,
+            [
+                Request::SetupWindow(2, true),
+                Request::Post,
+                Request::WindowFailure(-100)
+            ]
+        );
+        assert!(!state.counters.started());
+        assert_eq!(state.counters.registry.window, Some(1));
+        assert!(state.surface);
+    }
+    #[test]
+    fn preview_jobs_are_fifo_and_reuse_the_holder() {
+        use super::super::window_messages::Event;
+        let mut state = Handles::default();
+        state.flags.preview = true;
+        let mut calls = Vec::new();
+        state.setup(fixture(), &mut calls);
+        state.setup(fixture(), &mut calls);
+        let dispatch = Event::Dispatch(true, true, true);
+        let preview = Event::PreviewTexture(42);
+        assert_eq!(
+            state.window_message(preview, &mut calls),
+            ResultCode::MissingDelivery
+        );
+        state.window_message(dispatch, &mut calls);
+        assert_eq!(
+            state.window_message(dispatch, &mut calls),
+            ResultCode::MissingDelivery
+        );
+        calls.clear();
+        assert_eq!(state.window_message(preview, &mut calls), ResultCode::Ok);
+        assert!(calls.contains(&Request::NewSurfaceTexture(42)));
+        calls.clear();
+        assert_eq!(state.window_message(preview, &mut calls), ResultCode::Ok);
+        assert!(calls.is_empty());
+        assert_eq!(
+            state.window_message(dispatch, &mut calls),
+            ResultCode::NoWindowMessage
+        );
     }
 }
