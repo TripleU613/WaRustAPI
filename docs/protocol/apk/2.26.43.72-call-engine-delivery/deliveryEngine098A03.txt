@@ -1,0 +1,34 @@
+# APK-derived structural disassembly: LX/098;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A03(V) flags=0x20001 registers=5
+  # full signature: LX/098;->A03()V
+  0000..0002 op=1d monitor-enter
+  0002..0006 op=54 iget-object v0, v4, LX/098;->A05:Ljava/util/Queue;
+  0006..000c op=72 invoke-interface {v0}, Ljava/util/Collection;->clear()V
+  000c..0010 op=54 iget-object v3, v4, LX/098;->A03:Ljava/util/HashMap;
+  0010..0016 op=6e invoke-virtual {v3}, Ljava/util/AbstractMap;->values()Ljava/util/Collection;
+  0016..0018 op=0c move-result-object v0
+  0018..001e op=72 invoke-interface {v0}, Ljava/util/Collection;->iterator()Ljava/util/Iterator;
+  001e..0020 op=0c move-result-object v2
+  0020..0026 op=72 invoke-interface {v2}, Ljava/util/Iterator;->hasNext()Z
+  0026..0028 op=0a move-result v0
+  0028..002c op=38 if-eqz v0, +0xe
+  002c..0032 op=72 invoke-interface {v2}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+  0032..0034 op=0c move-result-object v1
+  0034..0038 op=1f check-cast v1, Ljava/lang/Runnable;
+  0038..003c op=54 iget-object v0, v4, LX/098;->A04:LX/08Z;
+  003c..0042 op=72 invoke-interface {v0, v1}, LX/08Z;->CYL(Ljava/lang/Runnable;)V
+  0042..0044 op=28 goto -0x11
+  0044..004a op=6e invoke-virtual {v3}, Ljava/util/AbstractMap;->clear()V
+  004a..004c op=1e monitor-exit
+  004c..004e op=0e return-void
+  004e..0050 op=0d move-exception v0
+  0050..0052 op=1e monitor-exit
+  0052..0054 op=27 throw v0
+  # exception table: 2 try range(s)
+  # catch <all> code_units 0001..0025 -> 0027
+  # catch <all> code_units 0028..0029 -> 0027
+.end method

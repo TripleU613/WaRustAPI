@@ -3521,3 +3521,28 @@ frame surface cannot override a missing context or failed surface acquisition.
 
 **Unknown** device-specific configuration support, error codes, and
 resource state after a partially completed native constructor.
+
+### T12 callback delivery
+
+**Confirmed** in [Android 2.26.43.72](apk/2.26.43.72-call-engine-delivery/).
+T12's constructor installs A0H on the primary T11. A00 clears the old
+subscription before installing it on the next engine. T11.A06, TDj.invoke,
+TAr.run and TD3.invoke check A0L when emitting T0y, T0w, T0x and T0z.
+TDU.invoke case 20 initializes A0E and submits TAx case 21. The serial
+executor 098.execute offers the runnable and A00 polls the head into A01
+when idle. A03 clears waiting entries. TAx checks T12.A0C at delivery,
+so a scheduled head that runs after release cannot notify the port.
+
+**Inferred** in an apk-call-orientation T12 trace, follow
+`{"texture":{"bind":[1,"accepted",{"window":{"surface":true},"driver":"ready","size":[5,6]},null]}}`
+with `{"texture":{"drain":false}}`, `"deliver"`, `"deliver"`.
+The first delivery sets validity and connects. The second reports size.
+Deliver consumes one scheduled callback and skips an empty queue. A switch
+does not retract earlier submissions. While a secondary engine is active,
+primary draws still execute but no longer emit port notifications. The
+existing port events represent separately supplied deliveries. They do
+not consume queued events. The model assumes accepted executor submissions
+and no concurrent callback between explicit delivery steps.
+
+**Unknown** actual scheduling latency, rejected executor work and races
+with already-running callbacks.

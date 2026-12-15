@@ -1,0 +1,151 @@
+{
+  "apk_sha256": "887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e",
+  "include_exception_tables": true,
+  "include_register_flow": true,
+  "include_method_signatures": true,
+  "targets": {
+    "deliveryEngineT12init": {
+      "class": "LX/T12;",
+      "method": "<init>",
+      "method_shorty": "VLLZZ",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_orientation/engine_texture.rs",
+        "crates/whatsapp-api/src/model/call_orientation/engine_delivery.rs",
+        "crates/whatsapp-api/src/model/call_orientation/render_state.rs",
+        "crates/whatsapp-api/src/model/call_orientation/engine_callbacks.rs"
+      ]
+    },
+    "deliveryEngineT12A00": {
+      "class": "LX/T12;",
+      "method": "A00",
+      "method_shorty": "VL",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_orientation/engine_texture.rs",
+        "crates/whatsapp-api/src/model/call_orientation/engine_delivery.rs",
+        "crates/whatsapp-api/src/model/call_orientation/render_state.rs",
+        "crates/whatsapp-api/src/model/call_orientation/engine_callbacks.rs"
+      ]
+    },
+    "deliveryEngineT12release": {
+      "class": "LX/T12;",
+      "method": "release",
+      "method_shorty": "V",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_orientation/engine_texture.rs",
+        "crates/whatsapp-api/src/model/call_orientation/engine_delivery.rs",
+        "crates/whatsapp-api/src/model/call_orientation/render_state.rs",
+        "crates/whatsapp-api/src/model/call_orientation/engine_callbacks.rs"
+      ]
+    },
+    "deliveryEngineT11A06": {
+      "class": "LX/T11;",
+      "method": "A06",
+      "method_shorty": "VLLZ",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_orientation/engine_texture.rs",
+        "crates/whatsapp-api/src/model/call_orientation/engine_delivery.rs",
+        "crates/whatsapp-api/src/model/call_orientation/render_state.rs",
+        "crates/whatsapp-api/src/model/call_orientation/engine_callbacks.rs"
+      ]
+    },
+    "deliveryEngineT11Cfb": {
+      "class": "LX/T11;",
+      "method": "Cfb",
+      "method_shorty": "VL",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_orientation/engine_texture.rs",
+        "crates/whatsapp-api/src/model/call_orientation/engine_delivery.rs",
+        "crates/whatsapp-api/src/model/call_orientation/render_state.rs",
+        "crates/whatsapp-api/src/model/call_orientation/engine_callbacks.rs"
+      ]
+    },
+    "deliveryEngineTAxrun": {
+      "class": "LX/TAx;",
+      "method": "run",
+      "method_shorty": "V",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_orientation/engine_texture.rs",
+        "crates/whatsapp-api/src/model/call_orientation/engine_delivery.rs",
+        "crates/whatsapp-api/src/model/call_orientation/render_state.rs",
+        "crates/whatsapp-api/src/model/call_orientation/engine_callbacks.rs"
+      ]
+    },
+    "deliveryEngineTArrun": {
+      "class": "LX/TAr;",
+      "method": "run",
+      "method_shorty": "V",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_orientation/engine_texture.rs",
+        "crates/whatsapp-api/src/model/call_orientation/engine_delivery.rs",
+        "crates/whatsapp-api/src/model/call_orientation/render_state.rs",
+        "crates/whatsapp-api/src/model/call_orientation/engine_callbacks.rs"
+      ]
+    },
+    "deliveryEngineTDUinvoke": {
+      "class": "LX/TDU;",
+      "method": "invoke",
+      "method_shorty": "LL",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_orientation/engine_texture.rs",
+        "crates/whatsapp-api/src/model/call_orientation/engine_delivery.rs",
+        "crates/whatsapp-api/src/model/call_orientation/render_state.rs",
+        "crates/whatsapp-api/src/model/call_orientation/engine_callbacks.rs"
+      ]
+    },
+    "deliveryEngineTDjinvoke": {
+      "class": "LX/TDj;",
+      "method": "invoke",
+      "method_shorty": "L",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_orientation/engine_texture.rs",
+        "crates/whatsapp-api/src/model/call_orientation/engine_delivery.rs",
+        "crates/whatsapp-api/src/model/call_orientation/render_state.rs",
+        "crates/whatsapp-api/src/model/call_orientation/engine_callbacks.rs"
+      ]
+    },
+    "deliveryEngineTD3invoke": {
+      "class": "LX/TD3;",
+      "method": "invoke",
+      "method_shorty": "L",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_orientation/engine_texture.rs",
+        "crates/whatsapp-api/src/model/call_orientation/engine_delivery.rs",
+        "crates/whatsapp-api/src/model/call_orientation/render_state.rs",
+        "crates/whatsapp-api/src/model/call_orientation/engine_callbacks.rs"
+      ]
+    },
+    "deliveryEngine098A00": {
+      "class": "LX/098;",
+      "method": "A00",
+      "method_shorty": "VL",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_orientation/engine_texture.rs",
+        "crates/whatsapp-api/src/model/call_orientation/engine_delivery.rs",
+        "crates/whatsapp-api/src/model/call_orientation/render_state.rs",
+        "crates/whatsapp-api/src/model/call_orientation/engine_callbacks.rs"
+      ]
+    },
+    "deliveryEngine098A03": {
+      "class": "LX/098;",
+      "method": "A03",
+      "method_shorty": "V",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_orientation/engine_texture.rs",
+        "crates/whatsapp-api/src/model/call_orientation/engine_delivery.rs",
+        "crates/whatsapp-api/src/model/call_orientation/render_state.rs",
+        "crates/whatsapp-api/src/model/call_orientation/engine_callbacks.rs"
+      ]
+    },
+    "deliveryEngine098execute": {
+      "class": "LX/098;",
+      "method": "execute",
+      "method_shorty": "VL",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_orientation/engine_texture.rs",
+        "crates/whatsapp-api/src/model/call_orientation/engine_delivery.rs",
+        "crates/whatsapp-api/src/model/call_orientation/render_state.rs",
+        "crates/whatsapp-api/src/model/call_orientation/engine_callbacks.rs"
+      ]
+    }
+  }
+}

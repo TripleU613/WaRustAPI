@@ -128,7 +128,7 @@ pub struct Outcome {
     returned: Option<usize>,
     cached: Option<usize>,
     pending: usize,
-    calls: Vec<Request>,
+    pub(super) calls: Vec<Request>,
 }
 
 impl Worker {

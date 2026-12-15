@@ -1,0 +1,33 @@
+# APK-derived structural disassembly: LX/098;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method execute(VL) flags=0x20001 registers=6
+  # full signature: LX/098;->execute(Ljava/lang/Runnable;)V
+  0000..0004 op=1a const-string v0, "SerialExecutor/execute/"
+  0004..0006 op=1d monitor-enter
+  0006..000a op=54 iget-object v3, v4, LX/098;->A05:Ljava/util/Queue;
+  000a..000e op=22 new-instance v1, Ljava/lang/StringBuilder;
+  000e..0014 op=70 invoke-direct {v1, v0}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+  0014..001a op=71 invoke-static {v5}, LX/099;->A00(Ljava/lang/Runnable;)Ljava/lang/String;
+  001a..001c op=0c move-result-object v0
+  001c..0022 op=6e invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  0022..0028 op=6e invoke-virtual {v1}, Ljava/lang/Object;->toString()Ljava/lang/String;
+  0028..002a op=0c move-result-object v2
+  002a..002c op=12 const/4 v1, #0x0
+  002c..0030 op=22 new-instance v0, LX/1VR;
+  0030..0036 op=70 invoke-direct {v0, v4, v5, v2, v1}, LX/1VR;-><init>(LX/098;Ljava/lang/Runnable;Ljava/lang/String;I)V
+  0036..003c op=72 invoke-interface {v3, v0}, Ljava/util/Queue;->offer(Ljava/lang/Object;)Z
+  003c..0040 op=54 iget-object v0, v4, LX/098;->A01:Ljava/lang/Runnable;
+  0040..0044 op=39 if-nez v0, +0x5
+  0044..004a op=71 invoke-static {v4}, LX/098;->A00(LX/098;)V
+  004a..004c op=1e monitor-exit
+  004c..004e op=0e return-void
+  004e..0050 op=0d move-exception v0
+  0050..0052 op=1e monitor-exit
+  0052..0054 op=27 throw v0
+  # exception table: 2 try range(s)
+  # catch <all> code_units 0003..0025 -> 0027
+  # catch <all> code_units 0028..0029 -> 0027
+.end method

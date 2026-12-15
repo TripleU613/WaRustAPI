@@ -1,6 +1,8 @@
 //! Android 2.26.43.72 T12.A01 render-state transitions.
 use super::egl_surface::enhancement::Setting;
 use serde::{Deserialize, Serialize};
+#[path = "engine_delivery.rs"]
+mod delivery;
 /// T12 primary brightness measurements.
 #[path = "engine_brightness.rs"]
 pub mod engine_brightness;
@@ -37,6 +39,8 @@ pub struct State {
 #[derive(Debug, Clone, Copy, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum Operation {
+    /// Deliver the next callback scheduled by the primary GL worker.
+    Deliver,
     /// Submit or run a primary texture task.
     Texture(engine_texture::Action),
     /// Direct or queued primary measurement.
@@ -78,6 +82,9 @@ pub enum Effect {
 /// T12 state for one allocation.
 #[derive(Debug, PartialEq, Eq, Serialize)]
 pub struct Trace {
+    /// Undelivered worker callbacks, including the scheduled head.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub pending_callbacks: Option<usize>,
     /// Final callback state for traces with port events.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub port: Option<engine_callbacks::Port>,
@@ -97,12 +104,26 @@ impl Trace {
         op: Operation,
         remote: bool,
         textures: &mut engine_texture::Worker,
+        callbacks: &mut delivery::Queue,
     ) -> Effect {
         match op {
+            Operation::Deliver => {
+                let Some(event) = callbacks.pop() else {
+                    return Effect::Skipped;
+                };
+                return self
+                    .port
+                    .get_or_insert_default()
+                    .step(event, remote, &mut self.route);
+            }
             Operation::Texture(action) => {
-                return Effect::Texture(
-                    textures.step(action, self.port.as_ref().is_some_and(|p| p.released)),
+                let released = self.port.as_ref().is_some_and(|p| p.released);
+                let mut out = textures.step(action, released);
+                callbacks.capture(
+                    &mut out.calls,
+                    !released && self.route.is_none_or(|route| route.active == 0),
                 );
+                return Effect::Texture(out);
             }
             Operation::Brightness(query) => {
                 let query = if textures.cleaned() {
@@ -115,9 +136,12 @@ impl Trace {
                 );
             }
             Operation::Port(event) => {
-                if let engine_callbacks::Event::Release(_, accepted) = event {
+                let event = if let engine_callbacks::Event::Release(initialized, accepted) = event {
                     textures.schedule_cleanup(accepted);
-                }
+                    engine_callbacks::Event::Release(callbacks.stop() || initialized, accepted)
+                } else {
+                    event
+                };
                 if matches!(event, engine_callbacks::Event::Clear)
                     && !self.port.as_ref().is_some_and(|p| p.released)
                 {
@@ -187,7 +211,9 @@ pub fn project_for_port(
     operations: &[Operation],
 ) -> Trace {
     let mut textures = engine_texture::Worker::default();
+    let mut callbacks = delivery::Queue::default();
     let mut trace = Trace {
+        pending_callbacks: None,
         port: None,
         route: None,
         scale_guard,
@@ -199,7 +225,7 @@ pub fn project_for_port(
         .into_iter()
         .chain(operations.iter().copied())
     {
-        let effect = trace.step(op, remote, &mut textures);
+        let effect = trace.step(op, remote, &mut textures, &mut callbacks);
         // Only the primary T11 uses this worker. A transfer back applies the full snapshot.
         if !trace.port.as_ref().is_some_and(|p| p.released) {
             match &effect {
@@ -216,6 +242,7 @@ pub fn project_for_port(
         }
         trace.effects.push(effect);
     }
+    trace.pending_callbacks = callbacks.pending();
     trace
 }
 

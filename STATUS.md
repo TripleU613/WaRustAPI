@@ -1,5 +1,7 @@
 **Animated WAS timing (2026-12-14, offline).** [Scalar keyframes](docs/protocol/sticker-packs.md#animated-time-remapping) support holds, linear segments, cubic easing and incoming control correction on backwards paths. Expressions and unsupported curves retain the host fallback.
 
+**T12 callback delivery (offline).** [Serial callbacks](docs/protocol/call-log.md#t12-callback-delivery) connect primary worker events to the port and listeners across engine transfers and release. Scheduling remains explicit.
+
 **T11 EGL initialization (offline).** [Lazy context creation](docs/protocol/call-log.md#t11-lazy-egl-context) models constructor failures and subsequent worker attempts. Actual driver results remain external.
 
 **T11 cleanup (offline).** [Worker shutdown](docs/protocol/call-log.md#t11-worker-cleanup) tracks accepted and rejected cleanup, texture disposal and EGL teardown. Native resource release remains unverified.
