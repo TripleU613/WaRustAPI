@@ -1,0 +1,40 @@
+{
+  "apk_sha256": "887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e",
+  "include_exception_tables": true,
+  "include_register_flow": true,
+  "include_method_signatures": true,
+  "targets": {
+    "previewBitmapSqvonPixelCopyFinishedVI": {
+      "class": "LX/Sqv;",
+      "method": "onPixelCopyFinished",
+      "method_shorty": "VI",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_orientation/photo_pixels.rs"
+      ]
+    },
+    "photoControllerTAVrunV": {
+      "class": "LX/TAV;",
+      "method": "run",
+      "method_shorty": "V",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_orientation/photo_pixels.rs"
+      ]
+    },
+    "photoControllerS8kA00LLLIZ": {
+      "class": "LX/S8k;",
+      "method": "A00",
+      "method_shorty": "LLLIZ",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_orientation/photo_pixels.rs"
+      ]
+    },
+    "photoDeliveryLiteCameraViewA04VLLL": {
+      "class": "Lcom/whatsapp/camera/litecamera/LiteCameraView;",
+      "method": "A04",
+      "method_shorty": "VLLL",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_orientation/photo_pixels.rs"
+      ]
+    }
+  }
+}

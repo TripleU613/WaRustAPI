@@ -8,6 +8,9 @@ license.workspace = true
 repository.workspace = true
 publish = false
 
+[features]
+photo-render = ["whatsapp-api/photo-render"]
+
 [dependencies]
 clap.workspace = true
 serde.workspace = true

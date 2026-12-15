@@ -153,7 +153,8 @@ impl Controller {
                     return;
                 }
                 // TAV 0e86..0ea6 tests RXI mode 1 and Boolean.TRUE.
-                let mirror = mode == 1 && task.mirror == Some(true);
+                let mirror =
+                    crate::model::call_orientation::photo_pixels::mirror(mode, task.mirror);
                 let mut failed = false;
                 if degrees != 0 {
                     emit(Event::Rotate(degrees, rotated));

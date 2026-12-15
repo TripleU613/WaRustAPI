@@ -161,6 +161,21 @@ enum Cmd {
     },
     /// Inspect compressed translation metadata for a hexadecimal Android string or plural ID (requires xz).
     ApkTranslationIndex(Box<TranslationArgs>),
+    #[cfg(feature = "photo-render")]
+    /// Render a packed RGB24 camera preview to JPEG on stdout.
+    ApkPhotoJpeg {
+        rgb: PathBuf,
+        width: u16,
+        height: u16,
+        #[arg(long, default_value_t = 0, allow_hyphen_values = true)]
+        degrees: i32,
+        #[arg(long, default_value_t = 0, allow_hyphen_values = true)]
+        mode: i32,
+        #[arg(long)]
+        mirror: bool,
+        #[arg(long, allow_hyphen_values = true)]
+        copy_status: Option<i32>,
+    },
     /// Preview Android call screen orientation requests from a JSON sample array or foldable trace.
     ApkCallOrientation { samples: PathBuf },
     /// Index SHA-256 of every uncompressed APK file, without extracting contents.
@@ -501,6 +516,24 @@ fn workspace_root() -> PathBuf {
         .to_path_buf()
 }
 
+#[cfg(feature = "photo-render")]
+fn photo_jpeg(
+    path: &std::path::Path,
+    photo: whatsapp_api::model::call_orientation::photo_pixels::Photo,
+) -> Result<(), String> {
+    use std::io::{Read, Write};
+    let limit = photo.input_len()? as u64 + 1;
+    let mut rgb = Vec::new();
+    std::fs::File::open(path)
+        .and_then(|file| file.take(limit).read_to_end(&mut rgb))
+        .map_err(|e| e.to_string())?;
+    let jpeg = photo.jpeg(rgb)?;
+    std::io::stdout()
+        .lock()
+        .write_all(&jpeg)
+        .map_err(|e| e.to_string())
+}
+
 fn call_orientation(path: &std::path::Path) -> Result<(), String> {
     use std::io::Read;
     use whatsapp_api::model::call_orientation::{Orientation, Sample};
@@ -657,6 +690,25 @@ fn main() -> ExitCode {
                 },
             )
         }
+        #[cfg(feature = "photo-render")]
+        Cmd::ApkPhotoJpeg {
+            rgb,
+            width,
+            height,
+            degrees,
+            mode,
+            mirror,
+            copy_status,
+        } => photo_jpeg(
+            &rgb,
+            whatsapp_api::model::call_orientation::photo_pixels::Photo {
+                size: [width, height],
+                degrees,
+                mode,
+                requested: Some(mirror),
+                copy_status,
+            },
+        ),
         Cmd::ApkCallOrientation { samples } => call_orientation(&samples),
         Cmd::ApkFileIndex { apk } => apk_files::export(&apk),
         Cmd::ApkFileDiff { old, new } => apk_files::compare(&old, &new),

@@ -22,6 +22,8 @@ pub mod mode;
 pub mod native_frame;
 /// Call tile ordering and list partition.
 pub mod order;
+/// Camera photo rendering and shared APK decisions.
+pub mod photo_pixels;
 /// Participant pin state and ordinary grid focus.
 pub mod pin;
 /// Picture-in-picture layout callbacks.

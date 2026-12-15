@@ -66,7 +66,10 @@ impl State {
         };
         if status != 0 {
             // Sqv.onPixelCopyFinished offset 000c, before SuL.A00.
-            self.record(Event::EraseColor(index, 0xff44_4444));
+            self.record(Event::EraseColor(
+                index,
+                crate::model::call_orientation::photo_pixels::FALLBACK,
+            ));
         }
         self.record(Event::Delivered(Some(index), size));
     }

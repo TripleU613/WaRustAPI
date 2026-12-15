@@ -3712,3 +3712,24 @@ The model assumes accepted posts and FIFO workers per engine. The copy
 ordinal is a trace label. Null denotes the TextureView path.
 **Unknown** actual JPEG bytes, handler rejection, executor ordering
 and behavior beyond Tc3.C87 or BnR.
+
+### Preview photo pixels
+
+**Confirmed** in [Android 2.26.43.72](apk/2.26.43.72-call-photo-pixels/).
+Sqv.onPixelCopyFinished erases a nonzero result to opaque 0xff444444.
+TAV.run case 1 passes degrees to S8k.A00 before the separate mirror call
+when RXI mode is 1 and SPI.A03 is true. S8k uses postRotate and
+preScale(-1,1). LiteCameraView.A04 requests JPEG with quality 100.
+
+**Inferred** opaque RGB24 processing for quarter turns on the successful
+allocation path. Feature `photo-render` exposes `photo_pixels::Photo`.
+Use a packed top-to-bottom RGB frame without padding. For example,
+
+```sh
+cargo run --locked -p xtask --features photo-render -- apk-photo-jpeg frame.rgb 640 480 --degrees 90 --mode 1 --mirror > preview.jpg
+```
+
+Supply `--copy-status 1` for the gray fallback. The local 16,777,216
+pixel limit bounds allocation. The command uses the Rust image encoder.
+**Unknown** Android codec byte equivalence, color profiles, transparency,
+non-quarter-turn interpolation and actual device capture.

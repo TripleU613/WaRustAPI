@@ -101,7 +101,10 @@ impl State {
         record: &mut impl FnMut(Event),
     ) {
         // LiteCameraView.A04 uses JPEG quality 0x64 and ignores the boolean.
-        record(Event::Jpeg(id, 100));
+        record(Event::Jpeg(
+            id,
+            crate::model::call_orientation::photo_pixels::QUALITY,
+        ));
         match result {
             Compression::Bytes(ok, n) => {
                 record(Event::Compressed(ok, n));

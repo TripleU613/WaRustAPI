@@ -1,0 +1,54 @@
+{
+  "photoControllerS8kA00LLLIZ": {
+    "class": "LX/S8k;",
+    "file": "photoControllerS8kA00LLLIZ.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A00",
+    "method_shorty": "LLLIZ",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/photo_pixels.rs"
+    ]
+  },
+  "photoControllerTAVrunV": {
+    "class": "LX/TAV;",
+    "file": "photoControllerTAVrunV.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "run",
+    "method_shorty": "V",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/photo_pixels.rs"
+    ]
+  },
+  "photoDeliveryLiteCameraViewA04VLLL": {
+    "class": "Lcom/whatsapp/camera/litecamera/LiteCameraView;",
+    "file": "photoDeliveryLiteCameraViewA04VLLL.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A04",
+    "method_shorty": "VLLL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/photo_pixels.rs"
+    ]
+  },
+  "previewBitmapSqvonPixelCopyFinishedVI": {
+    "class": "LX/Sqv;",
+    "file": "previewBitmapSqvonPixelCopyFinishedVI.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "onPixelCopyFinished",
+    "method_shorty": "VI",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/photo_pixels.rs"
+    ]
+  }
+}

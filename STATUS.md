@@ -1,5 +1,7 @@
 **Animated WAS timing (2026-12-14, offline).** [Scalar keyframes](docs/protocol/sticker-packs.md#animated-time-remapping) support holds, linear segments, cubic easing and incoming control correction on backwards paths. Expressions and unsupported curves retain the host fallback.
 
+**Preview pixels (offline).** [RGB to JPEG](docs/protocol/call-log.md#preview-photo-pixels) applies quarter turns, horizontal mirroring and failed-copy fill. Android byte equivalence remains unknown.
+
 **Preview photo delivery (offline).** [Main callbacks](docs/protocol/call-log.md#preview-photo-delivery) model inline and background JPEG delivery through C87. Native bytes remain unverified.
 
 **Preview photos (offline).** [Controller callbacks](docs/protocol/call-log.md#preview-photo-controller) track worker posting, transforms and error routing. Native pixels remain unverified.

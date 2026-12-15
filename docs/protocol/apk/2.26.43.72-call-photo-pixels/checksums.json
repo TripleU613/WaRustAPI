@@ -1,0 +1,34 @@
+{
+  "inventory.json": {
+    "bytes": 2741,
+    "sha256": "362fcbfe5a062331bf8c4ee4c0eb6b616ee57b7a34d020c1a8b631aa9740a13a"
+  },
+  "manifest.json": {
+    "bytes": 1000,
+    "sha256": "af9eafff8b7060c2d4513d4adb98ec0d35c98c8b86dcf2b4ab47a31ae8fd25ef"
+  },
+  "photoControllerS8kA00LLLIZ.txt": {
+    "bytes": 3367,
+    "sha256": "dc4e3861c8acfc74d0c188bf380c7ab1bad6a30bda132128af86b39742f415ef"
+  },
+  "photoControllerTAVrunV.txt": {
+    "bytes": 63665,
+    "sha256": "4c1f1d564893cb2ee683b9d56a4304cde91299f58f3b4f3ef4343981b224f605"
+  },
+  "photoDeliveryLiteCameraViewA04VLLL.txt": {
+    "bytes": 3176,
+    "sha256": "afdb015f6b961f0d3ba0bfb96d2c6976845386d3ec52bdbb769e54ed0f3d59a9"
+  },
+  "previewBitmapSqvonPixelCopyFinishedVI.txt": {
+    "bytes": 911,
+    "sha256": "742c1a573d787314a0bbac5b1f614c64090b43e299fc5567c57ee60dfcabb3c7"
+  },
+  "targets.json": {
+    "bytes": 1657,
+    "sha256": "a2498488cd5e8bc4614e2703173b3b87454f4ae867054c6783a11ec182f9cb49"
+  },
+  "tokens.json": {
+    "bytes": 23020,
+    "sha256": "eb23b56ce46354e68e6c09f38d69e568e8c3a7c012bc02450e15454531cb002a"
+  }
+}
