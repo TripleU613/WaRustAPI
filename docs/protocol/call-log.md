@@ -3450,3 +3450,28 @@ The model assumes installed callbacks and normal EGL teardown. A timeout
 or interruption precedes worker execution. Drain delivers queued work.
 
 **Unknown** actual driver errors, cancellation races and callback timing.
+
+### T11 renderer settings
+
+**Confirmed** in [Android 2.26.43.72](apk/2.26.43.72-call-engine-settings/).
+T11.ABh submits TD3.invoke case 21. It replaces A05 before testing A0I.
+T11.A06 uses the stored scale for init and calls A03 after the first
+successful initialization with a null previous snapshot. A03 substitutes
+SjQ.A07 (zero scalars and null groups). It compares scale, radius, Lanczos,
+video, thresholds and edges in order. Null replacement groups emit no call.
+Radius uses cmpg-float, so signed zeros compare equal and NaNs differ.
+SWg.equals and SWf.equals use Float.compare, distinguishing signed zeros
+and equating all NaNs. SXY.equals compares the integer and boolean fields.
+The constructor stores and A03 reads restore the original argument order.
+Black affects the later resize clear and has no setter in A03.
+
+**Inferred** offline apk-call-orientation engine sequence
+`{"scale":[2,null]}`, `{"texture":{"drain":false}}`, then
+`{"texture":{"bind":[1,"accepted",{"window":{"surface":true},"driver":"ready"},null]}}`
+and another drain. The first drain caches the snapshot. The second initializes
+with scale 2 and replays set_scale_type after the background. Primary Apply
+effects assume accepted submission while open. Returning from a secondary
+engine queues the transferred snapshot. Explicit bind scale and resize black
+observations remain fallbacks when no full settings snapshot has run.
+
+**Unknown** actual worker timing, rejection races and driver rendering.

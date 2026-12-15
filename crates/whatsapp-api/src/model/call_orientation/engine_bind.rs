@@ -114,7 +114,10 @@ impl Worker {
         }
         if !self.binding.initialized {
             // T11.A06 013a: 0x3d and SjQ.A01 (zero for null settings).
-            calls.push(Request::EngineInit(61, a.scale.unwrap_or(0)));
+            calls.push(Request::EngineInit(
+                61,
+                self.settings.map(|s| s.scale).or(a.scale).unwrap_or(0),
+            ));
             if matches!(a.driver, Driver::InitFailed) {
                 calls.push(Request::ReleaseRenderer);
                 self.detach(calls);
@@ -125,8 +128,9 @@ impl Worker {
             calls.push(Request::BackgroundBits([
                 0x3d20a0a1, 0x3d808081, 0x3da0a0a1, 0x3f800000,
             ]));
-            if a.scale.is_some() {
+            if self.settings.is_some() || a.scale.is_some() {
                 calls.push(Request::ReplaySettings);
+                self.replay_settings(calls);
             }
         }
         true

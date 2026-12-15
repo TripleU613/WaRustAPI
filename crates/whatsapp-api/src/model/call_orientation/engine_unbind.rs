@@ -104,7 +104,7 @@ impl Worker {
                 calls.push(Request::ResetInvalidated);
             } else {
                 calls.extend([
-                    Request::ClearWindow(draw.black),
+                    Request::ClearWindow(self.settings.map_or(draw.black, |s| s.black)),
                     Request::Swap,
                     Request::ResetSwapResult(if draw.swap { 0 } else { -3 }),
                 ]);

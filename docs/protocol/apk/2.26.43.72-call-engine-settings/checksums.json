@@ -1,0 +1,74 @@
+{
+  "inventory.json": {
+    "bytes": 2741,
+    "sha256": "362fcbfe5a062331bf8c4ee4c0eb6b616ee57b7a34d020c1a8b631aa9740a13a"
+  },
+  "manifest.json": {
+    "bytes": 1000,
+    "sha256": "af9eafff8b7060c2d4513d4adb98ec0d35c98c8b86dcf2b4ab47a31ae8fd25ef"
+  },
+  "settingsEngineSWfequals.txt": {
+    "bytes": 1622,
+    "sha256": "3f2f96898e472701e0d0ed2ce3d156f5d3711e64f0f430c28767e71a269326de"
+  },
+  "settingsEngineSWfinit.txt": {
+    "bytes": 776,
+    "sha256": "4fb1dbb15a2889a01fabcda2c1c3b753d9e540b386db99336100bf8ff52c8edc"
+  },
+  "settingsEngineSWgequals.txt": {
+    "bytes": 1835,
+    "sha256": "bc0dd6b9b060d69b66e95d91f91755fefbf4fa474e5efa92e0366cb15914e718"
+  },
+  "settingsEngineSWginit.txt": {
+    "bytes": 776,
+    "sha256": "60e1f0e46a0afdb2c2cf03c95bd2c3aa78df21a4a3c1ffda60dc70067822a6fd"
+  },
+  "settingsEngineSXYequals.txt": {
+    "bytes": 1825,
+    "sha256": "f1e36b3c65910594a20e2e24b9d029f438cc2bb5d88c699bfc987b5470b28541"
+  },
+  "settingsEngineSXYinit.txt": {
+    "bytes": 931,
+    "sha256": "72c486fb30a45643a243827a58b35a4acd500be5c4733553e818e837ca906a20"
+  },
+  "settingsEngineSjQclinit.txt": {
+    "bytes": 897,
+    "sha256": "9f865975099ae49031ea4119915012882f2623b804efd8dc5f2f1e1463bfe3e5"
+  },
+  "settingsEngineSjQinit.txt": {
+    "bytes": 931,
+    "sha256": "7adc4df054506a1d3abc98258ba16701ea239adc8f86b19afa6188f53871bb21"
+  },
+  "settingsEngineT11A03.txt": {
+    "bytes": 4756,
+    "sha256": "1a883a2680694ae25c247f8fc08394ed96ba627ebc3bb7b7f1be853eb2b6819a"
+  },
+  "settingsEngineT11A06.txt": {
+    "bytes": 10729,
+    "sha256": "2deec6b5531b3bcd8c1e7076a5cd9238c62b6c5ed41bb1af5af68f37cd56c4f5"
+  },
+  "settingsEngineT11A07.txt": {
+    "bytes": 1587,
+    "sha256": "05dc2ea842738f2971c7f35b1fed34fc29b00dba23fa7a9c1a0018dfd91a17b7"
+  },
+  "settingsEngineT11ABh.txt": {
+    "bytes": 1188,
+    "sha256": "4263ac3cb73504b20753fdbb44e933f5284ebdfd2b5e653f3b3ec59ae2bc724e"
+  },
+  "settingsEngineTAxrun.txt": {
+    "bytes": 98190,
+    "sha256": "2945c1db1dea2b43518f2c794e2e66dfc84adb2f79c66485e066bf41e79e982e"
+  },
+  "settingsEngineTD3invoke.txt": {
+    "bytes": 37480,
+    "sha256": "df8fed942f9555c9be099592d752ff0db84b50bec0bcd0eec173de2a0e83093f"
+  },
+  "targets.json": {
+    "bytes": 8479,
+    "sha256": "3173ea8ee4a4869a2ccb54268d67b31506bcfea532ee25ad7a40b2625988869d"
+  },
+  "tokens.json": {
+    "bytes": 23020,
+    "sha256": "eb23b56ce46354e68e6c09f38d69e568e8c3a7c012bc02450e15454531cb002a"
+  }
+}

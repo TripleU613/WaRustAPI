@@ -1,5 +1,7 @@
 **Animated WAS timing (2026-12-14, offline).** [Scalar keyframes](docs/protocol/sticker-packs.md#animated-time-remapping) support holds, linear segments, cubic easing and incoming control correction on backwards paths. Expressions and unsupported curves retain the host fallback.
 
+**T11 settings (offline).** [Snapshot replay](docs/protocol/call-log.md#t11-renderer-settings) applies primary changes in APK order with distinct float comparisons. Physical rendering remains unverified.
+
 **T11 resize and removal (offline).** [Surface changes](docs/protocol/call-log.md#t11-resize-and-removal) handle invalidation before teardown, transparent clearing and delayed removal. Driver timing remains unverified.
 
 **T11 surface binding (offline).** [Worker binding](docs/protocol/call-log.md#t11-surface-binding) tracks stale requests, one retry, texture updates and size callbacks. Driver outcomes are supplied.

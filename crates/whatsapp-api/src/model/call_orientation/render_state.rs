@@ -192,6 +192,20 @@ pub fn project_for_port(
         .chain(operations.iter().copied())
     {
         let effect = trace.step(op, remote, &mut textures);
+        // Only the primary T11 uses this worker. A transfer back applies the full snapshot.
+        if !trace.port.as_ref().is_some_and(|p| p.released) {
+            match &effect {
+                Effect::Apply(state) => textures.submit_settings(*state),
+                Effect::Engine(calls) => {
+                    for call in calls {
+                        if let engine_switch::Call::Apply(0, state) = call {
+                            textures.submit_settings(*state);
+                        }
+                    }
+                }
+                _ => {}
+            }
+        }
         trace.effects.push(effect);
     }
     trace

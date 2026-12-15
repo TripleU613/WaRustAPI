@@ -11,6 +11,8 @@ pub mod native;
 /// Worker-side black-screen reset conditions.
 #[path = "engine_reset.rs"]
 pub mod reset;
+#[path = "engine_settings.rs"]
+mod settings;
 /// Primary surface resize and removal.
 #[path = "engine_unbind.rs"]
 pub mod unbind;
@@ -75,6 +77,7 @@ pub enum Completion {
 mod render;
 
 enum Task {
+    Settings(super::State),
     Resize(u32, [i32; 2], unbind::Draw),
     Unbind(u32, bool),
     Bind(u32, bind::Attempt, Option<bind::Attempt>, bool),
@@ -88,6 +91,7 @@ enum Task {
 
 #[derive(Default)]
 pub(super) struct Worker {
+    settings: Option<super::State>,
     binding: bind::State,
     render: render::State,
     native: native::State,
@@ -117,6 +121,7 @@ impl Worker {
     }
     fn run_one(&mut self, closed: bool, calls: &mut Vec<Request>) -> Option<i32> {
         match self.tasks.pop_front() {
+            Some(Task::Settings(state)) if !closed => self.apply_settings(state, calls),
             Some(Task::Resize(id, size, draw)) if !closed => self.resize(id, size, draw, calls),
             Some(Task::Unbind(id, sync)) if sync || !closed => self.unbind(id, calls),
             Some(Task::Bind(id, attempt, retry, first)) if !closed => {

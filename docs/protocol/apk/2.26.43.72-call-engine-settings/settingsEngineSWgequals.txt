@@ -1,0 +1,40 @@
+# APK-derived structural disassembly: LX/SWg;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method equals(ZL) flags=0x1 registers=6
+  # full signature: LX/SWg;->equals(Ljava/lang/Object;)Z
+  0000..0002 op=12 const/4 v3, #0x1
+  0002..0006 op=32 if-eq v4, v5, +0x38
+  0006..000a op=20 instance-of v0, v5, LX/SWg;
+  000a..000c op=12 const/4 v2, #0x0
+  000c..0010 op=38 if-eqz v0, +0x32
+  0010..0014 op=1f check-cast v5, LX/SWg;
+  0014..0018 op=52 iget v1, v4, LX/SWg;->A00:F
+  0018..001c op=52 iget v0, v5, LX/SWg;->A00:F
+  001c..0022 op=71 invoke-static {v1, v0}, Ljava/lang/Float;->compare(FF)I
+  0022..0024 op=0a move-result v0
+  0024..0028 op=39 if-nez v0, +0x26
+  0028..002c op=52 iget v1, v4, LX/SWg;->A01:F
+  002c..0030 op=52 iget v0, v5, LX/SWg;->A01:F
+  0030..0036 op=71 invoke-static {v1, v0}, Ljava/lang/Float;->compare(FF)I
+  0036..0038 op=0a move-result v0
+  0038..003c op=39 if-nez v0, +0x1c
+  003c..0040 op=52 iget v1, v4, LX/SWg;->A02:F
+  0040..0044 op=52 iget v0, v5, LX/SWg;->A02:F
+  0044..004a op=71 invoke-static {v1, v0}, Ljava/lang/Float;->compare(FF)I
+  004a..004c op=0a move-result v0
+  004c..0050 op=39 if-nez v0, +0x12
+  0050..0054 op=52 iget v1, v4, LX/SWg;->A03:F
+  0054..0058 op=52 iget v0, v5, LX/SWg;->A03:F
+  0058..005e op=71 invoke-static {v1, v0}, Ljava/lang/Float;->compare(FF)I
+  005e..0060 op=0a move-result v0
+  0060..0064 op=39 if-nez v0, +0x8
+  0064..0068 op=55 iget-boolean v1, v4, LX/SWg;->A04:Z
+  0068..006c op=55 iget-boolean v0, v5, LX/SWg;->A04:Z
+  006c..0070 op=32 if-eq v1, v0, +0x3
+  0070..0072 op=0f return v2
+  0072..0074 op=0f return v3
+  # exception table: 0 try range(s)
+.end method
