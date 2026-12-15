@@ -66,6 +66,10 @@ pub enum Operation {
 #[derive(Debug, PartialEq, Eq, Serialize)]
 #[serde(rename_all = "snake_case")]
 pub enum Request {
+    /// T13.setCornerRadius attempts message 3 with this float payload.
+    QueueRadiusBits(u32),
+    /// Tbe.setCornerRadius receives the unboxed float.
+    SetRadiusBits(u32),
     /// RGBA float bits passed to setBackgroundColor.
     BackgroundBits([u32; 4]),
     /// True for opaque black, false for transparent black.
@@ -175,11 +179,11 @@ pub enum ResultCode {
     WindowNotReady,
     /// Renderer declined the background.
     BackgroundRejected,
-    /// No pending message 1 or 8.
+    /// No pending message 1, 3 or 8.
     NoWindowMessage,
     /// TBm.call result.
     Setup(i32),
-    /// A retained frame needs a delivery snapshot before shutdown can be projected.
+    /// Queued window work or a missing frame snapshot prevents shutdown projection.
     MissingDelivery,
     /// Holder ordinal or null.
     Holder(Option<usize>),
@@ -273,8 +277,7 @@ impl Handles {
         if self.safe
             && !input.inline
             && input.cleanup_posted
-            && (self.messages.background
-                || self.counters.registry.size.is_some()
+            && (!self.counters.registry.pending.is_empty()
                 || (self.textures.has_frame() && input.pending.is_none()))
         {
             return ResultCode::MissingDelivery;
@@ -291,9 +294,7 @@ impl Handles {
         // T13.release 0082..0098 quits even when the callable post failed.
         calls.push(Request::Quit(self.safe));
         if !self.safe {
-            self.messages.background = false;
-            self.counters.registry.size = None;
-            self.counters.registry.size_first = false;
+            self.counters.registry.pending.clear();
             self.textures.release_cached(false);
         }
         result

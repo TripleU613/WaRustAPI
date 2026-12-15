@@ -3098,12 +3098,20 @@ a fresh renderer. Driver failures follow the caught exception path.
 
 T13.onSurfaceSizeChanged replaces message 1 for the current unreleased window. RQQ.handleMessage (01ba–0218) requires both initialization and a surface. RNG.A1E clears the color buffer to opaque black only when requested before rendering starts, otherwise transparent black. The result of T13.A01 does not gate Tbe.setWindow(0,0,width,height). TA1.run (03d8–03f2) passes the posted dimensions to TZl.CPj even if a newer size arrives.
 
-**Inferred** offline scheduling assumes accepted render posts. After successful setup, try these EGL operations in order.
+**Inferred** offline scheduling assumes accepted resize and background posts. After successful setup, try these EGL operations in order.
 
 ```json
 [{"window_message":{"black":true}},{"listener":{"size":[1,320,240]}},{"window_message":{"dispatch":[true,true,true]}},{"window_message":{"dispatch":[true,true,true]}},{"window_message":"callback"}]
 ```
 
-Dispatch inputs supply fallback readiness, background acceptance and callback post acceptance. Each dispatch consumes the oldest surviving message of types 1 and 8. Run these turns before a queued safe cleanup or the model returns missing_delivery. Accepted callbacks run independently in posting order.
+Dispatch inputs supply fallback readiness, background acceptance and callback post acceptance. Each dispatch consumes the oldest surviving message of types 1, 3 and 8. Run these turns before a queued safe cleanup or the model returns missing_delivery. Accepted callbacks run independently in posting order.
 
 **Unknown** device scheduling relative to other handler work and actual GPU output. This trace records calls offline.
+
+### Corner radius
+
+**Confirmed** in Android 2.26.43.72 [retained methods](apk/2.26.43.72-call-corner-radius/). T13.BrE forwards to setCornerRadius, which removes message 3 before boxing the float and posting its replacement. A00 returns -100 on rejected submission, but the setter ignores the result. The old value is already gone. RQQ.handleMessage (018a–01b8) unboxes the value and requires T13.A07 (surface and initialization) before calling Tbe.setCornerRadius. A failed check consumes the message and logs -6.
+
+**Inferred** offline representation uses raw binary32 bits so signed zero survives. After setup, enqueue `{"window_message":{"radius_bits":[1082130432,true]}}` for 4.0. Dispatch the pending background then the radius. A replacement moves behind any surviving resize or background. Passing false models rejected submission.
+
+**Unknown** native clipping behavior and device timing.

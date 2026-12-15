@@ -1,4 +1,4 @@
-//! Android 2.26.43.72 RQQ messages 1 and 8 plus TA1 case 1.
+//! Android 2.26.43.72 RQQ messages 1, 3 and 8 plus TA1 case 1.
 use super::{Handles, Request, ResultCode};
 use serde::Deserialize;
 use std::collections::VecDeque;
@@ -7,6 +7,8 @@ use std::collections::VecDeque;
 #[derive(Debug, Clone, Copy, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum Event {
+    /// T13.BrE delegates to setCornerRadius. Raw float bits and handler acceptance.
+    RadiusBits(u32, bool),
     /// T13.shouldDrawBlackColorPreRender.
     Black(bool),
     /// Dispatch the next window message. Inputs are fallback readiness,
@@ -18,14 +20,25 @@ pub enum Event {
 
 #[derive(Default)]
 pub(super) struct Messages {
-    pub(super) background: bool,
     pub(super) black: bool,
     pub(super) callbacks: VecDeque<(i32, i32)>,
 }
 
+pub(in crate::model::call_orientation) enum Pending {
+    Size(i32, i32),
+    Radius(u32),
+    Background,
+}
 impl Handles {
     pub(super) fn window_message(&mut self, event: Event, calls: &mut Vec<Request>) -> ResultCode {
         match event {
+            Event::RadiusBits(bits, posted) => {
+                calls.push(Request::QueueRadiusBits(bits));
+                // T13.setCornerRadius discards A00's return code, including -100.
+                self.counters
+                    .registry
+                    .enqueue(Pending::Radius(bits), posted);
+            }
             Event::Black(value) => self.messages.black = value,
             Event::Callback => {
                 if let Some((w, h)) = self.messages.callbacks.pop_front() {
@@ -35,39 +48,43 @@ impl Handles {
             }
             Event::Dispatch(ready, accepted, posted) => {
                 let ready = self.initialized.unwrap_or(ready);
-                let registry = &mut self.counters.registry;
-                // Each message type replaces only its own predecessor. A new
-                // background goes behind an older size and vice versa.
-                if self.messages.background && !registry.size_first {
-                    self.messages.background = false;
-                    if !ready {
-                        return ResultCode::WindowNotReady;
+                match self.counters.registry.pending.pop_front() {
+                    Some(Pending::Radius(bits)) => {
+                        // RQQ.handleMessage 018a..01b8 checks A07 after unboxing.
+                        if !ready || !self.surface {
+                            return ResultCode::WindowNotReady;
+                        }
+                        calls.push(Request::SetRadiusBits(bits));
                     }
-                    // T13.<clinit> A0S raw float bits at 0060.
-                    calls.push(Request::BackgroundBits([
-                        0x3d20a0a1, 0x3d808081, 0x3da0a0a1, 0x3f800000,
-                    ]));
-                    if !accepted {
-                        return ResultCode::BackgroundRejected;
+                    Some(Pending::Background) => {
+                        if !ready {
+                            return ResultCode::WindowNotReady;
+                        }
+                        // T13.<clinit> A0S raw float bits at 0060.
+                        calls.push(Request::BackgroundBits([
+                            0x3d20a0a1, 0x3d808081, 0x3da0a0a1, 0x3f800000,
+                        ]));
+                        if !accepted {
+                            return ResultCode::BackgroundRejected;
+                        }
                     }
-                } else if let Some((w, h)) = registry.size.take() {
-                    registry.size_first = false;
-                    if !ready || !self.surface {
-                        return ResultCode::WindowNotReady;
+                    Some(Pending::Size(w, h)) => {
+                        if !ready || !self.surface {
+                            return ResultCode::WindowNotReady;
+                        }
+                        // RQQ 01d4..0200 selects A0Q only before the first frame.
+                        // RNG.A1E clears the color buffer. The swap result is discarded.
+                        calls.push(Request::ClearWindow(
+                            self.messages.black && !self.counters.started(),
+                        ));
+                        calls.push(Request::Swap);
+                        calls.push(Request::SetWindow(0, 0, w, h));
+                        calls.push(Request::PostWindowSize(w, h));
+                        if posted {
+                            self.messages.callbacks.push_back((w, h));
+                        }
                     }
-                    // RQQ 01d4..0200 selects A0Q only before the first frame.
-                    // RNG.A1E clears the color buffer. The swap result is discarded.
-                    calls.push(Request::ClearWindow(
-                        self.messages.black && !self.counters.started(),
-                    ));
-                    calls.push(Request::Swap);
-                    calls.push(Request::SetWindow(0, 0, w, h));
-                    calls.push(Request::PostWindowSize(w, h));
-                    if posted {
-                        self.messages.callbacks.push_back((w, h));
-                    }
-                } else {
-                    return ResultCode::NoWindowMessage;
+                    None => return ResultCode::NoWindowMessage,
                 }
             }
         }
@@ -92,8 +109,7 @@ mod tests {
             &mut calls,
         );
         state.apply(Operation::Listener(Listener::Size(1, 1, 2)), &mut calls);
-        state.messages.background = true;
-        state.counters.registry.size_first = true;
+        state.counters.registry.enqueue(Pending::Background, true);
         state.apply(Operation::Listener(Listener::Size(1, 3, 4)), &mut calls);
         state.apply(Operation::Listener(Listener::Size(2, 5, 6)), &mut calls);
         calls.clear();
@@ -108,5 +124,40 @@ mod tests {
         state.apply(Operation::Listener(Listener::Size(1, 7, 8)), &mut calls);
         state.window_message(Event::Callback, &mut calls);
         assert_eq!(calls.last(), Some(&Request::WindowSizeCallback(3, 4)));
+    }
+
+    #[test]
+    fn radius_replacement_reorders_and_failed_repost_drops_previous_value() {
+        let mut state = Handles {
+            surface: true,
+            ..Default::default()
+        };
+        let mut calls = Vec::new();
+        let dispatch = Event::Dispatch(true, true, false);
+        for posted in [false, true] {
+            state.window_message(Event::RadiusBits(0, true), &mut calls);
+            state.counters.registry.enqueue(Pending::Background, true);
+            state.window_message(Event::RadiusBits(0x80000000, posted), &mut calls);
+            calls.clear();
+            state.window_message(dispatch, &mut calls);
+            assert!(matches!(calls.as_slice(), [Request::BackgroundBits(_)]));
+            calls.clear();
+            let result = state.window_message(dispatch, &mut calls);
+            if posted {
+                assert_eq!(calls, [Request::SetRadiusBits(0x80000000)]);
+            } else {
+                assert_eq!(result, ResultCode::NoWindowMessage);
+            }
+        }
+        state.surface = false;
+        state.window_message(Event::RadiusBits(1, true), &mut calls);
+        assert_eq!(
+            state.window_message(dispatch, &mut calls),
+            ResultCode::WindowNotReady
+        );
+        assert_eq!(
+            state.window_message(dispatch, &mut calls),
+            ResultCode::NoWindowMessage
+        );
     }
 }

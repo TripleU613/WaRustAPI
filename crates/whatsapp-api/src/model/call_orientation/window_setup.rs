@@ -87,8 +87,9 @@ impl Handles {
             }
         }
         // 00f8..011e replaces message 8 and ignores its submission result.
-        self.counters.registry.size_first = self.counters.registry.size.is_some();
-        self.messages.background = true;
+        self.counters
+            .registry
+            .enqueue(super::window_messages::Pending::Background, true);
         calls.push(Request::QueueBackground);
         true
     }

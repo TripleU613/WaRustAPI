@@ -1,0 +1,84 @@
+{
+  "radiusRQQhandleMessage": {
+    "class": "LX/RQQ;",
+    "file": "radiusRQQhandleMessage.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "handleMessage",
+    "method_shorty": "VL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/window_messages.rs",
+      "crates/whatsapp-api/src/model/call_orientation/window_setup.rs",
+      "crates/whatsapp-api/src/model/call_orientation/egl_surface.rs",
+      "crates/whatsapp-api/src/model/call_orientation/native_frame.rs",
+      "crates/whatsapp-api/src/model/call_orientation/renderer.rs",
+      "crates/whatsapp-api/src/model/call_orientation/listeners.rs"
+    ]
+  },
+  "radiusT13A00": {
+    "class": "LX/T13;",
+    "file": "radiusT13A00.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A00",
+    "method_shorty": "ILLL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/window_messages.rs",
+      "crates/whatsapp-api/src/model/call_orientation/egl_surface.rs",
+      "crates/whatsapp-api/src/model/call_orientation/listeners.rs",
+      "crates/whatsapp-api/src/model/call_orientation/window_setup.rs"
+    ]
+  },
+  "radiusT13A07": {
+    "class": "LX/T13;",
+    "file": "radiusT13A07.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A07",
+    "method_shorty": "ZL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/window_messages.rs",
+      "crates/whatsapp-api/src/model/call_orientation/egl_surface.rs",
+      "crates/whatsapp-api/src/model/call_orientation/listeners.rs",
+      "crates/whatsapp-api/src/model/call_orientation/window_setup.rs"
+    ]
+  },
+  "radiusT13BrE": {
+    "class": "LX/T13;",
+    "file": "radiusT13BrE.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "BrE",
+    "method_shorty": "VF",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/window_messages.rs",
+      "crates/whatsapp-api/src/model/call_orientation/egl_surface.rs",
+      "crates/whatsapp-api/src/model/call_orientation/listeners.rs",
+      "crates/whatsapp-api/src/model/call_orientation/window_setup.rs"
+    ]
+  },
+  "radiusT13setCornerRadius": {
+    "class": "LX/T13;",
+    "file": "radiusT13setCornerRadius.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "setCornerRadius",
+    "method_shorty": "VF",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/window_messages.rs",
+      "crates/whatsapp-api/src/model/call_orientation/egl_surface.rs",
+      "crates/whatsapp-api/src/model/call_orientation/listeners.rs",
+      "crates/whatsapp-api/src/model/call_orientation/window_setup.rs"
+    ]
+  }
+}

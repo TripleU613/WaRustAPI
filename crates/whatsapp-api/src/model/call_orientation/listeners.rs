@@ -1,5 +1,5 @@
 //! Android 2.26.43.72 T13 render listeners and window callback routing.
-use super::egl_surface::Request;
+use super::egl_surface::{Request, window_messages::Pending};
 use serde::Deserialize;
 use std::collections::BTreeSet;
 
@@ -27,8 +27,7 @@ pub enum Event {
 
 #[derive(Default)]
 pub(super) struct Registry {
-    pub(super) size: Option<(i32, i32)>,
-    pub(super) size_first: bool,
+    pub(super) pending: std::collections::VecDeque<Pending>,
     members: BTreeSet<u32>,
     delegate: bool,
     reference: bool,
@@ -37,6 +36,14 @@ pub(super) struct Registry {
 }
 
 impl Registry {
+    pub(super) fn enqueue(&mut self, message: Pending, posted: bool) {
+        // T13 removes all messages of this type before attempting sendMessage.
+        self.pending
+            .retain(|old| std::mem::discriminant(old) != std::mem::discriminant(&message));
+        if posted {
+            self.pending.push_back(message);
+        }
+    }
     pub(super) fn replace(&self, id: u32) -> bool {
         self.reference && self.window != Some(id) && !self.delegate
     }
@@ -125,8 +132,7 @@ impl Registry {
                     calls.push(Request::DelegateSize(id, w, h));
                 }
                 // onSurfaceSizeChanged removes message 1 then submits replacement dimensions.
-                self.size = Some((w, h));
-                self.size_first = false;
+                self.enqueue(Pending::Size(w, h), true);
                 calls.push(Request::QueueSize(w, h));
             }
             _ => {}
