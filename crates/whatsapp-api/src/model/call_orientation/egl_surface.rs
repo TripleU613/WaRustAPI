@@ -1,5 +1,7 @@
 //! Android 2.26.43.72 MX4 and T13 surface transitions after RQQ message 4.
+use super::holder::Action;
 use serde::{Deserialize, Serialize};
+use window_messages::Pending;
 
 /// Video enhancement setters and brightness measurements.
 #[path = "enhancement.rs"]
@@ -50,7 +52,7 @@ pub enum Operation {
     /// T13.release including the handler shutdown decision.
     PortRelease(super::port_release::Shutdown),
     /// External texture ownership operations.
-    Holder(super::holder::Action),
+    Holder(Action),
     /// Replace message 6 with two arguments and a sendMessage result.
     Texture([i32; 2], bool),
     /// Dispatch pending message 6.
@@ -322,7 +324,12 @@ impl Handles {
         if self.safe
             && !input.inline
             && input.cleanup_posted
-            && (!self.counters.registry.pending.is_empty()
+            && (self
+                .counters
+                .registry
+                .pending
+                .iter()
+                .any(|turn| !matches!(turn, Pending::Texture | Pending::Release))
                 || (self.textures.has_frame() && input.pending.is_none()))
         {
             return ResultCode::MissingDelivery;
@@ -333,6 +340,11 @@ impl Handles {
         self.port_released = true;
         input.connected = self.counters.registry.clear(input.connected);
         let mut result = ResultCode::Ok;
+        // T13.release replaces message 7 behind any retained message 6.
+        // Posted cleanup drains both. Inline or refused cleanup leaves safe turns queued.
+        self.counters
+            .registry
+            .enqueue(Pending::Release, input.holder_posted);
         if input.prepare(
             self.safe,
             &mut self.textures,
@@ -340,6 +352,9 @@ impl Handles {
             &mut self.messages.callbacks,
             calls,
         ) {
+            if !input.inline {
+                self.counters.registry.pending.clear();
+            }
             result = self.apply(Operation::Cleanup(input.detach[0], input.detach[1]), calls);
         }
         // T13.release 0082..0098 quits even when the callable post failed.
@@ -366,20 +381,55 @@ impl Handles {
             Operation::Setup(input) => return self.setup(input, calls),
             Operation::Listener(event) => self.counters.listener(event, self.port_released, calls),
             Operation::PortRelease(input) => return self.shutdown(input, calls),
-            Operation::Holder(super::holder::Action::Create(..)) if self.port_released => {
+            Operation::Holder(Action::Create(..)) if self.port_released => {
                 return R::Holder(None);
             }
-            Operation::Holder(super::holder::Action::Release(..)) if self.port_released => {
+            Operation::Holder(Action::Release(..)) if self.port_released => {
                 return R::Ok;
             }
-            Operation::Texture(..) | Operation::Holder(super::holder::Action::Submit(..))
+            Operation::Texture(..) | Operation::Holder(Action::Submit(..))
                 if self.port_released =>
             {
+                self.counters.registry.enqueue(Pending::Texture, false);
                 return self.textures.submit([0, 0], false);
             }
-            Operation::Holder(action) => return self.textures.holder(action, calls),
-            Operation::Texture(args, accepted) => return self.textures.submit(args, accepted),
+            Operation::Holder(action) => {
+                let registry = &mut self.counters.registry;
+                if matches!(action, Action::Drain) {
+                    match registry.pending.front() {
+                        Some(Pending::Release) => {
+                            registry.pending.pop_front();
+                        }
+                        Some(_) => return R::MissingDelivery,
+                        None => {}
+                    }
+                }
+                let result = self.textures.holder(action, calls);
+                // Invalid trace handles never reach either Android setter.
+                if result != R::UnknownHolder {
+                    match action {
+                        Action::Release(_, false, posted) => {
+                            registry.enqueue(Pending::Release, posted)
+                        }
+                        Action::Submit(_, _, posted) => registry.enqueue(Pending::Texture, posted),
+                        _ => {}
+                    }
+                }
+                return result;
+            }
+            Operation::Texture(args, accepted) => {
+                self.counters.registry.enqueue(Pending::Texture, accepted);
+                return self.textures.submit(args, accepted);
+            }
             Operation::DeliverTexture(mut input) => {
+                let pending = &mut self.counters.registry.pending;
+                match pending.front() {
+                    Some(Pending::Texture) => {
+                        pending.pop_front();
+                    }
+                    Some(_) => return R::MissingDelivery,
+                    None => return R::NoTexture,
+                }
                 input.ready = self.initialized.unwrap_or(input.ready);
                 return self.textures.deliver(
                     input,
@@ -527,5 +577,126 @@ mod tests {
             ]
         );
         assert_eq!(steps[4].result, ResultCode::Released);
+    }
+}
+
+#[cfg(test)]
+mod render_order_tests {
+    use super::*;
+    use crate::model::call_orientation::{native_frame::Dispatch, texture::Delivery};
+    #[test]
+    fn only_an_earlier_release_can_zero_the_captured_texture() {
+        for release_first in [false, true] {
+            let mut state = Handles {
+                surface: true,
+                ..Default::default()
+            };
+            let mut calls = Vec::new();
+            state.apply(
+                Operation::Holder(Action::Create(
+                    8,
+                    Dispatch {
+                        inline: true,
+                        posted: false,
+                        port_released: false,
+                    },
+                )),
+                &mut calls,
+            );
+            let frame = Operation::Holder(Action::Submit(0, [1, 2], true));
+            let release = Operation::Holder(Action::Release(Some(0), false, true));
+            let drain = Operation::Holder(Action::Drain);
+            let deliver = Operation::DeliverTexture(Delivery {
+                ready: true,
+                id: 99,
+                turns: [0, 0],
+                swap: true,
+                posted: false,
+            });
+            let (a, b, first, second) = if release_first {
+                (release, frame, drain, deliver)
+            } else {
+                (frame, release, deliver, drain)
+            };
+            state.apply(a, &mut calls);
+            state.apply(b, &mut calls);
+            calls.clear();
+            assert_eq!(state.apply(second, &mut calls), ResultCode::MissingDelivery);
+            assert!(calls.is_empty());
+            assert_eq!(state.apply(first, &mut calls), ResultCode::Ok);
+            let result = state.apply(second, &mut calls);
+            assert_eq!(
+                result,
+                if release_first {
+                    ResultCode::TextureDiagnostic(-7)
+                } else {
+                    ResultCode::Ok
+                }
+            );
+            assert!(calls.contains(&Request::DeleteTexture(8)));
+            assert!(state.counters.registry.pending.is_empty());
+        }
+    }
+    #[test]
+    fn replacing_a_frame_moves_it_behind_older_window_work() {
+        let mut state = Handles::default();
+        let mut calls = Vec::new();
+        let dispatch = Operation::WindowMessage(window_messages::Event::Dispatch(true, true, true));
+        state.apply(Operation::Texture([1, 2], true), &mut calls);
+        state.counters.registry.enqueue(Pending::Background, true);
+        assert_eq!(
+            state.apply(dispatch, &mut calls),
+            ResultCode::MissingDelivery
+        );
+        state.apply(Operation::Texture([3, 4], true), &mut calls);
+        assert_eq!(state.apply(dispatch, &mut calls), ResultCode::Ok);
+        state.apply(Operation::Texture([5, 6], false), &mut calls);
+        assert_eq!(
+            state.apply(dispatch, &mut calls),
+            ResultCode::NoWindowMessage
+        );
+        assert!(!state.textures.has_frame());
+    }
+
+    #[test]
+    fn inline_safe_shutdown_leaves_frame_before_release() {
+        let mut state = Handles {
+            safe: true,
+            surface: true,
+            ..Default::default()
+        };
+        let mut calls = Vec::new();
+        state.apply(Operation::Texture([1, 2], true), &mut calls);
+        state.apply(
+            Operation::PortRelease(crate::model::call_orientation::port_release::Shutdown {
+                connected: false,
+                holder_posted: true,
+                inline: true,
+                cleanup_posted: false,
+                detach: [true, true],
+                pending: None,
+            }),
+            &mut calls,
+        );
+        assert_eq!(
+            state.apply(Operation::Holder(Action::Drain), &mut calls),
+            ResultCode::MissingDelivery
+        );
+        let frame = Delivery {
+            ready: true,
+            id: 7,
+            turns: [0, 0],
+            swap: true,
+            posted: true,
+        };
+        assert_eq!(
+            state.apply(Operation::DeliverTexture(frame), &mut calls),
+            ResultCode::TextureDiagnostic(-6)
+        );
+        assert_eq!(
+            state.apply(Operation::Holder(Action::Drain), &mut calls),
+            ResultCode::Ok
+        );
+        assert!(state.counters.registry.pending.is_empty());
     }
 }

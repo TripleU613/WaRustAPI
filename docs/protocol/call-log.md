@@ -3025,10 +3025,10 @@ Seu.A01, then clears A05 even if the cache has changed. Seu releases the
 Java surface, deletes a nonzero name and sets it to zero.
 
 Use the following EGL operations with a valid window
-`[{"holder":{"create":[9,{"inline":true,"posted":false,"port_released":false}]}},{"holder":{"submit":[0,[3,4],true]}},{"holder":{"release":[0,false,true]}},{"holder":"drain"},{"deliver_texture":{"ready":true,"id":9,"turns":[0,0],"swap":true,"posted":true}}]`.
+`[{"holder":{"create":[9,{"inline":true,"posted":false,"port_released":false}]}},{"holder":{"release":[0,false,true]}},{"holder":{"submit":[0,[3,4],true]}},{"holder":"drain"},{"deliver_texture":{"ready":true,"id":9,"turns":[0,0],"swap":true,"posted":true}}]`.
 The captured holder supplies zero at delivery, giving -7. **Inferred**
 successful allocations receive consecutive ordinals starting at zero.
-Explicit dispatch order can exercise stale handles. **Unknown** native
+Posting release before submission exercises a stale handle. **Unknown** native
 timing, GL exceptions and actual allocation outcomes.
 
 ### Renderer shutdown
@@ -3197,3 +3197,11 @@ For removal use null instead of 7 and provide restore with the current window id
 **Inferred** accepted posts from one render handler run in posting order. Use texture_started for TB2, window_message callback for TA1 and window_message handoff for TAx. A mismatched turn returns missing_delivery and preserves the head. A retained frame delivered before posted safe cleanup can append a start behind an earlier size callback. Render shutdown leaves these main-handler posts intact.
 
 **Unknown** device scheduling and interleaving with unrelated main-thread tasks.
+
+### Render handler order
+
+**Confirmed** in Android 2.26.43.72 [retained methods](apk/2.26.43.72-call-render-order/). T13.renderTexture removes message 6 and releaseSurfaceTexture removes 7 before posting replacements on A09. RQQ.handleMessage reads the holder at delivery. T13.release replaces 7 with the cached holder even when earlier work survives safe shutdown.
+
+**Inferred** the Rust trace processes accepted render posts in queue order. Use deliver_texture for 6 and holder drain for 7. Window dispatch and preview creation cannot overtake either. A mismatched turn returns missing_delivery without changing the queue. A failed replacement removes its predecessor. Posting release first can zero the holder before a frame reads it. Posting the frame first leaves its name intact for that delivery. Inline safe cleanup leaves queued turns for explicit delivery. Safe posted cleanup requires earlier window work to be dispatched explicitly and drains a retained frame before the replacement release.
+
+**Unknown** interleaving between separate producer threads on a device.

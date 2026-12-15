@@ -40,6 +40,8 @@ pub(in crate::model::call_orientation) enum Callback {
     Manager(Option<u32>),
 }
 pub(in crate::model::call_orientation) enum Pending {
+    Texture,
+    Release,
     Preview,
     Manager(Option<u32>),
     Size(i32, i32),
@@ -110,8 +112,8 @@ impl Handles {
             Event::Dispatch(ready, accepted, posted) => {
                 let ready = self.initialized.unwrap_or(ready);
                 match self.counters.registry.pending.pop_front() {
-                    Some(Pending::Preview) => {
-                        self.counters.registry.pending.push_front(Pending::Preview);
+                    Some(turn @ (Pending::Preview | Pending::Texture | Pending::Release)) => {
+                        self.counters.registry.pending.push_front(turn);
                         return ResultCode::MissingDelivery;
                     }
                     Some(Pending::Manager(id)) => {
