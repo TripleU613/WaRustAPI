@@ -1,0 +1,322 @@
+{
+  "cameraEngineCameracloseOnCameraThread": {
+    "class": "Lcom/whatsapp/calling/camera/VoipLiteCamera;",
+    "file": "cameraEngineCameracloseOnCameraThread.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "closeOnCameraThread",
+    "method_shorty": "V",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/engine_routing.rs",
+      "crates/whatsapp-api/src/model/call_orientation/engine_camera.rs",
+      "crates/whatsapp-api/src/model/call_orientation/render_state.rs",
+      "crates/whatsapp-api/src/model/call_orientation/engine_delivery.rs"
+    ]
+  },
+  "cameraEngineCameraframeCallbackInternal": {
+    "class": "Lcom/whatsapp/calling/camera/VoipLiteCamera;",
+    "file": "cameraEngineCameraframeCallbackInternal.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "frameCallbackInternal",
+    "method_shorty": "VL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/engine_routing.rs",
+      "crates/whatsapp-api/src/model/call_orientation/engine_camera.rs",
+      "crates/whatsapp-api/src/model/call_orientation/render_state.rs",
+      "crates/whatsapp-api/src/model/call_orientation/engine_delivery.rs"
+    ]
+  },
+  "cameraEngineCameraimageAvailableListener": {
+    "class": "Lcom/whatsapp/calling/camera/VoipLiteCamera;",
+    "file": "cameraEngineCameraimageAvailableListener.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "imageAvailableListener",
+    "method_shorty": "VL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/engine_routing.rs",
+      "crates/whatsapp-api/src/model/call_orientation/engine_camera.rs",
+      "crates/whatsapp-api/src/model/call_orientation/render_state.rs",
+      "crates/whatsapp-api/src/model/call_orientation/engine_delivery.rs"
+    ]
+  },
+  "cameraEngineCamerarenderEngine_delegatelambda0": {
+    "class": "Lcom/whatsapp/calling/camera/VoipLiteCamera;",
+    "file": "cameraEngineCamerarenderEngine_delegatelambda0.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "renderEngine_delegate$lambda$0",
+    "method_shorty": "LL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/engine_routing.rs",
+      "crates/whatsapp-api/src/model/call_orientation/engine_camera.rs",
+      "crates/whatsapp-api/src/model/call_orientation/render_state.rs",
+      "crates/whatsapp-api/src/model/call_orientation/engine_delivery.rs"
+    ]
+  },
+  "cameraEngineCamerasetVideoPortOnCameraThread": {
+    "class": "Lcom/whatsapp/calling/camera/VoipLiteCamera;",
+    "file": "cameraEngineCamerasetVideoPortOnCameraThread.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "setVideoPortOnCameraThread",
+    "method_shorty": "IL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/engine_routing.rs",
+      "crates/whatsapp-api/src/model/call_orientation/engine_camera.rs",
+      "crates/whatsapp-api/src/model/call_orientation/render_state.rs",
+      "crates/whatsapp-api/src/model/call_orientation/engine_delivery.rs"
+    ]
+  },
+  "cameraEngineSICinit": {
+    "class": "LX/SIC;",
+    "file": "cameraEngineSICinit.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "<init>",
+    "method_shorty": "VL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/engine_routing.rs",
+      "crates/whatsapp-api/src/model/call_orientation/engine_camera.rs",
+      "crates/whatsapp-api/src/model/call_orientation/render_state.rs",
+      "crates/whatsapp-api/src/model/call_orientation/engine_delivery.rs"
+    ]
+  },
+  "cameraEngineT10ABh": {
+    "class": "LX/T10;",
+    "file": "cameraEngineT10ABh.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "ABh",
+    "method_shorty": "VL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/engine_routing.rs",
+      "crates/whatsapp-api/src/model/call_orientation/engine_camera.rs",
+      "crates/whatsapp-api/src/model/call_orientation/render_state.rs",
+      "crates/whatsapp-api/src/model/call_orientation/engine_delivery.rs"
+    ]
+  },
+  "cameraEngineT10ADm": {
+    "class": "LX/T10;",
+    "file": "cameraEngineT10ADm.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "ADm",
+    "method_shorty": "VL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/engine_routing.rs",
+      "crates/whatsapp-api/src/model/call_orientation/engine_camera.rs",
+      "crates/whatsapp-api/src/model/call_orientation/render_state.rs",
+      "crates/whatsapp-api/src/model/call_orientation/engine_delivery.rs"
+    ]
+  },
+  "cameraEngineT10Ca9": {
+    "class": "LX/T10;",
+    "file": "cameraEngineT10Ca9.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "Ca9",
+    "method_shorty": "VLII",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/engine_routing.rs",
+      "crates/whatsapp-api/src/model/call_orientation/engine_camera.rs",
+      "crates/whatsapp-api/src/model/call_orientation/render_state.rs",
+      "crates/whatsapp-api/src/model/call_orientation/engine_delivery.rs"
+    ]
+  },
+  "cameraEngineT10Cfb": {
+    "class": "LX/T10;",
+    "file": "cameraEngineT10Cfb.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "Cfb",
+    "method_shorty": "VL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/engine_routing.rs",
+      "crates/whatsapp-api/src/model/call_orientation/engine_camera.rs",
+      "crates/whatsapp-api/src/model/call_orientation/render_state.rs",
+      "crates/whatsapp-api/src/model/call_orientation/engine_delivery.rs"
+    ]
+  },
+  "cameraEngineT10CuK": {
+    "class": "LX/T10;",
+    "file": "cameraEngineT10CuK.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "CuK",
+    "method_shorty": "VL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/engine_routing.rs",
+      "crates/whatsapp-api/src/model/call_orientation/engine_camera.rs",
+      "crates/whatsapp-api/src/model/call_orientation/render_state.rs",
+      "crates/whatsapp-api/src/model/call_orientation/engine_delivery.rs"
+    ]
+  },
+  "cameraEngineT10CuL": {
+    "class": "LX/T10;",
+    "file": "cameraEngineT10CuL.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "CuL",
+    "method_shorty": "VL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/engine_routing.rs",
+      "crates/whatsapp-api/src/model/call_orientation/engine_camera.rs",
+      "crates/whatsapp-api/src/model/call_orientation/render_state.rs",
+      "crates/whatsapp-api/src/model/call_orientation/engine_delivery.rs"
+    ]
+  },
+  "cameraEngineT10init": {
+    "class": "LX/T10;",
+    "file": "cameraEngineT10init.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "<init>",
+    "method_shorty": "VL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/engine_routing.rs",
+      "crates/whatsapp-api/src/model/call_orientation/engine_camera.rs",
+      "crates/whatsapp-api/src/model/call_orientation/render_state.rs",
+      "crates/whatsapp-api/src/model/call_orientation/engine_delivery.rs"
+    ]
+  },
+  "cameraEngineT12A00": {
+    "class": "LX/T12;",
+    "file": "cameraEngineT12A00.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A00",
+    "method_shorty": "VL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/engine_routing.rs",
+      "crates/whatsapp-api/src/model/call_orientation/engine_camera.rs",
+      "crates/whatsapp-api/src/model/call_orientation/render_state.rs",
+      "crates/whatsapp-api/src/model/call_orientation/engine_delivery.rs"
+    ]
+  },
+  "cameraEngineT12CKg": {
+    "class": "LX/T12;",
+    "file": "cameraEngineT12CKg.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "CKg",
+    "method_shorty": "VL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/engine_routing.rs",
+      "crates/whatsapp-api/src/model/call_orientation/engine_camera.rs",
+      "crates/whatsapp-api/src/model/call_orientation/render_state.rs",
+      "crates/whatsapp-api/src/model/call_orientation/engine_delivery.rs"
+    ]
+  },
+  "cameraEngineT12connectSecondaryEngine": {
+    "class": "LX/T12;",
+    "file": "cameraEngineT12connectSecondaryEngine.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "connectSecondaryEngine",
+    "method_shorty": "VL",
+    "methods": 2,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/engine_routing.rs",
+      "crates/whatsapp-api/src/model/call_orientation/engine_camera.rs",
+      "crates/whatsapp-api/src/model/call_orientation/render_state.rs",
+      "crates/whatsapp-api/src/model/call_orientation/engine_delivery.rs"
+    ]
+  },
+  "cameraEngineT12disconnectSecondaryEngine": {
+    "class": "LX/T12;",
+    "file": "cameraEngineT12disconnectSecondaryEngine.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "disconnectSecondaryEngine",
+    "method_shorty": "VL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/engine_routing.rs",
+      "crates/whatsapp-api/src/model/call_orientation/engine_camera.rs",
+      "crates/whatsapp-api/src/model/call_orientation/render_state.rs",
+      "crates/whatsapp-api/src/model/call_orientation/engine_delivery.rs"
+    ]
+  },
+  "cameraEngineT12onSurfaceDestroyed": {
+    "class": "LX/T12;",
+    "file": "cameraEngineT12onSurfaceDestroyed.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "onSurfaceDestroyed",
+    "method_shorty": "VL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/engine_routing.rs",
+      "crates/whatsapp-api/src/model/call_orientation/engine_camera.rs",
+      "crates/whatsapp-api/src/model/call_orientation/render_state.rs",
+      "crates/whatsapp-api/src/model/call_orientation/engine_delivery.rs"
+    ]
+  },
+  "cameraEngineT12onSurfaceSizeChanged": {
+    "class": "LX/T12;",
+    "file": "cameraEngineT12onSurfaceSizeChanged.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "onSurfaceSizeChanged",
+    "method_shorty": "VLII",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/engine_routing.rs",
+      "crates/whatsapp-api/src/model/call_orientation/engine_camera.rs",
+      "crates/whatsapp-api/src/model/call_orientation/render_state.rs",
+      "crates/whatsapp-api/src/model/call_orientation/engine_delivery.rs"
+    ]
+  },
+  "cameraEngineT12release": {
+    "class": "LX/T12;",
+    "file": "cameraEngineT12release.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "release",
+    "method_shorty": "V",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/engine_routing.rs",
+      "crates/whatsapp-api/src/model/call_orientation/engine_camera.rs",
+      "crates/whatsapp-api/src/model/call_orientation/render_state.rs",
+      "crates/whatsapp-api/src/model/call_orientation/engine_delivery.rs"
+    ]
+  }
+}

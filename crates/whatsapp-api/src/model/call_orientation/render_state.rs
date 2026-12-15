@@ -1,6 +1,9 @@
 //! Android 2.26.43.72 T12.A01 render-state transitions.
 use super::egl_surface::enhancement::Setting;
 use serde::{Deserialize, Serialize};
+/// VoipLiteCamera secondary engine.
+#[path = "engine_camera.rs"]
+pub mod camera;
 #[path = "engine_delivery.rs"]
 mod delivery;
 /// T12 primary brightness measurements.
@@ -42,6 +45,8 @@ pub struct State {
 #[derive(Debug, Clone, Copy, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum Operation {
+    /// VoipLiteCamera reached its T10 first-frame check for this engine.
+    CameraFrame(u32),
     /// Surface routing with worker observations.
     Surface(routing::Event),
     /// Deliver the next callback scheduled by the primary GL worker.
@@ -68,6 +73,8 @@ pub enum Operation {
 #[derive(Debug, PartialEq, Eq, Serialize)]
 #[serde(rename_all = "snake_case")]
 pub enum Effect {
+    /// T10 emitted T0x for the camera ordinal.
+    CameraStarted(u32),
     /// Engine calls and primary worker outcomes in their respective orders.
     Surface(Vec<engine_switch::Call>, Vec<engine_texture::Outcome>),
     /// Texture cache, pending work and GL effects.
@@ -89,6 +96,9 @@ pub enum Effect {
 /// T12 state for one allocation.
 #[derive(Debug, PartialEq, Eq, Serialize)]
 pub struct Trace {
+    /// Camera adapter state and ordered delegate calls.
+    #[serde(skip_serializing_if = "camera::Camera::unused")]
+    pub camera: camera::Camera,
     /// Undelivered worker callbacks, including the scheduled head.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub pending_callbacks: Option<usize>,
@@ -126,6 +136,7 @@ impl Trace {
         callbacks: &mut delivery::Queue,
     ) -> Effect {
         match op {
+            Operation::CameraFrame(id) => return self.camera.frame(id, callbacks),
             Operation::Deliver => {
                 let Some(event) = callbacks.pop() else {
                     return Effect::Skipped;
@@ -157,6 +168,7 @@ impl Trace {
             Operation::Port(event) => {
                 let event = if let engine_callbacks::Event::Release(initialized, accepted) = event {
                     textures.schedule_cleanup(accepted);
+                    self.camera.unsubscribe();
                     engine_callbacks::Event::Release(callbacks.stop() || initialized, accepted)
                 } else {
                     event
@@ -223,6 +235,7 @@ pub fn project_for_port(
     let mut textures = engine_texture::Worker::default();
     let mut callbacks = delivery::Queue::default();
     let mut trace = Trace {
+        camera: camera::Camera::default(),
         pending_callbacks: None,
         port: None,
         route: None,

@@ -16,7 +16,7 @@ enum Driver {
 /// Values observed when T11.A06 executes.
 #[derive(Debug, Clone, Copy, Deserialize)]
 pub struct Attempt {
-    window: Window,
+    pub(in super::super) window: Window,
     driver: Driver,
     #[serde(default)]
     pub(super) size: [i32; 2],

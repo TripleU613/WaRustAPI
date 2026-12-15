@@ -1,0 +1,64 @@
+# APK-derived structural disassembly: Lcom/whatsapp/calling/camera/VoipLiteCamera;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method setVideoPortOnCameraThread(IL) flags=0x1 registers=8
+  # full signature: Lcom/whatsapp/calling/camera/VoipLiteCamera;->setVideoPortOnCameraThread(Lcom/whatsapp/calling/infra/videoport/VideoPort;)I
+  0000..0004 op=54 iget-object v5, v6, Lcom/whatsapp/calling/camera/VoipPhysicalCamera;->videoPort:Lcom/whatsapp/calling/infra/videoport/VideoPort;
+  0004..000a op=71 invoke-static {v5, v7}, LX/00l;->areEqual(Ljava/lang/Object;Ljava/lang/Object;)Z
+  000a..000c op=0a move-result v0
+  000c..000e op=12 const/4 v4, #0x0
+  000e..0012 op=39 if-nez v0, +0x42
+  0012..0014 op=12 const/4 v3, #0x0
+  0014..0018 op=38 if-eqz v7, +0x46
+  0018..001e op=71 invoke-static {v7}, LX/Kls;->A0u(Ljava/lang/Object;)Ljava/lang/Integer;
+  001e..0020 op=0c move-result-object v1
+  0020..0024 op=38 if-eqz v5, +0x3e
+  0024..002a op=71 invoke-static {v5}, LX/Kls;->A0u(Ljava/lang/Object;)Ljava/lang/Integer;
+  002a..002c op=0c move-result-object v2
+  002c..0030 op=1a const-string v0, "voip/video/VoipPhysicalCamera/ setVideoPortOnCameraThread to "
+  0030..0036 op=71 invoke-static {v1, v0}, LX/1Xl;->A15(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/StringBuilder;
+  0036..0038 op=0c move-result-object v1
+  0038..003c op=1a const-string v0, " from "
+  003c..0042 op=71 invoke-static {v2, v0, v1}, LX/2LA;->A1J(Ljava/lang/Object;Ljava/lang/String;Ljava/lang/StringBuilder;)V
+  0042..0046 op=38 if-eqz v5, +0x10
+  0046..004c op=72 invoke-interface {v5}, Lcom/whatsapp/calling/infra/videoport/VideoPort;->usesRenderEngine()Z
+  004c..004e op=0a move-result v1
+  004e..0050 op=12 const/4 v0, #0x1
+  0050..0054 op=33 if-ne v1, v0, +0x22
+  0054..005a op=70 invoke-direct {v6}, Lcom/whatsapp/calling/camera/VoipLiteCamera;->getRenderEngine()LX/T10;
+  005a..005c op=0c move-result-object v0
+  005c..0062 op=72 invoke-interface {v5, v0}, Lcom/whatsapp/calling/infra/videoport/VideoPort;->disconnectSecondaryEngine(LX/TZk;)V
+  0062..0066 op=39 if-nez v7, +0x21
+  0066..006a op=54 iget-object v1, v6, Lcom/whatsapp/calling/camera/VoipLiteCamera;->liteCameraController:LX/Tgo;
+  006a..006e op=62 sget-object v0, LX/TgZ;->A00:LX/Rk4;
+  006e..0074 op=72 invoke-interface {v1, v0}, LX/Ta2;->AcR(LX/Rk4;)LX/Tgh;
+  0074..0076 op=0c move-result-object v0
+  0076..007a op=1f check-cast v0, LX/TgZ;
+  007a..0080 op=72 invoke-interface {v0, v3}, LX/TgZ;->Cic(Landroid/view/View;)V
+  0080..0084 op=55 iget-boolean v0, v6, Lcom/whatsapp/calling/camera/VoipLiteCamera;->isSupernovaCamera:Z
+  0084..0088 op=39 if-nez v0, +0x5
+  0088..008e op=6e invoke-virtual {v6}, Lcom/whatsapp/calling/camera/VoipLiteCamera;->stopOnCameraThread()I
+  008e..0092 op=5b iput-object v3, v6, Lcom/whatsapp/calling/camera/VoipPhysicalCamera;->videoPort:Lcom/whatsapp/calling/infra/videoport/VideoPort;
+  0092..0094 op=0f return v4
+  0094..009a op=72 invoke-interface {v5, v3}, Lcom/whatsapp/calling/infra/videoport/VideoPort;->setPassthroughVideoPortCallback(LX/TYU;)V
+  009a..009c op=28 goto -0x1c
+  009c..009e op=07 move-object v2, v3
+  009e..00a0 op=28 goto -0x39
+  00a0..00a2 op=07 move-object v1, v3
+  00a2..00a4 op=28 goto -0x41
+  00a4..00aa op=72 invoke-interface {v7}, Lcom/whatsapp/calling/infra/videoport/VideoPort;->usesRenderEngine()Z
+  00aa..00ac op=0a move-result v0
+  00ac..00b0 op=38 if-eqz v0, +0x10
+  00b0..00b6 op=70 invoke-direct {v6}, Lcom/whatsapp/calling/camera/VoipLiteCamera;->getRenderEngine()LX/T10;
+  00b6..00b8 op=0c move-result-object v0
+  00b8..00be op=72 invoke-interface {v7, v0}, Lcom/whatsapp/calling/infra/videoport/VideoPort;->connectSecondaryEngine(LX/TZk;)V
+  00be..00c2 op=5b iput-object v7, v6, Lcom/whatsapp/calling/camera/VoipPhysicalCamera;->videoPort:Lcom/whatsapp/calling/infra/videoport/VideoPort;
+  00c2..00c8 op=6e invoke-virtual {v6}, Lcom/whatsapp/calling/camera/VoipPhysicalCamera;->startOnCameraThread()I
+  00c8..00ca op=0a move-result v0
+  00ca..00cc op=0f return v0
+  00cc..00d2 op=72 invoke-interface {v7, v6}, Lcom/whatsapp/calling/infra/videoport/VideoPort;->setPassthroughVideoPortCallback(LX/TYU;)V
+  00d2..00d4 op=28 goto -0xa
+  # exception table: 0 try range(s)
+.end method

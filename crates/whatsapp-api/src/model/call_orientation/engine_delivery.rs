@@ -9,6 +9,10 @@ pub(super) struct Queue {
 }
 
 impl Queue {
+    pub(super) fn enqueue(&mut self, event: Event) {
+        self.initialized = true;
+        self.events.push_back(event);
+    }
     pub(super) fn capture(&mut self, calls: &mut Vec<Request>, subscribed: bool) {
         // T11.A0L is read at emission, not at TAx.run delivery.
         calls.retain(|call| {
@@ -20,8 +24,7 @@ impl Queue {
                 _ => return true,
             };
             if subscribed {
-                self.initialized = true;
-                self.events.push_back(event);
+                self.enqueue(event);
             }
             subscribed
         });

@@ -3571,3 +3571,28 @@ submitting texture operations twice.
 
 **Unknown** secondary worker implementation, actual scheduling and
 driver outcomes. Secondary calls remain visible in the engine list.
+
+### T10 camera engine
+
+**Confirmed** in [Android 2.26.43.72](apk/2.26.43.72-call-engine-camera/).
+VoipLiteCamera.renderEngine_delegate$lambda$0 constructs T10 with SIC.
+setVideoPortOnCameraThread connects the engine via VideoPort when the
+render-engine branch is selected. T12.A00 attaches and resizes before Cfb
+installs the new callback. T10.ADm always resets A03 and emits T0y only
+when A00 changes to true and A02 is present. Ca9 calls SIC.A00.Cia for
+SurfaceTexture or Cib for Surface, then emits T0w if subscribed. CuL calls
+CuK, which always invokes CXA, clears A00 and emits T0z on a subscribed
+attached-to-detached transition. ABh is empty. Both frameCallbackInternal
+and imageAvailableListener set A03 before consulting A02 to emit T0x.
+
+**Inferred** integrated surface operations treat secondary ordinals as
+VoipLiteCamera T10 instances. The bind attempt supplies the window kind.
+For example, use `{"surface":{"connect":7}}`, then
+`{"surface":{"available":[2,{"window":{"surface":true},"driver":"ready"},null]}}`,
+`{"camera_frame":7}`, `"deliver"`, `"deliver"`.
+The frame input means execution reached the first-frame check. The
+camera trace records delegate requests, with no camera access. As with
+the primary worker, queued callbacks require explicit delivery. The
+standalone route projection continues to record interface calls only.
+
+**Unknown** native camera output, actual frame arrivals and delegate errors.

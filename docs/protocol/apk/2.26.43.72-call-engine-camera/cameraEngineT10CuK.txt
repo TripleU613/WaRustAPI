@@ -1,0 +1,21 @@
+# APK-derived structural disassembly: LX/T10;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method CuK(VL) flags=0x1 registers=4
+  # full signature: LX/T10;->CuK(Ljava/lang/Object;)V
+  0000..0004 op=54 iget-object v0, v2, LX/T10;->A01:LX/SIC;
+  0004..0008 op=54 iget-object v0, v0, LX/SIC;->A00:LX/TgZ;
+  0008..000e op=72 invoke-interface {v0}, LX/TgZ;->CXA()V
+  000e..0012 op=55 iget-boolean v0, v2, LX/T10;->A00:Z
+  0012..0016 op=38 if-eqz v0, +0xe
+  0016..0018 op=12 const/4 v0, #0x0
+  0018..001c op=5c iput-boolean v0, v2, LX/T10;->A00:Z
+  001c..0020 op=54 iget-object v1, v2, LX/T10;->A02:Lkotlin/jvm/functions/Function1;
+  0020..0024 op=38 if-eqz v1, +0x7
+  0024..0028 op=62 sget-object v0, LX/T0z;->A00:LX/T0z;
+  0028..002e op=72 invoke-interface {v1, v0}, Lkotlin/jvm/functions/Function1;->invoke(Ljava/lang/Object;)Ljava/lang/Object;
+  002e..0030 op=0e return-void
+  # exception table: 0 try range(s)
+.end method

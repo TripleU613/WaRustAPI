@@ -1,0 +1,30 @@
+# APK-derived structural disassembly: LX/T10;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method Ca9(VLII) flags=0x1 registers=6
+  # full signature: LX/T10;->Ca9(Ljava/lang/Object;II)V
+  0000..0004 op=20 instance-of v0, v3, Landroid/graphics/SurfaceTexture;
+  0004..0008 op=38 if-eqz v0, +0x18
+  0008..000c op=54 iget-object v0, v2, LX/T10;->A01:LX/SIC;
+  000c..0010 op=1f check-cast v3, Landroid/graphics/SurfaceTexture;
+  0010..0014 op=54 iget-object v0, v0, LX/SIC;->A00:LX/TgZ;
+  0014..001a op=72 invoke-interface {v0, v3, v4, v5}, LX/TgZ;->Cia(Landroid/graphics/SurfaceTexture;II)V
+  001a..001e op=54 iget-object v1, v2, LX/T10;->A02:Lkotlin/jvm/functions/Function1;
+  001e..0022 op=38 if-eqz v1, +0xa
+  0022..0026 op=22 new-instance v0, LX/T0w;
+  0026..002c op=70 invoke-direct {v0, v4, v5}, LX/T0w;-><init>(II)V
+  002c..0032 op=72 invoke-interface {v1, v0}, Lkotlin/jvm/functions/Function1;->invoke(Ljava/lang/Object;)Ljava/lang/Object;
+  0032..0034 op=0e return-void
+  0034..0038 op=20 instance-of v0, v3, Landroid/view/Surface;
+  0038..003c op=38 if-eqz v0, -0xf
+  003c..0040 op=54 iget-object v1, v2, LX/T10;->A01:LX/SIC;
+  0040..0044 op=1f check-cast v3, Landroid/view/Surface;
+  0044..0046 op=12 const/4 v0, #0x0
+  0046..004c op=71 invoke-static {v3, v0}, LX/00l;->A09(Ljava/lang/Object;I)V
+  004c..0050 op=54 iget-object v0, v1, LX/SIC;->A00:LX/TgZ;
+  0050..0056 op=72 invoke-interface {v0, v3, v4, v5}, LX/TgZ;->Cib(Landroid/view/Surface;II)V
+  0056..0058 op=28 goto -0x1e
+  # exception table: 0 try range(s)
+.end method

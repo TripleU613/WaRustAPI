@@ -1,0 +1,42 @@
+# APK-derived structural disassembly: Lcom/whatsapp/calling/camera/VoipLiteCamera;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method closeOnCameraThread(V) flags=0x1 registers=5
+  # full signature: Lcom/whatsapp/calling/camera/VoipLiteCamera;->closeOnCameraThread()V
+  0000..0004 op=54 iget-object v0, v4, Lcom/whatsapp/calling/camera/VoipLiteCamera;->liteCameraController:LX/Tgo;
+  0004..000a op=72 invoke-interface {v0}, LX/Ta2;->pause()V
+  000a..000e op=54 iget-object v0, v4, Lcom/whatsapp/calling/camera/VoipLiteCamera;->liteCameraController:LX/Tgo;
+  000e..0014 op=72 invoke-interface {v0}, LX/Ta2;->destroy()V
+  0014..0018 op=54 iget-object v1, v4, Lcom/whatsapp/calling/camera/VoipLiteCamera;->cachedImageLock:Ljava/util/concurrent/locks/ReentrantLock;
+  0018..001e op=6e invoke-virtual {v1}, Ljava/util/concurrent/locks/ReentrantLock;->lock()V
+  001e..0022 op=54 iget-object v0, v4, Lcom/whatsapp/calling/camera/VoipLiteCamera;->cachedImage:Landroid/media/Image;
+  0022..0026 op=38 if-eqz v0, +0x5
+  0026..002c op=6e invoke-virtual {v0}, Landroid/media/Image;->close()V
+  002c..002e op=12 const/4 v3, #0x0
+  002e..0032 op=5b iput-object v3, v4, Lcom/whatsapp/calling/camera/VoipLiteCamera;->cachedImage:Landroid/media/Image;
+  0032..0036 op=54 iget-object v0, v4, Lcom/whatsapp/calling/camera/VoipLiteCamera;->imageReader:Landroid/media/ImageReader;
+  0036..003a op=38 if-eqz v0, +0x5
+  003a..0040 op=6e invoke-virtual {v0}, Landroid/media/ImageReader;->close()V
+  0040..0046 op=6e invoke-virtual {v1}, Ljava/util/concurrent/locks/ReentrantLock;->unlock()V
+  0046..004a op=54 iget-object v2, v4, Lcom/whatsapp/calling/camera/VoipPhysicalCamera;->videoPort:Lcom/whatsapp/calling/infra/videoport/VideoPort;
+  004a..004e op=38 if-eqz v2, +0x10
+  004e..0054 op=72 invoke-interface {v2}, Lcom/whatsapp/calling/infra/videoport/VideoPort;->usesRenderEngine()Z
+  0054..0056 op=0a move-result v1
+  0056..0058 op=12 const/4 v0, #0x1
+  0058..005c op=33 if-ne v1, v0, +0xf
+  005c..0062 op=70 invoke-direct {v4}, Lcom/whatsapp/calling/camera/VoipLiteCamera;->getRenderEngine()LX/T10;
+  0062..0064 op=0c move-result-object v0
+  0064..006a op=72 invoke-interface {v2, v0}, Lcom/whatsapp/calling/infra/videoport/VideoPort;->disconnectSecondaryEngine(LX/TZk;)V
+  006a..006e op=54 iget-object v0, v4, Lcom/whatsapp/calling/camera/VoipPhysicalCamera;->cameraEventsDispatcher:LX/SYJ;
+  006e..0074 op=6e invoke-virtual {v0}, LX/SYJ;->A00()V
+  0074..0076 op=0e return-void
+  0076..007c op=72 invoke-interface {v2, v3}, Lcom/whatsapp/calling/infra/videoport/VideoPort;->setPassthroughVideoPortCallback(LX/TYU;)V
+  007c..007e op=28 goto -0x9
+  007e..0080 op=0d move-exception v0
+  0080..0086 op=6e invoke-virtual {v1}, Ljava/util/concurrent/locks/ReentrantLock;->unlock()V
+  0086..0088 op=27 throw v0
+  # exception table: 1 try range(s)
+  # catch <all> code_units 000f..0020 -> 003f
+.end method

@@ -68,7 +68,13 @@ impl Trace {
         };
         let released = self.port.as_ref().is_some_and(|p| p.released);
         let mut outcomes = Vec::new();
+        if let Event::Available(_, attempt, _) = event {
+            self.camera.window = Some(attempt.window);
+        }
         for call in &calls {
+            if !released {
+                self.camera.apply(call, queue);
+            }
             match call {
                 // A00 disconnects Cfb before CuL drains any older primary jobs.
                 Call::Callback(0, enabled) => subscribed = *enabled,

@@ -3,7 +3,7 @@ use super::Request;
 use serde::Deserialize;
 
 /// T11.A07 object observed when drawing.
-#[derive(Debug, Clone, Copy, Deserialize)]
+#[derive(Debug, Clone, Copy, Deserialize, PartialEq, Eq)]
 #[serde(rename_all = "snake_case")]
 pub enum Window {
     /// Null reference.

@@ -1,0 +1,11 @@
+# APK-derived structural disassembly: LX/T10;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method Cfb(VL) flags=0x1 registers=2
+  # full signature: LX/T10;->Cfb(Lkotlin/jvm/functions/Function1;)V
+  0000..0004 op=5b iput-object v1, v0, LX/T10;->A02:Lkotlin/jvm/functions/Function1;
+  0004..0006 op=0e return-void
+  # exception table: 0 try range(s)
+.end method
