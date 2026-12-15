@@ -1,0 +1,22 @@
+# APK-derived structural disassembly: LX/MX4;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A03(V) flags=0x1 registers=4
+  # full signature: LX/MX4;->A03()V
+  0000..0004 op=54 iget-object v2, v3, LX/MX4;->A02:Landroid/opengl/EGLDisplay;
+  0004..0008 op=62 sget-object v1, Landroid/opengl/EGL14;->EGL_NO_SURFACE:Landroid/opengl/EGLSurface;
+  0008..000c op=62 sget-object v0, Landroid/opengl/EGL14;->EGL_NO_CONTEXT:Landroid/opengl/EGLContext;
+  000c..0012 op=71 invoke-static {v2, v1, v1, v0}, Landroid/opengl/EGL14;->eglMakeCurrent(Landroid/opengl/EGLDisplay;Landroid/opengl/EGLSurface;Landroid/opengl/EGLSurface;Landroid/opengl/EGLContext;)Z
+  0012..0014 op=0a move-result v0
+  0014..0018 op=38 if-eqz v0, +0x3
+  0018..001a op=0e return-void
+  001a..001e op=1a const-string v0, "detachCurrent"
+  001e..0024 op=71 invoke-static {v0}, LX/MPV;->A01(Ljava/lang/String;)V
+  0024..0028 op=1a const-string v0, "eglMakeCurrent failed"
+  0028..002e op=71 invoke-static {v0}, LX/3q0;->A0t(Ljava/lang/String;)Ljava/lang/RuntimeException;
+  002e..0030 op=0c move-result-object v0
+  0030..0032 op=27 throw v0
+  # exception table: 0 try range(s)
+.end method

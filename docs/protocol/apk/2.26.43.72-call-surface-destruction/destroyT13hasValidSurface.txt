@@ -1,0 +1,26 @@
+# APK-derived structural disassembly: LX/T13;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method hasValidSurface(Z) flags=0x1 registers=5
+  # full signature: LX/T13;->hasValidSurface()Z
+  0000..0004 op=55 iget-boolean v0, v4, LX/T13;->A0J:Z
+  0004..0006 op=12 const/4 v3, #0x0
+  0006..000a op=38 if-eqz v0, +0x7
+  000a..000e op=55 iget-boolean v0, v4, LX/T13;->A0O:Z
+  000e..0012 op=38 if-eqz v0, +0x3
+  0012..0014 op=0f return v3
+  0014..0018 op=13 const/16 v0, #0x1a
+  0018..001c op=22 new-instance v2, LX/TC2;
+  001c..0022 op=70 invoke-direct {v2, v4, v0}, LX/TC2;-><init>(Ljava/lang/Object;I)V
+  0022..0026 op=54 iget-object v1, v4, LX/T13;->A09:Landroid/os/Handler;
+  0026..002c op=71 invoke-static {v3}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
+  002c..002e op=0c move-result-object v0
+  002e..0034 op=71 invoke-static {v1, v0, v2}, LX/T13;->A03(Landroid/os/Handler;Ljava/lang/Object;Ljava/util/concurrent/Callable;)Ljava/lang/Object;
+  0034..0036 op=0c move-result-object v0
+  0036..003c op=71 invoke-static {v0}, LX/2L6;->A1b(Ljava/lang/Object;)Z
+  003c..003e op=0a move-result v0
+  003e..0040 op=0f return v0
+  # exception table: 0 try range(s)
+.end method

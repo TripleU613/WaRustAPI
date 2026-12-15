@@ -1,8 +1,6 @@
 //! Android 2.26.43.72 TAx.run case 19 and RQQ message 10.
 use super::super::listeners::Event;
-use super::{
-    Handles, Operation, Request, ResultCode, window_messages::Callback, window_setup::Setup,
-};
+use super::{Handles, Request, ResultCode, window_messages::Callback, window_setup::Setup};
 use serde::Deserialize;
 
 /// Main-thread observations for one posted manager change.
@@ -45,18 +43,21 @@ impl Handles {
         calls.push(Request::SetManager(id));
         if id.is_some() {
             // TAx runs on the main handler. Both calls cross to the render handler.
-            calls.push(Request::Post);
-            if input.checked && self.surface && self.initialized.unwrap_or(input.ready) {
-                calls.push(Request::Post);
-                if input.removed {
-                    let result = self.apply(Operation::Remove(input.detach), calls);
-                    if result != ResultCode::Ok {
-                        return result;
+            let removal = super::surface_queries::Removal {
+                ready: input.ready,
+                inline: false,
+                checked: input.checked,
+                removed: input.removed,
+                detach: input.detach,
+            };
+            match self.remove_valid_surface(removal, calls) {
+                Err(code) => return code,
+                Ok(true) => {
+                    if let Some(key) = window {
+                        calls.push(Request::DelegateSize(key, w, h));
                     }
                 }
-                if let Some(key) = window {
-                    calls.push(Request::DelegateSize(key, w, h));
-                }
+                Ok(false) => {}
             }
             // 0928 jumps to A04 even when hasValidSurface returned false.
             self.counters.notify(calls);
@@ -72,6 +73,7 @@ impl Handles {
 
 #[cfg(test)]
 mod tests {
+    use super::super::Operation;
     use super::super::window_messages::Event as Message;
     use super::*;
     #[test]

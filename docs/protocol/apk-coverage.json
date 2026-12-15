@@ -92,8 +92,8 @@
     },
     {
       "apk_sha256": "887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e",
-      "bundles": 565,
-      "topics": 3680,
+      "bundles": 566,
+      "topics": 3690,
       "version": "2.26.43.72"
     }
   ],
@@ -159,17 +159,17 @@
       "crates/whatsapp-api/src/model/call_orientation/aspect.rs": 5,
       "crates/whatsapp-api/src/model/call_orientation/back.rs": 5,
       "crates/whatsapp-api/src/model/call_orientation/egl.rs": 44,
-      "crates/whatsapp-api/src/model/call_orientation/egl_surface.rs": 141,
+      "crates/whatsapp-api/src/model/call_orientation/egl_surface.rs": 151,
       "crates/whatsapp-api/src/model/call_orientation/enhancement.rs": 24,
       "crates/whatsapp-api/src/model/call_orientation/fold.rs": 6,
       "crates/whatsapp-api/src/model/call_orientation/frames.rs": 6,
       "crates/whatsapp-api/src/model/call_orientation/grid.rs": 6,
       "crates/whatsapp-api/src/model/call_orientation/holder.rs": 21,
-      "crates/whatsapp-api/src/model/call_orientation/listeners.rs": 68,
+      "crates/whatsapp-api/src/model/call_orientation/listeners.rs": 78,
       "crates/whatsapp-api/src/model/call_orientation/mode.rs": 6,
       "crates/whatsapp-api/src/model/call_orientation/native_frame.rs": 76,
       "crates/whatsapp-api/src/model/call_orientation/order.rs": 16,
-      "crates/whatsapp-api/src/model/call_orientation/passthrough.rs": 14,
+      "crates/whatsapp-api/src/model/call_orientation/passthrough.rs": 24,
       "crates/whatsapp-api/src/model/call_orientation/pin.rs": 12,
       "crates/whatsapp-api/src/model/call_orientation/pip.rs": 12,
       "crates/whatsapp-api/src/model/call_orientation/port_release.rs": 9,
@@ -180,7 +180,7 @@
       "crates/whatsapp-api/src/model/call_orientation/roster.rs": 6,
       "crates/whatsapp-api/src/model/call_orientation/screen_port.rs": 7,
       "crates/whatsapp-api/src/model/call_orientation/share.rs": 7,
-      "crates/whatsapp-api/src/model/call_orientation/surface_queries.rs": 10,
+      "crates/whatsapp-api/src/model/call_orientation/surface_queries.rs": 20,
       "crates/whatsapp-api/src/model/call_orientation/texture.rs": 39,
       "crates/whatsapp-api/src/model/call_orientation/tiles.rs": 6,
       "crates/whatsapp-api/src/model/call_orientation/window_messages.rs": 37,
@@ -779,6 +779,6 @@
         "topic": "writer"
       }
     ],
-    "total": 4898
+    "total": 4908
   }
 }

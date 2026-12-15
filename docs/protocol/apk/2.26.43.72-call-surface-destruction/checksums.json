@@ -1,0 +1,58 @@
+{
+  "destroyMX4A03.txt": {
+    "bytes": 1352,
+    "sha256": "a8e3607178c1a535af0b84a30a563f54c336a7dca93a299c26588224ef462a8a"
+  },
+  "destroyMX4A06.txt": {
+    "bytes": 1068,
+    "sha256": "4a0238bff72a42d31d497786bdfe263aa8b0704b02ff68e494ab73f242d928ce"
+  },
+  "destroyT13A02.txt": {
+    "bytes": 1281,
+    "sha256": "9d47d1d986e38d3e5a15941e5bebde08bd0273636756948aee127f8e9ced0034"
+  },
+  "destroyT13A03.txt": {
+    "bytes": 2656,
+    "sha256": "f3c8113be1aab42c4ed14309abbaf7f4668c5498779318bd28a318a046f6c7a9"
+  },
+  "destroyT13A06.txt": {
+    "bytes": 1064,
+    "sha256": "217f58ea31056a96d57b7d733ffc1f4d2a8f8bd9bddef3a6157c7bed061236ac"
+  },
+  "destroyT13A07.txt": {
+    "bytes": 1255,
+    "sha256": "bbbe201abdc6eab8eff586492db2587ee108c9869241b9f2f9e4616aaad60b2e"
+  },
+  "destroyT13hasValidSurface.txt": {
+    "bytes": 1379,
+    "sha256": "22ea36c9e21ce0b9bf54039ccdd12102e4542b44bec551d51eb848e8f58e2921"
+  },
+  "destroyT13onSurfaceDestroyed.txt": {
+    "bytes": 2488,
+    "sha256": "87967f16247aed45c22747a519a20416dff3a71144cc2491d9c284b29cd3aade"
+  },
+  "destroyTAxrun.txt": {
+    "bytes": 98190,
+    "sha256": "2945c1db1dea2b43518f2c794e2e66dfc84adb2f79c66485e066bf41e79e982e"
+  },
+  "destroyTC2call.txt": {
+    "bytes": 26931,
+    "sha256": "21f9bb290b3cdb1c418a54f7a2420f854919e0aeb5ec42a37809de0166ad6986"
+  },
+  "inventory.json": {
+    "bytes": 2741,
+    "sha256": "362fcbfe5a062331bf8c4ee4c0eb6b616ee57b7a34d020c1a8b631aa9740a13a"
+  },
+  "manifest.json": {
+    "bytes": 1000,
+    "sha256": "af9eafff8b7060c2d4513d4adb98ec0d35c98c8b86dcf2b4ab47a31ae8fd25ef"
+  },
+  "targets.json": {
+    "bytes": 5875,
+    "sha256": "7a97a37eb5bd43665bea69cd6076b24c9ffec7f37878e74b41b892d9a2e2e456"
+  },
+  "tokens.json": {
+    "bytes": 23020,
+    "sha256": "eb23b56ce46354e68e6c09f38d69e568e8c3a7c012bc02450e15454531cb002a"
+  }
+}

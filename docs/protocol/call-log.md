@@ -3169,3 +3169,15 @@ Clearing a manager with a surviving window calls CKg and then onSurfaceSizeChang
 For removal use null instead of 7 and provide restore with the current window id and resized for the size post. Omitted observations default to false.
 
 **Unknown** actual thread interleaving, native surface behavior and delegate output.
+
+### Surface destruction
+
+**Confirmed** in Android 2.26.43.72 [retained methods](apk/2.26.43.72-call-surface-destruction/). T13.onSurfaceDestroyed ignores released ports and stale references. A matching window loses its cached dimensions before any handler operation. A delegate receives destruction directly. Otherwise hasValidSurface runs TC2 case 26, and only a true result leads to A02 with case 28. Like TAx.run case 19 using TC2 case 25, that callable reaches T13.A06. MX4.A03 detaches before A06 destroys the surface. Detach failure throws before destruction. A refused post instead returns a fallback that lets T13 clear the reference, report unavailable and pause a remote port.
+
+**Inferred** use the following EGL operation after setup for an integrated transition. The listener-only destroy event still accepts a supplied validity observation. Here the constructor supplies remote state, setup overrides fallback readiness and inline calls ignore both post results. The trace stops this operation with current_failed at a detach exception. Successful removal leaves renderer initialization intact.
+
+```json
+{"surface_destroyed":[1,{"ready":false,"inline":false,"checked":true,"removed":true,"detach":true}]}
+```
+
+**Unknown** runtime thread interleaving and device driver behavior after exceptions.

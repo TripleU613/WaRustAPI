@@ -33,6 +33,8 @@ pub enum Window {
 #[derive(Debug, Clone, Copy, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum Operation {
+    /// T13.onSurfaceDestroyed with observed handler and EGL results.
+    SurfaceDestroyed(u32, surface_queries::Removal),
     /// T13 setter, fallback initialization and dispatch.
     Enhance(enhancement::Setting, bool, super::native_frame::Dispatch),
     /// Direct T13 getter with supplied native measurement.
@@ -350,6 +352,9 @@ impl Handles {
                 return self.enhance(setting, ready, dispatch, calls);
             }
             Operation::Measure(value) => return value.read(calls),
+            Operation::SurfaceDestroyed(id, input) => {
+                return self.surface_destroyed(id, input, calls);
+            }
             Operation::SurfaceQuery(query) => return self.surface_query(query, calls),
             Operation::WindowMessage(event) => return self.window_message(event, calls),
             Operation::Setup(input) => return self.setup(input, calls),
