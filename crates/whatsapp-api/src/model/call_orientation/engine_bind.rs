@@ -19,7 +19,7 @@ pub struct Attempt {
     window: Window,
     driver: Driver,
     #[serde(default)]
-    size: [i32; 2],
+    pub(super) size: [i32; 2],
     scale: Option<i32>,
     prewarm: Option<i32>,
 }
@@ -27,10 +27,11 @@ pub struct Attempt {
 #[derive(Default)]
 pub(super) struct State {
     pub(super) desired: Option<u32>,
-    bound: Option<u32>,
-    size: [i32; 2],
-    initialized: bool,
-    surface: bool,
+    pub(super) invalidated: bool,
+    pub(super) bound: Option<u32>,
+    pub(super) size: [i32; 2],
+    pub(super) initialized: bool,
+    pub(super) surface: bool,
 }
 
 impl Worker {
@@ -60,6 +61,7 @@ impl Worker {
             return;
         }
         self.binding.bound = Some(id);
+        self.binding.invalidated = false;
         self.native.started = false;
         self.render.progress = Some((0, false));
         // A06 01e8..025a queries EGL_WIDTH and EGL_HEIGHT, ignoring zero sizes.
@@ -80,7 +82,7 @@ impl Worker {
         }
     }
 
-    fn detach(&mut self, calls: &mut Vec<Request>) {
+    pub(super) fn detach(&mut self, calls: &mut Vec<Request>) {
         // T11.A05: MX4.A03 before A06.
         if std::mem::take(&mut self.binding.surface) {
             calls.extend([Request::Detach, Request::Destroy]);

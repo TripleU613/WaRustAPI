@@ -11,11 +11,18 @@ pub mod native;
 /// Worker-side black-screen reset conditions.
 #[path = "engine_reset.rs"]
 pub mod reset;
+/// Primary surface resize and removal.
+#[path = "engine_unbind.rs"]
+pub mod unbind;
 
 /// Observations at submission or at the GL worker.
 #[derive(Debug, Clone, Copy, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum Action {
+    /// T11.Ca9 target, size, submission and draw observations.
+    Resize(u32, [i32; 2], Submission, unbind::Draw),
+    /// T11.CuK or CuL with the target surface.
+    Unbind(u32, unbind::Mode),
     /// T11.ADm target, submission, initial observations and accepted retry if any.
     Bind(u32, Submission, bind::Attempt, Option<bind::Attempt>),
     /// T12.renderTexture holder, arguments, wait, worker snapshot and Seu turns.
@@ -68,6 +75,8 @@ pub enum Completion {
 mod render;
 
 enum Task {
+    Resize(u32, [i32; 2], unbind::Draw),
+    Unbind(u32, bool),
     Bind(u32, bind::Attempt, Option<bind::Attempt>, bool),
     Render(reset::Frame, [i32; 2]),
     Native(reset::Frame),
@@ -108,15 +117,19 @@ impl Worker {
     }
     fn run_one(&mut self, closed: bool, calls: &mut Vec<Request>) -> Option<i32> {
         match self.tasks.pop_front() {
+            Some(Task::Resize(id, size, draw)) if !closed => self.resize(id, size, draw, calls),
+            Some(Task::Unbind(id, sync)) if sync || !closed => self.unbind(id, calls),
             Some(Task::Bind(id, attempt, retry, first)) if !closed => {
                 self.bind(id, attempt, retry, first, calls)
             }
-            Some(Task::Render(frame, turns)) if !closed => self.draw_texture(frame, turns, calls),
+            Some(Task::Render(frame, turns)) if !closed => {
+                self.draw_texture(self.binding.guard(frame), turns, calls)
+            }
             Some(Task::Clear) if !closed => self.native.started = false,
             Some(Task::Native(frame)) if !closed => {
-                return Some(self.native.draw(frame, calls));
+                return Some(self.native.draw(self.binding.guard(frame), calls));
             }
-            Some(Task::Reset(frame)) if !closed => frame.draw(calls),
+            Some(Task::Reset(frame)) if !closed => self.binding.guard(frame).draw(calls),
             // TC2.call case 32 invokes TCz directly, without TAx's second check.
             Some(Task::Acquire(id)) => {
                 self.cache.acquire(id, calls);
@@ -194,6 +207,11 @@ impl Worker {
                 self.run_one(released || shutdown, &mut calls);
             }
             _ if released => {}
+            Action::Resize(id, size, Submission::Accepted, draw) => {
+                self.tasks.push_back(Task::Resize(id, size, draw))
+            }
+            Action::Resize(..) => {}
+            Action::Unbind(id, mode) => wait_limit_ms = self.remove_surface(id, mode, &mut calls),
             Action::Reset(Submission::Accepted, frame) => self.tasks.push_back(Task::Reset(frame)),
             Action::Reset(..) => {}
             Action::Release(h, Submission::Accepted) => {

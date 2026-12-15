@@ -85,6 +85,8 @@ pub enum Operation {
 #[derive(Debug, PartialEq, Eq, Serialize)]
 #[serde(rename_all = "snake_case")]
 pub enum Request {
+    /// T0z notification after matching surface removal.
+    EngineUnbound(u32),
     /// T11.A06 requests its one retry.
     RetryBind,
     /// Tbe.init with SjQ.A01.

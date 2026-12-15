@@ -3423,3 +3423,30 @@ Separate frame operations still supply their own execution-time observations.
 
 **Unknown** actual device EGL outcomes, interleaving with destruction and
 driver cleanup exceptions.
+
+### T11 resize and removal
+
+**Confirmed** in [Android 2.26.43.72](apk/2.26.43.72-call-engine-unbind/).
+Ca9 posts TDj. Its invoke method checks A07 equality, A09 readiness
+and changed dimensions. It stores even nonpositive sizes. Before the
+first successful frame it calls A08 with opaque black A0P when SjQ.A06
+is true and transparent A0Q otherwise. A skipped clear or a failed swap
+still leads to setWindow and the T0w size callback.
+
+CuK and CuL check A0A before setting A0K and clearing A0N. CuK uses A07
+and TAx.run case 20, which checks shutdown again. CuL uses A01 and
+TC2.call case 32 with a 5000 ms wait. TD3.invoke cases 19 and 18 share
+the A07 identity comparison. Only a match invokes A05, zeroes A03 and
+A00, clears A07 and emits T0z when a callback is present. A mismatch
+leaves the earlier invalidation in place.
+
+**Inferred** after a [successful bind](#t11-surface-binding) of surface 1,
+use apk-call-orientation engine operations
+`{"texture":{"resize":[1,[320,240],"accepted",{"window":{"surface":true},"black":false,"swap":true}]}}`
+and `{"texture":{"unbind":[1,"ready"]}}`. The synchronous removal drains
+the pending resize after invalidation, so the resize skips clearing but
+updates dimensions before teardown. Supply black from worker settings.
+The model assumes installed callbacks and normal EGL teardown. A timeout
+or interruption precedes worker execution. Drain delivers queued work.
+
+**Unknown** actual driver errors, cancellation races and callback timing.

@@ -1,0 +1,24 @@
+# APK-derived structural disassembly: LX/T11;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A08(VLL) flags=0x19 registers=3
+  # full signature: LX/T11;->A08(LX/T11;[F)V
+  0000..0004 op=54 iget-object v0, v1, LX/T11;->A0K:Ljava/util/concurrent/atomic/AtomicBoolean;
+  0004..000a op=6e invoke-virtual {v0}, Ljava/util/concurrent/atomic/AtomicBoolean;->get()Z
+  000a..000c op=0a move-result v0
+  000c..0010 op=39 if-nez v0, +0x13
+  0010..0014 op=54 iget-object v0, v1, LX/T11;->A07:Ljava/lang/Object;
+  0014..001a op=71 invoke-static {v0}, LX/T11;->A0B(Ljava/lang/Object;)Z
+  001a..001c op=0a move-result v0
+  001c..0020 op=38 if-eqz v0, +0xb
+  0020..0024 op=63 sget-boolean v0, LX/00L;->A00:Z
+  0024..002a op=71 invoke-static {v2}, LX/RNG;->A1E([F)V
+  002a..0030 op=71 invoke-static {v1}, LX/T11;->A00(LX/T11;)I
+  0030..0032 op=0e return-void
+  0032..0036 op=1a const-string v0, "GlEngine/drawColor failed -- surface invalidated"
+  0036..003c op=71 invoke-static {v0}, Lcom/whatsapp/infra/logging/Log;->w(Ljava/lang/String;)V
+  003c..003e op=0e return-void
+  # exception table: 0 try range(s)
+.end method
