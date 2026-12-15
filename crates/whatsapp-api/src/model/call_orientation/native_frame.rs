@@ -54,6 +54,9 @@ impl Dispatch {
 }
 
 impl Counters {
+    pub(super) fn started(&self) -> bool {
+        self.started
+    }
     pub(super) fn finish_window(
         &mut self,
         id: u32,

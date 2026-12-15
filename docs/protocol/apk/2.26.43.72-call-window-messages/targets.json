@@ -1,0 +1,200 @@
+{
+  "messagesRNGA1E": {
+    "class": "LX/RNG;",
+    "file": "messagesRNGA1E.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A1E",
+    "method_shorty": "VL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/window_messages.rs",
+      "crates/whatsapp-api/src/model/call_orientation/window_setup.rs",
+      "crates/whatsapp-api/src/model/call_orientation/egl_surface.rs",
+      "crates/whatsapp-api/src/model/call_orientation/native_frame.rs",
+      "crates/whatsapp-api/src/model/call_orientation/renderer.rs",
+      "crates/whatsapp-api/src/model/call_orientation/listeners.rs"
+    ]
+  },
+  "messagesRQQhandleMessage": {
+    "class": "LX/RQQ;",
+    "file": "messagesRQQhandleMessage.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "handleMessage",
+    "method_shorty": "VL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/window_messages.rs",
+      "crates/whatsapp-api/src/model/call_orientation/window_setup.rs",
+      "crates/whatsapp-api/src/model/call_orientation/egl_surface.rs",
+      "crates/whatsapp-api/src/model/call_orientation/native_frame.rs",
+      "crates/whatsapp-api/src/model/call_orientation/renderer.rs",
+      "crates/whatsapp-api/src/model/call_orientation/listeners.rs"
+    ]
+  },
+  "messagesT13A01": {
+    "class": "LX/T13;",
+    "file": "messagesT13A01.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A01",
+    "method_shorty": "IL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/window_messages.rs",
+      "crates/whatsapp-api/src/model/call_orientation/window_setup.rs",
+      "crates/whatsapp-api/src/model/call_orientation/egl_surface.rs",
+      "crates/whatsapp-api/src/model/call_orientation/native_frame.rs",
+      "crates/whatsapp-api/src/model/call_orientation/renderer.rs",
+      "crates/whatsapp-api/src/model/call_orientation/listeners.rs"
+    ]
+  },
+  "messagesT13A07": {
+    "class": "LX/T13;",
+    "file": "messagesT13A07.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A07",
+    "method_shorty": "ZL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/window_messages.rs",
+      "crates/whatsapp-api/src/model/call_orientation/window_setup.rs",
+      "crates/whatsapp-api/src/model/call_orientation/egl_surface.rs",
+      "crates/whatsapp-api/src/model/call_orientation/native_frame.rs",
+      "crates/whatsapp-api/src/model/call_orientation/renderer.rs",
+      "crates/whatsapp-api/src/model/call_orientation/listeners.rs"
+    ]
+  },
+  "messagesT13clinit": {
+    "class": "LX/T13;",
+    "file": "messagesT13clinit.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "<clinit>",
+    "method_shorty": "V",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/window_messages.rs",
+      "crates/whatsapp-api/src/model/call_orientation/window_setup.rs",
+      "crates/whatsapp-api/src/model/call_orientation/egl_surface.rs",
+      "crates/whatsapp-api/src/model/call_orientation/native_frame.rs",
+      "crates/whatsapp-api/src/model/call_orientation/renderer.rs",
+      "crates/whatsapp-api/src/model/call_orientation/listeners.rs"
+    ]
+  },
+  "messagesT13onSurfaceSizeChanged": {
+    "class": "LX/T13;",
+    "file": "messagesT13onSurfaceSizeChanged.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "onSurfaceSizeChanged",
+    "method_shorty": "VLII",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/window_messages.rs",
+      "crates/whatsapp-api/src/model/call_orientation/window_setup.rs",
+      "crates/whatsapp-api/src/model/call_orientation/egl_surface.rs",
+      "crates/whatsapp-api/src/model/call_orientation/native_frame.rs",
+      "crates/whatsapp-api/src/model/call_orientation/renderer.rs",
+      "crates/whatsapp-api/src/model/call_orientation/listeners.rs"
+    ]
+  },
+  "messagesT13release": {
+    "class": "LX/T13;",
+    "file": "messagesT13release.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "release",
+    "method_shorty": "V",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/window_messages.rs",
+      "crates/whatsapp-api/src/model/call_orientation/window_setup.rs",
+      "crates/whatsapp-api/src/model/call_orientation/egl_surface.rs",
+      "crates/whatsapp-api/src/model/call_orientation/native_frame.rs",
+      "crates/whatsapp-api/src/model/call_orientation/renderer.rs",
+      "crates/whatsapp-api/src/model/call_orientation/listeners.rs"
+    ]
+  },
+  "messagesT13shouldDrawBlackColorPreRender": {
+    "class": "LX/T13;",
+    "file": "messagesT13shouldDrawBlackColorPreRender.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "shouldDrawBlackColorPreRender",
+    "method_shorty": "VZ",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/window_messages.rs",
+      "crates/whatsapp-api/src/model/call_orientation/window_setup.rs",
+      "crates/whatsapp-api/src/model/call_orientation/egl_surface.rs",
+      "crates/whatsapp-api/src/model/call_orientation/native_frame.rs",
+      "crates/whatsapp-api/src/model/call_orientation/renderer.rs",
+      "crates/whatsapp-api/src/model/call_orientation/listeners.rs"
+    ]
+  },
+  "messagesTA1init": {
+    "class": "LX/TA1;",
+    "file": "messagesTA1init.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "<init>",
+    "method_shorty": "VLIII",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/window_messages.rs",
+      "crates/whatsapp-api/src/model/call_orientation/window_setup.rs",
+      "crates/whatsapp-api/src/model/call_orientation/egl_surface.rs",
+      "crates/whatsapp-api/src/model/call_orientation/native_frame.rs",
+      "crates/whatsapp-api/src/model/call_orientation/renderer.rs",
+      "crates/whatsapp-api/src/model/call_orientation/listeners.rs"
+    ]
+  },
+  "messagesTA1run": {
+    "class": "LX/TA1;",
+    "file": "messagesTA1run.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "run",
+    "method_shorty": "V",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/window_messages.rs",
+      "crates/whatsapp-api/src/model/call_orientation/window_setup.rs",
+      "crates/whatsapp-api/src/model/call_orientation/egl_surface.rs",
+      "crates/whatsapp-api/src/model/call_orientation/native_frame.rs",
+      "crates/whatsapp-api/src/model/call_orientation/renderer.rs",
+      "crates/whatsapp-api/src/model/call_orientation/listeners.rs"
+    ]
+  },
+  "messagesTBmcall": {
+    "class": "LX/TBm;",
+    "file": "messagesTBmcall.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "call",
+    "method_shorty": "L",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/window_messages.rs",
+      "crates/whatsapp-api/src/model/call_orientation/window_setup.rs",
+      "crates/whatsapp-api/src/model/call_orientation/egl_surface.rs",
+      "crates/whatsapp-api/src/model/call_orientation/native_frame.rs",
+      "crates/whatsapp-api/src/model/call_orientation/renderer.rs",
+      "crates/whatsapp-api/src/model/call_orientation/listeners.rs"
+    ]
+  }
+}

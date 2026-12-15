@@ -27,6 +27,8 @@ pub enum Event {
 
 #[derive(Default)]
 pub(super) struct Registry {
+    pub(super) size: Option<(i32, i32)>,
+    pub(super) size_first: bool,
     members: BTreeSet<u32>,
     delegate: bool,
     reference: bool,
@@ -123,6 +125,8 @@ impl Registry {
                     calls.push(Request::DelegateSize(id, w, h));
                 }
                 // onSurfaceSizeChanged removes message 1 then submits replacement dimensions.
+                self.size = Some((w, h));
+                self.size_first = false;
                 calls.push(Request::QueueSize(w, h));
             }
             _ => {}

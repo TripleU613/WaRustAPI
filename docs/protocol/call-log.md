@@ -3091,3 +3091,19 @@ supersedes supplied frame and texture readiness after setup.
 **Inferred** serialized execution with a successful handler dispatch and
 a fresh renderer. Driver failures follow the caught exception path.
 **Unknown** concurrent replacement, actual driver results and pixels.
+
+### Window messages
+
+**Confirmed** in Android 2.26.43.72 [retained methods](apk/2.26.43.72-call-window-messages/). TBm.call (00f8–011e) replaces message 8 after initialization or rebinding. RQQ.handleMessage (0026–0076) checks initialization alone before Tbe.setBackgroundColor with T13.<clinit> A0S (10/255, 16/255, 20/255, 1). It distinguishes rejection from an unready renderer.
+
+T13.onSurfaceSizeChanged replaces message 1 for the current unreleased window. RQQ.handleMessage (01ba–0218) requires both initialization and a surface. RNG.A1E clears the color buffer to opaque black only when requested before rendering starts, otherwise transparent black. The result of T13.A01 does not gate Tbe.setWindow(0,0,width,height). TA1.run (03d8–03f2) passes the posted dimensions to TZl.CPj even if a newer size arrives.
+
+**Inferred** offline scheduling assumes accepted render posts. After successful setup, try these EGL operations in order.
+
+```json
+[{"window_message":{"black":true}},{"listener":{"size":[1,320,240]}},{"window_message":{"dispatch":[true,true,true]}},{"window_message":{"dispatch":[true,true,true]}},{"window_message":"callback"}]
+```
+
+Dispatch inputs supply fallback readiness, background acceptance and callback post acceptance. Each dispatch consumes the oldest surviving message of types 1 and 8. Run these turns before a queued safe cleanup or the model returns missing_delivery. Accepted callbacks run independently in posting order.
+
+**Unknown** device scheduling relative to other handler work and actual GPU output. This trace records calls offline.

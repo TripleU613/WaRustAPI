@@ -1,0 +1,62 @@
+{
+  "inventory.json": {
+    "bytes": 2741,
+    "sha256": "362fcbfe5a062331bf8c4ee4c0eb6b616ee57b7a34d020c1a8b631aa9740a13a"
+  },
+  "manifest.json": {
+    "bytes": 1000,
+    "sha256": "af9eafff8b7060c2d4513d4adb98ec0d35c98c8b86dcf2b4ab47a31ae8fd25ef"
+  },
+  "messagesRNGA1E.txt": {
+    "bytes": 943,
+    "sha256": "124817672e9d6b150247beefe7a2aa9b8ffa27fc4884582a36b00b1b8423ca52"
+  },
+  "messagesRQQhandleMessage.txt": {
+    "bytes": 11530,
+    "sha256": "64ca5402be11d531e78b0fca6597ebb45726170e2fdeb2694339cde459a2b40e"
+  },
+  "messagesT13A01.txt": {
+    "bytes": 1560,
+    "sha256": "e22ac740c5378ec01c48391c80d612be9663af9a0f3c7fa6d2ebd625a1266686"
+  },
+  "messagesT13A07.txt": {
+    "bytes": 1255,
+    "sha256": "bbbe201abdc6eab8eff586492db2587ee108c9869241b9f2f9e4616aaad60b2e"
+  },
+  "messagesT13clinit.txt": {
+    "bytes": 1558,
+    "sha256": "0821db6ef0840aa5f0e9a0abec27dfa777fa10972ad714897637360ad4f0357d"
+  },
+  "messagesT13onSurfaceSizeChanged.txt": {
+    "bytes": 2114,
+    "sha256": "0983a7c9cdd4bd2b2ea5ea7353bbba2b4f618abd2cc0690b240c56028a37f999"
+  },
+  "messagesT13release.txt": {
+    "bytes": 2982,
+    "sha256": "47a133dd072d06ddd1077b16d5a4f2af2bee5a449a1e5cd0b5b3ea97c443e3e0"
+  },
+  "messagesT13shouldDrawBlackColorPreRender.txt": {
+    "bytes": 553,
+    "sha256": "623ecf3fde25c7ab08e37679011c39092f9c492fd620b9d5f15128862a7ec618"
+  },
+  "messagesTA1init.txt": {
+    "bytes": 759,
+    "sha256": "9a9492f658130837ca252d117a5e7412a39096bced250b7ce985cabb939314c1"
+  },
+  "messagesTA1run.txt": {
+    "bytes": 14793,
+    "sha256": "05b35e8fcf5079f148b5ea6bc4b9625ec73993a2d2b8a17ea601028af385b3f5"
+  },
+  "messagesTBmcall.txt": {
+    "bytes": 5102,
+    "sha256": "21209a8b833538ae2604caa64ba89ca3399b788b94ddefdbd34ea71b2eb3b0c2"
+  },
+  "targets.json": {
+    "bytes": 8136,
+    "sha256": "e2eca8898a9290b13b17f968a700749b84e3142e47dc399cfdfe4d7db5a2a1f3"
+  },
+  "tokens.json": {
+    "bytes": 23020,
+    "sha256": "eb23b56ce46354e68e6c09f38d69e568e8c3a7c012bc02450e15454531cb002a"
+  }
+}

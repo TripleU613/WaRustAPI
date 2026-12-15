@@ -5,6 +5,8 @@ use serde::Deserialize;
 /// Stable T13 constructor fields.
 #[derive(Debug, Default, Clone, Copy)]
 pub struct Flags {
+    /// Initial A0N preview clear setting.
+    pub black: bool,
     /// A0G from 0x103e.
     pub flag_103e: bool,
     /// A0L from the inverted local predicate.
@@ -85,6 +87,8 @@ impl Handles {
             }
         }
         // 00f8..011e replaces message 8 and ignores its submission result.
+        self.counters.registry.size_first = self.counters.registry.size.is_some();
+        self.messages.background = true;
         calls.push(Request::QueueBackground);
         true
     }

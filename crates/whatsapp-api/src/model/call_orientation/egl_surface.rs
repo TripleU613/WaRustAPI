@@ -1,6 +1,9 @@
 //! Android 2.26.43.72 MX4 and T13 surface transitions after RQQ message 4.
 use serde::{Deserialize, Serialize};
 
+/// Render handler messages and dimension callbacks.
+#[path = "window_messages.rs"]
+pub mod window_messages;
 /// Window availability and renderer initialization.
 #[path = "window_setup.rs"]
 pub mod window_setup;
@@ -21,6 +24,8 @@ pub enum Window {
 #[derive(Debug, Clone, Copy, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum Operation {
+    /// Window handler event.
+    WindowMessage(window_messages::Event),
     /// T13.CKg with computed setup result.
     Setup(window_setup::Setup),
     /// T13 listener and surface callbacks.
@@ -61,6 +66,16 @@ pub enum Operation {
 #[derive(Debug, PartialEq, Eq, Serialize)]
 #[serde(rename_all = "snake_case")]
 pub enum Request {
+    /// RGBA float bits passed to setBackgroundColor.
+    BackgroundBits([u32; 4]),
+    /// True for opaque black, false for transparent black.
+    ClearWindow(bool),
+    /// Renderer origin and dimensions.
+    SetWindow(i32, i32, i32, i32),
+    /// TA1 post attempt.
+    PostWindowSize(i32, i32),
+    /// TZl.CPj invocation.
+    WindowSizeCallback(i32, i32),
     /// Update a cached SurfaceTexture after deferred delivery.
     UpdateTexture,
     /// Tbe.init arguments.
@@ -156,6 +171,12 @@ pub enum Request {
 #[derive(Debug, PartialEq, Eq, Serialize)]
 #[serde(rename_all = "snake_case")]
 pub enum ResultCode {
+    /// RQQ logged -6.
+    WindowNotReady,
+    /// Renderer declined the background.
+    BackgroundRejected,
+    /// No pending message 1 or 8.
+    NoWindowMessage,
     /// TBm.call result.
     Setup(i32),
     /// A retained frame needs a delivery snapshot before shutdown can be projected.
@@ -205,6 +226,7 @@ pub struct Step {
 
 #[derive(Default)]
 struct Handles {
+    messages: window_messages::Messages,
     flags: window_setup::Flags,
     initialized: Option<bool>,
     safe: bool,
@@ -251,8 +273,9 @@ impl Handles {
         if self.safe
             && !input.inline
             && input.cleanup_posted
-            && self.textures.has_frame()
-            && input.pending.is_none()
+            && (self.messages.background
+                || self.counters.registry.size.is_some()
+                || (self.textures.has_frame() && input.pending.is_none()))
         {
             return ResultCode::MissingDelivery;
         }
@@ -268,6 +291,9 @@ impl Handles {
         // T13.release 0082..0098 quits even when the callable post failed.
         calls.push(Request::Quit(self.safe));
         if !self.safe {
+            self.messages.background = false;
+            self.counters.registry.size = None;
+            self.counters.registry.size_first = false;
             self.textures.release_cached(false);
         }
         result
@@ -276,6 +302,7 @@ impl Handles {
     fn apply(&mut self, op: Operation, calls: &mut Vec<Request>) -> ResultCode {
         use ResultCode as R;
         match op {
+            Operation::WindowMessage(event) => return self.window_message(event, calls),
             Operation::Setup(input) => return self.setup(input, calls),
             Operation::Listener(event) => self.counters.listener(event, self.port_released, calls),
             Operation::PortRelease(input) => return self.shutdown(input, calls),
@@ -374,6 +401,10 @@ pub(super) fn project(
         gate,
         safe,
         flags,
+        messages: window_messages::Messages {
+            black: flags.black,
+            ..Default::default()
+        },
         ..Handles::default()
     };
     operations

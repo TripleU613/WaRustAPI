@@ -101,6 +101,7 @@ impl Factory {
                         self.constructor_flag,
                         peer_flag,
                         super::egl_surface::window_setup::Flags {
+                            black: matches!(effect, Effect::NewPreview(_, Some(true))),
                             flag_103e: self.flag_103e,
                             remote: !local.contains(&key),
                             preview: preview_flag,

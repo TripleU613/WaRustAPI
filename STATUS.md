@@ -1,5 +1,7 @@
 **Animated WAS timing (2026-12-14, offline).** [Scalar keyframes](docs/protocol/sticker-packs.md#animated-time-remapping) support holds, linear segments, cubic easing and incoming control correction on backwards paths. Expressions and unsupported curves retain the host fallback.
 
+**Window messages (offline).** [Background and resize](docs/protocol/call-log.md#window-messages) now track replacement order and delayed size callbacks.
+
 **Renderer readiness (offline).** [Window setup](docs/protocol/call-log.md#window-setup-and-renderer-readiness) derives setup callbacks and tracks initialization across replacements. Hardware unverified.
 
 **Render listeners (offline).** [Listener callbacks](docs/protocol/call-log.md#render-listener-callbacks) distinguish immediate callbacks from first-frame broadcasts and stale window events. Hardware unverified.
