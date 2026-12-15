@@ -3662,3 +3662,29 @@ completions are ignored. Delivery denotes entry to A00 only.
 
 **Unknown** platform scheduling, actual pixels, exception handler coverage
 and downstream processing after the callback.
+
+### Preview photo controller
+
+**Confirmed** in [Android 2.26.43.72](apk/2.26.43.72-call-photo-controller/).
+SuL.A00 posts TAV case 1 on Lite-Controller-Thread and optionally logs
+completion without checking acceptance. BnP only logs cancellation here.
+BnR clears RXK.A08 via RXK.A00 before Spd.A03 routes the error directly
+on main or posts it otherwise, then optionally logs medium severity.
+
+TAV.run at 0e26 rejects main-thread execution (Kls.A13). It rotates by
+RXK.A00 and mirrors only for RXI.A00 equal to one and SPI.A03 true.
+S8k.A00 returns its input on zero rotation without mirroring. Otherwise
+it uses postRotate or preScale(-1,1) and recycles on a different result.
+A null rotation leads to Spd.A03. A null mirror branches to 0f2e,
+reusing the first result even though S8k may already have recycled it.
+A distinct non-null mirror triggers another recycle at 0f06. Success
+records the Spd.A01 handoff after clearing, with original input dimensions.
+
+**Inferred** insert
+`{"preview":[7,{"photo":{"configure":{"accepted":true,"logging":true,"main":false,"mirror":true}}}]}`
+before bitmap delivery. Settings apply at callback time. Accepted tasks
+retain the mirror preference in FIFO order. Supply observed native results
+with `{"preview":[7,{"photo":{"run":{"main":false,"degrees":90,"mode":1,"rotated":"new","mirrored":"same"}}}]}`.
+The trace records recycle calls, including repeated calls.
+**Unknown** actual allocation outcomes, pixel content, preference mutations
+before execution and final UI delivery.

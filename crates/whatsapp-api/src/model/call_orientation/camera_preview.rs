@@ -3,11 +3,16 @@ use serde::{Deserialize, Serialize};
 /// Preview bitmap observations.
 #[path = "preview_bitmap.rs"]
 pub mod bitmap;
+/// Photo capture controller callbacks.
+#[path = "photo_controller.rs"]
+pub mod photo;
 
 /// Each action selects Rjh for subsequent camera delegate calls.
 #[derive(Debug, Clone, Copy, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum Action {
+    /// Configure or advance the optional photo controller.
+    Photo(photo::Input),
     /// Request a preview bitmap with observed platform inputs.
     Bitmap(bitmap::Request),
     /// Deliver a PixelCopy result by zero-based request ordinal.
@@ -55,6 +60,7 @@ pub enum Source {
 #[derive(Debug, PartialEq, Eq, Serialize)]
 #[serde(rename_all = "snake_case")]
 enum Call {
+    Photo(photo::Event),
     Bitmap(bitmap::Event),
     View(u32, Option<View>),
     Bind(View),
@@ -69,6 +75,8 @@ enum Call {
 
 #[derive(Debug, Default, PartialEq, Eq, Serialize)]
 pub(super) struct State {
+    #[serde(skip_serializing_if = "photo::Controller::unused")]
+    controller: photo::Controller,
     #[serde(skip)]
     copies: Vec<Option<[i32; 2]>>,
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -83,6 +91,7 @@ pub(super) struct State {
 impl State {
     pub(super) fn apply(&mut self, action: Action) {
         match action {
+            Action::Photo(input) => self.controller.apply(input, &mut self.calls),
             Action::Bitmap(request) => self.bitmap(request),
             Action::Copied(index, status) => self.copied(index, status),
             Action::Add(id) if !self.listeners.contains(&id) => {

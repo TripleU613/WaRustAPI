@@ -1,0 +1,49 @@
+# APK-derived structural disassembly: LX/Spd;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A01(VLLL) flags=0x9 registers=7
+  # full signature: LX/Spd;->A01(Landroid/graphics/Bitmap;LX/TYE;LX/9rB;)V
+  0000..0002 op=12 const/4 v3, #0x0
+  0002..0008 op=71 invoke-static {}, LX/Spd;->A0A()Z
+  0008..000a op=0a move-result v0
+  000a..000e op=38 if-eqz v0, +0x3a
+  000e..0012 op=20 instance-of v0, v5, LX/SuK;
+  0012..0016 op=38 if-eqz v0, +0x25
+  0016..001a op=1f check-cast v5, LX/SuK;
+  001a..001e op=54 iget-object v2, v5, LX/SuK;->A01:Lcom/whatsapp/camera/litecamera/LiteCameraView;
+  001e..0022 op=54 iget-object v1, v2, Lcom/whatsapp/camera/litecamera/LiteCameraView;->A0T:LX/08Y;
+  0022..0026 op=13 const/16 v0, #0x31e1
+  0026..002c op=6e invoke-virtual {v1, v0}, LX/00E;->A14(I)Z
+  002c..002e op=0a move-result v0
+  002e..0032 op=38 if-eqz v0, +0x11
+  0032..0036 op=54 iget-object v3, v2, Lcom/whatsapp/camera/litecamera/LiteCameraView;->A0V:LX/08Z;
+  0036..003a op=54 iget-object v2, v5, LX/SuK;->A00:LX/Tc3;
+  003a..003e op=13 const/16 v1, #0x1b
+  003e..0042 op=22 new-instance v0, LX/TB9;
+  0042..0048 op=70 invoke-direct {v0, v5, v4, v2, v1}, LX/TB9;-><init>(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;I)V
+  0048..004e op=72 invoke-interface {v3, v0}, LX/08Z;->CbN(Ljava/lang/Runnable;)V
+  004e..0050 op=0e return-void
+  0050..0054 op=54 iget-object v0, v5, LX/SuK;->A00:LX/Tc3;
+  0054..005a op=71 invoke-static {v4, v0, v2}, Lcom/whatsapp/camera/litecamera/LiteCameraView;->A04(Landroid/graphics/Bitmap;LX/Tc3;Lcom/whatsapp/camera/litecamera/LiteCameraView;)V
+  005a..005c op=0e return-void
+  005c..0060 op=20 instance-of v0, v5, LX/SuL;
+  0060..0064 op=38 if-eqz v0, +0x8
+  0064..0068 op=1f check-cast v5, LX/SuL;
+  0068..006e op=6e invoke-virtual {v5, v4, v6}, LX/SuL;->A00(Landroid/graphics/Bitmap;LX/9rB;)V
+  006e..0070 op=0e return-void
+  0070..0074 op=1a const-string v0, "Callback instance must be either PhotoBitmapCallback or PhotoBitmapInfoCallback"
+  0074..007a op=71 invoke-static {v0}, LX/3q0;->A0t(Ljava/lang/String;)Ljava/lang/RuntimeException;
+  007a..007c op=0c move-result-object v0
+  007c..007e op=27 throw v0
+  007e..0084 op=71 invoke-static {}, LX/Spd;->A00()Landroid/os/Handler;
+  0084..0086 op=0c move-result-object v2
+  0086..0088 op=12 const/4 v0, #0x4
+  0088..008c op=23 new-array v1, v0, [Ljava/lang/Object;
+  008c..0092 op=71 invoke-static {v5, v4, v6, v3, v1}, LX/2LA;->A18(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;[Ljava/lang/Object;)V
+  0092..0094 op=12 const/4 v0, #0x5
+  0094..009a op=71 invoke-static {v2, v1, v0}, LX/NhB;->A14(Landroid/os/Handler;Ljava/lang/Object;I)V
+  009a..009c op=0e return-void
+  # exception table: 0 try range(s)
+.end method

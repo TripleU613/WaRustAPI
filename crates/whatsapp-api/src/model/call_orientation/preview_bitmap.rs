@@ -13,7 +13,7 @@ pub struct Request {
     pub acquired: bool,
 }
 
-#[derive(Debug, PartialEq, Eq, Serialize)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
 #[serde(rename_all = "snake_case")]
 pub(super) enum Event {
     GetBitmap(u32, [i32; 2]),
@@ -28,6 +28,7 @@ pub(super) enum Event {
 impl State {
     fn record(&mut self, event: Event) {
         self.calls.push(Call::Bitmap(event));
+        self.controller.receive(event, &mut self.calls);
     }
 
     pub(super) fn bitmap(&mut self, request: Request) {

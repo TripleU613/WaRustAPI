@@ -1,0 +1,167 @@
+{
+  "photoControllerKlsA13L": {
+    "class": "LX/Kls;",
+    "file": "photoControllerKlsA13L.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A13",
+    "method_shorty": "L",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/camera_preview.rs",
+      "crates/whatsapp-api/src/model/call_orientation/preview_bitmap.rs",
+      "crates/whatsapp-api/src/model/call_orientation/photo_controller.rs"
+    ]
+  },
+  "photoControllerRXKA00VL": {
+    "class": "LX/RXK;",
+    "file": "photoControllerRXKA00VL.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A00",
+    "method_shorty": "VL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/camera_preview.rs",
+      "crates/whatsapp-api/src/model/call_orientation/preview_bitmap.rs",
+      "crates/whatsapp-api/src/model/call_orientation/photo_controller.rs"
+    ]
+  },
+  "photoControllerS8kA00LLLIZ": {
+    "class": "LX/S8k;",
+    "file": "photoControllerS8kA00LLLIZ.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A00",
+    "method_shorty": "LLLIZ",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/camera_preview.rs",
+      "crates/whatsapp-api/src/model/call_orientation/preview_bitmap.rs",
+      "crates/whatsapp-api/src/model/call_orientation/photo_controller.rs"
+    ]
+  },
+  "photoControllerSpdA01VLLL": {
+    "class": "LX/Spd;",
+    "file": "photoControllerSpdA01VLLL.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A01",
+    "method_shorty": "VLLL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/camera_preview.rs",
+      "crates/whatsapp-api/src/model/call_orientation/preview_bitmap.rs",
+      "crates/whatsapp-api/src/model/call_orientation/photo_controller.rs"
+    ]
+  },
+  "photoControllerSpdA03VLL": {
+    "class": "LX/Spd;",
+    "file": "photoControllerSpdA03VLL.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A03",
+    "method_shorty": "VLL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/camera_preview.rs",
+      "crates/whatsapp-api/src/model/call_orientation/preview_bitmap.rs",
+      "crates/whatsapp-api/src/model/call_orientation/photo_controller.rs"
+    ]
+  },
+  "photoControllerSpdA0AZ": {
+    "class": "LX/Spd;",
+    "file": "photoControllerSpdA0AZ.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0A",
+    "method_shorty": "Z",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/camera_preview.rs",
+      "crates/whatsapp-api/src/model/call_orientation/preview_bitmap.rs",
+      "crates/whatsapp-api/src/model/call_orientation/photo_controller.rs"
+    ]
+  },
+  "photoControllerSuLA00VLL": {
+    "class": "LX/SuL;",
+    "file": "photoControllerSuLA00VLL.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A00",
+    "method_shorty": "VLL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/camera_preview.rs",
+      "crates/whatsapp-api/src/model/call_orientation/preview_bitmap.rs",
+      "crates/whatsapp-api/src/model/call_orientation/photo_controller.rs"
+    ]
+  },
+  "photoControllerSuLBnPV": {
+    "class": "LX/SuL;",
+    "file": "photoControllerSuLBnPV.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "BnP",
+    "method_shorty": "V",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/camera_preview.rs",
+      "crates/whatsapp-api/src/model/call_orientation/preview_bitmap.rs",
+      "crates/whatsapp-api/src/model/call_orientation/photo_controller.rs"
+    ]
+  },
+  "photoControllerSuLBnRVL": {
+    "class": "LX/SuL;",
+    "file": "photoControllerSuLBnRVL.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "BnR",
+    "method_shorty": "VL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/camera_preview.rs",
+      "crates/whatsapp-api/src/model/call_orientation/preview_bitmap.rs",
+      "crates/whatsapp-api/src/model/call_orientation/photo_controller.rs"
+    ]
+  },
+  "photoControllerTAVinitVLLLLLI": {
+    "class": "LX/TAV;",
+    "file": "photoControllerTAVinitVLLLLLI.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "<init>",
+    "method_shorty": "VLLLLLI",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/camera_preview.rs",
+      "crates/whatsapp-api/src/model/call_orientation/preview_bitmap.rs",
+      "crates/whatsapp-api/src/model/call_orientation/photo_controller.rs"
+    ]
+  },
+  "photoControllerTAVrunV": {
+    "class": "LX/TAV;",
+    "file": "photoControllerTAVrunV.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "run",
+    "method_shorty": "V",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/camera_preview.rs",
+      "crates/whatsapp-api/src/model/call_orientation/preview_bitmap.rs",
+      "crates/whatsapp-api/src/model/call_orientation/photo_controller.rs"
+    ]
+  }
+}

@@ -1,0 +1,29 @@
+# APK-derived structural disassembly: LX/SuL;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method BnR(VL) flags=0x1 registers=6
+  # full signature: LX/SuL;->BnR(Ljava/lang/Exception;)V
+  0000..0002 op=12 const/4 v0, #0x0
+  0002..0008 op=71 invoke-static {v5, v0}, LX/00l;->A09(Ljava/lang/Object;I)V
+  0008..000c op=54 iget-object v1, v4, LX/SuL;->A02:LX/RXK;
+  000c..0012 op=71 invoke-static {v1}, LX/RXK;->A00(LX/RXK;)V
+  0012..0016 op=54 iget-object v0, v4, LX/SuL;->A01:LX/TYE;
+  0016..001c op=71 invoke-static {v0, v5}, LX/Spd;->A03(LX/TYE;Ljava/lang/Exception;)V
+  001c..0020 op=54 iget-object v3, v1, LX/RXK;->A04:LX/Tgf;
+  0020..0024 op=38 if-eqz v3, +0x19
+  0024..0028 op=1a const-string v2, "PhotoCaptureControllerImpl"
+  0028..002e op=6e invoke-virtual {v1}, Ljava/lang/Object;->hashCode()I
+  002e..0030 op=0a move-result v1
+  0030..0034 op=20 instance-of v0, v5, LX/S4N;
+  0034..0038 op=39 if-nez v0, +0x8
+  0038..003c op=22 new-instance v0, LX/Rjr;
+  003c..0042 op=70 invoke-direct {v0, v5}, LX/Rjr;-><init>(Ljava/lang/Throwable;)V
+  0042..0044 op=07 move-object v5, v0
+  0044..0048 op=1f check-cast v5, LX/S4N;
+  0048..004c op=1a const-string v0, "medium"
+  004c..0052 op=71 invoke-static {v5, v3, v2, v0, v1}, LX/SZP;->A00(LX/S4N;LX/Tgf;Ljava/lang/String;Ljava/lang/String;I)V
+  0052..0054 op=0e return-void
+  # exception table: 0 try range(s)
+.end method
