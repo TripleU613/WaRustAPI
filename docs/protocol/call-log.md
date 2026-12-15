@@ -3733,3 +3733,21 @@ Supply `--copy-status 1` for the gray fallback. The local 16,777,216
 pixel limit bounds allocation. The command uses the Rust image encoder.
 **Unknown** Android codec byte equivalence, color profiles, transparency,
 non-quarter-turn interpolation and actual device capture.
+
+### Preview center crop
+
+**Confirmed** in [Android 2.26.43.72](apk/2.26.43.72-call-photo-crop/).
+Skt stores width then height. SZO.A00 normalizes ratios as longer over
+shorter side. RND.A00 takes the absolute difference. SZO.A01 skips
+differences at or below 0.02f widened to double, swaps target axes if
+the signed product of dimension differences is negative, and truncates
+single-precision products. S8k.A00 halves each leftover dimension using
+integer division before Bitmap.createBitmap. The retained 0xc9 and 0xcc
+instructions are float division and double subtraction per the
+[Dalvik instruction table](https://source.android.com/docs/core/runtime/dalvik-bytecode).
+
+**Inferred** use `--crop 16 9` with apk-photo-jpeg to supply a non-null
+S8k target. This selects a ratio without scaling. Zero dimensions and
+empty output are rejected locally. TAV case 1 passes null, so its normal
+path retains the whole image. **Unknown** which live capture modes pass
+a target and Android pixel equivalence.

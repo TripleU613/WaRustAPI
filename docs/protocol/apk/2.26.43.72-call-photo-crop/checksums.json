@@ -1,0 +1,38 @@
+{
+  "inventory.json": {
+    "bytes": 2741,
+    "sha256": "362fcbfe5a062331bf8c4ee4c0eb6b616ee57b7a34d020c1a8b631aa9740a13a"
+  },
+  "manifest.json": {
+    "bytes": 1000,
+    "sha256": "af9eafff8b7060c2d4513d4adb98ec0d35c98c8b86dcf2b4ab47a31ae8fd25ef"
+  },
+  "photoCropRNDA00DDD.txt": {
+    "bytes": 588,
+    "sha256": "18b2952fbaad39b2e2c8daeee12c2637b422d3e3e62e0b8d6a227d039eea2e43"
+  },
+  "photoCropS8kA00LLLIZ.txt": {
+    "bytes": 3367,
+    "sha256": "dc4e3861c8acfc74d0c188bf380c7ab1bad6a30bda132128af86b39742f415ef"
+  },
+  "photoCropSZOA00DII.txt": {
+    "bytes": 929,
+    "sha256": "3ff8539ba1646b891daf286c80178ce7dfb9bfe17005ca00b28b46be7c85897a"
+  },
+  "photoCropSZOA01LLL.txt": {
+    "bytes": 2245,
+    "sha256": "4d2aba4634a8fcb6c2828c0ebf3af0d40b3921924256d964200f109c16473fe2"
+  },
+  "photoCropSktinitVII.txt": {
+    "bytes": 708,
+    "sha256": "2151d6f05091c72d9bad3a80497c166bd366d61513d419af885d2f05f47beb64"
+  },
+  "targets.json": {
+    "bytes": 1894,
+    "sha256": "42ffebe7dd593bd5773809506a0e599eae7f9c3bb11fc479ae7dc635d951b281"
+  },
+  "tokens.json": {
+    "bytes": 23020,
+    "sha256": "eb23b56ce46354e68e6c09f38d69e568e8c3a7c012bc02450e15454531cb002a"
+  }
+}

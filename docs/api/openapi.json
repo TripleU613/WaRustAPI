@@ -1582,10 +1582,10 @@
       "description": "Independent development fixture generator for the APK 2.26.37.71 JID-map row selector. Executes literal 0Xx.A01/A00 SQL over 36 synthetic SQLite cases, applies 0eU equal-sort replacement and greatest-sort selection, and writes docs/protocol/jid-map-row-selection-fixtures.json. --check compares exact fixture bytes without modifying them and refuses a mismatch. Uses Python standard-library SQLite only; no APK, account, network, private row input or Rust implementation is opened. This corpus verifies a transcribed SQL/collection algorithm, not Android execution, authenticated mapping authority or runtime PN/LID application."
     },
     {
-      "x-cli": "cargo run --locked -p xtask --features photo-render -- apk-photo-jpeg <rgb> <width> <height> [--degrees N] [--mode N] [--mirror] [--copy-status N]",
+      "x-cli": "cargo run --locked -p xtask --features photo-render -- apk-photo-jpeg <rgb> <width> <height> [--degrees N] [--mode N] [--mirror] [--copy-status N] [--crop WIDTH HEIGHT]",
       "x-transport": "cli",
       "x-live": false,
-      "description": "Offline photo-render model::call_orientation::photo_pixels::Photo {size, degrees, mode, requested, copy_status}. input_len validates packed RGB24 up to 16777216 pixels. jpeg writes quality 100 JPEG to stdout. Rotation in clockwise quarter turns precedes mode 1 requested mirroring. Nonzero copy status fills opaque dark gray."
+      "description": "Offline photo-render model::call_orientation::photo_pixels::Photo {size, degrees, mode, requested, copy_status}. input_len validates packed RGB24 up to 16777216 pixels. jpeg writes quality 100 JPEG to stdout. Photo::crop_rect returns [left,top,width,height]. jpeg_with_crop uses an optional positive u16 target ratio before rotation. Rotation in clockwise quarter turns precedes mode 1 requested mirroring. Nonzero copy status fills opaque dark gray."
     },
     {
       "x-cli": "cargo run --locked -p xtask -- apk-call-orientation <samples>",

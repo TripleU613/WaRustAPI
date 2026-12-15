@@ -1,0 +1,49 @@
+# APK-derived structural disassembly: LX/SZO;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A01(LLL) flags=0x9 registers=13
+  # full signature: LX/SZO;->A01(LX/Skt;LX/Skt;)LX/Skt;
+  0000..0002 op=12 const/4 v10, #0x0
+  0002..0006 op=52 iget v5, v11, LX/Skt;->A02:I
+  0006..000a op=52 iget v4, v11, LX/Skt;->A01:I
+  000a..0010 op=71 invoke-static {v5, v4}, LX/SZO;->A00(II)D
+  0010..0012 op=0b move-result-wide v2
+  0012..0016 op=52 iget v9, v12, LX/Skt;->A02:I
+  0016..001a op=52 iget v8, v12, LX/Skt;->A01:I
+  001a..0020 op=71 invoke-static {v9, v8}, LX/SZO;->A00(II)D
+  0020..0022 op=0b move-result-wide v0
+  0022..0028 op=71 invoke-static {v2, v3, v0, v1}, LX/RND;->A00(DD)D
+  0028..002a op=0b move-result-wide v6
+  002a..0034 op=18 const-wide v1, #0x3f947ae140000000 (4581421828802609152)
+  0034..0038 op=30 cmpg-double v0, v6, v1
+  0038..003c op=3c if-gtz v0, +0x3
+  003c..003e op=11 return-object v10
+  003e..0042 op=91 sub-int v1, v5, v4
+  0042..0046 op=91 sub-int v0, v9, v8
+  0046..0048 op=b2 mul-int/2addr v1, v0
+  0048..004c op=3b if-gez v1, +0x7
+  004c..0050 op=22 new-instance v12, LX/Skt;
+  0050..0056 op=70 invoke-direct {v12, v8, v9}, LX/Skt;-><init>(II)V
+  0056..0058 op=82 int-to-float v3, v5
+  0058..005c op=52 iget v0, v12, LX/Skt;->A01:I
+  005c..005e op=82 int-to-float v2, v0
+  005e..0062 op=52 iget v0, v12, LX/Skt;->A02:I
+  0062..0064 op=82 int-to-float v1, v0
+  0064..0068 op=a9 div-float v0, v2, v1
+  0068..006a op=c8 mul-float/2addr v3, v0
+  006a..006c op=87 float-to-int v0, v3
+  006c..0070 op=36 if-gt v0, v4, +0x8
+  0070..0074 op=22 new-instance v1, LX/Skt;
+  0074..007a op=70 invoke-direct {v1, v5, v0}, LX/Skt;-><init>(II)V
+  007a..007c op=11 return-object v1
+  007c..007e op=82 int-to-float v0, v4
+  007e..0080 op=c9 ?? v1, v2
+  0080..0082 op=c8 mul-float/2addr v0, v1
+  0082..0084 op=87 float-to-int v0, v0
+  0084..0088 op=22 new-instance v1, LX/Skt;
+  0088..008e op=70 invoke-direct {v1, v0, v4}, LX/Skt;-><init>(II)V
+  008e..0090 op=11 return-object v1
+  # exception table: 0 try range(s)
+.end method

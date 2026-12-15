@@ -175,6 +175,9 @@ enum Cmd {
         mirror: bool,
         #[arg(long, allow_hyphen_values = true)]
         copy_status: Option<i32>,
+        /// Target aspect dimensions for an S8k center crop.
+        #[arg(long,num_args=2,value_names=["WIDTH","HEIGHT"])]
+        crop: Option<Vec<u16>>,
     },
     /// Preview Android call screen orientation requests from a JSON sample array or foldable trace.
     ApkCallOrientation { samples: PathBuf },
@@ -519,6 +522,7 @@ fn workspace_root() -> PathBuf {
 #[cfg(feature = "photo-render")]
 fn photo_jpeg(
     path: &std::path::Path,
+    crop: Option<&[u16]>,
     photo: whatsapp_api::model::call_orientation::photo_pixels::Photo,
 ) -> Result<(), String> {
     use std::io::{Read, Write};
@@ -527,7 +531,11 @@ fn photo_jpeg(
     std::fs::File::open(path)
         .and_then(|file| file.take(limit).read_to_end(&mut rgb))
         .map_err(|e| e.to_string())?;
-    let jpeg = photo.jpeg(rgb)?;
+    let jpeg = photo.jpeg_with_crop(
+        rgb,
+        crop.map(|dims| dims.try_into().map_err(|_| "expected two crop dimensions"))
+            .transpose()?,
+    )?;
     std::io::stdout()
         .lock()
         .write_all(&jpeg)
@@ -699,8 +707,10 @@ fn main() -> ExitCode {
             mode,
             mirror,
             copy_status,
+            crop,
         } => photo_jpeg(
             &rgb,
+            crop.as_deref(),
             whatsapp_api::model::call_orientation::photo_pixels::Photo {
                 size: [width, height],
                 degrees,
