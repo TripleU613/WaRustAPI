@@ -3751,3 +3751,26 @@ S8k target. This selects a ratio without scaling. Zero dimensions and
 empty output are rejected locally. TAV case 1 passes null, so its normal
 path retains the whole image. **Unknown** which live capture modes pass
 a target and Android pixel equivalence.
+
+### Captured JPEG processing
+
+**Confirmed** in [Android 2.26.43.72](apk/2.26.43.72-call-photo-capture/).
+TAh.run uses A03 as the S8k crop target independently of A07.
+A07 also supplies it to the bounds pass. The loop halves both dimensions
+while the aligned target still fits. The sample divisor is original width
+divided by retained width. SZT.A00 reads EXIF tag 0x112 and maps 3/4 to
+180, 5/8 to 270 and 6/7 to 90 degrees. A05 swaps 90 and 270 before
+S8k applies a horizontal pre-scale. The equivalent Rust ordering rotates
+by the original angle then flips the output.
+
+**Inferred** offline example with a positive target and sampled decode
+
+```sh
+cargo run --locked -p xtask --features photo-render -- apk-capture-jpeg input.jpg --target 640 480 --sample --mirror > capture.jpg
+```
+
+The local path limits encoded input to 32 MiB and source pixels to
+16,777,216. It approximates sampled decoding with a full decode and
+triangle resize to rounded-up dimensions. It uses the existing JPEG
+output path. **Unknown** Android decoder rounding, malformed EXIF behavior,
+runtime flag selection and byte equivalence.

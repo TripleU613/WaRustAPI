@@ -1,0 +1,58 @@
+{
+  "photoCaptureS8kA00LLLIZ": {
+    "class": "LX/S8k;",
+    "file": "photoCaptureS8kA00LLLIZ.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A00",
+    "method_shorty": "LLLIZ",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/photo_pixels.rs",
+      "crates/whatsapp-api/src/model/call_orientation/photo_capture.rs"
+    ]
+  },
+  "photoCaptureSZTA00IL": {
+    "class": "LX/SZT;",
+    "file": "photoCaptureSZTA00IL.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A00",
+    "method_shorty": "IL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/photo_pixels.rs",
+      "crates/whatsapp-api/src/model/call_orientation/photo_capture.rs"
+    ]
+  },
+  "photoCaptureSZTA01ILIIZ": {
+    "class": "LX/SZT;",
+    "file": "photoCaptureSZTA01ILIIZ.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A01",
+    "method_shorty": "ILIIZ",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/photo_pixels.rs",
+      "crates/whatsapp-api/src/model/call_orientation/photo_capture.rs"
+    ]
+  },
+  "photoCaptureTAhrunV": {
+    "class": "LX/TAh;",
+    "file": "photoCaptureTAhrunV.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "run",
+    "method_shorty": "V",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/photo_pixels.rs",
+      "crates/whatsapp-api/src/model/call_orientation/photo_capture.rs"
+    ]
+  }
+}

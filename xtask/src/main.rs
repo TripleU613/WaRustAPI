@@ -162,6 +162,17 @@ enum Cmd {
     /// Inspect compressed translation metadata for a hexadecimal Android string or plural ID (requires xz).
     ApkTranslationIndex(Box<TranslationArgs>),
     #[cfg(feature = "photo-render")]
+    /// Process a camera JPEG with EXIF rotation and emit JPEG on stdout.
+    ApkCaptureJpeg {
+        jpeg: PathBuf,
+        #[arg(long,num_args=2,value_names=["WIDTH","HEIGHT"])]
+        target: Option<Vec<u16>>,
+        #[arg(long, requires = "target")]
+        sample: bool,
+        #[arg(long)]
+        mirror: bool,
+    },
+    #[cfg(feature = "photo-render")]
     /// Render a packed RGB24 camera preview to JPEG on stdout.
     ApkPhotoJpeg {
         rgb: PathBuf,
@@ -520,6 +531,33 @@ fn workspace_root() -> PathBuf {
 }
 
 #[cfg(feature = "photo-render")]
+fn capture_jpeg(
+    path: &std::path::Path,
+    target: Option<&[u16]>,
+    sample: bool,
+    mirror: bool,
+) -> Result<(), String> {
+    use std::io::{Read, Write};
+    use whatsapp_api::model::call_orientation::photo_pixels::capture::Capture;
+    let mut data = Vec::new();
+    std::fs::File::open(path)
+        .and_then(|file| file.take(32 * 1024 * 1024 + 1).read_to_end(&mut data))
+        .map_err(|e| e.to_string())?;
+    let capture = Capture {
+        target: target
+            .map(|t| t.try_into().map_err(|_| "expected two target dimensions"))
+            .transpose()?,
+        sample,
+        mirror,
+    };
+    let jpeg = capture.jpeg(&data)?;
+    std::io::stdout()
+        .lock()
+        .write_all(&jpeg)
+        .map_err(|e| e.to_string())
+}
+
+#[cfg(feature = "photo-render")]
 fn photo_jpeg(
     path: &std::path::Path,
     crop: Option<&[u16]>,
@@ -698,6 +736,13 @@ fn main() -> ExitCode {
                 },
             )
         }
+        #[cfg(feature = "photo-render")]
+        Cmd::ApkCaptureJpeg {
+            jpeg,
+            target,
+            sample,
+            mirror,
+        } => capture_jpeg(&jpeg, target.as_deref(), sample, mirror),
         #[cfg(feature = "photo-render")]
         Cmd::ApkPhotoJpeg {
             rgb,

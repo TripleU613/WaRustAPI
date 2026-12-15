@@ -1582,6 +1582,12 @@
       "description": "Independent development fixture generator for the APK 2.26.37.71 JID-map row selector. Executes literal 0Xx.A01/A00 SQL over 36 synthetic SQLite cases, applies 0eU equal-sort replacement and greatest-sort selection, and writes docs/protocol/jid-map-row-selection-fixtures.json. --check compares exact fixture bytes without modifying them and refuses a mismatch. Uses Python standard-library SQLite only; no APK, account, network, private row input or Rust implementation is opened. This corpus verifies a transcribed SQL/collection algorithm, not Android execution, authenticated mapping authority or runtime PN/LID application."
     },
     {
+      "x-cli": "cargo run --locked -p xtask --features photo-render -- apk-capture-jpeg <jpeg> [--target WIDTH HEIGHT] [--sample] [--mirror]",
+      "x-transport": "cli",
+      "x-live": false,
+      "description": "Offline photo_pixels::capture::Capture {target,sample,mirror}. sample_size computes Android decode divisor. jpeg reads up to 32 MiB and 16 Mi pixels, optionally approximates sampled decoding with target dimensions, crops to target aspect, applies EXIF rotation then horizontal mirror and emits JPEG quality 100 on stdout."
+    },
+    {
       "x-cli": "cargo run --locked -p xtask --features photo-render -- apk-photo-jpeg <rgb> <width> <height> [--degrees N] [--mode N] [--mirror] [--copy-status N] [--crop WIDTH HEIGHT]",
       "x-transport": "cli",
       "x-live": false,
@@ -25734,11 +25740,7 @@
                                 "default": false
                               }
                             },
-                            "required": [
-                              "now",
-                              "history",
-                              "use_fallback"
-                            ]
+                            "required": ["now", "history", "use_fallback"]
                           }
                         ]
                       },
@@ -25807,11 +25809,7 @@
                                           "format": "int64"
                                         }
                                       },
-                                      "required": [
-                                        "j",
-                                        "k",
-                                        "s"
-                                      ]
+                                      "required": ["j", "k", "s"]
                                     },
                                     "group_state": {
                                       "type": "integer",
@@ -25828,15 +25826,7 @@
                                       "type": "boolean"
                                     }
                                   },
-                                  "required": [
-                                    "group",
-                                    "sort_key",
-                                    "time",
-                                    "state",
-                                    "group_state",
-                                    "secondary_value",
-                                    "marked"
-                                  ]
+                                  "required": ["group", "sort_key", "time", "state", "group_state", "secondary_value", "marked"]
                                 }
                               },
                               "unified_inbox_option": {
@@ -25858,13 +25848,7 @@
                                 ]
                               }
                             },
-                            "required": [
-                              "rows",
-                              "unified_inbox_option",
-                              "use_fallback",
-                              "allow_fallback_state",
-                              "visibility"
-                            ]
+                            "required": ["rows", "unified_inbox_option", "use_fallback", "allow_fallback_state", "visibility"]
                           }
                         ]
                       },
@@ -25994,21 +25978,13 @@
                                 ]
                               }
                             },
-                            "required": [
-                              "users",
-                              "groups",
-                              "participants"
-                            ]
+                            "required": ["users", "groups", "participants"]
                           }
                         ]
                       }
                     },
                     "additionalProperties": false,
-                    "required": [
-                      "frequent",
-                      "recent",
-                      "memberships"
-                    ]
+                    "required": ["frequent", "recent", "memberships"]
                   }
                 },
                 "required": [
@@ -26154,11 +26130,7 @@
                           }
                         }
                       },
-                      "required": [
-                        "user",
-                        "date_time",
-                        "counts"
-                      ]
+                      "required": ["user", "date_time", "counts"]
                     }
                   },
                   "today": {
@@ -26231,15 +26203,7 @@
                     "minimum": 0
                   }
                 },
-                "required": [
-                  "day",
-                  "week",
-                  "thirty_days",
-                  "users",
-                  "rows",
-                  "today",
-                  "signals"
-                ]
+                "required": ["day", "week", "thirty_days", "users", "rows", "today", "signals"]
               }
             }
           }
@@ -26300,18 +26264,7 @@
                             "format": "int64"
                           }
                         },
-                        "required": [
-                          "first_status_timestamp",
-                          "last_expired_status_timestamp",
-                          "user_mentioned_count",
-                          "group_mentioned_count",
-                          "has_music_count",
-                          "resharable_status_count",
-                          "close_sharing_status_count",
-                          "cross_app_from_fb_count",
-                          "cross_app_from_ig_count",
-                          "cached_engagement_timestamp"
-                        ]
+                        "required": ["first_status_timestamp", "last_expired_status_timestamp", "user_mentioned_count", "group_mentioned_count", "has_music_count", "resharable_status_count", "close_sharing_status_count", "cross_app_from_fb_count", "cross_app_from_ig_count", "cached_engagement_timestamp"]
                       },
                       "refresh": {
                         "type": "boolean"
@@ -26363,17 +26316,7 @@
                                     "format": "int32"
                                   }
                                 },
-                                "required": [
-                                  "impressions",
-                                  "clicks",
-                                  "views",
-                                  "likes",
-                                  "reshares",
-                                  "text_replies",
-                                  "quick_replies",
-                                  "dwell_time_ms",
-                                  "incoming_views"
-                                ]
+                                "required": ["impressions", "clicks", "views", "likes", "reshares", "text_replies", "quick_replies", "dwell_time_ms", "incoming_views"]
                               },
                               "week": {
                                 "type": "object",
@@ -26416,17 +26359,7 @@
                                     "format": "int32"
                                   }
                                 },
-                                "required": [
-                                  "impressions",
-                                  "clicks",
-                                  "views",
-                                  "likes",
-                                  "reshares",
-                                  "text_replies",
-                                  "quick_replies",
-                                  "dwell_time_ms",
-                                  "incoming_views"
-                                ]
+                                "required": ["impressions", "clicks", "views", "likes", "reshares", "text_replies", "quick_replies", "dwell_time_ms", "incoming_views"]
                               },
                               "thirty_days": {
                                 "type": "object",
@@ -26469,24 +26402,10 @@
                                     "format": "int32"
                                   }
                                 },
-                                "required": [
-                                  "impressions",
-                                  "clicks",
-                                  "views",
-                                  "likes",
-                                  "reshares",
-                                  "text_replies",
-                                  "quick_replies",
-                                  "dwell_time_ms",
-                                  "incoming_views"
-                                ]
+                                "required": ["impressions", "clicks", "views", "likes", "reshares", "text_replies", "quick_replies", "dwell_time_ms", "incoming_views"]
                               }
                             },
-                            "required": [
-                              "day",
-                              "week",
-                              "thirty_days"
-                            ]
+                            "required": ["day", "week", "thirty_days"]
                           },
                           {
                             "type": "null"
@@ -26494,11 +26413,7 @@
                         ]
                       }
                     },
-                    "required": [
-                      "signals",
-                      "refresh",
-                      "windows"
-                    ]
+                    "required": ["signals", "refresh", "windows"]
                   }
                 }
               }

@@ -14,6 +14,11 @@ pub(super) fn mirror(mode: i32, requested: Option<bool>) -> bool {
 pub use render::Photo;
 
 #[cfg(feature = "photo-render")]
+#[path = "photo_capture.rs"]
+/// Captured JPEG processing.
+pub mod capture;
+
+#[cfg(feature = "photo-render")]
 mod render {
     use super::{FALLBACK, QUALITY, mirror};
     use image::{RgbImage, codecs::jpeg::JpegEncoder, imageops};
@@ -93,6 +98,16 @@ mod render {
             }
             let [w, h] = self.size.map(u32::from);
             let input = RgbImage::from_raw(w, h, rgb).ok_or("invalid preview buffer")?;
+            self.transform(input, target, mirror(self.mode, self.requested))
+        }
+
+        pub(super) fn transform(
+            self,
+            input: RgbImage,
+            target: Option<[u16; 2]>,
+            flip: bool,
+        ) -> Result<RgbImage, &'static str> {
+            let (w, h) = input.dimensions();
             let input = if let Some(t) = target {
                 let [x, y, cw, ch] = self.crop_rect(t)?;
                 if (cw, ch) == (w, h) {
@@ -110,7 +125,7 @@ mod render {
                 270 => imageops::rotate270(&input),
                 _ => input,
             };
-            if mirror(self.mode, self.requested) {
+            if flip {
                 imageops::flip_horizontal_in_place(&mut output);
             }
             Ok(output)
@@ -128,6 +143,10 @@ mod render {
             target: Option<[u16; 2]>,
         ) -> Result<Vec<u8>, &'static str> {
             let image = self.pixels(rgb, target)?;
+            Self::encode(image)
+        }
+
+        pub(super) fn encode(image: RgbImage) -> Result<Vec<u8>, &'static str> {
             let mut bytes = Vec::new();
             JpegEncoder::new_with_quality(&mut bytes, QUALITY)
                 .encode_image(&image)
