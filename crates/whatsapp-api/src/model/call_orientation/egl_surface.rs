@@ -66,6 +66,10 @@ pub enum Operation {
 #[derive(Debug, PartialEq, Eq, Serialize)]
 #[serde(rename_all = "snake_case")]
 pub enum Request {
+    /// T13 attempts to post message 2.
+    QueueScale(i32),
+    /// Tbe.setScaleType argument.
+    SetScaleType(i32),
     /// T13.setCornerRadius attempts message 3 with this float payload.
     QueueRadiusBits(u32),
     /// Tbe.setCornerRadius receives the unboxed float.
@@ -175,11 +179,13 @@ pub enum Request {
 #[derive(Debug, PartialEq, Eq, Serialize)]
 #[serde(rename_all = "snake_case")]
 pub enum ResultCode {
+    /// T13.setScaleType return value.
+    Scale(i32),
     /// RQQ logged -6.
     WindowNotReady,
     /// Renderer declined the background.
     BackgroundRejected,
-    /// No pending message 1, 3 or 8.
+    /// No pending message 1, 2, 3 or 8.
     NoWindowMessage,
     /// TBm.call result.
     Setup(i32),

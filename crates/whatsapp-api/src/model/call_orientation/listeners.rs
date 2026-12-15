@@ -21,6 +21,8 @@ pub enum Event {
     Destroy(u32, bool, bool),
     /// onSurfaceSizeChanged ordinal, width and height.
     Size(u32, i32, i32),
+    /// Explicit handler acceptance for the size replacement.
+    SizePost(u32, i32, i32, bool),
     /// Weak referent collected while A0M remains non-null.
     Collected,
 }
@@ -127,12 +129,15 @@ impl Registry {
                     calls.push(Request::WindowPaused);
                 }
             }
-            Event::Size(id, w, h) if self.window == Some(id) => {
+            Event::Size(id, w, h) | Event::SizePost(id, w, h, _) if self.window == Some(id) => {
                 if self.delegate {
                     calls.push(Request::DelegateSize(id, w, h));
                 }
                 // onSurfaceSizeChanged removes message 1 then submits replacement dimensions.
-                self.enqueue(Pending::Size(w, h), true);
+                self.enqueue(
+                    Pending::Size(w, h),
+                    !matches!(event, Event::SizePost(_, _, _, false)),
+                );
                 calls.push(Request::QueueSize(w, h));
             }
             _ => {}

@@ -1,0 +1,35 @@
+# APK-derived structural disassembly: LX/T13;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method onSurfaceSizeChanged(VLII) flags=0x1 registers=6
+  # full signature: LX/T13;->onSurfaceSizeChanged(Ljava/lang/Object;II)V
+  0000..0004 op=55 iget-boolean v0, v2, LX/T13;->A0O:Z
+  0004..0008 op=39 if-nez v0, +0x2c
+  0008..000c op=54 iget-object v0, v2, LX/T13;->A0M:Ljava/lang/ref/WeakReference;
+  000c..0010 op=38 if-eqz v0, +0x29
+  0010..0014 op=54 iget-object v0, v2, LX/T13;->A0M:Ljava/lang/ref/WeakReference;
+  0014..001a op=6e invoke-virtual {v0}, Ljava/lang/ref/Reference;->get()Ljava/lang/Object;
+  001a..001c op=0c move-result-object v0
+  001c..0022 op=71 invoke-static {v0, v3}, LX/09W;->A00(Ljava/lang/Object;Ljava/lang/Object;)Z
+  0022..0024 op=0a move-result v0
+  0024..0028 op=38 if-eqz v0, +0x1d
+  0028..002c op=59 iput v4, v2, LX/T13;->A02:I
+  002c..0030 op=59 iput v5, v2, LX/T13;->A00:I
+  0030..0034 op=54 iget-object v0, v2, LX/T13;->A04:LX/TYU;
+  0034..0038 op=38 if-eqz v0, +0x5
+  0038..003e op=72 invoke-interface {v0, v3, v4, v5}, LX/TYU;->onSurfaceSizeChanged(Ljava/lang/Object;II)V
+  003e..0042 op=54 iget-object v1, v2, LX/T13;->A09:Landroid/os/Handler;
+  0042..0044 op=12 const/4 v0, #0x1
+  0044..004a op=6e invoke-virtual {v1, v0}, Landroid/os/Handler;->removeMessages(I)V
+  004a..0050 op=6e invoke-virtual {v1, v0, v4, v5}, Landroid/os/Handler;->obtainMessage(III)Landroid/os/Message;
+  0050..0052 op=0c move-result-object v1
+  0052..0056 op=1a const-string v0, "setWindowSize"
+  0056..005c op=71 invoke-static {v1, v2, v0}, LX/T13;->A00(Landroid/os/Message;LX/T13;Ljava/lang/String;)I
+  005c..005e op=0e return-void
+  005e..0062 op=1a const-string v0, "voip/CoreVideoPort/onSurfaceSizeChanged invalid surface"
+  0062..0068 op=71 invoke-static {v0}, Lcom/whatsapp/infra/logging/Log;->i(Ljava/lang/String;)V
+  0068..006a op=0e return-void
+  # exception table: 0 try range(s)
+.end method

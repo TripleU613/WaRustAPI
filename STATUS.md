@@ -1,5 +1,7 @@
 **Animated WAS timing (2026-12-14, offline).** [Scalar keyframes](docs/protocol/sticker-packs.md#animated-time-remapping) support holds, linear segments, cubic easing and incoming control correction on backwards paths. Expressions and unsupported curves retain the host fallback.
 
+**Render scale (offline).** [Scale type](docs/protocol/call-log.md#scale-type) now tracks VR state, dispatch readiness and rejected window posts.
+
 **Corner radius (offline).** [Handler ordering](docs/protocol/call-log.md#corner-radius) preserves the latest accepted radius and models failed replacement.
 
 **Window messages (offline).** [Background and resize](docs/protocol/call-log.md#window-messages) now track replacement order and delayed size callbacks.

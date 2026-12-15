@@ -3098,13 +3098,13 @@ a fresh renderer. Driver failures follow the caught exception path.
 
 T13.onSurfaceSizeChanged replaces message 1 for the current unreleased window. RQQ.handleMessage (01ba–0218) requires both initialization and a surface. RNG.A1E clears the color buffer to opaque black only when requested before rendering starts, otherwise transparent black. The result of T13.A01 does not gate Tbe.setWindow(0,0,width,height). TA1.run (03d8–03f2) passes the posted dimensions to TZl.CPj even if a newer size arrives.
 
-**Inferred** offline scheduling assumes accepted resize and background posts. After successful setup, try these EGL operations in order.
+**Inferred** offline scheduling defaults to accepted resize and background posts. After successful setup, try these EGL operations in order.
 
 ```json
 [{"window_message":{"black":true}},{"listener":{"size":[1,320,240]}},{"window_message":{"dispatch":[true,true,true]}},{"window_message":{"dispatch":[true,true,true]}},{"window_message":"callback"}]
 ```
 
-Dispatch inputs supply fallback readiness, background acceptance and callback post acceptance. Each dispatch consumes the oldest surviving message of types 1, 3 and 8. Run these turns before a queued safe cleanup or the model returns missing_delivery. Accepted callbacks run independently in posting order.
+Dispatch inputs supply fallback readiness, background acceptance and callback post acceptance. Each dispatch consumes the oldest surviving message of types 1, 2, 3 and 8. Run these turns before a queued safe cleanup or the model returns missing_delivery. Accepted callbacks run independently in posting order.
 
 **Unknown** device scheduling relative to other handler work and actual GPU output. This trace records calls offline.
 
@@ -3115,3 +3115,13 @@ Dispatch inputs supply fallback readiness, background acceptance and callback po
 **Inferred** offline representation uses raw binary32 bits so signed zero survives. After setup, enqueue `{"window_message":{"radius_bits":[1082130432,true]}}` for 4.0. Dispatch the pending background then the radius. A replacement moves behind any surviving resize or background. Passing false models rejected submission.
 
 **Unknown** native clipping behavior and device timing.
+
+### Scale type
+
+**Confirmed** in Android 2.26.43.72 [retained methods](apk/2.26.43.72-call-scale-type/). T13.setScaleTypeForVR writes A06 before calling setScaleType. A0G or A06 returns 0 immediately. Otherwise a false A0E returns -6. Both exits precede removeMessages(2), so an earlier post survives. After removal the setter returns A00's send result (0 or -100). RQQ.handleMessage (027c–02c8) checks A07 at dispatch and passes the integer to Tbe.setScaleType only with an initialized renderer and surface. It does not recheck VR.
+
+**Confirmed** TBm.call (00aa–00ce) uses A0G or A06 for initialization. TBm.call and T13.onSurfaceSizeChanged discard A00's result after replacing messages 8 and 1 respectively.
+
+**Inferred** trace input `{"window_message":{"scale":[2,null,true,true]}}` requests scale 2 without changing VR. A boolean instead of null writes VR even on early return. Setup seeds VR only when unknown. The final inputs supply fallback initialization and handler acceptance. Use `"background_posted":false` in setup or `{"listener":{"size_post":[1,320,240,false]}}` to reject a replacement.
+
+**Unknown** native scaling algorithms and visible device output.

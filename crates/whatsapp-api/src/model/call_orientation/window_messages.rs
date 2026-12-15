@@ -1,4 +1,4 @@
-//! Android 2.26.43.72 RQQ messages 1, 3 and 8 plus TA1 case 1.
+//! Android 2.26.43.72 RQQ messages 1, 2, 3 and 8 plus TA1 case 1.
 use super::{Handles, Request, ResultCode};
 use serde::Deserialize;
 use std::collections::VecDeque;
@@ -7,6 +7,8 @@ use std::collections::VecDeque;
 #[derive(Debug, Clone, Copy, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum Event {
+    /// Scale type, optional setScaleTypeForVR write, fallback initialization and post acceptance.
+    Scale(i32, Option<bool>, bool, bool),
     /// T13.BrE delegates to setCornerRadius. Raw float bits and handler acceptance.
     RadiusBits(u32, bool),
     /// T13.shouldDrawBlackColorPreRender.
@@ -21,17 +23,38 @@ pub enum Event {
 #[derive(Default)]
 pub(super) struct Messages {
     pub(super) black: bool,
+    pub(super) vr: Option<bool>,
     pub(super) callbacks: VecDeque<(i32, i32)>,
 }
 
 pub(in crate::model::call_orientation) enum Pending {
     Size(i32, i32),
+    Scale(i32),
     Radius(u32),
     Background,
 }
 impl Handles {
     pub(super) fn window_message(&mut self, event: Event, calls: &mut Vec<Request>) -> ResultCode {
         match event {
+            Event::Scale(value, vr, ready, posted) => {
+                // T13.setScaleTypeForVR writes A06 before entering setScaleType.
+                if vr.is_some() {
+                    self.messages.vr = vr;
+                }
+                // Both early exits precede removeMessages(2), preserving older work.
+                if self.flags.flag_103e || self.messages.vr.unwrap_or(false) {
+                    return ResultCode::Scale(0);
+                }
+                if !self.initialized.unwrap_or(ready) {
+                    return ResultCode::Scale(-6);
+                }
+                calls.push(Request::QueueScale(value));
+                self.counters
+                    .registry
+                    .enqueue(Pending::Scale(value), posted);
+                // Unlike the radius setter, setScaleType returns T13.A00's result.
+                return ResultCode::Scale(if posted { 0 } else { -100 });
+            }
             Event::RadiusBits(bits, posted) => {
                 calls.push(Request::QueueRadiusBits(bits));
                 // T13.setCornerRadius discards A00's return code, including -100.
@@ -49,6 +72,13 @@ impl Handles {
             Event::Dispatch(ready, accepted, posted) => {
                 let ready = self.initialized.unwrap_or(ready);
                 match self.counters.registry.pending.pop_front() {
+                    Some(Pending::Scale(value)) => {
+                        // RQQ 027c..02c8 checks A07, without repeating the VR gate.
+                        if !ready || !self.surface {
+                            return ResultCode::WindowNotReady;
+                        }
+                        calls.push(Request::SetScaleType(value));
+                    }
                     Some(Pending::Radius(bits)) => {
                         // RQQ.handleMessage 018a..01b8 checks A07 after unboxing.
                         if !ready || !self.surface {
@@ -158,6 +188,37 @@ mod tests {
         assert_eq!(
             state.window_message(dispatch, &mut calls),
             ResultCode::NoWindowMessage
+        );
+    }
+
+    #[test]
+    fn scale_early_returns_preserve_pending_but_rejected_post_removes_it() {
+        let mut state = Handles {
+            surface: true,
+            ..Default::default()
+        };
+        let mut calls = Vec::new();
+        let dispatch = Event::Dispatch(true, true, false);
+        let scale = Event::Scale(7, None, true, true);
+        for (event, code, delivered) in [
+            (Event::Scale(8, Some(true), false, false), 0, true),
+            (Event::Scale(8, Some(false), false, false), -6, true),
+            (Event::Scale(8, None, true, false), -100, false),
+        ] {
+            state.window_message(Event::Scale(7, Some(false), true, true), &mut calls);
+            assert_eq!(
+                state.window_message(event, &mut calls),
+                ResultCode::Scale(code)
+            );
+            calls.clear();
+            state.window_message(dispatch, &mut calls);
+            assert_eq!(calls.contains(&Request::SetScaleType(7)), delivered);
+        }
+        state.window_message(scale, &mut calls);
+        state.surface = false;
+        assert_eq!(
+            state.window_message(dispatch, &mut calls),
+            ResultCode::WindowNotReady
         );
     }
 }

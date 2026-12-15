@@ -1,0 +1,46 @@
+{
+  "inventory.json": {
+    "bytes": 2741,
+    "sha256": "362fcbfe5a062331bf8c4ee4c0eb6b616ee57b7a34d020c1a8b631aa9740a13a"
+  },
+  "manifest.json": {
+    "bytes": 1000,
+    "sha256": "af9eafff8b7060c2d4513d4adb98ec0d35c98c8b86dcf2b4ab47a31ae8fd25ef"
+  },
+  "scaleRQQhandleMessage.txt": {
+    "bytes": 11530,
+    "sha256": "64ca5402be11d531e78b0fca6597ebb45726170e2fdeb2694339cde459a2b40e"
+  },
+  "scaleT13A00.txt": {
+    "bytes": 1526,
+    "sha256": "0d0a32e30d3567ed9275d2408138d8d6563002740161e90c39a2bdc0114af6d2"
+  },
+  "scaleT13A07.txt": {
+    "bytes": 1255,
+    "sha256": "bbbe201abdc6eab8eff586492db2587ee108c9869241b9f2f9e4616aaad60b2e"
+  },
+  "scaleT13onSurfaceSizeChanged.txt": {
+    "bytes": 2114,
+    "sha256": "0983a7c9cdd4bd2b2ea5ea7353bbba2b4f618abd2cc0690b240c56028a37f999"
+  },
+  "scaleT13setScaleType.txt": {
+    "bytes": 2228,
+    "sha256": "e2dc2f8b143d3027ffca790b1773affbbeb80442602f461ab3d92611cd053f0a"
+  },
+  "scaleT13setScaleTypeForVR.txt": {
+    "bytes": 633,
+    "sha256": "2707d8175d63df8200e2fba50ab5e07f6047d089961a53115ebab3ae6f8fbc18"
+  },
+  "scaleTBmcall.txt": {
+    "bytes": 5102,
+    "sha256": "21209a8b833538ae2604caa64ba89ca3399b788b94ddefdbd34ea71b2eb3b0c2"
+  },
+  "targets.json": {
+    "bytes": 4192,
+    "sha256": "9ed594d2cdf0a59df117d2be0bdae3ab53ad862d850f34647ed9db30045f494f"
+  },
+  "tokens.json": {
+    "bytes": 23020,
+    "sha256": "eb23b56ce46354e68e6c09f38d69e568e8c3a7c012bc02450e15454531cb002a"
+  }
+}

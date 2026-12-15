@@ -31,6 +31,9 @@ pub struct Setup {
     pub bind: bool,
     /// T13.A06 from setScaleTypeForVR.
     pub vr: bool,
+    /// TBm.call message 8 acceptance. Omission assumes success.
+    #[serde(default)]
+    pub background_posted: Option<bool>,
     /// Tbe.init result.
     pub init: bool,
     /// Both detach results for T13.A05 on failure.
@@ -42,6 +45,7 @@ impl Handles {
         if self.port_released {
             return ResultCode::Released;
         }
+        self.messages.vr.get_or_insert(input.vr);
         let replace = self.counters.registry.replace(input.id);
         calls.push(Request::SetupWindow(input.id, replace));
         let code = if self.configure(input, replace, calls) {
@@ -81,15 +85,19 @@ impl Handles {
         }
         if self.initialized.replace(true) != Some(true) {
             // 00aa..00ce passes 0x3d and A0G || A06 to Tbe.init.
-            calls.push(Request::InitRenderer(61, self.flags.flag_103e || input.vr));
+            calls.push(Request::InitRenderer(
+                61,
+                self.flags.flag_103e || self.messages.vr.unwrap_or(input.vr),
+            ));
             if !input.init {
                 return false;
             }
         }
         // 00f8..011e replaces message 8 and ignores its submission result.
-        self.counters
-            .registry
-            .enqueue(super::window_messages::Pending::Background, true);
+        self.counters.registry.enqueue(
+            super::window_messages::Pending::Background,
+            input.background_posted.unwrap_or(true),
+        );
         calls.push(Request::QueueBackground);
         true
     }
@@ -108,6 +116,7 @@ mod tests {
             create: true,
             bind: true,
             vr: true,
+            background_posted: None,
             init: true,
             cleanup: [true, true],
         };
