@@ -3139,3 +3139,17 @@ T13.resetBlackScreen uses A02, which returns -8 for guarded release and uses -10
 ```
 
 **Unknown** scheduling races during exchange and actual display output.
+
+### Video enhancement
+
+**Confirmed** in Android 2.26.43.72 [retained methods](apk/2.26.43.72-call-video-enhancement/). T13.setBrightnessEnhancementThresholds moves the final integer ahead of the boolean for TBw construction. TBw.call restores the public FFIZI order at Tbe. TBx and TBz forward setVideoEnhancement and setEdgeSharpeningConfig arguments in order. TC3.call maps discriminators 6 through 9 to overexposure threshold, Lanczos, composite interval and pixel step. Each callable checks A0E alone and returns -6 before initialization. Through A02 and A03, guarded release yields -8 and refused posting yields -100. Only useLanczosFilter returns the status to its caller.
+
+T13 directly forwards getAverageBrightness, getCompositeBrightnessAvg, getEnhancedBrightnessAvg, getOverexposureAvg, getBrightnessToggleCount, getEnhancedFrameCount and getTotalFrameCount to Tbe. getBrightnessStats instead returns null without consulting Tbe.
+
+**Inferred** offline operations take raw binary32 bits for floats. Supply renderer measurements explicitly. Setup or cleanup overrides fallback initialization. An example EGL sequence follows.
+
+```json
+[{"enhance":[{"thresholds":[0,1065353216,3,true,8]},true,{"inline":true,"posted":false,"port_released":false}]},{"measure":{"average":1056964608}},{"measure":"stats"}]
+```
+
+**Unknown** native pixel transformations, device measurements and filter quality.

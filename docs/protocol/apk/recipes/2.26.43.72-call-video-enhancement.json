@@ -1,0 +1,248 @@
+{
+  "apk_sha256": "887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e",
+  "include_exception_tables": true,
+  "include_register_flow": true,
+  "include_method_signatures": true,
+  "targets": {
+    "videoT13A02": {
+      "class": "LX/T13;",
+      "method": "A02",
+      "method_shorty": "ILL",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_orientation/egl_surface.rs",
+        "crates/whatsapp-api/src/model/call_orientation/native_frame.rs",
+        "crates/whatsapp-api/src/model/call_orientation/enhancement.rs"
+      ]
+    },
+    "videoT13A03": {
+      "class": "LX/T13;",
+      "method": "A03",
+      "method_shorty": "LLLL",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_orientation/egl_surface.rs",
+        "crates/whatsapp-api/src/model/call_orientation/native_frame.rs",
+        "crates/whatsapp-api/src/model/call_orientation/enhancement.rs"
+      ]
+    },
+    "videoT13getAverageBrightness": {
+      "class": "LX/T13;",
+      "method": "getAverageBrightness",
+      "method_shorty": "F",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_orientation/egl_surface.rs",
+        "crates/whatsapp-api/src/model/call_orientation/native_frame.rs",
+        "crates/whatsapp-api/src/model/call_orientation/enhancement.rs"
+      ]
+    },
+    "videoT13getBrightnessStats": {
+      "class": "LX/T13;",
+      "method": "getBrightnessStats",
+      "method_shorty": "L",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_orientation/egl_surface.rs",
+        "crates/whatsapp-api/src/model/call_orientation/native_frame.rs",
+        "crates/whatsapp-api/src/model/call_orientation/enhancement.rs"
+      ]
+    },
+    "videoT13getBrightnessToggleCount": {
+      "class": "LX/T13;",
+      "method": "getBrightnessToggleCount",
+      "method_shorty": "I",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_orientation/egl_surface.rs",
+        "crates/whatsapp-api/src/model/call_orientation/native_frame.rs",
+        "crates/whatsapp-api/src/model/call_orientation/enhancement.rs"
+      ]
+    },
+    "videoT13getCompositeBrightnessAvg": {
+      "class": "LX/T13;",
+      "method": "getCompositeBrightnessAvg",
+      "method_shorty": "F",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_orientation/egl_surface.rs",
+        "crates/whatsapp-api/src/model/call_orientation/native_frame.rs",
+        "crates/whatsapp-api/src/model/call_orientation/enhancement.rs"
+      ]
+    },
+    "videoT13getEnhancedBrightnessAvg": {
+      "class": "LX/T13;",
+      "method": "getEnhancedBrightnessAvg",
+      "method_shorty": "F",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_orientation/egl_surface.rs",
+        "crates/whatsapp-api/src/model/call_orientation/native_frame.rs",
+        "crates/whatsapp-api/src/model/call_orientation/enhancement.rs"
+      ]
+    },
+    "videoT13getEnhancedFrameCount": {
+      "class": "LX/T13;",
+      "method": "getEnhancedFrameCount",
+      "method_shorty": "I",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_orientation/egl_surface.rs",
+        "crates/whatsapp-api/src/model/call_orientation/native_frame.rs",
+        "crates/whatsapp-api/src/model/call_orientation/enhancement.rs"
+      ]
+    },
+    "videoT13getOverexposureAvg": {
+      "class": "LX/T13;",
+      "method": "getOverexposureAvg",
+      "method_shorty": "F",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_orientation/egl_surface.rs",
+        "crates/whatsapp-api/src/model/call_orientation/native_frame.rs",
+        "crates/whatsapp-api/src/model/call_orientation/enhancement.rs"
+      ]
+    },
+    "videoT13getTotalFrameCount": {
+      "class": "LX/T13;",
+      "method": "getTotalFrameCount",
+      "method_shorty": "I",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_orientation/egl_surface.rs",
+        "crates/whatsapp-api/src/model/call_orientation/native_frame.rs",
+        "crates/whatsapp-api/src/model/call_orientation/enhancement.rs"
+      ]
+    },
+    "videoT13setBrightnessEnhancementThresholds": {
+      "class": "LX/T13;",
+      "method": "setBrightnessEnhancementThresholds",
+      "method_shorty": "VFFIZI",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_orientation/egl_surface.rs",
+        "crates/whatsapp-api/src/model/call_orientation/native_frame.rs",
+        "crates/whatsapp-api/src/model/call_orientation/enhancement.rs"
+      ]
+    },
+    "videoT13setCompositeBrightnessInterval": {
+      "class": "LX/T13;",
+      "method": "setCompositeBrightnessInterval",
+      "method_shorty": "VI",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_orientation/egl_surface.rs",
+        "crates/whatsapp-api/src/model/call_orientation/native_frame.rs",
+        "crates/whatsapp-api/src/model/call_orientation/enhancement.rs"
+      ]
+    },
+    "videoT13setCompositeBrightnessOverexposureThreshold": {
+      "class": "LX/T13;",
+      "method": "setCompositeBrightnessOverexposureThreshold",
+      "method_shorty": "VI",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_orientation/egl_surface.rs",
+        "crates/whatsapp-api/src/model/call_orientation/native_frame.rs",
+        "crates/whatsapp-api/src/model/call_orientation/enhancement.rs"
+      ]
+    },
+    "videoT13setCompositeBrightnessPixelStep": {
+      "class": "LX/T13;",
+      "method": "setCompositeBrightnessPixelStep",
+      "method_shorty": "VI",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_orientation/egl_surface.rs",
+        "crates/whatsapp-api/src/model/call_orientation/native_frame.rs",
+        "crates/whatsapp-api/src/model/call_orientation/enhancement.rs"
+      ]
+    },
+    "videoT13setEdgeSharpeningConfig": {
+      "class": "LX/T13;",
+      "method": "setEdgeSharpeningConfig",
+      "method_shorty": "VIIIIIIZZ",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_orientation/egl_surface.rs",
+        "crates/whatsapp-api/src/model/call_orientation/native_frame.rs",
+        "crates/whatsapp-api/src/model/call_orientation/enhancement.rs"
+      ]
+    },
+    "videoT13setVideoEnhancement": {
+      "class": "LX/T13;",
+      "method": "setVideoEnhancement",
+      "method_shorty": "VFFFFZ",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_orientation/egl_surface.rs",
+        "crates/whatsapp-api/src/model/call_orientation/native_frame.rs",
+        "crates/whatsapp-api/src/model/call_orientation/enhancement.rs"
+      ]
+    },
+    "videoT13useLanczosFilter": {
+      "class": "LX/T13;",
+      "method": "useLanczosFilter",
+      "method_shorty": "II",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_orientation/egl_surface.rs",
+        "crates/whatsapp-api/src/model/call_orientation/native_frame.rs",
+        "crates/whatsapp-api/src/model/call_orientation/enhancement.rs"
+      ]
+    },
+    "videoTBwinit": {
+      "class": "LX/TBw;",
+      "method": "<init>",
+      "method_shorty": "VLFFIIZ",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_orientation/egl_surface.rs",
+        "crates/whatsapp-api/src/model/call_orientation/native_frame.rs",
+        "crates/whatsapp-api/src/model/call_orientation/enhancement.rs"
+      ]
+    },
+    "videoTBwcall": {
+      "class": "LX/TBw;",
+      "method": "call",
+      "method_shorty": "L",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_orientation/egl_surface.rs",
+        "crates/whatsapp-api/src/model/call_orientation/native_frame.rs",
+        "crates/whatsapp-api/src/model/call_orientation/enhancement.rs"
+      ]
+    },
+    "videoTBxinit": {
+      "class": "LX/TBx;",
+      "method": "<init>",
+      "method_shorty": "VLFFFFZ",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_orientation/egl_surface.rs",
+        "crates/whatsapp-api/src/model/call_orientation/native_frame.rs",
+        "crates/whatsapp-api/src/model/call_orientation/enhancement.rs"
+      ]
+    },
+    "videoTBxcall": {
+      "class": "LX/TBx;",
+      "method": "call",
+      "method_shorty": "L",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_orientation/egl_surface.rs",
+        "crates/whatsapp-api/src/model/call_orientation/native_frame.rs",
+        "crates/whatsapp-api/src/model/call_orientation/enhancement.rs"
+      ]
+    },
+    "videoTBzinit": {
+      "class": "LX/TBz;",
+      "method": "<init>",
+      "method_shorty": "VLIIIIIIZZ",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_orientation/egl_surface.rs",
+        "crates/whatsapp-api/src/model/call_orientation/native_frame.rs",
+        "crates/whatsapp-api/src/model/call_orientation/enhancement.rs"
+      ]
+    },
+    "videoTBzcall": {
+      "class": "LX/TBz;",
+      "method": "call",
+      "method_shorty": "L",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_orientation/egl_surface.rs",
+        "crates/whatsapp-api/src/model/call_orientation/native_frame.rs",
+        "crates/whatsapp-api/src/model/call_orientation/enhancement.rs"
+      ]
+    },
+    "videoTC3call": {
+      "class": "LX/TC3;",
+      "method": "call",
+      "method_shorty": "L",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_orientation/egl_surface.rs",
+        "crates/whatsapp-api/src/model/call_orientation/native_frame.rs",
+        "crates/whatsapp-api/src/model/call_orientation/enhancement.rs"
+      ]
+    }
+  }
+}

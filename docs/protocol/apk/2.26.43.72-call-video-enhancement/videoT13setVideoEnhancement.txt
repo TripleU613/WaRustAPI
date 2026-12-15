@@ -1,0 +1,13 @@
+# APK-derived structural disassembly: LX/T13;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method setVideoEnhancement(VFFFFZ) flags=0x1 registers=7
+  # full signature: LX/T13;->setVideoEnhancement(FFFFZ)V
+  0000..0004 op=22 new-instance v0, LX/TBx;
+  0004..000a op=76 invoke-direct/range {v0..v6}, LX/TBx;-><init>(LX/T13;FFFFZ)V
+  000a..0010 op=71 invoke-static {v1, v0}, LX/T13;->A02(LX/T13;Ljava/util/concurrent/Callable;)I
+  0010..0012 op=0e return-void
+  # exception table: 0 try range(s)
+.end method

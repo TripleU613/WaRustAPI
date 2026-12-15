@@ -1,0 +1,29 @@
+# APK-derived structural disassembly: LX/TBx;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method call(L) flags=0x11 registers=8
+  # full signature: LX/TBx;->call()Ljava/lang/Object;
+  0000..0004 op=54 iget-object v1, v7, LX/TBx;->A04:LX/T13;
+  0004..0008 op=52 iget v2, v7, LX/TBx;->A00:F
+  0008..000c op=52 iget v3, v7, LX/TBx;->A01:F
+  000c..0010 op=52 iget v4, v7, LX/TBx;->A02:F
+  0010..0014 op=52 iget v5, v7, LX/TBx;->A03:F
+  0014..0018 op=55 iget-boolean v6, v7, LX/TBx;->A05:Z
+  0018..001c op=54 iget-object v0, v1, LX/T13;->A0E:Ljava/util/concurrent/atomic/AtomicBoolean;
+  001c..0022 op=6e invoke-virtual {v0}, Ljava/util/concurrent/atomic/AtomicBoolean;->get()Z
+  0022..0024 op=0a move-result v0
+  0024..0028 op=39 if-nez v0, +0xd
+  0028..002c op=1a const-string v0, "voip/CoreVideoPort/setVideoEnhancement: renderer not initialized, returning ERROR_NO_EGL"
+  002c..0032 op=71 invoke-static {v0}, Lcom/whatsapp/infra/logging/Log;->w(Ljava/lang/String;)V
+  0032..0034 op=12 const/4 v0, #0xfa (-6)
+  0034..003a op=71 invoke-static {v0}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+  003a..003c op=0c move-result-object v0
+  003c..003e op=11 return-object v0
+  003e..0042 op=54 iget-object v1, v1, LX/T13;->A0B:LX/Tbe;
+  0042..0048 op=78 invoke-interface/range {v1..v6}, LX/Tbe;->setVideoEnhancement(FFFFZ)V
+  0048..004a op=12 const/4 v0, #0x0
+  004a..004c op=28 goto -0xb
+  # exception table: 0 try range(s)
+.end method

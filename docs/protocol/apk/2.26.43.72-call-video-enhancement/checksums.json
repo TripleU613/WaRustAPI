@@ -1,0 +1,114 @@
+{
+  "inventory.json": {
+    "bytes": 2741,
+    "sha256": "362fcbfe5a062331bf8c4ee4c0eb6b616ee57b7a34d020c1a8b631aa9740a13a"
+  },
+  "manifest.json": {
+    "bytes": 1000,
+    "sha256": "af9eafff8b7060c2d4513d4adb98ec0d35c98c8b86dcf2b4ab47a31ae8fd25ef"
+  },
+  "targets.json": {
+    "bytes": 13083,
+    "sha256": "122b1021e2b98f412bf02c10f37d2dfed33b037eff2e762e110e0e4de0ca73b0"
+  },
+  "tokens.json": {
+    "bytes": 23020,
+    "sha256": "eb23b56ce46354e68e6c09f38d69e568e8c3a7c012bc02450e15454531cb002a"
+  },
+  "videoT13A02.txt": {
+    "bytes": 1281,
+    "sha256": "9d47d1d986e38d3e5a15941e5bebde08bd0273636756948aee127f8e9ced0034"
+  },
+  "videoT13A03.txt": {
+    "bytes": 2656,
+    "sha256": "f3c8113be1aab42c4ed14309abbaf7f4668c5498779318bd28a318a046f6c7a9"
+  },
+  "videoT13getAverageBrightness.txt": {
+    "bytes": 645,
+    "sha256": "f5d6f0a12db04bb8f9e403cfc0f304c310789c885e12261fb58d3f81081cf568"
+  },
+  "videoT13getBrightnessStats.txt": {
+    "bytes": 576,
+    "sha256": "b3608bac66e04553571781c5ac3400c4d1b291334dd3c1ab0bc2fbfca4738f3c"
+  },
+  "videoT13getBrightnessToggleCount.txt": {
+    "bytes": 657,
+    "sha256": "fc8322d394559beebfa36d974c9d41ba539cce4c17d637dd47e6c4f4eecb501c"
+  },
+  "videoT13getCompositeBrightnessAvg.txt": {
+    "bytes": 660,
+    "sha256": "c3acb830cd407c90efaedb6126977befab2fd3b23443700b279271926db8d581"
+  },
+  "videoT13getEnhancedBrightnessAvg.txt": {
+    "bytes": 657,
+    "sha256": "49b4e94e253dc244c0f5d98f04efd8bdcd088b28d7f3b30689c18b9a9f7a8163"
+  },
+  "videoT13getEnhancedFrameCount.txt": {
+    "bytes": 648,
+    "sha256": "5d8625d94375d5a1aa3a1ec4b0c4996e564b14db5a9978a61477c8cb1c73f48a"
+  },
+  "videoT13getOverexposureAvg.txt": {
+    "bytes": 639,
+    "sha256": "21bd0b35bf148012668e8331d8ecefe5656c076a454a5ea96094c87c72767ed8"
+  },
+  "videoT13getTotalFrameCount.txt": {
+    "bytes": 639,
+    "sha256": "0ebe8404064790df23f34e732951444147d245515e7618129b2d7095773acf29"
+  },
+  "videoT13setBrightnessEnhancementThresholds.txt": {
+    "bytes": 934,
+    "sha256": "935d1ddc4940f7858cce7d651c23b468d9ea0cc464621e401b3aca9b8004cbd5"
+  },
+  "videoT13setCompositeBrightnessInterval.txt": {
+    "bytes": 768,
+    "sha256": "65c266f7a7e955d2f539318f29ca97ab016a732740a1a23206cc478b86c44177"
+  },
+  "videoT13setCompositeBrightnessOverexposureThreshold.txt": {
+    "bytes": 793,
+    "sha256": "9789191d2924822a1bed581d6dcf1e2f096786ffeed085e524d2755cc536680e"
+  },
+  "videoT13setCompositeBrightnessPixelStep.txt": {
+    "bytes": 770,
+    "sha256": "ccd3663f2a16b68051dcd3fc41479c1a58b8d4b376846269c0a3c61dc37812cb"
+  },
+  "videoT13setEdgeSharpeningConfig.txt": {
+    "bytes": 725,
+    "sha256": "4700222b24b0d8ae494d5127e96f2ce9c35fb885dbbd319b0eac2626e9ff3915"
+  },
+  "videoT13setVideoEnhancement.txt": {
+    "bytes": 707,
+    "sha256": "f3a32e9b33c4bce1c588bbf934c999dc13461205d7ee43677f07490ab4e73b6d"
+  },
+  "videoT13useLanczosFilter.txt": {
+    "bytes": 1388,
+    "sha256": "d2bd9c1f4532ca8b8075d723c0e040d35e0c17df1b7b2def41b8d0c2a00d2838"
+  },
+  "videoTBwcall.txt": {
+    "bytes": 1669,
+    "sha256": "5ae529667a6d41fe83bbef10913f12115394d16ddfb87b8d817e4db02de41f5d"
+  },
+  "videoTBwinit.txt": {
+    "bytes": 844,
+    "sha256": "4720a4d1af8dea179a35ecba509d104049c358d7ee073b3325da94a12f16e82e"
+  },
+  "videoTBxcall.txt": {
+    "bytes": 1639,
+    "sha256": "ced5486c9d045d161fa3dd5d48283bac2a11f2167c41102238f48ac6f2f5cbf1"
+  },
+  "videoTBxinit.txt": {
+    "bytes": 844,
+    "sha256": "53815bd16efdeaf9e5dc10b629bbd4881f2a08c54b395ad830559f52b957732f"
+  },
+  "videoTBzcall.txt": {
+    "bytes": 1809,
+    "sha256": "8a2650cb2d6bcb3a0e247195e36949cf636a21d1f5defc363987360a7cd3ce30"
+  },
+  "videoTBzinit.txt": {
+    "bytes": 1000,
+    "sha256": "2f462d2918b76594f817aa5970b7381fec23ca3b2c967cbf58657480fcc7e2fd"
+  },
+  "videoTC3call.txt": {
+    "bytes": 16222,
+    "sha256": "84a6fe96ed7ed1620d129185ce9f4a2b6ddaf87136340e90ac02c31eb23627e7"
+  }
+}

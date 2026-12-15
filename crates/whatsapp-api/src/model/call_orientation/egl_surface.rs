@@ -1,6 +1,9 @@
 //! Android 2.26.43.72 MX4 and T13 surface transitions after RQQ message 4.
 use serde::{Deserialize, Serialize};
 
+/// Video enhancement setters and brightness measurements.
+#[path = "enhancement.rs"]
+pub mod enhancement;
 /// Synchronous surface checks and black-screen reset.
 #[path = "surface_queries.rs"]
 pub mod surface_queries;
@@ -27,6 +30,10 @@ pub enum Window {
 #[derive(Debug, Clone, Copy, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum Operation {
+    /// T13 setter, fallback initialization and dispatch.
+    Enhance(enhancement::Setting, bool, super::native_frame::Dispatch),
+    /// Direct T13 getter with supplied native measurement.
+    Measure(enhancement::Measurement),
     /// T13 synchronous surface operation.
     SurfaceQuery(surface_queries::Query),
     /// Window handler event.
@@ -71,6 +78,10 @@ pub enum Operation {
 #[derive(Debug, PartialEq, Eq, Serialize)]
 #[serde(rename_all = "snake_case")]
 pub enum Request {
+    /// Forwarded renderer setting.
+    Enhance(enhancement::Setting),
+    /// Direct renderer getter.
+    Measure(enhancement::Metric),
     /// T13 attempts to post message 2.
     QueueScale(i32),
     /// Tbe.setScaleType argument.
@@ -184,6 +195,14 @@ pub enum Request {
 #[derive(Debug, PartialEq, Eq, Serialize)]
 #[serde(rename_all = "snake_case")]
 pub enum ResultCode {
+    /// T13.useLanczosFilter status.
+    Lanczos(i32),
+    /// Raw float result of a brightness getter.
+    FloatBits(u32),
+    /// Renderer counter.
+    Count(i32),
+    /// T13.getBrightnessStats always returns null.
+    NullStats,
     /// Boolean return of a T13 query.
     Answer(bool),
     /// T13.resetBlackScreen return code.
@@ -318,6 +337,10 @@ impl Handles {
     fn apply(&mut self, op: Operation, calls: &mut Vec<Request>) -> ResultCode {
         use ResultCode as R;
         match op {
+            Operation::Enhance(setting, ready, dispatch) => {
+                return self.enhance(setting, ready, dispatch, calls);
+            }
+            Operation::Measure(value) => return value.read(calls),
             Operation::SurfaceQuery(query) => return self.surface_query(query, calls),
             Operation::WindowMessage(event) => return self.window_message(event, calls),
             Operation::Setup(input) => return self.setup(input, calls),
