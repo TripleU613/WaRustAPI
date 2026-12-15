@@ -1,0 +1,13 @@
+# APK-derived structural disassembly: LX/T12;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method notifyWhenReady(V) flags=0x1 registers=3
+  # full signature: LX/T12;->notifyWhenReady()V
+  0000..0004 op=54 iget-object v1, v2, LX/T12;->A0B:Ljava/util/concurrent/atomic/AtomicBoolean;
+  0004..0006 op=12 const/4 v0, #0x0
+  0006..000c op=6e invoke-virtual {v1, v0}, Ljava/util/concurrent/atomic/AtomicBoolean;->set(Z)V
+  000c..000e op=0e return-void
+  # exception table: 0 try range(s)
+.end method

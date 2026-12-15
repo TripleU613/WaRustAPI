@@ -101,7 +101,8 @@ impl Factory {
         Some(Allocation {
             engine: if self.t12 {
                 self.engine.get(&index).map(|ops| {
-                    super::render_state::project(
+                    super::render_state::project_for_port(
+                        !local.contains(&key),
                         self.flag_103e,
                         match effect {
                             Effect::NewPreview(_, black) => *black,

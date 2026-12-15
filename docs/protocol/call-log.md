@@ -3243,3 +3243,17 @@ CKg carries forward Sfr dimensions on window replacement. Only matching size and
 ```
 
 **Unknown** native engine execution and concurrent callback timing.
+
+### T12 port events
+
+**Confirmed** in Android 2.26.43.72 [retained methods](apk/2.26.43.72-call-engine-callbacks/). TDU.invoke case 20 schedules TAx.run case 21. A0C suppresses late callbacks. T0x uses 2L9.A1Z to change A0A from false to true before iterating A08. addRenderListener independently checks started and valid even on duplicate insertion. T0y clears started, sets validity and chooses BqG on first connection or COJ on resume. Both branches reach CKf(true). T0z clears validity and calls COI only on remote ports before CKf(false). T0w forwards dimensions through CPj. notifyWhenReady clears connection alone. A00 clears started on engine transfer.
+
+T12.release clears listeners, sets A0C, detaches the active callback and resets A0B. It stops an initialized executor. T11 cleanup submission is guarded by A0J and shutdown follows even after rejection. A previous connection triggers BtJ. Sfr resets while A09 remains unchanged.
+
+**Inferred** supply delivered callbacks in executor order. For example, use the following T12 factory engine operations. The standalone project function assumes a local port. project_for_port accepts explicit locality. The trace assumes a fresh primary engine and reports listener broadcast cardinality.
+
+```json
+[{"port":{"add":1}},{"port":"ready"},{"port":"started"},{"port":"removed"},{"port":{"release":[true,false]}}]
+```
+
+**Unknown** executor races, cleanup completion and actual device output.

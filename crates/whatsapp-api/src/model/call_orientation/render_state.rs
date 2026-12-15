@@ -1,6 +1,9 @@
 //! Android 2.26.43.72 T12.A01 render-state transitions.
 use super::egl_surface::enhancement::Setting;
 use serde::{Deserialize, Serialize};
+/// T12 callbacks, listeners and release.
+#[path = "engine_callbacks.rs"]
+pub mod engine_callbacks;
 /// T12 engine routing and surface transfers.
 #[path = "engine_switch.rs"]
 pub mod engine_switch;
@@ -28,6 +31,8 @@ pub struct State {
 #[derive(Debug, Clone, Copy, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum Operation {
+    /// Delivered engine callback or public listener operation.
+    Port(engine_callbacks::Event),
     /// T12 engine selection and surface callbacks.
     Route(engine_switch::Event),
     /// Scale and optional setScaleTypeForVR flag write.
@@ -44,6 +49,8 @@ pub enum Operation {
 #[derive(Debug, PartialEq, Eq, Serialize)]
 #[serde(rename_all = "snake_case")]
 pub enum Effect {
+    /// Ordered port responses.
+    Port(Vec<engine_callbacks::Call>),
     /// Ordered T12 engine calls.
     Engine(Vec<engine_switch::Call>),
     /// TZk.ABh receives the complete replacement snapshot.
@@ -57,6 +64,9 @@ pub enum Effect {
 /// T12 state for one allocation.
 #[derive(Debug, PartialEq, Eq, Serialize)]
 pub struct Trace {
+    /// Final callback state for traces with port events.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub port: Option<engine_callbacks::Port>,
     /// Engine and surface after explicit routing events.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub route: Option<engine_switch::Route>,
@@ -68,10 +78,24 @@ pub struct Trace {
     pub effects: Vec<Effect>,
 }
 impl Trace {
-    fn step(&mut self, op: Operation) -> Effect {
+    fn step(&mut self, op: Operation, remote: bool) -> Effect {
         match op {
+            Operation::Port(event) => {
+                return self
+                    .port
+                    .get_or_insert_default()
+                    .step(event, remote, &mut self.route);
+            }
             Operation::Route(event) => {
-                return self.route.get_or_insert_default().step(event, self.state);
+                let result = self.route.get_or_insert_default().step(event, self.state);
+                // A00 resets A0A on an actual engine transfer only.
+                if let Effect::Engine(calls) = &result
+                    && calls.contains(&engine_switch::Call::ClearStarted)
+                    && let Some(port) = &mut self.port
+                {
+                    port.started = false;
+                }
+                return result;
             }
             Operation::Scale(value, guard) => {
                 // setScaleTypeForVR writes A03 first. The jump at 004e
@@ -110,7 +134,18 @@ impl Trace {
 
 /// Project one serialized sequence of T12 updates without native rendering.
 pub fn project(scale_guard: bool, preview: Option<bool>, operations: &[Operation]) -> Trace {
+    project_for_port(false, scale_guard, preview, operations)
+}
+
+/// Project T12 events with the factory's A0F remote predicate.
+pub fn project_for_port(
+    remote: bool,
+    scale_guard: bool,
+    preview: Option<bool>,
+    operations: &[Operation],
+) -> Trace {
     let mut trace = Trace {
+        port: None,
         route: None,
         scale_guard,
         state: State::default(),
@@ -121,7 +156,7 @@ pub fn project(scale_guard: bool, preview: Option<bool>, operations: &[Operation
         .into_iter()
         .chain(operations.iter().copied())
     {
-        let effect = trace.step(op);
+        let effect = trace.step(op, remote);
         trace.effects.push(effect);
     }
     trace
