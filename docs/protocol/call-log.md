@@ -3205,3 +3205,13 @@ For removal use null instead of 7 and provide restore with the current window id
 **Inferred** the Rust trace processes accepted render posts in queue order. Use deliver_texture for 6 and holder drain for 7. Window dispatch and preview creation cannot overtake either. A mismatched turn returns missing_delivery without changing the queue. A failed replacement removes its predecessor. Posting release first can zero the holder before a frame reads it. Posting the frame first leaves its name intact for that delivery. Inline safe cleanup leaves queued turns for explicit delivery. Safe posted cleanup requires earlier window work to be dispatched explicitly and drains a retained frame before the replacement release.
 
 **Unknown** interleaving between separate producer threads on a device.
+
+### Handler exchange
+
+**Confirmed** in Android 2.26.43.72 [retained methods](apk/2.26.43.72-call-handler-exchange/). T13.A03 compares the current thread with the target looper thread. It calls directly on a match. Otherwise it posts TB6 case 47 and waits at 0066 only if accepted. TB6.run (0f4c–0f6a) calls the supplied callable before exchanging its result. A02 checks the release guard before A03. T13.createSurfaceTexture independently checks release before dispatch.
+
+**Inferred** the offline trace represents a synchronous invocation as one completed step. An accepted cross-thread call behind earlier render work needs those turns first. The model returns missing_delivery without consuming a callback or changing the port. Supply the earlier turns and repeat the invocation. This diagnostic belongs to the trace. Android waits for the exchange.
+
+The check covers setup, frame submission through renderNativeFrame, clearRendererStarted, enhancement settings, holder creation, surface queries, matching nondelegated destruction and manager changes requiring a render call. Stale destruction, unchanged managers, direct getters, refused posts and inline calls do not wait. Shutdown retains its explicit cancellation and drain rules.
+
+**Unknown** thread races between a method's entry and the exchange, and runtime interruption behavior.

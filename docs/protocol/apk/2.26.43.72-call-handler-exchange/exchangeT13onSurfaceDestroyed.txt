@@ -1,0 +1,45 @@
+# APK-derived structural disassembly: LX/T13;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method onSurfaceDestroyed(VL) flags=0x1 registers=5
+  # full signature: LX/T13;->onSurfaceDestroyed(Ljava/lang/Object;)V
+  0000..0004 op=55 iget-boolean v0, v3, LX/T13;->A0O:Z
+  0004..0008 op=39 if-nez v0, +0x3e
+  0008..000c op=54 iget-object v0, v3, LX/T13;->A0M:Ljava/lang/ref/WeakReference;
+  000c..0010 op=38 if-eqz v0, +0x3a
+  0010..0014 op=54 iget-object v0, v3, LX/T13;->A0M:Ljava/lang/ref/WeakReference;
+  0014..001a op=6e invoke-virtual {v0}, Ljava/lang/ref/Reference;->get()Ljava/lang/Object;
+  001a..001c op=0c move-result-object v0
+  001c..0022 op=71 invoke-static {v0, v4}, LX/09W;->A00(Ljava/lang/Object;Ljava/lang/Object;)Z
+  0022..0024 op=0a move-result v0
+  0024..0028 op=38 if-eqz v0, +0x2e
+  0028..002a op=12 const/4 v2, #0x0
+  002a..002e op=59 iput v2, v3, LX/T13;->A02:I
+  002e..0032 op=59 iput v2, v3, LX/T13;->A00:I
+  0032..0036 op=54 iget-object v0, v3, LX/T13;->A04:LX/TYU;
+  0036..003a op=39 if-nez v0, +0x26
+  003a..0040 op=6e invoke-virtual {v3}, LX/T13;->hasValidSurface()Z
+  0040..0042 op=0a move-result v0
+  0042..0046 op=38 if-eqz v0, +0x20
+  0046..004a op=13 const/16 v1, #0x1c
+  004a..004e op=22 new-instance v0, LX/TC2;
+  004e..0054 op=70 invoke-direct {v0, v3, v1}, LX/TC2;-><init>(Ljava/lang/Object;I)V
+  0054..005a op=71 invoke-static {v3, v0}, LX/T13;->A02(LX/T13;Ljava/util/concurrent/Callable;)I
+  005a..005e op=54 iget-object v0, v3, LX/T13;->A0M:Ljava/lang/ref/WeakReference;
+  005e..0062 op=38 if-eqz v0, +0x5
+  0062..0064 op=12 const/4 v0, #0x0
+  0064..0068 op=5b iput-object v0, v3, LX/T13;->A0M:Ljava/lang/ref/WeakReference;
+  0068..006c op=54 iget-object v1, v3, LX/T13;->A0C:LX/TZl;
+  006c..0072 op=72 invoke-interface {v1, v2}, LX/TZl;->CKf(Z)V
+  0072..0076 op=55 iget-boolean v0, v3, LX/T13;->A0L:Z
+  0076..007a op=38 if-eqz v0, +0x5
+  007a..0080 op=72 invoke-interface {v1, v3}, LX/TZl;->COI(Lcom/whatsapp/calling/infra/videoport/VideoPort;)V
+  0080..0082 op=0e return-void
+  0082..0086 op=54 iget-object v0, v3, LX/T13;->A04:LX/TYU;
+  0086..008a op=38 if-eqz v0, -0x16
+  008a..0090 op=72 invoke-interface {v0, v4}, LX/TYU;->onSurfaceDestroyed(Ljava/lang/Object;)V
+  0090..0092 op=28 goto -0x1b
+  # exception table: 0 try range(s)
+.end method

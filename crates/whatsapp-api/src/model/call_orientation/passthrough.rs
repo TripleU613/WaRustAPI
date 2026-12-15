@@ -37,6 +37,16 @@ impl Handles {
         if id.is_none() && window.is_some() && input.restore.map(|s| s.id) != window {
             return ResultCode::MissingDelivery;
         }
+        // TAx 0920 invokes hasValidSurface on attach. Restoration enters CKg.
+        // Leave the callback intact until the earlier render turns are supplied.
+        let waits = if id.is_some() {
+            input.checked
+        } else {
+            window.is_some() && input.restore.is_some_and(|s| s.setup_posted == Some(true))
+        };
+        if waits && !registry.pending.is_empty() {
+            return ResultCode::MissingDelivery;
+        }
         self.messages.callbacks.pop_front();
         registry.manager = id;
         registry.delegate = id.is_some();
@@ -147,5 +157,30 @@ mod tests {
                 Request::NotifyStarted
             ]
         );
+    }
+
+    #[test]
+    fn deferred_handoff_preserves_identity_until_render_work_finishes() {
+        let mut state = Handles::default();
+        let mut calls = Vec::new();
+        state
+            .messages
+            .callbacks
+            .push_back(Callback::Manager(Some(8)));
+        state.apply(Operation::Texture([1, 2], true), &mut calls);
+        let input = Delivery {
+            checked: true,
+            ..Default::default()
+        };
+        assert_eq!(
+            state.handoff(input, &mut calls),
+            ResultCode::MissingDelivery
+        );
+        assert!(calls.is_empty());
+        assert!(!state.counters.registry.delegate);
+        state.apply(Operation::Texture([1, 2], false), &mut calls);
+        assert_eq!(state.handoff(input, &mut calls), ResultCode::Ok);
+        assert_eq!(state.counters.registry.manager, Some(8));
+        assert!(state.messages.callbacks.is_empty());
     }
 }

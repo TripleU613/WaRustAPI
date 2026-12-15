@@ -1,5 +1,7 @@
 **Animated WAS timing (2026-12-14, offline).** [Scalar keyframes](docs/protocol/sticker-packs.md#animated-time-remapping) support holds, linear segments, cubic easing and incoming control correction on backwards paths. Expressions and unsupported curves retain the host fallback.
 
+**Handler exchange (offline).** [Synchronous renderer calls](docs/protocol/call-log.md#handler-exchange) respect pending work before a successful cross-thread return.
+
 **Render order (offline).** [Frame and release ordering](docs/protocol/call-log.md#render-handler-order) prevents later holder releases from overtaking frames and window work.
 
 **Main callback order (offline).** [Texture-start delivery](docs/protocol/call-log.md#main-callback-order) shares one queue with resize and manager callbacks, including during safe shutdown.

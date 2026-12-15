@@ -366,7 +366,42 @@ impl Handles {
         result
     }
 
+    // T13.A03 runs inline or waits for TB6 case 47. A successful cross-thread
+    // call cannot return before earlier render messages receive their turns.
+    fn waits_for_render(&self, op: Operation) -> bool {
+        use surface_queries::Query;
+        let registry = &self.counters.registry;
+        if self.port_released || registry.pending.is_empty() {
+            return false;
+        }
+        let d = match op {
+            Operation::Setup(input) => return input.setup_posted == Some(true),
+            Operation::SurfaceDestroyed(id, input) => {
+                return registry.window == Some(id)
+                    && !registry.delegate
+                    && !input.inline
+                    && input.checked;
+            }
+            Operation::Holder(Action::Create(_, d)) => {
+                return !d.port_released && !d.inline && d.posted;
+            }
+            Operation::Enhance(_, _, d)
+            | Operation::ClearStarted(d)
+            | Operation::SurfaceQuery(
+                Query::Valid(_, d) | Query::Ready(_, d) | Query::ResetBlack(_, _, d),
+            ) => d,
+            Operation::Frame(frame) => frame.dispatch,
+            // Manager delivery checks identity before deciding whether to post.
+            // Shutdown handles cancellation and retained frames separately.
+            _ => return false,
+        };
+        !d.inline && d.posted && !(self.gate && d.port_released)
+    }
+
     fn apply(&mut self, op: Operation, calls: &mut Vec<Request>) -> ResultCode {
+        if self.waits_for_render(op) {
+            return ResultCode::MissingDelivery;
+        }
         use ResultCode as R;
         match op {
             Operation::Enhance(setting, ready, dispatch) => {
@@ -698,5 +733,52 @@ mod render_order_tests {
             ResultCode::Ok
         );
         assert!(state.counters.registry.pending.is_empty());
+    }
+
+    #[test]
+    fn posted_calls_wait_for_earlier_work_without_mutating_it() {
+        use surface_queries::Query;
+        let mut state = Handles {
+            surface: true,
+            initialized: Some(true),
+            ..Default::default()
+        };
+        let mut calls = Vec::new();
+        let d = Dispatch {
+            port_released: false,
+            inline: false,
+            posted: true,
+        };
+        state.apply(Operation::Texture([1, 2], true), &mut calls);
+        for op in [
+            Operation::SurfaceQuery(Query::Valid(false, d)),
+            Operation::Holder(Action::Create(1, d)),
+            Operation::ClearStarted(d),
+            Operation::Enhance(enhancement::Setting::Lanczos(2), false, d),
+        ] {
+            assert_eq!(state.apply(op, &mut calls), ResultCode::MissingDelivery);
+        }
+        assert!(calls.is_empty());
+        for inline in [true, false] {
+            let dispatch = Dispatch {
+                inline,
+                posted: false,
+                ..d
+            };
+            assert_eq!(
+                state.apply(
+                    Operation::SurfaceQuery(Query::Valid(false, dispatch)),
+                    &mut calls
+                ),
+                ResultCode::Answer(inline)
+            );
+        }
+        assert_eq!(calls, [Request::Post]);
+        assert!(state.textures.has_frame());
+        state.apply(Operation::Texture([3, 4], false), &mut calls);
+        assert_eq!(
+            state.apply(Operation::SurfaceQuery(Query::Valid(false, d)), &mut calls),
+            ResultCode::Answer(true)
+        );
     }
 }

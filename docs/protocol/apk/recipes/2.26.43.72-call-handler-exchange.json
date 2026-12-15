@@ -1,0 +1,138 @@
+{
+  "apk_sha256": "887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e",
+  "include_exception_tables": true,
+  "include_register_flow": true,
+  "include_method_signatures": true,
+  "targets": {
+    "exchangeT13A02": {
+      "class": "LX/T13;",
+      "method": "A02",
+      "method_shorty": "ILL",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_orientation/egl_surface.rs",
+        "crates/whatsapp-api/src/model/call_orientation/passthrough.rs",
+        "crates/whatsapp-api/src/model/call_orientation/native_frame.rs"
+      ]
+    },
+    "exchangeT13A03": {
+      "class": "LX/T13;",
+      "method": "A03",
+      "method_shorty": "LLLL",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_orientation/egl_surface.rs",
+        "crates/whatsapp-api/src/model/call_orientation/passthrough.rs",
+        "crates/whatsapp-api/src/model/call_orientation/native_frame.rs"
+      ]
+    },
+    "exchangeT13CKg": {
+      "class": "LX/T13;",
+      "method": "CKg",
+      "method_shorty": "VL",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_orientation/egl_surface.rs",
+        "crates/whatsapp-api/src/model/call_orientation/passthrough.rs",
+        "crates/whatsapp-api/src/model/call_orientation/native_frame.rs"
+      ]
+    },
+    "exchangeT13clearRendererStarted": {
+      "class": "LX/T13;",
+      "method": "clearRendererStarted",
+      "method_shorty": "V",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_orientation/egl_surface.rs",
+        "crates/whatsapp-api/src/model/call_orientation/passthrough.rs",
+        "crates/whatsapp-api/src/model/call_orientation/native_frame.rs"
+      ]
+    },
+    "exchangeT13createSurfaceTexture": {
+      "class": "LX/T13;",
+      "method": "createSurfaceTexture",
+      "method_shorty": "L",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_orientation/egl_surface.rs",
+        "crates/whatsapp-api/src/model/call_orientation/passthrough.rs",
+        "crates/whatsapp-api/src/model/call_orientation/native_frame.rs"
+      ]
+    },
+    "exchangeT13hasValidSurface": {
+      "class": "LX/T13;",
+      "method": "hasValidSurface",
+      "method_shorty": "Z",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_orientation/egl_surface.rs",
+        "crates/whatsapp-api/src/model/call_orientation/passthrough.rs",
+        "crates/whatsapp-api/src/model/call_orientation/native_frame.rs"
+      ]
+    },
+    "exchangeT13onSurfaceDestroyed": {
+      "class": "LX/T13;",
+      "method": "onSurfaceDestroyed",
+      "method_shorty": "VL",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_orientation/egl_surface.rs",
+        "crates/whatsapp-api/src/model/call_orientation/passthrough.rs",
+        "crates/whatsapp-api/src/model/call_orientation/native_frame.rs"
+      ]
+    },
+    "exchangeT13readyToNotify": {
+      "class": "LX/T13;",
+      "method": "readyToNotify",
+      "method_shorty": "Z",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_orientation/egl_surface.rs",
+        "crates/whatsapp-api/src/model/call_orientation/passthrough.rs",
+        "crates/whatsapp-api/src/model/call_orientation/native_frame.rs"
+      ]
+    },
+    "exchangeT13renderNativeFrame": {
+      "class": "LX/T13;",
+      "method": "renderNativeFrame",
+      "method_shorty": "IJIIIII",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_orientation/egl_surface.rs",
+        "crates/whatsapp-api/src/model/call_orientation/passthrough.rs",
+        "crates/whatsapp-api/src/model/call_orientation/native_frame.rs"
+      ]
+    },
+    "exchangeT13resetBlackScreen": {
+      "class": "LX/T13;",
+      "method": "resetBlackScreen",
+      "method_shorty": "I",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_orientation/egl_surface.rs",
+        "crates/whatsapp-api/src/model/call_orientation/passthrough.rs",
+        "crates/whatsapp-api/src/model/call_orientation/native_frame.rs"
+      ]
+    },
+    "exchangeT13useLanczosFilter": {
+      "class": "LX/T13;",
+      "method": "useLanczosFilter",
+      "method_shorty": "II",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_orientation/egl_surface.rs",
+        "crates/whatsapp-api/src/model/call_orientation/passthrough.rs",
+        "crates/whatsapp-api/src/model/call_orientation/native_frame.rs"
+      ]
+    },
+    "exchangeTB6run": {
+      "class": "LX/TB6;",
+      "method": "run",
+      "method_shorty": "V",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_orientation/egl_surface.rs",
+        "crates/whatsapp-api/src/model/call_orientation/passthrough.rs",
+        "crates/whatsapp-api/src/model/call_orientation/native_frame.rs"
+      ]
+    },
+    "exchangeTAxrun": {
+      "class": "LX/TAx;",
+      "method": "run",
+      "method_shorty": "V",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_orientation/egl_surface.rs",
+        "crates/whatsapp-api/src/model/call_orientation/passthrough.rs",
+        "crates/whatsapp-api/src/model/call_orientation/native_frame.rs"
+      ]
+    }
+  }
+}

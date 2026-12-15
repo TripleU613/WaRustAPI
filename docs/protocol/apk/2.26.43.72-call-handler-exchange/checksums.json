@@ -1,0 +1,70 @@
+{
+  "exchangeT13A02.txt": {
+    "bytes": 1281,
+    "sha256": "9d47d1d986e38d3e5a15941e5bebde08bd0273636756948aee127f8e9ced0034"
+  },
+  "exchangeT13A03.txt": {
+    "bytes": 2656,
+    "sha256": "f3c8113be1aab42c4ed14309abbaf7f4668c5498779318bd28a318a046f6c7a9"
+  },
+  "exchangeT13CKg.txt": {
+    "bytes": 4122,
+    "sha256": "0f5aca8f0012f55fd623c2761d5723c2a46c95da20bf9fc0fd5876525dcee3dc"
+  },
+  "exchangeT13clearRendererStarted.txt": {
+    "bytes": 742,
+    "sha256": "9a09bd7f6f8bc8f2de0730bef49fbfd9401e8f6e1ae38435e7cde1dd9f9ff6d6"
+  },
+  "exchangeT13createSurfaceTexture.txt": {
+    "bytes": 1492,
+    "sha256": "28b739ff4a560abd87d6d8a273c6ee18b82e7af2b43a8244e5d32777b3a20a16"
+  },
+  "exchangeT13hasValidSurface.txt": {
+    "bytes": 1379,
+    "sha256": "22ea36c9e21ce0b9bf54039ccdd12102e4542b44bec551d51eb848e8f58e2921"
+  },
+  "exchangeT13onSurfaceDestroyed.txt": {
+    "bytes": 2488,
+    "sha256": "87967f16247aed45c22747a519a20416dff3a71144cc2491d9c284b29cd3aade"
+  },
+  "exchangeT13readyToNotify.txt": {
+    "bytes": 975,
+    "sha256": "65965ed9bb02cbdd4f208ced0aa220e62cc5a88b4722ada2839106c6afc5b6b1"
+  },
+  "exchangeT13renderNativeFrame.txt": {
+    "bytes": 1078,
+    "sha256": "7a96b422653fc3009065c3ee6240b5faa79868351a6baafd81a31d96be2f359b"
+  },
+  "exchangeT13resetBlackScreen.txt": {
+    "bytes": 766,
+    "sha256": "e86a781dddeacaa47126b6ba4ee07cb6bd2ee348f7508b1da0114f8a596b9f59"
+  },
+  "exchangeT13useLanczosFilter.txt": {
+    "bytes": 1388,
+    "sha256": "d2bd9c1f4532ca8b8075d723c0e040d35e0c17df1b7b2def41b8d0c2a00d2838"
+  },
+  "exchangeTAxrun.txt": {
+    "bytes": 98190,
+    "sha256": "2945c1db1dea2b43518f2c794e2e66dfc84adb2f79c66485e066bf41e79e982e"
+  },
+  "exchangeTB6run.txt": {
+    "bytes": 104451,
+    "sha256": "b3c7d488e6c5a075f3f048afcad817e995fb895690fe5840e0cd4e37638178f4"
+  },
+  "inventory.json": {
+    "bytes": 2741,
+    "sha256": "362fcbfe5a062331bf8c4ee4c0eb6b616ee57b7a34d020c1a8b631aa9740a13a"
+  },
+  "manifest.json": {
+    "bytes": 1000,
+    "sha256": "af9eafff8b7060c2d4513d4adb98ec0d35c98c8b86dcf2b4ab47a31ae8fd25ef"
+  },
+  "targets.json": {
+    "bytes": 6954,
+    "sha256": "20c876efd86da1bf90f55d78d37f28bab72d70f384dc3c718522bc41de528f3d"
+  },
+  "tokens.json": {
+    "bytes": 23020,
+    "sha256": "eb23b56ce46354e68e6c09f38d69e568e8c3a7c012bc02450e15454531cb002a"
+  }
+}

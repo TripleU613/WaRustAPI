@@ -1,0 +1,23 @@
+# APK-derived structural disassembly: LX/T13;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method useLanczosFilter(II) flags=0x1 registers=5
+  # full signature: LX/T13;->useLanczosFilter(I)I
+  0000..0002 op=12 const/4 v1, #0x7
+  0002..0006 op=22 new-instance v0, LX/TC3;
+  0006..000c op=70 invoke-direct {v0, v3, v4, v1}, LX/TC3;-><init>(Ljava/lang/Object;II)V
+  000c..0012 op=71 invoke-static {v3, v0}, LX/T13;->A02(LX/T13;Ljava/util/concurrent/Callable;)I
+  0012..0014 op=0a move-result v2
+  0014..0018 op=38 if-eqz v2, +0x12
+  0018..001c op=1a const-string v0, "voip/CoreVideoPort/useLanczosFilter failed: "
+  001c..0022 op=71 invoke-static {v2, v0}, LX/1Xl;->A14(ILjava/lang/String;)Ljava/lang/StringBuilder;
+  0022..0024 op=0c move-result-object v1
+  0024..0028 op=1a const-string v0, " for "
+  0028..002e op=6e invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  002e..0032 op=54 iget-object v0, v3, LX/T13;->A0D:Lcom/whatsapp/infra/core/jid/Jid;
+  0032..0038 op=71 invoke-static {v0, v1}, LX/DBb;->A1I(Ljava/lang/Object;Ljava/lang/StringBuilder;)V
+  0038..003a op=0f return v2
+  # exception table: 0 try range(s)
+.end method
