@@ -1,0 +1,142 @@
+{
+  "switchSfrclinit": {
+    "class": "LX/Sfr;",
+    "file": "switchSfrclinit.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "<clinit>",
+    "method_shorty": "V",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/render_state.rs",
+      "crates/whatsapp-api/src/model/call_orientation/engine_switch.rs"
+    ]
+  },
+  "switchSfrinit": {
+    "class": "LX/Sfr;",
+    "file": "switchSfrinit.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "<init>",
+    "method_shorty": "VLII",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/render_state.rs",
+      "crates/whatsapp-api/src/model/call_orientation/engine_switch.rs"
+    ]
+  },
+  "switchT12A00": {
+    "class": "LX/T12;",
+    "file": "switchT12A00.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A00",
+    "method_shorty": "VL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/render_state.rs",
+      "crates/whatsapp-api/src/model/call_orientation/engine_switch.rs"
+    ]
+  },
+  "switchT12A01": {
+    "class": "LX/T12;",
+    "file": "switchT12A01.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A01",
+    "method_shorty": "VL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/render_state.rs",
+      "crates/whatsapp-api/src/model/call_orientation/engine_switch.rs"
+    ]
+  },
+  "switchT12CKg": {
+    "class": "LX/T12;",
+    "file": "switchT12CKg.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "CKg",
+    "method_shorty": "VL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/render_state.rs",
+      "crates/whatsapp-api/src/model/call_orientation/engine_switch.rs"
+    ]
+  },
+  "switchT12connectSecondaryEngine": {
+    "class": "LX/T12;",
+    "file": "switchT12connectSecondaryEngine.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "connectSecondaryEngine",
+    "method_shorty": "VL",
+    "methods": 2,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/render_state.rs",
+      "crates/whatsapp-api/src/model/call_orientation/engine_switch.rs"
+    ]
+  },
+  "switchT12disconnectSecondaryEngine": {
+    "class": "LX/T12;",
+    "file": "switchT12disconnectSecondaryEngine.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "disconnectSecondaryEngine",
+    "method_shorty": "VL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/render_state.rs",
+      "crates/whatsapp-api/src/model/call_orientation/engine_switch.rs"
+    ]
+  },
+  "switchT12init": {
+    "class": "LX/T12;",
+    "file": "switchT12init.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "<init>",
+    "method_shorty": "VLLZZ",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/render_state.rs",
+      "crates/whatsapp-api/src/model/call_orientation/engine_switch.rs"
+    ]
+  },
+  "switchT12onSurfaceDestroyed": {
+    "class": "LX/T12;",
+    "file": "switchT12onSurfaceDestroyed.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "onSurfaceDestroyed",
+    "method_shorty": "VL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/render_state.rs",
+      "crates/whatsapp-api/src/model/call_orientation/engine_switch.rs"
+    ]
+  },
+  "switchT12onSurfaceSizeChanged": {
+    "class": "LX/T12;",
+    "file": "switchT12onSurfaceSizeChanged.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "onSurfaceSizeChanged",
+    "method_shorty": "VLII",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/render_state.rs",
+      "crates/whatsapp-api/src/model/call_orientation/engine_switch.rs"
+    ]
+  }
+}

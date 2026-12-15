@@ -1,6 +1,9 @@
 //! Android 2.26.43.72 T12.A01 render-state transitions.
 use super::egl_surface::enhancement::Setting;
 use serde::{Deserialize, Serialize};
+/// T12 engine routing and surface transfers.
+#[path = "engine_switch.rs"]
+pub mod engine_switch;
 
 /// SjQ.A07 initializes numeric fields to zero and nested settings to null.
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize)]
@@ -25,6 +28,8 @@ pub struct State {
 #[derive(Debug, Clone, Copy, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum Operation {
+    /// T12 engine selection and surface callbacks.
+    Route(engine_switch::Event),
     /// Scale and optional setScaleTypeForVR flag write.
     Scale(i32, Option<bool>),
     /// BrE and setCornerRadius.
@@ -39,6 +44,8 @@ pub enum Operation {
 #[derive(Debug, PartialEq, Eq, Serialize)]
 #[serde(rename_all = "snake_case")]
 pub enum Effect {
+    /// Ordered T12 engine calls.
+    Engine(Vec<engine_switch::Call>),
     /// TZk.ABh receives the complete replacement snapshot.
     Apply(State),
     /// T11.A0B receives a composite brightness setter.
@@ -50,6 +57,9 @@ pub enum Effect {
 /// T12 state for one allocation.
 #[derive(Debug, PartialEq, Eq, Serialize)]
 pub struct Trace {
+    /// Engine and surface after explicit routing events.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub route: Option<engine_switch::Route>,
     /// Final A03, initially read from 0x103e.
     pub scale_guard: bool,
     /// Final A01.
@@ -60,6 +70,9 @@ pub struct Trace {
 impl Trace {
     fn step(&mut self, op: Operation) -> Effect {
         match op {
+            Operation::Route(event) => {
+                return self.route.get_or_insert_default().step(event, self.state);
+            }
             Operation::Scale(value, guard) => {
                 // setScaleTypeForVR writes A03 first. The jump at 004e
                 // re-enters the update path for any nonzero scale.
@@ -88,6 +101,9 @@ impl Trace {
                 }
             },
         }
+        if let Some(route) = self.route {
+            return Effect::Engine(vec![engine_switch::Call::Apply(route.active, self.state)]);
+        }
         Effect::Apply(self.state)
     }
 }
@@ -95,6 +111,7 @@ impl Trace {
 /// Project one serialized sequence of T12 updates without native rendering.
 pub fn project(scale_guard: bool, preview: Option<bool>, operations: &[Operation]) -> Trace {
     let mut trace = Trace {
+        route: None,
         scale_guard,
         state: State::default(),
         effects: Vec::new(),

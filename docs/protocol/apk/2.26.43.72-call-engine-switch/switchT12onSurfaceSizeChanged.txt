@@ -1,0 +1,31 @@
+# APK-derived structural disassembly: LX/T12;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method onSurfaceSizeChanged(VLII) flags=0x1 registers=7
+  # full signature: LX/T12;->onSurfaceSizeChanged(Ljava/lang/Object;II)V
+  0000..0002 op=12 const/4 v0, #0x0
+  0002..0008 op=71 invoke-static {v4, v0}, LX/00l;->A09(Ljava/lang/Object;I)V
+  0008..000c op=54 iget-object v2, v3, LX/T12;->A0D:Ljava/util/concurrent/locks/ReentrantLock;
+  000c..0012 op=6e invoke-virtual {v2}, Ljava/util/concurrent/locks/ReentrantLock;->lock()V
+  0012..0016 op=54 iget-object v0, v3, LX/T12;->A02:LX/Sfr;
+  0016..001a op=54 iget-object v0, v0, LX/Sfr;->A02:Ljava/lang/Object;
+  001a..0020 op=71 invoke-static {v0, v4}, LX/00l;->areEqual(Ljava/lang/Object;Ljava/lang/Object;)Z
+  0020..0022 op=0a move-result v0
+  0022..0026 op=38 if-eqz v0, +0x12
+  0026..002a op=54 iget-object v0, v3, LX/T12;->A02:LX/Sfr;
+  002a..002e op=54 iget-object v1, v0, LX/Sfr;->A02:Ljava/lang/Object;
+  002e..0032 op=22 new-instance v0, LX/Sfr;
+  0032..0038 op=70 invoke-direct {v0, v1, v5, v6}, LX/Sfr;-><init>(Ljava/lang/Object;II)V
+  0038..003c op=5b iput-object v0, v3, LX/T12;->A02:LX/Sfr;
+  003c..0040 op=54 iget-object v0, v3, LX/T12;->A00:LX/TZk;
+  0040..0046 op=72 invoke-interface {v0, v4, v5, v6}, LX/TZk;->Ca9(Ljava/lang/Object;II)V
+  0046..004c op=6e invoke-virtual {v2}, Ljava/util/concurrent/locks/ReentrantLock;->unlock()V
+  004c..004e op=0e return-void
+  004e..0050 op=0d move-exception v0
+  0050..0056 op=6e invoke-virtual {v2}, Ljava/util/concurrent/locks/ReentrantLock;->unlock()V
+  0056..0058 op=27 throw v0
+  # exception table: 1 try range(s)
+  # catch <all> code_units 0009..0023 -> 0027
+.end method

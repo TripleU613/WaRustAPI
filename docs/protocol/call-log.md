@@ -3229,3 +3229,17 @@ T12.setScaleTypeForVR writes A03 before invoking setScaleType. When A03 is true 
 ```
 
 **Unknown** native pixel output and concurrent setter interleavings. This trace covers configuration only.
+
+### T12 engine switching
+
+**Confirmed** in Android 2.26.43.72 [retained methods](apk/2.26.43.72-call-engine-switch/). T12.connectSecondaryEngine switches only from the default T11 to a different engine. disconnectSecondaryEngine switches to T11 when its argument equals the active engine. A00 removes the old callback, transfers any window via CuL, ADm and Ca9, then applies SjQ even without a window. It clears A0A, publishes the engine and installs A0H. A01 sends subsequent state changes to that engine.
+
+CKg carries forward Sfr dimensions on window replacement. Only matching size and destroy callbacks change Sfr. Matching destruction restores the null, zero-sized Sfr.A03 before choosing CuL for true 0lm.A0d or CuK otherwise.
+
+**Inferred** engine ordinal 0 represents T11 and matching ordinals model equality. Supply route events in a T12 engine sequence. This example restores the primary with scale 2 and the current surface.
+
+```json
+[{"route":{"available":1}},{"route":{"size":[1,640,480]}},{"route":{"connect":4}},{"scale":[2,null]},{"route":{"disconnect":4}}]
+```
+
+**Unknown** native engine execution and concurrent callback timing.
