@@ -1,5 +1,7 @@
 **Animated WAS timing (2026-12-14, offline).** [Scalar keyframes](docs/protocol/sticker-packs.md#animated-time-remapping) support holds, linear segments, cubic easing and incoming control correction on backwards paths. Expressions and unsupported curves retain the host fallback.
 
+**T11 EGL initialization (offline).** [Lazy context creation](docs/protocol/call-log.md#t11-lazy-egl-context) models constructor failures and subsequent worker attempts. Actual driver results remain external.
+
 **T11 cleanup (offline).** [Worker shutdown](docs/protocol/call-log.md#t11-worker-cleanup) tracks accepted and rejected cleanup, texture disposal and EGL teardown. Native resource release remains unverified.
 
 **T11 settings (offline).** [Snapshot replay](docs/protocol/call-log.md#t11-renderer-settings) applies primary changes in APK order with distinct float comparisons. Physical rendering remains unverified.

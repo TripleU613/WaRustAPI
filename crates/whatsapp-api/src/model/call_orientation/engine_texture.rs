@@ -7,6 +7,9 @@ use std::collections::VecDeque;
 pub mod bind;
 #[path = "engine_cleanup.rs"]
 mod cleanup;
+/// Lazy EGL construction on T11.
+#[path = "engine_context.rs"]
+pub mod context;
 /// Native frame submissions on the same primary worker.
 #[path = "engine_native.rs"]
 pub mod native;
@@ -23,6 +26,8 @@ pub mod unbind;
 #[derive(Debug, Clone, Copy, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum Action {
+    /// Supply driver observations for the next MX4 construction.
+    Context(context::Driver),
     /// T11.Ca9 target, size, submission and draw observations.
     Resize(u32, [i32; 2], Submission, unbind::Draw),
     /// T11.CuK or CuL with the target surface.
@@ -95,6 +100,8 @@ enum Task {
 #[derive(Default)]
 pub(super) struct Worker {
     context: bool,
+    inputs: VecDeque<context::Driver>,
+    attempts: Vec<context::Attempt>,
     cleanup: Option<cleanup::Status>,
     settings: Option<super::State>,
     binding: bind::State,
@@ -107,6 +114,8 @@ pub(super) struct Worker {
 /// Observable effects. A null returned handle also covers void operations.
 #[derive(Debug, PartialEq, Eq, Serialize)]
 pub struct Outcome {
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    contexts: Vec<context::Attempt>,
     #[serde(skip_serializing_if = "Option::is_none")]
     cleanup: Option<cleanup::Status>,
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -135,7 +144,7 @@ impl Worker {
                 None | Some(Task::Acquire(_) | Task::Unbind(_, true) | Task::Cleanup)
             )
         {
-            self.context = true;
+            self.prepare_context();
         }
         match next {
             Some(Task::Cleanup) => self.cleanup(calls),
@@ -146,13 +155,13 @@ impl Worker {
                 self.bind(id, attempt, retry, first, calls)
             }
             Some(Task::Render(frame, turns)) if !closed => {
-                self.draw_texture(self.binding.guard(frame), turns, calls)
+                self.draw_texture(self.guard_frame(frame), turns, calls)
             }
             Some(Task::Clear) if !closed => self.native.started = false,
             Some(Task::Native(frame)) if !closed => {
-                return Some(self.native.draw(self.binding.guard(frame), calls));
+                return Some(self.native.draw(self.guard_frame(frame), calls));
             }
-            Some(Task::Reset(frame)) if !closed => self.binding.guard(frame).draw(calls),
+            Some(Task::Reset(frame)) if !closed => self.guard_frame(frame).draw(calls),
             // TC2.call case 32 invokes TCz directly, without TAx's second check.
             Some(Task::Acquire(id)) => {
                 self.cache.acquire(id, calls);
@@ -197,6 +206,11 @@ impl Worker {
         let mut returned = None;
         let mut native_code = None;
         match action {
+            Action::Context(driver) => {
+                if !released && !self.context {
+                    self.inputs.push_back(driver);
+                }
+            }
             Action::Bind(id, submission, attempt, retry) => {
                 if !released && !matches!(submission, Submission::Shutdown) {
                     self.binding.desired = Some(id);
@@ -263,6 +277,7 @@ impl Worker {
             }
         }
         Outcome {
+            contexts: std::mem::take(&mut self.attempts),
             cleanup: self.cleanup,
             texture_progress: self.render.progress,
             native_code,

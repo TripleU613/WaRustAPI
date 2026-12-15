@@ -100,29 +100,22 @@ impl Inputs {
                 diagnostic: None,
             };
         }
-        // MX4.<clinit> payload 0028, assigned to A04 (not the 11-word A05 array).
-        const CONFIG: [i32; 13] = [
-            0x3024, 8, 0x3023, 8, 0x3022, 8, 0x3021, 8, 0x3040, 4, 0x3033, 1, 0x3038,
-        ];
-        // MX4.<init> 0096..00ac requests ES 2 with no shared context.
-        const CONTEXT: [i32; 3] = [0x3098, 2, 0x3038];
-        for (call, ok, outcome) in [
-            (Call::GetDisplay(0), self.display, Outcome::Display),
-            (Call::Initialize, self.initialized, Outcome::Initialize),
-            (Call::ChooseConfig(CONFIG, 1), self.chosen, Outcome::Config),
-            (Call::CreateContext(CONTEXT), self.context, Outcome::Context),
-        ] {
-            calls.push(call);
-            if !ok {
-                // RQQ.handleMessage 016a..0186 invokes A05 and logs -5.
-                calls.push(Call::Cleanup);
-                return Trace {
-                    steps: Vec::new(),
-                    calls,
-                    outcome,
-                    diagnostic: Some(-5),
-                };
-            }
+        let outcome = construct(
+            self.display,
+            self.initialized,
+            self.chosen,
+            self.context,
+            &mut calls,
+        );
+        if outcome != Outcome::Stored {
+            // RQQ.handleMessage 016a..0186 invokes A05 and logs -5.
+            calls.push(Call::Cleanup);
+            return Trace {
+                steps: Vec::new(),
+                calls,
+                outcome,
+                diagnostic: Some(-5),
+            };
         }
         Trace {
             steps: super::egl_surface::project(&self.operations, gate, safe, flags),
@@ -131,6 +124,33 @@ impl Inputs {
             diagnostic: None,
         }
     }
+}
+
+pub(super) fn construct(
+    display: bool,
+    initialized: bool,
+    chosen: bool,
+    context: bool,
+    calls: &mut Vec<Call>,
+) -> Outcome {
+    // MX4.<clinit> payload 0028, assigned to A04 (not the 11-word A05 array).
+    const CONFIG: [i32; 13] = [
+        0x3024, 8, 0x3023, 8, 0x3022, 8, 0x3021, 8, 0x3040, 4, 0x3033, 1, 0x3038,
+    ];
+    // MX4.<init> 0096..00ac requests ES 2 with no shared context.
+    const CONTEXT: [i32; 3] = [0x3098, 2, 0x3038];
+    for (call, ok, outcome) in [
+        (Call::GetDisplay(0), display, Outcome::Display),
+        (Call::Initialize, initialized, Outcome::Initialize),
+        (Call::ChooseConfig(CONFIG, 1), chosen, Outcome::Config),
+        (Call::CreateContext(CONTEXT), context, Outcome::Context),
+    ] {
+        calls.push(call);
+        if !ok {
+            return outcome;
+        }
+    }
+    Outcome::Stored
 }
 
 #[cfg(test)]

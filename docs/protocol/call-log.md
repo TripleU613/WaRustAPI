@@ -3498,3 +3498,26 @@ argument controls callback shutdown independently of renderer initialization.
 
 **Unknown** actual driver failures, native resource lifetimes, concurrent
 worker execution at the instant of release and physical display output.
+
+### T11 lazy EGL context
+
+**Confirmed** in [Android 2.26.43.72](apk/2.26.43.72-call-engine-context/).
+TAx.run case 20 and TAr.run invoke T11.A04 after the shutdown check.
+A04 constructs MX4(null, MX4.A04) only while its context field is null.
+The constructor checks display, initialization, configuration selection
+and context creation in order. If construction throws, A04 records
+`video-port-create-egl-context-failed` and returns without storing MX4.
+The next eligible task therefore reaches construction again. T11.A06
+skips window creation, binding and dimension queries on null MX4 but
+still reaches renderer initialization. T11.A09 rejects missing MX4.
+
+**Inferred** offline apk-call-orientation engine input
+`{"texture":{"context":{"display":true,"initialized":true,"chosen":false,"context":true}}}`
+queues observations for the next constructor. Supply multiple entries to
+model successive failures. On drain or synchronous execution, contexts
+lists explicit attempts in order, each with calls, outcome and diagnostic.
+Unspecified attempts retain the previous success assumption. A supplied
+frame surface cannot override a missing context or failed surface acquisition.
+
+**Unknown** device-specific configuration support, error codes, and
+resource state after a partially completed native constructor.

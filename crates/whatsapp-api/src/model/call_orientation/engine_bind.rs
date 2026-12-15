@@ -66,7 +66,7 @@ impl Worker {
         self.render.progress = Some((0, false));
         // A06 01e8..025a queries EGL_WIDTH and EGL_HEIGHT, ignoring zero sizes.
         let [w, h] = a.size;
-        let changed = w > 0 && h > 0 && a.size != self.binding.size;
+        let changed = self.context && w > 0 && h > 0 && a.size != self.binding.size;
         if changed {
             self.binding.size = a.size;
             calls.push(Request::SetWindow(0, 0, w, h));
@@ -97,14 +97,17 @@ impl Worker {
         {
             return false;
         }
-        calls.push(Request::Create);
-        if matches!(a.driver, Driver::CreateFailed) {
-            return false;
-        }
-        self.binding.surface = true;
-        calls.push(Request::Bind);
-        if matches!(a.driver, Driver::BindFailed) {
-            return false;
+        // A06 00aa and 00d6 skip MX4 calls on null but still reach Tbe.init.
+        if self.context {
+            calls.push(Request::Create);
+            if matches!(a.driver, Driver::CreateFailed) {
+                return false;
+            }
+            self.binding.surface = true;
+            calls.push(Request::Bind);
+            if matches!(a.driver, Driver::BindFailed) {
+                return false;
+            }
         }
         if let Some((_, pending)) = &mut self.render.progress
             && std::mem::take(pending)
