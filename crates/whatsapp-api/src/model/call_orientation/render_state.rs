@@ -1,0 +1,159 @@
+//! Android 2.26.43.72 T12.A01 render-state transitions.
+use super::egl_surface::enhancement::Setting;
+use serde::{Deserialize, Serialize};
+
+/// SjQ.A07 initializes numeric fields to zero and nested settings to null.
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize)]
+pub struct State {
+    /// SjQ.A01.
+    pub scale: i32,
+    /// SjQ.A02.
+    pub lanczos: i32,
+    /// SjQ.A00 as raw binary32.
+    pub radius_bits: u32,
+    /// SjQ.A06.
+    pub black: bool,
+    /// SjQ.A05, SWg constructor arguments.
+    pub video: Option<([u32; 4], bool)>,
+    /// SjQ.A03, SWf constructor arguments.
+    pub thresholds: Option<(u32, u32, i32, bool, i32)>,
+    /// SjQ.A04, SXY constructor arguments.
+    pub edges: Option<([i32; 6], bool, bool)>,
+}
+
+/// Ordered public T12 setters.
+#[derive(Debug, Clone, Copy, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum Operation {
+    /// Scale and optional setScaleTypeForVR flag write.
+    Scale(i32, Option<bool>),
+    /// BrE and setCornerRadius.
+    RadiusBits(u32),
+    /// shouldDrawBlackColorPreRender.
+    Black(bool),
+    /// Enhancement setter and observed T11.A0I for direct composite setters.
+    Enhance(Setting, bool),
+}
+
+/// Effects in setter order. The suppressed paths still occupy a step.
+#[derive(Debug, PartialEq, Eq, Serialize)]
+#[serde(rename_all = "snake_case")]
+pub enum Effect {
+    /// TZk.ABh receives the complete replacement snapshot.
+    Apply(State),
+    /// T11.A0B receives a composite brightness setter.
+    Direct(Setting),
+    /// No engine call.
+    Skipped,
+}
+
+/// T12 state for one allocation.
+#[derive(Debug, PartialEq, Eq, Serialize)]
+pub struct Trace {
+    /// Final A03, initially read from 0x103e.
+    pub scale_guard: bool,
+    /// Final A01.
+    pub state: State,
+    /// Includes an initial preview setter when supplied by the factory.
+    pub effects: Vec<Effect>,
+}
+impl Trace {
+    fn step(&mut self, op: Operation) -> Effect {
+        match op {
+            Operation::Scale(value, guard) => {
+                // setScaleTypeForVR writes A03 first. The jump at 004e
+                // re-enters the update path for any nonzero scale.
+                if let Some(value) = guard {
+                    self.scale_guard = value;
+                }
+                if self.scale_guard && value == 0 {
+                    return Effect::Skipped;
+                }
+                self.state.scale = value;
+            }
+            Operation::RadiusBits(bits) => self.state.radius_bits = bits,
+            Operation::Black(value) => self.state.black = value,
+            Operation::Enhance(setting, ready) => match setting {
+                Setting::Lanczos(value) => self.state.lanczos = value,
+                Setting::Video(bits, on) => self.state.video = Some((bits, on)),
+                Setting::Thresholds(a, b, c, d, e) => self.state.thresholds = Some((a, b, c, d, e)),
+                Setting::Edges(args, a, b) => self.state.edges = Some((args, a, b)),
+                // These three methods check T11.A0I and bypass T12.A01.
+                Setting::Interval(_) | Setting::PixelStep(_) | Setting::Overexposure(_) => {
+                    return if ready {
+                        Effect::Direct(setting)
+                    } else {
+                        Effect::Skipped
+                    };
+                }
+            },
+        }
+        Effect::Apply(self.state)
+    }
+}
+
+/// Project one serialized sequence of T12 updates without native rendering.
+pub fn project(scale_guard: bool, preview: Option<bool>, operations: &[Operation]) -> Trace {
+    let mut trace = Trace {
+        scale_guard,
+        state: State::default(),
+        effects: Vec::new(),
+    };
+    for op in preview
+        .map(Operation::Black)
+        .into_iter()
+        .chain(operations.iter().copied())
+    {
+        let effect = trace.step(op);
+        trace.effects.push(effect);
+    }
+    trace
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn guard_only_suppresses_zero_and_vr_writes_persist() {
+        let trace = project(
+            true,
+            None,
+            &[
+                Operation::Scale(-1, None),
+                Operation::Scale(0, None),
+                Operation::Scale(0, Some(false)),
+                Operation::Scale(2, Some(true)),
+            ],
+        );
+        assert_eq!(trace.effects[1], Effect::Skipped);
+        assert!(matches!(
+            trace.effects[0],
+            Effect::Apply(State { scale: -1, .. })
+        ));
+        assert!(matches!(
+            trace.effects[2],
+            Effect::Apply(State { scale: 0, .. })
+        ));
+        assert_eq!(trace.state.scale, 2);
+        assert!(trace.scale_guard);
+    }
+    #[test]
+    fn snapshots_preserve_float_bits_and_direct_calls_leave_state_unchanged() {
+        let direct = Setting::PixelStep(7);
+        let trace = project(
+            false,
+            Some(true),
+            &[
+                Operation::RadiusBits(0x80000000),
+                Operation::Enhance(Setting::Video([1, 2, 3, 4], true), false),
+                Operation::Enhance(direct, false),
+                Operation::Enhance(direct, true),
+            ],
+        );
+        assert!(trace.state.black);
+        assert_eq!(trace.state.radius_bits, 0x80000000);
+        assert_eq!(trace.effects[2], Effect::Apply(trace.state));
+        assert_eq!(trace.effects[3], Effect::Skipped);
+        assert_eq!(trace.effects[4], Effect::Direct(direct));
+    }
+}

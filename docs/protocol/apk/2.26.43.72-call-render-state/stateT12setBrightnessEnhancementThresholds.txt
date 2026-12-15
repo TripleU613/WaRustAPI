@@ -1,0 +1,18 @@
+# APK-derived structural disassembly: LX/T12;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method setBrightnessEnhancementThresholds(VFFIZI) flags=0x1 registers=12
+  # full signature: LX/T12;->setBrightnessEnhancementThresholds(FFIZI)V
+  0000..0004 op=22 new-instance v0, LX/TE7;
+  0004..0006 op=01 move v1, v7
+  0006..0008 op=01 move v2, v8
+  0008..000a op=01 move v3, v9
+  000a..000c op=01 move v4, v10
+  000c..000e op=01 move v5, v11
+  000e..0014 op=76 invoke-direct/range {v0..v5}, LX/TE7;-><init>(FFIZI)V
+  0014..001a op=70 invoke-direct {v6, v0}, LX/T12;->A01(Lkotlin/jvm/functions/Function1;)V
+  001a..001c op=0e return-void
+  # exception table: 0 try range(s)
+.end method

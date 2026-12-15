@@ -1,0 +1,38 @@
+# APK-derived structural disassembly: LX/SjQ;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method toString(L) flags=0x1 registers=9
+  # full signature: LX/SjQ;->toString()Ljava/lang/String;
+  0000..0004 op=52 iget v1, v8, LX/SjQ;->A01:I
+  0004..0008 op=52 iget v7, v8, LX/SjQ;->A02:I
+  0008..000c op=52 iget v6, v8, LX/SjQ;->A00:F
+  000c..0010 op=55 iget-boolean v5, v8, LX/SjQ;->A06:Z
+  0010..0014 op=54 iget-object v4, v8, LX/SjQ;->A05:LX/SWg;
+  0014..0018 op=54 iget-object v3, v8, LX/SjQ;->A03:LX/SWf;
+  0018..001c op=54 iget-object v2, v8, LX/SjQ;->A04:LX/SXY;
+  001c..0020 op=1a const-string v0, "RenderState(scaleType="
+  0020..0026 op=71 invoke-static {v1, v0}, LX/1Xl;->A14(ILjava/lang/String;)Ljava/lang/StringBuilder;
+  0026..0028 op=0c move-result-object v1
+  0028..002c op=1a const-string v0, ", useLanczosFilter="
+  002c..0032 op=6e invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  0032..0038 op=6e invoke-virtual {v1, v7}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+  0038..003c op=1a const-string v0, ", cornerRadiusPx="
+  003c..0042 op=6e invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  0042..0048 op=6e invoke-virtual {v1, v6}, Ljava/lang/StringBuilder;->append(F)Ljava/lang/StringBuilder;
+  0048..004c op=1a const-string v0, ", shouldDrawBlackColorPreRender="
+  004c..0052 op=6e invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  0052..0058 op=6e invoke-virtual {v1, v5}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
+  0058..005c op=1a const-string v0, ", videoEnhancement="
+  005c..0062 op=6e invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  0062..0068 op=6e invoke-virtual {v1, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+  0068..006c op=1a const-string v0, ", brightnessThresholds="
+  006c..0072 op=6e invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  0072..0078 op=6e invoke-virtual {v1, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+  0078..007c op=1a const-string v0, ", edgeSharpeningConfig="
+  007c..0082 op=71 invoke-static {v2, v0, v1}, LX/1Xm;->A06(Ljava/lang/Object;Ljava/lang/String;Ljava/lang/StringBuilder;)Ljava/lang/String;
+  0082..0084 op=0c move-result-object v0
+  0084..0086 op=11 return-object v0
+  # exception table: 0 try range(s)
+.end method

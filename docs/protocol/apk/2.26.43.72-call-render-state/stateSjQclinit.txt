@@ -1,0 +1,20 @@
+# APK-derived structural disassembly: LX/SjQ;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method <clinit>(V) flags=0x10009 registers=8
+  # full signature: LX/SjQ;-><clinit>()V
+  0000..0002 op=12 const/4 v1, #0x0
+  0002..0004 op=12 const/4 v5, #0x0
+  0004..0006 op=12 const/4 v4, #0x0
+  0006..000a op=22 new-instance v0, LX/SjQ;
+  000a..000c op=07 move-object v2, v1
+  000c..000e op=07 move-object v3, v1
+  000e..0010 op=01 move v6, v5
+  0010..0012 op=01 move v7, v5
+  0012..0018 op=76 invoke-direct/range {v0..v7}, LX/SjQ;-><init>(LX/SWf;LX/SXY;LX/SWg;FIIZ)V
+  0018..001c op=69 sput-object v0, LX/SjQ;->A07:LX/SjQ;
+  001c..001e op=0e return-void
+  # exception table: 0 try range(s)
+.end method

@@ -1,0 +1,23 @@
+# APK-derived structural disassembly: LX/T12;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method setCompositeBrightnessInterval(VI) flags=0x1 registers=4
+  # full signature: LX/T12;->setCompositeBrightnessInterval(I)V
+  0000..0004 op=54 iget-object v0, v2, LX/T12;->A05:LX/05a;
+  0004..000a op=71 invoke-static {v0}, LX/05a;->A03(LX/05a;)Ljava/lang/Object;
+  000a..000c op=0c move-result-object v1
+  000c..0010 op=1f check-cast v1, LX/T11;
+  0010..0014 op=54 iget-object v0, v1, LX/T11;->A0I:Ljava/util/concurrent/atomic/AtomicBoolean;
+  0014..001a op=6e invoke-virtual {v0}, Ljava/util/concurrent/atomic/AtomicBoolean;->get()Z
+  001a..001c op=0a move-result v0
+  001c..0020 op=38 if-eqz v0, +0xd
+  0020..0024 op=54 iget-object v0, v1, LX/T11;->A0B:LX/05a;
+  0024..002a op=71 invoke-static {v0}, LX/05a;->A03(LX/05a;)Ljava/lang/Object;
+  002a..002c op=0c move-result-object v0
+  002c..0030 op=1f check-cast v0, LX/Tbe;
+  0030..0036 op=72 invoke-interface {v0, v3}, LX/Tbe;->setCompositeBrightnessInterval(I)V
+  0036..0038 op=0e return-void
+  # exception table: 0 try range(s)
+.end method

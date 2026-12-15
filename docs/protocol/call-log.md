@@ -3215,3 +3215,17 @@ For removal use null instead of 7 and provide restore with the current window id
 The check covers setup, frame submission through renderNativeFrame, clearRendererStarted, enhancement settings, holder creation, surface queries, matching nondelegated destruction and manager changes requiring a render call. Stale destruction, unchanged managers, direct getters, refused posts and inline calls do not wait. Shutdown retains its explicit cancellation and drain rules.
 
 **Unknown** thread races between a method's entry and the exchange, and runtime interruption behavior.
+
+### T12 render state
+
+**Confirmed** in Android 2.26.43.72 [retained methods](apk/2.26.43.72-call-render-state/). T12.<init> starts with SjQ.A07. SjQ.<clinit> supplies zeros and null configurations. SjQ.toString identifies the seven fields. T12.A01 holds A0D while replacing A01 and passing the new snapshot to TZk.ABh. TE2, TDB case 0 and TDA case 0 replace radius, preview black and Lanczos. TE6, TE7 and TEB build video, brightness and edge configurations while preserving unrelated fields.
+
+T12.setScaleTypeForVR writes A03 before invoking setScaleType. When A03 is true the jump at 004e still updates every nonzero value. Only zero is suppressed. Scale and Lanczos return 0. Composite interval, overexposure threshold and pixel step check T11.A0I and forward directly to Tbe without replacing SjQ.
+
+**Inferred** supply serialized operations by action index. For example, add the following engine map to a T12 factory. The first scale applies and the second is suppressed. Each apply effect records a separate snapshot. The boolean after a setting supplies T11 readiness for the three direct controls. Float inputs use binary32 bits.
+
+```json
+{"engine":{"0":[{"scale":[2,true]},{"scale":[0,null]},{"radius_bits":1082130432},{"enhance":[{"interval":4},true]}]}}
+```
+
+**Unknown** native pixel output and concurrent setter interleavings. This trace covers configuration only.

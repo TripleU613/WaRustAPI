@@ -7,6 +7,9 @@ use std::collections::BTreeSet;
 #[derive(Debug, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct Factory {
+    /// T12 setter sequences keyed by render action index.
+    #[serde(default)]
+    pub engine: std::collections::BTreeMap<usize, Vec<super::render_state::Operation>>,
     /// Optional RQQ message 4 observations keyed by render action index.
     #[serde(default)]
     pub egl: std::collections::BTreeMap<usize, super::egl::Inputs>,
@@ -27,6 +30,9 @@ pub struct Factory {
 /// A single allocation indexed by its zero-based render action.
 #[derive(Debug, Serialize, PartialEq, Eq)]
 pub struct Allocation {
+    /// T12 engine updates for supplied operations only.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub engine: Option<super::render_state::Trace>,
     /// Offline trace for a supplied T13 initialization.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub egl: Option<super::egl::Trace>,
@@ -93,6 +99,20 @@ impl Factory {
             }
         };
         Some(Allocation {
+            engine: if self.t12 {
+                self.engine.get(&index).map(|ops| {
+                    super::render_state::project(
+                        self.flag_103e,
+                        match effect {
+                            Effect::NewPreview(_, black) => *black,
+                            _ => None,
+                        },
+                        ops,
+                    )
+                })
+            } else {
+                None
+            },
             egl: if self.t12 {
                 None
             } else {
@@ -127,6 +147,7 @@ mod tests {
     fn screen_reuse_skips_factory_and_replacement_recomputes_locality() {
         let history = History {
             factory: Some(Factory {
+                engine: Default::default(),
                 egl: Default::default(),
                 t12: false,
                 peer_flag: true,

@@ -1,5 +1,7 @@
 **Animated WAS timing (2026-12-14, offline).** [Scalar keyframes](docs/protocol/sticker-packs.md#animated-time-remapping) support holds, linear segments, cubic easing and incoming control correction on backwards paths. Expressions and unsupported curves retain the host fallback.
 
+**T12 video engine (offline).** [Render state](docs/protocol/call-log.md#t12-render-state) now tracks scale, VR, preview color, corner radius, sharpening, brightness and video controls.
+
 **Handler exchange (offline).** [Synchronous renderer calls](docs/protocol/call-log.md#handler-exchange) respect pending work before a successful cross-thread return.
 
 **Render order (offline).** [Frame and release ordering](docs/protocol/call-log.md#render-handler-order) prevents later holder releases from overtaking frames and window work.
