@@ -1,0 +1,15 @@
+# APK-derived structural disassembly: LX/T13;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method resetBlackScreen(I) flags=0x1 registers=3
+  # full signature: LX/T13;->resetBlackScreen()I
+  0000..0004 op=13 const/16 v1, #0x1d
+  0004..0008 op=22 new-instance v0, LX/TC2;
+  0008..000e op=70 invoke-direct {v0, v2, v1}, LX/TC2;-><init>(Ljava/lang/Object;I)V
+  000e..0014 op=71 invoke-static {v2, v0}, LX/T13;->A02(LX/T13;Ljava/util/concurrent/Callable;)I
+  0014..0016 op=0a move-result v0
+  0016..0018 op=0f return v0
+  # exception table: 0 try range(s)
+.end method

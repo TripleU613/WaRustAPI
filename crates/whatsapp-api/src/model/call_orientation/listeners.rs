@@ -31,7 +31,7 @@ pub enum Event {
 pub(super) struct Registry {
     pub(super) pending: std::collections::VecDeque<Pending>,
     members: BTreeSet<u32>,
-    delegate: bool,
+    pub(super) delegate: bool,
     reference: bool,
     window: Option<u32>,
     connected: Option<bool>,

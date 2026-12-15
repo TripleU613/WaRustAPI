@@ -3125,3 +3125,17 @@ Dispatch inputs supply fallback readiness, background acceptance and callback po
 **Inferred** trace input `{"window_message":{"scale":[2,null,true,true]}}` requests scale 2 without changing VR. A boolean instead of null writes VR even on early return. Setup seeds VR only when unknown. The final inputs supply fallback initialization and handler acceptance. Use `"background_posted":false` in setup or `{"listener":{"size_post":[1,320,240,false]}}` to reject a replacement.
 
 **Unknown** native scaling algorithms and visible device output.
+
+### Surface queries
+
+**Confirmed** in Android 2.26.43.72 [retained methods](apk/2.26.43.72-call-surface-queries/). T13.hasValidSurface runs TC2.call case 26 through A03 with a false fallback. A07 requires MX4, a surface and A0E. T13.readyToNotify can also succeed through delegate A04 after a false result, including refused posting. Both methods first return false for A0J and A0O together. T13.usesRenderEngine returns false unconditionally.
+
+T13.resetBlackScreen uses A02, which returns -8 for guarded release and uses -100 for rejected posting. TC2.call case 29 requires A07 or returns -6. RNG.A1E clears with opaque A0Q and T13.A01 returns 0 on swap success or -3 on failure.
+
+**Inferred** offline calls sample state at the explicit trace step. Supply prior handler turns in execution order. Setup and cleanup override fallback initialization. For example, after setup use the following EGL operations.
+
+```json
+[{"surface_query":{"ready":[false,{"inline":true,"posted":false,"port_released":false}]}},{"surface_query":{"reset_black":[false,false,{"inline":true,"posted":false,"port_released":false}]}}]
+```
+
+**Unknown** scheduling races during exchange and actual display output.

@@ -1,6 +1,9 @@
 //! Android 2.26.43.72 MX4 and T13 surface transitions after RQQ message 4.
 use serde::{Deserialize, Serialize};
 
+/// Synchronous surface checks and black-screen reset.
+#[path = "surface_queries.rs"]
+pub mod surface_queries;
 /// Render handler messages and dimension callbacks.
 #[path = "window_messages.rs"]
 pub mod window_messages;
@@ -24,6 +27,8 @@ pub enum Window {
 #[derive(Debug, Clone, Copy, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum Operation {
+    /// T13 synchronous surface operation.
+    SurfaceQuery(surface_queries::Query),
     /// Window handler event.
     WindowMessage(window_messages::Event),
     /// T13.CKg with computed setup result.
@@ -179,6 +184,10 @@ pub enum Request {
 #[derive(Debug, PartialEq, Eq, Serialize)]
 #[serde(rename_all = "snake_case")]
 pub enum ResultCode {
+    /// Boolean return of a T13 query.
+    Answer(bool),
+    /// T13.resetBlackScreen return code.
+    ResetBlack(i32),
     /// T13.setScaleType return value.
     Scale(i32),
     /// RQQ logged -6.
@@ -309,6 +318,7 @@ impl Handles {
     fn apply(&mut self, op: Operation, calls: &mut Vec<Request>) -> ResultCode {
         use ResultCode as R;
         match op {
+            Operation::SurfaceQuery(query) => return self.surface_query(query, calls),
             Operation::WindowMessage(event) => return self.window_message(event, calls),
             Operation::Setup(input) => return self.setup(input, calls),
             Operation::Listener(event) => self.counters.listener(event, self.port_released, calls),

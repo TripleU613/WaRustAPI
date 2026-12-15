@@ -1,5 +1,7 @@
 **Animated WAS timing (2026-12-14, offline).** [Scalar keyframes](docs/protocol/sticker-packs.md#animated-time-remapping) support holds, linear segments, cubic easing and incoming control correction on backwards paths. Expressions and unsupported curves retain the host fallback.
 
+**Surface queries (offline).** [Validity, delegate readiness and black reset](docs/protocol/call-log.md#surface-queries) now use EGL state and handler outcomes.
+
 **Render scale (offline).** [Scale type](docs/protocol/call-log.md#scale-type) now tracks VR state, dispatch readiness and rejected window posts.
 
 **Corner radius (offline).** [Handler ordering](docs/protocol/call-log.md#corner-radius) preserves the latest accepted radius and models failed replacement.

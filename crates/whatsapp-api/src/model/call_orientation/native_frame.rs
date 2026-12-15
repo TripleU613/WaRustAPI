@@ -38,7 +38,7 @@ pub(super) struct Counters {
 }
 
 impl Dispatch {
-    fn accepted(self, gate: bool, calls: &mut Vec<Request>) -> Result<(), i32> {
+    pub(super) fn accepted(self, gate: bool, calls: &mut Vec<Request>) -> Result<(), i32> {
         // T13.A02 checks A0J and A0O before A03 examines the looper.
         if gate && self.port_released {
             return Err(-8);
