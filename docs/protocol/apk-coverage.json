@@ -92,8 +92,8 @@
     },
     {
       "apk_sha256": "887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e",
-      "bundles": 588,
-      "topics": 3995,
+      "bundles": 589,
+      "topics": 4001,
       "version": "2.26.43.72"
     }
   ],
@@ -158,7 +158,7 @@
       "crates/whatsapp-api/src/model/call_orientation.rs": 10,
       "crates/whatsapp-api/src/model/call_orientation/aspect.rs": 5,
       "crates/whatsapp-api/src/model/call_orientation/back.rs": 5,
-      "crates/whatsapp-api/src/model/call_orientation/camera_preview.rs": 33,
+      "crates/whatsapp-api/src/model/call_orientation/camera_preview.rs": 39,
       "crates/whatsapp-api/src/model/call_orientation/egl.rs": 51,
       "crates/whatsapp-api/src/model/call_orientation/egl_surface.rs": 254,
       "crates/whatsapp-api/src/model/call_orientation/engine_bind.rs": 52,
@@ -190,6 +190,7 @@
       "crates/whatsapp-api/src/model/call_orientation/pip.rs": 12,
       "crates/whatsapp-api/src/model/call_orientation/port_release.rs": 25,
       "crates/whatsapp-api/src/model/call_orientation/ports.rs": 5,
+      "crates/whatsapp-api/src/model/call_orientation/preview_bitmap.rs": 6,
       "crates/whatsapp-api/src/model/call_orientation/publish.rs": 13,
       "crates/whatsapp-api/src/model/call_orientation/render.rs": 49,
       "crates/whatsapp-api/src/model/call_orientation/render_state.rs": 187,
@@ -481,7 +482,7 @@
     },
     "missing": [],
     "scope": "crates/whatsapp-api/src/**/*.rs excluding generated proto code",
-    "total": 474,
+    "total": 475,
     "uncited": [
       "crates/whatsapp-api/src/binary/mod.rs",
       "crates/whatsapp-api/src/capabilities.rs",
@@ -796,6 +797,6 @@
         "topic": "writer"
       }
     ],
-    "total": 5213
+    "total": 5219
   }
 }

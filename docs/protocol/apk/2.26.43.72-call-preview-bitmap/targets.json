@@ -1,0 +1,86 @@
+{
+  "previewBitmap3q1A0HLII": {
+    "class": "LX/3q1;",
+    "file": "previewBitmap3q1A0HLII.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A0H",
+    "method_shorty": "LII",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/camera_preview.rs",
+      "crates/whatsapp-api/src/model/call_orientation/preview_bitmap.rs"
+    ]
+  },
+  "previewBitmapRjhB0dVL": {
+    "class": "LX/Rjh;",
+    "file": "previewBitmapRjhB0dVL.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "B0d",
+    "method_shorty": "VL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/camera_preview.rs",
+      "crates/whatsapp-api/src/model/call_orientation/preview_bitmap.rs"
+    ]
+  },
+  "previewBitmapSqvinitVLL": {
+    "class": "LX/Sqv;",
+    "file": "previewBitmapSqvinitVLL.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "<init>",
+    "method_shorty": "VLL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/camera_preview.rs",
+      "crates/whatsapp-api/src/model/call_orientation/preview_bitmap.rs"
+    ]
+  },
+  "previewBitmapSqvonPixelCopyFinishedVI": {
+    "class": "LX/Sqv;",
+    "file": "previewBitmapSqvonPixelCopyFinishedVI.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "onPixelCopyFinished",
+    "method_shorty": "VI",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/camera_preview.rs",
+      "crates/whatsapp-api/src/model/call_orientation/preview_bitmap.rs"
+    ]
+  },
+  "previewBitmapSuLA00VLL": {
+    "class": "LX/SuL;",
+    "file": "previewBitmapSuLA00VLL.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "A00",
+    "method_shorty": "VLL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/camera_preview.rs",
+      "crates/whatsapp-api/src/model/call_orientation/preview_bitmap.rs"
+    ]
+  },
+  "previewBitmapSuLBnRVL": {
+    "class": "LX/SuL;",
+    "file": "previewBitmapSuLBnRVL.txt",
+    "include_exception_tables": true,
+    "include_method_signatures": true,
+    "include_register_flow": true,
+    "method_filter": "BnR",
+    "method_shorty": "VL",
+    "methods": 1,
+    "rust_files": [
+      "crates/whatsapp-api/src/model/call_orientation/camera_preview.rs",
+      "crates/whatsapp-api/src/model/call_orientation/preview_bitmap.rs"
+    ]
+  }
+}

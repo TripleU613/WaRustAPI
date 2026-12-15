@@ -3640,3 +3640,25 @@ The second argument represents a ready window, or null for a missing
 texture or invalid holder. Subsequent events represent callbacks already
 dispatched by Android. Supply frame width and height after subtraction.
 **Unknown** actual callback timing, native validity and reentrant listeners.
+
+### Preview bitmap delivery
+
+**Confirmed** in [Android 2.26.43.72](apk/2.26.43.72-call-preview-bitmap/).
+Rjh.B0d reads TextureView dimensions at request time and calls getBitmap.
+A null result goes to SuL.BnR. Otherwise it passes the bitmap to SuL.A00.
+Without a TextureView, B0d resolves MSu.A00 first. Missing output goes
+to BnR. SDK_INT below 24 reaches the unsupported throw. 3q1.A0H creates
+an ARGB_8888 bitmap using cached dimensions. Sqv retains it across
+PixelCopy.request. Sqv.onPixelCopyFinished erases it to 0xff444444
+for every nonzero status, then calls SuL.A00 on either branch.
+
+**Inferred** offline inputs for an engine with a ready Surface
+`{"preview":[7,{"bitmap":{"sdk":24,"view_size":[0,0],"acquired":true}}]}`
+and `{"preview":[7,{"copied":[0,3]}]}`. Acquired represents a non-null
+TextureView result or a successful submission. Invalid allocation sizes
+are modeled as failure. Unsupported records the throw boundary. Each
+submitted copy gets a zero-based ordinal per engine. Unknown or duplicate
+completions are ignored. Delivery denotes entry to A00 only.
+
+**Unknown** platform scheduling, actual pixels, exception handler coverage
+and downstream processing after the callback.

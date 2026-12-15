@@ -1,0 +1,42 @@
+{
+  "inventory.json": {
+    "bytes": 2741,
+    "sha256": "362fcbfe5a062331bf8c4ee4c0eb6b616ee57b7a34d020c1a8b631aa9740a13a"
+  },
+  "manifest.json": {
+    "bytes": 1000,
+    "sha256": "af9eafff8b7060c2d4513d4adb98ec0d35c98c8b86dcf2b4ab47a31ae8fd25ef"
+  },
+  "previewBitmap3q1A0HLII.txt": {
+    "bytes": 778,
+    "sha256": "cbb876e248c1e4c3ab8c3dbe47aed1a843969738165e7dcf68eb1d46ef94e781"
+  },
+  "previewBitmapRjhB0dVL.txt": {
+    "bytes": 4243,
+    "sha256": "4d820c9a3e380efdf7af5a350ae6cc41e6313cf1ce65d35715e61e6e92060485"
+  },
+  "previewBitmapSqvinitVLL.txt": {
+    "bytes": 695,
+    "sha256": "3ee6f583d64ae3e4b55241baedc2e73f87c88f0671da637cd9251049712c845b"
+  },
+  "previewBitmapSqvonPixelCopyFinishedVI.txt": {
+    "bytes": 911,
+    "sha256": "742c1a573d787314a0bbac5b1f614c64090b43e299fc5567c57ee60dfcabb3c7"
+  },
+  "previewBitmapSuLA00VLL.txt": {
+    "bytes": 2144,
+    "sha256": "e2e6ab152cc0de005bd1760a8561ec3f1ed153b3de280a18a8827e598ee68285"
+  },
+  "previewBitmapSuLBnRVL.txt": {
+    "bytes": 1572,
+    "sha256": "f1140ec6fee1fcc3c6a85c5ec13969f5fe41d6fbcd1274fd659be4243b005053"
+  },
+  "targets.json": {
+    "bytes": 2807,
+    "sha256": "76c2d85ef5c53f3c19643549f00ac5dad2607c520fe5299100db606ac4377a13"
+  },
+  "tokens.json": {
+    "bytes": 23020,
+    "sha256": "eb23b56ce46354e68e6c09f38d69e568e8c3a7c012bc02450e15454531cb002a"
+  }
+}

@@ -1,10 +1,17 @@
 //! Android 2.26.43.72 Rjh view and wrapper lifecycle. See call-log.md.
 use serde::{Deserialize, Serialize};
+/// Preview bitmap observations.
+#[path = "preview_bitmap.rs"]
+pub mod bitmap;
 
 /// Each action selects Rjh for subsequent camera delegate calls.
 #[derive(Debug, Clone, Copy, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum Action {
+    /// Request a preview bitmap with observed platform inputs.
+    Bitmap(bitmap::Request),
+    /// Deliver a PixelCopy result by zero-based request ordinal.
+    Copied(usize, i32),
     /// Select without registering a listener.
     Select,
     /// AA1 with a stable listener ordinal.
@@ -48,6 +55,7 @@ pub enum Source {
 #[derive(Debug, PartialEq, Eq, Serialize)]
 #[serde(rename_all = "snake_case")]
 enum Call {
+    Bitmap(bitmap::Event),
     View(u32, Option<View>),
     Bind(View),
     Unbind(View),
@@ -61,6 +69,8 @@ enum Call {
 
 #[derive(Debug, Default, PartialEq, Eq, Serialize)]
 pub(super) struct State {
+    #[serde(skip)]
+    copies: Vec<Option<[i32; 2]>>,
     #[serde(skip_serializing_if = "Option::is_none")]
     view: Option<View>,
     listeners: Vec<u32>,
@@ -73,6 +83,8 @@ pub(super) struct State {
 impl State {
     pub(super) fn apply(&mut self, action: Action) {
         match action {
+            Action::Bitmap(request) => self.bitmap(request),
+            Action::Copied(index, status) => self.copied(index, status),
             Action::Add(id) if !self.listeners.contains(&id) => {
                 // SfL.A02 appends once. AA1 gates only the replay of CA8.
                 self.listeners.push(id);

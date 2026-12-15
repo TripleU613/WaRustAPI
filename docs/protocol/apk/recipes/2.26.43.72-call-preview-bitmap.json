@@ -1,0 +1,62 @@
+{
+  "apk_sha256": "887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e",
+  "include_exception_tables": true,
+  "include_register_flow": true,
+  "include_method_signatures": true,
+  "targets": {
+    "previewBitmapRjhB0dVL": {
+      "class": "LX/Rjh;",
+      "method": "B0d",
+      "method_shorty": "VL",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_orientation/camera_preview.rs",
+        "crates/whatsapp-api/src/model/call_orientation/preview_bitmap.rs"
+      ]
+    },
+    "previewBitmapSqvinitVLL": {
+      "class": "LX/Sqv;",
+      "method": "<init>",
+      "method_shorty": "VLL",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_orientation/camera_preview.rs",
+        "crates/whatsapp-api/src/model/call_orientation/preview_bitmap.rs"
+      ]
+    },
+    "previewBitmapSqvonPixelCopyFinishedVI": {
+      "class": "LX/Sqv;",
+      "method": "onPixelCopyFinished",
+      "method_shorty": "VI",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_orientation/camera_preview.rs",
+        "crates/whatsapp-api/src/model/call_orientation/preview_bitmap.rs"
+      ]
+    },
+    "previewBitmap3q1A0HLII": {
+      "class": "LX/3q1;",
+      "method": "A0H",
+      "method_shorty": "LII",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_orientation/camera_preview.rs",
+        "crates/whatsapp-api/src/model/call_orientation/preview_bitmap.rs"
+      ]
+    },
+    "previewBitmapSuLA00VLL": {
+      "class": "LX/SuL;",
+      "method": "A00",
+      "method_shorty": "VLL",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_orientation/camera_preview.rs",
+        "crates/whatsapp-api/src/model/call_orientation/preview_bitmap.rs"
+      ]
+    },
+    "previewBitmapSuLBnRVL": {
+      "class": "LX/SuL;",
+      "method": "BnR",
+      "method_shorty": "VL",
+      "rust_files": [
+        "crates/whatsapp-api/src/model/call_orientation/camera_preview.rs",
+        "crates/whatsapp-api/src/model/call_orientation/preview_bitmap.rs"
+      ]
+    }
+  }
+}

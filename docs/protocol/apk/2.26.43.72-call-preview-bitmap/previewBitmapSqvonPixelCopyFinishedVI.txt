@@ -1,0 +1,17 @@
+# APK-derived structural disassembly: LX/Sqv;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method onPixelCopyFinished(VI) flags=0x11 registers=5
+  # full signature: LX/Sqv;->onPixelCopyFinished(I)V
+  0000..0004 op=54 iget-object v2, v3, LX/Sqv;->A00:Landroid/graphics/Bitmap;
+  0004..0008 op=54 iget-object v1, v3, LX/Sqv;->A01:LX/SuL;
+  0008..000c op=38 if-eqz v4, +0x8
+  000c..0012 op=14 const v0, #0xff444444
+  0012..0018 op=6e invoke-virtual {v2, v0}, Landroid/graphics/Bitmap;->eraseColor(I)V
+  0018..001a op=12 const/4 v0, #0x0
+  001a..0020 op=6e invoke-virtual {v1, v2, v0}, LX/SuL;->A00(Landroid/graphics/Bitmap;LX/9rB;)V
+  0020..0022 op=0e return-void
+  # exception table: 0 try range(s)
+.end method

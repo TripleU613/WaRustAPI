@@ -1,5 +1,7 @@
 **Animated WAS timing (2026-12-14, offline).** [Scalar keyframes](docs/protocol/sticker-packs.md#animated-time-remapping) support holds, linear segments, cubic easing and incoming control correction on backwards paths. Expressions and unsupported curves retain the host fallback.
 
+**Preview bitmaps (offline).** [Bitmap delivery](docs/protocol/call-log.md#preview-bitmap-delivery) tracks asynchronous copies and fallback colors. Native output remains unverified.
+
 **Preview views (offline).** [View lifecycle](docs/protocol/call-log.md#preview-view-lifecycle) tracks view changes, callback replay and window destruction. Android timing remains unknown.
 
 **Rjh preview (offline).** [Camera preview](docs/protocol/call-log.md#rjh-camera-preview) tracks listener replay and wrapper ownership. Runtime selection remains unknown.

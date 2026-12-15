@@ -1,0 +1,72 @@
+# APK-derived structural disassembly: LX/Rjh;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method B0d(VL) flags=0x1 registers=7
+  # full signature: LX/Rjh;->B0d(LX/SuL;)V
+  0000..0004 op=54 iget-object v3, v5, LX/Rjh;->A07:Landroid/view/View;
+  0004..0008 op=20 instance-of v0, v3, Landroid/view/TextureView;
+  0008..000c op=38 if-eqz v0, +0x22
+  000c..000e op=07 move-object v2, v3
+  000e..0012 op=1f check-cast v2, Landroid/view/TextureView;
+  0012..0018 op=6e invoke-virtual {v3}, Landroid/view/View;->getWidth()I
+  0018..001a op=0a move-result v1
+  001a..0020 op=6e invoke-virtual {v3}, Landroid/view/View;->getHeight()I
+  0020..0022 op=0a move-result v0
+  0022..0026 op=1a const-string v3, "Failed to acquire bitmap"
+  0026..002c op=6e invoke-virtual {v2, v1, v0}, Landroid/view/TextureView;->getBitmap(II)Landroid/graphics/Bitmap;
+  002c..002e op=0c move-result-object v1
+  002e..0032 op=38 if-eqz v1, +0x7
+  0032..0034 op=12 const/4 v0, #0x0
+  0034..003a op=6e invoke-virtual {v6, v1, v0}, LX/SuL;->A00(Landroid/graphics/Bitmap;LX/9rB;)V
+  003a..003c op=0e return-void
+  003c..0042 op=71 invoke-static {v3}, LX/1Xl;->A0g(Ljava/lang/String;)Ljava/lang/IllegalStateException;
+  0042..0044 op=0c move-result-object v0
+  0044..004a op=6e invoke-virtual {v6, v0}, LX/SuL;->BnR(Ljava/lang/Exception;)V
+  004a..004c op=0e return-void
+  004c..0050 op=54 iget-object v0, v5, LX/Rjh;->A08:LX/MSu;
+  0050..0054 op=38 if-eqz v0, +0x3d
+  0054..005a op=6e invoke-virtual {v0}, LX/MSu;->A00()Landroid/view/Surface;
+  005a..005c op=0c move-result-object v4
+  005c..0060 op=38 if-eqz v4, +0x37
+  0060..0064 op=52 iget v3, v5, LX/Rjh;->A06:I
+  0064..0068 op=52 iget v2, v5, LX/Rjh;->A05:I
+  0068..006c op=60 sget v1, Landroid/os/Build$VERSION;->SDK_INT:I
+  006c..0070 op=13 const/16 v0, #0x18
+  0070..0074 op=34 if-lt v1, v0, +0x26
+  0074..007a op=71 invoke-static {v3, v2}, LX/3q1;->A0H(II)Landroid/graphics/Bitmap;
+  007a..007c op=0c move-result-object v3
+  007c..0080 op=22 new-instance v2, LX/Sqv;
+  0080..0086 op=70 invoke-direct {v2, v3, v6}, LX/Sqv;-><init>(Landroid/graphics/Bitmap;LX/SuL;)V
+  0086..008a op=62 sget-object v1, LX/Tge;->A00:LX/S8m;
+  008a..008e op=54 iget-object v0, v5, LX/Rjy;->A00:LX/TZw;
+  008e..0094 op=72 invoke-interface {v0, v1}, LX/TZw;->AcS(LX/S8m;)LX/TWm;
+  0094..0096 op=0c move-result-object v0
+  0096..009a op=1f check-cast v0, LX/Tge;
+  009a..00a0 op=72 invoke-interface {v0}, LX/Tge;->BEI()Landroid/os/Handler;
+  00a0..00a2 op=0c move-result-object v0
+  00a2..00a8 op=71 invoke-static {v4, v3, v2, v0}, Landroid/view/PixelCopy;->request(Landroid/view/Surface;Landroid/graphics/Bitmap;Landroid/view/PixelCopy$OnPixelCopyFinishedListener;Landroid/os/Handler;)V
+  00a8..00aa op=0e return-void
+  00aa..00ac op=0d move-exception v1
+  00ac..00b0 op=1a const-string v0, "Failed to acquire bitmap"
+  00b0..00b4 op=22 new-instance v2, Ljava/lang/IllegalStateException;
+  00b4..00ba op=70 invoke-direct {v2, v0, v1}, Ljava/lang/IllegalStateException;-><init>(Ljava/lang/String;Ljava/lang/Throwable;)V
+  00ba..00bc op=28 goto +0x15
+  00bc..00c0 op=1a const-string v0, "getPreviewBitmap() is not supported"
+  00c0..00c6 op=71 invoke-static {v0}, LX/3q0;->A0x(Ljava/lang/String;)Ljava/lang/UnsupportedOperationException;
+  00c6..00c8 op=0c move-result-object v0
+  00c8..00ca op=27 throw v0
+  00ca..00ce op=1a const-string v0, "Preview view or surface is null"
+  00ce..00d4 op=71 invoke-static {v0}, LX/1Xl;->A0g(Ljava/lang/String;)Ljava/lang/IllegalStateException;
+  00d4..00d6 op=0c move-result-object v2
+  00d6..00d8 op=28 goto +0x7
+  00d8..00da op=0d move-exception v0
+  00da..00de op=22 new-instance v2, Ljava/lang/IllegalStateException;
+  00de..00e4 op=70 invoke-direct {v2, v3, v0}, Ljava/lang/IllegalStateException;-><init>(Ljava/lang/String;Ljava/lang/Throwable;)V
+  00e4..00ea op=6e invoke-virtual {v6, v2}, LX/SuL;->BnR(Ljava/lang/Exception;)V
+  00ea..00ec op=0e return-void
+  # exception table: 2 try range(s)
+  # catch <all> code_units 0013..0026 -> 006c
+  # catch <all> code_units 003a..0055 -> 0055
+.end method
