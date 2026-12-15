@@ -1,0 +1,26 @@
+# APK-derived structural disassembly: LX/T11;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A07(VLL) flags=0x19 registers=4
+  # full signature: LX/T11;->A07(LX/T11;Lkotlin/jvm/functions/Function0;)V
+  0000..0006 op=71 invoke-static {v2}, LX/T11;->A0A(LX/T11;)Z
+  0006..0008 op=0a move-result v0
+  0008..000c op=38 if-eqz v0, +0x8
+  000c..0010 op=1a const-string v0, "GlEngine/runOnGlThread already released, skip"
+  0010..0016 op=71 invoke-static {v0}, Lcom/whatsapp/infra/logging/Log;->w(Ljava/lang/String;)V
+  0016..0018 op=0e return-void
+  0018..001c op=54 iget-object v1, v2, LX/T11;->A0H:Ljava/util/concurrent/ThreadPoolExecutor;
+  001c..0020 op=13 const/16 v0, #0x14
+  0020..0026 op=71 invoke-static {v3, v2, v0}, LX/TAx;->A00(Ljava/lang/Object;Ljava/lang/Object;I)LX/TAx;
+  0026..0028 op=0c move-result-object v0
+  0028..002e op=6e invoke-virtual {v1, v0}, Ljava/util/concurrent/ThreadPoolExecutor;->execute(Ljava/lang/Runnable;)V
+  002e..0030 op=0e return-void
+  0030..0032 op=0d move-exception v1
+  0032..0036 op=1a const-string v0, "GlEngine/runOnGlThread thread shutdown, skip"
+  0036..003c op=71 invoke-static {v0, v1}, Lcom/whatsapp/infra/logging/Log;->w(Ljava/lang/String;Ljava/lang/Throwable;)V
+  003c..003e op=0e return-void
+  # exception table: 1 try range(s)
+  # catch Ljava/util/concurrent/RejectedExecutionException; code_units 000c..0018 -> 0018
+.end method

@@ -85,6 +85,16 @@ pub enum Operation {
 #[derive(Debug, PartialEq, Eq, Serialize)]
 #[serde(rename_all = "snake_case")]
 pub enum Request {
+    /// T11.A06 requests its one retry.
+    RetryBind,
+    /// Tbe.init with SjQ.A01.
+    EngineInit(i32, i32),
+    /// T11.A03 replays the current settings.
+    ReplaySettings,
+    /// T0y notification.
+    EngineBound(u32),
+    /// T0w notification after a changed positive size.
+    EngineSize(i32, i32),
     /// TAr.run skipped a texture frame before Seu.A02.
     TextureNotReady,
     /// A0K or A0B rejected the current texture window.

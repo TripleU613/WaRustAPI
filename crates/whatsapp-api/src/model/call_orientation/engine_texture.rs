@@ -2,6 +2,9 @@
 use super::super::{egl_surface::Request, holder::Holders};
 use serde::{Deserialize, Serialize};
 use std::collections::VecDeque;
+/// T11.A06 worker-side surface binding.
+#[path = "engine_bind.rs"]
+pub mod bind;
 /// Native frame submissions on the same primary worker.
 #[path = "engine_native.rs"]
 pub mod native;
@@ -13,6 +16,8 @@ pub mod reset;
 #[derive(Debug, Clone, Copy, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum Action {
+    /// T11.ADm target, submission, initial observations and accepted retry if any.
+    Bind(u32, Submission, bind::Attempt, Option<bind::Attempt>),
     /// T12.renderTexture holder, arguments, wait, worker snapshot and Seu turns.
     Render(usize, [i32; 2], native::Wait, reset::Frame, [i32; 2]),
     /// T12.renderNativeFrame arguments, wait outcome and worker state.
@@ -63,6 +68,7 @@ pub enum Completion {
 mod render;
 
 enum Task {
+    Bind(u32, bind::Attempt, Option<bind::Attempt>, bool),
     Render(reset::Frame, [i32; 2]),
     Native(reset::Frame),
     Clear,
@@ -73,6 +79,7 @@ enum Task {
 
 #[derive(Default)]
 pub(super) struct Worker {
+    binding: bind::State,
     render: render::State,
     native: native::State,
     cache: Holders,
@@ -101,6 +108,9 @@ impl Worker {
     }
     fn run_one(&mut self, closed: bool, calls: &mut Vec<Request>) -> Option<i32> {
         match self.tasks.pop_front() {
+            Some(Task::Bind(id, attempt, retry, first)) if !closed => {
+                self.bind(id, attempt, retry, first, calls)
+            }
             Some(Task::Render(frame, turns)) if !closed => self.draw_texture(frame, turns, calls),
             Some(Task::Clear) if !closed => self.native.started = false,
             Some(Task::Native(frame)) if !closed => {
@@ -135,11 +145,11 @@ impl Worker {
         if matches!(wait, Wait::Timeout | Wait::Interrupted) {
             self.tasks.push_back(task);
         } else {
-            while !self.tasks.is_empty() {
+            for _ in 0..self.tasks.len() {
                 self.run_one(false, calls);
             }
             if matches!(wait, Wait::Ready) {
-                self.tasks.push_back(task);
+                self.tasks.push_front(task);
                 *code = self.run_one(false, calls);
             }
         }
@@ -151,6 +161,14 @@ impl Worker {
         let mut returned = None;
         let mut native_code = None;
         match action {
+            Action::Bind(id, submission, attempt, retry) => {
+                if !released && !matches!(submission, Submission::Shutdown) {
+                    self.binding.desired = Some(id);
+                    if matches!(submission, Submission::Accepted) {
+                        self.tasks.push_back(Task::Bind(id, attempt, retry, true));
+                    }
+                }
+            }
             Action::Native(pointer, args, wait, frame) => {
                 self.native.arguments = (pointer, args);
                 native_code = Some(-8);
@@ -190,7 +208,7 @@ impl Worker {
                 match completion {
                     Completion::Ready(id) => {
                         // A completed synchronous submission follows earlier worker jobs.
-                        while !self.tasks.is_empty() {
+                        for _ in 0..self.tasks.len() {
                             self.run_one(false, &mut calls);
                         }
                         // TCz.invoke case 12 reuses A06, otherwise stores Seu.A00.

@@ -1,0 +1,37 @@
+# APK-derived structural disassembly: LX/T11;
+# APK SHA-256: 887a6f94f6614791cfa845fe0b9990c064326d8b89cd71d81e817fc9fd530c2e
+# Offsets are method-relative bytes. Prototypes are DEX shorties, not full signatures.
+# This is partial annotated bytecode, not compilable smali or recovered Java.
+
+.method A04(VL) flags=0x19 registers=5
+  # full signature: LX/T11;->A04(LX/T11;)V
+  0000..0004 op=13 const/16 v1, #0x4e3
+  0004..0008 op=54 iget-object v0, v4, LX/T11;->A0D:LX/05a;
+  0008..000e op=71 invoke-static {v0, v1}, LX/2LA;->A0G(LX/05a;I)LX/05a;
+  000e..0010 op=0c move-result-object v3
+  0010..0016 op=71 invoke-static {}, LX/T11;->A02()V
+  0016..001a op=54 iget-object v0, v4, LX/T11;->A04:LX/MX4;
+  001a..001e op=39 if-nez v0, +0x27
+  001e..0022 op=54 iget-object v0, v4, LX/T11;->A0A:LX/05a;
+  0022..0028 op=71 invoke-static {v0}, LX/2L6;->A1X(LX/05a;)V
+  0028..002a op=12 const/4 v2, #0x0
+  002a..002e op=62 sget-object v1, LX/MX4;->A04:[I
+  002e..0032 op=22 new-instance v0, LX/MX4;
+  0032..0038 op=70 invoke-direct {v0, v2, v1}, LX/MX4;-><init>(LX/LWB;[I)V
+  0038..003c op=5b iput-object v0, v4, LX/T11;->A04:LX/MX4;
+  003c..003e op=0e return-void
+  003e..0040 op=0d move-exception v1
+  0040..0044 op=1a const-string v0, "GlEngine/createEglContext failed"
+  0044..004a op=71 invoke-static {v0, v1}, Lcom/whatsapp/infra/logging/Log;->e(Ljava/lang/String;Ljava/lang/Throwable;)V
+  004a..0050 op=71 invoke-static {v3}, LX/2L9;->A0V(LX/05a;)LX/0B0;
+  0050..0052 op=0c move-result-object v4
+  0052..0058 op=6e invoke-virtual {v1}, Ljava/lang/Throwable;->getMessage()Ljava/lang/String;
+  0058..005a op=0c move-result-object v3
+  005a..005c op=12 const/4 v2, #0x0
+  005c..005e op=12 const/4 v1, #0x2
+  005e..0062 op=1a const-string v0, "video-port-create-egl-context-failed"
+  0062..0068 op=6e invoke-virtual {v4, v0, v3, v2, v1}, LX/0B0;->A0h(Ljava/lang/String;Ljava/lang/String;ZI)V
+  0068..006a op=0e return-void
+  # exception table: 1 try range(s)
+  # catch Ljava/lang/Exception; code_units 000f..001f -> 001f
+.end method

@@ -1,5 +1,7 @@
 **Animated WAS timing (2026-12-14, offline).** [Scalar keyframes](docs/protocol/sticker-packs.md#animated-time-remapping) support holds, linear segments, cubic easing and incoming control correction on backwards paths. Expressions and unsupported curves retain the host fallback.
 
+**T11 surface binding (offline).** [Worker binding](docs/protocol/call-log.md#t11-surface-binding) tracks stale requests, one retry, texture updates and size callbacks. Driver outcomes are supplied.
+
 **T12 texture frames (offline).** [Texture drawing](docs/protocol/call-log.md#t12-texture-frames) tracks deferred updates and first-frame callbacks shared with native draws. Physical output remains unverified.
 
 **T12 native frames (offline).** [Frame dispatch](docs/protocol/call-log.md#t12-native-frames) covers readiness grace, late execution, swap results and start notifications. Native pixels remain unverified.

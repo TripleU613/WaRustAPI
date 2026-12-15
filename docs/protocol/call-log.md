@@ -3394,3 +3394,32 @@ interval without a T11.A06 rebind.
 
 **Unknown** driver exceptions, physical texture contents and actual worker
 timing. The diagnostic models the transform operations on an external image.
+
+### T11 surface binding
+
+**Confirmed** in [Android 2.26.43.72](apk/2.26.43.72-call-engine-bind/).
+ADm writes A0N before posting TD3.invoke case 23. T11.A06 checks A0A,
+target identity and validity before touching A07. For a different old
+window A05 detaches and destroys it. A second validity check, EGL setup
+or renderer initialization can fail. The first failure requests TD3 case
+22 with the retry flag set, preventing another retry.
+
+After MX4.A02 and A04, an outstanding A08 updates the cached texture if
+present and clears the flag. A0I compareAndSet guards init(61, SjQ.A01).
+Failure clears A0I, releases the renderer and runs A05. First success sets
+A0R from the static initializer and replays non-null settings via A03.
+Binding clears A0K, the A09 start latch and A02 texture count. Positive
+changed EGL width and height cause setWindow. Optional A0M prewarming
+fills an empty texture cache before T0y and any changed-size T0w callback.
+
+**Inferred** apk-call-orientation engine example
+`{"texture":{"bind":[1,"accepted",{"window":{"surface":true},"driver":"init_failed"},{"window":{"surface":true},"driver":"ready","size":[640,480],"scale":1,"prewarm":7}]}}`.
+Drain twice with `{"texture":{"drain":false}}`. The retry observation means
+submission was accepted. Null means no accepted retry. Lost represents a
+failed second validity check. Bind failure leaves a created EGL surface.
+Supply scale for a non-null settings snapshot and prewarm for enabled A0M.
+This models a fresh worker with a prepared MX4 and installed callbacks.
+Separate frame operations still supply their own execution-time observations.
+
+**Unknown** actual device EGL outcomes, interleaving with destruction and
+driver cleanup exceptions.
